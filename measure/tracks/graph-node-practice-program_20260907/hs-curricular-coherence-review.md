@@ -14,6 +14,37 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 Use the [current question counts](#use-optional-scored-questions-in-im3-module-7-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [385 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-7-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.
 
+### Teach the missing step and return to the target on 27 December
+
+The [44 cross-course links](#teacher-guide-to-the-44-cross-course-prerequisites) include 15 with no earlier direct lesson for the full prerequisite. They cover 13 earlier skills. Numerical evaluation occurs in three different tasks. Use the example that matches the error.
+
+1. Offer the target problem first. A student can start without an earlier course record.
+2. If the student misses a step, use the earlier question to check the cause. If the student can do that step, keep the evidence and check the next operation.
+3. If the error repeats, select **Teach this step**. The new tab gives a worked example and a practice question. Select **Print student copy** to print both without the answer key.
+4. After practice, select **Return to the target after help**. The original tab keeps the earlier check. Use **Independent confirmation** on a different day. Check the method before deciding which practice the student can skip.
+
+| Target lesson | Worked example | What to check on return |
+|---|---|---|
+| Integrated Math 2 (IM2) 9.6 | [Test an ordered pair](../../../outputs/hs-curriculum-review.html#teach-658-218) | Test both inequalities. Check each boundary. |
+| IM2 9.9 | [Compare a distance with a negative number](../../../outputs/hs-curriculum-review.html#teach-667-205) | Isolate the absolute value before deciding which inputs work. |
+| IM2 11.2 | [Distribute and combine terms](../../../outputs/hs-curriculum-review.html#teach-690-8) | Check each product. Use Lesson 11.3 for two polynomial factors. |
+| Integrated Math 3 (IM3) 1.1 | [Use the limits of a situation](../../../outputs/hs-curriculum-review.html#teach-740-638) | Check the time interval and any maximum or minimum inside it. |
+| IM3 1.5 | [Complete a square](../../../outputs/hs-curriculum-review.html#teach-755-708) | Check the same addition on both sides. Check the imaginary unit separately. |
+| IM3 1.6 | [Count distinct real roots](../../../outputs/hs-curriculum-review.html#teach-756-714) | For integer coefficients and a positive discriminant, check for a perfect square before classifying the roots. |
+| IM3 3.4 | [Substitute a negative input](../../../outputs/hs-curriculum-review.html#teach-774-32) | Compare direct evaluation with synthetic substitution. Check any missing powers. |
+| IM3 4.3 | [Convert roots and powers](../../../outputs/hs-curriculum-review.html#teach-783-675) | Check even roots and zero denominators separately. |
+| IM3 5.3 | [Evaluate an exponential function](../../../outputs/hs-curriculum-review.html#teach-983-32) | Check the interest rate, elapsed time and exponent before rounding the balance. |
+| IM3 7.3 | [Check the denominator](../../../outputs/hs-curriculum-review.html#teach-814-32) | Check the excluded input before plotting the two branches. |
+| AP Precalculus 1.5 | [Find distinct real zeros](../../../outputs/hs-curriculum-review.html#teach-872-753) | Ask about multiplicity and whether the graph crosses the axis. |
+| AP Precalculus 1.7 | [Find the leading term](../../../outputs/hs-curriculum-review.html#teach-878-868) | Simplify each polynomial before comparing the degrees. |
+| AP Precalculus 2.1 | [Find the signed change](../../../outputs/hs-curriculum-review.html#teach-891-70) | Count the index steps. Check whether the sequence has a constant difference or a constant ratio. |
+| AP Precalculus 2.6 | [Interpret a residual](../../../outputs/hs-curriculum-review.html#teach-898-141) | Check the model comparison separately if the residuals are correct. |
+| AP Precalculus 3.8 | [Read tangent from a ray](../../../outputs/hs-curriculum-review.html#teach-919-942) | Give the [independent vertical ray check](../../../outputs/hs-curriculum-review.html#confirm-942) without help. In IM3 Lesson 9.2, Example 4, the independent question uses a horizontal ray. |
+
+**Student practice.** In Integrated Math 1 (IM1), use Lesson 1.4 for signed distribution, 4.5 for a common difference, 5.5 for a residual and 6.4 for a negative bound. In IM2, Lesson 10.4 separates the root index from the real domain. Lesson 12.6 separates calculation of the discriminant from interpretation of its sign. In IM3, Lesson 1.7 separates zeros, endpoints and product signs. Lesson 2.1 separates cancellation from end behavior. Optional practice leaves grades unchanged.
+
+**Teacher review.** In IM3, 18 scored parts link to a worked example for the matching operation. For example, [the constant in Lesson 1.5](../../../outputs/hs-curriculum-review.html#im3-step-1.5-8.constant) can require a review of completing a square. A student who found the correct constant and changed only one side needs help with balancing instead. The examples leave the graph decisions and student placement unchanged.
+
 ### Check earlier work after a scored error on 27 December
 
 Start with the student’s answer. Ask the student to show the method. A wrong value suggests a step to check. Keep the scores for correct steps. Use a fresh problem to check the method after help.
