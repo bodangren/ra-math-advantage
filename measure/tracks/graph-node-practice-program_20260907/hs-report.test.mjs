@@ -5495,15 +5495,17 @@ test("keep MAP evidence in its term after an invalid scope or review date", asyn
     await page.selectOption("#score-kind", kind);
     const overall = kind === "overall";
     await page.selectOption("#pick", overall ? "IM1 · Overall" : "IM1 · Functions");
-    const calculate = async (season) => {
+    const calculate = async (season, invalid = false) => {
       const date = season === "Fall" ? "2026-10-02" : "2026-12-02";
       const scores = kind === "range" ? ["205-215","175-185","205-215"] : [210,180,210];
+      if (invalid) scores[2] = String(scores[2]) + "?";
       await page.fill("#scores", keys.map((key, i) =>
         [key, date, "IM1", "1.1", season, overall ? "RIT Score" : "Functions", scores[i]].join(",")).join("\n"));
       await page.click("#calc");
       return page.innerText("output");
     };
-    for (const [scope, baseline, error] of [
+    for (const [scope, baseline, error, invalid] of [
+      ["F-IF.B.6","",/Check test row 3/,true],
       ["F-IF.B.6 HSF-IF.B.6","",/Check the scope/],
       ["F-IF.B.6","2026-10-02",/earlier review date before each test/],
     ]) {
@@ -5511,7 +5513,7 @@ test("keep MAP evidence in its term after an invalid scope or review date", asyn
       await page.fill("#work", work);
       await page.fill("#scope", scope);
       await page.fill("#baseline", baseline);
-      assert.match(await calculate("Fall"), error);
+      assert.match(await calculate("Fall", invalid), error);
       await page.fill("#scope", "F-IF.B.6");
       await page.fill("#baseline", "");
       assert.match(await calculate("Winter"), /term or year/i, kind);

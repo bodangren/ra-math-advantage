@@ -105545,11 +105545,15 @@
           winterHalf = half;
         }
         if (group !== area && group !== field) fail("Use the field " + field + " or " + area + ".");
+        // The roster can establish the term even if a score needs correction.
         if (score && !validScore)
-          fail(
-            ranges
-              ? "Enter the lower and upper scores as a range such as 200-210."
-              : "Use a positive point score.",
+          settingError ??= Error(
+            "Check test row " +
+              (i + 1) +
+              ". " +
+              (ranges
+                ? "Enter the lower and upper scores as a range such as 200-210."
+                : "Use a positive point score."),
           );
         if (tests.has(key)) throw Error("Duplicate test key on test row " + (i + 1) + ".");
         year = date.slice(0, 4);
