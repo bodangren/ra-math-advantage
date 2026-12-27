@@ -80,3 +80,23 @@ it("uses a darker teal for text on light surfaces than for chart marks", () => {
   const chart = css.match(/--chart-2:\s*([\d.]+)/);
   expect(Number(accent?.[1])).toBeLessThan(Number(chart?.[1]));
 });
+
+it("supplies the AP course controls and panels inside the selected course theme", () => {
+  const css = readFileSync(path.resolve(__dirname, "../../app/themes/courses.css"), "utf8");
+  for (const name of [
+    "btn-primary",
+    "btn-secondary",
+    "input-field",
+    "bg-panel",
+    "bg-surface",
+    "card-surface",
+    "rounded-panel",
+    "border-subtle",
+    "border-strong",
+    "text-text-secondary",
+    "text-accent-light",
+    "divide-subtle",
+  ]) {
+    expect(css).toContain(`[data-course="precalc"] .${name}`);
+  }
+});
