@@ -1424,6 +1424,8 @@ it.each([
   [938, "second", "det"],
   [938, "third", "det"],
   [938, "last", "det"],
+  [941, "steady", "enter"],
+  [941, "steady", "leave"],
 ] as const)("holds row %i progress on %s at two when %s is wrong", async (row, partId, input) => {
   const { seed, submit, read, rows, history } = setup();
   await seed();
@@ -1528,6 +1530,7 @@ it.each([
   [924, "count", ["extreme"]],
   [925, "pole", ["radius", "ray"]],
   [938, "singular", ["det", "area"]],
+  [941, "steady", ["stay", "remain"]],
   [968, "past", ["first", "next"]],
 ] as const)(
   "counts independent work on row %i for %s despite an unrelated error",

@@ -166,6 +166,7 @@ const requiredInputs: Record<string, string[]> = {
   "938.second": ["det"],
   "938.third": ["det"],
   "938.last": ["det"],
+  "941.steady": ["enter", "leave"],
   "963.first": ["square"],
   "963.middle": ["base"],
   "964.factor": ["square", "offset", "distance"],
@@ -568,6 +569,8 @@ export function firstStepAdvice(row: number, missed: string[], attempt = 1): str
       );
     if (advice.length) return "Check the original determinant first. " + advice.join(" ");
   }
+  if (row === 941 && has("steady") && (has("enter") || has("leave")))
+    return "Check both transfer percentages first. Use the starting tank for each column. At steady state, the same volume moves in each direction.";
   if (row === 967) {
     let advice = "";
     if (rates && (has("initial") || has("speed"))) {
