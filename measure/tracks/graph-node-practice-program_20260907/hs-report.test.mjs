@@ -1194,6 +1194,36 @@ test("withhold IM3 mastery only for an exercise with a gap across that review cu
   await review(row("01", 1), row("02", 2), row("16", 4));
   assert.equal(await standard.getByRole("checkbox", { name: /^Earlier/ }).count(), 1);
   assert.equal(await standard.getByRole("checkbox", { name: /^Current/ }).count(), 0);
+
+  // The other task supports earlier mastery. A gap across both cutoffs can hide a correction.
+  const exportEarlier = async (...attempts) => {
+    await review(row("01", 1), row("01", 1, "1.4-7"), ...attempts);
+    await earlier.check();
+    await standard.getByLabel("Earlier decision").selectOption("M");
+    await page.click("#im3-prepare");
+    return page.inputValue("#im3-export");
+  };
+  const mastered = "case_1\t2026-12-01\tN-CN.C.7\tM";
+  const gap = await exportEarlier(row("16", 3));
+  assert.equal(gap, mastered + "\ncase_1\t2026-12-15\tN-CN.C.7\tU");
+  assert.match(await standard.innerText(), /missing attempt/i);
+  assert.equal(await exportEarlier(row("03", 2), row("16", 3)), gap);
+  const restored = await exportEarlier(row("16", 2), row("16", 3));
+  assert.equal(restored, mastered);
+  assert.equal(await exportEarlier(), mastered);
+  await page.getByRole("button", { name: "Score comparison" }).click();
+  await page.click("#match");
+  await page.selectOption("#pick", "IM2 · Algebra and number");
+  await page.fill("#scope", "N-CN.C.7");
+  await page.fill("#scores", "case_1,2026-12-16,IM2,1.1,Winter,Algebra and number,210");
+  for (const [work, result] of [
+    [gap, /Excluded · unknown decision/],
+    [restored, /Included · 1 of 1 mastered/],
+  ]) {
+    await page.fill("#work", work);
+    await page.click("#calc");
+    assert.match(await page.innerText("#matches summary"), result);
+  }
 });
 
 test("review IM3 evidence with distinct periods and preserve manual decisions", async (t) => {

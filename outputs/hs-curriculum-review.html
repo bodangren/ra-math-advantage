@@ -95702,6 +95702,11 @@
                 const eligible = firstAttempts.some(
                   (row) => direct(row) && !uncertain[index].has(row.attempt.task),
                 );
+                // A missing correction can hide all work in the current period.
+                const missingCurrent =
+                  index === 1 &&
+                  !rows.length &&
+                  periods[0].some(({ attempt }) => uncertain[1].has(attempt.task));
                 const check =
                   !exclude && eligible
                     ? '<p><label><input type="checkbox" aria-controls="' +
@@ -95720,7 +95725,7 @@
                     title +
                     ' decision</label> <select id="' +
                     control +
-                    (rows.length
+                    (rows.length || missingCurrent
                       ? '"><option value="U">U · Unknown</option>'
                       : '" disabled><option value="-">No decision</option>') +
                     (firstAttempts.length ? '<option value="D">D · Developing</option>' : "") +
@@ -95739,6 +95744,9 @@
                   quantity(rows.length, "attempt") +
                   "</p>" +
                   (items ? '<ul class="small">' + items + "</ul>" : "<p>No imported work.</p>") +
+                  (missingCurrent
+                    ? "<p>A missing attempt can fall in this period. Check its date before you use the earlier decision.</p>"
+                    : "") +
                   check +
                   choices
                 );
