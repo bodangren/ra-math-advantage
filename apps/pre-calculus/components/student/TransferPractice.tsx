@@ -146,6 +146,43 @@ function Options({ id, choices, selected }: { id: string; choices: string[]; sel
   );
 }
 
+// A new submission includes the per-part review. Older results on reload can omit it.
+function confirmsSubmission(
+  saved: TransferResult | null,
+  task: TransferTask,
+  answers: Record<string, FormDataEntryValue>,
+) {
+  const review = saved?.review;
+  if (
+    !saved ||
+    saved.attempt !== task.attempt ||
+    typeof saved.submissionId !== "string" ||
+    !saved.submissionId.trim() ||
+    saved.submissionId === task.last?.submissionId ||
+    saved.maxScore !== task.parts.length ||
+    typeof saved.feedback !== "string" ||
+    !Array.isArray(saved.missed) ||
+    review?.prompt !== task.prompt ||
+    !Array.isArray(review.parts) ||
+    review.parts.length !== task.parts.length
+  )
+    return false;
+  let missed = 0;
+  for (const [index, { id, label }] of task.parts.entries()) {
+    const part = review.parts[index];
+    if (
+      part?.id !== id ||
+      part.label !== label ||
+      part.rawAnswer !== answers[id] ||
+      typeof part.explanation !== "string" ||
+      typeof part.isCorrect !== "boolean"
+    )
+      return false;
+    if (!part.isCorrect && saved.missed[missed++] !== id) return false;
+  }
+  return missed === saved.missed.length && saved.score === saved.maxScore - missed;
+}
+
 export function TransferPractice({
   lessonUser,
   task,
@@ -226,7 +263,11 @@ export function TransferPractice({
       } else if (res.status === 400) {
         setError("Check each answer. Use numbers or fractions for amounts. Omit units.");
       } else if (!res.ok) throw Error();
-      else setResult(await res.json());
+      else {
+        const saved: TransferResult | null = await res.json();
+        if (!confirmsSubmission(saved, task, answers)) throw Error();
+        setResult(saved);
+      }
     } catch {
       setError("The server did not confirm your score. Submit the same answers again.");
     } finally {

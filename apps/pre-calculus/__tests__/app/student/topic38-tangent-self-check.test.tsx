@@ -3,6 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import LessonPage from "@/app/student/lessons/[topic]/page";
 import TransferPage from "@/app/student/lessons/[topic]/checks/[row]/page";
 import { circleTransfer } from "@/lib/practice/circle-transfer";
+import { tangentTransfer } from "@/lib/practice/tangent-transfer";
+import { answerTransfer } from "./answerTransfer";
 import type { TransferResult } from "@/lib/practice/transfer-question";
 
 const mocks = vi.hoisted(() => ({
@@ -271,10 +273,13 @@ describe("optional tangent practice between Topics 3.8 and 3.2", () => {
   it.each(["slope", "axes"])(
     "offers Topic 3.2 after a saved %s miss and on reload",
     async (part) => {
-      mocks.query.mockResolvedValueOnce(task(919)).mockResolvedValueOnce(task(942));
+      const question = tangentTransfer(919, 0)!;
+      mocks.query
+        .mockResolvedValueOnce({ ...task(919), ...question })
+        .mockResolvedValueOnce(task(942));
       const { unmount } = await open(919);
       expect(screen.queryByRole("link", practice)).toBeNull();
-      const post = vi.fn().mockResolvedValue(Response.json(miss(part)));
+      const post = vi.fn().mockResolvedValue(Response.json(answerTransfer(question, part)));
       vi.stubGlobal("fetch", post);
       fireEvent.click(screen.getByRole("button", { name: "Check my work" }));
       expect(await screen.findByRole("link", practice)).toHaveAttribute("href", earlier);
@@ -324,8 +329,9 @@ describe("optional tangent practice between Topics 3.8 and 3.2", () => {
   });
 
   it.each([1, 2])("keeps the return and distinguishes the ray on attempt %i", async (attempt) => {
+    const question = circleTransfer(942, attempt - 1)!;
     mocks.query
-      .mockResolvedValueOnce({ ...task(942), attempt })
+      .mockResolvedValueOnce({ ...task(942), attempt, ...question })
       .mockResolvedValueOnce(task(919, miss("axes")));
     const { unmount } = await open(942, "919");
     expect(mocks.query).toHaveBeenLastCalledWith("getTransferPractice", {
@@ -333,10 +339,10 @@ describe("optional tangent practice between Topics 3.8 and 3.2", () => {
       learnerId: "profiles:direct-entry",
     });
     expect(screen.getByRole("link", back)).toHaveAttribute("href", target);
-    const saved = { attempt, score: 4, maxScore: 4, missed: [], feedback: "Correct." };
+    const saved = answerTransfer(question, undefined, attempt);
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(saved)));
     fireEvent.click(screen.getByRole("button", { name: "Check my work" }));
-    const vertical = circleTransfer(942, attempt - 1)!.prompt.includes("B = (0,");
+    const vertical = question.prompt.includes("B = (0,");
     const guidance = vertical ? /vertical ray.*horizontal ray/i : /horizontal ray.*vertical ray/i;
     expect(await screen.findByText(guidance)).toBeVisible();
     expect(screen.getByRole("link", back)).toHaveAttribute("href", target);

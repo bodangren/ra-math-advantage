@@ -4,6 +4,8 @@ import { dashboardChecks } from "@/lib/practice/dashboard-checks";
 import { lessonChecks } from "@/lib/lesson-checks";
 import TransferPage from "@/app/student/lessons/[topic]/checks/[row]/page";
 import LessonPage from "@/app/student/lessons/[topic]/page";
+import { circleTransfer } from "@/lib/practice/circle-transfer";
+import { answerTransfer } from "./answerTransfer";
 
 const query = vi.hoisted(() => vi.fn());
 const auth = vi.hoisted(() => vi.fn(async () => ({ sub: "student" })));
@@ -236,6 +238,7 @@ const polar = {
 };
 const coordinatePath = "/student/lessons/3.3/checks/912";
 const polarReturn = { name: "Return to Topic 3.13" };
+const coordinates = circleTransfer(912, 0)!;
 
 async function openCoordinates(from?: string | string[], origin: unknown = polar, row = 912) {
   query.mockReset().mockResolvedValueOnce({
@@ -245,8 +248,7 @@ async function openCoordinates(from?: string | string[], origin: unknown = polar
     title: "Convert coordinates",
     attempt: 1,
     last: null,
-    prompt: "Find the point.",
-    parts: [],
+    ...coordinates,
   });
   if (origin instanceof Error) query.mockRejectedValueOnce(origin);
   else query.mockResolvedValueOnce(origin);
@@ -265,13 +267,7 @@ it("preserves the polar lesson through sign-in and a second coordinate question"
   expect(query).toHaveBeenLastCalledWith("getLesson", { learnerId: "student", unit: 3, topic: 13 });
   const href = "/student/lessons/3.13#optional-practice";
   expect(screen.getByRole("link", polarReturn)).toHaveAttribute("href", href);
-  const saved = {
-    attempt: 1,
-    score: 3,
-    maxScore: 4,
-    missed: ["direction"],
-    feedback: "Try again.",
-  };
+  const saved = answerTransfer(coordinates, "direction");
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(saved)));
   try {
     await act(async () => {

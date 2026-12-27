@@ -3,6 +3,8 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import TransferPage from "@/app/student/lessons/[topic]/checks/[row]/page";
 import type { TransferResult } from "@/lib/practice/transfer-question";
 import { zerosTransfer } from "@/lib/practice/zeros-transfer";
+import { polynomialsTransfer } from "@/lib/practice/polynomials-transfer";
+import { answerTransfer } from "./answerTransfer";
 
 const { auth, query } = vi.hoisted(() => ({ auth: vi.fn(), query: vi.fn() }));
 vi.mock("@/lib/auth/server", () => ({ requireStudentSessionClaims: auth }));
@@ -49,10 +51,11 @@ afterEach(() => vi.unstubAllGlobals());
 it.each(["lower", "upper"])(
   "offers the real zero check after a saved %s miss and on reload",
   async (part) => {
-    const post = vi.fn().mockResolvedValue(Response.json(miss(part)));
-    vi.stubGlobal("fetch", post);
-    query.mockResolvedValueOnce(task(760)).mockResolvedValueOnce(task(753));
+    const question = polynomialsTransfer(760, 0)!;
+    query.mockResolvedValueOnce({ ...task(760), ...question }).mockResolvedValueOnce(task(753));
     const view = await open(760);
+    const post = vi.fn().mockResolvedValue(Response.json(answerTransfer(question, part)));
+    vi.stubGlobal("fetch", post);
     expect(screen.queryByRole("link", practice)).toBeNull();
     await act(async () => {
       fireEvent.click(screen.getByRole("button", { name: "Check my work" }));
@@ -103,14 +106,9 @@ it("lets the student return before solving the quadratic and after another zeros
   expect(query).toHaveBeenLastCalledWith("read", { learnerId: "student", row: 760 });
   expect(screen.getByText(/two linear factors.*without solving the quadratic/i)).toBeVisible();
   expect(screen.getByRole("link", back)).toHaveAttribute("href", target);
-  const saved = miss("quadratic");
+  const saved = answerTransfer(zeros, "quadratic");
   const post = vi.fn().mockResolvedValue(Response.json(saved));
   vi.stubGlobal("fetch", post);
-  for (const part of zeros.parts) {
-    fireEvent.change(screen.getByLabelText(part.label), {
-      target: { value: part.id === "quadratic" ? "2" : String(part.answer) },
-    });
-  }
   fireEvent.click(screen.getByRole("button", { name: "Check my work" }));
   expect(await screen.findByRole("link", { name: "Try another question" })).toHaveAttribute(
     "href",

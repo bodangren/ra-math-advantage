@@ -25,9 +25,41 @@ const task: TransferTask = {
   ],
   parts: [
     { id: "rise", label: "Rise" },
-    { id: "direction", label: "Direction", choices: ["Down", "Up"] },
+    { id: "increasing", label: "Direction", choices: ["Down", "Up"] },
   ],
 };
+
+function receipt(rise: string, direction: "Up" | "Down", attempt = 1) {
+  const correct = direction === "Up";
+  return {
+    submissionId: "saved-" + attempt,
+    attempt,
+    score: correct ? 2 : 1,
+    maxScore: 2,
+    missed: correct ? [] : ["increasing"],
+    feedback: correct ? "All parts are correct." : "Old combined feedback",
+    review: {
+      prompt: task.prompt,
+      points: task.points,
+      parts: [
+        {
+          id: "rise",
+          label: "Rise",
+          rawAnswer: rise,
+          isCorrect: true,
+          explanation: "Subtract the two heights.",
+        },
+        {
+          id: "increasing",
+          label: "Direction",
+          rawAnswer: direction,
+          isCorrect: correct,
+          explanation: "Read from left to right.",
+        },
+      ],
+    },
+  };
+}
 afterEach(() => vi.unstubAllGlobals());
 it.each([
   [
@@ -64,7 +96,7 @@ it.each([
       missed: [],
     };
     const name = "Independent practice links";
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(saved)));
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(receipt("2", "Up"))));
     const { unmount } = render(<TransferPractice task={current} />);
     expect(screen.queryByRole("navigation", { name })).toBeNull();
     const verify = () => {
@@ -125,15 +157,7 @@ it("keeps the work after an error, submits the exact answers, and offers help af
   const post = vi
     .fn()
     .mockRejectedValueOnce(new Error("offline"))
-    .mockResolvedValueOnce(
-      Response.json({
-        attempt: 1,
-        score: 1,
-        maxScore: 2,
-        missed: ["increasing"],
-        feedback: "Check the change in height.",
-      }),
-    );
+    .mockResolvedValueOnce(Response.json(receipt("-2", "Down")));
   vi.stubGlobal("fetch", post);
   render(<TransferPractice task={task} />);
   expect(screen.getByRole("img")).toBeTruthy();
@@ -144,12 +168,12 @@ it("keeps the work after an error, submits the exact answers, and offers help af
   expect(await screen.findByRole("alert")).toBeTruthy();
   expect(screen.getByDisplayValue("-2")).toBeTruthy();
   fireEvent.click(submit);
-  expect(await screen.findByText("Check the change in height.")).toBeTruthy();
+  expect(await screen.findByText("Read from left to right.")).toBeTruthy();
   await waitFor(() => expect(document.activeElement).toBe(screen.getByRole("status")));
   expect(JSON.parse(post.mock.calls[1][1].body)).toEqual({
     row: 856,
     attempt: 1,
-    answers: { rise: "-2", direction: "Down" },
+    answers: { rise: "-2", increasing: "Down" },
   });
   expect(
     screen.getByRole("region", { name: "Earlier steps to check" }).querySelectorAll("details"),
@@ -159,34 +183,58 @@ it("keeps the work after an error, submits the exact answers, and offers help af
   expect(screen.queryByRole("navigation", { name: "Independent practice links" })).toBeNull();
   expect(post).toHaveBeenCalledTimes(2);
 });
-it("pairs the confirmed mark, answer and explanation with each part, including after reload", async () => {
-  const saved = {
-    attempt: 1,
-    score: 1,
-    maxScore: 2,
-    missed: ["direction"],
-    feedback: "Old combined feedback",
-    review: {
-      prompt: task.prompt,
-      points: task.points,
-      parts: [
-        {
-          id: "rise",
-          label: "Rise",
-          rawAnswer: "6/2",
-          isCorrect: true,
-          explanation: "Subtract the two heights.",
-        },
-        {
-          id: "direction",
-          label: "Direction",
-          rawAnswer: "Down",
-          isCorrect: false,
-          explanation: "Read from left to right.",
-        },
-      ],
+const savedReview = receipt("6/2", "Down");
+it.each([
+  ["empty", {}],
+  ["null", null],
+  ["no submission ID", { ...savedReview, submissionId: undefined }],
+  ["wrong attempt", { ...savedReview, attempt: 2 }],
+  ["wrong score", { ...savedReview, score: 2 }],
+  ["wrong missed part", { ...savedReview, missed: ["rise"] }],
+  ["no review", { ...savedReview, review: undefined }],
+  ["wrong prompt", { ...savedReview, review: { ...savedReview.review, prompt: "Old question" } }],
+  [
+    "missing part",
+    { ...savedReview, review: { ...savedReview.review, parts: savedReview.review.parts.slice(1) } },
+  ],
+  [
+    "different answer",
+    {
+      ...savedReview,
+      review: {
+        ...savedReview.review,
+        parts: [{ ...savedReview.review.parts[0], rawAnswer: "3" }, savedReview.review.parts[1]],
+      },
     },
-  };
+  ],
+] as const)(
+  "keeps the answers and allows an exact retry after a successful response with %s",
+  async (_, invalid) => {
+    const post = vi
+      .fn()
+      .mockResolvedValueOnce(Response.json(invalid))
+      .mockResolvedValueOnce(Response.json(savedReview));
+    vi.stubGlobal("fetch", post);
+    render(<TransferPractice task={task} />);
+    fireEvent.change(screen.getByLabelText("Rise"), { target: { value: "6/2" } });
+    fireEvent.click(screen.getByLabelText("Down"));
+    const submit = screen.getByRole("button", { name: "Check my work" });
+    await act(async () => {
+      fireEvent.click(submit);
+    });
+    expect(screen.getByRole("alert")).toHaveTextContent("Submit the same answers again.");
+    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.getByLabelText("Rise")).toHaveValue("6/2");
+    expect(screen.getByLabelText("Down")).toBeChecked();
+    expect(submit).toBeEnabled();
+    fireEvent.click(submit);
+    expect(await screen.findByText("Result · 1/2")).toBeVisible();
+    expect(post.mock.calls[1]).toEqual(post.mock.calls[0]);
+  },
+);
+
+it("pairs the confirmed mark, answer and explanation with each part, including after reload", async () => {
+  const saved = savedReview;
   const post = vi.fn().mockResolvedValue(Response.json(saved));
   vi.stubGlobal("fetch", post);
   const { unmount } = render(<TransferPractice task={task} />);
@@ -642,10 +690,10 @@ it.each(["Check my work", "Share these steps"])(
       expect(JSON.parse(request.body)).toEqual({
         row: task.row,
         attempt: 2,
-        answers: { rise: "-2/3", direction: "Down" },
+        answers: { rise: "-2/3", increasing: "Down" },
       });
     }
-    post.mockResolvedValueOnce(Response.json(shared ?? { ...previous, attempt: 2 }));
+    post.mockResolvedValueOnce(Response.json(shared ?? receipt("-2/3", "Down", 2)));
     fireEvent.click(button);
     expect(
       await screen.findByText(sharing ? "You shared these steps." : "Result · 1/2"),
@@ -806,7 +854,7 @@ const perfect = {
 const progressRegion = { name: "Progress on earlier steps" };
 
 it("keeps an earlier check private after a correct result and returns to the skill check", async () => {
-  const response = { ...perfect, attempt: 2, stepProgress: [stepProgress(1)] };
+  const response = { ...receipt("2", "Up", 2), stepProgress: [stepProgress(1)] };
   const post = vi.fn().mockResolvedValue(Response.json(response));
   vi.stubGlobal("fetch", post);
   render(<TransferPractice task={{ ...task, attempt: 2, last: previous }} />);
