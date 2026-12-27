@@ -93018,11 +93018,16 @@
       if (reviewPaper) status.textContent += " Check the IM2 paper separately.";
     }
 
+    // Only attempt 1 can start a new assignment.
+    function checkpointGap(prior, next) {
+      return (
+        next && next.ordinal !== "1" && Number(next.ordinal) !== Number(prior?.ordinal ?? 0) + 1
+      );
+    }
+
     function hasEarlierGap(history, time) {
       return history.some(
-        (row, i) =>
-          (i === 0 || history[i - 1].time < time) &&
-          Number(row.ordinal) > Number(history[i - 1]?.ordinal ?? 0) + 1,
+        (row, i) => (i === 0 || history[i - 1].time < time) && checkpointGap(history[i - 1], row),
       );
     }
 
@@ -93563,7 +93568,7 @@
         for (const [lesson, attempts] of byLesson) {
           attempts.sort(byTime);
           const last = attempts.at(-1);
-          const uncertain = Number(firstLater.get(lesson)?.ordinal) > Number(last.ordinal) + 1;
+          const uncertain = checkpointGap(last, firstLater.get(lesson));
           const direct = lesson["Direct high school codes"].split(" | ").filter(Boolean);
           const component = lesson["Component high school codes"].split(" | ").filter(Boolean);
           const links = [

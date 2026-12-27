@@ -9115,6 +9115,20 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
   await run("im1", [third, dated, second]);
   await check.check();
   assert.equal(await matches.count(), 1, "The second attempt completes the history");
+  const repeated = second.replace("12:00:00","13:00:00");
+  for (const rows of [[dated, second, repeated], [dated, second, third.replace("12-06","12-03").replace("00:00:00","12:30:00"), repeated],
+    [dated, second, laterPractice.replace("\t3\t","\t2\t")]]) {
+    await run("im1", rows);
+    await check.check();
+    assert.equal(await matches.count(),0,"A missing assignment start can hide earlier help");
+    assert.match(await page.innerText("#im1-list"), /Missing attempt/);
+  }
+  await run("im1",[dated, second, repeated.replace("13:00:00","12:30:00").replace("\t2\t","\t1\t"), repeated]);
+  await check.check();
+  assert.equal(await matches.count(),1,"A complete second assignment is valid");
+  await run("im1",[dated,second.replace("12-03","12-05"), repeated.replace("12-03","12-05")]);
+  await check.check();
+  assert.equal(await matches.count(),1,"A repeat after the error does not obscure the earlier history");
   await run("im1", [dated, third.replace("\t3\t", "\t1\t")]);
   await check.check();
   assert.equal(await matches.count(), 1, "An assignment restart does not imply a missing attempt");
