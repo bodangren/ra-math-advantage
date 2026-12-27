@@ -4,7 +4,7 @@ import questions from "../../curriculum/questions.json";
 import reviews from "../../curriculum/checkpoint-review.json";
 import { lessonChecks } from "../../lib/lesson-checks";
 
-it("places 33 checks and keeps the algebraic methods in Lesson 9.5", () => {
+it("places 34 checks and keeps the algebraic methods in Lesson 9.5", () => {
   expect(
     Object.fromEntries(
       Object.entries(lessonChecks).map(([slug, checks]) => [
@@ -33,6 +33,7 @@ it("places 33 checks and keeps the algebraic methods in Lesson 9.5", () => {
     "module-12-lesson-2": ["Integrated Math 2, Lesson 8.7"],
     "module-8-lesson-3": ["Integrated Math 1, Lesson 3.5"],
     "module-9-lesson-1": ["Integrated Math 1, Lesson 6.1"],
+    "module-9-lesson-2": ["Integrated Math 1, Lesson 6.4"],
     "module-9-lesson-4": ["Integrated Math 1, Lesson 7.1"],
     "module-9-lesson-5": [
       "Integrated Math 1, Lesson 7.2",
@@ -53,7 +54,7 @@ it("places 33 checks and keeps the algebraic methods in Lesson 9.5", () => {
 
 it("gives a fresh earlier check and a new target without repeating a checkpoint or review", () => {
   const checks = new Set(Object.values(lessonChecks).flat());
-  expect(checks.size).toBe(33);
+  expect(checks.size).toBe(34);
   const prompts = new Set([
     ...Object.values(questions).map((question) => question.prompt),
     ...Object.values(reviews).flatMap((review) => [review.step.prompt, review.retry.prompt]),
@@ -376,7 +377,7 @@ it("gives each incorrect entry and return choice its own mathematical check", ()
       }
     }
   }
-  expect(prompts.size).toBe(176);
+  expect(prompts.size).toBe(182);
 });
 
 it("distinguishes an endpoint, a reversed condition and a missing square root", () => {
@@ -496,6 +497,8 @@ it("checks the missed operation without repeating a correct part of the answer",
       "d(s(6))",
       "m(v(8))",
     ],
+    ["module-9-lesson-2", 0, ["12.2 < d < 12.8"], ["19.8 < m < 21"], "endpoints", "Both", "Neither"],
+    ["module-9-lesson-2", 0, ["11.9 ≤ d ≤ 13.1"], ["19.2 ≤ m ≤ 21.6"], "distance", "4", "3"],
     ["module-8-lesson-7",0,["(−3, 14)"],["(3, −13)"],"reflection","−18","20"],
     ["module-8-lesson-7",0,["(−3, −18)"],["(3, 16)"],"order","−15","13"],
     ["module-12-lesson-2",0,["y = −8(x + 4)² + 3"],["y = 9(x − 5)² − 2"],"factor","3","−4"],
@@ -633,4 +636,20 @@ it("recovers the vertex and vertical factor from a second point for three differ
   }
   expect(check.step.answer).toBe("(−7, 1)");
   expect(check.retry.answer).toBe("(6, −5)");
+});
+
+it("uses the allowed distance on each side and tests the interior separately", () => {
+  const slug = "module-9-lesson-2";
+  const [check] = lessonChecks[slug];
+  expect(answers(slug)).toEqual([
+    `${12.5 - 0.3} ≤ d ≤ ${12.5 + 0.3}`,
+    "Yes. The distance is 2.",
+    "No. The distance is 1.",
+    `${(204 - 6) / 10} ≤ m ≤ ${(204 + 6) / 10}`,
+  ]);
+  expect(check.entry.explanation).toContain("|d − 12.5| ≤ 0.3");
+  expect(check.returnTask.explanation).toContain("|m − 20.4| ≤ 0.6");
+  expect(check.entry.choiceChecks!["12.2 or 12.8 only"]).toContain("12.5");
+  expect(check.returnTask.choiceChecks!["19.8 or 21 only"]).toContain("20.4");
+  expect(confirmation("9.2")).toBe(`|L − ${(31 + 37) / 2}| ≤ ${(37 - 31) / 2}`);
 });

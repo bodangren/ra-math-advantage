@@ -16,6 +16,7 @@ Source: (Module 9, Lesson 9-2, Int2_0902_practice.docx)
 * **Compound Inequality** — An inequality formed by joining two conditions with "and" or "or."
 * **And Compound Inequality** — A compound inequality where both conditions must be true, such as [-3 < x < 3].
 * **Or Compound Inequality** — A compound inequality where at least one condition must be true.
+* **Tolerance** — The greatest allowed distance from a target value.
 * **Margin of Error** — The range within which the true value is expected to fall, expressed as [+/-] a value around a measured value.
 
 ## Explore: Absolute Value as Distance
@@ -77,11 +78,11 @@ A product specification allows a nominal volume of 14.5 fluid ounces to vary by 
 
 ### Solution
 
-Let V be volume in fluid ounces. The condition is |V-14.5|≤0.08. Rewrite as -0.08≤V-14.5≤0.08. Add 14.5 to obtain 14.42≤V≤14.58. Both endpoints are allowed.
+Let V be volume in fluid ounces. The condition is |V-14.5|≤0.08. Rewrite as -0.08≤V-14.5≤0.08. Add 14.5 to obtain 14.42≤V≤14.58. Both endpoints are allowed. The width of the interval is 14.58 − 14.42 = 0.16 fluid ounces. The tolerance is half that width.
 
 ## Mixed Exercises
 
-Solve each equation. Check your solutions.
+Solve the equations in 21 and 22. Solve the inequalities in 23 and 24. Check your solutions.
 
 **21.** [8x = 2|6x - 2|]
 
@@ -125,7 +126,7 @@ Solve each equation. Check your solutions.
 
 **35.** [-7/8|2x + 5| > 14]
 
-**36. TIRES** A tire should be inflated to no more than 35 psi. Weather conditions can cause fluctuation up to 3.4 psi. Write and solve an absolute value equation for the maximum and minimum pressure.
+**36. TIRES** In this model, 35 psi is an upper limit. The pressure can change by up to 3.4 psi from the target pressure. Explain why 35 psi cannot be the target. Find the greatest target pressure that keeps the full interval at or below the limit. Write an absolute value equation for the two endpoints of that interval. Solve the equation.
 
 **37. PROJECTILE** An object's velocity is [v = 200 - 32t] (feet per second). Speed is the absolute value of velocity. Write and solve a compound inequality for when speed is between 40 and 88 ft/s.
 

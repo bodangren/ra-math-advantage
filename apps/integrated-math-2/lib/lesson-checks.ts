@@ -60,6 +60,40 @@ const numerator = {
   },
 };
 
+const toleranceEndpoints = {
+  earlierLesson: "Integrated Math 1, Lesson 6.4, including endpoints",
+  step: {
+    prompt: "Which endpoints of −3 ≤ x ≤ 7 belong to the solution set?",
+    choices: ["Neither", "Both", "Only −3", "Only 7"],
+    answer: "Both",
+    explanation: "Each ≤ allows equality. Use a filled circle at −3 and at 7.",
+  },
+  retry: {
+    prompt: "Which endpoints of 2 < y < 9 belong to the solution set?",
+    choices: ["Only 2", "Only 9", "Both", "Neither"],
+    answer: "Neither",
+    explanation: "The strict inequalities exclude 2 and 9. Use two open circles.",
+  },
+};
+
+const toleranceDistance = {
+  earlierLesson: "Integrated Math 1, Lesson 6.4, distance from the target",
+  step: {
+    prompt:
+      "A value can be from 7 through 15. What is the greatest allowed distance from the target of 11?",
+    choices: ["8", "4", "11"],
+    answer: "4",
+    explanation: "Each endpoint is 4 units from 11. The distance between the endpoints is 8.",
+  },
+  retry: {
+    prompt:
+      "A strip can be from 19 through 25 cm long. The target is 22 cm. What is the tolerance in centimeters?",
+    choices: ["3", "6", "22"],
+    answer: "3",
+    explanation: "Subtract 19 from 22 or 22 from 25. Each difference is 3 cm.",
+  },
+};
+
 const reverseSign = {
   earlierLesson: "This lesson, division by a negative number",
   step: {
@@ -896,6 +930,79 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         },
         explanation:
           "Subtract 5 to get −3x > −18. Divide by −3 and reverse the inequality to get x < 6. Exclude 6 with an open circle and shade left.",
+      },
+    },
+  ],
+  "module-9-lesson-2": [
+    {
+      title: "Use a tolerance to find all acceptable measurements",
+      earlierLesson: "Integrated Math 1, Lesson 6.4",
+      entry: {
+        prompt:
+          "A disk diameter d can differ from 12.5 mm by at most 0.3 mm. Which set gives all acceptable diameters in millimeters?",
+        choices: ["12.2 or 12.8 only", "12.2 < d < 12.8", "12.2 ≤ d ≤ 12.8", "11.9 ≤ d ≤ 13.1"],
+        answer: "12.2 ≤ d ≤ 12.8",
+        choicePractice: {
+          "12.2 < d < 12.8": toleranceEndpoints,
+          "11.9 ≤ d ≤ 13.1": toleranceDistance,
+        },
+        choiceChecks: {
+          "12.2 or 12.8 only": "Does a diameter of 12.5 mm satisfy the condition?",
+          "12.2 < d < 12.8":
+            "The diameter is 12.8 mm. Does “at most” allow an error of exactly 0.3 mm?",
+          "11.9 ≤ d ≤ 13.1": "Find the distance from 13.1 to 12.5. Does it exceed 0.3 mm?",
+        },
+        explanation:
+          "Use |d − 12.5| ≤ 0.3. Subtract and add 0.3 to get 12.2 and 12.8. Include both endpoints and all values between them.",
+      },
+      step: {
+        prompt: "Does x = 6 satisfy |x − 8| ≤ 5?",
+        choices: [
+          "No. The distance must equal 5.",
+          "Yes. The distance is 2.",
+          "No. The distance is 14.",
+        ],
+        answer: "Yes. The distance is 2.",
+        explanation: "The distance from 6 to 8 is 2. A distance of 2 is less than 5.",
+      },
+      retry: {
+        prompt: "Does x = 9 satisfy the equation |x − 10| = 3?",
+        choices: [
+          "Yes. The distance is less than 3.",
+          "No. The distance is 19.",
+          "No. The distance is 1.",
+        ],
+        answer: "No. The distance is 1.",
+        explanation:
+          "The distance from 9 to 10 is 1. The equation requires a distance of exactly 3.",
+      },
+      returnTask: {
+        prompt:
+          "A packet has a target mass of 20.4 g. The tolerance is 0.6 g in either direction. Which set gives all acceptable masses m in grams?",
+        choices: ["19.8 ≤ m ≤ 21", "19.2 ≤ m ≤ 21.6", "19.8 or 21 only", "19.8 < m < 21"],
+        answer: "19.8 ≤ m ≤ 21",
+        choicePractice: {
+          "19.8 < m < 21": toleranceEndpoints,
+          "19.2 ≤ m ≤ 21.6": toleranceDistance,
+        },
+        choiceChecks: {
+          "19.8 or 21 only":
+            "What is the error at the target mass of 20.4 g? Is this error allowed?",
+          "19.8 < m < 21":
+            "A mass of 19.8 g is 0.6 g below the target. Does the tolerance include that mass?",
+          "19.2 ≤ m ≤ 21.6":
+            "How far below the target is 19.2 g? Compare this distance with 0.6 g.",
+        },
+        explanation:
+          "Use |m − 20.4| ≤ 0.6. The two limits are 20.4 − 0.6 = 19.8 and 20.4 + 0.6 = 21. Include both limits and the masses between them.",
+      },
+      confirmation: {
+        prompt:
+          "A length L in centimeters must be from 31 through 37, including both limits. Which model gives this set?",
+        choices: ["|L − 34| = 3", "|L − 34| < 3", "|L − 34| ≤ 6", "|L − 34| ≤ 3"],
+        answer: "|L − 34| ≤ 3",
+        explanation:
+          "The midpoint is (31 + 37)/2 = 34. Each endpoint is 3 cm from 34. Use ≤ to include the endpoints and the interior.",
       },
     },
   ],

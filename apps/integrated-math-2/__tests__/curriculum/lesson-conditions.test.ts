@@ -84,3 +84,15 @@ it("keeps horizontal translation examples out of vertical changes", () => {
     expect(horizontal).toContain(equation);
   }
 });
+
+it("distinguishes an upper limit from a target with a tolerance", () => {
+  const terms = phase("module-9-lesson-2", 2);
+  expect(terms).toContain("**Tolerance**");
+  const lesson = phase("module-9-lesson-2", 8);
+  expect(lesson).toContain("14.5");
+  expect(lesson).toContain("0.16");
+  const mixed = phase("module-9-lesson-2", 9);
+  expect(mixed).toContain("35 psi is an upper limit");
+  expect(mixed).toContain("target pressure");
+  expect(mixed).toContain("inequalities in 23 and 24");
+});
