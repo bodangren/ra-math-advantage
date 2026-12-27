@@ -143,6 +143,26 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Find the first missed operation across courses on 27 December
+
+Use the answer to select a short check. Ask the student to show the work. A wrong choice can have more than one cause. If the student can do the step, give a new target problem. Keep the [prerequisite review](#review-draft-links-and-the-first-incorrect-operation-on-27-december) separate from the score.
+
+**IM2 Lesson 9.5.** In [substitution practice](../../../apps/integrated-math-2/lib/lesson-checks.ts), the equations are y = 3x − 4 and 2x + y = 11. The solution is (3, 5).
+
+| Student answer | First check |
+|---|---|
+| (5, 3) | Ask which coordinate gives x. Use the ordered pair check from IM1 Lesson 7.2. |
+| (3, 7) | Keep x = 3. Ask the student to substitute 3 into the first equation to find y. |
+| (1, −1) | Ask the student to test the pair in both equations. It satisfies only the first equation. |
+
+In elimination practice, check the multipliers before the pair if both are wrong. For 2y and −3y, use 3 and 2 to get opposite coefficients. If the student selects the correct multipliers, check both coordinates. After help, select **Try a new problem**. Check any new error before the final problem.
+
+**IM3 Lesson 5.4, Example 9.** In [series practice](../../../apps/integrated-math-3/lib/lesson-checks.ts), the terms from index 3 through 6 are 12, 24, 48 and 96. If the student starts with 6, check the exponent in IM1 Lesson 8.5. If the student starts with 12 but counts three terms, ask the student to list all four indices. Check the count again on a different interval. These optional checks save no grade.
+
+**AP Precalculus Topic 1.2.** In **Student progress**, compare the IM3 and AP records for the same student. For [average velocity](../../../outputs/hs-curriculum-review.html#entry-860), check the signed change in position first. Check the elapsed time before dividing. IM3 Lesson 1.1, Examples 4 and 5, use endpoint values from a rule and a table. Lesson 2.2, Example 5, separates the change, elapsed time and rate. Compare only the matching operation. For average speed, ask for the total distance traveled, including the return trip.
+
+**AP Precalculus Topic 1.5.** In [conjugate practice](../../../outputs/hs-curriculum-review.html#entry-776), find the zero without a partner first. For a polynomial with real coefficients, the missing partner has the same real part and the opposite imaginary part. A student can select the wrong zero and earn both component points. Keep the score of 2 of 3. Neither component advances its practice count on that attempt. Check each component on a fresh problem. Use [least degree](../../../outputs/hs-curriculum-review.html#prerequisites-870-776) to check the application after help.
+
 ### Check an IM3 correction before you leave the phase on 27 December
 
 **Student.** Select **Correct my answers**. The earlier score stays in the record. The lesson keeps your correction on the screen if a delayed reply completes the phase. A draft stays in this tab. It can be lost if you reload or close the tab.
