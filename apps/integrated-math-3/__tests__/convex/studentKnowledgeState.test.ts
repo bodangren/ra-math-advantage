@@ -10,7 +10,11 @@ import type { Id } from "@/convex/_generated/dataModel";
 
 import { getStudentKnowledgeStateHandler } from "@/convex/student/knowledge_state";
 
-import { getStudentProficiencySummaryHandler } from "@/convex/objectiveProficiency";
+import { DefaultSrsToKstBridge } from "@math-platform/knowledge-space-core";
+import {
+  getKnowledgeProficiencyInputs,
+  getStudentProficiencySummaryHandler,
+} from "@/convex/objectiveProficiency";
 import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
 import prereleaseTitles from "@/curriculum/skill-graph/prerelease-skill-titles.json";
 import { studentVisualizationV1Schema } from "@math-platform/knowledge-space-practice";
@@ -375,6 +379,84 @@ it("shows earned prerelease skills in history without changing readiness or reco
     expect(history.recommendedNext).toEqual(baseline.recommendedNext);
     expect(history.edges).toEqual(baseline.edges);
   }
+});
+
+it("keeps a logged IM3 miss distinct from a new card when both have zero successful practice", async () => {
+  const objectiveId = credit.assigned["1.4-1"];
+  const now = Date.now();
+  const variantKey = "math.im3.lesson.1.4.example-1.independent";
+  const card = makeSrsCard({ objectiveId, variantKey, lastReview: new Date(now).toISOString() });
+  const ctx = makeMockCtx({ variants: [{ variantKey, objectiveIds: [objectiveId] }] });
+  const review = {
+    cardId: card._id,
+    reviewedAt: now,
+    rating: "Again",
+    evidence: { baseRating: "Again" },
+  };
+  for (const logged of [false, true]) {
+    const inputs = await getKnowledgeProficiencyInputs(
+      ctx as never,
+      STUDENT_ID,
+      [card] as never,
+      (logged ? [review] : []) as never,
+      now,
+    );
+    for (const proficiencyResults of [inputs.assessed, inputs.current]) {
+      expect(proficiencyResults[0].practiceCoverage).toBe(0);
+      const { evidence } = new DefaultSrsToKstBridge().buildLearnerState(
+        {
+          cards: [{ cardId: String(card._id), objectiveId, lastReviewedAt: now }],
+          proficiencyResults,
+        },
+        now,
+      );
+      if (logged) {
+        expect(evidence).toEqual([
+          { sourceId: objectiveId, observedAt: now, retention: 0, isProficient: false },
+        ]);
+      } else expect(evidence).toEqual([{ sourceId: objectiveId }]);
+    }
+  }
+});
+
+it("excludes other courses' variant keys from mastery while keeping historical IM3 reviews", async () => {
+  const objectiveId = credit.assigned["1.4-1"];
+  const now = new Date().toISOString();
+  const read = async (keys: string[]) => {
+    const srsCards = keys.map((variantKey) =>
+      makeSrsCard({ _id: variantKey as Id<"srs_cards">, objectiveId, variantKey, lastReview: now }),
+    );
+    const ctx = makeMockCtx({
+      srsCards,
+      variants: keys.map((variantKey) => ({ variantKey, objectiveIds: [objectiveId] })),
+    }) as never;
+    const args = { studentId: STUDENT_ID };
+    const state = await getStudentKnowledgeStateHandler(ctx, args);
+    const summary = await getStudentProficiencySummaryHandler(ctx, args);
+    return {
+      mastered: state.mastered.map((node) => node.nodeId),
+      labels: summary.map((row) => row.proficiencyLabel),
+    };
+  };
+
+  const foreign = [1, 2, 4].map((n) => `math.im2.lesson.1.4.example-${n}.independent`);
+  const legacy = ["factoring-1", "factoring-2", "im3-factoring-3"];
+  expect.soft(await read(foreign)).toEqual({ mastered: [], labels: [] });
+  for (const key of [
+    "math.im1.skill.linear",
+    "im2-perpendicular-bisector",
+    "math.precalc.skill.1.1",
+    "appc:1.1",
+  ]) {
+    expect.soft(await read([...legacy.slice(0, 2), key]), key).toEqual({
+      mastered: [],
+      labels: ["in_progress"],
+    });
+  }
+  expect(await read([...legacy, ...foreign])).toEqual({
+    mastered: [objectiveId],
+    labels: ["proficient"],
+  });
 });
 
 it("keeps saved review cards for held, withdrawn and mismatched lessons out of skill credit", async () => {

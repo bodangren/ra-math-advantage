@@ -38,6 +38,8 @@ export interface ObjectiveProficiencyResult {
   retentionStrength: number;
   /** Per-objective practice coverage in [0, 1]. */
   practiceCoverage: number;
+  /** A recorded score can be zero even when no practice qualifies for coverage. */
+  hasScoredReview?: boolean;
   /** Whether proficiency evidence meets the objective's policy. */
   isProficient: boolean;
 }
@@ -212,6 +214,7 @@ function buildEvidence(
   const proficiencyByObjective = new Map<string, ObjectiveProficiencyResult>();
   for (const prof of proficiencies) {
     allObjectiveIds.add(prof.objectiveId);
+    if (prof.practiceCoverage === 0 && !prof.hasScoredReview) continue;
     const previous = proficiencyByObjective.get(prof.objectiveId);
     if (!previous) {
       proficiencyByObjective.set(prof.objectiveId, prof);

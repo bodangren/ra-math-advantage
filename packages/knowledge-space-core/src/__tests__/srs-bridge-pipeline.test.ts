@@ -359,6 +359,34 @@ describe("SRS objective observations and transfer", () => {
     expect(computeTransferCredit(source, [component], state).applied).toBe(false);
   });
 
+  it("blocks a skip after a scored miss even when no answer qualifies for coverage", async () => {
+    const { buildKstState } = await getPipelineModule();
+    const cards = [
+      { cardId: "im2", objectiveId: source, lastReviewedAt: NOW - 10 },
+      { cardId: "im3", objectiveId: target, lastReviewedAt: NOW },
+    ];
+    const miss = { ...targetScore, practiceCoverage: 0, hasScoredReview: true };
+    const { state } = buildKstState(cards, [sourceScore, miss], graph, NOW);
+    expect.soft(computeTransferCredit(target, [component], state).applied).toBe(false);
+    expect.soft(flagTransferEligible([target], [component], state)[0].eligible).toBe(false);
+  });
+
+  it.each([sourceScore, { ...targetScore, objectiveId: source }])(
+    "keeps retention $retentionStrength when an empty result shares the objective",
+    async (score) => {
+      const { buildKstState } = await getPipelineModule();
+      const empty = { ...targetScore, objectiveId: source, practiceCoverage: 0 };
+      const expected = buildKstState([], [score], graph, NOW).state.get(source);
+      for (const results of [
+        [empty, score],
+        [score, empty],
+      ]) {
+        const { state } = buildKstState([], results, graph, NOW);
+        expect.soft(state.get(source)).toEqual(expected);
+      }
+    },
+  );
+
   it.each(["new", "review"] as const)(
     "keeps a valid transfer when another source has only a %s card",
     async (cardState) => {
@@ -370,13 +398,16 @@ describe("SRS objective observations and transfer", () => {
         { cardId: "source", objectiveId: source, lastReviewedAt: NOW - 10 },
         { cardId: "other", objectiveId: other, state: cardState, lastReviewedAt: NOW },
       ];
-      const { state } = buildKstState(cards, [sourceScore], seriesGraph, NOW);
-      expect(knowledgeStateEntrySchema.parse(state.get(other)).unscored).toBe(true);
-      expect.soft(aggregateComponentMastery(series, state).contributingNodeIds).toEqual([source]);
-      expect.soft(computeTransferCredit(target, [series], state).seededMastery).toBeCloseTo(0.76);
-      expect.soft(flagTransferEligible([target], [series], state)[0].eligible).toBe(true);
-
       const failure = { ...targetScore, objectiveId: other };
+      const empty = { ...failure, practiceCoverage: 0 };
+      for (const results of [[sourceScore], [sourceScore, empty]]) {
+        const { state } = buildKstState(cards, results, seriesGraph, NOW);
+        expect.soft(knowledgeStateEntrySchema.parse(state.get(other)).unscored).toBe(true);
+        expect.soft(aggregateComponentMastery(series, state).contributingNodeIds).toEqual([source]);
+        expect.soft(computeTransferCredit(target, [series], state).seededMastery).toBeCloseTo(0.76);
+        expect.soft(flagTransferEligible([target], [series], state)[0].eligible).toBe(true);
+      }
+
       const scored = buildKstState(cards, [sourceScore, failure], seriesGraph, NOW).state;
       expect(aggregateComponentMastery(series, scored).contributingNodeIds).toEqual([
         other,

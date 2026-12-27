@@ -41,6 +41,7 @@ import {
 import credit from "../curriculum/skill-graph/im3-independent-practice-credit.json";
 
 const independentLesson = /^math\.im3\.lesson\.(\d+\.\d+)\.example-([1-9]\d*)\.independent$/;
+const otherCourseVariant = /^(?:math\.)?(?:im[12]|precalc|appc)[.:-]/i;
 const VALID_PRIORITIES = new Set<string>(["essential", "supporting", "extension", "triaged"]);
 
 type ReviewCard = PersistedVariantIdentity & { objectiveId: string };
@@ -49,6 +50,8 @@ type ReviewCard = PersistedVariantIdentity & { objectiveId: string };
 export function currentReviewVariant(card: ReviewCard) {
   try {
     const { variantKey } = resolveCanonicalVariantKey(card);
+    // Another course's variant is not a verified transfer or a historical IM3 review.
+    if (otherCourseVariant.test(variantKey)) return;
     const lesson = independentLesson.exec(variantKey);
     if (lesson) {
       const key = (lesson[1] + "-" + lesson[2]) as keyof typeof credit.assigned;
@@ -770,6 +773,14 @@ export async function getKnowledgeProficiencyInputs(
     [studentId],
     new Map([[studentId, canonicalCards]]),
   );
+  const scoredCards = new Set(
+    reviews
+      .filter(
+        (review) =>
+          !("action" in review.evidence) && review.reviewedAt >= 0 && review.reviewedAt <= now,
+      )
+      .map((review) => review.cardId),
+  );
   const objectiveIds = [...new Set(canonicalCards.map((card) => card.objectiveId))];
   const results = await Promise.all(
     objectiveIds.map(async (objectiveId) => {
@@ -807,7 +818,16 @@ export async function getKnowledgeProficiencyInputs(
         reviews,
         prefetched,
       );
-      return { assessed, current: { ...current, isProficient: assessed.isProficient } };
+      // A missed attempt earns no coverage. Keep its score distinct from an unused card.
+      const hasScoredReview = objectiveCards.some(
+        (card) =>
+          scoredCards.has(card._id) &&
+          assessed.problemFamilyDetails.some((item) => item.variantKey === card.variantKey),
+      );
+      return {
+        assessed: { ...assessed, hasScoredReview },
+        current: { ...current, hasScoredReview, isProficient: assessed.isProficient },
+      };
     }),
   );
   return {
