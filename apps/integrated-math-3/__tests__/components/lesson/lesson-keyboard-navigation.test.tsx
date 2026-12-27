@@ -313,7 +313,14 @@ describe("Lesson progress after a save", () => {
       await screen.findByRole("button", { name: "Phase 2: Learn (current)" });
       expect(work).toHaveFocus();
       expect(work.scrollIntoView).toHaveBeenCalledWith({ block: "start" });
-      expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "33");
+      expect(screen.getByRole("progressbar")).toHaveAttribute(
+        "aria-valuenow",
+        action === "Skip" ? "0" : "33",
+      );
+      expect(screen.getByRole("progressbar")).toHaveAttribute(
+        "aria-valuetext",
+        action === "Skip" ? "0 of 3 phases completed. 1 skipped." : "1 of 3 phases completed.",
+      );
       expect(phase(1)).toHaveAccessibleName(action === "Skip" ? /skipped/ : /completed/);
       expect(phase(3)).toBeDisabled();
       expect(screen.getByRole("region", { name: "Optional practice" })).toBeVisible();
@@ -338,6 +345,27 @@ describe("Lesson progress after a save", () => {
       expect(phase(3)).toBeDisabled();
     },
   );
+
+  it("uses arrows after a save and from the outline without moving past a locked phase", async () => {
+    vi.mocked(completePhaseRequest).mockResolvedValue({ success: true, nextPhaseUnlocked: true });
+    render(<LessonRenderer {...defaultProps} phases={locked} />);
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("button", { name: "Mark Complete" }));
+    await screen.findByRole("button", { name: "Phase 2: Learn (current)" });
+    expect(document.getElementById("lesson-work")).toHaveFocus();
+    await user.keyboard("{ArrowLeft}");
+    expect(phase(1)).toHaveAttribute("aria-current", "step");
+    expect(document.getElementById("main")).toHaveFocus();
+    await user.keyboard("{Alt>}{ArrowRight}{/Alt}");
+    expect(phase(1)).toHaveAttribute("aria-current", "step");
+    await user.keyboard("{ArrowRight}{ArrowRight}");
+    expect(phase(2)).toHaveAttribute("aria-current", "step");
+    expect(phase(3)).toBeDisabled();
+    phase(2).focus();
+    await user.keyboard("{ArrowLeft}");
+    expect(phase(1)).toHaveAttribute("aria-current", "step");
+    expect(document.getElementById("main")).toHaveFocus();
+  });
 
   it("shows a server completion after a local skip while reviewing the same phase", async () => {
     vi.mocked(skipPhaseRequest).mockResolvedValue({ success: true, nextPhaseUnlocked: true });
@@ -508,7 +536,11 @@ describe("Lesson progress after a save", () => {
     expect(await screen.findByTestId("lesson-complete-screen")).toHaveTextContent(
       "2 / 3 phases completed",
     );
-    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "100");
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "67");
+    expect(screen.getByRole("progressbar")).toHaveAttribute(
+      "aria-valuetext",
+      "2 of 3 phases completed. 1 skipped.",
+    );
     expect(screen.getByText("1 optional phase skipped")).toBeVisible();
     fireEvent.click(phase(1));
     expect(screen.queryByTestId("lesson-complete-screen")).toBeNull();

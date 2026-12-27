@@ -64,7 +64,25 @@ export function LessonPageLayout({
     if (list && current) list.scrollTop = current.offsetTop - list.clientHeight / 2;
   }, [currentIndex, sidebarOpen]);
 
-  const completedCount = phases.filter((p) => p.completed || p.skipped).length;
+  function selectPhase(index: number) {
+    onPhaseSelect?.(phases[index].phaseNumber ?? index + 1);
+    setSidebarOpen(false);
+    content.current?.focus({ preventScroll: true });
+    // Wait for the phone outline to close before scrolling to the task.
+    requestAnimationFrame(() => content.current?.scrollIntoView?.({ block: "start" }));
+  }
+
+  function movePhase(event: React.KeyboardEvent, index: number) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || index < 0) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    const next = index + (event.key === "ArrowLeft" ? -1 : 1);
+    if (!phases[next] || phases[next].disabled) return;
+    event.preventDefault();
+    selectPhase(next);
+  }
+
+  const completedCount = phases.filter((p) => p.completed).length;
+  const skippedCount = phases.filter((p) => p.skipped).length;
   const progressPct = phases.length > 0 ? Math.round((completedCount / phases.length) * 100) : 0;
 
   return (
@@ -84,6 +102,7 @@ export function LessonPageLayout({
         aria-valuemax={100}
         aria-valuenow={progressPct}
         aria-label="Lesson progress"
+        aria-valuetext={`${completedCount} of ${phases.length} ${phases.length === 1 ? "phase" : "phases"} completed.${skippedCount ? " " + skippedCount + " skipped." : ""}`}
         className="sticky top-0 z-50 h-1 bg-muted"
       >
         <div
@@ -163,15 +182,8 @@ export function LessonPageLayout({
               <button
                 type="button"
                 disabled={phase.disabled}
-                onClick={() => {
-                  onPhaseSelect?.(phase.phaseNumber ?? idx + 1);
-                  setSidebarOpen(false);
-                  content.current?.focus({ preventScroll: true });
-                  // Wait for the phone outline to close before scrolling to the task.
-                  requestAnimationFrame(() =>
-                    content.current?.scrollIntoView?.({ block: "start" }),
-                  );
-                }}
+                onClick={() => selectPhase(idx)}
+                onKeyDown={(event) => movePhase(event, idx)}
                 data-current={phase.isCurrent ? "true" : undefined}
                 data-completed={phase.completed ? "true" : undefined}
                 aria-current={phase.isCurrent ? "step" : undefined}
@@ -203,6 +215,14 @@ export function LessonPageLayout({
           ref={content}
           id="main"
           aria-label="Lesson content"
+          onKeyDown={(event) => {
+            // Graphs, answer fields and other nested controls keep their own arrow keys.
+            if (
+              event.target === event.currentTarget ||
+              (event.target as HTMLElement).id === "lesson-work"
+            )
+              movePhase(event, currentIndex);
+          }}
           className="flex-1 min-w-0 max-w-3xl"
           tabIndex={-1}
         >
