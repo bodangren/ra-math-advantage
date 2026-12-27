@@ -93580,7 +93580,7 @@
               );
             }),
           );
-          // Only paper guidance can start over with a new assignment. Keep the full comparison history.
+          // Check for gaps in the latest assignment. Keep the full comparison history.
           const restart = attempts.findLastIndex(
             ({ ordinal, time }, i) =>
               ordinal === "1" && attempts[i - 1]?.time !== time && attempts[i + 1]?.time !== time,
@@ -93589,13 +93589,11 @@
           // A later checkpoint does not assess the written method on an earlier attempt.
           const marked = assignment.findLast((attempt) => attempt.paperStatus);
           const needsPaper = marked?.paperStatus === "retry" || marked?.paperStatus === "assisted";
+          const assignmentGap = assignment.some((attempt, i) => Number(attempt.ordinal) !== i + 1);
           const paperGap =
             (last.paperOutcome || needsPaper) &&
-            assignment.some(
-              (attempt, i) =>
-                Number(attempt.ordinal) !== i + 1 ||
-                (i > 0 && attempt.time === assignment[i - 1].time),
-            );
+            (assignmentGap ||
+              assignment.some((attempt, i) => i > 0 && attempt.time === assignment[i - 1].time));
           const current =
             !uncertain && !paperGap && (last.time >= earlierEnd || last.currentPractice);
           const reviewPaper = last.paperOutcome && !uncertain && !paperGap;
@@ -93635,7 +93633,9 @@
               ? '<p class="note">Missing attempt. Check the dates. Copy all attempts for this lesson before you select practice. The report can still compare earlier work if the error occurred before the gap.</p>'
               : paperGap
                 ? '<p class="note">Missing attempt or unclear dates. Check the attempt order. Copy all attempts for this assignment before you use the paper result to select practice.</p>'
-                : "") +
+                : assignmentGap
+                  ? '<p class="note">Missing attempt. Earlier hints or worked solutions may be missing. Copy all attempts for this assignment. Check a different problem without help before you decide.</p>'
+                  : "") +
             (links.length
               ? '<p class="small">Common Core links for skills in this lesson. Check the actual response before you decide on mastery.</p>' +
                 links

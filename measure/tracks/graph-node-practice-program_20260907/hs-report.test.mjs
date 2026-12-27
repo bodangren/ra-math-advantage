@@ -6341,7 +6341,16 @@ test("identify prior help on repeated IM1 and IM2 questions without moving the d
       assert.equal(await list.locator("article").count(),1);
       return list.locator("[data-repeat-check]").allTextContents();
     };
+    const missing = /Earlier hints or worked solutions may be missing/;
+    await run(again);
+    assert.match(await list.innerText(),missing);
+    assert.match(await list.innerText(),/Current .*Attempt 2/);
+    await run(first,row(6,3,"specific","correct","correct",at(7),at(8)));
+    assert.match(await list.innerText(),missing);
+    await run(again,row(10,1,"specific","correct","correct",at(11),at(12)));
+    assert.doesNotMatch(await list.innerText(),missing);
     const both = await run(again,first);
+    assert.doesNotMatch(await list.innerText(),missing);
     assert.equal(both.length,2);
     assert.match(both[0],/Earlier step.*solution/);
     assert.match(both[1],/Retry problem.*solution/);
