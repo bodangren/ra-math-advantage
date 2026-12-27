@@ -2027,7 +2027,7 @@ const signOfD = [
   "D = 16 − 25 = −9, which is negative.",
 ] as const;
 const gardenRule = [
-  "IM2 Lesson 11.1",
+  "IM2 Lesson 11.3",
   "A 3 by 7 rectangle gains x on each dimension. Its area must be at most 50. Choose the constraint.",
   "(3 + x)(7 + x) ≤ 50",
   "21 + x ≤ 50",
@@ -2036,7 +2036,7 @@ const gardenRule = [
   "Multiply both new side lengths. At most includes equality and smaller areas.",
 ] as const;
 const gardenExpand = [
-  "IM2 Lesson 11.2",
+  "IM2 Lesson 11.3",
   "Put (x + 2)(x + 5) ≤ 18 in standard form with zero on the right.",
   "x² + 7x − 8 ≤ 0",
   "x² + 7x + 10 ≤ 0",

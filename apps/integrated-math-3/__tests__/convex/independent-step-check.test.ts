@@ -300,6 +300,48 @@ it.each([
   },
 );
 
+it.each([
+  ["model", "32+x<=96", "(3 + x)(7 + x) ≤ 50"],
+  ["standard-form", "x^2+32x-64<=0", "x² + 7x − 8 ≤ 0"],
+])("checks binomial products after a garden %s error", (part, error, expected) => {
+  const practice = authoredPractice("1.7", 5, "independent")!;
+  const answers = {
+    ...Object.fromEntries(
+      practice.fields.map(({ id, answer }) => [
+        id,
+        Array.isArray(answer) ? answer[0] : String(answer),
+      ]),
+    ),
+    plot: practice.graph!.expectedPoints,
+    [part]: error,
+  };
+  const parts = gradeLesson11Practice(practice, answers, true);
+  expect(parts.filter((p) => !p.isCorrect).map((p) => p.partId)).toEqual([part]);
+  const data: Parameters<typeof lessonReview>[1] = {
+    activityId: "garden",
+    attemptNumber: 1,
+    submittedAt: new Date(1).toISOString(),
+    contractVersion: "practice.v1",
+    status: "graded",
+    mode: "independent_practice",
+    answers,
+    parts,
+  };
+  for (const audience of ["student", "teacher"] as const) {
+    const task = lessonReview(
+      "math.im3.lesson.1.7.example-5.independent",
+      data,
+      parts.length - 1,
+      parts.length,
+      audience,
+    )?.writtenReview;
+    expect(task?.partId).toBe(part);
+    expect(task?.check).toMatchObject({ source: "IM2 Lesson 11.3", answer: expected });
+    expect(task?.problem).toContain("3 m by 5 m");
+    expect(task?.solution).toContain("(x + 3)(x + 5) ≤ 48 gives x² + 8x − 33");
+  }
+});
+
 it("checks the radian reference angle and the sign of cosine separately", () => {
   const angle = reviewErrors("9.2-6", ["reference-angle"])?.writtenReview;
   expect(angle?.check?.prompt).toContain("7π/6");
