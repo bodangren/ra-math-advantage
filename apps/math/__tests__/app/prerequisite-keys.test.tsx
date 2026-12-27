@@ -16,7 +16,8 @@ vi.mock("@/lib/auth/server", () => ({
 }));
 vi.mock("@/lib/convex/server", () => ({
   internal: { auth: { listCourseAccess: "courses" }, study: { getPrerequisiteAnswers: "history" } },
-  fetchInternalQuery: (ref: string, args: object) => (ref === "history" ? [] : access(ref, args)),
+  fetchInternalQuery: (ref: string, args: object) =>
+    ref === "history" ? { canSubmit: true, results: [] } : access(ref, args),
 }));
 vi.mock("next/navigation", () => ({
   notFound: () => {

@@ -125,6 +125,11 @@ it("rejects wrong course, unsupported stage, incomplete and withdrawn work, and 
   expect(await recentPrerequisites(ctx, userId, "im1")).toEqual([]);
   const query = Reflect.get(getPrerequisiteAnswers, "_handler");
   const input = { userId, courseKey: "im2", target: "IM2.7.6" };
-  expect(await query(ctx, input)).toMatchObject([{ pair: "1012>630", answers, stage: "check" }]);
-  expect(await query(ctx, { ...input, courseKey: "im1" })).toEqual([]);
+  const results = [{ pair: "1012>630", answers, stage: "check" }];
+  expect(await query(ctx, input)).toMatchObject({ canSubmit: true, results });
+  runQuery.mockResolvedValueOnce([{ courseKey: "im2", status: "completed" }]);
+  expect(await query(ctx, input)).toMatchObject({ canSubmit: false, results });
+  runQuery.mockResolvedValueOnce([]);
+  expect(await query(ctx, input)).toBeNull();
+  expect(await query(ctx, { ...input, courseKey: "im1" })).toBeNull();
 });

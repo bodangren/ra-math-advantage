@@ -8,7 +8,7 @@ import { studentPrerequisitePath } from "@/lib/courses/prerequisites";
 import lessons from "@/curriculum/prerequisite-lessons.json";
 import { links, figures } from "@/curriculum/prerequisite-practice.json";
 
-const access = vi.hoisted(() => vi.fn());
+const { access, prior } = vi.hoisted(() => ({ access: vi.fn(), prior: vi.fn() }));
 vi.mock("next/navigation", () => ({
   notFound: () => {
     throw new Error("missing");
@@ -24,14 +24,16 @@ vi.mock("@/lib/convex/server", () => ({
   api: {},
   internal: {
     auth: { listCourseAccess: "courses" },
-    study: { getIm3SkillAttempts: "history", getPrerequisiteAnswers: "history" },
+    study: { getIm3SkillAttempts: "history", getPrerequisiteAnswers: "prerequisites" },
   },
-  fetchInternalQuery: (ref: string, args: object) => (ref === "history" ? [] : access(ref, args)),
+  fetchInternalQuery: (ref: string, args: object) =>
+    ref === "history" ? [] : ref === "prerequisites" ? prior(args) : access(ref, args),
 }));
 function page(course: string, lesson?: string | string[]) {
   return Page({ params: Promise.resolve({ course }), searchParams: Promise.resolve({ lesson }) });
 }
 beforeEach(() => {
+  prior.mockResolvedValue({ canSubmit: true, results: [] });
   access.mockResolvedValue([{ courseKey: "precalc", status: "active" }]);
 });
 
@@ -371,4 +373,44 @@ it("checks only the selected earlier step and keeps its worked example and retur
 it("distinguishes repeated zeros from solution boundaries and specifies the rate graph", () => {
   expect(links.find((l) => l.from === 753 && l.to === 760)?.practice).toContain("zeros");
   expect(figures.r866).toContain("parabola");
+});
+
+it("shows saved answers without editable controls for a completed target course", async () => {
+  access.mockResolvedValue([{ courseKey: "im2", status: "completed" }]);
+  prior.mockResolvedValueOnce({
+    canSubmit: false,
+    results: [
+      { pair: "1012>630", stage: "check", answers: ["5", "7", "9"], correct: [true, true, false] },
+    ],
+  });
+  render(await page("im2", "module-7-lesson-6"));
+  expect(screen.getByText(/completed this course/i)).toBeInTheDocument();
+  expect(screen.getByDisplayValue("9")).toBeDisabled();
+  expect(screen.getByText(/2 of 3 correct/)).toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Check answers" })).toBeNull();
+});
+
+it("retains answers and resends the same request after a failed save", async () => {
+  access.mockResolvedValue([{ courseKey: "im2", status: "active" }]);
+  const send = vi
+    .fn()
+    .mockResolvedValueOnce(new Response(null, { status: 503 }))
+    .mockResolvedValueOnce(Response.json({ correct: [true, true, true] }));
+  vi.stubGlobal("fetch", send);
+  render(await page("im2", "module-7-lesson-6"));
+  const article = screen
+    .getByRole("heading", { name: "Count an overlap once" })
+    .closest("article")!;
+  const form = within(article.querySelector("form")!);
+  form
+    .getAllByRole("textbox")
+    .forEach((field, i) => fireEvent.change(field, { target: { value: ["5", "7", "6"][i] } }));
+  const submit = form.getByRole("button", { name: "Check answers" });
+  fireEvent.click(submit);
+  await form.findByRole("alert");
+  expect(form.getByDisplayValue("6")).toBeEnabled();
+  fireEvent.click(submit);
+  await form.findByText(/3 of 3 correct/);
+  expect(form.queryByRole("alert")).toBeNull();
+  expect(send.mock.calls[0][1].body).toBe(send.mock.calls[1][1].body);
 });
