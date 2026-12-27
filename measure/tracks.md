@@ -492,7 +492,7 @@ Dependencies:
    Link: [./tracks/ui-ux-review_20261223/](./tracks/ui-ux-review_20261223/)
 
 - [~] **Track: Math Pilot Fast Lane** — **IN PROGRESS** (PM 2026-11-26)
-   The user made the unified app the top priority on 28 December. Integrated Math 3 moved to `apps/math` in `2a7898ead`. The IM3 curriculum moved in `96e06e253`. The course model at `5ece6d17c` validates the course and school year. Check shared evidence and enrollment on each route.
+   The user made the unified app the top priority on 28 December. Integrated Math 3 moved to `apps/math` in `2a7898ead`. The IM3 curriculum moved in `96e06e253`. The course model at `5ece6d17c` validates the course and school year. Lesson seeds and reads use course keys at `c61449f05`. Check shared evidence, teacher edits and review cards.
    The [move checks](./tracks/math-pilot-fastlane_20261126/evidence.md#im3-move-checks-on-23-december) cover 1,239 files and two split paths. The saved graph stays intact. The team repeated the shared checks at the original revision. The unified workspace build passed. Check lesson access and course isolation before activation.
    The [IM3 browser checks](./tracks/math-pilot-fastlane_20261126/evidence.md#signed-in-im3-checks-on-23-december) passed on seven signed-in pages. Teachers can open the selected standard or lesson. School access remains unverified.
    The [standards review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#standards-proposals-before-the-app-move-on-23-december) explains all 51 IM1 exceptions. All four drafts passed validation. The 332 keyword suggestions stay in the review queue. Keep the saved course files.

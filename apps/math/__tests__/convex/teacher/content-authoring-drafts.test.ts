@@ -2657,3 +2657,68 @@ it("revalidates stored activity props before publication", async () => {
   await expect(publishAuthoredLessonHandler(ctx, args)).rejects.toThrow("schema validation");
   expect(stores.lesson_versions[0].status).toBe("approved");
 });
+
+describe("course access for authored lessons", () => {
+  const teacher = makeTeacher("owner", "school");
+  const userId = teacher._id as Id<"profiles">;
+  const save = { userId, draft: buildAuthoredDraft(), idempotencyKey: "same-draft" };
+  it("separates draft keys by course and keeps legacy IM3 lesson IDs", async () => {
+    const { saveTeacherDraftHandler } = await import("../../../convex/teacher/content_authoring");
+    const { ctx, stores } = makeMutationMockCtx({ profiles: [teacher] });
+    const first = await saveTeacherDraftHandler(ctx, save);
+    delete stores.lessons[0].courseKey;
+    const other = await saveTeacherDraftHandler(ctx, { ...save, courseKey: "precalc" });
+    expect(other.lessonId).not.toBe(first.lessonId);
+    expect(stores.lesson_versions[0]._id).toBe(first.lessonVersionId);
+    const repeat = await saveTeacherDraftHandler(ctx, save);
+    expect(repeat.lessonId).toBe(first.lessonId);
+    expect(stores.lessons.map((row) => row.courseKey)).toEqual(["im3", "precalc"]);
+    expect(stores.lesson_versions.some((row) => row._id === other.lessonVersionId)).toBe(true);
+  });
+  it("rejects invalid course keys and inactive authors before creation", async () => {
+    const { saveTeacherDraftHandler } = await import("../../../convex/teacher/content_authoring");
+    const { ctx, stores } = makeMutationMockCtx({ profiles: [teacher] });
+    await expect(saveTeacherDraftHandler(ctx, { ...save, courseKey: "unknown" })).rejects.toThrow();
+    stores.profiles[0] = { ...teacher, metadata: { isDeactivated: true } };
+    await expect(saveTeacherDraftHandler(ctx, save)).rejects.toThrow();
+    expect(stores.lessons).toEqual([]);
+  });
+  it("checks the course throughout review and before assignment retries", async () => {
+    const {
+      saveTeacherDraftHandler,
+      submitDraftForReviewHandler,
+      reviewAuthoredLessonHandler,
+      publishAuthoredLessonHandler,
+      assignAuthoredLessonHandler,
+    } = await import("../../../convex/teacher/content_authoring");
+    const courseKey = "im2";
+    const classId = "class" as Id<"classes">;
+    const { ctx, stores } = makeMutationMockCtx({
+      profiles: [teacher],
+      classes: [
+        { _id: classId, teacherId: userId, courseKey },
+        { _id: "legacy", teacherId: userId },
+      ],
+    });
+    const saved = await saveTeacherDraftHandler(ctx, { ...save, courseKey });
+    const request = { userId, lessonId: saved.lessonId, courseKey };
+    await expect(
+      submitDraftForReviewHandler(ctx, { ...request, courseKey: "im1" }),
+    ).rejects.toThrow();
+    await submitDraftForReviewHandler(ctx, request);
+    await reviewAuthoredLessonHandler(ctx, { ...request, decision: "approved" });
+    await publishAuthoredLessonHandler(ctx, request);
+    await expect(
+      assignAuthoredLessonHandler(ctx, { ...request, classId: "legacy" as Id<"classes"> }),
+    ).rejects.toThrow();
+    await assignAuthoredLessonHandler(ctx, { ...request, classId });
+    await expect(
+      assignAuthoredLessonHandler(ctx, { ...request, classId, courseKey: "im1" }),
+    ).rejects.toThrow();
+    await expect(saveTeacherDraftHandler(ctx, { ...save, courseKey })).rejects.toThrow();
+    expect(stores.lesson_versions).toMatchObject([
+      { _id: saved.lessonVersionId, status: "published" },
+    ]);
+    expect(stores.class_lessons).toMatchObject([{ classId, lessonId: saved.lessonId }]);
+  });
+});

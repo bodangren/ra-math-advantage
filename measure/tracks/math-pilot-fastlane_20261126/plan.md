@@ -160,6 +160,8 @@ The light checkpoints replace the S1, S4, S5, and S6 user manual verification ta
     - Keep competencies course-neutral. Preserve existing records through additive schema changes and verified mappings.
     - Done when tests verify course validation, slug isolation, and preservation of existing student records.
 - [~] Task: T2.4 — Scope seeds, reads, and graph (Red then Green; base S4 Implement — the seeds, the read sites, and the graph loader).
+    - [x] Seed IM3 lessons and policies. Scope assignments and reads. Red `85146862d`. Green `c61449f05`.
+    - [~] Check edits, review cards and shared standard evidence.
     - Seed IM3 with `courseKey: "im3"`. Canonicalize CCSS standards, objective IDs, and policy codes.
     - Use course indexes and policies for lessons, enrollment, practice, progress, and queues.
     - Implement `loadMathGraph`, `courseView`, and `objectiveNodeIds` from the existing graph files.

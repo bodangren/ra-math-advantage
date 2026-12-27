@@ -311,7 +311,7 @@ describe("IM3 production readiness consumers", () => {
       reviewStatus: "approved",
     };
     const spy = vi
-      .spyOn(skillGraphLoader, "loadFullCurriculumGraph")
+      .spyOn(skillGraphLoader, "loadMathGraph")
       .mockReturnValue({ nodes: [source, target], edges: [prerequisite] });
     try {
       const empty = await getStudentKnowledgeStateHandler(mockCtx() as never, {

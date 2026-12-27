@@ -8,6 +8,7 @@ import {
   courseView,
   loadMathGraph,
   objectiveNodeIds,
+  graphProficiencies,
   projectApprovedReadinessGraph,
 } from "@/lib/curriculum/skill-graph-loader";
 
@@ -107,6 +108,23 @@ describe("the unified math graph", () => {
     expect(objectiveNodeIds(courseView(graph, "im3"), "A-SSE.A.1")).toEqual(["later-code"]);
     expect(objectiveNodeIds(graph, "HSA-SSE.A.1a")).toEqual([]);
     expect(projectApprovedReadinessGraph(graph)).toEqual({ nodes: [], edges: [] });
+  });
+
+  it("keeps dates and individual skill scores when a standard has two course nodes", () => {
+    const score = {
+      objectiveId: "A-SSE.A.1",
+      isProficient: true,
+      retentionStrength: 0.92,
+      observedAt: 100,
+      practiceCoverage: 1,
+    };
+    const skill = { ...score, objectiveId: "factor", isProficient: false, observedAt: 110 };
+    expect(graphProficiencies(graph, [score, skill])).toEqual([
+      { ...score, objectiveId: "first-code" },
+      { ...score, objectiveId: "later-code" },
+      skill,
+    ]);
+    expect(score.objectiveId).toBe("A-SSE.A.1");
   });
 
   it("excludes unrelated skills through shared standards or rejected edges", () => {

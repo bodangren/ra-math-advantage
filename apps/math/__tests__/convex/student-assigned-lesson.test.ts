@@ -111,7 +111,33 @@ it("allows active students to open and record their teacher's current assignment
   await expect(f.skip()).resolves.toMatchObject({ success: true });
 });
 
+it("checks course access for authored lessons on the dashboard and direct links", async () => {
+  const { tables, db } = fixture();
+  const args = { userId: student, courseKey: "im1" };
+  const dashboard = () => Reflect.get(getDashboardData, "_handler")({ db }, args);
+  const open = () =>
+    Reflect.get(getLessonProgress, "_handler")({ db }, { ...args, lessonIdentifier: lessonId });
+  const authored = () =>
+    getAuthoredLessonForStudentHandler({ db } as never, { ...args, lessonId } as never);
+  tables.lessons[0].courseKey = "im1";
+  await expect(dashboard()).resolves.toEqual([]);
+  await expect(open()).resolves.toBeNull();
+  await expect(authored()).resolves.toBeNull();
+  tables.classes[0].courseKey = "im1";
+  await expect(dashboard()).resolves.toMatchObject([
+    { lessons: [{ id: lessonId, isAssigned: true }] },
+  ]);
+  await expect(open()).resolves.toMatchObject({ lessonTitle: "Real data" });
+  await expect(authored()).resolves.toMatchObject({ lessonVersionId: "published" });
+});
+
 const blocked: [string, (tables: Tables) => void][] = [
+  [
+    "assigned to a class in another course",
+    (t) => {
+      t.classes[0].courseKey = "im2";
+    },
+  ],
   [
     "unassigned",
     (t) => {
