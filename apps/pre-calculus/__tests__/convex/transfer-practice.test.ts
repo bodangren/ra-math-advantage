@@ -848,6 +848,40 @@ it("reuses the published coordinate practice in Topic 3.13 without a second reco
   expect((await open()).transferChecks).toEqual([]);
 });
 
+it("returns a reversed logarithm quotient to IM3 Lesson 6.3 and keeps the saved lesson", async () => {
+  const { seed, submit, rows, read, history } = setup();
+  await seed();
+  const result = await submit(803, 1, {
+    power: "2",
+    denominator: "-2",
+    product: "u^2·v/w",
+    domain: "u > 0, v > 0, w > 0",
+    base: "ln(2) / ln(x)",
+  });
+  expect(result).toMatchObject({ missed: ["base"], score: 4, maxScore: 5 });
+  const [check] = recoveryChecks(803, result.missed);
+  const saved = rows.activity_submissions![0];
+  saved.sharedSteps = [
+    {
+      title: check.title,
+      earlierLesson: "Integrated Math 3, Lesson 6.4",
+      responses: (["step", "returnTask"] as const).map((stage) => ({
+        stage,
+        prompt: check[stage].prompt,
+        choice: check[stage].answer,
+        correct: true,
+      })),
+    },
+  ];
+  const original = structuredClone(saved);
+  expect((await read(803)).last).toEqual({ ...result, sharedSteps: original.sharedSteps });
+  expect((await history()).page[0].sharedSteps).toEqual(original.sharedSteps);
+  expect(saved).toEqual(original);
+  expect(check.earlierLesson).toBe("Integrated Math 3, Lesson 6.3");
+  expect(check.returnTask.answer).toBe("1/3");
+  expect(recoveryChecks(803, ["domain"])[0].earlierLesson).toBe("Integrated Math 3, Lesson 6.4");
+});
+
 async function missedTransfer() {
   const f = setup();
   await f.seed();

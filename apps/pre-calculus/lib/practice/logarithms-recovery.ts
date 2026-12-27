@@ -382,7 +382,7 @@ const domain: Recovery = {
 };
 const base: Recovery = {
   title: "Rewrite a logarithm using another base",
-  earlierLesson: "Integrated Math 3, Lesson 6.4",
+  earlierLesson: "Integrated Math 3, Lesson 6.3",
   step: {
     prompt: "Let t = log_5(x) for x > 0. Take natural logs of 5^t = x. What results?",
     choices: ["5 ln(t) = ln(x)", "ln(t) + ln(5) = ln(x)", "t ln(5) = ln(x)"],

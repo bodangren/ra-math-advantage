@@ -517,7 +517,7 @@ it("matches the teacher report to every scored part and its actual earlier quest
     [803, "denominator", 803],
     [803, "product", 803],
     [803, "domain", 803],
-    [803, "base", 803],
+    [803, "base", 805],
     [904, "inverseF", 800],
     [904, "domain", 160],
     [904, "inverseG", 800],
