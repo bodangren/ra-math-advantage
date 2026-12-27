@@ -13233,3 +13233,119 @@ test("open only earlier direct lessons for all 44 cross-course prerequisites", a
   }
   assert.equal(opened,30);
 });
+
+test("teach the missed operation on all 15 links with no earlier direct lesson", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 375, height: 820 } });
+  const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href;
+  await page.goto(url + "#prerequisites-891-70");
+  const pairs = await page.evaluate(() => {
+    const first = id => db.skills[id - 1]["First lesson"];
+    const lessons = db.lessons.map(r => r.Lesson);
+    return prerequisiteLinks.filter(([a,b]) => first(a).split(".")[0] !== first(b).split(".")[0])
+      .map(([a,b]) => [a,b,db.skills[a - 1]["All lessons and evidence status"].split(" | ")
+        .some(entry => entry.endsWith(" direct") && lessons.indexOf(entry.split(" ")[0]) < lessons.indexOf(first(b)))]);
+  });
+  const cases = {
+    "70>891": [/later term/i, /−6.*−13/],
+    "218>658": [/boundary/i, /10.*strict/i],
+    "205>667": [/nonnegative/i, /all real.*no real/i],
+    "8>690": [/like terms/i, /−7p \+ 24/],
+    "638>740": [/domain.*range/is, /0 ≤ t ≤ 8.*2 ≤ H ≤ 26/],
+    "708>755": [/half/i, /81\/4.*9\/2/],
+    "714>756": [/positive.*zero.*negative/is, /−24.*no real/i],
+    "32>774": [/parentheses/i, /−125.*15.*−103/],
+    "32>814": [/denominator/i, /−2.*−4.*undefined/],
+    "32>983": [/exponent/i, /12.*4096.*8192/],
+    "675>783": [/denominator/i, /fifth root.*all real.*7\/4.*nonnegative/i],
+    "753>872": [/factor/i, /−4.*−3.*3.*positive/i],
+    "868>878": [/cancel/i, /−9.*degree.*3.*−9/i],
+    "141>898": [/observed.*predicted/i, /−1\.5.*1\.5/],
+    "942>919": [/y.*x/i, /−7\/3.*undefined/],
+  };
+  const questions = new Set();
+  const lesson = page.locator('#relation a[href^="#teach-"]');
+  for (const [a,b,hasLesson] of pairs) {
+    await page.selectOption("#target", String(b));
+    await page.selectOption("#component", String(a));
+    assert.equal(await lesson.count(), Number(!hasLesson), a + " → " + b);
+    if (hasLesson) continue;
+    const [method,answer] = cases[a + ">" + b];
+    assert.equal(await lesson.getAttribute("href"), "#teach-" + b + "-" + a);
+    const original = await page.innerText("#sheet");
+    const [copy] = await Promise.all([page.waitForEvent("popup"), lesson.click()]);
+    await copy.waitForLoadState();
+    assert.match(await copy.innerText("#sheet ol"),method);
+    const prompt = await copy.innerText("#guided-question");
+    assert.ok(!original.includes(prompt) && !questions.has(prompt));
+    questions.add(prompt);
+    const key = copy.locator(".key");
+    assert.ok(await key.isHidden());
+    await copy.click("#showKey");
+    assert.match(await key.innerText(), answer);
+    assert.ok(await copy.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await copy.emulateMedia({media:"print"});
+    assert.ok(await key.isHidden());
+    assert.ok(await copy.locator("#sheet ol").isVisible());
+    assert.ok(await copy.locator("#guided-question").isVisible());
+    await copy.emulateMedia({media:"screen"});
+    await copy.reload();
+    assert.ok(await key.isHidden());
+    await copy.getByRole("button", {name:"Return to the target after help"}).click();
+    assert.equal(await copy.inputValue("#target"),String(b));
+    assert.equal(await copy.inputValue("#component"),"return");
+    assert.equal(await copy.locator("#component:focus").count(),1);
+    assert.ok(original.includes(await copy.innerText("#return > p")));
+    assert.equal(await copy.locator(".key:visible").count(),0);
+    await copy.selectOption("#component","confirm");
+    const independent = await copy.innerText("#return > p");
+    assert.ok(!original.includes(independent) && independent !== prompt);
+    assert.equal(await copy.locator(".key:visible").count(),0);
+    await copy.close();
+    assert.equal(await page.innerText("#sheet"),original);
+  }
+  assert.equal(questions.size,15);
+  await page.goto(url + "?invalid#teach-814-70");
+  assert.equal(await page.locator("#guided-question").count(),0);
+});
+
+test("teach only the matching operation from an IM3 missed step", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 375, height: 830 } });
+  const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href;
+  const cases = [
+    [["1.5-8","1.5-15","1.5-16"], ["constant"], 708, 755],
+    [["1.6-4","1.6-10","1.6-11"], ["discriminant","realCount"], 714, 756],
+    [["3.4-1","3.4-4"], ["fnInput","fnDirect"], 32, 774],
+    [["4.3-5","4.3-9"], ["fnConvert"], 675, 783],
+    [["4.3-6"], ["fnEvenDomain"], 675, 783],
+    [["7.3-2","7.3-4"], ["graphReciprocalSubstitute"], 32, 814],
+  ];
+  for (const [tasks,parts,a,b] of cases) {
+    for (const task of tasks) for (const part of parts) {
+      await page.goto(url + "?check=" + task + part + "#im3-step-" + task + "." + part);
+      const link = page.locator('a[href^="#teach-"]');
+      assert.equal(await link.count(),1, task + "." + part);
+      assert.equal(await link.getAttribute("href"),"#teach-" + b + "-" + a);
+      assert.equal(await page.locator('#sheet a[href^="#teach-"], .key:visible').count(),0);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      if (part === "fnDirect") {
+        const [print] = await Promise.all([page.waitForEvent("popup"),link.click()]);
+        await print.waitForLoadState();
+        assert.match(await print.innerText("#guided-question"),/h\(−5\)/);
+        await print.click("#step-return");
+        assert.equal(await print.inputValue("#target"),"774");
+        await print.close();
+        assert.equal(await page.locator("#im3-return").count(),1);
+      }
+    }
+  }
+  for (const id of ["1.5-8.balance","3.4-1.fnCoefficients","3.4-2.fnYear","4.3-5.fnRoot",
+    "4.3-6.fnNegativeDomain","4.3-9.fnReciprocal","7.3-3.graphCostTable"]) {
+    await page.goto(url + "?other=" + id + "#im3-step-" + id);
+    assert.equal(await page.locator("#im3-return").count(),1,id);
+    assert.equal(await page.locator('a[href^="#teach-"]').count(),0,id);
+  }
+});

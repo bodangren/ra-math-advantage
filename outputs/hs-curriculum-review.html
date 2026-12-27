@@ -99432,6 +99432,209 @@
       return lessons + " · Skill status · " + row["Review status"];
     }
 
+    // Use a separate example for instruction. Keep entry and confirmation questions unseen.
+    const workedSteps = {
+      "70>891": [
+        "Find the signed change",
+        "A sequence starts at 12 and continues with 8, 4 and 0. Find the common difference.",
+        [
+          "Subtract the earlier term from the later term. The first change is 8 − 12 = −4.",
+          "Check the next two changes. Both 4 − 8 and 0 − 4 equal −4.",
+          "The sequence decreases by 4 each time. Its common difference is −4.",
+        ],
+        "An arithmetic sequence starts with 5, −1 and −7. Find the common difference and the next term. Show both calculations.",
+        "The change is −1 − 5 = −6. Check it with −7 − (−1) = −6. The next term is −7 + (−6) = −13.",
+      ],
+      "218>658": [
+        "Test an ordered pair",
+        "Does (−1, 3) satisfy 2x + y < 1? What changes if the sign is ≤?",
+        [
+          "Use the first coordinate for x and the second for y. Substitute 2(−1) + 3 = 1.",
+          "The point lies on the boundary because the two sides are equal.",
+          "The statement 1 < 1 is false. The statement 1 ≤ 1 is true. Only the second inequality includes the point.",
+        ],
+        "Test (4, 2) and (2, 4) in 2x + y < 10 and 2x + y ≤ 10. Which point is on the boundary?",
+        "At (4, 2), the sum is 10. The strict inequality excludes this boundary point. The other includes it. At (2, 4), the sum is 8. Both inequalities include it.",
+      ],
+      "205>667": [
+        "Compare a distance with a negative number",
+        "Solve |x + 7| + 5 ≤ 3. Then change ≤ to > and solve again.",
+        [
+          "Subtract 5 from each side. The two comparisons are |x + 7| ≤ −2 and |x + 7| > −2.",
+          "The absolute value is the distance from −7. A distance is nonnegative. Even its smallest value, 0, exceeds −2.",
+          "No real x satisfies the first comparison. Every real x satisfies the second.",
+        ],
+        "Solve the two inequalities separately. Explain your answers. A. |2t − 5| ≥ −1. B. |2t − 5| < −1.",
+        "A. All real numbers work. B. No real number works. The distance is at least zero, which is greater than −1.",
+      ],
+      "8>690": [
+        "Distribute before combining terms",
+        "Simplify −2(5u − 3) + 4u.",
+        [
+          "Multiply both terms inside the parentheses by −2. The products are −10u and +6.",
+          "Group like terms. The variable terms give −10u + 4u = −6u. Keep the constant 6 separate.",
+          "The result is −6u + 6. Check at u = 1. Both expressions give 0.",
+        ],
+        "Simplify −4(3p − 6) + 5p. Check your result at p = 2.",
+        "Distribute to get −12p + 24 + 5p. Combine like terms to get −7p + 24. At p = 2, both expressions give 10.",
+      ],
+      "638>740": [
+        "Use the limits of a situation",
+        "A candle starts at 17 cm. It burns at 2 cm per hour until it is 5 cm tall. Its height is H(t) = 17 − 2t. Give the domain and range.",
+        [
+          "Find the last time. Solve 17 − 2t = 5 to get t = 6 hours.",
+          "The domain contains all times from the start to the stop. It is 0 ≤ t ≤ 6 hours. A fraction of an hour is possible.",
+          "The height decreases continuously. The range is 5 ≤ H ≤ 17 cm. Both endpoints occur.",
+        ],
+        "A platform rises from 2 m to 26 m. Its height after t seconds is H(t) = 2 + 3t. Give the domain and range. Can t be 2.5?",
+        "The last time is (26 − 2)/3 = 8 seconds. The domain is 0 ≤ t ≤ 8 seconds. The range is 2 ≤ H ≤ 26 meters. At 2.5 seconds the height is 9.5 meters.",
+      ],
+      "708>755": [
+        "Complete a square",
+        "Choose c so that x² − 11x + c is a perfect square.",
+        [
+          "Expand (x + h)² = x² + 2hx + h². Match the coefficient of x. Thus 2h = −11.",
+          "Take half of −11 to get h = −11/2. Square that number to find c = 121/4.",
+          "Expand (x − 11/2)² to check that the linear term is −11x and the constant is positive.",
+        ],
+        "Find c for x² + 9x + c. Write the square and verify the linear term.",
+        "The constant is 81/4. The square is (x + 9/2)². Its linear term is 2(9/2)x = 9x.",
+      ],
+      "714>756": [
+        "Count distinct real roots",
+        "How many distinct real roots does 3x² − 12x + 12 = 0 have?",
+        [
+          "In ax² + bx + c = 0, use a = 3, b = −12 and c = 12. The discriminant is b² − 4ac.",
+          "The quadratic formula uses the square root of the discriminant. A positive discriminant gives two distinct real roots. Zero gives one. A negative discriminant gives none.",
+          "Compute (−12)² − 4(3)(12) = 144 − 144 = 0. The equation has one distinct real root.",
+        ],
+        "Use the discriminant to count the distinct real roots of 2x² + 4x + 5 = 0. What changes if the constant becomes −5?",
+        "The discriminant is 16 − 40 = −24, so there are no real roots. With −5, the discriminant is 16 + 40 = 56. There are two distinct real roots.",
+      ],
+      "32>774": [
+        "Substitute a negative input",
+        "Find f(−2) for f(x) = x³ + 3x² − 6.",
+        [
+          "Replace every x with the input in parentheses. Write (−2)³ + 3(−2)² − 6.",
+          "Evaluate the powers first. The cube is −8. The square is 4.",
+          "Now calculate −8 + 3(4) − 6 = −2. Use the same input in every term.",
+        ],
+        "For h(t) = t³ − 3t + 7, calculate h(−5). Show each signed term.",
+        "The terms give (−5)³ − 3(−5) + 7 = −125 + 15 + 7 = −103.",
+      ],
+      "32>814": [
+        "Check the denominator before dividing",
+        "For g(t) = 12/(t + 2), find g(−6) and decide whether g(−2) exists.",
+        [
+          "At −6, the denominator is −6 + 2 = −4. It is nonzero.",
+          "Divide to get g(−6) = 12/(−4) = −3.",
+          "At −2, the denominator is 0. Division by zero is undefined, so exclude this input.",
+        ],
+        "For r(x) = 8/(x − 6), evaluate r(4) and r(6) where possible. Show both denominators.",
+        "At 4, the denominator is −2. The value is 8/(−2) = −4. At 6, the denominator is zero, so r(6) is undefined.",
+      ],
+      "32>983": [
+        "Evaluate a power in a function",
+        "Find A(2) for A(t) = 5 × 3^(2t).",
+        [
+          "Replace t in the exponent. The exponent becomes 2 × 2 = 4.",
+          "Evaluate the power first. The base is 3, so the power is 3⁴ = 81.",
+          "Multiply by the outside factor. The value is A(2) = 5 × 81 = 405.",
+        ],
+        "For N(t) = 2 × 2^(3t), find N(4). Show the exponent and the power before the last multiplication.",
+        "The exponent is 3 × 4 = 12. The power is 2¹² = 4096. The final value is 2 × 4096 = 8192.",
+      ],
+      "675>783": [
+        "Convert between roots and powers",
+        "Write x^(5/3) as a radical and √(y³) as a power. Give the real domains.",
+        [
+          "Use a fraction in lowest terms. Its denominator gives the root index. The numerator gives the power.",
+          "Write x^(5/3) = ∛(x⁵). A cube root accepts negative numbers, so every real x works.",
+          "Write √(y³) = y^(3/2). A real square root needs a nonnegative input. Thus y ≥ 0.",
+        ],
+        "Write a^(2/5) as a radical and ⁴√(b⁷) as a power. State both real domains.",
+        "The fifth root of a² is ⁵√(a²). It exists for all real a. The second expression is b^(7/4). Its base must be nonnegative, so b ≥ 0.",
+      ],
+      "753>872": [
+        "Find distinct real zeros",
+        "Find all distinct real zeros of (x − 5)²(x² − 16)(x² + 6).",
+        [
+          "A product is zero when at least one factor is zero. Solve each factor separately.",
+          "The repeated factor gives 5 twice. List 5 once. The equation x² = 16 gives −4 and 4.",
+          "For real x, x² + 6 is positive. It adds no real zero. The distinct real zeros are −4, 4 and 5.",
+        ],
+        "Find the distinct real zeros of (t + 4)³(t² − 9)(t² + 5). Explain what each factor contributes.",
+        "The repeated factor gives −4 once in the list. The next factor gives −3 and 3. The last factor is always positive for real t.",
+      ],
+      "868>878": [
+        "Identify the leading term after simplifying",
+        "Find the degree and leading coefficient of 3u⁵ − 2u + 4u² − 3u⁵ − 7u².",
+        [
+          "Combine terms with the same exponent. The two fifth powers cancel.",
+          "The square terms give (4 − 7)u² = −3u². The simplified polynomial is −3u² − 2u.",
+          "The highest remaining power is 2. The degree is 2 and the leading coefficient is −3.",
+        ],
+        "Simplify 8x⁷ − 4x³ + 6 − 8x⁷ − 5x³. Give the leading term, degree and leading coefficient.",
+        "The seventh powers cancel. The polynomial is −9x³ + 6. Its leading term is −9x³. The degree is 3 and the leading coefficient is −9.",
+      ],
+      "141>898": [
+        "Interpret a signed residual",
+        "A model predicts 14 minutes. A trip takes 17 minutes. Find and interpret the residual.",
+        [
+          "Use residual = observed value − predicted value. Keep both values in minutes.",
+          "Compute 17 − 14 = 3 minutes. The residual is positive.",
+          "The trip took 3 minutes longer than predicted. The model underestimated the time.",
+        ],
+        "A model predicts 10 minutes for each trip. Two trips take 8.5 and 11.5 minutes. Find the signed residuals. Which prediction was too high?",
+        "The residuals are 8.5 − 10 = −1.5 minutes and 11.5 − 10 = 1.5 minutes. The prediction for the first trip was too high. The errors have equal magnitude.",
+      ],
+      "942>919": [
+        "Read tangent from a terminal ray",
+        "One terminal ray passes through (−8, 6). Another passes through (0, 3). Find the tangent for each angle.",
+        [
+          "For a nonzero point (x, y) on the ray, divide y by x when x is nonzero.",
+          "The first ratio is 6/(−8) = −3/4. The signs of the coordinates differ, so the tangent is negative.",
+          "The vertical ray has x = 0. The ratio 3/0 is undefined. A horizontal ray with x ≠ 0 has tangent zero.",
+        ],
+        "Find the tangent for a ray through (3, −7) and a ray through (0, −9). Explain the difference.",
+        "The first tangent is −7/3. The second is undefined because the denominator is zero.",
+      ],
+    };
+
+    function teachingLink(from, to) {
+      const example = workedSteps[from + ">" + to];
+      return example
+        ? ` <a target="_blank" rel="noopener noreferrer" href="#teach-${to}-${from}">Teach this step · ${esc(example[0])}</a>`
+        : "";
+    }
+
+    function teachStep(from, to) {
+      const [title, problem, steps, practice, answer] = workedSteps[from + ">" + to];
+      main.innerHTML =
+        '<div class="tools"><h2>Teach the earlier step</h2>' +
+        "<p>Use this example only after the student repeats the error. Check the practice question before returning to the target. Give independent confirmation on another day.</p>" +
+        '<button id="step-return">Return to the target after help</button> ' +
+        worksheetControls;
+      $("#sheet").innerHTML =
+        "<h2>" +
+        esc(title) +
+        "</h2>" +
+        '<article class="panel"><h3>Worked example</h3><p>' +
+        esc(problem) +
+        "</p><ol>" +
+        steps.map((step) => "<li>" + esc(step) + "</li>").join("") +
+        '</ol></article><article class="panel"><h3>Try it</h3><p id="guided-question">' +
+        esc(practice) +
+        '</p><div class="key" hidden><strong>Teacher key</strong><p>' +
+        esc(answer) +
+        "</p></div></article>";
+      bindWorksheetControls($("#showKey"));
+      $("#step-return").onclick = () => {
+        practiceChecks(to, entryWorksheet(to), "return");
+        $("#component").focus();
+      };
+    }
+
     function earlierWork(from, to) {
       const source = db.skills[from - 1];
       const row = db.skills[to - 1];
@@ -99487,7 +99690,8 @@
         from +
         '">Open independent work for skill ' +
         from +
-        "</a> if the student needs a separate check."
+        "</a> if the student needs a separate check." +
+        teachingLink(from, to)
       );
     }
     function methodLinks(n) {
@@ -100828,6 +101032,18 @@
       const questions = im3Checks[task]?.[1];
       if (!target || !mode || !questions || !Object.hasOwn(questions, part)) return go("home");
       const [source, prompt, fields, answer] = questions[part];
+      // The same source lesson can check different operations. Match the part and the target.
+      const earlier = {
+        constant: 708,
+        discriminant: 714,
+        realCount: 714,
+        fnInput: 32,
+        fnDirect: 32,
+        fnConvert: 675,
+        fnEvenDomain: 675,
+        graphReciprocalSubstitute: 32,
+      }[part];
+      const example = earlier && teachingLink(earlier, target);
       main.innerHTML =
         '<div class="tools"><h2>Check one step</h2><p>' +
         esc(source) +
@@ -100836,6 +101052,7 @@
         " · " +
         esc(db.skills[target - 1].Skill) +
         "</p><p>Ask the student to show the method. If the error repeats, teach this step. Then give a new problem without hints. Check independent work on another day.</p>" +
+        (example ? "<p>" + example + "</p>" : "") +
         [...im3Methods(task, part)]
           .filter((method) => method !== target && entryWorksheet(method))
           .map(
@@ -116310,6 +116527,7 @@
     }
     const targetSheet = /^#(return|confirm)-([1-9]\d*)$/.exec(location.hash);
     const targetMode = targetSheet && entryWorksheet(targetSheet[2]);
+    const teaching = /^#teach-([1-9]\d*)-([1-9]\d*)$/.exec(location.hash);
     const entryTarget = /^#entry-([1-9]\d*)$/.exec(location.hash)?.[1];
     const sheet = /^#(prerequisites|checks)-([1-9]\d*)(?:-(entry|return|confirm|[1-9]\d*))?$/.exec(
       location.hash,
@@ -116343,6 +116561,8 @@
       checkpointConfirmation(confirmation);
     else if (stepTarget) im3Step(stepTarget[1], stepTarget[2]);
     else if (im3Target && im3Confirmation(im3Target)) showIm3Confirmation(im3Target);
+    else if (teaching && workedSteps[teaching[2] + ">" + teaching[1]])
+      teachStep(teaching[2], teaching[1]);
     else if (targetMode) practiceChecks(targetSheet[2], targetMode, targetSheet[1]);
     else if (entryTarget && entryWorksheet(entryTarget))
       go(entryWorksheet(entryTarget), entryTarget);
