@@ -519,6 +519,64 @@ it("keeps a teacher request and returns to the assigned phase after a missed ret
   expect(recap?.textContent).toContain(check.earlierLesson);
 });
 
+it.each(["B", "C"])(
+  "keeps a missed earlier step visible after a correct return only if the retry also failed (%s)",
+  (retry) => {
+    startWithConfirmation();
+    submit("A");
+    next(signPractice.step.prompt);
+    submit("C");
+    next(signPractice.retry.prompt);
+    submit(retry);
+    next(check.returnTask.prompt);
+    submit("B");
+    const feedback = document.activeElement?.textContent;
+    expect(feedback).toContain("Correct.");
+    expect(screen.getByText("Review your steps").closest("details")?.open).toBe(false);
+    if (retry === "C") {
+      expect(feedback).toContain("Show your teacher");
+      expect(feedback).toContain(signPractice.retry.prompt);
+    } else {
+      expect(feedback).not.toContain("Show your teacher");
+      expect(feedback).not.toContain(signPractice.retry.prompt);
+    }
+  },
+);
+
+it("opens the promised review after two misses even without a confirmation task", () => {
+  startRouted();
+  submit("A");
+  next(signPractice.step.prompt);
+  submit("C");
+  next(signPractice.retry.prompt);
+  submit("C");
+  next(check.returnTask.prompt);
+  submit("B");
+  expect(document.activeElement?.textContent).toContain("Open Review your steps");
+  const recap = screen.getByText("Review your steps");
+  fireEvent.click(recap);
+  expect(recap.closest("details")?.textContent).toContain(signPractice.step.prompt);
+  expect(recap.closest("details")?.textContent).toContain(signPractice.retry.prompt);
+});
+
+it("names both missed retries after a correct confirmation", () => {
+  startWithConfirmation();
+  for (const practice of [signPractice, unitsPractice]) {
+    submit("A");
+    next(practice.step.prompt);
+    submit("C");
+    next(practice.retry.prompt);
+    submit("A");
+    next(practice === signPractice ? check.returnTask.prompt : fresh.prompt);
+  }
+  submit("B");
+  const feedback = document.activeElement?.textContent;
+  expect(feedback).toContain("Correct.");
+  expect(feedback).toContain("Show your teacher");
+  expect(feedback).toContain(signPractice.retry.prompt);
+  expect(feedback).toContain(unitsPractice.retry.prompt);
+});
+
 it("shows a temporary review after supported success without requiring a third target", () => {
   startWithConfirmation();
   submit("C");

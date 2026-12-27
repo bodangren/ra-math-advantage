@@ -139,7 +139,6 @@ export function LessonCheckPanel({
 }) {
   const name = useId();
   const recovery = !check.entry;
-  const showHistory = recovery || !!check.confirmation;
   const anchor = recovery ? `earlier-step-${number}` : `optional-practice-${number}`;
   const panel = useRef<HTMLDetailsElement>(null);
   const prompt = useRef<HTMLLegendElement>(null);
@@ -182,6 +181,8 @@ export function LessonCheckPanel({
     correct,
   };
   const [previous, setPrevious] = useState<(typeof response)[]>([]);
+  const missedRetries = previous.filter((item) => item.stage === "retry" && !item.correct);
+  const showHistory = recovery || !!check.confirmation || missedRetries.length > 0;
 
   function requestStep() {
     setReview("requested");
@@ -203,7 +204,7 @@ export function LessonCheckPanel({
 
   function advance() {
     if (!next) return;
-    if (showHistory) setPrevious([...previous, response]);
+    setPrevious([...previous, response]);
     if (needsStep) {
       setReview(stage);
       setSelectedPractice(nextPractice);
@@ -262,10 +263,17 @@ export function LessonCheckPanel({
                 <p>Ask your teacher to check your work on this problem.</p>
               )}
               {!next &&
-                recovery &&
-                previous.some((item) => item.stage === "retry" && !item.correct) && (
+                missedRetries.length > 0 &&
+                (recovery ? (
                   <p>Show your teacher both earlier answers. Ask for help with that step.</p>
-                )}
+                ) : (
+                  <>
+                    <p>Open Review your steps. Show your teacher where you need help.</p>
+                    {missedRetries.map((item, index) => (
+                      <p key={index}>Missed retry · {item.prompt}</p>
+                    ))}
+                  </>
+                ))}
               {!next && !recovery && (
                 <p>
                   Return to the {exerciseHref ? "exercise" : "lesson"}. Show your work on a
