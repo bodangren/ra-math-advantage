@@ -3879,6 +3879,21 @@ test("review IM1 practice without backdating help or giving credit for correctio
     await run(earlier.replace("general","specific"));
     assert.doesNotMatch(await results.innerText(),/Earlier check of value only/);
   }
+  const correct = late.replace("12-16", "12-14").replace("\t3\t", "\t1\t");
+  for (const id of ["6-lesson-3", "7-lesson-5"]) {
+    await run(correct.replace("3-lesson-3", id));
+    assert.match(await results.innerText(), /Earlier check of value only.*reversing both endpoint types.*same count.*which integers/i);
+    assert.equal(await results.locator("[data-step]").count(), 0);
+  }
+  await run(original.replace("3-lesson-3", "8-lesson-5"));
+  assert.match(await results.innerText(), /Earlier check of value only.*fourth power.*sign of the common ratio/i);
+  await run(correct.replace("3-lesson-3", "8-lesson-5"));
+  assert.doesNotMatch(await results.innerText(), /Earlier check of value only/);
+  const miss = later.replace("\t2\t", "\t1\t");
+  await run(miss.replace("3-lesson-3", "6-lesson-3"));
+  assert.match(await results.innerText(), /3 ≤ x < 7.*3 ≤ x < 6\.5/s);
+  await run(miss.replace("3-lesson-3", "4-lesson-2").replace("general", "specific"));
+  assert.match(await results.innerText(), /sign and order.*slope calculation.*y decreases by 15/s);
   await run(late.replace("12-16","12-14").replace("3-lesson-3","11-lesson-8").replace("\t3\t","\t1\t"));
   assert.match(await results.innerText(),/Earlier check of value only.*two significant digits/i);
   await run(later, late, original, later);

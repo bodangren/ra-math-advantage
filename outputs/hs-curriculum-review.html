@@ -55055,7 +55055,7 @@
         {
           "Lesson": "IM1.4.2",
           "General check": "Keep both changes in the same order · Entry skill",
-          "Specific check": "Put the changes in slope order · This lesson",
+          "Specific check": "Check the sign and order of the slope calculation · This lesson",
           "Topic": "Rate of Change and Slope",
           "Lesson decision": "At least one shared objective",
           "Listed objectives": "IM1-M04-O03 | IM1-M04-O04",
@@ -97897,8 +97897,8 @@
         "Multiply the first equation by 5 and the second by 2. Subtract 4x + 10y = 34 from 15x + 10y = 100. Then 11x = 66 gives x = 6. Substitution gives y = 1.",
       ],
       "IM1.7.5": [
-        "For x = 4, how many integers y satisfy both y > x − 3 and 2x + y ≤ 14? Show the bounds and list the values.",
-        "The conditions become y > 1 and y ≤ 6. The values 2, 3, 4, 5 and 6 give a count of 5. Only the upper endpoint is included.",
+        "For x = 4, how many integers y satisfy both y > x − 3 and 2x + y ≤ 14.5? Show the bounds and list the values.",
+        "The conditions become y > 1 and y ≤ 6.5. The integers 2, 3, 4, 5 and 6 give a count of 5. Exclude 1. The upper bound 6.5 is not an integer.",
       ],
       "IM1.8.1": [
         "An exponential function has outputs 375, 150 and 60 at x = 0, 1 and 2. Predict the output at x = 3. Justify your answer.",
@@ -101064,7 +101064,7 @@
       "6.2g": "What is the constant term after you expand −3(2x − 5) + 2?",
       "6.2s":
         "Seven boxes each contain n tiles. Remove 3 tiles from each box. How many tiles did you remove in all?",
-      "6.3g": "How many integers are in the interval 3 ≤ x < 7?",
+      "6.3g": "How many integers are in the interval 3 ≤ x < 6.5?",
       "6.3s": "What is the least integer n that satisfies −11 < 3n + 1?",
       "6.4g":
         "On a number line, two points are 3 units from −5. What is the coordinate of the left point?",
@@ -103653,13 +103653,23 @@
           const targets = missed
             ? skills.filter((id) => checkLinks.some(([, to]) => to === id))
             : [];
-          const format =
-            lesson.Lesson === "IM1.11.8"
-              ? "Check that the area has two significant digits."
-              : ["IM1.1.6", "IM1.8.4"].includes(lesson.Lesson) &&
-                  attempts.some((attempt) => attempt.kind === "general" && attempt.step !== "none")
-                ? "Check that the student gave the earlier answer as a decimal."
-                : "";
+          let earlierCheck = "";
+          if (lesson.Lesson === "IM1.11.8")
+            earlierCheck = "Check that the area has two significant digits.";
+          if (
+            ["IM1.1.6", "IM1.8.4"].includes(lesson.Lesson) &&
+            attempts.some((attempt) => attempt.kind === "general" && attempt.step !== "none")
+          )
+            earlierCheck = "Check that the student gave the earlier answer as a decimal.";
+          if (lesson.Lesson === "IM1.8.5" && attempts.some((attempt) => attempt.retry !== "none"))
+            earlierCheck =
+              "Both 3 and −3 give the same fourth power. Check the sign of the common ratio separately.";
+          if (lesson.Lesson === "IM1.6.3" || lesson.Lesson === "IM1.7.5") {
+            earlierCheck =
+              "In the earlier question, reversing both endpoint types gives the same count. Check which integers the student included.";
+            if (lesson.Lesson === "IM1.6.3")
+              earlierCheck += " The earlier interval check used 3 ≤ x &lt; 7.";
+          }
           const article = document.createElement("article");
           article.className = "panel";
           article.innerHTML =
@@ -103682,9 +103692,9 @@
               )
               .join("") +
             "</ul>" +
-            (format
+            (earlierCheck
               ? '<p class="note">Look for “Earlier check of value only” in Class answers. The export omits this label. If you see the label, review the original answer. ' +
-                format +
+                earlierCheck +
                 "</p>"
               : "") +
             (uncertain
