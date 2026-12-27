@@ -666,6 +666,43 @@ it.each(["module-7-lesson-7", "module-12-lesson-9"] as const)(
   },
 );
 
+it("describes the numbered diagrams in Lesson 1.4 and preserves teacher edits", async () => {
+  const { ctx, tables, userId, load } = await releaseToClass(
+    course.filter((l) => l.unitNumber === 1),
+  );
+  const slug = "module-1-lesson-4";
+  const lesson = (await load(slug))!;
+  for (const phase of lesson.phases.slice(0, 4))
+    await invoke(completePhase, ctx, { userId, phaseId: phase.id });
+  const ready = (await load(slug))!;
+  const example = ready.phases[1].sections[0];
+  const mixed = ready.phases[4].sections[0];
+  if (example.kind !== "text" || mixed.kind !== "text") throw Error("Missing diagram");
+  expect(example.markdown).toContain("X, T, W and V");
+  expect(example.markdown).toContain("2 at T, 3 at U and 1 at W");
+  expect(example.markdown).toContain("4 at W, 5 at U and 6 at V");
+  expect(example.markdown).toContain("Angle 7 is angle XTU");
+  expect(example.markdown).toContain("module-1-lesson-4/image1.png");
+  expect(mixed.markdown).toContain("Squares 1 and 3 meet at the 47° angle");
+  expect(mixed.markdown).toContain("Squares 2 and 3 meet at the 54° angle");
+  expect(mixed.markdown).toContain("5 at A, 4 at B and 6 at C");
+  expect(mixed.markdown).toContain("2 at A, 1 at B and 7 at C");
+  expect(mixed.markdown).toContain("10 at A, 12 at O and 11 at D");
+  expect(mixed.markdown).toContain("9 at C, 13 at O and 14 at D");
+  expect(mixed.markdown).toContain("3 at A and 8 at C");
+  expect(mixed.markdown).toContain("AB is 17 cm, AC is 12 cm and BC is 11 cm");
+  expect(mixed.markdown).toContain("CD is 8 cm and BD is 10 cm");
+  expect(mixed.markdown).toContain("1 at A, 2 at B and 3 at C");
+  expect(mixed.markdown).toContain("4 at C, 5 at B and 6 at D");
+  for (const index of [1, 4]) {
+    const row = tables.phase_sections.find((s) => s.phaseVersionId === ready.phases[index].id)!;
+    const markdown =
+      (row.content as { markdown: string }).markdown + "\n\nUse the diagram on the board.";
+    row.content = { markdown };
+    expect((await load(slug))!.phases[index].sections[0]).toEqual({ kind: "text", markdown });
+  }
+});
+
 it("displays older math in all eight unedited sections without changing assignments or scores", async () => {
   const { ctx, tables, userId, load } = await releaseToClass(
     course.filter((l) => [6, 7, 12].includes(l.unitNumber)),
