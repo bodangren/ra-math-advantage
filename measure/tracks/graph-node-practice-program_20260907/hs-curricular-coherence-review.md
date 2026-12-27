@@ -143,6 +143,28 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check conflicting work before skipping practice on 27 December
+
+In [Student progress](../../../outputs/hs-curriculum-review.html), select **Compare course decisions** after you enter the dates, standards and decisions. Select a course to see its entry checks. Read the latest warning beside each standard. The printed copy shows each current warning once.
+
+For example, a student has an IM3 mastery decision for F-IF.C.8. Later IM2 work on F-IF.C.8b shows a problem with exponential rates. Ask the student to express an annual factor as a monthly factor. For an annual factor of 1.12, the monthly factor is 1.12^(1/12). Ask why 12 monthly factors must give 1.12. If the decision is unknown, collect new work first. A blank record gives no evidence of an error.
+
+After help, ask for an independent answer on a different problem on another day. Review both parts of F-IF.C.8 before you use the whole standard. A later mastery decision on the part clears the current warning. The earlier review stays visible. The warning does not change the recorded decision, strand totals or MAP comparison.
+
+In **Tests and retakes**, open the scoring guide. Use **Check separately** for 13 IM1 lessons and 21 IM2 lessons. Each initial test and retake has a different follow-up for these lessons. Keep the solution private. Give no extra points.
+
+| Lesson | Check the missed step |
+|---|---|
+| IM1 9.3 | Ask how a large volunteer sample can give a biased result. |
+| IM1 10.1 | Ask for an example that satisfies the rule and disproves its converse. |
+| IM2 2.4 | Ask the student to justify equal diagonals by triangle congruence. |
+| IM2 5.6 | Check which arcs determine the angle at the intersection of two chords. Use half their sum for an interior intersection. |
+| IM2 8.2 | Ask the student to compare the function at x and −x. Check the graph symmetry. |
+
+For other lessons, select **Compare the Lesson … checkpoint**. Use the question only if it tests the same step. Return to the missed test method with new numbers. Use the original lesson checkpoint when you review work on that checkpoint.
+
+**Limits on placement.** The shared engine ignores an unscored review card when it combines evidence from approved equivalent skills. A dated failure still blocks older evidence. A partial answer with a decision to return to earlier work can schedule review of the tested skill. It gives no credit for its prerequisites. Conflicting direct results for one skill stop placement. Older estimates without a decision keep their previous behavior. These checks used local test cases with reviewed links. Keep automatic course transfer off.
+
 ### Find the first missed operation across courses on 27 December
 
 Use the answer to select a short check. Ask the student to show the work. A wrong choice can have more than one cause. If the student can do the step, give a new target problem. Keep the [prerequisite review](#review-draft-links-and-the-first-incorrect-operation-on-27-december) separate from the score.
@@ -944,7 +966,7 @@ Open **Tests and retakes**. Choose the initial form or the retake. Open the scor
 
 | Course | Where to look | What to check |
 |---|---|---|
-| IM1 and IM2 | **Check the method in Lesson …** | Compare the original checkpoint and its earlier steps with the written error. Use the independent question only if the methods match. |
+| IM1 and IM2 | **Check separately** or **Compare the Lesson … checkpoint** | Use the question on the key if it matches. Otherwise, compare the original checkpoint and its earlier steps with the written error. Use the independent question only if the methods match. |
 | IM3 | **Check the method** or **Check one step** | [Choose a check for any of the 67 objectives](#check-an-im3-method-before-or-after-a-test-on-27-december). For 18 objectives, check only the named step. |
 | AP Precalculus | **Related written checks** | Choose the operation in the written question. The same topic can have different questions on different days. |
 
