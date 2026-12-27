@@ -15,9 +15,9 @@
  * 7. Wrap results in student/teacher views via buildStudentProficiencyView / buildTeacherProficiencyView
  *
  * Exported queries:
- * - getObjectiveProficiency(studentId, objectiveId?): single objective result
- * - getStudentProficiencySummary(studentId): array of StudentProficiencyView
- * - getTeacherClassProficiency(classId): array of TeacherProficiencyView
+ * - getObjectiveProficiency(studentId, objectiveId?, now?): single objective result
+ * - getStudentProficiencySummary(studentId, now?): array of StudentProficiencyView
+ * - getTeacherClassProficiency(classId, now?): array of TeacherProficiencyView
  */
 
 import { internalQuery, type QueryCtx } from "./_generated/server";
@@ -78,6 +78,12 @@ function studentCards(ctx: QueryCtx, studentId: Id<"profiles">) {
   return ctx.db.query("srs_cards").withIndex("by_student", (q) => q.eq("studentId", studentId));
 }
 
+// A future due date schedules practice. It does not date the evidence.
+function availableAt(card: Doc<"srs_cards">, asOf: number) {
+  const last = card.lastReview === undefined ? card.createdAt : Date.parse(card.lastReview);
+  return last >= 0 && last <= asOf;
+}
+
 // A new confirmation can make a review due. Only work after confirmation can earn credit.
 export async function currentStudentReviewCards(
   ctx: QueryCtx,
@@ -85,7 +91,12 @@ export async function currentStudentReviewCards(
   asOf: number,
 ) {
   const cards = await studentCards(ctx, studentId).collect();
-  return confirmedReviewCards(ctx, studentId, withCanonicalVariants(cards), asOf);
+  return confirmedReviewCards(
+    ctx,
+    studentId,
+    withCanonicalVariants(cards.filter((card) => availableAt(card, asOf))),
+    asOf,
+  );
 }
 
 async function proficiencyHistory(
@@ -95,21 +106,32 @@ async function proficiencyHistory(
   rawReviews: Doc<"srs_review_log">[],
   asOf: number,
 ) {
-  const canonical = withCanonicalVariants(rawCards);
+  const canonical = withCanonicalVariants(rawCards.filter((card) => availableAt(card, asOf)));
   const first = await firstTeacherConfirmations(ctx, studentId, canonical, asOf);
+  const reviews = rawReviews.filter(
+    (review) =>
+      review.studentId === studentId &&
+      Number.isSafeInteger(review.reviewedAt) &&
+      review.reviewedAt >= 0 &&
+      review.reviewedAt <= asOf,
+  );
+  // A card with only later or invalid reviews is not an old card without a log.
+  const unavailable = new Set(rawReviews.map((review) => review.cardId));
+  for (const review of reviews) unavailable.delete(review.cardId);
   const confirmedAt = new Map<Id<"srs_cards">, number>();
   const cards = canonical.filter((card) => {
+    if (unavailable.has(card._id)) return false;
     const start = first.get(card.objectiveId);
     if (start === undefined) return true;
     confirmedAt.set(card._id, start);
     const last = card.lastReview ? Date.parse(card.lastReview) : card.createdAt;
-    return start <= last && last <= asOf;
+    return start <= last;
   });
-  const reviews = rawReviews.filter((review) => {
+  const eligibleReviews = reviews.filter((review) => {
     const start = confirmedAt.get(review.cardId);
-    return start === undefined || (start <= review.reviewedAt && review.reviewedAt <= asOf);
+    return start === undefined || start <= review.reviewedAt;
   });
-  return { cards, reviews };
+  return { cards, reviews: eligibleReviews };
 }
 
 async function studentProficiencyHistory(
@@ -484,18 +506,18 @@ async function studentVariants(ctx: QueryCtx, cards: readonly { variantKey: stri
 /**
  * Retrieves a single objective's proficiency for a student.
  * @param {QueryCtx} ctx - The query context
- * @param {{ studentId: string; objectiveId?: string }} args - The student ID and optional objective ID
+ * @param {{ studentId: string; objectiveId?: string; now?: number }} args - Student, optional objective and cutoff time
  * @returns {Promise<object>} Objective proficiency result with evidence and retention metrics
  */
 export async function getObjectiveProficiencyHandler(
   ctx: QueryCtx,
-  args: { studentId: string; objectiveId?: string },
+  args: { studentId: string; objectiveId?: string; now?: number },
 ) {
   const studentId = args.studentId as Id<"profiles">;
   const { cards, reviews } = await studentProficiencyHistory(
     ctx,
     studentId,
-    Number.MAX_SAFE_INTEGER,
+    args.now ?? Number.MAX_SAFE_INTEGER,
     500,
   );
   const objectiveId = args.objectiveId ?? "";
@@ -503,19 +525,26 @@ export async function getObjectiveProficiencyHandler(
   const selected = variants
     ? cards.filter((card) => variants.get(card.variantKey)?.includes(objectiveId))
     : cards;
-  return computeProficiencyForObjective(ctx, studentId, objectiveId, selected, reviews);
+  return computeProficiencyForObjective(
+    ctx,
+    studentId,
+    objectiveId,
+    cardsAtTime(selected, args.now),
+    reviews,
+  );
 }
 
 /**
  * Retrieves a single objective's proficiency for a student.
  * @param {QueryCtx} ctx - The query context
- * @param {{ studentId: string; objectiveId?: string }} args - The student ID and optional objective ID
+ * @param {{ studentId: string; objectiveId?: string; now?: number }} args - Student, optional objective and cutoff time
  * @returns {Promise<object>} Objective proficiency result with evidence and retention metrics
  */
 export const getObjectiveProficiency = internalQuery({
   args: {
     studentId: v.string(),
     objectiveId: v.optional(v.string()),
+    now: v.optional(v.number()),
   },
   handler: getObjectiveProficiencyHandler,
 });
@@ -596,6 +625,22 @@ async function computeProficiencyForObjective(
 }
 
 // A past interval describes the spacing of two reviews. Retention uses the time since the last review.
+function cardsAtTime(
+  objectiveCards: Parameters<typeof computeProficiencyForObjective>[3],
+  timestamp?: number,
+) {
+  if (timestamp === undefined) return objectiveCards;
+  return objectiveCards.map((card) => {
+    const lastReview = card.lastReview ? Date.parse(card.lastReview) : NaN;
+    return {
+      ...card,
+      elapsedDays: Number.isFinite(lastReview)
+        ? Math.max(0, (timestamp - lastReview) / 86_400_000)
+        : card.elapsedDays,
+    };
+  });
+}
+
 async function proficiencyAtReviewAndNow(
   ctx: QueryCtx,
   studentId: Id<"profiles">,
@@ -618,37 +663,28 @@ async function proficiencyAtReviewAndNow(
       return Number.isFinite(timestamp) ? Math.min(now, timestamp) : 0;
     }),
   );
-  const atTime = (timestamp: number) =>
-    objectiveCards.map((card) => {
-      const lastReview = card.lastReview ? Date.parse(card.lastReview) : NaN;
-      return {
-        ...card,
-        elapsedDays: Number.isFinite(lastReview)
-          ? Math.max(0, (timestamp - lastReview) / 86_400_000)
-          : card.elapsedDays,
-      };
-    });
-  const assessed = await evaluate(atTime(latestAssessment));
-  const current = latestAssessment === now ? assessed : await evaluate(atTime(now));
+  const assessed = await evaluate(cardsAtTime(objectiveCards, latestAssessment));
+  const current =
+    latestAssessment === now ? assessed : await evaluate(cardsAtTime(objectiveCards, now));
   return { assessed, current };
 }
 
 /**
  * Retrieves proficiency summary across all objectives for a student.
  * @param {QueryCtx} ctx - The query context
- * @param {{ studentId: string }} args - The student ID
+ * @param {{ studentId: string; now?: number }} args - Student and optional cutoff time
  * @returns {Promise<StudentProficiencyView[]>} Array of student proficiency views
  */
 export async function getStudentProficiencySummaryHandler(
   ctx: QueryCtx,
-  args: { studentId: string },
+  args: { studentId: string; now?: number },
 ): Promise<StudentProficiencyView[]> {
   const sid = args.studentId as Id<"profiles">;
 
   const { cards, reviews } = await studentProficiencyHistory(
     ctx,
     sid,
-    Number.MAX_SAFE_INTEGER,
+    args.now ?? Number.MAX_SAFE_INTEGER,
     500,
   );
   const variants = await studentVariants(ctx, cards);
@@ -657,7 +693,13 @@ export async function getStudentProficiencySummaryHandler(
     Array.from(objectiveIds, async (objectiveId) => {
       const selected = cards.filter((card) => variants.get(card.variantKey)?.includes(objectiveId));
       return buildStudentProficiencyView(
-        await computeProficiencyForObjective(ctx, sid, objectiveId, selected, reviews),
+        await computeProficiencyForObjective(
+          ctx,
+          sid,
+          objectiveId,
+          cardsAtTime(selected, args.now),
+          reviews,
+        ),
       );
     }),
   );
@@ -666,18 +708,18 @@ export async function getStudentProficiencySummaryHandler(
 /**
  * Retrieves proficiency summary across all objectives for a student.
  * @param {QueryCtx} ctx - The query context
- * @param {{ studentId: string }} args - The student ID
+ * @param {{ studentId: string; now?: number }} args - Student and optional cutoff time
  * @returns {Promise<StudentProficiencyView[]>} Array of student proficiency views
  */
 export const getStudentProficiencySummary = internalQuery({
-  args: { studentId: v.string() },
+  args: { studentId: v.string(), now: v.optional(v.number()) },
   handler: getStudentProficiencySummaryHandler,
 });
 
 /**
  * Retrieves teacher-facing proficiency data for all students in a class.
  * @param {QueryCtx} ctx - The query context
- * @param {{ classId: string }} args - The class ID
+ * @param {{ classId: string; now?: number }} args - Class and optional cutoff time
  * @returns {Promise<TeacherProficiencyView[]>} Array of teacher proficiency views with per-objective aggregates
  */
 export async function getTeacherClassProficiencyHandler(
@@ -734,7 +776,6 @@ export async function getTeacherClassProficiencyHandler(
       allStudentCards.set(card.studentId, existing);
     }
     for (const review of reviews) {
-      if (args.now !== undefined && review.reviewedAt > args.now) continue;
       const existing = allStudentReviews.get(review.studentId) ?? [];
       existing.push(review);
       allStudentReviews.set(review.studentId, existing);
@@ -819,11 +860,11 @@ export async function getTeacherClassProficiencyHandler(
 /**
  * Retrieves teacher-facing proficiency data for all students in a class.
  * @param {QueryCtx} ctx - The query context
- * @param {{ classId: string }} args - The class ID
+ * @param {{ classId: string; now?: number }} args - Class and optional cutoff time
  * @returns {Promise<TeacherProficiencyView[]>} Array of teacher proficiency views with per-objective aggregates
  */
 export const getTeacherClassProficiency = internalQuery({
-  args: { classId: v.string() },
+  args: { classId: v.string(), now: v.optional(v.number()) },
   handler: getTeacherClassProficiencyHandler,
 });
 
@@ -847,16 +888,9 @@ export async function getKnowledgeProficiencyInputs(
     [studentId],
     new Map([[studentId, canonicalCards]]),
   );
-  const validReviews = history.filter(
-    (review) =>
-      review.studentId === studentId &&
-      Number.isSafeInteger(review.reviewedAt) &&
-      review.reviewedAt >= 0 &&
-      review.reviewedAt <= now,
-  );
   // A teacher reset still affects proficiency. It is not a new scored observation.
   const scoredAt = new Map<Id<"srs_cards">, number>();
-  for (const { cardId, reviewedAt, evidence } of validReviews) {
+  for (const { cardId, reviewedAt, evidence } of history) {
     if (!("action" in evidence) && reviewedAt > (scoredAt.get(cardId) ?? -1))
       scoredAt.set(cardId, reviewedAt);
   }
@@ -869,7 +903,7 @@ export async function getKnowledgeProficiencyInputs(
         studentId,
         objectiveId,
         objectiveCards,
-        validReviews,
+        history,
         prefetched,
         now,
       );

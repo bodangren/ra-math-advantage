@@ -12,6 +12,7 @@ import { getStudentKnowledgeStateHandler } from "@/convex/student/knowledge_stat
 
 import { DefaultSrsToKstBridge } from "@math-platform/knowledge-space-core";
 import {
+  currentStudentReviewCards,
   getKnowledgeProficiencyInputs,
   getObjectiveProficiencyHandler,
   getStudentProficiencySummaryHandler,
@@ -707,4 +708,121 @@ it("keeps saved review cards for held, withdrawn and mismatched lessons out of s
   expect(await getStudentProficiencySummaryHandler(context([...cards, valid]), args)).toEqual(
     summary,
   );
+});
+
+it("counts only IM3 factoring evidence available at the review date", async () => {
+  const studentId = STUDENT_ID;
+  const objectiveId = credit.assigned["1.4-1"];
+  const now = Date.now();
+  const tomorrow = now + 86_400_000;
+  const variants = ["factoring-1", "factoring-2", "im3-factoring-3"].map((variantKey) => ({
+    variantKey,
+    objectiveIds: [objectiveId],
+  }));
+  for (const [when, logged, expected] of [
+    [[tomorrow, tomorrow, tomorrow], true, 0],
+    [[now, now, tomorrow], true, 2],
+    [[now, now, tomorrow], false, 2],
+    [[now, now, now], true, 3],
+    [[now, now, now], false, 3],
+  ] as const) {
+    const srsCards = when.map((time, index) =>
+      makeSrsCard({
+        _id: ("factor-" + index) as Id<"srs_cards">,
+        variantKey: variants[index].variantKey,
+        objectiveId,
+        lastReview: new Date(time).toISOString(),
+      }),
+    );
+    const srsReviewLogs = logged
+      ? srsCards.map((card, index) => ({
+          _id: ("score-" + index) as Id<"srs_review_log">,
+          _creationTime: when[index],
+          studentId,
+          cardId: card._id,
+          reviewedAt: when[index],
+          rating: "Good",
+          evidence: { baseRating: "Good" },
+          stateBefore: {},
+          stateAfter: {},
+        }))
+      : [];
+    const ctx = makeMockCtx({ variants, srsCards, srsReviewLogs }) as never;
+    const state = await getStudentKnowledgeStateHandler(ctx, { studentId });
+    expect
+      .soft(state.mastered.map((item) => item.nodeId))
+      .toEqual(expected === 3 ? [objectiveId] : []);
+    const teacher = await getTeacherClassProficiencyHandler(ctx, {
+      classId: "class",
+      studentIds: [studentId],
+      now,
+    });
+    expect.soft(teacher[0]?.classProficientCount ?? 0).toBe(Number(expected === 3));
+    const summary = await getStudentProficiencySummaryHandler(ctx, { studentId, now });
+    expect
+      .soft(summary[0]?.proficiencyLabel)
+      .toBe(expected === 3 ? "proficient" : expected ? "in_progress" : undefined);
+    const objective = await getObjectiveProficiencyHandler(ctx, { studentId, objectiveId, now });
+    expect.soft(objective.problemFamilyDetails).toHaveLength(expected);
+    expect.soft(objective.isProficient).toBe(expected === 3);
+    if (expected === 3) {
+      const later = { studentId, now: now + 365 * 86_400_000 };
+      const due = await getStudentProficiencySummaryHandler(ctx, later);
+      expect.soft(due[0]?.proficiencyLabel).toBe("in_progress");
+      const decayed = await getObjectiveProficiencyHandler(ctx, { ...later, objectiveId });
+      expect.soft(decayed.isProficient).toBe(false);
+      const undated = await getStudentProficiencySummaryHandler(ctx, { studentId });
+      expect.soft(undated[0]?.proficiencyLabel).toBe("proficient");
+    }
+  }
+});
+
+it("keeps upcoming IM3 practice but excludes future cards and review results", async () => {
+  const now = Date.now();
+  const tomorrow = new Date(now + 86_400_000).toISOString();
+  const objectiveId = credit.assigned["1.4-1"];
+  const available = makeSrsCard({
+    objectiveId,
+    variantKey: "factoring-1",
+    createdAt: now - 10,
+    lastReview: new Date(now).toISOString(),
+    dueDate: tomorrow,
+  });
+  const upcoming = makeSrsCard({
+    objectiveId,
+    variantKey: "factoring-2",
+    createdAt: now,
+    state: "new",
+    reps: 0,
+    lastReview: undefined,
+    dueDate: tomorrow,
+  });
+  const future = makeSrsCard({ objectiveId, variantKey: "factoring-3", lastReview: tomorrow });
+  const cards = [available, upcoming, future, { ...upcoming, createdAt: now + 1 }];
+  const ctx = makeMockCtx({ srsCards: cards }) as never;
+  expect(await currentStudentReviewCards(ctx, STUDENT_ID, now)).toEqual([available, upcoming]);
+});
+
+it("does not infer a legacy success when the only log for a card is after the cutoff", async () => {
+  const now = Date.now();
+  const objectiveId = credit.assigned["1.4-1"];
+  const variantKey = "factoring-1";
+  const card = makeSrsCard({ objectiveId, variantKey, lastReview: new Date(now).toISOString() });
+  const ctx = makeMockCtx({ variants: [{ variantKey, objectiveIds: [objectiveId] }] }) as never;
+  const result = await getKnowledgeProficiencyInputs(
+    ctx,
+    STUDENT_ID,
+    [card] as never,
+    [
+      {
+        studentId: STUDENT_ID,
+        cardId: card._id,
+        reviewedAt: now + 1,
+        rating: "Good",
+        evidence: { baseRating: "Good" },
+      },
+    ] as never,
+    now,
+  );
+  expect(result.current).toEqual([]);
 });
