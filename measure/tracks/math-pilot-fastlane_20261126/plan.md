@@ -302,6 +302,9 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 - [x] Show the IM3 lesson help form only when the student can use it. Check the assignment without calling a model. `d26451352`
 - [x] Keep the exact IM3 question if the session ends before the page loads. Check access before linking the student to an earlier IM2 lesson. `ae203765b`
 
+- [x] Give teachers access to the offline standards and MAP Growth report. Test the role and the download before release. Keep the report out of public assets. `70d0a2941` `d4c364030`
+- [~] Merge the 16 remote commits through `aabd3e6b7` with the unified app. Daniel approved this local merge only. Check lesson access and progress after the merge. Wait for track closeout before the push.
+
 ## Phase P5: AP Precalculus import and Stage B deployment
 
 Start after the Stage A milestone. Use `math-app-course-precalc_20261114` FR-1 through FR-7 for the import.

@@ -847,3 +847,11 @@ This checkpoint covers the local migration. The production backend, school domai
 The glossary shipped in the shared local build before the P2 checkpoint. The comparison with the P1 baseline includes 15 glossary paths. No glossary code changed after the full run. All six interface tests and 15 study tests passed. All 76 original IM3 entries retain their original fields in order. The [review sheet](./glossary-review.csv) at `d2e5187b4` matches the current export. The 1,236 entries have unique slugs. IM1 has 408 entries, IM2 has 367, IM3 has 228 and AP Precalculus has 233. All Chinese terms have status `unchecked`.
 
 Open the glossary. Select a course and search for a term. Compare its English definition and Chinese term with the sheet. A Chinese speaker must check the translations before the team changes their status.
+
+### Teacher download on 28 December
+
+All four teacher dashboards now offer **Standards and MAP Growth**. Download the file. Open it in a browser. Use **Student progress** for individual standards and strands. Use **Score comparison** for dated, anonymous decisions and the matching Integrated Math course test. The report contains teacher keys. Keep it private.
+
+Tests at `70d0a2941` failed for a missing route and four missing links. At `d4c364030`, all 166 focused tests passed. Formatting, lint, the type check, the release build and the project checks passed. The report was in the Worker only. The local Worker returned 401 without a login. All 14 student sign-in destinations passed.
+
+In local Chrome, a synthetic teacher downloaded a byte-identical file and opened both views offline. A student received 403. Five report tests covered all 12 Integrated Math test areas, overall results, dates, exclusions and strand summaries. The report shows the curriculum review candidate. It does not synchronize class records. No school records were used. The checks establish no school correlation.

@@ -492,6 +492,8 @@ Dependencies:
    Link: [./tracks/ui-ux-review_20261223/](./tracks/ui-ux-review_20261223/)
 
 - [~] **Track: Math Pilot Fast Lane** — **IN PROGRESS** (PM 2026-11-26)
+   Work in progress. Merge the 16 remote commits into the local branch. Daniel approved this one local merge on 28 December. Keep the unified course paths.
+   Teachers can [download the offline report](./tracks/math-pilot-fastlane_20261126/evidence.md#teacher-download-on-28-december) from each course dashboard. The report requires anonymous records.
    The [P2 local checks](./tracks/math-pilot-fastlane_20261126/evidence.md#p2-local-checkpoint-on-28-december) passed. School deployment remains open.
    The [P3 export](./tracks/math-pilot-fastlane_20261126/glossary-review.csv) matches all 1,236 entries. The Chinese terms still need review.
    The [four-course verification](./tracks/math-pilot-fastlane_20261126/evidence.md#direct-entry-and-correction-on-28-december) covers all 138 prerequisite sets. Chrome saved and reloaded 414 forms with 1,221 fields. Each course passed the student correction and teacher review check. The graph resolves 312 IM2 links to 46 existing standards. The links remain drafts. The inventory extractor writes proposals separately. Production deployment and independent curriculum review remain open.
