@@ -18,7 +18,12 @@ export function createHarness() {
         configure?: (query: { eq: (field: string, value: unknown) => unknown }) => unknown,
       ) => {
         const filters = new Map<string, unknown>();
+        const ceilings = new Map<string, number>();
         const query = {
+          lte(field: string, value: number) {
+            ceilings.set(field, value);
+            return query;
+          },
           eq(field: string, value: unknown) {
             filters.set(field, value);
             return query;
@@ -26,8 +31,10 @@ export function createHarness() {
         };
         configure?.(query);
         const matches = () =>
-          (rows[table] ?? []).filter((row) =>
-            [...filters].every(([key, value]) => row[key] === value),
+          (rows[table] ?? []).filter(
+            (row) =>
+              [...ceilings].every(([key, value]) => Number(row[key]) <= value) &&
+              [...filters].every(([key, value]) => row[key] === value),
           );
         return {
           order: () => ({

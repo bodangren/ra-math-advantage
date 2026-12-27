@@ -7,6 +7,7 @@ import { seedPrecalc } from "@/convex/seed/precalc/index";
 import {
   getPracticeIndex,
   getTeacherData,
+  getTeacherTopicProgress,
   getLesson,
   getTransferPractice,
   submitTransferPractice,
@@ -177,4 +178,25 @@ it("opens all topics and their real practice links without matching an IM3 unit"
         row.transferReview && checks.has(row.transferReview.row),
     ),
   ).toBe(true);
+  const progress = () =>
+    Reflect.get(getTeacherTopicProgress, "_handler")(ctx, { teacherId, learnerId });
+  const initial = await progress();
+  expect(initial.topics).toHaveLength(58);
+  expect(initial.topics[0].reflection).toBe("Not started");
+  const phaseId = rows.phase_versions.find((p) => p.phaseType === "reflection")!._id;
+  const id = await db.insert("lesson_responses", {
+    learnerId,
+    phaseId,
+    response: "private reflection",
+    createdAt: Date.now() - 1,
+  });
+  const submitted = await progress();
+  expect(submitted.topics).toContainEqual(expect.objectContaining({ reflection: "Submitted" }));
+  expect(JSON.stringify(submitted)).not.toContain("private reflection");
+  await db.patch(id, { score: 0, maxScore: 1 });
+  expect((await progress()).topics).toContainEqual(
+    expect.objectContaining({ reflection: "Reviewed" }),
+  );
+  await db.patch(classId, { courseKey: "im3" });
+  await expect(progress()).rejects.toThrow("Forbidden");
 });

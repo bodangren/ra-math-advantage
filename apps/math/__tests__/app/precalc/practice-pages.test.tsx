@@ -1,6 +1,7 @@
 import { it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { getFunctionName } from "convex/server";
+import TeacherResponses from "@/app/teacher/[course]/review/gradebook/[student]/page";
 import Practice from "@/app/student/[course]/assessments/page";
 import Modeling from "@/app/student/[course]/modeling/page";
 import TeacherForms from "@/app/teacher/[course]/assessments/page";
@@ -69,4 +70,36 @@ it("only displays questions for student modeling and blocks test keys and retake
     await expect(
       page({ ...route, searchParams: Promise.resolve({ unit: "2", view: "key", form: "retake" }) }),
     ).rejects.toThrow("Unknown course");
+});
+
+it("opens reflection status separately from grades and protects the teacher route", async () => {
+  const params = Promise.resolve({ course: "precalc", student: "learner" });
+  const searchParams = Promise.resolve({ progress: "1" });
+  access.mockResolvedValue({ courseKey: "precalc", claims: { sub: "teacher" } });
+  query.mockResolvedValue({
+    name: "Lee",
+    username: "lee",
+    topics: [{ topic: "3.1", title: "Angles", reflection: "Reviewed" }],
+  });
+  const page = renderToStaticMarkup(await TeacherResponses({ params, searchParams }));
+  expect(access).toHaveBeenLastCalledWith(
+    "teacher",
+    params,
+    "/teacher/precalc/review/gradebook/learner",
+  );
+  expect(getFunctionName(query.mock.lastCall![0])).toBe("precalc/course:getTeacherTopicProgress");
+  expect(query.mock.lastCall![1]).toEqual({ teacherId: "teacher", learnerId: "learner" });
+  expect(page).toContain("Angles");
+  expect(page).toContain("Reviewed");
+  expect(page).toContain("/teacher/precalc/students/learner/competency");
+  expect(page).toContain("/teacher/precalc/review/gradebook/learner?practice=1");
+  query.mockRejectedValueOnce(new Error("Forbidden"));
+  expect(renderToStaticMarkup(await TeacherResponses({ params, searchParams }))).toContain(
+    'role="alert"',
+  );
+  await expect(
+    TeacherResponses({ params, searchParams: Promise.resolve({ progress: "1", practice: "1" }) }),
+  ).rejects.toThrow("Unknown course");
+  access.mockResolvedValue({ courseKey: "im1", claims: { sub: "teacher" } });
+  await expect(TeacherResponses({ params, searchParams })).rejects.toThrow("Unknown course");
 });

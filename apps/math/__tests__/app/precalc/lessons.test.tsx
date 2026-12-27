@@ -4,7 +4,9 @@ import { expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createHarness } from "../../convex/precalc/lesson-seed-harness";
 import { seedPrecalc } from "@/convex/seed/precalc/index";
-import { getLesson, getTransferPractice } from "@/convex/precalc/course";
+import PracticeChecks from "@/app/student/[course]/assessments/page";
+import * as evidence from "@/convex/precalc/learningEvidence";
+import { getLesson, getTransferPractice, getPracticeIndex } from "@/convex/precalc/course";
 import PrecalcLesson from "@/components/precalc/Lesson";
 import TransferPage from "@/app/student/[course]/lesson/[lessonSlug]/checks/[row]/page";
 const { query, access } = vi.hoisted(() => ({ query: vi.fn(), access: vi.fn() }));
@@ -49,6 +51,10 @@ it("renders the imported topics and opens their independent checks under the AP 
   access.mockResolvedValue({ claims: { sub: learnerId }, courseKey: "precalc" });
   query.mockImplementation((ref, args) => {
     const name = getFunctionName(ref);
+    if (name === "precalc/course:getPracticeIndex")
+      return Reflect.get(getPracticeIndex, "_handler")({ db }, args);
+    if (name.startsWith("precalc/learningEvidence:") && name.endsWith("KnowledgeState"))
+      return Reflect.get(Reflect.get(evidence, name.split(":")[1]), "_handler")({ db }, args);
     if (name === "precalc/course:getLesson")
       return Reflect.get(getLesson, "_handler")({ db }, args);
     if (name === "precalc/course:getTransferPractice")
@@ -57,10 +63,27 @@ it("renders the imported topics and opens their independent checks under the AP 
     if (name === "precalc/activities:getApprovedPrecalculusPilot") return Promise.resolve([]);
     return Promise.resolve(null);
   });
+  const index = renderToStaticMarkup(
+    await PracticeChecks({
+      params: Promise.resolve({ course: "precalc" }),
+      searchParams: Promise.resolve({}),
+    }),
+  );
+  const targets = [...index.matchAll(/href="\/student\/precalc\/lesson\/(\d+\.\d+)#([^"]+)"/g)];
+  expect(targets).toHaveLength(17 * 3);
+  expect(new Set(targets.map(([, , fragment]) => fragment)).size).toBe(17 * 3);
+  expect(index).toContain("teacher confirmation");
+  let checked = 0;
   const links = new Map<string, string>();
   for (const item of rows.lessons) {
     const lessonSlug = String(item.slug);
     const markup = renderToStaticMarkup(await PrecalcLesson({ learnerId, lessonSlug }));
+    expect(markup).toContain("/student/precalc/assessments");
+    for (const [, topic, fragment] of targets)
+      if (topic === item.unitNumber + "." + item.orderIndex) {
+        checked++;
+        expect(markup.includes('id="' + fragment + '"'), fragment).toBe(true);
+      }
     expect(markup).toContain("/student/precalc/lesson?view=history");
     expect(markup).toContain("/glossary?course=precalc");
     expect(markup).toContain('lang="zh-Hans"');
@@ -71,6 +94,7 @@ it("renders the imported topics and opens their independent checks under the AP 
     ))
       links.set(row, topic);
   }
+  expect(checked).toBe(targets.length);
   expect(rows.lessons).toHaveLength(58);
   expect(links.size).toBe(
     rows.activities.filter((a) => a.componentKey === "precalculus-transfer").length,
@@ -87,3 +111,15 @@ it("renders the imported topics and opens their independent checks under the AP 
     "Lesson not found",
   );
 }, 30000);
+
+it("serves every diagram linked by the AP lessons", async () => {
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const directory = "convex/seed/precalc";
+  const names = new Set<string>();
+  for (const file of readdirSync(directory).filter((name) => name.startsWith("seed_lesson_"))) {
+    const source = readFileSync(directory + "/" + file, "utf8");
+    for (const path of source.match(/\/[\w-]+\.svg/g) ?? []) names.add(path);
+  }
+  expect(names.size).toBe(9);
+  for (const path of names) expect(readFileSync("public" + path, "utf8")).toContain("<svg");
+});

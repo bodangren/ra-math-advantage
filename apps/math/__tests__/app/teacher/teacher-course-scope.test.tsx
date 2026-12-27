@@ -224,3 +224,25 @@ it("returns from a preview to the class that the teacher selected", async () => 
     lessonSlug,
   });
 });
+
+it.each(["precalc", "im1", "im2", "im3"] as const)(
+  "only links AP reflections from the AP gradebook (%s)",
+  async (course) => {
+    mocks.courses.mockResolvedValue([getCourse(course)]);
+    mocks.query.mockResolvedValueOnce({
+      classes: [],
+      lessons: [],
+      rows: [{ studentId: "s1", displayName: "Sam", username: "sam", cells: [] }],
+    });
+    render(await Gradebook({ searchParams: Promise.resolve({ course }) }));
+    const gradebook = screen.queryByRole("link", { name: "AP Precalculus gradebook" });
+    const progress = screen.queryByRole("link", { name: "Topic progress for Sam" });
+    if (course === "precalc") {
+      expect(gradebook).toHaveAttribute("href", "/teacher/precalc/review/gradebook");
+      expect(progress).toHaveAttribute("href", "/teacher/precalc/review/gradebook/s1?progress=1");
+    } else {
+      expect(gradebook).not.toBeInTheDocument();
+      expect(progress).not.toBeInTheDocument();
+    }
+  },
+);
