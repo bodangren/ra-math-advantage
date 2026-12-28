@@ -1,9 +1,32 @@
 "use client";
-import { useRef, useState } from "react";
+import { createContext, useContext, useRef, useState, type ReactNode } from "react";
 import { AnswerFields, useFormReady } from "@/components/student/AnswerFields";
 import type { Stage, publicFields } from "@/lib/practice/prerequisite-fields";
 
-type Saved = { answers: string[]; correct: boolean[] };
+type Result = { answers: string[]; correct: boolean[]; submittedAt: number };
+type Saved = Result & { stage: Stage };
+type Results = Partial<Record<Stage, Result>>;
+const StepResults = createContext<{
+  results: Results;
+  update: (stage: Stage, result?: Result) => void;
+} | null>(null);
+
+export function PrerequisiteSet({ prior, children }: { prior: Saved[]; children: ReactNode }) {
+  const [results, setResults] = useState<Results>(() =>
+    Object.fromEntries(prior.map((row) => [row.stage, row])),
+  );
+  function update(stage: Stage, result?: Result) {
+    setResults((current) => ({ ...current, [stage]: result }));
+  }
+  return (
+    <StepResults.Provider value={{ results, update }}>
+      <article className="space-y-5 rounded-xl border bg-card p-5 leading-relaxed">
+        {children}
+      </article>
+    </StepResults.Provider>
+  );
+}
+
 export function PrerequisiteCheck({
   studentId,
   courseKey,
@@ -13,7 +36,6 @@ export function PrerequisiteCheck({
   canSubmit,
   returnHref,
   returnLabel,
-  prior,
 }: {
   studentId: string;
   courseKey: string;
@@ -23,30 +45,33 @@ export function PrerequisiteCheck({
   canSubmit: boolean;
   returnHref: string;
   returnLabel: string;
-  prior?: Saved;
 }) {
   const ready = useFormReady();
-  const [answers, setAnswers] = useState(() => prior?.answers ?? fields.map(() => ""));
-  const [correct, setCorrect] = useState(prior?.correct);
+  const { results, update } = useContext(StepResults)!;
+  const { correct, submittedAt } = results[stage] ?? {};
+  const [answers, setAnswers] = useState(() => results[stage]?.answers ?? fields.map(() => ""));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
   const request = useRef<string | null>(null);
-  function change(index: number, value: string) {
-    setAnswers(answers.map((old, i) => (i === index ? value : old)));
-    setCorrect(undefined);
+  function edit(values: string[]) {
+    setAnswers(values);
+    if (correct) update(stage);
     request.current = null;
     setError(false);
   }
   const success = correct?.every(Boolean);
+  const checked = results.check?.correct.every(Boolean);
+  const practiced = results.practice?.correct.every(Boolean);
   const id = pair.replace(">", "-");
   const action = "inline-flex min-h-11 items-center text-primary underline underline-offset-4";
-  const next = !success
-    ? { href: "#check-" + id, label: "Check the earlier step again" }
-    : stage === "check"
-      ? { href: "#practice-" + id, label: "Try the practice question" }
-      : stage === "practice"
-        ? { href: "#retry-" + id, label: "Try the lesson skill again" }
-        : { href: returnHref, label: returnLabel };
+  const next =
+    !success && !checked
+      ? { href: "#check-" + id, label: "Check the earlier step again" }
+      : stage === "check" || !success
+        ? { href: "#practice-" + id, label: "Try the practice question" }
+        : stage === "practice"
+          ? { href: "#retry-" + id, label: "Try the lesson skill again" }
+          : { href: returnHref, label: returnLabel };
   function reviewExample() {
     const example = document.getElementById("example-" + id);
     if (example instanceof HTMLDetailsElement) {
@@ -71,7 +96,7 @@ export function PrerequisiteCheck({
           });
           if (!response.ok) throw Error();
           const result = await response.json();
-          setCorrect(result.correct);
+          update(stage, { ...result, answers });
         } catch {
           setError(true);
         } finally {
@@ -82,7 +107,7 @@ export function PrerequisiteCheck({
       <AnswerFields
         fields={fields}
         answers={answers}
-        change={change}
+        change={(index, value) => edit(answers.map((old, i) => (i === index ? value : old)))}
         correct={correct}
         busy={!canSubmit || !ready || busy}
       />
@@ -99,6 +124,11 @@ export function PrerequisiteCheck({
         {correct && (
           <>
             {correct.filter(Boolean).length} of {correct.length} correct.
+            {submittedAt !== undefined && (
+              <span className="block text-sm text-muted-foreground">
+                Saved {new Date(submittedAt).toISOString().slice(0, 16).replace("T", " ")} UTC
+              </span>
+            )}
           </>
         )}
       </p>
@@ -111,11 +141,43 @@ export function PrerequisiteCheck({
             </button>
             <p>Then correct the marked steps.</p>
           </>
+        ) : !success && checked && practiced ? (
+          <div className="flex flex-wrap gap-x-5">
+            <button
+              type="button"
+              className={action}
+              onClick={(event) =>
+                event.currentTarget.form
+                  ?.querySelector<HTMLElement>('[aria-invalid="true"]')
+                  ?.focus()
+              }
+            >
+              Correct the marked answer
+            </button>
+            <a className={action} href={"#check-" + id}>
+              Review the earlier step
+            </a>
+          </div>
         ) : (
           <a href={next.href} className={action}>
             {next.label}
           </a>
         ))}
+      {canSubmit && correct && (
+        <div>
+          <button
+            type="button"
+            className={action}
+            disabled={!ready}
+            onClick={(event) => {
+              edit(fields.map(() => ""));
+              event.currentTarget.form?.querySelector<HTMLElement>("input, select")?.focus();
+            }}
+          >
+            Try this question again
+          </button>
+        </div>
+      )}
       {error && (
         <p role="alert">Could not save. Check that you are in an active course. Then try again.</p>
       )}

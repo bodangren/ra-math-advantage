@@ -460,6 +460,64 @@ it("shows saved answers without editable controls for a completed target course"
   expect(screen.getByDisplayValue("9")).toBeDisabled();
   expect(screen.getByText(/2 of 3 correct/)).toBeInTheDocument();
   expect(screen.queryByRole("button", { name: "Check answers" })).toBeNull();
+  expect(screen.queryByRole("button", { name: "Try this question again" })).toBeNull();
+});
+
+it("dates each saved answer and starts a blank attempt only for the selected question", async () => {
+  access.mockResolvedValue([{ courseKey: "im2", status: "active" }]);
+  const pair = "448>530";
+  const saved = Date.UTC(2026, 11, 22, 23, 55);
+  prior.mockResolvedValueOnce({
+    canSubmit: true,
+    results: [
+      { pair, stage: "check", correct: [true, true], answers: ["39", "78"], submittedAt: saved },
+      {
+        pair,
+        stage: "retry",
+        correct: [true, true, true, true],
+        answers: ["12", "51", "51", "102"],
+        submittedAt: saved + 60000,
+      },
+    ],
+  });
+  const send = vi
+    .fn()
+    .mockImplementation(async () =>
+      Response.json({ correct: [true, true, true, true], submittedAt: saved + 3600000 }),
+    );
+  vi.stubGlobal("fetch", send);
+  const { container } = render(await openSelection("im2", { pair: "448-530" }));
+  const forms = container.querySelectorAll("form");
+  const retry = within(forms[2]);
+  expect(retry.getByText(/2026-12-22 23:56 UTC/)).toBeInTheDocument();
+  for (let i = 0; i < 2; i++) {
+    fireEvent.click(retry.getByRole("button", { name: "Try this question again" }));
+    const fields = retry.getAllByRole("textbox");
+    expect(fields[0]).toHaveFocus();
+    expect(retry.queryByText(/of 4 correct/)).toBeNull();
+    expect(within(forms[0]).getByDisplayValue("78")).toBeInTheDocument();
+    expect(within(forms[0]).getByText(/2026-12-22 23:55 UTC/)).toBeInTheDocument();
+    expect(send).toHaveBeenCalledTimes(i);
+    fields.forEach((field, index) => {
+      expect(field).toHaveValue("");
+      fireEvent.change(field, { target: { value: ["12", "51", "51", "102"][index] } });
+    });
+    fireEvent.click(retry.getByRole("button", { name: "Check answers" }));
+    await retry.findByText(/2026-12-23 00:55 UTC/);
+    expect(
+      retry.getByRole("link", { name: "Return to the original question" }),
+    ).toBeInTheDocument();
+  }
+  expect(send).toHaveBeenCalledTimes(2);
+  const attempts = send.mock.calls.map(([, options]) => JSON.parse(options.body));
+  expect(attempts[0]).toMatchObject({
+    pair,
+    stage: "retry",
+    courseKey: "im2",
+    answers: ["12", "51", "51", "102"],
+  });
+  expect(attempts[0].attemptId).not.toBe(attempts[1].attemptId);
+  expect(screen.queryByText(/mastered/i)).toBeNull();
 });
 
 it("retains answers and resends the same request after a failed save", async () => {
@@ -622,4 +680,74 @@ it("allows direct entry and guides saved work in the same pair without granting 
     "/student/im2/lesson/module-7-lesson-6#checkpoint",
   );
   expect(screen.queryByText(/mastered/i)).toBeNull();
+});
+
+it("uses saved checks for each pair separately when two pairs share the same target", async () => {
+  access.mockResolvedValue([{ courseKey: "im2", status: "active" }]);
+  const retry = {
+    stage: "retry",
+    answers: ["4", "0", "4", "0"],
+    correct: [true, false, true, false],
+  };
+  prior.mockResolvedValueOnce({
+    canSubmit: true,
+    results: [
+      { pair: "678>677", stage: "check", answers: ["3", "2"], correct: [true, true] },
+      { pair: "678>677", stage: "practice", answers: ["-3", "2"], correct: [true, true] },
+      { pair: "678>677", ...retry },
+      { pair: "680>677", stage: "check", answers: ["7", "14"], correct: [true, true] },
+      { pair: "680>677", stage: "practice", answers: ["10", "10"], correct: [true, false] },
+      { pair: "680>677", ...retry },
+    ],
+  });
+  render(await page("im2", "module-10-lesson-6"));
+  const target = within(document.getElementById("retry-678-677")!);
+  const practice = within(document.getElementById("retry-680-677")!);
+  expect(practice.getByRole("link", { name: "Try the practice question" })).toHaveAttribute(
+    "href",
+    "#practice-680-677",
+  );
+  expect(practice.queryByRole("button", { name: "Correct the marked answer" })).toBeNull();
+  expect(target.getByRole("link", { name: "Review the earlier step" })).toHaveAttribute(
+    "href",
+    "#check-678-677",
+  );
+  fireEvent.click(target.getByRole("button", { name: "Correct the marked answer" }));
+  expect(target.getByRole("textbox", { name: "Product coefficient of √2" })).toHaveFocus();
+});
+
+it("updates the missed target guidance as the student passes each earlier question", async () => {
+  access.mockResolvedValue([{ courseKey: "im2", status: "active" }]);
+  const send = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json({ correct: [true, false] }))
+    .mockResolvedValueOnce(Response.json({ correct: [true, true] }))
+    .mockResolvedValueOnce(Response.json({ correct: [true, true] }));
+  vi.stubGlobal("fetch", send);
+  render(await openSelection("im2", { pair: "230-655" }));
+  const check = within(document.getElementById("check-230-655")!);
+  const practice = within(document.getElementById("practice-230-655")!);
+  const target = within(document.getElementById("retry-230-655")!);
+  function submit(section: typeof target, values: string[]) {
+    section.getAllByRole("textbox").forEach((field, i) => {
+      fireEvent.change(field, { target: { value: values[i] } });
+    });
+    fireEvent.click(section.getByRole("button", { name: "Check answers" }));
+  }
+  submit(target, ["3", "0"]);
+  const earlier = await target.findByRole("link", { name: "Check the earlier step again" });
+  expect(earlier).toHaveAttribute("href", "#check-230-655");
+  submit(check, ["2", "4"]);
+  expect(await target.findByRole("link", { name: "Try the practice question" })).toHaveAttribute(
+    "href",
+    "#practice-230-655",
+  );
+  submit(practice, ["6", "-2"]);
+  fireEvent.click(await target.findByRole("button", { name: "Correct the marked answer" }));
+  expect(target.getByRole("textbox", { name: "Solution y" })).toHaveFocus();
+  expect(target.getByRole("link", { name: "Review the earlier step" })).toHaveAttribute(
+    "href",
+    "#check-230-655",
+  );
+  expect(send).toHaveBeenCalledTimes(3);
 });

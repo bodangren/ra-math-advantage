@@ -1,4 +1,4 @@
-import { PrerequisiteCheck } from "@/components/courses/PrerequisiteCheck";
+import { PrerequisiteCheck, PrerequisiteSet } from "@/components/courses/PrerequisiteCheck";
 import { publicFields, type Stage } from "@/lib/practice/prerequisite-fields";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { PrerequisitePrompt as Prompt } from "@/components/courses/PrerequisitePrompt";
@@ -102,7 +102,13 @@ export default async function Prerequisites({
     }));
   const saved: {
     canSubmit: boolean;
-    results: { pair: string; stage: Stage; answers: string[]; correct: boolean[] }[];
+    results: {
+      pair: string;
+      stage: Stage;
+      answers: string[];
+      correct: boolean[];
+      submittedAt: number;
+    }[];
   } | null = lesson
     ? await fetchInternalQuery(internal.study.getPrerequisiteAnswers, {
         userId: claims.sub,
@@ -113,7 +119,6 @@ export default async function Prerequisites({
   if (lesson && !saved) notFound();
   function checkAnswers(from: number, to: number, stage: Stage) {
     const pair = from + ">" + to;
-    const prior = saved?.results.find((row) => row.pair === pair && row.stage === stage);
     return (
       <PrerequisiteCheck
         key={claims.sub + pair + stage}
@@ -131,7 +136,6 @@ export default async function Prerequisites({
               ? "Return to the original question"
               : "Return to the lesson"
         }
-        prior={prior}
       />
     );
   }
@@ -192,9 +196,9 @@ export default async function Prerequisites({
         <>
           {items.map(
             ({ from, to, earlier, skill, title, check, example, steps, practice, retry }) => (
-              <article
-                key={`${from}-${to}`}
-                className="space-y-5 rounded-xl border bg-card p-5 leading-relaxed"
+              <PrerequisiteSet
+                key={`${claims.sub}:${from}-${to}`}
+                prior={saved?.results.filter((row) => row.pair === from + ">" + to) ?? []}
               >
                 <header>
                   <h2 className="font-display text-xl font-semibold">{title}</h2>
@@ -257,7 +261,7 @@ export default async function Prerequisites({
                   <Prompt question={retry} />
                   {checkAnswers(from, to, "retry")}
                 </section>
-              </article>
+              </PrerequisiteSet>
             ),
           )}
           <Link href={returnHref} className={linkStyle}>
