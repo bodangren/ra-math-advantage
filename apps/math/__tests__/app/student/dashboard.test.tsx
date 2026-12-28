@@ -430,12 +430,34 @@ it("switches courses and shows only assigned IM2 work without IM3 links", async 
   expect(container.querySelector('a[href*="module-1-lesson-1"]')).toBeNull();
 });
 
-it("opens IM1 checkpoint practice from the selected dashboard", async () => {
+it("opens IM1 checkpoint practice and later lessons without requiring the first lesson", async () => {
   const { enrolledCourses } = await import("@/lib/courses/catalog");
   const { getCourse } = await import("@/lib/courses/registry");
   vi.mocked(enrolledCourses).mockResolvedValueOnce([getCourse("im1")]);
+  const { fetchInternalQuery } = await import("@/lib/convex/server");
+  vi.mocked(fetchInternalQuery).mockResolvedValueOnce([
+    {
+      unitNumber: 1,
+      unitTitle: "Unit 1",
+      lessons: ["Numerical Expressions", "Algebraic Expressions"].map((title, index) => ({
+        id: String(index),
+        title,
+        unitNumber: 1,
+        slug: `module-1-lesson-${index + 1}`,
+        totalPhases: 5,
+        completedPhases: 0,
+        progressPercentage: 0,
+      })),
+    },
+  ]);
   const { default: DashboardPage } = await import("@/app/student/dashboard/page");
   render(await DashboardPage());
+  expect(screen.getByRole("link", { name: /Lesson 1.2 Algebraic Expressions/ })).toHaveAttribute(
+    "href",
+    "/student/im1/lesson/module-1-lesson-2",
+  );
+  expect(screen.queryByText(/Finish lesson 1.1 first/)).toBeNull();
+  expect(screen.getByText("0 of 2 lessons complete")).toBeVisible();
   expect(screen.getByRole("link", { name: "Practice checkpoints" })).toHaveAttribute(
     "href",
     "/student/im1/practice",

@@ -139,7 +139,8 @@ export function buildStudentDashboardViewModel(
         isLocked: lockedBy !== undefined,
         lockedBy,
       });
-      if (lesson.unitNumber !== 0) {
+      // IM1 students can open any published course lesson directly.
+      if (courseKey !== "im1" && lesson.unitNumber !== 0) {
         previousIncompleteLesson =
           lesson.completedPhases >= lesson.totalPhases
             ? undefined

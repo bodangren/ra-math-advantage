@@ -67,6 +67,26 @@ describe("direct lesson entry", () => {
     return buildStudentDashboardViewModel(publishedUnits(progressRows));
   }
 
+  it("opens published IM1 lessons across units without assigning or completing them", () => {
+    const units = publishedUnits([]);
+    const first = units[0].lessons[0];
+    units.unshift({
+      unitNumber: 0,
+      unitTitle: "Class lessons",
+      lessons: [{ ...first, id: "custom", unitNumber: 0, slug: "custom" }],
+    });
+    units[1].lessons.push({ ...first, id: "draft", totalPhases: 0 });
+    const vm = buildStudentDashboardViewModel(units, "im1");
+    const lessons = vm.units.flatMap((unit) => unit.lessons);
+    expect(lessons.map((lesson) => lesson.slug)).toEqual(["first", "other", "selected", "later"]);
+    for (const lesson of lessons) {
+      expect(lesson.isLocked).toBe(false);
+      expect(lesson.isAssigned).toBeFalsy();
+    }
+    expect(vm.continueUrl).toBe("/student/im1/lesson/first");
+    expect(vm.summary).toMatchObject({ completedLessons: 0, inProgressLessons: 0 });
+  });
+
   it("opens an assigned later lesson without passing earlier lessons or unlocking the next", () => {
     const units = publishedUnits([]);
     units[1].lessons[0].isAssigned = true;

@@ -34,8 +34,10 @@ it.each(COURSES.filter((c) => c.courseKey !== "im3"))(
     const node = projectApprovedReadinessGraph(graph).nodes.find(
       (n) => members.has(n.id) && n.metadata.course === courseKey,
     );
+    if (courseKey === "im1") expect(node).toBeDefined();
     const ready = node ? [{ nodeId: node.id, title: node.title, state: "ready" }] : [];
     const slug = node && `module-${node.metadata.module}-lesson-${node.metadata.lesson}`;
+    const progress = { totalPhases: 5, completedPhases: 0, progressPercentage: 0 };
     mocks.query.mockImplementation(async (ref, args) => {
       if (ref === "misses") return [];
       if (ref === "lessons" && node)
@@ -45,14 +47,19 @@ it.each(COURSES.filter((c) => c.courseKey !== "im3"))(
             unitTitle: "Unit",
             lessons: [
               {
+                ...progress,
+                id: "first",
+                unitNumber: 1,
+                title: "First",
+                slug: "module-1-lesson-1",
+              },
+              {
+                ...progress,
                 id: "lesson",
                 unitNumber: Number(node.metadata.module),
                 title: "Title",
                 slug,
-                isAssigned: true,
-                totalPhases: 5,
-                completedPhases: 0,
-                progressPercentage: 0,
+                isAssigned: courseKey !== "im1",
               },
             ],
           },
