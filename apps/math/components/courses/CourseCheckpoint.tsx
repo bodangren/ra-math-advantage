@@ -91,12 +91,12 @@ export function CourseCheckpoint({
 }: {
   lesson: Lesson;
   initial: CheckpointState;
-  practice?: { href: string; check?: { prompt: string; title: string; href: string } };
+  practice?: { href: string; checks: { prompt: string; title: string; href: string }[] };
 }) {
   const ready = useFormReady();
   const [state, setState] = useState(initial);
   // A hint changes the feedback, but the saved step keeps its original prompt.
-  const earlier = practice?.check?.prompt === state.prompt ? practice.check : undefined;
+  const earlier = practice?.checks.find((check) => check.prompt === state.prompt);
   const [answer, setAnswer] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");

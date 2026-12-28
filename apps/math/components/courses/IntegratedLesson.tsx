@@ -50,21 +50,25 @@ type Notes = {
 };
 
 // Optional practice can check the same operation without changing the saved source.
-function earlierCheck(
+function earlierChecks(
   course: IntegratedKey,
   target: string,
-  specific: { prompt: string; practicePair?: string },
+  steps: { prompt: string; practicePair?: string }[],
 ) {
-  if (!specific.practicePair) return;
-  const pair = links.find(
-    (row) => row.target === target && `${row.from}-${row.to}` === specific.practicePair,
-  );
-  if (!pair) return;
-  return {
-    prompt: specific.prompt,
-    title: pair.title,
-    href: coursePath("student", course, `prerequisites?pair=${specific.practicePair}`),
-  };
+  return steps.flatMap(({ prompt, practicePair }) => {
+    if (!practicePair) return [];
+    const pair = links.find(
+      (row) => row.target === target && `${row.from}-${row.to}` === practicePair,
+    );
+    if (!pair) return [];
+    return [
+      {
+        prompt,
+        title: pair.title,
+        href: coursePath("student", course, `prerequisites?pair=${practicePair}`),
+      },
+    ];
+  });
 }
 
 const markdown =
@@ -301,10 +305,10 @@ export async function IntegratedLesson({
               prerequisite
                 ? {
                     href: prerequisite + "&checkpoint=1",
-                    check: earlierCheck(
+                    checks: earlierChecks(
                       courseKey,
                       `${courseKey.toUpperCase()}.${unit}.${number}`,
-                      guide.specific,
+                      [guide.specific, guide.step],
                     ),
                   }
                 : undefined

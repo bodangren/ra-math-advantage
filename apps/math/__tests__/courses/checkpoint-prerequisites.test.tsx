@@ -113,12 +113,44 @@ it.each([
 );
 
 it.each([
+  ["im1", "5.3", "12", "107-132", "Integrated Math 1, Lesson 4.2"],
+  ["im1", "14.3", "8", "512-511", "Integrated Math 1, Lesson 14.1"],
+  ["im2", "11.2", "3", "954-960", "Entry skill"],
+] as const)(
+  "links the general review prompt in %s %s after a miss and on reload",
+  async (course, number, answer, pair, source) => {
+    const { page, step, lessonSlug } = lesson(course, number);
+    expect(reviewFor(course, lessonSlug, answer).kind).toBe("general");
+    const result = step(answer);
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValueOnce(Response.json({ state: result })));
+    const view = render(await page());
+    const checkpointPanel = within(screen.getByRole("region", { name: "Checkpoint" }));
+    fireEvent.change(checkpointPanel.getByLabelText("Your answer"), { target: { value: answer } });
+    fireEvent.click(checkpointPanel.getByRole("button", { name: "Check answer" }));
+    const checkLink = async () => {
+      const panel = within(await screen.findByRole("region", { name: "Review one step" }));
+      expect(panel.getByText(result.prompt)).toBeVisible();
+      expect(panel.getByText(source)).toBeVisible();
+      expect(panel.getByRole("link", { name: /Optional check/ })).toHaveAttribute(
+        "href",
+        `/student/${course}/prerequisites?pair=${pair}`,
+      );
+    };
+    await checkLink();
+    view.unmount();
+    render(await lesson(course, number, answer).page());
+    await checkLink();
+  },
+);
+
+it.each([
   ["im1", "1.5", "999"],
+  ["im1", "5.3", "15"],
+  ["im1", "14.3", "12"],
   ["im1", "9.7", "999"],
   ["im2", "7.7", "999"],
   ["im2", "7.6", "0.12"],
   ["im2", "10.6", "999"],
-  ["im2", "11.2", "999"],
   ["im2", "9.4", "999"],
   ["im1", "1.2", "-40"],
 ] as const)(

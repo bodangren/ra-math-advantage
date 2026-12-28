@@ -2210,6 +2210,7 @@
     "teacher": "Ask the student which term produces x². Check the coefficient product and the exponent separately.",
     "source": "Entry skill",
     "step": {
+      "practicePair": "954-960",
       "prompt": "Multiply −2x by 7x. Find the coefficient of x².",
       "answer": -14,
       "hint": "Multiply the two signed numbers. Multiply the variables separately.",

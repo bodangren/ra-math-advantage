@@ -1154,6 +1154,7 @@
       "source": "Integrated Math 1, Lesson 4.2",
       "skillId": "math.us-hs.skill.compute-the-slope-of-a-line-passing-through-two-given-points",
       "step": {
+        "practicePair": "107-132",
         "prompt": "A fitted line passes through (1, 14) and (4, 8). What is its slope?",
         "answer": -2,
         "hint": "Divide the change in output by the change in input.",
@@ -3603,6 +3604,7 @@
       "source": "Integrated Math 1, Lesson 14.1",
       "skillId": "math.us-hs.skill.apply-the-triangle-angle-sum-theorem-to-find-unknown-interio",
       "step": {
+        "practicePair": "512-511",
         "prompt": "In triangle KLM, angle K measures 35° and angle M measures 77°. Find the angle in degrees between sides KL and LM.",
         "answer": 68,
         "hint": "Find the common vertex. Use the triangle angle sum.",
