@@ -1,4 +1,5 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { afterEach, it, vi, expect } from "vitest";
 import { EvidenceRows } from "../components/EvidenceRows";
 afterEach(() => {
@@ -10,6 +11,23 @@ function enter(value: string) {
   fireEvent.change(screen.getByLabelText("Temporary review key (optional)"), { target: { value } });
 }
 const text = () => (screen.getByLabelText("Grade rows") as HTMLTextAreaElement).value;
+it("waits for the key handler before the teacher can edit a key or copy rows", () => {
+  const form = <EvidenceRows {...props} copy />;
+  const container = document.createElement("div");
+  container.innerHTML = renderToString(form);
+  const input = container.querySelector("input")!;
+  const button = container.querySelector("button")!;
+  expect(input.disabled).toBe(true);
+  expect(button.disabled).toBe(true);
+  expect(container.querySelector("textarea")!.value).toBe("");
+  document.body.append(container);
+  render(form, { container, hydrate: true });
+  expect(input.disabled).toBe(false);
+  expect(button.disabled).toBe(false);
+  expect(text()).toBe(props.value);
+  enter("case_7");
+  expect(text()).toBe("@case_7\tfirst\t1\n@case_7\tsecond\t2");
+});
 it("prefixes each row and keeps temporary keys local to the selected student", () => {
   const local = vi.spyOn(Storage.prototype, "setItem");
   const view = render(<EvidenceRows key="first" {...props} />);

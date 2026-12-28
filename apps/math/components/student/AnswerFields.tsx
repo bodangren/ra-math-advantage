@@ -1,15 +1,6 @@
 "use client";
-import { useId, useSyncExternalStore } from "react";
-
-const subscribe = () => () => {};
-// Enable controls only after React attaches its event handlers.
-export function useFormReady() {
-  return useSyncExternalStore(
-    subscribe,
-    () => true,
-    () => false,
-  );
-}
+import { useId } from "react";
+export { useFormReady } from "@math-platform/lesson-renderer/components";
 
 const control =
   "block min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-base";

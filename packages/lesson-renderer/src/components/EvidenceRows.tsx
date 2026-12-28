@@ -2,6 +2,7 @@
 
 import { useContext, useId, useState } from "react";
 import { PaperExport } from "./PaperReview";
+import { useFormReady } from "./useFormReady";
 
 export function EvidenceRows({
   label,
@@ -17,12 +18,13 @@ export function EvidenceRows({
   copy?: boolean;
 }) {
   const hint = useId();
+  const ready = useFormReady();
   const [paper = "ready"] = useContext(PaperExport) ?? [];
   const [alias, setAlias] = useState("");
   const [result, setResult] = useState<{ text: string; message: string } | null>(null);
   const invalid = alias !== "" && !/^[A-Za-z0-9_-]+$/.test(alias);
   const text =
-    invalid || paper !== "ready"
+    !ready || invalid || paper !== "ready"
       ? ""
       : alias
         ? value
@@ -48,6 +50,7 @@ export function EvidenceRows({
         <input
           className="mt-1 block w-full rounded-md border p-2"
           type="text"
+          disabled={!ready}
           autoComplete="off"
           autoCapitalize="off"
           spellCheck={false}
