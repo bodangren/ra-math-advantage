@@ -746,10 +746,133 @@ describe("Business Math class provisioning", () => {
     expect(await assign()).toMatchObject({ added: 0, inactive: 1 });
     expect(JSON.stringify(tables)).toBe(saved);
   });
+  it("lets the operator publish on a blank deployment without an app identity", async () => {
+    const { ctx, api, tables } = await rosterFixture();
+    ctx.auth.getUserIdentity = async () => null;
+    tables.profiles = [];
+    tables.auth_credentials = [];
+    expect(api.seedPublishedCurriculum).toHaveProperty("isInternal", true);
+    expect(api.seedUnit1Lesson1).toHaveProperty("isInternal", true);
+    await api.seedPublishedCurriculum._handler(ctx, {});
+    expect(tables.lessons).toHaveLength(101);
+    expect(tables.profiles).toHaveLength(0);
+  });
+  it("sets up one school teacher only when all three account tables are empty", async () => {
+    const { ctx, api, tables } = await rosterFixture();
+    ctx.auth.getUserIdentity = async () => null;
+    const { webcrypto } = await import("node:crypto");
+    const { verifyPassword } = await import("@math-platform/core-auth/session");
+    const { PASSWORD_HASH_ITERATIONS } = await import("@math-platform/core-auth/constants");
+    vi.stubGlobal("crypto", webcrypto);
+    try {
+      const password = crypto.randomUUID() + "a1";
+      const setup = () => api.createFirstTeacher._handler(ctx, {});
+      expect(api.createFirstTeacher).toHaveProperty("isInternal", true);
+      const schoolTables = ["organizations", "profiles", "auth_credentials"];
+      for (const table of schoolTables) tables[table] = [];
+      vi.stubEnv("BM2_SEED_DEMO", undefined);
+      vi.stubEnv("BM2_SCHOOL_NAME", " ");
+      vi.stubEnv("BM2_TEACHER_USERNAME", "instructor");
+      vi.stubEnv("BM2_TEACHER_PASSWORD", password);
+      await expect(setup()).rejects.toThrow("settings");
+      vi.stubEnv("BM2_SCHOOL_NAME", " School ");
+      vi.stubEnv("BM2_TEACHER_USERNAME", " Demo_Admin ");
+      await expect(setup()).rejects.toThrow("settings");
+      vi.stubEnv("BM2_TEACHER_USERNAME", " instructor ");
+      vi.stubEnv("BM2_TEACHER_PASSWORD", password.slice(0, 4));
+      await expect(setup()).rejects.toThrow("settings");
+      vi.stubEnv("BM2_TEACHER_PASSWORD", password);
+      vi.stubEnv("BM2_SEED_DEMO", "true");
+      await expect(setup()).rejects.toThrow("demo");
+      vi.stubEnv("BM2_SEED_DEMO", undefined);
+      for (const table of schoolTables) {
+        tables[table] = [{ _id: "existing" }];
+        await expect(setup()).rejects.toThrow("empty");
+        tables[table] = [];
+      }
+      expect(await setup()).toBeNull();
+      await expect(setup()).rejects.toThrow("empty");
+      expect(schoolTables.map((table) => tables[table].length)).toEqual([1, 1, 1]);
+      expect(tables.organizations[0]).toMatchObject({ name: "School" });
+      const owner = {
+        role: "teacher",
+        username: "instructor",
+        organizationId: tables.organizations[0]._id,
+      };
+      expect(tables.profiles[0]).toMatchObject(owner);
+      const credential = tables.auth_credentials[0];
+      const { username, role, organizationId, profileId, isActive, passwordHashIterations } =
+        credential;
+      expect({
+        username,
+        role,
+        organizationId,
+        profileId,
+        isActive,
+        passwordHashIterations,
+      }).toEqual({
+        ...owner,
+        profileId: tables.profiles[0]._id,
+        isActive: true,
+        passwordHashIterations: PASSWORD_HASH_ITERATIONS,
+      });
+      expect(
+        await verifyPassword(password, {
+          salt: String(credential.passwordSalt),
+          iterations: PASSWORD_HASH_ITERATIONS,
+          passwordHash: String(credential.passwordHash),
+        }),
+      ).toBe(true);
+      expect(JSON.stringify(tables).includes(password)).toBe(false);
+      const auth =
+        await vi.importActual<
+          Record<
+            string,
+            { _handler: (ctx: MutationCtx, args: unknown) => Promise<Record<string, unknown>> }
+          >
+        >("@/convex/auth");
+      const teacher = await auth.getCredentialByUsername._handler(ctx, {
+        username: owner.username,
+      });
+      expect(teacher.profileId).toBe(profileId);
+      const student = await auth.createStudentAccount._handler(ctx, {
+        teacherProfileId: teacher.profileId,
+        student: {
+          preferredUsername: "student",
+          passwordHash: "fixture",
+          passwordSalt: "fixture",
+          passwordHashIterations: 1,
+        },
+      });
+      expect(student.ok).toBe(true);
+      expect(tables.classes).toMatchObject([{ teacherId: profileId }]);
+      expect(tables.class_enrollments).toMatchObject([
+        { classId: tables.classes[0]._id, studentId: student.studentId, status: "active" },
+      ]);
+    } finally {
+      vi.unstubAllEnvs();
+      vi.unstubAllGlobals();
+    }
+  });
+  it("requires both an explicit demo setting and an administrator", async () => {
+    const { ctx, api, tables } = await rosterFixture();
+    try {
+      expect(api.seedDemoAccounts).toHaveProperty("isInternal", true);
+      vi.stubEnv("BM2_SEED_DEMO", undefined);
+      await expect(api.seedDemoAccounts._handler(ctx, {})).rejects.toThrow("disabled");
+      vi.stubEnv("BM2_SEED_DEMO", "true");
+      ctx.auth.getUserIdentity = async () => null;
+      await expect(api.seedDemoAccounts._handler(ctx, {})).rejects.toThrow("Unauthenticated");
+      expect(tables.profiles.some((row) => String(row.username).startsWith("demo_"))).toBe(false);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
   it("gives the demo teacher one demo student on a fresh seed and rerun", async () => {
     const { ctx, api, tables } = await rosterFixture();
     const { webcrypto } = await import("node:crypto");
     vi.stubGlobal("crypto", webcrypto);
+    vi.stubEnv("BM2_SEED_DEMO", "true");
     try {
       await api.seedDemoAccounts._handler(ctx, {});
       await api.seedDemoAccounts._handler(ctx, {});
@@ -760,6 +883,7 @@ describe("Business Math class provisioning", () => {
         { classId: tables.classes[0]._id, studentId: demo("student"), status: "active" },
       ]);
     } finally {
+      vi.unstubAllEnvs();
       vi.unstubAllGlobals();
     }
   });

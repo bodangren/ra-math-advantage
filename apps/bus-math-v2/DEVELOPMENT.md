@@ -46,13 +46,29 @@ For the full capstone rehearsal, use a disposable local class. Enable skill repo
 
 Keep independent skill practice off until the teacher approves the mappings, prerequisites, questions and answer keys. Then set `BM2_SKILL_REVIEWS=enabled` on the approved server. Follow the [classroom checks](../../measure/tracks/graph-node-practice-program_20260907/bm2-classroom.md) for grading and mastery.
 
+## First teacher
+
+Run this one-time operation separately from deployment and curriculum publication. Rehearse it on an isolated Business Math deployment first.
+
+1. Confirm the deployment name in Convex. Check that `organizations`, `profiles` and `auth_credentials` are empty. If any table has records, stop. Ask the school administrator to confirm which teacher account to use. Do not delete records to rerun setup.
+2. Leave `BM2_SEED_DEMO` unset on Convex and the Worker.
+3. Set `BM2_SCHOOL_NAME` and `BM2_TEACHER_USERNAME` on the selected Convex deployment. Do not use a username that starts with `demo_` or ends with `@demo`.
+4. Set `BM2_TEACHER_PASSWORD` through the secure Convex deployment settings. Use 8 to 255 characters with a letter and a number. Do not use leading or trailing spaces. Keep the password out of files, command arguments, chat and logs.
+5. Replace `DEPLOYMENT_NAME` with the verified name. Run `npx convex run seed:createFirstTeacher --deployment DEPLOYMENT_NAME`. The internal mutation returns `null` on success. It creates one school and one teacher.
+6. Remove all three setup variables immediately, even if the command fails. If it fails, check the deployment and the three tables before another attempt.
+7. Sign in as the teacher. Create one student account. Check the class roster and student sign-in. Use synthetic accounts for the rehearsal.
+
+For a school with existing accounts, check for active demo accounts before release. Ask the deployment operator to disable them. Preserve existing school work.
+
+Use `BM2_SEED_DEMO=true` only for isolated tests with synthetic data. The internal mutation `seed:seedDemoAccounts` also requires an existing administrator identity. Supply that identity when you run the mutation. Use demo accounts only in a local development or test server. Production and preview sign-in reject the three demo usernames. Remove the setting after the test.
+
 ## Deployment
 
 Keep the Worker offline until the designated release track restores it. Do not run the legacy GitHub deployment workflow. Follow the [track order](../../measure/current_directive.md). The unified math tracks precede the Business Math migration to Convex Auth v2 (planned: bm2-convex-auth-v2_20261114).
 
 The [production deployment track](../../measure/tracks/prod-deploy-pipeline_20261114/spec.md) defines the local release procedure (planned: prod-deploy-pipeline_20261114). Follow its preflight and build checks. Check both server markers in decision D13 before deployment. Deploy the matching Convex backend before the Worker. Test the sign-in page and home page. If the checks fail, follow D13 to restore an eligible Worker version or disable the Worker and previews.
 
-Keep curriculum publication separate from deployment. Never seed a course or create demo accounts during a production release. Obtain curriculum approval before publication. Select the Business Math deployment explicitly. Verify the published phases and existing progress. Use an authenticated administrator for `seed:seedPublishedCurriculum`.
+Keep curriculum publication separate from deployment. Never seed a course or create demo accounts during a production release. Obtain curriculum approval before publication. Confirm the Business Math deployment name and the restore procedure. Save a snapshot. Run `npx convex run seed:seedPublishedCurriculum --deployment DEPLOYMENT_NAME` as a deployment operator. The internal mutation does not need a school account. Verify the 101 lessons, the published phases and existing progress.
 
 ## Reviewed curriculum version
 

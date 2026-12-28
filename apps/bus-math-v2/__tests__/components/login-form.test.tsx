@@ -94,39 +94,12 @@ describe("LoginForm", () => {
     expect(screen.getByRole("button", { name: /login/i })).toBeInTheDocument();
   });
 
-  it("displays demo credentials below login button", () => {
+  it("offers only school sign-in and no demo credentials", () => {
     render(<LoginForm />);
-
-    expect(screen.getByText(/demo accounts/i)).toBeInTheDocument();
-    expect(screen.getByText(/click to populate/i)).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: /use demo student credentials/i }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: /use demo teacher credentials/i }),
-    ).toBeInTheDocument();
-  });
-
-  it("populates form when student demo account button is clicked", async () => {
-    const user = userEvent.setup();
-    render(<LoginForm />);
-
-    const studentButton = screen.getByRole("button", { name: /use demo student credentials/i });
-    await user.click(studentButton);
-
-    expect(screen.getByLabelText(/username/i)).toHaveValue("demo_student");
-    expect(screen.getByLabelText(/password/i)).toHaveValue("demo123");
-  });
-
-  it("populates form when teacher demo account button is clicked", async () => {
-    const user = userEvent.setup();
-    render(<LoginForm />);
-
-    const teacherButton = screen.getByRole("button", { name: /use demo teacher credentials/i });
-    await user.click(teacherButton);
-
-    expect(screen.getByLabelText(/username/i)).toHaveValue("demo_teacher");
-    expect(screen.getByLabelText(/password/i)).toHaveValue("demo123");
+    expect(screen.getAllByRole("button")).toHaveLength(1);
+    expect(screen.queryByText(/demo/i)).not.toBeInTheDocument();
+    expect(screen.getByLabelText(/username/i)).toHaveAttribute("placeholder", "Username");
+    expect(screen.getByLabelText(/password/i)).toHaveValue("");
   });
 
   it("calls signIn with username and password on form submission", async () => {
@@ -159,7 +132,7 @@ describe("LoginForm", () => {
     });
   });
 
-  it("attempts auto-provisioning for demo credentials before login", async () => {
+  it("never provisions demo accounts on sign-in", async () => {
     const user = userEvent.setup();
     mockSignIn.mockResolvedValue(undefined);
 
@@ -169,10 +142,8 @@ describe("LoginForm", () => {
     await user.type(screen.getByLabelText(/password/i), "demo123");
     await user.click(screen.getByRole("button", { name: /login/i }));
 
-    await waitFor(() => {
-      expect(mockFetch).toHaveBeenCalledWith("/api/users/ensure-demo", { method: "POST" });
-      expect(mockSignIn).toHaveBeenCalledWith("demo_teacher", "demo123");
-    });
+    expect(mockSignIn).toHaveBeenCalledTimes(1);
+    expect(mockFetch).not.toHaveBeenCalled();
   });
 
   it("displays generic error message for unknown errors", async () => {

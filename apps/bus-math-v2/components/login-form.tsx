@@ -8,11 +8,10 @@ import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState, useEffect, useRef } from "react";
-import { InfoIcon } from "lucide-react";
+import { useState, useEffect } from "react";
 
 /**
- * Renders a login form with demo account shortcuts and role-based redirect.
+ * Shows the sign-in form and opens the user’s dashboard.
  *
  * @param props - Standard div props with optional className
  * @returns A card containing the login form
@@ -25,39 +24,6 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
   const router = useRouter();
   const searchParams = useSearchParams();
   const { signIn, profile, user } = useAuth();
-  const shouldRedirectRef = useRef(false);
-
-  /**
-   * Provisions demo users if needed before attempting sign-in.
-   */
-  const ensureDemoUsers = async () => {
-    const response = await fetch("/api/users/ensure-demo", { method: "POST" });
-    if (!response.ok) {
-      throw new Error("Failed to provision demo users");
-    }
-  };
-
-  /**
-   * Attempts to sign in, provisioning demo users for demo credentials first.
-   *
-   * @param loginUsername - The username to authenticate with
-   * @param loginPassword - The password to authenticate with
-   */
-  const trySignIn = async (loginUsername: string, loginPassword: string) => {
-    const isDemoLogin =
-      (loginUsername === "demo_student" || loginUsername === "demo_teacher") &&
-      loginPassword === "demo123";
-
-    if (isDemoLogin) {
-      try {
-        await ensureDemoUsers();
-      } catch {
-        // Don't block login on provisioning errors; auth may still succeed with existing accounts.
-      }
-    }
-
-    await signIn(loginUsername, loginPassword);
-  };
 
   /**
    * Handles the login form submission with error messaging.
@@ -68,12 +34,9 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
     e.preventDefault();
     setIsLoading(true);
     setError(null);
-    shouldRedirectRef.current = false;
 
     try {
-      await trySignIn(username, password);
-      // Mark that we should redirect when profile loads
-      shouldRedirectRef.current = true;
+      await signIn(username, password);
     } catch (error: unknown) {
       // Display user-friendly error messages without technical details
       if (error instanceof Error) {
@@ -88,7 +51,6 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
         setError("An unexpected error occurred. Please try again.");
       }
       setIsLoading(false);
-      shouldRedirectRef.current = false;
     }
   };
 
@@ -111,17 +73,6 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
     }
   }, [profile, user, router, searchParams]);
 
-  /**
-   * Populates the login form with demo credentials.
-   *
-   * @param demoUsername - The demo username to set
-   * @param demoPassword - The demo password to set
-   */
-  const handleDemoLogin = (demoUsername: string, demoPassword: string) => {
-    setUsername(demoUsername);
-    setPassword(demoPassword);
-  };
-
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       <Card>
@@ -138,7 +89,7 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
                   id="username"
                   name="username"
                   type="text"
-                  placeholder="demo_student"
+                  placeholder="Username"
                   required
                   autoComplete="username"
                   aria-required="true"
@@ -179,41 +130,6 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
               </Button>
             </div>
           </form>
-
-          {/* Demo Credentials Below Login Button */}
-          <div className="mt-6 rounded-lg border border-blue-400 bg-blue-100 p-4">
-            <div className="flex items-center gap-2 mb-3">
-              <InfoIcon className="h-4 w-4 text-blue-800" aria-hidden="true" />
-              <h3 className="text-sm font-semibold text-blue-950">Demo Accounts</h3>
-            </div>
-            <p className="text-xs text-blue-900 mb-3">Click to populate the login form:</p>
-            <div className="flex flex-col gap-2">
-              <Button
-                type="button"
-                variant="outline"
-                className="w-full justify-start text-left border-blue-400 hover:bg-blue-200"
-                onClick={() => handleDemoLogin("demo_student", "demo123")}
-                aria-label="Use demo student credentials"
-              >
-                <div className="flex flex-col items-start">
-                  <span className="font-semibold text-foreground">Student Account</span>
-                  <span className="text-xs text-muted-foreground">demo_student / demo123</span>
-                </div>
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                className="w-full justify-start text-left border-blue-400 hover:bg-blue-200"
-                onClick={() => handleDemoLogin("demo_teacher", "demo123")}
-                aria-label="Use demo teacher credentials"
-              >
-                <div className="flex flex-col items-start">
-                  <span className="font-semibold text-foreground">Teacher Account</span>
-                  <span className="text-xs text-muted-foreground">demo_teacher / demo123</span>
-                </div>
-              </Button>
-            </div>
-          </div>
         </CardContent>
       </Card>
     </div>

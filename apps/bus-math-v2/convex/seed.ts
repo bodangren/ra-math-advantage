@@ -4,7 +4,8 @@ import { assignRoster, profileByUsername } from "./roster";
  *
  * Usage:
  *   npx convex run seed:seedPublishedCurriculum
- *   npx convex run seed:seedDemoAccounts
+ *   npx convex run seed:createFirstTeacher
+ * See DEVELOPMENT.md for setup and demo restrictions.
  *
  * `seedUnit1Lesson1` is kept as a compatibility alias, but it now seeds the
  * full published curriculum manifest rather than a one-off lesson.
@@ -15,6 +16,9 @@ import { assignRoster, profileByUsername } from "./roster";
  */
 
 import { v } from "convex/values";
+import { PASSWORD_HASH_ITERATIONS } from "@math-platform/core-auth/constants";
+import { validatePasswordForRole } from "@math-platform/core-auth/password-policy";
+import { generatePasswordSalt, hashPassword } from "@math-platform/core-auth/session";
 import { internalMutation, mutation, type MutationCtx } from "./_generated/server";
 import type { Doc, Id } from "./_generated/dataModel";
 import {
@@ -27,35 +31,6 @@ import { getBm2AccountingEquationEventActivity } from "../lib/practice/drafts/ac
 import { BM2_LEARNING_EVIDENCE_PILOT } from "../lib/learning-evidence/bm2-pilot";
 import { resolveLatestPublishedLessonVersion } from "../lib/progress/published-curriculum";
 import capabilityGraph from "../curriculum/skill-graph/nodes.json";
-
-/** Encodes a byte array to a base64url string without padding. */
-function base64UrlEncodeBytes(bytes: Uint8Array): string {
-  let binary = "";
-  for (let i = 0; i < bytes.length; i += 1) {
-    binary += String.fromCharCode(bytes[i]);
-  }
-  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-}
-
-/**
- * Computes a PBKDF2-SHA256 hash of the given password and salt.
- * @param password - The plaintext password to hash.
- * @param salt - The salt string to use.
- * @param iterations - The number of PBKDF2 iterations.
- * @returns The derived key as a base64url-encoded string.
- */
-async function pbkdf2Hash(password: string, salt: string, iterations: number): Promise<string> {
-  const enc = new TextEncoder();
-  const keyMaterial = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, [
-    "deriveBits",
-  ]);
-  const derived = await crypto.subtle.deriveBits(
-    { name: "PBKDF2", hash: "SHA-256", salt: enc.encode(salt), iterations },
-    keyMaterial,
-    256,
-  );
-  return base64UrlEncodeBytes(new Uint8Array(derived));
-}
 
 function activitySignature(activity: Omit<PublishedActivity, "key">) {
   return canonicalContent([
@@ -656,21 +631,55 @@ export const assignWorkbookRoster = internalMutation({
   },
 });
 
-export const seedPublishedCurriculum = mutation({
+// This operation is separate from curriculum publication. Only a deployment operator can run it.
+export const createFirstTeacher = internalMutation({
   args: {},
+  returns: v.null(),
   handler: async (ctx) => {
-    await requireAdmin(ctx);
-    return seedPublishedCurriculumHandler(ctx);
+    if (process.env.BM2_SEED_DEMO === "true") throw new Error("Disable demo seeding first.");
+    const name = process.env.BM2_SCHOOL_NAME?.trim();
+    const username = process.env.BM2_TEACHER_USERNAME?.trim();
+    const password = process.env.BM2_TEACHER_PASSWORD;
+    if (
+      !name ||
+      !username ||
+      username.length > 255 ||
+      /^demo_|@demo$/i.test(username) ||
+      !password ||
+      password.length > 255 ||
+      validatePasswordForRole("teacher", password)
+    ) {
+      throw new Error("Check the school and teacher settings.");
+    }
+    for (const table of ["organizations", "profiles", "auth_credentials"] as const) {
+      if (await ctx.db.query(table).first())
+        throw new Error("This operation requires an empty school database.");
+    }
+    const passwordSalt = generatePasswordSalt();
+    const passwordHash = await hashPassword(password, passwordSalt, PASSWORD_HASH_ITERATIONS);
+    const now = Date.now();
+    const dates = { createdAt: now, updatedAt: now };
+    const organizationId = await ctx.db.insert("organizations", { name, slug: "school", ...dates });
+    const teacher = { username, organizationId, role: "teacher" as const, ...dates };
+    const profileId = await ctx.db.insert("profiles", teacher);
+    await ctx.db.insert("auth_credentials", {
+      ...teacher,
+      profileId,
+      isActive: true,
+      passwordSalt,
+      passwordHash,
+      passwordHashIterations: PASSWORD_HASH_ITERATIONS,
+    });
+    return null;
   },
 });
 
-export const seedUnit1Lesson1 = mutation({
+export const seedPublishedCurriculum = internalMutation({
   args: {},
-  handler: async (ctx) => {
-    await requireAdmin(ctx);
-    return seedPublishedCurriculumHandler(ctx);
-  },
+  handler: seedPublishedCurriculumHandler,
 });
+
+export const seedUnit1Lesson1 = seedPublishedCurriculum;
 
 export const repairPublishedActivityProps = mutation({
   args: {},
@@ -680,9 +689,10 @@ export const repairPublishedActivityProps = mutation({
   },
 });
 
-export const seedDemoAccounts = mutation({
+export const seedDemoAccounts = internalMutation({
   args: {},
   handler: async (ctx) => {
+    if (process.env.BM2_SEED_DEMO !== "true") throw new Error("Demo seeding is disabled.");
     await requireAdmin(ctx);
     const now = Date.now();
     const DEV_ITERATIONS = 10_000;
@@ -752,9 +762,8 @@ export const seedDemoAccounts = mutation({
         continue;
       }
 
-      const saltBytes = crypto.getRandomValues(new Uint8Array(16));
-      const salt = base64UrlEncodeBytes(saltBytes);
-      const passwordHash = await pbkdf2Hash(user.password, salt, DEV_ITERATIONS);
+      const salt = generatePasswordSalt();
+      const passwordHash = await hashPassword(user.password, salt, DEV_ITERATIONS);
 
       const existingCredential = await ctx.db
         .query("auth_credentials")
