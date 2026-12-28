@@ -373,7 +373,7 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 - [x] Show dated IM1 and IM2 checkpoint attempts for one authorized student. Keep follow-up answers separate. Export anonymous rows to the offline report. Check both courses in Chrome. `814524176` `48db682e0` `145b5ebf9` `c061abfc5` `105260aae` `e8785efee`
 - [x] Cover IM1 and IM2 in the classroom rehearsal. Verify assignment, save, reload and class results locally. Keep the live checks open under T8.1. `d0746b239` `62562f8c8`
 
-## Phase P5: AP Precalculus import and Stage B deployment
+## Phase P5: AP Precalculus import and Stage B deployment [checkpoint: 8bf49fb72]
 
 Start after the Stage A milestone. Use `math-app-course-precalc_20261114` FR-1 through FR-7 for the import.
 Keep `apps/pre-calculus` intact. Do not apply its old app removal or cloud cleanup tasks.
@@ -428,38 +428,38 @@ Keep `apps/pre-calculus` intact. Do not apply its old app removal or cloud clean
 
 Execute T6.1 through T6.6 for IM3 during Stage A. Reuse the same course-aware code for Precalculus.
 
-- [x] Task: T6.1 — Correct the teacher assignment result shape (Green).
+- [x] Task: T6.1 — Correct the teacher assignment result shape (Green). `26caf0a89` `64bd242c2`
     - Fix `apps/math/app/teacher/[course]/lessons/page.tsx (old IM3 lines 44-72)`.
     - Use the actual `ClassWithLessons[]` result of `convex/teacher/lessonAssignment.ts:60-102`, not `data.classes[0]`.
     - Done when a test uses the real handler shape and the page renders the correct class and lessons.
-- [x] Task: T6.2 — Add teacher class creation (Red then Green).
+- [x] Task: T6.2 — Add teacher class creation (Red then Green). `5ece6d17c`
     - Inspect the existing class tables and mutations in `apps/math/convex/`. Reuse a mutation if it exists.
     - Add the required route and teacher interface.
     - Done when a teacher can create a class in the teacher's organization and selected course. Tests verify the organization boundary and unauthorized access rejection.
-- [x] Task: T6.3 — Create and enroll student accounts in bulk (Red then Green).
+- [x] Task: T6.3 — Create and enroll student accounts in bulk (Red then Green). `e34ca8133`
     - Reuse the `lib/roster/` CSV parser and `convex/auth.ts` `bulkCreateStudentAccounts` near line 530.
     - Model the route on `apps/bus-math-v2/app/api/users/*`.
     - Accept pasted lines or CSV. Require only a student code or alias, not a real name or email.
     - Create the accounts and enroll them in the selected class in one operation.
     - Done when both input forms create enrolled students who can sign in. Tests verify atomicity, duplicate rejection, and organization scope.
-- [x] Task: T6.4 — Add teacher password reset (Red then Green).
+- [x] Task: T6.4 — Add teacher password reset (Red then Green). `e34ca8133` `da62dcca8`
     - Use `convex/auth.ts` `resetStudentPassword` near line 711. Add the route and interface.
     - Correct the forgot-password page text to describe the actual teacher reset procedure.
     - Done when the teacher can reset an authorized student's password. Tests verify the old password fails and unauthorized resets fail.
-- [x] Task: T6.5 — Correct login rate limiting (Red then Green).
+- [x] Task: T6.5 — Correct login rate limiting (Red then Green). `10e627f3a`
     - Inspect `apps/math/convex/rateLimits.ts:152-171` and `packages/rate-limiter/src/configs.ts:20-23`.
     - Reset the failed-attempt count on successful sign-in. Set the limit to ten attempts in 15 minutes.
     - Done when tests verify the reset and the limit. A successful sign-in does not consume the next failed-attempt allowance.
-- [x] Task: T6.6 — Prove assignment and score delivery (Red then Green).
+- [x] Task: T6.6 — Prove assignment and score delivery (Red then Green). `64bd242c2` `62562f8c8`
     - Use real handler shapes for assignment and grading tests.
     - Assign a lesson to a class. Check the student assignment view and submit an answer.
     - Done when the student sees the assigned lesson and the teacher sees the same saved score. Reject access by an unrelated class.
-- [x] Task: T6.7 — Verify the teacher path in both courses (Red then Green; Stage B).
+- [x] Task: T6.7 — Verify the teacher path in both courses (Red then Green; Stage B). `14d249d29` `da62dcca8`
     - Repeat class creation, bulk account creation and enrollment, password reset, assignment, and gradebook tests for `precalc`.
     - Verify the shared login limit and session behavior. Verify teacher assignment against the real Precalculus handler result.
     - Done when both courses use the same teacher and account paths. The class course controls the assignments and gradebook.
 
-The combined Review A+B passed at `e06a1d761`. The Chrome assignment checks passed at `ff3bcca9a`. The live rehearsal is pending.
+The combined Review A+B passed at `e06a1d761`. The Chrome assignment checks passed at `ff3bcca9a`. The [live teacher checks](./evidence.md#live-teacher-checks) passed in all four courses at `da62dcca8`.
 
 ## Phase P7: Hardening
 

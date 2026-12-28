@@ -333,13 +333,13 @@ The local import keeps the original AP Precalculus app. The check compared all 1
 
 The AP practice page is `/student/precalc/practice`. The AP teacher review page is `/teacher/precalc/review`. A lesson uses `/student/precalc/lesson/[slug]`. The class, grades, competency detail and parent pages use shared controls. The original curriculum contains historical source paths. The unified app uses its own copy at runtime.
 
-The tests in `__tests__/convex/precalc/import.test.ts` check repeated seeds and course isolation. Production data preservation and the common school address still need a live check.
+The tests in `__tests__/convex/precalc/import.test.ts` check repeated seeds and course isolation. The [live check](#school-release-on-workers-paid) verified the common school address and the earlier IM3 records.
 
 ## P6: Teacher path
 
 The independent combined Review A+B at `e06a1d761` found no blocker. It checked class ownership, enrollment, password reset, sign-in limits, course selection, roster filters and score delivery. The reviewer identified the teacher button as a remaining rehearsal step.
 
-On 28 December, Chrome used a local synthetic teacher at `ff3bcca9a`. The teacher created four new classes through the class endpoint. The assignment pages listed 93 IM1 lessons, 96 IM2 lessons, 52 IM3 lessons and 58 AP topics. Chrome selected Assign for the first lesson of each class. All four pages showed Unassign for that lesson after reload. The selected class stayed the same. See [the score checks](#ordered-lessons-and-teacher-scores-on-28-december). The production rehearsal remains open.
+On 28 December, Chrome used a local synthetic teacher at `ff3bcca9a`. The teacher created four new classes through the class endpoint. The assignment pages listed 93 IM1 lessons, 96 IM2 lessons, 52 IM3 lessons and 58 AP topics. Chrome selected Assign for the first lesson of each class. All four pages showed Unassign for that lesson after reload. The selected class stayed the same. See [the score checks](#ordered-lessons-and-teacher-scores-on-28-december). The [live teacher checks](#live-teacher-checks) cover the school release.
 
 ## P7: Hardening
 
@@ -1357,3 +1357,18 @@ The school alias and certificate were active. Both alternate Pages addresses ret
 The new IM3 run `my6y3dk0` restored the guided work and the independent score of 8/8. The teacher saw the same independent score. The student and teacher views matched on three skills. The AP Precalculus run `my6y4yq1` restored the written work. Both views showed the teacher score of 1/4 and the same feedback. The operator also verified a separate IM3 save, reload and gradebook read after the AP class run in `my6y6649`.
 
 The [14-workspace checks](#p4-live-release-verification-on-28-december) cover the imported app, the teacher features, the pilot safeguards and the class test script. No app or test file changed after the IM2 test correction. The only changes since the P4 checkpoint are Measure records.
+
+### Live teacher checks
+
+P6 follows checkpoint `8bf49fb72`. The app and packages match `da62dcca8`. The [combined review](#p6-teacher-path) covers the original teacher flow. Later checks cover AP gradebook reads at `14d249d29` and private password actions at `da62dcca8`. The [workspace results](#p4-live-release-verification-on-28-december) include both changes.
+
+On 28 December 2026 the operator used teacher and student sessions on the [school site](https://hsmath.reading-advantage.com/auth/login). Each teacher session created a class, assigned Lesson 1.1 or Topic 1.1 and enrolled a student. Each student saw the assignment, saved an answer and reloaded. Each teacher then reset the password. Each student signed in with the new password.
+
+| Course | Single student run | Teacher result |
+| --- | --- | --- |
+| IM1 | `my6y6b4h` | Checkpoint results showed “Correct on first try”. |
+| IM2 | `my6y7emr` | Checkpoint results showed “Correct on first try”. |
+| IM3 | `my6y3dk0` | Guided Example 1 showed 7/7. Independent Example 1 showed 8/8. |
+| AP Precalculus | `my6y4yq1` | Teacher and student saw 1/4 and matching feedback. |
+
+The IM3 student also changed the password and signed in again. Two additional IM3 students signed in after bulk enrollment. The operator used the live forms and endpoints through Node 24. The earlier Chrome assignment check ran locally.
