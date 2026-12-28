@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, onTestFinished } from "vitest";
 import type { Id } from "@/convex/_generated/dataModel";
 import { calculateStreak, getPracticeStatsHandler } from "@/convex/srs/dashboard";
 
@@ -249,6 +249,9 @@ describe("getPracticeStatsHandler", () => {
   });
 
   it("returns streak 3 for three consecutive days", async () => {
+    // Near midnight, "30 minutes later" can be another school day.
+    vi.useFakeTimers({ now: Date.UTC(2027, 0, 6, 5), toFake: ["Date"] });
+    onTestFinished(() => void vi.useRealTimers());
     const now = Date.now();
     const todayStart = new Date(now);
     todayStart.setUTCHours(0, 0, 0, 0);

@@ -1,6 +1,6 @@
 import { FORMS } from "../practice/skill-questions/types";
 import type { Prerequisite } from "./graph";
-import { skillMemory, skillState, type Result } from "./state";
+import { skillMemory, skillState, type Result, type SkillState } from "./state";
 
 /** Why the student gets this question. The page shows it. */
 export type Reason = "review" | "class" | "check" | "repair" | "return";
@@ -77,7 +77,41 @@ export function nextSkill({
     return null;
   };
 
-  // 1. Finish the repair of a missed class skill, then return to it.
+  // Class skills with the least evidence. Spread one skill over more than one day.
+  // A class skill comes after the class skills that it needs. After a miss there, it waits.
+  const earlier = (id: string, wanted: SkillState[]) =>
+    prerequisitesOf(id).some(
+      (item) => targets.includes(item.id) && hasNew(item.id) && wanted.includes(state(item.id)),
+    );
+  const open = targets
+    .filter((id) => isOpen(id) && state(id) !== "not met" && !earlier(id, ["not met"]))
+    .map((id, order) => ({ id, order, waits: Number(earlier(id, ["not known"])) }))
+    .sort((a, b) => a.waits - b.waits || count(a.id) - count(b.id) || a.order - b.order);
+  const classStep: NextSkill | null = open[0]
+    ? { skillId: open[0].id, reason: "class", target: open[0].id }
+    : null;
+
+  // Work on earlier skills takes at most half of the practice, so that class work continues.
+  const last = results.reduce<Result | null>((a, b) => (a && a.at > b.at ? a : b), null);
+  const lastWasEarlier = last && now - last.at < 12 * 3_600_000 && !targets.includes(last.skillId);
+  if (lastWasEarlier && classStep) return classStep;
+
+  // Reviews that are due, the weakest memory first. This includes skills of earlier courses.
+  const due = [...bySkill.keys()]
+    .filter(hasQuestions)
+    .map((id) => ({ id, memory: skillMemory(of(id), now)! }))
+    .filter(({ memory }) => memory.due <= now)
+    .sort((a, b) => a.memory.recall - b.memory.recall);
+  const review: NextSkill | null = due[0] ? { skillId: due[0].id, reason: "review" } : null;
+  // Reviews and repairs take turns. Without this rule, a student with many gaps gets no review.
+  const lastEarlier = results
+    .filter((r) => !targets.includes(r.skillId) && now - r.at < 12 * 3_600_000)
+    .reduce<Result | null>((a, b) => (a && a.at > b.at ? a : b), null);
+  const wasRepair =
+    lastEarlier && !of(lastEarlier.skillId).some((r) => lastEarlier.at - r.at > 12 * 3_600_000);
+  if (review && wasRepair) return review;
+
+  // Finish the repair of a missed class skill, then return to it.
   const missed = targets
     .filter((id) => isOpen(id) && state(id) === "not met")
     .sort((a, b) => of(b).at(-1)!.at - of(a).at(-1)!.at);
@@ -87,23 +121,5 @@ export function nextSkill({
     return step ? { ...step, target } : { skillId: target, reason: "return", target };
   }
 
-  // 2. Reviews that are due, the weakest memory first. This includes skills of earlier courses.
-  const due = [...bySkill.keys()]
-    .filter(hasQuestions)
-    .map((id) => ({ id, memory: skillMemory(of(id), now)! }))
-    .filter(({ memory }) => memory.due <= now)
-    .sort((a, b) => a.memory.recall - b.memory.recall);
-  if (due[0]) return { skillId: due[0].id, reason: "review" };
-
-  // 3. Class skills with the least evidence. Spread one skill over more than one day.
-  // A class skill waits for the other class skills that it needs.
-  const waits = (id: string) =>
-    prerequisitesOf(id).some(
-      (item) => targets.includes(item.id) && hasQuestions(item.id) && state(item.id) !== "met",
-    );
-  const open = targets
-    .filter((id) => isOpen(id) && state(id) !== "not met")
-    .map((id, order) => ({ id, order, waits: Number(waits(id)) }))
-    .sort((a, b) => a.waits - b.waits || count(a.id) - count(b.id) || a.order - b.order);
-  return open[0] ? { skillId: open[0].id, reason: "class", target: open[0].id } : null;
+  return review ?? classStep;
 }

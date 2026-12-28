@@ -2,7 +2,7 @@
 
 - [~] **Track: Mastery Advantage Foundation** — **IN PROGRESS** (2026-12-28)
    *Make one progressive graph, one evidence record, one mastery calculation, one practice queue and one objective report for IM1, IM2, IM3 and AP Precalculus. Order: rules, graph, evidence, mastery, next question, reports.*
-   The [engineering review](./reports/mastery-advantage-engineering-review-2026-12-28.md) shows that the app does not run Mastery Advantage today. It will not be ready for the first classes on 4 January 2027. Lessons and checked answers can be used if the release checks pass. Daniel approved Decisions 1 to 5 on 28 December. There are no grades. The app reports only mastery.
+   The [engineering review](./reports/mastery-advantage-engineering-review-2026-12-28.md) shows the faults on 28 December. On 29 December, Daily Practice, mastery and the reports for IM3 and AP Precalculus use the graph in the local app. The links are provisional. The release needs Daniel's word. Daniel approved Decisions 1 to 5 on 28 December. There are no grades. The app reports only mastery.
    *Link: [./tracks/mastery-advantage-foundation_20261228/](./tracks/mastery-advantage-foundation_20261228/)*
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**

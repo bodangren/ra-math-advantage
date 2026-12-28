@@ -9,7 +9,7 @@ A task is complete when its result is shown with a student example through the r
 ## Decisions
 
 Daniel approved the recommendations for Decisions 1 to 5 on 28 December 2026. For Decision 5, Daniel wrote: "No - there is not grading. Only reporting of skill mastery."
-Thus the app checks each part and records it as evidence. It gives no exercise score, percentage or grade. Daniel approved Decisions 6 and 7 on the same day and added: "We need to record the seed of the question." Decisions 8 and 9 are open. Each one stops the phase that is named.
+Thus the app checks each part and records it as evidence. It gives no exercise score, percentage or grade. Daniel approved Decisions 6 and 7 on the same day and added: "We need to record the seed of the question." The agent decided 8 and 9 on 29 December.
 
 | No. | Decision | Recommendation | Needed for |
 | --- | --- | --- | --- |
@@ -20,8 +20,8 @@ Thus the app checks each part and records it as evidence. It gives no exercise s
 | 5 | Does one wrong part fail the whole exercise? | No. Record each part for the skill that it tests. | Phase 1 |
 | 6 | Who approves the links? | Two solvers work separately on each skill. You decide each disagreement and check a sample from each module. | Phase 2 |
 | 7 | Can fixed IM3 lesson exercises return in Daily Practice? | No. Use a new question of the same type. This keeps the present decision in the [program plan](../graph-node-practice-program_20260907/plan.md). Uncommitted code does the opposite. | Phase 0 |
-| 8 | What part of daily practice can repair earlier courses? | At most half, so that class work continues. | Phase 5 |
-| 9 | Can a teacher enter a paper result? | Yes, with the date, objective and help used. | Phase 3 |
+| 8 | What part of daily practice can repair earlier courses? | At most half, so that class work continues. Agent decision on 29 December: as recommended. | Phase 5 |
+| 9 | Can a teacher enter a paper result? | Yes, with the date, objective and help used. Agent decision on 29 December: after the first release. | Phase 3 |
 
 ## Phase 0: Clean start
 
@@ -98,11 +98,11 @@ Tasks 2.1 and 2.2 can run together. They cover all four courses. The entry units
   - **Result on 28 December (proposals):** each of the 87 groups has a decision and a reason in [duplicates.csv](./proposed-links/duplicates.csv). A second agent disproved 8 of 24 merges. 17 merges remain, one of them new.
 - [ ] Task 2.3: Review and approve the links.
   - **Result:** Decision 6 is followed. The release records which links are approved. Skills with an open question stay "not examined".
-- [ ] Task 2.4: Use one graph in the app. This is S1 and S2 of [math-graph-consume_20261114](../math-graph-consume_20261114/plan.md).
+- [~] Task 2.4: Use one graph in the app. This is S1 and S2 of [math-graph-consume_20261114](../math-graph-consume_20261114/plan.md).
   - First, confirm that the open v3.2 data narrowing does not change skill IDs. Then remove that start gate.
   - **Result:** each credited ID is in the readiness graph. The five skills with two IDs in IM3 have one. Scenario 10 can read the same ID in IM3 and AP Precalculus.
   - **Files:** `lib/curriculum/skill-graph-loader.ts`, `convex/student/knowledge_state.ts`, the readers in that track.
-- [ ] Task 2.5: Calculate readiness with "not known" and with choices.
+- [~] Task 2.5: Calculate readiness with "not known" and with choices.
   - **Result:** scenarios 1 and 11 pass. A link blocks only if a question can prove its source. A student who knows one sufficient factoring method is not blocked.
   - Add the declaration `evidenceRules: 'objective-evidence'` for `math.us-hs`. Without it, Section 18 of the specification has no effect. Business Math IDs start with `math.bm2`. Do not declare it for them.
   - **Files:** `packages/knowledge-space-core/src/weighted-readiness.ts`, `knowledge-state-engine.ts`, `srs-bridge.ts`.
@@ -112,7 +112,7 @@ Tasks 2.1 and 2.2 can run together. They cover all four courses. The entry units
 
 Task 3.1 can start after Phase 1. It does not wait for the link review.
 
-- [ ] Task 3.1: Connect skills to objectives.
+- [~] Task 3.1: Connect skills to objectives.
   - Reuse `objective-and-standards-crosswalk.json` from the upstream release. For IM3, divide the 75 outcomes into the 105 lesson goals.
   - **Result:** each objective has its skills. A test fails for an objective with no skill.
   - **Files:** the graph release and the graph loader.
@@ -120,10 +120,10 @@ Task 3.1 can start after Phase 1. It does not wait for the link review.
   - Start with the 88 IM3 exercises without credit and the change-of-base questions. Then do the other IM3 exercises, the IM1 and IM2 Independent questions and the 112 AP Precalculus checks.
   - **Result:** each objective shows its question types and the operation that each one tests. New numbers do not add a type. An objective that cannot be proved is listed by name. Scenario 8 passes.
   - **Files:** `curriculum/<course>/`, `convex/seed/authored_practice_credit.ts`.
-- [ ] Task 3.3: Record each independent answer in one way.
+- [~] Task 3.3: Record each independent answer in one way.
   - **Result:** IM1, IM2, IM3 and AP Precalculus write the same evidence record. It has the question type, seed, generator version, parts, help and time. The server sets the seed. A repeated request adds nothing. A repeated type and seed adds no evidence. Today no evidence record has a seed field: the quadratic formula questions put it in the practice item ID, the IM3 skill practice stores a form number, and AP Precalculus calculates it from the attempt number. Scenario 12 passes.
   - **Files:** `convex/activities.ts`, `integrated.ts`, `study.ts`, `precalc/transferPractice.ts`, `srs/submissionSrs.ts`.
-- [ ] Task 3.4: Supply fresh questions.
+- [~] Task 3.4: Supply fresh questions.
   - Reuse the present generators first. The IM3 skill practice has 105 sets, and none of them gives evidence today.
   - **Result:** each objective has enough different questions for Task 1.2, or it is on the "cannot be proved yet" list. An independent calculation checks the answers of each generator.
   - **Files:** `packages/math-content/src/problem-families/`, `lib/practice/`.
@@ -133,28 +133,28 @@ Task 3.1 can start after Phase 1. It does not wait for the link review.
 
 ## Phase 4: Mastery (RC6, RC7, RC8)
 
-- [ ] Task 4.1: Calculate proficiency from answers.
+- [~] Task 4.1: Calculate proficiency from answers.
   - Use the present function `computePracticeVariantEvidence` for the correction. Combine the answers of the objective first. Remove the use of memory as proficiency.
   - Keep the default functions unchanged for callers without the declaration. Business Math has students who are "mastered" after three later checks, and the new rule would remove that. Run the Business Math, Danielson and older Precalculus tests.
   - **Result:** scenarios 2, 3, 4 and 7 pass in all four courses. A simulation gives the pass rates of Task 1.1.
   - **Files:** `packages/srs-engine/src/srs/proficiency-evidence.ts`, `objective-proficiency.ts`, `srs-proficiency.ts`, `convex/objectiveProficiency.ts`, `convex/precalc/learningEvidence.ts`.
-- [ ] Task 4.2: Read memory from the scheduler.
+- [~] Task 4.2: Read memory from the scheduler.
   - **Result:** one curve gives the review date and present recall. "Due" has one meaning.
   - **Files:** `packages/srs-engine/src/srs/srs-proficiency.ts`, `scheduler-policy-contract.ts`.
-- [ ] Task 4.3: Combine them into one state for each objective.
+- [~] Task 4.3: Combine them into one state for each objective.
   - **Result:** the states are the seven states in [section 4 of the rules](./rules.md). No other code calculates a mastery state.
   - **Files:** `packages/knowledge-space-core/src/mastery-state.ts`, `convex/student/knowledge_state.ts`.
 - [ ] Task 4.4: Measure — User Manual Verification: Mastery.
 
 ## Phase 5: Next question (RC9)
 
-- [ ] Task 5.1: Use one queue for the four courses.
+- [~] Task 5.1: Use one queue for the four courses.
   - Replace the fixed list in `convex/queue/queue.ts`. Order the work by due reviews, class objectives that are not proven, and repair.
   - **Result:** each question states its reason. A different result changes the next question. Scenario 5 passes.
-- [ ] Task 5.2: Find and repair a gap.
+- [~] Task 5.2: Find and repair a gap.
   - Start from the student's error. Test the most probable earlier skill first. Use the present gap search only if it passes the test.
   - **Result:** scenario 9 passes. A simulation finds a gap two or more courses back in a stated number of questions. The present search found about half with a denser graph. The student returns to a new class question.
-- [ ] Task 5.3: Place a student who enters without history.
+- [~] Task 5.3: Place a student who enters without history.
   - Use the same questions and evidence as daily practice. Divide the check into short parts. Do not add a separate knowledge check system.
   - **Result:** a student who enters at IM3 Module 6 or AP Precalculus Unit 3 gets a state for the prerequisites of that work. An inferred result is marked and gives no mastery.
   - **Files for Phase 5:** `convex/queue/queue.ts`, `packages/knowledge-space-core/src/placement-engine.ts`, `packages/srs-engine/src/srs/adaptive-placement.ts`, `convex/placement.ts`.
@@ -162,7 +162,7 @@ Task 3.1 can start after Phase 1. It does not wait for the link review.
 
 ## Phase 6: Reports (RC10)
 
-- [ ] Task 6.1: Report objectives to the teacher, student and parent.
+- [~] Task 6.1: Report objectives to the teacher, student and parent.
   - Replace "Scores by standard", "My skills" and the class proficiency table with views of the Task 4.3 state. Standards become a summary of the objectives.
   - **Result:** scenarios 6, 7 and 10 pass on the pages. Each result shows the amount of evidence. No page shows a score, a percentage or a grade as the result of a student. The gradebook becomes a mastery report. Completion is separate.
   - **Files:** `convex/teacher.ts`, `convex/teacher/srs_queries.ts`, `convex/parent/visualization.ts`, `app/teacher/`, `app/student/[course]/knowledge-state/`, `components/parent/`.
@@ -177,11 +177,34 @@ Task 3.1 can start after Phase 1. It does not wait for the link review.
 
 ## Ready on 4 January
 
-Mastery Advantage is not ready on that date. The approval of the graph alone prevents it.
+Daniel ordered the complete build on 29 December 2026 and gave the decisions to the agent. Thus Phases 2 to 6 started before the review of the links. The app uses the proposed links and merges as provisional data.
 
-- **Can be ready:** Phase 0, and the classroom release checks in Task 3.6 of the [program plan](../graph-node-practice-program_20260907/plan.md). Teachers can use lessons, checked answers, class lists and completion.
-- **Desirable:** Task 3.1 and the IM3 part of Task 3.2, so that a teacher can see the checked answers for each objective. The page says that mastery is not measured yet.
-- **Not ready:** placement, mastery, repair and return, and Daily Practice from the graph.
+
+## Build of 29 December
+
+This is the state in `apps/math`. It is local. It is not released.
+
+- **Graph:** `curriculum/skill-links.json` holds 994 skills, 2,508 links and the merged IDs for all four courses. `lib/mastery/graph.ts` is its only reader. The status is "provisional" until Task 2.3.
+- **Questions:** `lib/practice/skill-questions/` has 12 forms for each of 193 skills. The 112 AP Precalculus checks supply their 12 seeds. Each skill of IM3 Module 6 and AP Precalculus Unit 3, and each earlier skill that they need, has questions. Separate checkers solved all 2,316 new questions without the keys and found no wrong key. They corrected faults in the text and in the cases.
+- **Evidence:** the table `skill_answers` holds the student, skill, form, generator version, answers and time. The server selects the form and accepts only that question. The first answers to AP skill checks are also evidence.
+- **Mastery:** `lib/mastery/state.ts` calculates the seven states from the answers. Nothing is stored.
+- **Next question:** `lib/mastery/next.ts` has one rule for class work, reviews, repair and entry in the middle of a course. Daily Practice for IM3 and AP Precalculus uses it.
+- **Reports:** "My skills", the parent page, the teacher page of one student and "Class mastery" show the same state and the number of answers.
+- **Checks:** 14 questions in each course through the local app with a signed-in student. The student entered at Module 6 or Unit 3. A miss led to earlier skills and then back to the class skill.
+
+Agent decisions (Daniel can reverse each one):
+
+- Decision 8: work on earlier skills takes at most half of the practice. Reviews and repairs take turns.
+- Decision 9: a teacher cannot enter a paper result yet. Classes can start without it.
+- A skill gets at most four questions in 12 hours. A skill with 12 used forms gives no more new work. The teacher sees its state.
+- The class targets are the lessons that the teacher assigned, from the start unit of the class. Before the first assignment, the target is the first lesson of that unit.
+
+Not done:
+
+- IM1 and IM2 show the checkpoint list. They do not use Daily Practice from the graph.
+- Independent exercises in lessons and the page "Practice a specific skill" do not count as evidence.
+- The old queue, its tables and its teacher counts are still in the code.
+- Daniel has not reviewed the links.
 
 ## Work moved or stopped
 
