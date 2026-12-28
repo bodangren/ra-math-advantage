@@ -913,3 +913,23 @@ The only affected workspace was `apps/math`. The local logs are in `/tmp/hs-revi
 | `b497.log` | `npm run build` in `apps/math` |
 | `s497.log` | `node scripts/pilot/release.ts` in `apps/math` |
 | `d497` | `npm run doctor` |
+
+### Teacher exports across pages on 28 December
+
+All four checks used synthetic accounts or test records. No school data was used.
+
+- **IM1 and IM2.** Before `650bea0b8`, a lesson with more than 100 saved answers blocked the entire module export. Both regression tests failed. The query now reads batches of 100 answers in one transaction. It checks the next attempt number before it advances. Missing and duplicate attempts still block the export. Chrome submitted 105 answers in each course. Each offline import retained all 105 dates and all 22 checkpoints. It showed the 21 retry solutions and the final correction. It added no mastery decision.
+- **IM3.** Two tests lost the strand or standard across pages before `22c90c0fd`. The tests now follow a correction through an unrelated page to the first attempt for N-CN.C.7. The offline report flagged the mixed filters. It accepted the two matching rows without the warning. In a separate Chrome check, a student with only IM1 submissions had no IM3 results. The teacher selected Algebra and A-APR.A.1. Both settings and the class stayed selected through two older pages and the return. No IM1 row appeared in the IM3 export.
+- **AP Precalculus.** Before `1443daba4`, the export could present an old error as current when a newer submission failed verification. The tests cover an incorrect stored score, missing labels and a missing attempt number. The teacher can read verified history. The export excludes the affected skill and keeps other verified skills. The teacher must remove any earlier copies of that skill from a separate report. In Chrome, 51 IM1 answers moved two valid AP attempts to the next page. The later export matched both original rows for skill 874. The first attempt scored 3 of 4. The correction scored 4 of 4.
+
+The locked copy used `GATES_WORKSPACES=apps/math`. All 1,061 tests in 31 suites passed. The following commands exited 0. The logs are under `/tmp/hs-review.HYJ8fm/`. The build used test settings. The local Worker refused the signed-out report request and preserved 14 sign-in destinations.
+
+| Log | Command |
+|---|---|
+| `g501test` | `npm run test --workspace=apps/math -- --maxWorkers=2 --testTimeout=60000 __tests__/courses/ __tests__/app/teacher/student-competency.test.tsx __tests__/components/teacher/StudentCompetencyDetailGrid.test.tsx __tests__/convex/teacher/gradebook-queries.test.ts __tests__/app/precalc/teacher-review.test.tsx __tests__/precalc/convex/transfer-practice.test.ts __tests__/app/api/teacher/curriculum-review.test.ts __tests__/app/teacher/standard-checks.test.tsx __tests__/scripts/pilot __tests__/app/precalc/topic11-full-sequence.test.tsx __tests__/app/precalc/completed-skill-check.test.tsx __tests__/precalc/components/student/PrecalculusMasteryAdvantagePilot-real-flow.test.tsx __tests__/precalc/convex/course-written-responses.test.ts __tests__/precalc/convex/topic11-real-production-flow.test.ts __tests__/precalc/convex/selected-topic11-writer-evidence-flow.test.ts __tests__/precalc/convex/topic11-pilot-publication-boundary.test.ts __tests__/precalc/convex/assigned-reflections.test.ts __tests__/precalc/convex/activities-server-owned-submission.acceptance.test.ts __tests__/precalc/convex/selected-topic11-submission-writer.test.ts __tests__/precalc/convex/topic11-teacher-publication-authorization.test.ts __tests__/precalc/convex/course-rational-review.test.ts __tests__/precalc/convex/learning-evidence-production-flow.red.test.ts __tests__/precalc/curriculum/topic18-source-repair.test.ts __tests__/precalc/convex/topic11-teacher-first-publication.test.ts __tests__/precalc/convex/dashboard-recovery.test.ts __tests__/precalc/convex/course-written-review.test.ts` |
+| `ts501` | `npm run typecheck --workspace=apps/math` |
+| `f501` | `npm run format:check` |
+| `l501` | `npm run lint --workspace=apps/math` |
+| `b501.log` | `npm run build` in `apps/math` |
+| `s501.log` | `node scripts/pilot/release.ts` in `apps/math` |
+| `d501` | `npm run doctor` |

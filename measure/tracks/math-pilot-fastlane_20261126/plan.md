@@ -293,6 +293,10 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 
 ### Direct entry and correction in the unified app
 
+- [x] Keep the IM3 strand and standard when a teacher opens earlier or recent work. Check a correction and its first attempt across pages. `22c90c0fd`
+- [x] Read long IM1 and IM2 checkpoint histories in batches. Preserve the sequence across batches. Reject incomplete or inconsistent records. `650bea0b8`
+- [x] Prevent an older AP Precalculus practice result from appearing current in the offline report if the latest result cannot be verified. Keep valid history visible. `1443daba4` See [teacher exports](./evidence.md#teacher-exports-across-pages-on-28-december).
+
 - [x] Guide students to the first unconfirmed step in each practice set. If both earlier steps are correct, help the student edit the missed answer. Keep review optional. `901fd5b24`
 - [x] Show when the app saved each practice answer. Let an active student try the question again with blank fields. Keep past answers and scores. `901fd5b24`
 - [x] Show the latest missed IM3 answer in recent history when a student returns to that question. Exclude other questions and corrected attempts. `66be56748` See the [local Chrome checks](./evidence.md#one-student-in-four-courses-on-28-december).
