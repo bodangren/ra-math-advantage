@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { gradeLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
+import { withoutName } from "@/lib/activities/practice-step-form";
 import { authoredPractice } from "@/lib/activities/server-grading";
 
 it.each([
@@ -28,6 +29,12 @@ it.each([
   ],
   ["6.5", 1, "independent", "independent-7a-rate", "k=ln(8.4375)/30", "k=ln(8.437)/30"],
   ["6.1", 1, "independent", "independent-3-equation", "5^(-2)=1/25", "5²=1/25"],
+  ["9.6", 1, "guided", "g1-midline", "y=0", "x=0"],
+  ["6.2", 2, "independent", "independent-12-valid", "x=3/2", "y=3/2"],
+  ["6.1", 6, "guided", "rule", "-2+2log_4(x+3)", "2+2log_4(x+3)"],
+  ["6.1", 6, "independent", "rule", "1-3log(x-2)", "1+3log(x-2)"],
+  ["6.5", 2, "guided", "guided-3-rate", "k=-ln(0.5)/32", "k=ln(0.5)/32"],
+  ["6.5", 2, "guided", "guided-3-rate", "k=ln(0.5)/(-32)", "k=0.0216608494"],
   ["4.6", 5, "independent", "cubed-equation", "-8=2v+3", "8=2v+3"],
   ["4.6", 5, "independent", "cubed-equation", "2*v+3=-8", "2/v+3=-8"],
   ["5.1", 3, "guided", "rule", "g(x)=2^x-3", "g(x)=2^(x-3)"],
@@ -55,6 +62,13 @@ it.each([
   ["4.6", 1, "guided", "guided-set", "3.0", "3/0"],
   ["4.6", 3, "independent", "independent-candidate", "242/8", "242/9"],
   ["4.6", 3, "independent", "independent-candidate", "30.250", "3 0.25"],
+  ["4.5", 6, "independent", "multiplier", "sqrt(10x³)", "sqrt(10x²)"],
+  ["1.1", 1, "guided", "domain", "all reals", "x>=0"],
+  ["1.1", 1, "guided", "domain", "(-inf, inf)", "(-inf, 0)"],
+  ["1.1", 1, "guided", "range", "[-3, inf)", "(-3, inf)"],
+  ["1.1", 1, "guided", "range", "y ≥ -3", "x>=-3"],
+  ["2.2", 3, "independent", "relevant-range", "y >= 1.5", "y > 1.5"],
+  ["5.1", 1, "guided", "range", "(0, inf)", "[0, inf)"],
   ["7.4", 3, "independent", "independent-10-y-intercept", "-6/14", "-6/15"],
 ] as const)(
   "grades IM3 %s example %i %s %s with %s and rejects %s",
@@ -66,3 +80,45 @@ it.each([
     expect(check(valid)).toMatchObject({ rawAnswer: valid, isCorrect: true });
   },
 );
+
+it("accepts an interval for an inequality key and keeps a requested interval", () => {
+  const check = (lesson: string, number: number, label: string, raw: string) => {
+    const practice = authoredPractice(lesson, number, "guided")!;
+    const { id } = practice.fields.find((field) => field.label === label)!;
+    return gradeLesson11Practice(practice, { [id]: raw }, true).find((p) => p.partId === id)!
+      .isCorrect;
+  };
+  expect(check("4.2", 6, "Physical domain of the radius", "[0, infinity)")).toBe(true);
+  expect(check("4.2", 6, "Physical domain of the radius", "(0, infinity)")).toBe(false);
+  expect(check("5.2", 4, "Solution interval", "(-inf, 1)")).toBe(true);
+  // The prompt asks for interval notation.
+  expect(check("5.2", 4, "Solution interval", "x<1")).toBe(false);
+});
+
+it("keeps the earlier verdict for a log rule that only the current rule reads", () => {
+  const practice = authoredPractice("6.1", 6, "guided")!;
+  const check = (rule?: "stepForms") =>
+    gradeLesson11Practice(practice, { rule: "-2+2log4(x+3)" }, true, rule).find(
+      (p) => p.partId === "rule",
+    )!.isCorrect;
+  expect(check("stepForms")).toBe(false);
+  expect(check()).toBe(true);
+});
+
+it.each([
+  ["1", "x-value at the larger y-root", "x=1", "y=1"],
+  ["2", "Range", "y=2", "x=2"],
+  ["2", "Domain", "x=2", "y=2"],
+])("reads only the variable that the label asks for: %s, %s", (value, label, right, wrong) => {
+  expect(withoutName(right, label)).toBe(value);
+  expect(withoutName(wrong, label)).toBe(wrong);
+});
+
+it("rejects y=1 for an x-value in Lesson 1.8", () => {
+  const practice = authoredPractice("1.8", 1, "independent")!;
+  const field = practice.fields.find(({ label }) => /x-value at the larger y-root/i.test(label))!;
+  const correct = (value: string) =>
+    gradeLesson11Practice(practice, { [field.id]: value }).find(({ partId }) => partId === field.id)
+      ?.isCorrect;
+  expect([correct("1"), correct("x=1"), correct("y=1")]).toEqual([true, true, false]);
+});

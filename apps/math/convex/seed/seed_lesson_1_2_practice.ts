@@ -1,5 +1,8 @@
 import { lessonDescriptions } from "../../lib/curriculum/student-language";
 import {
+  currentPractice,
+  currentSolver,
+  currentText,
   priorRationalExponents43,
   rationalExponents43,
   radicalQuiz,
@@ -129,12 +132,12 @@ function practiceProps(example: Example, mode: "guided" | "independent") {
 // These two wording changes supply the scale of a similar triangle. The scored fields stay the same.
 const lesson92SideLengths = {
   guided: {
-    previous: String.raw`Use Worksheet #7. In a right triangle, angle $A$ is acute and $\tan A=\frac{8}{15}$. Identify the opposite and adjacent leg lengths from the ratio. Find the hypotenuse. Then find the five remaining trigonometric functions.`,
-    clarified: String.raw`Use Worksheet #7. In a right triangle, angle $A$ is acute and $\tan A=\frac{8}{15}$. The adjacent leg is $15$ units long. Give the opposite and adjacent leg lengths. Find the hypotenuse. Then find the five remaining trigonometric functions.`,
+    previous: String.raw`In a right triangle, angle $A$ is acute and $\tan A=\frac{8}{15}$. Identify the opposite and adjacent leg lengths from the ratio. Find the hypotenuse. Then find the five remaining trigonometric functions.`,
+    clarified: String.raw`In a right triangle, angle $A$ is acute and $\tan A=\frac{8}{15}$. The adjacent leg is $15$ units long. Give the opposite and adjacent leg lengths. Find the hypotenuse. Then find the five remaining trigonometric functions.`,
   },
   independent: {
-    previous: String.raw`Use Worksheet #10. In a right triangle, angle $B$ is acute and $\sin B=\frac{4}{9}$. Find the other leg. Then find the five remaining trigonometric functions. Give exact values.`,
-    clarified: String.raw`Use Worksheet #10. In a right triangle, angle $B$ is acute and $\sin B=\frac{4}{9}$. The hypotenuse is $9$ units long. Find the adjacent leg. Then find the five remaining trigonometric functions. Give exact values.`,
+    previous: String.raw`In a right triangle, angle $B$ is acute and $\sin B=\frac{4}{9}$. Find the other leg. Then find the five remaining trigonometric functions. Give exact values.`,
+    clarified: String.raw`In a right triangle, angle $B$ is acute and $\sin B=\frac{4}{9}$. The hypotenuse is $9$ units long. Find the adjacent leg. Then find the five remaining trigonometric functions. Give exact values.`,
   },
 } as const;
 
@@ -222,15 +225,15 @@ async function upsertActivity(
   if (lessonKey === "6.1" && example.number === 4 && mode !== "worked") {
     const prompt =
       mode === "guided"
-        ? String.raw`In Worksheet #23, the guitar value is $y=400(1.0065)^x$. Here $x$ is years, and $400$ dollars is the initial cost. Solve for $x$ when $y$ is known. Enter the equation after division and the inverse equation.`
-        : String.raw`In mixed exercise #44, Maria invests $1000 in a savings account that pays 4% interest compounded annually. The account value after $x$ years is $A=1000(1.04^x)$. Solve for $x$ when the account value $A$ is known. Enter the equation after division and the inverse equation.`;
+        ? String.raw`The guitar value is $y=400(1.0065)^x$. Here $x$ is years, and $400$ dollars is the initial cost. Solve for $x$ when $y$ is known. Enter the equation after division and the inverse equation.`
+        : String.raw`Maria invests $1000 in a savings account that pays 4% interest compounded annually. The account value after $x$ years is $A=1000(1.04^x)$. Solve for $x$ when the account value $A$ is known. Enter the equation after division and the inverse equation.`;
     previousProps = { ...props, prompt };
   }
   if (lessonKey === "6.5" && example.number === 3 && mode !== "worked") {
     const prompt =
       mode === "guided"
-        ? String.raw`Use Worksheet #4a and #4b. Carbon-14 has decay constant $k=0.00012$ per year and half-life about 5730 years. For #4a, a fossil has lost 95% of its Carbon-14. For #4b, an animal skeleton has 95% remaining. Set the initial amount to 1. For each part, solve for $t$ and give the half-life interval in years. Round the age to the nearest year. Substitute that rounded age to verify the percent remaining, to the nearest tenth of a percent.`
-        : String.raw`Use Worksheet #5. An ancient wooden tool has 22% of its original Carbon-14. Carbon-14 has decay constant $k=0.00012$ per year and half-life about 5730 years. Set the initial amount to 1. Solve for the age to the nearest year. Give the lower and upper half-life bounds in years. Substitute the rounded age and give the percent remaining to the nearest tenth of a percent.`;
+        ? String.raw`Carbon-14 has decay constant $k=0.00012$ per year and half-life about 5730 years. For #4a, a fossil has lost 95% of its Carbon-14. For #4b, an animal skeleton has 95% remaining. Set the initial amount to 1. For each part, solve for $t$ and give the half-life interval in years. Round the age to the nearest year. Substitute that rounded age to verify the percent remaining, to the nearest tenth of a percent.`
+        : String.raw`An ancient wooden tool has 22% of its original Carbon-14. Carbon-14 has decay constant $k=0.00012$ per year and half-life about 5730 years. Set the initial amount to 1. Solve for the age to the nearest year. Give the lower and upper half-life bounds in years. Substitute the rounded age and give the percent remaining to the nearest tenth of a percent.`;
     previousProps = { ...props, prompt };
   }
   let earliestProps;
@@ -269,34 +272,31 @@ async function upsertActivity(
     if (
       fields?.some(
         (f) =>
-          f.id === "independent-7-at-6" && f.label === "#7 model cost at 6 parts (cents per part)",
+          f.id === "independent-7-at-6" && f.label === "Model cost at 6 parts (cents per part)",
       )
     ) {
       previousProps = {
         ...props,
         fields: fields.map((f) =>
           f.id === "independent-7-at-6"
-            ? { ...f, label: "#7 cost for the sixth part (cents per part)" }
+            ? { ...f, label: "Cost for the sixth part (cents per part)" }
             : f,
         ),
       };
     }
   }
-  if (previousProps) {
-    const {
-      _id,
-      _creationTime,
-      createdAt: _createdAt,
-      updatedAt: _updatedAt,
-      ...stored
-    } = existing;
-    if (
-      sameStoredContent(stored, { ...authored, props: previousProps }) ||
-      (earliestProps && sameStoredContent(stored, { ...authored, props: earliestProps }))
-    ) {
-      await ctx.db.patch(_id, { props, updatedAt: now });
-      return _id;
-    }
+  const { _id, _creationTime, createdAt: _createdAt, updatedAt: _updatedAt, ...stored } = existing;
+  // An earlier copy differs only in the wording that currentPractice corrects.
+  const current = { ...stored, props: currentPractice(lessonKey, stored.props) };
+  if (
+    [props, previousProps, earliestProps].some(
+      (earlier) =>
+        earlier &&
+        sameStoredContent(current, { ...authored, props: currentPractice(lessonKey, earlier) }),
+    )
+  ) {
+    await ctx.db.patch(_id, { props, updatedAt: now });
+    return _id;
   }
   throw new Error(
     `Lesson ${lessonKey} activity ${stableActivityId} conflicts with authored content`,
@@ -1231,6 +1231,16 @@ async function seedLessonPracticeV2(
             found[0].sectionType !== section.sectionType ||
             !sameStoredContent(found[0].content, section.content)
           ) {
+            const markdown = "markdown" in section.content ? section.content.markdown : undefined;
+            if (
+              typeof markdown === "string" &&
+              found[0].sectionType === "text" &&
+              "markdown" in found[0].content &&
+              currentText(lessonKey, found[0].content.markdown) === markdown
+            ) {
+              await ctx.db.patch(found[0]._id, { content: { markdown } });
+              continue;
+            }
             if (
               (moduleNumber === 9 || (lessonKey === "6.5" && number === 3)) &&
               mode === "worked" &&
@@ -1246,7 +1256,10 @@ async function seedLessonPracticeV2(
                       String.raw`Carbon-14 has decay constant $k=0.00012$ per year and a half-life of about 5730 years. A charcoal sample contains 18.6% of its original Carbon-14. Estimate its age.`,
                     )
                   : previousTrigWorked(`${lessonKey}-${number}`, section.content.markdown);
-              if (sameStoredContent(found[0].content, { markdown: previous })) {
+              if (
+                "markdown" in found[0].content &&
+                currentText(lessonKey, found[0].content.markdown) === previous
+              ) {
                 await ctx.db.patch(found[0]._id, {
                   content: { markdown: section.content.markdown },
                 });
@@ -1327,6 +1340,21 @@ async function seedLessonPracticeV2(
       ) {
         const markdown = revisedRadicalText(sourcePhase.title, content.markdown);
         if (markdown !== content.markdown) content = { markdown };
+      }
+      if (section.sectionType === "text" && "markdown" in content) {
+        const markdown = currentText(lessonKey, content.markdown);
+        if (markdown !== content.markdown) content = { markdown };
+      }
+      if (
+        lessonKey === "1.5" &&
+        "activityId" in content &&
+        content.componentKey === "step-by-step-solver"
+      ) {
+        const id = ctx.db.normalizeId("activities", content.activityId);
+        const activity = id ? await ctx.db.get(id) : null;
+        const props = activity && currentSolver(activity.props);
+        if (props && !sameStoredContent(activity.props, props))
+          await ctx.db.patch(activity._id, { props, updatedAt: now });
       }
       if (lessonKey === "9.5" && section.sequenceOrder === 1 && section.sectionType === "text") {
         if (

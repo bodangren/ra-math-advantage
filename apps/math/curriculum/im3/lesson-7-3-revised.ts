@@ -131,7 +131,7 @@ $$3x=-4\qquad x=-\frac43$$
 
 The function is undefined at $x=-\frac43$.`,
     guided: {
-      prompt: String.raw`Use Worksheet #1, #2, and #5. For each reciprocal function, set the denominator equal to zero and enter the excluded value.
+      prompt: String.raw`For each reciprocal function, set the denominator equal to zero and enter the excluded value.
 
 #1 $f(x)=\frac{5}{x}$
 
@@ -150,7 +150,7 @@ The function is undefined at $x=-\frac43$.`,
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #4, #3, and #6. For each reciprocal function, set the denominator equal to zero and enter the excluded value.
+      prompt: String.raw`For each reciprocal function, set the denominator equal to zero and enter the excluded value.
 
 #4 $g(x)=\frac{5}{-6x}$
 
@@ -234,23 +234,23 @@ The $y$-intercept is $(0,1.8)$.`,
         "The graph has two branches. They approach x=2.5 and y=2. The branches do not cross either asymptote.",
     },
     guided: {
-      prompt: String.raw`Use Worksheet #7. Analyze $f(x)=\frac{1}{x-1}$. Find both asymptotes, the domain and range, and the intercepts. The table has the x values. Enter each y value. Then graph all points on both branches and enter the function and asymptotes. The graph uses $x$ for the input and $y$ for the output.`,
+      prompt: String.raw`Analyze $f(x)=\frac{1}{x-1}$. Find both asymptotes, the domain and range, and the intercepts. The table has the x values. Enter each y value. Then graph all points on both branches and enter the function and asymptotes. The graph uses $x$ for the input and $y$ for the output.`,
       fields: [
         field(
           "guided-7-function",
-          "#7 reciprocal function for the graph",
+          "Reciprocal function for the graph",
           "1/(x-1)",
           "Use the given rule. The graph input is x.",
         ),
-        field("guided-7-vertical-asymptote", "#7 vertical asymptote", "x=1"),
-        field("guided-7-horizontal-asymptote", "#7 horizontal asymptote", "y=0"),
-        field("guided-7-domain", "#7 domain", [
+        field("guided-7-vertical-asymptote", "Vertical asymptote", "x=1"),
+        field("guided-7-horizontal-asymptote", "Horizontal asymptote", "y=0"),
+        field("guided-7-domain", "Domain", [
           "x≠1",
           "x!=1",
           "(-infinity,1)U(1,infinity)",
           "(-∞,1)∪(1,∞)",
         ]),
-        field("guided-7-range", "#7 range", [
+        field("guided-7-range", "Range", [
           "y≠0",
           "y!=0",
           "(-infinity,0)U(0,infinity)",
@@ -258,13 +258,13 @@ The $y$-intercept is $(0,1.8)$.`,
         ]),
         field(
           "guided-7-x-intercept",
-          "#7 x-intercept",
+          "x-intercept",
           "none",
           "A reciprocal function with a nonzero numerator does not cross y=0.",
         ),
-        numberField("guided-7-y-intercept", "#7 y-intercept value", -1),
+        numberField("guided-7-y-intercept", "y-intercept value", -1),
         ...reciprocalFunctionPoints.map(({ x, y }) =>
-          numberField(`guided-7-table-${String(x).replace(".", "-")}`, `#7 table value f(${x})`, y),
+          numberField(`guided-7-table-${String(x).replace(".", "-")}`, `Table value f(${x})`, y),
         ),
       ],
       graph: {
@@ -290,29 +290,29 @@ The $y$-intercept is $(0,1.8)$.`,
       },
     },
     independent: {
-      prompt: String.raw`Use Worksheet #8. Analyze $f(x)=-\frac1x+4$. Find both asymptotes, the domain and range, and the intercepts. The table has the x values. Enter each y value. Then graph all points on both branches and enter the function and asymptotes. The graph uses $x$ for the input and $y$ for the output.`,
+      prompt: String.raw`Analyze $f(x)=-\frac1x+4$. Find both asymptotes, the domain and range, and the intercepts. The table has the x values. Enter each y value. Then graph all points on both branches and enter the function and asymptotes. The graph uses $x$ for the input and $y$ for the output.`,
       fields: [
-        field("independent-8-function", "#8 reciprocal function for the graph", "-1/x+4"),
-        field("independent-8-vertical-asymptote", "#8 vertical asymptote", "x=0"),
-        field("independent-8-horizontal-asymptote", "#8 horizontal asymptote", "y=4"),
-        field("independent-8-domain", "#8 domain", [
+        field("independent-8-function", "Reciprocal function for the graph", "-1/x+4"),
+        field("independent-8-vertical-asymptote", "Vertical asymptote", "x=0"),
+        field("independent-8-horizontal-asymptote", "Horizontal asymptote", "y=4"),
+        field("independent-8-domain", "Domain", [
           "x≠0",
           "x!=0",
           "(-infinity,0)U(0,infinity)",
           "(-∞,0)∪(0,∞)",
         ]),
-        field("independent-8-range", "#8 range", [
+        field("independent-8-range", "Range", [
           "y≠4",
           "y!=4",
           "(-infinity,4)U(4,infinity)",
           "(-∞,4)∪(4,∞)",
         ]),
-        numberField("independent-8-x-intercept", "#8 x-intercept value", 0.25),
-        field("independent-8-y-intercept", "#8 y-intercept", "none"),
+        numberField("independent-8-x-intercept", "x-intercept value", 0.25),
+        field("independent-8-y-intercept", "y-intercept", "none"),
         ...shiftedReciprocalPoints.map(({ x, y }) =>
           numberField(
             `independent-8-table-${String(x).replace(".", "-")}`,
-            `#8 table value f(${x})`,
+            `Table value f(${x})`,
             y,
           ),
         ),
@@ -392,22 +392,22 @@ Resistance is positive for this passive circuit. The physical model uses $R>0$ a
         "The graph has separate branches for R<0 and R>0. The vertical asymptote is R=0; the horizontal asymptote is I=0.",
     },
     guided: {
-      prompt: String.raw`Use Worksheet #11. An 800-mile flight is delayed for two hours. Let $t=0$ be the scheduled departure time. The plane's travel time at time $t$ is $t-2$ hours. Write the average-speed function, graph only its physical branch, and analyze its key features. The table has the t values. Enter each matching average speed.`,
+      prompt: String.raw`An 800-mile flight is delayed for two hours. Let $t=0$ be the scheduled departure time. The plane's travel time at time $t$ is $t-2$ hours. Write the average-speed function, graph only its physical branch, and analyze its key features. The table has the t values. Enter each matching average speed.`,
       fields: [
         field(
           "guided-11-function",
-          "#11 average-speed function",
+          "Average-speed function",
           "800/(t-2)",
           "Use distance divided by the flight time t−2.",
         ),
-        field("guided-11-vertical-asymptote", "#11 vertical asymptote", "t=2"),
-        field("guided-11-horizontal-asymptote", "#11 horizontal asymptote", "r=0"),
-        field("guided-11-domain", "#11 physical domain", ["t>2", "2<t", "(2,∞)"]),
-        field("guided-11-range", "#11 physical range", ["r>0", "0<r", "(0,∞)"]),
-        field("guided-11-intercepts", "#11 intercepts", ["none", "no intercepts"]),
-        numberField("guided-11-limit", "#11 speed approached for large t, in mi/h", 0),
+        field("guided-11-vertical-asymptote", "Vertical asymptote", "t=2"),
+        field("guided-11-horizontal-asymptote", "Horizontal asymptote", "r=0"),
+        field("guided-11-domain", "Physical domain", ["t>2", "2<t", "(2,∞)"]),
+        field("guided-11-range", "Physical range", ["r>0", "0<r", "(0,∞)"]),
+        field("guided-11-intercepts", "Intercepts", ["none", "no intercepts"]),
+        numberField("guided-11-limit", "Speed approached for large t, in mi/h", 0),
         ...flightPoints.map(({ x, y }) =>
-          numberField(`guided-11-table-${x}`, `#11 average speed at t=${x} h (mi/h)`, y),
+          numberField(`guided-11-table-${x}`, `Average speed at t=${x} h (mi/h)`, y),
         ),
       ],
       graph: {
@@ -429,29 +429,29 @@ Resistance is positive for this passive circuit. The physical model uses $R>0$ a
       },
     },
     independent: {
-      prompt: String.raw`Use Worksheet #12. A company pays 5,000 dollars in rent and overhead and 435 dollars for parts for each computer. Let $n$ be the number of computers and $C$ be the average cost per computer. Write the average-cost function. The table has positive integer values of n. Enter each matching average cost. Plot only the discrete observations. Then analyze the function's features in context.`,
+      prompt: String.raw`A company pays 5,000 dollars in rent and overhead and 435 dollars for parts for each computer. Let $n$ be the number of computers and $C$ be the average cost per computer. Write the average-cost function. The table has positive integer values of n. Enter each matching average cost. Plot only the discrete observations. Then analyze the function's features in context.`,
       fields: [
-        field("independent-12-function", "#12 average-cost function", "435+5000/n"),
+        field("independent-12-function", "Average-cost function", "435+5000/n"),
         field(
           "independent-12-vertical-asymptote",
-          "#12 vertical asymptote of the algebraic model",
+          "Vertical asymptote of the algebraic model",
           "n=0",
         ),
         field(
           "independent-12-horizontal-asymptote",
-          "#12 horizontal asymptote of the algebraic model",
+          "Horizontal asymptote of the algebraic model",
           "C=435",
         ),
-        field("independent-12-domain", "#12 domain in context", ["positive integers", "positive integer values", "n is a positive integer", "n∈Z, n>0", "n∈ℤ, n>0", "n∈Z, n≥1", "n∈ℤ, n≥1"]),
-        field("independent-12-range", "#12 cost values form a discrete set or an interval", [
+        field("independent-12-domain", "Domain in context", ["positive integers", "positive integer values", "n is a positive integer", "n∈Z, n>0", "n∈ℤ, n>0", "n∈Z, n≥1", "n∈ℤ, n≥1"]),
+        field("independent-12-range", "Cost values form a discrete set or an interval", [
           "discrete",
           "discrete set",
         ]),
-        numberField("independent-12-maximum", "#12 maximum cost in context, in dollars", 5435),
-        numberField("independent-12-limit", "#12 cost approached as n increases, in dollars", 435),
-        field("independent-12-intercepts", "#12 intercepts in context", "none"),
+        numberField("independent-12-maximum", "Maximum cost in context, in dollars", 5435),
+        numberField("independent-12-limit", "Cost approached as n increases, in dollars", 435),
+        field("independent-12-intercepts", "Intercepts in context", "none"),
         ...computerCostPoints.map(({ x, y }) =>
-          numberField(`independent-12-table-${x}`, `#12 average cost at n=${x} computers ($)`, y),
+          numberField(`independent-12-table-${x}`, `Average cost at n=${x} computers ($)`, y),
         ),
       ],
       graph: {
@@ -482,7 +482,7 @@ Resistance is positive for this passive circuit. The physical model uses $R>0$ a
     title: "Graph a transformed reciprocal function",
     worked: String.raw`Graph $g(x)=\frac{-4}{x+1}-2$. State the domain and range.
 
-![Reveal Example 4 graph of the parent function f(x) = 1/x and its transformed reciprocal g(x) = −4/(x+1)−2. Dashed asymptotes are x = −1 and y = −2.](/im3-73-e4-reveal-graph.png)
+![Graph of the parent function f(x) = 1/x and its transformed reciprocal g(x) = −4/(x+1)−2. Dashed asymptotes are x = −1 and y = −2.](/im3-73-e4-reveal-graph.png)
 
 ### Step 1. Identify the transformations.
 
@@ -506,9 +506,9 @@ Plot $(-3,0)$, $(-2,2)$, $(0,-6)$, and $(1,-4)$ with the asymptotes. The domain 
 
 ### Step 4. Draw and compare the two branches.
 
-Draw the left branch above $y=-2$ and the right branch below $y=-2$. Each branch approaches its vertical and horizontal asymptotes. Use the plotted points to position each branch. The source graph also shows the parent function for comparison.`,
+Draw the left branch above $y=-2$ and the right branch below $y=-2$. Each branch approaches its vertical and horizontal asymptotes. Use the plotted points to position each branch. The graph also shows the parent function for comparison.`,
     guided: {
-      prompt: String.raw`Use Worksheet #14. Graph $f(x)=\frac{-1}{x+5}-6$. State the vertical and horizontal asymptotes, domain, and range. Evaluate the function at the four given inputs. Plot two points on each side of the vertical asymptote. Enter both asymptotes and graph the function.`,
+      prompt: String.raw`Graph $f(x)=\frac{-1}{x+5}-6$. State the vertical and horizontal asymptotes, domain, and range. Evaluate the function at the four given inputs. Plot two points on each side of the vertical asymptote. Enter both asymptotes and graph the function.`,
       graph: reciprocalGraph(
         [-10, 2],
         [-10, 2],
@@ -525,36 +525,36 @@ Draw the left branch above $y=-2$ and the right branch below $y=-2$. Each branch
       fields: [
         field(
           "guided-14-a",
-          "#14 value of a",
+          "Value of a",
           -1,
           "Compare the numerator with the form a/(x−h)+k.",
         ),
         field(
           "guided-14-h",
-          "#14 value of h",
+          "Value of h",
           -5,
           "Use the vertical asymptote and the sign in x−h.",
         ),
-        field("guided-14-k", "#14 value of k", -6, "Use the horizontal asymptote."),
+        field("guided-14-k", "Value of k", -6, "Use the horizontal asymptote."),
         field(
           "guided-14-rule",
-          "#14 function rule",
+          "Function rule",
           "-1/(x+5)-6",
           "Enter the transformed parent function.",
         ),
-        field("guided-14-left-far", "#14 value of f(-7)", -5.5, "Substitute −7 for x."),
-        field("guided-14-left-point", "#14 value of f(-6)", -5),
-        field("guided-14-right-point", "#14 value of f(-4)", -7),
-        field("guided-14-right-far", "#14 value of f(-3)", -6.5),
-        field("guided-14-vertical-asymptote", "#14 vertical asymptote", "x=-5"),
-        field("guided-14-horizontal-asymptote", "#14 horizontal asymptote", "y=-6"),
-        field("guided-14-domain", "#14 domain", [
+        field("guided-14-left-far", "Value of f(-7)", -5.5, "Substitute −7 for x."),
+        field("guided-14-left-point", "Value of f(-6)", -5),
+        field("guided-14-right-point", "Value of f(-4)", -7),
+        field("guided-14-right-far", "Value of f(-3)", -6.5),
+        field("guided-14-vertical-asymptote", "Vertical asymptote", "x=-5"),
+        field("guided-14-horizontal-asymptote", "Horizontal asymptote", "y=-6"),
+        field("guided-14-domain", "Domain", [
           "x!=-5",
           "x≠-5",
           "(-infinity,-5)U(-5,infinity)",
           "(-∞,-5)∪(-5,∞)",
         ]),
-        field("guided-14-range", "#14 range", [
+        field("guided-14-range", "Range", [
           "y!=-6",
           "y≠-6",
           "(-infinity,-6)U(-6,infinity)",
@@ -563,7 +563,7 @@ Draw the left branch above $y=-2$ and the right branch below $y=-2$. Each branch
       ],
     },
     independent: {
-      prompt: String.raw`Use Mixed Exercise #48. Graph $h(x)=\frac{2}{x-4}-5$. State the vertical and horizontal asymptotes, domain, and range. Evaluate the function at the four given inputs. Plot two points on each side of the vertical asymptote. Enter both asymptotes and graph the function.`,
+      prompt: String.raw`Graph $h(x)=\frac{2}{x-4}-5$. State the vertical and horizontal asymptotes, domain, and range. Evaluate the function at the four given inputs. Plot two points on each side of the vertical asymptote. Enter both asymptotes and graph the function.`,
       graph: reciprocalGraph(
         [-2, 10],
         [-10, 2],
@@ -578,23 +578,23 @@ Draw the left branch above $y=-2$ and the right branch below $y=-2$. Each branch
         ],
       ),
       fields: [
-        field("independent-48-a", "#48 value of a", 2),
-        field("independent-48-h", "#48 value of h", 4),
-        field("independent-48-k", "#48 value of k", -5),
-        field("independent-48-rule", "#48 function rule", "2/(x-4)-5"),
-        field("independent-48-left-far", "#48 value of h(2)", -6),
-        field("independent-48-left-point", "#48 value of h(3)", -7),
-        field("independent-48-right-point", "#48 value of h(5)", -3),
-        field("independent-48-right-far", "#48 value of h(6)", -4),
-        field("independent-48-vertical-asymptote", "#48 vertical asymptote", "x=4"),
-        field("independent-48-horizontal-asymptote", "#48 horizontal asymptote", "y=-5"),
-        field("independent-48-domain", "#48 domain", [
+        field("independent-48-a", "Value of a", 2),
+        field("independent-48-h", "Value of h", 4),
+        field("independent-48-k", "Value of k", -5),
+        field("independent-48-rule", "Function rule", "2/(x-4)-5"),
+        field("independent-48-left-far", "Value of h(2)", -6),
+        field("independent-48-left-point", "Value of h(3)", -7),
+        field("independent-48-right-point", "Value of h(5)", -3),
+        field("independent-48-right-far", "Value of h(6)", -4),
+        field("independent-48-vertical-asymptote", "Vertical asymptote", "x=4"),
+        field("independent-48-horizontal-asymptote", "Horizontal asymptote", "y=-5"),
+        field("independent-48-domain", "Domain", [
           "x!=4",
           "x≠4",
           "(-infinity,4)U(4,infinity)",
           "(-∞,4)∪(4,∞)",
         ]),
-        field("independent-48-range", "#48 range", [
+        field("independent-48-range", "Range", [
           "y!=-5",
           "y≠-5",
           "(-infinity,-5)U(-5,infinity)",
@@ -606,9 +606,9 @@ Draw the left branch above $y=-2$ and the right branch below $y=-2$. Each branch
   {
     number: 5,
     title: "Write a reciprocal function from a graph",
-    worked: String.raw`Find $a$, $h$, and $k$. Then write the reciprocal function shown in the Reveal Example 5 graph.
+    worked: String.raw`Find $a$, $h$, and $k$. Then write the reciprocal function shown in the graph.
 
-![Reveal Example 5 reciprocal graph with vertical asymptote x = −4, horizontal asymptote y = −2, and marked point (−3, 3).](/im3-73-e5-reveal-graph.png)
+![Reciprocal graph with vertical asymptote x = −4, horizontal asymptote y = −2, and marked point (−3, 3).](/im3-73-e5-reveal-graph.png)
 
 ### Step 1. Read the asymptotes.
 
@@ -628,30 +628,26 @@ $$a=5$$
 
 $$g(x)=\frac{5}{x+4}-2$$`,
     guided: {
-      prompt: String.raw`Use Worksheet #19.
-
-![Worksheet #19 reciprocal graph with dashed asymptotes x = −3 and y = 6 and marked point (−6, 3).](/im3-73-e5-word19-graph.png)
+      prompt: String.raw`![Reciprocal graph with dashed asymptotes x = −3 and y = 6 and marked point (−6, 3).](/im3-73-e5-word19-graph.png)
 
 Identify $a$, $h$, and $k$ from the graph. Substitute the marked point into $g(x)=\frac{a}{x-h}+k$ to find $a$. Then enter the function rule and graph it to check your result.`,
       graph: reciprocalGraph([-12, 8], [-10, 14], "guided-19-rule", "guided-19-h", "guided-19-k"),
       fields: [
-        field("guided-19-h", "#19 value of h", "-3", "Read the vertical asymptote."),
-        field("guided-19-k", "#19 value of k", "6", "Read the horizontal asymptote."),
+        field("guided-19-h", "Value of h", "-3", "Read the vertical asymptote."),
+        field("guided-19-k", "Value of k", "6", "Read the horizontal asymptote."),
         field(
           "guided-19-substitution",
-          "#19 value of x − h at the marked point",
+          "Value of x − h at the marked point",
           -3,
           "Subtract the horizontal shift from the point’s x-coordinate.",
         ),
-        field("guided-19-subtract", "#19 value of y − k at the marked point", -3),
-        field("guided-19-a", "#19 value of a", 9, "Solve the substitution equation."),
-        field("guided-19-rule", "#19 function rule", "9/(x+3)+6", "Use the values of a, h, and k."),
+        field("guided-19-subtract", "Value of y − k at the marked point", -3),
+        field("guided-19-a", "Value of a", 9, "Solve the substitution equation."),
+        field("guided-19-rule", "Function rule", "9/(x+3)+6", "Use the values of a, h, and k."),
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #22.
-
-![Worksheet #22 reciprocal graph with dashed asymptotes x = 2 and y = 2 and marked point (7, 1).](/im3-73-e5-word22-graph.png)
+      prompt: String.raw`![Reciprocal graph with dashed asymptotes x = 2 and y = 2 and marked point (7, 1).](/im3-73-e5-word22-graph.png)
 
 Identify $a$, $h$, and $k$ from the graph. Substitute the marked point into $g(x)=\frac{a}{x-h}+k$ to find $a$. Then enter the function rule and graph it to check your result.`,
       graph: reciprocalGraph(
@@ -662,12 +658,12 @@ Identify $a$, $h$, and $k$ from the graph. Substitute the marked point into $g(x
         "independent-22-k",
       ),
       fields: [
-        field("independent-22-h", "#22 value of h", "2"),
-        field("independent-22-k", "#22 value of k", "2"),
-        field("independent-22-substitution", "#22 value of x − h at the marked point", 5),
-        field("independent-22-subtract", "#22 value of y − k at the marked point", -1),
-        field("independent-22-a", "#22 value of a", -5),
-        field("independent-22-rule", "#22 function rule", "-5/(x-2)+2"),
+        field("independent-22-h", "Value of h", "2"),
+        field("independent-22-k", "Value of k", "2"),
+        field("independent-22-substitution", "Value of x − h at the marked point", 5),
+        field("independent-22-subtract", "Value of y − k at the marked point", -1),
+        field("independent-22-a", "Value of a", -5),
+        field("independent-22-rule", "Function rule", "-5/(x-2)+2"),
       ],
     },
   },

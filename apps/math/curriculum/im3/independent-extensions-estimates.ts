@@ -13,7 +13,7 @@ function fields(source: Lesson11Practice, answers: (string | number)[]) {
         : typeof target === "number" && typeof original === "object" && "tolerance" in original
           ? { value: target, tolerance: original.tolerance }
           : target;
-    return { ...field, label: field.label.replace(/^#\d+ /, ""), answer };
+    return { ...field, answer };
   });
 }
 

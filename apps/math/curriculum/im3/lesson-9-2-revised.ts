@@ -112,7 +112,7 @@ $$
 \end{aligned}
 $$`,
     guided: {
-      prompt: String.raw`Use Worksheet #4. The triangle is a right triangle. Angle $\theta$ is opposite the side of length $45$. The adjacent leg is $24$. Find the hypotenuse. Then find the exact values of the six trigonometric functions of $\theta$.`,
+      prompt: String.raw`The triangle is a right triangle. Angle $\theta$ is opposite the side of length $45$. The adjacent leg is $24$. Find the hypotenuse. Then find the exact values of the six trigonometric functions of $\theta$.`,
       fields: [
         numberField("hypotenuse", "Hypotenuse", 51, "Use 24² + 45² = c²."),
         ...sixFunctionFields({
@@ -126,7 +126,7 @@ $$`,
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #5. The triangle is a right triangle. The hypotenuse is $11$. The side opposite $\theta$ is $5$. Find the adjacent side. Then find the exact values of the six trigonometric functions of $\theta$.`,
+      prompt: String.raw`The triangle is a right triangle. The hypotenuse is $11$. The side opposite $\theta$ is $5$. Find the adjacent side. Then find the exact values of the six trigonometric functions of $\theta$.`,
       fields: [
         ratioField(
           "adjacent",
@@ -177,7 +177,7 @@ $$
 \end{aligned}
 $$`,
     guided: {
-      prompt: String.raw`Use Worksheet #7. In a right triangle, angle $A$ is acute and $\tan A=\frac{8}{15}$. The adjacent leg is $15$ units long. Give the opposite and adjacent leg lengths. Find the hypotenuse. Then find the five remaining trigonometric functions.`,
+      prompt: String.raw`In a right triangle, angle $A$ is acute and $\tan A=\frac{8}{15}$. The adjacent leg is $15$ units long. Give the opposite and adjacent leg lengths. Find the hypotenuse. Then find the five remaining trigonometric functions.`,
       fields: [
         numberField("opposite", "Opposite leg", 8),
         numberField("adjacent", "Adjacent leg", 15),
@@ -192,7 +192,7 @@ $$`,
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #10. In a right triangle, angle $B$ is acute and $\sin B=\frac{4}{9}$. The hypotenuse is $9$ units long. Find the adjacent leg. Then find the five remaining trigonometric functions. Give exact values.`,
+      prompt: String.raw`In a right triangle, angle $B$ is acute and $\sin B=\frac{4}{9}$. The hypotenuse is $9$ units long. Find the adjacent leg. Then find the five remaining trigonometric functions. Give exact values.`,
       fields: [
         ratioField(
           "adjacent",
@@ -253,7 +253,7 @@ $$`,
       instruction: "Point P is in Quadrant II.",
     },
     guided: {
-      prompt: String.raw`Use Worksheet #16. The terminal side of $\theta$ in standard position passes through $(-4,3)$. Plot the point. Find $r$. Then find the exact values of the six trigonometric functions.`,
+      prompt: String.raw`The terminal side of $\theta$ in standard position passes through $(-4,3)$. Plot the point. Find $r$. Then find the exact values of the six trigonometric functions.`,
       graph: pointGraph({ x: -4, y: 3 }, "Plot the point on the terminal side of θ."),
       fields: [
         numberField("radius", "Distance r from the origin", 5, "Use r = √(x² + y²)."),
@@ -268,7 +268,7 @@ $$`,
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #17. The terminal side of $\theta$ in standard position passes through $(-9,-40)$. Plot the point. Find $r$. Then find the exact values of the six trigonometric functions.`,
+      prompt: String.raw`The terminal side of $\theta$ in standard position passes through $(-9,-40)$. Plot the point. Find $r$. Then find the exact values of the six trigonometric functions.`,
       graph: pointGraph({ x: -9, y: -40 }, "Plot the point on the terminal side of θ."),
       fields: [
         numberField("radius", "Distance r from the origin", 41),
@@ -320,7 +320,7 @@ The cosecant and cotangent are undefined because their denominators are zero.`,
       instruction: "The terminal side lies on the negative x-axis.",
     },
     guided: {
-      prompt: String.raw`Use Worksheet #26. The terminal side of $\theta$ contains the point $(0,-7)$. Plot the point. Find $r$. Then find the exact values of the six trigonometric functions. State which functions are undefined and why.`,
+      prompt: String.raw`The terminal side of $\theta$ contains the point $(0,-7)$. Plot the point. Find $r$. Then find the exact values of the six trigonometric functions. State which functions are undefined and why.`,
       graph: pointGraph({ x: 0, y: -7 }, "Plot the given point on a coordinate plane."),
       fields: [
         numberField("radius", "Distance r from the origin", 7),
@@ -345,7 +345,7 @@ The cosecant and cotangent are undefined because their denominators are zero.`,
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #25. The terminal side of $\theta$ contains the point $(3,0)$. Plot the point. Find $r$. Then find the exact values of the six trigonometric functions. State which functions are undefined and why.`,
+      prompt: String.raw`The terminal side of $\theta$ contains the point $(3,0)$. Plot the point. Find $r$. Then find the exact values of the six trigonometric functions. State which functions are undefined and why.`,
       graph: pointGraph({ x: 3, y: 0 }, "Plot the given point on a coordinate plane."),
       fields: [
         numberField("radius", "Distance r from the origin", 3),
@@ -398,7 +398,7 @@ $$\theta'=\frac{4\pi}{3}-\pi=\frac{\pi}{3}$$
 
 The reference angle is $\frac{\pi}{3}$.`,
     guided: {
-      prompt: String.raw`Use Worksheet #34. Draw $135^\circ$ by plotting the terminal side. State its quadrant. Find its reference angle. Show your subtraction for teacher review.`,
+      prompt: String.raw`Draw $135^\circ$ by plotting the terminal side. State its quadrant. Find its reference angle. Show your subtraction for teacher review.`,
       angleDrawing: { angleFieldId: "terminal-angle" },
       fields: [
         degreeField("terminal-angle", "Signed terminal angle (degrees)", 135),
@@ -416,7 +416,7 @@ The reference angle is $\frac{\pi}{3}$.`,
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #38. Draw $-210^\circ$ by plotting the terminal side. State its quadrant. Give a positive coterminal angle and find the reference angle.`,
+      prompt: String.raw`Draw $-210^\circ$ by plotting the terminal side. State its quadrant. Give a positive coterminal angle and find the reference angle.`,
       angleDrawing: { angleFieldId: "terminal-angle" },
       fields: [
         degreeField("terminal-angle", "Signed terminal angle (degrees)", -210),
@@ -450,7 +450,7 @@ Tangent is negative in Quadrant IV. Therefore,
 
 $$\tan\frac{7\pi}{4}=-1$$`,
     guided: {
-      prompt: String.raw`Use Worksheet #44. Find the exact value of $\sin(-150^\circ)$. Identify the quadrant, find the reference angle, and apply the correct sign.`,
+      prompt: String.raw`Find the exact value of $\sin(-150^\circ)$. Identify the quadrant, find the reference angle, and apply the correct sign.`,
       fields: [
         choiceField("quadrant", "Quadrant of −150°", "III", ["I", "II", "III", "IV"]),
         degreeField("reference-angle-degrees", "Reference angle (degrees)", 30),
@@ -458,7 +458,7 @@ $$\tan\frac{7\pi}{4}=-1$$`,
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #41. Find the exact value of $\cos(-\frac{11\pi}{4})$. First find a coterminal angle between $0$ and $2\pi$. Then find the reference angle and apply the correct sign.`,
+      prompt: String.raw`Find the exact value of $\cos(-\frac{11\pi}{4})$. First find a coterminal angle between $0$ and $2\pi$. Then find the reference angle and apply the correct sign.`,
       fields: [
         {
           ...textField("coterminal-angle", "Coterminal angle in [0, 2π)", "5π/4"),
@@ -513,7 +513,7 @@ The ball is about $75.7$ inches above the ground.`,
         "The shoulder is the origin. The horizontal line is the ground, 57 inches below the shoulder.",
     },
     guided: {
-      prompt: String.raw`Use Worksheet #47. A ladder reaches $12$ feet up a building. It makes a $71.6^\circ$ angle with the ground. Let $x$ be the distance from the wall to the foot of the ladder. Select the tangent equation. Then find $x$ to the nearest tenth of a foot.`,
+      prompt: String.raw`A ladder reaches $12$ feet up a building. It makes a $71.6^\circ$ angle with the ground. Let $x$ be the distance from the wall to the foot of the ladder. Select the tangent equation. Then find $x$ to the nearest tenth of a foot.`,
       fields: [
         choiceField("equation", "Equation using tangent", "tan(71.6°) = 12/x", [
           "tan(71.6°) = x/12",
@@ -529,7 +529,7 @@ The ball is about $75.7$ inches above the ground.`,
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #68. A tree is $15\frac{1}{3}$ feet tall. The tree stands upright on level ground. Parts (a) and (b) show the shadow at two different times. Measure both angles at the top of the tree between the trunk and the line to the tip of the shadow. In part (a), the angle is $13^\circ$. Find the distance from the top of the tree to the tip of the shadow. In part (b), the angle is $58^\circ$. Find the length of the shadow. Select an equation for each part. Round each length to the nearest tenth of a foot.`,
+      prompt: String.raw`A tree is $15\frac{1}{3}$ feet tall. The tree stands upright on level ground. Parts (a) and (b) show the shadow at two different times. Measure both angles at the top of the tree between the trunk and the line to the tip of the shadow. In part (a), the angle is $13^\circ$. Find the distance from the top of the tree to the tip of the shadow. In part (b), the angle is $58^\circ$. Find the length of the shadow. Select an equation for each part. Round each length to the nearest tenth of a foot.`,
       fields: [
         choiceField(
           "part-a-equation",

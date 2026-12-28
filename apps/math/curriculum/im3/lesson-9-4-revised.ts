@@ -59,7 +59,7 @@ $$\text{period}=\pi-0=\pi\text{ radians}$$`,
       functions: [{ expression: "-4*cos(2*x)" }],
     },
     guided: {
-      prompt: String.raw`Use Worksheet #1 and its graph. Find the amplitude, midline, and period. Read the maximum and minimum values. Measure the horizontal distance between consecutive peaks.`,
+      prompt: String.raw`Use the graph. Find the amplitude, midline, and period. Read the maximum and minimum values. Measure the horizontal distance between consecutive peaks.`,
       graph: {
         domain: [0, 360],
         range: [-2.5, 2.5],
@@ -68,16 +68,16 @@ $$\text{period}=\pi-0=\pi\text{ radians}$$`,
         instruction: "Read the provided graph.",
       },
       fields: [
-        numberField("guided-1-amplitude", "#1 amplitude", 2),
+        numberField("guided-1-amplitude", "Amplitude", 2),
         {
-          ...numberField("guided-1-midline", "#1 midline y-value", 0),
+          ...numberField("guided-1-midline", "Midline y-value", 0),
           answerFormat: "midline" as const,
         },
-        degreeField("guided-1-period", "#1 period, degrees", 360),
+        degreeField("guided-1-period", "Period, degrees", 360),
       ],
     },
     independent: {
-      prompt: String.raw`Use the graph from Worksheet #4. Find the amplitude, midline, and period.`,
+      prompt: String.raw`Use the graph. Find the amplitude, midline, and period.`,
       graph: {
         domain: [0, 360],
         range: [-1.5, 1.5],
@@ -86,12 +86,12 @@ $$\text{period}=\pi-0=\pi\text{ radians}$$`,
         instruction: "Read the provided graph.",
       },
       fields: [
-        numberField("independent-4-amplitude", "#4 amplitude", 1),
+        numberField("independent-4-amplitude", "Amplitude", 1),
         {
-          ...numberField("independent-4-midline", "#4 midline y-value", 0),
+          ...numberField("independent-4-midline", "Midline y-value", 0),
           answerFormat: "midline" as const,
         },
-        degreeField("independent-4-period", "#4 period, degrees", 180),
+        degreeField("independent-4-period", "Period, degrees", 180),
       ],
     },
   },
@@ -112,21 +112,21 @@ $$|a|=|3|=3$$
 
 $$\text{period}=\frac{360^\circ}{|b|}=\frac{360^\circ}{5}=72^\circ$$`,
     guided: {
-      prompt: String.raw`Use Worksheet #5. Find the amplitude and period of $y=2\cos θ$. The angle is in degrees.
+      prompt: String.raw`Find the amplitude and period of $y=2\cos θ$. The angle is in degrees.
 
 ### Step 1. Identify $a$ and $b$.
 
 ### Step 2. Use $|a|$ for the amplitude and $360^\circ/|b|$ for the period.`,
       fields: [
-        numberField("guided-5-amplitude", "#5 amplitude", 2),
-        degreeField("guided-5-period", "#5 period, degrees", 360),
+        numberField("guided-5-amplitude", "Amplitude", 2),
+        degreeField("guided-5-period", "Period, degrees", 360),
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #10. Find the amplitude and period of $y=3\cos 2θ$. The angle is in degrees.`,
+      prompt: String.raw`Find the amplitude and period of $y=3\cos 2θ$. The angle is in degrees.`,
       fields: [
-        numberField("independent-10-amplitude", "#10 amplitude", 3),
-        degreeField("independent-10-period", "#10 period, degrees", 180),
+        numberField("independent-10-amplitude", "Amplitude", 3),
+        degreeField("independent-10-period", "Period, degrees", 180),
       ],
     },
   },
@@ -169,11 +169,11 @@ Plot the five points in order. Draw one smooth sine cycle through them. The curv
       ],
     },
     guided: {
-      prompt: String.raw`Use Worksheet #11. Find the amplitude, midline, and period of $y=3\sin θ$. Then graph one cycle. Plot the five quarter-cycle landmarks from $0^\circ$ through $360^\circ$ in order.`,
+      prompt: String.raw`Find the amplitude, midline, and period of $y=3\sin θ$. Then graph one cycle. Plot the five quarter-cycle landmarks from $0^\circ$ through $360^\circ$ in order.`,
       fields: [
-        numberField("guided-11-amplitude", "#11 amplitude", 3),
-        degreeField("guided-11-period", "#11 period, degrees", 360),
-        numberField("guided-11-midline", "#11 midline y-value", 0),
+        numberField("guided-11-amplitude", "Amplitude", 3),
+        degreeField("guided-11-period", "Period, degrees", 360),
+        numberField("guided-11-midline", "Midline y-value", 0),
       ],
       graph: constructionGraph(
         [0, 360],
@@ -192,11 +192,11 @@ Plot the five points in order. Draw one smooth sine cycle through them. The curv
       ),
     },
     independent: {
-      prompt: String.raw`Use Worksheet #14. Find the amplitude, midline, and period of $y=\frac32\sin θ$. Then graph one cycle. Plot the five quarter-cycle landmarks from $0^\circ$ through $360^\circ$ in order.`,
+      prompt: String.raw`Find the amplitude, midline, and period of $y=\frac32\sin θ$. Then graph one cycle. Plot the five quarter-cycle landmarks from $0^\circ$ through $360^\circ$ in order.`,
       fields: [
-        numberField("independent-14-amplitude", "#14 amplitude", 1.5),
-        degreeField("independent-14-period", "#14 period, degrees", 360),
-        numberField("independent-14-midline", "#14 midline y-value", 0),
+        numberField("independent-14-amplitude", "Amplitude", 1.5),
+        degreeField("independent-14-period", "Period, degrees", 360),
+        numberField("independent-14-midline", "Midline y-value", 0),
       ],
       graph: constructionGraph(
         [0, 360],
@@ -254,11 +254,11 @@ Plot the five points in order. Draw one smooth cosine cycle through them.`,
       ],
     },
     guided: {
-      prompt: String.raw`Use Worksheet #12. Find the amplitude, midline, and period of $y=\cos 3θ$. Then graph one cycle. Plot the five quarter-cycle landmarks from $0^\circ$ through one full period in order.`,
+      prompt: String.raw`Find the amplitude, midline, and period of $y=\cos 3θ$. Then graph one cycle. Plot the five quarter-cycle landmarks from $0^\circ$ through one full period in order.`,
       fields: [
-        numberField("guided-12-amplitude", "#12 amplitude", 1),
-        degreeField("guided-12-period", "#12 period, degrees", 120),
-        numberField("guided-12-midline", "#12 midline y-value", 0),
+        numberField("guided-12-amplitude", "Amplitude", 1),
+        degreeField("guided-12-period", "Period, degrees", 120),
+        numberField("guided-12-midline", "Midline y-value", 0),
       ],
       graph: constructionGraph(
         [0, 240],
@@ -277,11 +277,11 @@ Plot the five points in order. Draw one smooth cosine cycle through them.`,
       ),
     },
     independent: {
-      prompt: String.raw`Use Worksheet #15. Find the amplitude, midline, and period of $y=4\cos 2θ$. Then graph one cycle. Plot the five quarter-cycle landmarks from $0^\circ$ through one full period in order.`,
+      prompt: String.raw`Find the amplitude, midline, and period of $y=4\cos 2θ$. Then graph one cycle. Plot the five quarter-cycle landmarks from $0^\circ$ through one full period in order.`,
       fields: [
-        numberField("independent-15-amplitude", "#15 amplitude", 4),
-        degreeField("independent-15-period", "#15 period, degrees", 180),
-        numberField("independent-15-midline", "#15 midline y-value", 0),
+        numberField("independent-15-amplitude", "Amplitude", 4),
+        degreeField("independent-15-period", "Period, degrees", 180),
+        numberField("independent-15-midline", "Midline y-value", 0),
       ],
       graph: constructionGraph(
         [0, 240],
@@ -323,7 +323,7 @@ The object returns to its greatest positive displacement every 2 seconds. It com
 
 Time cannot be negative, so the contextual domain is $[0,\infty)$. The amplitude is 40, so the displacement range is $[-40,40]$ centimeters.`,
     guided: {
-      prompt: String.raw`Use Worksheet #17. The spring follows $y=25\cos(\pi t)$, where $t$ is time in seconds and $y$ is signed displacement in inches from equilibrium.
+      prompt: String.raw`The spring follows $y=25\cos(\pi t)$, where $t$ is time in seconds and $y$ is signed displacement in inches from equilibrium.
 
 ### Step 1. Find the period in seconds and the frequency in cycles per second.
 
@@ -333,39 +333,39 @@ Time cannot be negative, so the contextual domain is $[0,\infty)$. The amplitude
 
 Use $T=2\pi/|b|$ and $f=1/T$.`,
       fields: [
-        numberField("guided-17-period", "#17 period, seconds", 2),
-        numberField("guided-17-frequency", "#17 frequency, cycles per second", 0.5),
+        numberField("guided-17-period", "Period, seconds", 2),
+        numberField("guided-17-frequency", "Frequency, cycles per second", 0.5),
         {
-          ...field("guided-17-interpretation", "#17 meaning of the period and frequency", ""),
+          ...field("guided-17-interpretation", "Meaning of the period and frequency", ""),
           reviewText: true,
         },
-        field("guided-17-domain", "#17 contextual domain", ["t ≥ 0", "0 ≤ t", "[0, ∞)"]),
-        field("guided-17-range", "#17 displacement range, inches", ["[-25,25]", "-25 ≤ y ≤ 25"]),
+        field("guided-17-domain", "Contextual domain", ["t ≥ 0", "0 ≤ t", "[0, ∞)"]),
+        field("guided-17-range", "Displacement range, inches", ["[-25,25]", "-25 ≤ y ≤ 25"]),
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #18. The swing's displacement is $y=\frac{\pi}{5}\cos(2t)$, where $t$ is time in seconds. The swing begins at its maximum displacement of $\pi/5$ radians. Find the angular frequency in radians per second, period, and frequency in cycles per second. Explain what the period and cycle frequency mean for the swing. State the contextual domain and range. Give the period as an exact multiple of $\pi$ and round the cycle frequency to four decimal places.`,
+      prompt: String.raw`The swing's displacement is $y=\frac{\pi}{5}\cos(2t)$, where $t$ is time in seconds. The swing begins at its maximum displacement of $\pi/5$ radians. Find the angular frequency in radians per second, period, and frequency in cycles per second. Explain what the period and cycle frequency mean for the swing. State the contextual domain and range. Give the period as an exact multiple of $\pi$ and round the cycle frequency to four decimal places.`,
       fields: [
         numberField(
           "independent-18-angular-frequency",
-          "#18 angular frequency, radians per second",
+          "Angular frequency, radians per second",
           2,
         ),
         {
-          ...field("independent-18-period", "#18 period, seconds", "π"),
+          ...field("independent-18-period", "Period, seconds", "π"),
           answerFormat: "piMultiple" as const,
         },
         numberField(
           "independent-18-cycle-frequency",
-          "#18 frequency, cycles per second, rounded to four decimals",
+          "Frequency, cycles per second, rounded to four decimals",
           0.3183,
         ),
         {
-          ...field("independent-18-interpretation", "#18 meaning of the period and frequency", ""),
+          ...field("independent-18-interpretation", "Meaning of the period and frequency", ""),
           reviewText: true,
         },
-        field("independent-18-domain", "#18 contextual domain", ["t ≥ 0", "[0, ∞)", "0 ≤ t"]),
-        field("independent-18-range", "#18 displacement range, radians", [
+        field("independent-18-domain", "Contextual domain", ["t ≥ 0", "[0, ∞)", "0 ≤ t"]),
+        field("independent-18-range", "Displacement range, radians", [
           "[-π/5, π/5]",
           "[-pi/5,pi/5]",
           "-π/5 ≤ y ≤ π/5",
@@ -410,7 +410,7 @@ The quarter-period is $0.02/4=0.005$ second. The table gives one full cycle. The
       functions: [{ expression: "120*sin(100*pi*x)" }],
     },
     guided: {
-      prompt: String.raw`Use Worksheet #19. A boat moves up and down through six complete cycles in 30 seconds. The difference between its highest and lowest points is 3 feet. Its average position is 0 feet, and it starts at the highest point.
+      prompt: String.raw`A boat moves up and down through six complete cycles in 30 seconds. The difference between its highest and lowest points is 3 feet. Its average position is 0 feet, and it starts at the highest point.
 
 ### Step 1. Find the amplitude, midline, period, and cycle frequency.
 
@@ -420,11 +420,11 @@ The quarter-period is $0.02/4=0.005$ second. The table gives one full cycle. The
 
 Use seconds for the horizontal axis and feet for the vertical axis.`,
       fields: [
-        numberField("guided-19-amplitude", "#19 amplitude, feet", 1.5),
-        numberField("guided-19-period", "#19 period, seconds", 5),
-        numberField("guided-19-frequency", "#19 frequency, cycles per second", 0.2),
-        numberField("guided-19-midline", "#19 midline, feet", 0),
-        field("guided-19-model", "#19 cosine model; enter the expression after the equals sign", [
+        numberField("guided-19-amplitude", "Amplitude, feet", 1.5),
+        numberField("guided-19-period", "Period, seconds", 5),
+        numberField("guided-19-frequency", "Frequency, cycles per second", 0.2),
+        numberField("guided-19-midline", "Midline, feet", 0),
+        field("guided-19-model", "Cosine model; enter the expression after the equals sign", [
           "1.5*cos(2*pi*x/5)",
           "3/2*cos(2*pi*x/5)",
           "1.5*cos(2*pi*θ/5)",
@@ -448,18 +448,18 @@ Use seconds for the horizontal axis and feet for the vertical axis.`,
       ),
     },
     independent: {
-      prompt: String.raw`Use Worksheet #20. A Ferris wheel has diameter 65 feet and makes four revolutions per minute. A rider starts at the lowest point and rides for two minutes. Measure the rider's signed height relative to the axle. Find the amplitude, midline, period, and cycle frequency. Write a cosine model that starts at the lowest point. Graph one cycle with five quarter-cycle landmarks. State how many cycles occur during the two-minute ride.
+      prompt: String.raw`A Ferris wheel has diameter 65 feet and makes four revolutions per minute. A rider starts at the lowest point and rides for two minutes. Measure the rider's signed height relative to the axle. Find the amplitude, midline, period, and cycle frequency. Write a cosine model that starts at the lowest point. Graph one cycle with five quarter-cycle landmarks. State how many cycles occur during the two-minute ride.
 
 Use minutes on the horizontal axis and feet on the vertical axis. Enter only the expression after the equals sign in the model field.`,
       fields: [
-        numberField("independent-20-amplitude", "#20 amplitude, feet", 32.5),
-        numberField("independent-20-period", "#20 period, minutes", 0.25),
-        numberField("independent-20-frequency", "#20 frequency, cycles per minute", 4),
-        numberField("independent-20-midline", "#20 midline, feet", 0),
-        numberField("independent-20-cycles", "#20 cycles during the two-minute ride", 8),
+        numberField("independent-20-amplitude", "Amplitude, feet", 32.5),
+        numberField("independent-20-period", "Period, minutes", 0.25),
+        numberField("independent-20-frequency", "Frequency, cycles per minute", 4),
+        numberField("independent-20-midline", "Midline, feet", 0),
+        numberField("independent-20-cycles", "Cycles during the two-minute ride", 8),
         field(
           "independent-20-model",
-          "#20 cosine model; enter the expression after the equals sign",
+          "Cosine model; enter the expression after the equals sign",
           ["-32.5*cos(8*pi*x)", "-65/2*cos(8*pi*x)", "-32.5*cos(8*pi*θ)"],
         ),
       ],

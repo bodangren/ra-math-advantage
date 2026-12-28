@@ -46,6 +46,7 @@ import {
   submitActivity,
 } from "@/convex/activities";
 import { gradeStepCheck } from "@/convex/lib/independent_history";
+import { resolveDailyPracticeQueue } from "@/convex/queue/queue";
 import { getCardByStudentAndVariantHandler } from "@/convex/srs/cards";
 import { processSubmissionSrsHandler } from "@/convex/srs/submissionSrs";
 import * as lessons from "@/convex/student";
@@ -226,6 +227,12 @@ function fixture(linkedObjective?: string) {
       if (!target) throw Error("No submission");
       Object.assign(target, patch);
     },
+    async replace(id: string, value: Row) {
+      const target = await db.get(id);
+      if (!target) throw Error("No row");
+      for (const key of Object.keys(target)) if (key !== "_id") delete target[key];
+      Object.assign(target, value);
+    },
     async insert(table: string, value: Row) {
       const _id = `${table}:fixture-${rows(table).length + 1}`;
       rows(table).push({ ...value, _id });
@@ -298,6 +305,7 @@ function fixture(linkedObjective?: string) {
           _handler(ctx: QueryCtx, args: { studentId: Id<"profiles"> }): Promise<unknown>;
         }
       )._handler(ctx, { studentId }),
+    queue: () => resolveDailyPracticeQueue(ctx, { studentId: learner }),
     readState: (studentId = learner) => getStudentKnowledgeStateHandler(ctx, { studentId }),
     drain: async () => {
       const job = scheduled.shift();
@@ -378,6 +386,98 @@ describe("isolated staged long-division evidence", () => {
     const reload = async () => (await (await GET(receiptRequest())).json()).receipt.stepProgress;
     return { save, reload, rows: setup.rows, next: setup.next };
   }
+
+  // Three fixed questions check this skill.
+  function lessonExercises() {
+    const setup = fixture();
+    const skill = credit.assigned["1.5-4"];
+    vi.mocked(skillGraph.loadFullCurriculumGraph).mockReturnValue({
+      nodes: [{ ...stagedNode, id: skill }],
+      edges: [],
+    });
+    setup.rows("srs_cards").splice(0);
+    const examples = Object.entries(credit.assigned)
+      .filter(([, id]) => id === skill)
+      .map(([key]) => Number(key.split("-")[1]))
+      .slice(0, 3);
+    expect(examples).toHaveLength(3);
+    const id = (n: number) => ("activities:ex" + n) as Id<"activities">;
+    const [template] = setup.rows("activities").splice(0);
+    for (const n of examples) {
+      const stable = `math.im3.lesson.1.5.example-${n}.independent`;
+      setup.rows("activities").push({
+        ...template,
+        _id: id(n),
+        stableActivityId: stable,
+        props: publicLesson11Practice(authoredPractice("1.5", n, "independent")!),
+      });
+      setup
+        .rows("practice_items")
+        .push({ _id: "item" + n, activityId: id(n), variantKey: stable, practiceItemId: stable });
+      setup.rows("practice_variants").push({
+        variantKey: stable,
+        componentKey: template.componentKey,
+        objectiveIds: [skill],
+      });
+    }
+    const start = Date.parse("2027-01-05T03:00:00.000Z");
+    async function answer(day: number, index: number, correct = true, attemptNumber = 1) {
+      vi.setSystemTime(start + day * 86_400_000);
+      const n = examples[index];
+      const fields = authoredPractice("1.5", n, "independent")!.fields;
+      const result = await setup.submit({
+        userId: learner,
+        activityId: id(n),
+        idempotencyKey: `day-${day}-${n}-${attemptNumber}`,
+        submissionData: buildPracticeSubmissionEnvelope({
+          activityId: id(n),
+          attemptNumber,
+          mode: "independent_practice",
+          submittedAt: new Date().toISOString(),
+          answers: Object.fromEntries(
+            fields.map(({ id, answer }) => [
+              id,
+              correct ? (Array.isArray(answer) ? answer[0] : answer) : "999",
+            ]),
+          ),
+        }),
+      });
+      const scheduled = setup.scheduled.length;
+      if (scheduled) await setup.drain();
+      return { result, scheduled };
+    }
+    const queue = async (day: number) => {
+      vi.setSystemTime(start + day * 86_400_000);
+      const items = await setup.queue();
+      return items.map((item) =>
+        examples.indexOf(Number(/example-(\d+)/.exec(item.card.variantKey)![1])),
+      );
+    };
+    return { answer, queue, setup };
+  }
+
+  it("never returns a fixed exercise in Daily Practice or accepts it as a new first answer", async () => {
+    const { answer, queue, setup } = lessonExercises();
+    for (const i of [0, 1, 2]) await answer(0, i);
+    for (const day of [0, 1, 12, 60]) expect(await queue(day)).toEqual([]);
+    await expect(answer(12, 0)).rejects.toThrow("lesson_answer_changed");
+    // A correction stays in the history and adds no evidence.
+    expect((await answer(12, 0, true, 2)).scheduled).toBe(0);
+    expect(setup.rows("srs_review_log")).toHaveLength(3);
+  });
+
+  it("does not count the same saved answer twice when a job runs again", async () => {
+    const { answer, setup } = lessonExercises();
+    await answer(0, 0);
+    const [submission] = setup.rows("activity_submissions");
+    setup.scheduled.push({
+      studentId: learner,
+      activityId: String(submission.activityId),
+      submission: submission.submissionData,
+    });
+    expect(await setup.drain()).toEqual({ ok: false, skipped: true, reason: "already_reviewed" });
+    expect(setup.rows("srs_review_log")).toHaveLength(1);
+  });
 
   it("keeps review and fresh questions on the exact assigned skill for all 388 scored examples", async () => {
     const ready = vi.spyOn(lessons, "independentPhaseReady").mockResolvedValue(true);

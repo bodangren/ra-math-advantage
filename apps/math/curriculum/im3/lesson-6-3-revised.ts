@@ -54,7 +54,7 @@ This means $10^{0.9031}$ is approximately 8.
 
 For a positive number $x$, the notation $\log x$ means $\log_{10}x$.`,
     guided: {
-      prompt: String.raw`Use Worksheet #1. Evaluate $\log 18$ with a calculator. Enter the expression you use. Record at least eight decimal places of the calculator result. Then round to the nearest ten-thousandth.`,
+      prompt: String.raw`Evaluate $\log 18$ with a calculator. Enter the expression you use. Record at least eight decimal places of the calculator result. Then round to the nearest ten-thousandth.`,
       fields: [
         field(
           "guided-1-rule",
@@ -62,12 +62,12 @@ For a positive number $x$, the notation $\log x$ means $\log_{10}x$.`,
           ["log(18)", "log_10(18)"],
           "Use the common-log key. It uses base 10.",
         ),
-        numberField("guided-1-calculator", "#1 calculator value before rounding", 1.255272505),
-        numberField("guided-1-rounded", "#1 value rounded to four decimal places", 1.2553),
+        numberField("guided-1-calculator", "Calculator value before rounding", 1.255272505),
+        numberField("guided-1-rounded", "Value rounded to four decimal places", 1.2553),
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #6. Evaluate $\log 0.003$ with a calculator. Enter the expression you use. Record at least eight decimal places of the calculator result. Then round to the nearest ten-thousandth.`,
+      prompt: String.raw`Evaluate $\log 0.003$ with a calculator. Enter the expression you use. Record at least eight decimal places of the calculator result. Then round to the nearest ten-thousandth.`,
       fields: [
         field("independent-6-rule", "Calculator expression", [
           "log(0.003)",
@@ -76,10 +76,10 @@ For a positive number $x$, the notation $\log x$ means $\log_{10}x$.`,
         ]),
         numberField(
           "independent-6-calculator",
-          "#6 calculator value before rounding",
+          "Calculator value before rounding",
           -2.522878745,
         ),
-        numberField("independent-6-rounded", "#6 value rounded to four decimal places", -2.5229),
+        numberField("independent-6-rounded", "Value rounded to four decimal places", -2.5229),
       ],
     },
   },
@@ -106,16 +106,16 @@ The earthquake released about $2\times10^{22}$ ergs of energy.
 
 When you solve for a quantity inside a common logarithm, use base 10 in exponential form.`,
     guided: {
-      prompt: String.raw`Use Worksheet #8. The siren loudness is $L=138$ decibels. The model is $L=10\log R$, where $R$ is relative intensity. Solve for $R$. Give the result in scientific notation with two significant digits.`,
+      prompt: String.raw`The siren loudness is $L=138$ decibels. The model is $L=10\log R$, where $R$ is relative intensity. Solve for $R$. Give the result in scientific notation with two significant digits.`,
       fields: [
         field(
           "guided-8-equation",
-          "#8 substitute L = 138",
+          "Substitute L = 138",
           ["138=10log(R)", "138=10log_10(R)"],
           "Divide by 10 first. Then write the equation as a power of 10.",
         ),
-        field("guided-8-divide", "#8 divide by 10", "13.8=log(R)"),
-        field("guided-8-exponential", "#8 write in exponential form", "R=10^13.8"),
+        field("guided-8-divide", "Divide by 10", "13.8=log(R)"),
+        field("guided-8-exponential", "Write in exponential form", "R=10^13.8"),
         numberField(
           "guided-8-significand",
           "Significand of the relative intensity, to two significant digits",
@@ -125,7 +125,7 @@ When you solve for a quantity inside a common logarithm, use base 10 in exponent
       ],
     },
     independent: {
-      prompt: String.raw`Word mixed exercise #48. Jo wants 1,000 dollars to grow to 10,000 dollars in 45 years. Interest compounds annually. The model is $t=1/\log(1+r)$, where $r$ is the annual rate as a decimal.
+      prompt: String.raw`Jo wants 1,000 dollars to grow to 10,000 dollars in 45 years. Interest compounds annually. The model is $t=1/\log(1+r)$, where $r$ is the annual rate as a decimal.
 
 Isolate the logarithm and convert the equation to exponential form. Report the annual percentage rate to the nearest hundredth of a percent. Check the result graphically. Use $x$ for the rate as a decimal. Enter the horizontal rule and the log rule, then mark their intersection.`,
       fields: [
@@ -182,34 +182,34 @@ Graph $y=11^x$ and $y=101$. Look for a crossing between 1 and 2, because $11^1=1
     },
     workedAfterGraph: String.raw`The crossing is approximately $(1.9247,101)$. The horizontal coordinate checks the algebraic solution.`,
     guided: {
-      prompt: String.raw`Use Worksheet #9. Solve $4^{5k}=37$. Take the common logarithm of each side. Use the Power Property. Give $k$ to four decimal places.`,
+      prompt: String.raw`Solve $4^{5k}=37$. Take the common logarithm of each side. Use the Power Property. Give $k$ to four decimal places.`,
       fields: [
         field(
           "guided-9-log-equation",
-          "#9 take the logarithm of both sides",
+          "Take the logarithm of both sides",
           "log(4^(5k))=log(37)",
           "Taking the same common logarithm of both sides lets you move the exponent in front.",
         ),
-        field("guided-9-power-property", "#9 apply the Power Property", "5k log(4)=log(37)"),
-        field("guided-9-isolate", "#9 isolate k", "k=log(37)/(5log(4))"),
-        numberField("guided-9-solution", "#9 k to four decimal places", 0.5209),
+        field("guided-9-power-property", "Apply the Power Property", "5k log(4)=log(37)"),
+        field("guided-9-isolate", "Isolate k", "k=log(37)/(5log(4))"),
+        numberField("guided-9-solution", "k to four decimal places", 0.5209),
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #12. Solve $5^{4x-2}=120$. Take the common logarithm of each side. Apply the Power Property, isolate $x$, and round to four decimal places.`,
+      prompt: String.raw`Solve $5^{4x-2}=120$. Take the common logarithm of each side. Apply the Power Property, isolate $x$, and round to four decimal places.`,
       fields: [
         field(
           "independent-12-log-equation",
-          "#12 take the logarithm of both sides",
+          "Take the logarithm of both sides",
           "log(5^(4x-2))=log(120)",
         ),
         field(
           "independent-12-power-property",
-          "#12 apply the Power Property",
+          "Apply the Power Property",
           "(4x-2)log(5)=log(120)",
         ),
-        field("independent-12-isolate", "#12 isolate x", "x=(2+log(120)/log(5))/4"),
-        numberField("independent-12-solution", "#12 x to four decimal places", 1.2437),
+        field("independent-12-isolate", "Isolate x", "x=(2+log(120)/log(5))/4"),
+        numberField("independent-12-solution", "x to four decimal places", 1.2437),
       ],
     },
   },
@@ -244,42 +244,42 @@ Use $y=0$. Then $6^{-5}<5^0$, or $\frac1{7776}<1$, which is true. Thus the solut
 
 Always check the sign of a divisor before you divide an inequality.`,
     guided: {
-      prompt: String.raw`Use Worksheet #15. Solve $7^{3x-1}\ge21$. Take common logarithms. Apply the Power Property. Check the sign of the coefficient before dividing. Give the boundary to four decimal places.`,
+      prompt: String.raw`Solve $7^{3x-1}\ge21$. Take common logarithms. Apply the Power Property. Check the sign of the coefficient before dividing. Give the boundary to four decimal places.`,
       fields: [
         field(
           "guided-15-log-inequality",
-          "#15 take the logarithm of both sides",
+          "Take the logarithm of both sides",
           ["log(7^(3x-1))>=log(21)", "(3x-1)log(7)>=log(21)"],
           "The common logarithm increases on positive inputs. Keep the direction when you apply it.",
         ),
         field(
           "guided-15-distribute",
-          "#15 distribute the Power Property",
+          "Distribute the Power Property",
           "3xlog(7)-log(7)>=log(21)",
         ),
-        field("guided-15-isolate", "#15 isolate the x term", "3xlog(7)>=log(21)+log(7)"),
-        field("guided-15-divisor", "#15 sign of the divisor", "3log(7)>0"),
-        field("guided-15-solution", "#15 solution set", "x>=0.8549"),
+        field("guided-15-isolate", "Isolate the x term", "3xlog(7)>=log(21)+log(7)"),
+        field("guided-15-divisor", "Sign of the divisor", "3log(7)>0"),
+        field("guided-15-solution", "Solution set", "x>=0.8549"),
       ],
     },
     independent: {
-      prompt: String.raw`Use Mixed Exercise #32. Solve $7^{2n}>52^{4n+3}$. Take common logarithms and collect all terms with $n$. State the sign of the coefficient before you divide. Test $n=-1$ in the original inequality. Give the boundary to four decimal places.`,
+      prompt: String.raw`Solve $7^{2n}>52^{4n+3}$. Take common logarithms and collect all terms with $n$. State the sign of the coefficient before you divide. Test $n=-1$ in the original inequality. Give the boundary to four decimal places.`,
       fields: [
         field(
           "independent-32-log-inequality",
-          "#32 take the logarithm of both sides",
+          "Take the logarithm of both sides",
           "2nlog(7)>(4n+3)log(52)",
         ),
         field(
           "independent-32-collect",
-          "#32 collect the terms with n",
+          "Collect the terms with n",
           "n(2log(7)-4log(52))>3log(52)",
         ),
-        field("independent-32-divisor-sign", "#32 sign of the coefficient", "2log(7)-4log(52)<0"),
-        field("independent-32-solution", "#32 solution set after dividing", "n<-0.9950"),
+        field("independent-32-divisor-sign", "Sign of the coefficient", "2log(7)-4log(52)<0"),
+        field("independent-32-solution", "Solution set after dividing", "n<-0.9950"),
         field(
           "independent-32-test",
-          "#32 test n = -1 in the original inequality",
+          "Test n = -1 in the original inequality",
           "1/49>1/52; true",
         ),
       ],
@@ -308,52 +308,52 @@ So $\log_2 11\approx3.4594$.
 
 The Change of Base Formula writes a logarithm as a quotient with a common base.`,
     guided: {
-      prompt: String.raw`Use Worksheet #21. Evaluate $\log_4 22$ by using common logarithms. Write the common-log numerator and denominator. Evaluate each to at least eight decimal places. Round the final quotient to the nearest ten-thousandth.`,
+      prompt: String.raw`Evaluate $\log_4 22$ by using common logarithms. Write the common-log numerator and denominator. Evaluate each to at least eight decimal places. Round the final quotient to the nearest ten-thousandth.`,
       fields: [
         logStep(
           "guided-21-change-base",
-          "#21 Change of Base Formula",
+          "Change of Base Formula",
           "log_4(22)=log(22)/log(4)",
           "Put the original argument on top and the original base on the bottom.",
         ),
         logStep(
           "guided-21-common-logs",
-          "#21 common-log numerator and denominator",
+          "Common-log numerator and denominator",
           "log(22)/log(4)",
         ),
-        numberField("guided-21-numerator", "#21 numerator to calculator precision", 1.342422681),
+        numberField("guided-21-numerator", "Numerator to calculator precision", 1.342422681),
         numberField(
           "guided-21-denominator",
-          "#21 denominator to calculator precision",
+          "Denominator to calculator precision",
           0.602059991,
         ),
-        numberField("guided-21-value", "#21 value to four decimal places", 2.2297),
+        numberField("guided-21-value", "Value to four decimal places", 2.2297),
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #26. Evaluate $\log_5 0.4$ by using common logarithms. Write the common-log numerator and denominator. Evaluate each to at least eight decimal places. Round the final quotient to the nearest ten-thousandth.`,
+      prompt: String.raw`Evaluate $\log_5 0.4$ by using common logarithms. Write the common-log numerator and denominator. Evaluate each to at least eight decimal places. Round the final quotient to the nearest ten-thousandth.`,
       fields: [
         logStep(
           "independent-26-change-base",
-          "#26 Change of Base Formula",
+          "Change of Base Formula",
           "log_5(0.4)=log(0.4)/log(5)",
         ),
         logStep(
           "independent-26-common-logs",
-          "#26 common-log numerator and denominator",
+          "Common-log numerator and denominator",
           "log(0.4)/log(5)",
         ),
         numberField(
           "independent-26-numerator",
-          "#26 numerator to calculator precision",
+          "Numerator to calculator precision",
           -0.397940009,
         ),
         numberField(
           "independent-26-denominator",
-          "#26 denominator to calculator precision",
+          "Denominator to calculator precision",
           0.698970004,
         ),
-        numberField("independent-26-value", "#26 value to four decimal places", -0.5693),
+        numberField("independent-26-value", "Value to four decimal places", -0.5693),
       ],
     },
   },
@@ -398,21 +398,21 @@ Enter $y=\frac43$ and $y=\log_2(x/1661.22)$ with $x$ in hertz. Mark the intersec
 
 The graph uses the equivalent equations $y=\frac43$ and $y=\log_2(x/1661.22)$. The horizontal coordinate gives the unknown frequency. The vertical coordinate confirms $n/1200=1600/1200=4/3$. The frequency is about 4,186.01 hertz.`,
     guided: {
-      prompt: String.raw`Use Worksheet #27. Annual restaurant revenue is $r=180+35\log_4x$, where $r$ is in thousands of dollars and $x$ is advertising spending in thousands of dollars. Find $x$ when revenue is $250{,}000$ dollars. First write the target in the model's units. Then isolate the logarithm, write it with common logarithms, enter the two graph rules, mark the intersection, and report the spending in dollars.`,
+      prompt: String.raw`Annual restaurant revenue is $r=180+35\log_4x$, where $r$ is in thousands of dollars and $x$ is advertising spending in thousands of dollars. Find $x$ when revenue is $250{,}000$ dollars. First write the target in the model's units. Then isolate the logarithm, write it with common logarithms, enter the two graph rules, mark the intersection, and report the spending in dollars.`,
       fields: [
         field(
           "guided-27-target-units",
-          "#27 revenue target in thousands of dollars",
+          "Revenue target in thousands of dollars",
           "250",
           "Divide the dollar amount by 1,000. Then subtract 180 and divide by 35.",
         ),
-        logStep("guided-27-isolate", "#27 isolate the logarithm", "2=log_4(x)"),
-        logStep("guided-27-common-logs", "#27 Change of Base Formula", "2=log(x)/log(4)"),
-        field("guided-27-target-rule", "#27 horizontal target rule", "y=2"),
-        field("guided-27-log-rule", "#27 logarithmic rule", "y=log_4(x)"),
-        numberField("guided-27-x-coordinate", "#27 intersection x-coordinate", 16),
-        numberField("guided-27-y-coordinate", "#27 intersection y-coordinate", 2),
-        numberField("guided-27-spending", "#27 advertising spending in dollars", 16000),
+        logStep("guided-27-isolate", "Isolate the logarithm", "2=log_4(x)"),
+        logStep("guided-27-common-logs", "Change of Base Formula", "2=log(x)/log(4)"),
+        field("guided-27-target-rule", "Horizontal target rule", "y=2"),
+        field("guided-27-log-rule", "Logarithmic rule", "y=log_4(x)"),
+        numberField("guided-27-x-coordinate", "Intersection x-coordinate", 16),
+        numberField("guided-27-y-coordinate", "Intersection y-coordinate", 2),
+        numberField("guided-27-spending", "Advertising spending in dollars", 16000),
       ],
       graph: intersectionGraph([-1, 30], [-2, 5], "guided-27-log-rule", "guided-27-target-rule", {
         x: 16,
@@ -420,20 +420,20 @@ The graph uses the equivalent equations $y=\frac43$ and $y=\log_2(x/1661.22)$. T
       }) as Lesson11Example["guided"]["graph"],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #28. The deer population model is $f(x)=2+10\log_9(x+2)$, where $f(x)$ is the population in hundreds and $x$ is years after 2012. Find when the population reaches 1500 deer. Convert 1500 deer to hundreds. Isolate the logarithm and write it with common logarithms. Enter the two graph rules. Mark and enter the intersection to the nearest hundredth. Then give the calendar year to the nearest year.`,
+      prompt: String.raw`The deer population model is $f(x)=2+10\log_9(x+2)$, where $f(x)$ is the population in hundreds and $x$ is years after 2012. Find when the population reaches 1500 deer. Convert 1500 deer to hundreds. Isolate the logarithm and write it with common logarithms. Enter the two graph rules. Mark and enter the intersection to the nearest hundredth. Then give the calendar year to the nearest year.`,
       fields: [
-        field("independent-28-population-target", "#28 target population in hundreds", "15"),
-        logStep("independent-28-isolate", "#28 isolate the logarithm", "1.3=log_9(x+2)"),
-        logStep("independent-28-common-logs", "#28 Change of Base Formula", "1.3=log(x+2)/log(9)"),
-        field("independent-28-target-rule", "#28 horizontal target rule", "y=1.3"),
-        field("independent-28-log-rule", "#28 logarithmic rule", "y=log_9(x+2)"),
+        field("independent-28-population-target", "Target population in hundreds", "15"),
+        logStep("independent-28-isolate", "Isolate the logarithm", "1.3=log_9(x+2)"),
+        logStep("independent-28-common-logs", "Change of Base Formula", "1.3=log(x+2)/log(9)"),
+        field("independent-28-target-rule", "Horizontal target rule", "y=1.3"),
+        field("independent-28-log-rule", "Logarithmic rule", "y=log_9(x+2)"),
         numberField(
           "independent-28-x-coordinate",
-          "#28 intersection x-coordinate, nearest hundredth",
+          "Intersection x-coordinate, nearest hundredth",
           15.4,
         ),
-        numberField("independent-28-y-coordinate", "#28 intersection y-coordinate", 1.3),
-        numberField("independent-28-calendar-year", "#28 calendar year, nearest year", 2027),
+        numberField("independent-28-y-coordinate", "Intersection y-coordinate", 1.3),
+        numberField("independent-28-calendar-year", "Calendar year, nearest year", 2027),
       ],
       graph: intersectionGraph(
         [-3, 30],

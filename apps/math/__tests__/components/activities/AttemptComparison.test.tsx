@@ -47,7 +47,7 @@ it("explains why the same outputs and points earn credit after correcting one in
   compare({ ...answers, inputs: ["1", "2", "3", "4", "6"] }, answers);
   expect(screen.getByRole("columnheader", { name: "Attempt 1 · 5/8" })).toBeVisible();
   expect(screen.getByRole("columnheader", { name: "Attempt 2 · 8/8" })).toBeVisible();
-  expect(screen.getByRole("row", { name: /^inputs Incorrect .* Correct / })).toBeVisible();
+  expect(screen.getByRole("row", { name: /^inputs Not correct .* Correct / })).toBeVisible();
   for (const part of ["table", "plot"] as const) {
     const value = JSON.stringify(answers[part]);
     expect(
@@ -64,7 +64,7 @@ it("checks the axis and offsets separately on each attempt", () => {
   for (const label of ["inputs", "table", "plot"]) {
     const row = screen.getByRole("rowheader", { name: label }).closest("tr");
     expect(row).toHaveTextContent(/Check the axis first.*Check the offsets first/);
-    expect(row).not.toHaveTextContent(/Incorrect/);
+    expect(row).not.toHaveTextContent(/Not correct/);
   }
 });
 
@@ -75,7 +75,7 @@ it("shows a remaining output error after both setup errors are corrected", () =>
   );
   expect(
     screen.getByRole("row", {
-      name: /^table No credit. Check the axis and offsets first.*Incorrect/,
+      name: /^table No credit. Check the axis and offsets first.*Not correct/,
     }),
   ).toBeVisible();
   expect(
@@ -97,5 +97,5 @@ it("keeps an independent plot mark when a different graph has an axis error", ()
       comparison={{ attempt: 2, firstScore: 0, currentScore: 2, maxScore: 2, parts }}
     />,
   );
-  expect(screen.getByRole("row", { name: "plot Incorrect before Correct after" })).toBeVisible();
+  expect(screen.getByRole("row", { name: "plot Not correct before Correct after" })).toBeVisible();
 });

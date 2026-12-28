@@ -398,7 +398,7 @@ $$f(x)=0.0000903x^4-0.0166x^3+0.762x^2+6.317x+7.708,$$
 
 where $x$ is the number of years after 1930. Graph the model and describe its key features over the relevant domain.
 
-### Step 1. Make the source table and graph the model.
+### Step 1. Make a table and graph the model.
 
 | Years after 1930, $x$ | Pilots, $f(x)$ (thousands) |
 |---:|---:|
@@ -520,9 +520,9 @@ $$y\approx0.1999380264x^4-3.862237421x^3+26.44767438x^2-43.6132535x+1139.912195.
     },
     workedAfterGraph: String.raw`### Step 3. Evaluate the fit and interpret the result.
 
-The year 2015 gives $x=15$. Evaluate the fit with the stored coefficients. The result is about $3523.25$ million dollars, or **3.523 billion dollars**. The estimate extends beyond the last year in the table and assumes that the pattern continues.
+The year 2015 gives $x=15$. Evaluate the fit with the full coefficients. The result is about $3523.25$ million dollars, or **3.523 billion dollars**. The estimate extends beyond the last year in the table and assumes that the pattern continues.
 
-The printed equation rounds each coefficient to one decimal place. If you substitute $x=15$ into that rounded equation, you get $3388.4$ million dollars. Keep the stored coefficients for the calculation because the powers of $15$ multiply the rounding errors.`,
+Suppose you round each coefficient to one decimal place first. If you then substitute $x=15$, you get $3388.4$ million dollars. Keep the full coefficients for the calculation because the powers of $15$ multiply the rounding errors.`,
     guided: carSalesPractice,
     independent: volunteerHoursPractice,
   },

@@ -53,6 +53,7 @@ import {
   reconstructSinusoid,
 } from "@/lib/activities/trigonometric-plot";
 import { StandardPositionAngle } from "./StandardPositionAngle";
+import { answerExample, needsPowerHelp } from "@/lib/activities/answer-example";
 import { quadraticGradeAdvice } from "@/lib/activities/lesson-review";
 import { FieldVerdict } from "./FieldVerdict";
 import { AttemptComparison } from "./AttemptComparison";
@@ -108,10 +109,19 @@ type Props = Lesson11PublicProps & {
   onDraftStart?: () => () => void;
   onCorrectionChange?: (editing: boolean) => void;
   onComplete?: () => void;
+  onOpenExample?: () => void;
 };
 
+const tableCell = (column: "inputs" | "table", index: number) =>
+  index ? `${column}-${index + 1}` : column;
 const pointLabel = (point: Point) => `(${point.x}, ${point.y})`;
-const inputClass = "w-full rounded-md border border-input bg-background px-3 py-2 text-foreground";
+const roundedPointLabel = ({ x, y }: Point) =>
+  pointLabel({ x: Number(x.toFixed(3)), y: Number(y.toFixed(3)) });
+const inputClass =
+  "min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground aria-invalid:border-2 aria-invalid:border-destructive";
+const toolButton =
+  "min-h-11 rounded-md border border-current bg-secondary px-3 py-2 text-secondary-foreground disabled:opacity-60";
+const hintSummary = "flex min-h-11 w-fit cursor-pointer items-center underline";
 const mathInputProps = {
   inputMode: "text",
   autoCapitalize: "none",
@@ -224,6 +234,7 @@ export function Lesson11PracticeActivity({
   onSubmissionRestored,
   onDraftStart,
   onCorrectionChange,
+  onOpenExample,
 }: Props) {
   const id = useId();
   const [draftAnswers, setAnswers] = useState<Record<string, string>>({});
@@ -245,6 +256,7 @@ export function Lesson11PracticeActivity({
   const [startedVerification, setShowVerification] = useState(false);
   const [sending, setSending] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [showMissing, setShowMissing] = useState(false);
   const [failure, setFailure] = useState<"changed" | "stale" | "retry" | "sign-in">();
   const submissionBlocked = failure === "changed" || failure === "stale";
   const [draftZeroResult, setZeroResult] = useState<number | null>();
@@ -803,38 +815,97 @@ export function Lesson11PracticeActivity({
       advice={quadraticGradeAdvice(partId, missed)}
     />
   );
+  const regressionReady =
+    !regression || (polynomialDegrees.every((degree) => fits[degree]) && showEstimate);
+  const modelReady = !familyRegression || Boolean(modelFit && modelMark);
+  const zeroReady = !zeroTool || typeof zeroResult === "number";
   const calculatorReady =
-    (!regression || (polynomialDegrees.every((degree) => fits[degree]) && showEstimate)) &&
-    (!familyRegression || Boolean(modelFit && modelMark)) &&
+    regressionReady &&
+    modelReady &&
+    zeroReady &&
     (!populationStatistics || populationStatistics.every(({ id }) => calculatedLists[id])) &&
-    (!normalCdf || readyNormal) &&
-    (!zeroTool || typeof zeroResult === "number");
+    (!normalCdf || readyNormal);
   const needsIntercept =
     freePlot &&
     !findIntersections &&
     !points.length &&
     fields.some((field) => field.id === "count") &&
     lesson11NumericInput(answers.count) !== 0;
-  const complete =
-    fields.every(({ id: field }) => answers[field]?.trim()) &&
-    (!quadraticTable ||
-      (inputs.length === 5 &&
-        rowKeys.every((key) => outputs[key]?.trim()) &&
-        (!independentTable || inputs.every((_, index) => studentInputs[index]?.trim())))) &&
-    (!plot ||
-      (polygonMode
-        ? points.length === plotCount
-        : freePlot
-          ? !needsIntercept && (!findIntersections || points.length > 0)
-          : points.length === plotCount)) &&
-    calculatorReady &&
-    (!probabilitySimulation || Boolean(simulationResult)) &&
-    (!verification || showVerification);
   const calculatorIds = new Set(populationStatistics?.map(({ id }) => id));
   const visibleFields =
     verification && !showVerification
       ? fields.slice(0, 1)
       : fields.filter(({ id }) => !calculatorIds.has(id));
+  // Each part names the control that completes it. The student can open it from the list.
+  const answerParts = [
+    ...(populationStatistics ?? []).flatMap(({ id: list, label }) => [
+      { label, target: list, done: Boolean(answers[list]?.trim()) },
+      { label: `Run 1-Var Stats for ${label}`, target: list, done: calculatedLists[list] },
+    ]),
+    ...visibleFields.map(({ id: field, label }) => ({
+      label,
+      target: field,
+      done: Boolean(answers[field]?.trim()),
+    })),
+    ...(quadraticTable
+      ? [
+          {
+            label: "Axis of symmetry and two different offsets for the table",
+            target: "offsets",
+            done: inputs.length === 5,
+          },
+          ...rowKeys.flatMap((key, index) => [
+            ...(independentTable
+              ? [
+                  {
+                    label: `Input x for row ${index + 1}`,
+                    target: tableCell("inputs", index),
+                    done: Boolean(studentInputs[index]?.trim()),
+                  },
+                ]
+              : []),
+            {
+              label: independentTable ? `Output for row ${index + 1}` : `Output at x = ${key}`,
+              target: tableCell("table", index),
+              done: Boolean(outputs[key]?.trim()),
+            },
+          ]),
+        ]
+      : []),
+    ...(plot
+      ? [
+          {
+            label: "Points on the graph",
+            target: "plot",
+            done:
+              freePlot && !polygonMode
+                ? !needsIntercept && (!findIntersections || points.length > 0)
+                : points.length === plotCount,
+          },
+        ]
+      : []),
+    ...(probabilitySimulation
+      ? [{ label: "Run the simulation", target: "simulation", done: Boolean(simulationResult) }]
+      : []),
+    ...(normalCdf ? [{ label: "Run normalcdf", target: "normal", done: readyNormal }] : []),
+    ...(regression || familyRegression || zeroTool
+      ? [
+          {
+            label: zeroTool ? "Find the zero with the calculator" : "Run the fit and the estimate",
+            target: "calculator",
+            done: regressionReady && modelReady && zeroReady,
+          },
+        ]
+      : []),
+    ...(verification
+      ? [{ label: "Continue to exact calculation", target: "verify", done: showVerification }]
+      : []),
+  ];
+  const missingParts = answerParts.filter(({ done }) => !done);
+  const complete = missingParts.length === 0;
+  const invalid = (target: string) =>
+    (showMissing && canEdit && missingParts.some((part) => part.target === target)) || undefined;
+  const openPart = (target: string) => document.getElementById(id + "-" + target)?.focus();
   function changeSimulation(seed?: number) {
     // The public exercise omits the grading bindings. Only the observation, frequency and comparison depend on this run.
     if (simulationSeed !== undefined) {
@@ -999,6 +1070,7 @@ export function Lesson11PracticeActivity({
     setPoints(points);
     setSimulationSeed(simulationSeed);
     setShowVerification(false);
+    setShowMissing(false);
     pending.current = null;
     onCorrectionChange?.(true);
     setCorrection(receipt);
@@ -1008,8 +1080,13 @@ export function Lesson11PracticeActivity({
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (sending || saved || submissionBlocked || readStatus !== "ready" || !complete || !onSubmit)
+    if (sending || saved || submissionBlocked || readStatus !== "ready") return;
+    if (!complete) {
+      setShowMissing(true);
+      openPart(missingParts[0].target);
       return;
+    }
+    if (!onSubmit) return;
     pending.current ??= buildPracticeSubmissionEnvelope({
       activityId,
       attemptNumber: correction ? (correction.attemptNumber ?? 1) + 1 : 1,
@@ -1109,6 +1186,10 @@ export function Lesson11PracticeActivity({
   const unorderedCycle =
     graph?.sinusoidMidlineFieldId && graph.instruction?.includes(orderedInstruction);
 
+  // The crossing tool and the number line have their own entry fields.
+  const enterPoint =
+    graph && plot && !saved && !numberLineOnly && (graph.coordinateEntry || !findIntersections);
+  const entryY = interval ? 0 : graphY;
   const chart = graph && (
     <figure
       id={plot ? id + "-plot" : undefined}
@@ -1376,9 +1457,21 @@ export function Lesson11PracticeActivity({
             <p role="status">Mark the x-intercepts on the graph.</p>
           )}
           <p>{freePlot ? points.length : `${points.length} of ${plotCount}`} points plotted</p>
+          {interactive && points.length > 0 && (
+            <button
+              type="button"
+              className={toolButton}
+              onClick={() => {
+                resetModelComparison();
+                setPoints(points.slice(0, -1));
+              }}
+            >
+              Remove last point {roundedPointLabel(points[points.length - 1])}
+            </button>
+          )}
           <button
             type="button"
-            className="underline"
+            className={toolButton}
             disabled={!interactive || !points.length}
             onClick={() => {
               resetModelComparison();
@@ -1424,7 +1517,7 @@ export function Lesson11PracticeActivity({
           </label>
           <button
             type="button"
-            className="underline"
+            className={toolButton}
             disabled={
               !interactive ||
               points.length >= plotCount ||
@@ -1446,9 +1539,9 @@ export function Lesson11PracticeActivity({
           Use <code>pi</code> for π in an exact angle, such as <code>pi/8</code>.
         </p>
       )}
-      {graph.coordinateEntry && plot && !saved && (
+      {enterPoint && (
         <div className="flex flex-wrap items-end gap-2">
-          {(["x", "y"] as const).map((axis) => (
+          {(interval ? (["x"] as const) : (["x", "y"] as const)).map((axis) => (
             <label key={axis} className="w-32 space-y-1">
               <span className="block">{axis}-coordinate</span>
               <input
@@ -1462,19 +1555,19 @@ export function Lesson11PracticeActivity({
           ))}
           <button
             type="button"
-            className="underline"
+            className={toolButton}
             disabled={
               !interactive ||
               points.length >= plotCount ||
               !Number.isFinite(graphX) ||
-              !Number.isFinite(graphY) ||
+              !Number.isFinite(entryY) ||
               graphX < graph.domain[0] ||
               graphX > graph.domain[1] ||
-              graphY < graph.range[0] ||
-              graphY > graph.range[1]
+              entryY < graph.range[0] ||
+              entryY > graph.range[1]
             }
             onClick={() => {
-              addPlotPoint({ x: graphX, y: graphY });
+              addPlotPoint({ x: graphX, y: entryY });
               setCoordinate({ x: "", y: "" });
             }}
           >
@@ -1512,7 +1605,7 @@ export function Lesson11PracticeActivity({
             ))}
             <button
               type="button"
-              className="underline"
+              className={toolButton}
               disabled={!interactive}
               onClick={markGraphIntersection}
             >
@@ -1541,18 +1634,29 @@ export function Lesson11PracticeActivity({
       : interval
         ? intervalChoices[field.id]
         : undefined;
+    const example =
+      saved || choices || field.options || field.reviewText
+        ? undefined
+        : answerExample(field.label, prompt);
+    const exampleId = `${id}-example-${field.id}`;
     return choices ? (
       <fieldset
         key={field.id}
+        aria-invalid={invalid(field.id)}
+        className="aria-invalid:border-l-4 aria-invalid:border-destructive aria-invalid:pl-3"
         aria-describedby={correctParts.has(field.id) ? `${id}-grade-${field.id}` : undefined}
       >
         <legend className="font-medium">{field.label}</legend>
         <div className="flex flex-wrap gap-x-5 gap-y-2">
-          {choices.map((choice) => (
-            <label className="flex items-center gap-2 py-1" key={choice}>
+          {choices.map((choice, index) => (
+            <label className="flex min-h-11 items-center gap-2 pr-2" key={choice}>
               <input
                 type="radio"
-                id={answers[field.id] === choice.toLowerCase() ? `${id}-${field.id}` : undefined}
+                id={
+                  (answers[field.id] ? answers[field.id] === choice.toLowerCase() : index === 0)
+                    ? `${id}-${field.id}`
+                    : undefined
+                }
                 name={`${id}-${field.id}`}
                 value={choice.toLowerCase()}
                 checked={answers[field.id] === choice.toLowerCase()}
@@ -1565,7 +1669,7 @@ export function Lesson11PracticeActivity({
         {mark(field.id)}
         {mode === "guided" && field.hint && (
           <details className="text-sm">
-            <summary className="w-fit cursor-pointer">Hint for {field.label}</summary>
+            <summary className={hintSummary}>Hint for {field.label}</summary>
             <p>{field.hint}</p>
           </details>
         )}
@@ -1579,6 +1683,7 @@ export function Lesson11PracticeActivity({
           <select
             id={`${id}-${field.id}`}
             className={inputClass}
+            aria-invalid={invalid(field.id)}
             aria-describedby={correctParts.has(field.id) ? `${id}-grade-${field.id}` : undefined}
             value={answers[field.id] ?? ""}
             onChange={(event) => update(field.id, event.target.value)}
@@ -1596,6 +1701,7 @@ export function Lesson11PracticeActivity({
           <textarea
             id={`${id}-${field.id}`}
             className={inputClass}
+            aria-invalid={invalid(field.id)}
             rows={3}
             value={answers[field.id] ?? ""}
             maxLength={240}
@@ -1606,17 +1712,29 @@ export function Lesson11PracticeActivity({
             id={`${id}-${field.id}`}
             className={inputClass}
             {...mathInputProps}
-            aria-describedby={correctParts.has(field.id) ? `${id}-grade-${field.id}` : undefined}
+            aria-invalid={invalid(field.id)}
+            aria-describedby={
+              correctParts.has(field.id)
+                ? `${id}-grade-${field.id}`
+                : example
+                  ? exampleId
+                  : undefined
+            }
             value={answers[field.id] ?? ""}
             maxLength={240}
             onChange={(event) => update(field.id, event.target.value)}
             readOnly={Boolean(verification && showVerification && field.id === fields[0]?.id)}
           />
         )}
+        {example && (
+          <p id={exampleId} className="text-sm text-muted-foreground">
+            {example}
+          </p>
+        )}
         {field.reviewText && saved ? <span>Written response saved.</span> : mark(field.id)}
         {mode === "guided" && field.hint && (
           <details className="text-sm">
-            <summary className="w-fit cursor-pointer">Hint for {field.label}</summary>
+            <summary className={hintSummary}>Hint for {field.label}</summary>
             <p>{field.hint}</p>
           </details>
         )}
@@ -1723,6 +1841,11 @@ export function Lesson11PracticeActivity({
       id={optionalCheck ? `exercise-${activityId}` : undefined}
       tabIndex={optionalCheck ? -1 : undefined}
       className="space-y-4"
+      onKeyDown={(event) => {
+        // Enter in one field must not submit unfinished work or move the student to another field.
+        if (event.key === "Enter" && !complete && event.target instanceof HTMLInputElement)
+          event.preventDefault();
+      }}
       onSubmit={(event) => {
         void submit(event);
       }}
@@ -1794,6 +1917,8 @@ export function Lesson11PracticeActivity({
       {standardNormalTable && <StandardNormalTable />}
       {normalCdf && (
         <section
+          id={id + "-normal"}
+          tabIndex={-1}
           className="space-y-2 rounded-lg border p-3"
           aria-label="Normal probability calculator"
         >
@@ -1803,7 +1928,7 @@ export function Lesson11PracticeActivity({
           <NormalCurve region={selectedNormalRegion} />
           <button
             type="button"
-            className="rounded-md border px-3 py-2 text-sm disabled:opacity-50"
+            className={toolButton}
             disabled={!canEdit || !selectedNormalRegion}
             onClick={() => setCalculatedNormal(true)}
           >
@@ -1815,17 +1940,20 @@ export function Lesson11PracticeActivity({
         </section>
       )}
       {probabilitySimulation && (
-        <PracticeSimulation
-          setup={probabilitySimulation}
-          result={simulationResult}
-          trialsPerRun={
-            simulationModel?.kind === "bernoulli" ? simulationModel.trialsPerRun : undefined
-          }
-          enabled={
-            canEdit && probabilitySimulation.requiredFields.every((field) => answers[field]?.trim())
-          }
-          onRun={() => changeSimulation(crypto.getRandomValues(new Uint32Array(1))[0])}
-        />
+        <div id={id + "-simulation"} tabIndex={-1}>
+          <PracticeSimulation
+            setup={probabilitySimulation}
+            result={simulationResult}
+            trialsPerRun={
+              simulationModel?.kind === "bernoulli" ? simulationModel.trialsPerRun : undefined
+            }
+            enabled={
+              canEdit &&
+              probabilitySimulation.requiredFields.every((field) => answers[field]?.trim())
+            }
+            onRun={() => changeSimulation(crypto.getRandomValues(new Uint32Array(1))[0])}
+          />
+        </div>
       )}
       {readStatus === "loading" && <p role="status">Loading saved responses…</p>}
       {(readStatus === "error" || readStatus === "sign-in") && (
@@ -1859,6 +1987,7 @@ export function Lesson11PracticeActivity({
         <legend className="font-semibold">Your responses</legend>
         {populationStatistics && (
           <PopulationStatisticsTool
+            idPrefix={id}
             lists={populationStatistics}
             answers={answers}
             canEdit={canEdit}
@@ -1870,12 +1999,22 @@ export function Lesson11PracticeActivity({
             }
           />
         )}
+        {!saved &&
+          needsPowerHelp(
+            visibleFields.flatMap((field) => (field.options ? [] : field.label)),
+            prompt,
+          ) && (
+            <p className="text-sm text-muted-foreground">
+              Type powers as x^2 and roots as sqrt(2).
+            </p>
+          )}
         {verification && showVerification && <LessonMarkdownRenderer content={verification} />}
         {primaryInputs}
         {verification && !showVerification && (
           <button
+            id={id + "-verify"}
             type="button"
-            className="underline"
+            className={toolButton}
             disabled={!Number.isFinite(lesson11NumericInput(answers[fields[0]?.id]))}
             onClick={() => setShowVerification(true)}
           >
@@ -1899,6 +2038,7 @@ export function Lesson11PracticeActivity({
                     max={3}
                     step={1}
                     id={index === 0 ? id + "-offsets" : undefined}
+                    aria-invalid={invalid("offsets")}
                     value={offset}
                     onChange={(event) => {
                       const updated: [string, string] = [...offsets];
@@ -1929,7 +2069,8 @@ export function Lesson11PracticeActivity({
                         {independentTable ? (
                           <input
                             className={inputClass}
-                            id={index === 0 ? id + "-inputs" : undefined}
+                            id={id + "-" + tableCell("inputs", index)}
+                            aria-invalid={invalid(tableCell("inputs", index))}
                             aria-label={`Input x for row ${index + 1}`}
                             {...mathInputProps}
                             maxLength={40}
@@ -1945,7 +2086,8 @@ export function Lesson11PracticeActivity({
                       <td>
                         <input
                           className={inputClass}
-                          id={index === 0 ? id + "-table" : undefined}
+                          id={id + "-" + tableCell("table", index)}
+                          aria-invalid={invalid(tableCell("table", index))}
                           aria-label={
                             independentTable
                               ? `Output for row ${index + 1}`
@@ -1996,81 +2138,109 @@ export function Lesson11PracticeActivity({
           </table>
         )}
         {!verification && chart}
-        {familyRegression &&
-          (points.length === plotCount ? (
-            <>
-              <ModelFamilyRegressionControls
-                candidates={familyRegression.families}
-                fits={modelFits}
-                chosenFamily={modelFamily}
-                evaluationConfig={modelEvaluation}
-                coefficientPlaces={familyRegression.coefficientPlaces}
-                computedResult={modelEstimate}
-                onFit={(family) => {
-                  setRanModelFamilies((current) =>
-                    current.includes(family) ? current : [...current, family],
-                  );
-                }}
-                onSelect={(family) => {
-                  update("model-family", family);
-                  setEvaluatedModel(false);
-                }}
-                onEvaluate={() => setEvaluatedModel(true)}
-              />
-              {mark("model-family")}
-            </>
-          ) : (
-            <p>Plot all observations before you run the model fits.</p>
-          ))}
-        {regression && (
-          <PolynomialRegressionControls
-            fits={fits}
-            degree={selectedDegree}
-            forecastX={regression.forecastX}
-            showEstimate={showEstimate || saved}
-            onFit={(degree) => {
-              const result = fitPolynomialRegression(regression.points, degree);
-              if (!result) return;
-              setFits((previous) => ({ ...previous, [degree]: result }));
-              setFitDegree(degree);
-              setShowEstimate(false);
-            }}
-            onEstimate={() => setShowEstimate(true)}
-          />
-        )}
-        {zeroTool && (
-          <div className="space-y-2">
-            <button
-              type="button"
-              className="underline"
-              disabled={!height || !Number.isFinite(leftBound) || !Number.isFinite(rightBound)}
-              onClick={() =>
-                setZeroResult(height ? lessonZeroEstimate(height, leftBound, rightBound) : null)
-              }
-            >
-              Find zero in this interval
-            </button>
-            {zeroResult === null && (
-              <p role="status">Use bounds on opposite sides of a crossing.</p>
-            )}
-            {typeof zeroResult === "number" && (
-              <p role="status">The calculator estimates the zero at {zeroResult.toFixed(3)}.</p>
-            )}
-          </div>
-        )}
+        <div id={id + "-calculator"} tabIndex={-1} className="space-y-4 empty:hidden">
+          {familyRegression &&
+            (points.length === plotCount ? (
+              <>
+                <ModelFamilyRegressionControls
+                  candidates={familyRegression.families}
+                  fits={modelFits}
+                  chosenFamily={modelFamily}
+                  evaluationConfig={modelEvaluation}
+                  coefficientPlaces={familyRegression.coefficientPlaces}
+                  computedResult={modelEstimate}
+                  onFit={(family) => {
+                    setRanModelFamilies((current) =>
+                      current.includes(family) ? current : [...current, family],
+                    );
+                  }}
+                  onSelect={(family) => {
+                    update("model-family", family);
+                    setEvaluatedModel(false);
+                  }}
+                  onEvaluate={() => setEvaluatedModel(true)}
+                />
+                {mark("model-family")}
+              </>
+            ) : (
+              <p>Plot all observations before you run the model fits.</p>
+            ))}
+          {regression && (
+            <PolynomialRegressionControls
+              fits={fits}
+              degree={selectedDegree}
+              forecastX={regression.forecastX}
+              showEstimate={showEstimate || saved}
+              onFit={(degree) => {
+                const result = fitPolynomialRegression(regression.points, degree);
+                if (!result) return;
+                setFits((previous) => ({ ...previous, [degree]: result }));
+                setFitDegree(degree);
+                setShowEstimate(false);
+              }}
+              onEstimate={() => setShowEstimate(true)}
+            />
+          )}
+          {zeroTool && (
+            <div className="space-y-2">
+              <button
+                type="button"
+                className={toolButton}
+                disabled={!height || !Number.isFinite(leftBound) || !Number.isFinite(rightBound)}
+                onClick={() =>
+                  setZeroResult(height ? lessonZeroEstimate(height, leftBound, rightBound) : null)
+                }
+              >
+                Find zero in this interval
+              </button>
+              {zeroResult === null && (
+                <p role="status">Use bounds on opposite sides of a crossing.</p>
+              )}
+              {typeof zeroResult === "number" && (
+                <p role="status">The calculator estimates the zero at {zeroResult.toFixed(3)}.</p>
+              )}
+            </div>
+          )}
+        </div>
         {finalInputs}
       </fieldset>
+      {!saved && canEdit && !complete && answerParts.length > 1 && (
+        <p className="text-sm">
+          {answerParts.length - missingParts.length} of {answerParts.length} parts complete.
+        </p>
+      )}
+      {showMissing && canEdit && !complete && (
+        <div className="space-y-2 rounded-lg border border-destructive p-3">
+          <p role="alert" className="font-semibold">
+            Complete these parts. Then submit your answers.
+          </p>
+          <ul className="flex flex-wrap gap-2">
+            {missingParts.map(({ label, target }) => (
+              <li key={label + target}>
+                <button
+                  type="button"
+                  className={toolButton + " text-left"}
+                  aria-label={"Go to " + label}
+                  onClick={() => openPart(target)}
+                >
+                  {label}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {!saved && (
         <button
-          className="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground disabled:opacity-60"
+          className="min-h-11 rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground disabled:opacity-60"
           type="submit"
-          disabled={!complete || sending || submissionBlocked || readStatus !== "ready"}
+          disabled={sending || submissionBlocked || readStatus !== "ready"}
         >
           {sending
             ? "Sending…"
             : failure === "retry" || failure === "sign-in"
               ? "Retry submission"
-              : "Submit responses"}
+              : "Submit"}
         </button>
       )}
       {correction && canEdit && (
@@ -2096,12 +2266,22 @@ export function Lesson11PracticeActivity({
           </p>
           <button
             type="button"
-            className="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground"
+            className="min-h-11 rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground"
             disabled={sharing || checking}
             onClick={correctAnswers}
           >
             Correct my answers
           </button>
+          {onOpenExample && (
+            <button
+              type="button"
+              className="block min-h-11 text-left text-primary underline underline-offset-4"
+              disabled={sharing || checking}
+              onClick={onOpenExample}
+            >
+              See the matching worked example
+            </button>
+          )}
         </div>
       )}
       {failure && (

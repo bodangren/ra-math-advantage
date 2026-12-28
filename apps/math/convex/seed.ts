@@ -6,49 +6,106 @@ import { validatePasswordForRole } from "@math-platform/core-auth/password-polic
 import { generatePasswordSalt, hashPassword } from "@math-platform/core-auth/session";
 import { internal } from "./_generated/api";
 import type { SeedLesson } from "./seed/types";
+import { clearLoginAttempts } from "./rateLimits";
 import { demoSeedEnabled } from "./seed/seed_demo_env";
 import { seedDemoData } from "./seed/seed_demo_e2e";
+
+function staffSettings() {
+  if (demoSeedEnabled()) throw new Error("Disable demo seeding first.");
+  const username = process.env.MATH_TEACHER_USERNAME?.trim();
+  const password = process.env.MATH_TEACHER_PASSWORD;
+  if (
+    !username ||
+    username.length > 255 ||
+    username.toLowerCase().endsWith("@demo") ||
+    !password ||
+    password.length > 255 ||
+    validatePasswordForRole("teacher", password)
+  )
+    throw new Error("Check the school and teacher settings.");
+  return { username, password };
+}
+
+async function passwordFields(password: string) {
+  const passwordSalt = generatePasswordSalt();
+  return {
+    passwordSalt,
+    passwordHash: await hashPassword(password, passwordSalt, PASSWORD_HASH_ITERATIONS),
+    passwordHashIterations: PASSWORD_HASH_ITERATIONS,
+    isActive: true,
+  };
+}
 
 // Run once from the operator console. Never run this as part of a curriculum seed.
 export const createFirstTeacher = internalMutation({
   args: {},
   returns: v.null(),
   handler: async (ctx) => {
-    if (demoSeedEnabled()) throw new Error("Disable demo seeding first.");
+    const { username, password } = staffSettings();
     const name = process.env.MATH_SCHOOL_NAME?.trim();
-    const username = process.env.MATH_TEACHER_USERNAME?.trim();
-    const password = process.env.MATH_TEACHER_PASSWORD;
-    if (
-      !name ||
-      !username ||
-      username.length > 255 ||
-      username.toLowerCase().endsWith("@demo") ||
-      !password ||
-      password.length > 255 ||
-      validatePasswordForRole("teacher", password)
-    ) {
-      throw new Error("Check the school and teacher settings.");
-    }
+    if (!name) throw new Error("Check the school and teacher settings.");
     for (const table of ["organizations", "profiles", "auth_credentials"] as const) {
       if (await ctx.db.query(table).first())
         throw new Error("This operation requires an empty school database.");
     }
-    const passwordSalt = generatePasswordSalt();
-    const passwordHash = await hashPassword(password, passwordSalt, PASSWORD_HASH_ITERATIONS);
+    const fields = await passwordFields(password);
     const now = Date.now();
     const dates = { createdAt: now, updatedAt: now };
     const organizationId = await ctx.db.insert("organizations", { name, slug: "school", ...dates });
     const teacher = { username, organizationId, role: "teacher" as const, ...dates };
     const profileId = await ctx.db.insert("profiles", teacher);
-    await ctx.db.insert("auth_credentials", {
-      ...teacher,
-      profileId,
-      isActive: true,
-      passwordSalt,
-      passwordHash,
-      passwordHashIterations: PASSWORD_HASH_ITERATIONS,
-    });
+    await ctx.db.insert("auth_credentials", { ...teacher, ...fields, profileId });
     return null;
+  },
+});
+
+// Run from the operator console with the same teacher settings as createFirstTeacher.
+// Create a teacher or admin in the existing school, or restore that account with a new password.
+// An admin can read the reports of every class in the school.
+export const saveStaffAccount = internalMutation({
+  args: { role: v.union(v.literal("teacher"), v.literal("admin")) },
+  returns: v.union(v.literal("created"), v.literal("restored")),
+  handler: async (ctx, { role }) => {
+    const { username, password } = staffSettings();
+    const school = await ctx.db
+      .query("organizations")
+      .withIndex("by_slug", (q) => q.eq("slug", "school"))
+      .unique();
+    if (!school) throw new Error("Create the first teacher before this operation.");
+    const profile = await ctx.db
+      .query("profiles")
+      .withIndex("by_username", (q) => q.eq("username", username))
+      .unique();
+    const credential = await ctx.db
+      .query("auth_credentials")
+      .withIndex("by_username", (q) => q.eq("username", username))
+      .unique();
+    const account = { username, organizationId: school._id, role };
+    const now = Date.now();
+    if (!profile && !credential) {
+      const dates = { createdAt: now, updatedAt: now };
+      const profileId = await ctx.db.insert("profiles", { ...account, ...dates });
+      const fields = await passwordFields(password);
+      await ctx.db.insert("auth_credentials", { ...account, ...dates, ...fields, profileId });
+      return "created" as const;
+    }
+    if (
+      !profile ||
+      credential?.profileId !== profile._id ||
+      [profile, credential].some((row) => row.role !== role || row.organizationId !== school._id)
+    )
+      throw new Error("This username belongs to another account.");
+    await ctx.db.patch(credential._id, { ...(await passwordFields(password)), updatedAt: now });
+    await ctx.db.patch(profile._id, {
+      metadata: {
+        ...profile.metadata,
+        isDeactivated: false,
+        lastPasswordResetAt: new Date(now).toISOString(),
+      },
+      updatedAt: now,
+    });
+    await clearLoginAttempts(ctx, username);
+    return "restored" as const;
   },
 });
 

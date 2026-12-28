@@ -53,7 +53,7 @@ The domain is all real numbers. The range is $y>0$. The $y$-intercept is $(0,1)$
       instruction: "The plotted points come from the table. The curve approaches y=0 as x decreases.",
     },
     guided: {
-      prompt: String.raw`Graph Worksheet #3, $f(x)=1.5^x$. Enter the rule. Complete the table and plot every ordered pair. Use the entered rule to draw the curve. Then state the domain, range, $y$-intercept, horizontal asymptote, direction of change, and end behavior. Round table values and coordinates to four decimal places when needed. Type ^ for powers.`,
+      prompt: String.raw`Graph $f(x)=1.5^x$. Enter the rule. Complete the table and plot every ordered pair. Use the entered rule to draw the curve. Then state the domain, range, $y$-intercept, horizontal asymptote, direction of change, and end behavior. Round table values and coordinates to four decimal places when needed. Type ^ for powers.`,
       fields: [
         field("rule", "Function rule", ["1.5^x", "(1.5)^x"], "For a negative exponent, take the reciprocal of the matching positive power."),
         numberField("y-neg1", "Value when x=−1", 0.6667, 0.00005),
@@ -87,7 +87,7 @@ The domain is all real numbers. The range is $y>0$. The $y$-intercept is $(0,1)$
       },
     },
     independent: {
-      prompt: String.raw`Graph Worksheet #4, $f(x)=\left(\frac52\right)^x$. Enter the rule. Complete the table, plot every ordered pair, and use the rule to draw the curve. Type ^ for powers. Then state the domain, range, $y$-intercept, horizontal asymptote, direction of change, and end behavior.`,
+      prompt: String.raw`Graph $f(x)=\left(\frac52\right)^x$. Enter the rule. Complete the table, plot every ordered pair, and use the rule to draw the curve. Type ^ for powers. Then state the domain, range, $y$-intercept, horizontal asymptote, direction of change, and end behavior.`,
       fields: [
         field("rule", "Function rule", ["(5/2)^x", "(2.5)^x", "2.5^x"]),
         numberField("y-neg2", "Value when x=−2", 0.16),
@@ -151,7 +151,7 @@ The transformed graph has domain all real numbers and range $y<1$.`,
       instruction: "The solid graph is the transformed function. The dashed graph is the parent function.",
     },
     guided: {
-      prompt: String.raw`Graph Worksheet #9, $h(x)=-0.4(3)^{x+2}+4$. Enter the rule, complete the table, and plot the ordered pairs. State the domain, range, horizontal asymptote, reflection, vertical scale factor, horizontal shift, and vertical shift.`,
+      prompt: String.raw`Graph $h(x)=-0.4(3)^{x+2}+4$. Enter the rule, complete the table, and plot the ordered pairs. State the domain, range, horizontal asymptote, reflection, vertical scale factor, horizontal shift, and vertical shift.`,
       fields: [
         field("h-rule", "Function rule", ["-0.4*3^(x+2)+4", "-0.4(3^(x+2))+4"], "The sign of the multiplier shows whether the graph reflects. The exponent shows the horizontal shift."),
         numberField("h-neg2", "h(−2)", 3.6), numberField("h-neg1", "h(−1)", 2.8), numberField("h0", "h(0)", 0.4),
@@ -176,7 +176,7 @@ The transformed graph has domain all real numbers and range $y<1$.`,
       },
     },
     independent: {
-      prompt: String.raw`Graph the paired rules from Worksheet #6 and #7: $f(x)=-2(4)^x$ and $g(x)=4^{x+1}-5$. Enter both rules, complete each table, and plot all six points. For both graphs, state the domain, range, horizontal asymptote, reflection, vertical scale factor, horizontal shift, and vertical shift. Use “none” when there is no shift.`,
+      prompt: String.raw`Graph the paired rules: $f(x)=-2(4)^x$ and $g(x)=4^{x+1}-5$. Enter both rules, complete each table, and plot all six points. For both graphs, state the domain, range, horizontal asymptote, reflection, vertical scale factor, horizontal shift, and vertical shift. Use “none” when there is no shift.`,
       fields: [
         field("f-rule", "Rule for f", ["-2*4^x", "-2(4^x)"]),
         numberField("f-neg1", "f(−1)", -0.5), numberField("f0", "f(0)", -2), numberField("f1", "f(1)", -8),
@@ -240,7 +240,7 @@ The graph has horizontal asymptote $y=-2$ and $y$-intercept $(0,-1)$. Its domain
       instruction: "The graph of j is 2 units below the parent graph f.",
     },
     guided: {
-      prompt: String.raw`Use Worksheet #11, $f(x)=2^x$ and $g(x)=f(x)+k$. Read the supplied graph of $g$. Find $k$, write the rule for $g$, and state its domain, range, $y$-intercept, horizontal asymptote, and end behavior.`,
+      prompt: String.raw`Use $f(x)=2^x$ and $g(x)=f(x)+k$. Read the supplied graph of $g$. Find $k$, write the rule for $g$, and state its domain, range, $y$-intercept, horizontal asymptote, and end behavior.`,
       fields: [
         { ...numberField("k", "Vertical translation k", -3), hint: "Compare the horizontal level the graph approaches with the parent level y=0." },
         field("rule", "Rule for g", ["2^x-3", "f(x)-3"]),
@@ -258,7 +258,7 @@ The graph has horizontal asymptote $y=-2$ and $y$-intercept $(0,-1)$. Its domain
       },
     },
     independent: {
-      prompt: String.raw`Use Worksheet #12, $f(x)=3^x$ and $g(x)=f(x)+k$. Read the supplied graph of $g$. Find $k$, write the rule for $g$, and state its domain, range, $y$-intercept, horizontal asymptote, and end behavior.`,
+      prompt: String.raw`Use $f(x)=3^x$ and $g(x)=f(x)+k$. Read the supplied graph of $g$. Find $k$, write the rule for $g$, and state its domain, range, $y$-intercept, horizontal asymptote, and end behavior.`,
       fields: [
         numberField("k", "Vertical translation k", 2),
         field("rule", "Rule for g", ["3^x+2", "f(x)+2"]),
@@ -279,7 +279,7 @@ The graph has horizontal asymptote $y=-2$ and $y$-intercept $(0,-1)$. Its domain
   {
     number: 4,
     title: "Use exponential growth models",
-    worked: String.raw`Mr. Lopez invests $50 million at 5% annual interest. Model the account balance and estimate the balance after 20 years.
+    worked: String.raw`Mr. Lopez invests 50 million dollars at 5% annual interest. Model the account balance and estimate the balance after 20 years.
 
 ### Step 1. Define the variables and growth factor.
 
@@ -303,7 +303,7 @@ $$A(t)=50(1.05)^t$$
 
 After 20 years, the balance is about $132.66$ million, or about 132,664,885.26 dollars.
 
-### Print Check. Model Alma's daily savings increase.
+### Check. Model Alma's daily savings increase.
 
 Alma saves one dollar on Day 1. The growth factor is $1.01$. Day $n$ is modeled by $S(n)=1(1.01)^{n-1}$ dollars because the first day is the initial term. On Day 180, the value of $1.01^{179}$ rounds to 5.94 dollars.`,
     workedGraph: {
@@ -316,7 +316,7 @@ Alma saves one dollar on Day 1. The growth factor is $1.01$. Day $n$ is modeled 
       instruction: "The horizontal axis shows years. The vertical axis shows millions of dollars.",
     },
     guided: {
-      prompt: String.raw`Solve Worksheet #14. A club starts with 40 members and grows by 20% each year. Let $t$ be years after it starts and $S(t)$ be members. Find the growth factor and write the model. Complete the table for years 0 through 5. Use four decimal places when needed. Plot the pairs. Give the number of members after year 4 to the nearest whole member.`,
+      prompt: String.raw`A club starts with 40 members and grows by 20% each year. Let $t$ be years after it starts and $S(t)$ be members. Find the growth factor and write the model. Complete the table for years 0 through 5. Use four decimal places when needed. Plot the pairs. Give the number of members after year 4 to the nearest whole member.`,
       fields: [
         field("factor", "Annual growth factor", ["1.2", "1.20", "6/5"], "Add the growth rate as a decimal to 1."),
         field("model", "Membership model", ["40*1.2^t", "40(1.2)^t", "40(1+0.2)^t"]),
@@ -340,7 +340,7 @@ Alma saves one dollar on Day 1. The growth factor is $1.01$. Day $n$ is modeled 
       },
     },
     independent: {
-      prompt: String.raw`Solve Worksheet #15. In 2018, a pair of athletic shoes costs 58.17 dollars. The average price grows by 5.1% each year. Let $t$ be years after 2018 and $C(t)$ be price in dollars. Write the model, complete the table at $t=0,5,10,15,20,25$, and graph it. Round table values and plotted coordinates to the nearest cent. Estimate the price in 25 years. Include the year and currency units.`,
+      prompt: String.raw`In 2018, a pair of athletic shoes costs 58.17 dollars. The average price grows by 5.1% each year. Let $t$ be years after 2018 and $C(t)$ be price in dollars. Write the model, complete the table at $t=0,5,10,15,20,25$, and graph it. Round table values and plotted coordinates to the nearest cent. Estimate the price in 25 years. Include the year and currency units.`,
       fields: [
         numberField("factor", "Annual growth factor", 1.051),
         field("model", "Price model", ["58.17*1.051^t", "58.17(1.051)^t", "58.17(1+0.051)^t"]),
@@ -373,7 +373,7 @@ Alma saves one dollar on Day 1. The growth factor is $1.01$. Day $n$ is modeled 
     title: "Identify exponential growth and decay",
     worked: String.raw`Decide whether each function represents exponential growth or decay. For $y=b^x$, compare the base $b$ with 1.
 
-### Step 1. Classify the functions from Example 5.
+### Step 1. Classify each function.
 
 | Function | Base | Comparison | Type |
 |---|---:|---|---|
@@ -448,7 +448,7 @@ The domain is all real numbers. The range is $y>0$. The $y$-intercept is $(0,1)$
     },
     guided: {
       acceptRoundedPlotFromTable: true,
-      prompt: String.raw`Graph Worksheet #24, $f(x)=0.8^x$. Complete the table at $x=-2,-1,0,1,2$. Type ^ for powers. Enter the rule and plot each table pair. State the domain, range, $y$-intercept, asymptote, and both end behaviors.`,
+      prompt: String.raw`Graph $f(x)=0.8^x$. Complete the table at $x=-2,-1,0,1,2$. Type ^ for powers. Enter the rule and plot each table pair. State the domain, range, $y$-intercept, asymptote, and both end behaviors.`,
       fields: [
         field("rule", "Function rule", ["0.8^x", "(0.8)^x"], "To evaluate a negative power, take the reciprocal of the corresponding positive power."),
         numberField("y-2", "f(−2)", 1.5625), numberField("y-1", "f(−1)", 1.25),
@@ -474,7 +474,7 @@ The domain is all real numbers. The range is $y>0$. The $y$-intercept is $(0,1)$
     },
     independent: {
       acceptRoundedPlotFromTable: true,
-      prompt: String.raw`Graph Worksheet #26, $f(x)=(2/3)^x$. Complete the table at $x=-2,-1,0,1,2$. Plot each pair. State the domain, range, $y$-intercept, asymptote, and both end behaviors.`,
+      prompt: String.raw`Graph $f(x)=(2/3)^x$. Complete the table at $x=-2,-1,0,1,2$. Plot each pair. State the domain, range, $y$-intercept, asymptote, and both end behaviors.`,
       fields: [
         field("rule", "Function rule", ["(2/3)^x", "(2/3)^x"]),
         numberField("y-2", "f(−2)", 2.25), numberField("y-1", "f(−1)", 1.5),
@@ -527,7 +527,7 @@ Plot the table points. The domain is all real numbers and the range is $y<3$.`,
       instruction: "The curve increases toward the horizontal asymptote y=3 from below.",
     },
     guided: {
-      prompt: String.raw`Graph Worksheet #27, $f(x)=-4(3/5)^{x+4}+3$. Enter the rule, complete the table at $x=-4,-3,-2$, and plot the points. State the reflection, vertical scale factor, horizontal and vertical shifts, and asymptote.`,
+      prompt: String.raw`Graph $f(x)=-4(3/5)^{x+4}+3$. Enter the rule, complete the table at $x=-4,-3,-2$, and plot the points. State the reflection, vertical scale factor, horizontal and vertical shifts, and asymptote.`,
       fields: [
         field("rule", "Function rule", ["-4*(3/5)^(x+4)+3", "-4(3/5)^(x+4)+3"], "Evaluate the power before applying the multiplier and the vertical shift."),
         numberField("y-4", "f(−4)", -1), numberField("y-3", "f(−3)", 0.6), numberField("y-2", "f(−2)", 1.56),
@@ -547,7 +547,7 @@ Plot the table points. The domain is all real numbers and the range is $y<3$.`,
     },
     independent: {
       acceptRoundedPlotFromTable: true,
-      prompt: String.raw`Graph Worksheet #31, $f(x)=-(1/2)(3/8)^{x+2}+9$. Type ^ for powers. Enter the rule and complete the table at $x=-2,-1,0$, plot the points, and describe each transformation and the asymptote.`,
+      prompt: String.raw`Graph $f(x)=-(1/2)(3/8)^{x+2}+9$. Type ^ for powers. Enter the rule and complete the table at $x=-2,-1,0$, plot the points, and describe each transformation and the asymptote.`,
       fields: [
         field("rule", "Function rule", ["-0.5*(3/8)^(x+2)+9", "-(1/2)*(3/8)^(x+2)+9", "-1/2(3/8)^(x+2)+9"]),
         numberField("y-2", "f(−2)", 8.5), numberField("y-1", "f(−1)", 8.8125), numberField("y0", "f(0)", 8.9296875),
@@ -605,13 +605,13 @@ The domain is all real numbers. The range is $[2,\infty)$. The $y$-intercept is 
     },
     workedAfterGraph: String.raw`### Step 3. Compare with the supplied graph of $g$.
 
-![Supplied comparison graph of g from Reveal Example 8](/im3-51-ex8-reveal-g.png)
+![Supplied comparison graph of g](/im3-51-ex8-reveal-g.png)
 
 The domains of $f$ and $g$ are both all real numbers. The range of $f$ is $[2,\infty)$, so its minimum is 2. The range of $g$ is $(2,\infty)$, so $g$ has no minimum. At $x=0$, $f(0)=4$ and $g(0)=3$. Both outputs grow without bound to the right. To the left, $f(x)$ grows without bound and $g(x)$ approaches 2.`,
     guided: {
-      prompt: String.raw`Worksheet #33: Graph $f(x)=(3/4)^x$ for $x<0$ and $f(x)=3x+1$ for $x\ge0$. Use an open point for the exponential branch at $x=0$ and a closed point for the line branch. Then compare its domain, range, intercepts, increasing and decreasing intervals, sign, extrema, symmetry, and end behavior with the supplied graph of $g$. Read the reference graph below. Type ^ for an exponent. Enter fractions for exact table and coordinate values when needed.
+      prompt: String.raw`Graph $f(x)=(3/4)^x$ for $x<0$ and $f(x)=3x+1$ for $x\ge0$. Use an open point for the exponential branch at $x=0$ and a closed point for the line branch. Then compare its domain, range, intercepts, increasing and decreasing intervals, sign, extrema, symmetry, and end behavior with the supplied graph of $g$. Read the reference graph below. Type ^ for an exponent. Enter fractions for exact table and coordinate values when needed.
 
-![Supplied graph of g for Word exercise 33](/im3-51-ex8-word33-g.png)`,
+![Supplied graph of g](/im3-51-ex8-word33-g.png)`,
       fields: [
         field("exp-rule", "Exponential branch rule", ["(3/4)^x", "0.75^x"]),
         {id:"line-rule",label:"Linear branch rule",answer:{polynomial:"3x+1"}},
@@ -656,9 +656,9 @@ The domains of $f$ and $g$ are both all real numbers. The range of $f$ is $[2,\i
       },
     },
     independent: {
-      prompt: String.raw`Worksheet #34: Graph $f(x)=-(1/2)^x+3$ for $x<-1$ and $f(x)=-(1/4)x+3/4$ for $x\ge-1$. The minus sign is outside $(1/2)^x$. Use an open point for the first branch and a closed point for the second. Compare domain, range, intercepts, increasing and decreasing intervals, sign, extrema, symmetry, and both end behaviors with the supplied graph of $g$. Read the reference graph below. Type ^ for an exponent. Give both x-intercepts of f to the nearest hundredth.
+      prompt: String.raw`Graph $f(x)=-(1/2)^x+3$ for $x<-1$ and $f(x)=-(1/4)x+3/4$ for $x\ge-1$. The minus sign is outside $(1/2)^x$. Use an open point for the first branch and a closed point for the second. Compare domain, range, intercepts, increasing and decreasing intervals, sign, extrema, symmetry, and both end behaviors with the supplied graph of $g$. Read the reference graph below. Type ^ for an exponent. Give both x-intercepts of f to the nearest hundredth.
 
-![Supplied graph of g for Word exercise 34](/im3-51-ex8-word34-g.png)`,
+![Supplied graph of g](/im3-51-ex8-word34-g.png)`,
       fields: [
         field("exp-rule", "Exponential branch rule", ["-(1/2)^x+3", "-1*(1/2)^x+3", "-(0.5)^x+3"]),
         {id:"line-rule",label:"Linear branch rule",answer:{polynomial:"-x/4+3/4"}},

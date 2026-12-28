@@ -19,7 +19,7 @@ export default async function TeacherDashboard({
   ]);
   return (
     <main className="max-w-4xl mx-auto p-4 sm:p-6">
-      <h1>Review AP Precalculus work</h1>
+      <h1 className="mb-2 font-display text-3xl font-bold">Review AP Precalculus work</h1>
       <nav aria-label="Teacher tools" className="mb-4 flex flex-wrap gap-x-4 gap-y-2">
         <Link href="/teacher/classes" className="underline">
           Classes

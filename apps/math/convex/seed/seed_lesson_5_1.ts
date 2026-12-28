@@ -499,7 +499,7 @@ export const seedLesson5_1 = internalMutation({
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Discussion Questions\n\n1. How can you tell from the equation whether an exponential function represents growth or decay?\n2. How do transformations of exponential functions compare to transformations of other functions you have studied?\n3. Why is the range of an exponential function always positive real numbers?",
+                "## Discussion Questions\n\n1. How can you tell from the equation whether an exponential function represents growth or decay?\n2. How do transformations of exponential functions compare to transformations of other functions you have studied?\n3. In $y = b^x$, let $b$ be positive and not equal to $1$. Why is the range all positive real numbers?",
             },
           },
           {

@@ -168,7 +168,7 @@ The table shows rounded differences. Use the full calculator values to find the 
 
 For example, on $[4,8]$ use $g(4)=2-2e$ and $g(8)=2-2e^5$. Subtract $g(4)$ from $g(8)$. Divide by $8-4$.`,
     guided: {
-      prompt: String.raw`Use Worksheet #10, $f(x)=3e^{x-1}+3$. Enter the rule, complete the table, and plot each table pair with the parent $y=e^x$. Round table and plotted values to four decimal places. State the transformations, domain, range, and horizontal asymptote. Estimate the average rate over $[-5,-2]$ from the graph. Then calculate it using unrounded calculator values. Round the rate to the nearest thousandth.`,
+      prompt: String.raw`Use $f(x)=3e^{x-1}+3$. Enter the rule, complete the table, and plot each table pair with the parent $y=e^x$. Round table and plotted values to four decimal places. State the transformations, domain, range, and horizontal asymptote. Estimate the average rate over $[-5,-2]$ from the graph. Then calculate it using unrounded calculator values. Round the rate to the nearest thousandth.`,
       fields: [
         field("guided-rule", "Function rule", ["3*e^(x-1)+3", "3exp(x-1)+3", "3e^(x-1)+3"], "Compare the multiplier, exponent, and outside constant with the parent function e^x."),
         value("guided-y-neg5", "f(−5)", 3.0074, 0.000049),
@@ -203,7 +203,7 @@ For example, on $[4,8]$ use $g(4)=2-2e$ and $g(8)=2-2e^5$. Subtract $g(4)$ from 
       },
     },
     independent: {
-      prompt: String.raw`Use Worksheet #12, $g(x)=-2e^{x+3}+2$. Enter the rule, complete the table, and plot each table pair with the parent $y=e^x$. Round table and plotted values to four decimal places. State the transformations, domain, range, and horizontal asymptote. Estimate the average rate over $[-7,-4]$ from the graph. Then calculate it using unrounded calculator values. Round the rate to the nearest thousandth.`,
+      prompt: String.raw`Use $g(x)=-2e^{x+3}+2$. Enter the rule, complete the table, and plot each table pair with the parent $y=e^x$. Round table and plotted values to four decimal places. State the transformations, domain, range, and horizontal asymptote. Estimate the average rate over $[-7,-4]$ from the graph. Then calculate it using unrounded calculator values. Round the rate to the nearest thousandth.`,
       fields: [
         field("independent-rule", "Function rule", ["-2*e^(x+3)+2", "-2exp(x+3)+2", "-2e^(x+3)+2"]),
         value("independent-y-neg7", "g(−7)", 1.9634, 0.000049),
@@ -259,7 +259,7 @@ $$A\approx\$1657.76$$
 
 After 4 years, the account balance is about 1,657.76 dollars. Keep the exact expression $1500e^{0.1}$ until the final rounding step.`,
     guided: {
-      prompt: String.raw`Worksheet #13: Ryan invests 5,000 dollars in an account that grows continuously at 2.5% per year. Write the model $A=Pe^{rt}$, substitute the parameters, and find the balance after 7 years. Give the amount to the nearest cent.`,
+      prompt: String.raw`Ryan invests 5,000 dollars in an account that grows continuously at 2.5% per year. Write the model $A=Pe^{rt}$, substitute the parameters, and find the balance after 7 years. Give the amount to the nearest cent.`,
       fields: [
         field("model", "Continuous-growth model", continuousModel(5000, 0.025), "Use A=Pe^(rt). Convert the percent to a decimal first."),
         value("principal", "Principal P, in dollars", 5000),
@@ -270,7 +270,7 @@ After 4 years, the account balance is about 1,657.76 dollars. Keep the exact exp
       ],
     },
     independent: {
-      prompt: String.raw`Worksheet #14: Jariah invests 6,500 dollars in a savings account that grows continuously at 3.25% per year. Write the model $A=Pe^{rt}$, substitute the parameters, and find the balance after 18 years. Give the amount to the nearest cent.`,
+      prompt: String.raw`Jariah invests 6,500 dollars in a savings account that grows continuously at 3.25% per year. Write the model $A=Pe^{rt}$, substitute the parameters, and find the balance after 18 years. Give the amount to the nearest cent.`,
       fields: [
         field("model", "Continuous-growth model", continuousModel(6500, 0.0325)),
         value("principal", "Principal P, in dollars", 6500),
@@ -318,7 +318,7 @@ At $x=0.916$, the two outputs are approximately equal to the nearest thousandth 
       instruction: "Use the intersection, then verify the estimate with the table values at 0.915, 0.916, and 0.917.",
     },
     guided: {
-      prompt: String.raw`Worksheet #18: Solve $3=0.5e^x$ by graphing. Enter each side as a function, graph the two functions, and mark their intersection. Check the values at $x=1.79$ and $x=1.80$ to four decimal places. Report the solution to the nearest hundredth.`,
+      prompt: String.raw`Solve $3=0.5e^x$ by graphing. Enter each side as a function, graph the two functions, and mark their intersection. Check the values at $x=1.79$ and $x=1.80$ to four decimal places. Report the solution to the nearest hundredth.`,
       fields: [
         field("target-rule", "Target function rule", ["y=3", "3"], "Enter the constant side as a horizontal function."),
         field("exponential-rule", "Exponential function rule", ["y=0.5e^x", "0.5e^x", "0.5*e^x"], "Enter the coefficient and the exponential term."),
@@ -343,7 +343,7 @@ At $x=0.916$, the two outputs are approximately equal to the nearest thousandth 
       },
     },
     independent: {
-      prompt: String.raw`Worksheet #21: Solve $-11/2=(2/3)e^{x+1}-6$ by graphing. Enter each side as a function, graph the two functions, and mark their intersection. Check the exponential function at $x=-1.29$ and $x=-1.28$ to four decimal places. Report the solution to the nearest hundredth.`,
+      prompt: String.raw`Solve $-11/2=(2/3)e^{x+1}-6$ by graphing. Enter each side as a function, graph the two functions, and mark their intersection. Check the exponential function at $x=-1.29$ and $x=-1.28$ to four decimal places. Report the solution to the nearest hundredth.`,
       fields: [
         field("target-rule", "Target function rule", ["y=-11/2", "-11/2", "y=-5.5", "-5.5"]),
         field("exponential-rule", "Exponential function rule", ["y=(2/3)e^(x+1)-6", "(2/3)*e^(x+1)-6", "2/3*e^(x+1)-6"]),

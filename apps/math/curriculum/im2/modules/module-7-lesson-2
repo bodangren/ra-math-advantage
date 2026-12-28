@@ -29,39 +29,46 @@ When two events share some outcomes, how do you count the total number of outcom
 
 ### Key Concept: Intersections of Events
 
-The intersection $A \cap B$ contains the outcomes that are in both event [A] and event [B].
+The intersection $A \cap B$ contains the outcomes that are in both event $A$ and event $B$.
 
-**Example:** When rolling a fair die, let [A] be the event of rolling an even number and [B] be the event of rolling a number greater than 4.
+**Example:** When rolling a fair die, let $A$ be the event of rolling an even number and $B$ be the event of rolling a number greater than 4.
 
-[A = {2, 4, 6}]
-[B = {5, 6}]
+$A = \{2, 4, 6\}$
+
+$B = \{5, 6\}$
+
 $A \cap B = \{6\}$
 
-**Example:** When rolling a fair die, let [A] be the event of rolling an even number and [B] be the event of rolling an odd number.
+**Example:** When rolling a fair die, let $A$ be the event of rolling an even number and $B$ be the event of rolling an odd number.
 
-[A = {2, 4, 6}]
-[B = {1, 3, 5}]
+$A = \{2, 4, 6\}$
+
+$B = \{1, 3, 5\}$
+
 $A \cap B = \emptyset$ — these events are mutually exclusive.
 
 ### Key Concept: Unions of Events
 
-The union $A \cup B$ contains all outcomes in [A], in [B], or in both.
+The union $A \cup B$ contains all outcomes in $A$, in $B$, or in both.
 
 When events share outcomes, use:
 
 $P(A \cup B) = P(A) + P(B) - P(A \cap B)$
 
-**Example:** For a spinner with ten equal sections labeled A–J, let [A] be landing on a vowel and [B] be landing on J.
+**Example:** For a spinner with ten equal sections labeled A–J, let $A$ be landing on a vowel and $B$ be landing on J.
 
-[A = {A, E, I}]
-[B = {J}]
+$A = \{A, E, I\}$
+
+$B = \{J\}$
+
 $A \cup B = \{A, E, I, J\}$
 
 ### Key Concept: Probability of the Complement
 
-[P(A') = 1 - P(A)]
+$P(A') = 1 - P(A)$
 
 **Example:** Probability of not drawing a spade from a standard deck:
+
 $P(\text{not spade}) = 1 - P(\text{spade}) = 1 - \frac{13}{52} = \frac{39}{52}$
 
 ## Example 1 — Find Intersections

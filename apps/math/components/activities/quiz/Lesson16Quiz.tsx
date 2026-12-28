@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useMemo } from "react";
 import { z } from "zod";
+import { FieldVerdict } from "@/components/activities/lesson-1-1/FieldVerdict";
 import { shuffleQuizOptions } from "@/lib/activities/quiz-order";
 import {
   createServerOwnedActivitySubmission,
@@ -217,7 +218,7 @@ export function Lesson16Quiz({
         >
           <legend>{prompt}</legend>
           {options.map((option) => (
-            <label className="block py-1" key={option}>
+            <label className="flex min-h-11 items-center gap-2" key={option}>
               <input
                 type="radio"
                 name={id}
@@ -230,7 +231,7 @@ export function Lesson16Quiz({
           ))}
           {feedback && (
             <div className="mt-2">
-              <p className="font-semibold">{feedback[id].correct ? "Correct" : "Not correct"}</p>
+              <FieldVerdict id={id + "-verdict"} correct={feedback[id].correct} />
               <p>{feedback[id].explanation}</p>
             </div>
           )}

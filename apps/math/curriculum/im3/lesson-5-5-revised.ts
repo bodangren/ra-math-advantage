@@ -77,7 +77,7 @@ Choose an exponential function with a vertical shift. The finite observations su
       instruction: "The points are discrete data. Notice the left-side leveling and the rapid increase to the right.",
     },
     guided: {
-      prompt: String.raw`Worksheet #1. Plot all nine observations. Choose a linear, quadratic, or exponential model. Choose the feature that supports the model: a nearly straight line, one turning point, or leveling on one side.
+      prompt: String.raw`Plot all nine observations. Choose a linear, quadratic, or exponential model. Choose the feature that supports the model: a nearly straight line, one turning point, or leveling on one side.
 
 ${dataTable(guideLinearPoints, "$x$", "$y$")}`,
       fields: [
@@ -91,7 +91,7 @@ ${dataTable(guideLinearPoints, "$x$", "$y$")}`,
       },
     },
     independent: {
-      prompt: String.raw`Worksheet #3. Plot all nine observations. Choose a linear, quadratic, or exponential model. Choose the feature that supports the model: a nearly straight line, one turning point, or leveling on one side.
+      prompt: String.raw`Plot all nine observations. Choose a linear, quadratic, or exponential model. Choose the feature that supports the model: a nearly straight line, one turning point, or leveling on one side.
 
 ${dataTable(independentQuadraticPoints, "$x$", "$y$")}`,
       fields: [
@@ -133,18 +133,18 @@ The table gives $R^2$ on both scales.
 
 ### Step 3. Compare the results on the same scale.
 
-Reveal selects the exponential model after comparing the two statistics shown by the calculator. The quadratic statistic uses original shop counts. The exponential statistic uses the natural logarithms of the shop counts. Compare both models on original shop counts. On this scale, the quadratic model has the higher $R^2$.
+A calculator shows a higher $R^2$ for the exponential model, but the two statistics use different scales. The quadratic statistic uses original shop counts. The exponential statistic uses the natural logarithms of the shop counts. Compare both models on original shop counts. On this scale, the quadratic model has the higher $R^2$.
 
-### Step 4. Make the predictions in the print example.
+### Step 4. Make predictions with the exponential model.
 
-Use the unrounded exponential model to follow the printed calculations.
+Use the unrounded exponential model.
 
 $$\begin{aligned}
 y(10)&\approx10.3249\\
 y(42)&\approx70{,}115.8766
 \end{aligned}$$
 
-Round to 10 and 70,116 shops. Year 10 is in the observed time span. Year 42 is outside that span, so the estimate is an extrapolation. The rounded model in the book gives about 68,999 shops at year 42.`,
+Round to 10 and 70,116 shops. Year 10 is in the observed time span. Year 42 is outside that span, so the estimate is an extrapolation. If you round the model to $y=0.655(1.317)^x$, it gives about 68,999 shops at year 42.`,
     workedGraph: {
       domain: [-1, 43], range: [-1500, 20000], axisLabels: ["Years since opening", "Number of shops"],
       points: coffeePoints,
@@ -155,7 +155,7 @@ Round to 10 and 70,116 shops. Year 10 is in the observed time span. Year 42 is o
       instruction: "The graph shows the observations from year 0 to year 40. The curves show the model fits. The curve can extend past the graph window.",
     },
     guided: {
-      prompt: String.raw`Worksheet #4. Brittany deposits 1,000 dollars. She makes no more deposits or withdrawals.
+      prompt: String.raw`Brittany deposits 1,000 dollars. She makes no more deposits or withdrawals.
 
 Plot the six observations. Run each available regression. Compare $R^2$ on the original balance scale. Select the best-fitting model. Enter the expression for that model. Round each coefficient to the nearest hundredth. Evaluate that rounded equation at year 15 and round your balance to the nearest cent. Identify the type of prediction.
 
@@ -179,7 +179,7 @@ ${dataTable(savingsPoints, "Years", "Balance (dollars)")}`,
       },
     },
     independent: {
-      prompt: String.raw`Worksheet #5. Plot the study times and exam scores. Enter one point for each distinct location. Two students have $(5,77)$, so those two observations share one point. The calculator uses both observations.
+      prompt: String.raw`Plot the study times and exam scores. Enter one point for each distinct location. Two students have $(5,77)$, so those two observations share one point. The calculator uses both observations.
 
 Run linear and exponential regression. Compare $R^2$ on the original score scale. Select the better fit. Enter its expression with coefficients to the nearest thousandth. Use the model to estimate the minimum number of study hours for a predicted score of at least 60%. Round to the nearest hundredth of an hour.
 

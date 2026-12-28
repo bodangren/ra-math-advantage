@@ -12,6 +12,7 @@ async function grade(
   mode = "independent_practice",
   hintsUsed = 0,
   secondAnswer?: string,
+  phaseType?: string,
 ) {
   const patch = vi.fn();
   const blanks = [{ id: "answer", correctAnswer: "2" }];
@@ -25,20 +26,25 @@ async function grade(
   };
   const ctx = {
     db: {
-      get: async () => ({
-        _id: activityId,
-        componentKey: "fill-in-the-blank",
-        standardId: "competency_standards:initial-mastery",
-        props: {
-          blanks,
-          gradingRules: blanks.map(({ id }) => ({
-            partId: id,
-            ruleType: "exact_match",
-            maxScore: 1,
-          })),
-        },
-      }),
+      get: async (id: string) =>
+        id === "phase"
+          ? { phaseType }
+          : {
+              _id: activityId,
+              componentKey: "fill-in-the-blank",
+              standardId: "competency_standards:initial-mastery",
+              props: {
+                blanks,
+                gradingRules: blanks.map(({ id }) => ({
+                  partId: id,
+                  ruleType: "exact_match",
+                  maxScore: 1,
+                })),
+              },
+            },
       query: (table: string) => {
+        if (table === "phase_sections")
+          return { withIndex: () => (phaseType ? [{ phaseVersionId: "phase" }] : []) };
         if (table !== "student_competency") return query;
         return {
           withIndex: () => ({ unique: async () => existing && { _id: "score", ...existing } }),
@@ -114,6 +120,16 @@ describe("competency from server grading", () => {
       const { patch } = await grade("2", { masteryLevel: 70, updatedBy });
       expect(patch).not.toHaveBeenCalled();
     }
+  });
+
+  it.each([
+    ["guided_practice", false],
+    ["worked_example", false],
+    ["independent_practice", true],
+  ] as const)("checks an Independent request against its %s phase", async (phase, credited) => {
+    const { result, insert } = await grade("2", undefined, undefined, 0, undefined, phase);
+    expect(result.score).toBe(1);
+    expect(insert.mock.calls.some(([table]) => table === "student_competency")).toBe(credited);
   });
 
   it.each([

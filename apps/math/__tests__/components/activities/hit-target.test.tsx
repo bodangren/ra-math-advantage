@@ -201,7 +201,7 @@ describe("Phase 2 — activity components min hit target (FR2 / AC2, audit #11 +
         />,
       );
 
-      const svg = screen.getByRole("img");
+      const svg = screen.getByLabelText(/coordinate plane/i);
       const className = svg.getAttribute("class") ?? "";
       const style = svg.getAttribute("style") ?? "";
       // Acceptable forms: inline `touch-action: <value>` declaration OR

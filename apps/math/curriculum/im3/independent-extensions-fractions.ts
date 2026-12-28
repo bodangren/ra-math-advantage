@@ -134,10 +134,7 @@ B. $\frac{5b}{12x^3y}-\frac{3b}{20xy^2z}$`,
       prompt: String.raw`Solve $\frac{x}{x+3}+\frac{4}{x-2}<\frac{3}{2}$. List the excluded values. Subtract the right side from the left side. Use the common denominator $2(x+3)(x-2)$. Find the zeros of the difference. Enter its expanded numerator. Test the sign of the difference at each listed value. Give the solution in interval notation. Use U for union and infinity for $\infty$.`,
       fields: lesson76Examples[5].independent.fields.map(({ id, label, answerFormat }, i) => ({
         id,
-        label:
-          i >= 3 && i < 8
-            ? "Sign of the difference at x=" + samples[i - 3]
-            : label.replace("#24 ", ""),
+        label: i >= 3 && i < 8 ? "Sign of the difference at x=" + samples[i - 3] : label,
         answer: inequalityAnswers[i],
         ...(answerFormat ? { answerFormat } : {}),
       })),

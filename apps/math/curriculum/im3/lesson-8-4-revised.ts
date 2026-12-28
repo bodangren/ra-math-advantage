@@ -36,11 +36,11 @@ The variable is air pressure. It is continuous because it can take any value in 
 
 200-meter swim times are continuous. The number of students in a class is discrete. Individual archery scores are discrete. The amount of water in a bottle is continuous.`,
     guided: {
-      prompt: String.raw`Use Worksheet #1. A phone company records how many texts each customer receives in a week. Identify the random variable. Classify it as discrete or continuous and explain your choice.`,
+      prompt: String.raw`A phone company records how many texts each customer receives in a week. Identify the random variable. Classify it as discrete or continuous and explain your choice.`,
       fields: [
         choiceField(
           "guided-1-variable",
-          "#1 random variable",
+          "Random variable",
           "The number of texts received per week",
           [
             "The chance of receiving a text",
@@ -48,10 +48,10 @@ The variable is air pressure. It is continuous because it can take any value in 
             "The time to type a text",
           ],
         ),
-        choiceField("guided-1-type", "#1 variable type", "Discrete", variableTypes),
+        choiceField("guided-1-type", "Variable type", "Discrete", variableTypes),
         choiceField(
           "guided-1-reason",
-          "#1 reason",
+          "Reason",
           "The number of texts is countable and takes whole-number values.",
           [
             "Text counts can have any value in an interval.",
@@ -62,11 +62,11 @@ The variable is air pressure. It is continuous because it can take any value in 
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #3. A researcher grows a group of plants. After a fixed length of time, the researcher measures each plant from soil to tip. Identify the random variable. Classify it as discrete or continuous and explain your choice.`,
+      prompt: String.raw`A researcher grows a group of plants. After a fixed length of time, the researcher measures each plant from soil to tip. Identify the random variable. Classify it as discrete or continuous and explain your choice.`,
       fields: [
         choiceField(
           "independent-3-variable",
-          "#3 random variable",
+          "Random variable",
           "The height of a plant after a specific amount of time",
           [
             "The number of leaves on a plant",
@@ -74,10 +74,10 @@ The variable is air pressure. It is continuous because it can take any value in 
             "The amount of time before the measurement",
           ],
         ),
-        choiceField("independent-3-type", "#3 variable type", "Continuous", variableTypes),
+        choiceField("independent-3-type", "Variable type", "Continuous", variableTypes),
         choiceField(
           "independent-3-reason",
-          "#3 reason",
+          "Reason",
           "Height can take any value within a range, including fractional values.",
           [
             "Height is counted only in whole units.",
@@ -150,7 +150,7 @@ $$E(X)=39.3125$$
 
 The expected prize amount per winning wrapper is 39.3125 dollars.`,
     guided: {
-      prompt: String.raw`Use Worksheet #4. At a fundraising dinner, the undersides of 200 plates were randomly tagged to indicate cash prizes. The table gives the prize counts.
+      prompt: String.raw`At a fundraising dinner, the undersides of 200 plates were randomly tagged to indicate cash prizes. The table gives the prize counts.
 
 | Prize in dollars | Number of tagged plates |
 | ---: | ---: |
@@ -167,11 +167,11 @@ Construct the probability distribution. Enter one probability for each prize to 
 
 ### Step 3. Calculate $E(X)=\sum xP(x)$.`,
       fields: [
-        numberField("guided-4-p5", "#4 probability of a $5 prize", 0.75),
-        numberField("guided-4-p50", "#4 probability of a $50 prize", 0.2),
-        numberField("guided-4-p100", "#4 probability of a $100 prize", 0.045),
-        numberField("guided-4-p1000", "#4 probability of a $1,000 prize", 0.005),
-        numberField("guided-4-expected-value", "#4 expected prize amount in dollars", 23.25),
+        numberField("guided-4-p5", "Probability of a $5 prize", 0.75),
+        numberField("guided-4-p50", "Probability of a $50 prize", 0.2),
+        numberField("guided-4-p100", "Probability of a $100 prize", 0.045),
+        numberField("guided-4-p1000", "Probability of a $1,000 prize", 0.005),
+        numberField("guided-4-expected-value", "Expected prize amount in dollars", 23.25),
       ],
       chartBuilder: {
         kind: "discrete-bar",
@@ -229,7 +229,7 @@ Construct the probability distribution. Enter one probability for each prize to 
       categories: ["≤10", "10–20", "20–30", "30–40", "40–50", "50–60", "60–70", ">70"],
       heights: [0.155, 0.17, 0.155, 0.16, 0.21, 0, 0, 0.15],
     },
-    worked: String.raw`A business says that most employees earn at least $40,000 each year. It shows this probability distribution for annual salary $X$, in thousands of dollars:
+    worked: String.raw`A business says that most employees earn at least 40,000 dollars each year. It shows this probability distribution for annual salary $X$, in thousands of dollars:
 
 | Salary range | Probability |
 | --- | ---: |
@@ -256,15 +256,15 @@ The chart cannot settle the stated majority claim.
 
 ### Step 2. Check the horizontal scale.
 
-Most intervals have a width of $10,000, but $X\leq10$ and $X>70$ are open-ended. The open-ended ranges can contain values far from the nearby intervals. A display that gives these ranges the same visual width can misrepresent the scale.
+Most intervals have a width of 10,000 dollars, but $X\leq10$ and $X>70$ are open-ended. The open-ended ranges can contain values far from the nearby intervals. A display that gives these ranges the same visual width can misrepresent the scale.
 
 ### Step 3. Check the vertical scale.
 
 The graph skips most of the vertical scale between 0 and 0.15. This makes small probability differences look large. A bar graph should use a vertical axis that starts at 0.
 
-The choice of axes exaggerates the differences. To check the claim, ask for the count of employees who earn exactly $40,000.`,
+The choice of axes exaggerates the differences. To check the claim, ask for the count of employees who earn exactly 40,000 dollars.`,
     guided: {
-      prompt: String.raw`Use Worksheet #5. A basketball team height distribution has probabilities 0.24 for 61–65 inches, 0.24 for 66–70 inches, 0.26 for 71–75 inches, and 0.26 for 76–80 inches. The flyer says that a majority of players are 71 inches or taller. Read the vertical scale on the flyer graph.
+      prompt: String.raw`A basketball team height distribution has probabilities 0.24 for 61–65 inches, 0.24 for 66–70 inches, 0.26 for 71–75 inches, and 0.26 for 76–80 inches. The flyer says that a majority of players are 71 inches or taller. Read the vertical scale on the flyer graph.
 
 Check the claim using the probability distribution. Then identify how the graph's scale may affect the reader.
 
@@ -276,19 +276,19 @@ Check the claim using the probability distribution. Then identify how the graph'
       fields: [
         numberField(
           "guided-5-tall-probability",
-          "#5 probability that a player is at least 71 inches tall",
+          "Probability that a player is at least 71 inches tall",
           0.52,
         ),
         choiceField(
           "guided-5-majority-claim",
-          "#5 is the majority claim supported by the distribution?",
+          "Is the majority claim supported by the distribution?",
           "Yes",
           yesNo,
         ),
-        numberField("guided-5-y-axis-start", "#5 lower value on the graph's vertical axis", 0.24),
+        numberField("guided-5-y-axis-start", "Lower value on the graph's vertical axis", 0.24),
         choiceField(
           "guided-5-scale-effect",
-          "#5 effect of the vertical scale",
+          "Effect of the vertical scale",
           "A narrow vertical scale exaggerates differences between the bars.",
           [
             "The bars show that the probabilities sum to more than 1.",
@@ -310,7 +310,7 @@ Check the claim using the probability distribution. Then identify how the graph'
     independent: {
       prompt: String.raw`Fresh practice data. A report shows annual earnings in four groups. The probabilities are 0.18 for $X\leq20$, 0.20 for $20<X\leq30$, 0.21 for $30<X\leq40$, and 0.41 for $X>40$, where $X$ is in thousands of dollars. Read the vertical scale on the graph.
 
-The report says that most employees earn more than $30,000. Check the claim from the data. Then identify the effect of the graph's vertical scale and describe one way to improve the display.`,
+The report says that most employees earn more than 30,000 dollars. Check the claim from the data. Then identify the effect of the graph's vertical scale and describe one way to improve the display.`,
       fields: [
         numberField(
           "independent-fresh-over30",
@@ -408,7 +408,7 @@ Use unit-width bins centered at each whole-number goal count. The bin centered a
 
 The histogram is strongly skewed to the right. It is not bell-shaped or symmetric, so a normal distribution is not a good model.`,
     guided: {
-      prompt: String.raw`Use Worksheet #6. These are the preliminary times, in seconds, for a 110-meter hurdles race:
+      prompt: String.raw`These are the preliminary times, in seconds, for a 110-meter hurdles race:
 
 14.75, 14.77, 14.31, 14.83, 14.84, 14.35, 14.69, 14.63, 14.74, 14.82, 14.25, 14.93
 
@@ -420,19 +420,19 @@ Create a histogram with bin edges 14.2, 14.4, 14.6, 14.8, and 15.0 seconds. Deci
 
 ### Step 3. Decide whether the histogram is bell-shaped and roughly symmetric.`,
       fields: [
-        numberField("guided-6-bin-1", "#6 count from 14.2 to less than 14.4 seconds", 3),
-        numberField("guided-6-bin-2", "#6 count from 14.4 to less than 14.6 seconds", 0),
-        numberField("guided-6-bin-3", "#6 count from 14.6 to less than 14.8 seconds", 5),
-        numberField("guided-6-bin-4", "#6 count from 14.8 to 15.0 seconds", 4),
+        numberField("guided-6-bin-1", "Count from 14.2 to less than 14.4 seconds", 3),
+        numberField("guided-6-bin-2", "Count from 14.4 to less than 14.6 seconds", 0),
+        numberField("guided-6-bin-3", "Count from 14.6 to less than 14.8 seconds", 5),
+        numberField("guided-6-bin-4", "Count from 14.8 to 15.0 seconds", 4),
         choiceField(
           "guided-6-normal-model",
-          "#6 can a normal distribution approximate the data?",
+          "Can a normal distribution approximate the data?",
           "No",
           yesNo,
         ),
         choiceField(
           "guided-6-reason",
-          "#6 reason",
+          "Reason",
           "There is a gap. Most values are in the higher bins.",
           [
             "The two sides fall away symmetrically from a single central peak.",
@@ -523,7 +523,7 @@ $$50\%+34\%=84\%$$
 
 About 84% of the data are greater than 36.`,
     guided: {
-      prompt: String.raw`Use Worksheet #7. A normal distribution has mean $\mu=186.4$ and standard deviation $\sigma=48.9$.
+      prompt: String.raw`A normal distribution has mean $\mu=186.4$ and standard deviation $\sigma=48.9$.
 
 ### Step 1. Find the range that contains the middle 99.7% of the data.
 
@@ -531,19 +531,19 @@ About 84% of the data are greater than 36.`,
 
 Use the Empirical Rule. Enter the lower and upper bounds for the range, then enter the percent.`,
       fields: [
-        numberField("guided-7-middle-99-lower", "#7 middle 99.7% lower bound", 39.7),
-        numberField("guided-7-middle-99-upper", "#7 middle 99.7% upper bound", 333.1),
-        percentField("guided-7-greater-235-percent", "#7 percent greater than 235.3", 16),
+        numberField("guided-7-middle-99-lower", "Middle 99.7% lower bound", 39.7),
+        numberField("guided-7-middle-99-upper", "Middle 99.7% upper bound", 333.1),
+        percentField("guided-7-greater-235-percent", "Percent greater than 235.3", 16),
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #7(c). A normal distribution has mean $\mu=186.4$ and standard deviation $\sigma=48.9$. Use the Empirical Rule to find the upper 2.5%.
+      prompt: String.raw`A normal distribution has mean $\mu=186.4$ and standard deviation $\sigma=48.9$. Use the Empirical Rule to find the upper 2.5%.
 
 Enter the cutoff and both bounds. Use $+\infty$ for the upper bound.`,
       fields: [
-        numberField("independent-7-upper-2-5-cutoff", "#7 upper 2.5% cutoff", 284.2),
-        numberField("independent-7-upper-2-5-lower", "#7 upper 2.5% lower bound", 284.2),
-        field("independent-7-upper-2-5-upper", "#7 upper 2.5% upper bound", [
+        numberField("independent-7-upper-2-5-cutoff", "Upper 2.5% cutoff", 284.2),
+        numberField("independent-7-upper-2-5-lower", "Upper 2.5% lower bound", 284.2),
+        field("independent-7-upper-2-5-upper", "Upper 2.5% upper bound", [
           "infinity",
           "+infinity",
           "+∞",
@@ -570,14 +570,14 @@ $$z\approx1.316$$
 
 The value 24 is about 1.316 standard deviations above the mean.`,
     guided: {
-      prompt: String.raw`Use Worksheet #8. Find the z-value when $X=55.4$, $\mu=68.34$, and $\sigma=9.8$. Use $z=(X-\mu)/\sigma$. Enter the numerator and the z-value rounded to the nearest thousandth.`,
+      prompt: String.raw`Find the z-value when $X=55.4$, $\mu=68.34$, and $\sigma=9.8$. Use $z=(X-\mu)/\sigma$. Enter the numerator and the z-value rounded to the nearest thousandth.`,
       fields: [
-        numberField("guided-8-numerator", "#8 numerator, X − μ", -12.94),
-        numberField("guided-8-z", "#8 z-value, nearest thousandth", -1.32),
+        numberField("guided-8-numerator", "Numerator, X − μ", -12.94),
+        numberField("guided-8-z", "z-value, nearest thousandth", -1.32),
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #9 and #10. Find each z-value with $z=(X-\mu)/\sigma$. Enter each numerator and each z-value rounded to the nearest thousandth.
+      prompt: String.raw`Find each z-value with $z=(X-\mu)/\sigma$. Enter each numerator and each z-value rounded to the nearest thousandth.
 
 ### #9. Use $X=42.80$, $\mu=68.2$, and $\sigma=11.6$.
 
@@ -616,7 +616,7 @@ Read the number at the intersection of the row and column.
 
 $$P(Z<-1.18)=0.1190$$`,
     guided: {
-      prompt: String.raw`Use Worksheet #11. Find the area to the right of $z=0.58$ with a standard normal table.
+      prompt: String.raw`Find the area to the right of $z=0.58$ with a standard normal table.
 
 ### Step 1. Use row 0.5 and column 0.08 to find the area to the left of 0.58.
 
@@ -624,25 +624,25 @@ $$P(Z<-1.18)=0.1190$$`,
 
 Enter the table value and the requested probability. Round each to four decimal places.`,
       fields: [
-        numberField("guided-11-table-area", "#11 table area to the left of z", 0.719),
-        numberField("guided-11-right-tail-area", "#11 area to the right of z", 0.281),
+        numberField("guided-11-table-area", "Table area to the left of z", 0.719),
+        numberField("guided-11-right-tail-area", "Area to the right of z", 0.281),
       ],
       standardNormalTable: true,
     },
     independent: {
-      prompt: String.raw`Use Worksheet #13. Use a standard normal table to find the area between $z=-2.29$ and $z=2.76$. Enter both left-tail areas and the area between the bounds. Give all three areas to four decimal places.`,
+      prompt: String.raw`Use a standard normal table to find the area between $z=-2.29$ and $z=2.76$. Enter both left-tail areas and the area between the bounds. Give all three areas to four decimal places.`,
       fields: [
         numberField(
           "independent-13-lower-table-area",
-          "#13 table area to the left of −2.29",
+          "Table area to the left of −2.29",
           0.011,
         ),
         numberField(
           "independent-13-upper-table-area",
-          "#13 table area to the left of 2.76",
+          "Table area to the left of 2.76",
           0.9971,
         ),
-        numberField("independent-13-interval-area", "#13 area between the z-values", 0.9861),
+        numberField("independent-13-interval-area", "Area between the z-values", 0.9861),
       ],
       standardNormalTable: true,
     },
@@ -679,15 +679,15 @@ $$
 
 The probability is about 0.4404, or 44.0%.`,
     guided: {
-      prompt: String.raw`Use Worksheet #14(a). Test scores are normally distributed with mean 100 and standard deviation 12.3. Use a graphing calculator's normalcdf function to find the probability that a score is between 70 and 80. Enter the calculator bounds in score units. Give the z-values to three decimal places. Use the original scores for the probability calculation. Select the shaded region. Give the probability to five decimal places and the percent to the nearest tenth.`,
+      prompt: String.raw`Test scores are normally distributed with mean 100 and standard deviation 12.3. Use a graphing calculator's normalcdf function to find the probability that a score is between 70 and 80. Enter the calculator bounds in score units. Give the z-values to three decimal places. Use the original scores for the probability calculation. Select the shaded region. Give the probability to five decimal places and the percent to the nearest tenth.`,
       fields: [
-        numberField("guided-14a-lower", "#14(a) lower score bound", 70),
-        numberField("guided-14a-upper", "#14(a) upper score bound", 80),
-        choiceField("guided-14a-region", "#14(a) shaded region", "Between the bounds", regions),
-        numberField("guided-14a-lower-z", "#14(a) z-value for 70", -2.439),
-        numberField("guided-14a-upper-z", "#14(a) z-value for 80", -1.626),
-        numberField("guided-14a-probability", "#14(a) probability as a decimal", 0.04461),
-        percentField("guided-14a-percent", "#14(a) probability as a percent", 4.5),
+        numberField("guided-14a-lower", "Lower score bound", 70),
+        numberField("guided-14a-upper", "Upper score bound", 80),
+        choiceField("guided-14a-region", "Shaded region", "Between the bounds", regions),
+        numberField("guided-14a-lower-z", "z-value for 70", -2.439),
+        numberField("guided-14a-upper-z", "z-value for 80", -1.626),
+        numberField("guided-14a-probability", "Probability as a decimal", 0.04461),
+        percentField("guided-14a-percent", "Probability as a percent", 4.5),
       ],
       normalCdf: {
         mean: 100,
@@ -698,18 +698,18 @@ The probability is about 0.4404, or 44.0%.`,
       },
     },
     independent: {
-      prompt: String.raw`Use Worksheet #14(b). Test scores are normally distributed with mean 100 and standard deviation 12.3. Use a graphing calculator's normalcdf function to find the probability that a score is greater than 115. Enter the calculator cutoff in score units. Give its z-value to three decimal places. Use the original score for the probability calculation. Select the shaded region. Give the probability to five decimal places and the percent to the nearest tenth.`,
+      prompt: String.raw`Test scores are normally distributed with mean 100 and standard deviation 12.3. Use a graphing calculator's normalcdf function to find the probability that a score is greater than 115. Enter the calculator cutoff in score units. Give its z-value to three decimal places. Use the original score for the probability calculation. Select the shaded region. Give the probability to five decimal places and the percent to the nearest tenth.`,
       fields: [
-        numberField("independent-14b-lower", "#14(b) score cutoff", 115),
+        numberField("independent-14b-lower", "Score cutoff", 115),
         choiceField(
           "independent-14b-region",
-          "#14(b) shaded region",
+          "Shaded region",
           "Right of the lower bound",
           regions,
         ),
-        numberField("independent-14b-z", "#14(b) z-value for 115", 1.22),
-        numberField("independent-14b-probability", "#14(b) probability as a decimal", 0.11132),
-        percentField("independent-14b-percent", "#14(b) probability as a percent", 11.1),
+        numberField("independent-14b-z", "z-value for 115", 1.22),
+        numberField("independent-14b-probability", "Probability as a decimal", 0.11132),
+        percentField("independent-14b-percent", "Probability as a percent", 11.1),
       ],
       normalCdf: {
         mean: 100,

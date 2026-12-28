@@ -270,7 +270,7 @@ export const LESSONS = [
               markdown:
                 "## Example 1 — Make a Dot Plot from a Table\n\n" +
                 "### Step 1: Identify the Data Values\n\n" +
-                "Read the data from the given table. List each distinct value and its frequency.\n\n" +
+                "Read each distinct value and its frequency from this table.\n\n| Number of pets | Students |\n| ---: | ---: |\n| 0 | 3 |\n| 1 | 5 |\n| 2 | 4 |\n| 3 | 1 |\n| 5 | 1 |\n\n" +
                 "### Step 2: Draw and Scale the Number Line\n\n" +
                 "Create a number line that includes all data values. Choose a scale with equal intervals so every value has a place.\n\n" +
                 "### Step 3: Place Dots Above Each Value\n\n" +
@@ -320,7 +320,7 @@ export const LESSONS = [
               markdown:
                 "## Example 3 — Make a Bar Graph from a Survey\n\n" +
                 "### Step 1: Identify Categories and Frequencies\n\n" +
-                "Read the survey results to determine each category and how many responses it received.\n\n" +
+                "Read the survey results to determine each category and how many responses it received. For example, 20 students named a favorite sport. Soccer had 8 responses, basketball had 6, tennis had 4 and swimming had 2.\n\n" +
                 "### Step 2: Draw and Label the Axes\n\n" +
                 "Label the horizontal axis with the category names. Label the vertical axis with frequency (number of responses). Choose a scale for the vertical axis that fits the largest frequency.\n\n" +
                 "### Step 3: Draw the Bars\n\n" +
@@ -607,10 +607,10 @@ export const LESSONS = [
                 "## Example 4 — Analyze Graphs for Misrepresentation\n\n" +
                 "Compare graphs of the same or related data to determine whether differences in scale or visual design misrepresent the information. Explain how those differences affect interpretation.\n\n" +
                 "### Step 1: Compare the Scales\n\n" +
-                "Examine the [y]-axis scales on each graph. A truncated or stretched scale can exaggerate or minimize differences between data sets.\n\n" +
+                "Examine the $y$-axis scales on each graph. A truncated or stretched scale can exaggerate or minimize differences between data sets.\n\n" +
                 "### Step 2: Evaluate the Visual Impact\n\n" +
                 "Determine whether the graph makes differences appear larger or smaller than they actually are.\n\n" +
-                "*Example:* Graphing the same data with a [y]-axis from [0] to [10] versus [0] to [100] will make fluctuations look more dramatic on the narrower scale.\n\n" +
+                "*Example:* Graphing the same data with a $y$-axis from 0 to 10 versus 0 to 100 will make fluctuations look more dramatic on the narrower scale.\n\n" +
                 "### Step 3: Draw a Conclusion About Misrepresentation\n\n" +
                 "State whether the graph is misleading and explain how the scale choice affects the viewer's interpretation.",
             },
@@ -674,9 +674,9 @@ export const LESSONS = [
               markdown:
                 "## Key Terms\n\n" +
                 "* **Range** — The difference between the maximum and minimum values in a data set\n" +
-                "* **Five-Number Summary** — The minimum, first quartile [ Q_1 ], median, third quartile [ Q_3 ], and maximum of a data set\n" +
+                "* **Five-Number Summary** — The minimum, first quartile $Q_1$, median, third quartile $Q_3$, and maximum of a data set\n" +
                 "* **Box Plot** — A graphical display of the five-number summary that shows the spread and center of a data set\n" +
-                "* **Interquartile Range (IQR)** — The difference between the third and first quartiles, [ IQR = Q_3 - Q_1 ], representing the middle 50% of data\n" +
+                "* **Interquartile Range (IQR)** — The difference between the third and first quartiles, $\\text{IQR} = Q_3 - Q_1$, representing the middle 50% of data\n" +
                 "* **Population Standard Deviation** — The square root of the mean of the squared deviations from the population mean.",
             },
           },
@@ -719,11 +719,11 @@ export const LESSONS = [
                 "$$\n\\text{Range} = \\text{max} - \\text{min}\n$$\n" +
                 "\n" +
                 "* The **five-number summary** divides the data into four parts using the minimum, first quartile, median, third quartile, and maximum.\n" +
-                "* A **box plot** displays the five-number summary visually, with a box from [ Q_1 ] to [ Q_3 ] and whiskers extending to the minimum and maximum.\n\n" +
+                "* A **box plot** displays the five-number summary visually, with a box from $Q_1$ to $Q_3$ and whiskers extending to the minimum and maximum.\n\n" +
                 "### Key Concept: Interquartile Range and Standard Deviation\n\n" +
                 "* The **interquartile range** measures the spread of the middle half of the data:\n" +
                 "\n" +
-                "  IQR = Q_3 - Q_1\n" +
+                "  $\\text{IQR} = Q_3 - Q_1$\n" +
                 "\n" +
                 "* The **population standard deviation** is the square root of the population variance. Treat the full data set as the population.\n" +
                 "  1. Find the population mean.\n" +
@@ -754,7 +754,7 @@ export const LESSONS = [
                 "\n" +
                 "$$\n\\text{Range} = \\text{max} - \\text{min}\n$$\n" +
                 "\n" +
-                "For example, given the data set [ 12, 27, 43, 52, 43, 18, 45, 53, 26 ], the maximum is [ 53 ] and the minimum is [ 12 ], so:\n" +
+                "For example, given the data set 12, 27, 43, 52, 43, 18, 45, 53, 26, the maximum is 53 and the minimum is 12, so:\n" +
                 "\n" +
                 "$$\n\\text{Range} = 53 - 12 = 41\n$$\n" +
                 "\n" +
@@ -782,14 +782,14 @@ export const LESSONS = [
                 "* **Minimum:** the smallest value\n" +
                 "* **Maximum:** the largest value\n" +
                 "* **Median:** the middle value (or average of the two middle values)\n" +
-                "* **[ Q_1 ]:** the median of the lower half of the data\n" +
-                "* **[ Q_3 ]:** the median of the upper half of the data\n\n" +
+                "* **$Q_1$:** the median of the lower half of the data\n" +
+                "* **$Q_3$:** the median of the upper half of the data\n\n" +
                 "The smartphone prices are 311, 309, 312, 314, 399 and 312. The lower half is 309, 311, 312. The upper half is 312, 314, 399. Each half contains one of the two middle prices. Both middle prices equal 312, so the median is 312.\n" +
                 "\n" +
                 "$$\n\\text{Min} = 309, \\quad Q_1 = 311, \\quad \\text{Median} = 312, \\quad Q_3 = 314, \\quad \\text{Max} = 399\n$$\n" +
                 "\n" +
                 "### Step 3: Draw the Box Plot\n\n" +
-                "Mark the five-number summary on a number line. Draw a box from [ Q_1 ] to [ Q_3 ] with a line at the median, and extend whiskers to the minimum and maximum.",
+                "Mark the five-number summary on a number line. Draw a box from $Q_1$ to $Q_3$ with a line at the median, and extend whiskers to the minimum and maximum.",
             },
           },
         ],
@@ -808,15 +808,15 @@ export const LESSONS = [
                 "## Example 3 — Find the Interquartile Range\n\n" +
                 "Find the interquartile range of a data set by first determining the first and third quartiles.\n\n" +
                 "### Step 1: Order the Data and Find Quartiles\n\n" +
-                "Arrange the data in order and locate [ Q_1 ] (median of the lower half) and [ Q_3 ] (median of the upper half).\n\n" +
+                "Arrange the data in order and locate $Q_1$ (median of the lower half) and $Q_3$ (median of the upper half).\n\n" +
                 "### Step 2: Calculate the IQR\n\n" +
                 "Subtract the first quartile from the third quartile:\n" +
                 "\n" +
-                "IQR = Q_3 - Q_1\n" +
+                "$\\text{IQR} = Q_3 - Q_1$\n" +
                 "\n" +
                 "The ordered data are 27, 33, 36, 38, 43, 50, 51, 68, 81. Exclude the median of 43 from both halves. The lower quartile is (33 + 36) ÷ 2 = 34.5. The upper quartile is (51 + 68) ÷ 2 = 59.5.\n" +
                 "\n" +
-                "IQR = 59.5 - 34.5 = 25\n" +
+                "$\\text{IQR} = 59.5 - 34.5 = 25$\n" +
                 "\n" +
                 "Problems include whole numbers, larger values, and a real-world heart rate context.",
             },
@@ -851,7 +851,7 @@ export const LESSONS = [
                 "\n" +
                 "$$\n\\sigma = \\sqrt{\\frac{\\sum (x_i - \\bar{x})^2}{n}}\n$$\n" +
                 "\n" +
-                "For example, for the data set $\\{10, 9, 11, 6, 9\\}$, the mean is $\\bar{x} = 9$. The squared deviations are [ 1, 0, 4, 9, 0 ], the variance is $\\frac{14}{5} = 2.8$, and the standard deviation is $\\sigma = \\sqrt{2.8} \\approx 1.67$.\n\n" +
+                "For example, for the data set $\\{10, 9, 11, 6, 9\\}$, the mean is $\\bar{x} = 9$. The squared deviations are 1, 0, 4, 9, 0, the variance is $\\frac{14}{5} = 2.8$, and the standard deviation is $\\sigma = \\sqrt{2.8} \\approx 1.67$.\n\n" +
                 "Problems also include a real-world parking context.",
             },
           },
@@ -931,7 +931,7 @@ export const LESSONS = [
                 "* **Outlier** — A data value that is much greater or much less than the other values in the data set\n" +
                 "* **Mean** — The average of a data set, found by summing all values and dividing by the number of values\n" +
                 "* **Standard Deviation** — A measure of spread that describes the typical distance of data values from the mean\n" +
-                "* **Interquartile Range (IQR)** — The difference between the third quartile and the first quartile, [ Q_3 - Q_1 ]",
+                "* **Interquartile Range (IQR)** — The difference between the third quartile and the first quartile, $Q_3 - Q_1$",
             },
           },
         ],
@@ -1167,12 +1167,12 @@ export const LESSONS = [
               markdown:
                 "## Key Terms\n\n" +
                 "* **Mean** — The average of a data set, found by summing all values and dividing by the number of values.\n" +
-                "* **Median** — The middle value of an ordered data set; the second quartile [ Q_2 ].\n" +
+                "* **Median** — The middle value of an ordered data set; the second quartile $Q_2$.\n" +
                 "* **Mode** — The value(s) that appear most frequently in a data set.\n" +
                 "* **Range** — The difference between the maximum and minimum values in a data set.\n" +
                 "* **Standard Deviation** — A measure of the spread of a data set, based on the average squared distance from the mean.\n" +
-                "* **Five-Number Summary** — The minimum, first quartile [ Q_1 ], median [ Q_2 ], third quartile [ Q_3 ], and maximum of a data set.\n" +
-                "* **Interquartile Range (IQR)** — The difference [ Q_3 - Q_1 ], representing the spread of the middle 50% of data.\n" +
+                "* **Five-Number Summary** — The minimum, first quartile $Q_1$, median $Q_2$, third quartile $Q_3$, and maximum of a data set.\n" +
+                "* **Interquartile Range (IQR)** — The difference $Q_3 - Q_1$, representing the spread of the middle 50% of data.\n" +
                 "* **Symmetrical Distribution** — A distribution whose left and right sides are approximately mirror images.\n" +
                 "* **Skewed Distribution** — A distribution with a longer tail on one side; described as left-skewed or right-skewed.",
             },
@@ -1211,12 +1211,12 @@ export const LESSONS = [
                 "## Learn: Effects of Transformations on Data\n\n" +
                 "When every value in a data set is transformed by addition or multiplication, the measures of center and spread change in predictable ways.\n\n" +
                 "### Key Concept: Adding a Constant\n\n" +
-                "* Adding a constant [ c ] to every value shifts all measures of center by [ c ].\n" +
+                "* Adding a constant $c$ to every value shifts all measures of center by $c$.\n" +
                 "* Measures of spread (range, standard deviation) remain unchanged because the distances between values do not change.\n" +
                 "* If the original mean is $\\bar{x}$, the new mean is $\\bar{x} + c$.\n" +
                 "* The new range equals the original range: $\\text{Range}_{\\text{new}} = \\text{Range}_{\\text{old}}$.\n\n" +
                 "### Key Concept: Multiplying by a Constant\n\n" +
-                "* Multiplying every value by a constant [ k ] scales all measures of center and spread by [ |k| ].\n" +
+                "* Multiplying every value by a constant $k$ multiplies the mean, median and mode by $k$. It multiplies the range, interquartile range and standard deviation by $|k|$.\n" +
                 "* If the original mean is $\\bar{x}$, the new mean is $k \\cdot \\bar{x}$.\n" +
                 "* The new standard deviation is $|k| \\cdot \\sigma$.\n" +
                 "* The new range is $|k| \\cdot \\text{Range}_{\\text{old}}$.\n\n" +
@@ -1241,13 +1241,13 @@ export const LESSONS = [
                 "## Example 1 — Add a Constant and Find Statistics\n\n" +
                 "Given a data set, add a constant to each value and compute the mean, median, mode, range, and standard deviation of the transformed data.\n\n" +
                 "### Step 1: Apply the Transformation\n\n" +
-                "Add the given constant to every data value. For example, with data [ 52, 53, 49, 61, 57, 52, 48, 60, 50, 47 ] and constant [ +8 ]:\n" +
+                "Add the given constant to every data value. For example, with data 52, 53, 49, 61, 57, 52, 48, 60, 50, 47 and constant $+8$:\n" +
                 "\n" +
                 "60, 61, 57, 69, 65, 60, 56, 68, 58, 55\n" +
                 "\n" +
                 "### Step 2: Compute Measures of Center and Spread\n\n" +
                 "Find the mean, median, mode, range, and standard deviation of the new data set. Notice that:\n\n" +
-                "* Mean, median, and mode each increase by [ 8 ].\n" +
+                "* Mean, median, and mode each increase by 8.\n" +
                 "* Range and standard deviation stay the same as the original data set.",
             },
           },
@@ -1267,14 +1267,14 @@ export const LESSONS = [
                 "## Example 2 — Multiply by a Constant and Find Statistics\n\n" +
                 "Given a data set, multiply each value by a constant and compute the mean, median, mode, range, and standard deviation of the transformed data.\n\n" +
                 "### Step 1: Apply the Transformation\n\n" +
-                "Multiply every data value by the given constant. For example, with data [ 11, 7, 3, 13, 16, 8, 3, 11, 17, 3 ] and constant $\\times 4$:\n" +
+                "Multiply every data value by the given constant. For example, with data 11, 7, 3, 13, 16, 8, 3, 11, 17, 3 and constant $\\times 4$:\n" +
                 "\n" +
                 "44, 28, 12, 52, 64, 32, 12, 44, 68, 12\n" +
                 "\n" +
                 "### Step 2: Compute Measures of Center and Spread\n\n" +
                 "Find the mean, median, mode, range, and standard deviation of the new data set. Notice that:\n\n" +
-                "* Mean, median, and mode are each multiplied by [ 4 ].\n" +
-                "* Range and standard deviation are also multiplied by [ 4 ].",
+                "* Mean, median, and mode are each multiplied by 4.\n" +
+                "* Range and standard deviation are also multiplied by 4.",
             },
           },
         ],
@@ -1293,12 +1293,12 @@ export const LESSONS = [
                 "## Examples 3 and 4 — Compare Data Sets with Graphs and Statistics\n\n" +
                 "Use technology and statistical reasoning to compare two real-world data sets.\n\n" +
                 "### Step 1: Construct Graphs\n\n" +
-                "Use a graphing calculator to build a box plot or histogram for each data set. Describe the shape of each distribution (symmetric, skewed left, skewed right).\n\n" +
+                "Use a graphing calculator to build a box plot or histogram for each data set. Describe the shape of each distribution (symmetric, skewed left, skewed right).\n\nUse these points scored in eight games.\n\n* Team A: 8, 10, 11, 12, 12, 13, 14, 16\n* Team B: 9, 9, 10, 10, 11, 12, 15, 28\n\n" +
                 "### Step 2: Choose and Apply Comparison Statistics\n\n" +
                 "* If both distributions are roughly symmetric, compare using **means and standard deviations**.\n" +
                 "* If either distribution is skewed, compare using **five-number summaries** (or medians and IQRs).\n\n" +
                 "### Step 3: Justify the Choice\n\n" +
-                "Explain why the chosen statistics are appropriate for the shapes of the distributions. Summarize how the center and spread differ between the two data sets.",
+                "Explain why the chosen statistics are appropriate for the shapes of the distributions. Summarize how the center and spread differ between the two data sets.\n\nTeam A is symmetric. Team B is skewed right, so compare five-number summaries. Team A has 8, 10.5, 12, 13.5, 16. Team B has 9, 9.5, 10.5, 13.5, 28. Team A has the higher median. Team B has the larger interquartile range, 4 compared with 3.",
             },
           },
         ],
@@ -1322,7 +1322,7 @@ export const LESSONS = [
                 "* Analyze the effect of eliminating outliers on comparisons.\n" +
                 "* Use the median and IQR to evaluate which of two samples is more representative of a population.\n" +
                 "* Explain reasoning for choosing specific statistical measures based on distribution shape.\n" +
-                "* Analyze combined transformations: if [ k ] is added to every value and then each result is multiplied by [ m ] (where [ m > 0 ]), the new measures of center become $m(\\bar{x} + k)$ and measures of spread become [ m ] times the original spread.",
+                "* Analyze combined transformations: if $k$ is added to every value and then each result is multiplied by $m$ (where $m > 0$), the new measures of center become $m(\\bar{x} + k)$ and measures of spread become $m$ times the original spread.",
             },
           },
         ],
@@ -1417,7 +1417,7 @@ export const LESSONS = [
                 "### Key Concept: Relative Frequency Table\n\n" +
                 "* Each cell value is divided by the grand total to produce a joint relative frequency.\n" +
                 "* Marginal relative frequencies are row or column totals divided by the grand total.\n" +
-                "* All joint relative frequencies sum to [ 1 ] (or $100\\%$).\n\n" +
+                "* All joint relative frequencies sum to 1 (or $100\\%$).\n\n" +
                 "### Key Concept: Conditional Relative Frequency Table\n\n" +
                 "* Each joint frequency is divided by the marginal total of a chosen row or column.\n" +
                 "* A table conditioned on rows expresses each cell as a percentage of its row total.\n" +

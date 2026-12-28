@@ -83,7 +83,7 @@ $$
 
 Six of the eight times are between 52.65 and 57.55 seconds. All eight times are within two standard deviations of the mean.`,
     guided: {
-      prompt: String.raw`Use Worksheet #1. The table gives the prices of all eight shears on a website. Find the population mean, the sum of the squared deviations, the population variance, and the population standard deviation. Use the exact mean, sum, and variance. Round the standard deviation to the nearest cent. Count how many prices are within one standard deviation of the mean. Use $\sigma$, and divide the sum of squared deviations by $N=8$.
+      prompt: String.raw`The table gives the prices of all eight shears on a website. Find the population mean, the sum of the squared deviations, the population variance, and the population standard deviation. Use the exact mean, sum, and variance. Round the standard deviation to the nearest cent. Count how many prices are within one standard deviation of the mean. Use $\sigma$, and divide the sum of squared deviations by $N=8$.
 
 | Item | Price in dollars |
 | ---: | ---: |
@@ -110,17 +110,17 @@ Enter each numerical result. Select the meaning of the standard deviation.`,
       fields: [
         numberField(
           "guided-1-mean",
-          "#1 population mean ($)",
+          "Population mean ($)",
           72.625,
           "Add all eight prices. Divide the total by eight.",
         ),
-        numberField("guided-1-squared-deviation-sum", "#1 sum of squared deviations", 11683.875),
-        numberField("guided-1-variance", "#1 population variance", 1460.484375),
-        numberField("guided-1-standard-deviation", "#1 population standard deviation ($)", 38.22),
-        numberField("guided-1-within-one-sigma", "#1 prices within one standard deviation", 7),
+        numberField("guided-1-squared-deviation-sum", "Sum of squared deviations", 11683.875),
+        numberField("guided-1-variance", "Population variance", 1460.484375),
+        numberField("guided-1-standard-deviation", "Population standard deviation ($)", 38.22),
+        numberField("guided-1-within-one-sigma", "Prices within one standard deviation", 7),
         choiceField(
           "guided-1-meaning",
-          "#1 meaning of the standard deviation",
+          "Meaning of the standard deviation",
           "It describes how spread out the prices are around the mean price.",
           [
             "It gives the difference between the highest and lowest prices.",
@@ -131,7 +131,7 @@ Enter each numerical result. Select the meaning of the standard deviation.`,
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #2. The table gives the number of books read by every student in the book club. Find the population mean, the sum of the squared deviations, the population variance, and the population standard deviation. Round the mean, the sum of squared deviations, and the variance to four decimal places. Round the standard deviation to the nearest tenth. Use unrounded values to count how many book counts are within one standard deviation of the mean. Select the statement that explains the standard deviation.
+      prompt: String.raw`The table gives the number of books read by every student in the book club. Find the population mean, the sum of the squared deviations, the population variance, and the population standard deviation. Round the mean, the sum of squared deviations, and the variance to four decimal places. Round the standard deviation to the nearest tenth. Use unrounded values to count how many book counts are within one standard deviation of the mean. Select the statement that explains the standard deviation.
 
 | Student | Books read |
 | ---: | ---: |
@@ -145,22 +145,22 @@ Enter each numerical result. Select the meaning of the standard deviation.`,
 | 8 | 13 |
 | 9 | 8 |`,
       fields: [
-        numberField("independent-2-mean", "#2 population mean (books)", 9.8889),
-        numberField("independent-2-squared-deviation-sum", "#2 sum of squared deviations", 54.8889),
-        numberField("independent-2-variance", "#2 population variance", 6.0988),
+        numberField("independent-2-mean", "Population mean (books)", 9.8889),
+        numberField("independent-2-squared-deviation-sum", "Sum of squared deviations", 54.8889),
+        numberField("independent-2-variance", "Population variance", 6.0988),
         numberField(
           "independent-2-standard-deviation",
-          "#2 population standard deviation (books)",
+          "Population standard deviation (books)",
           2.5,
         ),
         numberField(
           "independent-2-within-one-sigma",
-          "#2 students within one standard deviation",
+          "Students within one standard deviation",
           6,
         ),
         choiceField(
           "independent-2-meaning",
-          "#2 meaning of the standard deviation",
+          "Meaning of the standard deviation",
           "It describes how spread out the book counts are around the mean.",
           [
             "It is the greatest number of books that one student read.",
@@ -196,7 +196,7 @@ Read these values in the results.
 
 Use $\sigma_x$ for the full population. Round both statistics to the nearest tenth.`,
     guided: {
-      prompt: String.raw`Use Worksheet #3. Enter the 14 values in the calculator. Use 1-Var Stats. Enter the population mean and population standard deviation, each rounded to the nearest tenth.
+      prompt: String.raw`Enter the 14 values in the calculator. Use 1-Var Stats. Enter the population mean and population standard deviation, each rounded to the nearest tenth.
 
 | List 1 |
 | --- |
@@ -204,21 +204,21 @@ Use $\sigma_x$ for the full population. Round both statistics to the nearest ten
       fields: [
         populationList(
           "guided-3-list",
-          "#3 population",
+          "Population",
           "20, 23, 24, 23, 22, 25, 21, 23, 24, 22, 21, 23, 22, 24",
         ),
         numberField(
           "guided-3-mean",
-          "#3 population mean",
+          "Population mean",
           22.6,
           "Select the calculator list with all 14 values. Read the mean next to x̄.",
         ),
-        numberField("guided-3-standard-deviation", "#3 population standard deviation, σx", 1.3),
+        numberField("guided-3-standard-deviation", "Population standard deviation, σx", 1.3),
       ],
-      populationStatistics: [{ id: "guided-3-list", label: "#3 population" }],
+      populationStatistics: [{ id: "guided-3-list", label: "Population" }],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #4. Enter the 15 values in the calculator. Use 1-Var Stats. Enter the population mean and population standard deviation, each rounded to the nearest tenth.
+      prompt: String.raw`Enter the 15 values in the calculator. Use 1-Var Stats. Enter the population mean and population standard deviation, each rounded to the nearest tenth.
 
 | List 1 |
 | --- |
@@ -226,17 +226,17 @@ Use $\sigma_x$ for the full population. Round both statistics to the nearest ten
       fields: [
         populationList(
           "independent-4-list",
-          "#4 population",
+          "Population",
           "150, 153, 125, 136, 143, 150, 166, 148, 150, 173, 150, 153, 143, 142, 153",
         ),
-        numberField("independent-4-mean", "#4 population mean", 149),
+        numberField("independent-4-mean", "Population mean", 149),
         numberField(
           "independent-4-standard-deviation",
-          "#4 population standard deviation, σx",
+          "Population standard deviation, σx",
           10.9,
         ),
       ],
-      populationStatistics: [{ id: "independent-4-list", label: "#4 population" }],
+      populationStatistics: [{ id: "independent-4-list", label: "Population" }],
     },
   },
   {
@@ -261,7 +261,7 @@ Use the population standard deviation, $\sigma_x$, for both full classes. The ca
 
 Mr. Jackson's class has the higher mean. Ms. Hettrick's class has the greater standard deviation, so its scores are more spread out from its mean.`,
     guided: {
-      prompt: String.raw`Use Worksheet #7. The lists show every member's mile time before and after the season. Enter each list in a separate calculator list. Use 1-Var Stats to find each population mean and population standard deviation. Round to the nearest hundredth. Use $\sigma_x$, not $S_x$. Then enter which mean is lower and which distribution has less spread.
+      prompt: String.raw`The lists show every member's mile time before and after the season. Enter each list in a separate calculator list. Use 1-Var Stats to find each population mean and population standard deviation. Round to the nearest hundredth. Use $\sigma_x$, not $S_x$. Then enter which mean is lower and which distribution has less spread.
 
 | Time | Values in minutes |
 | --- | --- |
@@ -270,50 +270,50 @@ Mr. Jackson's class has the higher mean. Ms. Hettrick's class has the greater st
       fields: [
         populationList(
           "guided-7-before-list",
-          "#7 before season",
+          "Before season",
           "9, 8.5, 9.5, 9, 7, 7.5, 11, 10.75, 9.25, 9, 10.25, 8, 10, 8.25, 9, 10.5, 10, 8.5, 9, 9.25",
         ),
         populationList(
           "guided-7-after-list",
-          "#7 after season",
+          "After season",
           "7, 6.5, 7.5, 6, 5.5, 8.5, 8, 7, 7.25, 7.5, 6.75, 6.5, 7, 5, 6.5, 9, 7.5, 8.25, 6.5, 7",
         ),
         numberField(
           "guided-7-before-mean",
-          "#7 before population mean (min)",
+          "Before population mean (min)",
           9.16,
           "Check that each list has 20 values. Use x̄ for the mean.",
         ),
         numberField(
           "guided-7-before-standard-deviation",
-          "#7 before population standard deviation, σx (min)",
+          "Before population standard deviation, σx (min)",
           1.03,
         ),
-        numberField("guided-7-after-mean", "#7 after population mean (min)", 7.04),
+        numberField("guided-7-after-mean", "After population mean (min)", 7.04),
         numberField(
           "guided-7-after-standard-deviation",
-          "#7 after population standard deviation, σx (min)",
+          "After population standard deviation, σx (min)",
           0.95,
         ),
-        choiceField("guided-7-lower-mean", "#7 lower population mean", "After the season", [
+        choiceField("guided-7-lower-mean", "Lower population mean", "After the season", [
           "Before the season",
           "After the season",
           "The means are equal",
         ]),
         choiceField(
           "guided-7-less-spread",
-          "#7 distribution with less spread",
+          "Distribution with less spread",
           "After the season",
           ["Before the season", "After the season", "The spreads are equal"],
         ),
       ],
       populationStatistics: [
-        { id: "guided-7-before-list", label: "#7 before season" },
-        { id: "guided-7-after-list", label: "#7 after season" },
+        { id: "guided-7-before-list", label: "Before season" },
+        { id: "guided-7-after-list", label: "After season" },
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #8. The lists show scores for all students in each of Mr. Williams's two Geometry classes. Enter each class in a separate calculator list. Use 1-Var Stats to find each population mean and population standard deviation. Round to the nearest hundredth. Then compare the class means and spreads.
+      prompt: String.raw`The lists show scores for all students in each of Mr. Williams's two Geometry classes. Enter each class in a separate calculator list. Use 1-Var Stats to find each population mean and population standard deviation. Round to the nearest hundredth. Then compare the class means and spreads.
 
 | Class | Scores |
 | --- | --- |
@@ -322,41 +322,41 @@ Mr. Jackson's class has the higher mean. Ms. Hettrick's class has the greater st
       fields: [
         populationList(
           "independent-8-class1-list",
-          "#8 Class 1",
+          "Class 1",
           "58, 90, 95, 70, 85, 90, 100, 95, 75, 85, 95, 70, 90, 85, 75, 90, 95, 90, 98, 98",
         ),
         populationList(
           "independent-8-class2-list",
-          "#8 Class 2",
+          "Class 2",
           "70, 80, 95, 55, 65, 40, 80, 85, 85, 100, 65, 85, 90, 70, 80, 80, 80, 85, 90, 70",
         ),
-        numberField("independent-8-class1-mean", "#8 Class 1 population mean", 86.45),
+        numberField("independent-8-class1-mean", "Class 1 population mean", 86.45),
         numberField(
           "independent-8-class1-standard-deviation",
-          "#8 Class 1 population standard deviation, σx",
+          "Class 1 population standard deviation, σx",
           11.01,
         ),
-        numberField("independent-8-class2-mean", "#8 Class 2 population mean", 77.5),
+        numberField("independent-8-class2-mean", "Class 2 population mean", 77.5),
         numberField(
           "independent-8-class2-standard-deviation",
-          "#8 Class 2 population standard deviation, σx",
+          "Class 2 population standard deviation, σx",
           13.74,
         ),
         choiceField(
           "independent-8-higher-mean",
-          "#8 class with higher population mean",
+          "Class with higher population mean",
           "Class 1",
           ["Class 1", "Class 2", "The means are equal"],
         ),
-        choiceField("independent-8-greater-spread", "#8 class with greater spread", "Class 2", [
+        choiceField("independent-8-greater-spread", "Class with greater spread", "Class 2", [
           "Class 1",
           "Class 2",
           "The spreads are equal",
         ]),
       ],
       populationStatistics: [
-        { id: "independent-8-class1-list", label: "#8 Class 1" },
-        { id: "independent-8-class2-list", label: "#8 Class 2" },
+        { id: "independent-8-class1-list", label: "Class 1" },
+        { id: "independent-8-class2-list", label: "Class 2" },
       ],
     },
   },

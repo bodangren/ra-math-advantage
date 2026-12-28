@@ -1,3 +1,5 @@
+import { logNotation } from "./practice-step-form";
+
 export type LogarithmicFunction = {
   coefficient: number;
   base: number;
@@ -30,9 +32,10 @@ function readNumber(input: string): number | undefined {
 export function parseLogarithmicFunction(
   input: unknown,
   variable = "x",
+  readForms = true,
 ): LogarithmicFunction | undefined {
   if (typeof input !== "string" || input.length > 160 || !/^[a-z]$/.test(variable)) return;
-  const normalized = input
+  const normalized = (readForms ? logNotation(input) : input)
     .toLowerCase()
     .replace(/\s+/g, "")
     .replace(/[−–]/g, "-")
@@ -40,7 +43,17 @@ export function parseLogarithmicFunction(
     .replace(/[×·⋅]/g, "*");
   const head = normalized.match(/^(?:y|([a-z])\(([a-z])\))=/);
   if (head?.[1] && head[2] !== variable) return;
-  const body = normalized.slice(head?.[0].length ?? 0);
+  const rule = normalized.slice(head?.[0].length ?? 0);
+  const body = readForms
+    ? rule
+        // Read ln(x)/ln(2) or log(x)/log(2) as log_2(x).
+        .replace(new RegExp(`(log|ln)\\(([^()]+)\\)/\\1\\((${number})\\)`), "log_($3)($2)")
+        // Read 3+log_5(x) as log_5(x)+3.
+        .replace(
+          new RegExp(`^([+-]?)(${decimal}(?:/${decimal})?)([+-][^a-z]*log.*\\))$`),
+          (_, sign: string, offset: string, log: string) => log + (sign || "+") + offset,
+        )
+    : rule;
   const match = body.match(
     new RegExp(
       `^([+-]?(?:${numeric})?\\*?)(?:log(?:_(${numeric}))?)\\(${variable}(?:([+-])(${numeric}))?\\)([+-]${numeric})?$`,
@@ -87,13 +100,14 @@ export function parseLogarithmicFunction(
   };
 }
 
-/** Compare log rules on the same scale after a change of base. */
+/** Compare log rules on the same scale after a change of base. An earlier rubric had no readForms. */
 export function matchesLogarithmicFunction(
   input: unknown,
   target: string,
   variable = "x",
+  readForms = true,
 ): boolean {
-  const actual = parseLogarithmicFunction(input, variable);
+  const actual = parseLogarithmicFunction(input, variable, readForms);
   const expected = parseLogarithmicFunction(target, variable);
   if (!actual || !expected) return false;
   const actualScale = actual.coefficient / Math.log(actual.base);

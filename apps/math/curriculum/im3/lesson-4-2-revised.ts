@@ -199,7 +199,7 @@ The left branch is another valid choice: if the domain of $f$ is $x\le-1$, then 
 
 ### Step 4. Graph the selected branch and its inverse.
 
-The right branch of $f$ and the positive-radical inverse reflect across $y=x.`,
+The right branch of $f$ and the positive-radical inverse reflect across $y=x$.`,
     workedGraph: {
       domain: [-5, 8],
       range: [-5, 12],

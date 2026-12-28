@@ -177,7 +177,7 @@ Use the cycle from $-30^\circ$ to $30^\circ$. The x-axis ticks are every $15^\ci
       ],
     },
     guided: {
-      prompt: String.raw`Use Worksheet Example 1, problem 1. For $y=\tan 5x$, find the period, midline, asymptotes, and x-intercept for one period. Give both scale factors and all five key x-positions and graph one complete period. Use the branch through the origin. Use degrees.`,
+      prompt: String.raw`For $y=\tan 5x$, find the period, midline, asymptotes, and x-intercept for one period. Give both scale factors and all five key x-positions and graph one complete period. Use the branch through the origin. Use degrees.`,
       fields: [
         degreeField(
           "period",
@@ -206,7 +206,7 @@ Use the cycle from $-30^\circ$ to $30^\circ$. The x-axis ticks are every $15^\ci
       ),
     },
     independent: {
-      prompt: String.raw`Use Worksheet Example 1, problem 5. For $y=2\tan(\frac12x)$, find the period, midline, vertical asymptotes, x-intercept, and transformations. Give the three quarter-cycle branch points and graph one period. Use the branch through the origin. Use degrees.`,
+      prompt: String.raw`For $y=2\tan(\frac12x)$, find the period, midline, vertical asymptotes, x-intercept, and transformations. Give the three quarter-cycle branch points and graph one period. Use the branch through the origin. Use degrees.`,
       fields: [
         degreeField("period", "Period (degrees)", 360),
         numberField("midline", "Midline y-value", 0),
@@ -271,7 +271,7 @@ Use the cycle from $-45^\circ$ to $45^\circ$. The x-axis ticks are every $22.5^\
       ],
     },
     guided: {
-      prompt: String.raw`Use Worksheet Example 2, problem 6. For $y=-\frac12\tan 2x$, find the period, midline, asymptotes, and x-intercept for one period. Give both scale factors and all five key x-positions and graph one complete period. Use the branch through the origin. Use degrees.`,
+      prompt: String.raw`For $y=-\frac12\tan 2x$, find the period, midline, asymptotes, and x-intercept for one period. Give both scale factors and all five key x-positions and graph one complete period. Use the branch through the origin. Use degrees.`,
       fields: [
         degreeField(
           "period",
@@ -300,7 +300,7 @@ Use the cycle from $-45^\circ$ to $45^\circ$. The x-axis ticks are every $22.5^\
       ),
     },
     independent: {
-      prompt: String.raw`Use a reflected variant of Worksheet Mixed Exercise 18: $y=-2\tan(\frac14\theta)$. Find the period, midline, asymptotes, x-intercept, and transformations. Give all five key x-positions and graph one complete period. Use the branch through the origin. Use degrees.`,
+      prompt: String.raw`Use $y=-2\tan(\frac14\theta)$. Find the period, midline, asymptotes, x-intercept, and transformations. Give all five key x-positions and graph one complete period. Use the branch through the origin. Use degrees.`,
       fields: [
         degreeField("period", "Period (degrees)", 720),
         numberField("midline", "Midline y-value", 0),
@@ -358,7 +358,7 @@ Use an x-axis tick step of $\pi$. Mark vertical asymptotes at $0,2\pi,4\pi$. Plo
       ...cosecantReference(1, 0.5, [0, 4 * Math.PI], "radians"),
     },
     guided: {
-      prompt: String.raw`Use Worksheet Example 3, problem 8. For $y=\csc 3x$, where $x$ is in radians, find the period, midline, and asymptotes. Graph one complete period starting at the asymptote $x=0$. Enter all three poles and plot both branch extrema.`,
+      prompt: String.raw`For $y=\csc 3x$, where $x$ is in radians, find the period, midline, and asymptotes. Graph one complete period starting at the asymptote $x=0$. Enter all three poles and plot both branch extrema.`,
       fields: [
         radianField(
           "period",
@@ -380,7 +380,7 @@ Use an x-axis tick step of $\pi$. Mark vertical asymptotes at $0,2\pi,4\pi$. Plo
       ),
     },
     independent: {
-      prompt: String.raw`Use Worksheet Example 3, problem 9. For $y=\frac12\csc x$, where $x$ is in radians, find the period, midline, and asymptotes. Graph one complete period starting at the asymptote $x=0$. Enter all three poles and plot both branch extrema.`,
+      prompt: String.raw`For $y=\frac12\csc x$, where $x$ is in radians, find the period, midline, and asymptotes. Graph one complete period starting at the asymptote $x=0$. Enter all three poles and plot both branch extrema.`,
       fields: [
         radianField("period", "Period (radians)", 2 * Math.PI),
         numberField("midline", "Midline y-value", 0),
@@ -436,7 +436,7 @@ The negative coefficient reflects the cotangent graph across the x-axis and stre
       ],
     },
     guided: {
-      prompt: String.raw`Use Worksheet Example 4, problem 10. For $y=\cot 2x$, find the period, midline, asymptotes, and x-intercept over one period. State all five key x-positions and graph one complete period starting at the asymptote $x=0$. Use degrees.`,
+      prompt: String.raw`For $y=\cot 2x$, find the period, midline, asymptotes, and x-intercept over one period. State all five key x-positions and graph one complete period starting at the asymptote $x=0$. Use degrees.`,
       fields: [
         degreeField(
           "period",
@@ -462,7 +462,7 @@ The negative coefficient reflects the cotangent graph across the x-axis and stre
       ),
     },
     independent: {
-      prompt: String.raw`Use Worksheet Example 4, problem 12. For $y=-2\cot x$, find the period, midline, asymptotes, and x-intercept over one period. State all five key x-positions and graph one complete period starting at the asymptote $x=0$. Use degrees.`,
+      prompt: String.raw`For $y=-2\cot x$, find the period, midline, asymptotes, and x-intercept over one period. State all five key x-positions and graph one complete period starting at the asymptote $x=0$. Use degrees.`,
       fields: [
         degreeField("period", "Period (degrees)", 180),
         numberField("midline", "Midline y-value", 0),
@@ -521,7 +521,7 @@ The full positive cosecant branch uses the directed-angle interval $0^\circ<x<18
       ...cosecantReference(1200, 1, [0, 360], "degrees"),
     },
     guided: {
-      prompt: String.raw`Use Worksheet Example 5, problem 17. A 300-foot tower casts a shadow of length $y$ when the Sun has an angle of elevation $x$ above the horizontal. Include the case when the Sun is directly overhead. Write the function rule and state its physical domain. Use the right triangle to relate the tower height to the shadow. Then graph one full mathematical branch starting at the asymptote $x=0$ and enter its two poles and three quarter-cycle points.`,
+      prompt: String.raw`A 300-foot tower casts a shadow of length $y$ when the Sun has an angle of elevation $x$ above the horizontal. Include the case when the Sun is directly overhead. Write the function rule and state its physical domain. Use the right triangle to relate the tower height to the shadow. Then graph one full mathematical branch starting at the asymptote $x=0$ and enter its two poles and three quarter-cycle points.`,
       fields: [
         reviewField(
           "model",
@@ -553,7 +553,7 @@ The full positive cosecant branch uses the directed-angle interval $0^\circ<x<18
       ),
     },
     independent: {
-      prompt: String.raw`Use Worksheet Example 5, problem 16. An acrobat walks on a wire 200 feet above a camera. Let $d$ be the distance from the camera to the acrobat. Measure $x$ from a fixed horizontal ray toward the approaching acrobat. Write the function rule. State its period and the physical interval for the angle of elevation during approach, including the overhead position. Use the right triangle to relate the wire height to $d$. Then graph one complete mathematical cycle starting at the asymptote $x=0$. Enter all three poles and plot each branch extremum. The negative branch does not represent distance.`,
+      prompt: String.raw`An acrobat walks on a wire 200 feet above a camera. Let $d$ be the distance from the camera to the acrobat. Measure $x$ from a fixed horizontal ray toward the approaching acrobat. Write the function rule. State its period and the physical interval for the angle of elevation during approach, including the overhead position. Use the right triangle to relate the wire height to $d$. Then graph one complete mathematical cycle starting at the asymptote $x=0$. Enter all three poles and plot each branch extremum. The negative branch does not represent distance.`,
       fields: [
         reviewField("model", "Distance function"),
         degreeField("period", "Period (degrees)", 360),

@@ -153,7 +153,7 @@ async function runUiAttempt(options: { correctGraph: boolean; key: string }) {
     />,
   );
   enterTable();
-  const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+  const canvas = screen.getByLabelText(/coordinate plane/i);
   setCanvasRect(canvas);
   const points = options.correctGraph ? literalPoints : [{ x: 0, y: 0 }];
   points.forEach((point) => clickPoint(canvas, point));

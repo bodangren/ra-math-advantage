@@ -11,7 +11,7 @@ export function AttemptComparison({
   const current = parts.filter((p) => !p.currentCorrect).map((p) => p.partId);
   function mark(partId: string, missed: string[]) {
     if (!missed.includes(partId)) return "Correct";
-    return quadraticGradeAdvice(partId, missed) || "Incorrect";
+    return quadraticGradeAdvice(partId, missed) || "Not correct";
   }
   return (
     <div className="space-y-2 rounded-lg border p-3 text-sm [overflow-wrap:anywhere]">

@@ -250,7 +250,7 @@ The last bottom entry is $f(25)$.
 
 The model predicts approximately $139.355$ billion eggs in 2025.
 
-For the sidebar question about 1990, use $x=-10$. The model gives $f(-10)=47.515$ billion. This estimate extrapolates the model to a year before its starting year, so it assumes the same model remains valid there.`,
+To estimate the production in 1990, use $x=-10$. The model gives $f(-10)=47.515$ billion. This estimate extrapolates the model to a year before its starting year, so it assumes the same model remains valid there.`,
     guided: {
       prompt: String.raw`The ideal weight of a kitten in pounds is modeled by $f(x)=0.009x^2+0.127x+0.377$, where $x$ is age in weeks. Use synthetic substitution to find the ideal weight at 9 weeks. Enter the coefficients, products, and bottom row. Then report the value to the nearest tenth of a pound.`,
       fields: [

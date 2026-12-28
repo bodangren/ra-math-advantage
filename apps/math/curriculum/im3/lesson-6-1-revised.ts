@@ -150,7 +150,7 @@ $$8^{2/3}=4\quad\Longrightarrow\quad\log_8 4=\frac23$$`,
       ],
     },
     independent: {
-      prompt: String.raw`Rewrite each exponential equation in logarithmic form. #11: $2^9=512$. #9: $7^{-2}=1/49$. Mixed #42: $7776^{1/5}=6$. Enter the base, argument, and exponent for each equation, then enter its logarithmic form.`,
+      prompt: String.raw`Rewrite each exponential equation in logarithmic form. #11: $2^9=512$. #9: $7^{-2}=1/49$. #42: $7776^{1/5}=6$. Enter the base, argument, and exponent for each equation, then enter its logarithmic form.`,
       fields: [
         numberField("independent-11-base", "#11 base", 2),
         numberField("independent-11-argument", "#11 argument", 512),
@@ -245,7 +245,7 @@ $$h=-\frac{100}{9}\log_{10}\left(\frac{P}{14.7}\right).$$
 
 The inverse takes a pressure in pounds per square inch. It returns altitude in miles.`,
     guided: {
-      prompt: String.raw`In Worksheet #23, a guitar costs 400 dollars. Its value after $x$ years is $y=400(1.0065)^x$. Solve for $x$ when $y$ is known. Enter the equation after division and the inverse equation.`,
+      prompt: String.raw`A guitar costs 400 dollars. Its value after $x$ years is $y=400(1.0065)^x$. Solve for $x$ when $y$ is known. Enter the equation after division and the inverse equation.`,
       fields: [
         {
           ...field("guided-23-divide", "After dividing by 400", "y/400=(1.0065)^x"),
@@ -262,7 +262,7 @@ The inverse takes a pressure in pounds per square inch. It returns altitude in m
       ],
     },
     independent: {
-      prompt: String.raw`In mixed exercise #44, Maria invests 1,000 dollars in a savings account that pays 4% interest compounded annually. The account value after $x$ years is $A=1000(1.04^x)$. Solve for $x$ when the account value $A$ is known. Enter the equation after division and the inverse equation.`,
+      prompt: String.raw`Maria invests 1,000 dollars in a savings account that pays 4% interest compounded annually. The account value after $x$ years is $A=1000(1.04^x)$. Solve for $x$ when the account value $A$ is known. Enter the equation after division and the inverse equation.`,
       fields: [
         field("independent-44-divide", "After dividing by 1000", "A/1000=1.04^x"),
         field("independent-44-solution", "Solve directly for x", [
@@ -322,7 +322,7 @@ Both domains are $(0,\infty)$. Both ranges are all real numbers. The $x$-interce
 | $f$ | Increasing | $-\infty$ | $\infty$ |
 | $g$ | Decreasing | $\infty$ | $-\infty$ |`,
     guided: {
-      prompt: String.raw`Worksheet #24 and #26 give $f(x)=\log_{1/9}x$ and $g(x)=\log_2x$. Type the two rules. Plot each curve's points with outputs $-1,0,1$. Plot a shared point once. Give the common graph properties and the end behavior of each curve. For a fractional base, you can enter log_(1/9)(x).`,
+      prompt: String.raw`#24 gives $f(x)=\log_{1/9}x$. #26 gives $g(x)=\log_2x$. Type the two rules. Plot each curve's points with outputs $-1,0,1$. Plot a shared point once. Give the common graph properties and the end behavior of each curve. For a fractional base, you can enter log_(1/9)(x).`,
       fields: [
         logRule(
           "guided-24-rule",
@@ -347,7 +347,7 @@ Both domains are $(0,\infty)$. Both ranges are all real numbers. The $x$-interce
       ),
     },
     independent: {
-      prompt: String.raw`Worksheet #25 and #27 give $f(x)=\log_{1/5}x$ and $g(x)=\log_8x$. Type the two rules. Plot each curve's points with outputs $-1,0,1$. Plot a shared point once. Give the common graph properties and the end behavior of each curve.`,
+      prompt: String.raw`#25 gives $f(x)=\log_{1/5}x$. #27 gives $g(x)=\log_8x$. Type the two rules. Plot each curve's points with outputs $-1,0,1$. Plot a shared point once. Give the common graph properties and the end behavior of each curve.`,
       fields: [
         logRule("independent-25-rule", "#25 logarithmic rule", "log_(1/5)(x)"),
         logRule("independent-27-rule", "#27 logarithmic rule", "log_8(x)"),
@@ -407,7 +407,7 @@ The left shift moves the vertical asymptote to $x=-3$. The curve has domain $(-3
         "The three points are on the transformed curve. The dashed line is its asymptote.",
     },
     guided: {
-      prompt: String.raw`Worksheet #28. Graph $g(x)=2\log_4(x+3)-2$. Use the parent points with outputs $-1,0,1$. Type the rule, plot the three transformed points, and report the transformations, asymptote, and domain.`,
+      prompt: String.raw`Graph $g(x)=2\log_4(x+3)-2$. Use the parent points with outputs $-1,0,1$. Type the rule, plot the three transformed points, and report the transformations, asymptote, and domain.`,
       fields: [
         logRule("rule", "Logarithmic rule", "2log_4(x+3)-2"),
         {
@@ -431,7 +431,7 @@ The left shift moves the vertical asymptote to $x=-3$. The curve has domain $(-3
       ),
     },
     independent: {
-      prompt: String.raw`Worksheet #29. Graph $g(x)=-3\log_{10}(x-2)+1$. Use the parent points with outputs $-1,0,1$. Type the rule, plot the three transformed points, and report the transformations, asymptote, and domain.`,
+      prompt: String.raw`Graph $g(x)=-3\log_{10}(x-2)+1$. Use the parent points with outputs $-1,0,1$. Type the rule, plot the three transformed points, and report the transformations, asymptote, and domain.`,
       fields: [
         logRule("rule", "Logarithmic rule", "-3log_10(x-2)+1"),
         numberField("scale", "Vertical multiplier, including sign", -3),
@@ -473,7 +473,7 @@ Shift $\log_{10}x$ two units right. The parent points $(0.1,-1),(1,0),(10,1)$ be
     },
     workedAfterGraph: String.raw`### Step 2. Read the given graph of $j$.
 
-![Reveal Example 7 source graph of j. The curve crosses at (1,0). It rises steeply near the y-axis and goes down as x increases.](/im3-61-reveal-e7-j.png)
+![Graph of j. The curve crosses at (1,0). It rises steeply near the y-axis and goes down as x increases.](/im3-61-reveal-e7-j.png)
 
 The vertical asymptote is $x=0$. To its right, the curve falls as $x$ increases.
 
@@ -486,9 +486,9 @@ The vertical asymptote is $x=0$. To its right, the curve falls as $x$ increases.
 
 The domains are $(2,\infty)$ and $(0,\infty)$. The curves have opposite end behavior.`,
     guided: {
-      prompt: String.raw`Worksheet #32. Graph $g(x)=\log_{10}(x-4)$. Enter the rule and plot the points with outputs $-1,0,1$. Use the given graph of $p$ to compare their asymptotes and end behavior.
+      prompt: String.raw`Graph $g(x)=\log_{10}(x-4)$. Enter the rule and plot the points with outputs $-1,0,1$. Use the given graph of $p$ to compare their asymptotes and end behavior.
 
-![Worksheet #32 graph of p. The curve crosses at (1,0). It rises steeply near the y-axis and goes down as x increases.](/im3-61-word32-p.png)`,
+![Graph of p. The curve crosses at (1,0). It rises steeply near the y-axis and goes down as x increases.](/im3-61-word32-p.png)`,
       fields: [
         logRule(
           "g-rule",
@@ -523,7 +523,7 @@ The domains are $(2,\infty)$ and $(0,\infty)$. The curves have opposite end beha
       ),
     },
     independent: {
-      prompt: String.raw`Worksheet #33. Graph $f(x)=\log_{10}(x+2)$ with its points at outputs $-1,0,1$. The table gives values for $g(x)=\log_b x$. Find $b$ and type both rules. Plot all five points for $g$. Compare the domains, asymptotes, and end behavior.
+      prompt: String.raw`Graph $f(x)=\log_{10}(x+2)$ with its points at outputs $-1,0,1$. The table gives values for $g(x)=\log_b x$. Find $b$ and type both rules. Plot all five points for $g$. Compare the domains, asymptotes, and end behavior.
 
 | $x$ | $g(x)$ |
 | ---: | ---: |
@@ -577,7 +577,7 @@ The domains are $(2,\infty)$ and $(0,\infty)$. The curves have opposite end beha
 
 ### Step 1. Read the same input on both graphs.
 
-![Reveal Example 8 source graph. The marked point has coordinates (1,5).](/im3-61-reveal-e8-g.png)
+![Graph of g. The marked point has coordinates (1,5).](/im3-61-reveal-e8-g.png)
 
 The parent has $f(1)=0$. On the given graph, $g(1)=5$.
 
@@ -591,26 +591,26 @@ $$g(x)=\log_4x+5$$
 
 At $x=1$, the rule gives $g(1)=5$. The vertical asymptote stays at $x=0$.`,
     guided: {
-      prompt: String.raw`Use Worksheet #34. The supplied graph shows a vertical translation of $f(x)=\log_5x$. Read the graph's y-coordinate where $x=1$. Use that value to find $k$, then write $g(x)=f(x)+k$.
+      prompt: String.raw`The supplied graph shows a vertical translation of $f(x)=\log_5x$. Read the graph's y-coordinate where $x=1$. Use that value to find $k$, then write $g(x)=f(x)+k$.
 
-![Worksheet #34 grid. The curve passes through (1,3) and reaches approximately (5,4). The curve is to the right of the y-axis.](/im3-61-word34-graph.png)`,
+![Grid. The curve passes through (1,3) and reaches approximately (5,4). The curve is to the right of the y-axis.](/im3-61-word34-graph.png)`,
       fields: [
         {
           ...numberField("guided-34-ordinate", "Graph y-coordinate at x = 1", 3),
           hint: "The parent passes through (1, 0). Compare the new point at the same input.",
         },
-        numberField("guided-34-k", "#34 value of k", 3),
-        field("guided-34-rule", "#34 rule for g", ["log_5(x)+3", "log_5 x + 3"]),
+        numberField("guided-34-k", "Value of k", 3),
+        field("guided-34-rule", "Rule for g", ["log_5(x)+3", "log_5 x + 3"]),
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #36. The supplied graph shows a vertical translation of $f(x)=\log_5x$. Read the graph's y-coordinate where $x=1$. Use that value to find $k$, then write $j(x)=f(x)+k$.
+      prompt: String.raw`The supplied graph shows a vertical translation of $f(x)=\log_5x$. Read the graph's y-coordinate where $x=1$. Use that value to find $k$, then write $j(x)=f(x)+k$.
 
-![Worksheet #36 grid. The curve passes through (1,−2) and reaches approximately (5,−1). The curve is to the right of the y-axis.](/im3-61-word36-graph.png)`,
+![Grid. The curve passes through (1,−2) and reaches approximately (5,−1). The curve is to the right of the y-axis.](/im3-61-word36-graph.png)`,
       fields: [
-        numberField("independent-36-ordinate", "#36 graph y-coordinate at x = 1", -2),
-        numberField("independent-36-k", "#36 value of k", -2),
-        field("independent-36-rule", "#36 rule for j", ["log_5(x)-2", "log_5 x - 2"]),
+        numberField("independent-36-ordinate", "Graph y-coordinate at x = 1", -2),
+        numberField("independent-36-k", "Value of k", -2),
+        field("independent-36-rule", "Rule for j", ["log_5(x)-2", "log_5 x - 2"]),
       ],
     },
   },

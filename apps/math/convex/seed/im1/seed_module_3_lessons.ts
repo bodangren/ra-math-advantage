@@ -17,7 +17,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Key Terms\n\n- **Relation** — a set of ordered pairs.\n- **Domain** — the set of all first coordinates (x-values) in a relation.\n- **Range** — the set of all second coordinates (y-values) in a relation.\n- **Independent variable** — the input variable whose value is chosen or controlled.\n- **Dependent variable** — the output variable whose value depends on the input.\n- **Mapping** — a diagram that shows how each element of the domain is paired with elements of the range.\n- **Ordered pair** — a pair of numbers [(x, y)] used to locate a point on a coordinate plane.",
+                "## Key Terms\n\n- **Relation** — a set of ordered pairs.\n- **Domain** — the set of all first coordinates (x-values) in a relation.\n- **Range** — the set of all second coordinates (y-values) in a relation.\n- **Independent variable** — the input variable whose value is chosen or controlled.\n- **Dependent variable** — the output variable whose value depends on the input.\n- **Mapping** — a diagram that shows how each element of the domain is paired with elements of the range.\n- **Ordered pair** — a pair of numbers $(x, y)$ used to locate a point on a coordinate plane.",
             },
           },
         ],
@@ -65,7 +65,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 1 — Multiple Representations of a Relation\n\nGiven a set of ordered pairs, express the relation as a table, a graph, and a mapping. Then state the domain and range.\n\n### Step 1: Create a Table\n\nList each ordered pair in a two-column table with [x] and [y] headers.\n\n### Step 2: Graph the Relation\n\nPlot each ordered pair as a point on the coordinate plane.\n\n### Step 3: Draw a Mapping\n\nPlace the domain values in one oval and the range values in another. Draw arrows from each domain value to its corresponding range value(s).\n\n### Step 4: State Domain and Range\n\nList the set of all x-values as the domain and all y-values as the range.\n\n$$\n\\text{Example: } \\{ (-1, -1), (1, 1), (2, 1), (3, 2) \\}\n$$\n\n$$\n\\text{Domain: } \\{ -1, 1, 2, 3 \\}, \\quad \\text{Range: } \\{ -1, 1, 2 \\}\n$$",
+                "## Example 1 — Multiple Representations of a Relation\n\nGiven a set of ordered pairs, express the relation as a table, a graph, and a mapping. Then state the domain and range.\n\n### Step 1: Create a Table\n\nList each ordered pair in a two-column table with $x$ and $y$ headers.\n\n### Step 2: Graph the Relation\n\nPlot each ordered pair as a point on the coordinate plane.\n\n### Step 3: Draw a Mapping\n\nPlace the domain values in one oval and the range values in another. Draw arrows from each domain value to its corresponding range value(s).\n\n### Step 4: State Domain and Range\n\nList the set of all x-values as the domain and all y-values as the range.\n\n$$\n\\text{Example: } \\{ (-1, -1), (1, 1), (2, 1), (3, 2) \\}\n$$\n\n$$\n\\text{Domain: } \\{ -1, 1, 2, 3 \\}, \\quad \\text{Range: } \\{ -1, 1, 2 \\}\n$$",
             },
           },
         ],
@@ -81,7 +81,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 2 — Independent and Dependent Variables from Graphs\n\nAnalyze a graph that represents a real-world situation.\n\n### Step 1: Identify the Variables\n\nDetermine which quantity is the input (independent) and which is the output (dependent) based on the context.\n\n### Step 2: Describe the Graph\n\nExplain what happens to the dependent variable as the independent variable increases. Describe any trends, increases, decreases, or constant sections.\n\n$$\n\\text{Example contexts: hours worked vs. paycheck amount; price vs. demand; flight time vs. altitude}\n$$",
+                "## Example 2 — Independent and Dependent Variables from Graphs\n\nAnalyze a graph that represents a real-world situation. For example, a graph shows the altitude of a plane in meters at each time in minutes. It rises from $(0, 0)$ to $(20, 9000)$, stays level until $(80, 9000)$ and falls to $(100, 0)$. Sketch the graph.\n\n### Step 1: Identify the Variables\n\nDetermine which quantity is the input (independent) and which is the output (dependent) based on the context.\n\n### Step 2: Describe the Graph\n\nExplain what happens to the dependent variable as the independent variable increases. Describe any trends, increases, decreases, or constant sections. Here, time is the independent variable and altitude is the dependent variable. The altitude increases for 20 minutes, stays constant for 60 minutes and then decreases for 20 minutes.\n\n$$\n\\text{Example contexts: hours worked vs. paycheck amount; price vs. demand; flight time vs. altitude}\n$$",
             },
           },
         ],
@@ -97,7 +97,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 3 — Graph Data from a Table\n\nGiven a table of real-world data, plot the points on a coordinate plane.\n\n### Step 1: Identify the Variables\n\nDetermine which column represents the independent variable and which represents the dependent variable.\n\n### Step 2: Set Up the Axes\n\nChoose an appropriate scale for each axis based on the range of values in the table.\n\n### Step 3: Plot the Points\n\nPlot each row of the table as an ordered pair and label the graph with a title.",
+                "## Example 3 — Graph Data from a Table\n\nPlot the data from this table on a coordinate plane.\n\n| Time (weeks) | Plant height (cm) |\n| ---: | ---: |\n| 0 | 4 |\n| 1 | 6 |\n| 2 | 9 |\n| 3 | 11 |\n| 4 | 14 |\n\n### Step 1: Identify the Variables\n\nDetermine which column represents the independent variable and which represents the dependent variable.\n\n### Step 2: Set Up the Axes\n\nChoose an appropriate scale for each axis based on the range of values in the table.\n\n### Step 3: Plot the Points\n\nPlot each row of the table as an ordered pair and label the graph with a title.",
             },
           },
         ],
@@ -129,7 +129,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 5 — Interpret Axes, Scale, and Origin\n\nGiven a table of real-world data, explain what the axes, scale, and origin represent in the corresponding graph.\n\n### Step 1: Identify What Each Axis Represents\n\nState the quantity and unit shown on the horizontal axis and the vertical axis.\n\n### Step 2: Explain the Scale\n\nDescribe what each unit or grid line on each axis represents.\n\n### Step 3: Interpret the Origin\n\nExplain what the point [(0, 0)] means in the context of the situation.",
+                "## Example 5 — Interpret Axes, Scale, and Origin\n\nExplain what the axes, scale, and origin represent in a graph. Use your graph of plant height from Example 3.\n\n### Step 1: Identify What Each Axis Represents\n\nState the quantity and unit shown on the horizontal axis and the vertical axis. Here, the horizontal axis shows time in weeks. The vertical axis shows plant height in centimeters.\n\n### Step 2: Explain the Scale\n\nDescribe what each unit or grid line on each axis represents. For example, one horizontal unit can represent 1 week. One vertical unit can represent 2 centimeters.\n\n### Step 3: Interpret the Origin\n\nExplain what the point $(0, 0)$ means in the context of the situation. Here, $(0, 0)$ would mean a height of 0 centimeters at week 0. This plant starts at $(0, 4)$, so its graph does not pass through the origin.",
             },
           },
         ],
@@ -170,7 +170,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Key Terms\n\n- **Function** — A relation in which each input (x-value) is paired with exactly one output (y-value).\n- **Relation** — A set of ordered pairs, a table, a graph, or a mapping that pairs inputs with outputs.\n- **Domain** — The set of all possible input values (x-values) of a relation.\n- **Range** — The set of all possible output values (y-values) of a relation.\n- **Function notation** — A way to write a function using [f(x)] to represent the output when the input is [x].\n- **Mapping** — A diagram that shows how each element of the domain is paired with an element of the range.",
+                "## Key Terms\n\n- **Function** — A relation in which each input (x-value) is paired with exactly one output (y-value).\n- **Relation** — A set of ordered pairs, a table, a graph, or a mapping that pairs inputs with outputs.\n- **Domain** — The set of all possible input values (x-values) of a relation.\n- **Range** — The set of all possible output values (y-values) of a relation.\n- **Function notation** — A way to write a function using $f(x)$ to represent the output when the input is $x$.\n- **Mapping** — A diagram that shows how each element of the domain is paired with an element of the range.",
             },
           },
         ],
@@ -186,7 +186,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Learn: Identifying Functions\n\nA relation is a function if no input value is paired with more than one output value.\n\n### Key Concept: Representations of Relations\n\n- **Graph:** Use the vertical line test. If any vertical line intersects the graph more than once, it is not a function.\n- **Set of ordered pairs:** Check that no x-coordinate is repeated with different y-coordinates.\n- **Equation:** Solve for [y]. If a single [x] produces more than one [y], it is not a function.\n- **Table or mapping:** Check that each input appears only once or is always paired with the same output.",
+                "## Learn: Identifying Functions\n\nA relation is a function if no input value is paired with more than one output value.\n\n### Key Concept: Representations of Relations\n\n- **Graph:** Use the vertical line test. If any vertical line intersects the graph more than once, it is not a function.\n- **Set of ordered pairs:** Check that no x-coordinate is repeated with different y-coordinates.\n- **Equation:** Solve for $y$. If a single $x$ produces more than one $y$, it is not a function.\n- **Table or mapping:** Check that each input appears only once or is always paired with the same output.",
             },
           },
         ],
@@ -202,7 +202,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 1 — Determine Whether a Relation Is a Function\n\nGiven a relation in various forms, decide whether it is a function and explain why.\n\n### Step 1: Analyze the Representation\n\nFor a set of ordered pairs such as $\\{(2, 5), (4, -2), (3, 3), (5, 4), (-2, 5)\\}$, check whether any x-value is repeated with a different y-value.\n\nFor an equation such as [y = 2x - 5], verify that each [x] produces exactly one [y].\n\n### Step 2: Apply the Function Test\n\nIf each input maps to exactly one output, the relation is a function. For example, [y = 11] is a function because every [x] gives the same single [y]-value.",
+                "## Example 1 — Determine Whether a Relation Is a Function\n\nGiven a relation in various forms, decide whether it is a function and explain why.\n\n### Step 1: Analyze the Representation\n\nFor a set of ordered pairs such as $\\{(2, 5), (4, -2), (3, 3), (5, 4), (-2, 5)\\}$, check whether any x-value is repeated with a different y-value.\n\nFor an equation such as $y = 2x - 5$, verify that each $x$ produces exactly one $y$.\n\n### Step 2: Apply the Function Test\n\nIf each input maps to exactly one output, the relation is a function. For example, $y = 11$ is a function because every $x$ gives the same single $y$-value.",
             },
           },
         ],
@@ -234,7 +234,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 3 — Evaluate Functions\n\nGiven functions such as [f(x) = 3x + 2] and [g(x) = x^2 - x], find output values for numerical and algebraic inputs.\n\n\n### Step 1: Substitute the Input\n\nReplace [x] with the given value. For example, to find [f(4)]:\n\n[f(4) = 3(4) + 2 = 14]\n\n### Step 2: Simplify\n\nPerform the arithmetic. For [g(-3)]:\n\n[g(-3) = (-3)^2 - (-3) = 9 + 3 = 12]\n\n### Step 3: Evaluate Expressions Involving Functions\n\nFor combined expressions such as [f(2) + 1], first evaluate [f(2)], then add 1.\n\nFor algebraic inputs such as [g(3b)]:\n\n[g(3b) = (3b)^2 - (3b) = 9b^2 - 3b]",
+                "## Example 3 — Evaluate Functions\n\nGiven functions such as $f(x) = 3x + 2$ and $g(x) = x^2 - x$, find output values for numerical and algebraic inputs.\n\n\n### Step 1: Substitute the Input\n\nReplace $x$ with the given value. For example, to find $f(4)$:\n\n$f(4) = 3(4) + 2 = 14$\n\n### Step 2: Simplify\n\nPerform the arithmetic. For $g(-3)$:\n\n$g(-3) = (-3)^2 - (-3) = 9 + 3 = 12$\n\n### Step 3: Evaluate Expressions Involving Functions\n\nFor combined expressions such as $f(2) + 1$, first evaluate $f(2)$, then add 1.\n\nFor algebraic inputs such as $g(3b)$:\n\n$g(3b) = (3b)^2 - (3b) = 9b^2 - 3b$",
             },
           },
         ],
@@ -250,7 +250,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 4 — Interpret Functions in Context\n\nApply function evaluation to real-world scenarios and explain the meaning of the result.\n\n### Step 1: Identify the Function and Input\n\nFor a cell phone plan modeled by [f(x) = 25x + 200], where [x] is the number of phones, find [f(3)].\n\n### Step 2: Evaluate and Interpret\n\n[f(3) = 25(3) + 200 = 275]\n\nInterpret the result in context: the monthly cost for 3 phones is 275 dollars.\n\nSimilarly, for a square with side length [x], the area is [f(x) = x^2]. Evaluating [f(3.5)] gives the area of a square with side length 3.5 units.",
+                "## Example 4 — Interpret Functions in Context\n\nApply function evaluation to real-world scenarios and explain the meaning of the result.\n\n### Step 1: Identify the Function and Input\n\nFor a cell phone plan modeled by $f(x) = 25x + 200$, where $x$ is the number of phones, find $f(3)$.\n\n### Step 2: Evaluate and Interpret\n\n$f(3) = 25(3) + 200 = 275$\n\nInterpret the result in context: the monthly cost for 3 phones is 275 dollars.\n\nSimilarly, for a square with side length $x$, the area is $f(x) = x^2$. Evaluating $f(3.5)$ gives the area of a square with side length 3.5 units.",
             },
           },
         ],
@@ -266,7 +266,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Mixed Exercises\n\nThe mixed exercises section provides practice across all skills:\n\n- Determining whether tables, mappings, and graphs represent functions.\n- Evaluating functions with numerical and algebraic inputs, including combined expressions such as [g(-2) + 2], [f(0) - 7], and [5[f(d)]].\n- Working with real-world models: graphing linear relationships, finding function values, and solving for inputs given an output.\n- Reasoning about domain restrictions and finding the range when the domain is limited.\n- Constructing arguments about missing values and whether given relations are functions.\n- Writing explanations of how to determine whether a relation represents a function.\n- Finding a possible expression for [f(x)] given a composite input such as [f(3b - 1) = 9b - 1].",
+                "## Mixed Exercises\n\nThe mixed exercises section provides practice across all skills:\n\n- Determining whether tables, mappings, and graphs represent functions.\n- Evaluating functions with numerical and algebraic inputs, including combined expressions such as $g(-2) + 2$, $f(0) - 7$, and $5[f(d)]$.\n- Working with real-world models: graphing linear relationships, finding function values, and solving for inputs given an output.\n- Reasoning about domain restrictions and finding the range when the domain is limited.\n- Constructing arguments about missing values and whether given relations are functions.\n- Writing explanations of how to determine whether a relation represents a function.\n- Finding a possible expression for $f(x)$ given a composite input such as $f(3b - 1) = 9b - 1$.",
             },
           },
         ],
@@ -291,7 +291,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Key Terms\n\n- **Discrete function** — a function whose graph consists of distinct, unconnected points, typically because the domain is restricted to countable values.\n- **Continuous function** — a function whose graph is an unbroken curve or line, meaning it can be drawn without lifting the pencil.\n- **Linear function** — a function that can be written in the form [y = mx + b] and whose graph is a straight line with a constant rate of change.\n- **Nonlinear function** — a function whose graph is not a straight line and whose rate of change is not constant.",
+                "## Key Terms\n\n- **Discrete function** — a function whose graph consists of distinct, unconnected points, typically because the domain is restricted to countable values.\n- **Continuous function** — a function whose graph is an unbroken curve or line, meaning it can be drawn without lifting the pencil.\n- **Linear function** — a function that can be written in the form $y = mx + b$ and whose graph is a straight line with a constant rate of change.\n- **Nonlinear function** — a function whose graph is not a straight line and whose rate of change is not constant.",
             },
           },
         ],
@@ -323,7 +323,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Learn: Linear and Nonlinear Functions\n\nA function is linear if it has a constant rate of change and can be written in standard form or slope-intercept form. Nonlinear functions include quadratics, cubics, reciprocals, and other curves.\n\n### Key Concept: Recognizing Linearity\n\n- **From an equation:** Simplify to standard form. If all variable terms are degree 1 and there are no products of variables, the function is linear.\n- **From a graph:** The graph is a straight line.\n- **From a table:** The first differences (change in [y] over change in [x]) are constant.",
+                "## Learn: Linear and Nonlinear Functions\n\nA function is linear if it has a constant rate of change and can be written in standard form or slope-intercept form. Nonlinear functions include quadratics, cubics, reciprocals, and other curves.\n\n### Key Concept: Recognizing Linearity\n\n- **From an equation:** Simplify to standard form. If all variable terms are degree 1 and there are no products of variables, the function is linear.\n- **From a graph:** The graph is a straight line.\n- **From a table:** The first differences (change in $y$ over change in $x$) are constant.",
             },
           },
         ],
@@ -339,7 +339,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 1 — Classify Functions from Graphs\n\nExamine each graph and determine whether the function it represents is discrete, continuous, or neither. Explain your reasoning by describing the visual features of the graph.\n\n### Step 1: Inspect the Graph\n\nLook for whether the points are connected by a line or curve, whether they are isolated dots, or whether there are gaps or breaks.\n\n### Step 2: Classify and Justify\n\nState the classification and explain based on the visual evidence:\n\n- Discrete: isolated points only\n- Continuous: unbroken line or curve\n- Neither: gaps, jumps, or disconnected segments",
+                "## Example 1 — Classify Functions from Graphs\n\nSketch each graph. Decide whether the function is discrete, continuous, or neither. Explain which features of the graph you used.\n\n- **Graph A:** only the points $(1, 3)$, $(2, 5)$ and $(3, 7)$\n- **Graph B:** the line $y = 2x + 1$ for all real numbers $x$\n- **Graph C:** the line $y = x$ for $0 \\le x \\le 2$ and the line $y = x + 1$ for $3 \\le x \\le 5$\n\n### Step 1: Inspect the Graph\n\nLook for whether the points are connected by a line or curve, whether they are isolated dots, or whether there are gaps or breaks.\n\n### Step 2: Classify and Justify\n\nState the classification and explain based on the visual evidence:\n\n- Discrete: isolated points only\n- Continuous: unbroken line or curve\n- Neither: gaps, jumps, or disconnected segments\n\nGraph A is discrete. Graph B is continuous. Graph C is neither because it has a gap between $x = 2$ and $x = 3$.",
             },
           },
         ],
@@ -355,7 +355,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 2 — Classify Real-World Functions from Graphs\n\nGiven a graph that models a real-world situation, determine whether the function is discrete, continuous, or neither. Consider whether the quantities involved can take on any value in an interval or only specific, separate values.\n\n### Step 1: Interpret the Context\n\nRead the problem to identify what the variables represent (e.g., hours worked, cups of flour, hours of homework).\n\n### Step 2: Connect Context to Classification\n\n- Discrete: quantities that must be whole numbers or counted individually\n- Continuous: quantities that can take any value within a range, such as time or distance\n- Neither: situations that involve breaks or restrictions not captured by either category",
+                "## Example 2 — Classify Real-World Functions from Graphs\n\nGiven a graph that models a real-world situation, determine whether the function is discrete, continuous, or neither. Consider whether the quantities involved can take on any value in an interval or only specific, separate values. For example, Graph 1 shows the cost of 1, 2, 3 and 4 movie tickets. Graph 2 shows the distance a person walks at every time from 0 to 2 hours. Sketch both graphs.\n\n### Step 1: Interpret the Context\n\nRead the problem to identify what the variables represent (e.g., hours worked, cups of flour, hours of homework).\n\n### Step 2: Connect Context to Classification\n\n- Discrete: quantities that must be whole numbers or counted individually\n- Continuous: quantities that can take any value within a range, such as time or distance\n- Neither: situations that involve breaks or restrictions not captured by either category\n\nGraph 1 is discrete because you buy whole tickets. Graph 2 is continuous because time can take any value from 0 to 2 hours.",
             },
           },
         ],
@@ -371,7 +371,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 3 — Determine Linearity from Equations\n\nDetermine whether each equation represents a linear or nonlinear function. Simplify the equation by collecting like terms and checking the degree of each variable term.\n\n### Step 1: Simplify the Equation\n\nRearrange terms to isolate [y] or bring all terms to one side. Expand any squared expressions and simplify radicals when possible.\n\n\nFor example:\n$$\ny - \\frac{1}{x} = 11\n$$\n[y = 2x + 5]\n\n### Step 2: Identify the Degree\n\n- Linear: the highest power of any variable is 1, and variables are not multiplied together or in denominators.\n- Nonlinear: any variable has degree 2 or higher, variables appear in denominators, or variables are multiplied together.\n\nRepresentative forms:\n$$\n2y + \\frac{x}{3} = -6 \\quad \\text{(linear)}\n$$\n$$\ny = 3x^2 - x + 5 \\quad \\text{(nonlinear)}\n$$\n$$\ny = -x^3 + 2x \\quad \\text{(nonlinear)}\n$$",
+                "## Example 3 — Determine Linearity from Equations\n\nDetermine whether each equation represents a linear or nonlinear function. Simplify the equation by collecting like terms and checking the degree of each variable term.\n\n### Step 1: Simplify the Equation\n\nRearrange terms to isolate $y$ or bring all terms to one side. Expand any squared expressions and simplify radicals when possible.\n\n\nFor example:\n$$\ny - \\frac{1}{x} = 11\n$$\n$y = 2x + 5$\n\n### Step 2: Identify the Degree\n\n- Linear: the highest power of any variable is 1, and variables are not multiplied together or in denominators.\n- Nonlinear: any variable has degree 2 or higher, variables appear in denominators, or variables are multiplied together.\n\nRepresentative forms:\n$$\n2y + \\frac{x}{3} = -6 \\quad \\text{(linear)}\n$$\n$$\ny = 3x^2 - x + 5 \\quad \\text{(nonlinear)}\n$$\n$$\ny = -x^3 + 2x \\quad \\text{(nonlinear)}\n$$",
             },
           },
         ],
@@ -387,7 +387,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 4 — Determine Linearity from Graphs\n\nExamine each graph and determine whether the function it represents is linear or nonlinear. A linear graph is a single straight line; any curve indicates a nonlinear function.\n\n### Step 1: Examine the Shape\n\nLook at the overall shape of the graph. Is it a straight line, or does it curve?\n\n### Step 2: Classify\n\n- Linear: the graph is a straight line with a constant slope.\n- Nonlinear: the graph curves, changes direction, or is not a single straight line.",
+                "## Example 4 — Determine Linearity from Graphs\n\nSketch $y = 3x - 2$ and $y = x^2$. Decide whether each function is linear or nonlinear. A linear graph is a single straight line; any curve indicates a nonlinear function.\n\n### Step 1: Examine the Shape\n\nLook at the overall shape of the graph. Is it a straight line, or does it curve?\n\n### Step 2: Classify\n\n- Linear: the graph is a straight line with a constant slope.\n- Nonlinear: the graph curves, changes direction, or is not a single straight line.\n\nThe graph of $y = 3x - 2$ is a straight line, so the function is linear. The graph of $y = x^2$ curves, so the function is nonlinear.",
             },
           },
         ],
@@ -403,7 +403,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 5 — Determine Linearity from Tables\n\nGiven a table of values representing a real-world situation, determine whether the function is linear or nonlinear. If linear, graph the function.\n\n### Step 1: Calculate First Differences\n\nCompute the change in [y] for each constant change in [x]:\n$$\n\\frac{\\Delta y}{\\Delta x}\n$$\n\n### Step 2: Determine Linearity\n\n- Linear: the ratio $\\frac{\\Delta y}{\\Delta x}$ is constant for all pairs of consecutive points.\n- Nonlinear: the ratio changes from one interval to the next.\n\n### Step 3: Graph (if linear)\n\nPlot the points from the table. If the function is linear, the points will lie on a single straight line.",
+                "## Example 5 — Determine Linearity from Tables\n\nDetermine whether each function in the table is linear or nonlinear. If a function is linear, graph it.\n\n| Time (hours) | Rental cost (dollars) | Distance (km) |\n| ---: | ---: | ---: |\n| 0 | 5 | 0 |\n| 1 | 8 | 1 |\n| 2 | 11 | 4 |\n| 3 | 14 | 9 |\n\n### Step 1: Calculate First Differences\n\nCompute the change in $y$ for each constant change in $x$:\n$$\n\\frac{\\Delta y}{\\Delta x}\n$$\n\n### Step 2: Determine Linearity\n\n- Linear: the ratio $\\frac{\\Delta y}{\\Delta x}$ is constant for all pairs of consecutive points.\n- Nonlinear: the ratio changes from one interval to the next.\n\nThe rental cost changes by 3 each hour, so it is linear. The distance changes by 1, 3 and 5, so it is nonlinear.\n\n### Step 3: Graph (if linear)\n\nPlot the points from the table. If the function is linear, the points will lie on a single straight line.",
             },
           },
         ],
@@ -430,7 +430,7 @@ export const lessonsData = [
     slug: "module-3-lesson-4",
     title: "Intercepts of Graphs",
     description:
-      "Estimate the [x]- and [y]-intercepts of a function from its graph and describe where the function is positive and negative. Find and interpret intercepts in real-world contexts using graphs and tables. Solve linear and quadratic equations by graphing and check the solution. Find the zero of a linear function and explain what it means in the context of a situation.",
+      "Estimate the $x$- and $y$-intercepts of a function from its graph and describe where the function is positive and negative. Find and interpret intercepts in real-world contexts using graphs and tables. Solve linear and quadratic equations by graphing and check the solution. Find the zero of a linear function and explain what it means in the context of a situation.",
     orderIndex: 4,
     phases: [
       {
@@ -444,7 +444,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Key Terms\n\n- **[x]-intercept** — the point where a graph crosses the [x]-axis, where [y = 0]\n- **[y]-intercept** — the point where a graph crosses the [y]-axis, where [x = 0]\n- **Zero of a function** — the [x]-value for which [f(x) = 0]; corresponds to the [x]-intercept\n- **Positive function** — the graph lies above the [x]-axis on an interval\n- **Negative function** — the graph lies below the [x]-axis on an interval",
+                "## Key Terms\n\n- **$x$-intercept** — the point where a graph crosses the $x$-axis, where $y = 0$\n- **$y$-intercept** — the point where a graph crosses the $y$-axis, where $x = 0$\n- **Zero of a function** — the $x$-value for which $f(x) = 0$; corresponds to the $x$-intercept\n- **Positive function** — the graph lies above the $x$-axis on an interval\n- **Negative function** — the graph lies below the $x$-axis on an interval",
             },
           },
         ],
@@ -460,7 +460,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Learn: Intercepts of a Function\n\nThe intercepts of a function are the points where its graph crosses the axes. These values are often the most meaningful in real-world situations because they represent starting amounts or the point at which a quantity reaches zero.\n\n### Key Concept: Finding Intercepts\n\n- To find the [x]-intercept, set [y = 0] and solve for [x]\n- To find the [y]-intercept, set [x = 0] and solve for [y]\n- On a graph, the [x]-intercept is where the curve crosses the horizontal axis; the [y]-intercept is where it crosses the vertical axis",
+                "## Learn: Intercepts of a Function\n\nThe intercepts of a function are the points where its graph crosses the axes. These values are often the most meaningful in real-world situations because they represent starting amounts or the point at which a quantity reaches zero.\n\n### Key Concept: Finding Intercepts\n\n- To find the $x$-intercept, set $y = 0$ and solve for $x$\n- To find the $y$-intercept, set $x = 0$ and solve for $y$\n- On a graph, the $x$-intercept is where the curve crosses the horizontal axis; the $y$-intercept is where it crosses the vertical axis",
             },
           },
         ],
@@ -476,7 +476,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Examples 1 and 2 — Estimate Intercepts from a Graph\n\nGiven the graph of a function, estimate the coordinates of the [x]- and [y]-intercepts, then describe the intervals where the function is positive and where it is negative.\n\n### Step 1: Locate the [x]-intercept\n\nFind where the graph crosses the [x]-axis. Read the [x]-coordinate of that point.\n\n$$\ny = 0 \\text{ at the } x\\text{-intercept}\n$$\n\n### Step 2: Locate the [y]-intercept\n\nFind where the graph crosses the [y]-axis. Read the [y]-coordinate of that point.\n\n$$\nx = 0 \\text{ at the } y\\text{-intercept}\n$$\n\n\n### Step 3: Identify Positive and Negative Intervals\n\nDetermine where the graph lies above the [x]-axis (function is positive) and where it lies below the [x]-axis (function is negative).",
+                "## Examples 1 and 2 — Estimate Intercepts from a Graph\n\nPlot $(0, -6)$ and $(3, 0)$ and draw the line through them. For this graph, find the coordinates of the $x$- and $y$-intercepts, then describe the intervals where the function is positive and where it is negative.\n\n### Step 1: Locate the $x$-intercept\n\nFind where the graph crosses the $x$-axis. Read the $x$-coordinate of that point.\n\n$$\ny = 0 \\text{ at the } x\\text{-intercept}\n$$\n\n### Step 2: Locate the $y$-intercept\n\nFind where the graph crosses the $y$-axis. Read the $y$-coordinate of that point.\n\n$$\nx = 0 \\text{ at the } y\\text{-intercept}\n$$\n\n\n### Step 3: Identify Positive and Negative Intervals\n\nDetermine where the graph lies above the $x$-axis (function is positive) and where it lies below the $x$-axis (function is negative).\n\nThis line crosses the $x$-axis at $(3, 0)$ and the $y$-axis at $(0, -6)$. The function is negative for $x < 3$ and positive for $x > 3$.",
             },
           },
         ],
@@ -492,7 +492,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 3 — Interpret Intercepts in Context\n\nGiven a real-world graph (such as the height of a football after being kicked, or earnings over time), estimate the [x]- and [y]-intercepts, identify where the function is positive and negative, and interpret each value in the context of the situation.\n\n### Step 1: Estimate Intercepts from the Graph\n\nRead the [x]-intercept and [y]-intercept from the labeled axes.\n\n### Step 2: Identify Positive and Negative Intervals\n\nNote where the graph is above or below the [x]-axis.\n\n### Step 3: Interpret in Context\n\nDescribe what each intercept means for the real-world quantity being modeled. For example, the [y]-intercept may represent an initial height or starting amount, and the [x]-intercept may represent when a quantity reaches zero.",
+                "## Example 3 — Interpret Intercepts in Context\n\nGiven a real-world graph (such as the height of a football after being kicked, or earnings over time), estimate the $x$- and $y$-intercepts, identify where the function is positive and negative, and interpret each value in the context of the situation.\n\n### Step 1: Estimate Intercepts from the Graph\n\nRead the $x$-intercept and $y$-intercept from the labeled axes. For example, a class starts a fundraiser with a debt of 60 dollars. It earns 20 dollars each hour. The line passes through $(0, -60)$ and $(3, 0)$.\n\n### Step 2: Identify Positive and Negative Intervals\n\nNote where the graph is above or below the $x$-axis. The balance is negative before 3 hours and positive after 3 hours.\n\n### Step 3: Interpret in Context\n\nDescribe what each intercept means for the real-world quantity being modeled. For example, the $y$-intercept may represent an initial height or starting amount, and the $x$-intercept may represent when a quantity reaches zero. In the fundraiser, the class starts 60 dollars in debt. After 3 hours, the balance is zero.",
             },
           },
         ],
@@ -508,7 +508,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 4 — Find and Interpret Intercepts from a Table\n\nGiven a table that models a real-world linear relationship (such as a climber's height decreasing over time, or a loan balance decreasing with each payment), find the intercepts and describe what they mean in context.\n\n### Step 1: Find the [y]-intercept\n\nLook for the entry where [x = 0], or extend the pattern backward to the starting value.\n\n### Step 2: Find the [x]-intercept\n\nDetermine the [x]-value that makes the output equal to zero. This may require extending the table or using the rate of change.\n\n### Step 3: Interpret the Intercepts\n\nExplain what each intercept represents. For example:\n\n$$\n\\text{Starting height} = 182.5 \\text{ m}, \\quad \\text{Starting debt} = \\$1950\n$$",
+                "## Example 4 — Find and Interpret Intercepts from a Table\n\nEach table models a linear relationship. Find the intercepts and describe what they mean in context.\n\n| Time (min) | Climber's height (m) |\n| ---: | ---: |\n| 0 | 182.5 |\n| 10 | 157.5 |\n| 20 | 132.5 |\n\n| Payments made | Loan balance (dollars) |\n| ---: | ---: |\n| 1 | 1800 |\n| 2 | 1650 |\n| 3 | 1500 |\n\n### Step 1: Find the $y$-intercept\n\nLook for the entry where $x = 0$, or extend the pattern backward to the starting value. The climber starts at 182.5 m. The loan balance falls 150 dollars with each payment, so it starts at 1800 + 150 = 1950 dollars.\n\n### Step 2: Find the $x$-intercept\n\nDetermine the $x$-value that makes the output equal to zero. This may require extending the table or using the rate of change. The climber goes down 2.5 m each minute and reaches zero after $182.5 \\div 2.5 = 73$ minutes. The loan reaches zero after $1950 \\div 150 = 13$ payments.\n\n### Step 3: Interpret the Intercepts\n\nExplain what each intercept represents. For example:\n\n$$\n\\text{Starting height} = 182.5 \\text{ m}, \\quad \\text{Starting debt} = \\$1950\n$$",
             },
           },
         ],
@@ -524,7 +524,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Examples 5, 6, and 7 — Solve Equations by Graphing\n\nSolve an equation by graphing each side as a separate function and finding the [x]-coordinate of the intersection point. Check the solution by substituting back into the original equation.\n\n### Step 1: Rewrite Each Side as a Function\n\nLet [y] equal the left side and [y] equal the right side. For example, rewrite [2x - 3 = 3] as:\n\n$$\ny = 2x - 3 \\quad \\text{and} \\quad y = 3\n$$\n\n### Step 2: Graph Both Functions\n\nGraph each function on the same coordinate plane. For linear equations, this is a line and a horizontal line. For quadratic equations, graph the parabola and the line.\n\n\nRepresentative forms include:\n\n[2x - 3 = 3]\n$$\n4 = \\frac{1}{2}x + 5\n$$\n[x^2 = 6x - 8]\n[x^2 + x = 6]\n\n### Step 3: Find the Intersection\n\nThe [x]-coordinate(s) of the intersection point(s) give the solution(s) to the equation.\n\n### Step 4: Check for Special Cases\n\nSome equations have no solution, which appears as parallel lines that never intersect:\n\n[-4x + 2 = -4x + 1]\n[3x - 5 = 3x - 3]\n\n### Step 5: Check the Solution\n\nSubstitute the [x]-value back into the original equation to verify.",
+                "## Examples 5, 6, and 7 — Solve Equations by Graphing\n\nSolve an equation by graphing each side as a separate function and finding the $x$-coordinate of the intersection point. Check the solution by substituting back into the original equation.\n\n### Step 1: Rewrite Each Side as a Function\n\nLet $y$ equal the left side and $y$ equal the right side. For example, rewrite $2x - 3 = 3$ as:\n\n$$\ny = 2x - 3 \\quad \\text{and} \\quad y = 3\n$$\n\n### Step 2: Graph Both Functions\n\nGraph each function on the same coordinate plane. For linear equations, this is a line and a horizontal line. For quadratic equations, graph the parabola and the line.\n\n\nRepresentative forms include:\n\n$2x - 3 = 3$\n$$\n4 = \\frac{1}{2}x + 5\n$$\n$$\nx^2 = 6x - 8\n$$\n$$\nx^2 + x = 6\n$$\n\n### Step 3: Find the Intersection\n\nThe $x$-coordinate(s) of the intersection point(s) give the solution(s) to the equation.\n\n### Step 4: Check for Special Cases\n\nSome equations have no solution, which appears as parallel lines that never intersect:\n\n$$\n-4x + 2 = -4x + 1\n$$\n$$\n3x - 5 = 3x - 3\n$$\n\n### Step 5: Check the Solution\n\nSubstitute the $x$-value back into the original equation to verify.",
             },
           },
         ],
@@ -540,7 +540,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 8 — Find and Interpret the Zero of a Function\n\nGiven a linear function that models a real-world situation (such as money left after mailing invitations, or ribbon left after tying gift bags), find the zero of the function and describe what it means in context.\n\n### Step 1: Set the Function Equal to Zero\n\nThe zero occurs where the output equals zero:\n\n[m = 50 - 1.25w = 0]\n[r = 24 - 0.75g = 0]\n\n### Step 2: Solve for the Input Variable\n\nSolve the equation to find the value of the independent variable.\n\n### Step 3: Interpret the Zero\n\nDescribe what the zero represents in the situation. For example, it is the number of items that can be purchased or used before the remaining amount reaches zero.",
+                "## Example 8 — Find and Interpret the Zero of a Function\n\nGiven a linear function that models a real-world situation (such as money left after mailing invitations, or ribbon left after tying gift bags), find the zero of the function and describe what it means in context.\n\n### Step 1: Set the Function Equal to Zero\n\nThe zero occurs where the output equals zero:\n\n$$\nm = 50 - 1.25w = 0\n$$\n$$\nr = 24 - 0.75g = 0\n$$\n\n### Step 2: Solve for the Input Variable\n\nSolve the equation to find the value of the independent variable.\n\n### Step 3: Interpret the Zero\n\nDescribe what the zero represents in the situation. For example, it is the number of items that can be purchased or used before the remaining amount reaches zero.",
             },
           },
         ],
@@ -556,7 +556,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Mixed Exercises\n\nThe mixed exercises section provides cumulative practice across all skills from the lesson. Problems include:\n\n- Estimating [x]- and [y]-intercepts from graphs and describing positive and negative intervals\n- Interpreting intercepts in real-world contexts from graphs (such as a bird's height compared to sea level)\n- Solving equations by graphing and then finding the [x]- and [y]-intercepts of the related functions, including:\n[3x + 1 = -5]\n[9x - 7 = -6x + 8]\n- Analyzing whether linear equations sometimes, always, or never have [x]- and [y]-intercepts and justifying the argument\n- Writing a description of how to find intercepts by graphing and by using tables\n- Creating an original word problem for a given linear function, finding its zero, and interpreting the result\n- Describing the steps to solve a multi-step equation by graphing and explaining how to check the solution",
+                "## Mixed Exercises\n\nThe mixed exercises section provides cumulative practice across all skills from the lesson. Problems include:\n\n- Estimating $x$- and $y$-intercepts from graphs and describing positive and negative intervals\n- Interpreting intercepts in real-world contexts from graphs (such as a bird's height compared to sea level)\n- Solving equations by graphing and then finding the $x$- and $y$-intercepts of the related functions, including:\n$$\n3x + 1 = -5\n$$\n$$\n9x - 7 = -6x + 8\n$$\n- Analyzing whether linear equations sometimes, always, or never have $x$- and $y$-intercepts and justifying the argument\n- Writing a description of how to find intercepts by graphing and by using tables\n- Creating an original word problem for a given linear function, finding its zero, and interpreting the result\n- Describing the steps to solve a multi-step equation by graphing and explaining how to check the solution",
             },
           },
         ],
@@ -581,7 +581,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                '## Key Terms\n\n- **Line symmetry** — A graph has line symmetry if it can be reflected across a vertical line (often the [y]-axis) and map onto itself.\n- **Increasing** — A function is increasing on an interval if, as [x] increases, [f(x)] also increases (the graph rises from left to right).\n- **Decreasing** — A function is decreasing on an interval if, as [x] increases, [f(x)] decreases (the graph falls from left to right).\n- **Relative maximum** — A point on the graph where the function changes from increasing to decreasing, forming a "peak."\n- **Relative minimum** — A point on the graph where the function changes from decreasing to increasing, forming a "valley."\n- **End behavior** — The direction the graph tends as [x] approaches $+\\infty$ or $-\\infty$.',
+                '## Key Terms\n\n- **Line symmetry** — A graph has line symmetry if it can be reflected across a vertical line (often the $y$-axis) and map onto itself.\n- **Increasing** — A function is increasing on an interval if, as $x$ increases, $f(x)$ also increases (the graph rises from left to right).\n- **Decreasing** — A function is decreasing on an interval if, as $x$ increases, $f(x)$ decreases (the graph falls from left to right).\n- **Relative maximum** — A point on the graph where the function changes from increasing to decreasing, forming a "peak."\n- **Relative minimum** — A point on the graph where the function changes from decreasing to increasing, forming a "valley."\n- **End behavior** — The direction the graph tends as $x$ approaches $+\\infty$ or $-\\infty$.',
             },
           },
         ],
@@ -597,7 +597,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Learn: Symmetry of Graphs\n\nA function's graph may be symmetric with respect to a vertical line. The most common type is symmetry about the [y]-axis, where [f(-x) = f(x)] for all [x] in the domain. When a graph has this symmetry, the left side mirrors the right side.\n\n### Key Concept: Identifying Symmetry\n\n- Visually inspect whether the left and right halves of the graph are mirror images across a vertical line.\n- If the graph is symmetric about [x = 0], then [f(-a) = f(a)] for any value [a].\n- Explain your conclusion by naming the line of symmetry or stating that no line symmetry exists.",
+                "## Learn: Symmetry of Graphs\n\nA function's graph may be symmetric with respect to a vertical line. The most common type is symmetry about the $y$-axis, where $f(-x) = f(x)$ for all $x$ in the domain. When a graph has this symmetry, the left side mirrors the right side.\n\n### Key Concept: Identifying Symmetry\n\n- Visually inspect whether the left and right halves of the graph are mirror images across a vertical line.\n- If the graph is symmetric about $x = 0$, then $f(-a) = f(a)$ for any value $a$.\n- Explain your conclusion by naming the line of symmetry or stating that no line symmetry exists.",
             },
           },
         ],
@@ -613,7 +613,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 1 — Determine Line Symmetry\n\nExamine each graph and decide whether it has line symmetry. If it does, state the line of symmetry and explain why.\n\n### Step 1: Visually Inspect the Graph\n\nLook at the left and right sides of the curve relative to a vertical line (often the [y]-axis).\n\n### Step 2: State and Justify Your Conclusion\n\nFor a graph symmetric about the [y]-axis:\n[f(-x) = f(x)]\n\nIf no mirror image exists across any vertical line, state that there is no line symmetry.",
+                "## Example 1 — Determine Line Symmetry\n\nSketch $f(x) = x^2$ and $g(x) = x + 1$. Decide whether each graph has a vertical line of symmetry. If it does, state the line of symmetry and explain why.\n\n### Step 1: Visually Inspect the Graph\n\nLook at the left and right sides of the curve relative to a vertical line (often the $y$-axis).\n\n### Step 2: State and Justify Your Conclusion\n\nFor a graph symmetric about the $y$-axis:\n$f(-x) = f(x)$\n\nIf no mirror image exists across any vertical line, state that there is no line symmetry.\n\nThe graph of $f(x) = x^2$ is symmetric about the $y$-axis. For example, $f(-2) = f(2) = 4$. The graph of $g(x) = x + 1$ has no vertical line of symmetry because it always rises.",
             },
           },
         ],
@@ -645,7 +645,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Learn: Increasing and Decreasing Intervals\n\nA function can be described as increasing, decreasing, or constant over specific intervals of [x]. These intervals are read from left to right along the [x]-axis.\n\n\n### Key Concept: Reading Direction\n\n- **Increasing:** The graph rises as you move from left to right.\n- **Decreasing:** The graph falls as you move from left to right.\n- State intervals using open interval notation (or inequalities) based on the [x]-values.",
+                "## Learn: Increasing and Decreasing Intervals\n\nA function can be described as increasing, decreasing, or constant over specific intervals of $x$. These intervals are read from left to right along the $x$-axis.\n\n\n### Key Concept: Reading Direction\n\n- **Increasing:** The graph rises as you move from left to right.\n- **Decreasing:** The graph falls as you move from left to right.\n- State intervals using open interval notation (or inequalities) based on the $x$-values.",
             },
           },
         ],
@@ -661,7 +661,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 3 — Determine Where [f(x)] Is Increasing and/or Decreasing\n\nFor each graphed function, identify the [x]-intervals where the function is increasing and where it is decreasing.\n\n### Step 1: Trace the Graph Left to Right\n\nStarting at the leftmost point, observe whether the [y]-values are going up or down.\n\n### Step 2: Record the Intervals\n\nWrite the intervals using [x]-values. For example:\n$$\n\\text{Increasing on } (-\\infty, 0); \\quad \\text{Decreasing on } (0, \\infty)\n$$",
+                "## Example 3 — Determine Where $f(x)$ Is Increasing and/or Decreasing\n\nSketch $f(x) = -x^2$. Identify the $x$-intervals where the function is increasing and where it is decreasing.\n\n### Step 1: Trace the Graph Left to Right\n\nStarting at the leftmost point, observe whether the $y$-values are going up or down.\n\n### Step 2: Record the Intervals\n\nWrite the intervals using $x$-values. For this function:\n$$\n\\text{Increasing on } (-\\infty, 0); \\quad \\text{Decreasing on } (0, \\infty)\n$$",
             },
           },
         ],
@@ -677,7 +677,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Learn: Extrema of a Function\n\nExtrema are the high and low points on a graph. A **relative maximum** is a point higher than all nearby points; a **relative minimum** is lower than all nearby points.\n\n### Key Concept: Identifying Extrema\n\n- A relative maximum occurs where the function changes from increasing to decreasing.\n- A relative minimum occurs where the function changes from decreasing to increasing.\n- Read the coordinates [(x, y)] of each extremum from the graph.",
+                "## Learn: Extrema of a Function\n\nExtrema are the high and low points on a graph. A **relative maximum** is a point higher than all nearby points; a **relative minimum** is lower than all nearby points.\n\n### Key Concept: Identifying Extrema\n\n- A relative maximum occurs where the function changes from increasing to decreasing.\n- A relative minimum occurs where the function changes from decreasing to increasing.\n- Read the coordinates $(x, y)$ of each extremum from the graph.",
             },
           },
         ],
@@ -693,7 +693,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                '## Example 4 — Determine Extrema\n\nFor each graphed function, locate all relative maxima and relative minima. State the coordinates of each point.\n\n### Step 1: Locate Turning Points\n\nFind the "peaks" (relative maxima) and "valleys" (relative minima) on the graph.\n\n### Step 2: Identify and Label Each Point\n\nState the coordinates and classify each. For example:\n$$\n\\text{Relative maximum at } (-1, 4)\n$$\n$$\n\\text{Relative minimum at } (2, -3)\n$$',
+                '## Example 4 — Determine Extrema\n\nSketch a curve that rises to $(-1, 4)$, falls to $(2, -3)$ and then rises again. Locate all relative maxima and relative minima. State the coordinates of each point.\n\n### Step 1: Locate Turning Points\n\nFind the "peaks" (relative maxima) and "valleys" (relative minima) on the graph.\n\n### Step 2: Identify and Label Each Point\n\nState the coordinates and classify each. For this curve:\n$$\n\\text{Relative maximum at } (-1, 4)\n$$\n$$\n\\text{Relative minimum at } (2, -3)\n$$',
             },
           },
         ],
@@ -709,7 +709,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 5 — Interpret Extrema in Context\n\nUse the concept of extrema to analyze real-world graphs and explain what each point means in the given situation.\n\n### Step 1: Locate the Given Point on the Graph\n\nIdentify the coordinates of the marked point (e.g., point [A] on a golf-ball-height graph).\n\n### Step 2: Classify the Point\n\nDecide whether the point is a relative maximum, relative minimum, or neither by examining the behavior of the graph around it.\n\n### Step 3: Describe the Meaning in Context\n\nExplain what the value represents. For a golf ball height graph:\n$$\n\\text{Relative maximum at point } A \\text{ means the ball reaches its highest height at that distance from the tee.}\n$$\n\nFor a rollercoaster height graph, each labeled point ([B], [C], [D], [F]) is classified and interpreted similarly.",
+                "## Example 5 — Interpret Extrema in Context\n\nUse the concept of extrema to analyze real-world graphs and explain what each point means in the given situation.\n\n### Step 1: Locate the Given Point on the Graph\n\nIdentify the coordinates of the marked point (for example, the highest point $A(120, 25)$ on a graph of a golf ball's height in meters at each distance in meters from the tee).\n\n### Step 2: Classify the Point\n\nDecide whether the point is a relative maximum, relative minimum, or neither by examining the behavior of the graph around it.\n\n### Step 3: Describe the Meaning in Context\n\nExplain what the value represents. For a golf ball height graph:\n$$\n\\text{Relative maximum at point } A \\text{ means the ball reaches its highest height at that distance from the tee.}\n$$\n\nA roller coaster graph shows height in meters after a time in seconds. The car climbs to $B(10, 40)$, drops to $C(25, 8)$ and climbs to $D(40, 30)$. It passes $F(45, 18)$ on the way down. Points $B$ and $D$ are relative maxima. Point $C$ is a relative minimum. Point $F$ is neither.",
             },
           },
         ],
@@ -725,7 +725,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Learn: End Behavior\n\nEnd behavior describes what happens to [f(x)] as [x] becomes very large in the positive or negative direction.\n\n### Key Concept: Describing End Behavior\n\n- As $x \\to +\\infty$, observe whether $f(x) \\to +\\infty$, $f(x) \\to -\\infty$, or $f(x) \\to k$ (some constant).\n- As $x \\to -\\infty$, observe the same.\n- Write the end behavior using arrow notation or limit-style statements.",
+                "## Learn: End Behavior\n\nEnd behavior describes what happens to $f(x)$ as $x$ becomes very large in the positive or negative direction.\n\n### Key Concept: Describing End Behavior\n\n- As $x \\to +\\infty$, observe whether $f(x) \\to +\\infty$, $f(x) \\to -\\infty$, or $f(x) \\to k$ (some constant).\n- As $x \\to -\\infty$, observe the same.\n- Write the end behavior using arrow notation or limit-style statements.",
             },
           },
         ],
@@ -741,7 +741,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Examples 6 and 7 — Determine End Behavior\n\nFor each graphed function, describe the end behavior as [x] approaches $+\\infty$ and as [x] approaches $-\\infty$.\n\n### Step 1: Examine the Right Side of the Graph\n\nAs [x] gets larger (moves to the right), determine whether the graph rises or falls.\n$$\nx \\to +\\infty\n$$\n\n### Step 2: Examine the Left Side of the Graph\n\nAs [x] gets smaller (moves to the left), determine whether the graph rises or falls.\n$$\nx \\to -\\infty\n$$\n\n### Step 3: Summarize\n\nWrite the complete end behavior. For example:\n$$\n\\text{As } x \\to +\\infty, \\; f(x) \\to +\\infty\n$$\n$$\n\\text{As } x \\to -\\infty, \\; f(x) \\to -\\infty\n$$",
+                "## Examples 6 and 7 — Determine End Behavior\n\nSketch $f(x) = 2x + 1$. Describe the end behavior as $x$ approaches $+\\infty$ and as $x$ approaches $-\\infty$.\n\n### Step 1: Examine the Right Side of the Graph\n\nAs $x$ gets larger (moves to the right), determine whether the graph rises or falls.\n$$\nx \\to +\\infty\n$$\n\n### Step 2: Examine the Left Side of the Graph\n\nAs $x$ gets smaller (moves to the left), determine whether the graph rises or falls.\n$$\nx \\to -\\infty\n$$\n\n### Step 3: Summarize\n\nWrite the complete end behavior. For this function:\n$$\n\\text{As } x \\to +\\infty, \\; f(x) \\to +\\infty\n$$\n$$\n\\text{As } x \\to -\\infty, \\; f(x) \\to -\\infty\n$$",
             },
           },
         ],
@@ -782,7 +782,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Key Terms\n\n- **[x]-intercept** — The point where the graph crosses the [x]-axis; the input value for which the output is zero.\n- **[y]-intercept** — The point where the graph crosses the [y]-axis; the output value when the input is zero.\n- **Linear function** — A function whose graph is a straight line and has a constant rate of change.\n- **Nonlinear function** — A function whose graph is not a straight line and may have curves or turning points.\n- **Increasing** — The function values rise as the input values increase.\n- **Decreasing** — The function values fall as the input values increase.\n- **Relative maximum** — A point where the function changes from increasing to decreasing, forming a local high point.\n- **Relative minimum** — A point where the function changes from decreasing to increasing, forming a local low point.\n- **End behavior** — A description of what happens to the function values as the input approaches positive or negative infinity.\n- **Symmetry** — A property where one part of the graph mirrors another part across a line or point.\n- **Revenue** — The total income generated from selling a number of items.\n- **Cost** — The total amount spent to produce or acquire items, including fixed and variable costs.\n- **Profit** — The amount remaining when total cost is subtracted from total revenue.\n- **Break-even point** — The point where revenue equals cost, resulting in zero profit.",
+                "## Key Terms\n\n- **$x$-intercept** — The point where the graph crosses the $x$-axis; the input value for which the output is zero.\n- **$y$-intercept** — The point where the graph crosses the $y$-axis; the output value when the input is zero.\n- **Linear function** — A function whose graph is a straight line and has a constant rate of change.\n- **Nonlinear function** — A function whose graph is not a straight line and may have curves or turning points.\n- **Increasing** — The function values rise as the input values increase.\n- **Decreasing** — The function values fall as the input values increase.\n- **Relative maximum** — A point where the function changes from increasing to decreasing, forming a local high point.\n- **Relative minimum** — A point where the function changes from decreasing to increasing, forming a local low point.\n- **End behavior** — A description of what happens to the function values as the input approaches positive or negative infinity.\n- **Symmetry** — A property where one part of the graph mirrors another part across a line or point.\n- **Revenue** — The total income generated from selling a number of items.\n- **Cost** — The total amount spent to produce or acquire items, including fixed and variable costs.\n- **Profit** — The amount remaining when total cost is subtracted from total revenue.\n- **Break-even point** — The point where revenue equals cost, resulting in zero profit.",
             },
           },
         ],
@@ -798,7 +798,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Learn: Key Features of Functions\n\nFunctions can be described and sketched by analyzing their key features. Recognizing whether a function is linear or nonlinear is the first step. Linear functions have straight-line graphs and constant rates of change, while nonlinear functions may curve and have turning points.\n\n### Key Concept: Describing a Function's Graph\n\n- **Intercepts:** Locate where the graph crosses the axes. The [y]-intercept is at [(0, b)] and the [x]-intercept is where [y = 0].\n- **Intervals:** Determine where the function is positive ([y > 0]) or negative ([y < 0]), and where it is increasing or decreasing.\n- **Extrema:** Identify any relative maximum or minimum points.\n- **End Behavior:** Describe what happens to [y] as $x \\to \\infty$ or $x \\to -\\infty$.\n- **Symmetry:** Note whether the graph is symmetric about a vertical line or the origin.",
+                "## Learn: Key Features of Functions\n\nFunctions can be described and sketched by analyzing their key features. Recognizing whether a function is linear or nonlinear is the first step. Linear functions have straight-line graphs and constant rates of change, while nonlinear functions may curve and have turning points.\n\n### Key Concept: Describing a Function's Graph\n\n- **Intercepts:** Locate where the graph crosses the axes. The $y$-intercept is at $(0, b)$ and the $x$-intercept is where $y = 0$.\n- **Intervals:** Determine where the function is positive ($y > 0$) or negative ($y < 0$), and where it is increasing or decreasing.\n- **Extrema:** Identify any relative maximum or minimum points.\n- **End Behavior:** Describe what happens to $y$ as $x \\to \\infty$ or $x \\to -\\infty$.\n- **Symmetry:** Note whether the graph is symmetric about a vertical line or the origin.",
             },
           },
         ],
@@ -814,7 +814,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Learn: Modeling with Functions\n\nReal-world situations can be represented by functions. By translating words into mathematical expressions, you can sketch graphs, compare trends, and make predictions.\n\n### Key Concept: Writing Functions from Context\n\n- Identify the independent and dependent variables.\n- Determine whether the relationship is linear (constant rate) or nonlinear.\n- Write an equation using appropriate formulas, such as [y = mx + b] for linear situations.\n- Use the function to calculate specific values, sketch a graph, and interpret key features in context.",
+                "## Learn: Modeling with Functions\n\nReal-world situations can be represented by functions. By translating words into mathematical expressions, you can sketch graphs, compare trends, and make predictions.\n\n### Key Concept: Writing Functions from Context\n\n- Identify the independent and dependent variables.\n- Determine whether the relationship is linear (constant rate) or nonlinear.\n- Write an equation using appropriate formulas, such as $y = mx + b$ for linear situations.\n- Use the function to calculate specific values, sketch a graph, and interpret key features in context.",
             },
           },
         ],
@@ -830,7 +830,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 1 — Sketch Linear Functions from Verbal Descriptions\n\nSketch a graph that models a real-world linear relationship by using the given key features.\n\n### Step 1: Identify the Function Type and Intercept\n\nDetermine whether the relationship is linear or nonlinear. For a linear situation, note the [y]-intercept. For example, a savings account starts with an initial amount:\n\n$$\n\\text{y-intercept} = 1400\n$$\n\n### Step 2: Determine Direction and Sign\n\nDecide whether the function is increasing or decreasing and whether the outputs are positive or negative for the relevant domain. For time greater than zero, the amount saved increases:\n\n$$\n\\text{Increasing for } x > 0\n$$\n\n### Step 3: Sketch the Graph\n\nDraw a straight line that passes through the [y]-intercept and continues in the correct direction. Label the axes and indicate the scale. State the end behavior:\n\n$$\n\\text{As } x \\to \\infty,\\; y \\to \\infty\n$$",
+                "## Example 1 — Sketch Linear Functions from Verbal Descriptions\n\nSketch a graph that models a real-world linear relationship by using the given key features.\n\n### Step 1: Identify the Function Type and Intercept\n\nDetermine whether the relationship is linear or nonlinear. For a linear situation, note the $y$-intercept. For example, a savings account starts with an initial amount:\n\n$$\n\\text{y-intercept} = 1400\n$$\n\n### Step 2: Determine Direction and Sign\n\nDecide whether the function is increasing or decreasing and whether the outputs are positive or negative for the relevant domain. For time greater than zero, the amount saved increases:\n\n$$\n\\text{Increasing for } x > 0\n$$\n\n### Step 3: Sketch the Graph\n\nDraw a straight line that passes through the $y$-intercept and continues in the correct direction. Label the axes and indicate the scale. State the end behavior:\n\n$$\n\\text{As } x \\to \\infty,\\; y \\to \\infty\n$$",
             },
           },
         ],
@@ -846,7 +846,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 2 — Sketch Nonlinear Functions and Interpret Key Features\n\nSketch a nonlinear graph from a verbal description and interpret intercepts, intervals of increase and decrease, relative extrema, end behavior, and symmetry.\n\n### Step 1: Identify the Shape and Intercepts\n\nRecognize that the situation is nonlinear. A football's height over time is a parabolic curve. Note any intercepts:\n\n$$\n\\text{y-intercept at } (0, 0)\n$$\n\n### Step 2: Locate the Turning Point and Intervals\n\nFind the relative maximum and the intervals where the function is increasing or decreasing. For the football:\n\n$$\n\\text{Relative maximum at } (2, 9)\n$$\n\n$$\n\\text{Increasing for } x < 2,\\quad \\text{Decreasing for } x > 2\n$$\n\n### Step 3: Describe Sign, Symmetry, and End Behavior\n\nState where the outputs are positive or negative, describe any symmetry, and give the end behavior. The height is positive while the ball is in the air:\n\n\n$$\n\\text{Positive for } 0 < x < 5\n$$\n\n$$\n\\text{Symmetry about } x = 2\n$$\n\n$$\n\\text{As } x \\to \\infty,\\; y \\to -\\infty\n$$",
+                "## Example 2 — Sketch Nonlinear Functions and Interpret Key Features\n\nSketch a nonlinear graph from a verbal description and interpret intercepts, intervals of increase and decrease, relative extrema, end behavior, and symmetry.\n\n### Step 1: Identify the Shape and Intercepts\n\nRecognize that the situation is nonlinear. A football's height over time is a parabolic curve. Note any intercepts:\n\n$$\n\\text{y-intercept at } (0, 0)\n$$\n\n### Step 2: Locate the Turning Point and Intervals\n\nFind the relative maximum and the intervals where the function is increasing or decreasing. For the football:\n\n$$\n\\text{Relative maximum at } (2, 9)\n$$\n\n$$\n\\text{Increasing for } x < 2,\\quad \\text{Decreasing for } x > 2\n$$\n\n### Step 3: Describe Sign, Symmetry, and End Behavior\n\nState where the outputs are positive or negative, describe any symmetry, and give the end behavior. The graph is symmetric about $x = 2$ and starts at $(0, 0)$, so the other intercept is $(4, 0)$. The height is positive while the ball is in the air:\n\n\n$$\n\\text{Positive for } 0 < x < 4\n$$\n\n$$\n\\text{Symmetry about } x = 2\n$$\n\n$$\n\\text{As } x \\to \\infty,\\; y \\to -\\infty\n$$",
             },
           },
         ],
@@ -862,7 +862,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 3 — Sketch and Interpret Real-World Data Trends\n\nSketch a graph that models survey or poll data over time, then interpret intercepts, extrema, intervals of increase and decrease, and end behavior.\n\n### Step 1: Plot the Initial Value\n\nUse the given [y]-intercept to anchor the graph. For example, a poll shows about 60 people responded yes at the start:\n\n[(0, 60)]\n\n### Step 2: Trace the Trend\n\nDetermine whether the function increases, decreases, or changes direction over the domain. Some polls rise steadily:\n\n$$\n\\text{Increasing for all } x > 0\n$$\n\nOthers may rise, fall, and rise again, producing a relative maximum and minimum:\n\n$$\n\\text{Relative maximum at } (10, 39)\n$$\n\n\n$$\n\\text{Relative minimum at } (65, 31)\n$$\n\n\n### Step 3: Interpret the End Behavior\n\n\nDescribe what happens as time continues. Because the data represent people, the output is bounded by the survey size:\n\n$$\n\\text{As } x \\to \\infty,\\; y \\text{ increases toward the maximum surveyed.}\n$$",
+                "## Example 3 — Sketch and Interpret Real-World Data Trends\n\nSketch a graph that models survey or poll data over time, then interpret intercepts, extrema, intervals of increase and decrease, and end behavior.\n\n### Step 1: Plot the Initial Value\n\nUse the given $y$-intercept to anchor the graph. For example, a poll shows about 60 people responded yes at the start:\n\n$(0, 60)$\n\n### Step 2: Trace the Trend\n\nDetermine whether the function increases, decreases, or changes direction over the domain. Some polls rise steadily:\n\n$$\n\\text{Increasing for all } x > 0\n$$\n\nOthers may rise, fall, and rise again, producing a relative maximum and minimum:\n\n$$\n\\text{Relative maximum at } (10, 39)\n$$\n\n\n$$\n\\text{Relative minimum at } (65, 31)\n$$\n\n\n### Step 3: Interpret the End Behavior\n\n\nDescribe what happens as time continues. Because the data represent people, the output is bounded by the survey size:\n\n$$\n\\text{As } x \\to \\infty,\\; y \\text{ increases toward the maximum surveyed.}\n$$",
             },
           },
         ],
@@ -878,7 +878,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 4 — Compare Functions from Descriptions and Graphs\n\nUse a verbal description and a graph to compare two related functions, writing statements about their key features over the same interval.\n\n### Step 1: Extract Key Features from the Description\n\nRead the description to find intercepts, changes in direction, and end behavior for the first function. For example, Internet use at home started at about 10,000 users:\n\n[(0, 10000)]\n\n\nIt decreased to 7,000 users after 36 months, then increased again.\n\n\n### Step 2: Extract Key Features from the Graph\n\nExamine the second function's graph to find its intercept, trends, and end behavior over the same time period.\n\n### Step 3: Write Comparison Statements\n\nCompare the two functions by stating which has a greater initial value, which decreases or increases faster, and how their end behaviors differ. Use specific values when possible:\n\n$$\n\\text{At } x = 0,\\; y_{\\text{home}} = 10000 \\quad \\text{and} \\quad y_{\\text{away}} = \\text{value from graph.}\n$$",
+                "## Example 4 — Compare Functions from Descriptions and Graphs\n\nUse a verbal description and a graph to compare two related functions, writing statements about their key features over the same interval.\n\n### Step 1: Extract Key Features from the Description\n\nRead the description to find intercepts, changes in direction, and end behavior for the first function. For example, Internet use at home started at about 10,000 users:\n\n$(0, 10000)$\n\n\nIt decreased to 7,000 users after 36 months, then increased again.\n\n\n### Step 2: Extract Key Features from the Graph\n\nFor Internet use away from home, draw a line through $(0, 3000)$, $(36, 6000)$ and $(72, 9000)$. The intercept is 3,000 users. The number of users increases over the whole period.\n\n### Step 3: Write Comparison Statements\n\nCompare the two functions by stating which has a greater initial value, which decreases or increases faster, and how their end behaviors differ. Use specific values when possible:\n\n$$\n\\text{At } x = 0,\\; y_{\\text{home}} = 10000 \\quad \\text{and} \\quad y_{\\text{away}} = 3000\n$$",
             },
           },
         ],
@@ -894,7 +894,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Mixed Exercises\n\nThe mixed exercises apply the lesson skills to new contexts and integrate earlier topics.\n\n- **Modeling geometry:** Given a cone with a fixed slant height of [20] inches, sketch the graph of the lateral area as a function of the base radius [x]. Write the function $y = \\pi x (20)$, enter it into a graphing calculator with an appropriate window, and compare the calculator graph to the hand-drawn sketch.\n- **Business applications:** Given a fixed cost of [840] dollars, a per-unit cost of [47] dollars, and a selling price of [75] dollars per bicycle, write revenue and cost functions [R(x)] and [C(x)], combine them into a profit function [P(x) = R(x) - C(x)], list key features, sketch the profit graph, and identify the break-even point as the [x]-intercept where [P(x) = 0].\n- **Research and create:** Gather population data for your state over a 10-year period, sketch a graph to model the data, and list the key features of the graph.",
+                "## Mixed Exercises\n\nThe mixed exercises apply the lesson skills to new contexts and integrate earlier topics.\n\n- **Modeling geometry:** Given a cone with a fixed slant height of 20 inches, sketch the graph of the lateral area as a function of the base radius $x$. Write the function $y = \\pi x (20)$, enter it into a graphing calculator with an appropriate window, and compare the calculator graph to the hand-drawn sketch.\n- **Business applications:** Given a fixed cost of 840 dollars, a per-unit cost of 47 dollars, and a selling price of 75 dollars per bicycle, write revenue and cost functions $R(x)$ and $C(x)$, combine them into a profit function $P(x) = R(x) - C(x)$, list key features, sketch the profit graph, and identify the break-even point as the $x$-intercept where $P(x) = 0$.\n- **Research and create:** Gather population data for your state over a 10-year period, sketch a graph to model the data, and list the key features of the graph.",
             },
           },
         ],

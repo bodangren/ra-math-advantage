@@ -20,7 +20,7 @@ export function FieldVerdict({
       className={`inline-flex items-center gap-1.5 rounded-md px-2 py-1 font-semibold ${colors}`}
     >
       <Icon className="size-5 shrink-0" aria-hidden="true" />
-      {correct ? "Correct" : advice || "Incorrect"}
+      {correct ? "Correct" : advice || "Not correct"}
     </span>
   );
 }

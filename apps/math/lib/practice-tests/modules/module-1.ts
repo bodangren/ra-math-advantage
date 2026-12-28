@@ -425,7 +425,7 @@ const MODULE_1_CONFIG: PracticeTestModuleConfig = {
     assessment: {
       questionNumberLabel: "Question {current} of {total}",
       correctFeedback: "Correct!",
-      incorrectFeedback: "Incorrect. See the explanation below.",
+      incorrectFeedback: "Not correct. See the explanation below.",
       continueButton: "Continue",
     },
     closing: {

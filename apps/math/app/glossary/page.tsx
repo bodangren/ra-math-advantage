@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { searchGlossary } from "@math-platform/math-content/glossary";
 import { COURSES } from "@/lib/courses/registry";
-import { GlossaryEntry } from "@/components/lesson/LessonGlossary";
+import { GlossaryEntry, TranslationNote } from "@/components/lesson/LessonGlossary";
+
+export const metadata = { title: "Math glossary" };
 
 export default async function GlossaryPage({
   searchParams,
@@ -29,7 +31,7 @@ export default async function GlossaryPage({
         <label className="flex min-w-0 grow flex-col gap-2">
           English or Simplified Chinese
           <input
-            className="rounded-md border bg-background p-3"
+            className="rounded-md border border-input bg-background p-3"
             name="q"
             type="search"
             defaultValue={q}
@@ -38,7 +40,7 @@ export default async function GlossaryPage({
         <label className="flex max-w-full flex-col gap-2">
           Course
           <select
-            className="rounded-md border bg-background p-3"
+            className="rounded-md border border-input bg-background p-3"
             name="course"
             defaultValue={course}
           >
@@ -67,12 +69,14 @@ export default async function GlossaryPage({
           <p>
             {results.length} {results.length === 1 ? "match" : "matches"} · Page {page} of {pages}
           </p>
+          {results.some((entry) => entry.zhStatus === "unchecked") && <TranslationNote />}
           <dl className="divide-y">
             {results.slice((page - 1) * limit, page * limit).map((entry) => (
               <GlossaryEntry
                 key={entry.slug}
                 entry={entry}
                 courseName={
+                  !course &&
                   COURSES.find(
                     (c) =>
                       entry.courses.includes(c.courseKey) ||

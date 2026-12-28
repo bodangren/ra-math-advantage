@@ -27,7 +27,7 @@ $$\frac62=3,\qquad\frac{15}{6}=2.5,\qquad\frac{30}{15}=2$$
 
 The ratios are not equal. There is no common ratio, so the sequence is not geometric.`,
     guided: {
-      prompt: String.raw`Use Worksheet #1 and #2. Find every ratio of a term to the term before it. Decide whether each sequence has a constant common ratio. State whether each sequence is geometric.`,
+      prompt: String.raw`Find every ratio of a term to the term before it. Decide whether each sequence has a constant common ratio. State whether each sequence is geometric.`,
       fields: [
         field("guided-1-ratios", "#1 ratios for 5, 7, 9, 11, 13", ["7/5,9/7,11/9,13/11", "1.4,1.285714,1.222222,1.181818"], "Divide each term by the term directly before it."),
         field("guided-1-constant", "#1 Are the ratios constant?", ["no", "not constant"]),
@@ -38,7 +38,7 @@ The ratios are not equal. There is no common ratio, so the sequence is not geome
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #5 and #6. Find every ratio of a term to the term before it. Decide whether each sequence has a constant common ratio. State whether each sequence is geometric.`,
+      prompt: String.raw`Find every ratio of a term to the term before it. Decide whether each sequence has a constant common ratio. State whether each sequence is geometric.`,
       fields: [
         field("independent-5-ratios", "#5 ratios for 60, 48, 36, 24, 12", ["4/5,3/4,2/3,1/2", "0.8,0.75,0.666667,0.5"]),
         field("independent-5-constant", "#5 Are the ratios constant?", ["no", "not constant"]),
@@ -87,7 +87,7 @@ The range is $\{-1,-2,-4,-8,-16,-32\}$.`,
       instruction: "Show six separate points. A sequence graph does not include a curve between indices.",
     },
     guided: {
-      prompt: String.raw`Graph the first six terms of Worksheet #9, $-1,-3,-9,\ldots$. Find the common ratio and next three terms. Complete the indexed table, plot all six separate points, and state the index domain and range.`,
+      prompt: String.raw`Graph the first six terms of $-1,-3,-9,\ldots$. Find the common ratio and next three terms. Complete the indexed table, plot all six separate points, and state the index domain and range.`,
       fields: [
         numberField("guided-ratio", "Common ratio", 3),
         numberField("guided-a1", "Term a₁", -1), numberField("guided-a2", "Term a₂", -3),
@@ -112,7 +112,7 @@ The range is $\{-1,-2,-4,-8,-16,-32\}$.`,
       },
     },
     independent: {
-      prompt: String.raw`Graph the first six terms of Worksheet #11, $512,-128,32,\ldots$. Find the common ratio and the next three terms. Complete the indexed table, plot all six separate points, and state the index domain and range.`,
+      prompt: String.raw`Graph the first six terms of $512,-128,32,\ldots$. Find the common ratio and the next three terms. Complete the indexed table, plot all six separate points, and state the index domain and range.`,
       fields: [
         numberField("independent-ratio", "Common ratio", -0.25),
         numberField("independent-a1", "Term a₁", 512), numberField("independent-a2", "Term a₂", -128),
@@ -140,7 +140,7 @@ The range is $\{-1,-2,-4,-8,-16,-32\}$.`,
   {
     number: 3,
     title: "Find the nth term of a geometric sequence",
-    worked: String.raw`CHOCOLATE Javier eats half of what remains each day from a 50-gram bar. Find the mass he eats on Friday if he starts on Monday.
+    worked: String.raw`Javier eats half of what remains each day from a 50-gram bar. Find the mass he eats on Friday if he starts on Monday.
 
 ### Step 1. Find the first term and common ratio.
 
@@ -162,7 +162,7 @@ $$25,12.5,6.25,3.125,1.5625$$
 
 The fifth amount is approximately 1.6 grams.`,
     guided: {
-      prompt: String.raw`Solve Worksheet #13. Amanda records 2 parents in generation 1 before her. Each earlier generation has twice as many people as the previous generation. Write an explicit formula, identify the generation term, and find the number of names 5 generations before Amanda. State the unit.`,
+      prompt: String.raw`Amanda records 2 parents in generation 1 before her. Each earlier generation has twice as many people as the previous generation. Write an explicit formula, identify the generation term, and find the number of names 5 generations before Amanda. State the unit.`,
       fields: [
         numberField("guided-first", "First term a₁, people", 2),
         numberField("guided-ratio", "Common ratio", 2),
@@ -174,7 +174,7 @@ The fifth amount is approximately 1.6 grams.`,
       ],
     },
     independent: {
-      prompt: String.raw`Solve Worksheet #14. Moore's Law states that the number of transistors per square inch doubles every 18 months. Let M₀ be the current number. Write a model for the multiplier after n 18-month periods. Find how many times the current number is expected after 6 years. Show how many 18-month periods are in 6 years and state the unit of your answer.`,
+      prompt: String.raw`Moore's Law states that the number of transistors per square inch doubles every 18 months. Let M₀ be the current number. Write a model for the multiplier after n 18-month periods. Find how many times the current number is expected after 6 years. Show how many 18-month periods are in 6 years and state the unit of your answer.`,
       fields: [
         numberField("independent-first", "Multiplier at period n=0", 1),
         numberField("independent-ratio", "Growth factor per 18-month period", 2),
@@ -217,8 +217,8 @@ The explicit formula is $a_n=640\left(\frac12\right)^{n-1}$.`,
     guided: {
       prompt: String.raw`Write an explicit rule for each geometric sequence.
 
-- Worksheet #16. Use $-1,-3,-9,\ldots$.
-- Worksheet #19. Use $a_4=324$ and $r=3$.
+- #16. Use $-1,-3,-9,\ldots$.
+- #19. Use $a_4=324$ and $r=3$.
 
 Find the common ratio and the first term for each rule.`,
       fields: [
@@ -234,8 +234,8 @@ Find the common ratio and the first term for each rule.`,
     independent: {
       prompt: String.raw`Write an explicit rule for each geometric sequence.
 
-- Worksheet #17. Use $2,-6,18,\ldots$.
-- Worksheet #20. Use $a_3=512$ and $r=\frac18$.
+- #17. Use $2,-6,18,\ldots$.
+- #20. Use $a_3=512$ and $r=\frac18$.
 
 Find the common ratio and the first term for each rule.`,
       fields: [
@@ -272,8 +272,8 @@ $$a_1=\frac23,\qquad a_n=7a_{n-1},\quad n\ge2$$`,
     guided: {
       prompt: String.raw`Convert each rule to the other form. State the first term, common ratio, and valid indices.
 
-- Worksheet #21. Convert $a_1=3$, $a_n=0.6a_{n-1}$ for $n\ge2$.
-- Worksheet #22. Convert $a_n=0.8(2)^{n-1}$.`,
+- #21. Convert $a_1=3$, $a_n=0.6a_{n-1}$ for $n\ge2$.
+- #22. Convert $a_n=0.8(2)^{n-1}$.`,
       fields: [
         numberField("guided-21-a1", "#21 first term a₁", 3),
         numberField("guided-21-r", "#21 common ratio r", 0.6),
@@ -288,8 +288,8 @@ $$a_1=\frac23,\qquad a_n=7a_{n-1},\quad n\ge2$$`,
     independent: {
       prompt: String.raw`Convert each rule to the other form. State the first term, common ratio, and valid indices.
 
-- Worksheet #23. Convert $a_1=-1$, $a_n=\frac12a_{n-1}$ for $n\ge2$.
-- Worksheet #24. Convert $a_n=-\frac23(6)^{n-1}$.`,
+- #23. Convert $a_1=-1$, $a_n=\frac12a_{n-1}$ for $n\ge2$.
+- #24. Convert $a_n=-\frac23(6)^{n-1}$.`,
       fields: [
         numberField("independent-23-a1", "#23 first term a₁", -1),
         numberField("independent-23-r", "#23 common ratio r", 0.5),
@@ -328,7 +328,7 @@ $$243,\ 162,\ 108,\ 72,\ 48,\ 32$$
 
 The four geometric means are $162,108,72,$ and $48$.`,
     guided: {
-      prompt: String.raw`Worksheet #25: Find all real geometric means between 4 and 64. The sequence has three unknown means, so include both real common ratios. Give the three means in order for each ratio. Verify that each triple forms a geometric sequence with the two endpoints.`,
+      prompt: String.raw`Find all real geometric means between 4 and 64. The sequence has three unknown means, so include both real common ratios. Give the three means in order for each ratio. Verify that each triple forms a geometric sequence with the two endpoints.`,
       fields: [
         numberField("first", "First term", 4), numberField("last", "Last term", 64),
         numberField("intervals", "Number of equal ratio steps", 4),
@@ -341,7 +341,7 @@ The four geometric means are $162,108,72,$ and $48$.`,
       ],
     },
     independent: {
-      prompt: String.raw`Worksheet #26: Find all real geometric means between 1 and 81. Give the three means in order for each real common ratio. Check each complete sequence, including its signs.`,
+      prompt: String.raw`Find all real geometric means between 1 and 81. Give the three means in order for each real common ratio. Check each complete sequence, including its signs.`,
       fields: [
         numberField("first", "First term", 1), numberField("last", "Last term", 81),
         numberField("intervals", "Number of equal ratio steps", 4),
@@ -400,7 +400,7 @@ $$S_6=1\cdot\frac{1-2^6}{1-2}=\frac{-63}{-1}=63$$
 
 Kateri needs 63 dominoes in total.`,
     guided: {
-      prompt: String.raw`Worksheet #29: A scientific balloon rises 1000 feet in its first minute. Each following minute, it rises 1% farther than it rose in the previous minute. Model the minute-by-minute rises as a geometric sequence. Complete the Word table for minutes 1 through 6. Find the total height after 60 minutes. Give each height in feet to the nearest hundredth of a foot. Use the 60-minute height to decide whether the balloon reaches the target range of 80,000 to 90,000 feet.`,
+      prompt: String.raw`A scientific balloon rises 1000 feet in its first minute. Each following minute, it rises 1% farther than it rose in the previous minute. Model the minute-by-minute rises as a geometric sequence. Complete the table for minutes 1 through 6. Find the total height after 60 minutes. Give each height in feet to the nearest hundredth of a foot. Use the 60-minute height to decide whether the balloon reaches the target range of 80,000 to 90,000 feet.`,
       fields: [
         numberField("first-rise", "Rise during minute 1, in feet", 1000),
         numberField("ratio", "Common ratio", 1.01),
@@ -422,7 +422,7 @@ Kateri needs 63 dominoes in total.`,
       ] },
     },
     independent: {
-      prompt: String.raw`Worksheet #64a–b: An athlete sets a weekly mileage target using $a_n=20(1.1)^{n-1}$, where $a_n$ is the target for week $n$. Explain what 20 and 1.1 mean. Then find the total target mileage over 10 weeks. Show the first term, common ratio, term count, sum formula, and substituted calculation. Report miles.`,
+      prompt: String.raw`An athlete sets a weekly mileage target using $a_n=20(1.1)^{n-1}$, where $a_n$ is the target for week $n$. Explain what 20 and 1.1 mean. Then find the total target mileage over 10 weeks. Show the first term, common ratio, term count, sum formula, and substituted calculation. Report miles.`,
       fields: [
         numberField("first-week", "Target mileage for week 1, in miles", 20),
         numberField("ratio", "Weekly growth ratio", 1.1),
@@ -455,7 +455,7 @@ $$a_1=21.3125\cdot\frac{16}{31}=11$$
 
 The first term is 11.`,
     guided: {
-      prompt: String.raw`Worksheet #30: Find $a_1$ for a geometric series with $S_n=1295$, $r=6$, and $n=4$. Substitute all values in the finite-series formula. Show the factor multiplying $a_1$, then solve.`,
+      prompt: String.raw`Find $a_1$ for a geometric series with $S_n=1295$, $r=6$, and $n=4$. Substitute all values in the finite-series formula. Show the factor multiplying $a_1$, then solve.`,
       fields: [
         numberField("sum", "Series sum S_n", 1295), numberField("ratio", "Common ratio r", 6), numberField("terms", "Number of terms n", 4),
         field("substitution", "Substitute into the sum formula", ["1295=a_1(1-6^4)/(1-6)", "1295=a1*(1-6^4)/(1-6)", "1295=a_1(6^4-1)/(6-1)", "1295=a1*(6^4-1)/(6-1)"], "Use the same common ratio in the numerator and the denominator. Only the numerator raises it to n."),
@@ -464,7 +464,7 @@ The first term is 11.`,
       ],
     },
     independent: {
-      prompt: String.raw`Worksheet #31: Find $a_1$ for a geometric series with $S_n=1640$, $r=3$, and $n=8$. Show the substituted sum formula and the factor multiplying $a_1$. Then solve for $a_1$.`,
+      prompt: String.raw`Find $a_1$ for a geometric series with $S_n=1640$, $r=3$, and $n=8$. Show the substituted sum formula and the factor multiplying $a_1$. Then solve for $a_1$.`,
       fields: [
         numberField("sum", "Series sum S_n", 1640), numberField("ratio", "Common ratio r", 3), numberField("terms", "Number of terms n", 8),
         field("substitution", "Substitute into the sum formula", ["1640=a_1(1-3^8)/(1-3)", "1640=a1*(1-3^8)/(1-3)", "1640=a_1(3^8-1)/(3-1)", "1640=a1*(3^8-1)/(3-1)"]),
@@ -496,11 +496,11 @@ $$S_8=48\cdot\frac{-255}{3}=-4080$$
 
 The sum is $-4080$.`,
     guided: {
-      prompt: String.raw`Worksheet #34: Find $\displaystyle\sum_{k=1}^{7}4(-3)^{k-1}$. Identify $a_1$, $r$, and $n$. Then use the finite geometric-series formula. Also solve the labeled index-shift check $\displaystyle\sum_{k=3}^{6}2(3)^{k-1}$; find its first term from the lower index before you calculate its sum.`,
+      prompt: String.raw`Find $\displaystyle\sum_{k=1}^{7}4(-3)^{k-1}$. Identify $a_1$, $r$, and $n$. Then use the finite geometric-series formula. Also solve the labeled index-shift check $\displaystyle\sum_{k=3}^{6}2(3)^{k-1}$; find its first term from the lower index before you calculate its sum.`,
       fields: [
-        numberField("a1-34", "#34 first term at k=1", 4), numberField("r-34", "#34 common ratio", -3), numberField("n-34", "#34 number of terms", 7),
-        field("substitution-34", "#34 substituted sum formula", ["S_7=4(1-(-3)^7)/(1-(-3))", "4*(1-(-3)^7)/(1-(-3))", "S_7=4((-3)^7-1)/((-3)-1)", "4*((-3)^7-1)/((-3)-1)"], "Count the included indices. Use the first included term in the finite sum."),
-        numberField("sum-34", "#34 sum", 2188),
+        numberField("a1-34", "First term at k=1", 4), numberField("r-34", "Common ratio", -3), numberField("n-34", "Number of terms", 7),
+        field("substitution-34", "Substituted sum formula", ["S_7=4(1-(-3)^7)/(1-(-3))", "4*(1-(-3)^7)/(1-(-3))", "S_7=4((-3)^7-1)/((-3)-1)", "4*((-3)^7-1)/((-3)-1)"], "Count the included indices. Use the first included term in the finite sum."),
+        numberField("sum-34", "Sum", 2188),
         numberField("first-shift", "Index-shift check: first term at k=3", 18),
         numberField("n-shift", "Index-shift check: number of terms", 4),
         numberField("sum-shift", "Index-shift check: sum", 720),
@@ -508,11 +508,11 @@ The sum is $-4080$.`,
       ],
     },
     independent: {
-      prompt: String.raw`Worksheet #35: Find $\displaystyle\sum_{k=1}^{8}(-3)(-2)^{k-1}$. Identify the first term, common ratio, and number of terms. Then use the finite geometric-series formula. Also solve the labeled lower-index check $\displaystyle\sum_{k=2}^{5}5(2)^{k-1}$; calculate its first term from the index and then find its sum.`,
+      prompt: String.raw`Find $\displaystyle\sum_{k=1}^{8}(-3)(-2)^{k-1}$. Identify the first term, common ratio, and number of terms. Then use the finite geometric-series formula. Also solve the labeled lower-index check $\displaystyle\sum_{k=2}^{5}5(2)^{k-1}$; calculate its first term from the index and then find its sum.`,
       fields: [
-        numberField("a1-35", "#35 first term at k=1", -3), numberField("r-35", "#35 common ratio", -2), numberField("n-35", "#35 number of terms", 8),
-        field("substitution-35", "#35 substituted sum formula", ["S_8=-3(1-(-2)^8)/(1-(-2))", "-3*(1-(-2)^8)/(1-(-2))", "S_8=-3((-2)^8-1)/((-2)-1)", "-3*((-2)^8-1)/((-2)-1)"]),
-        numberField("sum-35", "#35 sum", 255),
+        numberField("a1-35", "First term at k=1", -3), numberField("r-35", "Common ratio", -2), numberField("n-35", "Number of terms", 8),
+        field("substitution-35", "Substituted sum formula", ["S_8=-3(1-(-2)^8)/(1-(-2))", "-3*(1-(-2)^8)/(1-(-2))", "S_8=-3((-2)^8-1)/((-2)-1)", "-3*((-2)^8-1)/((-2)-1)"]),
+        numberField("sum-35", "Sum", 255),
         numberField("first-shift", "Lower-index check: first term at k=2", 10),
         numberField("n-shift", "Lower-index check: number of terms", 4),
         numberField("sum-shift", "Lower-index check: sum", 150),

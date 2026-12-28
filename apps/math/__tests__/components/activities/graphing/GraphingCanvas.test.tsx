@@ -23,7 +23,7 @@ describe("GraphingCanvas", () => {
   describe("coordinate plane rendering", () => {
     it("renders coordinate plane with correct domain and range", () => {
       render(<GraphingCanvas {...defaultProps} />);
-      const svg = screen.getByRole("img");
+      const svg = screen.getByLabelText(/coordinate plane/i);
       expect(svg).toBeInTheDocument();
       expect(svg).toHaveAttribute("viewBox");
     });
@@ -50,13 +50,13 @@ describe("GraphingCanvas", () => {
 
     it("uses custom domain when provided", () => {
       render(<GraphingCanvas {...defaultProps} domain={[-5, 5]} />);
-      const svg = screen.getByRole("img");
+      const svg = screen.getByLabelText(/coordinate plane/i);
       expect(svg).toBeInTheDocument();
     });
 
     it("uses custom range when provided", () => {
       render(<GraphingCanvas {...defaultProps} range={[-8, 8]} />);
-      const svg = screen.getByRole("img");
+      const svg = screen.getByLabelText(/coordinate plane/i);
       expect(svg).toBeInTheDocument();
     });
   });
@@ -181,21 +181,21 @@ describe("GraphingCanvas", () => {
   describe("interactive point placement", () => {
     it("allows clicking to place a point when not readonly", () => {
       render(<GraphingCanvas {...defaultProps} readonly={false} />);
-      const svg = screen.getByRole("img");
+      const svg = screen.getByLabelText(/coordinate plane/i);
       fireEvent.click(svg, { clientX: 200, clientY: 200 });
       expect(defaultProps.onPointAdd).toHaveBeenCalled();
     });
 
     it("does not allow clicking when readonly", () => {
       render(<GraphingCanvas {...defaultProps} readonly={true} />);
-      const svg = screen.getByRole("img");
+      const svg = screen.getByLabelText(/coordinate plane/i);
       fireEvent.click(svg, { clientX: 200, clientY: 200 });
       expect(defaultProps.onPointAdd).not.toHaveBeenCalled();
     });
 
     it("snaps point to grid when snapToGrid is enabled", () => {
       render(<GraphingCanvas {...defaultProps} snapToGrid={true} />);
-      const svg = screen.getByRole("img");
+      const svg = screen.getByLabelText(/coordinate plane/i);
       fireEvent.click(svg, { clientX: 205, clientY: 205 });
       expect(defaultProps.onPointAdd).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -219,13 +219,13 @@ describe("GraphingCanvas", () => {
   describe("responsive design", () => {
     it("scales SVG for different screen sizes", () => {
       render(<GraphingCanvas {...defaultProps} />);
-      const svg = screen.getByRole("img");
+      const svg = screen.getByLabelText(/coordinate plane/i);
       expect(svg).toHaveStyle({ width: "100%" });
     });
 
     it("maintains aspect ratio", () => {
       render(<GraphingCanvas {...defaultProps} />);
-      const svg = screen.getByRole("img");
+      const svg = screen.getByLabelText(/coordinate plane/i);
       const viewBox = svg.getAttribute("viewBox");
       if (viewBox) {
         const [, , width, height] = viewBox.split(" ").map(Number);
@@ -237,21 +237,21 @@ describe("GraphingCanvas", () => {
   describe("keyboard accessibility", () => {
     it("svg is focusable with tabIndex=0", () => {
       render(<GraphingCanvas {...defaultProps} />);
-      const svg = screen.getByRole("img");
+      const svg = screen.getByLabelText(/coordinate plane/i);
       svg.focus();
       expect(svg).toHaveFocus();
     });
 
     it("has keyboard instructions via aria-describedby", () => {
       render(<GraphingCanvas {...defaultProps} />);
-      const svg = screen.getByRole("img");
-      expect(svg).toHaveAttribute("aria-describedby", "graphing-instructions");
+      const svg = screen.getByLabelText(/coordinate plane/i);
+      expect(svg).toHaveAccessibleDescription(/arrow keys/i);
     });
 
     it("places a point at cursor with Enter key", async () => {
       const user = userEvent.setup();
       render(<GraphingCanvas {...defaultProps} />);
-      const svg = screen.getByRole("img");
+      const svg = screen.getByLabelText(/coordinate plane/i);
 
       svg.focus();
       await user.keyboard("{Enter}");
@@ -264,7 +264,7 @@ describe("GraphingCanvas", () => {
     it("places a point at cursor with Space key", async () => {
       const user = userEvent.setup();
       render(<GraphingCanvas {...defaultProps} />);
-      const svg = screen.getByRole("img");
+      const svg = screen.getByLabelText(/coordinate plane/i);
 
       svg.focus();
       await user.keyboard(" ");
@@ -277,7 +277,7 @@ describe("GraphingCanvas", () => {
     it("does not place point when readonly", async () => {
       const user = userEvent.setup();
       render(<GraphingCanvas {...defaultProps} readonly={true} />);
-      const svg = screen.getByRole("img");
+      const svg = screen.getByLabelText(/coordinate plane/i);
 
       svg.focus();
       await user.keyboard("{Enter}");
@@ -332,7 +332,7 @@ describe("GraphingCanvas", () => {
     it("announces point placement via aria-live region", async () => {
       const user = userEvent.setup();
       render(<GraphingCanvas {...defaultProps} />);
-      const svg = screen.getByRole("img");
+      const svg = screen.getByLabelText(/coordinate plane/i);
 
       svg.focus();
       await user.keyboard("{Enter}");
@@ -344,7 +344,7 @@ describe("GraphingCanvas", () => {
     it("moves cursor with arrow keys", async () => {
       const user = userEvent.setup();
       render(<GraphingCanvas {...defaultProps} />);
-      const svg = screen.getByRole("img");
+      const svg = screen.getByLabelText(/coordinate plane/i);
 
       svg.focus();
       await user.keyboard("{ArrowRight}{ArrowRight}{Enter}");

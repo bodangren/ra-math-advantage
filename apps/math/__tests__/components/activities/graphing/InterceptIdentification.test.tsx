@@ -5,7 +5,7 @@ const problem = { functionExpression: "x^2+2x-3", onChange: vi.fn() };
 it("maps a touch in a scaled SVG to the selected x-value, without snapping to a root", () => {
   const onChange = vi.fn();
   render(<InterceptIdentification {...problem} onChange={onChange} />);
-  const plane = screen.getByRole("img", { name: /coordinate plane/i });
+  const plane = screen.getByLabelText(/coordinate plane/i);
   const inverse = vi.fn(() => ({ a: 2, b: 0, c: 0, d: 2, e: -20, f: -140 }));
   Object.defineProperty(plane, "getScreenCTM", { value: () => ({ inverse }) });
   fireEvent.click(plane, { clientX: 175, clientY: 220 });

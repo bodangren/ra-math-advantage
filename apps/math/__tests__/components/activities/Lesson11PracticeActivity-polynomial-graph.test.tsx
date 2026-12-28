@@ -66,16 +66,17 @@ describe("Lesson 1-1 polynomial function fields", () => {
       />,
     );
     const count = screen.getByLabelText("Number of distinct real zeros");
-    const submit = screen.getByRole("button", { name: "Submit responses" });
+    const submit = screen.getByRole("button", { name: "Submit" });
     fireEvent.change(count, { target: { value: "4" } });
-    expect(submit).toBeDisabled();
+    fireEvent.click(submit);
+    expect(screen.getByRole("alert")).toHaveTextContent("Complete these parts.");
     expect(screen.getByText("Mark the x-intercepts on the graph.")).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Mark an intercept" }));
-    expect(submit).toBeEnabled();
+    expect(screen.queryByRole("alert")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Clear plotted points" }));
-    expect(submit).toBeDisabled();
+    expect(screen.getByRole("alert")).toHaveTextContent("Complete these parts.");
     fireEvent.change(count, { target: { value: "0" } });
-    expect(submit).toBeEnabled();
+    expect(screen.queryByRole("alert")).toBeNull();
     expect(screen.queryByText("Mark the x-intercepts on the graph.")).toBeNull();
   });
 
@@ -154,14 +155,15 @@ describe("Lesson 1-1 polynomial function fields", () => {
     });
     expect(JSON.parse(screen.getByTestId("graph-points").textContent ?? "[]")).toEqual([]);
     expect(screen.getByTestId("exact-point-labels")).toHaveTextContent("true");
-    expect(screen.getByRole("button", { name: "Submit responses" })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
+    expect(screen.getByRole("alert")).toHaveTextContent("Complete these parts.");
 
     fireEvent.change(screen.getByLabelText("Lower x-bound"), { target: { value: "-4" } });
     fireEvent.change(screen.getByLabelText("Upper x-bound"), { target: { value: "-3" } });
     fireEvent.click(screen.getByRole("button", { name: "Mark crossing on graph" }));
 
     expect(screen.getByText("Crossing marked on the graph.")).toBeVisible();
-    expect(screen.getByRole("button", { name: "Submit responses" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Submit" })).toBeEnabled();
     expect(JSON.parse(screen.getByTestId("graph-points").textContent ?? "[]")).toContainEqual({
       x: -3.22,
       y: 0,

@@ -84,11 +84,14 @@ export default async function TeacherResponses({
             {[1, 2, 3, 4].map((unit) => {
               const topics = data.topics.filter((item) => item.topic.startsWith(unit + "."));
               if (!topics.length) return null;
+              const review = topics.some((item) => item.beforeStart);
               const count = topics.filter((item) => item.reflection !== "Not started").length;
               return (
                 <details key={unit} className="rounded-panel border p-4">
                   <summary className="cursor-pointer py-2 font-semibold">
-                    Unit {unit} · Reflections received · {count} of {topics.length}
+                    Unit {unit}
+                    {review && " · Review before the class start"} · Reflections received · {count}{" "}
+                    of {topics.length}
                   </summary>
                   <ul>
                     {topics.map((item) => (

@@ -16,7 +16,7 @@ import { seedDemoProgress } from "@/convex/seed/seed_demo_progress";
 import { seedProblemFamilies } from "@/convex/seed/seed_problem_families";
 import { seedIm3Pilot } from "@/convex/seed/seed_im3_pilot";
 import { seedLesson2_1 } from "@/convex/seed/seed_lesson_2_1";
-import { seedAll, createFirstTeacher } from "@/convex/seed";
+import { seedAll, createFirstTeacher, saveStaffAccount } from "@/convex/seed";
 import { verifyPassword } from "@math-platform/core-auth/session";
 import { stepByStepSolverSchema } from "@/lib/activities/schemas/step-by-step-solver.schema";
 import type { SeedLesson, SeedCompetencyStandard, SeedDemoEnvironment } from "@/convex/seed/types";
@@ -553,6 +553,48 @@ describe("seed main entry point", () => {
       vi.stubEnv("MATH_TEACHER_USERNAME", "second");
       await expect(create()).rejects.toThrow(/empty/);
       expect(rows("auth_credentials")).toHaveLength(1);
+    });
+    it("creates and restores school staff only from the operator settings", async () => {
+      const { ctx, rows } = makeSeedContext();
+      const save = (role: string) =>
+        (
+          saveStaffAccount as unknown as { _handler(ctx: unknown, args: object): Promise<unknown> }
+        )._handler(ctx, { role });
+      const settings = (username: string) => {
+        const password = "T1" + crypto.randomUUID();
+        vi.stubEnv("MATH_TEACHER_USERNAME", username);
+        vi.stubEnv("MATH_TEACHER_PASSWORD", password);
+        return password;
+      };
+      vi.stubEnv("IM3_SEED_DEMO", undefined);
+      vi.stubEnv("MATH_SCHOOL_NAME", "School");
+      settings("pilot");
+      await expect(save("teacher")).rejects.toThrow(/first teacher/);
+      await (createFirstTeacher as unknown as SeedHandler)._handler(ctx);
+      settings("second");
+      await expect(save("admin")).resolves.toBe("created");
+      const organizationId = rows("organizations")[0]._id;
+      for (const table of ["profiles", "auth_credentials"])
+        expect(rows(table)[1]).toMatchObject({ organizationId, username: "second", role: "admin" });
+      expect(rows("auth_credentials")[1].profileId).toBe(rows("profiles")[1]._id);
+      await expect(save("teacher")).rejects.toThrow(/another account/);
+
+      await ctx.db.patch(rows("auth_credentials")[1]._id, { isActive: false });
+      const password = settings("second");
+      await expect(save("admin")).resolves.toBe("restored");
+      expect(rows("profiles")).toHaveLength(2);
+      const credential = rows("auth_credentials")[1];
+      expect(credential.isActive).toBe(true);
+      expect(rows("profiles")[1].metadata).toMatchObject({
+        lastPasswordResetAt: expect.any(String),
+      });
+      expect(
+        await verifyPassword(password, {
+          salt: String(credential.passwordSalt),
+          passwordHash: String(credential.passwordHash),
+          iterations: Number(credential.passwordHashIterations),
+        }),
+      ).toBe(true);
     });
     it.each(["organizations", "profiles", "auth_credentials"])(
       "refuses prior %s before writing any account",

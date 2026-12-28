@@ -20,7 +20,16 @@ import type {
 } from "./statistical-display";
 import { matchesPopulationList, type PopulationStatisticsList } from "./population-statistics";
 import { matchesFactoredProduct } from "./factored-product-answer";
-import { integerPowers, matchesStepForm, singleVariableInput } from "./practice-step-form";
+import {
+  integerPowers,
+  logNotation,
+  matchesDomainForm,
+  matchesLogForm,
+  matchesStepForm,
+  singleVariableInput,
+  unfinishedLog,
+  withoutName,
+} from "./practice-step-form";
 import { matchesRationalFunction, rationalLineExpression } from "./rational-function";
 import { matchesExpandedPolynomial } from "./expanded-polynomial-answer";
 import type { ModelFamily } from "./model-family-regression";
@@ -770,14 +779,19 @@ export function gradeLesson11Practice(
   practice: Lesson11Practice,
   answers: Record<string, unknown>,
   requireInputs = false,
-  earlierRule?:
+  rule?:
     | "joinedDigits"
     | "shiftText"
     | "roundedRatio"
     | "centerY"
     | "keyboard"
-    | "textForms",
+    | "textForms"
+    | "stepForms",
 ) {
+  // stepForms compared the written steps, but not the forms that logNotation, withoutName
+  // and matchesDomainForm read.
+  const currentRule = rule === undefined;
+  const earlierRule = rule === "stepForms" ? undefined : rule;
   const previous =
     earlierRule === "keyboard" || earlierRule === "textForms" ? undefined : earlierRule;
   const grade = (partId: string, isCorrect: boolean) => ({
@@ -847,7 +861,8 @@ export function gradeLesson11Practice(
     for (const field of scoredFields) {
       const { id, answer } = field;
       if (!Object.hasOwn(alternate, id)) continue;
-      const raw = readField(field);
+      const input = readField(field);
+      const raw = currentRule && typeof input === "string" ? integerPowers(input) : input;
       if (matches(raw, alternate[id])) break;
       if (matches(raw, answer)) {
         alternate = undefined;
@@ -860,6 +875,24 @@ export function gradeLesson11Practice(
     const answer = alternate && Object.hasOwn(alternate, id) ? alternate[id] : original;
     let raw = readField(field);
     const compareForms = !earlierRule && !field.options;
+    const readForms = currentRule && !field.options;
+    if (readForms && typeof raw === "string" && raw.length <= 240) raw = logNotation(raw);
+    if (
+      readForms &&
+      !answerFormat &&
+      /\b(?:domain|range|interval)\b/i.test(field.label) &&
+      typeof raw === "string" &&
+      raw.length <= 240 &&
+      !/[\d.]\s+[\d.]/.test(raw) &&
+      (typeof answer === "string" || Array.isArray(answer)) &&
+      matchesDomainForm(
+        raw,
+        [answer].flat(),
+        field.label,
+        /\binterval\b/i.test(field.label) || /interval notation/i.test(practice.prompt ?? ""),
+      )
+    )
+      return grade(id, true);
     if (compareForms && typeof raw === "string" && raw.length <= 240) {
       if (typeof answer === "object" && "polynomial" in answer) {
         raw = singleVariableInput(integerPowers(raw), answer.polynomial);
@@ -898,6 +931,17 @@ export function gradeLesson11Practice(
       (typeof answer === "number" || (typeof answer === "object" && "value" in answer))
     )
       raw = rationalAsymptoteInput(raw, "horizontal");
+    else if (
+      readForms &&
+      !answerFormat &&
+      // The rules for an excluded value and a midline read the name.
+      !/^(?:restriction|excluded(?:-.*)?)$/.test(id) &&
+      id !== graph?.sinusoidMidlineFieldId &&
+      id !== graph?.trigBranches?.midlineFieldId &&
+      typeof raw === "string" &&
+      (typeof answer === "number" || (typeof answer === "object" && "value" in answer))
+    )
+      raw = withoutName(raw, field.label, practice.prompt);
     if (answerFormat === "numberList") return grade(id, matchesPopulationList(raw, answer));
     // A space in a mixed number is significant. Only the numeric parser handles mixed numbers.
     if (
@@ -1056,7 +1100,12 @@ export function gradeLesson11Practice(
           : raw;
       if (answerFormat === "degrees") return grade(id, matches(degreeInput(value), answer));
       if (typeof value === "string" && value.includes("=")) return grade(id, false);
-      const coefficient = readPiMultiple(value);
+      // Read (5π)/6 as 5π/6.
+      const coefficient = readPiMultiple(
+        readForms && typeof value === "string"
+          ? value.replace(/^\s*([+\-−]?)\s*\(([\d.\s*·×]*(?:π|pi)\s*)\)(?=\s*\/)/i, "$1$2")
+          : value,
+      );
       if (typeof answer === "number") {
         return grade(
           id,
@@ -1084,6 +1133,15 @@ export function gradeLesson11Practice(
     }
     if (answerFormat === "numberSet" || answerFormat?.startsWith("excluded")) {
       let values = raw;
+      if (readForms && answerFormat === "numberSet" && typeof raw === "string") {
+        const degrees = /degree|°|\bangle|θ|\\theta/i.test(field.label + (practice.prompt ?? ""));
+        values = raw
+          .replace(/\s*,?\s+(?:and|or)\s+/gi, ",")
+          .split(",")
+          .map((entry) => withoutName(entry, field.label, practice.prompt))
+          .map((entry) => (degrees ? entry.replace(/°\s*$/, "") : entry))
+          .join(",");
+      }
       if (answerFormat !== "numberSet" && typeof raw === "string") {
         if (raw.length > 240) return grade(id, false);
         const axis = answerFormat.slice(-1).toLowerCase();
@@ -1177,7 +1235,7 @@ export function gradeLesson11Practice(
     if (logarithmicFields.has(id) && (typeof answer === "string" || Array.isArray(answer))) {
       return grade(
         id,
-        [answer].flat().some((value) => matchesLogarithmicFunction(raw, value)),
+        [answer].flat().some((value) => matchesLogarithmicFunction(raw, value, "x", currentRule)),
       );
     }
     const exponentialVariable = exponentialFunctions.get(id);
@@ -1235,11 +1293,16 @@ export function gradeLesson11Practice(
       (typeof answer === "string" || Array.isArray(answer))
     ) {
       const input = normalize(raw);
+      if (readForms && unfinishedLog(raw, field.label)) return grade(id, false);
       return grade(
         id,
         [answer]
           .flat()
-          .some((key) => matchesStepForm(input, normalize(integerPowers(key)), id, field.label)),
+          .some(
+            (key) =>
+              matchesStepForm(input, normalize(integerPowers(key)), id, field.label) ||
+              (readForms && matchesLogForm(raw, integerPowers(key), field.label)),
+          ),
       );
     }
     return grade(id, correct);

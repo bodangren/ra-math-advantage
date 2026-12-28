@@ -85,12 +85,12 @@ The angle is positive, so rotate counterclockwise. Since $200^\circ=180^\circ+20
 
 The terminal side is in Quadrant III. The angle measure is $200^\circ$.`,
     guided: {
-      prompt: String.raw`Use Worksheet #1. Draw an angle of $160^\circ$ in standard position. Mark the initial side, show the direction of rotation, and label the terminal side. Enter the signed angle within one turn.`,
+      prompt: String.raw`Draw an angle of $160^\circ$ in standard position. Mark the initial side, show the direction of rotation, and label the terminal side. Enter the signed angle within one turn.`,
       fields: angleDrawingFields(160, undefined, true),
       angleDrawing: angleDrawing(),
     },
     independent: {
-      prompt: String.raw`Use Worksheet #4. Draw an angle of $185^\circ$ in standard position. Mark the initial side, show the direction of rotation, and label the terminal side. Enter the signed angle within one turn.`,
+      prompt: String.raw`Draw an angle of $185^\circ$ in standard position. Mark the initial side, show the direction of rotation, and label the terminal side. Enter the signed angle within one turn.`,
       fields: angleDrawingFields(185),
       angleDrawing: angleDrawing(),
     },
@@ -114,7 +114,7 @@ After one full rotation, continue $115^\circ$ from the positive $x$-axis. The te
 
 The terminal side is the same as for $115^\circ$. The full signed rotation is $475^\circ$.`,
     guided: {
-      prompt: String.raw`Use Worksheet #7. Draw an angle of $495^\circ$ in standard position. Show each full rotation and the remaining rotation. Keep the same direction for each rotation. Mark the terminal side. Enter the signed terminal-side angle within one turn and the signed number of whole revolutions. Then enter the full signed angle measure.`,
+      prompt: String.raw`Draw an angle of $495^\circ$ in standard position. Show each full rotation and the remaining rotation. Keep the same direction for each rotation. Mark the terminal side. Enter the signed terminal-side angle within one turn and the signed number of whole revolutions. Then enter the full signed angle measure.`,
       fields: [
         ...angleDrawingFields(135, 1, true),
         degreeField("full-angle-degrees", "Full signed angle measure (degrees)", 495),
@@ -122,7 +122,7 @@ The terminal side is the same as for $115^\circ$. The full signed rotation is $4
       angleDrawing: angleDrawing(true),
     },
     independent: {
-      prompt: String.raw`Use Worksheet #9. Draw an angle of $-420^\circ$ in standard position. Show each full rotation and the remaining rotation. Keep the same direction for each rotation. Mark the terminal side. Enter the signed terminal-side angle within one turn and the signed number of whole revolutions. Then enter the full signed angle measure.`,
+      prompt: String.raw`Draw an angle of $-420^\circ$ in standard position. Show each full rotation and the remaining rotation. Keep the same direction for each rotation. Mark the terminal side. Enter the signed terminal-side angle within one turn and the signed number of whole revolutions. Then enter the full signed angle measure.`,
       fields: [
         ...angleDrawingFields(-60, -1),
         degreeField("full-angle-degrees", "Full signed angle measure (degrees)", -420),
@@ -145,7 +145,7 @@ $$35^\circ-360^\circ=-325^\circ$$
 
 Both angles have the same terminal side as $35^\circ$. The positive coterminal angle is $395^\circ$. The negative coterminal angle is $-325^\circ$.`,
     guided: {
-      prompt: String.raw`Use Worksheet #16. Find one positive and one negative angle coterminal with $65^\circ$. Give angles different from the angle in the question.`,
+      prompt: String.raw`Find one positive and one negative angle coterminal with $65^\circ$. Give angles different from the angle in the question.`,
       fields: [
         coterminalField(
           "positive-coterminal-degrees",
@@ -164,7 +164,7 @@ Both angles have the same terminal side as $35^\circ$. The positive coterminal a
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #22. Find one positive and one negative angle coterminal with $-90^\circ$. Give angles different from the angle in the question.`,
+      prompt: String.raw`Find one positive and one negative angle coterminal with $-90^\circ$. Give angles different from the angle in the question.`,
       fields: [
         coterminalField(
           "positive-coterminal-degrees",
@@ -196,7 +196,7 @@ $$\frac{-100\pi}{180}=-\frac{5\pi}{9}$$
 
 Therefore, $-100^\circ=-\frac{5\pi}{9}$ radians.`,
     guided: {
-      prompt: String.raw`Use Worksheet #34. Rewrite $140^\circ$ in radians. Give the exact answer in terms of $\pi$.`,
+      prompt: String.raw`Rewrite $140^\circ$ in radians. Give the exact answer in terms of $\pi$.`,
       fields: [
         piField(
           "radians",
@@ -207,7 +207,7 @@ Therefore, $-100^\circ=-\frac{5\pi}{9}$ radians.`,
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #36. Rewrite $-75^\circ$ in radians. Give the exact answer in terms of $\pi$.`,
+      prompt: String.raw`Rewrite $-75^\circ$ in radians. Give the exact answer in terms of $\pi$.`,
       fields: [piField("radians", "Angle in radians", "-5π/12")],
     },
   },
@@ -226,11 +226,11 @@ $$\frac{11\cdot180^\circ}{4}=11\cdot45^\circ=495^\circ$$
 
 Therefore, $\frac{11\pi}{4}$ radians is $495^\circ$.`,
     guided: {
-      prompt: String.raw`Use Worksheet #49. Rewrite $-\frac{3\pi}{4}$ radians in degrees. Use a conversion factor. Give the exact angle in degrees.`,
+      prompt: String.raw`Rewrite $-\frac{3\pi}{4}$ radians in degrees. Use a conversion factor. Give the exact angle in degrees.`,
       fields: [degreeField("degrees", "Angle in degrees", -135, "Multiply by 180°/π.")],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #50. Rewrite $-\frac{7\pi}{6}$ radians in degrees. Use a conversion factor. Give the exact angle in degrees.`,
+      prompt: String.raw`Rewrite $-\frac{7\pi}{6}$ radians in degrees. Use a conversion factor. Give the exact angle in degrees.`,
       fields: [degreeField("degrees", "Angle in degrees", -210)],
     },
   },
@@ -256,7 +256,7 @@ $$s=r\theta=80\left(\frac{3\pi}{2}\right)=120\pi\text{ ft}\approx376.99\text{ ft
 
 The car travels $120\pi$ feet, or about $376.99$ feet.`,
     guided: {
-      prompt: String.raw`Use Worksheet #52. A traffic roundabout has a diameter of $200$ meters. A car travels one-fourth of the way around it. Find the central angle in radians and the arc length. Give the exact distance and an approximate distance to the nearest hundredth.`,
+      prompt: String.raw`A traffic roundabout has a diameter of $200$ meters. A car travels one-fourth of the way around it. Find the central angle in radians and the arc length. Give the exact distance and an approximate distance to the nearest hundredth.`,
       fields: [
         numberField("radius", "Radius (meters)", 100, "The radius is one-half of the diameter."),
         piField("central-angle", "Central angle (radians)", "π/2"),
@@ -265,7 +265,7 @@ The car travels $120\pi$ feet, or about $376.99$ feet.`,
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #53. The minute hand of a clock is $5$ inches long. It rotates from 12 noon to 12:40 P.M. Find the magnitude of the central angle in radians and the distance traveled by the tip. Give the exact distance and an approximate distance to the nearest hundredth. State the direction of rotation.`,
+      prompt: String.raw`The minute hand of a clock is $5$ inches long. It rotates from 12 noon to 12:40 P.M. Find the magnitude of the central angle in radians and the distance traveled by the tip. Give the exact distance and an approximate distance to the nearest hundredth. State the direction of rotation.`,
       fields: [
         numberField("radius", "Radius (inches)", 5),
         piField("central-angle", "Central angle magnitude (radians)", "4π/3"),
