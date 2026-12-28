@@ -125,7 +125,7 @@ describe("PrecalculusTopic12PointwisePracticePilot", () => {
       }
       expect(screen.getByText(pointwiseKnowledgeState.title)).toBeTruthy();
       expect(screen.getByText("In progress")).toBeTruthy();
-      expect(screen.getByText("Ready to practice")).toBeTruthy();
+      expect(screen.getByText("You can try this problem.")).toBeTruthy();
       expect(screen.getByRole("button", { name: "Submit answer" })).toBeDisabled();
       expect(container.textContent).not.toMatch(
         /correctOptionId|correctAnswer|answerKey|expectedAnswer|score|grading|solution|finalAnswer|slope|derivative/i,
@@ -213,10 +213,10 @@ describe("PrecalculusTopic12PointwisePracticePilot", () => {
   );
 
   it.each([
-    ["not_started", "Not started"],
+    ["not_started", null],
     ["in_progress", "In progress"],
-    ["mastered", "Mastered"],
-    ["decaying", "Review due"],
+    ["mastered", "In progress"],
+    ["decaying", "In progress"],
   ] as const)("renders the bounded %s knowledge state", (status, expectedStatus) => {
     const { container } = render(
       <PrecalculusTopic12PointwisePracticePilot
@@ -225,8 +225,10 @@ describe("PrecalculusTopic12PointwisePracticePilot", () => {
     );
 
     expect(screen.getByText(pointwiseKnowledgeState.title)).toBeTruthy();
-    expect(screen.getByText(expectedStatus)).toBeTruthy();
-    expect(screen.getByText("Ready to practice")).toBeTruthy();
+    expect(
+      screen.queryByText(/^(Not started|In progress|Mastered|Review due)$/)?.textContent ?? null,
+    ).toBe(expectedStatus);
+    expect(screen.getByText("You can try this problem.")).toBeTruthy();
     expect(container.textContent).not.toMatch(
       /stability|difficulty|dueDate|probability|evidence|SRS/i,
     );
@@ -236,7 +238,7 @@ describe("PrecalculusTopic12PointwisePracticePilot", () => {
     render(<PrecalculusTopic12PointwisePracticePilot mode="independent_practice" />);
 
     expect(screen.queryByText(/Mastery state:/)).toBeNull();
-    expect(screen.queryByText("Ready to practice")).toBeNull();
+    expect(screen.queryByText("You can try this problem.")).toBeNull();
     expect(screen.getByText(independentVariant.prompt)).toBeTruthy();
   });
 

@@ -28,18 +28,18 @@ interface ProfileNameRow {
  * Production `/parent` route.
  *
  * Track: parent_portal_prod_wiring_remediation_20260621
- * Spec: FR-1, FR-2, FR-4 — render a real parent dashboard from live data.
+ * Spec: FR-1, FR-2, FR-4 — render the parent page from live data.
  *
  * Flow:
  *   1. Call `requireParentServerSessionClaims('/parent')` — fails closed
  *      with a `NEXT_REDIRECT` for any non-parent session.
  *   2. Fetch the parent's `parent_links` via the internal
  *      `parent.links.listParentLinksQuery` Convex function.
- *   3. For each active link, fetch a parent-safe projection via the
- *      internal `parent.visualization.projectParentVisualizationQuery`.
- *   4. Render `ParentEmptyStates` (no links / pending / no activity) or
- *      `ParentPortalClient` (which composes `StudentSwitcher` and
- *      `ParentDashboard` from live data).
+ *   3. For each active link, read the courses via the internal
+ *      `parent.visualization.projectParentVisualizationQuery`. Only the
+ *      course keys go to the browser: its skill states are not mastery.
+ *   4. Render `ParentEmptyStates` (no links / pending / no course) or
+ *      `ParentPortalClient`.
  *
  * No client-side Convex calls: the privacy boundary is owned by the
  * page-level guard and the internal queries. The client component only
@@ -87,9 +87,9 @@ export default async function ParentPage({ searchParams }: PageProps = {}): Prom
     );
   }
 
-  // FR-2 — fetch a parent-safe projection for each active student.
+  // FR-2 — fetch the courses of each active student.
   const checkpointsByStudentId: Record<string, CheckpointSummary[] | null> = {};
-  const projectionsByStudentId: Record<string, ParentCourseProjection[]> = {};
+  const courseKeysByStudentId: Record<string, string[]> = {};
 
   const reports = await Promise.allSettled(
     activeLinks.map(async (link) => {
@@ -101,7 +101,7 @@ export default async function ParentPage({ searchParams }: PageProps = {}): Prom
         },
       )) as ParentCourseProjection[] | null;
       if (projections?.length) {
-        projectionsByStudentId[link.studentId] = projections;
+        courseKeysByStudentId[link.studentId] = projections.map(({ courseKey }) => courseKey);
         checkpointsByStudentId[link.studentId] = await fetchInternalQuery(
           internal.integrated.parentCheckpoints,
           { studentId: link.studentId, parentProfileId: claims.sub },
@@ -111,22 +111,22 @@ export default async function ParentPage({ searchParams }: PageProps = {}): Prom
   );
 
   const unavailable = reports.some((report) => report.status === "rejected");
-  if (Object.keys(projectionsByStudentId).length === 0) {
+  if (Object.keys(courseKeysByStudentId).length === 0) {
     return (
       <div className="max-w-4xl mx-auto py-8 px-4">
         {unavailable ? (
           <p role="status">Student reports are unavailable. Try again later.</p>
         ) : (
-          <ParentEmptyStates links={normalizedLinks} hasProjectionNodes={false} />
+          <ParentEmptyStates links={normalizedLinks} hasCourses={false} />
         )}
       </div>
     );
   }
 
-  // Resolve student display names for the dashboard and switcher.
+  // Resolve student display names for the page and switcher.
   const studentIds = activeLinks
     .map((link) => link.studentId)
-    .filter((id) => projectionsByStudentId[id]);
+    .filter((id) => courseKeysByStudentId[id]);
   const studentOptions: StudentOption[] = await resolveStudentOptions(studentIds);
 
   // Pick the initially selected student: search-param override → first
@@ -153,7 +153,7 @@ export default async function ParentPage({ searchParams }: PageProps = {}): Prom
       )}
       <ParentPortalClient
         activeLinks={activeLinks.filter((link) => projectedSet.has(link.studentId))}
-        projectionsByStudentId={projectionsByStudentId}
+        courseKeysByStudentId={courseKeysByStudentId}
         checkpointsByStudentId={checkpointsByStudentId}
         studentOptions={studentOptions}
         initialSelectedStudentId={initialSelectedStudentId}
@@ -168,8 +168,7 @@ export default async function ParentPage({ searchParams }: PageProps = {}): Prom
  *
  * Best-effort: returns the studentId as the displayName if no profile
  * row is found, or if the lookup fails for any reason. The page must
- * never throw because of a missing name — the projection itself is the
- * source of truth for parent-visible data.
+ * never throw because of a missing name.
  *
  * Privacy note: the parent already has access to each linked student's
  * id (the parent_links row exposes it); using the id as a display

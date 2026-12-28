@@ -168,7 +168,7 @@ describe("PrecalculusTopic14PolynomialDegreeLeadingCoefficientPracticePilot", ()
     expect(screen.getByText(guidedVariant.prompt)).toBeTruthy();
     expect(screen.getByText(KNOWLEDGE_STATE.title)).toBeTruthy();
     expect(screen.getByText("In progress")).toBeTruthy();
-    expect(screen.getByText("Ready to practice")).toBeTruthy();
+    expect(screen.getByText("You can try this problem.")).toBeTruthy();
     for (const item of guidedVariant.items) {
       expect(screen.getByLabelText(`${item.id} polynomial`)).toBeTruthy();
     }
@@ -276,7 +276,7 @@ describe("PrecalculusTopic14PolynomialDegreeLeadingCoefficientPracticePilot", ()
     ).toBeTruthy();
     expect(screen.queryByText(KNOWLEDGE_STATE.title)).toBeNull();
     expect(screen.queryByText("In progress")).toBeNull();
-    expect(screen.queryByText("Ready to practice")).toBeNull();
+    expect(screen.queryByText("You can try this problem.")).toBeNull();
   });
 
   it("retries with the same body and key after a create failure", async () => {

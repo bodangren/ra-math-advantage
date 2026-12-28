@@ -28,7 +28,7 @@ describe("MisconceptionPanel", () => {
     it("renders section title", () => {
       render(<MisconceptionPanel misconceptions={defaultMisconceptions} />);
 
-      expect(screen.getByText("Misconception Diagnostics")).toBeInTheDocument();
+      expect(screen.getByText("Types of error")).toBeInTheDocument();
     });
 
     it("renders with recharts responsive container", () => {
@@ -67,13 +67,13 @@ describe("MisconceptionPanel", () => {
       render(<MisconceptionPanel misconceptions={defaultMisconceptions} />);
 
       const total = 25 + 18 + 12;
-      expect(screen.getByText(`${total} total occurrences`)).toBeInTheDocument();
+      expect(screen.getByText(`${total} recorded in total`)).toBeInTheDocument();
     });
 
-    it("shows top misconception count in footer", () => {
+    it("shows the number of error types in the footer", () => {
       render(<MisconceptionPanel misconceptions={defaultMisconceptions} />);
 
-      expect(screen.getByText(/Top 3 misconceptions/)).toBeInTheDocument();
+      expect(screen.getByText(/Showing 3 error types/)).toBeInTheDocument();
     });
   });
 
@@ -115,7 +115,7 @@ describe("MisconceptionPanel", () => {
     it("reports the time period without inferring understanding", () => {
       render(<MisconceptionPanel misconceptions={[]} />);
 
-      expect(screen.getByText("No misconceptions flagged in the past 7 days.")).toBeInTheDocument();
+      expect(screen.getByText("No type of error recorded in the last 7 days.")).toBeInTheDocument();
       expect(screen.queryByText(/strong understanding/i)).toBeNull();
     });
 
@@ -155,9 +155,9 @@ describe("MisconceptionPanel", () => {
 
       render(<MisconceptionPanel misconceptions={single} />);
 
-      expect(screen.getByText("5 total occurrences")).toBeInTheDocument();
+      expect(screen.getByText("5 recorded in total")).toBeInTheDocument();
       const footerText = document.body.textContent;
-      expect(footerText).toContain("Top 1 misconception");
+      expect(footerText).toContain("Showing 1 error type");
     });
 
     it("handles zero count misconception", () => {
@@ -171,7 +171,7 @@ describe("MisconceptionPanel", () => {
 
       render(<MisconceptionPanel misconceptions={zeroCount} />);
 
-      expect(screen.getByText("0 total occurrences")).toBeInTheDocument();
+      expect(screen.getByText("0 recorded in total")).toBeInTheDocument();
     });
 
     it("renders correct number of bars", () => {

@@ -252,7 +252,7 @@ describe("PrecalculusTopic16EquationEndBehaviorPracticePilot", () => {
       screen.getByText("Determine polynomial end behavior from equations", { exact: true }),
     ).toBeTruthy();
     expect(screen.getByText("In progress", { exact: true })).toBeTruthy();
-    expect(screen.getByText("Ready to practice", { exact: true })).toBeTruthy();
+    expect(screen.getByText("You can try this problem.", { exact: true })).toBeTruthy();
     expect(fetchMock).not.toHaveBeenCalled();
   });
 

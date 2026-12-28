@@ -142,7 +142,7 @@ describe("PrecalculusTopic12PointwiseOrderingPracticePilot", () => {
       expect(screen.getByRole("img", { name: new RegExp(graphDescription, "i") })).toBeTruthy();
       expect(screen.getByText(pointwiseKnowledgeState.title)).toBeTruthy();
       expect(screen.getByText("In progress")).toBeTruthy();
-      expect(screen.getByText("Ready to practice")).toBeTruthy();
+      expect(screen.getByText("You can try this problem.")).toBeTruthy();
       expect(screen.getByRole("button", { name: "Submit answer" })).toBeDisabled();
       expect(container.textContent).not.toMatch(
         /orderedPointIds|expectedAnswer|correctAnswer|solutionSteps|gradingMetadata|slope|derivative/i,
@@ -246,7 +246,7 @@ describe("PrecalculusTopic12PointwiseOrderingPracticePilot", () => {
     render(<PrecalculusTopic12PointwiseOrderingPracticePilot mode="independent_practice" />);
 
     expect(screen.queryByText(/Mastery state:/)).toBeNull();
-    expect(screen.queryByText("Ready to practice")).toBeNull();
+    expect(screen.queryByText("You can try this problem.")).toBeNull();
   });
 
   it.each([

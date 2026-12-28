@@ -162,7 +162,7 @@ describe("PrecalculusTopic13ConcavityPracticePilot", () => {
     expect(screen.getByText(FIELD_HELP)).toBeTruthy();
     expect(screen.getByText(KNOWLEDGE_STATE.title)).toBeTruthy();
     expect(screen.getByText("In progress")).toBeTruthy();
-    expect(screen.getByText("Ready to practice")).toBeTruthy();
+    expect(screen.getByText("You can try this problem.")).toBeTruthy();
     const submit = screen.getByRole("button", { name: "Submit answer" });
     expect(submit).toBeDisabled();
     choose("Concave down");

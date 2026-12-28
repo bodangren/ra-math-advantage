@@ -33,7 +33,7 @@ export function practiceReadiness(
   if (state.practiceOnly)
     return state.readiness === "blocked" ? "Practice only. " + blockedMessage : "Practice only";
   if (state.readiness === "blocked") return blockedMessage;
-  if (state.readiness === "ready") return "Ready to practice";
+  if (state.readiness === "ready") return "You can try this problem.";
   return "Complete the classroom introduction";
 }
 

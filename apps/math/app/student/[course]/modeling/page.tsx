@@ -33,7 +33,7 @@ export default async function ModelingPractice({
         Write your answers on paper. Label each part. Show your reasoning and include units. Use
         graph paper for sketches. Give your work to your teacher for feedback.
       </p>
-      <p>These questions do not change your grades or mastery.</p>
+      <p>These questions do not change your mastery.</p>
       <nav className="print:hidden flex gap-5 underline" aria-label="Practice questions">
         {[2, 3].map((number) => (
           <Link

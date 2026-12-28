@@ -39,7 +39,7 @@ export default async function PrefacePage({ params }: { params: CourseParams }) 
         {courseKey === "im3" && (
           <p>Reflect on your courage, adaptability and persistence. Which task was difficult? What did you change? What will you try next?</p>
         )}
-        <p>If you miss a step, use the prerequisite practice when it is available. Review the worked example. Then return to the lesson. These checks do not change your grade or mastery.</p>
+        <p>If you miss a step, use the prerequisite practice when it is available. Review the worked example. Then return to the lesson. These checks do not change your mastery.</p>
       </section>
       <section className="space-y-3">
         <h2 className="text-2xl font-semibold">First lesson in each {unitLabel.toLowerCase()}</h2>

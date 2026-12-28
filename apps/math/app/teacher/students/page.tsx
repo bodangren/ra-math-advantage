@@ -479,7 +479,7 @@ function StudentDetailView({
           <h2 className="text-lg font-semibold">Recent practice</h2>
           <p>
             Review up to 24 answers. Each correction has its own result. This practice does not
-            change grades or mastery.
+            change mastery.
           </p>
           {detail.practice.map((attempt) => {
             const { id, form } = attempt;

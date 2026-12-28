@@ -154,7 +154,7 @@ describe("PrecalculusTopic14RateSignAndTrendPracticePilot", () => {
 
     expect(screen.getByText(KNOWLEDGE_STATE.title)).toBeTruthy();
     expect(screen.getByText("In progress")).toBeTruthy();
-    expect(screen.getByText("Ready to practice")).toBeTruthy();
+    expect(screen.getByText("You can try this problem.")).toBeTruthy();
   });
 
   it("does not render a knowledge state when it is omitted", () => {
@@ -162,7 +162,7 @@ describe("PrecalculusTopic14RateSignAndTrendPracticePilot", () => {
 
     expect(screen.queryByText(KNOWLEDGE_STATE.title)).toBeNull();
     expect(screen.queryByText("In progress")).toBeNull();
-    expect(screen.queryByText("Ready to practice")).toBeNull();
+    expect(screen.queryByText("You can try this problem.")).toBeNull();
   });
 
   it("renders Guided seed 1 and submits the exact raw practice envelope", async () => {

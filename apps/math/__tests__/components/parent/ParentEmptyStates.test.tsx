@@ -8,17 +8,15 @@
 //     1. Pre-link — `links.length === 0` (parent has no linked students).
 //     2. Pending — `links[0].status === 'pending'` (link created but
 //        awaiting teacher/admin approval).
-//     3. No activity — an active link exists but the projection has no
-//        nodes (the student has not started any lessons yet).
+//     3. No course — an active link exists but the student has no active
+//        or completed course.
 //
-//   When the active branch is satisfied (active link + projection with at
-//   least one node), the dispatcher MUST render its `children` — i.e.
-//   hand off to the active ParentDashboard render.
+//   When the active branch is satisfied (active link + at least one course), the dispatcher MUST render its `children` — i.e.
+//   hand off to the active page content.
 //
 // Architectural rules:
 //   - The dispatcher is a presentational component: it consumes only the
-//     `links` array and a `hasProjectionNodes` flag (the projection itself
-//     is consumed by the active children, not by the dispatcher). It must
+//     `links` array and a `hasCourses` flag. It must
 //     not call any Convex query — that boundary belongs to the server
 //     component page.
 //   - Each branch uses a stable `data-testid` so screen-reader and
@@ -34,7 +32,7 @@
 // `await import(...)` form is used so vitest's module-resolution failure
 // surfaces as a single failing test file, not a syntax error in the test
 // file itself. The pattern mirrors the Phase 2 red command for
-// `ParentDashboard` / `StudentSwitcher`.
+// `StudentSwitcher`.
 //
 // Phase 1 widened the Convex `parent_links` schema to include the
 // `pending` status (see `apps/math/convex/schema.ts` line
@@ -60,8 +58,8 @@ import {
 
 type ParentEmptyStatesProps = {
   links: ParentLinkFixture[];
-  /** Whether the active student's projection has at least one visual node. */
-  hasProjectionNodes?: boolean;
+  /** Whether the active student has at least one course. */
+  hasCourses?: boolean;
   /** Optional human-readable student name for empty-state copy. */
   studentName?: string;
   /** Content rendered when the parent is in the "active" branch. */
@@ -111,7 +109,7 @@ describe("ParentEmptyStates (Phase 3.1 — empty/pending state branches)", () =>
 
       expect(screen.queryByTestId("active-children")).not.toBeInTheDocument();
       expect(screen.queryByTestId("parent-empty-state-pending-link")).not.toBeInTheDocument();
-      expect(screen.queryByTestId("parent-empty-state-no-activity")).not.toBeInTheDocument();
+      expect(screen.queryByTestId("parent-empty-state-no-course")).not.toBeInTheDocument();
     });
 
     it("explains the teacher-initiated linking mechanism in the no-links copy", async () => {
@@ -147,7 +145,7 @@ describe("ParentEmptyStates (Phase 3.1 — empty/pending state branches)", () =>
 
       expect(screen.queryByTestId("active-children")).not.toBeInTheDocument();
       expect(screen.queryByTestId("parent-empty-state-no-links")).not.toBeInTheDocument();
-      expect(screen.queryByTestId("parent-empty-state-no-activity")).not.toBeInTheDocument();
+      expect(screen.queryByTestId("parent-empty-state-no-course")).not.toBeInTheDocument();
     });
 
     it("mentions wait / pending / approval in the pending-link copy", async () => {
@@ -161,26 +159,26 @@ describe("ParentEmptyStates (Phase 3.1 — empty/pending state branches)", () =>
     });
   });
 
-  describe("no-activity branch (active link, projection has no nodes)", () => {
-    it("renders the no-activity empty state when an active link exists but the projection is empty", async () => {
+  describe("no-course branch (active link, no course)", () => {
+    it("renders the no-course empty state when an active link exists but there is no course", async () => {
       const ParentEmptyStates = await loadParentEmptyStates();
       render(
         <ParentEmptyStates
           links={[{ studentId: STUDENT_ALPHA_ID, status: "active" }]}
-          hasProjectionNodes={false}
+          hasCourses={false}
         />,
       );
 
-      const region = screen.getByTestId("parent-empty-state-no-activity");
+      const region = screen.getByTestId("parent-empty-state-no-course");
       expect(region).toBeInTheDocument();
     });
 
-    it("does NOT render the active children when the projection has no nodes", async () => {
+    it("does NOT render the active children when there is no course", async () => {
       const ParentEmptyStates = await loadParentEmptyStates();
       render(
         <ParentEmptyStates
           links={[{ studentId: STUDENT_ALPHA_ID, status: "active" }]}
-          hasProjectionNodes={false}
+          hasCourses={false}
         >
           <div data-testid="active-children">Dashboard content</div>
         </ParentEmptyStates>,
@@ -191,32 +189,30 @@ describe("ParentEmptyStates (Phase 3.1 — empty/pending state branches)", () =>
       expect(screen.queryByTestId("parent-empty-state-pending-link")).not.toBeInTheDocument();
     });
 
-    it('mentions "no activity" / "no skills yet" / "getting started" in the no-activity copy', async () => {
+    it("states only that there is no course, not that the student did no work", async () => {
       const ParentEmptyStates = await loadParentEmptyStates();
       render(
         <ParentEmptyStates
           links={[{ studentId: STUDENT_ALPHA_ID, status: "active" }]}
-          hasProjectionNodes={false}
-          studentName="Alpha Student"
+          hasCourses={false}
         />,
       );
 
-      const region = screen.getByTestId("parent-empty-state-no-activity");
-      expect(region.textContent).toMatch(
-        /no activity|no skills|no progress|getting started|hasn't started|not started/i,
+      const region = screen.getByTestId("parent-empty-state-no-course");
+      expect(region).toHaveTextContent(
+        "The app has no active or completed course for your student.",
       );
-      // Privacy boundary: must NOT leak the projection payload fields.
-      expect(region.textContent).not.toMatch(/Quadratic basics/i);
+      expect(region).not.toHaveTextContent(/activity|started|progress|skill/i);
     });
   });
 
-  describe("active branch (active link + projection has nodes)", () => {
-    it("renders the active children when there is an active link and a non-empty projection", async () => {
+  describe("active branch (active link + course)", () => {
+    it("renders the active children when there is an active link and a course", async () => {
       const ParentEmptyStates = await loadParentEmptyStates();
       render(
         <ParentEmptyStates
           links={[{ studentId: STUDENT_ALPHA_ID, status: "active" }]}
-          hasProjectionNodes={true}
+          hasCourses={true}
         >
           <div data-testid="active-children">Dashboard content</div>
         </ParentEmptyStates>,
@@ -225,14 +221,14 @@ describe("ParentEmptyStates (Phase 3.1 — empty/pending state branches)", () =>
       expect(screen.getByTestId("active-children")).toBeInTheDocument();
       expect(screen.queryByTestId("parent-empty-state-no-links")).not.toBeInTheDocument();
       expect(screen.queryByTestId("parent-empty-state-pending-link")).not.toBeInTheDocument();
-      expect(screen.queryByTestId("parent-empty-state-no-activity")).not.toBeInTheDocument();
+      expect(screen.queryByTestId("parent-empty-state-no-course")).not.toBeInTheDocument();
     });
 
-    it("renders the active children by default when hasProjectionNodes is omitted (truthy active link + projection-with-nodes is the call-site contract)", async () => {
+    it("renders the active children by default when hasCourses is omitted", async () => {
       // The page-level server component is expected to pass
-      // `hasProjectionNodes={true}` (or omit it) when it has already
-      // verified the projection has data. Omitting the prop must NOT
-      // silently drop into the no-activity branch — that would cause
+      // `hasCourses={true}` (or omit it) when it has already
+      // verified that the student has a course. Omitting the prop must NOT
+      // silently drop into the no-course branch — that would cause
       // a regression where a parent with data sees a blank state.
       const ParentEmptyStates = await loadParentEmptyStates();
       render(
@@ -241,7 +237,7 @@ describe("ParentEmptyStates (Phase 3.1 — empty/pending state branches)", () =>
         </ParentEmptyStates>,
       );
 
-      // When hasProjectionNodes is omitted, the dispatcher should treat
+      // When hasCourses is omitted, the dispatcher should treat
       // the link as live and render the children.
       expect(screen.getByTestId("active-children")).toBeInTheDocument();
     });
@@ -250,7 +246,7 @@ describe("ParentEmptyStates (Phase 3.1 — empty/pending state branches)", () =>
   describe("branch dispatch — privacy boundary (no projection leak in empty branches)", () => {
     it("renders only one empty-state region per render (never multiple)", async () => {
       // Regression guard: a buggy dispatcher could render more than one
-      // empty state (e.g. both no-links AND no-activity). This would
+      // empty state (e.g. both no-links AND no-course). This would
       // confuse screen readers and indicates a logic error in the
       // branch precedence.
       const ParentEmptyStates = await loadParentEmptyStates();

@@ -177,7 +177,7 @@ describe("PrecalculusTopic12QuadraticNegativeRateIntervalPracticePilot", () => {
     ).toBeTruthy();
     expect(screen.getByText("Determine negative-rate intervals for quadratics")).toBeTruthy();
     expect(screen.getByText("In progress")).toBeTruthy();
-    expect(screen.getByText("Ready to practice")).toBeTruthy();
+    expect(screen.getByText("You can try this problem.")).toBeTruthy();
     expect(screen.getByText(guidedVariant.prompt)).toBeTruthy();
     for (const option of guidedVariant.options)
       expect(screen.getByText(optionText(option))).toBeTruthy();
@@ -244,7 +244,7 @@ describe("PrecalculusTopic12QuadraticNegativeRateIntervalPracticePilot", () => {
 
     expect(screen.queryByText("Determine negative-rate intervals for quadratics")).toBeNull();
     expect(screen.queryByText("In progress")).toBeNull();
-    expect(screen.queryByText("Ready to practice")).toBeNull();
+    expect(screen.queryByText("You can try this problem.")).toBeNull();
   });
 
   it("shows a server zero score and awaiting-teacher message", async () => {

@@ -18,9 +18,6 @@
 //   - The component does not import or call any teacher-only query
 //     (`teacherVisualizationV1Schema` keys, or the Convex ref that would
 //     fetch them).
-//   - Integration: mounting StudentSwitcher + ParentDashboard together and
-//     switching students re-renders the dashboard with the new payload
-//     and does not call the convex bridge for teacher data.
 //
 // Red signal: `npm run ws:im3:test -- __tests__/components/parent/StudentSwitcher.test.tsx`
 // At HEAD the `@/components/parent/StudentSwitcher` module does not exist
@@ -37,11 +34,6 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 import { render, screen, within, fireEvent } from "@testing-library/react";
 import type { ReactElement } from "react";
 
-import {
-  parentProjectionsByStudentId,
-  TEACHER_ONLY_KEYS,
-  type ParentVisualizationV1,
-} from "@/__tests__/_fixtures/parent-portal/parentProjection";
 import { STUDENT_ALPHA_ID, STUDENT_BETA_ID } from "@/__tests__/_fixtures/parent-portal/parentLinks";
 
 // ---------------------------------------------------------------------------
@@ -87,22 +79,9 @@ type StudentSwitcherProps = {
 
 type StudentSwitcherComponent = (props: StudentSwitcherProps) => ReactElement;
 
-type ParentDashboardProps = {
-  payload: ParentVisualizationV1;
-  studentId: string;
-  studentName: string;
-};
-
-type ParentDashboardComponent = (props: ParentDashboardProps) => ReactElement;
-
 async function loadStudentSwitcher(): Promise<StudentSwitcherComponent> {
   const mod = await import("@/components/parent/StudentSwitcher");
   return mod.StudentSwitcher as StudentSwitcherComponent;
-}
-
-async function loadParentDashboard(): Promise<ParentDashboardComponent> {
-  const mod = await import("@/components/parent/ParentDashboard");
-  return mod.ParentDashboard as ParentDashboardComponent;
 }
 
 const ALPHA_OPTION: StudentOption = { studentId: STUDENT_ALPHA_ID, displayName: "Alpha Student" };
@@ -261,86 +240,5 @@ describe("StudentSwitcher (Phase 2.2 — multi-student switching)", () => {
 
       expect(mockFetchInternalQuery).not.toHaveBeenCalled();
     });
-  });
-
-  describe("switcher ↔ dashboard integration (state sync)", () => {
-    it("switching updates the dashboard to render the new student payload", async () => {
-      const StudentSwitcher = await loadStudentSwitcher();
-      const ParentDashboard = await loadParentDashboard();
-
-      // Controlled wrapper: the switcher is given a `selectedStudentId`
-      // from an external mutable state object; clicking a student only
-      // emits the new id via onSelectStudent. The wrapper then triggers
-      // a re-render that re-derives the dashboard payload from the new
-      // id. This mirrors the production server-component page pattern:
-      // a server component owns the "current student id" state (likely
-      // from search params) and the switcher emits intent to change it.
-      const harnessState = { id: STUDENT_ALPHA_ID };
-      const onSelectStudent = (id: string) => {
-        harnessState.id = id;
-      };
-
-      const tree = (
-        <>
-          <StudentSwitcher
-            students={[ALPHA_OPTION, BETA_OPTION]}
-            selectedStudentId={harnessState.id}
-            onSelectStudent={onSelectStudent}
-          />
-          <ParentDashboard
-            payload={parentProjectionsByStudentId[harnessState.id]}
-            studentId={harnessState.id}
-            studentName={harnessState.id === STUDENT_BETA_ID ? "Beta Student" : "Alpha Student"}
-          />
-        </>
-      );
-
-      const { rerender } = render(tree);
-
-      // Initial render: alpha payload, alpha can-do summary visible.
-      expect(screen.getByTestId("parent-dashboard-can-do")).toHaveTextContent(/Quadratic basics/i);
-
-      // Simulate the switcher click.
-      const switcher = screen.getByTestId("parent-student-switcher");
-      const betaButton = within(switcher)
-        .getAllByRole("button")
-        .find((b) => /Beta/i.test(b.textContent ?? ""))!;
-      fireEvent.click(betaButton);
-
-      // Re-render the tree with the new selected id (controlled prop).
-      rerender(
-        <>
-          <StudentSwitcher
-            students={[ALPHA_OPTION, BETA_OPTION]}
-            selectedStudentId={harnessState.id}
-            onSelectStudent={onSelectStudent}
-          />
-          <ParentDashboard
-            payload={parentProjectionsByStudentId[harnessState.id]}
-            studentId={harnessState.id}
-            studentName={harnessState.id === STUDENT_BETA_ID ? "Beta Student" : "Alpha Student"}
-          />
-        </>,
-      );
-
-      // After the switch: beta payload, beta can-do summary visible,
-      // alpha's specific content is no longer present.
-      expect(screen.getByTestId("parent-dashboard-can-do")).toHaveTextContent(
-        /Calculus foundations/i,
-      );
-      expect(screen.queryByText(/Quadratic basics/i)).not.toBeInTheDocument();
-    });
-  });
-});
-
-// ---------------------------------------------------------------------------
-// Fixture sanity (inside a real `it()` block so vitest records the
-// assertion as a test result rather than relying on top-level expect
-// behavior, which is unreliable across vitest versions).
-// ---------------------------------------------------------------------------
-
-describe("StudentSwitcher — fixture sanity", () => {
-  it("TEACHER_ONLY_KEYS is non-empty so the privacy scan has forbidden keys to check", () => {
-    expect(TEACHER_ONLY_KEYS.length).toBeGreaterThan(0);
   });
 });

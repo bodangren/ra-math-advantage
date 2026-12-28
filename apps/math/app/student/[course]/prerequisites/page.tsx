@@ -272,7 +272,7 @@ export default async function Prerequisites({
               : "Choose a lesson to review a step before you try the lesson skill again."}
         </p>
         <p className="text-sm text-muted-foreground">
-          This optional practice does not change your grade or mastery.
+          This optional practice does not change your mastery.
           {lesson &&
             " The app checks the answer fields. Show your reasoning and proofs on paper for your teacher."}
         </p>

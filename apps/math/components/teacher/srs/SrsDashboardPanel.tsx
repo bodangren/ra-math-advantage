@@ -1,13 +1,6 @@
 "use client";
 
-import { Users, TrendingUp, AlertCircle, Flame } from "lucide-react";
-import { cn } from "@/lib/utils";
-
-export const memoryStrength = new Intl.NumberFormat("en-US", {
-  style: "unit",
-  unit: "day",
-  unitDisplay: "long",
-});
+import { CalendarClock, Users, Flame } from "lucide-react";
 
 export function PracticeLoadError() {
   return (
@@ -24,7 +17,6 @@ export function PracticeLoadError() {
 export interface ClassHealth {
   totalActiveStudents: number;
   practicedToday: number | null;
-  avgStabilityDays: number;
   totalCards: number;
 }
 
@@ -47,7 +39,7 @@ export interface SrsDashboardPanelProps {
 }
 
 /**
- * Renders stat cards and practice streaks for the SRS class health overview.
+ * Renders practice counts and practice streaks for a class.
  *
  * @param {SrsDashboardPanelProps} props - SRS dashboard panel configuration.
  * @returns {JSX.Element} A styled SRS dashboard panel.
@@ -62,8 +54,8 @@ export function SrsDashboardPanel({
     return (
       <div className="bg-card border border-border rounded-lg p-6 shadow-sm">
         <h2 className="text-xl font-semibold text-foreground mb-4">Class practice</h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {[...Array(4)].map((_, i) => (
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+          {[...Array(3)].map((_, i) => (
             <div key={i} className="h-24 bg-muted/50 rounded-lg animate-pulse" />
           ))}
         </div>
@@ -83,65 +75,32 @@ export function SrsDashboardPanel({
 
       {hasError && <PracticeLoadError />}
       {sessionOnly && <p className="text-sm">{classHealth?.practicedToday} practiced today</p>}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
         {showCards && (
-          <>
-            <article className="bg-blue-50 dark:bg-blue-950 border border-border rounded-lg p-4">
-              <div className="flex items-center gap-2 mb-2">
-                <Users className="h-5 w-5 text-blue-600" aria-hidden="true" />
-                <span className="text-sm text-muted-foreground">Students with cards</span>
-              </div>
-              <p className="text-2xl font-bold text-blue-600">{classHealth.totalActiveStudents}</p>
-              {classHealth.practicedToday !== null && (
-                <p className="text-xs text-muted-foreground mt-1">
-                  {classHealth.practicedToday} practiced today
-                </p>
-              )}
-            </article>
-
-            <article className="bg-muted/50 border border-border rounded-lg p-4">
-              <div className="flex items-center gap-2 mb-2">
-                <TrendingUp className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
-                <span className="text-sm text-muted-foreground">Memory strength</span>
-              </div>
-              <p className="text-2xl font-bold text-foreground">
-                {memoryStrength.format(classHealth.avgStabilityDays)}
-              </p>
+          <article className="bg-blue-50 dark:bg-blue-950 border border-border rounded-lg p-4">
+            <div className="flex items-center gap-2 mb-2">
+              <Users className="h-5 w-5 text-blue-600" aria-hidden="true" />
+              <span className="text-sm text-muted-foreground">Students with cards</span>
+            </div>
+            <p className="text-2xl font-bold text-blue-600">{classHealth.totalActiveStudents}</p>
+            {classHealth.practicedToday !== null && (
               <p className="text-xs text-muted-foreground mt-1">
-                across {classHealth.totalCards} {classHealth.totalCards === 1 ? "card" : "cards"}
+                {classHealth.practicedToday} practiced today
               </p>
-            </article>
-          </>
+            )}
+          </article>
         )}
         {showCards && overdueLoad && (
-          <article
-            className={cn(
-              "border rounded-lg p-4",
-              overdueLoad.totalOverdue > 0
-                ? "bg-red-50 dark:bg-red-950 border-red-200"
-                : "bg-muted/50 border-border",
-            )}
-          >
+          <article className="bg-muted/50 border border-border rounded-lg p-4">
             <div className="flex items-center gap-2 mb-2">
-              <AlertCircle
-                className={cn(
-                  "h-5 w-5",
-                  overdueLoad.totalOverdue > 0 ? "text-red-600" : "text-muted-foreground",
-                )}
-                aria-hidden="true"
-              />
-              <span className="text-sm text-muted-foreground">Overdue Cards</span>
+              <CalendarClock className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
+              <span className="text-sm text-muted-foreground">
+                Cards with a planned time before now
+              </span>
             </div>
-            <p
-              className={cn(
-                "text-2xl font-bold",
-                overdueLoad.totalOverdue > 0 ? "text-red-600" : "text-foreground",
-              )}
-            >
-              {overdueLoad.totalOverdue}
-            </p>
+            <p className="text-2xl font-bold text-foreground">{overdueLoad.totalOverdue}</p>
             <p className="text-xs text-muted-foreground mt-1">
-              across {overdueStudents} {overdueStudents === 1 ? "student" : "students"}
+              for {overdueStudents} {overdueStudents === 1 ? "student" : "students"}
             </p>
           </article>
         )}

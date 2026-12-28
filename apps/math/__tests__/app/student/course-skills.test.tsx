@@ -68,7 +68,7 @@ it.each(COURSES.filter((c) => c.courseKey !== "im3"))(
         ref === "student/knowledge_state:getStudentKnowledgeState" &&
         args.courseKey === courseKey
       )
-        return { ready, recommendedNext: [], mastered: [], reviewDue: [] };
+        return { ready, recommendedNext: ready, mastered: [], reviewDue: [] };
       throw Error("Unexpected request");
     });
     const { container } = render(await Page({ params: Promise.resolve({ course: courseKey }) }));
@@ -131,6 +131,6 @@ it.each([
     );
     expect(review).toHaveTextContent(field);
     expect(review).not.toHaveTextContent(correctField);
-    expect(screen.getByText("Mastered skills (0)")).toBeVisible();
+    expect(screen.queryByText(/There is nothing to show now/)).toBeNull();
   },
 );

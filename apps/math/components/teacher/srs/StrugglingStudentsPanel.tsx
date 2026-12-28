@@ -1,17 +1,14 @@
 "use client";
 
-import { PracticeLoadError, memoryStrength } from "./SrsDashboardPanel";
+import { PracticeLoadError } from "./SrsDashboardPanel";
 import { rosterHref } from "../TeacherRosterFilter";
 import Link from "next/link";
-import { AlertCircle, TrendingDown, User } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { User } from "lucide-react";
 
 export interface StrugglingStudentView {
   studentId: string;
   displayName: string;
   overdueCount: number;
-  avgStabilityDays: number;
-  weakestObjective: string;
 }
 
 export interface StrugglingStudentsPanelProps {
@@ -22,20 +19,18 @@ export interface StrugglingStudentsPanelProps {
 }
 
 /**
- * Renders a single struggling student card with urgency metrics.
+ * Renders one student with the number of cards that have a planned time before now.
  *
- * @param {{ student: StrugglingStudentView; rank: number; onClick?: (studentId: string) }} props - Student card configuration.
+ * @param {{ student: StrugglingStudentView; onClick?: (studentId: string) }} props - Student card configuration.
  * @returns {JSX.Element} A styled student card.
  */
 function StudentCard({
   student,
   classId,
-  rank,
   onClick,
 }: {
   student: StrugglingStudentView;
   classId?: string;
-  rank: number;
   onClick?: (studentId: string) => void;
 }) {
   return (
@@ -62,58 +57,25 @@ function StudentCard({
             <p className="font-medium text-foreground underline break-words">
               {student.displayName}
             </p>
-            {student.overdueCount > 0 && student.weakestObjective && (
-              <p className="text-xs text-muted-foreground break-words">
-                Lowest memory strength for {student.weakestObjective}
-              </p>
-            )}
           </div>
         </div>
 
-        <div className="flex items-center gap-3 flex-shrink-0">
-          <div className="text-right">
-            <div className="flex items-center justify-end gap-1">
-              {student.overdueCount > 0 && (
-                <AlertCircle className="h-3.5 w-3.5 text-red-500" aria-hidden="true" />
-              )}
-              <span
-                className={cn(
-                  "text-lg font-bold font-mono-num",
-                  student.overdueCount > 0 ? "text-red-600" : "text-foreground",
-                )}
-              >
-                {student.overdueCount}
-              </span>
-            </div>
-            <p className="text-xs text-muted-foreground">overdue</p>
-          </div>
-
-          <div className="text-right">
-            <p className="text-lg font-bold font-mono-num text-foreground">
-              {memoryStrength.format(student.avgStabilityDays)}
-            </p>
-            <p className="text-xs text-muted-foreground">Memory strength</p>
-          </div>
+        <div className="flex-shrink-0 text-right">
+          <p className="text-lg font-bold font-mono-num text-foreground">{student.overdueCount}</p>
+          <p className="text-xs text-muted-foreground">
+            {student.overdueCount === 1 ? "card" : "cards"} with a planned time before now
+          </p>
         </div>
       </div>
-
-      {student.overdueCount > 0 && (
-        <div className="mt-2 pt-2 border-t border-border">
-          <div className="flex items-center gap-1 text-xs text-muted-foreground">
-            <TrendingDown className="h-3 w-3" aria-hidden="true" />
-            <span>Rank #{rank + 1} by urgency</span>
-          </div>
-        </div>
-      )}
     </Link>
   );
 }
 
 /**
- * Renders a list of struggling students ranked by urgency.
+ * Renders students in the given order, with links to their work.
  *
- * @param {StrugglingStudentsPanelProps} props - Struggling students panel configuration.
- * @returns {JSX.Element} A styled struggling students panel.
+ * @param {StrugglingStudentsPanelProps} props - Student practice panel configuration.
+ * @returns {JSX.Element} A styled student practice panel.
  */
 export function StrugglingStudentsPanel({
   students,
@@ -134,7 +96,7 @@ export function StrugglingStudentsPanel({
     );
   }
 
-  const flagged = students?.filter((student) => student.overdueCount > 0).length;
+  const waiting = students?.filter((student) => student.overdueCount > 0).length;
 
   return (
     <div className="bg-card border border-border rounded-lg p-6 shadow-sm">
@@ -143,17 +105,18 @@ export function StrugglingStudentsPanel({
         <PracticeLoadError />
       ) : (
         <p className="text-sm text-muted-foreground mb-4">
-          {flagged ? `Showing ${flagged} with overdue cards.` : "No students flagged."}
+          {waiting
+            ? `Showing ${waiting} ${waiting === 1 ? "student who has" : "students who have"} cards with a planned time before now.`
+            : "No student has a card with a planned time before now."}
         </p>
       )}
 
       <div className="space-y-3">
-        {students?.map((student, index) => (
+        {students?.map((student) => (
           <StudentCard
             key={student.studentId}
             student={student}
             classId={classId}
-            rank={index}
             onClick={onStudentClick}
           />
         ))}

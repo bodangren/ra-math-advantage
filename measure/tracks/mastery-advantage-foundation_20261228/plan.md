@@ -39,16 +39,23 @@ Thus the app checks each part and records it as evidence. It gives no exercise s
   - **Repairs after review:** Settings shows the class code field to students. "y = 1" is no longer correct when the label asks for an x-value. Four AP Precalculus checks (rows 852, 921, 922, 924) keep their earlier keys and choices, because a saved attempt has no seed or version. Task 3.3 can improve them after it adds both.
   - **Proof on 28 December:** 22,038 tests pass, 6 are skipped and none fail in `apps/math`. Seven changed packages pass 2,808 tests. Type check, lint, format check and build pass. Real server functions: two correct IM1 answers stay saved and give no state. A fixed IM3 question does not return on days 0 to 60. A class that starts at Module 6 opens at Lesson 6.1. No browser check was done.
   - **Defects for later tasks:** see "Found in Task 0.1" at the end of this plan.
-- [ ] Task 0.2: Remove false statements from the school app.
+- [x] Task 0.2: Remove false statements from the school app.
   - **Result:** no page shows "Mastered", "Ready to learn", "Struggling", "Review due", "overdue" or "No blockers" from the present calculation. The pages show which answers are correct and which work is complete. They show no grade.
-  - **Files:** `app/student/[course]/knowledge-state/`, `app/student/dashboard/`, `app/teacher/dashboard/srs/`, `components/teacher/srs/`, `components/parent/ParentDashboard.tsx`.
+  - **Before the work (rule 1):** the statements come from `student/knowledge_state:getStudentKnowledgeState` (My skills), `parent.visualization.projectParentVisualizationQuery` (parent page), `teacher.getTeacherSrsDashboardData` (Practice review) and `precalc/learningEvidence.ts` (status of AP Precalculus practice). All use memory as mastery, or treat a skill without links as ready. Example: Ana has answered nothing. My skills now lists skills as "Ready to learn", and her parent sees "No blockers — great progress!". After the change, the student page shows her saved practice steps and answers. The parent page shows checkpoint results and says that mastery is not reported yet. Ben has five cards with a planned date in the past. The teacher now sees "5 overdue", a memory strength and a proficiency percentage. After the change, the teacher sees "5 cards with a planned time before now". The server counts a card only after its planned time, so "today or earlier" was not exact.
+  - **Not in this task:** Task 6.1 replaces "Scores by standard" and the gradebook. "Recommended next skills" stays, because it says nothing about the student. Phase 5 changes its choice.
+  - **Files:** `app/student/[course]/knowledge-state/`, `app/teacher/dashboard/srs/`, `components/teacher/srs/`, `components/parent/`, `components/precalc/student/PracticeFeedback.tsx` and their tests.
+  - **Correction after review:** a checker disproved the first version in five places. The page called saved work "nothing to show", hid a load failure, showed "No errors recorded" for a student with two wrong answers, and kept "Ready to practice" and "Not started" from the present calculation. All five are repaired.
+  - **Proof on 28 December:** the real pages were rendered with the real server functions for a new student, a student with two wrong answers, a parent and a teacher. 21,982 tests pass, 6 are skipped and none fail. Type check, lint, format check and build pass. No browser check was done.
+  - **Added to Task 6.1:** practice pages still show points ("Score 1 of 1"), a percentage in practice tests, and "scored question". They are facts about one task, but Decision 5 removes them from reports.
 - [ ] Task 0.3: Measure — User Manual Verification: Clean start.
 
 ## Phase 1: Rules
 
-- [~] Task 1.1: Change the specification. The [draft rules](./rules.md) are ready for review. The specification files have not changed.
+- [~] Task 1.1: Change the specification.
   - **Result:** one revision states the prerequisite definition, "not examined", "one of these methods", combined evidence, later success, and readiness from proficiency. Each rule has a worked example with numbers. Sections 2.1, 2.2, 2.5, 3.2, 10.4, 12.1 and 13.2 agree with each other.
-  - **Files:** `../mastery-advantage/SPECIFICATION.md`, then the copy in `kst-srs.v3.2/`.
+  - **Effect on English (checked first):** no English program on this computer runs these rules. English has graph data and documents only. The new rules are in a new Section 18. A domain uses it only if its adapter declares it, and only high school mathematics does. No default rule changes. Thus this task needs no decision from Daniel.
+  - **Before the work (rule 1):** the path is `SPECIFICATION.md` → its copy in `kst-srs.v3.2/` → the engine packages in Phases 2 to 5. Example: today Section 2.5 gives readiness 1 to a skill without links. Maya cannot factor, and "simplify rational expressions" is "ready". After the change, a skill that nobody examined is "not known", and an examined skill names factoring as the prerequisite that is not met.
+  - **Files:** `../mastery-advantage/SPECIFICATION.md`, the copy in `kst-srs.v3.2/` and the present value for that copy in `provenance.json`.
 - [x] Task 1.2: Calculate the time for each course. See [section 6 of the rules](./rules.md). Task 7.2 measures the real time.
   - **Result:** a table gives objectives × answers × minutes, plus reviews, against class and home time. If a course does not fit, change the rule here and not in a later phase. Test one review schedule for each skill, with changing question types, against one schedule for each type.
   - **Files:** the table goes in this track folder.
@@ -178,6 +185,9 @@ These defects are open. Each one names its task.
 - Task 3.3: some fixed IM3 questions accept `attemptNumber: 1` two times. The second answer adds a review.
 - Task 3.3: correct Guided work can start a review job if its activity has a practice link. HEAD does the same. No linked Guided activity was found.
 - Task 3.3: `saveTransfer` receives the attempt number and answers, but not the question that the student saw.
+- Phase 5: "practiced today" and the days of practice on the teacher page use the UTC day (`convex/teacher.ts`). The student page uses the school day.
+- Task 6.1: `convex/teacher.ts` and `convex/parent/visualization.ts` still calculate the old states. The pages do not show them.
+- Nine components with old mastery labels have no page, for example `EfficacyView.tsx` and `TeacherObjectiveDiagnosticCard.tsx`. Remove or replace them in Phase 6.
 - Before a production seed: `convex/seed/integrated.ts` does not add new standard links to a lesson that exists. Five new IM2 links need it.
 - Accounts: a teacher can restore a withdrawn student who is now in the class of another teacher. A teacher cannot activate a student after the class is closed. A teacher password has no reset page.
 - `lib/textbook/parse-math-segments.ts` is an old copy of the package parser.

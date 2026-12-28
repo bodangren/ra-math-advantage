@@ -218,7 +218,7 @@ describe("PrecalculusTopic15LeastPolynomialDegreePracticePilot", () => {
       screen.getByText("Determine least polynomial degree from zeros and conjugate pairs"),
     ).toBeTruthy();
     expect(screen.getByText("In progress")).toBeTruthy();
-    expect(screen.getByText("Ready to practice")).toBeTruthy();
+    expect(screen.getByText("You can try this problem.")).toBeTruthy();
     expect(
       screen.getByRole("heading", { name: "Guided Practice: Least Polynomial Degree" }),
     ).toBeTruthy();
@@ -231,7 +231,7 @@ describe("PrecalculusTopic15LeastPolynomialDegreePracticePilot", () => {
       screen.queryByText("Determine least polynomial degree from zeros and conjugate pairs"),
     ).toBeNull();
     expect(screen.queryByText("In progress")).toBeNull();
-    expect(screen.queryByText("Ready to practice")).toBeNull();
+    expect(screen.queryByText("You can try this problem.")).toBeNull();
     expect(
       screen.getByRole("heading", { name: "Guided Practice: Least Polynomial Degree" }),
     ).toBeTruthy();

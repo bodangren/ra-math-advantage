@@ -53,8 +53,7 @@ export async function savedPrerequisiteReview(courseKey: string, userId: string)
         Saved steps to review
       </h2>
       <p className="mt-1 text-sm">
-        Open a question to review the marked answers. This practice does not change your grade or
-        mastery.
+        Open a question to review the marked answers. This practice does not change your mastery.
       </p>
       <ul className="divide-y divide-border">{items.slice(0, 3)}</ul>
       {items.length > 3 && (
