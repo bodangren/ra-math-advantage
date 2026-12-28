@@ -498,6 +498,7 @@ Dependencies:
 ## Active Tracks
 
 - [~] **Track: Math Pilot Fast Lane** — **IN PROGRESS** (PM 2026-11-26)
+   [One synthetic student used all four courses](./tracks/math-pilot-fastlane_20261126/evidence.md#one-student-in-four-courses-on-28-december). Each teacher report showed the correct course history. Students can correct a missed answer or start a blank attempt.
    The [four local classes](./tracks/math-pilot-fastlane_20261126/evidence.md#four-local-classes-on-28-december) saved and reloaded 160 results. Teachers saw all 160. The offline report accepted dated IM1 and IM2 corrections without awarding mastery.
    Merge `151859144` included the 16 remote commits. The local branch retains the unified course paths. The current Cloudflare account has no zone. The production target is still open.
    A study retry now checks the student and the course. The two degree cards have different labels. Chrome opened all three study activities on the first click at `b7ea1b019`.

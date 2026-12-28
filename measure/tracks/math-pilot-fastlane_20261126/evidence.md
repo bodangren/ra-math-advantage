@@ -884,3 +884,32 @@ In separate local classes, two synthetic students missed Lesson 1.1 and correcte
 The class filter controls which students the teacher can select. A saved attempt identifies the course activity and the student. It does not identify the class. The export covers the selected student's work across classes in the course. The app blocks a module export if it cannot verify the sequence or if any lesson exceeds 100 saved answers, including guided answers.
 
 The four initial history checks, four teacher checks, eleven rehearsal checks and two offline instructions checks failed before their fixes. The final 126 focused tests in 11 suites passed. All three offline Chrome tests passed. Formatting, lint, the type check, the build, the release markers and the project checks passed. The local Worker denied a signed-out report request. It preserved the 14 checked sign-in destinations.
+
+### One student in four courses on 28 December
+
+Chrome used one synthetic student account and one teacher on the local app. The teacher added the same account to each new class. The student went directly to the lesson skill in each row. The first answer had one error. The student corrected that field. The two earlier questions stayed blank. The teacher saw the missed step before the correction.
+
+| Active course | Earlier work | Target | Result after correction |
+|---|---|---|---|
+| IM1 | IM1 Lesson 1.1 | IM1 Lesson 1.2 | 3 of 3 |
+| IM2 | IM1 Lesson 11.1 | IM2 Lesson 1.2 | 4 of 4 |
+| IM3 | IM2 Lesson 8.1 | IM3 Lesson 1.1 | 4 of 4 |
+| AP Precalculus | IM3 Lesson 3.5 | AP Topic 1.5 | 3 of 3 |
+
+After the last course, the student opened each set again. All four corrections were present. Each teacher report showed the error and the correction for its own course. No corrected field remained in **Steps to review**. These results count answer fields. They do not establish mastery or grant credit for an earlier course.
+
+Two other Chrome checks passed. In IM2 the student passed both earlier questions, then missed the whole angle. **Correct the marked answer** focused that field before and after a reload. The student corrected the value and started a blank attempt. A reload restored the saved correction. In IM3 the student missed the difference of two radicals twice. After the earlier practice, Question 3 showed the second error. The student corrected it. The next visit opened a blank question. The IM3 return uses the 24 most recent skill attempts.
+
+One IM3 test and three prerequisite tests failed before the fixes at `66be56748` and `901fd5b24`. All 107 focused tests in 12 suites passed. Formatting, lint, the type check, the build, the release markers and project checks passed. The local Worker preserved the 14 sign-in destinations and denied the signed-out report request. The build used test settings. No school records or production services were used in these checks.
+
+The only affected workspace was `apps/math`. The local logs are in `/tmp/hs-review.HYJ8fm/`. All commands below exited 0 in the locked copy.
+
+| Log | Command |
+|---|---|
+| `g497test` | `npm run test --workspace=apps/math -- --maxWorkers=2 --testTimeout=60000 __tests__/lib/courses/prerequisites.test.tsx __tests__/components/student/Im3SkillPractice.test.tsx __tests__/courses/im3-targeted-prerequisites.test.tsx __tests__/courses/ __tests__/convex/im3-skill-history.test.ts __tests__/convex/prerequisite-attempts.test.ts __tests__/app/api/practice/ __tests__/scripts/pilot` |
+| `ts497` | `npm run typecheck --workspace=apps/math` |
+| `f497` | `npm run format:check` |
+| `l497` | `npm run lint --workspace=apps/math` |
+| `b497.log` | `npm run build` in `apps/math` |
+| `s497.log` | `node scripts/pilot/release.ts` in `apps/math` |
+| `d497` | `npm run doctor` |

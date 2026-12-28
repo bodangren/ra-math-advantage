@@ -293,6 +293,10 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 
 ### Direct entry and correction in the unified app
 
+- [x] Guide students to the first unconfirmed step in each practice set. If both earlier steps are correct, help the student edit the missed answer. Keep review optional. `901fd5b24`
+- [x] Show when the app saved each practice answer. Let an active student try the question again with blank fields. Keep past answers and scores. `901fd5b24`
+- [x] Show the latest missed IM3 answer in recent history when a student returns to that question. Exclude other questions and corrected attempts. `66be56748` See the [local Chrome checks](./evidence.md#one-student-in-four-courses-on-28-december).
+
 - [x] Give students a direct route to the target for all 138 sets. Link a missed step to its own example and the independent check. Restore the correct lesson or question. Keep all stages optional. `ac15e659b`
 - [x] Show a teacher the recent steps that still need review. Link each step to the correct course key. Keep corrections in the history. `8746b3908`
 - [x] Keep the practice destination after sign-in. Check the target and the course before showing it. `e94348e51`
