@@ -213,7 +213,7 @@ The light checkpoints replace the S1, S4, S5, and S6 user manual verification ta
 
 ## Phase P4: Production backend and live URL (Stage A) [checkpoint: a89e8f5e0]
 
-The [P4 verification](./evidence.md#p4-live-release-verification-on-28-december) covers the first live lesson and score. The later class capacity checks remain open in P8.
+The [P4 verification](./evidence.md#p4-live-release-verification-on-28-december) covers the first live lesson and score. The [P8 results](./evidence.md#four-live-classes) cover all four classes.
 
 The orchestrator runs all deployment and live smoke commands. Roles write configuration and scripts only.
 
@@ -371,7 +371,7 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 - [x] Check IM3 access on every Study Hub request. Keep each retry with the original student. Use separate labels for polynomial degree and angle measure. `9c15ed31f` `0f77d853a` `0adc230e8` `a4b08866e`
 - [x] Prevent the first click from failing while IM3 study controls load. Verify immediate use in Chrome. `822d7a301` `b7ea1b019`
 - [x] Show dated IM1 and IM2 checkpoint attempts for one authorized student. Keep follow-up answers separate. Export anonymous rows to the offline report. Check both courses in Chrome. `814524176` `48db682e0` `145b5ebf9` `c061abfc5` `105260aae` `e8785efee`
-- [x] Cover IM1 and IM2 in the classroom rehearsal. Verify assignment, save, reload and class results locally. Keep the live checks open under T8.1. `d0746b239` `62562f8c8`
+- [x] Cover IM1 and IM2 in the classroom rehearsal. Verify assignment, save, reload and class results locally. See T8.1 for the live checks. `d0746b239` `62562f8c8`
 
 ## Phase P5: AP Precalculus import and Stage B deployment [checkpoint: 8bf49fb72]
 
@@ -461,7 +461,7 @@ Execute T6.1 through T6.6 for IM3 during Stage A. Reuse the same course-aware co
 
 The combined Review A+B passed at `e06a1d761`. The Chrome assignment checks passed at `ff3bcca9a`. The [live teacher checks](./evidence.md#live-teacher-checks) passed in all four courses at `da62dcca8`.
 
-## Phase P7: Hardening
+## Phase P7: Hardening [checkpoint: f8d79789e]
 
 Complete T7.1 through T7.4 for Stage A. T7.5 closes the remaining Precalculus work in Stage B.
 
@@ -503,22 +503,22 @@ Complete T8.1 through T8.4 for Stage A. Complete T8.5 through T8.7 after P5.
 
 - [x] Restore the IM3 text fallback for an approved skill with incomplete lesson data. Block links to other courses. `ff3bcca9a`
 - [x] Read the ordered course index in batches. `21d84487e` Check next-lesson suggestions under class load.
-- [~] Task: T8.1 — Measure class load (Green; orchestrator runs the script).
+- [x] Task: T8.1 — Measure class load (Green; orchestrator runs the script). `62562f8c8` `da62dcca8`
     - [x] IM3 passed the live run with 40 students. The 95th percentile was 1,302 ms.
-    - [~] IM1 and IM2 stopped during assignment. Repeat the class runs after the Worker can serve both teacher pages.
-    - All [four local classes](./evidence.md#four-local-classes-on-28-december) passed. Repeat on the school domain and record the route.
+    - [x] Repeat IM1 and IM2 after the assignment failure. Both classes passed on Workers Paid.
+    - All [four local classes](./evidence.md#four-local-classes-on-28-december) and [four live classes](./evidence.md#four-live-classes) passed.
     - Write a script in `apps/math/scripts/pilot/` with Node `fetch`. Add no dependency.
     - Use 40 synthetic students on one network. Sign in, answer, and reload on the live URL.
     - Use a Hong Kong route if one exists on this machine. Otherwise run direct. Record the route in `evidence.md`.
     - Use staging for the initial check only if the live URL is not ready. State the target in `evidence.md`.
     - Record p95 save time and any HTTP 429 or provider limit error.
     - Done when the live gradebook shows all 40 saved results and no limit error remains.
-- [x] Task: T8.2 — Export and delete a student record (Red then Green).
+- [x] Task: T8.2 — Export and delete a student record (Red then Green). `a0f2a0634`
     - Add an operator export script for one student. Exclude credentials and secrets from the export.
     - Add an operator script or internal mutation to delete the student account and all associated rows.
     - Include profile, credential, enrollments, attempts, progress, queue, spaced repetition system (SRS), and receipts.
     - Done when synthetic data tests prove the export is scoped and deletion leaves no student rows. Other students' rows remain intact.
-- [x] Task: T8.3 — Write the [data note](./data-note.md) (Green).
+- [x] Task: T8.3 — Write the [data note](./data-note.md) (Green). `4c6682514`
     - [x] Check the [school data procedure](./evidence.md#school-data-procedure-on-28-december) against the Sydney release. Separate offline MAP Growth entries from the app export and deletion paths.
     - Write the one-page `data-note.md` in this track directory.
     - State the verified Convex region, Cloudflare, stored aliases, answers, scores, retention rule, and deletion procedure.
@@ -530,18 +530,18 @@ Complete T8.1 through T8.4 for Stage A. Complete T8.5 through T8.7 after P5.
     - Verify the Stage A teacher rehearsal with synthetic data on the checked release. Include class creation, enrollment, assignment, grading, reload, and password reset.
     - Verify the IM3 capacity and data evidence from T8.1 through T8.3.
     - Done when the orchestrator signs the rehearsal checklist and records the teacher-ready IM3 URL and build commit. Report the URL to the PM.
-- [~] Task: T8.5 — Verify class capacity for Precalculus (Green; orchestrator runs the script).
+- [x] Task: T8.5 — Verify class capacity for Precalculus (Green; orchestrator runs the script). `14d249d29` `da62dcca8`
     - [x] The teacher and student saw the same grade and feedback on the saved AP response.
     - [x] Verify Workers Paid. Deploy the new Worker and Pages versions. Repeat the IM3 and AP checks. Complete the IM1 and IM2 runs under T8.1.
-    - [~] Resolve the [Worker CPU limit](./evidence.md#worker-capacity-on-28-december) before recording class capacity. Repeat the full run on the verified version.
+    - [x] Repeat the [failed runs](./evidence.md#worker-capacity-on-28-december). AP Precalculus passed with 40 students. The separate IM3 check passed.
     - Repeat T8.1 for `precalc` on the live Stage B release. Include a separate IM3 smoke check.
     - Use the Hong Kong route if available. Otherwise record the direct route.
     - Done when the gradebook displays each saved result for the synthetic class with no limit error. Record p95 and route.
-- [x] Task: T8.6 — Verify export and deletion on the merged schema (Red then Green).
+- [x] Task: T8.6 — Verify export and deletion on the merged schema (Red then Green). `6244236cd` `f00acae16`
     - Include the imported Precalculus tables and shared records in the export and deletion paths.
     - Update the data note to cover both courses.
     - Done when the synthetic export and deletion tests cover both courses without loss of other students' records.
-- [~] Task: T8.7 — Both courses live (orchestrator; Stage B milestone).
+- [x] Task: T8.7 — Both courses live (orchestrator; Stage B milestone). `da62dcca8`
     - Verify the P5 release, P6 and P7 reviews and checkpoints, and the P8 capacity and data evidence.
     - Run the synthetic teacher and student rehearsal in both courses on the checked release.
     - Done when both course flows pass on the same live URL. Record the build commit and report the URL to the PM.

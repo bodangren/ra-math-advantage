@@ -351,9 +351,7 @@ Chrome used the anonymous local server at `http://localhost:3000`. Chrome blocke
 
 ## P8: Class load and data
 
-Record the target, network route, class size, p95 save time, limit errors, gradebook result, export and deletion proof for each course.
-Record the data note and school terms status.
-Record the teacher-ready IM3 milestone and the both-courses-live milestone separately.
+See the [first IM3 milestone](#live-im3-on-28-december), [class tests](#four-live-classes), [record tests](#student-data-and-ap-class-follow-up-on-28-december) and [data procedure](#school-data-procedure-on-28-december).
 
 ## P9: Repository and release
 
@@ -1374,3 +1372,18 @@ On 28 December 2026 the operator used teacher and student sessions on the [schoo
 | AP Precalculus | `my6y4yq1` | Teacher and student saw 1/4 and matching feedback. |
 
 The IM3 student also changed the password and signed in again. Two additional IM3 students signed in after bulk enrollment. The operator used the live forms and endpoints through Node 24. The earlier Chrome assignment check ran locally.
+
+### Four live classes
+
+On 28 December 2026 the operator ran [the rehearsal script](../../../apps/math/scripts/pilot/classroom.mjs) with Node 24 on one Mac. The Mac used a direct connection to [the school site](https://hsmath.reading-advantage.com/auth/login). No Hong Kong school virtual private network (VPN) was available. Each class ran separately. Within each class, 40 synthetic students completed each step as a group. Each line uses [the same release](#school-release-on-workers-paid) at `da62dcca8`.
+
+| Course | Run | Signed in | Saved | Reloaded | Teacher saw | 95th percentile save | HTTP 429 | Other HTTP errors | Limit errors |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| IM3 | `my6y43nt` | 40 | 40 | 40 | 40 | 1,354 ms | 0 | 0 | 0 |
+| AP Precalculus | `my6y5d9l` | 40 | 40 | 40 | 40 | 1,370 ms | 0 | 0 | 0 |
+| IM1 | `my6y6kju` | 40 | 40 | 40 | 40 | 1,056 ms | 0 | 0 | 0 |
+| IM2 | `my6y7ngr` | 40 | 40 | 40 | 40 | 577 ms | 0 | 0 | 0 |
+
+For IM1 and IM2 the teacher checked each student in **Checkpoint results**. For IM3 and AP Precalculus the teacher checked each student's lesson status in the gradebook. The [separate teacher checks](#live-teacher-checks) verified score details. A separate IM3 student saved in 446 ms after the AP run. Reload and teacher verification passed. The [earlier failures](#worker-capacity-on-28-december) occurred on the previous version.
+
+**Stage B sign-off.** Codex, release operator, 28 December 2026. IM3 and AP Precalculus passed on the same site. IM1 and IM2 also passed. P8 follows `f8d79789e` and uses the [same workspace gates](#p4-live-release-verification-on-28-december). The export and deletion tests used local synthetic records. No operator removed school data. The [data note](./data-note.md) lists the open school decisions. This rehearsal does not authorize use of real records.
