@@ -91,6 +91,7 @@ it.each([
   ["im1", "11.7", "0.1", 464, 463, "This lesson"],
   ["im1", "13.2", "7", 493, 492, "Integrated Math 1, Lesson 11.4"],
   ["im2", "7.7", "0.3", 634, 631, "This lesson"],
+  ["im2", "10.6", "6", 678, 681, "Integrated Math 1, Lesson 1.4"],
   ["im2", "11.2", "6", 954, 960, "This lesson"],
 ] as const)(
   "restores the matched practice in %s %s without replacing the saved source",
@@ -116,6 +117,7 @@ it.each([
   ["im1", "9.7", "999"],
   ["im2", "7.7", "999"],
   ["im2", "7.6", "0.12"],
+  ["im2", "10.6", "999"],
   ["im2", "11.2", "999"],
   ["im2", "9.4", "999"],
   ["im1", "1.2", "-40"],

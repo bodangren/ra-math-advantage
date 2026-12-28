@@ -2137,6 +2137,7 @@
       "explanation": "Both terms contain √11. Their sum is (4 + 5)√11 = 9√11."
     },
     "specific": {
+      "practicePair": "678-681",
       "wrong": 6,
       "title": "Combine coefficients of like terms",
       "teacher": "Multiplying the coefficients gives 3 × 2 = 6. Ask which operation connects the original terms.",
