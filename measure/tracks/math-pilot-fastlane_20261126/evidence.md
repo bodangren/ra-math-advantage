@@ -1299,9 +1299,9 @@ The AP run `my6x822l` signed in all 40 students. Twelve lesson opens returned HT
 
 The Sydney logs showed 68 successful AP lesson queries and 28 successful saves. A separate check opened one synthetic lesson 40 times. Fourteen reads returned HTTP 500. The Worker trace captured 11 `exceededCpu` outcomes. Pages reported a Worker exception. The script did not identify this response as a provider limit. Do not treat the zero counter as proof of capacity.
 
-The teacher gave the first AP response 1/4 for the completed part. The first grade reload returned HTTP 500. A separate read verified the saved score and feedback in both views without a second grade submission. The Cloudflare dashboard showed Workers Free with a 10 ms CPU limit. Resolve this limit before the class release.
+The teacher gave the first AP response 1/4 for the completed part. The first grade reload returned HTTP 500. A separate read verified the saved score and feedback in both views without a second grade submission. The Cloudflare dashboard showed Workers Free with a 10 ms CPU limit. See the [repeat on Workers Paid](#school-release-on-workers-paid).
 
-IM1 run `my6xfrbx` and IM2 run `my6xgq3o` stopped during assignment with HTTP 500. Neither created a student. A separate check made six read requests to the three Integrated Math teacher pages. Four succeeded. The IM2 assignment page and the IM3 gradebook returned HTTP 500. The trace reported four successful invocations and two CPU limit errors. The first IM3 result above applies only to that run. Keep the class release open.
+IM1 run `my6xfrbx` and IM2 run `my6xgq3o` stopped during assignment with HTTP 500. Neither created a student. A separate check made six read requests to the three Integrated Math teacher pages. Four succeeded. The IM2 assignment page and the IM3 gradebook returned HTTP 500. The trace reported four successful invocations and two CPU limit errors. The first IM3 result above applies only to that run. The operator withheld the class release.
 
 ### Common Core evidence on 28 December
 
@@ -1320,7 +1320,7 @@ Mastery Advantage commit `db93f2d` corrected 31 draft explanations. All 187 reas
 
 ### P4 live release verification on 28 December
 
-The phase starts after `d1396923f`. The [school site](https://hsmath.reading-advantage.com/auth/login) serves the [tested IM3 release](#live-im3-on-28-december). The school uses Sydney. The first teacher and student completed the sign-in and saved score checks. The release does not yet meet the later class capacity requirement. Daniel approved Workers Paid at $5 per month plus applicable usage. The checkout required the owner to enter billing details. Confirm activation before deploying a new version.
+The phase starts after `d1396923f`. The [school site](https://hsmath.reading-advantage.com/auth/login) serves the [tested IM3 release](#live-im3-on-28-december). The school uses Sydney. The first teacher and student completed the sign-in and saved score checks. The first release failed the later class capacity check. Daniel approved Workers Paid at $5 per month plus applicable usage. The checkout required the owner to enter billing details. The [next release](#school-release-on-workers-paid) used the updated plan.
 
 **Local checks.** The clean copies used Node 24 and the locked dependencies. The baseline came from the accepted P1 logs at `p1-96aa23b87`, the S4 logs and a repeat of D2 at `db7b4bb30`. The comparison included `apps/math`, `apps/integrated-math-1`, `apps/integrated-math-2`, `apps/pre-calculus` and these ten packages. They were `core-auth`, `core-convex`, `rate-limiter`, `lesson-renderer`, `activity-components`, `math-content`, `knowledge-space-core`, `knowledge-space-practice`, `practice-core` and `app-shell`.
 
@@ -1338,3 +1338,22 @@ From the repository root, set `CI=true`, `GATES_IM3_BASE=measure/runs/math-pilot
 The unified suite passed 20,772 tests in 1,124 files on both runs. It skipped six tests. The corrected IM2 fixture uses the real command and its imports. It leaves the original files intact. All 1,052 IM2 tests passed in 81 files. Five separate extractor tests passed. The IM2 lint, type check and build passed again. The logs are `im2g642`, `extr642` and `guard-*-644`.
 
 The builds regenerated local route declarations. A test copy also rewrote the route list. The operator excluded these generated changes. The clean copy at `a226c1f5d` had no generated changes. The architecture check verified five files. The doctor passed all checks in both copies.
+
+### School release on Workers Paid
+
+On 28 December 2026 Daniel completed the purchase. The operator verified the current plan in Cloudflare. The [school login](https://hsmath.reading-advantage.com/auth/login) uses release `da62dcca86e9fd1dbcc0fdfe49f8d580dbe4d5ae`. The operator checked both D13 build markers and published the same app again.
+
+| Target | Verified selection |
+| --- | --- |
+| Private Worker `ra-hsmath-app` | `cfad1833-f780-4eae-8559-f04744d01657` |
+| Pages `ra-hsmath` on `master` | `fd4bb452-364e-4eed-8de3-a5fb3ee479bf` |
+| Pages service binding | `MATH` to the private Worker |
+| Convex | `reliable-bullfrog-377` in Sydney |
+
+The school alias and certificate were active. Both alternate Pages addresses returned HTTP 404. The Worker had no public or preview address.
+
+**P5 data check.** The [initial Sydney release](#sydney-release-on-28-december) already included all four courses before the first synthetic class. This update needed no schema change or seed. The operator kept the same backend and used the [recovery procedure](./deploy-runbook.md). A read of the original IM3 class `my6x4527` found all 40 active students and all 40 matching Lesson 1.1 gradebook entries. The check created no records.
+
+The new IM3 run `my6y3dk0` restored the guided work and the independent score of 8/8. The teacher saw the same independent score. The student and teacher views matched on three skills. The AP Precalculus run `my6y4yq1` restored the written work. Both views showed the teacher score of 1/4 and the same feedback. The operator also verified a separate IM3 save, reload and gradebook read after the AP class run in `my6y6649`.
+
+The [14-workspace checks](#p4-live-release-verification-on-28-december) cover the imported app, the teacher features, the pilot safeguards and the class test script. No app or test file changed after the IM2 test correction. The only changes since the P4 checkpoint are Measure records.

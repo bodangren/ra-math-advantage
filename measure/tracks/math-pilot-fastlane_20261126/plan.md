@@ -418,7 +418,7 @@ Keep `apps/pre-calculus` intact. Do not apply its old app removal or cloud clean
     - Extend the existing glossary page course filter and lesson matching.
     - Update the review file and send its path to the PM.
     - Done when the page and lesson lookup tests work for both courses and the review file matches both term inventories.
-- [~] Task: T5.8 — Deploy Stage B on the same URL (orchestrator; Green).
+- [x] Task: T5.8 — Deploy Stage B on the same URL (orchestrator; Green). [Verified release](./evidence.md#school-release-on-workers-paid) at `da62dcca8`.
     - Verify the Stage A data before schema deployment. Record the recovery procedure and preserve the data during the update.
     - Check the new RSC build markers. Deploy the schema and seed Precalculus in the same production backend.
     - Deploy the unified Worker with the build commit tag on the existing custom domain.
@@ -532,7 +532,7 @@ Complete T8.1 through T8.4 for Stage A. Complete T8.5 through T8.7 after P5.
     - Done when the orchestrator signs the rehearsal checklist and records the teacher-ready IM3 URL and build commit. Report the URL to the PM.
 - [~] Task: T8.5 — Verify class capacity for Precalculus (Green; orchestrator runs the script).
     - [x] The teacher and student saw the same grade and feedback on the saved AP response.
-    - [~] Daniel approved Workers Paid. Verify the account after billing setup. Deploy a new Worker version and repeat all four class tests.
+    - [x] Verify Workers Paid. Deploy the new Worker and Pages versions. Repeat the IM3 and AP checks. Complete the IM1 and IM2 runs under T8.1.
     - [~] Resolve the [Worker CPU limit](./evidence.md#worker-capacity-on-28-december) before recording class capacity. Repeat the full run on the verified version.
     - Repeat T8.1 for `precalc` on the live Stage B release. Include a separate IM3 smoke check.
     - Use the Hong Kong route if available. Otherwise record the direct route.

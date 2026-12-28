@@ -15,7 +15,7 @@ Keep credentials out of commands, files and logs.
 | Production Convex deployment | [school](https://dashboard.convex.dev/d/reliable-bullfrog-377) in Sydney, `aws-ap-southeast-2` |
 | School site | `https://hsmath.reading-advantage.com` |
 | DNS alias | `hsmath` CNAME `ra-hsmath.pages.dev` |
-| Checked commit and Worker version | [da62dcca8 and active versions](./evidence.md#live-im3-on-28-december) |
+| Checked commit and Worker version | [da62dcca8 on Workers Paid](./evidence.md#school-release-on-workers-paid) |
 
 The Worker has no public route. Keep `workers.dev` and preview URLs off.
 Use the [Pages service binding](https://developers.cloudflare.com/pages/functions/bindings/#service-bindings) named `MATH`.
