@@ -350,7 +350,7 @@ export const set01: SkillQuestions[] = [
       ],
       ["8", "3", "−", "0.1", "2.9", 23.2],
       ["15", "2", "+", "⅖", "2⅖", 36, "One lap is 2⅖ miles. Find the miles in 15 laps."],
-      ["6", "200", "−", "1", "199", 1194],
+      ["4", "200", "−", "1", "199", 796],
       ["3", "7", "+", "¾", "7¾", 93 / 4],
       [
         "20",
@@ -609,7 +609,7 @@ export const set01: SkillQuestions[] = [
       [
         "A number x is 11 more than the quotient of x and 3.",
         ["x = x/3 + 11", "x + 11 = x/3", "x = (x + 11)/3", "x = 3x + 11"],
-        "A plane flies at 9,000 meters. It goes down 400 meters each minute. Its altitude is y meters after x minutes.",
+        "A plane flies at 9,000 meters. It goes down 400 meters each minute. Its altitude is y meters after x minutes. Enter numbers without commas.",
         -400,
         9000,
       ],
@@ -649,13 +649,13 @@ export const set01: SkillQuestions[] = [
       ["x + 8 = 3", -5, "y/6 = −7", -42],
       ["−4x = 52", -13, "y − 2.5 = 4", 6.5],
       ["31 = x + 45", -14, "−(2/3)y = 10", -15],
-      ["x/(−5) = 8", -40, "7y = 4", 4 / 7],
+      ["x/(−5) = 8", -40, "4.2 = y − 7", 11.2],
       ["−x = 16", -16, "y + 1/2 = 3/4", 1 / 4],
       ["−9 + x = −2", 7, "12 = (4/5)y", 15],
       ["6x = −45", -7.5, "y − (−3) = 11", 8],
       ["−12 = x − 32", 20, "y/3 = 5/6", 5 / 2],
       ["−8x = −88", 11, "y + 6.2 = 1.7", -4.5],
-      ["x/9 = 0", 0, "−15 = −(5/2)y", 6],
+      ["−9 = x − 9", 0, "−15 = −(5/2)y", 6],
       ["0.4x = 10", 25, "y − 3/4 = −1", -1 / 4],
     ],
     ([first, x, second, y]) =>
@@ -772,7 +772,7 @@ export const set01: SkillQuestions[] = [
     "solve-linear-equations-that-have-the-variable-on-both-sides",
     [
       ["4(x − 1) = (1/2)x + 10", 4],
-      ["9x − 4 = 5x − 28", -6],
+      ["3(3x − 2) = 5x − 30", -6],
       ["2(3x + 1) = 4x − 7", -9 / 2],
       ["(2/3)x + 5 = x − 1", 18],
       ["−(x − 8) = 3x + 20", -3],
@@ -782,7 +782,7 @@ export const set01: SkillQuestions[] = [
       ["(3/4)x − 2 = (1/2)x + 1", 12],
       ["7 − x = 5(x + 2) + 3", -1],
       ["(x + 5)/2 = 2x − 5", 5],
-      ["0.3x + 1.2 = 0.8x − 2.3", 7],
+      ["0.3(x + 4) = 0.8x − 2.3", 7],
     ],
     ([equation, x]) =>
       q(
@@ -795,12 +795,12 @@ export const set01: SkillQuestions[] = [
     "solve-proportions-algebraically-including-those-with-variabl",
     [
       ["(x + 5)/6 = (x − 1)/3", 7],
-      ["8/x = 12/27", 18],
+      ["8/(x − 3) = 12/27", 21],
       ["(2x − 1)/5 = (x + 4)/3", 23],
       ["6/(x + 2) = 3/7", 12],
       ["(x − 3)/4 = −5/2", -7],
       ["5/(x − 1) = 2/(x + 2)", -4],
-      ["3x/8 = 9/4", 6],
+      ["3x/8 = (x + 3)/4", 6],
       ["(x + 1)/(x − 5) = 3/2", 17],
       ["(4 − x)/3 = x/9", 3],
       ["7/2 = (x + 6)/(−4)", -20],
@@ -946,19 +946,19 @@ export const set01: SkillQuestions[] = [
       [
         "A film lasts 2.5 hours. Find its length in seconds. Use 1 h = 60 min and 1 min = 60 s.",
         ["Length (s)", 9000],
-        "A rectangle has a perimeter of 46 m and a length of 15 m. Use P = 2l + 2w to find its width w.",
+        "A rectangle has a perimeter of 46 m and a length of 15 m. Use P = 2l + 2w to find its width w. Enter numbers without commas.",
         ["Width (m)", 8],
       ],
       [
         "A heart beats 72 times each minute. Find the number of beats in one day. Use 1 h = 60 min and 1 day = 24 h.",
         ["Beats per day", 103680],
-        "A box has a volume of 360 in³, a length of 12 in and a width of 5 in. Use V = lwh to find its height h.",
+        "A box has a volume of 360 in³, a length of 12 in and a width of 5 in. Use V = lwh to find its height h. Enter numbers without commas.",
         ["Height (in)", 6],
       ],
       [
         "A tap gives 0.5 liters each second. Find its rate in milliliters per minute. Use 1 L = 1,000 mL and 1 min = 60 s.",
         ["Rate (mL/min)", 30000],
-        "A bus goes 156 km in 3 hours. Use d = rt to find its average speed r.",
+        "A bus goes 156 km in 3 hours. Use d = rt to find its average speed r. Enter numbers without commas.",
         ["Average speed (km/h)", 52],
       ],
       [
@@ -970,7 +970,7 @@ export const set01: SkillQuestions[] = [
       [
         "Aluminum has a density of 2.7 grams per cubic centimeter. Find its density in kilograms per cubic meter. Use 1 kg = 1,000 g and 1 m = 100 cm.",
         ["Density (kg/m³)", 2700],
-        "A piece of iron has a mass of 156 g and a density of 7.8 g/cm³. Use D = m/V to find its volume V.",
+        "A piece of iron has a mass of 156 g and a density of 7.8 g/cm³. Use D = m/V to find its volume V. Enter numbers without commas.",
         ["Volume (cm³)", 20],
       ],
       [
@@ -996,16 +996,15 @@ export const set01: SkillQuestions[] = [
         "Write each conversion fact as a fraction so that the old unit cancels. In a formula, substitute the known values with their units.",
       ),
   ),
-  // [story, question, choices, axis question, unit, axis value, point, meanings]
-  set<[string, "dependent" | "independent", Options, string, string, number, string, Options]>(
+  // [story, question, choices, axis question, axis value, point, meanings]
+  set<[string, "dependent" | "independent", Options, string, number, string, Options]>(
     "distinguish-independent-and-dependent-variables-in-real-worl",
     [
       [
         "Ken walks at the same speed each day. He records the minutes that he walks and the calories that he burns.",
         "dependent",
         ["Calories burned", "Minutes walked", "Walking speed"],
-        "The vertical axis starts at 0. Each grid line shows 25 calories more than the line below it. A point is 5 grid lines above the horizontal axis.",
-        "calories",
+        "The vertical axis starts at 0. Each grid line shows 25 more than the line below it. A point is 5 grid lines above the horizontal axis.",
         125,
         "(0, 0)",
         [
@@ -1018,8 +1017,7 @@ export const set01: SkillQuestions[] = [
         "A shop sells apples at a fixed price for each kilogram. A clerk records the mass and the cost of each bag.",
         "independent",
         ["Mass of the bag", "Cost of the bag", "Price of one kilogram"],
-        "The vertical axis starts at 0. Each grid line shows $4 more than the line below it. A point is 7 grid lines above the horizontal axis.",
-        "dollars",
+        "The vertical axis starts at 0. Each grid line shows 4 more than the line below it. A point is 7 grid lines above the horizontal axis.",
         28,
         "(3, 12)",
         ["A bag of 3 kg costs $12.", "A bag of 12 kg costs $3.", "Each kilogram costs $12."],
@@ -1028,8 +1026,7 @@ export const set01: SkillQuestions[] = [
         "Water drains from a pool through a pipe. A worker records the time in hours and the depth of the water in centimeters.",
         "dependent",
         ["Depth of the water", "Time", "Width of the pipe"],
-        "The vertical axis starts at 0. Each grid line shows 15 cm more than the line below it. A point is halfway between the 4th and the 5th grid lines above the horizontal axis.",
-        "cm",
+        "The vertical axis starts at 0. Each grid line shows 15 more than the line below it. A point is halfway between the 4th and the 5th grid lines above the horizontal axis.",
         67.5,
         "(0, 90)",
         [
@@ -1042,8 +1039,7 @@ export const set01: SkillQuestions[] = [
         "A taxi charges a starting fee and a fixed amount for each mile. A driver records the distance in miles and the fare in dollars of each ride.",
         "independent",
         ["Distance of the ride", "Fare for the ride", "Starting fee"],
-        "The horizontal axis starts at 0. Each grid line shows 2 miles more than the line to its left. A point is 6 grid lines to the right of the vertical axis.",
-        "miles",
+        "The horizontal axis starts at 0. Each grid line shows 2 more than the line to its left. A point is 6 grid lines to the right of the vertical axis.",
         12,
         "(0, 3)",
         [
@@ -1056,8 +1052,7 @@ export const set01: SkillQuestions[] = [
         "A student gives each plant a different amount of water. After 30 days, she measures how tall each plant is. She records the water in mL per day and the height in centimeters.",
         "dependent",
         ["Height of the plant", "Amount of water", "Number of days in the test"],
-        "The vertical axis starts at 0. Each grid line shows 5 cm more than the line below it. A point is 9 grid lines above the horizontal axis.",
-        "cm",
+        "The vertical axis starts at 0. Each grid line shows 5 more than the line below it. A point is 9 grid lines above the horizontal axis.",
         45,
         "(40, 18)",
         [
@@ -1070,8 +1065,7 @@ export const set01: SkillQuestions[] = [
         "A candle burns until it is gone. Omar records the time in hours and the height of the candle in centimeters.",
         "independent",
         ["Time", "Height of the candle", "Width of the candle"],
-        "The vertical axis starts at 0. Each grid line shows 3 cm more than the line below it. A point is 6 grid lines above the horizontal axis.",
-        "cm",
+        "The vertical axis starts at 0. Each grid line shows 3 more than the line below it. A point is 6 grid lines above the horizontal axis.",
         18,
         "(8, 0)",
         [
@@ -1084,8 +1078,7 @@ export const set01: SkillQuestions[] = [
         "A worker gets the same pay for each hour. She records the hours that she works and her total pay in dollars.",
         "dependent",
         ["Total pay", "Hours worked", "Pay for one hour"],
-        "The vertical axis starts at 0. Each grid line shows $50 more than the line below it. A point is 8 grid lines above the horizontal axis.",
-        "dollars",
+        "The vertical axis starts at 0. Each grid line shows 50 more than the line below it. A point is 8 grid lines above the horizontal axis.",
         400,
         "(10, 180)",
         [
@@ -1098,8 +1091,7 @@ export const set01: SkillQuestions[] = [
         "A diver goes down in the sea. An instrument records the depth in meters and the water pressure in atmospheres.",
         "independent",
         ["Depth", "Water pressure", "Mass of the diver"],
-        "The horizontal axis starts at 0. Each grid line shows 10 meters more than the line to its left. A point is halfway between the 3rd and the 4th grid lines to the right of the vertical axis.",
-        "meters",
+        "The horizontal axis starts at 0. Each grid line shows 10 more than the line to its left. A point is halfway between the 3rd and the 4th grid lines to the right of the vertical axis.",
         35,
         "(0, 1)",
         [
@@ -1112,8 +1104,7 @@ export const set01: SkillQuestions[] = [
         "Maya prints many copies of one poster. She records the number of posters and the ink that she uses in milliliters.",
         "dependent",
         ["Ink used", "Number of posters", "Size of one poster"],
-        "The vertical axis starts at 0. Each grid line shows 12 mL more than the line below it. A point is 11 grid lines above the horizontal axis.",
-        "mL",
+        "The vertical axis starts at 0. Each grid line shows 12 more than the line below it. A point is 11 grid lines above the horizontal axis.",
         132,
         "(0, 0)",
         [
@@ -1126,8 +1117,7 @@ export const set01: SkillQuestions[] = [
         "A balloon goes up. A sensor records the altitude in meters and the air temperature in degrees Celsius.",
         "independent",
         ["Altitude", "Air temperature", "Mass of the balloon"],
-        "The horizontal axis crosses the vertical axis at 0 °C. Each grid line shows 5 °C more than the line below it. A point is 3 grid lines below the horizontal axis.",
-        "°C",
+        "The horizontal axis crosses the vertical axis at 0. Each grid line shows 5 more than the line below it. A point is 3 grid lines below the horizontal axis.",
         -15,
         "(2000, 0)",
         [
@@ -1140,8 +1130,7 @@ export const set01: SkillQuestions[] = [
         "A driver starts a long trip. She records the distance in kilometers and the fuel left in the tank in liters.",
         "dependent",
         ["Fuel left", "Distance", "Size of the fuel tank"],
-        "The horizontal axis starts at 0. Each grid line shows 40 km more than the line to its left. A point is 6 grid lines to the right of the vertical axis.",
-        "km",
+        "The horizontal axis starts at 0. Each grid line shows 40 more than the line to its left. A point is 6 grid lines to the right of the vertical axis.",
         240,
         "(0, 50)",
         [
@@ -1154,23 +1143,22 @@ export const set01: SkillQuestions[] = [
         "A class sells tickets at one price. The class records the number of tickets that it sells and the money that it collects in dollars.",
         "independent",
         ["Number of tickets sold", "Money collected", "Price of one ticket"],
-        "The vertical axis starts at $100, not at $0. Each grid line shows $20 more than the line below it. A point is 4 grid lines above the horizontal axis.",
-        "dollars",
+        "The vertical axis starts at 100, not at 0. Each grid line shows 20 more than the line below it. A point is 4 grid lines above the horizontal axis.",
         180,
-        "(25, 200)",
+        "(25, 150)",
         [
-          "The class collects $200 when it sells 25 tickets.",
-          "The class collects $25 when it sells 200 tickets.",
-          "The class collects $200 for each ticket.",
+          "The class collects $150 when it sells 25 tickets.",
+          "The class collects $25 when it sells 150 tickets.",
+          "The class collects $150 for each ticket.",
         ],
       ],
     ],
-    ([story, ask, variables, axis, unit, value, point, meanings]) =>
+    ([story, ask, variables, axis, value, point, meanings]) =>
       q(
         `${story} A graph shows the independent variable on the horizontal axis and the dependent variable on the vertical axis. ${axis} A different point on the graph is ${point}.`,
         [
           pick(ask === "dependent" ? "Dependent variable" : "Independent variable", variables),
-          [`Value that the first point shows on that axis (${unit})`, value],
+          ["Value that the first point shows on that axis", value],
           pick(`Meaning of ${point}`, meanings),
         ],
         "The dependent variable changes because the other variable changes. For the axis, count from the value where the axes cross.",

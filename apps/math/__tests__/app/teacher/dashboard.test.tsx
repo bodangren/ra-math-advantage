@@ -95,7 +95,7 @@ describe("TeacherDashboardPage", () => {
       "/teacher/assessments#standards",
     );
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Teacher dashboard");
-    expect(screen.getByRole("link", { name: "Scores by standard" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Class mastery" })).toHaveAttribute(
       "href",
       "/teacher/im3/competency",
     );

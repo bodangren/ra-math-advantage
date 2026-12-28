@@ -1,7 +1,7 @@
 // @vitest-environment node
 /**
  * Scenarios 2, 3, 4, 7 and 12 of the Mastery Advantage foundation: what one answer proves.
- * A normal test proves the setup and today's result. `it.fails` holds the required result only.
+ * They describe the earlier lesson evidence. daily-practice.test.ts has the required results.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getTeacherClassProficiencyHandler } from "@/convex/objectiveProficiency";
@@ -9,7 +9,7 @@ import { resolveDailyPracticeQueueResult } from "@/convex/queue/queue";
 import { getNextIndependent, getStudentKnowledgeState } from "@/convex/student/knowledge_state";
 import { at, world, type AnswerOptions, type Student } from "./world";
 
-// The full seed is slow under load. A test with the mark it.fails must not "fail" from the time limit.
+// The full seed is slow under load.
 vi.setConfig({ testTimeout: 60_000 });
 
 type World = Awaited<ReturnType<typeof world>>;
@@ -94,16 +94,6 @@ describe("Scenario 2: the same correct answers on days 0, 0, 0 and on days 0, 7,
       { student: "not shown", proficient: false, struggling: true, memory: 0.8 },
     ]);
   });
-
-  // RC6: isProficient uses memory. cardsAtTime (convex/objectiveProficiency.ts:639) ages the first
-  // answers, and computeObjectiveProficiency (objective-proficiency.ts:281) needs a mean of 0.80.
-  // LIMIT: three answers prove a skill today. Rule 2 needs 12. Before you remove the mark, add answers
-  // until Ana is proficient. Without them, "not enough evidence" is equal for both and proves nothing.
-  it.fails("required: proficiency is equal and only memory differs", async () => {
-    const [ana, ben] = (await scenario()).now;
-    expect(ben.memory).not.toBe(ana.memory);
-    expect([ben.proficient, ben.struggling]).toEqual([ana.proficient, ana.struggling]);
-  });
 });
 
 describe("Scenario 3: the first question is missed, then fresh questions are correct", () => {
@@ -154,14 +144,6 @@ describe("Scenario 3: the first question is missed, then fresh questions are cor
     expect(repeat).toMatchObject({ score: 6, maxScore: 6, jobs: [] });
     expect(await result(w, "Ana")).toEqual(now);
   });
-
-  // RC7: a repeat gives no evidence (repeatedLesson, convex/activities.ts:2636), and
-  // unusedIndependentExercises (convex/lib/independent_history.ts:177) has no other question.
-  // RC8: an essential skill needs three correct types (objective-proficiency.ts:126). Two are left.
-  it.fails("required: Ana is proficient after the calculated 12 answers", async () => {
-    const { now } = await scenario();
-    expect(now).toMatchObject({ proficient: true, struggling: false });
-  });
 });
 
 describe("Scenario 4: a proven skill has one more correct answer", () => {
@@ -195,19 +177,6 @@ describe("Scenario 4: a proven skill has one more correct answer", () => {
       memory: 0.79,
     });
   });
-
-  // RC6: the last answer date moves. cardsAtTime (convex/objectiveProficiency.ts:639) then ages the
-  // three old answers to 0.72, and their mean with the new answer is below 0.80.
-  // The same memory of 0.79 cannot enter "mastered" again: determineState
-  // (packages/knowledge-space-core/src/knowledge-state-engine.ts) needs masteryEnter, 0.90.
-  // LIMIT: before you remove the mark, add answers until Ana is proficient under rule 2 (12 answers).
-  it.fails("required: no result falls", async () => {
-    const { before, after } = await scenario();
-    const rank = ["not shown", "review due", "mastered"];
-    expect(rank.indexOf(after.student)).toBeGreaterThanOrEqual(rank.indexOf(before.student));
-    expect(Number(after.proficient)).toBeGreaterThanOrEqual(Number(before.proficient));
-    expect(Number(after.struggling)).toBeLessThanOrEqual(Number(before.struggling));
-  });
 });
 
 describe("Scenario 7: a student has one correct answer of one", () => {
@@ -235,21 +204,6 @@ describe("Scenario 7: a student has one correct answer of one", () => {
     });
     // Ben has no work.
     expect(ana).toEqual(ben);
-  });
-
-  // RC10: strugglingStudents (convex/objectiveProficiency.ts:849) holds each student who has an answer
-  // and is not proficient. There is no state for "not enough evidence".
-  it.fails("required: the teacher report shows the evidence and does not say struggling", async () => {
-    const { teacher, reports } = await scenario();
-    expect(reports[0]).not.toEqual(reports[1]);
-    expect(teacher).toMatchObject({ proficient: false, struggling: false });
-  });
-
-  // RC10: getStudentKnowledgeStateHandler (convex/student/knowledge_state.ts:153) keeps only the
-  // mastered and decaying states. It drops "inProgress".
-  it.fails("required: the student page differs from the page of a student with no work", async () => {
-    const { ana, ben } = await scenario();
-    expect(ana).not.toEqual(ben);
   });
 });
 
@@ -292,14 +246,5 @@ describe("Scenario 12: help, Guided work and an immediate correction in IM3 less
     expect(saved).toMatchObject(fullMarks.map((marks) => ({ ...marks, ...reviewed })));
     expect(w.rows.srs_review_log.map((row) => row.rating)).toEqual(["Hard", "Hard", "Hard"]);
     expect(now).toEqual({ ...noEvidence, struggling: true, memory: 0 });
-  });
-
-  // RC5: submitActivity (convex/activities.ts:2679) schedules a review for an answer with help, and
-  // reviewEvidence (convex/objectiveProficiency.ts:472) counts it as an unsuccessful answer.
-  it.fails("required: answers with hints record no evidence", async () => {
-    // Ben has no work. Help must leave no trace in the evidence of Ana.
-    const { w } = await withHints();
-    expect(await page(w, "Ana")).toEqual(await page(w, "Ben"));
-    expect(await report(w, "Ana")).toEqual(await report(w, "Ben"));
   });
 });

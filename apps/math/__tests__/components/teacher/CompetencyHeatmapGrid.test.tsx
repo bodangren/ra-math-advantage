@@ -243,6 +243,7 @@ describe("CompetencyHeatmapGrid", () => {
       render(
         <CompetencyHeatmapClient heatmapData={data} filter={{ classId: "group", q: "A B" }} />,
       );
+      fireEvent.click(screen.getByText("Work by standard"));
       expect(screen.getByText("No scores yet.")).toBeVisible();
       expect(screen.queryByRole("table")).toBeNull();
       expect(screen.queryByText(/Recorded scores/)).toBeNull();

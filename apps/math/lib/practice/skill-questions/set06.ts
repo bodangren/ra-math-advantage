@@ -53,10 +53,10 @@ const PATTERNS = [
   "No special pattern",
 ];
 const ENDS = [
-  "y increases on both ends",
-  "y decreases on both ends",
-  "y decreases on the left and increases on the right",
-  "y increases on the left and decreases on the right",
+  "y → ∞ on both ends",
+  "y → −∞ on both ends",
+  "y → −∞ on the left end and y → ∞ on the right end",
+  "y → ∞ on the left end and y → −∞ on the right end",
 ];
 
 export const set06: SkillQuestions[] = [
@@ -89,7 +89,7 @@ export const set06: SkillQuestions[] = [
           ["New exponent on the left side, constant term", p * c],
           ["x", (r * e - p * c) / (p * a - r * d)],
         ],
-        "Write each original base as a power of one smaller number. Multiply the exponents. Then set the two exponents equal.",
+        "Write each number as a power of the same base. A fraction such as 1/8 is a power with a negative exponent. Multiply the exponents. Then set the two exponents equal.",
       );
     },
   },
@@ -242,7 +242,7 @@ export const set06: SkillQuestions[] = [
           [`Coefficient of ${v}`, total[2]],
           ["Constant term", total[3]],
         ],
-        "Remove the parentheses first. A minus sign changes the sign of each term in the parentheses that follow it. Then combine terms with the same power.",
+        "Write the problem with each polynomial in parentheses. A minus sign changes the sign of each term in the parentheses that follow it. Then combine terms with the same power.",
       );
     },
   },

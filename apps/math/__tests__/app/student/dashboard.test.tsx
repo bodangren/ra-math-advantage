@@ -1,3 +1,4 @@
+import { loadDailyPractice } from "@/lib/mastery/load";
 import { describe, it, expect, vi } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 
@@ -10,6 +11,9 @@ const mockClaims = {
   exp: 9999999999,
 };
 
+vi.mock("@/lib/mastery/load", () => ({
+  loadDailyPractice: vi.fn(async () => ({ today: 0, question: {} })),
+}));
 vi.mock("@/lib/auth/server", () => ({
   requireStudentSessionClaims: vi.fn().mockResolvedValue(mockClaims),
 }));
@@ -81,7 +85,6 @@ vi.mock("@/lib/convex/server", () => ({
       student: { getDashboardData: "ap-dashboard" },
       activities: { getSavedTopic11Practice: "ap-saved" },
     },
-    srs: { dashboard: { getPracticeStats: "mock-practice-stats" } },
   },
 }));
 
@@ -148,7 +151,7 @@ describe("StudentDashboardPage", () => {
     expect(hub).toHaveAttribute("href", "/student/im3/study");
     expect(screen.getAllByRole("link")[0]).toBe(hub);
     expect(screen.queryByRole("link", { name: /^(start$|continue)/i })).toBeNull();
-    expect(screen.getByRole("link", { name: /Start Practice/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Start practice/ })).toHaveAttribute(
       "href",
       "/student/im3/practice",
     );
@@ -334,50 +337,12 @@ describe("StudentDashboardPage", () => {
     );
   });
 
-  it("renders daily practice card with zero items due", async () => {
-    const { fetchInternalQuery } = await import("@/lib/convex/server");
-    const mockedFetchInternalQuery = fetchInternalQuery as unknown as ReturnType<typeof vi.fn>;
-    mockedFetchInternalQuery.mockImplementation((ref) => {
-      if (ref === "mock-practice-stats") {
-        return Promise.resolve({ dueCount: 0, streak: 0, lastPracticedAt: null });
-      }
-      if (ref === "student/knowledge_state:getStudentKnowledgeState") {
-        return Promise.resolve({
-          schemaVersion: "v1",
-          mastered: [],
-          ready: [],
-          blocked: [],
-          reviewDue: [],
-          recommendedNext: [],
-          edges: [],
-          activeMisconceptionCount: 0,
-        });
-      }
-      return Promise.resolve([
-        {
-          unitNumber: 1,
-          unitTitle: "Quadratic Functions",
-          lessons: [
-            {
-              id: "l1",
-              unitNumber: 1,
-              title: "Intro",
-              slug: "intro",
-              description: null,
-              completedPhases: 0,
-              totalPhases: 6,
-              progressPercentage: 0,
-            },
-          ],
-        },
-      ]);
-    });
-
+  it("says when the daily practice is finished", async () => {
+    vi.mocked(loadDailyPractice).mockResolvedValueOnce({ today: 9, question: null });
     const { default: DashboardPage } = await import("@/app/student/dashboard/page");
-    const jsx = await DashboardPage();
-    render(jsx);
-    expect(screen.getByText("No practice due today. Come back tomorrow!")).toBeInTheDocument();
-    expect(screen.queryByText(/streak/i)).toBeNull();
+    render(await DashboardPage());
+    expect(screen.getByText(/You finished the practice that is due now/)).toBeVisible();
+    expect(screen.queryByTestId("practice-link")).toBeNull();
   });
 });
 

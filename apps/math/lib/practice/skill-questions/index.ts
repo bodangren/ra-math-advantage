@@ -4,6 +4,9 @@ import { set03 } from "./set03";
 import { set04 } from "./set04";
 import { set05 } from "./set05";
 import { set06 } from "./set06";
+import { set07 } from "./set07";
+import { set08 } from "./set08";
+import { set09 } from "./set09";
 import { transferSkills, transferTask } from "../../precalc/practice/transfer-questions";
 import type { TransferQuestion } from "../../precalc/practice/transfer-question";
 import { currentSkillId } from "../../mastery/graph";
@@ -11,7 +14,17 @@ import { checkFields } from "../check-fields";
 import type { Chart, Field } from "../im3-questions";
 import { FORMS, type SkillQuestions } from "./types";
 
-const sets: SkillQuestions[] = [...set01, ...set02, ...set03, ...set04, ...set05, ...set06];
+const sets: SkillQuestions[] = [
+  ...set01,
+  ...set02,
+  ...set03,
+  ...set04,
+  ...set05,
+  ...set06,
+  ...set07,
+  ...set08,
+  ...set09,
+];
 const bank = new Map(sets.map((set) => [set.id, set.make]));
 const transferRows = new Map(transferSkills.map((s) => [currentSkillId(s.nodeId), s.row]));
 

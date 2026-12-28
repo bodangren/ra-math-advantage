@@ -363,8 +363,8 @@ export default async function PrecalcLesson({
         <nav id="independent-checks" aria-label="Independent skill checks" className="my-6">
           <h2>Independent skill checks</h2>
           <p>
-            Try a new problem without help. Your teacher can see the result. This practice gives no
-            mastery credit. Each check opens in a new tab.
+            Try a new problem without help. Your teacher can see the result. The result is evidence
+            for your objectives. Each check opens in a new tab.
           </p>
           <ul className="mt-3 space-y-2">
             {lesson.transferChecks.map(({ row, title, sourceTopic }) => (

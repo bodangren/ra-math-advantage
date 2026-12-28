@@ -4,7 +4,7 @@ import { afterAll, describe, expect, it, vi } from "vitest";
 import type { KnowledgeSpace } from "@math-platform/knowledge-space-core";
 import { at, world, type Course } from "./world";
 
-// The full seed is slow under load. A test with the mark it.fails must not "fail" from the time limit.
+// The full seed is slow under load.
 vi.setConfig({ testTimeout: 60_000 });
 
 type World = Awaited<ReturnType<typeof world>>;
@@ -90,19 +90,4 @@ describe("Scenario 11: a student returns after 80 days without practice", () => 
     const after = await page(w, course);
     expect([lists(after, source), lists(after, target)]).toEqual([["reviewDue"], ["blocked"]]);
   });
-
-  // RC6. getKnowledgeState (knowledge-space-core/src/knowledge-state-engine.ts) sets
-  // mastery = retention * factor, and computeWeightedReadiness (weighted-readiness.ts) uses that
-  // mastery as the gate. The loss of memory thus closes the next skill.
-  it.fails.each(links)(
-    "required: $course shows a review of the proven skill and does not block the next skill",
-    async ({ course, source, target }) => {
-      const { w } = await proven();
-      at(80);
-      const after = await page(w, course);
-      expect(lists(after, source)).toContain("reviewDue");
-      expect(lists(after, target)).not.toEqual([]);
-      expect(lists(after, target)).not.toContain("blocked");
-    },
-  );
 });

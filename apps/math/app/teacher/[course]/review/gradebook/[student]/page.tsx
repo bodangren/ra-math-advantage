@@ -73,7 +73,7 @@ export default async function TeacherResponses({
               <Link
                 href={"/teacher/precalc/students/" + encodeURIComponent(student) + "/competency"}
               >
-                Scores by standard
+                Class mastery
               </Link>
             </nav>
             <p>
@@ -143,8 +143,8 @@ export default async function TeacherResponses({
               {history.name} ({history.username})
             </p>
             <p>
-              These practice scores give no mastery credit. This history can include several
-              classes. Check the student and the dates.
+              These scores are not grades. This history can include several classes. Check the
+              student and the dates.
             </p>
             {pageCursor && (
               <Link href={newest} className="block underline">

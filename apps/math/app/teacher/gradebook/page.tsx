@@ -91,7 +91,7 @@ export default async function GradebookPage({ searchParams }: PageProps) {
             href={rosterHref(coursePath("teacher", course.courseKey, "competency"), filter)}
             className="text-sm text-primary underline"
           >
-            Scores by standard
+            Class mastery
           </Link>
           {apGradebook && (
             <p className="text-sm">

@@ -226,9 +226,9 @@ test.describe("Accessibility Audit — Teacher Routes", () => {
 
   test("/teacher/im3/competency — zero critical/serious violations", async () => {
     await openPage(page, "/teacher/dashboard", "Teacher dashboard");
-    await page.getByRole("link", { name: "Scores by standard" }).click();
+    await page.getByRole("link", { name: "Class mastery" }).click();
     await expect(page).toHaveURL((url) => url.pathname === "/teacher/im3/competency");
-    await expect(page.getByRole("heading", { level: 1, name: "Scores by standard" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Class mastery" })).toBeVisible();
     await expect(page.getByRole("table", { name: /recorded scores by standard/i })).toBeVisible();
     await checkPage(page);
   });
@@ -241,7 +241,7 @@ test.describe("Accessibility Audit — Teacher Routes", () => {
 
   for (const scored of [true, false]) {
     test(`the keyboard opens the selected student's ${scored ? "scored" : "unscored"} standard`, async () => {
-      await openPage(page, "/teacher/im3/competency", "Scores by standard");
+      await openPage(page, "/teacher/im3/competency", "Class mastery");
       const table = page.getByRole("table", { name: /recorded scores by standard/i });
       const scoreLink = page.getByRole("link", { name: scored ? /%$/ : /, no score$/ });
       const row = table.locator("tbody tr").filter({ has: scoreLink }).first();

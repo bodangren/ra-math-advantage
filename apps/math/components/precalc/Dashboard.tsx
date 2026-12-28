@@ -200,8 +200,8 @@ export default async function PrecalcDashboard({ learnerId }: { learnerId: strin
           <h2 id="transfer-review">Skill checks to review</h2>
           <p>
             This list shows checks with a mistake on your latest attempt in your last 100 activity
-            submissions. Open a check to review your answers and try again. Skill checks give no
-            mastery credit.
+            submissions. Open a check to review your answers and try again. Each check is evidence
+            for your objectives.
           </p>
           <ul className="mt-2 max-h-96 space-y-3 overflow-auto p-1">
             {transferMisses.map((item) => (

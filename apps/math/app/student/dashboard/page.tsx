@@ -7,6 +7,7 @@ import { requireStudentSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { moduleTitle } from "@/lib/student/module-title";
 import { buildStudentDashboardViewModel, type StudentDashboardUnit } from "@/lib/student/dashboard";
+import { loadDailyPractice } from "@/lib/mastery/load";
 import { DailyPracticeCard } from "@/components/student/DailyPracticeCard";
 import { RecommendedNextPanel } from "@/components/student/RecommendedNextPanel";
 import { resolveStudentSkills } from "@/lib/student/skill-lessons.server";
@@ -78,6 +79,14 @@ export default async function StudentDashboardPage({
             {prerequisites}
           </div>
         </section>
+        {!selected.completed && (
+          <div className="mx-auto max-w-4xl px-4 pt-4 sm:px-6">
+            <DailyPracticeCard
+              courseKey={courseKey}
+              daily={await loadDailyPractice(claims.sub, courseKey).catch(() => null)}
+            />
+          </div>
+        )}
         {await PrecalcDashboard({ learnerId: claims.sub })}
       </div>
     );
@@ -94,11 +103,7 @@ export default async function StudentDashboardPage({
   const completed = vm.summary.completedLessons - (custom?.completedLessons ?? 0);
   const showAssigned = vm.units.some((unit) => unit.lessons.some((lesson) => !lesson.isAssigned));
 
-  const practiceStats = im3
-    ? await fetchInternalQuery(internal.srs.dashboard.getPracticeStats, {
-        studentId: claims.sub,
-      })
-    : null;
+  const daily = im3 ? await loadDailyPractice(claims.sub, courseKey).catch(() => null) : null;
 
   let studentVisualization: StudentVisualizationV1 | null = null;
   if (im3)
@@ -171,16 +176,7 @@ export default async function StudentDashboardPage({
           )}
         </section>
       }
-      practice={
-        !im3 ? null : (
-          <DailyPracticeCard
-            dueCount={practiceStats?.dueCount ?? 0}
-            streak={practiceStats?.streak ?? 0}
-            lastPracticedAt={practiceStats?.lastPracticedAt ?? null}
-            reviewLoadState={practiceStats?.reviewLoadState ?? "normal"}
-          />
-        )
-      }
+      practice={!im3 ? null : <DailyPracticeCard courseKey={courseKey} daily={daily} />}
     >
       {im3 && (
         <>

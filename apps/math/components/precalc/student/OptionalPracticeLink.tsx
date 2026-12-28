@@ -49,8 +49,8 @@ export function OptionalPracticeLink({
           >
             Independent check · {check.title} (opens in a new tab)
           </a>{" "}
-          Your teacher can see this result. It gives no mastery credit. Return to this tab to try
-          the original skill again.
+          Your teacher can see this result. It is evidence for your objectives. Return to this tab
+          to try the original skill again.
         </p>
       )}
     </>

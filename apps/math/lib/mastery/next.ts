@@ -1,3 +1,4 @@
+import { FORMS } from "../practice/skill-questions/types";
 import type { Prerequisite } from "./graph";
 import { skillMemory, skillState, type Result } from "./state";
 
@@ -39,12 +40,24 @@ export function nextSkill({
   );
   const of = (id: string) => bySkill.get(id) ?? [];
   const state = (id: string) => skillState(of(id));
+  const today = (id: string) => of(id).filter((result) => now - result.at < 12 * 3_600_000).length;
+  const count = (id: string) => new Set(of(id).map((result) => result.form)).size;
+  /** A skill without a new question needs the teacher. Practice does not ask it again as new work. */
+  const hasNew = (id: string) => hasQuestions(id) && count(id) < FORMS;
+  const isOpen = (id: string) => hasNew(id) && today(id) < ENOUGH_FOR_TODAY;
 
-  /** The earliest skill to check or repair for a missed target, or null if none is open. */
-  const gap = (target: string, missedAt: number, seen = new Set<string>()): NextSkill | null => {
+  /**
+   * The earliest skill to check or repair for a missed target. The result is null if none is open,
+   * and "tomorrow" if the student had sufficient questions about an earlier skill for one day.
+   */
+  const gap = (
+    target: string,
+    missedAt: number,
+    seen = new Set<string>(),
+  ): NextSkill | "tomorrow" | null => {
     if (seen.has(target)) return null;
     seen.add(target);
-    const list = prerequisitesOf(target).filter(({ id }) => hasQuestions(id));
+    const list = prerequisitesOf(target).filter(({ id }) => hasNew(id));
     // One method that the student knows is sufficient for its group.
     const open = list.filter(
       ({ id, group }) =>
@@ -53,7 +66,10 @@ export function nextSkill({
     );
     for (const { id } of open)
       if (state(id) === "not met")
-        return gap(id, of(id).at(-1)!.at, seen) ?? { skillId: id, reason: "repair" };
+        return (
+          gap(id, of(id).at(-1)!.at, seen) ??
+          (isOpen(id) ? { skillId: id, reason: "repair" } : "tomorrow")
+        );
     // Test one unknown skill at a time. A correct answer before the miss does not explain it.
     for (const { id } of open)
       if (!of(id).some((result) => result.at > missedAt && result.correct))
@@ -63,10 +79,11 @@ export function nextSkill({
 
   // 1. Finish the repair of a missed class skill, then return to it.
   const missed = targets
-    .filter((id) => hasQuestions(id) && state(id) === "not met")
+    .filter((id) => isOpen(id) && state(id) === "not met")
     .sort((a, b) => of(b).at(-1)!.at - of(a).at(-1)!.at);
   for (const target of missed) {
     const step = gap(target, of(target).at(-1)!.at);
+    if (step === "tomorrow") continue;
     return step ? { ...step, target } : { skillId: target, reason: "return", target };
   }
 
@@ -84,10 +101,8 @@ export function nextSkill({
     prerequisitesOf(id).some(
       (item) => targets.includes(item.id) && hasQuestions(item.id) && state(item.id) !== "met",
     );
-  const today = (id: string) => of(id).filter((result) => now - result.at < 12 * 3_600_000).length;
-  const count = (id: string) => new Set(of(id).map((result) => result.form)).size;
   const open = targets
-    .filter((id) => hasQuestions(id) && count(id) < 12 && today(id) < ENOUGH_FOR_TODAY)
+    .filter((id) => isOpen(id) && state(id) !== "not met")
     .map((id, order) => ({ id, order, waits: Number(waits(id)) }))
     .sort((a, b) => a.waits - b.waits || count(a.id) - count(b.id) || a.order - b.order);
   return open[0] ? { skillId: open[0].id, reason: "class", target: open[0].id } : null;

@@ -164,7 +164,7 @@ it("infers a class course for a prior progress link and keeps it on module 13", 
     "href",
     "/teacher/gradebook?unit=13&classId=a&course=im2",
   );
-  expect(screen.getByRole("link", { name: "Scores by standard" })).toHaveAttribute(
+  expect(screen.getByRole("link", { name: "Class mastery" })).toHaveAttribute(
     "href",
     "/teacher/im2/competency?classId=a",
   );

@@ -276,13 +276,23 @@ it("shows pending delivery and saved scores separately from mastery and unfinish
     "href",
     base + "1.1",
   );
-  for (const [name, path, text] of [
-    ["Skill checks to review", "3.3/checks/912", "Attempt 2 · 3 of 4"],
-    ["Continue earlier steps", "3.14/checks/925", "new problem with a negative radius"],
+  for (const [name, path, text, evidence] of [
+    [
+      "Skill checks to review",
+      "3.3/checks/912",
+      "Attempt 2 · 3 of 4",
+      "Each check is evidence for your objectives",
+    ],
+    [
+      "Continue earlier steps",
+      "3.14/checks/925",
+      "new problem with a negative radius",
+      "no mastery credit",
+    ],
   ]) {
     const area = screen.getByRole("region", { name });
     expect(area).toHaveTextContent(text);
-    expect(area).toHaveTextContent("no mastery credit");
+    expect(area).toHaveTextContent(evidence);
     expect(within(area).getByRole("link")).toHaveAttribute("href", base + path);
   }
 });

@@ -15,11 +15,11 @@ const solution = (v: string, s: string, k: number): Field[] => [
 /** x − 3 or x + 3. A zero term does not print. */
 const less = (v: string, k: number) => (k === 0 ? v : k > 0 ? `${v} − ${k}` : `${v} + ${-k}`);
 const pointSlope = (x: number, y: number, m: string) =>
-  `${less("y", y)} = ${m === "−1" ? "−" : m.includes("/") ? `(${m})` : m}(${less("x", x)})`;
+  `${less("y", y)} = ${m.includes("/") ? `(${m})` : m}(${less("x", x)})`;
 
 // Line 1: x, y, slope as text. Line 2: x, y, slope as text, slope.
 const pointSlopeRows: [number, number, string, number, number, string, number][] = [
-  [-4, -9, "−1", 2, 7, "4", 4],
+  [-4, -9, "−2", 2, 7, "4", 4],
   [3, -7, "2", -3, 5, "−2", -2],
   [-5, 6, "−3", 6, -1, "1/3", 1 / 3],
   [8, 1, "1/2", -8, -4, "3", 3],
@@ -909,73 +909,73 @@ const others = (larger: boolean) =>
 const contextRows: [string, ...Field[]][] = [
   [
     "One egg has 6 grams of protein. An athlete needs at least 40 grams, so 6e ≥ 40 and e ≥ 6 2/3. The athlete eats only whole eggs.",
-    ["Smallest number of eggs that is sufficient", 7],
+    ["Whole number of eggs that fits the situation and is nearest to 6 2/3", 7],
     others(true),
     ["Protein in that number of eggs (grams)", 42],
   ],
   [
     "A fair costs $9 to enter and $4 for each ride. Mia has $50, so 9 + 4r ≤ 50 and r ≤ 10.25.",
-    ["Greatest number of rides that Mia can take", 10],
+    ["Whole number of rides that fits the situation and is nearest to 10.25", 10],
     others(false),
     ["Money that is left after that number of rides (dollars)", 1],
   ],
   [
     "Sam lost fewer than 21 points from 100, so his score s satisfies s > 79. Scores are whole numbers. The grades are A for 90–100, B for 80–89, C for 70–79 and D for 60–69.",
-    ["Lowest score that Sam can have", 80],
+    ["Score that fits the situation and is nearest to 79", 80],
     others(true),
-    choice("Lowest grade that Sam can have", "B", "A", "C", "D"),
+    choice("Grade for that score", "B", "A", "C", "D"),
   ],
   [
     "Each box has a mass of 45 kg. The boxes in an elevator must have a total mass of less than 900 kg, so 45b < 900 and b < 20.",
-    ["Greatest number of boxes in the elevator", 19],
+    ["Whole number of boxes that fits the situation and is nearest to 20", 19],
     others(false),
     ["Total mass of that number of boxes (kg)", 855],
   ],
   [
     "One bus has 48 seats. A school must carry 310 students, so 48b ≥ 310 and b ≥ 6 11/24.",
-    ["Smallest number of buses that is sufficient", 7],
+    ["Whole number of buses that fits the situation and is nearest to 6 11/24", 7],
     others(true),
     ["Empty seats with that number of buses", 26],
   ],
   [
     "A machine starts at 20 °C and gets 5 °C hotter each minute. It must stay below 80 °C, so 20 + 5m < 80 and m < 12. The timer uses only whole minutes.",
-    ["Greatest number of minutes on the timer", 11],
+    ["Whole number of minutes that fits the situation and is nearest to 12", 11],
     others(false),
     ["Temperature after that number of minutes (°C)", 75],
   ],
   [
     "Lena has $120 and saves $35 at the end of each week. She wants more than $400, so 120 + 35w > 400 and w > 8.",
-    ["Smallest number of weeks that is sufficient", 9],
+    ["Whole number of weeks that fits the situation and is nearest to 8", 9],
     others(true),
     ["Money that Lena has after that number of weeks (dollars)", 435],
   ],
   [
     "A worker cuts pieces that are 4 meters long from a rope that is 30 meters long, so 4p ≤ 30 and p ≤ 7.5.",
-    ["Greatest number of full pieces", 7],
+    ["Whole number of pieces that fits the situation and is nearest to 7.5", 7],
     others(false),
     ["Rope that is left after that number of pieces (meters)", 2],
   ],
   [
     "A phone plan costs $25 plus $6 for each extra gigabyte. You buy only whole gigabytes. Omar can pay at most $43, so 25 + 6g ≤ 43 and g ≤ 3.",
-    ["Greatest number of extra gigabytes", 3],
+    ["Whole number of extra gigabytes that fits the situation and is nearest to 3", 3],
     others(false),
     ["Cost with that number of extra gigabytes (dollars)", 43],
   ],
   [
     "A team has $140 and earns $8 for each car that it washes. It needs at least $500, so 140 + 8c ≥ 500 and c ≥ 45.",
-    ["Smallest number of cars that is sufficient", 45],
+    ["Whole number of cars that fits the situation and is nearest to 45", 45],
     others(true),
     ["Money that the team has after that number of cars (dollars)", 500],
   ],
   [
     "A tank holds 200 liters and loses 15 liters each minute. More than 60 liters must stay in the tank, so 200 − 15m > 60 and m < 9 1/3. The timer uses only whole minutes.",
-    ["Greatest number of minutes on the timer", 9],
+    ["Whole number of minutes that fits the situation and is nearest to 9 1/3", 9],
     others(false),
     ["Water in the tank after that number of minutes (liters)", 65],
   ],
   [
     "Kai has a total of 244 points on three tests. He wants a mean of at least 82 on four tests, so (244 + s)/4 ≥ 82 and s ≥ 84. Each score is a whole number from 0 to 100.",
-    ["Lowest score on test 4 that is sufficient", 84],
+    ["Score on test 4 that fits the situation and is nearest to 84", 84],
     others(true),
     ["Mean of the four tests with that score", 82],
   ],
@@ -1277,15 +1277,15 @@ const modelRows: [string, string, string, number, number, string, number][] = [
 const distributeRows: [string, string, number, number, string, number][] = [
   ["−3(2n + 5) < 9", "n", -6, -15, ">", -4],
   ["5 − 2(x + 4) ≥ 7", "x", -2, -3, "≤", -5],
-  ["4(y − 3) + 2 > 6", "y", 4, -10, ">", 4],
+  ["9y − 4(y − 3) > 2", "y", 5, 12, ">", -2],
   ["−2(3k − 1) ≤ 4k + 12", "k", -6, 2, "≥", -1],
   ["8 − (h − 3) < 5", "h", -1, 11, ">", 6],
-  ["6(2p + 1) − 5p ≥ −8", "p", 7, 6, "≥", -2],
+  ["9p − 3(p + 4) ≥ −6", "p", 6, -12, "≥", 1],
   ["−5(m − 2) > 3m − 6", "m", -5, 10, "<", 2],
-  ["3(c + 4) ≤ 5c + 7", "c", 3, 12, "≥", 5 / 2],
-  ["2(w − 7) − 6w < 10", "w", -4, -14, ">", -6],
+  ["−3(c + 4) ≤ 5c + 8", "c", -3, -12, "≥", -5 / 2],
+  ["−2(w − 7) − 2w < 10", "w", -4, 14, ">", 1],
   ["10 − 4(2t − 3) ≥ −2", "t", -8, 22, "≤", 3],
-  ["(1/2)(6z − 8) + z ≤ 16", "z", 4, -4, "≤", 5],
+  ["5z − (1/2)(6z − 8) ≤ 16", "z", 2, 4, "≤", 6],
   ["−(5r + 2) > 2r + 5", "r", -5, -2, "<", -1],
 ];
 
@@ -1638,7 +1638,7 @@ export const set03: SkillQuestions[] = [
     make: (form) => {
       const [first, [correct, ...wrong], second, a, b, s, c] = translateRows[form];
       return q(
-        `Let n be the number. Write an inequality for each sentence. Sentence 1: ${first} Sentence 2: ${second} Write sentence 2 as an + b ? ${n(c)}, with ${n(c)} on the right side.`,
+        `Let n be the number. Write an inequality for each sentence. Sentence 1: ${first} Sentence 2: ${second} Write sentence 2 as a · n + b ? ${n(c)}, with ${n(c)} on the right side.`,
         [
           choice("Inequality for sentence 1", correct, ...wrong),
           ["Sentence 2, a", a],

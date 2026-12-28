@@ -338,7 +338,7 @@ describe("GradebookPage", () => {
     expect(links[1]).toHaveTextContent("In Progress");
     expect(links[4]).toHaveTextContent("Not Started");
     expect(screen.queryByText(/\d+%/)).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Scores by standard" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Class mastery" })).toHaveAttribute(
       "href",
       "/teacher/im3/competency",
     );
@@ -466,7 +466,7 @@ it("numbers lessons by module and order and keeps the whole title visible withou
     "href",
     "/teacher/gradebook?unit=2&classId=one&q=Al",
   );
-  expect(screen.getByRole("link", { name: "Scores by standard" })).toHaveAttribute(
+  expect(screen.getByRole("link", { name: "Class mastery" })).toHaveAttribute(
     "href",
     "/teacher/im3/competency?classId=one&q=Al",
   );
