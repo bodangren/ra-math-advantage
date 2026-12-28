@@ -40,6 +40,11 @@ export const module10LessonStandards = [
     isPrimary: true,
   },
   {
+    lessonSlug: "module-10-lesson-6",
+    standardCode: "N-RN.B.3",
+    isPrimary: false,
+  },
+  {
     lessonSlug: "module-10-lesson-7",
     standardCode: "A-CED.A.1",
     isPrimary: true,

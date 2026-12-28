@@ -72,7 +72,8 @@ it("shows the definition and unchecked Chinese term in the lesson and search res
   expect(lesson).toContain("协变");
   expect(lesson).toContain('lang="zh-Hans"');
   expect(lesson).toContain("/glossary?course=precalc");
-  expect(lesson).toContain("Unchecked");
+  expect(lesson).toContain("Glossary · 1 word<");
+  expect(lesson.match(/has not checked all of these translations/g)).toHaveLength(1);
   const page = renderToStaticMarkup(
     await GlossaryPage({ searchParams: Promise.resolve({ q: "抛物线", course: "im3" }) }),
   );
@@ -80,6 +81,9 @@ it("shows the definition and unchecked Chinese term in the lesson and search res
   expect(page).toContain("抛物线");
   expect(page).toContain("U-shaped graph");
   expect(page).not.toContain("Covariation");
+  expect(page.match(/has not checked all of these translations/g)).toHaveLength(1);
+  // The selected course is not repeated on each entry.
+  expect(page.match(/Integrated Math 3/g)).toHaveLength(1);
 });
 it("exports every term to the review file exactly once", () => {
   const file = readFileSync(

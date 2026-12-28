@@ -54,7 +54,8 @@ describe("Practice test module page", () => {
       expect(screen.getByText(/ungraded/i)).toBeInTheDocument();
       fireEvent.click(screen.getByRole("button", { name: "Start Test" }));
       expect(screen.getByText(/Question 1 of /)).toBeInTheDocument();
-      expect(screen.getAllByRole("button")).toHaveLength(4);
+      expect(screen.getAllByRole("button")).toHaveLength(5);
+      expect(screen.getByText("Check answer")).toBeDisabled();
     },
   );
 
@@ -78,6 +79,8 @@ describe("Practice test module page", () => {
       .mockResolvedValueOnce(Response.json({ success: true, score: 0, questionCount: 1 }));
     expect(request).not.toHaveBeenCalled();
     fireEvent.click(option);
+    expect(request).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText("Check answer"));
     fireEvent.click(await screen.findByText("Continue", { selector: "button" }));
     expect(screen.queryByText("0/0")).toBeNull();
     expect(request.mock.calls[0][0]).toBe("/api/practice-tests/check");

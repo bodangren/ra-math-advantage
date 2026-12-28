@@ -118,14 +118,13 @@ const MODULE_5_QUESTIONS: PracticeTestQuestion[] = [
     objectiveTags: [],
   },
   {
-    id: "m5-l3-q2",
+    id: "m5-l3-q2-v2",
     lessonId: "lesson-5-3",
     lessonTitle: "Special Exponential Functions",
-    prompt: "Simplify: $\\ln(e^5)$",
-    correctAnswer: "5",
-    distractors: ["e^5", "1", "ln(5)"],
-    explanation:
-      "The natural logarithm ln and the exponential function $e^x$ are inverse functions, so $\\ln(e^5) = 5$.",
+    prompt: "Simplify: $e^8 \\cdot e^{-3}$",
+    correctAnswer: "e^5",
+    distractors: ["e^(11)", "e^(-24)", "e^(-5)"],
+    explanation: "Add the exponents of the same base. $e^8 \\cdot e^{-3} = e^{8 + (-3)} = e^5$.",
     objectiveTags: ["5e"],
   },
   {
@@ -239,7 +238,7 @@ const MODULE_5_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "0.85",
     distractors: ["0.15", "1.15", "0.95"],
     explanation:
-      "$A 15$% decrease means the value retains 85% each year, so the decay factor is 0.85.",
+      "A 15% decrease means the value retains 85% each year, so the decay factor is 0.85.",
     objectiveTags: [],
   },
 ];
@@ -269,7 +268,7 @@ const MODULE_5_CONFIG: PracticeTestModuleConfig = {
     assessment: {
       questionNumberLabel: "Question {current} of {total}",
       correctFeedback: "Correct!",
-      incorrectFeedback: "Incorrect. See the explanation below.",
+      incorrectFeedback: "Not correct. See the explanation below.",
       continueButton: "Continue",
     },
     closing: {

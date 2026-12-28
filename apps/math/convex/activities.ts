@@ -1,4 +1,5 @@
 import { lessonByCourseAndSlug } from "./lib/courses";
+import { openIndependentWork, recordProgress } from "./integrated";
 import { gradeStepCheck, independentProgress } from "./lib/independent_history";
 import { reviewChecks } from "../lib/activities/lesson-review";
 import {
@@ -2357,6 +2358,19 @@ export async function createServerOwnedSubmissionHandler(
   };
 }
 
+// Phase links decide the practice mode when they exist. The request alone cannot prove
+// that a Guided question was Independent work.
+async function assistedPhase(ctx: QueryCtx, activityId: Id<"activities">) {
+  for await (const section of ctx.db
+    .query("phase_sections")
+    .withIndex("by_content_activityId", (q) => q.eq("content.activityId", activityId))) {
+    const phase = await ctx.db.get(section.phaseVersionId);
+    if (phase?.phaseType === "guided_practice" || phase?.phaseType === "worked_example")
+      return true;
+  }
+  return false;
+}
+
 async function legacySubmitActivityHandler(ctx: MutationCtx, args: LegacySubmissionArgs) {
   const now = Date.now();
   if (String(args.activityId) !== args.submissionData.activityId) {
@@ -2367,6 +2381,8 @@ async function legacySubmitActivityHandler(ctx: MutationCtx, args: LegacySubmiss
   if (!activity) {
     throw new Error("Activity not found");
   }
+  // IM1 and IM2 Independent work requires current course access and the lesson assignment.
+  const independentPhase = await openIndependentWork(ctx, args.userId, activity);
 
   if (
     activity.stableActivityId === IM3_QF_DRAFT_MAPPINGS.guided_practice.stableActivityId ||
@@ -2608,6 +2624,7 @@ async function legacySubmitActivityHandler(ctx: MutationCtx, args: LegacySubmiss
     updatedAt: now,
   } satisfies Omit<Doc<"activity_submissions">, "_id" | "_creationTime">;
   const submissionId = await ctx.db.insert("activity_submissions", submission);
+  if (independentPhase) await recordProgress(ctx, args.userId, independentPhase, true);
 
   // A student can acknowledge a worked example. Only a teacher can confirm instruction.
   const hasServerGrade =
@@ -2631,7 +2648,8 @@ async function legacySubmitActivityHandler(ctx: MutationCtx, args: LegacySubmiss
       maxScore > 0 &&
       storedSubmissionData.mode === "independent_practice" &&
       activity.learningEvidenceMode !== "worked_example" &&
-      !assisted
+      !assisted &&
+      !(await assistedPhase(ctx, activity._id))
     ) {
       const existing = await ctx.db
         .query("student_competency")

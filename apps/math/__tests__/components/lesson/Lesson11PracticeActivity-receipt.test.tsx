@@ -333,7 +333,7 @@ describe("Independent step progress", () => {
       lastCheck: { ...lastCheck, number: 24, answer: "8", correct: false },
     };
     render(<StepProgress student steps={[end]} />);
-    expect(screen.getByText("Incorrect.")).toBeVisible();
+    expect(screen.getByText("Not correct.")).toBeVisible();
     expect(screen.getByText(lastCheck.explain)).toBeVisible();
     expect(screen.getByRole("region", region)).toHaveTextContent(/ask your teacher/i);
     expect(screen.queryByRole("textbox")).toBeNull();
@@ -372,7 +372,7 @@ describe("Independent step progress", () => {
       expect(screen.getByText("Score 1 of 2")).toBeVisible();
       fireEvent.click(screen.getByRole("button", { name: "Correct my answers" }));
       fireEvent.change(screen.getByLabelText("Second answer"), { target: { value: "5" } });
-      fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+      fireEvent.click(screen.getByRole("button", { name: "Submit" }));
       expect(await screen.findByText("Score 2 of 2")).toBeVisible();
       const corrected = screen.getByRole("region", region);
       expect(corrected).toBeVisible();
@@ -403,7 +403,7 @@ describe("Independent step progress", () => {
     );
     for (const field of fields)
       fireEvent.change(screen.getByLabelText(field.label), { target: { value: "5" } });
-    fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
     const progress = await screen.findByRole("region", region);
     const [resolved, active] = within(progress).getAllByRole("listitem");
     expect(resolved).toHaveTextContent("3 of 3");
@@ -424,7 +424,7 @@ describe("Independent step progress", () => {
     );
     for (const field of fields)
       fireEvent.change(screen.getByLabelText(field.label), { target: { value: "5" } });
-    fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
     expect(await screen.findByText("Score 1 of 2")).toBeVisible();
     expect(screen.queryByRole("region", region)).toBeNull();
   });
@@ -542,7 +542,7 @@ describe("lesson practice receipt", () => {
     );
     for (const field of fields)
       fireEvent.change(screen.getByLabelText(field.label), { target: { value: "4" } });
-    fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
     const panel = within(await screen.findByRole("region", { name: "Extra practice" }));
     const button = panel.getByRole("button", { name: "Check step" });
     const leg = panel.getByLabelText("Adjacent leg");
@@ -584,15 +584,15 @@ describe("lesson practice receipt", () => {
         fireEvent.change(screen.getByLabelText("First answer"), { target: { value: "7" } });
         fireEvent.change(screen.getByLabelText("Second answer"), { target: { value: "4" } });
         expect(screen.getAllByRole("button")).toHaveLength(1);
-        fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+        fireEvent.click(screen.getByRole("button", { name: "Submit" }));
         const score = await screen.findByText("Score 1 of 2");
         expect(container.querySelector("form")?.firstElementChild).toBe(score);
         expect(score).toHaveAttribute("role", "status");
         await waitFor(() => expect(score).toHaveFocus());
         expect(screen.getByLabelText("First answer")).toHaveAccessibleDescription("Correct");
-        expect(screen.getByLabelText("Second answer")).toHaveAccessibleDescription("Incorrect");
+        expect(screen.getByLabelText("Second answer")).toHaveAccessibleDescription("Not correct");
         const correct = screen.getByText("Correct");
-        const incorrect = screen.getByText("Incorrect");
+        const incorrect = screen.getByText("Not correct");
         expect(correct).toHaveClass("text-emerald-800");
         expect(incorrect).toHaveClass("text-red-800");
         const check = correct.querySelector('svg[aria-hidden="true"]');
@@ -620,11 +620,11 @@ describe("lesson practice receipt", () => {
     );
     fireEvent.change(screen.getByLabelText("First answer"), { target: { value: "7" } });
     fireEvent.change(screen.getByLabelText("Second answer"), { target: { value: "4" } });
-    fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
 
     expect(await screen.findByText("Score 1 of 2")).toBeVisible();
     expect(screen.getByText("Correct")).toBeVisible();
-    expect(screen.getByText("Incorrect")).toBeVisible();
+    expect(screen.getByText("Not correct")).toBeVisible();
   });
 
   const fullScore = {
@@ -662,7 +662,7 @@ describe("lesson practice receipt", () => {
       expect(screen.queryByText(fullScore.extraPractice.problem)).toBeNull();
       fireEvent.change(screen.getByLabelText("First answer"), { target: { value: "7" } });
       fireEvent.change(screen.getByLabelText("Second answer"), { target: { value: "4" } });
-      fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+      fireEvent.click(screen.getByRole("button", { name: "Submit" }));
       for (const reload of [false, true]) {
         if (reload) {
           view.unmount();
@@ -714,7 +714,7 @@ describe("lesson practice receipt", () => {
     );
     fireEvent.change(screen.getByLabelText("First answer"), { target: { value: "7" } });
     fireEvent.change(screen.getByLabelText("Second answer"), { target: { value: "4" } });
-    fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
     expect(await screen.findByText(/^Score /)).toHaveTextContent(
       `Score ${result.score} of ${result.maxScore}`,
     );
@@ -781,7 +781,7 @@ describe("lesson practice receipt", () => {
         expect(table.getByRole("columnheader", { name: "Attempt 1 · 1/2" })).toBeVisible();
         expect(table.getByRole("columnheader", { name: "Attempt 3 · 2/2" })).toBeVisible();
         expect(table.getByRole("rowheader", { name: "Second answer" })).toBeVisible();
-        expect(table.getByRole("cell", { name: "Incorrect 4" })).toBeVisible();
+        expect(table.getByRole("cell", { name: "Not correct 4" })).toBeVisible();
         expect(table.getByRole("cell", { name: "Correct 5" })).toBeVisible();
         const summary = screen.getByText("Practice with a different problem");
         expect(summary.closest("details")).not.toHaveAttribute("open");
@@ -824,7 +824,7 @@ describe("lesson practice receipt", () => {
     expect(screen.queryByText(writtenReview.question)).toBeNull();
     fireEvent.change(screen.getByLabelText("First answer"), { target: { value: "7" } });
     fireEvent.change(screen.getByLabelText("Second answer"), { target: { value: "4" } });
-    fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
     expect(await screen.findByText(writtenReview.question)).toBeVisible();
     expect(screen.getByText(writtenReview.step)).toBeVisible();
     expect(screen.getByText(writtenReview.problem)).toBeVisible();
@@ -851,7 +851,7 @@ describe("lesson practice receipt", () => {
     expect(screen.queryByText("Check the constant")).toBeNull();
     fireEvent.change(screen.getByLabelText("First answer"), { target: { value: "7" } });
     fireEvent.change(screen.getByLabelText("Second answer"), { target: { value: "4" } });
-    fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
     expect(await screen.findByText("Check the constant")).toBeVisible();
     const input = screen.getByLabelText("Value of c");
     const check = screen.getByRole("button", { name: "Check step" });
@@ -912,7 +912,7 @@ describe("lesson practice receipt", () => {
     );
     for (const field of fields)
       fireEvent.change(screen.getByLabelText(field.label), { target: { value: "4" } });
-    fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
     const panel = within(await screen.findByRole("region", { name: "Extra practice" }));
     expect(panel.queryByText(reviewChecks.imaginary.title)).toBeNull();
     fireEvent.change(panel.getByLabelText("Value of c"), { target: { value: "25" } });
@@ -1070,7 +1070,7 @@ describe("lesson practice receipt", () => {
     );
     for (const field of fields)
       fireEvent.change(screen.getByLabelText(field.label), { target: { value: "4" } });
-    fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
     const review = within(await screen.findByRole("region", { name: "Extra practice" }));
     expect(review.getByText(/real domain/i)).toBeVisible();
     expect(review.getByRole("button", { name: "Check step" })).toBeDisabled();
@@ -1117,7 +1117,7 @@ describe("lesson practice receipt", () => {
     );
     fireEvent.change(screen.getByLabelText("First answer"), { target: { value: "7" } });
     fireEvent.change(screen.getByLabelText("Second answer"), { target: { value: "4" } });
-    fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(warning);
     expect(screen.queryByRole("button", { name: "Retry submission" })).not.toBeInTheDocument();
     expect(screen.getByLabelText("First answer")).toHaveValue("7");
@@ -1150,14 +1150,14 @@ describe("lesson practice receipt", () => {
         );
         fireEvent.click(await screen.findByRole("button", { name: "Correct my answers" }));
         fireEvent.change(screen.getByLabelText("Second answer"), { target: { value: "12" } });
-        fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+        fireEvent.click(screen.getByRole("button", { name: "Submit" }));
         fireEvent.click(await screen.findByRole("button", { name: "Retry submission" }));
         expect(await screen.findByRole("alert")).toHaveTextContent(warning);
         expect(submit.mock.calls[0][0].attemptNumber).toBe(4);
         expect(submit.mock.calls[1]).toEqual(submit.mock.calls[0]);
         expect(screen.getByLabelText("Second answer")).toHaveValue("12");
         expect(screen.queryByRole("button", { name: "Retry submission" })).toBeNull();
-        expect(screen.getByRole("button", { name: "Submit responses" })).toBeDisabled();
+        expect(screen.getByRole("button", { name: "Submit" })).toBeDisabled();
         expect(complete).not.toHaveBeenCalled();
       } finally {
         load.mockRestore();
@@ -1185,7 +1185,7 @@ describe("lesson practice receipt", () => {
       );
       fireEvent.change(await screen.findByLabelText("First answer"), { target: { value: "7" } });
       fireEvent.change(screen.getByLabelText("Second answer"), { target: { value: "4" } });
-      fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+      fireEvent.click(screen.getByRole("button", { name: "Submit" }));
       fireEvent.click(await screen.findByRole("button", { name: "Retry submission" }));
       const score = await screen.findByRole("status");
       expect(score).toHaveTextContent(/Score 1 of 2.*newer answer.*reload the lesson/i);
@@ -1194,7 +1194,7 @@ describe("lesson practice receipt", () => {
       expect(screen.getByLabelText("Second answer")).toBeDisabled();
       expect(screen.queryByText(/answer key/i)).toBeNull();
       expect(screen.queryByRole("button", { name: "Correct my answers" })).toBeNull();
-      expect(screen.queryByRole("button", { name: "Submit responses" })).toBeNull();
+      expect(screen.queryByRole("button", { name: "Submit" })).toBeNull();
       expect(submit.mock.calls[1]).toEqual(submit.mock.calls[0]);
     } finally {
       load.mockRestore();
@@ -1222,7 +1222,7 @@ describe("lesson practice receipt", () => {
       expect(screen.getByLabelText("Second answer")).toBeDisabled();
       expect(screen.getByText(/does not match the answer key/i)).toBeVisible();
       expect(screen.queryByRole("button", { name: "Correct my answers" })).toBeNull();
-      expect(screen.queryByRole("button", { name: "Submit responses" })).toBeNull();
+      expect(screen.queryByRole("button", { name: "Submit" })).toBeNull();
     } finally {
       load.mockRestore();
     }
@@ -1251,8 +1251,9 @@ describe("lesson practice receipt", () => {
       expect(screen.getByLabelText("Scores")).toHaveAccessibleDescription("Correct");
       expect(screen.getByText("Correct").querySelector('svg[aria-hidden="true"]')).toBeVisible();
       fireEvent.click(correct);
-      const submit = screen.getByRole("button", { name: "Submit responses" });
-      expect(submit).toBeDisabled();
+      const submit = screen.getByRole("button", { name: "Submit" });
+      fireEvent.click(submit);
+      expect(screen.getByRole("alert")).toHaveTextContent("Complete these parts.");
       expect(screen.getByText(/run the calculator again/i)).toBeVisible();
       fireEvent.click(screen.getByRole("button", { name: "Run 1-Var Stats for Scores" }));
       expect(screen.queryByText(/run the calculator again/i)).toBeNull();
@@ -1291,24 +1292,24 @@ describe("lesson practice receipt", () => {
         const restoredScore = await screen.findByText("Score 1 of 2");
         expect(restoredScore).toBeVisible();
         expect(restoredScore).not.toHaveFocus();
-        expect(screen.queryByRole("button", { name: "Submit responses" })).toBeNull();
+        expect(screen.queryByRole("button", { name: "Submit" })).toBeNull();
         fireEvent.click(screen.getByRole("button", { name: "Correct my answers" }));
         expect(screen.getByLabelText("First answer")).toHaveValue("7");
         expect(screen.getByLabelText("Second answer")).toHaveValue("4");
         expect(screen.getByLabelText("Second answer")).toHaveFocus();
         expect(screen.getByLabelText("Second answer")).toBeEnabled();
-        expect(screen.queryByText("Incorrect")).toBeNull();
+        expect(screen.queryByText("Not correct")).toBeNull();
         expect(screen.getByText(/Previous score 1 of 2/)).toBeVisible();
         expect(screen.queryByText(/teacher can see both attempts/i)).toBeNull();
         expect(screen.queryByText(/run the calculator again/i)).toBeNull();
         expect(submit).not.toHaveBeenCalled();
         fireEvent.change(screen.getByLabelText("Second answer"), { target: { value: "5" } });
-        fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+        fireEvent.click(screen.getByRole("button", { name: "Submit" }));
         const retry = await screen.findByRole("button", { name: "Retry submission" });
         expect(screen.getByLabelText("Second answer")).toBeDisabled();
         fireEvent.click(retry);
         expect(await screen.findByText("Score 2 of 2")).toBeVisible();
-        expect(screen.queryByRole("button", { name: "Submit responses" })).toBeNull();
+        expect(screen.queryByRole("button", { name: "Submit" })).toBeNull();
         expect(submit.mock.calls[0][0]).toMatchObject({
           answers: fixed.answers,
           mode: mode === "guided" ? "guided_practice" : "independent_practice",
@@ -1344,19 +1345,19 @@ describe("lesson practice receipt", () => {
           onSubmit={submit}
         />,
       );
-      await screen.findByRole("button", { name: "Submit responses" });
+      await screen.findByRole("button", { name: "Submit" });
       await waitFor(() => expect(screen.getByLabelText("Second answer")).toBeEnabled());
       for (const [k, v] of [
         ["First answer", "7"],
         ["Second answer", "4"],
       ])
         fireEvent.change(screen.getByLabelText(k), { target: { value: v } });
-      fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+      fireEvent.click(screen.getByRole("button", { name: "Submit" }));
       expect(await screen.findByRole("region", { name: "Extra practice" })).toBeVisible();
       fireEvent.click(screen.getByRole("button", { name: "Correct my answers" }));
       expect(screen.queryByRole("region", { name: "Extra practice" })).toBeNull();
       fireEvent.change(screen.getByLabelText("Second answer"), { target: { value: "6" } });
-      fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+      fireEvent.click(screen.getByRole("button", { name: "Submit" }));
       expect(await screen.findByRole("region", { name: "Extra practice" })).toBeVisible();
       expect(submit.mock.calls.map(([item]) => item.answers.second)).toEqual(["4", "6"]);
       expect(screen.getByRole("button", { name: "Correct my answers" })).toBeEnabled();
@@ -1382,7 +1383,7 @@ describe("lesson practice receipt", () => {
     );
     fireEvent.change(screen.getByLabelText("First answer"), { target: { value: "7" } });
     fireEvent.change(screen.getByLabelText("Second answer"), { target: { value: "4" } });
-    fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("We could not save your responses.");
     expect(complete).not.toHaveBeenCalled();
 
@@ -1412,18 +1413,19 @@ describe("lesson practice receipt", () => {
       />,
     );
 
-    const button = screen.getByRole("button", { name: "Submit responses" });
+    const button = screen.getByRole("button", { name: "Submit" });
     fireEvent.change(screen.getByRole("combobox", { name: "Sampling method" }), {
       target: { value: "Systematic" },
     });
-    expect(button).toBeDisabled();
+    fireEvent.click(button);
+    expect(screen.getByRole("alert")).toHaveTextContent("Complete these parts.");
     fireEvent.change(screen.getByLabelText("Write a question"), { target: { value: answer } });
     fireEvent.click(button);
 
     expect(await screen.findByText("Score 1 of 1")).toBeVisible();
     expect(screen.getByLabelText("Write a question")).toHaveValue(answer);
     expect(screen.getByText("Written response saved.")).toBeVisible();
-    expect(screen.queryByText("Incorrect")).not.toBeInTheDocument();
+    expect(screen.queryByText("Not correct")).not.toBeInTheDocument();
   });
 
   it.each(["7", 7])("restores the original response %j for the same activity", async (first) => {
@@ -1563,7 +1565,7 @@ describe("Lesson 1.6 extra practice", () => {
       );
       fireEvent.change(screen.getByLabelText("First answer"), { target: { value: "7" } });
       fireEvent.change(screen.getByLabelText("Second answer"), { target: { value: "4" } });
-      fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+      fireEvent.click(screen.getByRole("button", { name: "Submit" }));
       const panel = within(await screen.findByRole("region", { name: "Extra practice" }));
       expect(panel.getByText(title)).toBeVisible();
       if (review === "radical") {
@@ -1914,7 +1916,7 @@ describe("Lesson 8.2 simulation answers", () => {
       />,
     );
     const run = screen.getByRole("button", { name: "Run simulation" });
-    const save = screen.getByRole("button", { name: "Submit responses" });
+    const save = screen.getByRole("button", { name: "Submit" });
     const fill = () => {
       for (const field of exercise.fields)
         fireEvent.change(screen.getByLabelText(field.label), {
@@ -1926,7 +1928,8 @@ describe("Lesson 8.2 simulation answers", () => {
         expect(screen.getByLabelText(field.label)).toHaveValue(
           results.has(field.id) ? "" : String(field.answer),
         );
-      expect(save).toBeDisabled();
+      fireEvent.click(save);
+      expect(screen.getByRole("alert")).toHaveTextContent("Complete these parts.");
       expect(submit).not.toHaveBeenCalled();
     };
     fill();
@@ -1948,6 +1951,9 @@ describe("Lesson 8.2 simulation answers", () => {
     const answers = Object.fromEntries(
       exercise.fields.map((field) => [field.id, String(field.answer)]),
     );
+    const acesLabel = exercise.fields.find(
+      ({ id }) => id === "independent-17-observed-aces",
+    )!.label;
     answers["independent-17-observed-aces"] = "67";
     answers["independent-17-experimental-probability"] = "0.67";
     answers["independent-17-compare"] = "Below the model";
@@ -1972,11 +1978,12 @@ describe("Lesson 8.2 simulation answers", () => {
       );
       fireEvent.click(await screen.findByRole("button", { name: "Correct my answers" }));
       expect(screen.getByLabelText("Number of aces")).toHaveTextContent("67");
-      expect(screen.getByLabelText("#17 simulated aces in the run")).toHaveValue("67");
-      expect(screen.getByRole("button", { name: "Submit responses" })).toBeEnabled();
+      expect(screen.getByLabelText(acesLabel)).toHaveValue("67");
+      expect(screen.getByRole("button", { name: "Submit" })).toBeEnabled();
       fireEvent.click(screen.getByRole("button", { name: "Run simulation" }));
-      expect(screen.getByLabelText("#17 simulated aces in the run")).toHaveValue("");
-      expect(screen.getByRole("button", { name: "Submit responses" })).toBeDisabled();
+      expect(screen.getByLabelText(acesLabel)).toHaveValue("");
+      fireEvent.click(screen.getByRole("button", { name: "Submit" }));
+      expect(screen.getByRole("alert")).toHaveTextContent("Complete these parts.");
     } finally {
       request.mockRestore();
     }

@@ -264,7 +264,7 @@ export const seedLesson8 = internalMutation({
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Solving Quadratic-Quadratic Systems\n\nA quadratic-quadratic system contains two quadratic equations. To solve algebraically, set the two expressions equal to each other, move all terms to one side, and solve the resulting quadratic equation.\n\nThe solutions are the points where the parabolas intersect. A system may have two, one, or no real solutions.",
+                "## Solving Quadratic-Quadratic Systems\n\nStart with two different equations of the form $y = ax^2 + bx + c$. Set the two expressions equal to each other. Move all terms to one side. Then solve the new equation.\n\nThe solutions are the points where the parabolas intersect. These two parabolas can meet at two points, one point, or no points.\n\nOther systems of two quadratic equations can have up to four real solutions. A circle and a parabola are one example. Solve one equation for a variable or for its square. Then substitute into the other equation.",
             },
           },
         ],

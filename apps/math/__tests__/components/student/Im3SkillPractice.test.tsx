@@ -78,9 +78,9 @@ it("checks a student's answers and clears prior feedback on a new form", async (
     .forEach((field, i) => fireEvent.change(field, { target: { value: ["-1", "-10", "200"][i] } }));
   fireEvent.click(screen.getByRole("button", { name: "Check answers" }));
   expect(await screen.findByText(/Check the signs/)).toBeDefined();
-  expect(screen.getByText("Check this step")).toBeDefined();
+  expect(screen.getByText("Not correct")).toBeDefined();
   expect(screen.getByText(/Recent practice/)).toBeDefined();
-  expect(screen.getByText(/b.*−?-10.*Incorrect/)).toBeDefined();
+  expect(screen.getByText(/b.*−?-10.*Not correct/)).toBeDefined();
   fireEvent.click(screen.getByRole("button", { name: "Question 2" }));
   expect(screen.queryByText(/Check the signs/)).toBeNull();
   expect(

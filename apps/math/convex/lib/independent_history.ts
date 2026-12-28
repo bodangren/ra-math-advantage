@@ -413,6 +413,8 @@ export async function independentProgress(
         // shift such as "left 2 units". Verify one whole grading rule for the attempt.
         if (
           !agrees(current) &&
+          // A step form can be correct today and have a saved miss from the previous rubric.
+          !agrees(gradeLesson11Practice(practice, data.answers, true, "stepForms")) &&
           // The previous rubric recognized full-width input but required the original text form.
           !agrees(gradeLesson11Practice(practice, data.answers, true, "textForms")) &&
           // A keyboard form can be correct today and have a saved miss under the earlier rubric.

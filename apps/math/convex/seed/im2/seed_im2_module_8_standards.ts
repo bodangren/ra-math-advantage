@@ -10,6 +10,11 @@ export const module8LessonStandards = [
     isPrimary: false,
   },
   {
+    lessonSlug: "module-8-lesson-1",
+    standardCode: "F-IF.B.5",
+    isPrimary: false,
+  },
+  {
     lessonSlug: "module-8-lesson-2",
     standardCode: "F-IF.C.7",
     isPrimary: true,

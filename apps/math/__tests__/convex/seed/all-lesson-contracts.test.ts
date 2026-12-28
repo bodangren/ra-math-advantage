@@ -645,6 +645,117 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
     activity.data.props = current;
     rows.splice(rows.indexOf(saved), 1);
   }
+  const revisedVersion = rows.find(
+    (row) => row.table === "lesson_versions" && row.data.version === 2,
+  );
+  const revisedIds = new Set(
+    phases.filter((row) => row.data.lessonVersionId === revisedVersion?.id).map((row) => row.id),
+  );
+  // Published copies of earlier wording. IDs and answers must stay the same.
+  for (const [source, current, previous] of [
+    [
+      "seed_lesson_1_2.ts",
+      "How does the number of x-intercepts show the number of real roots?",
+      "How does the discriminant (from the quadratic formula) relate to the number of x-intercepts?",
+    ],
+    [
+      "seed_lesson_1_8.ts",
+      "Start with two different equations of the form $y = ax^2 + bx + c$. Set the two expressions equal to each other. Move all terms to one side. Then solve the new equation.\n\nThe solutions are the points where the parabolas intersect. These two parabolas can meet at two points, one point, or no points.\n\nOther systems of two quadratic equations can have up to four real solutions. A circle and a parabola are one example. Solve one equation for a variable or for its square. Then substitute into the other equation.",
+      "A quadratic-quadratic system contains two quadratic equations. To solve algebraically, set the two expressions equal to each other, move all terms to one side, and solve the resulting quadratic equation.\n\nThe solutions are the points where the parabolas intersect. A system may have two, one, or no real solutions.",
+    ],
+    [
+      "seed_lesson_2_5.ts",
+      "Substitute $1$ for each variable in the original power. The result must equal the sum of the coefficients in your expansion.",
+      "You can check your work by substituting simple values like $x = 1, y = 1$ to verify the sum of coefficients equals $2^n$.",
+    ],
+    [
+      "seed_lesson_4_2.ts",
+      "positive-radical inverse reflect across $y=x$.",
+      "positive-radical inverse reflect across $y=x.",
+    ],
+    ["seed_lesson_5_1.ts", "invests 50 million dollars at 5%", "invests $50 million at 5%"],
+    [
+      "seed_lesson_5_1.ts",
+      "In $y = b^x$, let $b$ be positive and not equal to $1$. Why is the range all positive real numbers?",
+      "Why is the range of an exponential function always positive real numbers?",
+    ],
+    [
+      "seed_lesson_5_2.ts",
+      "Why must you compare the base with $1$ when you solve an exponential inequality?",
+      "Why is it important to check the sign of the base when solving exponential inequalities?",
+    ],
+    ["seed_lesson_7_6.ts", "Jamila spends $378$ dollars on", "Jamila spends $378$ on"],
+    [
+      "seed_lesson_1_5.ts",
+      " Find the original side length.",
+      " Find the original side length. This uses checked-in worksheet exercise 31.",
+    ],
+    ["seed_lesson_5_4.ts", "Javier eats half", "CHOCOLATE Javier eats half"],
+    ["seed_lesson_6_5.ts", "The rounded model gives", "The rounded printed model gives"],
+    ["seed_lesson_7_6.ts", "covers the exercise above only", "covers Worksheet #24 only"],
+    ["seed_lesson_8_4.ts", "earn at least 40,000 dollars each", "earn at least $40,000 each"],
+    [
+      "seed_lesson_9_7.ts",
+      "covers the principal angle only.",
+      "covers the principal angle in Worksheet #22 only.",
+    ],
+  ] as const) {
+    if (file !== source) continue;
+    // Version 1 keeps its text. Version 2 is the published copy.
+    const copies = rows.filter(
+      (row) => row.table === "phase_sections" && row.data.content.markdown?.includes(current),
+    );
+    const corrected = copies.map((copy) => copy.data.content.markdown);
+    const earlier = corrected.map((markdown) => markdown.replace(current, () => previous));
+    const store = (texts: string[]) =>
+      copies.forEach((copy, index) => (copy.data.content = { markdown: texts[index] }));
+    const stored = () => copies.map((copy) => copy.data.content.markdown);
+    store(earlier);
+    for (let run = 0; run < 2; run += 1) {
+      await seed._handler({ db }, {});
+      expect(stored()).toEqual(
+        copies.map((copy, index) =>
+          revisedIds.has(copy.data.phaseVersionId) ? corrected[index] : earlier[index],
+        ),
+      );
+    }
+    copies.at(-1)!.data.content = { markdown: earlier.at(-1) + " Local edit." };
+    await expect(seed._handler({ db }, {})).rejects.toThrow(/conflicts/);
+    store(corrected);
+  }
+  if (file === "seed_lesson_7_1.ts") {
+    const activity = activities.find(
+      (row) => row.data.stableActivityId === "math.im3.lesson.7.1.example-1.guided",
+    )!;
+    const current = structuredClone(activity.data.props);
+    const previous = structuredClone(current);
+    previous.prompt = "Use Worksheet #4. " + current.prompt;
+    for (const field of previous.fields)
+      field.label = "#4 " + field.label[0].toLowerCase() + field.label.slice(1);
+    activity.data.props = structuredClone(previous);
+    await seed._handler({ db }, {});
+    expect(activity.data.props).toEqual(current);
+    const snapshot = structuredClone(rows);
+    await seed._handler({ db }, {});
+    expect(rows).toEqual(snapshot);
+    activity.data.props = structuredClone(previous);
+    activity.data.props.fields[0].id = "local-field";
+    await expect(seed._handler({ db }, {})).rejects.toThrow(/conflicts/);
+    activity.data.props = current;
+  }
+  if (file === "seed_lesson_1_5.ts") {
+    const solver = activities.find((row) => row.data.props.equation === "x^2 - 4x - 5 = 0")!;
+    const current = structuredClone(solver.data.props);
+    const step = solver.data.props.steps[0];
+    expect(step.explanation).toMatch(/^Add 5 to both sides/);
+    step.explanation = step.description = "Add 9 after completing the square.";
+    await seed._handler({ db }, {});
+    expect(solver.data.props).toEqual(current);
+    solver.data.props.steps[0].explanation = "Local text";
+    await seed._handler({ db }, {});
+    expect(solver.data.props.steps[0].explanation).toBe("Local text");
+    solver.data.props = current;
+  }
   if (file === "seed_lesson_4_3.ts") {
     const learn = outline.find((phase) => phase.data.title === "Learn: Rational Exponents")!;
     expect(latest.data.version).toBe(2);
@@ -811,7 +922,7 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
     )!;
     const field = () =>
       activity.data.props.fields.find((f: { id: string }) => f.id === "independent-7-at-6");
-    expect(field().label).toBe("#7 model cost at 6 parts (cents per part)");
+    expect(field().label).toBe("Model cost at 6 parts (cents per part)");
     const saved = structuredClone(activity.data.props);
     field().label = "#7 cost for the sixth part (cents per part)";
     await seed._handler({ db }, {});

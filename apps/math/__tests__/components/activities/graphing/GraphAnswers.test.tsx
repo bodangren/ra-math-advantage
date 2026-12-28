@@ -22,7 +22,7 @@ it("hides the graph and expected points until the answer saves, then rejects a w
   );
   expect(container.querySelector(".function-curve")).toBeNull();
   expect(screen.queryByText("2.0, 0.0")).toBeNull();
-  fireEvent.keyDown(screen.getByRole("img", { name: /coordinate plane/i }), { key: "Enter" });
+  fireEvent.keyDown(screen.getByLabelText(/coordinate plane/i), { key: "Enter" });
   fireEvent.click(screen.getByRole("button", { name: "Submit" }));
   expect(container.querySelector(".function-curve")).toBeNull();
   save();
@@ -31,7 +31,7 @@ it("hides the graph and expected points until the answer saves, then rejects a w
 });
 it("rejects an off-curve point when the card supplies no points", async () => {
   render(<GraphingExplorer {...common} onSubmit={vi.fn()} />);
-  fireEvent.keyDown(screen.getByRole("img", { name: /coordinate plane/i }), { key: "Enter" });
+  fireEvent.keyDown(screen.getByLabelText(/coordinate plane/i), { key: "Enter" });
   fireEvent.click(screen.getByRole("button", { name: "Submit" }));
   await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/not correct/i));
 });
@@ -77,7 +77,7 @@ it("submits two roots entered without a pointer", async () => {
 it("keeps the graph hidden if the queue asks the student to retry", async () => {
   const submit = vi.fn().mockResolvedValue("retry");
   const { container } = render(<GraphingExplorer {...common} onSubmit={submit} />);
-  fireEvent.keyDown(screen.getByRole("img", { name: /coordinate plane/i }), { key: "Enter" });
+  fireEvent.keyDown(screen.getByLabelText(/coordinate plane/i), { key: "Enter" });
   fireEvent.click(screen.getByRole("button", { name: "Submit" }));
   await waitFor(() => expect(submit).toHaveBeenCalledOnce());
   expect(screen.queryByText(/correct solution/i)).toBeNull();

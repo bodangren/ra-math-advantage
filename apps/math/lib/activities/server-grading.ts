@@ -1,4 +1,5 @@
 import { ConvexError } from "convex/values";
+import { independentPracticeFor } from "../courses/independent";
 import { independentExtensions } from "../../curriculum/im3/independent-extensions";
 import {
   PROBABILITY_SIMULATION_SEED,
@@ -662,7 +663,11 @@ export function gradeServerOwnedSubmission(
       activity.stableActivityId ?? "",
     );
     const practice =
-      match && match[3] === mode ? authoredPractice(match[1], Number(match[2]), mode) : undefined;
+      match && match[3] === mode
+        ? authoredPractice(match[1], Number(match[2]), mode)
+        : mode === "independent"
+          ? independentPracticeFor(activity.stableActivityId)
+          : undefined;
     if (
       !practice ||
       !["guided_practice", "independent_practice"].includes(envelope.mode) ||

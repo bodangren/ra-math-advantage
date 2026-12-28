@@ -306,7 +306,7 @@ export const seedLesson2_5 = internalMutation({
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Reflection\n\nToday you learned about expanding powers of binomials using Pascal's Triangle and the Binomial Theorem.\n\n- Which method do you prefer for expanding binomials: Pascal's Triangle or the Binomial Theorem? Why?\n- How can you verify that your expansion is correct?\n\n**Tip**: You can check your work by substituting simple values like $x = 1, y = 1$ to verify the sum of coefficients equals $2^n$.",
+                "## Reflection\n\nToday you learned about expanding powers of binomials using Pascal's Triangle and the Binomial Theorem.\n\n- Which method do you prefer for expanding binomials: Pascal's Triangle or the Binomial Theorem? Why?\n- How can you verify that your expansion is correct?\n\n**Tip**: Substitute $1$ for each variable in the original power. The result must equal the sum of the coefficients in your expansion.",
             },
           },
         ],

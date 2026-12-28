@@ -86,7 +86,11 @@ export const seedLesson5 = internalMutation({
                 problemType: "completing-square",
                 equation: "x^2 - 4x - 5 = 0",
                 steps: [
-                  { expression: "(x-2)^2=9", explanation: "Add 9 after completing the square." },
+                  {
+                    expression: "(x-2)^2=9",
+                    explanation:
+                      "Add 5 to both sides. Then add 4 to both sides to complete the square.",
+                  },
                   { expression: "x-2=\u00b13", explanation: "Take both square roots." },
                   { expression: "x=5 or x=-1", explanation: "Add 2 to each solution." },
                 ],

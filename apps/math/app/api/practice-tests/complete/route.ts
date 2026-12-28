@@ -11,7 +11,11 @@ const completeSchema = z.object({
   durationSeconds: z.number().int().min(0).max(86400),
 });
 
-/** Records a student test from its answers. The backend calculates the score. */
+/**
+ * Records a student test from its answers. The backend calculates the score.
+ * This score is for self-study only. The check route shows each key before this route
+ * receives the answers. Do not use the score for a grade.
+ */
 export async function POST(request: Request) {
   const claims = await requireStudentRequestClaims(request);
   if (claims instanceof Response) return claims;

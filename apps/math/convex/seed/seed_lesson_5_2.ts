@@ -268,7 +268,7 @@ export const seedLesson5_2 = internalMutation({
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Solving Exponential Inequalities\n\nAn **exponential inequality** is an inequality in which the independent variable is an exponent.\n\n### Key Concept: Property of Inequality for Exponential Equations\n\nIf $b > 1$, then:\n\n- $b^x > b^y$ if and only if $x > y$\n- $b^x < b^y$ if and only if $x < y$",
+                "## Solving Exponential Inequalities\n\nAn **exponential inequality** is an inequality in which the independent variable is an exponent.\n\n### Key Concept: Property of Inequality for Exponential Equations\n\nIf $b > 1$, the inequality direction stays the same:\n\n- $b^x > b^y$ if and only if $x > y$\n- $b^x < b^y$ if and only if $x < y$\n\nIf $0 < b < 1$, the inequality direction reverses:\n\n- $b^x > b^y$ if and only if $x < y$\n- $b^x < b^y$ if and only if $x > y$",
             },
           },
         ],
@@ -333,7 +333,7 @@ export const seedLesson5_2 = internalMutation({
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Discussion Questions\n\n1. How do you determine which base to use when rewriting exponential equations?\n2. Why is it important to check the sign of the base when solving exponential inequalities?\n3. How does the compound interest formula relate to exponential functions?",
+                "## Discussion Questions\n\n1. How do you determine which base to use when rewriting exponential equations?\n2. Why must you compare the base with $1$ when you solve an exponential inequality?\n3. How does the compound interest formula relate to exponential functions?",
             },
           },
           {

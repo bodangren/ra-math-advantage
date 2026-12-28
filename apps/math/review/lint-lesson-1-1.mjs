@@ -203,10 +203,13 @@ const lesson16RequiredFields = {
   5: ["discriminant", "root-count", "root-type", "discriminant-sign"],
 };
 
+// The Submit button stays enabled. The page counts the complete parts until all are complete.
+const unfinished = (content) => content.getByText(/ parts complete\.$/).isVisible();
+
 async function checkInequalityPractice(content, props, mode, number) {
   const form = content.getByRole("group", { name: "Your responses" });
-  const submit = content.getByRole("button", { name: "Submit responses" });
-  assert.ok(await submit.isDisabled(), "Practice allows an empty response.");
+  const submit = content.getByRole("button", { name: "Submit" });
+  assert.ok(await unfinished(content), "Practice allows an empty response.");
   const graph = content.getByRole("img", { name: "Coordinate plane for graphing" });
   const isBoundary = number <= 2;
   const isAlgebraic = number === 5;
@@ -228,7 +231,7 @@ async function checkInequalityPractice(content, props, mode, number) {
       await input.fill(field.id === "test-y" ? "-1" : field.id.startsWith("test-") ? "0" : "1");
     }
   }
-  assert.ok(await submit.isDisabled(), "Practice accepts a missing plot.");
+  assert.ok(await unfinished(content), "Practice accepts a missing plot.");
   if (isAlgebraic) {
     assert.equal(await graph.count(), 0, "Algebraic practice shows a coordinate plane.");
     const input = content.getByLabel("Endpoint coordinate", { exact: true });
@@ -307,10 +310,10 @@ async function checkInequalityPractice(content, props, mode, number) {
 
 async function checkSystemsPractice(content, props, mode, number) {
   const form = content.getByRole("group", { name: "Your responses" });
-  const submit = content.getByRole("button", { name: "Submit responses" });
+  const submit = content.getByRole("button", { name: "Submit" });
   const graph = content.getByRole("img", { name: "Coordinate plane for graphing" });
   const practice = lesson18Examples.find((example) => example.number === number)[mode];
-  assert.ok(await submit.isDisabled(), "Practice allows an empty response.");
+  assert.ok(await unfinished(content), "Practice allows an empty response.");
   if (practice.graph) {
     await graph.waitFor();
     await graph
@@ -334,7 +337,7 @@ async function checkSystemsPractice(content, props, mode, number) {
     await input.fill(String(Array.isArray(field.answer) ? field.answer[0] : field.answer));
   }
   if (practice.graph) {
-    assert.ok(await submit.isDisabled(), "Practice accepts a missing plot.");
+    assert.ok(await unfinished(content), "Practice accepts a missing plot.");
     const curves = graph.locator(".function-curve");
     await curves.last().waitFor({ state: "attached" });
     assert.equal(await curves.count(), 2, "The completed system needs both curves.");
@@ -360,8 +363,8 @@ async function checkSystemsPractice(content, props, mode, number) {
 async function checkPolynomialPractice(content, mode, number) {
   const practice = polynomialExamples.find((example) => example.number === number)[mode];
   const form = content.getByRole("group", { name: "Your responses" });
-  const submit = content.getByRole("button", { name: "Submit responses" });
-  assert.ok(await submit.isDisabled());
+  const submit = content.getByRole("button", { name: "Submit" });
+  assert.ok(await unfinished(content));
   if (["5-1", "5-2", "5-3"].includes(lesson)) {
     const ids = await form
       .locator("input[id]")
@@ -427,7 +430,7 @@ async function checkPolynomialPractice(content, mode, number) {
     }
   }
   if (practice.probabilitySimulation) {
-    assert.ok(await submit.isDisabled(), "Practice accepted a missing simulation.");
+    assert.ok(await unfinished(content), "Practice accepted a missing simulation.");
     await simulationButton.click();
     if (
       practice.probabilitySimulation.kind === "without-replacement" ||
@@ -437,10 +440,10 @@ async function checkPolynomialPractice(content, mode, number) {
     } else {
       await content.getByRole("status", { name: /^Number of / }).waitFor();
     }
-    assert.ok(await submit.isEnabled(), "The simulation did not enable submission.");
+    assert.ok(!(await unfinished(content)), "The simulation did not enable submission.");
   }
   if (practice.populationStatistics) {
-    assert.ok(await submit.isDisabled(), "Practice accepts a missing calculator run.");
+    assert.ok(await unfinished(content), "Practice accepts a missing calculator run.");
     for (const { label } of practice.populationStatistics) {
       await content.getByRole("button", { name: `Run 1-Var Stats for ${label}` }).click();
     }
@@ -471,7 +474,7 @@ async function checkPolynomialPractice(content, mode, number) {
     await content.getByRole("cell", { name: "0.5000" }).first().waitFor();
   }
   if (practice.normalCdf) {
-    assert.ok(await submit.isDisabled(), "Practice accepts a missing normalcdf calculation.");
+    assert.ok(await unfinished(content), "Practice accepts a missing normalcdf calculation.");
     await content.getByRole("button", { name: "Run normalcdf" }).click();
     await content
       .getByRole("status")
@@ -521,7 +524,7 @@ async function checkPolynomialPractice(content, mode, number) {
       await curves.count(),
       functionCount + Number(Boolean(practice.graph.horizontalTargetField)),
     );
-    assert.ok(await submit.isDisabled(), "Practice accepts a missing graph marking.");
+    assert.ok(await unfinished(content), "Practice accepts a missing graph marking.");
     const lower = form.getByLabel("Lower x-bound");
     const upper = form.getByLabel("Upper x-bound");
     const mark = form.getByRole("button", { name: "Mark crossing on graph", exact: true });
@@ -560,7 +563,7 @@ async function checkPolynomialPractice(content, mode, number) {
         0,
         "Changing the rule left a stale mark.",
       );
-      assert.ok(await submit.isDisabled(), "An invalid base retained a valid crossing.");
+      assert.ok(await unfinished(content), "An invalid base retained a valid crossing.");
       await form
         .getByLabel(logField.label, { exact: true })
         .fill(Array.isArray(logField.answer) ? logField.answer[0] : logField.answer);
@@ -599,14 +602,14 @@ async function checkPolynomialPractice(content, mode, number) {
     if (practice.graph.freePlot) {
       assert.equal(await content.getByText(/of \d+ points plotted/).count(), 0);
     } else {
-      assert.ok(await submit.isDisabled(), "Practice accepts a missing plot.");
+      assert.ok(await unfinished(content), "Practice accepts a missing plot.");
     }
     const bounds = await graph.boundingBox();
     const [left, right] = practice.graph.domain;
     const [bottom, top] = practice.graph.range;
     for (const [index, { x, y }] of points.entries()) {
       if (practice.graph.discretePoints && index === points.length - 1) {
-        assert.ok(await submit.isDisabled(), "Practice accepted a missing point.");
+        assert.ok(await unfinished(content), "Practice accepted a missing point.");
       }
       if (practice.graph.coordinateEntry) {
         await form.getByLabel("x-coordinate", { exact: true }).fill(String(x));
@@ -629,7 +632,7 @@ async function checkPolynomialPractice(content, mode, number) {
       });
     }
     if (practice.regression) {
-      assert.ok(await submit.isDisabled(), "Practice accepts missing regression work.");
+      assert.ok(await unfinished(content), "Practice accepts missing regression work.");
       for (const degree of [1, 2, 3, 4]) {
         await form.getByRole("button", { name: `Fit degree ${degree}`, exact: true }).click();
       }
@@ -642,7 +645,7 @@ async function checkPolynomialPractice(content, mode, number) {
         .waitFor();
     }
     if (practice.familyRegression) {
-      assert.ok(await submit.isDisabled(), "Practice accepts a missing model choice.");
+      assert.ok(await unfinished(content), "Practice accepts a missing model choice.");
       const models = form.getByRole("group", { name: "Regression models" });
       for (const family of practice.familyRegression.families) {
         await models.getByRole("button", { name: new RegExp(`Run ${family} fit`, "i") }).click();
@@ -662,7 +665,7 @@ async function checkPolynomialPractice(content, mode, number) {
           })
           .click();
       }
-      assert.ok(await submit.isDisabled(), "Practice accepts an unevaluated model.");
+      assert.ok(await unfinished(content), "Practice accepts an unevaluated model.");
       await models
         .getByRole("button", { name: /Evaluate selected model|Estimate where selected model/ })
         .click();
@@ -1227,7 +1230,7 @@ try {
               /"(answer|expectedPoints)"\s*:/,
               "Public props contain a grading key.",
             );
-            await content.getByRole("button", { name: "Submit responses" }).waitFor();
+            await content.getByRole("button", { name: "Submit" }).waitFor();
             if (mode === "guided") {
               assert.ok(
                 await content.getByText(/^Hint for /).count(),
@@ -1308,8 +1311,8 @@ try {
                 }
               }
               const form = content.getByRole("group", { name: "Your responses" });
-              const submit = content.getByRole("button", { name: "Submit responses" });
-              assert.ok(await submit.isDisabled(), "Practice allows an empty response.");
+              const submit = content.getByRole("button", { name: "Submit" });
+              assert.ok(await unfinished(content), "Practice allows an empty response.");
               if (mode === "guided") {
                 const hint = form.locator("details").first();
                 await hint.locator("summary").click();

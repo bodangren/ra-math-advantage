@@ -34,7 +34,7 @@ describe("GraphingExplorer - plot_from_equation variant", () => {
     it("is read-only - no interaction allowed", () => {
       render(<GraphingExplorer {...defaultProps} mode="teaching" />);
 
-      const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+      const canvas = screen.getByLabelText(/coordinate plane/i);
       expect(canvas).toBeInTheDocument();
     });
   });
@@ -69,7 +69,7 @@ describe("GraphingExplorer - plot_from_equation variant", () => {
       fireEvent.change(inputs[4], { target: { value: "1" } });
 
       await waitFor(() => {
-        const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+        const canvas = screen.getByLabelText(/coordinate plane/i);
         expect(canvas).not.toBeDisabled();
       });
     });
@@ -124,10 +124,10 @@ describe("GraphingExplorer - plot_from_equation variant", () => {
       });
 
       await waitFor(() => {
-        expect(screen.getByRole("img", { name: /coordinate plane/i })).toBeInTheDocument();
+        expect(screen.getByLabelText(/coordinate plane/i)).toBeInTheDocument();
       });
 
-      const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+      const canvas = screen.getByLabelText(/coordinate plane/i);
       fireEvent.click(canvas, { clientX: 300, clientY: 300 });
 
       await waitFor(
@@ -150,7 +150,7 @@ describe("GraphingExplorer - plot_from_equation variant", () => {
         />,
       );
 
-      const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+      const canvas = screen.getByLabelText(/coordinate plane/i);
       fireEvent.click(canvas, { clientX: 300, clientY: 300 });
       expect(container.querySelectorAll(".point-label")).toHaveLength(0);
       expect(screen.queryByRole("button", { name: "Submit" })).not.toBeInTheDocument();
@@ -212,7 +212,7 @@ describe("GraphingExplorer - plot_from_equation variant", () => {
         />,
       );
 
-      const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+      const canvas = screen.getByLabelText(/coordinate plane/i);
       fireEvent.click(canvas, { clientX: 300, clientY: 300 });
       expect(container.querySelectorAll(".point-label")).toHaveLength(0);
 
@@ -271,7 +271,7 @@ describe("GraphingExplorer - plot_from_equation variant", () => {
       const onSubmit = vi.fn();
       render(<GraphingExplorer {...defaultProps} mode="practice" onSubmit={onSubmit} />);
 
-      const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+      const canvas = screen.getByLabelText(/coordinate plane/i);
       fireEvent.click(canvas, { clientX: 300, clientY: 300 });
 
       await waitFor(
@@ -286,7 +286,7 @@ describe("GraphingExplorer - plot_from_equation variant", () => {
       const onSubmit = vi.fn();
       render(<GraphingExplorer {...defaultProps} mode="practice" onSubmit={onSubmit} />);
 
-      const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+      const canvas = screen.getByLabelText(/coordinate plane/i);
       fireEvent.click(canvas, { clientX: 300, clientY: 300 });
 
       const submitButton = screen.getByText(/submit/i);
@@ -301,7 +301,7 @@ describe("GraphingExplorer - plot_from_equation variant", () => {
       const onSubmit = vi.fn();
       render(<GraphingExplorer {...defaultProps} mode="practice" onSubmit={onSubmit} />);
 
-      const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+      const canvas = screen.getByLabelText(/coordinate plane/i);
 
       fireEvent.click(canvas, { clientX: 300, clientY: 300 });
 
@@ -328,7 +328,7 @@ describe("GraphingExplorer - plot_from_equation variant", () => {
       const onSubmit = vi.fn();
       render(<GraphingExplorer {...defaultProps} mode="practice" onSubmit={onSubmit} />);
 
-      const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+      const canvas = screen.getByLabelText(/coordinate plane/i);
       fireEvent.click(canvas, { clientX: 300, clientY: 300 });
 
       const submitButton = screen.getByText(/submit/i);
@@ -349,7 +349,7 @@ describe("GraphingExplorer - plot_from_equation variant", () => {
       const onSubmit = vi.fn();
       render(<GraphingExplorer {...defaultProps} mode="practice" onSubmit={onSubmit} />);
 
-      const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+      const canvas = screen.getByLabelText(/coordinate plane/i);
       fireEvent.click(canvas, { clientX: 300, clientY: 300 });
 
       const submitButton = screen.getByText(/submit/i);
@@ -367,7 +367,7 @@ describe("GraphingExplorer - plot_from_equation variant", () => {
       const onSubmit = vi.fn();
       render(<GraphingExplorer {...defaultProps} mode="practice" onSubmit={onSubmit} />);
 
-      const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+      const canvas = screen.getByLabelText(/coordinate plane/i);
       fireEvent.click(canvas, { clientX: 300, clientY: 300 });
 
       const submitButton = screen.getByText(/submit/i);
@@ -456,7 +456,7 @@ describe("GraphingExplorer - find_intercepts variant", () => {
     it("is read-only - no interaction allowed", () => {
       render(<GraphingExplorer {...defaultProps} mode="teaching" />);
 
-      const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+      const canvas = screen.getByLabelText(/coordinate plane/i);
       expect(canvas).toBeInTheDocument();
     });
   });
@@ -472,7 +472,7 @@ describe("GraphingExplorer - find_intercepts variant", () => {
       const onSubmit = vi.fn();
       render(<GraphingExplorer {...defaultProps} mode="guided" onSubmit={onSubmit} />);
 
-      const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+      const canvas = screen.getByLabelText(/coordinate plane/i);
       fireEvent.click(canvas, { clientX: 240, clientY: 300 });
       fireEvent.click(canvas, { clientX: 360, clientY: 300 });
 
@@ -499,7 +499,7 @@ describe("GraphingExplorer - find_intercepts variant", () => {
       };
       render(<GraphingExplorer {...props} mode="guided" />);
 
-      const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+      const canvas = screen.getByLabelText(/coordinate plane/i);
       fireEvent.click(canvas, { clientX: 240, clientY: 300 });
       fireEvent.click(canvas, { clientX: 360, clientY: 300 });
 
@@ -535,7 +535,7 @@ describe("GraphingExplorer - find_intercepts variant", () => {
       };
       render(<GraphingExplorer {...props} mode="guided" />);
 
-      const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+      const canvas = screen.getByLabelText(/coordinate plane/i);
       fireEvent.click(canvas, { clientX: 240, clientY: 300 });
       fireEvent.click(canvas, { clientX: 360, clientY: 300 });
 
@@ -569,7 +569,7 @@ describe("GraphingExplorer - find_intercepts variant", () => {
       const onSubmit = vi.fn();
       render(<GraphingExplorer {...defaultProps} mode="practice" onSubmit={onSubmit} />);
 
-      const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+      const canvas = screen.getByLabelText(/coordinate plane/i);
       fireEvent.click(canvas, { clientX: 240, clientY: 300 });
       fireEvent.click(canvas, { clientX: 360, clientY: 300 });
 
@@ -596,7 +596,7 @@ describe("GraphingExplorer - find_intercepts variant", () => {
       };
       render(<GraphingExplorer {...props} mode="practice" />);
 
-      const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+      const canvas = screen.getByLabelText(/coordinate plane/i);
       fireEvent.click(canvas, { clientX: 240, clientY: 300 });
       fireEvent.click(canvas, { clientX: 360, clientY: 300 });
 
@@ -624,7 +624,7 @@ describe("GraphingExplorer - find_intercepts variant", () => {
       };
       render(<GraphingExplorer {...props} mode="practice" />);
 
-      const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+      const canvas = screen.getByLabelText(/coordinate plane/i);
       fireEvent.click(canvas, { clientX: 240, clientY: 300 });
       fireEvent.click(canvas, { clientX: 360, clientY: 300 });
 
@@ -669,7 +669,7 @@ describe("GraphingExplorer - graph_system variant", () => {
       render(<GraphingExplorer {...props} mode="teaching" />);
 
       expect(screen.getByText(/graph the system of equations/i)).toBeInTheDocument();
-      const equationContainer = screen.getByText(/y = x\^2 - 4/).parentElement;
+      const equationContainer = screen.getByTestId("graphing-equation");
       expect(equationContainer?.textContent).toContain("y = x^2 - 4");
       expect(equationContainer?.textContent).toContain("y = x");
     });
@@ -693,7 +693,7 @@ describe("GraphingExplorer - graph_system variant", () => {
     it("is read-only - no interaction allowed", () => {
       render(<GraphingExplorer {...defaultProps} mode="teaching" />);
 
-      const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+      const canvas = screen.getByLabelText(/coordinate plane/i);
       expect(canvas).toBeInTheDocument();
     });
   });
@@ -709,7 +709,7 @@ describe("GraphingExplorer - graph_system variant", () => {
       const onSubmit = vi.fn();
       render(<GraphingExplorer {...defaultProps} mode="guided" onSubmit={onSubmit} />);
 
-      const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+      const canvas = screen.getByLabelText(/coordinate plane/i);
       fireEvent.click(canvas, { clientX: 240, clientY: 360 });
       fireEvent.click(canvas, { clientX: 360, clientY: 240 });
 
@@ -737,7 +737,7 @@ describe("GraphingExplorer - graph_system variant", () => {
       };
       render(<GraphingExplorer {...props} mode="guided" />);
 
-      const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+      const canvas = screen.getByLabelText(/coordinate plane/i);
       fireEvent.click(canvas, { clientX: 240, clientY: 360 });
       fireEvent.click(canvas, { clientX: 360, clientY: 240 });
 
@@ -776,7 +776,7 @@ describe("GraphingExplorer - graph_system variant", () => {
       };
       render(<GraphingExplorer {...props} mode="guided" />);
 
-      const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+      const canvas = screen.getByLabelText(/coordinate plane/i);
       fireEvent.click(canvas, { clientX: 240, clientY: 360 });
       fireEvent.click(canvas, { clientX: 360, clientY: 240 });
 
@@ -810,7 +810,7 @@ describe("GraphingExplorer - graph_system variant", () => {
       const onSubmit = vi.fn();
       render(<GraphingExplorer {...defaultProps} mode="practice" onSubmit={onSubmit} />);
 
-      const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+      const canvas = screen.getByLabelText(/coordinate plane/i);
       fireEvent.click(canvas, { clientX: 240, clientY: 360 });
       fireEvent.click(canvas, { clientX: 360, clientY: 240 });
 
@@ -837,7 +837,7 @@ describe("GraphingExplorer - graph_system variant", () => {
       };
       render(<GraphingExplorer {...props} mode="practice" />);
 
-      const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+      const canvas = screen.getByLabelText(/coordinate plane/i);
       fireEvent.click(canvas, { clientX: 240, clientY: 360 });
       fireEvent.click(canvas, { clientX: 360, clientY: 240 });
 
@@ -865,7 +865,7 @@ describe("GraphingExplorer - graph_system variant", () => {
       };
       render(<GraphingExplorer {...props} mode="practice" />);
 
-      const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+      const canvas = screen.getByLabelText(/coordinate plane/i);
       fireEvent.click(canvas, { clientX: 240, clientY: 360 });
       fireEvent.click(canvas, { clientX: 360, clientY: 240 });
 
@@ -908,7 +908,7 @@ describe("GraphingExplorer - compare_functions variant", () => {
       render(<GraphingExplorer {...props} mode="teaching" />);
 
       expect(screen.getByText(/compare the functions/i)).toBeInTheDocument();
-      const equationContainer = screen.getByText(/y = x\^2 - 4/).parentElement;
+      const equationContainer = screen.getByTestId("graphing-equation");
       expect(equationContainer?.textContent).toContain("y = x^2 - 4");
       expect(equationContainer?.textContent).toContain("y = x^2");
     });
@@ -934,7 +934,7 @@ describe("GraphingExplorer - compare_functions variant", () => {
       };
       render(<GraphingExplorer {...props} mode="teaching" />);
 
-      const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+      const canvas = screen.getByLabelText(/coordinate plane/i);
       expect(canvas).toBeInTheDocument();
     });
   });

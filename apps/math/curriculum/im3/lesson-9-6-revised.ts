@@ -108,7 +108,7 @@ Shift the cosine landmarks right $270^\circ$. The five landmarks are $(270^\circ
       { xTickStep: 90 },
     ),
     guided: {
-      prompt: String.raw`Worksheet Example 1, #4: $y=\cos(\theta-45^\circ)$. Find the amplitude, period, phase shift, midline, domain, and range. Use the signed shift in the given rule. A left shift is negative. Start at that shift and plot five points for one cycle in degrees.`,
+      prompt: String.raw`Use $y=\cos(\theta-45^\circ)$. Find the amplitude, period, phase shift, midline, domain, and range. Use the signed shift in the given rule. A left shift is negative. Start at that shift and plot five points for one cycle in degrees.`,
       fields: [
         numberField("g1-amplitude", "Amplitude", 1),
         degreeField("g1-period", "Period in degrees", 360),
@@ -127,7 +127,7 @@ Shift the cosine landmarks right $270^\circ$. The five landmarks are $(270^\circ
       ),
     },
     independent: {
-      prompt: String.raw`Worksheet Example 1, #6: $y=\cos(\theta+180^\circ)$. Find the amplitude, period, phase shift, midline, domain, and range. Use the signed shift in the given rule. A left shift is negative. Start at that shift and plot five points for one cycle in degrees.`,
+      prompt: String.raw`Use $y=\cos(\theta+180^\circ)$. Find the amplitude, period, phase shift, midline, domain, and range. Use the signed shift in the given rule. A left shift is negative. Start at that shift and plot five points for one cycle in degrees.`,
       fields: [
         numberField("i1-amplitude", "Amplitude", 1),
         degreeField("i1-period", "Period in degrees", 360),
@@ -171,7 +171,7 @@ Shift the sine landmarks left $\frac{\pi}{4}$. The five landmarks are $(-\frac{\
       { radianTicks: 4 },
     ),
     guided: {
-      prompt: String.raw`Worksheet Example 2, #7: $y=3\cos(\theta-45^\circ)$. Find amplitude, period, phase shift, midline, domain, and range. Use the signed shift in the given rule. A left shift is negative. Start at that shift and plot five points for one cycle in degrees.`,
+      prompt: String.raw`Use $y=3\cos(\theta-45^\circ)$. Find amplitude, period, phase shift, midline, domain, and range. Use the signed shift in the given rule. A left shift is negative. Start at that shift and plot five points for one cycle in degrees.`,
       fields: [
         numberField("g2-amplitude", "Amplitude", 3),
         degreeField("g2-period", "Period in degrees", 360),
@@ -190,7 +190,7 @@ Shift the sine landmarks left $\frac{\pi}{4}$. The five landmarks are $(-\frac{\
       ),
     },
     independent: {
-      prompt: String.raw`Worksheet Example 2, #8: $y=2\sin(\theta+60^\circ)$. Find amplitude, period, phase shift, midline, domain, and range. Use the signed shift in the given rule. A left shift is negative. Start at that shift and plot five points for one cycle in degrees.`,
+      prompt: String.raw`Use $y=2\sin(\theta+60^\circ)$. Find amplitude, period, phase shift, midline, domain, and range. Use the signed shift in the given rule. A left shift is negative. Start at that shift and plot five points for one cycle in degrees.`,
       fields: [
         numberField("i2-amplitude", "Amplitude", 2),
         degreeField("i2-period", "Period in degrees", 360),
@@ -242,7 +242,7 @@ Draw vertical asymptotes at $x=-180^\circ$ and $x=180^\circ$. Plot the branch po
       ],
     },
     guided: {
-      prompt: String.raw`Worksheet Example 3, #14: $y=\tan x-1$. State the amplitude, period, phase shift, vertical shift, midline, domain, and range. Draw the branch that contains $x=0$. Enter both bounding asymptotes and plot three landmarks. Use degrees.`,
+      prompt: String.raw`Use $y=\tan x-1$. State the amplitude, period, phase shift, vertical shift, midline, domain, and range. Draw the branch that contains $x=0$. Enter both bounding asymptotes and plot three landmarks. Use degrees.`,
       fields: [
         { ...field("g3-amplitude", "Amplitude", "Undefined"), options: ["Undefined", "0", "1"] },
         degreeField("g3-period", "Period in degrees", 180),
@@ -281,7 +281,7 @@ Draw vertical asymptotes at $x=-180^\circ$ and $x=180^\circ$. Plot the branch po
       },
     },
     independent: {
-      prompt: String.raw`Worksheet Example 3, #17: $y=2\sin\theta-4$. Find amplitude, period, phase shift, vertical shift (the midline), domain, and range. Start at zero degrees and plot five points for one cycle.`,
+      prompt: String.raw`Use $y=2\sin\theta-4$. Find amplitude, period, phase shift, vertical shift (the midline), domain, and range. Start at zero degrees and plot five points for one cycle.`,
       fields: [
         numberField("i3-amplitude", "Amplitude", 2),
         degreeField("i3-period", "Period in degrees", 360),
@@ -317,7 +317,7 @@ The rope reaches the ground twice each second. The time from one minimum to the 
 
 A cosine curve with a positive leading coefficient has a maximum at its phase shift. Since the rope starts at a minimum, use a negative cosine with no horizontal shift:
 $$y=-54\cos(4\pi t)+54.$$
-This is equivalent to the source model $y=54\cos(4\pi(t-0.25))+54$.
+This is equivalent to $y=54\cos(4\pi(t-0.25))+54$.
 
 ### Step 4. Graph and state the context domain.
 
@@ -337,7 +337,7 @@ The first landmarks are $(0,0),(0.125,54),(0.25,108),(0.375,54),(0.5,0)$. The ph
       { xTickStep: 0.125 },
     ),
     guided: {
-      prompt: String.raw`Worksheet Example 4, #19: A clock center is 79 feet above ground. Its minute hand is 3 feet long. Let $h(t)$ be the tip height $t$ minutes after noon. Find the amplitude, midline, and period. Write a cosine rule, graph it for $0\le t\le60$, and state how many times it reaches its minimum on $0\le t\le120$.`,
+      prompt: String.raw`A clock center is 79 feet above ground. Its minute hand is 3 feet long. Let $h(t)$ be the tip height $t$ minutes after noon. Find the amplitude, midline, and period. Write a cosine rule, graph it for $0\le t\le60$, and state how many times it reaches its minimum on $0\le t\le120$.`,
       fields: [
         numberField("g4-amplitude", "Amplitude, feet", 3),
         numberField("g4-midline", "Midline, feet", 79),
@@ -362,7 +362,7 @@ The first landmarks are $(0,0),(0.125,54),(0.25,108),(0.375,54),(0.5,0)$. The ph
       ),
     },
     independent: {
-      prompt: String.raw`Worksheet Example 4, #20: Bay depth ranges from 15 m to 18 m. The tide takes 6.2 hours to come in and 6.2 hours to go out. Recording begins at high tide. Find the amplitude, midline, and period. Choose and justify a trig model, write the rule, graph one cycle, and estimate the depth at 9 hours to the nearest tenth of a meter.`,
+      prompt: String.raw`Bay depth ranges from 15 m to 18 m. The tide takes 6.2 hours to come in and 6.2 hours to go out. Recording begins at high tide. Find the amplitude, midline, and period. Choose and justify a trig model, write the rule, graph one cycle, and estimate the depth at 9 hours to the nearest tenth of a meter.`,
       fields: [
         numberField("i4-amplitude", "Amplitude, meters", 1.5),
         numberField("i4-midline", "Midline, meters", 16.5),
@@ -427,9 +427,9 @@ $$y=3\cos\left(\frac12(x-\pi)\right)+2.$$`,
       { radianTicks: 1 },
     ),
     guided: {
-      prompt: String.raw`Use the graph from Worksheet #21. Find the vertical shift, amplitude, phase shift, and period. Write a cosine equation. Use positive coefficients for the trigonometric function and the input variable. Use a phase shift of $0\le h<T$.
+      prompt: String.raw`Use the graph. Find the vertical shift, amplitude, phase shift, and period. Write a cosine equation. Use positive coefficients for the trigonometric function and the input variable. Use a phase shift of $0\le h<T$.
 
-![Worksheet 21 cosine graph. The horizontal axis shows angles in radians.](/im3-lesson-9-6-worksheet-21.png)`,
+![Cosine graph. The horizontal axis shows angles in radians.](/im3-lesson-9-6-worksheet-21.png)`,
       fields: [
         { ...numberField("g5-shift", "Vertical shift / midline", -3), answerFormat: "midline" },
         numberField("g5-amplitude", "Amplitude", 1),
@@ -440,9 +440,9 @@ $$y=3\cos\left(\frac12(x-\pi)\right)+2.$$`,
       trigonometricModel: { domain: [0, 2 * Math.PI], fieldId: "g5-model" },
     },
     independent: {
-      prompt: String.raw`Use the graph from Worksheet #22. Find the vertical shift, amplitude, phase shift, and period. Write a sine equation. Use positive coefficients for the trigonometric function and the input variable. Use a phase shift of $0\le h<T$.
+      prompt: String.raw`Use the graph. Find the vertical shift, amplitude, phase shift, and period. Write a sine equation. Use positive coefficients for the trigonometric function and the input variable. Use a phase shift of $0\le h<T$.
 
-![Worksheet 22 sine graph. The horizontal axis shows angles in radians.](/im3-lesson-9-6-worksheet-22.png)`,
+![Sine graph. The horizontal axis shows angles in radians.](/im3-lesson-9-6-worksheet-22.png)`,
       fields: [
         { ...numberField("i5-shift", "Vertical shift / midline", -2), answerFormat: "midline" },
         numberField("i5-amplitude", "Amplitude", 3),

@@ -15,7 +15,6 @@ function reciprocal(h: number, k: number, x: number, y: number): Extension {
       prompt: String.raw`The blue dashed lines are the asymptotes of a reciprocal graph. The graph passes through the marked point $(${x},${y})$. Use $g(x)=\frac{a}{x-h}+k$. Read $h$ and $k$ from the graph. Find both signed differences at the marked point. Use them to find $a$. Enter your rule. Check that the curve passes through the point.`,
       fields: source.fields.map((field, i) => ({
         ...field,
-        label: field.label.replace("#22 ", ""),
         answer: answers[i],
       })),
       graph: {
@@ -62,7 +61,6 @@ function slant(a: number, b: number, pole: number): Extension {
       prompt: String.raw`Graph $f(x)=\frac{${numerator}}{x-${pole}}$. Find both zeros and the excluded input. Enter the vertical asymptote. Divide the numerator by the denominator. Give the oblique asymptote and the remainder. Complete the table. Plot all five points on the two branches.`,
       fields: oblique.fields.map((field, i) => ({
         ...field,
-        label: field.label.replace("#14 ", ""),
         answer: answers[i],
       })),
       graph: {
@@ -115,7 +113,6 @@ export const asymptoteExtensions: Readonly<Record<string, Extension>> = {
       prompt: String.raw`Graph $f(x)=\frac{x^3+8}{4x-8}$. Find the real zero and the vertical asymptote. Write the domain using ≠ or !=. Compare the degrees. Give the horizontal asymptote or enter “none”. Complete the table. Plot two points on each branch.`,
       fields: cubic.fields.map((field, i) => ({
         ...field,
-        label: field.label.replace("#4 ", ""),
         answer: cubicAnswers[i],
       })),
       graph: { ...cubic.graph!, expectedPoints: cubicPoints },
@@ -132,7 +129,7 @@ export const asymptoteExtensions: Readonly<Record<string, Extension>> = {
         const row = item12Rows.find(({ fieldId }) => fieldId === field.id);
         return {
           ...field,
-          label: row ? "function value at x=" + row.input : field.label.replace("#14 ", ""),
+          label: row ? "Function value at x=" + row.input : field.label,
           answer: item12Answers[i],
         };
       }),

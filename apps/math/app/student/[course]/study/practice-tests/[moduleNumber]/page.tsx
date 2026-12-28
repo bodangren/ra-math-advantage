@@ -11,6 +11,8 @@ interface PracticeTestModulePageProps {
   params: Promise<{ course: string; moduleNumber: string }>;
 }
 
+export const metadata = { title: "Practice test" };
+
 /**
  * Renders a practice test for a specific module, validating the module
  * number parameter and fetching the corresponding test configuration.

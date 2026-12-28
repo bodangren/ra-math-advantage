@@ -56,7 +56,7 @@ $$\boxed{\tan^{-1}(\sqrt3)=60^\circ=\frac{\pi}{3}}$$
 The principal range selects the angle $60^\circ$.`,
     workedAngle: { angle: 60 },
     guided: {
-      prompt: String.raw`Use Worksheet Example 1, problem 1. Evaluate $\cos^{-1}\left(\frac{\sqrt3}{2}\right)$. Enter the angle in degrees and as an exact multiple of $\pi$ in radians. Use the principal range of arccosine.`,
+      prompt: String.raw`Evaluate $\cos^{-1}\left(\frac{\sqrt3}{2}\right)$. Enter the angle in degrees and as an exact multiple of $\pi$ in radians. Use the principal range of arccosine.`,
       fields: [
         degreeField(
           "guided-1-degrees",
@@ -68,7 +68,7 @@ The principal range selects the angle $60^\circ$.`,
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet Example 1, problem 2. Evaluate $\sin^{-1}\left(-\frac{\sqrt3}{2}\right)$. Enter the angle in degrees and as an exact multiple of $\pi$ in radians. Use the principal range of arcsine.`,
+      prompt: String.raw`Evaluate $\sin^{-1}\left(-\frac{\sqrt3}{2}\right)$. Enter the angle in degrees and as an exact multiple of $\pi$ in radians. Use the principal range of arcsine.`,
       fields: [
         degreeField("independent-2-degrees", "Angle (degrees)", -60),
         piField("independent-2-radians", "Angle (radians)", "-π/3"),
@@ -97,7 +97,7 @@ $$\sin(\cos^{-1}0.36)\approx\boxed{0.93}$$
 Use the positive square root because the principal angle is in Quadrant I.`,
     workedAngle: { angle: (Math.acos(0.36) * 180) / Math.PI },
     guided: {
-      prompt: String.raw`Use Worksheet Example 2, problem 13. Evaluate $\cos(\arcsin(-0.7))$. Round to the nearest hundredth. Use the principal range of arcsine to choose the sign.`,
+      prompt: String.raw`Evaluate $\cos(\arcsin(-0.7))$. Round to the nearest hundredth. Use the principal range of arcsine to choose the sign.`,
       fields: [
         numberField(
           "guided-13-value",
@@ -108,7 +108,7 @@ Use the positive square root because the principal angle is in Quadrant I.`,
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet Example 2, problem 14. Evaluate $\cos(\arctan 5)$. Round to the nearest hundredth.`,
+      prompt: String.raw`Evaluate $\cos(\arctan 5)$. Round to the nearest hundredth.`,
       fields: [
         numberField("independent-14-value", "Value (nearest hundredth)", {
           value: 0.2,
@@ -134,7 +134,7 @@ Both angles have sine $-1/2$. The horizontal line $y=-1/2$ meets the circle twic
 
 On paper, solve $\cos\theta=-\sqrt{3}/2$ for $0\le\theta<2\pi$. Work in radians. Which coordinate represents cosine? Find the principal angle. Reflect the point across the horizontal axis. How can you tell that you found every solution?
 
-Show your teacher both points and the corresponding angles. The activity score covers the principal angle in Worksheet #19 only.`,
+Show your teacher both points and the corresponding angles. The activity score covers the principal angle only.`,
       independent: String.raw`### Find every solution in two turns
 
 On paper, solve each equation separately for $-\pi\le\theta<3\pi$. Give exact answers in radians.
@@ -142,7 +142,7 @@ On paper, solve each equation separately for $-\pi\le\theta<3\pi$. Give exact an
 1. $\sin\theta=-\sqrt{2}/2$
 2. $\tan\theta=0$
 
-Explain how the period of each function gives all the solutions. Check both endpoints and verify your answers. Give both solution sets to your teacher. The activity score covers the principal angle in Worksheet #22 only.`,
+Explain how the period of each function gives all the solutions. Check both endpoints and verify your answers. Give both solution sets to your teacher. The activity score covers the principal angle only.`,
     },
     worked: String.raw`If $\sin\theta=-0.17$, find the principal angle $\theta$ in degrees. Round to the nearest hundredth.
 
@@ -159,7 +159,7 @@ $$\theta=\sin^{-1}(-0.17)\approx-9.79^\circ$$
 The arcsine range is $-90^\circ\leq\theta\leq90^\circ$. The result $-9.79^\circ$ is in this range.`,
     workedAngle: { angle: (Math.asin(-0.17) * 180) / Math.PI },
     guided: {
-      prompt: String.raw`Use Worksheet Example 3, problem 19. Solve $\sin\theta=0.8$ for the principal angle in degrees. Round to the nearest hundredth. Use a calculator in degree mode.`,
+      prompt: String.raw`Solve $\sin\theta=0.8$ for the principal angle in degrees. Round to the nearest hundredth. Use a calculator in degree mode.`,
       fields: [
         degreeField(
           "guided-19-angle",
@@ -170,7 +170,7 @@ The arcsine range is $-90^\circ\leq\theta\leq90^\circ$. The result $-9.79^\circ$
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet Example 3, problem 22. Solve $\cos\theta=-0.95$ for the principal angle in degrees. Round to the nearest hundredth. Use a calculator in degree mode.`,
+      prompt: String.raw`Solve $\cos\theta=-0.95$ for the principal angle in degrees. Round to the nearest hundredth. Use a calculator in degree mode.`,
       fields: [
         degreeField("independent-22-angle", "Principal angle θ (degrees, nearest hundredth)", {
           value: 161.81,
@@ -204,7 +204,7 @@ The plane must descend at about $5.4^\circ$ below the horizontal.
 Use a straight flight path and level ground. The terminal ray shows the clockwise direction of descent.`,
     workedAngle: { angle: (-Math.atan(15000 / 158400) * 180) / Math.PI },
     guided: {
-      prompt: String.raw`Use Worksheet Example 4, problem 31. Two 3-foot kitchen doors meet at the center of a 6-foot opening. A 2-foot cart passes straight through the center. Ignore door thickness and extra clearance. The doors open by the same angle $\theta$ from the closed position. Find the smallest angle that leaves a 2-foot gap between the door tips. Round to the nearest tenth. Draw a top view and use cosine to relate each door's length to its horizontal projection. Then state your assumption about the door and cart positions.`,
+      prompt: String.raw`Two 3-foot kitchen doors meet at the center of a 6-foot opening. A 2-foot cart passes straight through the center. Ignore door thickness and extra clearance. The doors open by the same angle $\theta$ from the closed position. Find the smallest angle that leaves a 2-foot gap between the door tips. Round to the nearest tenth. Draw a top view and use cosine to relate each door's length to its horizontal projection. Then state your assumption about the door and cart positions.`,
       fields: [
         degreeField(
           "guided-31-angle",
@@ -225,7 +225,7 @@ Use a straight flight path and level ground. The terminal ray shows the clockwis
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet Example 4, problem 32. Bong-Cha rides 2 miles east and 4 miles south. Find the direction of the direct route from her home to Marco's house. Measure the acute angle from south. State which way to turn. Round the angle to the nearest tenth of a degree.`,
+      prompt: String.raw`Bong-Cha rides 2 miles east and 4 miles south. Find the direction of the direct route from her home to Marco's house. Measure the acute angle from south. State which way to turn. Round the angle to the nearest tenth of a degree.`,
       fields: [
         degreeField("independent-32-angle", "Angle from south (degrees, nearest tenth)", {
           value: 26.6,

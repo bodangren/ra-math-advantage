@@ -29,10 +29,7 @@ function cost(a: number, b: number) {
 Complete the table. Use exact fractions for values that do not have a terminating decimal. Plot the four table points only. Give the cost per part when the factory makes 12 parts.`,
       fields: source.fields.map(({ id, label, answer }) => ({
         id,
-        label:
-          id === "independent-7-at-6"
-            ? "Cost at 12 parts (cents per part)"
-            : label.replace(/^#7 /, ""),
+        label: id === "independent-7-at-6" ? "Cost at 12 parts (cents per part)" : label,
         answer: answers[id] ?? answer,
       })),
       table: source.table,

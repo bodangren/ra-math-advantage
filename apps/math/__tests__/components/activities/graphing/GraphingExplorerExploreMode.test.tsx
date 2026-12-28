@@ -15,7 +15,7 @@ describe("GraphingExplorer - explore mode", () => {
   describe("mode acceptance", () => {
     it("accepts explore as a valid mode", () => {
       render(<GraphingExplorer {...defaultExploreProps} />);
-      expect(screen.getByRole("img", { name: /coordinate plane/i })).toBeInTheDocument();
+      expect(screen.getByLabelText(/coordinate plane/i)).toBeInTheDocument();
     });
   });
 
@@ -153,12 +153,12 @@ describe("GraphingExplorer - explore mode", () => {
   describe("graph updates", () => {
     it("renders the coordinate plane in explore mode", () => {
       render(<GraphingExplorer {...defaultExploreProps} />);
-      expect(screen.getByRole("img", { name: /coordinate plane/i })).toBeInTheDocument();
+      expect(screen.getByLabelText(/coordinate plane/i)).toBeInTheDocument();
     });
 
     it("renders graph as read-only in explore mode", () => {
       render(<GraphingExplorer {...defaultExploreProps} />);
-      const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+      const canvas = screen.getByLabelText(/coordinate plane/i);
       expect(canvas).toBeInTheDocument();
     });
   });

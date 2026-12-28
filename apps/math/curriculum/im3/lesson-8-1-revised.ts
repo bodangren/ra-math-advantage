@@ -48,7 +48,7 @@ The sample is self-selected because students volunteer by choosing to complete t
 
 Students with strong opinions may be more likely to respond. This can make the respondents different from the full student body.`,
     guided: {
-      prompt: String.raw`Use Worksheet #1. Berton divides his sports T-shirts by team. Then he randomly selects four T-shirts from each team and records the size. Identify the population and sample. Classify the sample and explain why the method has that name.
+      prompt: String.raw`Berton divides his sports T-shirts by team. Then he randomly selects four T-shirts from each team and records the size. Identify the population and sample. Classify the sample and explain why the method has that name.
 
 ### Step 1. Identify the full group Berton wants to describe.
 
@@ -56,14 +56,14 @@ Students with strong opinions may be more likely to respond. This can make the r
 
 ### Step 3. Name the sampling method. Think about how Berton groups the shirts and selects them.`,
       fields: [
-        choiceField("guided-1-population", "#1 population", "All of Berton's sports T-shirts", [
+        choiceField("guided-1-population", "Population", "All of Berton's sports T-shirts", [
           "All of Berton's sports T-shirts",
           "All T-shirts sold in Berton's state",
           "The four T-shirts selected from each team",
         ]),
         choiceField(
           "guided-1-sample",
-          "#1 sample",
+          "Sample",
           "Four T-shirts randomly selected from each team",
           [
             "Four T-shirts randomly selected from each team",
@@ -73,14 +73,14 @@ Students with strong opinions may be more likely to respond. This can make the r
         ),
         choiceField(
           "guided-1-method",
-          "#1 sampling method",
+          "Sampling method",
           "Stratified",
           ["Simple random", "Systematic", "Self-selected", "Convenience", "Stratified"],
           "A team is a group. Check how the selection uses each team.",
         ),
         choiceField(
           "guided-1-reason",
-          "#1 reason for the method",
+          "Reason for the method",
           "The shirts are divided into team groups, and a random sample is selected from each group.",
           [
             "The shirts are divided into team groups, and a random sample is selected from each group.",
@@ -91,11 +91,11 @@ Students with strong opinions may be more likely to respond. This can make the r
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #2. A project manager at a new business inspects every tenth smartphone produced to check whether it works correctly. Identify the population and sample. Classify the sample and explain why.`,
+      prompt: String.raw`A project manager at a new business inspects every tenth smartphone produced to check whether it works correctly. Identify the population and sample. Classify the sample and explain why.`,
       fields: [
         choiceField(
           "independent-2-population",
-          "#2 population",
+          "Population",
           "All smartphones produced by the business",
           [
             "All smartphones produced by the business",
@@ -103,12 +103,12 @@ Students with strong opinions may be more likely to respond. This can make the r
             "All smartphones produced by every business",
           ],
         ),
-        choiceField("independent-2-sample", "#2 sample", "Every tenth smartphone produced", [
+        choiceField("independent-2-sample", "Sample", "Every tenth smartphone produced", [
           "Every tenth smartphone produced",
           "All smartphones produced by the business",
           "Only smartphones that do not work",
         ]),
-        choiceField("independent-2-method", "#2 sampling method", "Systematic", [
+        choiceField("independent-2-method", "Sampling method", "Systematic", [
           "Simple random",
           "Systematic",
           "Self-selected",
@@ -117,7 +117,7 @@ Students with strong opinions may be more likely to respond. This can make the r
         ]),
         choiceField(
           "independent-2-reason",
-          "#2 reason for the method",
+          "Reason for the method",
           "The manager selects phones at a fixed interval of every tenth phone.",
           [
             "The manager selects phones at a fixed interval of every tenth phone.",
@@ -145,7 +145,7 @@ The random selection can represent rush-hour travelers if it uses a valid list o
 
 Road contractors may benefit if the commission expands the road. This is a possible interest to disclose. It does not, by itself, prove that the sample is biased.`,
     guided: {
-      prompt: String.raw`Use Worksheet #6. Every fifth person entering a museum is asked to name a favorite type of book. The survey aims to describe reading interests of people in the city. Identify the sample and the target population. State the sampling method, identify a source of bias, and explain how it affects the target.
+      prompt: String.raw`Every fifth person entering a museum is asked to name a favorite type of book. The survey aims to describe reading interests of people in the city. Identify the sample and the target population. State the sampling method, identify a source of bias, and explain how it affects the target.
 
 ### Step 1. Identify who is asked and who the survey aims to describe.
 
@@ -153,24 +153,24 @@ Road contractors may benefit if the commission expands the road. This is a possi
 
 ### Step 3. Decide whether the sampling frame covers the target population.`,
       fields: [
-        choiceField("guided-6-sample", "#6 sample", "Every fifth person entering the museum", [
+        choiceField("guided-6-sample", "Sample", "Every fifth person entering the museum", [
           "Every fifth person entering the museum",
           "All people in the city",
           "Every fifth person in the city",
         ]),
-        choiceField("guided-6-population", "#6 target population", "All people in the city", [
+        choiceField("guided-6-population", "Target population", "All people in the city", [
           "All people in the city",
           "People who enter the museum",
           "All museum employees",
         ]),
         choiceField(
           "guided-6-method",
-          "#6 sampling method",
+          "Sampling method",
           "Systematic",
           ["Simple random", "Systematic", "Self-selected", "Convenience", "Stratified"],
           "Look for a fixed selection interval.",
         ),
-        choiceField("guided-6-bias", "#6 source of bias", "Undercoverage", [
+        choiceField("guided-6-bias", "Source of bias", "Undercoverage", [
           "Undercoverage",
           "Nonresponse",
           "Leading question",
@@ -179,7 +179,7 @@ Road contractors may benefit if the commission expands the road. This is a possi
         ]),
         choiceField(
           "guided-6-reason",
-          "#6 reason for the bias conclusion",
+          "Reason for the bias conclusion",
           "People who do not enter the museum cannot be selected, so the sample does not cover all people in the city.",
           [
             "People who do not enter the museum cannot be selected, so the sample does not cover all people in the city.",
@@ -190,16 +190,16 @@ Road contractors may benefit if the commission expands the road. This is a possi
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #5. Every tenth student at band camp is asked to name a favorite band. The survey aims to describe the campers. Identify the sample and target population. Classify the sampling method. State whether the setup shows a clear source of bias. Use the full camp roster. Assume a random start, full response and no repeating pattern related to favorite bands.`,
+      prompt: String.raw`Every tenth student at band camp is asked to name a favorite band. The survey aims to describe the campers. Identify the sample and target population. Classify the sampling method. State whether the setup shows a clear source of bias. Use the full camp roster. Assume a random start, full response and no repeating pattern related to favorite bands.`,
       fields: [
-        choiceField("independent-5-sample", "#5 sample", "Every tenth student at band camp", [
+        choiceField("independent-5-sample", "Sample", "Every tenth student at band camp", [
           "Every tenth student at band camp",
           "All campers",
           "Every tenth student in the country",
         ]),
         choiceField(
           "independent-5-population",
-          "#5 target population",
+          "Target population",
           "All campers at the band camp",
           [
             "All campers at the band camp",
@@ -207,7 +207,7 @@ Road contractors may benefit if the commission expands the road. This is a possi
             "Only the students selected",
           ],
         ),
-        choiceField("independent-5-method", "#5 sampling method", "Systematic", [
+        choiceField("independent-5-method", "Sampling method", "Systematic", [
           "Simple random",
           "Systematic",
           "Self-selected",
@@ -216,7 +216,7 @@ Road contractors may benefit if the commission expands the road. This is a possi
         ]),
         choiceField(
           "independent-5-bias",
-          "#5 bias conclusion under the stated assumptions",
+          "Bias conclusion under the stated assumptions",
           "No clear source of bias is shown.",
           [
             "No clear source of bias is shown.",
@@ -227,7 +227,7 @@ Road contractors may benefit if the commission expands the road. This is a possi
         ),
         choiceField(
           "independent-5-reason",
-          "#5 reason for the bias conclusion",
+          "Reason for the bias conclusion",
           "The frame includes the campers, students respond, and the roster has no relevant repeating pattern.",
           [
             "The frame includes the campers, students respond, and the roster has no relevant repeating pattern.",
@@ -255,7 +255,7 @@ The words “plain” and “delicious” give the choices unequal descriptions.
 
 Ask, “Which do you prefer: a salad or a steak?”`,
     guided: {
-      prompt: String.raw`Use Worksheet #7. The question is: “Do you think that the workout facility needs a new treadmill and racquetball court?” Identify the problem with the question. Rewrite it so that the two decisions are separate and neutral.
+      prompt: String.raw`The question is: “Do you think that the workout facility needs a new treadmill and racquetball court?” Identify the problem with the question. Rewrite it so that the two decisions are separate and neutral.
 
 ### Step 1. Identify how many decisions the question asks at once.
 
@@ -263,7 +263,7 @@ Ask, “Which do you prefer: a salad or a steak?”`,
 
 ### Step 3. Write a second neutral question about the racquetball court.`,
       fields: [
-        choiceField("guided-7-bias", "#7 question problem", "Double-barreled", [
+        choiceField("guided-7-bias", "Question problem", "Double-barreled", [
           "Leading",
           "Double-barreled",
           "Undercoverage",
@@ -271,7 +271,7 @@ Ask, “Which do you prefer: a salad or a steak?”`,
         ]),
         choiceField(
           "guided-7-reason",
-          "#7 reason for the classification",
+          "Reason for the classification",
           "It asks about a treadmill and a racquetball court in one question.",
           [
             "It asks about a treadmill and a racquetball court in one question.",
@@ -281,20 +281,20 @@ Ask, “Which do you prefer: a salad or a steak?”`,
         ),
         reviewTextField(
           "guided-7-treadmill-rewrite",
-          "#7 neutral question about adding a treadmill (teacher review)",
+          "Neutral question about adding a treadmill (teacher review)",
           "Ask one neutral question about the treadmill only.",
         ),
         reviewTextField(
           "guided-7-court-rewrite",
-          "#7 neutral question about adding a racquetball court (teacher review)",
+          "Neutral question about adding a racquetball court (teacher review)",
           "Ask one neutral question about the racquetball court only.",
         ),
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #10. The question is: “Don’t you agree that employees should pack their lunch?” Identify the problem with the wording. Rewrite it as a neutral question with balanced response options.`,
+      prompt: String.raw`The question is: “Don’t you agree that employees should pack their lunch?” Identify the problem with the wording. Rewrite it as a neutral question with balanced response options.`,
       fields: [
-        choiceField("independent-10-bias", "#10 question problem", "Leading", [
+        choiceField("independent-10-bias", "Question problem", "Leading", [
           "Leading",
           "Double-barreled",
           "Undercoverage",
@@ -302,7 +302,7 @@ Ask, “Which do you prefer: a salad or a steak?”`,
         ]),
         choiceField(
           "independent-10-reason",
-          "#10 reason for the classification",
+          "Reason for the classification",
           "The phrase 'Don't you agree' prompts agreement.",
           [
             "The phrase 'Don't you agree' prompts agreement.",
@@ -312,9 +312,9 @@ Ask, “Which do you prefer: a salad or a steak?”`,
         ),
         reviewTextField(
           "independent-10-rewrite",
-          "#10 neutral question about packing lunch (teacher review)",
+          "Neutral question about packing lunch (teacher review)",
         ),
-        reviewTextField("independent-10-options", "#10 balanced response options (teacher review)"),
+        reviewTextField("independent-10-options", "Balanced response options (teacher review)"),
       ],
     },
   },
@@ -335,13 +335,13 @@ This is an observational study. The team observes and records reactions. It does
 
 The sample is the 100 young adults selected for the study. The population is all young adults the team wants to describe.`,
     guided: {
-      prompt: String.raw`Use Worksheet #12. A research group randomly selects 100 business owners. Half started their own businesses. The researchers compare their success.
+      prompt: String.raw`A research group randomly selects 100 business owners. Half started their own businesses. The researchers compare their success.
 
 Identify the purpose, study type, sample, and a suitable population.`,
       fields: [
         choiceField(
           "guided-12-purpose",
-          "#12 purpose",
+          "Purpose",
           "Compare the success of owners who started their businesses with the success of other owners.",
           [
             "Compare the success of owners who started their businesses with the success of other owners.",
@@ -351,14 +351,14 @@ Identify the purpose, study type, sample, and a suitable population.`,
         ),
         choiceField(
           "guided-12-type",
-          "#12 study type",
+          "Study type",
           "Observational study",
           ["Survey", "Experiment", "Observational study"],
           "Check whether the researchers assign owners to groups or compare groups that already exist.",
         ),
         choiceField(
           "guided-12-sample",
-          "#12 sample",
+          "Sample",
           "The 100 selected owners, including 50 founders and 50 other owners.",
           [
             "The 100 selected owners, including 50 founders and 50 other owners.",
@@ -368,7 +368,7 @@ Identify the purpose, study type, sample, and a suitable population.`,
         ),
         choiceField(
           "guided-12-population",
-          "#12 suitable population",
+          "Suitable population",
           "The business owners eligible for selection.",
           [
             "The business owners eligible for selection.",
@@ -378,7 +378,7 @@ Identify the purpose, study type, sample, and a suitable population.`,
         ),
         choiceField(
           "guided-12-reason",
-          "#12 reason for the study classification",
+          "Reason for the study classification",
           "The researchers compare existing groups. They assign no treatment.",
           [
             "The researchers compare existing groups. They assign no treatment.",
@@ -389,11 +389,11 @@ Identify the purpose, study type, sample, and a suitable population.`,
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #11. An Internet service provider randomly selects some customers for an online study. It asks them to give feedback on customer service. Assume each selected customer responds. State the purpose, classify the study, and identify the sample and population.`,
+      prompt: String.raw`An Internet service provider randomly selects some customers for an online study. It asks them to give feedback on customer service. Assume each selected customer responds. State the purpose, classify the study, and identify the sample and population.`,
       fields: [
         choiceField(
           "independent-11-purpose",
-          "#11 purpose",
+          "Purpose",
           "To learn customers' views of the provider's customer service",
           [
             "To learn customers' views of the provider's customer service",
@@ -401,14 +401,14 @@ Identify the purpose, study type, sample, and a suitable population.`,
             "To count how many customers own a computer",
           ],
         ),
-        choiceField("independent-11-type", "#11 study type", "Survey", [
+        choiceField("independent-11-type", "Study type", "Survey", [
           "Survey",
           "Experiment",
           "Observational study",
         ]),
         choiceField(
           "independent-11-sample",
-          "#11 sample",
+          "Sample",
           "The randomly selected customers who respond online",
           [
             "The randomly selected customers who respond online",
@@ -418,7 +418,7 @@ Identify the purpose, study type, sample, and a suitable population.`,
         ),
         choiceField(
           "independent-11-population",
-          "#11 population",
+          "Population",
           "All customers of the Internet service provider",
           [
             "All customers of the Internet service provider",
@@ -428,7 +428,7 @@ Identify the purpose, study type, sample, and a suitable population.`,
         ),
         choiceField(
           "independent-11-reason",
-          "#11 reason for the study classification",
+          "Reason for the study classification",
           "The provider asks customers questions and records their responses.",
           [
             "The provider asks customers questions and records their responses.",
@@ -468,7 +468,7 @@ Use “Yes,” “No,” and “Not sure.” Each employee can select one respon
 
 Ask, “If the room opens, on how many days in a usual workweek would you expect to use it?” Use “0 days,” “1 day,” “2 or 3 days,” “4 or more days,” and “Not sure.” The choices cover every possible number of days without overlap.`,
     guided: {
-      prompt: String.raw`Use Worksheet #15. A prom committee wants to estimate how many juniors and seniors plan to attend prom. Select the objective, population, and measure for each item. Then write two survey questions and response sets in the review fields. Your teacher will check the drafts. The score covers only the selections.
+      prompt: String.raw`A prom committee wants to estimate how many juniors and seniors plan to attend prom. Select the objective, population, and measure for each item. Then write two survey questions and response sets in the review fields. Your teacher will check the drafts. The score covers only the selections.
 
 **Check your draft**
 
@@ -478,7 +478,7 @@ Ask, “If the room opens, on how many days in a usual workweek would you expect
       fields: [
         choiceField(
           "guided-15-objective",
-          "#15 survey objective",
+          "Survey objective",
           "Estimate prom attendance among juniors and seniors.",
           [
             "Estimate prom attendance among juniors and seniors.",
@@ -488,7 +488,7 @@ Ask, “If the room opens, on how many days in a usual workweek would you expect
         ),
         choiceField(
           "guided-15-population",
-          "#15 population",
+          "Population",
           "All juniors and seniors at the school",
           [
             "All juniors and seniors at the school",
@@ -498,7 +498,7 @@ Ask, “If the room opens, on how many days in a usual workweek would you expect
         ),
         choiceField(
           "guided-15-item1-measure",
-          "#15 Item 1 measure",
+          "Item 1 measure",
           "Whether the student plans to attend prom",
           [
             "Whether the student plans to attend prom",
@@ -508,13 +508,13 @@ Ask, “If the room opens, on how many days in a usual workweek would you expect
         ),
         reviewTextField(
           "guided-15-item1-question",
-          "#15 Item 1 question",
+          "Item 1 question",
           "Ask about attendance. Avoid words that suggest a preferred answer.",
         ),
-        reviewTextField("guided-15-item1-categories", "#15 Item 1 response choices"),
+        reviewTextField("guided-15-item1-categories", "Item 1 response choices"),
         choiceField(
           "guided-15-item2-measure",
-          "#15 Item 2 measure",
+          "Item 2 measure",
           "How likely the student is to attend prom",
           [
             "How likely the student is to attend prom",
@@ -522,12 +522,12 @@ Ask, “If the room opens, on how many days in a usual workweek would you expect
             "Which month the student prefers for prom",
           ],
         ),
-        reviewTextField("guided-15-item2-question", "#15 Item 2 question"),
-        reviewTextField("guided-15-item2-categories", "#15 Item 2 response choices"),
+        reviewTextField("guided-15-item2-question", "Item 2 question"),
+        reviewTextField("guided-15-item2-categories", "Item 2 response choices"),
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #16. A restaurant manager wants to learn which new food items customers want on the menu. Select the objective, population, and measure for each item. Then write two survey questions and response sets in the review fields. Your teacher will check the drafts. The score covers only the selections.
+      prompt: String.raw`A restaurant manager wants to learn which new food items customers want on the menu. Select the objective, population, and measure for each item. Then write two survey questions and response sets in the review fields. Your teacher will check the drafts. The score covers only the selections.
 
 **Check your draft**
 
@@ -537,7 +537,7 @@ Ask, “If the room opens, on how many days in a usual workweek would you expect
       fields: [
         choiceField(
           "independent-16-objective",
-          "#16 survey objective",
+          "Survey objective",
           "Learn which new menu items restaurant customers want.",
           [
             "Learn which new menu items restaurant customers want.",
@@ -545,14 +545,14 @@ Ask, “If the room opens, on how many days in a usual workweek would you expect
             "Estimate the number of customers each day.",
           ],
         ),
-        choiceField("independent-16-population", "#16 population", "All restaurant customers", [
+        choiceField("independent-16-population", "Population", "All restaurant customers", [
           "All restaurant customers",
           "Restaurant employees",
           "Customers who order a new item",
         ]),
         choiceField(
           "independent-16-item1-measure",
-          "#16 Item 1 measure",
+          "Item 1 measure",
           "Type of new food item preferred",
           [
             "Type of new food item preferred",
@@ -560,11 +560,11 @@ Ask, “If the room opens, on how many days in a usual workweek would you expect
             "Preferred restaurant location",
           ],
         ),
-        reviewTextField("independent-16-item1-question", "#16 Item 1 question"),
-        reviewTextField("independent-16-item1-categories", "#16 Item 1 response choices"),
+        reviewTextField("independent-16-item1-question", "Item 1 question"),
+        reviewTextField("independent-16-item1-categories", "Item 1 response choices"),
         choiceField(
           "independent-16-item2-measure",
-          "#16 Item 2 measure",
+          "Item 2 measure",
           "Factor that matters when choosing a new menu item",
           [
             "Factor that matters when choosing a new menu item",
@@ -572,8 +572,8 @@ Ask, “If the room opens, on how many days in a usual workweek would you expect
             "Number of times the customer visits",
           ],
         ),
-        reviewTextField("independent-16-item2-question", "#16 Item 2 question"),
-        reviewTextField("independent-16-item2-categories", "#16 Item 2 response choices"),
+        reviewTextField("independent-16-item2-question", "Item 2 question"),
+        reviewTextField("independent-16-item2-categories", "Item 2 response choices"),
       ],
     },
   },
@@ -608,24 +608,24 @@ Types C and D received the most favorable results in this study. The results sup
 
 Participants chose their own goggles. The study does not show that a goggle type caused a positive reaction. The percentages describe these participants.`,
     guided: {
-      prompt: String.raw`Use Worksheet #17. At a mall, a sports-drink company gives out samples of a new drink. The company records that 62% of teens and 20% of adults take a sample. Identify the study type. Compare the rates and draw a conclusion that fits the observed data. State one limit on the conclusion.`,
+      prompt: String.raw`At a mall, a sports-drink company gives out samples of a new drink. The company records that 62% of teens and 20% of adults take a sample. Identify the study type. Compare the rates and draw a conclusion that fits the observed data. State one limit on the conclusion.`,
       fields: [
         choiceField(
           "guided-17-study-type",
-          "#17 study type",
+          "Study type",
           "Observational study",
           ["Observational study", "Experiment", "Survey"],
           "Check whether researchers assigned a treatment or recorded what people did.",
         ),
-        choiceField("guided-17-higher-rate", "#17 group with the higher take rate", "Teens", [
+        choiceField("guided-17-higher-rate", "Group with the higher take rate", "Teens", [
           "Teens",
           "Adults",
           "Both groups had the same rate",
         ]),
-        numberField("guided-17-difference", "#17 difference in take rates (percentage points)", 42),
+        numberField("guided-17-difference", "Difference in take rates (percentage points)", 42),
         choiceField(
           "guided-17-supported-conclusion",
-          "#17 conclusion supported by these data",
+          "Conclusion supported by these data",
           "At this mall, teens took samples at a higher rate than adults.",
           [
             "At this mall, teens took samples at a higher rate than adults.",
@@ -635,7 +635,7 @@ Participants chose their own goggles. The study does not show that a goggle type
         ),
         choiceField(
           "guided-17-limit",
-          "#17 limit on the conclusion",
+          "Limit on the conclusion",
           "The observed rates do not prove a cause or describe all teens and adults.",
           [
             "The observed rates do not prove a cause or describe all teens and adults.",
@@ -646,7 +646,7 @@ Participants chose their own goggles. The study does not show that a goggle type
       ],
     },
     independent: {
-      prompt: String.raw`Use the five classroom observations from Worksheet #18.
+      prompt: String.raw`Use the five classroom observations.
 
 | Topic difficulty | Student engagement | Teacher effectiveness |
 | --- | --- | ---: |
@@ -658,30 +658,30 @@ Participants chose their own goggles. The study does not show that a goggle type
 
 Identify the study type. Enter the mean effectiveness rating for engaged periods and for periods marked not engaged. Enter each mean as a percentage to the nearest tenth of a percentage point. Compare the means. Give a conclusion and a limit on the conclusion.`,
       fields: [
-        choiceField("independent-18-study-type", "#18 study type", "Observational study", [
+        choiceField("independent-18-study-type", "Study type", "Observational study", [
           "Observational study",
           "Experiment",
           "Survey",
         ]),
         { ...numberField(
           "independent-18-engaged-mean",
-          "#18 mean effectiveness for engaged periods (%)",
+          "Mean effectiveness for engaged periods (%)",
           93.7,
         ), answerFormat: "percent" },
         { ...numberField(
           "independent-18-not-engaged-mean",
-          "#18 mean effectiveness for not-engaged periods (%)",
+          "Mean effectiveness for not-engaged periods (%)",
           57.5,
         ), answerFormat: "percent" },
         choiceField(
           "independent-18-higher-group",
-          "#18 group with the higher mean effectiveness",
+          "Group with the higher mean effectiveness",
           "Engaged periods",
           ["Engaged periods", "Not-engaged periods", "Both groups had the same mean"],
         ),
         choiceField(
           "independent-18-supported-conclusion",
-          "#18 conclusion supported by these observations",
+          "Conclusion supported by these observations",
           "The engaged periods had a higher mean effectiveness rating in these five observations.",
           [
             "The engaged periods had a higher mean effectiveness rating in these five observations.",
@@ -691,7 +691,7 @@ Identify the study type. Enter the mean effectiveness rating for engaged periods
         ),
         choiceField(
           "independent-18-limit",
-          "#18 limit on the conclusion",
+          "Limit on the conclusion",
           "These five observations do not show cause or describe all of the teacher's classes.",
           [
             "These five observations do not show cause or describe all of the teacher's classes.",
@@ -723,11 +723,11 @@ The Geometry class had the higher mean score. The result does not show that musi
 
 Select students from both courses. Randomly assign students within each course to a quiet-room group or a music group. Give both groups the same test, at the same time, with the same teacher and instructions. Change only the music condition. Compare the mean scores.`,
     guided: {
-      prompt: String.raw`Use Worksheet #19. A principal selects students at random and gives every selected student a gift card to a local restaurant. The principal then compares student morale. Identify the missing control and assignment steps. Design control and experimental groups. State how to measure morale in the same way for both groups.`,
+      prompt: String.raw`A principal selects students at random and gives every selected student a gift card to a local restaurant. The principal then compares student morale. Identify the missing control and assignment steps. Design control and experimental groups. State how to measure morale in the same way for both groups.`,
       fields: [
         choiceField(
           "guided-19-flaw",
-          "#19 flaw in the stated design",
+          "Flaw in the stated design",
           "The source gives every selected student a card and does not state a no-card control group.",
           [
             "The source gives every selected student a card and does not state a no-card control group.",
@@ -738,7 +738,7 @@ Select students from both courses. Randomly assign students within each course t
         ),
         choiceField(
           "guided-19-control",
-          "#19 control group",
+          "Control group",
           "Selected students randomly assigned to receive no gift card",
           [
             "Selected students randomly assigned to receive no gift card",
@@ -748,7 +748,7 @@ Select students from both courses. Randomly assign students within each course t
         ),
         choiceField(
           "guided-19-experimental",
-          "#19 experimental group",
+          "Experimental group",
           "Selected students randomly assigned to receive the same gift card",
           [
             "Selected students randomly assigned to receive the same gift card",
@@ -758,7 +758,7 @@ Select students from both courses. Randomly assign students within each course t
         ),
         choiceField(
           "guided-19-assignment",
-          "#19 assignment method",
+          "Assignment method",
           "Randomly assign selected students to the two groups.",
           [
             "Randomly assign selected students to the two groups.",
@@ -768,7 +768,7 @@ Select students from both courses. Randomly assign students within each course t
         ),
         choiceField(
           "guided-19-measure",
-          "#19 morale measure",
+          "Morale measure",
           "Use the same morale survey at the same time for both groups.",
           [
             "Use the same morale survey at the same time for both groups.",
@@ -778,7 +778,7 @@ Select students from both courses. Randomly assign students within each course t
         ),
         choiceField(
           "guided-19-controlled-condition",
-          "#19 only planned difference between groups",
+          "Only planned difference between groups",
           "Whether students receive the gift card",
           [
             "Whether students receive the gift card",
@@ -789,11 +789,11 @@ Select students from both courses. Randomly assign students within each course t
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #20. A team plays three away games in old uniforms. It then plays one home game in new uniforms. The owner compares ticket sales. Assume the team announces the uniform for each game before tickets go on sale. Identify the confounding variable. Design a comparison that tests the uniform condition while controlling the game location. State how to assign the uniform condition and what to keep the same.`,
+      prompt: String.raw`A team plays three away games in old uniforms. It then plays one home game in new uniforms. The owner compares ticket sales. Assume the team announces the uniform for each game before tickets go on sale. Identify the confounding variable. Design a comparison that tests the uniform condition while controlling the game location. State how to assign the uniform condition and what to keep the same.`,
       fields: [
         choiceField(
           "independent-20-confound",
-          "#20 confounding variable",
+          "Confounding variable",
           "Game location is confounded with uniform type.",
           [
             "Game location is confounded with uniform type.",
@@ -803,7 +803,7 @@ Select students from both courses. Randomly assign students within each course t
         ),
         choiceField(
           "independent-20-control",
-          "#20 control group",
+          "Control group",
           "Comparable home games played in the old uniforms",
           [
             "Comparable home games played in the old uniforms",
@@ -813,7 +813,7 @@ Select students from both courses. Randomly assign students within each course t
         ),
         choiceField(
           "independent-20-experimental",
-          "#20 experimental group",
+          "Experimental group",
           "Comparable home games played in the new uniforms",
           [
             "Comparable home games played in the new uniforms",
@@ -823,7 +823,7 @@ Select students from both courses. Randomly assign students within each course t
         ),
         choiceField(
           "independent-20-assignment",
-          "#20 assignment method",
+          "Assignment method",
           "Randomly assign the new or old uniform condition to comparable home games.",
           [
             "Randomly assign the new or old uniform condition to comparable home games.",
@@ -833,7 +833,7 @@ Select students from both courses. Randomly assign students within each course t
         ),
         choiceField(
           "independent-20-controls",
-          "#20 conditions to keep the same",
+          "Conditions to keep the same",
           "Keep venue, opponents, promotions, ticket-sales time window, and measure comparable.",
           [
             "Keep venue, opponents, promotions, ticket-sales time window, and measure comparable.",
@@ -843,7 +843,7 @@ Select students from both courses. Randomly assign students within each course t
         ),
         choiceField(
           "independent-20-conclusion-limit",
-          "#20 limit on the conclusion",
+          "Limit on the conclusion",
           "The original comparison cannot separate uniform effects from home-game effects.",
           [
             "The original comparison cannot separate uniform effects from home-game effects.",

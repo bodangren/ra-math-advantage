@@ -76,7 +76,7 @@ describe("RateOfChangeCalculator", () => {
         );
         expect(screen.getByText("f(-4) = -25")).toHaveClass("text-gray-900");
         expect(screen.getByText("f(4) = -9")).toHaveClass("text-gray-900");
-        expect(screen.getByText("f(x) = -x^2 + 2x - 1")).toHaveClass("text-gray-900");
+        expect(screen.getByText("f(x) = -x^2 + 2x - 1").parentElement).toHaveClass("text-gray-900");
         expect(screen.getByText("(-9 - (-25)) / (4 - (-4)) = 2")).toHaveClass("text-gray-900");
       });
     });
@@ -150,9 +150,9 @@ describe("RateOfChangeCalculator", () => {
           />,
         );
 
-        expect(screen.getByText(/\(0,\s*1\)/i)).toBeInTheDocument();
-        expect(screen.getByText(/\(1,\s*3\)/i)).toBeInTheDocument();
-        expect(screen.getByText(/\(2,\s*5\)/i)).toBeInTheDocument();
+        expect(screen.getByRole("figure")).toHaveTextContent(/\(0,\s*1\)/i);
+        expect(screen.getByRole("figure")).toHaveTextContent(/\(1,\s*3\)/i);
+        expect(screen.getByRole("figure")).toHaveTextContent(/\(2,\s*5\)/i);
       });
 
       it("shows estimation label", () => {
@@ -209,7 +209,7 @@ describe("RateOfChangeCalculator", () => {
         </div>,
       );
 
-      const expression = screen.getByText("f(x) = x^2 - 3x - 4");
+      const expression = screen.getByText("f(x) = x^2 - 3x - 4").parentElement!;
       const step = screen.getByText("Use a = -4 as the starting x-value.");
       expect(expression).toHaveClass("text-gray-900");
       expect(expression.compareDocumentPosition(step)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
@@ -433,7 +433,7 @@ describe("RateOfChangeCalculator", () => {
         </div>,
       );
 
-      expect(screen.getByText("f(x) = -2x^2 + 2x - 2")).toHaveClass("text-gray-900");
+      expect(screen.getByText("f(x) = -2x^2 + 2x - 2").parentElement).toHaveClass("text-gray-900");
       fireEvent.change(screen.getByRole("textbox", { name: "f(0)" }), { target: { value: "-2" } });
       fireEvent.change(screen.getByRole("textbox", { name: "f(4)" }), { target: { value: "-26" } });
       fireEvent.change(screen.getByRole("textbox", { name: "Average rate of change" }), {

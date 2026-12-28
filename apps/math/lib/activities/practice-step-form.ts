@@ -106,3 +106,350 @@ export function matchesStepForm(input: string, expected: string, id: string, lab
   if (sign === "=" && (left === "0" || right === "0")) return false;
   return reversed[sign] === symbol && sameSide(a, right) && sameSide(b, left);
 }
+
+const wholeLine = "(-infinity,infinity)";
+
+/** One spelling for each domain or range. An interval has no variable. */
+function domainForm(text: string) {
+  const form = text
+    .toLowerCase()
+    .replace(/[−–]/g, "-")
+    .replace(/≥/g, ">=")
+    .replace(/≤/g, "<=")
+    .replace(/∞/g, "infinity")
+    .replace(/\binf\b/g, "infinity")
+    .replace(/\+\s*infinity/g, "infinity")
+    .replace(/\s+/g, "")
+    .replace(/[.;]+$/, "");
+  if (/^(?:allreals|allrealnumbers|r|ℝ)$/.test(form)) return { interval: wholeLine };
+  const first = /^([a-z])(<=|>=|<|>)([^a-z<>=]+)$/.exec(form);
+  const last = /^([^a-z<>=]+)(<=|>=|<|>)([a-z])$/.exec(form);
+  if (!first && !last) return { interval: form };
+  const variable = first?.[1] ?? last![3];
+  const sign = first?.[2] ?? reversed[last![2]];
+  const bound = first?.[3] ?? last![1];
+  const closed = sign.endsWith("=");
+  return {
+    variable,
+    interval: sign.startsWith(">")
+      ? (closed ? "[" : "(") + bound + ",infinity)"
+      : "(-infinity," + bound + (closed ? "]" : ")"),
+  };
+}
+
+/** Accept the same domain as words, an inequality or an interval. */
+export function matchesDomainForm(
+  input: string,
+  keys: string[],
+  label: string,
+  intervalOnly: boolean,
+) {
+  // A space inside <= can hide a typing error.
+  if (/[<>]\s+=/.test(input)) return false;
+  const value = domainForm(input);
+  if (value.variable && intervalOnly) return false;
+  const forms = keys.map(domainForm);
+  // A range that has only an interval key uses y.
+  const variables = forms.flatMap(({ variable }) => variable ?? []);
+  if (!variables.length && /\brange\b/i.test(label)) variables.push("y");
+  return (
+    forms.some(({ interval }) => interval === value.interval) &&
+    (!value.variable || variables.includes(value.variable))
+  );
+}
+
+const decimal = String.raw`(?:\d+(?:\.\d*)?|\.\d+)`;
+const logName = String.raw`(?:log(?:_(?:\d+(?:\.\d+)?(?![\d.])|\([^()]*\)))?|ln)`;
+const shortLog = new RegExp(`(${logName})\\s*(${decimal}|[a-z])(?![\\w.]|\\s*[(^])`, "gi");
+
+/** Give one keyboard form to logarithms and to exponents in braces. */
+export function logNotation(text: string) {
+  return (
+    text
+      .replace(
+        /(log)\s*([₀-₉]+)/gi,
+        (_, log: string, base: string) =>
+          log + "_" + base.replace(/./g, (d) => String("₀₁₂₃₄₅₆₇₈₉".indexOf(d))) + " ",
+      )
+      .replace(/(log_|\^)\s*\{([^{}]*)\}/gi, "$1($2)")
+      .replace(/(log_)\((\d+)\)/gi, "$1$2 ")
+      // log2(x) and log2 8 have a base. log18 has no base.
+      .replace(/(log)(\d+)(?=\s*\(|\s+[\da-z])/gi, "$1_$2")
+      // Without parentheses, a logarithm takes only the next number or letter.
+      .replace(shortLog, "$1($2)")
+      .replace(/(log_\d+)\s+(?=\()/gi, "$1")
+  );
+}
+
+/** A label can name the letter that a student writes before "=". */
+function permitsName(name: string, label: string) {
+  const letter = name.toLowerCase();
+  // "x-value at the larger y-root" asks for x. A range has output values, and a domain has inputs.
+  const asked = /(?<![a-z])([a-z])-(?:value|coordinate|intercept)s?\b/i.exec(label);
+  if (asked) return asked[1].toLowerCase() === letter;
+  if (/\brange\b/i.test(label) && letter === "x") return false;
+  if (/\bdomain\b/i.test(label) && letter === "y") return false;
+  const letters = label.match(/(?<![a-z'’\d])(?!a\s+[a-z])[a-z](?![a-z'’])/gi) ?? [];
+  return !letters.length || letters.some((entry) => entry.toLowerCase() === letter);
+}
+
+/** Remove "k =" from a number answer. Keep a letter that contradicts the label or the question. */
+export function withoutName(text: string, label: string, prompt = "") {
+  const name = /^\s*([a-zθ])\s*=\s*/i.exec(text);
+  if (!name || !permitsName(name[1], label)) return text;
+  const letter = name[1].toLowerCase();
+  // A midline is horizontal. An axis of symmetry, a root or a solution uses the input variable.
+  if (/\bmidline\b/i.test(label) && /[xtθ]/.test(letter)) return text;
+  if (
+    /^axis\b|\b(?:root|(?<!time )zero|solution)s?(?=$|,| (?:to|from|with|after) )/i.test(label) &&
+    !new RegExp(`(?<![a-z])${letter}(?![a-z])`, "i").test(label) &&
+    (!new RegExp(`(?<![a-z\\\\])${letter}(?![a-z])`, "i").test(prompt) ||
+      (letter === "y" && /(?<![a-z])x(?![a-z])/i.test(prompt)))
+  )
+    return text;
+  return text.slice(name[0].length);
+}
+
+// A signed product of factors. The value is NaN if the product contains a letter.
+type Term = { negative: boolean; top: string[]; bottom: string[]; value: number };
+type Side = { form: string; value: number };
+
+function reducible(top: string, bottom: string) {
+  let [a, b] = [Number(top), Number(bottom)];
+  if (!Number.isInteger(a) || !Number.isInteger(b)) return false;
+  while (b) [a, b] = [b, a % b];
+  return a > 1;
+}
+
+function termForm({ top, bottom }: Term) {
+  const factors = top.length > 1 ? top.filter((factor) => factor !== "1") : top;
+  if (!factors.length) factors.push("1");
+  const [n, d] = [factors[0], bottom[0]];
+  if (factors.length === 1 && bottom.length === 1 && Number(n) && Number(d))
+    return String(Number(n) / Number(d));
+  return factors.sort().join("*") + (bottom.length ? "/" + bottom.sort().join("/") : "");
+}
+
+const signed = (term: Term) => (term.negative ? "-" : "") + termForm(term);
+
+// Compare the written terms and factors in any order. Do not combine terms, expand
+// products or apply a property of logarithms.
+function readSide(text: string): Side | undefined {
+  const tokens = text.match(/\d+(?:\.\d*)?|\.\d+|log|ln|sqrt|[a-z√()+*/^_-]/g) ?? [];
+  if (!text || tokens.join("") !== text) return;
+  let index = 0;
+  const atom = (form: string, value: number): Term => ({
+    negative: false,
+    top: [form],
+    bottom: [],
+    value,
+  });
+  function group(): Term | undefined {
+    if (tokens[index++] !== "(") return;
+    const value = sum();
+    return value && tokens[index++] === ")" ? value : undefined;
+  }
+  function primary(): Term | undefined {
+    const token = tokens[index];
+    if (token === "(") return group();
+    index++;
+    if (!token) return;
+    if (/^[\d.]/.test(token)) return atom(String(Number(token)), Number(token));
+    if (/^[a-z]$/.test(token)) return atom(token, token === "e" ? Math.E : NaN);
+    if (token === "sqrt" || token === "√") {
+      const inside = token === "√" && tokens[index] !== "(" ? primary() : group();
+      return inside && atom(`sqrt(${signed(inside)})`, Math.sqrt(inside.value));
+    }
+    if (token !== "log" && token !== "ln") return;
+    let base = token === "ln" ? atom("e", Math.E) : atom("10", 10);
+    if (token === "log" && tokens[index] === "_") {
+      index++;
+      const written = primary();
+      if (!written) return;
+      base = written;
+    }
+    const inside = group();
+    return (
+      inside &&
+      atom(`log_${signed(base)}(${signed(inside)})`, Math.log(inside.value) / Math.log(base.value))
+    );
+  }
+  function factor(): Term | undefined {
+    if (tokens[index] === "-" || tokens[index] === "+") {
+      const minus = tokens[index++] === "-";
+      const value = factor();
+      return value && minus ? { ...value, negative: !value.negative, value: -value.value } : value;
+    }
+    const base = primary();
+    if (!base || tokens[index] !== "^") return base;
+    index++;
+    const power = factor();
+    return power && atom(`(${signed(base)})^(${signed(power)})`, base.value ** power.value);
+  }
+  function product(): Term | undefined {
+    let value = factor();
+    while (value && /^(?:[*/(√a-z]|log|ln|sqrt)$/.test(tokens[index] ?? "")) {
+      const operator = tokens[index];
+      if (operator === "*" || operator === "/") index++;
+      const next = factor();
+      if (!next) return;
+      const divide = operator === "/";
+      value = {
+        negative: value.negative !== next.negative,
+        top: [...value.top, ...(divide ? next.bottom : next.top)],
+        bottom: [...value.bottom, ...(divide ? next.top : next.bottom)],
+        value: divide ? value.value / next.value : value.value * next.value,
+      };
+    }
+    return value;
+  }
+  function sum(): Term | undefined {
+    const terms: Term[] = [];
+    do {
+      const minus = terms.length > 0 && tokens[index++] === "-";
+      const next = product();
+      if (!next) return;
+      terms.push(minus ? { ...next, negative: !next.negative, value: -next.value } : next);
+    } while (tokens[index] === "+" || tokens[index] === "-");
+    if (terms.length === 1) return terms[0];
+    const parts = terms
+      .map((term) => ({ form: termForm(term), negative: term.negative }))
+      .sort((a, b) => (a.form < b.form ? -1 : a.form > b.form ? 1 : 0));
+    // Give a - b and -(b - a) the same form.
+    const { negative } = parts[0];
+    return {
+      negative,
+      top: ["(" + parts.map((p) => (p.negative !== negative ? "-" : "+") + p.form).join("") + ")"],
+      bottom: [],
+      value: terms.reduce((total, term) => total + term.value, 0),
+    };
+  }
+  const value = sum();
+  return value && index === tokens.length ? { form: signed(value), value: value.value } : undefined;
+}
+
+type Statement = { form: string; sign: string; name?: string; left?: Side; right: Side };
+
+function readStatement(text: string): Statement | undefined {
+  const [first, sign = "", second, extra] = text.split(/(<=|>=|~=|[=<>≈])/);
+  if (extra !== undefined) return;
+  const a = readSide(first);
+  if (!sign) return a && { form: a.form, sign, right: a };
+  const b = second === undefined ? undefined : readSide(second);
+  if (!a || !b) return;
+  const forms = [a.form, b.form];
+  if (sign.startsWith(">")) forms.reverse();
+  else if (!sign.startsWith("<")) forms.sort();
+  return {
+    form: forms.join(sign === "~=" ? "≈" : (reversed[sign] ?? sign).replace(">", "<")),
+    sign,
+    // The name in "y = ..." or "g(x) = ...".
+    name: /^([a-df-z])(?:\([a-z]\))?$/.exec(first)?.[1],
+    left: a,
+    right: b,
+  };
+}
+
+function readStatements(text: string) {
+  const parts = text
+    .replace(/\s+(?:and|or)\s+/gi, ";")
+    .toLowerCase()
+    .replace(/\s+/g, "")
+    .replace(/[−–]/g, "-")
+    .replace(/[×·⋅]/g, "*")
+    .replace(/≥/g, ">=")
+    .replace(/≤/g, "<=")
+    .replace(/\+\/-/g, "±")
+    .replace(/[.;]+$/, "")
+    .split(/[;,]/)
+    .flatMap((part) => {
+      const both = /^([a-z]=)?±(.+)$/.exec(part);
+      return both ? [(both[1] ?? "") + both[2], (both[1] ?? "") + "-" + both[2]] : [part];
+    });
+  const statements = parts.map(readStatement);
+  return statements.some((s) => !s) ? undefined : (statements as Statement[]);
+}
+
+const same = (a: number, b: number) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b));
+
+/** An answer that asks for the simplest form cannot keep a fraction such as 8/32. */
+export function unfinishedLog(text: string, label: string) {
+  return (
+    /simpl(?:e|if)|reduc|lowest/i.test(label) &&
+    /log|ln/i.test(text) &&
+    [...text.matchAll(/(?<![\d.^])(\d+)\s*\/\s*(\d+)(?![\d.])/g)].some(([, a, b]) =>
+      reducible(a, b),
+    )
+  );
+}
+
+/** Compare written steps that contain logarithms, powers of numbers or two equations. */
+export function matchesLogForm(input: string, expected: string, label: string) {
+  const plain = expected.toLowerCase().replace(/log|ln|sqrt/g, " ");
+  if (
+    /[a-z]{3}/.test(plain) ||
+    /^\s*0\s*=|=\s*0\s*$/.test(plain) ||
+    !(/log|ln/i.test(expected) || /[\d)]\s*\^|;|(?<![a-z])e(?![a-z])/.test(plain))
+  )
+    return false;
+  const actual = readStatements(logNotation(input));
+  const key = readStatements(logNotation(expected));
+  if (!actual || !key) return false;
+  const forms = (statements: Statement[]) =>
+    statements
+      .map(({ form }) => form)
+      .sort()
+      .join(";");
+  if (forms(actual) === forms(key)) return true;
+  // x=2 or x=-1 gives the same candidates as 2, -1.
+  if (key.every(({ sign }) => !sign) && actual.length === key.length) {
+    const variables = plain.match(/[a-df-z]/g);
+    const named = actual.map(({ sign, name, right }) => {
+      if (sign !== "=" || !name) return sign ? "" : right.form;
+      const permitted = variables
+        ? !variables.includes(name) &&
+          (name === "y" || (permitsName(name, label) && !permitsName("", label)))
+        : permitsName(name, label);
+      return permitted ? right.form : "";
+    });
+    if (named.sort().join(";") === forms(key)) return true;
+  }
+  if (actual.length !== 1 || key.length !== 1) return false;
+  const [{ sign, left, right }] = actual;
+  const [target] = key;
+  // "Solve for x" already gives the left side.
+  if (
+    !sign &&
+    target.sign === "=" &&
+    /\b(?:solve|isolate)\b/i.test(label) &&
+    /^[a-z]$/.test(target.left!.form) &&
+    !target.right.form.replace(/log|sqrt/g, "").includes(target.left!.form)
+  )
+    return right.form === target.right.form;
+  // "Solve for k" permits each exact form, such as -ln(0.5)/32 for ln(2)/32.
+  if (
+    /\bsolve for\b/i.test(label) &&
+    sign === "=" &&
+    target.sign === "=" &&
+    /^[a-z]$/.test(left!.form) &&
+    left!.form === target.left!.form &&
+    right.form.includes("log_") &&
+    same(right.value, target.right.value)
+  )
+    return true;
+  // A property step needs its result. The start of the step can be omitted or written out.
+  if (
+    (target.sign && target.sign !== "=") ||
+    (sign && sign !== "=") ||
+    !/\b(?:property|expand|change of base|single logarithm)\b/i.test(label) ||
+    !target.right.form.includes("log_") ||
+    (target.left && !same(target.left.value, target.right.value))
+  )
+    return false;
+  const result = target.right;
+  if (!left) return right.form === result.form;
+  return (
+    (right.form === result.form && same(left.value, result.value)) ||
+    (left.form === result.form && same(right.value, result.value))
+  );
+}

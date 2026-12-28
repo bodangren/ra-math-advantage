@@ -5,6 +5,11 @@ export const module5LessonStandards = [
     isPrimary: true,
   },
   {
+    lessonSlug: "module-5-lesson-1",
+    standardCode: "G-C.A.1",
+    isPrimary: false,
+  },
+  {
     lessonSlug: "module-5-lesson-2",
     standardCode: "G-C.A.2",
     isPrimary: true,
@@ -47,6 +52,11 @@ export const module5LessonStandards = [
   {
     lessonSlug: "module-5-lesson-7",
     standardCode: "A-REI.C.7",
+    isPrimary: false,
+  },
+  {
+    lessonSlug: "module-5-lesson-7",
+    standardCode: "G-C.A.3",
     isPrimary: false,
   },
   {

@@ -734,12 +734,12 @@
     "distractor": "0",
     "explanation": "An exponent of 1 gives one factor of the base. Use $e^1$ to display the value of e."
   },
-  "m5-l3-q2": {
-    "skill": "Interpret a logarithm",
-    "prompt": "Since $3^4 = 81$, what is $\\log_3(81)$?",
-    "correctAnswer": "4",
-    "distractor": "3",
-    "explanation": "The logarithm asks for the exponent on the base 3. Four factors of 3 give 81."
+  "m5-l3-q2-v2": {
+    "skill": "Add exponents in a product",
+    "prompt": "Write $2^6 \\cdot 2^{-4}$ as one power of 2. What is its exponent?",
+    "correctAnswer": "2",
+    "distractor": "-24",
+    "explanation": "For multiplication with the same base, add the exponents. The exponent is $6 + (-4) = 2$."
   },
   "m5-l3-q3-v2": {
     "skill": "Add to a function output",

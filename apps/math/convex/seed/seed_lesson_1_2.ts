@@ -1156,7 +1156,7 @@ export const seedLesson2 = internalMutation({
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Reflection\n\nToday you learned to solve quadratic equations by finding x-intercepts on a graph.\n\n- What did you find challenging about reading solutions from a graph?\n- How does the discriminant (from the quadratic formula) relate to the number of x-intercepts?\n- When might you prefer algebraic methods over graphing?",
+                "## Reflection\n\nToday you learned to solve quadratic equations by finding x-intercepts on a graph.\n\n- What did you find challenging about reading solutions from a graph?\n- How does the number of x-intercepts show the number of real roots?\n- When might you prefer algebraic methods over graphing?",
             },
           },
         ],

@@ -19,9 +19,9 @@ export default async function GradebookPage({ params }: { params: Promise<{ cour
   ]);
   return (
     <main className="max-w-4xl mx-auto p-6">
-      <h1>Gradebook</h1>
+      <h1 className="mb-2 font-display text-3xl font-bold">Gradebook</h1>
       <Link href="/teacher/precalc/review" className="underline">
-        Teacher dashboard
+        Review AP Precalculus work
       </Link>
       <TeacherCourse data={data} topic11Candidates={topic11Candidates} gradebook />
     </main>

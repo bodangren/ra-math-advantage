@@ -72,12 +72,12 @@ $$\cos\theta=-\frac{12}{13},\qquad \sin\theta=\frac{5}{13}$$`,
       ],
     },
     guided: {
-      prompt: String.raw`Use Worksheet #1. The point $P\left(-\frac{\sqrt3}{2},\frac12\right)$ lies on the unit circle at the terminal side of $\theta$. Find $\cos\theta$ and $\sin\theta$.`,
+      prompt: String.raw`The point $P\left(-\frac{\sqrt3}{2},\frac12\right)$ lies on the unit circle at the terminal side of $\theta$. Find $\cos\theta$ and $\sin\theta$.`,
       graph: unitCircleGraph({ x: -Math.sqrt(3) / 2, y: 0.5, label: true }),
       fields: [trigExactField("cosine", "cos θ", "-√3/2"), trigExactField("sine", "sin θ", "1/2")],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #5. The point $P\left(\frac16,-\frac{\sqrt{35}}6\right)$ lies on the unit circle at the terminal side of $\theta$. Find $\cos\theta$ and $\sin\theta$.`,
+      prompt: String.raw`The point $P\left(\frac16,-\frac{\sqrt{35}}6\right)$ lies on the unit circle at the terminal side of $\theta$. Find $\cos\theta$ and $\sin\theta$.`,
       graph: unitCircleGraph({ x: 1 / 6, y: -Math.sqrt(35) / 6, label: true }),
       fields: [trigExactField("cosine", "cos θ", "1/6"), trigExactField("sine", "sin θ", "-√35/6")],
     },
@@ -101,7 +101,7 @@ $$\tan\theta=\frac{\sin\theta}{\cos\theta}=1,\qquad \csc\theta=\frac{1}{\sin\the
 
 $$\sec\theta=\frac{1}{\cos\theta}=-\sqrt2,\qquad \cot\theta=\frac{\cos\theta}{\sin\theta}=1$$`,
     guided: {
-      prompt: String.raw`Use Worksheet #8. Find the exact values of all six trigonometric functions for $\theta=\frac{3\pi}{4}$. Use the unit-circle coordinates, then use reciprocal ratios.`,
+      prompt: String.raw`Find the exact values of all six trigonometric functions for $\theta=\frac{3\pi}{4}$. Use the unit-circle coordinates, then use reciprocal ratios.`,
       fields: [
         trigExactField("sine", "sin θ", "√2/2"),
         trigExactField("cosine", "cos θ", "-√2/2"),
@@ -112,7 +112,7 @@ $$\sec\theta=\frac{1}{\cos\theta}=-\sqrt2,\qquad \cot\theta=\frac{\cos\theta}{\s
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #12. Find the exact values of all six trigonometric functions for $\theta=\frac{7\pi}{6}$. Use the unit-circle coordinates, then use reciprocal ratios.`,
+      prompt: String.raw`Find the exact values of all six trigonometric functions for $\theta=\frac{7\pi}{6}$. Use the unit-circle coordinates, then use reciprocal ratios.`,
       fields: [
         trigExactField("sine", "sin θ", "-1/2"),
         trigExactField("cosine", "cos θ", "-√3/2"),
@@ -168,7 +168,7 @@ $$\text{period}=\frac{3\pi}{2}-0=\frac{3\pi}{2}$$`,
       ],
     },
     guided: {
-      prompt: String.raw`Adapted from Worksheet #16. Determine the period of this graph. Use two consecutive upward crossings of the horizontal axis, beginning at the origin.`,
+      prompt: String.raw`Determine the period of this graph. Use two consecutive upward crossings of the horizontal axis, beginning at the origin.`,
       graph: {
         domain: [0, 4 * Math.PI],
         radianTicks: 1,
@@ -185,7 +185,7 @@ $$\text{period}=\frac{3\pi}{2}-0=\frac{3\pi}{2}$$`,
       ],
     },
     independent: {
-      prompt: String.raw`Adapted from Worksheet #14. Determine the period of this graph. Use the first two maximum points on the graph.`,
+      prompt: String.raw`Determine the period of this graph. Use the first two maximum points on the graph.`,
       graph: {
         domain: [0, 12],
         range: [-1.25, 1.25],
@@ -239,7 +239,7 @@ $$d(t)=45-25\cos\left(\frac{\pi}{3}t\right)$$`,
       ],
     },
     guided: {
-      prompt: String.raw`Use Worksheet #20. Model the height of a pendulum as a sinusoidal function of time. The pendulum starts at its minimum height of $1.5$ feet. It takes $3$ seconds to reach its next high point at $3$ feet. Find the period, midline, and amplitude. Give a sinusoidal model. Graph one complete cycle using the five quarter-cycle landmarks.`,
+      prompt: String.raw`Model the height of a pendulum as a sinusoidal function of time. The pendulum starts at its minimum height of $1.5$ feet. It takes $3$ seconds to reach its next high point at $3$ feet. Find the period, midline, and amplitude. Give a sinusoidal model. Graph one complete cycle using the five quarter-cycle landmarks.`,
       fields: [
         numberField("period", "Period (seconds)", 6),
         numberField("midline", "Midline (feet)", 2.25),
@@ -262,7 +262,7 @@ $$d(t)=45-25\cos\left(\frac{\pi}{3}t\right)$$`,
       ),
     },
     independent: {
-      prompt: String.raw`Use Worksheet #19. A gear has a diameter of $24$ inches and makes $15$ rotations per minute. At time $t=0$, a point on the rim is closest to the machine edge. Its distance from the edge is $10$ inches. Measure $t$ in seconds. Find the period, minimum, maximum, and midline of the point's distance from the edge. Give a sinusoidal model. Graph one complete cycle with the five quarter-cycle landmarks.`,
+      prompt: String.raw`A gear has a diameter of $24$ inches and makes $15$ rotations per minute. At time $t=0$, a point on the rim is closest to the machine edge. Its distance from the edge is $10$ inches. Measure $t$ in seconds. Find the period, minimum, maximum, and midline of the point's distance from the edge. Give a sinusoidal model. Graph one complete cycle with the five quarter-cycle landmarks.`,
       fields: [
         numberField("period", "Period (seconds)", 4),
         numberField("minimum", "Minimum distance (inches)", 10),
@@ -303,7 +303,7 @@ $$\cos\frac{10\pi}{3}=\cos\frac{4\pi}{3}=-\frac12$$
 
 The exact value is $-\frac12$.`,
     guided: {
-      prompt: String.raw`Use Worksheet #21. Find the exact value of $\sin(-510^\circ)$. Use a coterminal angle between $0^\circ$ and $360^\circ$.`,
+      prompt: String.raw`Find the exact value of $\sin(-510^\circ)$. Use a coterminal angle between $0^\circ$ and $360^\circ$.`,
       fields: [
         numberField(
           "coterminal-angle",
@@ -315,7 +315,7 @@ The exact value is $-\frac12$.`,
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #22. Find the exact value of $\sin495^\circ$. Give the coterminal angle between $0^\circ$ and $360^\circ$.`,
+      prompt: String.raw`Find the exact value of $\sin495^\circ$. Give the coterminal angle between $0^\circ$ and $360^\circ$.`,
       fields: [
         numberField("coterminal-angle", "Coterminal angle (degrees)", 135),
         trigExactField("sine", "Exact sine value", "√2/2"),

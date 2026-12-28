@@ -317,7 +317,7 @@ For either root, $(x+9)^2-85=0$, so the original left side is $0$.`,
   {
     number: 6,
     title: "Model a cube dimension problem with the Square Root Property",
-    worked: String.raw`Worksheet substitute for the unavailable online Example 6: When each side of a cube is reduced by $4$ inches, the new cube has surface area $864$ square inches. Find the original side length. This uses checked-in worksheet exercise 31.
+    worked: String.raw`Worksheet substitute for the unavailable online Example 6: When each side of a cube is reduced by $4$ inches, the new cube has surface area $864$ square inches. Find the original side length.
 
 ### Step 1. Define the original side length.
 Let $s$ be the original side length in inches. The new side length is $s-4$.

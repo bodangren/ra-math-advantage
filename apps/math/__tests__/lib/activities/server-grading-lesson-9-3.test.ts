@@ -75,10 +75,10 @@ it("distinguishes a four-second rotation from a faster rotation with matching sa
   expect(grade(4, "independent", answers).score).toBe(0);
 });
 
-it("identifies adaptations and states the starting point for each distance model", () => {
+it("states the reading method and the starting point for each model", () => {
   const [, , cycle, motion] = lesson93Examples;
-  expect(cycle.guided.prompt).toMatch(/adapted from Worksheet #16/i);
-  expect(cycle.independent.prompt).toMatch(/adapted from Worksheet #14/i);
+  expect(cycle.guided.prompt).toMatch(/^Determine the period of this graph\./);
+  expect(cycle.independent.prompt).toMatch(/^Determine the period of this graph\./);
   expect(motion.worked).toMatch(/closest to the wall/);
   expect(motion.guided.prompt).toMatch(/height.*next high point/);
   expect(motion.independent.prompt).toMatch(/seconds/);

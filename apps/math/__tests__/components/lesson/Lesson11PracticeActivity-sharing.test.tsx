@@ -318,7 +318,7 @@ it("keeps an unsaved check after a network error, detects a stale attempt and cl
   expect(await steps().findByRole("alert")).toHaveTextContent(/Reload/);
   expect(steps().queryByRole("button")).toBeNull();
   fireEvent.click(screen.getByText("Correct my answers"));
-  fireEvent.click(screen.getByText("Submit responses"));
+  fireEvent.click(screen.getByText("Submit"));
   await screen.findByLabelText("Signed half");
   expect(screen.queryByRole("region", { name: "Step answers" })).toBeNull();
   answer("Signed half", "-5");

@@ -73,7 +73,7 @@ describe("Adversarial — strict non-default touch-action (closes audit #11 vacu
       />,
     );
 
-    const svg = screen.getByRole("img");
+    const svg = screen.getByLabelText(/coordinate plane/i);
     const style = svg.getAttribute("style") ?? "";
     const className = svg.getAttribute("class") ?? "";
 
@@ -112,7 +112,7 @@ describe("Adversarial — strict non-default touch-action (closes audit #11 vacu
       />,
     );
 
-    const svg = screen.getByRole("img");
+    const svg = screen.getByLabelText(/coordinate plane/i);
     const style = svg.getAttribute("style") ?? "";
     expect(
       /touch-action\s*:\s*auto\b/i.test(style),

@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useState } from "react";
 import { FieldVerdict } from "./FieldVerdict";
 
 import {
@@ -12,6 +12,7 @@ import {
 const numberFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 4 });
 
 function StatisticsList({
+  id,
   label,
   value,
   canEdit,
@@ -20,6 +21,7 @@ function StatisticsList({
   onChange,
   onCalculate,
 }: {
+  id: string;
   label: string;
   value: string;
   canEdit: boolean;
@@ -28,7 +30,6 @@ function StatisticsList({
   onChange: (value: string) => void;
   onCalculate: (ready: boolean) => void;
 }) {
-  const id = useId();
   const [ran, setRan] = useState(false);
   const values = readPopulationList(value);
   const result = values && (restored || ran) ? calculatePopulationStatistics(values) : undefined;
@@ -57,7 +58,7 @@ function StatisticsList({
       <FieldVerdict id={id + "-grade"} correct={correct} />
       <button
         type="button"
-        className="rounded-md border px-3 py-2 text-sm disabled:opacity-50"
+        className="min-h-11 rounded-md border px-3 py-2 text-sm disabled:opacity-50"
         aria-label={`Run 1-Var Stats for ${label}`}
         disabled={!canEdit || !values}
         onClick={() => {
@@ -82,6 +83,7 @@ function StatisticsList({
 }
 
 export function PopulationStatisticsTool({
+  idPrefix,
   lists,
   answers,
   canEdit,
@@ -90,6 +92,7 @@ export function PopulationStatisticsTool({
   onChange,
   onCalculate,
 }: {
+  idPrefix: string;
   lists: PopulationStatisticsList[];
   answers: Record<string, string>;
   canEdit: boolean;
@@ -110,6 +113,7 @@ export function PopulationStatisticsTool({
         {lists.map(({ id, label }) => (
           <div key={id} className="min-w-0">
             <StatisticsList
+              id={idPrefix + "-" + id}
               label={label}
               value={answers[id] ?? ""}
               canEdit={canEdit}

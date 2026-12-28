@@ -91,7 +91,7 @@ function StepItem({ step, student, onChecking }: View & { step: Step }) {
             <p className="font-semibold">Saved answer · Question {lastCheck.number}</p>
             <p>{lastCheck.prompt}</p>
             <p>Answer · {lastCheck.answer}</p>
-            <p className="font-semibold">{lastCheck.correct ? "Correct." : "Incorrect."}</p>
+            <p className="font-semibold">{lastCheck.correct ? "Correct." : "Not correct."}</p>
             <p>{lastCheck.explain}</p>
           </div>
         )}

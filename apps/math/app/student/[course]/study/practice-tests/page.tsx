@@ -4,6 +4,8 @@ import { PracticeTestSelection } from "@/components/student/PracticeTestSelectio
 
 export const dynamic = "force-dynamic";
 
+export const metadata = { title: "Practice tests" };
+
 /**
  * Renders the practice tests hub where students select a module to begin
  * a practice test.

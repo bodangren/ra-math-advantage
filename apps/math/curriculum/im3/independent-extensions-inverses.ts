@@ -165,7 +165,6 @@ function commonLogs(after: 3 | 5, prompt: string, answers: Record<string, Answer
       prompt,
       fields: lesson63Examples[after - 1].independent.fields.map((field) => ({
         ...field,
-        label: field.label.replace(/^#\d+ /, ""),
         answer: answers[field.id],
       })),
     },

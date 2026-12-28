@@ -70,7 +70,7 @@ it("grades the student's rounded coordinates without replacing the submitted val
     enter("y-coordinate", i === 0 ? "y=9/4" : value);
     fireEvent.click(screen.getByRole("button", { name: "Plot point" }));
   });
-  fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+  fireEvent.click(screen.getByRole("button", { name: "Submit" }));
   expect(await screen.findByText("Responses submitted.")).toBeVisible();
   const payload = submit.mock.calls[0][0];
   expect(payload.answers.plot[0]).toEqual({ x: -2, y: 2.25 });
@@ -209,7 +209,7 @@ it("keeps the student's independent pairs and graph together when correcting the
     );
     const correct = await screen.findByRole("button", { name: "Correct my answers" });
     expect(screen.getAllByText("No credit. Check the axis first.")).toHaveLength(3);
-    expect(screen.getAllByText("Incorrect")).toHaveLength(1);
+    expect(screen.getAllByText("Not correct")).toHaveLength(1);
     fireEvent.click(correct);
     const change = (name: string, value: string) =>
       fireEvent.change(screen.getByLabelText(name), { target: { value } });
@@ -221,7 +221,7 @@ it("keeps the student's independent pairs and graph together when correcting the
       expect(screen.getByLabelText("Output for row " + (i + 1))).toHaveValue(y[i]);
     });
     change("Output for row 2", "3.0");
-    fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
     expect(await screen.findByText("Responses submitted.")).toBeVisible();
     const payload = submit.mock.calls[0][0];
     expect(payload.answers).toEqual({ ...answers, axis: "3", table: ["0", "3.0", "4", "3", "0"] });
@@ -321,8 +321,8 @@ it.each([
   {
     id: "lesson-6-3-6",
     task: lesson63Examples[5].independent,
-    rule: ["#28 logarithmic rule", "y=log_9(x+2)"],
-    other: ["#28 horizontal target rule", "y=1.3"],
+    rule: ["Logarithmic rule", "y=log_9(x+2)"],
+    other: ["Horizontal target rule", "y=1.3"],
     bounds: ["15", "16"],
     missing: "Enter a valid logarithmic rule first.",
   },

@@ -47,60 +47,60 @@ $$\frac{7}{12}+\frac{9}{16}=\frac{28}{48}+\frac{27}{48}=\frac{55}{48}$$
 
 So $x=20$ is the solution.`,
     guided: {
-      prompt: String.raw`Use Worksheet #3. Solve $\frac{9}{x-7}-\frac{7}{x-6}=\frac{13}{x^2-13x+42}$. State the original restrictions. Find the least common denominator. Clear the fractions, solve, and check each candidate in the original equation.`,
+      prompt: String.raw`Solve $\frac{9}{x-7}-\frac{7}{x-6}=\frac{13}{x^2-13x+42}$. State the original restrictions. Find the least common denominator. Clear the fractions, solve, and check each candidate in the original equation.`,
       fields: [
         field(
           "guided-3-restrictions",
-          "#3 excluded values from the original denominators",
+          "Excluded values from the original denominators",
           "{6,7}",
           undefined,
           "excludedX",
         ),
         field(
           "guided-3-lcd",
-          "#3 factored least common denominator",
+          "Factored least common denominator",
           "(x-7)(x-6)",
           "Factor the quadratic denominator and include each distinct factor once.",
           "factoredProduct",
         ),
-        field("guided-3-cleared-equation", "#3 equation after multiplying by the LCD", [
+        field("guided-3-cleared-equation", "Equation after multiplying by the LCD", [
           "9(x-6)-7(x-7)=13",
           "2x-5=13",
           "13=9(x-6)-7(x-7)",
           "2x=18",
         ]),
-        field("guided-3-candidates", "#3 candidate solution", "{9}", undefined, "numberSet"),
-        numberField("guided-3-check-left", "#3 original left side at the candidate", 13 / 6),
-        numberField("guided-3-check-right", "#3 original right side at the candidate", 13 / 6),
-        numberField("guided-3-result", "#3 solution", 9),
+        field("guided-3-candidates", "Candidate solution", "{9}", undefined, "numberSet"),
+        numberField("guided-3-check-left", "Original left side at the candidate", 13 / 6),
+        numberField("guided-3-check-right", "Original right side at the candidate", 13 / 6),
+        numberField("guided-3-result", "Solution", 9),
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #4. Solve $\frac{13}{y+3}-\frac{12}{y+4}=\frac{18}{y^2+7y+12}$. State the original restrictions. Find the least common denominator. Clear the fractions, solve, and check each candidate in the original equation.`,
+      prompt: String.raw`Solve $\frac{13}{y+3}-\frac{12}{y+4}=\frac{18}{y^2+7y+12}$. State the original restrictions. Find the least common denominator. Clear the fractions, solve, and check each candidate in the original equation.`,
       fields: [
         field(
           "independent-4-restrictions",
-          "#4 excluded values from the original denominators",
+          "Excluded values from the original denominators",
           "{-4,-3}",
           undefined,
           "excludedY",
         ),
         field(
           "independent-4-lcd",
-          "#4 factored least common denominator",
+          "Factored least common denominator",
           "(y+3)(y+4)",
           undefined,
           "factoredProduct",
         ),
-        field("independent-4-cleared-equation", "#4 equation after multiplying by the LCD", [
+        field("independent-4-cleared-equation", "Equation after multiplying by the LCD", [
           "13(y+4)-12(y+3)=18",
           "y+16=18",
           "18=13(y+4)-12(y+3)",
         ]),
-        field("independent-4-candidates", "#4 candidate solution", "{2}", undefined, "numberSet"),
-        numberField("independent-4-check-left", "#4 original left side at the candidate", 3 / 5),
-        numberField("independent-4-check-right", "#4 original right side at the candidate", 3 / 5),
-        numberField("independent-4-result", "#4 solution", 2),
+        field("independent-4-candidates", "Candidate solution", "{2}", undefined, "numberSet"),
+        numberField("independent-4-check-left", "Original left side at the candidate", 3 / 5),
+        numberField("independent-4-check-right", "Original right side at the candidate", 3 / 5),
+        numberField("independent-4-result", "Solution", 2),
       ],
     },
   },
@@ -141,79 +141,79 @@ $$=\frac25-\left(-\frac{2}{45}\right)=\frac49$$
 
 The right side is $\frac{4(-1)}{3(-1)-6}=\frac49$. Therefore, $m=-1$ is the only solution.`,
     guided: {
-      prompt: String.raw`Use Mixed Exercise #45. Solve $\frac{x^2+x-12}{x^2-2x-3}=0$. Factor the numerator and denominator. State every restriction from the original denominator. Check both numerator zeros in the original equation.`,
+      prompt: String.raw`Solve $\frac{x^2+x-12}{x^2-2x-3}=0$. Factor the numerator and denominator. State every restriction from the original denominator. Check both numerator zeros in the original equation.`,
       fields: [
         field(
           "guided-45-factored-numerator",
-          "#45 factor the numerator",
+          "Factor the numerator",
           "(x+4)(x-3)",
           "Find two integers with product −12 and sum 1.",
           "factoredProduct",
         ),
         field(
           "guided-45-factored-denominator",
-          "#45 factor the denominator",
+          "Factor the denominator",
           "(x-3)(x+1)",
           undefined,
           "factoredProduct",
         ),
         field(
           "guided-45-restrictions",
-          "#45 excluded values from the original denominator",
+          "Excluded values from the original denominator",
           "{-1,3}",
           undefined,
           "excludedX",
         ),
         field(
           "guided-45-candidates",
-          "#45 candidates from the numerator",
+          "Candidates from the numerator",
           "{-4,3}",
           undefined,
           "numberSet",
         ),
         numberField(
           "guided-45-check-excluded",
-          "#45 original denominator at the larger candidate",
+          "Original denominator at the larger candidate",
           0,
         ),
         numberField(
           "guided-45-check-valid",
-          "#45 original denominator at the smaller candidate",
+          "Original denominator at the smaller candidate",
           21,
         ),
-        field("guided-45-result", "#45 solution set", "{-4}", undefined, "numberSet"),
+        field("guided-45-result", "Solution set", "{-4}", undefined, "numberSet"),
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #9. Solve $\frac{x-8}{2x+2}+\frac{x}{2x+2}=\frac{2x-3}{x+1}$. State the original restrictions. Clear the denominators, find the candidate, and check it in the original equation.`,
+      prompt: String.raw`Solve $\frac{x-8}{2x+2}+\frac{x}{2x+2}=\frac{2x-3}{x+1}$. State the original restrictions. Clear the denominators, find the candidate, and check it in the original equation.`,
       fields: [
         field(
           "independent-9-restrictions",
-          "#9 excluded value from the original denominators",
+          "Excluded value from the original denominators",
           "{-1}",
           undefined,
           "excludedX",
         ),
         field(
           "independent-9-lcd",
-          "#9 factored least common denominator",
+          "Factored least common denominator",
           "2(x+1)",
           undefined,
           "factoredProduct",
         ),
-        field("independent-9-cleared-equation", "#9 equation after multiplying by the LCD", [
+        field("independent-9-cleared-equation", "Equation after multiplying by the LCD", [
           "x-8+x=2(2x-3)",
           "2x-8=2(2x-3)",
           "2x-8=4x-6",
           "x-8+x=4x-6",
         ]),
-        field("independent-9-candidate", "#9 candidate solution", "{-1}", undefined, "numberSet"),
+        field("independent-9-candidate", "Candidate solution", "{-1}", undefined, "numberSet"),
         field(
           "independent-9-check",
-          "#9 check the candidate in the original equation",
+          "Check the candidate in the original equation",
           "undefined",
         ),
-        field("independent-9-result", "#9 solution set", ["no solution", "empty set", "∅", "{}", "no solutions"]),
+        field("independent-9-result", "Solution set", ["no solution", "empty set", "∅", "{}", "no solutions"]),
       ],
     },
   },
@@ -249,43 +249,43 @@ $$\frac{182+0.50(210)}{200+210}=\frac{287}{410}=0.70$$
 
 The amount is positive, so it is possible to add 210 milliliters.`,
     guided: {
-      prompt: String.raw`Use Worksheet #13. Evita adds a 75% acid solution to 8 milliliters of a 15% acid solution. Let $x$ be the milliliters of 75% solution added. Complete the mixture table. Write the concentration equation for a 50% final solution. Solve it and check the candidate in the original equation. State which values of $x$ are meaningful in the context.`,
+      prompt: String.raw`Evita adds a 75% acid solution to 8 milliliters of a 15% acid solution. Let $x$ be the milliliters of 75% solution added. Complete the mixture table. Write the concentration equation for a 50% final solution. Solve it and check the candidate in the original equation. State which values of $x$ are meaningful in the context.`,
       fields: [
-        numberField("guided-13-start-acid", "#13 acid in the starting solution (mL)", 1.2),
+        numberField("guided-13-start-acid", "Acid in the starting solution (mL)", 1.2),
         field(
           "guided-13-added-acid",
-          "#13 acid in the added solution (mL)",
+          "Acid in the added solution (mL)",
           { polynomial: "0.75x" },
           "Multiply the volume by the concentration as a decimal.",
         ),
-        field("guided-13-final-acid", "#13 acid in the final mixture (mL)", {
+        field("guided-13-final-acid", "Acid in the final mixture (mL)", {
           polynomial: "1.2+0.75x",
         }),
-        field("guided-13-final-volume", "#13 total volume of the final mixture (mL)", {
+        field("guided-13-final-volume", "Total volume of the final mixture (mL)", {
           polynomial: "8+x",
         }),
-        field("guided-13-equation", "#13 equation for a 50% mixture", [
+        field("guided-13-equation", "Equation for a 50% mixture", [
           "0.50=(1.2+0.75x)/(8+x)",
           "0.5=(1.2+0.75x)/(8+x)",
           "(1.2+0.75x)/(8+x)=0.5",
           "(1.2+0.75x)/(8+x)=0.50",
           "(0.75x+1.2)/(x+8)=0.5",
         ]),
-        field("guided-13-cleared-equation", "#13 equation after clearing the denominator", [
+        field("guided-13-cleared-equation", "Equation after clearing the denominator", [
           "1.2+0.75x=0.50(8+x)",
           "1.2+0.75x=0.5(8+x)",
           "0.5(8+x)=1.2+0.75x",
           "1.2+0.75x=4+0.5x",
           "0.25x=2.8",
         ]),
-        numberField("guided-13-candidate", "#13 amount of 75% solution to add (mL)", 56 / 5),
-        numberField("guided-13-check", "#13 concentration as a decimal at your candidate", 0.5),
+        numberField("guided-13-candidate", "Amount of 75% solution to add (mL)", 56 / 5),
+        numberField("guided-13-check", "Concentration as a decimal at your candidate", 0.5),
         numberField(
           "guided-13-algebraic-exclusion",
-          "#13 value excluded by the original volume expression",
+          "Value excluded by the original volume expression",
           -8,
         ),
-        field("guided-13-feasible", "#13 physical condition on the amount added", [
+        field("guided-13-feasible", "Physical condition on the amount added", [
           "x>=0",
           "0<=x",
           "[0,infinity)",
@@ -393,7 +393,7 @@ $$60.9/(25+4)=2.1\qquad60.9/(25-4)=2.9$$
 
 They add to 5 hours. The wind speed is 4 miles per hour.`,
     guided: {
-      prompt: String.raw`Use Worksheet #17. A river-cruise trip is 14 miles round trip. The boat travels 10 miles per hour in still water. The trip upstream takes 30 minutes longer than the trip downstream. Define $c$ as the current speed. Write an equation, solve it, and state the possible current speed.
+      prompt: String.raw`A river-cruise trip is 14 miles round trip. The boat travels 10 miles per hour in still water. The trip upstream takes 30 minutes longer than the trip downstream. Define $c$ as the current speed. Write an equation, solve it, and state the possible current speed.
 
 ### Step 1. Find the one-way distance and the two boat speeds.
 
@@ -409,33 +409,33 @@ Choose the root that keeps both travel speeds positive.`,
       fields: [
         field(
           "guided-17-equation",
-          "#17 equation for upstream time minus downstream time",
+          "Equation for upstream time minus downstream time",
           ["7/(10-c)-7/(10+c)=0.5", "7/(10-c)-7/(10+c)=1/2"],
           "The upstream trip takes longer. Write both times as distance divided by speed.",
         ),
-        numberField("guided-17-distance", "#17 one-way distance in miles", 7),
+        numberField("guided-17-distance", "One-way distance in miles", 7),
         numberField(
           "guided-17-root-negative",
-          "#17 smaller root to three decimal places",
+          "Smaller root to three decimal places",
           -31.205,
           0.0005,
         ),
         numberField(
           "guided-17-current",
-          "#17 possible current speed in miles per hour to three decimal places",
+          "Possible current speed in miles per hour to three decimal places",
           3.205,
           0.0005,
         ),
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #14. The distance between New York's John F. Kennedy International Airport and Los Angeles International Airport is about 2,500 miles. Let $S$ be a jet's airspeed in miles per hour. A 100-mile-per-hour wind makes the flight against the wind take 2 hours and 5 minutes longer than the flight with the wind.
+      prompt: String.raw`The distance between New York's John F. Kennedy International Airport and Los Angeles International Airport is about 2,500 miles. Let $S$ be a jet's airspeed in miles per hour. A 100-mile-per-hour wind makes the flight against the wind take 2 hours and 5 minutes longer than the flight with the wind.
 
 ### Parts a and b. Write an equation for $S$ and solve it. State both algebraic roots and the physical airspeed.
 
 ### Part c. If the wind increases to 150 miles per hour and the jet's airspeed is 525 miles per hour, find how much longer the flight against the wind takes.`,
       fields: [
-        field("independent-14-equation", "#14 time difference equation for part a", [
+        field("independent-14-equation", "Time difference equation for part a", [
           "2500/(S-100)-2500/(S+100)=25/12",
           "25/12=2500/(S-100)-2500/(S+100)",
           "2500/(S+100)-2500/(S-100)=-25/12",
@@ -443,18 +443,18 @@ Choose the root that keeps both travel speeds positive.`,
         ]),
         field(
           "independent-14-roots",
-          "#14 algebraic roots for S",
+          "Algebraic roots for S",
           "{-500,500}",
           undefined,
           "numberSet",
         ),
-        numberField("independent-14-airspeed", "#14 physical airspeed in miles per hour", 500),
+        numberField("independent-14-airspeed", "Physical airspeed in miles per hour", 500),
         field(
           "independent-14-part-c-equation",
-          "#14 time difference for 525-mph airspeed and 150-mph wind",
+          "Time difference for 525-mph airspeed and 150-mph wind",
           ["2500/375-2500/675", "(2500/375)-(2500/675)", "2500/(525-150)-2500/(525+150)"],
         ),
-        numberField("independent-14-part-c-time", "#14 extra flight time in hours", 80 / 27),
+        numberField("independent-14-part-c-time", "Extra flight time in hours", 80 / 27),
       ],
     },
   },
@@ -479,7 +479,7 @@ $$3p+30=5p\qquad 30=2p\qquad p=15$$
 
 The 16-row planter takes 15 hours to plant the field alone.`,
     guided: {
-      prompt: String.raw`Use Worksheet #15. Rosita takes 32 hours to drywall a basement alone. Rosita and Paola take 18 hours together. Let $p$ be Paola's time alone. Write and solve a work-rate equation. Round the final time to the nearest hour.
+      prompt: String.raw`Rosita takes 32 hours to drywall a basement alone. Rosita and Paola take 18 hours together. Let $p$ be Paola's time alone. Write and solve a work-rate equation. Round the final time to the nearest hour.
 
 ### Step 1. Write the rate equation.
 
@@ -491,17 +491,17 @@ Add Rosita's rate and Paola's rate to get the joint rate.
       fields: [
         field(
           "guided-15-rate-equation",
-          "#15 equation for the work rates",
+          "Equation for the work rates",
           ["1/32+1/p=1/18", "1/p+1/32=1/18", "1/18=1/32+1/p"],
           "Use the reciprocal of a time to find the rate.",
         ),
-        numberField("guided-15-paola-rate", "#15 Paola's work rate in basements per hour", 7 / 288),
-        numberField("guided-15-exact-time", "#15 exact time for Paola alone in hours", 288 / 7),
-        numberField("guided-15-rounded-time", "#15 time rounded to the nearest hour", 41),
+        numberField("guided-15-paola-rate", "Paola's work rate in basements per hour", 7 / 288),
+        numberField("guided-15-exact-time", "Exact time for Paola alone in hours", 288 / 7),
+        numberField("guided-15-rounded-time", "Time rounded to the nearest hour", 41),
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #18. Imani and Demond mow a 4-acre yard. Their 36-inch and 42-inch mowers together finish in 2 hours. When the 36-inch mower is out for repairs, the 42-inch mower alone takes $3\frac14$ hours. Find how long the job takes with only the 36-inch mower.
+      prompt: String.raw`Imani and Demond mow a 4-acre yard. Their 36-inch and 42-inch mowers together finish in 2 hours. When the 36-inch mower is out for repairs, the 42-inch mower alone takes $3\frac14$ hours. Find how long the job takes with only the 36-inch mower.
 
 ### Step 1. Find the 42-inch mower's rate.
 
@@ -509,17 +509,17 @@ Add Rosita's rate and Paola's rate to get the joint rate.
 
 ### Step 3. Find the reciprocal of the 36-inch mower's rate.`,
       fields: [
-        field("independent-18-rate-equation", "#18 equation for the mowing rates", [
+        field("independent-18-rate-equation", "Equation for the mowing rates", [
           "1/p+4/13=1/2",
           "4/13+1/p=1/2",
           "1/2=1/p+4/13",
           "1/2-4/13=1/p",
         ]),
-        numberField("independent-18-42-rate", "#18 42-inch mower rate in jobs per hour", 4 / 13),
-        numberField("independent-18-36-rate", "#18 36-inch mower rate in jobs per hour", 5 / 26),
+        numberField("independent-18-42-rate", "42-inch mower rate in jobs per hour", 4 / 13),
+        numberField("independent-18-36-rate", "36-inch mower rate in jobs per hour", 5 / 26),
         numberField(
           "independent-18-alone-time",
-          "#18 time for the 36-inch mower alone in hours",
+          "Time for the 36-inch mower alone in hours",
           26 / 5,
         ),
       ],
@@ -548,12 +548,12 @@ The fraction equals zero at 3. Its sign is negative for $x<1$, positive for $1<x
 
 On paper, graph $f(x)=6/(x+1)$ and $g(x)=3$. Mark the excluded input before you draw the two branches. Where do the graphs intersect? Where is the curve on or above the line? Solve the equation and inequality again by checking the sign of $f(x)-g(x)$.
 
-If your methods disagree, compare the graph heights on each side of the excluded input. Show both methods to your teacher. The activity score covers the original worksheet question only.`,
+If your methods disagree, compare the graph heights on each side of the excluded input. Show both methods to your teacher. The activity score covers the exercise above only.`,
       independent: String.raw`### Solve by graphing and by algebra
 
-Use the functions from Worksheet #40. Let $f(x)=-x-2$ and $g(x)=-3/x$. On paper, graph both functions on the same axes. Mark each intersection and any excluded input. Use the graphs to solve $f(x)=g(x)$ and $f(x)\le g(x)$. Give the inequality solution in interval notation.
+Let $f(x)=-x-2$ and $g(x)=-3/x$. On paper, graph both functions on the same axes. Mark each intersection and any excluded input. Use the graphs to solve $f(x)=g(x)$ and $f(x)\le g(x)$. Give the inequality solution in interval notation.
 
-Solve both problems again with algebra. Explain each endpoint and compare your answers. Give the graph and calculations to your teacher. The activity score covers Worksheet #24 only.`,
+Solve both problems again with algebra. Explain each endpoint and compare your answers. Give the graph and calculations to your teacher. The activity score covers the exercise above only.`,
     },
     worked: String.raw`Solve $\frac{x}{2}-\frac{5}{x+1}>\frac{x-4}{3}$. Check the solution.
 
@@ -577,7 +577,7 @@ The zeros are $x=-11$ and $x=2$.
 
 The critical values are $-11$, $-1$, and $2$. Mark all three on the number line.
 
-![Reveal number line with separators at the numerator zeros −11 and 2 and the excluded value −1.](/im3-76-e6-number-line.png)
+![Number line with separators at the numerator zeros −11 and 2 and the excluded value −1.](/im3-76-e6-number-line.png)
 
 Test the sign of the left side minus the right side. The denominator can have either sign. Clearing it directly can change the inequality direction.
 
@@ -596,7 +596,7 @@ $$(-11,-1)\cup(2,\infty)$$
 
 The point $-1$ is excluded because it makes the original denominator zero. The inequality is strict, so the zeros $-11$ and $2$ are also excluded.`,
     guided: {
-      prompt: String.raw`Use Worksheet #21. Solve $\frac{x-2}{x+2}+\frac{1}{x-2}>\frac{x-4}{x-2}$. State excluded values, find the zeros of the related expression, test each interval, and give the solution set.
+      prompt: String.raw`Solve $\frac{x-2}{x+2}+\frac{1}{x-2}>\frac{x-4}{x-2}$. State excluded values, find the zeros of the related expression, test each interval, and give the solution set.
 
 ### Step 1. Find excluded values from the original denominators.
 
@@ -606,33 +606,33 @@ The point $-1$ is excluded because it makes the original denominator zero. The i
       fields: [
         field(
           "guided-21-excluded",
-          "#21 excluded values from the original denominators",
+          "Excluded values from the original denominators",
           "{-2,2}",
           undefined,
           "excludedX",
         ),
         field(
           "guided-21-zeros",
-          "#21 zeros of the related expression",
+          "Zeros of the related expression",
           "{14}",
           "Set the combined numerator equal to zero.",
           "numberSet",
         ),
-        field("guided-21-numerator", "#21 numerator of left side minus right side", {
+        field("guided-21-numerator", "Numerator of left side minus right side", {
           polynomial: "14-x",
         }),
-        field("guided-21-interval-1-sign", "#21 sign of the difference at x=-3", ["positive", "+"]),
-        field("guided-21-interval-2-sign", "#21 sign of the difference at x=0", ["negative", "-"]),
-        field("guided-21-interval-3-sign", "#21 sign of the difference at x=3", ["positive", "+"]),
-        field("guided-21-interval-4-sign", "#21 sign of the difference at x=15", ["negative", "-"]),
-        field("guided-21-solution", "#21 solution in interval notation", [
+        field("guided-21-interval-1-sign", "Sign of the difference at x=-3", ["positive", "+"]),
+        field("guided-21-interval-2-sign", "Sign of the difference at x=0", ["negative", "-"]),
+        field("guided-21-interval-3-sign", "Sign of the difference at x=3", ["positive", "+"]),
+        field("guided-21-interval-4-sign", "Sign of the difference at x=15", ["negative", "-"]),
+        field("guided-21-solution", "Solution in interval notation", [
           "(-infinity,-2)U(2,14)",
           "(-∞,-2)∪(2,14)",
         ]),
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #24. Solve $\frac{x}{x+2}+\frac{1}{x-1}<\frac{3}{2}$. State excluded values, find the zeros of the related expression, test each interval, and give the solution set.
+      prompt: String.raw`Solve $\frac{x}{x+2}+\frac{1}{x-1}<\frac{3}{2}$. State excluded values, find the zeros of the related expression, test each interval, and give the solution set.
 
 ### Step 1. Find excluded values from the original denominators.
 
@@ -642,42 +642,42 @@ The point $-1$ is excluded because it makes the original denominator zero. The i
       fields: [
         field(
           "independent-24-excluded",
-          "#24 excluded values from the original denominators",
+          "Excluded values from the original denominators",
           "{-2,1}",
           undefined,
           "excludedX",
         ),
         field(
           "independent-24-zeros",
-          "#24 zeros of the related expression",
+          "Zeros of the related expression",
           "{-5,2}",
           undefined,
           "numberSet",
         ),
-        field("independent-24-numerator", "#24 numerator of left side minus right side", {
+        field("independent-24-numerator", "Numerator of left side minus right side", {
           polynomial: "-x^2-3x+10",
         }),
-        field("independent-24-interval-1-sign", "#24 sign of the difference at x=-6", [
+        field("independent-24-interval-1-sign", "Sign of the difference at x=-6", [
           "negative",
           "-",
         ]),
-        field("independent-24-interval-2-sign", "#24 sign of the difference at x=-3", [
+        field("independent-24-interval-2-sign", "Sign of the difference at x=-3", [
           "positive",
           "+",
         ]),
-        field("independent-24-interval-3-sign", "#24 sign of the difference at x=0", [
+        field("independent-24-interval-3-sign", "Sign of the difference at x=0", [
           "negative",
           "-",
         ]),
-        field("independent-24-interval-4-sign", "#24 sign of the difference at x=1.5", [
+        field("independent-24-interval-4-sign", "Sign of the difference at x=1.5", [
           "positive",
           "+",
         ]),
-        field("independent-24-interval-5-sign", "#24 sign of the difference at x=3", [
+        field("independent-24-interval-5-sign", "Sign of the difference at x=3", [
           "negative",
           "-",
         ]),
-        field("independent-24-solution", "#24 solution in interval notation", [
+        field("independent-24-solution", "Solution in interval notation", [
           "(-infinity,-5)U(-2,1)U(2,infinity)",
           "(-∞,-5)∪(-2,1)∪(2,∞)",
         ]),
@@ -687,7 +687,7 @@ The point $-1$ is excluded because it makes the original denominator zero. The i
   {
     number: 7,
     title: "Write and Solve a Rational Inequality",
-    worked: String.raw`Jamila spends $378$ on an embroidery machine. It costs $1.85$ to make each hat. Find the minimum number of hats she must make so that the average cost per hat is at most $5$ dollars.
+    worked: String.raw`Jamila spends $378$ dollars on an embroidery machine. It costs $1.85$ dollars to make each hat. Find the minimum number of hats she must make so that the average cost per hat is at most $5$ dollars.
 
 ### Step 1. Let $h$ be the number of hats. Write the average-cost inequality.
 
@@ -713,7 +713,7 @@ The algebraic solution is $h<0$ or $h\geq120$. The number of hats must be a posi
 
 At 120 hats, the average cost is $1.85+378/120=5$ dollars. At 119 hats it is more than 5 dollars.`,
     guided: {
-      prompt: String.raw`Use Worksheet #25. Muna wants to fold 1,000 origami cranes. She asks volunteers to help. Each person must fold no more than 15 cranes. Let $N$ be the number of people. Write and solve an inequality. State the algebraic solution, the excluded value, and the minimum whole number of people.
+      prompt: String.raw`Muna wants to fold 1,000 origami cranes. She asks volunteers to help. Each person must fold no more than 15 cranes. Let $N$ be the number of people. Write and solve an inequality. State the algebraic solution, the excluded value, and the minimum whole number of people.
 
 ### Step 1. Write the inequality.
 
@@ -725,21 +725,21 @@ Divide the number of cranes by the number of people. Use the inequality symbol f
       fields: [
         field(
           "guided-25-inequality",
-          "#25 inequality",
+          "Inequality",
           ["1000/N<=15", "15>=1000/N"],
           "At most includes equality.",
         ),
-        field("guided-25-excluded", "#25 excluded value", "{0}", undefined, "excludedN"),
-        field("guided-25-algebraic-solution", "#25 algebraic solution", [
+        field("guided-25-excluded", "Excluded value", "{0}", undefined, "excludedN"),
+        field("guided-25-algebraic-solution", "Algebraic solution", [
           "N<0 or N>=200/3",
           "(-∞,0)∪[200/3,∞)",
           "(-infinity,0)U[200/3,infinity)",
         ]),
-        numberField("guided-25-minimum", "#25 minimum whole number of people", 67),
+        numberField("guided-25-minimum", "Minimum whole number of people", 67),
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #26. A prom venue costs 1,250 dollars, a DJ costs 625 dollars, and decorations cost 1,470 dollars. Dinner costs 12 dollars per student. Let $n$ be the number of students. Find the minimum number of students when the average cost per ticket must be less than 20 dollars.
+      prompt: String.raw`A prom venue costs 1,250 dollars, a DJ costs 625 dollars, and decorations cost 1,470 dollars. Dinner costs 12 dollars per student. Let $n$ be the number of students. Find the minimum number of students when the average cost per ticket must be less than 20 dollars.
 
 ### Step 1. Add the fixed costs and write an average-cost inequality.
 
@@ -747,8 +747,8 @@ Divide the number of cranes by the number of people. Use the inequality symbol f
 
 ### Step 3. Apply the positive whole-number context. State the algebraic solution and the minimum number of students.`,
       fields: [
-        numberField("independent-26-fixed-cost", "#26 total fixed cost in dollars", 3345),
-        field("independent-26-inequality", "#26 average-cost inequality", [
+        numberField("independent-26-fixed-cost", "Total fixed cost in dollars", 3345),
+        field("independent-26-inequality", "Average-cost inequality", [
           "(3345+12n)/n<20",
           "(12n+3345)/n<20",
           "3345/n+12<20",
@@ -758,10 +758,10 @@ Divide the number of cranes by the number of people. Use the inequality symbol f
           "20>3345/n+12",
           "20>12+3345/n",
         ]),
-        field("independent-26-excluded", "#26 excluded value", "{0}", undefined, "excludedN"),
+        field("independent-26-excluded", "Excluded value", "{0}", undefined, "excludedN"),
         field(
           "independent-26-algebraic-solution",
-          "#26 algebraic solution, before applying the context",
+          "Algebraic solution, before applying the context",
           [
             "n<0 or n>418.125",
             "n<0 or n>3345/8",
@@ -771,7 +771,7 @@ Divide the number of cranes by the number of people. Use the inequality symbol f
             "(-infinity,0)U(418.125,infinity)",
           ],
         ),
-        numberField("independent-26-minimum", "#26 minimum whole number of students", 419),
+        numberField("independent-26-minimum", "Minimum whole number of students", 419),
       ],
     },
   },

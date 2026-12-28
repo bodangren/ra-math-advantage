@@ -135,7 +135,7 @@ describe("GraphingExplorerActivity IM3 pilot table-and-graph input", () => {
         expect(screen.getByLabelText(label)).toHaveValue(null);
       });
 
-      const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+      const canvas = screen.getByLabelText(/coordinate plane/i);
       canvas.focus();
       fireEvent.keyDown(canvas, { key: "Enter" });
       expect(container.querySelectorAll(".point-label")).toHaveLength(0);
@@ -249,7 +249,7 @@ describe("GraphingExplorerActivity IM3 pilot table-and-graph input", () => {
     expect(
       screen.getAllByRole("spinbutton").map((input) => (input as HTMLInputElement).value),
     ).toEqual(["4", "1", "0", "1", "4"]);
-    expect(screen.getByRole("img", { name: /coordinate plane/i })).toBeInTheDocument();
+    expect(screen.getByLabelText(/coordinate plane/i)).toBeInTheDocument();
     expect(container.querySelectorAll(".point-label")).toHaveLength(5);
     expect(
       screen.getByText("The graph touches the x-axis once, so the solution is x = -2."),
@@ -277,7 +277,7 @@ describe("GraphingExplorerActivity IM3 pilot table-and-graph input", () => {
       screen.queryByText(/enter the vertex, opening direction, and y-intercept/i),
     ).not.toBeInTheDocument();
 
-    const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+    const canvas = screen.getByLabelText(/coordinate plane/i);
     canvas.focus();
     fireEvent.keyDown(canvas, { key: "Enter" });
     expect(container.querySelectorAll(".point-label")).toHaveLength(0);

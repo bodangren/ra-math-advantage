@@ -141,22 +141,22 @@ it("compares partial landmarks with the student's period, midline and amplitude 
   );
   const set = (label: string, value: string) =>
     fireEvent.change(screen.getByLabelText(label), { target: { value } });
-  set("#11 period, degrees", "180°");
-  set("#11 midline y-value", "y=1");
-  set("#11 amplitude", "2");
+  set("Period, degrees", "180°");
+  set("Midline y-value", "y=1");
+  set("Amplitude", "2");
   plot("360", "0");
   plot("90", "3");
   expect(screen.getByText(/one quarter of your period/i)).toBeVisible();
-  set("#11 period, degrees", "360°");
+  set("Period, degrees", "360°");
   expect(screen.queryByText(/one quarter of your period/i)).toBeNull();
   plot("270", "-3");
   expect(screen.getByText(/half a period apart/i)).toBeVisible();
-  set("#11 midline y-value", "0");
+  set("Midline y-value", "0");
   expect(screen.queryByText(/half a period apart/i)).toBeNull();
   plot("180", "0");
   plot("0", "0");
   expect(screen.getByText(/check your amplitude/i)).toBeVisible();
-  set("#11 amplitude", "3");
+  set("Amplitude", "3");
   expect(screen.getByText(/match your period, midline and amplitude/i)).toBeVisible();
   expect(submit).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole("button", { name: "Clear plotted points" }));
@@ -170,7 +170,7 @@ it("does not coach an independent cosine plot", () => {
       {...publicLesson11Practice(lesson94Examples[3].independent)}
     />,
   );
-  fireEvent.change(screen.getByLabelText("#15 period, degrees"), { target: { value: "180°" } });
+  fireEvent.change(screen.getByLabelText("Period, degrees"), { target: { value: "180°" } });
   plot("0", "4");
   plot("20", "1");
   expect(screen.queryByText(/one quarter of your period/i)).toBeNull();
@@ -187,7 +187,7 @@ it("checks both endpoints even if the middle three points are missing", () => {
   plot("0", "1");
   plot("120", "-1");
   expect(screen.getByText(/positive period/i)).toBeVisible();
-  fireEvent.change(screen.getByLabelText("#12 period, degrees"), { target: { value: "120°" } });
+  fireEvent.change(screen.getByLabelText("Period, degrees"), { target: { value: "120°" } });
   expect(screen.getByText(/one period apart/i)).toBeVisible();
   fireEvent.click(screen.getByRole("button", { name: "Clear plotted points" }));
   plot("120", "1");
@@ -203,7 +203,7 @@ it("keeps a period in seconds separate from an angle in degrees", () => {
       {...publicLesson11Practice(lesson94Examples[5].guided)}
     />,
   );
-  const field = screen.getByLabelText("#19 period, seconds");
+  const field = screen.getByLabelText("Period, seconds");
   fireEvent.change(field, { target: { value: "5°" } });
   plot("0", "1.5");
   plot("5", "1.5");

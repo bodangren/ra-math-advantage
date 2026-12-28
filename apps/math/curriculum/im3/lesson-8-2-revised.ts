@@ -54,7 +54,7 @@ $$\frac{42}{200}=0.21=21\%$$
 
 The experimental probability is above the theoretical probability. Subtract the smaller percentage from the larger one. The difference is 21 − 12.5 = 8.5 percentage points.`,
     guided: {
-      prompt: String.raw`Use Worksheet #1. A student spins a spinner with four equal sections 100 times. The recorded frequencies are 35 red, 38 blue, 13 green, and 14 yellow. Find the theoretical and experimental probabilities of spinning blue. Give both as percentages rounded to the nearest tenth when needed.
+      prompt: String.raw`A student spins a spinner with four equal sections 100 times. The recorded frequencies are 35 red, 38 blue, 13 green, and 14 yellow. Find the theoretical and experimental probabilities of spinning blue. Give both as percentages rounded to the nearest tenth when needed.
 
 ### Step 1. Find the theoretical probability from the equal sections.
 
@@ -66,44 +66,44 @@ Decide whether the experimental probability is below, equal to or above the theo
       fields: [
         percentField(
           "guided-1-theoretical",
-          "#1 theoretical probability of blue, as a percent",
+          "Theoretical probability of blue, as a percent",
           25,
           "Count the equal sections that are blue. Divide by the total number of equal sections.",
         ),
         percentField(
           "guided-1-experimental",
-          "#1 experimental probability of blue, as a percent",
+          "Experimental probability of blue, as a percent",
           38,
         ),
         choiceField(
           "guided-1-compare",
-          "#1 experimental probability compared with the theoretical model",
+          "Experimental probability compared with the theoretical model",
           "Above the model",
           compareToModel,
         ),
-        numberField("guided-1-gap", "#1 absolute difference in percentage points", 13),
+        numberField("guided-1-gap", "Absolute difference in percentage points", 13),
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #3. A fair six-sided die is rolled 150 times. The recorded frequencies for die results 1 through 6 are 32, 18, 27, 16, 33, and 24. Find the theoretical and experimental probabilities of rolling a 3. Compare the experimental probability with the theoretical model. Find the absolute difference in percentage points. Round each percentage and the difference to the nearest tenth.`,
+      prompt: String.raw`A fair six-sided die is rolled 150 times. The recorded frequencies for die results 1 through 6 are 32, 18, 27, 16, 33, and 24. Find the theoretical and experimental probabilities of rolling a 3. Compare the experimental probability with the theoretical model. Find the absolute difference in percentage points. Round each percentage and the difference to the nearest tenth.`,
       fields: [
         percentField(
           "independent-3-theoretical",
-          "#3 theoretical probability of rolling 3, percent",
+          "Theoretical probability of rolling 3, percent",
           16.7,
         ),
         percentField(
           "independent-3-experimental",
-          "#3 experimental probability of rolling 3, percent",
+          "Experimental probability of rolling 3, percent",
           18,
         ),
         choiceField(
           "independent-3-compare",
-          "#3 experimental probability compared with the theoretical model",
+          "Experimental probability compared with the theoretical model",
           "Above the model",
           compareToModel,
         ),
-        numberField("independent-3-gap", "#3 absolute difference in percentage points", 1.3),
+        numberField("independent-3-gap", "Absolute difference in percentage points", 1.3),
       ],
     },
   },
@@ -128,7 +128,7 @@ $$\frac{12}{100}=12\%$$
 
 The theoretical probability is $\frac18=12.5\%$. The experimental probability is 0.5 percentage point below the model. One run can differ from the model by chance.`,
     guided: {
-      prompt: String.raw`Use Worksheet #4. Tiana sells handmade earrings online. Last month, she sold 60% of her inventory. Design and run a simulation to estimate the probability that she sells an item.
+      prompt: String.raw`Tiana sells handmade earrings online. Last month, she sold 60% of her inventory. Design and run a simulation to estimate the probability that she sells an item.
 
 For the simulation, let one trial represent one inventory item. Use 100 trials in one run.
 
@@ -140,26 +140,26 @@ For the simulation, let one trial represent one inventory item. Use 100 trials i
       fields: [
         numberField(
           "guided-4-sale-probability",
-          "#4 model probability of a sale",
+          "Model probability of a sale",
           0.6,
           "Write the stated percent as a decimal.",
         ),
-        numberField("guided-4-no-sale", "#4 model probability of no sale", 0.4),
+        numberField("guided-4-no-sale", "Model probability of no sale", 0.4),
         numberField(
           "guided-4-random-cutoff",
-          "#4 largest integer for a sale, starting at 1 out of 10",
+          "Largest integer for a sale, starting at 1 out of 10",
           6,
         ),
-        numberField("guided-4-trial-count", "#4 number of trials in one run", 100),
-        numberField("guided-4-observed-sales", "#4 simulated sales in the run", 52),
+        numberField("guided-4-trial-count", "Number of trials in one run", 100),
+        numberField("guided-4-observed-sales", "Simulated sales in the run", 52),
         numberField(
           "guided-4-experimental-probability",
-          "#4 experimental probability of a sale, as a decimal",
+          "Experimental probability of a sale, as a decimal",
           0.52,
         ),
         choiceField(
           "guided-4-compare",
-          "#4 experimental probability compared with the model",
+          "Experimental probability compared with the model",
           "Below the model",
           compareToModel,
         ),
@@ -186,30 +186,30 @@ For the simulation, let one trial represent one inventory item. Use 100 trials i
       },
     },
     independent: {
-      prompt: String.raw`Use Worksheet #17. A volleyball player serves an ace 66% of the time in a set. Design and run a simulation to estimate the probability that the next serve is an ace. For this activity, use 100 trials in one run. Use consecutive integers from 1 through 100 for the random-number rule. Compare the experimental probability to the model. State whether a difference in one run disproves the model.`,
+      prompt: String.raw`A volleyball player serves an ace 66% of the time in a set. Design and run a simulation to estimate the probability that the next serve is an ace. For this activity, use 100 trials in one run. Use consecutive integers from 1 through 100 for the random-number rule. Compare the experimental probability to the model. State whether a difference in one run disproves the model.`,
       fields: [
-        numberField("independent-17-ace-probability", "#17 model probability of an ace", 0.66),
+        numberField("independent-17-ace-probability", "Model probability of an ace", 0.66),
         numberField(
           "independent-17-random-cutoff",
-          "#17 largest integer for an ace, starting at 1 out of 100",
+          "Largest integer for an ace, starting at 1 out of 100",
           66,
         ),
-        numberField("independent-17-trial-count", "#17 number of trials in one run", 100),
-        numberField("independent-17-observed-aces", "#17 simulated aces in the run", 71),
+        numberField("independent-17-trial-count", "Number of trials in one run", 100),
+        numberField("independent-17-observed-aces", "Simulated aces in the run", 71),
         numberField(
           "independent-17-experimental-probability",
-          "#17 experimental probability of an ace, as a decimal",
+          "Experimental probability of an ace, as a decimal",
           0.71,
         ),
         choiceField(
           "independent-17-compare",
-          "#17 experimental probability compared with the model",
+          "Experimental probability compared with the model",
           "Above the model",
           compareToModel,
         ),
         choiceField(
           "independent-17-meaning",
-          "#17 what can you conclude from one run?",
+          "What can you conclude from one run?",
           "One run can differ from the model by chance.",
           [
             "Any difference proves that the model is wrong.",
@@ -262,7 +262,7 @@ The customer could, however, have noticed any block of 20 consecutive tickets wi
 
 ### Step 4. Compare the model with a simulation.
 
-In the printed simulation, one run of 100 tickets had 11 wins. In 50 runs of 100 tickets, the counts were:
+In one simulation, one run of 100 tickets had 11 wins. In 50 runs of 100 tickets, the counts were:
 
 | Result for a run of 100 tickets | Number of runs |
 | --- | ---: |
@@ -274,7 +274,7 @@ $$\frac{36}{50}=72\%$$
 
 This experimental frequency is near the model probability of about 77.53%. A 20-loss streak somewhere in 100 tickets is not unusual under this model. The complaint alone does not show that the promotion is unfair.`,
     guided: {
-      prompt: String.raw`Use Worksheet #5. Lamar's soccer game is set so a player makes a goal on 35% of attempts. Paola made 4 goals in 30 attempts and thinks that the game has an error. Design a simulation. Run 50 batches of 30 attempts. Count a batch once if it has at most 4 goals. Compare the simulated frequency with the theoretical probability of about 0.752% for at most 4 goals in 30 attempts. Enter the simulated frequency as a decimal. State what the evidence suggests. It does not need to prove whether the code has an error.
+      prompt: String.raw`Lamar's soccer game is set so a player makes a goal on 35% of attempts. Paola made 4 goals in 30 attempts and thinks that the game has an error. Design a simulation. Run 50 batches of 30 attempts. Count a batch once if it has at most 4 goals. Compare the simulated frequency with the theoretical probability of about 0.752% for at most 4 goals in 30 attempts. Enter the simulated frequency as a decimal. State what the evidence suggests. It does not need to prove whether the code has an error.
 
 ### Step 1. State the probability model and define one trial.
 
@@ -284,27 +284,27 @@ This experimental frequency is near the model probability of about 77.53%. A 20-
       fields: [
         numberField(
           "guided-5-goal-probability",
-          "#5 model probability of a goal",
+          "Model probability of a goal",
           0.35,
           "Use the game's stated probability for a single attempt.",
         ),
-        numberField("guided-5-trials-per-batch", "#5 attempts in each batch", 30),
-        numberField("guided-5-event-threshold", "#5 maximum goals in a qualifying batch", 4),
-        numberField("guided-5-event-count", "#5 qualifying batches in the simulation", 1),
+        numberField("guided-5-trials-per-batch", "Attempts in each batch", 30),
+        numberField("guided-5-event-threshold", "Maximum goals in a qualifying batch", 4),
+        numberField("guided-5-event-count", "Qualifying batches in the simulation", 1),
         numberField(
           "guided-5-event-frequency",
-          "#5 experimental frequency of qualifying batches, as a decimal",
+          "Experimental frequency of qualifying batches, as a decimal",
           0.02,
         ),
         choiceField(
           "guided-5-compare",
-          "#5 experimental frequency compared with the model",
+          "Experimental frequency compared with the model",
           "Above the model",
           compareToModel,
         ),
         choiceField(
           "guided-5-conclusion",
-          "#5 what does the evidence suggest?",
+          "What does the evidence suggest?",
           "Four or fewer goals is unusual. It is a reason to investigate the game.",
           [
             "Four or fewer goals is unusual. It is a reason to investigate the game.",
@@ -338,53 +338,53 @@ This experimental frequency is near the model probability of about 77.53%. A 20-
       },
     },
     independent: {
-      prompt: String.raw`Use Word Mixed Exercise #15. Forty-two students entered a raffle with three prizes. Fifteen students were members of the basketball team. All three winners were basketball team members. Some students say the raffle was unfair.
+      prompt: String.raw`Forty-two students entered a raffle with three prizes. Fifteen students were members of the basketball team. All three winners were basketball team members. Some students say the raffle was unfair.
 
 Find the probability that all three winners are basketball team members. Use fractions for each draw. Round the final percentage to three decimal places. Then design a simulation that selects three different students without replacement from a group of 42, with 15 basketball team members. Run 1,000 raffles. Count a raffle once when all three winners are basketball team members. Record the event count and experimental frequency as a decimal. Compare the experimental frequency with the probability you calculated. Does the result prove the raffle was unfair?`,
       fields: [
-        numberField("independent-15-population", "#15 students in the raffle", 42),
-        numberField("independent-15-basketball", "#15 basketball team members", 15),
-        numberField("independent-15-prizes", "#15 winners drawn without replacement", 3),
+        numberField("independent-15-population", "Students in the raffle", 42),
+        numberField("independent-15-basketball", "Basketball team members", 15),
+        numberField("independent-15-prizes", "Winners drawn without replacement", 3),
         numberField(
           "independent-15-first-draw",
-          "#15 probability the first winner is on the team",
+          "Probability the first winner is on the team",
           15 / 42,
         ),
         numberField(
           "independent-15-second-draw",
-          "#15 probability the second winner is on the team if the first is on the team",
+          "Probability the second winner is on the team if the first is on the team",
           14 / 41,
         ),
         numberField(
           "independent-15-third-draw",
-          "#15 probability the third winner is on the team if the first two are on the team",
+          "Probability the third winner is on the team if the first two are on the team",
           13 / 40,
         ),
         percentField(
           "independent-15-theoretical-probability",
-          "#15 theoretical probability, as a percent",
+          "Theoretical probability, as a percent",
           3.963,
         ),
-        numberField("independent-15-raffle-count", "#15 simulated raffles", 1000),
+        numberField("independent-15-raffle-count", "Simulated raffles", 1000),
         numberField(
           "independent-15-all-basketball-count",
-          "#15 raffles with three basketball winners",
+          "Raffles with three basketball winners",
           41,
         ),
         numberField(
           "independent-15-frequency",
-          "#15 experimental frequency for three basketball winners, as a decimal",
+          "Experimental frequency for three basketball winners, as a decimal",
           0.041,
         ),
         choiceField(
           "independent-15-compare",
-          "#15 experimental frequency compared with the model",
+          "Experimental frequency compared with the model",
           "Above the model",
           compareToModel,
         ),
         choiceField(
           "independent-15-conclusion",
-          "#15 what does this result show about fairness?",
+          "What does this result show about fairness?",
           "Three team members can win by chance in a fair raffle.",
           [
             "Three team members can win by chance in a fair raffle.",

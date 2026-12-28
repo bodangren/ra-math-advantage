@@ -107,7 +107,7 @@ $$e^7=x\quad\Longleftrightarrow\quad\ln x=7.$$
 
 In $e^a=b$, the equivalent natural logarithm equation is $\ln b=a$.`,
     guided: {
-      prompt: String.raw`Convert each exponential equation to natural logarithmic form. Worksheet #5 gives $e^x=3$. Worksheet #1 gives $e^{15}=x$.`,
+      prompt: String.raw`Convert each exponential equation to natural logarithmic form. #5 gives $e^x=3$. #1 gives $e^{15}=x$.`,
       fields: [
         field(
           "guided-5-natural-log",
@@ -123,7 +123,7 @@ In $e^a=b$, the equivalent natural logarithm equation is $\ln b=a$.`,
       ],
     },
     independent: {
-      prompt: String.raw`Convert each exponential equation to natural logarithmic form. Worksheet #8 gives $e^x=8$. Worksheet #7 gives $e^4=x-3$. State the domain of the second logarithm.`,
+      prompt: String.raw`Convert each exponential equation to natural logarithmic form. #8 gives $e^x=8$. #7 gives $e^4=x-3$. State the domain of the second logarithm.`,
       fields: [
         field("independent-8-natural-log", "#8 natural logarithm form", [
           "ln(8)=x",
@@ -154,7 +154,7 @@ $$\ln x\approx1.7347\quad\Longleftrightarrow\quad x\approx e^{1.7347}.$$
 
 In $\ln b=a$, the equivalent exponential equation is $e^a=b$.`,
     guided: {
-      prompt: String.raw`Convert each natural logarithm equation to exponential form. Worksheet #10 gives $\ln50=x$. Worksheet #13 gives $\ln x=8$.`,
+      prompt: String.raw`Convert each natural logarithm equation to exponential form. #10 gives $\ln50=x$. #13 gives $\ln x=8$.`,
       fields: [
         field(
           "guided-10-exponential",
@@ -166,7 +166,7 @@ In $\ln b=a$, the equivalent exponential equation is $e^a=b$.`,
       ],
     },
     independent: {
-      prompt: String.raw`Convert each natural logarithm equation to exponential form. Worksheet #15 gives $\ln(0.0002)=x$. Worksheet #16 gives $\ln x\approx0.3345$. Preserve the approximation sign. Give the numerical estimate for #16 to four decimal places.`,
+      prompt: String.raw`Convert each natural logarithm equation to exponential form. #15 gives $\ln(0.0002)=x$. #16 gives $\ln x\approx0.3345$. Preserve the approximation sign. Give the numerical estimate for #16 to four decimal places.`,
       fields: [
         field("independent-15-exponential", "#15 exponential form", ["e^x=0.0002", "0.0002=e^x"]),
         field("independent-16-exponential", "#16 approximate exponential form", [
@@ -201,8 +201,8 @@ Enter the original expression and $\ln6$ in a calculator. Both give approximatel
     guided: {
       prompt: String.raw`Write each expression as a single natural logarithm. Show the property used in each step.
 
-- Worksheet #19. $3\ln3-\ln9$.
-- Worksheet #22. $3\ln4+3\ln3$.`,
+- #19. $3\ln3-\ln9$.
+- #22. $3\ln4+3\ln3$.`,
       fields: [
         field(
           "guided-19-power",
@@ -219,8 +219,8 @@ Enter the original expression and $\ln6$ in a calculator. Both give approximatel
     independent: {
       prompt: String.raw`Write each expression as a single natural logarithm. Show the power and quotient or product steps.
 
-- Worksheet #25. $4\ln\left(\frac13\right)-6\ln\left(\frac19\right)$.
-- Worksheet #26. $7\ln\left(\frac12\right)+5\ln2$.`,
+- #25. $4\ln\left(\frac13\right)-6\ln\left(\frac19\right)$.
+- #26. $7\ln\left(\frac12\right)+5\ln2$.`,
       fields: [
         field(
           "independent-25-power",
@@ -262,25 +262,25 @@ $$x=\ln11-3\approx-0.6021$$
 
 The solution is approximately $-0.6021$.`,
     guided: {
-      prompt: String.raw`Use Worksheet #28. Solve $2e^x-1=11$. Isolate $e^x$. Then use the inverse relationship between $e^x$ and $\ln x$. Give the value to four decimal places.`,
+      prompt: String.raw`Solve $2e^x-1=11$. Isolate $e^x$. Then use the inverse relationship between $e^x$ and $\ln x$. Give the value to four decimal places.`,
       fields: [
         field(
           "guided-28-isolate",
-          "#28 equation after adding 1",
+          "Equation after adding 1",
           "2e^x=12",
           "Add 1 first. Then divide by 2 before you apply the natural logarithm.",
         ),
-        field("guided-28-divide", "#28 divide by 2", "e^x=6"),
-        field("guided-28-natural-log", "#28 take the natural logarithm", "x=ln(6)"),
-        numberField("guided-28-value", "#28 x to four decimal places", 1.7918),
+        field("guided-28-divide", "Divide by 2", "e^x=6"),
+        field("guided-28-natural-log", "Take the natural logarithm", "x=ln(6)"),
+        numberField("guided-28-value", "x to four decimal places", 1.7918),
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #30. Solve $e^{3x}=30$. Take the natural logarithm of each side. Isolate $x$ and round to four decimal places.`,
+      prompt: String.raw`Solve $e^{3x}=30$. Take the natural logarithm of each side. Isolate $x$ and round to four decimal places.`,
       fields: [
-        field("independent-30-natural-log", "#30 take the natural logarithm", "3x=ln(30)"),
-        field("independent-30-isolate", "#30 isolate x", "x=ln(30)/3"),
-        numberField("independent-30-value", "#30 x to four decimal places", 1.1337),
+        field("independent-30-natural-log", "Take the natural logarithm", "3x=ln(30)"),
+        field("independent-30-isolate", "Isolate x", "x=ln(30)/3"),
+        numberField("independent-30-value", "x to four decimal places", 1.1337),
       ],
     },
   },
@@ -303,17 +303,17 @@ $$x=\frac{e^{12}}5\approx32550.9583$$
 
 The original argument is $5x=e^{12}>0$, so the solution is in the domain of $\ln(5x)$.`,
     guided: {
-      prompt: String.raw`Use Worksheet #34. Solve $\ln(x-6)=1$. Give the domain and exponential equation. Solve for $x$ to four decimal places and check the original logarithm argument.`,
+      prompt: String.raw`Solve $\ln(x-6)=1$. Give the domain and exponential equation. Solve for $x$ to four decimal places and check the original logarithm argument.`,
       fields: [
         field(
           "guided-34-domain",
-          "#34 domain",
+          "Domain",
           ["x>6", "(6,infinity)", "(6,∞)"],
           "The input of a natural logarithm must be positive.",
         ),
-        field("guided-34-exponential", "#34 exponential form", ["x-6=e^1", "x-6=e", "e=x-6"]),
-        field("guided-34-solution", "#34 solve for x", "x=6+e"),
-        numberField("guided-34-approximation", "#34 x to four decimal places", 8.7183),
+        field("guided-34-exponential", "Exponential form", ["x-6=e^1", "x-6=e", "e=x-6"]),
+        field("guided-34-solution", "Solve for x", "x=6+e"),
+        numberField("guided-34-approximation", "x to four decimal places", 8.7183),
         field("guided-34-argument-check", "Exact value of the original argument", [
           "e",
           "e^1",
@@ -322,25 +322,25 @@ The original argument is $5x=e^{12}>0$, so the solution is in the domain of $\ln
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #37. Solve $\ln(3x)+\ln(2x)=9$. Combine the logarithms, solve the resulting equation, and enter both algebraic candidates. Then test both candidates in the original logarithms. State the domain restriction. In each original logarithm, report whether the argument is positive or negative for the smaller candidate and the larger candidate. Round the candidate values and solution to four decimal places.`,
+      prompt: String.raw`Solve $\ln(3x)+\ln(2x)=9$. Combine the logarithms, solve the resulting equation, and enter both algebraic candidates. Then test both candidates in the original logarithms. State the domain restriction. In each original logarithm, report whether the argument is positive or negative for the smaller candidate and the larger candidate. Round the candidate values and solution to four decimal places.`,
       fields: [
-        field("independent-37-combine", "#37 combine the logarithms", "ln(6x^2)=9"),
-        field("independent-37-exponential", "#37 rewrite in exponential form", "6x^2=e^9"),
-        field("independent-37-candidates", "#37 algebraic candidates", [
+        field("independent-37-combine", "Combine the logarithms", "ln(6x^2)=9"),
+        field("independent-37-exponential", "Rewrite in exponential form", "6x^2=e^9"),
+        field("independent-37-candidates", "Algebraic candidates", [
           "-e^(9/2)/sqrt(6), e^(9/2)/sqrt(6)",
           "±e^(9/2)/sqrt(6)",
         ]),
         numberField(
           "independent-37-negative-candidate",
-          "#37 first candidate, approximate value",
+          "First candidate, approximate value",
           -36.7493,
         ),
         numberField(
           "independent-37-positive-candidate",
-          "#37 second candidate, approximate value",
+          "Second candidate, approximate value",
           36.7493,
         ),
-        field("independent-37-domain", "#37 domain restriction from the original equation", [
+        field("independent-37-domain", "Domain restriction from the original equation", [
           "x>0",
           "(0,infinity)",
           "(0,∞)",
@@ -351,7 +351,7 @@ The original argument is $5x=e^{12}>0$, so the solution is in the domain of $\ln
         field("large-right", "Sign of 2x at the larger candidate", "positive"),
         numberField(
           "independent-37-valid-solution",
-          "#37 valid solution, to four decimal places",
+          "Valid solution, to four decimal places",
           36.7493,
         ),
       ],
@@ -405,7 +405,7 @@ $$\begin{aligned}
 
 The soup must start at about $206.3625^\circ\text{F}$ or hotter.`,
     guided: {
-      prompt: String.raw`Worksheet #40. Monique initially deposits 4,000 dollars. The account earns 3.4% per year compounded continuously. Use $A=Pe^{rt}$, with time in years.
+      prompt: String.raw`Monique initially deposits 4,000 dollars. The account earns 3.4% per year compounded continuously. Use $A=Pe^{rt}$, with time in years.
 
 1. Substitute in the model and find the balance after 5 years to the nearest cent.
 2. Find the amount of time needed for a balance of at least 6,000 dollars. Write the exact cutoff and round it to the nearest hundredth of a year.
@@ -453,7 +453,7 @@ The soup must start at about $206.3625^\circ\text{F}$ or hotter.`,
       ],
     },
     independent: {
-      prompt: String.raw`Worksheet #41. Sarita initially deposits 750 dollars. The account earns 2.7% per year compounded continuously. Use $A=Pe^{rt}$, with time in years.
+      prompt: String.raw`Sarita initially deposits 750 dollars. The account earns 2.7% per year compounded continuously. Use $A=Pe^{rt}$, with time in years.
 
 1. Substitute in the model and find the balance after 3 years to the nearest cent.
 2. Find the time needed for a balance of at least 2,000 dollars. Write the cutoff and the direction. Give the time cutoff to the nearest hundredth of a year.
@@ -503,7 +503,7 @@ The soup must start at about $206.3625^\circ\text{F}$ or hotter.`,
   {
     number: 7,
     title: "Examine Logarithmic Data",
-    worked: String.raw`The table gives the percentage of people in the United States who played games on mobile phones, $x$ years after 2010. The source marks values for 2016 and later as projected.
+    worked: String.raw`The table gives the percentage of people in the United States who played games on mobile phones, $x$ years after 2010. The values for 2016 and later are projections.
 
 ${dataTable(gamingPoints, "Years since 2010 (x)", "People who play games (%) (y)")}
 
@@ -552,7 +552,7 @@ $$x=e^{-23.32370716/17.74732563}\approx0.2687$$
 
 The fitted curve falls without bound as $x$ approaches zero from the right. It rises without bound as $x$ increases. A percentage must stay between 0 and 100. Use the fit only where it makes sense for the observed context.`,
     guided: {
-      prompt: String.raw`Worksheet #42. The table gives festival attendance since the festival began in 2005. Plot all observations as discrete points. Run natural logarithmic regression and view its curve with the data. Record the fitted coefficients and $R^2$. Use the regression to predict attendance in 2025. Round to the nearest person. Identify the type of prediction.
+      prompt: String.raw`The table gives festival attendance since the festival began in 2005. Plot all observations as discrete points. Run natural logarithmic regression and view its curve with the data. Record the fitted coefficients and $R^2$. Use the regression to predict attendance in 2025. Round to the nearest person. Identify the type of prediction.
 
 ${dataTable(festivalPoints, "Years since 2005 (x)", "People (y)")}`,
       fields: [
@@ -588,7 +588,7 @@ ${dataTable(festivalPoints, "Years since 2005 (x)", "People (y)")}`,
       familyRegression: logarithmicRegression(20),
     },
     independent: {
-      prompt: String.raw`Worksheet #43. The table gives the mass of a decaying compound $x$ years after it was made. Plot all observations as discrete points. Run natural logarithmic regression and view its curve with the data. Record the fitted coefficients and $R^2$. Use the regression to estimate the mass after 30 years. Round to the nearest hundredth of a gram. Identify the type of prediction.
+      prompt: String.raw`The table gives the mass of a decaying compound $x$ years after it was made. Plot all observations as discrete points. Run natural logarithmic regression and view its curve with the data. Record the fitted coefficients and $R^2$. Use the regression to estimate the mass after 30 years. Round to the nearest hundredth of a gram. Identify the type of prediction.
 
 ${dataTable(compoundPoints, "Years (x)", "Mass (g) (y)")}`,
       fields: [

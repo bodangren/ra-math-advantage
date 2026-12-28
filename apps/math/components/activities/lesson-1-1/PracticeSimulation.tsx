@@ -27,7 +27,7 @@ export function PracticeSimulation({
       <legend className="px-2 text-sm font-medium">Simulation</legend>
       <button
         type="button"
-        className="rounded-md border px-3 py-2 text-sm font-medium disabled:opacity-50"
+        className="min-h-11 rounded-md border px-3 py-2 text-sm font-medium disabled:opacity-50"
         disabled={!enabled}
         onClick={onRun}
       >

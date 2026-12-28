@@ -65,7 +65,7 @@ export const lessons = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 2 — Write Inequalities from Graphs\n\nWrite an inequality that represents each number-line graph.\n\n### Step 1: Read the Graph\n\nIdentify the boundary value, whether the circle is open or closed, and the direction of the shaded ray. Translate these features into the correct inequality symbol and value.",
+                "## Example 2 — Write Inequalities from Graphs\n\nWrite an inequality that represents each number-line graph. Draw both graphs first. Graph A has an open circle at 3 and is shaded to the right. Graph B has a closed circle at $-2$ and is shaded to the left.\n\n### Step 1: Read the Graph\n\nIdentify the boundary value, whether the circle is open or closed, and the direction of the shaded ray. Translate these features into the correct inequality symbol and value. Graph A shows $x > 3$. Graph B shows $x \\le -2$.",
             },
           },
         ],
@@ -460,7 +460,7 @@ export const lessons = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 1 — Solve Less-Than Absolute Value Inequalities\n\nSolve absolute value inequalities with less-than or less-than-or-equal-to symbols, then graph the solution set on a number line.\n\n### Step 1: Identify the Form\n\nDetermine whether the inequality uses $<$ or $\\le$ and whether the right-hand side is positive or negative.\n\nFor $|x + 8| < 16$:\n$-16 < x + 8 < 16$\n\n### Step 2: Solve the Compound Inequality\n\nIsolate the variable in the middle by subtracting or adding the same value to all three parts.\n\n$-16 - 8 < x < 16 - 8$\n$-24 < x < 8$\n\nFor inequalities with a coefficient on the variable inside the absolute value, such as $|2c - 1| \\le 7$:\n$-7 \\le 2c - 1 \\le 7$\n$-6 \\le 2c \\le 8$\n$-3 \\le c \\le 4$\n\n### Step 3: Graph the Solution\n\nGraph the solution set on a number line using open or closed circles depending on the inequality symbol.",
+                "## Example 1 — Solve Less-Than Absolute Value Inequalities\n\nSolve absolute value inequalities with less-than or less-than-or-equal-to symbols, then graph the solution set on a number line.\n\n### Step 1: Identify the Form\n\nDetermine whether the inequality uses $<$ or $\\le$ and whether the right-hand side is positive or negative.\n\nFor $|x + 8| < 16$:\n$-16 < x + 8 < 16$\n\n### Step 2: Solve the Compound Inequality\n\nIsolate the variable in the middle by subtracting or adding the same value to all three parts.\n\n$$\n-16 - 8 < x < 16 - 8\n$$\n$$\n-24 < x < 8\n$$\n\nFor inequalities with a coefficient on the variable inside the absolute value, such as $|2c - 1| \\le 7$:\n$$\n-7 \\le 2c - 1 \\le 7\n$$\n$$\n-6 \\le 2c \\le 8\n$$\n$$\n-3 \\le c \\le 4\n$$\n\n### Step 3: Graph the Solution\n\nGraph the solution set on a number line using open or closed circles depending on the inequality symbol.",
             },
           },
         ],
@@ -476,7 +476,7 @@ export const lessons = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 2 — Solve Greater-Than Absolute Value Inequalities\n\nSolve absolute value inequalities with greater-than or greater-than-or-equal-to symbols, then graph the solution set on a number line.\n\n### Step 1: Identify the Form\n\nDetermine whether the inequality uses $>$ or $\\ge$ and whether the right-hand side is positive or negative.\n\nFor $|r + 2| > 6$:\n$r + 2 < -6 \\quad \\text{or} \\quad r + 2 > 6$\n\n### Step 2: Solve Each Inequality\n\nSolve each part of the compound inequality separately.\n\n$r < -8 \\quad \\text{or} \\quad r > 4$\n\nFor inequalities with a coefficient, such as $|2h - 3| \\ge 9$:\n$2h - 3 \\le -9 \\quad \\text{or} \\quad 2h - 3 \\ge 9$\n$2h \\le -6 \\quad \\text{or} \\quad 2h \\ge 12$\n$h \\le -3 \\quad \\text{or} \\quad h \\ge 6$\n\n### Step 3: Graph the Solution\n\nGraph both parts of the solution on a number line. The solution is the union of the two intervals.",
+                "## Example 2 — Solve Greater-Than Absolute Value Inequalities\n\nSolve absolute value inequalities with greater-than or greater-than-or-equal-to symbols, then graph the solution set on a number line.\n\n### Step 1: Identify the Form\n\nDetermine whether the inequality uses $>$ or $\\ge$ and whether the right-hand side is positive or negative.\n\nFor $|r + 2| > 6$:\n$r + 2 < -6 \\quad \\text{or} \\quad r + 2 > 6$\n\n### Step 2: Solve Each Inequality\n\nSolve each part of the compound inequality separately.\n\n$r < -8 \\quad \\text{or} \\quad r > 4$\n\nFor inequalities with a coefficient, such as $|2h - 3| \\ge 9$:\n$$\n2h - 3 \\le -9 \\quad \\text{or} \\quad 2h - 3 \\ge 9\n$$\n$$\n2h \\le -6 \\quad \\text{or} \\quad 2h \\ge 12\n$$\n$$\nh \\le -3 \\quad \\text{or} \\quad h \\ge 6\n$$\n\n### Step 3: Graph the Solution\n\nGraph both parts of the solution on a number line. The solution is the union of the two intervals.",
             },
           },
         ],
@@ -492,7 +492,7 @@ export const lessons = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 3 — Real-World Applications\n\nWrite and solve absolute value inequalities that model real-world situations involving tolerance, margin of error, or acceptable ranges.\n\n### Step 1: Translate the Situation\n\nIdentify the target value and the allowable deviation from that value.\n\nFor a speedometer accurate within $± 2.5\\%$ at 60 mph:\n$|s - 60| \\le 0.025(60)$\n$|s - 60| \\le 1.5$\n\n### Step 2: Solve and Interpret\n\nSolve the inequality and interpret the result in the context of the problem.\n\n$-1.5 \\le s - 60 \\le 1.5$\n$58.5 \\le s \\le 61.5$\n\nThe car could actually be traveling between 58.5 mph and 61.5 mph.\n\nOther situations include baking temperatures within a range, paint amounts within a tolerance, healthy weight ranges, and SAT scores within standard deviations of the mean.",
+                "## Example 3 — Real-World Applications\n\nWrite and solve absolute value inequalities that model real-world situations involving tolerance, margin of error, or acceptable ranges.\n\n### Step 1: Translate the Situation\n\nIdentify the target value and the allowable deviation from that value.\n\nFor a speedometer accurate within $± 2.5\\%$ at 60 mph:\n$$\n|s - 60| \\le 0.025(60)\n$$\n$$\n|s - 60| \\le 1.5\n$$\n\n### Step 2: Solve and Interpret\n\nSolve the inequality and interpret the result in the context of the problem.\n\n$$\n-1.5 \\le s - 60 \\le 1.5\n$$\n$$\n58.5 \\le s \\le 61.5\n$$\n\nThe car could actually be traveling between 58.5 mph and 61.5 mph.\n\nOther situations include baking temperatures within a range, paint amounts within a tolerance, healthy weight ranges, and SAT scores within standard deviations of the mean.",
             },
           },
         ],
@@ -524,7 +524,7 @@ export const lessons = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 5 — Fractional Coefficients and Mixed Practice\n\nSolve more complex absolute value inequalities that include fractional expressions or negative coefficients inside the absolute value, then graph each solution set.\n\n### Fractional Expressions\n\nFor inequalities such as $\\left|\\frac{3h + 1}{2}\\right| < 8$:\n$-8 < \\frac{3h + 1}{2} < 8$\n$-16 < 3h + 1 < 16$\n$-17 < 3h < 15$\n$-\\frac{17}{3} < h < 5$\n\n### Negative Coefficients\n\nFor inequalities such as $|-6r - 4| < 8$, first isolate the absolute value, then proceed as usual. The negative coefficient does not change the solving process.\n\n$-8 < -6r - 4 < 8$\n$-4 < -6r < 12$\n\nRemember to reverse the inequality symbols when dividing by a negative number:\n$\\frac{2}{3} > r > -2 \\quad \\text{or} \\quad -2 < r < \\frac{2}{3}$",
+                "## Example 5 — Fractional Coefficients and Mixed Practice\n\nSolve more complex absolute value inequalities that include fractional expressions or negative coefficients inside the absolute value, then graph each solution set.\n\n### Fractional Expressions\n\nFor inequalities such as $\\left|\\frac{3h + 1}{2}\\right| < 8$:\n$$\n-8 < \\frac{3h + 1}{2} < 8\n$$\n$$\n-16 < 3h + 1 < 16\n$$\n$$\n-17 < 3h < 15\n$$\n$$\n-\\frac{17}{3} < h < 5\n$$\n\n### Negative Coefficients\n\nFor inequalities such as $|-6r - 4| < 8$, first isolate the absolute value, then proceed as usual. The negative coefficient does not change the solving process.\n\n$$\n-8 < -6r - 4 < 8\n$$\n$$\n-4 < -6r < 12\n$$\n\nRemember to reverse the inequality symbols when dividing by a negative number:\n$\\frac{2}{3} > r > -2 \\quad \\text{or} \\quad -2 < r < \\frac{2}{3}$",
             },
           },
         ],

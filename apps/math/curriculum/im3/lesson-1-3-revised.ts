@@ -259,9 +259,9 @@ $$5(4)-7=13,\qquad (7+4)i=11i$$`,
   {
     number: 5,
     title: "Add and subtract complex numbers",
-    worked: String.raw`Simplify the textbook difference $(8+3i)-(4-10i)$ and the source worksheet sum $(6+i)+(4-5i)$.
+    worked: String.raw`Simplify the difference $(8+3i)-(4-10i)$ and the sum $(6+i)+(4-5i)$.
 
-### Step 1. Distribute the subtraction sign in the textbook example.
+### Step 1. Distribute the subtraction sign.
 
 $$(8+3i)-(4-10i)=8+3i-4+10i$$
 
@@ -273,7 +273,7 @@ $$(8-4)+(3+10)i$$
 
 $$\boxed{4+13i}$$
 
-### Step 4. Group like terms in the source sum.
+### Step 4. Group like terms in the sum.
 
 $$(6+i)+(4-5i)=(6+4)+(1-5)i$$
 
@@ -354,7 +354,7 @@ $$=8+10i+3=11+10i$$
 
 $$\boxed{(2+3i)(4-i)=11+10i}$$
 
-### Step 5. Write the voltage model and substitute the source values.
+### Step 5. Write the voltage model and substitute the values.
 
 $$V=CI=(3+2j)(7-5j)$$
 

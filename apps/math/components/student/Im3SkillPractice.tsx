@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { AnswerFields, useFormReady } from "./AnswerFields";
+import { LocalTime } from "./LocalTime";
 import { useState, useRef } from "react";
 import { numericAnswer } from "@math-platform/practice-core";
 import type { publicProblem, checkProblem, im3SkillSets } from "@/lib/practice/im3-skills";
@@ -461,15 +462,13 @@ export function PracticeAttemptDetail({
         {title} · Question {attempt.form + 1} · {attempt.correct.filter(Boolean).length} of{" "}
         {attempt.correct.length} correct
       </summary>
-      <time dateTime={new Date(attempt.submittedAt).toISOString()}>
-        {new Date(attempt.submittedAt).toISOString().slice(0, 16).replace("T", " ")} UTC
-      </time>
+      <LocalTime at={attempt.submittedAt} />
       <p className="my-3">{problem.prompt}</p>
       {problem.chart && <Diagram chart={problem.chart} answers={attempt.answers} />}
       <ul className="space-y-1 break-words">
         {problem.fields.map((field, j) => (
           <li key={j}>
-            {field.label} · {attempt.answers[j]} · {attempt.correct[j] ? "Correct" : "Incorrect"}
+            {field.label} · {attempt.answers[j]} · {attempt.correct[j] ? "Correct" : "Not correct"}
           </li>
         ))}
       </ul>
