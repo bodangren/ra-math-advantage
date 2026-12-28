@@ -41,7 +41,7 @@ describe("docs reconciliation", () => {
       {
         path: "SPECIFICATION.md",
         upstreamPath: "../mastery-advantage/SPECIFICATION.md",
-        sha256: "e227f55846565901530b08466188b18f348cf32333e57bed933b099eb0d5ee43",
+        sha256: "8ed2b95c08105103f361729aca2509b683069c88ecdf9824ad38cb4d68d39790",
       },
       {
         path: "MIGRATION-v3.md",

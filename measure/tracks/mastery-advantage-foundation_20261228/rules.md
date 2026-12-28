@@ -1,12 +1,13 @@
 # Rules for the Mastery Advantage Foundation
 
-Status: draft for Task 1.1. It implements Decisions 1 to 5 of 28 December 2026.
-After review, these rules change the shared specification. That file also serves other domains, so the changes for them need a check first.
+Status: reviewed on 28 December 2026. It implements Decisions 1 to 5. Section 18 of the shared specification now holds these rules. Only high school mathematics uses that section. If the two texts disagree, Section 18 applies.
+
+The review corrected five rules: one question gives one result for an objective; the latest result of each required skill must be correct; only a result changes memory; each required question type must supply new questions; and "difficulty" cannot start with a correct answer.
 
 ## 1. Evidence (changes sections 8.4 and 13.1)
 
 - The app checks each part of a question. Each part names its skill.
-- One question gives at most one result for each skill. If all its parts for that skill are correct, the result is correct. Parts of one question are not separate answers, because they depend on each other.
+- One question gives at most one result for each skill and at most one for each objective. If all its parts for that skill are correct, the result is correct. Parts of one question are not separate answers, because they depend on each other.
 - An independent first answer is evidence. Help, a shown solution, Guided work and an immediate correction are not.
 - Each evidence record stores the question type and the seed of the question. The server sets the seed. The browser cannot supply it.
 - The record also stores the generator version, because a changed generator can make a different question from the same seed.
@@ -20,10 +21,10 @@ Combine all evidence for the skills of the objective. An objective is **proficie
 
 1. It has at least 12 results.
 2. Each required question type has at least two results.
-3. The latest result of each required type is correct.
+3. The latest result of each required type and of each required skill is correct.
 4. The corrected result is 0.70 or more. Use the recency weight, the 95% lower limit and the guess correction of section 13.1.
 
-The number of required types is never more than the number that exists. If an objective has too few types or questions, its state is "not measured".
+An objective has at most six required types, so 12 results are sufficient. Each required type must be able to supply new questions. If one cannot, the state is "not measured".
 
 | Results | Corrected result | Proficient |
 | --- | --- | --- |
@@ -40,15 +41,15 @@ A student with 70% accuracy passes about 4% of the time at one check. With 95% a
 - Memory comes from the scheduler. The memory of an objective is the lowest memory of its required skills.
 - **Mastered** means proficient, with correct answers on at least two different days, and memory of 0.70 or more.
 - The present entry limit of 0.90 is removed. It rejects students who spread their work. Memory falls only with time and rises only after a review, so the state cannot change back and forth.
-- A successful review restores mastery. It does not require new proof of proficiency.
+- After a loss of memory only, one correct independent answer for each weak skill restores mastery. Work with help does not change memory.
 
 ## 4. States
 
 | State | Condition |
 | --- | --- |
-| Not measured | No evidence, or not enough questions exist. |
+| Not measured | No evidence, or a required type cannot supply new questions. |
 | Not enough evidence | Fewer results than rule 2 requires. |
-| Difficulty | At least four results, and at most one of the last four is correct. |
+| Difficulty | At least three of the last four results are incorrect. |
 | Not yet proficient | Enough results, but rule 2 is not met. |
 | Proficient | Rule 2 is met on one day only. |
 | Mastered | Rule 3 is met. |
