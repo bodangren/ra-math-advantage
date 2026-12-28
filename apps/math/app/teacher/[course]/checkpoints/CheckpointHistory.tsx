@@ -71,8 +71,12 @@ export function CheckpointHistory({
                   <li key={j} className="space-y-1 py-2">
                     <p>
                       Checkpoint {j + 1} ·{" "}
-                      {result === "correct" ? "Correct" : `Incorrect · ${result} check`} ·{" "}
-                      {submitted(at)}
+                      {result !== "correct"
+                        ? `Incorrect · ${result} check`
+                        : j === 0
+                          ? "Correct on first try"
+                          : "Correct after review"}{" "}
+                      · {submitted(at)}
                     </p>
                     {[step, retry].map((answers, stage) =>
                       answers.map((answer, index) => (

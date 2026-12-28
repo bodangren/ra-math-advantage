@@ -8029,8 +8029,16 @@ test("date each IM1 and IM2 follow-up at the cutoff without changing the checkpo
     assert.match(await note.innerText(), /Review the missed part/);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     const corrected = base.replace(first, third) + (im1 ? "\tcorrect\tnone\tnone" : "\t1");
-    await run("2026-12-04", corrected, row);
+    const direct = await run("2026-12-04", corrected, row);
+    const success = im1 ? "Correct." : "1/1.";
+    assert.ok(direct.includes("Attempt 1 · " + success + " First try."), direct);
     assert.equal(await note.count(), 0);
+    const later = corrected.replace("\t1\t", "\t2\t").replace(third, fourth);
+    const review = await run("2026-12-04", later, row);
+    assert.ok(review.includes("Attempt 2 · " + success + " Later attempt."), review);
+    assert.doesNotMatch(review, /First try/);
+    assert.equal(await note.count(), 0);
+    assert.match(await run("2026-12-04", later), /Later attempt\..*Missing attempt/s);
     const partial = miss + "correct\tnone\t" + first + "\t-";
     assert.match(await run("2026-12-04", partial), /Correct before a hint.*Earlier · 2026-12-01/s);
     assert.equal(await note.count(), 0);

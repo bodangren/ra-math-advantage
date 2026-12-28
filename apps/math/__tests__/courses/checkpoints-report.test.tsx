@@ -141,6 +141,7 @@ it("requests course history only for a selected learner and preserves the roster
     studentId: student.studentId,
   });
   expect(screen.getByText(/course-wide/i)).toBeVisible();
+  expect(screen.getByText(/Checkpoint 1 · Correct on first try/)).toBeVisible();
   expect(screen.getByText(/No attempts/)).toBeVisible();
 });
 
@@ -173,6 +174,8 @@ it.each(["im1", "im2"])(
       ]),
     );
     const { container } = render(await report(course, student.studentId));
+    expect(screen.getByText(/Checkpoint 2 · Correct after review/)).toBeVisible();
+    expect(screen.queryByText(/Checkpoint 2 · Correct on first try/)).toBeNull();
     const iso = (seconds: number) => new Date(at + seconds * 1000).toISOString();
     const key = course.toUpperCase();
     const rows = [

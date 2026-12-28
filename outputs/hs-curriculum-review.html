@@ -105180,7 +105180,8 @@
           currentPractice: [...earlier.dates, ...target.dates].some((at) => at >= earlierEnd),
         };
       }
-      function describe({ score, kind, step, retry, stepDates, retryDates }, earlierEnd, lesson) {
+      function describe(attempt, earlierEnd, lesson) {
+        const { ordinal, score, kind, step, retry, stepDates, retryDates } = attempt;
         function result(outcome, dates) {
           if (!dates) return outcome === "hint" ? "Incorrect, hint given." : followUp.get(outcome);
           if (!dates.length) return "No answer by the cutoff.";
@@ -105197,7 +105198,11 @@
               .join("")
           );
         }
-        if (practice && score === "correct") return "Correct.";
+        if (practice ? score === "correct" : score === "1") {
+          return (
+            (practice ? "Correct. " : "1/1. ") + (ordinal === "1" ? "First try." : "Later attempt.")
+          );
+        }
         if (!kind) return score + "/1";
         return (
           (practice ? "Incorrect. " : "0/1. ") +
