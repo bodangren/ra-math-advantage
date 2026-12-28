@@ -5,12 +5,25 @@ import { FlashcardsPageClient } from "@/app/student/[course]/study/flashcards/Fl
 import { ReviewPageClient } from "@/app/student/[course]/study/review/ReviewPageClient";
 import { MatchingPageClient } from "@/app/student/[course]/study/matching/MatchingPageClient";
 import { SpeedRoundPageClient } from "@/app/student/[course]/study/speed-round/SpeedRoundPageClient";
+import FlashcardsPage from "@/app/student/[course]/study/flashcards/page";
+import MatchingPage from "@/app/student/[course]/study/matching/page";
+import ReviewPage from "@/app/student/[course]/study/review/page";
+import SpeedRoundPage from "@/app/student/[course]/study/speed-round/page";
+
+const access = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/courses/access", () => ({ requireCourse: access }));
 vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams(location.search) }));
 afterEach(() => vi.unstubAllGlobals());
 const term = GLOSSARY[0];
-const props = { allTerms: [term], moduleNumbers: [] };
+const userId = "profiles:first";
+const props = { userId, allTerms: [term], moduleNumbers: [] };
 const click = (name: RegExp) => fireEvent.click(screen.getByRole("button", { name }));
 const ok = () => Response.json({ success: true });
+function expectStudyUser(send: ReturnType<typeof vi.fn>) {
+  for (const [, init] of send.mock.calls) {
+    expect(new Headers(init.headers).get("x-lesson-user")).toBe(userId);
+  }
+}
 function expectFailedSaveOptions() {
   expect(screen.queryByRole("link", { name: /Back to Study Hub/ })).toBeNull();
   expect(screen.getByRole("link", { name: "Leave without saving" })).toHaveAttribute(
@@ -18,8 +31,46 @@ function expectFailedSaveOptions() {
     "/student/im3/study",
   );
 }
+it.each([
+  ["flashcards", FlashcardsPage],
+  ["matching", MatchingPage],
+  ["review", ReviewPage],
+  ["speed round", SpeedRoundPage],
+] as const)("starts a separate %s session for each signed-in student", async (_, Page) => {
+  for (const sub of [userId, "profiles:second"]) {
+    access.mockResolvedValueOnce({ claims: { sub } });
+    const game = await Page({ params: Promise.resolve({ course: "im3" }) });
+    expect(game.key).toBe(sub);
+    expect(game.props.userId).toBe(sub);
+  }
+});
+
+it("clears a failed review save when another student opens the same page", async () => {
+  const send = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json([term.slug]))
+    .mockRejectedValueOnce(new Error("offline"))
+    .mockResolvedValueOnce(Response.json([]));
+  vi.stubGlobal("fetch", send);
+  const open = (sub: string) => {
+    access.mockResolvedValueOnce({ claims: { sub } });
+    return ReviewPage({ params: Promise.resolve({ course: "im3" }) });
+  };
+  const { rerender } = render(await open(userId));
+  fireEvent.click(await screen.findByRole("button", { name: /Start.*Review/i }));
+  fireEvent.click(screen.getByTestId("term-prompt"));
+  click(/^Good$/);
+  expect(await screen.findByRole("button", { name: "Retry" })).toBeVisible();
+  rerender(await open("profiles:second"));
+  expect(screen.queryByRole("button", { name: "Retry" })).toBeNull();
+  expect(await screen.findByText("No terms are due for review now.")).toBeVisible();
+  expect(send.mock.calls.map(([, init]) => new Headers(init.headers).get("x-lesson-user"))).toEqual(
+    [userId, userId, "profiles:second"],
+  );
+});
+
 it("starts all 76 flashcards from the default selection", () => {
-  render(<FlashcardsPageClient allTerms={GLOSSARY} moduleNumbers={[1]} />);
+  render(<FlashcardsPageClient userId={userId} allTerms={GLOSSARY} moduleNumbers={[1]} />);
   click(/Start Flashcard Session \(76 cards\)/);
   expect(screen.getByTestId("term-prompt")).toBeVisible();
   expect(screen.getByRole("progressbar")).toHaveAttribute("max", "76");
@@ -27,7 +78,9 @@ it("starts all 76 flashcards from the default selection", () => {
 it("shows the pending rating, failure and recovery before the next card", async () => {
   const requests: ((response: Response) => void)[] = [];
   vi.stubGlobal("fetch", () => new Promise<Response>((resolve) => requests.push(resolve)));
-  render(<FlashcardsPageClient allTerms={GLOSSARY.slice(0, 2)} moduleNumbers={[]} />);
+  render(
+    <FlashcardsPageClient userId={userId} allTerms={GLOSSARY.slice(0, 2)} moduleNumbers={[]} />,
+  );
   click(/Start Flashcard/);
   expect(screen.queryByText("Saving...")).toBeNull();
   fireEvent.click(screen.getByTestId("term-prompt"));
@@ -70,6 +123,7 @@ it("retries a failed rating before advancing and a failed session without repeat
   expect(await screen.findByText("Progress saved")).toBeVisible();
   const payloads = send.mock.calls.map(([, init]) => JSON.parse(init.body));
   expect(payloads).toHaveLength(4);
+  expectStudyUser(send);
   expect(payloads[0]).toMatchObject({
     termSlug: term.slug,
     rating: "again",
@@ -107,7 +161,7 @@ it("shows a retry instead of an empty queue on a failed load and saves reviews b
     .mockResolvedValueOnce(ok())
     .mockResolvedValueOnce(ok());
   vi.stubGlobal("fetch", send);
-  render(<ReviewPageClient />);
+  render(<ReviewPageClient userId={userId} />);
   expect(await screen.findByText(/could not load your reviews/i)).toBeVisible();
   expect(screen.queryByText(/All Caught Up/)).toBeNull();
   click(/Retry/i);
@@ -132,6 +186,7 @@ it("shows a retry instead of an empty queue on a failed load and saves reviews b
   expect(screen.queryByText("Progress saved")).toBeNull();
   expect(screen.getByRole("button", { name: "Study again" })).toBeVisible();
   expect(send).toHaveBeenCalledTimes(4);
+  expectStudyUser(send);
 });
 it("lets a student leave a failed review rating or retry the same rating", async () => {
   const send = vi
@@ -140,7 +195,7 @@ it("lets a student leave a failed review rating or retry the same rating", async
     .mockRejectedValueOnce(new Error("offline"))
     .mockImplementation(async () => ok());
   vi.stubGlobal("fetch", send);
-  render(<ReviewPageClient />);
+  render(<ReviewPageClient userId={userId} />);
   fireEvent.click(await screen.findByRole("button", { name: /Start.*Review/i }));
   fireEvent.click(screen.getByTestId("term-prompt"));
   click(/^Good$/);
@@ -149,11 +204,12 @@ it("lets a student leave a failed review rating or retry the same rating", async
   fireEvent.click(retry);
   expect(await screen.findByText("Progress saved")).toBeVisible();
   expect(send.mock.calls[1][1].body).toBe(send.mock.calls[2][1].body);
+  expectStudyUser(send);
   expect(screen.queryByText("Leave without saving")).toBeNull();
 });
 it("offers flashcards on an empty queue", async () => {
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json([])));
-  render(<ReviewPageClient />);
+  render(<ReviewPageClient userId={userId} />);
   expect(await screen.findByRole("link", { name: /Flashcards/i })).toHaveAttribute(
     "href",
     "/student/im3/study/flashcards",
@@ -164,7 +220,7 @@ it("protects a pending matching result and lets a student retry or leave after f
   const send = vi.fn().mockRejectedValueOnce(new Error("offline")).mockResolvedValueOnce(ok());
   vi.stubGlobal("fetch", send);
   const terms = GLOSSARY.slice(0, 6);
-  render(<MatchingPageClient allTerms={terms} moduleNumbers={[]} />);
+  render(<MatchingPageClient userId={userId} allTerms={terms} moduleNumbers={[]} />);
   click(/Start Matching Game/);
   for (const item of terms) {
     fireEvent.click(screen.getByText(item.term));
@@ -179,6 +235,7 @@ it("protects a pending matching result and lets a student retry or leave after f
   expect(screen.queryByRole("link")).toBeNull();
   expect(await screen.findByText("Progress saved")).toBeVisible();
   expect(send.mock.calls[0][1].body).toBe(send.mock.calls[1][1].body);
+  expectStudyUser(send);
   expect(screen.queryByText("Leave without saving")).toBeNull();
   expect(screen.getByRole("link", { name: "Back to Study Hub" })).toBeVisible();
   expect(screen.getByRole("button", { name: "Play again" })).toBeVisible();
@@ -255,7 +312,7 @@ it("saves each Module 3 term once and then sends the six-card summary", async ()
   const terms = GLOSSARY.filter((t) => t.modules?.includes(3));
   const send = vi.fn().mockImplementation(async () => ok());
   vi.stubGlobal("fetch", send);
-  render(<FlashcardsPageClient allTerms={GLOSSARY} moduleNumbers={[3]} />);
+  render(<FlashcardsPageClient userId={userId} allTerms={GLOSSARY} moduleNumbers={[3]} />);
   click(/Module 3 \(6 terms\)/);
   click(/Start Flashcard Session \(6 cards\)/);
   for (const [index, item] of terms.entries()) {
@@ -290,7 +347,7 @@ it.each([
   const url = location.href;
   try {
     history.replaceState(null, "", "?module=3");
-    render(<Page allTerms={GLOSSARY} moduleNumbers={[1, 3]} />);
+    render(<Page userId={userId} allTerms={GLOSSARY} moduleNumbers={[1, 3]} />);
     expect(screen.getByRole("heading", { name: "Module 3 Terms Preview" })).toBeVisible();
     expect(screen.getByText(/and 1 more/)).toBeVisible();
     click(/All Modules \(76 terms\)/);
@@ -331,6 +388,7 @@ it("describes the speed round limit and protects a failed save before a fresh ga
   expect(await screen.findByText("Progress saved")).toBeVisible();
   const records = send.mock.calls.map(([, init]) => JSON.parse(init.body));
   expect(records).toHaveLength(3);
+  expectStudyUser(send);
   expect(records[0]).toEqual(records[1]);
   expect(records[2].attemptId).not.toBe(records[1].attemptId);
 });

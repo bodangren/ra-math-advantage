@@ -2,15 +2,17 @@ import { expect, it, vi, beforeEach } from "vitest";
 import { GLOSSARY } from "@/lib/study/glossary";
 const { auth, read, write } = vi.hoisted(() => ({ auth: vi.fn(), read: vi.fn(), write: vi.fn() }));
 vi.mock("@/lib/auth/server", () => ({ requireStudentRequestClaims: auth }));
+const courses = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/courses/catalog", () => ({ enrolledCourses: courses }));
 vi.mock("@/lib/convex/server", () => ({
   internal: { study: { getDueTerms: "due", processReview: "rate", recordStudySession: "finish" } },
   fetchInternalQuery: read,
   fetchInternalMutation: write,
 }));
-const request = (body: unknown) =>
+const request = (body: unknown, student = "student") =>
   new Request("http://localhost/api/study", {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", ...(student && { "x-lesson-user": student }) },
     body: JSON.stringify(body),
   });
 const termSlug = GLOSSARY[0].slug;
@@ -25,6 +27,26 @@ const session = {
 beforeEach(() => {
   vi.resetAllMocks();
   auth.mockResolvedValue({ sub: "student" });
+  courses.mockResolvedValue([{ courseKey: "im3" }]);
+});
+it.each(["first-student", ""])(
+  "rejects a mismatched or missing study identity (%s)",
+  async (owner) => {
+    const { GET, POST } = await import("@/app/api/study/route");
+    expect((await GET(request(null, owner))).status).toBe(401);
+    for (const work of [rate, session]) expect((await POST(request(work, owner))).status).toBe(401);
+    expect(read).not.toHaveBeenCalled();
+    expect(write).not.toHaveBeenCalled();
+  },
+);
+it("checks course access again before loading or saving IM3 study work", async () => {
+  const { GET, POST } = await import("@/app/api/study/route");
+  courses.mockResolvedValue([{ courseKey: "im2" }]);
+  expect((await GET(request(null))).status).toBe(403);
+  for (const work of [rate, session]) expect((await POST(request(work))).status).toBe(403);
+  expect(courses).toHaveBeenCalledWith("student");
+  expect(read).not.toHaveBeenCalled();
+  expect(write).not.toHaveBeenCalled();
 });
 it("requires an active student for reads and writes", async () => {
   const { GET, POST } = await import("@/app/api/study/route");
