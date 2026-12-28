@@ -51,11 +51,13 @@ Thus the app checks each part and records it as evidence. It gives no exercise s
 
 ## Phase 1: Rules
 
-- [~] Task 1.1: Change the specification.
+- [x] Task 1.1: Change the specification.
   - **Result:** one revision states the prerequisite definition, "not examined", "one of these methods", combined evidence, later success, and readiness from proficiency. Each rule has a worked example with numbers. Sections 2.1, 2.2, 2.5, 3.2, 10.4, 12.1 and 13.2 agree with each other.
   - **Effect on English (checked first):** no English program on this computer runs these rules. English has graph data and documents only. The new rules are in a new Section 18. A domain uses it only if its adapter declares it, and only high school mathematics does. No default rule changes. Thus this task needs no decision from Daniel.
   - **Before the work (rule 1):** the path is `SPECIFICATION.md` → its copy in `kst-srs.v3.2/` → the engine packages in Phases 2 to 5. Example: today Section 2.5 gives readiness 1 to a skill without links. Maya cannot factor, and "simplify rational expressions" is "ready". After the change, a skill that nobody examined is "not known", and an examined skill names factoring as the prerequisite that is not met.
-  - **Files:** `../mastery-advantage/SPECIFICATION.md`, the copy in `kst-srs.v3.2/` and the present value for that copy in `provenance.json`.
+  - **Files:** `../mastery-advantage/SPECIFICATION.md`, the copy in `kst-srs.v3.2/`, the present value for that copy in `provenance.json`, and the test that contains the same value (`packages/knowledge-space-core/src/__tests__/docs-reconciliation.test.ts`).
+  - **Result on 28 December:** three checkers tried to disprove the text. They found that two questions with six skills each could give "mastered", that help could restore "mastered", and that older sections still applied to mathematics. All of these are corrected. A separate model then ran 200,000 random histories: no correct answer lowered a state. All worked numbers were calculated again. No engine code has changed.
+  - **Added limit:** an objective has at most six required question types. This keeps the approved 12 results and the time table. Without it, 33 IM1 objectives with more than six skills could need more.
 - [x] Task 1.2: Calculate the time for each course. See [section 6 of the rules](./rules.md). Task 7.2 measures the real time.
   - **Result:** a table gives objectives × answers × minutes, plus reviews, against class and home time. If a course does not fit, change the rule here and not in a later phase. Test one review schedule for each skill, with changing question types, against one schedule for each type.
   - **Files:** the table goes in this track folder.
@@ -86,6 +88,7 @@ Tasks 2.1 and 2.2 can run together. They cover all four courses. The entry units
   - **Files:** `lib/curriculum/skill-graph-loader.ts`, `convex/student/knowledge_state.ts`, the readers in that track.
 - [ ] Task 2.5: Calculate readiness with "not known" and with choices.
   - **Result:** scenarios 1 and 11 pass. A link blocks only if a question can prove its source. A student who knows one sufficient factoring method is not blocked.
+  - Add the declaration `evidenceRules: 'objective-evidence'` for `math.us-hs`. Without it, Section 18 of the specification has no effect. Business Math IDs start with `math.bm2`. Do not declare it for them.
   - **Files:** `packages/knowledge-space-core/src/weighted-readiness.ts`, `knowledge-state-engine.ts`, `srs-bridge.ts`.
 - [ ] Task 2.6: Measure — User Manual Verification: Graph.
 
@@ -116,6 +119,7 @@ Task 3.1 can start after Phase 1. It does not wait for the link review.
 
 - [ ] Task 4.1: Calculate proficiency from answers.
   - Use the present function `computePracticeVariantEvidence` for the correction. Combine the answers of the objective first. Remove the use of memory as proficiency.
+  - Keep the default functions unchanged for callers without the declaration. Business Math has students who are "mastered" after three later checks, and the new rule would remove that. Run the Business Math, Danielson and older Precalculus tests.
   - **Result:** scenarios 2, 3, 4 and 7 pass in all four courses. A simulation gives the pass rates of Task 1.1.
   - **Files:** `packages/srs-engine/src/srs/proficiency-evidence.ts`, `objective-proficiency.ts`, `srs-proficiency.ts`, `convex/objectiveProficiency.ts`, `convex/precalc/learningEvidence.ts`.
 - [ ] Task 4.2: Read memory from the scheduler.

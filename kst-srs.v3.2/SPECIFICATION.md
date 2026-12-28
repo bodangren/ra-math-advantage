@@ -3,6 +3,7 @@
 > **Version:** kst-srs.v3.2
 > **Status:** Living specification — validated against production graph data (english/gse-knowledge-space.json: 2,172 nodes / 28,489 edges); v2 implemented in ra-math-advantage (v3 migration pending, see MIGRATION-v3.md)
 > **Scope:** Domain-neutral algorithms, data models, and contracts for any Knowledge Space Theory + Spaced Repetition system
+> **Revision:** 2026-12-28 adds §18, an option that a domain adapter declares. The rules for all other domains do not change.
 
 This specification defines the complete KST+SRS system. It is domain-neutral: the same algorithms, schemas, and contracts work for mathematics, English/GSE, science, coding, or any learnable domain with prerequisite structure.
 
@@ -37,6 +38,7 @@ This specification defines the complete KST+SRS system. It is domain-neutral: th
 15. [Domain Adapter Pattern](#15-domain-adapter-pattern)
 16. [Level Projection](#16-level-projection)
 17. [Offline Evaluation Harness](#17-offline-evaluation-harness)
+18. [Objective Evidence Rules](#18-objective-evidence-rules-domain-option)
 
 Appendices: [A](#appendix-a-implementation-package-map) · [B](#appendix-b-synthetic-fixtures) · [C](#appendix-c-versioning)
 
@@ -92,6 +94,8 @@ The KST half of the system uses a discrete mastery set; the SRS half uses contin
 
 ### 2.1 Per-Skill Mastery Level
 
+> **Evidence-rules domains (§18):** use the objective states of §18.4. A mastery level `m` is not used.
+
 Each skill has a mastery level `m ∈ [0,1]`, derived as follows:
 
 | State | Mastery level `m` |
@@ -127,6 +131,8 @@ currently-mastered objective stays mastered (m = 1.0) while one already
 
 ### 2.2 Mastery with Hysteresis
 
+> **Evidence-rules domains (§18):** §18.3 replaces this section.
+
 Hysteresis prevents flapping between states when a learner's retention oscillates near a threshold.
 
 - **Enter mastered:** objective proficiency `isProficient === true` AND live `retention ≥ masteryEnter` (default `0.90`).
@@ -136,6 +142,8 @@ Hysteresis prevents flapping between states when a learner's retention oscillate
 - **untouched → inProgress:** first practice submission with evidence.
 
 ### 2.3 Knowledge State Function
+
+> **Evidence-rules domains (§18):** the sets hold objectives with the states of §18.4. A skill has the prerequisite state of §18.5.
 
 The knowledge state is a function of time — it is never stored, always recomputed:
 
@@ -168,6 +176,8 @@ interface MasteryConfig {
 ```
 
 ### 2.5 Gated Weighted Readiness
+
+> **Evidence-rules domains (§18):** §18.5 replaces this section. A skill without links is not automatically ready.
 
 The readiness score for a node `B` treats hard-gate prerequisites
 (`w ≥ hardGateThreshold`) as non-compensatory and averages the rest:
@@ -204,6 +214,8 @@ Classification:
 | otherwise | **blocked** |
 
 ### 2.6 Time-Aware Outer Fringe Algorithm
+
+> **Evidence-rules domains (§18):** the candidates are the required skills of objectives that are not yet proficient. Leave out a skill that is "met". Use the readiness of §18.5. The code below does not apply.
 
 The outer fringe returns the set of skills a learner is ready to attempt next, each with a readiness score.
 
@@ -316,6 +328,8 @@ EdgeType =
   | 'generated_by'                // Node's content is produced by a generator
   | 'evidenced_by'                // Node mastery is evidenced by an assessment type (reserved — no consumer defined yet)
 ```
+
+> **Evidence-rules domains (§18):** §18.5 defines `prerequisite_for`: the student must use the source to do the target without help.
 
 ### 3.3 Node Schema
 
@@ -528,6 +542,8 @@ All suggested edges are:
 ---
 
 ## 6. Edge Calibration
+
+> **Evidence-rules domains (§18):** this section does not apply. It needs a proficiency verdict for each skill, and §18 gives verdicts for objectives only.
 
 Prerequisite edges derived from lesson sequence (§5.3) are not the same as true prerequisite structure. The edge calibration loop validates edges against learner outcomes and produces a human review queue — the graph is never auto-edited.
 
@@ -893,6 +909,8 @@ interface PracticeTimingSummary {
 
 ### 8.4 SRS Rating Computation
 
+> **Evidence-rules domains (§18):** only a result changes a card, and §18.6 gives its rating. The hint and reveal stages do not apply.
+
 Submissions are converted to SRS ratings through a normative staged process
 (all thresholds v3.1; caps combine by taking the lowest applicable rating):
 
@@ -1000,6 +1018,8 @@ interface SrsProjectionEntry {
 
 ### 9.3 Teacher Evidence Projection
 
+> **Evidence-rules domains (§18):** a prerequisite gap is a prerequisite that is "not met" (§18.5). The numeric limits below do not apply.
+
 Generates teacher-facing evidence from the graph.
 
 **Input:**
@@ -1047,6 +1067,8 @@ interface PrerequisiteGap {
 ```
 
 ### 9.4 Visualization Projections
+
+> **Evidence-rules domains (§18):** show the states of §18.4 and the readiness words of §18.5. Never show "not known" as "ready".
 
 Three role-specific visualization projections, each producing a schema-validated payload.
 
@@ -1117,6 +1139,8 @@ interface TeacherVisualizationV1 {
 The outer fringe (§2.6) returns a set — for large graphs it can be dozens wide. The next-skill planner ranks the fringe by composite priority so `recommendedNext` is meaningful.
 
 ### 10.1 Priority Score
+
+> **Evidence-rules domains (§18):** `unlockValue` and `goalProximity` use only links that can direct work (§18.5). §10.2 selects from skills that are "ready" or "not known".
 
 Every term is normalized to [0,1] **before** weighting — otherwise the
 configured weights are meaningless (an unbounded downstream count at
@@ -1196,6 +1220,8 @@ Rules:
 
 ### 10.4 Prerequisite-Sparse Domains (Utility-Led Mode)
 
+> **Evidence-rules domains (§18):** this section does not apply. "No links" means "no prerequisite" only for an examined skill (§18.5).
+
 Domains that deliberately assert no false prerequisites (e.g. the
 CEFR/Cambridge lexical graph) degenerate the fringe: readiness = 1 for every
 untouched node, and `unlockValue`/`goalProximity` collapse to ≈ 0 — the
@@ -1243,6 +1269,8 @@ A new student has an empty mastered set, so the whole bottom of the graph is "re
 An initial knowledge state — a set of `{ nodeId, masteryEstimate, confidence }` — that seeds `getKnowledgeState` (§2.3).
 
 ### 11.2 Algorithm: Adaptive Frontier Walk
+
+> **Evidence-rules domains (§18):** in place of a hard-edge parent, use a prerequisite with a link that can direct work (§18.5).
 
 The graph is a DAG with wide levels, not a chain, and single probes are noisy
 (a lucky multiple-choice pass occurs at P = guess floor). The walk therefore
@@ -1294,6 +1322,8 @@ Two reference implementations:
 
 ### 11.4 Seeding Contract
 
+> **Evidence-rules domains (§18):** placement gives no mastery and makes no cards. An inferred result is marked and is not evidence. An independent answer to a placement question is an ordinary result (§18.1).
+
 Placement output has no effect until it enters the §2 lifecycle. The
 knowledge state (§2.1–2.3) is computed from proficiency verdicts and SRS
 card retention, so **placement seeds by synthesizing cards** — a seeded
@@ -1343,6 +1373,8 @@ enters `inProgress` at 0.60.
 The SRS engine uses FSRS (Free Spaced Repetition Scheduler) for card scheduling.
 
 ### 12.1 Card State
+
+> **Evidence-rules domains (§18):** one card for each skill, with `variantKey = objectiveId = skill ID`. The question type changes between reviews (§18.6).
 
 ```typescript
 interface SrsCardState {
@@ -1613,6 +1645,8 @@ at most `medium` when under 6 — 5/5 correct (Wilson lower 0.649) cannot read
 
 ### 13.2 Objective Proficiency Computation
 
+> **Evidence-rules domains (§18):** §18.2 replaces this section. §13.1 stays valid, but it applies to the combined results of the objective.
+
 **Input:**
 ```typescript
 interface ObjectiveProficiencyInput {
@@ -1666,6 +1700,8 @@ A misconception is `active` when detected and becomes `resolved` after N consecu
 - It is counted in `activeMisconceptionCount` in teacher/student views (§9).
 
 ### 13.4 Student and Teacher Views
+
+> **Evidence-rules domains (§18):** the labels and their conditions are those of §18.4.
 
 Proficiency results are projected into role-specific views:
 
@@ -1784,6 +1820,8 @@ A domain adapter also declares (v3.1):
 - **Age bands** for FSRS parameter-fitting population keys (§12.10)
 - Optionally, **high-fidelity probe instruments** whose placement estimates
   may carry `high` confidence (§11.2)
+- Optionally, `evidenceRules: 'objective-evidence'`, which selects §18. Without
+  this declaration, §18 has no effect
 
 And optionally registers (v3.2):
 - A **Domain Utility Provider** (§10.3) supplying the planner's `utility`
@@ -1918,6 +1956,120 @@ with provenance, alongside the release they evaluate.
 
 ---
 
+## 18. Objective Evidence Rules (Domain Option)
+
+A domain uses this section only if its adapter declares `evidenceRules: 'objective-evidence'` (§15.2). Only high school mathematics (`math.us-hs`) will declare it. English, science, Business Math and all other domains do not, and their rules do not change. For a domain that declares it, this section replaces each earlier rule that disagrees with it.
+
+**Why it exists.** In a course with taught lessons and constructed answers, memory cannot stand for proficiency, a skill without links can be a skill that nobody examined, and three separate proofs for each objective do not fit the class time.
+
+An **objective** is a goal that the domain reports. The domain release lists, for each objective, its required skills and its required question types. Together, the required types test each required skill. One type can test several skills. An objective has at most six required types, so 12 results are sufficient for §18.2.
+
+### 18.1 Results
+
+- The program checks each part of a question. Each part names its skill. The server stores the skill, question type, seed, generator version and result in the evidence record. The browser cannot supply them.
+- One question gives at most one result for each skill. The result is correct if all parts for that skill are correct.
+- One question gives at most one result for each objective. The result is correct if all parts for the required skills of that objective are correct. Parts of one question depend on each other, so they are not separate proof.
+- Only an independent first answer is a result. An answer with help, after a shown solution, in Guided work, or as a correction is not a result.
+- A generated question has a seed that the server selects.
+- The same question type and seed is a repeat and gives no new result. A new seed gives a new result only if the question is different.
+- A fixed question has no seed. Its ID identifies it, and it gives a result one time only.
+- The program reports states. It reports no score, percentage or grade.
+
+**Worked example:** a question has three parts: two for skill A and one for skill B. Ana gets the first A part and the B part correct and the second A part incorrect. The record is one incorrect result for A and one correct result for B. If one objective requires A and B, it gets one incorrect result.
+
+### 18.2 Proficiency
+
+Put all results of the objective (§18.1) in time order. The objective is **proficient** when all four conditions are true:
+
+1. There are at least 12 results.
+2. Each required question type has at least two results.
+3. The latest result of each required question type is correct, and the latest result of each required skill is correct.
+4. The corrected result is 0.70 or more. It uses the recency weight, Wilson lower bound and guess correction of §13.1 on the combined list. If the results have different guess floors, use the mean guess floor with the same recency weights.
+
+Each required question type must be able to supply new questions. If one cannot, for example because it has only fixed questions, the state is "not measured". Results from fixed questions still count. Do not reduce the conditions.
+
+**Worked examples** (guess floor 0, oldest result first):
+
+| Results | Corrected result | Proficient |
+| --- | --- | --- |
+| 12 correct | 0.808 | yes |
+| 1 incorrect, 11 correct | 0.727 | yes |
+| 2 incorrect, 10 correct | 0.653 | no |
+| 11 correct, 1 incorrect | 0.648 | no |
+| 12 correct, 1 incorrect, 1 correct | 0.688 | no |
+| 12 correct, 1 incorrect, 2 correct | 0.708 | yes |
+| 12 correct, all with guess floor 0.25 | 0.743 | yes |
+
+### 18.3 Mastery and Memory
+
+- **Memory** of an objective is the lowest retention (§13.5) of the cards of its required skills with `reps ≥ 1`. If there is no such card, memory counts as below 0.70.
+- An objective is **mastered** when it is proficient, has correct results on at least two different calendar days in the time zone of the school, and has memory of `masteryExit` (0.70) or more. `masteryEnter` is not used.
+- If only memory is too low, one correct result for each skill below 0.70 restores mastery. No new proof is necessary.
+- An incorrect result can end proficiency, because condition 3 or 4 is then false. This is a change of evidence and not a loss of memory.
+
+There is no second threshold. Between reviews, memory only falls, so the state cannot change back and forth.
+
+**Worked example:** on day 0, Ben has 12 correct results. He is proficient. On day 3 he has one more correct result. He is mastered. The lowest stability of his skills is 20 days. After 10 days without a review, memory is 0.95. After 88 days it is 0.701, and after 89 days it is 0.699: "proficient, review due". He reviews that skill correctly and is mastered again.
+
+### 18.4 States
+
+Use the first row that is true.
+
+| State | Condition |
+| --- | --- |
+| Not measured | No results, or a required question type cannot supply new questions. |
+| Mastered | §18.3 is true. |
+| Proficient, review due | Proficient, correct results on two or more days, and memory below 0.70. |
+| Proficient | Proficient, with correct results on one day only. |
+| Difficulty | At least three of the latest four results are incorrect. Three results are sufficient if all are incorrect. |
+| Not enough evidence | Condition 1 or 2 of §18.2 is false. |
+| Not yet proficient | All other cases. |
+
+### 18.5 Prerequisites and Readiness
+
+A **prerequisite** is a skill that the student must use to do the target without help, as the class teaches and assesses the target. A possible method that the class does not teach does not remove a prerequisite.
+
+- Each skill records `metadata.prerequisitesExamined`. If it is not `true`, the readiness of the skill is "not known".
+- A link can direct work only if its `reviewStatus` is `approved` and at least one question type can give a result for its source.
+- A prerequisite with a link that cannot direct work is "not known", and the program offers no check for it.
+- `prerequisite_for` links to one target with the same `metadata.anyOf` value form one group: "at least one of these". The best member counts for the group.
+- `weight` is not used. A skill that only helps is a `supports` link.
+
+The state of one prerequisite skill comes from its results (§18.1). Use the first row that is true:
+
+| State | Condition |
+| --- | --- |
+| Not met | Its latest result is incorrect. |
+| Met | Its latest two results are correct, on different questions. |
+| Met | An objective that requires it is proficient, and its latest result is correct. |
+| Not known | All other cases. |
+
+A group is "met" if one member is met, "not known" if no member is met and one is not known, and "not met" if all members are not met.
+
+| Readiness of a target | Condition | Action |
+| --- | --- | --- |
+| Not known | The skill is not examined. | The student can start. No earlier skill is blamed. |
+| Not ready | A prerequisite or group is not met. | Offer the repair of that skill first. The student can still try the target. |
+| Not known | No prerequisite is not met, and one is not known. | Offer a short check. Do not block. |
+| Ready | All prerequisites are met, or an examined skill has none. | Start. |
+
+Low memory never makes a prerequisite "not met". It adds a review. In §10.1, use `readiness = 1` for "ready" and "not known", and `0` for "not ready". §2.7 applies to an objective that is "proficient, review due".
+
+**Worked example:** the target is to solve x² + 5x + 6 = 0 by factoring. Its approved links are "multiply integers" and one group: "factor with a table" or "factor by grouping". Cara has two correct results for integers, an incorrect latest result for the table and two correct results for grouping. The group is met, so the target is ready. Dan has no result for integers. His readiness is "not known", so he gets a short check and can start.
+
+### 18.6 Review Schedule
+
+- Each skill has one card. A review selects a question type for that skill that differs from the last one, if another exists.
+- A generated question gets a new seed. A fixed question never returns in the daily queue.
+- `requestRetention` is 0.90 for all priorities. `requestRetentionByPriority` is not used.
+- An independent first answer in a review is also a result (§18.1), correct or incorrect.
+- Only a result changes a card. An incorrect result is `Again`. A correct result uses the timing and misconception stages of §8.4. Work with help changes no card.
+- A card is due on its due date, when retention is about 0.90. "Proficient, review due" is a later state of the objective, below 0.70. Queues and counts use the due date.
+
+**Why one schedule:** with three cards for each skill, Integrated Math 1 needs 66 minutes each school day. With one card it needs 29.
+
+---
+
 ## Appendix A: Implementation Package Map
 
 | Package | Responsibility | Must Not Import |
@@ -1952,7 +2104,7 @@ normative expected values.
 
 | Component | Current Version | Notes |
 |-----------|----------------|-------|
-| KST+SRS Specification | `kst-srs.v3.2` | v3 correctness + v3.1 calibration & evidence + v3.2 planner & domain utility (normalized priority, utility provider, sparse mode, session composition) |
+| KST+SRS Specification | `kst-srs.v3.2` | Revision 2026-12-28 adds the domain option §18; the default rules are unchanged. v3 correctness + v3.1 calibration & evidence + v3.2 planner & domain utility (normalized priority, utility provider, sparse mode, session composition) |
 | Knowledge Space Schema | `knowledge-space.v2` | Added `transfers_to`, `remediated_by` edge types; edge `weight ≥ hardGateThreshold` now interpreted as a hard gate (§2.5) |
 | SRS Contract | `srs.contract.v3` | Queue rules rewritten (§12.7); placement-synthesized cards (§11.4); `stabilityToRetention(stability, elapsedDays)` |
 | Practice Contract | `practice.v1` | Unchanged; added `misconceptionCapped` to rating result |
