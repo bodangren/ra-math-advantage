@@ -1007,3 +1007,22 @@ Two local runs timed out at teacher sign-in during other checks. The final run p
 The isolated app passed 727 tests in 41 files. The lesson renderer passed 57 tests in five files. The shared check component had 100% line coverage. A separate run of 469 tests covered 76.41% of lines in five app files, including the existing IM3 lesson renderer. These test sets overlap. The course test compared all 141 labels and destinations with the teacher report. Formatting, lint, types, builds, release markers and the project check passed. The local Worker preserved 29 sign-in paths. An unsigned report request returned 401. See logs `g523test`, `pack523`, `cov524` and `pw523` through `pw525` in `/tmp/hs-review.HYJ8fm`.
 
 The school site is still pending. The current [Worker size limit](https://developers.cloudflare.com/workers/platform/limits/#worker-size) is 64 MiB before compression. The earlier dry run was below this limit. Verify startup and class load on the selected host. No public site or domain record changed.
+
+### Teacher reports on 28 December
+
+**Prerequisite errors.** Commit `afd9d3973` keeps the 24 recent attempts. For other steps, the teacher sees the latest saved answer under **Older results**. The student and teacher use the same query for the latest result. The first regression test returned zero of 182 older IM1 results. The corrected report shows each missed field until the student corrects that step. The IM1 and IM2 retry page identifies the checkpoint and explains how to resume optional practice in the original tab.
+
+Chrome used a synthetic student in four local classes. The test saved all 417 steps through the practice endpoint. It submitted 24 more answers for another step before and after each correction. This gave 609 requests plus four corrections through the student form. The first script looked for the retry button in an earlier check. The corrected script selected **Review the worked example**. At 390 pixels, the teacher could identify the incorrect field, open the right key and check the result again. Each correction cleared the review list. The page fit the screen in all four courses.
+
+| Course | Steps checked | Latest results outside the 24 recent attempts |
+|---|---:|---:|
+| IM1 | 183 | 182 |
+| IM2 | 69 | 68 |
+| IM3 | 108 | 107 |
+| AP Precalculus | 57 | 56 |
+
+**Common Core.** Commit `c6dad5ca6` links the IM1 and IM2 score rows to the correct teacher review. Three tests first showed a missing course on links to the dashboard. The report now uses the course in the authorized route. Chrome checked the dashboard link and opened lesson progress from each course without a class filter. It checked 37 different review links in IM1 and 37 in IM2. **All Common Core checks** opened the full list. All 58 IM1 and 62 IM2 reviews returned the teacher page with scoring instructions. F-IF.B.4 opened Lesson 3.4 in IM1 and Lesson 12.1 in IM2. Each student request for these two teacher keys returned a redirect. No review created a score.
+
+**Local checks.** The isolated app passed 999 tests in 54 files. The selected files had 86.51% line coverage. Formatting, lint, type checks, the app build, release markers and the project check passed. The local Worker passed 29 sign-in redirect checks. The signed-out report request returned 401. The test used a synthetic backend address and the proposed subdomain. No cloud service or Domain Name System record changed.
+
+The logs in `/tmp/hs-review.HYJ8fm` use suffix 530. The test command is in `../g530test`. The local Chrome runs used `e2e/optional-527.spec.ts` and `e2e/optional-530.spec.ts` in the browser copy. The school release, independent curriculum decisions and live class checks remain open.

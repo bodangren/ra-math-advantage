@@ -293,6 +293,9 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 
 ### Direct entry and correction in the unified app
 
+- [x] Keep the latest result for each prerequisite step after 24 newer attempts. Separate the graded checkpoint from optional practice. `afd9d3973`
+- [x] Keep the current course on teacher reports. Link scores to their course checks. Verify all 120 IM1 and IM2 reviews without changing scores. `c6dad5ca6`
+
 - [x] Keep the IM3 strand and standard when a teacher opens earlier or recent work. Check a correction and its first attempt across pages. `22c90c0fd`
 - [x] Read long IM1 and IM2 checkpoint histories in batches. Preserve the sequence across batches. Reject incomplete or inconsistent records. `650bea0b8`
 - [x] Prevent an older AP Precalculus practice result from appearing current in the offline report if the latest result cannot be verified. Keep valid history visible. `1443daba4` See [teacher exports](./evidence.md#teacher-exports-across-pages-on-28-december).

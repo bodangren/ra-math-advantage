@@ -272,6 +272,8 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
   - [x] Record the remaining IM3 and AP source gaps. The original crosswalk lacked direct worked tasks for geometric series derivation and probability-weighted means. It had partial evidence for inverse graph construction. The [local lesson checks](./hs-curricular-coherence-review.md#lesson-checks-for-task-33) supplement the original material. Shared placements still need review.
   Resolve the concept/skill contract before changing target types. Review all modules and units. Correct containment, capability bindings, and missing or overbroad skills. Do not assign a concept's evidence to an arbitrary child or all children without assessment support.
 - [~] Task 3.4: Correct cross-course prerequisites and equivalence.
+  - [x] Keep the latest result for each prerequisite step after 24 newer attempts. Separate the graded checkpoint from optional practice. `afd9d3973`
+  - [x] Keep the current course on teacher reports. Link scores to their course checks. Verify all 120 IM1 and IM2 reviews without changing scores. `c6dad5ca6`
   - [x] Match the saved question in 14 IM1 and IM2 cases. Check the first answer, probability choice and multiplier directions. `93d821334` Keep the three IM2 12.7 examples separate from the full standard. Mastery Advantage draft `839f814`.
   - [x] Check [141 exercise links](./hs-curricular-coherence-review.md#saved-practice-after-a-retry-on-28-december) against the teacher report. Keep the three AP checks available without IM3 enrollment. `251d6b14e`
   - [x] Add the IM3 Lesson 9.2 reference angle prerequisite for the full two-part task. Separate an angle error from a sign error. Keep direct attempts open. `fb8648b04`
