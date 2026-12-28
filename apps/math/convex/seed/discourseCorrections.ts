@@ -1,6 +1,12 @@
 import { normalizeSeedProps } from "../../lib/activities/seed-props";
 import type { Doc } from "../_generated/dataModel";
 
+// Match the original Learn section exactly when updating published Lesson 4.3.
+export const priorRationalExponents43 =
+  "## Rational Exponents\n\nYou can translate between radical and exponential form using exponent properties.\n\nFor any real number $b$ and positive integer $n$:\n\n- $b^{1/n} = \\sqrt[n]{b}$\n\nexcept when $b < 0$ and $n$ is even.\n\n### Key Concept: Rational Exponents\n\nFor nonzero $b$ and integers $x$, $y$ with $y > 1$:\n\n$$b^{x/y} = \\sqrt[y]{b^x} = (\\sqrt[y]{b})^x$$\n\nExamples:\n\n- $125^{2/3} = (\\sqrt[3]{125})^2 = 25$\n- $(-49)^{3/2} = (\\sqrt{-49})^3 = (7i)^3 = -343i$\n\n### Key Concept: Simplest Form of Expressions with Rational Exponents\n\nAn expression is in simplest form when:\n\n- it has no negative exponents\n- it has no non-integer exponents in the denominator\n- it is not a complex fraction\n- any remaining radical has the least possible index";
+export const rationalExponents43 =
+  "## Rational Exponents\n\nYou can translate between radical and exponential form using exponent properties.\n\nFor any real number $b$ and positive integer $n$:\n\n- $b^{1/n} = \\sqrt[n]{b}$\n\nexcept when $b < 0$ and $n$ is even.\n\n### Key Concept: Rational Exponents\n\nFor $b > 0$ and integers $x$, $y$ with $y > 1$:\n\n$$b^{x/y} = \\sqrt[y]{b^x} = (\\sqrt[y]{b})^x$$\n\nExamples:\n\n- $125^{2/3} = (\\sqrt[3]{125})^2 = 25$\n- $49^{3/2} = (\\sqrt{49})^3 = 7^3 = 343$\n\n### Key Concept: Simplest Form of Expressions with Rational Exponents\n\nAn expression is in simplest form when:\n\n- it has no negative exponents\n- it has no non-integer exponents in the denominator\n- it is not a complex fraction\n- any remaining radical has the least possible index";
+
 export const graph46 =
   "## Solving Radical Equations by Graphing\n\nTo solve a radical equation using a graph:\n\n- rewrite the equation with $0$ on one side and graph the related function\n- or write a system by setting each side equal to $y$\n\nThe zeros or intersections give the solution.\n\nExample:\n\nEquation: $\\sqrt{2x + 5} + 1 = 4$\n\nRelated function: $f(x) = \\sqrt{2x + 5} - 3$\n\nSystem:\n\n- $y = \\sqrt{2x + 5} + 1$\n- $y = 4$";
 export const reflection46 =

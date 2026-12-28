@@ -645,6 +645,45 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
     activity.data.props = current;
     rows.splice(rows.indexOf(saved), 1);
   }
+  if (file === "seed_lesson_4_3.ts") {
+    const learn = outline.find((phase) => phase.data.title === "Learn: Rational Exponents")!;
+    expect(latest.data.version).toBe(2);
+    expect(learn.data.phaseNumber).toBe(10);
+    const section = rows.find(
+      (row) =>
+        row.table === "phase_sections" &&
+        row.data.phaseVersionId === learn.id &&
+        row.data.sequenceOrder === 1,
+    )!;
+    const current = section.data.content.markdown;
+    expect(current).toContain("$b > 0$");
+    expect(current).toContain("$49^{3/2} = (\\sqrt{49})^3 = 7^3 = 343$");
+    expect(current).not.toMatch(/For nonzero|\(-49\)|-343i/);
+    const [legacy, published] = rows.filter(
+      (row) => row.table === "phase_sections" && row.data.content.markdown === current,
+    );
+    expect(published.id).toBe(section.id);
+    const previous = current
+      .replace("For $b > 0$ and integers", "For nonzero $b$ and integers")
+      .replace(
+        "$49^{3/2} = (\\sqrt{49})^3 = 7^3 = 343$",
+        "$(-49)^{3/2} = (\\sqrt{-49})^3 = (7i)^3 = -343i$",
+      );
+    legacy.data.content = { markdown: previous };
+    published.data.content = { markdown: previous };
+    await seed._handler({ db }, {});
+    expect(legacy.data.content.markdown).toBe(previous);
+    expect(published.data.content.markdown).toBe(current);
+    const corrected = structuredClone(rows);
+    await seed._handler({ db }, {});
+    expect(rows).toEqual(corrected);
+    published.data.content.markdown = previous + " Local edit.";
+    await expect(seed._handler({ db }, {})).rejects.toThrow(
+      /conflicts with legacy section content/,
+    );
+    expect(published.data.content.markdown).toBe(previous + " Local edit.");
+    published.data.content.markdown = current;
+  }
   if (file === "seed_lesson_9_5.ts") {
     for (const [current, previous] of [
       [discussion95, priorDiscussion95],

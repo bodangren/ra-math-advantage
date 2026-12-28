@@ -35,7 +35,7 @@ The intersection $A \cap B$ contains the outcomes that are in both event [A] and
 
 [A = {2, 4, 6}]
 [B = {5, 6}]
-$A \cap B = {6}$
+$A \cap B = \{6\}$
 
 **Example:** When rolling a fair die, let [A] be the event of rolling an even number and [B] be the event of rolling an odd number.
 
@@ -53,9 +53,9 @@ $P(A \cup B) = P(A) + P(B) - P(A \cap B)$
 
 **Example:** For a spinner with ten equal sections labeled A–J, let [A] be landing on a vowel and [B] be landing on J.
 
-[A = {A, E}]
+[A = {A, E, I}]
 [B = {J}]
-$A \cup B = {A, E, J}$
+$A \cup B = \{A, E, I, J\}$
 
 ### Key Concept: Probability of the Complement
 

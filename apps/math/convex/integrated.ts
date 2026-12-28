@@ -1,5 +1,5 @@
 import { ConvexError, v, type Infer } from "convex/values";
-import { practiceSubmissionEnvelopeSchema } from "@math-platform/practice-core";
+import { numericAnswer, practiceSubmissionEnvelopeSchema } from "@math-platform/practice-core";
 import { activeParentLinks } from "./parent/links";
 import { internal } from "./_generated/api";
 import type { Doc, Id } from "./_generated/dataModel";
@@ -12,6 +12,7 @@ import {
 import { courseLessons, lessonByCourseAndSlug } from "./lib/courses";
 import type { getTeacherGradebookDataHandler } from "./teacher";
 import { lessonPractice } from "../lib/courses/im1/lesson-practice";
+import { matchesNumericAnswer } from "../lib/courses/im2/practice/question";
 import { activeLessonAssignments } from "./teacher/content_authoring";
 import {
   checkpoint,
@@ -37,6 +38,22 @@ type StageResult = {
 };
 type Current = { publicState: StageResult; initial: string; hint: boolean };
 
+// IM2 7.2 accepted precise decimals before the prompt required a fraction.
+const earlierQuestion =
+  "A code consists of one letter from A, B and C followed by one digit from 0, 1, 2 and 3. Select a code at random. All codes are equally likely. What is the probability that the letter is A and the digit is even?";
+function earlierProbabilityPrompt(course: IntegratedKey, slug: string, prompt: unknown) {
+  return course === "im2" && slug === "module-7-lesson-2" && prompt === earlierQuestion;
+}
+
+function matchesCheckpointPrompt(course: IntegratedKey, slug: string, prompt: unknown) {
+  const current = checkpoint(course, slug).prompt;
+  return (
+    prompt === current ||
+    (current === earlierQuestion + " Enter a fraction." &&
+      earlierProbabilityPrompt(course, slug, prompt))
+  );
+}
+
 function savedState(
   course: IntegratedKey,
   slug: string,
@@ -60,6 +77,10 @@ function savedState(
   )
     throw new ConvexError("stale");
   const guide = reviewFor(course, slug, artifact.initial);
+  const solvedEarlier =
+    stage === "solved" &&
+    artifact.stage === "checkpoint" &&
+    earlierProbabilityPrompt(course, slug, artifact.prompt);
   return {
     initial: artifact.initial,
     hint: artifact.hint === true,
@@ -69,13 +90,19 @@ function savedState(
       lastAnswer: answers.response,
       feedback: row.feedback ?? "",
       prompt:
-        stage === "step" ? guide.step.prompt : stage === "retry" ? guide.retry.prompt : prompt,
+        stage === "step"
+          ? guide.step.prompt
+          : stage === "retry"
+            ? guide.retry.prompt
+            : solvedEarlier
+              ? earlierQuestion
+              : prompt,
       ...(stage === "step" && { source: guide.source }),
     },
   };
 }
 
-async function publishedCheckpoint(
+export async function publishedCheckpoint(
   ctx: QueryCtx,
   courseKey: IntegratedKey,
   lesson: Doc<"lessons">,
@@ -123,7 +150,7 @@ async function publishedCheckpoint(
     !("courseKey" in activity.props) ||
     activity.props.courseKey !== courseKey ||
     activity.props.lessonSlug !== lessonSlug ||
-    activity.props.prompt !== checkpoint(courseKey, lessonSlug).prompt ||
+    !matchesCheckpointPrompt(courseKey, lessonSlug, activity.props.prompt) ||
     activity.stableActivityId !==
       `math.${courseKey}.lesson.${lesson.unitNumber}.${lesson.orderIndex}.checkpoint` ||
     activity.srsEligible !== false ||
@@ -380,8 +407,13 @@ async function outcome(
       !row.attemptOrdinal ||
       data.attemptNumber !== row.attemptOrdinal ||
       data.artifact?.stage !== "checkpoint" ||
-      !("prompt" in activity.props) ||
-      data.artifact.prompt !== activity.props.prompt ||
+      !("courseKey" in activity.props) ||
+      (data.artifact.prompt !== activity.props.prompt &&
+        !matchesCheckpointPrompt(
+          activity.props.courseKey,
+          activity.props.lessonSlug,
+          data.artifact.prompt,
+        )) ||
       data.parts.length !== 1 ||
       part.partId !== "response" ||
       part.score !== row.score ||
@@ -510,7 +542,10 @@ async function checkpointHistory(
     if (stage === "checkpoint") initial = answer;
     let graded;
     try {
-      graded = gradeCheckpoint(course, slug, stage, answer, initial);
+      if (stage === "checkpoint" && earlierProbabilityPrompt(course, slug, data.artifact.prompt)) {
+        if (answer.length > 128 || numericAnswer(answer) === undefined) return null;
+        graded = { correct: matchesNumericAnswer(answer, 1 / 6), prompt: earlierQuestion };
+      } else graded = gradeCheckpoint(course, slug, stage, answer, initial);
     } catch {
       return null;
     }

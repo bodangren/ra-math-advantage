@@ -1,5 +1,7 @@
 import { lessonDescriptions } from "../../lib/curriculum/student-language";
 import {
+  priorRationalExponents43,
+  rationalExponents43,
   radicalQuiz,
   priorRadicalQuiz,
   exponentialQuiz,
@@ -1307,6 +1309,16 @@ async function seedLessonPracticeV2(
       if (found.length > 1)
         throw new Error(`Duplicate section in ${lessonLabel} v2 phase ${phaseNumber}`);
       // Update only an exact legacy copy. Keep version 1 and its saved quiz answers intact.
+      if (
+        lessonKey === "4.3" &&
+        sourcePhase.phaseType === "learn" &&
+        sourcePhase.title === "Learn: Rational Exponents" &&
+        section.sequenceOrder === 1 &&
+        section.sectionType === "text" &&
+        sameStoredContent(content, { markdown: priorRationalExponents43 })
+      ) {
+        content = { markdown: rationalExponents43 };
+      }
       if (
         lessonKey === "4.6" &&
         section.sequenceOrder === 1 &&
