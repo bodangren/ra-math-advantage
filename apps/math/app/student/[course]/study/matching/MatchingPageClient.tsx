@@ -1,5 +1,6 @@
 "use client";
 import { coursePath } from "@/lib/courses/paths";
+import { useFormReady } from "@/components/student/AnswerFields";
 
 import { useState, useCallback } from "react";
 import Link from "next/link";
@@ -22,6 +23,7 @@ interface MatchingPageClientProps {
  * @returns {JSX.Element} The rendered MatchingPageClient JSX.
  */
 export function MatchingPageClient({ userId, allTerms, moduleNumbers }: MatchingPageClientProps) {
+  const ready = useFormReady();
   const searchParams = useSearchParams();
   const [selectedModule, setSelectedModule] = useState<number | null>(() => {
     const moduleParam = searchParams.get("module");
@@ -99,6 +101,7 @@ export function MatchingPageClient({ userId, allTerms, moduleNumbers }: Matching
       <div className="space-y-4">
         <div className="flex flex-wrap gap-3">
           <button
+            disabled={!ready}
             onClick={() => handleModuleSelect(null)}
             className={`rounded-lg border px-4 py-2 text-sm font-medium transition-colors ${
               selectedModule === null
@@ -113,6 +116,7 @@ export function MatchingPageClient({ userId, allTerms, moduleNumbers }: Matching
             return (
               <button
                 key={mod}
+                disabled={!ready}
                 onClick={() => handleModuleSelect(mod)}
                 className={`rounded-lg border px-4 py-2 text-sm font-medium transition-colors ${
                   selectedModule === mod
@@ -151,7 +155,7 @@ export function MatchingPageClient({ userId, allTerms, moduleNumbers }: Matching
 
       <button
         onClick={handleStartGame}
-        disabled={sessionTerms.length === 0}
+        disabled={!ready || sessionTerms.length === 0}
         className="rounded-lg bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
       >
         Start Matching Game
