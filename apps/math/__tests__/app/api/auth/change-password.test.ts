@@ -20,7 +20,22 @@ import {
   generatePasswordSalt,
   hashPassword,
   PASSWORD_HASH_ITERATIONS,
+  verifyPassword,
 } from "@math-platform/core-auth";
+const mockVerifyPassword = vi.fn(verifyPassword);
+const mockHashPassword = vi.fn(
+  (password: string, salt: string, iterations = PASSWORD_HASH_ITERATIONS) =>
+    hashPassword(password, salt, iterations),
+);
+vi.mock("@/lib/auth/passwords", () => ({
+  verifyPassword: mockVerifyPassword,
+  hashPassword: mockHashPassword,
+}));
+const validChange = {
+  currentPassword: "correct",
+  newPassword: "NewPass1!",
+  confirmPassword: "NewPass1!",
+};
 const identity = { sub: "p1", username: "alice", role: "student", organizationId: "school" };
 const passwordSalt = generatePasswordSalt();
 const credential = {
@@ -44,6 +59,8 @@ const makeRequest = (body: unknown) =>
 describe("POST /api/auth/change-password", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mockVerifyPassword.mockReset();
+    mockHashPassword.mockReset();
   });
 
   it("returns 401 when not authenticated", async () => {
@@ -85,17 +102,24 @@ describe("POST /api/auth/change-password", () => {
     mockFetchInternalQuery.mockResolvedValue(credential);
     mockFetchInternalMutation.mockResolvedValue({ ok: true, username: "alice" });
     const { POST } = await import("@/app/api/auth/change-password/route");
-    const res = await POST(
-      makeRequest({
-        currentPassword: "correct",
-        newPassword: "NewPass1!",
-        confirmPassword: "NewPass1!",
-      }),
-    );
+    const res = await POST(makeRequest(validChange));
+    expect(mockVerifyPassword.mock.calls.length).toBe(1);
+    expect(mockHashPassword.mock.calls.length).toBe(1);
+    const [input, stored] = mockVerifyPassword.mock.calls[0];
+    expect(input === validChange.currentPassword).toBe(true);
+    expect(stored.salt === credential.passwordSalt).toBe(true);
+    expect(stored.passwordHash === credential.passwordHash).toBe(true);
+    expect(stored.iterations).toBe(PASSWORD_HASH_ITERATIONS);
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body.ok).toBe(true);
     const [ref, args] = mockFetchInternalMutation.mock.calls[0];
+    const [next, salt, iterations = PASSWORD_HASH_ITERATIONS] = mockHashPassword.mock.calls[0];
+    expect(next === validChange.newPassword).toBe(true);
+    expect(salt === args.passwordSalt && salt !== passwordSalt).toBe(true);
+    expect(iterations).toBe(PASSWORD_HASH_ITERATIONS);
+    expect(args.passwordHashIterations).toBe(PASSWORD_HASH_ITERATIONS);
+    expect(args.passwordHash === (await mockHashPassword.mock.results[0].value)).toBe(true);
     expect(ref).toBe("auth:changeOwnPassword");
     expect(args.expected).toEqual(credential);
     const { changeOwnPassword } = await import("@/convex/auth");
@@ -154,4 +178,31 @@ describe("POST /api/auth/change-password", () => {
       }),
     );
   });
+  it.each(["verification", "hashing"])(
+    "stops after a %s failure without a Worker fallback",
+    async (stage) => {
+      mockRequireActiveRequestSessionClaims.mockResolvedValue(identity);
+      mockFetchInternalQuery.mockResolvedValue(credential);
+      mockFetchInternalMutation.mockResolvedValue({ ok: true, username: identity.username });
+      const error = new Error("Operation unavailable");
+      if (stage === "verification") mockVerifyPassword.mockRejectedValueOnce(error);
+      else {
+        mockVerifyPassword.mockResolvedValueOnce(true);
+        mockHashPassword.mockRejectedValueOnce(error);
+      }
+      const { POST } = await import("@/app/api/auth/change-password/route");
+      const derive = vi.spyOn(crypto.subtle, "deriveBits");
+      try {
+        const response = await POST(makeRequest(validChange));
+        expect(response.status).toBe(503);
+        expect(await response.json()).toEqual({ error: "Could not confirm the password change." });
+        expect(mockVerifyPassword.mock.calls.length).toBe(1);
+        expect(mockHashPassword.mock.calls.length).toBe(stage === "verification" ? 0 : 1);
+        expect(derive.mock.calls.length).toBe(0);
+        expect(mockFetchInternalMutation.mock.calls.length).toBe(0);
+      } finally {
+        derive.mockRestore();
+      }
+    },
+  );
 });

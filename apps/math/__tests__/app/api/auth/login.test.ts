@@ -4,10 +4,12 @@ const mockFetchInternalQuery = vi.fn();
 const mockFetchInternalMutation = vi.fn();
 const mockSignSessionToken = vi.fn();
 const mockVerifyPassword = vi.fn();
+const mockWorkerVerifyPassword = vi.fn();
 const mockCookiesSet = vi.fn();
 const mockCookies = vi.fn(() => Promise.resolve({ set: mockCookiesSet }));
 
 vi.mock("next/headers", () => ({ cookies: mockCookies }));
+vi.mock("@/lib/auth/passwords", () => ({ verifyPassword: mockVerifyPassword }));
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: mockFetchInternalQuery,
   fetchInternalMutation: mockFetchInternalMutation,
@@ -24,7 +26,7 @@ vi.mock("@/lib/convex/server", () => ({
 }));
 vi.mock("@math-platform/core-auth", () => ({
   signSessionToken: mockSignSessionToken,
-  verifyPassword: mockVerifyPassword,
+  verifyPassword: mockWorkerVerifyPassword,
   SESSION_COOKIE_NAME: "bm_session",
   SESSION_TTL_SECONDS: 43200,
   PASSWORD_HASH_ITERATIONS: 120000,
@@ -34,6 +36,7 @@ vi.mock("@math-platform/core-auth", () => ({
 describe("POST /api/auth/login", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mockVerifyPassword.mockReset();
     mockFetchInternalMutation.mockResolvedValue({
       allowed: true,
       reservation: { id: "row", windowStart: 1, ordinal: 1 },
@@ -152,6 +155,7 @@ describe("POST /api/auth/login", () => {
       );
       expect(response.status).toBe(500);
       expect(await response.json()).toEqual({ error: "Authentication service unavailable" });
+      expect(mockWorkerVerifyPassword.mock.calls.length).toBe(0);
       expect(mockCookiesSet).not.toHaveBeenCalled();
       expect(log.mock.calls).toEqual([["Login route failed", stage]]);
     } finally {
@@ -160,7 +164,7 @@ describe("POST /api/auth/login", () => {
   });
 
   it("returns 200 and sets cookie on valid credentials", async () => {
-    mockFetchInternalQuery.mockResolvedValue({
+    const credential = {
       profileId: "p1",
       username: "alice",
       role: "student",
@@ -169,7 +173,8 @@ describe("POST /api/auth/login", () => {
       passwordSalt: "salt",
       passwordHashIterations: 120000,
       isActive: true,
-    });
+    };
+    mockFetchInternalQuery.mockResolvedValue(credential);
     mockVerifyPassword.mockResolvedValue(true);
     const { POST } = await import("@/app/api/auth/login/route");
     const req = new Request("http://localhost/api/auth/login", {
@@ -177,7 +182,17 @@ describe("POST /api/auth/login", () => {
       body: JSON.stringify({ username: "alice", password: "correct" }),
       headers: { "Content-Type": "application/json" },
     });
+    const { password } = await req.clone().json();
     const res = await POST(req);
+    expect(mockVerifyPassword.mock.calls.length).toBe(1);
+    const [input, stored] = mockVerifyPassword.mock.calls[0];
+    expect(input === password).toBe(true);
+    expect(stored).toEqual({
+      salt: credential.passwordSalt,
+      iterations: credential.passwordHashIterations,
+      passwordHash: credential.passwordHash,
+    });
+    expect(mockWorkerVerifyPassword.mock.calls.length).toBe(0);
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body).toEqual({ ok: true });

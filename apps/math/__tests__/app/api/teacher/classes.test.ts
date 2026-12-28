@@ -1,7 +1,14 @@
 import { beforeEach, expect, it, vi } from "vitest";
-import { verifyPassword } from "@math-platform/core-auth";
+import { PASSWORD_HASH_ITERATIONS } from "@math-platform/core-auth/constants";
+import { hashPassword, verifyPassword } from "@math-platform/core-auth/session";
 import { POST } from "@/app/api/teacher/classes/route";
-const m = vi.hoisted(() => ({ auth: vi.fn(), mutate: vi.fn(), query: vi.fn() }));
+const m = vi.hoisted(() => ({
+  auth: vi.fn(),
+  mutate: vi.fn(),
+  query: vi.fn(),
+  hashPasswords: vi.fn(),
+}));
+vi.mock("@/lib/auth/passwords", () => ({ hashPasswords: m.hashPasswords }));
 vi.mock("@/lib/auth/server", () => ({ requireTeacherRequestClaims: m.auth }));
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalMutation: m.mutate,
@@ -28,6 +35,11 @@ const create = { action: "create", name: " A ", courseKey: "im3", academicYear: 
 const account = { action: "account", classId: "one", displayName: "River", username: "river" };
 beforeEach(() => {
   vi.resetAllMocks();
+  m.hashPasswords.mockImplementation((inputs: { password: string; salt: string }[]) =>
+    Promise.all(
+      inputs.map(({ password, salt }) => hashPassword(password, salt, PASSWORD_HASH_ITERATIONS)),
+    ),
+  );
   m.auth.mockResolvedValue({ sub: "owner", role: "teacher" });
 });
 it("uses the authenticated teacher for both class creation and enrollment", async () => {
@@ -56,6 +68,13 @@ it("returns the password only for a successful creation and stores only the exis
   expect(Object.keys(result).sort()).toEqual(["password", "username"]);
   const [mutation, args] = m.mutate.mock.calls[0];
   expect(mutation).toBe("account");
+  expect(m.hashPasswords.mock.calls.length).toBe(1);
+  const [batch] = m.hashPasswords.mock.calls[0];
+  expect(batch.length).toBe(1);
+  expect(batch[0].password === result.password && batch[0].salt === args.student.passwordSalt).toBe(
+    true,
+  );
+  expect(args.student.passwordHashIterations).toBe(PASSWORD_HASH_ITERATIONS);
   expect(args).toMatchObject({
     teacherProfileId: "owner",
     classId: "one",
@@ -72,6 +91,13 @@ it("returns the password only for a successful creation and stores only the exis
   const failed = await post(account);
   expect(failed.ok).toBe(false);
   expect(await failed.json()).not.toHaveProperty("password");
+});
+it("does not create a student if the password service fails", async () => {
+  m.hashPasswords.mockRejectedValueOnce(new Error("internal details"));
+  const result = await post(account);
+  expect(result.status).toBe(503);
+  expect(await result.text()).not.toMatch(/internal details|password/i);
+  expect(m.mutate.mock.calls.length).toBe(0);
 });
 it("denies invalid roles, forged identities, bad input, and cross-site posts before mutation", async () => {
   m.auth.mockResolvedValueOnce(new Response(null, { status: 403 }));
@@ -90,6 +116,7 @@ it("denies invalid roles, forged identities, bad input, and cross-site posts bef
     expect((await post(body)).status).toBe(400);
   }
   expect(m.mutate).not.toHaveBeenCalled();
+  expect(m.hashPasswords.mock.calls.length).toBe(0);
 });
 it("keeps backend errors private", async () => {
   m.mutate.mockRejectedValue(new Error("internal details"));

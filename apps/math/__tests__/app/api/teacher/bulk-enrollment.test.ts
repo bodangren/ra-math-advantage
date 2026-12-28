@@ -1,4 +1,6 @@
 import { beforeEach, expect, it, vi } from "vitest";
+import { PASSWORD_HASH_ITERATIONS } from "@math-platform/core-auth/constants";
+import { hashPassword } from "@math-platform/core-auth/session";
 import { POST as manage } from "@/app/api/teacher/classes/route";
 import { POST as login } from "@/app/api/auth/login/route";
 import * as auth from "@/convex/auth";
@@ -10,6 +12,11 @@ const mocks = vi.hoisted(() => ({
   mutation: vi.fn(),
   query: vi.fn(),
   cookie: vi.fn(),
+  hashPasswords: vi.fn(),
+}));
+vi.mock("@/lib/auth/passwords", async () => ({
+  hashPasswords: mocks.hashPasswords,
+  verifyPassword: (await import("@math-platform/core-auth/session")).verifyPassword,
 }));
 vi.mock("@/lib/auth/server", () => ({ requireTeacherRequestClaims: mocks.teacher }));
 vi.mock("next/headers", () => ({ cookies: async () => ({ set: mocks.cookie }) }));
@@ -109,6 +116,11 @@ const values = {
 };
 beforeEach(() => {
   vi.resetAllMocks();
+  mocks.hashPasswords.mockImplementation((inputs: { password: string; salt: string }[]) =>
+    Promise.all(
+      inputs.map(({ password, salt }) => hashPassword(password, salt, PASSWORD_HASH_ITERATIONS)),
+    ),
+  );
   ctx = fixture();
   mocks.teacher.mockResolvedValue({ sub: teacherId, role: "teacher" });
   mocks.mutation.mockImplementation(async (ref, args) => {
@@ -132,7 +144,10 @@ it.each([
     expect(result.status).toBe(200);
     expect(result.headers.get("cache-control")).toBe("no-store");
     const { students } = await result.json();
-    expect(students).toHaveLength(2);
+    expect(students.length).toBe(2);
+    expect(mocks.hashPasswords.mock.calls.length).toBe(1);
+    const [batch] = mocks.hashPasswords.mock.calls[0];
+    expect(batch.length).toBe(students.length);
     expect(mocks.mutation).toHaveBeenCalledTimes(1);
     const args = mocks.mutation.mock.calls[0][1];
     expect(args).toMatchObject({ teacherProfileId: teacherId, classId, courseKey: "im1" });
@@ -140,6 +155,12 @@ it.each([
     for (const [index, details] of students.entries()) {
       expect(Object.keys(details).sort()).toEqual(["password", "username"]);
       expect(details.username).toBe("math_0" + (index + 1));
+      const student = args.students[index];
+      expect(student.preferredUsername).toBe(details.username);
+      expect(student.passwordHashIterations).toBe(PASSWORD_HASH_ITERATIONS);
+      expect(
+        batch[index].password === details.password && batch[index].salt === student.passwordSalt,
+      ).toBe(true);
       expect(
         JSON.stringify([args, ctx.authCredentials, ctx.profiles, ctx.classEnrollments]).includes(
           details.password,
@@ -163,6 +184,14 @@ it.each([
     expect(mocks.cookie).toHaveBeenCalledTimes(2);
   },
 );
+it("creates no accounts or enrollments if the password batch fails", async () => {
+  mocks.hashPasswords.mockRejectedValueOnce(new Error("internal details"));
+  const result = await manage(request(values));
+  expect(result.status).toBe(503);
+  expect(await result.text()).not.toMatch(/internal details|password/i);
+  expect(mocks.mutation.mock.calls.length).toBe(0);
+  expect(ctx.insertSpy.mock.calls.length).toBe(0);
+});
 it("rejects invalid and duplicate rosters before writes and reports no passwords", async () => {
   for (const invalid of [
     { roster: " " },
@@ -185,6 +214,7 @@ it("rejects invalid and duplicate rosters before writes and reports no passwords
   expect((await manage(request(values))).status).toBe(401);
   expect((await manage(request(values, "https://other.test"))).status).toBe(403);
   expect(mocks.mutation).not.toHaveBeenCalled();
+  expect(mocks.hashPasswords.mock.calls.length).toBe(0);
 });
 it("rejects duplicate profiles and credentials across organizations without creating the first account", async () => {
   ctx.profiles.push({
