@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "integrated-math-3",
+  "name": "ra-hsmath-app",
   "main": "vinext/server/app-router-entry",
   "compatibility_date": "2026-04-11",
   "compatibility_flags": ["nodejs_compat"],
