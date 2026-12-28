@@ -13,12 +13,14 @@ function classroom(course = "im3", failure = "") {
   const roster = new Map<string, string>();
   const responses = new Map<string, string>();
   const progress = new Set<string>();
+  let assigned = false;
   let pending = 0,
     peak = 0;
   const request = vi.fn(async (url: string, options: RequestInit) => {
     const { pathname, searchParams, origin } = new URL(url);
     const headers = new Headers(options.headers);
-    const body = JSON.parse(String(options.body ?? "{}"));
+    const form = options.body instanceof FormData ? options.body : null;
+    const body = form ? Object.fromEntries(form) : JSON.parse(String(options.body ?? "{}"));
     const name = headers.get("cookie")?.replace(/^bm_session=/, "") ?? "";
     const teacher = name === env.PILOT_TEACHER_USERNAME || name === "teacher@demo";
     const ok = (data: unknown) => Response.json(data);
@@ -62,12 +64,51 @@ function classroom(course = "im3", failure = "") {
       if (
         body.action !== "account" ||
         body.classId !== "section1" ||
-        !/^p_(im3|precalc)_demo01_\d\d$/.test(body.username)
+        !/^p_(im[123]|precalc)_demo01_\d\d$/.test(body.username)
       )
         return bad();
       if (failure === "collision") return new Response("Choose another username.", { status: 409 });
       roster.set(body.username, body.displayName);
       return ok({ username: body.username, password: "temporary-" + body.username });
+    }
+    if (teacher && searchParams.get("classId") === "section1") {
+      if (pathname === `/teacher/${course}/lessons`) {
+        if (options.method === "POST") {
+          if (
+            !form ||
+            headers.has("Content-Type") ||
+            assigned ||
+            body.classId !== "section1" ||
+            body.lessonId !== "lesson11" ||
+            body.isAssigned !== "false" ||
+            body["$ACTION_REF_1"] !== "" ||
+            body["$ACTION_1:0"] !== '{"id":"bound"}'
+          )
+            return bad();
+          assigned = failure !== "assignment";
+        }
+        const row = (
+          number: number,
+        ) => `<div><div><a href="/teacher/${course}/lesson/module-1-lesson-${number}?classId=section1">Preview</a></div>
+          <form action="" method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="$ACTION_REF_1"/><input type="hidden" name="$ACTION_1:0" value="{&quot;id&quot;:&quot;bound&quot;}"/>
+          <input type="hidden" name="classId" value="${failure === "foreign" ? "section2" : "section1"}"/>
+          <input type="hidden" name="lessonId" value="lesson1${number}"/><input type="hidden" name="isAssigned" value="${assigned}"/>
+          <button data-testid="teacher-assign-toggle">${assigned ? "Unassign" : "Assign"}</button></form></div>`;
+        return new Response(row(2) + row(1));
+      }
+      if (pathname === `/teacher/${course}/checkpoints` && searchParams.get("unit") === "1") {
+        const rows = [...roster]
+          .map(
+            ([user, display]) =>
+              `<tr><th scope="row">${display}<span>${failure === "other-student" ? "another" : user}</span></th>
+          <td>${responses.has(user) && failure !== "wrong-cell" ? "Correct on first try" : "No checkpoint result"}</td>
+          <td>Correct on first try</td></tr>`,
+          )
+          .join("");
+        return new Response(`<select name="classId"><option value="section1" ${failure === "other-class" ? "" : 'selected=""'}>Synthetic ${course} demo01</option></select>
+          <div aria-label="Checkpoint results"><table><thead><tr><th>Student</th><th><span>1<!-- -->.<!-- -->${failure === "other-lesson" ? 3 : 1} Topic</span></th><th><span>1.2 Later</span></th></tr></thead><tbody>${rows}</tbody></table></div>`);
+      }
     }
     if (
       teacher &&
@@ -87,6 +128,14 @@ function classroom(course = "im3", failure = "") {
       );
     }
     if (teacher) return bad();
+    if (assigned && pathname === `/student/${course}/lesson/module-1-lesson-1`) {
+      const answer = responses.get(name);
+      const saved = `<h2 id="checkpoint-title">Checkpoint complete</h2><p>Your answer: <!-- -->${failure === "wrong-answer" ? "0" : answer}</p>`;
+      const open = '<h2 id="checkpoint-title">Checkpoint</h2><button>Check answer</button>';
+      return new Response(
+        `<section id="checkpoint">${answer && failure !== "missing" ? saved : open}<script>${saved}</script></section>`,
+      );
+    }
     if (pathname === "/student/precalc/lesson/1-1-change-in-tandem") {
       const text = responses.get(name);
       return new Response(
@@ -121,6 +170,25 @@ function classroom(course = "im3", failure = "") {
     await Promise.resolve();
     pending--;
     if (
+      assigned &&
+      pathname === "/api/course-checkpoint" &&
+      headers.get("x-lesson-user") === "id" + name &&
+      body.courseKey === course &&
+      body.lessonSlug === "module-1-lesson-1" &&
+      body.ordinal === 0 &&
+      body.answer === (course === "im1" ? "47" : "4") &&
+      !responses.has(name)
+    ) {
+      responses.set(name, body.answer);
+      return ok({
+        state: {
+          stage: failure === "unsolved" ? "step" : "solved",
+          ordinal: 1,
+          lastAnswer: body.answer,
+        },
+      });
+    }
+    if (
       pathname === "/api/precalc/course/response" &&
       body.phaseId === "abc" &&
       body.response &&
@@ -146,7 +214,7 @@ function classroom(course = "im3", failure = "") {
 }
 
 describe("synthetic classroom rehearsal", () => {
-  it.each(["im3", "precalc"])(
+  it.each(["im1", "im2", "im3", "precalc"])(
     "saves concurrently and checks each %s reload and gradebook row",
     async (course) => {
       const test = classroom(course);
@@ -162,12 +230,38 @@ describe("synthetic classroom rehearsal", () => {
       });
       expect(report.p95SaveMs).toBeGreaterThanOrEqual(0);
       expect(test.peak()).toBe(40);
-      expect(new Set(test.responses.values()).size).toBe(40);
+      expect(test.responses.size).toBe(40);
+      if (course === "im3" || course === "precalc")
+        expect(new Set(test.responses.values()).size).toBe(40);
       expect(JSON.stringify(report)).not.toMatch(/fake-only|temporary-|bm_session|pilot_teacher/);
     },
   );
   it.each([
-    { PILOT_COURSE: "im2" },
+    ["foreign", "assignment"],
+    ["assignment", "assignment"],
+    ["unsolved", "save"],
+    ["missing", "reload"],
+    ["wrong-answer", "reload"],
+    ["other-class", "gradebook"],
+    ["other-student", "gradebook"],
+    ["other-lesson", "gradebook"],
+    ["wrong-cell", "gradebook"],
+  ])("rejects an unconfirmed checkpoint on %s", async (failure, stage) => {
+    const { request } = classroom("im2", failure);
+    const report = await rehearse({ ...env, PILOT_COURSE: "im2", PILOT_SIZE: "1" }, request);
+    expect(report).toMatchObject({ passed: false, failures: { [stage]: 1 } });
+    if (failure === "foreign")
+      expect(request.mock.calls.some(([, options]) => options.body instanceof FormData)).toBe(
+        false,
+      );
+  });
+  it.each([
+    { PILOT_COURSE: "im4" },
+    {
+      PILOT_COURSE: "im1",
+      PILOT_ORIGIN: "https://math.example",
+      PILOT_LIVE_CONFIRM: "https://math.example/im2/demo01/40",
+    },
     { PILOT_RUN_ID: "" },
     { PILOT_TEACHER_USERNAME: "teacher" },
     { PILOT_SIZE: "41" },
