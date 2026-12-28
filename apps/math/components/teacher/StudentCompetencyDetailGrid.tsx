@@ -5,7 +5,7 @@ import { formatSchoolDate, formatSchoolTime } from "@math-platform/app-shell/com
 import { useState } from "react";
 import Link from "next/link";
 import { rosterHref, type RosterFilter } from "./TeacherRosterFilter";
-import { EvidenceRows } from "@math-platform/lesson-renderer/components";
+import { EvidenceRows, useFormReady } from "@math-platform/lesson-renderer/components";
 import { CurriculumReviewDownload } from "./CurriculumReviewDownload";
 import { StepProgress } from "@/components/activities/lesson-1-1/StepProgress";
 import { WrittenReview } from "@/components/activities/lesson-1-1/WrittenReview";
@@ -186,6 +186,7 @@ function IndependentWork({
   cursor,
 }: StudentCompetencyDetailGridProps) {
   const { history = [], nextCursor, studentId } = detail;
+  const ready = useFormReady();
   const [current, setSelected] = useState(
     filter.strand &&
       Object.values(strands).includes(filter.strand) &&
@@ -282,6 +283,7 @@ function IndependentWork({
         <label className="block text-sm font-medium">
           Strand on this page
           <select
+            disabled={!ready}
             className="mt-1 block max-w-full rounded-md border border-border bg-background px-2 py-1.5"
             value={current}
             onChange={(e) => {
@@ -300,6 +302,7 @@ function IndependentWork({
         <label className="block text-sm font-medium">
           Common Core standard
           <select
+            disabled={!ready}
             className="mt-1 block max-w-full rounded-md border border-border bg-background px-2 py-1.5"
             value={active}
             onChange={(e) => setStandard(e.target.value)}

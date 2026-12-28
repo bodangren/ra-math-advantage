@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
+import { render, screen, fireEvent, within } from "@testing-library/react";
 import { expectReportDownload } from "@/__tests__/fixtures/exports/expectReportDownload";
 import { StudentCompetencyDetailGrid } from "@/components/teacher/StudentCompetencyDetailGrid";
 import { reviewChecks } from "@/lib/activities/lesson-review";
@@ -374,6 +375,24 @@ it("shows step progress without history or scores and clears it for another stud
   rerender(<StudentCompetencyDetailGrid detail={createMockDetail({ studentId: "s2" })} />);
   expect(screen.queryByRole("region", { name: "Progress on earlier steps" })).toBeNull();
 });
+
+it.each(["Strand on this page", "Common Core standard"])(
+  "enables %s only when the first selection can filter the evidence",
+  (label) => {
+    const grid = (
+      <StudentCompetencyDetailGrid
+        detail={createMockDetail({ competencies: [] })}
+        core={{ "F-IF.C.7e": "Graph trigonometric functions." }}
+      />
+    );
+    const container = document.createElement("div");
+    container.innerHTML = renderToString(grid);
+    const filter = within(container).getByLabelText(label);
+    expect(filter).toBeDisabled();
+    render(grid, { container, hydrate: true });
+    expect(filter).toBeEnabled();
+  },
+);
 
 it("shows dated evidence even without a whole-standard score and filters by strand", () => {
   const detail = {
