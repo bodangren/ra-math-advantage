@@ -1241,7 +1241,7 @@ The operator read the shared curriculum from `reliable-bullfrog-377` for release
 
 The local [lesson handler](../../../apps/math/convex/precalc/course.ts) used a copy of the published curriculum with the test accounts in memory. It returned 113 links to 112 checks across all 58 topics. Topic 3.13 opens the coordinate check in Topic 3.3. One local submission produced one entry in the teacher report. The next attempt was 2. The check gave no automatic mastery credit or scheduled review. The [written assessment](../../../apps/math/curriculum/precalc/assessment-forms.json) covers negative radii and complex numbers separately.
 
-These reads created no records in Sydney. The checks verify links and delivery logic. The first signed-in class still needs to verify access, saving, reload and the gradebook on the school site.
+These reads created no records in Sydney. The checks verify links and delivery logic. The [class checks](#four-live-classes) later verified access, saving, reload and teacher results on the school site.
 
 ### First synthetic teacher on 28 December
 
@@ -1387,3 +1387,49 @@ On 28 December 2026 the operator ran [the rehearsal script](../../../apps/math/s
 For IM1 and IM2 the teacher checked each student in **Checkpoint results**. For IM3 and AP Precalculus the teacher checked each student's lesson status in the gradebook. The [separate teacher checks](#live-teacher-checks) verified score details. A separate IM3 student saved in 446 ms after the AP run. Reload and teacher verification passed. The [earlier failures](#worker-capacity-on-28-december) occurred on the previous version.
 
 **Stage B sign-off.** Codex, release operator, 28 December 2026. IM3 and AP Precalculus passed on the same site. IM1 and IM2 also passed. P8 follows `f8d79789e` and uses the [same workspace gates](#p4-live-release-verification-on-28-december). The export and deletion tests used local synthetic records. No operator removed school data. The [data note](./data-note.md) lists the open school decisions. This rehearsal does not authorize use of real records.
+
+### Repository visibility on 28 December
+
+GitHub reports a public personal repository with default branch `master` at `aabd3e6b7`. The local branch was 1,247 commits ahead at `8eb970ecf` when this check began. The local math workflow paths use `apps/math`. The remote sample used the old Integrated Math 3 path.
+
+All five workflows use `ubuntu-latest`.
+
+- `ci.yml` has up to 28 jobs. They include 20 package checks, one boundary check, two app checks, one end-to-end check and four app matrix entries. It runs on pushes to `master` or `main`, on pull requests and on manual dispatch. It ignores changes to `.gitignore` alone.
+- `jsdoc-typed-params.yml` has one job. It checks selected math paths, shared packages, the guard script and its workflow. It uses the same branch, pull request and manual triggers with path filters for pushes and pull requests.
+- `scale-benchmarks.yml` has one job on Monday at 06:00 UTC or on manual dispatch. Each of the two deploy workflows has one manual job.
+
+The reviewer used `gh run list` and the job times for each run. The calculation rounds each job up to the next full minute. It includes failed jobs and time spent on cancelled jobs. It excludes skipped jobs and ten cancelled entries with no positive elapsed time. All runs had one attempt. [Run 51519249178](https://github.com/bodangren/ra-math-advantage/actions/runs/51519249178) took 577 seconds of wall time. Its 28 jobs totalled 47 rounded minutes. The public billing API recorded zero billable milliseconds.
+
+- 28 November through 27 December UTC, 30 full days. The five matrix runs used 42, 43, 44, 47 and 48 minutes. The mean was 44.8 minutes. The median wall time was 8 minutes 6 seconds. Two guard runs and four benchmark runs added one minute each. Total estimated use was 230 minutes ($1.38) at private Linux rates.
+- 1 through 30 November UTC. The 46 matrix runs used 1,037 minutes. The 18 guard runs and two benchmark runs added 20 minutes. Total estimated use was 1,057 minutes ($6.34). The 44 failed matrices skipped 198 jobs. Each cancelled run used 21 minutes.
+- November volume at the recent mean, keeping the two cancellations. The estimate is 44 × 44.8 + 42 + 18 + 2 = 2,033.2 Linux minutes ($12.20).
+
+[GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) gives a personal GitHub Free account $12 of shared monthly compute. GitHub Pro includes $18. At the [Linux rate](https://docs.github.com/en/billing/reference/actions-runner-pricing) of $0.006 per rounded job minute, these cover 2,000 and 3,000 minutes respectively if the full amounts are available. Standard public runners remain free.
+
+The repository remains public under T9.2a. Both historical samples fit $12, but the busy-month estimate exceeds it. The account API did not return the plan. Other compute use is unknown. Neither sample contains a successful matrix. The [private Ubuntu runner](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) has two cores and 8 GB of memory. The public runner has four cores and 16 GB. Private runtimes can differ. No manual deployment, rerun, pull request or storage costs are included in this estimate.
+
+The current tree contains 214 PDFs. Each of the two IM2 worksheet folders under the app public directories contains 96. Another public folder contains 18. Four generated packets are under `output/pdf`. No tracked PDF remains under an app's source curriculum directory. The original inventory under T9.1 predates the move. Git history is unchanged.
+
+### Signed class rehearsal on 28 December
+
+**Release operator** Codex, 28 December 2026. The operator verified [the school login](https://hsmath.reading-advantage.com/auth/login) on one Mac over a direct connection. Chrome verified the login page. Node 24 used the forms and application endpoints for the [teacher and student checks](#live-teacher-checks) and [40-student classes](#four-live-classes). No school VPN was available. The operator did not test school devices or the school network.
+
+| Check | IM1 | IM2 | IM3 | AP Precalculus |
+| --- | --- | --- | --- | --- |
+| The teacher signed in and created a class. | Pass | Pass | Pass | Pass |
+| The teacher created an account and assigned the first lesson or topic. | Pass | Pass | Pass | Pass |
+| The student signed in and saw the assignment. | Pass | Pass | Pass | Pass |
+| The student submitted work and reloaded the saved answer. | Pass | Pass | Pass | Pass |
+| The teacher verified the class result and score. | Pass | Pass | Pass | Pass |
+| The teacher reset the password. The student signed in again. | Pass | Pass | Pass | Pass |
+
+The tested code was `da62dcca86e9fd1dbcc0fdfe49f8d580dbe4d5ae`. Daniel must supply the privacy terms and retention rule. He must authorize real records and the first real class. The school must verify network access. The [glossary review](./glossary-review.csv) contains 1,236 entries for language review.
+
+### Release scope for acceptance
+
+P9 follows `367d19c5a`. The operator compared `da62dcca8` with `7005d6902` using `git diff --name-only`. Only Measure records and the IM2 inventory test at `a226c1f5d` changed. The [release checks](#p4-live-release-verification-on-28-december) cover the 14 workspaces, including that correction. The P9 checkpoint and plan update change only records. Compare the final review commit with the release before acceptance.
+
+- The base track supplied the IM3 move, course data, routes and themes. Keep the current sign-in system for this pilot. The two Convex Auth v2 phases remain separate.
+- The school site serves all 299 lessons and topics. The AP Precalculus import includes practice, grades, lesson data and tests. The IM1 and IM2 paths use their own checkpoint results. Reuse the pilot checks in the course tracks. Verify the remaining course contracts before retiring the original apps.
+- The deployment track supplied the school target, build checks and release procedure. The other apps, old resources and the general release process remain separate. The operator changed no Business Math resources.
+- The pilot uses the existing course graph. The [Common Core review](#common-core-evidence-on-28-december) does not approve the draft curriculum links. A school comparison still requires matched Integrated Math MAP Growth results. No real results were available.
