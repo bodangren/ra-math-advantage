@@ -1,5 +1,6 @@
 import { expect, it, vi, afterEach } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { GLOSSARY } from "@/lib/study/glossary";
 import { FlashcardsPageClient } from "@/app/student/[course]/study/flashcards/FlashcardsPageClient";
 import { ReviewPageClient } from "@/app/student/[course]/study/review/ReviewPageClient";
@@ -329,6 +330,22 @@ it("saves each Module 3 term once and then sends the six-card summary", async ()
     moduleNumber: 3,
     results: { itemsSeen: 6, itemsCorrect: 5, itemsIncorrect: 1 },
   });
+});
+
+it.each([
+  ["flashcards", FlashcardsPageClient],
+  ["matching", MatchingPageClient],
+  ["speed round", SpeedRoundPageClient],
+] as const)("enables %s controls only when they can accept a click", (_, Page) => {
+  const page = <Page userId={userId} allTerms={GLOSSARY} moduleNumbers={[1]} />;
+  const preview = document.createElement("div");
+  preview.innerHTML = renderToString(page);
+  const buttons = preview.querySelectorAll("button");
+  expect(buttons.length).toBeGreaterThanOrEqual(3);
+  buttons.forEach((button) => expect(button).toBeDisabled());
+  render(page);
+  expect(screen.getByRole("button", { name: /Start / })).toBeEnabled();
+  expect(screen.getByRole("button", { name: /All Modules/ })).toBeEnabled();
 });
 
 it.each([
