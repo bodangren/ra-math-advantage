@@ -3550,6 +3550,7 @@ test("review IM2 checkpoints by date without awarding standards or placement", a
   await page.getByRole("button", { name: "Student progress", exact: true }).click();
   await page.getByText("Review IM2 checkpoints", { exact: true }).click({ timeout: 2000 });
   const panel = page.locator("#im2-review");
+  assert.match(await panel.innerText(), /Checkpoint results.*Export this module/);
   const rows = panel.getByLabel("IM2 checkpoint rows");
   const results = panel.locator("#im2-list");
   const message = panel.getByRole("status");
@@ -3881,6 +3882,7 @@ test("review IM1 practice without backdating help or giving credit for correctio
   await page.getByRole("button", { name: "Student progress", exact: true }).click();
   await page.getByText("Review IM1 practice", { exact: true }).click({ timeout: 2000 });
   const panel = page.locator("#im1-review");
+  assert.match(await panel.innerText(), /Checkpoint results.*Export this module/);
   const rows = panel.getByLabel("IM1 practice rows");
   const results = panel.locator("#im1-list");
   const message = panel.getByRole("status");
