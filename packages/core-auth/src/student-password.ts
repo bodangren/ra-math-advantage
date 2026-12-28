@@ -13,6 +13,7 @@ type ResetFields = {
 export async function resetStudentPasswordResponse(
   request: Request,
   save: (fields: ResetFields) => Promise<boolean>,
+  derive = hashPassword,
 ): Promise<Response> {
   const headers = { "Cache-Control": "no-store" };
   const fail = (status: number) =>
@@ -37,7 +38,7 @@ export async function resetStudentPasswordResponse(
   try {
     const password = generateRandomPassword();
     const passwordSalt = generatePasswordSalt();
-    const passwordHash = await hashPassword(password, passwordSalt, PASSWORD_HASH_ITERATIONS);
+    const passwordHash = await derive(password, passwordSalt, PASSWORD_HASH_ITERATIONS);
     const saved = await save({
       studentId,
       ...(classId ? { classId } : {}),

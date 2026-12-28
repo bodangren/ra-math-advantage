@@ -7,8 +7,8 @@ import {
   PASSWORD_HASH_ITERATIONS,
   generatePasswordSalt,
   generateRandomPassword,
-  hashPassword,
 } from "@math-platform/core-auth";
+import { hashPasswords } from "@/lib/auth/passwords";
 import { requireTeacherRequestClaims } from "@/lib/auth/server";
 import { fetchInternalMutation, fetchInternalQuery, internal } from "@/lib/convex/server";
 
@@ -61,20 +61,22 @@ function error(message: string, status: number) {
   return Response.json({ error: message }, { status, headers: { "Cache-Control": "no-store" } });
 }
 
-async function newAccount(username: string, displayName: string) {
-  const password = generateRandomPassword();
-  const passwordSalt = generatePasswordSalt();
-  const passwordHash = await hashPassword(password, passwordSalt, PASSWORD_HASH_ITERATIONS);
-  return {
-    details: { username, password },
+async function newAccounts(usernames: string[], displayName?: string) {
+  const inputs = usernames.map(() => ({
+    password: generateRandomPassword(),
+    salt: generatePasswordSalt(),
+  }));
+  const hashes = await hashPasswords(inputs);
+  return usernames.map((username, index) => ({
+    details: { username, password: inputs[index].password },
     student: {
-      displayName,
+      displayName: displayName ?? username,
       preferredUsername: username,
-      passwordSalt,
-      passwordHash,
+      passwordSalt: inputs[index].salt,
+      passwordHash: hashes[index],
       passwordHashIterations: PASSWORD_HASH_ITERATIONS,
     },
-  };
+  }));
 }
 
 export async function POST(request: Request) {
@@ -138,9 +140,7 @@ export async function POST(request: Request) {
     if (data.action === "bulk") {
       const parsed = parseStudentAliases(data.roster, data.format);
       if (!parsed.ok) return error(parsed.error, 400);
-      const accounts = await Promise.all(
-        parsed.usernames.map((username) => newAccount(username, username)),
-      );
+      const accounts = await newAccounts(parsed.usernames);
       const created = await fetchInternalMutation(internal.auth.bulkCreateStudentAccounts, {
         teacherProfileId,
         classId: data.classId,
@@ -158,7 +158,7 @@ export async function POST(request: Request) {
         { headers: { "Cache-Control": "no-store" } },
       );
     }
-    const { details, student } = await newAccount(data.username, data.displayName);
+    const [{ details, student }] = await newAccounts([data.username], data.displayName);
     const created = await fetchInternalMutation(internal.auth.createStudentAccount, {
       teacherProfileId,
       classId: data.classId,

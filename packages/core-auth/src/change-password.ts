@@ -12,6 +12,7 @@ export async function changePasswordResponse<T extends VerifiedCredential>(
     fields: Pick<T, "passwordSalt" | "passwordHash" | "passwordHashIterations">,
   ) => Promise<unknown>,
   maxLength?: number,
+  operations = { verifyPassword, hashPassword },
 ): Promise<Response> {
   const headers = { "Cache-Control": "no-store" };
   const fail = (status: number, error: string) => Response.json({ error }, { status, headers });
@@ -61,7 +62,7 @@ export async function changePasswordResponse<T extends VerifiedCredential>(
     )
       return fail(403, "Could not verify your account.");
 
-    const valid = await verifyPassword(body.currentPassword, {
+    const valid = await operations.verifyPassword(body.currentPassword, {
       salt: credential.passwordSalt,
       iterations: credential.passwordHashIterations,
       passwordHash: credential.passwordHash,
@@ -70,7 +71,11 @@ export async function changePasswordResponse<T extends VerifiedCredential>(
     const passwordSalt = generatePasswordSalt();
     const result = await save(credential, {
       passwordSalt,
-      passwordHash: await hashPassword(body.newPassword, passwordSalt, PASSWORD_HASH_ITERATIONS),
+      passwordHash: await operations.hashPassword(
+        body.newPassword,
+        passwordSalt,
+        PASSWORD_HASH_ITERATIONS,
+      ),
       passwordHashIterations: PASSWORD_HASH_ITERATIONS,
     });
     if (

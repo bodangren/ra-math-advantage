@@ -7,8 +7,8 @@ import {
   SESSION_TTL_SECONDS,
   getAuthJwtSecret,
   signSessionToken,
-  verifyPassword,
 } from "@math-platform/core-auth";
+import { verifyPassword } from "@/lib/auth/passwords";
 import { formatRetryAfter } from "@math-platform/rate-limiter";
 import { z } from "zod";
 import { fetchInternalMutation, fetchInternalQuery, internal } from "@/lib/convex/server";

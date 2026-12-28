@@ -33,6 +33,7 @@ import type * as misconceptionState from "../misconceptionState.js";
 import type * as objectiveProficiency from "../objectiveProficiency.js";
 import type * as parent_links from "../parent/links.js";
 import type * as parent_visualization from "../parent/visualization.js";
+import type * as passwords from "../passwords.js";
 import type * as placement from "../placement.js";
 import type * as practice_submission from "../practice_submission.js";
 import type * as precalc_activities from "../precalc/activities.js";
@@ -284,6 +285,7 @@ declare const fullApi: ApiFromModules<{
   objectiveProficiency: typeof objectiveProficiency;
   "parent/links": typeof parent_links;
   "parent/visualization": typeof parent_visualization;
+  passwords: typeof passwords;
   placement: typeof placement;
   practice_submission: typeof practice_submission;
   "precalc/activities": typeof precalc_activities;
