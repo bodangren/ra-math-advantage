@@ -2,6 +2,7 @@
 
 import { useCallback, useId, useRef, useState } from "react";
 import { CheckCircle2, Loader2, SkipForward } from "lucide-react";
+import { useFormReady } from "@/components/student/AnswerFields";
 import { Button } from "@/components/ui/button";
 import { completePhaseRequest, skipPhaseRequest } from "@/lib/phase-completion/client";
 import { cn } from "@/lib/utils";
@@ -43,6 +44,7 @@ export function PhaseCompleteButton({
   phaseType,
   onStatusChange,
 }: PhaseCompleteButtonProps) {
+  const ready = useFormReady();
   const [status, setStatus] = useState<ProgressStatus>(initialStatus);
   const [isCompleting, setIsCompleting] = useState(false);
   const [isSkipping, setIsSkipping] = useState(false);
@@ -56,7 +58,7 @@ export function PhaseCompleteButton({
   const isCompleted = status === "completed";
   const isSkipped = status === "skipped";
   const canSkip = phaseType && isSkippable(phaseType);
-  const isDisabled = disabled || isCompleting || isSkipping || isCompleted || isSkipped;
+  const isDisabled = !ready || disabled || isCompleting || isSkipping || isCompleted || isSkipped;
   const isCompletionDisabled = isDisabled || activityIncomplete;
   const instructionId = useId();
   const needsActivity = activityIncomplete && !isDisabled;

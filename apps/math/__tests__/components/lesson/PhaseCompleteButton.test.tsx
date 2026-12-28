@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { PhaseCompleteButton } from "@/components/lesson/PhaseCompleteButton";
 import type { CompletePhaseResponse, SkipPhaseResponse } from "@/types/api";
 
@@ -25,6 +26,16 @@ describe("PhaseCompleteButton", () => {
   });
 
   describe("rendering", () => {
+    it.each(["Mark Complete", "Skip"])("enables %s only after hydration", (name) => {
+      const phase = <PhaseCompleteButton lessonId="lesson-1" phaseNumber={1} phaseType="explore" />;
+      const container = document.createElement("div");
+      container.innerHTML = renderToString(phase);
+      const button = within(container).getByRole("button", { name });
+      expect(button).toBeDisabled();
+      render(phase, { container, hydrate: true });
+      expect(button).toBeEnabled();
+    });
+
     it("renders a Mark Complete button by default", () => {
       render(<PhaseCompleteButton lessonId="lesson-1" phaseNumber={1} />);
       expect(screen.getByRole("button", { name: /mark complete/i })).toBeInTheDocument();
