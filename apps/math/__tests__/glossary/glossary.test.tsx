@@ -83,7 +83,7 @@ it("shows the definition and unchecked Chinese term in the lesson and search res
 });
 it("exports every term to the review file exactly once", () => {
   const file = readFileSync(
-    "../../measure/tracks/math-pilot-fastlane_20261126/glossary-review.csv",
+    "../../measure/archive/math-pilot-fastlane_20261126/glossary-review.csv",
     "utf8",
   );
   const quote = (s: string) => '"' + s.replaceAll('"', '""') + '"';

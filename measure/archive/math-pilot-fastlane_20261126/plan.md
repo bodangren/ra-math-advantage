@@ -44,9 +44,9 @@ Repeat the RSC marker check for each deploy. Do not invite real students before 
 The orchestrator sets these environment variables for role-gates:
 
 ```bash
-export PROJECT_LINT='bash measure/tracks/math-pilot-fastlane_20261126/gates.sh lint green'
-export PROJECT_CHECKS='bash measure/tracks/math-pilot-fastlane_20261126/gates.sh checks-all green'
-export PROJECT_TESTS='bash measure/tracks/math-pilot-fastlane_20261126/gates.sh test green'
+export PROJECT_LINT='bash measure/archive/math-pilot-fastlane_20261126/gates.sh lint green'
+export PROJECT_CHECKS='bash measure/archive/math-pilot-fastlane_20261126/gates.sh checks-all green'
+export PROJECT_TESTS='bash measure/archive/math-pilot-fastlane_20261126/gates.sh test green'
 ```
 
 Set `RED_TEST_COMMAND` and `GREEN_TEST_COMMAND` to the task's targeted test commands.
@@ -581,3 +581,7 @@ Do not run final acceptance. The light lane does not require it.
 After acceptance, closeout archives the track and updates the registry. Retain any human-gated items with their owners.
 Record the pulled scope and remaining work for the original base, Precalculus, and deployment tracks. Do not repeat completed work.
 The orchestrator follows the closeout sync rule in `AGENTS.md`.
+
+### Closeout on 28 December 2026
+
+The [independent review](./evidence.md#independent-phase-acceptance) passed at `31ee28b72`. The [scope record](./evidence.md#release-scope-for-acceptance) identifies the work for the other tracks. Daniel owns T8.3a and T9.3a. Keep real records out of this pilot until he approves those steps.

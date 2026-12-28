@@ -8,6 +8,8 @@ Audit on 15 December 2026 · Updated on 28 December 2026 · Graph Node Practice 
 
 A student can complete the square correctly and still omit the imaginary unit. The system should check the imaginary unit in that case. It should preserve evidence for completing the square. A final answer alone often cannot distinguish these errors.
 
+The [school release](../../archive/math-pilot-fastlane_20261126/evidence.md#four-live-classes) now serves all four courses. The synthetic classes passed. Earlier audit entries describe the app at the time of each check.
+
 ## Implementation after the audit
 
 ### IM3 reference angles on 28 December
@@ -16,7 +18,7 @@ The [teacher report](../../../outputs/hs-curriculum-review.html#prerequisites-84
 
 IM3 Lesson 9.2 Examples 6, 10 and 11 require both the reference angle and the signed cosine. Check row 1005 for an error in the angle. A sign error alone calls for the sign of the horizontal coordinate. For a magnitude error, check the cosine ratio in the reference triangle. The reference angle gives component evidence for F-TF.A.3. It does not establish mastery.
 
-The independent practice set uses a new tangent problem. Check the positive coterminal angle and quadrant, reference angle, magnitude and sign separately. A student can start with this problem. A student who missed only the sign can correct it immediately. The [local checks](../math-pilot-fastlane_20261126/evidence.md#im3-reference-angle-practice-on-28-december) include a synthetic student and teacher. No graph change activates automatic placement.
+The independent practice set uses a new tangent problem. Check the positive coterminal angle and quadrant, reference angle, magnitude and sign separately. A student can start with this problem. A student who missed only the sign can correct it immediately. The [local checks](../../archive/math-pilot-fastlane_20261126/evidence.md#im3-reference-angle-practice-on-28-december) include a synthetic student and teacher. No graph change activates automatic placement.
 
 ### AP classroom evidence on 28 December
 
@@ -561,7 +563,7 @@ Use the [combined objective worksheets](#independent-work-for-combined-objective
 
 ### School release on 22 December
 
-The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) covers IM3 first and AP Precalculus second. IM1 and IM2 still require separate imports. The workspace has four separate apps. It lacks the unified `apps/math` release target. The [deployment runbook](../math-pilot-fastlane_20261126/deploy-runbook.md) still lists the production backend, Worker and domain as pending. The four high school apps now use local or system fonts. Verify the same behavior after deployment.
+The [pilot plan](../../archive/math-pilot-fastlane_20261126/spec.md#stages-and-risks) covers IM3 first and AP Precalculus second. IM1 and IM2 still require separate imports. The workspace has four separate apps. It lacks the unified `apps/math` release target. The [deployment runbook](../../archive/math-pilot-fastlane_20261126/deploy-runbook.md) still lists the production backend, Worker and domain as pending. The four high school apps now use local or system fonts. Verify the same behavior after deployment.
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
@@ -1842,7 +1844,7 @@ We tested Guided Example 3 without a graph. The first answer gave 7/8. We simula
 
 **Compare the two skills.** A shared standard can link different operations. For example, the proposal for A-CED.A.1 links a worked ratio example in IM1 Lesson 1.6 to an exponential equation with a common base in IM2 Lesson 10.7. Check the equation separately. The ratio example gives no evidence that a student can solve that equation.
 
-We ran the [proposal command](../../../scripts/generate-cross-course-edges.ts) with a new review directory at `7f9fea6fc`. All proposed endpoints exist. The saved graph stayed unchanged. Compare the two endpoint identifiers before using the [earlier move review](../math-pilot-fastlane_20261126/evidence.md).
+We ran the [proposal command](../../../scripts/generate-cross-course-edges.ts) with a new review directory at `7f9fea6fc`. All proposed endpoints exist. The saved graph stayed unchanged. Compare the two endpoint identifiers before using the [earlier move review](../../archive/math-pilot-fastlane_20261126/evidence.md).
 
 | Check | Result |
 | --- | ---: |
@@ -1981,7 +1983,7 @@ The local rehearsal used an administrator, a teacher and a student with test acc
 3. The student entered 7. The teacher saw the original score and the new score of 1 of 1 after reload.
 4. The online correction left **Method needs more work** open. Recording **Correct without help** on the second paper check cleared the reminder. The history and export kept both observations.
 
-The paper task checks the product of powers, a power of a power and a power of a product. Check the three methods separately. The rehearsal used simulated paper observations. The [pilot](../math-pilot-fastlane_20261126/spec.md) still requires school verification.
+The paper task checks the product of powers, a power of a power and a power of a product. Check the three methods separately. The rehearsal used simulated paper observations. The [pilot](../../archive/math-pilot-fastlane_20261126/spec.md) still requires school verification.
 
 **Resume an assignment.** IM2 gives unfinished work priority over an untouched lesson. In local Chrome, **Continue** restored the error in Lesson 1.5 at 9 of 10 phases. It also restored the follow-up without another submission. After the correction, the dashboard offered Lesson 1.1. The teacher retained both scores.
 
@@ -2631,7 +2633,7 @@ Open **Scores by standard** on the IM3 teacher dashboard. Select the student. Un
 
 All 128 report tests passed. The IM3 suite passed 8,595 tests and skipped five existing tests. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy. The tests used local demonstration accounts. School sign-in, published lessons and matched MAP Growth results still need verification.
 
-**Release records.** The [pilot](../math-pilot-fastlane_20261126/plan.md#gate-commands) needs the original workspace logs and exit records. The [dependency plan](../dependency-refresh_20261121/plan.md) identifies Linux checkout `/home/daniebo/Desktop/ra-math-advantage` and D2 acceptance at `be64041e`. Look for `measure/runs/dependency-refresh_20261121/gates/d2-green` in that checkout or its backup. The current checkout and Git history lack the raw records. The 23 December search of accessible Google Drive names found no matching project backup, D2 folder, workspace logs or exit files. A new comparison requires approval to change the pilot plan.
+**Release records.** The [pilot](../../archive/math-pilot-fastlane_20261126/plan.md#gate-commands) needs the original workspace logs and exit records. The [dependency plan](../dependency-refresh_20261121/plan.md) identifies Linux checkout `/home/daniebo/Desktop/ra-math-advantage` and D2 acceptance at `be64041e`. Look for `measure/runs/dependency-refresh_20261121/gates/d2-green` in that checkout or its backup. The current checkout and Git history lack the raw records. The 23 December search of accessible Google Drive names found no matching project backup, D2 folder, workspace logs or exit files. A new comparison requires approval to change the pilot plan.
 
 The 27 December check found no copy of the D2 folder or workspace exit records in the local Git history or the accessible Google Drive file names. The successful local app tests do not replace the required records.
 
@@ -2728,7 +2730,7 @@ The other 40 records had 332 matches from shared words. A conjecture in Lesson 1
 
 The IM1 draft inventory also retains six rejected records without a source. Five repeat other examples. The [sixth record](./im1-lesson75-capabilities-review.md) concerns optimization. The worksheet asks for feasible solutions. It gives no objective to optimize. Keep all six records inactive. A missing source for these records gives no evidence of a student weakness.
 
-The [pilot checks](../math-pilot-fastlane_20261126/evidence.md#standards-and-course-path-rehearsal-on-23-december) explain the scope of the comparison. These proposals change no grade, strand result or MAP Growth comparison.
+The [pilot checks](../../archive/math-pilot-fastlane_20261126/evidence.md#standards-and-course-path-rehearsal-on-23-december) explain the scope of the comparison. These proposals change no grade, strand result or MAP Growth comparison.
 
 ### Check the saved course graphs on 26 December
 
@@ -2994,7 +2996,7 @@ Only 397 skill pairs occur in both lists. The new list omits 204 stored pairs an
 
 **Another proposed match.** A student can calculate the midpoint of a segment and still need help with a perpendicular bisector. Check the equal distances and the equation separately. A correct midpoint alone cannot establish the second skill.
 
-The [pilot check](../math-pilot-fastlane_20261126/evidence.md#im3-move-checks-on-23-december) shows why the generated identifiers cannot replace the existing ones. Commit `32d67fb7e` protects the saved file during regeneration. Commit `72b9803d5` checks the direct skills in all four projection files. IM1 has 291 activity rows. IM3 has 211 and AP Precalculus has 181. The separate 51 IM3 Module 1 rows also reference skills. IM2 has an empty projection. Its 96 lesson checkpoints remain separate.
+The [pilot check](../../archive/math-pilot-fastlane_20261126/evidence.md#im3-move-checks-on-23-december) shows why the generated identifiers cannot replace the existing ones. Commit `32d67fb7e` protects the saved file during regeneration. Commit `72b9803d5` checks the direct skills in all four projection files. IM1 has 291 activity rows. IM3 has 211 and AP Precalculus has 181. The separate 51 IM3 Module 1 rows also reference skills. IM2 has an empty projection. Its 96 lesson checkpoints remain separate.
 
 ### IM3 scores and lesson responses on 23 December
 
@@ -3002,15 +3004,15 @@ The [pilot check](../math-pilot-fastlane_20261126/evidence.md#im3-move-checks-on
 
 **To check an answer**, select the lesson status in the gradebook. The link uses the student and lesson identifiers. The old link used a column number. The response page could open without displaying the answers for that lesson.
 
-The [local browser checks](../math-pilot-fastlane_20261126/evidence.md#signed-in-im3-checks-on-23-december) covered the keyboard path to a standard and the response panel in Unit 5. The demonstration accounts do not verify school enrollment, grade history or the other three courses. No scores or placement rules changed.
+The [local browser checks](../../archive/math-pilot-fastlane_20261126/evidence.md#signed-in-im3-checks-on-23-december) covered the keyboard path to a standard and the response panel in Unit 5. The demonstration accounts do not verify school enrollment, grade history or the other three courses. No scores or placement rules changed.
 
 ### IM3 pilot checks on 23 December
 
-The [first local pilot phase](../math-pilot-fastlane_20261126/evidence.md#p1-results-on-23-december) passed at checkpoint `b5990865a`. The checks covered all 52 IM3 lesson seeds. The build passed. The test runner reported 8,565 passes and five existing skips. The type check passed before the first build. These checks used an isolated copy with the locked packages.
+The [first local pilot phase](../../archive/math-pilot-fastlane_20261126/evidence.md#p1-results-on-23-december) passed at checkpoint `b5990865a`. The checks covered all 52 IM3 lesson seeds. The build passed. The test runner reported 8,565 passes and five existing skips. The type check passed before the first build. These checks used an isolated copy with the locked packages.
 
-The [local server and public page checks](../math-pilot-fastlane_20261126/evidence.md#im3-move-checks-on-23-december) now run with the locked tools and installed Chrome. After the server repair, 8,567 tests passed and five skipped. After the contrast repair, 56 focused tests passed. The home, login and password reset pages passed the automated checks for critical and serious accessibility issues. Seven signed-in checks lacked test account settings.
+The [local server and public page checks](../../archive/math-pilot-fastlane_20261126/evidence.md#im3-move-checks-on-23-december) now run with the locked tools and installed Chrome. After the server repair, 8,567 tests passed and five skipped. After the contrast repair, 56 focused tests passed. The home, login and password reset pages passed the automated checks for critical and serious accessibility issues. Seven signed-in checks lacked test account settings.
 
-The school still needs one app, the course imports and live checks with both roles. Two shared package tests use the current IM3 path. The [pilot plan](../math-pilot-fastlane_20261126/plan.md#gate-commands) requires comparison logs for those packages. The local D2 records contain only summaries. Keep school access, placement and credit transfer open for verification.
+The school still needs one app, the course imports and live checks with both roles. Two shared package tests use the current IM3 path. The [pilot plan](../../archive/math-pilot-fastlane_20261126/plan.md#gate-commands) requires comparison logs for those packages. The local D2 records contain only summaries. Keep school access, placement and credit transfer open for verification.
 
 ### IM3 shared answers after an error on 23 December
 
@@ -6441,7 +6443,7 @@ I counted an objective as direct only if at least one placement has status `dire
 
 For HSA-REI.C.7, ask the student to solve a linear and quadratic system by graphing and by algebra. Each IM2 Lesson 12.7 worked example shows part of the method. The school objective still matches. Use the independent paper to check both methods and both ordered pairs. The Mastery Advantage candidate `839f814` now has 1,636 direct links and 2,008 component links including examples. The graph, approval decisions and released copies did not change. All 104 tests and the structure check passed twice.
 
-The [student test](../math-pilot-fastlane_20261126/evidence.md#saved-checkpoint-practice-on-28-december) covered 14 matched questions. The eight new links check endpoints, coordinates, elimination, group percentages, rounding limits, translation, conditional probability and powers in an expansion. The practice link does not change the source of the saved review. Check the answer before inferring a weakness. For IM1 Lesson 7.4, type the least positive multipliers in the app. Accept other valid cancelling pairs on paper. For IM2 Lesson 7.7, the eight swimmers who do not run give 8/20, or 2/5. This choice checks the numerator.
+The [student test](../../archive/math-pilot-fastlane_20261126/evidence.md#saved-checkpoint-practice-on-28-december) covered 14 matched questions. The eight new links check endpoints, coordinates, elimination, group percentages, rounding limits, translation, conditional probability and powers in an expansion. The practice link does not change the source of the saved review. Check the answer before inferring a weakness. For IM1 Lesson 7.4, type the least positive multipliers in the app. Accept other valid cancelling pairs on paper. For IM2 Lesson 7.7, the eight swimmers who do not run give 8/20, or 2/5. This choice checks the numerator.
 
 All nine teacher report checks passed. They included the 139 prerequisite links, the IM2 standard and the four instructional areas for each of the three course tests. No real student data was used.
 
@@ -6449,7 +6451,7 @@ All nine teacher report checks passed. They included the 139 prerequisite links,
 
 The teacher report identifies 141 optional exercises for 139 prerequisite links. The two counts differ because two links have two exercises. Commit `251d6b14e` connects 62 IM1 exercises, 23 IM2 exercises, 34 IM3 exercises and 22 AP exercises to saved checks. The other 35 optional exercises have no match in this list. They retain their local review. A missed retry suggests practice. It does not establish a skill deficit or grant credit.
 
-The IM2 substitution check in Lesson 9.5 uses the task from Lesson 9.4. The polynomial check in Lesson 11.3 uses the task from Lesson 11.2. Keep the original tab open in each case. The three AP exercises with an IM3 target in the graph use AP checks instead. Use row 879 for excluded inputs and zeros, row 904 for inverse functions and row 911 for unit circle values. The [browser test](../math-pilot-fastlane_20261126/evidence.md#saved-practice-after-a-retry-on-28-december) checked these destinations with AP enrollment alone.
+The IM2 substitution check in Lesson 9.5 uses the task from Lesson 9.4. The polynomial check in Lesson 11.3 uses the task from Lesson 11.2. Keep the original tab open in each case. The three AP exercises with an IM3 target in the graph use AP checks instead. Use row 879 for excluded inputs and zeros, row 904 for inverse functions and row 911 for unit circle values. The [browser test](../../archive/math-pilot-fastlane_20261126/evidence.md#saved-practice-after-a-retry-on-28-december) checked these destinations with AP enrollment alone.
 
 ### Older results and course checks on 28 December
 
@@ -6457,7 +6459,7 @@ Open **Prerequisite checks** in the student report. Use **Steps to review** to f
 
 Use **Check standard** on a scored or unscored IM1 or IM2 row. For F-IF.B.4, compare the temperature graph in IM1 Lesson 3.4 with the height model in IM2 Lesson 12.1. The student must interpret the features in context. A link to the same code does not transfer a score. Use **All Common Core checks** for a review without a matching score row.
 
-The [local teacher checks](../math-pilot-fastlane_20261126/evidence.md#teacher-reports-on-28-december) covered all 417 prerequisite steps and all 120 IM1 and IM2 reviews. Commits `afd9d3973` and `c6dad5ca6` did not change any graph approval or student mastery rule.
+The [local teacher checks](../../archive/math-pilot-fastlane_20261126/evidence.md#teacher-reports-on-28-december) covered all 417 prerequisite steps and all 120 IM1 and IM2 reviews. Commits `afd9d3973` and `c6dad5ca6` did not change any graph approval or student mastery rule.
 
 ### Compare a group without closing a student review on 28 December
 
@@ -6469,7 +6471,7 @@ The [local teacher checks](../math-pilot-fastlane_20261126/evidence.md#teacher-r
 
 Commit `c5f6b4580` matches the report overview to Mastery Advantage candidate `839f814`. The graph has 139 prerequisites and 286 optional skill supports. The 385 IM3 Independent assignments include 201 original and 184 optional questions. They all have matching placements. The independent question bank includes 58 draft skills first taught in IM3. These counts do not approve a draft link or establish student mastery.
 
-The [local check](../math-pilot-fastlane_20261126/evidence.md#practice-and-teacher-exports-on-28-december) used synthetic data. A separate test matched three anonymous IM2 Functions records across tabs. It verified the calculation and the separate controls to clear entries. No school correlation was calculated.
+The [local check](../../archive/math-pilot-fastlane_20261126/evidence.md#practice-and-teacher-exports-on-28-december) used synthetic data. A separate test matched three anonymous IM2 Functions records across tabs. It verified the calculation and the separate controls to clear entries. No school correlation was calculated.
 
 ### Check a graph against a student's entries on 28 December
 
@@ -6481,7 +6483,7 @@ Use **Try together** to compare the graph with the student’s work. A student c
 | IM3 7.4, Example 1 | A point cannot be on the vertical asymptote of this function. Check the input and the asymptote. Check the table values on both branches. |
 | IM3 9.4, Example 3 | Enter the five points in any order. Compare the spacing with a quarter of the period. The mean height of two points half a period apart is the midline. Check the starting point and the direction of the curve. |
 
-The student can change one entry before submitting. These hints do not change **Try alone**. Check independent work before you record mastery. The [local test](../math-pilot-fastlane_20261126/evidence.md#course-selection-and-im3-graphs-on-28-december) used the same server, grade and saved response format.
+The student can change one entry before submitting. These hints do not change **Try alone**. Check independent work before you record mastery. The [local test](../../archive/math-pilot-fastlane_20261126/evidence.md#course-selection-and-im3-graphs-on-28-december) used the same server, grade and saved response format.
 
 The [three source items](#three-im3-worksheet-graphs-on-28-december) now have separate scored questions. Lesson 1.2 Examples 4 and 5 check estimates and calculator use. They do not prove manual point placement.
 
@@ -6519,7 +6521,7 @@ Open **My skills** or **Prerequisite practice** in the current course. **Saved s
 
 **Teacher review.** In **Independent practice by strand**, select F-IF.C.7a. An authorized teacher can open IM1 Lesson 4.1 for linear intercepts and IM2 Lesson 12.1 for the quadratic graph. Both open in separate tabs. Check the complete standard before recording a decision. The report retains the original IM3 filter and score.
 
-See the [four-course browser checks](../math-pilot-fastlane_20261126/evidence.md#saved-steps-and-earlier-checks-on-28-december).
+See the [four-course browser checks](../../archive/math-pilot-fastlane_20261126/evidence.md#saved-steps-and-earlier-checks-on-28-december).
 
 ### Direct entry and practice review on 28 December
 
@@ -6528,7 +6530,7 @@ See the [four-course browser checks](../math-pilot-fastlane_20261126/evidence.md
 - IM3 checks the 40 most recent course submissions for a new Independent question. Verified practice outside the assignment does not cancel the offer. A miss on the latest assigned question stops the offer. A missing or invalid record does not support an offer.
 - For AP Precalculus, review the regular Independent attempt. A correct answer in Guided practice or on Form B keeps the earlier Independent check visible. A correct regular answer clears that check. Keep all scores separate.
 
-See the [test results](../math-pilot-fastlane_20261126/evidence.md#direct-entry-and-practice-review-on-28-december).
+See the [test results](../../archive/math-pilot-fastlane_20261126/evidence.md#direct-entry-and-practice-review-on-28-december).
 
 ### Compare strands for the same students on 28 December
 
@@ -6540,7 +6542,7 @@ See the [test results](../math-pilot-fastlane_20261126/evidence.md#direct-entry-
 
 The report requires at least three pairs and variation in both measures to calculate Pearson's correlation coefficient. A constant overall percentage can hide variation in the separate strands. A range supplies no point score. A correlation does not measure student growth or establish mastery.
 
-See the [local checks](../math-pilot-fastlane_20261126/evidence.md#teacher-reports-and-matched-strands-on-28-december).
+See the [local checks](../../archive/math-pilot-fastlane_20261126/evidence.md#teacher-reports-and-matched-strands-on-28-december).
 
 ### Follow an error to an earlier step on 28 December
 
@@ -6552,7 +6554,7 @@ In Integrated Math 3, open [practice for rows 32 and 774](../../../outputs/hs-cu
 
 A student who has practiced the same step in another course can review the saved result there. Check the date and the course. Repeat the check here if you need current evidence. A matching answer on a repeated prompt does not establish independent mastery.
 
-See the [local verification](../math-pilot-fastlane_20261126/evidence.md#earlier-practice-on-28-december).
+See the [local verification](../../archive/math-pilot-fastlane_20261126/evidence.md#earlier-practice-on-28-december).
 
 ### Use a missed step to select practice on 28 December
 

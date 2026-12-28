@@ -1,6 +1,6 @@
 # IM3 move references
 
-This list uses commit `52870dccc`. The [pilot plan](./plan.md#phase-p2-unified-base) calls for the folder move first. Move the curriculum in a separate commit.
+This list uses commit `52870dccc`. The [pilot plan](./plan.md#phase-p2-unified-base-checkpoint-89e55ee89) calls for the folder move first. Move the curriculum in a separate commit.
 
 ## Baseline
 

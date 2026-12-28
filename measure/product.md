@@ -21,14 +21,14 @@ This document gives the current state. A direction item of 2026-11-14 has the ma
 
 | App | Course | Status |
 |-----|--------|--------|
-| `apps/math/` | Integrated Math 1–3 and AP Precalculus | Shared app and Convex schema. Classroom verification continues. |
+| `apps/math/` | Integrated Math 1–3 and AP Precalculus | One app and Convex schema. The live synthetic classes passed. |
 | `apps/bus-math-v2/` | Math for Business Operations v2 | Migrated, maintained |
 | `apps/danielson/` | Danielson Teacher Growth | Active development |
 
 ### Math classroom scope
 
 The four course keys select content in `apps/math/curriculum/`.
-The local seed includes 299 lessons and topics.
+The school deployment includes 299 lessons and topics.
 
 | Key | Course | Seeded content | Classroom use |
 |-----|--------|----------------|---------------|
@@ -37,13 +37,14 @@ The local seed includes 299 lessons and topics.
 | `im3` | Integrated Math 3 | 52 lessons | Supplemental skill questions save practice history without changing grades or mastery. |
 | `precalc` | AP Precalculus | 58 topics | Topic 1.15 is a graph placeholder for review. It has no seeded lesson. |
 
-Optional prerequisite practice covers 138 pairs in 92 lessons.
+Optional prerequisite practice covers 139 pairs in 92 lessons.
 A student can try the target first. A missed response can suggest an earlier step to check.
 The student can open an example, try another question and return to the original skill.
 The teacher can review the latest missed fields in the last 24 course attempts.
 The teacher can see the earlier attempts after a correction.
 A draft link cannot block progression or grant mastery.
-The [pilot evidence](./tracks/math-pilot-fastlane_20261126/evidence.md) records local tests. It does not confirm classroom deployment.
+The [school release](./archive/math-pilot-fastlane_20261126/evidence.md#four-live-classes) passed a live test with 40 synthetic students in each course.
+The school must approve the privacy terms, retention rule and the first real class.
 
 ### App status
 

@@ -1,0 +1,13 @@
+{
+  "track_id": "math-pilot-fastlane_20261126",
+  "type": "feature",
+  "status": "done",
+  "created_at": "2026-11-26T00:00:00Z",
+  "updated_at": "2026-12-28T07:34:58Z",
+  "description": "Prepare one math app for Integrated Math 3 and AP Precalculus classes on a live URL in a Chinese high school.",
+  "estimated_tasks": 56,
+  "actual_tasks": 56,
+  "deviation_notes": "The light lane covered the four-course school release. Daniel owns the two deferred decisions on school data and real classes. See the plan for T8.3a and T9.3a.",
+  "lane": "light",
+  "completed": "2026-12-28"
+}

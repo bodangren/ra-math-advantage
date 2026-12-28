@@ -260,7 +260,7 @@ All 56 focused tests passed after the color change. The root format, lint, type 
 node --import tsx scripts/align-standards.ts --all --review-dir <new-directory>
 ```
 
-The first run exited 1. It identified eleven IM1 records without links. A second check found 332 keyword suggestions for another 40 records. Commit `c8ad2408d` keeps these suggestions in the review queue only. The [51 exceptions](../graph-node-practice-program_20260907/hs-curricular-coherence-review.md#standards-proposals-before-the-app-move-on-23-december) cite the mathematical practice or the two reasons for withholding content credit. The final command exited 0. All four draft graphs passed structural validation. They still require review. The check gives no mastery credit.
+The first run exited 1. It identified eleven IM1 records without links. A second check found 332 keyword suggestions for another 40 records. Commit `c8ad2408d` keeps these suggestions in the review queue only. The [51 exceptions](../../tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#standards-proposals-before-the-app-move-on-23-december) cite the mathematical practice or the two reasons for withholding content credit. The final command exited 0. All four draft graphs passed structural validation. They still require review. The check gives no mastery credit.
 
 - IM1 now uses `seed_standards.ts`. The previous file exported no definitions. All 72 referenced codes now resolve.
 - The IM3 validation reads the course generator links. Removing them in the fixture produced the expected error.
@@ -291,7 +291,7 @@ The run used two terminals in `apps/integrated-math-3`. The first terminal ran `
 ../../node_modules/.bin/playwright test --config playwright.local-190.ts --project=chromium e2e/accessibility.spec.ts e2e/teacher-flow.spec.ts --grep='Accessibility|FR5.drilldown' --max-failures=1 --retries=0 --reporter=line
 ```
 
-**Browser results.** All 12 checks passed. Each role used the sign-in form. The tests checked the destination and the page content before each scan. The ten automated scans found zero critical, serious, moderate or minor violations. The pages included three public pages, four student pages and three teacher pages. See [the browser tests](../../../apps/integrated-math-3/e2e/accessibility.spec.ts).
+**Browser results.** All 12 checks passed. Each role used the sign-in form. The tests checked the destination and the page content before each scan. The ten automated scans found zero critical, serious, moderate or minor violations. The pages included three public pages, four student pages and three teacher pages. See [the browser tests](../../../apps/math/e2e/accessibility.spec.ts).
 
 - `bf39979b0` corrects the heading order, lesson navigation labels, main landmark and contrast. The student opened the dashboard, practice, study and Lesson 1.1.
 - `2daf7c2c5` passes the lesson identifier to the student report. The teacher selected a Unit 5 gradebook cell. The test checked the student name, lesson title and response panel together.
@@ -1065,7 +1065,7 @@ These checks used the isolated copy, a local database and synthetic accounts. Th
 
 ### Three IM3 worksheet graphs on 28 December
 
-Commit `dd2ed0d9a` adds [three optional graphs](../graph-node-practice-program_20260907/hs-curricular-coherence-review.md#three-im3-worksheet-graphs-on-28-december). The worksheet review checked the grouping of each exponent and fraction in the Word equations. The first tests found three missing prompts. Seven further failures identified missing skill links, questions and report entries. All 388 assignments now have matching checks for 2,911 scored fields. The report has 554 links from assignments to standards. Some link to one part of a standard.
+Commit `dd2ed0d9a` adds [three optional graphs](../../tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#three-im3-worksheet-graphs-on-28-december). The worksheet review checked the grouping of each exponent and fraction in the Word equations. The first tests found three missing prompts. Seven further failures identified missing skill links, questions and report entries. All 388 assignments now have matching checks for 2,911 scored fields. The report has 554 links from assignments to standards. Some link to one part of a standard.
 
 **Local student.** Apply the imports for Lessons 7.4 and 9.4 to the local test database twice. Open the lessons with the same synthetic account. The original 9.4 Example 3 score stayed at 4/4. The student completed the intervening phases in 7.4. Chrome restored all three new results after reload at a width of 390 pixels.
 
@@ -1085,7 +1085,7 @@ The local logs are in `/tmp/hs-review.HYJ8fm`. See `g549red`, `g550test`, `pw550
 
 ### Saved steps and earlier checks on 28 December
 
-The student and teacher checks used the anonymous local database, Chromium and synthetic accounts. The browser width was 390 pixels. See the [teacher and student instructions](../graph-node-practice-program_20260907/hs-curricular-coherence-review.md#resume-a-saved-step-in-any-course-on-28-december).
+The student and teacher checks used the anonymous local database, Chromium and synthetic accounts. The browser width was 390 pixels. See the [teacher and student instructions](../../tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#resume-a-saved-step-in-any-course-on-28-december).
 
 **Student review.** At `5239f419c`, both **My skills** and **Prerequisite practice** show the latest missed fields for each question. The course index receives the pair, part and correctness flags. It does not receive student answers. The student can still attempt the target first. Eight tests failed before the change. The final tests matched all 417 questions and 1,229 field labels to their destinations. They included older work beyond 24 recent attempts, a second student, course access, corrected work and unavailable history.
 
@@ -1162,7 +1162,7 @@ The checks used the local app and synthetic records. The school deployment and m
 
 **Signed-in Chrome checks.** Two tests passed at 390 pixels with synthetic students on local Convex. In IM2, a student completed the retry for rows 1012 and 630. Both dashboard links worked after reload. The same student corrected the intersection from (2, 0) to (2, 4) in IM1. After reload, IM2 showed the change from one to two correct coordinates. The current answer fields stayed empty.
 
-A second student had IM1 and IM3 access. The student saw the worked radical example without an IM2 link. The student followed [IM3 Lesson 3.4](../graph-node-practice-program_20260907/hs-curricular-coherence-review.md#follow-an-error-to-an-earlier-step-on-28-december) back through two earlier IM1 checks. The student completed the earliest check, practice and retry. Each original tab retained its own errors until the student corrected them. The IM3 result stayed correct after reload.
+A second student had IM1 and IM3 access. The student saw the worked radical example without an IM2 link. The student followed [IM3 Lesson 3.4](../../tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#follow-an-error-to-an-earlier-step-on-28-december) back through two earlier IM1 checks. The student completed the earliest check, practice and retry. Each original tab retained its own errors until the student corrected them. The IM3 result stayed correct after reload.
 
 **Local verification.** The tests first reproduced all four gaps. Then 846 tests passed in 53 suites. Line coverage was 86.38% for the five selected files. All 65 changed lines with statement starts ran. Formatting, lint, type checking, the release build, the release check and the project check passed. The local Worker preserved 61 sign-in destinations and returned 401 for the private report. The build used the proposed subdomain and a synthetic production target. No deployment, school record or domain setting changed.
 
@@ -1193,7 +1193,7 @@ The test used a synthetic target. No cloud command ran. No key was issued. The p
 
 The logs are in `/tmp/hs-review.HYJ8fm`. See `g589test`, `g597red`, `g597green`, `g598test`, `ts598`, `f598`, `l598`, `b598.log`, `s598.log`, `d598` and `worker598.log`. Two of the five first browser cases passed in `pw585-586-587-590`. The IM3 checks then completed the opening activity and waited for the answer fields. Both passed in `pw595b`. The AP test opened the practice page and reproduced the gradebook failure. The corrected test passed in `pw593`.
 
-The [teacher steps](../graph-node-practice-program_20260907/hs-curricular-coherence-review.md#use-a-missed-step-to-select-practice-on-28-december) use synthetic examples. These checks used local accounts. They did not verify the school domain, production capacity, curriculum approval or an actual MAP Growth correlation.
+The [teacher steps](../../tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#use-a-missed-step-to-select-practice-on-28-december) use synthetic examples. These checks used local accounts. They did not verify the school domain, production capacity, curriculum approval or an actual MAP Growth correlation.
 
 ### Sydney release on 28 December
 
@@ -1216,7 +1216,7 @@ Daniel approved `hsmath.reading-advantage.com`, Cloudflare Pages with a private 
 | Integrated Math 3 | 9 | 52 | 501 |
 | AP Precalculus | 4 | 58 | 41 |
 
-All 62 IM3 standards, 97 lesson links, 62 objective policies and 87 problem families succeeded. The first verification stopped on 87 failed legacy item matches. A separate read found 59 ambiguous matches and 28 without an eligible activity. No standard was missing. This matches the [original exclusions](../graph-node-practice-program_20260907/hs-curricular-coherence-review.md#check-the-im3-curriculum-load-on-27-december). The release retained all 414 practice items. Each of the 388 current IM3 assignments had one linked item and the exact expected objective. No legacy match earned credit. The 619 variant records do not count every exercise in the four courses.
+All 62 IM3 standards, 97 lesson links, 62 objective policies and 87 problem families succeeded. The first verification stopped on 87 failed legacy item matches. A separate read found 59 ambiguous matches and 28 without an eligible activity. No standard was missing. This matches the [original exclusions](../../tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#check-the-im3-curriculum-load-on-27-december). The release retained all 414 practice items. Each of the 388 current IM3 assignments had one linked item and the exact expected objective. No legacy match earned credit. The 619 variant records do not count every exercise in the four courses.
 
 **Checks.** Tests first failed for the old host, Worker and deployment. Then 1,228 tests passed in 133 suites. The unit coverage report counted 67.44% of lines across the release command and Pages entry. The actual build and command also exercised the file checks outside the test runner. Formatting, lint, type checks, the project check, both React Server Components markers and the dry run passed. Nine isolated command checks verified the release destination and key cleanup. The build and Convex generated local declarations in the isolated checkout. No generated files changed in the main workspace.
 
@@ -1433,3 +1433,11 @@ P9 follows `367d19c5a`. The operator compared `da62dcca8` with `7005d6902` using
 - The school site serves all 299 lessons and topics. The AP Precalculus import includes practice, grades, lesson data and tests. The IM1 and IM2 paths use their own checkpoint results. Reuse the pilot checks in the course tracks. Verify the remaining course contracts before retiring the original apps.
 - The deployment track supplied the school target, build checks and release procedure. The other apps, old resources and the general release process remain separate. The operator changed no Business Math resources.
 - The pilot uses the existing course graph. The [Common Core review](#common-core-evidence-on-28-december) does not approve the draft curriculum links. A school comparison still requires matched Integrated Math MAP Growth results. No real results were available.
+
+### Independent phase acceptance
+
+The independent reviewer passed P1 through P9 on 28 December 2026 at `31ee28b7253399b60a83717ef84f6d20a4d1ffec`. The reviewer verified the nine checkpoints, the plan note and six retrospective task notes. The app and package files matched `da62dcca8`. The 14-workspace logs showed 35,742 tests passed and seven skipped. Formatting, lint, type checks, builds and Doctor passed.
+
+The reviewer found no blocker for the synthetic pilot. The [signed rehearsal](#signed-class-rehearsal-on-28-december) covers four separate classes on a direct connection. School devices, the school network, school privacy terms, retention, real records and the first real class remain open. The app uses no AI tutor. The school still needs to review curriculum and language.
+
+The archive moves the glossary review file. A test copy reproduced the missing file error at the old path. The glossary test now reads the archived file. This change affects no app request or grade.

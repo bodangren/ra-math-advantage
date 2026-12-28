@@ -210,6 +210,6 @@ Check the dates of the first answer, the guided answers and the correction. A co
 
 ## Failure procedure
 
-Follow D13 in [the deployment specification](../prod-deploy-pipeline_20261114/spec.md).
+Follow D13 in [the deployment specification](../../tracks/prod-deploy-pipeline_20261114/spec.md).
 Restore only a verified fixed version. If no safe version exists, remove only the new school alias before disconnecting the Pages domain. Confirm that the existing wildcard still works.
 Keep `workers.dev` and previews off. Report the failure to the project manager.
