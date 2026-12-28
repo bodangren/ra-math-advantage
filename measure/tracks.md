@@ -512,6 +512,7 @@ Dependencies:
 ## Active Tracks
 
 - [~] **Track: Math Pilot Fast Lane** — **IN PROGRESS** (PM 2026-11-26)
+   The [Sydney curriculum check](./tracks/math-pilot-fastlane_20261126/evidence.md#published-practice-on-28-december) found no empty phases. It verified 189 checkpoints, 476 IM3 exercises and access to 112 shared checks across all 58 AP topics.
    The [Sydney release](./tracks/math-pilot-fastlane_20261126/evidence.md#sydney-release-on-28-december) has all 299 lessons and topics. Pages and the private Worker are deployed. Verify DNS, the certificate and the live class.
    The [release procedure](./tracks/math-pilot-fastlane_20261126/deploy-runbook.md) checks the school deployment by name. The original project default stays separate.
    Daniel approved `hsmath.reading-advantage.com` on Cloudflare Pages with a private Worker. The IM3 project now has a separate Sydney production deployment.

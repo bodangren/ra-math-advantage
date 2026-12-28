@@ -1221,3 +1221,24 @@ All 62 IM3 standards, 97 lesson links, 62 objective policies and 87 problem fami
 **Checks.** Tests first failed for the old host, Worker and deployment. Then 1,228 tests passed in 133 suites. The unit coverage report counted 67.44% of lines across the release command and Pages entry. The actual build and command also exercised the file checks outside the test runner. Formatting, lint, type checks, the project check, both React Server Components markers and the dry run passed. Nine isolated command checks verified the release destination and key cleanup. The build and Convex generated local declarations in the isolated checkout. No generated files changed in the main workspace.
 
 The isolated logs are in `/tmp/hs-review.HYJ8fm`. See `ts604`, `g604`, `f604`, `l604`, `d604`, `b604.log`, `w604.log`, `ts606`, `b606.log` and `w606.log`. The checked release used `school.h0A13S8W`. The first live class, privacy approval and matched school assessments remain open.
+
+### Published practice on 28 December
+
+The operator read the shared curriculum from `reliable-bullfrog-377` for release `9a6dd4e02`. The check used the latest published version of each lesson. It checked phase order, section order numbers, text, activity references and active standards. No phase was empty. No section referred to a missing activity.
+
+| Course | Lessons | Phases | Text sections | Activity sections | Standard links | Primary links |
+|---|---:|---:|---:|---:|---:|---:|
+| Integrated Math 1 | 93 | 918 | 825 | 93 | 150 | 79 |
+| Integrated Math 2 | 96 | 978 | 882 | 96 | 168 | 89 |
+| Integrated Math 3 | 52 | 1,173 | 631 | 969 | 97 | 70 |
+| AP Precalculus | 58 | 406 | 406 | 1 | 109 | 57 |
+
+**Integrated Math 1 and 2.** Each final assessment matched its checkpoint prompt, course and lesson. The standard codes and primary flags matched the course catalogs. A checkpoint alone gives no mastery credit.
+
+**Integrated Math 3.** All 52 lessons used version 2. The 289 Independent phases had 289 initial exercises and 187 additional exercises. Each of the 388 exercises with a skill assignment had one matching practice item. The remaining 88 matched the [written checks](../../../apps/math/curriculum/im3/exercise-checks.json). None had an active mastery assignment. This includes all five exercises in Lesson 7.5 and all six in Lesson 9.1.
+
+**AP Precalculus.** One Worked example appears in the phase sections. The lesson page lists skill checks separately. All 166 activity records matched the release seed. The check compared the component, parameters, grading settings, approval and review eligibility. The local generator returned a problem for each of 12 attempts on each of 112 skills.
+
+The local [lesson handler](../../../apps/math/convex/precalc/course.ts) used a copy of the published curriculum with the test accounts in memory. It returned 113 links to 112 checks across all 58 topics. Topic 3.13 opens the coordinate check in Topic 3.3. One local submission produced one entry in the teacher report. The next attempt was 2. The check gave no automatic mastery credit or scheduled review. The [written assessment](../../../apps/math/curriculum/precalc/assessment-forms.json) covers negative radii and complex numbers separately.
+
+These reads created no records in Sydney. The checks verify links and delivery logic. The first signed-in class still needs to verify access, saving, reload and the gradebook on the school site.

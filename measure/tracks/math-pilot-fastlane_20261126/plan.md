@@ -226,6 +226,7 @@ The orchestrator runs all deployment and live smoke commands. Roles write config
     - Created `school` in Sydney in `bodangren/integrated-math-3`. Target `reliable-bullfrog-377` explicitly. Leave the original project default unchanged.
     - Check the RSC build markers before the backend deploy. Set the actual production URL in the Worker config before the Worker deploy.
     - [x] The [Sydney release](./evidence.md#sydney-release-on-28-december) has 299 lessons and topics. All 388 current IM3 assignments matched. The account tables were empty after the seed.
+    - [x] Check [published practice](./evidence.md#published-practice-on-28-december) in Sydney. All 3,475 phases have content. The 388 assigned IM3 exercises and 88 practice exercises link to the correct phases.
     - Create the first teacher with the approved operator path.
     - Done when production `public:getCurriculum` returns 52 IM3 lessons and the default demo account does not exist.
 - [~] Task: T4.3 — Deploy the unified math Worker (orchestrator; Green).
