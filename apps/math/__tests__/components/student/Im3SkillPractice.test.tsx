@@ -106,3 +106,31 @@ it("does not accept edits in the server page before the browser can save them", 
   expect(screen.getByRole("combobox", { name: "Skill" })).toBeEnabled();
   expect(screen.getByRole("button", { name: "Check answers" })).toBeEnabled();
 });
+
+it("restores the older miss separately from the 24 recent answers", async () => {
+  const newer = Array.from({ length: 24 }, (_, i) => ({
+    ...miss,
+    form: 1,
+    attemptId: "other-" + i,
+    submittedAt: 30 - i,
+  }));
+  const { container } = render(
+    <Im3SkillPractice sets={skills} initial={question} history={[...newer, miss]} />,
+  );
+  expect(container.querySelectorAll("details")).toHaveLength(24);
+  expect(screen.getAllByRole("textbox")[1]).toHaveValue("12");
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async () => ({
+      ok: true,
+      json: async () => ({ correct: [true, true, true], submittedAt: 31 }),
+    })),
+  );
+  fireEvent.change(screen.getAllByRole("textbox")[1], { target: { value: "-2" } });
+  fireEvent.click(screen.getByRole("button", { name: "Check answers" }));
+  await screen.findByText(/All steps are correct/);
+  fireEvent.click(screen.getByRole("button", { name: "Question 2" }));
+  fireEvent.click(screen.getByRole("button", { name: "Question 3" }));
+  expect(screen.getAllByRole("textbox")[1]).toHaveValue("");
+  expect(container.querySelectorAll("details")).toHaveLength(24);
+});

@@ -338,16 +338,21 @@ export function Im3SkillPractice({
       : [set],
   );
   const [recent, setRecent] = useState(() =>
-    history.filter((row) => options.some((item) => item.id === row.id)),
+    history.slice(0, 24).filter((row) => options.some((item) => item.id === row.id)),
   );
   const last = topics ? recent[0] : undefined;
   const [earlier, setEarlier] = useState(false);
   const [id, setId] = useState(initial?.id ?? last?.id.replace(/^earlier:/, "") ?? sets[0].id);
   const [form, setForm] = useState(initial?.form ?? last?.form ?? 0);
   const set = options.find((item) => item.id === (earlier ? "earlier:" + id : id))!;
-  const latest = recent.find((row) => row.id === set.id && row.form === form);
-  const returning = initial?.id === set.id && initial.form === form;
-  const prior = topics || (returning && latest?.correct.includes(false)) ? latest : undefined;
+  const [linked, setLinked] = useState(() =>
+    history.find((row) => row.id === initial?.id && row.form === initial.form),
+  );
+  const prior = topics
+    ? recent.find((row) => row.id === set.id && row.form === form)
+    : linked?.id === set.id && linked.form === form && linked.correct.includes(false)
+      ? linked
+      : undefined;
   return (
     <div className="space-y-4">
       <fieldset disabled={!ready} className="min-w-0 space-y-4">
@@ -406,11 +411,12 @@ export function Im3SkillPractice({
           onReturn={earlier ? () => setEarlier(false) : undefined}
           set={set}
           form={form}
-          onCheck={(attempt) =>
+          onCheck={(attempt) => {
+            if (initial?.id === attempt.id && initial.form === attempt.form) setLinked(attempt);
             setRecent((old) =>
               [attempt, ...old.filter((row) => row.attemptId !== attempt.attemptId)].slice(0, 24),
-            )
-          }
+            );
+          }}
         />
       </fieldset>
       {recent.length > 0 && (

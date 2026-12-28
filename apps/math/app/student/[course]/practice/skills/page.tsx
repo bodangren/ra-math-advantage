@@ -26,8 +26,10 @@ export default async function PracticeSkillsPage({
     coursePath("student", "im3", "practice/skills") + suffix,
   );
   if (courseKey !== "im3") notFound();
+  const question = origin && { id: origin.id, form: origin.form };
   const history = await fetchInternalQuery(internal.study.getIm3SkillAttempts, {
     userId: claims.sub,
+    ...(question && { question }),
   });
   const forms = (id: string) => [0, 1, 2].map((form) => publicProblem(id, form)!);
   const sets = topics
@@ -68,7 +70,7 @@ export default async function PracticeSkillsPage({
         studentId={claims.sub}
         sets={sets}
         history={history}
-        initial={origin && { id: origin.id, form: origin.form }}
+        initial={question}
       />
     </main>
   );

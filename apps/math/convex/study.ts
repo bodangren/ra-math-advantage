@@ -1,4 +1,5 @@
 import { internal } from "./_generated/api";
+import schema from "./schema";
 import {
   pairFor,
   recentPrerequisiteLimit,
@@ -720,13 +721,28 @@ export const saveIm3SkillAttempt = internalMutation({
 });
 export async function recentIm3SkillAttempts(
   ctx: QueryCtx,
-  { userId }: { userId: Id<"profiles"> },
+  { userId, question }: { userId: Id<"profiles">; question?: { id: string; form: number } },
 ) {
   const rows = await ctx.db
     .query("im3_skill_attempts")
     .withIndex("by_user", (q) => q.eq("userId", userId))
     .order("desc")
     .take(24);
+  // A prerequisite return can refer to a question outside the recent list.
+  if (
+    question &&
+    rows.length === 24 &&
+    !rows.some((row) => row.id === question.id && row.form === question.form)
+  ) {
+    const latest = await ctx.db
+      .query("im3_skill_attempts")
+      .withIndex("by_user_and_id_and_form", (q) =>
+        q.eq("userId", userId).eq("id", question.id).eq("form", question.form),
+      )
+      .order("desc")
+      .first();
+    if (latest?.correct.includes(false)) rows.push(latest);
+  }
   return rows.map(({ id, form, answers, attemptId, correct, submittedAt }) => ({
     id,
     form,
@@ -737,7 +753,15 @@ export async function recentIm3SkillAttempts(
   }));
 }
 export const getIm3SkillAttempts = internalQuery({
-  args: { userId: v.id("profiles") },
+  args: {
+    userId: v.id("profiles"),
+    question: v.optional(v.object({ id: v.string(), form: v.number() })),
+  },
+  returns: v.array(
+    schema
+      .doc("im3_skill_attempts")
+      .pick("id", "form", "answers", "attemptId", "correct", "submittedAt"),
+  ),
   handler: recentIm3SkillAttempts,
 });
 

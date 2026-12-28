@@ -1347,7 +1347,8 @@ export default defineSchema({
     submittedAt: v.number(),
   })
     .index("by_user", ["userId"])
-    .index("by_user_and_attempt", ["userId", "attemptId"]),
+    .index("by_user_and_attempt", ["userId", "attemptId"])
+    .index("by_user_and_id_and_form", ["userId", "id", "form"]),
 
   practice_test_results: defineTable({
     attemptId: v.optional(v.string()),

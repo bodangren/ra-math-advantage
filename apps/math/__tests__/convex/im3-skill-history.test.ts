@@ -34,6 +34,7 @@ function fixture() {
             return query;
           },
           take: async (n: number) => matched.slice(0, n),
+          first: async () => matched[0] ?? null,
           unique: async () => matched[0] ?? null,
         };
         return query;
@@ -76,4 +77,43 @@ it("refuses unsupported forms, blank or oversized responses and missing identiti
     expect(await recordIm3SkillAttempt(ctx, { ...input, ...invalid })).toBeNull();
   }
   expect(rows).toHaveLength(0);
+});
+
+it("finds the learner's last miss on the requested form outside recent history", async () => {
+  const { ctx, rows } = fixture();
+  const question = { id: input.id, form: input.form };
+  await recordIm3SkillAttempt(ctx, input);
+  const otherForm = { ...rows[0], form: 1 };
+  const later = Array.from({ length: 24 }, (_, i) => ({
+    ...otherForm,
+    attemptId: "later-" + i,
+  }));
+  rows.push(
+    { ...rows[0], userId: "other", attemptId: "foreign" },
+    { ...rows[0], id: im3SkillSets[1].id, attemptId: "different" },
+    ...later,
+  );
+  const recent = await recentIm3SkillAttempts(ctx, { userId });
+  expect(recent).toHaveLength(24);
+  const linked = await recentIm3SkillAttempts(ctx, { userId, question });
+  expect(linked).toHaveLength(25);
+  expect(linked.slice(0, 24)).toEqual(recent);
+  expect(linked[24]).toMatchObject({
+    ...question,
+    attemptId: input.attemptId,
+    answers: input.answers,
+  });
+  expect(linked[24]).not.toHaveProperty("userId");
+  expect(await recentIm3SkillAttempts(ctx, { userId, question: { ...question, form: 1 } })).toEqual(
+    recent,
+  );
+  expect(await recentIm3SkillAttempts(ctx, { userId, question: { ...question, form: 2 } })).toEqual(
+    recent,
+  );
+
+  await recordIm3SkillAttempt(ctx, { ...input, answers: ["-1", "10", "200"], attemptId: "fixed" });
+  rows.push(...later.map((row) => ({ ...row, attemptId: row.attemptId + "-new" })));
+  expect(await recentIm3SkillAttempts(ctx, { userId, question })).toEqual(
+    await recentIm3SkillAttempts(ctx, { userId }),
+  );
 });

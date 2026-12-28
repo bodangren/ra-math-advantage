@@ -171,6 +171,10 @@ it("starts a new practice view when the learner or question changes", async () =
   expect(screen.queryByText("Recent practice")).toBeNull();
   expect(screen.getByRole("combobox", { name: "Sampling method" })).toHaveValue("");
   view.rerender(await page(id, 2));
+  expect(history).toHaveBeenLastCalledWith("history", {
+    userId: "second",
+    question: { id, form: 2 },
+  });
   expect(screen.getByRole("button", { name: "Question 3" })).toHaveAttribute(
     "aria-pressed",
     "true",
