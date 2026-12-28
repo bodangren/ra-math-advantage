@@ -1,6 +1,10 @@
-import type { TransferQuestion } from "./transfer-question";
+import { leadingTerm, type TransferQuestion } from "./transfer-question";
+
+const minus = (n: number) => String(n).replace("-", "−");
+const turn = (n: number) => (n === 0 ? "0" : leadingTerm(n, "π"));
 
 export function identitiesTransfer(row: number, seed: number): TransferQuestion | undefined {
+  // A saved attempt stores no seed. Keep this order until each attempt stores its seed and version.
   const k = 2 * (Math.floor(seed / 2) - 3);
   const sign = seed % 2 === 0 ? 1 : -1;
   if (row === 852) {
@@ -9,7 +13,7 @@ export function identitiesTransfer(row: number, seed: number): TransferQuestion 
     const comparison = greater ? (closed ? "≥" : ">") : closed ? "≤" : "<";
     const start = 6 * k + (sign > 0 ? 1 : 7);
     return {
-      prompt: `On [${k}π, ${k + 2}π), solve 2 sin x = ${sign} and 2 sin x ${comparison} ${sign}. Write the full solution sets using interval notation for the inequality. Show the general equation solutions on paper. Compare the open intervals between and outside the equation roots.`,
+      prompt: `On [${turn(k)}, ${turn(k + 2)}), solve 2 sin x = ${minus(sign)} and 2 sin x ${comparison} ${minus(sign)}. Write the full solution sets using interval notation for the inequality. Show the general equation solutions on paper. Compare the open intervals between and outside the equation roots.`,
       parts: [
         {
           id: "isolate",
@@ -27,7 +31,7 @@ export function identitiesTransfer(row: number, seed: number): TransferQuestion 
           id: "first",
           label: "First equation root in the interval, in units of π/6",
           answer: start,
-          feedback: `Start at ${k}π. Use the first angle in the cycle with height ${sign}/2.`,
+          feedback: `Start at ${turn(k)}. Use the first angle in the cycle with height ${minus(sign)}/2.`,
         },
         {
           id: "last",
@@ -41,7 +45,7 @@ export function identitiesTransfer(row: number, seed: number): TransferQuestion 
           label: "Where does the inequality hold away from the two roots?",
           choices: ["Between", "Outside", "Everywhere", "Nowhere"],
           answer: greater === sign > 0 ? "Between" : "Outside",
-          feedback: `At the midpoint between the two roots, the sine equals ${sign}. At the left endpoint it equals zero. Compare these values to ${sign}/2.`,
+          feedback: `At the midpoint between the two roots, the sine equals ${minus(sign)}. At the left endpoint it equals zero. Compare these values to ${minus(sign)}/2.`,
         },
         {
           id: "boundary",
@@ -72,7 +76,7 @@ export function identitiesTransfer(row: number, seed: number): TransferQuestion 
     };
     const d = seed + 3;
     return {
-      prompt: `A terminal ray at angle θ passes through (${x}, ${y}). Compare sec θ, csc θ and cot θ. Starting strictly after ${k}π, locate the next cosecant asymptote and the next cotangent zero. Sketch the three parent graphs and give their domains and ranges on paper. Then give the range of g(t) = ${d} + 2 sec t.`,
+      prompt: `A terminal ray at angle θ passes through (${minus(x)}, ${minus(y)}). Compare sec θ, csc θ and cot θ. Starting strictly after ${turn(k)}, locate the next cosecant asymptote and the next cotangent zero. Sketch the three parent graphs and give their domains and ranges on paper. Then give the range of g(t) = ${d} + 2 sec t.`,
       parts: [
         {
           id: "sec",
@@ -122,7 +126,7 @@ export function identitiesTransfer(row: number, seed: number): TransferQuestion 
       c = 12;
     const tan = seed % 4 < 2;
     return {
-      prompt: `Given cos α = ${x}/${r}, the terminal ray of α lies ${y > 0 ? "above" : "below"} the horizontal axis. The unit point for β is (${b}/13, 12/13). Use identities to derive the missing sine, double angle, sum and difference. Also simplify 1 + ${tan ? "tan" : "cot"}² α for a general angle. Give its original domain.`,
+      prompt: `Given cos α = ${minus(x)}/${r}, the terminal ray of α lies ${y > 0 ? "above" : "below"} the horizontal axis. The unit point for β is (${minus(b)}/13, 12/13). Use identities to derive the missing sine, double angle, sum and difference. Also simplify 1 + ${tan ? "tan" : "cot"}² α for a general angle. Give its original domain.`,
       parts: [
         {
           id: "missing",
@@ -174,7 +178,7 @@ export function identitiesTransfer(row: number, seed: number): TransferQuestion 
     const leading = negate ? "−cos(2x)" : "cos(2x)";
     const linear = negate ? -sign : sign;
     return {
-      prompt: `On [${k}π, ${k + 2}π), solve (${leading} ${linear > 0 ? "+" : "−"} sin x) / ${cosine ? "cos" : "sin"} x = 0. Use u = sin x. Factor the numerator. List all candidate angles on paper and check each in the original quotient.`,
+      prompt: `On [${turn(k)}, ${turn(k + 2)}), solve (${leading} ${linear > 0 ? "+" : "−"} sin x) / ${cosine ? "cos" : "sin"} x = 0. Use u = sin x. Factor the numerator. List all candidate angles on paper and check each in the original quotient.`,
       parts: [
         {
           id: "rewrite",
@@ -195,7 +199,7 @@ export function identitiesTransfer(row: number, seed: number): TransferQuestion 
           id: "extreme",
           label: "Angle for the numerator root with |u| = 1, in units of π/2",
           answer: k * 2 + (sign > 0 ? 1 : 3),
-          feedback: `Use the point with height ${sign} on the unit circle. Place the angle in the indicated turn.`,
+          feedback: `Use the point with height ${minus(sign)} on the unit circle. Place the angle in the indicated turn.`,
         },
         {
           id: "allowed",

@@ -10,6 +10,10 @@ AP Exam: assessed-on-ap-exam
 
 In rectangular coordinates, $y = 3\sin(3x)$ produces a wave. But in polar coordinates, $r = 3\sin(3\theta)$ traces a **rose curve** with three petals. The same trig function produces a completely different shape when the output is a radius instead of a height. How do polar functions behave, and how can you identify which graph matches an equation without sketching it by hand?
 
+One graph below is $r=3\sin(3\theta)$. The other graph is $r=3\cos(3\theta)$. Find $r$ at $\theta=0$ for each equation. Which graph matches each equation?
+
+![Graph A has petals that point up to the right, up to the left and straight down. Graph B has petals that point right, up to the left and down to the left. Each petal has length 3.](/polar-rose-match.svg)
+
 ## Vocabulary
 
 ### Section: text
@@ -33,9 +37,15 @@ For polar functions, $\theta$ is the independent variable and $r$ is the depende
 - **Circles** $r = a$: constant radius
 - **Spirals** $r = \theta$: radius grows with angle
 
+![Eight polar curves with their equations. They are a rose with 3 petals, a rose with 4 petals, a limaçon with an inner loop, a cardioid, a limaçon with a dimple, a convex limaçon, a circle and a spiral.](/polar-curves.svg)
+
+**Find the inner loop.** Use an angle that makes $r$ negative. For $r=2+4\sin(\theta)$, $r=-2$ at $\theta=3\pi/2$. This point is $(0,2)$ in rectangular coordinates. The loop is above the pole.
+
 **Negative $r$**: When $r < 0$, the point plots in the **opposite direction** — on the ray through the origin in the direction of $\theta + \pi$.
 
-**Domain restriction**: If the domain is restricted to a sub-interval, some parts of the curve may be absent. Matching requires evaluating at endpoints and key interior points.
+**Domain restriction**: If the domain is restricted to a sub-interval, some parts of the curve may be absent. Matching requires evaluating at endpoints and key interior points. The figure shows the path in Example 4. The arrows show the direction as $\theta$ increases.
+
+![The path starts at (−3, 3√3), where θ is 2π/3. It follows the left side of the upper-left petal to the pole, where θ is 5π/6. Then it follows the lower side of the right petal to (6, 0), where θ is π.](/polar-rose-trace.svg)
 
 **Symmetry**: Polar functions commonly display symmetry about the polar axis, the line $\theta = \pi/2$, or the origin.
 
@@ -94,6 +104,8 @@ Use angles $0,\pi/4,\pi/2,3\pi/4,\pi$. The radii are $0,\sqrt2,2,\sqrt2,0$. Conv
 ## Independent Practice
 
 ### Section: text
+
+When a problem asks for a sketch, draw on paper. Show the drawing to your teacher. Write your table and explanation here.
 
 **Problem 1:** Match each equation to its graph type:
 - $r = -3\sin(3\theta)$

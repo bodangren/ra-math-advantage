@@ -50,7 +50,9 @@ it.each(seeds)(
   "separates signed radius from distance and estimates with the secant for %i",
   (s) => {
     const task = polarTransfer(926, s)!;
-    const [, table, t] = task.prompt.match(/are (.*)\. The radius.*θ = (\d+(?:\.\d+)?)/)!;
+    const [, table, t] = task.prompt
+      .replaceAll("−", "-")
+      .match(/are (.*)\. The radius.*θ = (\d+(?:\.\d+)?)/)!;
     const [a, b, c] = [...table.matchAll(/\((\d+), (-?\d+)\)/g)].map((m) => [
       Number(m[1]),
       Number(m[2]),
@@ -97,4 +99,12 @@ it.each(Object.values(written))("keeps the $row questions and checks distinct", 
 it("rejects unrelated skills", () => {
   expect(polarTransfer(912, 0)).toBeUndefined();
   expect(polarRecovery(912, "radius")).toBeUndefined();
+});
+
+it("prints negative numbers with one sign and no extra brackets", () => {
+  for (const row of [925, 926])
+    for (const s of seeds) {
+      const q = polarTransfer(row, s)!;
+      expect([q.prompt, ...q.parts.map((p) => p.feedback)].join(" ")).not.toMatch(/-\d|− \(\d/);
+    }
 });

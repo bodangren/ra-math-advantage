@@ -28,7 +28,15 @@ Every sinusoidal function can be written in the form $h(t) = a\sin(bt + c) + d$.
 
 Use $h(t)=a\sin(bt+c)+d$ with $a\ne0$ and $b\ne0$. The amplitude is $|a|$. The period is $2\pi/|b|$. The midline is $y=d$. The horizontal shift is $-c/b$.
 
-To construct one model, choose $a>0$ and $b>0$.
+**Read the graph from an equation.**
+
+- A negative $a$ reflects the graph across its midline.
+- If $b$ is negative, use $\sin(-u)=-\sin u$ or $\cos(-u)=\cos u$ to make it positive. For example, $2\sin(-3t)=-2\sin(3t)$.
+- To find the horizontal shift, factor $b$ from $bt+c$.
+
+For example, graph $y=-3\sin(2t-\pi/3)+1$. Factor the argument: $2t-\pi/3=2(t-\pi/6)$. The amplitude is 3. The period is $2\pi/2=\pi$. The midline is $y=1$. The graph shifts right by $\pi/6$. Start at $(\pi/6,1)$ on the midline. Here $a$ is negative, so the graph falls first. One quarter period later, it reaches its minimum at $(5\pi/12,-2)$.
+
+**Write an equation from a graph.** To construct one model, choose $a>0$ and $b>0$.
 
 1. Find the maximum $M$ and minimum $m$. Use $a=(M-m)/2$ and $d=(M+m)/2$.
 2. Use the distance between consecutive maxima for the period $P$. Equivalently, double the distance from a maximum to the next minimum.

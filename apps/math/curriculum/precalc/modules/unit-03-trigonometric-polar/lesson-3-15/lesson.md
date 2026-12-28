@@ -42,6 +42,17 @@ $$\frac{f(b) - f(a)}{b - a}$$
 
 This measures the rate at which the radius changes per radian. It can estimate $f(\theta)$ within the interval using point-slope form: $r - r_1 = \text{(avg rate)}(\theta - \theta_1)$.
 
+**Average rate of change of distance.** Distance is $|r|$. Take the absolute value of each radius before you subtract:
+
+$$\frac{|f(b)| - |f(a)|}{b - a}$$
+
+For example, let $f(\pi/6)=-6$ and $f(\pi/3)=-2$. The angle changes by $\pi/6$.
+
+- The signed radius changes by $-2-(-6)=4$. Its rate is $4/(\pi/6)=24/\pi$ per radian.
+- The distance changes from 6 to 2. Its rate is $-4/(\pi/6)=-24/\pi$ per radian.
+
+The signed radius increases, but the point moves closer to the origin.
+
 **AP exam tip**: It often helps to sketch $r = f(\theta)$ in rectangular coordinates (with $\theta$ on the horizontal axis and $r$ on the vertical axis) to visualize sign and monotonicity.
 
 ## Worked Example
@@ -108,6 +119,8 @@ This measures the rate at which the radius changes per radian. It can estimate $
 **Problem 3:** On which interval is the average rate of change least: $[0, \pi/3]$, $[\pi/3, 2\pi/3]$, $[2\pi/3, \pi]$? Given $f(0) = 6$, $f(\pi/3) = 3$, $f(2\pi/3) = -1$, $f(\pi) = -4$.
 
 **Hint:** Compute the average rate of change for each interval and compare.
+
+**Problem 4:** A polar function has $f(\pi/4)=-3$ and $f(3\pi/4)=5$. Find the average rate of change of $r$ on $[\pi/4,3\pi/4]$. Then find the average rate of change of the distance from the origin.
 
 ## Reflection
 

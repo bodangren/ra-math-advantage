@@ -3,7 +3,7 @@ import { internalMutation } from "../../_generated/server";
 import type { Id } from "../../_generated/dataModel";
 
 export const lesson3_10Slug = "3-10-trig-equations-inequalities";
-export const lesson3_10Version = 4;
+export const lesson3_10Version = 5;
 
 interface SeedLesson3_10Result {
   lessonId: Id<"lessons">;
@@ -98,7 +98,7 @@ export const seedLesson3_10 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "To solve a trigonometric equation, follow these steps:\n\n1. **Isolate** the trigonometric function on one side of the equation.\n2. **Find** the corresponding angle measures on the unit circle.\n3. **Consider** any domain restrictions in the problem.\n4. **Write** the general solutions using the period.\n\nFor sin and cos (period $2\\pi$): solutions repeat every $2\\pi$. For tan (period $\\pi$): solutions repeat every $\\pi$.\n\n**Key distinction**: $\\sin(x) = 1/2$ and $\\sin^{-1}(1/2) = ?$ are **not** equivalent. The inverse trig function returns one value in the restricted range. The equation $\\sin(x) = 1/2$ has infinitely many solutions: $x = \\pi/6 + 2k\\pi$ or $x = 5\\pi/6 + 2k\\pi$.\n\n**No-solution cases**: If isolating the trig function gives a value outside $[-1, 1]$ (for sin or cos), there is no solution. For example, $\\cos(x) = -4/3$ has no solution since $|-4/3| > 1$.\n\nFor **trigonometric inequalities**, use a five-step sign chart method:\n1. Set $f(x) = 0$ and solve for $x$.\n2. Create a sign chart with solutions as boundary points.\n3. Test a value in one interval.\n4. Label remaining intervals positive or negative.\n5. Interpret the sign chart to answer the inequality.",
+                "To solve a trigonometric equation, follow these steps:\n\n1. **Isolate** the trigonometric function on one side of the equation.\n2. **Find** the corresponding angle measures on the unit circle.\n3. **Consider** any domain restrictions in the problem.\n4. **Write** the general solutions using the period.\n\nFor sin and cos (period $2\\pi$): solutions repeat every $2\\pi$. For tan (period $\\pi$): solutions repeat every $\\pi$.\n\n**Key distinction**: $\\sin(x) = 1/2$ and $\\sin^{-1}(1/2) = ?$ are **not** equivalent. The inverse trig function returns one value in the restricted range. The equation $\\sin(x) = 1/2$ has infinitely many solutions: $x = \\pi/6 + 2k\\pi$ or $x = 5\\pi/6 + 2k\\pi$.\n\n**No-solution cases**: If isolating the trig function gives a value outside $[-1, 1]$ (for sin or cos), there is no solution. For example, $\\cos(x) = -4/3$ has no solution since $|-4/3| > 1$.\n\n**Multiple angles.** When the argument is $2x$, first find every value of $2x$. Divide by 2 at the end. For example, solve $\\sin(2x)=\\sqrt{3}/2$ on $[0,2\\pi)$.\n\n- If $x$ is in $[0,2\\pi)$, then $2x$ is in $[0,4\\pi)$. Use two full turns.\n- In the first turn, $2x=\\pi/3$ or $2x=2\\pi/3$. Add $2\\pi$ to get $7\\pi/3$ and $8\\pi/3$.\n- Divide each angle by 2. The solutions are $x=\\pi/6,\\pi/3,7\\pi/6,4\\pi/3$.\n\n**Tangent equations.** Tangent has period $\\pi$, so add $k\\pi$. For $\\tan(x)=\\sqrt{3}$, all solutions are $x=\\pi/3+k\\pi$. For $\\tan(3x)=\\sqrt{3}$, write $3x=\\pi/3+k\\pi$. Divide every term by 3 to get $x=\\pi/9+k\\pi/3$. Here $k$ is any integer.\n\nFor **trigonometric inequalities**, use a five-step sign chart method:\n1. Set $f(x) = 0$ and solve for $x$.\n2. Create a sign chart with solutions as boundary points.\n3. Test a value in one interval.\n4. Label remaining intervals positive or negative.\n5. Interpret the sign chart to answer the inequality.",
             },
           },
         ],
@@ -146,7 +146,7 @@ export const seedLesson3_10 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Find all solutions on $[0, 2\\pi)$: $2\\sin(x) = \\sqrt{2}$, $\\cos(x) = 1/2$, $\\tan(x) = -1$.\n\n**Problem 2:** Write the general solution for $\\cos(x) = 0$.\n\n**Problem 3:** Find all $\\theta$ in $[0, 2\\pi)$ where $(2\\cos(\\theta) - 1)(\\sin(\\theta) + 1) < 0$.",
+                "**Problem 1:** Find all solutions on $[0, 2\\pi)$: $2\\sin(x) = \\sqrt{2}$, $\\cos(x) = 1/2$, $\\tan(x) = -1$.\n\n**Problem 2:** Write the general solution for $\\cos(x) = 0$.\n\n**Problem 3:** Find all $\\theta$ in $[0, 2\\pi)$ where $(2\\cos(\\theta) - 1)(\\sin(\\theta) + 1) < 0$.\n\n**Problem 4:** Find all solutions of $\\tan(2x)=1$ on $[0,2\\pi)$. Then write the general solution.",
             },
           },
         ],

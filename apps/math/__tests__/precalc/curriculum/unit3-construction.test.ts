@@ -107,6 +107,29 @@ it("checks the phase and heights in the sinusoidal teaching examples", () => {
   for (const n of [6, 8]) expect(lesson(n).key).toContain("1/|b|");
 });
 
+it("teaches each case that the skill checks and tests use", () => {
+  const learn = (n: number) => lesson(n).phases[2];
+  expect(learn(1)).toContain("| First | 128 to 120 | Falls faster | Decreases | Concave down |");
+  expect(learn(2)).toContain("the angle is $-5/2$ radians");
+  expect(learn(4)).toContain("$\\sin(-\\theta) = -\\sin \\theta$");
+  expect(learn(4)).toContain("$\\cos(-\\theta) = \\cos \\theta$");
+  expect(learn(6)).toContain("A negative $a$ reflects the graph across its midline.");
+  expect(learn(6)).toContain("$(5\\pi/12,-2)$");
+  const y = (t: number) => -3 * Math.sin(2 * t - Math.PI / 3) + 1;
+  expect(y(Math.PI / 6)).toBeCloseTo(1);
+  expect(y((5 * Math.PI) / 12)).toBeCloseTo(-2);
+  expect(learn(8)).toContain("If $a<0$ and $b>0$, each branch decreases.");
+  expect(learn(8)).toContain("concave down to the left of its center");
+  expect(lesson(8).phases[6]).not.toContain("midline");
+});
+
+it("keeps the gear radius and center height separate in the teacher notes", () => {
+  const { key } = lesson(7);
+  expect(key).toContain("Answer: h(t) = 10 − 6 cos(πt)");
+  expect(key).toContain("Check h(0) = 4 and h(1) = 16.");
+  expect(key).not.toContain("Answer: h(t) = 6 − 4 cos(πt)");
+});
+
 it("keeps original restrictions and distinguishes signed radius from distance", () => {
   const identities = lesson(12).key;
   expect(identities.split("**Example 1:**")[1].split("**Example 2")[0]).toContain("sin x ≠ 0 and cos x ≠ 0");

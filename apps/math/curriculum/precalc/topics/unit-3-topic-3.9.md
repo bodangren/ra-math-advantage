@@ -58,11 +58,13 @@ Check both the rule and the graph against these features.
 - The lesson uses written responses for teacher review. Students show all three paper drawings to the teacher. The response field accepts text.
 - Check each graph separately. Require a labeled curve, corresponding points, direction, and correct endpoints or asymptotes. A list of values alone gives insufficient evidence.
 - The worked and guided drafts use the componentKey `lesson-written-response`. The planned quiz can check values only. It cannot assess a drawing.
+- Independent Practice needs about 35 minutes. Assign one graph pair in class. Assign the other two pairs as homework.
+- Learn also shows an angle outside the chosen branch and the inverse of a shifted function. The two skill checks use these ideas.
 - Use this as a no-calculator classroom task. The graph check supports skills 1.C and 2.B.
 
 ## Lesson answers
 
-Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/lesson-3-9/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 4](../modules/unit-03-trigonometric-polar/lesson-3-9/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 

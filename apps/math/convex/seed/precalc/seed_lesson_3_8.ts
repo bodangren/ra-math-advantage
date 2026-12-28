@@ -3,7 +3,7 @@ import { internalMutation } from "../../_generated/server";
 import type { Id } from "../../_generated/dataModel";
 
 export const lesson3_8Slug = "3-8-tangent-function";
-export const lesson3_8Version = 5;
+export const lesson3_8Version = 6;
 
 interface SeedLesson3_8Result {
   lessonId: Id<"lessons">;
@@ -98,7 +98,7 @@ export const seedLesson3_8 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "The tangent function $\\tan \\theta = \\sin \\theta / \\cos \\theta$ has fundamentally different behavior from sine and cosine:\n\n- **Domain**: All real numbers except $\\theta = \\pi/2 + k\\pi$ (where $\\cos \\theta = 0$).\n- **Range**: All real numbers — tangent is unbounded, so it has **no amplitude** in the traditional sense.\n- **Period**: $\\pi$ — the pattern repeats every half-rotation, not a full rotation.\n- **Vertical asymptotes**: At $\\theta = \\pi/2 + k\\pi$ for every integer $k$.\n\nBetween consecutive asymptotes, the tangent function increases. On $(-\\pi/2,\\pi/2)$, its values approach $-\\infty$ near the left endpoint and $+\\infty$ near the right endpoint. The graph passes through $(0,0)$. The function has no value at either endpoint.\n\n**Transformed tangent.** Use $f(\\theta)=a\\tan(b(\\theta-c))+d$ with $a\\ne0$ and $b\\ne0$.\n- Vertical stretch by $|a|$ (no amplitude — the range is still all reals)\n- Period = $\\pi/|b|$\n- Phase shift of $c$ units\n- Vertical translation by $d$. Each branch crosses $y=d$ halfway between its asymptotes.\n\n**Exact values** derive from $\\tan \\theta = \\sin \\theta / \\cos \\theta$:\n$\\tan(\\pi/6) = \\frac{\\sqrt{3}}{3}$, $\\tan(\\pi/4) = 1$, $\\tan(\\pi/3) = \\sqrt{3}$, $\\tan(\\pi/2) = \\text{undefined}$",
+                "The tangent function $\\tan \\theta = \\sin \\theta / \\cos \\theta$ has fundamentally different behavior from sine and cosine:\n\n- **Domain**: All real numbers except $\\theta = \\pi/2 + k\\pi$ (where $\\cos \\theta = 0$).\n- **Range**: All real numbers — tangent is unbounded, so it has **no amplitude** in the traditional sense.\n- **Period**: $\\pi$ — the pattern repeats every half-rotation, not a full rotation.\n- **Vertical asymptotes**: At $\\theta = \\pi/2 + k\\pi$ for every integer $k$.\n\nBetween consecutive asymptotes, the tangent function increases. On $(-\\pi/2,\\pi/2)$, its values approach $-\\infty$ near the left endpoint and $+\\infty$ near the right endpoint. The graph passes through $(0,0)$. The function has no value at either endpoint. The branch is concave down to the left of its center and concave up to the right of its center.\n\n**Transformed tangent.** Use $f(\\theta)=a\\tan(b(\\theta-c))+d$ with $a\\ne0$ and $b\\ne0$.\n- Vertical stretch by $|a|$ (no amplitude — the range is still all reals)\n- If $a<0$ and $b>0$, each branch decreases. For example, $y=-\\tan\\theta$ falls through $(-\\pi/4,1)$, $(0,0)$ and $(\\pi/4,-1)$.\n- Period = $\\pi/|b|$\n- Phase shift of $c$ units\n- Vertical translation by $d$. Each branch crosses $y=d$ halfway between its asymptotes.\n\n**Exact values** derive from $\\tan \\theta = \\sin \\theta / \\cos \\theta$:\n$\\tan(\\pi/6) = \\frac{\\sqrt{3}}{3}$, $\\tan(\\pi/4) = 1$, $\\tan(\\pi/3) = \\sqrt{3}$, $\\tan(\\pi/2) = \\text{undefined}$",
             },
           },
         ],
@@ -162,7 +162,7 @@ export const seedLesson3_8 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Exit Ticket:** Find the period and all vertical asymptotes of $f(\\theta)=2\\tan(4\\theta-\\pi/3)+1$. Explain how you found them.\n\n**Lesson Summary:** The tangent function differs from sine and cosine in three key ways: its period is $\\pi$ (not $2\\pi$), it has vertical asymptotes wherever $\\cos \\theta = 0$, and its range is all real numbers (no amplitude). The tangent graph rises from $-\\infty$ to $+\\infty$ between consecutive asymptotes. Transformed tangent $a\\tan(b(\\theta - c)) + d$ has period $\\pi/|b|$, asymptotes shifted by $c$, and a midline at $y = d$. Exact tangent values come from dividing known sine and cosine values.",
+                "**Exit Ticket:** Find the period and all vertical asymptotes of $f(\\theta)=2\\tan(4\\theta-\\pi/3)+1$. Explain how you found them.\n\n**Lesson Summary:** The tangent function differs from sine and cosine in three key ways: its period is $\\pi$ (not $2\\pi$), it has vertical asymptotes wherever $\\cos \\theta = 0$, and its range is all real numbers (no amplitude). The tangent graph rises from $-\\infty$ to $+\\infty$ between consecutive asymptotes. Transformed tangent $a\\tan(b(\\theta - c)) + d$ has period $\\pi/|b|$ and asymptotes shifted by $c$. Each branch crosses $y = d$ halfway between its asymptotes. Exact tangent values come from dividing known sine and cosine values.",
             },
           },
         ],

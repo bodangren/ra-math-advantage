@@ -1,5 +1,6 @@
 import { expect, it } from "vitest";
 import { wavesTransfer } from "@/lib/precalc/practice/waves-transfer";
+import { tangentTransfer } from "@/lib/precalc/practice/tangent-transfer";
 import { wavesRecovery } from "@/lib/precalc/practice/waves-recovery";
 import sheets from "@/curriculum/precalc/skill-checks/waves.json";
 const seeds = Array.from({ length: 12 }, (_, i) => i);
@@ -47,7 +48,7 @@ it.each(seeds)("maps the correct unit circle coordinate at every quarter turn %i
   const [coord, a, b, c, m, sym] = q.parts.map((p) => p.answer);
   const sin = q.prompt.includes("sin θ");
   const fn = sin ? Math.sin : Math.cos;
-  const start = Number(q.prompt.match(/θ = ([-.\d]+)π/)![1]);
+  const start = s / 2 - 3;
   expect(coord).toEqual(sin ? "Vertical" : "Horizontal");
   [a, b, c].forEach((y, i) => expect(y).toBeCloseTo(fn((start + i / 2) * Math.PI)));
   expect(fn(Number(m) * Math.PI)).toBeCloseTo(1);
@@ -80,9 +81,13 @@ it.each(seeds)("reads the plotted quarter cycles and reconstructs all five point
 });
 it.each(seeds)("transforms a signed argument and a signed output %i", (s) => {
   const q = wavesTransfer(916, s)!;
-  const [, a, fn, b, c, d] = q.prompt.match(
-    /= (-?\d+) (sin|cos)\((-?\d+)x ([+-] \d+)π\) ([+-] \d+)/,
-  )!;
+  expect(q.prompt).not.toMatch(/(?<!\d)1[xπ]|[+−] 0|-\d/);
+  const [, a, fn, slope, shift, d = "0"] = q.prompt
+    .split(". Mark")[0]
+    .replaceAll("−", "-")
+    .match(/= (-?\d+) (sin|cos)\((-?\d*)x ([+-] \d*)π\)(?: ([+-] \d+))?$/)!;
+  const b = slope === "" || slope === "-" ? slope + "1" : slope;
+  const c = /\d/.test(shift) ? shift : shift + "1";
   const h = -Number(c.replace(" ", "")) / Number(b);
   const P = 2 / Math.abs(+b);
   const f = (x: number) =>
@@ -109,6 +114,15 @@ it.each(seeds)("checks the data, direction and residual for a physical model %i"
   expect(t * b).toBe(2);
   expect(p).toBeCloseTo(a * Math.sin(b * Math.PI * (target - start)) + d);
   expect(r).toBe(measured - p);
+});
+it.each(seeds)("writes angles and signs in standard form %i", (s) => {
+  const texts = [...rows.map((row) => wavesTransfer(row, s)!), tangentTransfer(919, s)!].flatMap(
+    (q) => [q.prompt, ...q.parts.flatMap((p) => [p.label, p.feedback])],
+  );
+  for (const text of texts) expect(text).not.toMatch(/(?<![\d./])[01]π|-\d/);
+  expect(wavesTransfer(914, 4)!.prompt).toContain("from θ = −π through θ = π.");
+  expect(wavesTransfer(850, 6)!.prompt).toContain("from x = 0 to");
+  expect(wavesTransfer(915, s)!.parts[3].label).toContain("exact fraction or decimal");
 });
 it("leaves unrelated rows alone", () => {
   expect(wavesTransfer(918, 1)).toBeUndefined();

@@ -129,6 +129,6 @@ it("serves every diagram linked by the AP lessons", async () => {
     const source = readFileSync(directory + "/" + file, "utf8");
     for (const path of source.match(/\/[\w-]+\.svg/g) ?? []) names.add(path);
   }
-  expect(names.size).toBe(9);
+  expect(names.size).toBe(13);
   for (const path of names) expect(readFileSync("public" + path, "utf8")).toContain("<svg");
 });

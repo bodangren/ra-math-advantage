@@ -27,7 +27,7 @@ async function delayedSave(name: string, receipt: object) {
   vi.stubGlobal("fetch", post);
   const button = screen.getByRole("button", { name });
   fireEvent.click(button);
-  expect(button).toBeDisabled();
+  expect(button.matches(":disabled, [aria-disabled=true]")).toBe(true);
   expect(timeout).toHaveBeenCalledWith(30_000);
   expect(post.mock.calls[0][1].signal).toBe(deadline.signal);
   await act(async () => deadline.abort(new DOMException("Time limit", "TimeoutError")));

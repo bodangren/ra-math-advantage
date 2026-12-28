@@ -34,6 +34,17 @@ for any integer $k$. This means you can evaluate a periodic function at any inpu
 
 To find the least period, look for the smallest positive horizontal shift that repeats the whole graph. Two equal outputs alone do not establish a period.
 
+**How the slope changes.** A graph can rise or fall at a changing rate. Use the clock from Explore. The tip starts at the top, 128 inches above the floor. Each quarter turn takes 7.5 minutes.
+
+| Quarter turn | Height in inches | Motion | Slope | Graph |
+|---|---|---|---|---|
+| First | 128 to 120 | Falls faster | Decreases | Concave down |
+| Second | 120 to 112 | Falls more slowly | Increases | Concave up |
+| Third | 112 to 120 | Rises faster | Increases | Concave up |
+| Fourth | 120 to 128 | Rises more slowly | Decreases | Concave down |
+
+In the first quarter turn, the slope starts at 0 and becomes more negative. A more negative number is smaller, so the slope decreases.
+
 Periodic functions model real-world cyclical phenomena: rotating objects, oscillating motion, seasonal temperature variation, tidal patterns, and sound waves.
 
 ## Worked Example

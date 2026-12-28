@@ -88,7 +88,7 @@ The quiz after Topic 3.1 tests graph extension, period identification, periodic 
 
 ## Lesson answers
 
-Use these answers only for [Version 4](../modules/unit-03-trigonometric-polar/lesson-3-1/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 5](../modules/unit-03-trigonometric-polar/lesson-3-1/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 

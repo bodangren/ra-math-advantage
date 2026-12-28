@@ -84,7 +84,7 @@ FRQ 4 (Symbolic Manipulations, NO calculator): Subskills for 3.13: converting be
 
 ## Lesson answers
 
-Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/lesson-3-13/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 4](../modules/unit-03-trigonometric-polar/lesson-3-13/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 
@@ -103,6 +103,8 @@ Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/le
 **Problem 3.** The modulus is $\sqrt{3^2+2^2}=\sqrt{13}$. In quadrant I, $\alpha=\arctan(2/3)$. A polar form is $\sqrt{13}(\cos\alpha+i\sin\alpha)$.
 
 **Problem 4.** At $7\pi/6$, cosine is $-\sqrt3/2$ and sine is $-1/2$. Multiplication by 7 gives $-7\sqrt3/2-(7/2)i$.
+
+**Problem 5.** The point lies 4 units from the origin on the ray at $\pi/6$. Add $2\pi$ to get $(4,13\pi/6)$. Use the opposite ray to get $(-4,7\pi/6)$. Accept any form $(4,\pi/6+2k\pi)$ or $(-4,7\pi/6+2k\pi)$ for integers $k$. For $(-6,\pi/4)$, add $\pi$ to the angle and change the sign of the radius. The result is $(6,5\pi/4)$.
 
 ## Exit Ticket Key
 

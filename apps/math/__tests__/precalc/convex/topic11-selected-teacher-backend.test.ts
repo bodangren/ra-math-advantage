@@ -493,7 +493,7 @@ describe("trusted Topic 1.1 teacher flow", () => {
     render(
       await PrecalcLesson(
         (await LessonPage({ params: Promise.resolve({ course: "precalc", lessonSlug: "1.1" }) }))
-          .props,
+          .props.children.props,
       ),
     );
     expect(
@@ -508,7 +508,7 @@ describe("trusted Topic 1.1 teacher flow", () => {
     render(
       await PrecalcLesson(
         (await LessonPage({ params: Promise.resolve({ course: "precalc", lessonSlug: "1.1" }) }))
-          .props,
+          .props.children.props,
       ),
     );
     expect(screen.getByText(/wait for your teacher/i)).toBeInTheDocument();
@@ -531,7 +531,7 @@ describe("trusted Topic 1.1 teacher flow", () => {
     render(
       await PrecalcLesson(
         (await LessonPage({ params: Promise.resolve({ course: "precalc", lessonSlug: "1.1" }) }))
-          .props,
+          .props.children.props,
       ),
     );
     expect(

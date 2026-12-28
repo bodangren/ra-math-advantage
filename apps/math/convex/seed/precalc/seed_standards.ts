@@ -372,6 +372,15 @@ export const seedStandards = internalMutation({
         category: "Functions",
         isActive: true,
       },
+      {
+        code: "HSF-TF.B.7",
+        description:
+          "(+) Solve equations in trigonometric models with inverse functions. Interpret the solutions.",
+        studentFriendlyDescription:
+          "I can use an inverse trigonometric function to find an angle and check the answer in context.",
+        category: "Functions",
+        isActive: true,
+      },
 
       // Unit 4 — CED-defined standards (Parametric, Vectors, Matrices)
       {

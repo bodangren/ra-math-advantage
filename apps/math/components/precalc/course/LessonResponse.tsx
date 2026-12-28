@@ -1,12 +1,92 @@
 "use client";
-import { useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import { useFormReady } from "@/components/student/AnswerFields";
+
+const DraftOwner = createContext("");
+
+/** Identifies the signed-in student, so a draft never opens for another student. */
+export function LessonDraftOwner({
+  learnerId,
+  children,
+}: {
+  learnerId: string;
+  children: ReactNode;
+}) {
+  return <DraftOwner.Provider value={learnerId}>{children}</DraftOwner.Provider>;
+}
+
+type Attempt = { body: string; key: string };
+
+type Draft = { response: string; attempt?: Attempt };
+
+function readDraft(draftKey: string): Draft | undefined {
+  try {
+    const draft = JSON.parse(localStorage.getItem(draftKey) ?? "null");
+    return typeof draft?.response === "string" ? draft : undefined;
+  } catch {
+    // The student can still write and submit without device storage.
+    return undefined;
+  }
+}
+
 export function LessonResponse({ phaseId }: { phaseId: string }) {
-  const [response, setResponse] = useState("");
+  const ready = useFormReady();
+  const owner = useContext(DraftOwner);
+  const draftKey = owner && `precalc-draft:${owner}:${phaseId}`;
+  return (
+    <ResponseForm
+      // The server cannot read the draft. Start again when the browser is ready.
+      key={ready ? draftKey : "loading"}
+      phaseId={phaseId}
+      ready={ready}
+      draftKey={draftKey}
+      draft={ready && draftKey ? readDraft(draftKey) : undefined}
+    />
+  );
+}
+
+function ResponseForm({
+  phaseId,
+  ready,
+  draftKey,
+  draft,
+}: {
+  phaseId: string;
+  ready: boolean;
+  draftKey: string;
+  draft?: Draft;
+}) {
+  const [response, setResponse] = useState(draft?.response ?? "");
+  const [stored, setStored] = useState(Boolean(draft));
   const [status, setStatus] = useState("");
   const [saving, setSaving] = useState(false);
   const router = useRouter();
-  const attempt = useRef<{ body: string; key: string } | null>(null);
+  const attempt = useRef<Attempt | null>(draft?.attempt ?? null);
+
+  useEffect(() => {
+    if (!response || stored) return;
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [response, stored]);
+
+  /** The submission key stays with the draft, so a retry after a reload is not a second submission. */
+  function keepDraft(text: string) {
+    try {
+      if (!draftKey) return;
+      if (text)
+        localStorage.setItem(
+          draftKey,
+          JSON.stringify({ response: text, attempt: attempt.current ?? undefined }),
+        );
+      else localStorage.removeItem(draftKey);
+      setStored(true);
+    } catch {
+      setStored(false);
+    }
+  }
+
   return (
     <form
       className="mt-6 grid gap-3"
@@ -22,6 +102,7 @@ export function LessonResponse({ phaseId }: { phaseId: string }) {
               crypto.randomUUID?.() ??
               `precalc-written-${Date.now()}-${Math.random().toString(36).slice(2)}`;
             attempt.current = { body, key };
+            keepDraft(response);
           }
           const result = await fetch("/api/precalc/course/response", {
             method: "POST",
@@ -32,6 +113,7 @@ export function LessonResponse({ phaseId }: { phaseId: string }) {
           if (result.status === 409) {
             if ((await result.json()).error === "idempotency_conflict") {
               attempt.current = null;
+              keepDraft(response);
               setStatus(
                 "This attempt already contains different work. Check your submitted work before you try again.",
               );
@@ -47,6 +129,7 @@ export function LessonResponse({ phaseId }: { phaseId: string }) {
             throw new Error("Missing receipt");
           attempt.current = null;
           setResponse("");
+          keepDraft("");
           setStatus("Response saved for teacher review.");
           router.refresh();
         } catch {
@@ -61,15 +144,23 @@ export function LessonResponse({ phaseId }: { phaseId: string }) {
         id={`response-${phaseId}`}
         className="input-field min-h-32"
         required
-        readOnly={saving}
+        readOnly={!ready || saving}
         maxLength={10000}
         value={response}
         onChange={(event) => {
           setResponse(event.target.value);
+          keepDraft(event.target.value);
           setStatus("");
         }}
       />
-      <button type="submit" className="btn-primary" disabled={saving}>
+      {response && (
+        <p className="text-sm text-muted-foreground">
+          {stored
+            ? "Draft saved on this device. Your teacher cannot see it until you submit it."
+            : "This device cannot keep a draft. Submit your work before you leave this page."}
+        </p>
+      )}
+      <button type="submit" className="btn-primary aria-disabled:opacity-60" aria-disabled={saving}>
         {saving ? "Saving..." : "Submit response"}
       </button>
       <p role="status">{status}</p>

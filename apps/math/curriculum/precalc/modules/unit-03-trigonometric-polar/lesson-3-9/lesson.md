@@ -33,6 +33,16 @@ Each branch takes each value in its range once. For $y=f(x)$ on that branch, exc
 
 Use equal scales on both axes. Reflect the branch across $y=x$ to map $(a,b)$ to $(b,a)$. Reflect the endpoints or asymptotes too. The inverse graph has the original output on the horizontal axis and the angle on the vertical axis.
 
+**Start outside the chosen branch.** An inverse always gives an angle on its chosen branch. This angle can differ from the angle at the start. For example, $\arcsin(\sin(5\pi/6))=\arcsin(1/2)=\pi/6$. The answer is not $5\pi/6$, because $5\pi/6$ is greater than $\pi/2$.
+
+**Find the inverse of a shifted function.** Let $f(x)=2\sin(x-\pi)+3$. Restrict the argument $x-\pi$ to $[-\pi/2,\pi/2]$. Then $x$ lies in $[\pi/2,3\pi/2]$.
+
+- Exchange $x$ and $y$ to get $x=2\sin(y-\pi)+3$.
+- Subtract 3 and divide by 2 to get $\sin(y-\pi)=(x-3)/2$.
+- Use arcsine and add $\pi$. The inverse rule is $y=\pi+\arcsin((x-3)/2)$.
+
+The outputs of $f$ go from 1 to 5, so the domain of the inverse is $[1,5]$. Its range is $[\pi/2,3\pi/2]$.
+
 ## Worked Example
 
 ### Section: text

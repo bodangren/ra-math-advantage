@@ -282,7 +282,10 @@ export function TransferPractice({
       ({ choices, id }) => !choices && numericAnswer(String(answers[id])) === undefined,
     );
     if (invalid) {
-      setError(invalid.label + " — Enter a number or a fraction with a nonzero denominator.");
+      setError(
+        invalid.label +
+          " — Enter a number or a fraction, such as -1.5 or -3/2. Do not use 0 as a denominator. Do not type π or units.",
+      );
       const field = e.currentTarget.elements.namedItem(invalid.id);
       if (field instanceof HTMLInputElement) field.focus();
       return;
@@ -319,8 +322,8 @@ export function TransferPractice({
   return (
     <section className="mt-5 space-y-4">
       <p>
-        Practice only. Your teacher can see your submitted answers. This score gives no mastery
-        credit.
+        This score is not a grade. Your teacher can see your submitted answers. This score gives no
+        mastery credit. A question counts as correct only if all parts are correct.
       </p>
       {completed && (
         <p id="skill-check" tabIndex={-1}>
@@ -437,7 +440,7 @@ export function TransferPractice({
               <p>
                 Each full question counts once. A correct step counts toward the goal only if the
                 answers it uses are correct. Different questions can repeat the same step and
-                answer. This practice gives no mastery credit.
+                answer. These counts give no mastery credit.
               </p>
               {task.row === 925 && progress.some((s) => s.partId === "ray") && (
                 <p>{rayPracticeNote}</p>

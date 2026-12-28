@@ -1,4 +1,5 @@
-import type { TransferQuestion } from "./transfer-question";
+import { addedTerm, leadingTerm, type TransferQuestion } from "./transfer-question";
+const minus = (n: number) => String(n).replace("-", "−");
 const names = ["sin", "cos", "tan"];
 const branches = ["[−π/2, π/2]", "[0, π]", "(−π/2, π/2)"];
 export function inverseTransfer(row: number, seed: number): TransferQuestion | undefined {
@@ -15,13 +16,13 @@ export function inverseTransfer(row: number, seed: number): TransferQuestion | u
       period = 1 / Math.abs(b);
     const rising = a * b > 0;
     return {
-      prompt: `Sketch y = ${a} tan(${b}θ + (${c})π) + (${d}). Use the branch where the argument passes through zero. Label the center, the two asymptotes and the point halfway from the center to the right asymptote in the horizontal direction. Describe the range. For angles enter only the coefficient of π.`,
+      prompt: `Sketch y = ${leadingTerm(a, " tan")}(${leadingTerm(b, "θ")}${addedTerm(c, "π")})${addedTerm(d)}. Use the branch where the argument passes through zero. Label the center, the two asymptotes and the point halfway from the center to the right asymptote in the horizontal direction. Describe the range. For angles enter only the coefficient of π.`,
       parts: [
         {
           id: "shift",
           label: "Center angle",
           answer: h,
-          feedback: `Set the argument equal to zero. Divide ${-c}π by ${b}.`,
+          feedback: `Set the argument equal to zero. Divide ${leadingTerm(-c, "π")} by ${b}.`,
         },
         {
           id: "period",
@@ -89,7 +90,7 @@ export function inverseTransfer(row: number, seed: number): TransferQuestion | u
       i !== 2 ? v + "/" + r : (p < 0 ? "−" : "") + (inner === "sin" ? u + "/" + v : v + "/" + u);
     const value = [2, -1, -2, 1][j];
     return {
-      prompt: `Evaluate arc${kind}(${kind}(${n}π/4)). Explain the branch choice. Separately, evaluate ${outer}(arc${inner}(${p}/${r})). Draw the reference triangle with hypotenuse ${r} and one leg of length ${u}. Justify the coordinate signs.`,
+      prompt: `Evaluate arc${kind}(${kind}(${leadingTerm(n, "π")}/4)). Explain the branch choice. Separately, evaluate ${outer}(arc${inner}(${minus(p)}/${r})). Draw the reference triangle with hypotenuse ${r} and one leg of length ${u}. Justify the coordinate signs.`,
       parts: [
         {
           id: "interval",
@@ -102,7 +103,7 @@ export function inverseTransfer(row: number, seed: number): TransferQuestion | u
           id: "principal",
           label: "First expression as a coefficient of π",
           answer: coeff,
-          feedback: `Keep the same ${kind === "tan" ? "slope" : kind === "sin" ? "height" : "horizontal coordinate"}. In the principal interval the angle is ${coeff * 4}π/4.`,
+          feedback: `Keep the same ${kind === "tan" ? "slope" : kind === "sin" ? "height" : "horizontal coordinate"}. In the principal interval the angle is ${leadingTerm(coeff * 4, "π")}/4.`,
         },
         {
           id: "leg",
@@ -124,11 +125,11 @@ export function inverseTransfer(row: number, seed: number): TransferQuestion | u
             "−" + v + "/" + u,
           ],
           answer: ratio,
-          feedback: `The principal angle has unit coordinates ${inner === "sin" ? "(" + v + "/" + r + ", " + p + "/" + r + ")" : "(" + p + "/" + r + ", " + v + "/" + r + ")"}. Apply ${outer} to that angle.`,
+          feedback: `The principal angle has unit coordinates ${inner === "sin" ? "(" + v + "/" + r + ", " + minus(p) + "/" + r + ")" : "(" + minus(p) + "/" + r + ", " + v + "/" + r + ")"}. Apply ${outer} to that angle.`,
         },
         {
           id: "valid",
-          label: `Does arc${kind}(${value}) have a real value?`,
+          label: `Does arc${kind}(${minus(value)}) have a real value?`,
           choices: ["Yes", "No"],
           answer: i === 2 || Math.abs(value) <= 1 ? "Yes" : "No",
           feedback:
@@ -146,12 +147,15 @@ export function inverseTransfer(row: number, seed: number): TransferQuestion | u
     const offset = i === 1 ? (j < 2 ? 0.5 : 1) : (j < 2 ? 1 : -1) * (i === 2 ? 0.25 : 0.5);
     const input = d + a * (i === 1 ? (j < 2 ? 0 : -1) : Math.sign(offset));
     const low = h + (i === 1 ? 0 : -0.5);
+    const angle = h + offset === 0 ? "0" : leadingTerm(h + offset, "π");
     const interval = (left: number, open: boolean) =>
       (open ? "(" : "[") + left + ", " + (left + 1) + (open ? ")" : "]");
+    const shift = leadingTerm(h, "π");
+    // A saved attempt stores the text of its choice. Keep these texts until it stores its version.
     const rule = `${h}π + arc${kind}((x − (${d}))/(${a}))`;
     const closed = "[" + (d - Math.abs(a)) + ", " + (d + Math.abs(a)) + "]";
     return {
-      prompt: `Let f(x) = ${a} ${kind}(x − (${h})π) + (${d}). Restrict its argument to the principal branch. Sketch the restricted graph and its inverse. Label three reflected points and both endpoints or asymptotes. Explain why the restriction is necessary.`,
+      prompt: `Let f(x) = ${leadingTerm(a, " " + kind)}(x${addedTerm(-h, "π")})${addedTerm(d)}. Restrict its argument to the principal branch. Sketch the restricted graph and its inverse. Label three reflected points and both endpoints or asymptotes. Explain why the restriction is necessary.`,
       parts: [
         {
           id: "branch",
@@ -170,7 +174,7 @@ export function inverseTransfer(row: number, seed: number): TransferQuestion | u
             `${h}π + arc${kind}(${a}(x − (${d})))`,
           ].map((_, k, arr) => arr[(seed + k) % 4]),
           answer: rule,
-          feedback: `Subtract ${d}, divide by ${a}, apply arc${kind} and add ${h}π.`,
+          feedback: `Subtract ${d}, divide by ${minus(a)}, apply arc${kind} and add ${shift}.`,
         },
         {
           id: "domain",
@@ -192,13 +196,13 @@ export function inverseTransfer(row: number, seed: number): TransferQuestion | u
             interval(h - 0.5, true),
           ],
           answer: interval(low, i === 2),
-          feedback: `Shift ${branches[i]} by ${h}π. The original inputs become the inverse outputs. In multiples of π, the range is ${interval(low, i === 2)}.`,
+          feedback: `Shift ${branches[i]} by ${shift}. The original inputs become the inverse outputs. In multiples of π, the range is ${interval(low, i === 2)}.`,
         },
         {
           id: "point",
-          label: `Inverse value at ${input} as a coefficient of π`,
+          label: `Inverse value at ${minus(input)} as a coefficient of π`,
           answer: h + offset,
-          feedback: `The argument ${offset}π lies in ${branches[i]}. Check f(${h + offset}π) = ${input}. Exchange the coordinates to get (${input}, ${h + offset}π) on the inverse graph.`,
+          feedback: `The argument ${leadingTerm(offset, "π")} lies in ${branches[i]}. Check f(${angle}) = ${minus(input)}. Exchange the coordinates to get (${minus(input)}, ${angle}) on the inverse graph.`,
         },
         {
           id: "boundary",

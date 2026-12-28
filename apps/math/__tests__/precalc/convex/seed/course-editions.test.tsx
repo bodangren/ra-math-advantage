@@ -34,8 +34,8 @@ const reviewed: Record<string, string[]> = {
   "2.8": ["HSF-BF.B.4"],
   "2.9": ["HSF-BF.B.5"],
   "2.11": ["HSF-BF.B.3", "HSF-IF.C.7e"],
-  "2.12": ["HSF-BF.B.3", "HSF-BF.B.5"],
-  "2.13": ["HSF-BF.B.5", "HSF-BF.B.4"],
+  "2.12": ["HSF-BF.B.5", "HSF-BF.B.3"],
+  "2.13": ["HSF-BF.B.5", "HSF-BF.B.4", "HSF-LE.A.4"],
   "2.14": ["HSF-BF.A.1"],
   "2.15": ["HSF-LE.A.2", "HSF-LE.A.1"],
   "3.1": ["HSF-IF.B.4", "HSF-IF.A.2"],
@@ -43,7 +43,7 @@ const reviewed: Record<string, string[]> = {
   "3.3": ["HSF-TF.A.3", "HSF-TF.C.8"],
   "3.5": ["HSF-IF.C.7e", "HSF-BF.B.3"],
   "3.8": ["HSF-BF.B.3", "HSF-TF.A.2"],
-  "3.10": ["HSF-TF.A.3", "HSF-TF.A.4", "HSA-SSE.A.2"],
+  "3.10": ["HSF-TF.B.7", "HSF-TF.A.3", "HSF-TF.A.4", "HSA-SSE.A.2"],
   "3.11": ["HSF-BF.B.3"],
   "3.12": ["HSA-SSE.A.2", "HSF-TF.C.8", "HSF-TF.C.9"],
   "3.13": ["HSN-CN.B.4"],
@@ -67,7 +67,8 @@ it("has one written lesson per topic in every unit", () => {
 it.each(ids)("matches the seven authored sections and keeps prior work for %s", async (id) => {
   const { db, rows } = createHarness();
   const topic = id.replace("_", ".");
-  const fifth = ["1.14", "2.13", "3.4", "3.8", "3.12"];
+  const sixth = ["3.4", "3.8", "3.12"];
+  const fifth = ["1.14", "2.13", "3.1", "3.10", "3.14"];
   const fourth = [
     "1.1",
     "1.2",
@@ -80,11 +81,22 @@ it.each(ids)("matches the seven authored sections and keeps prior work for %s", 
     "2.7",
     "2.8",
     "2.15",
-    "3.1",
-    "3.10",
-    "3.14",
+    "3.2",
+    "3.6",
+    "3.9",
+    "3.11",
+    "3.13",
+    "3.15",
   ];
-  const edition = fifth.includes(topic) ? 5 : fourth.includes(topic) ? 4 : topic === "2.6" ? 2 : 3;
+  const edition = sixth.includes(topic)
+    ? 6
+    : fifth.includes(topic)
+      ? 5
+      : fourth.includes(topic)
+        ? 4
+        : topic === "2.6"
+          ? 2
+          : 3;
   expect(read("topics/unit-" + topic[0] + "-topic-" + topic + ".md")).toContain(
     "[Version " + edition + "]",
   );
@@ -147,12 +159,10 @@ it.each(ids)("matches the seven authored sections and keeps prior work for %s", 
     (link) => rows.competency_standards.find((s) => s._id === link.standardId)?.code,
   );
   expect(new Set(codes).size).toBe(codes.length);
-  expect(links.filter((link) => link.isPrimary)).toHaveLength(topic === "3.10" ? 0 : 1);
+  expect(links.filter((link) => link.isPrimary)).toHaveLength(1);
   if (reviewed[topic]) {
     expect(codes).toEqual(reviewed[topic]);
-    expect(links.map((link) => link.isPrimary)).toEqual(
-      codes.map((_, i) => i === 0 && topic !== "3.10"),
-    );
+    expect(links.map((link) => link.isPrimary)).toEqual(codes.map((_, i) => i === 0));
   }
   if (topic === "3.5") {
     const graphing = rows.competency_standards.find((s) => s.code === "HSF-IF.C.7e");
@@ -163,6 +173,30 @@ it.each(ids)("matches the seven authored sections and keeps prior work for %s", 
   if (topic === "4.6") {
     expect(codes).toContain("HSG-GPE.A.1");
     expect(codes).not.toContain("HSF-IF.C.7d");
+  }
+});
+
+it("corrects the primary standard of a stored lesson link once", async () => {
+  const { db, rows } = createHarness();
+  rows.lessons.push({ _id: "lesson", courseKey: "precalc", slug: "2-12-logarithmic-equations" });
+  rows.lesson_versions.push({ _id: "version", lessonId: "lesson", version: 3 });
+  await Reflect.get(seedStandards, "_handler")({ db }, {});
+  const id = (code: string) => rows.competency_standards.find((s) => s.code === code)!._id;
+  rows.lesson_standards = [
+    ["shift", "HSF-BF.B.3", true],
+    ["inverse", "HSF-BF.B.5", false],
+  ].map(([_id, code, isPrimary]) => ({
+    _id: String(_id),
+    lessonVersionId: "version",
+    standardId: id(String(code)),
+    isPrimary,
+  }));
+  for (let i = 0; i < 2; i++) {
+    await Reflect.get(seedLessonStandards, "_handler")({ db }, {});
+    expect(rows.lesson_standards.map((link) => [link._id, link.isPrimary])).toEqual([
+      ["shift", false],
+      ["inverse", true],
+    ]);
   }
 });
 
@@ -253,7 +287,11 @@ it.each([
       .slice(-4)
       .map((part) => part.trim());
     const topic = id.replace("_", ".");
-    const version = ["1.14", "2.13", "3.4", "3.8", "3.12"].includes(topic) ? 5 : 4;
+    const version = ["3.4", "3.8", "3.12"].includes(topic)
+      ? 6
+      : ["1.14", "2.13", "3.10", "3.14"].includes(topic)
+        ? 5
+        : 4;
     const row = { topic, version, prompts: [independent], phaseTitle: "Independent Practice" };
     expect(worked.toLowerCase()).toContain(example.toLowerCase());
     expect(independent).toContain(task);

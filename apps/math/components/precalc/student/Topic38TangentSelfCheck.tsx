@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { FieldVerdict } from "@/components/activities/lesson-1-1/FieldVerdict";
 
 const steps = [
   {
@@ -137,6 +138,8 @@ export function Topic38TangentSelfCheck({ lessonAnchor }: { lessonAnchor: string
   const [answers, setAnswers] = useState<Partial<Record<Step["label"], string>>>({});
   const [feedback, setFeedback] = useState<"missing" | Step[] | null>(null);
   const firstQuestion = useRef<HTMLFieldSetElement>(null);
+  const firstMiss = useRef<HTMLFieldSetElement>(null);
+  const result = useRef<HTMLDivElement>(null);
   const checked = Array.isArray(feedback);
 
   function startRound(questions: readonly Step[], version: 0 | 1) {
@@ -148,6 +151,11 @@ export function Topic38TangentSelfCheck({ lessonAnchor }: { lessonAnchor: string
   useEffect(() => {
     if (round.steps !== steps) firstQuestion.current?.focus();
   }, [round]);
+
+  useEffect(() => {
+    // The result replaces the submit button. Continue from the first mistake or the result.
+    if (Array.isArray(feedback)) (feedback.length ? firstMiss : result).current?.focus();
+  }, [feedback]);
 
   return (
     <section
@@ -174,13 +182,16 @@ export function Topic38TangentSelfCheck({ lessonAnchor }: { lessonAnchor: string
       >
         {round.steps.map((step, index) => {
           const question = step.questions[round.version];
+          const missed = checked && feedback.includes(step);
           return (
             <fieldset
               key={step.label}
-              ref={index === 0 ? firstQuestion : undefined}
-              aria-describedby={`tangent-prompt-${index}`}
+              ref={(node) => {
+                if (index === 0) firstQuestion.current = node;
+                if (checked && feedback[0] === step) firstMiss.current = node;
+              }}
+              aria-describedby={`tangent-prompt-${index}${checked ? ` tangent-result-${index}` : ""}`}
               tabIndex={-1}
-              disabled={checked}
               className="rounded-panel border border-subtle p-4"
             >
               <legend className="px-2">{step.label}</legend>
@@ -192,24 +203,29 @@ export function Topic38TangentSelfCheck({ lessonAnchor }: { lessonAnchor: string
                     className="mt-1"
                     name={step.label}
                     value={choice}
+                    disabled={checked}
                     checked={answers[step.label] === choice}
                     onChange={() => setAnswers({ ...answers, [step.label]: choice })}
                   />
                   {choice}
                 </label>
               ))}
+              {checked && (
+                <div id={`tangent-result-${index}`} className="mt-3 space-y-2">
+                  <FieldVerdict id={`tangent-verdict-${index}`} correct={!missed} />
+                  {missed && <p>{step.explanation}</p>}
+                </div>
+              )}
             </fieldset>
           );
         })}
-        <div role="status">
+        <div role="status" ref={result} tabIndex={-1}>
           {feedback === "missing" && <p>Select an answer for each question.</p>}
           {checked &&
             (feedback.length > 0 ? (
-              <ul className="list-disc space-y-2 pl-5">
-                {feedback.map((step) => (
-                  <li key={step.label}>{step.explanation}</li>
-                ))}
-              </ul>
+              <p>
+                {round.steps.length - feedback.length} of {round.steps.length} correct
+              </p>
             ) : (
               <p>{successMessage(round.steps)}</p>
             ))}

@@ -28,6 +28,7 @@ it.each(topics)("offers a matching check and a different return for %s", (topic)
   );
   expect(check.title.trim().length).toBeGreaterThan(6);
   expect(check.earlierLesson.trim().length).toBeGreaterThan(8);
+  expect(check.earlierLesson).not.toBe("AP Precalculus, Topic " + topic);
   for (const stage of stages) {
     const { prompt, choices, answer, explanation } = check[stage];
     expect(prompt.trim().length).toBeGreaterThan(15);
@@ -63,7 +64,7 @@ it.each([
   ["4.3", "Integrated Math 1, Lesson 4.2"],
   ["4.5", "Integrated Math 1, Lesson 4.2"],
   ["4.7", "Integrated Math 3, Lesson 4.2"],
-  ["4.8", "AP Precalculus, Topic 4.8"],
+  ["4.8", "Integrated Math 2, Lesson 4.2"],
 ])("points to the operation used by the earlier questions in %s", (topic, lesson) => {
   expect(writtenChecks[topic].earlierLesson).toBe(lesson);
 });

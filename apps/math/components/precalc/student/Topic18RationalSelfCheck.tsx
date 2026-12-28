@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { FieldVerdict } from "@/components/activities/lesson-1-1/FieldVerdict";
 
 const skills = ["restrictions", "cancellation", "zeros"] as const;
 export type RationalReview = (typeof skills)[number];
@@ -116,6 +117,8 @@ export function Topic18RationalSelfCheck({
   const [answers, setAnswers] = useState<Partial<Record<RationalReview, string>>>({});
   const [feedback, setFeedback] = useState<"missing" | RationalReview[] | null>(null);
   const firstQuestion = useRef<HTMLFieldSetElement>(null);
+  const firstMiss = useRef<HTMLFieldSetElement>(null);
+  const result = useRef<HTMLDivElement>(null);
   const focusQuestion = useRef(false);
   const checked = Array.isArray(feedback);
   const returning = round.kind === "return";
@@ -127,6 +130,11 @@ export function Topic18RationalSelfCheck({
       firstQuestion.current?.focus();
     }
   }, [round]);
+
+  useEffect(() => {
+    // The result replaces the submit button. Continue from the first mistake or the result.
+    if (Array.isArray(feedback)) (feedback.length ? firstMiss : result).current?.focus();
+  }, [feedback]);
 
   function startRound(next: Round) {
     focusQuestion.current = true;
@@ -179,13 +187,17 @@ export function Topic18RationalSelfCheck({
         {round.skills.map((skill, index) => {
           const question = returning ? problem[skill] : checks[skill].questions[round.version];
           const promptId = id + "-" + skill;
+          const missed = checked && feedback.includes(skill);
+          const describedBy = returning ? id + "-problem " + promptId : promptId;
           return (
             <fieldset
               key={skill}
-              ref={index === 0 ? firstQuestion : undefined}
-              aria-describedby={returning ? id + "-problem " + promptId : promptId}
+              ref={(node) => {
+                if (index === 0) firstQuestion.current = node;
+                if (checked && feedback[0] === skill) firstMiss.current = node;
+              }}
+              aria-describedby={checked ? `${describedBy} ${promptId}-result` : describedBy}
               tabIndex={-1}
-              disabled={checked}
               className="rounded-panel border border-subtle p-4"
             >
               <legend className="px-2">{checks[skill].title}</legend>
@@ -200,24 +212,29 @@ export function Topic18RationalSelfCheck({
                     className="size-5 shrink-0"
                     name={promptId}
                     value={choice}
+                    disabled={checked}
                     checked={answers[skill] === choice}
                     onChange={() => setAnswers({ ...answers, [skill]: choice })}
                   />
                   {choice}
                 </label>
               ))}
+              {checked && (
+                <div id={promptId + "-result"} className="mt-3 space-y-2">
+                  <FieldVerdict id={promptId + "-verdict"} correct={!missed} />
+                  {missed && <p>{checks[skill].help}</p>}
+                </div>
+              )}
             </fieldset>
           );
         })}
-        <div role="status">
+        <div role="status" ref={result} tabIndex={-1}>
           {feedback === "missing" && <p>Select an answer for each question.</p>}
           {checked &&
             (feedback.length > 0 ? (
-              <ul className="list-disc pl-5">
-                {feedback.map((skill) => (
-                  <li key={skill}>{checks[skill].help}</li>
-                ))}
-              </ul>
+              <p>
+                {round.skills.length - feedback.length} of {round.skills.length} correct
+              </p>
             ) : (
               <p>{returning ? "Your return answers are correct." : "Your answers are correct."}</p>
             ))}

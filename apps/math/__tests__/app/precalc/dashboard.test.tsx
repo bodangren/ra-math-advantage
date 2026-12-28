@@ -23,6 +23,9 @@ vi.mock("@/lib/convex/server", async () => ({
   fetchInternalQuery: query,
 }));
 vi.mock("next/navigation", () => ({
+  redirect: (url: string) => {
+    throw Error("redirect " + url);
+  },
   useRouter: () => ({ refresh: vi.fn() }),
   notFound: () => {
     throw Error("missing");
@@ -65,10 +68,7 @@ async function dashboard(
         throw Error(getFunctionName(ref));
     }
   });
-  const page = await Practice({ params });
-  expect(page.type).toBe(Dashboard);
-  expect(access).toHaveBeenCalledWith("student", params, "/student/precalc/practice");
-  const view = render(await Dashboard(page.props));
+  const view = render(await Dashboard({ learnerId: "learner" }));
   expect(query).toHaveBeenCalledWith(expect.anything(), {
     userId: "learner",
     includeSkillChecks: true,
@@ -79,6 +79,12 @@ async function dashboard(
 it("reads no AP progress if course access fails", async () => {
   access.mockRejectedValueOnce(Error("forbidden"));
   await expect(Practice({ params })).rejects.toThrow("forbidden");
+  expect(query).not.toHaveBeenCalled();
+});
+
+it("opens the one AP dashboard from the earlier practice address", async () => {
+  await expect(Practice({ params })).rejects.toThrow("redirect /student/dashboard?course=precalc");
+  expect(access).toHaveBeenCalledWith("student", params, "/student/precalc/practice");
   expect(query).not.toHaveBeenCalled();
 });
 

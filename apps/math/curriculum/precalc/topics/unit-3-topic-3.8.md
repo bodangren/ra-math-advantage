@@ -97,7 +97,7 @@ Tangent has period π rather than 2π because the terminal ray reaches a vertica
 
 ## Lesson answers
 
-Use these answers only for [Version 5](../modules/unit-03-trigonometric-polar/lesson-3-8/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 6](../modules/unit-03-trigonometric-polar/lesson-3-8/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 

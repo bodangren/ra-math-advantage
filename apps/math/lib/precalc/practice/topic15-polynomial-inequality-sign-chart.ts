@@ -91,6 +91,29 @@ function sortIntervals(intervals: readonly ParsedInterval[]): ParsedInterval[] {
   );
 }
 
+// Joins intervals that overlap, or that touch at a point that one of them includes.
+function joinIntervals(intervals: readonly ParsedInterval[]): ParsedInterval[] {
+  const joined: ParsedInterval[] = [];
+  for (const next of sortIntervals(intervals)) {
+    const last = joined.at(-1);
+    const gap = last ? boundValue(next.left) - boundValue(last.right) : 1;
+    if (!last || gap > 0 || (gap === 0 && !last.rightClosed && !next.leftClosed)) {
+      joined.push(next);
+      continue;
+    }
+    const reach = boundValue(next.right) - boundValue(last.right);
+    joined[joined.length - 1] = {
+      left: last.left,
+      leftClosed:
+        last.leftClosed || (next.leftClosed && boundValue(next.left) === boundValue(last.left)),
+      right: reach > 0 ? next.right : last.right,
+      rightClosed:
+        reach > 0 ? next.rightClosed : last.rightClosed || (reach === 0 && next.rightClosed),
+    };
+  }
+  return joined;
+}
+
 function sameIntervals(left: readonly ParsedInterval[], right: readonly ParsedInterval[]): boolean {
   if (left.length !== right.length) return false;
   return left.every((interval, index) => {
@@ -152,7 +175,7 @@ export function gradeTopic15PolynomialInequalitySignChart(
   const solutionCorrect =
     expectedSolution !== null &&
     actualSolution !== null &&
-    sameIntervals(sortIntervals(actualSolution), sortIntervals(expectedSolution));
+    sameIntervals(joinIntervals(actualSolution), joinIntervals(expectedSolution));
 
   const parts = [
     {

@@ -3,7 +3,7 @@ import { internalMutation } from "../../_generated/server";
 import type { Id } from "../../_generated/dataModel";
 
 export const lesson3_6Slug = "3-6-sinusoidal-applications";
-export const lesson3_6Version = 3;
+export const lesson3_6Version = 4;
 
 interface SeedLesson3_6Result {
   lessonId: Id<"lessons">;
@@ -98,7 +98,7 @@ export const seedLesson3_6 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "Use $h(t)=a\\sin(bt+c)+d$ with $a\\ne0$ and $b\\ne0$. The amplitude is $|a|$. The period is $2\\pi/|b|$. The midline is $y=d$. The horizontal shift is $-c/b$.\n\nTo construct one model, choose $a>0$ and $b>0$.\n\n1. Find the maximum $M$ and minimum $m$. Use $a=(M-m)/2$ and $d=(M+m)/2$.\n2. Use the distance between consecutive maxima for the period $P$. Equivalently, double the distance from a maximum to the next minimum.\n3. Use $b=2\\pi/P$. For a maximum at $t=t_0$, choose $c=\\pi/2-bt_0$. This makes the sine equal to 1 at $t_0$.\n4. Check the model at the given times. When five points mark consecutive quarter cycles, the first and last are one period apart.\n\nA cosine model can also start at a maximum. Use $\\cos u=\\sin(u+\\pi/2)$ to convert it to sine form.",
+                "Use $h(t)=a\\sin(bt+c)+d$ with $a\\ne0$ and $b\\ne0$. The amplitude is $|a|$. The period is $2\\pi/|b|$. The midline is $y=d$. The horizontal shift is $-c/b$.\n\n**Read the graph from an equation.**\n\n- A negative $a$ reflects the graph across its midline.\n- If $b$ is negative, use $\\sin(-u)=-\\sin u$ or $\\cos(-u)=\\cos u$ to make it positive. For example, $2\\sin(-3t)=-2\\sin(3t)$.\n- To find the horizontal shift, factor $b$ from $bt+c$.\n\nFor example, graph $y=-3\\sin(2t-\\pi/3)+1$. Factor the argument: $2t-\\pi/3=2(t-\\pi/6)$. The amplitude is 3. The period is $2\\pi/2=\\pi$. The midline is $y=1$. The graph shifts right by $\\pi/6$. Start at $(\\pi/6,1)$ on the midline. Here $a$ is negative, so the graph falls first. One quarter period later, it reaches its minimum at $(5\\pi/12,-2)$.\n\n**Write an equation from a graph.** To construct one model, choose $a>0$ and $b>0$.\n\n1. Find the maximum $M$ and minimum $m$. Use $a=(M-m)/2$ and $d=(M+m)/2$.\n2. Use the distance between consecutive maxima for the period $P$. Equivalently, double the distance from a maximum to the next minimum.\n3. Use $b=2\\pi/P$. For a maximum at $t=t_0$, choose $c=\\pi/2-bt_0$. This makes the sine equal to 1 at $t_0$.\n4. Check the model at the given times. When five points mark consecutive quarter cycles, the first and last are one period apart.\n\nA cosine model can also start at a maximum. Use $\\cos u=\\sin(u+\\pi/2)$ to convert it to sine form.",
             },
           },
         ],

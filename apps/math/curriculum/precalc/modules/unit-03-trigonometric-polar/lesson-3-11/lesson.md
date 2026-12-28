@@ -38,6 +38,12 @@ Where tangent is defined and nonzero, $\cot x=1/\tan x$. At $x=\pi/2$, tangent i
 
 The **ranges** of sec and csc are $(-\infty,-1]\cup[1,\infty)$ because they are reciprocals of values in $[-1, 1]$ — the reciprocal of any nonzero number with magnitude at most 1 has magnitude at least 1.
 
+**Cotangent** has period $\pi$. It takes all real values. It decreases between consecutive asymptotes. Secant and cosecant have period $2\pi$.
+
+![Three graphs from 0 to 2π. Secant has asymptotes at π/2 and 3π/2 and touches cosine at its highest and lowest points. Cosecant has asymptotes at 0, π and 2π and touches sine at its highest and lowest points. Cotangent has asymptotes at 0, π and 2π, falls on each branch and crosses the x-axis at π/2 and 3π/2.](/reciprocal-trig.svg)
+
+In the second and third graphs, the $y$-axis is also an asymptote.
+
 **Solving strategy**: To solve equations involving reciprocal trig functions, isolate the function first, then convert to sin, cos, or tan. For example, $4\csc(3x) + 1 = 11$ becomes $\csc(3x) = 5/2$, which means $\sin(3x) = 2/5$ — a familiar equation.
 
 ## Worked Example

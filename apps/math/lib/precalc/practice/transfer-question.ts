@@ -26,6 +26,21 @@ export type SharedStep = {
   }[];
 };
 
+const digits = (n: number) => String(n).replace("-", "−");
+
+// Writes a leading term such as 3x, x or −x.
+export function leadingTerm(n: number, factor: string) {
+  if (n === 1) return factor;
+  return (n === -1 ? "−" : digits(n)) + factor;
+}
+
+// Writes an added term such as " + 2π" or " − π". Zero gives no term.
+export function addedTerm(n: number, factor = "") {
+  if (n === 0) return "";
+  const size = Math.abs(n);
+  return (n < 0 ? " − " : " + ") + (factor ? leadingTerm(size, factor) : size);
+}
+
 // The conjugate question has two forms. Older attempts can repeat a form after 12.
 export function stepProgressLimit(row: number) {
   return row === 776 ? 24 : 12;

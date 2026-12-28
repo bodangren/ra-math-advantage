@@ -91,7 +91,7 @@
       "criteria": "1 point for computing all three rates using the unequal input gaps. 1 point for giving y = 17−3x from the common rate and intercept."
     },
     "followUp": {
-      "row": 889,
+      "row": 858,
       "focus": "If unequal output changes rule out a line for the student, ask for the rate on each interval.",
       "form": "return"
     }

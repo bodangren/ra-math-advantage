@@ -41,6 +41,11 @@ The graph of $\sin \theta$ oscillates between **concave down** (above the midlin
 
 The cosine function is a horizontal shift of sine: $\cos \theta = \sin(\theta + \pi/2)$.
 
+**Symmetry.** Compare the outputs at $\theta$ and $-\theta$.
+
+- Sine is **odd**: $\sin(-\theta) = -\sin \theta$. For example, $\sin(\pi/2) = 1$ and $\sin(-\pi/2) = -1$. The graph has symmetry about the origin.
+- Cosine is **even**: $\cos(-\theta) = \cos \theta$. For example, $\cos(\pi) = -1$ and $\cos(-\pi) = -1$. The graph has symmetry about the vertical axis.
+
 ## Worked Example
 
 ### Section: text

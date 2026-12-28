@@ -94,7 +94,7 @@ The matching activity in Worksheet B is a high-engagement format: each simplifie
 
 ## Lesson answers
 
-Use these answers only for [Version 5](../modules/unit-03-trigonometric-polar/lesson-3-12/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 6](../modules/unit-03-trigonometric-polar/lesson-3-12/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 

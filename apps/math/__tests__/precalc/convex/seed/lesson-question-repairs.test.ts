@@ -13,8 +13,8 @@ const topics = [
   ["1-12-transformations-of-functions", seedLesson1_12, ["HSF-BF.B.3"], 3],
   ["1-13-function-model-selection", seedLesson1_13, ["HSS-ID.B.6", "HSF-IF.B.6"], 3],
   ["2-9-logarithmic-expressions", seedLesson2_9, ["HSF-BF.B.5"], 3],
-  ["3-1-periodic-phenomena", seedLesson3_1, ["HSF-IF.B.4", "HSF-IF.A.2"], 4],
-  ["3-4-graphs-transformations", seedLesson3_4, ["HSF-IF.C.7e", "HSF-BF.B.3"], 5],
+  ["3-1-periodic-phenomena", seedLesson3_1, ["HSF-IF.B.4", "HSF-IF.A.2"], 5],
+  ["3-4-graphs-transformations", seedLesson3_4, ["HSF-IF.C.7e", "HSF-BF.B.3"], 6],
 ] as const;
 
 function source(topic: string) {
