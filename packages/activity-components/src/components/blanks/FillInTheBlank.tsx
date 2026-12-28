@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { DragDropContext, Droppable, Draggable, type DropResult } from "@hello-pangea/dnd";
+import { MathText } from "../math-text";
 import { MathInputField } from "../algebraic/MathInputField";
 import {
   matchesIntegerBlank,
@@ -344,7 +345,11 @@ export function FillInTheBlank({
           <p className="text-lg leading-relaxed">
             {templateParts.map((part, index) => {
               if (part.type === "text") {
-                return <span key={index}>{part.value}</span>;
+                return (
+                  <span key={index}>
+                    <MathText text={part.value} />
+                  </span>
+                );
               }
               const blank = blanks.find((b) => b.id === part.blankId);
               return (
@@ -361,8 +366,14 @@ export function FillInTheBlank({
             <ol className="space-y-3" aria-label="Worked reasoning">
               {reasoningSteps.map((step, index) => (
                 <li key={`${step.description}-${index}`} className="rounded-md border p-3">
-                  <p className="font-medium">{step.description}</p>
-                  {step.expression && <p className="mt-1 font-mono">{step.expression}</p>}
+                  <p className="font-medium">
+                    <MathText text={step.description} />
+                  </p>
+                  {step.expression && (
+                    <p className="mt-1 font-mono">
+                      <MathText text={step.expression} />
+                    </p>
+                  )}
                 </li>
               ))}
             </ol>
@@ -387,7 +398,11 @@ export function FillInTheBlank({
           <p className="text-lg leading-relaxed">
             {templateParts.map((part, index) => {
               if (part.type === "text") {
-                return <span key={index}>{part.value}</span>;
+                return (
+                  <span key={index}>
+                    <MathText text={part.value} />
+                  </span>
+                );
               }
               if (part.blankId === currentBlankId) {
                 return (
@@ -666,7 +681,11 @@ export function FillInTheBlank({
               <p className="text-lg leading-relaxed">
                 {templateParts.map((part, index) => {
                   if (part.type === "text") {
-                    return <span key={index}>{part.value}</span>;
+                    return (
+                      <span key={index}>
+                        <MathText text={part.value} />
+                      </span>
+                    );
                   }
                   const answer = state.answers[part.blankId!];
                   const usedWordBank = !!state.wordBankAssignments[part.blankId!];
@@ -728,7 +747,11 @@ export function FillInTheBlank({
           <p className="text-lg leading-relaxed">
             {templateParts.map((part, index) => {
               if (part.type === "text") {
-                return <span key={index}>{part.value}</span>;
+                return (
+                  <span key={index}>
+                    <MathText text={part.value} />
+                  </span>
+                );
               }
               const answer = state.answers[part.blankId!];
               return (

@@ -7,6 +7,7 @@ import { GraphingCanvas, Point, FunctionPlot } from "./GraphingCanvas";
 import { InteractiveTableOfValues } from "./InteractiveTableOfValues";
 import { HintPanel, HintData } from "./HintPanel";
 import { practiceOption, practiceSecondary } from "../practice-controls";
+import { MathText } from "../math-text";
 import { InterceptIdentification, InterceptData } from "./InterceptIdentification";
 import { toConvexActivityId } from "@math-platform/practice-core";
 import type { PracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
@@ -60,7 +61,7 @@ export function GraphingExplorer({
   comparisonQuestion,
   comparisonAnswer,
   linearEquation,
-  exploreQuestion,
+  exploreQuestion = "Move one slider at a time. How does each slider change the graph?",
   explorationPrompts,
   sliderDefaults,
 }: GraphingExplorerProps) {
@@ -379,7 +380,7 @@ export function GraphingExplorer({
                   step="0.1"
                   value={sliderA}
                   onChange={(e) => setSliderA(parseFloat(e.target.value))}
-                  className="flex-1 min-w-0 h-2 bg-current/60 rounded-lg appearance-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  className="flex-1 min-w-0 h-11 accent-primary rounded-lg cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                   aria-label="Coefficient a"
                 />
               </div>
@@ -395,7 +396,7 @@ export function GraphingExplorer({
                   step="0.5"
                   value={sliderB}
                   onChange={(e) => setSliderB(parseFloat(e.target.value))}
-                  className="flex-1 min-w-0 h-2 bg-current/60 rounded-lg appearance-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  className="flex-1 min-w-0 h-11 accent-primary rounded-lg cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                   aria-label="Coefficient b"
                 />
               </div>
@@ -411,7 +412,7 @@ export function GraphingExplorer({
                   step="0.5"
                   value={sliderC}
                   onChange={(e) => setSliderC(parseFloat(e.target.value))}
-                  className="flex-1 min-w-0 h-2 bg-current/60 rounded-lg appearance-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  className="flex-1 min-w-0 h-11 accent-primary rounded-lg cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                   aria-label="Coefficient c"
                 />
               </div>
@@ -529,6 +530,10 @@ export function GraphingExplorer({
 
           {variant === "graph_system" && (
             <p className="text-sm text-muted-foreground">Find the intersection points</p>
+          )}
+
+          {isDeferredTableGraph && (
+            <p>Complete the table. Then plot the five points on the graph.</p>
           )}
 
           {(isDeferredTableGraph ||
@@ -669,7 +674,9 @@ export function GraphingExplorer({
                       }
                       className="w-4 h-4 accent-primary"
                     />
-                    <span className="text-foreground">First function: {equation}</span>
+                    <span className="text-foreground">
+                      <MathText text={`First function: ${equation}`} />
+                    </span>
                   </label>
                   <label className={practiceOption}>
                     <input
@@ -683,7 +690,9 @@ export function GraphingExplorer({
                       }
                       className="w-4 h-4 accent-primary"
                     />
-                    <span className="text-foreground">Second function: {comparisonEquation}</span>
+                    <span className="text-foreground">
+                      <MathText text={`Second function: ${comparisonEquation ?? ""}`} />
+                    </span>
                   </label>
                 </div>
               ) : (
@@ -732,7 +741,7 @@ export function GraphingExplorer({
                 type="button"
                 onClick={handleSubmit}
                 disabled={locked}
-                className="px-6 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors"
+                className="min-h-11 px-6 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors"
               >
                 Submit
               </button>

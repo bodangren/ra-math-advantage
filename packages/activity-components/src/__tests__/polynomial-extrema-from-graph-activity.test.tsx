@@ -116,6 +116,8 @@ describe("PolynomialExtremaFromGraphActivity", () => {
     ).toBeTruthy();
     expect(screen.getByText("Use the graph of polynomial g to identify its extrema.")).toBeTruthy();
     expect(screen.getByRole("img", { name: /Graph of polynomial g.*domain -1 to 5/ })).toBeTruthy();
+    // One vertical line for each integer from -1 to 5 connects the curve to the axis.
+    expect(screen.getByTestId("polynomial-extrema-gridlines").children).toHaveLength(7);
     expect(
       screen.getByRole("table", { name: "Graph data for polynomial g" }).textContent,
     ).toContain("1");

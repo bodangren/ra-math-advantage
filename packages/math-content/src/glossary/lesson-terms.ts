@@ -104,7 +104,7 @@ const vocabulary: [
     "precalc-numerator",
     "Numerator",
     "分子",
-    "$f(b) - f(a)$ — the total change in output.",
+    "The top part of a fraction. In an average rate of change, it is $f(b) - f(a)$, the change in output.",
     ["1.2"],
   ],
   [
@@ -112,7 +112,7 @@ const vocabulary: [
     "precalc-denominator",
     "Denominator",
     "分母",
-    "$b - a$ — the total change in input.",
+    "The bottom part of a fraction. In an average rate of change, it is $b - a$, the change in input.",
     ["1.2"],
   ],
   [
@@ -256,7 +256,7 @@ const vocabulary: [
     "precalc-sign-chart",
     "Sign chart",
     "符号表",
-    "A number-line diagram used to solve polynomial inequalities.",
+    "A number line that shows where an expression is positive, zero or negative.",
     ["1.5", "1.8", "3.10"],
   ],
   [
@@ -880,7 +880,7 @@ const vocabulary: [
     "precalc-vertical-asymptote",
     "Vertical asymptote",
     "垂直渐近线",
-    "For $\\log_b(x)$ the graph approaches the line $x=0$.",
+    "A vertical line that a graph approaches while its outputs grow without bound, up or down. For $\\log_b(x)$, it is the line $x=0$.",
     ["2.11", "3.8", "3.11"],
   ],
   [
@@ -912,7 +912,7 @@ const vocabulary: [
     "precalc-isolate",
     "Isolate",
     "将未知量单独移到一边",
-    "Rearrange an equation so the exponential or logarithmic expression is alone on one side.",
+    "Rearrange an equation so that one expression is alone on one side.",
     ["2.13"],
   ],
   [
@@ -920,7 +920,7 @@ const vocabulary: [
     "precalc-convert",
     "Convert",
     "换算",
-    "Switch between exponential form $b^c = a$ and logarithmic form $\\log_b(a) = c$ to solve for the variable.",
+    "Write something in a different form that has the same value or meaning.",
     ["2.13"],
   ],
   [
@@ -1272,7 +1272,7 @@ const vocabulary: [
     "precalc-cotangent",
     "Cotangent",
     "余切",
-    "$\\cot x=\\cos x/\\sin x$ is defined when $\\sin x\\ne0$. Its vertical asymptotes are $x=k\\pi$ for integers $k$.",
+    "$\\cot x=\\cos x/\\sin x$ is defined when $\\sin x\\ne0$. Its vertical asymptotes are $x=k\\pi$ for integers $k$. Its period is $\\pi$. It takes all real values.",
     ["3.11"],
   ],
   [

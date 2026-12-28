@@ -60,8 +60,8 @@ export function RateSignAndTrendFromGraphActivity({
   const yPadding = Math.max((yMaximum - yMinimum) * 0.1, 1);
   const rangeStart = yMinimum - yPadding;
   const rangeEnd = yMaximum + yPadding;
-  const graphWidth = 480;
-  const graphHeight = 280;
+  const graphWidth = 320;
+  const graphHeight = 240;
   const left = 52;
   const right = 18;
   const top = 18;
@@ -104,7 +104,7 @@ export function RateSignAndTrendFromGraphActivity({
         role="img"
         aria-labelledby={`${graphTitleId} ${graphDescriptionId}`}
         viewBox={`0 0 ${graphWidth} ${graphHeight}`}
-        className="h-64 w-full border border-current"
+        className="mx-auto block w-full max-w-sm border border-current"
       >
         <title id={graphTitleId}>Graph of h</title>
         <desc id={graphDescriptionId}>

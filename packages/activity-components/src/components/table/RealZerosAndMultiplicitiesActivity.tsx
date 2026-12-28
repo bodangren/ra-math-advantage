@@ -1,7 +1,8 @@
 "use client";
 
 import { practiceInput, practicePrimary, practiceSecondary } from "../practice-controls";
-import { useId, useState, type ReactNode } from "react";
+import { MathText } from "../math-text";
+import { useId, useState } from "react";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import type { RealZerosAndMultiplicitiesProps } from "../../schemas";
 
@@ -36,18 +37,6 @@ function emptyRows(): AnswerRows {
       { zero: "", multiplicity: "" },
     ],
   };
-}
-
-function formatExpression(expression: string): ReactNode {
-  return expression
-    .split(/(\^\d+)/)
-    .map((part, index) =>
-      part.startsWith("^") ? (
-        <sup key={`${part}-${index}`}>{part.slice(1)}</sup>
-      ) : (
-        <span key={`${part}-${index}`}>{part}</span>
-      ),
-    );
 }
 
 function formatPair(pair: { zero: number; multiplicity: number }): string {
@@ -122,7 +111,7 @@ export function RealZerosAndMultiplicitiesActivity({
               {item.id}) {item.functionName}
             </h3>
             <p aria-label={`${item.functionName}(x) = ${item.expression}`}>
-              {item.functionName}(x) = {formatExpression(item.expression)}
+              {item.functionName}(x) = <MathText text={item.expression} />
             </p>
 
             {isWorked ? (

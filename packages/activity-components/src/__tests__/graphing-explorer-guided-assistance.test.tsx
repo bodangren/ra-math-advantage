@@ -26,7 +26,7 @@ describe("table-and-graph assistance telemetry", () => {
     screen.getAllByRole("spinbutton").forEach((input, index) => {
       fireEvent.change(input, { target: { value: String(values[index]) } });
     });
-    const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+    const canvas = screen.getByLabelText(/coordinate plane/i);
     vi.spyOn(canvas, "getBoundingClientRect").mockReturnValue({
       x: 0,
       y: 0,

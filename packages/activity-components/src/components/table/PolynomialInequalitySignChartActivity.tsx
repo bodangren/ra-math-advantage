@@ -2,6 +2,7 @@
 
 import { normalizeIntervalInput } from "../intervals/interval-input";
 import { practiceInput, practicePrimary } from "../practice-controls";
+import { MathText } from "../math-text";
 import { useId, useState } from "react";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import type { PolynomialInequalitySignChartProps } from "../../schemas";
@@ -95,18 +96,24 @@ export function PolynomialInequalitySignChartActivity({
       <h2 id={`${instanceId}-heading`} className="text-xl font-semibold">
         {title}
       </h2>
-      <p>{props.prompt}</p>
-      <p>{`${props.expression} ${props.operator} 0`}</p>
+      <p>
+        <MathText text={props.prompt} />
+      </p>
+      <p>
+        <MathText text={`${props.expression} ${props.operator} 0`} />
+      </p>
 
       {isWorked ? (
         <>
           <ol className="list-decimal space-y-2 pl-5">
             {props.steps.map((step, index) => (
-              <li key={`${index}-${step}`}>{step}</li>
+              <li key={`${index}-${step}`}>
+                <MathText text={step} />
+              </li>
             ))}
           </ol>
           <p>
-            <strong>Answer:</strong> {props.finalAnswer}
+            <strong>Answer:</strong> <MathText text={props.finalAnswer} />
           </p>
         </>
       ) : (
@@ -115,7 +122,9 @@ export function PolynomialInequalitySignChartActivity({
             <>
               <ol className="list-decimal space-y-2 pl-5">
                 {props.guidedSteps.map((step, index) => (
-                  <li key={`${index}-${step}`}>{step}</li>
+                  <li key={`${index}-${step}`}>
+                    <MathText text={step} />
+                  </li>
                 ))}
               </ol>
               <div className="grid gap-2">

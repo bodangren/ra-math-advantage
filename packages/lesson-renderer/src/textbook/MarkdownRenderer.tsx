@@ -37,8 +37,13 @@ const PROSE_CLASSES = [
 
   // Inline code — accent-colored chip
   "prose-code:before:content-none prose-code:after:content-none",
-  "prose-code:bg-primary/10 prose-code:text-primary prose-code:font-semibold",
+  "prose-code:bg-primary/10 prose-code:text-foreground prose-code:font-semibold",
   "prose-code:rounded prose-code:px-1.5 prose-code:py-0.5 prose-code:text-[0.85em]",
+  "prose-code:[overflow-wrap:anywhere]",
+
+  // Keep the hidden KaTeX text inside its equation, so it cannot widen the page
+  "[&_.katex]:relative",
+  "[&_.katex-display]:overflow-x-auto [&_.katex-display]:overflow-y-hidden",
 
   // Blockquotes
   "prose-blockquote:border-l-primary prose-blockquote:bg-primary/5",
@@ -52,9 +57,9 @@ const PROSE_CLASSES = [
   "prose-hr:border-border",
 ].join(" ");
 
-function LessonTable({ children }: { children?: ReactNode }) {
-  const viewport = useRef<HTMLDivElement>(null);
-  const cue = useId();
+/** Report when a scroll area is wider than its space, so the keyboard can reach it. */
+function useOverflow<T extends HTMLElement>() {
+  const viewport = useRef<T>(null);
   const [overflows, setOverflows] = useState(false);
 
   useEffect(() => {
@@ -65,10 +70,42 @@ function LessonTable({ children }: { children?: ReactNode }) {
     if (typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(measure);
     observer.observe(area);
-    // A change to the lesson or its fonts can resize only the table.
+    // A change to the lesson or its fonts can resize only the content.
     if (area.firstElementChild) observer.observe(area.firstElementChild);
     return () => observer.disconnect();
   }, []);
+
+  return { viewport, overflows };
+}
+
+/** A wide display equation scrolls like a wide table. */
+function DisplayMath({ className, children }: { className: string; children?: ReactNode }) {
+  const { viewport, overflows } = useOverflow<HTMLSpanElement>();
+  const cue = useId();
+
+  return (
+    <>
+      {overflows && (
+        <span id={cue} className="block text-sm print:hidden">
+          Scroll left or right to see the full equation.
+        </span>
+      )}
+      <span
+        ref={viewport}
+        role={overflows ? "region" : undefined}
+        aria-labelledby={overflows ? cue : undefined}
+        tabIndex={overflows ? 0 : undefined}
+        className={className}
+      >
+        {children}
+      </span>
+    </>
+  );
+}
+
+function LessonTable({ children }: { children?: ReactNode }) {
+  const { viewport, overflows } = useOverflow<HTMLDivElement>();
+  const cue = useId();
 
   return (
     <div className="my-5">
@@ -101,8 +138,14 @@ const mdComponents: Components = {
       {children}
     </a>
   ),
+  span: ({ node: _node, className, ...props }) =>
+    className?.split(" ").includes("katex-display") ? (
+      <DisplayMath className={className}>{props.children}</DisplayMath>
+    ) : (
+      <span className={className} {...props} />
+    ),
   table: LessonTable,
-  thead: ({ children }) => <thead className="bg-primary/10 text-primary">{children}</thead>,
+  thead: ({ children }) => <thead className="bg-primary/10 text-foreground">{children}</thead>,
   th: ({ children }) => (
     <th className="px-4 py-2.5 text-left font-semibold text-xs border-b border-border">
       {children}
@@ -129,7 +172,12 @@ export function MarkdownRenderer({ content, className }: MarkdownRendererProps) 
   const markdown = parseMathSegments(content)
     .map((segment) => {
       if (segment.type === "block-math") return `\n$$\n${segment.content}\n$$\n`;
-      if (segment.type === "inline-math") return `$${segment.content}$`;
+      if (segment.type === "inline-math")
+        // KaTeX does not wrap a list of points. Let the line break after each point.
+        // The Markdown parser ends the math at a "$", also after a backslash.
+        return `$${segment.content
+          .replace(/\),\s*(?=[A-Z]?\()/g, "), \\allowbreak ")
+          .replace(/\\\$/g, "\\text{\\textdollar}")}$`;
       return segment.content;
     })
     .join("");

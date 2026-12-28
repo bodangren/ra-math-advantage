@@ -45,7 +45,7 @@ describe("phase-types", () => {
       const info = getPhaseDisplayInfo("explore");
       expect(info.label).toBe("Explore");
       expect(info.icon).toBe("compass");
-      expect(info.color).toBe("text-blue-600");
+      expect(info.color).toBe("text-blue-800");
       expect(info.bgColor).toBe("bg-blue-50");
     });
 

@@ -28,7 +28,7 @@ export const UNIT7_PROBLEM_FAMILIES: ProblemFamilyInput[] = [
     componentKey: "step-by-step-solver",
     displayName: "Permutations",
     description: "Calculate permutations to find the number of arrangements when order matters",
-    objectiveIds: ["S-CP.A.1"],
+    objectiveIds: ["S-CP.B.9"],
     difficulty: "standard",
     metadata: { unit: 7, topic: "permutations" },
   },
@@ -39,7 +39,7 @@ export const UNIT7_PROBLEM_FAMILIES: ProblemFamilyInput[] = [
     displayName: "Combinations",
     description:
       "Calculate combinations to find the number of selections when order does not matter",
-    objectiveIds: ["S-CP.A.1"],
+    objectiveIds: ["S-CP.B.9"],
     difficulty: "standard",
     metadata: { unit: 7, topic: "combinations" },
   },

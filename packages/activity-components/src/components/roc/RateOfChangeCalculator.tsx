@@ -5,6 +5,7 @@ import { evaluateFunction } from "@math-platform/graphing-core";
 import { toConvexActivityId } from "@math-platform/practice-core";
 import type { PracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import type { RateOfChangeCalculatorProps } from "../../schemas/rate-of-change-calculator.schema";
+import { MathText } from "../math-text";
 import { GraphingCanvas } from "../graphing/GraphingCanvas";
 import { practiceInput, practicePrimary, practiceSecondary } from "../practice-controls";
 
@@ -34,7 +35,7 @@ function Source({ data, interval: { start, end }, mode }: CalculatorProps) {
   if ("expression" in data) {
     return (
       <p className="rounded-lg bg-blue-50 p-4 font-mono text-lg text-gray-900 break-words">
-        {data.expression}
+        <MathText text={data.expression} />
       </p>
     );
   }
@@ -124,6 +125,7 @@ function RateProblem(props: CalculatorProps) {
   const id = useId();
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState({ fA: "", fB: "", rate: "" });
+  const [wrongStep, setWrongStep] = useState(false);
   const [status, setStatus] = useState<"editing" | "saving" | "failed" | "correct" | "incorrect">(
     "editing",
   );
@@ -140,12 +142,13 @@ function RateProblem(props: CalculatorProps) {
 
   const calculation = `${difference(last, first)} / ${difference(end, start)} = ${rate}`;
   const fields = [
-    { key: "fA", label: `f(${start})` },
-    { key: "fB", label: `f(${end})` },
-    { key: "rate", label: "Average rate of change" },
+    { key: "fA", label: `f(${start})`, x: start, value: first },
+    { key: "fB", label: `f(${end})`, x: end, value: last },
+    { key: "rate", label: "Average rate of change", x: end, value: rate },
   ] as const;
   const finalStep = !guided || step === fields.length - 1;
   const visible = guided ? [fields[step]] : fields;
+  const current = fields[step];
   const complete = visible.every(({ key }) => answers[key].trim() !== "");
 
   async function submit() {
@@ -255,10 +258,23 @@ function RateProblem(props: CalculatorProps) {
                 type="text"
                 value={answers[key]}
                 disabled={locked}
-                onChange={(e) => setAnswers({ ...answers, [key]: e.target.value })}
+                onChange={(e) => {
+                  setAnswers({ ...answers, [key]: e.target.value });
+                  setWrongStep(false);
+                }}
               />
             </div>
           ))}
+          {wrongStep && (
+            <p role="alert">
+              Check {current.label}.{" "}
+              {!Number.isFinite(Number(answers[current.key]))
+                ? "Type a number, such as 0.5."
+                : "expression" in data
+                  ? `Replace x with ${current.x}. Then calculate.`
+                  : `Find the y-value at x = ${current.x}.`}
+            </p>
+          )}
           {!submitted && (
             <div className="flex flex-wrap gap-3">
               {guided && step > 0 && (
@@ -266,7 +282,10 @@ function RateProblem(props: CalculatorProps) {
                   type="button"
                   className={practiceSecondary}
                   disabled={locked}
-                  onClick={() => setStep(step - 1)}
+                  onClick={() => {
+                    setWrongStep(false);
+                    setStep(step - 1);
+                  }}
                 >
                   Back
                 </button>
@@ -285,7 +304,10 @@ function RateProblem(props: CalculatorProps) {
                   type="button"
                   className={practicePrimary}
                   disabled={!complete}
-                  onClick={() => setStep(step + 1)}
+                  onClick={() => {
+                    if (matches(answers[current.key], current.value)) setStep(step + 1);
+                    else setWrongStep(true);
+                  }}
                 >
                   Next
                 </button>

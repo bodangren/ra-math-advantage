@@ -363,7 +363,7 @@ function checkFractionEquivalence(expr1: string, expr2: string): boolean {
     const num = parseInt(match[1], 10);
     const den = parseInt(match[2], 10);
     const constant = parseFloat(match[3]) || 0;
-    return { value: num / den + constant, isAlgebraic: true };
+    return { value: num / den, constant };
   };
 
   const f1 = parseFractionAddition(expr1) || parseAlgebraicFraction(expr1) || parseFraction(expr1);
@@ -371,14 +371,10 @@ function checkFractionEquivalence(expr1: string, expr2: string): boolean {
 
   if (!f1 || !f2) return false;
 
-  const f1IsAlgebraic = "isAlgebraic" in f1 && f1.isAlgebraic;
-  const f2IsAlgebraic = "isAlgebraic" in f2 && f2.isAlgebraic;
-
-  if (f1IsAlgebraic || f2IsAlgebraic) {
-    return Math.abs(f1.value - f2.value) < 0.0001;
-  }
-
-  return Math.abs(f1.value - f2.value) < 0.0001;
+  // Compare the x-coefficient and the constant separately. A number is not an expression in x.
+  const c1 = "constant" in f1 ? f1.constant : undefined;
+  const c2 = "constant" in f2 ? f2.constant : undefined;
+  return c1 === c2 && Math.abs(f1.value - f2.value) < 0.0001;
 }
 
 /**

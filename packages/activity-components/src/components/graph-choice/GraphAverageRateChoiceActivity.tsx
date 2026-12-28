@@ -151,7 +151,6 @@ export function GraphAverageRateChoiceActivity({
               <text
                 x={left - 7}
                 y={yScale(value) + (value === rangeEnd ? 0 : 4)}
-                fontSize={12}
                 textAnchor="end"
                 fill="currentColor"
               >
