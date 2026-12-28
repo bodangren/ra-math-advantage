@@ -171,7 +171,7 @@ describe("PrecalculusTopic14PolynomialExtremaPracticePilot", () => {
     }
     expect(screen.getByText(KNOWLEDGE_STATE.title)).toBeTruthy();
     expect(screen.getByText("In progress")).toBeTruthy();
-    expect(screen.getByText("Ready to practice")).toBeTruthy();
+    expect(screen.getByText("You can try this problem.")).toBeTruthy();
     expect(screen.getAllByRole("textbox")).toHaveLength(3);
     for (const step of GUIDED_STEPS) expect(screen.getByText(step)).toBeTruthy();
     expect(screen.getByText(FIELD_HELP)).toBeTruthy();

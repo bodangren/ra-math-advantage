@@ -186,7 +186,7 @@ describe("PrecalculusTopic13RatePatternClassificationPracticePilot", () => {
     ).toBeTruthy();
     expect(screen.getByText(KNOWLEDGE_STATE.title)).toBeTruthy();
     expect(screen.getByText("In progress")).toBeTruthy();
-    expect(screen.getByText("Ready to practice")).toBeTruthy();
+    expect(screen.getByText("You can try this problem.")).toBeTruthy();
     expect(screen.getByText(guidedVariant.prompt)).toBeTruthy();
     assertTables(guidedVariant.cases);
     for (const step of GUIDED_STEPS) expect(screen.getByText(step)).toBeTruthy();
@@ -304,7 +304,7 @@ describe("PrecalculusTopic13RatePatternClassificationPracticePilot", () => {
     ).toBeTruthy();
     expect(screen.queryByText(KNOWLEDGE_STATE.title)).toBeNull();
     expect(screen.queryByText("In progress")).toBeNull();
-    expect(screen.queryByText("Ready to practice")).toBeNull();
+    expect(screen.queryByText("You can try this problem.")).toBeNull();
   });
 
   it("retries the same create body and key, then retries evidence only", async () => {

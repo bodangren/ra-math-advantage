@@ -117,7 +117,7 @@ describe("PrecalculusTopic12NegativeRateContextPracticePilot", () => {
 
     expect(screen.getByText("Model negative-rate contexts")).toBeTruthy();
     expect(screen.getByText("In progress")).toBeTruthy();
-    expect(screen.getByText("Ready to practice")).toBeTruthy();
+    expect(screen.getByText("You can try this problem.")).toBeTruthy();
   });
 
   it("does not render a knowledge state when it is absent", () => {
@@ -125,7 +125,7 @@ describe("PrecalculusTopic12NegativeRateContextPracticePilot", () => {
 
     expect(screen.queryByText("Model negative-rate contexts")).toBeNull();
     expect(screen.queryByText("In progress")).toBeNull();
-    expect(screen.queryByText("Ready to practice")).toBeNull();
+    expect(screen.queryByText("You can try this problem.")).toBeNull();
   });
 
   it("renders seed-1 Guided practice and sends the exact raw envelope before evidence delivery", async () => {

@@ -878,7 +878,7 @@ describe("PrecalculusMasteryAdvantagePilot acceptance", () => {
 
     expect(screen.getAllByText(PILOT_TITLE)).toHaveLength(2);
     expect(screen.getAllByText(/in progress/i)).toHaveLength(2);
-    expect(screen.getAllByText(/Ready to practice/i)).toHaveLength(2);
+    expect(screen.getAllByText(/You can try this problem/i)).toHaveLength(2);
     expect(screen.queryByText("srs_cards:private")).not.toBeInTheDocument();
     expect(screen.queryByText("srs_review_log:private")).not.toBeInTheDocument();
     expect(screen.queryByText("private-graph-edge")).not.toBeInTheDocument();

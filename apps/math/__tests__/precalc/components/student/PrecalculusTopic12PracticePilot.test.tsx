@@ -44,8 +44,8 @@ describe("PrecalculusTopic12PracticePilot", () => {
     );
 
     expect(screen.getByText("Compare average rates of change across intervals")).toBeTruthy();
-    expect(screen.getByText("Mastered")).toBeTruthy();
-    expect(screen.getByText("Ready to practice")).toBeTruthy();
+    expect(screen.getByText("In progress")).toBeTruthy();
+    expect(screen.getByText("You can try this problem.")).toBeTruthy();
   });
 
   it.each([

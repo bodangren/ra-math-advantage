@@ -3,20 +3,15 @@
 import type { CheckpointSummary } from "@/convex/integrated";
 import { getCourse } from "@/lib/courses/registry";
 import { useState } from "react";
-import { ParentDashboard } from "./ParentDashboard";
 import { StudentSwitcher, type StudentOption } from "./StudentSwitcher";
 import { ParentEmptyStates, type ParentEmptyStateLink } from "./ParentEmptyStates";
-import type { ParentCourseProjection } from "@/convex/parent/visualization";
 
 export interface ParentPortalClientProps {
   /** All active links for this parent (status === 'active'). */
   activeLinks: ParentEmptyStateLink[];
-  /**
-   * Map from studentId to its parent-safe projection. Only students for
-   * which a projection was successfully fetched are in this map.
-   */
   checkpointsByStudentId?: Record<string, CheckpointSummary[] | null>;
-  projectionsByStudentId: Record<string, ParentCourseProjection[]>;
+  /** Active and completed courses for each student. */
+  courseKeysByStudentId: Record<string, string[]>;
   /** Display options for the student switcher. */
   studentOptions: StudentOption[];
   /** The student to display initially (typically the first one or a search-param-selected one). */
@@ -33,15 +28,15 @@ export interface ParentPortalClientProps {
  *
  * The server component (`app/parent/page.tsx`) does all of the auth and
  * data fetching (Convex). It then renders this client component with the
- * already-fetched link list, projections, and student options. This
+ * already-fetched link list, course keys, and student options. This
  * component holds the selected-student state on the client so clicking a
- * switcher button instantly re-renders the dashboard without a full page
+ * switcher button instantly re-renders the page without a full page
  * reload — the privacy boundary stays on the server (no additional Convex
  * calls are made from the client).
  */
 export function ParentPortalClient({
   activeLinks,
-  projectionsByStudentId,
+  courseKeysByStudentId,
   checkpointsByStudentId,
   studentOptions,
   initialSelectedStudentId,
@@ -49,31 +44,22 @@ export function ParentPortalClient({
 }: ParentPortalClientProps) {
   const [selectedStudentId, setSelectedStudentId] = useState(initialSelectedStudentId);
 
-  // Resolve the selected projection; if the requested id is missing or
-  // unprojected, fall back to the first projected student.
-  const projectedIds = studentOptions.map((s) => s.studentId);
-  const safeSelectedId = projectedIds.includes(selectedStudentId)
+  // If the requested id is missing, fall back to the first student.
+  const studentIds = studentOptions.map((s) => s.studentId);
+  const safeSelectedId = studentIds.includes(selectedStudentId)
     ? selectedStudentId
-    : (projectedIds[0] ?? "");
+    : (studentIds[0] ?? "");
 
   const [courseKey, setCourseKey] = useState("");
-  const courses = projectionsByStudentId[safeSelectedId] ?? [];
-  const selected = courses.find((course) => course.courseKey === courseKey) ?? courses[0];
+  const courses = courseKeysByStudentId[safeSelectedId] ?? [];
+  const selected = courses.find((key) => key === courseKey) ?? courses[0];
 
-  // Defensive: if no projections resolved at all, render the
-  // no-activity empty state via the dispatcher.
   if (!selected) {
-    return (
-      <ParentEmptyStates
-        links={activeLinks}
-        hasProjectionNodes={false}
-        studentName={safeSelectedId || undefined}
-      />
-    );
+    return <ParentEmptyStates links={activeLinks} hasCourses={false} />;
   }
 
   const checkpoints = checkpointsByStudentId?.[safeSelectedId];
-  const checkpoint = checkpoints?.find((row) => row.courseKey === selected.courseKey);
+  const checkpoint = checkpoints?.find((row) => row.courseKey === selected);
   const displayName = studentNamesById?.[safeSelectedId] ?? safeSelectedId;
 
   return (
@@ -86,15 +72,20 @@ export function ParentPortalClient({
           setCourseKey("");
         }}
       />
+      <h1 className="text-3xl font-display font-bold text-foreground">{displayName}</h1>
+      <p>
+        The app does not report mastery yet. Ask the teacher about your student&rsquo;s current
+        work.
+      </p>
       {courses.length > 1 ? (
         <label className="flex flex-wrap items-center gap-3 font-semibold">
           Course
           <select
             className="min-h-11 rounded-md border bg-background px-3"
-            value={selected.courseKey}
+            value={selected}
             onChange={(event) => setCourseKey(event.target.value)}
           >
-            {courses.map(({ courseKey: key }) => (
+            {courses.map((key) => (
               <option key={key} value={key}>
                 {getCourse(key).title}
               </option>
@@ -102,7 +93,7 @@ export function ParentPortalClient({
           </select>
         </label>
       ) : (
-        <h2 className="text-xl font-semibold">{getCourse(selected.courseKey).title}</h2>
+        <h2 className="text-xl font-semibold">{getCourse(selected).title}</h2>
       )}
       {checkpoints === null && <p role="status">Checkpoint results are unavailable.</p>}
       {checkpoint && (
@@ -112,16 +103,8 @@ export function ParentPortalClient({
             {checkpoint.first} correct on the first try · {checkpoint.recovered} correct after
             review · {checkpoint.open} still in progress
           </p>
-          <p className="text-sm text-muted-foreground">
-            These counts show checkpoint results. Standard mastery requires separate evidence.
-          </p>
         </section>
       )}
-      <ParentDashboard
-        payload={selected.projection}
-        studentId={safeSelectedId}
-        studentName={displayName}
-      />
     </div>
   );
 }

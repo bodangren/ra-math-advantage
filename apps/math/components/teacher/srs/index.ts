@@ -6,9 +6,6 @@ export type {
   SrsDashboardPanelProps,
 } from "./SrsDashboardPanel";
 
-export { WeakObjectivesPanel } from "./WeakObjectivesPanel";
-export type { WeakObjectiveView, WeakObjectivesPanelProps } from "./WeakObjectivesPanel";
-
 export { StrugglingStudentsPanel } from "./StrugglingStudentsPanel";
 export type {
   StrugglingStudentView,

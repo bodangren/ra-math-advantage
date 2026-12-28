@@ -6,10 +6,8 @@ import {
   type SrsDashboardPanelProps,
   type MisconceptionView,
   type StrugglingStudentView,
-  type WeakObjectiveView,
   MisconceptionPanel,
   SrsDashboardPanel,
-  WeakObjectivesPanel,
   StrugglingStudentsPanel,
 } from "@/components/teacher/srs";
 import { PracticeLoadError } from "@/components/teacher/srs/SrsDashboardPanel";
@@ -22,7 +20,6 @@ interface ClassOption {
 interface SrsDashboardData extends SrsDashboardPanelProps {
   classes: ClassOption[];
   currentClassId: string | null;
-  weakObjectives: WeakObjectiveView[] | null;
   strugglingStudents: StrugglingStudentView[] | null;
   misconceptions: MisconceptionView[] | null;
 }
@@ -31,38 +28,9 @@ interface PageProps {
   searchParams: Promise<{ classId?: string }>;
 }
 
-type Objective = WeakObjectiveView & { evidenceCount: number; studentCount: number };
 interface PracticeGroup extends SrsDashboardData {
   reportStudentIds?: string[];
   nextStart: number | null;
-  weakObjectives: Objective[] | null;
-}
-
-function weakObjectives(rows: Objective[], studentCount: number) {
-  const totals = new Map<string, Objective>();
-  for (const row of rows) {
-    if (!row.evidenceCount) continue;
-    const total = totals.get(row.objectiveId);
-    const evidenceCount = (total?.evidenceCount ?? 0) + row.evidenceCount;
-    const strugglingStudentCount =
-      (total?.strugglingStudentCount ?? 0) + row.strugglingStudentCount;
-    const retention = total ? total.avgRetention * total.evidenceCount : 0;
-    totals.set(row.objectiveId, {
-      ...row,
-      studentCount,
-      evidenceCount,
-      strugglingStudentCount,
-      avgRetention: (retention + row.avgRetention * row.evidenceCount) / evidenceCount,
-      proficientPercent: (100 * (evidenceCount - strugglingStudentCount)) / evidenceCount,
-    });
-  }
-  const priority = { essential: 0, supporting: 1, extension: 2, triaged: 3 };
-  return [...totals.values()]
-    .filter((row) => row.proficientPercent < 50)
-    .sort(
-      (a, b) =>
-        priority[a.priority] - priority[b.priority] || a.proficientPercent - b.proficientPercent,
-    );
 }
 
 function misconceptions(rows: MisconceptionView[]) {
@@ -85,20 +53,16 @@ function combine<T>(lists: (T[] | null)[]) {
   return lists.every((list) => list !== null) ? lists.flat() : null;
 }
 
-function summarize(groups: PracticeGroup[], studentCount: number): SrsDashboardData {
+function summarize(groups: PracticeGroup[]): SrsDashboardData {
   const health = groups.map((group) => group.classHealth);
   const overdue = groups.map((group) => group.overdueLoad);
-  const objectives = combine(groups.map((group) => group.weakObjectives));
   const errors = combine(groups.map((group) => group.misconceptions));
   const students = combine(groups.map((group) => group.strugglingStudents));
   const streaks = combine(groups.map((group) => group.streaks));
   let classHealth = null;
   if (health.every((row) => row !== null)) {
-    const totalCards = health.reduce((sum, row) => sum + row.totalCards, 0);
-    const stability = health.reduce((sum, row) => sum + row.avgStabilityDays * row.totalCards, 0);
     classHealth = {
-      totalCards,
-      avgStabilityDays: totalCards ? stability / totalCards : 0,
+      totalCards: health.reduce((sum, row) => sum + row.totalCards, 0),
       totalActiveStudents: health.reduce((sum, row) => sum + row.totalActiveStudents, 0),
       practicedToday: health.some((row) => row.practicedToday === null)
         ? null
@@ -116,11 +80,12 @@ function summarize(groups: PracticeGroup[], studentCount: number): SrsDashboardD
         }
       : null,
     streaks: streaks?.sort((a, b) => b.streak - a.streak).slice(0, 5) ?? null,
-    weakObjectives: objectives && weakObjectives(objectives, studentCount),
     misconceptions: errors && misconceptions(errors),
     strugglingStudents:
       students
-        ?.sort((a, b) => b.overdueCount - a.overdueCount || a.avgStabilityDays - b.avgStabilityDays)
+        ?.sort(
+          (a, b) => b.overdueCount - a.overdueCount || a.displayName.localeCompare(b.displayName),
+        )
         .slice(0, 10) ?? null,
   };
 }
@@ -160,7 +125,6 @@ async function practiceReport(scope: Awaited<ReturnType<typeof teacherRosterScop
     if (next !== null && (!Number.isSafeInteger(next) || next <= start || next >= roster.length))
       return;
     const ids = new Set(roster.slice(start, next ?? roster.length));
-    const objectives = group.weakObjectives ?? [];
     const valid = (rows: { studentId: string }[] | null) =>
       rows === null ||
       (rows.every((row) => ids.has(row.studentId)) &&
@@ -169,31 +133,19 @@ async function practiceReport(scope: Awaited<ReturnType<typeof teacherRosterScop
       !valid(group.streaks) ||
       !valid(group.strugglingStudents) ||
       (group.overdueLoad &&
-        (group.overdueLoad.perStudent.length !== ids.size ||
-          !valid(group.overdueLoad.perStudent))) ||
-      new Set(objectives.map((row) => row.objectiveId)).size !== objectives.length ||
-      objectives.some(
-        ({ studentCount, evidenceCount, strugglingStudentCount }) =>
-          studentCount !== ids.size ||
-          !Number.isSafeInteger(evidenceCount) ||
-          evidenceCount > studentCount ||
-          !Number.isSafeInteger(strugglingStudentCount) ||
-          strugglingStudentCount < 0 ||
-          strugglingStudentCount > evidenceCount,
-      )
+        (group.overdueLoad.perStudent.length !== ids.size || !valid(group.overdueLoad.perStudent)))
     )
       return;
     groups.push(group);
-    if (next === null) return summarize(groups, roster.length);
+    if (next === null) return summarize(groups);
     start = next;
     group = await read(start, currentClassId);
   }
 }
 
 /**
- * Renders the teacher SRS dashboard page, showing spaced-repetition system
- * health metrics, overdue cards, weak objectives, struggling students, and
- * misconception data for the selected class.
+ * Renders the teacher practice review: planned practice, days of practice and
+ * recorded errors for the selected class. It makes no statement about mastery.
  *
  * @returns {JSX.Element} The rendered SrsDashboardPage JSX.
  */
@@ -203,12 +155,7 @@ export default async function SrsDashboardPage({ searchParams }: PageProps) {
   const data = await practiceReport(scope).catch(() => undefined);
 
   const hasCards = (data?.classHealth?.totalCards ?? 0) > 0;
-  const panels = data && [
-    data.streaks,
-    data.weakObjectives,
-    data.strugglingStudents,
-    data.misconceptions,
-  ];
+  const panels = data && [data.streaks, data.strugglingStudents, data.misconceptions];
   const failed =
     !data?.classHealth && !data?.overdueLoad && panels?.every((panel) => panel === null);
   const empty =
@@ -223,9 +170,10 @@ export default async function SrsDashboardPage({ searchParams }: PageProps) {
         <p>Integrated Math 3</p>
         <h1 className="text-3xl font-display font-bold text-foreground">Practice review</h1>
         <p className="text-muted-foreground text-sm">
-          Check overdue practice. Select a student to review their work. A card is one skill that a
-          student practices again on a planned date. A card is overdue after that date. Memory
-          strength estimates how long a student remembers a skill.
+          This page shows planned practice, days of practice and types of error. Select a student to
+          review their work. A card is one type of practice question for one skill. Each card has a
+          planned date and time. This page counts the cards with a planned time before now. The
+          counts do not show if a student knows a skill.
         </p>
       </div>
 
@@ -253,20 +201,15 @@ export default async function SrsDashboardPage({ searchParams }: PageProps) {
                   streaks={data.streaks}
                 />
 
-                <div className="grid grid-cols-1 gap-6">
-                  {(hasCards || data.weakObjectives?.length !== 0) && (
-                    <WeakObjectivesPanel objectives={data.weakObjectives} />
-                  )}
+                {(hasCards || data.strugglingStudents?.length !== 0) && (
+                  <StrugglingStudentsPanel
+                    students={data.strugglingStudents}
+                    classId={currentClass.id}
+                  />
+                )}
 
-                  {(hasCards || data.strugglingStudents?.length !== 0) && (
-                    <StrugglingStudentsPanel
-                      students={data.strugglingStudents}
-                      classId={currentClass.id}
-                    />
-                  )}
-                </div>
-
-                {(hasCards || data.misconceptions?.length !== 0) && (
+                {/* Most wrong answers have no error type, so an empty list proves nothing. */}
+                {data.misconceptions?.length !== 0 && (
                   <MisconceptionPanel misconceptions={data.misconceptions} />
                 )}
               </>

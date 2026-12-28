@@ -9,14 +9,14 @@ export interface ParentEmptyStateLink {
 
 export interface ParentEmptyStatesProps {
   links: ParentEmptyStateLink[];
-  hasProjectionNodes?: boolean;
+  hasCourses?: boolean;
   studentName?: string;
   children?: ReactNode;
 }
 
 export function ParentEmptyStates({
   links,
-  hasProjectionNodes,
+  hasCourses,
   studentName,
   children,
 }: ParentEmptyStatesProps) {
@@ -30,8 +30,8 @@ export function ParentEmptyStates({
         <h2 className="text-xl font-semibold text-foreground">No students linked yet</h2>
         <p className="text-sm text-muted-foreground">
           Your account is not yet linked to any students. Ask your student&rsquo;s teacher or school
-          administrator to send you an invite. Once they link your account, you&rsquo;ll be able to
-          view your student&rsquo;s progress here.
+          administrator to send you an invite. Once they link your account, you can see your
+          student&rsquo;s courses here.
         </p>
       </div>
     );
@@ -58,20 +58,17 @@ export function ParentEmptyStates({
     );
   }
 
-  if (hasProjectionNodes === false) {
+  if (hasCourses === false) {
     return (
       <div
-        data-testid="parent-empty-state-no-activity"
+        data-testid="parent-empty-state-no-course"
         role="status"
         className="card-workbook p-6 text-center space-y-3"
       >
-        <h2 className="text-xl font-semibold text-foreground">No activity yet</h2>
+        <h2 className="text-xl font-semibold text-foreground">No course to show</h2>
         <p className="text-sm text-muted-foreground">
-          {studentName
-            ? `${studentName} hasn't started any lessons yet.`
-            : "Your student hasn&rsquo;t started any lessons yet."}{" "}
-          Once they begin working through the curriculum, their skill map and progress will appear
-          here. Check back soon!
+          The app has no active or completed course for your student. Ask the teacher about your
+          student&rsquo;s course.
         </p>
       </div>
     );

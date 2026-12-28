@@ -8,8 +8,8 @@ import type { StudentVisualizationV1 } from "@math-platform/knowledge-space-prac
 import { requireCourse, type CourseParams } from "@/lib/courses/access";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { buildStudentDashboardViewModel, type StudentDashboardUnit } from "@/lib/student/dashboard";
-import { resolveStudentSkills, type ReadySkill } from "@/lib/student/skill-lessons.server";
-import { RecommendedNextPanel, SkillTitle } from "@/components/student/RecommendedNextPanel";
+import { resolveStudentSkills } from "@/lib/student/skill-lessons.server";
+import { RecommendedNextPanel } from "@/components/student/RecommendedNextPanel";
 import { im3SkillSets, publicProblem } from "@/lib/practice/im3-skills";
 
 async function recentSkillReview(userId: string) {
@@ -47,45 +47,10 @@ async function recentSkillReview(userId: string) {
           {set.title} · Question {form + 1}
         </Link>
         <p>Check {missed.map(({ label }) => label).join(" · ")}.</p>
-        <p>This practice does not change your grade or mastery.</p>
       </section>
     );
   }
   return null;
-}
-
-function SkillList({ title, items, empty }: { title: string; items: ReadySkill[]; empty: string }) {
-  const heading = (
-    <h2 className="inline font-display text-lg font-semibold">
-      {title} ({items.length})
-    </h2>
-  );
-  const list =
-    items.length === 0 ? (
-      <p className="mt-2 text-sm text-muted-foreground">{empty}</p>
-    ) : (
-      <ul className="mt-2 divide-y divide-border text-sm">
-        {items.map((item) => (
-          <li key={item.nodeId} className="py-2">
-            <SkillTitle skill={item} />
-          </li>
-        ))}
-      </ul>
-    );
-  if (items.length > 5) {
-    return (
-      <details>
-        <summary className="cursor-pointer py-2">{heading}</summary>
-        {list}
-      </details>
-    );
-  }
-  return (
-    <section>
-      {heading}
-      {list}
-    </section>
-  );
 }
 
 export const metadata = { title: "My skills" };
@@ -179,7 +144,7 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
         }).catch(() => null)
       : [];
   const dashboard = buildStudentDashboardViewModel(units ?? [], courseKey);
-  const { recommendedNext, ready } = resolveStudentSkills(progress, dashboard.units, courseKey);
+  const { recommendedNext } = resolveStudentSkills(progress, dashboard.units, courseKey);
   const lessons = dashboard.units.flatMap((unit) => unit.lessons);
   const accessible = lessons.filter((row) => !row.isLocked);
   const available = questions.flatMap((candidate) => {
@@ -194,12 +159,25 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
   const listedStep =
     review &&
     steps?.find((step) => step.lesson === review.lesson && step.example === review.example);
+  const loadFailed = units === null || suggestions === null;
+  const nothingToShow =
+    !loadFailed &&
+    !recommendedNext.length &&
+    !savedSteps &&
+    !skillReview &&
+    steps?.length === 0 &&
+    !review &&
+    !question;
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-6 py-6">
       <div>
         {back}
         <h1 className="text-3xl font-display font-bold text-foreground">My skills</h1>
+        <p>
+          This page does not show mastery yet. Your checked answers stay in your lessons and
+          practice.
+        </p>
       </div>
       <Link
         className="inline-flex min-h-11 items-center text-primary underline"
@@ -222,7 +200,7 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
           </h2>
           <p className="mt-1 text-sm">
             Check the missed step. Three correct answers on new questions complete the practice
-            goal. Your grade stays the same.
+            goal.
           </p>
           <ul className="mt-2 divide-y divide-border">
             {steps.map((step) => {
@@ -287,10 +265,9 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
           className="rounded-xl border border-border bg-card p-4 text-sm sm:p-6"
         >
           <h2 id="next-question-heading" className="font-display text-lg font-semibold">
-            Next scored question
+            Next question
           </h2>
           <p className="mt-2 font-semibold">{question.skill}</p>
-          <p>This question has a separate score.</p>
           {!question.ready && (
             <p>Complete the earlier steps to reach Example {question.example}.</p>
           )}
@@ -304,21 +281,10 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
           </Link>
         </section>
       )}
-      <SkillList
-        title="Ready to learn"
-        items={ready}
-        empty="No recommendations yet. Continue your lessons from the dashboard."
-      />
-      <SkillList
-        title="Review due"
-        items={progress.reviewDue}
-        empty="No skills need review today."
-      />
-      <SkillList
-        title="Mastered skills"
-        items={progress.mastered}
-        empty="No skills are marked as mastered yet."
-      />
+      {nothingToShow && <p>Go back to the dashboard to continue your lessons.</p>}
+      {loadFailed && (
+        <p role="status">We could not load your next work. Reload this page to try again.</p>
+      )}
     </div>
   );
 }

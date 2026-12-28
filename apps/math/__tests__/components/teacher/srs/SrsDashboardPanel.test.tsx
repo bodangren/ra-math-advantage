@@ -10,7 +10,6 @@ import {
 const defaultClassHealth: ClassHealth = {
   totalActiveStudents: 20,
   practicedToday: 15,
-  avgStabilityDays: 0.85,
   totalCards: 500,
 };
 
@@ -44,7 +43,7 @@ describe("SrsDashboardPanel", () => {
       expect(screen.getByText("Class practice")).toBeInTheDocument();
     });
 
-    it("renders four stat cards", () => {
+    it("renders three stat cards", () => {
       render(
         <SrsDashboardPanel
           classHealth={defaultClassHealth}
@@ -54,7 +53,7 @@ describe("SrsDashboardPanel", () => {
       );
 
       const articles = screen.getAllByRole("article");
-      expect(articles).toHaveLength(4);
+      expect(articles).toHaveLength(3);
     });
   });
 
@@ -85,8 +84,8 @@ describe("SrsDashboardPanel", () => {
     });
   });
 
-  describe("memory strength card", () => {
-    it("displays mean stability in days", () => {
+  describe("planned cards card", () => {
+    it("displays the total without an alarm style", () => {
       render(
         <SrsDashboardPanel
           classHealth={defaultClassHealth}
@@ -95,38 +94,11 @@ describe("SrsDashboardPanel", () => {
         />,
       );
 
-      expect(screen.getByText("0.85 days")).toBeInTheDocument();
-      expect(screen.getByText("Memory strength")).toBeInTheDocument();
+      expect(screen.getByText("30")).toHaveClass("text-foreground");
+      expect(screen.getByText("Cards with a planned time before now")).toBeInTheDocument();
     });
 
-    it("displays total cards count", () => {
-      render(
-        <SrsDashboardPanel
-          classHealth={defaultClassHealth}
-          overdueLoad={defaultOverdueLoad}
-          streaks={defaultStreaks}
-        />,
-      );
-
-      expect(screen.getByText("across 500 cards")).toBeInTheDocument();
-    });
-  });
-
-  describe("overdue cards card", () => {
-    it("displays total overdue count", () => {
-      render(
-        <SrsDashboardPanel
-          classHealth={defaultClassHealth}
-          overdueLoad={defaultOverdueLoad}
-          streaks={defaultStreaks}
-        />,
-      );
-
-      expect(screen.getByText("30")).toBeInTheDocument();
-      expect(screen.getByText("Overdue Cards")).toBeInTheDocument();
-    });
-
-    it("displays students with overdue cards", () => {
+    it("displays the number of students", () => {
       render(
         <SrsDashboardPanel
           classHealth={defaultClassHealth}
@@ -247,7 +219,7 @@ describe("SrsDashboardPanel", () => {
   });
 
   describe("edge cases", () => {
-    it("handles zero overdue cards", () => {
+    it("handles zero planned cards", () => {
       const noOverdue: OverdueLoad = {
         totalOverdue: 0,
         perStudent: [],
@@ -257,25 +229,10 @@ describe("SrsDashboardPanel", () => {
         <SrsDashboardPanel classHealth={defaultClassHealth} overdueLoad={noOverdue} streaks={[]} />,
       );
 
-      const overdueCard = screen.getByText("Overdue Cards").closest("article");
+      const overdueCard = screen
+        .getByText("Cards with a planned time before now")
+        .closest("article");
       expect(overdueCard?.textContent).toContain("0");
-    });
-
-    it("handles zero stability", () => {
-      const zeroStability: ClassHealth = {
-        ...defaultClassHealth,
-        avgStabilityDays: 0,
-      };
-
-      render(
-        <SrsDashboardPanel
-          classHealth={zeroStability}
-          overdueLoad={defaultOverdueLoad}
-          streaks={defaultStreaks}
-        />,
-      );
-
-      expect(screen.getByText("0 days")).toBeInTheDocument();
     });
 
     it("handles no streaks", () => {
@@ -290,21 +247,6 @@ describe("SrsDashboardPanel", () => {
       expect(screen.getByText("No active streaks")).toBeInTheDocument();
     });
 
-    it.each([
-      [3.5, "3.5 days"],
-      [1, "1 day"],
-      [0.2, "0.2 days"],
-    ] as const)("uses neutral units for %s", (days, label) => {
-      render(
-        <SrsDashboardPanel
-          classHealth={{ ...defaultClassHealth, avgStabilityDays: days }}
-          overdueLoad={defaultOverdueLoad}
-          streaks={[]}
-        />,
-      );
-      expect(screen.getByText(label)).toHaveClass("text-foreground");
-    });
-
     it("retains card counts when sessions fail", () => {
       render(
         <SrsDashboardPanel
@@ -314,7 +256,7 @@ describe("SrsDashboardPanel", () => {
         />,
       );
       expect(screen.getByText("Could not load.")).toBeVisible();
-      expect(screen.getByText("0.85 days")).toBeVisible();
+      expect(screen.getByText("30")).toBeVisible();
       expect(screen.queryByText(/practiced today|No active streaks/i)).toBeNull();
     });
 

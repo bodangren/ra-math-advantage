@@ -89,7 +89,7 @@ describe("PrecalculusPhysicalContextPracticePilot", () => {
 
     expect(screen.getByText("Select a graph that models a physical context")).toBeTruthy();
     expect(screen.getByText("In progress")).toBeTruthy();
-    expect(screen.getByText("Ready to practice")).toBeTruthy();
+    expect(screen.getByText("You can try this problem.")).toBeTruthy();
   });
 
   it.each([

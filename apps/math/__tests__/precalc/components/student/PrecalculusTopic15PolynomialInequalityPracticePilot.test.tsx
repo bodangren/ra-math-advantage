@@ -252,7 +252,7 @@ describe("PrecalculusTopic15PolynomialInequalityPracticePilot", () => {
 
     expect(screen.getByText("Solve polynomial inequalities using sign charts")).toBeTruthy();
     expect(screen.getByText("In progress")).toBeTruthy();
-    expect(screen.getByText("Ready to practice")).toBeTruthy();
+    expect(screen.getByText("You can try this problem.")).toBeTruthy();
     expect(
       screen.getByRole("heading", { name: "Guided Practice: Polynomial Inequality Sign Chart" }),
     ).toBeTruthy();
@@ -263,7 +263,7 @@ describe("PrecalculusTopic15PolynomialInequalityPracticePilot", () => {
 
     expect(screen.queryByText("Solve polynomial inequalities using sign charts")).toBeNull();
     expect(screen.queryByText("In progress")).toBeNull();
-    expect(screen.queryByText("Ready to practice")).toBeNull();
+    expect(screen.queryByText("You can try this problem.")).toBeNull();
     expect(
       screen.getByRole("heading", { name: "Guided Practice: Polynomial Inequality Sign Chart" }),
     ).toBeTruthy();

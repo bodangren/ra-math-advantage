@@ -10,15 +10,11 @@ const defaultStudents: StrugglingStudentView[] = [
     studentId: "s1",
     displayName: "Alice Chen",
     overdueCount: 15,
-    avgStabilityDays: 0.65,
-    weakestObjective: "F.IF.1",
   },
   {
     studentId: "s2",
     displayName: "Bob Martinez",
     overdueCount: 12,
-    avgStabilityDays: 0.58,
-    weakestObjective: "F.IF.2",
   },
 ];
 
@@ -30,10 +26,12 @@ describe("StrugglingStudentsPanel", () => {
       expect(screen.getByText("Student practice")).toBeInTheDocument();
     });
 
-    it("counts only students with overdue cards", () => {
+    it("counts students who have cards with a planned time before now", () => {
       render(<StrugglingStudentsPanel students={defaultStudents} />);
 
-      expect(screen.getByText("Showing 2 with overdue cards.")).toBeInTheDocument();
+      expect(
+        screen.getByText("Showing 2 students who have cards with a planned time before now."),
+      ).toBeInTheDocument();
     });
   });
 
@@ -45,34 +43,19 @@ describe("StrugglingStudentsPanel", () => {
       expect(screen.getByText("Bob Martinez")).toBeInTheDocument();
     });
 
-    it("displays overdue counts", () => {
+    it("displays the card counts", () => {
       render(<StrugglingStudentsPanel students={defaultStudents} />);
 
       expect(screen.getAllByText("15")).toHaveLength(1);
       expect(screen.getAllByText("12")).toHaveLength(1);
     });
 
-    it("displays weakest objective", () => {
-      render(<StrugglingStudentsPanel students={defaultStudents} />);
+    it("states the plan without memory, urgency or alarm style", () => {
+      const { container } = render(<StrugglingStudentsPanel students={defaultStudents} />);
 
-      expect(screen.getByText("Lowest memory strength for F.IF.1")).toBeInTheDocument();
-      expect(screen.getByText("Lowest memory strength for F.IF.2")).toBeInTheDocument();
-    });
-
-    it("displays memory strength in days", () => {
-      render(<StrugglingStudentsPanel students={defaultStudents} />);
-
-      expect(screen.getByText("0.65 days")).toBeInTheDocument();
-      expect(screen.getByText("0.58 days")).toBeInTheDocument();
-    });
-  });
-
-  describe("ranking", () => {
-    it("displays rank for each student", () => {
-      render(<StrugglingStudentsPanel students={defaultStudents} />);
-
-      expect(screen.getByText("Rank #1 by urgency")).toBeInTheDocument();
-      expect(screen.getByText("Rank #2 by urgency")).toBeInTheDocument();
+      expect(screen.getAllByText("cards with a planned time before now")).toHaveLength(2);
+      expect(screen.queryByText(/overdue|urgency|memory|struggling|weak/i)).toBeNull();
+      expect(container.querySelector('[class*="red-"]')).toBeNull();
     });
   });
 
@@ -103,10 +86,12 @@ describe("StrugglingStudentsPanel", () => {
   });
 
   describe("empty state", () => {
-    it("states when no students are flagged", () => {
+    it("states when no card has a planned time before now", () => {
       render(<StrugglingStudentsPanel students={[]} />);
 
-      expect(screen.getByText("No students flagged.")).toBeInTheDocument();
+      expect(
+        screen.getByText("No student has a card with a planned time before now."),
+      ).toBeInTheDocument();
       expect(screen.queryByText(/on track/i)).toBeNull();
     });
   });
@@ -120,21 +105,8 @@ describe("StrugglingStudentsPanel", () => {
     });
   });
 
-  it.each([
-    [3.5, "3.5 days"],
-    [1, "1 day"],
-    [0.35, "0.35 days"],
-    [0, "0 days"],
-  ] as const)("uses neutral units for %s", (days, label) => {
-    render(
-      <StrugglingStudentsPanel students={[{ ...defaultStudents[0], avgStabilityDays: days }]} />,
-    );
-    expect(screen.getByText("Memory strength")).toBeInTheDocument();
-    expect(screen.getByText(label)).toHaveClass("text-foreground");
-  });
-
   describe("edge cases", () => {
-    it("handles zero overdue count", () => {
+    it("handles a zero count", () => {
       const noOverdue: StrugglingStudentView[] = [
         {
           ...defaultStudents[0],
@@ -145,19 +117,6 @@ describe("StrugglingStudentsPanel", () => {
       render(<StrugglingStudentsPanel students={noOverdue} />);
 
       expect(screen.getByText("0")).toBeInTheDocument();
-    });
-
-    it("handles empty weakest objective", () => {
-      const noWeakest: StrugglingStudentView[] = [
-        {
-          ...defaultStudents[0],
-          weakestObjective: "",
-        },
-      ];
-
-      render(<StrugglingStudentsPanel students={noWeakest} />);
-
-      expect(screen.queryByText(/Lowest memory strength/)).not.toBeInTheDocument();
     });
   });
 });

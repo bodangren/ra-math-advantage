@@ -1,22 +1,16 @@
 import { practiceReadiness, unconfirmedProgress } from "@/lib/precalc/practice/submission-client";
 
-const statusLabels = {
-  not_started: "Not started",
-  in_progress: "In progress",
-  mastered: "Mastered",
-  decaying: "Review due",
-};
-
 export function PracticeProgress({
   state,
   blockedMessage,
 }: {
-  state: Parameters<typeof practiceReadiness>[0] & { status: keyof typeof statusLabels };
+  state: Parameters<typeof practiceReadiness>[0] & { status: string };
   blockedMessage?: string;
 }) {
   return (
     <>
-      <p className="font-semibold">{statusLabels[state.status]}</p>
+      {/* Guided answers do not change this status, so "not_started" does not prove "no work". */}
+      {state.status !== "not_started" && <p className="font-semibold">In progress</p>}
       <p>{practiceReadiness(state, blockedMessage)}</p>
     </>
   );

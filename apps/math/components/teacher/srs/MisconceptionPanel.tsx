@@ -48,18 +48,18 @@ function CustomTooltip({
     <div className="bg-card border border-border rounded-lg p-3 shadow-lg">
       <p className="font-medium text-foreground text-sm">{data.tag}</p>
       <p className="text-xs text-muted-foreground mt-1">
-        {data.count} occurrence{data.count !== 1 ? "s" : ""}
+        Recorded {data.count} time{data.count !== 1 ? "s" : ""}
       </p>
       <p className="text-xs text-muted-foreground mt-1">
-        {data.affectedObjectives.length} objective{data.affectedObjectives.length !== 1 ? "s" : ""}{" "}
-        affected
+        For {data.affectedObjectives.length} objective
+        {data.affectedObjectives.length !== 1 ? "s" : ""}
       </p>
     </div>
   );
 }
 
 /**
- * Renders a horizontal bar chart of top misconceptions with time-window selector.
+ * Renders a horizontal bar chart of the most recorded error types with time-window selector.
  *
  * @param {MisconceptionPanelProps} props - Misconception panel configuration.
  * @returns {JSX.Element} A styled misconception chart panel.
@@ -80,7 +80,7 @@ export function MisconceptionPanel({
     return (
       <div className="bg-card border border-border rounded-lg p-6 shadow-sm">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-semibold text-foreground">Misconception Diagnostics</h2>
+          <h2 className="text-xl font-semibold text-foreground">Types of error</h2>
         </div>
         <div className="h-64 bg-muted/50 rounded-lg animate-pulse" />
       </div>
@@ -91,7 +91,7 @@ export function MisconceptionPanel({
     return (
       <div className="bg-card border border-border rounded-lg p-6 shadow-sm">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-semibold text-foreground">Misconception Diagnostics</h2>
+          <h2 className="text-xl font-semibold text-foreground">Types of error</h2>
           {misconceptions && onTimeWindowChange && (
             <div className="flex items-center gap-1 bg-muted rounded-md p-1">
               {TIME_WINDOWS.map((window) => (
@@ -115,7 +115,7 @@ export function MisconceptionPanel({
           <PracticeLoadError />
         ) : (
           <p className="text-sm text-muted-foreground">
-            No misconceptions flagged in the past {selectedWindow} days.
+            No type of error recorded in the last {selectedWindow} days.
           </p>
         )}
       </div>
@@ -127,7 +127,7 @@ export function MisconceptionPanel({
   return (
     <div className="bg-card border border-border rounded-lg p-6 shadow-sm">
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-xl font-semibold text-foreground">Misconception Diagnostics</h2>
+        <h2 className="text-xl font-semibold text-foreground">Types of error</h2>
         {onTimeWindowChange && (
           <div className="flex items-center gap-2">
             <Clock className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
@@ -152,7 +152,8 @@ export function MisconceptionPanel({
       </div>
 
       <p className="mb-3 text-sm text-muted-foreground">
-        Each bar shows how many times a type of error occurred in the last {selectedWindow} days.
+        Each bar shows how many times practice recorded a type of error in the last {selectedWindow}{" "}
+        days. A record does not show why a student made the error.
       </p>
       <div className="h-64">
         <ResponsiveContainer width="100%" height="100%">
@@ -182,8 +183,10 @@ export function MisconceptionPanel({
 
       <div className="mt-4 pt-4 border-t border-border">
         <div className="flex items-center justify-between text-xs text-muted-foreground">
-          <span>Top {chartData.length} misconceptions</span>
-          <span>{misconceptions.reduce((sum, m) => sum + m.count, 0)} total occurrences</span>
+          <span>
+            Showing {chartData.length} {chartData.length === 1 ? "error type" : "error types"}
+          </span>
+          <span>{misconceptions.reduce((sum, m) => sum + m.count, 0)} recorded in total</span>
         </div>
       </div>
     </div>

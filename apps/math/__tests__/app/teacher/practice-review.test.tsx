@@ -14,6 +14,7 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams("classId=b&view=all"),
 }));
 
+// The server still sends memory and proficiency values. The page must not show them.
 const data = {
   classes: [
     { id: "a", name: "First period" },
@@ -48,17 +49,12 @@ const data = {
 const open = async () => render(await Review({ searchParams: Promise.resolve({ classId: "b" }) }));
 
 const reportStudentIds = ["s1", "s2", "s3", "s4"];
-const rate = data.weakObjectives[0];
 const first = {
   ...data,
   reportStudentIds,
   nextStart: 1,
   streaks: [{ studentId: "s1", displayName: "Taylor", streak: 2 }],
   misconceptions: [{ tag: "sign", count: 2, affectedObjectives: ["A"] }],
-  weakObjectives: [
-    { ...rate, evidenceCount: 1, studentCount: 1, strugglingStudentCount: 0, avgRetention: 0.8 },
-    { ...rate, objectiveId: "half", standardCode: "Half", evidenceCount: 1, studentCount: 1 },
-  ],
 };
 const last = {
   ...first,
@@ -76,18 +72,6 @@ const last = {
     { ...data.strugglingStudents[0], studentId: "s2", displayName: "Riley", overdueCount: 4 },
   ],
   misconceptions: [{ tag: "sign", count: 5, affectedObjectives: ["A", "B"] }],
-  weakObjectives: [
-    { ...rate, evidenceCount: 2, studentCount: 3, strugglingStudentCount: 2, avgRetention: 0.2 },
-    { ...first.weakObjectives[1], studentCount: 3, strugglingStudentCount: 0 },
-    {
-      ...rate,
-      objectiveId: "none",
-      standardCode: "None",
-      studentCount: 3,
-      evidenceCount: 0,
-      strugglingStudentCount: 0,
-    },
-  ],
 };
 
 describe("Teacher practice review", () => {
@@ -114,12 +98,11 @@ describe("Teacher practice review", () => {
     fireEvent.change(selector, { target: { value: "a" } });
     expect(mocks.push).not.toHaveBeenCalled();
     expect(screen.queryByRole("link", { name: /Taylor/ })).toBeNull();
-    expect(screen.queryByText("F.IF.1")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Show class" }));
     expect(mocks.push).toHaveBeenCalledWith("/teacher/dashboard/srs?classId=a&view=all");
     expect(screen.queryByRole("link", { name: /Taylor/ })).toBeNull();
   });
-  it("opens the selected student and gives no click cue on read-only objectives", async () => {
+  it("opens the selected student", async () => {
     await open();
     expect(screen.getByRole("heading", { level: 1, name: "Practice review" })).toBeVisible();
     expect(screen.getByText("Current class · Second period")).toBeVisible();
@@ -128,9 +111,8 @@ describe("Teacher practice review", () => {
       "href",
       "/teacher/students?id=s1&classId=b",
     );
-    expect(screen.getByText("F.IF.1").closest("tr")).not.toHaveClass("cursor-pointer");
   });
-  it("uses one class and time, and weights the full report by cards and students with evidence", async () => {
+  it("uses one class and time, and adds the counts of the full report", async () => {
     mocks.query.mockResolvedValueOnce(first).mockResolvedValueOnce(last);
     render(await Review({ searchParams: Promise.resolve({}) }));
     const { now } = mocks.query.mock.calls[0][1];
@@ -142,47 +124,36 @@ describe("Teacher practice review", () => {
       reportStart: 1,
     });
     expect(screen.getByText("2 practiced today")).toBeVisible();
-    expect(screen.getByText("across 8 cards")).toBeVisible();
-    expect(screen.getByText("2 days")).toBeVisible();
-    expect(screen.getByText("across 2 students")).toBeVisible();
+    expect(screen.getByText("for 2 students").closest("article")).toHaveTextContent("5");
     expect(screen.getByText("7d")).toBeVisible();
     expect(screen.getAllByRole("link")[0]).toHaveAttribute(
       "href",
       "/teacher/students?id=s2&classId=b",
     );
-    expect(screen.getByText("Top 1 misconceptions")).toBeVisible();
-    expect(screen.getByText("7 total occurrences")).toBeVisible();
-    const row = screen.getByText("F.IF.1").closest("tr")!;
-    expect(row).toHaveTextContent("33%");
-    expect(row).toHaveTextContent("40%");
-    expect(row).toHaveTextContent("3 of 4 students with evidence");
-    // Both reports need the full width when the retention column appears.
-    expect(row.closest(".lg\\:grid-cols-2")).toBeNull();
-    expect(screen.queryByText("Half")).toBeNull();
-    expect(screen.queryByText("None")).toBeNull();
+    expect(screen.getByText("Showing 1 error type")).toBeVisible();
+    expect(screen.getByText("7 recorded in total")).toBeVisible();
   });
 
   it("keeps healthy panels but never reports partial totals after a panel fails", async () => {
     mocks.query.mockResolvedValueOnce(first).mockResolvedValueOnce({
       ...last,
-      weakObjectives: null,
       misconceptions: null,
       classHealth: { ...last.classHealth, practicedToday: null },
     });
     await open();
-    expect(screen.getByText("across 8 cards")).toBeVisible();
-    expect(screen.getAllByRole("button", { name: "Try again" })).toHaveLength(3);
-    expect(screen.queryByText(/practiced today|total occurrences|F.IF.1/)).toBeNull();
+    expect(screen.getByText("for 2 students")).toBeVisible();
+    expect(screen.getAllByRole("button", { name: "Try again" })).toHaveLength(2);
+    expect(screen.queryByText(/practiced today|recorded in total/)).toBeNull();
   });
 
-  it("ranks students and objectives across three groups before applying display limits", async () => {
+  it("puts the most planned practice first across three groups before applying display limits", async () => {
     const roster = Array.from({ length: 12 }, (_, index) => "s" + (index + 1));
     for (const start of [0, 4, 8]) {
       const students = roster.slice(start, start + 4).map((studentId, index) => ({
         ...data.strugglingStudents[0],
         studentId,
         displayName: studentId,
-        avgStabilityDays: 12 - start - index,
+        overdueCount: start + index + 1,
         streak: start + index + 1,
       }));
       mocks.query.mockResolvedValueOnce({
@@ -193,17 +164,6 @@ describe("Teacher practice review", () => {
         overdueLoad: { totalOverdue: 4, perStudent: students },
         streaks: students,
         strugglingStudents: students,
-        weakObjectives: ["triaged", "essential", "supporting", "extension", "essential"].map(
-          (priority, i) => ({
-            ...rate,
-            priority,
-            objectiveId: String(i),
-            standardCode: "Code" + i,
-            studentCount: 4,
-            evidenceCount: 4,
-            strugglingStudentCount: i === 1 ? 3 : 4,
-          }),
-        ),
       });
     }
     await open();
@@ -218,13 +178,6 @@ describe("Teacher practice review", () => {
       "9d",
       "8d",
     ]);
-    expect(screen.getAllByText(/^Code/).map((node) => node.textContent)).toEqual([
-      "Code4",
-      "Code1",
-      "Code2",
-      "Code3",
-      "Code0",
-    ]);
   });
 
   it.each([
@@ -233,31 +186,23 @@ describe("Teacher practice review", () => {
     ["changed roster", { ...last, reportStudentIds: [...reportStudentIds].reverse() }],
     ["missing roster", { ...last, reportStudentIds: undefined }],
     ["stalled cursor", { ...last, nextStart: 1 }],
-    [
-      "duplicate objective",
-      { ...last, weakObjectives: [...last.weakObjectives, last.weakObjectives[0]] },
-    ],
-    [
-      "invalid evidence",
-      { ...last, weakObjectives: [{ ...last.weakObjectives[0], evidenceCount: 1 }] },
-    ],
     ["wrong student", { ...last, strugglingStudents: first.strugglingStudents }],
     ["incomplete group", { ...last, overdueLoad: { totalOverdue: 0, perStudent: [] } }],
   ])("discards the report and offers a retry for %s", async (_, group) => {
     mocks.query.mockResolvedValueOnce(first).mockResolvedValueOnce(group);
     await open();
     expect(screen.getByRole("button", { name: "Try again" })).toBeVisible();
-    expect(screen.queryByText(/Taylor|Riley|F.IF.1|No practice data yet/)).toBeNull();
+    expect(screen.queryByText(/Taylor|Riley|No practice data yet/)).toBeNull();
   });
-  it("uses days for card stability and percentages only for actual retention and proficiency", async () => {
-    await open();
-    expect(screen.getAllByText("3.5 days")).toHaveLength(2);
-    expect(screen.getByText("25%")).toBeVisible();
-    expect(screen.getByText("10%")).toBeVisible();
-    expect(screen.queryByText("350%")).toBeNull();
+  it("states the plan and makes no statement about mastery, memory or urgency", async () => {
+    const { container } = await open();
+    expect(screen.getByText("card with a planned time before now")).toBeVisible();
+    expect(container).not.toHaveTextContent(
+      /overdue|weak|struggling|memory|retention|proficien|urgency|master|%|3\.5|F\.IF\.1/i,
+    );
   });
 
-  it("distinguishes an empty class from a class with no overdue practice", async () => {
+  it("distinguishes an empty class from a class with no planned practice before now", async () => {
     mocks.query.mockResolvedValueOnce({
       ...data,
       reportStudentIds: [],
@@ -269,7 +214,9 @@ describe("Teacher practice review", () => {
     });
     await open();
     expect(screen.getByText("No practice data yet.")).toBeVisible();
-    expect(screen.queryByText(/on track|strong understanding|flagged|days|0%/i)).toBeNull();
+    expect(
+      screen.queryByText(/on track|strong understanding|No student has a card|0%/i),
+    ).toBeNull();
     expect(screen.getByRole("combobox")).toBeVisible();
   });
 
@@ -288,7 +235,7 @@ describe("Teacher practice review", () => {
     });
     await open();
     expect(screen.getByText("1 practiced today")).toBeVisible();
-    expect(screen.queryByText(/No practice data yet|flagged|days/i)).toBeNull();
+    expect(screen.queryByText(/No practice data yet|No student has a card/i)).toBeNull();
   });
 
   it("offers one retry and keeps class selection when every panel fails", async () => {
@@ -304,10 +251,12 @@ describe("Teacher practice review", () => {
     await open();
     expect(screen.getByRole("combobox")).toHaveValue("b");
     expect(screen.getByRole("button", { name: "Try again" })).toBeVisible();
-    expect(screen.queryByText(/no classes|unavailable|No practice data yet|flagged/i)).toBeNull();
+    expect(
+      screen.queryByText(/no classes|unavailable|No practice data yet|No student has a card/i),
+    ).toBeNull();
   });
 
-  it("keeps review links for students without overdue practice without flagging them", async () => {
+  it("keeps review links for students who have no planned practice before now", async () => {
     mocks.query.mockResolvedValueOnce({
       ...data,
       overdueLoad: { totalOverdue: 0, perStudent: [{ studentId: "s1", overdueCount: 0 }] },
@@ -315,7 +264,7 @@ describe("Teacher practice review", () => {
       weakObjectives: [],
     });
     await open();
-    expect(screen.getByText("No students flagged.")).toBeVisible();
+    expect(screen.getByText("No student has a card with a planned time before now.")).toBeVisible();
     expect(screen.getByRole("link", { name: /Taylor/ })).toBeVisible();
     expect(
       screen.queryByText(
@@ -324,7 +273,7 @@ describe("Teacher practice review", () => {
     ).toBeNull();
   });
 
-  it.each(["weakObjectives", "misconceptions", "strugglingStudents"])(
+  it.each(["misconceptions", "strugglingStudents"])(
     "reports an unavailable %s panel and keeps sibling results",
     async (key) => {
       mocks.query.mockResolvedValueOnce({ ...data, [key]: null });
@@ -332,7 +281,9 @@ describe("Teacher practice review", () => {
       expect(screen.getByText("Could not load.")).toBeVisible();
       expect(screen.getByRole("button", { name: "Try again" })).toBeVisible();
       expect(screen.getByText("Class practice")).toBeVisible();
-      expect(screen.getByText(key === "weakObjectives" ? "Taylor" : "F.IF.1")).toBeVisible();
+      if (key === "misconceptions") expect(screen.getByText("Taylor")).toBeVisible();
+      // Most wrong answers have no error type, so an empty list is not shown as "no errors".
+      else expect(screen.queryByText("Types of error")).toBeNull();
     },
   );
 
@@ -340,16 +291,15 @@ describe("Teacher practice review", () => {
     mocks.query.mockResolvedValueOnce({
       ...data,
       classHealth: { ...data.classHealth, totalCards: 0 },
-      weakObjectives: null,
       streaks: [{ studentId: "s1", displayName: "Taylor", streak: 2 }],
-      strugglingStudents: [],
+      strugglingStudents: null,
       misconceptions: [{ tag: "sign", count: 2, affectedObjectives: ["F.IF.1"] }],
     });
     await open();
     expect(screen.getByText("Taylor")).toBeVisible();
-    expect(screen.getByText("2 total occurrences")).toBeVisible();
+    expect(screen.getByText("2 recorded in total")).toBeVisible();
     expect(screen.getByText("Could not load.")).toBeVisible();
-    expect(screen.queryByText(/No practice data yet|No students flagged/i)).toBeNull();
+    expect(screen.queryByText(/No practice data yet|No student has a card/i)).toBeNull();
   });
 
   it("offers a retry after a query failure without disclosing internal details", async () => {

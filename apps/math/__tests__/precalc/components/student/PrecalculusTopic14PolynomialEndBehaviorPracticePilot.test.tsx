@@ -274,7 +274,7 @@ describe("PrecalculusTopic14PolynomialEndBehaviorPracticePilot", () => {
 
     expect(screen.getByText(KNOWLEDGE_STATE.title)).toBeTruthy();
     expect(screen.getByText("In progress")).toBeTruthy();
-    expect(screen.getByText("Ready to practice")).toBeTruthy();
+    expect(screen.getByText("You can try this problem.")).toBeTruthy();
   });
 
   it("omits the knowledge-state block when no state is provided", () => {
@@ -282,7 +282,7 @@ describe("PrecalculusTopic14PolynomialEndBehaviorPracticePilot", () => {
 
     expect(screen.queryByText(KNOWLEDGE_STATE.title)).toBeNull();
     expect(screen.queryByText("In progress")).toBeNull();
-    expect(screen.queryByText("Ready to practice")).toBeNull();
+    expect(screen.queryByText("You can try this problem.")).toBeNull();
   });
 
   it("retries a failed create with the identical body and key", async () => {

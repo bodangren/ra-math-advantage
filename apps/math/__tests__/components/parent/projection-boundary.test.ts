@@ -3,9 +3,7 @@
 // Architectural rule (per parent-portal test-strategy.md §4 "Architecture
 // Guardrails" and §5 "Phase 2.1"):
 //
-//   The parent UI MUST consume the parent projection payload from
-//   `@math-platform/knowledge-space-practice` only. It must NEVER reach
-//   into raw graph modules in `@math-platform/knowledge-space-core` — those
+//   The parent UI must NEVER reach into raw graph modules in `@math-platform/knowledge-space-core` — those
 //   leak the canonical graph and bypass the projection boundary that
 //   strips teacher-only fields.
 //
@@ -15,8 +13,6 @@
 //   1. Both directories exist by Phase 2 Green (Red signal at HEAD).
 //   2. No file in those directories imports from
 //      `@math-platform/knowledge-space-core` (raw graph package).
-//   3. At least one file imports from
-//      `@math-platform/knowledge-space-practice` (projection package).
 //
 // Red signal (per test-strategy.md §7):
 //   `npm run ws:im3:test -- __tests__/components/parent/projection-boundary.test.ts`
@@ -51,7 +47,7 @@ const PARENT_COMPONENTS_DIR = join(REPO_ROOT, "apps", "math", "components", "par
 const PARENT_APP_DIR = join(REPO_ROOT, "apps", "math", "app", "parent");
 
 // ---------------------------------------------------------------------------
-// Forbidden / required import patterns
+// Forbidden import patterns
 // ---------------------------------------------------------------------------
 //
 // FORBIDDEN: any import from the raw-graph package. The parent UI must
@@ -63,14 +59,6 @@ const FORBIDDEN_RAW_GRAPH_IMPORTS = [
   /from\s+['"]@math-platform\/knowledge-space-core['"]/,
   /from\s+['"]@math-platform\/knowledge-space-core\/[^'"]+['"]/,
   /from\s+['"]\.\.\/\.\.\/\.\.\/\.\.\/packages\/knowledge-space-core/,
-];
-
-// REQUIRED: at least one parent UI file must import the projection
-// package. This catches the regression where a Green-phase author
-// re-implements the projection locally instead of consuming it.
-const REQUIRED_PROJECTION_IMPORTS = [
-  /from\s+['"]@math-platform\/knowledge-space-practice['"]/,
-  /from\s+['"]@math-platform\/knowledge-space-practice\/[^'"]+['"]/,
 ];
 
 // ---------------------------------------------------------------------------
@@ -154,37 +142,5 @@ describe("parent UI — projection boundary (Phase 2.4)", () => {
     }
 
     expect(violations).toHaveLength(0);
-  });
-
-  it("at least one parent UI file imports the projection package @math-platform/knowledge-space-practice", () => {
-    expect(
-      allFiles.length,
-      "parent UI directories must contain at least one .ts/.tsx file by Phase 2 Green",
-    ).toBeGreaterThan(0);
-
-    let foundProjectionImport = false;
-    const sampleFiles: string[] = [];
-
-    for (const file of allFiles) {
-      const content = readFileSync(file, "utf-8");
-      const lines = content.split("\n");
-      for (let i = 0; i < lines.length; i++) {
-        const line = lines[i] ?? "";
-        for (const pattern of REQUIRED_PROJECTION_IMPORTS) {
-          if (pattern.test(line)) {
-            foundProjectionImport = true;
-            sampleFiles.push(`${file.replace(REPO_ROOT + "/", "")}:${i + 1}`);
-          }
-        }
-      }
-    }
-
-    expect(
-      foundProjectionImport,
-      `At least one parent UI file must import @math-platform/knowledge-space-practice. ` +
-        `Files scanned: ${allFiles.length}. ` +
-        `If the Green implementation uses the projection locally instead, ` +
-        `it bypasses the projection boundary and may leak teacher-only data.`,
-    ).toBe(true);
   });
 });

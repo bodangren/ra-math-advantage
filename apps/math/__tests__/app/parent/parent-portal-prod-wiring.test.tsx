@@ -24,8 +24,8 @@ import { makeParentClaims } from "@/__tests__/_fixtures/parent-portal/parentClai
  * stub. These tests render the real production route with the auth and Convex
  * seams stubbed, asserting that the route:
  *   - calls `requireParentServerSessionClaims('/parent')`,
- *   - fetches parent links and a parent-safe projection,
- *   - renders `ParentDashboard`, `StudentSwitcher`, and `ParentEmptyStates`
+ *   - fetches parent links and the student courses,
+ *   - renders `ParentPortalClient`, `StudentSwitcher`, and `ParentEmptyStates`
  *     from live route data,
  *   - fails closed for non-parent sessions and teacher-only fields,
  *   - has at least one non-test caller for every component/service.
@@ -56,13 +56,24 @@ vi.mock("@/lib/convex/server", () => {
   };
 });
 
+/** The skill states are not mastery, so the page must not state them. */
+function expectNoSkillStatements() {
+  const text = document.body.textContent ?? "";
+  expect(text).toContain("The app does not report mastery yet.");
+  expect(text).not.toMatch(
+    /mastered|ready|blocked|blockers|review due|next focus|trend|steady|improving|%/i,
+  );
+  for (const { nodes } of Object.values(parentProjectionsByStudentId))
+    for (const { title } of nodes) expect(text).not.toContain(title);
+}
+
 async function loadParentPage() {
   const { default: ParentPage } = await import("@/app/parent/page");
   return ParentPage;
 }
 
 describe("ParentPage — one linked student", () => {
-  it("renders ParentDashboard from the parent projection payload", async () => {
+  it("shows the name, course and checkpoint counts, and no skill states", async () => {
     const { requireParentServerSessionClaims } = await import("@/lib/auth/parent-server-guards");
     (requireParentServerSessionClaims as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(
       parentClaims,
@@ -92,9 +103,12 @@ describe("ParentPage — one linked student", () => {
     const jsx = await ParentPage();
     render(jsx);
 
+    // The props go to the browser, so they must not contain the projection.
+    expect(JSON.stringify(jsx.props)).not.toMatch(/projection|canDoSummary|nodeId/);
+    expect(screen.getByRole("heading", { level: 1, name: "Student Alpha" })).toBeVisible();
     expect(screen.getByText("Integrated Math 1")).toBeVisible();
     expect(screen.getByText(/3 correct on the first try/)).toBeVisible();
-    expect(screen.getByTestId("parent-dashboard-can-do")).toHaveTextContent("Can Quadratic basics");
+    expectNoSkillStatements();
     expect(screen.getByTestId("parent-student-switcher-single")).toBeInTheDocument();
     expect(screen.queryByTestId("parent-empty-state-no-links")).not.toBeInTheDocument();
 
@@ -185,20 +199,19 @@ describe("ParentPage — multi-student switcher", () => {
     const switcher = screen.getByTestId("parent-student-switcher");
     expect(switcher).toBeInTheDocument();
     expect(screen.getAllByRole("button")).toHaveLength(2);
-    expect(screen.getByTestId("parent-dashboard-can-do")).toHaveTextContent("Can Quadratic basics");
+    expect(screen.getByRole("heading", { level: 1, name: "Student Alpha" })).toBeVisible();
     const course = screen.getByRole("combobox", { name: "Course" });
     expect(course).toHaveDisplayValue("Integrated Math 2");
     expect(screen.getByText(/4 correct on the first try/)).toBeVisible();
     fireEvent.change(course, { target: { value: "precalc" } });
     expect(course).toHaveDisplayValue("AP Precalculus");
     expect(screen.queryByText(/4 correct on the first try/)).not.toBeInTheDocument();
-    expect(screen.getByTestId("parent-dashboard-can-do")).toHaveTextContent(
-      "No skills mastered yet",
-    );
+    expectNoSkillStatements();
     fireEvent.click(screen.getAllByRole("button")[1]);
     expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
     expect(screen.getByText("Integrated Math 1")).toBeVisible();
-    expect(screen.getByTestId("parent-dashboard-can-do")).toHaveTextContent("Calculus foundations");
+    expect(screen.getByRole("heading", { level: 1, name: "Student Beta" })).toBeVisible();
+    expectNoSkillStatements();
 
     expect(requireParentServerSessionClaims).toHaveBeenCalledWith("/parent");
     expect(mockedFetchInternalQuery).toHaveBeenCalledWith(
@@ -209,6 +222,34 @@ describe("ParentPage — multi-student switcher", () => {
       "parent:visualization:projectParentVisualizationQuery",
       expect.objectContaining({ studentId: STUDENT_BETA_ID }),
     );
+  });
+});
+
+describe("ParentPage — student without skill nodes or courses", () => {
+  it.each([
+    [
+      "checkpoint work but no skill nodes",
+      [{ courseKey: "im2", projection: emptyParentProjection }],
+    ],
+    ["no course", []],
+  ])("states only facts for a student with %s", async (_name, projections) => {
+    const { requireParentServerSessionClaims } = await import("@/lib/auth/parent-server-guards");
+    vi.mocked(requireParentServerSessionClaims).mockResolvedValue(parentClaims);
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    vi.mocked(fetchInternalQuery).mockImplementation((async (ref: unknown) => {
+      if (String(ref).includes("listParentLinksQuery")) return singleStudentLinks;
+      if (String(ref).includes("projectParentVisualizationQuery")) return projections;
+      if (String(ref).includes("parentCheckpoints"))
+        return [{ courseKey: "im2", first: 1, recovered: 0, open: 0 }];
+      return null;
+    }) as never);
+    const ParentPage = await loadParentPage();
+    render(await ParentPage());
+    expect(document.body).not.toHaveTextContent(/no activity|started any lessons/i);
+    if (projections.length) {
+      expect(screen.getByText(/1 correct on the first try/)).toBeVisible();
+      expectNoSkillStatements();
+    } else expect(screen.getByTestId("parent-empty-state-no-course")).toBeVisible();
   });
 });
 
@@ -228,7 +269,7 @@ describe("ParentPage — no linked students", () => {
     render(jsx);
 
     expect(screen.getByTestId("parent-empty-state-no-links")).toBeInTheDocument();
-    expect(screen.queryByTestId("parent-dashboard-can-do")).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { level: 1 })).not.toBeInTheDocument();
     expect(screen.queryByTestId("parent-student-switcher")).not.toBeInTheDocument();
     expect(screen.queryByTestId("parent-student-switcher-single")).not.toBeInTheDocument();
   });
@@ -256,7 +297,7 @@ describe("ParentPage — only pending links", () => {
     render(jsx);
 
     expect(screen.getByTestId("parent-empty-state-pending-link")).toBeInTheDocument();
-    expect(screen.queryByTestId("parent-dashboard-can-do")).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { level: 1 })).not.toBeInTheDocument();
     expect(screen.queryByTestId("parent-student-switcher")).not.toBeInTheDocument();
     expect(screen.queryByTestId("parent-student-switcher-single")).not.toBeInTheDocument();
   });
@@ -365,7 +406,7 @@ describe("ParentPage — non-test-caller contract", () => {
     }
 
     const requiredCallers = [
-      { symbol: "ParentDashboard", ownFile: "/ParentDashboard.tsx" },
+      { symbol: "ParentPortalClient", ownFile: "/ParentPortalClient.tsx" },
       { symbol: "StudentSwitcher", ownFile: "/StudentSwitcher.tsx" },
       { symbol: "ParentEmptyStates", ownFile: "/ParentEmptyStates.tsx" },
       { symbol: "requireParentServerSessionClaims", ownFile: "/parent-server-guards.ts" },
