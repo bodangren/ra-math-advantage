@@ -626,6 +626,66 @@ describe("isolated staged long-division evidence", () => {
     await save(8);
     expect(await next()).toEqual([]);
   });
+
+  it.each([true, false])(
+    "keeps the next assigned question after practice-only Example 6 (correct %s)",
+    async (correct) => {
+      const { save, next, rows } = squarePractice();
+      vi.spyOn(lessons, "independentPhaseReady").mockResolvedValue(true);
+      rows("activities").push({
+        ...rows("activities")[0],
+        _id: "activities:ex6",
+        stableActivityId: "math.im3.lesson.1.5.example-6.independent",
+        props: publicLesson11Practice(authoredPractice("1.5", 6, "independent")!),
+      });
+      await save(5);
+      await save(6, correct ? [] : ["model"]);
+      const history = structuredClone(rows("activity_submissions"));
+      expect(await next()).toEqual([
+        { lesson: "1.5", example: 7, skill: expect.any(String), ready: true },
+      ]);
+      expect(rows("activity_submissions")).toEqual(history);
+      const last = rows("activity_submissions").at(-1)!;
+      last.stableActivityId = "math.im3.lesson.1.5.example-5.independent";
+      expect(await next()).toEqual([]);
+      delete last.stableActivityId;
+      rows("activities").at(-1)!.props = {};
+      expect(await next()).toEqual([]);
+    },
+  );
+
+  it("keeps the IM3 window separate from AP independent submissions", async () => {
+    const { save, next, rows } = squarePractice();
+    vi.spyOn(lessons, "independentPhaseReady").mockResolvedValue(true);
+    await save(5);
+    for (let i = 0; i < 40; i++) {
+      rows("activity_submissions").push({
+        userId: learner,
+        courseKey: "precalc",
+        activityId: "activities:ap",
+        submissionData: { mode: "independent_practice" },
+      });
+    }
+    expect(await next()).toMatchObject([{ lesson: "1.5", example: 7, ready: true }]);
+  });
+
+  it("does not reuse a perfect score past an assigned miss, invalid score or unknown activity", async () => {
+    const { save, next, rows } = squarePractice();
+    vi.spyOn(lessons, "independentPhaseReady").mockResolvedValue(true);
+    await save(5);
+    await save(8, ["square-term"]);
+    expect(await next()).toMatchObject([{ example: 8, reviewStep: expect.any(String) }]);
+    const last = rows("activity_submissions").at(-1)!;
+    last.gradedAt = undefined;
+    expect(await next()).toEqual([]);
+    rows("activities").splice(
+      rows("activities").findIndex((a) => a._id === last.activityId),
+      1,
+    );
+    last.gradedAt = Date.now();
+    expect(await next()).toEqual([]);
+  });
+
   async function lateMiss(hold?: 7 | 8) {
     const { save, reload, rows } = squarePractice();
     const account = { role: "student", organizationId: "school", username: "fixture" };

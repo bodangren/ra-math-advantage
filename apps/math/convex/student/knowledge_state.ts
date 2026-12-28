@@ -250,12 +250,12 @@ export const getNextIndependent = internalQuery({
   handler: async (ctx, { studentId }) => {
     const recent = await ctx.db
       .query("activity_submissions")
-      .withIndex("by_user", (q) => q.eq("userId", studentId))
+      .withIndex("by_user_and_course", (q) => q.eq("userId", studentId).eq("courseKey", undefined))
       .order("desc")
       .take(40);
     const scores = recent.filter((row) => row.submissionData.mode === "independent_practice");
     const [tasks, review] = await Promise.all([
-      unusedIndependentExercises(ctx, studentId, scores[0]),
+      unusedIndependentExercises(ctx, studentId, scores),
       recentIndependentReview(ctx, scores, (lesson, example, activity) =>
         independentPhaseReady(ctx, studentId, lesson, example, activity, true),
       ),

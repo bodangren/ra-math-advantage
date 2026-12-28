@@ -1,5 +1,6 @@
 import { im3Variant } from "./im3_practice";
 import { independentExtensions } from "../../curriculum/im3/independent-extensions";
+import exerciseChecks from "../../curriculum/im3/exercise-checks.json";
 import credit from "../../curriculum/im3/skill-graph/im3-independent-practice-credit.json";
 import titles from "../../curriculum/im3/skill-graph/prerelease-skill-titles.json";
 import {
@@ -36,6 +37,7 @@ const assignments: Readonly<Record<string, string>> = credit.assigned;
 const standards: Readonly<Record<string, { code: string; scope: string; plus?: boolean }[]>> =
   credit.standards;
 const skillTitles: Readonly<Record<string, string>> = titles;
+const independentId = /^math\.im3\.lesson\.(\d+\.\d+)\.example-([1-9]\d*)\.independent$/;
 
 async function assignedExercise(ctx: QueryCtx, activity: Doc<"activities">) {
   const id = activity._id;
@@ -44,8 +46,7 @@ async function assignedExercise(ctx: QueryCtx, activity: Doc<"activities">) {
     .withIndex("by_activityId", (q) => q.eq("activityId", id))
     .take(2);
   const stable = activity.stableActivityId;
-  const match =
-    stable && /^math\.im3\.lesson\.(\d+\.\d+)\.example-([1-9]\d*)\.independent$/.exec(stable);
+  const match = stable && independentId.exec(stable);
   const item = items[0];
   if (
     !match ||
@@ -102,10 +103,14 @@ async function matchingActivities(ctx: QueryCtx, stable: string) {
     .take(2);
 }
 
-export async function currentAssignedExercise(ctx: QueryCtx, activity: Doc<"activities">) {
-  if (!activity.stableActivityId) return;
+async function uniqueActivity(ctx: QueryCtx, activity: Doc<"activities">) {
+  if (!activity.stableActivityId) return false;
   const matches = await matchingActivities(ctx, activity.stableActivityId);
-  if (matches.length !== 1 || matches[0]._id !== activity._id) return;
+  return matches.length === 1 && matches[0]._id === activity._id;
+}
+
+export async function currentAssignedExercise(ctx: QueryCtx, activity: Doc<"activities">) {
+  if (!(await uniqueActivity(ctx, activity))) return;
   return assignedExercise(ctx, activity);
 }
 
@@ -141,22 +146,41 @@ export async function recentIndependentReview(
   }
 }
 
+// Only a known practice-only question can be passed over. A miss on the latest
+// assigned exercise or an unverified result stops the search.
+async function latestSuccessfulExercise(ctx: QueryCtx, rows: Doc<"activity_submissions">[]) {
+  for (const row of rows) {
+    if (!validIndependentScore(row)) return;
+    const activity = await ctx.db.get(row.activityId);
+    if (!activity || activity.componentKey !== LESSON11_COMPONENT) return;
+    if (row.stableActivityId !== undefined && row.stableActivityId !== activity.stableActivityId)
+      return;
+    const match = independentId.exec(activity.stableActivityId ?? "");
+    if (!match || !(await uniqueActivity(ctx, activity))) return;
+    const key = match[1] + "-" + match[2];
+    const practiceOnly = Object.hasOwn(exerciseChecks, key);
+    if (!practiceOnly && row.score !== row.maxScore) return;
+    const source = practiceOnly ? undefined : await assignedExercise(ctx, activity);
+    const practice = practiceOnly ? currentLessonPractice(activity) : source?.practice;
+    if (!practice) return;
+    const rubric = gradeLesson11Practice(practice, {}, true);
+    if (
+      rubric.length !== row.maxScore ||
+      rubric.some(({ partId }) => !row.submissionData.parts.some((p) => p.partId === partId))
+    )
+      return;
+    if (source) return source;
+  }
+}
+
 // A correction can lead to new work. It cannot make an attempted question new again.
 export async function unusedIndependentExercises(
   ctx: QueryCtx,
   studentId: Id<"profiles">,
-  row: Doc<"activity_submissions"> | undefined,
+  rows: Doc<"activity_submissions">[],
 ) {
-  if (!row || row.score !== row.maxScore || !validIndependentScore(row)) return [];
-  const activity = await ctx.db.get(row.activityId);
-  const source = activity && (await currentAssignedExercise(ctx, activity));
+  const source = await latestSuccessfulExercise(ctx, rows);
   if (!source) return [];
-  const rubric = gradeLesson11Practice(source.practice, {}, true);
-  if (
-    rubric.length !== row.maxScore ||
-    rubric.some(({ partId }) => !row.submissionData.parts.some((p) => p.partId === partId))
-  )
-    return [];
   const key = source.lesson + "-" + source.example;
   const skillId = assignments[key];
   const alternatives = Object.keys(assignments).filter(
