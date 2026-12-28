@@ -546,7 +546,7 @@ Complete T8.1 through T8.4 for Stage A. Complete T8.5 through T8.7 after P5.
     - Run the synthetic teacher and student rehearsal in both courses on the checked release.
     - Done when both course flows pass on the same live URL. Record the build commit and report the URL to the PM.
 
-## Phase P9: Repository and close
+## Phase P9: Repository and close [checkpoint: fa8d33e7d]
 
 - [x] Task: T9.1 — Stop tracking publisher PDFs (Green). Commit: `434f4929`.
     - Inventory publisher files with `git ls-files "*.pdf"`, including files outside curriculum directories.
@@ -555,21 +555,21 @@ Complete T8.1 through T8.4 for Stage A. Complete T8.5 through T8.7 after P5.
     - Use `git rm --cached` for the publisher files. Add the applicable pattern to `.gitignore`.
     - Keep the files on disk. Do not rewrite history.
     - Done when the publisher PDFs remain on disk but Git does not track them. CI does not require those tracked paths.
-- [x] Task: T9.2 — Compute repository CI cost (Green).
+- [x] Task: T9.2 — Compute repository CI cost (Green). `fa8d33e7d`
     - Inspect `.github/workflows` for jobs, matrix dimensions, and triggers.
     - Use `gh run list` for typical runtime. Calculate monthly Actions minutes for the current workload.
     - Record the calculation and applicable free Actions allowance in `evidence.md`.
     - Done when the evidence shows whether private repository CI fits the free allowance.
-- [x] Task: T9.2a — Change repository visibility only if the free allowance covers the expected workload.
+- [x] Task: T9.2a — Change repository visibility only if the free allowance covers the expected workload. `fa8d33e7d`
     - [x] Keep the repository public. The [busy month estimate](./evidence.md#repository-visibility-on-28-december) exceeds the GitHub Free allowance.
-- [x] Task: T9.3 — Rehearse the class on the live URL (orchestrator; Green).
+- [x] Task: T9.3 — Rehearse the class on the live URL (orchestrator; Green). `fa8d33e7d`
     - Use a synthetic class in each course. Sign in as the teacher, create a class, create students, and assign a lesson.
     - Sign in as a student. Finish a phase and reload. Verify the gradebook score.
     - Reset a student password as the teacher. Verify the student can sign in with the new password.
     - Check access through the school's Hong Kong VPN when available. Check direct access for home users. Record the devices and networks.
     - [x] The [signed checklist](./evidence.md#signed-class-rehearsal-on-28-december) records the result of each action on the school site at `da62dcca8`.
 - [b] Task: T9.3a — Approve the real school class day. Done when Daniel authorizes the class after school privacy and access checks. deferred:daniel
-- [x] Task: T9.4 — Prepare whole-track phase acceptance and closeout (Green; orchestrator).
+- [x] Task: T9.4 — Prepare whole-track phase acceptance and closeout (Green; orchestrator). `fa8d33e7d`
     - Complete the checkpoint protocol and commit all acceptance inputs.
     - Verify that the deployed code matches the accepted release commit. Record any later record-only commits.
     - Done when the evidence and checkpoint identify the immutable HEAD for whole-track acceptance.
