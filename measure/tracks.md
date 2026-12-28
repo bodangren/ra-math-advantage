@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   [AP classroom evidence](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-classroom-evidence-on-28-december) now separates inverse values, rational models and inequality solutions. The graph still needs review.
    The high school classroom goal includes all 116 [interface and usability findings](./reports/ui-ux-review-hs-math-2026-12-23.md). All 11 blockers and 104 other findings passed local checks. See [Task 3.6](./tracks/graph-node-practice-program_20260907/plan.md) for the checks and limits. Check live IM3 submission logs when available. One IM3 save error remains unexplained. Local checks passed for IM3 lesson access, public counts and factor order. IM2 keeps scores when sign-in stops. School verification remains open. The Business Math team owns its separate report.
    IM3 Lesson 9.4 now returns an input error for a blank written explanation. The student can submit a complete response without losing an attempt.
    [Check a method with new values across courses](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#check-a-method-with-new-values-across-courses-on-28-december). Nine Common Core checks now use revised problems or shorter questions. Match each student copy to its teacher key.

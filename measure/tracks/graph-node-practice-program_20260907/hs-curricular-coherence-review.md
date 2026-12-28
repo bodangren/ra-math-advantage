@@ -10,6 +10,21 @@ A student can complete the square correctly and still omit the imaginary unit. T
 
 ## Implementation after the audit
 
+### AP classroom evidence on 28 December
+
+| AP Precalculus task | Evidence for the teacher | Separate check |
+|---|---|---|
+| 1.14, Problem 3 | The input 33 exceeds the observed range of 0 to 25. The prediction is 58.78%. The residual is −3.78 percentage points. | Example 3 uses interpolation at 20 years. |
+| 1.14, Problem 4 | Check the concentration in grams per liter. The values at 0 and 40 liters are 4 and 3.2. | Use the scoring guide for inverse variation. |
+| 2.8, Problem 5 | Exchanging ordered pairs shows part of F-BF.B.4c (+). | Use Problem 2 for the inverse expression in F-BF.B.4a. |
+| 2.13, Problems 1 and 5 | Check equations in parts (a) through (c). Check inequalities in part (d) and Problem 5. | Ask the student to create an inequality from a context. |
+
+Mastery Advantage draft `565bfe2` corrected 21 of 189 source references. It removed two independent practice references from the inverse variation entry. All 93 question references and 94 key references now match the source headings. The graph has 2,998 nodes and 7,135 edges. The 187 draft standards links still need review. No student received credit from these changes.
+
+The graph passed 102 checks twice. The offline report passed 14 checks, including the AP objectives and all 12 integrated math test areas. The isolated build passed 44 release and download tests. The type check, formatting, lint, build, release check and project check passed. The local Worker preserved 14 sign-in destinations. It denied the signed-out teacher download. These tests used a synthetic backend.
+
+The IM3 Lesson 9.2 review found a separate question for row 840. The task requires an acute reference angle as well as a trigonometric value. Check the effect on the existing prerequisite sets before changing the draft support link from row 1005.
+
 The [student practice guide](#student-practice-for-every-prerequisite-on-21-december), [IM3 checks](#im3-long-division-and-distributions-on-23-december) [IM2 and AP checks](#four-cross-course-checks-on-23-december) and [IM2 union check](#check-union-and-intersection-before-the-addition-rule-on-26-december) cover 94 prerequisite links within courses and 44 that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-44-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
 
 Use the [current question counts](#use-optional-scored-questions-in-im3-module-7-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [385 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-7-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.

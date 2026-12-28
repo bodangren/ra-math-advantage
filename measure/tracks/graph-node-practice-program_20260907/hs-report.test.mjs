@@ -6188,6 +6188,26 @@ test("place AP worked examples by objective and distinguish partial operations",
   }
 });
 
+test("separate inverse values, rational models and inequality evidence in AP tasks", () => {
+  const data = JSON.parse(
+    readFileSync(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url), "utf8")
+      .split('<script id="data" type="application/json">')[1]
+      .split("</script>")[0],
+  );
+  const check = id => data.objectives.find(row => row.Objective === "APPC-" + id)["Teacher check"];
+  assert.match(check("1.14.B"), /concentration.*inverse variation/);
+  assert.match(check("1.14.C"), /20.*interpolation.*33.*residual/);
+  assert.match(check("2.13.A"), /1\(a.*1\(d\).*5.*create/);
+  const pairs = data.objectives.find(row => row.Objective === "APPC-2.8.A");
+  assert.equal(pairs["Direct Worked examples"], "math.us-hs.example.ap-precalc.2.8.004");
+  assert.equal(pairs["Independent problem"], "Problem 5");
+  assert.match(pairs["Teacher check"], /F-BF\.B\.4c.*F-BF\.B\.4a/);
+  for (const [code, count] of [["F-BF.B.4a", "10"], ["F-BF.B.4c", "6"]]) {
+    const standard = data.standards.find(row => row["Common Core"] === code);
+    assert.equal(standard["Worked links"], count, code);
+  }
+});
+
 test("count AP worked links without granting a matrix skill for an example", () => {
   const data = JSON.parse(
     readFileSync(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url), "utf8")
