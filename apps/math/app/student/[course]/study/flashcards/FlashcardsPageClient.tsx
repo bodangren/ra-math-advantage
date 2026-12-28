@@ -9,6 +9,7 @@ import { getGlossaryTermsByModule } from "@/lib/study/glossary";
 import { useStudySession } from "../useStudySession";
 
 interface FlashcardsPageClientProps {
+  userId: string;
   allTerms: GlossaryTerm[];
   moduleNumbers: number[];
 }
@@ -19,7 +20,11 @@ interface FlashcardsPageClientProps {
  *
  * @returns {JSX.Element} The rendered FlashcardsPageClient JSX.
  */
-export function FlashcardsPageClient({ allTerms, moduleNumbers }: FlashcardsPageClientProps) {
+export function FlashcardsPageClient({
+  userId,
+  allTerms,
+  moduleNumbers,
+}: FlashcardsPageClientProps) {
   const [selectedModule, setSelectedModule] = useState<number | null>(null);
   const [sessionTerms, setSessionTerms] = useState<GlossaryTerm[]>(allTerms);
   const [showPlayer, setShowPlayer] = useState(false);
@@ -39,6 +44,7 @@ export function FlashcardsPageClient({ allTerms, moduleNumbers }: FlashcardsPage
 
   const { onComplete, status, onRate, round, canLeave } = useStudySession(
     "flashcards",
+    userId,
     selectedModule,
   );
   if (showPlayer) {

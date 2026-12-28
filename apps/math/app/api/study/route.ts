@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { requireStudentRequestClaims } from "@/lib/auth/server";
+import { enrolledCourses } from "@/lib/courses/catalog";
 import { fetchInternalMutation, fetchInternalQuery, internal } from "@/lib/convex/server";
 import { getGlossaryTermBySlug, getGlossaryTermsByModule, GLOSSARY } from "@/lib/study/glossary";
 
@@ -41,10 +42,21 @@ const session = z
     );
   });
 const input = z.union([rating, session]);
-export async function GET(request: Request) {
+
+async function requireStudyStudent(request: Request) {
   const claims = await requireStudentRequestClaims(request);
   if (claims instanceof Response) return claims;
+  if (request.headers.get("x-lesson-user") !== claims.sub)
+    return Response.json({ error: "Sign in with the same account." }, { status: 401 });
+  if (!(await enrolledCourses(claims.sub)).some((course) => course.courseKey === "im3"))
+    return Response.json({ error: "Select an enrolled course." }, { status: 403 });
+  return claims;
+}
+
+export async function GET(request: Request) {
   try {
+    const claims = await requireStudyStudent(request);
+    if (claims instanceof Response) return claims;
     const due: { termSlug: string }[] = await fetchInternalQuery(internal.study.getDueTerms, {
       userId: claims.sub,
     });
@@ -58,12 +70,12 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const claims = await requireStudentRequestClaims(request);
-  if (claims instanceof Response) return claims;
-  const parsed = input.safeParse(await request.json().catch(() => null));
-  if (!parsed.success) return Response.json({ error: "Invalid study data." }, { status: 400 });
-  const userId = claims.sub;
   try {
+    const claims = await requireStudyStudent(request);
+    if (claims instanceof Response) return claims;
+    const parsed = input.safeParse(await request.json().catch(() => null));
+    if (!parsed.success) return Response.json({ error: "Invalid study data." }, { status: 400 });
+    const userId = claims.sub;
     if ("rating" in parsed.data) {
       await fetchInternalMutation(internal.study.processReview, { userId, ...parsed.data });
     } else {

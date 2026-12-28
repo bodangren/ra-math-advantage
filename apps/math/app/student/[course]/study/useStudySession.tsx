@@ -6,10 +6,10 @@ import Link from "next/link";
 import type { StudySessionRating, StudySessionResult } from "@math-platform/study-hub-core";
 import type { GlossaryTerm } from "@/lib/study/types";
 
-async function save(record: object) {
+async function save(userId: string, record: object) {
   const response = await fetch("/api/study", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", "x-lesson-user": userId },
     body: JSON.stringify(record),
   });
   if (!response.ok || (await response.json()).success !== true)
@@ -19,6 +19,7 @@ async function save(record: object) {
 /** Keep one attempt ID across retries, including a lost response after a successful save. */
 export function useStudySession(
   activityType: "flashcards" | "srs_review" | "matching" | "speed_round",
+  userId: string,
   moduleNumber: number | null = null,
 ) {
   const attempt = useRef<string>("");
@@ -28,17 +29,20 @@ export function useStudySession(
   const [round, setRound] = useState(0);
   // Replaying a completed due list must not reschedule the same reviews.
   const practiceOnly = activityType === "srs_review" && round > 0;
-  const onRate = useCallback(async (term: GlossaryTerm, rating: StudySessionRating) => {
-    setState("rating");
-    try {
-      attempt.current ||= crypto.randomUUID();
-      await save({ attemptId: attempt.current, termSlug: term.slug, rating });
-      setState("ready");
-    } catch (error) {
-      setState("ratingFailed");
-      throw error;
-    }
-  }, []);
+  const onRate = useCallback(
+    async (term: GlossaryTerm, rating: StudySessionRating) => {
+      setState("rating");
+      try {
+        attempt.current ||= crypto.randomUUID();
+        await save(userId, { attemptId: attempt.current, termSlug: term.slug, rating });
+        setState("ready");
+      } catch (error) {
+        setState("ratingFailed");
+        throw error;
+      }
+    },
+    [userId],
+  );
   const onComplete = useCallback(
     async (results: StudySessionResult) => {
       if (practiceOnly) {
@@ -48,7 +52,7 @@ export function useStudySession(
       setState("saving");
       try {
         attempt.current ||= crypto.randomUUID();
-        await save({
+        await save(userId, {
           attemptId: attempt.current,
           activityType,
           moduleNumber: moduleNumber ?? undefined,
@@ -63,7 +67,7 @@ export function useStudySession(
         setState(results);
       }
     },
-    [activityType, moduleNumber, practiceOnly],
+    [activityType, moduleNumber, practiceOnly, userId],
   );
   const restart = () => {
     attempt.current = "";

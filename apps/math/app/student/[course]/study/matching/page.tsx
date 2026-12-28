@@ -4,7 +4,18 @@ import { MatchingPageClient } from "./MatchingPageClient";
 import { getAllGlossaryModules, GLOSSARY } from "@/lib/study/glossary";
 
 export default async function MatchingPage({ params }: { params: CourseParams }) {
-  await requireCourse("student", params, coursePath("student", "im3", "study/matching"));
+  const { claims } = await requireCourse(
+    "student",
+    params,
+    coursePath("student", "im3", "study/matching"),
+  );
 
-  return <MatchingPageClient allTerms={GLOSSARY} moduleNumbers={getAllGlossaryModules()} />;
+  return (
+    <MatchingPageClient
+      key={claims.sub}
+      userId={claims.sub}
+      allTerms={GLOSSARY}
+      moduleNumbers={getAllGlossaryModules()}
+    />
+  );
 }

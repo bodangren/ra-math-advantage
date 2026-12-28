@@ -10,6 +10,7 @@ import { getGlossaryTermsByModule } from "@/lib/study/glossary";
 import { useStudySession } from "../useStudySession";
 
 interface SpeedRoundPageClientProps {
+  userId: string;
   allTerms: GlossaryTerm[];
   moduleNumbers: number[];
 }
@@ -20,7 +21,11 @@ interface SpeedRoundPageClientProps {
  *
  * @returns {JSX.Element} The rendered SpeedRoundPageClient JSX.
  */
-export function SpeedRoundPageClient({ allTerms, moduleNumbers }: SpeedRoundPageClientProps) {
+export function SpeedRoundPageClient({
+  userId,
+  allTerms,
+  moduleNumbers,
+}: SpeedRoundPageClientProps) {
   const searchParams = useSearchParams();
   const [selectedModule, setSelectedModule] = useState<number | null>(() => {
     const moduleParam = searchParams.get("module");
@@ -60,7 +65,7 @@ export function SpeedRoundPageClient({ allTerms, moduleNumbers }: SpeedRoundPage
     setShowGame(true);
   };
 
-  const { onComplete, status, round } = useStudySession("speed_round", selectedModule);
+  const { onComplete, status, round } = useStudySession("speed_round", userId, selectedModule);
   if (showGame) {
     return (
       <div>

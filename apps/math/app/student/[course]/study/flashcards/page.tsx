@@ -4,7 +4,18 @@ import { FlashcardsPageClient } from "./FlashcardsPageClient";
 import { GLOSSARY, getAllGlossaryModules } from "@/lib/study/glossary";
 
 export default async function FlashcardsPage({ params }: { params: CourseParams }) {
-  await requireCourse("student", params, coursePath("student", "im3", "study/flashcards"));
+  const { claims } = await requireCourse(
+    "student",
+    params,
+    coursePath("student", "im3", "study/flashcards"),
+  );
 
-  return <FlashcardsPageClient allTerms={GLOSSARY} moduleNumbers={getAllGlossaryModules()} />;
+  return (
+    <FlashcardsPageClient
+      key={claims.sub}
+      userId={claims.sub}
+      allTerms={GLOSSARY}
+      moduleNumbers={getAllGlossaryModules()}
+    />
+  );
 }

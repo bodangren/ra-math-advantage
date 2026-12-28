@@ -10,6 +10,7 @@ import { getGlossaryTermsByModule } from "@/lib/study/glossary";
 import { useStudySession } from "../useStudySession";
 
 interface MatchingPageClientProps {
+  userId: string;
   allTerms: GlossaryTerm[];
   moduleNumbers: number[];
 }
@@ -20,7 +21,7 @@ interface MatchingPageClientProps {
  *
  * @returns {JSX.Element} The rendered MatchingPageClient JSX.
  */
-export function MatchingPageClient({ allTerms, moduleNumbers }: MatchingPageClientProps) {
+export function MatchingPageClient({ userId, allTerms, moduleNumbers }: MatchingPageClientProps) {
   const searchParams = useSearchParams();
   const [selectedModule, setSelectedModule] = useState<number | null>(() => {
     const moduleParam = searchParams.get("module");
@@ -60,7 +61,7 @@ export function MatchingPageClient({ allTerms, moduleNumbers }: MatchingPageClie
     setShowGame(true);
   };
 
-  const { onComplete, status, round } = useStudySession("matching", selectedModule);
+  const { onComplete, status, round } = useStudySession("matching", userId, selectedModule);
   if (showGame) {
     return (
       <div>

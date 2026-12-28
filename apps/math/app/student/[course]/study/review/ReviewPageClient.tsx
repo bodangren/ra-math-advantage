@@ -8,8 +8,12 @@ import type { GlossaryTerm } from "@/lib/study/types";
 import { getGlossaryTermBySlug } from "@/lib/study/glossary";
 import { useStudySession } from "../useStudySession";
 
-async function loadReviews(signal: AbortSignal) {
-  const response = await fetch("/api/study", { signal, cache: "no-store" });
+async function loadReviews(userId: string, signal: AbortSignal) {
+  const response = await fetch("/api/study", {
+    signal,
+    cache: "no-store",
+    headers: { "x-lesson-user": userId },
+  });
   if (!response.ok) throw new Error("Unavailable");
   const slugs: unknown = await response.json();
   if (!Array.isArray(slugs)) throw new Error("Invalid review list");
@@ -20,16 +24,18 @@ async function loadReviews(signal: AbortSignal) {
   });
 }
 
-export function ReviewPageClient() {
+export function ReviewPageClient({ userId }: { userId: string }) {
   const [reviews, setReviews] = useState<GlossaryTerm[] | "loading" | "failed">("loading");
   const [showPlayer, setShowPlayer] = useState(false);
   const [request, setRequest] = useState(0);
-  const { onComplete, onRate, status, round, practiceOnly, canLeave } =
-    useStudySession("srs_review");
+  const { onComplete, onRate, status, round, practiceOnly, canLeave } = useStudySession(
+    "srs_review",
+    userId,
+  );
   useEffect(() => {
     const controller = new AbortController();
     const { signal } = controller;
-    void loadReviews(signal)
+    void loadReviews(userId, signal)
       .then((terms) => {
         if (!signal.aborted) setReviews(terms);
       })
@@ -37,7 +43,7 @@ export function ReviewPageClient() {
         if (!signal.aborted) setReviews("failed");
       });
     return () => controller.abort();
-  }, [request]);
+  }, [request, userId]);
   return (
     <div className="mx-auto max-w-2xl space-y-6 px-4 py-8">
       {canLeave && (
