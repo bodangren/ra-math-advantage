@@ -258,6 +258,90 @@ it("keeps the original attempt, hint, recovery and final correct answer separate
 function queryHandler(query: unknown) {
   return (query as { _handler(ctx: unknown, args: unknown): Promise<unknown> })._handler;
 }
+
+it.each(keys)(
+  "groups dated %s help under the original checkpoint for one authorized student",
+  async (courseKey) => {
+    const { rows, scope, save } = await courseFixture(courseKey);
+    const lesson = rows("lessons")[0];
+    const studentId = "profiles:0";
+    assigned.mockResolvedValue(new Map([[lesson._id, new Set(["teacher"])]]));
+    const roster = {
+      lessons: [{ lessonId: lesson._id, lessonTitle: lesson.title, orderIndex: 1 }],
+      rows: [studentId, "profiles:1"].map((id) => ({
+        studentId: id,
+        username: id,
+        displayName: id,
+      })),
+      classes: [],
+    };
+    const runQuery = vi.fn().mockResolvedValue(roster);
+    const read = (selected?: string) =>
+      queryHandler(teacherCheckpoints)(
+        { ...scope, runQuery },
+        {
+          userId: "teacher",
+          classId: "section",
+          courseKey,
+          unitNumber: 1,
+          now: 1,
+          reportStart: 0,
+          ...(selected && { studentId: selected }),
+        },
+      );
+    const answers =
+      courseKey === "im1" ? ["45", "0", "31", "0", "0", "47"] : ["14", "0", "9", "0", "0", "4"];
+    for (const [ordinal, answer] of answers.entries()) await save(ordinal, answer);
+    const saved = rows("activity_submissions");
+    const dates = saved.map((s) => s.submittedAt);
+    expect(saved).toHaveLength(6);
+    expect(await read()).not.toHaveProperty("rows.0.history");
+    expect(await read("outside")).not.toHaveProperty("rows.0.history");
+    const result = await read(studentId);
+    expect(runQuery.mock.lastCall?.[1]).toEqual({
+      userId: "teacher",
+      classId: "section",
+      courseKey,
+      unitNumber: 1,
+      now: 1,
+      reportStart: 0,
+    });
+    expect(result).toHaveProperty("rows.0.history", [
+      [
+        {
+          at: dates[0],
+          result: "specific",
+          step: [
+            { at: dates[1], correct: false },
+            { at: dates[2], correct: true },
+          ],
+          retry: [
+            { at: dates[3], correct: false },
+            { at: dates[4], correct: false },
+          ],
+        },
+        { at: dates[5], result: "correct", step: [], retry: [] },
+      ],
+    ]);
+    expect(result).not.toHaveProperty("rows.1.history");
+    expect(result).toHaveProperty("rows.0.results", ["recovered"]);
+    saved.pop();
+    saved.pop();
+    expect(await read(studentId)).toHaveProperty("rows.0.history.0.0.retry", [
+      { at: dates[3], correct: false },
+    ]);
+    const part = saved[1].submissionData as { artifact: Record<string, unknown> };
+    const prompt = part.artifact.prompt;
+    part.artifact.prompt = "Different question";
+    expect(await read(studentId)).toHaveProperty("rows.0.history", [null]);
+    part.artifact.prompt = prompt;
+    saved[1].submittedAt = -1;
+    expect(await read(studentId)).toHaveProperty("rows.0.history", [null]);
+    saved[1].submittedAt = dates[1];
+    saved.splice(1, 1);
+    expect(await read(studentId)).toHaveProperty("rows.0.history", [null]);
+  },
+);
 it.each(keys)(
   "reports %s checkpoints only to the authorized roster and linked parent",
   async (courseKey) => {

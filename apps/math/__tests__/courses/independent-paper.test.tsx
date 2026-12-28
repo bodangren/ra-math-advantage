@@ -39,12 +39,14 @@ it.each(["im1", "im2"] as const)(
       if (course === "im2")
         expect(existsSync("public" + worksheetPath(unitNumber, orderIndex))).toBe(true);
       const general = reviewFor(course, slug, "-999999");
+      expect(general).toHaveProperty("kind", "general");
       expect(general.step.prompt).toBe(guide.step.prompt);
       expect(general.retry.prompt).toBe(guide.retry.prompt);
-      for (const branch of Object.values(guide)) {
+      for (const [kind, branch] of Object.entries(guide)) {
         if (typeof branch !== "object" || !("wrong" in branch)) continue;
         selected++;
         expect(reviewFor(course, slug, String(branch.wrong)).step.prompt).toBe(branch.prompt);
+        expect(reviewFor(course, slug, String(branch.wrong))).toHaveProperty("kind", kind);
         if ("alsoWrong" in branch)
           expect(reviewFor(course, slug, String(branch.alsoWrong)).step.prompt).toBe(branch.prompt);
       }
