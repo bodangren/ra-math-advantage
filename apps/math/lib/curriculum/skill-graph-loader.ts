@@ -127,6 +127,8 @@ export function courseView(graph: KnowledgeSpace, courseKey: string): KnowledgeS
 /** A shared standard can receive direct evidence. Its related skills cannot inherit that credit. */
 export function objectiveNodeIds(graph: KnowledgeSpace, objectiveId: string): string[] {
   const canonical = canonicalCcssCode(objectiveId);
+  // The graph prints " (+)" after extension standards. School records omit it.
+  const graphCodes = [canonical, canonical + " (+)"];
   return graph.nodes
     .filter((node) => {
       if (node.kind !== "standard" || node.reviewStatus === "rejected") return false;
@@ -135,7 +137,7 @@ export function objectiveNodeIds(graph: KnowledgeSpace, objectiveId: string): st
         (framework === "ccss" || framework === undefined) &&
         typeof code === "string" &&
         code.length > 0 &&
-        canonicalCcssCode(code) === canonical
+        graphCodes.includes(canonicalCcssCode(code))
       );
     })
     .map((node) => node.id);

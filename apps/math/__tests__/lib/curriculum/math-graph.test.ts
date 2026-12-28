@@ -118,6 +118,49 @@ describe("the unified math graph", () => {
     expect(() => courseView(graph, "im2")).toThrow(/graph/i);
   });
 
+  it.each(["im3", "precalc"])("matches %s extension standards with or without the printed (+)", (course) => {
+    const view = courseView(loadMathGraph(), course);
+    const extensions = view.nodes.filter(
+      (n) => n.kind === "standard" && String(n.metadata.code).endsWith(" (+)"),
+    );
+    expect(extensions).toHaveLength(10);
+    for (const { id, metadata } of extensions) {
+      const printed = String(metadata.code);
+      const code = printed.slice(0, -4);
+      expect(objectiveNodeIds(view, code)).toEqual([id]);
+      expect(objectiveNodeIds(view, code.slice(2))).toEqual([id]);
+      expect(objectiveNodeIds(view, printed)).toEqual([id]);
+    }
+    expect(objectiveNodeIds(view, "F-BF.B.4")).toEqual(
+      course === "precalc" ? ["math.standard.ccss.hsf-bf-b-4"] : [],
+    );
+    expect(objectiveNodeIds(view, "F-BF.B.4d")).toEqual(
+      course === "im3" ? ["math.standard.ccss.hsf-bf-b-4d"] : [],
+    );
+    for (const code of ["N-CN.C.9(+)", "N-CN.C.9 (+) ", "N-CN.C.9 (+) (+)"]) {
+      expect(objectiveNodeIds(view, code)).toEqual([]);
+    }
+  });
+
+  it("maps dated extension evidence only to the exact shared standard", () => {
+    const combined = loadMathGraph();
+    expect(objectiveNodeIds(combined, "F-BF.B.4c")).toEqual([
+      "math.standard.ccss.f-bf-b-4c",
+      "math.standard.ccss.hsf-bf-b-4c",
+    ]);
+    const score = {
+      objectiveId: "HSN-CN.C.9",
+      isProficient: true,
+      retentionStrength: 0.9,
+      observedAt: 100,
+      practiceCoverage: 1,
+    };
+    const objectiveId = "math.standard.ccss.hsn-cn-c-9";
+    expect(graphProficiencies(combined, [score])).toEqual([{ ...score, objectiveId }]);
+    expect(combined.nodes.find((n) => n.id === objectiveId)?.reviewStatus).toBe("draft");
+    expect(projectApprovedReadinessGraph(combined).nodes.some((n) => n.id === objectiveId)).toBe(false);
+  });
+
   it("shares exact canonical competencies without credit for a skill, an AP code or a subpart", () => {
     const nodes = [
       ...graph.nodes,
