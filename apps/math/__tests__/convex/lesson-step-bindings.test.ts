@@ -428,6 +428,24 @@ it("keeps a saved signed denominator miss and counts the next normalized fractio
   ]);
 });
 
+it("keeps a saved miss after keyboard support and before equivalent answers", async () => {
+  const submit = await seededLesson("4.6");
+  const id = "independent-extraneous";
+  const answers = {
+    [id]: "242/8",
+    "independent-after-first-square": "ｘ－１０＝１－２sqrt(ｘ)＋ｘ",
+  };
+  const practice = authoredPractice("4.6", 3, "independent")!;
+  expect(
+    gradeLesson11Practice(practice, answers, true, "keyboard").find((p) => p.partId === id)?.score,
+  ).toBe(0);
+  expect(gradeLesson11Practice(practice, answers, true).find((p) => p.partId === id)?.score).toBe(
+    1,
+  );
+  expect(await submit(3, [id], answers)).toMatchObject([{ example: 3, correct: 0 }]);
+  expect(await (await seededLesson("4.6"))(3, [], answers)).toBeUndefined();
+});
+
 it("keeps earlier full-width misses and counts later correct answers", async () => {
   const submit = await seededLesson("1.6");
   expect(await submit(2, ["discriminant"], { discriminant: "７２" })).toMatchObject([

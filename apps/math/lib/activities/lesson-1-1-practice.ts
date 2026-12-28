@@ -20,6 +20,7 @@ import type {
 } from "./statistical-display";
 import { matchesPopulationList, type PopulationStatisticsList } from "./population-statistics";
 import { matchesFactoredProduct } from "./factored-product-answer";
+import { integerPowers, matchesStepForm, singleVariableInput } from "./practice-step-form";
 import { matchesRationalFunction, rationalLineExpression } from "./rational-function";
 import { matchesExpandedPolynomial } from "./expanded-polynomial-answer";
 import type { ModelFamily } from "./model-family-regression";
@@ -769,9 +770,16 @@ export function gradeLesson11Practice(
   practice: Lesson11Practice,
   answers: Record<string, unknown>,
   requireInputs = false,
-  earlierRule?: "joinedDigits" | "shiftText" | "roundedRatio" | "centerY" | "keyboard",
+  earlierRule?:
+    | "joinedDigits"
+    | "shiftText"
+    | "roundedRatio"
+    | "centerY"
+    | "keyboard"
+    | "textForms",
 ) {
-  const previous = earlierRule === "keyboard" ? undefined : earlierRule;
+  const previous =
+    earlierRule === "keyboard" || earlierRule === "textForms" ? undefined : earlierRule;
   const grade = (partId: string, isCorrect: boolean) => ({
     partId,
     rawAnswer: answers[partId] ?? "",
@@ -829,7 +837,7 @@ export function gradeLesson11Practice(
   // Choose and grade one solution path with the same keyboard form. Store the original answer.
   function readField({ id, options }: Lesson11Field) {
     const value = answers[id];
-    return practice.quadraticTable || (!earlierRule && !options)
+    return practice.quadraticTable || ((!earlierRule || earlierRule === "textForms") && !options)
       ? lessonKeyboardInput(value)
       : value;
   }
@@ -851,6 +859,18 @@ export function gradeLesson11Practice(
     const { id, answer: original, answerFormat } = field;
     const answer = alternate && Object.hasOwn(alternate, id) ? alternate[id] : original;
     let raw = readField(field);
+    const compareForms = !earlierRule && !field.options;
+    if (compareForms && typeof raw === "string" && raw.length <= 240) {
+      if (typeof answer === "object" && "polynomial" in answer) {
+        raw = singleVariableInput(integerPowers(raw), answer.polynomial);
+      } else if (answerFormat === "factoredProduct" && typeof answer === "string") {
+        raw = singleVariableInput(integerPowers(raw), answer);
+      } else if (rationalFunctions.has(id)) {
+        raw = singleVariableInput(integerPowers(raw), rationalFunctions.get(id)!);
+      } else if (!answerFormat && (typeof answer === "string" || Array.isArray(answer))) {
+        raw = integerPowers(raw);
+      }
+    }
     // Some exact keys are text. Convert the keyboard form without rounding the fraction.
     if (
       typeof raw === "string" &&
@@ -1204,10 +1224,25 @@ export function gradeLesson11Practice(
     // The graphing tasks in Lesson 1.2 allow any positive leading coefficient
     // in the zero equation. Their related function and table have fixed values.
     const positiveScale = id === "zero-form" && !!practice.table;
-    return grade(
-      id,
-      pointChecks[id] ?? matches(raw, answer, functionFields.has(id), positiveScale),
-    );
+    const correct = pointChecks[id] ?? matches(raw, answer, functionFields.has(id), positiveScale);
+    if (
+      !correct &&
+      compareForms &&
+      !answerFormat &&
+      pointChecks[id] === undefined &&
+      typeof raw === "string" &&
+      raw.length <= 240 &&
+      (typeof answer === "string" || Array.isArray(answer))
+    ) {
+      const input = normalize(raw);
+      return grade(
+        id,
+        [answer]
+          .flat()
+          .some((key) => matchesStepForm(input, normalize(integerPowers(key)), id, field.label)),
+      );
+    }
+    return grade(id, correct);
   });
   if (practice.familyRegression && practice.familyRegression.families.length > 1) {
     parts.push(

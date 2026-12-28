@@ -413,6 +413,8 @@ export async function independentProgress(
         // shift such as "left 2 units". Verify one whole grading rule for the attempt.
         if (
           !agrees(current) &&
+          // The previous rubric recognized full-width input but required the original text form.
+          !agrees(gradeLesson11Practice(practice, data.answers, true, "textForms")) &&
           // A keyboard form can be correct today and have a saved miss under the earlier rubric.
           !agrees(gradeLesson11Practice(practice, data.answers, true, "keyboard")) &&
           !(
@@ -439,7 +441,12 @@ export async function independentProgress(
                   }
                 : field,
             );
-            if (agrees(gradeLesson11Practice({ ...practice, fields }, data.answers, true))) return;
+            if (
+              agrees(
+                gradeLesson11Practice({ ...practice, fields }, data.answers, true, "textForms"),
+              )
+            )
+              return;
           }
           // Keep recorded center misses and their checks. A mislabeled y-coordinate
           // that once passed cannot advance the count of correct centers.
@@ -475,7 +482,14 @@ export async function independentProgress(
                 : field,
             );
             if (
-              !agrees(gradeLesson11Practice({ ...practice, fields: original }, data.answers, true))
+              !agrees(
+                gradeLesson11Practice(
+                  { ...practice, fields: original },
+                  data.answers,
+                  true,
+                  "textForms",
+                ),
+              )
             )
               return null;
           }
