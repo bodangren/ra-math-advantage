@@ -6483,8 +6483,21 @@ Use **Try together** to compare the graph with the student’s work. A student c
 
 The student can change one entry before submitting. These hints do not change **Try alone**. Check independent work before you record mastery. The [local test](../math-pilot-fastlane_20261126/evidence.md#course-selection-and-im3-graphs-on-28-december) used the same server, grade and saved response format.
 
-The source review also names Lesson 7.4 item 12 and Lesson 9.4 items 13 and 16. The current assignments cover the graph types. We did not find a separate assigned prompt for each of these three items. Keep the item review open. Lesson 1.2 Examples 4 and 5 check estimates and calculator use. They do not prove manual point placement.
+The [three source items](#three-im3-worksheet-graphs-on-28-december) now have separate scored questions. Lesson 1.2 Examples 4 and 5 check estimates and calculator use. They do not prove manual point placement.
 
 **Population standard deviation.** The IM1 9.4 to IM3 8.3 exercise uses rows 356 and 831. Check both square roots on paper. For A, the population variance is 3.6 min² and the standard deviation is about 1.897 minutes. For B, the variance is 8 min² and the standard deviation is about 2.828 minutes. The four saved fields check the divisor, the two variances and the comparison. Use the separate calculation to check the square root. A score of 4 out of 4 on the comparison alone does not prove that step.
 
 The review of the 44 cross-course links found no clear reason to change a required link to optional. This check did not approve the candidate. The 112 draft prerequisites remain separate from the 27 reviewed links. Keep draft links out of placement and mastery decisions.
+### Three IM3 worksheet graphs on 28 December
+
+Commit `dd2ed0d9a` adds the three prompts from the original [Lesson 7.4](../../../apps/math/curriculum/im3/source-materials/practice-worksheet-student-bundle/Int3_0704_practice.docx) and [Lesson 9.4](../../../apps/math/curriculum/im3/source-materials/practice-worksheet-student-bundle/Int3_0904_practice.docx) worksheets. Open **Try alone** in the indicated example. Each optional question has its own result. The original 289 examples keep their identifiers.
+
+| Source item | Open after | Optional example | Check |
+|---|---|---|---|
+| 7.4, item 12 | Example 4 | 11 | For (x + 3)²/(x − 5), check the double zero −3, exclusion 5 and remainder 64. Check both branches against x = 5 and y = x + 11. |
+| 9.4, item 13 | Example 3 | 10 | For sin(4θ), check amplitude 1 and period 90°. Plot five points at intervals of 22.5°. |
+| 9.4, item 16 | Example 3 | 11 | For 5 sin(2θ/3), check amplitude 5 and period 540°. Plot five points at intervals of 135°. |
+
+The [teacher report](../../../outputs/hs-curriculum-review.html) now matches all 388 assignments to 126 skills. The assignments include 201 originals and 187 optional questions. Each of the 2,911 scored fields has a check. The rational graph links directly to F-IF.C.7d (+). Division checks part of A-APR.D.6. Both sine graphs link directly to F-IF.C.7e and check part of F-IF.B.4.
+
+Use each missed step to select a check. For example, two consecutive peaks at 20° and 140° give a period of 120°. Have the student explain the difference. Then ask the student to correct the graph. Use the separate return problem to check transfer. Count a correction as another attempt on the same task. Keep standard mastery and independent placement decisions separate from practice scores.

@@ -293,6 +293,8 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 
 ### Direct entry and correction in the unified app
 
+- [x] Add IM3 Lesson 7.4 item 12 and Lesson 9.4 items 13 and 16 as optional scored graphs. Keep the required phases and saved answers. Check the student and teacher records. `dd2ed0d9a`
+- [x] Enable the teacher strand and Common Core filters when the page can apply the first selection. Check the visible attempts and the export after reload. `9dff7f41a`
 - [x] Enable **Mark Complete** and **Skip** when the page can save the click. Verify the first action on three lessons. `152aab05a`
 - [x] Compare plotted points with table values and vertical asymptotes in Guided practice. Keep server grading separate. `3bd1ad0ae`
 - [x] Check the student’s period, midline and amplitude during Guided practice. Accept landmarks in any order. Verify six saved scores. `3bd1ad0ae`

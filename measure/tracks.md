@@ -1,6 +1,8 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   [Three IM3 worksheet graphs](./tracks/math-pilot-fastlane_20261126/evidence.md#three-im3-worksheet-graphs-on-28-december) have separate scores and follow-up questions. The teacher report covers 388 assignments and 2,911 scored fields. `dd2ed0d9a`
+   The IM3 strand and standard filters now apply the first selection after reload. The exported rows matched the visible attempts. `9dff7f41a`
    [Four-course navigation and IM3 graph checks](./tracks/math-pilot-fastlane_20261126/evidence.md#course-selection-and-im3-graphs-on-28-december) passed locally. Chrome restored six graph scores. The school site and graph approvals remain open.
    [Practice and teacher exports](./tracks/math-pilot-fastlane_20261126/evidence.md#practice-and-teacher-exports-on-28-december) passed local checks. The private report keeps a [MAP Growth comparison](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#compare-a-group-without-closing-a-student-review-on-28-december) open while a teacher reviews individual work. School release remains open.
    [Teacher reports](./tracks/math-pilot-fastlane_20261126/evidence.md#teacher-reports-on-28-december) retain older prerequisite results. Local checks passed for 417 steps, 120 Common Core reviews and course selection in all four courses. The school site is pending.

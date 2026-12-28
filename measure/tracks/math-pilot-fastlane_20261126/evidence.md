@@ -1062,3 +1062,23 @@ The student reloaded each of the six scored graphs. The teacher saw the same six
 **Local verification.** The first run passed 1,311 tests in 76 files. The second passed 1,119 tests in 81 files. The suites overlap. Line coverage for the selected files was 95.38% and 87.01%, respectively. Both runs passed formatting, lint, type checks, the production build, both release markers and the repository checks. The final local Worker sent 45 signed-out requests to the correct sign-in destinations. The teacher download returned HTTP 401 when signed out.
 
 These checks used the isolated copy, a local database and synthetic accounts. The build used the proposed math subdomain and a synthetic production target. The school deployment, independent graph approval and live class checks remain open. No domain record changed.
+
+### Three IM3 worksheet graphs on 28 December
+
+Commit `dd2ed0d9a` adds [three optional graphs](../graph-node-practice-program_20260907/hs-curricular-coherence-review.md#three-im3-worksheet-graphs-on-28-december). The worksheet review checked the grouping of each exponent and fraction in the Word equations. The first tests found three missing prompts. Seven further failures identified missing skill links, questions and report entries. All 388 assignments now have matching checks for 2,911 scored fields. The report has 554 links from assignments to standards. Some link to one part of a standard.
+
+**Local student.** Apply the imports for Lessons 7.4 and 9.4 to the local test database twice. Open the lessons with the same synthetic account. The original 9.4 Example 3 score stayed at 4/4. The student completed the intervening phases in 7.4. Chrome restored all three new results after reload at a width of 390 pixels.
+
+| Lesson and optional example | First score | Result |
+|---|---|---|
+| 7.4, Example 11 | 12/12 | The student plotted points on both sides of x = 5. |
+| 9.4, Example 10 | 3/4 | The student entered a period of 360° for sin(4θ). The app asked about consecutive peaks. |
+| 9.4, Example 11 | 4/4 | The student used an interval of 135° between points. |
+
+**Correction and teacher report.** The first teacher browser check exceeded the sign-in timeout. Chrome did not start on the next run. The installed Chromium test browser completed the check. The student first chose 60° for the distance from 20° to 140°. After a hint, the student chose 120°. The student then changed the original period to 90°. The teacher saw the 3/4 and 4/4 attempts separately.
+
+The first selection of F-IF.C.7e after reload still showed the rational graph. Two tests confirmed that the controls accepted input before the page could filter the work. Commit `9dff7f41a` enables both filters when the page can apply the selection. After reload, F-IF.C.7e showed three distinct tasks and one repeat. All four exported rows matched. On the next reload, **Algebra** retained the rational graph with its A-APR.D.6 component link and excluded the sine work.
+
+**Checks.** The isolated app passed 1,553 tests in 85 files. Fourteen focused report checks passed. The teacher change passed 245 tests in nine files. These runs overlap. Line coverage was 100% for the two changed question files and the teacher grid. The first format check found a long condition in the report. After formatting, the format check, lint, type check, build, release check and Measure Doctor passed. The local Worker kept all 48 sign-in destinations. The signed-out teacher download returned 401.
+
+The local logs are in `/tmp/hs-review.HYJ8fm`. See `g549red`, `g550test`, `pw550`, `pw554`, `g555red`, `pw555`, `g556test`, `ts556`, `f556`, `l556`, `b556.log`, `s556.log`, `d556` and `worker556.log`. The build used the proposed subdomain and a synthetic backend. No production record, cloud deployment or domain setting changed. The independent graph review and the school rehearsal remain open.
