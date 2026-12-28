@@ -18,7 +18,7 @@ type Result = NonNullable<ReturnType<typeof checkProblem>>;
 type Point = [number, number];
 const control =
   "block min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-base";
-function Diagram({ chart, answers }: { chart: NonNullable<Question["chart"]>; answers: string[] }) {
+export function Diagram({ chart, answers }: { chart: NonNullable<Question["chart"]>; answers: string[] }) {
   const { points, kind, description } = chart;
   if (kind === "angle") {
     const sign = answers[0] === "Clockwise" ? -1 : 1;

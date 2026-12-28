@@ -82,10 +82,11 @@ it("reads no AP progress if course access fails", async () => {
   expect(query).not.toHaveBeenCalled();
 });
 
-it("opens the one AP dashboard from the earlier practice address", async () => {
-  await expect(Practice({ params })).rejects.toThrow("redirect /student/dashboard?course=precalc");
+it("opens Daily Practice for AP Precalculus", async () => {
+  query.mockResolvedValueOnce({ today: 0, question: null });
+  render(await Practice({ params }));
   expect(access).toHaveBeenCalledWith("student", params, "/student/precalc/practice");
-  expect(query).not.toHaveBeenCalled();
+  expect(screen.getByRole("heading", { name: "Daily Practice" })).toBeVisible();
 });
 
 const firstUnfinished = { topic: "1.2", title: "Rates" };

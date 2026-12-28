@@ -29,6 +29,7 @@ import type * as lib_legacy_practice from "../lib/legacy_practice.js";
 import type * as lib_lesson_1_6_quiz from "../lib/lesson_1_6_quiz.js";
 import type * as lib_lesson_review from "../lib/lesson_review.js";
 import type * as lib_teacher_confirmation from "../lib/teacher_confirmation.js";
+import type * as mastery from "../mastery.js";
 import type * as migration_operator from "../migration_operator.js";
 import type * as migrations from "../migrations.js";
 import type * as migrations_rename_problem_family from "../migrations/rename_problem_family.js";
@@ -284,6 +285,7 @@ declare const fullApi: ApiFromModules<{
   "lib/lesson_1_6_quiz": typeof lib_lesson_1_6_quiz;
   "lib/lesson_review": typeof lib_lesson_review;
   "lib/teacher_confirmation": typeof lib_teacher_confirmation;
+  mastery: typeof mastery;
   migration_operator: typeof migration_operator;
   migrations: typeof migrations;
   "migrations/rename_problem_family": typeof migrations_rename_problem_family;

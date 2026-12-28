@@ -12,35 +12,11 @@ import { normalizeMathInput, numericAnswer } from "@math-platform/practice-core"
 import type { Doc, Id } from "../_generated/dataModel";
 import type { QueryCtx, MutationCtx } from "../_generated/server";
 import { sameActivityJson } from "./activities";
-import { changeTransfer } from "../../lib/precalc/practice/change-transfer";
-import { polynomialsTransfer } from "../../lib/precalc/practice/polynomials-transfer";
-import { tangentTransfer } from "../../lib/precalc/practice/tangent-transfer";
-import { rationalTransfer } from "../../lib/precalc/practice/rational-transfer";
-import { transformationsTransfer } from "../../lib/precalc/practice/transformations-transfer";
-import { selectionTransfer } from "../../lib/precalc/practice/selection-transfer";
-import { modelingTransfer } from "../../lib/precalc/practice/modeling-transfer";
-import { graphsTransfer } from "../../lib/precalc/practice/graphs-transfer";
-import { unmatchedZero, zerosTransfer } from "../../lib/precalc/practice/zeros-transfer";
-import { tailsTransfer } from "../../lib/precalc/practice/tails-transfer";
-import { sequencesTransfer } from "../../lib/precalc/practice/sequences-transfer";
-import { exponentsTransfer } from "../../lib/precalc/practice/exponents-transfer";
-import { fitTransfer } from "../../lib/precalc/practice/fit-transfer";
-import { compositionTransfer } from "../../lib/precalc/practice/composition-transfer";
-import { logarithmsTransfer } from "../../lib/precalc/practice/logarithms-transfer";
-import { logsolveTransfer } from "../../lib/precalc/practice/logsolve-transfer";
-import { semilogTransfer } from "../../lib/precalc/practice/semilog-transfer";
-import { periodicTransfer } from "../../lib/precalc/practice/periodic-transfer";
-import { circleTransfer } from "../../lib/precalc/practice/circle-transfer";
-import { wavesTransfer } from "../../lib/precalc/practice/waves-transfer";
-import { inverseTransfer } from "../../lib/precalc/practice/inverse-transfer";
-import { identitiesTransfer } from "../../lib/precalc/practice/identities-transfer";
-import { polarTransfer } from "../../lib/precalc/practice/polar-transfer";
-import { motionTransfer } from "../../lib/precalc/practice/motion-transfer";
-import { conicsTransfer } from "../../lib/precalc/practice/conics-transfer";
-import { vectorsTransfer } from "../../lib/precalc/practice/vectors-transfer";
-import { matricesTransfer } from "../../lib/precalc/practice/matrices-transfer";
-import { representationsTransfer } from "../../lib/precalc/practice/representations-transfer";
-import { ratesTransfer } from "../../lib/precalc/practice/rates-transfer";
+import {
+  transferSkills as skills,
+  transferTask,
+  type TransferSkill as Skill,
+} from "../../lib/precalc/practice/transfer-questions";
 import { stepProgressLimit } from "../../lib/precalc/practice/transfer-question";
 import type {
   StepProgress,
@@ -49,72 +25,7 @@ import type {
   TransferResult,
   TransferReview,
 } from "../../lib/precalc/practice/transfer-question";
-import change from "../../curriculum/precalc/skill-checks/change.json";
-import rates from "../../curriculum/precalc/skill-checks/rates.json";
-import polynomials from "../../curriculum/precalc/skill-checks/polynomials.json";
-import tangent from "../../curriculum/precalc/skill-checks/tangent.json";
-import rational from "../../curriculum/precalc/skill-checks/rational.json";
-import transformations from "../../curriculum/precalc/skill-checks/transformations.json";
-import selection from "../../curriculum/precalc/skill-checks/selection.json";
-import modeling from "../../curriculum/precalc/skill-checks/modeling.json";
-import graphs from "../../curriculum/precalc/skill-checks/graphs.json";
-import zeros from "../../curriculum/precalc/skill-checks/zeros.json";
-import tails from "../../curriculum/precalc/skill-checks/tails.json";
-import sequences from "../../curriculum/precalc/skill-checks/sequences.json";
-import exponents from "../../curriculum/precalc/skill-checks/exponents.json";
-import fit from "../../curriculum/precalc/skill-checks/fit.json";
-import composition from "../../curriculum/precalc/skill-checks/composition.json";
-import logarithms from "../../curriculum/precalc/skill-checks/logarithms.json";
-import logsolve from "../../curriculum/precalc/skill-checks/logsolve.json";
-import semilog from "../../curriculum/precalc/skill-checks/semilog.json";
-import periodic from "../../curriculum/precalc/skill-checks/periodic.json";
-import circle from "../../curriculum/precalc/skill-checks/circle.json";
-import waves from "../../curriculum/precalc/skill-checks/waves.json";
-import inverse from "../../curriculum/precalc/skill-checks/inverse.json";
-import identities from "../../curriculum/precalc/skill-checks/identities.json";
-import polar from "../../curriculum/precalc/skill-checks/polar.json";
-import motion from "../../curriculum/precalc/skill-checks/motion.json";
-import conics from "../../curriculum/precalc/skill-checks/conics.json";
-import vectors from "../../curriculum/precalc/skill-checks/vectors.json";
-import matrices from "../../curriculum/precalc/skill-checks/matrices.json";
-
-// Reuse the written checks' exact node and lesson. No teacher content leaves the server.
-const skills = Object.entries({
-  ...change,
-  ...rates,
-  ...polynomials,
-  ...tangent,
-  ...rational,
-  ...transformations,
-  ...selection,
-  ...modeling,
-  ...graphs,
-  ...zeros,
-  ...tails,
-  ...sequences,
-  ...exponents,
-  ...fit,
-  ...composition,
-  ...logarithms,
-  ...logsolve,
-  ...semilog,
-  ...periodic,
-  ...circle,
-  ...waves,
-  ...inverse,
-  ...identities,
-  ...polar,
-  ...motion,
-  ...conics,
-  ...vectors,
-  ...matrices,
-}).map(([nodeId, { row, title, lesson }]) => ({
-  nodeId,
-  row,
-  title,
-  topic: lesson.slice(6),
-}));
-type Skill = (typeof skills)[number];
+export { transferTask };
 const stableId = (skill: Skill) => skill.nodeId + ".transfer.v1";
 const componentKey = "precalculus-transfer";
 function expected(skill: Skill) {
@@ -173,48 +84,6 @@ export async function transferLinks(ctx: QueryCtx, topic: string) {
   }
   return links.sort((a, b) => a.row - b.row);
 }
-export function transferTask(row: number, attempt: number, saved?: Doc<"activity_submissions">) {
-  const seed = (attempt - 1) % 12;
-  // Use each seed once per question type. Older 776 attempts always started with "real".
-  // Only a stored attempt can select the old question. Never infer it from incoming answers.
-  if (row === 776 && saved?.submissionData?.parts?.[0]?.partId !== "real") {
-    const firstCycle = (attempt - 1) % 24 < 12;
-    if ((attempt % 2 === 0) === firstCycle) return unmatchedZero(seed);
-  }
-  const task =
-    changeTransfer(row, seed) ??
-    ratesTransfer(row, seed) ??
-    polynomialsTransfer(row, seed) ??
-    rationalTransfer(row, seed) ??
-    representationsTransfer(row, seed) ??
-    transformationsTransfer(row, seed) ??
-    selectionTransfer(row, seed) ??
-    modelingTransfer(row, seed) ??
-    graphsTransfer(row, seed) ??
-    zerosTransfer(row, seed) ??
-    tailsTransfer(row, seed) ??
-    sequencesTransfer(row, seed) ??
-    exponentsTransfer(row, seed) ??
-    fitTransfer(row, seed) ??
-    compositionTransfer(row, seed) ??
-    logarithmsTransfer(row, seed) ??
-    logsolveTransfer(row, seed) ??
-    semilogTransfer(row, seed) ??
-    periodicTransfer(row, seed) ??
-    circleTransfer(row, seed) ??
-    wavesTransfer(row, seed) ??
-    inverseTransfer(row, seed) ??
-    identitiesTransfer(row, seed) ??
-    polarTransfer(row, seed) ??
-    motionTransfer(row, seed) ??
-    conicsTransfer(row, seed) ??
-    vectorsTransfer(row, seed) ??
-    matricesTransfer(row, seed) ??
-    tangentTransfer(row, seed);
-  if (!task) throw new Error("Unknown transfer question");
-  return task;
-}
-
 function missedParts(parts: unknown): string[] {
   if (!Array.isArray(parts)) return [];
   return parts

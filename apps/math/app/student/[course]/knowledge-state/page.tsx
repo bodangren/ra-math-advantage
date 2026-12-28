@@ -3,6 +3,8 @@ import { coursePath } from "@/lib/courses/paths";
 import { studentDashboardPath, studentLessonPath } from "@/lib/student/navigation";
 import { isCourseKey } from "@/lib/courses/registry";
 import Link from "next/link";
+import { loadObjectives } from "@/lib/mastery/load";
+import { ObjectiveStates, type ObjectiveRow } from "@/components/courses/ObjectiveStates";
 import type { LessonPracticeReceipt } from "@/lib/activities/submission";
 import type { StudentVisualizationV1 } from "@math-platform/knowledge-space-practice";
 import { requireCourse, type CourseParams } from "@/lib/courses/access";
@@ -74,12 +76,13 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
     ready: boolean;
     reviewStep?: string;
   };
-  const [progress, steps, suggestions, savedSteps, skillReview]: [
+  const [progress, steps, suggestions, savedSteps, skillReview, objectives]: [
     StudentVisualizationV1 | null,
     Step[] | null,
     Question[] | null,
     Awaited<ReturnType<typeof savedPrerequisiteReview>>,
     Awaited<ReturnType<typeof recentSkillReview>>,
+    ObjectiveRow[] | null | undefined,
   ] = await Promise.all([
     fetchInternalQuery("student/knowledge_state:getStudentKnowledgeState", student).catch(
       () => null,
@@ -92,6 +95,7 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
       : [],
     savedPrerequisiteReview(courseKey, claims.sub),
     im3 ? recentSkillReview(claims.sub) : null,
+    loadObjectives(claims.sub, courseKey).catch(() => undefined),
   ]);
 
   const back = (
@@ -175,16 +179,26 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
         {back}
         <h1 className="text-3xl font-display font-bold text-foreground">My skills</h1>
         <p>
-          This page does not show mastery yet. Your checked answers stay in your lessons and
-          practice.
+          The app reports an objective after at least 12 independent answers. Mastery also needs
+          correct answers on two or more days. Answers with help do not count.
         </p>
       </div>
-      <Link
-        className="inline-flex min-h-11 items-center text-primary underline"
-        href={coursePath("student", courseKey, im3 ? "practice/skills" : "practice")}
-      >
-        {im3 ? "Practice a specific skill" : "Open practice"}
-      </Link>
+      <nav aria-label="Practice" className="flex flex-wrap gap-x-6">
+        <Link
+          className="inline-flex min-h-11 items-center text-primary underline"
+          href={coursePath("student", courseKey, "practice")}
+        >
+          {im3 || courseKey === "precalc" ? "Daily Practice" : "Open practice"}
+        </Link>
+        {im3 && (
+          <Link
+            className="inline-flex min-h-11 items-center text-primary underline"
+            href={coursePath("student", courseKey, "practice/skills")}
+          >
+            Practice a specific skill
+          </Link>
+        )}
+      </nav>
       <RecommendedNextPanel recommendedNext={recommendedNext} />
       {savedSteps}
       {skillReview}
@@ -281,6 +295,16 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
           </Link>
         </section>
       )}
+      <section aria-labelledby="objectives" className="rounded-xl border bg-card p-4 sm:p-6">
+        <h2 id="objectives" className="font-display text-lg font-semibold">
+          Objectives
+        </h2>
+        {objectives === undefined ? (
+          <p role="status">We could not load your objectives. Reload this page to try again.</p>
+        ) : (
+          <ObjectiveStates rows={objectives} />
+        )}
+      </section>
       {nothingToShow && <p>Go back to the dashboard to continue your lessons.</p>}
       {loadFailed && (
         <p role="status">We could not load your next work. Reload this page to try again.</p>

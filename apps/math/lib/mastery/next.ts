@@ -1,0 +1,94 @@
+import type { Prerequisite } from "./graph";
+import { skillMemory, skillState, type Result } from "./state";
+
+/** Why the student gets this question. The page shows it. */
+export type Reason = "review" | "class" | "check" | "repair" | "return";
+export type NextSkill = {
+  skillId: string;
+  reason: Reason;
+  /** The class skill that this step serves. */ target?: string;
+};
+
+type Input = {
+  /** Class skills in teaching order. */
+  targets: readonly string[];
+  prerequisitesOf: (id: string) => readonly Prerequisite[];
+  /** A step can use a skill only if a question can prove it. */
+  hasQuestions: (id: string) => boolean;
+  results: readonly Result[];
+  now: number;
+};
+
+const ENOUGH_FOR_TODAY = 4;
+
+/**
+ * Selects the next skill for one student. There is one rule for daily practice, for repair and for
+ * a student who enters without history:
+ * ask the class question; after a miss, find the earliest missing skill; prove it; return.
+ */
+export function nextSkill({
+  targets,
+  prerequisitesOf,
+  hasQuestions,
+  results,
+  now,
+}: Input): NextSkill | null {
+  const bySkill = Map.groupBy(
+    [...results].sort((a, b) => a.at - b.at),
+    (result) => result.skillId,
+  );
+  const of = (id: string) => bySkill.get(id) ?? [];
+  const state = (id: string) => skillState(of(id));
+
+  /** The earliest skill to check or repair for a missed target, or null if none is open. */
+  const gap = (target: string, missedAt: number, seen = new Set<string>()): NextSkill | null => {
+    if (seen.has(target)) return null;
+    seen.add(target);
+    const list = prerequisitesOf(target).filter(({ id }) => hasQuestions(id));
+    // One method that the student knows is sufficient for its group.
+    const open = list.filter(
+      ({ id, group }) =>
+        state(id) !== "met" &&
+        !(group && list.some((other) => other.group === group && state(other.id) === "met")),
+    );
+    for (const { id } of open)
+      if (state(id) === "not met")
+        return gap(id, of(id).at(-1)!.at, seen) ?? { skillId: id, reason: "repair" };
+    // Test one unknown skill at a time. A correct answer before the miss does not explain it.
+    for (const { id } of open)
+      if (!of(id).some((result) => result.at > missedAt && result.correct))
+        return { skillId: id, reason: "check" };
+    return null;
+  };
+
+  // 1. Finish the repair of a missed class skill, then return to it.
+  const missed = targets
+    .filter((id) => hasQuestions(id) && state(id) === "not met")
+    .sort((a, b) => of(b).at(-1)!.at - of(a).at(-1)!.at);
+  for (const target of missed) {
+    const step = gap(target, of(target).at(-1)!.at);
+    return step ? { ...step, target } : { skillId: target, reason: "return", target };
+  }
+
+  // 2. Reviews that are due, the weakest memory first. This includes skills of earlier courses.
+  const due = [...bySkill.keys()]
+    .filter(hasQuestions)
+    .map((id) => ({ id, memory: skillMemory(of(id), now)! }))
+    .filter(({ memory }) => memory.due <= now)
+    .sort((a, b) => a.memory.recall - b.memory.recall);
+  if (due[0]) return { skillId: due[0].id, reason: "review" };
+
+  // 3. Class skills with the least evidence. Spread one skill over more than one day.
+  // A class skill waits for the other class skills that it needs.
+  const waits = (id: string) =>
+    prerequisitesOf(id).some(
+      (item) => targets.includes(item.id) && hasQuestions(item.id) && state(item.id) !== "met",
+    );
+  const today = (id: string) => of(id).filter((result) => now - result.at < 12 * 3_600_000).length;
+  const count = (id: string) => new Set(of(id).map((result) => result.form)).size;
+  const open = targets
+    .filter((id) => hasQuestions(id) && count(id) < 12 && today(id) < ENOUGH_FOR_TODAY)
+    .map((id, order) => ({ id, order, waits: Number(waits(id)) }))
+    .sort((a, b) => a.waits - b.waits || count(a.id) - count(b.id) || a.order - b.order);
+  return open[0] ? { skillId: open[0].id, reason: "class", target: open[0].id } : null;
+}

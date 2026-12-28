@@ -59,7 +59,7 @@ vi.mock("@/lib/convex/server", () => {
 /** The skill states are not mastery, so the page must not state them. */
 function expectNoSkillStatements() {
   const text = document.body.textContent ?? "";
-  expect(text).toContain("The app does not report mastery yet.");
+  expect(text).toContain("No objectives are assigned yet.");
   expect(text).not.toMatch(
     /mastered|ready|blocked|blockers|review due|next focus|trend|steady|improving|%/i,
   );

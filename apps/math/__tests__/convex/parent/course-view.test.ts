@@ -1,5 +1,6 @@
 import { afterEach, expect, it, vi } from "vitest";
 import * as student from "@/convex/student/knowledge_state";
+import * as mastery from "@/convex/mastery";
 import { projectParentVisualizationQuery } from "@/convex/parent/visualization";
 import { courseView, loadMathGraph } from "@/lib/curriculum/skill-graph-loader";
 
@@ -44,7 +45,12 @@ it.each(["im1", "im2", "im3", "precalc"])(
       edges: [],
       activeMisconceptionCount: 0,
     });
+    const objectives = [
+      { name: "Goal", lessons: ["6.1"], state: "mastered" as const, results: 12, needed: 12 },
+    ];
+    vi.spyOn(mastery, "objectiveReports").mockResolvedValue(objectives as never);
     const result = await read(ctx, pair);
+    expect(result[0].objectives).toBe(objectives);
     expect(ctx.runQuery).toHaveBeenCalledWith(expect.anything(), { profileId: pair.studentId });
     expect(progress).toHaveBeenCalledExactlyOnceWith(ctx, { studentId: pair.studentId, courseKey });
     expect(result).toHaveLength(1);

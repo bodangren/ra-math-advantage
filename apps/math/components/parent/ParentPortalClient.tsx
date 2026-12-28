@@ -3,6 +3,7 @@
 import type { CheckpointSummary } from "@/convex/integrated";
 import { getCourse } from "@/lib/courses/registry";
 import { useState } from "react";
+import { ObjectiveStates, type ObjectiveRow } from "@/components/courses/ObjectiveStates";
 import { StudentSwitcher, type StudentOption } from "./StudentSwitcher";
 import { ParentEmptyStates, type ParentEmptyStateLink } from "./ParentEmptyStates";
 
@@ -12,6 +13,8 @@ export interface ParentPortalClientProps {
   checkpointsByStudentId?: Record<string, CheckpointSummary[] | null>;
   /** Active and completed courses for each student. */
   courseKeysByStudentId: Record<string, string[]>;
+  /** The objective states for the key "student ID, space, course key". */
+  objectives?: Record<string, ObjectiveRow[] | null>;
   /** Display options for the student switcher. */
   studentOptions: StudentOption[];
   /** The student to display initially (typically the first one or a search-param-selected one). */
@@ -38,6 +41,7 @@ export function ParentPortalClient({
   activeLinks,
   courseKeysByStudentId,
   checkpointsByStudentId,
+  objectives,
   studentOptions,
   initialSelectedStudentId,
   studentNamesById,
@@ -73,10 +77,6 @@ export function ParentPortalClient({
         }}
       />
       <h1 className="text-3xl font-display font-bold text-foreground">{displayName}</h1>
-      <p>
-        The app does not report mastery yet. Ask the teacher about your student&rsquo;s current
-        work.
-      </p>
       {courses.length > 1 ? (
         <label className="flex flex-wrap items-center gap-3 font-semibold">
           Course
@@ -95,6 +95,10 @@ export function ParentPortalClient({
       ) : (
         <h2 className="text-xl font-semibold">{getCourse(selected).title}</h2>
       )}
+      <section className="card-workbook p-5 space-y-3">
+        <h2 className="text-xl font-semibold">Objectives</h2>
+        <ObjectiveStates rows={objectives?.[`${safeSelectedId} ${selected}`] ?? null} />
+      </section>
       {checkpoints === null && <p role="status">Checkpoint results are unavailable.</p>}
       {checkpoint && (
         <section className="card-workbook p-5 space-y-3">

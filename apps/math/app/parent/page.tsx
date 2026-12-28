@@ -4,6 +4,7 @@ import type { ParentCourseProjection } from "@/convex/parent/visualization";
 
 import { requireParentServerSessionClaims } from "@/lib/auth/parent-server-guards";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
+import type { ObjectiveRow } from "@/components/courses/ObjectiveStates";
 import { ParentEmptyStates } from "@/components/parent/ParentEmptyStates";
 import { ParentPortalClient } from "@/components/parent/ParentPortalClient";
 import type { StudentOption } from "@/components/parent/StudentSwitcher";
@@ -37,7 +38,7 @@ interface ProfileNameRow {
  *      `parent.links.listParentLinksQuery` Convex function.
  *   3. For each active link, read the courses via the internal
  *      `parent.visualization.projectParentVisualizationQuery`. Only the
- *      course keys go to the browser: its skill states are not mastery.
+ *      course keys and the objective states go to the browser.
  *   4. Render `ParentEmptyStates` (no links / pending / no course) or
  *      `ParentPortalClient`.
  *
@@ -90,6 +91,7 @@ export default async function ParentPage({ searchParams }: PageProps = {}): Prom
   // FR-2 — fetch the courses of each active student.
   const checkpointsByStudentId: Record<string, CheckpointSummary[] | null> = {};
   const courseKeysByStudentId: Record<string, string[]> = {};
+  const objectives: Record<string, ObjectiveRow[] | null> = {};
 
   const reports = await Promise.allSettled(
     activeLinks.map(async (link) => {
@@ -102,6 +104,8 @@ export default async function ParentPage({ searchParams }: PageProps = {}): Prom
       )) as ParentCourseProjection[] | null;
       if (projections?.length) {
         courseKeysByStudentId[link.studentId] = projections.map(({ courseKey }) => courseKey);
+        for (const row of projections)
+          objectives[`${link.studentId} ${row.courseKey}`] = row.objectives;
         checkpointsByStudentId[link.studentId] = await fetchInternalQuery(
           internal.integrated.parentCheckpoints,
           { studentId: link.studentId, parentProfileId: claims.sub },
@@ -154,6 +158,7 @@ export default async function ParentPage({ searchParams }: PageProps = {}): Prom
       <ParentPortalClient
         activeLinks={activeLinks.filter((link) => projectedSet.has(link.studentId))}
         courseKeysByStudentId={courseKeysByStudentId}
+        objectives={objectives}
         checkpointsByStudentId={checkpointsByStudentId}
         studentOptions={studentOptions}
         initialSelectedStudentId={initialSelectedStudentId}
