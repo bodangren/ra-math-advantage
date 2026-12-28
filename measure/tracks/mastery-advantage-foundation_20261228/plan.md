@@ -1,0 +1,184 @@
+# Implementation Plan: Mastery Advantage Foundation
+
+Status: in progress. Daniel approved Decisions 1 to 5 on 28 December 2026. Read [spec.md](./spec.md) first.
+
+The phases follow the dependencies: rules → graph → evidence → mastery → next question → reports.
+Each task gives the result to prove and the files that it owns. Two tasks with a common file do not run at the same time.
+A task is complete when its result is shown with a student example through the real server function. A passing schema or a count is not enough.
+
+## Decisions
+
+Daniel approved the recommendations for Decisions 1 to 5 on 28 December 2026. For Decision 5, Daniel wrote: "No - there is not grading. Only reporting of skill mastery."
+Thus the app checks each part and records it as evidence. It gives no exercise score, percentage or grade. Daniel approved Decisions 6 and 7 on the same day and added: "We need to record the seed of the question." Decisions 8 and 9 are open. Each one stops the phase that is named.
+
+| No. | Decision | Recommendation | Needed for |
+| --- | --- | --- | --- |
+| 1 | What is a prerequisite? | A skill that the student must use to do the target without help, as you teach and assess it. This replaces the rule "no method can avoid it". | Phase 1 |
+| 2 | Which IM3 objectives do we report? | The 105 lesson goals (6a to 6j), because your period plans use them. The upstream list has 75 textbook outcomes. AP Precalculus uses codes such as 3.1.A. IM1 and IM2 use the upstream lists. | Phase 1 |
+| 3 | How much evidence proves an objective? | Combine all its answers. Require about 12 answers, at least two for each question type, the latest one of each type correct, and a corrected result of 0.70. A 95% student usually passes. A 70% student passes about 1 time in 20 at one check. This changes specification section 13.2. | Phase 1 |
+| 4 | Must success also occur on a later day? | Yes. "Proficient" can occur in one day. "Mastered" also needs one correct answer at least one day later. | Phase 1 |
+| 5 | Does one wrong part fail the whole exercise? | No. Record each part for the skill that it tests. | Phase 1 |
+| 6 | Who approves the links? | Two solvers work separately on each skill. You decide each disagreement and check a sample from each module. | Phase 2 |
+| 7 | Can fixed IM3 lesson exercises return in Daily Practice? | No. Use a new question of the same type. This keeps the present decision in the [program plan](../graph-node-practice-program_20260907/plan.md). Uncommitted code does the opposite. | Phase 0 |
+| 8 | What part of daily practice can repair earlier courses? | At most half, so that class work continues. | Phase 5 |
+| 9 | Can a teacher enter a paper result? | Yes, with the date, objective and help used. | Phase 3 |
+
+## Phase 0: Clean start
+
+- [x] Task 0.1: Sort the uncommitted high school files. HEAD is `b4b9c0782`. About 470 files are open.
+  - **Remove:** the knowledge check (`apps/math/convex/knowledgeCheck.ts`, `lib/knowledge-check/`, `components/knowledge-check/`, its pages, routes, tests, two JSON files and two schema tables); `transferSkillEvidence` in `convex/precalc/transferPractice.ts`; `independentSkillEvidence` in `convex/lib/independent_work.ts` and its use in `convex/student/knowledge_state.ts`. Keep the edits in `curriculum/prerequisite-practice.json`: they correct text and one lesson reference. Reason: they set memory to 1 and give mastery for two correct answers.
+  - **Remove (Decision 7):** the return of fixed lesson exercises in `convex/queue/queue.ts`, `convex/activities.ts` and `lessonReviewOpen` in `lib/srs/school-day.ts`. Keep `schoolDayStart`, the `convex/srs/submissionSrs.ts` changes (no double count, visible failed jobs), the check for assisted phases and the IM1 and IM2 access check.
+  - **Keep, after review:** teacher accounts and class access; teacher and student pages; IM1 and IM2 text; practice screens; class start; the 189 sets of IM1 and IM2 Independent questions without their mastery rule.
+  - **Hold for a decision after review:** shared interface packages; IM3 and AP Precalculus text; Module 6 grading; AP Precalculus Topics 3.1 to 3.15 repairs.
+  - **Do not touch:** about 26 files in `apps/bus-math-v2/` and `stash@{0}`.
+  - **Saved copy:** all uncommitted work from before the cut is in `/Users/daniel.bodanske/Desktop/ra-math-advantage-saved-work-2026-12-28/`.
+  - **Before the work (rule 1):** the code path is `getStudentKnowledgeState` → `student/knowledge_state.ts`, `submitActivity` → `activities.ts`, and `resolveDailyPracticeQueue` → `queue/queue.ts`. Example: Ana answers the two IM1 Independent questions for one skill correctly in one sitting. Now "My skills" shows "Mastered" from two answers. After the cut, those answers stay saved and the state does not change. Ben answers IM3 Exercise 1.5-4 on day 0. Now it can return on day 1 as the same question. After the cut, it does not return, and a second first-attempt answer is rejected. A class with start Module 6 still starts at Module 6.
+  - **Result:** each file has one decision. The saved copy exists before any removal. The full tests, type check, lint and build pass, or each remaining failure has a named cause. The last run before the cut had 19 failures.
+  - **Decisions after review:** keep all "Hold" files: the shared packages, the IM3 and AP Precalculus text, Module 6 grading and the Topic 3.1 to 3.15 repairs. Eight reviewers read all files and two other agents tried to disprove their results.
+  - **Corrections to this plan:** `queue.ts` also held a default policy that returned two fixed Lesson 1.1 questions on days 7, 30 and 60. The first cut missed it. It is now removed. Four files said that a skill check "can update My skills". That was false, and the text is now "no mastery credit".
+  - **Repairs after review:** Settings shows the class code field to students. "y = 1" is no longer correct when the label asks for an x-value. Four AP Precalculus checks (rows 852, 921, 922, 924) keep their earlier keys and choices, because a saved attempt has no seed or version. Task 3.3 can improve them after it adds both.
+  - **Proof on 28 December:** 22,038 tests pass, 6 are skipped and none fail in `apps/math`. Seven changed packages pass 2,808 tests. Type check, lint, format check and build pass. Real server functions: two correct IM1 answers stay saved and give no state. A fixed IM3 question does not return on days 0 to 60. A class that starts at Module 6 opens at Lesson 6.1. No browser check was done.
+  - **Defects for later tasks:** see "Found in Task 0.1" at the end of this plan.
+- [ ] Task 0.2: Remove false statements from the school app.
+  - **Result:** no page shows "Mastered", "Ready to learn", "Struggling", "Review due", "overdue" or "No blockers" from the present calculation. The pages show which answers are correct and which work is complete. They show no grade.
+  - **Files:** `app/student/[course]/knowledge-state/`, `app/student/dashboard/`, `app/teacher/dashboard/srs/`, `components/teacher/srs/`, `components/parent/ParentDashboard.tsx`.
+- [ ] Task 0.3: Measure — User Manual Verification: Clean start.
+
+## Phase 1: Rules
+
+- [~] Task 1.1: Change the specification. The [draft rules](./rules.md) are ready for review. The specification files have not changed.
+  - **Result:** one revision states the prerequisite definition, "not examined", "one of these methods", combined evidence, later success, and readiness from proficiency. Each rule has a worked example with numbers. Sections 2.1, 2.2, 2.5, 3.2, 10.4, 12.1 and 13.2 agree with each other.
+  - **Files:** `../mastery-advantage/SPECIFICATION.md`, then the copy in `kst-srs.v3.2/`.
+- [x] Task 1.2: Calculate the time for each course. See [section 6 of the rules](./rules.md). Task 7.2 measures the real time.
+  - **Result:** a table gives objectives × answers × minutes, plus reviews, against class and home time. If a course does not fit, change the rule here and not in a later phase. Test one review schedule for each skill, with changing question types, against one schedule for each type.
+  - **Files:** the table goes in this track folder.
+- [ ] Task 1.3: Write the 12 student scenarios as tests.
+  - **Result:** scenarios 1 to 10 fail for the reason in the report. Scenario 11 fails when links are approved. Scenario 12 passes. Put the failing tests in with the phase that repairs them, so that the main branch stays green.
+  - **Files:** `apps/math/__tests__/mastery/`.
+- [ ] Task 1.4: Measure — User Manual Verification: Rules.
+
+## Phase 2: Graph (RC1, RC2, RC3)
+
+Tasks 2.1 and 2.2 can run together. They cover all four courses. The entry units have no priority over their prerequisites.
+
+- [ ] Task 2.1: List the necessary operations for all 1,012 skills.
+  - Solve a real class question for each skill. Name each operation and the skill that supplies it. A second solver works without seeing the first list.
+  - Start from the [247 new proposals](./proposed-links/): 218 hard links, 12 choices of method and 17 missing skills. None is approved. I disputed 3 of the 18 hard links that I read.
+  - Add skills for operations that have none, only if a student error there needs its own repair.
+  - **Result:** each skill has the state "examined" or "not examined". Each link has the question and the step that uses it. There are no cycles. No skill depends on a later lesson without a recorded reason. A new random sample of 50 skills finds no more than one missing link for each 20 operations.
+  - **Files:** the graph source in `../mastery-advantage/math/us-hs/`.
+- [ ] Task 2.2: Give each ability one skill.
+  - Merge copies. Join a broad skill to its parts. Keep a deeper later skill separate and make the earlier one its prerequisite.
+  - **Result:** each of the reported duplicate groups has a decision and a reason. The ID map keeps each old ID.
+  - **Files:** the same graph source and `id-map.json`.
+- [ ] Task 2.3: Review and approve the links.
+  - **Result:** Decision 6 is followed. The release records which links are approved. Skills with an open question stay "not examined".
+- [ ] Task 2.4: Use one graph in the app. This is S1 and S2 of [math-graph-consume_20261114](../math-graph-consume_20261114/plan.md).
+  - First, confirm that the open v3.2 data narrowing does not change skill IDs. Then remove that start gate.
+  - **Result:** each credited ID is in the readiness graph. The five skills with two IDs in IM3 have one. Scenario 10 can read the same ID in IM3 and AP Precalculus.
+  - **Files:** `lib/curriculum/skill-graph-loader.ts`, `convex/student/knowledge_state.ts`, the readers in that track.
+- [ ] Task 2.5: Calculate readiness with "not known" and with choices.
+  - **Result:** scenarios 1 and 11 pass. A link blocks only if a question can prove its source. A student who knows one sufficient factoring method is not blocked.
+  - **Files:** `packages/knowledge-space-core/src/weighted-readiness.ts`, `knowledge-state-engine.ts`, `srs-bridge.ts`.
+- [ ] Task 2.6: Measure — User Manual Verification: Graph.
+
+## Phase 3: Evidence (RC4, RC5)
+
+Task 3.1 can start after Phase 1. It does not wait for the link review.
+
+- [ ] Task 3.1: Connect skills to objectives.
+  - Reuse `objective-and-standards-crosswalk.json` from the upstream release. For IM3, divide the 75 outcomes into the 105 lesson goals.
+  - **Result:** each objective has its skills. A test fails for an objective with no skill.
+  - **Files:** the graph release and the graph loader.
+- [ ] Task 3.2: Name the question type, skill and part of each independent question.
+  - Start with the 88 IM3 exercises without credit and the change-of-base questions. Then do the other IM3 exercises, the IM1 and IM2 Independent questions and the 112 AP Precalculus checks.
+  - **Result:** each objective shows its question types and the operation that each one tests. New numbers do not add a type. An objective that cannot be proved is listed by name. Scenario 8 passes.
+  - **Files:** `curriculum/<course>/`, `convex/seed/authored_practice_credit.ts`.
+- [ ] Task 3.3: Record each independent answer in one way.
+  - **Result:** IM1, IM2, IM3 and AP Precalculus write the same evidence record. It has the question type, seed, generator version, parts, help and time. The server sets the seed. A repeated request adds nothing. A repeated type and seed adds no evidence. Today no evidence record has a seed field: the quadratic formula questions put it in the practice item ID, the IM3 skill practice stores a form number, and AP Precalculus calculates it from the attempt number. Scenario 12 passes.
+  - **Files:** `convex/activities.ts`, `integrated.ts`, `study.ts`, `precalc/transferPractice.ts`, `srs/submissionSrs.ts`.
+- [ ] Task 3.4: Supply fresh questions.
+  - Reuse the present generators first. The IM3 skill practice has 105 sets, and none of them gives evidence today.
+  - **Result:** each objective has enough different questions for Task 1.2, or it is on the "cannot be proved yet" list. An independent calculation checks the answers of each generator.
+  - **Files:** `packages/math-content/src/problem-families/`, `lib/practice/`.
+- [ ] Task 3.5: Let a teacher enter a paper result.
+  - **Result:** the entry uses the same evidence record and shows its source. Only a teacher of the class can add it.
+- [ ] Task 3.6: Measure — User Manual Verification: Evidence.
+
+## Phase 4: Mastery (RC6, RC7, RC8)
+
+- [ ] Task 4.1: Calculate proficiency from answers.
+  - Use the present function `computePracticeVariantEvidence` for the correction. Combine the answers of the objective first. Remove the use of memory as proficiency.
+  - **Result:** scenarios 2, 3, 4 and 7 pass in all four courses. A simulation gives the pass rates of Task 1.1.
+  - **Files:** `packages/srs-engine/src/srs/proficiency-evidence.ts`, `objective-proficiency.ts`, `srs-proficiency.ts`, `convex/objectiveProficiency.ts`, `convex/precalc/learningEvidence.ts`.
+- [ ] Task 4.2: Read memory from the scheduler.
+  - **Result:** one curve gives the review date and present recall. "Due" has one meaning.
+  - **Files:** `packages/srs-engine/src/srs/srs-proficiency.ts`, `scheduler-policy-contract.ts`.
+- [ ] Task 4.3: Combine them into one state for each objective.
+  - **Result:** the states are the seven states in [section 4 of the rules](./rules.md). No other code calculates a mastery state.
+  - **Files:** `packages/knowledge-space-core/src/mastery-state.ts`, `convex/student/knowledge_state.ts`.
+- [ ] Task 4.4: Measure — User Manual Verification: Mastery.
+
+## Phase 5: Next question (RC9)
+
+- [ ] Task 5.1: Use one queue for the four courses.
+  - Replace the fixed list in `convex/queue/queue.ts`. Order the work by due reviews, class objectives that are not proven, and repair.
+  - **Result:** each question states its reason. A different result changes the next question. Scenario 5 passes.
+- [ ] Task 5.2: Find and repair a gap.
+  - Start from the student's error. Test the most probable earlier skill first. Use the present gap search only if it passes the test.
+  - **Result:** scenario 9 passes. A simulation finds a gap two or more courses back in a stated number of questions. The present search found about half with a denser graph. The student returns to a new class question.
+- [ ] Task 5.3: Place a student who enters without history.
+  - Use the same questions and evidence as daily practice. Divide the check into short parts. Do not add a separate knowledge check system.
+  - **Result:** a student who enters at IM3 Module 6 or AP Precalculus Unit 3 gets a state for the prerequisites of that work. An inferred result is marked and gives no mastery.
+  - **Files for Phase 5:** `convex/queue/queue.ts`, `packages/knowledge-space-core/src/placement-engine.ts`, `packages/srs-engine/src/srs/adaptive-placement.ts`, `convex/placement.ts`.
+- [ ] Task 5.4: Measure — User Manual Verification: Next question.
+
+## Phase 6: Reports (RC10)
+
+- [ ] Task 6.1: Report objectives to the teacher, student and parent.
+  - Replace "Scores by standard", "My skills" and the class proficiency table with views of the Task 4.3 state. Standards become a summary of the objectives.
+  - **Result:** scenarios 6, 7 and 10 pass on the pages. Each result shows the amount of evidence. No page shows a score, a percentage or a grade as the result of a student. The gradebook becomes a mastery report. Completion is separate.
+  - **Files:** `convex/teacher.ts`, `convex/teacher/srs_queries.ts`, `convex/parent/visualization.ts`, `app/teacher/`, `app/student/[course]/knowledge-state/`, `components/parent/`.
+- [ ] Task 6.2: Measure — User Manual Verification: Reports.
+
+## Phase 7: Acceptance
+
+- [ ] Task 7.1: Follow one student from IM1 to AP Precalculus in the signed-in app. Pass all 12 scenarios. Test a student who enters at IM3 Module 6 and one who enters at AP Precalculus Unit 3.
+- [ ] Task 7.2: Test one real class period and one mastery period with the teacher. Measure the minutes for each answer. Correct Task 1.2 if the value is not two minutes.
+- [ ] Task 7.3: Pass the workspace gates, back up the school data, test the restore, then release.
+- [ ] Task 7.4: Measure — User Manual Verification: Acceptance. Then sync with origin.
+
+## Ready on 4 January
+
+Mastery Advantage is not ready on that date. The approval of the graph alone prevents it.
+
+- **Can be ready:** Phase 0, and the classroom release checks in Task 3.6 of the [program plan](../graph-node-practice-program_20260907/plan.md). Teachers can use lessons, checked answers, class lists and completion.
+- **Desirable:** Task 3.1 and the IM3 part of Task 3.2, so that a teacher can see the checked answers for each objective. The page says that mastery is not measured yet.
+- **Not ready:** placement, mastery, repair and return, and Daily Practice from the graph.
+
+## Work moved or stopped
+
+| Earlier task | Decision | Reason |
+| --- | --- | --- |
+| Program plan Task 3.6, items A5-graph-01 to -13 | Moved here | They are symptoms of RC1 to RC10. Separate repairs would conflict. |
+| Program plan Task 3.6, "Use IM1 and IM2 work to update My skills" | Moved to Tasks 3.3 and 4.3 | The present calculation would give a false result. |
+| Program plan, exact credit for the other IM3 examples | Moved to Task 3.2 | It must start from the objectives. |
+| Program plan, two AP Precalculus problem families | Moved to Tasks 3.2 and 3.4 | The requirement stays. The second type is missing. |
+| Program plan, review of the 40 cross-course draft links | Moved to Tasks 2.1 and 2.3 | They were selected with the old rule. |
+| Program plan Tasks 5.1 to 5.4 and 5.6: three activities for each graph node | Stopped, subject to your approval | The target counts activities for each node. The need is question types for each objective. Tasks 3.2 and 3.4 replace it. |
+| Program plan Task 3.6, other items | Stay there | Answer checking, access, saved work, text and release do not depend on the mastery calculation. |
+| math-graph-consume S1 and S2 | Run as Task 2.4 | The app needs one graph before evidence can move between courses. |
+| math-graph-consume S3 and S4 | After Phase 6 | They do not affect a learning decision. |
+| math-app-student-history, knowledge state part | After Phase 4 | It can only read evidence that exists. |
+
+## Found in Task 0.1
+
+These defects are open. Each one names its task.
+
+- Task 3.3: some fixed IM3 questions accept `attemptNumber: 1` two times. The second answer adds a review.
+- Task 3.3: correct Guided work can start a review job if its activity has a practice link. HEAD does the same. No linked Guided activity was found.
+- Task 3.3: `saveTransfer` receives the attempt number and answers, but not the question that the student saw.
+- Before a production seed: `convex/seed/integrated.ts` does not add new standard links to a lesson that exists. Five new IM2 links need it.
+- Accounts: a teacher can restore a withdrawn student who is now in the class of another teacher. A teacher cannot activate a student after the class is closed. A teacher password has no reset page.
+- `lib/textbook/parse-math-segments.ts` is an old copy of the package parser.
+- `measure/generated/routes.md` has lost its `apps/math` rows. It is not in the commits. Find its generator before you change it.
