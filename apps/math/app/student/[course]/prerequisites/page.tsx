@@ -82,7 +82,7 @@ export default async function Prerequisites({
   const { claims, courseKey, completed } = await requireCourse("student", params, destination);
 
   const backToCheckpoint = checkpoint && (selected || query.checkpoint);
-  const returnHref = !lesson
+  const lessonHref = !lesson
     ? index
     : origin
       ? coursePath("student", courseKey, "practice/skills") + origin.query
@@ -136,13 +136,15 @@ export default async function Prerequisites({
         returnHref={returnHref}
         showTabHint={stage === "retry" && !!selected && !origin && !review && !apQuery}
         returnLabel={
-          topic
-            ? "Return to the skill check"
-            : backToCheckpoint
-              ? "Go to the checkpoint"
-              : origin || review
-                ? "Return to the original question"
-                : "Return to the lesson"
+          targetUnavailable
+            ? "Back to dashboard"
+            : topic
+              ? "Return to the skill check"
+              : backToCheckpoint
+                ? "Go to the checkpoint"
+                : origin || review
+                  ? "Return to the original question"
+                  : "Return to the lesson"
         }
       />
     );
@@ -151,7 +153,7 @@ export default async function Prerequisites({
     ? await enrolledCourses(claims.sub)
     : [];
   // An IM2 enrollment does not grant access to every lesson. Check each distinct
-  // source once. Keep the worked example available if the lesson cannot load.
+  // source and target once. Keep practice available if the lesson cannot load.
   const im2Active =
     courseKey === "im2" ? !completed : access.some((c) => c.courseKey === "im2" && !c.completed);
   const im2Lessons = new Set(
@@ -159,6 +161,7 @@ export default async function Prerequisites({
       im2Active && earlier.course === "im2" && earlier.code !== lesson?.code ? [earlier.slug] : [],
     ),
   );
+  if (im2Active && courseKey === "im2" && lesson) im2Lessons.add(lesson.slug);
   await Promise.all(
     [...im2Lessons].map(async (lessonSlug) => {
       const result = await fetchInternalQuery(internal.integrated.getLesson, {
@@ -169,14 +172,14 @@ export default async function Prerequisites({
       if (!result || result.unassigned) im2Lessons.delete(lessonSlug);
     }),
   );
+  const dashboard = `/student/dashboard?course=${courseKey}`;
+  const targetUnavailable = courseKey === "im2" && lesson && !im2Lessons.has(lesson.slug);
+  const returnHref = targetUnavailable ? dashboard : lessonHref;
 
   return (
     <div className="mx-auto max-w-3xl space-y-6 px-4 py-6">
       <header className="space-y-2">
-        <Link
-          href={lesson ? index : `/student/dashboard?course=${courseKey}`}
-          className={linkStyle}
-        >
+        <Link href={lesson ? index : dashboard} className={linkStyle}>
           {lesson ? "All prerequisite practice" : "Back to dashboard"}
         </Link>
         <p className="text-muted-foreground">
@@ -198,6 +201,9 @@ export default async function Prerequisites({
         </p>
         {lesson && !saved?.canSubmit && (
           <p>You completed this course. You can review your saved answers.</p>
+        )}
+        {targetUnavailable && saved?.canSubmit && (
+          <p>This lesson is unavailable. You can still practice here.</p>
         )}
       </header>
       {!lesson && (await savedPrerequisiteReview(courseKey, claims.sub))}
@@ -295,15 +301,17 @@ export default async function Prerequisites({
             ),
           )}
           <Link href={returnHref} className={linkStyle}>
-            {origin
-              ? `Return to question ${origin.form + 1}`
-              : topic
-                ? "Return to the skill check"
-                : review
-                  ? "Return to Example " + review
-                  : backToCheckpoint
-                    ? "Return to the checkpoint"
-                    : `Return to ${label(lesson.code)}`}
+            {targetUnavailable
+              ? "Back to dashboard"
+              : origin
+                ? `Return to question ${origin.form + 1}`
+                : topic
+                  ? "Return to the skill check"
+                  : review
+                    ? "Return to Example " + review
+                    : backToCheckpoint
+                      ? "Return to the checkpoint"
+                      : `Return to ${label(lesson.code)}`}
           </Link>
         </>
       ) : (

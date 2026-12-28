@@ -252,6 +252,7 @@ it("rejects invalid courses, unauthorized access, duplicate parameters and unrel
 });
 
 it("shows every check, worked example, practice and return question at the right lesson", async () => {
+  assigned.mockResolvedValue({ title: "Assigned lesson" });
   for (const { course, code, slug, target } of lessons) {
     if (!target) continue;
     access.mockResolvedValue([{ courseKey: course, status: "active" }]);
@@ -477,10 +478,17 @@ it("shows saved answers without editable controls for a completed target course"
   expect(screen.getByText(/2 of 3 correct/)).toBeInTheDocument();
   expect(screen.queryByRole("button", { name: "Check answers" })).toBeNull();
   expect(screen.queryByRole("button", { name: "Try this question again" })).toBeNull();
+  expect(assigned).not.toHaveBeenCalled();
+  expect(screen.getByRole("link", { name: "Back to dashboard" })).toHaveAttribute(
+    "href",
+    "/student/dashboard?course=im2",
+  );
+  expect(document.querySelector('a[href^="/student/im2/lesson/"]')).toBeNull();
 });
 
 it("dates each saved answer and starts a blank attempt only for the selected question", async () => {
   access.mockResolvedValue([{ courseKey: "im2", status: "active" }]);
+  assigned.mockResolvedValue({ title: "Assigned lesson" });
   const pair = "448>530";
   const saved = Date.UTC(2026, 11, 22, 23, 55);
   prior.mockResolvedValueOnce({
@@ -669,6 +677,7 @@ it.each([
 );
 
 it("opens each pair on its own and returns to the intended checkpoint or AP check", async () => {
+  assigned.mockResolvedValue({ title: "Assigned lesson" });
   for (const link of links) {
     const target = lessons.find((l) => l.code === link.target)!;
     access.mockResolvedValue([{ courseKey: target.course, status: "active" }]);
@@ -756,11 +765,43 @@ it.each([
 
 it("returns to a checkpoint after optional lesson practice without assuming a particular cause", async () => {
   access.mockResolvedValue([{ courseKey: "im2", status: "active" }]);
+  assigned.mockResolvedValue({ title: "Assigned lesson" });
   const view = render(await openSelection("im2", { lesson: "module-9-lesson-4", checkpoint: "1" }));
   expect(view.container.querySelectorAll("article")).toHaveLength(2);
   expect(
     view.container.querySelector('a[href="/student/im2/lesson/module-9-lesson-4#checkpoint"]'),
   ).toBeTruthy();
+});
+
+it.each([
+  ["unassigned", { pair: "1012-630" }],
+  ["missing", { lesson: "module-7-lesson-6" }],
+  ["unavailable", { lesson: "module-7-lesson-6", checkpoint: "1" }],
+] as const)("keeps IM2 practice open when the target lesson is %s", async (state, query) => {
+  access.mockResolvedValue([{ courseKey: "im2", status: "active" }]);
+  assigned.mockImplementation(async ({ lessonSlug }) => {
+    if (lessonSlug === "module-7-lesson-2") return { title: "Assigned earlier lesson" };
+    if (state === "unavailable") throw new Error("offline");
+    return state === "missing" ? null : { unassigned: true };
+  });
+  prior.mockResolvedValueOnce({
+    canSubmit: true,
+    results: [
+      { pair: "1012>630", stage: "retry", correct: [true, true], answers: ["0.55", "0.47"] },
+    ],
+  });
+  const { container } = render(await openSelection("im2", query));
+  expect(session).toHaveBeenLastCalledWith(
+    "/student/im2/prerequisites?" + new URLSearchParams(query).toString(),
+  );
+  expect(container.querySelector('a[href^="/student/im2/lesson/module-7-lesson-6"]')).toBeNull();
+  expect(container.querySelector('a[href="/student/im2/lesson/module-7-lesson-2"]')).toBeTruthy();
+  expect(screen.getByText(/This lesson is unavailable/)).toBeVisible();
+  expect(screen.getByDisplayValue("0.47")).toBeEnabled();
+  const back = screen.getAllByRole("link", { name: "Back to dashboard" });
+  expect(back).toHaveLength(2);
+  for (const link of back) expect(link).toHaveAttribute("href", "/student/dashboard?course=im2");
+  expect(assigned).toHaveBeenCalledTimes(2);
 });
 
 it("rejects a pair in a different course, unrelated return, duplicate or contradictory target", async () => {
@@ -824,6 +865,7 @@ it("opens a matching worked example, then offers independent practice and the ta
 
 it("allows direct entry and guides saved work in the same pair without granting credit", async () => {
   access.mockResolvedValue([{ courseKey: "im2", status: "active" }]);
+  assigned.mockResolvedValue({ title: "Assigned lesson" });
   const pair = "1012>630";
   prior.mockResolvedValueOnce({
     canSubmit: true,
