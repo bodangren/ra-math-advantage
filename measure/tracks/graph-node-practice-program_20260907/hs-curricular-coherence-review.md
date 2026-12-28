@@ -6444,3 +6444,9 @@ For HSA-REI.C.7, ask the student to solve a linear and quadratic system by graph
 The [student test](../math-pilot-fastlane_20261126/evidence.md#saved-checkpoint-practice-on-28-december) covered 14 matched questions. The eight new links check endpoints, coordinates, elimination, group percentages, rounding limits, translation, conditional probability and powers in an expansion. The practice link does not change the source of the saved review. Check the answer before inferring a weakness. For IM1 Lesson 7.4, type the least positive multipliers in the app. Accept other valid cancelling pairs on paper. For IM2 Lesson 7.7, the eight swimmers who do not run give 8/20, or 2/5. This choice checks the numerator.
 
 All nine teacher report checks passed. They included the 139 prerequisite links, the IM2 standard and the four instructional areas for each of the three course tests. No real student data was used.
+
+### Saved practice after a retry on 28 December
+
+The teacher report identifies 141 optional exercises for 139 prerequisite links. The two counts differ because two links have two exercises. Commit `251d6b14e` connects 62 IM1 exercises, 23 IM2 exercises, 34 IM3 exercises and 22 AP exercises to saved checks. The other 35 optional exercises have no match in this list. They retain their local review. A missed retry suggests practice. It does not establish a skill deficit or grant credit.
+
+The IM2 substitution check in Lesson 9.5 uses the task from Lesson 9.4. The polynomial check in Lesson 11.3 uses the task from Lesson 11.2. Keep the original tab open in each case. The three AP exercises with an IM3 target in the graph use AP checks instead. Use row 879 for excluded inputs and zeros, row 904 for inverse functions and row 911 for unit circle values. The [browser test](../math-pilot-fastlane_20261126/evidence.md#saved-practice-after-a-retry-on-28-december) checked these destinations with AP enrollment alone.

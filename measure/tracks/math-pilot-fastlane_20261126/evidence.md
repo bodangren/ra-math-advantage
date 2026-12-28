@@ -995,3 +995,15 @@ Commit `93d821334` connects 14 specific questions to practice. Eight links are n
 The final test at 390 pixels passed all 14 cases. Each incorrect answer opened its own review. Each practice link returned to the saved question. The question remained after reload. A correct step opened a new question. The student answered that question and then solved the original problem. The completed state remained after reload. An unknown error still offers general practice if available.
 
 In the isolated copy, 560 tests in 26 files passed. The two lesson components had 87.67% line coverage. Formatting, lint, type checks, the build, both release markers and the project check passed. The local Worker preserved 26 sign-in destinations. The signed-out report request returned 401. See the logs with suffix 521 and the final browser run `pw522` in `/tmp/hs-review.HYJ8fm`. The build used a synthetic backend. The browser used local Convex. These checks do not verify the school site.
+
+### Saved practice after a retry on 28 December
+
+Commit `251d6b14e` offers a saved check after two incorrect answers on the same earlier step. Opening the link keeps the first tab available. The original answers remain local. The app does not send an answer when it shows the link. The link stays hidden for a correct retry, a different step, a teacher preview or a completed course.
+
+At 390 pixels, Chrome checked IM1 Lesson 6.1, IM2 Lesson 7.7, IM3 Lesson 1.1 and AP Topics 1.5, 1.8, 2.13 and 3.3. The synthetic student had only AP access during the first four checks. Each link opened the correct task in a new tab. The original retry remained visible after that tab closed. The student could continue to a new problem.
+
+Two local runs timed out at teacher sign-in during other checks. The final run passed after the build finished and the local development servers restarted. The cause of the timeouts is unconfirmed. Repeat sign-in under load on the school site.
+
+The isolated app passed 727 tests in 41 files. The lesson renderer passed 57 tests in five files. The shared check component had 100% line coverage. A separate run of 469 tests covered 76.41% of lines in five app files, including the existing IM3 lesson renderer. These test sets overlap. The course test compared all 141 labels and destinations with the teacher report. Formatting, lint, types, builds, release markers and the project check passed. The local Worker preserved 29 sign-in paths. An unsigned report request returned 401. See logs `g523test`, `pack523`, `cov524` and `pw523` through `pw525` in `/tmp/hs-review.HYJ8fm`.
+
+The school site is still pending. The current [Worker size limit](https://developers.cloudflare.com/workers/platform/limits/#worker-size) is 64 MiB before compression. The earlier dry run was below this limit. Verify startup and class load on the selected host. No public site or domain record changed.

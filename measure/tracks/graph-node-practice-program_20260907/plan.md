@@ -273,7 +273,7 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
   Resolve the concept/skill contract before changing target types. Review all modules and units. Correct containment, capability bindings, and missing or overbroad skills. Do not assign a concept's evidence to an arbitrary child or all children without assessment support.
 - [~] Task 3.4: Correct cross-course prerequisites and equivalence.
   - [x] Match the saved question in 14 IM1 and IM2 cases. Check the first answer, probability choice and multiplier directions. `93d821334` Keep the three IM2 12.7 examples separate from the full standard. Mastery Advantage draft `839f814`.
-  - [~] Offer a saved check after a missed optional retry in the same course. Preserve the original work and exclude unrelated steps.
+  - [x] Check [141 exercise links](./hs-curricular-coherence-review.md#saved-practice-after-a-retry-on-28-december) against the teacher report. Keep the three AP checks available without IM3 enrollment. `251d6b14e`
   - [x] Add the IM3 Lesson 9.2 reference angle prerequisite for the full two-part task. Separate an angle error from a sign error. Keep direct attempts open. `fb8648b04`
   - [x] Match the AP Topic 2.8 worked example to inverse values. Keep algebraic inversion and standard mastery separate. Match all AP independent practice references to the numbered questions and answer keys.
   - [x] Keep rational model evidence separate from inverse variation. Check the model inputs and the parts of each inequality task.
