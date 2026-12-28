@@ -1,6 +1,8 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { Lesson11PracticeActivity } from "@/components/activities/lesson-1-1/Lesson11PracticeActivity";
+import { lesson74Examples } from "@/curriculum/im3/lesson-7-4-revised";
+import { publicLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
 
 vi.mock("@math-platform/activity-components/graphing", () => ({
   GraphingCanvas: ({ functions, points }: { functions: unknown; points: unknown }) => (
@@ -12,6 +14,38 @@ vi.mock("@math-platform/activity-components/graphing", () => ({
 }));
 
 describe("rational graph construction", () => {
+  it("compares a Guided 7.4 point with the student's current asymptote and table", () => {
+    render(
+      <Lesson11PracticeActivity
+        activityId="lesson-7-4-1-guided"
+        mode="guided"
+        {...publicLesson11Practice(lesson74Examples[0].guided)}
+      />,
+    );
+    const enter = (label: string | RegExp, value: string) =>
+      fireEvent.change(screen.getByLabelText(label), { target: { value } });
+    function plot(x: string, y: string) {
+      enter("x-coordinate", x);
+      enter("y-coordinate", y);
+      fireEvent.click(screen.getByRole("button", { name: "Plot point" }));
+    }
+
+    enter(/vertical asymptote$/i, "x=2");
+    plot("2", "1");
+    expect(screen.getByText("1 of 4 points plotted")).toBeVisible();
+    expect.soft(screen.queryByText(/on your vertical asymptote/i)).toBeVisible();
+
+    enter(/vertical asymptote$/i, "x=1");
+    expect(screen.queryByText(/on your vertical asymptote/i)).toBeNull();
+    expect.soft(screen.queryByText(/Use an x-coordinate from your table/i)).toBeVisible();
+
+    fireEvent.click(screen.getByRole("button", { name: "Clear plotted points" }));
+    enter(/value of f\(0\.75\)/i, "1/3");
+    plot("3/4", "2/6");
+    expect(screen.queryByText(/Use an x-coordinate from your table/i)).toBeNull();
+    expect(screen.getByText(/match(?:es)? your table/i)).toBeVisible();
+  });
+
   it("breaks the curve at the rule's pole and draws the separately entered asymptotes", () => {
     render(
       <Lesson11PracticeActivity

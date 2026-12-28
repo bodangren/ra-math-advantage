@@ -1,3 +1,4 @@
+import { lesson94Examples } from "@/curriculum/im3/lesson-9-4-revised";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import { Lesson11PracticeActivity } from "@/components/activities/lesson-1-1/Lesson11PracticeActivity";
@@ -107,4 +108,106 @@ it("checks the axes in a radian graph and rejects a degree value at a radian pol
       pole,
     ).toBe(ok);
   }
+});
+
+it.each(["guided", "practice"] as const)(
+  "clarifies the order of %s landmarks without changing the task",
+  (mode) => {
+    const data = lesson94Examples[2][mode === "guided" ? "guided" : "independent"];
+    render(
+      <Lesson11PracticeActivity activityId="sine" mode={mode} {...publicLesson11Practice(data)} />,
+    );
+    expect(screen.getByText(/Enter the points in any order/)).toBeVisible();
+    expect(document.body.textContent).not.toContain(" in order.");
+    expect(data.prompt).toContain(" in order.");
+  },
+);
+
+function plot(x: string, y: string) {
+  fireEvent.change(screen.getByLabelText("x-coordinate"), { target: { value: x } });
+  fireEvent.change(screen.getByLabelText("y-coordinate"), { target: { value: y } });
+  fireEvent.click(screen.getByRole("button", { name: "Plot point" }));
+}
+
+it("compares partial landmarks with the student's period, midline and amplitude without grading", () => {
+  const submit = vi.fn();
+  render(
+    <Lesson11PracticeActivity
+      activityId="sine"
+      mode="guided"
+      {...publicLesson11Practice(lesson94Examples[2].guided)}
+      onSubmit={submit}
+    />,
+  );
+  const set = (label: string, value: string) =>
+    fireEvent.change(screen.getByLabelText(label), { target: { value } });
+  set("#11 period, degrees", "180°");
+  set("#11 midline y-value", "y=1");
+  set("#11 amplitude", "2");
+  plot("360", "0");
+  plot("90", "3");
+  expect(screen.getByText(/one quarter of your period/i)).toBeVisible();
+  set("#11 period, degrees", "360°");
+  expect(screen.queryByText(/one quarter of your period/i)).toBeNull();
+  plot("270", "-3");
+  expect(screen.getByText(/half a period apart/i)).toBeVisible();
+  set("#11 midline y-value", "0");
+  expect(screen.queryByText(/half a period apart/i)).toBeNull();
+  plot("180", "0");
+  plot("0", "0");
+  expect(screen.getByText(/check your amplitude/i)).toBeVisible();
+  set("#11 amplitude", "3");
+  expect(screen.getByText(/match your period, midline and amplitude/i)).toBeVisible();
+  expect(submit).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole("button", { name: "Clear plotted points" }));
+  expect(screen.queryByText(/match your period/i)).toBeNull();
+});
+it("does not coach an independent cosine plot", () => {
+  render(
+    <Lesson11PracticeActivity
+      activityId="cosine"
+      mode="practice"
+      {...publicLesson11Practice(lesson94Examples[3].independent)}
+    />,
+  );
+  fireEvent.change(screen.getByLabelText("#15 period, degrees"), { target: { value: "180°" } });
+  plot("0", "4");
+  plot("20", "1");
+  expect(screen.queryByText(/one quarter of your period/i)).toBeNull();
+});
+
+it("checks both endpoints even if the middle three points are missing", () => {
+  render(
+    <Lesson11PracticeActivity
+      activityId="cosine"
+      mode="guided"
+      {...publicLesson11Practice(lesson94Examples[3].guided)}
+    />,
+  );
+  plot("0", "1");
+  plot("120", "-1");
+  expect(screen.getByText(/positive period/i)).toBeVisible();
+  fireEvent.change(screen.getByLabelText("#12 period, degrees"), { target: { value: "120°" } });
+  expect(screen.getByText(/one period apart/i)).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "Clear plotted points" }));
+  plot("120", "1");
+  plot("0", "1");
+  expect(screen.getByText(/enter the midline/i)).toBeVisible();
+});
+
+it("keeps a period in seconds separate from an angle in degrees", () => {
+  render(
+    <Lesson11PracticeActivity
+      activityId="boat"
+      mode="guided"
+      {...publicLesson11Practice(lesson94Examples[5].guided)}
+    />,
+  );
+  const field = screen.getByLabelText("#19 period, seconds");
+  fireEvent.change(field, { target: { value: "5°" } });
+  plot("0", "1.5");
+  plot("5", "1.5");
+  expect(screen.getByText(/positive period/i)).toBeVisible();
+  fireEvent.change(field, { target: { value: "5" } });
+  expect(screen.getByText(/enter the midline/i)).toBeVisible();
 });

@@ -14,7 +14,14 @@ import {
 } from "@/lib/activities/lesson-1-1-practice";
 import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
 
-vi.mock("@math-platform/activity-components/graphing", () => ({ GraphingCanvas: () => null }));
+vi.mock("@math-platform/activity-components/graphing", () => ({
+  GraphingCanvas: ({ onPointAdd }: { onPointAdd?: (point: { x: number; y: number }) => void }) =>
+    onPointAdd && (
+      <button type="button" onClick={() => onPointAdd({ x: 2, y: -1 })}>
+        Plot (2, -1)
+      </button>
+    ),
+}));
 
 it("grades the student's rounded coordinates without replacing the submitted values", async () => {
   const props = publicLesson11Practice(lesson51Examples[5].independent);
@@ -221,6 +228,42 @@ it("keeps the student's independent pairs and graph together when correcting the
     load.mockRestore();
   }
 });
+
+it.each(["guided", "independent"] as const)(
+  "compares a plotted point with the student's table only in Guided practice (%s)",
+  (task) => {
+    const guided = task === "guided";
+    const submit = vi.fn();
+    render(
+      <Lesson11PracticeActivity
+        activityId="graph"
+        mode={guided ? "guided" : "practice"}
+        {...publicLesson11Practice(lesson11Examples[0][task])}
+        onSubmit={submit}
+      />,
+    );
+    const enter = (label: string, value: string) =>
+      fireEvent.change(screen.getByLabelText(label), { target: { value } });
+    enter("Axis of symmetry", guided ? "2" : "3");
+    enter("Offset 1", "1");
+    enter("Offset 2", "2");
+    if (!guided) enter("Input x for row 2", "2");
+    const output = guided ? "Output at x = 2" : "Output for row 2";
+    enter(output, guided ? "-3" : "3");
+    fireEvent.click(screen.getByRole("button", { name: "Plot (2, -1)" }));
+    expect(screen.getByText("1 of 5 points plotted")).toBeVisible();
+    const mismatch = /Check the y-coordinate .*your table/i;
+    const match = /match(?:es)? your table/i;
+    if (guided) expect(screen.getByText(mismatch)).toBeVisible();
+    else expect(screen.queryByText(mismatch)).toBeNull();
+    expect(screen.queryByText(match)).toBeNull();
+    enter(output, "-1");
+    expect(screen.queryByText(mismatch)).toBeNull();
+    if (guided) expect(screen.getByText(match)).toBeVisible();
+    else expect(screen.queryByText(match)).toBeNull();
+    expect(submit).not.toHaveBeenCalled();
+  },
+);
 
 it("keeps guided outputs with their displayed x values when the axis changes", () => {
   render(

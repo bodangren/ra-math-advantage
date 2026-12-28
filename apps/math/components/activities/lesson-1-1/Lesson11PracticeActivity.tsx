@@ -1027,13 +1027,82 @@ export function Lesson11PracticeActivity({
     }
   }
 
+  // Compare the student's own entries. Only a submission checks the assigned function.
+  function guidedGraphHint() {
+    if (mode !== "guided" || !interactive || !points.length) return;
+    if (quadraticTable || (rationalGraph && table)) {
+      const rows = quadraticTable
+        ? inputs.map((x) => ({ x, value: outputs[x] }))
+        : table?.rows.map(({ input, fieldId }) => ({
+            x: lesson11NumericInput(input),
+            value: answers[fieldId],
+          }));
+      if (!rows?.length) return;
+      for (const { x, y } of points) {
+        if (
+          rationalAsymptotes.some(
+            ({ fieldId, orientation, axis }) =>
+              orientation === "vertical" &&
+              Math.abs(x - rationalAsymptoteInput(answers[fieldId], orientation, axis)) <= 1e-8,
+          )
+        )
+          return `The point at x = ${x} is on your vertical asymptote. Check both entries.`;
+        const row = rows.find((r) => Math.abs(r.x - x) <= 1e-8);
+        if (!row) return `Check x = ${x}. Use an x-coordinate from your table.`;
+        const output = lesson11NumericInput(lessonKeyboardInput(row.value));
+        if (!Number.isFinite(output))
+          return `Enter the table value for x = ${x} to check this point.`;
+        if (Math.abs(output - y) > 1e-8)
+          return `Check the y-coordinate at x = ${x} against your table.`;
+      }
+      return "The plotted points match your table. Check the table values with the function.";
+    }
+    if (!graph?.sinusoidMidlineFieldId || points.length < 2) return;
+    const prefix = graph.sinusoidMidlineFieldId.replace(/midline$/, "");
+    const readPeriod = graph.axisLabels?.[0]?.includes("degrees")
+      ? degreeInput
+      : lesson11NumericInput;
+    const period = readPeriod(answers[prefix + "period"]);
+    if (!(period > 0)) return "Enter a positive period to check the spacing of your points.";
+    // Students can plot the landmarks in any order. Allow gaps for missing points.
+    for (const [i, a] of sinusoidPoints.entries()) {
+      for (const b of sinusoidPoints.slice(i + 1)) {
+        const gap = b.x - a.x;
+        const steps = Math.round((4 * gap) / period);
+        if (steps < 1 || steps > 4 || Math.abs(gap - (steps * period) / 4) > 1e-8)
+          return "Check the x-coordinates. Each step between consecutive landmarks is one quarter of your period.";
+        if (steps === 4 && Math.abs(a.y - b.y) > 1e-8)
+          return "Points one period apart must have the same height.";
+        if (steps === 2 && Math.abs((a.y + b.y) / 2 - midline) > 1e-8)
+          return "For points half a period apart, the mean of the two heights must equal your midline.";
+      }
+    }
+    if (!Number.isFinite(midline)) return "Enter the midline to check the heights.";
+    if (!sinusoid) return;
+    const amplitude = lesson11NumericInput(answers[prefix + "amplitude"]);
+    return Math.abs(sinusoid.amplitude - amplitude) <= 1e-8
+      ? "The points match your period, midline and amplitude. Check the starting point and direction."
+      : "Check your amplitude against the distance from the midline to the peak.";
+  }
+  const graphHint = guidedGraphHint();
+  // Keep published editions intact. The graph orders the points by their x-coordinates.
+  const orderedInstruction = "Plot the five landmarks in order.";
+  const unorderedCycle =
+    graph?.sinusoidMidlineFieldId && graph.instruction?.includes(orderedInstruction);
+
   const chart = graph && (
     <figure
       id={plot ? id + "-plot" : undefined}
       tabIndex={plot ? -1 : undefined}
       className="space-y-2 scroll-mt-24"
     >
-      {graph.instruction && <figcaption>{graph.instruction}</figcaption>}
+      {graph.instruction && (
+        <figcaption>
+          {unorderedCycle
+            ? graph.instruction.replace(orderedInstruction, "Enter the points in any order.")
+            : graph.instruction}
+        </figcaption>
+      )}
       {graph.functions?.some(({ label }) => label) && (
         <ul aria-label="Curve key" className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
           {graph.functions.map(({ label, color, dashed }, index) =>
@@ -1121,7 +1190,12 @@ export function Lesson11PracticeActivity({
         </p>
       )}
       {plot && mark("plot")}
-      {graph.sinusoidMidlineFieldId && points.length === 5 && !sinusoid && (
+      {graphHint && (
+        <p role="status" className="text-sm">
+          {graphHint}
+        </p>
+      )}
+      {!graphHint && graph.sinusoidMidlineFieldId && points.length === 5 && !sinusoid && (
         <p role="status" className="text-sm">
           Check the midline and quarter-period spacing of your points.
         </p>
@@ -1665,7 +1739,11 @@ export function Lesson11PracticeActivity({
           </details>
         </details>
       )}
-      {prompt && <LessonMarkdownRenderer content={prompt} />}
+      {prompt && (
+        <LessonMarkdownRenderer
+          content={unorderedCycle ? prompt.replace(/ in order\.$/, ".") : prompt}
+        />
+      )}
       {fixedStatisticsDiagram}
       {angleDrawing && (
         <StandardPositionAngle
