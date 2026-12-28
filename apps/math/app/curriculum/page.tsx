@@ -3,6 +3,8 @@ import { publishedCourses } from "@/lib/courses/catalog";
 
 export const dynamic = "force-dynamic";
 
+export const metadata = { title: "Curriculum" };
+
 export default async function CurriculumPage() {
   const courses = await publishedCourses();
   return (

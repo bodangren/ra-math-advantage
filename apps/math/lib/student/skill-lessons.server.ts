@@ -45,10 +45,14 @@ export function resolveStudentSkills(
       lessonSlug: target?.slug,
     });
   }
+  // Lessons before the class start are review. Do not recommend them as the next step.
+  const earlier = new Set(
+    units.flatMap((unit) => (unit.beforeStart ? unit.lessons.map(({ slug }) => slug) : [])),
+  );
   // Historical draft skills can appear in the planner as unknown. Never promote them.
   const recommendedNext = progress.recommendedNext.flatMap((item) => {
     const match = ready.find((skill) => skill.nodeId === item.nodeId);
-    return item.state === "ready" && match ? [match] : [];
+    return item.state === "ready" && match && !earlier.has(match.lessonSlug ?? "") ? [match] : [];
   });
   return { ready, recommendedNext };
 }

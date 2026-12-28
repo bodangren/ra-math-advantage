@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { availableCourses } from "@/__tests__/fixtures/course-catalog";
 import TeacherLessonsPage from "@/app/teacher/[course]/lessons/page";
 
 const mocks = vi.hoisted(() => ({
@@ -20,6 +21,7 @@ vi.mock("@/lib/convex/server", () => ({
         getAvailableLessons: "catalog",
         assignLessonToClass: "assign",
         unassignLessonFromClass: "unassign",
+        assignModuleToClass: "assignModule",
       },
     },
   },
@@ -252,6 +254,106 @@ describe("teacher lesson assignments", () => {
     ]);
   });
 
+  it("assigns the remaining lessons of one module in one action", async () => {
+    mocks.query
+      .mockResolvedValueOnce(classes)
+      .mockResolvedValueOnce([
+        lesson,
+        { ...lesson, lessonId: "sixth", unitNumber: 6, slug: "sixth" },
+        { ...lesson, lessonId: "seventh", unitNumber: 6, orderIndex: 2, slug: "seventh" },
+      ]);
+    await open("b");
+    expect(screen.getByText("1 of 1 assigned")).toBeVisible();
+    expect(screen.getByText("0 of 2 assigned")).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Assign Module 1" })).toBeNull();
+    expect(screen.getByRole("link", { name: "Go to Module 6" })).toHaveAttribute(
+      "href",
+      "#module-6",
+    );
+    expect(screen.getByRole("link", { name: "Lesson progress for Module 6" })).toHaveAttribute(
+      "href",
+      "/teacher/gradebook?unit=6&classId=b",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Assign Module 6" }));
+    await waitFor(() =>
+      expect(mocks.mutation).toHaveBeenCalledExactlyOnceWith("assignModule", {
+        classId: "b",
+        unitNumber: 6,
+        userId: "owner",
+        courseKey: "im3",
+      }),
+    );
+    await waitFor(() => expect(mocks.refresh).toHaveBeenCalledWith("/teacher/im3/lessons"));
+  });
+
+  it("moves focus to the result after a module assignment", async () => {
+    const view = await open("a");
+    fireEvent.click(screen.getByRole("button", { name: "Assign Module 1" }));
+    await waitFor(() => expect(mocks.refresh).toHaveBeenCalled());
+    mocks.query.mockResolvedValueOnce([{ ...classes[0], assignedLessonIds: ["published"] }]);
+    view.rerender(
+      await TeacherLessonsPage({
+        params: Promise.resolve({ course: "im3" }),
+        searchParams: Promise.resolve({ classId: "a" }),
+      }),
+    );
+    expect(screen.getByText("All lessons assigned")).toHaveFocus();
+  });
+
+  it("keeps focus on a lesson button that assigns the last lesson after a module error", async () => {
+    mocks.mutation.mockRejectedValueOnce(new Error("offline"));
+    const view = await open("a");
+    fireEvent.click(screen.getByRole("button", { name: "Assign Module 1" }));
+    await screen.findByRole("alert");
+    const button = screen.getByRole("button", { name: "Assign" });
+    button.focus();
+    fireEvent.click(button);
+    await waitFor(() => expect(mocks.refresh).toHaveBeenCalled());
+    mocks.query.mockResolvedValueOnce([{ ...classes[0], assignedLessonIds: ["published"] }]);
+    view.rerender(
+      await TeacherLessonsPage({
+        params: Promise.resolve({ course: "im3" }),
+        searchParams: Promise.resolve({ classId: "a" }),
+      }),
+    );
+    expect(await screen.findByRole("button", { name: "Unassign" })).toHaveFocus();
+  });
+
+  it("marks the module where the class starts", async () => {
+    mocks.query
+      .mockResolvedValueOnce([{ ...classes[0], startUnit: 6 }])
+      .mockResolvedValueOnce([lesson, { ...lesson, lessonId: "sixth", unitNumber: 6 }]);
+    await open("a");
+    expect(screen.getByRole("heading", { name: "Module 6 · Class start" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Module 1" })).toBeVisible();
+  });
+
+  it("reports a failed module assignment", async () => {
+    mocks.mutation.mockRejectedValueOnce(new Error("private details"));
+    await open("a");
+    fireEvent.click(screen.getByRole("button", { name: "Assign Module 1" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Could not assign this module. Try again.",
+    );
+    expect(mocks.refresh).not.toHaveBeenCalled();
+  });
+
+  it("keeps focus on the lesson button after an assignment", async () => {
+    const view = await open("a");
+    const button = screen.getByRole("button", { name: "Assign" });
+    button.focus();
+    fireEvent.click(button);
+    await waitFor(() => expect(mocks.refresh).toHaveBeenCalled());
+    mocks.query.mockResolvedValueOnce([{ ...classes[0], assignedLessonIds: ["published"] }]);
+    view.rerender(
+      await TeacherLessonsPage({
+        params: Promise.resolve({ course: "im3" }),
+        searchParams: Promise.resolve({ classId: "a" }),
+      }),
+    );
+    expect(await screen.findByRole("button", { name: "Unassign" })).toHaveFocus();
+  });
+
   it("does not submit a missing assignment state", async () => {
     const view = await open("b");
     view.container.querySelector('input[name="isAssigned"]')?.remove();
@@ -276,6 +378,29 @@ describe("teacher lesson assignments", () => {
     expect(screen.queryByRole("alert")).toBeNull();
     expect(screen.getByRole("button", { name: "Assign" })).toBeVisible();
   });
+});
+
+it.each([
+  ["im1", "Students can open every published lesson in this course."],
+  ["im2", "Students can open only the lessons that you assign."],
+  ["im3", "Students can open an assigned lesson at any time."],
+  ["precalc", "Students can open every published lesson in this course."],
+] as const)("explains what an assignment does in %s", async (course, rule) => {
+  const { enrolledCourses } = await import("@/lib/courses/catalog");
+  const { COURSES, getCourse } = await import("@/lib/courses/registry");
+  availableCourses.splice(0, availableCourses.length, ...COURSES);
+  vi.mocked(enrolledCourses).mockResolvedValueOnce([getCourse(course)]);
+  mocks.session.mockResolvedValue({ sub: "owner" });
+  mocks.query.mockResolvedValue([]);
+  render(
+    await TeacherLessonsPage({
+      params: Promise.resolve({ course }),
+      searchParams: Promise.resolve({}),
+    }),
+  );
+  expect(screen.getByText(getCourse(course).title)).toBeVisible();
+  expect(screen.getByText(new RegExp(rule))).toBeVisible();
+  expect(screen.queryByText(/control student access/)).toBeNull();
 });
 
 vi.mock("@/lib/courses/catalog", () => import("@/__tests__/fixtures/course-catalog"));

@@ -8,6 +8,8 @@ import { coursePath } from "@/lib/courses/paths";
 import { im3SkillSets, publicProblem } from "@/lib/practice/im3-skills";
 import { Im3SkillPractice } from "@/components/student/Im3SkillPractice";
 
+export const metadata = { title: "Practice a skill" };
+
 export default async function PracticeSkillsPage({
   params,
   searchParams,

@@ -1,5 +1,6 @@
 "use client";
 import { useId } from "react";
+import { FieldVerdict } from "@/components/activities/lesson-1-1/FieldVerdict";
 export { useFormReady } from "@math-platform/lesson-renderer/components";
 
 const control =
@@ -60,8 +61,8 @@ export function AnswerFields({
               />
             )}
             {correct && (
-              <span id={prefix + "feedback-" + i} className="font-semibold">
-                {correct[i] ? "Correct" : "Check this step"}
+              <span>
+                <FieldVerdict id={prefix + "feedback-" + i} correct={correct[i]} />
               </span>
             )}
           </div>

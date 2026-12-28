@@ -4,10 +4,10 @@ import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 
 describe("PrefacePage", () => {
-  it("renders preface heading", async () => {
+  it("renders the course guide heading", async () => {
     const { default: PrefacePage } = await import("@/app/curriculum/[course]/preface/page");
     render(await PrefacePage({ params: Promise.resolve({ course: "im3" }) }));
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/preface/i);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Course guide");
   });
 
   it("renders course description content", async () => {

@@ -81,6 +81,7 @@ function makeMockCtx(
             if (row) yield row;
           },
           first: vi.fn().mockResolvedValue(row),
+          collect: async () => (row ? [row] : []),
           take: async () => (!row ? [] : overrides.duplicate === table ? [row, row] : [row]),
         };
       },
@@ -412,7 +413,7 @@ describe("processSubmissionSrsHandler", () => {
     expect(ctx.mockRunMutation).not.toHaveBeenCalled();
   });
 
-  it("catches adapter errors and returns error result without throwing", async () => {
+  it("fails the job when the review cannot be saved", async () => {
     const ctx = makeMockCtx({
       practiceItem: {
         _id: "pi-1" as Id<"practice_items">,
@@ -434,17 +435,24 @@ describe("processSubmissionSrsHandler", () => {
 
     ctx.mockRunQuery.mockRejectedValue(new Error("store failure"));
 
-    const result = await processSubmissionSrsHandler(ctx as unknown as MutationCtx, {
+    const job = {
       studentId: "student-1",
       activityId: "act-1",
       submission: makeSubmissionEnvelope(),
-    });
+    };
+    await expect(processSubmissionSrsHandler(ctx as unknown as MutationCtx, job)).rejects.toThrow(
+      "Review update failed for submission act-1-1: store failure",
+    );
+    expect(ctx.db.insert).not.toHaveBeenCalled();
 
-    expect(result.ok).toBe(false);
-    expect(result.skipped).toBe(false);
-    if ("error" in result) {
-      expect(result.error).toContain("store failure");
-    }
+    ctx.mockRunQuery.mockResolvedValue(null);
+    expect(await processSubmissionSrsHandler(ctx as unknown as MutationCtx, job)).toMatchObject({
+      ok: true,
+    });
+    expect(ctx.db.insert.mock.calls.map(([table]) => table)).toEqual([
+      "srs_cards",
+      "srs_review_log",
+    ]);
   });
 
   it("uses atomic saveCardAndReview to avoid separate runMutation calls", async () => {

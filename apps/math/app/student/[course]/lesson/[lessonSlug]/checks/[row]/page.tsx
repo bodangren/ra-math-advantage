@@ -1,3 +1,4 @@
+import { lessonPageTitle } from "@/lib/student/page-title";
 import { PolynomialGraph } from "@math-platform/app-shell/components";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -23,6 +24,15 @@ const prerequisiteParts: Partial<Record<string, string[]>> = {
   "52-929": ["slope", "upright"],
   "939-940": ["column", "order"],
 };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ course: string; lessonSlug: string }>;
+}) {
+  const { course, lessonSlug } = await params;
+  return { title: `Skill check · ${lessonPageTitle(course, lessonSlug)}` };
+}
 
 export default async function TransferPage({
   params,

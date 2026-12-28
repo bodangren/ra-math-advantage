@@ -217,3 +217,90 @@ it("confirms withdrawal, restores the same enrollment and clears the roster on c
   expect(screen.queryByText("river")).toBeNull();
   expect(screen.queryByRole("button", { name: "Withdraw river" })).toBeNull();
 });
+
+it("shows new passwords with focus and asks before the teacher leaves the page", async () => {
+  query.mockResolvedValueOnce(classes);
+  const send = vi.fn().mockResolvedValue(Response.json({ username: "ann", password: "sample-1" }));
+  vi.stubGlobal("fetch", send);
+  render(await Classes({ searchParams: Promise.resolve({ classId: "a" }) }));
+  const leave = () => {
+    const event = new Event("beforeunload", { cancelable: true });
+    window.dispatchEvent(event);
+    return event.defaultPrevented;
+  };
+  expect(leave()).toBe(false);
+  fireEvent.click(screen.getByText("Add a teacher"));
+  fill("Teacher name", "Ann");
+  fill("Teacher username", "ann");
+  click("Create teacher account");
+  expect(await screen.findByRole("heading", { name: "Sign-in details" })).toHaveFocus();
+  expect(JSON.parse(send.mock.calls[0][1].body)).toEqual({
+    action: "teacher",
+    displayName: "Ann",
+    username: "ann",
+  });
+  expect(leave()).toBe(true);
+  // A link in the app does not cause a beforeunload event.
+  const confirm = vi.fn().mockReturnValueOnce(false).mockReturnValue(true);
+  vi.stubGlobal("confirm", confirm);
+  const link = document.body.appendChild(document.createElement("a"));
+  link.href = "#";
+  const follow = vi.fn((event: Event) => event.preventDefault());
+  link.addEventListener("click", follow);
+  fireEvent.click(link);
+  expect(follow).not.toHaveBeenCalled();
+  fireEvent.click(link);
+  expect(follow).toHaveBeenCalledOnce();
+  click("Hide password");
+  expect(leave()).toBe(false);
+  fireEvent.click(link);
+  expect(confirm).toHaveBeenCalledTimes(2);
+  link.remove();
+});
+
+it("edits an account, shows a class code and closes a class", async () => {
+  query.mockResolvedValueOnce(classes);
+  const row = {
+    studentId: "s",
+    enrollmentId: "e",
+    username: "river",
+    displayName: "Rivr",
+    deactivated: false,
+    status: "active",
+  };
+  const send = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json({ code: "ABCD3479" }))
+    .mockResolvedValueOnce(Response.json({ code: "WXYZ3479" }))
+    .mockResolvedValueOnce(Response.json({ students: [row] }))
+    .mockImplementation(async () => Response.json({ ok: true }));
+  vi.stubGlobal("fetch", send);
+  vi.stubGlobal("confirm", vi.fn().mockReturnValue(true));
+  render(await Classes({ searchParams: Promise.resolve({ classId: "a" }) }));
+  const scope = { classId: "a", courseKey: "im3" };
+  const sent = () => JSON.parse(send.mock.lastCall![1].body);
+  click("Show class join code");
+  expect(await screen.findByText("ABCD3479")).toBeVisible();
+  expect(sent()).toEqual({ action: "code", ...scope, renew: false });
+  click("Make a new code");
+  expect(await screen.findByText("WXYZ3479")).toBeVisible();
+  expect(sent()).toEqual({ action: "code", ...scope, renew: true });
+  click("Manage enrollment");
+  fireEvent.click(await screen.findByText("Edit account of river"));
+  fill("Name", "River");
+  click("Save name");
+  expect(await screen.findByText(/River \(river\)/)).toBeVisible();
+  expect(sent()).toEqual({ action: "update", studentId: "s", displayName: "River" });
+  click("Deactivate account");
+  expect(await screen.findByText(/Account deactivated/)).toBeVisible();
+  expect(sent()).toEqual({ action: "update", studentId: "s", deactivate: true });
+  expect(screen.queryByRole("button", { name: "Withdraw river" })).toBeNull();
+  click("Activate account");
+  expect(await screen.findByRole("button", { name: "Withdraw river" })).toBeVisible();
+  expect(sent()).toEqual({ action: "update", studentId: "s", deactivate: false });
+  click("Close class");
+  expect(await screen.findByText("Closed Period 1.")).toBeVisible();
+  expect(sent()).toEqual({ action: "close", classId: "a" });
+  expect(screen.getByLabelText("Class")).toHaveValue("b");
+  expect(screen.queryByRole("option", { name: "Period 1" })).toBeNull();
+});

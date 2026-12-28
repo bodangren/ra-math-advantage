@@ -18,6 +18,8 @@ interface SessionData {
   queue: ResolvedQueueItem[];
 }
 
+export const metadata = { title: "Practice" };
+
 /**
  * Renders the daily SRS practice session page, fetching or creating an
  * active session and displaying the practice session provider.
@@ -32,10 +34,8 @@ export default async function StudentPracticePage({ params }: { params: CoursePa
     coursePath("student", isCourseKey(course) ? course : "im3", "practice"),
   );
 
-  if (courseKey === "precalc") {
-    const { default: PrecalcDashboard } = await import("@/components/precalc/Dashboard");
-    return <PrecalcDashboard learnerId={claims.sub} />;
-  }
+  // The AP Precalculus dashboard shows the due reviews and the practice links.
+  if (courseKey === "precalc") redirect(studentDashboardPath(courseKey));
 
   if (courseKey !== "im3") {
     const practice: StudentCheckpoints | null = await fetchInternalQuery(

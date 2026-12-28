@@ -1,42 +1,17 @@
 import { describe, it, expect, vi } from "vitest";
 import type { Id } from "@/convex/_generated/dataModel";
-import { getDayStart, calculateStreak, getPracticeStatsHandler } from "@/convex/srs/dashboard";
+import { calculateStreak, getPracticeStatsHandler } from "@/convex/srs/dashboard";
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
-describe("getDayStart", () => {
-  it("returns midnight UTC for a given timestamp", () => {
-    const timestamp = Date.UTC(2026, 3, 25, 14, 30, 0);
-    const result = getDayStart(timestamp);
-    expect(result).toBe(Date.UTC(2026, 3, 25, 0, 0, 0, 0));
-  });
-
-  it("returns same value for any time within the same UTC day", () => {
-    const morning = Date.UTC(2026, 3, 25, 0, 0, 0);
-    const evening = Date.UTC(2026, 3, 25, 23, 59, 59);
-    expect(getDayStart(morning)).toBe(getDayStart(evening));
-  });
-
-  it("returns different values for different UTC days", () => {
-    const day1 = Date.UTC(2026, 3, 25, 12, 0, 0);
-    const day2 = Date.UTC(2026, 3, 26, 0, 0, 0);
-    expect(getDayStart(day1)).not.toBe(getDayStart(day2));
-    expect(getDayStart(day2) - getDayStart(day1)).toBe(MS_PER_DAY);
-  });
-
-  it("handles midnight UTC exactly", () => {
-    const midnight = Date.UTC(2026, 0, 1, 0, 0, 0);
-    expect(getDayStart(midnight)).toBe(midnight);
-  });
-
-  it("handles timestamps near day boundary", () => {
-    const justBeforeMidnight = Date.UTC(2026, 3, 25, 23, 59, 59, 999);
-    const result = getDayStart(justBeforeMidnight);
-    expect(result).toBe(Date.UTC(2026, 3, 25, 0, 0, 0, 0));
-  });
-});
-
 describe("calculateStreak", () => {
+  it("counts 06:30 and 09:00 on one school day in Bangkok as one day", () => {
+    const early = Date.parse("2027-01-04T23:30:00Z");
+    const later = Date.parse("2027-01-05T02:00:00Z");
+    expect(calculateStreak([early, later], later)).toBe(1);
+    expect(calculateStreak([early - MS_PER_DAY, early], later)).toBe(2);
+  });
+
   it("returns 0 when no completed sessions", () => {
     expect(calculateStreak([], Date.now())).toBe(0);
   });

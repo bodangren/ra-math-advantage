@@ -86,7 +86,7 @@ it.each([
     fields.forEach((field, i) => fireEvent.change(field, { target: { value: String(table[i]) } }));
     const curve = screen.getByLabelText("Polynomial function to graph");
     fireEvent.change(curve, { target: { value: f } });
-    const plane = screen.getByRole("img", { name: "Coordinate plane for graphing" });
+    const plane = screen.getByRole("application", { name: "Coordinate plane for graphing" });
     expect(plane.querySelector(".function-curve")).not.toBeNull();
     const mark = screen.getByRole("button", { name: "Mark crossing on graph" });
     fireEvent.change(screen.getByLabelText("Lower x-bound"), {

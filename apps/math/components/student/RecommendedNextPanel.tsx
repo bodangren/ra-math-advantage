@@ -29,7 +29,9 @@ export function RecommendedNextPanel({ recommendedNext }: { recommendedNext: Rea
         {recommendedNext.map((item) => (
           <li key={item.nodeId} data-testid="recommended-next-item" className="py-2">
             <SkillTitle skill={item} />
-            {item.description && <p className="text-muted-foreground">{item.description}</p>}
+            {item.description && item.description !== item.title && (
+              <p className="text-muted-foreground">{item.description}</p>
+            )}
           </li>
         ))}
       </ul>

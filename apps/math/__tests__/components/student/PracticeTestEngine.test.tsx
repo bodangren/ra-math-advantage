@@ -160,6 +160,7 @@ describe("PracticeTestEngine", () => {
 
     await userEvent.click(screen.getByRole("button", { name: /Start Test/i }));
     await userEvent.click(screen.getByRole("button", { name: "4" }));
+    await userEvent.click(screen.getByRole("button", { name: "Check answer" }));
 
     expect(screen.getByText("Correct!")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "4 Your answer Correct answer" })).toBeDisabled();
@@ -171,12 +172,14 @@ describe("PracticeTestEngine", () => {
     render(<PracticeTestEngine moduleConfig={MOCK_CONFIG} onComplete={onComplete} />);
     await userEvent.click(screen.getByRole("button", { name: "Start Test" }));
     await userEvent.click(screen.getByRole("button", { name: "4" }));
+    await userEvent.click(screen.getByRole("button", { name: "Check answer" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(/try again/i);
     expect(screen.queryByText("Continue")).toBeNull();
     expect(screen.queryByText("Two plus two equals four.")).toBeNull();
     expect(screen.queryByText("Your answer")).toBeNull();
     expect(screen.queryByText("Correct answer")).toBeNull();
     await userEvent.click(screen.getByRole("button", { name: "4" }));
+    await userEvent.click(screen.getByRole("button", { name: "Check answer" }));
     expect(await screen.findByText("Correct!")).toBeInTheDocument();
     expect(screen.queryByRole("alert")).toBeNull();
     expect(onComplete).not.toHaveBeenCalled();
@@ -186,8 +189,10 @@ describe("PracticeTestEngine", () => {
     render(<PracticeTestEngine moduleConfig={MOCK_CONFIG} onComplete={onComplete} />);
     await userEvent.click(screen.getByRole("button", { name: "Start Test" }));
     await userEvent.click(screen.getByRole("button", { name: "4" }));
+    await userEvent.click(screen.getByRole("button", { name: "Check answer" }));
     await userEvent.click(screen.getByRole("button", { name: "Continue" }));
     await userEvent.click(screen.getByRole("button", { name: "6" }));
+    await userEvent.click(screen.getByRole("button", { name: "Check answer" }));
     await userEvent.click(screen.getByRole("button", { name: "Continue" }));
     expect(screen.getAllByText("1/1")).toHaveLength(2);
     expect(onComplete.mock.calls[0][0].perLessonBreakdown).toMatchObject([
@@ -201,6 +206,7 @@ describe("PracticeTestEngine", () => {
 
     await userEvent.click(screen.getByRole("button", { name: /Start Test/i }));
     await userEvent.click(screen.getByRole("button", { name: "3" }));
+    await userEvent.click(screen.getByRole("button", { name: "Check answer" }));
 
     expect(screen.getByText("Incorrect.")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "3 Your answer" })).toHaveClass("border-red-600");
@@ -226,6 +232,11 @@ describe("PracticeTestEngine", () => {
     });
 
     await userEvent.click(answerButtons[0]);
+    expect(fetch).not.toHaveBeenCalled();
+    await userEvent.click(answerButtons[1]);
+    expect(answerButtons[1]).toHaveAttribute("aria-pressed", "true");
+    expect(answerButtons[0]).toHaveAttribute("aria-pressed", "false");
+    await userEvent.click(screen.getByRole("button", { name: "Check answer" }));
 
     answerButtons.forEach((btn) => {
       expect(btn).toBeDisabled();
@@ -237,6 +248,7 @@ describe("PracticeTestEngine", () => {
 
     await userEvent.click(screen.getByRole("button", { name: /Start Test/i }));
     await userEvent.click(screen.getByRole("button", { name: "4" }));
+    await userEvent.click(screen.getByRole("button", { name: "Check answer" }));
     await userEvent.click(screen.getByRole("button", { name: /Continue/i }));
 
     expect(screen.getByText("What is 3+3?")).toBeInTheDocument();
@@ -248,8 +260,10 @@ describe("PracticeTestEngine", () => {
 
     await userEvent.click(screen.getByRole("button", { name: /Start Test/i }));
     await userEvent.click(screen.getByRole("button", { name: "4" }));
+    await userEvent.click(screen.getByRole("button", { name: "Check answer" }));
     await userEvent.click(screen.getByRole("button", { name: /Continue/i }));
     await userEvent.click(screen.getByRole("button", { name: "6" }));
+    await userEvent.click(screen.getByRole("button", { name: "Check answer" }));
     await userEvent.click(screen.getByRole("button", { name: /Continue/i }));
 
     await waitFor(() => {
@@ -279,8 +293,10 @@ describe("PracticeTestEngine", () => {
 
     await userEvent.click(screen.getByRole("button", { name: /Start Test/i }));
     await userEvent.click(screen.getByRole("button", { name: "4" }));
+    await userEvent.click(screen.getByRole("button", { name: "Check answer" }));
     await userEvent.click(screen.getByRole("button", { name: /Continue/i }));
     await userEvent.click(screen.getByRole("button", { name: "6" }));
+    await userEvent.click(screen.getByRole("button", { name: "Check answer" }));
     await userEvent.click(screen.getByRole("button", { name: /Continue/i }));
 
     await waitFor(() => {
@@ -294,8 +310,10 @@ describe("PracticeTestEngine", () => {
 
     await userEvent.click(screen.getByRole("button", { name: /Start Test/i }));
     await userEvent.click(screen.getByRole("button", { name: "4" }));
+    await userEvent.click(screen.getByRole("button", { name: "Check answer" }));
     await userEvent.click(screen.getByRole("button", { name: /Continue/i }));
     await userEvent.click(screen.getByRole("button", { name: "6" }));
+    await userEvent.click(screen.getByRole("button", { name: "Check answer" }));
     await userEvent.click(screen.getByRole("button", { name: /Continue/i }));
 
     await waitFor(() => {
@@ -310,6 +328,7 @@ describe("PracticeTestEngine", () => {
     expect(screen.queryByText("Continue")).toBeNull();
     expect(screen.getByRole("button", { name: "4" })).toBeEnabled();
     await userEvent.click(screen.getByRole("button", { name: "3" }));
+    await userEvent.click(screen.getByRole("button", { name: "Check answer" }));
     expect(await screen.findByText("Incorrect.")).toBeInTheDocument();
   });
 
@@ -318,8 +337,10 @@ describe("PracticeTestEngine", () => {
 
     await userEvent.click(screen.getByRole("button", { name: /Start Test/i }));
     await userEvent.click(screen.getByRole("button", { name: "3" })); // wrong
+    await userEvent.click(screen.getByRole("button", { name: "Check answer" }));
     await userEvent.click(screen.getByRole("button", { name: /Continue/i }));
     await userEvent.click(screen.getByRole("button", { name: "6" })); // correct
+    await userEvent.click(screen.getByRole("button", { name: "Check answer" }));
     await userEvent.click(screen.getByRole("button", { name: /Continue/i }));
 
     await waitFor(() => {
@@ -379,6 +400,7 @@ describe("A missed practice question", () => {
         userEvent.click(await screen.findByRole("button", { name }));
       await click("Start Test");
       await click("3");
+      await click("Check answer");
       expect(await screen.findByText("How many dots in •••?")).toBeInTheDocument();
       expect(screen.queryByText("Count one, two, three.")).toBeNull();
       const choice = correct ? "Three" : "Two";
@@ -409,6 +431,7 @@ describe("A missed practice question", () => {
       expect(screen.queryByText("Correct answer")).toBeNull();
       expect(screen.getByRole("button", { name: "4" })).toBeEnabled();
       await click(correct ? "4" : "5");
+      await click("Check answer");
       expect(
         screen.getByText(correct ? "Correct on retry." : "Check the explanation again."),
       ).toBeInTheDocument();

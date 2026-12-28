@@ -198,6 +198,15 @@ export const resetLoginAttempts = internalMutation({
   },
 });
 
+/** Ends a sign-in lock after a password reset. */
+export async function clearLoginAttempts(ctx: MutationCtx, username: string) {
+  const row = await ctx.db
+    .query("login_attempts")
+    .withIndex("by_username", (q) => q.eq("username", username))
+    .unique();
+  if (row) await ctx.db.delete(row._id);
+}
+
 /** Removes expired login attempt windows in bounded batches. */
 export const cleanupLoginAttempts = internalMutation({
   args: {},

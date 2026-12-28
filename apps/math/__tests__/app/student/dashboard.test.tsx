@@ -77,6 +77,10 @@ vi.mock("@/lib/convex/server", () => ({
   }),
   internal: {
     student: { getDashboardData: "mock" },
+    precalc: {
+      student: { getDashboardData: "ap-dashboard" },
+      activities: { getSavedTopic11Practice: "ap-saved" },
+    },
     srs: { dashboard: { getPracticeStats: "mock-practice-stats" } },
   },
 }));
@@ -181,16 +185,16 @@ describe("StudentDashboardPage", () => {
     const locked = list.getByRole("link", { name: /graph quadratic functions/i });
 
     expect(available).toHaveAttribute("href", "/student/im3/lesson/module-1-lesson-1");
-    expect(available).toHaveAccessibleName("Lesson 1.1 Intro 0 of 6 steps");
+    expect(available).toHaveAccessibleName("Lesson 1.1 Intro 0 of 6 phases");
     expect(available).toHaveAttribute("data-testid", "student-dashboard-lesson-link");
     expect(locked).toHaveAttribute("data-testid", "student-dashboard-lesson-link");
     expect(locked).toHaveAttribute("aria-disabled", "true");
     expect(locked).not.toHaveAttribute("href");
     expect(locked.tabIndex).toBe(-1);
     expect(locked).not.toHaveTextContent(/min/);
-    expect(locked).toHaveTextContent("0 of 4 steps");
+    expect(locked).toHaveTextContent("0 of 4 phases");
     expect(locked).toHaveAccessibleName(
-      "Lesson 1.2 Graph quadratic functions Finish lesson 1.1 first. 0 of 4 steps",
+      "Lesson 1.2 Graph quadratic functions Finish lesson 1.1 first. 0 of 4 phases",
     );
     expect(locked).toHaveTextContent("Finish lesson 1.1 first.");
   });
@@ -201,7 +205,7 @@ describe("StudentDashboardPage", () => {
     const list = within(screen.getByTestId("student-dashboard-lesson-list"));
     const assigned = list.getByRole("link", { name: /solve quadratic equations/i });
     expect(assigned).toHaveTextContent("Assigned");
-    expect(assigned).toHaveTextContent("0 of 5 steps");
+    expect(assigned).toHaveTextContent("0 of 5 phases");
     expect(assigned).toHaveAttribute("href", "/student/im3/lesson/solve-quadratics");
     expect(assigned).not.toHaveTextContent("Finish");
     expect(list.getByRole("link", { name: /graph quadratic functions/i })).not.toHaveAttribute(
@@ -236,7 +240,7 @@ describe("StudentDashboardPage", () => {
     const list = within(screen.getByTestId("student-dashboard-lesson-list"));
     expect(list.queryByText("Assigned")).toBeNull();
     expect(list.getByText("0 of 1 lesson")).toBeVisible();
-    expect(list.getByRole("link")).toHaveTextContent("0 of 1 step");
+    expect(list.getByRole("link")).toHaveTextContent("0 of 1 phase");
     expect(list.getByRole("link")).toHaveAttribute("href", "/student/im3/lesson/module-1-lesson-1");
   });
 
@@ -414,6 +418,9 @@ it("switches courses and shows only assigned IM2 work without IM3 links", async 
   const { container } = render(
     await DashboardPage({ searchParams: Promise.resolve({ course: "im2" }) }),
   );
+  const current = screen.getByRole("link", { name: "Integrated Math 2" });
+  expect(current).toHaveAttribute("aria-current", "page");
+  expect(current).toHaveClass("aria-[current=page]:bg-primary");
   expect(screen.getByRole("link", { name: "AP Precalculus" })).toHaveAttribute(
     "href",
     "/student/dashboard?course=precalc",
@@ -458,8 +465,42 @@ it("opens IM1 checkpoint practice and later lessons without requiring the first 
   );
   expect(screen.queryByText(/Finish lesson 1.1 first/)).toBeNull();
   expect(screen.getByText("0 of 2 lessons complete")).toBeVisible();
+  expect(
+    screen.getByRole("heading", { name: "Module 1 · Expressions 0 of 2 lessons" }),
+  ).toBeVisible();
   expect(screen.getByRole("link", { name: "Practice checkpoints" })).toHaveAttribute(
     "href",
     "/student/im1/practice",
+  );
+});
+
+it("shows the next AP lesson and the due reviews on the main dashboard", async () => {
+  const { enrolledCourses } = await import("@/lib/courses/catalog");
+  const { getCourse } = await import("@/lib/courses/registry");
+  vi.mocked(enrolledCourses).mockResolvedValueOnce([getCourse("im3"), getCourse("precalc")]);
+  const { fetchInternalQuery } = await import("@/lib/convex/server");
+  const query = vi.mocked(fetchInternalQuery);
+  query
+    .mockResolvedValueOnce({
+      assignments: [
+        { id: "a", className: "Period 1", topic: "3.1", title: "Periodic", hasReflection: false },
+      ],
+      dueReviews: [],
+      firstUnfinished: null,
+    })
+    .mockResolvedValueOnce({ guidedPractice: null, independentPractice: null });
+  const { default: DashboardPage } = await import("@/app/student/dashboard/page");
+  render(await DashboardPage({ searchParams: Promise.resolve({ course: "precalc" }) }));
+  expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+  const next = within(screen.getByRole("region", { name: "Next" }));
+  expect(next.getByRole("link", { name: "Open lesson" })).toHaveAttribute(
+    "href",
+    "/student/precalc/lesson/3.1",
+  );
+  expect(screen.getByRole("heading", { name: "Due reviews" })).toBeVisible();
+  expect(screen.getByRole("link", { name: "Integrated Math 3" })).toBeVisible();
+  expect(screen.getByRole("link", { name: "My skills" })).toHaveAttribute(
+    "href",
+    "/student/precalc/knowledge-state",
   );
 });

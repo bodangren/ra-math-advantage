@@ -14,7 +14,21 @@ import { fetchInternalMutation, fetchInternalQuery, internal } from "@/lib/conve
 
 const recordId = z.string().trim().min(1).max(64);
 const scope = { classId: recordId, courseKey: z.string().refine(isCourseKey) };
+const newUsername = z.string().trim().regex(STUDENT_ALIAS).max(24);
+// The account store keeps at most 50 characters.
+const displayName = z.string().trim().min(1).max(50);
 const bodySchema = z.discriminatedUnion("action", [
+  z.object({ action: z.literal("teacher"), username: newUsername, displayName }).strict(),
+  z.object({ action: z.literal("code"), ...scope, renew: z.boolean() }).strict(),
+  z.object({ action: z.literal("close"), classId: recordId }).strict(),
+  z
+    .object({
+      action: z.literal("update"),
+      studentId: recordId,
+      displayName: displayName.optional(),
+      deactivate: z.boolean().optional(),
+    })
+    .strict(),
   z.object({ action: z.literal("roster"), ...scope }).strict(),
   z
     .object({
@@ -52,8 +66,8 @@ const bodySchema = z.discriminatedUnion("action", [
     .object({
       action: z.literal("account"),
       classId: recordId,
-      username: z.string().trim().regex(STUDENT_ALIAS).max(24),
-      displayName: z.string().trim().min(1).max(80),
+      username: newUsername,
+      displayName,
     })
     .strict(),
 ]);
@@ -99,6 +113,53 @@ export async function POST(request: Request) {
         ? Response.json({ students }, { headers: { "Cache-Control": "no-store" } })
         : error("Check the selected class and course.", 403);
     }
+    if (data.action === "code") {
+      const { classId, courseKey, renew } = data;
+      const code = await fetchInternalMutation(internal.auth.classJoinCode, {
+        teacherProfileId,
+        classId,
+        courseKey,
+        renew,
+      });
+      return code
+        ? Response.json({ code }, { headers: { "Cache-Control": "no-store" } })
+        : error("Check the selected class and course.", 403);
+    }
+    if (data.action === "close") {
+      const closed = await fetchInternalMutation(internal.auth.closeClass, {
+        teacherProfileId,
+        classId: data.classId,
+      });
+      return closed.ok ? Response.json({ ok: true }) : error("Check the selected class.", 403);
+    }
+    if (data.action === "update") {
+      const { studentId, displayName, deactivate } = data;
+      const updated = await fetchInternalMutation(internal.auth.updateStudentAccount, {
+        teacherProfileId,
+        studentProfileId: studentId,
+        ...(displayName !== undefined && { displayName }),
+        ...(deactivate !== undefined && { deactivate }),
+      });
+      if (updated.ok) return Response.json({ ok: true });
+      return updated.reason === "shared_student"
+        ? error(
+            "This student is also in another teacher's class. Withdraw the student from your class instead.",
+            409,
+          )
+        : error("Could not change this account. Refresh the class list.", 403);
+    }
+    if (data.action === "teacher") {
+      const [{ details, student: teacher }] = await newAccounts([data.username], data.displayName);
+      const created = await fetchInternalMutation(internal.auth.createTeacherAccount, {
+        teacherProfileId,
+        teacher,
+      });
+      if (!created.ok)
+        return created.reason === "username_unavailable"
+          ? error("Choose another username.", 409)
+          : error("Could not add this teacher.", 403);
+      return Response.json(details, { headers: { "Cache-Control": "no-store" } });
+    }
     if (data.action === "enrollment") {
       const { classId, courseKey, studentId, enrollmentId, status } = data;
       const changed = await fetchInternalMutation(internal.auth.setEnrollmentStatus, {
@@ -133,7 +194,7 @@ export async function POST(request: Request) {
       return enrolled.ok
         ? Response.json({ ok: true })
         : error(
-            "Could not add this student. Check the username and current class membership.",
+            "Could not add this student. Check the username. If another teacher teaches the student, use the class join code.",
             409,
           );
     }

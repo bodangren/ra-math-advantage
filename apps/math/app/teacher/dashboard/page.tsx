@@ -5,6 +5,9 @@ import {
   rosterHref,
   type RosterFilter,
 } from "@/components/teacher/TeacherRosterFilter";
+import { FirstSteps } from "@/components/teacher/FirstSteps";
+import { requireTeacherSessionClaims } from "@/lib/auth/server";
+import { enrolledCourses } from "@/lib/courses/catalog";
 import Link from "next/link";
 import { readProgressReport, teacherReportScope } from "@/app/teacher/roster";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
@@ -19,8 +22,6 @@ interface StudentRow extends AssignedWork {
   id: string;
   username: string;
   displayName: string | null;
-  completedPhases: number;
-  totalPhases: number;
   progressPercentage: number;
   lastActive: string | null;
   currentLesson: string | null;
@@ -71,13 +72,21 @@ function getActiveTodayCount(students: StudentRow[], now: number): number {
 export default async function TeacherDashboardPage({
   searchParams,
 }: { searchParams?: Promise<RosterFilter> } = {}) {
+  const claims = await requireTeacherSessionClaims("/auth/login");
+  if (!(await enrolledCourses(claims.sub)).length)
+    return (
+      <div className="max-w-5xl mx-auto space-y-4 py-4 sm:space-y-6 sm:py-6">
+        <h1 className="text-3xl font-display font-bold text-foreground">Teacher dashboard</h1>
+        <FirstSteps />
+      </div>
+    );
   const { filter, scope, query, course } = await teacherReportScope(await searchParams);
   const empty =
     filter.q || filter.classId ? "No students match these filters." : "No students enrolled.";
 
   const [data, candidates]: [
     TeacherDashboardData | null,
-    { studentId: string; classId: string }[] | null,
+    { studentId: string; classId: string }[] | null | undefined,
   ] = await Promise.all([
     readProgressReport("students", (reportStart) =>
       fetchInternalQuery(internal.teacher.getTeacherDashboardData, {
@@ -89,7 +98,7 @@ export default async function TeacherDashboardPage({
     course.courseKey === "im3"
       ? fetchInternalQuery(internal.learningEvidence.getIm3GraphTeacherExposureCandidates, {
           teacherId: scope.userId,
-        }).catch(() => null)
+        }).catch(() => undefined)
       : [],
   ]);
   if (!data) return <p role="alert">Teacher dashboard is unavailable. Reload the page.</p>;
@@ -122,8 +131,11 @@ export default async function TeacherDashboardPage({
       );
     return links;
   });
+  // Show inactive students first. Then show the students with the most unfinished lessons.
+  const unfinished = (student: StudentRow) =>
+    student.assignedLessons - student.completedAssignments;
   const checkIn = [...students]
-    .sort((a, b) => Number(b.inactive) - Number(a.inactive))
+    .sort((a, b) => Number(b.inactive) - Number(a.inactive) || unfinished(b) - unfinished(a))
     .flatMap((student) => {
       const reason = [
         student.inactive ? "No recorded work for at least 7 days" : null,
@@ -150,6 +162,14 @@ export default async function TeacherDashboardPage({
         <h1 className="text-3xl font-display font-bold text-foreground">Teacher dashboard</h1>
       </div>
 
+      {!filter.q && students.every((student) => !student.assignedLessons) && (
+        <FirstSteps
+          course={course}
+          filter={filter}
+          hasClass={!!data.classes?.length}
+          hasStudents={students.length > 0}
+        />
+      )}
       <TeacherRosterFilter filter={filter} page="/teacher/dashboard" classes={data.classes} />
       <TeacherPriorities
         review={
@@ -158,12 +178,12 @@ export default async function TeacherDashboardPage({
           ) : (
             <>
               {review}
-              {!candidates ? (
-                <p>Graph confirmations are unavailable.</p>
+              {candidates === undefined ? (
+                <p>Could not check graph confirmations. Reload the page to try again.</p>
               ) : (
                 !review.length && (
                   <p>
-                    {course.courseKey === "im3"
+                    {course.courseKey === "im3" && candidates
                       ? "No answers or confirmations need review."
                       : "No answers need review."}
                   </p>
@@ -190,6 +210,11 @@ export default async function TeacherDashboardPage({
           </div>
         ))}
       </div>
+
+      <p className="text-sm text-muted-foreground">
+        Course progress counts every lesson from the class start to the end of the course. Assigned
+        work counts only the lessons that you assigned.
+      </p>
 
       {course.courseKey === "im3" ? (
         <Link
@@ -239,23 +264,20 @@ export default async function TeacherDashboardPage({
                 Course progress
               </th>
               <th className="text-left px-4 py-3 font-medium text-muted-foreground hidden lg:table-cell">
-                Current Lesson
+                Current lesson
               </th>
               <th className="text-center px-4 py-3 font-medium text-muted-foreground">
                 Assigned work
               </th>
-              <th className="text-right px-4 py-3 font-medium text-muted-foreground">
-                Course phases
-              </th>
               <th className="text-right px-4 py-3 font-medium text-muted-foreground hidden sm:table-cell">
-                Last Active
+                Last active
               </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
             {students.length === 0 ? (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-muted-foreground">
+                <td colSpan={5} className="px-4 py-8 text-center text-muted-foreground">
                   {empty}
                 </td>
               </tr>
@@ -293,9 +315,6 @@ export default async function TeacherDashboardPage({
                   </td>
                   <td className="px-4 py-3 text-center">
                     <AssignmentStatus work={student} />
-                  </td>
-                  <td className="px-4 py-3 text-right font-mono-num text-xs text-muted-foreground">
-                    {student.completedPhases}/{student.totalPhases}
                   </td>
                   <td className="px-4 py-3 text-right text-xs text-muted-foreground hidden sm:table-cell">
                     {student.lastActive ? formatSchoolDate(student.lastActive) : "—"}

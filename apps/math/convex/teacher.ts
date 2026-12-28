@@ -1,4 +1,5 @@
 import { recentIm3SkillAttempts, recentPrerequisites } from "./study";
+import { beforeClassStart, studentStartUnit } from "./lib/class_start";
 import { courseOf, courseRow, courseLessons, lessonByCourseAndSlug } from "./lib/courses";
 import { isCourseKey } from "../lib/courses/registry";
 import { parabolaWidthQuestion } from "../lib/curriculum/student-language";
@@ -143,12 +144,19 @@ async function listLatestPublishedLessonVersions(ctx: QueryCtx, lessonIds?: stri
 
 /** Use only phases from the latest published version of each lesson. */
 async function loadProgressPhases(ctx: QueryCtx, teacherId: Id<"profiles">, courseKey = "im3") {
-  const [editions, phaseVersions] = await Promise.all([
-    getModuleEditions(ctx, teacherId, undefined, courseKey),
-    ctx.db.query("phase_versions").collect(),
-  ]);
+  const editions = await getModuleEditions(ctx, teacherId, undefined, courseKey);
   const lessonRows = editions.map(({ lesson }) => lesson);
   const lessonVersions = editions.map(({ version }) => version);
+  const phaseVersions = (
+    await Promise.all(
+      lessonVersions.map((version) =>
+        ctx.db
+          .query("phase_versions")
+          .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", version._id))
+          .collect(),
+      ),
+    )
+  ).flat();
   const lessonIds = lessonRows.map((lesson) => lesson._id);
   const phasesByLesson = buildPublishedLessonPhaseIdsByLessonId({
     lessonIds,
@@ -168,7 +176,11 @@ async function loadProgressPhases(ctx: QueryCtx, teacherId: Id<"profiles">, cour
   const titles = new Map<string, string>(
     editions.map(({ lesson, version }) => [lesson._id, version.title ?? lesson.title]),
   );
+  const unitByLesson = new Map<string, number>(
+    lessonRows.map((lesson) => [lesson._id, lesson.unitNumber]),
+  );
   return {
+    unitByLesson,
     phasesByLesson,
     activePhaseIds,
     optionalPhaseIds,
@@ -191,8 +203,10 @@ function buildStudentProgressSnapshot(
     optionalPhaseIds,
     lessonByPhase,
     titles,
+    unitByLesson,
   }: Awaited<ReturnType<typeof loadProgressPhases>>,
   now: number,
+  startUnit = 1,
 ) {
   let invalidDate = false;
   let lastUpdate = 0;
@@ -218,8 +232,17 @@ function buildStudentProgressSnapshot(
     }
     progressRows.push({ phaseId: row.phaseId, status, updatedAt });
   }
+  // Lessons before the class start show recent work, but they do not count.
+  const counted = new Set(
+    [...activePhaseIds].filter(
+      (phase) =>
+        !beforeClassStart(unitByLesson.get(lessonByPhase.get(phase) ?? "") ?? 0, startUnit),
+    ),
+  );
+  const { lastActive } = buildPublishedProgressSnapshot({ activePhaseIds, progressRows });
   const snapshot = {
-    ...buildPublishedProgressSnapshot({ activePhaseIds, progressRows }),
+    ...buildPublishedProgressSnapshot({ activePhaseIds: counted, progressRows }),
+    lastActive,
     currentLesson,
   };
   return { snapshot, completed, invalidDate };
@@ -347,6 +370,7 @@ async function listStudentDetailUnits(
 
 interface ClassWork {
   enrolledAt: number;
+  startUnit: number;
   assignedSince: Map<string, number>;
 }
 
@@ -405,13 +429,16 @@ async function reportRoster(
   const key = courseOf(args);
   let hasCourseClasses = false;
   const classes: ClassChoice[] = [];
+  const starts = new Map<Id<"classes">, number>();
   for (const owner of owners) {
     for await (const classroom of ctx.db
       .query("classes")
       .withIndex("by_teacher", (q) => q.eq("teacherId", owner._id))) {
       if (classroom.courseKey !== undefined) hasCourseClasses = true;
-      if (!classroom.archived && isCourseKey(key) && courseOf(classroom) === key)
+      if (!classroom.archived && isCourseKey(key) && courseOf(classroom) === key) {
         classes.push({ id: classroom._id, name: classroom.name });
+        starts.set(classroom._id, classroom.startUnit ?? 1);
+      }
     }
   }
   classes.sort((a, b) => a.name.localeCompare(b.name));
@@ -420,6 +447,7 @@ async function reportRoster(
   const schoolWide = school && !args.classId && args.courseKey === undefined && !hasCourseClasses;
   for (const { id: classId } of classes) {
     if (schoolWide || (args.classId && classId !== args.classId)) continue;
+    const startUnit = starts.get(classId) ?? 1;
     const lessons = new Map<string, number>();
     if (phasesByLesson) {
       for await (const assignment of ctx.db
@@ -440,8 +468,10 @@ async function reportRoster(
       if (enrollment.status !== "active" || !validDate(enrolledAt, now)) continue;
       const student = work.get(studentId) ?? {
         enrolledAt,
+        startUnit,
         assignedSince: new Map<string, number>(),
       };
+      student.startUnit = Math.min(student.startUnit, startUnit);
       student.enrolledAt = Math.min(student.enrolledAt, enrolledAt);
       for (const [id, assignedAt] of lessons) {
         const start = Math.max(enrolledAt, assignedAt);
@@ -464,7 +494,13 @@ async function reportRoster(
           normalizeSearch(student.displayName ?? "").includes(search),
       ),
   );
-  return { classes, students, work };
+  const shown = schoolWide
+    ? []
+    : args.classId
+      ? classes.filter((row) => row.id === args.classId)
+      : classes;
+  const startUnit = shown.length ? Math.min(...shown.map((row) => starts.get(row.id) ?? 1)) : 1;
+  return { classes, students, work, startUnit };
 }
 
 // Direct links require a current enrollment, even if the list was open before a withdrawal.
@@ -676,7 +712,7 @@ export const getTeacherDashboardData = internalQuery({
     const now = args.now ?? Date.now();
     const organizationName = await getOrganizationName(ctx, teacher.organizationId);
     const curriculum = await loadProgressPhases(ctx, teacher._id, args.courseKey);
-    const { phasesByLesson, lessonByPhase, titles } = curriculum;
+    const { phasesByLesson, lessonByPhase, titles, unitByLesson } = curriculum;
     const { students, work, classes } = await reportRoster(
       ctx,
       teacher,
@@ -690,13 +726,18 @@ export const getTeacherDashboardData = internalQuery({
           .query("student_progress")
           .withIndex("by_user", (q) => q.eq("userId", student._id))
           .collect();
+        const enrollment = work.get(student._id);
         const { snapshot, completed, invalidDate } = buildStudentProgressSnapshot(
           progressRows,
           curriculum,
           now,
+          enrollment?.startUnit,
         );
-        const enrollment = work.get(student._id);
-        const assigned = enrollment ? [...enrollment.assignedSince.keys()] : [];
+        const assigned = enrollment
+          ? [...enrollment.assignedSince.keys()].filter(
+              (id) => !beforeClassStart(unitByLesson.get(id) ?? 0, enrollment.startUnit),
+            )
+          : [];
         const [activity, reviewLessons] = await Promise.all([
           // IM1 and IM2 save each checkpoint attempt on its course phase.
           // The older session tables also contain work from other courses.
@@ -922,8 +963,9 @@ export const getTeacherCourseOverviewData = internalQuery({
  */
 export async function getTeacherGradebookDataHandler(
   ctx: QueryCtx,
-  args: RosterScope & { unitNumber: number; reportStart?: number },
+  args: RosterScope & { unitNumber?: number; reportStart?: number },
 ): Promise<{
+  startUnit?: number;
   rows: GradebookRow[];
   lessons: GradebookLesson[];
   classes: ClassChoice[];
@@ -935,9 +977,11 @@ export async function getTeacherGradebookDataHandler(
     return null;
   }
 
-  const { students, classes } = await reportRoster(ctx, teacher, args);
-  const editions = await getModuleEditions(ctx, teacher._id, args.unitNumber, args.courseKey);
-  if (!editions.length) return { classes, rows: [], lessons: [] };
+  const { students, classes, startUnit } = await reportRoster(ctx, teacher, args);
+  const unitNumber = args.unitNumber ?? startUnit;
+  const start = startUnit > 1 ? { startUnit } : {};
+  const editions = await getModuleEditions(ctx, teacher._id, unitNumber, args.courseKey);
+  if (!editions.length) return { classes, ...start, rows: [], lessons: [] };
 
   const rawLessons = editions.map(({ lesson, version }) => ({
     id: lesson._id,
@@ -1009,6 +1053,7 @@ export async function getTeacherGradebookDataHandler(
   // One standard can span several lessons. Only phase records establish lesson progress.
   return {
     classes,
+    ...start,
     ...scope,
     ...assembleGradebookRows(
       rawStudents,
@@ -1032,7 +1077,8 @@ export const getTeacherGradebookData = internalQuery({
   args: {
     ...rosterFields,
     reportStart: v.optional(v.number()),
-    unitNumber: v.number(),
+    // Without a unit, the report opens at the class start.
+    unitNumber: v.optional(v.number()),
   },
   handler: async (ctx, args) => getTeacherGradebookDataHandler(ctx, args),
 });
@@ -1297,7 +1343,15 @@ export const getTeacherStudentDetail = internalQuery({
       ],
     );
     const now = args.now ?? Date.now();
-    const { snapshot } = buildStudentProgressSnapshot(progressRows, curriculum, now);
+    const startUnit = await studentStartUnit(
+      ctx,
+      student._id,
+      courseOf(args),
+      (classroom) =>
+        (!args.classId || classroom._id === args.classId) &&
+        (teacher.role === "admin" || classroom.teacherId === teacher._id),
+    );
+    const { snapshot } = buildStudentProgressSnapshot(progressRows, curriculum, now, startUnit);
     const { units, currentLessonId } = await listStudentDetailUnits(
       ctx,
       student._id,
@@ -1319,7 +1373,9 @@ export const getTeacherStudentDetail = internalQuery({
       snapshot,
       practice,
       prerequisites,
-      units,
+      units: units.map((unit) =>
+        beforeClassStart(unit.unitNumber, startUnit) ? { ...unit, beforeStart: true } : unit,
+      ),
       currentLessonId,
     };
   },

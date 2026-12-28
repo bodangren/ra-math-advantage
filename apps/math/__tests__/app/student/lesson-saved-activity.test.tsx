@@ -401,7 +401,7 @@ it("keeps graph work through sign-in, server errors and incomplete replies", asy
     expect(confirm).toHaveBeenCalledTimes(2);
     expect(screen.getByText("1 of 1 points plotted")).toBeVisible();
     change("Vertex", answers.vertex);
-    fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
     const link = await screen.findByRole("link", login);
     expect(canLeave()).toBe(false);
     expect(link).toHaveAttribute("target", "_blank");
@@ -670,7 +670,7 @@ it.each([
           expect(screen.getByRole("button", { name: "Mark Complete" })).toBeDisabled();
           expect(window.dispatchEvent(new Event("beforeunload", { cancelable: true }))).toBe(false);
         }
-        fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+        fireEvent.click(screen.getByRole("button", { name: "Submit" }));
         if (score) {
           expect(screen.queryByRole("button", { name: "Discard correction" })).toBeNull();
           const retry = await screen.findByRole("button", { name: "Retry submission" });

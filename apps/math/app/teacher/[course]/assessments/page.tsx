@@ -227,7 +227,7 @@ export default async function AssessmentForms({
       );
     },
     {},
-    { assessments: "/teacher/precalc/assessments", dashboard: "/teacher/precalc/review" },
+    { assessments: "/teacher/precalc/assessments", dashboard: "/teacher/dashboard?course=precalc" },
   );
   if (params.block !== undefined) return schedule;
   return (

@@ -5,7 +5,9 @@ export interface AssignedWork {
 
 export function unfinishedWork(work: AssignedWork) {
   const count = work.assignedLessons - work.completedAssignments;
-  return count ? `${count} unfinished assignment${count === 1 ? "" : "s"}` : null;
+  return count
+    ? `${count} of ${work.assignedLessons} assigned lesson${work.assignedLessons === 1 ? "" : "s"} unfinished`
+    : null;
 }
 
 export function AssignmentStatus({ work }: { work: AssignedWork }) {

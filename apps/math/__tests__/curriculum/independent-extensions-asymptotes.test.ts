@@ -32,7 +32,7 @@ function check(
       source.table!.rows.map((row, i) => ({ ...row, input: String(inputs[i]) })),
     );
     for (const { input, fieldId } of props.table!.rows) {
-      expect(props.fields!.find((f) => f.id === fieldId)?.label).toBe("function value at x=" + input);
+      expect(props.fields!.find((f) => f.id === fieldId)?.label).toBe("Function value at x=" + input);
     }
   } else {
     expect(practice.table).toEqual(source.table);
@@ -78,7 +78,7 @@ function check(
     expect(graph.points).toHaveLength(1);
   }
   render(createElement(Lesson11PracticeActivity, { activityId: key, mode: "practice", ...props }));
-  const svg = screen.getByRole("img", {
+  const svg = screen.getByRole(plot.length ? "application" : "img", {
     name: plot.length ? "Coordinate plane for graphing" : "Completed coordinate plane graph",
   });
   const curves = () => svg.querySelectorAll(".function-curve:not([stroke-dasharray])");

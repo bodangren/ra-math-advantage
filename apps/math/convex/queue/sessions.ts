@@ -7,6 +7,7 @@ import {
 import { v } from "convex/values";
 import type { Doc, Id } from "../_generated/dataModel";
 import { resolveDailyPracticeQueue, type ResolvedQueueItem } from "./queue";
+import { schoolDayStart } from "../../lib/srs/school-day";
 import type { SrsSession, SrsSessionConfig } from "@math-platform/srs-engine";
 
 /**
@@ -34,20 +35,8 @@ function mapDbSessionToContract(session: {
   };
 }
 
-/**
- * Checks if two timestamps represent the same calendar day in UTC.
- * @param {number} a - First timestamp in milliseconds
- * @param {number} b - Second timestamp in milliseconds
- * @returns {boolean} True if both timestamps are on the same UTC day
- */
 function isSameDay(a: number, b: number): boolean {
-  const d1 = new Date(a);
-  const d2 = new Date(b);
-  return (
-    d1.getUTCFullYear() === d2.getUTCFullYear() &&
-    d1.getUTCMonth() === d2.getUTCMonth() &&
-    d1.getUTCDate() === d2.getUTCDate()
-  );
+  return schoolDayStart(a) === schoolDayStart(b);
 }
 
 // A late finish or the next visit must not move prior practice to a new day.

@@ -3,7 +3,6 @@
 import { CourseHeader } from "@math-platform/app-shell/layout";
 
 const navItems = [
-  { href: "/curriculum/im3/preface", label: "Preface" },
   { href: "/curriculum", label: "Curriculum" },
   { href: "/glossary", label: "Glossary" },
 ];
@@ -21,9 +20,8 @@ export function HeaderSimple() {
       brandShort="Math"
       brandIcon="∫"
       brandSubtitle="Interactive Textbook"
-      accentColor="oklch(0.62 0.18 264)"
+      accentColor="oklch(0.62 0.18 40)"
       bgClassName="bg-slate-dark [&_a_span.font-mono-num]:text-white/75"
-      studentLink={{ href: "/student/dashboard", label: "My courses" }}
     />
   );
 }

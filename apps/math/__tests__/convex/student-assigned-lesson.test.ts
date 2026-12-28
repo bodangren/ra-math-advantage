@@ -439,3 +439,87 @@ it("returns one course card per authorized enrollment in the same school", async
   tables.auth_credentials[0].isActive = false;
   expect(await cards()).toEqual([]);
 });
+
+it("suggests only an assigned lesson after an Integrated Math 2 lesson", async () => {
+  const { tables, db } = fixture();
+  tables.classes[0].courseKey = "im2";
+  tables.lessons = [1, 2, 3].map((orderIndex) => ({
+    _id: "l" + orderIndex,
+    courseKey: "im2",
+    slug: "module-1-lesson-" + orderIndex,
+    title: "Lesson",
+    unitNumber: 1,
+    orderIndex,
+  }));
+  tables.lesson_versions = tables.lessons.map(({ _id }) => ({
+    _id: "v" + _id,
+    lessonId: _id,
+    version: 2,
+    status: "published",
+  }));
+  tables.phase_versions = tables.lesson_versions.map(({ _id }) => ({
+    _id: "p" + _id,
+    lessonVersionId: _id,
+    phaseType: "learn",
+    phaseNumber: 1,
+  }));
+  tables.class_lessons = [{ classId: "class", lessonId: "l3" }];
+  const next = () =>
+    Reflect.get(getNextLesson, "_handler")(
+      { db },
+      { userId: student, courseKey: "im2", unitNumber: 1, lessonNumber: 1 },
+    );
+  await expect(next()).resolves.toMatchObject({ slug: "module-1-lesson-3" });
+  tables.class_lessons = [];
+  await expect(next()).resolves.toBeNull();
+});
+
+it("reads only the current editions of the selected course for the dashboard", async () => {
+  const { tables, db } = fixture();
+  const lesson = (courseKey: string) => ({
+    _id: courseKey,
+    courseKey,
+    slug: "module-1-lesson-1",
+    title: courseKey,
+    unitNumber: 1,
+    orderIndex: 1,
+  });
+  const version = (lessonId: string, number: number) => ({
+    _id: lessonId + number,
+    lessonId,
+    version: number,
+    status: "published",
+  });
+  const phase = (lessonVersionId: string) => ({
+    _id: "phase-" + lessonVersionId,
+    lessonVersionId,
+    phaseType: "learn",
+    phaseNumber: 1,
+  });
+  tables.lessons = [lesson("im1"), lesson("im2")];
+  tables.lesson_versions = [version("im1", 1), version("im1", 2), version("im2", 2)];
+  tables.phase_versions = ["im11", "im12", "im22"].map(phase);
+  const seen: string[] = [];
+  const query = db.query;
+  db.query = (table) => {
+    const source = query(table);
+    return {
+      collect: async () => {
+        throw new Error("Read of the whole table: " + table);
+      },
+      withIndex(name, configure) {
+        const result = source.withIndex(name, configure);
+        const collect = async () => {
+          const rows = await result.collect();
+          if (table === "phase_versions") seen.push(...rows.map((row) => String(row._id)));
+          return rows;
+        };
+        return { ...result, collect };
+      },
+    };
+  };
+  await expect(
+    Reflect.get(getDashboardData, "_handler")({ db }, { userId: student, courseKey: "im1" }),
+  ).resolves.toMatchObject([{ lessons: [{ id: "im1", totalPhases: 1 }] }]);
+  expect(seen).toEqual(["phase-im12"]);
+});

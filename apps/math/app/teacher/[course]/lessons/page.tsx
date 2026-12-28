@@ -1,12 +1,22 @@
 import { rosterHref } from "@/components/teacher/TeacherRosterFilter";
 import { coursePath } from "@/lib/courses/paths";
+import { getCourse } from "@/lib/courses/registry";
 import { requireCourse, type CourseParams } from "@/lib/courses/access";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import Link from "next/link";
-import { LessonAssignmentToggle } from "./LessonAssignmentToggle";
+import { LessonAssignmentToggle, ModuleAssignment } from "./LessonAssignmentToggle";
 import { ClassSelector } from "./ClassSelector";
 import type { Id } from "@/convex/_generated/dataModel";
 import type { ClassWithLessons, LessonInfo } from "@/convex/teacher/lessonAssignment";
+
+// Each course gives a different effect to an assignment. Keep this text equal to the access rules.
+const assignmentRules = {
+  im1: "Students can open every published lesson in this course. An assignment adds the lesson to the assigned work in your reports.",
+  im2: "Students can open only the lessons that you assign.",
+  im3: "Students can open an assigned lesson at any time. On the student dashboard, other lessons open in order. An assignment also adds the lesson to the assigned work in your reports.",
+  precalc:
+    "Students can open every published lesson in this course. An assignment adds the lesson to the assigned work on the student dashboard and in your reports.",
+};
 
 interface PageProps {
   params: CourseParams;
@@ -56,9 +66,15 @@ export default async function TeacherLessonsPage({ params: route, searchParams }
     .map(Number)
     .sort((a, b) => a - b);
 
+  const unitName = (number: number) =>
+    number === 0 ? "Teacher lessons" : `${unitLabel} ${number}`;
+  const unassigned = (number: number) =>
+    lessonsByUnit[number].filter(({ lessonId }) => !assignedLessonIds.has(lessonId)).length;
+
   return (
     <div className="max-w-4xl mx-auto space-y-8 py-8" data-testid="teacher-lessons">
       <div className="space-y-1">
+        <p>{getCourse(courseKey).title}</p>
         <h1 className="text-3xl font-display font-bold text-foreground">Lesson assignments</h1>
         {(courseKey === "im1" || courseKey === "im2") && (
           <Link
@@ -77,7 +93,7 @@ export default async function TeacherLessonsPage({ params: route, searchParams }
           </Link>
         )}
         <p className="text-sm text-muted-foreground">
-          Assign lessons to your classes to control student access.
+          Assign a whole {unitLabel.toLowerCase()} or one lesson. {assignmentRules[courseKey]}
         </p>
       </div>
 
@@ -102,11 +118,61 @@ export default async function TeacherLessonsPage({ params: route, searchParams }
           ) : (
             <div className="space-y-6">
               {allLessons.length === 0 && <p>No published lessons are available.</p>}
+              {sortedUnits.length > 1 && (
+                <nav aria-label={`${unitLabel}s`} className="flex flex-wrap items-center gap-1">
+                  <span className="mr-1 text-sm">Go to {unitLabel.toLowerCase()}</span>
+                  {sortedUnits.map((number) => (
+                    <a
+                      key={number}
+                      href={`#module-${number}`}
+                      aria-label={`Go to ${unitName(number)}`}
+                      className="inline-flex min-h-11 min-w-11 items-center justify-center rounded border px-2"
+                    >
+                      {number || "Teacher lessons"}
+                    </a>
+                  ))}
+                </nav>
+              )}
               {sortedUnits.map((unitNumber) => (
-                <section key={unitNumber} className="space-y-3">
-                  <h2 className="text-lg font-semibold text-foreground">
-                    {unitLabel} {unitNumber}
-                  </h2>
+                <section
+                  key={unitNumber}
+                  id={`module-${unitNumber}`}
+                  tabIndex={-1}
+                  className="scroll-mt-24 space-y-3"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <h2 className="text-lg font-semibold text-foreground">
+                        {unitName(unitNumber)}
+                        {unitNumber === selectedClass.startUnit && " · Class start"}
+                      </h2>
+                      <p className="text-sm text-muted-foreground">
+                        {lessonsByUnit[unitNumber].length - unassigned(unitNumber)} of{" "}
+                        {lessonsByUnit[unitNumber].length} assigned
+                      </p>
+                      {unitNumber > 0 && (
+                        <Link
+                          href={rosterHref(`/teacher/gradebook?unit=${unitNumber}`, {
+                            classId: selectedClass.classId,
+                            course: courseKey,
+                          })}
+                          prefetch={false}
+                          aria-label={`Lesson progress for ${unitName(unitNumber)}`}
+                          className="text-sm font-medium text-primary underline"
+                        >
+                          Lesson progress
+                        </Link>
+                      )}
+                    </div>
+                    <ModuleAssignment
+                      key={selectedClass.classId}
+                      action={assignModuleToClassAction.bind(null, courseKey)}
+                      classId={selectedClass.classId}
+                      unitNumber={unitNumber}
+                      label={unitName(unitNumber)}
+                      remaining={unassigned(unitNumber)}
+                    />
+                  </div>
                   <div className="space-y-2">
                     {lessonsByUnit[unitNumber]
                       .sort((a, b) => a.orderIndex - b.orderIndex)
@@ -118,7 +184,10 @@ export default async function TeacherLessonsPage({ params: route, searchParams }
                             className="card-workbook flex flex-wrap items-center justify-between gap-3 p-4"
                           >
                             <div className="min-w-0 space-y-0.5 break-words">
-                              <p className="font-medium text-foreground">
+                              <p
+                                id={`lesson-${lesson.lessonId}`}
+                                className="font-medium text-foreground"
+                              >
                                 {unitNumber}.{lesson.orderIndex} {lesson.title}
                               </p>
                               <Link
@@ -141,7 +210,8 @@ export default async function TeacherLessonsPage({ params: route, searchParams }
                               </Link>
                             </div>
                             <LessonAssignmentToggle
-                              key={`${selectedClass.classId}-${isAssigned}`}
+                              key={selectedClass.classId}
+                              titleId={`lesson-${lesson.lessonId}`}
                               action={assignLessonToClassAction.bind(null, courseKey)}
                               classId={selectedClass.classId}
                               lessonId={lesson.lessonId}
@@ -218,6 +288,33 @@ async function assignLessonToClassAction(
     if (!result?.success) return failure;
   } catch {
     return failure;
+  }
+  revalidatePath(coursePath("teacher", course, "lessons"));
+  return null;
+}
+
+async function assignModuleToClassAction(
+  course: string,
+  _previous: string | null,
+  formData: FormData,
+) {
+  "use server";
+  const { fetchInternalMutation } = await import("@/lib/convex/server");
+  const { revalidatePath } = await import("next/cache");
+  const { claims } = await requireCourse("teacher", Promise.resolve({ course }), "/auth/login");
+  const classId = formData.get("classId");
+  const unit = formData.get("unitNumber");
+  if (typeof classId !== "string" || !classId || typeof unit !== "string" || !/^\d+$/.test(unit))
+    return "Reload this page and try again.";
+  try {
+    await fetchInternalMutation(internal.teacher.lessonAssignment.assignModuleToClass, {
+      userId: claims.sub as Id<"profiles">,
+      courseKey: course,
+      classId: classId as Id<"classes">,
+      unitNumber: Number(unit),
+    });
+  } catch {
+    return `Could not assign this ${course === "precalc" ? "unit" : "module"}. Try again.`;
   }
   revalidatePath(coursePath("teacher", course, "lessons"));
   return null;

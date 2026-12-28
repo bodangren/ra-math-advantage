@@ -17,6 +17,8 @@ function time(value: number) {
   return <time dateTime={iso}>{iso.slice(0, 19).replace("T", " ")} UTC</time>;
 }
 
+export const metadata = { title: "Course lessons" };
+
 export default async function LessonsPage({
   params,
   searchParams,
@@ -117,6 +119,13 @@ export default async function LessonsPage({
   }
   const lessons = await readStudentLessons(claims.sub);
   const resume = lessons.find((lesson) => lesson.resume);
+  const reviewUnits = new Set(
+    lessons.flatMap((lesson) => (lesson.beforeStart ? [Number(lesson.topic.split(".")[0])] : [])),
+  );
+  // The class starts at a later unit. Show the earlier units last.
+  const units = [1, 2, 3, 4].sort(
+    (a, b) => Number(reviewUnits.has(a)) - Number(reviewUnits.has(b)),
+  );
   return (
     <main className="max-w-content mx-auto px-4 py-6 sm:px-6">
       <h1 className="mb-2 text-2xl font-semibold">Course lessons</h1>
@@ -138,12 +147,15 @@ export default async function LessonsPage({
       ) : (
         <p className="mt-6">You submitted all reflections. Choose a topic to review.</p>
       )}
-      {[1, 2, 3, 4].map((unit) => {
+      {units.map((unit) => {
         const topics = lessons.filter((lesson) => lesson.topic.startsWith(unit + "."));
         return (
           topics.length > 0 && (
             <section key={unit} className="mt-8">
-              <h2 className="mb-3 text-xl font-semibold">Unit {unit}</h2>
+              <h2 className="mb-3 text-xl font-semibold">
+                Unit {unit}
+                {reviewUnits.has(unit) && " · Review"}
+              </h2>
               <ul className="divide-y divide-subtle rounded-panel border border-subtle bg-panel px-4">
                 {topics.map((lesson) => (
                   <li

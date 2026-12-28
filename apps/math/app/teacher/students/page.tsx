@@ -59,6 +59,7 @@ interface StudentDetailLesson {
 interface StudentDetailUnit {
   unitNumber: number;
   unitTitle: string;
+  beforeStart?: boolean;
   lessons: StudentDetailLesson[];
 }
 
@@ -457,7 +458,7 @@ function StudentDetailView({
             label="Prerequisite results"
             rows={5}
             copy
-            className="input-field block w-full select-all font-mono text-sm"
+            className="block w-full select-all rounded-md border border-muted-foreground bg-card p-2 font-mono text-sm"
             value={latest
               .map(({ submittedAt, link, pair, stage, correct, missedFields }) =>
                 [
@@ -517,6 +518,7 @@ function StudentDetailView({
             <details key={unit.unitNumber} open={remaining.some((lesson) => lesson.id === target)}>
               <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-foreground">
                 {unit.unitNumber === 0 ? "Teacher lessons" : named ? `${label} · ${title}` : label}
+                {unit.beforeStart && " · Review before the class start"}
               </summary>
               <div className="grid grid-cols-1 gap-3 pb-3">{remaining.map(card)}</div>
             </details>
@@ -557,7 +559,7 @@ export default async function StudentsPage({ searchParams }: PageProps) {
   const { students } = dashboardData;
 
   let detail: StudentDetail | null = null;
-  let exposureCandidates: Im3GraphExposureCandidate[] | null = [];
+  let exposureCandidates: Im3GraphExposureCandidate[] | null | undefined = [];
   if (selectedId && students.some((s) => s.id === selectedId)) {
     [detail, exposureCandidates] = await Promise.all([
       fetchInternalQuery(internal.teacher.getTeacherStudentDetail, {
@@ -567,7 +569,7 @@ export default async function StudentsPage({ searchParams }: PageProps) {
       course.courseKey === "im3"
         ? fetchInternalQuery(internal.learningEvidence.getIm3GraphTeacherExposureCandidates, {
             teacherId: scope.userId,
-          }).catch(() => null)
+          }).catch(() => undefined)
         : [],
     ]);
   }
@@ -626,9 +628,10 @@ export default async function StudentsPage({ searchParams }: PageProps) {
             review={review}
           />
           {course.courseKey === "im3" &&
-            (exposureCandidates === null ? (
+            exposureCandidates !== null &&
+            (exposureCandidates === undefined ? (
               <p className="card-workbook p-6">
-                Graph confirmation is unavailable for the current version of Lesson 1.1.
+                Could not check graph confirmations. Reload the page to try again.
               </p>
             ) : (
               <Im3GraphExposureForm
@@ -645,9 +648,16 @@ export default async function StudentsPage({ searchParams }: PageProps) {
         <div className="grid gap-3" data-testid="teacher-student-list">
           {students.length === 0 ? (
             <p className="text-center text-muted-foreground py-12">
-              {filter.classId || filter.q
-                ? "No students match these filters."
-                : "No students enrolled."}
+              {filter.classId || filter.q ? (
+                "No students match these filters."
+              ) : (
+                <>
+                  No students are enrolled.{" "}
+                  <Link className="underline" href={rosterHref("/teacher/classes", filter)}>
+                    Add students
+                  </Link>
+                </>
+              )}
             </p>
           ) : (
             students.map((student) => {

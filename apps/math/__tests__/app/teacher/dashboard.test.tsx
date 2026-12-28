@@ -124,12 +124,13 @@ describe("TeacherDashboardPage", () => {
     expect(screen.getByText("83%")).toBeInTheDocument();
   });
 
-  it("renders phases completed count", async () => {
+  it("explains course progress without a second phase count", async () => {
     const { default: TeacherDashboard } = await import("@/app/teacher/dashboard/page");
-    const jsx = await TeacherDashboard();
-    render(jsx);
-    expect(screen.getByText("12/36")).toBeInTheDocument();
-    expect(screen.getByText("30/36")).toBeInTheDocument();
+    render(await TeacherDashboard());
+    expect(screen.queryByText("12/36")).toBeNull();
+    expect(screen.queryByText("Course phases")).toBeNull();
+    expect(screen.getByText(/counts every lesson from the class start/)).toBeVisible();
+    expect(screen.queryByRole("region", { name: "First steps" })).toBeNull();
   });
 
   it("renders last active date", async () => {
@@ -168,7 +169,7 @@ describe("TeacherDashboardPage", () => {
     const jsx = await TeacherDashboard();
     render(jsx);
     const table = within(screen.getByRole("table"));
-    expect(table.getByText("1 unfinished assignment")).toBeInTheDocument();
+    expect(table.getByText("1 of 2 assigned lessons unfinished")).toBeInTheDocument();
     expect(table.getByText("Assigned work complete")).toBeInTheDocument();
     expect(table.getByText("No assigned work")).toBeInTheDocument();
     expect(table.getByText("Course progress")).toBeInTheDocument();
@@ -212,7 +213,7 @@ describe("TeacherDashboardPage", () => {
       "href",
       "/teacher/students?id=s1",
     );
-    expect(checkIn.getByText(/1 unfinished assignment/)).toBeInTheDocument();
+    expect(checkIn.getByText(/1 of 2 assigned lessons unfinished/)).toBeInTheDocument();
     expect(checkIn.getByRole("link", { name: /student2/ })).toHaveAttribute(
       "href",
       "/teacher/students?id=s2",
@@ -236,6 +237,7 @@ describe("TeacherDashboardPage", () => {
       /No students enrolled/,
     );
     expect(screen.queryByText("0%")).not.toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "First steps" })).toBeVisible();
   });
 
   it("keeps a small course average visible when all assigned work is done", async () => {
@@ -267,6 +269,17 @@ describe("TeacherDashboardPage", () => {
     expect(screen.getAllByText("0.3%")).toHaveLength(2);
   });
 
+  it("omits graph confirmations if the current lesson does not use them", async () => {
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    const { default: Page } = await import("@/app/teacher/dashboard/page");
+    const dashboard = await fetchInternalQuery("mock", {});
+    vi.mocked(fetchInternalQuery).mockResolvedValueOnce(dashboard).mockResolvedValueOnce(null);
+    render(await Page());
+    const review = screen.getByRole("region", { name: "To review" });
+    expect(review).toHaveTextContent(/Quadratics/);
+    expect(review).not.toHaveTextContent(/confirmation/i);
+  });
+
   it("keeps unscored work visible if graph confirmations fail to load", async () => {
     const { fetchInternalQuery } = await import("@/lib/convex/server");
     const { default: Page } = await import("@/app/teacher/dashboard/page");
@@ -276,7 +289,7 @@ describe("TeacherDashboardPage", () => {
       .mockRejectedValueOnce(new Error("offline"));
     render(await Page());
     const review = screen.getByRole("region", { name: "To review" });
-    expect(review).toHaveTextContent(/Graph confirmations are unavailable/);
+    expect(review).toHaveTextContent(/Could not check graph confirmations. Reload the page/);
     expect(review).toHaveTextContent(/Quadratics/);
   });
 });
@@ -324,6 +337,58 @@ it("keeps the roster on review links and hides a confirmation from a different c
   expect(within(screen.getByRole("table")).getByRole("link", { name: "Alice" })).toHaveAttribute(
     "href",
     "/teacher/students?id=s1&classId=one&q=A",
+  );
+});
+
+it("shows the first steps to a teacher without a class before any report read", async () => {
+  const { enrolledCourses } = await import("@/lib/courses/catalog");
+  const { fetchInternalQuery } = await import("@/lib/convex/server");
+  vi.mocked(enrolledCourses).mockResolvedValueOnce([]);
+  vi.mocked(fetchInternalQuery).mockClear();
+  const { default: Page } = await import("@/app/teacher/dashboard/page");
+  render(await Page());
+  expect(fetchInternalQuery).not.toHaveBeenCalled();
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Teacher dashboard");
+  const steps = within(screen.getByRole("region", { name: "First steps" }));
+  expect(steps.getAllByRole("listitem").map((item) => item.firstChild?.textContent)).toEqual([
+    "Create a class",
+    "Add students",
+    "Set the class start",
+    "Assign a module",
+    "View results",
+  ]);
+  expect(steps.getAllByRole("link")).toHaveLength(1);
+  expect(steps.getByRole("link", { name: "Create a class" })).toHaveAttribute(
+    "href",
+    "/teacher/classes",
+  );
+});
+
+it("links the next steps for a class whose students have no assigned lesson", async () => {
+  const { fetchInternalQuery } = await import("@/lib/convex/server");
+  const data = await fetchInternalQuery("mock", {});
+  vi.mocked(fetchInternalQuery)
+    .mockResolvedValueOnce({
+      ...data,
+      classes: [{ id: "one", name: "Morning" }],
+      students: [{ ...data.students[1] }],
+    })
+    .mockResolvedValueOnce([]);
+  const { default: Page } = await import("@/app/teacher/dashboard/page");
+  render(await Page({ searchParams: Promise.resolve({ classId: "one" }) }));
+  const steps = within(screen.getByRole("region", { name: "First steps" }));
+  expect(steps.getAllByText(/Done/)).toHaveLength(2);
+  expect(steps.getByRole("link", { name: "Set the class start" })).toHaveAttribute(
+    "href",
+    "/teacher/im3/class-start?classId=one",
+  );
+  expect(steps.getByRole("link", { name: "Assign a module" })).toHaveAttribute(
+    "href",
+    "/teacher/im3/lessons?classId=one",
+  );
+  expect(steps.getByRole("link", { name: "View results" })).toHaveAttribute(
+    "href",
+    "/teacher/gradebook?classId=one",
   );
 });
 

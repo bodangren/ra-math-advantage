@@ -46,6 +46,8 @@ function PracticeLinks({ topic }: { topic: string }) {
   );
 }
 
+export const metadata = { title: "Skill checks" };
+
 export default async function PracticeChecks({
   params,
   searchParams,
@@ -68,7 +70,7 @@ export default async function PracticeChecks({
   return (
     <main className="max-w-4xl mx-auto space-y-5 px-4 py-8">
       <nav className="flex flex-wrap gap-4 underline" aria-label="Practice">
-        <Link href="/student/precalc/practice">Practice</Link>
+        <Link href="/student/dashboard?course=precalc">Dashboard</Link>
         <Link href="/student/precalc/lesson">All lessons</Link>
         <Link href="/student/precalc/lesson?view=history">My written work</Link>
         <Link href="/student/precalc/modeling">Free-response practice</Link>

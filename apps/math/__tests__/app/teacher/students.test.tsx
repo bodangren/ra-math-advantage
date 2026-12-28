@@ -195,7 +195,7 @@ describe("StudentsPage", () => {
     );
   });
 
-  it("explains when the current lesson has no approved graph source", async () => {
+  it("omits graph confirmation when the current lesson has no approved graph source", async () => {
     const { fetchInternalQuery } = await import("@/lib/convex/server");
     vi.mocked(fetchInternalQuery)
       .mockResolvedValueOnce(mockDashboardData)
@@ -203,10 +203,19 @@ describe("StudentsPage", () => {
       .mockResolvedValueOnce(null);
     const { default: Page } = await import("@/app/teacher/students/page");
     render(await Page({ searchParams: Promise.resolve({ id: "student-1" }) }));
-    expect(
-      screen.getByText(/Graph confirmation is unavailable for the current version of Lesson 1.1/),
-    ).toBeVisible();
+    expect(screen.queryByText(/graph confirmation/i)).toBeNull();
     expect(screen.queryByTestId("im3-graph-exposure")).not.toBeInTheDocument();
+  });
+
+  it("reports a failed graph confirmation check", async () => {
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    vi.mocked(fetchInternalQuery)
+      .mockResolvedValueOnce(mockDashboardData)
+      .mockResolvedValueOnce(mockStudentDetail)
+      .mockRejectedValueOnce(new Error("offline"));
+    const { default: Page } = await import("@/app/teacher/students/page");
+    render(await Page({ searchParams: Promise.resolve({ id: "student-1" }) }));
+    expect(screen.getByText(/Could not check graph confirmations/)).toBeVisible();
   });
 
   it("does not query submissions for a lesson outside the selected student's detail", async () => {
@@ -271,7 +280,7 @@ describe("StudentsPage", () => {
 
       expect(screen.getByText("25%")).toBeInTheDocument();
       expect(screen.getByText("12/48 phases")).toBeInTheDocument();
-      expect(screen.getByText("1 unfinished assignment")).toBeInTheDocument();
+      expect(screen.getByText("1 of 2 assigned lessons unfinished")).toBeInTheDocument();
       expect(screen.getByText("Assigned work complete")).toBeInTheDocument();
       expect(screen.getAllByText("Course progress").length).toBeGreaterThan(0);
     });
@@ -449,7 +458,7 @@ describe("StudentsPage", () => {
       const jsx = await Page({ searchParams });
       render(jsx);
 
-      expect(screen.getByText("1 unfinished assignment")).toBeInTheDocument();
+      expect(screen.getByText("1 of 2 assigned lessons unfinished")).toBeInTheDocument();
       expect(screen.getByText("Course progress")).toBeInTheDocument();
       expect(screen.queryByText("Behind")).not.toBeInTheDocument();
       expect(document.getElementById("graph-confirmation")).not.toBeInTheDocument();

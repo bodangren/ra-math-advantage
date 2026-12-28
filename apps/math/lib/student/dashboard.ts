@@ -20,6 +20,8 @@ export interface StudentDashboardLesson {
 export interface StudentDashboardUnit {
   unitNumber: number;
   unitTitle: string;
+  /** The class started after this unit. It stays open for review and does not count. */
+  beforeStart?: boolean;
   lessons: StudentDashboardLesson[];
 }
 
@@ -132,7 +134,8 @@ export function buildStudentDashboardViewModel(
       const match = /^module-([1-9]\d*)-lesson-([1-9]\d*)$/.exec(lesson.slug);
       const lessonNumber =
         match && Number(match[1]) === lesson.unitNumber ? `${match[1]}.${match[2]}` : undefined;
-      const lockedBy = lesson.isAssigned || started ? undefined : previousIncompleteLesson;
+      const lockedBy =
+        lesson.isAssigned || started || unit.beforeStart ? undefined : previousIncompleteLesson;
       lessonsWithLock.push({
         ...lesson,
         lessonNumber,
@@ -140,7 +143,7 @@ export function buildStudentDashboardViewModel(
         lockedBy,
       });
       // IM1 students can open any published course lesson directly.
-      if (courseKey !== "im1" && lesson.unitNumber !== 0) {
+      if (courseKey !== "im1" && lesson.unitNumber !== 0 && !unit.beforeStart) {
         previousIncompleteLesson =
           lesson.completedPhases >= lesson.totalPhases
             ? undefined
@@ -151,7 +154,8 @@ export function buildStudentDashboardViewModel(
     }
     if (lessonsWithLock.length === 0) return [];
 
-    for (const lesson of lessonsWithLock) {
+    const classLessons = unit.beforeStart ? [] : lessonsWithLock;
+    for (const lesson of classLessons) {
       completedPhases += lesson.completedPhases;
       totalPhases += lesson.totalPhases;
 
@@ -161,10 +165,10 @@ export function buildStudentDashboardViewModel(
     }
 
     const nextLesson =
-      lessonsWithLock
+      classLessons
         .map(toLessonAction)
         .find((lesson): lesson is DashboardLessonAction => lesson?.status === "in_progress") ??
-      lessonsWithLock
+      classLessons
         .map(toLessonAction)
         .find((lesson): lesson is DashboardLessonAction => lesson?.status === "not_started") ??
       null;
@@ -197,7 +201,8 @@ export function buildStudentDashboardViewModel(
     actions.find((lesson) => lesson) ??
     null;
 
-  const totalLessons = unitViews.reduce((sum, unit) => sum + unit.lessons.length, 0);
+  const classUnits = unitViews.filter((unit) => !unit.beforeStart);
+  const totalLessons = classUnits.reduce((sum, unit) => sum + unit.lessons.length, 0);
   let continueUrl: string | null = null;
   if (nextLesson) {
     const nextPhase = nextLesson.nextPhaseNumber ?? nextLesson.completedPhases + 1;
@@ -210,8 +215,8 @@ export function buildStudentDashboardViewModel(
 
   return {
     summary: {
-      totalUnits: unitViews.length,
-      completedUnits: unitViews.filter((unit) => unit.status === "completed").length,
+      totalUnits: classUnits.length,
+      completedUnits: classUnits.filter((unit) => unit.status === "completed").length,
       totalLessons,
       completedLessons,
       inProgressLessons,
@@ -222,6 +227,6 @@ export function buildStudentDashboardViewModel(
     units: unitViews,
     continueUrl,
     allLessonsComplete:
-      completedLessons === totalLessons && unitViews.some((unit) => unit.unitNumber !== 0),
+      completedLessons === totalLessons && classUnits.some((unit) => unit.unitNumber !== 0),
   };
 }

@@ -2,19 +2,10 @@ import { internalQuery, type QueryCtx } from "../_generated/server";
 import { v } from "convex/values";
 import { Id } from "../_generated/dataModel";
 import { resolveDailyPracticeQueueResult } from "../queue/queue";
+import { schoolDayStart } from "../../lib/srs/school-day";
 import { getRuntimeModeHandler, selectReviewLoadStateForRuntime } from "./runtime";
 
 const MAX_STREAK_SESSIONS = 400;
-
-/**
- * Returns the UTC day start timestamp for a given timestamp.
- * @param {number} timestamp - The timestamp in milliseconds
- * @returns {number} The UTC midnight timestamp for that day
- */
-export function getDayStart(timestamp: number): number {
-  const d = new Date(timestamp);
-  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
-}
 
 /**
  * Calculates the current practice streak from completed session timestamps.
@@ -26,11 +17,11 @@ export function calculateStreak(completedSessionTimestamps: number[], now: numbe
   if (completedSessionTimestamps.length === 0) return 0;
 
   const uniqueDays = Array.from(
-    new Set(completedSessionTimestamps.map((ts) => getDayStart(ts))),
+    new Set(completedSessionTimestamps.map((ts) => schoolDayStart(ts))),
   ).sort((a, b) => b - a);
 
   const mostRecent = uniqueDays[0];
-  const today = getDayStart(now);
+  const today = schoolDayStart(now);
   const yesterday = today - 24 * 60 * 60 * 1000;
 
   if (mostRecent !== today && mostRecent !== yesterday) return 0;

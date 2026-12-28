@@ -39,7 +39,8 @@ export async function teacherReportScope(search?: RosterFilter) {
   const query = rosterFilter(search);
   const base = await teacherRosterScope(query.classId);
   const courses = await enrolledCourses(base.userId);
-  if (!courses.length) redirect("/teacher/classes");
+  // The dashboard shows the first steps to a teacher without a class.
+  if (!courses.length) redirect("/teacher/dashboard");
   let key = search?.course;
   if (key === undefined && query.classId && courses.length > 1) {
     const classes: { classId: string; courseKey: string }[] = await fetchInternalQuery(

@@ -61,7 +61,7 @@ it.each([
     render(
       createElement(Lesson11PracticeActivity, { activityId, mode: "practice", ...props, onSubmit }),
     );
-    const plane = screen.getByRole("img", { name: "Coordinate plane for graphing" });
+    const plane = screen.getByRole("application", { name: "Coordinate plane for graphing" });
     const table = screen.getByRole("table", { name: "Table of values" });
     expect(within(table).getAllByRole("textbox")).toHaveLength(4);
     const enter = (label: string, value: string) =>
@@ -76,7 +76,7 @@ it.each([
     // The algebraic asymptotes remain visible. No curve joins the counts.
     expect(plane.querySelectorAll(".function-curve[stroke-dasharray]")).toHaveLength(2);
     expect(plane.querySelector(".function-curve:not([stroke-dasharray])")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
     expect(await screen.findByText("Responses submitted.")).toBeVisible();
     const payload = onSubmit.mock.calls[0][0];
     expect(payload.answers.plot).toEqual(plot);

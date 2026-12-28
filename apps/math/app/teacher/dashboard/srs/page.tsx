@@ -220,9 +220,12 @@ export default async function SrsDashboardPage({ searchParams }: PageProps) {
   return (
     <div className="max-w-6xl mx-auto space-y-8 py-8">
       <div className="space-y-1">
+        <p>Integrated Math 3</p>
         <h1 className="text-3xl font-display font-bold text-foreground">Practice review</h1>
         <p className="text-muted-foreground text-sm">
-          Check overdue practice. Select a student to review their work.
+          Check overdue practice. Select a student to review their work. A card is one skill that a
+          student practices again on a planned date. A card is overdue after that date. Memory
+          strength estimates how long a student remembers a skill.
         </p>
       </div>
 
@@ -238,7 +241,10 @@ export default async function SrsDashboardPage({ searchParams }: PageProps) {
             {failed ? (
               <PracticeLoadError />
             ) : empty ? (
-              <p>No practice data yet.</p>
+              <>
+                <p>No practice data yet.</p>
+                <p>Results appear after students in this class complete practice.</p>
+              </>
             ) : (
               <>
                 <SrsDashboardPanel

@@ -6,7 +6,12 @@ import { internalMutation } from "../_generated/server";
 import { v } from "convex/values";
 import { Id } from "../_generated/dataModel";
 import { SubmissionSrsAdapter } from "@math-platform/srs-engine";
-import type { ObjectivePriority, PracticeVariantInfo } from "@math-platform/srs-engine";
+import type {
+  ObjectivePriority,
+  PracticeSubmissionEnvelope,
+  PracticeVariantInfo,
+} from "@math-platform/srs-engine";
+import { findCardByStudentAndVariant } from "./cards";
 import { ConvexCardStore } from "../../lib/srs/convexCardStore";
 import { ConvexReviewLogStore } from "../../lib/srs/convexReviewLogStore";
 import type { PracticeTimingBaseline } from "@math-platform/practice-core";
@@ -110,10 +115,9 @@ async function lookupBaseline(
 }
 
 /**
- * Processes a student submission through the SRS adapter.
- * @param {MutationCtx} ctx - The mutation context
- * @param {{ studentId: string; activityId: string; submission: unknown }} args - The student ID, activity ID, and submission data
- * @returns {Promise<{ ok: true; skipped: false; cardId: string; reviewId: string } | { ok: false; skipped: true; reason: string } | { ok: false; skipped: false; error: string }>} Result with card/review IDs, skip reason, or error message
+ * Updates the review card for one graded submission.
+ * An error stops the job and saves nothing. The failed job stays visible in Convex with its
+ * arguments. Run it again with the same arguments. A saved review is not counted twice.
  */
 export async function processSubmissionSrsHandler(
   ctx: MutationCtx,
@@ -125,79 +129,74 @@ export async function processSubmissionSrsHandler(
 ): Promise<
   | { ok: true; skipped: false; cardId: string; reviewId: string }
   | { ok: false; skipped: true; reason: string }
-  | { ok: false; skipped: false; error: string }
 > {
-  try {
-    const familyInfo = await lookupVariantForScheduling(ctx, args.activityId);
-    if (!familyInfo) {
-      return { ok: false, skipped: true, reason: "no_blueprint" };
-    }
-
-    // A link can change after submission. Apply the same check as the teacher history.
-    const activity = await ctx.db.get(args.activityId as Id<"activities">);
-    if (
-      !activity ||
-      (activity.componentKey === LESSON11_COMPONENT &&
-        !(await currentAssignedExercise(ctx, activity)))
-    ) {
-      return { ok: false, skipped: true, reason: "no_blueprint" };
-    }
-
-    const adapter = new SubmissionSrsAdapter({
-      cardStore: new ConvexCardStore(ctx),
-      reviewLogStore: new ConvexReviewLogStore(ctx),
-      resolver: {
-        resolve: async () => familyInfo,
-      },
-      baselineResolver: {
-        getBaseline: async (variantKey: string) => lookupBaseline(ctx, variantKey),
-      },
-      requireAtomicPersistence: true,
-    });
-
-    const result = await adapter.processSubmission({
-      submission: args.submission as import("@math-platform/srs-engine").PracticeSubmissionEnvelope,
-      studentId: args.studentId,
-      activityId: args.activityId,
-    });
-
-    if (result.skipped) {
-      return {
-        ok: false,
-        skipped: true,
-        reason: "reason" in result ? result.reason : "unknown",
-      };
-    }
-
-    if (!result.ok) {
-      return {
-        ok: false,
-        skipped: false,
-        error: "error" in result ? result.error : "unknown",
-      };
-    }
-
-    return {
-      ok: true,
-      skipped: false,
-      cardId: result.card.cardId,
-      reviewId: result.reviewLog.reviewId,
-    };
-  } catch (err) {
-    return {
-      ok: false,
-      skipped: false,
-      error: err instanceof Error ? err.message : String(err),
-    };
+  const submission = args.submission as PracticeSubmissionEnvelope;
+  const familyInfo = await lookupVariantForScheduling(ctx, args.activityId);
+  if (!familyInfo) {
+    return { ok: false, skipped: true, reason: "no_blueprint" };
   }
+
+  // A link can change after submission. Apply the same check as the teacher history.
+  const activity = await ctx.db.get(args.activityId as Id<"activities">);
+  if (
+    !activity ||
+    (activity.componentKey === LESSON11_COMPONENT &&
+      !(await currentAssignedExercise(ctx, activity)))
+  ) {
+    return { ok: false, skipped: true, reason: "no_blueprint" };
+  }
+
+  // The server numbers each attempt, so this ID names one saved submission.
+  const submissionId = `${submission.activityId}-${submission.attemptNumber}`;
+  const card = await findCardByStudentAndVariant(
+    ctx,
+    args.studentId as Id<"profiles">,
+    familyInfo.variantKey,
+  );
+  if (card) {
+    const reviews = await ctx.db
+      .query("srs_review_log")
+      .withIndex("by_card", (q) => q.eq("cardId", card._id))
+      .collect();
+    if (reviews.some((review) => review.submissionId === submissionId))
+      return { ok: false, skipped: true, reason: "already_reviewed" };
+  }
+
+  const adapter = new SubmissionSrsAdapter({
+    cardStore: new ConvexCardStore(ctx),
+    reviewLogStore: new ConvexReviewLogStore(ctx),
+    resolver: {
+      resolve: async () => familyInfo,
+    },
+    baselineResolver: {
+      getBaseline: async (variantKey: string) => lookupBaseline(ctx, variantKey),
+    },
+    requireAtomicPersistence: true,
+  });
+
+  const result = await adapter.processSubmission({
+    submission,
+    studentId: args.studentId,
+    activityId: args.activityId,
+  });
+
+  if (result.skipped) {
+    return { ok: false, skipped: true, reason: result.reason };
+  }
+
+  if (!result.ok) {
+    throw new Error(`Review update failed for submission ${submissionId}: ${result.error}`);
+  }
+
+  return {
+    ok: true,
+    skipped: false,
+    cardId: result.card.cardId,
+    reviewId: result.reviewLog.reviewId,
+  };
 }
 
-/**
- * Processes a student submission through the SRS adapter.
- * @param {MutationCtx} ctx - The mutation context
- * @param {{ studentId: string; activityId: string; submission: unknown }} args - The student ID, activity ID, and submission data
- * @returns {Promise<{ ok: true; skipped: false; cardId: string; reviewId: string } | { ok: false; skipped: true; reason: string } | { ok: false; skipped: false; error: string }>} Result with card/review IDs, skip reason, or error message
- */
+/** Updates the review card for one graded submission. */
 export const processSubmissionSrs = internalMutation({
   args: {
     studentId: v.string(),

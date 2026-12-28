@@ -67,7 +67,9 @@ const mockTerms: GlossaryTerm[] = [
 ];
 
 function findWrongButton(buttons: HTMLElement[], correctDef: string): HTMLElement | undefined {
-  return buttons.find((btn) => btn.textContent !== correctDef);
+  return buttons.find(
+    (btn) => btn.textContent !== correctDef && btn.textContent !== "Turn off the time limit",
+  );
 }
 
 describe("SpeedRoundGame", () => {
@@ -251,6 +253,15 @@ describe("SpeedRoundGame", () => {
       itemsIncorrect: 0,
       durationSeconds: 89,
     });
+  });
+
+  it("lets the student turn off the time limit", () => {
+    render(<SpeedRoundGame terms={mockTerms} onComplete={mockOnComplete} />);
+    fireEvent.click(screen.getByRole("button", { name: "Turn off the time limit" }));
+    act(() => vi.advanceTimersByTime(300_000));
+    expect(screen.getByText("No limit")).toBeVisible();
+    expect(screen.queryByText(/Time's Up/)).toBeNull();
+    expect(mockOnComplete).not.toHaveBeenCalled();
   });
 
   it("ends game when timer reaches 0", async () => {

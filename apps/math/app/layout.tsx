@@ -13,7 +13,7 @@ const defaultUrl = process.env.VERCEL_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(defaultUrl),
-  title: "RA Math Advantage",
+  title: { default: "RA Math Advantage", template: "%s · RA Math Advantage" },
   description: "Lessons and practice for Integrated Math 1, 2, 3 and AP Precalculus.",
   authors: [{ name: "Daniel Bodanske" }],
   icons: {

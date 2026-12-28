@@ -8,6 +8,7 @@ async function next(
   states: Record<string, string> = {},
   userId = "student",
   assignedLessonId?: string,
+  startUnit?: number,
 ) {
   const lessons = [
     { _id: "first", unitNumber: 1, orderIndex: 1, slug: "first" },
@@ -49,6 +50,7 @@ async function next(
     })),
   };
   const db = {
+    get: async (_table: string, _id: string) => ({ _id, courseKey: "im3", startUnit }),
     query: (table: string) => ({
       withIndex(name: string, configure: (q: unknown) => unknown) {
         if (name === "by_user_and_phase") {
@@ -77,6 +79,7 @@ async function next(
               return selected;
             },
           };
+        if (name === "by_student") return { collect: async () => selected };
         expect(name).toBe("by_lesson_version");
         return selected;
       },
@@ -91,6 +94,10 @@ it("crosses units, skipping drafts and empty lessons", async () => {
     number: "2.1",
     title: "Quadratic functions",
   });
+});
+it("continues at the class start after an earlier review lesson", async () => {
+  await expect(next(1, 1, {}, "student", undefined, 2)).resolves.toMatchObject({ number: "2.1" });
+  await expect(next(1, 1, {}, "student", undefined, 3)).resolves.toBeNull();
 });
 it("uses the lesson title when the published version has none", async () => {
   await expect(next(2, 1)).resolves.toEqual({ slug: "last", number: "2.2", title: "Last lesson" });

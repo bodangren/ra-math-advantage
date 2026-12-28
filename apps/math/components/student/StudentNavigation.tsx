@@ -60,7 +60,7 @@ export function StudentNavigation({ activeRoute }: StudentNavigationProps) {
                 className={cn(
                   "block py-2 px-4 rounded-md transition-colors",
                   "hover:bg-muted",
-                  activeRoute === item.href ? "text-orange-600 font-semibold" : "text-foreground",
+                  activeRoute === item.href ? "text-primary font-semibold" : "text-foreground",
                 )}
               >
                 {item.label}

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
 
 // WCAG 2.1 contrast math test for the IM3 light-theme design tokens.
@@ -121,4 +122,18 @@ describe("Adversarial: contrast-ratio math edge cases", () => {
     const lum = luminanceOf(TOKENS.background);
     expect(contrastRatio(lum, lum)).toBeCloseTo(1, 9);
   });
+});
+
+it.each([
+  ["light", ":root"],
+  ["dark", ".dark"],
+])("draws field outlines with a contrast of at least 3:1 in the %s theme", (_theme, selector) => {
+  const css = readFileSync("app/globals.css", "utf8");
+  const block = css.slice(css.indexOf(`${selector} {`)).split("\n  }")[0];
+  const token = (name: string) => {
+    const [L, C, H] = new RegExp(`--${name}: ([\\d. ]+)`).exec(block)![1].split(" ").map(Number);
+    return luminanceOf({ L, C, H });
+  };
+  for (const surface of ["background", "card"])
+    expect(contrastRatio(token("input"), token(surface))).toBeGreaterThanOrEqual(3);
 });

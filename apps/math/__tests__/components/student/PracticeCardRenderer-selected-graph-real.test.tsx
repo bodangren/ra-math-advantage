@@ -149,7 +149,7 @@ describe("selected graph queue and real activity", () => {
         target: { value: String(points[index]!.y) },
       }),
     );
-    const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+    const canvas = screen.getByLabelText(/coordinate plane/i);
     vi.spyOn(canvas, "getBoundingClientRect").mockReturnValue({
       x: 0,
       y: 0,
