@@ -11,7 +11,10 @@ import { COURSES } from "@/lib/courses/registry";
 const mocks = vi.hoisted(() => ({ query: vi.fn(), auth: vi.fn() }));
 vi.mock("@/lib/auth/server", () => ({ requireStudentSessionClaims: mocks.auth }));
 vi.mock("@/lib/convex/server", () => ({
-  internal: { student: { getDashboardData: "lessons" } },
+  internal: {
+    study: { getPrerequisiteReview: "misses" },
+    student: { getDashboardData: "lessons" },
+  },
   fetchInternalQuery: mocks.query,
 }));
 vi.mock("@/lib/courses/catalog", async () => {
@@ -34,6 +37,7 @@ it.each(COURSES.filter((c) => c.courseKey !== "im3"))(
     const ready = node ? [{ nodeId: node.id, title: node.title, state: "ready" }] : [];
     const slug = node && `module-${node.metadata.module}-lesson-${node.metadata.lesson}`;
     mocks.query.mockImplementation(async (ref, args) => {
+      if (ref === "misses") return [];
       if (ref === "lessons" && node)
         return [
           {
@@ -83,5 +87,43 @@ it.each(COURSES.filter((c) => c.courseKey !== "im3"))(
         `/student/${courseKey}/lesson/${slug}`,
       );
     expect(container.querySelector('[href^="/student/im3/"]')).toBeNull();
+  },
+);
+
+it.each([
+  ["im1", "173>172", "Circle and shading", "Endpoint"],
+  ["im2", "230>655", "Solution y", "Solution x"],
+  ["im3", "1005>840", "Sign of the tangent", "Magnitude of the tangent"],
+  ["precalc", "745>860", "Direction of net motion", "Average rate (m/s)"],
+])(
+  "opens the missed part of a saved %s retry without changing readiness",
+  async (courseKey, pair, field, correctField) => {
+    mocks.query.mockImplementation(async (ref) => {
+      if (ref === "misses")
+        return [
+          {
+            pair,
+            stage: "retry",
+            correct:
+              courseKey === "im1" || courseKey === "im2"
+                ? [true, false]
+                : [true, true, true, false],
+          },
+        ];
+      if (ref === "student/knowledge_state:getStudentKnowledgeState")
+        return { ready: [], recommendedNext: [], mastered: [], reviewDue: [] };
+      return [];
+    });
+    render(await Page({ params: Promise.resolve({ course: courseKey }) }));
+    expect(mocks.query).toHaveBeenCalledWith("misses", { courseKey, userId: "student" });
+    const review = screen.getByRole("region", { name: "Saved steps to review" });
+    const id = pair.replace(">", "-");
+    expect(review.querySelector("a")).toHaveAttribute(
+      "href",
+      "/student/" + courseKey + "/prerequisites?pair=" + id + "#retry-" + id,
+    );
+    expect(review).toHaveTextContent(field);
+    expect(review).not.toHaveTextContent(correctField);
+    expect(screen.getByText("Mastered skills (0)")).toBeVisible();
   },
 );

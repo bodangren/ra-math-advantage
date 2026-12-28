@@ -911,3 +911,31 @@ export const getPrerequisiteAnswers = internalQuery({
     };
   },
 });
+
+// Use the same most recent result per question as the teacher. A correction
+// clears that question only. No submitted answers are needed on the index.
+export const getPrerequisiteReview = internalQuery({
+  args: prerequisiteScope,
+  returns: v.union(
+    v.null(),
+    v.array(schema.doc("prerequisite_attempts").pick("pair", "stage", "correct")),
+  ),
+  handler: async (ctx, scope) => {
+    const access = await prerequisiteAccess(ctx, scope);
+    if (access !== "active" && access !== "completed") return null;
+    const rows = await recentPrerequisites(ctx, scope.userId, scope.courseKey);
+    const seen = new Set<string>();
+    return rows.flatMap(({ pair, stage, correct }) => {
+      const key = pair + ":" + stage;
+      if (seen.has(key)) return [];
+      seen.add(key);
+      if (
+        !correct.includes(false) ||
+        !pairFor(scope.courseKey, pair) ||
+        correct.length !== stageFields(pair, stage).length
+      )
+        return [];
+      return [{ pair, stage, correct }];
+    });
+  },
+});

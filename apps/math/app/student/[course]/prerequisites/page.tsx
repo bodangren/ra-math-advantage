@@ -1,3 +1,4 @@
+import { savedPrerequisiteReview } from "@/components/courses/SavedPrerequisiteReview";
 import { PrerequisiteCheck, PrerequisiteSet } from "@/components/courses/PrerequisiteCheck";
 import { publicFields, type Stage } from "@/lib/practice/prerequisite-fields";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
@@ -199,6 +200,7 @@ export default async function Prerequisites({
           <p>You completed this course. You can review your saved answers.</p>
         )}
       </header>
+      {!lesson && (await savedPrerequisiteReview(courseKey, claims.sub))}
       {lesson ? (
         <>
           {items.map(

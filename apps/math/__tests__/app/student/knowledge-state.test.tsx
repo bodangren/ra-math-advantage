@@ -9,7 +9,10 @@ vi.mock("@/lib/auth/server", () => ({
 }));
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: vi.fn(),
-  internal: { student: { getDashboardData: "lessons" } },
+  internal: {
+    study: { getPrerequisiteReview: "misses" },
+    student: { getDashboardData: "lessons" },
+  },
 }));
 
 const skill = { nodeId: "quadratic", title: "Solve quadratics by graphing", state: "ready" };
@@ -63,6 +66,7 @@ async function page(
       if (steps instanceof Error) throw steps;
       return steps;
     }
+    if (ref === "misses") return [];
     if (ref === "lessons") {
       if (!lessonsAvailable) throw new Error("Lessons unavailable");
       return [

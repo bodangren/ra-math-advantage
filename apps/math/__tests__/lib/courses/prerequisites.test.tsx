@@ -7,11 +7,13 @@ import { lessonChecks } from "@/lib/lesson-checks";
 import Page from "@/app/student/[course]/prerequisites/page";
 import { studentPrerequisitePath } from "@/lib/courses/prerequisites";
 import lessons from "@/curriculum/prerequisite-lessons.json";
+import { publicFields, stages } from "@/lib/practice/prerequisite-fields";
 import { links, figures } from "@/curriculum/prerequisite-practice.json";
 
-const { access, prior, assigned, session } = vi.hoisted(() => ({
+const { access, prior, assigned, session, missed } = vi.hoisted(() => ({
   access: vi.fn(),
   prior: vi.fn(),
+  missed: vi.fn(),
   assigned: vi.fn(),
   session: vi.fn(async (_destination: string) => ({ sub: "student" })),
 }));
@@ -31,21 +33,28 @@ vi.mock("@/lib/convex/server", () => ({
   internal: {
     auth: { listCourseAccess: "courses" },
     integrated: { getLesson: "lesson" },
-    study: { getIm3SkillAttempts: "history", getPrerequisiteAnswers: "prerequisites" },
+    study: {
+      getPrerequisiteReview: "misses",
+      getIm3SkillAttempts: "history",
+      getPrerequisiteAnswers: "prerequisites",
+    },
   },
   fetchInternalQuery: (ref: string, args: object) =>
-    ref === "history"
-      ? []
-      : ref === "prerequisites"
-        ? prior(args)
-        : ref === "lesson"
-          ? assigned(args)
-          : access(ref, args),
+    ref === "misses"
+      ? missed(args)
+      : ref === "history"
+        ? []
+        : ref === "prerequisites"
+          ? prior(args)
+          : ref === "lesson"
+            ? assigned(args)
+            : access(ref, args),
 }));
 function page(course: string, lesson?: string | string[]) {
   return Page({ params: Promise.resolve({ course }), searchParams: Promise.resolve({ lesson }) });
 }
 beforeEach(() => {
+  missed.mockReset().mockResolvedValue([]);
   assigned.mockReset().mockResolvedValue({ unassigned: true });
   prior.mockResolvedValue({ canSubmit: true, results: [] });
   access.mockResolvedValue([{ courseKey: "precalc", status: "active" }]);
@@ -915,4 +924,78 @@ it("updates the missed target guidance as the student passes each earlier questi
     "#check-230-655",
   );
   expect(send).toHaveBeenCalledTimes(3);
+});
+
+it("links the saved check and practice separately and keeps other courses out of the index", async () => {
+  access.mockResolvedValue([{ courseKey: "im3", status: "active" }]);
+  missed.mockResolvedValueOnce([
+    { pair: "1005>840", stage: "practice", correct: [true, false, true] },
+    { pair: "1005>840", stage: "check", correct: [false] },
+    { pair: "173>172", stage: "retry", correct: [false, true] },
+  ]);
+  render(await page("im3"));
+  expect(missed).toHaveBeenCalledWith({ userId: "student", courseKey: "im3" });
+  const review = within(screen.getByRole("region", { name: "Saved steps to review" }));
+  const paths = review.getAllByRole("link").map((el) => el.getAttribute("href"));
+  expect(paths).toEqual([
+    "/student/im3/prerequisites?pair=1005-840#practice-1005-840",
+    "/student/im3/prerequisites?pair=1005-840#check-1005-840",
+  ]);
+  expect(review.getAllByText(/Lesson 9.2/)).toHaveLength(2);
+  const detail = render(
+    await Page({
+      params: Promise.resolve({ course: "im3" }),
+      searchParams: Promise.resolve({ pair: "1005-840" }),
+    }),
+  );
+  for (const href of paths)
+    expect(detail.container.querySelector(href!.slice(href!.indexOf("#")))).not.toBeNull();
+  expect(missed).toHaveBeenCalledTimes(1);
+});
+
+it("keeps every missed field with its own question, including older saved steps", async () => {
+  let total = 0;
+  let fields = 0;
+  for (const course of ["im1", "im2", "im3", "precalc"]) {
+    access.mockResolvedValue([{ courseKey: course, status: "completed" }]);
+    const targets = new Set(
+      lessons.filter((row) => row.course === course && row.target).map((row) => row.code),
+    );
+    const records = links
+      .filter((row) => targets.has(row.target))
+      .flatMap(({ from, to }) =>
+        stages.map((stage) => {
+          const pair = from + ">" + to;
+          return { pair, stage, correct: publicFields(pair, stage).map(() => false) };
+        }),
+      );
+    missed.mockResolvedValueOnce(records);
+    const view = render(await page(course));
+    const region = screen.getByRole("region", { name: "Saved steps to review" });
+    const more = region.querySelector("details")!;
+    expect(more).not.toHaveAttribute("open");
+    expect(more.querySelectorAll("a")).toHaveLength(records.length - 3);
+    fireEvent.click(more.querySelector("summary")!);
+    expect(more).toHaveAttribute("open");
+    const items = region.querySelectorAll("li");
+    expect(items).toHaveLength(records.length);
+    for (const [index, { pair, stage }] of records.entries()) {
+      const id = pair.replace(">", "-");
+      const href = "/student/" + course + "/prerequisites?pair=" + id + "#" + stage + "-" + id;
+      expect(items[index].querySelector("a")).toHaveAttribute("href", href);
+      const labels = publicFields(pair, stage).map((f) => f.label);
+      expect(items[index].querySelector("p")?.textContent).toBe(labels.join(" · "));
+      fields += labels.length;
+    }
+    total += records.length;
+    view.unmount();
+  }
+  expect({ total, fields }).toEqual({ total: 417, fields: 1229 });
+});
+
+it("keeps the index available when saved steps cannot load", async () => {
+  missed.mockRejectedValueOnce(new Error("unavailable"));
+  render(await page("precalc"));
+  expect(screen.getByText(/could not load saved steps/i)).toBeVisible();
+  expect(screen.getByRole("link", { name: "Topic 1.2 · All steps" })).toBeVisible();
 });

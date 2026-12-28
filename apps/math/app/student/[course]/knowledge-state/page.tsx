@@ -1,3 +1,4 @@
+import { savedPrerequisiteReview } from "@/components/courses/SavedPrerequisiteReview";
 import { coursePath } from "@/lib/courses/paths";
 import { studentDashboardPath, studentLessonPath } from "@/lib/student/navigation";
 import { isCourseKey } from "@/lib/courses/registry";
@@ -63,10 +64,11 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
     ready: boolean;
     reviewStep?: string;
   };
-  const [progress, steps, suggestions]: [
+  const [progress, steps, suggestions, savedSteps]: [
     StudentVisualizationV1 | null,
     Step[] | null,
     Question[] | null,
+    Awaited<ReturnType<typeof savedPrerequisiteReview>>,
   ] = await Promise.all([
     fetchInternalQuery("student/knowledge_state:getStudentKnowledgeState", student).catch(
       () => null,
@@ -77,6 +79,7 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
     im3
       ? fetchInternalQuery("student/knowledge_state:getNextIndependent", student).catch(() => null)
       : [],
+    savedPrerequisiteReview(courseKey, claims.sub),
   ]);
 
   const back = (
@@ -160,6 +163,7 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
         </Link>
       )}
       <RecommendedNextPanel recommendedNext={recommendedNext} />
+      {savedSteps}
       {steps === null ? (
         <p role="status">We could not load practice. Reload this page to try again.</p>
       ) : steps.length > 0 ? (

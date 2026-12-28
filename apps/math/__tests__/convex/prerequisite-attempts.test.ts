@@ -1,6 +1,11 @@
 // @vitest-environment node
 import { it, expect, vi } from "vitest";
-import { recordPrerequisite, recentPrerequisites, getPrerequisiteAnswers } from "@/convex/study";
+import {
+  recordPrerequisite,
+  recentPrerequisites,
+  getPrerequisiteReview,
+  getPrerequisiteAnswers,
+} from "@/convex/study";
 import type { MutationCtx } from "@/convex/_generated/server";
 import type { Id } from "@/convex/_generated/dataModel";
 import { links } from "@/curriculum/prerequisite-practice.json";
@@ -223,4 +228,73 @@ it("reads only recent history when it contains all attempts", async () => {
     });
   expect(await recentPrerequisites(ctx, userId, "im2")).toHaveLength(24);
   expect(read).toHaveBeenCalledTimes(1);
+});
+
+it("shows only the signed-in learner's latest missed fields for each course step", async () => {
+  const query = Reflect.get(getPrerequisiteReview, "_handler");
+  const { ctx, runQuery, rows } = fixture();
+  const scope = { userId, courseKey: "im2" };
+  const add = (stage: string, correct: boolean[]) => {
+    rows.push({
+      ...example,
+      stage,
+      correct,
+      answers: correct.map(() => "private"),
+      submittedAt: 500,
+      attemptId: String(rows.length),
+      _creationTime: rows.length + 1,
+    });
+  };
+  add("check", [false, true, true]);
+  add("check", [true, false, false]);
+  for (let i = 0; i < 24; i++) add("check", [true, false, false]);
+  const other = { ...rows[0], userId: "other" };
+  rows.push(other);
+  const expected = [{ pair: example.pair, stage: "check", correct: [true, false, false] }];
+  expect(await query(ctx, scope)).toEqual(expected);
+  expect(await query(ctx, { userId, courseKey: "im3" })).toEqual([]);
+  runQuery.mockResolvedValueOnce([{ courseKey: "im2", status: "completed" }]);
+  expect(await query(ctx, scope)).toEqual(expected);
+  runQuery.mockResolvedValueOnce([]);
+  expect(await query(ctx, scope)).toBeNull();
+  add("check", [true, true, true]);
+  expect(await query(ctx, scope)).toEqual([]);
+  expect(rows).toHaveLength(28);
+});
+
+it("returns every unresolved stage, even after unrelated answers, and clears only a corrected stage", async () => {
+  const query = Reflect.get(getPrerequisiteReview, "_handler");
+  const { ctx, rows } = fixture();
+  let total = 0;
+  for (const courseKey of ["im1", "im2", "im3", "precalc"]) {
+    const scope = { userId, courseKey };
+    const targets = new Set(
+      lessons.filter((l) => l.course === courseKey && l.target).map((l) => l.code),
+    );
+    const missed = links
+      .filter((l) => targets.has(l.target))
+      .flatMap((l) => {
+        const pair = l.from + ">" + l.to;
+        return (["check", "practice", "retry"] as const).map((stage) => ({
+          pair,
+          stage,
+          correct: publicFields(pair, stage).map((_, i) => i !== 0),
+        }));
+      });
+    const save = (item: (typeof missed)[number]) =>
+      rows.push({
+        ...scope,
+        ...item,
+        answers: item.correct.map(() => "private"),
+        _creationTime: rows.length + 1,
+        submittedAt: 1,
+        attemptId: String(rows.length),
+      });
+    missed.forEach(save);
+    total += missed.length;
+    expect(await query(ctx, scope)).toEqual([...missed].reverse());
+    save({ ...missed[0], correct: missed[0].correct.map(() => true) });
+    expect(await query(ctx, scope)).toEqual(missed.slice(1).reverse());
+  }
+  expect(total).toBe(417);
 });
