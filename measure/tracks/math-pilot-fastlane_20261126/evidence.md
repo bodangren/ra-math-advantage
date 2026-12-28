@@ -933,3 +933,13 @@ The locked copy used `GATES_WORKSPACES=apps/math`. All 1,061 tests in 31 suites 
 | `b501.log` | `npm run build` in `apps/math` |
 | `s501.log` | `node scripts/pilot/release.ts` in `apps/math` |
 | `d501` | `npm run doctor` |
+
+### Reading Advantage subdomain on 28 December
+
+Daniel selected a subdomain of `reading-advantage.com`. The proposed address is `math.reading-advantage.com`. No purchase is necessary.
+
+Squarespace Domains II LLC is the registrar. The four nameservers use the `ns-cloud-e` group at `googledomains.com`. Domain Name System Security Extensions (DNSSEC) are active. The wildcard and the math address returned the same alias to `www.reading-advantage.com`. The signed answer for the math address had two labels in its signature. This confirms the wildcard match. The two Google Cloud projects for the site had no managed DNS zone. The current Wrangler login returned no matching Cloudflare zone.
+
+The isolated build used the proposed site and parent domain with a synthetic Convex target. Its only route was the proposed hostname. Both public previews and `workers.dev` stayed off. The 44 tests, type check, formatting, lint, build, release check and project check passed. The local Worker preserved all 14 sign-in destinations and denied the signed-out report request. These checks do not verify an active Cloudflare zone or a live certificate.
+
+The commands and log directory match the preceding check for `apps/math`. Use log suffix 503 instead of 501. The test command was `npm run test --workspace=apps/math -- --maxWorkers=2 --testTimeout=60000 __tests__/setup/pilot-release.test.ts __tests__/scripts/classroom.test.ts __tests__/app/api/teacher/curriculum-review.test.ts`. All commands exited 0. No DNS record, nameserver or cloud service changed.

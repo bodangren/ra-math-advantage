@@ -233,13 +233,12 @@ The orchestrator runs all deployment and live smoke commands. Roles write config
     - Deploy to the custom domain with the build commit tag.
     - Done when the custom URL serves the checked release with `workers.dev` and previews off. Record the version and marker result.
 - [~] Task: T4.4 — Select the custom domain (orchestrator; Green).
-    - Wrangler confirmed the login on 28 December. The account has no active or pending zone. Wait for the school domain decision. Do not purchase a domain.
+    - Daniel selected the existing `reading-advantage.com` domain. The isolated build passed with `math.reading-advantage.com`. The [DNS checks](./evidence.md#reading-advantage-subdomain-on-28-december) found a wildcard and no matching Cloudflare zone. Keep the current records until Daniel confirms the hosting method.
     - Select an existing zone in the Cloudflare account of `wrangler`.
     - Record the domain in `deploy-runbook.md`.
     - If no suitable zone exists, stop and report the options to the PM.
     - Done when the chosen domain has an existing zone or Daniel approves a purchase and the zone exists.
-- [b] Task: T4.4a — Approve a domain purchase only if no suitable zone exists. deferred:daniel
-    - Done when Daniel approves or an existing zone makes purchase unnecessary.
+- [x] Task: T4.4a — Daniel selected an existing domain. No purchase is needed.
 - [ ] Task: T4.5 — Run the first live smoke test (orchestrator; Green).
     - Sign in as a synthetic student. Complete a phase of Lesson 1-1.
     - Reload the lesson. Check the teacher gradebook against the saved result.

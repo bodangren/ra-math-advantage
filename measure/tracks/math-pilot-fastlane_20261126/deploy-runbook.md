@@ -12,7 +12,9 @@ Keep credentials out of commands, files and logs.
 | Worker | `integrated-math-3` |
 | Existing Convex team and project | [bodangren / integrated-math-3](https://dashboard.convex.dev/t/bodangren/integrated-math-3) |
 | Production Convex deployment and region | Pending selection of the new production deployment |
-| Custom domain and Cloudflare zone | Pending T4.4 |
+| Proposed site | `https://math.reading-advantage.com` |
+| Parent domain | `reading-advantage.com` |
+| Cloudflare zone | No matching zone in the current account. T4.4 is open. |
 | Checked commit and Worker version | Record each release in [evidence.md](./evidence.md) |
 
 The source `wrangler.jsonc` has no public route or remote backend.
@@ -21,7 +23,12 @@ The release build writes the selected route and public variables into `dist/serv
 
 On 28 December, the Convex CLI confirmed project access. It found no deployment with the reference `school`.
 Select a new production deployment in this project. Confirm the [hosting region](https://docs.convex.dev/production/regions) before creation.
-The Cloudflare account had no active or pending zone. Daniel requested a domain review before purchase.
+Daniel selected a subdomain of the existing Reading Advantage site. Do not buy a domain.
+The [DNS checks](./evidence.md#reading-advantage-subdomain-on-28-december) found a wildcard alias to the main site.
+Keep the main site, wildcard, email records and nameservers unchanged.
+The [Worker custom domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) requires an active Cloudflare zone.
+The build checks the hostname format. It cannot confirm control of the domain.
+Do not deploy until the operator verifies the active zone and the approved hostname.
 
 ## Before the build
 

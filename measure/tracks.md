@@ -498,6 +498,7 @@ Dependencies:
 ## Active Tracks
 
 - [~] **Track: Math Pilot Fast Lane** — **IN PROGRESS** (PM 2026-11-26)
+   Daniel selected a subdomain of `reading-advantage.com`. The [local release build](./tracks/math-pilot-fastlane_20261126/evidence.md#reading-advantage-subdomain-on-28-december) accepted `math.reading-advantage.com`. The site uses a wildcard. The Cloudflare login has no matching zone.
    [Teacher exports](./tracks/math-pilot-fastlane_20261126/evidence.md#teacher-exports-across-pages-on-28-december) retained 105 answers in each Integrated Math 1 and 2 test. Integrated Math 3 kept the selected standard. AP Precalculus excluded skills with an unverified latest result.
    [One synthetic student used all four courses](./tracks/math-pilot-fastlane_20261126/evidence.md#one-student-in-four-courses-on-28-december). Each teacher report showed the correct course history. Students can correct a missed answer or start a blank attempt.
    The [four local classes](./tracks/math-pilot-fastlane_20261126/evidence.md#four-local-classes-on-28-december) saved and reloaded 160 results. Teachers saw all 160. The offline report accepted dated IM1 and IM2 corrections without awarding mastery.
