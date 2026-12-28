@@ -1456,6 +1456,7 @@
     "source": "Integrated Math 1, Lesson 9.7",
     "skillId": "math.us-hs.skill.calculate-a-conditional-relative-frequency-in-a-stated-direction",
     "step": {
+      "practicePair": "634-631",
       "prompt": "A shelf has 30 books. Of these, 12 are novels and 5 of the novels are mysteries. A book is known to be a novel. How many books are still possible?",
       "answer": 12,
       "hint": "Use only the given condition. A novel can be a mystery or another type of story.",

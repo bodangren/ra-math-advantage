@@ -2214,6 +2214,7 @@
       "source": "Integrated Math 1, Lesson 1.6",
       "skillId": "math.us-hs.skill.use-ratios-and-percentages-as-metrics-to-model-real-world-si",
       "step": {
+        "practicePair": "399-405",
         "prompt": "A shelf holds 15 large books with covers, 9 large books without covers and 40 small books. To find what percent of the large books have covers, what denominator should you use?",
         "answer": 24,
         "hint": "Include every large book, regardless of its cover.",

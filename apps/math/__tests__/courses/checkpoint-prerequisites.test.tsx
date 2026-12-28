@@ -114,7 +114,9 @@ it.each([
 
 it.each([
   ["im1", "5.3", "12", "107-132", "Integrated Math 1, Lesson 4.2"],
+  ["im1", "9.7", "18", "399-405", "Integrated Math 1, Lesson 1.6"],
   ["im1", "14.3", "8", "512-511", "Integrated Math 1, Lesson 14.1"],
+  ["im2", "7.7", "0.4", "634-631", "Integrated Math 1, Lesson 9.7"],
   ["im2", "11.2", "3", "954-960", "Entry skill"],
 ] as const)(
   "links the general review prompt in %s %s after a miss and on reload",
@@ -146,10 +148,10 @@ it.each([
 it.each([
   ["im1", "1.5", "999"],
   ["im1", "5.3", "15"],
+  ["im1", "9.4", "9"],
   ["im1", "14.3", "12"],
-  ["im1", "9.7", "999"],
-  ["im2", "7.7", "999"],
   ["im2", "7.6", "0.12"],
+  ["im2", "8.3", "2"],
   ["im2", "10.6", "999"],
   ["im2", "9.4", "999"],
   ["im1", "1.2", "-40"],
