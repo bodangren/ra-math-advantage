@@ -81,8 +81,8 @@ Do not invite a real class before the applicable human gates.
 
 ### R4: Production backend and live URL (P4)
 
-- Create a new production Convex deployment for `apps/math`. The initial `im3` curriculum query returns 52 lessons. No default demo account exists.
-- Use an existing Cloudflare zone with a custom domain. Keep `workers.dev` and previews off. The production configuration must reject a development or loopback backend.
+- Create the production Convex deployment in Sydney in the existing IM3 project for `apps/math`. The initial `im3` curriculum query returns 52 lessons. No default demo account exists.
+- Use Cloudflare Pages for `hsmath.reading-advantage.com`. Accept only this origin. Use a service binding to the private Worker. Keep the existing DNS provider. Keep `workers.dev` and previews off. The production configuration must reject a development or loopback backend.
 - Use a build from checked master at `472fd719` or later. Before each deploy, apply the React Server Components (RSC) marker check from decision D13 of the production deployment track.
 - Both old Workers remain off until their new builds pass the marker check. The fast lane authorizes only the unified math Worker.
 - On the live URL, a synthetic student signs in, completes a phase of Lesson 1-1, and reloads. The teacher gradebook displays the saved result.
@@ -165,7 +165,7 @@ The orchestrator supplies gate commands through environment variables. Do not ed
 
 ## Human gates
 
-- Domain purchase: Daniel, only if the Cloudflare account has no suitable zone.
+- Use the approved subdomain. Do not buy a domain.
 - School privacy terms: Daniel. Use synthetic data only until approval.
 - Real school class day: Daniel. A successful synthetic rehearsal does not authorize a real class.
 - Repository visibility: orchestrator, conditional on the free CI minutes rule.

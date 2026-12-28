@@ -340,6 +340,7 @@ npm run test:watch   # Vitest in watch mode
 ## Deployment
 
 - Platform: Cloudflare Workers through vinext
+- High school release: Cloudflare Pages accepts only `https://hsmath.reading-advantage.com`. A service binding sends requests to the private app Worker. The production backend uses Convex in Sydney.
 - Database: Convex Cloud or Convex Local
 - Build: vinext handles the Vite-based pipeline
 

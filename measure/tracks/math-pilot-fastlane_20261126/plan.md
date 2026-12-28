@@ -215,31 +215,28 @@ The light checkpoints replace the S1, S4, S5, and S6 user manual verification ta
 
 The orchestrator runs all deployment and live smoke commands. Roles write configuration and scripts only.
 
-- [~] Task: T4.1 — Prepare IM3 production configuration and the runbook (Green).
-    - [x] Stop the Convex release if the default production deployment differs from the checked build. Use the checked deployment name for data and Worker access. See the [local checks](./evidence.md#school-deployment-selection-on-28-december).
-    - Edit `apps/math/wrangler.jsonc` for the production Convex URL and the custom-domain route.
+- [x] Task: T4.1 — Prepare IM3 production configuration and the runbook (Green). `9a6dd4e02`
+    - [x] Keep the [original default check](./evidence.md#school-deployment-selection-on-28-december) for the earlier plan only. The new school release checks the named reference, deployment key and regional URL. Stop on a mismatch.
+    - [x] Check the production URL and private Worker. Reject public routes. Accept only the approved origin at the Pages site and forward requests through the MATH binding.
+    - [x] Document the Sydney deployment, Pages project, custom hostname and recovery steps.
     - Disable `workers.dev` and preview URLs. Reject development and loopback backend configuration.
     - Complete the secret names and deploy procedure in `deploy-runbook.md`.
     - Done when the config validates, the runbook names the target, and the secret list contains names only.
-- [ ] Task: T4.2 — Create the production backend (orchestrator; Red then Green for seeds).
-    - Wait for T7.1. Create a new production deployment for `apps/math`, not `accurate-labrador-817`.
+- [~] Task: T4.2 — Create the production backend (orchestrator; Red then Green for seeds).
+    - Created `school` in Sydney in `bodangren/integrated-math-3`. Target `reliable-bullfrog-377` explicitly. Leave the original project default unchanged.
     - Check the RSC build markers before the backend deploy. Set the actual production URL in the Worker config before the Worker deploy.
-    - Run the curriculum seeds with the demo switch off.
+    - [x] The [Sydney release](./evidence.md#sydney-release-on-28-december) has 299 lessons and topics. All 388 current IM3 assignments matched. The account tables were empty after the seed.
     - Create the first teacher with the approved operator path.
     - Done when production `public:getCurriculum` returns 52 IM3 lessons and the default demo account does not exist.
-- [ ] Task: T4.3 — Deploy the unified math Worker (orchestrator; Green).
+- [~] Task: T4.3 — Deploy the unified math Worker (orchestrator; Green).
     - Use a checked master build at `472fd719` or later.
     - Find the RSC server chunk per D13 in `prod-deploy-pipeline_20261114/spec.md`.
     - Require both fixed markers before a deploy command. Stop if a marker is missing.
-    - Deploy to the custom domain with the build commit tag.
+    - [x] Deploy `ra-hsmath-app` and bind the Pages site `ra-hsmath`. Verify both alternate addresses return 404. `9a6dd4e02`
+    - Cloudflare registered the hostname. Verify the DNS alias, certificate and the sign-in path.
     - Done when the custom URL serves the checked release with `workers.dev` and previews off. Record the version and marker result.
-- [~] Task: T4.4 — Select the custom domain (orchestrator; Green).
-    - Daniel selected the existing `reading-advantage.com` domain. The isolated build passed with `math.reading-advantage.com`. The [DNS checks](./evidence.md#reading-advantage-subdomain-on-28-december) found a wildcard and no matching Cloudflare zone. Keep the current records until Daniel confirms the hosting method.
-    - [x] Check local Pages routing and the Worker upload size. See the [result](./evidence.md#local-pages-test-on-28-december). Keep the existing release rules until Daniel approves a change.
-    - Select an existing zone in the Cloudflare account of `wrangler`.
-    - Record the domain in `deploy-runbook.md`.
-    - If no suitable zone exists, stop and report the options to the PM.
-    - Done when the chosen domain has an existing zone or Daniel approves a purchase and the zone exists.
+- [x] Task: T4.4 — Daniel selected `hsmath.reading-advantage.com` with the existing DNS provider. Use Cloudflare Pages and a private Worker.
+    - The [local test](./evidence.md#local-pages-test-on-28-december) verified the design. Register the hostname in Pages before adding its alias. Keep the wildcard, main site, mail and nameservers unchanged.
 - [x] Task: T4.4a — Daniel selected an existing domain. No purchase is needed.
 - [ ] Task: T4.5 — Run the first live smoke test (orchestrator; Green).
     - Sign in as a synthetic student. Complete a phase of Lesson 1-1.

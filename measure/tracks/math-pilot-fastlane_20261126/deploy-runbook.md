@@ -1,6 +1,6 @@
 # Unified Math pilot deployment
 
-Release is blocked until the operator confirms the production deployment, region, domain and zone.
+Use the Sydney deployment and the private school Worker. Keep the old IM3 deployment and Worker unchanged.
 Only the orchestrator runs the commands. Use the local Convex and Wrangler logins.
 Keep credentials out of commands, files and logs.
 
@@ -9,43 +9,26 @@ Keep credentials out of commands, files and logs.
 | Item | Selection |
 |---|---|
 | App | `apps/math` |
-| Worker | `integrated-math-3` |
+| Private Worker | `ra-hsmath-app` |
+| Pages project | `ra-hsmath` on branch `master` |
 | Existing Convex team and project | [bodangren / integrated-math-3](https://dashboard.convex.dev/t/bodangren/integrated-math-3) |
-| Production Convex deployment and region | Pending selection of the new production deployment |
-| Proposed site | `https://math.reading-advantage.com` |
-| Parent domain | `reading-advantage.com` |
-| Cloudflare zone | No matching zone in the current account. T4.4 is open. |
-| Checked commit and Worker version | Record each release in [evidence.md](./evidence.md) |
+| Production Convex deployment | [school](https://dashboard.convex.dev/d/reliable-bullfrog-377) in Sydney, `aws-ap-southeast-2` |
+| School site | `https://hsmath.reading-advantage.com` |
+| DNS alias | `hsmath` CNAME `ra-hsmath.pages.dev` |
+| Checked commit and Worker version | [9a6dd4e02 and active versions](./evidence.md#sydney-release-on-28-december) |
 
-The source `wrangler.jsonc` has no public route or remote backend.
-Keep `workers.dev` and preview URLs off. Do not deploy the source configuration or use the manual CI workflow.
-The release build writes the selected route and public variables into `dist/server/wrangler.json`.
-
-On 28 December, the Convex CLI confirmed project access. It found no deployment with the reference `school`.
-Select a new production deployment in this project. Confirm the [hosting region](https://docs.convex.dev/production/regions) before creation.
-Daniel selected a subdomain of the existing Reading Advantage site. Do not buy a domain.
-The [DNS checks](./evidence.md#reading-advantage-subdomain-on-28-december) found a wildcard alias to the main site.
-Keep the main site, wildcard, email records and nameservers unchanged.
-The [Worker custom domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) requires an active Cloudflare zone.
-The build checks the hostname format. It cannot confirm control of the domain.
-Do not deploy until the operator verifies the active zone and the approved hostname.
-
-The [local Pages test](./evidence.md#local-pages-test-on-28-december) used a separate site and a private Worker.
-This option would keep the current DNS provider. The release configuration does not yet support this option.
-Wait for a hosting decision before changing the configuration.
-Do not point the math alias at a Worker or at an unregistered Pages domain.
+The Worker has no public route. Keep `workers.dev` and preview URLs off.
+Use the [Pages service binding](https://developers.cloudflare.com/pages/functions/bindings/#service-bindings) named `MATH`.
+The Pages entry accepts only the exact school origin. It forwards the original request.
+Keep the main site, wildcard, mail, DNS security settings and nameservers unchanged.
 
 ## Before the build
 
-1. Complete T7.1, T7.2 and T7.4. Keep artificial intelligence tutoring and demo accounts off.
-2. Run `npx wrangler whoami` in `apps/math`. Check the Cloudflare account and its active zones.
-   Select a custom hostname within an existing zone. Stop if no suitable zone exists.
-3. In the IM3 project, confirm the new school deployment and its region.
-   Check that it is the project's default production deployment.
-   Stop if another deployment is the default. Do not change an existing default.
-   Use the deployment name from the dashboard. A reference such as `school` is not the deployment name.
-   Never use the old development deployment `accurate-labrador-817`.
-4. Record both targets above. Use a clean checkout of checked master with Node 24.
+1. Complete the unified app checks in T7.1, T7.2 and T7.4. Keep artificial intelligence tutoring and demo accounts off.
+2. Check the Cloudflare account with `npx wrangler whoami`. Verify the Pages project and its assigned address.
+3. In the IM3 project, check the `school` reference and its deployment name and region.
+   Stop on a mismatch. Do not change the project default. Never use an unqualified production deployment command.
+4. Use a clean checkout of checked master with Node 24.
    Use no local environment files or deployment key overrides.
    From `apps/math`, verify the branch and commit. Stop on any failure.
 
@@ -60,10 +43,10 @@ Set these nonsecret variables in the operator shell. Use the confirmed values.
 
 | Name | Required value |
 |---|---|
-| `CONVEX_DEPLOYMENT` | `prod:` followed by the production deployment name |
-| `NEXT_PUBLIC_CONVEX_URL` | Exact HTTPS origin of that deployment on `convex.cloud`, without a trailing slash |
-| `NEXT_PUBLIC_SITE_URL` | HTTPS origin of the custom domain, without a trailing slash |
-| `MATH_CLOUDFLARE_ZONE` | Verified zone name, without a scheme |
+| `CONVEX_DEPLOYMENT` | `prod:reliable-bullfrog-377` |
+| `NEXT_PUBLIC_CONVEX_URL` | `https://reliable-bullfrog-377.ap-southeast-2.convex.cloud` |
+| `NEXT_PUBLIC_SITE_URL` | `https://hsmath.reading-advantage.com` |
+| `WRANGLER_WRITE_LOGS` | `false` |
 
 The build binds `CONVEX_URL` and `NEXT_PUBLIC_CONVEX_URL` to the same origin. It also binds `NEXT_PUBLIC_SITE_URL`.
 Leave `OPENROUTER_API_KEY`, `OPENROUTER_MODEL_STUDENT_TUTOR` and `IM3_SEED_DEMO` unset.
@@ -80,19 +63,32 @@ node scripts/pilot/release.ts
 
 Record the checked commit and the React Server Components (RSC) marker result.
 The offline check verifies the generated Worker, browser URL and both D13 markers in the same server chunk.
-With the local login, [Convex deploy](https://docs.convex.dev/cli/reference/deploy) uses the project's default production deployment.
-The build checks the configured name. The next command checks the actual default with [Convex dashboard](https://docs.convex.dev/cli/reference/dashboard).
-Run the entire block. Stop if the lookup fails or the addresses differ.
-If Convex asks to switch to a different deployment, decline and stop.
+The project default is a separate production deployment. With a local login, [Convex deploy](https://docs.convex.dev/cli/reference/deploy) normally selects that default.
+Check the school reference first. Use a temporary key for the named deployment only.
+The command checks the destination before the upload. It revokes the temporary key on exit.
+Stop on any failure. Confirm revocation before continuing. Run this block with shell tracing off.
 
 ```sh
-node scripts/pilot/release.ts &&
-default_dashboard=$(npx convex dashboard --prod --no-open) &&
-test "$default_dashboard" = "https://dashboard.convex.dev/d/${CONVEX_DEPLOYMENT#prod:}" &&
-npx convex deploy
+(
+  set -eu
+  set +x
+  node scripts/pilot/release.ts
+  school_name=${CONVEX_DEPLOYMENT#prod:}
+  school_url=$(npx convex dashboard --deployment bodangren:integrated-math-3:school --no-open)
+  test "$school_url" = "https://dashboard.convex.dev/d/$school_name"
+  key_name="ra-hsmath-release-$(git rev-parse --short HEAD)-$$"
+  school_key=$(npx convex deployment token create "$key_name" --deployment "$school_name")
+  trap 'npx convex deployment token delete "$key_name" --deployment "$school_name"' EXIT
+  test "${school_key%%|*}" = "$CONVEX_DEPLOYMENT"
+  test "${school_key#*|}" != "$school_key"
+  test -n "${school_key#*|}"
+  CONVEX_DEPLOY_KEY="$school_key" npx convex deploy --cmd-url-env-var-name SCHOOL_TARGET --cmd 'test "$SCHOOL_TARGET" = "$NEXT_PUBLIC_CONVEX_URL"'
+)
 ```
 
 Confirm the deployment name in the result. Keep `IM3_SEED_DEMO` unset.
+Run `npx convex env list --names-only --deployment reliable-bullfrog-377` on the school deployment.
+Stop if the deployment has `IM3_SEED_DEMO` or a tutor setting. The local shell cannot disable a remote setting.
 Run the curriculum seed once. Use the same checked name for each operation.
 
 ```sh
@@ -108,14 +104,15 @@ Review the seed results. Check that the seed skipped demo accounts and sample pr
 Confirm 93 Integrated Math 1 lessons, 96 Integrated Math 2 lessons, 52 Integrated Math 3 lessons and 58 AP Precalculus topics.
 Check each course separately. Exclude custom class assignments from the counts.
 Check for unsuccessful lesson, standard and policy results even if the command succeeds.
-Keep the 87 unsupported Integrated Math 3 activity links out of mastery. Check practice by topic separately.
+Expect 59 ambiguous standard and component matches and 28 with no eligible activity. Investigate any other failure.
+Keep these 87 older IM3 links out of mastery. Check practice by topic separately.
 If this deployment already holds AP answers without course keys, check the older records before relying on the history.
 The history can miss an unmarked answer outside the last 100 submissions.
 Preserve existing student work on subsequent releases. Record the schema changes and recovery procedure before an update.
 
 ### Create the first teacher
 
-Use the empty school database only. Set `MATH_SCHOOL_NAME`, `MATH_TEACHER_USERNAME` and `MATH_TEACHER_PASSWORD` in the Convex dashboard.
+Use the empty school database only. For the rehearsal, choose a synthetic school name and a username that starts with `pilot_`. Set `MATH_SCHOOL_NAME`, `MATH_TEACHER_USERNAME` and `MATH_TEACHER_PASSWORD` in the Convex dashboard.
 Use the approved secret entry method. Run this block once.
 
 ```sh
@@ -127,24 +124,61 @@ Remove all three settings. The operation stops if a school, profile or credentia
 
 ### Worker secrets and release
 
-The Worker needs `AUTH_JWT_SECRET` and `CONVEX_DEPLOY_KEY`.
-Use the approved secret entry method for the session secret.
-For the deployment key, pipe the new production token directly to Wrangler.
-Disable shell tracing. Never print, save or log the token. Set each secret only when provisioning or rotating it.
+Deploy the checked private Worker first. Check the upload size with the dry run.
+Keep the Pages site disconnected until both secrets are in place.
 
 ```sh
-set -o pipefail
-node scripts/pilot/release.ts && npx wrangler secret put AUTH_JWT_SECRET --name integrated-math-3
-node scripts/pilot/release.ts && npx convex deployment token create math-worker --deployment "${CONVEX_DEPLOYMENT#prod:}" | npx wrangler secret put CONVEX_DEPLOY_KEY --name integrated-math-3
+node scripts/pilot/release.ts &&
+npx wrangler deploy --dry-run &&
+npx wrangler deploy --tag "$(git rev-parse --short HEAD)"
 ```
 
-Deploy the checked Worker. Do not override the generated configuration.
+Confirm that the Worker has no route, public address or preview.
+Only on first setup, generate the session secret in memory and bind the school deployment key.
+Never log either value. Repeat these steps only for an authorized rotation.
 
 ```sh
-node scripts/pilot/release.ts && npx wrangler deploy --tag "$(git rev-parse --short HEAD)"
+(
+  set -eu
+  set +x
+  set -o pipefail
+  export WRANGLER_WRITE_LOGS=false
+  node scripts/pilot/release.ts
+  session_secret=$(node -e 'process.stdout.write(require("node:crypto").randomBytes(48).toString("base64url"))')
+  test "${#session_secret}" -eq 64
+  printf '%s' "$session_secret" | npx wrangler secret put AUTH_JWT_SECRET --name ra-hsmath-app
+  unset session_secret
+  school_name=${CONVEX_DEPLOYMENT#prod:}
+  worker_key=$(npx convex deployment token create ra-hsmath-worker --deployment "$school_name")
+  trap 'npx convex deployment token delete ra-hsmath-worker --deployment "$school_name"' EXIT
+  test "${worker_key%%|*}" = "$CONVEX_DEPLOYMENT"
+  test "${worker_key#*|}" != "$worker_key"
+  test -n "${worker_key#*|}"
+  printf '%s' "$worker_key" | npx wrangler secret put CONVEX_DEPLOY_KEY --name ra-hsmath-app
+  trap - EXIT
+  unset worker_key
+)
 ```
 
-Verify the domain and both disabled preview settings. Record the version.
+Use a separate folder for Pages. This prevents Wrangler from reading the app build configuration in the parent folder. Stop if the project or service differs.
+Verify the binding and the 404 response at the default and preview addresses.
+
+```sh
+(
+  set -eu
+  node scripts/pilot/release.ts
+  pages_dir=$(mktemp -d)
+  commit=$(git rev-parse HEAD)
+  wrangler="$PWD/../../node_modules/.bin/wrangler"
+  cp -R pages/public pages/wrangler.json "$pages_dir/"
+  cd "$pages_dir"
+  "$wrangler" pages deploy --project-name ra-hsmath --branch master --commit-hash "$commit"
+)
+```
+
+Confirm that [Pages lists the custom hostname](https://developers.cloudflare.com/pages/configuration/custom-domains/#add-a-custom-subdomain) before adding the alias.
+At the existing DNS provider, add only the `hsmath` alias in the table above. Stop if an explicit record conflicts.
+Check for an active certificate and the school sign-in page. Record both deployment identifiers.
 Sign in as the first teacher. Open Classes. Use a synthetic student for the first lesson.
 Complete a phase of Integrated Math 3 Lesson 1.1. Reload and compare the teacher gradebook.
 Record the result. Repeat the checks for each release. Use the same backend and domain for AP Precalculus.
@@ -171,5 +205,5 @@ Check the dates of the first answer, the guided answers and the correction. A co
 ## Failure procedure
 
 Follow D13 in [the deployment specification](../prod-deploy-pipeline_20261114/spec.md).
-Restore only a verified fixed version. If no safe version exists, disable the custom-domain route.
+Restore only a verified fixed version. If no safe version exists, remove only the new school alias before disconnecting the Pages domain. Confirm that the existing wildcard still works.
 Keep `workers.dev` and previews off. Report the failure to the project manager.

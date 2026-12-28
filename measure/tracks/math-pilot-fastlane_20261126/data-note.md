@@ -4,7 +4,7 @@ Use synthetic accounts only. Daniel has not supplied the school terms, the reten
 
 ## Where the records go
 
-The four courses use one app. The planned Cloudflare Worker sends requests to Convex. The local check used a temporary Convex database on this computer. The school deployment, its region and the public address are pending. Verify the region in the Convex dashboard before school use. Keep artificial intelligence tutoring off for the pilot.
+The four courses use one app. The school address is `https://hsmath.reading-advantage.com`. Cloudflare Pages sends requests to a private Worker. The school Convex deployment uses Sydney, Australia. Verify the certificate and the live sign-in path before school use. Keep artificial intelligence tutoring off for the pilot.
 
 ## What the app stores
 

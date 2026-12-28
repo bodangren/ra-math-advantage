@@ -1194,3 +1194,30 @@ The test used a synthetic target. No cloud command ran. No key was issued. The p
 The logs are in `/tmp/hs-review.HYJ8fm`. See `g589test`, `g597red`, `g597green`, `g598test`, `ts598`, `f598`, `l598`, `b598.log`, `s598.log`, `d598` and `worker598.log`. Two of the five first browser cases passed in `pw585-586-587-590`. The IM3 checks then completed the opening activity and waited for the answer fields. Both passed in `pw595b`. The AP test opened the practice page and reproduced the gradebook failure. The corrected test passed in `pw593`.
 
 The [teacher steps](../graph-node-practice-program_20260907/hs-curricular-coherence-review.md#use-a-missed-step-to-select-practice-on-28-december) use synthetic examples. These checks used local accounts. They did not verify the school domain, production capacity, curriculum approval or an actual MAP Growth correlation.
+
+### Sydney release on 28 December
+
+Daniel approved `hsmath.reading-advantage.com`, Cloudflare Pages with a private Worker and a separate Sydney production deployment. The [runbook](./deploy-runbook.md) supersedes the earlier direct Worker and default deployment instructions. The project already had a different production default. The original Worker had credentials. The release used separate targets and left both unchanged.
+
+| Resource | Verified result |
+|---|---|
+| App | Clean local master checkout of `9a6dd4e0298b0e8fd6f907ae19df90325bf64e0a` with Node 24.18.0 and the locked dependencies |
+| Convex | The IM3 project reference `school` resolved to [reliable-bullfrog-377](https://dashboard.convex.dev/d/reliable-bullfrog-377) in `aws-ap-southeast-2`. The deployment command checked the Sydney origin before upload. Convex confirmed deployment and revocation of the temporary key. |
+| Worker | `ra-hsmath-app` started in 53 ms. The upload was 28,197.48 KiB before compression. The code version was `00d67cea-dd87-41c1-9d41-77956486d8c3`. The active version after secret setup was `91fedf6e-76f0-4180-ac5d-b9a77da04c8c`. No Worker domain, preview or public address was active. |
+| Pages | `ra-hsmath` deployment `423581bc-ab00-40e1-874f-3b71c8fe551a` reported the exact commit and the `MATH` service binding to `ra-hsmath-app`. The default and deployment addresses returned 404 for `/auth/login`. |
+| Hostname | Cloudflare registered the school address. The first DNS check returned the existing wildcard alias to `www.reading-advantage.com`. The target for the explicit `hsmath` alias is `ra-hsmath.pages.dev`. |
+
+**Curriculum.** The deployment had no environment variables before the seed. The seed skipped demo users and progress. A separate read confirmed empty profile and credential tables. The production curriculum query returned the following unique lesson identifiers and slugs.
+
+| Course | Modules or units | Lessons or topics | Practice variants |
+|---|---:|---:|---:|
+| Integrated Math 1 | 14 | 93 | 6 |
+| Integrated Math 2 | 13 | 96 | 71 |
+| Integrated Math 3 | 9 | 52 | 501 |
+| AP Precalculus | 4 | 58 | 41 |
+
+All 62 IM3 standards, 97 lesson links, 62 objective policies and 87 problem families succeeded. The first verification stopped on 87 failed legacy item matches. A separate read found 59 ambiguous matches and 28 without an eligible activity. No standard was missing. This matches the [original exclusions](../graph-node-practice-program_20260907/hs-curricular-coherence-review.md#check-the-im3-curriculum-load-on-27-december). The release retained all 414 practice items. Each of the 388 current IM3 assignments had one linked item and the exact expected objective. No legacy match earned credit. The 619 variant records do not count every exercise in the four courses.
+
+**Checks.** Tests first failed for the old host, Worker and deployment. Then 1,228 tests passed in 133 suites. The unit coverage report counted 67.44% of lines across the release command and Pages entry. The actual build and command also exercised the file checks outside the test runner. Formatting, lint, type checks, the project check, both React Server Components markers and the dry run passed. Nine isolated command checks verified the release destination and key cleanup. The build and Convex generated local declarations in the isolated checkout. No generated files changed in the main workspace.
+
+The isolated logs are in `/tmp/hs-review.HYJ8fm`. See `ts604`, `g604`, `f604`, `l604`, `d604`, `b604.log`, `w604.log`, `ts606`, `b606.log` and `w606.log`. The checked release used `school.h0A13S8W`. The first live class, privacy approval and matched school assessments remain open.

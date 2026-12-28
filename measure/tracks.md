@@ -512,11 +512,12 @@ Dependencies:
 ## Active Tracks
 
 - [~] **Track: Math Pilot Fast Lane** — **IN PROGRESS** (PM 2026-11-26)
-   The [Convex release check](./tracks/math-pilot-fastlane_20261126/evidence.md#school-deployment-selection-on-28-december) stops if the default production deployment differs from the checked build.
-   Daniel selected a subdomain of `reading-advantage.com`. The [local release build](./tracks/math-pilot-fastlane_20261126/evidence.md#reading-advantage-subdomain-on-28-december) accepted `math.reading-advantage.com`. The site uses a wildcard. The Cloudflare login has no matching zone.
+   The [Sydney release](./tracks/math-pilot-fastlane_20261126/evidence.md#sydney-release-on-28-december) has all 299 lessons and topics. Pages and the private Worker are deployed. Verify DNS, the certificate and the live class.
+   The [release procedure](./tracks/math-pilot-fastlane_20261126/deploy-runbook.md) checks the school deployment by name. The original project default stays separate.
+   Daniel approved `hsmath.reading-advantage.com` on Cloudflare Pages with a private Worker. The IM3 project now has a separate Sydney production deployment.
    [Lesson 9.2](./tracks/math-pilot-fastlane_20261126/evidence.md#im3-reference-angle-practice-on-28-december) offers practice for a missed angle. A sign error gets separate feedback. Chrome confirmed corrections in all four courses.
    Prerequisite practice uses one main region. The app layout supplies it.
-   [Cloudflare Pages](./tracks/math-pilot-fastlane_20261126/evidence.md#local-pages-test-on-28-december) reached the private Worker in a local test. Chrome loaded all four sign-in paths. The hosting decision remains open.
+   [Cloudflare Pages](./tracks/math-pilot-fastlane_20261126/evidence.md#local-pages-test-on-28-december) reached the private Worker in a local test. Chrome loaded all four sign-in paths. Verify the selected host before the live class check.
    [Teacher exports](./tracks/math-pilot-fastlane_20261126/evidence.md#teacher-exports-across-pages-on-28-december) retained 105 answers in each Integrated Math 1 and 2 test. Integrated Math 3 kept the selected standard. AP Precalculus excluded skills with an unverified latest result.
    [One synthetic student used all four courses](./tracks/math-pilot-fastlane_20261126/evidence.md#one-student-in-four-courses-on-28-december). Each teacher report showed the correct course history. Students can correct a missed answer or start a blank attempt.
    The [four local classes](./tracks/math-pilot-fastlane_20261126/evidence.md#four-local-classes-on-28-december) saved and reloaded 160 results. Teachers saw all 160. The offline report accepted dated IM1 and IM2 corrections without awarding mastery.
