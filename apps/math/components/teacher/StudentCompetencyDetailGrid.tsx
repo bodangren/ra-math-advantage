@@ -26,16 +26,19 @@ interface StudentCompetencyDetailGridProps {
   filter?: RosterFilter & { strand?: string; standard?: string };
   cursor?: string;
   core?: Record<string, string>;
+  reviewLinks?: Record<string, string>;
   detail: StudentCompetencyDetail & Partial<Awaited<ReturnType<typeof independentHistory>>>;
 }
 
 function Scores({
   rows,
   core,
+  reviewLinks,
   scored,
 }: {
   rows: StudentCompetencyDetail["competencies"];
   core: Record<string, string>;
+  reviewLinks: Record<string, string>;
   scored: boolean;
 }) {
   return (
@@ -58,6 +61,11 @@ function Scores({
       <tbody className="divide-y divide-border">
         {rows.map((comp) => {
           const code = comp.standardCode.replace(/^HS(?=[AFGNS]-)/, "");
+          const href = Object.hasOwn(reviewLinks, comp.standardCode)
+            ? reviewLinks[comp.standardCode]
+            : Object.hasOwn(core, code)
+              ? checkPath(code)
+              : undefined;
           return (
             <tr
               key={comp.standardId}
@@ -71,13 +79,13 @@ function Scores({
                 <p>{comp.standardDescription}</p>
                 {comp.unitNumber && <p>Module {comp.unitNumber}</p>}
                 {comp.lessonTitle && <p>{comp.lessonTitle}</p>}
-                {Object.hasOwn(core, code) && (
+                {href && (
                   <a
                     className="underline"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={"Check standard " + code + " in a new tab"}
-                    href={checkPath(code)}
+                    href={href}
                   >
                     Check standard
                   </a>
@@ -101,6 +109,7 @@ function Scores({
 export function StudentCompetencyDetailGrid({
   detail,
   core = {},
+  reviewLinks = {},
   filter = {},
   cursor,
 }: StudentCompetencyDetailGridProps) {
@@ -118,7 +127,7 @@ export function StudentCompetencyDetailGrid({
           <p className="text-sm text-muted-foreground">
             Check independent work for the full standard before reporting mastery.
           </p>
-          <Scores rows={scored} core={core} scored />
+          <Scores rows={scored} core={core} reviewLinks={reviewLinks} scored />
         </>
       ) : (
         <p>
@@ -133,7 +142,7 @@ export function StudentCompetencyDetailGrid({
           <summary className="cursor-pointer font-medium">
             Standards without scores ({remaining.length})
           </summary>
-          <Scores rows={remaining} core={core} scored={false} />
+          <Scores rows={remaining} core={core} reviewLinks={reviewLinks} scored={false} />
         </details>
       )}
       <StepProgress steps={detail.stepProgress} />

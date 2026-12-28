@@ -1,4 +1,5 @@
 import { PrecalcRating } from "./PrecalcRating";
+import { standardReviewPath } from "../../../standard-review";
 import { coursePath } from "@/lib/courses/paths";
 import { requireCourse } from "@/lib/courses/access";
 import checks from "@/curriculum/im3/standard-checks.json";
@@ -62,7 +63,7 @@ export default async function TeacherStudentCompetencyPage({ params, searchParam
   const { courseKey } = await requireCourse("teacher", params, "/auth/login");
   const { studentId } = await params;
   const search = await searchParams;
-  const filter = rosterFilter(search);
+  const filter = { ...rosterFilter(search), course: courseKey };
   const strand = courseKey === "im3" && typeof search?.strand === "string" ? search.strand : "";
   const standard =
     courseKey === "im3" && typeof search?.standard === "string" && im3Standards.has(search.standard)
@@ -73,6 +74,11 @@ export default async function TeacherStudentCompetencyPage({ params, searchParam
   const studentCompetencyDetail = await loadStudent(courseKey, studentId, filter.classId, cursor);
   const back = rosterHref(coursePath("teacher", courseKey, "competency"), filter);
   if (!studentCompetencyDetail) redirect(back);
+  const reviewLinks: Record<string, string> = {};
+  for (const { standardCode } of studentCompetencyDetail.competencies) {
+    const href = standardReviewPath(courseKey, standardCode);
+    if (href) reviewLinks[standardCode] = href;
+  }
 
   return (
     <div className="max-w-6xl mx-auto space-y-8 py-8">
@@ -87,6 +93,14 @@ export default async function TeacherStudentCompetencyPage({ params, searchParam
         <h1 className="text-3xl font-display font-bold text-foreground [overflow-wrap:anywhere]">
           {studentCompetencyDetail.displayName?.trim() || studentCompetencyDetail.username}
         </h1>
+        {(courseKey === "im1" || courseKey === "im2") && (
+          <Link
+            className="inline-flex min-h-11 items-center underline"
+            href={coursePath("teacher", courseKey, "assessments") + "#standards"}
+          >
+            All Common Core checks
+          </Link>
+        )}
       </header>
 
       {courseKey === "precalc" && studentCompetencyDetail.apRatings && (
@@ -101,6 +115,7 @@ export default async function TeacherStudentCompetencyPage({ params, searchParam
       <section aria-label="Student competency detail">
         <StudentCompetencyDetailGrid
           detail={studentCompetencyDetail}
+          reviewLinks={reviewLinks}
           filter={{ ...filter, strand, standard }}
           cursor={cursor}
           core={

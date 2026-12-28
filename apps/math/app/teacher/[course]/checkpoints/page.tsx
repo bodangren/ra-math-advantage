@@ -1,7 +1,6 @@
 import { Fragment } from "react";
 import Link from "next/link";
-import im1Reviews from "@/curriculum/im1/standard-review.json";
-import im2Reviews from "@/curriculum/im2/standard-review.json";
+import { standardReviewPath } from "../standard-review";
 import { notFound } from "next/navigation";
 import { readProgressReport, teacherRosterScope } from "@/app/teacher/roster";
 import { requireCourse, type CourseParams } from "@/lib/courses/access";
@@ -45,8 +44,6 @@ export default async function Checkpoints({
       page + "?unit=" + number + (id ? "&studentId=" + encodeURIComponent(id) : ""),
       filter,
     );
-  const reviews = courseKey === "im1" ? im1Reviews : im2Reviews;
-  const assessments = coursePath("teacher", courseKey, "assessments");
   const scope = await teacherRosterScope(filter.classId);
   const report = await readProgressReport<"rows", CheckpointReport>("rows", (reportStart) =>
     fetchInternalQuery(internal.integrated.teacherCheckpoints, {
@@ -142,15 +139,15 @@ export default async function Checkpoints({
                           <p className="mt-2 font-normal">
                             Lesson standards ·{" "}
                             {lesson.standards.map((standard, i) => {
-                              const code = standard.replace(/^HS(?=[AFGNS]-)/, "");
+                              const href = standardReviewPath(courseKey, standard);
                               return (
                                 <Fragment key={standard}>
                                   {i > 0 && ", "}
-                                  {Object.hasOwn(reviews, code) ? (
+                                  {href ? (
                                     <Link
                                       prefetch={false}
                                       className="text-primary underline"
-                                      href={`${assessments}?standard=${encodeURIComponent(code)}&form=review&view=key`}
+                                      href={href}
                                     >
                                       {standard}
                                     </Link>

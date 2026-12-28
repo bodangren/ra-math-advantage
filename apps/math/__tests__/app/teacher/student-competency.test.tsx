@@ -84,6 +84,39 @@ it("filters the teacher's roster and preserves the class and name on the empty s
   );
 });
 
+it.each(["im1", "im2", "precalc"])(
+  "keeps %s when a teacher leaves an unfiltered class or student report",
+  async (course) => {
+    const params = Promise.resolve({ course, studentId: "learner" });
+    const searchParams = Promise.resolve({ course: "im3", q: "Lee" });
+    query.mockResolvedValueOnce({ rows: [], standards: [] });
+    const roster = render(await TeacherCompetencyPage({ params, searchParams }));
+    const suffix = "?q=Lee&course=" + course;
+    expect(screen.getByRole("link", { name: "Teacher dashboard" })).toHaveAttribute(
+      "href",
+      "/teacher/dashboard" + suffix,
+    );
+    expect(screen.getByRole("link", { name: "Lesson progress" })).toHaveAttribute(
+      "href",
+      "/teacher/gradebook" + suffix,
+    );
+    roster.unmount();
+    query.mockResolvedValueOnce({ ...student, username: "lee", competencies: [] });
+    render(await TeacherStudentCompetencyPage({ params, searchParams }));
+    expect(screen.getByRole("link", { name: "Lesson progress" })).toHaveAttribute(
+      "href",
+      "/teacher/gradebook" + suffix,
+    );
+    const checks = screen.queryByRole("link", { name: "All Common Core checks" });
+    if (course === "precalc") expect(checks).toBeNull();
+    else expect(checks).toHaveAttribute("href", "/teacher/" + course + "/assessments#standards");
+    query.mockResolvedValueOnce(null);
+    await expect(TeacherCompetencyPage({ params, searchParams })).rejects.toThrow(
+      "redirect:/teacher/dashboard" + suffix,
+    );
+  },
+);
+
 it("preserves the authorized scope through a cursor retry and both history links", async () => {
   query.mockRejectedValueOnce(new Error("InvalidCursor")).mockResolvedValueOnce({
     ...student,
@@ -308,4 +341,62 @@ it("offers exact matches for linked assignment standards and preserves out-of-co
   expect(matched).toBe(29);
 });
 
-vi.mock("@/lib/courses/catalog", () => import("@/__tests__/fixtures/course-catalog"));
+it.each([
+  ["im1", "A-REI.B.3", "A-REI.C.7"],
+  ["im2", "A-REI.C.7", "A-REI.B.3"],
+])(
+  "links scored and unscored standards only to the %s teacher review",
+  async (course, own, other) => {
+    query.mockResolvedValueOnce({
+      ...student,
+      username: "lee",
+      competencies: [
+        { standardId: "shared", standardCode: "HSF-IF.B.4", masteryLevel: 70 },
+        { standardId: "own", standardCode: own, masteryLevel: null },
+        { standardId: "other", standardCode: other, masteryLevel: null },
+        { standardId: "unknown", standardCode: "constructor", masteryLevel: null },
+      ],
+    });
+    render(
+      await TeacherStudentCompetencyPage({
+        params: Promise.resolve({ course, studentId: "learner" }),
+        searchParams: Promise.resolve({ classId: "g", standard: other }),
+      }),
+    );
+    expect(query).toHaveBeenCalledWith("detail", { ...request, courseKey: course, classId: "g" });
+    expect(screen.getByText("70%")).toBeVisible();
+    fireEvent.click(screen.getByText(/Standards without scores/));
+    expect(screen.getAllByRole("link", { name: /Check standard/ })).toHaveLength(2);
+    for (const code of ["F-IF.B.4", own]) {
+      const link = screen.getByRole("link", { name: "Check standard " + code + " in a new tab" });
+      expect(link).toHaveAttribute(
+        "href",
+        `/teacher/${course}/assessments?standard=${code}&form=review&view=key`,
+      );
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    }
+    expect(screen.queryByText("Check a standard")).toBeNull();
+    expect(screen.queryByText("Independent practice by strand")).toBeNull();
+  },
+);
+
+it("keeps Integrated Math checks out of AP student reports", async () => {
+  query.mockResolvedValueOnce({
+    ...student,
+    username: "lee",
+    competencies: [{ standardId: "shared", standardCode: "HSF-IF.B.4", masteryLevel: 70 }],
+  });
+  render(
+    await TeacherStudentCompetencyPage({
+      params: Promise.resolve({ course: "precalc", studentId: "learner" }),
+    }),
+  );
+  expect(screen.getByText("70%")).toBeVisible();
+  expect(screen.queryByRole("link", { name: /Check standard/ })).toBeNull();
+});
+
+vi.mock("@/lib/courses/catalog", async () => {
+  const { COURSES } = await import("@/lib/courses/registry");
+  return { availableCourses: COURSES, enrolledCourses: async () => COURSES };
+});

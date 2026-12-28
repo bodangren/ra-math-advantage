@@ -23,7 +23,7 @@ export default async function TeacherCompetencyPage({
   searchParams?: Promise<RosterFilter>;
 }) {
   const { courseKey } = await requireCourse("teacher", route, "/auth/login");
-  const filter = rosterFilter(await searchParams);
+  const filter = { ...rosterFilter(await searchParams), course: courseKey };
   const scope = await teacherRosterScope(filter.classId);
   const heatmapData = await fetchInternalQuery(internal.teacher.getTeacherCompetencyHeatmapData, {
     ...scope,
