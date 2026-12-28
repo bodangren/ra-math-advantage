@@ -393,12 +393,12 @@ export function FillInTheBlank({
                 return (
                   <span
                     key={index}
-                    className={`inline-block px-2 py-1 rounded border mx-1 ${
+                    className={`inline-block px-2 py-1 rounded border mx-1 text-foreground ${
                       feedbackShown
                         ? correct
-                          ? "bg-green-100 border-green-300"
-                          : "bg-red-100 border-red-300"
-                        : "bg-blue-100 border-blue-300"
+                          ? "bg-emerald-500/15 border-emerald-600"
+                          : "bg-red-500/15 border-red-600"
+                        : "bg-primary/15 border-primary"
                     }`}
                   >
                     {currentAnswer || "____"}
@@ -410,7 +410,7 @@ export function FillInTheBlank({
                 return (
                   <span
                     key={index}
-                    className="inline-block bg-gray-100 px-2 py-1 rounded border border-gray-300 mx-1"
+                    className="inline-block bg-card text-foreground px-2 py-1 rounded border border-current/50 mx-1"
                   >
                     {shown ? (
                       <>
@@ -426,7 +426,7 @@ export function FillInTheBlank({
               return (
                 <span
                   key={index}
-                  className="inline-block px-2 py-1 rounded border border-dashed border-gray-300 mx-1"
+                  className="inline-block px-2 py-1 rounded border border-dashed border-current/50 bg-card text-foreground mx-1"
                 >
                   ____
                 </span>
@@ -463,7 +463,7 @@ export function FillInTheBlank({
                   Correct answer: {currentBlank?.correctAnswer}
                 </span>
               ) : (
-                <span role="status" className="text-green-600 font-medium">
+                <span role="status" className="text-foreground font-medium">
                   Correct!
                 </span>
               )}
@@ -490,7 +490,7 @@ export function FillInTheBlank({
 
           {feedbackShown && !correct && !guidedSupport && (
             <div className="space-y-2">
-              <span className="text-red-600 font-medium">
+              <span className="text-foreground font-medium">
                 Correct answer: {currentBlank?.correctAnswer}
               </span>
               {state.currentBlankIndex < blankIds.length - 1 ? (
@@ -512,7 +512,7 @@ export function FillInTheBlank({
           )}
           {feedbackShown && !correct && guidedSupport && !answerLocked && (
             <div className="space-y-3">
-              <p role="status" className="text-red-600 font-medium">
+              <p role="status" className="text-foreground font-medium">
                 {keepAnswer ? "Not correct. Try again." : "Try again."}
               </p>
               {keepAnswer && canReveal && (
@@ -581,7 +581,7 @@ export function FillInTheBlank({
         {blankIds.map((id, index) => (
           <div key={id} className="border rounded-lg p-4">
             {state.wordBankAssignments[id] && (
-              <p className="text-xs text-blue-600">From the word bank</p>
+              <p className="text-xs text-foreground">From the word bank</p>
             )}
             <MathInputField
               value={state.answers[id] || ""}
@@ -622,7 +622,7 @@ export function FillInTheBlank({
             </div>
 
             {unusedWordBankItems.length > 0 && (
-              <div className="bg-gray-50 rounded-lg p-4">
+              <div className="bg-primary/10 text-foreground rounded-lg p-4">
                 <p className="text-sm font-medium mb-2">Word Bank</p>
                 <Droppable droppableId="word-bank" direction="horizontal">
                   {(provided) => (
@@ -646,7 +646,7 @@ export function FillInTheBlank({
                               {...provided.dragHandleProps}
                               style={provided.draggableProps.style as React.CSSProperties}
                               aria-label={`Assign "${item.text}" to a blank. Press Enter to select, then arrow keys to choose a blank, Enter again to confirm.`}
-                              className={`px-3 py-1 bg-white border border-gray-300 rounded cursor-move focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+                              className={`px-3 py-1 bg-card text-foreground border border-current/50 rounded cursor-move focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
                                 snapshot.isDragging ? "shadow-lg" : ""
                               }`}
                             >
@@ -677,12 +677,12 @@ export function FillInTheBlank({
                           ref={provided.innerRef}
                           {...provided.droppableProps}
                           aria-label={`Blank ${part.blankId}. Drop zone for draggable items.`}
-                          className={`inline-block px-2 py-1 rounded border mx-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+                          className={`inline-block px-2 py-1 rounded border mx-1 text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
                             snapshot.isDraggingOver
-                              ? "bg-blue-200 border-blue-400"
+                              ? "bg-primary/25 border-primary"
                               : answer
-                                ? "bg-blue-100 border-blue-300"
-                                : "bg-gray-50 border-gray-300 border-dashed"
+                                ? "bg-primary/15 border-primary"
+                                : "bg-card border-current/50 border-dashed"
                           }`}
                         >
                           {answer || "____"}
@@ -692,7 +692,7 @@ export function FillInTheBlank({
                               disabled={state.submitted}
                               onClick={() => handleClearWordBank(part.blankId!)}
                               aria-label={`Remove ${answer} from blank ${part.blankId}`}
-                              className="ml-1 text-xs text-gray-500 hover:text-red-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                              className="ml-1 text-sm text-foreground hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                             >
                               ×
                             </button>
@@ -734,10 +734,10 @@ export function FillInTheBlank({
               return (
                 <span
                   key={index}
-                  className={`inline-block px-2 py-1 rounded border mx-1 ${
+                  className={`inline-block px-2 py-1 rounded border mx-1 text-foreground ${
                     answer
-                      ? "bg-blue-100 border-blue-300"
-                      : "bg-gray-50 border-gray-300 border-dashed"
+                      ? "bg-primary/15 border-primary"
+                      : "bg-card border-current/50 border-dashed"
                   }`}
                 >
                   {answer || "____"}

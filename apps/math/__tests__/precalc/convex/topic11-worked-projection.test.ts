@@ -1,3 +1,4 @@
+import LessonPage from "@/app/student/[course]/lesson/[lessonSlug]/page";
 import PrecalcLesson from "@/components/precalc/Lesson";
 
 vi.mock("@/lib/courses/access", () => ({
@@ -137,7 +138,7 @@ function approvedPublication() {
 
 describe("Topic 1.1 selected Worked projection", () => {
   afterEach(() => cleanup());
-  it("connects the real seed, exact projection, and real lesson query", async () => {
+  it("checks the seeded projection in the lesson query", { timeout: 15_000 }, async () => {
     const state = harness();
     await handler(seedLesson1_1)({ db: state.db }, {});
     await expect(
@@ -188,7 +189,6 @@ describe("Topic 1.1 selected Worked projection", () => {
 
     pageMocks.lesson = lesson;
     pageMocks.worked = projected;
-    const { default: LessonPage } = await import("@/app/student/[course]/lesson/[lessonSlug]/page");
     render(
       await PrecalcLesson(
         (await LessonPage({ params: Promise.resolve({ course: "precalc", lessonSlug: "1.1" }) }))

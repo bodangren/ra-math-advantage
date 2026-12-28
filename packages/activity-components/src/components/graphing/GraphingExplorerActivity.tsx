@@ -105,8 +105,8 @@ function QuadraticFeatureForm({
             id="im3-pilot-vertex-x"
             data-testid="im3-pilot-vertex-x"
             className="block w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
-            inputMode="decimal"
             type="number"
+            step="any"
             value={vertexX}
             onChange={(event) => setVertexX(event.target.value)}
           />
@@ -117,8 +117,8 @@ function QuadraticFeatureForm({
             id="im3-pilot-vertex-y"
             data-testid="im3-pilot-vertex-y"
             className="block w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
-            inputMode="decimal"
             type="number"
+            step="any"
             value={vertexY}
             onChange={(event) => setVertexY(event.target.value)}
           />
@@ -145,8 +145,8 @@ function QuadraticFeatureForm({
             id="im3-pilot-y-intercept"
             data-testid="im3-pilot-y-intercept"
             className="block w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
-            inputMode="decimal"
             type="number"
+            step="any"
             value={yIntercept}
             onChange={(event) => setYIntercept(event.target.value)}
           />
@@ -1183,7 +1183,6 @@ export function GraphingExplorerActivity({
             <input
               id={`${fieldPrefix}-maximum`}
               className="block w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
-              inputMode="decimal"
               step="any"
               type="number"
               value={maximumAnswer}
@@ -1331,7 +1330,6 @@ export function GraphingExplorerActivity({
             <input
               id={`${fieldPrefix}-boundary`}
               className="block w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
-              inputMode="decimal"
               step="any"
               type="number"
               value={rangeBoundary}

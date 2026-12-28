@@ -148,7 +148,13 @@ export function GraphAverageRateChoiceActivity({
                 stroke="currentColor"
                 opacity="0.5"
               />
-              <text x={left - 7} y={yScale(value) + 4} textAnchor="end" fill="currentColor">
+              <text
+                x={left - 7}
+                y={yScale(value) + (value === rangeEnd ? 0 : 4)}
+                fontSize={12}
+                textAnchor="end"
+                fill="currentColor"
+              >
                 {value}
               </text>
             </g>
@@ -177,7 +183,7 @@ export function GraphAverageRateChoiceActivity({
         <text x={graphWidth - right} y={graphHeight - 8} textAnchor="end" fill="currentColor">
           {props.xLabel}
         </text>
-        <text x={12} y={top} textAnchor="middle" fill="currentColor">
+        <text x={left + 6} y={top} textAnchor="start" fill="currentColor">
           {props.yLabel}
         </text>
       </svg>

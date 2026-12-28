@@ -183,9 +183,16 @@ describe("PolynomialDegreeLeadingCoefficientActivity", () => {
       c_leading_coefficient: "-1",
     };
     for (const [partId, rawAnswer] of Object.entries(rawAnswers)) {
-      fireEvent.change(screen.getByRole("textbox", { name: partId.replace(/_/g, " ") }), {
-        target: { value: rawAnswer },
-      });
+      const field = screen.getByRole("textbox", { name: partId.replace(/_/g, " ") });
+      if (partId.endsWith("_degree")) {
+        expect(field.getAttribute("inputmode")).toBe("numeric");
+      } else {
+        expect(field.getAttribute("inputmode")).toBe("text");
+        expect(field.getAttribute("autocapitalize")).toBe("none");
+        expect(field.getAttribute("autocorrect")).toBe("off");
+        expect(field.getAttribute("spellcheck")).toBe("false");
+      }
+      fireEvent.change(field, { target: { value: rawAnswer } });
     }
     expect(submit.disabled).toBe(false);
     fireEvent.click(submit);

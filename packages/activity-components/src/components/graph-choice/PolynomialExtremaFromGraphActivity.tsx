@@ -228,7 +228,10 @@ export function PolynomialExtremaFromGraphActivity({
                     className={practiceInput}
                     id={`${instanceId}-${partId}`}
                     type="text"
-                    inputMode="decimal"
+                    inputMode="text"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
                     value={answers[partId]}
                     onChange={(event) =>
                       setAnswers((current) => ({

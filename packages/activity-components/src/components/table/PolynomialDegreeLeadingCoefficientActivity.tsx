@@ -173,7 +173,7 @@ export function PolynomialDegreeLeadingCoefficientActivity({
                   className={practiceInput}
                   id={`${instanceId}-${item.id}-degree`}
                   type="text"
-                  inputMode="decimal"
+                  inputMode="numeric"
                   value={answers[`${item.id}_degree` as PartId]}
                   onChange={(event) =>
                     setAnswers((current) => ({
@@ -189,7 +189,10 @@ export function PolynomialDegreeLeadingCoefficientActivity({
                   className={practiceInput}
                   id={`${instanceId}-${item.id}-leading-coefficient`}
                   type="text"
-                  inputMode="decimal"
+                  inputMode="text"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
                   value={answers[`${item.id}_leading_coefficient` as PartId]}
                   onChange={(event) =>
                     setAnswers((current) => ({

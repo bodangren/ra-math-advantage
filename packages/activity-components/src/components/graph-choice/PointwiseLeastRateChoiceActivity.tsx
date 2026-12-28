@@ -78,9 +78,9 @@ export function PointwiseLeastRateChoiceActivity({
   const graphPath = buildSmoothGraphPath(
     props.graphPoints.map((point) => ({ x: xScale(point.x), y: yScale(point.y) })),
   );
-  const xTickValues = [
-    ...new Set([domainStart, ...props.labeledPoints.map((point) => point.x), domainEnd]),
-  ].sort((a, b) => a - b);
+  const xTickStep = Math.max(1, Math.ceil((domainEnd - domainStart) / 10));
+  const xTickValues = [];
+  for (let x = Math.ceil(domainStart); x <= domainEnd; x += xTickStep) xTickValues.push(x);
   const yTickStep = Math.max(1, Math.ceil((rangeEnd - rangeStart) / 6));
   const yTickValues = [rangeStart];
   for (let value = rangeStart + yTickStep; value < rangeEnd; value += yTickStep)
@@ -175,20 +175,24 @@ export function PointwiseLeastRateChoiceActivity({
         />
         <g data-testid="pointwise-labeled-points">
           {props.labeledPoints.map((point) => (
-            <text
-              key={point.id}
-              data-testid={`point-label-${point.label}`}
-              data-point-x={point.x}
-              data-point-y={point.y}
-              x={xScale(point.x)}
-              y={yScale(point.y)}
-              fill="currentColor"
-              fontWeight="700"
-              textAnchor="middle"
-              dominantBaseline="middle"
-            >
-              {point.label}
-            </text>
+            <g key={point.id}>
+              <circle cx={xScale(point.x)} cy={yScale(point.y)} r={3.5} fill="currentColor" />
+              <text
+                data-testid={`point-label-${point.label}`}
+                data-point-x={point.x}
+                data-point-y={point.y}
+                x={xScale(point.x)}
+                y={yScale(point.y) - 10}
+                fill="currentColor"
+                fontWeight="700"
+                textAnchor="middle"
+                paintOrder="stroke"
+                stroke="var(--background)"
+                strokeWidth="3"
+              >
+                {point.label}
+              </text>
+            </g>
           ))}
         </g>
         <text x={graphWidth - right} y={graphHeight - 8} textAnchor="end" fill="currentColor">

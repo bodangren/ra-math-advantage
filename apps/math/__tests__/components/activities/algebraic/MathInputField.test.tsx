@@ -17,6 +17,18 @@ describe("MathInputField", () => {
       expect(screen.getByLabelText("Enter expression")).toBeInTheDocument();
     });
 
+    it("requests a text keyboard that leaves variables and fraction signs unchanged", () => {
+      const onChange = vi.fn();
+      render(<MathInputField {...defaultProps} onChange={onChange} />);
+      const field = screen.getByRole("textbox");
+      expect(field).toHaveAttribute("inputmode", "text");
+      expect(field).toHaveAttribute("autocapitalize", "none");
+      expect(field).toHaveAttribute("autocorrect", "off");
+      expect(field).toHaveAttribute("spellcheck", "false");
+      fireEvent.change(field, { target: { value: "x-1/2" } });
+      expect(onChange).toHaveBeenCalledWith("x-1/2");
+    });
+
     it("links the format help to each input, even when the labels match", async () => {
       const user = userEvent.setup();
       render(

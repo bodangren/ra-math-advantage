@@ -71,6 +71,7 @@ export function GraphingCanvas({
   onAnnounce,
   polylines = [],
 }: GraphingCanvasProps & { polylines?: CanvasPolyline[] }) {
+  const frameRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const clipId = useId().replaceAll(":", "");
   const [canvasSize, setCanvasSize] = useState({ width, height });
@@ -96,18 +97,13 @@ export function GraphingCanvas({
   }, []);
 
   useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame) return;
     const resizeObserver = new ResizeObserver(() => {
-      if (svgRef.current) {
-        const rect = svgRef.current.getBoundingClientRect();
-        if (rect.width > 0 && rect.height > 0) {
-          setCanvasSize({ width: rect.width, height: rect.height });
-        }
-      }
+      const { width, height } = frame.getBoundingClientRect();
+      if (width > 0 && height > 0) setCanvasSize({ width, height });
     });
-
-    if (svgRef.current) {
-      resizeObserver.observe(svgRef.current);
-    }
+    resizeObserver.observe(frame);
 
     return () => resizeObserver.disconnect();
   }, []);
@@ -603,7 +599,16 @@ export function GraphingCanvas({
   };
 
   return (
-    <div style={{ width: "100%", maxWidth: "800px", margin: "0 auto" }}>
+    <div
+      ref={frameRef}
+      style={{
+        width: "100%",
+        maxWidth: "800px",
+        height: "400px",
+        maxHeight: "70vh",
+        margin: "0 auto",
+      }}
+    >
       <div id="graphing-instructions" className="sr-only">
         {readonly
           ? "This is a completed coordinate graph."
@@ -625,9 +630,9 @@ export function GraphingCanvas({
         viewBox={`0 0 ${canvasSize.width} ${canvasSize.height}`}
         style={{
           width: "100%",
-          minHeight: "400px",
+          display: "block",
           backgroundColor: "#ffffff",
-          touchAction: "none",
+          touchAction: readonly ? undefined : "manipulation",
         }}
         onClick={handleClick}
         onFocus={() => setIsFocused(true)}

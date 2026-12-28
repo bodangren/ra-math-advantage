@@ -183,30 +183,21 @@ export function ComprehensionQuiz({
   const renderQuestion = (question: Question) => {
     switch (question.type) {
       case "multiple_choice":
-        return (
-          <MultipleChoiceQuestion
-            key={question.id}
-            question={question}
-            renderText={renderText}
-            selectedAnswer={state.answers[question.id] as string | undefined}
-            onAnswer={(answer) => handleAnswer(question.id, answer)}
-            disabled={disabled}
-            showCorrect={mode === "teaching"}
-            feedbackShown={state.feedbackShown[question.id]}
-          />
-        );
-
       case "true_false":
         return (
-          <TrueFalseQuestion
+          <ChoiceQuestion
             key={question.id}
             question={question}
             renderText={renderText}
-            selectedAnswer={state.answers[question.id] as string | undefined}
+            selectedAnswer={state.answers[question.id]}
             onAnswer={(answer) => handleAnswer(question.id, answer)}
             disabled={disabled}
             showCorrect={mode === "teaching"}
-            feedbackShown={state.feedbackShown[question.id]}
+            verdict={
+              reviewing || submitFeedback || state.feedbackShown[question.id]
+                ? isCurrentAnswerCorrect(question, state.answers[question.id] ?? "")
+                : undefined
+            }
           />
         );
 
@@ -454,147 +445,77 @@ interface QuestionProps {
   feedbackShown?: boolean;
 }
 
-/**
- * Render a multiple choice question with selectable options.
- * @param {QuestionProps} props - The question data and interaction handlers
- * @returns {React.JSX.Element} The multiple choice question component JSX
- */
-function MultipleChoiceQuestion({
-  question,
-  renderText,
-  selectedAnswer,
-  onAnswer,
-  disabled,
-  showCorrect,
-}: QuestionProps) {
-  const promptId = `mcq-prompt-${question.id}`;
-  return (
-    <div
-      className="space-y-3"
-      role="radiogroup"
-      aria-label={renderText ? question.prompt : undefined}
-      aria-labelledby={renderText ? undefined : promptId}
-    >
-      <p id={promptId} className="font-medium">
-        {renderText ? renderText(question.prompt) : question.prompt}
-      </p>
-      <div className="space-y-2">
-        {question.options?.map((option, i) => {
-          const isCorrect = option === question.correctAnswer;
-          const isSelected = selectedAnswer === option;
-          let className = "w-full p-3 text-left rounded-md border transition-colors ";
-
-          if (disabled && (showCorrect || !renderText)) {
-            className += isCorrect
-              ? "bg-green-100 border-green-500 "
-              : "bg-gray-50 border-gray-200 ";
-          } else {
-            className += isSelected
-              ? "bg-blue-100 border-blue-500 "
-              : "bg-white border-border hover:bg-gray-50 ";
-          }
-
-          const labelText = showCorrect && isCorrect ? `${option} (Correct)` : option;
-
-          return (
-            <div
-              key={i}
-              role="radio"
-              tabIndex={disabled ? -1 : 0}
-              aria-checked={isSelected}
-              aria-disabled={disabled || undefined}
-              aria-label={labelText}
-              onClick={() => !disabled && onAnswer(option)}
-              onKeyDown={(e) => {
-                if (disabled) return;
-                if (e.key === " " || e.key === "Enter") {
-                  e.preventDefault();
-                  onAnswer(option);
-                }
-              }}
-              className={className}
-            >
-              <span className="mr-2">{renderText ? renderText(option) : option}</span>
-              {showCorrect && isCorrect && (
-                <span className="text-green-600 text-sm">(Correct)</span>
-              )}
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
+function choiceColors(selected: boolean, correct?: boolean) {
+  if (correct === true) return "bg-emerald-500/15 border-emerald-600";
+  if (correct === false) return "bg-red-500/15 border-red-600";
+  return selected
+    ? "bg-primary/15 border-primary"
+    : "bg-card border-current/50 hover:bg-primary/10";
 }
 
-/**
- * Render a true/false question with two options.
- * @param {QuestionProps} props - The question data and interaction handlers
- * @returns {React.JSX.Element} The true/false question component JSX
- */
-function TrueFalseQuestion({
+function ChoiceQuestion({
   question,
   renderText,
   selectedAnswer,
   onAnswer,
   disabled,
   showCorrect,
-}: QuestionProps) {
-  const promptId = `tf-prompt-${question.id}`;
+  verdict,
+}: QuestionProps & { verdict?: boolean }) {
+  const name = React.useId();
   return (
-    <div
-      className="space-y-3"
-      role="radiogroup"
+    <fieldset
+      className="min-w-0 flex-1 space-y-3"
       aria-label={renderText ? question.prompt : undefined}
-      aria-labelledby={renderText ? undefined : promptId}
     >
-      <p id={promptId} className="font-medium">
+      <legend className="font-medium">
         {renderText ? renderText(question.prompt) : question.prompt}
-      </p>
-      <div className="flex gap-4">
+      </legend>
+      <div className={question.type === "true_false" ? "flex flex-wrap gap-4" : "space-y-2"}>
         {question.options?.map((option, i) => {
-          const isCorrect = option === question.correctAnswer;
-          const isSelected = selectedAnswer === option;
-          let className = "px-6 py-3 rounded-md border transition-colors ";
-
-          if (disabled && (showCorrect || !renderText)) {
-            className += isCorrect
-              ? "bg-green-100 border-green-500 "
-              : "bg-gray-50 border-gray-200 ";
-          } else {
-            className += isSelected
-              ? "bg-blue-100 border-blue-500 "
-              : "bg-white border-border hover:bg-gray-50 ";
-          }
-
-          const labelText = showCorrect && isCorrect ? `${option} (Correct)` : option;
-
+          const selected = selectedAnswer === option;
+          const solution = showCorrect && option === question.correctAnswer;
+          const result = solution ? true : selected ? verdict : undefined;
           return (
-            <div
+            <label
               key={i}
-              role="radio"
-              tabIndex={disabled ? -1 : 0}
-              aria-checked={isSelected}
-              aria-disabled={disabled || undefined}
-              aria-label={labelText}
-              onClick={() => !disabled && onAnswer(option)}
-              onKeyDown={(e) => {
-                if (disabled) return;
-                if (e.key === " " || e.key === "Enter") {
-                  e.preventDefault();
-                  onAnswer(option);
-                }
-              }}
-              className={className}
+              className={`flex min-h-11 items-center gap-2 rounded-md border px-3 py-2 text-foreground focus-within:outline-2 focus-within:outline-offset-2 ${choiceColors(selected, result)} ${disabled ? "" : "cursor-pointer"}`}
             >
-              {renderText ? renderText(option) : option}
-              {showCorrect && isCorrect && (
-                <span className="text-green-600 text-sm ml-2">(Correct)</span>
+              <input
+                type="radio"
+                name={name}
+                value={option}
+                aria-label={solution ? `${option} (Correct)` : option}
+                checked={selected}
+                disabled={disabled}
+                onChange={() => onAnswer(option)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") {
+                    event.preventDefault();
+                    onAnswer(option);
+                  }
+                }}
+              />
+              <span className="min-w-0 [overflow-wrap:anywhere]">
+                {renderText ? renderText(option) : option}
+              </span>
+              {solution ? (
+                <span className="text-sm">(Correct)</span>
+              ) : (
+                result !== undefined && (
+                  <span
+                    aria-hidden="true"
+                    className={`ml-auto grid size-6 shrink-0 place-items-center rounded-full font-bold text-white ${result ? "bg-emerald-800" : "bg-red-800"}`}
+                  >
+                    {result ? "✓" : "✕"}
+                  </span>
+                )
               )}
-            </div>
+            </label>
           );
         })}
       </div>
-    </div>
+    </fieldset>
   );
 }
 
@@ -663,18 +584,7 @@ function SelectAllQuestion({
           const isCorrect =
             Array.isArray(question.correctAnswer) && question.correctAnswer.includes(option);
 
-          let className =
-            "w-full min-h-11 text-slate-900 p-3 text-left rounded-md border transition-colors ";
-
-          if (showCorrect) {
-            className += isCorrect
-              ? "bg-green-100 border-green-500 "
-              : "bg-gray-50 border-gray-200 ";
-          } else {
-            className += isSelected
-              ? "bg-blue-100 border-blue-500 "
-              : "bg-white border-border hover:bg-gray-50 ";
-          }
+          const className = `w-full min-h-11 p-3 text-left rounded-md border text-foreground ${choiceColors(isSelected, showCorrect && isCorrect ? true : undefined)}`;
 
           return (
             <button
@@ -692,9 +602,7 @@ function SelectAllQuestion({
             >
               <span className="mr-2">{isSelected ? "☑" : "☐"}</span>
               {renderText ? renderText(option) : option}
-              {showCorrect && isCorrect && (
-                <span className="text-green-600 text-sm ml-2">(Correct)</span>
-              )}
+              {showCorrect && isCorrect && <span className="text-sm ml-2">(Correct)</span>}
             </button>
           );
         })}

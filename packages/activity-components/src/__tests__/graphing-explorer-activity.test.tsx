@@ -14,6 +14,31 @@ vi.mock("../components/graphing/GraphingExplorer", () => ({
 import { GraphingExplorerActivity } from "../components/graphing/GraphingExplorerActivity";
 
 describe("GraphingExplorerActivity response variants", () => {
+  it.each([
+    ["quadratic_features", ["Vertex x", "Vertex y", "Y-intercept"]],
+    ["maximum_value", ["Maximum value"]],
+    ["domain_range", ["Range boundary"]],
+  ] as const)(
+    "accepts signed decimal input for %s without a decimal-only keyboard",
+    (variant, labels) => {
+      render(
+        <GraphingExplorerActivity
+          activityId="graphing:signed"
+          mode="practice"
+          equation="y = -x^2 - 1.5"
+          responseVariant={variant}
+        />,
+      );
+      for (const name of labels) {
+        const field = screen.getByRole("spinbutton", { name }) as HTMLInputElement;
+        expect(field.inputMode).not.toBe("decimal");
+        fireEvent.change(field, { target: { value: "-1.5" } });
+        expect(field.valueAsNumber).toBe(-1.5);
+        expect(field.checkValidity()).toBe(true);
+      }
+    },
+  );
+
   it("renders the quadratic-feature response form only when requested", () => {
     const { container, rerender } = render(
       <GraphingExplorerActivity

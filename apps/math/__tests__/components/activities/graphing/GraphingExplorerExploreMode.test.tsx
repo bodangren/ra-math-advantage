@@ -95,7 +95,7 @@ describe("GraphingExplorer - explore mode", () => {
 
     it("displays current coefficient values", () => {
       const { container } = render(<GraphingExplorer {...defaultExploreProps} />);
-      const spans = container.querySelectorAll("span.text-blue-600");
+      const spans = container.querySelectorAll("label > span.font-mono");
       expect(spans[0]).toHaveTextContent("1.0");
       expect(spans[1]).toHaveTextContent("0.0");
       expect(spans[2]).toHaveTextContent("0.0");
@@ -128,7 +128,7 @@ describe("GraphingExplorer - explore mode", () => {
       fireEvent.change(sliders[0], { target: { value: "3" } });
       const resetButton = screen.getByRole("button", { name: /reset/i });
       fireEvent.click(resetButton);
-      const spans = container.querySelectorAll("span.text-blue-600");
+      const spans = container.querySelectorAll("label > span.font-mono");
       expect(spans[0]).toHaveTextContent("1.0");
     });
   });
@@ -168,7 +168,7 @@ describe("GraphingExplorer - explore mode", () => {
       const { container } = render(
         <GraphingExplorer {...defaultExploreProps} sliderDefaults={{ a: 2, b: -3, c: 1 }} />,
       );
-      const spans = container.querySelectorAll("span.text-blue-600");
+      const spans = container.querySelectorAll("label > span.font-mono");
       expect(spans[0]).toHaveTextContent("2.0");
       expect(spans[1]).toHaveTextContent("-3.0");
       expect(spans[2]).toHaveTextContent("1.0");
