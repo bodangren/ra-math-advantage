@@ -17,6 +17,7 @@ import type * as component_approvals from "../component_approvals.js";
 import type * as dashboardHelpers from "../dashboardHelpers.js";
 import type * as learningEvidence from "../learningEvidence.js";
 import type * as loginRateLimits from "../loginRateLimits.js";
+import type * as passwords from "../passwords.js";
 import type * as practice_submission from "../practice_submission.js";
 import type * as public_ from "../public.js";
 import type * as rateLimits from "../rateLimits.js";
@@ -48,6 +49,7 @@ declare const fullApi: ApiFromModules<{
   dashboardHelpers: typeof dashboardHelpers;
   learningEvidence: typeof learningEvidence;
   loginRateLimits: typeof loginRateLimits;
+  passwords: typeof passwords;
   practice_submission: typeof practice_submission;
   public: typeof public_;
   rateLimits: typeof rateLimits;

@@ -2,7 +2,8 @@ import { z } from "zod";
 
 import { PASSWORD_HASH_ITERATIONS } from "@/lib/auth/constants";
 import { requireActiveRequestSessionClaims } from "@/lib/auth/server";
-import { generatePasswordSalt, hashPassword, verifyPassword } from "@/lib/auth/session";
+import { hashPassword, verifyPassword } from "@/lib/auth/passwords";
+import { generatePasswordSalt } from "@/lib/auth/session";
 import { getPasswordRequirementText, validatePasswordForRole } from "@/lib/auth/password-policy";
 import { fetchInternalMutation, fetchInternalQuery, internal } from "@/lib/convex/server";
 import type { Id } from "@/convex/_generated/dataModel";

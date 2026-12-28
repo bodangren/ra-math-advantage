@@ -22,8 +22,10 @@ vi.mock("@/lib/convex/server", () => ({
 }));
 
 vi.mock("@/lib/auth/session", () => ({
-  verifyPassword: mockVerifyPassword,
   signSessionToken: mockSignSessionToken,
+}));
+vi.mock("@/lib/auth/passwords", () => ({
+  verifyPassword: mockVerifyPassword,
 }));
 
 vi.mock("next/headers", () => ({
@@ -50,6 +52,21 @@ describe("POST /api/auth/login", () => {
       remaining: 4,
       windowExpiresAt: Date.now() + 15 * 60 * 1000,
     });
+  });
+
+  it("rejects existing demo accounts in production before checking credentials", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    try {
+      for (const username of ["demo_teacher", " demo_student ", "DEMO_ADMIN"]) {
+        const response = await POST(buildRequest({ username, password: crypto.randomUUID() }));
+        expect(response.status).toBe(401);
+      }
+      expect(mockFetchInternalMutation).not.toHaveBeenCalled();
+      expect(mockFetchInternalQuery).not.toHaveBeenCalled();
+      expect(mockCookieSet).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it("returns 400 for invalid request body", async () => {

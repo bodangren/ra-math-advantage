@@ -3,7 +3,8 @@ import { NextResponse } from "next/server";
 import { PASSWORD_HASH_ITERATIONS } from "@/lib/auth/constants";
 import { isDemoProvisioningEnabled } from "@/lib/auth/demo-provisioning";
 import { requireAdminRequestClaims } from "@/lib/auth/server";
-import { generatePasswordSalt, hashPassword } from "@/lib/auth/session";
+import { hashPassword } from "@/lib/auth/passwords";
+import { generatePasswordSalt } from "@/lib/auth/session";
 import { fetchInternalMutation, internal } from "@/lib/convex/server";
 
 /**

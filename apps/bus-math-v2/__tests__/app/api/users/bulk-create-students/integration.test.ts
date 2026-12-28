@@ -3,6 +3,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mockGetRequestSessionClaims = vi.fn();
 const mockRequireActiveTeacherRequestClaims = vi.fn();
 const mockFetchInternalMutation = vi.fn();
+const mockAction = vi.fn();
+vi.mock("@math-platform/core-convex", () => ({
+  getInternalConvexClient: async () => ({ action: mockAction }),
+}));
 
 vi.mock("@/lib/auth/server", () => ({
   getRequestSessionClaims: mockGetRequestSessionClaims,
@@ -31,6 +35,7 @@ function makeRequest(body: unknown) {
 describe("POST /api/users/bulk-create-students (Integration)", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mockAction.mockImplementation(async (_, { inputs }) => inputs.map(() => crypto.randomUUID()));
     mockGetRequestSessionClaims.mockResolvedValue({
       sub: "teacher-1",
       username: "teacher",
@@ -83,6 +88,8 @@ describe("POST /api/users/bulk-create-students (Integration)", () => {
     const json = await response.json();
 
     expect(response.status).toBe(201);
+    expect(mockAction).toHaveBeenCalledTimes(1);
+    expect(mockAction.mock.calls[0][1].inputs.length).toBe(30);
     expect(json.totalCreated).toBe(30);
     expect(json.students).toHaveLength(30);
     expect(new Set(json.students.map((s: { username: string }) => s.username)).size).toBe(30);

@@ -2,7 +2,8 @@ import { z } from "zod";
 
 import { PASSWORD_HASH_ITERATIONS } from "@/lib/auth/constants";
 import { requireActiveTeacherRequestClaims } from "@/lib/auth/server";
-import { generatePasswordSalt, generateRandomPassword, hashPassword } from "@/lib/auth/session";
+import { hashPassword } from "@/lib/auth/passwords";
+import { generatePasswordSalt, generateRandomPassword } from "@/lib/auth/session";
 import { fetchInternalMutation, internal } from "@/lib/convex/server";
 import { getTeacherProfileId } from "@/lib/teacher/student-accounts";
 import type { Id } from "@/convex/_generated/dataModel";

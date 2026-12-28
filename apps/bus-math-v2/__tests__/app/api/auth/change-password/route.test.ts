@@ -35,6 +35,8 @@ vi.mock("@/lib/convex/server", () => ({
 
 vi.mock("@/lib/auth/session", () => ({
   generatePasswordSalt: mockGeneratePasswordSalt,
+}));
+vi.mock("@/lib/auth/passwords", () => ({
   hashPassword: mockHashPassword,
   verifyPassword: mockVerifyPassword,
 }));

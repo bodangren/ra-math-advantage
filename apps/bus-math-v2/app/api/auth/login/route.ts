@@ -6,8 +6,10 @@ import {
   SESSION_TTL_SECONDS,
   getAuthJwtSecret,
 } from "@/lib/auth/constants";
+import { isDemoProvisioningEnabled } from "@/lib/auth/demo-provisioning";
 import { hashIpAddress } from "@/lib/auth/ip-hash";
-import { signSessionToken, verifyPassword } from "@/lib/auth/session";
+import { verifyPassword } from "@/lib/auth/passwords";
+import { signSessionToken } from "@/lib/auth/session";
 import { fetchInternalMutation, fetchInternalQuery, internal } from "@/lib/convex/server";
 
 /**
@@ -67,6 +69,10 @@ export async function POST(request: Request) {
 
   if (password.length > 255) {
     return NextResponse.json({ error: "Password is too long" }, { status: 400 });
+  }
+
+  if (!isDemoProvisioningEnabled() && /^demo_(admin|teacher|student)$/i.test(username)) {
+    return NextResponse.json({ error: "Invalid login credentials" }, { status: 401 });
   }
 
   const attempt = { ipHash: hashIpAddress(getClientIp(request)), attemptId: crypto.randomUUID() };

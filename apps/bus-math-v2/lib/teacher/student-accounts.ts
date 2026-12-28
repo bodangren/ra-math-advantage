@@ -1,7 +1,8 @@
 import { z } from "zod";
 import type { Id } from "@/convex/_generated/dataModel";
 import { PASSWORD_HASH_ITERATIONS } from "@/lib/auth/constants";
-import { generatePasswordSalt, generateRandomPassword, hashPassword } from "@/lib/auth/session";
+import { generatePasswordSalt, generateRandomPassword } from "@/lib/auth/session";
+import { hashPasswords } from "@/lib/auth/passwords";
 
 interface TeacherClaimsLike {
   role: string;
@@ -82,24 +83,21 @@ export function getTeacherProfileId(claims: TeacherClaimsLike): Id<"profiles"> {
 export async function prepareStudentAccounts(
   students: StudentAccountRequest[],
 ): Promise<PreparedStudentAccount[]> {
-  return Promise.all(
-    students.map(async (student) => {
-      const password = generateRandomPassword(12);
-      const passwordSalt = generatePasswordSalt();
-      const passwordHash = await hashPassword(password, passwordSalt, PASSWORD_HASH_ITERATIONS);
-
-      return {
-        firstName: student.firstName,
-        lastName: student.lastName,
-        displayName: student.displayName,
-        preferredUsername: student.username,
-        password,
-        passwordHash,
-        passwordSalt,
-        passwordHashIterations: PASSWORD_HASH_ITERATIONS,
-      };
-    }),
-  );
+  const inputs = students.map(() => ({
+    password: generateRandomPassword(12),
+    salt: generatePasswordSalt(),
+  }));
+  const hashes = await hashPasswords(inputs);
+  return students.map((student, index) => ({
+    firstName: student.firstName,
+    lastName: student.lastName,
+    displayName: student.displayName,
+    preferredUsername: student.username,
+    password: inputs[index].password,
+    passwordHash: hashes[index],
+    passwordSalt: inputs[index].salt,
+    passwordHashIterations: PASSWORD_HASH_ITERATIONS,
+  }));
 }
 
 /**

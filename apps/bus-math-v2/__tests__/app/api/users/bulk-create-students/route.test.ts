@@ -9,6 +9,11 @@ vi.mock("@/lib/auth/server", () => ({
   requireActiveTeacherRequestClaims: mockRequireActiveTeacherRequestClaims,
 }));
 
+vi.mock("@/lib/auth/passwords", () => ({
+  hashPassword: async () => "test-result",
+  hashPasswords: async (inputs: unknown[]) => inputs.map((_, i) => "test-result-" + i),
+}));
+
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalMutation: mockFetchInternalMutation,
   internal: {
