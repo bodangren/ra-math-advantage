@@ -6529,3 +6529,15 @@ See the [four-course browser checks](../math-pilot-fastlane_20261126/evidence.md
 - For AP Precalculus, review the regular Independent attempt. A correct answer in Guided practice or on Form B keeps the earlier Independent check visible. A correct regular answer clears that check. Keep all scores separate.
 
 See the [test results](../math-pilot-fastlane_20261126/evidence.md#direct-entry-and-practice-review-on-28-december).
+
+### Compare strands for the same students on 28 December
+
+1. Open **Student progress** in the [private report](../../../outputs/hs-curriculum-review.html). Check one student at a time. In IM1 and IM2, check the attempt number. **Later attempt** indicates that the student answered the checkpoint again. A missing earlier row can hide a hint or solution.
+2. For AP Precalculus, open the student's written responses. Select **Export**. Select **All valid grades on this page** to copy two or more grades. Enter the temporary review key after you select the rows. Repeat for another page if necessary. Check both dates on each row. Keep AP work separate from the Integrated Math test records.
+3. In **Score comparison**, select **Match dated records**. Select one Integrated Math course and a point score. Check the [required fields](#match-dated-records-in-the-local-report). Include multiple strands in the scope. Use the same standards for all students.
+4. Review the latest mastery decisions before the test. Include related decisions for the whole standard and its parts. Select **Exclude tests with an unresolved mastery warning** if you cannot verify a flagged mastery decision. Recalculate. The report excludes that student's entire test from the group. It keeps the individual record visible. A warning resolved before the test does not exclude the student.
+5. Read each strand result with its sample size. The report pairs each student's percentage of mastered standards in that strand with the selected test score. It uses the same students for every strand. Narrowing the scope can admit more students.
+
+The report requires at least three pairs and variation in both measures to calculate Pearson's correlation coefficient. A constant overall percentage can hide variation in the separate strands. A range supplies no point score. A correlation does not measure student growth or establish mastery.
+
+See the [local checks](../math-pilot-fastlane_20261126/evidence.md#teacher-reports-and-matched-strands-on-28-december).

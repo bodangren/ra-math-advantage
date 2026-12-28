@@ -1127,3 +1127,26 @@ The local build used a synthetic production target. These checks do not verify t
 - AP Precalculus Topic 1.5. The test submitted three student answers through the local app. The teacher opened the gradebook. The regular 0/1 kept its earlier check after a Form B score of 1/1. A regular 1/1 cleared the check. All three scores remained visible.
 
 The checks used the proposed site name and a synthetic production target. No public site or school data was used. The school deployment, live checks and graph approvals remain open.
+
+### Teacher reports and matched strands on 28 December
+
+| Report | Check |
+|---|---|
+| IM1 and IM2 | The teacher history separates a first correct answer from a correction. The downloaded file uses the attempt number. The file does not assume that missing work was correct or that the student saw a solution. |
+| AP Precalculus | The teacher can copy the valid written grades on one page for one student. The report retains both dates, the earned score, the possible score and any current recommendation. The temporary key clears on a selection, page or student change. |
+| MAP Growth | The teacher can exclude a test when the latest decision on a related standard or part still requires a mastery check. Each test has one result. Reasons for exclusion can overlap. The report keeps the student record visible. It never restores a superseded decision. |
+| Common Core strands | The comparison keeps the same students in each strand. It uses each student's percentage of mastered standards in that strand. Missing decisions and scores exclude the student from every strand in that comparison. The report does not calculate a correlation for score ranges. |
+
+**Local verification**
+
+The focused tests first reproduced the missing controls and labels. In the isolated copy, 480 app tests passed in 34 suites. The selected files had 85.71% line coverage. The two changed components had 100% line coverage. All 52 focused report tests passed in Chrome. The report tests covered 12 instructional areas and three course totals. Formatting, lint, type checks, the build, release markers and repository checks passed. The local Worker passed 54 return paths. The report returned 401 without sign-in.
+
+With synthetic scores for three matched students, the overall percentage was constant. The report withheld the overall correlation. The Algebra and Functions coefficients were +0.866 and −0.866 for the same students on each course test. A fourth student had no Functions decision. Selecting Algebra alone included that student and changed the coefficient to +0.258. This example checks the calculation. It gives no estimate for a school.
+
+**Signed-in Chromium checks**
+
+- A student completed the earlier step, retry and original checkpoint in IM1 Lessons 5.3 and 14.3 and IM2 Lesson 11.2. The teacher exported the IM1 Module 5 and IM2 Module 11 histories. Each module retained both attempts in the downloaded report. Neither correction awarded mastery.
+- In the downloaded report, the IM3 comparison excluded one unresolved case on request. The same three students remained for both strands. The display fit a 390-pixel screen. The print view included both coefficients and omitted student keys.
+- The AP Precalculus test used the local student and teacher interfaces to save and grade two Topic 1.1 responses. The teacher copied the two rows together. The report retained the Guided score of 2/2 and Independent score of 1.5/2, the original dates, the grade dates and the recommendation. Changing the selection cleared the key.
+
+The checks used the local app and synthetic records. The school deployment and matched school comparison remain open. The isolated test logs are in `/tmp/hs-review.HYJ8fm`. See `report575`, `g577test`, `pw575-576`, `ts577`, `f577`, `l577`, `b577.log`, `s577.log`, `d577` and `worker577.log`.

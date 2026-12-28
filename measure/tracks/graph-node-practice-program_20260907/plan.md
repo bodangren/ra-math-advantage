@@ -281,6 +281,10 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
   - [x] Keep fresh IM3 practice available after unrelated work. Use the latest eligible exercise. Stop on an error in that exercise. `e011ff265`
   - [x] Keep the AP Precalculus teacher check after successful alternate practice. Show both scores until the student passes the regular Independent check. `3bae8de5d`
   - [x] Open IM3 skill practice from My skills. Link recent errors to the exact question. Keep practice results separate from readiness and mastery. `5f7629a11`
+  - [x] Distinguish a correct first checkpoint from a later correct answer in IM1 and IM2. Show the difference in the teacher view and the private report. Keep the score and dates. `355da65c6`
+  - [x] Let teachers exclude unresolved mastery concerns from matched MAP Growth results. Recalculate correlations and strand totals for the same students. Keep each decision visible for review. `ae6436444`
+  - [x] Copy the valid AP Precalculus written grade rows for one student on the current page in one action. Keep the option to copy one response. `f714de455`
+  - [x] Compare each Common Core strand with the selected point score for the same matched group. Keep range results, missing values and small groups separate. `be69b3c29`
   - [x] Enable the teacher strand and Common Core filters when the page can apply the first selection. Check the visible attempts and the export after reload. `9dff7f41a`
   - [x] Enable **Mark Complete** and **Skip** when the page can save the click. Verify the first action on three lessons. `152aab05a`
   - [x] Compare plotted points with table values and vertical asymptotes in Guided practice. Keep server grading separate. `3bd1ad0ae`
