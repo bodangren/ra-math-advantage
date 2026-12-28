@@ -1,12 +1,16 @@
 // @vitest-environment node
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { expect, it, vi } from "vitest";
-import worker from "../../pages/public/_worker.js";
+import worker from "../../cloudflare-pages/public/_worker.js";
 
 const site = "https://hsmath.reading-advantage.com";
 
+it("keeps Cloudflare Pages outside the framework's Pages Router directory", () => {
+  expect(existsSync("pages")).toBe(false);
+});
+
 it("binds the Pages site only to the private math Worker", () => {
-  expect(JSON.parse(readFileSync("pages/wrangler.json", "utf8"))).toEqual({
+  expect(JSON.parse(readFileSync("cloudflare-pages/wrangler.json", "utf8"))).toEqual({
     name: "ra-hsmath",
     pages_build_output_dir: "./public",
     compatibility_date: "2026-04-11",

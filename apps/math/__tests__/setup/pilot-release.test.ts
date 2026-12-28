@@ -74,7 +74,7 @@ it("uses the Sydney backend and only the private Worker for the approved school 
   }
 });
 it("allows only the approved Pages project and its single private Worker binding", () => {
-  const config = JSON.parse(readFileSync("pages/wrangler.json", "utf8"));
+  const config = JSON.parse(readFileSync("cloudflare-pages/wrangler.json", "utf8"));
   expect(() => checkPages(config)).not.toThrow();
   for (const change of [
     { name: "other" },

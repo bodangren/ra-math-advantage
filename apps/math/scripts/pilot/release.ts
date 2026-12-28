@@ -78,7 +78,7 @@ function* scripts(directory: string) {
 
 if (import.meta.main) {
   const target = productionTarget(process.env);
-  checkPages(JSON.parse(readFileSync("pages/wrangler.json", "utf8")));
+  checkPages(JSON.parse(readFileSync("cloudflare-pages/wrangler.json", "utf8")));
   const pointer = JSON.parse(readFileSync(".wrangler/deploy/config.json", "utf8"));
   if (resolve(".wrangler/deploy", pointer.configPath) !== resolve("dist/server/wrangler.json"))
     throw Error("Wrangler must use the checked server build.");

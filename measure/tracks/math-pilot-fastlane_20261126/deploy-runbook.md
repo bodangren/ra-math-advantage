@@ -58,6 +58,7 @@ Keep the same checkout, shell variables and build through the release.
 
 ```sh
 MATH_RELEASE=1 npm run build &&
+npm run typecheck &&
 node scripts/pilot/release.ts
 ```
 
@@ -172,7 +173,7 @@ Verify the binding and the 404 response at the default and preview addresses.
   pages_dir=$(mktemp -d)
   commit=$(git rev-parse HEAD)
   wrangler="$PWD/../../node_modules/.bin/wrangler"
-  cp -R pages/public pages/wrangler.json "$pages_dir/"
+  cp -R cloudflare-pages/public cloudflare-pages/wrangler.json "$pages_dir/"
   cd "$pages_dir"
   "$wrangler" pages deploy --project-name ra-hsmath --branch master --commit-hash "$commit"
 )
