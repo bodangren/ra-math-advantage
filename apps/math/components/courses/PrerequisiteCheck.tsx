@@ -34,6 +34,7 @@ export function PrerequisiteCheck({
   pair,
   stage,
   fields,
+  earlierHelp,
   canSubmit,
   returnHref,
   returnLabel,
@@ -44,6 +45,7 @@ export function PrerequisiteCheck({
   pair: string;
   stage: Stage;
   fields: ReturnType<typeof publicFields>;
+  earlierHelp?: ReactNode;
   canSubmit: boolean;
   returnHref: string;
   returnLabel: string;
@@ -159,6 +161,7 @@ export function PrerequisiteCheck({
               Review the worked example
             </button>
             <p>Then correct the marked steps.</p>
+            {earlierHelp}
           </>
         ) : !success && (tangentHint || (checked && practiced)) ? (
           <div className="flex flex-wrap gap-x-5">

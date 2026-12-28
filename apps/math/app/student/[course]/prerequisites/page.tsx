@@ -122,6 +122,47 @@ export default async function Prerequisites({
       })
     : null;
   if (lesson && !saved) notFound();
+  function earlierHelp(from: number) {
+    // A skill can itself have several prerequisites. Offer them as choices,
+    // without assigning a cause to the student's error.
+    return links
+      .filter((row) => row.to === from)
+      .map((row) => {
+        const source = lessons.find((item) => item.code === row.target)!;
+        const canPractice =
+          source.course === courseKey ||
+          access.some((item) => item.courseKey === source.course && !item.completed);
+        const id = row.from + "-" + row.to;
+        return (
+          <details key={id} className="rounded-lg border p-3">
+            <summary className="cursor-pointer py-2 font-semibold">More help · {row.title}</summary>
+            <p>{row.example}</p>
+            <ol className="mt-2 list-decimal space-y-2 pl-5">
+              {row.steps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+            {canPractice && (
+              <>
+                <a
+                  className={linkStyle}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href={coursePath(
+                    "student",
+                    source.course,
+                    `prerequisites?pair=${id}#check-${id}`,
+                  )}
+                >
+                  Practice this step in a new tab
+                </a>
+                <p>Return to this tab to correct the marked answer.</p>
+              </>
+            )}
+          </details>
+        );
+      });
+  }
   function checkAnswers(from: number, to: number, stage: Stage) {
     const pair = from + ">" + to;
     return (
@@ -132,6 +173,7 @@ export default async function Prerequisites({
         pair={pair}
         stage={stage}
         fields={publicFields(pair, stage)}
+        earlierHelp={stage !== "retry" && earlierHelp(from)}
         canSubmit={saved?.canSubmit === true}
         returnHref={returnHref}
         showTabHint={stage === "retry" && !!selected && !origin && !review && !apQuery}
