@@ -41,6 +41,7 @@ export async function POST(request: Request) {
   }
   const { username, password } = parsed.data;
 
+  let stage = "rate limit";
   try {
     const limit = await fetchInternalMutation(internal.rateLimits.checkLoginAttempt, { username });
     if (!limit.allowed) {
@@ -54,6 +55,7 @@ export async function POST(request: Request) {
         },
       );
     }
+    stage = "lookup";
     const credential = await fetchInternalQuery(
       internal.auth.getCredentialByUsernameIncludingInactive,
       { username },
@@ -66,6 +68,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Invalid login credentials" }, { status: 401 });
     }
 
+    stage = "verification";
     const isValidPassword = await verifyPassword(password, {
       salt: credential.passwordSalt,
       iterations: credential.passwordHashIterations ?? PASSWORD_HASH_ITERATIONS,
@@ -76,6 +79,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Invalid login credentials" }, { status: 401 });
     }
 
+    stage = "session";
     const token = await signSessionToken(
       {
         sub: credential.profileId,
@@ -87,8 +91,11 @@ export async function POST(request: Request) {
       SESSION_TTL_SECONDS,
     );
 
+    stage = "cookie store";
     const cookieStore = await cookies();
+    stage = "reset attempts";
     await fetchInternalMutation(internal.rateLimits.resetLoginAttempts, limit.reservation);
+    stage = "cookie";
     cookieStore.set(SESSION_COOKIE_NAME, token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
@@ -98,8 +105,15 @@ export async function POST(request: Request) {
     });
 
     return NextResponse.json({ ok: true });
-  } catch {
-    console.error("Login route failed");
+  } catch (error) {
+    // Never log the exception, request or account. Only emit fixed operation names.
+    if (
+      stage === "verification" &&
+      error instanceof Error &&
+      /iteration.*(?:above|limit|exceed|100000)/i.test(error.message)
+    )
+      stage = "iteration limit";
+    console.error("Login route failed", stage);
     return NextResponse.json({ error: "Authentication service unavailable" }, { status: 500 });
   }
 }
