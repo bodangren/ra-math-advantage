@@ -512,6 +512,7 @@ Dependencies:
 ## Active Tracks
 
 - [~] **Track: Math Pilot Fast Lane** — **IN PROGRESS** (PM 2026-11-26)
+   [P4](./tracks/math-pilot-fastlane_20261126/evidence.md#p4-live-release-verification-on-28-december) passed at `a89e8f5e0`. The 14 workspaces had 35,742 passes and seven skips after the IM2 fixture correction. The live class release remains open.
    [Live IM3](./tracks/math-pilot-fastlane_20261126/evidence.md#live-im3-on-28-december) passed all 40 student checks at `da62dcca8`. The private backend runs the existing password functions. [AP capacity](./tracks/math-pilot-fastlane_20261126/evidence.md#worker-capacity-on-28-december) remains open. The Worker exceeded the CPU limit on concurrent lesson reads. Daniel approved Workers Paid. Verify activation before deploying a new version.
    The [Common Core evidence check](./tracks/math-pilot-fastlane_20261126/evidence.md#common-core-evidence-on-28-december) corrected 31 draft explanations and one worksheet reference. Curriculum approval remains open.
    The school certificate is active. The Pages folder move fixed the type check after the build. The IM2 inventory test now loads the shared course paths. `a226c1f5d`

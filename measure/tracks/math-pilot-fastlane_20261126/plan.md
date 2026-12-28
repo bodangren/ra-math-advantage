@@ -211,7 +211,9 @@ The light checkpoints replace the S1, S4, S5, and S6 user manual verification ta
     - Send the file to the PM for a Chinese speaker. The pilot does not wait for review.
     - Done when the file matches the glossary and the PM has its path. P5 adds the Precalculus entries.
 
-## Phase P4: Production backend and live URL (Stage A)
+## Phase P4: Production backend and live URL (Stage A) [checkpoint: a89e8f5e0]
+
+The [P4 verification](./evidence.md#p4-live-release-verification-on-28-december) covers the first live lesson and score. The later class capacity checks remain open in P8.
 
 The orchestrator runs all deployment and live smoke commands. Roles write configuration and scripts only.
 
