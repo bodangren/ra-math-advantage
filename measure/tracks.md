@@ -512,6 +512,7 @@ Dependencies:
 ## Active Tracks
 
 - [~] **Track: Math Pilot Fast Lane** — **IN PROGRESS** (PM 2026-11-26)
+   The [school data note](./tracks/math-pilot-fastlane_20261126/data-note.md) covers all four courses. It explains which records stay in the offline report. School terms, retention and authorization for real records remain open.
    The [first synthetic teacher](./tracks/math-pilot-fastlane_20261126/evidence.md#first-synthetic-teacher-on-28-december) is the only account in Sydney. The setup settings are clear. Verify the school address, certificate and sign-in before the class test.
    The [Sydney curriculum check](./tracks/math-pilot-fastlane_20261126/evidence.md#published-practice-on-28-december) found no empty phases. It verified 189 checkpoints, 476 IM3 exercises and access to 112 shared checks across all 58 AP topics.
    The [Sydney release](./tracks/math-pilot-fastlane_20261126/evidence.md#sydney-release-on-28-december) has all 299 lessons and topics. Pages and the private Worker are deployed. Verify DNS, the certificate and the live class.

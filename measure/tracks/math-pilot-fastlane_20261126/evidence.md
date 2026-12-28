@@ -1250,3 +1250,13 @@ The operator checked the Sydney reference, production target and both release ma
 Daniel selected macOS Keychain for the test login. The operator generated the password in memory and checked the new Keychain entry before setup. The password went to the named Convex deployment through standard input. The operator ran `seed:createFirstTeacher` once and removed all three setup settings.
 
 A separate read confirmed one synthetic school and one active teacher credential for the same profile. There was no demo account, class or enrollment. The environment list was empty. The public Integrated Math 3 query still returned nine modules. The school sign-in and class test remain open.
+
+### School data procedure on 28 December
+
+The [data note](./data-note.md) covers the school deployment at `9a6dd4e02`. Cloudflare reported both required Worker settings. The tutor key, tutor model and demo setting were absent. The [teacher view](../../../apps/math/app/teacher/students/page.tsx) shows 24 recent prerequisite attempts at most. It also shows the latest older result for each step missing from that list.
+
+The [operator functions](../../../apps/math/convex/studentData.ts) cover work across all four courses. The limit counts all roster imports before filtering for the selected student. The export can include other people’s identifiers. School approval, retention and handling of copies remain open under T8.3a.
+
+Four offline browser tests passed with synthetic input. They checked the 12 Integrated Math test areas, the dates of evidence, the same temporary key across courses and separate clearing of student and group tabs. Clearing one tab left the other open with its own entries. No school test results were used. The report does not send these entries to the app.
+
+The note fit on one page on both A4 and US Letter paper in an offline print check with 11-point text and 16 mm margins. No production student export or deletion ran.

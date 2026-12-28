@@ -504,7 +504,8 @@ Complete T8.1 through T8.4 for Stage A. Complete T8.5 through T8.7 after P5.
     - Add an operator script or internal mutation to delete the student account and all associated rows.
     - Include profile, credential, enrollments, attempts, progress, queue, spaced repetition system (SRS), and receipts.
     - Done when synthetic data tests prove the export is scoped and deletion leaves no student rows. Other students' rows remain intact.
-- [~] Task: T8.3 — Write the data note (Green).
+- [x] Task: T8.3 — Write the [data note](./data-note.md) (Green).
+    - [x] Check the [school data procedure](./evidence.md#school-data-procedure-on-28-december) against the Sydney release. Separate offline MAP Growth entries from the app export and deletion paths.
     - Write the one-page `data-note.md` in this track directory.
     - State the verified Convex region, Cloudflare, stored aliases, answers, scores, retention rule, and deletion procedure.
     - State that AI is off. Do not claim legal compliance.

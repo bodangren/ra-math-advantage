@@ -1,25 +1,29 @@
 # Student records for the high school math pilot
 
-Use synthetic accounts only. Daniel has not supplied the school terms, the retention period or permission for real records. Do not enter real names, school records or test scores before approval.
+**Use synthetic accounts only.** Daniel has not supplied the school terms, the retention period or permission for real records. Keep real names, school records and test scores out of the pilot.
 
 ## Where the records go
 
-The four courses use one app. The school address is `https://hsmath.reading-advantage.com`. Cloudflare Pages sends requests to a private Worker. The school Convex deployment uses Sydney, Australia. Verify the certificate and the live sign-in path before school use. Keep artificial intelligence tutoring off for the pilot.
+All four courses use `https://hsmath.reading-advantage.com`. Cloudflare Pages sends requests to a private Worker. The school Convex deployment is `reliable-bullfrog-377` in Sydney, Australia. Verify the certificate and sign-in before school use. Artificial intelligence tutoring is off.
 
 ## What the app stores
 
-Use a student alias. The app stores the profile, sign-in credential, enrollment, answers, revisions, practice attempts, scores, feedback, progress, learning evidence and scheduled reviews. An account can have work in more than one course. The app does not apply a school retention period automatically.
+Use a student alias. The app stores the profile, sign-in credential, enrollments, parent links, answers, revisions, practice attempts, scores, feedback, progress, learning evidence and scheduled reviews. The app has no automatic school retention period.
 
-Prerequisite checks store answers and the result of each step in the target course. Teachers can see the 24 most recent checks for a student in their course. An AP Precalculus teacher can save a separate rating of 0 to 4 for a standard. A new rating replaces that teacher’s previous rating. Neither the rating nor a prerequisite check changes the student’s grade or mastery.
+Teachers see up to 24 recent prerequisite attempts in their course. **Older results** shows the latest answer for each step missing from that list. The app stores the answers and step results. An AP Precalculus teacher can replace a rating of 0 to 4 for a standard. Ratings and prerequisite checks do not change grades or mastery.
 
-Withdrawal removes access through one class. It keeps the account and work. Reactivation restores the same enrollment. Use the deletion procedure to remove a student’s records.
+Withdrawal removes access through one class. It keeps the account and work. Reactivation restores the enrollment.
+
+## MAP Growth comparisons
+
+The downloaded report contains answer keys for all four courses. It contains no student records. Teachers compare Integrated Math 1, 2 and 3 results in the offline report. The report does not upload pasted scores or decisions. Use temporary anonymous keys. Select **Clear student work** before changing students. Select **Clear** in each score comparison tab separately.
 
 ## Export and deletion
 
-1. Confirm the school, deployment, student ID and alias. Check all four courses. Deletion removes the account and work across all courses.
-2. From `apps/math`, use the authorized operator account. Run `node scripts/export-student.mjs <deployment-name> <student-id> <new-file>`. Use a new private file outside the repository.
-3. Check the student ID in the file. The export omits credentials, sign-in counters and secret fields. Review free text before release. Store or remove the file under the approved school rule.
-4. After school authorization, select the verified deployment in the Convex dashboard. Run the internal mutation `studentData:deleteStudent`. Set `studentId` to that ID. Set `confirmUsername` to the exact alias.
-5. Check that the student record is absent. Check another student in the same class. The operation keeps shared lessons and other students. It removes the deleted ID from roster imports.
+1. Confirm the deployment, student identifier (ID) and alias. Both operations cover all four courses, including AP written work and teacher ratings.
+2. From `apps/math`, use the authorized operator account. Run `node scripts/export-student.mjs reliable-bullfrog-377 <student-id> <new-file>`. Use a new private file outside the repository.
+3. Check the student ID. The export omits credentials and sign-in counters. Review display names, parent and teacher IDs and free text before release.
+4. After school authorization, select `reliable-bullfrog-377` in the Convex dashboard. Run `studentData:deleteStudent` with `studentId` and the exact alias in `confirmUsername`.
+5. Verify removal of the account and work. Check another student in the same class. Deletion removes the student ID from shared imports. It keeps other accounts and shared lessons.
 
-A conflict or a transaction limit stops the operation. The pilot checks up to 8,000 student rows and roster imports in total. Convex can apply a lower limit. If the operation fails, check the error before you retry. Deletion does not remove earlier exports or backups. The school must also specify how to handle these copies.
+The 8,000-row limit counts the student’s activity and related records plus **all** roster imports in the deployment. Convex can apply a lower limit. Check any error before you retry. Deletion leaves exports, local report entries, clipboard copies, printouts and backups intact. Keep these copies private. The school must specify when to remove them.
