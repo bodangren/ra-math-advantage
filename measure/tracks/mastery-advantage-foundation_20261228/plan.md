@@ -86,10 +86,16 @@ Tasks 2.1 and 2.2 can run together. They cover all four courses. The entry units
   - Add skills for operations that have none, only if a student error there needs its own repair.
   - **Result:** each skill has the state "examined" or "not examined". Each link has the question and the step that uses it. There are no cycles. No skill depends on a later lesson without a recorded reason. A new random sample of 50 skills finds no more than one missing link for each 20 operations.
   - **Files:** the graph source in `../mastery-advantage/math/us-hs/`.
-- [ ] Task 2.2: Give each ability one skill.
+  - **Decisions during the night of 28 December:** Daniel asked the agent to make the decisions on the way to the goal. The agent decides each disagreement and each duplicate group, and records the reason. Each such decision has the mark "agent decision". Daniel can reverse it. The links stay proposals until Task 2.3.
+  - **Result on 28 December (proposals):** the [report](./proposed-links/README.md) has the counts for each module, the open decisions and a sample. All 1,012 skills have two solutions. The first audit found one missing link in five operations, because each solver used one question for each skill. Two passes through all the question types and assessments followed. The third audit found 5 missing links in 128 operations (limit: 1 in 20) and 1 wrong link in 132.
+  - **Not done in this task:** the graph source is unchanged. The state "examined" and the approved links go into it after Task 2.3. The missing skills are proposals.
+- [~] Task 2.2: Give each ability one skill.
+  - **Before the work (rule 1):** 87 groups come from the three strand reports and from the solvers. Each group gets one decision: merge copies, join a broad skill to its parts, or keep a deeper later skill. Example: "2h: Determine whether an equation has one solution" (IM1 2.4) and "9b: Identify equations with no solution" (IM2 9.1). If they are one skill, a proof in IM1 counts in IM2. If 9b needs more, the student proves only the new part.
+  - **Limit of this task:** the output is a decision table. The graph source and `id-map.json` change after Task 2.3, because no link is approved before it.
   - Merge copies. Join a broad skill to its parts. Keep a deeper later skill separate and make the earlier one its prerequisite.
   - **Result:** each of the reported duplicate groups has a decision and a reason. The ID map keeps each old ID.
   - **Files:** the same graph source and `id-map.json`.
+  - **Result on 28 December (proposals):** each of the 87 groups has a decision and a reason in [duplicates.csv](./proposed-links/duplicates.csv). A second agent disproved 8 of 24 merges. 17 merges remain, one of them new.
 - [ ] Task 2.3: Review and approve the links.
   - **Result:** Decision 6 is followed. The release records which links are approved. Skills with an open question stay "not examined".
 - [ ] Task 2.4: Use one graph in the app. This is S1 and S2 of [math-graph-consume_20261114](../math-graph-consume_20261114/plan.md).
