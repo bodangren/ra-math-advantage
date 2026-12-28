@@ -35,8 +35,13 @@ function fixture() {
     },
     query(table: string) {
       const fields: Record<string, unknown> = {};
+      let after = 0;
       const result = () =>
-        rows(table).filter((row) => Object.entries(fields).every(([k, v]) => row[k] === v));
+        rows(table).filter(
+          (row) =>
+            Object.entries(fields).every(([k, v]) => row[k] === v) &&
+            (!after || Number(row.attemptOrdinal) > after),
+        );
       let descending = false;
       const query = {
         collect: async () => result(),
@@ -52,6 +57,11 @@ function fixture() {
         },
         eq(key: string, value: unknown) {
           fields[key] = value;
+          return query;
+        },
+        gt(key: string, value: number) {
+          expect(key).toBe("attemptOrdinal");
+          after = value;
           return query;
         },
         withIndex(_name: string, apply: (q: unknown) => unknown) {
@@ -258,6 +268,56 @@ it("keeps the original attempt, hint, recovery and final correct answer separate
 function queryHandler(query: unknown) {
   return (query as { _handler(ctx: unknown, args: unknown): Promise<unknown> })._handler;
 }
+
+it.each(keys)(
+  "keeps %s checkpoint and guided answers together across history batches",
+  async (courseKey) => {
+    const { rows, scope, save } = await courseFixture(courseKey);
+    const lessonId = rows("lessons")[0]._id;
+    const studentId = "profiles:0";
+    assigned.mockResolvedValue(new Map([[lessonId, new Set(["teacher"])]]));
+    const runQuery = vi.fn().mockResolvedValue({
+      classes: [],
+      lessons: [{ lessonId }],
+      rows: [{ studentId, username: "p", displayName: "Pat" }],
+    });
+    const read = () =>
+      queryHandler(teacherCheckpoints)(
+        { ...scope, runQuery },
+        { userId: "teacher", studentId, courseKey, unitNumber: 1, reportStart: 0, now: 1 },
+      );
+    const [wrong, step, correct] = courseKey === "im1" ? ["45", "31", "47"] : ["14", "9", "4"];
+    const cycle = [wrong, "0", step, "0", "0"];
+    const answers = [wrong, step, "0", "0", ...Array(20).fill(cycle).flat(), correct];
+    for (const [ordinal, answer] of answers.entries()) await save(ordinal, answer);
+    const saved = rows("activity_submissions");
+    expect(saved).toHaveLength(105);
+    const report = await read();
+    expect(report).toHaveProperty("rows.0.history.0.length", 22);
+    expect(report).toHaveProperty("rows.0.history.0.20", {
+      at: saved[99].submittedAt,
+      result: "specific",
+      step: [
+        { at: saved[100].submittedAt, correct: false },
+        { at: saved[101].submittedAt, correct: true },
+      ],
+      retry: [
+        { at: saved[102].submittedAt, correct: false },
+        { at: saved[103].submittedAt, correct: false },
+      ],
+    });
+    expect(report).toHaveProperty("rows.0.history.0.21", {
+      at: saved[104].submittedAt,
+      result: "correct",
+      step: [],
+      retry: [],
+    });
+    saved.splice(100, 0, { ...saved[99] });
+    expect(await read()).toHaveProperty("rows.0.history", [null]);
+    saved.splice(100, 2);
+    expect(await read()).toHaveProperty("rows.0.history", [null]);
+  },
+);
 
 it.each(keys)(
   "groups dated %s help under the original checkpoint for one authorized student",

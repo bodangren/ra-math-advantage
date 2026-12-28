@@ -458,18 +458,29 @@ async function checkpointHistory(
 ): Promise<CheckpointAttempt[] | null> {
   if (!("lessonSlug" in activity.props)) return null;
   const slug = activity.props.lessonSlug;
-  const records = await ctx.db
-    .query("activity_submissions")
-    .withIndex("by_user_and_activity", (q) => q.eq("userId", userId).eq("activityId", activity._id))
-    .order("asc")
-    .take(101);
-  if (records.length > 100) return null;
+  const batchSize = 100;
+  let batch: Doc<"activity_submissions">[] = [];
   const attempts: CheckpointAttempt[] = [];
   let stage: StageResult["stage"] = "checkpoint";
   let initial = "";
   let hint = false;
   let previous = 0;
-  for (const [index, row] of records.entries()) {
+  for (let index = 0; ; index++) {
+    const offset = index % batchSize;
+    if (offset === 0) {
+      batch = await ctx.db
+        .query("activity_submissions")
+        .withIndex("by_user_activity_attempt_ordinal", (q) => {
+          const range = q.eq("userId", userId).eq("activityId", activity._id);
+          return index === 0 ? range : range.gt("attemptOrdinal", index);
+        })
+        .take(batchSize + 1);
+      // Check the next ordinal before advancing. A duplicate at the boundary would be skipped.
+      if (batch.length > batchSize && batch[batchSize].attemptOrdinal !== index + batchSize + 1)
+        return null;
+    }
+    const row = batch[offset];
+    if (!row) break;
     const { submittedAt: at, submissionData: data } = row;
     const part = data.parts[0];
     const answer = data.answers.response;
