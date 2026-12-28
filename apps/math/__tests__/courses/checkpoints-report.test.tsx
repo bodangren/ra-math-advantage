@@ -22,7 +22,15 @@ vi.mock("@/lib/convex/server", () => ({
 it("shows lesson context separately from checkpoint scores and keeps the class selected", async () => {
   query.mockResolvedValue({
     classes: [{ id: "A", name: "Geometry" }],
-    rows: [{ studentId: "s", displayName: "Pat", username: "p", results: ["recovered", "open"] }],
+    rows: [
+      {
+        studentId: "s",
+        displayName: "Pat",
+        username: "p",
+        results: ["recovered", "open"],
+        independent: [{ first: 2, latest: 4, maxScore: 4 }, null],
+      },
+    ],
     lessons: [
       {
         id: "L",
@@ -46,8 +54,12 @@ it("shows lesson context separately from checkpoint scores and keeps the class s
   );
   expect(screen.getByText(/MP3. Explain/)).toBeVisible();
   expect(screen.getByText(/HSA-REI.B.3/)).toBeVisible();
-  expect(screen.getByText("Correct after review")).toBeVisible();
-  expect(screen.getByText("Needs review")).toBeVisible();
+  expect(screen.getByRole("cell", { name: /^Correct after review/ })).toHaveTextContent(
+    "Independent work · First 2/4 · Latest 4/4",
+  );
+  expect(screen.getByRole("cell", { name: /^Needs review/ })).toHaveTextContent(
+    "Independent work · No score",
+  );
   expect(screen.getByRole("link", { name: "14" })).toHaveAttribute(
     "href",
     "/teacher/im1/checkpoints?unit=14&classId=A",

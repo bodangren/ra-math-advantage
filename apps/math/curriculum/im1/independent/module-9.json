@@ -1,0 +1,417 @@
+{
+  "module-9-lesson-1": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.9.1.calculate-the-mean-median-and-mode-of-a-data-set",
+        "question": "Five students read 12, 7, 20, 15 and 11 pages. What is the mean number of pages?",
+        "answer": 13,
+        "wrong": [
+          "12",
+          "65",
+          "20"
+        ],
+        "hint": "Add all the values. Then divide by the number of values.",
+        "explanation": "12 + 7 + 20 + 15 + 11 = 65. There are 5 values. 65 ÷ 5 = 13."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.9.1.calculate-the-mean-median-and-mode-of-a-data-set",
+        "question": "A data set is 5, 7, 7, 9, 12. The value 12 changes to 62. Which measures of center change?",
+        "options": [
+          "Only the median changes",
+          "Only the mean changes",
+          "The mean and the median change",
+          "The mean, the median and the mode change"
+        ],
+        "answer": "Only the mean changes",
+        "hint": "Find the mean, the median and the mode before the change and after the change.",
+        "explanation": "The sum changes from 40 to 90, so the mean changes from 8 to 18. The middle value is still 7. The most common value is still 7. Only the mean changes."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.9.1.calculate-a-percentile-rank-under-a-stated-counting-convention",
+        "question": "Ten test scores are 55, 60, 60, 68, 72, 75, 80, 80, 88 and 95. The percentile rank is the percent of the scores that are less than the selected score. What is the percentile rank of 80?",
+        "answer": 60,
+        "answerFormat": "percent",
+        "wrong": [
+          "80",
+          "70",
+          "20",
+          "6"
+        ],
+        "hint": "Count only the scores less than 80. Do not count the scores equal to 80. Divide by all 10 scores.",
+        "explanation": "Six scores are less than 80: 55, 60, 60, 68, 72 and 75. 6 ÷ 10 × 100 = 60. The percentile rank is 60."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.9.1.calculate-a-percentile-rank-under-a-stated-counting-convention",
+        "question": "In a contest, 25 teams each get a score. The score of the Lions has a percentile rank of 72. The percentile rank is the percent of the scores that are less than the selected score. How many teams have a score less than the Lions?",
+        "answer": 18,
+        "wrong": [
+          "7",
+          "72",
+          "17"
+        ],
+        "hint": "Find 72% of the total number of teams.",
+        "explanation": "72% of 25 is 0.72 × 25 = 18. So 18 teams have a lower score."
+      }
+    ]
+  },
+  "module-9-lesson-2": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.9.2.select-an-appropriate-data-display-and-justify-the-choice",
+        "question": "A student asks 90 people, \"What is your favorite sport?\" The student wants to compare the number of people for each sport. Which display is best?",
+        "options": [
+          "Histogram",
+          "Dot plot on a number line",
+          "Bar graph"
+        ],
+        "answer": "Bar graph",
+        "hint": "Each answer is the name of a sport. The answers are categories, not numbers.",
+        "explanation": "The sports are categories. A bar graph has one bar for each category. The height of the bar shows the number of people. The best display is a bar graph."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.9.2.select-an-appropriate-data-display-and-justify-the-choice",
+        "question": "A city measures the time of 300 bus trips. The times are measurements such as 12.4 minutes. Why is a histogram a good display for these data?",
+        "options": [
+          "It shows every exact time",
+          "It groups many measurements into equal intervals",
+          "It gives each bus route its own bar",
+          "It puts gaps between separate categories"
+        ],
+        "answer": "It groups many measurements into equal intervals",
+        "hint": "Time is continuous. Think about what each bar of a histogram shows.",
+        "explanation": "Time can have any value in a range, and there are 300 values. A histogram puts the values into equal intervals and shows how many are in each interval."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.9.2.analyze-data-displays-to-draw-conclusions-and-answer-questio",
+        "question": "A dot plot shows the number of goals that each player scored. There are 4 dots above 0, 6 dots above 1, 5 dots above 2, 2 dots above 3 and 1 dot above 4. How many players scored 2 or more goals?",
+        "answer": 8,
+        "wrong": [
+          "3",
+          "5",
+          "10",
+          "14"
+        ],
+        "hint": "Each dot is one player. Add the dots above 2 and above all greater numbers.",
+        "explanation": "There are 5 dots above 2, 2 dots above 3 and 1 dot above 4. 5 + 2 + 1 = 8 players."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.9.2.analyze-data-displays-to-draw-conclusions-and-answer-questio",
+        "question": "A histogram shows wait times in minutes. The interval 0 ≤ t < 10 has 6 people. The interval 10 ≤ t < 20 has 9 people. The interval 20 ≤ t < 30 has 7 people. The interval 30 ≤ t < 40 has 3 people. What percent of the people wait 20 minutes or more?",
+        "answer": 40,
+        "answerFormat": "percent",
+        "wrong": [
+          "10",
+          "12",
+          "28",
+          "60"
+        ],
+        "hint": "Add the people in the last two intervals. Then divide by the number of all people.",
+        "explanation": "7 + 3 = 10 people wait 20 minutes or more. There are 6 + 9 + 7 + 3 = 25 people. 10 ÷ 25 = 0.40, or 40%."
+      }
+    ]
+  },
+  "module-9-lesson-3": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.9.3.identify-sample-bias-in-survey-and-sampling-methods-and-expl",
+        "question": "A school wants to know how all its students travel to school. A teacher asks only the students at the bus stop. Why is this sample biased?",
+        "options": [
+          "The question tells the students which answer to give",
+          "The teacher asks students and not parents",
+          "Students who take the bus are more likely to be in the sample",
+          "The population is only the students at the bus stop"
+        ],
+        "answer": "Students who take the bus are more likely to be in the sample",
+        "hint": "Think about which students the teacher can meet at the bus stop.",
+        "explanation": "The population is all students. Students who walk, cycle or come by car are not at the bus stop. Students who take the bus are more likely to be in the sample."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.9.3.identify-sample-bias-in-survey-and-sampling-methods-and-expl",
+        "question": "A company has 400 workers. It wants to know if all its workers like the new lunch menu. Which sample is best?",
+        "options": [
+          "40 workers chosen at random from the list of all workers",
+          "The first 40 workers who enter the lunchroom",
+          "40 workers who send an email about the menu",
+          "The 40 workers on the kitchen team"
+        ],
+        "answer": "40 workers chosen at random from the list of all workers",
+        "hint": "In a fair sample, every worker has the same chance to be chosen.",
+        "explanation": "A random choice from the full list gives every worker the same chance. The other samples leave out some workers or include more workers with strong opinions."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.9.3.evaluate-graph-scale-misrepresentation",
+        "question": "A bar graph shows 60 visits for Monday and 90 visits for Friday. The vertical axis starts at 50. The Friday bar looks 4 times as tall as the Monday bar. The real number of visits on Friday is how many times the real number on Monday?",
+        "answer": 1.5,
+        "alsoCorrect": [
+          "3/2"
+        ],
+        "wrong": [
+          "4",
+          "30",
+          "2/3"
+        ],
+        "hint": "Use the real numbers of visits. Do not use the heights of the bars.",
+        "explanation": "The real numbers are 90 and 60. 90 ÷ 60 = 1.5. Friday has 1.5 times as many visits, but the graph makes it look like 4 times."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.9.3.evaluate-graph-scale-misrepresentation",
+        "question": "A bar graph compares the votes for three students: 200, 204 and 207. The vertical axis starts at 198. How does this scale affect the graph?",
+        "options": [
+          "The differences look smaller than they are",
+          "The bars show the correct ratios of the votes",
+          "The three bars look almost equal",
+          "The differences look larger than they are"
+        ],
+        "answer": "The differences look larger than they are",
+        "hint": "Find the height of each bar above 198. Compare these heights.",
+        "explanation": "Above 198, the bars are 2, 6 and 9 units tall. The third bar looks more than 4 times as tall as the first bar. But 200 and 207 are almost equal. The differences look larger than they are."
+      }
+    ]
+  },
+  "module-9-lesson-4": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.9.4.determine-the-five-number-summary-of-a-data-set",
+        "question": "The ordered data are 3, 5, 8, 10, 12, 15, 19 and 20. The first quartile is the median of the lower half of the data. What is the first quartile?",
+        "answer": 6.5,
+        "wrong": [
+          "5",
+          "8",
+          "11"
+        ],
+        "hint": "Write the four smallest values. Find the mean of the two middle values of this half.",
+        "explanation": "The lower half is 3, 5, 8 and 10. The two middle values are 5 and 8. (5 + 8) ÷ 2 = 6.5."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.9.4.determine-the-five-number-summary-of-a-data-set",
+        "question": "The data are 16, 4, 30, 11, 21, 9 and 14. Do not include the median in the two halves. What is the five-number summary?",
+        "options": [
+          "4, 9, 15, 21, 30",
+          "4, 9, 14, 21, 30",
+          "4, 11, 14, 16, 30",
+          "4, 4, 11, 9, 30"
+        ],
+        "answer": "4, 9, 14, 21, 30",
+        "hint": "Put the data in order first. Then find the median and the middle value of each half.",
+        "explanation": "In order, the data are 4, 9, 11, 14, 16, 21, 30. The median is 14. The lower half is 4, 9, 11, so Q1 = 9. The upper half is 16, 21, 30, so Q3 = 21. The summary is 4, 9, 14, 21, 30."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.9.4.calculate-the-range-interquartile-range-and-standard-deviati",
+        "question": "Eight trips take 12, 15, 17, 20, 24, 26, 30 and 45 minutes. Use the median of each half for the quartiles. What is the interquartile range, in minutes?",
+        "answer": 12,
+        "wrong": [
+          "33",
+          "28",
+          "16",
+          "22"
+        ],
+        "hint": "Find the first quartile and the third quartile. Then subtract.",
+        "explanation": "The lower half is 12, 15, 17, 20, so Q1 = (15 + 17) ÷ 2 = 16. The upper half is 24, 26, 30, 45, so Q3 = (26 + 30) ÷ 2 = 28. The interquartile range is 28 − 16 = 12."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.9.4.calculate-the-range-interquartile-range-and-standard-deviati",
+        "question": "Four boxes have masses of 13, 19, 21 and 27 kilograms. These four boxes are the full population. What is the population standard deviation, in kilograms?",
+        "answer": 5,
+        "wrong": [
+          "25",
+          "14",
+          "4",
+          "10"
+        ],
+        "hint": "Find the mean. Square each distance from the mean. Find the mean of the squares. Then take the square root.",
+        "explanation": "The mean is 80 ÷ 4 = 20. The squared distances are 49, 1, 1 and 49. Their mean is 100 ÷ 4 = 25. The square root of 25 is 5."
+      }
+    ]
+  },
+  "module-9-lesson-5": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.9.5.construct-and-interpret-histograms-and-box-plots-to-visualiz",
+        "question": "A box plot has minimum 10, first quartile 30, median 36, third quartile 40 and maximum 44. What is the shape of the distribution?",
+        "options": [
+          "Skewed left",
+          "Skewed right",
+          "Symmetric"
+        ],
+        "answer": "Skewed left",
+        "hint": "Compare the lengths of the two whiskers. The longer side shows the tail.",
+        "explanation": "The left whisker is 30 − 10 = 20 units long. The right whisker is 44 − 40 = 4 units long. The tail is on the left. The distribution is skewed left."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.9.5.construct-and-interpret-histograms-and-box-plots-to-visualiz",
+        "question": "A box plot shows the ages of many visitors. The minimum is 12, the first quartile is 20, the median is 26, the third quartile is 34 and the maximum is 60. About what percent of the visitors are from 20 to 60 years old?",
+        "answer": 75,
+        "answerFormat": "percent",
+        "wrong": [
+          "50",
+          "40",
+          "25",
+          "83"
+        ],
+        "hint": "The five numbers divide the data into four parts. Each part has about 25% of the data.",
+        "explanation": "From 20 to 60 there are three parts: 20 to 26, 26 to 34 and 34 to 60. Each part has about 25% of the visitors. 3 × 25% = 75%."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.9.5.choose-appropriate-measures-of-center-and-spread-based-on-wh",
+        "question": "A histogram has bars with heights 2, 6, 11, 6 and 2. There are no outliers. Which measures best describe the center and the spread?",
+        "options": [
+          "Median and interquartile range",
+          "Median and range",
+          "Mode and interquartile range",
+          "Mean and standard deviation"
+        ],
+        "answer": "Mean and standard deviation",
+        "hint": "Look at the shape first. Are the left side and the right side the same?",
+        "explanation": "The left side and the right side match, so the distribution is symmetric. For a symmetric distribution, use the mean and the standard deviation."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.9.5.choose-appropriate-measures-of-center-and-spread-based-on-wh",
+        "question": "Five repairs cost $40, $45, $50, $55 and $310. One cost is an outlier. Choose the mean or the median to describe a typical cost. What is the value of the better measure, in dollars?",
+        "answer": 50,
+        "wrong": [
+          "100",
+          "47.5",
+          "270"
+        ],
+        "hint": "An outlier has a large effect on the mean. It has a small effect on the median.",
+        "explanation": "The outlier 310 makes the mean 500 ÷ 5 = 100. Four of the five costs are much less than 100. The median is the middle value, 50. The median is better, so the answer is 50."
+      }
+    ]
+  },
+  "module-9-lesson-6": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.9.6.describe-how-adding-or-multiplying-every-value-in-a-data-set",
+        "question": "A data set has mean 24 and range 10. Add 5 to every value. What is the new mean?",
+        "answer": 29,
+        "wrong": [
+          "24",
+          "34",
+          "120"
+        ],
+        "hint": "Each value moves up by 5. Think about how the average moves.",
+        "explanation": "When you add 5 to every value, the mean also increases by 5. The new mean is 24 + 5 = 29. The range does not change."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.9.6.describe-how-adding-or-multiplying-every-value-in-a-data-set",
+        "question": "A scientist records temperatures in degrees Celsius. The standard deviation is 4. To change each value to degrees Fahrenheit, multiply it by 1.8 and then add 32. What is the new standard deviation?",
+        "answer": 7.2,
+        "wrong": [
+          "39.2",
+          "36",
+          "4"
+        ],
+        "hint": "The spread changes when you multiply. Does it change when you add the same number to every value?",
+        "explanation": "Multiplication by 1.8 multiplies the standard deviation by 1.8. Adding 32 moves all the values but does not change the spread. The new standard deviation is 4 × 1.8 = 7.2."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.9.6.construct-and-interpret-box-plots-and-histograms-to-compare",
+        "question": "Two box plots show test scores. Class A has first quartile 70, median 78 and third quartile 86. Class B has first quartile 66, median 82 and third quartile 92. How much greater is the interquartile range of Class B than the interquartile range of Class A?",
+        "answer": 10,
+        "wrong": [
+          "4",
+          "6",
+          "26"
+        ],
+        "hint": "Find the third quartile minus the first quartile for each class. Then compare.",
+        "explanation": "Class A: 86 − 70 = 16. Class B: 92 − 66 = 26. The difference is 26 − 16 = 10."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.9.6.construct-and-interpret-box-plots-and-histograms-to-compare",
+        "question": "Two histograms show delivery times in minutes. Both distributions are symmetric. Service P has mean 40 and standard deviation 3. Service Q has mean 40 and standard deviation 9. Which statement is true?",
+        "options": [
+          "The centers are equal, and P has more spread",
+          "Q has a greater center, and the spreads are equal",
+          "The centers are equal, and Q has more spread",
+          "Q has a greater center and more spread"
+        ],
+        "answer": "The centers are equal, and Q has more spread",
+        "hint": "The mean describes the center. The standard deviation describes the spread.",
+        "explanation": "Both means are 40, so the centers are equal. The standard deviation of Q is 9, and the standard deviation of P is 3. The times of Q have more spread."
+      }
+    ]
+  },
+  "module-9-lesson-7": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.9.7.construct-and-complete-two-way-frequency-tables-from-verbal",
+        "question": "A survey has 100 students. There are 60 students in Grade 9 and 40 students in Grade 10. In Grade 9, 35 students play a sport. In total, 50 students play a sport. Make a two-way table. How many Grade 10 students do not play a sport?",
+        "answer": 25,
+        "wrong": [
+          "15",
+          "50",
+          "5"
+        ],
+        "hint": "First find how many Grade 10 students play a sport. Then use the total for Grade 10.",
+        "explanation": "Grade 10 students who play a sport: 50 − 35 = 15. Grade 10 has 40 students. 40 − 15 = 25 students do not play a sport."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.9.7.construct-and-complete-two-way-frequency-tables-from-verbal",
+        "question": "A shop sells 200 drinks. Of these drinks, 30% are tea and the rest are coffee. There are 45 cold teas. In total, 80 drinks are cold. The other drinks are hot. Make a two-way table. How many coffees are hot?",
+        "answer": 105,
+        "wrong": [
+          "35",
+          "140",
+          "120",
+          "15"
+        ],
+        "hint": "Find 30% of 200 first. Then find the number of coffees and the number of cold coffees.",
+        "explanation": "Teas: 0.30 × 200 = 60. Coffees: 200 − 60 = 140. Cold coffees: 80 − 45 = 35. Hot coffees: 140 − 35 = 105."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.9.7.calculate-a-conditional-relative-frequency-in-a-stated-direction",
+        "question": "A survey asks 50 adults and 30 teenagers about a map app. The app is used by 16 of the adults and 24 of the teenagers. What percent of the teenagers use the app?",
+        "answer": 80,
+        "answerFormat": "percent",
+        "wrong": [
+          "30",
+          "60",
+          "24"
+        ],
+        "hint": "The question is only about teenagers. Use the number of teenagers as the denominator.",
+        "explanation": "There are 30 teenagers, and 24 of them use the app. 24 ÷ 30 = 0.80, or 80%."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.9.7.calculate-a-conditional-relative-frequency-in-a-stated-direction",
+        "question": "A store gets 120 orders. There are 80 online orders and 40 phone orders. Customers pay by card for 45 of the online orders and 15 of the phone orders. What percent of the card orders are online orders?",
+        "answer": 75,
+        "answerFormat": "percent",
+        "wrong": [
+          "56.25",
+          "37.5",
+          "45"
+        ],
+        "hint": "The question is only about card orders. Find the total number of card orders first.",
+        "explanation": "There are 45 + 15 = 60 card orders. Of these, 45 are online orders. 45 ÷ 60 = 0.75, or 75%."
+      }
+    ]
+  }
+}

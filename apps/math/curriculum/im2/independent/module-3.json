@@ -1,0 +1,343 @@
+{
+  "module-3-lesson-1": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.3.1.determine-whether-a-dilation-is-an-enlargement-or-reduction",
+        "question": "A dilation changes a segment of 20 cm to an image segment of 8 cm. Find the scale factor. Enter a fraction or a decimal.",
+        "answer": "2/5",
+        "answerFormat": "exactValue",
+        "alsoCorrect": [
+          "0.4",
+          "8/20"
+        ],
+        "wrong": [
+          "5/2",
+          "12"
+        ],
+        "hint": "Divide the image length by the original length.",
+        "explanation": "The scale factor is 8/20 = 2/5. It is less than 1, so the dilation is a reduction."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.3.1.determine-whether-a-dilation-is-an-enlargement-or-reduction",
+        "question": "A student makes a copy of a drawing. A 12 cm side of the drawing becomes a 15 cm side in the copy. Which description is correct?",
+        "options": [
+          "Reduction with scale factor 4/5",
+          "Enlargement with scale factor 4/5",
+          "Enlargement with scale factor 5/4",
+          "Reduction with scale factor 5/4"
+        ],
+        "answer": "Enlargement with scale factor 5/4",
+        "hint": "Compare the sizes first. Then divide the copy length by the original length.",
+        "explanation": "The copy is larger, so it is an enlargement. The scale factor is 15/12 = 5/4. The answer is: Enlargement with scale factor 5/4."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.3.1.graph-dilated-images-and-find-perimeter-relationships",
+        "question": "Point J(−10, 15) is a vertex of a triangle. The triangle is dilated about the origin with scale factor 3/5. Find the image of J. Enter an ordered pair, such as (1, 2).",
+        "answer": ["(-6,9)", "-6,9"],
+        "alsoCorrect": ["(-6, 9)", "(−6, 9)"],
+        "wrong": ["(6,9)", "(-6,15)", "(9,-6)"],
+        "hint": "Multiply both coordinates by the scale factor. Keep the signs.",
+        "explanation": "The image is (3/5 × (−10), 3/5 × 15) = (−6, 9)."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.3.1.graph-dilated-images-and-find-perimeter-relationships",
+        "question": "A triangle has sides of 9 cm, 12 cm and 15 cm. It is dilated with scale factor 3. Then the image is dilated with scale factor 1/2. Find the perimeter of the final triangle in centimeters.",
+        "answer": 54,
+        "wrong": [
+          "108",
+          "126",
+          "36"
+        ],
+        "hint": "The perimeter changes by the same scale factor as the sides. Use both dilations.",
+        "explanation": "The first perimeter is 9 + 12 + 15 = 36 cm. After the first dilation it is 3 × 36 = 108 cm. After the second dilation it is 1/2 × 108 = 54 cm."
+      }
+    ]
+  },
+  "module-3-lesson-2": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.3.2.identify-pairs-of-congruent-angles-and-write-proportions-for",
+        "question": "Quadrilateral KLMN is similar to quadrilateral RSTU, in this order. Which ratio is equal to KL/RS?",
+        "options": [
+          "MN/TU",
+          "LM/TU",
+          "TU/MN",
+          "NK/ST"
+        ],
+        "answer": "MN/TU",
+        "hint": "Match the vertices by their order: K with R, L with S, M with T and N with U.",
+        "explanation": "KL/RS compares a side of KLMN with its matching side of RSTU. Side MN matches side TU. The equal ratio is MN/TU."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.3.2.identify-pairs-of-congruent-angles-and-write-proportions-for",
+        "question": "Quadrilateral ABCD is similar to quadrilateral EFGH, in this order. Angle A measures 85°, angle B measures 100° and angle G measures 70°. Find the measure of angle D in degrees.",
+        "answer": 105,
+        "answerFormat": "degrees",
+        "alsoCorrect": [
+          "105°"
+        ],
+        "wrong": [
+          "70",
+          "255",
+          "85"
+        ],
+        "hint": "Find which angle of ABCD matches angle G. The angles of a quadrilateral add to 360°.",
+        "explanation": "Angle C matches angle G, so angle C = 70°. Angle D = 360° − 85° − 100° − 70° = 105°."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.3.2.find-unknown-side-lengths-in-similar-polygons-using-proporti",
+        "question": "Triangle ABC is similar to triangle DEF, in this order. AB = 8 cm, BC = 14 cm and DE = 12 cm. Find EF in centimeters.",
+        "answer": 21,
+        "wrong": [
+          "18",
+          "9.33"
+        ],
+        "hint": "Find the scale factor from ABC to DEF. Use the matching sides AB and DE.",
+        "explanation": "The scale factor is 12/8 = 1.5. EF matches BC. EF = 1.5 × 14 = 21 cm."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.3.2.find-unknown-side-lengths-in-similar-polygons-using-proporti",
+        "question": "On a plan, a rectangular park is 12 cm long and 8 cm wide. The real park is similar to the plan. It is 300 m long. Find the perimeter of the real park in meters.",
+        "answer": 1000,
+        "wrong": [
+          "500",
+          "200",
+          "40"
+        ],
+        "hint": "Find how many meters 1 cm represents. Then find the real width.",
+        "explanation": "The scale is 300 ÷ 12 = 25 m for each centimeter. The real width is 8 × 25 = 200 m. The perimeter is 2(300 + 200) = 1000 m."
+      }
+    ]
+  },
+  "module-3-lesson-3": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.3.3.determine-whether-two-triangles-are-similar-using-the-aa-sim",
+        "question": "Triangle ABC has angles of 35° and 75°. Another triangle has the two angles below. Which triangle is similar to triangle ABC?",
+        "options": [
+          "Angles of 35° and 80°",
+          "Angles of 75° and 70°",
+          "Angles of 75° and 75°",
+          "Angles of 35° and 35°"
+        ],
+        "answer": "Angles of 75° and 70°",
+        "hint": "Find the third angle of triangle ABC. Then look for two equal angles.",
+        "explanation": "The third angle of ABC is 180° − 35° − 75° = 70°. A triangle with angles of 75° and 70° has two matching angles. It is similar by AA similarity. The answer is: Angles of 75° and 70°."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.3.3.determine-whether-two-triangles-are-similar-using-the-aa-sim",
+        "question": "In triangle JKL, angle J measures 52° and angle K measures 67°. In triangle PQR, angle P measures 52° and angle R measures (4x + 1)°. Find x so that triangle JKL is similar to triangle PQR, in this order.",
+        "answer": 15,
+        "wrong": [
+          "16.5",
+          "61",
+          "12.75"
+        ],
+        "hint": "Angle R must match angle L. Find angle L first.",
+        "explanation": "Angle L = 180° − 52° − 67° = 61°. Angle R must equal angle L, so 4x + 1 = 61. Then 4x = 60 and x = 15. The triangles are similar by AA similarity."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.3.3.determine-whether-two-triangles-are-similar-using-the-aa-sim",
+        "question": "Segments AD and BC cross at point E. AB is parallel to CD. Which statement must be true?",
+        "options": [
+          "Triangle ABE is similar to triangle CDE.",
+          "Triangle ABE is similar to triangle DEC.",
+          "Triangle ABE is similar to triangle ECD.",
+          "Triangle ABE is similar to triangle DCE."
+        ],
+        "answer": "Triangle ABE is similar to triangle DCE.",
+        "hint": "Parallel lines make equal alternate interior angles. Find the angle that is equal to angle A.",
+        "explanation": "AB is parallel to CD, so angle A = angle D and angle B = angle C. The triangles are similar by AA similarity. Match A with D and B with C. The answer is: Triangle ABE is similar to triangle DCE."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.3.3.determine-whether-two-triangles-are-similar-using-the-aa-sim",
+        "question": "A boy is 1.5 m tall. His shadow on level ground is 2 m long. At the same time, a tree has a shadow 14 m long. The boy and the tree are vertical, so the two triangles are similar by AA. Find the height of the tree in meters.",
+        "answer": 10.5,
+        "wrong": [
+          "13.5",
+          "18.67",
+          "21"
+        ],
+        "hint": "Match height with height and shadow with shadow.",
+        "explanation": "Each triangle has a right angle, and the sun makes equal angles with the ground. Then h/14 = 1.5/2. h = 14 × 0.75 = 10.5 m."
+      }
+    ]
+  },
+  "module-3-lesson-4": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.3.4.determine-whether-triangles-are-similar-using-sss-and-sas-si",
+        "question": "A triangle has sides of 6 cm, 9 cm and 12 cm. Which side lengths make a triangle that is similar to it?",
+        "options": [
+          "8 cm, 11 cm, 14 cm",
+          "12 cm, 18 cm, 20 cm",
+          "10 cm, 15 cm, 20 cm",
+          "9 cm, 12 cm, 15 cm"
+        ],
+        "answer": "10 cm, 15 cm, 20 cm",
+        "hint": "Compare the shortest sides, the middle sides and the longest sides. All three ratios must be equal.",
+        "explanation": "10/6 = 5/3, 15/9 = 5/3 and 20/12 = 5/3. All three ratios are equal, so the triangles are similar by SSS similarity. The answer is: 10 cm, 15 cm, 20 cm."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.3.4.determine-whether-triangles-are-similar-using-sss-and-sas-si",
+        "question": "In triangle ABC, AB = 8 cm, AC = 12 cm and angle A = 40°. In triangle DEF, DE = 10 cm and DF = 15 cm. Which fact completes a proof that triangle ABC is similar to triangle DEF by SAS similarity?",
+        "options": [
+          "Angle D = 40°",
+          "Angle E = 40°",
+          "Angle F = 40°",
+          "EF = BC"
+        ],
+        "answer": "Angle D = 40°",
+        "hint": "SAS similarity uses the angle between the two proportional sides.",
+        "explanation": "DE/AB = 10/8 = 5/4 and DF/AC = 15/12 = 5/4. Angle D is between DE and DF, and it must equal angle A. The answer is: Angle D = 40°."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.3.4.apply-sss-and-sas-similarity-to-real-world-proportional-reas",
+        "question": "Two triangular roof supports have equal angles at the top. In the small support, the sides next to this angle are 12 ft and 16 ft. The matching sides in the large support are 15 ft and x ft. Find x so that the supports are similar by SAS.",
+        "answer": 20,
+        "wrong": [
+          "19",
+          "12.8"
+        ],
+        "hint": "The two ratios of matching sides must be equal.",
+        "explanation": "15/12 = x/16. The ratio is 1.25, so x = 1.25 × 16 = 20."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.3.4.apply-sss-and-sas-similarity-to-real-world-proportional-reas",
+        "question": "You want the distance PQ across a lake. Straight lines PR and QS cross at C. CP = 60 m, CR = 20 m, CQ = 75 m, CS = 25 m and RS = 24 m. Find PQ in meters.",
+        "answer": 72,
+        "wrong": [
+          "8",
+          "64"
+        ],
+        "hint": "The angles at C are vertical angles, so they are equal. Compare CP with CR and CQ with CS.",
+        "explanation": "CP/CR = 60/20 = 3 and CQ/CS = 75/25 = 3. The angles at C are equal. The triangles are similar by SAS similarity. PQ = 3 × RS = 3 × 24 = 72 m."
+      }
+    ]
+  },
+  "module-3-lesson-5": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.3.5.apply-the-triangle-proportionality-theorem-to-find-unknown-l",
+        "question": "In triangle ABC, D is on AB and E is on AC. DE is parallel to BC. AD = 8 cm, DB = 6 cm and AE = 12 cm. Find EC in centimeters.",
+        "answer": 9,
+        "wrong": [
+          "16",
+          "10",
+          "21"
+        ],
+        "hint": "The parallel line divides the two sides proportionally. Use AD/DB = AE/EC.",
+        "explanation": "8/6 = 12/EC. Then 8 × EC = 72, so EC = 9 cm."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.3.5.apply-the-triangle-proportionality-theorem-to-find-unknown-l",
+        "question": "In triangle ABC, D is on AB and E is on AC. AD = 9 cm, DB = 6 cm and AC = 25 cm. Find AE in centimeters so that DE must be parallel to BC.",
+        "answer": 15,
+        "wrong": [
+          "10",
+          "37.5",
+          "22"
+        ],
+        "hint": "AC is the whole side. Find the whole side AB before you compare.",
+        "explanation": "AB = 9 + 6 = 15 cm. DE is parallel to BC if AE/AC = AD/AB. AE/25 = 9/15 = 3/5. AE = 25 × 3/5 = 15 cm."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.3.5.find-lengths-using-midsegments-and-apply-triangle-proportion",
+        "question": "In triangle PQR, M is the midpoint of PQ and N is the midpoint of PR. MN = 3x − 2 cm and QR = 4x + 10 cm. Find QR in centimeters.",
+        "answer": 38,
+        "wrong": [
+          "19",
+          "7",
+          "58"
+        ],
+        "hint": "MN is a midsegment. Its length is half the length of QR.",
+        "explanation": "2(3x − 2) = 4x + 10. Then 6x − 4 = 4x + 10, so x = 7. QR = 4(7) + 10 = 38 cm. Check: MN = 19 cm."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.3.5.find-lengths-using-midsegments-and-apply-triangle-proportion",
+        "question": "Three parallel streets cross two straight roads. The streets cut the first road into parts of 120 m and 180 m. On the second road, the part that matches 120 m is 140 m long. Find the other part of the second road in meters.",
+        "answer": 210,
+        "wrong": [
+          "200",
+          "93.33"
+        ],
+        "hint": "Three parallel lines divide two transversals proportionally.",
+        "explanation": "120/180 = 140/x. Then 120x = 180 × 140 = 25,200, so x = 210. The other part is 210 m."
+      }
+    ]
+  },
+  "module-3-lesson-6": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.3.6.find-unknown-side-lengths-and-altitudes-in-similar-triangles",
+        "question": "Triangle ABC is similar to triangle DEF, in this order. AB = 10 cm and DE = 15 cm. The altitude from C in triangle ABC is 8 cm. Find the altitude from F in triangle DEF, in centimeters.",
+        "answer": 12,
+        "wrong": [
+          "13",
+          "5.33"
+        ],
+        "hint": "Matching altitudes have the same scale factor as matching sides.",
+        "explanation": "The scale factor is 15/10 = 1.5. The altitude from F is 1.5 × 8 = 12 cm."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.3.6.find-unknown-side-lengths-and-altitudes-in-similar-triangles",
+        "question": "Two triangular signs are similar. Matching altitudes are 12 cm and 20 cm. The perimeter of the smaller sign is 45 cm. Find the perimeter of the larger sign in centimeters.",
+        "answer": 75,
+        "wrong": [
+          "27",
+          "53",
+          "125"
+        ],
+        "hint": "The ratio of the altitudes equals the scale factor. The perimeters have the same ratio.",
+        "explanation": "The scale factor is 20/12 = 5/3. The larger perimeter is 45 × 5/3 = 75 cm."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.3.6.apply-the-triangle-angle-bisector-theorem-and-relate-special",
+        "question": "In triangle ABC, AB = 12 cm, AC = 18 cm and BC = 25 cm. The bisector of angle A meets BC at D. Find BD in centimeters.",
+        "answer": 10,
+        "wrong": [
+          "15",
+          "12.5"
+        ],
+        "hint": "BD is next to AB, and DC is next to AC. Use BD/DC = AB/AC.",
+        "explanation": "BD/DC = 12/18 = 2/3. BC has 2 + 3 = 5 equal parts. Each part is 25 ÷ 5 = 5 cm. BD = 2 × 5 = 10 cm."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.3.6.apply-the-triangle-angle-bisector-theorem-and-relate-special",
+        "question": "Triangle RST is similar to triangle XYZ, in this order. RS = 9 cm and XY = 12 cm. The median from R is 2x + 1 cm long. The median from X is 3x − 1 cm long. Find the length of the median from X in centimeters.",
+        "answer": 20,
+        "wrong": [
+          "7",
+          "15",
+          "5"
+        ],
+        "hint": "Matching medians have the same ratio as matching sides. Solve for x first.",
+        "explanation": "(2x + 1)/(3x − 1) = 9/12 = 3/4. Then 4(2x + 1) = 3(3x − 1), so 8x + 4 = 9x − 3 and x = 7. The median from X is 3(7) − 1 = 20 cm."
+      }
+    ]
+  }
+}

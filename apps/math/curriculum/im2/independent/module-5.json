@@ -1,0 +1,471 @@
+{
+  "module-5-lesson-1": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.5.1.find-radius-diameter-and-circumference-given-any-one-of-thes",
+        "question": "A circle has a diameter of 22 cm. Find its circumference in centimeters. Give the answer in terms of π.",
+        "answer": "22π",
+        "answerFormat": "piMultiple",
+        "wrong": [
+          "44π",
+          "11π",
+          "121π"
+        ],
+        "hint": "The circumference is π times the diameter.",
+        "explanation": "C = πd. The diameter is 22, so C = 22π cm."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.5.1.identify-and-name-circles-radii-chords-and-diameters-use-the",
+        "question": "A circle has center K. Points D, E and F are on the circle. Segment DE passes through K. Segment EF does not pass through K. Which segment is a chord but not a diameter?",
+        "options": [
+          "DE",
+          "KF",
+          "EF",
+          "KD"
+        ],
+        "answer": "EF",
+        "hint": "Both endpoints of a chord are on the circle. A diameter also passes through the center.",
+        "explanation": "KF and KD are radii, because K is the center. DE is a diameter, because it passes through K. EF has both endpoints on the circle and does not pass through K. The answer is EF."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.5.1.identify-and-name-circles-radii-chords-and-diameters-use-the",
+        "question": "A circle has center M. Point T is on the circle. MT = 2x + 3 feet. A diameter of the circle is 5x − 1 feet long. Find the radius in feet.",
+        "answer": 17,
+        "wrong": [
+          "7",
+          "34"
+        ],
+        "hint": "MT is a radius. The diameter is two times the radius.",
+        "explanation": "5x − 1 = 2(2x + 3), so 5x − 1 = 4x + 6 and x = 7. The radius is 2(7) + 3 = 17 feet. Check: the diameter is 5(7) − 1 = 34 feet, and 34 is 2 × 17."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.5.1.find-radius-diameter-and-circumference-given-any-one-of-thes",
+        "question": "A circular running track has a circumference of 50π meters. A straight path goes from the center to the track. Find the length of the path in meters.",
+        "answer": 25,
+        "wrong": [
+          "50",
+          "100"
+        ],
+        "hint": "The path is a radius. First find the diameter from C = πd.",
+        "explanation": "50π = πd, so d = 50. The path is a radius. Its length is 50 ÷ 2 = 25 meters."
+      }
+    ]
+  },
+  "module-5-lesson-2": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.5.2.find-central-angle-measures-and-arc-measures-in-degrees-clas",
+        "question": "Points A, B and C are on a circle. Minor arc AB measures 128°. Major arc ACB is the other arc from A to B. Find the measure of arc ACB in degrees.",
+        "answer": 232,
+        "answerFormat": "degrees",
+        "wrong": [
+          "52",
+          "128"
+        ],
+        "hint": "The minor arc and the major arc together make the full circle.",
+        "explanation": "The full circle measures 360°. Arc ACB measures 360° − 128° = 232°."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.5.2.find-central-angle-measures-and-arc-measures-in-degrees-clas",
+        "question": "Three radii divide a circle into three central angles. The angles measure (2x)°, (3x)° and (4x)°. Find the measure of the largest central angle in degrees.",
+        "answer": 160,
+        "answerFormat": "degrees",
+        "wrong": [
+          "40",
+          "80",
+          "120"
+        ],
+        "hint": "The three central angles add to 360°. Find x first.",
+        "explanation": "2x + 3x + 4x = 360, so 9x = 360 and x = 40. The largest angle is 4(40) = 160°."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.5.2.convert-between-degree-measure-and-radian-measure-find-arc-l",
+        "question": "Convert 150° to radians. Give the answer in terms of π.",
+        "answer": "5π/6",
+        "answerFormat": "piMultiple",
+        "wrong": [
+          "6π/5",
+          "150π",
+          "5π/3"
+        ],
+        "hint": "Multiply the degrees by π/180. Then simplify the fraction.",
+        "explanation": "150 × π/180 = 150π/180. Divide the top and the bottom by 30. The answer is 5π/6."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.5.2.convert-between-degree-measure-and-radian-measure-find-arc-l",
+        "question": "The minute hand of a clock is 18 cm long. It moves for 20 minutes. Find the distance that the tip of the hand moves, in centimeters. Give the answer in terms of π.",
+        "answer": "12π",
+        "answerFormat": "piMultiple",
+        "wrong": [
+          "36π",
+          "6π",
+          "108π"
+        ],
+        "hint": "The hand turns 360° in 60 minutes. Find the angle for 20 minutes. Then find the arc length.",
+        "explanation": "20 minutes is 20/60 = 1/3 of a full turn, or 120°. The circumference is 2π(18) = 36π cm. The arc length is 1/3 × 36π = 12π cm."
+      }
+    ]
+  },
+  "module-5-lesson-3": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.5.3.use-relationships-among-arcs-chords-and-central-angles-apply",
+        "question": "A circle has a radius of 41 cm. A chord is 9 cm from the center. Find the length of the chord in centimeters.",
+        "answer": 80,
+        "wrong": [
+          "40",
+          "32",
+          "64"
+        ],
+        "hint": "Draw the perpendicular from the center to the chord. It divides the chord into two equal parts.",
+        "explanation": "Let t be half of the chord. Then t² + 9² = 41², so t² = 1681 − 81 = 1600 and t = 40. The chord is 2 × 40 = 80 cm."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.5.3.use-relationships-among-arcs-chords-and-central-angles-apply",
+        "question": "In one circle, chords AB and CD have the same length. Minor arc AB measures (4x + 10)°. Minor arc CD measures (6x − 24)°. Find the measure of minor arc AB in degrees.",
+        "answer": 78,
+        "answerFormat": "degrees",
+        "wrong": [
+          "17",
+          "156"
+        ],
+        "hint": "In one circle, equal chords have equal minor arcs. Find x. Then find the arc.",
+        "explanation": "4x + 10 = 6x − 24, so 34 = 2x and x = 17. Arc AB measures 4(17) + 10 = 78°. Check: 6(17) − 24 = 78°."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.5.3.use-relationships-among-arcs-chords-and-central-angles-apply",
+        "question": "A circle has a radius of 29 cm. A chord of the circle is 42 cm long. Find the distance from the center to the chord in centimeters.",
+        "answer": 20,
+        "wrong": [
+          "21",
+          "8",
+          "13"
+        ],
+        "hint": "Use half of the chord, the distance and the radius in a right triangle.",
+        "explanation": "Half of the chord is 21 cm. Then d² + 21² = 29², so d² = 841 − 441 = 400. The distance is 20 cm."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.5.3.use-relationships-among-arcs-chords-and-central-angles-apply",
+        "question": "A tunnel has the shape of part of a circle with a radius of 25 feet. The flat floor is a chord 48 feet wide. The center of the circle is above the floor. Find the height from the middle of the floor to the top of the tunnel, in feet.",
+        "answer": 32,
+        "wrong": [
+          "7",
+          "18",
+          "25"
+        ],
+        "hint": "Find the distance from the floor to the center. Then add the distance from the center to the top.",
+        "explanation": "Half of the floor is 24 feet. Then d² + 24² = 25², so d² = 49 and d = 7. The center is 7 feet above the floor. The top is 25 feet above the center. The height is 7 + 25 = 32 feet."
+      }
+    ]
+  },
+  "module-5-lesson-4": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.5.4.find-the-measure-of-inscribed-angles-and-their-intercepted-a",
+        "question": "An inscribed angle measures 47°. Find the measure of its intercepted arc in degrees.",
+        "answer": 94,
+        "answerFormat": "degrees",
+        "wrong": [
+          "47",
+          "23.5"
+        ],
+        "hint": "An inscribed angle is half of its intercepted arc.",
+        "explanation": "The arc is two times the inscribed angle. The arc measures 2 × 47° = 94°."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.5.4.find-the-measure-of-inscribed-angles-and-their-intercepted-a",
+        "question": "Two inscribed angles intercept the same arc of a circle. They measure (5x − 8)° and (3x + 12)°. Find the measure of the arc in degrees.",
+        "answer": 84,
+        "answerFormat": "degrees",
+        "wrong": [
+          "42",
+          "10",
+          "21"
+        ],
+        "hint": "Inscribed angles that intercept the same arc are equal. Find x, then the angle, then the arc.",
+        "explanation": "5x − 8 = 3x + 12, so 2x = 20 and x = 10. Each angle measures 5(10) − 8 = 42°. The arc measures 2 × 42° = 84°."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.5.4.prove-theorems-about-inscribed-angles-and-apply-properties-o",
+        "question": "Segment AB is a diameter of a circle. Point C is another point on the circle. In triangle ABC, angle A measures (2x + 5)° and angle B measures (3x)°. Find the measure of angle B in degrees.",
+        "answer": 51,
+        "answerFormat": "degrees",
+        "wrong": [
+          "17",
+          "39",
+          "105"
+        ],
+        "hint": "Angle C is inscribed in a semicircle. What is its measure?",
+        "explanation": "Angle C is 90°, so angles A and B add to 90°. 2x + 5 + 3x = 90, so 5x = 85 and x = 17. Angle B measures 3(17) = 51°."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.5.4.prove-theorems-about-inscribed-angles-and-apply-properties-o",
+        "question": "Points J, K and L are on a circle. Angle JKL is a right angle. Which statement must be true?",
+        "options": [
+          "Segment JL has the same length as a radius.",
+          "The intercepted arc JL measures 90°.",
+          "Segment JK is a diameter.",
+          "Segment JL is a diameter."
+        ],
+        "answer": "Segment JL is a diameter.",
+        "hint": "Find the measure of the arc that the 90° inscribed angle intercepts.",
+        "explanation": "The intercepted arc is two times the inscribed angle: 2 × 90° = 180°. This arc is a semicircle. The endpoints of a semicircle are the endpoints of a diameter. Segment JL is a diameter."
+      }
+    ]
+  },
+  "module-5-lesson-5": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.5.5.identify-the-number-of-common-tangents-to-pairs-of-circles-d",
+        "question": "Two circles have radii of 7 cm and 4 cm. Their centers are 11 cm apart. How many lines are tangent to both circles?",
+        "answer": 3,
+        "wrong": [
+          "4",
+          "2",
+          "1"
+        ],
+        "hint": "Add the two radii. Compare the sum with the distance between the centers.",
+        "explanation": "7 + 4 = 11. The sum of the radii equals the distance between the centers. The circles touch at one point on the outside. They have 3 common tangents."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.5.5.identify-the-number-of-common-tangents-to-pairs-of-circles-d",
+        "question": "O is the center of a circle. T is on the circle, and P is outside it. OT = 9 cm, TP = 40 cm and OP = 42 cm. Is segment PT tangent to the circle at T?",
+        "options": [
+          "Yes, because OT is a radius.",
+          "No, because 9² + 40² does not equal 42².",
+          "Yes, because 9² + 40² equals 42².",
+          "No, because 9 + 40 does not equal 42."
+        ],
+        "answer": "No, because 9² + 40² does not equal 42².",
+        "hint": "PT is tangent only if angle OTP is a right angle. Use the Pythagorean theorem to check.",
+        "explanation": "9² + 40² = 81 + 1600 = 1681. But 42² = 1764. The two values are not equal, so angle OTP is not a right angle. PT is not tangent, because 9² + 40² does not equal 42²."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.5.5.find-angle-measures-involving-tangents-find-perimeters-of-po",
+        "question": "O is the center of a circle. PA and PB are tangent to the circle at A and B. Angle AOB measures 132°. Find the measure of angle APB in degrees.",
+        "answer": 48,
+        "answerFormat": "degrees",
+        "wrong": [
+          "132",
+          "66",
+          "228"
+        ],
+        "hint": "A radius to a point of tangency makes a 90° angle. The angles of quadrilateral OAPB add to 360°.",
+        "explanation": "Angles OAP and OBP each measure 90°. Angle APB = 360° − 90° − 90° − 132° = 48°."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.5.5.find-angle-measures-involving-tangents-find-perimeters-of-po",
+        "question": "A triangular frame ABC holds a round gem. Each side is tangent to the gem. The gem touches AB at D, BC at E and CA at F. AD = 7 mm, BE = 9 mm and AC = 15 mm. Find the perimeter of the triangle in millimeters.",
+        "answer": 48,
+        "wrong": [
+          "31",
+          "24",
+          "62"
+        ],
+        "hint": "Two tangent segments from the same point have equal lengths. Find AF first. Then find CF.",
+        "explanation": "AF = AD = 7, so CF = 15 − 7 = 8. Then CE = 8 and BD = 9. The sides are AB = 16, BC = 17 and AC = 15. The perimeter is 16 + 17 + 15 = 48 mm."
+      }
+    ]
+  },
+  "module-5-lesson-6": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.5.6.find-angle-measures-formed-by-chords-tangents-and-secants-in",
+        "question": "Two chords cross inside a circle. An angle and its vertical angle intercept arcs of 74° and 118°. Find the measure of the angle in degrees.",
+        "answer": 96,
+        "answerFormat": "degrees",
+        "wrong": [
+          "22",
+          "192",
+          "44"
+        ],
+        "hint": "The vertex is inside the circle. Use half of the sum of the arcs.",
+        "explanation": "(74° + 118°) ÷ 2 = 192° ÷ 2 = 96°."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.5.6.find-angle-measures-formed-by-chords-tangents-and-secants-in",
+        "question": "Two tangents to a circle meet at a point outside the circle. The smaller arc between the points of tangency measures 110°. Find the angle between the tangents in degrees.",
+        "answer": 70,
+        "answerFormat": "degrees",
+        "wrong": [
+          "55",
+          "125",
+          "180"
+        ],
+        "hint": "Find the larger arc first. For a vertex outside the circle, use half of the difference of the arcs.",
+        "explanation": "The larger arc measures 360° − 110° = 250°. The angle is (250° − 110°) ÷ 2 = 140° ÷ 2 = 70°."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.5.6.apply-angle-measure-relationships-to-find-arc-measures-and-u",
+        "question": "Two secants meet at a point outside a circle. The angle between them measures 28°. The far intercepted arc measures 130°. Find the measure of the near intercepted arc in degrees.",
+        "answer": 74,
+        "answerFormat": "degrees",
+        "wrong": [
+          "102",
+          "186",
+          "51"
+        ],
+        "hint": "The angle is half of the far arc minus the near arc. Write an equation.",
+        "explanation": "28 = (130 − x) ÷ 2, so 56 = 130 − x and x = 74. The near arc measures 74°."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.5.6.apply-angle-measure-relationships-to-find-arc-measures-and-u",
+        "question": "A satellite is above Earth. Two lines from the satellite are tangent to Earth. The angle between these lines is 36°. Use a circle as a model of Earth. Find the measure in degrees of the arc nearest to the satellite, between the two points of tangency.",
+        "answer": 144,
+        "answerFormat": "degrees",
+        "wrong": [
+          "36",
+          "72",
+          "216"
+        ],
+        "hint": "Let the near arc be x°. The other arc is (360 − x)°. Use half of the difference.",
+        "explanation": "36 = ((360 − x) − x) ÷ 2, so 72 = 360 − 2x. Then 2x = 288 and x = 144. The near arc measures 144°."
+      }
+    ]
+  },
+  "module-5-lesson-7": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.5.7.write-the-equation-of-a-circle-in-standard-form-given-center",
+        "question": "A circle has center (−4, 3) and radius 6. Which equation is correct?",
+        "options": [
+          "(x − 4)² + (y + 3)² = 36",
+          "(x + 4)² + (y − 3)² = 36",
+          "(x + 4)² + (y − 3)² = 6",
+          "(x − 4)² + (y + 3)² = 6"
+        ],
+        "answer": "(x + 4)² + (y − 3)² = 36",
+        "hint": "Use (x − h)² + (y − k)² = r². Be careful when h is negative.",
+        "explanation": "h = −4, so x − h = x + 4. k = 3, so y − k = y − 3. r² = 6² = 36. The equation is (x + 4)² + (y − 3)² = 36."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.5.7.write-the-equation-of-a-circle-in-standard-form-given-center",
+        "question": "A circle has center (1, 2). The point (7, 10) is on the circle. The equation of the circle is (x − 1)² + (y − 2)² = k. Find k. Enter only the number.",
+        "answer": 100,
+        "wrong": [
+          "10",
+          "14",
+          "28"
+        ],
+        "hint": "The number k is the square of the radius. Substitute the point in the equation.",
+        "explanation": "(7 − 1)² + (10 − 2)² = 6² + 8² = 36 + 64 = 100. So k = 100."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.5.7.find-points-of-intersection-between-a-circle-and-a-line-appl",
+        "question": "The line x = 6 meets the circle x² + y² = 100 at two points. Find the y-coordinates of these points. Enter only the numbers. Separate the numbers with a comma.",
+        "answer": "-8, 8",
+        "answerFormat": "numberSet",
+        "wrong": [
+          "8",
+          "-64, 64",
+          "-4, 4"
+        ],
+        "hint": "Substitute 6 for x. A positive number has two square roots.",
+        "explanation": "6² + y² = 100, so y² = 100 − 36 = 64. Then y = 8 or y = −8. The y-coordinates are −8 and 8."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.5.7.find-points-of-intersection-between-a-circle-and-a-line-appl",
+        "question": "A sprinkler waters the area inside the circle (x − 2)² + (y + 1)² = 169. Each unit is 1 foot. A straight path follows the line y = 4. Find the length in feet of the part of the path inside the circle.",
+        "answer": 24,
+        "wrong": [
+          "12",
+          "26",
+          "5"
+        ],
+        "hint": "Substitute 4 for y. Find the two x-coordinates. Then find the distance between the two points.",
+        "explanation": "(x − 2)² + (4 + 1)² = 169, so (x − 2)² = 169 − 25 = 144. Then x − 2 = 12 or x − 2 = −12, so x = 14 or x = −10. The length is 14 − (−10) = 24 feet."
+      }
+    ]
+  },
+  "module-5-lesson-8": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.5.8.write-the-equation-of-a-parabola-given-the-focus-and-directr",
+        "question": "A parabola has focus (0, 7) and directrix y = −7. Its equation is x² = ky. Find k. Enter only the number.",
+        "answer": 28,
+        "wrong": [
+          "7",
+          "14",
+          "-28"
+        ],
+        "hint": "The vertex is (0, 0). Use x² = 4py.",
+        "explanation": "The focus is (0, p), so p = 7. Then 4p = 4 × 7 = 28. The equation is x² = 28y, so k = 28."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.5.8.write-the-equation-of-a-parabola-given-the-focus-and-directr",
+        "question": "A parabola has the equation (x − 3)² = −12(y − 4). Find its focus. Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(3,1)",
+          "3,1"
+        ],
+        "alsoCorrect": [
+          "(3, 1)"
+        ],
+        "wrong": [
+          "(3,7)",
+          "(0,4)",
+          "(3,4)",
+          "(3,-8)"
+        ],
+        "hint": "First find the vertex. Then use 4p = −12. The sign of p tells you the direction.",
+        "explanation": "The vertex is (3, 4). 4p = −12, so p = −3. The parabola opens downward. The focus is 3 units below the vertex: (3, 4 − 3) = (3, 1)."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.5.8.apply-parabolic-equations-to-real-world-contexts-highways-tu",
+        "question": "The mirror in a flashlight has the shape of the parabola x² = 10y. The units are centimeters. The vertex is (0, 0). The bulb is at the focus. Find the distance from the vertex to the bulb in centimeters.",
+        "answer": 2.5,
+        "wrong": [
+          "10",
+          "40",
+          "5"
+        ],
+        "hint": "Compare x² = 10y with x² = 4py. The distance is p.",
+        "explanation": "4p = 10, so p = 10 ÷ 4 = 2.5. The bulb is 2.5 cm from the vertex."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.5.8.apply-parabolic-equations-to-real-world-contexts-highways-tu",
+        "question": "The roof of a tunnel has the shape of the parabola x² = −16y. The units are feet. The top of the roof is at (0, 0). The road is on the line y = −9. Find the width of the tunnel at the road in feet.",
+        "answer": 24,
+        "wrong": [
+          "12",
+          "144",
+          "9"
+        ],
+        "hint": "Substitute −9 for y. The width is the distance between the two x-coordinates.",
+        "explanation": "x² = −16(−9) = 144, so x = 12 or x = −12. The width is 12 − (−12) = 24 feet."
+      }
+    ]
+  }
+}

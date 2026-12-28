@@ -1,0 +1,364 @@
+{
+  "module-1-lesson-1": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.1.1.translate-verbal-descriptions-into-correct-numerical-express",
+        "question": "Which expression means \"8 less than the product of 3 and 7\"?",
+        "options": [
+          "8 − 3 × 7",
+          "3 × 7 − 8",
+          "3 × (7 − 8)",
+          "(8 − 3) × 7"
+        ],
+        "answer": "3 × 7 − 8",
+        "hint": "Find the product first. \"8 less than\" a number means that you subtract 8 from it.",
+        "explanation": "The product of 3 and 7 is 3 × 7. Subtract 8 from it. The expression is 3 × 7 − 8."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.1.1.translate-verbal-descriptions-into-correct-numerical-express",
+        "question": "Which expression means \"four times the sum of 9 and 2, divided by 11\"?",
+        "options": [
+          "4 × 9 + 2 ÷ 11",
+          "4 + (9 × 2) ÷ 11",
+          "(4 × 9 + 2) ÷ 11",
+          "4 × (9 + 2) ÷ 11"
+        ],
+        "answer": "4 × (9 + 2) ÷ 11",
+        "hint": "The word \"sum\" makes one group. Put that group in parentheses.",
+        "explanation": "The sum of 9 and 2 is (9 + 2). Four times this sum is 4 × (9 + 2). Then divide by 11."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.1.1.evaluate-numerical-expressions-accurately-using-the-order-of",
+        "question": "Evaluate 5 × (14 − 6) + 3².",
+        "answer": 49,
+        "wrong": [
+          "46",
+          "73"
+        ],
+        "hint": "Work inside the parentheses first. Then find 3². Then multiply. Add last.",
+        "explanation": "14 − 6 = 8 and 3² = 9. Then 5 × 8 = 40, and 40 + 9 = 49."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.1.1.evaluate-numerical-expressions-accurately-using-the-order-of",
+        "question": "Luis buys 3 notebooks for $4 each and 2 pens for $1.50 each. He pays with $20. How much change does he get, in dollars?",
+        "answer": 5,
+        "alsoCorrect": [
+          "$5",
+          "5.00"
+        ],
+        "wrong": [
+          "8",
+          "11"
+        ],
+        "hint": "Find the cost of all the items. Then subtract that total from 20.",
+        "explanation": "The items cost 3 × 4 + 2 × 1.50 = 12 + 3 = 15 dollars. The change is 20 − 15 = 5 dollars."
+      }
+    ]
+  },
+  "module-1-lesson-2": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.1.2.translate-between-algebraic-expressions-and-verbal-expressio",
+        "question": "Write an expression for \"9 less than 4 times n.\"",
+        "answer": {
+          "polynomial": "4n-9"
+        },
+        "alsoCorrect": [
+          "4n − 9",
+          "-9+4n"
+        ],
+        "wrong": [
+          "9-4n",
+          "4n+9",
+          "4(n-9)"
+        ],
+        "hint": "Write \"4 times n\" first. Then subtract 9 from it.",
+        "explanation": "\"4 times n\" is 4n. \"9 less than\" means subtract 9. The expression is 4n − 9."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.1.2.translate-between-algebraic-expressions-and-verbal-expressio",
+        "question": "A gym costs $15 to join and $6 for each visit. Write an expression for the cost, in dollars, of v visits.",
+        "answer": {
+          "polynomial": "6v+15"
+        },
+        "alsoCorrect": [
+          "15 + 6v"
+        ],
+        "wrong": [
+          "15v+6",
+          "21v",
+          "6v"
+        ],
+        "hint": "You pay $15 only one time. You pay $6 for every visit.",
+        "explanation": "The visits cost 6v dollars. The cost to join is 15 dollars. The total cost is 6v + 15 dollars."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.1.2.evaluate-algebraic-expressions-by-substituting-given-values",
+        "question": "Evaluate 2a² − b when a = −3 and b = 5.",
+        "answer": 13,
+        "wrong": [
+          "-23",
+          "31"
+        ],
+        "hint": "Put −3 in parentheses. Square it before you multiply by 2.",
+        "explanation": "(−3)² = 9. Then 2 × 9 = 18, and 18 − 5 = 13."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.1.2.evaluate-algebraic-expressions-by-substituting-given-values",
+        "question": "Evaluate (x + 10) ÷ y when x = 8 and y = 3.",
+        "answer": 6,
+        "wrong": [
+          "34/3",
+          "18"
+        ],
+        "hint": "Add inside the parentheses first. Then divide.",
+        "explanation": "8 + 10 = 18, and 18 ÷ 3 = 6."
+      }
+    ]
+  },
+  "module-1-lesson-3": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.1.3.identify-and-apply-the-reflexive-symmetric-and-transitive-pr",
+        "question": "Which property does this statement show? If 8 + 4 = 12, then 12 = 8 + 4.",
+        "options": [
+          "Reflexive Property of Equality",
+          "Transitive Property of Equality",
+          "Symmetric Property of Equality",
+          "Commutative Property of Addition"
+        ],
+        "answer": "Symmetric Property of Equality",
+        "hint": "Look at the two sides of the equation. What changed?",
+        "explanation": "The two sides of the equation changed places. This is the Symmetric Property of Equality. If a = b, then b = a."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.1.3.identify-and-apply-the-reflexive-symmetric-and-transitive-pr",
+        "question": "Which property does this statement show? If 3 + 5 = 8 and 8 = 2 × 4, then 3 + 5 = 2 × 4.",
+        "options": [
+          "Transitive Property of Equality",
+          "Symmetric Property of Equality",
+          "Reflexive Property of Equality",
+          "Associative Property of Multiplication"
+        ],
+        "answer": "Transitive Property of Equality",
+        "hint": "The number 8 connects two equations.",
+        "explanation": "Both 3 + 5 and 2 × 4 equal 8, so they equal each other. This is the Transitive Property of Equality. If a = b and b = c, then a = c."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.1.3.use-the-commutative-associative-identity-and-inverse-propert",
+        "question": "Use properties to find 25 × 7 × 4 in an easy way. What is the product?",
+        "answer": 700,
+        "wrong": [
+          "175",
+          "128"
+        ],
+        "hint": "Change the order. Multiply 25 and 4 first.",
+        "explanation": "25 × 7 × 4 = 25 × 4 × 7 by the Commutative Property. Then 100 × 7 = 700."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.1.3.use-the-commutative-associative-identity-and-inverse-propert",
+        "question": "Which property explains this step? (17 + 6) + 4 = 17 + (6 + 4)",
+        "options": [
+          "Commutative Property of Addition",
+          "Additive Identity Property",
+          "Additive Inverse Property",
+          "Associative Property of Addition"
+        ],
+        "answer": "Associative Property of Addition",
+        "hint": "The order of the numbers is the same. What changed?",
+        "explanation": "Only the grouping changed. This is the Associative Property of Addition."
+      }
+    ]
+  },
+  "module-1-lesson-4": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.1.4.apply-the-distributive-property-to-rewrite-and-evaluate-nume",
+        "question": "Use the Distributive Property to find 7 × 103.",
+        "answer": 721,
+        "wrong": [
+          "703",
+          "724"
+        ],
+        "hint": "Write 103 as 100 + 3. Multiply each part by 7.",
+        "explanation": "7 × (100 + 3) = 700 + 21 = 721."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.1.4.apply-the-distributive-property-to-rewrite-and-evaluate-nume",
+        "question": "One costume needs 4 1/2 yards of cloth. How many yards do 8 costumes need?",
+        "answer": 36,
+        "wrong": [
+          "32.5",
+          "32"
+        ],
+        "hint": "Write 4 1/2 as 4 + 1/2. Multiply each part by 8.",
+        "explanation": "8 × (4 + 1/2) = 32 + 4 = 36 yards."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.1.4.use-the-distributive-property-to-simplify-algebraic-expressi",
+        "question": "Simplify 3(2x + 5) − 4x.",
+        "answer": {
+          "polynomial": "2x+15"
+        },
+        "alsoCorrect": [
+          "15 + 2x"
+        ],
+        "wrong": [
+          "2x+5",
+          "10x+15",
+          "6x+15-4x+1"
+        ],
+        "hint": "Multiply both terms in the parentheses by 3. Then combine the x terms.",
+        "explanation": "3(2x + 5) = 6x + 15. Then 6x − 4x = 2x. The answer is 2x + 15."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.1.4.use-the-distributive-property-to-simplify-algebraic-expressi",
+        "question": "Simplify −2(y − 6) + 5y.",
+        "answer": {
+          "polynomial": "3y+12"
+        },
+        "alsoCorrect": [
+          "12 + 3y"
+        ],
+        "wrong": [
+          "3y-12",
+          "7y+12"
+        ],
+        "hint": "Multiply −2 by y and by −6. Check the sign of the second product.",
+        "explanation": "−2(y − 6) = −2y + 12. Then −2y + 5y = 3y. The answer is 3y + 12."
+      }
+    ]
+  },
+  "module-1-lesson-5": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.1.5.write-absolute-value-expressions-that-model-real-world-dista",
+        "question": "A label says that a bag holds 500 grams. The real mass is m grams. Which expression always gives the positive difference between the real mass and the label?",
+        "options": [
+          "m − 500",
+          "|m − 500|",
+          "|m| − 500",
+          "|m + 500|"
+        ],
+        "answer": "|m − 500|",
+        "hint": "Subtract the two masses. Then make sure that the result cannot be negative.",
+        "explanation": "The difference is m − 500. It can be negative. The absolute value |m − 500| is never negative."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.1.5.write-absolute-value-expressions-that-model-real-world-dista",
+        "question": "The temperature is −4 °C in the morning and 9 °C at noon. Find the distance between these temperatures, in degrees Celsius.",
+        "answer": 13,
+        "wrong": [
+          "5",
+          "-13"
+        ],
+        "hint": "Write the distance as |−4 − 9|.",
+        "explanation": "|−4 − 9| = |−13| = 13. The temperatures are 13 degrees apart."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.1.5.evaluate-absolute-value-expressions-by-substituting-given-va",
+        "question": "Evaluate |x + 3| when x = −11.",
+        "answer": 8,
+        "wrong": [
+          "-8",
+          "14"
+        ],
+        "hint": "Add inside the bars first. Then take the absolute value.",
+        "explanation": "−11 + 3 = −8, and |−8| = 8."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.1.5.evaluate-absolute-value-expressions-by-substituting-given-va",
+        "question": "Evaluate 12 − 2|a − 5| when a = 1.",
+        "answer": 4,
+        "wrong": [
+          "20",
+          "40"
+        ],
+        "hint": "Find |a − 5| first. Then multiply by 2. Subtract last.",
+        "explanation": "|1 − 5| = |−4| = 4. Then 2 × 4 = 8, and 12 − 8 = 4."
+      }
+    ]
+  },
+  "module-1-lesson-6": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.1.6.use-ratios-and-percentages-as-metrics-to-model-real-world-si",
+        "question": "A player makes 18 of 24 shots. What percent of the shots does the player make?",
+        "answer": 75,
+        "answerFormat": "percent",
+        "alsoCorrect": [
+          "75%"
+        ],
+        "wrong": [
+          "18",
+          "0.75"
+        ],
+        "hint": "Divide the shots made by all the shots. Then change the decimal to a percent.",
+        "explanation": "18 ÷ 24 = 0.75, and 0.75 = 75%."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.1.6.use-ratios-and-percentages-as-metrics-to-model-real-world-si",
+        "question": "A family earns $4,000 each month and pays $1,300 each month for debt. What percent of the income pays for debt?",
+        "answer": 32.5,
+        "answerFormat": "percent",
+        "alsoCorrect": [
+          "32.5%"
+        ],
+        "wrong": [
+          "36",
+          "0.325"
+        ],
+        "hint": "Divide the debt payment by the income.",
+        "explanation": "1300 ÷ 4000 = 0.325, and 0.325 = 32.5%."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.1.6.determine-a-reasonable-level-of-accuracy-when-performing-mul",
+        "question": "One van holds 7 students. 45 students go on a trip. How many vans does the school need?",
+        "answer": 7,
+        "wrong": [
+          "6",
+          "6.43"
+        ],
+        "hint": "Divide 45 by 7. Then decide if you must round up or down so that every student has a seat.",
+        "explanation": "45 ÷ 7 is about 6.43. Six vans hold only 42 students. The school needs 7 vans."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.1.6.determine-a-reasonable-level-of-accuracy-when-performing-mul",
+        "question": "A scale shows mass to the nearest gram. A calculator gives 48.66667 grams for the mean of three masses. Which report has a reasonable accuracy for this scale?",
+        "options": [
+          "48.66667 grams",
+          "48.667 grams",
+          "49 grams",
+          "50 grams"
+        ],
+        "answer": "49 grams",
+        "hint": "The scale cannot measure parts of a gram. Use the same accuracy.",
+        "explanation": "The scale measures to the nearest gram. Round 48.66667 to the nearest gram. The result is 49 grams."
+      }
+    ]
+  }
+}

@@ -60,6 +60,50 @@ beforeEach(() => {
   access.mockResolvedValue([{ courseKey: "precalc", status: "active" }]);
 });
 
+// These rows correct the text or the source lesson of the teacher report. The report keeps the
+// earlier text. The next test gives the reason for each correction.
+const corrected: Record<string, object> = {
+  "200>210": {
+    check:
+      "In interval notation, [ or ] includes an endpoint, ( or ) leaves it out, and ∪ means “or”. Write the union for x ≤ −1 or x > 4 in interval notation. Test −1, 2 and 5 to explain which regions belong.",
+  },
+  "435>433": {
+    retry:
+      "B lies between A and C. AB = x + 1, BC = x² and AC = 13. Write the segment equation. Test x = 3 and x = −4 in the equation. Each value that makes it true is a root. Then find all three lengths for each root. Which root fits the segment?",
+  },
+  "474>518": {
+    example:
+      "Angles P and X are right angles in triangles PQR and XYZ. QR = YZ and PQ = XY. Write a two-column proof of △PQR ≅ △XYZ.",
+    steps: [
+      "Statement: ∠P and ∠X are right angles. Reason: given. The sides opposite them, QR and YZ, are the hypotenuses.",
+      "Statement: QR = YZ and PQ = XY. Reason: given. PQ and XY are legs.",
+      "Statement: △PQR ≅ △XYZ. Reason: hypotenuse-leg theorem.",
+    ],
+    practice:
+      "Angles B and E are right angles in triangles ABC and DEF. AC = DF and BC = EF. Write a two-column proof of △ABC ≅ △DEF. Name the role of each side.",
+  },
+  "474>519": {
+    title: "Give a reason for each step",
+    example:
+      "Points P, Q, R and S lie on a line in that order. PR = QS. Write a two-column proof that PQ = RS.",
+    steps: [
+      "Statement: PR = QS. Reason: given.",
+      "Statement: PR = PQ + QR and QS = QR + RS. Reason: segment addition.",
+      "Statement: PQ + QR = QR + RS. Reason: substitution.",
+      "Statement: PQ = RS. Reason: subtract QR from both sides.",
+    ],
+    practice:
+      "In triangle PQR, angles Q and R are congruent. Sides opposite congruent angles are equal by the converse of the isosceles triangle theorem. Write a two-column proof with a given row and a conclusion row about two sides. Give a reason for each row.",
+  },
+  "706>710": {
+    source: "IM2.12.5",
+  },
+  "356>831": {
+    practice:
+      "Four trips took 6, 10, 14 and 18 minutes. The mean is 12 minutes. Find the standard deviation if this is the full population. For a sample, divide by one less than the number of values. How would the standard deviation change if these were a sample?",
+  },
+};
+
 it("uses only the student fields from each direct link in the teacher report", () => {
   const html = readFileSync("../../outputs/hs-curriculum-review.html", "utf8");
   const data = JSON.parse(
@@ -140,6 +184,7 @@ it("uses only the student fields from each direct link in the teacher report", (
         practice,
         check: (tasks[key] ?? tasks[from])[0],
         retry: (forms?.[1] ?? tasks[to].slice(-2))[0],
+        ...corrected[key],
       };
     }),
   );
@@ -147,6 +192,24 @@ it("uses only the student fields from each direct link in the teacher report", (
   expect(links.filter((row) => row.source.split(".")[0] !== row.target.split(".")[0])).toHaveLength(
     44,
   );
+});
+
+it("gives the notation and the rule that each corrected question needs", () => {
+  const row = (from: number, to: number) => links.find((l) => l.from === from && l.to === to)!;
+  // The Square Root Property starts in IM2 12.5. IM2 12.4 teaches factoring.
+  expect(row(706, 710).source).toBe("IM2.12.5");
+  expect(row(356, 831).practice).toContain("divide by one less than the number of values");
+  // IM1 writes these solutions as inequalities, so the check explains the interval symbols.
+  expect(row(200, 210).check).toMatch(/\[ or \] includes an endpoint.*∪ means “or”/);
+  // IM1 does not teach factoring. The student tests the two given roots.
+  expect(row(435, 433).retry).toContain("Test x = 3 and x = −4");
+  expect(row(435, 433).retry).not.toContain("Find both roots");
+  // The earlier skill for both links is a two-column proof.
+  for (const to of [518, 519]) {
+    expect(row(474, to).example).toContain("two-column proof");
+    expect(row(474, to).steps.every((step) => step.includes("Reason: "))).toBe(true);
+    expect(row(474, to).practice).toContain("two-column proof");
+  }
 });
 
 it("keeps every graph prompt legible without access to the teacher report", () => {

@@ -19,74 +19,10 @@ import {
   parentCheckpoints,
 } from "@/convex/integrated";
 import { practiceSubmissionEnvelopeSchema } from "@math-platform/practice-core";
+import { INDEPENDENT_MODULES } from "@/lib/courses/independent";
+import { fixture, type Row } from "./_helpers/fixture";
 const assigned = vi.hoisted(() => vi.fn());
 vi.mock("@/convex/teacher/content_authoring", () => ({ activeLessonAssignments: assigned }));
-type Row = Record<string, unknown> & { _id: string };
-function fixture() {
-  const tables: Record<string, Row[]> = {};
-  const rows = (table: string) => (tables[table] ??= []);
-  const db = {
-    get: async (id: string) => rows(id.split(":")[0]).find((row) => row._id === id) ?? null,
-    patch: async (id: string, patch: Record<string, unknown>) => {
-      Object.assign(
-        rows(id.split(":")[0]).find((row) => row._id === id)!,
-        patch,
-      );
-    },
-    insert: async (table: string, doc: Record<string, unknown>) => {
-      const id = table + ":" + rows(table).length;
-      rows(table).push({ ...doc, _id: id });
-      return id;
-    },
-    query(table: string) {
-      const fields: Record<string, unknown> = {};
-      let after = 0;
-      const result = () =>
-        rows(table).filter(
-          (row) =>
-            Object.entries(fields).every(([k, v]) => row[k] === v) &&
-            (!after || Number(row.attemptOrdinal) > after),
-        );
-      let descending = false;
-      const query = {
-        collect: async () => result(),
-        async *[Symbol.asyncIterator]() {
-          yield* result();
-        },
-        order(direction: string) {
-          descending = direction === "desc";
-          return query;
-        },
-        first() {
-          return result().at(descending ? -1 : 0) ?? null;
-        },
-        eq(key: string, value: unknown) {
-          fields[key] = value;
-          return query;
-        },
-        gt(key: string, value: number) {
-          expect(key).toBe("attemptOrdinal");
-          after = value;
-          return query;
-        },
-        withIndex(_name: string, apply: (q: unknown) => unknown) {
-          apply(query);
-          return query;
-        },
-        unique() {
-          const found = result();
-          if (found.length > 1) throw new Error("Duplicate row");
-          return found[0] ?? null;
-        },
-        take(n: number) {
-          return result().slice(0, n);
-        },
-      };
-      return query;
-    },
-  };
-  return { ctx: { db } as unknown as MutationCtx, rows, tables };
-}
 const keys = ["im1", "im2"] as const;
 const probabilitySlug = "module-7-lesson-2";
 const earlierQuestion =
@@ -147,7 +83,8 @@ it("seeds each course once, preserving shared standards and separating duplicate
   expect(rows("courses")).toHaveLength(2);
   expect(rows("lessons")).toHaveLength(189);
   expect(rows("lesson_versions")).toHaveLength(189);
-  expect(rows("activities")).toHaveLength(189);
+  const work = keys.flatMap((key) => INDEPENDENT_MODULES[key].flatMap((m) => Object.keys(m)));
+  expect(rows("activities")).toHaveLength(189 + work.length);
   expect(
     rows("lessons")
       .filter((l) => l.slug === "module-1-lesson-1")
@@ -161,7 +98,7 @@ it("seeds each course once, preserving shared standards and separating duplicate
   expect(standards.every((s) => s.code === canonicalCcssCode(String(s.code)))).toBe(true);
   expect(rows("objective_policies")).toHaveLength(48);
   expect(rows("objective_policies").every((p) => p.courseKey === "im2")).toBe(true);
-  expect(rows("lesson_standards")).toHaveLength(318);
+  expect(rows("lesson_standards")).toHaveLength(323);
   for (const courseKey of keys) {
     const families = rows("practice_variants").filter((r) => r.courseKey === courseKey);
     expect(families).toHaveLength(catalogs[courseKey].families.length);
@@ -287,10 +224,10 @@ it("shows all three vowels and visible set braces in the IM2 7.2 Learn section",
     .sections[0];
   expect(readFileSync("curriculum/im2/modules/module-7-lesson-2", "utf8")).toContain(content);
   const { container } = render(createElement(LessonMarkdownRenderer, { content }));
-  expect(container.textContent).toContain("A = {A, E, I}");
   const formulas = Array.from(container.querySelectorAll(".katex-html"), (node) =>
     node.textContent?.replace(/\s/g, ""),
   );
+  expect(formulas).toContain("A={A,E,I}");
   expect(formulas).toContain("A∩B={6}");
   expect(formulas).toContain("A∪B={A,E,I,J}");
 });
@@ -299,7 +236,10 @@ it("updates only the earlier IM1 teaching sections and preserves teacher edition
   const { ctx, rows, tables } = fixture();
   await seedMetadata(ctx, "im1");
   const load = async () => {
-    for (const unit of [7, 10]) await seedModule(ctx, "im1", unit);
+    const messages = [];
+    for (const unit of new Set(catalogs.im1.lessons.map((l) => l.unitNumber)))
+      messages.push(...(await seedModule(ctx, "im1", unit)));
+    return messages;
   };
   await load();
   const sections = [];
@@ -326,8 +266,8 @@ it("updates only the earlier IM1 teaching sections and preserves teacher edition
   });
   const copy: Row = { ...original, _id: "teacher-section", phaseVersionId: "teacher-phase" };
   rows("phase_sections").push(copy);
-  await load();
-  expect(sections).toHaveLength(29);
+  expect(await load()).toEqual([]);
+  expect(sections.length).toBeGreaterThanOrEqual(29);
   for (const { section, expected, markdown } of sections) {
     expect(section.content, section._id).toEqual(expected);
     expect(section.content, section._id).not.toEqual({ markdown });
@@ -335,7 +275,10 @@ it("updates only the earlier IM1 teaching sections and preserves teacher edition
   expect(copy.content).toEqual({ markdown: sections[0].markdown });
   original.content = { markdown: sections[0].markdown + "\nExtra note" };
   const result = structuredClone(tables);
-  await load();
+  // A different stored text stays. The message names the lesson and the section.
+  expect(await load()).toEqual([
+    expect.stringMatching(/^Kept the stored text of im1\/module-\d+-lesson-\d+, section \d+\./),
+  ]);
   expect(tables).toEqual(result);
 });
 
@@ -441,7 +384,11 @@ it("refreshes only the original IM2 7.2 copy and keeps both old grades across tw
   await seedModule(ctx, courseKey, 7);
   expect(section.content).toEqual({ markdown: original + "\nTeacher notes" });
   activity.props = { courseKey, lessonSlug: probabilitySlug, prompt: earlierQuestion + " " };
-  await expect(seedModule(ctx, courseKey, 7)).rejects.toThrow("Existing lesson does not match");
+  const mismatch = structuredClone(tables);
+  expect(await seedModule(ctx, courseKey, 7)).toContain(
+    "Existing lesson does not match im2/module-7-lesson-2. It was not updated.",
+  );
+  expect(tables).toEqual(mismatch);
   expect(await get(fresh)).toBeNull();
 });
 

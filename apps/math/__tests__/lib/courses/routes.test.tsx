@@ -18,6 +18,7 @@ vi.mock("next/navigation", () => ({
   notFound: () => {
     throw new Error("missing");
   },
+  useRouter: () => ({ refresh: vi.fn() }),
   usePathname: () => "/teacher/dashboard",
   useSearchParams: () => new URLSearchParams(),
 }));

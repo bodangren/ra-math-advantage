@@ -1,0 +1,381 @@
+{
+  "module-6-lesson-1": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.6.1.graph-the-solution-set-of-a-one-step-inequality-on-a-number",
+        "question": "A number line has an open circle at −3. The shading goes to the right. Write the inequality. Use the variable x.",
+        "answer": [
+          "x>-3",
+          "-3<x"
+        ],
+        "wrong": [
+          "x>=-3",
+          "x<-3",
+          "x>3"
+        ],
+        "hint": "An open circle means that the boundary value is not a solution. Numbers to the right are greater.",
+        "explanation": "The circle is open, so −3 is not included. The shading goes to the right, so x is greater than −3. The inequality is x > −3."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.6.1.graph-the-solution-set-of-a-one-step-inequality-on-a-number",
+        "question": "Solve x + 9 ≤ 4. How do you graph the solution on a number line?",
+        "options": [
+          "Closed circle at −5, shade to the left",
+          "Open circle at −5, shade to the left",
+          "Closed circle at −5, shade to the right",
+          "Closed circle at 13, shade to the left"
+        ],
+        "answer": "Closed circle at −5, shade to the left",
+        "hint": "Subtract 9 from both sides. Then decide if the boundary value is a solution.",
+        "explanation": "Subtract 9 from both sides: x ≤ −5. The symbol ≤ includes −5, so the circle is closed. Smaller numbers are to the left. The graph has a closed circle at −5 and shading to the left."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.6.1.solve-one-step-inequalities-with-negative-factors",
+        "question": "Solve −6x < 48. Enter an inequality.",
+        "answer": [
+          "x>-8",
+          "-8<x"
+        ],
+        "wrong": [
+          "x<-8",
+          "x>8",
+          "x>=-8"
+        ],
+        "hint": "Divide both sides by −6. What must you do to the inequality symbol when you divide by a negative number?",
+        "explanation": "Divide both sides by −6 and reverse the symbol. 48 ÷ (−6) = −8. The solution is x > −8."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.6.1.solve-one-step-inequalities-with-negative-factors",
+        "question": "In a game, each mistake changes your score by −7 points. Your total change must be at least −63 points. The inequality is −7m ≥ −63, where m is the number of mistakes. Solve for m. Enter an inequality.",
+        "answer": [
+          "m<=9",
+          "9>=m"
+        ],
+        "wrong": [
+          "m>=9",
+          "m<=-9",
+          "m<9"
+        ],
+        "hint": "Divide both sides by −7. Remember the rule for a negative divisor.",
+        "explanation": "Divide both sides by −7 and reverse the symbol. −63 ÷ (−7) = 9. The solution is m ≤ 9. You can make 9 mistakes or fewer."
+      }
+    ]
+  },
+  "module-6-lesson-2": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.6.2.solve-multi-step-linear-inequalities-using-the-distributive",
+        "question": "Solve 3(x − 4) + 2 < 11. Enter an inequality.",
+        "answer": [
+          "x<7",
+          "7>x"
+        ],
+        "wrong": [
+          "x>7",
+          "x<=7",
+          "x<13/3"
+        ],
+        "hint": "Multiply both terms in the parentheses by 3. Then combine the constants.",
+        "explanation": "3x − 12 + 2 < 11, so 3x − 10 < 11. Add 10: 3x < 21. Divide by 3. The solution is x < 7."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.6.2.solve-multi-step-linear-inequalities-using-the-distributive",
+        "question": "Solve 4x − 7 > 9x + 8. Enter an inequality.",
+        "answer": [
+          "x<-3",
+          "-3>x"
+        ],
+        "wrong": [
+          "x>-3",
+          "x<3",
+          "x>3"
+        ],
+        "hint": "Put the x terms on one side and the numbers on the other side. Look at the sign of the number that you divide by.",
+        "explanation": "Subtract 9x: −5x − 7 > 8. Add 7: −5x > 15. Divide by −5 and reverse the symbol. The solution is x < −3."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.6.2.solve-multi-step-linear-inequalities-using-the-distributive",
+        "question": "Solve 5 − 2(x + 3) ≥ 9. Enter an inequality.",
+        "answer": [
+          "x<=-5",
+          "-5>=x"
+        ],
+        "wrong": [
+          "x>=-5",
+          "x<=0",
+          "x<=-1/2"
+        ],
+        "hint": "Multiply x and 3 by −2 first. Do not subtract 2 from 5 first.",
+        "explanation": "5 − 2x − 6 ≥ 9, so −2x − 1 ≥ 9. Add 1: −2x ≥ 10. Divide by −2 and reverse the symbol. The solution is x ≤ −5."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.6.2.solve-multi-step-linear-inequalities-using-the-distributive",
+        "question": "A class plans a trip. Each student needs a ticket for $9 and a lunch for $6. The bus costs $70 for the whole class. The class can spend at most $250. What is the greatest number of students that can go?",
+        "answer": 12,
+        "wrong": [
+          "16",
+          "20",
+          "21"
+        ],
+        "hint": "Let n be the number of students. Write n(9 + 6) for the tickets and lunches. Pay for the bus one time.",
+        "explanation": "15n + 70 ≤ 250. Subtract 70: 15n ≤ 180. Divide by 15: n ≤ 12. The greatest number of students is 12."
+      }
+    ]
+  },
+  "module-6-lesson-3": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.6.3.solve-compound-inequalities-involving-and-and-or-and-express",
+        "question": "Solve −4 < x + 3 ≤ 9. Write one inequality with x in the middle.",
+        "answer": [
+          "-7<x<=6",
+          "6>=x>-7",
+          "x>-7 and x<=6",
+          "x<=6 and x>-7",
+          "x>-7 and 6>=x",
+          "6>=x and x>-7",
+          "-7<x and x<=6",
+          "x<=6 and -7<x",
+          "-7<x and 6>=x",
+          "6>=x and -7<x"
+        ],
+        "wrong": [
+          "-7<=x<6",
+          "-1<x<=12",
+          "-7<x<6"
+        ],
+        "hint": "Subtract 3 from all three parts. Keep both symbols.",
+        "explanation": "Subtract 3 from all three parts: −4 − 3 < x ≤ 9 − 3. The solution is −7 < x ≤ 6."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.6.3.solve-compound-inequalities-involving-and-and-or-and-express",
+        "question": "Solve x − 5 < −8 or 2x ≥ 10. Enter two inequalities. Write the word \"or\" between them.",
+        "answer": [
+          "x<-3 or x>=5",
+          "x>=5 or x<-3",
+          "x<-3 or 5<=x",
+          "5<=x or x<-3",
+          "-3>x or x>=5",
+          "x>=5 or -3>x",
+          "-3>x or 5<=x",
+          "5<=x or -3>x"
+        ],
+        "wrong": [
+          "x<-3 and x>=5",
+          "x<-13 or x>=5",
+          "x<=-3 or x>5",
+          "5<=x<-3"
+        ],
+        "hint": "Solve each inequality by itself. Keep the word \"or\" in the answer.",
+        "explanation": "For x − 5 < −8, add 5: x < −3. For 2x ≥ 10, divide by 2: x ≥ 5. The solution is x < −3 or x ≥ 5."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.6.3.solve-compound-inequalities-involving-and-and-or-and-express",
+        "question": "Solve −5 ≤ 4x + 7 < 23. Write one inequality with x in the middle.",
+        "answer": [
+          "-3<=x<4",
+          "4>x>=-3",
+          "x>=-3 and x<4",
+          "x<4 and x>=-3",
+          "x>=-3 and 4>x",
+          "4>x and x>=-3",
+          "-3<=x and x<4",
+          "x<4 and -3<=x",
+          "-3<=x and 4>x",
+          "4>x and -3<=x"
+        ],
+        "wrong": [
+          "-3<x<=4",
+          "-12<=x<16",
+          "-3<=x<7.5"
+        ],
+        "hint": "Do the same operation to all three parts. Subtract first. Then divide.",
+        "explanation": "Subtract 7 from all three parts: −12 ≤ 4x < 16. Divide all three parts by 4. The solution is −3 ≤ x < 4."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.6.3.solve-compound-inequalities-involving-and-and-or-and-express",
+        "question": "An empty box has a mass of 2 kg. Each book has a mass of 3 kg. The total mass of the box and the books must be at least 14 kg and at most 23 kg. How many different numbers of books are possible?",
+        "answer": 4,
+        "wrong": [
+          "3",
+          "7",
+          "2"
+        ],
+        "hint": "Let b be the number of books. Write 14 ≤ 3b + 2 ≤ 23. Solve it. Then count the whole numbers.",
+        "explanation": "14 ≤ 3b + 2 ≤ 23. Subtract 2: 12 ≤ 3b ≤ 21. Divide by 3: 4 ≤ b ≤ 7. The possible numbers are 4, 5, 6 and 7. There are 4 possible numbers."
+      }
+    ]
+  },
+  "module-6-lesson-4": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.6.4.solve-absolute-value-inequalities-and-rewrite-them-as-compou",
+        "question": "Solve |x − 4| < 9. Write one inequality with x in the middle.",
+        "answer": [
+          "-5<x<13",
+          "13>x>-5",
+          "x>-5 and x<13",
+          "x<13 and x>-5",
+          "x>-5 and 13>x",
+          "13>x and x>-5",
+          "-5<x and x<13",
+          "x<13 and -5<x",
+          "-5<x and 13>x",
+          "13>x and -5<x"
+        ],
+        "wrong": [
+          "x<13",
+          "-13<x<5",
+          "-5<=x<=13"
+        ],
+        "hint": "Rewrite it as −9 < x − 4 < 9. Then add 4 to all three parts.",
+        "explanation": "−9 < x − 4 < 9. Add 4 to all three parts. The solution is −5 < x < 13."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.6.4.solve-absolute-value-inequalities-and-rewrite-them-as-compou",
+        "question": "Solve |x + 1| ≥ 7. Enter two inequalities. Write the word \"or\" between them.",
+        "answer": [
+          "x<=-8 or x>=6",
+          "x>=6 or x<=-8",
+          "x<=-8 or 6<=x",
+          "6<=x or x<=-8",
+          "-8>=x or x>=6",
+          "x>=6 or -8>=x",
+          "-8>=x or 6<=x",
+          "6<=x or -8>=x"
+        ],
+        "wrong": [
+          "-8<=x<=6",
+          "x>=6",
+          "x<-8 or x>6",
+          "x<=-6 or x>=8"
+        ],
+        "hint": "The distance is 7 or more, so there are two separate parts. Write one part with −7 and one part with 7.",
+        "explanation": "x + 1 ≤ −7 or x + 1 ≥ 7. Subtract 1 from both sides of each part. The solution is x ≤ −8 or x ≥ 6."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.6.4.solve-absolute-value-inequalities-and-rewrite-them-as-compou",
+        "question": "What is the solution of |3x + 5| < −2?",
+        "options": [
+          "All real numbers",
+          "No solution",
+          "−7/3 < x < −1",
+          "x < −7/3 or x > −1"
+        ],
+        "answer": "No solution",
+        "hint": "Can an absolute value be a negative number?",
+        "explanation": "An absolute value is always 0 or greater. It can never be less than −2. There is no solution."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.6.4.solve-absolute-value-inequalities-and-rewrite-them-as-compou",
+        "question": "A bag of rice should have a mass of 250 grams. A bag passes the check if its mass m differs from 250 grams by at most 6 grams. So |m − 250| ≤ 6. Solve for m. Write one inequality with m in the middle.",
+        "answer": [
+          "244<=m<=256",
+          "256>=m>=244",
+          "m>=244 and m<=256",
+          "m<=256 and m>=244",
+          "m>=244 and 256>=m",
+          "256>=m and m>=244",
+          "244<=m and m<=256",
+          "m<=256 and 244<=m",
+          "244<=m and 256>=m",
+          "256>=m and 244<=m"
+        ],
+        "wrong": [
+          "244<m<256",
+          "-6<=m<=6",
+          "m<=256",
+          "m<=244 or m>=256"
+        ],
+        "hint": "Rewrite it as −6 ≤ m − 250 ≤ 6. Then add 250 to all three parts.",
+        "explanation": "−6 ≤ m − 250 ≤ 6. Add 250 to all three parts. The solution is 244 ≤ m ≤ 256. A bag passes from 244 grams to 256 grams."
+      }
+    ]
+  },
+  "module-6-lesson-5": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.6.5.graph-linear-inequalities-in-two-variables-written-in-slope",
+        "question": "How do you graph y > 2x − 5?",
+        "options": [
+          "Solid line y = 2x − 5, shade above",
+          "Dashed line y = 2x − 5, shade below",
+          "Dashed line y = 2x − 5, shade above",
+          "Solid line y = 2x − 5, shade below"
+        ],
+        "answer": "Dashed line y = 2x − 5, shade above",
+        "hint": "The symbol > does not include the points on the line. Test the point (0, 0).",
+        "explanation": "The symbol > does not include the line, so the line is dashed. Test (0, 0): 0 > −5 is true. Shade the side with (0, 0), which is above the line. The graph has a dashed line and shading above."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.6.5.graph-linear-inequalities-in-two-variables-written-in-slope",
+        "question": "How do you graph x + 2y ≤ 8?",
+        "options": [
+          "Solid line x + 2y = 8, shade the side with (0, 0)",
+          "Dashed line x + 2y = 8, shade the side with (0, 0)",
+          "Solid line x + 2y = 8, shade the side without (0, 0)",
+          "Dashed line x + 2y = 8, shade the side without (0, 0)"
+        ],
+        "answer": "Solid line x + 2y = 8, shade the side with (0, 0)",
+        "hint": "Does the symbol ≤ include the points on the line? Put x = 0 and y = 0 into the inequality.",
+        "explanation": "The symbol ≤ includes the line, so the line is solid. Test (0, 0): 0 + 2(0) ≤ 8 is true. Shade the side with (0, 0)."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.6.5.graph-linear-inequalities-in-two-variables-written-in-slope",
+        "question": "You want to graph 6x − 2y > 8. First solve the inequality for y. Enter an inequality with y alone on one side.",
+        "answer": [
+          "y<3x-4",
+          "3x-4>y",
+          "y<-4+3x",
+          "-4+3x>y"
+        ],
+        "wrong": [
+          "y>3x-4",
+          "y<-3x+4",
+          "y<=3x-4",
+          "y<3x+4"
+        ],
+        "hint": "Subtract 6x from both sides. Then divide every term by −2. Remember the rule for a negative divisor.",
+        "explanation": "Subtract 6x: −2y > −6x + 8. Divide by −2 and reverse the symbol. The answer is y < 3x − 4."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.6.5.graph-linear-inequalities-in-two-variables-written-in-slope",
+        "question": "A school sells x adult tickets for $5 each and y child tickets for $3 each. It wants to collect at least $120. Write an inequality for this situation. Keep the x term and the y term on the same side.",
+        "answer": [
+          "5x+3y>=120",
+          "3y+5x>=120",
+          "120<=5x+3y",
+          "120<=3y+5x"
+        ],
+        "wrong": [
+          "5x+3y<=120",
+          "5x+3y>120",
+          "3x+5y>=120",
+          "x+y>=120"
+        ],
+        "hint": "Write an expression for the total money. \"At least\" means that the total can be equal to 120 or greater.",
+        "explanation": "Adult tickets give 5x dollars. Child tickets give 3y dollars. The total must be 120 or more. The inequality is 5x + 3y ≥ 120."
+      }
+    ]
+  }
+}

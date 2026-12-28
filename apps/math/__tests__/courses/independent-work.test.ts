@@ -1,0 +1,267 @@
+import { beforeEach, expect, it, vi } from "vitest";
+import { getLesson, completeReading, teacherCheckpoints } from "@/convex/integrated";
+import { submitActivity, getLessonPracticeReceipt } from "@/convex/activities";
+import { seedMetadata, seedModule } from "@/convex/seed/integrated";
+import { getStudentKnowledgeStateHandler } from "@/convex/student/knowledge_state";
+import { INDEPENDENT_MODULES, type IndependentLesson } from "@/lib/courses/independent";
+import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
+import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
+import { fixture, type Row } from "./_helpers/fixture";
+
+const assigned = vi.hoisted(() => vi.fn());
+vi.mock("@/convex/teacher/content_authoring", () => ({ activeLessonAssignments: assigned }));
+
+type Course = "im1" | "im2";
+const slug = "module-1-lesson-1";
+const student = "profiles:0";
+const other = "profiles:1";
+function call(fn: unknown, ctx: unknown, args: unknown) {
+  // The tests call the registered handler with an in-memory context.
+  return (fn as { _handler(ctx: unknown, args: unknown): Promise<never> })._handler(ctx, args);
+}
+function key({ answer }: IndependentLesson["questions"][number]) {
+  if (Array.isArray(answer)) return answer[0];
+  if (typeof answer !== "object") return String(answer);
+  return "polynomial" in answer ? answer.polynomial : String(answer.value);
+}
+const work = (course: Course) => INDEPENDENT_MODULES[course][0][slug];
+
+async function classroom(course: Course) {
+  const { ctx, rows, tables } = fixture();
+  await seedMetadata(ctx, course);
+  await seedModule(ctx, course, 1);
+  rows("profiles").push({ _id: student, role: "student" }, { _id: other, role: "student" });
+  const access = vi.fn(async (_fn: unknown, { profileId }: { profileId: string }) =>
+    profileId === student ? [{ courseKey: course, status: "active" }] : [],
+  );
+  const scope = { ...ctx, runQuery: access, scheduler: { runAfter: vi.fn() } };
+  assigned.mockResolvedValue(new Map(rows("lessons").map((l) => [l._id, new Set(["t"])])));
+  const activity = rows("activities").find(
+    (a) => a.stableActivityId === `math.${course}.lesson.1.1.independent`,
+  )!;
+  const get = (profileId = student) =>
+    call(getLesson, scope, { courseKey: course, lessonSlug: slug, profileId }) as Promise<{
+      phases: { title: string }[];
+      independent: {
+        activityId: string;
+        props: { fields: { id: string }[] };
+        feedback: { id: string; correct: boolean; hint: string; explanation: string }[];
+      };
+    }>;
+  const submit = (
+    wrong: string[],
+    {
+      attempt = 1,
+      profileId = student,
+      idempotencyKey = `key-${attempt}`,
+    }: { attempt?: number; profileId?: string; idempotencyKey?: string } = {},
+  ) =>
+    call(submitActivity, scope, {
+      userId: profileId,
+      activityId: activity._id,
+      idempotencyKey,
+      submissionData: buildPracticeSubmissionEnvelope({
+        activityId: activity._id,
+        attemptNumber: attempt,
+        mode: "independent_practice",
+        answers: Object.fromEntries(
+          work(course).questions.map((q) => [q.id, wrong.includes(q.id) ? "wrong" : key(q)]),
+        ),
+      }),
+    }) as Promise<{ score: number; maxScore: number; receipt: Record<string, unknown> }>;
+  const skills = (profileId = student, courseKey: string = course) =>
+    getStudentKnowledgeStateHandler(scope as never, {
+      studentId: profileId as never,
+      courseKey,
+    });
+  return { ctx, scope, rows, tables, activity, get, submit, skills, access };
+}
+beforeEach(() => vi.clearAllMocks());
+
+it.each(["im1", "im2"] as const)(
+  "adds %s Independent work to a stored lesson and keeps its history",
+  async (course) => {
+    const { ctx, rows, tables } = fixture();
+    await seedMetadata(ctx, course);
+    // Use the seed without questions to build the lesson as an earlier release stored it.
+    const unit = INDEPENDENT_MODULES[course][0] as Record<string, IndependentLesson>;
+    const { [slug]: first } = unit;
+    const { independentLesson } = await import("@/lib/courses/independent");
+    expect(independentLesson(course, slug)).toBe(first);
+    await seedModule(ctx, course, 1);
+    const added = new Set(
+      rows("activities").flatMap((a) =>
+        String(a.stableActivityId).endsWith(".independent") ? [a._id] : [],
+      ),
+    );
+    expect(added.size).toBe(Object.keys(unit).length);
+    const links = rows("phase_sections").filter((s) =>
+      added.has((s.content as { activityId?: string }).activityId ?? ""),
+    );
+    const phaseIds = new Set(links.map((s) => s.phaseVersionId));
+    const fresh = structuredClone(tables);
+    tables.activities = rows("activities").filter((a) => !added.has(a._id));
+    tables.phase_sections = rows("phase_sections").filter((s) => !links.includes(s));
+    tables.phase_versions = rows("phase_versions").filter((p) => !phaseIds.has(p._id));
+    const checkpoints = rows("phase_versions").filter((p) => p.title === "Checkpoint");
+    for (const phase of checkpoints) phase.phaseNumber = Number(phase.phaseNumber) - 1;
+    // The in-memory database makes IDs from the row count. Give the new rows free IDs.
+    const spare = (table: string) => {
+      const missing = fresh[table].length - rows(table).length;
+      rows(table).push(
+        ...Array.from({ length: missing }, (_, i) => ({ _id: `${table}:spare-${i}` })),
+      );
+    };
+    for (const table of ["activities", "phase_sections", "phase_versions"]) spare(table);
+    rows("activity_submissions").push({ _id: "activity_submissions:0", userId: student });
+    rows("student_progress").push({ _id: "student_progress:0", phaseId: checkpoints[0]._id });
+    const before = structuredClone(tables);
+
+    expect(await seedModule(ctx, course, 1)).toEqual([]);
+    for (const table of Object.keys(before)) {
+      const kept = rows(table).slice(0, before[table].length);
+      if (table !== "phase_versions") expect(kept).toEqual(before[table]);
+      expect(kept.map((row) => row._id)).toEqual(before[table].map((row) => row._id));
+    }
+    for (const version of rows("lesson_versions")) {
+      const phases = rows("phase_versions")
+        .filter((p) => p.lessonVersionId === version._id)
+        .sort((a, b) => Number(a.phaseNumber) - Number(b.phaseNumber));
+      expect(phases.map((p) => p.phaseNumber)).toEqual(phases.map((_, i) => i + 1));
+      expect(phases.slice(-2).map((p) => p.title)).toEqual(["Independent work", "Checkpoint"]);
+    }
+    const once = structuredClone(tables);
+    expect(await seedModule(ctx, course, 1)).toEqual([]);
+    expect(tables).toEqual(once);
+  },
+);
+
+it("updates changed questions in place and keeps the activity ID", async () => {
+  const { ctx, activity, tables } = await classroom("im1");
+  const current = structuredClone(tables);
+  activity.props = { ...(activity.props as object), prompt: "Earlier text" };
+  await seedModule(ctx, "im1", 1);
+  const updated = tables.activities.find((a) => a._id === activity._id)!;
+  expect(updated.props).toEqual(current.activities.find((a) => a._id === activity._id)!.props);
+});
+
+it("grades, corrects and restores the work without a key in the first response", async () => {
+  const { get, submit, rows, scope, activity } = await classroom("im1");
+  const { questions } = work("im1");
+  const open = await get();
+  expect(open.independent.props.fields.map((f) => f.id)).toEqual(["q1", "q2", "q3", "q4"]);
+  expect(open.independent.feedback).toEqual([]);
+  expect(open.phases.map((p) => p.title)).not.toContain("Independent work");
+  const text = JSON.stringify(open);
+  for (const q of questions) {
+    expect(text).not.toContain(JSON.stringify(q.explanation).slice(1, -1));
+    expect(text).not.toContain(JSON.stringify(q.hint).slice(1, -1));
+  }
+
+  expect(await submit(["q3"])).toMatchObject({ score: 3, maxScore: 4 });
+  // A repeated delivery returns the same attempt.
+  expect(await submit(["q3"])).toMatchObject({ score: 3 });
+  expect(rows("activity_submissions")).toHaveLength(1);
+  const { feedback } = (await get()).independent;
+  expect(feedback.map((f) => f.correct)).toEqual([true, true, false, true]);
+  expect(feedback[2]).toMatchObject({
+    hint: questions[2].hint,
+    explanation: questions[2].explanation,
+  });
+  await expect(submit([], { attempt: 1, idempotencyKey: "late" })).rejects.toThrow();
+  const fixed = await submit([], { attempt: 2 });
+  expect(fixed).toMatchObject({
+    score: 4,
+    receipt: { attemptNumber: 2, comparison: { firstScore: 3, currentScore: 4 } },
+  });
+  expect(
+    await call(getLessonPracticeReceipt, scope, { userId: student, activityId: activity._id }),
+  ).toMatchObject({ score: 4, attemptNumber: 2 });
+  expect(rows("student_progress")).toMatchObject([{ userId: student, status: "completed" }]);
+});
+
+it.each(["im1", "im2"] as const)(
+  "keeps %s work separate for students without the course or the assignment",
+  async (course) => {
+    const { get, submit, rows, scope, activity, access } = await classroom(course);
+    await expect(submit([], { profileId: other })).rejects.toThrow("unavailable");
+    if (course === "im2") {
+      assigned.mockResolvedValue(new Map());
+      await expect(submit([])).rejects.toThrow("unavailable");
+      assigned.mockResolvedValue(new Map(rows("lessons").map((l) => [l._id, new Set(["t"])])));
+    }
+    access.mockResolvedValue([{ courseKey: course, status: "completed" }]);
+    await expect(submit([])).rejects.toThrow("unavailable");
+    expect(rows("activity_submissions")).toHaveLength(0);
+    access.mockResolvedValue([{ courseKey: course, status: "active" }]);
+    await submit([]);
+    expect((await get(other)).independent.feedback).toEqual([]);
+    expect(
+      await call(getLessonPracticeReceipt, scope, { userId: other, activityId: activity._id }),
+    ).toBeNull();
+  },
+);
+
+it("does not let a reading request complete the graded phase", async () => {
+  const { scope, rows } = await classroom("im1");
+  const phase = rows("phase_versions").find((p) => p.title === "Independent work")!;
+  await expect(
+    call(completeReading, scope, {
+      courseKey: "im1",
+      lessonSlug: slug,
+      profileId: student,
+      phaseNumber: phase.phaseNumber,
+    }),
+  ).rejects.toThrow("unavailable");
+});
+
+it.each(["im1", "im2"] as const)(
+  "saves %s work without a mastery claim from two answers",
+  async (course) => {
+    const { submit, skills, rows } = await classroom(course);
+    const before = await skills();
+    await submit([]);
+    expect(rows("activity_submissions")).toHaveLength(1);
+    expect(await skills()).toEqual(before);
+    expect(before.mastered).toEqual([]);
+  },
+);
+
+it("reports the first and the latest score to the teacher", async () => {
+  const { scope, rows, submit } = await classroom("im1");
+  const report = () =>
+    call(
+      teacherCheckpoints,
+      {
+        ...scope,
+        runQuery: async () => ({
+          classes: [],
+          lessons: [{ lessonId: rows("lessons")[0]._id }],
+          rows: [{ studentId: student, username: "p", displayName: "Pat" }],
+        }),
+      },
+      { userId: "t", courseKey: "im1", unitNumber: 1, reportStart: 0, now: 1 },
+    );
+  expect(await report()).toMatchObject({ rows: [{ independent: [null], results: ["none"] }] });
+  await submit(["q1", "q2"]);
+  await submit([], { attempt: 2 });
+  expect(await report()).toMatchObject({
+    rows: [{ independent: [{ first: 2, latest: 4, maxScore: 4 }], results: ["none"] }],
+  });
+});
+
+it("rejects guided mode and an unknown lesson in the grader", () => {
+  const activity = (stableActivityId: string): Row & { id: string; componentKey: string } => ({
+    _id: "a",
+    id: "a",
+    componentKey: "lesson-1-1-practice",
+    stableActivityId,
+    props: {},
+  });
+  const envelope = (mode: "guided_practice" | "independent_practice") =>
+    buildPracticeSubmissionEnvelope({ activityId: "a", attemptNumber: 1, mode, answers: {} });
+  const grade = (id: string, mode: Parameters<typeof envelope>[0]) => () =>
+    gradeServerOwnedSubmission(activity(id) as never, envelope(mode));
+  expect(grade("math.im1.lesson.1.1.independent", "guided_practice")).toThrow();
+  expect(grade("math.im1.lesson.99.1.independent", "independent_practice")).toThrow();
+});

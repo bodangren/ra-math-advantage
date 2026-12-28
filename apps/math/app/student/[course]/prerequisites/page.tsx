@@ -21,6 +21,8 @@ function label(code: string) {
 
 const linkStyle = "inline-flex min-h-11 items-center text-primary underline underline-offset-4";
 
+export const metadata = { title: "Prerequisite practice" };
+
 export default async function Prerequisites({
   params,
   searchParams,

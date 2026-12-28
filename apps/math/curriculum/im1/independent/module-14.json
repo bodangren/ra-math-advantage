@@ -1,0 +1,420 @@
+{
+  "module-14-lesson-1": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.14.1.apply-the-triangle-angle-sum-theorem-to-find-unknown-interio",
+        "question": "Two angles of a triangle measure 38° and 67°. Find the measure of the third angle, in degrees.",
+        "answer": 75,
+        "answerFormat": "degrees",
+        "wrong": [
+          "105",
+          "85",
+          "255"
+        ],
+        "hint": "The three angles of a triangle have a sum of 180°.",
+        "explanation": "38 + 67 = 105. Then 180 − 105 = 75. The third angle is 75°."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.14.1.apply-the-triangle-angle-sum-theorem-to-find-unknown-interio",
+        "question": "The angles of a triangle measure (3x + 5)°, (2x − 10)° and (x + 17)°. Find the measure of the largest angle, in degrees.",
+        "answer": 89,
+        "answerFormat": "degrees",
+        "wrong": [
+          "28",
+          "46",
+          "45"
+        ],
+        "hint": "Write an equation with a sum of 180. Solve for x. Then put x into each expression.",
+        "explanation": "(3x + 5) + (2x − 10) + (x + 17) = 180. So 6x + 12 = 180 and x = 28. The angles are 89°, 46° and 45°. The largest angle is 89°."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.14.1.use-the-exterior-angle-theorem-to-relate-exterior-and-remote",
+        "question": "The two remote interior angles for an exterior angle of a triangle measure 46° and 71°. Find the measure of the exterior angle, in degrees.",
+        "answer": 117,
+        "answerFormat": "degrees",
+        "wrong": [
+          "63",
+          "25",
+          "107"
+        ],
+        "hint": "An exterior angle is equal to the sum of its two remote interior angles.",
+        "explanation": "By the Exterior Angle Theorem, the exterior angle is 46° + 71° = 117°."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.14.1.use-the-exterior-angle-theorem-to-relate-exterior-and-remote",
+        "question": "A roof frame has the shape of a triangle. An exterior angle of the triangle measures (5x + 8)°. Its two remote interior angles measure (2x + 20)° and 45°. Find the measure of the exterior angle, in degrees.",
+        "answer": 103,
+        "answerFormat": "degrees",
+        "wrong": [
+          "19",
+          "58",
+          "77"
+        ],
+        "hint": "Set the exterior angle equal to the sum of the two remote interior angles. Solve for x. Then find the angle.",
+        "explanation": "5x + 8 = (2x + 20) + 45. So 5x + 8 = 2x + 65, 3x = 57 and x = 19. The exterior angle is 5(19) + 8 = 103°. Check: 58 + 45 = 103."
+      }
+    ]
+  },
+  "module-14-lesson-2": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.14.2.identify-all-congruent-corresponding-parts-of-polygons-and-w",
+        "question": "Two triangles are congruent. Angle A matches angle T. Angle B matches angle R. Angle C matches angle S. Which congruence statement is correct?",
+        "options": [
+          "△ABC ≅ △RST",
+          "△ABC ≅ △TSR",
+          "△ABC ≅ △SRT",
+          "△ABC ≅ △TRS"
+        ],
+        "answer": "△ABC ≅ △TRS",
+        "hint": "Write the matching vertices in the same order in both names.",
+        "explanation": "A matches T, B matches R and C matches S. The letters must be in the same order in both names. The correct statement is △ABC ≅ △TRS."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.14.2.identify-all-congruent-corresponding-parts-of-polygons-and-w",
+        "question": "Polygon ABCD is congruent to polygon WXYZ, in that order. CD = 5x − 7 centimeters and YZ = 2x + 14 centimeters. Find the length of side CD, in centimeters.",
+        "answer": 28,
+        "wrong": [
+          "7",
+          "3",
+          "21"
+        ],
+        "hint": "Use the order of the letters. Side CD matches side YZ, so their lengths are equal.",
+        "explanation": "C matches Y and D matches Z, so CD = YZ. Then 5x − 7 = 2x + 14, 3x = 21 and x = 7. CD = 5(7) − 7 = 28. Check: 2(7) + 14 = 28. The length is 28 centimeters."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.14.2.write-two-column-proofs-and-paragraph-proofs-to-show-that-tw",
+        "question": "Triangles KLM and KNM share side KM. A proof has the statement \"KM ≅ KM\". Which reason is correct for this statement?",
+        "options": [
+          "Definition of midpoint",
+          "Reflexive Property",
+          "Definition of angle bisector",
+          "Triangle Angle-Sum Theorem"
+        ],
+        "answer": "Reflexive Property",
+        "hint": "The statement compares a segment with itself.",
+        "explanation": "Any segment is congruent to itself. This is the Reflexive Property."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.14.2.write-two-column-proofs-and-paragraph-proofs-to-show-that-tw",
+        "question": "A kite has the shape of quadrilateral PQRS. A stick goes from Q to S and makes triangles PQS and RQS. A proof already shows that angle P ≅ angle R and angle PQS ≅ angle RQS. Which statement follows from the sum of the angles in each triangle?",
+        "options": [
+          "Angle PSQ ≅ angle RSQ",
+          "Side PQ ≅ side RS",
+          "Angle PQS ≅ angle RSQ",
+          "Segment QS ≅ segment PR"
+        ],
+        "answer": "Angle PSQ ≅ angle RSQ",
+        "hint": "Two pairs of angles are congruent. Name the third angle of each triangle.",
+        "explanation": "Each triangle has angles with a sum of 180°. Two pairs of angles are equal, so the third angles are also equal. The third angles are at S: angle PSQ and angle RSQ. The answer is: Angle PSQ ≅ angle RSQ."
+      }
+    ]
+  },
+  "module-14-lesson-3": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.14.3.identify-the-included-angle-and-apply-the-sas-congruence-pos",
+        "question": "In triangles RST and XYZ, RS ≅ XY and RT ≅ XZ. Which other pair must be congruent to prove △RST ≅ △XYZ by SAS?",
+        "options": [
+          "Angle S ≅ angle Y",
+          "Angle R ≅ angle X",
+          "Angle T ≅ angle Z",
+          "Side ST ≅ side YZ"
+        ],
+        "answer": "Angle R ≅ angle X",
+        "hint": "SAS needs the included angle. Find the vertex that is on both of the known sides.",
+        "explanation": "Sides RS and RT meet at R. Sides XY and XZ meet at X. The included angles are R and X. The answer is: Angle R ≅ angle X."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.14.3.identify-the-included-angle-and-apply-the-sas-congruence-pos",
+        "question": "In triangles KLM and PQR, KL = PQ, LM = QR and angle L ≅ angle Q. Angle K measures (4x + 6)° and angle P measures 58°. Use SAS congruence to find x.",
+        "answer": 13,
+        "wrong": [
+          "16",
+          "58",
+          "52"
+        ],
+        "hint": "The triangles are congruent by SAS. Match the vertices in order. Which angle matches angle K?",
+        "explanation": "Angle L is between KL and LM. Angle Q is between PQ and QR. So △KLM ≅ △PQR by SAS, and angle K = angle P. Then 4x + 6 = 58, 4x = 52 and x = 13."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.14.3.write-two-column-paragraph-and-flow-proofs-to-prove-triangle",
+        "question": "In triangle PQR, M is the midpoint of side PR. A proof shows three facts. QP ≅ QR is given. PM ≅ RM is true by the definition of midpoint. QM ≅ QM is true by the Reflexive Property. Which reason proves △PQM ≅ △RQM from these facts?",
+        "options": [
+          "SAS Congruence Postulate",
+          "Definition of midpoint",
+          "SSS Congruence Postulate",
+          "Reflexive Property"
+        ],
+        "answer": "SSS Congruence Postulate",
+        "hint": "Look at the three facts. Is each fact about a side or an angle?",
+        "explanation": "The proof shows three pairs of congruent sides and no pair of angles. Three pairs of congruent sides prove the triangles congruent. The reason is the SSS Congruence Postulate."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.14.3.write-two-column-paragraph-and-flow-proofs-to-prove-triangle",
+        "question": "An artist draws two triangular tiles, ABC and DEF, on a grid. Each unit is 1 centimeter. BC = EF and AC = DF. Point D is at (−2, 3) and point E is at (6, −3). What length must side AB have to prove △ABC ≅ △DEF by SSS, in centimeters?",
+        "answer": 10,
+        "wrong": [
+          "14",
+          "4",
+          "100"
+        ],
+        "hint": "Side AB matches side DE. Use the Distance Formula to find DE.",
+        "explanation": "SSS needs AB = DE. The change in x from D to E is 6 − (−2) = 8. The change in y is −3 − 3 = −6. DE = √(64 + 36) = √100 = 10. So AB must be 10 centimeters."
+      }
+    ]
+  },
+  "module-14-lesson-4": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.14.4.write-two-column-paragraph-and-flow-proofs-to-prove-triangle-2",
+        "question": "In triangles RST and XYZ, angle R ≅ angle X, angle S ≅ angle Y and side ST ≅ side YZ. Which reason proves △RST ≅ △XYZ?",
+        "options": [
+          "ASA",
+          "SAS",
+          "SSS",
+          "AAS"
+        ],
+        "answer": "AAS",
+        "hint": "Find the side between angles R and S. Is it the side that is given?",
+        "explanation": "Two pairs of angles are congruent. The side between angles R and S is RS. The given side is ST, so it is a non-included side. The reason is AAS."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.14.4.write-two-column-paragraph-and-flow-proofs-to-prove-triangle-2",
+        "question": "In triangles GHK and MNP, angle G ≅ angle M, angle H ≅ angle N and GH = MN. GK = 6x − 5 centimeters and MP = 31 centimeters. Use ASA congruence to find x.",
+        "answer": 6,
+        "wrong": [
+          "36",
+          "31",
+          "13/3"
+        ],
+        "hint": "The triangles are congruent by ASA. Match the vertices in order. Then write an equation with GK and MP.",
+        "explanation": "Side GH is between angles G and H, so △GHK ≅ △MNP by ASA. G matches M and K matches P, so GK = MP. Then 6x − 5 = 31, 6x = 36 and x = 6."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.14.4.use-properties-of-parallel-lines-midpoints-and-angle-bisecto",
+        "question": "Segments AB and CD are parallel. Segments AD and BC intersect at point E. Which angles are congruent because they are alternate interior angles?",
+        "options": [
+          "Angle BAE and angle DCE",
+          "Angle AEB and angle DEC",
+          "Angle BAE and angle CDE",
+          "Angle ABE and angle CDE"
+        ],
+        "answer": "Angle BAE and angle CDE",
+        "hint": "Use segment AD as the transversal. It meets the parallel segments at A and at D.",
+        "explanation": "Segment AD crosses the parallel segments at A and D. The alternate interior angles are at these two points: angle BAE and angle CDE. Angles AEB and DEC are congruent because they are vertical angles. The answer is angle BAE and angle CDE."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.14.4.use-properties-of-parallel-lines-midpoints-and-angle-bisecto",
+        "question": "On a bridge, beams PQ and RS are parallel. Cables PS and QR intersect at T. T is the midpoint of cable PS. PQ = 24 meters, PT = 13 meters and QT = 15 meters. Find the perimeter of triangle SRT, in meters.",
+        "answer": 52,
+        "wrong": [
+          "28",
+          "104",
+          "37"
+        ],
+        "hint": "Use the parallel beams, the midpoint and the vertical angles at T to prove two triangles congruent.",
+        "explanation": "Angle QPT ≅ angle RST because they are alternate interior angles. PT ≅ ST because T is the midpoint. The angles at T are vertical angles. So △PQT ≅ △SRT by ASA, and the perimeters are equal. The perimeter is 24 + 13 + 15 = 52 meters."
+      }
+    ]
+  },
+  "module-14-lesson-5": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.14.5.apply-the-leg-leg-ll-hypotenuse-angle-ha-leg-angle-la-and-hy",
+        "question": "Two right triangles have congruent hypotenuses. One acute angle of the first triangle is congruent to the corresponding acute angle of the second triangle. Which theorem proves that the triangles are congruent?",
+        "options": [
+          "HA (Hypotenuse-Angle)",
+          "HL (Hypotenuse-Leg)",
+          "LA (Leg-Angle)",
+          "LL (Leg-Leg)"
+        ],
+        "answer": "HA (Hypotenuse-Angle)",
+        "hint": "Name the two parts that match: one side and one angle. Is the side a leg or the hypotenuse?",
+        "explanation": "The matching parts are the hypotenuse and an acute angle. The theorem is HA (Hypotenuse-Angle)."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.14.5.apply-the-leg-leg-ll-hypotenuse-angle-ha-leg-angle-la-and-hy",
+        "question": "Triangles DEF and UVW have right angles at E and V. DE = UV and angle D ≅ angle U. DF = 4x − 3 centimeters and UW = 29 centimeters. Use the Leg-Angle Theorem to find x.",
+        "answer": 8,
+        "wrong": [
+          "6.5",
+          "32",
+          "29"
+        ],
+        "hint": "The triangles are congruent by LA. D matches U and F matches W. Which side matches DF?",
+        "explanation": "One pair of legs and one pair of acute angles are congruent. So △DEF ≅ △UVW by LA, and DF = UW. Then 4x − 3 = 29, 4x = 32 and x = 8."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.14.5.write-two-column-proofs-and-paragraph-proofs-for-right-trian",
+        "question": "A tent has a vertical pole TP. The ground is flat. Ropes TA and TB have the same length. They go from the top T to points A and B on the ground. A proof shows that triangles APT and BPT have right angles at P, that TA ≅ TB and that TP ≅ TP. Which theorem completes the proof that the triangles are congruent?",
+        "options": [
+          "LL Congruence Theorem",
+          "HA Congruence Theorem",
+          "HL Congruence Theorem",
+          "LA Congruence Theorem"
+        ],
+        "answer": "HL Congruence Theorem",
+        "hint": "The right angles are at P. Decide if each rope is a leg or a hypotenuse. Then do the same for the pole.",
+        "explanation": "The ropes are opposite the right angles, so they are the hypotenuses. The pole is a leg of both triangles. A congruent hypotenuse and a congruent leg prove the triangles congruent. The reason is the HL Congruence Theorem."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.14.5.write-two-column-proofs-and-paragraph-proofs-for-right-trian",
+        "question": "Two straight ramps go from flat ground to the top of vertical walls. Each ramp, its wall and the ground make a right triangle. The two ramps have the same length. Ana wants to prove the triangles congruent by HL. What other fact does she need?",
+        "options": [
+          "The two ramps make the same angle with the ground.",
+          "The two walls have the same height.",
+          "The angles between the walls and the ground are congruent.",
+          "Each ramp is the longest side of its triangle."
+        ],
+        "answer": "The two walls have the same height.",
+        "hint": "Each ramp is a hypotenuse. HL also needs one more pair of congruent sides.",
+        "explanation": "Each ramp is the hypotenuse, so Ana has one part of HL. She also needs a pair of congruent legs. Each wall is a leg. The fact that she needs is: The two walls have the same height."
+      }
+    ]
+  },
+  "module-14-lesson-6": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.14.6.solve-for-unknown-variables-using-properties-of-isosceles-an",
+        "question": "Each base angle of an isosceles triangle measures 48°. Find the measure of the vertex angle, in degrees.",
+        "answer": 84,
+        "answerFormat": "degrees",
+        "wrong": [
+          "66",
+          "132",
+          "96"
+        ],
+        "hint": "An isosceles triangle has two equal base angles. All three angles have a sum of 180°.",
+        "explanation": "The two base angles have a sum of 48° + 48° = 96°. The vertex angle is 180° − 96° = 84°."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.14.6.solve-for-unknown-variables-using-properties-of-isosceles-an",
+        "question": "A triangular road sign is equilateral. One side is 4x − 9 centimeters long. Another side is x + 18 centimeters long. Find the length of each side, in centimeters.",
+        "answer": 27,
+        "wrong": [
+          "9",
+          "81",
+          "3"
+        ],
+        "hint": "All sides of an equilateral triangle are equal. Write an equation and solve for x. Then find the length.",
+        "explanation": "The sides are equal, so 4x − 9 = x + 18. Then 3x = 27 and x = 9. The length is 4(9) − 9 = 27. Check: 9 + 18 = 27. Each side is 27 centimeters long."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.14.6.write-two-column-proofs-using-the-isosceles-triangle-theorem",
+        "question": "In triangle DEF, angle D ≅ angle F. Which conclusion follows from the Converse of the Isosceles Triangle Theorem?",
+        "options": [
+          "Side DE ≅ side DF",
+          "Side EF ≅ side DF",
+          "Side EF ≅ side DE",
+          "Angle E ≅ angle D"
+        ],
+        "answer": "Side EF ≅ side DE",
+        "hint": "The congruent sides are opposite the congruent angles. Find the side that does not touch D. Then find the side that does not touch F.",
+        "explanation": "Side EF is opposite angle D. Side DE is opposite angle F. The angles are congruent, so the opposite sides are congruent. The answer is: Side EF ≅ side DE."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.14.6.write-two-column-proofs-using-the-isosceles-triangle-theorem",
+        "question": "A roof frame has the shape of triangle ABC, with AB ≅ AC. Points D and E are on side BC, with BD ≅ CE. A proof uses SAS to show △ABD ≅ △ACE. It needs the statement \"angle B ≅ angle C\". Which reason is correct for this statement?",
+        "options": [
+          "Isosceles Triangle Theorem",
+          "Converse of the Isosceles Triangle Theorem",
+          "Reflexive Property",
+          "Definition of midpoint"
+        ],
+        "answer": "Isosceles Triangle Theorem",
+        "hint": "Start with the congruent sides AB and AC. What do they tell you about the angles opposite them?",
+        "explanation": "AB ≅ AC is given. Angle C is opposite AB and angle B is opposite AC. When two sides are congruent, the opposite angles are congruent. The reason is the Isosceles Triangle Theorem."
+      }
+    ]
+  },
+  "module-14-lesson-7": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.14.7.position-and-label-triangles-on-the-coordinate-plane-using-g",
+        "question": "An isosceles triangle has its base on the x-axis from (0, 0) to (14, 0). The third vertex is above the base. The height of the triangle is 9 units. What are the coordinates of the third vertex? Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(7,9)",
+          "7,9"
+        ],
+        "wrong": [
+          "(14,9)",
+          "(9,7)",
+          "(0,9)"
+        ],
+        "hint": "The two equal sides meet above the midpoint of the base. The height gives the y-coordinate.",
+        "explanation": "The midpoint of the base is at x = 14 ÷ 2 = 7. The height is 9, so y = 9. The third vertex is (7, 9)."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.14.7.position-and-label-triangles-on-the-coordinate-plane-using-g",
+        "question": "You place an isosceles triangle on the coordinate plane for a proof. Its base goes from (0, 0) to (6a, 0). Its height is 2b. The third vertex is above the base. The numbers a and b are positive. What are the coordinates of the third vertex, in terms of a and b? Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(3a,2b)",
+          "3a,2b",
+          "(6a/2,2b)",
+          "6a/2,2b"
+        ],
+        "wrong": [
+          "(6a,2b)",
+          "(2b,3a)",
+          "(3a,b)"
+        ],
+        "hint": "Find the midpoint of the base. The third vertex is directly above it.",
+        "explanation": "The midpoint of the base is at x = 6a ÷ 2 = 3a. The height is 2b, so y = 2b. The third vertex is (3a, 2b)."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.14.7.write-coordinate-proofs-for-geometric-statements-about-trian",
+        "question": "A right triangle has vertices P(0, 0), Q(8, 0) and R(0, 6). M is the midpoint of side QR. You use coordinates to compare PM with QR. Find the length of PM, in units.",
+        "answer": 5,
+        "wrong": [
+          "10",
+          "7",
+          "25"
+        ],
+        "hint": "Find the coordinates of M first. Then use the Distance Formula from P to M.",
+        "explanation": "M is ((8 + 0)/2, (0 + 6)/2) = (4, 3). PM = √(4² + 3²) = √25 = 5. This is half of QR, because QR = √(64 + 36) = 10. PM is 5 units."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.14.7.write-coordinate-proofs-for-geometric-statements-about-trian",
+        "question": "On a town map, a school is at A(1, 1), a library is at B(5, 3) and a park is at C(−1, 5). Use side lengths and slopes to classify triangle ABC. Which description is correct?",
+        "options": [
+          "Isosceles and not right",
+          "Scalene and right",
+          "Equilateral",
+          "Isosceles and right"
+        ],
+        "answer": "Isosceles and right",
+        "hint": "Find the lengths of AB and AC. Then multiply the slopes of AB and AC.",
+        "explanation": "AB = √(16 + 4) = √20 and AC = √(4 + 16) = √20, so two sides are equal. The slope of AB is 1/2 and the slope of AC is −2. Their product is −1, so angle A is a right angle. The triangle is isosceles and right."
+      }
+    ]
+  }
+}

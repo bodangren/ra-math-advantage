@@ -1,12 +1,20 @@
-import { v } from "convex/values";
+import { convexToJson, v, type Value } from "convex/values";
 import { problemFamilySchema } from "@math-platform/practice-core";
 import { IM1_PROBLEM_FAMILIES } from "@math-platform/math-content/problem-families/im1";
 import { IM2_PROBLEM_FAMILIES } from "@math-platform/math-content/problem-families/im2";
 import { internalMutation, type MutationCtx } from "../_generated/server";
+import type { Doc, Id } from "../_generated/dataModel";
 import { publishedCheckpoint } from "../integrated";
+import { findIndependentWork } from "../lib/independent_work";
 import { lessonByCourseAndSlug, seedCourse } from "../lib/courses";
 import { canonicalCcssCode } from "../../lib/courses/ccss";
 import { checkpoint, type IntegratedKey } from "../../lib/courses/checkpoints";
+import {
+  independentActivityId,
+  independentLesson,
+  independentProps,
+} from "../../lib/courses/independent";
+import { LESSON11_COMPONENT } from "../../lib/activities/lesson-1-1-practice";
 import * as im1 from "./im1/catalog";
 import * as im2 from "./im2/catalog";
 import previous from "./previous-lesson-text.json";
@@ -89,12 +97,126 @@ function courseMarkdown(courseKey: IntegratedKey, section: string) {
   return section.replaceAll("/curriculum/module-", `/curriculum/${courseKey}/module-`);
 }
 
-export async function seedModule(ctx: MutationCtx, courseKey: IntegratedKey, unitNumber: number) {
-  const { lessons, links } = catalogs[courseKey];
+/** Adds the Independent work before the checkpoint, or updates its questions. */
+async function seedIndependent(
+  ctx: MutationCtx,
+  courseKey: IntegratedKey,
+  row: CourseLesson,
+  lessonVersionId: Id<"lesson_versions">,
+  checkpointPhaseId?: Id<"phase_versions">,
+) {
+  const lesson = independentLesson(courseKey, row.slug);
+  if (!lesson) return;
+  const now = Date.now();
+  const props = independentProps(lesson);
+  const stableActivityId = independentActivityId(courseKey, row.unitNumber, row.orderIndex);
+  const prior = await ctx.db
+    .query("activities")
+    .withIndex("by_stable_activity_id", (q) => q.eq("stableActivityId", stableActivityId))
+    .unique();
+  if (prior) {
+    const text = (value: unknown) => JSON.stringify(convexToJson(value as Value));
+    if (text(prior.props) !== text(props)) await ctx.db.patch(prior._id, { props, updatedAt: now });
+    return;
+  }
+  const phaseNumber = row.phases.length + 1;
+  // Move only the number of the checkpoint. Its ID, attempts and progress do not change.
+  if (checkpointPhaseId) await ctx.db.patch(checkpointPhaseId, { phaseNumber: phaseNumber + 1 });
+  const phaseVersionId = await ctx.db.insert("phase_versions", {
+    lessonVersionId,
+    phaseNumber,
+    title: "Independent work",
+    phaseType: "independent_practice",
+    createdAt: now,
+  });
+  const activityId = await ctx.db.insert("activities", {
+    componentKey: LESSON11_COMPONENT,
+    displayName: row.title + " independent work",
+    stableActivityId,
+    props,
+    srsEligible: false,
+    createdAt: now,
+    updatedAt: now,
+  });
+  await ctx.db.insert("phase_sections", {
+    phaseVersionId,
+    sequenceOrder: 1,
+    sectionType: "activity",
+    content: { activityId, componentKey: LESSON11_COMPONENT },
+    createdAt: now,
+  });
+}
+
+/** Updates an existing lesson. Keeps all IDs, attempts and text that the course did not publish. */
+async function updateLesson(
+  ctx: MutationCtx,
+  courseKey: IntegratedKey,
+  row: CourseLesson,
+  existing: Doc<"lessons"> | null,
+  prior: Doc<"activities"> | null,
+): Promise<string[]> {
+  const name = courseKey + "/" + row.slug;
+  const problem = ["Existing lesson does not match " + name + ". It was not updated."];
+  if (
+    !existing ||
+    !prior ||
+    existing.title !== row.title ||
+    existing.orderIndex !== row.orderIndex ||
+    existing.unitNumber !== row.unitNumber
+  )
+    return problem;
+  const published = await publishedCheckpoint(ctx, courseKey, existing);
+  if (!published || published.activity._id !== prior._id || published.version.title !== row.title)
+    return problem;
+  const { phases, phase: checkpointPhase, version } = published;
+  const independent = await findIndependentWork(ctx, existing, phases);
+  if (phases.length !== row.phases.length + (independent ? 2 : 1)) return problem;
+  const props = checkpoint(courseKey, row.slug);
+  if (!("prompt" in prior.props) || prior.props.prompt !== props.prompt)
+    await ctx.db.patch(prior._id, { props, updatedAt: Date.now() });
+
   const earlier: Record<string, Record<string, string>> = previous[courseKey];
+  const kept: string[] = [];
+  for (const [index, authored] of row.phases.entries()) {
+    const phase = phases[index];
+    const sections = await ctx.db
+      .query("phase_sections")
+      .withIndex("by_phase_version", (q) => q.eq("phaseVersionId", phase._id))
+      .take(2);
+    const [section] = sections;
+    const stored =
+      sections.length === 1 &&
+      authored.sections.length === 1 &&
+      phase.title === authored.title &&
+      phase.phaseType === authored.phaseType &&
+      section.sectionType === "text" &&
+      section.sequenceOrder === 1 &&
+      "markdown" in section.content &&
+      Object.keys(section.content).length === 1
+        ? section.content.markdown
+        : undefined;
+    const markdown = courseMarkdown(courseKey, authored.sections[0]);
+    if (stored === markdown) continue;
+    // Correct only the exact earlier copy in the published course.
+    if (stored !== undefined && stored === earlier[row.slug]?.[String(index + 1)])
+      await ctx.db.patch(section._id, { content: { markdown } });
+    else kept.push(`Kept the stored text of ${name}, section ${index + 1}. It has other changes.`);
+  }
+  await seedIndependent(ctx, courseKey, row, version._id, checkpointPhase._id);
+  return kept;
+}
+
+/** Returns a message for each lesson or section that the seed did not update. */
+export async function seedModule(
+  ctx: MutationCtx,
+  courseKey: IntegratedKey,
+  unitNumber: number,
+): Promise<string[]> {
+  const { lessons, links } = catalogs[courseKey];
   const batch = lessons.filter((row) => row.unitNumber === unitNumber);
   if (!batch.length) throw new Error("Unknown course module.");
   const createdAt = Date.now();
+  const messages: string[] = [];
   for (const row of batch) {
     const { slug, title, orderIndex, description } = row;
     const props = checkpoint(courseKey, slug);
@@ -104,59 +226,8 @@ export async function seedModule(ctx: MutationCtx, courseKey: IntegratedKey, uni
       .query("activities")
       .withIndex("by_stable_activity_id", (q) => q.eq("stableActivityId", stableActivityId))
       .unique();
-    // Correct only the exact earlier copy in the published course. Keep all IDs and attempts.
     if (existing || prior) {
-      if (
-        !existing ||
-        existing.title !== title ||
-        existing.orderIndex !== orderIndex ||
-        existing.unitNumber !== unitNumber ||
-        prior?.componentKey !== "course-checkpoint" ||
-        !("prompt" in prior.props) ||
-        !("courseKey" in prior.props) ||
-        (!earlier[slug] && prior.props.prompt !== props.prompt) ||
-        prior.props.courseKey !== courseKey ||
-        prior.props.lessonSlug !== slug
-      )
-        throw new Error("Existing lesson does not match " + courseKey + "/" + slug);
-      if (!earlier[slug]) continue;
-      const published = await publishedCheckpoint(ctx, courseKey, existing);
-      if (
-        !published ||
-        published.activity._id !== prior._id ||
-        published.version.title !== title ||
-        published.phases.length !== row.phases.length + 1
-      )
-        throw new Error("Existing lesson does not match " + courseKey + "/" + slug);
-      if (prior.props.prompt !== props.prompt)
-        await ctx.db.patch(prior._id, { props, updatedAt: createdAt });
-      for (const [number, old] of Object.entries(earlier[slug])) {
-        const phase = published.phases[Number(number) - 1];
-        const authored = row.phases[Number(number) - 1];
-        if (
-          !phase ||
-          !authored ||
-          phase.title !== authored.title ||
-          phase.phaseType !== authored.phaseType ||
-          authored.sections.length !== 1
-        )
-          continue;
-        const [section, duplicate] = await ctx.db
-          .query("phase_sections")
-          .withIndex("by_phase_version", (q) => q.eq("phaseVersionId", phase._id))
-          .take(2);
-        if (
-          duplicate ||
-          section?.sectionType !== "text" ||
-          section.sequenceOrder !== 1 ||
-          !("markdown" in section.content) ||
-          Object.keys(section.content).length !== 1 ||
-          section.content.markdown !== old
-        )
-          continue;
-        const markdown = courseMarkdown(courseKey, authored.sections[0]);
-        if (markdown !== old) await ctx.db.patch(section._id, { content: { markdown } });
-      }
+      messages.push(...(await updateLesson(ctx, courseKey, row, existing, prior)));
       continue;
     }
     const lessonId = await ctx.db.insert("lessons", {
@@ -197,9 +268,10 @@ export async function seedModule(ctx: MutationCtx, courseKey: IntegratedKey, uni
         });
       }
     }
+    await seedIndependent(ctx, courseKey, row, lessonVersionId);
     const phaseVersionId = await ctx.db.insert("phase_versions", {
       lessonVersionId,
-      phaseNumber: row.phases.length + 1,
+      phaseNumber: row.phases.length + (independentLesson(courseKey, slug) ? 2 : 1),
       title: "Checkpoint",
       phaseType: "assessment",
       createdAt,
@@ -231,7 +303,7 @@ export async function seedModule(ctx: MutationCtx, courseKey: IntegratedKey, uni
       });
     }
   }
-  return batch.length;
+  return messages;
 }
 const courseKey = v.union(v.literal("im1"), v.literal("im2"));
 export const prepare = internalMutation({
@@ -243,7 +315,12 @@ export const prepare = internalMutation({
 });
 export const load = internalMutation({
   args: { courseKey, unitNumber: v.number() },
-  handler: (ctx, args) => seedModule(ctx, args.courseKey, args.unitNumber),
+  // A mismatch must not stop the other lessons. Show it in the deployment log and the result.
+  handler: async (ctx, args) => {
+    const messages = await seedModule(ctx, args.courseKey, args.unitNumber);
+    for (const message of messages) console.warn(message);
+    return messages;
+  },
 });
 export const finish = internalMutation({
   args: { courseKey },

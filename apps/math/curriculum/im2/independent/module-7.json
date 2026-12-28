@@ -1,0 +1,472 @@
+{
+  "module-7-lesson-1": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.7.2.apply-the-fundamental-counting-principle-to-determine-the-nu",
+        "question": "A lunch has one soup, one main dish and one dessert. There are 5 soups, 4 main dishes and 3 desserts. You can choose any combination. How many different lunches are possible?",
+        "answer": 60,
+        "wrong": [
+          "12",
+          "23",
+          "20"
+        ],
+        "hint": "Multiply the number of choices for each part.",
+        "explanation": "5 × 4 × 3 = 60 different lunches."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.7.1.describe-events-as-subsets",
+        "question": "A spinner has equal parts with the numbers 1 to 10. Spin it one time. The event is \"a multiple of 3\". List all the numbers in this event. Separate the numbers with a comma.",
+        "answer": "3, 6, 9",
+        "answerFormat": "numberSet",
+        "wrong": [
+          "3",
+          "3, 6",
+          "3, 6, 9, 12"
+        ],
+        "hint": "Count by 3. Stop at the last number on the spinner.",
+        "explanation": "The sample space is 1, 2, 3, 4, 5, 6, 7, 8, 9, 10. The multiples of 3 in it are 3, 6 and 9."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.7.1.describe-events-as-subsets",
+        "question": "Roll a red die and a blue die. Each die has the numbers 1 to 6. Write each outcome as (red, blue). How many outcomes are in the event \"the sum is 9\"?",
+        "answer": 4,
+        "wrong": [
+          "2",
+          "9",
+          "36"
+        ],
+        "hint": "Make an organized list. The outcomes (3, 6) and (6, 3) are different.",
+        "explanation": "The outcomes are (3, 6), (4, 5), (5, 4) and (6, 3). There are 4 outcomes."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.7.2.apply-the-fundamental-counting-principle-to-determine-the-nu",
+        "question": "A locker code has one letter from A, B, C, D and E. Then it has two digits. Each digit is from 0 to 9, and digits can repeat. How many codes are possible?",
+        "answer": 500,
+        "wrong": [
+          "25",
+          "450",
+          "405"
+        ],
+        "hint": "There are three choices: the letter, the first digit and the second digit. Count the digits from 0 to 9 carefully.",
+        "explanation": "There are 5 letters and 10 choices for each digit. 5 × 10 × 10 = 500 codes."
+      }
+    ]
+  },
+  "module-7-lesson-2": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.7.2.identify-unions-and-intersections",
+        "question": "Choose a whole number from 1 to 12. Event A is \"a multiple of 3\". Event B is \"an even number\". List all the numbers in the intersection of A and B. Separate the numbers with a comma.",
+        "answer": "6, 12",
+        "answerFormat": "numberSet",
+        "wrong": [
+          "6",
+          "2, 3, 4, 6, 8, 9, 10, 12",
+          "3, 6, 9, 12"
+        ],
+        "hint": "The intersection has only the numbers that are in both events.",
+        "explanation": "A has 3, 6, 9 and 12. B has 2, 4, 6, 8, 10 and 12. The numbers in both events are 6 and 12."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.7.2.find-probabilities-of-complementary-events",
+        "question": "A bag has 25 tiles. Ten tiles are blue. Choose one tile at random. Find the probability that the tile is not blue. Enter a fraction.",
+        "answer": "3/5",
+        "answerFormat": "exactValue",
+        "wrong": [
+          "2/5",
+          "2/3",
+          "15"
+        ],
+        "hint": "\"Not blue\" is the complement of \"blue\". Subtract from 1.",
+        "explanation": "P(blue) = 10/25 = 2/5. P(not blue) = 1 − 2/5 = 3/5."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.7.2.identify-unions-and-intersections",
+        "question": "Choose a whole number from 1 to 20 at random. Event A is \"a multiple of 4\". Event B is \"a number greater than 14\". Find the probability of the union of A and B. Enter a fraction.",
+        "answer": "9/20",
+        "answerFormat": "exactValue",
+        "wrong": [
+          "11/20",
+          "1/10",
+          "9/11"
+        ],
+        "hint": "List the numbers in A or B or both. Count each number only one time.",
+        "explanation": "A has 4, 8, 12, 16 and 20. B has 15, 16, 17, 18, 19 and 20. The union has 4, 8, 12, 15, 16, 17, 18, 19 and 20. That is 9 numbers, so the probability is 9/20."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.7.2.find-probabilities-of-complementary-events",
+        "question": "A class has 30 students. 12 students play piano, 9 play guitar and 4 of these students play both. Choose one student at random. Find the probability that the student plays neither piano nor guitar. Enter a fraction.",
+        "answer": "13/30",
+        "answerFormat": "exactValue",
+        "wrong": [
+          "17/30",
+          "3/10",
+          "1/6"
+        ],
+        "hint": "First count the students who play piano or guitar. Count the students who play both only one time. Then use the complement.",
+        "explanation": "12 + 9 − 4 = 17 students play piano or guitar. P(piano or guitar) = 17/30. P(neither) = 1 − 17/30 = 13/30."
+      }
+    ]
+  },
+  "module-7-lesson-3": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.7.3.find-geometric-probability-from-lengths-and-areas",
+        "question": "Segment AC is 30 cm long. Point B is on the segment, and AB = 12 cm. Choose a point on segment AC at random. Each point is equally likely. Find the probability that the point is between A and B. Enter a fraction.",
+        "answer": "2/5",
+        "answerFormat": "exactValue",
+        "wrong": [
+          "2/3",
+          "3/5",
+          "1/12"
+        ],
+        "hint": "Divide the favorable length by the total length.",
+        "explanation": "The favorable length is 12 cm. The total length is 30 cm. The probability is 12/30 = 2/5."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.7.3.find-geometric-probability-from-lengths-and-areas",
+        "question": "A traffic light is red for 45 seconds, green for 30 seconds and yellow for 5 seconds. Then it starts again. You arrive at a random time. Find the probability that the light is red. Enter a fraction.",
+        "answer": "9/16",
+        "answerFormat": "exactValue",
+        "wrong": [
+          "9/7",
+          "1/3",
+          "3/4"
+        ],
+        "hint": "Find the total time of one cycle first.",
+        "explanation": "One cycle is 45 + 30 + 5 = 80 seconds. The probability is 45/80 = 9/16."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.7.3.find-geometric-probability-from-lengths-and-areas",
+        "question": "A rectangular board is 10 inches wide and 8 inches high. A square with sides of 4 inches is on the board. A small ball hits a random point on the board. Each point is equally likely. Find the probability that the ball hits the square. Enter a fraction.",
+        "answer": "1/5",
+        "answerFormat": "exactValue",
+        "wrong": [
+          "2/5",
+          "1/4",
+          "1/2"
+        ],
+        "hint": "Divide the area of the square by the area of the board.",
+        "explanation": "The square has area 4 × 4 = 16. The board has area 10 × 8 = 80. The probability is 16/80 = 1/5."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.7.3.find-geometric-probability-from-lengths-and-areas",
+        "question": "A round target has a radius of 12 cm. A small circle with a radius of 3 cm is at its center. A dart hits a random point on the target. Each point is equally likely. Find the probability that the dart hits the target outside the small circle. Enter a fraction.",
+        "answer": "15/16",
+        "answerFormat": "exactValue",
+        "wrong": [
+          "1/16",
+          "3/4",
+          "1/4"
+        ],
+        "hint": "Compare the areas, not the radii. Then use the part outside the small circle.",
+        "explanation": "The target has area 144π. The small circle has area 9π. The part outside has area 144π − 9π = 135π. The probability is 135/144 = 15/16."
+      }
+    ]
+  },
+  "module-7-lesson-4": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.7.3.compute-permutations-and-interpret-npr-in-context",
+        "question": "Eight runners are in a race. There are no ties. In how many ways can the runners finish in first, second and third place?",
+        "answer": 336,
+        "wrong": [
+          "56",
+          "24",
+          "512"
+        ],
+        "hint": "The order is important. After one runner finishes, fewer runners remain for the next place.",
+        "explanation": "There are 8 choices for first place, 7 for second place and 6 for third place. 8 × 7 × 6 = 336 ways."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.7.3.compute-permutations-and-interpret-npr-in-context",
+        "question": "Which situation has 7 × 6 × 5 possible results?",
+        "options": [
+          "Choose 3 of 7 students for one team.",
+          "Give first, second and third prize to 3 of 7 students.",
+          "Choose 3 of 7 fruits for a salad.",
+          "Give the same book to 3 of 7 students."
+        ],
+        "answer": "Give first, second and third prize to 3 of 7 students.",
+        "hint": "7 × 6 × 5 counts permutations. In which situation is the order important?",
+        "explanation": "7 × 6 × 5 counts ordered selections of 3 from 7. First, second and third prize are different, so the order is important. In the other situations, only the group is important. The answer is to give first, second and third prize to 3 of 7 students."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.7.4.use-combinations-and-permutations-to-solve-real-world-select",
+        "question": "A pizza shop has 10 toppings. You choose 3 different toppings for one pizza. The order is not important. How many different groups of 3 toppings are possible?",
+        "answer": 120,
+        "wrong": [
+          "720",
+          "30",
+          "1000"
+        ],
+        "hint": "Count the ordered choices. Then divide by the number of orders for 3 toppings.",
+        "explanation": "The ordered choices are 10 × 9 × 8 = 720. Each group of 3 has 3 × 2 × 1 = 6 orders. 720 ÷ 6 = 120 groups."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.7.4.use-combinations-and-permutations-to-solve-real-world-select",
+        "question": "A box has 8 different snacks. Five of them are fruit snacks. You take 2 snacks at random at the same time. Find the probability that both are fruit snacks. Enter a fraction.",
+        "answer": "5/14",
+        "answerFormat": "exactValue",
+        "wrong": [
+          "25/64",
+          "1/28",
+          "5/28"
+        ],
+        "hint": "Count the groups of 2 fruit snacks. Then count all the groups of 2 snacks.",
+        "explanation": "There are 5 × 4 ÷ 2 = 10 groups of 2 fruit snacks. There are 8 × 7 ÷ 2 = 28 groups of 2 snacks. The probability is 10/28 = 5/14."
+      }
+    ]
+  },
+  "module-7-lesson-5": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.7.5.multiply-independent-event-probabilities",
+        "question": "A spinner has 5 equal parts. Two parts are red. Spin the spinner and roll a fair die with the numbers 1 to 6. Find the probability of red on the spinner and a number greater than 4 on the die. Enter a fraction.",
+        "answer": "2/15",
+        "answerFormat": "exactValue",
+        "wrong": [
+          "11/15",
+          "1/5",
+          "1/15"
+        ],
+        "hint": "The two events are independent. Find each probability. Then multiply.",
+        "explanation": "P(red) = 2/5. The numbers greater than 4 are 5 and 6, so that probability is 2/6 = 1/3. Multiply: 2/5 × 1/3 = 2/15."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.7.5.multiply-independent-event-probabilities",
+        "question": "A bag has 3 green balls and 7 white balls. Take one ball at random. Put it back and mix the bag. Then take a ball again. Find the probability of green first and white second. Enter a fraction.",
+        "answer": "21/100",
+        "answerFormat": "exactValue",
+        "wrong": [
+          "7/30",
+          "1",
+          "9/100"
+        ],
+        "hint": "The ball goes back in the bag, so the second probability does not change.",
+        "explanation": "P(green) = 3/10 and P(white) = 7/10. The draws are independent. 3/10 × 7/10 = 21/100."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.7.5.apply-the-conditional-product-rule",
+        "question": "A plate has 3 oat cookies and 6 chocolate cookies. You take one cookie at random and eat it. Then you take another cookie at random. Find the probability that both cookies are chocolate. Enter a fraction.",
+        "answer": "5/12",
+        "answerFormat": "exactValue",
+        "wrong": [
+          "4/9",
+          "10/27",
+          "1/4"
+        ],
+        "hint": "After the first chocolate cookie, how many cookies remain? How many of them are chocolate?",
+        "explanation": "P(first is chocolate) = 6/9. Then 5 of the 8 remaining cookies are chocolate, so the second probability is 5/8. Multiply: 6/9 × 5/8 = 30/72 = 5/12."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.7.5.apply-the-conditional-product-rule",
+        "question": "In a city, it rains on 40% of days. When it rains, the probability that the bus is late is 15%. On what percent of all days does it rain and the bus is late?",
+        "answer": 6,
+        "answerFormat": "percent",
+        "wrong": [
+          "55",
+          "37.5",
+          "15"
+        ],
+        "hint": "Use P(rain and late) = P(rain) × P(late | rain). Change the percents to decimals first.",
+        "explanation": "0.40 × 0.15 = 0.06. This is 6% of all days."
+      }
+    ]
+  },
+  "module-7-lesson-6": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.7.6.find-probability-of-a-union-using-the-addition-rule",
+        "question": "Events C and D are mutually exclusive. P(C) = 0.35 and P(D) = 0.2. Find P(C or D). Enter a decimal.",
+        "answer": 0.55,
+        "wrong": [
+          "0.07",
+          "0.15",
+          "0.48"
+        ],
+        "hint": "Mutually exclusive events cannot occur together. Their overlap has a probability of 0.",
+        "explanation": "P(C or D) = P(C) + P(D) = 0.35 + 0.2 = 0.55."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.7.6.find-probability-of-a-union-using-the-addition-rule",
+        "question": "For events A and B, P(A) = 0.5, P(B) = 0.45 and P(A or B) = 0.8. Find P(A and B). Enter a decimal.",
+        "answer": 0.15,
+        "wrong": [
+          "0.95",
+          "0.225",
+          "0.3"
+        ],
+        "hint": "Write the Addition Rule. Put in the three values that you know.",
+        "explanation": "0.8 = 0.5 + 0.45 − P(A and B). So P(A and B) = 0.95 − 0.8 = 0.15."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.7.6.find-probability-of-a-union-using-the-addition-rule",
+        "question": "A standard deck has 52 cards. It has 13 clubs and 4 kings. One of the kings is a club. Choose one card at random. Find the probability that the card is a club or a king. Enter a fraction.",
+        "answer": "4/13",
+        "answerFormat": "exactValue",
+        "wrong": [
+          "17/52",
+          "1/52",
+          "15/52"
+        ],
+        "hint": "The king of clubs is in both groups. Count it only one time.",
+        "explanation": "13 + 4 − 1 = 16 cards are clubs or kings. The probability is 16/52 = 4/13."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.7.6.find-probability-of-a-union-using-the-addition-rule",
+        "question": "A shop has 80 customers in one morning. 36 customers buy bread, 28 buy milk and 12 of these customers buy both. Choose one customer at random. Find the probability that the customer buys bread or milk. Enter a fraction.",
+        "answer": "13/20",
+        "answerFormat": "exactValue",
+        "wrong": [
+          "4/5",
+          "1/2",
+          "3/20"
+        ],
+        "hint": "Add the two groups. Then subtract the customers who are in both groups.",
+        "explanation": "36 + 28 − 12 = 52 customers buy bread or milk. The probability is 52/80 = 13/20."
+      }
+    ]
+  },
+  "module-7-lesson-7": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.7.7.source-objective-1",
+        "question": "For events A and B, P(A) = 0.6 and P(A and B) = 0.27. Find P(B | A). Enter a decimal.",
+        "answer": 0.45,
+        "wrong": [
+          "0.162",
+          "0.33",
+          "0.27"
+        ],
+        "hint": "Divide the probability of both events by the probability of the given event.",
+        "explanation": "P(B | A) = P(A and B) ÷ P(A) = 0.27 ÷ 0.6 = 0.45."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.7.7.source-objective-1",
+        "question": "At a gym, 60% of members take yoga. 24% of members take both yoga and swimming. A member takes yoga. Find the probability, as a percent, that this member also takes swimming.",
+        "answer": 40,
+        "answerFormat": "percent",
+        "wrong": [
+          "24",
+          "14.4",
+          "36"
+        ],
+        "hint": "The given event is yoga. Use its probability as the denominator.",
+        "explanation": "P(swimming | yoga) = 0.24 ÷ 0.60 = 0.40. The probability is 40%."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.7.7.source-objective-3",
+        "question": "For events R and S, P(R) = 0.4, P(S) = 0.3 and P(R and S) = 0.12. Are R and S independent?",
+        "options": [
+          "No, because P(R and S) is not 0.",
+          "No, because P(S | R) = 0.12 and P(S) = 0.3.",
+          "Yes, because P(R) + P(S) is less than 1.",
+          "Yes, because P(S | R) = 0.3 and P(S) = 0.3."
+        ],
+        "answer": "Yes, because P(S | R) = 0.3 and P(S) = 0.3.",
+        "hint": "Find P(S | R). Then compare it with P(S).",
+        "explanation": "P(S | R) = 0.12 ÷ 0.4 = 0.3. This equals P(S). When R occurs, the probability of S does not change. The events are independent."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.7.7.source-objective-3",
+        "question": "In a group of 80 students, 48 play a sport and 20 have a job. Choose one student at random. The events are \"plays a sport\" and \"has a job\". How many students must do both for the events to be independent?",
+        "answer": 12,
+        "wrong": [
+          "68",
+          "28",
+          "20"
+        ],
+        "hint": "The events are independent only if P(job | sport) = P(job).",
+        "explanation": "P(job) = 20/80 = 1/4. For independent events, P(job | sport) must also be 1/4. So 1/4 of the 48 students who play a sport must have a job. 48 × 1/4 = 12 students."
+      }
+    ]
+  },
+  "module-7-lesson-8": {
+    "prompt": "The table shows how 100 students go to school. Two numbers are missing.\n\n| | Bus | Walk | Total |\n| --- | ---: | ---: | ---: |\n| Grade 9 | 30 | ? | 45 |\n| Grade 10 | 20 | 35 | 55 |\n| Total | 50 | ? | 100 |\n\nWork on your own. Do the work on paper. Then enter each answer. Do not enter units.",
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.7.8.source-objective-1",
+        "question": "How many grade 9 students walk to school?",
+        "answer": 15,
+        "wrong": [
+          "20",
+          "75",
+          "70"
+        ],
+        "hint": "Use the total of the grade 9 row.",
+        "explanation": "The grade 9 total is 45, and 30 of these students take the bus. 45 − 30 = 15 students walk."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.7.8.source-objective-1",
+        "question": "How many students are in grade 10 or walk to school? Count each student only one time.",
+        "answer": 70,
+        "wrong": [
+          "105",
+          "35",
+          "55"
+        ],
+        "hint": "Start with all the grade 10 students. Then add the students who walk but are not in grade 10.",
+        "explanation": "There are 55 grade 10 students. Also, 45 − 30 = 15 grade 9 students walk. 55 + 15 = 70 students."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.7.8.source-objective-3",
+        "question": "Choose one student at random. The student is in grade 9. Find the probability that this student takes the bus. Enter a fraction.",
+        "answer": "2/3",
+        "answerFormat": "exactValue",
+        "wrong": [
+          "3/10",
+          "3/5",
+          "9/20"
+        ],
+        "hint": "The student is in grade 9. Use only the grade 9 row.",
+        "explanation": "There are 45 grade 9 students, and 30 of them take the bus. The probability is 30/45 = 2/3."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.7.8.source-objective-3",
+        "question": "Choose one student at random. The student walks to school. Find the probability that this student is in grade 10. Enter a fraction.",
+        "answer": "7/10",
+        "answerFormat": "exactValue",
+        "wrong": [
+          "7/11",
+          "7/20",
+          "11/20"
+        ],
+        "hint": "The student walks. Find the total of the \"Walk\" column first.",
+        "explanation": "The number of students who walk is 100 − 50 = 50. Of these students, 35 are in grade 10. The probability is 35/50 = 7/10."
+      }
+    ]
+  }
+}

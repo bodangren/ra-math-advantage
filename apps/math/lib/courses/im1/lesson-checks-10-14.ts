@@ -71,16 +71,16 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       earlierLesson: "Integrated Math 1, Lesson 10.3",
       entry: {
         prompt:
-          "Point B lies between A and C. The lengths are AB = x², BC = x + 2 and AC = 22. Write the segment equation. Factor the quadratic and check both roots. Which values of x fit?",
+          "Point B lies between A and C. The lengths are AB = x², BC = x + 2 and AC = 22. Write the segment equation. Test each value by substitution. Which values of x fit?",
         choices: ["−5 only", "4 only", "Both 4 and −5"],
         answer: "4 only",
         choiceChecks: {
           "−5 only": "Evaluate AB at x = −5. Can one part be longer than the entire segment AC?",
           "Both 4 and −5":
-            "Check the sign of x + 2 at each root. Can both values represent a length?",
+            "Check the sign of x + 2 at each value. Can both results represent a length?",
         },
         explanation:
-          "Use AB + BC = AC. Then x² + x + 2 = 22, so x² + x − 20 = 0. Factor to get (x − 4)(x + 5) = 0. The roots are 4 and −5. With 4, the lengths 16 and 6 sum to 22. With −5, the lengths would be 25 and −3. Reject −5 because BC cannot be negative.",
+          "Use AB + BC = AC to get x² + (x + 2) = 22. Both 4 and −5 satisfy this equation. With 4, the lengths 16 and 6 sum to 22. With −5, the lengths would be 25 and −3. Reject −5 because BC cannot be negative.",
       },
       step: {
         prompt:
@@ -100,15 +100,15 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
       confirmation: {
         prompt:
-          "Point M lies between L and N. The lengths are LM = x², MN = x + 1 and LN = 31. Write and factor the segment equation. Test each root. Which x values fit?",
+          "Point M lies between L and N. The lengths are LM = x², MN = x + 1 and LN = 31. Write the segment equation. Test each value by substitution. Which x values fit?",
         choices: ["5 only", "−6 and 5", "−6 only"],
         answer: "5 only",
         explanation:
-          "Segment addition gives x² + x − 30 = 0. Factor as (x + 6)(x − 5) = 0. At −6, MN would be −5. At 5, the lengths 25 and 6 add to 31.",
+          "Segment addition gives x² + (x + 1) = 31. Both −6 and 5 satisfy this equation. At −6, MN would be −5. A length cannot be negative. At 5, the lengths 25 and 6 add to 31.",
       },
       returnTask: {
         prompt:
-          "Point E lies between D and F. The lengths are DE = x², EF = 3 − 2x and DF = 18. Write the segment equation. Factor and test each root. Which values of x fit?",
+          "Point E lies between D and F. The lengths are DE = x², EF = 3 − 2x and DF = 18. Write the segment equation. Test each value by substitution. Which values of x fit?",
         choices: ["5 only", "−3 only", "Both 5 and −3"],
         answer: "−3 only",
         choiceChecks: {
@@ -117,7 +117,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Both 5 and −3": "Calculate 3 − 2x at x = 5. Can this be the distance from E to F?",
         },
         explanation:
-          "Use DE + EF = DF to get x² + 3 − 2x = 18. Then x² − 2x − 15 = 0, so (x − 5)(x + 3) = 0. With 5, the lengths would be 25 and −7. Reject 5. With −3, the lengths 9 and 9 sum to 18. A negative value of x can give positive lengths.",
+          "Use DE + EF = DF to get x² + (3 − 2x) = 18. Both 5 and −3 satisfy this equation. With 5, the lengths would be 25 and −7. Reject 5. With −3, the lengths 9 and 9 sum to 18. A negative value of x can give positive lengths.",
       },
     },
   ],
