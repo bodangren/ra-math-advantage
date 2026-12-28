@@ -56,6 +56,10 @@ Phase base sha: `387072ab4c29d3dfe9b8d2f9fcd1d0c7658c3f23` (role base sha: the s
 
 ## Phase 2: IM3 study review load and saved results
 
+The four apps now use `apps/math`. Merge `151859144` preserves the Phase 1 changes there. Check the existing Study Hub flow in the unified app.
+
+- [x] Check the original student and IM3 enrollment on review loads, ratings and saved game results. Check retries on a shared device. `9c15ed31f` `0adc230e8`
+
 - [ ] HSH-1: SRS Review always shows "All Caught Up!" (D3, D4). Write the failing test, then fix it.
   - New test file `apps/integrated-math-3/__tests__/app/api/study/reviews/route.test.ts`: `GET` returns the slugs of the session student; `POST` calls `internal.study.rateTerm` one time with `userId` from the session, also when the body has another `userId`; 400 for an unknown term, an invalid rating and invalid JSON; 401 without a session; 403 for a teacher; 500 for a failed mutation and a failed query.
   - `apps/integrated-math-3/__tests__/lib/study/srs.test.ts` for `rateStoredTerm`: a first rating without a stored state, a second rating from the stored state, and a stored state with number dates and `elapsed_days` 0.
@@ -74,6 +78,9 @@ Phase base sha: `387072ab4c29d3dfe9b8d2f9fcd1d0c7658c3f23` (role base sha: the s
 - New files: apps/integrated-math-3/app/api/study/reviews/route.ts, apps/integrated-math-3/app/api/study/sessions/route.ts, apps/integrated-math-3/components/student/StudySave.tsx, apps/integrated-math-3/__tests__/app/api/study/reviews/route.test.ts, apps/integrated-math-3/__tests__/app/api/study/sessions/route.test.ts, apps/integrated-math-3/__tests__/components/student/StudySave.test.tsx, apps/integrated-math-3/__tests__/app/student/study/review-page.test.tsx, apps/integrated-math-3/__tests__/app/student/study/flashcards-page.test.tsx, apps/integrated-math-3/__tests__/app/student/study/matching-page.test.tsx, apps/integrated-math-3/__tests__/app/student/study/speed-round-page.test.tsx
 
 ## Phase 3: IM3 flashcards start and matching
+
+- [x] Distinguish angle measure from polynomial degree in the IM3 deck. Keep the original card identifiers. `0f77d853a` `a4b08866e`
+- [x] Enable the module and start controls when the page can accept a click. `822d7a301` `b7ea1b019`
 
 - [ ] HSH-34: Flashcards opens with a disabled Start button and "0 cards" (D6). Write the failing test, then fix it.
   - `apps/integrated-math-3/__tests__/app/student/study/flashcards-page.test.tsx` (phase 2 creates it). Normal case: on load the button shows the count of all terms, is enabled, and a click shows the first card. Empty case: with an empty `allTerms`, the button says "(0 cards)" and is disabled.

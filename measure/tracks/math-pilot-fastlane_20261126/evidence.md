@@ -855,3 +855,13 @@ All four teacher dashboards now offer **Standards and MAP Growth**. Download the
 Tests at `70d0a2941` failed for a missing route and four missing links. At `d4c364030`, all 166 focused tests passed. Formatting, lint, the type check, the release build and the project checks passed. The report was in the Worker only. The local Worker returned 401 without a login. All 14 student sign-in destinations passed.
 
 In local Chrome, a synthetic teacher downloaded a byte-identical file and opened both views offline. A student received 403. Five report tests covered all 12 Integrated Math test areas, overall results, dates, exclusions and strand summaries. The report shows the curriculum review candidate. It does not synchronize class records. No school records were used. The checks establish no school correlation.
+
+### Local merge and study results on 28 December
+
+Daniel approved one local merge. Commit `151859144` joins `059f7261a` and `aabd3e6b7`. All 16 remote commits are in the local history. Both blocker tracks and the archived review remain intact. The unified app contains the lesson exit and progress changes. No standalone IM3 app returned. All 266 tests in 11 suites passed. The merge preserved the verified runtime. No push occurred.
+
+The tests at `9c15ed31f` and `0f77d853a` found 16 failures. Each study read, rating and result now requires the student who opened the page and access to IM3. A new student starts a fresh session. Mixed games distinguish polynomial degree from angle measure. Card identifiers and translations stay the same. All 201 tests in 17 suites passed at `a4b08866e`.
+
+Chrome initially ignored a click on **Start Flashcard Session** before the page attached its controls. Three tests at `822d7a301` reproduced the issue. At `b7ea1b019`, Chrome opened Matching, Speed Round and Flashcards on the first click. The synthetic student saved a rating and reloaded the review list. The final 204 tests in 17 suites passed. Formatting, lint, the type check, the release build, the local Worker checks and the project checks passed. These runs overlap. Do not add their totals.
+
+Wrangler confirmed access. The account had no active or pending zone. The signed-in Convex command line found the existing IM3 project and no deployment with the reference `school`. The browser requires a separate sign-in. No purchase, production change or school data transfer occurred.

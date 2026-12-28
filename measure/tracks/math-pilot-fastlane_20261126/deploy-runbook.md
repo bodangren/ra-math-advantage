@@ -10,6 +10,7 @@ Keep credentials out of commands, files and logs.
 |---|---|
 | App | `apps/math` |
 | Worker | `integrated-math-3` |
+| Existing Convex team and project | [bodangren / integrated-math-3](https://dashboard.convex.dev/t/bodangren/integrated-math-3) |
 | Production Convex deployment and region | Pending selection of the new production deployment |
 | Custom domain and Cloudflare zone | Pending T4.4 |
 | Checked commit and Worker version | Record each release in [evidence.md](./evidence.md) |
@@ -17,6 +18,10 @@ Keep credentials out of commands, files and logs.
 The source `wrangler.jsonc` has no public route or remote backend.
 Keep `workers.dev` and preview URLs off. Do not deploy the source configuration or use the manual CI workflow.
 The release build writes the selected route and public variables into `dist/server/wrangler.json`.
+
+On 28 December, the Convex CLI confirmed project access. It found no deployment with the reference `school`.
+Select a new production deployment in this project. Confirm the [hosting region](https://docs.convex.dev/production/regions) before creation.
+The Cloudflare account had no active or pending zone. Daniel requested a domain review before purchase.
 
 ## Before the build
 

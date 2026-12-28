@@ -429,6 +429,7 @@
    *Link: [./tracks/graph-node-practice-program_20260907/](./tracks/graph-node-practice-program_20260907/)*
 
 - [~] **Track: HS Math UI Blockers** — **IN PROGRESS** (PM 2026-12-24)
+   The unified app preserves the Phase 1 lesson fixes. The [study checks](./tracks/math-pilot-fastlane_20261126/evidence.md#local-merge-and-study-results-on-28-december) cover shared devices, both meanings of degree and the first click.
    *Fix the 11 findings of the HS math UI and UX review that block a student: IM3 lessons, study tools, teacher pages and classes, and a password reset in the four HS math apps.*
    Source: [report](./reports/ui-ux-review-hs-math-2026-12-23.md). No deploy in this track.
    *Link: [./tracks/ui-blockers-hs-math_20261224/](./tracks/ui-blockers-hs-math_20261224/)*
@@ -497,7 +498,8 @@ Dependencies:
 ## Active Tracks
 
 - [~] **Track: Math Pilot Fast Lane** — **IN PROGRESS** (PM 2026-11-26)
-   Work in progress. Merge the 16 remote commits into the local branch. Daniel approved this one local merge on 28 December. Keep the unified course paths.
+   Merge `151859144` included the 16 remote commits. The local branch retains the unified course paths. The current Cloudflare account has no zone. The production target is still open.
+   A study retry now checks the student and the course. The two degree cards have different labels. Chrome opened all three study activities on the first click at `b7ea1b019`.
    Teachers can [download the offline report](./tracks/math-pilot-fastlane_20261126/evidence.md#teacher-download-on-28-december) from each course dashboard. The report requires anonymous records.
    The [P2 local checks](./tracks/math-pilot-fastlane_20261126/evidence.md#p2-local-checkpoint-on-28-december) passed. School deployment remains open.
    The [P3 export](./tracks/math-pilot-fastlane_20261126/glossary-review.csv) matches all 1,236 entries. The Chinese terms still need review.

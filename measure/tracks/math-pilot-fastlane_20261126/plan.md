@@ -232,7 +232,8 @@ The orchestrator runs all deployment and live smoke commands. Roles write config
     - Require both fixed markers before a deploy command. Stop if a marker is missing.
     - Deploy to the custom domain with the build commit tag.
     - Done when the custom URL serves the checked release with `workers.dev` and previews off. Record the version and marker result.
-- [ ] Task: T4.4 — Select the custom domain (orchestrator; Green).
+- [~] Task: T4.4 — Select the custom domain (orchestrator; Green).
+    - Wrangler confirmed the login on 28 December. The account has no active or pending zone. Wait for the school domain decision. Do not purchase a domain.
     - Select an existing zone in the Cloudflare account of `wrangler`.
     - Record the domain in `deploy-runbook.md`.
     - If no suitable zone exists, stop and report the options to the PM.
@@ -303,7 +304,9 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 - [x] Keep the exact IM3 question if the session ends before the page loads. Check access before linking the student to an earlier IM2 lesson. `ae203765b`
 
 - [x] Give teachers access to the offline standards and MAP Growth report. Test the role and the download before release. Keep the report out of public assets. `70d0a2941` `d4c364030`
-- [~] Merge the 16 remote commits through `aabd3e6b7` with the unified app. Daniel approved this local merge only. Check lesson access and progress after the merge. Wait for track closeout before the push.
+- [x] Merge the 16 remote commits through `aabd3e6b7` with the unified app. Daniel approved this local merge only. All 266 checks passed. Wait for track closeout before the push. `151859144`
+- [x] Check IM3 access on every Study Hub request. Keep each retry with the original student. Use separate labels for polynomial degree and angle measure. `9c15ed31f` `0f77d853a` `0adc230e8` `a4b08866e`
+- [x] Prevent the first click from failing while IM3 study controls load. Verify immediate use in Chrome. `822d7a301` `b7ea1b019`
 
 ## Phase P5: AP Precalculus import and Stage B deployment
 
