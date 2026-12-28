@@ -25,22 +25,16 @@ export async function teacherReview(teacherId: string) {
   // Each student can have 58 long reflections, plus feedback and practice history.
   const groups = [];
   for (let i = 0; i < ids.length; i += 2) groups.push(ids.slice(i, i + 2));
-  const pages = await Promise.all(
-    groups.map(async (group) => {
-      const page = await read(group);
-      checkRoster(page);
-      if (
-        page.students.length !== group.length ||
-        page.students.some((student, i) => student.id !== group[i])
-      )
-        throw new Error("The class roster changed. Reload the page.");
-      return page.students;
-    }),
-  );
-  data.students = pages.flat();
-  await Promise.all(
-    data.students.map(async (student) => {
-      if (student.pending !== null) return;
+  const readGroup = async (group: string[]) => {
+    const page = await read(group);
+    checkRoster(page);
+    if (
+      page.students.length !== group.length ||
+      page.students.some((student, i) => student.id !== group[i])
+    )
+      throw new Error("The class roster changed. Reload the page.");
+    for (const student of page.students) {
+      if (student.pending !== null) continue;
       const pending = [];
       let cursor: string | null = null;
       do {
@@ -54,8 +48,16 @@ export async function teacherReview(teacherId: string) {
         cursor = result.isDone ? null : result.continueCursor;
       } while (cursor !== null);
       student.pending = pending;
-    }),
-  );
+    }
+    return page.students;
+  };
+  // Leave room for other requests while each group reads its pending responses.
+  data.students = [];
+  const concurrency = 4;
+  for (let i = 0; i < groups.length; i += concurrency) {
+    const pages = await Promise.all(groups.slice(i, i + concurrency).map(readGroup));
+    data.students.push(...pages.flat());
+  }
   checkRoster(await read([]));
   return data;
 }

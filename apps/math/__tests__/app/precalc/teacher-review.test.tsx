@@ -2,6 +2,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, afterEach, it, expect, vi } from "vitest";
 import { expectReportDownload } from "@/__tests__/fixtures/exports/expectReportDownload";
 import Dashboard from "@/app/teacher/[course]/review/page";
+import { teacherReview } from "@/app/teacher/[course]/review/review";
 import Gradebook from "@/app/teacher/[course]/review/gradebook/page";
 import Responses from "@/app/teacher/[course]/review/gradebook/[student]/page";
 import { POST } from "@/app/api/precalc/teacher/course/route";
@@ -73,6 +74,45 @@ const enrollments = classes.map(({ _id }) => ({
 const learner = { name: "Learner", username: "alias" };
 const student = { ...learner, id: "student", pending: null, submissions: [] };
 const createdAt = Date.parse("2026-12-20T23:59:59Z");
+
+it("limits simultaneous reads and keeps each active student and response in order", async () => {
+  const ids = Array.from({ length: 41 }, (_, i) => "student-" + i);
+  const roster = [
+    ...ids.map((studentId) => ({ ...enrollments[0], studentId })),
+    { ...enrollments[1], studentId: ids[0] },
+    { ...enrollments[1], studentId: "former", status: "inactive" },
+  ];
+  let active = 0;
+  let peak = 0;
+  query.mockImplementation(async (ref, args) => {
+    peak = Math.max(peak, ++active);
+    await Promise.resolve();
+    active--;
+    if (ref === "pending") {
+      const last = args.paginationOpts.cursor === "next";
+      return {
+        page: [{ id: args.learnerId + (last ? "-last" : "-first") }],
+        isDone: last,
+        continueCursor: "next",
+      };
+    }
+    return {
+      classes,
+      enrollments: roster,
+      students: args.reviewIds.map((id: string) => ({ ...student, id })),
+    };
+  });
+
+  const data = await teacherReview("teacher");
+  expect(data.students).toEqual(
+    ids.map((id) => ({
+      ...student,
+      id,
+      pending: [{ id: id + "-first" }, { id: id + "-last" }],
+    })),
+  );
+  expect(peak).toBeLessThanOrEqual(4);
+});
 
 it("checks the signed teacher and course before reading any student work", async () => {
   session.mockRejectedValueOnce(new Error("Sign in"));
