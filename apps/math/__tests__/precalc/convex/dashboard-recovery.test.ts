@@ -2,6 +2,7 @@ import { expect, it } from "vitest";
 import { generateTopic12TableAverageRateChoice } from "@math-platform/math-content/knowledge-space";
 import { seedTransferPractice } from "@/convex/seed/precalc/index";
 import { getDashboardData } from "@/convex/precalc/student";
+import { practiceSeed } from "@/lib/precalc/practice/independent-form";
 import { getLesson, getLessons } from "@/convex/precalc/course";
 import {
   createTopic12TableAverageRateSubmission,
@@ -41,17 +42,18 @@ async function setup() {
   const read = () => Reflect.get(getDashboardData, "_handler")(ctx, { userId: "student" });
   const independent = node + ".independent_practice";
   const activity = rows.activities!.find((a) => a.stableActivityId === independent)!;
-  const submit = async (correct: boolean, mode = "independent_practice") => {
+  const submit = async (correct: boolean, mode = "independent_practice", alternate = false) => {
     const activityId = node + "." + mode;
     const answer = generateTopic12TableAverageRateChoice(
-      mode === "guided_practice" ? 1 : 2,
+      practiceSeed(activityId, mode === "guided_practice" ? 1 : 2, alternate),
     ).correctOptionId;
     const option = correct ? answer : answer === "A" ? "B" : "A";
     const answers = { selectedOptionId: option };
     return Reflect.get(createTopic12TableAverageRateSubmission, "_handler")(ctx, {
       userId: "student",
       activityId,
-      idempotencyKey: mode + "-" + option,
+      idempotencyKey: mode + "-" + rows.activity_submissions!.length,
+      ...(alternate && { alternate: true }),
       submissionData: {
         activityId,
         mode,
@@ -414,25 +416,79 @@ it("routes only due reviews of known families to their own published topics in d
   expect((await read()).dueReviews).toMatchObject([{ topic: "1.2" }]);
 });
 
+function setTime(row: ReturnType<typeof topic11Db>["rows"][string][number], at: number) {
+  row.submittedAt = at;
+  row.gradedAt = at;
+  row.submissionData.submittedAt = new Date(at).toISOString();
+}
+
 it("uses the latest Independent submission time and suppresses ties", async () => {
   const { rows, read, submit } = await setup();
   await submit(false);
   await submit(true);
   const [miss, correct] = rows.activity_submissions!;
-  const setTime = (row: typeof miss, at: number) => {
-    row!.submittedAt = at;
-    row!.gradedAt = at;
-    row!.submissionData.submittedAt = new Date(at).toISOString();
-  };
-  setTime(miss, 1000);
-  setTime(correct, 2000);
+  setTime(miss!, 1000);
+  setTime(correct!, 2000);
   rows.activity_submissions!.reverse();
   expect((await read()).independentMisses).toEqual([]);
-  setTime(correct, 1000);
+  setTime(correct!, 1000);
   expect((await read()).independentMisses).toEqual([]);
-  setTime(correct, 500);
+  setTime(correct!, 500);
   expect((await read()).independentMisses).toHaveLength(1);
   correct!.submittedAt = 0;
+  expect((await read()).independentMisses).toEqual([]);
+});
+
+it("keeps a regular miss on the dashboard after Form B success and reopens the regular exercise", async () => {
+  const { rows, read, submit, ctx } = await setup();
+  const attempts = rows.activity_submissions!;
+  const save = async (correct: boolean, alternate = false) => {
+    const result = await submit(correct, "independent_practice", alternate);
+    expect(result.score).toBe(Number(correct));
+    setTime(attempts.at(-1)!, attempts.length * 1000);
+  };
+  await save(false);
+  const original = (await read()).independentMisses;
+  expect(original).toMatchObject([{ nodeId: node, attempt: 1, score: 0 }]);
+  await save(true, true);
+  expect((await read()).independentMisses).toEqual(original);
+  const lesson = await Reflect.get(getDashboardData, "_handler")(ctx, {
+    userId: "student",
+    lessonTopic: "1.2",
+  });
+  expect(lesson.independentMisses).toEqual([]);
+  await save(false, true);
+  expect((await read()).independentMisses).toMatchObject([{ attempt: 3, alternate: true }]);
+  await save(true, true);
+  expect((await read()).independentMisses).toEqual(original);
+  await save(true);
+  await save(true, true);
+  expect((await read()).independentMisses).toEqual([]);
+  expect(rows.learning_evidence).toHaveLength(0);
+});
+
+it("requires both the regular miss and the full Form B score to be valid and unambiguous", async () => {
+  const { rows, read, submit } = await setup();
+  await submit(false);
+  await submit(true, "independent_practice", true);
+  const attempts = rows.activity_submissions!;
+  const regular = attempts[0]!;
+  const alternate = attempts[1]!;
+  setTime(regular, 1000);
+  setTime(alternate, 2000);
+  expect((await read()).independentMisses).toHaveLength(1);
+  for (const item of [regular, alternate]) {
+    for (const change of [{ activityId: "stale" }, { gradedAt: 0 }, { submissionData: {} }]) {
+      const saved = { ...item };
+      Object.assign(item, change);
+      expect((await read()).independentMisses).toEqual([]);
+      Object.assign(item, saved);
+    }
+    attempts.push({ ...item, _id: "tie" });
+    expect((await read()).independentMisses).toEqual([]);
+    attempts.pop();
+  }
+  attempts.shift();
   expect((await read()).independentMisses).toEqual([]);
 });
 

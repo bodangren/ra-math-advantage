@@ -43,63 +43,85 @@ async function recentIndependentMisses(
       // As in the teacher view, do not infer a result from a tie or an invalid time.
       if (attempts.some((row) => !Number.isSafeInteger(row.submittedAt) || row.submittedAt <= 0))
         return null;
-      const latest = Math.max(...attempts.map((row) => row.submittedAt));
-      const [s, tied] = attempts.filter((row) => row.submittedAt === latest);
-      if (
-        !s ||
-        tied ||
-        s.userId !== userId ||
-        s.maxScore !== maxScore ||
-        s.score === undefined ||
-        !Number.isSafeInteger(s.score) ||
-        s.score < 0 ||
-        s.score >= maxScore ||
-        s.submittedAt > now ||
-        s.gradedAt !== s.submittedAt ||
-        s.gradedBy !== undefined ||
-        !s.attemptOrdinal ||
-        !Number.isSafeInteger(s.attemptOrdinal) ||
-        s.attemptOrdinal < 1 ||
-        typeof s.feedback !== "string" ||
-        !s.feedback.trim() ||
-        s.masteryContractVersion !== "learning-evidence.v1"
-      )
-        return null;
-      const data = s.submissionData;
+      if (!attempts.length) return null;
       const [row, other] = projection.activities.filter((a) => a.stableActivityId === id);
-      const parts: unknown = data?.parts;
-      const answers = data?.answers;
-      if (
-        !row ||
-        other ||
-        row.nodeId !== nodeId ||
-        row.mode !== "independent_practice" ||
-        data?.activityId !== id ||
-        data.mode !== row.mode ||
-        data.contractVersion !== "practice.v1" ||
-        data.status !== "graded" ||
-        data.attemptNumber !== s.attemptOrdinal ||
-        typeof data.submittedAt !== "string" ||
-        Date.parse(data.submittedAt) !== s.submittedAt ||
-        !answers ||
-        typeof answers !== "object" ||
-        Array.isArray(answers) ||
-        Object.keys(answers).length !== maxScore ||
-        !Array.isArray(parts) ||
-        parts.length !== maxScore ||
-        row.gradingConfig.partIds?.length !== maxScore ||
-        !row.gradingConfig.partIds.every(
-          (partId, i) =>
-            parts[i]?.partId === partId &&
-            Object.hasOwn(answers, partId) &&
-            parts[i].rawAnswer != null &&
-            sameActivityJson(parts[i].rawAnswer, answers[partId]) &&
-            typeof parts[i].isCorrect === "boolean" &&
-            parts[i].score === Number(parts[i].isCorrect) &&
-            parts[i].maxScore === 1,
-        ) ||
-        parts.filter((p) => p.isCorrect).length !== s.score
-      )
+      if (!row || other || row.nodeId !== nodeId || row.mode !== "independent_practice")
+        return null;
+      const latestScore = (items: typeof attempts) => {
+        const latest = Math.max(...items.map((row) => row.submittedAt));
+        const [s, tied] = items.filter((row) => row.submittedAt === latest);
+        if (
+          !s ||
+          tied ||
+          s.userId !== userId ||
+          s.maxScore !== maxScore ||
+          s.score === undefined ||
+          !Number.isSafeInteger(s.score) ||
+          s.score < 0 ||
+          s.score > maxScore ||
+          s.submittedAt > now ||
+          s.gradedAt !== s.submittedAt ||
+          s.gradedBy !== undefined ||
+          !s.attemptOrdinal ||
+          !Number.isSafeInteger(s.attemptOrdinal) ||
+          s.attemptOrdinal < 1 ||
+          typeof s.feedback !== "string" ||
+          !s.feedback.trim() ||
+          s.masteryContractVersion !== "learning-evidence.v1"
+        )
+          return null;
+        const data = s.submissionData;
+        const parts: unknown = data?.parts;
+        const answers = data?.answers;
+        if (
+          data?.activityId !== id ||
+          data.mode !== row.mode ||
+          data.contractVersion !== "practice.v1" ||
+          data.status !== "graded" ||
+          data.attemptNumber !== s.attemptOrdinal ||
+          typeof data.submittedAt !== "string" ||
+          Date.parse(data.submittedAt) !== s.submittedAt ||
+          !answers ||
+          typeof answers !== "object" ||
+          Array.isArray(answers) ||
+          Object.keys(answers).length !== maxScore ||
+          !Array.isArray(parts) ||
+          parts.length !== maxScore ||
+          row.gradingConfig.partIds?.length !== maxScore ||
+          !row.gradingConfig.partIds.every(
+            (partId, i) =>
+              parts[i]?.partId === partId &&
+              Object.hasOwn(answers, partId) &&
+              parts[i].rawAnswer != null &&
+              sameActivityJson(parts[i].rawAnswer, answers[partId]) &&
+              typeof parts[i].isCorrect === "boolean" &&
+              parts[i].score === Number(parts[i].isCorrect) &&
+              parts[i].maxScore === 1,
+          ) ||
+          parts.filter((p) => p.isCorrect).length !== s.score
+        )
+          return null;
+        return {
+          activityId: s.activityId,
+          result: {
+            nodeId,
+            attempt: s.attemptOrdinal,
+            score: s.score,
+            maxScore,
+            feedback: s.feedback,
+            ...(s.alternate ? { alternate: true } : {}),
+          },
+        };
+      };
+      const latest = latestScore(attempts);
+      if (!latest) return null;
+      // A full Form B score leaves the regular miss on the dashboard. The lesson
+      // still uses the latest attempt to choose which form to open.
+      const miss =
+        !lessonTopic && latest.result.alternate && latest.result.score === maxScore
+          ? latestScore(attempts.filter((item) => !item.alternate))
+          : latest;
+      if (!miss || miss.result.score === maxScore || miss.activityId !== latest.activityId)
         return null;
       const source = dashboardSource(nodeId + ".worked_example");
       const [activity, duplicate] = await ctx.db
@@ -110,7 +132,7 @@ async function recentIndependentMisses(
         !source ||
         !activity ||
         duplicate ||
-        activity._id !== s.activityId ||
+        activity._id !== miss.activityId ||
         activity.componentKey !== row.rendererKey ||
         activity.approval?.status === "rejected" ||
         activity.approval?.status === "needs_changes" ||
@@ -121,18 +143,7 @@ async function recentIndependentMisses(
         })
       )
         return null;
-      return {
-        target: source.topic,
-        topic,
-        result: {
-          nodeId,
-          attempt: s.attemptOrdinal,
-          score: s.score,
-          maxScore,
-          feedback: s.feedback,
-          ...(s.alternate ? { alternate: true } : {}),
-        },
-      };
+      return { target: source.topic, topic, result: miss.result };
     }),
   );
   // A topic can have several missed skills. Read each lesson once.
