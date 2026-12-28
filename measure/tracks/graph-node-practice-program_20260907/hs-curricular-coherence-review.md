@@ -12,6 +12,16 @@ The [school release](../../archive/math-pilot-fastlane_20261126/evidence.md#four
 
 ## Implementation after the audit
 
+### Missed steps on 28 December
+
+In `08401b3d0`, the unified app uses the first missed part of the return question to select help. The review covered 118 fields on 35 links to 17 skills with more than one prerequisite. An incorrect coordinate alone does not identify a solution method. The student now checks the ordered pair in both equations. The teacher sees the same instruction with the original answer key. A correction removes the prompt.
+
+In Integrated Math 1 Lesson 5.1, the product and intercept steps open check 59-106. In AP Precalculus, a student can open tangent practice in check 942 from check 911 and still return to check 913. Neither path changes grades or placement.
+
+The teacher report separates the Integrated Math 2 leash model from the line and circle intersections. The Integrated Math 3 sample example and the check with a known population standard deviation use different information. Standard S-IC.B.4 still needs simulation evidence. These changes keep the draft decisions in Mastery Advantage `db93f2d`.
+
+The local run passed 699 application tests and nine report checks. The school release has not changed.
+
 ### IM3 reference angles on 28 December
 
 The [teacher report](../../../outputs/hs-curriculum-review.html#prerequisites-840-1005) and the unified app match Mastery Advantage draft `1d7877e`. The 139 prerequisites cover 121 target skills. Of these links, 112 are drafts and 27 have a review. The 44 links between courses include 40 drafts. The 95 links within courses include 72 drafts. The 286 optional skill supports remain available.

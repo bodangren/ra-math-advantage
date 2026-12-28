@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   [Missed steps](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#missed-steps-on-28-december) in `08401b3d0` now give students and teachers the same guidance. Check the remaining IM1 and IM2 review prompts. Restore the missing Chromium step in the math test job. Keep Convex tests local.
    [Three IM3 worksheet graphs](./archive/math-pilot-fastlane_20261126/evidence.md#three-im3-worksheet-graphs-on-28-december) have separate scores and follow-up questions. The teacher report covers 388 assignments and 2,911 scored fields. `dd2ed0d9a`
    [Saved steps](./archive/math-pilot-fastlane_20261126/evidence.md#saved-steps-and-earlier-checks-on-28-december) now open the marked question from both student pages in all four courses. Teachers can open earlier checks for 21 IM3 standard codes. The school deployment and graph approvals remain open.
    [Direct entry and practice review](./archive/math-pilot-fastlane_20261126/evidence.md#direct-entry-and-practice-review-on-28-december) now keep IM1 lessons open for enrolled students. IM3 and AP Precalculus keep practice separate from the next assigned check.
