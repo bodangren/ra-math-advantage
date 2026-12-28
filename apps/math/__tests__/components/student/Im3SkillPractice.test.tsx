@@ -11,6 +11,62 @@ const sets = [0, 5, 32, 80]
     forms: [0, 1, 2].map((form) => publicProblem(id, form)!),
   }));
 afterEach(() => vi.unstubAllGlobals());
+
+const radicals = im3SkillSets.find((set) => set.prerequisiteTarget === 786)!;
+const question = { id: radicals.id, form: 2 };
+const skills = [
+  sets[0],
+  { ...radicals, forms: [0, 1, 2].map((form) => publicProblem(radicals.id, form)!) },
+];
+const miss = {
+  ...question,
+  answers: ["10", "12", "48"],
+  correct: [true, false, true],
+  submittedAt: 2,
+  attemptId: "second",
+};
+
+it("restores the latest miss on the exact question and lets the student correct it", () => {
+  const history = [
+    { ...miss, id: sets[0].id, answers: ["-1", "0", "480"], submittedAt: 4, attemptId: "other" },
+    { ...miss, form: 1, answers: ["8", "0", "30"], submittedAt: 3, attemptId: "different" },
+    miss,
+    { ...miss, answers: ["10", "14", "48"], submittedAt: 1, attemptId: "first" },
+  ];
+  render(<Im3SkillPractice sets={skills} initial={question} history={history} />);
+  const fields = screen.getAllByRole("textbox");
+  fields.forEach((field, i) => expect(field).toHaveValue(miss.answers[i]));
+  expect(fields[1]).toHaveAttribute("aria-invalid", "true");
+  const submit = screen.getByRole("button", { name: "Check answers" });
+  expect(submit).toBeDisabled();
+  fireEvent.change(fields[1], { target: { value: "-2" } });
+  expect(submit).toBeEnabled();
+  expect(fields[1]).not.toHaveAttribute("aria-invalid", "true");
+  fireEvent.click(screen.getByRole("button", { name: "Question 2" }));
+  for (const field of screen.getAllByRole("textbox")) expect(field).toHaveValue("");
+});
+
+it.each([
+  { reason: "no previous attempt", history: [] },
+  {
+    reason: "a later correction",
+    history: [
+      {
+        ...miss,
+        answers: ["10", "-2", "48"],
+        correct: [true, true, true],
+        submittedAt: 3,
+        attemptId: "fixed",
+      },
+      miss,
+    ],
+  },
+])("starts with blank fields after $reason", ({ history }) => {
+  render(<Im3SkillPractice sets={skills} initial={question} history={history} />);
+  for (const field of screen.getAllByRole("textbox")) expect(field).toHaveValue("");
+  expect(screen.getByRole("button", { name: "Check answers" })).toBeEnabled();
+});
+
 it("checks a student's answers and clears prior feedback on a new form", async () => {
   const send = vi.fn(async () =>
     Response.json({ submittedAt: 1, correct: [true, false, true], hint: "Check the signs." }),
