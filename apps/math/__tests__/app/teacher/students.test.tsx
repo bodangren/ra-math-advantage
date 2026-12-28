@@ -597,6 +597,25 @@ it("puts current and started work ahead of nine closed modules with one card per
   expect(new Set(cards.map((card) => card.id)).size).toBe(12);
 });
 
+it.each([
+  ["im1", "Unit 1", "Module 1"],
+  ["im2", "Relationships in Triangles", "Module 1 · Relationships in Triangles"],
+  ["precalc", "Polynomial and Rational Functions", "Unit 1 · Polynomial and Rational Functions"],
+  ["precalc", "Unit 1", "Unit 1"],
+] as const)(
+  "uses the %s course heading for %s in student progress",
+  async (course, unitTitle, expected) => {
+    enrolledCourses.mockResolvedValueOnce([getCourse("im3"), getCourse(course)]);
+    const unit = mockStudentDetail.units[0];
+    await renderStudent(
+      { ...mockStudentDetail, units: [{ ...unit, unitTitle, lessons: [unit.lessons[3]] }] },
+      { course },
+    );
+    const summary = screen.getByTestId("teacher-student-detail").querySelector("summary");
+    expect(summary?.textContent).toBe(expected);
+  },
+);
+
 it("opens only the empty lesson's module on a gradebook link without fetching nonexistent work", async () => {
   const query = await renderStudent(mockStudentDetail, { reviewLesson: "lesson-4" });
   const empty = screen.getByRole("region", { name: "Lesson responses" });

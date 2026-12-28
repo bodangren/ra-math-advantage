@@ -1,6 +1,7 @@
 import { PrerequisitePrompt } from "@/components/courses/PrerequisitePrompt";
 import prerequisiteLessons from "@/curriculum/prerequisite-lessons.json";
 import { coursePath } from "@/lib/courses/paths";
+import type { CourseEntry } from "@/lib/courses/registry";
 import { links } from "@/curriculum/prerequisite-practice.json";
 import {
   publicFields,
@@ -232,12 +233,14 @@ function LessonResponses({ review }: { review: LessonReview | null }) {
  * @returns {JSX.Element} The student detail view JSX element.
  */
 function StudentDetailView({
+  course,
   filter,
   detail,
   row,
   scrollTarget,
   review,
 }: {
+  course: CourseEntry;
   filter: RosterFilter;
   detail: StudentDetail;
   row?: StudentRow;
@@ -258,11 +261,11 @@ function StudentDetailView({
 
   const { student, units } = detail;
   const snapshot = row ?? detail.snapshot;
-  const course = filter.course ?? "im3";
+  const { courseKey, unitLabel } = course;
   const checks = (detail.prerequisites ?? []).flatMap((attempt) => {
     const link = links.find((item) => item.from + ">" + item.to === attempt.pair);
     const lesson = prerequisiteLessons.find(
-      (item) => item.course === course && item.target && item.code === link?.target,
+      (item) => item.course === courseKey && item.target && item.code === link?.target,
     );
     if (!link || !lesson) return [];
     const fields = publicFields(attempt.pair, attempt.stage);
@@ -301,7 +304,7 @@ function StudentDetailView({
     const names = fields.filter((_, index) => correct[index] === false).map((field) => field.label);
     if (!names.length) return [];
     const anchor = `prerequisite-${link.from}-${link.to}-${stage}`;
-    const path = coursePath("teacher", course, "assessments");
+    const path = coursePath("teacher", courseKey, "assessments");
     return [
       <li key={anchor}>
         <Link
@@ -457,12 +460,14 @@ function StudentDetailView({
         {units.map((unit) => {
           const remaining = unit.lessons.filter((lesson) => !started.includes(lesson));
           if (!remaining.length) return null;
-          const title = getModuleConfig(unit.unitNumber)?.title;
+          const label = `${unitLabel} ${unit.unitNumber}`;
+          const title =
+            courseKey === "im3" ? getModuleConfig(unit.unitNumber)?.title : unit.unitTitle;
+          const named = title && title !== label && title !== `Unit ${unit.unitNumber}`;
           return (
             <details key={unit.unitNumber} open={remaining.some((lesson) => lesson.id === target)}>
               <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-foreground">
-                {unit.unitNumber === 0 ? "Teacher lessons" : `Module ${unit.unitNumber}`}
-                {title && ` · ${title}`}
+                {unit.unitNumber === 0 ? "Teacher lessons" : named ? `${label} · ${title}` : label}
               </summary>
               <div className="grid grid-cols-1 gap-3 pb-3">{remaining.map(card)}</div>
             </details>
@@ -564,6 +569,7 @@ export default async function StudentsPage({ searchParams }: PageProps) {
       {showDetail ? (
         <>
           <StudentDetailView
+            course={course}
             filter={filter}
             detail={detail!}
             row={students.find((student) => student.id === selectedId)}
