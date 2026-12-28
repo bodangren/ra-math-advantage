@@ -12851,6 +12851,65 @@ test("distinguish missing MAP comparisons from unchanged mastery in group report
   }
 });
 
+test("compare strands against the selected MAP score for the same included students", async (t) => {
+  const page = await comparisonPage(t);
+  await page.click("#match");
+  await page.selectOption("#score-kind", "overall");
+  for (const course of ["IM1", "IM2", "IM3"]) {
+    await page.selectOption("#pick", course + " · Overall");
+    await page.fill("#scope", "A-CED.A.1 F-IF.B.6");
+    const scores = ["A", "B", "C", "D"].map((key, i) =>
+      [key, "2026-10-15", course, "1.1", "Fall", "Overall", 180 + 20 * i].join(","));
+    await page.fill("#scores", scores.join("\n"));
+    // D has no Functions decision. Including D in Algebra would give r = 0.258.
+    await page.fill("#work", [
+      "A,2026-09-10,A-CED.A.1,D", "A,2026-09-10,F-IF.B.6,M",
+      "B,2026-09-10,A-CED.A.1,D", "B,2026-09-10,F-IF.B.6,M",
+      "C,2026-09-10,A-CED.A.1,M", "C,2026-09-10,F-IF.B.6,D",
+      "D,2026-09-10,A-CED.A.1,D",
+    ].join("\n"));
+    await page.click("#calc");
+    assert.match(await page.innerText("output"), /1 excluded test .*3 pairs\. Both scores must vary/);
+    const group = await page.innerText("#cohort");
+    assert.match(group, /same students.*selected test score/i);
+    assert.match(group, /Algebra.*3 pairs · Pearson r = 0\.866 · Very small sample\./s);
+    assert.match(group, /Functions.*3 pairs · Pearson r = −0\.866 · Very small sample\./s);
+    await page.fill("#scores", scores.slice(0, 2).join("\n"));
+    await page.click("#calc");
+    assert.equal((await page.innerText("#cohort")).match(/2 pairs\. Use at least three/g)?.length, 2);
+    await page.fill("#scope", "A-CED.A.1");
+    await page.fill("#scores", scores.join("\n"));
+    await page.click("#calc");
+    assert.match(await page.innerText("output"), /4 pairs · Pearson r = 0\.258/);
+    assert.doesNotMatch(await page.innerText("#cohort"), /Pearson|selected test score/i);
+  }
+});
+
+test("pair each student's strand percentage with an area point score only", async (t) => {
+  const page = await comparisonPage(t);
+  await page.click("#match");
+  for (const kind of ["area", "range"]) {
+    await page.selectOption("#score-kind", kind);
+    await page.selectOption("#pick", "IM1 · Algebra and quantities");
+    await page.fill("#scope", "A-CED.A.1 N-Q.A.1 N-Q.A.2");
+    await page.fill("#scores", ["A", "B", "C"].map((key, i) =>
+      [key, "2026-10-15", "IM1", "1.1", "Fall", "Algebra and quantities",
+        kind === "area" ? 180 + 20 * i : "180-190"].join(",")).join("\n"));
+    await page.fill("#work", ["A", "B", "C"].flatMap((key, i) =>
+      ["A-CED.A.1", "N-Q.A.1", "N-Q.A.2"].map((code, j) =>
+        [key, "2026-09-10", code, j > 0 && j <= i ? "M" : "D"].join(","))).join("\n"));
+    await page.click("#calc");
+    const group = await page.innerText("#cohort");
+    assert.match(group, /Tests included 3 of 3/);
+    if (kind === "range") {
+      assert.doesNotMatch(group, /Pearson|selected test score|Both scores must vary/i);
+    } else {
+      assert.match(group, /Algebra.*3 pairs\. Both scores must vary/s);
+      assert.match(group, /Number and Quantity.*3 pairs · Pearson r = 1\.000/s);
+    }
+  }
+});
+
 test("summarize matched Common Core decisions by strand without filling gaps", async (t) => {
   const page = await comparisonPage(t);
   await page.setViewportSize({ width: 390, height: 850 });

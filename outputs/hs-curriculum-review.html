@@ -117703,6 +117703,16 @@
           }),
         );
       }
+      const compareStrands = strands.size > 1 && cohort[0].score !== undefined;
+      function strandResult(standards) {
+        if (!compareStrands) return "";
+        const columns = [...standards.values()];
+        const pairs = cohort.map(({ score }, i) => {
+          const mastered = columns.filter((rows) => rows[i].after === "M").length;
+          return [(100 * mastered) / columns.length, score];
+        });
+        return "<span>" + pearson(pairs) + "</span>";
+      }
       function describe(rows) {
         const mastered = rows.filter((r) => r.after === "M").length;
         const totals =
@@ -117748,6 +117758,9 @@
         '</h3><button id="print-group">Print group summary</button><p>' +
         esc(coverage) +
         "</p><p>Totals use the latest decision for each standard before each student’s test. Each strand counts one decision per student per selected standard. Each standard counts students.<span class='screen-only'> Open a strand to see its standards.</span></p>" +
+        (compareStrands
+          ? "<p>Each strand uses the same students. The comparison pairs each student’s mastery percentage for that strand with the selected test score.</p>"
+          : "") +
         (baseline
           ? "<p>Compare the last decision on or before " +
             baseline +
@@ -117760,7 +117773,9 @@
               esc(strand) +
               "<span>" +
               describe([...standards.values()].flat()) +
-              "</span></summary><dl>" +
+              "</span>" +
+              strandResult(standards) +
+              "</summary><dl>" +
               [...standards]
                 .map(([code, rows]) => "<dt>" + esc(code) + "</dt><dd>" + describe(rows) + "</dd>")
                 .join("") +
@@ -118022,7 +118037,7 @@
           const mastered = decisions.filter((d) => d === "M").length;
           const percent = (100 * mastered) / scope.length;
           for (const result of latest.values()) decisionDates.push(result.date);
-          cohort.push({ date, latest, earlier });
+          cohort.push({ date, latest, earlier, score: ranges ? undefined : +score });
           if (!ranges) pairs.push([percent, +score]);
           outcome =
             "Included · " +
@@ -118386,55 +118401,56 @@
             pairs.push([a, b]);
           }
         }
-        const count = pairs.length;
-        if (count < 3)
-          return say(
-            summary +
-              count +
-              (count === 1 ? " pair." : " pairs.") +
-              " Use at least three matched pairs.",
-          );
-        // Scale both columns to [0, 1] before computing means and products.
-        let [minX, minY] = pairs[0],
-          [maxX, maxY] = pairs[0];
-        for (const [a, b] of pairs) {
-          minX = Math.min(minX, a);
-          maxX = Math.max(maxX, a);
-          minY = Math.min(minY, b);
-          maxY = Math.max(maxY, b);
-        }
-        if (minX === maxX || minY === maxY)
-          return say(summary + count + " pairs. Both scores must vary.");
-        let n = 0,
-          x = 0,
-          y = 0,
-          u = 0,
-          v = 0,
-          w = 0;
-        for (const [percent, score] of pairs) {
-          const a = (percent - minX) / (maxX - minX),
-            b = (score - minY) / (maxY - minY),
-            dx = a - x,
-            dy = b - y;
-          n++;
-          x += dx / n;
-          y += dy / n;
-          u += dx * (a - x);
-          v += dy * (b - y);
-          w += dx * (b - y);
-        }
-        const r = w / Math.sqrt(u * v);
-        if (!Number.isFinite(r)) return say("Check the score ranges.");
-        say(
-          $("#pick").value +
-            " · " +
-            summary +
-            n +
-            " pairs · Pearson r = " +
-            r.toFixed(3).replace("-", "−") +
-            (n < 10 ? " · Very small sample." : ""),
-        );
+        say(pearson(pairs, summary, $("#pick").value + " · "));
       };
+    }
+    function pearson(pairs, summary = "", title = "") {
+      const count = pairs.length;
+      if (count < 3)
+        return (
+          summary +
+          count +
+          (count === 1 ? " pair." : " pairs.") +
+          " Use at least three matched pairs."
+        );
+      // Scale both columns to [0, 1] before computing means and products.
+      let [minX, minY] = pairs[0],
+        [maxX, maxY] = pairs[0];
+      for (const [a, b] of pairs) {
+        minX = Math.min(minX, a);
+        maxX = Math.max(maxX, a);
+        minY = Math.min(minY, b);
+        maxY = Math.max(maxY, b);
+      }
+      if (minX === maxX || minY === maxY) return summary + count + " pairs. Both scores must vary.";
+      let n = 0,
+        x = 0,
+        y = 0,
+        u = 0,
+        v = 0,
+        w = 0;
+      for (const [percent, score] of pairs) {
+        const a = (percent - minX) / (maxX - minX),
+          b = (score - minY) / (maxY - minY),
+          dx = a - x,
+          dy = b - y;
+        n++;
+        x += dx / n;
+        y += dy / n;
+        u += dx * (a - x);
+        v += dy * (b - y);
+        w += dx * (b - y);
+      }
+      const r = w / Math.sqrt(u * v);
+      if (!Number.isFinite(r)) return "Check the score ranges.";
+      return (
+        title +
+        summary +
+        n +
+        " pairs · Pearson r = " +
+        r.toFixed(3).replace("-", "−") +
+        (n < 10 ? " · Very small sample." : "")
+      );
     }
     for (const [id, label] of Object.entries(tabs)) {
       const b = document.createElement("button");
