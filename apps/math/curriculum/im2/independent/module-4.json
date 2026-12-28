@@ -1,0 +1,502 @@
+{
+  "module-4-lesson-1": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.4.1.find-the-geometric-mean-between-two-numbers-and-write-simila",
+        "question": "Find the positive geometric mean of 5 and 45. Enter a whole number.",
+        "answer": 15,
+        "wrong": [
+          "25",
+          "225"
+        ],
+        "hint": "Multiply the two numbers. Then find the positive square root.",
+        "explanation": "The geometric mean is √(5 × 45) = √225 = 15. Check: 5/15 = 15/45."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.4.1.find-the-geometric-mean-between-two-numbers-and-write-simila",
+        "question": "Triangle PQR has a right angle at R. S is the foot of the altitude from R to hypotenuse PQ. Which statement has the vertices in the correct order?",
+        "options": [
+          "Triangle PQR is similar to triangle PSR.",
+          "Triangle PQR is similar to triangle PRS.",
+          "Triangle PQR is similar to triangle SPR.",
+          "Triangle PQR is similar to triangle RPS."
+        ],
+        "answer": "Triangle PQR is similar to triangle PRS.",
+        "hint": "The two triangles share angle P. The right angles are at R and at S.",
+        "explanation": "Match P with P because the triangles share this angle. Match the right angles, R with S. Then Q matches R. The answer is: Triangle PQR is similar to triangle PRS."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.4.1.find-unknown-side-lengths-in-right-triangles-using-geometric",
+        "question": "The altitude to the hypotenuse of a right triangle is 8 cm long. It divides the hypotenuse into two segments. One segment is 4 cm long. Find the other segment in centimeters.",
+        "answer": 16,
+        "wrong": [
+          "2",
+          "12",
+          "5.66"
+        ],
+        "hint": "The altitude is the geometric mean of the two segments of the hypotenuse.",
+        "explanation": "8² = 4 × s. Then 64 = 4s and s = 16. The other segment is 16 cm."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.4.1.find-unknown-side-lengths-in-right-triangles-using-geometric",
+        "question": "A garden is a right triangle ABC with the right angle at C. A path from C is perpendicular to side AB and meets it at D. AB = 20 m and AD = 5 m. Find the length of side AC in meters.",
+        "answer": 10,
+        "wrong": [
+          "8.66",
+          "100",
+          "12.5"
+        ],
+        "hint": "Leg AC is the geometric mean of the whole hypotenuse and the segment next to AC.",
+        "explanation": "AC² = AB × AD = 20 × 5 = 100. AC = √100 = 10 m."
+      }
+    ]
+  },
+  "module-4-lesson-2": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.4.2.find-unknown-side-lengths-in-right-triangles-using-the-pytha",
+        "question": "A right triangle has one leg of 16 cm and a hypotenuse of 34 cm. Find the length of the other leg in centimeters.",
+        "answer": 30,
+        "wrong": [
+          "18",
+          "37.6",
+          "900"
+        ],
+        "hint": "The hypotenuse is alone on one side of the equation. Subtract the square of the known leg.",
+        "explanation": "16² + x² = 34². Then x² = 1156 − 256 = 900 and x = 30. The other leg is 30 cm."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.4.2.find-unknown-side-lengths-in-right-triangles-using-the-pytha",
+        "question": "A ladder is 6.5 m long. It leans against a vertical wall. The foot of the ladder is 2.5 m from the wall on level ground. How high on the wall does the ladder reach, in meters?",
+        "answer": 6,
+        "wrong": [
+          "4",
+          "6.96"
+        ],
+        "hint": "The ladder is the hypotenuse of a right triangle.",
+        "explanation": "h² + 2.5² = 6.5². Then h² = 42.25 − 6.25 = 36 and h = 6 m."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.4.2.classify-triangles-as-acute-right-or-obtuse-using-the-conver",
+        "question": "A triangle has sides of 7 cm, 9 cm and 12 cm. Classify the triangle.",
+        "options": [
+          "Acute",
+          "Right",
+          "Obtuse"
+        ],
+        "answer": "Obtuse",
+        "hint": "Compare the square of the longest side with the sum of the squares of the other two sides.",
+        "explanation": "7² + 9² = 130 and 12² = 144. The square of the longest side is greater than the sum. The triangle is obtuse."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.4.2.classify-triangles-as-acute-right-or-obtuse-using-the-conver",
+        "question": "Which three lengths make an acute triangle?",
+        "options": [
+          "6 cm, 8 cm, 10 cm",
+          "5 cm, 7 cm, 9 cm",
+          "4 cm, 5 cm, 10 cm",
+          "8 cm, 9 cm, 11 cm"
+        ],
+        "answer": "8 cm, 9 cm, 11 cm",
+        "hint": "First check that the triangle can exist. Then the sum of the two smaller squares must be greater than the largest square.",
+        "explanation": "8² + 9² = 145 and 11² = 121. The sum is greater, so the triangle is acute. Lengths 6, 8, 10 make a right triangle. Lengths 5, 7, 9 make an obtuse triangle. Lengths 4, 5, 10 make no triangle. The answer is: 8 cm, 9 cm, 11 cm."
+      }
+    ]
+  },
+  "module-4-lesson-3": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.4.3.graph-a-rectangular-solid-and-find-the-distance-between-two",
+        "question": "Find the distance between A(1, 2, 3) and B(5, 9, 7) in units. Enter a whole number.",
+        "answer": 9,
+        "wrong": [
+          "15",
+          "81",
+          "8.06"
+        ],
+        "hint": "Find the change in x, in y and in z. Square each change and add.",
+        "explanation": "The changes are 4, 7 and 4. The distance is √(4² + 7² + 4²) = √81 = 9 units."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.4.3.graph-a-rectangular-solid-and-find-the-distance-between-two",
+        "question": "A box is a rectangular solid. Its edges are parallel to the axes. Two opposite vertices are A(−1, 2, 0) and B(7, 11, 12). Find the length of the diagonal AB in units. Enter a whole number.",
+        "answer": 17,
+        "wrong": [
+          "29",
+          "16.16",
+          "289"
+        ],
+        "hint": "Find the three edge lengths of the box. Then use the Distance Formula in space.",
+        "explanation": "The edges are 7 − (−1) = 8, 11 − 2 = 9 and 12 − 0 = 12 units. AB = √(8² + 9² + 12²) = √289 = 17 units."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.4.3.find-the-midpoint-of-a-segment-in-three-dimensional-space-an",
+        "question": "Find the midpoint of the segment from A(−5, 3, 8) to B(1, 7, −2). Enter three coordinates, such as (1, 2, 3).",
+        "answer": [
+          "(-2,5,3)",
+          "-2,5,3"
+        ],
+        "alsoCorrect": [
+          "(-2, 5, 3)",
+          "(−2, 5, 3)"
+        ],
+        "wrong": [
+          "(-4,10,6)",
+          "(3,2,-5)",
+          "(2,5,3)"
+        ],
+        "hint": "Find the average of the x-coordinates, the y-coordinates and the z-coordinates.",
+        "explanation": "The midpoint is ((−5 + 1)/2, (3 + 7)/2, (8 + (−2))/2) = (−2, 5, 3)."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.4.3.find-the-midpoint-of-a-segment-in-three-dimensional-space-an",
+        "question": "Two drones are at A(2, 8, 30) and B(14, 24, 51). The coordinates are in meters. A third drone is at the midpoint of AB. How far is the third drone from A, in meters?",
+        "answer": 14.5,
+        "wrong": [
+          "29",
+          "24.5"
+        ],
+        "hint": "The midpoint divides AB into two equal parts. Find AB first.",
+        "explanation": "The changes are 12, 16 and 21. AB = √(12² + 16² + 21²) = √841 = 29 m. The midpoint is 29 ÷ 2 = 14.5 m from A."
+      }
+    ]
+  },
+  "module-4-lesson-4": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.4.4.find-missing-side-lengths-in-45-45-90-and-30-60-90-triangles",
+        "question": "The shorter leg of a 30°-60°-90° triangle is 11 cm long. Find the longer leg in centimeters. Give an exact answer. You can type 2√5 as 2sqrt(5).",
+        "answer": "11√3",
+        "answerFormat": "trigExact",
+        "alsoCorrect": [
+          "11sqrt(3)"
+        ],
+        "wrong": [
+          "22",
+          "11√2"
+        ],
+        "hint": "The longer leg is the shorter leg times √3.",
+        "explanation": "Longer leg = shorter leg × √3 = 11√3 cm."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.4.4.find-missing-side-lengths-in-45-45-90-and-30-60-90-triangles",
+        "question": "The hypotenuse of a 45°-45°-90° triangle is 16 cm long. Find the length of one leg in centimeters. Give an exact answer. You can type 2√5 as 2sqrt(5).",
+        "answer": "8√2",
+        "answerFormat": "trigExact",
+        "alsoCorrect": [
+          "8sqrt(2)",
+          "16/√2"
+        ],
+        "wrong": [
+          "16√2",
+          "8",
+          "8√3"
+        ],
+        "hint": "The hypotenuse is a leg times √2. Divide to find the leg.",
+        "explanation": "Leg × √2 = 16. Leg = 16/√2 = 16√2/2 = 8√2 cm."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.4.4.apply-special-right-triangle-ratios-to-solve-real-world-prob",
+        "question": "A road sign is an equilateral triangle. Each side is 18 inches long. Find the height of the sign in inches. Give an exact answer. You can type 2√5 as 2sqrt(5).",
+        "answer": "9√3",
+        "answerFormat": "trigExact",
+        "alsoCorrect": [
+          "9sqrt(3)"
+        ],
+        "wrong": [
+          "18√3",
+          "9√2",
+          "9"
+        ],
+        "hint": "The height divides the triangle into two 30°-60°-90° triangles. Find the shorter leg first.",
+        "explanation": "The shorter leg is 18 ÷ 2 = 9 inches. The height is the longer leg, so it is 9√3 inches."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.4.4.apply-special-right-triangle-ratios-to-solve-real-world-prob",
+        "question": "A straight ramp makes a 30° angle with level ground. The top of the ramp is 1.5 m above the ground. Find the length of the ramp in meters.",
+        "answer": 3,
+        "wrong": [
+          "0.75",
+          "2.6"
+        ],
+        "hint": "The height is opposite the 30° angle. The ramp is the hypotenuse.",
+        "explanation": "The side opposite 30° is the shorter leg. The hypotenuse is twice the shorter leg. The ramp is 2 × 1.5 = 3 m long."
+      }
+    ]
+  },
+  "module-4-lesson-5": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.4.5.find-trigonometric-ratios-sine-cosine-tangent-for-acute-angl",
+        "question": "Triangle ABC has a right angle at C. AC = 8 cm, BC = 15 cm and AB = 17 cm. Find cos A as a fraction.",
+        "answer": "8/17",
+        "answerFormat": "exactValue",
+        "wrong": [
+          "15/17",
+          "15/8",
+          "8/15"
+        ],
+        "hint": "Cosine is the adjacent leg divided by the hypotenuse. Find the leg next to angle A.",
+        "explanation": "AC is adjacent to angle A, and AB is the hypotenuse. cos A = AC/AB = 8/17."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.4.5.find-trigonometric-ratios-sine-cosine-tangent-for-acute-angl",
+        "question": "Angle A is an acute angle of a right triangle, and sin A = 7/25. Find tan A as a fraction.",
+        "answer": "7/24",
+        "answerFormat": "exactValue",
+        "wrong": [
+          "24/7",
+          "7/25",
+          "24/25"
+        ],
+        "hint": "Draw a right triangle with opposite leg 7 and hypotenuse 25. Find the adjacent leg.",
+        "explanation": "The adjacent leg is √(25² − 7²) = √576 = 24. tan A = opposite/adjacent = 7/24."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.4.5.use-trigonometric-ratios-to-find-missing-side-lengths-and-an",
+        "question": "In a right triangle, the hypotenuse is 20 cm long. One acute angle measures 40°. Find the length of the leg adjacent to this angle, in centimeters. Round to the nearest tenth.",
+        "answer": {
+          "value": 15.3,
+          "tolerance": 0.05
+        },
+        "wrong": [
+          "12.9",
+          "16.8",
+          "26.1"
+        ],
+        "hint": "You know the hypotenuse and want the adjacent leg. Choose sine, cosine or tangent.",
+        "explanation": "cos 40° = x/20. Then x = 20 cos 40° ≈ 15.32. The leg is about 15.3 cm."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.4.5.use-trigonometric-ratios-to-find-missing-side-lengths-and-an",
+        "question": "A straight road goes up 2 m for each 11 m of horizontal distance. Find the angle that the road makes with the horizontal, in degrees. Round to the nearest tenth.",
+        "answer": {
+          "value": 10.3,
+          "tolerance": 0.05
+        },
+        "answerFormat": "degrees",
+        "alsoCorrect": [
+          "10.3°"
+        ],
+        "wrong": [
+          "79.7",
+          "10.5",
+          "0.2"
+        ],
+        "hint": "You know the opposite leg and the adjacent leg. Use an inverse function in degree mode.",
+        "explanation": "tan A = 2/11. Then A = arctan(2/11) ≈ 10.30°. The angle is about 10.3°."
+      }
+    ]
+  },
+  "module-4-lesson-6": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.4.6.solve-problems-involving-angles-of-elevation-and-depression",
+        "question": "You stand on level ground 40 m from the base of a building. From ground level, the angle of elevation to the top is 52°. Find the height of the building in meters. Round to the nearest tenth.",
+        "answer": {
+          "value": 51.2,
+          "tolerance": 0.05
+        },
+        "wrong": [
+          "31.3",
+          "31.5",
+          "24.6"
+        ],
+        "hint": "The height is opposite the angle. The ground distance is adjacent to it.",
+        "explanation": "tan 52° = h/40. Then h = 40 tan 52° ≈ 51.20. The building is about 51.2 m high."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.4.6.solve-problems-involving-angles-of-elevation-and-depression",
+        "question": "A person at the top of a vertical cliff looks down at a boat. The person’s eyes are 80 m above the sea. The angle of depression is 28°. Find the horizontal distance from the cliff to the boat in meters. Round to the nearest tenth.",
+        "answer": {
+          "value": 150.5,
+          "tolerance": 0.05
+        },
+        "wrong": [
+          "42.5",
+          "170.4",
+          "90.6"
+        ],
+        "hint": "The angle of depression equals the angle of elevation from the boat.",
+        "explanation": "In the right triangle at the boat, tan 28° = 80/d. Then d = 80/tan 28° ≈ 150.46. The distance is about 150.5 m."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.4.6.use-trigonometry-to-find-areas-of-triangles-and-solve-indire",
+        "question": "A triangular flag has two sides of 12 cm and 15 cm. The angle between them is 40°. Find the area of the flag in square centimeters. Round to the nearest tenth.",
+        "answer": {
+          "value": 57.9,
+          "tolerance": 0.05
+        },
+        "wrong": [
+          "68.9",
+          "115.7",
+          "90"
+        ],
+        "hint": "Use one half times the product of the two sides times the sine of the included angle.",
+        "explanation": "Area = 1/2 × 12 × 15 × sin 40° = 90 sin 40° ≈ 57.85. The area is about 57.9 square centimeters."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.4.6.use-trigonometry-to-find-areas-of-triangles-and-solve-indire",
+        "question": "From point A on level ground, the angle of elevation to the top of a tower is 45°. You move 20 m directly away from the tower to point B. The angle is now 30°. Find the height of the tower in meters. Round to the nearest tenth.",
+        "answer": {
+          "value": 27.3,
+          "tolerance": 0.05
+        },
+        "wrong": [
+          "11.5",
+          "47.3",
+          "7.3"
+        ],
+        "hint": "Let h be the height. At A, the distance to the tower is also h. At B, the distance is h + 20.",
+        "explanation": "At A, the distance is h because tan 45° = 1. At B, tan 30° = h/(h + 20), so h√3 = h + 20. Then h = 20/(√3 − 1) ≈ 27.32. The tower is about 27.3 m high."
+      }
+    ]
+  },
+  "module-4-lesson-7": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.4.7.apply-the-law-of-sines-to-find-missing-sides-and-angles-in-o",
+        "question": "In triangle ABC, angle A = 50°, angle B = 70° and side a = 12 cm. Side a is opposite angle A. Find side b, opposite angle B, in centimeters. Round to the nearest tenth.",
+        "answer": {
+          "value": 14.7,
+          "tolerance": 0.05
+        },
+        "wrong": [
+          "9.8",
+          "16.8"
+        ],
+        "hint": "Write b/sin B = a/sin A. Put each side with its opposite angle.",
+        "explanation": "b/sin 70° = 12/sin 50°. Then b = 12 sin 70°/sin 50° ≈ 14.72. Side b is about 14.7 cm."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.4.7.apply-the-law-of-sines-to-find-missing-sides-and-angles-in-o",
+        "question": "Two towers A and B are 200 m apart. A tree is at point C. In triangle ABC, angle A = 58° and angle B = 47°. Find the distance BC in meters. Round to the nearest tenth.",
+        "answer": {
+          "value": 175.6,
+          "tolerance": 0.05
+        },
+        "wrong": [
+          "151.4",
+          "227.8"
+        ],
+        "hint": "Find angle C first. The 200 m side is opposite angle C, and BC is opposite angle A.",
+        "explanation": "Angle C = 180° − 58° − 47° = 75°. BC/sin 58° = 200/sin 75°. Then BC = 200 sin 58°/sin 75° ≈ 175.59. BC is about 175.6 m."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.4.7.determine-whether-a-triangle-has-no-solution-one-solution-or",
+        "question": "In a triangle, angle A = 30°, side a = 4 cm and side b = 10 cm. Side a is opposite angle A. How many different triangles are possible? Enter 0, 1 or 2.",
+        "answer": 0,
+        "wrong": [
+          "1",
+          "2"
+        ],
+        "hint": "Find the height b sin A. Compare side a with this height.",
+        "explanation": "The height is 10 sin 30° = 5 cm. Side a is 4 cm, so it is too short to reach the other side. The number of triangles is 0."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.4.7.determine-whether-a-triangle-has-no-solution-one-solution-or",
+        "question": "In a triangle, angle A = 40°, side a = 9 cm and side b = 12 cm. Side a is opposite angle A. How many different triangles are possible, and why?",
+        "options": [
+          "0, because a is less than the height",
+          "1, because a is greater than the height",
+          "2, because a is greater than the height and less than b",
+          "1, because a is less than b"
+        ],
+        "answer": "2, because a is greater than the height and less than b",
+        "hint": "Find the height h = b sin A. Then compare a with h and with b.",
+        "explanation": "The height is 12 sin 40° ≈ 7.7 cm. Side a = 9 cm is greater than 7.7 cm and less than b = 12 cm. The answer is: 2, because a is greater than the height and less than b."
+      }
+    ]
+  },
+  "module-4-lesson-8": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.4.8.apply-the-law-of-cosines-to-find-missing-sides-and-angles-in",
+        "question": "Two sides of a triangle are 8 cm and 15 cm. The angle between them is 60°. Find the length of the third side in centimeters.",
+        "answer": 13,
+        "wrong": [
+          "169",
+          "17",
+          "20.2"
+        ],
+        "hint": "Use the Law of Cosines with the included angle. Take the square root at the end.",
+        "explanation": "c² = 8² + 15² − 2(8)(15) cos 60° = 64 + 225 − 120 = 169. Then c = √169 = 13 cm."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.4.8.apply-the-law-of-cosines-to-find-missing-sides-and-angles-in",
+        "question": "A triangle has sides of 5 cm, 16 cm and 19 cm. Find the measure of its largest angle in degrees.",
+        "answer": 120,
+        "answerFormat": "degrees",
+        "alsoCorrect": [
+          "120°"
+        ],
+        "wrong": [
+          "60",
+          "90"
+        ],
+        "hint": "The largest angle is opposite the longest side. Use the Law of Cosines and solve for the cosine.",
+        "explanation": "19² = 5² + 16² − 2(5)(16) cos C. Then 361 = 281 − 160 cos C, so cos C = −80/160 = −1/2. The largest angle is 120°."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.4.8.determine-whether-to-use-law-of-sines-or-law-of-cosines-and",
+        "question": "Which triangle must you begin to solve with the Law of Cosines?",
+        "options": [
+          "A = 40°, B = 65°, a = 9",
+          "A = 35°, a = 12, b = 9",
+          "B = 50°, C = 60°, a = 8",
+          "a = 7, b = 10, C = 48°"
+        ],
+        "answer": "a = 7, b = 10, C = 48°",
+        "hint": "The Law of Sines needs one side and its opposite angle. Look for a triangle without such a pair.",
+        "explanation": "In a = 7, b = 10, C = 48°, the angle is between the two known sides. No known side has a known opposite angle. In the other triangles, you know or can find such a pair. The answer is: a = 7, b = 10, C = 48°."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.4.8.determine-whether-to-use-law-of-sines-or-law-of-cosines-and",
+        "question": "Two boats leave the same harbor on straight routes. The angle between the routes is 75°. One boat travels 12 km. The other boat travels 10 km. Choose a law. Find the distance between the boats in kilometers. Round to the nearest tenth.",
+        "answer": {
+          "value": 13.5,
+          "tolerance": 0.05
+        },
+        "wrong": [
+          "15.6",
+          "17.5",
+          "181.9"
+        ],
+        "hint": "You know two sides and the angle between them. Which law fits these data?",
+        "explanation": "Use the Law of Cosines. d² = 12² + 10² − 2(12)(10) cos 75° ≈ 244 − 62.12 = 181.88. Then d ≈ 13.49. The distance is about 13.5 km."
+      }
+    ]
+  }
+}

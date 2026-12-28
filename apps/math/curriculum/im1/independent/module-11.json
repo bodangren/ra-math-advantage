@@ -1,0 +1,476 @@
+{
+  "module-11-lesson-1": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.11.1.identify-and-name-the-parts-of-an-angle-including-the-vertex",
+        "question": "What are the vertex and the sides of ∠RST?",
+        "options": [
+          "Vertex R, sides: rays RS and RT",
+          "Vertex S, sides: rays RS and TS",
+          "Vertex S, sides: rays SR and ST",
+          "Vertex T, sides: rays TR and TS"
+        ],
+        "answer": "Vertex S, sides: rays SR and ST",
+        "hint": "Look at the letter in the middle of the name. Each side is a ray that starts at that point.",
+        "explanation": "The middle letter names the vertex, so the vertex is S. Each side starts at S. One side goes through R and the other goes through T. The sides are rays SR and ST."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.11.1.identify-and-name-the-parts-of-an-angle-including-the-vertex",
+        "question": "Rays KL, KM and KN start at point K. Ray KM is between rays KL and KN. Which name means only the angle between rays KL and KM?",
+        "options": [
+          "∠K",
+          "∠LKM",
+          "∠KLM",
+          "∠LKN"
+        ],
+        "answer": "∠LKM",
+        "hint": "Three angles have the vertex K. Use three letters and put the vertex in the middle.",
+        "explanation": "The sides are rays KL and KM, so the name uses L, K and M. The vertex K is in the middle. The name ∠K is not clear, because three angles have this vertex. The answer is ∠LKM."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.11.1.apply-the-angle-addition-postulate-and-the-definition-of-an",
+        "question": "Ray BD bisects ∠ABC. The measure of ∠ABD is (4x + 3)°. The measure of ∠DBC is (6x − 11)°. Find the measure of ∠ABC in degrees.",
+        "answer": 62,
+        "answerFormat": "degrees",
+        "wrong": [
+          "7",
+          "31"
+        ],
+        "hint": "A bisector makes two equal angles. Find x first. Then find the measure of the whole angle.",
+        "explanation": "The two parts are equal: 4x + 3 = 6x − 11. Then 14 = 2x, so x = 7. Each part measures 4(7) + 3 = 31°. The whole angle measures 2 × 31 = 62°."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.11.1.apply-the-angle-addition-postulate-and-the-definition-of-an",
+        "question": "A straight wall goes from P to R. Point Q is on the wall between P and R. A cable, ray QS, starts at Q. The measure of ∠PQS is (5n + 6)°. The measure of ∠SQR is (3n − 2)°. Find the measure of ∠PQS in degrees.",
+        "answer": 116,
+        "answerFormat": "degrees",
+        "wrong": [
+          "22",
+          "64"
+        ],
+        "hint": "Rays QP and QR are opposite rays. The two angles together make a straight angle.",
+        "explanation": "The two angles have a sum of 180°: (5n + 6) + (3n − 2) = 180. Then 8n + 4 = 180, so 8n = 176 and n = 22. The measure of ∠PQS is 5(22) + 6 = 116°."
+      }
+    ]
+  },
+  "module-11-lesson-2": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.11.2.solve-problems-involving-complementary-supplementary-and-ver",
+        "question": "Two angles are supplementary. One angle measures 40° more than the other angle. Find the measure of the smaller angle in degrees.",
+        "answer": 70,
+        "answerFormat": "degrees",
+        "wrong": [
+          "110",
+          "25",
+          "140"
+        ],
+        "hint": "Use x for the smaller angle and x + 40 for the larger angle. Supplementary angles have a sum of 180°.",
+        "explanation": "x + (x + 40) = 180. Then 2x = 140, so x = 70. Check: 70 + 110 = 180. The smaller angle measures 70°."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.11.2.solve-problems-involving-complementary-supplementary-and-ver",
+        "question": "Two lines intersect. A pair of vertical angles measures (3x + 14)° and (5x − 22)°. Find the measure of one of these angles in degrees.",
+        "answer": 68,
+        "answerFormat": "degrees",
+        "wrong": [
+          "18",
+          "112"
+        ],
+        "hint": "Vertical angles are congruent. Find x. Then put x into one of the expressions.",
+        "explanation": "Vertical angles are equal: 3x + 14 = 5x − 22. Then 36 = 2x, so x = 18. The angle measures 3(18) + 14 = 68°. Check: 5(18) − 22 = 68°."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.11.2.use-the-fact-that-perpendicular-lines-form-right-angles-to-w",
+        "question": "Ray BA is perpendicular to ray BC. Point D is inside ∠ABC. The measure of ∠ABD is (2x + 5)°. The measure of ∠DBC is (3x − 10)°. Find x.",
+        "answer": 19,
+        "wrong": [
+          "37",
+          "15",
+          "43"
+        ],
+        "hint": "Perpendicular rays make a right angle. The two smaller angles fill this right angle.",
+        "explanation": "(2x + 5) + (3x − 10) = 90. Then 5x − 5 = 90, so 5x = 95 and x = 19. Check: 43° + 47° = 90°."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.11.2.use-the-fact-that-perpendicular-lines-form-right-angles-to-w",
+        "question": "A wall is perpendicular to a flat floor. A straight board starts at the corner and goes up between the wall and the floor. The angle between the board and the floor is 4 times the angle between the board and the wall. Find the angle between the board and the floor in degrees.",
+        "answer": 72,
+        "answerFormat": "degrees",
+        "wrong": [
+          "18",
+          "22.5",
+          "144"
+        ],
+        "hint": "The two angles together make the right angle at the corner. Use x for the angle next to the wall.",
+        "explanation": "Let x be the angle between the board and the wall. Then x + 4x = 90, so 5x = 90 and x = 18. The angle between the board and the floor is 4 × 18 = 72°."
+      }
+    ]
+  },
+  "module-11-lesson-3": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.11.3.calculate-the-perimeter-circumference-and-area-of-two-dimens",
+        "question": "A circle has a diameter of 14 centimeters. Find its circumference in centimeters. Give the answer in terms of π.",
+        "answer": "14π",
+        "answerFormat": "piMultiple",
+        "wrong": [
+          "28π",
+          "49π",
+          "7π"
+        ],
+        "hint": "Circumference is the distance around the circle. Use C = πd.",
+        "explanation": "C = πd = π × 14. The circumference is 14π centimeters."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.11.3.calculate-the-perimeter-circumference-and-area-of-two-dimens",
+        "question": "A garden has the shape of a trapezoid. The parallel sides are 6 meters and 10 meters long. The height is 5 meters. Find the area of the garden in square meters.",
+        "answer": 40,
+        "wrong": [
+          "80",
+          "150",
+          "21"
+        ],
+        "hint": "Add the two parallel sides. Then multiply by the height and by 1/2.",
+        "explanation": "A = 1/2 × (6 + 10) × 5 = 1/2 × 16 × 5 = 40. The area is 40 square meters."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.11.3.apply-coordinate-geometry-to-identify-figures-from-vertices",
+        "question": "A figure has vertices A(−2, −1), B(4, −1), C(4, 5) and D(−2, 5), in that order. Which name is the best name for the figure?",
+        "options": [
+          "Trapezoid",
+          "Rectangle that is not a square",
+          "Parallelogram with no right angles",
+          "Square"
+        ],
+        "answer": "Square",
+        "hint": "Find the length of each side. Then check the angles where horizontal and vertical sides meet.",
+        "explanation": "Sides AB and CD are horizontal. Each one is 4 − (−2) = 6 units long. Sides BC and DA are vertical. Each one is 5 − (−1) = 6 units long. All four sides are equal and all four angles are right angles. The figure is a square."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.11.3.apply-coordinate-geometry-to-identify-figures-from-vertices",
+        "question": "A triangular field has corners at (−2, 1), (7, 1) and (7, 13). One grid unit is 1 meter. A fence goes around the field. Find the length of the fence in meters.",
+        "answer": 36,
+        "wrong": [
+          "54",
+          "21",
+          "42"
+        ],
+        "hint": "Find the horizontal side and the vertical side. Then use the distance formula for the third side.",
+        "explanation": "The horizontal side is 7 − (−2) = 9. The vertical side is 13 − 1 = 12. The third side is √(9² + 12²) = √225 = 15. The perimeter is 9 + 12 + 15 = 36 meters."
+      }
+    ]
+  },
+  "module-11-lesson-4": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.11.4.apply-reflections-translations-and-rotations-to-figures-on-t",
+        "question": "Reflect the point (−5, 3) across the x-axis. What are the coordinates of the image? Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(-5,-3)",
+          "-5,-3"
+        ],
+        "wrong": [
+          "(5,3)",
+          "(5,-3)",
+          "(3,-5)"
+        ],
+        "hint": "The image is on the other side of the x-axis, at the same distance. Which coordinate changes sign?",
+        "explanation": "A reflection across the x-axis keeps x and changes the sign of y. The image of (−5, 3) is (−5, −3)."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.11.4.apply-reflections-translations-and-rotations-to-figures-on-t",
+        "question": "Triangle ABC has a vertex A(4, −6). Rotate the triangle 90° counterclockwise about the origin. What are the coordinates of the image of A? Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(6,4)",
+          "6,4"
+        ],
+        "wrong": [
+          "(-6,-4)",
+          "(-4,6)",
+          "(-6,4)"
+        ],
+        "hint": "Exchange the two coordinates. Then change the sign of the new x-coordinate.",
+        "explanation": "The rule is (x, y) → (−y, x). For A(4, −6), the new x is −(−6) = 6 and the new y is 4. The image is (6, 4)."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.11.4.identify-rigid-motions-reflection-translation-rotation-from",
+        "question": "A triangle has vertices A(1, 2), B(3, 6) and C(4, 2). Its image has vertices A′(5, −1), B′(7, 3) and C′(8, −1). Which rigid motion gives this image?",
+        "options": [
+          "Reflection across the x-axis",
+          "Translation",
+          "Rotation of 90° about the origin",
+          "Rotation of 180° about the origin"
+        ],
+        "answer": "Translation",
+        "hint": "Find how far each point moves to the right or left, and up or down. Compare the three moves.",
+        "explanation": "A moves 4 units right and 3 units down. B and C make the same move. When all points move the same distance in the same direction, the motion is a translation."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.11.4.identify-rigid-motions-reflection-translation-rotation-from",
+        "question": "A plane flies in a show. On a map, a triangle P(2, 5), Q(6, 1), R(3, 1) shows its first path. The triangle P′(−2, −5), Q′(−6, −1), R′(−3, −1) shows its second path. Which rigid motion moves the first triangle to the second triangle?",
+        "options": [
+          "Reflection across the y-axis",
+          "Reflection across the x-axis",
+          "Translation 4 units left and 10 units down",
+          "Rotation of 180° about the origin"
+        ],
+        "answer": "Rotation of 180° about the origin",
+        "hint": "Look at the signs of both coordinates. Check your choice with all three points.",
+        "explanation": "Each point (x, y) moves to (−x, −y). Both signs change. This is a rotation of 180° about the origin. A translation is not possible, because P moves 4 units left and Q moves 12 units left."
+      }
+    ]
+  },
+  "module-11-lesson-5": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.11.5.identify-and-classify-three-dimensional-figures-as-polyhedra",
+        "question": "Which solid is a polyhedron?",
+        "options": [
+          "Triangular prism",
+          "Cylinder",
+          "Sphere",
+          "Cone"
+        ],
+        "answer": "Triangular prism",
+        "hint": "All the faces of a polyhedron are flat polygons. It has no curved surface.",
+        "explanation": "A cylinder, a cone and a sphere each have a curved surface. A triangular prism has 2 triangles and 3 rectangles as faces. All of them are polygons. The answer is the triangular prism."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.11.5.identify-and-classify-three-dimensional-figures-as-polyhedra",
+        "question": "A paper lamp has one base with 6 straight sides. It also has 6 flat triangular faces that meet at one point. Which statement describes the lamp?",
+        "options": [
+          "It is a hexagonal prism, and it is a polyhedron.",
+          "It is a hexagonal pyramid, but it is not a polyhedron.",
+          "It is a hexagonal pyramid, and it is a polyhedron.",
+          "It is a cone, and it is not a polyhedron."
+        ],
+        "answer": "It is a hexagonal pyramid, and it is a polyhedron.",
+        "hint": "Count the bases. Then decide if any surface is curved.",
+        "explanation": "The lamp has one base, and the triangles meet at one point, so it is a pyramid. The base has 6 sides, so it is hexagonal. All the faces are polygons. It is a hexagonal pyramid, and it is a polyhedron."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.11.5.calculate-the-surface-area-and-volume-of-prisms-cylinders-py",
+        "question": "A cone has a radius of 6 centimeters and a height of 7 centimeters. Find its volume in cubic centimeters. Give the answer in terms of π.",
+        "answer": "84π",
+        "answerFormat": "piMultiple",
+        "wrong": [
+          "252π",
+          "28π",
+          "14π"
+        ],
+        "hint": "Use V = 1/3 × π × r² × h. Square the radius first.",
+        "explanation": "V = 1/3 × π × 6² × 7 = 1/3 × π × 252 = 84π. The volume is 84π cubic centimeters."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.11.5.calculate-the-surface-area-and-volume-of-prisms-cylinders-py",
+        "question": "A fish tank is a rectangular prism. It is 10 decimeters long, 4 decimeters wide and 5 decimeters high. The tank has no top. Find the total area of the bottom and the four sides in square decimeters.",
+        "answer": 180,
+        "wrong": [
+          "220",
+          "200",
+          "140",
+          "110"
+        ],
+        "hint": "Find the area of the bottom. Then find the area of each pair of opposite sides. Do not include a top.",
+        "explanation": "The bottom is 10 × 4 = 40. The two long sides are 2 × 10 × 5 = 100. The two short sides are 2 × 4 × 5 = 40. The total is 40 + 100 + 40 = 180 square decimeters."
+      }
+    ]
+  },
+  "module-11-lesson-6": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.11.6.interpret-orthographic-drawings-to-build-models-of-three-dim",
+        "question": "A solid box is made of unit cubes with no spaces. Its top view is a rectangle 5 squares wide and 2 squares deep. Its front view is a rectangle 5 squares wide and 3 squares high. How many unit cubes are in the box?",
+        "answer": 30,
+        "wrong": [
+          "25",
+          "10",
+          "15",
+          "150"
+        ],
+        "hint": "The top view gives the number of cubes in one layer. The front view gives the number of layers.",
+        "explanation": "One layer has 5 × 2 = 10 cubes. The front view shows 3 layers. The box has 10 × 3 = 30 cubes."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.11.6.interpret-orthographic-drawings-to-build-models-of-three-dim",
+        "question": "A model is made of stacks of unit cubes. The top view is a full rectangle 4 squares wide and 2 squares deep. The front view is a full rectangle 4 squares wide and 3 squares high. In the right view, the back column is 3 squares high and the front column is 1 square high. How many cubes are in the model?",
+        "answer": 16,
+        "wrong": [
+          "24",
+          "8",
+          "12"
+        ],
+        "hint": "The model has a back row and a front row with 4 stacks each. Use the right view to find the height of each row.",
+        "explanation": "The top view shows 4 stacks in the back row and 4 in the front row. The front row is 1 cube high, so it has 4 cubes. The front view is 3 squares high everywhere, so each back stack has 3 cubes. The back row has 4 × 3 = 12 cubes. The total is 12 + 4 = 16."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.11.6.use-nets-to-identify-solids-find-surface-area-and-construct",
+        "question": "A net has 1 pentagon and 5 triangles. Each triangle shares one side with the pentagon. Which solid does the net make?",
+        "options": [
+          "Pentagonal prism",
+          "Triangular prism",
+          "Pentagonal pyramid",
+          "Triangular pyramid"
+        ],
+        "answer": "Pentagonal pyramid",
+        "hint": "Count the bases. Then look at the shape of the other faces.",
+        "explanation": "The pentagon is the only base. The 5 triangles are the side faces, and they meet at one point. A solid with one base and triangular side faces is a pyramid. The answer is a pentagonal pyramid."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.11.6.use-nets-to-identify-solids-find-surface-area-and-construct",
+        "question": "A gift box has the shape of a square pyramid. Its net has one square with sides of 6 centimeters. It also has four congruent triangles. Each triangle has a base of 6 centimeters and a height of 5 centimeters. How much paper covers the box, in square centimeters?",
+        "answer": 96,
+        "wrong": [
+          "156",
+          "51",
+          "60",
+          "66"
+        ],
+        "hint": "Find the area of the square and the area of one triangle. Then count all the faces in the net.",
+        "explanation": "The square has an area of 6 × 6 = 36. Each triangle has an area of 1/2 × 6 × 5 = 15. The four triangles have an area of 4 × 15 = 60. The total is 36 + 60 = 96 square centimeters."
+      }
+    ]
+  },
+  "module-11-lesson-7": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.11.7.distinguish-between-accuracy-and-precision-in-measurement-co",
+        "question": "A metal block has a true mass of 50 grams. Four students each measure it three times. Which set of measurements is precise but not accurate?",
+        "options": [
+          "49.9 g, 50.0 g, 50.1 g",
+          "44 g, 52 g, 57 g",
+          "53.1 g, 53.2 g, 53.1 g",
+          "46 g, 50 g, 54 g"
+        ],
+        "answer": "53.1 g, 53.2 g, 53.1 g",
+        "hint": "Precise measurements are close to each other. Accurate measurements are close to the true value.",
+        "explanation": "The values 53.1, 53.2 and 53.1 are very close to each other, so they are precise. They are about 3 grams from the true value of 50 grams, so they are not accurate."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.11.7.distinguish-between-accuracy-and-precision-in-measurement-co",
+        "question": "The true length of a bar is 12 centimeters. Tool A gives 12.4 centimeters. Tool B gives 11.87 centimeters. Which statement is correct?",
+        "options": [
+          "Tool A is more accurate, and its measurement is more precise.",
+          "Tool B is more accurate, and its measurement is more precise.",
+          "Tool A is more accurate, but Tool B is more precise.",
+          "Tool B is more accurate, but Tool A is more precise."
+        ],
+        "answer": "Tool B is more accurate, and its measurement is more precise.",
+        "hint": "For accuracy, find the distance from 12. For precision, look at the number of decimal places.",
+        "explanation": "Tool A is 0.4 centimeters from the true length. Tool B is 0.13 centimeters from it, so Tool B is more accurate. Tool A shows tenths and Tool B shows hundredths, so the measurement from Tool B is also more precise."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.11.7.distinguish-between-accuracy-and-precision-in-measurement-co",
+        "question": "A shop tests two scales with an object of exactly 200 grams. Scale A shows 196.5 grams. Scale B shows 202 grams. Find the approximate error of the more accurate scale, in grams. Use: approximate error = measured value − actual value.",
+        "answer": 2,
+        "wrong": [
+          "-3.5",
+          "3.5",
+          "-2",
+          "1.5"
+        ],
+        "hint": "The more accurate scale is closer to 200. Find the error of that scale.",
+        "explanation": "Scale A has an error of 196.5 − 200 = −3.5. Scale B has an error of 202 − 200 = 2. Scale B is closer to 200, so it is more accurate. Its approximate error is 2 grams."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.11.7.distinguish-between-accuracy-and-precision-in-measurement-co",
+        "question": "Water boils at 100°C in a test. Thermometer A shows 97, 100 and 106. Thermometer B shows 98, 98 and 98. Thermometer C shows 94, 99 and 104. All values are in °C. Find the mean of the values from the most precise thermometer, in °C.",
+        "answer": 98,
+        "wrong": [
+          "101",
+          "99",
+          "100"
+        ],
+        "hint": "The most precise thermometer has values that are closest to each other. It can still be wrong.",
+        "explanation": "The values from A go from 97 to 106. The values from C go from 94 to 104. The values from B are all the same, so B is the most precise. Its mean is (98 + 98 + 98) ÷ 3 = 98."
+      }
+    ]
+  },
+  "module-11-lesson-8": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.11.8.count-the-number-of-significant-digits-in-a-given-measuremen",
+        "question": "How many significant digits does the measurement 0.0705 meters have?",
+        "answer": 3,
+        "wrong": [
+          "2",
+          "4",
+          "5"
+        ],
+        "hint": "Zeros at the beginning do not count. Zeros between two nonzero digits count.",
+        "explanation": "The zeros before the 7 are not significant. The digits 7, 0 and 5 are significant, because the 0 is between two nonzero digits. The measurement has 3 significant digits."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.11.8.count-the-number-of-significant-digits-in-a-given-measuremen",
+        "question": "A science report needs a measurement with exactly 4 significant digits. Which measurement can the student use?",
+        "options": [
+          "0.064 kg",
+          "6.04 kg",
+          "60.040 kg",
+          "6.040 kg"
+        ],
+        "answer": "6.040 kg",
+        "hint": "Count each measurement. Do not count zeros at the beginning. Count zeros at the end if there is a decimal point.",
+        "explanation": "6.040 has 4 significant digits: 6, 0, 4 and the last 0. The measurement 0.064 has 2, 6.04 has 3 and 60.040 has 5. The answer is 6.040 kg."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.11.8.count-the-number-of-significant-digits-in-a-given-measuremen",
+        "question": "A triangle has a base of 12.50 centimeters and a height of 0.36 centimeters. You multiply to find the area. How many significant digits must the reported area have?",
+        "answer": 2,
+        "wrong": [
+          "4",
+          "3",
+          "6"
+        ],
+        "hint": "Count the significant digits in each measurement. A product uses the smaller number.",
+        "explanation": "12.50 has 4 significant digits, because the last zero is after the decimal point. 0.36 has 2, because the first zero does not count. The smaller number is 2. The area must have 2 significant digits."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.11.8.count-the-number-of-significant-digits-in-a-given-measuremen",
+        "question": "A rectangular floor is 7.5 meters long and 3.12 meters wide. Which area has the correct number of significant digits?",
+        "options": [
+          "23.4 m²",
+          "23.0 m²",
+          "23 m²",
+          "20 m²"
+        ],
+        "answer": "23 m²",
+        "hint": "Multiply first. Then count the significant digits in each length, and round to the smaller number of digits.",
+        "explanation": "7.5 × 3.12 = 23.4. The length 7.5 has 2 significant digits and 3.12 has 3. The area must have 2 significant digits. 23.4 and 23.0 have 3 significant digits. Round 23.4 to the nearest whole number. The answer is 23 m²."
+      }
+    ]
+  }
+}

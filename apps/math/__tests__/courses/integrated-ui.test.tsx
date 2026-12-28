@@ -5,9 +5,14 @@ import { IntegratedLesson } from "@/components/courses/IntegratedLesson";
 const state = { ordinal: 0, prompt: "Find x.", stage: "checkpoint", feedback: "" };
 const lessonSlug = "module-1-lesson-1";
 const mocks = vi.hoisted(() => ({ get: vi.fn(), save: vi.fn(), session: vi.fn() }));
+// The graded exercise has its own tests.
+vi.mock("@/components/courses/IndependentSection", () => ({ IndependentSection: () => null }));
 vi.mock("@/lib/auth/server", () => ({ requireStudentRequestClaims: mocks.session }));
 vi.mock("@/lib/convex/server", () => ({
-  internal: { integrated: { getLesson: "lesson", submit: "save", completeReading: "reading" } },
+  internal: {
+    integrated: { getLesson: "lesson", submit: "save", completeReading: "reading" },
+    student: { getNextLesson: "next" },
+  },
   fetchInternalQuery: mocks.get,
   fetchInternalMutation: mocks.save,
 }));
@@ -82,6 +87,8 @@ it("offers a guided step after an incorrect answer and keeps the response", asyn
     fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
     expect(await screen.findByText("Find the other distance.")).toBeVisible();
     expect(screen.getByText(/Your answer: 14/)).toBeVisible();
+    expect(screen.getByText("Not correct.")).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Review one step" })).toHaveFocus();
     expect(screen.getByText(/Compare distances/)).toBeVisible();
   } finally {
     vi.unstubAllGlobals();
@@ -158,4 +165,78 @@ it("does not render a graded submit button in teacher preview", async () => {
   render(await IntegratedLesson({ lessonSlug, courseKey: "im1", profileId: "t", teacher: true }));
   expect(screen.queryByRole("button", { name: "Check answer" })).toBeNull();
   expect(screen.getByText("Teacher key")).toBeVisible();
+});
+
+it("marks a phase complete in the phase list and keeps the keyboard position", async () => {
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ complete: true })));
+  try {
+    render(
+      await IntegratedLesson({ lessonSlug, courseKey: "im1", profileId: "s", teacher: false }),
+    );
+    const list = within(screen.getByRole("navigation", { name: "Lesson phases" }));
+    expect(list.getByText("0 of 2 phases complete")).toBeVisible();
+    expect(list.getByRole("link", { name: "Read" })).toHaveAttribute("href", "#section-1");
+    const button = screen.getByRole("button", { name: "Mark phase complete" });
+    button.focus();
+    fireEvent.click(button);
+    expect(button).toHaveFocus();
+    expect(await screen.findByText("Phase complete")).toHaveFocus();
+    expect(list.getByText("1 of 2 phases complete")).toBeVisible();
+    expect(list.getByRole("link", { name: "Read · Done" })).toBeVisible();
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+it("counts the Independent work and the checkpoint like the dashboard", async () => {
+  const lesson = await mocks.get();
+  const feedback = [{ id: "q1", correct: true, hint: "", explanation: "" }];
+  const independent = { activityId: "a", props: { questions: [] }, feedback };
+  mocks.get.mockImplementation(async (ref: string) =>
+    ref === "next" ? null : { ...lesson, independent },
+  );
+  const solved = { ...state, stage: "solved", lastAnswer: "4", feedback: "Correct. " };
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ state: solved })));
+  try {
+    render(
+      await IntegratedLesson({ lessonSlug, courseKey: "im1", profileId: "s", teacher: false }),
+    );
+    const list = within(screen.getByRole("navigation", { name: "Lesson phases" }));
+    expect(list.getByText("1 of 3 phases complete")).toBeVisible();
+    expect(list.getByRole("link", { name: "Independent work · Done" })).toHaveAttribute(
+      "href",
+      "#independent",
+    );
+    fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: "4" } });
+    fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+    expect(await list.findByText("2 of 3 phases complete")).toBeVisible();
+    expect(list.getByRole("link", { name: "Checkpoint · Done" })).toBeVisible();
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+it.each([
+  [{ slug: "module-1-lesson-3", title: "Medians", number: "1.3" }, "module-1-lesson-3"],
+  [null, undefined],
+])("offers the next lesson %j and the dashboard after a solved checkpoint", async (next, slug) => {
+  const lesson = await mocks.get();
+  mocks.get.mockImplementation(async (ref: string) =>
+    ref === "next"
+      ? next
+      : { ...lesson, state: { ...state, stage: "solved", lastAnswer: "4", feedback: "Correct. " } },
+  );
+  render(await IntegratedLesson({ lessonSlug, courseKey: "im2", profileId: "s", teacher: false }));
+  expect(mocks.get).toHaveBeenCalledWith("next", {
+    userId: "s",
+    courseKey: "im2",
+    unitNumber: 1,
+    lessonNumber: 1,
+  });
+  expect(screen.queryByText("Not correct.")).toBeNull();
+  const link = screen.queryByRole("link", { name: /Next lesson/ });
+  if (slug) expect(link).toHaveAttribute("href", "/student/im2/lesson/" + slug);
+  else expect(link).toBeNull();
+  expect(screen.getByRole("link", { name: "Back to dashboard" })).toHaveAttribute(
+    "href",
+    "/student/dashboard?course=im2",
+  );
 });

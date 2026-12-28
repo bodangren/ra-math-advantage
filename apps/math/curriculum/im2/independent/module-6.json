@@ -1,0 +1,518 @@
+{
+  "module-6-lesson-1": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.6.1.find-areas-of-parallelograms-and-rhombuses-using-appropriate",
+        "question": "A rhombus has diagonals of 18 cm and 11 cm. Find its area in square centimeters.",
+        "answer": 99,
+        "wrong": [
+          "198",
+          "29",
+          "58"
+        ],
+        "hint": "The area is half of the product of the diagonals.",
+        "explanation": "A = (18 × 11) ÷ 2 = 198 ÷ 2 = 99 square centimeters."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.6.1.find-areas-of-parallelograms-and-rhombuses-using-appropriate",
+        "question": "A parallelogram has an area of 132 square centimeters. Its base is 12 cm. The side next to the base is 13 cm. Find the height for the 12 cm base, in centimeters.",
+        "answer": 11,
+        "wrong": [
+          "13",
+          "120",
+          "22"
+        ],
+        "hint": "The area is the base times the perpendicular height. You do not need every number.",
+        "explanation": "132 = 12h, so h = 132 ÷ 12 = 11 cm. The 13 cm side is not perpendicular to the base, so you do not use it."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.6.1.find-areas-of-trapezoids-and-kites-solve-real-world-area-pro",
+        "question": "A kite has an area of 152 square inches. One diagonal is 16 inches long. Find the length of the other diagonal in inches.",
+        "answer": 19,
+        "wrong": [
+          "9.5",
+          "136",
+          "4.75"
+        ],
+        "hint": "The area of a kite is half of the product of its diagonals.",
+        "explanation": "152 = 16d ÷ 2, so 304 = 16d and d = 19 inches."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.6.1.find-areas-of-trapezoids-and-kites-solve-real-world-area-pro",
+        "question": "A garden has the shape of a trapezoid. Its parallel sides are 9 m and 15 m long. The perpendicular height is 8 m. Grass costs $6 for each square meter. Find the cost in dollars to cover the garden with grass.",
+        "answer": 576,
+        "wrong": [
+          "96",
+          "1152",
+          "720"
+        ],
+        "hint": "Find the area of the trapezoid first. Then multiply by the price.",
+        "explanation": "The area is (9 + 15) × 8 ÷ 2 = 96 square meters. The cost is 96 × 6 = 576 dollars."
+      }
+    ]
+  },
+  "module-6-lesson-2": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.6.2.identify-the-center-radius-apothem-and-central-angle-of-a-re",
+        "question": "A regular polygon has 10 sides. Find the measure of one central angle in degrees.",
+        "answer": 36,
+        "answerFormat": "degrees",
+        "wrong": [
+          "144",
+          "18",
+          "1800"
+        ],
+        "hint": "The central angles are equal. Together they make a full turn.",
+        "explanation": "360° ÷ 10 = 36°."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.6.2.identify-the-center-radius-apothem-and-central-angle-of-a-re",
+        "question": "A regular pentagon has a side length of 8 cm. Use 5.5 cm for its apothem. Find its area in square centimeters.",
+        "answer": 110,
+        "wrong": [
+          "220",
+          "22",
+          "44"
+        ],
+        "hint": "Find the perimeter. The area is half of the perimeter times the apothem.",
+        "explanation": "A pentagon has 5 sides. The perimeter is 5 × 8 = 40 cm. The area is 40 × 5.5 ÷ 2 = 110 square centimeters."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.6.2.find-the-area-of-composite-figures-involving-regular-polygon",
+        "question": "A regular hexagon has a side length of 12 cm. An equilateral triangle shares one full side with the hexagon. The shapes do not overlap. Find the exact total area in square centimeters. Use √3 in your answer.",
+        "answer": "252√3",
+        "answerFormat": "trigExact",
+        "wrong": [
+          "216√3",
+          "36√3",
+          "504√3"
+        ],
+        "hint": "Six equilateral triangles make the hexagon. Find the area of one of these triangles.",
+        "explanation": "One triangle with side 12 has area (√3/4)(144) = 36√3. The hexagon has 6 of these triangles, and the added triangle is 1 more. The total is 7 × 36√3 = 252√3 square centimeters."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.6.2.find-the-area-of-composite-figures-involving-regular-polygon",
+        "question": "A patio has the shape of a regular octagon. Each side is 5 m long. Use 6 m for the apothem. A square hole in the patio has sides of 2 m. Find the area of the patio without the hole, in square meters.",
+        "answer": 116,
+        "wrong": [
+          "120",
+          "124",
+          "236"
+        ],
+        "hint": "Find the area of the octagon. Then subtract the area of the square.",
+        "explanation": "The perimeter is 8 × 5 = 40 m. The octagon area is 40 × 6 ÷ 2 = 120 square meters. The hole is 2 × 2 = 4 square meters. The patio area is 120 − 4 = 116 square meters."
+      }
+    ]
+  },
+  "module-6-lesson-3": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.6.3.find-the-area-of-a-circle-and-relate-diameter-and-radius",
+        "question": "A circle has a diameter of 14 cm. Find its area in square centimeters. Give the answer in terms of π.",
+        "answer": "49π",
+        "answerFormat": "piMultiple",
+        "wrong": [
+          "196π",
+          "14π",
+          "7π"
+        ],
+        "hint": "Find the radius first. Then square it.",
+        "explanation": "The radius is 14 ÷ 2 = 7 cm. The area is π × 7² = 49π square centimeters."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.6.3.find-the-area-of-a-circle-and-relate-diameter-and-radius",
+        "question": "A circle has an area of 144π square meters. Find its diameter in meters.",
+        "answer": 24,
+        "wrong": [
+          "12",
+          "72",
+          "144"
+        ],
+        "hint": "Use A = πr² to find the radius. Then find the diameter.",
+        "explanation": "πr² = 144π, so r² = 144 and r = 12. The diameter is 2 × 12 = 24 meters."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.6.3.find-the-area-of-a-sector-of-a-circle",
+        "question": "A sector has a central angle of 150° in a circle with a radius of 12 inches. Find the area of the sector in square inches. Give the answer in terms of π.",
+        "answer": "60π",
+        "answerFormat": "piMultiple",
+        "wrong": [
+          "144π",
+          "10π",
+          "84π"
+        ],
+        "hint": "Find what fraction of the circle the sector is. Multiply it by the area of the circle.",
+        "explanation": "The fraction is 150/360 = 5/12. The circle area is π × 12² = 144π. The sector area is 5/12 × 144π = 60π square inches."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.6.3.find-the-area-of-a-sector-of-a-circle",
+        "question": "A slice of pizza is a sector with a central angle of 40°. The area of the slice is 9π square inches. Find the radius of the pizza in inches.",
+        "answer": 9,
+        "wrong": [
+          "81",
+          "18",
+          "3"
+        ],
+        "hint": "How many of these slices make a full pizza? Find the area of the full pizza first.",
+        "explanation": "360 ÷ 40 = 9 slices. The full pizza has an area of 9 × 9π = 81π square inches. Then r² = 81, so r = 9 inches."
+      }
+    ]
+  },
+  "module-6-lesson-4": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.6.4.find-lateral-areas-and-surface-areas-of-prisms-and-cylinders",
+        "question": "A closed cylinder has a radius of 5 cm and a height of 8 cm. Find its total surface area in square centimeters. Give the answer in terms of π.",
+        "answer": "130π",
+        "answerFormat": "piMultiple",
+        "wrong": [
+          "80π",
+          "105π",
+          "200π"
+        ],
+        "hint": "Add the curved side and the two circular bases.",
+        "explanation": "The curved side has area 2π(5)(8) = 80π. The two bases have area 2π(5²) = 50π. The total is 80π + 50π = 130π square centimeters."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.6.4.find-lateral-areas-and-surface-areas-of-pyramids-and-cones",
+        "question": "A regular pyramid has a square base with sides of 10 m. The slant height is 13 m. Find the total surface area in square meters.",
+        "answer": 360,
+        "wrong": [
+          "260",
+          "620",
+          "230"
+        ],
+        "hint": "The side faces are four triangles. Remember to add the base.",
+        "explanation": "The base perimeter is 40 m. The four triangles have area 40 × 13 ÷ 2 = 260. The base has area 10² = 100. The total is 260 + 100 = 360 square meters."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.6.4.find-lateral-areas-and-surface-areas-of-pyramids-and-cones",
+        "question": "A paper hat is a cone with no base. The radius is 9 cm. The perpendicular height is 12 cm. Find the area of the paper in square centimeters. Give the answer in terms of π.",
+        "answer": "135π",
+        "answerFormat": "piMultiple",
+        "wrong": [
+          "108π",
+          "216π",
+          "189π"
+        ],
+        "hint": "Use the Pythagorean theorem to find the slant height. The hat has no base.",
+        "explanation": "The slant height is √(9² + 12²) = √225 = 15 cm. The area is πrl = π(9)(15) = 135π square centimeters."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.6.4.find-lateral-areas-and-surface-areas-of-prisms-and-cylinders",
+        "question": "A wooden box has no top. Ignore the thickness of the wood. The box is 8 feet long, 3 feet wide and 2 feet high. Find the area of its bottom and four sides together, in square feet.",
+        "answer": 68,
+        "wrong": [
+          "92",
+          "44",
+          "48"
+        ],
+        "hint": "Find the area of the four sides. Then add only one base.",
+        "explanation": "The base perimeter is 2(8 + 3) = 22 feet. The four sides have area 22 × 2 = 44. The bottom has area 8 × 3 = 24. The total is 44 + 24 = 68 square feet."
+      }
+    ]
+  },
+  "module-6-lesson-5": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.6.5.describe-planes-of-symmetry-for-three-dimensional-solids-ide",
+        "question": "A plane cuts a right cylinder. The plane contains the axis of the cylinder. What is the shape of the cross section?",
+        "options": [
+          "Circle",
+          "Triangle",
+          "Rectangle",
+          "Ellipse"
+        ],
+        "answer": "Rectangle",
+        "hint": "Think of a straight cut from the center of the top to the center of the bottom.",
+        "explanation": "The cut goes across a diameter of the top and a diameter of the bottom. The cut edges on the curved side are straight and perpendicular to the bases. The cross section is a rectangle."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.6.5.describe-planes-of-symmetry-for-three-dimensional-solids-ide",
+        "question": "A right cone has a base radius of 15 cm and a height of 20 cm. A plane parallel to the base cuts the cone 8 cm from the vertex. The cross section is a circle. Find its radius in centimeters.",
+        "answer": 6,
+        "wrong": [
+          "9",
+          "8",
+          "3"
+        ],
+        "hint": "The small cone at the top is similar to the full cone. Compare their heights.",
+        "explanation": "The ratio of the heights is 8/20 = 2/5. The radius is 2/5 × 15 = 6 cm."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.6.5.identify-solids-formed-by-rotating-two-dimensional-shapes-ab",
+        "question": "A right triangle has legs of 5 cm and 12 cm. It rotates one full turn about the 5 cm leg. Which solid does it make?",
+        "options": [
+          "A cone with radius 12 cm and height 5 cm",
+          "A cone with radius 5 cm and height 12 cm",
+          "A cone with radius 6 cm and height 5 cm",
+          "A cylinder with radius 12 cm and height 5 cm"
+        ],
+        "answer": "A cone with radius 12 cm and height 5 cm",
+        "hint": "The axis gives the height. The other leg turns around the axis.",
+        "explanation": "The 5 cm leg stays on the axis, so the height is 5 cm. The 12 cm leg makes the circular base, so the radius is 12 cm. The solid is a cone with radius 12 cm and height 5 cm."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.6.5.identify-solids-formed-by-rotating-two-dimensional-shapes-ab",
+        "question": "A flat rectangular card is 8 cm wide and 11 cm high. A straight stick passes through the midpoints of the two 8 cm sides. The card turns one full turn about the stick. It makes a cylinder. Find the radius of the cylinder in centimeters.",
+        "answer": 4,
+        "wrong": [
+          "8",
+          "11",
+          "5.5"
+        ],
+        "hint": "The radius is the distance from the stick to the edge of the card.",
+        "explanation": "The stick is in the middle of the 8 cm width. The distance from the stick to each 11 cm edge is 8 ÷ 2 = 4 cm. The radius is 4 cm."
+      }
+    ]
+  },
+  "module-6-lesson-6": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.6.6.find-volumes-of-prisms-and-pyramids",
+        "question": "A right prism is 11 cm high. Its base is a right triangle with legs of 6 cm and 8 cm. Find the volume of the prism in cubic centimeters.",
+        "answer": 264,
+        "wrong": [
+          "528",
+          "88",
+          "154"
+        ],
+        "hint": "Find the area of the triangular base. Then multiply by the height of the prism.",
+        "explanation": "The base area is 6 × 8 ÷ 2 = 24 square centimeters. The volume is 24 × 11 = 264 cubic centimeters."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.6.6.find-volumes-of-prisms-and-pyramids",
+        "question": "A pyramid has a square base with sides of 10 m. Its volume is 200 cubic meters. Find its perpendicular height in meters.",
+        "answer": 6,
+        "wrong": [
+          "2",
+          "60",
+          "20"
+        ],
+        "hint": "Use V = Bh/3. B is the area of the base.",
+        "explanation": "The base area is 10² = 100. Then 200 = 100h ÷ 3, so 600 = 100h and h = 6 meters."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.6.6.find-volumes-of-composite-solids-and-solve-real-world-volume",
+        "question": "A shed is a rectangular prism with a pyramid roof. The base of the shed is 12 feet by 5 feet. The walls are 4 feet high. The roof covers the same base, and its perpendicular height is 6 feet. Find the total volume in cubic feet.",
+        "answer": 360,
+        "wrong": [
+          "600",
+          "240",
+          "280"
+        ],
+        "hint": "Find the two volumes. Multiply by one third for the pyramid only.",
+        "explanation": "The prism volume is 12 × 5 × 4 = 240. The pyramid volume is 12 × 5 × 6 ÷ 3 = 120. The total is 240 + 120 = 360 cubic feet."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.6.6.find-volumes-of-composite-solids-and-solve-real-world-volume",
+        "question": "A wooden block is 10 cm long, 8 cm wide and 6 cm high. A straight hole goes through the full 10 cm length. The opening of the hole is a square with sides of 3 cm. Find the volume of the wood that remains, in cubic centimeters.",
+        "answer": 390,
+        "wrong": [
+          "480",
+          "570",
+          "471"
+        ],
+        "hint": "The hole is a prism that is 10 cm long. Subtract its volume.",
+        "explanation": "The block volume is 10 × 8 × 6 = 480. The hole volume is 3 × 3 × 10 = 90. The wood volume is 480 − 90 = 390 cubic centimeters."
+      }
+    ]
+  },
+  "module-6-lesson-7": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.6.7.find-volumes-of-cylinders-cones-and-spheres",
+        "question": "A cylinder has a diameter of 10 cm and a height of 6 cm. Find its volume in cubic centimeters. Give the answer in terms of π.",
+        "answer": "150π",
+        "answerFormat": "piMultiple",
+        "wrong": [
+          "600π",
+          "60π",
+          "50π"
+        ],
+        "hint": "Find the radius first. Then use V = πr²h.",
+        "explanation": "The radius is 5 cm. The volume is π × 5² × 6 = 150π cubic centimeters."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.6.7.find-volumes-of-cylinders-cones-and-spheres",
+        "question": "A sphere has a radius of 6 m. Find its volume in cubic meters. Give the answer in terms of π.",
+        "answer": "288π",
+        "answerFormat": "piMultiple",
+        "wrong": [
+          "144π",
+          "216π",
+          "48π"
+        ],
+        "hint": "Use V = (4/3)πr³. The 3 is an exponent, so multiply the radius by itself three times.",
+        "explanation": "6³ = 216. The volume is (4/3) × 216 × π = 288π cubic meters."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.6.7.find-volumes-of-composite-solids-involving-cylinders-cones-a",
+        "question": "An ice cream treat is a full cone with a hemisphere on top. The cone and the hemisphere have a radius of 3 cm. The cone is 8 cm high. Find the total volume in cubic centimeters. Give the answer in terms of π.",
+        "answer": "42π",
+        "answerFormat": "piMultiple",
+        "wrong": [
+          "60π",
+          "90π",
+          "24π"
+        ],
+        "hint": "Find the volume of the cone. Then add the volume of half of a sphere.",
+        "explanation": "The cone volume is π × 3² × 8 ÷ 3 = 24π. The hemisphere volume is (2/3) × π × 3³ = 18π. The total is 42π cubic centimeters."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.6.7.find-volumes-of-composite-solids-involving-cylinders-cones-a",
+        "question": "A metal cylinder has a radius of 4 cm and a height of 9 cm. A machine cuts a cone out of the top. The cone has the same radius and a depth of 6 cm. Find the volume of the metal that remains, in cubic centimeters. Give the answer in terms of π.",
+        "answer": "112π",
+        "answerFormat": "piMultiple",
+        "wrong": [
+          "176π",
+          "48π",
+          "144π"
+        ],
+        "hint": "Subtract the volume of the cone from the volume of the cylinder.",
+        "explanation": "The cylinder volume is π × 4² × 9 = 144π. The cone volume is π × 4² × 6 ÷ 3 = 32π. The metal volume is 144π − 32π = 112π cubic centimeters."
+      }
+    ]
+  },
+  "module-6-lesson-8": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.6.8.find-missing-areas-given-similar-figures-find-scale-factors",
+        "question": "Two rectangles are similar. Their widths are 4 cm and 10 cm. The area of the smaller rectangle is 12 square centimeters. Find the area of the larger rectangle in square centimeters.",
+        "answer": 75,
+        "wrong": [
+          "30",
+          "187.5",
+          "18"
+        ],
+        "hint": "Find the scale factor. Areas change by the square of the scale factor.",
+        "explanation": "The scale factor is 10 ÷ 4 = 2.5. The area is 12 × 2.5² = 12 × 6.25 = 75 square centimeters."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.6.8.find-missing-areas-given-similar-figures-find-scale-factors",
+        "question": "Two similar triangles have areas of 36 square inches and 81 square inches. Find the scale factor from the smaller triangle to the larger triangle. Enter a fraction.",
+        "answer": "3/2",
+        "answerFormat": "exactValue",
+        "wrong": [
+          "9/4",
+          "2/3",
+          "45"
+        ],
+        "hint": "The area ratio is the square of the scale factor.",
+        "explanation": "The area ratio is 81/36 = 9/4. The scale factor is √(9/4) = 3/2."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.6.8.find-volumes-of-similar-solids-and-apply-similarity-to-real",
+        "question": "Two cones are similar. The ratio of a length in the smaller cone to the matching length in the larger cone is 2:5. The volume of the smaller cone is 24 cubic centimeters. Find the volume of the larger cone in cubic centimeters.",
+        "answer": 375,
+        "wrong": [
+          "60",
+          "150",
+          "27"
+        ],
+        "hint": "Volumes change by the cube of the scale factor.",
+        "explanation": "The scale factor is 5/2. Its cube is 125/8. The volume is 24 × 125/8 = 3 × 125 = 375 cubic centimeters."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.6.8.find-volumes-of-similar-solids-and-apply-similarity-to-real",
+        "question": "A company makes two similar solid soap shapes. The small shape has a surface area of 250 square centimeters and a volume of 300 cubic centimeters. The large shape has a surface area of 1000 square centimeters. Find the volume of the large shape in cubic centimeters.",
+        "answer": 2400,
+        "wrong": [
+          "1200",
+          "600",
+          "1050"
+        ],
+        "hint": "Use the two surface areas to find the scale factor. Then use the cube of the scale factor.",
+        "explanation": "The surface area ratio is 1000/250 = 4, so the scale factor is √4 = 2. The volume ratio is 2³ = 8. The volume is 300 × 8 = 2400 cubic centimeters."
+      }
+    ]
+  },
+  "module-6-lesson-9": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.6.9.find-population-density-and-mass-density-solve-real-world-de",
+        "question": "A town has 18,600 people. Its area is 12 square kilometers. Find the population density in people per square kilometer.",
+        "answer": 1550,
+        "wrong": [
+          "223200",
+          "18588"
+        ],
+        "hint": "Divide the number of people by the area.",
+        "explanation": "18,600 ÷ 12 = 1550 people per square kilometer."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.6.9.find-population-density-and-mass-density-solve-real-world-de",
+        "question": "A wooden block is 10 cm by 5 cm by 4 cm. The density of the wood is 0.6 gram per cubic centimeter. Find the mass of the block in grams.",
+        "answer": 120,
+        "wrong": [
+          "200",
+          "333.33",
+          "11.4"
+        ],
+        "hint": "Find the volume first. Mass is density times volume.",
+        "explanation": "The volume is 10 × 5 × 4 = 200 cubic centimeters. The mass is 0.6 × 200 = 120 grams."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.6.9.find-population-density-and-mass-density-solve-real-world-de",
+        "question": "A solid metal cube has sides of 5 cm. Its mass is 337.5 grams. Find its density in grams per cubic centimeter.",
+        "answer": 2.7,
+        "wrong": [
+          "67.5",
+          "13.5",
+          "22.5"
+        ],
+        "hint": "Density is mass divided by volume. Find the volume of the cube.",
+        "explanation": "The volume is 5³ = 125 cubic centimeters. The density is 337.5 ÷ 125 = 2.7 grams per cubic centimeter."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.6.9.find-population-density-and-mass-density-solve-real-world-de",
+        "question": "A concert is on a rectangular field that is 40 m by 30 m. The stage covers 200 square meters. People can use the other part of the field. The safety limit is 2.5 people per square meter. Find the greatest number of people that the limit permits.",
+        "answer": 2500,
+        "wrong": [
+          "3000",
+          "400",
+          "3500"
+        ],
+        "hint": "First find the area that people can use. Then multiply by the density.",
+        "explanation": "The field area is 40 × 30 = 1200 square meters. The area for people is 1200 − 200 = 1000 square meters. The limit is 1000 × 2.5 = 2500 people."
+      }
+    ]
+  }
+}

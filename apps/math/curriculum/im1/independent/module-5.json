@@ -1,0 +1,449 @@
+{
+  "module-5-lesson-1": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.5.1.write-linear-equations-in-slope-intercept-form-given-a-point",
+        "question": "A line has slope 4 and passes through (3, 5). Write its equation in the form y = mx + b.",
+        "answer": [
+          "y=4x-7"
+        ],
+        "wrong": [
+          "y=4x+5",
+          "y=4x+17",
+          "y=4x+7"
+        ],
+        "hint": "Put m = 4, x = 3 and y = 5 into y = mx + b. Then solve for b.",
+        "explanation": "Use y = mx + b. 5 = 4(3) + b, so 5 = 12 + b and b = −7. The equation is y = 4x − 7."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.5.1.write-linear-equations-in-slope-intercept-form-given-a-point",
+        "question": "A line has slope −2 and passes through (−4, 3). Write its equation in the form y = mx + b.",
+        "answer": [
+          "y=-2x-5"
+        ],
+        "wrong": [
+          "y=-2x+11",
+          "y=-2x+3",
+          "y=2x+11"
+        ],
+        "hint": "Be careful with the signs. Find −2 times −4 first.",
+        "explanation": "3 = −2(−4) + b, so 3 = 8 + b and b = −5. The equation is y = −2x − 5."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.5.1.write-linear-equations-in-slope-intercept-form-given-a-point",
+        "question": "A line passes through (−1, 8) and (3, −4). Write its equation in the form y = mx + b.",
+        "answer": [
+          "y=-3x+5"
+        ],
+        "wrong": [
+          "y=3x+11",
+          "y=-3x+8",
+          "y=-6x+2"
+        ],
+        "hint": "Find the slope first. Divide the change in y by the change in x. Then use one point to find b.",
+        "explanation": "m = (−4 − 8)/(3 − (−1)) = −12/4 = −3. Use (3, −4): −4 = −3(3) + b, so b = 5. The equation is y = −3x + 5."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.5.1.write-linear-equations-in-slope-intercept-form-given-a-point",
+        "question": "A shop prints T-shirts. It charges one design fee and the same price for each shirt. 5 shirts cost $55 in total. 12 shirts cost $104 in total. Write an equation for the total cost y, in dollars, of x shirts. Use the form y = mx + b.",
+        "answer": [
+          "y=7x+20"
+        ],
+        "wrong": [
+          "y=11x",
+          "y=20x+7",
+          "y=7x+55"
+        ],
+        "hint": "Write two points: (5, 55) and (12, 104). The slope is the price of one shirt.",
+        "explanation": "m = (104 − 55)/(12 − 5) = 49/7 = 7. Use (5, 55): 55 = 7(5) + b, so b = 20. One shirt costs $7 and the design fee is $20. The equation is y = 7x + 20."
+      }
+    ]
+  },
+  "module-5-lesson-2": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.5.2.write-linear-equations-in-point-slope-form-given-a-point-and",
+        "question": "A line has slope 5 and passes through (−2, 7). Which equation is in point-slope form for this line?",
+        "options": [
+          "y + 7 = 5(x − 2)",
+          "y − 7 = 5(x − 2)",
+          "y − 7 = 5(x + 2)",
+          "y + 2 = 5(x − 7)"
+        ],
+        "answer": "y − 7 = 5(x + 2)",
+        "hint": "Use y − y₁ = m(x − x₁). Subtracting a negative number is the same as adding.",
+        "explanation": "The point is (−2, 7) and m = 5. So y − 7 = 5(x − (−2)). The equation is y − 7 = 5(x + 2)."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.5.2.write-linear-equations-in-point-slope-form-given-a-point-and",
+        "question": "A canoe moves away from a camp at a constant speed. It is 13 km from the camp after 2 hours. It is 25 km from the camp after 5 hours. Let x be the time in hours. Let y be the distance in km. Which equation models the distance?",
+        "options": [
+          "y − 13 = 4(x − 2)",
+          "y − 2 = 4(x − 13)",
+          "y − 13 = (1/4)(x − 2)",
+          "y + 13 = 4(x + 2)"
+        ],
+        "answer": "y − 13 = 4(x − 2)",
+        "hint": "Write the two points as (time, distance). Find the slope before you choose an equation.",
+        "explanation": "The points are (2, 13) and (5, 25). m = (25 − 13)/(5 − 2) = 12/3 = 4. Use (2, 13). The equation is y − 13 = 4(x − 2)."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.5.2.write-linear-equations-in-point-slope-form-given-a-point-and",
+        "question": "Rewrite y + 6 = −4(x − 3) in the form y = mx + b.",
+        "answer": [
+          "y=-4x+6"
+        ],
+        "wrong": [
+          "y=-4x-18",
+          "y=-4x+18",
+          "y=-4x-9"
+        ],
+        "hint": "Multiply both terms in the parentheses by −4. Then subtract 6 from both sides.",
+        "explanation": "y + 6 = −4x + 12. Subtract 6 from both sides. The equation is y = −4x + 6."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.5.2.write-linear-equations-in-point-slope-form-given-a-point-and",
+        "question": "Rewrite y − 1 = (2/3)(x − 6) in standard form, Ax + By = C. Use integers with no common factor. Make A positive.",
+        "answer": [
+          "2x-3y=9",
+          "-3y+2x=9",
+          "9=2x-3y",
+          "9=-3y+2x"
+        ],
+        "wrong": [
+          "2x-3y=-9",
+          "2x+3y=9",
+          "2x-3y=3",
+          "-2x+3y=-9"
+        ],
+        "hint": "Multiply both sides by 3 to remove the fraction. Then put the x and y terms on the same side.",
+        "explanation": "Multiply by 3: 3y − 3 = 2(x − 6) = 2x − 12. Move the terms: 12 − 3 = 2x − 3y. The equation is 2x − 3y = 9."
+      }
+    ]
+  },
+  "module-5-lesson-3": {
+    "graph": {
+      "domain": [
+        0,
+        8
+      ],
+      "range": [
+        0,
+        16
+      ],
+      "axisLabels": [
+        "practice time (hours)",
+        "mistakes"
+      ],
+      "xTickStep": 1,
+      "instruction": "Use this graph for question 1. Each point shows one student.",
+      "points": [
+        {
+          "x": 1,
+          "y": 14
+        },
+        {
+          "x": 2,
+          "y": 13
+        },
+        {
+          "x": 3,
+          "y": 10
+        },
+        {
+          "x": 4,
+          "y": 9
+        },
+        {
+          "x": 5,
+          "y": 7
+        },
+        {
+          "x": 6,
+          "y": 4
+        },
+        {
+          "x": 7,
+          "y": 3
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.5.3.analyze-scatter-plots-to-determine-whether-they-show-positiv",
+        "question": "The graph shows data for 7 music students. Each pair gives practice time in hours and mistakes: (1, 14), (2, 13), (3, 10), (4, 9), (5, 7), (6, 4), (7, 3). Which type of correlation does it show?",
+        "options": [
+          "Positive correlation",
+          "Negative correlation",
+          "No correlation"
+        ],
+        "answer": "Negative correlation",
+        "hint": "Look at the points from left to right. Do they go up, go down, or show no pattern?",
+        "explanation": "The points go down from left to right. Students with more practice time tend to make fewer mistakes. This is a negative correlation."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.5.3.analyze-scatter-plots-to-determine-whether-they-show-positiv",
+        "question": "A scatter plot compares the distance from home to school and the travel time for many students. The points go up from left to right, but they are not all on one line. What does this mean?",
+        "options": [
+          "As distance increases, travel time tends to decrease.",
+          "Every student who lives farther away has a longer trip.",
+          "Distance and travel time have no relationship.",
+          "As distance increases, travel time tends to increase."
+        ],
+        "answer": "As distance increases, travel time tends to increase.",
+        "hint": "Points that go up show that both quantities increase together. A trend does not describe every student exactly.",
+        "explanation": "The points go up, so the correlation is positive. The points are not on one line, so the trend is not true for every pair. As distance increases, travel time tends to increase."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.5.3.predict-response-values-with-lines-of-fit",
+        "question": "The line of fit for some used bikes is y = −30x + 240. Here x is the age of a bike in years, and y is its price in dollars. Predict the price of a bike that is 5 years old, in dollars.",
+        "answer": 90,
+        "wrong": [
+          "390",
+          "210",
+          "-90"
+        ],
+        "hint": "Put x = 5 into the equation. The slope is negative, so the price goes down.",
+        "explanation": "y = −30(5) + 240 = −150 + 240 = 90. The predicted price is $90."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.5.3.predict-response-values-with-lines-of-fit",
+        "question": "A line of fit shows plant height y, in cm, after x weeks. The line passes through (2, 14) and (6, 34). Use the line to predict the height after 9 weeks, in cm.",
+        "answer": 49,
+        "wrong": [
+          "45",
+          "59",
+          "51"
+        ],
+        "hint": "Find the slope from the two points. Then find b. Then put x = 9 into y = mx + b.",
+        "explanation": "m = (34 − 14)/(6 − 2) = 20/4 = 5. Use (2, 14): 14 = 5(2) + b, so b = 4. The line is y = 5x + 4. At x = 9, y = 45 + 4 = 49."
+      }
+    ]
+  },
+  "module-5-lesson-4": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.5.4.distinguish-between-correlation-and-causation-in-real-world",
+        "question": "A town records coat sales and home heating costs each month. In months with more coat sales, heating costs are higher. What does this data show?",
+        "options": [
+          "Buying coats causes higher heating costs.",
+          "There is a correlation, but the data does not prove causation.",
+          "Higher heating costs cause people to buy coats.",
+          "There is no correlation."
+        ],
+        "answer": "There is a correlation, but the data does not prove causation.",
+        "hint": "Two quantities can change together because of a third factor.",
+        "explanation": "Both quantities increase together, so there is a correlation. Cold weather can increase both. There is a correlation, but the data does not prove causation."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.5.4.distinguish-between-correlation-and-causation-in-real-world",
+        "question": "Cities with more schools also have more restaurants. Which lurking variable best explains this relationship?",
+        "options": [
+          "The color of the school buildings",
+          "The price of a school lunch",
+          "The number of tables in one restaurant",
+          "The number of people in the city"
+        ],
+        "answer": "The number of people in the city",
+        "hint": "Look for one factor that can increase both the number of schools and the number of restaurants.",
+        "explanation": "A city with more people needs more schools. It also has more customers for restaurants. The lurking variable is the number of people in the city."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.5.4.distinguish-between-correlation-and-causation-in-real-world",
+        "question": "Which statement describes causation?",
+        "options": [
+          "When a lamp is on for more hours, it uses more electrical energy.",
+          "In months when sunglasses sales are higher, more people have sunburn.",
+          "Children with bigger hands know more words.",
+          "Towns with more cars have more dogs."
+        ],
+        "answer": "When a lamp is on for more hours, it uses more electrical energy.",
+        "hint": "In causation, a change in one quantity directly produces a change in the other quantity.",
+        "explanation": "A lamp uses energy while it is on, so more hours directly produce more energy use. The other pairs only change together. The answer is the statement about the lamp."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.5.4.distinguish-between-correlation-and-causation-in-real-world",
+        "question": "A survey finds that students who eat breakfast tend to have higher grades. A reporter writes, \"Breakfast causes higher grades.\" What is the best reason that the survey does not prove this?",
+        "options": [
+          "The survey shows a negative correlation.",
+          "Higher grades always cause students to eat breakfast.",
+          "Another factor, such as sleep, could affect both.",
+          "Two related quantities can never have a causal relationship."
+        ],
+        "answer": "Another factor, such as sleep, could affect both.",
+        "hint": "A survey shows only that two things happen together. What else could be different for these students?",
+        "explanation": "The survey shows a positive correlation. Students who sleep well may eat breakfast more often and also get higher grades. Another factor, such as sleep, could affect both."
+      }
+    ]
+  },
+  "module-5-lesson-5": {
+    "prompt": "Use this table for questions 1 and 2.\n\n| x | 1 | 2 | 3 | 4 | 5 |\n| --- | --- | --- | --- | --- | --- |\n| y | 3 | 6 | 7 | 10 | 14 |\n\nWork on your own. Do the work on paper or with a calculator. Then enter each answer. Do not enter units.",
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.5.5.use-technology-to-calculate-the-equation-of-a-best-fit-line",
+        "question": "Use technology to find the best-fit line for the data in the table. Write its equation in the form y = ax + b. Do not round.",
+        "answer": [
+          "y=2.6x+0.2"
+        ],
+        "wrong": [
+          "y=0.2x+2.6",
+          "y=3x-1",
+          "y=2.6x"
+        ],
+        "hint": "Enter the x-values in one list and the y-values in another list. Then run linear regression. The value a multiplies x.",
+        "explanation": "Linear regression gives a = 2.6 and b = 0.2. The equation is y = 2.6x + 0.2."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.5.5.use-technology-to-calculate-the-equation-of-a-best-fit-line",
+        "question": "Use technology to find the correlation coefficient r for the data in the table. Round to the nearest hundredth. Enter only the number.",
+        "answer": {
+          "value": 0.98,
+          "tolerance": 0.005
+        },
+        "wrong": [
+          "0.97",
+          "-0.98",
+          "2.6"
+        ],
+        "hint": "Run linear regression on the data. Read the value of r, not the value of r².",
+        "explanation": "Linear regression gives r ≈ 0.983. Rounded to the nearest hundredth, r ≈ 0.98."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.5.5.use-technology-to-calculate-the-equation-of-a-best-fit-line",
+        "question": "A study compares daily screen time and hours of sleep for a group of students. The correlation coefficient is r = −0.91. What does this value mean?",
+        "options": [
+          "Weak negative: with more screen time, sleep tends to decrease slightly.",
+          "Strong negative: with more screen time, sleep tends to decrease.",
+          "Strong positive: with more screen time, sleep tends to increase.",
+          "No linear relationship, because r is less than 0."
+        ],
+        "answer": "Strong negative: with more screen time, sleep tends to decrease.",
+        "hint": "The sign gives the direction. The distance of r from 0 gives the strength.",
+        "explanation": "The sign of r is negative, so one quantity tends to decrease when the other increases. The value is near −1, so the relationship is strong. It is strong negative: with more screen time, sleep tends to decrease."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.5.5.use-technology-to-calculate-the-equation-of-a-best-fit-line",
+        "question": "Four data sets have these correlation coefficients. Which value shows the strongest linear relationship?",
+        "options": [
+          "0.62",
+          "0.15",
+          "−0.48",
+          "−0.94"
+        ],
+        "answer": "−0.94",
+        "hint": "Compare the absolute values of r. The sign shows only the direction.",
+        "explanation": "The absolute values are 0.62, 0.15, 0.48 and 0.94. The largest is 0.94. The strongest linear relationship has r = −0.94."
+      }
+    ]
+  },
+  "module-5-lesson-6": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.5.6.find-the-inverse-of-a-relation-given-its-graph-table-or-set",
+        "question": "A relation is {(−2, 5), (0, 1), (3, −5)}. Which set is its inverse?",
+        "options": [
+          "{(2, −5), (0, −1), (−3, 5)}",
+          "{(−2, −5), (0, −1), (3, 5)}",
+          "{(5, −2), (0, 1), (−5, 3)}",
+          "{(5, −2), (1, 0), (−5, 3)}"
+        ],
+        "answer": "{(5, −2), (1, 0), (−5, 3)}",
+        "hint": "Switch the x-value and the y-value in every ordered pair. Do not change the signs.",
+        "explanation": "Switch the coordinates of each pair. (−2, 5) becomes (5, −2). (0, 1) becomes (1, 0). (3, −5) becomes (−5, 3). The inverse is {(5, −2), (1, 0), (−5, 3)}."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.5.6.find-the-inverse-of-a-relation-given-its-graph-table-or-set",
+        "question": "Find the inverse of f(x) = (1/2)x − 3. Write it in the form y = mx + b.",
+        "answer": [
+          "y=2x+6",
+          "f^-1(x)=2x+6",
+          "f^(-1)(x)=2x+6",
+          "f⁻¹(x)=2x+6"
+        ],
+        "wrong": [
+          "y=2x+3",
+          "y=2x-3",
+          "y=-1/2x+3"
+        ],
+        "hint": "Write y = (1/2)x − 3. Switch x and y. Then solve for y.",
+        "explanation": "Switch: x = (1/2)y − 3. Add 3: x + 3 = (1/2)y. Multiply by 2: 2x + 6 = y. The inverse is y = 2x + 6."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.5.6.find-the-inverse-of-a-relation-given-its-graph-table-or-set",
+        "question": "Find the inverse of f(x) = 5x + 10. Write it in the form y = mx + b.",
+        "answer": [
+          "y=0.2x-2",
+          "y=1/5x-2",
+          "y=(1/5)x-2",
+          "y=x/5-2",
+          "x/5-2",
+          "1/5x-2",
+          "y=1x/5-2",
+          "y=-2+1/5x",
+          "y=-2+(1/5)x",
+          "y=-2+x/5",
+          "-2+1/5x",
+          "-2+(1/5)x",
+          "-2+x/5",
+          "(1/5)x-2",
+          "y=(x-10)/5",
+          "(x-10)/5",
+          "f^-1(x)=0.2x-2",
+          "f^-1(x)=1/5x-2",
+          "f^-1(x)=(1/5)x-2",
+          "f^-1(x)=x/5-2",
+          "f^-1(x)=(x-10)/5",
+          "f⁻¹(x)=0.2x-2",
+          "f⁻¹(x)=1/5x-2",
+          "f⁻¹(x)=(1/5)x-2",
+          "f⁻¹(x)=x/5-2",
+          "f⁻¹(x)=(x-10)/5"
+        ],
+        "wrong": [
+          "y=5x-10",
+          "y=1/5x-10",
+          "y=0.2x+2",
+          "y=-5x-10"
+        ],
+        "hint": "Switch x and y first. Undo the addition. Then divide every term by 5.",
+        "explanation": "Switch: x = 5y + 10. Subtract 10: x − 10 = 5y. Divide by 5: y = (x − 10)/5. The inverse is y = (1/5)x − 2, or y = 0.2x − 2."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.5.6.find-the-inverse-of-a-relation-given-its-graph-table-or-set",
+        "question": "A club sells x candles. Its profit in dollars is P(x) = 4x − 60. Find P⁻¹(100). This is the number of candles that the club must sell to make a profit of $100.",
+        "answer": 40,
+        "wrong": [
+          "340",
+          "10",
+          "85"
+        ],
+        "hint": "The input of the inverse is the profit. Find the inverse rule, or solve 100 = 4x − 60.",
+        "explanation": "Switch and solve: x = 4y − 60, so y = (x + 60)/4. Then P⁻¹(100) = 160/4 = 40. The club must sell 40 candles."
+      }
+    ]
+  }
+}

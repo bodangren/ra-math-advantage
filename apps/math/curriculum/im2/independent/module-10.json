@@ -1,0 +1,450 @@
+{
+  "module-10-lesson-1": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.10.1.apply-the-product-rule-quotient-rule-and-power-rule-to-simpl",
+        "question": "Simplify (3x²y)(5x⁴y³). Write each variable one time.",
+        "answer": {
+          "polynomial": "15x^6y^4"
+        },
+        "wrong": [
+          "15x^8y^3",
+          "8x^6y^4"
+        ],
+        "hint": "Multiply the numbers. Then add the exponents of the same variable. Remember that y is y¹.",
+        "explanation": "3 × 5 = 15. For x, 2 + 4 = 6. For y, 1 + 3 = 4. The answer is 15x⁶y⁴."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.10.1.apply-the-product-rule-quotient-rule-and-power-rule-to-simpl",
+        "question": "A cube has a side length of 3m²n centimeters. Its volume is (3m²n)³ cubic centimeters. Simplify the volume.",
+        "answer": {
+          "polynomial": "27m^6n^3"
+        },
+        "wrong": [
+          "9m^6n^3",
+          "27m^5n^4",
+          "3m^6n^3"
+        ],
+        "hint": "Raise each factor to the third power: 3, m² and n.",
+        "explanation": "3³ = 27. For m, multiply the exponents: 2 × 3 = 6. For n, 1 × 3 = 3. The volume is 27m⁶n³."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.10.3.convert-between-standard-form-and-scientific-notation",
+        "question": "Write 0.00047 in scientific notation as 4.7 × 10ⁿ. Find n.",
+        "answer": -4,
+        "wrong": [
+          "4",
+          "-5",
+          "-3"
+        ],
+        "hint": "Count how many places the decimal point moves to make 4.7. A number less than 1 has a negative exponent.",
+        "explanation": "Move the decimal point 4 places to the right to get 4.7. The number is less than 1, so the exponent is negative. The answer is −4."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.10.3.convert-between-standard-form-and-scientific-notation",
+        "question": "A factory fills 2.5 × 10³ boxes. Each box has 6 × 10² screws. How many screws is this? Enter the number in standard form, not in scientific notation.",
+        "answer": 1500000,
+        "alsoCorrect": [
+          "1,500,000"
+        ],
+        "wrong": [
+          "150000",
+          "15000000",
+          "850000"
+        ],
+        "hint": "Multiply 2.5 by 6. Then multiply the powers of 10. Add the exponents.",
+        "explanation": "2.5 × 6 = 15 and 10³ × 10² = 10⁵. The product is 15 × 10⁵ = 1.5 × 10⁶. In standard form, this is 1,500,000."
+      }
+    ]
+  },
+  "module-10-lesson-2": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.10.2.divide-powers-with-the-same-base",
+        "question": "Simplify (24x⁹y⁵) ÷ (6x³y²). The variables x and y are not zero.",
+        "answer": {
+          "polynomial": "4x^6y^3"
+        },
+        "wrong": [
+          "4x^3y^3",
+          "18x^6y^3",
+          "4x^12y^7"
+        ],
+        "hint": "Divide the numbers. Then subtract the exponents of the same variable.",
+        "explanation": "24 ÷ 6 = 4. For x, 9 − 3 = 6. For y, 5 − 2 = 3. The answer is 4x⁶y³."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.10.2.divide-powers-with-the-same-base",
+        "question": "A rectangle has an area of 35a⁷b⁴ square centimeters. Its width is 5a²b centimeters. The variables a and b are positive. Find the length in centimeters. Enter an expression.",
+        "answer": {
+          "polynomial": "7a^5b^3"
+        },
+        "wrong": [
+          "7a^9b^5",
+          "30a^5b^3",
+          "7a^5b^4"
+        ],
+        "hint": "Length equals area divided by width. Remember that b is b¹.",
+        "explanation": "35 ÷ 5 = 7. For a, 7 − 2 = 5. For b, 4 − 1 = 3. The length is 7a⁵b³."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.10.2.raise-a-quotient-to-a-power",
+        "question": "Find (2/5)³. Enter a fraction.",
+        "answer": "8/125",
+        "answerFormat": "exactValue",
+        "wrong": [
+          "8/5",
+          "6/15",
+          "2/125"
+        ],
+        "hint": "Raise the numerator to the third power. Raise the denominator to the third power too.",
+        "explanation": "2³ = 8 and 5³ = 125. The answer is 8/125."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.10.2.raise-a-quotient-to-a-power",
+        "question": "Simplify (4x³/(3y²))². The variable y is not zero.",
+        "options": [
+          "16x⁵/(9y⁴)",
+          "4x⁶/(3y⁴)",
+          "8x⁶/(6y⁴)",
+          "16x⁶/(9y⁴)"
+        ],
+        "answer": "16x⁶/(9y⁴)",
+        "hint": "Square every factor in the numerator and in the denominator, also the numbers.",
+        "explanation": "The numerator is 4² × x⁶ = 16x⁶. The denominator is 3² × y⁴ = 9y⁴. The answer is 16x⁶/(9y⁴)."
+      }
+    ]
+  },
+  "module-10-lesson-3": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.10.2.rewrite-expressions-with-negative-exponents-using-positive-e",
+        "question": "Write 7⁻² as a fraction with no exponent.",
+        "answer": "1/49",
+        "answerFormat": "exactValue",
+        "wrong": [
+          "-49",
+          "-1/49",
+          "1/14"
+        ],
+        "hint": "A negative exponent means 1 divided by the power with the positive exponent.",
+        "explanation": "7⁻² = 1/7² = 1/49. A negative exponent does not make the number negative. The answer is 1/49."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.10.2.rewrite-expressions-with-negative-exponents-using-positive-e",
+        "question": "Write 5a⁻³b² with positive exponents only. The variable a is not zero.",
+        "options": [
+          "b²/(5a³)",
+          "5b²/a³",
+          "5/(a³b²)",
+          "−5a³b²"
+        ],
+        "answer": "5b²/a³",
+        "hint": "Look at which factor has the negative exponent. Only this factor moves to the denominator.",
+        "explanation": "Only a has a negative exponent, and a⁻³ = 1/a³. The factors 5 and b² stay in the numerator. The answer is 5b²/a³."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.10.2.rewrite-expressions-with-negative-exponents-using-positive-e",
+        "question": "Simplify (12m²n⁻³) ÷ (4m⁻⁴n⁻⁵). The variables m and n are not zero. Enter an expression with positive exponents only.",
+        "answer": {
+          "polynomial": "3m^6n^2"
+        },
+        "wrong": [
+          "3m^2n^8",
+          "8m^6n^2",
+          "3m^2n^2"
+        ],
+        "hint": "Subtract the exponents of the same variable. Remember that subtracting a negative number is the same as adding.",
+        "explanation": "12 ÷ 4 = 3. For m, 2 − (−4) = 6. For n, −3 − (−5) = 2. The answer is 3m⁶n²."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.10.2.rewrite-expressions-with-negative-exponents-using-positive-e",
+        "question": "A hill is 10³ meters high. A grain of dust is 10⁻⁵ meters wide. The height of the hill is 10ⁿ times the width of the dust. Find n.",
+        "answer": 8,
+        "wrong": [
+          "-2",
+          "2",
+          "-8"
+        ],
+        "hint": "Divide 10³ by 10⁻⁵. Division by 10⁻⁵ is the same as multiplication by 10⁵.",
+        "explanation": "10³ ÷ 10⁻⁵ = 10³ × 10⁵ = 10⁸. Also, 3 − (−5) = 8. The answer is 8."
+      }
+    ]
+  },
+  "module-10-lesson-4": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.10.4.simplify-expressions-in-exponential-or-radical-form",
+        "question": "For x ≥ 0, the fourth root of x³ is equal to xⁿ. Find n. Enter a fraction.",
+        "answer": "3/4",
+        "answerFormat": "exactValue",
+        "wrong": [
+          "4/3",
+          "12",
+          "1/4"
+        ],
+        "hint": "The power inside the root is the numerator. The index of the root is the denominator.",
+        "explanation": "The nth root of a power gives a fraction exponent. The power is 3 and the root is 4. Thus n = 3/4."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.10.4.simplify-expressions-in-exponential-or-radical-form",
+        "question": "Which expression is the radical form of 7x^(2/5)?",
+        "options": [
+          "⁵√(7x²)",
+          "7 · √(x⁵)",
+          "7 · ⁵√(x²)",
+          "⁵√((7x)²)"
+        ],
+        "answer": "7 · ⁵√(x²)",
+        "hint": "The exponent belongs only to x. The denominator of the exponent is the index of the root.",
+        "explanation": "In 2/5, the numerator 2 is the power, and the denominator 5 is the index of the root. The factor 7 has no fraction exponent, so it stays outside the root. The answer is 7 · ⁵√(x²)."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.10.4.solve-problems-with-rational-exponents",
+        "question": "Find the value of 4^(5/2).",
+        "answer": 32,
+        "wrong": [
+          "10",
+          "20",
+          "1024"
+        ],
+        "hint": "Find the square root of 4 first. Then raise the result to the fifth power.",
+        "explanation": "The square root of 4 is 2 because 2² = 4. Then 2⁵ = 32. The answer is 32."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.10.4.solve-problems-with-rational-exponents",
+        "question": "A model gives the energy that an animal needs each day. The rule is E = 70w^(3/4), where w is the mass in kilograms and E is the energy in Calories. Find E for an animal with a mass of 81 kilograms.",
+        "answer": 1890,
+        "wrong": [
+          "4252.5",
+          "210"
+        ],
+        "hint": "Find 81^(3/4) first. Use the fourth root of 81. Multiply by 70 at the end.",
+        "explanation": "The fourth root of 81 is 3, and 3³ = 27. Then E = 70 × 27 = 1,890 Calories."
+      }
+    ]
+  },
+  "module-10-lesson-5": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.10.5.simplify-radical-expressions",
+        "question": "Write √180 in the simplest form a√5. Find a.",
+        "answer": 6,
+        "wrong": [
+          "36",
+          "18"
+        ],
+        "hint": "Divide 180 by 5. Is the result a perfect square?",
+        "explanation": "180 = 36 × 5. Then √180 = √36 × √5 = 6√5. Thus a = 6."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.10.5.simplify-radical-expressions",
+        "question": "Simplify √(45/16).",
+        "options": [
+          "9√5/4",
+          "3√5/4",
+          "3√5/16",
+          "5√3/4"
+        ],
+        "answer": "3√5/4",
+        "hint": "Take the square root of the numerator and of the denominator. Then find a perfect square factor of 45.",
+        "explanation": "√(45/16) = √45/√16. The denominator is 4. The numerator is √(9 × 5) = 3√5. The answer is 3√5/4."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.10.5.simplify-radical-expressions",
+        "question": "The cube root of 250 can be written as a times the cube root of 2. Find a.",
+        "answer": 5,
+        "wrong": [
+          "125",
+          "25"
+        ],
+        "hint": "Divide 250 by 2. Then find the cube root of the result.",
+        "explanation": "250 = 125 × 2. The cube root of 125 is 5 because 5³ = 125. Thus the cube root of 250 is 5 times the cube root of 2. The answer is 5."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.10.5.simplify-radical-expressions",
+        "question": "A rectangle has a length of √21 meters and a width of √6 meters. Its area in square meters can be written in the simplest form a√14. Find a.",
+        "answer": 3,
+        "wrong": [
+          "9",
+          "126"
+        ],
+        "hint": "Multiply the numbers under the square root signs. Then find the greatest perfect square factor.",
+        "explanation": "The area is √21 × √6 = √126. Since 126 = 9 × 14, √126 = √9 × √14 = 3√14. Thus a = 3."
+      }
+    ]
+  },
+  "module-10-lesson-6": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.10.4.simplify-and-perform-operations-with-radical-expressions",
+        "question": "Simplify 7√3 + 5√3 − 2√3. Write one radical term in simplest form.",
+        "answer": [
+          "10√3",
+          "10√(3)",
+          "10sqrt(3)",
+          "10sqrt3",
+          "10*√3",
+          "10*√(3)",
+          "10*sqrt(3)",
+          "10*sqrt3",
+          "10·√3",
+          "10·√(3)",
+          "10·sqrt(3)",
+          "10·sqrt3"
+        ],
+        "wrong": [
+          "7√3+5√3-2√3",
+          "14√3",
+          "10√9",
+          "10"
+        ],
+        "hint": "All the terms have √3. Add and subtract the numbers in front. Keep √3.",
+        "explanation": "7 + 5 − 2 = 10. The radical √3 stays the same. The answer is 10√3."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.10.4.simplify-and-perform-operations-with-radical-expressions",
+        "question": "Simplify √75 − √12. Write one radical term in simplest form.",
+        "answer": [
+          "3√3",
+          "3√(3)",
+          "3sqrt(3)",
+          "3sqrt3",
+          "3*√3",
+          "3*√(3)",
+          "3*sqrt(3)",
+          "3*sqrt3",
+          "3·√3",
+          "3·√(3)",
+          "3·sqrt(3)",
+          "3·sqrt3"
+        ],
+        "wrong": [
+          "√75-√12",
+          "5√3-2√3",
+          "√63",
+          "7√3",
+          "3"
+        ],
+        "hint": "Simplify each square root first. Find a perfect square factor of 75 and of 12.",
+        "explanation": "√75 = √(25 × 3) = 5√3 and √12 = √(4 × 3) = 2√3. Then 5√3 − 2√3 = 3√3."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.10.4.simplify-and-perform-operations-with-radical-expressions",
+        "question": "Multiply and simplify √3(√6 + 2√3).",
+        "options": [
+          "3√2 + 2√3",
+          "9√2",
+          "3√2 + 18",
+          "3√2 + 6"
+        ],
+        "answer": "3√2 + 6",
+        "hint": "Multiply √3 by each term in the parentheses. Then simplify each product.",
+        "explanation": "√3 × √6 = √18 = 3√2. Also, √3 × 2√3 = 2 × 3 = 6. These terms are not like radicals, so they stay separate. The answer is 3√2 + 6."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.10.4.simplify-and-perform-operations-with-radical-expressions",
+        "question": "A rectangle has a length of √50 centimeters and a width of √8 centimeters. Find its exact perimeter in centimeters. Write one radical term in simplest form.",
+        "answer": [
+          "14√2",
+          "14√(2)",
+          "14sqrt(2)",
+          "14sqrt2",
+          "14*√2",
+          "14*√(2)",
+          "14*sqrt(2)",
+          "14*sqrt2",
+          "14·√2",
+          "14·√(2)",
+          "14·sqrt(2)",
+          "14·sqrt2"
+        ],
+        "wrong": [
+          "2√50+2√8",
+          "10√2+4√2",
+          "7√2",
+          "2√58",
+          "20"
+        ],
+        "hint": "Simplify √50 and √8 first. The perimeter is 2 times the length plus 2 times the width.",
+        "explanation": "√50 = 5√2 and √8 = 2√2. The length plus the width is 7√2. The perimeter is 2 × 7√2 = 14√2 centimeters."
+      }
+    ]
+  },
+  "module-10-lesson-7": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.10.7.source-objective-1",
+        "question": "Solve 2^(3x − 1) = 32. Enter the value of x.",
+        "answer": 2,
+        "wrong": [
+          "5",
+          "11"
+        ],
+        "hint": "Write 32 as a power of 2. Then set the exponents equal.",
+        "explanation": "32 = 2⁵, so 3x − 1 = 5. Then 3x = 6 and x = 2. Check: 2⁵ = 32."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.10.7.source-objective-1",
+        "question": "Solve 9^(x + 1) = 27^(x − 1). Enter the value of x.",
+        "answer": 5,
+        "wrong": [
+          "2",
+          "1"
+        ],
+        "hint": "Write 9 and 27 as powers of 3. Multiply the full exponent on each side.",
+        "explanation": "9 = 3² and 27 = 3³. Then 2(x + 1) = 3(x − 1), so 2x + 2 = 3x − 3 and x = 5. Check: 9⁶ and 27⁴ are both 3¹²."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.10.7.source-objective-4",
+        "question": "A culture starts with 40 bacteria. The number of bacteria triples every hour, so N = 40 × 3^t after t hours. After how many hours are there 3,240 bacteria?",
+        "answer": 4,
+        "wrong": [
+          "27",
+          "81"
+        ],
+        "hint": "Divide 3,240 by 40. Then write the result as a power of 3.",
+        "explanation": "3,240 ÷ 40 = 81. Then 3^t = 81 = 3⁴, so t = 4 hours."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.10.7.source-objective-4",
+        "question": "A sample has a mass of 640 grams. Half of the mass is lost every 5 years, so M = 640 × (1/2)^(t/5) after t years. After how many years is the mass 40 grams?",
+        "answer": 20,
+        "wrong": [
+          "4",
+          "16"
+        ],
+        "hint": "Divide 40 by 640. Write the result as a power of 1/2. Then compare the exponents.",
+        "explanation": "40 ÷ 640 = 1/16 = (1/2)⁴. Then t/5 = 4, so t = 20 years. Check: 640, 320, 160, 80 and 40 are four halvings, and each takes 5 years."
+      }
+    ]
+  }
+}

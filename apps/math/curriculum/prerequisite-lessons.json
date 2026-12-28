@@ -552,12 +552,6 @@
     "target": true
   },
   {
-    "code": "IM2.12.4",
-    "course": "im2",
-    "slug": "module-12-lesson-4",
-    "target": false
-  },
-  {
     "code": "IM2.12.5",
     "course": "im2",
     "slug": "module-12-lesson-5",

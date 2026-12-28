@@ -1,0 +1,378 @@
+{
+  "module-8-lesson-1": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.8.1.identify-exponential-behavior-from-data-using-common-ratios",
+        "question": "Each list gives the values of y for x = 0, 1, 2, 3. Which list shows an exponential function?",
+        "options": [
+          "5, 15, 25, 35",
+          "5, 6, 9, 14",
+          "5, 15, 45, 135",
+          "5, 10, 30, 120"
+        ],
+        "answer": "5, 15, 45, 135",
+        "hint": "Divide each value by the value before it. Look for a ratio that stays the same.",
+        "explanation": "15 ÷ 5 = 3, 45 ÷ 15 = 3 and 135 ÷ 45 = 3. The ratio is always 3. The list 5, 15, 45, 135 is exponential."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.8.1.identify-exponential-behavior-from-data-using-common-ratios",
+        "question": "A phone is worth $800 when it is new. It is worth $600 after 1 year, $450 after 2 years and $337.50 after 3 years. What is the common ratio?",
+        "answer": 0.75,
+        "alsoCorrect": [
+          "3/4"
+        ],
+        "wrong": [
+          "-200",
+          "4/3",
+          "0.25"
+        ],
+        "hint": "Divide the value after 1 year by the value when the phone is new.",
+        "explanation": "600 ÷ 800 = 0.75, 450 ÷ 600 = 0.75 and 337.5 ÷ 450 = 0.75. The common ratio is 0.75."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.8.1.determine-the-domain-and-range-of-an-exponential-function",
+        "question": "What is the range of the function y = −5(3)^x?",
+        "options": [
+          "y > 0",
+          "y < 0",
+          "y < −5",
+          "All real numbers"
+        ],
+        "answer": "y < 0",
+        "hint": "The power 3^x is always positive. Think about the sign after you multiply by −5.",
+        "explanation": "3^x is positive for every x. A positive number times −5 is negative. The values come near 0 but never reach it. The range is y < 0."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.8.1.determine-the-domain-and-range-of-an-exponential-function",
+        "question": "What is the range of the function y = 2^x + 6? Enter an inequality, such as y < 1.",
+        "answer": [
+          "y>6",
+          "6<y"
+        ],
+        "wrong": [
+          "y>0",
+          "y>=6",
+          "y<6",
+          "y>7"
+        ],
+        "hint": "Find the horizontal asymptote first. Then decide if the graph is above it or below it.",
+        "explanation": "2^x is always greater than 0. So 2^x + 6 is always greater than 6. The asymptote is y = 6. The range is y > 6."
+      }
+    ]
+  },
+  "module-8-lesson-2": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.8.2.describe-transformations-of-exponential-functions-verbally-a",
+        "question": "Let f(x) = 6^x and g(x) = 6^(x − 4) + 9. How does the graph of f move to make the graph of g?",
+        "options": [
+          "Left 4 units and up 9 units",
+          "Right 9 units and up 4 units",
+          "Right 4 units and down 9 units",
+          "Right 4 units and up 9 units"
+        ],
+        "answer": "Right 4 units and up 9 units",
+        "hint": "The number in the exponent moves the graph left or right. The number added at the end moves it up or down.",
+        "explanation": "The exponent x − 4 moves the graph right 4 units. The + 9 moves the graph up 9 units."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.8.2.describe-transformations-of-exponential-functions-verbally-a",
+        "question": "After x years, account A has f(x) = 150(1.02)^x dollars. Account B has g(x) = 600(1.02)^x dollars. The graph of g is a vertical stretch of the graph of f. What is the stretch factor?",
+        "answer": 4,
+        "wrong": [
+          "450",
+          "0.25",
+          "600"
+        ],
+        "hint": "Find the number that multiplies 150 to give 600.",
+        "explanation": "The base 1.02 is the same in both rules. 600 ÷ 150 = 4, so g(x) = 4 × f(x). The stretch factor is 4."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.8.2.write-a-transformed-exponential-equation-from-a-verbal-description",
+        "question": "Start with f(x) = 2^x. Shift the graph left 3 units and down 5 units. Which rule describes the new graph?",
+        "options": [
+          "g(x) = 2^(x − 3) − 5",
+          "g(x) = 2^(x + 3) − 5",
+          "g(x) = 2^(x − 5) + 3",
+          "g(x) = 2^(x + 3) + 5"
+        ],
+        "answer": "g(x) = 2^(x + 3) − 5",
+        "hint": "Use f(x − h) + k. A shift to the left has a negative h.",
+        "explanation": "For a shift left 3 units, h = −3. The exponent is x − (−3) = x + 3. For a shift down 5 units, subtract 5. The rule is g(x) = 2^(x + 3) − 5."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.8.2.write-a-transformed-exponential-equation-from-a-verbal-description",
+        "question": "Start with f(x) = 3^x. Stretch the graph vertically by a factor of 4. Next, reflect it across the x-axis. Then shift it up 7 units. The new rule is g(x) = a(3)^x + k. Find (a, k). Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(-4,7)",
+          "-4,7"
+        ],
+        "wrong": [
+          "(4,7)",
+          "(-4,-7)",
+          "(7,-4)"
+        ],
+        "hint": "The stretch and the reflection change a. The last shift gives k.",
+        "explanation": "The stretch gives 4(3)^x. The reflection across the x-axis changes the sign: −4(3)^x. The shift up adds 7: g(x) = −4(3)^x + 7. So a = −4 and k = 7. The answer is (−4, 7)."
+      }
+    ]
+  },
+  "module-8-lesson-3": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.8.3.write-an-exponential-function-given-two-points-on-its-graph",
+        "question": "The graph of f(x) = a(b)^x contains the points (0, 6) and (1, 30). Find (a, b). Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(6,5)",
+          "6,5"
+        ],
+        "wrong": [
+          "(5,6)",
+          "(6,24)",
+          "(6,30)"
+        ],
+        "hint": "At x = 0, the value of the function is a. Then find the factor for one step.",
+        "explanation": "f(0) = a, so a = 6. From x = 0 to x = 1, the factor is 30 ÷ 6 = 5, so b = 5. The rule is f(x) = 6(5)^x. The answer is (6, 5)."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.8.3.write-an-exponential-function-given-two-points-on-its-graph",
+        "question": "The graph of f(x) = a(b)^x contains the points (2, 36) and (4, 324). The base b is positive. Find (a, b). Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(4,3)",
+          "4,3"
+        ],
+        "wrong": [
+          "(3,4)",
+          "(4,9)",
+          "(12,3)",
+          "(36,3)"
+        ],
+        "hint": "From x = 2 to x = 4 there are two steps. Divide the y-values to find b².",
+        "explanation": "b² = 324 ÷ 36 = 9, so b = 3. Then 36 = a(3²) = 9a, so a = 4. The rule is f(x) = 4(3)^x. The answer is (4, 3)."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.8.3.apply-the-compound-interest-formula-to-investment-and-deprec",
+        "question": "You put $2,000 in an account. The annual interest rate is 6%, compounded quarterly (4 times each year). Which expression gives the balance after 5 years, in dollars?",
+        "options": [
+          "2000(1.015)^20",
+          "2000(1.06)^5",
+          "2000(1.015)^5",
+          "2000(1.06)^20"
+        ],
+        "answer": "2000(1.015)^20",
+        "hint": "Divide the annual rate by 4. Multiply the number of years by 4.",
+        "explanation": "The rate for each quarter is 0.06 ÷ 4 = 0.015. There are 4 × 5 = 20 quarters. The balance is 2000(1.015)^20."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.8.3.apply-the-compound-interest-formula-to-investment-and-deprec",
+        "question": "You put $5,000 in an account. The annual interest rate is 10%, compounded 2 times each year. What is the balance after 2 years, in dollars? Round to the nearest cent.",
+        "answer": {
+          "value": 6077.53,
+          "tolerance": 0.005
+        },
+        "wrong": [
+          "6050",
+          "5512.50",
+          "7320.50",
+          "6000"
+        ],
+        "hint": "Find the rate for each half-year. Then count the half-years in 2 years.",
+        "explanation": "The rate for each half-year is 0.10 ÷ 2 = 0.05. There are 2 × 2 = 4 half-years. The balance is 5000(1.05)^4 = 6077.53125. The answer is 6077.53."
+      }
+    ]
+  },
+  "module-8-lesson-4": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.8.4.rewrite-exponential-functions-so-rates-share-the-same-time-u",
+        "question": "The rule P(t) = 400(1.1)^(2t) gives a population after t years. Write the rule as P(t) = 400(b)^t. What is b?",
+        "answer": 1.21,
+        "wrong": [
+          "2.2",
+          "1.2",
+          "1.1"
+        ],
+        "hint": "Use (1.1)^(2t) = ((1.1)²)^t.",
+        "explanation": "(1.1)^(2t) = ((1.1)²)^t. Then 1.1 × 1.1 = 1.21. So P(t) = 400(1.21)^t and b = 1.21."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.8.4.rewrite-exponential-functions-so-rates-share-the-same-time-u",
+        "question": "The rule V(t) = 500(0.729)^t gives the value of a machine after t years. Divide each year into 3 equal periods. Write the rule as V(t) = 500(b)^(3t). What is b?",
+        "answer": 0.9,
+        "wrong": [
+          "0.243",
+          "0.91",
+          "2.187"
+        ],
+        "hint": "The factor b works 3 times in one year. So b³ = 0.729.",
+        "explanation": "b³ must equal 0.729. Since 0.9 × 0.9 × 0.9 = 0.729, b = 0.9. The rule is V(t) = 500(0.9)^(3t)."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.8.4.determine-an-effective-percent-rate-for-a-specified-time-interval",
+        "question": "The number of users of an app grows by 10% every quarter. There are 4 quarters in one year. What is the growth rate for one year, as a percent? Do not round.",
+        "answer": 46.41,
+        "answerFormat": "percent",
+        "wrong": [
+          "40",
+          "146.41",
+          "0.4641"
+        ],
+        "hint": "The growth factor for one quarter is 1.1. Use it 4 times. Then subtract 1.",
+        "explanation": "The factor for one year is (1.1)^4 = 1.4641. Subtract 1 to get 0.4641. The growth rate for one year is 46.41%."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.8.4.determine-an-effective-percent-rate-for-a-specified-time-interval",
+        "question": "The amount of a medicine in the body decreases by 20% every hour. What percent of the medicine leaves the body in 3 hours? Do not round.",
+        "answer": 48.8,
+        "answerFormat": "percent",
+        "wrong": [
+          "60",
+          "51.2",
+          "0.8"
+        ],
+        "hint": "Each hour, 80% stays in the body. Find the part that stays after 3 hours first.",
+        "explanation": "The factor for one hour is 1 − 0.2 = 0.8. After 3 hours, 0.8 × 0.8 × 0.8 = 0.512 stays. The part that leaves is 1 − 0.512 = 0.488, or 48.8%."
+      }
+    ]
+  },
+  "module-8-lesson-5": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.8.5.determine-whether-a-given-sequence-is-geometric-by-checking",
+        "question": "Which sequence is geometric?",
+        "options": [
+          "6, 12, 18, 24",
+          "250, 50, 10, 2",
+          "2, 4, 16, 256",
+          "1, 4, 9, 16"
+        ],
+        "answer": "250, 50, 10, 2",
+        "hint": "Divide each term by the term before it. All the ratios must be equal.",
+        "explanation": "50 ÷ 250 = 1/5, 10 ÷ 50 = 1/5 and 2 ÷ 10 = 1/5. The ratio is always 1/5. The sequence 250, 50, 10, 2 is geometric."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.8.5.determine-whether-a-given-sequence-is-geometric-by-checking",
+        "question": "The sequence 64, −48, 36, −27 is geometric. Check the ratio of each pair of terms. What is the common ratio?",
+        "answer": -0.75,
+        "alsoCorrect": [
+          "-3/4"
+        ],
+        "wrong": [
+          "0.75",
+          "-4/3",
+          "-112"
+        ],
+        "hint": "Divide the second term by the first term. Look at the signs.",
+        "explanation": "−48 ÷ 64 = −0.75, 36 ÷ (−48) = −0.75 and −27 ÷ 36 = −0.75. The common ratio is −0.75."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.8.5.evaluate-a-specified-term-of-a-geometric-sequence-with-an-explicit-formula",
+        "question": "A geometric sequence has first term 4 and common ratio 3. What is the 7th term?",
+        "answer": 2916,
+        "wrong": [
+          "8748",
+          "972",
+          "22",
+          "2985984"
+        ],
+        "hint": "Use a(n) = a(1) × r^(n − 1). For the 7th term, the exponent is 7 − 1.",
+        "explanation": "a(7) = 4 × 3^6 = 4 × 729 = 2916."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.8.5.evaluate-a-specified-term-of-a-geometric-sequence-with-an-explicit-formula",
+        "question": "A ball bounces many times. The first bounce is 162 centimeters high. Each new bounce is 2/3 as high as the bounce before it. How high is the 5th bounce, in centimeters?",
+        "answer": 32,
+        "wrong": [
+          "48",
+          "64/3",
+          "540"
+        ],
+        "hint": "The first bounce is term 1. Count how many times you multiply by 2/3 to get to term 5.",
+        "explanation": "a(5) = 162 × (2/3)^4 = 162 × 16/81 = 32. The heights are 162, 108, 72, 48 and 32 centimeters. The answer is 32."
+      }
+    ]
+  },
+  "module-8-lesson-6": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.8.6.find-the-first-several-terms-of-a-sequence-given-a-recursive",
+        "question": "A sequence has a(1) = 5 and a(n) = 3a(n − 1) − 4 for n ≥ 2. What is a(4)?",
+        "answer": 83,
+        "wrong": [
+          "29",
+          "245",
+          "135"
+        ],
+        "hint": "Find a(2) first. Then use a(2) to find a(3), and use a(3) to find a(4).",
+        "explanation": "a(2) = 3(5) − 4 = 11. a(3) = 3(11) − 4 = 29. a(4) = 3(29) − 4 = 83."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.8.6.find-the-first-several-terms-of-a-sequence-given-a-recursive",
+        "question": "At the start of hour 1, a tank holds 640 liters. Each hour, half of the water leaves and then 40 liters go in. So a(1) = 640 and a(n) = 0.5a(n − 1) + 40 for n ≥ 2. What is a(4), in liters?",
+        "answer": 150,
+        "wrong": [
+          "220",
+          "115",
+          "80"
+        ],
+        "hint": "Multiply the term before by 0.5. Then add 40. Do this 3 times.",
+        "explanation": "a(2) = 0.5(640) + 40 = 360. a(3) = 0.5(360) + 40 = 220. a(4) = 0.5(220) + 40 = 150."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.8.6.convert-between-recursive-and-explicit-formulas-for-arithmet",
+        "question": "A sequence has a(1) = 9 and a(n) = a(n − 1) + 6 for n ≥ 2. Write the explicit rule for a(n). Simplify it. Enter only the expression in n.",
+        "answer": {
+          "polynomial": "6n+3"
+        },
+        "alsoCorrect": [
+          "3+6n"
+        ],
+        "wrong": [
+          "6n+9",
+          "9n+6",
+          "15n",
+          "6n-3"
+        ],
+        "hint": "Use a(1) + (n − 1)d. Then use the Distributive Property and combine the numbers.",
+        "explanation": "The first term is 9 and the common difference is 6. a(n) = 9 + 6(n − 1) = 9 + 6n − 6 = 6n + 3."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.8.6.convert-between-recursive-and-explicit-formulas-for-arithmet",
+        "question": "A sequence has the explicit rule a(n) = 12(0.5)^(n − 1). Which recursive rule gives the same sequence for n ≥ 2?",
+        "options": [
+          "a(1) = 0.5 and a(n) = 12a(n − 1)",
+          "a(1) = 12 and a(n) = a(n − 1) + 0.5",
+          "a(1) = 6 and a(n) = 0.5a(n − 1)",
+          "a(1) = 12 and a(n) = 0.5a(n − 1)"
+        ],
+        "answer": "a(1) = 12 and a(n) = 0.5a(n − 1)",
+        "hint": "Find the first term. Then find the common ratio.",
+        "explanation": "At n = 1, a(1) = 12(0.5)^0 = 12. Each new term is 0.5 times the term before it. The rule is a(1) = 12 and a(n) = 0.5a(n − 1)."
+      }
+    ]
+  }
+}

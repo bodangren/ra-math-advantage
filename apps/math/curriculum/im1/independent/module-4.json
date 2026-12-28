@@ -1,0 +1,473 @@
+{
+  "module-4-lesson-1": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.4.1.graph-linear-equations-by-making-a-table-of-values-and-by-fi",
+        "question": "You make a table of values to graph y = −3x + 4. What is y when x = −2? Enter only the number.",
+        "answer": 10,
+        "wrong": [
+          "-2",
+          "-10",
+          "2"
+        ],
+        "hint": "Put −2 in parentheses. A negative number times a negative number is positive.",
+        "explanation": "y = −3(−2) + 4 = 6 + 4 = 10. The point (−2, 10) is on the line. The answer is 10."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.4.1.graph-linear-equations-by-making-a-table-of-values-and-by-fi",
+        "question": "What is the x-intercept of 5x − 4y = 20? Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(4,0)",
+          "4,0"
+        ],
+        "wrong": [
+          "(0,4)",
+          "(0,-5)",
+          "(4,-5)",
+          "(-5,0)"
+        ],
+        "hint": "The x-intercept is on the x-axis. Its y-coordinate is 0.",
+        "explanation": "Set y = 0: 5x − 4(0) = 20, so 5x = 20 and x = 4. The x-intercept is (4, 0)."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.4.1.interpret-intercepts-in-the-context-of-real-world-situations",
+        "question": "The equation y = 24 − 1.5x gives the height of a candle, in centimeters, after it burns for x hours. After how many hours does the candle have no height left?",
+        "answer": 16,
+        "wrong": [
+          "24",
+          "22.5",
+          "36"
+        ],
+        "hint": "The candle has no height left when y = 0. This is at the x-intercept.",
+        "explanation": "0 = 24 − 1.5x, so 1.5x = 24 and x = 16. The x-intercept is (16, 0). The answer is 16."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.4.1.interpret-intercepts-in-the-context-of-real-world-situations",
+        "question": "The equation y = 20x + 45 gives the cost, in dollars, to rent a bike for x days. What does the y-intercept mean?",
+        "options": [
+          "There is a fixed cost of $45 before any days are added.",
+          "Each day costs $45.",
+          "The bike is free after 45 days.",
+          "The cost for 20 days is $45."
+        ],
+        "answer": "There is a fixed cost of $45 before any days are added.",
+        "hint": "At the y-intercept, x = 0. What is the cost for 0 days?",
+        "explanation": "When x = 0, y = 20(0) + 45 = 45. The y-intercept is (0, 45). It means that there is a fixed cost of $45 before any days are added."
+      }
+    ]
+  },
+  "module-4-lesson-2": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.4.2.calculate-the-rate-of-change-from-tables-graphs-and-real-wor",
+        "question": "Find the slope of the line through (−3, −2) and (1, 8). Enter a fraction or a decimal. Do not enter a mixed number.",
+        "answer": "5/2",
+        "answerFormat": "exactValue",
+        "alsoCorrect": [
+          "2.5",
+          "10/4"
+        ],
+        "wrong": [
+          "2/5",
+          "-5/2",
+          "-5"
+        ],
+        "hint": "Divide the change in y by the change in x. Be careful when you subtract a negative number.",
+        "explanation": "The change in y is 8 − (−2) = 10. The change in x is 1 − (−3) = 4. The slope is 10/4 = 5/2. The answer is 5/2."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.4.2.calculate-the-rate-of-change-from-tables-graphs-and-real-wor",
+        "question": "A printer has printed 35 pages after 2 minutes, 56 pages after 5 minutes and 84 pages after 9 minutes. What is the rate of change, in pages per minute?",
+        "answer": 7,
+        "wrong": [
+          "21",
+          "1/7",
+          "17.5"
+        ],
+        "hint": "Use two times. Divide the change in pages by the change in minutes.",
+        "explanation": "From 2 to 5 minutes, the change is (56 − 35)/(5 − 2) = 21/3 = 7. From 5 to 9 minutes, it is (84 − 56)/(9 − 5) = 28/4 = 7. The answer is 7."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.4.2.interpret-slope-and-rate-of-change-in-real-world-contexts-in",
+        "question": "A road goes up 18 meters over a horizontal distance of 300 meters. The grade of a road is its slope as a percent. What is the grade of this road, in percent?",
+        "answer": 6,
+        "answerFormat": "percent",
+        "wrong": [
+          "0.06",
+          "18",
+          "1667%"
+        ],
+        "hint": "Divide the rise by the run. Then write the result as a percent.",
+        "explanation": "The slope is 18/300 = 0.06. As a percent, 0.06 = 6%. The answer is 6."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.4.2.interpret-slope-and-rate-of-change-in-real-world-contexts-in",
+        "question": "A line shows the elevation of a diver, in meters, after x minutes. Sea level is 0. The line goes through (1, −6) and (4, −18). What does the slope mean?",
+        "options": [
+          "The diver goes down 12 meters each minute.",
+          "The diver goes up 4 meters each minute.",
+          "The diver goes down 1 meter every 4 minutes.",
+          "The diver goes down 4 meters each minute."
+        ],
+        "answer": "The diver goes down 4 meters each minute.",
+        "hint": "Divide the change in elevation by the change in minutes. Then look at the sign.",
+        "explanation": "The slope is (−18 − (−6))/(4 − 1) = −12/3 = −4. The elevation changes by −4 meters each minute. The diver goes down 4 meters each minute."
+      }
+    ]
+  },
+  "module-4-lesson-3": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.4.3.write-linear-equations-in-slope-intercept-form-given-the-slo",
+        "question": "Write the equation of the line with slope −4 and y-intercept 9. Use the form y = mx + b.",
+        "answer": [
+          "y=-4x+9"
+        ],
+        "alsoCorrect": [
+          "y = −4x + 9",
+          "y=9-4x"
+        ],
+        "wrong": [
+          "y=9x-4",
+          "y=4x+9",
+          "y=-4x-9"
+        ],
+        "hint": "The slope takes the place of m. The y-intercept takes the place of b.",
+        "explanation": "In y = mx + b, m = −4 and b = 9. The equation is y = −4x + 9."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.4.3.write-linear-equations-in-slope-intercept-form-given-the-slo",
+        "question": "Write 6x − 2y = 10 in the form y = mx + b.",
+        "answer": [
+          "y=3x-5"
+        ],
+        "alsoCorrect": [
+          "y = 3x − 5",
+          "y=-5+3x"
+        ],
+        "wrong": [
+          "y=3x+5",
+          "y=-3x-5",
+          "y=-3x+5",
+          "y=6x-10"
+        ],
+        "hint": "Subtract 6x from both sides. Then divide every term by −2.",
+        "explanation": "Subtract 6x: −2y = −6x + 10. Divide every term by −2: y = 3x − 5. The answer is y = 3x − 5."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.4.3.model-contexts-with-slope-intercept-equations-and-interpret-parameters",
+        "question": "A tank has 500 liters of water. It loses 20 liters each hour. Let y be the liters of water after x hours. Write an equation in the form y = mx + b.",
+        "answer": [
+          "y=-20x+500"
+        ],
+        "alsoCorrect": [
+          "y = 500 − 20x"
+        ],
+        "wrong": [
+          "y=20x+500",
+          "y=500x-20",
+          "y=480x"
+        ],
+        "hint": "The amount at the start is b. The change each hour is m. Is the change positive or negative?",
+        "explanation": "The tank starts with 500 liters, so b = 500. It loses 20 liters each hour, so m = −20. The equation is y = −20x + 500."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.4.3.model-contexts-with-slope-intercept-equations-and-interpret-parameters",
+        "question": "The equation y = 0.5x + 12 gives the height of a plant, in centimeters, after x days. What does the 0.5 mean?",
+        "options": [
+          "The plant is 0.5 cm tall at the start.",
+          "The plant grows 0.5 cm each day.",
+          "The plant grows 12 cm each day.",
+          "The plant is 12 cm tall after 0.5 days."
+        ],
+        "answer": "The plant grows 0.5 cm each day.",
+        "hint": "The number 0.5 multiplies x. It is the slope.",
+        "explanation": "The slope is 0.5. It is the change in height for each day. The plant grows 0.5 cm each day. The 12 is the height at the start, in centimeters."
+      }
+    ]
+  },
+  "module-4-lesson-4": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.4.4.describe-translations-dilations-and-reflections-of-linear-fu",
+        "question": "The parent function is f(x) = x. How do you move its graph to get the graph of g(x) = (x − 6)?",
+        "options": [
+          "Move it 6 units left.",
+          "Move it 6 units up.",
+          "Move it 6 units right.",
+          "Make it 6 times as steep."
+        ],
+        "answer": "Move it 6 units right.",
+        "hint": "The graph of f crosses the x-axis at 0. Where does the graph of g cross the x-axis?",
+        "explanation": "g(x) = f(x − 6). The graph of f crosses the x-axis at 0. The graph of g crosses it at 6. The graph moves 6 units right."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.4.4.describe-translations-dilations-and-reflections-of-linear-fu",
+        "question": "The parent function is f(x) = x. How is the graph of g(x) = −(1/4)(x) related to the graph of f?",
+        "options": [
+          "It is reflected across the x-axis and vertically compressed by a factor of 1/4.",
+          "It is reflected across the x-axis and vertically stretched by a factor of 4.",
+          "It is vertically compressed by a factor of 1/4, with no reflection.",
+          "It is translated 1/4 unit down."
+        ],
+        "answer": "It is reflected across the x-axis and vertically compressed by a factor of 1/4.",
+        "hint": "The negative sign shows one change. The number 1/4 shows another change. Is 1/4 more or less than 1?",
+        "explanation": "The negative sign reflects the graph across the x-axis. The factor 1/4 is between 0 and 1, so it compresses the graph vertically. The graph is reflected across the x-axis and vertically compressed by a factor of 1/4."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.4.4.write-transformed-linear-functions-from-verbal-descriptions",
+        "question": "Start with f(x) = x. Stretch the graph vertically by a factor of 3. Then move it 5 units down. Write the new rule in the form y = mx + b.",
+        "answer": [
+          "y=3x-5"
+        ],
+        "alsoCorrect": [
+          "y = 3x − 5",
+          "3x-5"
+        ],
+        "wrong": [
+          "y=3x-15",
+          "y=3x+5",
+          "y=-5x+3",
+          "y=1/3x-5"
+        ],
+        "hint": "Multiply the function by 3 first. Then subtract 5 from the result.",
+        "explanation": "The stretch gives y = 3x. The move down subtracts 5. The rule is y = 3x − 5."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.4.4.write-transformed-linear-functions-from-verbal-descriptions",
+        "question": "The price, in dollars, to rent a boat for x hours is f(x) = 6x + 4. The company doubles every price. Write the new rule in the form y = mx + b.",
+        "answer": [
+          "y=12x+8"
+        ],
+        "alsoCorrect": [
+          "y = 8 + 12x",
+          "12x+8"
+        ],
+        "wrong": [
+          "y=12x+4",
+          "y=6x+8",
+          "y=6x+6"
+        ],
+        "hint": "Multiply the whole rule by 2, not only one part of it.",
+        "explanation": "The new rule is 2 × f(x) = 2(6x + 4) = 12x + 8. This is a vertical stretch by a factor of 2. The answer is y = 12x + 8."
+      }
+    ]
+  },
+  "module-4-lesson-5": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.4.5.determine-whether-a-given-sequence-is-arithmetic-and-justify",
+        "question": "Which sequence is arithmetic?",
+        "options": [
+          "3, 6, 12, 24, ...",
+          "20, 14, 8, 2, ...",
+          "1, 4, 9, 16, ...",
+          "5, 7, 10, 14, ..."
+        ],
+        "answer": "20, 14, 8, 2, ...",
+        "hint": "Subtract each term from the next term. The differences must all be equal.",
+        "explanation": "In 20, 14, 8, 2, each difference is −6. The differences are equal, so the sequence is arithmetic. In each other sequence the differences change. The answer is 20, 14, 8, 2, ..."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.4.5.determine-whether-a-given-sequence-is-arithmetic-and-justify",
+        "question": "Check that the sequence 7, 2.5, −2, −6.5, ... is arithmetic. What is the common difference? Enter only the number.",
+        "answer": -4.5,
+        "alsoCorrect": [
+          "−4.5",
+          "-9/2"
+        ],
+        "wrong": [
+          "4.5",
+          "9.5",
+          "-5.5"
+        ],
+        "hint": "Subtract the first term from the second term. Then check the other pairs.",
+        "explanation": "2.5 − 7 = −4.5. Then −2 − 2.5 = −4.5, and −6.5 − (−2) = −4.5. All the differences are equal. The answer is −4.5."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.4.5.write-an-explicit-equation-for-an-arithmetic-sequence",
+        "question": "An arithmetic sequence is 8, 15, 22, 29, ... Write an expression for term n. Enter only the simplified expression.",
+        "answer": {
+          "polynomial": "7n+1"
+        },
+        "alsoCorrect": [
+          "1 + 7n"
+        ],
+        "wrong": [
+          "7n+8",
+          "8n+7",
+          "n+7"
+        ],
+        "hint": "Use the first term plus (n − 1) times the common difference. Then simplify.",
+        "explanation": "The first term is 8 and the common difference is 7. Term n is 8 + (n − 1)(7) = 8 + 7n − 7 = 7n + 1. Check: for n = 1, the value is 8."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.4.5.write-an-explicit-equation-for-an-arithmetic-sequence",
+        "question": "A worker makes a stack of boxes. Row 1 has 40 boxes. Each new row has 3 fewer boxes than the row before it. Write an expression for the number of boxes in row n. Enter only the simplified expression.",
+        "answer": {
+          "polynomial": "-3n+43"
+        },
+        "alsoCorrect": [
+          "43 − 3n"
+        ],
+        "wrong": [
+          "40-3n",
+          "3n+37",
+          "37-3n",
+          "43n-3"
+        ],
+        "hint": "Row n is n − 1 rows after row 1. The number of boxes goes down.",
+        "explanation": "The first term is 40 and the common difference is −3. Row n has 40 + (n − 1)(−3) = 40 − 3n + 3 = 43 − 3n boxes. Check: row 1 has 43 − 3 = 40 boxes."
+      }
+    ]
+  },
+  "module-4-lesson-6": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.4.6.graph-piecewise-defined-functions-and-step-functions-greates",
+        "question": "A function has two rules. f(x) = 2x + 1 if x < 4. f(x) = 15 − x if x ≥ 4. Its graph has an open circle and a closed circle at x = 4. What is the y-coordinate of the closed circle? Enter only the number.",
+        "answer": 11,
+        "wrong": [
+          "9",
+          "19",
+          "4"
+        ],
+        "hint": "The closed circle shows the value of f(4). Which rule includes x = 4?",
+        "explanation": "The rule for x ≥ 4 includes 4. So f(4) = 15 − 4 = 11. The closed circle is at (4, 11). The other rule gives the open circle at (4, 9). The answer is 11."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.4.6.graph-piecewise-defined-functions-and-step-functions-greates",
+        "question": "In f(x) = 2⌊x⌋, the symbol ⌊x⌋ means the greatest integer that is less than or equal to x. What is the range of f?",
+        "options": [
+          "All real numbers",
+          "All integers",
+          "All real numbers that are 0 or more",
+          "All even integers"
+        ],
+        "answer": "All even integers",
+        "hint": "First list some values of ⌊x⌋. What type of number is it? Then multiply by 2.",
+        "explanation": "⌊x⌋ is always an integer, and it can be any integer. Two times an integer is an even integer. The y-values are ..., −4, −2, 0, 2, 4, ... The range is all even integers."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.4.6.model-real-world-situations-with-step-functions",
+        "question": "Parking costs $4 for each hour. A part of an hour costs the same as a full hour. How much do you pay for 3 hours and 20 minutes, in dollars?",
+        "answer": 16,
+        "alsoCorrect": [
+          "$16"
+        ],
+        "wrong": [
+          "12",
+          "13.33",
+          "12.80"
+        ],
+        "hint": "Round the time up to the next full hour.",
+        "explanation": "3 hours and 20 minutes counts as 4 full hours. The cost is 4 × 4 = 16 dollars. The answer is 16."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.4.6.model-real-world-situations-with-step-functions",
+        "question": "The cost to send one package depends on its weight. Up to 5 kg costs $6. More than 5 kg and up to 12 kg costs $10. More than 12 kg and up to 20 kg costs $15. You send one 5 kg package and one 12.5 kg package. What is the total cost, in dollars?",
+        "answer": 21,
+        "alsoCorrect": [
+          "$21"
+        ],
+        "wrong": [
+          "25",
+          "16",
+          "20"
+        ],
+        "hint": "Find the cost of each package. Then add. Does \"up to 5 kg\" include 5 kg?",
+        "explanation": "\"Up to 5 kg\" includes 5 kg, so the first package costs $6. The second package is more than 12 kg, so it costs $15. The total is 6 + 15 = 21 dollars. The answer is 21."
+      }
+    ]
+  },
+  "module-4-lesson-7": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.4.7.describe-translations-dilations-and-reflections-of-absolute",
+        "question": "How is the graph of g(x) = |x + 5| − 2 translated from the graph of f(x) = |x|?",
+        "options": [
+          "5 units right and 2 units down",
+          "5 units left and 2 units down",
+          "5 units left and 2 units up",
+          "2 units left and 5 units down"
+        ],
+        "answer": "5 units left and 2 units down",
+        "hint": "Find the x-value that makes x + 5 equal to 0. This is where the vertex is.",
+        "explanation": "x + 5 = x − (−5), so h = −5 and the graph moves 5 units left. The −2 outside the bars moves it 2 units down. The answer is 5 units left and 2 units down."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.4.7.describe-translations-dilations-and-reflections-of-absolute",
+        "question": "Graph y = −2|x − 1| + 8. What are the x-coordinates of the two x-intercepts? Separate the numbers with a comma.",
+        "answer": "-3, 5",
+        "answerFormat": "numberSet",
+        "alsoCorrect": [
+          "5, −3"
+        ],
+        "wrong": [
+          "1, 8",
+          "-5, 3",
+          "5",
+          "-4, 4"
+        ],
+        "hint": "Start at the vertex (1, 8). For each unit left or right, the graph goes down 2 units.",
+        "explanation": "The vertex is (1, 8). The graph goes down 2 units for each unit left or right. It goes down 8 units after 4 units. 1 − 4 = −3 and 1 + 4 = 5. The answer is −3, 5."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.4.7.model-real-world-situations-with-absolute-value-functions",
+        "question": "A bag must weigh 75 grams. The function E(x) = |x − 75| gives the error, in grams, for a bag that weighs x grams. What is the error for a bag that weighs 71 grams?",
+        "answer": 4,
+        "wrong": [
+          "-4",
+          "146",
+          "71"
+        ],
+        "hint": "Subtract inside the bars first. The absolute value is never negative.",
+        "explanation": "E(71) = |71 − 75| = |−4| = 4. The error is 4 grams. The answer is 4."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.4.7.model-real-world-situations-with-absolute-value-functions",
+        "question": "A cyclist rides to a bridge and past it. The function d(t) = 6|t − 9| gives the distance between the cyclist and the bridge, in meters, after t seconds. At which two times is this distance 24 meters? Enter only the numbers. Separate the numbers with a comma.",
+        "answer": "5, 13",
+        "answerFormat": "numberSet",
+        "alsoCorrect": [
+          "13, 5"
+        ],
+        "wrong": [
+          "13",
+          "-13, 13",
+          "4, 9"
+        ],
+        "hint": "Set 6|t − 9| equal to 24. Divide by 6 first. Then use two cases.",
+        "explanation": "6|t − 9| = 24, so |t − 9| = 4. Then t − 9 = 4 gives t = 13, and t − 9 = −4 gives t = 5. The answer is 5, 13."
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "number": 1,
+    "title": "Expressions"
+  },
+  {
+    "number": 2,
+    "title": "Equations in One Variable"
+  },
+  {
+    "number": 3,
+    "title": "Relations and Functions"
+  },
+  {
+    "number": 4,
+    "title": "Linear and Nonlinear Functions"
+  },
+  {
+    "number": 5,
+    "title": "Creating Linear Equations"
+  },
+  {
+    "number": 6,
+    "title": "Linear Inequalities"
+  },
+  {
+    "number": 7,
+    "title": "Systems of Linear Equations and Inequalities"
+  },
+  {
+    "number": 8,
+    "title": "Exponential Functions"
+  },
+  {
+    "number": 9,
+    "title": "Statistics"
+  },
+  {
+    "number": 10,
+    "title": "Tools of Geometry"
+  },
+  {
+    "number": 11,
+    "title": "Angles and Geometric Figures"
+  },
+  {
+    "number": 12,
+    "title": "Logical Arguments and Line Relationships"
+  },
+  {
+    "number": 13,
+    "title": "Transformations and Symmetry"
+  },
+  {
+    "number": 14,
+    "title": "Triangles and Congruence"
+  }
+]

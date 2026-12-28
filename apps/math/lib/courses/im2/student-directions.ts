@@ -101,6 +101,8 @@ export function exploreDirections(markdown: string) {
     .replace("Inquiry Question:", "**Answer the question. Explain your reasoning.**\n");
 }
 
+const worksheetData = "Use the worksheet data and diagrams for these exercises.\n\n";
+
 export function mixedExercises(unit: number, lesson: number, markdown: string) {
   const range = worksheetProblems[unit]?.[lesson - 1];
   if (!range) return markdown;
@@ -110,8 +112,11 @@ export function mixedExercises(unit: number, lesson: number, markdown: string) {
     (note ? " " + note : "");
   // The PDF supplies the missing data and figures. Keep the inline problem
   // sets, including their illustrations, separate from the worksheet summaries.
-  if (!/^(?:Practice |The mixed exercises |Problems \d+)/.test(markdown))
-    return prompt + "\n\n" + markdown;
+  if (!/^(?:Practice |The mixed exercises |Problems \d+)/.test(markdown)) {
+    // Many Unit 4 and Unit 6 tasks name a figure that only the PDF shows.
+    const data = unit === 4 || (unit === 6 && lesson > 1) ? worksheetData : "";
+    return prompt + "\n\n" + data + markdown;
+  }
   if (![7, 8, 10, 11].includes(unit) && !(unit === 12 && lesson === 7)) return prompt;
   if ((unit === 10 && lesson === 6) || (unit === 11 && lesson === 7)) return prompt;
 
@@ -121,5 +126,5 @@ export function mixedExercises(unit: number, lesson: number, markdown: string) {
     .replace("* Finding and correcting", "* Find and correct")
     .replace(/^\* (Classify|Add|Find|Multiply|Simplify|Factor|Identify)ing /gm, "* $1 ")
     .replace(/^\* (Analyz|Writ|Creat|Combin|Solv|Squar|Cub|Rais)ing /gm, "* $1e ");
-  return prompt + "\n\nUse the worksheet data and diagrams for these exercises.\n\n" + tasks;
+  return prompt + "\n\n" + worksheetData + tasks;
 }

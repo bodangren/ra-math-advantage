@@ -1,0 +1,614 @@
+{
+  "module-9-lesson-1": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.9.1.solve-multi-step-linear-equations-with-variables-on-one-or-b",
+        "question": "Solve 4(x − 5) + 9 = 2x + 3. Enter the value of x.",
+        "answer": 7,
+        "wrong": [
+          "-0.5",
+          "-4"
+        ],
+        "hint": "Multiply both terms in the parentheses by 4. Combine the numbers. Then move the x terms to one side.",
+        "explanation": "4x − 20 + 9 = 2x + 3, so 4x − 11 = 2x + 3. Then 2x = 14, so x = 7. Check: both sides are 17."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.9.1.solve-multi-step-linear-equations-with-variables-on-one-or-b",
+        "question": "A club sells shirts for $18 each. The cost to make x shirts is 6x + 156 dollars. The club sells every shirt. How many shirts must the club sell so that the money it gets equals its cost?",
+        "answer": 13,
+        "wrong": [
+          "6.5",
+          "234"
+        ],
+        "hint": "The club gets 18x dollars. Set 18x equal to the cost.",
+        "explanation": "Solve 18x = 6x + 156. Then 12x = 156, so x = 13. Check: 18(13) = 234 and 6(13) + 156 = 234. The answer is 13 shirts."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.9.3.solve-and-graph-one-variable-and-two-variable-linear-inequal",
+        "question": "Solve 8 − 5x ≥ 23. Enter an inequality with x on the left side. You can type <= for ≤ and >= for ≥.",
+        "answer": [
+          "x<=-3",
+          "x≤-3"
+        ],
+        "alsoCorrect": [
+          "x ≤ −3"
+        ],
+        "wrong": [
+          "x>=-3",
+          "x<=3",
+          "x<-3"
+        ],
+        "hint": "Subtract 8 from both sides. Then divide by a negative number. What happens to the inequality sign?",
+        "explanation": "Subtract 8 to get −5x ≥ 15. Divide by −5 and reverse the sign. The answer is x ≤ −3."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.9.3.solve-and-graph-one-variable-and-two-variable-linear-inequal",
+        "question": "Solve 2(x + 3) < 5x − 9. Which description fits the graph of the solution on a number line?",
+        "options": [
+          "Open point at 5, shaded to the left",
+          "Closed point at 5, shaded to the right",
+          "Open point at 5, shaded to the right",
+          "Open point at −5, shaded to the right"
+        ],
+        "answer": "Open point at 5, shaded to the right",
+        "hint": "Solve for x first. Use an open point if the endpoint is not a solution.",
+        "explanation": "2x + 6 < 5x − 9. Add 9 and subtract 2x to get 15 < 3x, so x > 5. The number 5 is not a solution, so the point is open. Larger numbers are solutions. The answer is an open point at 5, shaded to the right."
+      }
+    ]
+  },
+  "module-9-lesson-2": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.9.2.solve-absolute-value-inequalities-and-rewrite-them-as-compou",
+        "question": "Which compound inequality has the same solution as |x − 4| < 9?",
+        "options": [
+          "x < −5 or x > 13",
+          "−5 < x < 13",
+          "−13 < x < 5",
+          "x < 13"
+        ],
+        "answer": "−5 < x < 13",
+        "hint": "The distance from x to 4 is less than 9. Is this an 'and' inequality or an 'or' inequality?",
+        "explanation": "Write −9 < x − 4 < 9. Add 4 to each part. The answer is −5 < x < 13."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.9.2.solve-absolute-value-inequalities-and-rewrite-them-as-compou",
+        "question": "The solution of |2x + 6| ≤ 10 has the form a ≤ x ≤ b. Enter a and b. Separate the numbers with a comma.",
+        "answer": "-8, 2",
+        "answerFormat": "numberSet",
+        "wrong": [
+          "-2, 8",
+          "2",
+          "-16, 4"
+        ],
+        "hint": "Write 2x + 6 between −10 and 10. Then solve all three parts at the same time.",
+        "explanation": "Write −10 ≤ 2x + 6 ≤ 10. Subtract 6 to get −16 ≤ 2x ≤ 4. Divide by 2 to get −8 ≤ x ≤ 2. The answer is −8, 2."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.9.2.solve-absolute-value-inequalities-and-rewrite-them-as-compou",
+        "question": "Solve |3x − 6| > 12.",
+        "options": [
+          "−2 < x < 6",
+          "x < −6 or x > 2",
+          "x > 6",
+          "x < −2 or x > 6"
+        ],
+        "answer": "x < −2 or x > 6",
+        "hint": "The sign > gives two separate cases. Write 3x − 6 > 12 or 3x − 6 < −12.",
+        "explanation": "If 3x − 6 > 12, then 3x > 18 and x > 6. If 3x − 6 < −12, then 3x < −6 and x < −2. The answer is x < −2 or x > 6."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.9.2.solve-absolute-value-inequalities-and-rewrite-them-as-compou",
+        "question": "A machine fills bottles. A bottle passes the test if its volume V is from 494 milliliters to 506 milliliters, with both ends included. The rule is |V − c| ≤ d. Find d in milliliters.",
+        "answer": 6,
+        "wrong": [
+          "12",
+          "500"
+        ],
+        "hint": "The number c is in the middle of the two end values. The number d is the greatest distance from c.",
+        "explanation": "The middle is c = (494 + 506)/2 = 500. The distance from 500 to each end is 6. The rule is |V − 500| ≤ 6, so d = 6."
+      }
+    ]
+  },
+  "module-9-lesson-3": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.9.3.write-linear-equations-in-point-slope-form-given-a-point-and",
+        "question": "A line has slope 4 and passes through (3, 5). Write its equation in the form y = mx + b.",
+        "answer": [
+          "y=4x-7"
+        ],
+        "alsoCorrect": [
+          "y = −7 + 4x"
+        ],
+        "wrong": [
+          "y=4x+5",
+          "y=4x+7",
+          "y=4x-17"
+        ],
+        "hint": "Start with y − 5 = 4(x − 3). Then solve for y.",
+        "explanation": "y − 5 = 4(x − 3), so y − 5 = 4x − 12. Add 5 to both sides. The equation is y = 4x − 7."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.9.3.write-linear-equations-in-point-slope-form-given-a-point-and",
+        "question": "A line has slope −2 and passes through (−6, 1). Which equation is the point-slope form of this line?",
+        "options": [
+          "y − 1 = −2(x − 6)",
+          "y + 1 = −2(x − 6)",
+          "y − 1 = −2(x + 6)",
+          "y + 6 = −2(x − 1)"
+        ],
+        "answer": "y − 1 = −2(x + 6)",
+        "hint": "Use y − y₁ = m(x − x₁). Be careful when x₁ is negative.",
+        "explanation": "Here x₁ = −6, y₁ = 1 and m = −2. Then x − (−6) = x + 6. The equation is y − 1 = −2(x + 6)."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.9.3.write-linear-equations-in-point-slope-form-given-a-point-and",
+        "question": "The equation y − 4 = 3(x + 2) can have the standard form 3x − y = C. Find C.",
+        "answer": -10,
+        "wrong": [
+          "10",
+          "-6",
+          "2"
+        ],
+        "hint": "Multiply 3 by both terms in the parentheses. Then put the x and y terms on one side and the numbers on the other side.",
+        "explanation": "y − 4 = 3x + 6, so y = 3x + 10. Subtract y and 10 from both sides to get −10 = 3x − y. Thus C = −10."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.9.3.write-linear-equations-in-point-slope-form-given-a-point-and",
+        "question": "A gym charges one joining fee and then the same amount each month. The total cost is $95 after 2 months and $195 after 6 months. Write an equation for the total cost y in dollars after x months. Use the form y = mx + b.",
+        "answer": [
+          "y=25x+45"
+        ],
+        "alsoCorrect": [
+          "y = 45 + 25x"
+        ],
+        "wrong": [
+          "y=25x+95",
+          "y=45x+25",
+          "y=25x"
+        ],
+        "hint": "The two points are (2, 95) and (6, 195). Find the slope first. Then use one point to find b.",
+        "explanation": "The slope is (195 − 95)/(6 − 2) = 25 dollars per month. Then 95 = 25(2) + b, so b = 45. This is the joining fee. The equation is y = 25x + 45."
+      }
+    ]
+  },
+  "module-9-lesson-4": {
+    "graph": {
+      "domain": [
+        -6,
+        8
+      ],
+      "range": [
+        -6,
+        8
+      ],
+      "xTickStep": 1,
+      "axisLabels": [
+        "x",
+        "y"
+      ],
+      "instruction": "Lines A, B and C for questions 1 and 2",
+      "functions": [
+        {
+          "expression": "x+6",
+          "label": "Line A"
+        },
+        {
+          "expression": "-x+4",
+          "label": "Line B"
+        },
+        {
+          "expression": "0.5*x-2",
+          "label": "Line C"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.9.4.determine-a-system-solution-from-a-graph",
+        "question": "Use the graph. Line A and line B make a system of equations. What is the solution of this system? Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(-1,5)",
+          "-1,5"
+        ],
+        "alsoCorrect": [
+          "(-1, 5)"
+        ],
+        "wrong": [
+          "(5,-1)",
+          "(4,0)",
+          "(0,6)"
+        ],
+        "hint": "The solution is the point that is on both lines. Read the x-coordinate first.",
+        "explanation": "Line A and line B cross at one point. The point is 1 unit left of the y-axis and 5 units above the x-axis. The solution is (−1, 5)."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.9.4.determine-a-system-solution-from-a-graph",
+        "question": "Use the graph. Line B and line C make a system of equations. What is the solution of this system? Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(4,0)",
+          "4,0"
+        ],
+        "alsoCorrect": [
+          "(4, 0)"
+        ],
+        "wrong": [
+          "(0,4)",
+          "(-1,5)",
+          "(0,-2)"
+        ],
+        "hint": "Find the point where line B and line C cross.",
+        "explanation": "Line B and line C cross on the x-axis at x = 4. The solution is (4, 0)."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.9.4.solve-systems-of-equations-by-graphing-substitution-and-elim",
+        "question": "Solve the system 2x + y = 5 and 4x + 2y = 6 by graphing. What is the solution?",
+        "options": [
+          "No solution",
+          "Infinitely many solutions",
+          "(1, 3)",
+          "(2, −1)"
+        ],
+        "answer": "No solution",
+        "hint": "Write each equation in the form y = mx + b. Compare the slopes and the y-intercepts.",
+        "explanation": "The equations are y = −2x + 5 and y = −2x + 3. The slopes are equal, but the y-intercepts are different. The lines are parallel and never meet. The answer is no solution."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.9.4.solve-systems-of-equations-by-graphing-substitution-and-elim",
+        "question": "Pool A costs $20 to join and $4 for each visit. Pool B costs $5 to join and $7 for each visit. You graph the total cost of each pool. The x-axis shows the number of visits. What is the x-coordinate of the point where the lines cross?",
+        "answer": 5,
+        "wrong": [
+          "40",
+          "15"
+        ],
+        "hint": "Write one cost equation for each pool. At the crossing point, the costs are equal.",
+        "explanation": "The equations are y = 4x + 20 and y = 7x + 5. Set them equal: 4x + 20 = 7x + 5. Then 15 = 3x, so x = 5 visits. Both costs are 40 dollars."
+      }
+    ]
+  },
+  "module-9-lesson-5": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.9.5.substitute-an-isolated-expression-to-solve-a-one-solution-li",
+        "question": "Solve the system y = 3x − 5 and 2x + y = 15. Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(4,7)",
+          "4,7"
+        ],
+        "alsoCorrect": [
+          "(4, 7)"
+        ],
+        "wrong": [
+          "(7,4)",
+          "(4,17)",
+          "(2,1)"
+        ],
+        "hint": "The first equation tells you what y equals. Put 3x − 5 in place of y in the second equation.",
+        "explanation": "2x + (3x − 5) = 15, so 5x = 20 and x = 4. Then y = 3(4) − 5 = 7. Check: 2(4) + 7 = 15. The solution is (4, 7)."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.9.5.substitute-an-isolated-expression-to-solve-a-one-solution-li",
+        "question": "A garden is a rectangle. Its length L is 3 meters more than 2 times its width W. The perimeter is 48 meters. Use L = 2W + 3 and 2L + 2W = 48. Find the width in meters.",
+        "answer": 7,
+        "wrong": [
+          "17",
+          "15"
+        ],
+        "hint": "Put 2W + 3 in place of L in the perimeter equation.",
+        "explanation": "2(2W + 3) + 2W = 48, so 6W + 6 = 48. Then 6W = 42 and W = 7. The length is 17 meters. Check: 2(17) + 2(7) = 48. The width is 7 meters."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.9.5.solve-one-solution-systems-by-scaled-elimination",
+        "question": "Solve the system 3x + 4y = 2 and 5x + 3y = 7 by elimination. Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(2,-1)",
+          "2,-1"
+        ],
+        "alsoCorrect": [
+          "(2, -1)"
+        ],
+        "wrong": [
+          "(-1,2)",
+          "(2,1)",
+          "(-2,2)"
+        ],
+        "hint": "Multiply the equations by numbers that give 12y in both equations. Then subtract.",
+        "explanation": "Multiply the first equation by 3 and the second by 4. This gives 9x + 12y = 6 and 20x + 12y = 28. Subtract to get 11x = 22, so x = 2. Then 6 + 4y = 2, so y = −1. The solution is (2, −1)."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.9.5.solve-one-solution-systems-by-scaled-elimination",
+        "question": "Four adult tickets and three student tickets cost $61. Two adult tickets and five student tickets cost $55. Find the cost in dollars of one student ticket.",
+        "answer": 7,
+        "wrong": [
+          "10",
+          "6"
+        ],
+        "hint": "Write two equations. Multiply the second equation by 2 so that both equations have 4 adult tickets.",
+        "explanation": "The equations are 4a + 3s = 61 and 2a + 5s = 55. Multiply the second by 2: 4a + 10s = 110. Subtract the first: 7s = 49, so s = 7. Then a = 10. Check: 40 + 21 = 61. A student ticket costs 7 dollars."
+      }
+    ]
+  },
+  "module-9-lesson-6": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.9.5.graph-systems-of-linear-inequalities-and-identify-the-soluti",
+        "question": "A system has the inequalities y > 2x − 1 and y ≤ −x + 8. Which point is in the solution region?",
+        "options": [
+          "(2, 3)",
+          "(3, 6)",
+          "(1, 4)",
+          "(4, 2)"
+        ],
+        "answer": "(1, 4)",
+        "hint": "Put x and y from each point in both inequalities. Both inequalities must be true.",
+        "explanation": "For (1, 4): 4 > 2(1) − 1 = 1 is true, and 4 ≤ −1 + 8 = 7 is true. The point (2, 3) is on the dashed line. The point (3, 6) fails the second inequality. The point (4, 2) fails the first. The answer is (1, 4)."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.9.5.graph-systems-of-linear-inequalities-and-identify-the-soluti",
+        "question": "The solution region of x ≥ 1, y ≥ 2 and x + y ≤ 9 is a triangle. Find the vertex that is farthest to the right. Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(7,2)",
+          "7,2"
+        ],
+        "alsoCorrect": [
+          "(7, 2)"
+        ],
+        "wrong": [
+          "(9,0)",
+          "(1,8)",
+          "(2,7)"
+        ],
+        "hint": "A vertex is a point where two boundary lines meet. The point on the right is on the line y = 2.",
+        "explanation": "The lines y = 2 and x + y = 9 meet when x + 2 = 9, so x = 7. The three vertices are (1, 2), (1, 8) and (7, 2). The vertex farthest to the right is (7, 2)."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.9.6.source-objective-4",
+        "question": "A theater has 200 seats. Adult tickets cost $10, and student tickets cost $6. The theater must get at least $1,500. It sells 90 adult tickets. What is the least number of student tickets that it must sell?",
+        "answer": 100,
+        "wrong": [
+          "110",
+          "250"
+        ],
+        "hint": "Write an inequality for the money. Put 90 in place of the number of adult tickets. Check the number of seats at the end.",
+        "explanation": "The money rule is 10(90) + 6s ≥ 1500. Then 6s ≥ 600, so s ≥ 100. The seat rule is 90 + s ≤ 200, so s ≤ 110. The number 100 fits both rules. The answer is 100 student tickets."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.9.6.source-objective-4",
+        "question": "Mia works at most 20 hours each week. She earns $12 per hour for babysitting and $15 per hour in a store. She must earn at least $270 each week. What is the greatest number of hours that she can babysit?",
+        "answer": 10,
+        "wrong": [
+          "20",
+          "22.5"
+        ],
+        "hint": "Let b be the babysitting hours and s the store hours. To babysit the most, she uses all 20 hours. Then s = 20 − b.",
+        "explanation": "The rules are b + s ≤ 20 and 12b + 15s ≥ 270. Use s = 20 − b: 12b + 15(20 − b) ≥ 270. Then 300 − 3b ≥ 270, so b ≤ 10. Check: 12(10) + 15(10) = 270. The answer is 10 hours."
+      }
+    ]
+  },
+  "module-9-lesson-7": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.9.7.source-objective-2",
+        "question": "A feasible region has the vertices (0, 0), (6, 0), (4, 5) and (0, 7). Find the maximum value of P = 4x + 3y in this region.",
+        "answer": 31,
+        "wrong": [
+          "24",
+          "45"
+        ],
+        "hint": "Put the coordinates of each vertex in P = 4x + 3y. Then compare the four values.",
+        "explanation": "At (0, 0), P = 0. At (6, 0), P = 24. At (4, 5), P = 16 + 15 = 31. At (0, 7), P = 21. The maximum value is 31."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.9.7.source-objective-2",
+        "question": "A feasible region has the vertices (2, 1), (8, 1), (5, 6) and (2, 4). Find the minimum value of C = 5x − 2y in this region.",
+        "answer": 2,
+        "wrong": [
+          "8",
+          "38"
+        ],
+        "hint": "Find C at every vertex. Be careful with the minus sign.",
+        "explanation": "At (2, 1), C = 10 − 2 = 8. At (8, 1), C = 40 − 2 = 38. At (5, 6), C = 25 − 12 = 13. At (2, 4), C = 10 − 8 = 2. The minimum value is 2."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.9.5.apply-linear-programming-to-real-world-optimization-problems",
+        "question": "An artist makes x mugs and y bowls in one week. She can make at most 10 items. A mug takes 1 hour, and a bowl takes 2 hours. She has at most 16 hours. The profit is $7 for each mug and $10 for each bowl. What is the greatest profit in dollars?",
+        "answer": 88,
+        "wrong": [
+          "80",
+          "70"
+        ],
+        "hint": "Write the rules x + y ≤ 10 and x + 2y ≤ 16. Find the vertices. Then find the profit at each vertex.",
+        "explanation": "The lines x + y = 10 and x + 2y = 16 meet at (4, 6). The vertices are (0, 0), (10, 0), (4, 6) and (0, 8). The profit 7x + 10y is 0, 70, 28 + 60 = 88 and 80. The greatest profit is 88 dollars, with 4 mugs and 6 bowls."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.9.5.apply-linear-programming-to-real-world-optimization-problems",
+        "question": "A farmer buys x bags of food A and y bags of food B. She needs at least 8 bags. Each bag of A has 2 units of protein, and each bag of B has 1 unit. She needs at least 12 units of protein. A bag of A costs $5, and a bag of B costs $3. What is the least total cost in dollars?",
+        "answer": 32,
+        "wrong": [
+          "36",
+          "40",
+          "24"
+        ],
+        "hint": "Write the rules x + y ≥ 8 and 2x + y ≥ 12, with x ≥ 0 and y ≥ 0. Find the cost 5x + 3y at each vertex.",
+        "explanation": "The lines x + y = 8 and 2x + y = 12 meet at (4, 4). The vertices are (0, 12), (4, 4) and (8, 0). The costs are 36, 20 + 12 = 32 and 40. The least cost is 32 dollars, with 4 bags of A and 4 bags of B."
+      }
+    ]
+  },
+  "module-9-lesson-8": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.9.8.source-objective-1",
+        "question": "Solve the system x + y + z = 12, y + z = 7 and z = 3. Enter the solution as (x, y, z), such as (1, 2, 3).",
+        "answer": [
+          "(5,4,3)",
+          "5,4,3"
+        ],
+        "alsoCorrect": [
+          "(5, 4, 3)"
+        ],
+        "wrong": [
+          "(3,4,5)",
+          "(5,7,3)"
+        ],
+        "hint": "Start with the value of z. Use it to find y. Then use y and z to find x.",
+        "explanation": "z = 3, so y + 3 = 7 and y = 4. Then x + 4 + 3 = 12, so x = 5. The solution is (5, 4, 3)."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.9.8.source-objective-1",
+        "question": "Solve the system x + y + z = 4, 2x − y + z = 9 and x + 2y − z = −1. Enter the solution as (x, y, z), such as (1, 2, 3).",
+        "answer": [
+          "(3,-1,2)",
+          "3,-1,2"
+        ],
+        "alsoCorrect": [
+          "(3, -1, 2)"
+        ],
+        "wrong": [
+          "(3,2,-1)",
+          "(3,1,2)"
+        ],
+        "hint": "Add the first and third equations to remove z. Then add the second and third equations to remove z.",
+        "explanation": "First plus third: 2x + 3y = 3. Second plus third: 3x + y = 8, so y = 8 − 3x. Then 2x + 24 − 9x = 3, so x = 3 and y = −1. From the first equation, z = 4 − 3 + 1 = 2. The solution is (3, −1, 2)."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.9.8.source-objective-2",
+        "question": "A box has 30 items: pens, pencils and markers. The number of pens is 2 times the number of markers. There are 5 more pencils than pens. How many pencils are in the box?",
+        "answer": 15,
+        "wrong": [
+          "10",
+          "5"
+        ],
+        "hint": "Let m be the number of markers. Write the number of pens and the number of pencils with m.",
+        "explanation": "There are m markers, 2m pens and 2m + 5 pencils. Then m + 2m + 2m + 5 = 30, so 5m = 25 and m = 5. There are 10 pens and 15 pencils. Check: 5 + 10 + 15 = 30. The answer is 15."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.9.8.source-objective-2",
+        "question": "A show sells 100 tickets for a total of $690. An adult ticket costs $9, a student ticket costs $5 and a child ticket costs $3. The number of student tickets is 2 times the number of child tickets. How many adult tickets does the show sell?",
+        "answer": 55,
+        "wrong": [
+          "30",
+          "15"
+        ],
+        "hint": "Use a + s + c = 100, 9a + 5s + 3c = 690 and s = 2c. First, replace s with 2c in both equations.",
+        "explanation": "With s = 2c, the equations are a + 3c = 100 and 9a + 13c = 690. Use a = 100 − 3c: 900 − 27c + 13c = 690. Then 14c = 210, so c = 15 and a = 55. Check: 495 + 150 + 45 = 690. The answer is 55 adult tickets."
+      }
+    ]
+  },
+  "module-9-lesson-9": {
+    "graph": {
+      "domain": [
+        -6,
+        8
+      ],
+      "range": [
+        -2,
+        6
+      ],
+      "xTickStep": 1,
+      "axisLabels": [
+        "x",
+        "y"
+      ],
+      "instruction": "Graphs of y = (1/2)|x − 1| and y = 2 for question 3",
+      "functions": [
+        {
+          "expression": "0.5*abs(x-1)"
+        },
+        {
+          "expression": "2"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.9.9.source-objective-1",
+        "question": "The graphs of y = |x + 1| and y = 6 meet at two points. Use this to solve |x + 1| = 6. Enter the two solutions. Separate the numbers with a comma.",
+        "answer": "-7, 5",
+        "answerFormat": "numberSet",
+        "wrong": [
+          "-5, 7",
+          "5",
+          "-6, 6"
+        ],
+        "hint": "The vertex of y = |x + 1| is at x = −1. The solutions are the same distance from the vertex.",
+        "explanation": "The vertex is (−1, 0). The line y = 6 meets the graph 6 units left and 6 units right of x = −1. The solutions are −1 − 6 = −7 and −1 + 6 = 5."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.9.9.source-objective-1",
+        "question": "Solve 2|x − 3| + 1 = 9. Isolate the absolute value first. Then find where its graph meets a horizontal line. Enter the two solutions. Separate the numbers with a comma.",
+        "answer": "-1, 7",
+        "answerFormat": "numberSet",
+        "wrong": [
+          "-7, 1",
+          "7",
+          "-2, 8"
+        ],
+        "hint": "Subtract 1 and divide by 2. Then find the x-values where y = |x − 3| meets the horizontal line.",
+        "explanation": "2|x − 3| = 8, so |x − 3| = 4. The vertex of y = |x − 3| is at x = 3. The line y = 4 meets the graph at x = 3 − 4 = −1 and x = 3 + 4 = 7. The solutions are −1, 7."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.9.9.source-objective-3",
+        "question": "Use the graph. What is the solution of (1/2)|x − 1| > 2?",
+        "options": [
+          "−3 < x < 5",
+          "x ≤ −3 or x ≥ 5",
+          "x > 5",
+          "x < −3 or x > 5"
+        ],
+        "answer": "x < −3 or x > 5",
+        "hint": "Find where the V-shaped graph is above the horizontal line. Decide if the crossing points are included.",
+        "explanation": "The graphs cross at x = −3 and x = 5. The V-shaped graph is above the line to the left of −3 and to the right of 5. The sign > does not include the crossing points. The answer is x < −3 or x > 5."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.9.9.source-objective-3",
+        "question": "Think about the graph of y = |x − 6| + 5 and the line y = 3. What is the solution of |x − 6| + 5 ≤ 3?",
+        "options": [
+          "All real numbers",
+          "No solution",
+          "4 ≤ x ≤ 8",
+          "x ≤ 4 or x ≥ 8"
+        ],
+        "answer": "No solution",
+        "hint": "Find the lowest point of the graph of y = |x − 6| + 5. Is it above or below the line y = 3?",
+        "explanation": "The lowest point of the graph is (6, 5). The whole graph is above the line y = 3. Also, |x − 6| ≤ −2 is impossible because an absolute value is never negative. The answer is no solution."
+      }
+    ]
+  }
+}

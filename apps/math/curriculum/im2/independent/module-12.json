@@ -1,0 +1,653 @@
+{
+  "module-12-lesson-1": {
+    "prompt": "The graph shows a parabola. Use it for questions 1 and 2. Work on your own. Do the work on paper. Then enter each answer. Do not enter units.",
+    "graph": {
+      "domain": [
+        -6,
+        4
+      ],
+      "range": [
+        -8,
+        6
+      ],
+      "axisLabels": [
+        "x",
+        "y"
+      ],
+      "functions": [
+        {
+          "expression": "-(x+1)^2+4"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.12.1.identify-the-axis-of-symmetry-vertex-and-end-behavior-of-a-q",
+        "question": "Use the graph. Find the vertex of the parabola. Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(-1,4)",
+          "-1,4"
+        ],
+        "alsoCorrect": [
+          "(-1, 4)"
+        ],
+        "wrong": [
+          "(4,-1)",
+          "(1,4)",
+          "(0,3)"
+        ],
+        "hint": "The vertex is the point where the graph turns.",
+        "explanation": "The graph goes up and then turns down at its highest point. The vertex is (−1, 4)."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.12.1.identify-the-axis-of-symmetry-vertex-and-end-behavior-of-a-q",
+        "question": "Use the graph. What happens to y when x goes far to the left and when x goes far to the right?",
+        "options": [
+          "y goes up on the left and up on the right",
+          "y goes down on the left and down on the right",
+          "y goes up on the left and down on the right",
+          "y goes down on the left and up on the right"
+        ],
+        "answer": "y goes down on the left and down on the right",
+        "hint": "Follow the curve from its highest point to each end.",
+        "explanation": "The parabola opens down. Both ends go down. So y decreases without end in both directions."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.12.1.graph-quadratic-functions-using-key-features-or-a-table-of-v",
+        "question": "Find the vertex of y = 2x² − 16x + 25. Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(4,-7)",
+          "4,-7"
+        ],
+        "alsoCorrect": [
+          "(4, -7)"
+        ],
+        "wrong": [
+          "(-4,121)",
+          "(8,25)",
+          "(4,25)",
+          "(-7,4)"
+        ],
+        "hint": "Use x = −b/(2a). Then put this x in the function to find y.",
+        "explanation": "x = 16/(2 · 2) = 4. Then y = 2(16) − 16(4) + 25 = 32 − 64 + 25 = −7. The vertex is (4, −7)."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.12.1.graph-quadratic-functions-using-key-features-or-a-table-of-v",
+        "question": "The height of a ball after t seconds is h = −5t² + 20t + 3 meters. Find the greatest height in meters.",
+        "answer": 23,
+        "wrong": [
+          "2",
+          "3",
+          "43"
+        ],
+        "hint": "The greatest height is at the vertex. Find t first. Then find h.",
+        "explanation": "t = −20/(2 · (−5)) = 2. Then h = −5(4) + 20(2) + 3 = −20 + 40 + 3 = 23. The greatest height is 23 meters."
+      }
+    ]
+  },
+  "module-12-lesson-2": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.12.2.describe-how-the-graph-of-a-quadratic-relates-to-y-x-based-o",
+        "question": "How do you move the graph of y = x² to get the graph of y = (x + 6)² − 4?",
+        "options": [
+          "Right 6 and down 4",
+          "Left 6 and up 4",
+          "Left 6 and down 4",
+          "Left 4 and down 6"
+        ],
+        "answer": "Left 6 and down 4",
+        "hint": "Find the x-value that makes x + 6 equal to 0. The number outside moves the graph up or down.",
+        "explanation": "x + 6 = 0 when x = −6, so the graph moves left 6. The −4 moves it down 4. The answer is left 6 and down 4."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.12.2.describe-how-the-graph-of-a-quadratic-relates-to-y-x-based-o",
+        "question": "Compare the graph of y = −(1/3)x² with the graph of y = x².",
+        "options": [
+          "It opens down and is wider",
+          "It opens down and is narrower",
+          "It opens up and is wider",
+          "It opens up and is narrower"
+        ],
+        "answer": "It opens down and is wider",
+        "hint": "The sign of a tells the direction. The size of a, without its sign, tells the width.",
+        "explanation": "a is negative, so the graph opens down. The size of a is 1/3, which is less than 1, so the graph is wider."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.12.2.write-quadratic-equations-given-a-graph-using-transformation",
+        "question": "A parabola has the same shape and direction as y = x². Its vertex is (−4, 3). Write its equation in the form y = ax² + bx + c.",
+        "answer": [
+          "y=x^2+8x+19"
+        ],
+        "alsoCorrect": [
+          "x² + 8x + 19"
+        ],
+        "wrong": [
+          "y=x^2-8x+19",
+          "y=x^2+19",
+          "y=x^2+8x+13"
+        ],
+        "hint": "Write y = (x − h)² + k first. Use h = −4 and k = 3. Then expand.",
+        "explanation": "y = (x + 4)² + 3 = x² + 8x + 16 + 3. The equation is y = x² + 8x + 19."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.12.2.write-quadratic-equations-given-a-graph-using-transformation",
+        "question": "The path of water from a fountain is a parabola with the equation y = a(x − h)² + k. The water starts at (0, 0). The vertex is (6, 9). Find a. Enter only the number, as a fraction or a decimal.",
+        "answer": "-1/4",
+        "answerFormat": "exactValue",
+        "alsoCorrect": [
+          "-0.25"
+        ],
+        "wrong": [
+          "1/4",
+          "-3/2",
+          "-4",
+          "3/2"
+        ],
+        "hint": "Put h = 6 and k = 9 in the equation. Then use x = 0 and y = 0 to find a.",
+        "explanation": "0 = a(0 − 6)² + 9. Then 36a = −9, so a = −9/36 = −1/4."
+      }
+    ]
+  },
+  "module-12-lesson-3": {
+    "prompt": "The graph shows y = x² + 2x − 8. Use it for question 1. Work on your own. Do the work on paper. Then enter each answer. Do not enter units.",
+    "graph": {
+      "domain": [
+        -6,
+        4
+      ],
+      "range": [
+        -10,
+        6
+      ],
+      "axisLabels": [
+        "x",
+        "y"
+      ],
+      "functions": [
+        {
+          "expression": "x^2+2*x-8"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.12.3.solve-quadratic-equations-by-finding-x-intercepts-of-the-rel",
+        "question": "Use the graph to solve x² + 2x − 8 = 0. Separate the numbers with a comma.",
+        "answer": "-4, 2",
+        "answerFormat": "numberSet",
+        "alsoCorrect": [
+          "2, -4"
+        ],
+        "wrong": [
+          "-2, 4",
+          "-8",
+          "-1",
+          "2"
+        ],
+        "hint": "Find the points where the graph crosses the x-axis.",
+        "explanation": "The graph crosses the x-axis at (−4, 0) and (2, 0). Check: 16 − 8 − 8 = 0 and 4 + 4 − 8 = 0. The solutions are −4 and 2."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.12.3.solve-quadratic-equations-by-finding-x-intercepts-of-the-rel",
+        "question": "The graph of y = f(x) is a parabola. It opens down. Its vertex is (3, −2). How many real solutions does f(x) = 0 have?",
+        "answer": 0,
+        "wrong": [
+          "1",
+          "2",
+          "3"
+        ],
+        "hint": "Find where the highest point is. Can the graph reach the x-axis?",
+        "explanation": "The highest point is (3, −2). It is below the x-axis, and the graph goes down from there. The graph never meets the x-axis. There are 0 real solutions."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.12.3.interpret-zeros-of-a-quadratic-function-in-real-world-contex",
+        "question": "A ball is thrown from a roof. Its height after t seconds is h = −5t² + 15t + 50 meters. The graph of h crosses the t-axis at t = −2 and t = 5. After how many seconds does the ball hit the ground?",
+        "answer": 5,
+        "wrong": [
+          "-2",
+          "7",
+          "3",
+          "50"
+        ],
+        "hint": "The ball hits the ground when h = 0. Time starts at t = 0.",
+        "explanation": "The height is 0 at t = −2 and t = 5. The time −2 is before the throw, so it is not possible. The ball hits the ground after 5 seconds."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.12.3.interpret-zeros-of-a-quadratic-function-in-real-world-contex",
+        "question": "A shop sells a toy for x dollars. The graph of its daily profit crosses the x-axis at x = 10 and x = 40. What do the two zeros mean?",
+        "options": [
+          "The greatest profit is $40",
+          "The profit is $10 or $40 when the price is $0",
+          "The shop sells 10 toys or 40 toys each day",
+          "The profit is $0 when the price is $10 or $40"
+        ],
+        "answer": "The profit is $0 when the price is $10 or $40",
+        "hint": "At an x-intercept, the value of the function is 0. Here the function gives the profit.",
+        "explanation": "x is the price and y is the profit. At each zero, y = 0. So the profit is $0 when the price is $10 or $40."
+      }
+    ]
+  },
+  "module-12-lesson-4": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.12.4.solve-quadratic-equations-by-factoring-and-using-the-zero-pr",
+        "question": "Solve x² + 3x − 28 = 0 by factoring. Separate the numbers with a comma.",
+        "answer": "-7, 4",
+        "answerFormat": "numberSet",
+        "alsoCorrect": [
+          "4, -7"
+        ],
+        "wrong": [
+          "7, -4",
+          "4",
+          "-7"
+        ],
+        "hint": "Find two numbers that multiply to −28 and add to 3. Then set each factor equal to 0.",
+        "explanation": "(x + 7)(x − 4) = 0. So x + 7 = 0 or x − 4 = 0. The solutions are −7 and 4."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.12.4.solve-quadratic-equations-by-factoring-and-using-the-zero-pr",
+        "question": "The length of a rectangular room is 5 meters more than its width. The area is 84 square meters. Find the width in meters.",
+        "answer": 7,
+        "wrong": [
+          "-12",
+          "12",
+          "79"
+        ],
+        "hint": "Let w be the width. Write w(w + 5) = 84. Move 84 to the left side before you factor.",
+        "explanation": "w² + 5w − 84 = 0, so (w + 12)(w − 7) = 0. Then w = −12 or w = 7. A width cannot be negative. The width is 7 meters."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.11.6.write-polynomial-equations-given-zeros-or-a-graph-use-zeros",
+        "question": "A quadratic function has zeros −2 and 5. The coefficient of x² is 1. Write its equation in the form y = ax² + bx + c.",
+        "answer": [
+          "y=x^2-3x-10"
+        ],
+        "alsoCorrect": [
+          "x² − 3x − 10"
+        ],
+        "wrong": [
+          "y=x^2+3x-10",
+          "y=x^2-10",
+          "y=x^2-7x+10"
+        ],
+        "hint": "A zero r gives the factor x − r. Write two factors. Then expand.",
+        "explanation": "y = (x + 2)(x − 5) = x² − 5x + 2x − 10. The equation is y = x² − 3x − 10."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.11.6.write-polynomial-equations-given-zeros-or-a-graph-use-zeros",
+        "question": "A parabola crosses the x-axis at 1 and 6. It crosses the y-axis at (0, −12). Write its equation in the form y = ax² + bx + c.",
+        "answer": [
+          "y=-2x^2+14x-12"
+        ],
+        "alsoCorrect": [
+          "−2x² + 14x − 12"
+        ],
+        "wrong": [
+          "y=x^2-7x+6",
+          "y=2x^2-14x+12",
+          "y=x^2-7x-12"
+        ],
+        "hint": "Start with y = a(x − 1)(x − 6). Use the point (0, −12) to find a.",
+        "explanation": "−12 = a(0 − 1)(0 − 6) = 6a, so a = −2. Then y = −2(x² − 7x + 6). The equation is y = −2x² + 14x − 12."
+      }
+    ]
+  },
+  "module-12-lesson-5": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.12.5.solve-quadratic-equations-by-completing-the-square",
+        "question": "Solve x² + 10x = 24 by completing the square. Separate the numbers with a comma.",
+        "answer": "-12, 2",
+        "answerFormat": "numberSet",
+        "alsoCorrect": [
+          "2, -12"
+        ],
+        "wrong": [
+          "2",
+          "-2, 12",
+          "-7, 7",
+          "-5"
+        ],
+        "hint": "Take half of 10 and square it. Add this number to both sides.",
+        "explanation": "Add 25 to both sides: (x + 5)² = 49. Then x + 5 = 7 or x + 5 = −7. The solutions are 2 and −12."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.12.5.solve-quadratic-equations-by-completing-the-square",
+        "question": "Solve x² − 6x + 2 = 0 by completing the square.",
+        "options": [
+          "x = −3 ± √7",
+          "x = 3 ± √7",
+          "x = 3 ± √11",
+          "x = 3 ± 7"
+        ],
+        "answer": "x = 3 ± √7",
+        "hint": "Move 2 to the right side. Then add 9 to both sides.",
+        "explanation": "x² − 6x = −2. Add 9: (x − 3)² = 7. Take both square roots: x − 3 = ±√7. The answer is x = 3 ± √7."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.12.5.write-quadratic-functions-in-vertex-form-and-identify-extrem",
+        "question": "Write y = x² − 14x + 40 in vertex form. Then give the vertex. Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(7,-9)",
+          "7,-9"
+        ],
+        "alsoCorrect": [
+          "(7, -9)"
+        ],
+        "wrong": [
+          "(-7,-9)",
+          "(7,9)",
+          "(7,40)",
+          "(-9,7)"
+        ],
+        "hint": "Half of −14 is −7. Add and subtract 49.",
+        "explanation": "y = (x² − 14x + 49) − 49 + 40 = (x − 7)² − 9. The vertex is (7, −9)."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.12.5.write-quadratic-functions-in-vertex-form-and-identify-extrem",
+        "question": "The height of a rocket after t seconds is h = −5t² + 30t + 4 meters. Complete the square to write h in vertex form. What is the greatest height in meters?",
+        "answer": 49,
+        "wrong": [
+          "3",
+          "4",
+          "13",
+          "-41"
+        ],
+        "hint": "Factor −5 from the t terms first. Remember that −5 also multiplies the number you add in the parentheses.",
+        "explanation": "h = −5(t² − 6t + 9) + 45 + 4 = −5(t − 3)² + 49. The greatest height is 49 meters, at t = 3."
+      }
+    ]
+  },
+  "module-12-lesson-6": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.12.6.source-objective-1",
+        "question": "Use the Quadratic Formula to solve 2x² + 5x − 3 = 0. Separate the numbers with a comma.",
+        "answer": "-3, 1/2",
+        "answerFormat": "numberSet",
+        "alsoCorrect": [
+          "1/2, -3",
+          "0.5, -3"
+        ],
+        "wrong": [
+          "3, -1/2",
+          "-12, 2",
+          "-3",
+          "-6, 1"
+        ],
+        "hint": "Use a = 2, b = 5 and c = −3. Divide the whole numerator by 2a.",
+        "explanation": "b² − 4ac = 25 + 24 = 49. x = (−5 ± 7)/4. The solutions are 2/4 = 1/2 and −12/4 = −3."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.12.6.source-objective-2",
+        "question": "Find the discriminant of 5x² − 2x + 3 = 0. How many real solutions does the equation have?",
+        "options": [
+          "Discriminant 64, two real solutions",
+          "Discriminant −56, two real solutions",
+          "Discriminant −56, no real solutions",
+          "Discriminant −64, no real solutions"
+        ],
+        "answer": "Discriminant −56, no real solutions",
+        "hint": "The discriminant is b² − 4ac. Look at its sign.",
+        "explanation": "b² − 4ac = (−2)² − 4(5)(3) = 4 − 60 = −56. A negative discriminant means no real solutions."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.12.6.source-objective-2",
+        "question": "The equation 2x² − 12x + k = 0 has exactly one real solution. Find k. Enter only the number.",
+        "answer": 18,
+        "wrong": [
+          "36",
+          "-18",
+          "0",
+          "144"
+        ],
+        "hint": "For one real solution, the discriminant must be 0.",
+        "explanation": "(−12)² − 4(2)k = 0. Then 144 − 8k = 0, so 8k = 144 and k = 18."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.12.6.source-objective-1",
+        "question": "A rectangular rug is 3 feet longer than it is wide. Its area is 50 square feet. Use the Quadratic Formula to find the width in feet. Round to the nearest tenth.",
+        "answer": {
+          "value": 5.7,
+          "tolerance": 0.05
+        },
+        "wrong": [
+          "-8.7",
+          "8.7",
+          "7.1",
+          "5.6"
+        ],
+        "hint": "Let w be the width. Write w(w + 3) = 50 in standard form first.",
+        "explanation": "w² + 3w − 50 = 0. b² − 4ac = 9 + 200 = 209. w = (−3 ± √209)/2. The positive value is about (−3 + 14.457)/2 = 5.73. The width is about 5.7 feet."
+      }
+    ]
+  },
+  "module-12-lesson-7": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.12.7.source-objective-2",
+        "question": "Solve the system y = x² − 3x and y = x + 5. Give the solution with the larger x-value. Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(5,10)",
+          "5,10"
+        ],
+        "alsoCorrect": [
+          "(5, 10)"
+        ],
+        "wrong": [
+          "(-1,4)",
+          "(10,5)",
+          "(5,0)",
+          "5"
+        ],
+        "hint": "Both expressions equal y. Set them equal and solve for x. Then find y.",
+        "explanation": "x² − 3x = x + 5, so x² − 4x − 5 = 0. Then (x − 5)(x + 1) = 0. The larger x is 5, and y = 5 + 5 = 10. The answer is (5, 10)."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.12.7.source-objective-2",
+        "question": "Solve the system y = x² + 2x − 1 and 4x − y = −7. Give the solution with the smaller x-value. Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(-2,-1)",
+          "-2,-1"
+        ],
+        "alsoCorrect": [
+          "(-2, -1)"
+        ],
+        "wrong": [
+          "(4,23)",
+          "(-1,-2)",
+          "(2,15)",
+          "(-2,1)"
+        ],
+        "hint": "Solve the linear equation for y first. Then set the two expressions for y equal.",
+        "explanation": "y = 4x + 7. Then x² + 2x − 1 = 4x + 7, so x² − 2x − 8 = 0. (x − 4)(x + 2) = 0. The smaller x is −2, and y = 4(−2) + 7 = −1. The answer is (−2, −1)."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.12.7.source-objective-3",
+        "question": "A ball starts at the bottom of a hill. Its path is y = −x² + 8x. The hill is the line y = 2x. Here x is the horizontal distance in meters, and y is the height in meters. How high is the ball when it lands on the hill?",
+        "answer": 12,
+        "wrong": [
+          "6",
+          "0",
+          "16"
+        ],
+        "hint": "The ball lands where the two graphs meet. Find x first. The question asks for the height.",
+        "explanation": "−x² + 8x = 2x, so x² − 6x = 0 and x(x − 6) = 0. The ball starts at x = 0 and lands at x = 6. The height is 2(6) = 12 meters."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.12.7.source-objective-3",
+        "question": "A company sells a cap for x dollars. Its income is −2x² + 60x dollars. Its cost is 20x + 150 dollars. The company has no profit and no loss when income equals cost. Find both prices in dollars where this happens. Separate the numbers with a comma.",
+        "answer": "5, 15",
+        "answerFormat": "numberSet",
+        "alsoCorrect": [
+          "15, 5"
+        ],
+        "wrong": [
+          "5",
+          "-5, -15",
+          "0, 30",
+          "10"
+        ],
+        "hint": "Set the two expressions equal. Move all terms to one side. Then divide by −2.",
+        "explanation": "−2x² + 60x = 20x + 150, so −2x² + 40x − 150 = 0. Divide by −2: x² − 20x + 75 = 0. Then (x − 5)(x − 15) = 0. The prices are 5 and 15 dollars."
+      }
+    ]
+  },
+  "module-12-lesson-8": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.12.8.source-objective-1",
+        "question": "For x = 0, 1, 2, 3, 4, the y-values are 5, 8, 13, 20, 29. Which type of function fits the data?",
+        "options": [
+          "Linear",
+          "Exponential",
+          "Quadratic"
+        ],
+        "answer": "Quadratic",
+        "hint": "Find the first differences. Then find the differences of these differences.",
+        "explanation": "The first differences are 3, 5, 7, 9. They are not constant. The second differences are 2, 2, 2. They are constant and not 0. The function is quadratic."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.12.8.source-objective-1",
+        "question": "For x = 0, 1, 2, 3, 4, the y-values are 96, 48, 24, 12, 6. Which statement is correct?",
+        "options": [
+          "Exponential, because each ratio is 1/2",
+          "Linear, because the first differences are constant",
+          "Quadratic, because the second differences are constant",
+          "Linear, because y always decreases"
+        ],
+        "answer": "Exponential, because each ratio is 1/2",
+        "hint": "Divide each y-value by the y-value before it.",
+        "explanation": "48/96 = 1/2, 24/48 = 1/2, 12/24 = 1/2 and 6/12 = 1/2. The ratios are constant. The function is exponential."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.12.8.source-objective-2",
+        "question": "For x = 0, 1, 2, 3, the y-values are 1, 6, 17, 34. A quadratic function fits the data. Write its equation in the form y = ax² + bx + c.",
+        "answer": [
+          "y=3x^2+2x+1"
+        ],
+        "alsoCorrect": [
+          "3x² + 2x + 1"
+        ],
+        "wrong": [
+          "y=6x^2-x+1",
+          "y=5x+1",
+          "y=3x^2+5x+1"
+        ],
+        "hint": "For steps of 1 in x, the second difference is 2a. The value at x = 0 is c.",
+        "explanation": "The first differences are 5, 11, 17. The second difference is 6, so a = 3. At x = 0, c = 1. At x = 1, 3 + b + 1 = 6, so b = 2. The equation is y = 3x² + 2x + 1."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.12.8.source-objective-2",
+        "question": "A scientist counts bacteria each hour. At 0, 1, 2 and 3 hours, the counts are 40, 120, 360 and 1,080. Write a model of the form y = a · bˣ. Use it to predict the count at 5 hours.",
+        "answer": 9720,
+        "wrong": [
+          "3240",
+          "29160",
+          "2520",
+          "600"
+        ],
+        "hint": "The value at x = 0 is a. The constant ratio is b.",
+        "explanation": "a = 40 and b = 120/40 = 3. The model is y = 40 · 3ˣ. At 5 hours, y = 40 · 3⁵ = 40 · 243 = 9,720."
+      }
+    ]
+  },
+  "module-12-lesson-9": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.12.9.source-objective-1",
+        "question": "Let f(x) = 4x² − 3x + 2 and g(x) = x² + 5x − 6. Find (f + g)(x).",
+        "answer": {
+          "polynomial": "5x^2+2x-4"
+        },
+        "wrong": [
+          "5x^2-2x-4",
+          "5x^2-8x-4",
+          "3x^2-8x+8"
+        ],
+        "hint": "Add the two expressions. Combine like terms.",
+        "explanation": "4x² + x² = 5x². Then −3x + 5x = 2x, and 2 − 6 = −4. The answer is 5x² + 2x − 4."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.12.9.source-objective-1",
+        "question": "A club sells n cakes. Its income is R(n) = 15n dollars. Its cost is C(n) = 6n + 45 dollars. The profit is (R − C)(n). Write the profit as a simplified expression.",
+        "answer": {
+          "polynomial": "9n-45"
+        },
+        "wrong": [
+          "9n+45",
+          "21n+45",
+          "6n+45"
+        ],
+        "hint": "Subtract the whole cost. Change the sign of both terms in C(n).",
+        "explanation": "15n − (6n + 45) = 15n − 6n − 45. The profit is 9n − 45."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.12.9.source-objective-2",
+        "question": "Let f(x) = x² + 1 and g(x) = x − 4. Find f(g(x)). Expand your answer.",
+        "answer": {
+          "polynomial": "x^2-8x+17"
+        },
+        "wrong": [
+          "x^2-3",
+          "x^2+17",
+          "x^2-15",
+          "x^3-4x^2+x-4"
+        ],
+        "hint": "Put g(x) in place of x in the rule for f.",
+        "explanation": "f(g(x)) = (x − 4)² + 1 = x² − 8x + 16 + 1. The answer is x² − 8x + 17."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.12.9.source-objective-2",
+        "question": "A jacket has a price of x dollars. First, the store cuts the price in half. The rule is f(x) = 0.5x. Next, a coupon takes away $15. The rule is g(x) = x − 15. Which expression gives the final price?",
+        "options": [
+          "f(g(x))",
+          "g(f(x))",
+          "f(x) + g(x)",
+          "f(x) · g(x)"
+        ],
+        "answer": "g(f(x))",
+        "hint": "The output of the first rule is the input of the second rule. The first rule goes inside.",
+        "explanation": "The half price is f(x). The coupon uses this result as its input. The final price is g(f(x)) = 0.5x − 15."
+      }
+    ]
+  }
+}

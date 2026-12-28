@@ -1,0 +1,376 @@
+{
+  "module-13-lesson-1": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.13.1.graph-the-image-of-a-figure-after-a-reflection-over-a-given",
+        "question": "Reflect the point (−6, 5) across the x-axis. What are the coordinates of the image? Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(-6,-5)",
+          "-6,-5"
+        ],
+        "wrong": [
+          "(6,5)",
+          "(5,-6)",
+          "(6,-5)"
+        ],
+        "hint": "The x-axis is horizontal. The point moves straight up or down. Which coordinate changes?",
+        "explanation": "Reflection across the x-axis uses (x, y) → (x, −y). The x-coordinate stays −6. The y-coordinate becomes −5. The image is (−6, −5)."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.13.1.determine-the-coordinates-of-the-image-of-a-point-after-a-re",
+        "question": "Reflect the point K(8, −5) across the horizontal line y = 2. What are the coordinates of the image? Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(8,9)",
+          "8,9"
+        ],
+        "wrong": [
+          "(8,5)",
+          "(-4,-5)",
+          "(8,7)"
+        ],
+        "hint": "Find the vertical distance from K to the line. The image is the same distance on the other side.",
+        "explanation": "K is 7 units below y = 2. The image is 7 units above the line, so its y-coordinate is 2 + 7 = 9. The x-coordinate stays 8. The image is (8, 9)."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.13.1.graph-the-image-of-a-figure-after-a-reflection-over-a-given",
+        "question": "Triangle ABC has vertices A(2, 7), B(−3, 4) and C(5, −1). You reflect it across the line y = x. Which list gives the vertices of the image?",
+        "options": [
+          "A′(−7, −2), B′(−4, 3), C′(1, −5)",
+          "A′(2, −7), B′(−3, −4), C′(5, 1)",
+          "A′(7, 2), B′(4, −3), C′(−1, 5)",
+          "A′(−2, 7), B′(3, 4), C′(−5, −1)"
+        ],
+        "answer": "A′(7, 2), B′(4, −3), C′(−1, 5)",
+        "hint": "For the line y = x, the two coordinates of each point trade places. Do not change the signs.",
+        "explanation": "Reflection across y = x uses (x, y) → (y, x). A(2, 7) goes to (7, 2). B(−3, 4) goes to (4, −3). C(5, −1) goes to (−1, 5). The image is A′(7, 2), B′(4, −3), C′(−1, 5)."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.13.1.determine-the-coordinates-of-the-image-of-a-point-after-a-re",
+        "question": "On a park map, a straight path is the line x = 4. A bench is at (−3, 6). A second bench is the mirror image of the first bench across the path. What are the coordinates of the second bench? Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(11,6)",
+          "11,6"
+        ],
+        "wrong": [
+          "(3,6)",
+          "(5,6)",
+          "(-3,2)"
+        ],
+        "hint": "Count the units from the first bench to the path. Go the same distance past the path.",
+        "explanation": "The first bench is 4 − (−3) = 7 units left of the path. The second bench is 7 units right of the path, at x = 4 + 7 = 11. The y-coordinate stays 6. The second bench is at (11, 6)."
+      }
+    ]
+  },
+  "module-13-lesson-2": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.13.2.find-the-translation-vector-that-maps-a-preimage-to-its-imag",
+        "question": "A translation sends the point (6, 1) to (−2, 4). Its translation vector is ⟨a, b⟩. What is (a, b)? Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(-8,3)",
+          "-8,3",
+          "⟨-8,3⟩",
+          "<-8,3>"
+        ],
+        "wrong": [
+          "(8,-3)",
+          "(4,5)",
+          "(3,-8)"
+        ],
+        "hint": "Subtract the first point from its image. Do this for x and then for y.",
+        "explanation": "Use image minus preimage. a = −2 − 6 = −8. b = 4 − 1 = 3. So (a, b) is (−8, 3)."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.13.2.find-the-translation-vector-that-maps-a-preimage-to-its-imag",
+        "question": "In a light show, every light moves by the same translation. The light at (2, −6) moves to (−5, −2). Where does the light at (4, 3) move? Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(-3,7)",
+          "-3,7"
+        ],
+        "wrong": [
+          "(11,-1)",
+          "(-3,-5)",
+          "(1,-5)"
+        ],
+        "hint": "First find how far x and y change for the light that you know. Then use the same changes for the other light.",
+        "explanation": "The change in x is −5 − 2 = −7. The change in y is −2 − (−6) = 4. Then 4 + (−7) = −3 and 3 + 4 = 7. The light moves to (−3, 7)."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.13.2.determine-whether-a-given-transformation-between-two-figures",
+        "question": "Triangle ABC has vertices A(0, 1), B(4, 1) and C(0, 3). Which triangle is a translation image of triangle ABC?",
+        "options": [
+          "A′(0, 1), B′(−4, 1), C′(0, 3)",
+          "A′(5, −1), B′(9, −1), C′(5, 1)",
+          "A′(0, 2), B′(8, 2), C′(0, 6)",
+          "A′(5, 3), B′(9, 3), C′(5, 1)"
+        ],
+        "answer": "A′(5, −1), B′(9, −1), C′(5, 1)",
+        "hint": "Find the vector from each vertex to its image. In a translation, all three vectors are equal.",
+        "explanation": "For A′(5, −1), B′(9, −1), C′(5, 1), each vertex moves by the vector ⟨5, −2⟩. In each other list, the vertices do not all move by the same vector. The answer is A′(5, −1), B′(9, −1), C′(5, 1)."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.13.2.determine-whether-a-given-transformation-between-two-figures",
+        "question": "Triangle DEF has vertices D(1, 2), E(6, 2) and F(1, 5). Its image has vertices D′(−3, 8), E′(2, 8) and F′(−3, k). What value of k makes this a translation?",
+        "answer": 11,
+        "wrong": [
+          "5",
+          "8",
+          "-1"
+        ],
+        "hint": "Find the change in y from D to D′. In a translation, F must have the same change.",
+        "explanation": "D and E each move by the vector ⟨−4, 6⟩. F must move by the same vector. So k = 5 + 6 = 11."
+      }
+    ]
+  },
+  "module-13-lesson-3": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.13.3.graph-the-image-of-a-polygon-after-a-rotation-of-90-180-or-2",
+        "question": "Rotate the point (−5, 2) by 180° about the origin. What are the coordinates of the image? Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(5,-2)",
+          "5,-2"
+        ],
+        "wrong": [
+          "(-2,-5)",
+          "(2,5)",
+          "(-5,-2)"
+        ],
+        "hint": "A 180° rotation is a half turn. The image is on the opposite side of the origin.",
+        "explanation": "A 180° rotation about the origin uses (x, y) → (−x, −y). So (−5, 2) goes to (5, −2)."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.13.3.graph-the-image-of-a-polygon-after-a-rotation-of-90-180-or-2",
+        "question": "One vertex of a triangle is A(7, 3). The triangle rotates 90° counterclockwise about the point (1, −2). What are the coordinates of A′? Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(-4,4)",
+          "-4,4"
+        ],
+        "wrong": [
+          "(6,-8)",
+          "(-3,7)",
+          "(-5,6)"
+        ],
+        "hint": "Subtract the center from A. Use the rule (x, y) → (−y, x). Then add the center again.",
+        "explanation": "Subtract the center: (7 − 1, 3 − (−2)) = (6, 5). Rotate: (6, 5) → (−5, 6). Add the center: (−5 + 1, 6 + (−2)) = (−4, 4). So A′ is (−4, 4)."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.13.3.analyze-properties-preserved-under-rotations-and-identify-co",
+        "question": "In triangle XYZ, side XY is 9 centimeters long and angle Y measures 64°. The triangle rotates 90° counterclockwise about the point (2, 1). Which statement about the image is true?",
+        "options": [
+          "X′Y′ = 9 centimeters and angle Y′ = 154°",
+          "X′Y′ = 9 centimeters and angle Y′ = 90°",
+          "X′Y′ = 18 centimeters and angle Y′ = 64°",
+          "X′Y′ = 9 centimeters and angle Y′ = 64°"
+        ],
+        "answer": "X′Y′ = 9 centimeters and angle Y′ = 64°",
+        "hint": "A rotation turns the triangle. Does it change the size or the shape?",
+        "explanation": "A rotation keeps side lengths and angle measures the same. The 90° tells how far the triangle turns. It does not change the angles of the triangle. So X′Y′ = 9 centimeters and angle Y′ = 64°."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.13.3.analyze-properties-preserved-under-rotations-and-identify-co",
+        "question": "A wheel turns about its center, C(2, 3). A light on the wheel is at P(10, 9). The wheel rotates 90° counterclockwise, and the light moves to P′. Each unit is 1 meter. How far is P′ from C, in meters?",
+        "answer": 10,
+        "wrong": [
+          "14",
+          "100",
+          "90"
+        ],
+        "hint": "A rotation keeps each point the same distance from the center. Find the distance from P to C.",
+        "explanation": "A rotation does not change the distance from the center, so CP′ = CP. The horizontal change is 8 and the vertical change is 6. CP = √(64 + 36) = √100 = 10. So P′ is 10 meters from C."
+      }
+    ]
+  },
+  "module-13-lesson-4": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.13.4.graph-the-image-of-a-figure-after-a-glide-reflection-or-othe",
+        "question": "A glide reflection first translates each point by the vector ⟨6, 0⟩. Then it reflects the result across the x-axis. What is the final image of (−3, 2)? Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(3,-2)",
+          "3,-2"
+        ],
+        "wrong": [
+          "(3,2)",
+          "(-3,2)",
+          "(-9,-2)"
+        ],
+        "hint": "Do the translation first. Then change the sign of the y-coordinate only.",
+        "explanation": "Translate: (−3 + 6, 2 + 0) = (3, 2). Reflect across the x-axis: (3, 2) → (3, −2). The final image is (3, −2)."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.13.4.graph-the-image-of-a-figure-after-a-glide-reflection-or-othe",
+        "question": "Reflect the point (4, −1) across the y-axis. Then rotate the result 90° counterclockwise about the origin. What are the coordinates of the final image? Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(1,-4)",
+          "1,-4"
+        ],
+        "wrong": [
+          "(-1,4)",
+          "(-4,-1)",
+          "(-1,-4)"
+        ],
+        "hint": "Keep the order. Use (x, y) → (−x, y) first. Then use (x, y) → (−y, x) on the new point.",
+        "explanation": "Reflect across the y-axis: (4, −1) → (−4, −1). Rotate 90° counterclockwise: (−4, −1) → (1, −4). The final image is (1, −4)."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.13.4.identify-a-single-transformation-that-is-equivalent-to-a-com",
+        "question": "Lines m and n intersect at point P. The angle between them is 35°. A figure is reflected across line m and then across line n. Which single transformation gives the same final image?",
+        "options": [
+          "A rotation of 35° about P",
+          "A rotation of 70° about P",
+          "A translation of 70 units",
+          "A reflection across line n"
+        ],
+        "answer": "A rotation of 70° about P",
+        "hint": "The lines intersect. Does the figure slide or turn? Think about how the size of the turn relates to the angle between the lines.",
+        "explanation": "Two reflections in intersecting lines are equal to a rotation about the intersection point. The rotation angle is twice the angle between the lines: 2 × 35° = 70°. The answer is a rotation of 70° about P."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.13.4.identify-a-single-transformation-that-is-equivalent-to-a-com",
+        "question": "A machine prints a leaf pattern. It reflects the leaf across a line. Then it reflects the image across a second line that is parallel to the first line. The two lines are 9 centimeters apart. How far is each point of the leaf from its final image, in centimeters?",
+        "answer": 18,
+        "wrong": [
+          "9",
+          "4.5",
+          "36"
+        ],
+        "hint": "Two reflections in parallel lines are equal to one translation. Compare its length with the distance between the lines.",
+        "explanation": "Two reflections in parallel lines are equal to a translation. Its length is twice the distance between the lines: 2 × 9 = 18. Each point is 18 centimeters from its final image."
+      }
+    ]
+  },
+  "module-13-lesson-5": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.13.5.determine-whether-a-regular-polygon-will-tessellate-the-plan",
+        "question": "Find the measure of each interior angle of a regular 10-sided polygon, in degrees.",
+        "answer": 144,
+        "answerFormat": "degrees",
+        "wrong": [
+          "36",
+          "1440",
+          "180"
+        ],
+        "hint": "The interior angles of an n-sided polygon have a sum of (n − 2) × 180°. The polygon is regular, so all its angles are equal.",
+        "explanation": "The sum of the angles is (10 − 2) × 180° = 1440°. There are 10 equal angles, and 1440 ÷ 10 = 144. Each interior angle is 144°."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.13.5.determine-whether-a-regular-polygon-will-tessellate-the-plan",
+        "question": "Each interior angle of a regular 18-sided polygon measures 160°. Can copies of this polygon alone tessellate the plane?",
+        "options": [
+          "Yes. 160 is less than 180.",
+          "Yes. All regular polygons tessellate.",
+          "No. Angles of 160° cannot fit exactly around a point.",
+          "No. A polygon must have four sides to tessellate."
+        ],
+        "answer": "No. Angles of 160° cannot fit exactly around a point.",
+        "hint": "The angles around each point must have a sum of exactly 360°, with no gap and no overlap.",
+        "explanation": "360 ÷ 160 = 2.25. Two angles leave a gap, and three angles overlap. The polygon does not tessellate. The answer is: No. Angles of 160° cannot fit exactly around a point."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.13.5.determine-whether-a-tessellation-can-be-created-from-a-given",
+        "question": "A tile is a quadrilateral with angles 70°, 85°, 95° and 110°. It has no equal sides. Can copies of this tile tessellate the plane?",
+        "options": [
+          "No. The tile is not a regular polygon.",
+          "Yes. Rotate copies 180° about side midpoints so that all four angles meet at each point.",
+          "No. Angles of 110° cannot fit exactly around a point.",
+          "Yes. Every polygon can tessellate the plane."
+        ],
+        "answer": "Yes. Rotate copies 180° about side midpoints so that all four angles meet at each point.",
+        "hint": "Add the four angles of the tile. Then think about the angles that must fit around one point.",
+        "explanation": "70 + 85 + 95 + 110 = 360, so one of each angle fits around a point. Rotations of 180° about the midpoints of the sides put the angles in place. Any quadrilateral can tessellate. The answer is: Yes. Rotate copies 180° about side midpoints so that all four angles meet at each point."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.13.5.determine-whether-a-tessellation-can-be-created-from-a-given",
+        "question": "An artist covers a floor with copies of one triangle. Its angles are 40°, 60° and 80°. There are no gaps and no overlaps. At each point where corners meet, the artist uses the same number of each angle. No corner touches the middle of a side. How many triangle corners meet at each point?",
+        "answer": 6,
+        "wrong": [
+          "3",
+          "2",
+          "9"
+        ],
+        "hint": "Find the sum of one 40° angle, one 60° angle and one 80° angle. How many of these groups make 360°?",
+        "explanation": "One group of three angles has a sum of 40° + 60° + 80° = 180°. A full turn is 360°, so two groups meet at each point. That is 2 × 3 = 6 corners."
+      }
+    ]
+  },
+  "module-13-lesson-6": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.13.6.identify-and-draw-lines-of-symmetry-for-two-dimensional-figu",
+        "question": "How many lines of symmetry does a regular 9-sided polygon have?",
+        "answer": 9,
+        "wrong": [
+          "1",
+          "18",
+          "3"
+        ],
+        "hint": "Compare the number of sides of a square with its number of lines of symmetry.",
+        "explanation": "A regular polygon has the same number of lines of symmetry as sides. A regular 9-sided polygon has 9 lines of symmetry."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.13.6.identify-and-draw-lines-of-symmetry-for-two-dimensional-figu",
+        "question": "Which figure has exactly one line of symmetry?",
+        "options": [
+          "A rectangle with sides 4 and 9",
+          "A parallelogram with sides 4 and 9 and no right angles",
+          "A triangle with sides 6, 6 and 6",
+          "A triangle with sides 5, 5 and 8"
+        ],
+        "answer": "A triangle with sides 5, 5 and 8",
+        "hint": "Imagine that you fold each figure. Count all the folds that make the two halves match.",
+        "explanation": "The triangle with sides 5, 5 and 8 is isosceles. Its only line of symmetry goes through the vertex between the equal sides. The rectangle has 2 lines, the parallelogram has 0 and the equilateral triangle has 3. The answer is a triangle with sides 5, 5 and 8."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.13.6.determine-whether-a-figure-has-rotational-symmetry-and-justi",
+        "question": "A regular polygon rotates about its center. The smallest rotation that maps it onto itself is 20°. How many sides does the polygon have?",
+        "answer": 18,
+        "wrong": [
+          "20",
+          "9",
+          "340"
+        ],
+        "hint": "Find how many 20° turns make one full turn.",
+        "explanation": "The smallest rotation is 360° divided by the order of symmetry. The order is 360 ÷ 20 = 18. For a regular polygon, the order is equal to the number of sides. The polygon has 18 sides."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.13.6.determine-whether-a-figure-has-rotational-symmetry-and-justi",
+        "question": "A fan has 4 identical curved blades. They are spaced equally around the center. All the blades curve in the same direction. You look at the fan from the front. Which statement describes its symmetry?",
+        "options": [
+          "It has rotational symmetry of order 4 and no lines of symmetry.",
+          "It has rotational symmetry of order 4 and 4 lines of symmetry.",
+          "It has 4 lines of symmetry and no rotational symmetry.",
+          "It has no rotational symmetry and no lines of symmetry."
+        ],
+        "answer": "It has rotational symmetry of order 4 and no lines of symmetry.",
+        "hint": "First turn the fan by the angle between two blades. Then imagine the fan in a mirror. Do the blades still curve the same way?",
+        "explanation": "A turn of 90° moves each blade onto the next blade, so the order is 360 ÷ 90 = 4. A reflection makes the blades curve in the opposite direction, so the fan has no line of symmetry. The answer is: It has rotational symmetry of order 4 and no lines of symmetry."
+      }
+    ]
+  }
+}

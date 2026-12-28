@@ -1,0 +1,332 @@
+{
+  "module-13-lesson-1": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.13.1.apply-reciprocal-and-quotient-identities-to-simplify-and-eva",
+        "question": "For an angle θ, sin θ = 8/17 and cos θ = 15/17. Find sec θ. Enter a fraction.",
+        "answer": "17/15",
+        "answerFormat": "exactValue",
+        "wrong": [
+          "17/8",
+          "15/17",
+          "8/15"
+        ],
+        "hint": "Secant is the reciprocal of cosine.",
+        "explanation": "sec θ = 1/cos θ = 1 ÷ (15/17) = 17/15."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.13.2.use-pythagorean-identities-to-find-missing-trig-values-and-s",
+        "question": "Angle θ is in Quadrant IV and cos θ = 7/25. Find sin θ. Enter a fraction.",
+        "answer": "-24/25",
+        "answerFormat": "exactValue",
+        "alsoCorrect": [
+          "-0.96"
+        ],
+        "wrong": [
+          "24/25",
+          "18/25",
+          "-18/25"
+        ],
+        "hint": "Use sin² θ + cos² θ = 1. Then use the quadrant to choose the sign.",
+        "explanation": "sin² θ = 1 − 49/625 = 576/625. The size of sin θ is 24/25. Sine is negative in Quadrant IV. So sin θ = −24/25."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.13.1.apply-reciprocal-and-quotient-identities-to-simplify-and-eva",
+        "question": "Simplify cot θ · sec θ for angles where both functions are defined.",
+        "options": [
+          "sin θ",
+          "tan θ",
+          "csc θ",
+          "1"
+        ],
+        "answer": "csc θ",
+        "hint": "Write cotangent and secant with sine and cosine. Then cancel.",
+        "explanation": "cot θ · sec θ = (cos θ/sin θ) · (1/cos θ) = 1/sin θ. The answer is csc θ."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.13.2.use-pythagorean-identities-to-find-missing-trig-values-and-s",
+        "question": "Simplify (1 − sin² θ) · tan² θ for angles where tan θ is defined.",
+        "options": [
+          "sin² θ",
+          "cos² θ",
+          "tan² θ",
+          "1"
+        ],
+        "answer": "sin² θ",
+        "hint": "Replace 1 − sin² θ with one squared function. Then write tangent with sine and cosine.",
+        "explanation": "1 − sin² θ = cos² θ. Then cos² θ · (sin² θ/cos² θ) = sin² θ."
+      }
+    ]
+  },
+  "module-13-lesson-2": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.13.2.apply-sin-cos-1-and-its-pythagorean-variants",
+        "question": "Which expression is equal to sec² θ − 1 for all angles where sec θ is defined?",
+        "options": [
+          "cos² θ",
+          "cot² θ",
+          "csc² θ",
+          "tan² θ"
+        ],
+        "answer": "tan² θ",
+        "hint": "Divide each term of sin² θ + cos² θ = 1 by cos² θ.",
+        "explanation": "Dividing by cos² θ gives tan² θ + 1 = sec² θ. Subtract 1 from both sides. So sec² θ − 1 = tan² θ."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.13.2.apply-sin-cos-1-and-its-pythagorean-variants",
+        "question": "Angle θ is between 0° and 90°, and tan θ = 5/12. Use a Pythagorean identity to find sec θ. Enter a fraction.",
+        "answer": "13/12",
+        "answerFormat": "exactValue",
+        "wrong": [
+          "12/13",
+          "17/12",
+          "169/144",
+          "-13/12"
+        ],
+        "hint": "Find the identity that has tan² θ and sec² θ. Square 5/12 and add 1. Then take the positive square root.",
+        "explanation": "sec² θ = 1 + 25/144 = 169/144. Secant is positive between 0° and 90°. So sec θ = 13/12."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.13.1.verify-trigonometric-identities-using-fundamental-relationsh",
+        "question": "A student verifies the identity cos θ · (sec θ − cos θ) = sin² θ. Which first step is correct?",
+        "options": [
+          "Replace sec θ with 1/sin θ",
+          "Replace sec θ with 1/cos θ",
+          "Replace sec θ − cos θ with 1",
+          "Replace sin² θ with 1 + cos² θ"
+        ],
+        "answer": "Replace sec θ with 1/cos θ",
+        "hint": "Change only one side. Use a reciprocal identity.",
+        "explanation": "sec θ = 1/cos θ. The left side becomes cos θ · (1/cos θ − cos θ) = 1 − cos² θ, where cos θ is not 0. By the Pythagorean identity, 1 − cos² θ = sin² θ. The correct first step is to replace sec θ with 1/cos θ."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.13.1.verify-trigonometric-identities-using-fundamental-relationsh",
+        "question": "Which equation is an identity? It must be true for every angle where both sides are defined.",
+        "options": [
+          "tan θ · csc θ = sec θ",
+          "sin θ + cos θ = 1",
+          "cos θ · csc θ = tan θ",
+          "1 + sin² θ = cos² θ"
+        ],
+        "answer": "tan θ · csc θ = sec θ",
+        "hint": "Write each function with sine and cosine. Then simplify one side.",
+        "explanation": "tan θ · csc θ = (sin θ/cos θ) · (1/sin θ) = 1/cos θ = sec θ. The other equations are false for some angles, for example θ = 60°."
+      }
+    ]
+  },
+  "module-13-lesson-3": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.13.3.apply-sum-and-difference-identities-for-sine-cosine-and-tang",
+        "question": "Use an identity to find the exact value of cos 50° cos 10° − sin 50° sin 10°.",
+        "answer": "1/2",
+        "answerFormat": "exactValue",
+        "alsoCorrect": [
+          "0.5"
+        ],
+        "wrong": [
+          "√3/2",
+          "-1/2",
+          "60"
+        ],
+        "hint": "This is the form cos A cos B − sin A sin B. Which angle do you get?",
+        "explanation": "The expression equals cos(50° + 10°) = cos 60° = 1/2."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.13.3.apply-sum-and-difference-identities-for-sine-cosine-and-tang",
+        "question": "Use 105° = 60° + 45° to find the exact value of cos 105°.",
+        "options": [
+          "(√2 + √6)/4",
+          "(√6 − √2)/4",
+          "(1 + √2)/2",
+          "(√2 − √6)/4"
+        ],
+        "answer": "(√2 − √6)/4",
+        "hint": "Use cos(A + B) = cos A cos B − sin A sin B.",
+        "explanation": "cos 60° cos 45° − sin 60° sin 45° = (1/2)(√2/2) − (√3/2)(√2/2). This equals √2/4 − √6/4 = (√2 − √6)/4."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.13.3.apply-sum-and-difference-identities-for-sine-cosine-and-tang",
+        "question": "Angles A and B are between 0° and 90°. sin A = 3/5, cos A = 4/5, sin B = 5/13 and cos B = 12/13. Find sin(A + B). Enter a fraction.",
+        "answer": "56/65",
+        "answerFormat": "exactValue",
+        "wrong": [
+          "16/65",
+          "64/65",
+          "33/65"
+        ],
+        "hint": "Use sin(A + B) = sin A cos B + cos A sin B. Do not add the two sines.",
+        "explanation": "(3/5)(12/13) + (4/5)(5/13) = 36/65 + 20/65. The answer is 56/65."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.13.3.apply-sum-and-difference-identities-for-sine-cosine-and-tang",
+        "question": "A camera turns up through angle A. Then it turns up through angle B. Both angles are between 0° and 45°. tan A = 1/2 and tan B = 1/3. Use an identity to find the total angle A + B in degrees.",
+        "answer": 45,
+        "answerFormat": "degrees",
+        "alsoCorrect": [
+          "45°"
+        ],
+        "wrong": [
+          "1",
+          "90",
+          "135"
+        ],
+        "hint": "Find tan(A + B) first. Then find the angle with this tangent.",
+        "explanation": "tan(A + B) = (1/2 + 1/3)/(1 − (1/2)(1/3)) = (5/6)/(5/6) = 1. The total is between 0° and 90°, and tan 45° = 1. So A + B = 45°."
+      }
+    ]
+  },
+  "module-13-lesson-4": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.13.4.apply-double-angle-identities-for-sine-cosine-all-three-form",
+        "question": "For an angle θ, sin θ = 12/13 and cos θ = 5/13. Find sin 2θ. Enter a fraction.",
+        "answer": "120/169",
+        "answerFormat": "exactValue",
+        "wrong": [
+          "60/169",
+          "24/13",
+          "17/13"
+        ],
+        "hint": "Use sin 2θ = 2 sin θ cos θ.",
+        "explanation": "2 · (12/13) · (5/13) = 120/169."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.13.4.apply-double-angle-identities-for-sine-cosine-all-three-form",
+        "question": "For an angle θ, cos θ = 1/4. Find cos 2θ. Enter a fraction.",
+        "answer": "-7/8",
+        "answerFormat": "exactValue",
+        "alsoCorrect": [
+          "-0.875"
+        ],
+        "wrong": [
+          "7/8",
+          "1/2",
+          "-1/2",
+          "-15/16"
+        ],
+        "hint": "You know only cosine. Use cos 2θ = 2 cos² θ − 1.",
+        "explanation": "2 · (1/4)² − 1 = 2/16 − 1 = 1/8 − 1 = −7/8."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.13.4.apply-double-angle-identities-for-sine-cosine-all-three-form",
+        "question": "For an angle θ, tan θ = 1/3. Find tan 2θ. Enter a fraction.",
+        "answer": "3/4",
+        "answerFormat": "exactValue",
+        "alsoCorrect": [
+          "0.75"
+        ],
+        "wrong": [
+          "2/3",
+          "3/5",
+          "1/6"
+        ],
+        "hint": "Use tan 2θ = 2 tan θ/(1 − tan² θ).",
+        "explanation": "The numerator is 2 · 1/3 = 2/3. The denominator is 1 − 1/9 = 8/9. Then (2/3) ÷ (8/9) = 3/4."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.13.4.apply-double-angle-identities-for-sine-cosine-all-three-form",
+        "question": "The model for a sound wave is S = 8 sin θ cos θ. Which expression is equal to S for every θ?",
+        "options": [
+          "8 sin 2θ",
+          "16 sin 2θ",
+          "4 sin 2θ",
+          "4 cos 2θ"
+        ],
+        "answer": "4 sin 2θ",
+        "hint": "sin 2θ = 2 sin θ cos θ. How many times does 2 sin θ cos θ go into the expression?",
+        "explanation": "8 sin θ cos θ = 4 · (2 sin θ cos θ) = 4 sin 2θ."
+      }
+    ]
+  },
+  "module-13-lesson-5": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.13.5.solve-trigonometric-equations-on-a-restricted-domain-using-a",
+        "question": "Solve 2 sin θ + √3 = 0 for 0° ≤ θ < 360°. Enter only the numbers of degrees, without the ° sign. Separate the numbers with a comma.",
+        "answer": "240, 300",
+        "answerFormat": "numberSet",
+        "alsoCorrect": [
+          "300, 240"
+        ],
+        "wrong": [
+          "60, 120",
+          "240",
+          "210, 330",
+          "120, 240"
+        ],
+        "hint": "First find sin θ. Sine is negative in Quadrants III and IV.",
+        "explanation": "sin θ = −√3/2. The reference angle is 60°. The angles are 180° + 60° = 240° and 360° − 60° = 300°."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.13.5.solve-trigonometric-equations-on-a-restricted-domain-using-a",
+        "question": "Solve 2 sin² θ − sin θ = 0 for 0° ≤ θ < 360°. Enter only the numbers of degrees, without the ° sign. Separate the numbers with a comma.",
+        "answer": "0, 30, 150, 180",
+        "answerFormat": "numberSet",
+        "wrong": [
+          "30, 150",
+          "0, 180",
+          "0, 30, 150, 180, 360",
+          "0, 30"
+        ],
+        "hint": "Factor out sin θ. Do not divide by sin θ, because you can lose solutions.",
+        "explanation": "sin θ(2 sin θ − 1) = 0. If sin θ = 0, then θ = 0° or 180°. If sin θ = 1/2, then θ = 30° or 150°. The solutions are 0, 30, 150, 180."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.13.5.use-graphical-methods-to-verify-solutions-of-trigonometric-e",
+        "question": "The height of a seat on a wheel is h = 10 + 8 sin θ meters. A student graphs this curve and the line h = 6 for 0° ≤ θ < 360°. At which angles do the curve and the line meet? Enter only the numbers of degrees, without the ° sign. Separate the numbers with a comma.",
+        "answer": "210, 330",
+        "answerFormat": "numberSet",
+        "alsoCorrect": [
+          "330, 210"
+        ],
+        "wrong": [
+          "30, 150",
+          "210",
+          "240, 300",
+          "150, 210"
+        ],
+        "hint": "At a meeting point, both heights are equal. Write 10 + 8 sin θ = 6.",
+        "explanation": "8 sin θ = −4, so sin θ = −1/2. The reference angle is 30°. The angles are 180° + 30° = 210° and 360° − 30° = 330°. The graphs meet at 210 and 330 degrees."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.13.5.use-graphical-methods-to-verify-solutions-of-trigonometric-e",
+        "question": "A student solves sin θ = cos θ for 0° ≤ θ < 360°. The student squares both sides and gets 45°, 135°, 225° and 315°. Then the student graphs y = sin θ and y = cos θ. At which of these angles do the graphs meet? Enter only the numbers of degrees, without the ° sign. Separate the numbers with a comma.",
+        "answer": "45, 225",
+        "answerFormat": "numberSet",
+        "alsoCorrect": [
+          "225, 45"
+        ],
+        "wrong": [
+          "45, 135, 225, 315",
+          "45",
+          "135, 315",
+          "45, 135"
+        ],
+        "hint": "Find the height of each graph at each angle. The heights must be equal.",
+        "explanation": "At 45°, both heights are √2/2. At 225°, both heights are −√2/2. At 135° and 315°, one height is √2/2 and the other is −√2/2, so the graphs do not meet. The solutions are 45 and 225 degrees."
+      }
+    ]
+  }
+}

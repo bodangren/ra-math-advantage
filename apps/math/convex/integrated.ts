@@ -10,7 +10,14 @@ import {
   type MutationCtx,
 } from "./_generated/server";
 import { courseLessons, lessonByCourseAndSlug } from "./lib/courses";
+import {
+  findIndependentWork,
+  independentScore,
+  type IndependentScore,
+} from "./lib/independent_work";
 import type { getTeacherGradebookDataHandler } from "./teacher";
+import { independentLesson, independentTarget } from "../lib/courses/independent";
+import type { Lesson11PublicProps } from "../lib/activities/lesson-1-1-practice";
 import { lessonPractice } from "../lib/courses/im1/lesson-practice";
 import { matchesNumericAnswer } from "../lib/courses/im2/practice/question";
 import { activeLessonAssignments } from "./teacher/content_authoring";
@@ -181,6 +188,7 @@ async function load(ctx: QueryCtx, { courseKey, lessonSlug, profileId }: Scope, 
   const published = await publishedCheckpoint(ctx, courseKey, lesson);
   if (!published) return null;
   const { version, phase, phases, activity } = published;
+  const independent = await findIndependentWork(ctx, lesson, phases);
   const saved = student
     ? await ctx.db
         .query("activity_submissions")
@@ -194,11 +202,56 @@ async function load(ctx: QueryCtx, { courseKey, lessonSlug, profileId }: Scope, 
     lesson,
     version,
     phase,
-    phases: phases.slice(0, -1),
+    phases: phases.filter((p) => p._id !== phase._id && p._id !== independent?.phase._id),
+    independent,
     activity,
     student,
     canSave: student && grant.status === "active",
     current: savedState(courseKey, lessonSlug, saved),
+  };
+}
+
+/** Checks access to IM1 and IM2 Independent work. Returns its phase. Other activities return nothing. */
+export async function openIndependentWork(
+  ctx: QueryCtx,
+  profileId: Id<"profiles">,
+  activity: Doc<"activities">,
+): Promise<Id<"phase_versions"> | undefined> {
+  const target = independentTarget(activity.stableActivityId);
+  if (!target) return;
+  const data = await load(ctx, { ...target, profileId }, true);
+  if (!data || "unassigned" in data || data.independent?.activity._id !== activity._id)
+    throw new ConvexError("unavailable");
+  return data.independent.phase._id;
+}
+
+// Send hints and worked solutions only after the student submits the work.
+async function independentLessonWork(
+  ctx: QueryCtx,
+  { courseKey, lessonSlug, profileId }: Scope,
+  activity: Doc<"activities">,
+  student: boolean,
+) {
+  const lesson = independentLesson(courseKey, lessonSlug);
+  const row = student
+    ? await ctx.db
+        .query("activity_submissions")
+        .withIndex("by_user_activity_attempt_ordinal", (q) =>
+          q.eq("userId", profileId).eq("activityId", activity._id),
+        )
+        .order("desc")
+        .first()
+    : null;
+  const parts = row?.submissionData.status === "graded" ? row.submissionData.parts : [];
+  return {
+    activityId: activity._id,
+    props: activity.props as Lesson11PublicProps,
+    feedback: parts.flatMap(({ partId, isCorrect }) => {
+      const question = lesson?.questions.find(({ id }) => id === partId);
+      if (!question) return [];
+      const { hint, explanation } = question;
+      return [{ id: partId, correct: isCorrect === true, hint, explanation }];
+    }),
   };
 }
 
@@ -243,6 +296,9 @@ export const getLesson = internalQuery({
       }),
     );
     const standards = await lessonStandards(ctx, version);
+    const independent = data.independent
+      ? await independentLessonWork(ctx, args, data.independent.activity, data.student)
+      : null;
     return {
       title: lesson.title,
       unit: lesson.unitNumber,
@@ -251,6 +307,7 @@ export const getLesson = internalQuery({
       standards,
       canSave,
       state: current.publicState,
+      independent,
     };
   },
 });
@@ -261,7 +318,7 @@ function readProgress(ctx: QueryCtx, userId: Id<"profiles">, phaseId: Id<"phase_
     .withIndex("by_user_and_phase", (q) => q.eq("userId", userId).eq("phaseId", phaseId))
     .unique();
 }
-async function recordProgress(
+export async function recordProgress(
   ctx: MutationCtx,
   userId: Id<"profiles">,
   phaseId: Id<"phase_versions">,
@@ -587,6 +644,7 @@ export type CheckpointReport = Pick<
     displayName: string;
     username: string;
     results: Outcome[];
+    independent?: IndependentScore[];
     history?: (CheckpointAttempt[] | null)[];
   }[];
 };
@@ -611,12 +669,14 @@ export const teacherCheckpoints = internalQuery({
     const { courseKey } = args;
     const lessons: CheckpointReport["lessons"] = [];
     const activities: Doc<"activities">[] = [];
+    const independent: (Doc<"activities"> | undefined)[] = [];
     for (const row of roster.lessons) {
       const lesson = await ctx.db.get(row.lessonId as Id<"lessons">);
       if (!lesson || lesson.unitNumber !== args.unitNumber) return null;
       const published = await publishedCheckpoint(ctx, courseKey, lesson);
       if (!published) return null;
       activities.push(published.activity);
+      independent.push((await findIndependentWork(ctx, lesson, published.phases))?.activity);
       const standards = (await lessonStandards(ctx, published.version)).map((s) => s.code);
       const item =
         courseKey === "im1"
@@ -641,6 +701,11 @@ export const teacherCheckpoints = internalQuery({
         username,
         results: await Promise.all(
           activities.map((activity) => outcome(ctx, studentId as Id<"profiles">, activity)),
+        ),
+        independent: await Promise.all(
+          independent.map((activity) =>
+            activity ? independentScore(ctx, studentId as Id<"profiles">, activity) : null,
+          ),
         ),
         ...(selected &&
           selected === studentId && {

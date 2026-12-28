@@ -1,0 +1,432 @@
+{
+  "module-10-lesson-1": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.10.1.understand-the-structure-of-an-axiomatic-system-and-distingu",
+        "question": "A game has two rules. Rule 1: Each player starts with 10 points. Rule 2: A player loses 3 points for each error. Kim makes 2 errors. Which statement is a conclusion?",
+        "options": [
+          "Each player starts with 10 points",
+          "A player loses 3 points for each error",
+          "Kim has 4 points",
+          "Kim makes 2 errors"
+        ],
+        "answer": "Kim has 4 points",
+        "hint": "The rules are axioms. A conclusion is a new statement that follows from the rules and the facts.",
+        "explanation": "The two rules are axioms. The 2 errors are a given fact. Use the rules: 10 − 2 × 3 = 4. The conclusion is that Kim has 4 points."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.10.1.understand-the-structure-of-an-axiomatic-system-and-distingu",
+        "question": "A sports league has 6 teams. The league has two rules. Rule 1: Each game has exactly two teams. Rule 2: Each pair of teams plays exactly one game. How many games follow from these rules?",
+        "answer": 15,
+        "wrong": [
+          "30",
+          "5",
+          "12",
+          "36"
+        ],
+        "hint": "Name the teams A to F. List the pairs. AB and BA are the same game.",
+        "explanation": "Each of the 6 teams plays 5 other teams. 6 × 5 = 30 counts each game two times. 30 ÷ 2 = 15 games."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.10.1.differentiate-between-synthetic-geometry-and-analytic-geomet",
+        "question": "Which method uses analytic geometry?",
+        "options": [
+          "Use the points (2, 1) and (2, 8) to find the length of a side",
+          "Use the fact that all sides of a square are equal",
+          "Use a compass to copy a segment",
+          "Use the fact that opposite sides of a rectangle are equal"
+        ],
+        "answer": "Use the points (2, 1) and (2, 8) to find the length of a side",
+        "hint": "Analytic geometry uses coordinates and algebra.",
+        "explanation": "The points (2, 1) and (2, 8) are coordinates. The length is 8 − 1 = 7. A method that uses coordinates is analytic geometry."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.10.1.differentiate-between-synthetic-geometry-and-analytic-geomet",
+        "question": "Rosa shows that the opposite sides of a figure have equal lengths. Her method is synthetic geometry. Which description fits her method?",
+        "options": [
+          "She puts the figure on a coordinate plane",
+          "She uses properties of the figure and no coordinates",
+          "She subtracts the x-coordinates of two points",
+          "She writes an equation for each side"
+        ],
+        "answer": "She uses properties of the figure and no coordinates",
+        "hint": "Synthetic geometry uses the properties of figures.",
+        "explanation": "Synthetic geometry uses properties and relationships of figures. It does not use coordinates. The description that fits is \"She uses properties of the figure and no coordinates.\""
+      }
+    ]
+  },
+  "module-10-lesson-2": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.10.2.identify-and-name-points-lines-and-planes-from-geometric-fig",
+        "question": "Two different planes intersect. What is their intersection?",
+        "options": [
+          "A point",
+          "A line",
+          "A line segment",
+          "A plane"
+        ],
+        "answer": "A line",
+        "hint": "Think of a wall and a floor in a room. Where do they meet?",
+        "explanation": "Two different planes that intersect share exactly one line."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.10.2.identify-and-name-points-lines-and-planes-from-geometric-fig",
+        "question": "Points R, S and T are on line m. Point V is not on line m. Which is another name for line RS?",
+        "options": [
+          "Line RV",
+          "Line SV",
+          "Plane RST",
+          "Line ST"
+        ],
+        "answer": "Line ST",
+        "hint": "Any two points on a line can name the line.",
+        "explanation": "S and T are both on line m, and R and S are on line m. So line ST and line RS are the same line. Point V is not on line m."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.10.2.determine-the-maximum-number-of-distinct-lines-or-planes-formed-by-point-subsets",
+        "question": "A drawing has 5 points. No three of the points are on one line. How many different lines can you draw through pairs of these points?",
+        "answer": 10,
+        "wrong": [
+          "20",
+          "5",
+          "25",
+          "4"
+        ],
+        "hint": "Join the first point to each other point. Then do the same with the next point. Count each line one time.",
+        "explanation": "Each of the 5 points pairs with 4 other points. 5 × 4 = 20 counts each line two times. 20 ÷ 2 = 10 lines."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.10.2.determine-the-maximum-number-of-distinct-lines-or-planes-formed-by-point-subsets",
+        "question": "Points A, B, C and D are in plane P. No three of these points are on one line. Point E is not in plane P. Any three of the five points name one plane. How many different planes do the five points name?",
+        "answer": 7,
+        "wrong": [
+          "10",
+          "6",
+          "4",
+          "5"
+        ],
+        "hint": "Any three of A, B, C and D name the same plane P. Count it one time. Then use point E with each pair of the other points.",
+        "explanation": "A, B, C and D name one plane, P. Point E and a pair of the other points name a new plane. The pairs are AB, AC, AD, BC, BD and CD, so there are 6 more planes. 1 + 6 = 7 planes."
+      }
+    ]
+  },
+  "module-10-lesson-3": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.10.3.find-the-length-of-a-segment-by-reading-coordinates-from-a-n",
+        "question": "On a number line, point C is at −12 and point D is at −3. What is the length of segment CD?",
+        "answer": 9,
+        "wrong": [
+          "15",
+          "-9",
+          "-15"
+        ],
+        "hint": "Subtract the lesser coordinate from the greater coordinate. −12 is less than −3.",
+        "explanation": "CD = −3 − (−12) = −3 + 12 = 9."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.10.3.find-the-length-of-a-segment-by-reading-coordinates-from-a-n",
+        "question": "A vertical number line shows height in meters. Sea level is 0. A bird is at 35 and a fish is at −18. The fish is directly below the bird. How far apart are they, in meters?",
+        "answer": 53,
+        "wrong": [
+          "17",
+          "-53",
+          "18"
+        ],
+        "hint": "Subtract the lesser coordinate from the greater coordinate. Be careful with the negative number.",
+        "explanation": "35 − (−18) = 35 + 18 = 53. They are 53 meters apart."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.10.3.apply-the-segment-addition-postulate-to-find-missing-segment",
+        "question": "Point Y is between X and Z. XY = 4n, YZ = n + 7 and XZ = 42. What is the length of YZ?",
+        "answer": 14,
+        "wrong": [
+          "7",
+          "28",
+          "35"
+        ],
+        "hint": "The two parts add to the whole segment. Solve for n. Then find n + 7.",
+        "explanation": "4n + n + 7 = 42, so 5n = 35 and n = 7. Then YZ = 7 + 7 = 14. Check: XY = 28 and 28 + 14 = 42."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.10.3.apply-the-segment-addition-postulate-to-find-missing-segment",
+        "question": "Town B is on a straight road between town A and town C. The distance from A to B is 6 kilometers more than 2 times the distance from B to C. The distance from A to C is 48 kilometers. What is the distance from B to C, in kilometers?",
+        "answer": 14,
+        "wrong": [
+          "34",
+          "18",
+          "21",
+          "42"
+        ],
+        "hint": "Let x be the distance from B to C. Write the distance from A to B with x. Then add the two parts.",
+        "explanation": "BC = x and AB = 2x + 6. The parts add to 48: x + 2x + 6 = 48. So 3x = 42 and x = 14. Check: AB = 34 and 34 + 14 = 48."
+      }
+    ]
+  },
+  "module-10-lesson-4": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.10.4.use-the-distance-formula-to-find-the-distance-between-two-po",
+        "question": "What is the distance between the points (2, −3) and (9, 21)?",
+        "answer": 25,
+        "wrong": [
+          "31",
+          "625",
+          "18"
+        ],
+        "hint": "Find the change in x and the change in y. Square both changes. Add them. Then take the square root.",
+        "explanation": "The change in x is 9 − 2 = 7. The change in y is 21 − (−3) = 24. √(7² + 24²) = √(49 + 576) = √625 = 25."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.10.4.use-the-distance-formula-to-find-the-distance-between-two-po",
+        "question": "What is the distance between the points (−2, 5) and (4, 1)? Round to the nearest tenth.",
+        "answer": {
+          "value": 7.2,
+          "tolerance": 0.05
+        },
+        "wrong": [
+          "4.5",
+          "10",
+          "52",
+          "2"
+        ],
+        "hint": "The change in x is 4 − (−2). Square it before you add.",
+        "explanation": "The changes are 4 − (−2) = 6 and 1 − 5 = −4. √(6² + (−4)²) = √(36 + 16) = √52 ≈ 7.2."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.10.4.apply-the-distance-formula-to-solve-real-world-problems",
+        "question": "A map has a school at (−8, −9) and a park at (12, 12). Each unit on the map is 0.5 kilometers. What is the straight distance from the school to the park, in kilometers?",
+        "answer": 14.5,
+        "wrong": [
+          "29",
+          "20.5",
+          "58"
+        ],
+        "hint": "Find the distance on the map first. Then multiply by 0.5.",
+        "explanation": "The changes are 20 and 21. The map distance is √(20² + 21²) = √841 = 29 units. 29 × 0.5 = 14.5 kilometers."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.10.4.apply-the-distance-formula-to-solve-real-world-problems",
+        "question": "A garden is a triangle with corners at (1, 1), (13, 1) and (13, 6). Each unit is 1 meter. A fence goes around the full garden. How long is the fence, in meters?",
+        "answer": 30,
+        "wrong": [
+          "17",
+          "13",
+          "34",
+          "186"
+        ],
+        "hint": "Find the length of each side. Two sides are horizontal or vertical. Use the Distance Formula for the third side.",
+        "explanation": "The horizontal side is 13 − 1 = 12. The vertical side is 6 − 1 = 5. The third side is √(12² + 5²) = √169 = 13. The fence is 12 + 5 + 13 = 30 meters."
+      }
+    ]
+  },
+  "module-10-lesson-5": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.10.5.find-the-coordinate-of-a-point-located-at-a-fractional-dista",
+        "question": "On a number line, A is at 5 and B is at 29. Point P is 3/8 of the way from A to B. What is the coordinate of P?",
+        "answer": 14,
+        "wrong": [
+          "9",
+          "20",
+          "10.875"
+        ],
+        "hint": "Find the distance from A to B. Take 3/8 of it. Then add this to the coordinate of A.",
+        "explanation": "The distance is 29 − 5 = 24. 3/8 of 24 is 9. The coordinate of P is 5 + 9 = 14."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.10.5.find-the-coordinate-of-a-point-located-at-a-fractional-dista",
+        "question": "A straight trail goes from the 12-kilometer sign to the 42-kilometer sign. Omar starts at the 12-kilometer sign. He stops 2/5 of the way along the trail. At which kilometer does he stop?",
+        "answer": 24,
+        "wrong": [
+          "12",
+          "30",
+          "16.8"
+        ],
+        "hint": "First find 2/5 of the length of the trail. Then add it to the starting number.",
+        "explanation": "The trail is 42 − 12 = 30 kilometers long. 2/5 of 30 is 12. He stops at 12 + 12 = 24."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.10.5.locate-a-point-that-divides-a-segment-on-a-number-line-in-a",
+        "question": "On a number line, C is at −9 and D is at 12. Point P is between C and D, and CP:PD = 4:3. What is the coordinate of P?",
+        "answer": 3,
+        "wrong": [
+          "0",
+          "12",
+          "19"
+        ],
+        "hint": "The ratio 4:3 has 4 + 3 = 7 equal parts. Start at C and move 4 parts.",
+        "explanation": "The distance is 12 − (−9) = 21. Each of the 7 parts is 3 units. Move 4 × 3 = 12 units right from −9. The coordinate is −9 + 12 = 3."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.10.5.locate-a-point-that-divides-a-segment-on-a-number-line-in-a",
+        "question": "On a number line, E is at 19 and F is at −5. Point Q is between E and F, and EQ:QF = 5:3. What is the coordinate of Q?",
+        "answer": 4,
+        "wrong": [
+          "10",
+          "34",
+          "15",
+          "-4"
+        ],
+        "hint": "Start at E and move left. The ratio has 5 + 3 = 8 equal parts.",
+        "explanation": "The change from E to F is −5 − 19 = −24. Q is 5/8 of the way. 5/8 of −24 is −15. The coordinate is 19 − 15 = 4."
+      }
+    ]
+  },
+  "module-10-lesson-6": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.10.6.find-the-coordinates-of-a-point-that-divides-a-segment-in-a",
+        "question": "Point A is (3, 1) and point B is (11, 13). Point P is on segment AB, and AP:PB = 1:3. Find P. Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(5,4)",
+          "5,4"
+        ],
+        "wrong": [
+          "(9,10)",
+          "(2,3)",
+          "(4,5)"
+        ],
+        "hint": "The ratio 1:3 has 4 equal parts. P is 1/4 of the way from A to B.",
+        "explanation": "The changes are 11 − 3 = 8 and 13 − 1 = 12. One fourth of each change is 2 and 3. P = (3 + 2, 1 + 3) = (5, 4)."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.10.6.find-the-coordinates-of-a-point-that-divides-a-segment-in-a",
+        "question": "Point C is (−7, 6) and point D is (8, −4). Point Q is on segment CD, and CQ:QD = 3:2. Find Q. Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(2,0)",
+          "2,0"
+        ],
+        "wrong": [
+          "(-1,2)",
+          "(9,-6)",
+          "(0,2)"
+        ],
+        "hint": "Q is 3/5 of the way from C to D. The y-coordinate decreases.",
+        "explanation": "The changes are 8 − (−7) = 15 and −4 − 6 = −10. 3/5 of each change is 9 and −6. Q = (−7 + 9, 6 − 6) = (2, 0)."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.10.6.find-the-coordinates-of-a-point-that-divides-a-segment-in-a",
+        "question": "Lena rides a bike in a straight line from (2, −5) to (16, 16). She stops for a rest. The ratio of the distance traveled to the distance left is 5:2. Where does she stop? Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(12,10)",
+          "12,10"
+        ],
+        "wrong": [
+          "(6,1)",
+          "(10,15)",
+          "(10,12)"
+        ],
+        "hint": "The ratio 5:2 has 7 equal parts. She has traveled 5 of the 7 parts.",
+        "explanation": "The changes are 16 − 2 = 14 and 16 − (−5) = 21. 5/7 of each change is 10 and 15. She stops at (2 + 10, −5 + 15) = (12, 10)."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.10.6.find-the-coordinates-of-a-point-that-divides-a-segment-in-a",
+        "question": "Point A is (1, −3) and point B is (11, 12). Point P is (5, 3) and is on segment AB. What is the ratio AP:PB?",
+        "options": [
+          "2:5",
+          "2:3",
+          "3:2",
+          "1:2"
+        ],
+        "answer": "2:3",
+        "hint": "Compare the change in x from A to P with the change in x from P to B.",
+        "explanation": "From A to P, x changes by 5 − 1 = 4. From P to B, x changes by 11 − 5 = 6. The ratio is 4:6 = 2:3. The y-changes 6 and 9 give the same ratio."
+      }
+    ]
+  },
+  "module-10-lesson-7": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.10.7.use-the-midpoint-formula-to-find-the-coordinates-of-the-midp",
+        "question": "A segment has endpoints (−3, 8) and (11, −2). Find the midpoint. Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(4,3)",
+          "4,3"
+        ],
+        "wrong": [
+          "(8,6)",
+          "(7,-5)",
+          "(3,4)"
+        ],
+        "hint": "Add the two x-coordinates and divide by 2. Do the same with the y-coordinates.",
+        "explanation": "x: (−3 + 11) ÷ 2 = 8 ÷ 2 = 4. y: (8 + (−2)) ÷ 2 = 6 ÷ 2 = 3. The midpoint is (4, 3)."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.10.7.use-the-midpoint-formula-to-find-the-coordinates-of-the-midp",
+        "question": "On a map, one house is at (2, 9) and another house is at (13, 4). A bus stop is exactly halfway between the houses, on the straight line between them. Where is the bus stop? Use decimals. Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(7.5,6.5)",
+          "7.5,6.5"
+        ],
+        "wrong": [
+          "(5.5,2.5)",
+          "(15,13)",
+          "(6.5,7.5)",
+          "(5.5,-2.5)"
+        ],
+        "hint": "Halfway means the midpoint. Find the mean of the x-coordinates and the mean of the y-coordinates.",
+        "explanation": "x: (2 + 13) ÷ 2 = 15 ÷ 2 = 7.5. y: (9 + 4) ÷ 2 = 13 ÷ 2 = 6.5. The bus stop is at (7.5, 6.5)."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.10.7.find-the-coordinates-of-a-missing-endpoint-when-the-midpoint",
+        "question": "Point M is the midpoint of segment AB. A is (−1, 5) and M is (3, −2). Find B. Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(7,-9)",
+          "7,-9"
+        ],
+        "wrong": [
+          "(1,1.5)",
+          "(-5,12)",
+          "(2,3)"
+        ],
+        "hint": "Find the change from A to M. Make the same change again from M.",
+        "explanation": "From A to M, x changes by 4 and y changes by −7. Make the same change from M: (3 + 4, −2 − 7) = (7, −9). Check: (−1 + 7) ÷ 2 = 3 and (5 − 9) ÷ 2 = −2."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.10.7.find-the-coordinates-of-a-missing-endpoint-when-the-midpoint",
+        "question": "A drawing shows a straight bridge. One end is at (−6, 4). The middle of the bridge is at (1.5, 7). Where is the other end? Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(9,10)",
+          "9,10"
+        ],
+        "wrong": [
+          "(-2.25,5.5)",
+          "(-3,10)",
+          "(10,9)"
+        ],
+        "hint": "The middle is the midpoint. Double each midpoint coordinate. Then subtract the coordinate of the known end.",
+        "explanation": "x: 2(1.5) − (−6) = 3 + 6 = 9. y: 2(7) − 4 = 10. The other end is at (9, 10). Check: (−6 + 9) ÷ 2 = 1.5 and (4 + 10) ÷ 2 = 7."
+      }
+    ]
+  }
+}

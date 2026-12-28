@@ -1,0 +1,609 @@
+{
+  "module-12-lesson-1": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.12.1.recognize-patterns-in-numerical-geometric-and-real-world-seq",
+        "question": "Look at the sequence 160, 80, 40, 20. Make a conjecture about the pattern. Use it to find the next term.",
+        "answer": 10,
+        "wrong": [
+          "0",
+          "15",
+          "5"
+        ],
+        "hint": "Compare each term with the term before it. What operation gives each new term?",
+        "explanation": "Each term is one-half of the term before it. This is the conjecture. The next term is 20 ÷ 2 = 10."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.12.1.recognize-patterns-in-numerical-geometric-and-real-world-seq",
+        "question": "A school puts tables together in a row. 1 table has 6 seats, 2 tables have 10 seats, 3 tables have 14 seats and 4 tables have 18 seats. The pattern continues. Write an expression in simplest form for the number of seats at n tables.",
+        "answer": {
+          "polynomial": "4n+2"
+        },
+        "alsoCorrect": [
+          "2+4n"
+        ],
+        "wrong": [
+          "n+4",
+          "4n+6",
+          "6n",
+          "4n",
+          "6+4(n-1)"
+        ],
+        "hint": "Find how many seats each new table adds. Then check your expression with n = 1.",
+        "explanation": "Each new table adds 4 seats, so the expression has 4n. For n = 1, 4(1) = 4, but there are 6 seats. Add 2. The expression is 4n + 2. Check: 4(3) + 2 = 14."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.12.1.determine-whether-a-given-conjecture-is-true-or-false",
+        "question": "A conjecture says: \"If a number is divisible by 3, then it is divisible by 6.\" Which number shows that the conjecture is false?",
+        "options": [
+          "10",
+          "12",
+          "15",
+          "18"
+        ],
+        "answer": "15",
+        "hint": "A counterexample must be divisible by 3. It must not be divisible by 6.",
+        "explanation": "15 = 3 × 5, so 15 is divisible by 3. But 15 ÷ 6 is not a whole number. The numbers 12 and 18 are divisible by 6. The number 10 is not divisible by 3. The answer is 15."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.12.1.determine-whether-a-given-conjecture-is-true-or-false",
+        "question": "A conjecture says: \"For each positive integer n, the value of 6n − 1 is a prime number.\" The conjecture is false. Find the smallest positive integer n that is a counterexample.",
+        "answer": [
+          "6",
+          "n=6"
+        ],
+        "wrong": [
+          "35",
+          "1",
+          "5"
+        ],
+        "hint": "Test n = 1, 2, 3 and so on. Stop when the value has a factor other than 1 and itself. Give n, not the value.",
+        "explanation": "For n = 1 to 5, the values are 5, 11, 17, 23 and 29. All of them are prime. For n = 6, the value is 35 = 5 × 7, which is not prime. The smallest counterexample is n = 6."
+      }
+    ]
+  },
+  "module-12-lesson-2": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.12.2.determine-the-truth-value-of-compound-statements-formed-by-c",
+        "question": "Statement p is \"7 is a prime number.\" Statement q is \"7 is an even number.\" Which statement is true?",
+        "options": [
+          "p and q",
+          "not p",
+          "p or q",
+          "not p or q"
+        ],
+        "answer": "p or q",
+        "hint": "First decide if p is true and if q is true. An \"or\" statement needs only one true part.",
+        "explanation": "p is true and q is false. \"p or q\" is true because one part is true. \"p and q\" is false because q is false. \"not p\" is false. \"not p or q\" is false because both of its parts are false."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.12.2.determine-the-truth-value-of-compound-statements-formed-by-c",
+        "question": "Statement p is \"A square has four right angles.\" Statement q is \"10 is divisible by 4.\" The symbol ~ means \"not.\" Which statement is true?",
+        "options": [
+          "p and ~q",
+          "~p or q",
+          "~p and ~q",
+          "p and q"
+        ],
+        "answer": "p and ~q",
+        "hint": "Find the truth values of p and q. Then change them to find ~p and ~q.",
+        "explanation": "p is true, so ~p is false. q is false, so ~q is true. \"p and ~q\" has two true parts, so it is true. Each of the other statements is false."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.12.2.identify-the-hypothesis-and-conclusion-of-a-conditional-stat",
+        "question": "A sports rule says: \"If it rains, then the game is canceled.\" Which statement is the contrapositive of this rule?",
+        "options": [
+          "If the game is canceled, then it rains.",
+          "If the game is not canceled, then it does not rain.",
+          "If it does not rain, then the game is not canceled.",
+          "If it rains, then the game is not canceled."
+        ],
+        "answer": "If the game is not canceled, then it does not rain.",
+        "hint": "Exchange the two parts. Then make both parts negative.",
+        "explanation": "The hypothesis is \"it rains.\" The conclusion is \"the game is canceled.\" The contrapositive exchanges the parts and negates both: \"If the game is not canceled, then it does not rain.\""
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.12.2.identify-the-hypothesis-and-conclusion-of-a-conditional-stat",
+        "question": "A true statement says: \"If x = 6, then x² = 36.\" Its converse is false. Find the value of x that is a counterexample to the converse.",
+        "answer": -6,
+        "wrong": [
+          "6",
+          "36",
+          "-36"
+        ],
+        "hint": "Write the converse first. Find a value of x that makes x² = 36 true but makes x = 6 false.",
+        "explanation": "The converse is \"If x² = 36, then x = 6.\" Use x = −6. Then x² = (−6)² = 36, but x is not 6. The counterexample is −6."
+      }
+    ]
+  },
+  "module-12-lesson-3": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.12.3.distinguish-between-inductive-and-deductive-reasoning-in-giv",
+        "question": "The school bus was late on each of the last 8 Mondays. Ana says, \"The bus will be late next Monday.\" Which type of reasoning does Ana use?",
+        "options": [
+          "Deductive reasoning, because she uses a pattern of examples",
+          "Deductive reasoning, because she uses a definition",
+          "Inductive reasoning, because she uses a definition",
+          "Inductive reasoning, because she uses a pattern of examples"
+        ],
+        "answer": "Inductive reasoning, because she uses a pattern of examples",
+        "hint": "Ask how Ana makes her conclusion. Does she use past events, or does she use a rule that is always true?",
+        "explanation": "Ana sees 8 examples and uses them to predict the next Monday. The conclusion is probable, but it is not certain. This is inductive reasoning, because she uses a pattern of examples."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.12.3.distinguish-between-inductive-and-deductive-reasoning-in-giv",
+        "question": "Which argument uses deductive reasoning?",
+        "options": [
+          "The store was full on the last 5 Saturdays. So it will be full this Saturday.",
+          "All squares have four equal sides. Figure F is a square. So figure F has four equal sides.",
+          "I saw 10 swans and all of them were white. So all swans are white.",
+          "The numbers 3, 5 and 7 are odd and prime. So all odd numbers are prime."
+        ],
+        "answer": "All squares have four equal sides. Figure F is a square. So figure F has four equal sides.",
+        "hint": "Deductive reasoning starts with a fact, rule or definition. The conclusion must be true.",
+        "explanation": "The argument about figure F uses a fact about all squares, so the conclusion is certain. The other arguments use only examples. Those conclusions can be false."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.12.3.apply-the-law-of-detachment-and-the-law-of-syllogism-to-draw",
+        "question": "These two statements are true. If Leo finishes his project, then he goes to the fair. If Leo goes to the fair, then he meets his cousin. Which conclusion follows from the Law of Syllogism?",
+        "options": [
+          "If Leo finishes his project, then he meets his cousin.",
+          "If Leo meets his cousin, then he finishes his project.",
+          "If Leo does not finish his project, then he does not meet his cousin.",
+          "If Leo goes to the fair, then he finishes his project."
+        ],
+        "answer": "If Leo finishes his project, then he meets his cousin.",
+        "hint": "The two statements share one part. Connect the first hypothesis with the last conclusion.",
+        "explanation": "The conclusion of the first statement is the hypothesis of the second statement. The Law of Syllogism connects the first and last parts: If Leo finishes his project, then he meets his cousin."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.12.3.apply-the-law-of-detachment-and-the-law-of-syllogism-to-draw",
+        "question": "These two statements are true. If two angles form a linear pair, then they are supplementary. If two angles are supplementary, then the sum of their measures is 180°. ∠1 and ∠2 form a linear pair. ∠1 measures 47°. What is the measure of ∠2 in degrees?",
+        "answer": 133,
+        "answerFormat": "degrees",
+        "wrong": [
+          "43",
+          "47",
+          "180"
+        ],
+        "hint": "Use both rules in order. What must be true about the sum of the two measures?",
+        "explanation": "The Law of Syllogism connects the rules: the sum for a linear pair is 180°. The Law of Detachment applies this rule to ∠1 and ∠2. Then ∠2 = 180 − 47 = 133°."
+      }
+    ]
+  },
+  "module-12-lesson-4": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.12.4.apply-geometric-postulates-about-points-lines-and-planes-to",
+        "question": "Points E and F are two different points in plane K. Line n goes through E and F. Which statement must be true?",
+        "options": [
+          "Line n meets plane K at exactly one point.",
+          "Line n and plane K have no common points.",
+          "Line n is perpendicular to plane K.",
+          "All of line n lies in plane K."
+        ],
+        "answer": "All of line n lies in plane K.",
+        "hint": "Think of a straight line between two points on a flat sheet of paper. Can the line leave the sheet?",
+        "explanation": "A postulate says: If two points lie in a plane, then the entire line through them lies in that plane. E and F are in plane K, so all of line n lies in plane K."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.12.4.apply-geometric-postulates-about-points-lines-and-planes-to",
+        "question": "Seven points are in one plane. No three of the points are on one line. A student draws a line through each pair of points. How many different lines does the student draw?",
+        "answer": 21,
+        "wrong": [
+          "42",
+          "7",
+          "14"
+        ],
+        "hint": "Two points determine exactly one line. The line through A and B is also the line through B and A.",
+        "explanation": "Each of the 7 points makes a pair with 6 other points. This gives 7 × 6 = 42, but it counts each line two times. The number of lines is 42 ÷ 2 = 21."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.12.4.write-two-column-proofs-using-given-information-definitions",
+        "question": "A proof has these rows. Row 1: S is the midpoint of segment RT. Reason: Given. Row 2: RS = ST. What is the reason for row 2?",
+        "options": [
+          "Segment Addition Postulate",
+          "Definition of midpoint",
+          "Transitive Property of Equality",
+          "Two points determine exactly one line"
+        ],
+        "answer": "Definition of midpoint",
+        "hint": "Row 2 must follow from row 1. What does the word \"midpoint\" tell you about the two parts?",
+        "explanation": "A midpoint divides a segment into two parts of equal length. This is the definition of midpoint. So RS = ST follows directly from row 1."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.12.4.write-two-column-proofs-using-given-information-definitions",
+        "question": "A proof has these rows. Row 1: Segments WX and YZ are congruent (Given). Row 2: WX = YZ (Definition of congruent segments). Row 3: 3x + 8 = 7x − 12 (Substitution). The last row gives the value of x. What value of x completes the proof?",
+        "answer": 5,
+        "wrong": [
+          "-1",
+          "2",
+          "23",
+          "20"
+        ],
+        "hint": "Solve the equation in row 3. Then check that the two lengths are equal.",
+        "explanation": "Subtract 3x from both sides: 8 = 4x − 12. Add 12 to both sides: 20 = 4x. Divide by 4: x = 5. Check: 3(5) + 8 = 23 and 7(5) − 12 = 23."
+      }
+    ]
+  },
+  "module-12-lesson-5": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.12.5.complete-two-column-proofs-by-supplying-missing-statements-a",
+        "question": "A proof has these rows. Row 1: Segments JK and LM are congruent (Given). Row 2: JK = LM. What is the reason for row 2?",
+        "options": [
+          "Definition of midpoint",
+          "Segment Addition Postulate",
+          "Definition of congruent segments",
+          "Reflexive Property"
+        ],
+        "answer": "Definition of congruent segments",
+        "hint": "Row 1 is about congruent segments. Row 2 is about equal lengths. What connects these two ideas?",
+        "explanation": "Congruent segments are segments with equal lengths. This is the definition of congruent segments. It changes the statement in row 1 into the equation JK = LM."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.12.5.complete-two-column-proofs-by-supplying-missing-statements-a",
+        "question": "Points A, B, C and D are on a line in that order. A proof has these rows. Row 1: AC = BD (Given). Row 2: AB + BC = BC + CD (Segment Addition Postulate and Substitution). Row 3: AB = CD. What is the reason for row 3?",
+        "options": [
+          "Subtraction Property of Equality",
+          "Segment Addition Postulate",
+          "Transitive Property of Equality",
+          "Definition of midpoint"
+        ],
+        "answer": "Subtraction Property of Equality",
+        "hint": "Compare row 3 with row 2. What changed on each side of the equation?",
+        "explanation": "Row 3 removes the same length, BC, from both sides of row 2. The reason is the Subtraction Property of Equality. The Segment Addition Postulate is the reason for row 2. It says that AB + BC = AC."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.12.5.complete-two-column-proofs-by-supplying-missing-statements-a",
+        "question": "Q is the midpoint of segment PR. A proof shows that PR is 2 times PQ. Row 1: Q is the midpoint of segment PR (Given). Row 2: PQ = QR (Definition of midpoint). Row 3: PQ + QR = PR (Segment Addition Postulate). Which statement and reason come next?",
+        "options": [
+          "PQ = PR, by the Transitive Property of Equality",
+          "PR + QR = PQ, by the Segment Addition Postulate",
+          "PQ + PQ = PR, by the Substitution Property",
+          "QR = PR, by the definition of midpoint"
+        ],
+        "answer": "PQ + PQ = PR, by the Substitution Property",
+        "hint": "Row 2 gives two equal lengths. Use one of them in place of the other in row 3.",
+        "explanation": "Row 2 says that PQ = QR. Put PQ in place of QR in row 3. This gives PQ + PQ = PR, by the Substitution Property. So PR is 2 times PQ."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.12.5.complete-two-column-proofs-by-supplying-missing-statements-a",
+        "question": "Points A, B, C and D are on a line in that order. AB = 3x + 1, BC = 5 and CD = x + 9. A proof has these rows. Row 1: AB = CD (Given). Row 2: 3x + 1 = x + 9 (Substitution). Row 3 gives x. Row 4 gives AB. Row 5: AC = ? (Segment Addition Postulate). Which number completes row 5?",
+        "answer": 18,
+        "wrong": [
+          "4",
+          "13",
+          "31",
+          "8"
+        ],
+        "hint": "Solve for x and find AB. Then add the two parts of segment AC.",
+        "explanation": "3x + 1 = x + 9 gives 2x = 8, so x = 4. Then AB = 3(4) + 1 = 13. Point B is between A and C, so AC = AB + BC = 13 + 5 = 18."
+      }
+    ]
+  },
+  "module-12-lesson-6": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.12.6.write-two-column-proofs-to-justify-angle-relationships-inclu",
+        "question": "A proof has these rows. Row 1: ∠1 and ∠2 are complementary (Given). Row 2: ∠3 and ∠2 are complementary (Given). Row 3: ∠1 ≅ ∠3. What is the reason for row 3?",
+        "options": [
+          "Congruent Supplements Theorem",
+          "Definition of angle bisector",
+          "Vertical angles are congruent",
+          "Congruent Complements Theorem"
+        ],
+        "answer": "Congruent Complements Theorem",
+        "hint": "Both ∠1 and ∠3 make a pair with ∠2. What is the sum of each pair?",
+        "explanation": "∠1 and ∠3 are complementary to the same angle, ∠2. The Congruent Complements Theorem says that such angles are congruent."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.12.6.write-two-column-proofs-to-justify-angle-relationships-inclu",
+        "question": "A proof has these rows. Row 1: m∠4 + m∠5 = 180° (Supplementary angles). Row 2: m∠6 + m∠5 = 180° (Supplementary angles). Row 3: m∠4 + m∠5 = m∠6 + m∠5 (Substitution). Row 4: m∠4 = m∠6. What is the reason for row 4?",
+        "options": [
+          "Angle Addition Postulate",
+          "Subtraction Property of Equality",
+          "Definition of supplementary angles",
+          "Symmetric Property of Equality"
+        ],
+        "answer": "Subtraction Property of Equality",
+        "hint": "Compare row 3 and row 4. Which measure is not in row 4?",
+        "explanation": "Row 4 removes m∠5 from both sides of the equation in row 3. The reason is the Subtraction Property of Equality."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.12.6.write-two-column-proofs-to-justify-angle-relationships-inclu",
+        "question": "∠7 and ∠8 are congruent, and they form a linear pair. A proof shows that each angle is a right angle. ∠7 measures (6x − 12)°. Find x.",
+        "answer": 17,
+        "wrong": [
+          "90",
+          "32",
+          "15",
+          "13"
+        ],
+        "hint": "First find the measure of ∠7. Two equal angles have a sum of 180°.",
+        "explanation": "A linear pair has a sum of 180°. The angles are equal, so 2 × m∠7 = 180 and m∠7 = 90°. Then 6x − 12 = 90, so 6x = 102 and x = 17."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.12.6.write-two-column-proofs-to-justify-angle-relationships-inclu",
+        "question": "A worker checks a metal frame. ∠A and ∠B are supplementary. ∠C and ∠B are also supplementary. ∠A measures (3x + 10)° and ∠C measures (5x − 30)°. Find the measure of ∠B in degrees.",
+        "answer": 110,
+        "answerFormat": "degrees",
+        "wrong": [
+          "20",
+          "70",
+          "25"
+        ],
+        "hint": "Two angles that are supplementary to the same angle are congruent. Use this fact to write an equation for x.",
+        "explanation": "∠A and ∠C are both supplementary to ∠B, so they are congruent. Then 3x + 10 = 5x − 30, so 40 = 2x and x = 20. ∠A measures 3(20) + 10 = 70°. ∠B measures 180 − 70 = 110°."
+      }
+    ]
+  },
+  "module-12-lesson-7": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.12.7.classify-angle-pairs-formed-by-two-lines-cut-by-a-transversa",
+        "question": "Line t crosses lines a and b. Two angles are between lines a and b. They are at different crossings and on opposite sides of line t. What type of angle pair is this?",
+        "options": [
+          "Corresponding angles",
+          "Consecutive interior angles",
+          "Alternate interior angles",
+          "Alternate exterior angles"
+        ],
+        "answer": "Alternate interior angles",
+        "hint": "\"Interior\" means between the two lines. \"Alternate\" means on opposite sides of the transversal.",
+        "explanation": "The angles are between the two lines, so they are interior angles. They are on opposite sides of the transversal. They are alternate interior angles."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.12.7.classify-angle-pairs-formed-by-two-lines-cut-by-a-transversa",
+        "question": "Lines a and b are horizontal. Line a is above line b. A slanted line t crosses both lines. ∠1 is above line a and to the right of line t. ∠2 is above line b and to the right of line t. What type of angle pair are ∠1 and ∠2?",
+        "options": [
+          "Corresponding angles",
+          "Alternate interior angles",
+          "Alternate exterior angles",
+          "Consecutive interior angles"
+        ],
+        "answer": "Corresponding angles",
+        "hint": "Make a sketch and mark both angles. Compare the position of each angle at its crossing.",
+        "explanation": "Each angle is above its line and to the right of the transversal. The two angles are in the same position at the two crossings. They are corresponding angles."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.12.7.use-properties-of-parallel-lines-and-transversals-to-find-un",
+        "question": "A transversal crosses two parallel lines. Two consecutive interior angles measure (4x + 15)° and (2x − 9)°. Find x.",
+        "answer": 29,
+        "wrong": [
+          "-12",
+          "14",
+          "31"
+        ],
+        "hint": "Consecutive interior angles are on the same side of the transversal. For parallel lines, what is their sum?",
+        "explanation": "Consecutive interior angles of parallel lines are supplementary. (4x + 15) + (2x − 9) = 180. Then 6x + 6 = 180, so 6x = 174 and x = 29. Check: 131° + 49° = 180°."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.12.7.use-properties-of-parallel-lines-and-transversals-to-find-un",
+        "question": "On a map, two parallel streets are horizontal. A straight road crosses both streets. At the top street, the angle above the street and to the right of the road is 118°. Find the angle below the bottom street and to the right of the road, in degrees.",
+        "answer": 62,
+        "answerFormat": "degrees",
+        "wrong": [
+          "118",
+          "28",
+          "242"
+        ],
+        "hint": "Find the angle in the same position at the bottom street first. Then use the straight line of the road.",
+        "explanation": "The angle above the bottom street and to the right of the road is a corresponding angle, so it measures 118°. The angle below the bottom street on the same side makes a linear pair with it. The measure is 180 − 118 = 62°."
+      }
+    ]
+  },
+  "module-12-lesson-8": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.12.8.calculate-the-slope-of-a-line-through-two-given-points-and-i",
+        "question": "Find the slope of the line through (−2, 7) and (4, −5).",
+        "answer": -2,
+        "wrong": [
+          "2",
+          "-1/2",
+          "-6"
+        ],
+        "hint": "Subtract the y-values. Subtract the x-values in the same order. Then divide.",
+        "explanation": "m = (−5 − 7) ÷ (4 − (−2)) = −12 ÷ 6 = −2. The slope is −2."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.12.8.calculate-the-slope-of-a-line-through-two-given-points-and-i",
+        "question": "Water flows out of a tank. A graph shows the time x in minutes and the water y in liters. The line goes through (3, 44) and (8, 29). What does the slope of the line mean?",
+        "options": [
+          "The tank gains 3 liters each minute.",
+          "The tank loses 15 liters each minute.",
+          "The tank has 3 liters at the start.",
+          "The tank loses 3 liters each minute."
+        ],
+        "answer": "The tank loses 3 liters each minute.",
+        "hint": "Find the change in liters and the change in minutes. Divide to get the change for one minute.",
+        "explanation": "The slope is (29 − 44) ÷ (8 − 3) = −15 ÷ 5 = −3. The negative sign means that the amount of water goes down. The tank loses 3 liters each minute."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.12.8.write-equations-of-lines-in-slope-intercept-form-that-are-pa",
+        "question": "A line is parallel to y = 3x + 1 and goes through the point (2, −4). Write the equation of the line in the form y = mx + b.",
+        "answer": [
+          "y=3x-10"
+        ],
+        "wrong": [
+          "y=3x-4",
+          "y=3x+1",
+          "y=3x+2",
+          "y=-1/3x-10/3"
+        ],
+        "hint": "Parallel lines have the same slope. Put the point into y = mx + b to find b.",
+        "explanation": "The slope is 3. Use the point (2, −4): −4 = 3(2) + b, so b = −10. The equation is y = 3x − 10."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.12.8.write-equations-of-lines-in-slope-intercept-form-that-are-pa",
+        "question": "A map has a road on the line y = −(1/4)x + 6. A new path is perpendicular to the road and goes through the point (−1, 3). Write the equation of the path in the form y = mx + b.",
+        "answer": [
+          "y=4x+7"
+        ],
+        "wrong": [
+          "y=-4x-1",
+          "y=4x+3",
+          "y=4x-1",
+          "y=4x+6"
+        ],
+        "hint": "Find the negative reciprocal of −1/4. Then use the point to find b.",
+        "explanation": "The perpendicular slope is 4, because (−1/4) × 4 = −1. Use the point (−1, 3): 3 = 4(−1) + b, so b = 7. The equation is y = 4x + 7."
+      }
+    ]
+  },
+  "module-12-lesson-9": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.12.9.use-angle-relationships-formed-by-a-transversal-to-prove-tha",
+        "question": "A line crosses lines a and b in one plane. Two alternate exterior angles each measure 74°. Which reason proves that lines a and b are parallel?",
+        "options": [
+          "Alternate Interior Angles Converse",
+          "Alternate Exterior Angles Converse",
+          "Corresponding Angles Converse",
+          "Consecutive Interior Angles Converse"
+        ],
+        "answer": "Alternate Exterior Angles Converse",
+        "hint": "Look at the type of angle pair. You go from equal angles to parallel lines, so you need a converse.",
+        "explanation": "The two alternate exterior angles are congruent. The Alternate Exterior Angles Converse says that the lines are then parallel."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.12.9.use-angle-relationships-formed-by-a-transversal-to-prove-tha",
+        "question": "A line crosses lines p and q in one plane. Two consecutive interior angles measure (5x + 12)° and (3x + 8)°. Find the value of x that proves that p and q are parallel.",
+        "answer": 20,
+        "wrong": [
+          "-2",
+          "8.75",
+          "112"
+        ],
+        "hint": "The converse for consecutive interior angles needs supplementary angles. Write an equation for their sum.",
+        "explanation": "The angles must have a sum of 180°. (5x + 12) + (3x + 8) = 180. Then 8x + 20 = 180, so 8x = 160 and x = 20. The angles are 112° and 68°. Their sum is 180°, so the lines are parallel."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.12.9.apply-parallel-line-theorems-to-solve-real-world-and-geometr",
+        "question": "Two shelves are parallel. A straight metal bar crosses both shelves. Two alternate interior angles measure (3x − 14)° and (x + 38)°. Find the measure of each of these angles in degrees.",
+        "answer": 64,
+        "answerFormat": "degrees",
+        "wrong": [
+          "26",
+          "116"
+        ],
+        "hint": "The shelves are parallel, so alternate interior angles are congruent. Find x, then find the angle.",
+        "explanation": "The angles are congruent: 3x − 14 = x + 38. Then 2x = 52, so x = 26. Each angle measures 26 + 38 = 64°. Check: 3(26) − 14 = 64°."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.12.9.apply-parallel-line-theorems-to-solve-real-world-and-geometr",
+        "question": "A sign has the shape of triangle ABC. Point D is on side AB. Point E is on side AC. A straight bar DE is parallel to side BC. ∠A measures 50° and ∠ADE measures 62°. Find the measure of ∠ACB in degrees.",
+        "answer": 68,
+        "answerFormat": "degrees",
+        "wrong": [
+          "62",
+          "112",
+          "118",
+          "50"
+        ],
+        "hint": "Find ∠AED in the small triangle ADE first. The bar is parallel to BC, so look for corresponding angles.",
+        "explanation": "In triangle ADE, the angles have a sum of 180°. ∠AED = 180 − 50 − 62 = 68°. DE is parallel to BC, so ∠AED and ∠ACB are corresponding angles and are congruent. ∠ACB measures 68°."
+      }
+    ]
+  },
+  "module-12-lesson-10": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im1.skill.12.10.find-the-distance-from-a-point-to-a-line-in-the-coordinate-p",
+        "question": "Find the distance from the point (3, −2) to the line y = 5, in units.",
+        "answer": 7,
+        "wrong": [
+          "3",
+          "2",
+          "8",
+          "-7"
+        ],
+        "hint": "The line y = 5 is horizontal. The shortest path to it is vertical. Compare the y-values.",
+        "explanation": "The perpendicular segment is vertical. Its length is |5 − (−2)| = 7. The distance is 7 units."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im1.skill.12.10.find-the-distance-from-a-point-to-a-line-in-the-coordinate-p",
+        "question": "A line has the equation y = 2x. Point P is (10, 0). Find the point on the line that is closest to P. Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(2,4)",
+          "2,4"
+        ],
+        "wrong": [
+          "(4,2)",
+          "(10,20)",
+          "(0,0)"
+        ],
+        "hint": "Write the equation of the perpendicular line through P. Then find where the two lines intersect.",
+        "explanation": "The perpendicular slope is −1/2. The line through P is y = −(1/2)(x − 10) = −(1/2)x + 5. Set 2x = −(1/2)x + 5. Then 2.5x = 5, so x = 2 and y = 4. The closest point is (2, 4)."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im1.skill.12.10.find-the-distance-from-a-point-to-a-line-in-the-coordinate-p",
+        "question": "Find the exact distance from the point (8, 0) to the line y = x + 2, in units. Give the answer in simplest radical form.",
+        "answer": "5√2",
+        "answerFormat": "trigExact",
+        "wrong": [
+          "10",
+          "25√2",
+          "2√5"
+        ],
+        "hint": "Find the perpendicular line through the point. Find the intersection. Then use the distance formula.",
+        "explanation": "The perpendicular slope is −1, so the perpendicular line is y = −x + 8. Set x + 2 = −x + 8 to get x = 3 and y = 5. The distance from (8, 0) to (3, 5) is √(5² + 5²) = √50 = 5√2 units."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im1.skill.12.10.find-the-distance-from-a-point-to-a-line-in-the-coordinate-p",
+        "question": "A power line follows y = (4/3)x − 1 on a map. A house is at (−1, 6). Each unit is 1 kilometer. Find the shortest distance from the house to the power line in kilometers.",
+        "answer": 5,
+        "wrong": [
+          "25/3",
+          "7",
+          "25"
+        ],
+        "hint": "The shortest path is perpendicular to the power line. Its slope is the negative reciprocal of 4/3.",
+        "explanation": "The perpendicular slope is −3/4. The line through the house is y − 6 = −(3/4)(x + 1). It meets y = (4/3)x − 1 at (3, 3). The distance from (−1, 6) to (3, 3) is √(4² + 3²) = √25 = 5 kilometers."
+      }
+    ]
+  }
+}

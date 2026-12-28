@@ -471,7 +471,7 @@
         "Check the gap. Zero satisfies neither condition."
       ],
       "practice": "Write x < −7 or x ≥ 5 as a union of intervals. Test −7, 0 and 5. Which endpoint belongs to the solution?",
-      "check": "Write the union for x ≤ −1 or x > 4 in interval notation. Test −1, 2 and 5 to explain which regions belong.",
+      "check": "In interval notation, [ or ] includes an endpoint, ( or ) leaves it out, and ∪ means “or”. Write the union for x ≤ −1 or x > 4 in interval notation. Test −1, 2 and 5 to explain which regions belong.",
       "retry": "Solve |3x − 6| > 9. Write the two exterior conditions before solving. Explain whether the endpoints count."
     },
     {
@@ -873,7 +873,7 @@
       ],
       "practice": "L lies between K and M. KL = 3x + 1, LM = 2x − 1 and KM = 30. Write the equation. Find x and check the lengths.",
       "check": "Points K, M and P lie on a straight path in that order. Name the middle point. Write an equation for the length KP in terms of the two shorter lengths.",
-      "retry": "B lies between A and C. AB = x + 1, BC = x² and AC = 13. Write the segment equation. Find both roots. Check all three lengths for each root. Which root fits the segment?"
+      "retry": "B lies between A and C. AB = x + 1, BC = x² and AC = 13. Write the segment equation. Test x = 3 and x = −4 in the equation. Each value that makes it true is a root. Then find all three lengths for each root. Which root fits the segment?"
     },
     {
       "from": 436,
@@ -1081,12 +1081,13 @@
       "target": "IM1.14.5",
       "skill": "14j: Write two-column proofs and paragraph proofs for right triangle congruence in real-world contexts",
       "title": "Identify the hypotenuse before using a leg",
-      "example": "Angles P and X are right angles in triangles PQR and XYZ. QR = YZ and PQ = XY. Prove congruence.",
+      "example": "Angles P and X are right angles in triangles PQR and XYZ. QR = YZ and PQ = XY. Write a two-column proof of △PQR ≅ △XYZ.",
       "steps": [
-        "Record both right angles as given. Each side opposite a right angle is a hypotenuse. Those sides are QR and YZ.",
-        "PQ and XY are legs. The equal hypotenuses and one equal leg pair prove △PQR ≅ △XYZ by the hypotenuse-leg theorem."
+        "Statement: ∠P and ∠X are right angles. Reason: given. The sides opposite them, QR and YZ, are the hypotenuses.",
+        "Statement: QR = YZ and PQ = XY. Reason: given. PQ and XY are legs.",
+        "Statement: △PQR ≅ △XYZ. Reason: hypotenuse-leg theorem."
       ],
-      "practice": "Angles B and E are right angles in triangles ABC and DEF. AC = DF and BC = EF. Write a proof that names the role of each side.",
+      "practice": "Angles B and E are right angles in triangles ABC and DEF. AC = DF and BC = EF. Write a two-column proof of △ABC ≅ △DEF. Name the role of each side.",
       "check": "Points A, B, C and D lie on a line in that order. AB = CD. Write a two-column proof that AC = BD. Give a reason for each statement.",
       "retry": "Two ramps form triangular side frames ABC and DEF. The ground rails AB and DE are each 4 m. Vertical posts BC and EF meet the rails at right angles. Sloping rails AC and DF are each 5 m. Write a two-column proof and a paragraph proof of △ABC ≅ △DEF. Explain what the result says about the post heights."
     },
@@ -1096,14 +1097,15 @@
       "source": "IM1.12.4",
       "target": "IM1.14.6",
       "skill": "14k: Write two-column proofs using the Isosceles Triangle Theorem and its converse",
-      "title": "Choose the theorem from the given fact",
-      "example": "In triangle JKL, JK = JL. Prove that the angles at K and L are congruent. What rule works in reverse?",
+      "title": "Give a reason for each step",
+      "example": "Points P, Q, R and S lie on a line in that order. PR = QS. Write a two-column proof that PQ = RS.",
       "steps": [
-        "JK is opposite ∠L. JL is opposite ∠K.",
-        "The isosceles triangle theorem gives congruent base angles from equal sides. Thus ∠L ≅ ∠K.",
-        "Its converse gives equal opposite sides from congruent angles."
+        "Statement: PR = QS. Reason: given.",
+        "Statement: PR = PQ + QR and QS = QR + RS. Reason: segment addition.",
+        "Statement: PQ + QR = QR + RS. Reason: substitution.",
+        "Statement: PQ = RS. Reason: subtract QR from both sides."
       ],
-      "practice": "In triangle PQR, angles Q and R are congruent. Write a given row and a conclusion row. Name the rule that gives equal sides.",
+      "practice": "In triangle PQR, angles Q and R are congruent. Sides opposite congruent angles are equal by the converse of the isosceles triangle theorem. Write a two-column proof with a given row and a conclusion row about two sides. Give a reason for each row.",
       "check": "Points A, B, C and D lie on a line in that order. AB = CD. Write a two-column proof that AC = BD. Give a reason for each statement.",
       "retry": "In triangle ABC, AB = AC. In triangle DEF, ∠D ≅ ∠ABC and ∠E ≅ ∠ACB. Write a two-column proof that ∠ABC ≅ ∠ACB and DF = EF. Name the theorem you use in each triangle."
     },
@@ -1344,7 +1346,7 @@
     {
       "from": 706,
       "to": 710,
-      "source": "IM2.12.4",
+      "source": "IM2.12.5",
       "target": "IM2.12.5",
       "skill": "Solve quadratic equations over the real numbers by completing the square",
       "title": "Find both roots of a square",
@@ -1827,7 +1829,7 @@
         "The set is the full population. Divide by 4 to get a variance of 13 cm².",
         "Take the square root. The standard deviation is √13 cm."
       ],
-      "practice": "Four trips took 6, 10, 14 and 18 minutes. The mean is 12 minutes. Find the standard deviation if this is the full population. How would it change if these were a sample?",
+      "practice": "Four trips took 6, 10, 14 and 18 minutes. The mean is 12 minutes. Find the standard deviation if this is the full population. For a sample, divide by one less than the number of values. How would the standard deviation change if these were a sample?",
       "check": "A complete population consists of 1, 4, 7 and 8. Its mean is 5. Find the population standard deviation. Explain the divisor.",
       "retry": "Compare two complete sets of wait times in minutes. A has 3, 6, 6, 6, 9. B has 2, 4, 6, 8, 10. Find both means and population standard deviations. Which set varies less? Explain your divisor. Give the signed deviation for the first time in A."
     },

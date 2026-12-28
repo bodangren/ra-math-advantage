@@ -23,9 +23,13 @@ import { links } from "@/curriculum/prerequisite-practice.json";
 import {
   CompleteReading,
   CourseCheckpoint,
+  LessonArticle,
+  PhaseList,
   PrintPracticeSheet,
   type CheckpointState,
 } from "./CourseCheckpoint";
+import { IndependentSection } from "./IndependentSection";
+import type { IndependentWorkData } from "./IndependentWork";
 
 type Request = {
   profileId: string;
@@ -45,6 +49,7 @@ type Notes = {
   number: number;
   canSave: boolean;
   state: CheckpointState;
+  independent?: IndependentWorkData | null;
   standards: { code: string; description: string; primary: boolean }[];
   phases: { title: string; phaseNumber: number; sections: string[]; complete: boolean }[];
 };
@@ -71,6 +76,29 @@ function earlierChecks(
   });
 }
 
+// The lesson must open without this optional link.
+async function readNextLesson(
+  userId: string,
+  courseKey: IntegratedKey,
+  unitNumber: number,
+  lessonNumber: number,
+) {
+  try {
+    const next: { slug: string; title: string; number: string } | null = await fetchInternalQuery(
+      internal.student.getNextLesson,
+      { userId, courseKey, unitNumber, lessonNumber },
+    );
+    return next
+      ? {
+          href: coursePath("student", courseKey, `lesson/${next.slug}`),
+          label: `${next.number} ${next.title}`,
+        }
+      : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 const markdown =
   "my-4 leading-7 [&_img]:max-w-full [&_p]:my-3 [&_li]:my-1 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_table]:block [&_table]:overflow-x-auto [&_.katex-display]:overflow-x-auto";
 export async function IntegratedLesson({
@@ -92,12 +120,14 @@ export async function IntegratedLesson({
         <h1 className="text-2xl font-semibold">Lesson assignment required</h1>
         <p>Ask your teacher to assign this lesson.</p>
         <Link href="/student/dashboard" className="underline">
-          My courses
+          Dashboard
         </Link>
       </section>
     );
   const { unit, number, state, phases, standards } = result;
   const course = getCourse(courseKey);
+  const savesWork = !teacher && result.canSave;
+  const next = savesWork ? await readNextLesson(profileId, courseKey, unit, number) : undefined;
   const prerequisite = !teacher && studentPrerequisitePath(courseKey, lessonSlug);
   const checks =
     courseKey === "im1"
@@ -111,7 +141,7 @@ export async function IntegratedLesson({
     Partial<Record<"product" | "root" | "outer" | "equation", FirstLesson["review"]["specific"]>> =
     item?.review ?? review[lessonSlug as keyof typeof review];
   return (
-    <article
+    <LessonArticle
       key={profileId + courseKey + lessonSlug}
       className="mx-auto max-w-3xl space-y-6 px-4 py-8 [overflow-wrap:anywhere] print:p-0"
     >
@@ -123,7 +153,7 @@ export async function IntegratedLesson({
             : `/student/dashboard?course=${courseKey}`
         }
       >
-        {teacher ? "Lesson assignments" : "My courses"}
+        {teacher ? "Lesson assignments" : "Dashboard"}
       </a>
       <header className="space-y-3 print:hidden">
         <p className="font-semibold text-primary">
@@ -163,6 +193,27 @@ export async function IntegratedLesson({
           </a>
           <PrintPracticeSheet />
         </div>
+        <PhaseList
+          // The dashboard also counts the Independent work and the checkpoint.
+          phases={[
+            ...phases.map(({ title, phaseNumber, complete }) => ({
+              id: `section-${phaseNumber}`,
+              title,
+              complete,
+            })),
+            ...(result.independent
+              ? [
+                  {
+                    id: "independent",
+                    title: "Independent work",
+                    complete: result.independent.feedback.length > 0,
+                  },
+                ]
+              : []),
+            { id: "checkpoint", title: "Checkpoint", complete: state.stage === "solved" },
+          ]}
+          showProgress={savesWork}
+        />
       </header>
       <section aria-label="Practice sheet" className="hidden space-y-5 leading-relaxed print:block">
         <h2 className="text-xl font-bold">
@@ -211,7 +262,7 @@ export async function IntegratedLesson({
                   )}
               />
             ))}
-            {!teacher && result.canSave && (
+            {savesWork && (
               <CompleteReading
                 lesson={lesson}
                 phaseNumber={phase.phaseNumber}
@@ -248,6 +299,12 @@ export async function IntegratedLesson({
             </a>
           </p>
         )}
+        <IndependentSection
+          work={result.independent}
+          lesson={lesson}
+          teacher={teacher}
+          canSave={result.canSave}
+        />
         {teacher || !result.canSave ? (
           <section id="checkpoint" className="space-y-3 rounded-xl border border-border p-5">
             <h2 className="text-xl font-semibold">Checkpoint</h2>
@@ -301,6 +358,7 @@ export async function IntegratedLesson({
           <CourseCheckpoint
             lesson={lesson}
             initial={state}
+            next={next}
             practice={
               prerequisite
                 ? {
@@ -330,6 +388,6 @@ export async function IntegratedLesson({
       <a className="inline-block py-3 text-primary underline print:hidden" href="#lesson-work">
         Back to the lesson
       </a>
-    </article>
+    </LessonArticle>
   );
 }

@@ -1,0 +1,417 @@
+{
+  "module-1-lesson-1": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.1.1.perpendicular-bisector-equidistance",
+        "question": "Point P is on the perpendicular bisector of segment AB. PA = 4x + 1 and PB = 6x − 9. Find x.",
+        "answer": 5,
+        "wrong": [
+          "-5",
+          "1"
+        ],
+        "hint": "A point on the perpendicular bisector is the same distance from A and B. Set PA equal to PB.",
+        "explanation": "4x + 1 = 6x − 9. Then 10 = 2x, so x = 5. Check: both distances are 21."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.1.1.perpendicular-bisector-equidistance",
+        "question": "Point D is on the perpendicular bisector of segment EF. DE = 2y + 7 and DF = 5y − 8. Find the length DE.",
+        "answer": 17,
+        "wrong": [
+          "5",
+          "22"
+        ],
+        "hint": "Set DE equal to DF and solve for y. Then use y to find DE.",
+        "explanation": "2y + 7 = 5y − 8. Then 15 = 3y, so y = 5. DE = 2(5) + 7 = 17."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.1.1.find-coordinates-of-the-circumcenter",
+        "question": "A triangle has vertices A(0, 0), B(8, 0) and C(0, 6). Find its circumcenter. Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(4,3)",
+          "4,3"
+        ],
+        "alsoCorrect": [
+          "(4, 3)"
+        ],
+        "wrong": [
+          "(3,4)",
+          "(8,6)"
+        ],
+        "hint": "Find the vertical line through the midpoint of AB. Then find the horizontal line through the midpoint of AC.",
+        "explanation": "The perpendicular bisector of AB is x = 4. The perpendicular bisector of AC is y = 3. They meet at (4, 3)."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.1.1.find-coordinates-of-the-circumcenter",
+        "question": "A triangle has vertices A(2, 1), B(10, 1) and C(2, 7). Find its circumcenter. Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(6,4)",
+          "6,4"
+        ],
+        "alsoCorrect": [
+          "(6, 4)"
+        ],
+        "wrong": [
+          "(4,6)",
+          "(4,3)"
+        ],
+        "hint": "Find the midpoint of AB and the midpoint of AC. AB is horizontal, and AC is vertical.",
+        "explanation": "The midpoint of AB is (6, 1), so one bisector is x = 6. The midpoint of AC is (2, 4), so the other bisector is y = 4. They meet at (6, 4)."
+      }
+    ]
+  },
+  "module-1-lesson-2": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.1.2.solve-an-equal-angle-equation-and-find-the-whole-angle",
+        "question": "Ray BD bisects angle ABC. Angle ABD measures (3x + 4)° and angle DBC measures (5x − 12)°. Find the measure of angle ABC in degrees.",
+        "answer": 56,
+        "answerFormat": "degrees",
+        "alsoCorrect": [
+          "56°"
+        ],
+        "wrong": [
+          "28",
+          "8"
+        ],
+        "hint": "The two smaller angles are equal. Solve for x. Then add the two angles.",
+        "explanation": "3x + 4 = 5x − 12, so x = 8. Each smaller angle measures 28°. Angle ABC measures 28° + 28° = 56°."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.1.2.solve-an-equal-angle-equation-and-find-the-whole-angle",
+        "question": "Ray YW bisects angle XYZ. Angle XYW measures (2a + 15)° and angle WYZ measures (4a − 9)°. Find the measure of angle XYZ in degrees.",
+        "answer": 78,
+        "answerFormat": "degrees",
+        "alsoCorrect": [
+          "78°"
+        ],
+        "wrong": [
+          "39",
+          "12"
+        ],
+        "hint": "Set the two smaller angles equal. After you find a, find the whole angle.",
+        "explanation": "2a + 15 = 4a − 9, so a = 12. Each smaller angle measures 39°. Angle XYZ measures 2 × 39° = 78°."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.1.2.find-the-inradius-from-equal-perpendicular-distances",
+        "question": "I is the incenter of triangle ABC. The perpendicular distance from I to AB is 3x − 5 cm. The perpendicular distance from I to BC is x + 7 cm. Find the inradius in centimeters.",
+        "answer": 13,
+        "wrong": [
+          "6",
+          "26"
+        ],
+        "hint": "The incenter is the same distance from every side. Set the two distances equal.",
+        "explanation": "3x − 5 = x + 7, so x = 6. The inradius is 6 + 7 = 13 cm."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.1.2.find-the-inradius-from-equal-perpendicular-distances",
+        "question": "N is the incenter of triangle JKL. The perpendicular distance from N to JK is 4n − 3 cm. The perpendicular distance from N to KL is 2n + 9 cm. Find the perpendicular distance from N to JL in centimeters.",
+        "answer": 21,
+        "wrong": [
+          "6",
+          "42"
+        ],
+        "hint": "All three perpendicular distances from the incenter are equal.",
+        "explanation": "4n − 3 = 2n + 9, so n = 6. Each distance is 4(6) − 3 = 21 cm. The distance to JL is also 21 cm."
+      }
+    ]
+  },
+  "module-1-lesson-3": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.1.3.find-lengths-of-medians-using-the-centroid-theorem",
+        "question": "G is the centroid of triangle ABC. AM is a median, and AM = 24 cm. Find AG in centimeters.",
+        "answer": 16,
+        "wrong": [
+          "8",
+          "12"
+        ],
+        "hint": "The centroid is two thirds of the way from the vertex to the midpoint.",
+        "explanation": "AG = 2/3 × AM = 2/3 × 24 = 16 cm."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.1.3.find-lengths-of-medians-using-the-centroid-theorem",
+        "question": "G is the centroid of triangle ABC. M is the midpoint of BC, and GM = 7 cm. Find the length of the median AM in centimeters.",
+        "answer": 21,
+        "wrong": [
+          "14",
+          "10.5"
+        ],
+        "hint": "GM is one third of the median AM.",
+        "explanation": "GM = 1/3 × AM. Then AM = 3 × 7 = 21 cm."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.1.3.find-the-coordinates-of-the-orthocenter-and-compare-medians",
+        "question": "Which segment always goes from a vertex of a triangle and is perpendicular to the line of the opposite side?",
+        "options": [
+          "Median",
+          "Altitude",
+          "Angle bisector",
+          "Perpendicular bisector"
+        ],
+        "answer": "Altitude",
+        "hint": "Think of the height of a triangle.",
+        "explanation": "An altitude starts at a vertex and is perpendicular to the line of the opposite side. A median goes to the midpoint of the opposite side."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.1.3.find-the-coordinates-of-the-orthocenter-and-compare-medians",
+        "question": "A triangle has vertices A(2, 3), B(8, 3) and C(2, 11). Find its orthocenter. Enter an ordered pair, such as (1, 2).",
+        "answer": [
+          "(2,3)",
+          "2,3"
+        ],
+        "alsoCorrect": [
+          "(2, 3)"
+        ],
+        "wrong": [
+          "(5,7)",
+          "(3,2)"
+        ],
+        "hint": "Side AB is horizontal and side AC is vertical. Draw the altitude from B and the altitude from C.",
+        "explanation": "The altitude from C is the line x = 2. The altitude from B is the line y = 3. They meet at (2, 3), the vertex of the right angle."
+      }
+    ]
+  },
+  "module-1-lesson-4": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.1.4.order-triangle-angles-from-side-lengths",
+        "question": "In triangle ABC, AB = 7 cm, BC = 10 cm and AC = 5 cm. Which angle is the largest?",
+        "options": [
+          "Angle C",
+          "Angle B",
+          "Angle A",
+          "All three angles are equal"
+        ],
+        "answer": "Angle A",
+        "hint": "The largest angle is opposite the longest side.",
+        "explanation": "The longest side is BC. The angle opposite BC is angle A."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.1.4.order-triangle-angles-from-side-lengths",
+        "question": "In triangle DEF, DE = 9 cm, EF = 6 cm and DF = 11 cm. Which list gives the angles from smallest to largest?",
+        "options": [
+          "D, F, E",
+          "E, F, D",
+          "F, D, E",
+          "D, E, F"
+        ],
+        "answer": "D, F, E",
+        "hint": "Put the sides in order first. Then write the angle opposite each side.",
+        "explanation": "The sides in order are EF, DE and DF. The angles opposite them are D, F and E."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.1.4.order-triangle-sides-from-angle-measures",
+        "question": "In triangle PQR, angle P measures 50° and angle Q measures 60°. Which side is the longest?",
+        "options": [
+          "QR",
+          "PR",
+          "PQ"
+        ],
+        "answer": "PQ",
+        "hint": "Find the measure of angle R first.",
+        "explanation": "Angle R measures 180° − 50° − 60° = 70°. It is the largest angle. The side opposite angle R is PQ."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.1.4.order-triangle-sides-from-angle-measures",
+        "question": "In triangle XYZ, angle X measures 35° and angle Y measures 95°. Which list gives the sides from shortest to longest?",
+        "options": [
+          "XZ, XY, YZ",
+          "YZ, XY, XZ",
+          "XY, YZ, XZ",
+          "YZ, XZ, XY"
+        ],
+        "answer": "YZ, XY, XZ",
+        "hint": "Find angle Z. Then order the angles. Each side is opposite one angle.",
+        "explanation": "Angle Z measures 50°. The angles in order are X, Z and Y. The sides opposite them are YZ, XY and XZ."
+      }
+    ]
+  },
+  "module-1-lesson-5": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.1.5.write-indirect-proofs-of-algebraic-and-geometric-statements",
+        "question": "You want to write an indirect proof of this statement: If 3x + 2 > 14, then x > 4. What do you assume first?",
+        "options": [
+          "x > 4",
+          "x < 4",
+          "3x + 2 ≤ 14",
+          "x ≤ 4"
+        ],
+        "answer": "x ≤ 4",
+        "hint": "Assume that the conclusion is false.",
+        "explanation": "The conclusion is x > 4. Its opposite is x ≤ 4. Assume x ≤ 4 and look for a contradiction."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.1.5.write-indirect-proofs-of-algebraic-and-geometric-statements",
+        "question": "An indirect proof assumes that a triangle has two right angles, A and B. Use the angle sum of a triangle. What measure does this give for angle C, in degrees?",
+        "answer": 0,
+        "answerFormat": "degrees",
+        "alsoCorrect": [
+          "0°"
+        ],
+        "wrong": [
+          "90",
+          "180"
+        ],
+        "hint": "The three angles of a triangle add to 180°. Subtract the two right angles.",
+        "explanation": "180° − 90° − 90° = 0°. An angle of a triangle must be greater than 0°. This is a contradiction, so a triangle cannot have two right angles."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.1.5.use-indirect-reasoning-with-integer-properties-and-geometry",
+        "question": "Let n be an odd integer, so n = 2k + 1. Then n² = 4k² + 4k + c. Find c.",
+        "answer": 1,
+        "wrong": [
+          "2",
+          "4"
+        ],
+        "hint": "Multiply (2k + 1)(2k + 1).",
+        "explanation": "(2k + 1)² = 4k² + 4k + 1, so c = 1. This shows that n² is odd."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.1.5.use-indirect-reasoning-with-integer-properties-and-geometry",
+        "question": "A proof starts with \"n is odd.\" A later step shows that n = 2k for an integer k. Why is this a contradiction?",
+        "options": [
+          "An odd integer is always negative.",
+          "An integer cannot be both even and odd.",
+          "Every integer is even.",
+          "The integer 2k is always odd."
+        ],
+        "answer": "An integer cannot be both even and odd.",
+        "hint": "What type of integer is 2k?",
+        "explanation": "The integer 2k is even. The proof says that n is odd. One integer cannot be both, so this is a contradiction."
+      }
+    ]
+  },
+  "module-1-lesson-6": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.1.6.determine-whether-three-lengths-can-form-a-triangle-find-the",
+        "question": "Can segments of 4 cm, 5 cm and 9 cm form a triangle?",
+        "options": [
+          "Yes, because 4 + 9 > 5",
+          "Yes, because 5 + 9 > 4",
+          "No, because 5 + 9 > 4",
+          "No, because 4 + 5 = 9"
+        ],
+        "answer": "No, because 4 + 5 = 9",
+        "hint": "Add the two shorter lengths. Compare the sum with the longest length.",
+        "explanation": "The sum of the two shorter sides must be greater than the longest side. Here 4 + 5 = 9, and 9 is not greater than 9. The segments do not form a triangle."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.1.6.determine-whether-three-lengths-can-form-a-triangle-find-the",
+        "question": "Two sides of a triangle measure 6 cm and 11 cm. The third side measures s cm. Which inequality gives all possible values of s?",
+        "options": [
+          "5 < s < 17",
+          "6 < s < 11",
+          "5 ≤ s ≤ 17",
+          "0 < s < 17"
+        ],
+        "answer": "5 < s < 17",
+        "hint": "Find the difference and the sum of the two sides.",
+        "explanation": "The third side is greater than 11 − 6 = 5 and less than 11 + 6 = 17. The values are 5 < s < 17."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.1.6.apply-the-triangle-inequality-theorem-in-proofs-and-real-wor",
+        "question": "A garden is a triangle. Two sides measure 8 m and 13 m. The third side is a whole number of meters. Find its smallest possible length in meters.",
+        "answer": 6,
+        "wrong": [
+          "5",
+          "21"
+        ],
+        "hint": "The third side must be greater than the difference of the other two sides.",
+        "explanation": "The third side is greater than 13 − 8 = 5. The smallest whole number greater than 5 is 6. The length is 6 m."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.1.6.apply-the-triangle-inequality-theorem-in-proofs-and-real-wor",
+        "question": "Ana's home is 12 km from the school and 7 km from the library. The three places form a triangle. The distance from the school to the library is a whole number of kilometers. Find its greatest possible value in kilometers.",
+        "answer": 18,
+        "wrong": [
+          "19",
+          "5"
+        ],
+        "hint": "The third side must be less than the sum of the other two sides.",
+        "explanation": "The distance is less than 12 + 7 = 19. The greatest whole number less than 19 is 18. The distance is 18 km."
+      }
+    ]
+  },
+  "module-1-lesson-7": {
+    "questions": [
+      {
+        "id": "q1",
+        "skill": "math.im2.skill.1.7.apply-the-hinge-theorem-to-compare-sides-and-angles-in-two-t",
+        "question": "In triangles ABC and DEF, AB = DE = 9 cm and AC = DF = 7 cm. Angle A measures 65° and angle D measures 48°. Which side is longer?",
+        "options": [
+          "EF",
+          "BC",
+          "They are equal",
+          "There is not enough information"
+        ],
+        "answer": "BC",
+        "hint": "The larger included angle is opposite the longer third side.",
+        "explanation": "Angle A is larger than angle D. By the Hinge Theorem, the side opposite angle A is longer. That side is BC."
+      },
+      {
+        "id": "q2",
+        "skill": "math.im2.skill.1.7.apply-the-hinge-theorem-to-compare-sides-and-angles-in-two-t",
+        "question": "In triangles ABC and DEF, AB = DE and AC = DF. BC = 14 cm and EF = 10 cm. Which angle is larger?",
+        "options": [
+          "Angle A",
+          "Angle D",
+          "They are equal",
+          "There is not enough information"
+        ],
+        "answer": "Angle A",
+        "hint": "Compare the third sides. The longer third side is opposite the larger included angle.",
+        "explanation": "BC is longer than EF. By the Converse of the Hinge Theorem, angle A is larger than angle D."
+      },
+      {
+        "id": "q3",
+        "skill": "math.im2.skill.1.7.use-the-hinge-theorem-and-its-converse-to-find-ranges-of-val",
+        "question": "Two triangles have two pairs of equal sides. The angles between these sides measure 70° and (3x + 10)°. The side opposite the 70° angle is longer than the side opposite the other angle. What number must x be less than?",
+        "answer": 20,
+        "wrong": [
+          "80/3",
+          "60"
+        ],
+        "hint": "The longer side is opposite the larger angle. Write an inequality with 3x + 10 and 70.",
+        "explanation": "3x + 10 < 70. Then 3x < 60, so x < 20."
+      },
+      {
+        "id": "q4",
+        "skill": "math.im2.skill.1.7.use-the-hinge-theorem-and-its-converse-to-find-ranges-of-val",
+        "question": "Two triangles have two pairs of equal sides. The angles between these sides measure 80° and 55°. The third side opposite 80° measures 4y − 3 cm. The third side opposite 55° measures 17 cm. What number must y be greater than?",
+        "answer": 5,
+        "wrong": [
+          "3.5",
+          "20"
+        ],
+        "hint": "The side opposite the larger angle is longer. Write an inequality with 4y − 3 and 17.",
+        "explanation": "4y − 3 > 17. Then 4y > 20, so y > 5."
+      }
+    ]
+  }
+}
