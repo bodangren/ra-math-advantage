@@ -10,6 +10,14 @@ A student can complete the square correctly and still omit the imaginary unit. T
 
 ## Implementation after the audit
 
+### IM3 reference angles on 28 December
+
+The [teacher report](../../../outputs/hs-curriculum-review.html#prerequisites-840-1005) and the unified app match Mastery Advantage draft `1d7877e`. The 139 prerequisites cover 121 target skills. Of these links, 112 are drafts and 27 have a review. The 44 links between courses include 40 drafts. The 95 links within courses include 72 drafts. The 286 optional skill supports remain available.
+
+IM3 Lesson 9.2 Examples 6, 10 and 11 require both the reference angle and the signed cosine. Check row 1005 for an error in the angle. A sign error alone calls for the sign of the horizontal coordinate. For a magnitude error, check the cosine ratio in the reference triangle. The reference angle gives component evidence for F-TF.A.3. It does not establish mastery.
+
+The independent practice set uses a new tangent problem. Check the positive coterminal angle and quadrant, reference angle, magnitude and sign separately. A student can start with this problem. A student who missed only the sign can correct it immediately. The [local checks](../math-pilot-fastlane_20261126/evidence.md#im3-reference-angle-practice-on-28-december) include a synthetic student and teacher. No graph change activates automatic placement.
+
 ### AP classroom evidence on 28 December
 
 | AP Precalculus task | Evidence for the teacher | Separate check |
@@ -22,8 +30,6 @@ A student can complete the square correctly and still omit the imaginary unit. T
 Mastery Advantage draft `565bfe2` corrected 21 of 189 source references. It removed two independent practice references from the inverse variation entry. All 93 question references and 94 key references now match the source headings. The graph has 2,998 nodes and 7,135 edges. The 187 draft standards links still need review. No student received credit from these changes.
 
 The graph passed 102 checks twice. The offline report passed 14 checks, including the AP objectives and all 12 integrated math test areas. The isolated build passed 44 release and download tests. The type check, formatting, lint, build, release check and project check passed. The local Worker preserved 14 sign-in destinations. It denied the signed-out teacher download. These tests used a synthetic backend.
-
-The IM3 Lesson 9.2 review found a separate question for row 840. The task requires an acute reference angle as well as a trigonometric value. Check the effect on the existing prerequisite sets before changing the draft support link from row 1005.
 
 The [student practice guide](#student-practice-for-every-prerequisite-on-21-december), [IM3 checks](#im3-long-division-and-distributions-on-23-december) [IM2 and AP checks](#four-cross-course-checks-on-23-december) and [IM2 union check](#check-union-and-intersection-before-the-addition-rule-on-26-december) cover 94 prerequisite links within courses and 44 that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-44-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
 

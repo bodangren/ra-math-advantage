@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   [IM3 reference angles](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-reference-angles-on-28-december) now have a separate check. All 139 prerequisite sets match Mastery Advantage draft `1d7877e`.
    [AP classroom evidence](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-classroom-evidence-on-28-december) now separates inverse values, rational models and inequality solutions. The graph still needs review.
    The high school classroom goal includes all 116 [interface and usability findings](./reports/ui-ux-review-hs-math-2026-12-23.md). All 11 blockers and 104 other findings passed local checks. See [Task 3.6](./tracks/graph-node-practice-program_20260907/plan.md) for the checks and limits. Check live IM3 submission logs when available. One IM3 save error remains unexplained. Local checks passed for IM3 lesson access, public counts and factor order. IM2 keeps scores when sign-in stops. School verification remains open. The Business Math team owns its separate report.
    IM3 Lesson 9.4 now returns an input error for a blank written explanation. The student can submit a complete response without losing an attempt.
@@ -500,6 +501,8 @@ Dependencies:
 
 - [~] **Track: Math Pilot Fast Lane** — **IN PROGRESS** (PM 2026-11-26)
    Daniel selected a subdomain of `reading-advantage.com`. The [local release build](./tracks/math-pilot-fastlane_20261126/evidence.md#reading-advantage-subdomain-on-28-december) accepted `math.reading-advantage.com`. The site uses a wildcard. The Cloudflare login has no matching zone.
+   [Lesson 9.2](./tracks/math-pilot-fastlane_20261126/evidence.md#im3-reference-angle-practice-on-28-december) offers practice for a missed angle. A sign error gets separate feedback. Chrome confirmed corrections in all four courses.
+   Prerequisite practice uses one main region. The app layout supplies it.
    [Cloudflare Pages](./tracks/math-pilot-fastlane_20261126/evidence.md#local-pages-test-on-28-december) reached the private Worker in a local test. Chrome loaded all four sign-in paths. The hosting decision remains open.
    [Teacher exports](./tracks/math-pilot-fastlane_20261126/evidence.md#teacher-exports-across-pages-on-28-december) retained 105 answers in each Integrated Math 1 and 2 test. Integrated Math 3 kept the selected standard. AP Precalculus excluded skills with an unverified latest result.
    [One synthetic student used all four courses](./tracks/math-pilot-fastlane_20261126/evidence.md#one-student-in-four-courses-on-28-december). Each teacher report showed the correct course history. Students can correct a missed answer or start a blank attempt.

@@ -967,3 +967,23 @@ The local test used Wrangler 4.116.0 and Chrome. Start the local Worker with the
 The test did not publish a site, verify a certificate, sign in to a live account or change DNS. The existing release check still requires a direct Worker route. The new production Convex deployment, school approval and live class checks remain open.
 
 **Verification.** In the isolated copy at `/tmp/hs-review.HYJ8fm/unified`, the workspace was `apps/math`. The commands `npm run format:check`, `npm run lint` and the 44-test command above exited 0. The logs are `../f513`, `../l513` and `../g513`. The app type check, build, release markers and project check used the preceding commands with log suffix 504. Each exited 0. The original direct Worker passed all 14 sign-in paths.
+
+### IM3 reference angle practice on 28 December
+
+Commit `fb8648b04` connects the scored reference angle in IM3 Lesson 9.2 Examples 6, 10 and 11 to practice set 1005 → 840. A wrong quadrant, cosine magnitude or sign alone does not select this set. The lesson check has separate questions for magnitude and sign. The application keeps the original example through sign-in. A direct attempt needs no prior result.
+
+The four courses have 139 sets, 417 forms and 1,229 scored fields across 92 lessons. The new IM3 set adds three forms and eight fields. The graph comparison checked every pair against Mastery Advantage draft `1d7877e`. Each weight and review status matched the offline report. The graph passed 103 checks twice. The report checks covered all 139 teaching examples, all 44 links between courses, 57 independent source checks, three questions for each of 1,012 skills and all 12 integrated math test areas.
+
+The initial Chrome check found two main regions. The practice page now uses the main region from the app layout. A direct attempt with only a sign error also requested unnecessary angle practice. The app now directs the student to the incorrect field. At 390 pixels, Chrome checked an incorrect tangent sign, the saved angle, the correction, an incorrect earlier angle, the worked example, all three saved scores and the link back to Example 10. The component tests checked the selected phase for all three examples. Lesson access rules still apply.
+
+A second run used one synthetic student across all four courses. In IM3, the teacher saw only the tangent sign in the list of steps to review. The link opened the correct answer key. The correction cleared the flag. The original attempt and correction stayed in the course history. Both local runs passed. The school site and real student records remain outside these tests.
+
+The isolated copy was `/tmp/hs-review.HYJ8fm/unified`. The affected workspace was `apps/math`. The local Chrome tests used the anonymous development stack in `../browser381`. The logs are in its parent folder. The application tests passed 539 cases in 25 suites. Formatting, lint, type checks, the build, both release markers and the project check passed. The local Worker preserved or corrected 18 sign-in destinations. It denied the signed-out teacher download.
+
+| Log | Command or test |
+|---|---|
+| `g516test` | `npm run test --workspace=apps/math -- --maxWorkers=2 --testTimeout=60000 __tests__/courses/ __tests__/app/prerequisite-keys.test.tsx __tests__/app/api/prerequisite-submit.test.ts __tests__/app/precalc/transfer-prerequisites.test.tsx __tests__/convex/prerequisite-attempts.test.ts __tests__/lib/courses/prerequisites.test.tsx __tests__/curriculum/lesson-checks.test.ts __tests__/curriculum/independent-extensions-angles.test.ts __tests__/lib/activities/server-grading-lesson-9-2.test.ts __tests__/components/lesson/Lesson11PracticeActivity-receipt.test.tsx __tests__/app/student/lesson __tests__/middleware.test.ts __tests__/lib/auth/review-regressions.test.ts __tests__/setup/pilot-release.test.ts __tests__/scripts/classroom.test.ts __tests__/app/api/teacher/curriculum-review.test.ts` |
+| `ts516`, `f516`, `l516` | `npm run typecheck --workspace=apps/math`, `npm run format:check`, `npm run lint --workspace=apps/math` |
+| `b516.log`, `s516.log`, `d516` | `npm run build` and `node scripts/pilot/release.ts` in the app. Run `npm run doctor` at the root. |
+| `browser516.log`, `cross517.log` | Local Chrome checks in `angles-514.spec.ts` and `cross-517.spec.ts` |
+| `report514`, `report515`, `report518`, `report519` | Selected `node --test` checks in `hs-report.test.mjs`. The first runs found two outdated counts, an old answer phrase and one missing substitution link. The direct check found the link. The repeated tests passed with the current strict inequality answer and counts. |
