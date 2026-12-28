@@ -987,3 +987,11 @@ The isolated copy was `/tmp/hs-review.HYJ8fm/unified`. The affected workspace wa
 | `b516.log`, `s516.log`, `d516` | `npm run build` and `node scripts/pilot/release.ts` in the app. Run `npm run doctor` at the root. |
 | `browser516.log`, `cross517.log` | Local Chrome checks in `angles-514.spec.ts` and `cross-517.spec.ts` |
 | `report514`, `report515`, `report518`, `report519` | Selected `node --test` checks in `hs-report.test.mjs`. The first runs found two outdated counts, an old answer phrase and one missing substitution link. The direct check found the link. The repeated tests passed with the current strict inequality answer and counts. |
+
+### Saved checkpoint practice on 28 December
+
+Commit `93d821334` connects 14 specific questions to practice. Eight links are new. Chrome used one synthetic student in two new classes on the local app. A teacher assigned each lesson. The first run exposed a timing error. The form could show typed text before the app could read it. The app now waits for the input controls. The next test expected completion too soon. The student must solve the original question after the new question.
+
+The final test at 390 pixels passed all 14 cases. Each incorrect answer opened its own review. Each practice link returned to the saved question. The question remained after reload. A correct step opened a new question. The student answered that question and then solved the original problem. The completed state remained after reload. An unknown error still offers general practice if available.
+
+In the isolated copy, 560 tests in 26 files passed. The two lesson components had 87.67% line coverage. Formatting, lint, type checks, the build, both release markers and the project check passed. The local Worker preserved 26 sign-in destinations. The signed-out report request returned 401. See the logs with suffix 521 and the final browser run `pw522` in `/tmp/hs-review.HYJ8fm`. The build used a synthetic backend. The browser used local Convex. These checks do not verify the school site.

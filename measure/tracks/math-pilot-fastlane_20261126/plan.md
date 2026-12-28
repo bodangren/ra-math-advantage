@@ -303,6 +303,8 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 
 - [x] Add the IM3 Lesson 9.2 reference angle prerequisite for the full two-part task. Separate an angle error from a sign error. Keep direct attempts open. `fb8648b04`
 - [x] Remove the duplicate main region from prerequisite practice. Check the return to the selected example. `fb8648b04`
+- [x] Offer the matching practice after a specific IM1 or IM2 checkpoint error. Prevent input before the page can read it. Verify the saved question, new question and original checkpoint. `93d821334`
+- [~] Offer a saved check after a missed optional retry in the same course. Preserve the original work and exclude unrelated steps.
 - [x] Give students a direct route to the target for all 138 sets. Link a missed step to its own example and the independent check. Restore the correct lesson or question. Keep all stages optional. `ac15e659b`
 - [x] Show a teacher the recent steps that still need review. Link each step to the correct course key. Keep corrections in the history. `8746b3908`
 - [x] Keep the practice destination after sign-in. Check the target and the course before showing it. `e94348e51`
