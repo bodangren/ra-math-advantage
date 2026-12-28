@@ -222,19 +222,19 @@ The orchestrator runs all deployment and live smoke commands. Roles write config
     - Disable `workers.dev` and preview URLs. Reject development and loopback backend configuration.
     - Complete the secret names and deploy procedure in `deploy-runbook.md`.
     - Done when the config validates, the runbook names the target, and the secret list contains names only.
-- [~] Task: T4.2 — Create the production backend (orchestrator; Red then Green for seeds).
+- [x] Task: T4.2 — Create the production backend (orchestrator; Red then Green for seeds). `9a6dd4e02` and `8465972c1`
     - Created `school` in Sydney in `bodangren/integrated-math-3`. Target `reliable-bullfrog-377` explicitly. Leave the original project default unchanged.
     - Check the RSC build markers before the backend deploy. Set the actual production URL in the Worker config before the Worker deploy.
     - [x] The [Sydney release](./evidence.md#sydney-release-on-28-december) has 299 lessons and topics. All 388 current IM3 assignments matched. The account tables were empty after the seed.
     - [x] Check [published practice](./evidence.md#published-practice-on-28-december) in Sydney. All 3,475 phases have content. The 388 assigned IM3 exercises and 88 practice exercises link to the correct phases.
-    - Create the first teacher with the approved operator path.
+    - [x] The [first synthetic teacher](./evidence.md#first-synthetic-teacher-on-28-december) is the only active account. The operator removed all three setup settings. The live sign-in test stays in T4.5.
     - Done when production `public:getCurriculum` returns 52 IM3 lessons and the default demo account does not exist.
 - [~] Task: T4.3 — Deploy the unified math Worker (orchestrator; Green).
     - Use a checked master build at `472fd719` or later.
     - Find the RSC server chunk per D13 in `prod-deploy-pipeline_20261114/spec.md`.
     - Require both fixed markers before a deploy command. Stop if a marker is missing.
     - [x] Deploy `ra-hsmath-app` and bind the Pages site `ra-hsmath`. Verify both alternate addresses return 404. `9a6dd4e02`
-    - Cloudflare registered the hostname. Verify the DNS alias, certificate and the sign-in path.
+    - [~] Cloudflare registered the hostname. Check for an existing record. Add only the school alias. Verify the authoritative DNS response, certificate and sign-in path.
     - Done when the custom URL serves the checked release with `workers.dev` and previews off. Record the version and marker result.
 - [x] Task: T4.4 — Daniel selected `hsmath.reading-advantage.com` with the existing DNS provider. Use Cloudflare Pages and a private Worker.
     - The [local test](./evidence.md#local-pages-test-on-28-december) verified the design. Register the hostname in Pages before adding its alias. Keep the wildcard, main site, mail and nameservers unchanged.

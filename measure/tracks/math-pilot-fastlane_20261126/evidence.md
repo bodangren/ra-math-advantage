@@ -1242,3 +1242,11 @@ The operator read the shared curriculum from `reliable-bullfrog-377` for release
 The local [lesson handler](../../../apps/math/convex/precalc/course.ts) used a copy of the published curriculum with the test accounts in memory. It returned 113 links to 112 checks across all 58 topics. Topic 3.13 opens the coordinate check in Topic 3.3. One local submission produced one entry in the teacher report. The next attempt was 2. The check gave no automatic mastery credit or scheduled review. The [written assessment](../../../apps/math/curriculum/precalc/assessment-forms.json) covers negative radii and complex numbers separately.
 
 These reads created no records in Sydney. The checks verify links and delivery logic. The first signed-in class still needs to verify access, saving, reload and the gradebook on the school site.
+
+### First synthetic teacher on 28 December
+
+The operator checked the Sydney reference, production target and both release markers at `9a6dd4e02`. The school had no organization, profile, sign-in record, class or enrollment. The deployment had no environment settings.
+
+Daniel selected macOS Keychain for the test login. The operator generated the password in memory and checked the new Keychain entry before setup. The password went to the named Convex deployment through standard input. The operator ran `seed:createFirstTeacher` once and removed all three setup settings.
+
+A separate read confirmed one synthetic school and one active teacher credential for the same profile. There was no demo account, class or enrollment. The environment list was empty. The public Integrated Math 3 query still returned nine modules. The school sign-in and class test remain open.

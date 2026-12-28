@@ -112,15 +112,17 @@ Preserve existing student work on subsequent releases. Record the schema changes
 
 ### Create the first teacher
 
-Use the empty school database only. For the rehearsal, choose a synthetic school name and a username that starts with `pilot_`. Set `MATH_SCHOOL_NAME`, `MATH_TEACHER_USERNAME` and `MATH_TEACHER_PASSWORD` in the Convex dashboard.
-Use the approved secret entry method. Run this block once.
+**Sydney already has its [first teacher](./evidence.md#first-synthetic-teacher-on-28-december). Skip this step on subsequent releases.** Use the approved test login in macOS Keychain for the rehearsal.
+
+Use the following procedure only for an empty school database. Choose a synthetic school name and a username that starts with `pilot_`. Set `MATH_SCHOOL_NAME`, `MATH_TEACHER_USERNAME` and `MATH_TEACHER_PASSWORD` on the verified deployment.
+Use the approved secret entry method. For command line setup, pass the password through standard input. Keep it out of arguments and logs. Run this block once.
 
 ```sh
 node scripts/pilot/release.ts &&
 npx convex run --deployment "${CONVEX_DEPLOYMENT#prod:}" seed:createFirstTeacher '{}'
 ```
 
-Remove all three settings. The operation stops if a school, profile or credential already exists.
+Remove all three settings even if the command fails. Check the setting names again. The operation stops if a school, profile or credential already exists.
 
 ### Worker secrets and release
 
