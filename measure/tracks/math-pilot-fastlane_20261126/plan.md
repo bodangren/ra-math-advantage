@@ -424,7 +424,7 @@ Keep `apps/pre-calculus` intact. Do not apply its old app removal or cloud clean
     - Deploy the unified Worker with the build commit tag on the existing custom domain.
     - Done when both courses load on the same URL and both student and teacher paths preserve the correct records after reload.
 
-## Phase P6: Teacher path
+## Phase P6: Teacher path [checkpoint: 67f65f818]
 
 Execute T6.1 through T6.6 for IM3 during Stage A. Reuse the same course-aware code for Precalculus.
 
@@ -465,7 +465,7 @@ The combined Review A+B passed at `e06a1d761`. The Chrome assignment checks pass
 
 Complete T7.1 through T7.4 for Stage A. T7.5 closes the remaining Precalculus work in Stage B.
 
-- [x] Task: T7.1 — Make production seeding safe (Red then Green).
+- [x] Task: T7.1 — Make production seeding safe (Red then Green). `10e627f3a` `da62dcca8`
     - Fix `getDemoEnvironment()` in `apps/math/convex/seed.ts` near line 1889 and `convex/seed/seed_demo_env.ts`.
     - Require an explicit environment switch for demo accounts, including `teacher@demo` with the public demo password. The default is off.
     - Add an operator script or internal mutation for the first teacher. Read the password from an environment variable.
@@ -479,23 +479,23 @@ Complete T7.1 through T7.4 for Stage A. T7.5 closes the remaining Precalculus wo
     - Hide the embeds or show a link note. Keep the lesson usable without the embed.
     - Inspect other content delivery network scripts, image hosts, and analytics. Record the dependency list in `evidence.md`.
     - Done when the network log has no request to `googleapis.com` or `gstatic.com`. Required pilot content renders without remote video.
-- [x] Task: T7.3 — Normalize common Chinese keyboard input (Red then Green).
+- [x] Task: T7.3 — Normalize common Chinese keyboard input (Red then Green). `d2e5187b4`
     - Trace IM3 grading through `packages/activity-components` StepByStepper and `apps/math/lib/`.
     - Update the shared normalizer used by grading. Also fix `apps/integrated-math-2/lib/practice/question.ts:29-45`.
     - Accept full-width digits 0-9, minus, plus, period, slash, and comma. Accept Unicode minus and Chinese comma.
     - Accept `lg` as base-ten logarithm and slanted inequality signs.
     - Done when tests confirm equivalent input grades equally on the actual grading paths. Incorrect answers must still fail.
-- [x] Task: T7.4 — Keep AI tutoring off for the pilot (Green).
+- [x] Task: T7.4 — Keep AI tutoring off for the pilot (Green). `1b63761b1`
     - Hide the tutor button in `apps/math/components/student/LessonChatbot.tsx` if the lesson role lacks a model or key.
     - Keep the pilot role disabled. Do not expose provider keys to the browser.
     - Done when the lesson renders without the tutor button or configuration error with AI off. No provider request occurs.
-- [x] Task: T7.5 — Verify imported Precalculus hardening (Red then Green for seeds and grading).
+- [x] Task: T7.5 — Verify imported Precalculus hardening (Red then Green for seeds and grading). `1b63761b1` `5f927b5fc` `38470cc2c`
     - Verify the imported seeds obey the default demo switch. Check the Precalculus grading paths against the Chinese keyboard cases.
     - Check the imported theme and lesson dependencies for remote fonts, video, analytics, and other blocked services. Verify AI stays off.
     - Done when the seed, grading, and network evidence meets the same conditions as Stage A.
 
 The unified app passed the combined Review A+B at `ff3bcca9a`. Business Math is outside the user scope.
-The orchestrator deploys the checked P7 release to the custom domain before live class checks.
+The [school release](./evidence.md#school-release-on-workers-paid) used the checked build for the live classes.
 
 ## Phase P8: Class load and data
 

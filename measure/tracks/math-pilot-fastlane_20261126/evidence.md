@@ -347,6 +347,8 @@ The independent combined Review A+B passed for the unified app at `ff3bcca9a`. T
 
 Chrome used the anonymous local server at `http://localhost:3000`. Chrome blocked external page requests. A student opened each course dashboard, first lesson and practice page. All 12 pages returned HTTP 200. None loaded a remote video frame. The student run made 2,714 local requests. The teacher run made 1,981. Neither run requested an external host. This includes Google Fonts, video, analytics and external scripts. This sample does not cover every lesson or the school network. Business Math has a separate font import. The user assigned that app to another session.
 
+**P7 release check.** P7 follows `67f65f818`. The 12-page network sample above used Chrome locally. The [school release](#school-release-on-workers-paid) used the same components. The later [AP seed tests](#ap-test-mapping-on-28-december) include the optional class at `5f927b5fc`. The [first teacher check](#first-synthetic-teacher-on-28-december) verified that setup was off after use. The school runs the password operations on the private backend at `da62dcca8`. The [live teacher checks](#live-teacher-checks) passed after that change. The [workspace results](#p4-live-release-verification-on-28-december) cover these changes. The operator enabled no model or demo accounts.
+
 ## P8: Class load and data
 
 Record the target, network route, class size, p95 save time, limit errors, gradebook result, export and deletion proof for each course.
