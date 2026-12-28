@@ -1082,3 +1082,28 @@ The first selection of F-IF.C.7e after reload still showed the rational graph. T
 **Checks.** The isolated app passed 1,553 tests in 85 files. Fourteen focused report checks passed. The teacher change passed 245 tests in nine files. These runs overlap. Line coverage was 100% for the two changed question files and the teacher grid. The first format check found a long condition in the report. After formatting, the format check, lint, type check, build, release check and Measure Doctor passed. The local Worker kept all 48 sign-in destinations. The signed-out teacher download returned 401.
 
 The local logs are in `/tmp/hs-review.HYJ8fm`. See `g549red`, `g550test`, `pw550`, `pw554`, `g555red`, `pw555`, `g556test`, `ts556`, `f556`, `l556`, `b556.log`, `s556.log`, `d556` and `worker556.log`. The build used the proposed subdomain and a synthetic backend. No production record, cloud deployment or domain setting changed. The independent graph review and the school rehearsal remain open.
+
+### Saved steps and earlier checks on 28 December
+
+The student and teacher checks used the anonymous local database, Chromium and synthetic accounts. The browser width was 390 pixels. See the [teacher and student instructions](../graph-node-practice-program_20260907/hs-curricular-coherence-review.md#resume-a-saved-step-in-any-course-on-28-december).
+
+**Student review.** At `5239f419c`, both **My skills** and **Prerequisite practice** show the latest missed fields for each question. The course index receives the pair, part and correctness flags. It does not receive student answers. The student can still attempt the target first. Eight tests failed before the change. The final tests matched all 417 questions and 1,229 field labels to their destinations. They included older work beyond 24 recent attempts, a second student, course access, corrected work and unavailable history.
+
+One student account used all four courses. The student entered a wrong value on the target, opened the saved question from both pages and changed only the marked answer. Both pages cleared the reminder. The teacher saw the original and corrected attempts after reload. No earlier answer was required or awarded.
+
+| Earlier lesson | Target | First score | Correction |
+|---|---|---|---|
+| IM1 1.1 | IM1 1.2 | 2/3 | 3/3 |
+| IM1 11.1 | IM2 1.2 | 3/4 | 4/4 |
+| IM3 9.2 | IM3 9.2 | 3/4 | 4/4 |
+| IM3 3.5 | AP Precalculus 1.5 | 2/3 | 3/3 |
+
+**Teacher links.** Four initial failures showed that some IM3 standards lacked an available earlier review. At `51bdd0707`, 21 codes link to authorized IM1 or IM2 teacher checks. Of 103 affected assignments, 72 link directly to at least one of these standards. The existing 41 IM3 checks retain priority. The teacher opened both F-IF.C.7a keys in separate tabs. The IM3 filter and attempt count stayed unchanged.
+
+**Checkpoint return.** Three initial tests reproduced a return to the full lesson list. At `7e091a5b8`, 18 prompts use 17 distinct pairs. The student opened the new checks from IM1 Lessons 5.3 and 14.3 and IM2 Lesson 11.2. Each link returned to the correct saved prompt. The student completed the review, the new question and the original checkpoint. Completion survived reload.
+
+**IM3 optional questions.** Four initial tests found no button for the matched check. At `377a3d3d1`, 28 exercises reuse an explicit earlier check. Of these, 26 have a saved practice link and 16 connect different courses. In Lesson 7.4, Example 11, the student opened the long division check. The return link restored the original exercise with its score of 12/12. The other 159 optional questions retain their existing field checks.
+
+**Verification.** The combined run passed 1,263 tests in 62 files. The type check then found that the optional exercise lookup assumed every key existed. The corrected lookup checks the key first. The final run passed 430 tests in 23 files. The suites overlap. Line coverage for the four selected components was 94%. Formatting, lint, type checks, the release build, both server markers and Measure Doctor passed. The local Worker preserved all 51 sign-in destinations. An unsigned report request returned 401. See `g558r`, `g558g`, `pw560`, `pw561`, `g562test`, `ts562`, `g564test`, `ts564`, `f564`, `l564`, `b564.log`, `s564.log`, `d564`, `worker564.log` and `pw565` in `/tmp/hs-review.HYJ8fm`.
+
+The local build used a synthetic production target. These checks do not verify the school site, approve a draft prerequisite or establish mastery.

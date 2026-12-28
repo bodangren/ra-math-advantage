@@ -6501,3 +6501,22 @@ Commit `dd2ed0d9a` adds the three prompts from the original [Lesson 7.4](../../.
 The [teacher report](../../../outputs/hs-curriculum-review.html) now matches all 388 assignments to 126 skills. The assignments include 201 originals and 187 optional questions. Each of the 2,911 scored fields has a check. The rational graph links directly to F-IF.C.7d (+). Division checks part of A-APR.D.6. Both sine graphs link directly to F-IF.C.7e and check part of F-IF.B.4.
 
 Use each missed step to select a check. For example, two consecutive peaks at 20° and 140° give a period of 120°. Have the student explain the difference. Then ask the student to correct the graph. Use the separate return problem to check transfer. Count a correction as another attempt on the same task. Keep standard mastery and independent placement decisions separate from practice scores.
+### Resume a saved step in any course on 28 December
+
+Open **My skills** or **Prerequisite practice** in the current course. **Saved steps to review** lists each question with an incorrect field in its latest submitted answer. Open **More saved questions** for older items. Select the link to open that part of the question. A correct answer removes the reminder for that part when the student reopens the list. It does not change another answer or confer mastery. A student can still try the lesson skill first.
+
+**Example.** In IM2 Lesson 9.4, a student who misses the second coordinate can return to the same pair of lines. Check the crossing from IM1 Lesson 7.1. Then return to the ordered pair. Keep the first coordinate if it was correct. A teacher can compare the original and corrected attempts. A single incorrect coordinate does not establish a gap in IM1.
+
+**Checkpoint reviews.** The 15 existing links for specific errors remain. Three general review questions also have precise matches. The checkpoint opens an optional check only for a matching prompt. Other errors retain the lesson list.
+
+| Review | Optional practice | Limit |
+|---|---|---|
+| IM1 5.3 | Find the slope from two points. | Check the direction of the association separately. |
+| IM1 14.3 | Identify the included angle. | Check the triangle angle sum separately. |
+| IM2 11.2 | Multiply signed coefficients. | Check the exponent of the product separately. |
+
+**IM3.** In Lesson 7.4, optional Example 11, select **Practice this step**. Use long division to check the slant asymptote. Select **Return to the exercise** to see the same graph response. This link is available for 28 optional exercises in 12 lessons. The other 159 have no explicit match through their original example. Their individual field checks remain available.
+
+**Teacher review.** In **Independent practice by strand**, select F-IF.C.7a. An authorized teacher can open IM1 Lesson 4.1 for linear intercepts and IM2 Lesson 12.1 for the quadratic graph. Both open in separate tabs. Check the complete standard before recording a decision. The report retains the original IM3 filter and score.
+
+See the [four-course browser checks](../math-pilot-fastlane_20261126/evidence.md#saved-steps-and-earlier-checks-on-28-december).

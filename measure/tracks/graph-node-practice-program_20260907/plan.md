@@ -273,6 +273,10 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
   Resolve the concept/skill contract before changing target types. Review all modules and units. Correct containment, capability bindings, and missing or overbroad skills. Do not assign a concept's evidence to an arbitrary child or all children without assessment support.
 - [~] Task 3.4: Correct cross-course prerequisites and equivalence.
   - [x] Add IM3 Lesson 7.4 item 12 and Lesson 9.4 items 13 and 16 as optional scored graphs. Keep the required phases and saved answers. Check the student and teacher records. `dd2ed0d9a`
+  - [x] Show the latest missed fields for each saved prerequisite step in all four courses. Open the matching question from My skills and prerequisite practice. Keep corrections separate from mastery. `5239f419c`
+  - [x] Link IM3 standard errors to the matching IM1 and IM2 teacher checks. Show only courses the teacher can open. Preserve the IM3 score and return path. `51bdd0707`
+  - [x] Open the matching optional check for general checkpoint reviews in IM1 Lessons 5.3 and 14.3 and IM2 Lesson 11.2. Keep unmatched errors on the lesson list. `7e091a5b8`
+  - [x] Give IM3 optional questions the matching earlier check from their original example. Return to the saved question. Keep the original score. `377a3d3d1`
   - [x] Enable the teacher strand and Common Core filters when the page can apply the first selection. Check the visible attempts and the export after reload. `9dff7f41a`
   - [x] Enable **Mark Complete** and **Skip** when the page can save the click. Verify the first action on three lessons. `152aab05a`
   - [x] Compare plotted points with table values and vertical asymptotes in Guided practice. Keep server grading separate. `3bd1ad0ae`
