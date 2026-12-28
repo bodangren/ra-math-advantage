@@ -261,6 +261,12 @@ export const completeReading = internalMutation({
   },
 });
 
+function nextStage(stage: Stage, correct: boolean, hint: boolean) {
+  if (stage === "checkpoint") return correct ? "solved" : "step";
+  if (!correct && !hint) return stage;
+  return stage === "step" ? "retry" : "checkpoint";
+}
+
 export const submit = internalMutation({
   args: { ...request.fields, ordinal: v.number(), answer: v.string() },
   handler: async (ctx, args) => {
@@ -284,17 +290,8 @@ export const submit = internalMutation({
     const { correct, prompt, explanation } = result;
     const first = stage === "checkpoint" ? answer : initial;
     const guide = reviewFor(courseKey, lessonSlug, first);
-    const showHint = stage !== "checkpoint" && !correct && !hint;
-    const next =
-      stage === "checkpoint"
-        ? correct
-          ? "solved"
-          : "step"
-        : showHint
-          ? stage
-          : stage === "step"
-            ? "retry"
-            : "checkpoint";
+    const next = nextStage(stage, correct, hint);
+    const showHint = next === stage;
     const feedback =
       stage === "checkpoint" && !correct
         ? guide.title
@@ -443,13 +440,109 @@ export const studentCheckpoints = internalQuery({
   },
 });
 
+type FollowUp = { at: number; correct: boolean };
+export type CheckpointAttempt = {
+  at: number;
+  result: string;
+  step: FollowUp[];
+  retry: FollowUp[];
+};
+
+// A checkpoint, its guided step and its retry form one report row. Do not send
+// answers or identifiers to the offline report. Reject a partial sequence.
+async function checkpointHistory(
+  ctx: QueryCtx,
+  userId: Id<"profiles">,
+  activity: Doc<"activities">,
+  course: IntegratedKey,
+): Promise<CheckpointAttempt[] | null> {
+  if (!("lessonSlug" in activity.props)) return null;
+  const slug = activity.props.lessonSlug;
+  const records = await ctx.db
+    .query("activity_submissions")
+    .withIndex("by_user_and_activity", (q) => q.eq("userId", userId).eq("activityId", activity._id))
+    .order("asc")
+    .take(101);
+  if (records.length > 100) return null;
+  const attempts: CheckpointAttempt[] = [];
+  let stage: StageResult["stage"] = "checkpoint";
+  let initial = "";
+  let hint = false;
+  let previous = 0;
+  for (const [index, row] of records.entries()) {
+    const { submittedAt: at, submissionData: data } = row;
+    const part = data.parts[0];
+    const answer = data.answers.response;
+    if (
+      stage === "solved" ||
+      row.userId !== userId ||
+      row.activityId !== activity._id ||
+      row.attemptOrdinal !== index + 1 ||
+      row.gradedAt === undefined ||
+      !Number.isSafeInteger(at) ||
+      at < previous ||
+      at > 8640000000000000 ||
+      data.submittedAt !== new Date(at).toISOString() ||
+      data.contractVersion !== "practice.v1" ||
+      data.status !== "graded" ||
+      data.mode !== (stage === "checkpoint" ? "assessment" : "guided_practice") ||
+      data.activityId !== activity._id ||
+      data.attemptNumber !== row.attemptOrdinal ||
+      data.parts.length !== 1 ||
+      part.partId !== "response" ||
+      part.hintsUsed !== Number(hint) ||
+      typeof answer !== "string" ||
+      part.rawAnswer !== answer ||
+      data.artifact?.stage !== stage
+    )
+      return null;
+    if (stage === "checkpoint") initial = answer;
+    let graded;
+    try {
+      graded = gradeCheckpoint(course, slug, stage, answer, initial);
+    } catch {
+      return null;
+    }
+    const { correct, prompt } = graded;
+    const next = nextStage(stage, correct, hint);
+    if (
+      row.maxScore !== 1 ||
+      row.score !== Number(correct) ||
+      part.maxScore !== 1 ||
+      part.score !== row.score ||
+      part.isCorrect !== correct ||
+      data.artifact.prompt !== prompt ||
+      data.artifact.initial !== initial ||
+      data.artifact.next !== next ||
+      data.artifact.hint !== (stage === next)
+    )
+      return null;
+    if (stage === "checkpoint") {
+      const result = correct ? "correct" : reviewFor(course, slug, initial).kind;
+      attempts.push({ at, result, step: [], retry: [] });
+    } else {
+      attempts[attempts.length - 1][stage].push({ at, correct });
+    }
+    previous = at;
+    hint = next === stage;
+    stage = next;
+  }
+  return attempts;
+}
+
 type Gradebook = NonNullable<Awaited<ReturnType<typeof getTeacherGradebookDataHandler>>>;
 export type CheckpointReport = Pick<
   Gradebook,
   "classes" | "reportStudentIds" | "reportVersionIds"
 > & {
   lessons: { id: string; title: string; number: number; standards: string[]; practice?: string }[];
-  rows: { studentId: string; displayName: string; username: string; results: Outcome[] }[];
+  rows: {
+    studentId: string;
+    displayName: string;
+    username: string;
+    results: Outcome[];
+    history?: (CheckpointAttempt[] | null)[];
+  }[];
 };
 export const teacherCheckpoints = internalQuery({
   args: {
@@ -460,8 +553,9 @@ export const teacherCheckpoints = internalQuery({
     q: v.optional(v.string()),
     reportStart: v.number(),
     now: v.number(),
+    studentId: v.optional(v.id("profiles")),
   },
-  handler: async (ctx, args): Promise<CheckpointReport | null> => {
+  handler: async (ctx, { studentId: selected, ...args }): Promise<CheckpointReport | null> => {
     // This query applies the teacher, school, course and active enrollment checks on each page.
     const roster: Gradebook | null = await ctx.runQuery(
       internal.teacher.getTeacherGradebookData,
@@ -502,6 +596,12 @@ export const teacherCheckpoints = internalQuery({
         results: await Promise.all(
           activities.map((activity) => outcome(ctx, studentId as Id<"profiles">, activity)),
         ),
+        ...(selected &&
+          selected === studentId && {
+            history: await Promise.all(
+              activities.map((activity) => checkpointHistory(ctx, selected, activity, courseKey)),
+            ),
+          }),
       })),
     );
     return { ...roster, rows, lessons };

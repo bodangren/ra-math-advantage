@@ -51,6 +51,7 @@ export function reviewFor(course: IntegratedKey, slug: string, initial: string) 
     const { review } = im1[slug as keyof typeof im1];
     const selected = checkpointReview(review, initial);
     return {
+      kind: selected.step === review.specific ? "specific" : "general",
       title: selected.title,
       source: selected.source,
       step: selected.step as Task,
@@ -58,10 +59,13 @@ export function reviewFor(course: IntegratedKey, slug: string, initial: string) 
     };
   }
   const guide: Guide = reviews[slug as keyof typeof reviews];
-  const specific = [guide.specific, guide.product, guide.outer, guide.root, guide.equation].find(
-    (t) => t && matchesNumericAnswer(initial, t.wrong),
-  );
+  const kind = (["specific", "product", "outer", "root", "equation"] as const).find((key) => {
+    const target = guide[key];
+    return target && matchesNumericAnswer(initial, target.wrong);
+  });
+  const specific = kind && guide[kind];
   return {
+    kind: kind ?? "general",
     title: specific?.title ?? guide.title,
     source: specific?.source ?? guide.source,
     step: specific ?? guide.step,
