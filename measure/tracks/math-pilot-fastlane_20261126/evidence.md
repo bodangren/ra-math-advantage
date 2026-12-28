@@ -1178,3 +1178,19 @@ The local test used the real build check and simulated the cloud commands in an 
 - The seed, four course reads, first teacher and Worker key commands used the checked deployment name. A changed target stopped all three command groups before the simulated calls.
 
 The test used a synthetic target. No cloud command ran. No key was issued. The production deployment, domain and certificate checks remain open. The isolated test is in `/tmp/hs-review.HYJ8fm/test-school-target584.py`. See `runbook-red584` and `runbook-final584`.
+
+### Checkpoint and lesson review on 28 December
+
+| Change | Local result |
+|---|---|
+| IM1 and IM2, `72b330d18` and `413898044` | Chrome opened practice sets 399 → 405 and 634 → 631. The student returned to the saved step after a reload. The teacher saw each question and the matching key. A correction removed the suggestion. The tests checked 386 review choices across 189 lessons. |
+| IM3 Lessons 1.4 and 2.1, `f40c7aa44` | The six examples use sets 750 → 754 and 868 → 867. Chrome returned to Example 8 in Lesson 1.4 and Example 7 in Lesson 2.1. Each kept the score of 5 out of 6. |
+| IM3 Lesson 1.5, `bcc329c84` | Examples 8, 15 and 16 use set 750 → 755 for an isolated error in an imaginary coefficient. Earlier errors still lead to completing the square. Chrome restored all seven answers and 6 out of 7 points for Example 15. |
+| AP Precalculus, `f1aed8578` | After a miss in Topic 1.5 and a correct Form B answer, the student opened check 776. The return link opened the regular question. A correct regular answer closed the review for the student and teacher. The gradebook kept all three attempts. |
+| AP gradebook, `14d249d29` | The signed-in teacher page reached the local Convex limit of 16 simultaneous requests. A test with 41 active students reproduced 41 simultaneous reads. The review now uses at most four at once. The page also requests Topic 1.1 candidates. The test checked duplicate enrollment, an inactive student, roster order and two pages of pending responses per student. The signed-in test then passed. |
+
+**Verification.** The isolated copy used the locked dependencies. The first four changes passed 4,783 tests in 171 suites. After all six changes, 748 tests passed in 24 selected suites. The final run covered 54 of 56 changed lines that start statements. Line coverage for the six selected files was 62.59%. Formatting, lint, type checking, the release build, both release markers and the project check passed. The local Worker preserved 66 sign-in destinations. The signed-out teacher report returned 401.
+
+The logs are in `/tmp/hs-review.HYJ8fm`. See `g589test`, `g597red`, `g597green`, `g598test`, `ts598`, `f598`, `l598`, `b598.log`, `s598.log`, `d598` and `worker598.log`. Two of the five first browser cases passed in `pw585-586-587-590`. The IM3 checks then completed the opening activity and waited for the answer fields. Both passed in `pw595b`. The AP test opened the practice page and reproduced the gradebook failure. The corrected test passed in `pw593`.
+
+The [teacher steps](../graph-node-practice-program_20260907/hs-curricular-coherence-review.md#use-a-missed-step-to-select-practice-on-28-december) use synthetic examples. These checks used local accounts. They did not verify the school domain, production capacity, curriculum approval or an actual MAP Growth correlation.

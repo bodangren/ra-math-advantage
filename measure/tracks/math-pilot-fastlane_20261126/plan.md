@@ -311,6 +311,12 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 - [x] After a missed prerequisite, offer the next earlier operation from the graph. Preserve the original task, course access and saved evidence at every step. `ab9ce28a4`
 - [x] Show the student's last matching prerequisite check in another accessible course. Match the operation, prompt and answer fields. Keep the original course, date and result separate from credit. `9798ddcf4`
 - [x] Match Common Core evidence to graph codes that have the additional mathematics marker (+). Keep levels, dates, standard parts and skill decisions separate. `61f6f0fe4`
+- [x] Link the IM1 and IM2 conditional group reviews to the matching denominator exercises. Check each branch after reload and preserve the checkpoint. `72b330d18`
+- [x] Connect the IM3 complex factor and polynomial end behavior examples to their earlier checks. Include the matching optional questions. Keep the student on the same exercise after review. `f40c7aa44`
+- [x] Keep the AP Precalculus student review for a regular Independent miss after a correct alternate question. Keep the next form, score and later correction separate. `f1aed8578`
+- [x] Show the teacher which step to check for the latest unresolved IM1 or IM2 checkpoint. Keep each review tied to the saved result. Remove the suggestion on correction and preserve the export. `413898044`
+- [x] Use the IM3 Lesson 1.5 imaginary root check when only the imaginary coefficients are wrong. Keep the original completing the square check for earlier errors. Preserve each saved exercise and its score. `bcc329c84`
+- [x] Limit simultaneous AP Precalculus teacher queries for large rosters. Keep every student in order. Retain the roster check and all pages of pending responses. `14d249d29`
 - [x] Enable the teacher strand and Common Core filters when the page can apply the first selection. Check the visible attempts and the export after reload. `9dff7f41a`
 - [x] Enable **Mark Complete** and **Skip** when the page can save the click. Verify the first action on three lessons. `152aab05a`
 - [x] Compare plotted points with table values and vertical asymptotes in Guided practice. Keep server grading separate. `3bd1ad0ae`

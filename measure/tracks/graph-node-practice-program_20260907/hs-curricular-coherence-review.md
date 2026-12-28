@@ -6553,3 +6553,16 @@ In Integrated Math 3, open [practice for rows 32 and 774](../../../outputs/hs-cu
 A student who has practiced the same step in another course can review the saved result there. Check the date and the course. Repeat the check here if you need current evidence. A matching answer on a repeated prompt does not establish independent mastery.
 
 See the [local verification](../math-pilot-fastlane_20261126/evidence.md#earlier-practice-on-28-december).
+
+### Use a missed step to select practice on 28 December
+
+In IM1 and IM2, open the student's checkpoint history. Select **Step to check**. Read the suggested question. Ask the student to explain the choice before you show the solution. Use the second question to check the same step with different numbers.
+
+- In IM1 Lesson 9.7, ask which books belong in the denominator. All 24 large books qualify. The 40 small books do not qualify.
+- In IM2 Lesson 7.7, the selected book is a novel. All 12 novels are possible. Ask the student why the count changes from 30 to 12.
+
+The teacher can open the matching answer key when the step has an earlier practice set. After a correct checkpoint response, the suggestion closes. The record keeps the earlier attempts.
+
+In IM3, use Lesson 1.4 Example 7 to check conjugate factors. Use Lesson 2.1 Example 1 to check degree and end behavior. In Lesson 1.5 Example 8, check the completed square first. If only the imaginary coefficients are wrong, use the second practice card. Ask the student to explain both signs. The related optional examples use the same rules.
+
+In AP Precalculus, select **Continue practice**. A correct answer on Form B leaves a missed regular question open. Use **Return to independent practice** to correct the original question. Check the attempt history before recording a mastery decision.
