@@ -1,5 +1,5 @@
 import { beforeEach, expect, it, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { POST } from "@/app/api/course-checkpoint/route";
 import { IntegratedLesson } from "@/components/courses/IntegratedLesson";
 const state = { ordinal: 0, prompt: "Find x.", stage: "checkpoint", feedback: "" };
@@ -86,6 +86,43 @@ it("offers a guided step after an incorrect answer and keeps the response", asyn
   } finally {
     vi.unstubAllGlobals();
   }
+});
+it("reviews the numerator in IM2 7.7 when the student counts swimmers who do not run (8/20)", async () => {
+  mocks.get.mockResolvedValue({
+    title: "Conditional probability",
+    unit: 7,
+    number: 7,
+    phases: [],
+    canSave: true,
+    state,
+    standards: [],
+  });
+  render(
+    await IntegratedLesson({
+      lessonSlug: "module-7-lesson-7",
+      courseKey: "im2",
+      profileId: "s",
+      teacher: false,
+    }),
+  );
+  const panel = within(screen.getByRole("region", { name: "Optional practice" }));
+  fireEvent.click(panel.getByText("Find the group that sets the denominator"));
+  const check = (name: string) => {
+    fireEvent.click(panel.getByRole("radio", { name }));
+    fireEvent.click(panel.getByRole("button", { name: "Check answer" }));
+  };
+  expect(panel.queryByRole("radio", { name: "1/5" })).toBeNull();
+  check("2/5");
+  expect(panel.getByText(/Should the numerator count the overlap/)).toBeVisible();
+  fireEvent.click(panel.getByRole("button", { name: "Check an earlier step" }));
+  expect(panel.getByText(/what count goes over 15/)).toBeVisible();
+  check("8");
+  fireEvent.click(panel.getByRole("button", { name: "Try the step again" }));
+  check("9");
+  expect(panel.getByText(/9 such beads among the 20 red beads/)).toBeVisible();
+  fireEvent.click(panel.getByRole("button", { name: "Try a new problem" }));
+  check("4/7");
+  expect(panel.getByText(/8\/14 = 4\/7/)).toBeVisible();
 });
 it.each(["im1", "im2"] as const)(
   "shows the Common Core notice with %s student standards only",

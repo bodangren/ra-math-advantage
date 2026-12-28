@@ -49,29 +49,21 @@ type Notes = {
   phases: { title: string; phaseNumber: number; sections: string[]; complete: boolean }[];
 };
 
-// These source rows match the specific review skills in the curriculum report.
-// The same skill can lead to different questions in different target lessons.
-const reviewRows: Record<string, number> = {
-  "math.us-hs.skill.evaluate-algebraic-expressions-by-substituting-given-values": 4,
-  "math.us-hs.skill.solve-one-step-equations-involving-addition-subtraction-mult": 15,
-  "math.us-hs.skill.determine-a-system-solution-from-a-graph": 230,
-  "math.us-hs.skill.use-trigonometric-ratios-to-find-missing-side-lengths-and-an": 578,
-  "math.us-hs.skill.identify-unions-and-intersections": 1012,
-};
-
+// Optional practice can check the same operation without changing the saved source.
 function earlierCheck(
   course: IntegratedKey,
   target: string,
-  specific: { prompt: string; skillId?: string },
+  specific: { prompt: string; practicePair?: string },
 ) {
-  if (!specific.skillId) return;
-  const from = reviewRows[specific.skillId];
-  const pair = links.find((row) => row.from === from && row.target === target);
+  if (!specific.practicePair) return;
+  const pair = links.find(
+    (row) => row.target === target && `${row.from}-${row.to}` === specific.practicePair,
+  );
   if (!pair) return;
   return {
     prompt: specific.prompt,
     title: pair.title,
-    href: coursePath("student", course, `prerequisites?pair=${from}-${pair.to}`),
+    href: coursePath("student", course, `prerequisites?pair=${specific.practicePair}`),
   };
 }
 

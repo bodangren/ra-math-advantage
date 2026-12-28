@@ -80,6 +80,12 @@ it("uses only the student fields from each direct link in the teacher report", (
   const teacherKeys = JSON.parse(
     readFileSync("app/teacher/[course]/assessments/prerequisite-keys.json", "utf8"),
   );
+  const multipliers = links.find((row) => row.from === 255 && row.to === 256)!;
+  expect(multipliers.check).toContain("least positive integer multipliers");
+  expect(teacherKeys["255>256"].check).toMatch(
+    /app requires the least positive integer multipliers/i,
+  );
+  expect(teacherKeys["255>256"].check).toMatch(/on paper, accept other pairs/i);
   expect(teacherKeys).toEqual(
     Object.fromEntries(
       pairs.map(([from, to]) => {

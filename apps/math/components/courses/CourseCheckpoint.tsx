@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
+import { useFormReady } from "@/components/student/AnswerFields";
 import type { IntegratedKey, Stage } from "@/lib/courses/checkpoints";
 
 type Lesson = { courseKey: IntegratedKey; lessonSlug: string; profileId: string };
@@ -92,6 +93,7 @@ export function CourseCheckpoint({
   initial: CheckpointState;
   practice?: { href: string; check?: { prompt: string; title: string; href: string } };
 }) {
+  const ready = useFormReady();
   const [state, setState] = useState(initial);
   // A hint changes the feedback, but the saved step keeps its original prompt.
   const earlier = practice?.check?.prompt === state.prompt ? practice.check : undefined;
@@ -106,7 +108,7 @@ export function CourseCheckpoint({
   }, [answer]);
   async function check(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (busy || !answer.trim()) return;
+    if (!ready || busy || !answer.trim()) return;
     setBusy(true);
     setError("");
     try {
@@ -159,10 +161,10 @@ export function CourseCheckpoint({
               className="mt-2 block min-h-11 w-full rounded-md border border-border bg-background px-3"
               value={answer}
               onChange={(event) => setAnswer(event.target.value)}
-              disabled={busy}
+              disabled={!ready || busy}
             />
           </label>
-          <button className={button} disabled={busy || !answer.trim()}>
+          <button className={button} disabled={!ready || busy || !answer.trim()}>
             {busy ? "Saving…" : "Check answer"}
           </button>
         </form>

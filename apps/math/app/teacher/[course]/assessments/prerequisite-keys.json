@@ -185,7 +185,7 @@
     "retry": "Multiply the first equation by 2 and the second by 3. This gives 4x + 6y = 24 and 15x − 6y = 33. Add to get 19x = 57, so x = 3. Then 6 + 3y = 12 gives y = 2. Check that 2(3) + 3(2) = 12 and 5(3) − 2(2) = 11."
   },
   "255>256": {
-    "check": "For the first pair, multiply the first equation by 4 and leave the second unchanged. The coefficients are 12 and −12. For the second pair, use 3 and 2 to get 12 and −12. Accept other pairs that give opposite coefficients.",
+    "check": "The app requires the least positive integer multipliers. For 3x and −12x, use 4 and 1. For 4x and −6x, use 3 and 2. Both pairs give coefficients of 12 and −12. On paper, accept other pairs of positive integers that give opposite coefficients.",
     "practice": "Use 3 and 2 to get 24y and −24y. For the second pair, use 5 and 1 to get 40y and −40y. Multiply each entire equation by its multiplier.",
     "retry": "Multiply the first equation by 2 and the second by 3. This gives 4x + 6y = 24 and 15x − 6y = 33. Add to get 19x = 57, so x = 3. Then 6 + 3y = 12 gives y = 2. Check that 2(3) + 3(2) = 12 and 5(3) − 2(2) = 11."
   },

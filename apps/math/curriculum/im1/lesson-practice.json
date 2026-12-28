@@ -185,6 +185,7 @@
         "explanation": "The distance is |−3 − 9| = |−12| = 12 levels."
       },
       "specific": {
+        "practicePair": "4-10",
         "wrong": 3,
         "title": "Check the limits of the absolute value bars",
         "teacher": "Taking the absolute value first gives |−8| − 5 = 3. Ask which terms lie inside the bars.",
@@ -345,6 +346,7 @@
         "explanation": "Add 6 and divide by 4 to get 3y + 2 = 11. Then 3y = 9 and y = 3."
       },
       "specific": {
+        "practicePair": "15-17",
         "wrong": 10,
         "title": "Solve for one copy of the variable",
         "teacher": "The student may have stopped at 2x = (39 − 4) ÷ 5 + 3 = 10. Ask what quantity equals 10.",
@@ -593,6 +595,7 @@
         "explanation": "The value is (−2)² + 4(−2) = 4 − 8 = −4."
       },
       "specific": {
+        "practicePair": "4-32",
         "wrong": 4,
         "title": "Keep the sign when you substitute",
         "teacher": "Using 4 in the linear term gives (−4)² − 3(4) = 4. Ask the student to show both substitutions.",
@@ -1324,6 +1327,7 @@
         "explanation": "Division by −6 gives n > 4. The first integer above 4 is 5."
       },
       "specific": {
+        "practicePair": "173-172",
         "wrong": 6,
         "title": "Check the endpoint",
         "teacher": "The answer 6 can come from using x < 7. Ask whether equality is allowed in the original inequality.",
@@ -1528,6 +1532,7 @@
         "explanation": "From (0, 6), move left 2 and down 2. From (0, 0), move left 2 and up 4. Both lines pass through (−2, 4). The x-coordinate is −2."
       },
       "specific": {
+        "practicePair": "230-237",
         "wrong": 5,
         "title": "Read the horizontal coordinate",
         "teacher": "The intersection is (3, 5). The answer 5 may be the vertical coordinate. Ask the student to trace the point to the x-axis.",
@@ -1651,6 +1656,7 @@
         "explanation": "Double the first equation to get 6x + 4y = 38. Subtract the second to get 9y = 45. Thus y = 5."
       },
       "specific": {
+        "practicePair": "255-256",
         "wrong": 2,
         "title": "Eliminate the other variable",
         "teacher": "Eliminating x gives 11y = 22 and y = 2. Ask which variable the student kept and how to find x.",
@@ -2219,6 +2225,7 @@
         "explanation": "There are 21 + 7 = 28 square tiles. The blue share is 21 ÷ 28 × 100 = 75%."
       },
       "specific": {
+        "practicePair": "399-405",
         "wrong": 22.5,
         "title": "Use the named group as the whole",
         "teacher": "Using all boxes gives 18 ÷ 80 × 100 = 22.5%. Ask which group represents 100% in this question.",
@@ -2784,6 +2791,7 @@
         "explanation": "At the lower boundary, 42 − 0.5 = 41.5 g rounds up to 42 g."
       },
       "specific": {
+        "practicePair": "464-463",
         "wrong": 0.1,
         "title": "Find the rounding boundary",
         "teacher": "A full step between tenths measures 0.1 cm. Ask where the reading switches to the next tenth.",
@@ -3316,6 +3324,7 @@
         "explanation": "The vertical change is −1 − 8 = −9. Add −9 to 4 to get −5."
       },
       "specific": {
+        "practicePair": "493-492",
         "wrong": 7,
         "title": "Apply the horizontal change",
         "teacher": "The difference 3 − (−4) gives 7. Ask which starting coordinate must move by that amount.",

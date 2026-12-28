@@ -715,6 +715,7 @@
       "explanation": "The pole is opposite the 30° angle. Its height is 26 × sin 30° = 26 × 1/2 = 13 m."
     },
     "specific": {
+      "practicePair": "578-579",
       "wrong": 20,
       "title": "Solve for the opposite side",
       "teacher": "Dividing 10 by sin 30° gives 20. Ask which length is the hypotenuse in the sine ratio.",
@@ -1427,6 +1428,7 @@
       "explanation": "The sum counts the overlap twice. The union has probability 0.55 + 0.35 − 0.15 = 0.75."
     },
     "specific": {
+      "practicePair": "1012-630",
       "wrong": 0.7,
       "title": "Count the overlap once",
       "teacher": "Adding 0.4 and 0.3 gives 0.7. Ask how often the common outcomes enter that sum.",
@@ -1466,6 +1468,7 @@
       "explanation": "Of 15 swimmers, 6 also run. The conditional probability is 6/15 = 2/5."
     },
     "specific": {
+      "practicePair": "634-631",
       "wrong": 0.3,
       "title": "Restrict the group before dividing",
       "teacher": "Using all 20 students gives 6/20 = 0.3. Ask who meets the given condition.",
@@ -1811,6 +1814,7 @@
       "explanation": "The lines meet at (4, 5). At x = 4, the first rule gives 8 − 3 = 5 and the second gives −4 + 9 = 5."
     },
     "specific": {
+      "practicePair": "230-655",
       "wrong": 3,
       "title": "Identify the horizontal coordinate",
       "teacher": "Substituting the intersection input into y = x + 1 gives 3. Ask which coordinate the question requests.",
@@ -2217,6 +2221,7 @@
       "explanation": "The expansion is −12x³ + 20x² − 8x. The coefficient of x² comes from (−4)(−5) = 20."
     },
     "specific": {
+      "practicePair": "954-960",
       "wrong": 6,
       "title": "Track the degree of each product",
       "teacher": "Multiplying the first coefficients gives 3 × 2 = 6. Ask which power of x accompanies that product.",

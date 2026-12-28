@@ -1819,15 +1819,15 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       entry: {
         prompt:
           "Of 40 people, 20 swim, 18 run and 12 do both. Draw a Venn diagram. Choose one person at random. Given that the person swims, what is the probability that the person runs?",
-        choices: ["3/10", "2/3", "3/5", "1/5"],
+        choices: ["3/10", "2/3", "3/5", "2/5"],
         answer: "3/5",
-        choicePractice: { "1/5": numerator },
+        choicePractice: { "2/5": numerator },
         choiceChecks: {
           "3/10":
             "Does the condition leave all 40 people eligible, or only the people in one circle?",
           "2/3":
             "Would a denominator of 18 restrict the group to runners or swimmers? Which group is given?",
-          "1/5":
+          "2/5":
             "Mark the people who do both activities. Should the numerator count the overlap or the swimmers outside it?",
         },
         explanation:

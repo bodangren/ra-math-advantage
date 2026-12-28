@@ -639,7 +639,7 @@
         "Scale every term on both sides. The new y terms are 30y and −30y, which cancel when added."
       ],
       "practice": "Choose the smallest positive integer multipliers for equations with y terms 8y and −12y. Show the new terms. Repeat for 8y and −40y.",
-      "check": "Choose positive integer multipliers to make the x-terms cancel by addition. First use 3x and −12x. Then use 4x and −6x. Show the resulting coefficients.",
+      "check": "Choose the least positive integer multipliers that make the x-terms cancel by addition. First use 3x and −12x. Then use 4x and −6x. Show the resulting coefficients.",
       "retry": "Solve 2x + 3y = 12 and 5x − 2y = 11 by elimination. Choose multipliers to cancel y. Show both scaled equations and the combined equation. Check the solution."
     },
     {

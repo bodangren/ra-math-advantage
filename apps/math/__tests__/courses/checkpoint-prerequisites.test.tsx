@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
 import { IntegratedLesson } from "@/components/courses/IntegratedLesson";
 import {
@@ -77,7 +78,39 @@ it.each([
 );
 
 it.each([
+  ["im1", "6.1", "6", 173, 172, "This lesson"],
+  ["im1", "7.1", "5", 230, 237, "This lesson"],
+  ["im1", "7.4", "2", 255, 256, "This lesson"],
+  ["im1", "9.7", "22.5", 399, 405, "Integrated Math 1, Lesson 1.6"],
+  ["im1", "11.7", "0.1", 464, 463, "This lesson"],
+  ["im1", "13.2", "7", 493, 492, "Integrated Math 1, Lesson 11.4"],
+  ["im2", "7.7", "0.3", 634, 631, "This lesson"],
+  ["im2", "11.2", "6", 954, 960, "This lesson"],
+] as const)(
+  "restores the matched practice in %s %s without replacing the saved source",
+  async (course, number, answer, from, to, source) => {
+    const { page, step } = lesson(course, number, answer);
+    const result = step(answer);
+    const pair = links.find((row) => row.from === from && row.to === to)!;
+    expect(pair.target).toBe(course.toUpperCase() + "." + number);
+    expect(pair.source).toBe(pair.target);
+    expect(result.source).toBe(source);
+    render(await page());
+    const panel = within(screen.getByRole("region", { name: "Review one step" }));
+    expect(panel.getByText(source)).toBeVisible();
+    expect(panel.getByText(result.prompt)).toBeVisible();
+    const link = panel.getByRole("link");
+    expect(link).toHaveAttribute("href", `/student/${course}/prerequisites?pair=${from}-${to}`);
+    expect(link).toHaveTextContent(pair.title);
+  },
+);
+
+it.each([
   ["im1", "1.5", "999"],
+  ["im1", "9.7", "999"],
+  ["im2", "7.7", "999"],
+  ["im2", "7.6", "0.12"],
+  ["im2", "11.2", "999"],
   ["im2", "9.4", "999"],
   ["im1", "1.2", "-40"],
 ] as const)(
@@ -163,4 +196,20 @@ it("waits for a saved checkpoint miss before offering an earlier check", async (
     "/student/im2/prerequisites?pair=1012-630",
   );
   expect(panel.queryByRole("alert")).toBeNull();
+});
+
+it.each(["im1", "im2"] as const)("waits until %s can capture the first answer", async (course) => {
+  const { page } = lesson(course, "1.5");
+  const element = await page();
+  const preview = document.createElement("div");
+  preview.innerHTML = renderToStaticMarkup(element);
+  const form = within(preview.querySelector<HTMLElement>("#checkpoint")!);
+  expect(form.getByLabelText("Your answer")).toBeDisabled();
+  expect(form.getByRole("button", { name: "Check answer" })).toBeDisabled();
+  render(element);
+  const panel = within(screen.getByRole("region", { name: "Checkpoint" }));
+  const input = panel.getByLabelText("Your answer");
+  expect(input).toBeEnabled();
+  fireEvent.change(input, { target: { value: "3" } });
+  expect(panel.getByRole("button", { name: "Check answer" })).toBeEnabled();
 });
