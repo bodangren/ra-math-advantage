@@ -556,6 +556,54 @@ function openSelection(course: string, query: Record<string, string | string[]>)
   return Page({ params: Promise.resolve({ course }), searchParams: Promise.resolve(query) });
 }
 
+it("offers a population standard deviation check only on the IM3 8.3 divisor retry", async () => {
+  access.mockResolvedValue([{ courseKey: "im3", status: "active" }]);
+  const view = render(await page("im3", "module-8-lesson-3"));
+  const retry = within(document.getElementById("retry-356-831")!);
+  expect(
+    retry.getByText(/on paper.*square root of each variance.*both.*in minutes/i),
+  ).toBeVisible();
+  const link = screen.getByRole("link", { name: /population standard deviation.*new tab/i });
+  expect(document.getElementById("retry-356-831")).toContainElement(link);
+  expect(link).toHaveAttribute("target", "_blank");
+  expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  expect(retry.getByText(/return to this tab/i)).toBeVisible();
+  const skill = "math.us-hs.skill.calculate-standard-deviation-under-a-stated-divisor-convention";
+  expect(link).toHaveAttribute("href", `/student/im3/practice/skills?skill=${skill}&form=0`);
+  view.unmount();
+  render(await Skills({ params: im3, searchParams: Promise.resolve({ skill, form: "0" }) }));
+  expect(screen.getByText(/use the population standard deviation for/i)).toBeVisible();
+  expect(screen.getByRole("textbox", { name: "Standard deviation" })).toBeEnabled();
+});
+
+it.each([true, false])(
+  "keeps the saved IM3 8.3 comparison when canSubmit is %s",
+  async (canSubmit) => {
+    access.mockResolvedValue([{ courseKey: "im3", status: canSubmit ? "active" : "completed" }]);
+    const answers = ["5", "3.6", "8", "A"];
+    prior.mockResolvedValueOnce({
+      canSubmit,
+      results: [{ pair: "356>831", stage: "retry", answers, correct: answers.map(() => true) }],
+    });
+    render(await openSelection("im3", { pair: "356-831" }));
+    const retry = within(document.getElementById("retry-356-831")!);
+    expect(retry.getByText(/4 of 4 correct/)).toBeVisible();
+    expect(retry.getByText(/only the four fields/i)).toBeVisible();
+    expect(retry.getByLabelText("Variance of A (min²)")).toHaveValue("3.6");
+    expect(retry.getByLabelText("Variance of B (min²)")).toHaveValue("8");
+    const practice = retry.queryByRole("link", { name: /population standard deviation/i });
+    if (canSubmit) {
+      expect(practice).toBeVisible();
+      expect(retry.getByRole("link", { name: "Return to the lesson" })).toHaveAttribute(
+        "href",
+        "/student/im3/lesson/module-8-lesson-3",
+      );
+    } else {
+      expect(practice).toBeNull();
+    }
+  },
+);
+
 it("offers a direct IM3 reference angle check and keeps the exact magnitude separate from the sign", async () => {
   access.mockResolvedValue([{ courseKey: "im3", status: "active" }]);
   const { container } = render(await openSelection("im3", { pair: "1005-840" }));

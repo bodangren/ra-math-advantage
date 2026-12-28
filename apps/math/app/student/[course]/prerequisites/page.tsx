@@ -266,6 +266,27 @@ export default async function Prerequisites({
                     {skill.replace(/^\d+[a-z]+: /, "")}
                   </p>
                   <Prompt question={retry} />
+                  {from === 356 && to === 831 && (
+                    <>
+                      <p>
+                        On paper, take the square root of each variance. Write both population
+                        standard deviations in minutes. The app checks only the four fields below.
+                      </p>
+                      {saved?.canSubmit && (
+                        <div className="print:hidden">
+                          <a
+                            className={linkStyle}
+                            href="/student/im3/practice/skills?skill=math.us-hs.skill.calculate-standard-deviation-under-a-stated-divisor-convention&form=0"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            Practice calculating a population standard deviation in a new tab
+                          </a>
+                          <p>Return to this tab to compare the two sets.</p>
+                        </div>
+                      )}
+                    </>
+                  )}
                   {checkAnswers(from, to, "retry")}
                 </section>
               </PrerequisiteSet>
