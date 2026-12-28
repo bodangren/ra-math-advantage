@@ -394,6 +394,7 @@ const checkBothEquations = {
 
 const substitution: LessonCheck = {
   title: "Solve a system by substitution",
+  savedPracticePath: "prerequisites?pair=246-655",
   earlierLesson: "Integrated Math 1, Lesson 7.2",
   entry: {
     prompt:
@@ -580,6 +581,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "module-1-lesson-2": [
     {
       title: "Rebuild the whole angle from equal halves",
+      savedPracticePath: "prerequisites?pair=448-530",
       earlierLesson: "Integrated Math 1, Lesson 11.1",
       entry: {
         prompt:
@@ -637,6 +639,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "module-4-lesson-3": [
     {
       title: "Find a midpoint in three dimensions",
+      savedPracticePath: "prerequisites?pair=445-574",
       earlierLesson: "Integrated Math 1, Lesson 10.7",
       entry: {
         prompt:
@@ -862,6 +865,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "module-8-lesson-3": [
     {
       title: "Compare local and absolute extrema",
+      savedPracticePath: "prerequisites?pair=41-640",
       earlierLesson: "Integrated Math 1, Lesson 3.5",
       entry: {
         prompt:
@@ -977,6 +981,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "module-9-lesson-1": [
     {
       title: "Solve and graph a linear inequality",
+      savedPracticePath: "prerequisites?pair=173-652",
       earlierLesson: "Integrated Math 1, Lesson 6.1",
       entry: {
         prompt: "Solve −4x + 3 ≤ 19. Which number line shows the solution?",
@@ -1134,6 +1139,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "module-9-lesson-4": [
     {
       title: "Find the intersection of two lines",
+      savedPracticePath: "prerequisites?pair=230-655",
       earlierLesson: "Integrated Math 1, Lesson 7.1",
       entry: {
         prompt:
@@ -1264,6 +1270,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "module-9-lesson-6": [
     {
       title: "Test a point in a system of inequalities",
+      savedPracticePath: "prerequisites?pair=218-658",
       earlierLesson: "Integrated Math 1, Lesson 6.5",
       entry: {
         prompt: "Does (2, −1) satisfy the system y > 2x − 5 and x + y ≤ 1?",
@@ -1346,6 +1353,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "module-9-lesson-9": [
     {
       title: "Classify the solutions of an absolute value inequality",
+      savedPracticePath: "prerequisites?pair=205-667",
       earlierLesson: "Integrated Math 1, Lesson 6.4",
       entry: {
         prompt: "Which real numbers solve 2|x + 3| + 5 ≤ 1?",
@@ -1533,6 +1541,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     },
     {
       title: "Solve a polynomial equation by expanding the product",
+      savedPracticePath: "prerequisites?pair=954-960",
       earlierLesson: "This lesson, multiplication by a monomial",
       entry: {
         prompt: "Solve x(3x + 4) − 6 = 3x² + 14. What is x?",
@@ -1635,6 +1644,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "module-11-lesson-3": [
     {
       title: "Multiply two polynomials and combine like terms",
+      savedPracticePath: "prerequisites?pair=8-690",
       earlierLesson: "Integrated Math 1, Lesson 1.4",
       entry: {
         prompt: "Expand (3x − 4)(2x + 5). Show all four products. Then combine like terms.",
@@ -1698,6 +1708,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "module-11-lesson-6": [
     {
       title: "Factor a quadratic trinomial by grouping",
+      savedPracticePath: "prerequisites?pair=955-956",
       earlierLesson: "Integrated Math 2, Lesson 11.5",
       entry: {
         prompt:
@@ -1756,6 +1767,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "module-7-lesson-6": [
     {
       title: "Find the probability of either event or both",
+      savedPracticePath: "prerequisites?pair=1012-630",
       earlierLesson: "Integrated Math 2, Lesson 7.2",
       entry: {
         prompt:
@@ -1815,6 +1827,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "module-7-lesson-7": [
     {
       title: "Find the group that sets the denominator",
+      savedPracticePath: "prerequisites?pair=634-631",
       earlierLesson: "Integrated Math 2, Lesson 7.7",
       entry: {
         prompt:
@@ -1879,6 +1892,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "module-9-lesson-7": [
     {
       title: "Graph the boundaries and find the corner",
+      savedPracticePath: "prerequisites?pair=656-662",
       earlierLesson: "Integrated Math 2, Lesson 9.6",
       entry: {
         prompt:
@@ -1988,6 +2002,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "module-10-lesson-6": [
     {
       title: "Combine like radicals after subtraction",
+      savedPracticePath: "prerequisites?pair=678-677",
       earlierLesson: "Integrated Math 2, Lesson 10.6",
       entry: {
         prompt: "Simplify (8√3 + 5√5) − (2√3 + 3√5).",
@@ -2038,6 +2053,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     },
     {
       title: "Distribute a radical across two terms",
+      savedPracticePath: "prerequisites?pair=680-677",
       earlierLesson: "Integrated Math 2, Lesson 10.6",
       entry: {
         prompt: "Simplify 3√2(√2 + √5).",
@@ -2087,6 +2103,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     },
     {
       title: "Simplify each radical before combining terms",
+      savedPracticePath: "prerequisites?pair=678-681",
       earlierLesson: "Integrated Math 2, Lesson 10.6",
       entry: {
         prompt: "Simplify √50 + √8.",
@@ -2205,6 +2222,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "module-12-lesson-5": [
     {
       title: "Find a maximum by completing the square",
+      savedPracticePath: "prerequisites?pair=708-709",
       earlierLesson: "Integrated Math 2, Lesson 12.5",
       entry: {
         prompt:
@@ -2260,6 +2278,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     },
     {
       title: "Add the same constant on both sides",
+      savedPracticePath: "prerequisites?pair=708-710",
       earlierLesson: "Integrated Math 2, Lesson 12.5",
       entry: {
         prompt: "Complete the square to solve x² − 8x = 9. Which pair gives all solutions?",
@@ -2310,6 +2329,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     },
     {
       title: "Keep both signs after completing the square",
+      savedPracticePath: "prerequisites?pair=706-710",
       earlierLesson: "Integrated Math 2, Lesson 12.4",
       entry: {
         prompt: "Complete the square in x² + 6x = 7. What is the full solution set?",
@@ -2362,6 +2382,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     },
     {
       title: "Find the vertex and axis by completing the square",
+      savedPracticePath: "prerequisites?pair=708-711",
       earlierLesson: "Integrated Math 2, Lesson 12.5",
       entry: {
         prompt:
@@ -2469,6 +2490,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "module-12-lesson-9": [
     {
       title: "Choose a sum or a difference for a model",
+      savedPracticePath: "prerequisites?pair=721-723",
       earlierLesson: "Integrated Math 2, Lesson 12.9",
       entry: {
         prompt:
@@ -2577,6 +2599,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "module-4-lesson-6": [
     {
       title: "Use a horizontal line to measure elevation and depression",
+      savedPracticePath: "prerequisites?pair=578-579",
       earlierLesson: "Integrated Math 2, Lesson 4.5",
       entry: {
         prompt:

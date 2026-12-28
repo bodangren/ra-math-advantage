@@ -82,6 +82,7 @@ export interface LessonRendererProps {
   moduleLabel: string;
   lessonNumber: number;
   checks?: LessonCheck[];
+  savedPracticeBase?: string;
   nextLesson?: NextLesson | null;
   goals?: string;
   phases: LessonPhase[];
@@ -106,6 +107,7 @@ export function LessonRenderer({
   moduleLabel,
   lessonNumber,
   checks,
+  savedPracticeBase,
   goals,
   phases: serverPhases,
   reviewPhaseId,
@@ -1132,6 +1134,7 @@ export function LessonRenderer({
           <LessonChecks
             key={lessonId}
             checks={checks}
+            savedPracticeBase={savedPracticeBase}
             returnId="lesson-work"
             exerciseReturn={
               exerciseReturn?.phaseId === activePhase.phaseId ? exerciseReturn : undefined

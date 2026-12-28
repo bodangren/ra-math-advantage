@@ -5,6 +5,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 422 → 427
     {
       title: "Justify the intersection of two planes",
+      savedPracticePath: "prerequisites?pair=422-427",
       earlierLesson: "Integrated Math 1, Lesson 10.1",
       entry: {
         prompt:
@@ -66,6 +67,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 435 → 433
     {
       title: "Reject a root that makes a length negative",
+      savedPracticePath: "prerequisites?pair=435-433",
       earlierLesson: "Integrated Math 1, Lesson 10.3",
       entry: {
         prompt:
@@ -123,6 +125,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 436 → 437
     {
       title: "Use a map scale to find the actual distance",
+      savedPracticePath: "prerequisites?pair=436-437",
       earlierLesson: "Integrated Math 1, Lesson 10.4",
       entry: {
         prompt:
@@ -205,6 +208,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 464 → 463
     {
       title: "Find area bounds from rounded side lengths",
+      savedPracticePath: "prerequisites?pair=464-463",
       earlierLesson: "Integrated Math 1, Lesson 11.7",
       entry: {
         prompt:
@@ -264,6 +268,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 474 → 478
     {
       title: "Give reasons for equal supplements and right angles",
+      savedPracticePath: "prerequisites?pair=474-478",
       earlierLesson: "Integrated Math 1, Lesson 12.4",
       entry: {
         prompt:
@@ -348,6 +353,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 52 → 481
     {
       title: "Interpret a slope with its units",
+      savedPracticePath: "prerequisites?pair=52-481",
       earlierLesson: "Integrated Math 1, Lesson 4.2",
       entry: {
         prompt:
@@ -407,6 +413,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 106 → 482
     {
       title: "Find parallel and perpendicular lines through a point",
+      savedPracticePath: "prerequisites?pair=106-482",
       earlierLesson: "Integrated Math 1, Lesson 5.1",
       entry: {
         prompt:
@@ -483,6 +490,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 493 → 492
     {
       title: "Find a translation and use it on another point",
+      savedPracticePath: "prerequisites?pair=493-492",
       earlierLesson: "Integrated Math 1, Lesson 13.2",
       entry: {
         prompt:
@@ -553,6 +561,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 474 → 509
     {
       title: "Prove congruence by matching all six parts",
+      savedPracticePath: "prerequisites?pair=474-509",
       earlierLesson: "Integrated Math 1, Lesson 12.4",
       entry: {
         prompt:
@@ -620,6 +629,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 474 → 511
     {
       title: "Write proof rows for three sides or an included angle",
+      savedPracticePath: "prerequisites?pair=474-511",
       earlierLesson: "Integrated Math 1, Lesson 12.4",
       entry: {
         prompt:
@@ -684,6 +694,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 476 → 511
     {
       title: "Connect the facts in a flow proof for SSS or SAS",
+      savedPracticePath: "prerequisites?pair=476-511",
       earlierLesson: "Integrated Math 1, Lesson 12.4",
       entry: {
         prompt:
@@ -748,6 +759,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 512 → 511
     {
       title: "Choose the included angles for a congruence proof",
+      savedPracticePath: "prerequisites?pair=512-511",
       earlierLesson: "Integrated Math 1, Lesson 14.3",
       entry: {
         prompt:
@@ -802,6 +814,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 474 → 515
     {
       title: "Justify the side choice in a two-column proof",
+      savedPracticePath: "prerequisites?pair=474-515",
       earlierLesson: "Integrated Math 1, Lesson 12.4",
       entry: {
         prompt:
@@ -860,6 +873,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 476 → 515
     {
       title: "Trace angle and side facts in a flow proof",
+      savedPracticePath: "prerequisites?pair=476-515",
       earlierLesson: "Integrated Math 1, Lesson 12.4",
       entry: {
         prompt:
@@ -935,6 +949,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 474 → 518
     {
       title: "Prove that two right triangle frames match",
+      savedPracticePath: "prerequisites?pair=474-518",
       earlierLesson: "Integrated Math 1, Lesson 12.4",
       entry: {
         prompt:
@@ -1004,6 +1019,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 474 → 519
     {
       title: "Choose the isosceles triangle theorem or its converse",
+      savedPracticePath: "prerequisites?pair=474-519",
       earlierLesson: "Integrated Math 1, Lesson 12.4",
       entry: {
         prompt:

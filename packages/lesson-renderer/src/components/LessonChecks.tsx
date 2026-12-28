@@ -19,6 +19,7 @@ type EarlierPractice = {
 
 export type LessonCheck = EarlierPractice & {
   title: string;
+  savedPracticePath?: string;
   entry: Question;
   returnTask: Question;
   confirmation?: Question;
@@ -126,6 +127,7 @@ export function LessonCheckPanel({
   check,
   returnId,
   exerciseHref,
+  savedPracticeHref,
   number,
   target,
   renderShare,
@@ -135,6 +137,7 @@ export function LessonCheckPanel({
   check: Omit<LessonCheck, "entry"> & { entry?: Question };
   returnId: string;
   exerciseHref?: string;
+  savedPracticeHref?: string;
   number: number;
 }) {
   const name = useId();
@@ -262,6 +265,22 @@ export function LessonCheckPanel({
               {!correct && !needsStep && !needsRetry && (
                 <p>Ask your teacher to check your work on this problem.</p>
               )}
+              {!correct && stage === "retry" && !selectedPractice && savedPracticeHref && (
+                <div>
+                  <a
+                    className="inline-flex min-h-11 items-center underline"
+                    href={savedPracticeHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Try a saved check (opens in a new tab)
+                  </a>
+                  <p>
+                    Your teacher can see the saved answers. This check does not change your grade or
+                    mastery. Return to this tab to continue.
+                  </p>
+                </div>
+              )}
               {!next &&
                 missedRetries.length > 0 &&
                 (recovery ? (
@@ -340,11 +359,13 @@ export function LessonCheckPanel({
 export function LessonChecks({
   checks,
   returnId,
+  savedPracticeBase,
   exerciseReturn,
   recommendation,
 }: {
   checks?: LessonCheck[];
   returnId: string;
+  savedPracticeBase?: string;
   exerciseReturn?: { index: number; href: string };
   recommendation?: { index: number; target: string; returnId: string };
 }) {
@@ -360,6 +381,11 @@ export function LessonChecks({
             key={check.entry.prompt + (selected?.returnId ?? "")}
             check={check}
             target={selected?.target}
+            savedPracticeHref={
+              savedPracticeBase && check.savedPracticePath
+                ? savedPracticeBase + check.savedPracticePath
+                : undefined
+            }
             exerciseHref={
               !selected && exerciseReturn?.index === index ? exerciseReturn.href : undefined
             }

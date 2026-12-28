@@ -66,11 +66,23 @@ export default async function StudentLessonPage({ params, searchParams }: PagePr
     isCourseKey(course) && /^[\w-]+(?:\.[\w-]+)*$/.test(lessonSlug)
       ? coursePath("student", course, `lesson/${lessonSlug}${query}`)
       : "/student/dashboard";
-  const { claims, courseKey, unitLabel } = await requireCourse("student", params, returnPath);
+  const { claims, courseKey, unitLabel, completed } = await requireCourse(
+    "student",
+    params,
+    returnPath,
+  );
+  const savedPracticeBase = completed ? undefined : coursePath("student", courseKey, "");
 
   if (courseKey === "precalc") {
     const { default: PrecalcLesson } = await import("@/components/precalc/Lesson");
-    return <PrecalcLesson lessonSlug={lessonSlug} learnerId={claims.sub} exercise={exercise} />;
+    return (
+      <PrecalcLesson
+        lessonSlug={lessonSlug}
+        learnerId={claims.sub}
+        exercise={exercise}
+        savedPracticeBase={savedPracticeBase}
+      />
+    );
   }
   if (courseKey === "im1" || courseKey === "im2")
     return IntegratedLesson({ profileId: claims.sub, lessonSlug, courseKey, teacher: false });
@@ -219,6 +231,7 @@ export default async function StudentLessonPage({ params, searchParams }: PagePr
       moduleLabel={`${unitLabel} ${result.unitNumber}`}
       lessonNumber={result.lessonNumber}
       checks={checks}
+      savedPracticeBase={savedPracticeBase}
       phases={phases}
       mode="practice"
       lessonHelpAvailable={canUseHelp === true}

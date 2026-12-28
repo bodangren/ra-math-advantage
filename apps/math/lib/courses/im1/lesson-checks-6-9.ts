@@ -24,6 +24,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 173 → 172
     {
       title: "Graph the solution on a number line",
+      savedPracticePath: "prerequisites?pair=173-172",
       earlierLesson: "Integrated Math 1, Lesson 6.1",
       entry: {
         prompt: "Solve 4x < 20. Which number line shows the solution?",
@@ -71,6 +72,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 181 → 182
     {
       title: "Write a constraint from a cost or sales limit",
+      savedPracticePath: "prerequisites?pair=181-182",
       earlierLesson: "Integrated Math 1, Lesson 6.1",
       entry: {
         prompt:
@@ -170,6 +172,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 200 → 210
     {
       title: "Find both exterior intervals for an absolute value",
+      savedPracticePath: "prerequisites?pair=200-210",
       earlierLesson: "Integrated Math 1, Lesson 6.3",
       entry: {
         prompt: "Solve |x − 4| > 6. Which two conditions describe all solutions?",
@@ -219,6 +222,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 199 → 211
     {
       title: "Find the interval inside an absolute value bound",
+      savedPracticePath: "prerequisites?pair=199-211",
       earlierLesson: "Integrated Math 1, Lesson 6.3",
       entry: {
         prompt: "Solve |x + 3| ≤ 4.",
@@ -268,6 +272,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 192 → 203
     {
       title: "Decide when to use both bounds and when to use either",
+      savedPracticePath: "prerequisites?pair=192-203",
       earlierLesson: "Integrated Math 1, Lesson 6.3",
       entry: {
         prompt: "Solve |x − 1| < 3 and |x − 1| ≥ 3 separately. Which solutions match in order?",
@@ -385,6 +390,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 220 → 224
     {
       title: "Maximize a whole number under a limit",
+      savedPracticePath: "prerequisites?pair=220-224",
       earlierLesson: "Integrated Math 1, Lesson 6.5",
       entry: {
         prompt:
@@ -436,6 +442,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 221 → 225
     {
       title: "Choose the boundary line and shaded side after rewriting",
+      savedPracticePath: "prerequisites?pair=221-225",
       earlierLesson: "Integrated Math 1, Lesson 6.5",
       entry: {
         prompt: "Rewrite 6x + 3y ≥ 15 and graph it. Which description fits?",
@@ -507,6 +514,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 180 → 225
     {
       title: "Divide by a positive coefficient before graphing",
+      savedPracticePath: "prerequisites?pair=180-225",
       earlierLesson: "Integrated Math 1, Lesson 6.1",
       entry: {
         prompt: "Solve −10x + 5y ≤ 15 for y. Which inequality and shaded side should you use?",
@@ -555,6 +563,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 218 → 226
     {
       title: "Use a point off the line to select a half-plane",
+      savedPracticePath: "prerequisites?pair=218-226",
       earlierLesson: "Integrated Math 1, Lesson 6.5",
       entry: {
         prompt: "Graph 3x − y ≥ 9. Test (0, 0). Which line and shaded side do you need?",
@@ -603,6 +612,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 220 → 224, strict minimum
     {
       title: "Find the minimum count above a sales target",
+      savedPracticePath: "prerequisites?pair=220-224",
       earlierLesson: "Integrated Math 1, Lesson 6.5",
       entry: {
         prompt:
@@ -663,6 +673,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 230 → 237
     {
       title: "Use the input at a crossing to solve an equation",
+      savedPracticePath: "prerequisites?pair=230-237",
       earlierLesson: "Integrated Math 1, Lesson 7.1",
       entry: {
         prompt: "Graph both sides of 2x + 1 = 13 − x. Which crossing and solution do you find?",
@@ -715,6 +726,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 56 → 227
     {
       title: "Graph and classify three systems",
+      savedPracticePath: "prerequisites?pair=56-227",
       earlierLesson: "Integrated Math 1, Lesson 4.3",
       entry: {
         prompt:
@@ -784,6 +796,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 248 → 249
     {
       title: "Choose an operation and solve by elimination",
+      savedPracticePath: "prerequisites?pair=248-249",
       earlierLesson: "Integrated Math 1, Lesson 7.3",
       entry: {
         prompt:
@@ -840,6 +853,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 255 → 256
     {
       title: "Choose scale factors before elimination",
+      savedPracticePath: "prerequisites?pair=255-256",
       earlierLesson: "Integrated Math 1, Lesson 7.4",
       entry: {
         prompt:
@@ -908,6 +922,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 249 → 256
     {
       title: "Combine the scaled equations and recover both coordinates",
+      savedPracticePath: "prerequisites?pair=249-256",
       earlierLesson: "Integrated Math 1, Lesson 7.3",
       entry: {
         prompt:
@@ -964,6 +979,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 218 → 257
     {
       title: "Check each inequality in a system",
+      savedPracticePath: "prerequisites?pair=218-257",
       earlierLesson: "Integrated Math 1, Lesson 6.5",
       entry: {
         prompt:
@@ -1066,6 +1082,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 33 → 271
     {
       title: "Interpret the value of an exponential model",
+      savedPracticePath: "prerequisites?pair=33-271",
       earlierLesson: "Integrated Math 1, Lesson 3.2",
       entry: {
         prompt: "A culture has C(t) = 6 · 2ᵗ cells after t hours. What does C(4) tell you?",
@@ -1126,6 +1143,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 286 → 293
     {
       title: "Convert a repeated factor to a rate for the full interval",
+      savedPracticePath: "prerequisites?pair=286-293",
       earlierLesson: "Integrated Math 1, Lesson 8.3",
       entry: {
         prompt:
@@ -1180,6 +1198,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 329 → 358
     {
       title: "Find the range when some values are negative",
+      savedPracticePath: "prerequisites?pair=329-358",
       earlierLesson: "Integrated Math 1, Lesson 9.2",
       entry: {
         prompt: "Find the range of −2, 4, 6, −8, 6, 1.",
@@ -1227,6 +1246,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 312 → 360
     {
       title: "Find the median and both quartiles",
+      savedPracticePath: "prerequisites?pair=312-360",
       earlierLesson: "Integrated Math 1, Lesson 9.1",
       entry: {
         prompt:
@@ -1283,6 +1303,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 399 → 405
     {
       title: "Build a table of percentages for each group",
+      savedPracticePath: "prerequisites?pair=399-405",
       earlierLesson: "Integrated Math 1, Lesson 9.7",
       entry: {
         prompt:
@@ -1339,6 +1360,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 401 → 406
     {
       title: "Build a table of percentages of the full sample",
+      savedPracticePath: "prerequisites?pair=401-406",
       earlierLesson: "Integrated Math 1, Lesson 9.7",
       entry: {
         prompt:
@@ -1396,6 +1418,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 414 → 407
     {
       title: "Identify the group for a row or column percentage",
+      savedPracticePath: "prerequisites?pair=414-407",
       earlierLesson: "Integrated Math 1, Lesson 9.7",
       entry: {
         prompt:
@@ -1463,6 +1486,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 415 → 407
     {
       title: "Separate a cell from a group total",
+      savedPracticePath: "prerequisites?pair=415-407",
       earlierLesson: "Integrated Math 1, Lesson 9.7",
       entry: {
         prompt:
@@ -1540,6 +1564,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 416 → 408
     {
       title: "Complete a table and read a cell",
+      savedPracticePath: "prerequisites?pair=416-408",
       earlierLesson: "Integrated Math 1, Lesson 9.7",
       entry: {
         prompt:
@@ -1593,6 +1618,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 417 → 408
     {
       title: "Complete a table and read a margin",
+      savedPracticePath: "prerequisites?pair=417-408",
       earlierLesson: "Integrated Math 1, Lesson 9.7",
       entry: {
         prompt:
@@ -1644,6 +1670,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 414 → 412
     {
       title: "Compare two percentages in percentage points",
+      savedPracticePath: "prerequisites?pair=414-412",
       earlierLesson: "Integrated Math 1, Lesson 9.7",
       entry: {
         prompt:

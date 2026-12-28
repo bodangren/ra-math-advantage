@@ -432,6 +432,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "1.2": [
     {
       title: "Average rate of change",
+      savedPracticePath: "prerequisites?pair=745-860",
       earlierLesson: "Integrated Math 3, Lesson 1.1",
       entry: {
         prompt:
@@ -741,6 +742,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 859 → 862
     {
       title: "Rank local slopes on a graph",
+      savedPracticePath: "prerequisites?pair=859-862",
       earlierLesson: "AP Precalculus, Topic 1.2",
       entry: {
         prompt:
@@ -1194,6 +1196,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     },
     {
       title: "Read the sign before describing the trend",
+      savedPracticePath: "prerequisites?pair=853-866",
       earlierLesson: "AP Precalculus, Topic 1.1",
       entry: {
         prompt:
@@ -1270,6 +1273,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "1.5": [
     {
       title: "Real zeros and graph behavior",
+      savedPracticePath: "prerequisites?pair=753-872",
       earlierLesson: "Integrated Math 3, Lesson 1.4",
       entry: {
         prompt:
@@ -1340,6 +1344,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     },
     {
       title: "Least polynomial degree",
+      savedPracticePath: "prerequisites?pair=776-870",
       earlierLesson: "Integrated Math 3, Lesson 3.5",
       entry: {
         prompt:
@@ -1456,6 +1461,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "1.6": [
     {
       title: "Limits at the ends of a graph",
+      savedPracticePath: "prerequisites?pair=40-873",
       earlierLesson: "Integrated Math 1, Lesson 3.5",
       entry: {
         prompt:
@@ -1528,6 +1534,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "1.7": [
     {
       title: "End behavior of rational functions",
+      savedPracticePath: "prerequisites?pair=868-878",
       earlierLesson: "Integrated Math 3, Lesson 2.1",
       entry: {
         prompt:
@@ -1597,6 +1604,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "1.8": [
     {
       title: "Sign intervals of rational functions",
+      savedPracticePath: "lesson/1.8/checks/879?from=880",
       earlierLesson: "Integrated Math 3, Lesson 7.4",
       entry: {
         prompt: "Use a sign chart. Which set solves [(x − 3)²(x + 2)]/[(x + 2)(x − 1)] ≤ 0?",
@@ -1677,6 +1685,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "1.10": [
     {
       title: "Rational functions with a hole and asymptotes",
+      savedPracticePath: "prerequisites?pair=818-883",
       earlierLesson: "Integrated Math 3, Lesson 7.4",
       entry: {
         prompt:
@@ -1757,6 +1766,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "2.1": [
     {
       title: "Find the change for one index step",
+      savedPracticePath: "prerequisites?pair=70-891",
       earlierLesson: "Integrated Math 1, Lesson 4.5",
       entry: {
         prompt:
@@ -1812,6 +1822,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "2.6": [
     {
       title: "Comparing models with residuals",
+      savedPracticePath: "prerequisites?pair=141-898",
       earlierLesson: "Integrated Math 1, Lesson 5.5",
       entry: {
         prompt:
@@ -1874,6 +1885,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     },
     {
       title: "Fit the exponential model through two points",
+      savedPracticePath: "prerequisites?pair=290-963",
       earlierLesson: "Integrated Math 1, Lesson 8.3",
       entry: {
         prompt:
@@ -1931,6 +1943,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "2.7": [
     {
       title: "Composition and the time domain",
+      savedPracticePath: "prerequisites?pair=780-899",
       earlierLesson: "Integrated Math 3, Lesson 4.1",
       entry: {
         prompt:
@@ -2017,6 +2030,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "2.10": [
     {
       title: "The inverse graph of an exponential function",
+      savedPracticePath: "prerequisites?pair=157-902",
       earlierLesson: "Integrated Math 1, Lesson 5.6",
       entry: {
         prompt:
@@ -2098,6 +2112,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "3.8": [
     {
       title: "Branches of a transformed tangent graph",
+      savedPracticePath: "prerequisites?pair=942-919",
       earlierLesson: "Integrated Math 3, Lesson 9.2",
       entry: {
         prompt:
@@ -2184,6 +2199,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "4.3": [
     {
       title: "Parametric rates and secant slope",
+      savedPracticePath: "prerequisites?pair=52-929",
       earlierLesson: "Integrated Math 1, Lesson 4.2",
       entry: {
         prompt:
@@ -2248,6 +2264,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 860 → 929
     {
       title: "Compare coordinate changes per second with slope",
+      savedPracticePath: "prerequisites?pair=860-929",
       earlierLesson: "AP Precalculus, Topic 1.2",
       entry: {
         prompt:
@@ -2317,6 +2334,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "2.13": [
     {
       title: "Invert a shifted logarithm or exponential function",
+      savedPracticePath: "lesson/2.13/checks/904",
       earlierLesson: "Integrated Math 3, Lesson 6.1",
       entry: {
         prompt: "Let f(x) = 1 + log₂(x + 3). Which rule and domain describe its inverse?",
@@ -2381,6 +2399,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "4.14": [
     {
       title: "Check whether a past state is possible and unique",
+      savedPracticePath: "prerequisites?pair=937-968",
       earlierLesson: "AP Precalculus, Topic 4.10",
       entry: {
         prompt:
@@ -2442,6 +2461,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 911 → 913
     {
       title: "Find exact values from a reference triangle",
+      savedPracticePath: "lesson/3.2/checks/911?from=913",
       earlierLesson: "AP Precalculus, Topic 3.2",
       entry: {
         prompt:
@@ -2602,6 +2622,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 860 → 926
     {
       title: "Compare signed radial change and change in distance",
+      savedPracticePath: "prerequisites?pair=860-926",
       earlierLesson: "AP Precalculus, Topic 1.2",
       entry: {
         prompt:
@@ -2679,6 +2700,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 939 → 940
     {
       title: "Compare both orders of two matrix transformations",
+      savedPracticePath: "prerequisites?pair=939-940",
       earlierLesson: "AP Precalculus, Topic 4.12",
       entry: {
         prompt:

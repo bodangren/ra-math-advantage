@@ -405,3 +405,20 @@ it.each([753, 760])(
     }
   },
 );
+
+it.each([
+  ["im3", "9.2"],
+  ["precalc", "1.8"],
+] as const)("limits saved %s practice to current enrollment", async (courseKey, lessonSlug) => {
+  for (const completed of [false, true]) {
+    access.mockResolvedValueOnce({ claims: { sub: "signed" }, courseKey, completed });
+    if (courseKey === "im3")
+      query
+        .mockResolvedValueOnce({ unitNumber: 9, lessonNumber: 2, phases: [] })
+        .mockResolvedValueOnce(null);
+    const page = await StudentLessonPage({
+      params: Promise.resolve({ course: courseKey, lessonSlug }),
+    });
+    expect(page.props.savedPracticeBase).toBe(completed ? undefined : `/student/${courseKey}/`);
+  }
+});

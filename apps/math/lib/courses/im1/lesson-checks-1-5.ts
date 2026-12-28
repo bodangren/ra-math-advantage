@@ -169,6 +169,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 2 → 4
     {
       title: "Substitute a negative number before squaring",
+      savedPracticePath: "prerequisites?pair=2-4",
       earlierLesson: "Integrated Math 1, Lesson 1.1",
       entry: {
         prompt: "Find 4x² − 7 when x = −3.",
@@ -221,6 +222,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 2 → 7
     {
       title: "Distribute and evaluate a numerical product",
+      savedPracticePath: "prerequisites?pair=2-7",
       earlierLesson: "Integrated Math 1, Lesson 1.1",
       entry: {
         prompt: "Rewrite 1¼ as 1 + ¼. Which sum gives the value of 7 × 1¼ after distribution?",
@@ -317,6 +319,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 4 → 10
     {
       title: "Find the value inside the absolute value bars",
+      savedPracticePath: "prerequisites?pair=4-10",
       earlierLesson: "Integrated Math 1, Lesson 1.2",
       entry: {
         prompt: "Find |3x + 4| − 2 when x = −5.",
@@ -369,6 +372,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 15 → 16
     {
       title: "Write and solve a one-step model",
+      savedPracticePath: "prerequisites?pair=15-16",
       earlierLesson: "Integrated Math 1, Lesson 2.2",
       entry: {
         prompt:
@@ -424,6 +428,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 4 → 17
     {
       title: "Check a linear equation by substitution",
+      savedPracticePath: "prerequisites?pair=4-17",
       earlierLesson: "Integrated Math 1, Lesson 1.2",
       entry: {
         prompt: "Solve 4x + 7 = −13. Which solution and check are correct?",
@@ -478,6 +483,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 15 → 17
     {
       title: "Undo one operation at a time",
+      savedPracticePath: "prerequisites?pair=15-17",
       earlierLesson: "Integrated Math 1, Lesson 2.2",
       entry: {
         prompt: "Solve 5x − 8 = 17. Which solution and check are correct?",
@@ -530,6 +536,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 17 → 19
     {
       title: "Collect variables on one side of an equation",
+      savedPracticePath: "prerequisites?pair=17-19",
       earlierLesson: "Integrated Math 1, Lesson 2.3",
       entry: {
         prompt: "Solve 3(x − 4) = x + 8. Which equation and solution follow?",
@@ -585,6 +592,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 4 → 32
     {
       title: "Evaluate a function at a negative input",
+      savedPracticePath: "prerequisites?pair=4-32",
       earlierLesson: "Integrated Math 1, Lesson 1.2",
       entry: {
         prompt: "Let f(x) = x² + 3x + 4. Find f(−5).",
@@ -635,6 +643,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 59 → 57
     {
       title: "Model the starting amount and rate",
+      savedPracticePath: "prerequisites?pair=59-57",
       earlierLesson: "Integrated Math 1, Lesson 4.3",
       entry: {
         prompt:
@@ -743,6 +752,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 59 → 106
     {
       title: "Use a given slope and point to find the intercept",
+      savedPracticePath: "prerequisites?pair=59-106",
       earlierLesson: "Integrated Math 1, Lesson 4.3",
       entry: {
         prompt:
@@ -796,6 +806,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 52 → 107
     {
       title: "Find the slope and intercept from two points",
+      savedPracticePath: "prerequisites?pair=52-107",
       earlierLesson: "Integrated Math 1, Lesson 4.2",
       entry: {
         prompt: "Which slope-intercept equation fits both (1, −3) and (6, 7)?",
@@ -851,6 +862,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 116 → 113
     {
       title: "Use a known measurement and rate in point-slope form",
+      savedPracticePath: "prerequisites?pair=116-113",
       earlierLesson: "Integrated Math 1, Lesson 5.2",
       entry: {
         prompt:
@@ -904,6 +916,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 52 → 117
     {
       title: "Calculate the slope before writing a point-slope equation",
+      savedPracticePath: "prerequisites?pair=52-117",
       earlierLesson: "Integrated Math 1, Lesson 4.2",
       entry: {
         prompt: "Which point-slope equation fits (−3, 5) and (1, −3)?",
@@ -955,6 +968,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 116 → 117
     {
       title: "Use the correct coordinate signs in a two-point problem",
+      savedPracticePath: "prerequisites?pair=116-117",
       earlierLesson: "Integrated Math 1, Lesson 5.2",
       entry: {
         prompt:
@@ -1011,6 +1025,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 121 → 129
     {
       title: "Describe the direction of an association in context",
+      savedPracticePath: "prerequisites?pair=121-129",
       earlierLesson: "Integrated Math 1, Lesson 5.3",
       entry: {
         prompt:
@@ -1082,6 +1097,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 107 → 132
     {
       title: "Write a line of fit through two selected points",
+      savedPracticePath: "prerequisites?pair=107-132",
       earlierLesson: "Integrated Math 1, Lesson 5.1",
       entry: {
         prompt:
@@ -1141,6 +1157,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 137 → 135
     {
       title: "Evaluate a claim about cause and effect",
+      savedPracticePath: "prerequisites?pair=137-135",
       earlierLesson: "Integrated Math 1, Lesson 5.4",
       entry: {
         prompt:
@@ -1266,6 +1283,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 158 → 164
     {
       title: "Use an inverse rule to recover time",
+      savedPracticePath: "prerequisites?pair=158-164",
       earlierLesson: "Integrated Math 1, Lesson 5.6",
       entry: {
         prompt:
@@ -1328,6 +1346,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     // 154 → 166
     {
       title: "Check every pair in an inverse relation",
+      savedPracticePath: "prerequisites?pair=154-166",
       earlierLesson: "Integrated Math 1, Lesson 5.6",
       entry: {
         prompt:

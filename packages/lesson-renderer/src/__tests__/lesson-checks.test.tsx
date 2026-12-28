@@ -318,6 +318,70 @@ const routed: LessonCheck = {
   returnTask: { ...targeted.returnTask, choicePractice: { A: unitsPractice, C: signPractice } },
 };
 
+const savedBase = "/student/im1/";
+const savedLink = { name: "Try a saved check (opens in a new tab)" };
+
+it("offers a saved check only after a missed default retry and keeps the lesson controls", () => {
+  const network = vi.spyOn(globalThis, "fetch");
+  const storage = vi.spyOn(Storage.prototype, "setItem");
+  render(
+    <LessonChecks
+      checks={[{ ...routed, savedPracticePath: "prerequisites?pair=230-237" }]}
+      savedPracticeBase={savedBase}
+      returnId="lesson"
+    />,
+  );
+  fireEvent.click(screen.getByText(routed.title));
+  submit("C");
+  expect(screen.queryByRole("link", savedLink)).toBeNull();
+  next(check.step.prompt);
+  submit("A");
+  expect(screen.queryByRole("link", savedLink)).toBeNull();
+  next(check.retry.prompt);
+  fireEvent.click(screen.getByRole("radio", { name: "C" }));
+  expect(screen.queryByRole("link", savedLink)).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+  const link = screen.getByRole("link", savedLink);
+  expect(link.getAttribute("href")).toBe(savedBase + "prerequisites?pair=230-237");
+  expect(link.getAttribute("target")).toBe("_blank");
+  expect(link.getAttribute("rel")).toBe("noopener noreferrer");
+  expect(
+    screen.getByText(
+      "Your teacher can see the saved answers. This check does not change your grade or mastery. Return to this tab to continue.",
+    ),
+  ).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Try the question again" })).toBeTruthy();
+  expect(screen.getByRole("link", { name: "Return to the lesson" })).toBeTruthy();
+  next(check.returnTask.prompt);
+  expect(screen.queryByRole("link", savedLink)).toBeNull();
+  expect(network).not.toHaveBeenCalled();
+  expect(storage).not.toHaveBeenCalled();
+});
+
+it.each([
+  ["a different operation", "A", "C", savedBase, "prerequisites?pair=230-237"],
+  ["a correct retry", "C", "B", savedBase, "prerequisites?pair=230-237"],
+  ["no base", "C", "C", undefined, "prerequisites?pair=230-237"],
+  ["no path", "C", "C", savedBase, undefined],
+] as const)("omits the saved check for %s", (_, entry, retry, base, savedPracticePath) => {
+  render(
+    <LessonChecks
+      checks={[{ ...routed, savedPracticePath }]}
+      savedPracticeBase={base}
+      returnId="lesson"
+    />,
+  );
+  fireEvent.click(screen.getByText(routed.title));
+  submit(entry);
+  const practice = entry === "A" ? signPractice : check;
+  next(practice.step.prompt);
+  submit("A");
+  next(practice.retry.prompt);
+  submit(retry);
+  expect(screen.queryByRole("link", savedLink)).toBeNull();
+  expect(screen.queryByText(/your teacher can see the saved answers/i)).toBeNull();
+});
+
 function startRouted() {
   render(<LessonChecks checks={[routed]} returnId="lesson" />);
   fireEvent.click(screen.getByText(routed.title));

@@ -314,7 +314,13 @@ export async function IntegratedLesson({
       </div>
       {checks && (
         <div className="print:hidden">
-          <LessonChecks checks={checks} returnId="lesson-work" />
+          <LessonChecks
+            checks={checks}
+            returnId="lesson-work"
+            savedPracticeBase={
+              !teacher && result.canSave ? coursePath("student", courseKey, "") : undefined
+            }
+          />
         </div>
       )}
       <a className="inline-block py-3 text-primary underline print:hidden" href="#lesson-work">

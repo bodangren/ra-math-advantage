@@ -17,10 +17,16 @@ vi.mock("@/lib/convex/server", () => ({
 }));
 afterEach(() => vi.unstubAllGlobals());
 
-function lesson(courseKey: IntegratedKey, number: string, saved?: string) {
+function lesson(
+  courseKey: IntegratedKey,
+  number: string,
+  saved?: string,
+  teacher = false,
+  canSave = true,
+) {
   const [unit, index] = number.split(".").map(Number);
   const lessonSlug = `module-${unit}-lesson-${index}`;
-  const scope = { courseKey, lessonSlug, profileId: "student", teacher: false };
+  const scope = { courseKey, lessonSlug, profileId: "student", teacher };
   const step = (answer: string) => {
     expect(gradeCheckpoint(courseKey, lessonSlug, "checkpoint", answer).correct).toBe(false);
     const guide = reviewFor(courseKey, lessonSlug, answer);
@@ -42,7 +48,7 @@ function lesson(courseKey: IntegratedKey, number: string, saved?: string) {
     title: "Lesson",
     phases: [],
     standards: [],
-    canSave: true,
+    canSave,
     state,
   });
   return { page: () => IntegratedLesson(scope), step, lessonSlug };
@@ -213,3 +219,36 @@ it.each(["im1", "im2"] as const)("waits until %s can capture the first answer", 
   fireEvent.change(input, { target: { value: "3" } });
   expect(panel.getByRole("button", { name: "Check answer" })).toBeEnabled();
 });
+
+it.each([
+  ["im1", "6.1", "Graph the solution on a number line", "173-172"],
+  ["im2", "7.7", "Find the group that sets the denominator", "634-631"],
+] as const)(
+  "offers a saved %s check after a missed optional retry only for active students",
+  async (course, number, title, pair) => {
+    for (const [teacher, canSave] of [
+      [true, false],
+      [false, false],
+      [false, true],
+    ]) {
+      const { page } = lesson(course, number, undefined, teacher, canSave);
+      const view = render(await page());
+      const summary = screen.getByText(title);
+      fireEvent.click(summary);
+      const practice = within(summary.closest("details")!);
+      fireEvent.click(practice.getByRole("button", { name: "Practice an earlier step first" }));
+      for (const stage of ["step", "retry"]) {
+        const wrong = course === "im1" ? ["Open at −3, right", "Open at 2, left"] : ["1/5", "5/8"];
+        fireEvent.click(practice.getByRole("radio", { name: wrong[stage === "step" ? 0 : 1] }));
+        fireEvent.click(practice.getByRole("button", { name: "Check answer" }));
+        if (stage === "step")
+          fireEvent.click(practice.getByRole("button", { name: "Try the step again" }));
+      }
+      const link = practice.queryByRole("link", { name: /Try a saved check/ });
+      if (!teacher && canSave)
+        expect(link).toHaveAttribute("href", `/student/${course}/prerequisites?pair=${pair}`);
+      else expect(link).toBeNull();
+      view.unmount();
+    }
+  },
+);

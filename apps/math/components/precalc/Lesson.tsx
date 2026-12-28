@@ -77,10 +77,12 @@ function asksForWork(topic: string, phase: Phase) {
 export default async function PrecalcLesson({
   lessonSlug,
   learnerId,
+  savedPracticeBase,
   exercise,
 }: {
   lessonSlug: string;
   learnerId: string;
+  savedPracticeBase?: string;
   exercise?: string | string[];
 }) {
   const slug = /^([1-4])-([1-9]\d?)-[a-z0-9-]+$/.exec(lessonSlug);
@@ -352,6 +354,7 @@ export default async function PrecalcLesson({
       )}
       <LessonChecks
         checks={current ? [...optional, check] : optional}
+        savedPracticeBase={savedPracticeBase}
         recommendation={recommendation}
         exerciseReturn={intervalUnavailable ? undefined : source}
         returnId={lessonAnchor}

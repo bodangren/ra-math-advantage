@@ -315,6 +315,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
   "1.1": [
     {
       title: "Domain and range of a flight",
+      savedPracticePath: "prerequisites?pair=638-740",
       earlierLesson: "Integrated Math 2, Lesson 8.1",
       entry: {
         prompt:
@@ -381,6 +382,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     {
       examples: [6],
       title: "Average rate from a graph",
+      savedPracticePath: "prerequisites?pair=49-741",
       earlierLesson: "Integrated Math 1, Lesson 4.2",
       entry: {
         prompt:
@@ -434,6 +436,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     },
     {
       title: "Interpret a rate over an interval",
+      savedPracticePath: "prerequisites?pair=745-735",
       earlierLesson: "Integrated Math 3, Lesson 1.1",
       entry: {
         prompt:
@@ -515,6 +518,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     {
       examples: [8],
       title: "Solve a quadratic by completing the square",
+      savedPracticePath: "prerequisites?pair=708-755",
       earlierLesson: "Integrated Math 2, Lesson 12.5",
       entry: {
         prompt:
@@ -586,6 +590,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     // 750 → 755
     {
       title: "Keep both imaginary roots after completing the square",
+      savedPracticePath: "prerequisites?pair=750-755",
       earlierLesson: "Integrated Math 3, Lesson 1.3",
       entry: {
         prompt:
@@ -657,6 +662,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     {
       examples: [4],
       title: "Classify the roots of a quadratic",
+      savedPracticePath: "prerequisites?pair=714-756",
       earlierLesson: "Integrated Math 2, Lesson 12.6",
       entry: {
         prompt: "What is the discriminant of 3x² − 4x − 2 = 0? Classify the roots.",
@@ -723,6 +729,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     {
       examples: [3],
       title: "Simplify a negative discriminant in the quadratic formula",
+      savedPracticePath: "prerequisites?pair=750-757",
       earlierLesson: "Integrated Math 3, Lesson 1.3",
       entry: {
         prompt:
@@ -785,6 +792,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     {
       examples: [2],
       title: "Evaluate a polynomial by synthetic substitution",
+      savedPracticePath: "prerequisites?pair=32-774",
       earlierLesson: "Integrated Math 1, Lesson 3.2",
       entry: {
         prompt:
@@ -840,6 +848,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     {
       examples: [1, 2],
       title: "Four operations on functions",
+      savedPracticePath: "prerequisites?pair=721-779",
       earlierLesson: "Integrated Math 2, Lesson 12.9",
       entry: {
         prompt:
@@ -924,6 +933,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     {
       examples: [5, 6],
       title: "Verify inverses in both orders",
+      savedPracticePath: "prerequisites?pair=780-782",
       earlierLesson: "Integrated Math 2, Lesson 12.9",
       entry: {
         prompt:
@@ -993,6 +1003,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     {
       examples: [5],
       title: "Evaluate a rational power",
+      savedPracticePath: "prerequisites?pair=675-783",
       earlierLesson: "Integrated Math 2, Lesson 10.4",
       entry: {
         prompt: "Which radical expression and exact value equal 125^(−2/3)?",
@@ -1045,6 +1056,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     {
       examples: [2],
       title: "Simplify a real square root",
+      savedPracticePath: "prerequisites?pair=676-783",
       earlierLesson: "Integrated Math 2, Lesson 10.5",
       entry: {
         prompt: "Simplify (98x²)^(1/2) for every real x. Then find its value at x = −3.",
@@ -1096,6 +1108,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     {
       examples: [5],
       title: "Simplify a radical expression with parentheses",
+      savedPracticePath: "prerequisites?pair=680-786",
       earlierLesson: "Integrated Math 2, Lesson 10.6",
       entry: {
         prompt: "Simplify √5 × (√15 + √20) − √27.",
@@ -1141,6 +1154,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     {
       examples: [3],
       title: "Simplify a sum and difference of radicals",
+      savedPracticePath: "prerequisites?pair=681-786",
       earlierLesson: "Integrated Math 2, Lesson 10.6",
       entry: {
         prompt: "Find the exact value of √112 − √63 + √2 × √14.",
@@ -1190,6 +1204,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     {
       examples: [2, 4],
       title: "Sketch a reciprocal function",
+      savedPracticePath: "prerequisites?pair=32-814",
       earlierLesson: "Integrated Math 1, Lesson 3.2",
       entry: {
         prompt:
@@ -1272,6 +1287,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     {
       examples: [3],
       title: "Review a school survey",
+      savedPracticePath: "prerequisites?pair=345-825",
       earlierLesson: "Integrated Math 1, Lesson 9.3",
       entry: {
         prompt:
@@ -1350,6 +1366,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     {
       examples: [2],
       title: "Review a community survey",
+      savedPracticePath: "prerequisites?pair=347-825",
       earlierLesson: "Integrated Math 1, Lesson 9.3",
       entry: {
         prompt:
@@ -1431,6 +1448,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
   "8.3": [
     {
       title: "Find the mean and spread of book counts",
+      savedPracticePath: "prerequisites?pair=311-831",
       examples: [1],
       earlierLesson: "Integrated Math 1, Lesson 9.1",
       entry: {
@@ -1525,6 +1543,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     },
     {
       title: "Compare population standard deviations",
+      savedPracticePath: "prerequisites?pair=356-831",
       examples: [2, 3],
       earlierLesson: "Integrated Math 1, Lesson 9.4",
       entry: {
@@ -1678,6 +1697,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     {
       examples: [1, 2],
       title: "Six trigonometric ratios",
+      savedPracticePath: "prerequisites?pair=577-838",
       earlierLesson: "Integrated Math 2, Lesson 4.5",
       entry: {
         prompt:
@@ -1756,6 +1776,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     {
       examples: [6, 10, 11],
       title: "Find the reference angle before choosing the sign",
+      savedPracticePath: "prerequisites?pair=1005-840",
       earlierLesson: "Integrated Math 3, Lesson 9.2",
       entry: {
         prompt:
@@ -1823,6 +1844,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     {
       examples: [1],
       title: "Divide a polynomial by a monomial",
+      savedPracticePath: "prerequisites?pair=946-978",
       earlierLesson: "Integrated Math 2, Lesson 10.2",
       entry: {
         prompt:
@@ -1879,6 +1901,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     {
       examples: [2, 3],
       title: "Multiply the divisor in polynomial long division",
+      savedPracticePath: "prerequisites?pair=954-767",
       earlierLesson: "Integrated Math 2, Lesson 11.2",
       entry: {
         prompt:
@@ -1934,6 +1957,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     {
       examples: [4],
       title: "Keep every zero when factoring",
+      savedPracticePath: "prerequisites?pair=753-771",
       earlierLesson: "Integrated Math 3, Lesson 1.4",
       entry: {
         prompt:
@@ -1987,6 +2011,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     {
       examples: [6, 7],
       title: "Write a polynomial in quadratic form",
+      savedPracticePath: "prerequisites?pair=944-981",
       earlierLesson: "Integrated Math 2, Lesson 10.1",
       entry: {
         prompt:
@@ -2039,6 +2064,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     {
       examples: [2],
       title: "Count possible zeros with Descartes’ Rule of Signs",
+      savedPracticePath: "prerequisites?pair=777-982",
       earlierLesson: "Integrated Math 3, Lesson 3.5",
       entry: {
         prompt:
@@ -2101,6 +2127,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     {
       examples: [3],
       title: "Calculate a continuously compounded balance",
+      savedPracticePath: "prerequisites?pair=32-983",
       earlierLesson: "Integrated Math 1, Lesson 3.2",
       entry: {
         prompt:
@@ -2237,6 +2264,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     {
       examples: [9],
       title: "Sum a geometric series from a later index",
+      savedPracticePath: "prerequisites?pair=298-987",
       earlierLesson: "Integrated Math 1, Lesson 8.5",
       entry: {
         prompt:
@@ -2293,6 +2321,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     {
       examples: [4],
       title: "Switch between logarithms and powers to find an inverse",
+      savedPracticePath: "prerequisites?pair=800-904",
       earlierLesson: "Integrated Math 3, Lesson 6.1",
       entry: {
         prompt: "Find the inverse rule and its domain for f(x) = 2^x + 5.",
@@ -2354,6 +2383,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     {
       examples: [6],
       title: "Use i² in a complex product and quotient",
+      savedPracticePath: "prerequisites?pair=750-751",
       earlierLesson: "Integrated Math 3, Lesson 1.3",
       entry: {
         prompt: "Multiply (3 − 2i)(4 + 5i). Write the product in the form a + bi.",
@@ -2407,6 +2437,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     // 750 → 754
     {
       title: "Factor a sum of squares over the complex numbers",
+      savedPracticePath: "prerequisites?pair=750-754",
       earlierLesson: "Integrated Math 3, Lesson 1.3",
       entry: {
         prompt:
@@ -2474,6 +2505,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     // 753 → 760
     {
       title: "Mark the zeros before using a sign chart",
+      savedPracticePath: "prerequisites?pair=753-760",
       earlierLesson: "Integrated Math 3, Lesson 1.4",
       entry: {
         prompt:
@@ -2555,6 +2587,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     // 868 → 867
     {
       title: "Combine terms before predicting both ends of a polynomial",
+      savedPracticePath: "prerequisites?pair=868-867",
       earlierLesson: "Integrated Math 3, Lesson 2.1",
       entry: {
         prompt:
@@ -2613,6 +2646,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
     {
       examples: [4],
       title: "Use long division to justify a slant asymptote",
+      savedPracticePath: "prerequisites?pair=767-819",
       earlierLesson: "Integrated Math 3, Lesson 2.4",
       entry: {
         prompt:
