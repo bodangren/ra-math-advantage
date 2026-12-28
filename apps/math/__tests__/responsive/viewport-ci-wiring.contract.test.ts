@@ -153,6 +153,17 @@ describe("IM3 responsive/mobile audit — Phase 3 CI wiring command-construction
     ).toBe(true);
   });
 
+  it("installs Chromium after npm ci and before the Math viewport smoke test", () => {
+    const job = workflow.content.split(/^  e2e-math:$/m)[1]?.split(/^  [\w-]+:/m)[0] ?? "";
+    const steps = extractRunSteps(job);
+    const install = steps.indexOf("npm ci");
+    const chromium = steps.indexOf("npx playwright install --with-deps chromium");
+    const smoke = steps.findIndex((step) => step.includes("--project=viewport"));
+    expect(install).toBeGreaterThanOrEqual(0);
+    expect(chromium).toBeGreaterThan(install);
+    expect(smoke).toBeGreaterThan(chromium);
+  });
+
   it('CI workflow contains a `run:` step that invokes the bounded --project=viewport -g "@smoke" command (strategy §7)', () => {
     // Strategy §7: the CI step's command string must be the bounded
     // `--project=viewport -g "@smoke"` invocation. The exact tokens
