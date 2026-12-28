@@ -757,6 +757,16 @@ export const getTeacherDashboardData = internalQuery({
             : [],
         ]);
         let lastActiveAt = activity.lastActive ? Date.parse(activity.lastActive) : 0;
+        // The server sets the time of each Daily Practice answer.
+        const practice =
+          enrollment &&
+          (await ctx.db
+            .query("skill_answers")
+            .withIndex("by_student", (q) => q.eq("studentId", student._id))
+            .order("desc")
+            .first());
+        if (practice && practice.submittedAt <= now)
+          lastActiveAt = Math.max(lastActiveAt, practice.submittedAt);
         // The server timestamps each prerequisite attempt when it inserts the row.
         if (enrollment && lastActiveAt < now) {
           const attempt = await ctx.db

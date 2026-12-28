@@ -33,6 +33,7 @@ async function readStudent(ctx: QueryCtx, studentId: Id<"profiles">, confirmatio
       | "srs_cards"
       | "srs_review_log"
       | "srs_sessions"
+      | "skill_answers"
       | "placement_results",
   ) => bounded(db.query(table).withIndex("by_student", (q) => q.eq("studentId", studentId)));
   const byUser = (
@@ -71,6 +72,7 @@ async function readStudent(ctx: QueryCtx, studentId: Id<"profiles">, confirmatio
     srs_cards: await byStudent("srs_cards"),
     srs_review_log: await byStudent("srs_review_log"),
     srs_sessions: await byStudent("srs_sessions"),
+    skill_answers: await byStudent("skill_answers"),
     study_sessions: await byUser("study_sessions"),
     im3_skill_attempts: await byUser("im3_skill_attempts"),
     prerequisite_attempts: await bounded(
