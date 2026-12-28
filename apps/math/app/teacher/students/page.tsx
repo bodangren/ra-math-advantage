@@ -301,20 +301,29 @@ function StudentDetailView({
   // The first result for each step is the latest, even if it falls outside recent attempts.
   const missed = checks.flatMap(({ pair, stage, fields, correct, link, lesson, label }, i) => {
     if (checks.findIndex((item) => item.pair === pair && item.stage === stage) !== i) return [];
-    const names = fields.filter((_, index) => correct[index] === false).map((field) => field.label);
-    if (!names.length) return [];
+    const missedFields = fields.filter((_, index) => correct[index] === false);
+    if (!missedFields.length) return [];
+    const help = missedFields[0].help;
     const anchor = `prerequisite-${link.from}-${link.to}-${stage}`;
     const path = coursePath("teacher", courseKey, "assessments");
+    const keys = `${path}?prerequisites=${encodeURIComponent(lesson.slug)}`;
     return [
       <li key={anchor}>
-        <Link
-          className="text-primary underline"
-          prefetch={false}
-          href={`${path}?prerequisites=${encodeURIComponent(lesson.slug)}#${anchor}`}
-        >
+        <Link className="text-primary underline" prefetch={false} href={`${keys}#${anchor}`}>
           {link.title} · {label} · Teacher key
         </Link>
-        <p>{names.join(" · ")}</p>
+        <p>{missedFields.map((field) => field.label).join(" · ")}</p>
+        {typeof help === "string" ? (
+          <p>{help}</p>
+        ) : help ? (
+          <Link
+            className="text-primary underline"
+            prefetch={false}
+            href={`${keys}#prerequisite-${help.id}-check`}
+          >
+            Check this step · {help.title}
+          </Link>
+        ) : null}
       </li>,
     ];
   });

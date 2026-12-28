@@ -192,12 +192,14 @@ function confirmsSubmission(
   return missed === saved.missed.length && saved.score === saved.maxScore - missed;
 }
 
+export type CheckLink = Pick<TransferTask, "row" | "topic" | "title">;
+
 export function TransferPractice({
   lessonUser,
   completed = false,
   task,
-  related,
-  earlierParts,
+  earlierCheck,
+  returnCheck,
   prerequisites = [],
   returnToPolar,
   exercise,
@@ -207,8 +209,8 @@ export function TransferPractice({
   lessonUser: string;
   completed?: boolean;
   task: TransferTask;
-  related?: Pick<TransferTask, "row" | "topic" | "title">;
-  earlierParts?: string[];
+  earlierCheck?: CheckLink & { parts: string[] };
+  returnCheck?: CheckLink;
   prerequisites?: { pair: string; title: string; parts: string[] }[];
   returnToPolar?: boolean;
   exercise?: string;
@@ -235,9 +237,7 @@ export function TransferPractice({
     if (result) status.current?.focus();
   }, [result]);
   const latest = result ?? task.last;
-  const relatedRow = related?.row;
-  const returning = related && !earlierParts;
-  const source = returnToPolar ? "3.13" : returning ? relatedRow : undefined;
+  const source = returnToPolar ? "3.13" : returnCheck?.row;
   const query = source ? "?from=" + source : exercise ? "?exercise=" + exercise : "";
   const target = dashboardChecks.find((route) => route[4]?.row === task.row);
   const guided = exercise?.endsWith("-guided_practice");
@@ -498,21 +498,26 @@ export function TransferPractice({
               ))}
             </section>
           )}
-          {related && earlierParts && needsEarlierPractice(task.row, latest, earlierParts) && (
-            <Link
-              prefetch={false}
-              className="flex min-h-11 items-center underline"
-              href={`/student/precalc/lesson/${related.topic}/checks/${related.row}?from=${task.row}`}
-            >
-              {relatedRow === 942
-                ? "Practice tangent in Topic 3.2"
-                : relatedRow === 753
-                  ? "Practice finding real zeros"
-                  : `${related.title} · Topic ${related.topic}`}{" "}
-              (optional)
-            </Link>
+          {earlierCheck && needsEarlierPractice(task.row, latest, earlierCheck.parts) && (
+            <>
+              <Link
+                prefetch={false}
+                className="flex min-h-11 items-center underline"
+                href={`/student/precalc/lesson/${earlierCheck.topic}/checks/${earlierCheck.row}?from=${task.row}`}
+                target={returnCheck ? "_blank" : undefined}
+                rel={returnCheck ? "noopener noreferrer" : undefined}
+              >
+                {earlierCheck.row === 942
+                  ? "Practice tangent in Topic 3.2"
+                  : earlierCheck.row === 753
+                    ? "Practice finding real zeros"
+                    : `${earlierCheck.title} · Topic ${earlierCheck.topic}`}{" "}
+                {returnCheck ? "(optional, opens in a new tab)" : "(optional)"}
+              </Link>
+              {returnCheck && <p>Return to this tab for the link to Topic {returnCheck.topic}.</p>}
+            </>
           )}
-          {!completed && task.row === 942 && returning && (
+          {!completed && task.row === 942 && returnCheck && (
             <p>
               {latest.attempt % 2
                 ? "This question used a vertical ray. Try the next question to check a horizontal ray."
@@ -556,23 +561,23 @@ export function TransferPractice({
           Return to Topic 3.13
         </Link>
       )}
-      {!completed && relatedRow === 760 && (
+      {!completed && returnCheck?.row === 760 && (
         <p>
           Find the zeros of the two linear factors. You can return to the inequality without solving
           the quadratic factor. To save this optional check, answer all four questions.
         </p>
       )}
-      {returning && (
+      {returnCheck && (
         <Link
           prefetch={false}
           className="inline-flex min-h-11 items-center underline"
-          href={`/student/precalc/lesson/${related.topic}/checks/${related.row}#skill-check`}
+          href={`/student/precalc/lesson/${returnCheck.topic}/checks/${returnCheck.row}#skill-check`}
         >
-          {relatedRow === 919
+          {returnCheck.row === 919
             ? "Return to the tangent graph in Topic 3.8"
-            : relatedRow === 760
+            : returnCheck.row === 760
               ? "Return to the polynomial inequality in Topic 1.5"
-              : `Return to Topic ${related.topic} · ${related.title}`}
+              : `Return to Topic ${returnCheck.topic} · ${returnCheck.title}`}
         </Link>
       )}
       {!completed && !result && (

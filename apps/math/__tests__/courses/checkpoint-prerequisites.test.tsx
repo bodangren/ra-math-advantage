@@ -113,6 +113,24 @@ it.each([
 );
 
 it.each([
+  ["-7", "specific", "2.2"],
+  ["12", "general", "1.2"],
+] as const)(
+  "keeps the IM1 5.1 %s review and checks the intercept instead of the slope",
+  async (answer, branch, earlier) => {
+    const { page, lessonSlug } = lesson("im1", "5.1", answer);
+    expect(reviewFor("im1", lessonSlug, answer).kind).toBe(branch);
+    render(await page());
+    const panel = within(screen.getByRole("region", { name: "Review one step" }));
+    expect(panel.getByText("Integrated Math 1, Lesson " + earlier)).toBeVisible();
+    expect(panel.getByRole("link", { name: /find the missing intercept/ })).toHaveAttribute(
+      "href",
+      "/student/im1/prerequisites?pair=59-106",
+    );
+  },
+);
+
+it.each([
   ["im1", "5.3", "12", "107-132", "Integrated Math 1, Lesson 4.2"],
   ["im1", "9.7", "18", "399-405", "Integrated Math 1, Lesson 1.6"],
   ["im1", "14.3", "8", "512-511", "Integrated Math 1, Lesson 14.1"],

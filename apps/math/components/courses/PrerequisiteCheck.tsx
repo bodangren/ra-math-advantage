@@ -1,7 +1,6 @@
 "use client";
 import { createContext, useContext, useRef, useState, type ReactNode } from "react";
 import { AnswerFields, useFormReady } from "@/components/student/AnswerFields";
-import { referenceAnglePair } from "@/lib/courses/prerequisites";
 import type { Stage, publicFields } from "@/lib/practice/prerequisite-fields";
 
 type Result = { answers: string[]; correct: boolean[]; submittedAt: number };
@@ -68,16 +67,7 @@ export function PrerequisiteCheck({
   const checked = results.check?.correct.every(Boolean);
   const practiced = results.practice?.correct.every(Boolean);
   const id = pair.replace(">", "-");
-  // A missed reference angle uses the earlier step. Other misses need their own correction.
-  const tangentHint =
-    id === referenceAnglePair && stage === "retry" && correct
-      ? [
-          "Add one full turn to the negative angle. Locate the terminal ray.",
-          undefined,
-          "Use the reference triangle. Divide the opposite leg by the adjacent leg.",
-          "Compare the signs of the sine and cosine. What sign does their quotient have?",
-        ][correct.indexOf(false)]
-      : undefined;
+  const help = correct && fields[correct.indexOf(false)]?.help;
   const action = "inline-flex min-h-11 items-center text-primary underline underline-offset-4";
   const next =
     !success && !checked
@@ -163,7 +153,7 @@ export function PrerequisiteCheck({
             <p>Then correct the marked steps.</p>
             {earlierHelp}
           </>
-        ) : !success && (tangentHint || (checked && practiced)) ? (
+        ) : !success && (help || (checked && practiced)) ? (
           <div className="flex flex-wrap gap-x-5">
             <button
               type="button"
@@ -176,8 +166,20 @@ export function PrerequisiteCheck({
             >
               Correct the marked answer
             </button>
-            {tangentHint ? (
-              <p>{tangentHint}</p>
+            {typeof help === "string" ? (
+              <p>{help}</p>
+            ) : help ? (
+              <div>
+                <a
+                  className={action}
+                  href={`/student/${courseKey}/prerequisites?pair=${help.id}#check-${help.id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {help.title} (new tab)
+                </a>
+                <p>Return to this tab to correct the marked answer.</p>
+              </div>
             ) : (
               <a className={action} href={"#check-" + id}>
                 Review the earlier step

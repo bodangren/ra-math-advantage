@@ -7572,6 +7572,31 @@ test("keep dated IM2 parts visible without granting IM3 credit or changing score
   assert.equal(await parts.count(),0);
 });
 
+test("separate the IM2 leash model from graphical and algebraic circle intersections", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  await page.click("#series-review summary");
+  await page.getByLabel("Course to check").selectOption("IM2");
+  await page.fill("#series-scope", "A-REI.C.7 G-MG.A.1");
+  await page.getByRole("button", { name: "Compare course decisions" }).click();
+  const panel = page.locator('[data-entry-standard="A-REI.C.7"]');
+  await panel.locator("summary").click();
+  const guidance = await panel.locator('[data-entry-skill="598"]').innerText();
+  assert.match(guidance, /Component of the standard/);
+  assert.doesNotMatch(guidance, /graphical solution is not required/i);
+  assert.match(guidance, /draft A-REI\.C\.7.*Example 5.*15–18.*y = 5.*both points.*separate graph/is);
+  const model = page.locator('[data-entry-standard="G-MG.A.1"]');
+  await model.locator("summary").click();
+  assert.match(
+    await model.locator('[data-entry-skill="598"]').innerText(),
+    /Direct standard link.*draft G-MG\.A\.1.*Example 4.*leash.*diameter/is,
+  );
+  assert.equal(await page.locator("#series-export").isVisible(), false);
+});
+
 test("plan course entry without earlier records or transfer of credit", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
@@ -8443,6 +8468,21 @@ test("separate IM3 statistics methods, the earlier skill and the revised compari
     assert.equal(await page.locator(".key:visible").count(),0);
   }
   assert.match(data[828]["Draft lesson review"],/percentage points/);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  await page.click("#series-review summary");
+  await page.getByLabel("Course to check").selectOption("IM3");
+  await page.fill("#series-scope", "S-IC.B.4");
+  await page.getByRole("button", { name: "Compare course decisions" }).click();
+  const panel = page.locator('[data-entry-standard="S-IC.B.4"]');
+  await panel.locator("summary").click();
+  const guidance = await panel.locator('[data-entry-skill="1001"]').innerText();
+  assert.match(guidance, /Component of the standard.*Skill status · draft/is);
+  for (const text of [guidance, data[1000]["Draft lesson review"]]) {
+    assert.match(text, /Worked Example 1.*sample standard deviation.*normal approximation/is);
+    assert.match(text, /8\.5-1.*known population standard deviation/is);
+    assert.match(text, /separate.*simulation.*S-IC\.B\.4/is);
+  }
+  assert.equal(await page.locator("#series-export").isVisible(), false);
 });
 
 test("check IM3 trigonometry by operation without granting credit for AP or held work", async (t) => {

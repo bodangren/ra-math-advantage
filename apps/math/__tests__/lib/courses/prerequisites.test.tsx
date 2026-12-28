@@ -924,46 +924,162 @@ it("uses saved checks for each pair separately when two pairs share the same tar
     "#practice-680-677",
   );
   expect(practice.queryByRole("button", { name: "Correct the marked answer" })).toBeNull();
-  expect(target.getByRole("link", { name: "Review the earlier step" })).toHaveAttribute(
-    "href",
-    "#check-678-677",
-  );
+  const product = target.getByRole("link", { name: /Multiply both terms by the radical/ });
+  expect(product).toHaveAttribute("href", "/student/im2/prerequisites?pair=680-677#check-680-677");
+  expect(product).toHaveAttribute("target", "_blank");
+  expect(product).toHaveAttribute("rel", "noopener noreferrer");
+  expect(target.queryByRole("link", { name: /earlier step/i })).toBeNull();
   fireEvent.click(target.getByRole("button", { name: "Correct the marked answer" }));
   expect(target.getByRole("textbox", { name: "Product coefficient of √2" })).toHaveFocus();
+});
+
+it.each([
+  ["im1", "4-17", 0, "15-17"],
+  ["im1", "180-225", 2, "221-225"],
+  ["im1", "52-117", 1, "116-117"],
+  ["im1", "255-256", 3, "249-256"],
+  ["im1", "249-256", 0, "255-256"],
+  ["im1", "415-407", 0, "414-407"],
+  ["im1", "416-408", 2, "417-408"],
+  ["im1", "476-511", 1, "512-511"],
+  ["im2", "680-677", 0, "678-677"],
+  ["im2", "706-710", 0, "708-710"],
+  ["im2", "708-710", 3, "706-710"],
+  ["im3", "708-755", 3, "750-755"],
+  ["im3", "750-755", 1, "708-755"],
+  ["im3", "680-786", 1, "681-786"],
+  ["im3", "681-786", 3, "680-786"],
+  ["im3", "311-831", 3, "356-831"],
+] as const)(
+  "matches %s %s part %i to the earlier operation on direct entry",
+  async (course, id, miss, expected) => {
+    access.mockResolvedValue([{ courseKey: course, status: "active" }]);
+    const pair = id.replace("-", ">");
+    const fields = publicFields(pair, "retry");
+    prior.mockResolvedValueOnce({
+      canSubmit: true,
+      results: [
+        {
+          pair,
+          stage: "retry",
+          answers: fields.map(() => "0"),
+          correct: fields.map((_, i) => i !== miss),
+        },
+      ],
+    });
+    render(await openSelection(course, { pair: id }));
+    const section = within(document.getElementById("retry-" + id)!);
+    const link = section.getByRole("link");
+    expect(link).toHaveAttribute(
+      "href",
+      "/student/" + course + "/prerequisites?pair=" + expected + "#check-" + expected,
+    );
+    expect(link).toHaveTextContent(links.find((r) => r.from + "-" + r.to === expected)!.title);
+    fireEvent.click(section.getByRole("button", { name: "Correct the marked answer" }));
+    expect(section.getByLabelText(fields[miss].label)).toHaveFocus();
+  },
+);
+
+it("keeps correct terms and switches guidance as each missed part of a radical problem is corrected", async () => {
+  access.mockResolvedValue([{ courseKey: "im2", status: "active" }]);
+  const send = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json({ correct: [true, false, true, false] }))
+    .mockResolvedValueOnce(Response.json({ correct: [true, true, true, false] }))
+    .mockResolvedValueOnce(Response.json({ correct: [true, true, true, true] }));
+  vi.stubGlobal("fetch", send);
+  render(await openSelection("im2", { pair: "678-677" }));
+  const result = within(document.getElementById("retry-678-677")!);
+  const answers = result.getAllByRole("textbox");
+  const submit = () => fireEvent.click(result.getByRole("button", { name: "Check answers" }));
+  ["4", "2", "4", "0"].forEach((value, i) => fireEvent.change(answers[i], { target: { value } }));
+  submit();
+  const link = await result.findByRole("link", { name: /Multiply both terms by the radical/ });
+  fireEvent.change(answers[1], { target: { value: "3" } });
+  expect(link).not.toBeInTheDocument();
+  submit();
+  expect(await result.findByText("Divide the radicands before you simplify.")).toBeVisible();
+  expect(result.queryByRole("link")).toBeNull();
+  expect(answers[0]).toHaveValue("4");
+  fireEvent.change(answers[3], { target: { value: "5" } });
+  submit();
+  expect(await result.findByText(/4 of 4 correct/)).toBeVisible();
+  expect(result.queryByText(/Divide the radicands/)).toBeNull();
+  expect(send).toHaveBeenCalledTimes(3);
+});
+
+it.each([
+  ["474>511", 0, /vertices.*order/i],
+  ["476>511", 0, /vertices.*order/i],
+  ["512>511", 2, /opposite angles/i],
+  ["474>515", 1, /two angle vertices/i],
+  ["230>655", 0, /ordered pair.*both equations/i],
+  ["246>655", 2, /ordered pair.*both equations/i],
+  ["676>783", 0, /fourth power.*162/i],
+  ["675>783", 3, /negative exponent.*reciprocal/i],
+  ["347>825", 0, /random.*age group/i],
+  ["347>825", 1, /who decides.*poll/i],
+  ["311>831", 2, /subtract the mean/i],
+  ["52>929", 0, /starting x-coordinate/i],
+] as const)(
+  "offers a hint for %s part %i without inferring an unrelated weakness",
+  (pair, index, hint) => {
+    expect(publicFields(pair, "retry")[index].help).toMatch(hint);
+  },
+);
+it("limits earlier links to a check for the same target and separates them from credit", () => {
+  const shared = links.filter((row) =>
+    links.some((other) => other.to === row.to && other.from !== row.from),
+  );
+  expect(shared).toHaveLength(35);
+  let total = 0;
+  for (const { from, to } of shared) {
+    const pair = from + ">" + to;
+    for (const stage of ["check", "practice"] as const)
+      expect(publicFields(pair, stage).every((f) => !f.help)).toBe(true);
+    for (const field of publicFields(pair, "retry")) {
+      total++;
+      if (typeof field.help !== "object") continue;
+      const { id, title } = field.help;
+      expect(id).not.toBe(from + "-" + to);
+      expect(links.find((r) => r.from + "-" + r.to === id)).toMatchObject({ to, title });
+    }
+  }
+  expect(total).toBe(118);
 });
 
 it("updates the missed target guidance as the student passes each earlier question", async () => {
   access.mockResolvedValue([{ courseKey: "im2", status: "active" }]);
   const send = vi
     .fn()
-    .mockResolvedValueOnce(Response.json({ correct: [true, false] }))
+    .mockResolvedValueOnce(Response.json({ correct: [true, false, true, true] }))
     .mockResolvedValueOnce(Response.json({ correct: [true, true] }))
     .mockResolvedValueOnce(Response.json({ correct: [true, true] }));
   vi.stubGlobal("fetch", send);
-  render(await openSelection("im2", { pair: "230-655" }));
-  const check = within(document.getElementById("check-230-655")!);
-  const practice = within(document.getElementById("practice-230-655")!);
-  const target = within(document.getElementById("retry-230-655")!);
+  render(await openSelection("im2", { pair: "680-677" }));
+  const check = within(document.getElementById("check-680-677")!);
+  const practice = within(document.getElementById("practice-680-677")!);
+  const target = within(document.getElementById("retry-680-677")!);
   function submit(section: typeof target, values: string[]) {
     section.getAllByRole("textbox").forEach((field, i) => {
       fireEvent.change(field, { target: { value: values[i] } });
     });
     fireEvent.click(section.getByRole("button", { name: "Check answers" }));
   }
-  submit(target, ["3", "0"]);
+  submit(target, ["4", "0", "4", "5"]);
   const earlier = await target.findByRole("link", { name: "Check the earlier step again" });
-  expect(earlier).toHaveAttribute("href", "#check-230-655");
-  submit(check, ["2", "4"]);
+  expect(earlier).toHaveAttribute("href", "#check-680-677");
+  submit(check, ["7", "14"]);
   expect(await target.findByRole("link", { name: "Try the practice question" })).toHaveAttribute(
     "href",
-    "#practice-230-655",
+    "#practice-680-677",
   );
-  submit(practice, ["6", "-2"]);
+  submit(practice, ["10", "-10"]);
   fireEvent.click(await target.findByRole("button", { name: "Correct the marked answer" }));
-  expect(target.getByRole("textbox", { name: "Solution y" })).toHaveFocus();
+  expect(target.getByRole("textbox", { name: "Product coefficient of √2" })).toHaveFocus();
   expect(target.getByRole("link", { name: "Review the earlier step" })).toHaveAttribute(
     "href",
-    "#check-230-655",
+    "#check-680-677",
   );
   expect(send).toHaveBeenCalledTimes(3);
 });

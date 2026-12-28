@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 import { beforeEach, expect, it, vi } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { getFunctionName } from "convex/server";
 import Practice from "@/app/student/[course]/practice/page";
 import Check from "@/app/student/[course]/lesson/[lessonSlug]/checks/[row]/page";
@@ -29,8 +29,10 @@ vi.mock("next/navigation", () => ({
   },
 }));
 vi.mock("next/link", () => ({
-  default: ({ href, children }: { href: string; children: React.ReactNode }) => (
-    <a href={href}>{children}</a>
+  default: ({ href, children, target, rel }: React.ComponentProps<"a">) => (
+    <a href={href} target={target} rel={rel}>
+      {children}
+    </a>
   ),
 }));
 beforeEach(() => {
@@ -381,11 +383,12 @@ const skill = (row: number) => checks.find((c) => c.row === row)!;
 const path = (row: number) => base + skill(row).topic + "/checks/" + row;
 async function open(
   row: number,
-  errors: Record<number, string[]>,
+  errors: Record<number, string[] | null>,
   searchParams: { from?: string; exercise?: string } = {},
 ) {
   query.mockImplementation(async (_, { row: id }) => {
     const missed = errors[id];
+    if (missed === null) return null;
     const attempt = missed ? 2 : 1;
     const { prompt, parts } = transferTask(id, attempt);
     const maxScore = transferTask(id, 1).parts.length;
@@ -465,6 +468,87 @@ it.each([
     expect(screen.getByRole("button", { name: "Check my work" })).toBeEnabled();
   },
 );
+
+it("keeps the Topic 3.3 return while offering tangent practice for a new or saved ray error", async () => {
+  const from = { from: "913" };
+  const errors = { 913: ["sine"] };
+  const view = await open(911, errors, from);
+  const checkLinks = () => {
+    const link = screen.getByRole("link", { name: /Practice tangent/ });
+    expect(link).toHaveAttribute("href", path(942) + "?from=911");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    expect(screen.getByText(/Return to this tab/)).toBeVisible();
+    expect(screen.getByRole("link", { name: /Return to Topic 3.3/ })).toHaveAttribute(
+      "href",
+      path(913) + "#skill-check",
+    );
+  };
+  expect(screen.queryByRole("link", { name: /Practice tangent/ })).toBeNull();
+  const { prompt, parts } = transferTask(911, 1);
+  const review = parts.map(({ id, label, answer, choices, feedback }) => {
+    const isCorrect = id !== "axis";
+    const rawAnswer = isCorrect ? String(answer) : choices!.find((c) => c !== answer)!;
+    if (choices)
+      fireEvent.click(
+        within(screen.getByRole("group", { name: label })).getByRole("radio", { name: rawAnswer }),
+      );
+    else fireEvent.change(screen.getByLabelText(label), { target: { value: rawAnswer } });
+    return { id, label, rawAnswer, isCorrect, explanation: feedback };
+  });
+  const saved = {
+    attempt: 1,
+    submissionId: "saved",
+    score: parts.length - 1,
+    maxScore: parts.length,
+    missed: ["axis"],
+    feedback: "Check the ray.",
+    review: { prompt, parts: review },
+  };
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(saved)));
+  try {
+    fireEvent.click(screen.getByRole("button", { name: "Check my work" }));
+    expect(await screen.findByRole("link", { name: "Try another question" })).toHaveAttribute(
+      "href",
+      path(911) + "?from=913",
+    );
+    checkLinks();
+  } finally {
+    vi.unstubAllGlobals();
+  }
+  view.unmount();
+  await open(911, { ...errors, 911: saved.missed }, from);
+  checkLinks();
+});
+
+it("checks the two tangent links independently when a result changes or a check is unavailable", async () => {
+  const from = { from: "913" };
+  for (const earlier of [[], ["sine", "tangent"], ["radians"]]) {
+    const view = await open(911, { 913: ["sine"], 911: earlier }, from);
+    expect(screen.queryByRole("link", { name: /Practice tangent/ })).toBeNull();
+    expect(screen.getByRole("link", { name: /Return to Topic 3.3/ })).toBeVisible();
+    view.unmount();
+  }
+  const unsaved = await open(911, { 911: ["axis"] }, from);
+  expect(screen.queryByRole("link", { name: /Return to Topic 3.3/ })).toBeNull();
+  expect(screen.getByRole("link", { name: /Practice tangent/ })).toHaveAttribute(
+    "href",
+    path(942) + "?from=911",
+  );
+  unsaved.unmount();
+  for (const origin of [null, [], ["reference"]]) {
+    const view = await open(911, { 913: origin, 911: ["tangent"] }, from);
+    expect(screen.queryByRole("link", { name: /Return to Topic 3.3/ })).toBeNull();
+    expect(screen.getByRole("link", { name: /Practice tangent/ })).toHaveAttribute(
+      "href",
+      path(942) + "?from=911",
+    );
+    view.unmount();
+  }
+  await open(911, { 913: ["sine"], 911: ["axis"], 942: null }, from);
+  expect(screen.queryByRole("link", { name: /Practice tangent/ })).toBeNull();
+  expect(screen.getByRole("link", { name: /Return to Topic 3.3/ })).toBeVisible();
+});
 
 it.each(["guided", "independent"])(
   "preserves the %s origin on all three separate prerequisite checks",

@@ -1070,6 +1070,7 @@
       "source": "Integrated Math 1, Lesson 1.2",
       "skillId": "math.us-hs.skill.evaluate-algebraic-expressions-by-substituting-given-values",
       "step": {
+        "practicePair": "59-106",
         "prompt": "If m = −4 and x = 3, what is the value of mx?",
         "answer": -12,
         "hint": "Multiply the two signed factors.",
@@ -1083,6 +1084,7 @@
       },
       "specific": {
         "wrong": -7,
+        "practicePair": "59-106",
         "title": "Undo addition of a negative term",
         "teacher": "Adding the product to the output gives 5 + (−3)(4) = −7. Ask how to isolate b in y = mx + b.",
         "prompt": "Solve 6 = −14 + b. Enter b.",

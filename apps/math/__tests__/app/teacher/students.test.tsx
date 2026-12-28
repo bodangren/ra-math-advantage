@@ -737,6 +737,62 @@ it("shows the earlier skill and target together when a student misses a prerequi
   );
 });
 
+async function showRadicalRetries(...results: boolean[][]) {
+  enrolledCourses.mockResolvedValueOnce([getCourse("im2")]);
+  await renderStudent(
+    {
+      ...mockStudentDetail,
+      prerequisites: results.map((correct, i) => ({
+        pair: "678>677",
+        stage: "retry",
+        answers: ["4", "3", "4", "5"].map((value, j) => (correct[j] ? value : "0")),
+        correct,
+        attemptId: "retry-" + i,
+        submittedAt: 300 - i,
+      })),
+    },
+    { course: "im2" },
+  );
+}
+
+const radicalKey = "/teacher/im2/assessments?prerequisites=module-10-lesson-6#prerequisite-";
+const quotientHint = "Divide the radicands before you simplify.";
+
+it("keeps the retry key and links only the first missed radical step", async () => {
+  await showRadicalRetries([true, false, true, false]);
+  const missed = screen.getByRole("list", { name: "Steps to review" });
+  expect(missed).toHaveTextContent("Product coefficient of √2 · Quotient");
+  expect(within(missed).getByRole("link", { name: /Subtract the full group/ })).toHaveAttribute(
+    "href",
+    radicalKey + "678-677-retry",
+  );
+  expect(
+    within(missed).getByRole("link", { name: /Multiply both terms by the radical/ }),
+  ).toHaveAttribute("href", radicalKey + "680-677-check");
+  expect(missed).not.toHaveTextContent(quotientHint);
+});
+
+it("shows the quotient hint after the student corrects the product", async () => {
+  await showRadicalRetries([true, true, true, false], [true, false, true, false]);
+  const missed = screen.getByRole("list", { name: "Steps to review" });
+  expect(missed).toHaveTextContent(quotientHint);
+  expect(missed).not.toHaveTextContent("Product coefficient");
+  expect(within(missed).getByRole("link")).toHaveAttribute("href", radicalKey + "678-677-retry");
+});
+
+it("removes radical review help after a correct retry and keeps the earlier attempts", async () => {
+  await showRadicalRetries(
+    [true, true, true, true],
+    [true, true, true, false],
+    [true, false, true, false],
+  );
+  const panel = screen.getByRole("region", { name: "Prerequisite checks" });
+  expect(within(panel).queryByRole("list", { name: "Steps to review" })).toBeNull();
+  expect(panel).not.toHaveTextContent(quotientHint);
+  expect(panel).not.toHaveTextContent("Multiply both terms by the radical");
+  expect(panel.querySelectorAll("details")).toHaveLength(3);
+});
+
 const rateCheck = {
   pair: "745>735",
   stage: "check",

@@ -2,7 +2,7 @@ import { PolynomialGraph } from "@math-platform/app-shell/components";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { links } from "@/curriculum/prerequisite-practice.json";
-import { TransferPractice } from "@/components/precalc/student/TransferPractice";
+import { TransferPractice, type CheckLink } from "@/components/precalc/student/TransferPractice";
 import { earlierPractice, practiceOrigin } from "@/lib/precalc/practice/dashboard-checks";
 import { needsEarlierPractice } from "@/lib/precalc/practice/transfer-recovery";
 import type { TransferTask } from "@/lib/precalc/practice/transfer-question";
@@ -54,22 +54,29 @@ export default async function TransferPage({
   const result = await read(Number(row));
   if (!result || result.topic !== topic) notFound();
   // An unavailable optional check must not block the current question.
-  let related: Pick<TransferTask, "row" | "topic" | "title"> | undefined;
-  let earlierParts: string[] | undefined;
+  let earlierCheck: (CheckLink & { parts: string[] }) | undefined;
+  let returnCheck: CheckLink | undefined;
   let returnToPolar = false;
   if (result.row === Number(row)) {
     const earlier = earlierPractice[result.row];
-    // A student who opened 911 from 913 needs the return to 913.
-    if (!source && earlier && earlier[0] === topic) {
+    // Row 911 can offer 942 while the student still needs the return to 913.
+    if (earlier && earlier[0] === topic) {
       const [, id, lesson, parts] = earlier;
       const check = await read(id).catch(() => null);
       if (check?.row === id && check.topic === lesson) {
-        related = { row: id, topic: lesson, title: check.title };
         // The list of zeros checks conjugation but never asks for multiplicity.
-        earlierParts =
-          id === 776 && check.parts.some((part) => part.id === "unmatched") ? ["imaginary"] : parts;
+        earlierCheck = {
+          row: id,
+          topic: lesson,
+          title: check.title,
+          parts:
+            id === 776 && check.parts.some((part) => part.id === "unmatched")
+              ? ["imaginary"]
+              : parts,
+        };
       }
-    } else if (source === "3.13") {
+    }
+    if (source === "3.13") {
       const polar = await fetchInternalQuery(internal.precalc.course.getLesson, {
         learnerId: claims.sub,
         unit: 3,
@@ -88,7 +95,7 @@ export default async function TransferPage({
         target.topic === pair[0] &&
         needsEarlierPractice(source, target.last, pair[3])
       )
-        related = { row: source, topic: target.topic, title: target.title };
+        returnCheck = { row: source, topic: target.topic, title: target.title };
     }
   }
   const { curve, previousCurve, ...task } = result;
@@ -110,8 +117,8 @@ export default async function TransferPage({
         lessonUser={claims.sub}
         completed={completed}
         task={task}
-        related={related}
-        earlierParts={earlierParts}
+        earlierCheck={earlierCheck}
+        returnCheck={returnCheck}
         prerequisites={prerequisites}
         returnToPolar={returnToPolar}
         exercise={result.row === Number(row) ? origin : undefined}
