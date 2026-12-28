@@ -272,6 +272,12 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
   - [x] Record the remaining IM3 and AP source gaps. The original crosswalk lacked direct worked tasks for geometric series derivation and probability-weighted means. It had partial evidence for inverse graph construction. The [local lesson checks](./hs-curricular-coherence-review.md#lesson-checks-for-task-33) supplement the original material. Shared placements still need review.
   Resolve the concept/skill contract before changing target types. Review all modules and units. Correct containment, capability bindings, and missing or overbroad skills. Do not assign a concept's evidence to an arbitrary child or all children without assessment support.
 - [~] Task 3.4: Correct cross-course prerequisites and equivalence.
+  - [x] Link the IM2 Lesson 10.6 coefficient error to signed addition. Check all 15 matched IM1 and IM2 checkpoint returns. `7a6312520`
+  - [x] Keep the original IM3 question open during reference angle practice. Check the three saved questions before and after correction. `c7daee7ce`
+  - [x] Link all five teacher exports to the private report. Name each review section. Keep student details out of the address. `ad3e0f5a9`
+  - [x] Wait for the temporary key control before showing export rows. Test the first edit and check each prefix in Chrome. `cdeb21ac5`
+  - [x] Open a blank MAP Growth comparison in another tab. Check that each tab clears only its own entries. `c5f6b4580`
+  - [x] Match the teacher report overview to candidate `839f814`. Check all 385 IM3 assignments and 139 prerequisite links. `c5f6b4580`
   - [x] Keep the latest result for each prerequisite step after 24 newer attempts. Separate the graded checkpoint from optional practice. `afd9d3973`
   - [x] Keep the current course on teacher reports. Link scores to their course checks. Verify all 120 IM1 and IM2 reviews without changing scores. `c6dad5ca6`
   - [x] Match the saved question in 14 IM1 and IM2 cases. Check the first answer, probability choice and multiplier directions. `93d821334` Keep the three IM2 12.7 examples separate from the full standard. Mastery Advantage draft `839f814`.

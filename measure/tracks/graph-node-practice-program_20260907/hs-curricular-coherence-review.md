@@ -6458,3 +6458,15 @@ Open **Prerequisite checks** in the student report. Use **Steps to review** to f
 Use **Check standard** on a scored or unscored IM1 or IM2 row. For F-IF.B.4, compare the temperature graph in IM1 Lesson 3.4 with the height model in IM2 Lesson 12.1. The student must interpret the features in context. A link to the same code does not transfer a score. Use **All Common Core checks** for a review without a matching score row.
 
 The [local teacher checks](../math-pilot-fastlane_20261126/evidence.md#teacher-reports-on-28-december) covered all 417 prerequisite steps and all 120 IM1 and IM2 reviews. Commits `afd9d3973` and `c6dad5ca6` did not change any graph approval or student mastery rule.
+
+### Compare a group without closing a student review on 28 December
+
+1. Open **Export** or **Export this module** for one student. Download the report. Keep this file private. It contains the answer keys.
+2. Open **Student progress**. Use the same temporary key for this student in each course. Check the school records before combining results. Paste the rows in the section named beside the download link.
+3. Select **Open score comparison in a new tab**. Use this tab for one group. Select the Integrated Math test, result type and scope before entering rows. A change of test or result type clears the entries.
+4. Check independent work before recording a dated decision. Add only reviewed decision rows to **Reviewed independent evidence**. A checkpoint score or a corrected answer cannot establish mastery.
+5. Select **Clear student work** in the review tab before changing students. Keep the comparison tab open. Verify each key and test date. Select **Clear** in the comparison tab before changing groups. Close both tabs when finished.
+
+Commit `c5f6b4580` matches the report overview to Mastery Advantage candidate `839f814`. The graph has 139 prerequisites and 286 optional skill supports. The 385 IM3 Independent assignments include 201 original and 184 optional questions. They all have matching placements. The independent question bank includes 58 draft skills first taught in IM3. These counts do not approve a draft link or establish student mastery.
+
+The [local check](../math-pilot-fastlane_20261126/evidence.md#practice-and-teacher-exports-on-28-december) used synthetic data. A separate test matched three anonymous IM2 Functions records across tabs. It verified the calculation and the separate controls to clear entries. No school correlation was calculated.

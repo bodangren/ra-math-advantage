@@ -1026,3 +1026,17 @@ Chrome used a synthetic student in four local classes. The test saved all 417 st
 **Local checks.** The isolated app passed 999 tests in 54 files. The selected files had 86.51% line coverage. Formatting, lint, type checks, the app build, release markers and the project check passed. The local Worker passed 29 sign-in redirect checks. The signed-out report request returned 401. The test used a synthetic backend address and the proposed subdomain. No cloud service or Domain Name System record changed.
 
 The logs in `/tmp/hs-review.HYJ8fm` use suffix 530. The test command is in `../g530test`. The local Chrome runs used `e2e/optional-527.spec.ts` and `e2e/optional-530.spec.ts` in the browser copy. The school release, independent curriculum decisions and live class checks remain open.
+
+### Practice and teacher exports on 28 December
+
+**Scored errors.** IM2 Lesson 10.6 asks for the coefficient of the sum of like radicals. A saved response of 6 is consistent with multiplying the coefficients. Commit `7a6312520` offers a check on adding signed coefficients. It keeps the reference to IM1 Lesson 1.4. The response 999 still gives a general choice of practice. Chrome checked all 15 specific links across IM1 and IM2. The student returned from each link, reloaded the saved step, answered the follow-up question and completed the original checkpoint.
+
+For each of the three IM3 questions on special angles, a student missed only the reference angle. The earlier link opened a ratio question. Commit `c7daee7ce` offers the matching reference angle question in a new tab. In Chrome, a student reopened the saved error, answered the angle question and returned to the original score of 3 out of 4. Only a correction on the original question gave 4 out of 4. The graph and grade rules did not change.
+
+**Teacher exports.** The first browser run showed the temporary key in the field but omitted it from the rows. The test reproduced the problem before React attached the event handlers. Commit `cdeb21ac5` disables entry and copying until the form is ready. Commit `ad3e0f5a9` adds a private download link to the IM1 and IM2 checkpoint exports, IM3 history, AP practice and AP grades. The link has a fixed address and omits the referring page.
+
+One browser script timed out while waiting for a request event during a download. The final script used the download event and checked its address. At 390 pixels, Chrome opened both the IM1 and IM2 downloads. Each file accepted the two rows for the selected module and temporary key. The comparison opened with blank test and decision fields. The student review kept its original rows. Only synthetic accounts and test values were used.
+
+**Checks.** The isolated unified app passed 1,079 tests in 61 files. Line coverage for the selected files was 96.6%. The lesson renderer passed 58 tests in five files. Both type checks and builds passed. Formatting, lint, release markers and the project check passed. The local Worker passed 36 sign-in redirect checks. A report request without sign-in returned 401. Commit `c5f6b4580` passed 37 selected report checks, including all 12 Integrated Math areas. The app used a synthetic backend address. The school site and real class records remain outside these checks.
+
+The local logs in `/tmp/hs-review.HYJ8fm` use suffix 537 for the app, 535 for the lesson renderer and 536 for the report. Chrome used `optional-536.spec.ts` for IM3 and `optional-537.spec.ts` for the checkpoint and export workflow in the isolated browser copy.

@@ -293,6 +293,12 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 
 ### Direct entry and correction in the unified app
 
+- [x] Link the IM2 Lesson 10.6 coefficient error to signed addition. Check all 15 matched IM1 and IM2 checkpoint returns. `7a6312520`
+- [x] Keep the original IM3 question open during reference angle practice. Check the three saved questions before and after correction. `c7daee7ce`
+- [x] Link all five teacher exports to the private report. Name each review section. Keep student details out of the address. `ad3e0f5a9`
+- [x] Wait for the temporary key control before showing export rows. Test the first edit and check each prefix in Chrome. `cdeb21ac5`
+- [x] Open a blank MAP Growth comparison in another tab. Check that each tab clears only its own entries. `c5f6b4580`
+- [x] Match the teacher report overview to candidate `839f814`. Check all 385 IM3 assignments and 139 prerequisite links. `c5f6b4580`
 - [x] Keep the latest result for each prerequisite step after 24 newer attempts. Separate the graded checkpoint from optional practice. `afd9d3973`
 - [x] Keep the current course on teacher reports. Link scores to their course checks. Verify all 120 IM1 and IM2 reviews without changing scores. `c6dad5ca6`
 

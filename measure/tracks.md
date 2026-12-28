@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   [Practice and teacher exports](./tracks/math-pilot-fastlane_20261126/evidence.md#practice-and-teacher-exports-on-28-december) passed local checks. The private report keeps a [MAP Growth comparison](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#compare-a-group-without-closing-a-student-review-on-28-december) open while a teacher reviews individual work. School release remains open.
    [Teacher reports](./tracks/math-pilot-fastlane_20261126/evidence.md#teacher-reports-on-28-december) retain older prerequisite results. Local checks passed for 417 steps, 120 Common Core reviews and course selection in all four courses. The school site is pending.
    [Student tests](./tracks/math-pilot-fastlane_20261126/evidence.md#saved-checkpoint-practice-on-28-december) passed for 14 matched IM1 and IM2 checkpoint errors. The [IM2 12.7 review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im2-systems-and-checkpoint-practice-on-28-december) separates each example from the full standard.
    [Saved practice after a retry](./tracks/math-pilot-fastlane_20261126/evidence.md#saved-practice-after-a-retry-on-28-december) is available from 141 optional exercises. Chrome checked all four courses. School release remains open.
