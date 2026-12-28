@@ -53144,7 +53144,7 @@
           "Earlier direct rows": "",
           "Later direct rows": "761",
           "Related code rows to check": "",
-          "Follow-up": "Use both the graph and the algebra in the Lesson 12.7 paper. Check both ordered pairs."
+          "Follow-up": "The Lesson 12.7 paper asks for both x-values. Give a separate task. Ask the student to graph the line and the parabola, find both ordered pairs and verify them algebraically."
         },
         {
           "Course": "IM2",
@@ -105606,7 +105606,28 @@
                 links
                   .map(
                     ([label, codes]) =>
-                      '<p class="small">' + label + " · " + esc(codes.join(" · ")) + "</p>",
+                      '<p class="small">' +
+                      label +
+                      " · " +
+                      codes
+                        .map((code) =>
+                          db.map.some(
+                            (row) =>
+                              row.Course === expectedCourse &&
+                              row.Scope === "Core" &&
+                              row["Common Core"] === code,
+                          )
+                            ? '<a target="_blank" rel="noopener noreferrer" href="#standard-' +
+                              expectedCourse +
+                              "-" +
+                              esc(code) +
+                              '">' +
+                              esc(code) +
+                              "</a>"
+                            : esc(code),
+                        )
+                        .join(" · ") +
+                      "</p>",
                   )
                   .join("")
               : "") +
@@ -117219,6 +117240,155 @@
       else showPartDecisions(out, rec["Common Core"], parts);
     }
 
+    function prerequisiteReviewPanel() {
+      const form = $("#prerequisite-review form");
+      const rows = form.querySelector("textarea");
+      const same = form.querySelector("input");
+      const message = $("#prerequisite-message");
+      const list = $("#prerequisite-list");
+      const key = $("#review-key");
+      const labels = {
+        check: "Earlier check",
+        practice: "Practice",
+        retry: "Return to the target",
+      };
+
+      function clear() {
+        message.textContent = "";
+        list.replaceChildren();
+      }
+      rows.oninput = () => {
+        same.checked = false;
+        clear();
+      };
+      same.onchange = form.onreset = clear;
+
+      function skillNote(id) {
+        const skill = db.skills[id - 1];
+        const direct = skill["Direct Common Core"];
+        const component = skill["Component Common Core"];
+        const codes = [
+          direct && "Direct · " + direct,
+          component && "Component · " + component,
+        ].filter(Boolean);
+        return (
+          '<p><a target="_blank" rel="noopener noreferrer" href="#skills-' +
+          id +
+          '">' +
+          esc(skill["First lesson"] + " · " + skill.Skill) +
+          "</a><br>" +
+          esc([skill.Strands, ...codes].filter(Boolean).join(" · ")) +
+          (codes.length ? "" : " No Common Core link") +
+          "</p>"
+        );
+      }
+
+      form.onsubmit = (event) => {
+        event.preventDefault();
+        clear();
+        const text = studentRows(rows.value, message);
+        if (text === null) return;
+        const groups = new Map();
+        const courses = new Set();
+        let count = 0;
+        for (const [index, line] of text.split("\n").entries()) {
+          if (!line.trim()) continue;
+          const [at, lesson, pair, stage, score, ...missed] = line.split("\t");
+          const link = prerequisiteLinks.find(([from, to]) => pair === from + ">" + to);
+          const time = Date.parse(at);
+          const [correct, total] = (score || "").split("/").map(Number);
+          if (
+            !link ||
+            db.skills[link[1] - 1]["First lesson"] !== lesson ||
+            !Object.hasOwn(labels, stage) ||
+            groups.get(pair)?.steps.has(stage) ||
+            !(time > 0 && time <= Date.now()) ||
+            new Date(time).toISOString() !== at ||
+            !/^[0-4]\/[1-4]$/.test(score) ||
+            total - correct !== missed.length ||
+            missed.some((label) => !label.trim() || label.length > 100) ||
+            new Set(missed).size !== missed.length
+          ) {
+            message.textContent =
+              "Check row " + (index + 1) + ". Paste the latest export once for each course.";
+            return;
+          }
+          courses.add(lesson.split(".")[0]);
+          if (!groups.has(pair)) groups.set(pair, { link, steps: new Map() });
+          groups.get(pair).steps.set(stage, { at, correct, total, missed });
+          count++;
+        }
+        if (!count) {
+          message.textContent = "Paste prerequisite results for one student.";
+          return;
+        }
+        if (courses.size > 1 && (!key.value || !same.checked)) {
+          message.textContent =
+            "Use a shared review key and confirm that the records belong to the same student.";
+          return;
+        }
+        key.readOnly = true;
+        message.textContent =
+          count + (count === 1 ? " result" : " results") + " · Latest attempt for each step";
+        for (const {
+          link: [from, to, weight, status],
+          steps,
+        } of groups.values()) {
+          const item = document.createElement("article");
+          item.className = "panel";
+          const retry = steps.get("retry");
+          const later = [...steps.values()].some((step) => retry && step.at > retry.at);
+          const advice = !retry
+            ? "No return result. Check the target before you assign practice."
+            : later
+              ? "The student worked on an earlier step after the return. Check the target again."
+              : retry.missed.length
+                ? "Check the missed part. Ask the student to try the target again."
+                : "Check the method on a different problem without help.";
+          item.innerHTML =
+            "<h3>" +
+            from +
+            " → " +
+            to +
+            " · " +
+            relationLabel(from, to, weight, status) +
+            "</h3>" +
+            skillNote(from) +
+            skillNote(to) +
+            [...steps]
+              .sort((a, b) => a[1].at.localeCompare(b[1].at))
+              .map(
+                ([stage, step]) =>
+                  "<p><strong>" +
+                  labels[stage] +
+                  " · " +
+                  step.correct +
+                  " of " +
+                  step.total +
+                  ' correct</strong> · <time datetime="' +
+                  step.at +
+                  '">' +
+                  step.at.slice(0, 16).replace("T", " ") +
+                  " UTC</time>" +
+                  (step.missed.length ? "<br>Check · " + esc(step.missed.join(" · ")) : "") +
+                  "</p>",
+              )
+              .join("") +
+            "<p>" +
+            advice +
+            "</p>" +
+            '<a target="_blank" rel="noopener noreferrer" href="#prerequisites-' +
+            to +
+            "-" +
+            from +
+            '">Review the earlier step</a> · <a target="_blank" rel="noopener noreferrer" href="#prerequisites-' +
+            to +
+            '-confirm">Independent confirmation</a>';
+          list.append(item);
+        }
+      };
+    }
+
     function student() {
       main.innerHTML = `
         <h2>Student progress by strand</h2>
@@ -117315,6 +117485,22 @@
               <textarea id="series-export" rows="5" readonly autocomplete="off" spellcheck="false"></textarea>
               Add these rows to Reviewed independent evidence in the score comparison tab. Include all decisions through the day before the test. A gap adds no row. A dated U replaces an earlier decision and can exclude a test.
             </label>
+          </div>
+        </details>
+        <details id="prerequisite-review">
+          <summary>Review prerequisite results</summary>
+          <div class="panel">
+            <p>In Students, select one student. Select Export prerequisite results. Paste the latest rows once for each course. Use the same temporary review key across courses.</p>
+            <p>Each row shows the last result for one step. Times use Coordinated Universal Time (UTC). A correct answer can follow help. A missing result does not show a failed attempt.</p>
+            <p>The codes describe the skills. Review the written method on a new problem before you decide on mastery. These results do not change grades, placement or MAP Growth comparisons.</p>
+            <form autocomplete="off">
+              <label>Prerequisite results<textarea rows="4" spellcheck="false"></textarea></label>
+              <label><input type="checkbox"> I checked the school records. All courses belong to the same student.</label>
+              <button class="dark" type="submit">Review results</button>
+              <button type="reset">Clear prerequisite results</button>
+            </form>
+            <p id="prerequisite-message" role="status"></p>
+            <div id="prerequisite-list"></div>
           </div>
         </details>
         <details id="im1-review">
@@ -117432,6 +117618,7 @@
         </details>
         <p>Gained means developing followed by mastery. Recheck means mastery followed by developing. Unknown status never counts as a failed attempt. Results describe the entered standards only.</p>`;
       const reviewKey = $("#review-key");
+      prerequisiteReviewPanel();
       reviewKey.oninput = () => {
         for (const name of ["manual", "series", "im3"]) {
           const alias = $("#" + name + "-key");

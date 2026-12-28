@@ -3,6 +3,94 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { chromium } from "@playwright/test";
 
+test("review saved prerequisite steps across courses without transferring credit", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  const panel = page.locator("#prerequisite-review");
+  assert.equal(await panel.count(), 1);
+  await panel.locator("summary").click();
+  const rows = panel.locator("textarea");
+  const message = panel.getByRole("status");
+  const list = panel.locator("#prerequisite-list");
+  const run = async (text) => {
+    await rows.fill(text);
+    await panel.locator('button[type="submit"]').click();
+  };
+  const at = "2026-09-01T11:00:00.000Z";
+  const check = at + "\tIM2.7.6\t1012>630\tcheck\t2/3\tLarger outcome in both sets";
+  const retry = "2026-09-02T11:00:00.000Z\tIM2.7.6\t1012>630\tretry\t2/2";
+  await run(retry + "\n" + check);
+  const text = await list.innerText();
+  assert.match(text, /Larger outcome in both sets/);
+  assert.match(text, /Statistics and Probability.*S-CP\.A\.1/s);
+  assert.match(text, /S-CP\.B\.7/);
+  assert.match(text, /Draft/);
+  assert.match(text, /2 of 3/);
+  assert.match(text, /2 of 2/);
+  assert.match(text, /different problem without help/i);
+  assert.equal(await list.locator('a[href="#prerequisites-630-1012"]').count(), 1);
+  const confirm = list.locator('a[href="#prerequisites-630-confirm"]');
+  const [next] = await Promise.all([page.waitForEvent("popup"), confirm.click()]);
+  await next.waitForLoadState();
+  assert.equal(await next.inputValue("#component"), "confirm");
+  assert.equal(await next.inputValue("#target"), "630");
+  await next.close();
+  await run(retry + "\n" + check.replace("09-01", "09-03"));
+  assert.match(await list.innerText(), /after the return.*Check the target again/);
+  await run(retry.replace("2/2", "1/2\tP(red or blue)"));
+  assert.match(await list.innerText(), /Check the missed part/);
+  await run(check + "\n" + at + "\tIM3.1.5\t708>755\tcheck\t2/2");
+  assert.equal(await list.innerText(), "");
+  assert.match(await message.innerText(), /shared review key/);
+  await run(check.replace("2/3\tLarger outcome in both sets", "3/3"));
+  assert.doesNotMatch(await list.innerText(), /Larger outcome in both sets/);
+  assert.match(await list.innerText(), /No return result/);
+  for (const bad of [check + "\n" + check, check.replace("630", "631"), check.replace("IM2", "IM3"),
+    check.replace("09-01", "02-30"), check.replace("2026", "2099"), check.replace("check", "grade"),
+    check.replace("2/3", "3/3"), check.replace("2/3", "3/2"), check.replace("2/3", "0/3"),
+    "@case\t" + check]) {
+    await run(bad);
+    assert.equal(await list.innerText(), "", bad);
+    assert.match(await message.innerText(), /row [12]/i);
+  }
+  await page.locator("#clear-student").click();
+  await panel.locator("summary").click();
+  await page.fill("#review-key", "case");
+  const read = name => JSON.parse(readFileSync(new URL("../../../apps/math/curriculum/" + name + ".json", import.meta.url)));
+  const fields = read("prerequisite-fields");
+  const all = read("prerequisite-practice").links.flatMap(({ from, to, target }) => {
+    const pair = from + ">" + to;
+    return Object.entries(fields[pair]).map(([stage, parts]) =>
+      ["@case", at, target, pair, stage, "0/" + parts.length, ...parts.map(([label]) => label)].join("\t"));
+  });
+  assert.equal(all.length, 417);
+  await run(all.join("\n"));
+  assert.match(await message.innerText(), /same student/i);
+  assert.equal(await list.innerText(), "");
+  await panel.getByRole("checkbox").check();
+  await panel.locator('button[type="submit"]').click();
+  assert.match(await message.innerText(), /417/);
+  assert.equal(await list.locator("article").count(), 139);
+  assert.equal(await list.locator("time").count(), 417);
+  const whole = await list.innerText();
+  for (const match of [/IM1\.1\.5/, /IM2\.12\.5/, /IM3\.1\.5/, /APPC\.1\.2/, /Signed half of the x coefficient/,
+    /Component.*F-IF\.B\.6/s, /No Common Core link/, /Reviewed/]) assert.match(whole, match);
+  assert.equal(await page.locator("#review-key").isEditable(), false);
+  for (const id of ["standard-results", "manual-export", "series-export"]) assert.equal(await page.inputValue("#" + id), "");
+  assert.equal(await page.evaluate(() => document.body.scrollWidth <= innerWidth), true);
+  await rows.fill("@case\t" + check + "\n@other\t" + retry);
+  assert.equal(await list.innerText(), "");
+  await panel.locator('button[type="submit"]').click();
+  assert.match(await message.innerText(), /review key on row 2/);
+  await page.locator("#clear-student").click();
+  assert.equal(await rows.inputValue(), "");
+  assert.equal(await page.inputValue("#review-key"), "");
+  assert.equal(await list.innerText(), "");
+});
+
 // Generated numeric cases test the calculator. They contain no school records.
 test("compare dated evidence separately for every integrated math area", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
@@ -3607,9 +3695,13 @@ test("review IM2 checkpoints by date without awarding standards or placement", a
   await end.fill("2026-12-16");
   assert.equal(await results.innerText(), "");
   await run([late, miss, first]);
-  assert.deepEqual(await results.locator("a").evaluateAll((links) => links.map((a) => a.hash)), ["#confirm-IM2.2.5"]);
+  assert.deepEqual(await results.locator("a").evaluateAll((links) => links.map((a) => a.hash)), [
+    "#standard-IM2-G-CO.C.11", "#confirm-IM2.2.5",
+  ]);
   await run([miss.replace("02T", "01T")]);
-  assert.equal(await results.locator("a").count(), 0);
+  assert.deepEqual(await results.locator("a").evaluateAll((links) => links.map((a) => a.hash)), [
+    "#standard-IM2-G-CO.C.11",
+  ]);
   for (const bad of [
     miss.replace("IM2", "IM3"), miss.replace("module-2", "module-22"),
     miss.replace("02T", "32T"), miss.replace("000Z", "000"),
@@ -4847,7 +4939,10 @@ test("use the step and retry separately and retire guidance after a later correc
   assert.match(await note.innerText(), /another answer after the hint/);
   await run(later, specific);
   assert.equal(await note.count(), 0);
-  assert.deepEqual(await list.locator("a").evaluateAll((links) => links.map((a) => a.hash)), ["#confirm-IM2.12.5"]);
+  assert.deepEqual(await list.locator("a").evaluateAll((links) => links.map((a) => a.hash)), [
+    "#standard-IM2-A-SSE.A.2", "#standard-IM2-A-SSE.B.3b", "#standard-IM2-F-IF.C.8a",
+    "#standard-IM2-A-REI.B.4a", "#standard-IM2-A-REI.B.4b", "#confirm-IM2.12.5",
+  ]);
   await run(specific.replaceAll("02T","01T"));
   assert.equal(await note.count(), 0);
   await run(miss);
@@ -7570,6 +7665,44 @@ test("keep dated IM2 parts visible without granting IM3 credit or changing score
   assert.match(await message.innerText(),/broader code/);
   await button("Clear student work");
   assert.equal(await parts.count(),0);
+});
+
+test("open only same-course Core checks from IM1 and IM2 checkpoint evidence", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html#student-progress", import.meta.url).href);
+  await page.fill("#review-key", "Case_12");
+  for (const [course, row, codes] of [
+    ["im1", "@Case_12\tIM1\t2026-09-02T10:00:00.000Z\tmodule-4-lesson-1\t1\tcorrect\tnone\tnone",
+      ["F-IF.B.4", "F-IF.C.7a", "F-LE.B.5"]],
+    ["im2", "@Case_12\tIM2\t2026-09-02T10:00:00.000Z\tmodule-12-lesson-7\t1\t1", ["A-REI.C.7"]],
+  ]) {
+    const panel = page.locator("#" + course + "-review");
+    await panel.locator("summary").first().click();
+    await page.fill("#" + course + "-earlier", "2026-09-01");
+    await page.fill("#" + course + "-current", "2026-09-30");
+    await page.fill("#" + course + "-evidence", row);
+    await panel.locator('button[type="submit"]').click();
+    const list = page.locator("#" + course + "-list");
+    assert.match(await list.innerText(), course === "im1"
+      ? /Component links · F-IF\.C\.8 · F-LE\.B\.5/
+      : /Component links · A-CED\.A\.3 · A-REI\.C\.7/);
+    const checks = list.locator('a[href^="#standard-"]');
+    assert.deepEqual(await checks.evaluateAll((links) => links.map((link) => link.hash)),
+      codes.map((code) => "#standard-" + course.toUpperCase() + "-" + code));
+    const [copy] = await Promise.all([page.context().waitForEvent("page"), checks.first().click()]);
+    await copy.waitForLoadState();
+    const check = copy.locator('[data-entry-standard="' + codes[0] + '"]');
+    assert.match(await check.innerText(), /Check the standard/);
+    if (course === "im2")
+      assert.match(await check.innerText(), /12\.7.*x-values.*separate.*graph.*both ordered pairs/is);
+    assert.doesNotMatch(await copy.innerText("body"), /Case_12|2026-09-02/);
+    await copy.close();
+    assert.equal(await page.inputValue("#" + course + "-evidence"), row);
+    assert.equal(await page.inputValue("#standard-results"), "");
+    assert.equal(await page.inputValue("#series-export"), "");
+  }
 });
 
 test("separate the IM2 leash model from graphical and algebraic circle intersections", async (t) => {

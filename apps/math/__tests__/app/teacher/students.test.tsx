@@ -802,6 +802,42 @@ const rateCheck = {
   submittedAt: 100,
 };
 
+it.each([
+  ["im1", "IM1.1.5", "4>10", "3p"],
+  ["im2", "IM2.7.6", "1012>630", "Larger outcome in both sets"],
+  ["im3", "IM3.1.1", "745>735", "Interval length in hours"],
+  ["precalc", "APPC.1.2", "745>860", "Interval length (hours)"],
+] as const)(
+  "exports only the latest %s check without student details or responses",
+  async (course, lesson, pair, missed) => {
+    enrolledCourses.mockResolvedValueOnce([getCourse(course)]);
+    const at = Date.parse("2026-12-21T08:45:00Z");
+    const current = { ...rateCheck, pair, submittedAt: at, correct: [true, false, true] };
+    await renderStudent(
+      {
+        ...mockStudentDetail,
+        prerequisites: [
+          current,
+          { ...current, attemptId: "old", submittedAt: at - 1, correct: [false, false, false] },
+        ],
+      },
+      { course },
+    );
+    fireEvent.click(screen.getByText("Export prerequisite results"));
+    expect(screen.getByRole("link", { name: /Download the standards/ })).toHaveAttribute(
+      "href",
+      "/api/teacher/curriculum-review",
+    );
+    const text = screen.getByLabelText("Prerequisite results");
+    const line = ["2026-12-21T08:45:00.000Z", lesson, pair, "check", "2/3", missed].join("\t");
+    expect(text).toHaveValue(line);
+    fireEvent.change(screen.getByLabelText(/Temporary review key/), {
+      target: { value: "case_4" },
+    });
+    expect(text).toHaveValue("@case_4\t" + line);
+  },
+);
+
 it("lists only fields still missed on the latest attempt for each pair and stage", async () => {
   await renderStudent({
     ...mockStudentDetail,
@@ -886,6 +922,15 @@ it("keeps older misses actionable and shows the latest answer for each older ste
   fireEvent.click(panel.getByText(/Try it · 3 of 3 correct/));
   expect(older.getByText(/2026-12-01 09:59 UTC/)).toBeVisible();
   expect(older.getByText(/Average rate \(L\/min\) · -5 · Correct/)).toBeVisible();
+  fireEvent.click(screen.getByText("Export prerequisite results"));
+  const rows = (screen.getByLabelText("Prerequisite results") as HTMLTextAreaElement).value.split(
+    "\n",
+  );
+  expect(rows).toHaveLength(3);
+  expect(rows[0]).toMatch(/10:24:00.000Z\tIM3\.1\.1\t745>735\tretry\t3\/3$/);
+  expect(rows[1]).toContain("check\t1/3\t");
+  expect(rows[1]).toContain("\tRate units");
+  expect(rows[2]).toMatch(/practice\t3\/3$/);
 });
 
 it("omits checks from other courses and keeps corrected history without an open step", async () => {
@@ -908,6 +953,9 @@ it("omits checks from other courses and keeps corrected history without an open 
   expect(within(panel).queryByRole("list", { name: "Steps to review" })).toBeNull();
   expect(within(panel).queryByRole("link")).toBeNull();
   expect(panel.querySelectorAll("details")).toHaveLength(2);
+  expect(screen.getByLabelText("Prerequisite results")).toHaveValue(
+    "1970-01-01T00:00:00.200Z\tIM3.1.1\t745>735\tcheck\t3/3",
+  );
 });
 
 it("keeps separate checks for different pairs when the earlier skill is in another course", async () => {

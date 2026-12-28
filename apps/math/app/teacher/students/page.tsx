@@ -1,4 +1,6 @@
 import { PrerequisitePrompt } from "@/components/courses/PrerequisitePrompt";
+import { EvidenceRows } from "@math-platform/lesson-renderer/components";
+import { CurriculumReviewDownload } from "@/components/teacher/CurriculumReviewDownload";
 import prerequisiteLessons from "@/curriculum/prerequisite-lessons.json";
 import { coursePath } from "@/lib/courses/paths";
 import type { CourseEntry } from "@/lib/courses/registry";
@@ -299,9 +301,16 @@ function StudentDetailView({
   );
   const older = history.slice(recentPrerequisiteLimit);
   // The first result for each step is the latest, even if it falls outside recent attempts.
-  const missed = checks.flatMap(({ pair, stage, fields, correct, link, lesson, label }, i) => {
-    if (checks.findIndex((item) => item.pair === pair && item.stage === stage) !== i) return [];
-    const missedFields = fields.filter((_, index) => correct[index] === false);
+  const latest = checks
+    .filter(
+      ({ pair, stage }, i) =>
+        checks.findIndex((item) => item.pair === pair && item.stage === stage) === i,
+    )
+    .map((item) => ({
+      ...item,
+      missedFields: item.fields.filter((_, index) => item.correct[index] === false),
+    }));
+  const missed = latest.flatMap(({ stage, missedFields, link, lesson, label }) => {
     if (!missedFields.length) return [];
     const help = missedFields[0].help;
     const anchor = `prerequisite-${link.from}-${link.to}-${stage}`;
@@ -432,6 +441,37 @@ function StudentDetailView({
             </details>
           )}
         </section>
+      )}
+      {latest.length > 0 && (
+        <details className="space-y-3 rounded-xl border p-4">
+          <summary className="min-h-11 cursor-pointer py-2 font-semibold">
+            Export prerequisite results
+          </summary>
+          <p>
+            These rows show the latest result for each step in this course. They omit student
+            answers. A correct result can follow practice or a correction.
+          </p>
+          <CurriculumReviewDownload section="Review prerequisite results" />
+          <EvidenceRows
+            key={courseKey + "-" + student.id}
+            label="Prerequisite results"
+            rows={5}
+            copy
+            className="input-field block w-full select-all font-mono text-sm"
+            value={latest
+              .map(({ submittedAt, link, pair, stage, correct, missedFields }) =>
+                [
+                  new Date(submittedAt).toISOString(),
+                  link.target,
+                  pair,
+                  stage,
+                  correct.filter(Boolean).length + "/" + correct.length,
+                  ...missedFields.map((field) => field.label),
+                ].join("\t"),
+              )
+              .join("\n")}
+          />
+        </details>
       )}
       {!!detail.practice?.length && (
         <section aria-label="Recent practice" className="space-y-2">
