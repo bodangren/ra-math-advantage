@@ -1150,3 +1150,20 @@ With synthetic scores for three matched students, the overall percentage was con
 - The AP Precalculus test used the local student and teacher interfaces to save and grade two Topic 1.1 responses. The teacher copied the two rows together. The report retained the Guided score of 2/2 and Independent score of 1.5/2, the original dates, the grade dates and the recommendation. Changing the selection cleared the key.
 
 The checks used the local app and synthetic records. The school deployment and matched school comparison remain open. The isolated test logs are in `/tmp/hs-review.HYJ8fm`. See `report575`, `g577test`, `pw575-576`, `ts577`, `f577`, `l577`, `b577.log`, `s577.log`, `d577` and `worker577.log`.
+
+### Earlier practice on 28 December
+
+| Change | Result |
+|---|---|
+| IM2 return | The student can practice without a lesson assignment. If the lesson is unavailable, both return links open the dashboard. An assigned lesson retains its checkpoint link. |
+| Earlier steps | There are 15 links to earlier practice from 14 pairs. Four links cross courses. An error on a check or practice question makes the earlier example available. The student needs active course access to open the earlier practice in a separate tab. |
+| Previous result | Six checks match across courses. They occur in 14 sets. The app checks the skill, prompt and all answer fields. It shows only the latest valid result for that student in another accessible course. A malformed latest attempt suppresses the notice. The saved record lacks a prompt version. The app keeps the date, result and course separate from current credit. |
+| Common Core | The course views have 14 distinct standards with a printed ` (+)` suffix. IM3 and AP Precalculus each have 10. They share six. School codes now match these nodes. Parts of a standard remain separate. The change does not approve a draft or change placement. |
+
+**Signed-in Chrome checks.** Two tests passed at 390 pixels with synthetic students on local Convex. In IM2, a student completed the retry for rows 1012 and 630. Both dashboard links worked after reload. The same student corrected the intersection from (2, 0) to (2, 4) in IM1. After reload, IM2 showed the change from one to two correct coordinates. The current answer fields stayed empty.
+
+A second student had IM1 and IM3 access. The student saw the worked radical example without an IM2 link. The student followed [IM3 Lesson 3.4](../graph-node-practice-program_20260907/hs-curricular-coherence-review.md#follow-an-error-to-an-earlier-step-on-28-december) back through two earlier IM1 checks. The student completed the earliest check, practice and retry. Each original tab retained its own errors until the student corrected them. The IM3 result stayed correct after reload.
+
+**Local verification.** The tests first reproduced all four gaps. Then 846 tests passed in 53 suites. Line coverage was 86.38% for the five selected files. All 65 changed lines with statement starts ran. Formatting, lint, type checking, the release build, the release check and the project check passed. The local Worker preserved 61 sign-in destinations and returned 401 for the private report. The build used the proposed subdomain and a synthetic production target. No deployment, school record or domain setting changed.
+
+The isolated logs are in `/tmp/hs-review.HYJ8fm`. See `g582test`, `pw580-581`, `ts582`, `f582`, `l582`, `b582.log`, `s582.log`, `d582` and `worker582.log`.

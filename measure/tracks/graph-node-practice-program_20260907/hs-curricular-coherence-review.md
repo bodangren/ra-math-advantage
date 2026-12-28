@@ -6541,3 +6541,15 @@ See the [test results](../math-pilot-fastlane_20261126/evidence.md#direct-entry-
 The report requires at least three pairs and variation in both measures to calculate Pearson's correlation coefficient. A constant overall percentage can hide variation in the separate strands. A range supplies no point score. A correlation does not measure student growth or establish mastery.
 
 See the [local checks](../math-pilot-fastlane_20261126/evidence.md#teacher-reports-and-matched-strands-on-28-december).
+
+### Follow an error to an earlier step on 28 December
+
+In Integrated Math 3, open [practice for rows 32 and 774](../../../outputs/hs-curriculum-review.html#prerequisites-774-32). Check the value of the square before you check the value of the function. A wrong final answer alone does not identify the cause.
+
+1. After a missed check, open **More help**. Review the example for the earlier step. For the earlier example, ask which number to square in 8 − 5(−3)². The student should square −3 before multiplying by 5.
+2. If the student has an active Integrated Math 1 enrollment, select **Practice this step in a new tab**. Use rows 4 and 32. If the student misses that check, use rows 2 and 4 to check the square of a negative number.
+3. Correct each missed answer in its original tab. Return to the lesson question. Each check keeps its own result. Without access to the earlier course, the student can still use the example.
+
+A student who has practiced the same step in another course can review the saved result there. Check the date and the course. Repeat the check here if you need current evidence. A matching answer on a repeated prompt does not establish independent mastery.
+
+See the [local verification](../math-pilot-fastlane_20261126/evidence.md#earlier-practice-on-28-december).
