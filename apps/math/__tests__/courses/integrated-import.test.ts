@@ -1,6 +1,11 @@
 import { expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { createElement } from "react";
+import { render } from "@testing-library/react";
+import { LessonMarkdownRenderer } from "@math-platform/lesson-renderer/markdown";
 import type { MutationCtx } from "@/convex/_generated/server";
 import { finish, catalogs, seedModule, seedMetadata } from "@/convex/seed/integrated";
+import previous from "@/convex/seed/previous-lesson-text.json";
 import { checkpoint, gradeCheckpoint } from "@/lib/courses/checkpoints";
 import im1 from "@/curriculum/im1/lesson-practice.json";
 import im2 from "@/curriculum/im2/questions.json";
@@ -83,6 +88,16 @@ function fixture() {
   return { ctx: { db } as unknown as MutationCtx, rows, tables };
 }
 const keys = ["im1", "im2"] as const;
+const probabilitySlug = "module-7-lesson-2";
+const earlierQuestion =
+  "A code consists of one letter from A, B and C followed by one digit from 0, 1, 2 and 3. Select a code at random. All codes are equally likely. What is the probability that the letter is A and the digit is even?";
+
+function checkpointAnswer(courseKey: string, slug: string, answer: number) {
+  if (courseKey === "im2" && slug === probabilitySlug) return "1/6";
+  if (courseKey === "im2" && slug === "module-13-lesson-1") return "-35/37";
+  return String(answer);
+}
+
 it.each(keys)("matches every %s checkpoint to its original lesson and server key", (course) => {
   const source = course === "im1" ? im1 : im2;
   const lessons = catalogs[course].lessons;
@@ -103,9 +118,7 @@ it.each(keys)("matches every %s checkpoint to its original lesson and server key
         course,
         lesson.slug,
         "checkpoint",
-        course === "im2" && lesson.slug === "module-13-lesson-1"
-          ? "-35/37"
-          : String(original.answer),
+        checkpointAnswer(course, lesson.slug, original.answer),
       ),
     ).toMatchObject({ correct: true });
   }
@@ -268,6 +281,169 @@ it("keeps the original attempt, hint, recovery and final correct answer separate
 function queryHandler(query: unknown) {
   return (query as { _handler(ctx: unknown, args: unknown): Promise<unknown> })._handler;
 }
+
+it("shows all three vowels and visible set braces in the IM2 7.2 Learn section", () => {
+  const content = catalogs.im2.lessons.find((l) => l.slug === probabilitySlug)!.phases[3]
+    .sections[0];
+  expect(readFileSync("curriculum/im2/modules/module-7-lesson-2", "utf8")).toContain(content);
+  const { container } = render(createElement(LessonMarkdownRenderer, { content }));
+  expect(container.textContent).toContain("A = {A, E, I}");
+  const formulas = Array.from(container.querySelectorAll(".katex-html"), (node) =>
+    node.textContent?.replace(/\s/g, ""),
+  );
+  expect(formulas).toContain("A∩B={6}");
+  expect(formulas).toContain("A∪B={A,E,I,J}");
+});
+
+it("updates only the earlier IM1 teaching sections and preserves teacher editions", async () => {
+  const { ctx, rows, tables } = fixture();
+  await seedMetadata(ctx, "im1");
+  const load = async () => {
+    for (const unit of [7, 10]) await seedModule(ctx, "im1", unit);
+  };
+  await load();
+  const sections = [];
+  for (const [slug, prior] of Object.entries(previous.im1)) {
+    const lesson = rows("lessons").find((l) => l.slug === slug)!;
+    const version = rows("lesson_versions").find((v) => v.lessonId === lesson._id)!;
+    for (const [number, markdown] of Object.entries(prior)) {
+      const phase = rows("phase_versions").find(
+        (p) => p.lessonVersionId === version._id && p.phaseNumber === Number(number),
+      )!;
+      const section = rows("phase_sections").find((s) => s.phaseVersionId === phase._id)!;
+      sections.push({ section, expected: section.content, markdown });
+      section.content = { markdown };
+    }
+  }
+  const original = sections[0].section;
+  const phase = rows("phase_versions").find((p) => p._id === original.phaseVersionId)!;
+  const version = rows("lesson_versions").find((v) => v._id === phase.lessonVersionId)!;
+  rows("lesson_versions").push({ ...version, _id: "teacher-version", teacherId: "teacher" });
+  rows("phase_versions").push({
+    ...phase,
+    _id: "teacher-phase",
+    lessonVersionId: "teacher-version",
+  });
+  const copy: Row = { ...original, _id: "teacher-section", phaseVersionId: "teacher-phase" };
+  rows("phase_sections").push(copy);
+  await load();
+  expect(sections).toHaveLength(29);
+  for (const { section, expected, markdown } of sections) {
+    expect(section.content, section._id).toEqual(expected);
+    expect(section.content, section._id).not.toEqual({ markdown });
+  }
+  expect(copy.content).toEqual({ markdown: sections[0].markdown });
+  original.content = { markdown: sections[0].markdown + "\nExtra note" };
+  const result = structuredClone(tables);
+  await load();
+  expect(tables).toEqual(result);
+});
+
+it("requires a fraction for new IM2 7.2 responses", () => {
+  expect(im2[probabilitySlug].prompt).toBe(earlierQuestion + " Enter a fraction.");
+  const grade = (value: string) => gradeCheckpoint("im2", probabilitySlug, "checkpoint", value);
+  expect(grade("1/6").correct).toBe(true);
+  expect(grade("2/12").correct).toBe(true);
+  expect(grade("1/12").correct).toBe(false);
+  expect(() => grade("0.167")).toThrow("Enter a fraction.");
+  expect(() => grade("0.1666666667")).toThrow("Enter a fraction.");
+});
+
+it("refreshes only the original IM2 7.2 copy and keeps both old grades across two loads", async () => {
+  const { ctx, rows, tables } = fixture();
+  const courseKey = "im2";
+  const question = im2[probabilitySlug];
+  const updated = question.prompt;
+  const prompt = earlierQuestion + " Enter a fraction.";
+  const scope = { ...ctx, runQuery: async () => [{ courseKey, status: "active" }] };
+  const input = (profileId: string) => ({ profileId, lessonSlug: probabilitySlug, courseKey });
+  const save = (id: string, answer: string, ordinal = 0) =>
+    queryHandler(submit)(scope, { ...input(id), ordinal, answer });
+  const get = (id: string) => queryHandler(getLesson)(scope, input(id));
+  const lesson = () => rows("lessons").find((l) => l.slug === probabilitySlug)!;
+  const [correct, missed, fresh] = ["profiles:0", "profiles:1", "profiles:2"];
+  for (const _id of [correct, missed, fresh]) rows("profiles").push({ _id, role: "student" });
+  await seedMetadata(ctx, courseKey);
+  // Use the real writer with the previous prompt, which accepted precise decimal answers.
+  try {
+    question.prompt = earlierQuestion;
+    await seedModule(ctx, courseKey, 7);
+    assigned.mockResolvedValue(new Map([[lesson()._id, new Set(["teacher"])]]));
+    await save(correct, "0.1666666667");
+    await save(missed, "0.167");
+  } finally {
+    question.prompt = updated;
+  }
+  const activity = rows("activities").find(
+    (a) => a.stableActivityId === "math.im2.lesson.7.2.checkpoint",
+  )!;
+  const version = rows("lesson_versions").find((v) => v.lessonId === lesson()._id)!;
+  const phase = rows("phase_versions").find(
+    (p) => p.lessonVersionId === version._id && p.phaseNumber === 4,
+  )!;
+  const section = rows("phase_sections").find((s) => s.phaseVersionId === phase._id)!;
+  const content = section.content as { markdown: string };
+  const original = previous.im2[probabilitySlug][4];
+  section.content = { markdown: original };
+  const before = structuredClone(tables);
+  const report = (studentId: string) =>
+    queryHandler(teacherCheckpoints)(
+      {
+        ...ctx,
+        runQuery: async () => ({
+          lessons: [{ lessonId: lesson()._id }],
+          rows: [{ studentId, username: "Pat", displayName: "Pat" }],
+          classes: [],
+        }),
+      },
+      { userId: "teacher", studentId, courseKey, unitNumber: 7, reportStart: 0, now: Date.now() },
+    );
+  expect(await get(fresh)).toMatchObject({ state: { prompt } });
+  expect(await report(correct)).toMatchObject({ rows: [{ results: ["first"] }] });
+  await seedModule(ctx, courseKey, 7);
+  expect(activity.props).toEqual({ courseKey, lessonSlug: probabilitySlug, prompt });
+  expect(section.content).toEqual(content);
+  expect(section.content).not.toEqual({ markdown: original });
+  for (const name of Object.keys(before)) {
+    expect(rows(name).map((row) => row._id)).toEqual(before[name].map((row) => row._id));
+    if (!["activities", "phase_sections"].includes(name)) expect(rows(name)).toEqual(before[name]);
+  }
+  const refreshed = structuredClone(tables);
+  await seedModule(ctx, courseKey, 7);
+  expect(tables).toEqual(refreshed);
+  expect(await get(fresh)).toHaveProperty("phases.3.sections", [content.markdown]);
+  expect(
+    await queryHandler(studentCheckpoints)(scope, { profileId: correct, courseKey }),
+  ).toMatchObject({ lessons: [{ slug: probabilitySlug, status: "first" }] });
+  expect(await get(correct)).toMatchObject({
+    state: { stage: "solved", prompt: earlierQuestion, lastAnswer: "0.1666666667" },
+  });
+  expect(await report(correct)).toMatchObject({
+    rows: [{ results: ["first"], history: [[{ result: "correct" }]] }],
+  });
+  expect(await report(missed)).toMatchObject({
+    rows: [{ results: ["open"], history: [[{ result: "general" }]] }],
+  });
+  expect(await get(missed)).toMatchObject({ state: { stage: "step" } });
+  await save(missed, "3", 1);
+  expect(await save(missed, "1/4", 2)).toMatchObject({ stage: "checkpoint", prompt });
+  await expect(save(missed, "0.167", 3)).rejects.toThrow("fraction");
+  await save(missed, "2/12", 3);
+  expect(await report(missed)).toMatchObject({
+    rows: [{ results: ["recovered"], history: [[{ result: "general" }, { result: "correct" }]] }],
+  });
+  const data = rows("activity_submissions")[0].submissionData as { artifact: { prompt: string } };
+  data.artifact.prompt = earlierQuestion + " ";
+  expect(await report(correct)).toMatchObject({ rows: [{ results: ["none"], history: [null] }] });
+  data.artifact.prompt = prompt;
+  expect(await report(correct)).toHaveProperty("rows.0.history", [null]);
+  section.content = { markdown: original + "\nTeacher notes" };
+  await seedModule(ctx, courseKey, 7);
+  expect(section.content).toEqual({ markdown: original + "\nTeacher notes" });
+  activity.props = { courseKey, lessonSlug: probabilitySlug, prompt: earlierQuestion + " " };
+  await expect(seedModule(ctx, courseKey, 7)).rejects.toThrow("Existing lesson does not match");
+  expect(await get(fresh)).toBeNull();
+});
 
 it.each(keys)(
   "keeps %s checkpoint and guided answers together across history batches",
@@ -493,10 +669,7 @@ it("replays all 189 imported checkpoints in both courses", async () => {
           courseKey === "im1"
             ? im1[lessonSlug as keyof typeof im1].checkpoint
             : im2[lessonSlug as keyof typeof im2];
-        const answer =
-          courseKey === "im2" && lessonSlug === "module-13-lesson-1"
-            ? "-35/37"
-            : String(task.answer);
+        const answer = checkpointAnswer(courseKey, lessonSlug, task.answer);
         const result = await queryHandler(submit)(scope, {
           courseKey,
           lessonSlug,

@@ -3,11 +3,13 @@ import { problemFamilySchema } from "@math-platform/practice-core";
 import { IM1_PROBLEM_FAMILIES } from "@math-platform/math-content/problem-families/im1";
 import { IM2_PROBLEM_FAMILIES } from "@math-platform/math-content/problem-families/im2";
 import { internalMutation, type MutationCtx } from "../_generated/server";
+import { publishedCheckpoint } from "../integrated";
 import { lessonByCourseAndSlug, seedCourse } from "../lib/courses";
 import { canonicalCcssCode } from "../../lib/courses/ccss";
 import { checkpoint, type IntegratedKey } from "../../lib/courses/checkpoints";
 import * as im1 from "./im1/catalog";
 import * as im2 from "./im2/catalog";
+import previous from "./previous-lesson-text.json";
 import { OBJECTIVE_POLICIES } from "./im2/objective_policies";
 import type { PhaseType } from "./types";
 
@@ -83,8 +85,13 @@ export async function seedMetadata(ctx: MutationCtx, courseKey: IntegratedKey) {
       });
   }
 }
+function courseMarkdown(courseKey: IntegratedKey, section: string) {
+  return section.replaceAll("/curriculum/module-", `/curriculum/${courseKey}/module-`);
+}
+
 export async function seedModule(ctx: MutationCtx, courseKey: IntegratedKey, unitNumber: number) {
   const { lessons, links } = catalogs[courseKey];
+  const earlier: Record<string, Record<string, string>> = previous[courseKey];
   const batch = lessons.filter((row) => row.unitNumber === unitNumber);
   if (!batch.length) throw new Error("Unknown course module.");
   const createdAt = Date.now();
@@ -97,7 +104,7 @@ export async function seedModule(ctx: MutationCtx, courseKey: IntegratedKey, uni
       .query("activities")
       .withIndex("by_stable_activity_id", (q) => q.eq("stableActivityId", stableActivityId))
       .unique();
-    // Never rewrite a version with saved responses. A changed edition needs a new version.
+    // Correct only the exact earlier copy in the published course. Keep all IDs and attempts.
     if (existing || prior) {
       if (
         !existing ||
@@ -107,11 +114,49 @@ export async function seedModule(ctx: MutationCtx, courseKey: IntegratedKey, uni
         prior?.componentKey !== "course-checkpoint" ||
         !("prompt" in prior.props) ||
         !("courseKey" in prior.props) ||
-        prior.props.prompt !== props.prompt ||
+        (!earlier[slug] && prior.props.prompt !== props.prompt) ||
         prior.props.courseKey !== courseKey ||
         prior.props.lessonSlug !== slug
       )
         throw new Error("Existing lesson does not match " + courseKey + "/" + slug);
+      if (!earlier[slug]) continue;
+      const published = await publishedCheckpoint(ctx, courseKey, existing);
+      if (
+        !published ||
+        published.activity._id !== prior._id ||
+        published.version.title !== title ||
+        published.phases.length !== row.phases.length + 1
+      )
+        throw new Error("Existing lesson does not match " + courseKey + "/" + slug);
+      if (prior.props.prompt !== props.prompt)
+        await ctx.db.patch(prior._id, { props, updatedAt: createdAt });
+      for (const [number, old] of Object.entries(earlier[slug])) {
+        const phase = published.phases[Number(number) - 1];
+        const authored = row.phases[Number(number) - 1];
+        if (
+          !phase ||
+          !authored ||
+          phase.title !== authored.title ||
+          phase.phaseType !== authored.phaseType ||
+          authored.sections.length !== 1
+        )
+          continue;
+        const [section, duplicate] = await ctx.db
+          .query("phase_sections")
+          .withIndex("by_phase_version", (q) => q.eq("phaseVersionId", phase._id))
+          .take(2);
+        if (
+          duplicate ||
+          section?.sectionType !== "text" ||
+          section.sequenceOrder !== 1 ||
+          !("markdown" in section.content) ||
+          Object.keys(section.content).length !== 1 ||
+          section.content.markdown !== old
+        )
+          continue;
+        const markdown = courseMarkdown(courseKey, authored.sections[0]);
+        if (markdown !== old) await ctx.db.patch(section._id, { content: { markdown } });
+      }
       continue;
     }
     const lessonId = await ctx.db.insert("lessons", {
@@ -142,10 +187,7 @@ export async function seedModule(ctx: MutationCtx, courseKey: IntegratedKey, uni
         createdAt,
       });
       for (const [j, section] of phase.sections.entries()) {
-        const markdown = section.replaceAll(
-          "/curriculum/module-",
-          `/curriculum/${courseKey}/module-`,
-        );
+        const markdown = courseMarkdown(courseKey, section);
         await ctx.db.insert("phase_sections", {
           phaseVersionId,
           sequenceOrder: j + 1,
