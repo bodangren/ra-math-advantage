@@ -1,12 +1,32 @@
 import { describe, expect, it } from "vitest";
 import { buildPublishedCurriculumSeedPlan } from "@/lib/curriculum/published-manifest";
 import { spreadsheetActivityPropsSchemas } from "@/lib/schemas/activities-spreadsheet";
-import { validateSubmission } from "@/lib/activities/spreadsheet-validation";
+import { a1ToCoordinates, validateSubmission } from "@/lib/activities/spreadsheet-validation";
+import { starter } from "@/lib/curriculum/workbooks/task";
+import { snapshot, validation } from "@/lib/curriculum/workbooks/unit1";
 
 const lesson = buildPublishedCurriculumSeedPlan().lessons.find(
   (l) => l.slug === "unit-1-lesson-4",
 )!;
 const [guided, independent] = lesson.activities;
+
+describe("Typed amounts in Lessons 1.5 and 1.6", () => {
+  it.each([
+    { task: snapshot("correct"), cell: "B8", amount: "$380" },
+    { task: validation, cell: "B3", amount: "$1,930" },
+  ])("credits $amount in $cell and all linked totals", ({ task, cell, amount }) => {
+    const data = starter(task.rows);
+    for (const target of task.targetCells) {
+      const { row, col } = a1ToCoordinates(target.cell);
+      data[row][col].value = target.cell === cell ? amount : target.expectedFormula ?? target.expectedValue;
+    }
+    if (task === validation) data[15][1].value = "- Cash increases (an asset).";
+    const result = validateSubmission(data, task.targetCells);
+    expect(result.feedback.filter((item) => !item.isCorrect)).toEqual([]);
+    if (task === validation)
+      expect(result.feedback.find((item) => item.cell === "B12")?.actualValue).toBe(8330);
+  });
+});
 
 describe("Lesson 1.4 workbook", () => {
   it("uses the seven-event close for guided practice and a separate graded case", () => {

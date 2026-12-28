@@ -31,3 +31,23 @@ export function a1ToCoordinates(a1: string): { row: number; col: number } {
 
   return { row, col };
 }
+
+/**
+ * Converts zero-based row and column indices to A1 notation.
+ * For example, (0, 0) → "A1", (2, 25) → "Z3".
+ *
+ * @param row - Zero-based row index
+ * @param col - Zero-based column index
+ * @returns The cell reference in A1 notation
+ */
+export function coordinatesToA1(row: number, col: number): string {
+  let colString = "";
+  let colNum = col;
+
+  while (colNum >= 0) {
+    colString = String.fromCharCode(65 + (colNum % 26)) + colString;
+    colNum = Math.floor(colNum / 26) - 1;
+  }
+
+  return colString + (row + 1);
+}

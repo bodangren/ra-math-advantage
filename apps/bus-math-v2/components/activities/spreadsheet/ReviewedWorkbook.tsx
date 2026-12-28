@@ -54,6 +54,7 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const focusCell = useRef<(sheet: number, address: string) => void>(null);
   const [reload, setReload] = useState({ attempt: 0 });
   const key = useRef<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -199,6 +200,8 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
     const check = validateSpreadsheetData(data, sheets);
     if (!check.isValid) {
       setError(check.error ?? "Check your formulas.");
+      if (check.invalidCell)
+        focusCell.current?.(check.invalidCell.sheet, check.invalidCell.address);
       return;
     }
     setBusy(true);
@@ -339,6 +342,7 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
         </Button>
       </div>
       <WorkbookGrid
+        ref={focusCell}
         writing={writing}
         data={scenario ?? visible}
         sheets={sheets}

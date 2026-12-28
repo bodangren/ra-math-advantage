@@ -1,7 +1,9 @@
 import { fireEvent, render, screen } from "@testing-library/react";
+import { useState } from "react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { WorkbookGrid } from "@/components/activities/spreadsheet/WorkbookGrid";
+import type { SpreadsheetData } from "@/components/activities/spreadsheet/SpreadsheetHelpers";
 import { a1ToCoordinates } from "@/lib/activities/cell-address";
 import { validateSubmission } from "@/lib/activities/spreadsheet-validation";
 import { lateCapstone } from "@/lib/curriculum/workbooks/capstone-late";
@@ -34,6 +36,52 @@ function openGrid(disabled = false) {
 const input = (name: string) => screen.getByRole<HTMLInputElement>("textbox", { name });
 
 describe("Workbook keyboard and screen reader access", () => {
+  it("converts complete amounts on blur and explains invalid grouping in the cell", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    function Editor() {
+      const [data, setData] = useState<SpreadsheetData>(() =>
+        starter([
+          ["Cost", null],
+          ["Note", null],
+        ]),
+      );
+      return (
+        <WorkbookGrid
+          data={data}
+          disabled={false}
+          writing={new Set(["B2"])}
+          onChange={(next) => {
+            onChange(next[0][1]?.value);
+            setData(next);
+          }}
+        />
+      );
+    }
+    render(<Editor />);
+    const cell = input("B1");
+    await user.click(cell);
+    fireEvent.change(cell, { target: { value: "$1,930" } });
+    expect(onChange).toHaveBeenLastCalledWith("$1,930");
+    await user.keyboard("{F2}");
+    expect(onChange).toHaveBeenLastCalledWith(1930);
+    const formula = input("Formula for B1");
+    fireEvent.change(formula, { target: { value: "6%" } });
+    await user.keyboard("{Enter}");
+    expect(onChange).toHaveBeenLastCalledWith(0.06);
+    fireEvent.change(cell, { target: { value: "1,93" } });
+    await user.click(input("B2"));
+    expect(cell).toHaveAttribute("aria-invalid", "true");
+    expect(cell).toHaveAccessibleDescription(/1,200/);
+    expect(screen.getByText(/1,200/, { selector: "[role=alert]" })).toBeVisible();
+    fireEvent.change(input("B2"), { target: { value: "$1,930" } });
+    await user.click(cell);
+    expect(input("B2")).toHaveValue("$1,930");
+    fireEvent.change(cell, { target: { value: "INV-46" } });
+    await user.tab();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
   it("separates the two Week 12 backup comparisons and updates them after a test change", () => {
     const { rows, targetCells } = lateCapstone[5];
     const data = starter(rows);

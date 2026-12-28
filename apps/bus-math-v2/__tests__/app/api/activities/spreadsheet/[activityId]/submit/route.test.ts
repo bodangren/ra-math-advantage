@@ -156,6 +156,27 @@ describe("POST /api/activities/spreadsheet/[activityId]/submit", () => {
     });
   });
 
+  it("accepts written lists and calculates formatted amounts with the server validator", async () => {
+    const validator = await vi.importActual<
+      typeof import("@/lib/activities/spreadsheet-validation")
+    >("@/lib/activities/spreadsheet-validation");
+    mockValidateSpreadsheetData.mockImplementationOnce(validator.validateSpreadsheetData);
+    mockValidateSubmission.mockImplementationOnce(validator.validateSubmission);
+    const spreadsheetData = [
+      [{ value: "$100" }, { value: "- Cash (asset) is a resource the business owns." }],
+      [
+        { value: "- The description of each account shows its type." },
+        { value: "- Subscription revenue (May) is higher" },
+      ],
+    ];
+    const result = await POST(buildPostRequest({ spreadsheetData }), buildContext());
+    expect(result.status).toBe(200);
+    expect(mockFetchInternalMutation.mock.calls[0][1]).toMatchObject({
+      spreadsheetData,
+      validationResult: { correctCells: 1, isComplete: true },
+    });
+  });
+
   it("returns a roster error when no teacher can review the workbook", async () => {
     mockFetchInternalMutation.mockRejectedValue(new Error("workbook_teacher_required"));
     const result = await POST(

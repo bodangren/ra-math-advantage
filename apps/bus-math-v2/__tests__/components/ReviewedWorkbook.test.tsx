@@ -57,6 +57,32 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("Student workbook", () => {
+  it("submits written lists and returns to the correct sheet and box for an invalid formula", async () => {
+    request
+      .mockResolvedValueOnce(reply({}, 404))
+      .mockResolvedValueOnce(reply({ success: true, review: pending, attemptNumber: 1 }));
+    render(
+      <SpreadsheetEvaluator
+        activity={{
+          ...activity,
+          props: { ...activity.props, targetCells: [{ cell: "B3", expectedValue: 8 }] },
+        }}
+      />,
+    );
+    fireEvent.click(await screen.findByRole("button", { name: "Cost" }));
+    fireEvent.change(get("B1"), { target: { value: '  =HYPERLINK("javascript:alert(1)")' } });
+    fireEvent.click(screen.getByRole("button", { name: "Inputs" }));
+    submit();
+    expect(await screen.findByRole("alert")).toHaveTextContent("Cost!B1");
+    expect(get("B1")).toHaveFocus();
+    const note =
+      "- Cash (asset) is a resource the business owns.\n- The description of each account shows its type.\n- Subscription revenue (May) is higher";
+    fireEvent.change(get("B1"), { target: { value: note } });
+    submit();
+    expect(await screen.findByText(/Waiting for teacher review/)).toBeVisible();
+    expect(JSON.parse(request.mock.calls[1][1].body).spreadsheetData[1][1].value).toBe(note);
+  });
+
   it("distinguishes Week 12 draft feedback from the journal, including earlier total-only grades", async () => {
     const total = { status: "final", score: 9, maxScore: 11 };
     request.mockResolvedValueOnce(

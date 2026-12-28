@@ -9,7 +9,8 @@
  * must be validated on the server using these utilities.
  */
 
-import { a1ToCoordinates } from "./cell-address";
+import { a1ToCoordinates, coordinatesToA1 } from "./cell-address";
+import { parseAmount } from "../assessments/numeric-answer";
 export { a1ToCoordinates };
 import FormulaParser from "fast-formula-parser";
 import { COURSE_FORMULA_FUNCTIONS } from "./spreadsheet-functions";
@@ -101,6 +102,7 @@ export interface ValidationResult {
 export interface SanitizationResult {
   isValid: boolean;
   error?: string;
+  invalidCell?: { sheet: number; address: string };
 }
 
 /**
@@ -198,7 +200,7 @@ function positionSheets(
     const key = name.toUpperCase();
     if (names.has(key)) return null;
     names.add(key);
-    layout.push({ name: key, rows, offset });
+    layout.push({ name, rows, offset });
     offset += rows;
   }
   return layout.length && offset === data.length ? layout : null;
@@ -220,10 +222,10 @@ function prepareFormula(
   row: number,
   layout?: PositionedSheet[],
 ): string | undefined {
-  const sanitized = sanitizeFormula(value, layout !== undefined);
-  if (!sanitized.isValid) throw new Error(sanitized.error);
   const trimmed = value.trim();
   if (!trimmed.startsWith("=")) return;
+  const sanitized = sanitizeFormula(trimmed, layout !== undefined);
+  if (!sanitized.isValid) throw new Error(sanitized.error);
   const formula = trimmed.slice(1);
   if (!layout) return formula;
 
@@ -235,7 +237,9 @@ function prepareFormula(
         if (token.length > 1 && (token.startsWith('"') || token.startsWith("#"))) return token;
         throw new Error("Use a cell address or a range of cell addresses.");
       }
-      const sheet = name ? layout.find((sheet) => sheet.name === name.toUpperCase()) : current;
+      const sheet = name
+        ? layout.find((sheet) => sheet.name.toUpperCase() === name.toUpperCase())
+        : current;
       if (!sheet) throw new Error("Use the name of a sheet in this workbook.");
       const first = referenceInWorkbook(start, sheet);
       return end ? `${prefix}${first}:${referenceInWorkbook(end, sheet)}` : `${prefix}${first}`;
@@ -266,9 +270,13 @@ function validateCells(
         try {
           prepareFormula(cell.value, row + 1, layout);
         } catch (error) {
+          const sheet = layout?.findIndex((item) => row < item.offset + item.rows) ?? 0;
+          const page = layout?.[sheet];
+          const address = coordinatesToA1(row - (page?.offset ?? 0), col);
           return {
             isValid: false,
-            error: `Cell at row ${row + 1}, col ${col + 1}: ${(error as Error).message}`,
+            error: `${page ? page.name + "!" : ""}${address}. ${(error as Error).message}`,
+            invalidCell: { sheet, address },
           };
         }
       }
@@ -374,6 +382,22 @@ function keepIndexInRange(parser: CourseParser) {
   };
 }
 
+/** A workbook stores a percentage as a fraction and an accounting loss as a negative amount. */
+export function parseWorkbookAmount(raw: string): number | undefined {
+  let text = raw.trim();
+  const negative = text.startsWith("(") && text.endsWith(")");
+  if (negative) {
+    text = text.slice(1, -1).trim();
+    if (/[+＋−－-]/.test(text)) return;
+  }
+  const rate = text.endsWith("%") || text.endsWith("％");
+  if (rate && /[$＄]/.test(text)) return;
+  const amount = parseAmount(rate ? text.slice(0, -1) : text);
+  if (amount === undefined) return;
+  const value = negative ? -amount : amount;
+  return rate ? value / 100 : value;
+}
+
 function createSheetReader(
   data: SpreadsheetData,
   layout?: PositionedSheet[],
@@ -391,9 +415,8 @@ function createSheetReader(
     if (values.has(key)) return values.get(key)!;
     if (visiting.has(key)) throw new Error("circular_reference");
     const raw = data[row - 1]?.[col - 1]?.value ?? "";
-    if (typeof raw !== "string" || !raw.trim().startsWith("=")) {
-      return raw !== "" && Number.isFinite(Number(raw)) ? Number(raw) : raw;
-    }
+    if (typeof raw !== "string") return raw;
+    if (!raw.trimStart().startsWith("=")) return parseWorkbookAmount(raw) ?? raw;
     const formula = prepareFormula(raw, row, layout)!;
     visiting.add(key);
     const slot = depth++;
@@ -476,13 +499,9 @@ export function evaluateSheet(data: SpreadsheetData, sheets?: WorkbookSheet[]): 
 }
 
 function matchesExpectedValue(actual: string | number, expected: string | number): boolean {
-  const normalized = normalizeValue(actual);
-  if (typeof expected === "string") return normalized === normalizeValue(expected);
-  return (
-    normalized !== "" &&
-    Number.isFinite(Number(normalized)) &&
-    Math.abs(Number(normalized) - expected) <= 0.000001
-  );
+  if (typeof expected === "string") return normalizeValue(actual) === normalizeValue(expected);
+  const value = typeof actual === "number" ? actual : parseWorkbookAmount(actual);
+  return value !== undefined && Math.abs(value - expected) <= 0.000001;
 }
 
 function passesInputChecks(

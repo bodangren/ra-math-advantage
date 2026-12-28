@@ -1,3 +1,4 @@
+import { coordinatesToA1 } from "@/lib/activities/cell-address";
 import { sanitizeFormula } from "@/lib/activities/spreadsheet-validation";
 import type { SpreadsheetData, SpreadsheetCell } from "./SpreadsheetWrapper";
 export type { SpreadsheetData, SpreadsheetCell } from "./SpreadsheetWrapper";
@@ -52,29 +53,7 @@ export function validateCellReference(reference: string): boolean {
   return cellPattern.test(reference) || rangePattern.test(reference);
 }
 
-// Convert cell coordinates to A1 notation
-
-/**
- * Converts zero-based row and column indices to A1 notation.
- * For example, (0, 0) → "A1", (2, 25) → "Z3".
- *
- * @param row - Zero-based row index
- * @param col - Zero-based column index
- * @returns The cell reference in A1 notation
- */
-export function coordinatesToA1(row: number, col: number): string {
-  let colString = "";
-  let colNum = col;
-
-  while (colNum >= 0) {
-    colString = String.fromCharCode(65 + (colNum % 26)) + colString;
-    colNum = Math.floor(colNum / 26) - 1;
-  }
-
-  return colString + (row + 1);
-}
-
-export { a1ToCoordinates } from "@/lib/activities/cell-address";
+export { a1ToCoordinates, coordinatesToA1 } from "@/lib/activities/cell-address";
 
 // Create empty spreadsheet data
 

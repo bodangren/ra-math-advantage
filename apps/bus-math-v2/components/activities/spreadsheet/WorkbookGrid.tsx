@@ -1,6 +1,14 @@
 "use client";
 
-import { useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import {
+  useId,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type Ref,
+} from "react";
 import { flushSync } from "react-dom";
 import { ArrowDownToLine, LockKeyhole } from "lucide-react";
 import { evaluateSheet, type WorkbookSheet } from "@/lib/activities/spreadsheet-validation";
@@ -47,6 +55,7 @@ function copyDown(value: string | number) {
 }
 
 type GridProps = {
+  ref?: Ref<(sheet: number, address: string) => void>;
   data: SpreadsheetData;
   sheets?: WorkbookSheet[];
   writing?: ReadonlySet<string>;
@@ -54,13 +63,23 @@ type GridProps = {
   onChange: (next: SpreadsheetData) => void;
 };
 
-export function WorkbookGrid({ data, sheets, writing, disabled, onChange }: GridProps) {
+export function WorkbookGrid({ ref, data, sheets, writing, disabled, onChange }: GridProps) {
   const [index, setIndex] = useState(0);
   const [selected, select] = useState({ row: 0, col: 0 });
   const [editing, edit] = useState(false);
   const gridId = useId();
   const formula = useRef<HTMLInputElement>(null);
   const table = useRef<HTMLTableElement>(null);
+  useImperativeHandle(ref, () => (sheet, address) => {
+    flushSync(() => {
+      select({ row: 0, col: 0 });
+      setIndex(sheet);
+    });
+    const target =
+      document.getElementById(gridId + "-write-" + address) ??
+      table.current?.querySelector<HTMLElement>('[data-cell="' + address + '"]');
+    target?.focus();
+  });
   const calculated = useMemo(() => evaluateSheet(data, sheets), [data, sheets]);
   const bars = calculated.flatMap((row) =>
     row
@@ -121,6 +140,13 @@ export function WorkbookGrid({ data, sheets, writing, disabled, onChange }: Grid
       next[index][col] = { ...data[index][col], value };
     }
     onChange(next);
+  }
+  function commitAmount(row: number, col: number) {
+    const raw = visible[row][col]?.value;
+    if (typeof raw !== "string" || !/[$＄,，%％()]/.test(raw) || raw.trimStart().startsWith("="))
+      return;
+    const value = calculated[offset + row][col]?.value;
+    if (typeof value === "number") change(row, col, value);
   }
   function move(row: number, col: number) {
     if (!visible[row]?.[col]) return;
@@ -221,6 +247,7 @@ export function WorkbookGrid({ data, sheets, writing, disabled, onChange }: Grid
           value={activeWriting ? "" : current.value}
           readOnly={locked}
           onChange={(e) => !locked && change(selected.row, selected.col, e.target.value)}
+          onBlur={() => !locked && commitAmount(selected.row, selected.col)}
           onKeyDown={(e) => {
             if (e.key === "Enter" && !e.nativeEvent.isComposing) {
               e.preventDefault();
@@ -312,6 +339,15 @@ export function WorkbookGrid({ data, sheets, writing, disabled, onChange }: Grid
                       : result;
                   const readOnly = disabled || !!cell.readOnly;
                   const category = cell.className === "category";
+                  const invalidAmount =
+                    !readOnly &&
+                    !category &&
+                    !isWriting(r, c) &&
+                    !(active && editing) &&
+                    typeof result === "string" &&
+                    result === cell.value &&
+                    /[0-9０-９]/.test(result) &&
+                    /^[0-9０-９.,，．$＄%％()\s+＋−－-]+$/.test(result);
                   const label =
                     (cell.readOnly || (disabled && category)) &&
                     typeof result === "string" &&
@@ -319,7 +355,9 @@ export function WorkbookGrid({ data, sheets, writing, disabled, onChange }: Grid
                   const descriptionId = gridId + "-" + id;
                   const navigation = {
                     "data-cell": id,
-                    "aria-describedby": descriptionId,
+                    "aria-describedby": invalidAmount
+                      ? descriptionId + " " + descriptionId + "-error"
+                      : descriptionId,
                     tabIndex: readOnly && (r !== 0 || c !== 0) ? -1 : 0,
                     onKeyDown: (e: KeyboardEvent<HTMLElement>) => navigate(e, r, c),
                   };
@@ -389,6 +427,7 @@ export function WorkbookGrid({ data, sheets, writing, disabled, onChange }: Grid
                         <input
                           {...navigation}
                           aria-label={id}
+                          aria-invalid={invalidAmount || undefined}
                           readOnly={readOnly}
                           autoComplete="off"
                           spellCheck={false}
@@ -409,8 +448,20 @@ export function WorkbookGrid({ data, sheets, writing, disabled, onChange }: Grid
                             });
                             if (!readOnly) event.currentTarget.select();
                           }}
-                          onBlur={() => edit(false)}
+                          onBlur={() => {
+                            edit(false);
+                            if (!readOnly) commitAmount(r, c);
+                          }}
                         />
+                      )}
+                      {invalidAmount && (
+                        <span
+                          id={descriptionId + "-error"}
+                          role="alert"
+                          className="block max-w-48 px-2 pb-2 text-sm text-destructive"
+                        >
+                          Check the amount in {id}. Use a format such as $1,200.50 or 6%.
+                        </span>
                       )}
                       <span id={descriptionId} hidden>
                         {label ? id + ". " : ""}

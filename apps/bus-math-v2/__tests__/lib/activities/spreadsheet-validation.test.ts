@@ -13,6 +13,67 @@ import {
 } from "@/lib/activities/spreadsheet-validation";
 import type { SpreadsheetData } from "@/components/activities/spreadsheet";
 
+describe("workbook entries", () => {
+  it("adds amounts, accounting negatives and rates without changing the original entries", () => {
+    const data = [
+      [
+        { value: "6,000" },
+        { value: "$3,600" },
+        { value: "450" },
+        { value: "2800" },
+        { value: "6%" },
+        { value: "($1,200.50)" },
+      ],
+      [{ value: "=SUM(A1:D1)" }, { value: "=A1+B1" }, { value: "=C1*E1" }],
+    ];
+    expect(evaluateSheet(data)[1].map((cell) => cell?.value)).toEqual([12850, 9600, 27]);
+    expect(
+      validateSubmission(data, [
+        { cell: "E1", expectedValue: 0.06 },
+        { cell: "F1", expectedValue: -1200.5 },
+      ]).isComplete,
+    ).toBe(true);
+    expect(data[0][0].value).toBe("6,000");
+    expect(
+      validateSubmission(data, [{ cell: "A1", expectedValue: 6000, expectedFormula: "=100*60" }])
+        .isComplete,
+    ).toBe(false);
+  });
+
+  it.each(["1,93", "INV-46", "Jun 3", "($-100)", "$6%", "$1,930 left"])(
+    "keeps %s as text",
+    (value) => {
+      const data = [[{ value }]];
+      expect(evaluateSheet(data)[0][0]?.value).toBe(value);
+      expect(validateSubmission(data, [{ cell: "A1", expectedValue: value }]).isComplete).toBe(
+        true,
+      );
+    },
+  );
+
+  it.each(["$1,930", "1,930", "$1930"])("counts %s in direct checks and SUM", (value) => {
+    const data = [[{ value }, { value: "=SUM(A1:A1)" }]];
+    expect(
+      validateSubmission(data, [
+        { cell: "A1", expectedValue: 1930 },
+        { cell: "B1", expectedValue: 1930, expectedFormula: "=SUM(A1:A1)" },
+      ]).correctCells,
+    ).toBe(2);
+  });
+
+  it.each([
+    "- Cash (asset) is a resource the business owns.",
+    "- The description of each account shows its type.",
+    "+ Cash (asset) rises",
+    "@Reviewer (teacher)",
+  ])("keeps written evidence as text in %s", (note) => {
+    const data = [[{ value: note }, { value: 4 }]];
+    expect(validateSpreadsheetData(data)).toEqual({ isValid: true });
+    expect(validateSubmission(data, [{ cell: "B1", expectedValue: 4 }]).isComplete).toBe(true);
+    expect(evaluateSheet(data)[0][0]?.value).toBe(note);
+  });
+});
+
 describe("sanitizeFormula", () => {
   describe("safe formulas", () => {
     it("allows simple arithmetic formulas", () => {
@@ -214,12 +275,12 @@ describe("validateSpreadsheetData", () => {
     expect(result.isValid).toBe(true);
   });
 
-  it("includes row and column information in error messages", () => {
+  it("uses the cell address shown on the screen in error messages", () => {
     const data: SpreadsheetData = [[{ value: "OK" }], [{ value: "=DANGEROUS()" }]];
 
     const result = validateSpreadsheetData(data);
     expect(result.isValid).toBe(false);
-    expect(result.error).toMatch(/row \d+, col \d+/);
+    expect(result.error).toContain("A2");
   });
 });
 
