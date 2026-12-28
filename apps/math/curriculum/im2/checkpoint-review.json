@@ -1416,6 +1416,7 @@
     "source": "Integrated Math 2, Lesson 7.2",
     "skillId": "math.us-hs.skill.identify-unions-and-intersections",
     "step": {
+      "practicePair": "1012-630",
       "prompt": "A club has 9 singers and 7 dancers. Exactly 3 members do both. When you add the two group sizes, how many extra counts come from those members?",
       "answer": 3,
       "hint": "Each person in both groups contributes one extra count.",

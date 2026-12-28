@@ -173,6 +173,7 @@
       "source": "Integrated Math 1, Lesson 1.2",
       "skillId": "math.us-hs.skill.evaluate-algebraic-expressions-by-substituting-given-values",
       "step": {
+        "practicePair": "4-10",
         "prompt": "When a = −4, what is a − 3?",
         "answer": -7,
         "hint": "Start at the value of a. Move left three units.",
@@ -334,6 +335,7 @@
       "teacher": "Ask for the value of the whole group before solving inside it. Check by multiplying back and adding the outside constant.",
       "source": "This lesson",
       "step": {
+        "practicePair": "15-17",
         "prompt": "If 3A + 8 = 41, what is A?",
         "answer": 11,
         "hint": "Remove the added amount before dividing by the multiplier.",
@@ -583,6 +585,7 @@
       "source": "Integrated Math 1, Lesson 1.2",
       "skillId": "math.us-hs.skill.evaluate-algebraic-expressions-by-substituting-given-values",
       "step": {
+        "practicePair": "4-32",
         "prompt": "For g(t) = t², find g(−5).",
         "answer": 25,
         "hint": "Square the whole input, including its sign.",
@@ -1289,6 +1292,7 @@
         "explanation": "Solve 18 − 4t = 30. This gives −4t = 12 and t = −3. Substitution gives 30."
       },
       "specific": {
+        "practicePair": "158-164",
         "wrong": 35,
         "title": "Work backward from the output",
         "teacher": "Substituting into the original function gives 3(14) − 7 = 35. Ask whether 14 is the input or output of f.",
@@ -1863,6 +1867,7 @@
         "explanation": "The factor is 1.1³ = 1.331. The increase is 1.331 − 1 = 0.331, or 33.1%."
       },
       "specific": {
+        "practicePair": "286-293",
         "wrong": 10,
         "title": "Apply growth to the new amount",
         "teacher": "Adding 5% and 5% gives 10%. Ask which amount the student used for the second increase.",
@@ -2382,6 +2387,7 @@
       "source": "Integrated Math 1, Lesson 10.3",
       "skillId": "math.us-hs.skill.find-the-length-of-a-segment-by-reading-coordinates-from-a-n",
       "step": {
+        "practicePair": "436-437",
         "prompt": "A point has x-coordinate −7. Another has x-coordinate 5. What is their horizontal separation in units?",
         "answer": 12,
         "hint": "Count the distance to zero and then from zero.",
@@ -2394,6 +2400,7 @@
         "explanation": "The changes are −9 and 12. The distance is √(81 + 144) = 15 km."
       },
       "specific": {
+        "practicePair": "436-437",
         "wrong": 14,
         "title": "Find the straight distance",
         "teacher": "Adding the horizontal and vertical distances gives 8 + 6 = 14. Ask the student to draw the straight path across the right triangle.",
@@ -2783,6 +2790,7 @@
       "source": "Integrated Math 1, Lesson 10.3",
       "skillId": "math.us-hs.skill.use-congruent-subsegments-equal-spacing-or-a-midpoint-to-determine-segment-measures",
       "step": {
+        "practicePair": "464-463",
         "prompt": "Two neighboring marks on a tape are 0.5 cm apart. How far in centimeters is the midpoint from either mark?",
         "answer": 0.25,
         "hint": "Divide the gap into two equal lengths.",
@@ -3316,6 +3324,7 @@
       "source": "Integrated Math 1, Lesson 11.4",
       "skillId": "math.us-hs.skill.apply-reflections-translations-and-rotations-to-figures-on-t",
       "step": {
+        "practicePair": "493-492",
         "prompt": "A translation sends (5, 4) to (−1, 7). Find the signed horizontal change.",
         "answer": -6,
         "hint": "Use final x minus initial x.",

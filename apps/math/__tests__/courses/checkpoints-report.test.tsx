@@ -311,7 +311,7 @@ it.each(["im1", "im2"] as const)(
       });
       view.unmount();
     }
-    expect([reviews, keys]).toEqual(course === "im1" ? [186, 14] : [200, 8]);
+    expect([reviews, keys]).toEqual(course === "im1" ? [186, 23] : [200, 9]);
   },
 );
 

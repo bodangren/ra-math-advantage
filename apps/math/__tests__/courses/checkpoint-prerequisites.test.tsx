@@ -58,6 +58,7 @@ it.each([
   ["im1", "1.5", "3", 4, 10],
   ["im1", "2.3", "10", 15, 17],
   ["im1", "3.2", "4", 4, 32],
+  ["im1", "8.4", "10", 286, 293],
   ["im2", "4.6", "20", 578, 579],
   ["im2", "7.6", "0.7", 1012, 630],
   ["im2", "9.4", "3", 230, 655],
@@ -84,10 +85,12 @@ it.each([
 );
 
 it.each([
+  ["im1", "5.6", "35", 158, 164, "Integrated Math 1, Lesson 2.3"],
   ["im1", "6.1", "6", 173, 172, "This lesson"],
   ["im1", "7.1", "5", 230, 237, "This lesson"],
   ["im1", "7.4", "2", 255, 256, "This lesson"],
   ["im1", "9.7", "22.5", 399, 405, "Integrated Math 1, Lesson 1.6"],
+  ["im1", "10.4", "14", 436, 437, "This lesson"],
   ["im1", "11.7", "0.1", 464, 463, "This lesson"],
   ["im1", "13.2", "7", 493, 492, "Integrated Math 1, Lesson 11.4"],
   ["im2", "7.7", "0.3", 634, 631, "This lesson"],
@@ -131,9 +134,16 @@ it.each([
 );
 
 it.each([
+  ["im1", "1.5", "-13", "4-10", "Integrated Math 1, Lesson 1.2"],
+  ["im1", "2.3", "5.8", "15-17", "This lesson"],
+  ["im1", "3.2", "-4", "4-32", "Integrated Math 1, Lesson 1.2"],
   ["im1", "5.3", "12", "107-132", "Integrated Math 1, Lesson 4.2"],
   ["im1", "9.7", "18", "399-405", "Integrated Math 1, Lesson 1.6"],
+  ["im1", "10.4", "8", "436-437", "Integrated Math 1, Lesson 10.3"],
+  ["im1", "11.7", "0.005", "464-463", "Integrated Math 1, Lesson 10.3"],
+  ["im1", "13.2", "-2", "493-492", "Integrated Math 1, Lesson 11.4"],
   ["im1", "14.3", "8", "512-511", "Integrated Math 1, Lesson 14.1"],
+  ["im2", "7.6", "0.5", "1012-630", "Integrated Math 2, Lesson 7.2"],
   ["im2", "7.7", "0.4", "634-631", "Integrated Math 1, Lesson 9.7"],
   ["im2", "11.2", "3", "954-960", "Entry skill"],
 ] as const)(
@@ -164,7 +174,7 @@ it.each([
 );
 
 it.each([
-  ["im1", "1.5", "999"],
+  ["im1", "2.4", "999"],
   ["im1", "5.3", "15"],
   ["im1", "9.4", "9"],
   ["im1", "14.3", "12"],
