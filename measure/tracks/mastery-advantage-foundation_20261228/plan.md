@@ -61,18 +61,28 @@ Thus the app checks each part and records it as evidence. It gives no exercise s
 - [x] Task 1.2: Calculate the time for each course. See [section 6 of the rules](./rules.md). Task 7.2 measures the real time.
   - **Result:** a table gives objectives × answers × minutes, plus reviews, against class and home time. If a course does not fit, change the rule here and not in a later phase. Test one review schedule for each skill, with changing question types, against one schedule for each type.
   - **Files:** the table goes in this track folder.
-- [ ] Task 1.3: Write the 12 student scenarios as tests.
-  - **Result:** scenarios 1 to 10 fail for the reason in the report. Scenario 11 fails when links are approved. Scenario 12 passes. Put the failing tests in with the phase that repairs them, so that the main branch stays green.
+- [x] Task 1.3: Write the 12 student scenarios as tests.
+  - **Result:** each scenario of [spec.md](./spec.md) runs through the real server functions with a constructed student. A scenario that fails today has the mark `it.fails` and its reason (RC number). The main branch stays green. The phase that repairs a scenario removes its mark.
+  - **Before the work (rule 1):** the path is `submitActivity` → `processSubmissionSrs` → `getStudentKnowledgeState`, the daily queue, and the teacher and parent reports. Example (scenario 2): Ana gets the same three correct answers on days 0, 0, 0. Ben gets them on days 0, 7, 14. Today Ana is "mastered" and Ben is "struggling". The required result is equal proficiency.
+  - **Limit of the mark:** `it.fails` also passes if the setup is broken. Thus each scenario proves its setup and today's wrong result in a normal test. The test with the mark holds only the required result.
   - **Files:** `apps/math/__tests__/mastery/`.
+  - **Result on 28 December:** 46 tests: 24 pass and 22 have the mark. Without the marks, all 22 fail at the required result and none in the setup. A second agent found that eight marked tests could pass after a wrong repair or fail after a correct one. These are corrected.
+  - **New facts:**
+    - A new student sees 105 "ready" skills in IM1 and 131 in IM2. In IM3 and AP Precalculus the student sees no skill at all.
+    - The due review of a lesson skill is missing for two reasons: the queue rejects lesson exercises, and the review policy uses standard codes while the cards use skill IDs. Both need repair in Phase 5.
+    - Daily Practice offers new work only after a teacher confirmation. For IM3, the function that saves it stops with `unpublished_curriculum`.
+    - An answer that reports a hint makes a review. The lesson form has no hint control, so only a direct submission does this today. Task 4.1 must correct it.
+  - **Before you remove a mark:** scenarios 2 and 4 need more answers, because 12 results are necessary under the new rules. The comments in the tests say this.
 - [ ] Task 1.4: Measure — User Manual Verification: Rules.
 
 ## Phase 2: Graph (RC1, RC2, RC3)
 
 Tasks 2.1 and 2.2 can run together. They cover all four courses. The entry units have no priority over their prerequisites.
 
-- [ ] Task 2.1: List the necessary operations for all 1,012 skills.
+- [~] Task 2.1: List the necessary operations for all 1,012 skills.
   - Solve a real class question for each skill. Name each operation and the skill that supplies it. A second solver works without seeing the first list.
   - Start from the [247 new proposals](./proposed-links/): 218 hard links, 12 choices of method and 17 missing skills. None is approved. I disputed 3 of the 18 hard links that I read.
+  - **Before the work (rule 1):** two solvers get the same 59 to 70 skills, the skill list and the class material. They do not get the present links, the proposals or the other list. A program compares the lists and keeps each disagreement. Example: for "solve x² + 5x + 6 = 0 by factoring", both must name "factor a trinomial" at the step (x + 2)(x + 3). If only one names "zero product property", that is a disagreement for Daniel.
   - Add skills for operations that have none, only if a student error there needs its own repair.
   - **Result:** each skill has the state "examined" or "not examined". Each link has the question and the step that uses it. There are no cycles. No skill depends on a later lesson without a recorded reason. A new random sample of 50 skills finds no more than one missing link for each 20 operations.
   - **Files:** the graph source in `../mastery-advantage/math/us-hs/`.
