@@ -116,6 +116,7 @@ export function Diagram({
           stroke="currentColor"
           strokeDasharray="5 4"
           strokeWidth="2"
+          fill="none"
         />
       )}
       {kind === "histogram"
