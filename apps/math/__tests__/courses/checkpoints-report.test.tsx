@@ -88,3 +88,149 @@ it.each([
     expect(screen.getByText(/Teacher review · Keep private/)).toBeVisible();
   },
 );
+
+const student = { studentId: "private-id", displayName: "Pat Lee", username: "private-alias" };
+const filter = { unit: "7", classId: "A", q: "Pat Lee" };
+const report = (course: string, studentId?: string) =>
+  Checkpoints({
+    params: Promise.resolve({ course }),
+    searchParams: Promise.resolve({ ...filter, studentId }),
+  });
+const at = Date.parse("2026-03-05T10:00:00.000Z");
+const first = { at, result: "correct", step: [], retry: [] };
+function records(history?: unknown[]) {
+  return {
+    classes: [{ id: "A", name: "Geometry" }],
+    rows: [{ ...student, results: ["recovered", "open"], history }],
+    lessons: [
+      { id: "one", title: "Expressions", number: 6, standards: ["HSA-CED.A.1"] },
+      { id: "two", title: "Quadratics", number: 7, standards: [] },
+    ],
+  };
+}
+
+it("requests course history only for a selected learner and preserves the roster and module", async () => {
+  query.mockResolvedValue(records());
+  const view = render(await report("im2"));
+  expect(query.mock.lastCall?.[1]).not.toHaveProperty("studentId");
+  const link = screen.getByRole("link", { name: /Pat Lee/ });
+  const url = new URL(link.getAttribute("href")!, "https://example.org");
+  expect(url.pathname).toBe("/teacher/im2/checkpoints");
+  expect(Object.fromEntries(url.searchParams)).toEqual({ ...filter, studentId: student.studentId });
+  query.mockResolvedValue(records([[first], []]));
+  view.rerender(await report("im2", student.studentId));
+  expect(query).toHaveBeenLastCalledWith(
+    "report",
+    expect.objectContaining({
+      studentId: student.studentId,
+      courseKey: "im2",
+      unitNumber: 7,
+      classId: "A",
+      q: "Pat Lee",
+    }),
+  );
+  expect(screen.getByRole("link", { name: "Back to checkpoint results" })).toHaveAttribute(
+    "href",
+    "/teacher/im2/checkpoints?unit=7&classId=A&q=Pat+Lee",
+  );
+  const next = new URL(screen.getByRole("link", { name: "8" }).getAttribute("href")!, url);
+  expect(Object.fromEntries(next.searchParams)).toEqual({
+    ...filter,
+    unit: "8",
+    studentId: student.studentId,
+  });
+  expect(screen.getByText(/course-wide/i)).toBeVisible();
+  expect(screen.getByText(/No attempts/)).toBeVisible();
+});
+
+it.each(["im1", "im2"])(
+  "exports only dated %s checkpoints and follow-ups grouped by lesson",
+  async (course) => {
+    const one = course === "im1";
+    const answer = (seconds: number, correct: boolean) => ({ at: at + seconds * 1000, correct });
+    query.mockResolvedValue(
+      records([
+        [
+          {
+            at,
+            result: one ? "specific" : "product",
+            step: [answer(1, false), answer(2, true)],
+            retry: [answer(3, false), answer(4, false)],
+          },
+          { ...first, at: at + 5000 },
+        ],
+        [
+          {
+            ...first,
+            at: at + 6000,
+            result: "general",
+            step: [answer(7, true)],
+            retry: [answer(8, true)],
+          },
+          { ...first, at: at + 9000, result: "specific", step: [answer(10, false)] },
+        ],
+      ]),
+    );
+    const { container } = render(await report(course, student.studentId));
+    const iso = (seconds: number) => new Date(at + seconds * 1000).toISOString();
+    const key = course.toUpperCase();
+    const rows = [
+      [
+        key,
+        iso(0),
+        "module-7-lesson-6",
+        1,
+        ...(one ? ["specific"] : [0, "product"]),
+        "assisted",
+        "solution",
+        iso(1) + "," + iso(2),
+        iso(3) + "," + iso(4),
+      ],
+      [key, iso(5), "module-7-lesson-6", 2, ...(one ? ["correct", "none", "none"] : [1])],
+      [
+        key,
+        iso(6),
+        "module-7-lesson-7",
+        1,
+        ...(one ? [] : [0]),
+        "general",
+        "correct",
+        "correct",
+        iso(7),
+        iso(8),
+      ],
+      [
+        key,
+        iso(9),
+        "module-7-lesson-7",
+        2,
+        ...(one ? [] : [0]),
+        "specific",
+        "hint",
+        "none",
+        iso(10),
+        "-",
+      ],
+    ].map((row) => row.join("\t"));
+    expect(screen.getByLabelText(one ? "IM1 practice rows" : "IM2 checkpoint rows")).toHaveValue(
+      rows.join("\n"),
+    );
+    expect(Array.from(container.querySelectorAll("time"), (t) => t.dateTime)).toEqual(
+      Array.from({ length: 11 }, (_, i) => iso(i)),
+    );
+  },
+);
+
+it("keeps incomplete histories out of the export and distinguishes unanswered lessons", async () => {
+  query.mockResolvedValue(records([[first], null]));
+  const view = render(await report("im1", student.studentId));
+  expect(screen.getByRole("alert")).toHaveTextContent(/incomplete/i);
+  expect(view.container.querySelector("textarea")).toBeNull();
+  query.mockResolvedValue(records([[], []]));
+  view.rerender(await report("im1", student.studentId));
+  expect(screen.queryByRole("alert")).toBeNull();
+  expect(view.container.querySelector("textarea")).toBeNull();
+  query.mockResolvedValue(records([[first], []]));
+  view.rerender(await report("im1", "different"));
+  expect(view.container.querySelector("textarea")).toBeNull();
+});
