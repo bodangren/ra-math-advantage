@@ -33088,10 +33088,10 @@
           "Review row": "840",
           "First lesson": "IM3.9.2",
           "Skill": "9e: Find values of trigonometric functions by using reference angles",
-          "Proposed decision": "Check method or prior skill",
+          "Proposed decision": "Required operation",
           "Diagnostic check": "Ask for the acute reference angle before the sign.",
-          "Reason or limit": "Check magnitude independently of the quadrant.",
-          "Required operation rows": "",
+          "Reason or limit": "Examples 6, 10 and 11 require the acute reference angle. A correct cosine alone does not show this step. Check the magnitude and sign separately.",
+          "Required operation rows": "1005",
           "Cross-course credit check": "",
           "IM3 placement evidence to review": "",
           "Component rows": "",
@@ -33107,10 +33107,10 @@
           "Review status": "draft",
           "All lessons and evidence status": "IM3.9.2 direct",
           "Objectives": "IM3-M09-O03",
-          "Hard prerequisites": "",
+          "Hard prerequisites": "math.us-hs.skill.find-a-reference-angle",
           "Soft prerequisites": "",
           "Reviewed skill support": "",
-          "Draft skill support": "math.us-hs.skill.find-a-reference-angle",
+          "Draft skill support": "",
           "Earlier hard prerequisites beyond one step": "",
           "Support first taught later": "",
           "IM3 Independent examples": "IM3 9.2-6 | IM3 9.2-10 | IM3 9.2-11",
@@ -80494,6 +80494,7 @@
       [311, 831, 1, "draft", "IM3 8.3 · Find the mean and spread of book counts"],
       [356, 831, 1, "draft", "IM3 8.3 · Compare population standard deviations"],
       [577, 838, 1, "draft", "IM3 9.2 · Six trigonometric ratios"],
+      [1005, 840, 1, "draft", "IM3 9.2 · Find the reference angle before choosing the sign"],
       [745, 860, 1, "draft", "APPC 1.2 · Average rate of change"],
       [859, 862, 1, "reviewed", "APPC 1.2 · Rank local slopes on a graph"],
       [853, 866, 1, "draft", "APPC 1.4 · Read the sign before describing the trend"],
@@ -88625,8 +88626,8 @@
       [
         1005,
         840,
-        "support",
-        "Check the reference angle before checking the quadrant sign. Exact unit circle coordinates also give the value.",
+        "required",
+        "Check the acute angle to the nearer half of the x-axis. These tasks ask for the angle and the value. If only the sign is wrong, check the quadrant and the sign of the horizontal coordinate.",
       ],
       [
         725,
@@ -100800,6 +100801,17 @@
         "Triangle RST has a right angle at S. RS = 20, ST = 21 and RT = 29. Find sin R, cos R and tan R. Explain how to find tan T.",
         "ST is opposite R. The adjacent leg is RS. Thus sin R = 21/29, cos R = 20/29 and tan R = 21/20. For T the legs exchange roles. Thus tan T = 20/21.",
       ],
+      "1005>840": [
+        "Find the reference angle before choosing the sign",
+        "A ray in standard position turns through 155°. Find its reference angle.",
+        [
+          "The ray lies in quadrant II, between 90° and 180°.",
+          "The nearer half of the x-axis is the negative half. Measure the angle from 180°.",
+          "Subtract 155° from 180°. The reference angle is 25°.",
+        ],
+        "A ray in standard position turns through 322°. Identify the quadrant and the nearer half of the x-axis. Find the reference angle.",
+        "The ray lies in quadrant IV. The positive half of the x-axis is nearer. The reference angle is 360° − 322° = 38°.",
+      ],
       "70>891": [
         "Find the signed change",
         "A sequence starts at 12 and continues with 8, 4 and 0. Find the common difference.",
@@ -101268,7 +101280,7 @@
         (independent ? source + " independent skill checks" : tabs[mode]) +
         "</h2>" +
         (prerequisites
-          ? "<p>The candidate has 138 prerequisites for 120 target skills. The report covers 287 optional supports and 13 AP method checks. Two methods also appear as supports. Use a method check only if it matches the student’s work. A reviewed link can connect draft skills. Check each skill separately. Weight 0.5 marks a weaker link. A lesson can cover only part of a skill. No link here can block a student or grant credit.</p>" +
+          ? "<p>The candidate has 139 prerequisites for 121 target skills. The report covers 286 optional supports and 13 AP method checks. Two methods also appear as supports. Use a method check only if it matches the student’s work. A reviewed link can connect draft skills. Check each skill separately. Weight 0.5 marks a weaker link. A lesson can cover only part of a skill. No link here can block a student or grant credit.</p>" +
             draftPrerequisites()
           : "") +
         (independent

@@ -91,6 +91,7 @@ describe("middleware", () => {
     ["im2/prerequisites", "pair=230-655"],
     ["im3/prerequisites", question + "&pair=681-786"],
     ["im3/prerequisites", "pair=49-741"],
+    ["im3/prerequisites", "pair=1005-840&review=11"],
     ["im3/prerequisites", question],
     ["im3/practice/skills", question],
     ["im3/practice/skills", "topics=1"],

@@ -1,5 +1,5 @@
 import { practiceOrigin } from "@/lib/precalc/practice/dashboard-checks";
-import { studentPrerequisitePath } from "@/lib/courses/prerequisites";
+import { referenceAngleReview, studentPrerequisitePath } from "@/lib/courses/prerequisites";
 import { teacherPreviewPath } from "@/lib/student/navigation";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
@@ -72,6 +72,8 @@ export async function middleware(request: NextRequest) {
           query = "?skill=" + skill + "&form=" + form;
         if (practice && pair && /^[1-9]\d{0,3}-[1-9]\d{0,3}$/.test(pair)) {
           query += (query ? "&" : "?") + "pair=" + pair;
+          const review = course === "im3" && referenceAngleReview(pair, single("review"));
+          if (review) query += "&review=" + review;
           if (course === "precalc" && from && /^[1-9]\d{0,3}$/.test(from)) query += "&from=" + from;
         }
       }

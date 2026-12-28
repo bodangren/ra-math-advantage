@@ -402,8 +402,8 @@ test("offer each graph support once with its review status and no placement weig
     };
   });
   assert.equal(result.warnings, 17);
-  assert.equal(result.expected.length, 287);
-  assert.equal(result.actual.length, 287);
+  assert.equal(result.expected.length, 286);
+  assert.equal(result.actual.length, 286);
   assert.deepEqual(result.actual, result.expected);
   assert.equal(result.pairs.length, 436);
   assert.ok(result.pairs.includes("1012>630"));
@@ -438,15 +438,15 @@ test("review all draft prerequisites by target course and open only the selected
   await page.getByRole("button", { name: "Prerequisites", exact: true }).click();
   const menu = page.locator("#draft-links");
   assert.equal(await menu.count(), 1);
-  assert.match(await menu.locator(":scope > summary").innerText(), /111/);
+  assert.match(await menu.locator(":scope > summary").innerText(), /112/);
   await menu.locator(":scope > summary").click();
   const pairs = await page.evaluate(() => {
     const course = id => db.skills[id - 1]["First lesson"].split(".")[0];
     return prerequisiteLinks.filter(row => row[3] === "draft").map(([a, b,,,practice]) =>
       [course(b), course(a) !== course(b), "#prerequisites-" + b + "-" + a, practice]);
   });
-  assert.equal(pairs.length, 111);
-  for (const [name, total, cross] of [["IM1",52,0],["IM2",22,9],["IM3",24,20],["APPC",13,11]]) {
+  assert.equal(pairs.length, 112);
+  for (const [name, total, cross] of [["IM1",52,0],["IM2",22,9],["IM3",25,20],["APPC",13,11]]) {
     const group = menu.locator("details").filter({ has: page.locator("summary", { hasText: name }) });
     await group.locator("summary").click();
     const links = await group.locator("a").evaluateAll(items => items.map(a =>
@@ -631,7 +631,7 @@ test("show the candidate prerequisite and a separate return task without grantin
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     }
   }
-  assert.deepEqual([draft, reviewed, soft, support], [111, 27, 4, 287]);
+  assert.deepEqual([draft, reviewed, soft, support], [112, 27, 4, 286]);
   assert.match(questions.get("935"), /v − u.*2u.*dot product/);
   assert.match(questions.get("805>803"), /change of base.*log₆\(11\)/i);
   assert.equal(method, 13);
@@ -946,7 +946,7 @@ test("show the reason for every conditional check without treating methods as pr
       (r["Conditional check rows"].match(/\d+/g) ?? []).map((id) => id + ">" + r["Review row"]),
     );
     const optional = supportLinks.map(([from, to]) => from + ">" + to).sort();
-    if (!["8>954", "19>960", "221>656", "486>488", "52>49", "52>50", "927>928", "935>965", "935>966", "937>939", "938>968", "943>946","32>969","797>970","805>971","23>972","816>973","494>974","23>975","841>976","637>1011","652>1011","1011>784","638>784","1011>887","1006>845","845>917","974>1003","975>1004","974>1005","41>1006","1003>1007","1006>1008","1008>1009","578>1010","725>839","1005>840","1008>844","1009>845","1005>851","1005>913","1006>915","1008>916","1009>917","846>918","847>922",
+    if (!["8>954", "19>960", "221>656", "486>488", "52>49", "52>50", "927>928", "935>965", "935>966", "937>939", "938>968", "943>946","32>969","797>970","805>971","23>972","816>973","494>974","23>975","841>976","637>1011","652>1011","1011>784","638>784","1011>887","1006>845","845>917","974>1003","975>1004","974>1005","41>1006","1003>1007","1006>1008","1008>1009","578>1010","725>839","1008>844","1009>845","1005>851","1005>913","1006>915","1008>916","1009>917","846>918","847>922",
       "27>29", "512>542", "449>546", "546>552", "311>554", "506>561", "559>562", "23>564", "588>591", "451>604", "456>613", "606>615", "27>636", "8>649", "21>653", "4>661", "690>691", "690>692", "37>703", "37>704", "700>704", "15>706", "4>714", "246>716", "32>721", "32>724", "15>705", "32>780"].every((pair) => optional.includes(pair)))
       throw Error("Unexpected support decisions");
     const found = methodChecks.map(([from, to, kind, note]) => {
@@ -976,6 +976,7 @@ test("show the reason for every conditional check without treating methods as pr
     [954, 8, "support"],
     [825, 345, "required"],
     [860, 745, "required"],
+    [840, 1005, "required"],
   ]) {
     await page.fill("#search", String(target));
     await page.locator("#list summary").click();
@@ -4456,7 +4457,7 @@ test("check each operation on fresh within-course problems before inferring an e
     );
     return { entry: entryTasks, tasks: prerequisiteTasks, local, independent: independentQuestions };
   });
-  assert.equal(local.length, 71);
+  assert.equal(local.length, 72);
   for (const [s, d] of local) {
     const earlier = tasks[s].slice(0, 2);
     const retry = independent[d]?.[1] ?? tasks[d].slice(-2);
@@ -4533,7 +4534,7 @@ test("show the student practice title for the selected prerequisite only", async
   const links = await page.evaluate(() => prerequisiteLinks.map(([s, d]) => [
     s, d, db.skills[d - 1]["First lesson"], db.skills[s - 1]["All lessons and evidence status"]
   ]));
-  assert.equal(links.length, 138);
+  assert.equal(links.length, 139);
   const seen = new Set();
   for (const [s, d, first, placements] of links) {
     const lesson = s === 246 && d === 655 ? "IM2.9.5" :
@@ -11442,8 +11443,9 @@ test("offer independent work when no earlier lesson or prior course covers the f
     [218,658], [205,667], [8,690], [638,740], [708,755], [714,756], [32,774], [780,782],
     [675,783], [32,814], [868,878], [70,891], [141,898], [942,919], [32,983], [753,872],
   ].sort((a,b) => a[1]-b[1]));
-  assert.deepEqual(totals,{draft:{course:14,same:37,partial:11},reviewed:{course:2,same:7,partial:6}});
-  assert.equal(checks.size,56);
+  assert.deepEqual(totals,{draft:{course:14,same:38,partial:11},reviewed:{course:2,same:7,partial:6}});
+  assert.equal(checks.size,57);
+  assert.equal(checks.get(1005),"#entry-1005");
   for (const [a,hash] of checks) {
     await page.goto(url + hash);
     await page.reload();
@@ -13654,6 +13656,31 @@ test("open only earlier direct lessons for all 44 cross-course prerequisites", a
   assert.equal(opened,30);
 });
 
+test("check the reference angle only on the IM3 task that asks for it", async t => {
+  const page = await comparisonPage(t);
+  const graph = await page.evaluate(() => ({
+    links: checkLinks.filter(([a]) => a === 1005).map(row => row.slice(0, 4)),
+    target: db.skills[839],
+    earlier: db.skills[1004],
+  }));
+  assert.deepEqual(graph.links, [[1005, 840, 1, "draft"], [1005, 851, null, "draft"], [1005, 913, null, "draft"]]);
+  assert.equal(graph.target["Hard prerequisites"], graph.earlier["Skill ID"]);
+  assert.equal(graph.earlier["Direct Common Core"], "");
+  assert.equal(graph.earlier["Component Common Core"], "F-TF.A.3");
+  await page.getByRole("button", { name: "Prerequisites", exact: true }).click();
+  await page.selectOption("#target", "840");
+  await page.selectOption("#component", "entry");
+  assert.equal(await page.locator("[data-check]").count(), 0);
+  assert.match(await page.innerText("#return"), /240°/);
+  await page.selectOption("#component", "1005");
+  assert.match(await page.innerText("#relation"), /1005 → 840.*Draft.*Weight 1/);
+  assert.match(await page.innerText("[data-check]"), /248°/);
+  assert.match(await page.innerText("#return"), /−5π\/6/);
+  await page.selectOption("#component", "confirm");
+  assert.match(await page.innerText("#return"), /23π\/4/);
+  assert.equal(await page.locator(".key:visible").count(), 0);
+});
+
 test("offer instruction for every prerequisite and keep optional support separate", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
@@ -13664,13 +13691,13 @@ test("offer instruction for every prerequisite and keep optional support separat
     const extra = checkLinks.filter(([a,b,w]) => w === null && !keys.includes(a + ">" + b) && teachingLink(a,b));
     return { links:keys, examples:Object.keys(workedSteps), prompts:Object.values(workedSteps).flatMap(x => [x[1],x[3]]), extra };
   });
-  assert.equal(links.length,138);
+  assert.equal(links.length,139);
   assert.deepEqual(extra,[]);
   assert.deepEqual(examples.sort(),links.sort());
-  assert.equal(new Set(prompts).size,276);
+  assert.equal(new Set(prompts).size,278);
 });
 
-test("teach the missed operation on all 138 prerequisite links with or without earlier records", async (t) => {
+test("teach the missed operation on all 139 prerequisite links with or without earlier records", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 375, height: 820 } });
@@ -13756,7 +13783,7 @@ test("teach the missed operation on all 138 prerequisite links with or without e
     "750>754": [/difference of squares.*i²/is, /9i.*\(x − 9i\)\(x \+ 9i\).*−9i/],
     "750>755": [/principal square root.*both signs/is, /2i√5.*7 ± 2i√5.*−20/],
     "750>757": [/discriminant.*denominator/is, /6i√2.*\(−5 ± 3i√2\)\/7/],
-    "753>760": [/zero.*boundary.*once/is, /−2.*7.*positive.*two boundaries/i],
+    "753>760": [/zero.*boundary.*once/is, /repeated factor gives −2.*linear factor gives 7.*positive.*Neither zero.*strict/i],
     "753>771": [/each factor.*multiplicity/is, /−8.*multiplicity 2.*0.*multiplicity 3.*3\/4.*multiplicity 1/i],
     "767>819": [/leading terms.*subtract.*remainder/is, /3x \+ 11.*remainder.*14.*y = 3x \+ 11/i],
     "859>862": [/tangent.*horizontal change.*negative/is, /−5\/3.*−1\/4.*A.*B.*C/],
@@ -13800,6 +13827,7 @@ test("teach the missed operation on all 138 prerequisite links with or without e
     "347>825": [/population.*selection/is, /walk.*cycling.*random/i],
     "311>831": [/repeated.*each/is, /42.*6.*7.*−3/],
     "356>831": [/squared.*population/is, /80.*4.*√20.*3.*√\(80\/3\)/],
+    "1005>840": [/quadrant II.*180°.*25°/is, /quadrant IV.*positive.*360° − 322° = 38°/is],
     "577>838": [/hypotenuse.*opposite/is, /21\/29.*20\/29.*21\/20.*20\/21/],
     "70>891": [/later term/i, /−6.*−13/],
     "218>658": [/boundary/i, /10.*strict/i],
@@ -13819,7 +13847,7 @@ test("teach the missed operation on all 138 prerequisite links with or without e
   };
   const questions = new Set();
   const lesson = page.locator('#relation a[href^="#teach-"]');
-  assert.equal(pairs.length,138);
+  assert.equal(pairs.length,139);
   assert.equal(Object.keys(cases).length,pairs.length);
   for (const [a,b] of pairs) {
     await page.selectOption("#target", String(b));
@@ -13861,7 +13889,7 @@ test("teach the missed operation on all 138 prerequisite links with or without e
     await copy.close();
     assert.equal(await page.innerText("#sheet"),original);
   }
-  assert.equal(questions.size,138);
+  assert.equal(questions.size,139);
   await page.goto(url + "?invalid#teach-814-70");
   assert.equal(await page.locator("#guided-question").count(),0);
 });
@@ -13884,6 +13912,7 @@ test("teach only the matching operation from an IM3 missed step", async (t) => {
     [["8.3-3"], ["independent-8-class1-standard-deviation","independent-8-class2-standard-deviation"], 356, 831],
     [["9.2-1","9.2-8"], ["graphSine","graphCosineFromLengths","graphTangentFromLengths"], 577, 838],
     [["9.2-2"], ["graphCosineFromRatio","graphTangentFromRatio"], 577, 838],
+    [["9.2-6","9.2-10","9.2-11"], ["reference-angle"], 1005, 840],
     [["1.5-8","1.5-15","1.5-16"], ["constant"], 708, 755],
     [["1.6-4","1.6-10","1.6-11"], ["discriminant","realCount"], 714, 756],
     [["3.4-1","3.4-4"], ["fnInput","fnDirect"], 32, 774],
@@ -13912,6 +13941,7 @@ test("teach only the matching operation from an IM3 missed step", async (t) => {
   }
   for (const id of ["2.2-5.polyPlot","2.4-2.first-row","2.4-2.first-term","4.2-5.fnConclusion",
     "8.3-3.independent-8-higher-mean","9.2-2.graphCosecantFromRatio",
+    "9.2-6.trig-value","9.2-10.trig-value","9.2-11.trig-value",
     "1.5-8.balance","3.4-1.fnCoefficients","3.4-2.fnYear","4.3-5.fnRoot",
     "4.3-6.fnNegativeDomain","4.3-9.fnReciprocal","7.3-3.graphCostTable"]) {
     await page.goto(url + "?other=" + id + "#im3-step-" + id);

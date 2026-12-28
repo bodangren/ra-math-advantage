@@ -240,6 +240,43 @@ const surveyWording = {
   },
 };
 
+const cosineSign = {
+  earlierLesson: "This lesson, the sign of the cosine",
+  step: {
+    prompt: "An angle has its terminal ray in quadrant III. What is the sign of its cosine?",
+    choices: ["Positive", "Zero", "Negative"],
+    answer: "Negative",
+    explanation:
+      "In quadrant III the x-coordinate is negative. Divide it by the positive radius to get a negative cosine.",
+  },
+  retry: {
+    prompt:
+      "The terminal ray of an angle in standard position passes through (7, −24). What is the sign of the cosine?",
+    choices: ["Negative", "Positive", "Zero"],
+    answer: "Positive",
+    explanation:
+      "The x-coordinate is 7 and the radius is 25. The cosine is 7/25, which is positive.",
+  },
+};
+
+const cosineMagnitude = {
+  earlierLesson: "This lesson, the magnitude of the cosine",
+  step: {
+    prompt: "An angle has a reference angle of 45°. Find the magnitude of its cosine.",
+    choices: ["√2/2", "1/2", "1"],
+    answer: "√2/2",
+    explanation:
+      "Use a right triangle with two legs of length 1. The hypotenuse is √2. Divide the adjacent leg by the hypotenuse to get 1/√2 = √2/2.",
+  },
+  retry: {
+    prompt: "An angle has a reference angle of π/6 radians. Find the magnitude of its cosine.",
+    choices: ["1/2", "√3/3", "√3/2"],
+    answer: "√3/2",
+    explanation:
+      "The reference angle is 30°. In a 30°–60°–90° triangle with hypotenuse 2, the adjacent leg has length √3. The ratio is √3/2.",
+  },
+};
+
 const reciprocalRatios = {
   earlierLesson: "This lesson, reciprocal trigonometric ratios",
   step: {
@@ -1714,6 +1751,71 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
         choicePractice: { "45/53, 28/53, 45/28, 53/28, 53/45, 28/45": reciprocalRatios },
         explanation:
           "KL = √(28² + 45²) = 53. For K, JL is opposite and JK is adjacent. Use 45/53, 28/53 and 45/28. Their reciprocals are 53/45, 53/28 and 28/45.",
+      },
+    },
+    {
+      examples: [6, 10, 11],
+      title: "Find the reference angle before choosing the sign",
+      earlierLesson: "Integrated Math 3, Lesson 9.2",
+      entry: {
+        prompt:
+          "For 17π/6 radians, find the reference angle and the exact cosine of the original angle.",
+        choices: ["π/3 and −√3/2", "π/6 and √3/2", "π/6 and −√3/2", "π/6 and −1/2"],
+        answer: "π/6 and −√3/2",
+        choiceChecks: {
+          "π/3 and −√3/2":
+            "Subtract one full turn. How far is the terminal ray from the nearer half of the x-axis?",
+          "π/6 and √3/2":
+            "Is the x-coordinate of the point on the unit circle positive or negative?",
+          "π/6 and −1/2": "Which leg of the reference triangle lies next to the reference angle?",
+        },
+        choicePractice: {
+          "π/6 and √3/2": cosineSign,
+          "π/6 and −1/2": cosineMagnitude,
+        },
+        explanation:
+          "Subtract 2π to get 5π/6 in quadrant II. The reference angle is π − 5π/6 = π/6. The cosine has magnitude √3/2. The x-coordinate is negative, so the cosine is −√3/2.",
+      },
+      step: {
+        prompt: "Find the reference angle for 221°.",
+        choices: ["49°", "41°", "139°"],
+        answer: "41°",
+        explanation:
+          "The ray lies in quadrant III. Measure from the negative x-axis to get 221° − 180° = 41°.",
+      },
+      retry: {
+        prompt: "Find the reference angle for 9π/5 radians.",
+        choices: ["π/5", "4π/5", "3π/10"],
+        answer: "π/5",
+        explanation:
+          "The ray lies in quadrant IV. Measure from the positive x-axis to get 2π − 9π/5 = π/5.",
+      },
+      returnTask: {
+        prompt:
+          "For −2π/3 radians, find the reference angle and the exact cosine of the original angle.",
+        choices: ["π/3 and −1/2", "π/6 and −1/2", "π/3 and −√3/2", "π/3 and 1/2"],
+        answer: "π/3 and −1/2",
+        choiceChecks: {
+          "π/6 and −1/2":
+            "Add one full turn. What angle separates the terminal ray from the negative x-axis?",
+          "π/3 and −√3/2":
+            "In a right triangle with a 60° angle, which leg gives the magnitude of the cosine when you divide by the hypotenuse?",
+          "π/3 and 1/2": "Does the terminal ray point to the left or right of the y-axis?",
+        },
+        choicePractice: {
+          "π/3 and −√3/2": cosineMagnitude,
+          "π/3 and 1/2": cosineSign,
+        },
+        explanation:
+          "Add 2π to get 4π/3 in quadrant III. The reference angle is 4π/3 − π = π/3. The cosine has magnitude 1/2. The x-coordinate is negative, so the cosine is −1/2.",
+      },
+      confirmation: {
+        prompt:
+          "For 11π/3 radians, find the reference angle and the exact cosine of the original angle.",
+        choices: ["π/3 and −1/2", "π/6 and 1/2", "π/3 and √3/2", "π/3 and 1/2"],
+        answer: "π/3 and 1/2",
+        explanation:
+          "Subtract 2π to get 5π/3 in quadrant IV. The reference angle is 2π − 5π/3 = π/3. The x-coordinate is positive, so the cosine is 1/2.",
       },
     },
   ],

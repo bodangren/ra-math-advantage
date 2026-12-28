@@ -10,7 +10,7 @@ import { requireCourse, type CourseParams } from "@/lib/courses/access";
 import { enrolledCourses } from "@/lib/courses/catalog";
 import { im3PracticeOrigin, type PracticeQuery } from "@/lib/courses/im3-practice";
 import { coursePath } from "@/lib/courses/paths";
-import { studentPrerequisitePath } from "@/lib/courses/prerequisites";
+import { referenceAngleReview, studentPrerequisitePath } from "@/lib/courses/prerequisites";
 import { practiceOrigin } from "@/lib/precalc/practice/dashboard-checks";
 import { getCourse, isCourseKey } from "@/lib/courses/registry";
 
@@ -29,6 +29,7 @@ export default async function Prerequisites({
     PracticeQuery & {
       lesson?: string | string[];
       pair?: string | string[];
+      review?: string | string[];
       checkpoint?: string | string[];
       from?: string | string[];
     }
@@ -68,12 +69,15 @@ export default async function Prerequisites({
       ? practiceOrigin(topic, undefined, String(selected.to), query.from).query
       : "";
   if (query.from !== undefined && !apQuery) notFound();
+  const review = course === "im3" && !origin && referenceAngleReview(query.pair, query.review);
+  if (query.review !== undefined && !review) notFound();
   let destination = index + (origin?.query ?? "");
   if (selected)
     destination += (origin ? "&" : "?") + "pair=" + query.pair + apQuery.replace("?", "&");
   else if (lesson && !origin)
     destination =
       studentPrerequisitePath(course, lesson.slug)! + (query.checkpoint ? "&checkpoint=1" : "");
+  if (review) destination += "&review=" + review;
   const { claims, courseKey, completed } = await requireCourse("student", params, destination);
 
   const backToCheckpoint = checkpoint && (selected || query.checkpoint);
@@ -88,7 +92,7 @@ export default async function Prerequisites({
             `lesson/${topic}/checks/${selected.to}${apQuery}#skill-check`,
           )
         : coursePath("student", courseKey, `lesson/${lesson.slug}`) +
-          (backToCheckpoint ? "#checkpoint" : "");
+          (review ? "?review=" + review : backToCheckpoint ? "#checkpoint" : "");
 
   const items = links
     .filter((row) =>
@@ -132,7 +136,7 @@ export default async function Prerequisites({
         returnLabel={
           topic
             ? "Return to the skill check"
-            : origin || backToCheckpoint
+            : origin || backToCheckpoint || review
               ? "Return to the original question"
               : "Return to the lesson"
         }
@@ -163,7 +167,7 @@ export default async function Prerequisites({
   );
 
   return (
-    <main className="mx-auto max-w-3xl space-y-6 px-4 py-6">
+    <div className="mx-auto max-w-3xl space-y-6 px-4 py-6">
       <header className="space-y-2">
         <Link
           href={lesson ? index : `/student/dashboard?course=${courseKey}`}
@@ -269,9 +273,11 @@ export default async function Prerequisites({
               ? `Return to question ${origin.form + 1}`
               : topic
                 ? "Return to the skill check"
-                : backToCheckpoint
-                  ? "Return to the checkpoint"
-                  : `Return to ${label(lesson.code)}`}
+                : review
+                  ? "Return to Example " + review
+                  : backToCheckpoint
+                    ? "Return to the checkpoint"
+                    : `Return to ${label(lesson.code)}`}
           </Link>
         </>
       ) : (
@@ -301,6 +307,6 @@ export default async function Prerequisites({
           ))}
         </ul>
       )}
-    </main>
+    </div>
   );
 }

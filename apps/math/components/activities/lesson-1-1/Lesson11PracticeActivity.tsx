@@ -94,6 +94,7 @@ import { parseRationalFunction, rationalLineExpression } from "@/lib/activities/
 type Props = Lesson11PublicProps & {
   onOpenCheck?: (index: number, href: string) => void;
   optionalCheck?: { number: number; title: string };
+  anglePractice?: string;
   practiceOnly?: boolean;
   lessonUser?: string;
   activityId: string;
@@ -182,6 +183,7 @@ function signInMessage(action: string) {
 
 export function Lesson11PracticeActivity({
   optionalCheck,
+  anglePractice,
   practiceOnly,
   lessonUser,
   onOpenCheck,
@@ -2042,6 +2044,16 @@ export function Lesson11PracticeActivity({
         ) : (
           practiceReview
         ))}
+      {canCorrect &&
+        mode === "practice" &&
+        anglePractice &&
+        receipt.parts.some(
+          (part) => part.partId === "reference-angle" && part.isCorrect === false,
+        ) && (
+          <a className="block min-h-11 py-2 text-primary underline" href={anglePractice}>
+            Check the reference angle (optional)
+          </a>
+        )}
       {canCorrect && mode === "practice" && (practiceReview || !!receipt.stepProgress?.length) && (
         <button
           type="button"

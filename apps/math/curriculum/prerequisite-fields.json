@@ -5696,6 +5696,73 @@
       ]
     ]
   },
+  "1005>840": {
+    "check": [
+      [
+        "Reference angle in degrees",
+        68
+      ]
+    ],
+    "practice": [
+      [
+        "Quadrant number",
+        4
+      ],
+      [
+        "Nearer half of the x-axis",
+        "Positive",
+        [
+          "Negative",
+          "Positive"
+        ]
+      ],
+      [
+        "Reference angle in degrees",
+        38
+      ]
+    ],
+    "retry": [
+      [
+        "Positive coterminal angle and quadrant",
+        "7π/6 in quadrant III",
+        [
+          "5π/6 in quadrant II",
+          "7π/6 in quadrant III",
+          "11π/6 in quadrant IV",
+          "π/6 in quadrant I"
+        ]
+      ],
+      [
+        "Reference angle in radians",
+        "π/6",
+        [
+          "π/6",
+          "π/3",
+          "5π/6",
+          "7π/6"
+        ]
+      ],
+      [
+        "Magnitude of the tangent",
+        "√3/3",
+        [
+          "√3/3",
+          "√3",
+          "1",
+          "1/2"
+        ]
+      ],
+      [
+        "Sign of the tangent",
+        "Positive",
+        [
+          "Negative",
+          "Positive",
+          "Zero"
+        ]
+      ]
+    ]
+  },
   "745>860": {
     "check": [
       [

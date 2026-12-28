@@ -549,6 +549,11 @@
     "practice": "ST is opposite R. The adjacent leg is RS. Thus sin R = 21/29, cos R = 20/29 and tan R = 21/20. For T the legs exchange roles. Thus tan T = 20/21.",
     "retry": "PQ = √(7² + 24²) = 25. For Q, the opposite side is PR = 7 and the adjacent leg is QR = 24. sin Q = 7/25, cos Q = 24/25, tan Q = 7/24, csc Q = 25/7, sec Q = 25/24, and cot Q = 24/7."
   },
+  "1005>840": {
+    "check": "The ray lies in quadrant III. Subtract 180° to get 68°.",
+    "practice": "The ray lies in quadrant IV. The positive half of the x-axis is nearer. The reference angle is 360° − 322° = 38°.",
+    "retry": "Add 2π to get 7π/6 in quadrant III. Subtract π to get the reference angle π/6. Sine and cosine are both negative, so their quotient is positive. The tangent is √3/3."
+  },
   "745>860": {
     "check": "From noon to 3 p.m. the temperature decreased by an average of 2 degrees Celsius per hour.",
     "practice": "The rate is (7 − 19)/(9 − 5) = −3 meters per second. The drone descended an average of 3 meters per second from 5 to 9 seconds.",

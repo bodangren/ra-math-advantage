@@ -89,7 +89,7 @@ it.each(["im1", "im2", "im3", "precalc"])(
   },
 );
 
-it("keeps all 414 answers on the corresponding teacher pages and out of student pages", async () => {
+it("keeps all 417 answers on the corresponding teacher pages and out of student pages", async () => {
   const keys = JSON.parse(
     readFileSync("app/teacher/[course]/assessments/prerequisite-keys.json", "utf8"),
   );
@@ -120,5 +120,5 @@ it("keeps all 414 answers on the corresponding teacher pages and out of student 
       }
     }
   }
-  expect(count).toBe(414);
+  expect(count).toBe(417);
 });

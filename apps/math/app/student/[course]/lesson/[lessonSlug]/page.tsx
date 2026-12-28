@@ -1,5 +1,9 @@
 import { practiceOrigin } from "@/lib/precalc/practice/dashboard-checks";
-import { studentPrerequisitePath } from "@/lib/courses/prerequisites";
+import {
+  referenceAnglePair,
+  referenceAngleReview,
+  studentPrerequisitePath,
+} from "@/lib/courses/prerequisites";
 import { isCourseKey } from "@/lib/courses/registry";
 import { IntegratedLesson } from "@/components/courses/IntegratedLesson";
 import { coursePath } from "@/lib/courses/paths";
@@ -148,23 +152,31 @@ export default async function StudentLessonPage({ params, searchParams }: PagePr
       );
       if (match?.[1] !== lesson) return section;
       const example = Number(match[2]);
+      const angle = lesson === "9.2" && referenceAngleReview(referenceAnglePair, match[2]);
+      const props = {
+        ...content.activityProps,
+        ...(angle && {
+          anglePractice: `/student/im3/prerequisites?pair=${referenceAnglePair}&review=${angle}`,
+        }),
+      };
       const extension = independentExtensions[lesson + "-" + example];
       if (extension && extension.after === p.exampleNumber && section.sequenceOrder > 1) {
         return {
           ...section,
+          content: { ...content, activityProps: props },
           optionalExample: example,
           openExample: review === match[2] && p.status !== "locked" && p.status !== "skipped",
         };
       }
       const practiceOnly = Object.hasOwn(exerciseChecks, `${lesson}-${example}`);
       const index = checks?.findIndex((check) => check.examples?.includes(example)) ?? -1;
-      if (index < 0 && !practiceOnly) return section;
+      if (index < 0 && !practiceOnly && !angle) return section;
       return {
         ...section,
         content: {
           ...content,
           activityProps: {
-            ...content.activityProps,
+            ...props,
             ...(practiceOnly && { practiceOnly }),
             ...(index >= 0 && { optionalCheck: { number: index + 1, title: checks[index].title } }),
           },

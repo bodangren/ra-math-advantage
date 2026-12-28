@@ -4,7 +4,7 @@ import { lessonChecks } from "../../lib/lesson-checks";
 const stages = ["entry", "step", "retry", "returnTask"] as const;
 
 describe("Integrated Math 3 optional lesson checks", () => {
-  it("covers the 34 earlier steps at their first lesson", () => {
+  it("covers the 35 earlier steps at their first lesson", () => {
     const placements = Object.entries(lessonChecks).map(([lesson, checks]) => [
       lesson,
       checks.map((check) => check.earlierLesson),
@@ -36,18 +36,18 @@ describe("Integrated Math 3 optional lesson checks", () => {
       "7.3": ["Integrated Math 1, Lesson 3.2"],
       "8.1": ["Integrated Math 1, Lesson 9.3", "Integrated Math 1, Lesson 9.3"],
       "8.3": ["Integrated Math 1, Lesson 9.1", "Integrated Math 1, Lesson 9.4"],
-      "9.2": ["Integrated Math 2, Lesson 4.5"],
+      "9.2": ["Integrated Math 2, Lesson 4.5", "Integrated Math 3, Lesson 9.2"],
     });
   });
 
   it("offers five distinct problems per check with one selectable answer and worked feedback", () => {
     const checks = Object.values(lessonChecks).flat();
-    expect(new Set(checks.map((check) => check.title.trim())).size).toBe(34);
+    expect(new Set(checks.map((check) => check.title.trim())).size).toBe(35);
     const questions = checks.flatMap((check) => {
         if (!check.confirmation) throw Error("Missing final question for " + check.title);
         return [...stages.map((stage) => check[stage]),check.confirmation];
     });
-    expect(new Set(questions.map(({ prompt }) => prompt.trim())).size).toBe(170);
+    expect(new Set(questions.map(({ prompt }) => prompt.trim())).size).toBe(175);
     for (const { prompt, choices, answer, explanation } of questions) {
       expect(prompt).not.toMatch(/hint|integrated math|worksheet|see above/i);
       expect([3, 4]).toContain(choices.length);
@@ -207,8 +207,8 @@ it("checks the first subtraction, the quotient and the remainder limit for each 
 it("offers a distinct check for every incorrect entry and return choice only", () => {
   const checks = Object.values(lessonChecks).flat();
   for (const [stage, count] of [
-    ["entry", 74],
-    ["returnTask", 75],
+    ["entry", 77],
+    ["returnTask", 78],
   ] as const) {
     const prompts = new Set<string>();
     for (const check of checks) {
@@ -307,7 +307,7 @@ it("reserves every alternate step for a real wrong choice and uses fresh questio
       }
     }
   }
-  expect(branches.size).toBe(22);
+  expect(branches.size).toBe(24);
 });
 
 it("distinguishes the mean from the median on the book count retry and confirmation", () => {
@@ -517,6 +517,25 @@ it("matches each independent operation to only one optional question in the same
       (check.examples ?? []).map((n) => [lesson + "-" + n, index + 1]),
     ),
   );
-  expect(links).toHaveLength(35);
-  expect(Object.fromEntries(links)).toEqual({"1.1-6":2,"1.3-6":1,"1.5-8":1,"1.6-3":2,"1.6-4":1,"2.4-1":1,"2.4-2":2,"2.4-3":2,"3.2-4":1,"3.2-6":2,"3.2-7":2,"3.4-2":1,"3.5-2":1,"4.1-1":1,"4.1-2":1,"4.2-5":1,"4.2-6":1,"4.3-2":2,"4.3-5":1,"4.5-3":2,"4.5-5":1,"5.3-3":1,"5.4-2":1,"5.4-9":2,"6.1-4":1,"7.3-2":1,"7.3-4":1,"7.4-4":1,"8.1-2":2,"8.1-3":1,"8.3-1":1,"8.3-2":2,"8.3-3":2,"9.2-1":1,"9.2-2":1});
+  expect(links).toHaveLength(38);
+  expect(Object.fromEntries(links)).toEqual({"1.1-6":2,"1.3-6":1,"1.5-8":1,"1.6-3":2,"1.6-4":1,"2.4-1":1,"2.4-2":2,"2.4-3":2,"3.2-4":1,"3.2-6":2,"3.2-7":2,"3.4-2":1,"3.5-2":1,"4.1-1":1,"4.1-2":1,"4.2-5":1,"4.2-6":1,"4.3-2":2,"4.3-5":1,"4.5-3":2,"4.5-5":1,"5.3-3":1,"5.4-2":1,"5.4-9":2,"6.1-4":1,"7.3-2":1,"7.3-4":1,"7.4-4":1,"8.1-2":2,"8.1-3":1,"8.3-1":1,"8.3-2":2,"8.3-3":2,"9.2-1":1,"9.2-2":1,"9.2-6":2,"9.2-10":2,"9.2-11":2});
+});
+
+it("separates the reference angle from the cosine sign and magnitude in IM3 Lesson 9.2", () => {
+  const check = lessonChecks["9.2"][1];
+  expect(check.entry.answer).toBe("π/6 and −√3/2");
+  expect([check.step.answer, check.retry.answer]).toEqual(["41°", "π/5"]);
+  expect(check.returnTask.answer).toBe("π/3 and −1/2");
+  expect(check.confirmation?.answer).toBe("π/3 and 1/2");
+  for (const [task, angle, sign, magnitude] of [
+    [check.entry, "π/3 and −√3/2", "π/6 and √3/2", "π/6 and −1/2"],
+    [check.returnTask, "π/6 and −1/2", "π/3 and 1/2", "π/3 and −√3/2"],
+  ] as const) {
+    expect(task.choices).toContain(angle);
+    expect(task.choicePractice?.[angle]).toBeUndefined();
+    const signCheck = task.choicePractice?.[sign];
+    const sizeCheck = task.choicePractice?.[magnitude];
+    expect([signCheck?.step.answer, signCheck?.retry.answer]).toEqual(["Negative", "Positive"]);
+    expect([sizeCheck?.step.answer, sizeCheck?.retry.answer]).toEqual(["√2/2", "√3/2"]);
+  }
 });

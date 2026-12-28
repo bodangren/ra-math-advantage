@@ -3,6 +3,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import Skills from "@/app/student/[course]/practice/skills/page";
 import { im3SkillSets, publicProblem } from "@/lib/practice/im3-skills";
+import { lessonChecks } from "@/lib/lesson-checks";
 import Page from "@/app/student/[course]/prerequisites/page";
 import { studentPrerequisitePath } from "@/lib/courses/prerequisites";
 import lessons from "@/curriculum/prerequisite-lessons.json";
@@ -75,7 +76,7 @@ it("uses only the student fields from each direct link in the teacher report", (
   const worked = read<Record<string, [string, string, string[], string, string]>>("workedSteps");
   const shared = read<Record<string, string[][]>>("sharedTasks");
   const independent = read<Record<string, string[][]>>("independentQuestions");
-  expect(pairs).toHaveLength(138);
+  expect(pairs).toHaveLength(139);
   const teacherKeys = JSON.parse(
     readFileSync("app/teacher/[course]/assessments/prerequisite-keys.json", "utf8"),
   );
@@ -127,7 +128,7 @@ it("uses only the student fields from each direct link in the teacher report", (
       };
     }),
   );
-  expect(new Set(links.map((row) => row.to)).size).toBe(120);
+  expect(new Set(links.map((row) => row.to)).size).toBe(121);
   expect(links.filter((row) => row.source.split(".")[0] !== row.target.split(".")[0])).toHaveLength(
     44,
   );
@@ -182,7 +183,7 @@ it("maps every lesson to a real course slug and only links target lessons", () =
 it.each([
   ["im1", 36, 61],
   ["im2", 16, 23],
-  ["im3", 25, 35],
+  ["im3", 25, 36],
   ["precalc", 15, 19],
 ] as const)("offers the %s lesson index", async (course, targets, count) => {
   access.mockResolvedValue([{ courseKey: course, status: "active" }]);
@@ -548,6 +549,61 @@ it("retains answers and resends the same request after a failed save", async () 
 function openSelection(course: string, query: Record<string, string | string[]>) {
   return Page({ params: Promise.resolve({ course }), searchParams: Promise.resolve(query) });
 }
+
+it("offers a direct IM3 reference angle check and keeps the exact magnitude separate from the sign", async () => {
+  access.mockResolvedValue([{ courseKey: "im3", status: "active" }]);
+  const { container } = render(await openSelection("im3", { pair: "1005-840" }));
+  const title = "Find the reference angle before choosing the sign";
+  expect(screen.getByRole("heading", { name: title })).toBeVisible();
+  expect(screen.getByText(/ray at 248°/)).toBeVisible();
+  expect(screen.getByText(/322°/)).toBeVisible();
+  const retry = within(container.querySelector<HTMLElement>("#retry-1005-840")!);
+  expect(retry.getByText(/tan\(−5π\/6\)/)).toBeVisible();
+  for (const name of [
+    "Positive coterminal angle and quadrant",
+    "Reference angle in radians",
+    "Magnitude of the tangent",
+    "Sign of the tangent",
+  ]) {
+    expect(retry.getByLabelText(name)).toBeEnabled();
+  }
+  const check = lessonChecks["9.2"].find((item) => item.title === title)!;
+  expect(check.retry.prompt).toMatch(/reference angle.*π/i);
+  expect(check.entry.choicePractice?.["π/6 and √3/2"]?.earlierLesson).toMatch(/sign/i);
+  expect(check.entry.choicePractice?.["π/6 and −1/2"]?.earlierLesson).toMatch(/magnitude/i);
+});
+
+it.each([
+  [0, "Add one full turn"],
+  [1, "Check the earlier step again"],
+  [2, "opposite leg"],
+  [3, "signs of the sine and cosine"],
+] as const)(
+  "uses only the missed part %i after direct entry to the IM3 tangent problem",
+  async (index, hint) => {
+    access.mockResolvedValue([{ courseKey: "im3", status: "active" }]);
+    const answers = ["7π/6 in quadrant III", "π/6", "√3/3", "Positive"];
+    answers[index] = ["5π/6 in quadrant II", "π/3", "√3", "Negative"][index];
+    prior.mockResolvedValueOnce({
+      canSubmit: true,
+      results: [
+        { pair: "1005>840", stage: "retry", answers, correct: answers.map((_, i) => i !== index) },
+      ],
+    });
+    render(await openSelection("im3", { pair: "1005-840" }));
+    const retry = within(document.getElementById("retry-1005-840")!);
+    expect(retry.getByText(hint, { exact: false })).toBeVisible();
+    if (index === 1) {
+      expect(retry.getByRole("link", { name: hint })).toHaveAttribute("href", "#check-1005-840");
+    } else {
+      expect(retry.queryByRole("link", { name: /earlier step/ })).toBeNull();
+      fireEvent.click(retry.getByRole("button", { name: "Correct the marked answer" }));
+      const fields = retry.getAllByRole("combobox");
+      expect(fields[index]).toHaveFocus();
+      expect(fields[1]).toHaveValue("π/6");
+    }
+  },
+);
 
 it("opens each pair on its own and returns to the intended checkpoint or AP check", async () => {
   for (const link of links) {

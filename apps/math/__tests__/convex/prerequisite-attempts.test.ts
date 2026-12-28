@@ -56,7 +56,28 @@ const example = {
   stage: "check" as const,
   attemptId: "test",
 };
-it("grades each field for all 138 pairs in their target course and keeps private keys on the server", async () => {
+it("grades the IM3 reference angle, magnitude and sign independently without requiring earlier work", async () => {
+  const { ctx } = fixture();
+  const record = (stage: "check" | "practice" | "retry", answers: string[]) =>
+    recordPrerequisite(ctx, {
+      userId,
+      courseKey: "im3",
+      pair: "1005>840",
+      stage,
+      answers,
+      attemptId: answers.join(" "),
+    });
+  const exact = ["7π/6 in quadrant III", "π/6", "√3/3", "Positive"];
+  expect((await record("retry", exact))?.correct).toEqual([true, true, true, true]);
+  for (const [index, value] of ["5π/6 in quadrant II", "π/3", "√3", "Negative"].entries()) {
+    const answers = exact.slice();
+    answers[index] = value;
+    expect((await record("retry", answers))?.correct).toEqual(exact.map((_, i) => i !== index));
+  }
+  expect((await record("check", ["68"]))?.correct).toEqual([true]);
+  expect((await record("practice", ["4", "Positive", "38"]))?.correct).toEqual([true, true, true]);
+});
+it("grades each field for all 139 pairs in their target course and keeps private keys on the server", async () => {
   const { ctx, rows } = fixture();
   expect(Object.keys(keys).sort()).toEqual(links.map((l) => l.from + ">" + l.to).sort());
   for (const row of links) {
@@ -95,7 +116,7 @@ it("grades each field for all 138 pairs in their target course and keeps private
       }
     }
   }
-  expect(rows.filter((r) => (r.correct as boolean[]).every(Boolean))).toHaveLength(414);
+  expect(rows.filter((r) => (r.correct as boolean[]).every(Boolean))).toHaveLength(417);
 });
 it("rejects wrong course, unsupported stage, incomplete and withdrawn work, and isolates history", async () => {
   const { ctx, rows, runQuery } = fixture();

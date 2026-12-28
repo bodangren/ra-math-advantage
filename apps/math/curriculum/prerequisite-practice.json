@@ -1849,6 +1849,23 @@
       "retry": "Triangle PQR has a right angle at R, with PR = 7 and QR = 24. Find the hypotenuse. For angle Q, identify the opposite side and adjacent leg, then find all six exact trigonometric values."
     },
     {
+      "from": 1005,
+      "to": 840,
+      "source": "IM3.9.2",
+      "target": "IM3.9.2",
+      "skill": "9e: Find values of trigonometric functions by using reference angles",
+      "title": "Find the reference angle before choosing the sign",
+      "example": "A ray in standard position turns through 155°. Find its reference angle.",
+      "steps": [
+        "The ray lies in quadrant II, between 90° and 180°.",
+        "The nearer half of the x-axis is the negative half. Measure the angle from 180°.",
+        "Subtract 155° from 180°. The reference angle is 25°."
+      ],
+      "practice": "A ray in standard position turns through 322°. Identify the quadrant and the nearer half of the x-axis. Find the reference angle.",
+      "check": "Find the reference angle for a ray at 248°.",
+      "retry": "Find the exact value of tan(−5π/6). Show a positive coterminal angle, its quadrant and the reference angle."
+    },
+    {
       "from": 745,
       "to": 860,
       "source": "IM3.1.1",
