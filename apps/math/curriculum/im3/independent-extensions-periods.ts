@@ -46,6 +46,30 @@ Graph one cycle from x = 0. Plot the five quarter-cycle points. Use exact times 
   };
 }
 
+function sine(prompt: string, amplitude: number, period: number): Extension {
+  const source = lesson94Examples[2].independent;
+  const step = period / 4;
+  return {
+    after: 3,
+    practice: {
+      prompt,
+      fields: [
+        { ...source.fields[0], label: "Amplitude", answer: amplitude },
+        { ...source.fields[1], label: "Period (degrees)", answer: period },
+        { ...source.fields[2], label: "Midline y-value", answer: 0 },
+      ],
+      graph: {
+        ...source.graph!,
+        domain: [0, period + step / 2],
+        range: [-amplitude - 1, amplitude + 1],
+        xTickStep: step,
+        expectedPoints: [0, amplitude, 0, -amplitude, 0].map((y, i) => ({ x: i * step, y })),
+        instruction: "Start at 0°. Plot five points one quarter of a period apart.",
+      },
+    },
+  };
+}
+
 const cosine = lesson94Examples[3].independent;
 const tangent = lesson95Examples[1].independent;
 const cotangent = lesson95Examples[3].independent;
@@ -78,6 +102,16 @@ export const periodExtensions: Readonly<Record<string, Extension>> = {
   },
   "9.4-8": wheel(36, 6, 3, 5),
   "9.4-9": wheel(51, 2, 4, 10),
+  "9.4-10": sine(
+    "Find the amplitude, period and midline of $y=\\sin(4\\theta)$. Use degrees. Graph one cycle.",
+    1,
+    90,
+  ),
+  "9.4-11": sine(
+    "Graph one cycle of $y=5\\sin(\\frac{2\\theta}{3})$. Give the amplitude and midline. Find the period in degrees.",
+    5,
+    540,
+  ),
   "9.5-6": {
     after: 2,
     practice: {

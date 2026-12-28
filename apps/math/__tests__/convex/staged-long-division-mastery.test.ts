@@ -379,7 +379,7 @@ describe("isolated staged long-division evidence", () => {
     return { save, reload, rows: setup.rows, next: setup.next };
   }
 
-  it("keeps review and fresh questions on the exact assigned skill for all 385 scored examples", async () => {
+  it("keeps review and fresh questions on the exact assigned skill for all 388 scored examples", async () => {
     const ready = vi.spyOn(lessons, "independentPhaseReady").mockResolvedValue(true);
     const entries = Object.entries(credit.assigned);
     const linked = new Set<string>();
@@ -469,7 +469,7 @@ describe("isolated staged long-division evidence", () => {
         },
       ]);
     }
-    expect([entries.length, linked.size]).toEqual([385, 126]);
+    expect([entries.length, linked.size]).toEqual([388, 126]);
   });
 
   it("keeps only the latest unanswered error alongside a fresh question until correction", async () => {

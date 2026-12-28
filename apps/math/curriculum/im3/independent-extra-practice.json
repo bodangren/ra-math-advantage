@@ -663,6 +663,14 @@
     "A wheel with a diameter of 39 feet turns in a vertical plane at a constant speed. It makes 3 turns in 12 minutes. A point on the rim starts at its lowest position. Measure height from the axle, with positive values above it. Write a model in minutes. Find the amplitude, midline, period and frequency. Graph one cycle with five points. Count the cycles in 16 minutes.",
     "The radius is 39/2 = 19.5 feet, so the amplitude is 19.5 feet. The midline is y = 0. The frequency is 3/12 = 1/4 cycle per minute. Each cycle takes 4 minutes. Use h(x) = −19.5 cos(πx/2) for x minutes. The negative sign puts the point at the bottom initially. Draw a smooth curve through (0, −19.5), (1, 0), (2, 19.5), (3, 0) and (4, −19.5). The point completes 16/4 = 4 cycles."
   ],
+  "9.4-10": [
+    "Graph one cycle of y = 2 sin(8θ) in degrees. Give the amplitude, midline and period. Start at 0°. Mark the five quarter-cycle points.",
+    "The amplitude is 2. The midline is y = 0. The period is 360°/8 = 45°. Divide 45° by 4 to get a step of 11.25°. Draw a smooth curve through (0°, 0), (11.25°, 2), (22.5°, 0), (33.75°, −2) and (45°, 0)."
+  ],
+  "9.4-11": [
+    "Find the amplitude, midline and period of y = 3 sin(3θ/4). Use degrees. Graph one cycle from θ = 0°. Plot five points one quarter of a cycle apart.",
+    "The amplitude is 3. The midline is y = 0. The period is 360° ÷ (3/4) = 480°. Use a step of 480°/4 = 120°. Draw a smooth curve through (0°, 0), (120°, 3), (240°, 0), (360°, −3) and (480°, 0)."
+  ],
   "9.5-6": [
     "Graph the branch of y = −5 tan(x/6) through the origin. Use degrees. Give the signed vertical and horizontal scale factors, period, midline, asymptotes and x-intercept. Plot the three interior quarter-cycle points.",
     "The signed vertical factor is −5. Dividing the input by 6 gives a horizontal factor of 6. The period is 6 × 180° = 1,080°. The midline is y = 0. Set x/6 equal to −90° and 90° to find the asymptotes x = −540° and x = 540°. The intercept is (0°, 0). At x = ±270°, the tangent inputs are ±45°. Draw a decreasing branch through (−270°, 5), (0°, 0) and (270°, −5) that approaches both asymptotes."
@@ -842,6 +850,10 @@
   "7.4-10": [
     "Graph f(x) = (3x² + 5x)/(x + 1). Find the zeros and the original restriction. Give the division remainder, vertical asymptote and oblique asymptote. Plot two points on each branch.",
     "The numerator is x(3x + 5), so the zeros are 0 and −5/3. The denominator excludes −1. Divide to get f(x) = 3x + 2 − 2/(x + 1). The remainder is −2. The asymptotes are x = −1 and y = 3x + 2. Plot (−3, −6) and (−2, −2) above the sloping line on the left. Plot (0, 0) and (1, 4) below it on the right. The fraction tends to zero as |x| increases."
+  ],
+  "7.4-11": [
+    "Graph f(x) = (x − 1)²/(x + 2). Find the zero and the excluded input. Find the remainder and both asymptotes. Plot two points on each branch.",
+    "The numerator has a double zero at x = 1. Exclude −2. Divide to get f(x) = x − 4 + 9/(x + 2). The remainder is 9. The asymptotes are x = −2 and y = x − 4. Plot (−5, −12) and (−3, −16) on the left. Plot (−1, 4) and (1, 0) on the right. The right branch touches the x-axis at (1, 0)."
   ],
   "7.4-7": [
     "A print shop uses C(n) = (33n − 12)/(3n) for the cost in cents per card when it prints n cards. Find the algebraic domain, zero, vertical intercept, asymptotes and both end limits. State the possible card counts. Can the cost per card be zero? Make a table for 1, 2, 4 and 8 cards. Plot those costs as separate points. Find the cost per card for 20 cards.",

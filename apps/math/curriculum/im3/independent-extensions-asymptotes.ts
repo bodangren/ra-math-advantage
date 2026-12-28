@@ -90,6 +90,22 @@ const cubicAnswers = [
   ...cubicPoints.map((p) => p.y),
 ];
 
+// Int3_0704_practice.docx, item 12. Keep the parent field IDs for the paper checks.
+const item12Points = [-3, 0, 1, 9, 13].map((x) => ({ x, y: (x + 3) ** 2 / (x - 5) }));
+const item12Rows = oblique.table!.rows.map(({ fieldId }, i) => ({
+  fieldId,
+  input: String(item12Points[i].x),
+}));
+const item12Answers = [
+  "(x+3)^2/(x-5)",
+  "{-3}",
+  "x=5",
+  "y=x+11",
+  64,
+  "{5}",
+  ...item12Points.map((p) => p.y),
+];
+
 export const asymptoteExtensions: Readonly<Record<string, Extension>> = {
   "7.3-6": reciprocal(-2, 1, 1, 5),
   "7.3-7": reciprocal(5, -2, -1, 1),
@@ -108,4 +124,25 @@ export const asymptoteExtensions: Readonly<Record<string, Extension>> = {
   },
   "7.4-9": slant(1, 3, 2),
   "7.4-10": slant(2, -5, 1.5),
+  "7.4-11": {
+    after: 4,
+    practice: {
+      prompt: String.raw`Find the zeros and asymptotes of $f(x)=\frac{(x+3)^2}{x-5}$. List each distinct zero once. Find the excluded input and the vertical asymptote. Divide the numerator by the denominator to find the oblique asymptote and the remainder. Complete the table. Graph the function and plot all five points on the two branches.`,
+      fields: oblique.fields.map((field, i) => {
+        const row = item12Rows.find(({ fieldId }) => fieldId === field.id);
+        return {
+          ...field,
+          label: row ? "function value at x=" + row.input : field.label.replace("#14 ", ""),
+          answer: item12Answers[i],
+        };
+      }),
+      graph: {
+        ...oblique.graph!,
+        domain: [-10, 22],
+        range: [-15, 50],
+        expectedPoints: item12Points,
+      },
+      table: { rows: item12Rows },
+    },
+  },
 };

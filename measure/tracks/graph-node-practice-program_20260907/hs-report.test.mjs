@@ -176,6 +176,7 @@ test("keep course evidence, standards and test windows separate", async (t) => {
       prerequisiteLinks.length + " prerequisites",
       supportLinks.length + " optional support checks",
       Object.keys(im3Checks).length + " IM3 Independent assignments",
+      "201 original questions and 187 optional questions",
       Object.keys(independentQuestions).filter(id => {
         const skill = db.skills[Number(id) - 1];
         return skill["First lesson"].startsWith("IM3.") && skill["Review status"] === "draft";
@@ -1635,6 +1636,10 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
     ["7.4-9", 12, "independent-14-slant-asymptote", [819]],
     ["7.4-10", 12, "independent-14-remainder", [819]],
     ["7.4-10", 12, "independent-14-table-3,plot", [], "the table values"],
+    ["7.4-11", 12, "independent-14-slant-asymptote", [819]],
+    ["7.4-11", 12, "independent-14-remainder", [819]],
+    ["7.4-11", 12, "independent-14-vertical-asymptote", [881]],
+    ["7.4-11", 12, "independent-14-table-3,plot", [], "the table values"],
     ["7.6-8", 9, "independent-24-excluded,independent-24-solution", [992], "the excluded inputs"],
     ["7.6-8", 9, "independent-24-interval-3-sign,independent-24-solution", [880], "the signs on the intervals"],
     ["7.6-6", 9, "independent-24-numerator,independent-24-zeros", [], "the combined numerator"],
@@ -1766,6 +1771,10 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
     ["9.2-11", 4, "reference-angle", [1005]],
     ["9.3-6", 2, "sine", [911]],
     ["9.4-7", 4, "independent-15-amplitude", [1008]],
+    ["9.4-10", 4, "independent-14-amplitude", [1008]],
+    ["9.4-11", 4, "independent-14-period", [1008]],
+    ["9.4-10", 4, "plot", []],
+    ["9.4-11", 4, "independent-14-midline", []],
     ["9.4-8", 7, "independent-20-cycles", [1009]],
     ["9.4-9", 7, "independent-20-model", [916]],
     ["9.5-6", 8, "right-pole", [918]],
@@ -1807,7 +1816,7 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   const fixtureAll = Object.keys(credit.assigned).flatMap((task) =>
     taskRows(task, "2026-01-01T00:00:00.000Z"),
   );
-  assert.equal(fixtureAll.length, 548);
+  assert.equal(fixtureAll.length, 554);
   // A nine-field row still needs the correct maximum, even when no part codes are available.
   const rejected = await page.evaluate((lines) => {
     const tasks = new Set();
@@ -1828,7 +1837,7 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
     }
     return tasks.size;
   }, fixtureAll);
-  assert.equal(rejected, 385);
+  assert.equal(rejected, 388);
   await pull("Earlier cutoff (UTC)").fill("2026-12-01");
   await pull("Current cutoff (UTC)").fill("2026-12-15");
   await evidence.fill(taskRows("2.1-3", "2026-12-05T00:00:00.000Z").join("\n"));
@@ -1879,10 +1888,10 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   }
   await evidence.fill(fixtureAll.join("\n"));
   await inspect.click();
-  assert.match(await message.innerText(), /385 tasks · 385 attempts · 548 standard links/);
+  assert.match(await message.innerText(), /388 tasks · 388 attempts · 554 standard links/);
   const labels = await list.locator("[data-im3-code] li").allTextContents();
   assert.ok(labels.every(text => /Skill \d+ · (draft|reviewed|approved) · /.test(text)));
-  assert.equal(labels.filter(text => text.endsWith("Direct skill and lesson")).length, 117);
+  assert.equal(labels.filter(text => text.endsWith("Direct skill and lesson")).length, 120);
   assert.equal(labels.filter(text => text.endsWith("IM3 component only")).length, 52);
   assert.equal(await list.locator("[data-im3-code]").count(), 66);
   const earlierLinks = await list.locator("[data-earlier-standard]").evaluateAll(nodes =>
@@ -1997,7 +2006,7 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
     taskRows(task, "2026-12-05T00:00:00.000Z", 2));
   await evidence.fill([...fixtureAll, ...repeats].join("\n"));
   await inspect.click();
-  assert.match(await message.innerText(), /385 tasks · 770 attempts/);
+  assert.match(await message.innerText(), /388 tasks · 776 attempts/);
   const periods = await list.locator("[data-im3-code] select").evaluateAll(selects =>
     selects.map(select => [...select.options].map(option => option.value).join("")));
   assert.equal(periods.length,126);
@@ -2014,13 +2023,14 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   assert.deepEqual(await methods.evaluateAll(items => Object.fromEntries(items.map(a => [a.dataset.method, Number(a.hash.split("-")[1])]))),
     {"5.3-2":741,"5.3-3":983,"5.4-2":984,"5.4-6":985,"5.4-8":986,"5.4-9":987,
       "5.4-12":984,"5.4-13":984,"5.4-20":985,"5.4-21":985,"5.5-2":988});
-  assert.equal(await sheets.count(), 158);
+  assert.equal(await sheets.count(), 160);
   for (const [task, row] of [["2.4-2", 767], ["2.4-3", 767], ["2.4-6", 767], ["8.3-1", 831], ["8.3-2", 831], ["8.3-3", 831]]) {
     assert.equal(await sheets.filter({ hasText: "IM3 " + task + " " }).getAttribute("href"), "#prerequisites-" + row);
   }
   for (const [task, row] of [["3.2-7", 772], ["3.2-8", 771], ["3.2-9", 772], ["3.2-10", 772], ["3.4-4", 774],
     ["6.1-9",904], ["6.1-10",904], ["6.1-11",801], ["6.3-9",805],
-    ["7.1-6",811], ["7.1-7",811], ["7.2-6",813], ["7.2-7",813], ["7.4-7",879], ["7.4-8",879]]) {
+    ["7.1-6",811], ["7.1-7",811], ["7.2-6",813], ["7.2-7",813], ["7.4-7",879], ["7.4-8",879],
+    ["9.4-10",844], ["9.4-11",844]]) {
     assert.equal(await sheets.filter({ hasText: "IM3 " + task + " " }).getAttribute("href"), "#prerequisites-" + row);
   }
   const entries = page.locator('#im3-answers a[href^="#entry-"]:not([data-method])');
@@ -2028,7 +2038,7 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
     ["3.5-6", 777], ["3.5-7", 777], ["3.5-8", 778], ["3.5-9", 778],
     ["6.3-7",804], ["6.3-8",804], ["6.4-8",806], ["6.4-9",806], ["6.4-10",807],
     ["6.5-4",808], ["6.5-5",808], ["6.5-6",809],
-    ["7.3-6",815], ["7.3-7",815], ["7.4-6",816], ["7.4-9",817], ["7.4-10",817], ["7.6-8",823]]) {
+    ["7.3-6",815], ["7.3-7",815], ["7.4-6",816], ["7.4-9",817], ["7.4-10",817], ["7.4-11",817], ["7.6-8",823]]) {
     assert.equal(await entries.filter({ hasText: "IM3 " + task + " " }).getAttribute("href"), "#entry-" + row);
   }
   const rows = await page.evaluate(() => db.skills);
@@ -2046,7 +2056,7 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
     links.map((a) => [a.textContent, a.getAttribute("href")]),
   );
   assert.equal(new Set(checks.map(([, target]) => target)).size, 51);
-  assert.equal(new Set(checks.map(([label]) => label.match(/IM3 (\d+\.\d+-\d+)/)[1])).size, 158);
+  assert.equal(new Set(checks.map(([label]) => label.match(/IM3 (\d+\.\d+-\d+)/)[1])).size, 160);
   assert.equal(await sheets.filter({ hasText: "IM3 6.1-5 " }).getAttribute("href"), "#prerequisites-801");
   const skills = await page.evaluate(() => db.skills.map((row) => row["Skill ID"]));
   for (const [label, target] of checks) {
@@ -2090,7 +2100,7 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
       task: node.dataset.im3Confirm,
       hash: node.querySelector("a")?.hash,
     })));
-    assert.equal(entries.length, 385);
+    assert.equal(entries.length, 388);
     const ids = new Set();
     for (const {task, hash} of entries) {
       assert.match(hash, /^#im3-confirm-\d+$/, task);
@@ -2224,7 +2234,7 @@ test("open the exact IM3 step and return to a different problem for the assigned
     await review(
       tasks.map((task) => row(task, withParts ? Object.keys(bank[task][1])[0] : undefined)),
     );
-    assert.match(await page.innerText("#im3-message"), /385 tasks · 385 attempts/);
+    assert.match(await page.innerText("#im3-message"), /388 tasks · 388 attempts/);
     const links = await list
       .locator("section.panel > ul > li")
       .evaluateAll((items) =>
@@ -2233,7 +2243,7 @@ test("open the exact IM3 step and return to a different problem for the assigned
           [...item.querySelectorAll("a:not([data-method])")].map((a) => a.hash),
         ]),
       );
-    assert.equal(links.length, 385);
+    assert.equal(links.length, 388);
     assert.deepEqual(links.map(([task]) => task).sort(), [...tasks].sort());
     for (const [task, hashes] of links) {
       const id = ids.indexOf(credit.assigned[task]) + 1;
@@ -2244,7 +2254,7 @@ test("open the exact IM3 step and return to a different problem for the assigned
         task,
       );
     }
-    assert.equal(await steps.count(), withParts ? 385 : 0);
+    assert.equal(await steps.count(), withParts ? 388 : 0);
     assert.equal(await list.locator("option[value=M]").count(), 0);
   }
   for (const task of ["4.1-1", "4.1-7", "4.1-8"]) {
@@ -2351,7 +2361,7 @@ test("carry IM3 scored checks to their source lessons without changing standards
   const cases = Object.entries(bank).flatMap(([task, [max, questions]]) =>
     Object.keys(questions).map((id, i) => row(task, i + 1, max - 1, max, id)),
   );
-  assert.equal(cases.length, 2891);
+  assert.equal(cases.length, 2911);
   const coverage = await page.evaluate((lines) => {
     const { attempts } = readIm3Evidence(lines);
     const sources = new Set();
@@ -2386,7 +2396,7 @@ test("carry IM3 scored checks to their source lessons without changing standards
     return [attempts.length, sources.size, earlier.size, priorCourse.size];
   }, cases.join("\n"));
   assert.equal(bank["4.2-5"][1].fnComposition[0], "IM3 Lesson 4.1");
-  assert.deepEqual(coverage, [2891, 113, 381, 365]);
+  assert.deepEqual(coverage, [2911, 113, 384, 366]);
   const part = (ids) => row("1.5-8", 1, 5, 7, ids);
   const old = part();
   const latest = part("constant,imaginary");
@@ -2851,7 +2861,7 @@ test("match every Independent assignment and skill placement in both directions"
     assert.ok(!skill["IM3 examples without a matching lesson placement"]);
   }
   assert.deepEqual(assignments, assigned);
-  assert.equal(Object.keys(assigned).length, 385);
+  assert.equal(Object.keys(assigned).length, 388);
   const bank = JSON.parse(html.split('<script id="im3-checks" type="application/json">')[1].split("</script>")[0]);
   assert.deepEqual(Object.keys(bank).sort(), Object.keys(assigned).sort());
   for (const [lesson, original, added] of [
@@ -2915,6 +2925,7 @@ test("match every Independent assignment and skill placement in both directions"
     ["5.4", 5, [18, 19]],
     ["5.4", 6, [20, 21]],
     ["5.5", 1, [3]],
+    ["7.4", 4, [11]],
     ["8.1", 2, [8, 9]],
     ["8.1", 3, [10, 11]],
     ["8.1", 4, [12, 13]],
@@ -2927,6 +2938,7 @@ test("match every Independent assignment and skill placement in both directions"
     ["8.4", 8, [17, 18]],
     ["8.5", 2, [5, 6]],
     ["8.5", 3, [7, 8]],
+    ["9.4", 3, [10, 11]],
   ]) {
     const source = lesson + "-" + original;
     for (const number of added) {
@@ -2977,7 +2989,7 @@ test("match every Independent assignment and skill placement in both directions"
   assert.deepEqual(assignmentLinks, expectedLinks);
   assert.equal(
     [...assignmentLinks.values()].filter((v) => v === "IM3 direct skill and lesson").length,
-    117,
+    120,
   );
   for (const objective of objectives) {
     const links = rows(objective["Skill links by scope"]);
@@ -2988,7 +3000,7 @@ test("match every Independent assignment and skill placement in both directions"
       assert.ok(rows(objective[field]).includes(id), objective.Objective + " " + entry);
     }
   }
-  assert.equal(assignmentLinks.size, 215);
+  assert.equal(assignmentLinks.size, 218);
   assert.equal(assignmentLinks.get("IM3 5.1-2 F-IF.C.7e"), "IM3 direct skill only");
   assert.equal(assignmentLinks.get("IM3 5.3-2 F-IF.C.7e"), "IM3 direct skill and lesson");
   const ratio = skills[941];
@@ -12062,6 +12074,9 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
     "10.2/retry/7.1-7.independent-14-denominator",
     "12.4/specific/7.4-9.independent-14-zeros",
     "12.4/general/7.4-10.independent-14-restrictions",
+    "12.4/checkpoint/7.4-11.independent-14-zeros",
+    "12.4/specific/7.4-11.independent-14-zeros",
+    "12.4/general/7.4-11.independent-14-restrictions",
     "12.4/checkpoint/7.6-8.independent-24-zeros",
     "12.4/general/7.6-8.independent-24-excluded",
     "11.6/checkpoint/3.2-7.negative-factor",
@@ -12424,7 +12439,7 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   const fractions = ["7.1-3", "7.1-6", "7.1-7"];
   const fractionProducts = ["independent-14-product-numerators"];
   const reduced = ["12","14"].flatMap(n=>["numerator","denominator"].map(side=>"independent-"+n+"-"+side));
-  const slants = ["7.4-4", "7.4-9", "7.4-10"];
+  const slants = ["7.4-4", "7.4-9", "7.4-10", "7.4-11"];
   const signCharts = ["7.6-6", "7.6-8"];
   const dependent = [
     ...fractions.flatMap(task => [...fractionProducts,...reduced].map(id => task+"."+id)),

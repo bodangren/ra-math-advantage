@@ -89,6 +89,36 @@ it("draws a shifted cosine cycle in degrees and separates its midline from its a
 });
 
 it.each([
+  ["9.4-10", "y=\\sin(4\\theta)", 1, 4, 90, 22.5],
+  ["9.4-11", "y=5\\sin(\\frac{2\\theta}{3})", 5, 2 / 3, 540, 135],
+] as const)(
+  "plots a complete sine cycle in degrees for %s",
+  (key, equation, amplitude, frequency, period, step) => {
+    const { graph, plot, missed } = check(
+      key,
+      3,
+      [amplitude, period + "°", "y=0"],
+      [
+        [0, 0],
+        [step, amplitude],
+        [2 * step, 0],
+        [3 * step, -amplitude],
+        [period, 0],
+      ],
+    );
+    expect(publicLesson11Practice(periodExtensions[key].practice).prompt).toContain(equation);
+    expect(graph.axisLabels).toEqual(["θ (degrees)", "y"]);
+    expect(graph.xTickStep).toBe(step);
+    const fit = reconstructSinusoid(plot, 0)!;
+    expect(fit).toMatchObject({ period, amplitude, midline: 0 });
+    for (const { x, y } of fit.points)
+      expect(y).toBeCloseTo(amplitude * Math.sin((frequency * x * Math.PI) / 180));
+    expect(missed({ plot: plot.slice(0, 4) })).toEqual(["plot"]);
+    expect(missed({ "independent-14-period": 360 })).toEqual(["independent-14-period"]);
+  },
+);
+
+it.each([
   [8, 36, 6, 3, 5, "-18*cos(4*pi*x)", "-18cos(4πt)"],
   [9, 51, 2, 4, 10, "-25.5*cos(pi*x)", "-51/2*cos(pi*x)"],
 ] as const)(

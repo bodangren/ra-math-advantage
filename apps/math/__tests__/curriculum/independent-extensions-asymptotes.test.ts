@@ -12,7 +12,13 @@ import {
 } from "@/lib/activities/lesson-1-1-practice";
 import { parseRationalFunction } from "@/lib/activities/rational-function";
 
-function check(key: string, parent: number, entries: (string | number)[], pole: number) {
+function check(
+  key: string,
+  parent: number,
+  entries: (string | number)[],
+  pole: number,
+  inputs?: number[],
+) {
   const { after, practice } = asymptoteExtensions[key];
   expect(after).toBe(parent);
   const lesson = key.split("-")[0];
@@ -20,8 +26,17 @@ function check(key: string, parent: number, entries: (string | number)[], pole: 
   expect(practice.fields.map((f) => [f.id, f.answerFormat])).toEqual(
     source.fields.map((f) => [f.id, f.answerFormat]),
   );
-  expect(practice.table).toEqual(source.table);
   const props = publicLesson11Practice(practice);
+  if (inputs) {
+    expect(props.table?.rows).toEqual(
+      source.table!.rows.map((row, i) => ({ ...row, input: String(inputs[i]) })),
+    );
+    for (const { input, fieldId } of props.table!.rows) {
+      expect(props.fields!.find((f) => f.id === fieldId)?.label).toBe("function value at x=" + input);
+    }
+  } else {
+    expect(practice.table).toEqual(source.table);
+  }
   const graph = props.graph!;
   expect(JSON.stringify(props)).not.toMatch(/"(answer|expectedPoints)"\s*:|Worksheet|#\d+ /);
   expect(graph.rationalFunctions).toEqual(source.graph!.rationalFunctions);
@@ -123,6 +138,24 @@ it("separates the real zero from the excluded input in 7.4-6", () => {
   expect(missed({ "independent-4-horizontal-asymptote": "y=0" })).toEqual([
     "independent-4-horizontal-asymptote",
   ]);
+});
+
+it("graphs worksheet item 12 with a double zero and two branches in 7.4-11", () => {
+  const { missed, ruleId } = check(
+    "7.4-11",
+    4,
+    ["(x+3)^2/(x-5)", "-3", "x=5", "y=x+11", 64, "x≠5", 0, "-9/5", -4, 36, 32],
+    5,
+    [-3, 0, 1, 9, 13],
+  );
+  const { prompt } = asymptoteExtensions["7.4-11"].practice;
+  expect(prompt).toContain(String.raw`\frac{(x+3)^2}{x-5}`);
+  expect(prompt).not.toMatch(/both zeros/i);
+  expect(missed({ [ruleId]: "x+11+64/(x-5)" })).toEqual([]);
+  expect(missed({ [ruleId]: "(x^2+6x+9)/(x-5)" })).toEqual([]);
+  expect(missed({ "independent-14-zeros": "0,-3", "independent-14-restrictions": "x=5" })).toEqual(
+    ["independent-14-zeros", "independent-14-restrictions"],
+  );
 });
 
 it.each([
