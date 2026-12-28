@@ -427,6 +427,17 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
   - [x] Resolve skill scope, prerequisite direction and the three practice modes. Test direct entry and error diagnosis before adaptive use. Keep the current pilot restrictions.
   Earlier Unit 1 source reviews are in `e3cc8eec` and `3e20e0d0`. The 33 task records do not grant individual mastery. The separate catalog approval remains open.
 - [~] Task 3.6: Verify graph corrections through actual learning decisions.
+  - [~] Prepare the 1 January release from the [28 December HS review](../../reports/complete-review-hs-math-2026-12-28.md). The 148 records include 3 critical, 22 high, 72 medium and 51 low. Follow each independent check. Record evidence against the source identifiers. Verify separate checker notes before using them. Exclude disproved A1-17. B4-25 is closed. Keep Convex Auth v2 in its planned track.
+    - [~] Ask Daniel about B1-03, A5-graph-05/06 and B3-02/03. Record his decisions about lesson grades, student skill pages and teacher count. Keep optional prerequisite practice and saved corrections accessible.
+    - [~] A3-01 and B1-02, B1-05, B1-06. Test the published IM3 questions, near misses and required forms. Preserve the previous answer rules when reading saved grades. Verify the server score and prior evidence before release.
+    - [~] C1-03 with B1-04, C1-02 with C1-20, C1-07, C1-01 and C1-04. Check signed entry, readable answers and controls, keyboard choice, scrolling and precise point entry. Test shared components in both apps. A real iPhone check remains necessary.
+    - [ ] B3-01, A2-06 and the A2/A3 checker notes. Test corrections on a populated local database. Preserve published activity identities, prior attempts and custom material. Verify that a repeat update changes nothing. Before a production seed or deployment, complete B3-04 with a protected backup and an isolated restore test.
+    - [ ] A1-01–03, A2-01, A3-02, B4-01 with A1-10, A2-05 and C3-07, B4-02 and C1-05. Correct the mathematics and display. Verify the published lessons. Then check the remaining A1–A4 findings, including assessment alignment and AP interval answers.
+    - [ ] B4-03, C1-06 and B4-04. Protect drafts and class credentials. Identify unfinished parts before submission. Verify recovery after navigation, a failed save and a reload.
+    - [ ] B3-03 with B2-auth-08 and B3-07. Verify a real teacher can join the existing school without replacing its first teacher. Scope B3-02 and B2-auth-07 to Daniel’s decision. Retain teacher and class boundaries. Address B2-auth-05/06/09/10 before enabling account changes.
+    - [ ] A5-graph-01/02 and the retention checker note. Test a first miss, late success, spaced correct answers and a due review. Do not offer unreachable mastery or reviews. Keep the two-family AP requirement. Check A5-graph-03–13 before changing placement, shared credit, scheduling or reporting.
+    - [ ] C3-01 with B4-14 and C3-02. Verify the teacher filters and AP next lesson. Pair B4-19/20/24/18 with C3-06/17/14/21 respectively. Finish the remaining B1–B4, C1 and C3 findings by impact. Separate legacy and unpublished paths from live defects. Retest shared package changes against Business Math without editing its app.
+    - [ ] Resolve the AP Topic 1.1 projection test time limit. Run the full local gates. Check all four student and teacher paths and the remaining device, school and approval requirements. Batch cloud changes. Keep real student records out of tests.
   - [x] In `372c4733c`, count prerequisite activity in the selected course. Exclude other courses from IM3 and AP Precalculus activity. Verify the correction, date limits, enrollment and course isolation. After 24 skipped submissions or reviews, an older date can be missing. Withhold the inactivity alert in that case.
   - [x] In `785920e5d`, show the saved question in Review responses. Check the IM2 ramp and cable questions separately. Preserve the score guidance for older responses that have no saved question.
   - [x] In `b2fc5911e`, link IM1 and IM2 checkpoint evidence to the matching course standard. Separate the IM2 Lesson 12.7 paper from the graph and ordered pairs for A-REI.C.7.
@@ -1612,6 +1623,21 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
 - [x] Task BM-C. Commit `54fd1e2bf`. Verify the 56 individual skills. Repair the Lesson 1.1 event activity and its evidence.
 - [x] Task BM-D. Commit `54fd1e2bf`. Support teacher decisions by criterion, corrections, revisions and pending reviews.
 - [x] Task BM-E. Commit `b621e49d8`. Connect confirmed evidence to skill history, remediation, review and student and teacher reports.
+### New Year release checks for Business Math
+
+Use the [28 December review](../../reports/complete-review-bus-math-2026-12-28.md) and each independent check. Keep the 61 source identifiers. Fix duplicate findings together. Limit changes to Business Math. Use synthetic accounts. Keep the existing release and curriculum approval requirements.
+
+- [~] B2-auth-01. Move the existing password operations to private Convex Node actions. Keep current accounts and the iteration count. Test sign-in, changes, resets and batches of 100. Verify a normal account on a deployed Worker before release.
+- [ ] B2-auth-02, C3-19, B2-auth-03. Remove public demo credentials. Restrict demo seeds before enabling first teacher setup. Test a clean database, publication and student creation.
+- [ ] B2-auth-04, B2-auth-05, B2-auth-10, B2-auth-11 and the login part of B3-13. Isolate sign-in limits by account. Clear failures on teacher reset. Retire old sessions and handle inactive accounts and service errors separately.
+- [ ] B5-02, C2-06. Identify numeric and percent questions without sending answers. Preserve prior scores and attempt limits.
+- [ ] C2-01 with B5-01 and C2-02 with B5-04. Check writing, formatted amounts, dependent formulas and saved evidence. Keep formula controls.
+- [ ] C2-03, B4-07, C2-16. Protect unsaved work during phase and page changes. Recover only the current student's answers. Do not consume attempts for drafts.
+- [ ] C2-04, C2-05, C2-12, B4-08 with C2-07, B4-16, C2-08 to C2-11 and C2-13. Check phones, keyboard access, feedback and retry behavior. Keep the grading rules.
+- [ ] B3-04 and B3-11. Prevent changes to published keys in place. Before any production update, verify a backup on an isolated deployment. Compare accounts, enrollments, submissions, progress and grades. B3-05 stays with the deployment owner.
+- [ ] B5-03 and B5-05. Correct the Unit 1 balance sheet example and the exit ticket directions. Verify the published text.
+- [ ] Complete remaining Business Math items by report section. Check B2-auth-12, B3-08 and the remaining B3-13 work. Check B4-05, B4-09 with C3-04, B4-15, B4-17, B4-18, B4-21 and B4-22 with C2-15. Check C2-14 and C2-17 to C2-22. Check C3-05, C3-09, C3-10, C3-12, C3-15, C3-16, C3-21, C3-23 and C3-25. Record shared items for the other owner.
+
 - [~] Task BM-F. Commit `c3c45ee79` records the defense. Commit `6115e245a` corrects the time estimates. Verify the timetable, accessibility, review workload and shared-network sign-in.
   - [x] Commit `f021e38c5`. Verify [teacher submission reads](./bm2-classroom.md#teacher-submission-reads) and defense recovery. Commit `45b5b3206` checks the guided submission and independent workbook in Lesson 1.7.
   - [x] Commit `a8e121931`. Check [full-width quiz input](./bm2-classroom.md#full-width-quiz-input) for BMP-2. Keep the submitted answer and the original score. Check the most recent unfinished lesson after a practice test. Document the weekly simulator scores.

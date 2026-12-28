@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [28 December HS Math review](./reports/complete-review-hs-math-2026-12-28.md) guides the 1 January release under [Task 3.6](./tracks/graph-node-practice-program_20260907/plan.md). Start with correct grading, saved evidence, phone entry and dark mode. Test content updates on an existing local database before correcting stored lessons. Keep Business Math work separate.
    [Teacher reporting](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#teacher-reporting-for-review-on-28-december) is ready for review. The dashboard separates course activity. Teachers can see the saved guided question and compare the latest prerequisite results. This review point includes 1,318 application tests and 22 browser checks. The wider goal remains paused. The school release has not changed.
    [Missed steps](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#missed-steps-on-28-december) now give students and teachers the same guidance. In `c878e193f`, ten more review prompts open matching practice. In `276eba6e3`, the math browser job installs Chromium. All 742 selected tests passed locally. Verify the hosted job after track closeout. The school release has not changed.
    [Three IM3 worksheet graphs](./archive/math-pilot-fastlane_20261126/evidence.md#three-im3-worksheet-graphs-on-28-december) have separate scores and follow-up questions. The teacher report covers 388 assignments and 2,911 scored fields. `dd2ed0d9a`
@@ -349,6 +350,7 @@
    Task BM-F verified [the current skill unit](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#current-skill-unit) in two complete Chrome runs. Check the Week 7 load error on the school network.
    Task BM-F verified [Week 7 recovery](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#week-7-recovery) after two failed reads. One saved attempt retained the teacher grade.
    Task BM-F verified [full-year teacher workload](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#teacher-time-for-the-full-year) counts for 100 workbooks and 564 criteria. The school must confirm review times and defense capacity.
+   Task BM-F starts the [New Year release review](./reports/complete-review-bus-math-2026-12-28.md). Verify Worker sign-in first. Keep production publication on hold.
    Task BM-F verified [teacher submission reads](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#teacher-submission-reads) and Lesson 1.7 in local Chrome.
    Task BM-F verified [full-width quiz input](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#full-width-quiz-input) and saved grades on the full-year course.
    Task BM-F verified [missed independent checks](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#missed-independent-checks-on-26-december-2026) in the class report. Teachers can open the individual result. Workbook revisions stay separate.
