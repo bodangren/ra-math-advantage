@@ -10,6 +10,49 @@ import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { buildStudentDashboardViewModel, type StudentDashboardUnit } from "@/lib/student/dashboard";
 import { resolveStudentSkills, type ReadySkill } from "@/lib/student/skill-lessons.server";
 import { RecommendedNextPanel, SkillTitle } from "@/components/student/RecommendedNextPanel";
+import { im3SkillSets, publicProblem } from "@/lib/practice/im3-skills";
+
+async function recentSkillReview(userId: string) {
+  const attempts: { id: string; form: number; correct: boolean[] }[] | null =
+    await fetchInternalQuery(internal.study.getIm3SkillAttempts, { userId }).catch(() => null);
+  if (!attempts)
+    return (
+      <p role="status">We could not load recent skill answers. Reload this page to try again.</p>
+    );
+
+  // The query returns the 24 most recent answers, newest first. A correction
+  // replaces the earlier result for that question only.
+  const seen = new Set<string>();
+  for (const { id, form, correct } of attempts) {
+    const key = id + ":" + form;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    if (!correct.includes(false)) continue;
+    const set = im3SkillSets.find((s) => s.id === id);
+    const question = set && publicProblem(id, form);
+    if (!set || !question || correct.length !== question.fields.length) continue;
+    const missed = question.fields.filter((_, i) => !correct[i]);
+    return (
+      <section
+        aria-labelledby="skill-review"
+        className="rounded-xl border border-border bg-card p-4 text-sm sm:p-6"
+      >
+        <h2 id="skill-review" className="font-display text-lg font-semibold">
+          Review skill practice
+        </h2>
+        <Link
+          href={`/student/im3/practice/skills?skill=${encodeURIComponent(set.id)}&form=${form}`}
+          className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4"
+        >
+          {set.title} · Question {form + 1}
+        </Link>
+        <p>Check {missed.map(({ label }) => label).join(" · ")}.</p>
+        <p>This practice does not change your grade or mastery.</p>
+      </section>
+    );
+  }
+  return null;
+}
 
 function SkillList({ title, items, empty }: { title: string; items: ReadySkill[]; empty: string }) {
   const heading = (
@@ -64,11 +107,12 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
     ready: boolean;
     reviewStep?: string;
   };
-  const [progress, steps, suggestions, savedSteps]: [
+  const [progress, steps, suggestions, savedSteps, skillReview]: [
     StudentVisualizationV1 | null,
     Step[] | null,
     Question[] | null,
     Awaited<ReturnType<typeof savedPrerequisiteReview>>,
+    Awaited<ReturnType<typeof recentSkillReview>>,
   ] = await Promise.all([
     fetchInternalQuery("student/knowledge_state:getStudentKnowledgeState", student).catch(
       () => null,
@@ -80,6 +124,7 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
       ? fetchInternalQuery("student/knowledge_state:getNextIndependent", student).catch(() => null)
       : [],
     savedPrerequisiteReview(courseKey, claims.sub),
+    im3 ? recentSkillReview(claims.sub) : null,
   ]);
 
   const back = (
@@ -154,16 +199,15 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
         {back}
         <h1 className="text-3xl font-display font-bold text-foreground">My skills</h1>
       </div>
-      {!im3 && (
-        <Link
-          className="inline-flex min-h-11 items-center text-primary underline"
-          href={coursePath("student", courseKey, "practice")}
-        >
-          Open practice
-        </Link>
-      )}
+      <Link
+        className="inline-flex min-h-11 items-center text-primary underline"
+        href={coursePath("student", courseKey, im3 ? "practice/skills" : "practice")}
+      >
+        {im3 ? "Practice a specific skill" : "Open practice"}
+      </Link>
       <RecommendedNextPanel recommendedNext={recommendedNext} />
       {savedSteps}
+      {skillReview}
       {steps === null ? (
         <p role="status">We could not load practice. Reload this page to try again.</p>
       ) : steps.length > 0 ? (

@@ -3,6 +3,7 @@ import { render, screen, within } from "@testing-library/react";
 import { fetchInternalQuery } from "@/lib/convex/server";
 import * as graph from "@/lib/curriculum/skill-graph-loader";
 import KnowledgeStatePage from "@/app/student/[course]/knowledge-state/page";
+import { im3SkillSets } from "@/lib/practice/im3-skills";
 
 vi.mock("@/lib/auth/server", () => ({
   requireStudentSessionClaims: vi.fn().mockResolvedValue({ sub: "p1", username: "student" }),
@@ -10,7 +11,7 @@ vi.mock("@/lib/auth/server", () => ({
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: vi.fn(),
   internal: {
-    study: { getPrerequisiteReview: "misses" },
+    study: { getPrerequisiteReview: "misses", getIm3SkillAttempts: "skillAttempts" },
     student: { getDashboardData: "lessons" },
   },
 }));
@@ -42,6 +43,7 @@ async function page(
   steps: unknown = [],
   next: unknown = [],
   lessons = [dashboardLesson],
+  attempts: unknown = [],
 ) {
   vi.spyOn(graph, "loadFullCurriculumGraph").mockReturnValue({
     nodes: [
@@ -67,6 +69,10 @@ async function page(
       return steps;
     }
     if (ref === "misses") return [];
+    if (ref === "skillAttempts") {
+      if (attempts instanceof Error) throw attempts;
+      return attempts;
+    }
     if (ref === "lessons") {
       if (!lessonsAvailable) throw new Error("Lessons unavailable");
       return [
@@ -144,6 +150,65 @@ it("distinguishes empty progress from an error and offers no placement or unearn
   expect(screen.queryByTestId("recommended-next-panel")).toBeNull();
   expect(screen.queryByText(skill.title)).toBeNull();
   expect(screen.queryByRole("link", { name: /placement/i })).toBeNull();
+  expect(screen.getByRole("link", { name: "Practice a specific skill" })).toHaveAttribute(
+    "href",
+    "/student/im3/practice/skills",
+  );
+  expect(screen.queryByRole("region", { name: "Review skill practice" })).toBeNull();
+});
+
+const profit = im3SkillSets[0];
+const skillMiss = { id: profit.id, form: 2, correct: [true, false, true] };
+const skillReview = { name: "Review skill practice" };
+
+it("reopens the most recent unresolved skill question with no lesson or mastery credit", async () => {
+  await page(
+    { ...progress, ready: [], mastered: [] },
+    false,
+    [],
+    [],
+    [],
+    [
+      { ...skillMiss, id: "earlier:" + profit.id },
+      { ...skillMiss, form: 4 },
+      { ...skillMiss, form: 0, correct: [true, true, true] },
+      { ...skillMiss, form: 0 },
+      { ...skillMiss, form: 1, correct: [false] },
+      skillMiss,
+      { ...skillMiss, correct: [true, true, true] },
+    ],
+  );
+  expect(fetchInternalQuery).toHaveBeenCalledWith("skillAttempts", { userId: "p1" });
+  const area = screen.getByRole("region", skillReview);
+  const link = within(area).getByRole("link", { name: profit.title + " · Question 3" });
+  expect(link).toHaveAttribute(
+    "href",
+    "/student/im3/practice/skills?skill=" + profit.id + "&form=2",
+  );
+  expect(area).toHaveTextContent("Check b.");
+  expect(area).toHaveTextContent("This practice does not change your grade or mastery.");
+  expect(screen.getByText("Mastered skills (0)")).toBeVisible();
+  expect(screen.queryByTestId("recommended-next-panel")).toBeNull();
+});
+
+it("clears a corrected question and keeps a different skill separate", async () => {
+  await page(
+    progress,
+    true,
+    [],
+    [],
+    [],
+    [{ ...skillMiss, correct: [true, true, true] }, skillMiss, { ...skillMiss, id: "unknown" }],
+  );
+  expect(screen.queryByRole("region", skillReview)).toBeNull();
+  expect(screen.getByText("Graph quadratic functions")).toBeVisible();
+});
+
+it("keeps direct practice and progress if recent skill answers are unavailable", async () => {
+  await page(progress, true, [], [], [], new Error("Unavailable"));
+  expect(screen.getByText(/could not load recent skill answers/i)).toBeVisible();
+  expect(screen.getByRole("link", { name: "Practice a specific skill" })).toBeVisible();
+  expect(screen.getByText("Graph quadratic functions")).toBeVisible();
 });
 
 it.each([null, new Error("Progress unavailable")])(
