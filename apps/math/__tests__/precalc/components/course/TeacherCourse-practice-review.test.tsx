@@ -304,7 +304,7 @@ it("shows the degree limit for an incomplete score without attaching it to anoth
   expect(note.closest("li")).toHaveTextContent("Check one possible earlier step");
 });
 
-it("identifies Form B as practice on the correct Independent score", () => {
+it("keeps the regular Independent miss on its own row after a correct Form B", () => {
   const original = attempt(degree, 1, 0, 1, "independent_practice");
   const alternate = {
     ...attempt(degree, 2, 1, 1, "independent_practice"),
@@ -315,6 +315,41 @@ it("identifies Form B as practice on the correct Independent score", () => {
   expect(row).toHaveTextContent("1/1");
   expect(row).toHaveTextContent("Feedback 2");
   expect(row).not.toHaveTextContent("Feedback 1");
+  const missed = screen.getByText(/Check one possible earlier step/).closest("li");
+  expect(missed).toHaveTextContent("0/1");
+  expect(missed).toHaveTextContent("Feedback 1");
+  expect(missed).not.toHaveTextContent("Form B");
+});
+
+it("keeps only the latest regular miss after repeated Form B and Guided successes", () => {
+  const regular = (time: number, score: number) =>
+    attempt(ends, time, score, 12, "independent_practice");
+  const alternate = (time: number) => ({ ...regular(time, 12), alternate: true as const });
+  show(
+    [alternate(4), regular(3, 11), alternate(2), regular(1, 10), alternate(5)],
+    [regular(6, 9), alternate(7), attempt(ends, 8, 12, 12)],
+    [regular(9, 11), alternate(10), regular(11, 12), alternate(12)],
+    [alternate(13), alternate(14)],
+  );
+  const checks = screen.getAllByText(/Check one possible earlier step/);
+  expect(checks).toHaveLength(2);
+  expect(checks[0].closest("li")).toHaveTextContent("Feedback 3");
+  expect(checks[1].closest("li")).toHaveTextContent("Feedback 6");
+  expect(screen.getAllByText("Form B · Practice only")).toHaveLength(8);
+});
+
+it("does not recover an old miss through an ambiguous regular result after Form B", () => {
+  const first = attempt(table, 1, 0, 1, "independent_practice");
+  const tie = attempt(table, 2, 0, 1, "independent_practice");
+  const alternate = {
+    ...attempt(table, 3, 1, 1, "independent_practice"),
+    alternate: true as const,
+  };
+  show(
+    [first, tie, { ...tie, _id: "conflict", score: 1 }, alternate],
+    [first, { ...tie, score: undefined }, alternate],
+  );
+  expect(screen.queryByText(/Check one possible earlier step/)).toBeNull();
 });
 
 const reviewTime = Date.UTC(2026, 11, 15, 10);

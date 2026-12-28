@@ -388,15 +388,21 @@ function PracticeResults({
     const latest = latestScoredAttempt(attempts, max);
     if (!latest) continue;
     if (node === PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_NODE_ID) degreeResult = latest;
-    // A correct Guided answer cannot resolve an Independent error.
-    const result =
-      latest.score === max && latest.stableActivityId === `${node}.guided_practice`
-        ? latestScoredAttempt(
-            attempts.filter((s) => s.stableActivityId === `${node}.independent_practice`),
+    // Guided and Form B successes cannot resolve a regular Independent error.
+    let selected = latest;
+    if (latest.score === max) {
+      const independent = attempts.filter(
+        (s) => s.stableActivityId === `${node}.independent_practice`,
+      );
+      selected = latestScoredAttempt(independent, max) ?? latest;
+      if (selected.alternate && selected.score === max) {
+        selected =
+          latestScoredAttempt(
+            independent.filter((s) => !s.alternate),
             max,
-          )
-        : latest;
-    const selected = result ?? latest;
+          ) ?? selected;
+      }
+    }
     reviews.set(selected, selected.score === max ? { node } : { node, check, earlier });
   }
   return (
