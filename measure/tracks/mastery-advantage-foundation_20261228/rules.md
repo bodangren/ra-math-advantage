@@ -1,0 +1,99 @@
+# Rules for the Mastery Advantage Foundation
+
+Status: draft for Task 1.1. It implements Decisions 1 to 5 of 28 December 2026.
+After review, these rules change the shared specification. That file also serves other domains, so the changes for them need a check first.
+
+## 1. Evidence (changes sections 8.4 and 13.1)
+
+- The app checks each part of a question. Each part names its skill.
+- One question gives at most one result for each skill. If all its parts for that skill are correct, the result is correct. Parts of one question are not separate answers, because they depend on each other.
+- An independent first answer is evidence. Help, a shown solution, Guided work and an immediate correction are not.
+- Each evidence record stores the question type and the seed of the question. The server sets the seed. The browser cannot supply it.
+- The record also stores the generator version, because a changed generator can make a different question from the same seed.
+- The same question type with a new seed is new evidence, if the question is different. The same type and seed is a repeat. It is not new evidence.
+- A fixed question has no seed. Its ID identifies it, and it gives evidence only one time.
+- The app gives no score, percentage or grade.
+
+## 2. Proficiency of an objective (replaces section 13.2)
+
+Combine all evidence for the skills of the objective. An objective is **proficient** when all these conditions are true:
+
+1. It has at least 12 results.
+2. Each required question type has at least two results.
+3. The latest result of each required type is correct.
+4. The corrected result is 0.70 or more. Use the recency weight, the 95% lower limit and the guess correction of section 13.1.
+
+The number of required types is never more than the number that exists. If an objective has too few types or questions, its state is "not measured".
+
+| Results | Corrected result | Proficient |
+| --- | --- | --- |
+| 12 correct | 0.808 | Yes |
+| First incorrect, then 11 correct | 0.727 | Yes |
+| First two incorrect, then 10 correct | 0.653 | Not yet |
+| 11 correct, then one incorrect | 0.648 | Not yet |
+
+A student who misses the first three and then answers with 95% accuracy needs about 20 answers.
+A student with 70% accuracy passes about 4% of the time at one check. With 95% accuracy, it is 67% after 12 answers and 84% after 24.
+
+## 3. Memory and mastery (replaces sections 2.1.1 and 2.2)
+
+- Memory comes from the scheduler. The memory of an objective is the lowest memory of its required skills.
+- **Mastered** means proficient, with correct answers on at least two different days, and memory of 0.70 or more.
+- The present entry limit of 0.90 is removed. It rejects students who spread their work. Memory falls only with time and rises only after a review, so the state cannot change back and forth.
+- A successful review restores mastery. It does not require new proof of proficiency.
+
+## 4. States
+
+| State | Condition |
+| --- | --- |
+| Not measured | No evidence, or not enough questions exist. |
+| Not enough evidence | Fewer results than rule 2 requires. |
+| Difficulty | At least four results, and at most one of the last four is correct. |
+| Not yet proficient | Enough results, but rule 2 is not met. |
+| Proficient | Rule 2 is met on one day only. |
+| Mastered | Rule 3 is met. |
+| Proficient, review due | Proven on two or more days, and memory is below 0.70. |
+
+"Difficulty" is false for a 95% student less than 1 time in 1,000, and for a 70% student about 1 time in 12.
+
+## 5. Prerequisites and readiness (replaces sections 2.5 and 10.4 for this domain)
+
+- A prerequisite is a skill that the student must use to do the target without help, as the class teaches and assesses it.
+- Each skill records if its prerequisite list is examined. If it is not, readiness is "not known".
+- A prerequisite can be a group: "at least one of these methods". The best member of the group counts.
+- A prerequisite is **met** when the latest two results for that skill are correct, on different questions, or when its objective is proficient and its latest result is correct.
+- A prerequisite is **not met** when its latest result is incorrect. In all other cases it is "not known".
+- "Not known" starts a short check. It does not block. "Not met" starts repair. The student can still try the target.
+- Low memory never makes a prerequisite "not met". It adds a short review.
+- A link can direct work only if it is approved and a question can prove its source.
+
+Two correct results are a weak proof: a 70% student passes half of the time. This is acceptable, because an error costs one failed question and then starts repair. Proficiency keeps the strict rule.
+
+## 6. Review schedule (changes section 12.1)
+
+Each skill has one review schedule. The question types change from one review to the next. Today each type has its own schedule.
+
+The table assumes no errors, two minutes for each answer, a recall target of 0.90 and evenly spaced work. Some reviews also count as evidence, so the true load is lower. Errors increase it.
+
+| Course | Objectives | Skills | Evidence answers | Later reviews | Total minutes | Minutes for each school day |
+| --- | --- | --- | --- | --- | --- | --- |
+| IM1 | 145 | 522 | 1,740 | 1,659 | 6,798 | 29 |
+| IM2 | 130 | 253 | 1,560 | 804 | 4,728 | 18 |
+| IM3 | 105 | 231 | 1,260 | 734 | 3,988 | 14 |
+| AP Precalculus | 90 | 112 | 1,080 | 356 | 2,872 | 16 |
+
+The last column removes 36 mastery periods for IM1, IM2 and IM3. AP Precalculus has none. It includes the independent questions in normal lessons.
+With three schedules for each skill, IM1 needs 66 minutes. The present default target of 0.95 increases the reviews by about half, so this plan uses 0.90.
+
+IM1 has the least space. Task 2.2 must merge its duplicate and very small skills.
+
+## 7. Check of the rules
+
+A small model of rules 2 to 4 gave these results:
+
+- 12 correct answers in one day and on 12 different days gave the same corrected result.
+- In 100,000 random histories, one more correct answer never lowered a proven state or a corrected result.
+- One correct answer of one gave "not enough evidence". Six incorrect answers gave "difficulty".
+- A proven objective after a long break gave "proficient, review due".
+
+This checks the rules. It does not check the app. Tasks 1.3 and 4.1 do that.

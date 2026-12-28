@@ -9,6 +9,9 @@ Verification and Checkpointing Protocol)
 
 ### Start Gate
 
+Change of 28 December 2026: S1 and S2 run as Task 2.4 of `mastery-advantage-foundation_20261228`. That task
+first confirms that the open v3.2 narrowing does not change skill IDs. Then it removes the first condition below.
+
 Do not start S1 until these conditions are true:
 
 - `kst-srs-v3-2-im3-runtime-migration_20260710` is complete in `measure/tracks.md`.

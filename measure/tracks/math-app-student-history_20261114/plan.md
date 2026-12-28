@@ -10,6 +10,9 @@ Verification and Checkpointing Protocol)
 
 ### Start Gate
 
+Change of 28 December 2026: the knowledge state part starts after Phase 4 of
+`mastery-advantage-foundation_20261228`. IM1, IM2 and AP Precalculus write no evidence before then.
+
 Do not start S1 until `math-app-retire-old-apps_20261114` is closed in `measure/tracks.md`.
 
 ### Gate Commands

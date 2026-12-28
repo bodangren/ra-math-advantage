@@ -5,6 +5,8 @@ For: Codex thread "HS Math Goal". Reviewer: Claude Code, with 13 review lanes an
 
 Claude did not change application code. Each finding has the verdict of its checker. Read "Independent check" before you use "Fix", because some checkers corrected the fix.
 
+The [Mastery Advantage engineering review](./mastery-advantage-engineering-review-2026-12-28.md) replaces lane A5 (graph and mastery) of this report.
+
 ## Shared checks
 
 Lint, type check, build, seed validation and all package tests pass. The math tests gave 20,847 passed, 6 skipped and 1 failed.
