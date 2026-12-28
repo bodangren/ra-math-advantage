@@ -822,6 +822,14 @@ it.each([
 );
 
 it.each([
+  ["1.4", 7, 7, 1, false],
+  ["1.4", 7, 8, 1, false],
+  ["1.4", 7, 9, 1, false],
+  ["1.4", 6, 6, 0, false], // A repeated real root does not require imaginary factors.
+  ["2.1", 1, 1, 1, false],
+  ["2.1", 1, 7, 1, false],
+  ["2.1", 1, 8, 1, false],
+  ["2.1", 2, 9, 0, false], // The pressure model asks for domains and a graph.
   ["1.5", 8, 15, 1, false],
   ["8.1", 2, 8, 2, false],
   ["8.1", 3, 10, 1, false],
@@ -830,7 +838,7 @@ it.each([
   ["8.1", 3, 8, 0, false], // Example 8 belongs to Example 2.
   ["1.5", 4, 12, 0, false], // No check covers the parent exercise.
 ] as const)(
-  "matches the optional IM3 %s question after %i, Example %i, to check %i (stale %s)",
+  "matches IM3 %s phase example %i, scored Example %i, to check %i (stale %s)",
   async (lesson, parent, example, checkNumber, stale) => {
     const { fetchInternalQuery } = await import("@/lib/convex/server");
     const [unitNumber, lessonNumber] = lesson.split(".").map(Number);
@@ -845,7 +853,7 @@ it.each([
           phaseType: "independent_practice",
           exampleNumber: parent,
           status: "completed",
-          sections: [parent, example].map((n, i) => ({
+          sections: [...new Set([parent, example])].map((n, i) => ({
             id: "section-" + n,
             sequenceOrder: i + 1,
             sectionType: "activity",

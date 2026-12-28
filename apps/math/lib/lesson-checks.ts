@@ -2436,6 +2436,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
   "1.4": [
     // 750 → 754
     {
+      examples: [7],
       title: "Factor a sum of squares over the complex numbers",
       savedPracticePath: "prerequisites?pair=750-754",
       earlierLesson: "Integrated Math 3, Lesson 1.3",
@@ -2586,6 +2587,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
   "2.1": [
     // 868 → 867
     {
+      examples: [1],
       title: "Combine terms before predicting both ends of a polynomial",
       savedPracticePath: "prerequisites?pair=868-867",
       earlierLesson: "Integrated Math 3, Lesson 2.1",
