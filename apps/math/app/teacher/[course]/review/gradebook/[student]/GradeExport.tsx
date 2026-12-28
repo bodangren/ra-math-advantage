@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { EvidenceRows } from "@math-platform/lesson-renderer/components";
+import { CurriculumReviewDownload } from "@/components/teacher/CurriculumReviewDownload";
 
 export function GradeExport({
   grades,
@@ -14,7 +15,7 @@ export function GradeExport({
   return (
     <details className="my-4 space-y-3 rounded-panel border border-subtle p-3">
       <summary className="cursor-pointer font-semibold">Export</summary>
-      <p>Paste the selected grade into Student progress under Review AP Precalculus grades.</p>
+      <CurriculumReviewDownload section="Review AP Precalculus grades" />
       <label className="block">
         Graded response
         <select

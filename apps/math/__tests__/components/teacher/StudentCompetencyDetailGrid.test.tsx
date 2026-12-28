@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
+import { expectReportDownload } from "@/__tests__/fixtures/exports/expectReportDownload";
 import { StudentCompetencyDetailGrid } from "@/components/teacher/StudentCompetencyDetailGrid";
 import { reviewChecks } from "@/lib/activities/lesson-review";
 import type { StudentCompetencyDetail } from "@math-platform/teacher-reporting-core";
@@ -566,6 +567,7 @@ it("copies ordered checks on each visible row and clears the key on a student, c
     const prefixed = original.map((row) => "@A_12\t" + row);
     fireEvent.change(key(), { target: { value: "A_12" } });
     expect(rows()).toHaveValue(prefixed.join("\n"));
+    expectReportDownload(rows(), "Review IM3 work");
     fireEvent.click(screen.getByRole("button", { name: "Copy evidence text" }));
     expect(await screen.findByText("Evidence text copied.")).toBeVisible();
     expect(writeText).toHaveBeenCalledWith(prefixed.join("\n"));

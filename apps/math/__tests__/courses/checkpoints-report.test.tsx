@@ -1,5 +1,6 @@
 import { expect, it, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
+import { expectReportDownload } from "@/__tests__/fixtures/exports/expectReportDownload";
 import Assessments from "@/app/teacher/[course]/assessments/page";
 import Checkpoints from "@/app/teacher/[course]/checkpoints/page";
 vi.mock("@/lib/auth/server", () => ({
@@ -212,9 +213,9 @@ it.each(["im1", "im2"])(
         "-",
       ],
     ].map((row) => row.join("\t"));
-    expect(screen.getByLabelText(one ? "IM1 practice rows" : "IM2 checkpoint rows")).toHaveValue(
-      rows.join("\n"),
-    );
+    const exported = screen.getByLabelText(one ? "IM1 practice rows" : "IM2 checkpoint rows");
+    expect(exported).toHaveValue(rows.join("\n"));
+    expectReportDownload(exported, one ? "Review IM1 practice" : "Review IM2 checkpoints");
     expect(Array.from(container.querySelectorAll("time"), (t) => t.dateTime)).toEqual(
       Array.from({ length: 11 }, (_, i) => iso(i)),
     );

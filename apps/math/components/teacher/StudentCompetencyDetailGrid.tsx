@@ -6,6 +6,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { rosterHref, type RosterFilter } from "./TeacherRosterFilter";
 import { EvidenceRows } from "@math-platform/lesson-renderer/components";
+import { CurriculumReviewDownload } from "./CurriculumReviewDownload";
 import { StepProgress } from "@/components/activities/lesson-1-1/StepProgress";
 import { WrittenReview } from "@/components/activities/lesson-1-1/WrittenReview";
 import { OtherReviewSteps } from "./OtherReviewSteps";
@@ -438,6 +439,7 @@ function IndependentWork({
       {evidence && (
         <details className="space-y-2 rounded-xl border border-border p-4">
           <summary className="cursor-pointer font-medium">Export</summary>
+          <CurriculumReviewDownload section="Review IM3 work" />
           <p className="text-sm text-muted-foreground">
             Copy the filtered practice on this page, including dates and available review check
             codes for missed steps.

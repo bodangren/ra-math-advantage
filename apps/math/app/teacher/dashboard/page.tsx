@@ -1,4 +1,5 @@
 import { coursePath } from "@/lib/courses/paths";
+import { CurriculumReviewDownload } from "@/components/teacher/CurriculumReviewDownload";
 import {
   TeacherRosterFilter,
   rosterHref,
@@ -222,16 +223,9 @@ export default async function TeacherDashboardPage({
             test results.
           </p>
           <p>
-            This draft contains answer keys for all four courses. Keep it private. Use anonymous
-            student codes. The file does not import your class records automatically.
+            Use anonymous student codes. The file does not import your class records automatically.
           </p>
-          <a
-            href="/api/teacher/curriculum-review"
-            download
-            className="inline-flex min-h-11 items-center font-medium underline"
-          >
-            Download the standards and MAP Growth report (HTML, 6 MB)
-          </a>
+          <CurriculumReviewDownload />
         </div>
       </details>
 

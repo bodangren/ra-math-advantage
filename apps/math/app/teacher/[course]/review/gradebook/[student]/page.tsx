@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { FunctionReturnType } from "convex/server";
 import { LessonMarkdownRenderer } from "@math-platform/lesson-renderer";
 import { EvidenceRows } from "@math-platform/lesson-renderer/components";
+import { CurriculumReviewDownload } from "@/components/teacher/CurriculumReviewDownload";
 import { ResponseGradeForm, SharedStepReview } from "@/components/precalc/course/TeacherCourse";
 import { requireCourse } from "@/lib/courses/access";
 import { notFound } from "next/navigation";
@@ -254,7 +255,7 @@ export default async function TeacherResponses({
                 className="space-y-3 rounded-panel border border-subtle p-3"
               >
                 <summary className="cursor-pointer font-semibold">Export</summary>
-                <p>Paste these rows into Student progress under Review AP Precalculus practice.</p>
+                <CurriculumReviewDownload section="Review AP Precalculus practice" />
                 <EvidenceRows
                   label="AP Precalculus practice rows"
                   className="input-field block w-full select-all font-mono text-sm"

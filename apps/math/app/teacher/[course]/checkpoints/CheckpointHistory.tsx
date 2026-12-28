@@ -1,5 +1,6 @@
 import { formatSchoolTime } from "@math-platform/app-shell/components";
 import { EvidenceRows } from "@math-platform/lesson-renderer/components";
+import { CurriculumReviewDownload } from "@/components/teacher/CurriculumReviewDownload";
 import type { CheckpointAttempt, CheckpointReport } from "@/convex/integrated";
 
 type Answers = CheckpointAttempt["step"];
@@ -92,10 +93,9 @@ export function CheckpointHistory({
       {rows.length > 0 && (
         <details className="space-y-3 rounded-xl border p-4">
           <summary className="cursor-pointer py-2 font-semibold">Export this module</summary>
-          <p>
-            In Student progress, paste these rows into{" "}
-            {im1 ? "Review IM1 practice" : "Review IM2 checkpoints"}. Use rows for one student only.
-          </p>
+          <CurriculumReviewDownload
+            section={im1 ? "Review IM1 practice" : "Review IM2 checkpoints"}
+          />
           <EvidenceRows
             label={im1 ? "IM1 practice rows" : "IM2 checkpoint rows"}
             value={rows.join("\n")}

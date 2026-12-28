@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, afterEach, it, expect, vi } from "vitest";
+import { expectReportDownload } from "@/__tests__/fixtures/exports/expectReportDownload";
 import Dashboard from "@/app/teacher/[course]/review/page";
 import Gradebook from "@/app/teacher/[course]/review/gradebook/page";
 import Responses from "@/app/teacher/[course]/review/gradebook/[student]/page";
@@ -259,6 +260,7 @@ it("exports a fractional grade with its exact time and excludes unusable scores 
   fireEvent.click(screen.getByText("Export"));
   expect(screen.getByLabelText("Graded response").querySelectorAll("option")).toHaveLength(1);
   const exported = screen.getByLabelText("AP Precalculus grade row");
+  expectReportDownload(exported, "Review AP Precalculus grades");
   expect(exported).toHaveAttribute("readonly");
   expect(exported).toHaveValue(
     "APPC\t4.14\t3\tIndependent Practice\t2026-12-20T23:59:59.987Z\t2026-12-20T23:59:59.987Z\t1.5\t1.5",
@@ -355,9 +357,9 @@ it("keeps step history and shared answers out of the practice export", async () 
   expect(item).toHaveTextContent("Correct answers · 3 of 3");
   fireEvent.click(screen.getByText("Shared steps · " + title));
   expect(screen.getByText(/Student answer · Negative · Correct/)).toBeVisible();
-  expect(screen.getByLabelText("AP Precalculus practice rows")).toHaveValue(
-    "APPC\ttransfer.v1\t2026-12-20T23:59:59.000Z\t760\t13\t3\t4\tsigns",
-  );
+  const exported = screen.getByLabelText("AP Precalculus practice rows");
+  expectReportDownload(exported, "Review AP Precalculus practice");
+  expect(exported).toHaveValue("APPC\ttransfer.v1\t2026-12-20T23:59:59.000Z\t760\t13\t3\t4\tsigns");
 });
 
 it("shows verified practice but omits a skill with an invalid latest attempt from every export", async () => {
