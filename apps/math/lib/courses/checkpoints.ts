@@ -18,12 +18,15 @@ type Task = {
   answer: number;
   explanation: string;
   hint?: string;
+  practicePair?: string;
   tolerance?: number;
 };
-type Target = Task & { wrong: number; title: string; source?: string };
+type Target = Task & { wrong: number; title: string; source?: string; teacher: string };
+const reviewKinds = ["specific", "product", "outer", "root", "equation"] as const;
 type Guide = {
   title: string;
   source: string;
+  teacher: string;
   step: Task;
   retry: Task;
   specific: Target;
@@ -59,7 +62,7 @@ export function reviewFor(course: IntegratedKey, slug: string, initial: string) 
     };
   }
   const guide: Guide = reviews[slug as keyof typeof reviews];
-  const kind = (["specific", "product", "outer", "root", "equation"] as const).find((key) => {
+  const kind = reviewKinds.find((key) => {
     const target = guide[key];
     return target && matchesNumericAnswer(initial, target.wrong);
   });
@@ -72,6 +75,20 @@ export function reviewFor(course: IntegratedKey, slug: string, initial: string) 
     retry: guide.retry,
   };
 }
+
+// The teacher report records the selected branch without the student's raw answer.
+export function teacherCheckpointReview(course: IntegratedKey, slug: string, result: string) {
+  const guide: Guide | undefined =
+    course === "im1"
+      ? im1[slug as keyof typeof im1]?.review
+      : reviews[slug as keyof typeof reviews];
+  if (!guide) return;
+  const key = reviewKinds.find((kind) => kind === result);
+  const branch = key && guide[key];
+  if (!branch && result !== "general") return;
+  return { focus: branch ?? guide, step: branch ?? guide.step, retry: guide.retry };
+}
+
 export function gradeCheckpoint(
   course: IntegratedKey,
   slug: string,

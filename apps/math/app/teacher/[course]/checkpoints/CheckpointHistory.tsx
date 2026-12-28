@@ -2,6 +2,9 @@ import { formatSchoolTime } from "@math-platform/app-shell/components";
 import { EvidenceRows } from "@math-platform/lesson-renderer/components";
 import { CurriculumReviewDownload } from "@/components/teacher/CurriculumReviewDownload";
 import type { CheckpointAttempt, CheckpointReport } from "@/convex/integrated";
+import { teacherCheckpointReview, type IntegratedKey } from "@/lib/courses/checkpoints";
+import { coursePath } from "@/lib/courses/paths";
+import { links } from "@/curriculum/prerequisite-practice.json";
 
 type Answers = CheckpointAttempt["step"];
 
@@ -16,6 +19,50 @@ const dates = (answers: Answers) => answers.map(({ at }) => iso(at)).join(",") |
 
 function submitted(at: number) {
   return <time dateTime={iso(at)}>{formatSchoolTime(at)}</time>;
+}
+
+function reviewStep(course: IntegratedKey, unit: number, number: number, result: string) {
+  const slug = `module-${unit}-lesson-${number}`;
+  const review = teacherCheckpointReview(course, slug, result);
+  if (!review) return null;
+  const { focus, step, retry } = review;
+  const pair = step.practicePair;
+  const earlier =
+    pair &&
+    links.find(
+      (row) =>
+        row.target === `${course.toUpperCase()}.${unit}.${number}` &&
+        `${row.from}-${row.to}` === pair,
+    );
+  return (
+    <details className="rounded-lg border p-3">
+      <summary className="min-h-11 cursor-pointer py-2 font-semibold">
+        Step to check · {focus.title}
+      </summary>
+      <div className="space-y-2">
+        <p>{focus.source ?? "This lesson"}</p>
+        <p>{focus.teacher}</p>
+        <h4 className="font-semibold">Guided step</h4>
+        <p>{step.prompt}</p>
+        <p>{step.explanation}</p>
+        {earlier && (
+          <a
+            className="inline-flex min-h-11 items-center text-primary underline"
+            href={coursePath(
+              "teacher",
+              course,
+              `assessments?prerequisites=${slug}#prerequisite-${pair}-check`,
+            )}
+          >
+            Teacher key · {earlier.title}
+          </a>
+        )}
+        <h4 className="font-semibold">Guided retry</h4>
+        <p>{retry.prompt}</p>
+        <p>{retry.explanation}</p>
+      </div>
+    </details>
+  );
 }
 
 export function CheckpointHistory({
@@ -87,6 +134,9 @@ export function CheckpointHistory({
                         </p>
                       )),
                     )}
+                    {j === attempts.length - 1 &&
+                      result !== "correct" &&
+                      reviewStep(course, unit, lesson.number, result)}
                   </li>
                 ))}
               </ol>

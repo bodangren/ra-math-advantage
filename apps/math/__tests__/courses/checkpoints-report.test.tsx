@@ -1,6 +1,10 @@
 import { expect, it, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import { expectReportDownload } from "@/__tests__/fixtures/exports/expectReportDownload";
+import { CheckpointHistory } from "@/app/teacher/[course]/checkpoints/CheckpointHistory";
+import firstCourse from "@/curriculum/im1/lesson-practice.json";
+import secondCourse from "@/curriculum/im2/checkpoint-review.json";
+import { links } from "@/curriculum/prerequisite-practice.json";
 import Assessments from "@/app/teacher/[course]/assessments/page";
 import Checkpoints from "@/app/teacher/[course]/checkpoints/page";
 vi.mock("@/lib/auth/server", () => ({
@@ -237,4 +241,100 @@ it("keeps incomplete histories out of the export and distinguishes unanswered le
   query.mockResolvedValue(records([[first], []]));
   view.rerender(await report("im1", "different"));
   expect(view.container.querySelector("textarea")).toBeNull();
+});
+
+it.each(["im1", "im2"] as const)(
+  "shows only the selected %s review and its exact teacher key",
+  (course) => {
+    const guides =
+      course === "im1"
+        ? Object.entries(firstCourse).map(([slug, lesson]) => [slug, lesson.review] as const)
+        : Object.entries(secondCourse);
+    let reviews = 0;
+    let keys = 0;
+    for (const [slug, guide] of guides) {
+      const [, unit, , n] = slug.split("-");
+      const branches = Object.entries(guide).flatMap(([kind, item]) =>
+        typeof item === "object" && "wrong" in item ? [{ kind, focus: item, step: item }] : [],
+      );
+      const cases = [{ kind: "general", focus: guide, step: guide.step }, ...branches];
+      const lessons = cases.map(({ kind }) => ({
+        number: Number(n),
+        title: slug,
+        id: kind,
+        standards: [],
+      }));
+      const view = render(
+        <CheckpointHistory
+          course={course}
+          unit={Number(unit)}
+          lessons={lessons}
+          student={{
+            ...student,
+            results: cases.map(() => "open"),
+            history: cases.map(({ kind }) => [{ ...first, result: kind }]),
+          }}
+        />,
+      );
+      const details = Array.from(view.container.querySelectorAll("details")).filter((el) =>
+        el.querySelector("summary")?.textContent?.startsWith("Step to check"),
+      );
+      expect(details, slug).toHaveLength(cases.length);
+      cases.forEach(({ focus, step }, i) => {
+        const detail = details[i];
+        expect(detail.querySelector("summary")).toHaveTextContent("Step to check · " + focus.title);
+        expect(detail).toHaveTextContent(focus.teacher);
+        expect(detail).toHaveTextContent("source" in focus ? focus.source : "This lesson");
+        expect(detail).toHaveTextContent(step.prompt);
+        expect(detail).toHaveTextContent(step.explanation);
+        expect(detail).toHaveTextContent(guide.retry.prompt);
+        expect(detail).toHaveTextContent(guide.retry.explanation);
+        const key = detail.querySelector("a");
+        if ("practicePair" in step) {
+          const pair = step.practicePair;
+          const task = links.find((row) => row.from + "-" + row.to === pair);
+          expect(task?.target).toBe(course.toUpperCase() + "." + unit + "." + n);
+          expect(key).toHaveAttribute(
+            "href",
+            "/teacher/" +
+              course +
+              "/assessments?prerequisites=" +
+              slug +
+              "#prerequisite-" +
+              pair +
+              "-check",
+          );
+          expect(key).toHaveTextContent(task!.title);
+          keys++;
+        } else expect(key).toBeNull();
+        reviews++;
+      });
+      view.unmount();
+    }
+    expect([reviews, keys]).toEqual(course === "im1" ? [186, 12] : [200, 8]);
+  },
+);
+
+it("shows only the open step, leaves the export unchanged and clears guidance on correction", async () => {
+  const guide = secondCourse["module-7-lesson-7"];
+  const missed = { ...first, result: "specific" };
+  const general = { ...first, result: "general", at: at + 3000 };
+  query.mockResolvedValue(records([[], [missed, general]]));
+  const view = render(await report("im2", student.studentId));
+  expect(screen.getAllByText(/^Step to check/)).toHaveLength(1);
+  expect(screen.getByText(guide.teacher)).toBeInTheDocument();
+  expect(screen.queryByText(guide.specific.teacher)).toBeNull();
+  const exported = view.container.querySelector("textarea")!.value;
+  expect(exported).toContain("specific");
+  expect(exported).toContain("general");
+  expect(exported).not.toContain(guide.teacher);
+  query.mockResolvedValue(
+    records([
+      [{ ...first, result: "unrecognized" }],
+      [missed, general, { ...first, at: at + 6000 }],
+    ]),
+  );
+  view.rerender(await report("im2", student.studentId));
+  expect(screen.queryByText(/^Step to check/)).toBeNull();
+  expect(screen.getByText(/Checkpoint 3 · Correct after review/)).toBeVisible();
 });
