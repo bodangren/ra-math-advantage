@@ -4,6 +4,7 @@ import { CurriculumReviewDownload } from "@/components/teacher/CurriculumReviewD
 import prerequisiteLessons from "@/curriculum/prerequisite-lessons.json";
 import { coursePath } from "@/lib/courses/paths";
 import type { CourseEntry } from "@/lib/courses/registry";
+import { ObjectiveStates, type ObjectiveRow } from "@/components/courses/ObjectiveStates";
 import { links } from "@/curriculum/prerequisite-practice.json";
 import {
   publicFields,
@@ -65,6 +66,7 @@ interface StudentDetailUnit {
 
 interface StudentDetail {
   practice?: SavedAttempt[];
+  objectives?: ObjectiveRow[] | null;
   prerequisites?: {
     pair: string;
     stage: Stage;
@@ -473,6 +475,12 @@ function StudentDetailView({
               .join("\n")}
           />
         </details>
+      )}
+      {detail.objectives && (
+        <section aria-label="Objectives" className="card-workbook p-5 space-y-2">
+          <h2 className="text-lg font-semibold">Objectives</h2>
+          <ObjectiveStates rows={detail.objectives} />
+        </section>
       )}
       {!!detail.practice?.length && (
         <section aria-label="Recent practice" className="space-y-2">

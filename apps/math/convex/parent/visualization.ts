@@ -37,6 +37,8 @@
 import { activeParentLinks } from "./links";
 import { internal } from "../_generated/api";
 import { isCourseKey } from "../../lib/courses/registry";
+import { objectiveReports } from "../mastery";
+import type { ObjectiveRow } from "../../components/courses/ObjectiveStates";
 import { internalQuery } from "../_generated/server";
 import { v } from "convex/values";
 import type { QueryCtx } from "../_generated/server";
@@ -78,6 +80,7 @@ export function buildParentProjectionPayload(
 export interface ParentCourseProjection {
   courseKey: string;
   projection: ParentVisualizationV1;
+  objectives: ObjectiveRow[] | null;
 }
 
 /** Verify the parent link before reading any course or progress data. */
@@ -119,6 +122,7 @@ export async function projectParentVisualizationHandler(
     courses.map(async ({ courseKey }) => ({
       courseKey,
       projection: await projectCourse(ctx, args.studentId, courseKey),
+      objectives: await objectiveReports(ctx, args.studentId, courseKey, Date.now()),
     })),
   );
 }

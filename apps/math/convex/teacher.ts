@@ -1,3 +1,4 @@
+import { objectiveReports } from "./mastery";
 import { recentIm3SkillAttempts, recentPrerequisites } from "./study";
 import { beforeClassStart, studentStartUnit } from "./lib/class_start";
 import { courseOf, courseRow, courseLessons, lessonByCourseAndSlug } from "./lib/courses";
@@ -1330,7 +1331,7 @@ export const getTeacherStudentDetail = internalQuery({
       return { status: "not_found" as const };
     }
 
-    const [organizationName, curriculum, progressRows, practice, prerequisites] = await Promise.all(
+    const [organizationName, curriculum, progressRows, practice, prerequisites, objectives] = await Promise.all(
       [
         getOrganizationName(ctx, teacher.organizationId),
         loadProgressPhases(ctx, teacher._id, args.courseKey),
@@ -1340,6 +1341,7 @@ export const getTeacherStudentDetail = internalQuery({
           .collect(),
         courseOf(args) === "im3" ? recentIm3SkillAttempts(ctx, { userId: student._id }) : [],
         recentPrerequisites(ctx, student._id, courseOf(args)),
+        objectiveReports(ctx, student._id, courseOf(args), args.now ?? Date.now()),
       ],
     );
     const now = args.now ?? Date.now();
@@ -1373,6 +1375,7 @@ export const getTeacherStudentDetail = internalQuery({
       snapshot,
       practice,
       prerequisites,
+      objectives,
       units: units.map((unit) =>
         beforeClassStart(unit.unitNumber, startUnit) ? { ...unit, beforeStart: true } : unit,
       ),

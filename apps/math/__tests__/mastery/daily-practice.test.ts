@@ -1,0 +1,101 @@
+// @vitest-environment node
+/** Daily Practice through the real server functions, for a class that starts in the middle of a course. */
+import { afterAll, describe, expect, it, vi } from "vitest";
+import { question } from "@/lib/practice/skill-questions";
+import { at, world, type Course, type Student } from "./world";
+
+vi.setConfig({ testTimeout: 60_000 });
+afterAll(() => void vi.useRealTimers());
+
+type World = Awaited<ReturnType<typeof world>>;
+async function school(courseKey: Course, lesson: string) {
+  at(0);
+  const w = await world();
+  await w.lesson(courseKey, lesson);
+  await w.ctx.db.patch(w.classes[courseKey], { startUnit: Number(lesson.split(".")[0]) });
+  const scope = (student: Student) => ({ studentId: w.students[student], courseKey });
+  const next = async (student: Student = "Ana") =>
+    (await w.run("mastery:getNext", { ...scope(student), now: Date.now() })).question;
+  const answer = async (correct: boolean, student: Student = "Ana") => {
+    const item = await next(student);
+    const answers = question(item.skillId, item.form)!.fields.map(([, key]) =>
+      correct ? String(key) : "?",
+    );
+    const saved = await w.run("mastery:saveAnswer", {
+      ...scope(student),
+      skillId: item.skillId,
+      form: item.form,
+      answers,
+    });
+    return { item, saved };
+  };
+  return { w, scope, next, answer };
+}
+const rows = (w: World) => w.rows.skill_answers ?? [];
+
+describe.each([
+  ["im3", "6.1"],
+  ["precalc", "3.2"],
+] as const)("a new student in %s Lesson %s", (courseKey, lesson) => {
+  it("gets a class question, then an earlier skill after a miss, then the class skill again", async () => {
+    const { next, answer } = await school(courseKey, lesson);
+    const first = await next();
+    expect(first.reason).toBe("class");
+    expect(JSON.stringify(first)).not.toContain("hint");
+    const { saved } = await answer(false);
+    expect(saved.correct).not.toContain(true);
+    const check = await next();
+    expect(check.reason).toBe("check");
+    expect(check.target).toBe(first.title);
+
+    // Correct answers prove the earlier skills. Then the student returns to a new class question.
+    let last = check;
+    for (let i = 0; i < 40 && last.reason !== "return"; i++) {
+      await answer(true);
+      last = await next();
+    }
+    expect(last).toMatchObject({ reason: "return", skillId: first.skillId });
+    expect(last.form).not.toBe(first.form);
+    expect(last.prompt).not.toBe(first.prompt);
+  });
+
+  it("gives different next questions and different reports to a correct and an incorrect student", async () => {
+    const { w, scope, next, answer } = await school(courseKey, lesson);
+    for (let i = 0; i < 6; i++) {
+      at(0, i);
+      await answer(true, "Ana");
+      await answer(false, "Ben");
+    }
+    expect((await next("Ana")).skillId).not.toBe((await next("Ben")).skillId);
+    const report = (student: Student) =>
+      w.run("mastery:getObjectives", { ...scope(student), now: Date.now() });
+    expect(await report("Ana")).not.toEqual(await report("Ben"));
+  });
+
+  it("reaches mastery of an objective after correct work on several days", async () => {
+    const { w, scope, next, answer } = await school(courseKey, lesson);
+    for (let day = 0; day < 12; day++)
+      for (let i = 0; i < 12; i++) {
+        at(day, i);
+        if (await next()) await answer(true);
+      }
+    const report = await w.run("mastery:getObjectives", { ...scope("Ana"), now: Date.now() });
+    expect(report.map((row: any) => row.state)).toContain("mastered");
+  });
+});
+
+describe("saved answers", () => {
+  it("accepts only the question that the server selected, one time", async () => {
+    const { w, scope, next } = await school("im3", "6.1");
+    const { skillId, form, fields } = await next();
+    const answers = fields.map(() => "0");
+    const save = (changes: object) =>
+      w.run("mastery:saveAnswer", { ...scope("Ana"), skillId, form, answers, ...changes });
+    expect(await save({ form: form + 1 })).toBeNull();
+    expect(await save({ skillId: "unknown" })).toBeNull();
+    expect(await save({ courseKey: "none" })).toBeNull();
+    expect(rows(w)).toHaveLength(0);
+    expect(await save({})).toEqual(await save({}));
+    expect(rows(w)).toHaveLength(1);
+  });
+});

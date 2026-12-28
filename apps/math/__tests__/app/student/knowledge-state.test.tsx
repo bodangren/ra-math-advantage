@@ -68,6 +68,7 @@ async function page(
       if (steps instanceof Error) throw steps;
       return steps;
     }
+    if (ref === "mastery:getObjectives") return null;
     if (ref === "misses") return [];
     if (ref === "skillAttempts") {
       if (attempts instanceof Error) throw attempts;
@@ -111,9 +112,7 @@ it("puts recommended lessons before progress and links only to accessible lesson
     "/student/im3/lesson/module-1-lesson-2",
   );
   expect(
-    screen.getByText(
-      "This page does not show mastery yet. Your checked answers stay in your lessons and practice.",
-    ),
+    screen.getByText(/^The app reports an objective after at least 12 independent answers/),
   ).toBeVisible();
   expect(screen.queryByText(/blocked|mastered|ready to learn|review due|grade|score/i)).toBeNull();
   expect(screen.queryByText("Graph quadratic functions")).toBeNull();
@@ -344,7 +343,8 @@ it("keeps practice first and opens only the lesson when the question is locked",
   const headings = screen.getAllByRole("heading", { level: 2 });
   expect(headings[0]).toHaveTextContent("Continue practice");
   expect(headings[1]).toHaveTextContent(scored.name);
-  expect(headings).toHaveLength(2);
+  expect(headings[2]).toHaveTextContent("Objectives");
+  expect(headings).toHaveLength(3);
   const panel = within(screen.getByRole("region", scored));
   expect(panel.getByText("Complete the earlier steps to reach Example 5.")).toBeVisible();
   expect(panel.getAllByRole("link")).toHaveLength(1);
