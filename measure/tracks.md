@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   [Teacher reporting](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#teacher-reporting-for-review-on-28-december) is ready for review. The dashboard separates course activity. Teachers can see the saved guided question and compare the latest prerequisite results. This review point includes 1,318 application tests and 22 browser checks. The wider goal remains paused. The school release has not changed.
    [Missed steps](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#missed-steps-on-28-december) now give students and teachers the same guidance. In `c878e193f`, ten more review prompts open matching practice. In `276eba6e3`, the math browser job installs Chromium. All 742 selected tests passed locally. Verify the hosted job after track closeout. The school release has not changed.
    [Three IM3 worksheet graphs](./archive/math-pilot-fastlane_20261126/evidence.md#three-im3-worksheet-graphs-on-28-december) have separate scores and follow-up questions. The teacher report covers 388 assignments and 2,911 scored fields. `dd2ed0d9a`
    [Saved steps](./archive/math-pilot-fastlane_20261126/evidence.md#saved-steps-and-earlier-checks-on-28-december) now open the marked question from both student pages in all four courses. Teachers can open earlier checks for 21 IM3 standard codes. The school deployment and graph approvals remain open.

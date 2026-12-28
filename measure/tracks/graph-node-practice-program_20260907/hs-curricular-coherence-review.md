@@ -12,6 +12,18 @@ The [school release](../../archive/math-pilot-fastlane_20261126/evidence.md#four
 
 ## Implementation after the audit
 
+### Teacher reporting for review on 28 December
+
+In **Students**, select one student. Select **Export prerequisite results**. In the private report, open **Student progress** and select **Review prerequisite results**. Paste the latest export once per course. For multiple courses, use the same temporary key. Verify the student against the school records. Select **Clear student work** before you change students.
+
+Each row shows the latest attempt for one step. A correct answer can follow help. A missing return result does not show a failed attempt. Check the missed part on the worksheet. Use a different problem to confirm the method without help. These results do not give credit or enter a MAP Growth comparison.
+
+In Integrated Math 2 Lesson 12.7, the paper asks for both x-values. Check the graph and both ordered pairs separately for A-REI.C.7. In Lesson 4.6, the same answer can be correct for the ramp and incorrect for the cable. **Review responses** now shows the saved question with its stage.
+
+The teacher dashboard counts prerequisite work for the selected course. The search for recent submissions and reviews stops after 24 skipped records per source. The dashboard can miss an older date. It withholds the inactivity alert when the search stops at this limit.
+
+These changes passed local checks. The school release has not changed.
+
 ### Missed steps on 28 December
 
 In `08401b3d0`, the unified app uses the first missed part of the return question to select help. The review covered 118 fields on 35 links to 17 skills with more than one prerequisite. An incorrect coordinate alone does not identify a solution method. The student now checks the ordered pair in both equations. The teacher sees the same instruction with the original answer key. A correction removes the prompt.
