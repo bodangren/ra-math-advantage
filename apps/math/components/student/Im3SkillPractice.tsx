@@ -150,6 +150,27 @@ function OptionalCheck({ set, form, correct }: { set: SetData; form: number; cor
   const { prerequisiteTarget, prerequisiteSources } = set;
   const firstMiss = correct.indexOf(false);
   if (!prerequisiteTarget || firstMiss < 0) return null;
+  // The unit circle check covers ratios. Only the first field asks for the reference angle.
+  if (
+    prerequisiteTarget === 913 &&
+    firstMiss === 0 &&
+    correct.length === 4 &&
+    correct.slice(1).every(Boolean)
+  ) {
+    return (
+      <div>
+        <a
+          className="inline-flex min-h-11 items-center text-primary underline underline-offset-4"
+          href={`/student/im3/practice/skills?skill=math.us-hs.skill.find-a-reference-angle&form=${form}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Practice finding a reference angle in a new tab
+        </a>
+        <p>Return to the original tab to review question {form + 1}.</p>
+      </div>
+    );
+  }
   const source = prerequisiteSources?.[firstMiss];
   const pair =
     source &&

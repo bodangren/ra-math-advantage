@@ -35,6 +35,10 @@ it.each([
   [825, [2], "345-825"],
   [825, [0, 2], ""],
   [735, [0], ""],
+  [913, [1], ""],
+  [913, [2], ""],
+  [913, [3], ""],
+  [913, [0, 1], ""],
 ] as const)(
   "links saved target %i misses %j to the supported pair %s",
   async (target, missed, pair) => {
@@ -63,6 +67,58 @@ it.each([
           `/student/im3/prerequisites?skill=${id}&form=${form}${pair ? "&pair=" + pair : ""}`,
       ),
     );
+  },
+);
+
+it.each([
+  [0, ["30", "1/2", "-1/2", "-1"]],
+  [1, ["30", "-1/2", "-1/2", "1"]],
+  [2, ["30", "-1/2", "1/2", "-1"]],
+] as const)(
+  "offers only reference angle practice for the isolated miss on form %i",
+  async (form, values) => {
+    const id = im3SkillSets.find((s) => s.prerequisiteTarget === 913)!.id;
+    const answers = [...values];
+    const result = checkProblem(id, form, answers)!;
+    expect(result.correct).toEqual([false, true, true, true]);
+    const attempt = {
+      id,
+      form,
+      answers,
+      correct: result.correct,
+      attemptId: "saved",
+      submittedAt: 1,
+    };
+    vi.stubGlobal("fetch", async () => Response.json({ ...result, submittedAt: 1 }));
+    for (const restored of [false, true]) {
+      history.mockResolvedValueOnce(restored ? [attempt] : []);
+      const view = render(await page(id, form));
+      const question = within(view.container.querySelector("form")!);
+      const fields = question.getAllByRole("textbox");
+      if (!restored) {
+        expect(question.queryByRole("link")).toBeNull();
+        answers.forEach((value, i) => fireEvent.change(fields[i], { target: { value } }));
+        fireEvent.click(question.getByRole("button", { name: "Check answers" }));
+      }
+      await question.findByText(/3 of 4 correct/);
+      fireEvent.click(view.container.querySelector("details summary")!);
+      const links = screen.getAllByRole("link", { name: /reference angle.*new tab/i });
+      expect(links).toHaveLength(2);
+      for (const link of links) {
+        expect(link).toHaveAttribute(
+          "href",
+          `/student/im3/practice/skills?skill=math.us-hs.skill.find-a-reference-angle&form=${form}`,
+        );
+        expect(link).toHaveAttribute("target", "_blank");
+        expect(link).toHaveAttribute("rel", "noopener noreferrer");
+      }
+      expect(question.getByText(/return to the original tab/i)).toBeVisible();
+      expect(view.container.querySelector('a[href*="prerequisites"]')).toBeNull();
+      expect(fields[0]).toHaveValue("30");
+      fireEvent.change(fields[0], { target: { value: "60" } });
+      expect(question.queryByRole("link")).toBeNull();
+      view.unmount();
+    }
   },
 );
 
