@@ -322,8 +322,8 @@ export function TransferPractice({
   return (
     <section className="mt-5 space-y-4">
       <p>
-        This score is not a grade. Your teacher can see your submitted answers. This score gives no
-        mastery credit. A question counts as correct only if all parts are correct.
+        This score is not a grade. Your teacher can see your submitted answers. Your answers are
+        evidence for your objectives. A question counts as correct only if all parts are correct.
       </p>
       {completed && (
         <p id="skill-check" tabIndex={-1}>

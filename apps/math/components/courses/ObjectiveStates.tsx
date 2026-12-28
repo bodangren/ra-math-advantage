@@ -8,7 +8,7 @@ export type ObjectiveRow = {
   needed: number;
 };
 
-const labels: Record<ObjectiveState, string> = {
+export const labels: Record<ObjectiveState, string> = {
   "not measured": "Not measured yet",
   "not enough evidence": "Not enough evidence",
   difficulty: "Needs help",

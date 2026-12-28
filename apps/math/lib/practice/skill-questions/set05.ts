@@ -493,13 +493,13 @@ export const set05: SkillQuestions[] = [
       ];
       const [rule, parent, xs, ys, reflection, vertical] = cases[form];
       return q(
-        `Graph y = ${rule} as a transformation of the parent function y = ${parent}. Enter each y-coordinate to plot the point. Then name the reflection and the vertical stretch or compression of the parent graph.`,
+        `Graph y = ${rule} as a transformation of the parent function y = ${parent}. Enter each y-coordinate to plot the point. Then name the reflection and the vertical stretch or compression of the parent graph. Do not name a reflection that does not change the parent graph.`,
         [
           ...ys.map((y, j): Field => [`y when x = ${show(xs[j])}`, y]),
           pick("Reflection of the parent graph", reflections, reflections[reflection]),
           pick("Vertical stretch or compression", verticals, verticals[vertical]),
         ],
-        "Substitute each x-value and follow the order of operations. Then find the number that multiplies each y-coordinate of the parent graph.",
+        "Substitute each x-value and follow the order of operations. Then find the number that multiplies each y-coordinate of the parent graph. If −x replaces x, each x-coordinate changes its sign.",
         graphInputs(xs, ys, "The points that you enter on the new graph."),
       );
     },
@@ -692,7 +692,7 @@ export const set05: SkillQuestions[] = [
       return q(
         `Solve ${inequality}. Then describe the graph of the solution set on a number line. Smaller numbers are on the left.`,
         [["Boundary number", boundary], pick("Graph of the solution set", rays, rays[ray])],
-        "Isolate x. If you multiply or divide by a negative number, reverse the inequality symbol.",
+        "Isolate x. If you multiply or divide by a negative number, reverse the inequality symbol. The symbols ≤ and ≥ include the boundary number.",
       );
     },
   },
@@ -883,7 +883,7 @@ export const set05: SkillQuestions[] = [
     id: "math.us-hs.skill.divide-powers-with-the-same-base",
     make: (form) => {
       const hint =
-        "Divide the coefficients. For each base, subtract the denominator exponent from the numerator exponent.";
+        "Divide the coefficients. For each base, subtract the denominator exponent from the numerator exponent. No variable in the original denominator can be zero.";
       const divide = (
         expression: string,
         c: number,

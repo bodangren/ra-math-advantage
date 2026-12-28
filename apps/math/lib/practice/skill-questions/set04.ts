@@ -24,9 +24,8 @@ function solution(letter: string, symbol: Symbol, n: number): Field[] {
     ),
     ["Number on the right side", n],
     [
-      symbol === "<" || symbol === "≤"
-        ? "Greatest integer in the solution"
-        : "Least integer in the solution",
+      // The label is the same for all symbols, so it does not show the direction.
+      "Integer solution nearest to the number on the right side (it can be equal to that number)",
       integer,
     ],
   ];
@@ -1414,7 +1413,7 @@ export const set04: SkillQuestions[] = [
             0,
           ],
           [
-            "A theater has 40 seats left. It sells these seats only in pairs. Each seat costs $12. Let x be the number of seats sold from now and y the money collected in dollars.",
+            "A theater has 40 seats left. It sells these seats only in pairs. It can sell none, some or all of them. Each seat costs $12. Let x be the number of seats sold from now and y the money collected in dollars.",
             0,
             40,
             0,
@@ -1430,7 +1429,7 @@ export const set04: SkillQuestions[] = [
             1,
           ],
           [
-            "Leo has $30. Notebooks cost $4 each. Let x be the number of notebooks that he buys and y the dollars that he has left. He cannot borrow money.",
+            "Leo has $30. Notebooks cost $4 each. Let x be the number of notebooks that he buys and y the dollars that he has left. He can decide to buy none. He cannot borrow money.",
             0,
             7,
             2,
@@ -1470,7 +1469,7 @@ export const set04: SkillQuestions[] = [
             2,
           ],
           [
-            "An empty elevator has a mass of 140 kg. Workers load boxes of 18 kg each. The total mass must not be more than 500 kg. Let x be the number of boxes and y the total mass in kilograms.",
+            "An empty elevator has a mass of 140 kg. Workers can load boxes of 18 kg each or leave the elevator empty. The total mass must not be more than 500 kg. Let x be the number of boxes and y the total mass in kilograms.",
             0,
             20,
             140,

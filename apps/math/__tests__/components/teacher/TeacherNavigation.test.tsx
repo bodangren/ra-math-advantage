@@ -24,7 +24,7 @@ const links = [
   ["Class start", "/teacher/im3/class-start"],
   ["Students", "/teacher/students"],
   ["Lesson progress", "/teacher/gradebook"],
-  ["Scores by standard", "/teacher/im3/competency"],
+  ["Class mastery", "/teacher/im3/competency"],
   ["Lesson assignments", "/teacher/im3/lessons"],
   ["Practice review", "/teacher/dashboard/srs"],
   ["Tests and retakes", "/teacher/assessments"],
@@ -89,12 +89,9 @@ it("keeps filters only between roster pages and drops a student ID and answer li
   mock.search.mockReturnValue(new URLSearchParams("id=one&reviewLesson=l1&classId=c1&q=Al+Smith"));
   render(await TeacherLayout({ children: "Roster" }));
   for (const [name, path] of links) {
-    const scoped = [
-      "Students",
-      "Teacher dashboard",
-      "Lesson progress",
-      "Scores by standard",
-    ].includes(name);
+    const scoped = ["Students", "Teacher dashboard", "Lesson progress", "Class mastery"].includes(
+      name,
+    );
     expect(screen.getByRole("link", { name })).toHaveAttribute(
       "href",
       scoped

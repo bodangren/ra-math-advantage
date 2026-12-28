@@ -77,8 +77,8 @@ export default async function PracticeChecks({
       </nav>
       <h1 className="text-2xl font-semibold">AP Precalculus skill checks</h1>
       <p>
-        Select a skill to practice. Open the same check to review your answers or try again. Skill
-        check scores give no mastery credit.
+        Select a skill to practice. Open the same check to review your answers or try again. Each
+        first answer is evidence for your objectives.
       </p>
       {!topics.length && <p>No lessons are available. Ask your teacher to publish the course.</p>}
       {[1, 2, 3, 4].map((unit) => {

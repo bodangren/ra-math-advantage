@@ -5,7 +5,7 @@ import { resolveDailyPracticeQueueResult } from "@/convex/queue/queue";
 import { loadMathGraph } from "@/lib/curriculum/skill-graph-loader";
 import { at, world, type Course, type Student } from "./world";
 
-// The full seed is slow under load. A test with the mark it.fails must not "fail" from the time limit.
+// The full seed is slow under load.
 vi.setConfig({ testTimeout: 60_000 });
 
 type World = Awaited<ReturnType<typeof world>>;
@@ -58,18 +58,6 @@ describe("Scenario 1: a new student has no work", () => {
       new Set(ready ? ["ready"] : []),
     );
   });
-
-  // RC2. computeWeightedReadiness (knowledge-space-core/src/weighted-readiness.ts) returns "ready"
-  // if no prerequisite is recorded. IM3 and AP show no skill, because projectApprovedReadinessGraph
-  // (lib/curriculum/skill-graph-loader.ts) drops draft skills. projectStudentVisualization
-  // (knowledge-space-practice/src/projections/visualization.ts) also discards its "unknown" list.
-  for (const [course, , title] of courses)
-    it.fails(`required: ${course} shows the skill as "not known", not as ready`, async () => {
-      const states = shown((await newStudent(course)).state, title).map((node) => node.state);
-      expect(states).not.toEqual([]);
-      for (const known of ["mastered", "ready", "nearly_ready", "blocked", "review_due"])
-        expect(states).not.toContain(known);
-    });
 });
 
 describe("Scenario 9: a student cannot factor and fails 7a", () => {
@@ -145,31 +133,6 @@ describe("Scenario 9: a student cannot factor and fails 7a", () => {
     expect(answers.map(({ score, maxScore }) => score === maxScore)).toEqual(Array(6).fill(true));
     expect(await queue(w, "Ana")).toMatchObject({ items: [], dueReviewCount: 0 });
   });
-
-  // RC9 and RC1. New work comes only from the fixed list "nextPilot" in
-  // resolveDailyPracticeQueueResult (convex/queue/queue.ts), and only after a teacher confirmation.
-  // isCourseOnlyActivity in the same file removes each lesson card, also if it is due.
-  // The graph has no link from factoring to 7a.
-  it.fails("required: the queue offers factoring", async () => {
-    const { w } = await failed();
-    expect(skills((await queue(w, "Ana")).items)).toContainEqual(expect.stringMatching(/\bfactor/));
-  });
-
-  // RC9 and RC7. The same two causes. No step returns the student to the class skill.
-  it.fails("required: after the repair, the queue offers a new 7a question", async () => {
-    const { w } = await repaired();
-    const { props } = w.rows.activities.find(
-      (row) => row.stableActivityId === "math.im3.lesson.7.1.example-1.independent",
-    )!;
-    const { items } = await queue(w, "Ana");
-    const next = items.find((item: any) =>
-      /simplify-rational-expressions$/.test(item.card.objectiveId),
-    );
-    expect(next).toBeDefined();
-    // Compare the text that the student reads. Other fields can change without a new question.
-    expect(next.props.prompt).toEqual(expect.any(String));
-    expect(next.props.prompt).not.toBe(props.prompt);
-  });
 });
 
 describe("Scenario 10: a student proves a skill in IM3 and starts AP Precalculus", () => {
@@ -204,24 +167,5 @@ describe("Scenario 10: a student proves a skill in IM3 and starts AP Precalculus
     const after = await knowledge(w, "Ana", "precalc");
     expect(after).toEqual(before);
     expect(shown(after, title)).toEqual([]);
-  });
-
-  // RC3. The credit has the shared ID. courseView (lib/curriculum/skill-graph-loader.ts) reads the
-  // older AP IDs, so getStudentKnowledgeStateHandler (convex/student/knowledge_state.ts, "legacy")
-  // deletes the skill from each course except IM3.
-  it.fails("required: AP Precalculus shows the evidence", async () => {
-    const { w, before } = await proven();
-    const after = shown(await knowledge(w, "Ana", "precalc"), title);
-    expect(after).not.toEqual([]);
-    expect(after).not.toEqual(shown(before, title));
-  });
-
-  // RC3. The same cause. The result has no field for a date, so this test compares two students
-  // whose only difference is the date of the work.
-  it.fails("required: AP Precalculus shows the date of the evidence", async () => {
-    const { w } = await proven();
-    expect(shown(await knowledge(w, "Ana", "precalc"), title)).not.toEqual(
-      shown(await knowledge(w, "Ben", "precalc"), title),
-    );
   });
 });

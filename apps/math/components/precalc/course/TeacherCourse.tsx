@@ -457,7 +457,7 @@ function PracticeResults({
                 {transfer.title} · Attempt {transfer.attempt} · {s.score}/{s.maxScore}
               </strong>
               <p>{submissionTime(s.submittedAt)}</p>
-              <p>Practice only. This score gives no mastery credit.</p>
+              <p>This check is evidence for the student&rsquo;s objectives. It is not a grade.</p>
               <p>{transfer.prompt}</p>
               {transfer.wave && <WaveGraph wave={transfer.wave} />}
               {transfer.semiLog && <SemiLogGraph graph={transfer.semiLog} />}

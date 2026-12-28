@@ -16,6 +16,7 @@ interface CompetencyHeatmapClientProps {
   heatmapData: CompetencyHeatmapResponse & { classes?: { id: string; name: string }[] };
   courseKey?: string;
   filter?: RosterFilter;
+  children?: React.ReactNode;
 }
 
 /**
@@ -29,6 +30,7 @@ export default function CompetencyHeatmapClient({
   heatmapData,
   courseKey = "im3",
   filter = {},
+  children,
 }: CompetencyHeatmapClientProps) {
   const { rows, standards, classes = [] } = heatmapData;
 
@@ -43,10 +45,9 @@ export default function CompetencyHeatmapClient({
           Teacher dashboard
         </Link>
         <p>{getCourse(courseKey).title}</p>
-        <h1 className="text-3xl font-display font-bold text-foreground">Scores by standard</h1>
+        <h1 className="text-3xl font-display font-bold text-foreground">Class mastery</h1>
         <p className="text-sm text-muted-foreground">
-          A standard is one learning goal of the course. A score appears after the app or a teacher
-          records evidence for that standard.
+          The states come from independent answers only. They are not grades.
         </p>
       </header>
       <TeacherRosterFilter
@@ -54,14 +55,20 @@ export default function CompetencyHeatmapClient({
         filter={filter}
         page={coursePath("teacher", courseKey, "competency")}
       />
-      <section aria-label="Scores by standard" data-testid="teacher-competency-heatmap">
+      {children}
+      <details data-testid="teacher-competency-heatmap">
+        <summary className="min-h-11 cursor-pointer py-2 font-semibold">Work by standard</summary>
+        <p className="pb-3 text-sm text-muted-foreground">
+          These older results come from lesson work and teacher ratings. They do not change the
+          mastery states.
+        </p>
         <CompetencyHeatmapGrid
           courseKey={courseKey}
           rows={rows}
           standards={standards}
           filter={filter}
         />
-      </section>
+      </details>
     </div>
   );
 }

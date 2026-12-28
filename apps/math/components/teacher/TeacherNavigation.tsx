@@ -17,7 +17,7 @@ function pages(course?: CourseEntry) {
     { href: destination("class-start"), label: "Class start" },
     { href: key ? "/teacher/students" : "", label: "Students" },
     { href: key ? "/teacher/gradebook" : "", label: "Lesson progress" },
-    { href: destination("competency"), label: "Scores by standard" },
+    { href: destination("competency"), label: "Class mastery" },
     {
       href: key === "im1" || key === "im2" ? destination("checkpoints") : "",
       label: "Checkpoint results",

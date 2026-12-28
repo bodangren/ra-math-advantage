@@ -84,6 +84,55 @@ describe.each([
   });
 });
 
+describe("the required results of the scenarios", () => {
+  const report = async ({ w, scope }: Awaited<ReturnType<typeof school>>) =>
+    w.run("mastery:getObjectives", { ...scope("Ana"), now: Date.now() });
+
+  it("says that nothing is measured for a new student, and not that a student struggles after one answer", async () => {
+    const s = await school("im3", "6.1");
+    const states = async () => new Set((await report(s)).map((row: any) => row.state));
+    expect(await states()).toEqual(new Set(["not measured"]));
+    await s.answer(true);
+    expect(await states()).toContain("not enough evidence");
+    expect(await states()).not.toContain("difficulty");
+  });
+
+  it("offers a review after 80 days, then continues with the class", async () => {
+    const s = await school("im3", "6.1");
+    for (let day = 0; day < 2; day++)
+      for (let i = 0; i < 8; i++) {
+        at(day, i);
+        if (await s.next()) await s.answer(true);
+      }
+    const known = new Set(rows(s.w).map((row) => row.skillId));
+    at(80);
+    const reasons = [];
+    for (let i = 0; i < known.size + 1; i++) {
+      at(80, i);
+      const item = await s.next();
+      reasons.push(item.reason);
+      await s.answer(true);
+    }
+    expect(reasons).toEqual([...Array(known.size).fill("review"), "class"]);
+  });
+
+  it("uses a result from Integrated Math 3 in AP Precalculus", async () => {
+    const s = await school("im3", "6.1");
+    await s.w.lesson("precalc", "2.13");
+    for (let i = 0; i < 12; i++) {
+      at(0, i);
+      if (await s.next()) await s.answer(true);
+    }
+    await s.w.ctx.db.patch(s.w.classes.precalc, { startUnit: 2 });
+    const ap = await s.w.run("mastery:getObjectives", {
+      studentId: s.w.students.Ana,
+      courseKey: "precalc",
+      now: Date.now(),
+    });
+    expect(ap.some((row: any) => row.results > 0)).toBe(true);
+  });
+});
+
 describe("saved answers", () => {
   it("accepts only the question that the server selected, one time", async () => {
     const { w, scope, next } = await school("im3", "6.1");

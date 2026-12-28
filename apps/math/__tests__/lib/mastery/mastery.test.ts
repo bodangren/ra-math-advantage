@@ -140,4 +140,30 @@ describe("next question", () => {
       }),
     ).toMatchObject({ skillId: "easy", reason: "class" });
   });
+
+  it("stops the repair of one skill for the day, and never repeats a used question as new work", () => {
+    const wrong = (skillId: string, form: number, at: number) => ({
+      skillId,
+      form,
+      correct: false,
+      at,
+    });
+    const input = {
+      targets: ["class", "other"],
+      prerequisitesOf: (id: string) => (id === "class" ? [{ id: "early" }] : []),
+      hasQuestions: () => true,
+    };
+    const results = [wrong("class", 0, start)];
+    for (let form = 0; form < 4; form++) results.push(wrong("early", form, start + form + 1));
+    expect(nextSkill({ ...input, results, now: start + 10 })).toMatchObject({ skillId: "other" });
+    expect(nextSkill({ ...input, results, now: start + 13 * 3_600_000 })).toMatchObject({
+      skillId: "early",
+      reason: "repair",
+    });
+    for (let form = 4; form < 12; form++) results.push(wrong("early", form, start + form + 1));
+    expect(nextSkill({ ...input, results, now: start + 13 * 3_600_000 })).toMatchObject({
+      skillId: "class",
+      reason: "return",
+    });
+  });
 });

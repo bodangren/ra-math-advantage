@@ -76,7 +76,7 @@ it("filters the teacher's roster and preserves the class and name on the empty s
     classId: "g",
     q: "Lee Smith",
   });
-  expect(screen.getByRole("heading", { level: 1, name: "Scores by standard" })).toBeVisible();
+  expect(screen.getByRole("heading", { level: 1, name: "Class mastery" })).toBeVisible();
   expect(screen.getByRole("search")).toHaveAttribute("action", "/teacher/im3/competency");
   expect(screen.getByRole("combobox", { name: "Class" })).toHaveDisplayValue("Group A");
   expect(screen.getByRole("searchbox")).toHaveValue("Lee Smith");

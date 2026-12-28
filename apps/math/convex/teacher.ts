@@ -1331,8 +1331,8 @@ export const getTeacherStudentDetail = internalQuery({
       return { status: "not_found" as const };
     }
 
-    const [organizationName, curriculum, progressRows, practice, prerequisites, objectives] = await Promise.all(
-      [
+    const [organizationName, curriculum, progressRows, practice, prerequisites, objectives] =
+      await Promise.all([
         getOrganizationName(ctx, teacher.organizationId),
         loadProgressPhases(ctx, teacher._id, args.courseKey),
         ctx.db
@@ -1342,8 +1342,7 @@ export const getTeacherStudentDetail = internalQuery({
         courseOf(args) === "im3" ? recentIm3SkillAttempts(ctx, { userId: student._id }) : [],
         recentPrerequisites(ctx, student._id, courseOf(args)),
         objectiveReports(ctx, student._id, courseOf(args), args.now ?? Date.now()),
-      ],
-    );
+      ]);
     const now = args.now ?? Date.now();
     const startUnit = await studentStartUnit(
       ctx,

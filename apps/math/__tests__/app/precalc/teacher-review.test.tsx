@@ -505,7 +505,7 @@ it("separates the original missed step from the corrected practice and removes t
   const [corrected, original] = screen.getAllByRole("listitem");
   expect(corrected).not.toHaveTextContent(/velocity components first/i);
   expect(original).toHaveTextContent(/Review of attempt 1.*velocity components first/i);
-  expect(screen.getByText(/no mastery credit/)).toBeVisible();
+  expect(screen.getByText(/These scores are not grades/)).toBeVisible();
   const rows = [
     "APPC\ttransfer.v1\t2026-12-21T00:00:01.000Z\t967\t2\t7\t7\t-",
     "APPC\ttransfer.v1\t2026-12-20T23:59:59.000Z\t967\t1\t5\t7\thorizontal,speed",

@@ -306,7 +306,7 @@ it.each(checks)(
       expect(check).toHaveAttribute("target", "_blank");
       expect(check).toHaveAttribute("rel", "noopener noreferrer");
       expect(screen.getByText(/your teacher can see this result/i)).toHaveTextContent(
-        /no mastery credit/i,
+        /evidence for your objectives/i,
       );
     }
     expectEarlierCheck();

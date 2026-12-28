@@ -16,7 +16,7 @@ describe("DailyPracticeCard progress (Task 10 Group A)", () => {
 
   it("DailyPracticeCard axe clean", async () => {
     const results = await runAxeOnRendered(
-      <DailyPracticeCard dueCount={3} streak={5} lastPracticedAt={null} />,
+      <DailyPracticeCard courseKey="im3" daily={{ today: 3, question: {} }} />,
     );
     expect(results.critical + results.serious).toBe(0);
   });
