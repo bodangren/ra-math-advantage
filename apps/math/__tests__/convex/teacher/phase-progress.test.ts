@@ -132,6 +132,10 @@ function context(
       return {
         withIndex(_index: string, build: (q: unknown) => unknown) {
           const q = {
+            gt(key: string, value: number) {
+              rows = rows.filter((row) => Number(field(row, key)) > value);
+              return q;
+            },
             lt(key: string, value: string) {
               rows = rows.filter((row) => String(field(row, key)) < value);
               return q;
@@ -169,7 +173,10 @@ function context(
           if (direction === "desc") rows = [...rows].reverse();
           return this;
         },
-        first: async () => rows[0] ?? null,
+        first: async () => {
+          read?.(table, rows.length ? 1 : 0);
+          return rows[0] ?? null;
+        },
         take: async (n: number) => rows.slice(0, n),
         paginate: async () => ({ page: rows, isDone: true, continueCursor: "" }),
         async *[Symbol.asyncIterator]() {
@@ -311,9 +318,11 @@ it("preserves organization scope for admins and excludes foreign profiles", asyn
       { _id: "foreign", role: "student", username: "foreign", organizationId: "other" },
     );
   });
+  const reads = vi.spyOn(ctx.db, "query");
   expect(await dashboard(ctx)).toMatchObject({
     students: [{ id: studentId }, { id: "unassigned" }],
   });
+  expect(reads).not.toHaveBeenCalledWith("prerequisite_attempts");
 });
 
 it.each(["completed", "skipped"] as const)(
@@ -383,6 +392,102 @@ it.each([
   expect(await dashboard(ctx)).toMatchObject({
     students: [{ inactive: false, lastActive: new Date(now).toISOString() }],
   });
+});
+
+it.each([
+  ["im1", "59>106", [true, false]],
+  ["im2", "1012>630", [true, true, false]],
+  ["im3", "708>755", [true, false]],
+  ["precalc", "745>860", [true, true, false]],
+] as const)(
+  "counts a prerequisite miss and correction only as %s activity",
+  async (courseKey, pair, miss) => {
+    const now = Date.now();
+    const attempts: Tables[string] = [];
+    const ctx = context("skipped", false, (t) => {
+      t.classes[0].courseKey = courseKey;
+      t.lessons[0].courseKey = courseKey;
+      t.student_progress = [];
+      t.class_lessons = [{ classId, lessonId, assignedAt: 1 }];
+      t.prerequisite_attempts = attempts;
+    });
+    const check = (submittedAt: number, correct: boolean) => ({
+      userId: studentId,
+      courseKey,
+      pair,
+      stage: "check",
+      correct: correct ? miss.map(() => true) : miss,
+      submittedAt,
+      _creationTime: submittedAt,
+    });
+    const input = { userId, classId, courseKey, now };
+    for (const correct of [false, true]) {
+      const submittedAt = now - (correct ? 2 : 3);
+      attempts.push(check(submittedAt, correct));
+      if (correct) {
+        attempts.push(
+          { ...check(now - 1, true), courseKey: courseKey === "im3" ? "im2" : "im3" },
+          { ...check(now, true), userId: "peer" },
+        );
+      }
+      expect(await runQuery(getTeacherDashboardData, ctx, input)).toMatchObject({
+        students: [
+          {
+            lastActive: new Date(submittedAt).toISOString(),
+            inactive: false,
+            assignedLessons: 1,
+            completedAssignments: 0,
+            completedPhases: 0,
+            reviewLessons: [],
+          },
+        ],
+      });
+    }
+  },
+);
+
+it("limits legacy IM3 reads to attempts after the latest known work", async () => {
+  const now = Date.now();
+  const reads: number[] = [];
+  const ctx = context(
+    "completed",
+    false,
+    (t) => {
+      t.prerequisite_attempts = [
+        { userId: studentId, courseKey: "im3", _creationTime: 10, submittedAt: 10 },
+        { userId: studentId, courseKey: "im2", _creationTime: now, submittedAt: now },
+      ];
+    },
+    (table, count) => {
+      if (table === "prerequisite_attempts") reads.push(count);
+    },
+  );
+  expect(await dashboard(ctx, { now })).toMatchObject({
+    students: [{ inactive: true, lastActive: new Date(20).toISOString() }],
+  });
+  expect(reads).toEqual([0]);
+});
+
+it.each([NaN, 0, Infinity, Date.now() + 86400000])(
+  "suppresses inactivity for invalid prerequisite date %s",
+  async (submittedAt) => {
+    const ctx = context("completed", false, (t) => {
+      t.prerequisite_attempts = [
+        { userId: studentId, courseKey: "im3", _creationTime: Date.now(), submittedAt },
+      ];
+    });
+    expect(await dashboard(ctx)).toMatchObject({
+      students: [{ inactive: false, lastActive: new Date(20).toISOString(), completedPhases: 2 }],
+    });
+  },
+);
+
+it("does not look up prerequisite work outside the teacher's roster", async () => {
+  const ctx = context("completed");
+  const reads = vi.spyOn(ctx.db, "query");
+  expect(await runQuery(getTeacherDashboardData, ctx, { userId: studentId })).toBeNull();
+  expect(await dashboard(ctx, { classId: "other" })).toMatchObject({ students: [] });
+  expect(reads).not.toHaveBeenCalledWith("prerequisite_attempts");
 });
 
 it("links only current unscored answers from assigned lessons after enrollment", async () => {
@@ -1077,6 +1182,132 @@ it("does not combine progress across changes in access, enrollment or lesson edi
   }
   expect(initial.students).toEqual(["first"]);
 });
+
+it.each(["activity_submissions", "srs_review_log"])(
+  "withholds the inactivity alert when recent %s rows cannot establish the last IM3 activity",
+  async (table) => {
+    const now = Date.now();
+    const ctx = context("completed", false, (t) => {
+      t[table] = Array.from({ length: 24 }, (_, i) => ({
+        userId: studentId,
+        studentId,
+        submittedAt: now - i,
+        submissionData: { status: "graded", artifact: { stage: "checkpoint" } },
+        reviewedAt: now - i,
+        evidence: { action: "teacher_reset" },
+      }));
+    });
+    expect(await dashboard(ctx, { now })).toMatchObject({
+      students: [{ inactive: false, lastActive: new Date(20).toISOString() }],
+    });
+  },
+);
+
+it.each(["im3", "precalc"])(
+  "keeps other courses' submissions, sessions and reviews off the %s dashboard",
+  async (courseKey) => {
+    const now = Date.now();
+    const ap = courseKey === "precalc";
+    const ctx = context("completed", false, (t) => {
+      t.classes[0].courseKey = courseKey;
+      t.lessons[0].courseKey = courseKey;
+      t.activity_submissions = [
+        {
+          userId: studentId,
+          activityId: "other",
+          ...(ap ? {} : { courseKey: "precalc" }),
+          submittedAt: now,
+          submissionData: { status: "graded" },
+        },
+        ...["checkpoint", "step", "retry"].map((stage) => ({
+          userId: studentId,
+          activityId: "integrated",
+          submittedAt: now,
+          submissionData: { status: "graded", artifact: { stage } },
+        })),
+      ];
+      t.activities = [{ _id: "integrated", componentKey: "course-checkpoint" }];
+      t.srs_cards = [
+        { _id: "card", studentId, objectiveId: ap ? "im3" : "math.precalc.skill.1.1.intervals" },
+      ];
+      t.srs_review_log = [{ studentId, cardId: "card", reviewedAt: now }];
+      if (ap) {
+        t.study_sessions = [{ userId: studentId, endedAt: now }];
+        t.srs_sessions = [{ studentId, completedAt: now, completedCards: 1 }];
+      }
+    });
+    expect(
+      await runQuery(getTeacherDashboardData, ctx, { userId, classId, courseKey, now }),
+    ).toMatchObject({
+      students: [{ inactive: true, lastActive: new Date(20).toISOString() }],
+    });
+  },
+);
+
+it.each(["im3", "precalc"])(
+  "retains a recent %s submission before a newer checkpoint, AP draft and other course work",
+  async (courseKey) => {
+    const now = Date.now();
+    const ctx = context("completed", false, (t) => {
+      t.classes[0].courseKey = courseKey;
+      t.lessons[0].courseKey = courseKey;
+      const own = {
+        userId: studentId,
+        activityId: "own",
+        courseKey: courseKey === "precalc" ? "precalc" : undefined,
+        submittedAt: now - 100,
+        submissionData: { status: "graded" },
+      };
+      t.activity_submissions = [
+        own,
+        {
+          ...own,
+          courseKey: courseKey === "precalc" ? undefined : "precalc",
+          submittedAt: now - 50,
+        },
+        { ...own, courseKey: "precalc", submittedAt: now, submissionData: { status: "draft" } },
+        {
+          userId: studentId,
+          activityId: "integrated",
+          submittedAt: now,
+          submissionData: { status: "graded", artifact: { stage: "checkpoint" } },
+        },
+      ];
+      t.activities = [{ _id: "integrated", componentKey: "course-checkpoint" }];
+    });
+    expect(
+      await runQuery(getTeacherDashboardData, ctx, { userId, classId, courseKey, now }),
+    ).toMatchObject({
+      students: [{ inactive: false, lastActive: new Date(now - 100).toISOString() }],
+    });
+  },
+);
+
+it.each(["im3", "precalc"])(
+  "counts only the learner's own %s review when another card is missing or belongs to a peer",
+  async (courseKey) => {
+    const now = Date.now();
+    const ctx = context("completed", false, (t) => {
+      t.classes[0].courseKey = courseKey;
+      t.lessons[0].courseKey = courseKey;
+      const objectiveId = courseKey === "precalc" ? "math.precalc.skill.1.1.intervals" : "im3";
+      t.srs_cards = [
+        { _id: "mine", studentId, objectiveId },
+        { _id: "another", studentId: "peer", objectiveId },
+      ];
+      t.srs_review_log = [
+        { studentId, cardId: "mine", reviewedAt: now - 2 },
+        { studentId, cardId: "another", reviewedAt: now - 1 },
+        { studentId, cardId: "removed", reviewedAt: now },
+      ];
+    });
+    expect(
+      await runQuery(getTeacherDashboardData, ctx, { userId, classId, courseKey, now }),
+    ).toMatchObject({
+      students: [{ inactive: false, lastActive: new Date(now - 2).toISOString() }],
+    });
+  },
+);
 
 it.each(["im1", "im2"])(
   "counts only the selected course's phase activity in the %s dashboard",

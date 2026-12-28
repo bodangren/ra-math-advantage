@@ -568,32 +568,73 @@ async function lastStudentWork(
   userId: Id<"profiles">,
   progress: string | null,
   now: number,
+  courseKey: string,
 ) {
-  const [submission, study, review, session] = await Promise.all([
-    ctx.db
+  // Mixed histories have no index on checkpoint stage or review card course.
+  // Stop at the first match. A truncated history cannot prove inactivity.
+  const limit = 24;
+  const ap = courseKey === "precalc";
+  let incomplete = false;
+  async function lastSubmission() {
+    const rows = ctx.db
       .query("activity_submissions")
-      .withIndex("by_user", (q) => q.eq("userId", userId))
-      .order("desc")
-      .filter((q) => q.neq(q.field("submissionData.status"), "draft"))
-      .first(),
-    ctx.db
-      .query("study_sessions")
-      .withIndex("by_user", (q) => q.eq("userId", userId))
-      .order("desc")
-      .first(),
-    ctx.db
+      .withIndex("by_user_and_course", (q) =>
+        q.eq("userId", userId).eq("courseKey", ap ? "precalc" : undefined),
+      )
+      .order("desc");
+    let skipped = 0;
+    for await (const row of rows) {
+      // IM1 and IM2 record all three checkpoint stages on their course phase.
+      const { status, artifact } = row.submissionData;
+      const stage = artifact?.stage;
+      const checkpoint = stage === "checkpoint" || stage === "step" || stage === "retry";
+      if (status !== "draft" && (ap || !checkpoint)) return row;
+      if (++skipped === limit) {
+        incomplete = true;
+        break;
+      }
+    }
+    return null;
+  }
+  async function lastReview() {
+    const rows = ctx.db
       .query("srs_review_log")
       .withIndex("by_student_and_reviewed_at", (q) => q.eq("studentId", userId))
-      .order("desc")
-      .filter((q) => q.neq(q.field("evidence.action"), "teacher_reset"))
-      .first(),
-    ctx.db
-      .query("srs_sessions")
-      // The second index field is completedAt.
-      .withIndex("by_student_and_status", (q) => q.eq("studentId", userId))
-      .order("desc")
-      .filter((q) => q.gt(q.field("completedCards"), 0))
-      .first(),
+      .order("desc");
+    let skipped = 0;
+    for await (const row of rows) {
+      if (!("action" in (row.evidence ?? {}))) {
+        if (!row.cardId && !ap) return row;
+        const card = row.cardId ? await ctx.db.get(row.cardId) : null;
+        if (card?.studentId === userId && card.objectiveId.startsWith("math.precalc.skill.") === ap)
+          return row;
+      }
+      if (++skipped === limit) {
+        incomplete = true;
+        break;
+      }
+    }
+    return null;
+  }
+  const [submission, study, review, session] = await Promise.all([
+    lastSubmission(),
+    ap
+      ? null
+      : ctx.db
+          .query("study_sessions")
+          .withIndex("by_user", (q) => q.eq("userId", userId))
+          .order("desc")
+          .first(),
+    lastReview(),
+    ap
+      ? null
+      : ctx.db
+          .query("srs_sessions")
+          // The second index field is completedAt.
+          .withIndex("by_student_and_status", (q) => q.eq("studentId", userId))
+          .order("desc")
+          .filter((q) => q.gt(q.field("completedCards"), 0))
+          .first(),
   ]);
   const dates = [
     progress ? Date.parse(progress) : undefined,
@@ -606,7 +647,7 @@ async function lastStudentWork(
   const valid = dates.filter((value) => validDate(value, now));
   return {
     lastActive: valid.length ? new Date(Math.max(...valid)).toISOString() : null,
-    invalidDate: dates.length !== valid.length,
+    invalidDate: incomplete || dates.length !== valid.length,
   };
 }
 
@@ -660,7 +701,7 @@ export const getTeacherDashboardData = internalQuery({
           // IM1 and IM2 save each checkpoint attempt on its course phase.
           // The older session tables also contain work from other courses.
           enrollment && args.courseKey !== "im1" && args.courseKey !== "im2"
-            ? lastStudentWork(ctx, student._id, snapshot.lastActive, now)
+            ? lastStudentWork(ctx, student._id, snapshot.lastActive, now, courseOf(args))
             : { lastActive: snapshot.lastActive, invalidDate: false },
           enrollment?.assignedSince.size
             ? answersForReview(
@@ -673,17 +714,32 @@ export const getTeacherDashboardData = internalQuery({
               )
             : [],
         ]);
-        const { lastActive } = activity;
-        const since = Math.max(
-          enrollment?.enrolledAt ?? 0,
-          lastActive ? Date.parse(lastActive) : 0,
-        );
+        let lastActiveAt = activity.lastActive ? Date.parse(activity.lastActive) : 0;
+        // The server timestamps each prerequisite attempt when it inserts the row.
+        if (enrollment && lastActiveAt < now) {
+          const attempt = await ctx.db
+            .query("prerequisite_attempts")
+            .withIndex("by_user_and_course", (q) =>
+              q
+                .eq("userId", student._id)
+                .eq("courseKey", courseOf(args))
+                .gt("_creationTime", lastActiveAt),
+            )
+            .order("desc")
+            .first();
+          if (attempt) {
+            if (validDate(attempt.submittedAt, now))
+              lastActiveAt = Math.max(lastActiveAt, attempt.submittedAt);
+            else activity.invalidDate = true;
+          }
+        }
+        const since = Math.max(enrollment?.enrolledAt ?? 0, lastActiveAt);
         return {
           id: student._id,
           username: student.username,
           displayName: student.displayName ?? null,
           ...snapshot,
-          lastActive,
+          lastActive: lastActiveAt ? new Date(lastActiveAt).toISOString() : null,
           inactive:
             !!enrollment && !invalidDate && !activity.invalidDate && now - since >= 7 * 86400000,
           assignedLessons: assigned.length,
