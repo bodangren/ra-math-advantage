@@ -172,6 +172,17 @@ test("keep course evidence, standards and test windows separate", async (t) => {
     const changes = page.locator("details").filter({ hasText: "Changes after this audit" });
     await changes.locator("summary").click();
     assert.match(await changes.innerText(), /9d4950d.*65 prerequisite links.*34.*draft/);
+    const totals = await page.evaluate(() => [
+      prerequisiteLinks.length + " prerequisites",
+      supportLinks.length + " optional support checks",
+      Object.keys(im3Checks).length + " IM3 Independent assignments",
+      Object.keys(independentQuestions).filter(id => {
+        const skill = db.skills[Number(id) - 1];
+        return skill["First lesson"].startsWith("IM3.") && skill["Review status"] === "draft";
+      }).length + " draft skills first taught in IM3",
+    ]);
+    const overview = await changes.innerText();
+    for (const total of totals) assert.ok(overview.includes(total), total);
     await tab("Skills");
     assert.match(await page.locator("section").innerText(), /841.*support.*919/);
   });
@@ -3024,8 +3035,8 @@ test("follow the shared tangent skill from the skill page and the teacher key", 
   assert.ok((await page.innerText("header p")).includes(
     `${totals[0].toLocaleString("en-US")} skills in ${totals[1]} lessons`,
   ));
-  assert.match(await page.locator("footer").innerText(), /Candidate 1288af7 · Audit baseline af29a75/);
-  assert.match(await page.locator("header small").innerText(), /26 DEC 2026/);
+  assert.match(await page.locator("footer").innerText(), /Candidate 839f814 · Audit baseline af29a75/);
+  assert.match(await page.locator("header small").innerText(), /28 DEC 2026/);
   const related = page.locator("#list [data-row='942']");
   assert.equal(await related.count(), 1);
   assert.match(await page.innerText("#list"), /Draft prerequisite/);
@@ -6409,6 +6420,69 @@ async function comparisonPage(t) {
   await page.getByRole("button", { name: "Score comparison" }).click();
   return page;
 }
+
+test("keep MAP matches and student reviews in separate private tabs", async (t) => {
+  const student = await comparisonPage(t);
+  await student.getByRole("button", { name: "Student progress", exact: true }).click();
+  const prepare = async (key, status) => {
+    await student.fill("#review-key", key);
+    await student.fill("#standard-results", "F-BF.B.3 - " + status);
+    await student.click("#progress");
+    await student.click("#manual-review summary");
+    await student.fill("#manual-earlier", "2026-09-01");
+    await student.fill("#manual-current", "2026-10-01");
+    await student.click("#manual-prepare");
+    const row = await student.inputValue("#manual-export");
+    assert.equal(row, [key, "2026-10-01", "F-BF.B.3", status].join("\t"));
+    return row;
+  };
+  async function separateTab(source, name, hash) {
+    const link = source.getByRole("link", { name, exact: true });
+    assert.equal(await link.count(), 1, name);
+    assert.equal(await link.getAttribute("href"), hash);
+    assert.equal(await link.getAttribute("rel"), "noopener noreferrer");
+    const opened = source.waitForEvent("popup");
+    await link.press("Enter");
+    const tab = await opened;
+    await tab.waitForLoadState();
+    assert.equal(tab.url(), new URL(hash, source.url()).href);
+    assert.equal(await tab.evaluate(() => window.opener), null);
+    assert.ok(await tab.locator("body.private-review").count());
+    assert.ok(await tab.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    return tab;
+  }
+  const row = await prepare("test_a", "D");
+  const group = await separateTab(student, "Open score comparison in a new tab", "#match-dated");
+  assert.equal(await group.getAttribute("#match", "aria-pressed"), "true");
+  assert.equal(await group.inputValue("#scores"), "");
+  assert.equal(await group.inputValue("#work"), "");
+  assert.equal(await student.inputValue("#manual-export"), row);
+  const keys = ["test_a", "test_b", "test_c"];
+  const testRows = keys.map((key, i) =>
+    [key, "2026-10-12", "IM2", "1.1", "Fall", "Functions", i === 0 ? 180 : 210].join(","),
+  ).join("\n");
+  await group.selectOption("#pick", "IM2 · Functions");
+  await group.fill("#scope", "F-BF.B.3");
+  await group.fill("#scores", testRows);
+  await group.fill("#work", row);
+  for (const key of keys.slice(1)) {
+    await student.click("#clear-student");
+    assert.equal(await student.inputValue("#review-key"), "");
+    assert.equal(await group.inputValue("#scores"), testRows);
+    const next = await prepare(key, "M");
+    await group.fill("#work", (await group.inputValue("#work")) + "\n" + next);
+  }
+  await group.click("#calc");
+  assert.match(await group.innerText("output"), /IM2 · Functions.*3 pairs · Pearson r = 1\.000/);
+  const fresh = await separateTab(group, "Open student progress in a new tab", "#student-progress");
+  assert.equal(await fresh.inputValue("#review-key"), "");
+  assert.equal(await fresh.inputValue("#standard-results"), "");
+  await fresh.close();
+  assert.equal(await group.inputValue("#scores"), testRows);
+  await group.click("#clear");
+  assert.equal(await group.inputValue("#work"), "");
+  assert.equal(await student.inputValue("#review-key"), "test_c");
+});
 
 test("reject empty MAP columns and retained evidence after a term change", async (t) => {
   const page = await comparisonPage(t);
