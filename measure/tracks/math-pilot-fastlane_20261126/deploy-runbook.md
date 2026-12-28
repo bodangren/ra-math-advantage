@@ -40,8 +40,10 @@ Do not point the math alias at a Worker or at an unregistered Pages domain.
 1. Complete T7.1, T7.2 and T7.4. Keep artificial intelligence tutoring and demo accounts off.
 2. Run `npx wrangler whoami` in `apps/math`. Check the Cloudflare account and its active zones.
    Select a custom hostname within an existing zone. Stop if no suitable zone exists.
-3. In Convex, confirm the new production target for this app and its region.
-   Check the deployment type in the dashboard. A URL alone cannot establish production status.
+3. In the IM3 project, confirm the new school deployment and its region.
+   Check that it is the project's default production deployment.
+   Stop if another deployment is the default. Do not change an existing default.
+   Use the deployment name from the dashboard. A reference such as `school` is not the deployment name.
    Never use the old development deployment `accurate-labrador-817`.
 4. Record both targets above. Use a clean checkout of checked master with Node 24.
    Use no local environment files or deployment key overrides.
@@ -78,20 +80,28 @@ node scripts/pilot/release.ts
 
 Record the checked commit and the React Server Components (RSC) marker result.
 The offline check verifies the generated Worker, browser URL and both D13 markers in the same server chunk.
-Check the project and destination in the Convex deployment prompt before proceeding.
+With the local login, [Convex deploy](https://docs.convex.dev/cli/reference/deploy) uses the project's default production deployment.
+The build checks the configured name. The next command checks the actual default with [Convex dashboard](https://docs.convex.dev/cli/reference/dashboard).
+Run the entire block. Stop if the lookup fails or the addresses differ.
+If Convex asks to switch to a different deployment, decline and stop.
 
 ```sh
-node scripts/pilot/release.ts && npx convex deploy
+node scripts/pilot/release.ts &&
+default_dashboard=$(npx convex dashboard --prod --no-open) &&
+test "$default_dashboard" = "https://dashboard.convex.dev/d/${CONVEX_DEPLOYMENT#prod:}" &&
+npx convex deploy
 ```
 
-On the new backend, keep `IM3_SEED_DEMO` unset. Run the curriculum seed once.
+Confirm the deployment name in the result. Keep `IM3_SEED_DEMO` unset.
+Run the curriculum seed once. Use the same checked name for each operation.
 
 ```sh
-npx convex run --prod seed:seedAll '{}'
-npx convex run --prod public:getCurriculum '{"courseKey":"im1"}'
-npx convex run --prod public:getCurriculum '{"courseKey":"im2"}'
-npx convex run --prod public:getCurriculum '{"courseKey":"im3"}'
-npx convex run --prod public:getCurriculum '{"courseKey":"precalc"}'
+node scripts/pilot/release.ts &&
+npx convex run --deployment "${CONVEX_DEPLOYMENT#prod:}" seed:seedAll '{}' &&
+npx convex run --deployment "${CONVEX_DEPLOYMENT#prod:}" public:getCurriculum '{"courseKey":"im1"}' &&
+npx convex run --deployment "${CONVEX_DEPLOYMENT#prod:}" public:getCurriculum '{"courseKey":"im2"}' &&
+npx convex run --deployment "${CONVEX_DEPLOYMENT#prod:}" public:getCurriculum '{"courseKey":"im3"}' &&
+npx convex run --deployment "${CONVEX_DEPLOYMENT#prod:}" public:getCurriculum '{"courseKey":"precalc"}'
 ```
 
 Review the seed results. Check that the seed skipped demo accounts and sample progress.
@@ -106,7 +116,13 @@ Preserve existing student work on subsequent releases. Record the schema changes
 ### Create the first teacher
 
 Use the empty school database only. Set `MATH_SCHOOL_NAME`, `MATH_TEACHER_USERNAME` and `MATH_TEACHER_PASSWORD` in the Convex dashboard.
-Use the approved secret entry method. Run `npx convex run --prod seed:createFirstTeacher '{}'` once.
+Use the approved secret entry method. Run this block once.
+
+```sh
+node scripts/pilot/release.ts &&
+npx convex run --deployment "${CONVEX_DEPLOYMENT#prod:}" seed:createFirstTeacher '{}'
+```
+
 Remove all three settings. The operation stops if a school, profile or credential already exists.
 
 ### Worker secrets and release
@@ -119,7 +135,7 @@ Disable shell tracing. Never print, save or log the token. Set each secret only 
 ```sh
 set -o pipefail
 node scripts/pilot/release.ts && npx wrangler secret put AUTH_JWT_SECRET --name integrated-math-3
-node scripts/pilot/release.ts && npx convex deployment token create math-worker --deployment prod | npx wrangler secret put CONVEX_DEPLOY_KEY --name integrated-math-3
+node scripts/pilot/release.ts && npx convex deployment token create math-worker --deployment "${CONVEX_DEPLOYMENT#prod:}" | npx wrangler secret put CONVEX_DEPLOY_KEY --name integrated-math-3
 ```
 
 Deploy the checked Worker. Do not override the generated configuration.

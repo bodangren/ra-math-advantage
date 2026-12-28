@@ -511,6 +511,7 @@ Dependencies:
 ## Active Tracks
 
 - [~] **Track: Math Pilot Fast Lane** — **IN PROGRESS** (PM 2026-11-26)
+   The [Convex release check](./tracks/math-pilot-fastlane_20261126/evidence.md#school-deployment-selection-on-28-december) stops if the default production deployment differs from the checked build.
    Daniel selected a subdomain of `reading-advantage.com`. The [local release build](./tracks/math-pilot-fastlane_20261126/evidence.md#reading-advantage-subdomain-on-28-december) accepted `math.reading-advantage.com`. The site uses a wildcard. The Cloudflare login has no matching zone.
    [Lesson 9.2](./tracks/math-pilot-fastlane_20261126/evidence.md#im3-reference-angle-practice-on-28-december) offers practice for a missed angle. A sign error gets separate feedback. Chrome confirmed corrections in all four courses.
    Prerequisite practice uses one main region. The app layout supplies it.

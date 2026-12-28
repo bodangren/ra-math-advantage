@@ -1167,3 +1167,14 @@ A second student had IM1 and IM3 access. The student saw the worked radical exam
 **Local verification.** The tests first reproduced all four gaps. Then 846 tests passed in 53 suites. Line coverage was 86.38% for the five selected files. All 65 changed lines with statement starts ran. Formatting, lint, type checking, the release build, the release check and the project check passed. The local Worker preserved 61 sign-in destinations and returned 401 for the private report. The build used the proposed subdomain and a synthetic production target. No deployment, school record or domain setting changed.
 
 The isolated logs are in `/tmp/hs-review.HYJ8fm`. See `g582test`, `pw580-581`, `ts582`, `f582`, `l582`, `b582.log`, `s582.log`, `d582` and `worker582.log`.
+
+### School deployment selection on 28 December
+
+The installed Convex command line tool is version 1.51.0. With a local login, [deploy](https://docs.convex.dev/cli/reference/deploy) selects the default production deployment of the project. A configured name can identify the project even if the default differs. The [release steps](./deploy-runbook.md#build-and-deploy) now check the default against the name in the verified build. Run the lookup only after the school deployment and region are confirmed. Do not change an existing default during release.
+
+The local test used the real build check and simulated the cloud commands in an isolated shell. The old instructions allowed five unsafe cases to reach the simulated deployment. Seven later calls used the project default. All four test groups passed after the change.
+
+- Only an exact dashboard address and a successful lookup reached the simulated deployment. A different name, an extra character, an extra path, empty output and a lookup error each stopped the command. A changed build target also stopped it.
+- The seed, four course reads, first teacher and Worker key commands used the checked deployment name. A changed target stopped all three command groups before the simulated calls.
+
+The test used a synthetic target. No cloud command ran. No key was issued. The production deployment, domain and certificate checks remain open. The isolated test is in `/tmp/hs-review.HYJ8fm/test-school-target584.py`. See `runbook-red584` and `runbook-final584`.

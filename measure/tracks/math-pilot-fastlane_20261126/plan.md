@@ -216,6 +216,7 @@ The light checkpoints replace the S1, S4, S5, and S6 user manual verification ta
 The orchestrator runs all deployment and live smoke commands. Roles write configuration and scripts only.
 
 - [~] Task: T4.1 — Prepare IM3 production configuration and the runbook (Green).
+    - [x] Stop the Convex release if the default production deployment differs from the checked build. Use the checked deployment name for data and Worker access. See the [local checks](./evidence.md#school-deployment-selection-on-28-december).
     - Edit `apps/math/wrangler.jsonc` for the production Convex URL and the custom-domain route.
     - Disable `workers.dev` and preview URLs. Reject development and loopback backend configuration.
     - Complete the secret names and deploy procedure in `deploy-runbook.md`.
