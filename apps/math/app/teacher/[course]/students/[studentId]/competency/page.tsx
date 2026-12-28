@@ -2,6 +2,7 @@ import { PrecalcRating } from "./PrecalcRating";
 import { coursePath } from "@/lib/courses/paths";
 import { requireCourse } from "@/lib/courses/access";
 import checks from "@/curriculum/im3/standard-checks.json";
+import credit from "@/curriculum/im3/skill-graph/im3-independent-practice-credit.json";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
@@ -14,8 +15,22 @@ import {
   type RosterFilter,
 } from "@/components/teacher/TeacherRosterFilter";
 
+// A linked standard can be absent from both the core checks and this page of results.
+const im3Standards = new Set([
+  ...Object.keys(checks),
+  ...Object.values(credit.standards)
+    .flat()
+    .map(({ code }) => code),
+]);
+
 interface PageProps {
-  searchParams?: Promise<RosterFilter & { cursor?: string | string[] }>;
+  searchParams?: Promise<
+    RosterFilter & {
+      cursor?: string | string[];
+      strand?: string | string[];
+      standard?: string | string[];
+    }
+  >;
   params: Promise<{ course: string; studentId: string }>;
 }
 
@@ -48,6 +63,11 @@ export default async function TeacherStudentCompetencyPage({ params, searchParam
   const { studentId } = await params;
   const search = await searchParams;
   const filter = rosterFilter(search);
+  const strand = courseKey === "im3" && typeof search?.strand === "string" ? search.strand : "";
+  const standard =
+    courseKey === "im3" && typeof search?.standard === "string" && im3Standards.has(search.standard)
+      ? search.standard
+      : "";
   const value = search?.cursor;
   const cursor = typeof value === "string" ? value : undefined;
   const studentCompetencyDetail = await loadStudent(courseKey, studentId, filter.classId, cursor);
@@ -81,7 +101,7 @@ export default async function TeacherStudentCompetencyPage({ params, searchParam
       <section aria-label="Student competency detail">
         <StudentCompetencyDetailGrid
           detail={studentCompetencyDetail}
-          filter={filter}
+          filter={{ ...filter, strand, standard }}
           cursor={cursor}
           core={
             courseKey !== "im3"

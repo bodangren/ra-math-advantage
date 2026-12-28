@@ -23,7 +23,7 @@ function checkPath(code: string, form = "entry") {
 }
 
 interface StudentCompetencyDetailGridProps {
-  filter?: RosterFilter;
+  filter?: RosterFilter & { strand?: string; standard?: string };
   cursor?: string;
   core?: Record<string, string>;
   detail: StudentCompetencyDetail & Partial<Awaited<ReturnType<typeof independentHistory>>>;
@@ -138,7 +138,14 @@ export function StudentCompetencyDetailGrid({
       )}
       <StepProgress steps={detail.stepProgress} />
       <IndependentWork
-        key={JSON.stringify([detail.studentId, filter.classId, cursor, detail.nextCursor])}
+        key={JSON.stringify([
+          detail.studentId,
+          filter.classId,
+          cursor,
+          detail.nextCursor,
+          filter.strand,
+          filter.standard,
+        ])}
         detail={detail}
         core={core}
         filter={filter}
@@ -148,21 +155,18 @@ export function StudentCompetencyDetailGrid({
   );
 }
 
+const strands: Record<string, string> = {
+  F: "Functions",
+  A: "Algebra",
+  N: "Number and Quantity",
+  S: "Statistics and Probability",
+  G: "Geometry",
+  other: "Prior grades",
+};
+
 function strand(code: string) {
-  switch (code.split("-")[0]) {
-    case "F":
-      return "Functions";
-    case "A":
-      return "Algebra";
-    case "N":
-      return "Number and Quantity";
-    case "S":
-      return "Statistics and Probability";
-    case "G":
-      return "Geometry";
-    default:
-      return "Prior grades";
-  }
+  const prefix = code.split("-")[0];
+  return Object.hasOwn(strands, prefix) ? strands[prefix] : strands.other;
 }
 
 function IndependentWork({
@@ -172,20 +176,25 @@ function IndependentWork({
   cursor,
 }: StudentCompetencyDetailGridProps) {
   const { history = [], nextCursor, studentId } = detail;
-  const [selected, setSelected] = useState("");
-  const [standard, setStandard] = useState("");
+  const [current, setSelected] = useState(
+    filter.strand &&
+      Object.values(strands).includes(filter.strand) &&
+      (!filter.standard || strand(filter.standard) === filter.strand)
+      ? filter.strand
+      : "",
+  );
+  const [active, setStandard] = useState(filter.standard ?? "");
   if (!history.length && !Object.keys(core).length && !cursor && !nextCursor) return null;
 
   const codes = [
     ...new Set([
       ...Object.keys(core),
       ...history.flatMap((entry) => entry.standards.map(({ code }) => code)),
+      ...(active ? [active] : []),
     ]),
   ].sort();
-  const choices: string[] = [...new Set(codes.map(strand))].sort();
-  const current = choices.includes(selected) ? selected : "";
+  const choices = [...new Set([...codes.map(strand), current].filter(Boolean))].sort();
   const available = codes.filter((code) => !current || strand(code) === current);
-  const active = available.includes(standard) ? standard : "";
   const matches = ({ code }: { code: string }) =>
     active ? code === active : !current || strand(code) === current;
   const visible =
@@ -233,6 +242,13 @@ function IndependentWork({
     .join("\n");
 
   const path = coursePath("teacher", "im3", `students/${encodeURIComponent(studentId)}/competency`);
+  function historyHref(next?: string) {
+    const params = new URLSearchParams();
+    if (next) params.set("cursor", next);
+    if (current) params.set("strand", current);
+    if (active) params.set("standard", active);
+    return rosterHref(path + (params.size ? "?" + params : ""), filter);
+  }
   const practice = (
     <section className="space-y-3" aria-labelledby="independent-work">
       <h3 id="independent-work" className="text-lg font-semibold">
@@ -400,14 +416,11 @@ function IndependentWork({
       {!history.length && (cursor || nextCursor) && <p>No linked Independent work on this page.</p>}
       {(history.length > 0 || cursor || nextCursor) && (
         <nav aria-label="Practice history" className="flex flex-wrap gap-4 text-sm">
-          <Link className="underline" href={rosterHref(path, filter)}>
+          <Link className="underline" href={historyHref()}>
             Most recent work
           </Link>
           {nextCursor && (
-            <Link
-              className="underline"
-              href={rosterHref(path + "?cursor=" + encodeURIComponent(nextCursor), filter)}
-            >
+            <Link className="underline" href={historyHref(nextCursor)}>
               Older work
             </Link>
           )}

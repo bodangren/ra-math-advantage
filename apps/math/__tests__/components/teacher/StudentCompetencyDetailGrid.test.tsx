@@ -447,9 +447,19 @@ it("shows dated evidence even without a whole-standard score and filters by stra
   expect(transfer).toHaveValue(expected.join("\n"));
   expect(screen.getByText(/review check codes/i)).toBeVisible();
   fireEvent.change(screen.getByLabelText("Strand on this page"), { target: { value: "Algebra" } });
+  const recent = screen.getByRole<HTMLAnchorElement>("link", { name: "Most recent work" });
+  expect(recent.search).toBe("?strand=Algebra");
   expect(screen.queryByText("Interpret the graph")).toBeNull();
   expect(screen.getByText("Solve a nonreal quadratic")).toBeVisible();
   expect(transfer).toHaveValue(expected[1]);
+  fireEvent.change(screen.getByLabelText("Strand on this page"), { target: { value: "" } });
+  fireEvent.change(screen.getByLabelText("Common Core standard"), {
+    target: { value: "A-REI.B.4b" },
+  });
+  expect(recent.search).toBe("?standard=A-REI.B.4b");
+  expect(transfer).toHaveValue(expected[1]);
+  fireEvent.change(screen.getByLabelText("Common Core standard"), { target: { value: "" } });
+  expect(recent.search).toBe("");
   rerender(<StudentCompetencyDetailGrid detail={{ ...detail, history: [detail.history[1]] }} />);
   expect(transfer).toHaveValue(expected[2]);
   const progress = screen.getByRole("region", { name: "Progress on earlier steps" });

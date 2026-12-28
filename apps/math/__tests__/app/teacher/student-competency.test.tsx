@@ -121,6 +121,78 @@ it("preserves the authorized scope through a cursor retry and both history links
     );
   }
 });
+it("keeps a correction and its first attempt under the same standard across history pages", async () => {
+  const first = {
+    lesson: "1.5",
+    example: 8,
+    skill: "Nonreal roots",
+    attempt: 1,
+    score: 5,
+    maxScore: 7,
+    at: Date.UTC(2026, 11, 1),
+    standards: credit.standards[credit.assigned["1.5-8"] as keyof typeof credit.standards],
+  };
+  const correction = { ...first, attempt: 2, score: 7, at: Date.UTC(2026, 11, 2) };
+  const detail = { ...student, username: "lee", competencies: [] };
+  query
+    .mockResolvedValueOnce({ ...detail, history: [correction], nextCursor: "next+/" })
+    .mockResolvedValueOnce({
+      ...detail,
+      history: [{ ...first, example: 1, standards: [first.standards[1]] }],
+      nextCursor: "last",
+    })
+    .mockResolvedValueOnce({ ...detail, history: [first] })
+    .mockResolvedValueOnce({ ...detail, history: [correction], nextCursor: "next+/" });
+  const show = (search: Record<string, string>) =>
+    TeacherStudentCompetencyPage({
+      params: Promise.resolve({ course: "im3", studentId: "learner" }),
+      searchParams: Promise.resolve(search),
+    });
+  const roster = { classId: "g", q: "Lee Smith" };
+  const { rerender } = render(await show(roster));
+  const strand = "Number and Quantity";
+  const standard = "N-CN.C.7";
+  fireEvent.change(screen.getByLabelText("Strand on this page"), { target: { value: strand } });
+  fireEvent.change(screen.getByLabelText("Common Core standard"), { target: { value: standard } });
+  const open = async (name: string, cursor?: string) => {
+    const link = screen.getByRole<HTMLAnchorElement>("link", { name });
+    expect(link.pathname).toBe("/teacher/im3/students/learner/competency");
+    const search = Object.fromEntries(new URLSearchParams(link.search));
+    expect(search).toEqual({ ...roster, strand, standard, ...(cursor && { cursor }) });
+    rerender(await show(search));
+    expect(screen.getByLabelText("Strand on this page")).toHaveValue(strand);
+    expect(screen.getByLabelText("Common Core standard")).toHaveValue(standard);
+  };
+  const rows = () => screen.getByLabelText<HTMLTextAreaElement>("Common Core evidence text").value;
+  const latest = "2026-12-02T00:00:00.000Z\t1.5\t8\t2\t7\t7\tN-CN.C.7\tdirect\t0";
+  expect(rows()).toBe(latest);
+  await open("Older work", "next+/");
+  expect(query).toHaveBeenLastCalledWith("detail", { ...request, classId: "g", cursor: "next+/" });
+  expect(screen.getByText("No linked Independent work on this page.")).toBeVisible();
+  expect(screen.queryByText("Export")).toBeNull();
+  await open("Older work", "last");
+  expect(rows()).toBe("2026-12-01T00:00:00.000Z\t1.5\t8\t1\t5\t7\tN-CN.C.7\tdirect\t0");
+  await open("Most recent work");
+  expect(rows()).toBe(latest);
+});
+
+it.each([
+  { strand: "Bogus", standard: "constructor" },
+  { strand: ["Algebra", "Geometry"], standard: ["A-APR.A.1", "N-CN.C.7"] },
+])("discards unknown or repeated history filters", async (search) => {
+  query.mockResolvedValue({ ...student, history: [], competencies: [], nextCursor: "next" });
+  render(
+    await TeacherStudentCompetencyPage({
+      params: Promise.resolve({ course: "im3", studentId: "learner" }),
+      searchParams: Promise.resolve(search),
+    }),
+  );
+  expect(screen.getByRole("link", { name: "Older work" })).toHaveAttribute(
+    "href",
+    "/teacher/im3/students/learner/competency?cursor=next",
+  );
+});
+
 it("uses the username when a student has no display name", async () => {
   query.mockResolvedValueOnce({
     ...student,
