@@ -100,7 +100,15 @@ export function TieredAssessment({ activity, onSubmit }: TieredAssessmentProps) 
   const applicationScore = preparedApplicationProblems.reduce((count, problem) => {
     const response = selectedAnswers[problem.id];
     return (
-      count + (matchesNumericAnswer(problem.correctAnswer, response, problem.tolerance) ? 1 : 0)
+      count +
+      (matchesNumericAnswer(
+        problem.correctAnswer,
+        response,
+        problem.tolerance,
+        problem.questionText,
+      )
+        ? 1
+        : 0)
     );
   }, 0);
 
@@ -130,7 +138,12 @@ export function TieredAssessment({ activity, onSubmit }: TieredAssessmentProps) 
       ? buildPracticeSubmissionParts(selectedAnswers).map((part) => {
           const problem = preparedApplicationProblems.find((entry) => entry.id === part.partId);
           const isCorrect = problem
-            ? matchesNumericAnswer(problem.correctAnswer, part.rawAnswer, problem.tolerance)
+            ? matchesNumericAnswer(
+                problem.correctAnswer,
+                part.rawAnswer,
+                problem.tolerance,
+                problem.questionText,
+              )
             : attempt.correct[part.partId];
           return {
             ...part,
@@ -219,6 +232,7 @@ export function TieredAssessment({ activity, onSubmit }: TieredAssessmentProps) 
                 problem.correctAnswer,
                 selected,
                 problem.tolerance,
+                problem.questionText,
               );
 
               return (
@@ -262,7 +276,10 @@ export function TieredAssessment({ activity, onSubmit }: TieredAssessmentProps) 
               </Button>
             )}
             {!submitted && (
-              <Button onClick={handleSubmit} disabled={answeredCount !== totalQuestions}>
+              <Button
+                onClick={handleSubmit}
+                disabled={answeredCount !== totalQuestions || attempt.invalidNumbers.size > 0}
+              >
                 Submit answers
               </Button>
             )}

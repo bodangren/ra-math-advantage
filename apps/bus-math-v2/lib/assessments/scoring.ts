@@ -13,6 +13,7 @@ const DEFAULT_PASSING_SCORE = 70;
 
 const questionSchema = z.object({
   id: z.string(),
+  text: z.string().optional(),
   correctAnswer: z.union([
     z.string(),
     z.number(),
@@ -128,7 +129,9 @@ export type QuizReview = {
 
 function scoreQuestions(questions: Question[], answers: Record<string, unknown>) {
   const parsed = questions.map((question) => questionSchema.parse(question));
-  const correct = parsed.filter((q) => isCorrectAnswer(q.correctAnswer, answers[q.id])).length;
+  const correct = parsed.filter((q) =>
+    isCorrectAnswer(q.correctAnswer, answers[q.id], q.text),
+  ).length;
   return { correct, total: parsed.length };
 }
 
@@ -141,13 +144,13 @@ export function quizReview(
   if (!hasQuestionBank(props) || !saved.maxScore || saved.score === undefined) return;
   const answers: Record<string, string> = {};
   const correct: Record<string, boolean> = {};
-  for (const { id, correctAnswer } of props.questions) {
+  for (const { id, correctAnswer, text } of props.questions) {
     const response = saved.answers[id];
     answers[id] =
       typeof response === "string" || typeof response === "number" || typeof response === "boolean"
         ? String(response)
         : "";
-    correct[id] = isCorrectAnswer(correctAnswer, response);
+    correct[id] = isCorrectAnswer(correctAnswer, response, text);
   }
   // Older attempts store a total. Only show reconstructed marks that agree with it.
   const agrees =
@@ -208,7 +211,9 @@ function scoreApplicationProblems(
     const generated = generateProblemInstance(problem.problemTemplate, seed);
     const tolerance = problem.problemTemplate.tolerance ?? 1;
 
-    if (matchesNumericAnswer(generated.correctAnswer, response, tolerance)) {
+    if (
+      matchesNumericAnswer(generated.correctAnswer, response, tolerance, generated.questionText)
+    ) {
       correct += 1;
     }
   });

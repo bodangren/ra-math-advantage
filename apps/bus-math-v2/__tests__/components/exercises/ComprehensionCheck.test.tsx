@@ -220,6 +220,52 @@ describe("ComprehensionCheck", () => {
     );
   });
 
+  it("explains numeric input before a student spends an attempt", async () => {
+    const user = userEvent.setup();
+    const activity = buildActivity({
+      questions: [
+        { id: "n", text: "What is gross pay?", type: "numeric-entry", correctAnswer: 520 },
+      ],
+    });
+    Reflect.deleteProperty(activity.props.questions[0], "correctAnswer");
+    const { rerender } = render(<ComprehensionCheck activity={activity} />);
+    const field = screen.getByRole("textbox");
+    await user.type(field, "520 dollars");
+    expect(field).toHaveAccessibleDescription(/Enter only a number/);
+    expect(screen.getByRole("button", { name: /submit answers/i })).toBeDisabled();
+    await user.clear(field);
+    await user.type(field, "$520");
+    expect(screen.queryByText(/Enter only a number/)).toBeNull();
+    expect(screen.getByRole("button", { name: /submit answers/i })).toBeEnabled();
+    const quizReview = { ...saved, answers: { n: "520 dollars" }, correct: { n: false } };
+    rerender(<ComprehensionCheck key="saved" activity={{ ...activity, quizReview }} />);
+    expect(screen.getByRole("textbox")).toHaveAccessibleDescription(/Enter only a number/);
+    expect(screen.queryByText(/Check the term/)).toBeNull();
+  });
+
+  it("explains how to enter a percentage and scores the original text", async () => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn();
+    const activity = buildActivity({
+      questions: [
+        {
+          id: "n",
+          text: "What is margin as a percentage?",
+          type: "short-answer",
+          correctAnswer: 25,
+        },
+      ],
+    });
+    render(<ComprehensionCheck activity={activity} onSubmit={onSubmit} />);
+    const field = screen.getByRole("textbox");
+    expect(field).toHaveAttribute("inputmode", "decimal");
+    expect(field.getAttribute("placeholder")).toContain("%");
+    await user.type(field, "25 %");
+    await user.click(screen.getByRole("button", { name: /submit answers/i }));
+    expect(await screen.findByText(/1\/1 correct/i)).toBeVisible();
+    expect(onSubmit.mock.calls[0][0].answers.n).toBe("25 %");
+  });
+
   it("does not crash when correctAnswer is a number (numeric-entry question)", async () => {
     const user = userEvent.setup();
     const onSubmit = vi.fn();

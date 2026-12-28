@@ -160,6 +160,13 @@ function redactSensitiveFields(value: unknown, componentKey: string): unknown {
       }
       redacted[key] = redactSensitiveFields(nestedValue, componentKey);
     }
+    if (
+      (componentKey === "comprehension-quiz" || componentKey === "tiered-assessment") &&
+      redacted.type === "short-answer" &&
+      "correctAnswer" in value &&
+      typeof value.correctAnswer === "number"
+    )
+      redacted.type = "numeric-entry";
     return redacted;
   }
 

@@ -144,6 +144,51 @@ it.each(["＄１，７５", "￥１７５０", "１，７５０％", "１ ７５
   },
 );
 
+const margin = {
+  questions: [
+    { id: "n", type: "short-answer", text: "What is margin as a percentage?", correctAnswer: 25 },
+  ],
+};
+
+it.each(["25%", "25 %", "２５％", "25"])("scores and reviews the percentage %s", (n) => {
+  const answers = { n };
+  const result = calculateScore({ ...baseTieredActivity, props: margin }, answers);
+  expect(result.score).toBe(1);
+  expect(quizReview(margin, 80, { ...result, answers, attempts: 1 })).toMatchObject({
+    answers,
+    correct: { n: true },
+    passed: true,
+  });
+});
+
+it("accepts percentage points on the Unit 6 test", () => {
+  const text = "By how many percentage points does markup exceed gross margin?";
+  const props = { questions: [{ id: "n", text, correctAnswer: 22.5 }] };
+  expect(calculateScore({ ...baseTieredActivity, props }, { n: "22.5%" }).score).toBe(1);
+});
+
+it.each(["0.25%", "25%%", "$25%", "%25", "2%5"])("rejects %s as a 25 percent margin", (n) => {
+  expect(calculateScore({ ...baseTieredActivity, props: margin }, { n }).score).toBe(0);
+});
+
+it.each(["Tax is 5%. What amount is due?", "How many units sold?"])(
+  "rejects a percent sign for %s",
+  (text) => {
+    const props = { questions: [{ id: "n", text, correctAnswer: 25 }] };
+    expect(calculateScore({ ...baseTieredActivity, props }, { n: "25%" }).score).toBe(0);
+  },
+);
+
+it("keeps a saved zero for a previously rejected percentage", () => {
+  const answers = { n: "25%" };
+  expect(quizReview(margin, 80, { answers, attempts: 1, score: 0, maxScore: 1 })).toMatchObject({
+    answers,
+    correct: {},
+    savedTotal: { score: 0, maxScore: 1 },
+    passed: false,
+  });
+});
+
 it("keeps the original amount and saved grade when displaying a quiz result", () => {
   const props = {
     questions: [

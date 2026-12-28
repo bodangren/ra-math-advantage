@@ -1202,16 +1202,20 @@ describe("lesson class results", () => {
     expect(JSON.stringify(result)).not.toMatch(/private response|inactive|foreign/);
   });
 
-  it.each(["$1,750", "＄１，７５０"])(
+  it.each([
+    ["$1,750", "What is gross pay?", 1750],
+    ["＄１，７５０", "What is gross pay?", 1750],
+    ["25 %", "What percentage comes from the owner?", 25],
+  ] as const)(
     "uses saved amount %s for server-scored quizzes without per-question marks",
-    async (amount) => {
+    async (amount, text, correctAnswer) => {
       const { tables, summary } = classroom();
       Object.assign(tables.activities[0], {
         componentKey: "comprehension-quiz",
         gradingConfig: { autoGrade: true },
         props: {
           questions: [
-            { id: "first", correctAnswer: 1750 },
+            { id: "first", text, correctAnswer },
             { id: "second", correctAnswer: "Equipment" },
           ],
         },

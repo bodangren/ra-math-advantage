@@ -1449,10 +1449,18 @@ export const getLessonErrorSummary = internalQuery({
           !parts.some((p) => typeof p.isCorrect === "boolean")
         ) {
           parts = activity.props.questions.map(
-            ({ id, correctAnswer }: { id: string; correctAnswer: unknown }) => ({
+            ({
+              id,
+              correctAnswer,
+              text,
+            }: {
+              id: string;
+              correctAnswer: unknown;
+              text?: string;
+            }) => ({
               partId: id,
               rawAnswer: data.answers[id],
-              isCorrect: isCorrectAnswer(correctAnswer, data.answers[id]),
+              isCorrect: isCorrectAnswer(correctAnswer, data.answers[id], text),
             }),
           );
           if (

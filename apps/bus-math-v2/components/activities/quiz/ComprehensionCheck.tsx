@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { CheckCircle2, RefreshCw, XCircle } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
@@ -8,13 +8,16 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import type { QuizReview } from "@/lib/assessments/scoring";
-import { matchesNumericAnswer } from "@/lib/assessments/numeric-answer";
+import {
+  isCorrectAnswer,
+  isPercentageQuestion,
+  parseQuizNumber,
+} from "@/lib/assessments/numeric-answer";
 import { type ComprehensionQuizActivityProps } from "@/types/activities";
 import { type Activity } from "@/lib/schemas/validators";
 import {
   buildPracticeSubmissionEnvelope,
   buildPracticeSubmissionParts,
-  normalizePracticeValue,
   type PracticeSubmissionCallbackPayload,
 } from "@math-platform/practice-core/contract";
 
@@ -39,6 +42,14 @@ interface ComprehensionCheckProps {
 type Question = ComprehensionQuizActivityProps["questions"][number];
 
 type ShuffledQuestion = Question & { options: string[] };
+
+function isNumeric(question: Question) {
+  return (
+    question.type === "numeric-entry" ||
+    question.type === "equation-solver" ||
+    (question.type === "short-answer" && typeof question.correctAnswer === "number")
+  );
+}
 
 /**
  * Compute a stable unsigned 32-bit hash of a string value.
@@ -104,14 +115,20 @@ export function useQuizAttempt({
     submitted && (review || hasAnswerKeys) && (maxAttempts ? !exhausted : props.allowRetry);
 
   const correct: Record<string, boolean> = { ...review?.correct };
-  if (hasAnswerKeys) {
-    for (const question of props.questions) {
-      const answer = selectedAnswers[question.id];
+  const invalidNumbers = new Set<string>();
+  for (const question of props.questions) {
+    const answer = selectedAnswers[question.id];
+    if (
+      (!submitted || review?.correct[question.id] === false) &&
+      !question.options?.length &&
+      isNumeric(question) &&
+      answer?.trim() &&
+      parseQuizNumber(answer, question.text) === undefined
+    )
+      invalidNumbers.add(question.id);
+    if (hasAnswerKeys) {
       correct[question.id] =
-        Boolean(answer) &&
-        (typeof question.correctAnswer === "number"
-          ? matchesNumericAnswer(question.correctAnswer, answer)
-          : normalizePracticeValue(answer) === normalizePracticeValue(question.correctAnswer));
+        Boolean(answer) && isCorrectAnswer(question.correctAnswer, answer, question.text);
     }
   }
   const questionScore = props.questions.filter((question) => correct[question.id]).length;
@@ -132,6 +149,7 @@ export function useQuizAttempt({
 
   return {
     correct,
+    invalidNumbers,
     questionScore,
     selectedAnswers,
     submitted,
@@ -188,6 +206,7 @@ export function QuizQuestions({
   const { selectedAnswers, submitted, review, hasAnswerKeys, recordResponse, attemptNumber } =
     attempt;
   const firstInput = useRef<HTMLDivElement>(null);
+  const quizId = useId();
   const firstUnanswered = questions.findIndex((question) => !selectedAnswers[question.id]?.trim());
   useEffect(() => {
     if (attemptNumber > 1) firstInput.current?.querySelector<HTMLElement>("button, input")?.focus();
@@ -224,7 +243,10 @@ export function QuizQuestions({
       )}
       {preparedQuestions.map((question, questionIndex) => {
         const selected = selectedAnswers[question.id];
-        const numeric = question.type === "numeric-entry" || question.type === "equation-solver";
+        const numeric = isNumeric(question);
+        const percentage = numeric && isPercentageQuestion(question.text);
+        const invalid = attempt.invalidNumbers.has(question.id);
+        const errorId = quizId + "-error-" + questionIndex;
 
         return (
           <div
@@ -272,10 +294,29 @@ export function QuizQuestions({
                 value={selected ?? ""}
                 onChange={(event) => recordResponse(question.id, event.target.value)}
                 aria-label={question.text}
+                aria-invalid={invalid}
+                aria-describedby={invalid ? errorId : undefined}
                 inputMode={numeric ? "decimal" : "text"}
-                placeholder={numeric ? "Number, for example 1250" : "Type your answer"}
+                placeholder={
+                  percentage
+                    ? "For example, 18.5 or 18.5%"
+                    : numeric
+                      ? "Number, for example 1250"
+                      : "Type your answer"
+                }
                 disabled={submitted}
               />
+            )}
+            {invalid && (
+              <p
+                id={errorId}
+                role={submitted ? undefined : "alert"}
+                className="text-sm text-destructive"
+              >
+                {percentage
+                  ? "Enter a percentage, for example 18.5 or 18.5%."
+                  : "Enter only a number, for example 1250."}
+              </p>
             )}
 
             {review && typeof review.correct[question.id] === "boolean" && (
@@ -425,7 +466,10 @@ export function ComprehensionCheck({ activity, onSubmit }: ComprehensionCheckPro
               </Button>
             )}
             {!submitted && (
-              <Button onClick={handleSubmit} disabled={answeredCount !== totalQuestions}>
+              <Button
+                onClick={handleSubmit}
+                disabled={answeredCount !== totalQuestions || attempt.invalidNumbers.size > 0}
+              >
                 Submit answers
               </Button>
             )}

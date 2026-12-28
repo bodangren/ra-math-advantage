@@ -163,6 +163,31 @@ describe("GET /api/activities/[activityId]", () => {
     },
   );
 
+  it("identifies numeric short answers without sharing the answer keys", async () => {
+    mockFetchInternalQuery
+      .mockReset()
+      .mockResolvedValueOnce({ role: "student" })
+      .mockResolvedValueOnce({
+        ...fullActivity,
+        props: {
+          questions: [
+            { id: "amount", type: "short-answer", correctAnswer: 520 },
+            { id: "balance", type: "short-answer", correctAnswer: 0 },
+            { id: "term", type: "short-answer", correctAnswer: "Asset" },
+          ],
+        },
+      });
+    const response = await GET(
+      buildRequest("http://localhost/api/activities/id"),
+      buildContext("id"),
+    );
+    expect((await response.json()).props.questions).toEqual([
+      { id: "amount", type: "numeric-entry" },
+      { id: "balance", type: "numeric-entry" },
+      { id: "term", type: "short-answer" },
+    ]);
+  });
+
   it("rebuilds safe feedback on reload from saved responses and server keys", async () => {
     mockFetchInternalQuery
       .mockReset()
