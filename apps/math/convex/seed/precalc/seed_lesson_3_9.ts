@@ -3,8 +3,8 @@ import { internalMutation } from "../../_generated/server";
 import type { Id } from "../../_generated/dataModel";
 
 export const inverseTrigSlug = "3-9-inverse-trig-functions";
-// Version 2 responses refer to evaluation prompts. Keep their phase IDs separate.
-export const inverseTrigVersion = 3;
+// Earlier responses refer to their own version. Keep their phase IDs separate.
+export const inverseTrigVersion = 4;
 
 interface SeedLesson3_9Result {
   lessonId: Id<"lessons">;
@@ -99,7 +99,7 @@ export const seedLesson3_9 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "Use radians. First restrict the original angle inputs.\n\n- Use $\\sin$ on $[-\\pi/2,\\pi/2]$. Sine increases from $-1$ to $1$.\n- Use $\\cos$ on $[0,\\pi]$. Cosine decreases from $1$ to $-1$.\n- Use $\\tan$ on $(-\\pi/2,\\pi/2)$. Tangent increases through all real values. It is undefined at both ends.\n\nEach branch takes each value in its range once. For $y=f(x)$ on that branch, exchange $x$ and $y$. Write $x=f(y)$ and solve for the unique angle $y$. For example, $x=\\sin y$ gives $y=\\arcsin x$. The equation $\\sin y=1/2$ has many solutions. Only $\\pi/6$ lies on the chosen branch.\n\nUse equal scales on both axes. Reflect the branch across $y=x$ to map $(a,b)$ to $(b,a)$. Reflect the endpoints or asymptotes too. The inverse graph has the original output on the horizontal axis and the angle on the vertical axis.",
+                "Use radians. First restrict the original angle inputs.\n\n- Use $\\sin$ on $[-\\pi/2,\\pi/2]$. Sine increases from $-1$ to $1$.\n- Use $\\cos$ on $[0,\\pi]$. Cosine decreases from $1$ to $-1$.\n- Use $\\tan$ on $(-\\pi/2,\\pi/2)$. Tangent increases through all real values. It is undefined at both ends.\n\nEach branch takes each value in its range once. For $y=f(x)$ on that branch, exchange $x$ and $y$. Write $x=f(y)$ and solve for the unique angle $y$. For example, $x=\\sin y$ gives $y=\\arcsin x$. The equation $\\sin y=1/2$ has many solutions. Only $\\pi/6$ lies on the chosen branch.\n\nUse equal scales on both axes. Reflect the branch across $y=x$ to map $(a,b)$ to $(b,a)$. Reflect the endpoints or asymptotes too. The inverse graph has the original output on the horizontal axis and the angle on the vertical axis.\n\n**Start outside the chosen branch.** An inverse always gives an angle on its chosen branch. This angle can differ from the angle at the start. For example, $\\arcsin(\\sin(5\\pi/6))=\\arcsin(1/2)=\\pi/6$. The answer is not $5\\pi/6$, because $5\\pi/6$ is greater than $\\pi/2$.\n\n**Find the inverse of a shifted function.** Let $f(x)=2\\sin(x-\\pi)+3$. Restrict the argument $x-\\pi$ to $[-\\pi/2,\\pi/2]$. Then $x$ lies in $[\\pi/2,3\\pi/2]$.\n\n- Exchange $x$ and $y$ to get $x=2\\sin(y-\\pi)+3$.\n- Subtract 3 and divide by 2 to get $\\sin(y-\\pi)=(x-3)/2$.\n- Use arcsine and add $\\pi$. The inverse rule is $y=\\pi+\\arcsin((x-3)/2)$.\n\nThe outputs of $f$ go from 1 to 5, so the domain of the inverse is $[1,5]$. Its range is $[\\pi/2,3\\pi/2]$.",
             },
           },
         ],
@@ -140,7 +140,7 @@ export const seedLesson3_9 = internalMutation({
         phaseNumber: 6,
         title: "Independent Practice",
         phaseType: "independent_practice",
-        estimatedMinutes: 10,
+        estimatedMinutes: 35,
         sections: [
           {
             sequenceOrder: 1,

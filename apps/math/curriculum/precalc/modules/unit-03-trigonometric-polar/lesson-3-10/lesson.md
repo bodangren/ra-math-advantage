@@ -36,6 +36,14 @@ For sin and cos (period $2\pi$): solutions repeat every $2\pi$. For tan (period 
 
 **No-solution cases**: If isolating the trig function gives a value outside $[-1, 1]$ (for sin or cos), there is no solution. For example, $\cos(x) = -4/3$ has no solution since $|-4/3| > 1$.
 
+**Multiple angles.** When the argument is $2x$, first find every value of $2x$. Divide by 2 at the end. For example, solve $\sin(2x)=\sqrt{3}/2$ on $[0,2\pi)$.
+
+- If $x$ is in $[0,2\pi)$, then $2x$ is in $[0,4\pi)$. Use two full turns.
+- In the first turn, $2x=\pi/3$ or $2x=2\pi/3$. Add $2\pi$ to get $7\pi/3$ and $8\pi/3$.
+- Divide each angle by 2. The solutions are $x=\pi/6,\pi/3,7\pi/6,4\pi/3$.
+
+**Tangent equations.** Tangent has period $\pi$, so add $k\pi$. For $\tan(x)=\sqrt{3}$, all solutions are $x=\pi/3+k\pi$. For $\tan(3x)=\sqrt{3}$, write $3x=\pi/3+k\pi$. Divide every term by 3 to get $x=\pi/9+k\pi/3$. Here $k$ is any integer.
+
 For **trigonometric inequalities**, use a five-step sign chart method:
 1. Set $f(x) = 0$ and solve for $x$.
 2. Create a sign chart with solutions as boundary points.
@@ -95,6 +103,8 @@ For **trigonometric inequalities**, use a five-step sign chart method:
 **Problem 2:** Write the general solution for $\cos(x) = 0$.
 
 **Problem 3:** Find all $\theta$ in $[0, 2\pi)$ where $(2\cos(\theta) - 1)(\sin(\theta) + 1) < 0$.
+
+**Problem 4:** Find all solutions of $\tan(2x)=1$ on $[0,2\pi)$. Then write the general solution.
 
 ## Reflection
 

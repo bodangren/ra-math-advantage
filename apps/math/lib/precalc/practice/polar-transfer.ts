@@ -1,5 +1,7 @@
 import type { TransferQuestion } from "./transfer-question";
 
+const minus = (n: number) => String(n).replace("-", "−");
+
 export function polarTransfer(row: number, seed: number): TransferQuestion | undefined {
   if (row === 925) {
     const group = Math.floor(seed / 4);
@@ -24,7 +26,7 @@ export function polarTransfer(row: number, seed: number): TransferQuestion | und
     const families = ["Circle", "Inner-loop limaçon", "Four-petal rose", "Three-petal rose"];
     const twice = kind === 0 || kind === 3;
     return {
-      prompt: `Sketch r = ${a ? a + (b < 0 ? " − " : " + ") + Math.abs(b) : String(b).replace("-", "−")} cos(${k === 1 ? "" : k}θ) for 0 ≤ θ ≤ 2π. Mark the point at θ = ${start} radians. Draw arrows from that point to the first later visit to the pole. Use a table to show which parts of the curve repeat.`,
+      prompt: `Sketch r = ${a ? a + (b < 0 ? " − " : " + ") + Math.abs(b) : minus(b)} cos(${k === 1 ? "" : k}θ) for 0 ≤ θ ≤ 2π. Mark the point at θ = ${start} radians. Draw arrows from that point to the first later visit to the pole. Use a table to show which parts of the curve repeat.`,
       parts: [
         {
           id: "family",
@@ -42,7 +44,7 @@ export function polarTransfer(row: number, seed: number): TransferQuestion | und
           id: "radius",
           label: "Signed radius at the marked angle",
           answer: radius,
-          feedback: `The cosine argument is ${group === 0 ? "0" : "π"}. Its cosine is ${group === 0 ? 1 : -1}. Multiply by ${b} and add ${a}.`,
+          feedback: `The cosine argument is ${group === 0 ? "0" : "π"}. Its cosine is ${group === 0 ? "1" : "−1"}. Multiply by ${minus(b)} and add ${a}.`,
         },
         {
           id: "ray",
@@ -97,7 +99,7 @@ export function polarTransfer(row: number, seed: number): TransferQuestion | und
       db = Math.abs(b),
       dc = Math.abs(c);
     return {
-      prompt: `For a continuous polar curve, the pairs (θ, r) in radians and meters are (${start}, ${a}), (${mid}, ${b}) and (${end}, ${c}). The radius changes strictly monotonically between consecutive readings. For θ = ${t}, use linear interpolation between the adjacent readings. On paper, sketch r and |r| against θ. Explain the difference between the two rates.`,
+      prompt: `For a continuous polar curve, the pairs (θ, r) in radians and meters are (${start}, ${minus(a)}), (${mid}, ${minus(b)}) and (${end}, ${minus(c)}). The radius changes strictly monotonically between consecutive readings. For θ = ${t}, use linear interpolation between the adjacent readings. On paper, sketch r and |r| against θ. Explain the difference between the two rates.`,
       parts: [
         {
           id: "trend",
@@ -110,7 +112,7 @@ export function polarTransfer(row: number, seed: number): TransferQuestion | und
           id: "rate",
           label: `Average rate of change of signed radius on [${start}, ${end}] in meters per radian`,
           answer: (c - a) / (end - start),
-          feedback: `Use the two signed endpoints. Divide ${c} − (${a}) by ${end - start}.`,
+          feedback: `Use the two signed endpoints. Divide ${minus(c)} − ${a < 0 ? `(${minus(a)})` : a} by ${end - start}.`,
         },
         {
           id: "distance",
@@ -122,7 +124,7 @@ export function polarTransfer(row: number, seed: number): TransferQuestion | und
           id: "estimate",
           label: `Estimated signed radius at θ = ${t} in meters`,
           answer: a + ((t - start) * (b - a)) / width,
-          feedback: `Use only the first two readings. Add the product of ${(b - a) / width} meters per radian and ${t - start} radians to ${a} meters.`,
+          feedback: `Use only the first two readings. Add the product of ${minus((b - a) / width)} meters per radian and ${t - start} radians to ${minus(a)} meters.`,
         },
         {
           id: "farthest",

@@ -1,5 +1,8 @@
-import type { TransferQuestion } from "./transfer-question";
-const signed = (v: number) => (v < 0 ? "- " : "+ ") + Math.abs(v);
+import { addedTerm, leadingTerm, type TransferQuestion } from "./transfer-question";
+
+const show = (n: number) => String(n).replace("-", "−");
+const piMultiple = (n: number) => (n === 0 ? "0" : leadingTerm(n, "π"));
+
 export function wavesTransfer(row: number, seed: number): TransferQuestion | undefined {
   const group = Math.floor(seed / 4);
   const cycle = seed % 4;
@@ -15,7 +18,7 @@ export function wavesTransfer(row: number, seed: number): TransferQuestion | und
     const k = (seed + 2 + (sin ? 0 : 1)) % 4;
     const peak = start + ((5 - k) % 4) / 2;
     return {
-      prompt: `Sketch y = ${sin ? "sin" : "cos"} θ from θ = ${start}π through θ = ${start + 2}π. Plot the output after each quarter turn, including both ends. Draw the matching unit circle points. Use radians.`,
+      prompt: `Sketch y = ${sin ? "sin" : "cos"} θ from θ = ${piMultiple(start)} through θ = ${piMultiple(start + 2)}. Plot the output after each quarter turn, including both ends. Draw the matching unit circle points. Use radians.`,
       parts: [
         {
           id: "coordinate",
@@ -26,7 +29,7 @@ export function wavesTransfer(row: number, seed: number): TransferQuestion | und
         },
         ...["first", "second", "third"].map((id, i) => ({
           id,
-          label: `Output at θ = ${start + i / 2}π`,
+          label: `Output at θ = ${piMultiple(start + i / 2)}`,
           answer: heights[(k + i) % 4],
           feedback: `Start on the positive horizontal axis. Count ${Math.abs(2 * start + i)} quarter turns ${2 * start + i < 0 ? "clockwise" : "counterclockwise"}. Read the ${coordinate.toLowerCase()} coordinate.`,
         })),
@@ -34,7 +37,7 @@ export function wavesTransfer(row: number, seed: number): TransferQuestion | und
           id: "peak",
           label: "First angle of maximum height in this interval (coefficient of π)",
           answer: peak,
-          feedback: `Find the first point where the chosen coordinate is 1. The angle is ${peak}π.`,
+          feedback: `Find the first point where the chosen coordinate is 1. The angle is ${piMultiple(peak)}.`,
         },
         {
           id: "symmetry",
@@ -59,20 +62,20 @@ export function wavesTransfer(row: number, seed: number): TransferQuestion | und
     const period = step * 4;
     if (row === 915) {
       return {
-        prompt: `Read the sinusoid on the interval from x = ${h} to x = ${h + period}. Use the open interval between the first two marked points for the last two questions. Explain both answers with rates of change.`,
+        prompt: `Read the sinusoid on the interval from x = ${show(h)} to x = ${show(h + period)}. Use the open interval between the first two marked points for the last two questions. Explain both answers with rates of change.`,
         wave,
         parts: [
           {
             id: "amplitude",
             label: "Amplitude",
             answer: size,
-            feedback: `Halve the vertical distance from ${center - size} to ${center + size}.`,
+            feedback: `Halve the vertical distance from ${show(center - size)} to ${show(center + size)}.`,
           },
           {
             id: "midline",
             label: "Height of the midline",
             answer: center,
-            feedback: `Average the two extreme heights. Their sum is ${2 * center}.`,
+            feedback: `Average the two extreme heights. Their sum is ${show(2 * center)}.`,
           },
           {
             id: "period",
@@ -83,7 +86,7 @@ export function wavesTransfer(row: number, seed: number): TransferQuestion | und
           },
           {
             id: "frequency",
-            label: "Frequency in cycles per unit of x",
+            label: "Frequency in cycles per unit of x. Give an exact fraction or decimal.",
             answer: 1 / period,
             feedback: `Divide one cycle by its length of ${period} units.`,
           },
@@ -108,7 +111,7 @@ export function wavesTransfer(row: number, seed: number): TransferQuestion | und
       };
     }
     return {
-      prompt: `Write a rule for the plotted sinusoid from x = ${h}π to x = ${h + period}π. Use a sin(b(x − hπ)) + d or a cos(b(x − hπ)) + d. Take hπ at the first marked point. Use b positive and the least period. Verify your rule at each point on paper.`,
+      prompt: `Write a rule for the plotted sinusoid from x = ${piMultiple(h)} to x = ${piMultiple(h + period)}. Use a sin(b(x − hπ)) + d or a cos(b(x − hπ)) + d. Take hπ at the first marked point. Use b positive and the least period. Verify your rule at each point on paper.`,
       wave,
       parts: [
         {
@@ -154,7 +157,7 @@ export function wavesTransfer(row: number, seed: number): TransferQuestion | und
     const c = seed % 2 === 0 ? seed + 1 : -seed;
     const d = seed - 7;
     return {
-      prompt: `Graph y = ${a} ${sin ? "sin" : "cos"}(${b}x ${signed(c)}π) ${signed(d)}. Mark five quarter-cycle points. Start where the argument is zero. Move right. Use radians.`,
+      prompt: `Graph y = ${leadingTerm(a, sin ? " sin" : " cos")}(${leadingTerm(b, "x")}${addedTerm(c, "π")})${addedTerm(d)}. Mark five quarter-cycle points. Start where the argument is zero. Move right. Use radians.`,
       parts: [
         {
           id: "amplitude",
@@ -172,13 +175,13 @@ export function wavesTransfer(row: number, seed: number): TransferQuestion | und
           id: "period",
           label: "Period (coefficient of π)",
           answer: 2 / gap,
-          feedback: `Divide 2π by the magnitude of ${b}.`,
+          feedback: `Divide 2π by the magnitude of ${show(b)}.`,
         },
         {
           id: "shift",
           label: "Signed horizontal shift from factoring the argument (coefficient of π)",
           answer: -c / b,
-          feedback: `Set the entire argument to zero. Divide ${-c}π by ${b}.`,
+          feedback: `Set the entire argument to zero. Divide ${leadingTerm(-c, "π")} by ${show(b)}.`,
         },
         {
           id: "start",

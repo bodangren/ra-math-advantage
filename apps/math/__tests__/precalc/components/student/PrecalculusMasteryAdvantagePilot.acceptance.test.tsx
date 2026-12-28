@@ -854,7 +854,8 @@ describe("PrecalculusMasteryAdvantagePilot acceptance", () => {
     const Lesson = (await import("@/app/student/[course]/lesson/[lessonSlug]/page")).default;
     render(
       await PrecalcLesson(
-        (await Lesson({ params: Promise.resolve({ course: "precalc", lessonSlug: "1.1" }) })).props,
+        (await Lesson({ params: Promise.resolve({ course: "precalc", lessonSlug: "1.1" }) })).props
+          .children.props,
       ),
     );
     expect(dashboardMocks.requireStudentSessionClaims).toHaveBeenCalledWith(

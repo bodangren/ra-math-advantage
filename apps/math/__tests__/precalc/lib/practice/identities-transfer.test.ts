@@ -2,6 +2,8 @@ import { it, expect } from "vitest";
 import { identitiesTransfer } from "@/lib/precalc/practice/identities-transfer";
 import { identitiesRecovery } from "@/lib/precalc/practice/identities-recovery";
 import sheets from "@/curriculum/precalc/skill-checks/identities.json";
+const numbers = (text: string) =>
+  [...text.replaceAll("−", "-").matchAll(/-?\d+/g)].map((n) => +n[0]);
 const seeds = Array.from({ length: 12 }, (_, s) => s);
 const values = (row: number, s: number) => identitiesTransfer(row, s)!.parts.map((p) => p.answer);
 it.each(Object.values(sheets))("separates all variants and prior checks for $row", (sheet) => {
@@ -30,7 +32,7 @@ it.each(Object.values(sheets))("separates all variants and prior checks for $row
 });
 it.each(seeds)("checks symmetry and strictness on a shifted cycle %i", (s) => {
   const q = identitiesTransfer(852, s)!;
-  const [k, m, , target] = [...q.prompt.matchAll(/-?\d+/g)].map((n) => +n[0]);
+  const [k, m, , target] = numbers(q.prompt);
   const [h, alpha, first, last, region, boundary] = values(852, s);
   expect(h).toBe(target / 2);
   expect((Number(alpha) * Math.PI) / 6).toBeCloseTo(Math.asin(Number(h)));
@@ -47,7 +49,7 @@ it.each(seeds)("checks symmetry and strictness on a shifted cycle %i", (s) => {
 });
 it.each(seeds)("checks the original quotients, zeros and ranges %i", (s) => {
   const q = identitiesTransfer(922, s)!;
-  const [x, y, k, d] = [...q.prompt.matchAll(/-?\d+/g)].map((n) => +n[0]);
+  const [x, y, k, d] = numbers(q.prompt);
   const [sec, csc, cot, pole, zero, range] = values(922, s);
   for (const [i, value] of [sec, csc, cot].entries()) {
     const [a, b] = String(value).replace("−", "-").split("/").map(Number);
@@ -59,7 +61,7 @@ it.each(seeds)("checks the original quotients, zeros and ranges %i", (s) => {
 });
 it.each(seeds)("checks both identities with signed coordinates %i", (s) => {
   const q = identitiesTransfer(923, s)!;
-  const [a, r, b, , c, t] = [...q.prompt.matchAll(/-?\d+/g)].map((n) => +n[0]);
+  const [a, r, b, , c, t] = numbers(q.prompt);
   const [y, square, double, sum, difference, domain] = values(923, s);
   const alpha = Math.acos(a / r) * (q.prompt.includes("below") ? -1 : 1),
     beta = Math.atan2(c, b);
@@ -74,7 +76,7 @@ it.each(seeds)(
   "keeps all solutions of the numerator and applies the original restriction %i",
   (s) => {
     const q = identitiesTransfer(924, s)!;
-    const [k, m] = [...q.prompt.matchAll(/-?\d+/g)].map((n) => +n[0]);
+    const [k, m] = numbers(q.prompt);
     const [rewrite, factor, extreme, allowed, count] = values(924, s);
     const direction = q.prompt.includes("−cos(2x)") ? -1 : 1;
     expect(rewrite).toBe(direction > 0 ? "1 − 2u²" : "2u² − 1");
@@ -112,4 +114,16 @@ it("varies ratio and identity choice positions across the practice cycle", () =>
     });
     expect(new Set(positions).size).toBeGreaterThanOrEqual(2);
   }
+});
+
+it("keeps the keys of saved attempts and prints angles in plain form", () => {
+  // A saved attempt stores no seed or version. A new order would give it a different question.
+  expect(seeds.map((s) => values(852, s)[2])).toEqual([
+    -35, -29, -23, -17, -11, -5, 1, 7, 13, 19, 25, 31,
+  ]);
+  for (const row of [852, 922, 923, 924])
+    for (const s of seeds) {
+      const q = identitiesTransfer(row, s)!;
+      expect(JSON.stringify([q.prompt, q.parts.map((p) => p.feedback)])).not.toMatch(/-\d|\b0π/);
+    }
 });

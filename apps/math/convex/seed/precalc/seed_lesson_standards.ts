@@ -230,8 +230,8 @@ const unit2LessonStandards: LessonStandardLink[] = [
   { lessonSlug: "2-11-logarithmic-properties", standardCode: "HSF-BF.B.3", isPrimary: true },
   { lessonSlug: "2-11-logarithmic-properties", standardCode: "HSF-IF.C.7e", isPrimary: false },
   // 2-12 Logarithmic Equations
-  { lessonSlug: "2-12-logarithmic-equations", standardCode: "HSF-BF.B.3", isPrimary: true },
-  { lessonSlug: "2-12-logarithmic-equations", standardCode: "HSF-BF.B.5", isPrimary: false },
+  { lessonSlug: "2-12-logarithmic-equations", standardCode: "HSF-BF.B.5", isPrimary: true },
+  { lessonSlug: "2-12-logarithmic-equations", standardCode: "HSF-BF.B.3", isPrimary: false },
   // 2-13 Exp/Log Equations & Inequalities
   {
     lessonSlug: "2-13-exp-log-equations-inequalities",
@@ -241,6 +241,11 @@ const unit2LessonStandards: LessonStandardLink[] = [
   {
     lessonSlug: "2-13-exp-log-equations-inequalities",
     standardCode: "HSF-BF.B.4",
+    isPrimary: false,
+  },
+  {
+    lessonSlug: "2-13-exp-log-equations-inequalities",
+    standardCode: "HSF-LE.A.4",
     isPrimary: false,
   },
   // 2-14 Logarithmic Modeling
@@ -279,6 +284,7 @@ const unit3LessonStandards: LessonStandardLink[] = [
   { lessonSlug: "3-9-inverse-trig-functions", standardCode: "HSF-TF.B.6", isPrimary: true },
   { lessonSlug: "3-9-inverse-trig-functions", standardCode: "HSF-BF.B.4", isPrimary: false },
   // 3-10 Trig Equations & Inequalities
+  { lessonSlug: "3-10-trig-equations-inequalities", standardCode: "HSF-TF.B.7", isPrimary: true },
   { lessonSlug: "3-10-trig-equations-inequalities", standardCode: "HSF-TF.A.3", isPrimary: false },
   { lessonSlug: "3-10-trig-equations-inequalities", standardCode: "HSF-TF.A.4", isPrimary: false },
   { lessonSlug: "3-10-trig-equations-inequalities", standardCode: "HSA-SSE.A.2", isPrimary: false },
@@ -439,6 +445,8 @@ export const seedLessonStandards = internalMutation({
             isPrimary: link.isPrimary,
             createdAt: Date.now(),
           });
+        } else if (existing.isPrimary !== link.isPrimary) {
+          await ctx.db.patch(existing._id, { isPrimary: link.isPrimary });
         }
 
         results.push({

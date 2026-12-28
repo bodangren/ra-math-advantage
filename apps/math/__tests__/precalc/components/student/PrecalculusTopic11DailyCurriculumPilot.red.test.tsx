@@ -99,7 +99,8 @@ async function openTopic11() {
   const Page = (await import("@/app/student/[course]/lesson/[lessonSlug]/page")).default;
   render(
     await PrecalcLesson(
-      (await Page({ params: Promise.resolve({ course: "precalc", lessonSlug: "1.1" }) })).props,
+      (await Page({ params: Promise.resolve({ course: "precalc", lessonSlug: "1.1" }) })).props
+        .children.props,
     ),
   );
 }

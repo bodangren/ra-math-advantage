@@ -46,13 +46,13 @@ The pencil sharpener FRQ (Worksheet A Problem 23) is a capstone: handle 2 inches
 
 **Example 5 (Analytical):** Use T(m) = 25.7 sin(π(m − 4)/6) + 61.2 with January as month 1. July gives angle π/2 and the maximum of 86.9°F. January gives angle −π/2 and the minimum of 35.5°F. April and October both give the midline value of 61.2°F.
 
-**Example 6 (Numerical):** Table: t = 1, 3, 4, 6, 7, 8, 11, 12; N(t) = 11.4, 9.7, 8.2, 5.2, 5.0, 6.2, 10.5, 11.3. Sinusoidal regression with 16 iterations. Maximum predicted is 12 (approximately — end of cycle).
+**Example 6 (Numerical):** Table: t = 1, 3, 4, 6, 7, 8, 11, 12; N(t) = 11.4, 9.7, 8.2, 5.2, 5.0, 6.2, 10.5, 11.3. Sinusoidal regression with 16 iterations. With the period fixed at 12 months, the model has a maximum of about 11.62 hours at t ≈ 0.73.
 
 ## Independent Practice Description
 
-Worksheet A: 23 problems. Problems 1–8: Graphs — find period/amplitude or match expressions. Problems 9–12: Interpret context models (San Diego daylight, California snowpack, tides, trout population). Problem 13: f(x) = a sin(b(x − c)) + d, min at (4, 1), max at (8, 5), find a and d. Problem 17: Gear — P is 6 inches from center, directly below at t = 0, 4 inches above surface, clockwise, 1 revolution in 2 seconds. Answer: h(t) = 6 − 4 cos(πt). Problems 18–20: Spinner contexts with various rotation rates. Problem 21: Table with F(t) values, sinusoidal regression, find F(6). Problem 23: Pencil sharpener FRQ.
+Worksheet A: 23 problems. Problems 1–8: Graphs — find period/amplitude or match expressions. Problems 9–12: Interpret context models (San Diego daylight, California snowpack, tides, trout population). Problem 13: f(x) = a sin(b(x − c)) + d, min at (4, 1), max at (8, 5), find a and d. Problem 17: Gear — P is 6 inches from center, directly below at t = 0, 4 inches above surface, clockwise, 1 revolution in 2 seconds. Answer: h(t) = 10 − 6 cos(πt). Problems 18–20: Spinner contexts with various rotation rates. Problem 21: Table with F(t) values, sinusoidal regression, find F(6). Problem 23: Pencil sharpener FRQ.
 
-Worksheet B: 6 problems. Problem 5: F(4,64), G(7,50), J(10,36), K(13,50), P(16,64) — find a, b, c, d for h(t) = a cos(bt + c) + d. Problem 6: F(0, −2), G(π, 6), J(2π, 10), K(3π, 6), P(4π, −2) — find a, b, c, d.
+Worksheet B: 6 problems. Problem 5: F(4,64), G(7,50), J(10,36), K(13,50), P(16,64) — find a, b, c, d for h(t) = a cos(bt + c) + d. Problem 6: F(0, −2), G(π, 6), J(2π, 10), K(3π, 6), P(4π, −2) — find a, b, c, d. Do not assign Problem 6 before you check the points on the worksheet. These points do not fit a sinusoid: the mean of −2 and 10 is 4, not 6. If the midline is 6 and the maximum is 10, use F(0, 2) and P(4π, 2).
 
 ## FRQ Expectations
 
@@ -77,7 +77,7 @@ FRQ 3 (NO calculator): Subskills for 3.7: translating verbal context into sinuso
 
 **After Independent Practice.** The handle starts at its lowest point. The center height is 3 inches and the radius is 2 inches. Two turns per second give an angular speed of 4π radians per second. Use h(t) = 3 − 2 cos(4πt). Check h(0) = 1 and h(1/4) = 5. On (1/8, 1/4) second the handle rises and the graph is concave down.
 
-The gear problem (Worksheet A Problem 17) is a common error trap: point P starts directly below the center, so the initial height is center minus radius. The correct model is h(t) = 6 − 4 cos(πt), not h(t) = 6 + 4 cos(πt). The negative cosine captures the downward starting position. Students who choose 10 − 6 cos(πt) confuse the amplitude and midline calculations.
+The gear problem (Worksheet A Problem 17) is a common error trap: point P starts directly below the center, so the initial height is center minus radius. The radius is 6 inches. The center height is 4 + 6 = 10 inches. The correct model is h(t) = 10 − 6 cos(πt), not h(t) = 10 + 6 cos(πt). The negative cosine gives a start at the lowest point. Check h(0) = 4 and h(1) = 16. Students who choose 6 − 4 cos(πt) exchange the radius and the bottom clearance.
 
 Sinusoidal regression in Problem 21 uses a calculator with 16 iterations to fit a sinusoidal curve to data: F(t) values at t = 1, 3, 4, 7, 9, 11. Students find F(6) by evaluating the regression equation. This connects to AP exam expectations for data modeling.
 

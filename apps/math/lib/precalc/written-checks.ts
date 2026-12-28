@@ -1429,7 +1429,7 @@ const checks = {
         "Add 12 to −11 to get 1. Then q(−11) = −3. Add one period to −3 to get 3. Thus q(−3) = q(3) = 8.",
     },
     target: "Independent Practice Problem 2",
-    version: 4,
+    version: 5,
   },
   "3.2": {
     title: "Coordinate signs on a terminal ray",
@@ -1475,7 +1475,7 @@ const checks = {
         "Use (24, −7) in quadrant IV. The radius is √(576 + 49) = 25. Divide y and x by 25 for sine and cosine. The ratio y/x is −7/24.",
     },
     target: "Independent Practice Problem 2",
-    version: 3,
+    version: 4,
   },
   "3.3": {
     title: "Select the cosine sign after squaring",
@@ -1562,7 +1562,7 @@ const checks = {
         "The half cycle lasts 7π − 2π = 5π seconds. A full cycle lasts 10π seconds. Take the reciprocal of the entire period to get 1/(10π).",
     },
     target: "Independent Practice Problem 2",
-    version: 5,
+    version: 6,
   },
   "3.5": {
     title: "Concavity when a sinusoid falls",
@@ -1672,7 +1672,7 @@ const checks = {
         "At the maximum, solve 3π/4 + c = π/2. This gives c = −π/4. At the minimum the argument is 7π/4 − π/4 = 3π/2.",
     },
     target: "Independent Practice Problem 1(b)",
-    version: 3,
+    version: 4,
   },
   "3.7": {
     title: "Turn rate in a height model",
@@ -1764,7 +1764,7 @@ const checks = {
         "Divide 6x = π/2 + kπ by 6 to get x = π/12 + kπ/6. The integers 0, 1 and 2 give π/12, 3π/12 and 5π/12. The next value exceeds π/2.",
     },
     target: "Independent Practice Problem 2(a)",
-    version: 5,
+    version: 6,
   },
   "3.9": {
     title: "Endpoints and limits of inverse trigonometric graphs",
@@ -1820,7 +1820,7 @@ const checks = {
         "Since sin(−π/2) = −1, arcsin(−1) = −π/2. The left asymptote of the central tangent branch gives the lower limit −π/2 for arctangent. Cosine has range [−1, 1], which excludes −3.",
     },
     target: "exit ticket",
-    version: 3,
+    version: 4,
   },
   "3.10": {
     title: "Exclude zeros from strict inequalities",
@@ -1873,7 +1873,7 @@ const checks = {
         "Cosine is above −√2/2 before 3π/4 and after 5π/4. The first factor is positive except at π/2. Remove that point because the product is zero.",
     },
     target: "Independent Practice Problem 3",
-    version: 4,
+    version: 5,
   },
   "3.11": {
     title: "Find intersections by taking the reciprocal of secant",
@@ -1918,7 +1918,7 @@ const checks = {
         "Add 1 and divide by 6 to get sec x = −2√3/3. Thus cos x = −√3/2. The two angles are 5π/6 and 7π/6. Each gives 6 sec x = −4√3.",
     },
     target: "Independent Practice Problem 4",
-    version: 3,
+    version: 4,
   },
   "3.12": {
     title: "Retain domain restrictions when factors cancel",
@@ -1973,7 +1973,7 @@ const checks = {
         "Tangent requires cos t ≠ 0. Division by sin² t requires sin t ≠ 0. Write tan² t as sin² t / cos² t. Cancel sin² t to obtain 3 sec² t with both exclusions.",
     },
     target: "Independent Practice Problem 1",
-    version: 5,
+    version: 6,
   },
   "3.13": {
     title: "Multiply both coordinates by a negative radius",
@@ -2018,7 +2018,7 @@ const checks = {
         "At 5π/6 the unit circle point is (−√3/2, 1/2). Multiply both coordinates by −12. This gives (6√3, −6) in quadrant IV.",
     },
     target: "Independent Practice Problem 1",
-    version: 3,
+    version: 4,
   },
   "3.14": {
     title: "Trace a polar curve across a change in radius sign",
@@ -2074,7 +2074,7 @@ const checks = {
         "The radius falls from 7 to 0 at θ = 5π/4. The point moves through quadrant III to the pole. A negative radius then places it in quadrant I. The final radius −7 gives (0, 7).",
     },
     target: "Independent Practice Problem 2",
-    version: 4,
+    version: 5,
   },
   "3.15": {
     title: "Distance from the pole with negative radii",
@@ -2126,7 +2126,7 @@ const checks = {
         "Take the absolute values to get distances of 2, 9 and 6. The distance first increases by 7 units. It then decreases by 3 units.",
     },
     target: "Independent Practice Problem 1",
-    version: 3,
+    version: 4,
   },
   "4.1": {
     title: "Limit the arc to the given time interval",
@@ -2421,7 +2421,7 @@ const checks = {
   },
   "4.8": {
     title: "Scale the dot product to find the cosine",
-    earlierLesson: "AP Precalculus, Topic 4.8",
+    earlierLesson: "Integrated Math 2, Lesson 4.2",
     entry: {
       prompt:
         "Two vectors have lengths 4 and 6. Their dot product is −12. Find the angle between them.",

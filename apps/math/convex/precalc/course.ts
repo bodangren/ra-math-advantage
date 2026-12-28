@@ -26,6 +26,7 @@ import {
   writtenChecks,
 } from "../../lib/precalc/written-checks";
 import type { Doc, Id } from "../_generated/dataModel";
+import { beforeClassStart } from "../lib/class_start";
 import schema, { rationalReview, sharedStep } from "../schema";
 import { sameActivityJson } from "./activities";
 import { recoveryChecks } from "../../lib/precalc/practice/transfer-recovery";
@@ -463,6 +464,8 @@ function validReflection(work: Doc<"lesson_responses"> | null, asOf: number) {
   return work !== null && validDate(work.createdAt, asOf) && validWrittenResponse(work.response);
 }
 
+const unitOf = (topic: string) => Number(topic.split(".")[0]);
+
 export async function learnerLessons(ctx: QueryCtx, userId: Id<"profiles">, asOf: number) {
   const [published, enrollments, responses] = await Promise.all([
     publishedTopics(ctx),
@@ -507,9 +510,11 @@ export async function learnerLessons(ctx: QueryCtx, userId: Id<"profiles">, asOf
     lessons.push({ ...lesson, reflection: status });
   }
   const assignments = [];
+  const starts: number[] = [];
   for (const enrollment of enrollments.filter((e) => currentEnrollment(e, asOf))) {
     const classroom = await ctx.db.get(enrollment.classId);
     if (!classroom || classroom.courseKey !== "precalc" || classroom.archived) continue;
+    starts.push(classroom.startUnit ?? 1);
     const rows = await ctx.db
       .query("class_lessons")
       .withIndex("by_class_and_lesson", (q) => q.eq("classId", enrollment.classId))
@@ -517,6 +522,7 @@ export async function learnerLessons(ctx: QueryCtx, userId: Id<"profiles">, asOf
     for (const row of rows) {
       const lesson = lessons.find((l) => l.id === row.lessonId);
       if (!lesson || !validDate(row.assignedAt, asOf)) continue;
+      if (beforeClassStart(unitOf(lesson.topic), classroom.startUnit)) continue;
       const at = reflectionDates.get(lesson.id);
       const hasReflection = at !== undefined && at >= assignmentStart(enrollment, row.assignedAt);
       assignments.push({
@@ -529,8 +535,19 @@ export async function learnerLessons(ctx: QueryCtx, userId: Id<"profiles">, asOf
       });
     }
   }
-  const next = lessons.find((lesson) => lesson.reflection === "Not started");
-  return { lessons, assignments, next };
+  const startUnit = starts.length ? Math.min(...starts) : 1;
+  const next = lessons.find(
+    (lesson) =>
+      lesson.reflection === "Not started" && !beforeClassStart(unitOf(lesson.topic), startUnit),
+  );
+  return {
+    lessons: lessons.map((lesson) => ({
+      ...lesson,
+      ...(beforeClassStart(unitOf(lesson.topic), startUnit) && { beforeStart: true as const }),
+    })),
+    assignments,
+    next,
+  };
 }
 
 const reflectionStatus = v.union(
@@ -548,6 +565,7 @@ export const getLessons = internalQuery({
       title: v.string(),
       reflection: reflectionStatus,
       resume: v.boolean(),
+      beforeStart: v.optional(v.literal(true)),
     }),
   ),
   handler: async (ctx, { learnerId, asOf }) => {
@@ -792,7 +810,12 @@ export const getTeacherTopicProgress = internalQuery({
     name: v.string(),
     username: v.string(),
     topics: v.array(
-      v.object({ topic: v.string(), title: v.string(), reflection: reflectionStatus }),
+      v.object({
+        topic: v.string(),
+        title: v.string(),
+        reflection: reflectionStatus,
+        beforeStart: v.optional(v.literal(true)),
+      }),
     ),
   }),
   handler: async (ctx, { teacherId, learnerId }) => {
@@ -801,7 +824,12 @@ export const getTeacherTopicProgress = internalQuery({
     return {
       name: learner.displayName ?? learner.username,
       username: learner.username,
-      topics: lessons.map(({ topic, title, reflection }) => ({ topic, title, reflection })),
+      topics: lessons.map(({ topic, title, reflection, beforeStart }) => ({
+        topic,
+        title,
+        reflection,
+        ...(beforeStart && { beforeStart }),
+      })),
     };
   },
 });
@@ -1118,17 +1146,29 @@ const skillTitles = new Map(
 
 // The student lesson list and the teacher dashboard use the same published reflection.
 // A submission can still need grading. It does not establish mastery.
-async function assignedReflections(ctx: QueryCtx, rows: Doc<"class_lessons">[], now: number) {
+async function assignedReflections(
+  ctx: QueryCtx,
+  rows: Doc<"class_lessons">[],
+  classes: Doc<"classes">[],
+  now: number,
+) {
   const current = rows.filter((row) => validDate(row.assignedAt, now));
   if (!current.length) return [];
-  const assigned = (await publishedTopics(ctx)).filter((lesson) =>
-    current.some((row) => row.lessonId === lesson.id),
-  );
+  const startOf = new Map(classes.map((row) => [row._id, row.startUnit]));
+  // Work before the class start is review. It is not missing work.
+  const assigned = (await publishedTopics(ctx)).flatMap((lesson) => {
+    const assignments = current.filter(
+      (row) =>
+        row.lessonId === lesson.id &&
+        !beforeClassStart(unitOf(lesson.topic), startOf.get(row.classId)),
+    );
+    return assignments.length ? [{ ...lesson, assignments }] : [];
+  });
   return Promise.all(
-    assigned.map(async (lesson) => ({
-      topic: lesson.topic,
-      phase: await currentReflection(ctx, lesson.versionId),
-      assignments: current.filter((row) => row.lessonId === lesson.id),
+    assigned.map(async ({ topic, versionId, assignments }) => ({
+      topic,
+      phase: await currentReflection(ctx, versionId),
+      assignments,
     })),
   );
 }
@@ -1244,7 +1284,7 @@ export const getTeacherData = internalQuery({
               ),
             )
           ).flat();
-    const reflections = await assignedReflections(ctx, assignments, now);
+    const reflections = await assignedReflections(ctx, assignments, classes, now);
     const students = await Promise.all(
       selected.map(async (profile) => {
         const id = profile._id;

@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, expect, it, vi } from "vitest";
-import { LessonResponse } from "@/components/precalc/course/LessonResponse";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { LessonDraftOwner, LessonResponse } from "@/components/precalc/course/LessonResponse";
 import { POST } from "@/app/api/precalc/course/response/route";
 
 const mocks = vi.hoisted(() => ({ mutate: vi.fn(), refresh: vi.fn() }));
@@ -127,4 +127,77 @@ it("retains the same key after an incomplete receipt when randomUUID is unavaila
   fireEvent.click(submit);
   await screen.findByText(/saved for teacher review/i);
   expect(mocks.mutate.mock.calls[0]).toEqual(mocks.mutate.mock.calls[1]);
+});
+
+describe("draft on this device", () => {
+  beforeEach(() => localStorage.clear());
+  const draft = (learnerId: string) => (
+    <LessonDraftOwner learnerId={learnerId}>
+      <LessonResponse phaseId="phase" />
+    </LessonDraftOwner>
+  );
+  const leave = () => {
+    const event = new Event("beforeunload", { cancelable: true });
+    window.dispatchEvent(event);
+    return event.defaultPrevented;
+  };
+
+  it("returns the draft to the same student only", () => {
+    const first = render(draft("student-a"));
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "My long work" } });
+    expect(screen.getByText(/cannot see it until you submit/i)).toBeVisible();
+    expect(leave()).toBe(false);
+    first.unmount();
+
+    const other = render(draft("student-b"));
+    expect(screen.getByRole("textbox")).toHaveValue("");
+    other.unmount();
+
+    render(draft("student-a"));
+    expect(screen.getByRole("textbox")).toHaveValue("My long work");
+    expect(screen.getByText(/cannot see it until you submit/i)).toBeVisible();
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "" } });
+    expect(localStorage).toHaveLength(0);
+  });
+
+  it("keeps the submission key with the draft and removes both after a confirmed save", async () => {
+    mocks.mutate.mockResolvedValue("saved-id");
+    let lost = true;
+    vi.stubGlobal("fetch", async (url: string, init: RequestInit) => {
+      const result = await POST(new Request(new URL(url, "http://localhost"), init));
+      if (lost) {
+        lost = false;
+        throw new Error("Lost reply");
+      }
+      return result;
+    });
+    const first = render(draft("student-a"));
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "My work" } });
+    fireEvent.click(screen.getByRole("button", { name: "Submit response" }));
+    await screen.findByText(/try again/i);
+    first.unmount();
+
+    render(draft("student-a"));
+    const button = screen.getByRole("button", { name: "Submit response" });
+    button.focus();
+    fireEvent.click(button);
+    expect(button).toHaveFocus();
+    expect(button).toBeEnabled();
+    await screen.findByText(/saved for teacher review/i);
+    expect(mocks.mutate.mock.calls[1]).toEqual(mocks.mutate.mock.calls[0]);
+    expect(localStorage).toHaveLength(0);
+    expect(leave()).toBe(false);
+  });
+
+  it("warns before the page closes if the device cannot keep the draft", () => {
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new Error("full");
+    });
+    render(draft("student-a"));
+    expect(leave()).toBe(false);
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "My work" } });
+    expect(screen.getByText(/cannot keep a draft/i)).toBeVisible();
+    expect(leave()).toBe(true);
+    vi.restoreAllMocks();
+  });
 });

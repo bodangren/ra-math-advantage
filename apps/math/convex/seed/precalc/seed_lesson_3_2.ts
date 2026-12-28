@@ -3,7 +3,7 @@ import { internalMutation } from "../../_generated/server";
 import type { Id } from "../../_generated/dataModel";
 
 export const lesson3_2Slug = "3-2-basic-trig-functions";
-export const lesson3_2Version = 3;
+export const lesson3_2Version = 4;
 
 interface SeedLesson3_2Result {
   lessonId: Id<"lessons">;
@@ -98,7 +98,7 @@ export const seedLesson3_2 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "An angle in **standard position** has its vertex at the origin with one ray on the positive x-axis. The **terminal ray** is the rotated second ray. For any point $(x, y)$ on the terminal ray at distance $r>0$ from the origin:\n\n$$\\sin \\theta = \\frac{y}{r}, \\quad \\cos \\theta = \\frac{x}{r}, \\quad \\tan \\theta = \\frac{y}{x}$$\n\nPositive angles are measured counterclockwise; negative angles are measured clockwise.\n\n**Radian measure** is defined as arc length divided by radius. A full rotation is $2\\pi$ radians (360°), a half rotation is $\\pi$, and a quarter rotation is $\\pi/2$. On the **unit circle** where $r = 1$, the definitions simplify:\n\n$$\\sin \\theta = y, \\quad \\cos \\theta = x, \\quad \\tan \\theta = \\frac{y}{x}$$\n\nThe tangent is undefined when $x = 0$ (the terminal ray is vertical), which occurs at $\\theta = \\pi/2, 3\\pi/2, \\ldots$.",
+                "An angle in **standard position** has its vertex at the origin with one ray on the positive x-axis. The **terminal ray** is the rotated second ray. For any point $(x, y)$ on the terminal ray at distance $r>0$ from the origin:\n\n$$\\sin \\theta = \\frac{y}{r}, \\quad \\cos \\theta = \\frac{x}{r}, \\quad \\tan \\theta = \\frac{y}{x}$$\n\nPositive angles are measured counterclockwise; negative angles are measured clockwise.\n\n**Radian measure** is defined as arc length divided by radius. Use a positive arc length for a counterclockwise turn. Use a negative arc length for a clockwise turn. For example, a clockwise arc has length 5 on a circle of radius 2. The directed arc length is $-5$, so the angle is $-5/2$ radians.\n\nA full rotation is $2\\pi$ radians (360°), a half rotation is $\\pi$, and a quarter rotation is $\\pi/2$. On the **unit circle** where $r = 1$, the definitions simplify:\n\n$$\\sin \\theta = y, \\quad \\cos \\theta = x, \\quad \\tan \\theta = \\frac{y}{x}$$\n\nThe tangent is undefined when $x = 0$ (the terminal ray is vertical), which occurs at $\\theta = \\pi/2, 3\\pi/2, \\ldots$.",
             },
           },
         ],

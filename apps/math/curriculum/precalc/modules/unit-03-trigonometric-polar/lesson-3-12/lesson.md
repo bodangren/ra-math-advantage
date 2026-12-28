@@ -8,7 +8,7 @@ AP Exam: assessed-on-ap-exam
 
 ### Section: text
 
-Is $\tan^2\theta - \sec^2\theta$ always equal to $-1$? Try $\theta = \pi/4$: $1 - 2 = -1$. Try $\theta = \pi/3$: $3 - 4 = -1$. It seems to hold. But *why*? The answer lies in a deep relationship between sine and cosine — one that constrains every angle, not just special ones. What identities govern these relationships, and how can you use them to rewrite expressions in simpler forms?
+Is $\tan^2\theta - \sec^2\theta$ equal to $-1$ for every angle where $\cos\theta\ne0$? Try $\theta = \pi/4$: $1 - 2 = -1$. Try $\theta = \pi/3$: $3 - 4 = -1$. It seems to hold. But *why*? The answer lies in a deep relationship between sine and cosine — one that constrains every angle, not just special ones. What identities govern these relationships, and how can you use them to rewrite expressions in simpler forms?
 
 ## Vocabulary
 

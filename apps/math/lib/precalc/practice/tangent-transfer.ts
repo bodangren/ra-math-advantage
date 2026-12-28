@@ -1,4 +1,4 @@
-import type { TransferQuestion } from "./transfer-question";
+import { leadingTerm, type TransferQuestion } from "./transfer-question";
 
 export function tangentTransfer(row: number, seed: number): TransferQuestion | undefined {
   if (row !== 919) return;
@@ -16,7 +16,7 @@ export function tangentTransfer(row: number, seed: number): TransferQuestion | u
   const next = seed % 3 === 0 || seed % 3 === 2;
   const angle = String(n * d + sign).replace("-", "−");
   return {
-    prompt: `Sketch the branch of y = tan θ centered at θ = ${String(n).replace("-", "−")}π. At α = ${angle}π/${d}, the unit circle point is (${x}, ${y}). Mark the corresponding point on your sketch. Compare the vertical and horizontal rays, ${vertical ? "vertical ray first" : "horizontal ray first"}. Approach the ${right ? "right" : "left"} endpoint from inside this branch. Locate the next branch to the ${next ? "right" : "left"}. For angles, enter only the coefficient of π.`,
+    prompt: `Sketch the branch of y = tan θ centered at θ = ${leadingTerm(n, "π")}. At α = ${angle}π/${d}, the unit circle point is (${x}, ${y}). Mark the corresponding point on your sketch. Compare the vertical and horizontal rays, ${vertical ? "vertical ray first" : "horizontal ray first"}. Approach the ${right ? "right" : "left"} endpoint from inside this branch. Locate the next branch to the ${next ? "right" : "left"}. For angles, enter only the coefficient of π.`,
     parts: [
       {
         id: "slope",

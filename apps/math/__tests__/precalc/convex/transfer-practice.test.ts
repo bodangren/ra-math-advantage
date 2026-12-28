@@ -880,7 +880,8 @@ it("requires published Topic 3.8 even if Topic 1.8 is available and accepts all 
     });
     expect(JSON.stringify(task.parts)).not.toMatch(/"feedback"|"answer"/);
     const q = transferTask(919, attempt);
-    const n = Number(q.prompt.match(/centered at θ = (−?\d+)π/)![1].replace("−", "-"));
+    const center = q.prompt.match(/centered at θ = (−?)(\d*)π/)!;
+    const n = Number(center[2] || 1) * (center[1] ? -1 : 1);
     const [a, b] = q.prompt
       .match(/α = (−?\d+)π\/(\d+)/)!
       .slice(1)

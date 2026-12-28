@@ -72,6 +72,7 @@ function selfCheck(name: string) {
       fireEvent.click(within(field).getByRole("radio", { name }));
     },
     status: check.getByRole("status"),
+    question: (name: string) => check.getByRole("group", { name }),
   };
 }
 
@@ -90,7 +91,7 @@ it("returns from the earlier AP lesson to the original Guided practice after sig
     params,
     "/student/precalc/lesson/1.4?exercise=" + guided,
   );
-  render(await Lesson(page.props));
+  render(await Lesson(page.props.children.props));
   expect(screen.getByRole("link", { name: "Return to the exercise" })).toHaveAttribute(
     "href",
     "/student/precalc/lesson/1.6#" + guided,
@@ -149,10 +150,12 @@ it("practices the recommended restriction and returns to rational zeros without 
     rationalReview: "restrictions",
   });
   const view = render(await open());
-  const { answer, click, status } = selfCheck("Rational zeros self-check");
+  const { answer, click, status, question } = selfCheck("Rational zeros self-check");
   answer("Original restrictions", "2 only");
   click();
-  expect(status).toHaveTextContent(/original denominator/i);
+  expect(status).toHaveTextContent("0 of 1 correct");
+  expect(question("Original restrictions")).toHaveTextContent(/Not correct.*original denominator/i);
+  expect(question("Original restrictions")).toHaveFocus();
   click("Try a new question");
   answer("Original restrictions", "−7 and 4");
   click();
@@ -161,7 +164,12 @@ it("practices the recommended restriction and returns to rational zeros without 
   answer("Cancel common factors", "(x + 4)/(x + 3)");
   answer("Find valid zeros", "4");
   click();
-  expect(status).toHaveTextContent(/a zero must be in the original domain/i);
+  expect(status).toHaveTextContent("2 of 3 correct");
+  expect(question("Original restrictions")).not.toHaveTextContent("Not correct");
+  expect(question("Find valid zeros")).toHaveTextContent(
+    /Not correct.*a zero must be in the original domain/i,
+  );
+  expect(question("Find valid zeros")).toHaveFocus();
   click("Try another return problem");
   expect(screen.getByRole("group", { name: "Original restrictions" })).toHaveFocus();
   answer("Original restrictions", "−1 and 3");
@@ -169,6 +177,7 @@ it("practices the recommended restriction and returns to rational zeros without 
   answer("Find valid zeros", "−3");
   click();
   expect(status).toHaveTextContent("Your return answers are correct");
+  expect(status).toHaveFocus();
   expect(rows.lesson_responses).toMatchObject([{ score: 1 }]);
   await db.insert("lesson_responses", { learnerId, phaseId, response: "Revised" });
   view.rerender(await open());
@@ -182,7 +191,7 @@ it("practices the recommended restriction and returns to rational zeros without 
 it("checks signed coordinates and both axes before a fresh tangent graph retry", async () => {
   const { open } = await published(seedLesson3_8);
   render(await open());
-  const { answer, click, status } = selfCheck("Tangent self-check");
+  const { answer, click, status, question } = selfCheck("Tangent self-check");
   answer("Signed coordinates", "(-4, 3)");
   click();
   expect(status).toHaveTextContent("Select an answer for each question");
@@ -191,7 +200,9 @@ it("checks signed coordinates and both axes before a fresh tangent graph retry",
   answer("Horizontal ray", "Undefined");
   answer("Vertical ray", "0");
   click();
-  expect(status).toHaveTextContent(/division by zero is undefined/i);
+  expect(status).toHaveTextContent("3 of 5 correct");
+  expect(question("Vertical ray")).toHaveTextContent(/Not correct.*division by zero is undefined/i);
+  expect(question("Horizontal ray")).toHaveFocus();
   click("Try new questions");
   expect(
     within(screen.getByRole("region", { name: "Tangent self-check" })).getAllByRole("group"),
@@ -202,7 +213,7 @@ it("checks signed coordinates and both axes before a fresh tangent graph retry",
   click("Apply to the graph");
   answer("Tangent graph", "A vertical asymptote at π and a zero at π/2.");
   click();
-  expect(status).toHaveTextContent(/vertical ray gives a vertical asymptote/i);
+  expect(question("Tangent graph")).toHaveTextContent(/vertical ray gives a vertical asymptote/i);
   click("Try a new question");
   answer("Tangent graph", "A vertical asymptote at 3π/2 and a zero at 2π.");
   click();
@@ -419,6 +430,7 @@ it.each([
     const page = await StudentLessonPage({
       params: Promise.resolve({ course: courseKey, lessonSlug }),
     });
-    expect(page.props.savedPracticeBase).toBe(completed ? undefined : `/student/${courseKey}/`);
+    const lesson = courseKey === "precalc" ? page.props.children : page;
+    expect(lesson.props.savedPracticeBase).toBe(completed ? undefined : `/student/${courseKey}/`);
   }
 });

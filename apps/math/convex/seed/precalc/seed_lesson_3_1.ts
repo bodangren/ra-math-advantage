@@ -3,7 +3,7 @@ import { internalMutation } from "../../_generated/server";
 import type { Id } from "../../_generated/dataModel";
 
 export const periodicSlug = "3-1-periodic-phenomena";
-export const periodicVersion = 4;
+export const periodicVersion = 5;
 
 interface SeedLesson3_1Result {
   lessonId: Id<"lessons">;
@@ -98,7 +98,7 @@ export const seedLesson3_1 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "A function is **periodic** if its output values repeat at regular intervals. The distance over which one full repetition occurs is the **period** $P$. For any periodic function $f$ with period $P$:\n\n$$f(x) = f(x + P) = f(x - P) = f(x + kP)$$\n\nfor any integer $k$. This means you can evaluate a periodic function at any input by shifting the input by multiples of the period until it falls within a known interval.\n\nTo find the least period, look for the smallest positive horizontal shift that repeats the whole graph. Two equal outputs alone do not establish a period.\n\nPeriodic functions model real-world cyclical phenomena: rotating objects, oscillating motion, seasonal temperature variation, tidal patterns, and sound waves.",
+                "A function is **periodic** if its output values repeat at regular intervals. The distance over which one full repetition occurs is the **period** $P$. For any periodic function $f$ with period $P$:\n\n$$f(x) = f(x + P) = f(x - P) = f(x + kP)$$\n\nfor any integer $k$. This means you can evaluate a periodic function at any input by shifting the input by multiples of the period until it falls within a known interval.\n\nTo find the least period, look for the smallest positive horizontal shift that repeats the whole graph. Two equal outputs alone do not establish a period.\n\n**How the slope changes.** A graph can rise or fall at a changing rate. Use the clock from Explore. The tip starts at the top, 128 inches above the floor. Each quarter turn takes 7.5 minutes.\n\n| Quarter turn | Height in inches | Motion | Slope | Graph |\n|---|---|---|---|---|\n| First | 128 to 120 | Falls faster | Decreases | Concave down |\n| Second | 120 to 112 | Falls more slowly | Increases | Concave up |\n| Third | 112 to 120 | Rises faster | Increases | Concave up |\n| Fourth | 120 to 128 | Rises more slowly | Decreases | Concave down |\n\nIn the first quarter turn, the slope starts at 0 and becomes more negative. A more negative number is smaller, so the slope decreases.\n\nPeriodic functions model real-world cyclical phenomena: rotating objects, oscillating motion, seasonal temperature variation, tidal patterns, and sound waves.",
             },
           },
         ],

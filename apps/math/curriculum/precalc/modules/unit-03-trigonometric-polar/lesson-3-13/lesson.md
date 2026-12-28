@@ -108,6 +108,8 @@ For $r>0$, use $\pi/2$ on the positive vertical axis and $3\pi/2$ on the negativ
 
 **Problem 4:** Convert $7(\cos(7\pi/6) + i \sin(7\pi/6))$ to rectangular form $a + bi$.
 
+**Problem 5:** Plot the polar point $(4,\pi/6)$ on paper. Show the drawing to your teacher. Write two other polar forms of this point. Use $r<0$ in one form. Then write the point $(-6,\pi/4)$ with a positive radius and an angle in $[0,2\pi)$.
+
 ## Reflection
 
 ### Section: text

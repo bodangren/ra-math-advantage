@@ -3,7 +3,7 @@ import { internalMutation } from "../../_generated/server";
 import type { Id } from "../../_generated/dataModel";
 
 export const lesson3_13Slug = "3-13-polar-coordinates";
-export const lesson3_13Version = 3;
+export const lesson3_13Version = 4;
 
 interface SeedLesson3_13Result {
   lessonId: Id<"lessons">;
@@ -146,7 +146,7 @@ export const seedLesson3_13 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Convert to rectangular:\n- $(4, 2\\pi/3)$\n- $(-6, \\pi/6)$\n\n**Problem 2:** Convert to polar (give $r > 0$ and $0 \\leq \\theta < 2\\pi$):\n- $(3, -3\\sqrt{3})$\n- $(-4, 4)$\n\n**Problem 3:** Write the complex number $3 + 2i$ in polar form $r(\\cos(\\theta) + i \\sin(\\theta))$.\n\n**Hint:** Find $r = \\sqrt{a^2 + b^2}$ and $\\theta$ from the point $(3, 2)$.\n\n**Problem 4:** Convert $7(\\cos(7\\pi/6) + i \\sin(7\\pi/6))$ to rectangular form $a + bi$.",
+                "**Problem 1:** Convert to rectangular:\n- $(4, 2\\pi/3)$\n- $(-6, \\pi/6)$\n\n**Problem 2:** Convert to polar (give $r > 0$ and $0 \\leq \\theta < 2\\pi$):\n- $(3, -3\\sqrt{3})$\n- $(-4, 4)$\n\n**Problem 3:** Write the complex number $3 + 2i$ in polar form $r(\\cos(\\theta) + i \\sin(\\theta))$.\n\n**Hint:** Find $r = \\sqrt{a^2 + b^2}$ and $\\theta$ from the point $(3, 2)$.\n\n**Problem 4:** Convert $7(\\cos(7\\pi/6) + i \\sin(7\\pi/6))$ to rectangular form $a + bi$.\n\n**Problem 5:** Plot the polar point $(4,\\pi/6)$ on paper. Show the drawing to your teacher. Write two other polar forms of this point. Use $r<0$ in one form. Then write the point $(-6,\\pi/4)$ with a positive radius and an angle in $[0,2\\pi)$.",
             },
           },
         ],

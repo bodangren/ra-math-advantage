@@ -34,7 +34,9 @@ $$\sin \theta = \frac{y}{r}, \quad \cos \theta = \frac{x}{r}, \quad \tan \theta 
 
 Positive angles are measured counterclockwise; negative angles are measured clockwise.
 
-**Radian measure** is defined as arc length divided by radius. A full rotation is $2\pi$ radians (360°), a half rotation is $\pi$, and a quarter rotation is $\pi/2$. On the **unit circle** where $r = 1$, the definitions simplify:
+**Radian measure** is defined as arc length divided by radius. Use a positive arc length for a counterclockwise turn. Use a negative arc length for a clockwise turn. For example, a clockwise arc has length 5 on a circle of radius 2. The directed arc length is $-5$, so the angle is $-5/2$ radians.
+
+A full rotation is $2\pi$ radians (360°), a half rotation is $\pi$, and a quarter rotation is $\pi/2$. On the **unit circle** where $r = 1$, the definitions simplify:
 
 $$\sin \theta = y, \quad \cos \theta = x, \quad \tan \theta = \frac{y}{x}$$
 

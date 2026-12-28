@@ -3,7 +3,7 @@ import { internalMutation } from "../../_generated/server";
 import type { Id } from "../../_generated/dataModel";
 
 export const sineCosineSlug = "3-4-graphs-transformations";
-export const sineCosineVersion = 5;
+export const sineCosineVersion = 6;
 
 interface SeedLesson3_4Result {
   lessonId: Id<"lessons">;
@@ -98,7 +98,7 @@ export const seedLesson3_4 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "The graphs of $f(\\theta) = \\sin \\theta$ and $g(\\theta) = \\cos \\theta$ share the same basic properties:\n\n| Property | Value |\n|---|---|\n| Midline | $y = 0$ |\n| Amplitude | $1$ |\n| Period | $2\\pi$ |\n| Frequency | $1/(2\\pi)$ |\n\nThe sine graph starts at the origin, rises to $1$ at $\\pi/2$, crosses zero at $\\pi$, falls to $-1$ at $3\\pi/2$, and returns to $0$ at $2\\pi$. The cosine graph starts at $1$, crosses zero at $\\pi/2$, reaches $-1$ at $\\pi$, crosses zero again at $3\\pi/2$, and returns to $1$ at $2\\pi$.\n\nThe graph of $\\sin \\theta$ oscillates between **concave down** (above the midline) and **concave up** (below the midline). This concavity pattern is essential for describing interval behavior.\n\nThe cosine function is a horizontal shift of sine: $\\cos \\theta = \\sin(\\theta + \\pi/2)$.",
+                "The graphs of $f(\\theta) = \\sin \\theta$ and $g(\\theta) = \\cos \\theta$ share the same basic properties:\n\n| Property | Value |\n|---|---|\n| Midline | $y = 0$ |\n| Amplitude | $1$ |\n| Period | $2\\pi$ |\n| Frequency | $1/(2\\pi)$ |\n\nThe sine graph starts at the origin, rises to $1$ at $\\pi/2$, crosses zero at $\\pi$, falls to $-1$ at $3\\pi/2$, and returns to $0$ at $2\\pi$. The cosine graph starts at $1$, crosses zero at $\\pi/2$, reaches $-1$ at $\\pi$, crosses zero again at $3\\pi/2$, and returns to $1$ at $2\\pi$.\n\nThe graph of $\\sin \\theta$ oscillates between **concave down** (above the midline) and **concave up** (below the midline). This concavity pattern is essential for describing interval behavior.\n\nThe cosine function is a horizontal shift of sine: $\\cos \\theta = \\sin(\\theta + \\pi/2)$.\n\n**Symmetry.** Compare the outputs at $\\theta$ and $-\\theta$.\n\n- Sine is **odd**: $\\sin(-\\theta) = -\\sin \\theta$. For example, $\\sin(\\pi/2) = 1$ and $\\sin(-\\pi/2) = -1$. The graph has symmetry about the origin.\n- Cosine is **even**: $\\cos(-\\theta) = \\cos \\theta$. For example, $\\cos(\\pi) = -1$ and $\\cos(-\\pi) = -1$. The graph has symmetry about the vertical axis.",
             },
           },
         ],

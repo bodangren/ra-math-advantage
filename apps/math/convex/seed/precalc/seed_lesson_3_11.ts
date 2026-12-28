@@ -3,7 +3,7 @@ import { internalMutation } from "../../_generated/server";
 import type { Id } from "../../_generated/dataModel";
 
 export const lesson3_11Slug = "3-11-other-trig-functions";
-export const lesson3_11Version = 3;
+export const lesson3_11Version = 4;
 
 interface SeedLesson3_11Result {
   lessonId: Id<"lessons">;
@@ -98,7 +98,7 @@ export const seedLesson3_11 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "Use these definitions. Check the denominator in each one.\n\n$$\\sec(x) = \\frac{1}{\\cos(x)}, \\quad \\cos(x) \\neq 0$$\n$$\\csc(x) = \\frac{1}{\\sin(x)}, \\quad \\sin(x) \\neq 0$$\n$$\\cot(x) = \\frac{\\cos(x)}{\\sin(x)}, \\quad \\sin(x) \\neq 0$$\n\nWhere tangent is defined and nonzero, $\\cot x=1/\\tan x$. At $x=\\pi/2$, tangent is undefined but $\\cot(\\pi/2)=0$.\n\n**Vertical asymptotes** appear wherever the denominator is zero:\n- $\\sec(x)$ has asymptotes at $x = \\pi/2 + k\\pi$ (where $\\cos(x) = 0$)\n- $\\csc(x)$ has asymptotes at $x = k\\pi$ (where $\\sin(x) = 0$)\n- $\\cot(x)$ has asymptotes at $x = k\\pi$ (where $\\sin(x) = 0$)\n\nThe **ranges** of sec and csc are $(-\\infty,-1]\\cup[1,\\infty)$ because they are reciprocals of values in $[-1, 1]$ — the reciprocal of any nonzero number with magnitude at most 1 has magnitude at least 1.\n\n**Solving strategy**: To solve equations involving reciprocal trig functions, isolate the function first, then convert to sin, cos, or tan. For example, $4\\csc(3x) + 1 = 11$ becomes $\\csc(3x) = 5/2$, which means $\\sin(3x) = 2/5$ — a familiar equation.",
+                "Use these definitions. Check the denominator in each one.\n\n$$\\sec(x) = \\frac{1}{\\cos(x)}, \\quad \\cos(x) \\neq 0$$\n$$\\csc(x) = \\frac{1}{\\sin(x)}, \\quad \\sin(x) \\neq 0$$\n$$\\cot(x) = \\frac{\\cos(x)}{\\sin(x)}, \\quad \\sin(x) \\neq 0$$\n\nWhere tangent is defined and nonzero, $\\cot x=1/\\tan x$. At $x=\\pi/2$, tangent is undefined but $\\cot(\\pi/2)=0$.\n\n**Vertical asymptotes** appear wherever the denominator is zero:\n- $\\sec(x)$ has asymptotes at $x = \\pi/2 + k\\pi$ (where $\\cos(x) = 0$)\n- $\\csc(x)$ has asymptotes at $x = k\\pi$ (where $\\sin(x) = 0$)\n- $\\cot(x)$ has asymptotes at $x = k\\pi$ (where $\\sin(x) = 0$)\n\nThe **ranges** of sec and csc are $(-\\infty,-1]\\cup[1,\\infty)$ because they are reciprocals of values in $[-1, 1]$ — the reciprocal of any nonzero number with magnitude at most 1 has magnitude at least 1.\n\n**Cotangent** has period $\\pi$. It takes all real values. It decreases between consecutive asymptotes. Secant and cosecant have period $2\\pi$.\n\n![Three graphs from 0 to 2π. Secant has asymptotes at π/2 and 3π/2 and touches cosine at its highest and lowest points. Cosecant has asymptotes at 0, π and 2π and touches sine at its highest and lowest points. Cotangent has asymptotes at 0, π and 2π, falls on each branch and crosses the x-axis at π/2 and 3π/2.](/reciprocal-trig.svg)\n\nIn the second and third graphs, the $y$-axis is also an asymptote.\n\n**Solving strategy**: To solve equations involving reciprocal trig functions, isolate the function first, then convert to sin, cos, or tan. For example, $4\\csc(3x) + 1 = 11$ becomes $\\csc(3x) = 5/2$, which means $\\sin(3x) = 2/5$ — a familiar equation.",
             },
           },
         ],

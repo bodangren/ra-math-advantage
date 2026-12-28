@@ -92,7 +92,7 @@ FRQ 4 (Symbolic Manipulations, NO calculator): Subskills for 3.10: solving trig 
 
 ## Lesson answers
 
-Use these answers only for [Version 4](../modules/unit-03-trigonometric-polar/lesson-3-10/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 5](../modules/unit-03-trigonometric-polar/lesson-3-10/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 
@@ -109,6 +109,8 @@ Use these answers only for [Version 4](../modules/unit-03-trigonometric-polar/le
 **Problem 2.** Cosine is zero at $\pi/2$ and $3\pi/2$ in one turn. All zeros have the form $x=\pi/2+k\pi$ for integers $k$.
 
 **Problem 3.** The factor $\sin\theta+1$ is positive except at $3\pi/2$, where it is zero. The other factor is negative when $\cos\theta<1/2$. Remove all zeros for the strict inequality. The solution is $(\pi/3,3\pi/2)\cup(3\pi/2,5\pi/3)$.
+
+**Problem 4.** For $x$ in $[0,2\pi)$, the argument $2x$ lies in $[0,4\pi)$. Tangent equals 1 at $2x=\pi/4,5\pi/4,9\pi/4,13\pi/4$. Divide by 2 to get $x=\pi/8,5\pi/8,9\pi/8,13\pi/8$. The general solution is $x=\pi/8+k\pi/2$ for integers $k$.
 
 ## Exit Ticket Key
 

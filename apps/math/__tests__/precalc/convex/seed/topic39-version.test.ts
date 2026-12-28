@@ -33,7 +33,7 @@ it("keeps earlier inverse evaluations separate from the new graph tasks and link
   for (const [table, original] of Object.entries(previous)) {
     expect(rows[table].slice(0, original.length)).toEqual(original);
   }
-  const current = rows.lesson_versions.find((v) => v.version === 3);
+  const current = rows.lesson_versions.find((v) => v.version === 4);
   expect(current).toMatchObject({ status: "published", lessonId: "lesson" });
   expect(current?.title).not.toEqual(rows.lesson_versions[0].title);
   const phases = rows.phase_versions.filter((p) => p.lessonVersionId === current?._id);

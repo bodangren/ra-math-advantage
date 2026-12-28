@@ -98,7 +98,7 @@ FRQ 4 (Symbolic Manipulations, NO calculator): Subskills for 3.15: determining d
 
 ## Lesson answers
 
-Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/lesson-3-15/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 4](../modules/unit-03-trigonometric-polar/lesson-3-15/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 
@@ -115,6 +115,8 @@ Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/le
 **Problem 2.** The average rate is $(7-4)/(\pi/4-\pi/8)=24/\pi$ radius units per radian. The angle increases by $\pi/16$ from $\pi/8$ to $3\pi/16$. The linear estimate is $4+(24/\pi)(\pi/16)=5.5$.
 
 **Problem 3.** Each interval has width $\pi/3$. Divide the changes $-3,-4,-3$ by this width. The rates are $-9/\pi,-12/\pi,-9/\pi$ radius units per radian. The least rate is $-12/\pi$ on $[\pi/3,2\pi/3]$.
+
+**Problem 4.** The angle changes by $\pi/2$. The signed radius changes by $5-(-3)=8$, so its rate is $16/\pi$ units per radian. The distance changes from 3 to 5, so its rate is $2/(\pi/2)=4/\pi$ units per radian. If a student gives $16/\pi$ for both, check the absolute value of $-3$.
 
 ## Exit Ticket Key
 

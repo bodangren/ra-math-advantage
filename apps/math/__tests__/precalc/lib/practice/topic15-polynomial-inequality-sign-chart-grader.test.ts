@@ -296,6 +296,26 @@ describe("topic15 polynomial inequality sign-chart grader", () => {
     expectExactResultShape(missingResult);
   });
 
+  it.each([
+    ["(-∞, 5]", true],
+    ["(-∞, -2] ∪ [-2, 5]", true],
+    ["(-inf, -2) U [-2, 5]", true],
+    ["(-inf, -2] U (-2, 5]", true],
+    ["[-2, 5] ∪ (-∞, 0)", true],
+    ["(-inf, -2) U (-2, 5]", false],
+    ["(-∞, -2] ∪ [-2, 5)", false],
+    ["(-∞, 5] ∪ (4, 6)", false],
+    ["(-∞, -3] ∪ [-2, 5]", false],
+  ])("compares the set of numbers in %s with (-∞, 5]", (solution, isCorrect) => {
+    const expected = generateTopic15PolynomialInequalityOutput(1).expectedAnswer;
+    expect(expected.solution).toBe("(-∞, 5]");
+    const result = gradeTopic15PolynomialInequalitySignChart(
+      1,
+      makeAnswers({ ...expected, solution }),
+    );
+    expect(result.parts[2]?.isCorrect).toBe(isCorrect);
+  });
+
   it("is deterministic, preserves bounded output keys, and propagates invalid seeds", () => {
     const answers = {
       roots: [...SOURCE_ANSWER.roots].reverse(),

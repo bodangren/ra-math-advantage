@@ -81,11 +81,11 @@ The reciprocal relationship means sec x and csc x are undefined wherever cos x =
 
 The intersection problems (e.g., 4 csc(3x) + 1 = 11) require converting to sin/cos, solving the resulting equation, and checking that the original reciprocal function is defined at the solution points. This connects Topics 3.10 and 3.11.
 
-The quiz after Topic 3.11 tests asymptote identification, range determination, and solving reciprocal equations — both with and without calculator.
+The next assessment is the Day 36 test on Topics 3.8 to 3.12. It includes reciprocal equations.
 
 ## Lesson answers
 
-Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/lesson-3-11/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 4](../modules/unit-03-trigonometric-polar/lesson-3-11/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 

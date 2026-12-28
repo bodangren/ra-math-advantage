@@ -110,7 +110,7 @@ it("connects the actual Worked, teacher confirmation, Guided, and Independent se
   });
   const params = Promise.resolve({ course: "precalc", lessonSlug: "1.1" });
   async function lesson() {
-    const page = await LessonPage({ params });
+    const page = (await LessonPage({ params })).props.children;
     expect(page.type).toBe(PrecalcLesson);
     return PrecalcLesson(page.props);
   }

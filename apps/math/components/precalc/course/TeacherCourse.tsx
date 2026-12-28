@@ -705,7 +705,9 @@ export function TeacherCourse({
         </div>
       ))}
       <section>
-        <h2>{gradebook ? "Student work and grades" : "Class roster"}</h2>
+        <h2 className="text-xl font-semibold">
+          {gradebook ? "Student work and grades" : "Class roster"}
+        </h2>
         {data.students.length === 0 && (
           <p>
             No students are enrolled in your active classes.{" "}

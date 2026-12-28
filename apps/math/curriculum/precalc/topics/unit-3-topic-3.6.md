@@ -86,7 +86,7 @@ FRQ 3 (NO calculator): Subskills for 3.6: writing h(t) = a sin(bt + c) + d from 
 
 ## Lesson answers
 
-Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/lesson-3-6/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 4](../modules/unit-03-trigonometric-polar/lesson-3-6/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 

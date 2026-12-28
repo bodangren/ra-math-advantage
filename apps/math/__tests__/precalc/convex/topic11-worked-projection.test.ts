@@ -192,7 +192,7 @@ describe("Topic 1.1 selected Worked projection", () => {
     render(
       await PrecalcLesson(
         (await LessonPage({ params: Promise.resolve({ course: "precalc", lessonSlug: "1.1" }) }))
-          .props,
+          .props.children.props,
       ),
     );
     expect(screen.getByTestId("precalc-topic-1-1-daily")).toBeInTheDocument();
@@ -211,7 +211,7 @@ describe("Topic 1.1 selected Worked projection", () => {
     render(
       await PrecalcLesson(
         (await LessonPage({ params: Promise.resolve({ course: "precalc", lessonSlug: "1.1" }) }))
-          .props,
+          .props.children.props,
       ),
     );
     expect(screen.getByText("This worked example is not available.")).toBeInTheDocument();
@@ -226,7 +226,7 @@ describe("Topic 1.1 selected Worked projection", () => {
     render(
       await PrecalcLesson(
         (await LessonPage({ params: Promise.resolve({ course: "precalc", lessonSlug: "1.1" }) }))
-          .props,
+          .props.children.props,
       ),
     );
     expect(screen.getByText(/wait for your teacher/i)).toBeInTheDocument();
@@ -252,7 +252,7 @@ describe("Topic 1.1 selected Worked projection", () => {
     render(
       await PrecalcLesson(
         (await LessonPage({ params: Promise.resolve({ course: "precalc", lessonSlug: "1.1" }) }))
-          .props,
+          .props.children.props,
       ),
     );
     expect(screen.queryByTestId("precalc-topic-1-1-daily")).not.toBeInTheDocument();
@@ -268,7 +268,7 @@ describe("Topic 1.1 selected Worked projection", () => {
     render(
       await PrecalcLesson(
         (await LessonPage({ params: Promise.resolve({ course: "precalc", lessonSlug: "1.1" }) }))
-          .props,
+          .props.children.props,
       ),
     );
     expect(
@@ -283,7 +283,7 @@ describe("Topic 1.1 selected Worked projection", () => {
     render(
       await PrecalcLesson(
         (await LessonPage({ params: Promise.resolve({ course: "precalc", lessonSlug: "1.1" }) }))
-          .props,
+          .props.children.props,
       ),
     );
     expect(screen.getByText("This worked example is not available.")).toBeInTheDocument();

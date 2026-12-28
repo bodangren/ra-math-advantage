@@ -70,7 +70,7 @@ it("lists only the scheduled quizzes and tests and keeps the items off the list"
   render(await page());
   expect(screen.getByRole("link", { name: "Teacher dashboard" })).toHaveAttribute(
     "href",
-    "/teacher/precalc/review",
+    "/teacher/dashboard?course=precalc",
   );
   expect(screen.getByRole("heading", { level: 1, name: "Tests and retakes" })).toBeVisible();
   expect(screen.getAllByRole("heading", { level: 2, name: /^Block / })).toHaveLength(17);
@@ -358,4 +358,23 @@ it("uses different negative area determinants on the two Day 31 forms", () => {
     return Math.abs(det);
   });
   expect(factors[0]).not.toBe(factors[1]);
+});
+
+it("sends each follow-up to a topic inside its assessment range", () => {
+  const checks = Object.values(
+    import.meta.glob<{ default: Record<string, { row: number }> }>(
+      "@/curriculum/precalc/skill-checks/*.json",
+      { eager: true },
+    ),
+  ).flatMap((file) => Object.values(file.default) as { row: number; lesson: string }[]);
+  for (const [slug, pair] of Object.entries(items)) {
+    const [unit, , day] = slug.match(/\d+/g)!.map(Number);
+    const last = days.find(([u, d]) => u === unit && d === day)![3];
+    const lesson = checks.find((check) => check.row === pair.followUp.row)!.lesson;
+    const [topicUnit, topic] = lesson
+      .match(/(\d+)\.(\d+)/)!
+      .slice(1)
+      .map(Number);
+    expect(topicUnit * 100 + topic, slug).toBeLessThanOrEqual(unit * 100 + last);
+  }
 });
