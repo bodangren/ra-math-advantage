@@ -821,6 +821,86 @@ it.each([
   },
 );
 
+it.each([
+  ["1.5", 8, 15, 1, false],
+  ["8.1", 2, 8, 2, false],
+  ["8.1", 3, 10, 1, false],
+  ["7.4", 4, 11, 1, false],
+  ["7.4", 4, 11, 0, true],
+  ["8.1", 3, 8, 0, false], // Example 8 belongs to Example 2.
+  ["1.5", 4, 12, 0, false], // No check covers the parent exercise.
+] as const)(
+  "matches the optional IM3 %s question after %i, Example %i, to check %i (stale %s)",
+  async (lesson, parent, example, checkNumber, stale) => {
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    const [unitNumber, lessonNumber] = lesson.split(".").map(Number);
+    vi.mocked(fetchInternalQuery).mockResolvedValueOnce({
+      lessonTitle: "Practice",
+      unitNumber,
+      lessonNumber,
+      phases: [
+        {
+          phaseId: "p",
+          phaseNumber: 1,
+          phaseType: "independent_practice",
+          exampleNumber: parent,
+          status: "completed",
+          sections: [parent, example].map((n, i) => ({
+            id: "section-" + n,
+            sequenceOrder: i + 1,
+            sectionType: "activity",
+            content: {
+              activityId: "question-" + n,
+              stableActivityId: `math.im3.lesson.${lesson}.example-${n}.independent`,
+              componentKey: "lesson-1-1-practice",
+              activityProps: { fields: [{ id: "answer", label: "Answer " + n }] },
+            },
+          })),
+        },
+      ],
+    });
+    vi.mocked(fetchInternalQuery).mockResolvedValueOnce(null);
+    const read = vi.spyOn(globalThis, "fetch").mockImplementation(async (url) => {
+      const receipt = {
+        score: 0,
+        maxScore: 1,
+        parts: [{ partId: "answer", isCorrect: false }],
+        answers: { answer: "17" },
+        ...(stale && { readOnly: true }),
+      };
+      return Response.json({
+        receipt: String(url).endsWith("question-" + example) ? receipt : null,
+      });
+    });
+    try {
+      const lessonSlug = `module-${unitNumber}-lesson-${lessonNumber}`;
+      render(
+        await StudentLessonPage({
+          params: Promise.resolve({ course: "im3", lessonSlug }),
+          searchParams: Promise.resolve({ review: String(example) }),
+        }),
+      );
+      const score = await screen.findByText("Score 0 of 1", {}, { timeout: 10000 });
+      const form = score.closest("form")!;
+      const button = within(form).queryByRole("button", { name: /Practice this step/ });
+      if (!checkNumber) {
+        expect(button).toBeNull();
+        return;
+      }
+      expect(score).toBeVisible();
+      expect(button).toHaveTextContent(lessonChecks[lesson][checkNumber - 1].title);
+      fireEvent.click(button!);
+      expect(document.getElementById("optional-practice-" + checkNumber)).toHaveFocus();
+      const back = screen.getByRole("link", { name: "Return to the exercise" });
+      expect(back).toHaveAttribute("href", "#exercise-question-" + example);
+      expect(document.getElementById(back.getAttribute("href")!.slice(1))).toBe(form);
+      expect(within(form).getByLabelText("Answer " + example)).toHaveValue("17");
+    } finally {
+      read.mockRestore();
+    }
+  },
+);
+
 it("restores optional skips after closing a gap without skipping required work", async () => {
   const { fetchInternalQuery } = await import("@/lib/convex/server");
   const phases = ["explore", "assessment", "learn", "discourse", "reflection"].map(
