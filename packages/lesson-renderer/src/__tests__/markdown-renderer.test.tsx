@@ -71,3 +71,81 @@ it("shows how to reach the last column only while the lesson table overflows", (
   unmount();
   expect(disconnect).toHaveBeenCalledOnce();
 });
+
+it("shows prices as text and keeps the math between them", () => {
+  const { container } = render(
+    <LessonMarkdownRenderer
+      content={
+        "Day 1 sales were $550. Let $x$ be the price. On day 2, 180 tickets sold for $420. The rate is $5x+3$ and the fee is \\$7."
+      }
+    />,
+  );
+  expect([...container.querySelectorAll("annotation")].map((source) => source.textContent)).toEqual(
+    ["x", "5x+3"],
+  );
+  for (const node of container.querySelectorAll(".katex")) node.replaceWith("MATH");
+  expect(container.textContent?.trim()).toBe(
+    "Day 1 sales were $550. Let MATH be the price. On day 2, 180 tickets sold for $420. The rate is MATH and the fee is $7.",
+  );
+});
+
+it("keeps a price in a code span unchanged", () => {
+  const { container } = render(
+    <LessonMarkdownRenderer content={"- `$5`: `0.3125`\n- `$10`: `0.25`\n- $x$ and `$B$2`"} />,
+  );
+  expect([...container.querySelectorAll("code")].map((code) => code.textContent)).toEqual([
+    "$5",
+    "0.3125",
+    "$10",
+    "0.25",
+    "$B$2",
+  ]);
+  expect(container.querySelectorAll(".katex")).toHaveLength(1);
+});
+
+it.each([
+  ["The fee is $5 ($x$ items).", "The fee is $5 (MATH items)."],
+  ["Pay $.50 or $.75 for $x$.", "Pay $.50 or $.75 for MATH."],
+  ["Charge $\\$8.50$ for each of the $x$ tickets.", "Charge MATH for each of the MATH tickets."],
+])("reads the prices and the math in %s", (content, expected) => {
+  const { container } = render(<LessonMarkdownRenderer content={content} />);
+  expect(container.querySelector(".katex-error")).toBeNull();
+  for (const node of container.querySelectorAll(".katex")) node.replaceWith("MATH");
+  expect(container.textContent?.trim()).toBe(expected);
+});
+
+it("lets the keyboard reach the end of a wide display equation", () => {
+  let resize!: () => void;
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      constructor(callback: () => void) {
+        resize = callback;
+      }
+      observe() {}
+      disconnect() {}
+    },
+  );
+  const { container } = render(<LessonMarkdownRenderer content={"$$a+b=c$$ and $x$"} />);
+  const equation = container.querySelector<HTMLElement>(".katex-display")!;
+  expect(equation.hasAttribute("tabindex")).toBe(false);
+  Object.defineProperties(equation, {
+    clientWidth: { value: 300 },
+    scrollWidth: { value: 480 },
+  });
+  act(() => resize());
+  expect(
+    screen.getByRole("region", { name: "Scroll left or right to see the full equation." }),
+  ).toBe(equation);
+  expect(equation.tabIndex).toBe(0);
+});
+
+it("lets a list of points wrap on a phone", () => {
+  const { container } = render(
+    <LessonMarkdownRenderer content={"$F(0, 12), G(5, 9), J(10, 6)$ and $f(x), y$"} />,
+  );
+  expect(container.querySelector(".katex-error")).toBeNull();
+  const [points, pair] = container.querySelectorAll(".katex-html");
+  expect(points.querySelectorAll(".base")).toHaveLength(3);
+  expect(pair.querySelectorAll(".base")).toHaveLength(1);
+});

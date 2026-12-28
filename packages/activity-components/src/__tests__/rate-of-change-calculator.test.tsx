@@ -49,14 +49,18 @@ describe("Rate of change", () => {
     click("Next");
     enter("f(2)", "-4");
     click("Next");
+    expect(screen.getByText("Step 2 of 3")).toBeTruthy();
+    expect(screen.getByRole("alert").textContent).toBe("Check f(2). Find the y-value at x = 2.");
+    enter("f(2)", "-5");
+    expect(screen.queryByRole("alert")).toBeNull();
+    click("Next");
     expect(screen.getByText("Step 3 of 3")).toBeTruthy();
-    expect(screen.getByText("Change in y = -7")).toBeTruthy();
+    expect(screen.getByText("Change in y = -8")).toBeTruthy();
     expect(screen.getByText("Change in x = 4")).toBeTruthy();
     expect(screen.getAllByRole("textbox")).toHaveLength(1);
     expect(screen.queryByRole("button", { name: "Next" })).toBeNull();
     click("Back");
-    expect((screen.getByRole("textbox", { name: "f(2)" }) as HTMLInputElement).value).toBe("-4");
-    enter("f(2)", "-5");
+    expect((screen.getByRole("textbox", { name: "f(2)" }) as HTMLInputElement).value).toBe("-5");
     click("Next");
     expect(screen.getByText("Change in y = -8")).toBeTruthy();
     expect(screen.getByRole("img")).toBeTruthy();
@@ -79,6 +83,31 @@ describe("Rate of change", () => {
         ],
       }),
     );
+  });
+
+  it("shows a typed power as math and tells the student how to correct a guided step", () => {
+    render(
+      <RateOfChangeCalculator
+        activityId="activities:rate1"
+        sourceType="function"
+        data={{ expression: "f(x) = x^2 - 3x - 4" }}
+        interval={{ start: -4, end: 3 }}
+        mode="guided"
+      />,
+    );
+    expect(screen.getByText("2", { selector: "sup" })).toBeTruthy();
+    enter("f(-4)", "5");
+    click("Next");
+    expect(screen.getByText("Step 1 of 3")).toBeTruthy();
+    expect(screen.getByRole("alert").textContent).toBe(
+      "Check f(-4). Replace x with -4. Then calculate.",
+    );
+    enter("f(-4)", "48/2");
+    click("Next");
+    expect(screen.getByRole("alert").textContent).toBe("Check f(-4). Type a number, such as 0.5.");
+    enter("f(-4)", "24");
+    click("Next");
+    expect(screen.getByText("Step 2 of 3")).toBeTruthy();
   });
 
   it("keeps the table visible during guided work and labels each control", () => {

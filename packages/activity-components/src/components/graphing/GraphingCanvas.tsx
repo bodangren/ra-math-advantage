@@ -3,10 +3,12 @@
 import React, { useRef, useEffect, useState, useCallback, useId } from "react";
 import {
   Point,
+  FunctionPlot,
   GraphingCanvasProps,
   transformDataToCanvas,
   transformCanvasToData,
   snapToGridValue,
+  evaluateFunction,
   generateFunctionPath,
   generateFunctionShadePath,
 } from "@math-platform/graphing-core/canvas-utils";
@@ -46,6 +48,41 @@ function axisTicks(
   });
 }
 
+const pointText = ({ x, y, type }: Point) =>
+  `${type === "openEndpoint" ? "open circle at " : ""}(${Number(x.toPrecision(12))}, ${Number(y.toPrecision(12))})`;
+
+/**
+ * Describe a curve by the points that a student can read from the graph.
+ * Do not give its rule, because the rule can be the answer.
+ */
+function describeCurve(
+  { expression, orientation, samplingBounds }: FunctionPlot,
+  index: number,
+  domain: [number, number],
+  range: [number, number],
+) {
+  const horizontal = orientation === "horizontal";
+  if (expression.trim() && Number.isFinite(Number(expression)))
+    return `Line ${horizontal ? "x" : "y"} = ${Number(expression)}.`;
+  const [min, max] = horizontal ? range : domain;
+  const step = Math.max(1, Math.ceil((max - min) / 20));
+  const inputs = Array.from(
+    { length: Math.max(0, Math.floor(max / step) - Math.ceil(min / step) + 1) },
+    (_, offset) => (Math.ceil(min / step) + offset) * step,
+  ).filter(
+    (input) => !samplingBounds || (input >= samplingBounds[0] && input <= samplingBounds[1]),
+  );
+  const visible = inputs
+    .map((input) => {
+      const output = Number(evaluateFunction(expression, input).toFixed(2));
+      return horizontal ? { x: output, y: input } : { x: input, y: output };
+    })
+    .filter(({ x, y }) => x >= domain[0] && x <= domain[1] && y >= range[0] && y <= range[1]);
+  return visible.length
+    ? `Curve ${index + 1} goes through ${visible.map(pointText).join(", ")}.`
+    : `Curve ${index + 1}.`;
+}
+
 /**
  * Render an interactive SVG graphing canvas with point placement and function plotting.
  * @param {GraphingCanvasProps} props - The canvas configuration including domain, range, functions, and points
@@ -73,6 +110,7 @@ export function GraphingCanvas({
 }: GraphingCanvasProps & { polylines?: CanvasPolyline[] }) {
   const frameRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
+  const instructionsId = useId();
   const clipId = useId().replaceAll(":", "");
   const [canvasSize, setCanvasSize] = useState({ width, height });
   const [isFocused, setIsFocused] = useState(false);
@@ -159,35 +197,28 @@ export function GraphingCanvas({
       if (readonly || !onPointAdd) return;
 
       const step = snapToGrid ? 1 : 0.5;
+      const moveCursor = (x: number, y: number) => {
+        event.preventDefault();
+        const next = {
+          x: Math.max(domain[0], Math.min(domain[1], x)),
+          y: Math.max(range[0], Math.min(range[1], y)),
+        };
+        setCursorPos(next);
+        announce(`x ${Number(next.x.toFixed(2))}, y ${Number(next.y.toFixed(2))}`);
+      };
 
       switch (event.key) {
         case "ArrowLeft":
-          event.preventDefault();
-          setCursorPos((prev) => ({
-            ...prev,
-            x: Math.max(domain[0], prev.x - step),
-          }));
+          moveCursor(cursorPos.x - step, cursorPos.y);
           break;
         case "ArrowRight":
-          event.preventDefault();
-          setCursorPos((prev) => ({
-            ...prev,
-            x: Math.min(domain[1], prev.x + step),
-          }));
+          moveCursor(cursorPos.x + step, cursorPos.y);
           break;
         case "ArrowUp":
-          event.preventDefault();
-          setCursorPos((prev) => ({
-            ...prev,
-            y: Math.min(range[1], prev.y + step),
-          }));
+          moveCursor(cursorPos.x, cursorPos.y + step);
           break;
         case "ArrowDown":
-          event.preventDefault();
-          setCursorPos((prev) => ({
-            ...prev,
-            y: Math.max(range[0], prev.y - step),
-          }));
+          moveCursor(cursorPos.x, cursorPos.y - step);
           break;
         case "Enter":
         case " ": {
@@ -609,9 +640,15 @@ export function GraphingCanvas({
         margin: "0 auto",
       }}
     >
-      <div id="graphing-instructions" className="sr-only">
+      <div id={instructionsId} className="sr-only">
         {readonly
-          ? "This is a completed coordinate graph."
+          ? [
+              "This is a completed coordinate graph.",
+              ...functions.map((curve, index) => describeCurve(curve, index, domain, range)),
+              points.length && `Points: ${points.map(pointText).join(", ")}.`,
+            ]
+              .filter(Boolean)
+              .join(" ")
           : "Use arrow keys to move the cursor. Press Enter or Space to place a point. Tab to a placed point and press Delete to remove it."}
       </div>
       {/* Render the internal status region only when no caller has supplied
@@ -639,9 +676,9 @@ export function GraphingCanvas({
         onBlur={() => setIsFocused(false)}
         onKeyDown={handleSvgKeyDown}
         tabIndex={readonly ? -1 : 0}
-        role="img"
+        role={readonly ? "img" : "application"}
         aria-label={readonly ? "Completed coordinate plane graph" : "Coordinate plane for graphing"}
-        aria-describedby="graphing-instructions"
+        aria-describedby={instructionsId}
       >
         <defs>
           <clipPath id={`${clipId}-plot`}>

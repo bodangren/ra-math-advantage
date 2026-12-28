@@ -2,6 +2,7 @@
 
 import React from "react";
 import { normalizeSolverAnswer } from "../../schemas/step-by-step-solver.schema";
+import { MathText } from "../math-text";
 import InlineMath from "@matejmazur/react-katex";
 import "katex/dist/katex.min.css";
 
@@ -124,7 +125,7 @@ export function MathInputField({
   return (
     <div className="space-y-2">
       <label htmlFor={resolvedInputId} className="block text-sm font-medium text-foreground">
-        {label}
+        <MathText text={label} />
       </label>
 
       <div className="space-y-2">

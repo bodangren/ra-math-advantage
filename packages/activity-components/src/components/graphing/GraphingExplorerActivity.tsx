@@ -5,6 +5,8 @@ import InlineMath from "@matejmazur/react-katex";
 import { GraphingCanvas, type Point } from "./GraphingCanvas";
 import { GraphingExplorer } from "./GraphingExplorer";
 import { InteractiveTableOfValues } from "./InteractiveTableOfValues";
+import { MathText } from "../math-text";
+import { practiceOption } from "../practice-controls";
 import { toConvexActivityId } from "@math-platform/practice-core";
 import type { PracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import { parseQuadratic } from "@math-platform/graphing-core";
@@ -104,7 +106,7 @@ function QuadraticFeatureForm({
           <input
             id="im3-pilot-vertex-x"
             data-testid="im3-pilot-vertex-x"
-            className="block w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
+            className="block min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
             type="number"
             step="any"
             value={vertexX}
@@ -116,7 +118,7 @@ function QuadraticFeatureForm({
           <input
             id="im3-pilot-vertex-y"
             data-testid="im3-pilot-vertex-y"
-            className="block w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
+            className="block min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
             type="number"
             step="any"
             value={vertexY}
@@ -128,7 +130,7 @@ function QuadraticFeatureForm({
           <select
             id="im3-pilot-direction"
             data-testid="im3-pilot-direction"
-            className="block w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
+            className="block min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
             value={direction}
             onChange={(event) =>
               setDirection(event.target.value as QuadraticFeatureAnswers["direction"] | "")
@@ -144,7 +146,7 @@ function QuadraticFeatureForm({
           <input
             id="im3-pilot-y-intercept"
             data-testid="im3-pilot-y-intercept"
-            className="block w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
+            className="block min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
             type="number"
             step="any"
             value={yIntercept}
@@ -154,7 +156,7 @@ function QuadraticFeatureForm({
       </div>
 
       <button
-        className="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground"
+        className="min-h-11 rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground"
         data-testid="im3-pilot-submit"
         type="submit"
       >
@@ -387,8 +389,14 @@ export function GraphingExplorerActivity({
         <div className="space-y-6 rounded-lg border border-border bg-card p-5 text-foreground">
           <div className="space-y-2">
             <h2 className="text-xl font-semibold">Estimate Roots by Graphing</h2>
-            <p>{`Solve ${originalEquation} by graphing. If the exact roots cannot be found, state the consecutive integers between which the roots are located.`}</p>
-            <p>Related function: {equation}</p>
+            <p>
+              <MathText
+                text={`Solve ${originalEquation} by graphing. If the exact roots cannot be found, state the consecutive integers between which the roots are located.`}
+              />
+            </p>
+            <p>
+              <MathText text={`Related function: ${equation}`} />
+            </p>
             <p>Axis of symmetry: x = {-coefficients.b / (2 * coefficients.a)}</p>
           </div>
           {mode === "guided" && (
@@ -396,6 +404,9 @@ export function GraphingExplorerActivity({
               <p>Use the table and graph to locate each root between consecutive integers.</p>
             </div>
           )}
+          <p>
+            Complete the table. Plot the eight points on the graph. Then write the root intervals.
+          </p>
           <InteractiveTableOfValues
             xValues={points.map(([x]) => x)}
             functionExpression={equation}
@@ -421,7 +432,7 @@ export function GraphingExplorerActivity({
                 First interval lower bound
                 <input
                   id={`${instanceId}-first-root-interval-lower`}
-                  className="block w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
+                  className="block min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
                   type="number"
                   step={1}
                   value={firstRootIntervalLower}
@@ -435,7 +446,7 @@ export function GraphingExplorerActivity({
                 First interval upper bound
                 <input
                   id={`${instanceId}-first-root-interval-upper`}
-                  className="block w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
+                  className="block min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
                   type="number"
                   step={1}
                   value={firstRootIntervalUpper}
@@ -449,7 +460,7 @@ export function GraphingExplorerActivity({
                 Second interval lower bound
                 <input
                   id={`${instanceId}-second-root-interval-lower`}
-                  className="block w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
+                  className="block min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
                   type="number"
                   step={1}
                   value={secondRootIntervalLower}
@@ -463,7 +474,7 @@ export function GraphingExplorerActivity({
                 Second interval upper bound
                 <input
                   id={`${instanceId}-second-root-interval-upper`}
-                  className="block w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
+                  className="block min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
                   type="number"
                   step={1}
                   value={secondRootIntervalUpper}
@@ -472,7 +483,7 @@ export function GraphingExplorerActivity({
               </label>
             </div>
             <button
-              className="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
+              className="min-h-11 rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
               type="submit"
               disabled={!canSubmit}
             >
@@ -487,8 +498,14 @@ export function GraphingExplorerActivity({
       <div className="space-y-6 rounded-lg border border-border bg-card p-5 text-foreground">
         <div className="space-y-2">
           <h2 className="text-xl font-semibold">Estimate Roots by Graphing</h2>
-          <p>{`Solve ${originalEquation} by graphing. If the exact roots cannot be found, state the consecutive integers between which the roots are located.`}</p>
-          <p>Related function: {equation}</p>
+          <p>
+            <MathText
+              text={`Solve ${originalEquation} by graphing. If the exact roots cannot be found, state the consecutive integers between which the roots are located.`}
+            />
+          </p>
+          <p>
+            <MathText text={`Related function: ${equation}`} />
+          </p>
           <p>Axis of symmetry: x = {-coefficients.b / (2 * coefficients.a)}</p>
         </div>
         <InteractiveTableOfValues
@@ -648,8 +665,12 @@ export function GraphingExplorerActivity({
             <p>
               Find two real numbers with a sum of {sum} and a product of {product}.
             </p>
-            <p>Model: {originalEquation}</p>
-            <p>Related function: {equation}</p>
+            <p>
+              <MathText text={`Model: ${originalEquation}`} />
+            </p>
+            <p>
+              <MathText text={`Related function: ${equation}`} />
+            </p>
           </div>
           {mode === "guided" && (
             <div className="bg-blue-50 border border-blue-200 rounded-md p-4 text-gray-900">
@@ -659,6 +680,7 @@ export function GraphingExplorerActivity({
               </p>
             </div>
           )}
+          <p>Complete the table. Plot the five points on the graph. Then write the two numbers.</p>
           <InteractiveTableOfValues
             xValues={points.map(([x]) => x)}
             functionExpression={equation}
@@ -683,7 +705,7 @@ export function GraphingExplorerActivity({
               First number
               <input
                 id={`${instanceId}-first-two-real-solution`}
-                className="block w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
+                className="block min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
                 type="number"
                 step="any"
                 value={firstTwoRealSolution}
@@ -697,7 +719,7 @@ export function GraphingExplorerActivity({
               Second number
               <input
                 id={`${instanceId}-second-two-real-solution`}
-                className="block w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
+                className="block min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
                 type="number"
                 step="any"
                 value={secondTwoRealSolution}
@@ -705,7 +727,7 @@ export function GraphingExplorerActivity({
               />
             </label>
             <button
-              className="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
+              className="min-h-11 rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
               type="submit"
               disabled={!canSubmit}
             >
@@ -736,8 +758,12 @@ export function GraphingExplorerActivity({
           <p>
             Find two real numbers with a sum of {sum} and a product of {product}.
           </p>
-          <p>Model: {originalEquation}</p>
-          <p>Standard form: 0 = {equationRightSide}</p>
+          <p>
+            <MathText text={`Model: ${originalEquation}`} />
+          </p>
+          <p>
+            <MathText text={`Standard form: 0 = ${equationRightSide}`} />
+          </p>
           <p>Axis of symmetry: x = {axisOfSymmetry}</p>
         </div>
         <InteractiveTableOfValues
@@ -875,14 +901,19 @@ export function GraphingExplorerActivity({
         <div className="space-y-6 rounded-lg border border-border bg-card p-5 text-foreground">
           <div className="space-y-2">
             <h2 className="text-xl font-semibold">Solve a Quadratic Equation by Graphing</h2>
-            <p>Original equation: {originalEquation}</p>
-            <p>Related function: {equation}</p>
+            <p>
+              <MathText text={`Original equation: ${originalEquation}`} />
+            </p>
+            <p>
+              <MathText text={`Related function: ${equation}`} />
+            </p>
           </div>
           {mode === "guided" && (
             <div className="bg-blue-50 border border-blue-200 rounded-md p-4 text-gray-900">
               <p>Use the table to plot the parabola. The single x-intercept is the solution.</p>
             </div>
           )}
+          <p>Complete the table. Plot the five points on the graph. Then write the solution.</p>
           <InteractiveTableOfValues
             xValues={xValues}
             functionExpression={equation}
@@ -907,7 +938,7 @@ export function GraphingExplorerActivity({
               Solution x
               <input
                 id={`${instanceId}-one-real-solution`}
-                className="block w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
+                className="block min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
                 type="number"
                 step="any"
                 value={oneRealSolution}
@@ -915,7 +946,7 @@ export function GraphingExplorerActivity({
               />
             </label>
             <button
-              className="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
+              className="min-h-11 rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
               type="submit"
               disabled={!canSubmit}
             >
@@ -940,8 +971,12 @@ export function GraphingExplorerActivity({
       <div className="space-y-6 rounded-lg border border-border bg-card p-5 text-foreground">
         <div className="space-y-2">
           <h2 className="text-xl font-semibold">Solve a Quadratic Equation by Graphing</h2>
-          <p>Original equation: {originalEquation}</p>
-          <p>Rewrite the equation as 0 = {equationRightSide}.</p>
+          <p>
+            <MathText text={`Original equation: ${originalEquation}`} />
+          </p>
+          <p>
+            <MathText text={`Rewrite the equation as 0 = ${equationRightSide}.`} />
+          </p>
           <p data-testid="one-real-solution-axis">Axis of symmetry: x = {repeatedRoot}</p>
         </div>
         <InteractiveTableOfValues
@@ -1098,7 +1133,7 @@ export function GraphingExplorerActivity({
         />
         <form className="space-y-4" onSubmit={handleSymmetrySubmit}>
           <button
-            className="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
+            className="min-h-11 rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
             type="submit"
             disabled={!canSubmit}
           >
@@ -1160,6 +1195,10 @@ export function GraphingExplorerActivity({
 
     return (
       <div className="space-y-6">
+        <div className="space-y-2">
+          <h2 className="text-xl font-semibold">Find the Maximum Value</h2>
+          <p>Use the graph. Find the greatest y-value of the function.</p>
+        </div>
         <GraphingCanvas
           domain={domain ?? [-10, 10]}
           range={range ?? [-10, 10]}
@@ -1182,7 +1221,7 @@ export function GraphingExplorerActivity({
             Maximum value
             <input
               id={`${fieldPrefix}-maximum`}
-              className="block w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
+              className="block min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
               step="any"
               type="number"
               value={maximumAnswer}
@@ -1191,7 +1230,7 @@ export function GraphingExplorerActivity({
           </label>
 
           <button
-            className="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
+            className="min-h-11 rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
             type="submit"
             disabled={!canSubmit}
           >
@@ -1265,6 +1304,10 @@ export function GraphingExplorerActivity({
 
     return (
       <div className="space-y-6">
+        <div className="space-y-2">
+          <h2 className="text-xl font-semibold">State the Domain and Range</h2>
+          <p>Use the graph. State the domain and range of the function.</p>
+        </div>
         <div className="bg-blue-50 border border-blue-200 rounded-md p-4">
           <p className="text-gray-900" data-testid="domain-range-equation">
             <InlineMath math={equation} />
@@ -1296,7 +1339,7 @@ export function GraphingExplorerActivity({
             Domain
             <select
               id={`${fieldPrefix}-domain`}
-              className="block w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
+              className="block min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
               value={domainAnswer}
               onChange={(event) => setDomainAnswer(event.target.value)}
             >
@@ -1309,10 +1352,10 @@ export function GraphingExplorerActivity({
             className="block space-y-1 text-sm font-medium"
             htmlFor={`${fieldPrefix}-relation`}
           >
-            Range relation
+            Range: y is
             <select
               id={`${fieldPrefix}-relation`}
-              className="block w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
+              className="block min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
               value={rangeRelation}
               onChange={(event) => setRangeRelation(event.target.value as "gte" | "lte" | "")}
             >
@@ -1326,10 +1369,10 @@ export function GraphingExplorerActivity({
             className="block space-y-1 text-sm font-medium"
             htmlFor={`${fieldPrefix}-boundary`}
           >
-            Range boundary
+            Range: number
             <input
               id={`${fieldPrefix}-boundary`}
-              className="block w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
+              className="block min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"
               step="any"
               type="number"
               value={rangeBoundary}
@@ -1338,7 +1381,7 @@ export function GraphingExplorerActivity({
           </label>
 
           <button
-            className="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
+            className="min-h-11 rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
             type="submit"
             disabled={!canSubmit}
           >
@@ -1445,29 +1488,31 @@ export function GraphingExplorerActivity({
           <form className="space-y-4" onSubmit={handleCompareMaximumSubmit}>
             <fieldset className="space-y-2">
               <legend className="font-medium">Which function has the greater maximum value?</legend>
-              <label className="block">
+              <label className={practiceOption}>
                 <input
                   type="radio"
+                  className="size-5 shrink-0"
                   name={`compare-maximum-${instanceId}`}
                   value="first"
                   checked={comparisonSelection === "first"}
                   onChange={() => setComparisonSelection("first")}
-                />{" "}
+                />
                 f(x)
               </label>
-              <label className="block">
+              <label className={practiceOption}>
                 <input
                   type="radio"
+                  className="size-5 shrink-0"
                   name={`compare-maximum-${instanceId}`}
                   value="second"
                   checked={comparisonSelection === "second"}
                   onChange={() => setComparisonSelection("second")}
-                />{" "}
+                />
                 g(x)
               </label>
             </fieldset>
             <button
-              className="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
+              className="min-h-11 rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
               type="submit"
               disabled={comparisonSelection === ""}
             >

@@ -54,7 +54,7 @@ describe("GraphingExplorer keyboard and focus", () => {
       />,
     );
 
-    const svg = container.querySelector('svg[role="img"]');
+    const svg = container.querySelector('svg[role="application"]');
     const submitButton = screen.getByRole("button", { name: /Submit/i });
     expect(svg).toBeTruthy();
     expect(svg?.getAttribute("tabindex")).toBe("0");

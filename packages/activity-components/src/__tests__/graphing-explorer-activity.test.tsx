@@ -17,7 +17,7 @@ describe("GraphingExplorerActivity response variants", () => {
   it.each([
     ["quadratic_features", ["Vertex x", "Vertex y", "Y-intercept"]],
     ["maximum_value", ["Maximum value"]],
-    ["domain_range", ["Range boundary"]],
+    ["domain_range", ["Range: number"]],
   ] as const)(
     "accepts signed decimal input for %s without a decimal-only keyboard",
     (variant, labels) => {
@@ -322,7 +322,7 @@ describe("GraphingExplorerActivity response variants", () => {
       </>,
     );
 
-    for (const labelText of ["Domain", "Range relation", "Range boundary"]) {
+    for (const labelText of ["Domain", "Range: y is", "Range: number"]) {
       const controls = screen.getAllByLabelText(labelText) as Array<
         HTMLInputElement | HTMLSelectElement
       >;
@@ -369,8 +369,8 @@ describe("GraphingExplorerActivity response variants", () => {
     ).toBe(true);
 
     fireEvent.change(screen.getByLabelText("Domain"), { target: { value: "all_real_numbers" } });
-    fireEvent.change(screen.getByLabelText("Range relation"), { target: { value: "gte" } });
-    fireEvent.change(screen.getByLabelText("Range boundary"), { target: { value: "-4" } });
+    fireEvent.change(screen.getByLabelText("Range: y is"), { target: { value: "gte" } });
+    fireEvent.change(screen.getByLabelText("Range: number"), { target: { value: "-4" } });
 
     const submitButton = screen.getByRole("button", { name: "Submit answer" });
     expect((submitButton as HTMLButtonElement).disabled).toBe(false);
@@ -432,8 +432,8 @@ describe("GraphingExplorerActivity response variants", () => {
       ),
     ).toBeNull();
     fireEvent.change(screen.getByLabelText("Domain"), { target: { value: "all_real_numbers" } });
-    fireEvent.change(screen.getByLabelText("Range relation"), { target: { value: "lte" } });
-    fireEvent.change(screen.getByLabelText("Range boundary"), { target: { value: "3" } });
+    fireEvent.change(screen.getByLabelText("Range: y is"), { target: { value: "lte" } });
+    fireEvent.change(screen.getByLabelText("Range: number"), { target: { value: "3" } });
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
     expect(onSubmit).toHaveBeenCalledWith({
@@ -476,10 +476,10 @@ describe("GraphingExplorerActivity response variants", () => {
       />,
     );
 
-    const boundary = screen.getByLabelText("Range boundary") as HTMLInputElement;
+    const boundary = screen.getByLabelText("Range: number") as HTMLInputElement;
     expect(boundary.getAttribute("step")).toBe("any");
     fireEvent.change(screen.getByLabelText("Domain"), { target: { value: "all_real_numbers" } });
-    fireEvent.change(screen.getByLabelText("Range relation"), { target: { value: "gte" } });
+    fireEvent.change(screen.getByLabelText("Range: y is"), { target: { value: "gte" } });
     fireEvent.change(boundary, { target: { value: "-3.5" } });
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
@@ -660,7 +660,7 @@ describe("GraphingExplorerActivity response variants", () => {
         expect((screen.getByLabelText(label) as HTMLInputElement).value).toBe("");
       });
 
-      const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+      const canvas = screen.getByLabelText(/coordinate plane/i);
       canvas.focus();
       fireEvent.keyDown(canvas, { key: "Enter" });
       expect(container.querySelectorAll(".point-label")).toHaveLength(0);
@@ -794,7 +794,7 @@ describe("GraphingExplorerActivity response variants", () => {
       ["f(13)", "0"],
       ["f(14)", "3"],
     ] as const;
-    const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+    const canvas = screen.getByLabelText(/coordinate plane/i);
     tableValues.forEach(([label, value]) => {
       fireEvent.change(screen.getByLabelText(label), { target: { value } });
     });
@@ -996,7 +996,7 @@ describe("GraphingExplorerActivity response variants", () => {
         expect((screen.getByLabelText(label) as HTMLInputElement).value).toBe("");
       });
 
-      const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+      const canvas = screen.getByLabelText(/coordinate plane/i);
       canvas.focus();
       fireEvent.keyDown(canvas, { key: "Enter" });
       expect(container.querySelectorAll(".point-label")).toHaveLength(0);
@@ -1191,7 +1191,7 @@ describe("GraphingExplorerActivity response variants", () => {
       fireEvent.change(screen.getByLabelText(label), { target: { value } });
     });
 
-    const canvas = screen.getByRole("img", { name: /coordinate plane/i });
+    const canvas = screen.getByLabelText(/coordinate plane/i);
     let cursorX = 0;
     let cursorY = 0;
     const expectedPoints = [

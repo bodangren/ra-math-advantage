@@ -4,35 +4,27 @@ export interface QuadraticCoefficients {
   c: number;
 }
 
+const NUMBER = String.raw`(?:\d+(?:\.\d*)?|\.\d+)`;
+const STANDARD_FORM = new RegExp(`^([+-]?${NUMBER}?)x\\^2(?:([+-]${NUMBER}?)x)?([+-]${NUMBER})?$`);
+
+/** Read a coefficient. A missing number means one. */
+function coefficient(text: string) {
+  return /\d/.test(text) ? Number(text) : text === "-" ? -1 : 1;
+}
+
 /**
- * Parses a quadratic expression string into coefficients.
+ * Parses a complete quadratic in standard form. A "y =" or "f(x) =" prefix is allowed.
  * @param {string} expression - Quadratic string (e.g., "2x^2+3x-1")
  * @returns {QuadraticCoefficients | null} - QuadraticCoefficients or null if not parseable
  */
 export function parseQuadratic(expression: string): QuadraticCoefficients | null {
-  const match = expression.match(
-    /(-?\d*\.?\d*)?x\^2(?:\s*([+-]\s*\d*\.?\d*)?x)?(?:\s*([+-]\s*\d*\.?\d*)?)?/,
-  );
-  if (match) {
-    let a = 1;
-    if (match[1]) {
-      const aStr = match[1];
-      const aVal = parseFloat(aStr);
-      a = isNaN(aVal) ? (aStr.startsWith("-") ? -1 : 1) : aVal;
-    }
-    let b = 0;
-    if (match[2]) {
-      const bStr = match[2].replace(/\s/g, "");
-      const bVal = parseFloat(bStr);
-      b = isNaN(bVal) ? (bStr.startsWith("-") ? -1 : 1) : bVal;
-    }
-    let c = 0;
-    if (match[3]) {
-      const cStr = match[3].replace(/\s/g, "");
-      const cVal = parseFloat(cStr);
-      c = isNaN(cVal) ? (cStr.startsWith("-") ? -1 : 1) : cVal;
-    }
-    return { a, b, c };
-  }
-  return null;
+  const match = expression
+    .replace(/\s/g, "")
+    .replace(/^(?:y|[a-z]\(x\))=/i, "")
+    .replaceAll("²", "^2")
+    .replaceAll("−", "-")
+    .match(STANDARD_FORM);
+  if (!match) return null;
+  const [, a, b, c] = match;
+  return { a: coefficient(a), b: b ? coefficient(b) : 0, c: c ? Number(c) : 0 };
 }

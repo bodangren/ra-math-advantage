@@ -10,18 +10,17 @@ type GraphProblem = {
   comparisonAnswer?: "first" | "second";
 };
 
-// The existing parsers also accept fragments. Only use them to solve a complete
+// The linear parser also accepts fragments. Only use it to solve a complete
 // polynomial in standard form. An unknown expression must never mean "no roots".
 function polynomial(equation: string) {
+  const quadratic = parseQuadratic(equation);
+  if (quadratic) return quadratic;
   const text = equation
     .replace(/\s/g, "")
     .replace(/^(?:y|[a-z]\(x\))=/i, "")
-    .replaceAll("²", "^2")
     .replaceAll("−", "-");
   const number = String.raw`(?:\d+(?:\.\d*)?|\.\d+)`;
   const term = `${number}?x`;
-  if (new RegExp(`^[+-]?${term}\\^2(?:[+-]${term})?(?:[+-]${number})?$`).test(text))
-    return parseQuadratic(text);
   if (new RegExp(`^[+-]?(?:${term}(?:[+-]${number})?|${number})$`).test(text)) {
     const line = parseLinear("y=" + text.replace(/^\+/, ""));
     if (line) return { a: 0, b: line.m, c: line.b };

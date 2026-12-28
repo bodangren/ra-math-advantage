@@ -83,6 +83,18 @@ describe("parseQuadratic", () => {
   });
 
   describe("edge cases", () => {
+    it("accepts a function prefix", () => {
+      expect(parseQuadratic("y = -x^2 + 4x")).toEqual({ a: -1, b: 4, c: 0 });
+      expect(parseQuadratic("f(x)=2x^2 - 3")).toEqual({ a: 2, b: 0, c: -3 });
+    });
+
+    it.each(["f(x) = 3 - x^2", "3(x^2 + 1)", "x^2 + 2x + 1 = 0", "x^3 + x^2", "0.5*x^2", "x^2/4"])(
+      "returns null for %s, which is not complete standard form",
+      (expression) => {
+        expect(parseQuadratic(expression)).toBeNull();
+      },
+    );
+
     it("parses x^2+0x+0 as a=1, b=0, c=0", () => {
       expect(parseQuadratic("x^2+0x+0")).toEqual({ a: 1, b: 0, c: 0 });
     });

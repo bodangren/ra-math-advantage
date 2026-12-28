@@ -108,7 +108,7 @@ export function IntervalClassificationActivity(props: IntervalClassificationActi
           opacity="0.35"
         />
         <polyline points={graphPoints} stroke="currentColor" strokeWidth="4" fill="none" />
-        <g fill="currentColor" fontSize="12" textAnchor="middle">
+        <g fill="currentColor" fontSize="14" textAnchor="middle">
           {points.map((point) => (
             <text key={point.x} x={xScale(point.x)} y={height - 4}>
               {point.x}

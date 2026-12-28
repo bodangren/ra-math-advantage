@@ -7,7 +7,7 @@ import { GraphingExplorer } from "../components/graphing/GraphingExplorer";
 it("allows a swipe over the graph and uses native touch behavior in read-only mode", () => {
   const props = { domain: [-5, 5] as [number, number], range: [-10, 10] as [number, number] };
   const view = render(<GraphingCanvas {...props} />);
-  const graph = screen.getByRole("img");
+  const graph = screen.getByLabelText(/coordinate plane/i);
   expect(graph.style.touchAction).toBe("manipulation");
   view.rerender(<GraphingCanvas {...props} readonly />);
   expect(graph.style.touchAction || "").toBe("");
@@ -28,7 +28,7 @@ it("sizes the graph from the viewport-limited container after rotation", () => {
   );
   try {
     render(<GraphingCanvas domain={[-5, 5]} range={[-10, 10]} />);
-    const graph = screen.getByRole("img");
+    const graph = screen.getByLabelText(/coordinate plane/i);
     const frame = graph.parentElement!;
     expect(frame.style.height).toBe("400px");
     expect(frame.style.maxHeight).toBe("70vh");
@@ -54,7 +54,7 @@ it.each([true, false])("snaps independent quadratic taps with prescribed points:
   const onSubmit = vi.fn();
   const problem = { equation: "y = -x^2 - 1", points: fixed ? points : undefined };
   render(<GraphingExplorer activityId="graph" mode="practice" {...problem} onSubmit={onSubmit} />);
-  const graph = screen.getByRole("img", { name: /coordinate plane/i });
+  const graph = screen.getByLabelText(/coordinate plane/i);
   for (const [x, y] of points) {
     fireEvent.click(graph, { clientX: 303 + 30 * x, clientY: 303 - 30 * y });
   }
@@ -80,7 +80,7 @@ it.each([
       onSubmit={onSubmit}
     />,
   );
-  const graph = screen.getByRole("img", { name: /coordinate plane/i });
+  const graph = screen.getByLabelText(/coordinate plane/i);
   for (const value of [-x, x]) {
     fireEvent.click(graph, {
       clientX: 300 + 30 * value + offset,
@@ -107,7 +107,7 @@ it("preserves a fractional point requested by an independent plot", () => {
       onSubmit={onSubmit}
     />,
   );
-  fireEvent.click(screen.getByRole("img", { name: /coordinate plane/i }), {
+  fireEvent.click(screen.getByLabelText(/coordinate plane/i), {
     clientX: 315,
     clientY: 292.5,
   });
