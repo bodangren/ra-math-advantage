@@ -128,6 +128,37 @@ describe("POST /api/auth/login", () => {
     expect(body.error).toBe("Invalid login credentials");
   });
 
+  it.each([
+    ["lookup", mockFetchInternalQuery, "private account data"],
+    ["verification", mockVerifyPassword, "private verification detail"],
+    [
+      "iteration limit",
+      mockVerifyPassword,
+      "Pbkdf2 failed: iteration counts above 100000 are not supported",
+    ],
+    ["session", mockSignSessionToken, "private session detail"],
+  ] as const)("logs only a fixed category on %s failure", async (stage, operation, reason) => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      mockFetchInternalQuery.mockResolvedValue({ isActive: true });
+      mockVerifyPassword.mockResolvedValue(true);
+      operation.mockRejectedValueOnce(new Error(reason));
+      const { POST } = await import("@/app/api/auth/login/route");
+      const response = await POST(
+        new Request("https://school.example/api/auth/login", {
+          method: "POST",
+          body: JSON.stringify({ username: "student", password: "example" }),
+        }),
+      );
+      expect(response.status).toBe(500);
+      expect(await response.json()).toEqual({ error: "Authentication service unavailable" });
+      expect(mockCookiesSet).not.toHaveBeenCalled();
+      expect(log.mock.calls).toEqual([["Login route failed", stage]]);
+    } finally {
+      log.mockRestore();
+    }
+  });
+
   it("returns 200 and sets cookie on valid credentials", async () => {
     mockFetchInternalQuery.mockResolvedValue({
       profileId: "p1",
