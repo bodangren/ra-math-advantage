@@ -882,9 +882,10 @@ it("finds current lesson responses without phase progress, ignores drafts and re
       },
     ],
   });
+  // Two reads find the lesson work. One read finds the AP skill checks for the objectives.
   expect(
     reads.mock.calls.filter(([table]) => table === "activity_submissions").length,
-  ).toBeLessThanOrEqual(2);
+  ).toBeLessThanOrEqual(3);
   expect(reads.mock.calls.filter(([table]) => table === "student_progress")).toHaveLength(1);
 });
 

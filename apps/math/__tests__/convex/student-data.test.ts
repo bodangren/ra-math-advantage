@@ -18,6 +18,7 @@ const tables = {
     "srs_cards",
     "srs_review_log",
     "srs_sessions",
+    "skill_answers",
     "placement_results",
     "student_misconception_state",
   ],

@@ -151,4 +151,20 @@ describe("saved answers", () => {
     expect(await save({})).toEqual(await save({}));
     expect(rows(w)).toHaveLength(1);
   });
+
+  it("counts as work on the teacher dashboard", async () => {
+    const { w, answer } = await school("im3", "6.1");
+    const inactive = async () => {
+      const { students } = await w.run("teacher:getTeacherDashboardData", {
+        userId: w.teacher,
+        courseKey: "im3",
+        now: Date.now(),
+      });
+      return students.find((row: any) => row.id === w.students.Ana).inactive;
+    };
+    at(20);
+    expect(await inactive()).toBe(true);
+    await answer(true);
+    expect(await inactive()).toBe(false);
+  });
 });
