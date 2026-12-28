@@ -31,7 +31,7 @@ The user authorized the full plan. Source inventory continues by bounded groups.
 
 - [x] Review all 52 lessons. Record 286 Worked example IDs, 662 Word response groups, and 386 seeded lesson activity sections. Give exact skill proposals or record a scope gap. Trace the component and grade path in the [Integrated Math 3 alignment report](./im3-item-and-component-alignment.md). Commit `42557dd`.
 - [x] Fix the one-real-root Guided mode, polynomial generator skill scope, and the confirmed simulation, tangent, inverse-trig, and confidence interval source errors. Record the 242 focused passing checks. Commit `42557dd`.
-- [ ] Add and grade the required graph construction responses. Start with quadratic points, rational asymptotes and branches, and one-period sinusoidal plots. Test each mode against the exact assigned skill.
+- [~] Verify graph construction by assigned skill. The [three initial constructions](./hs-curricular-coherence-review.md#check-a-graph-against-a-students-entries-on-28-december) have Worked, Guided and Independent tasks. Check the remaining source items and skill approvals before closing this task.
 - [ ] Repair the remaining source and binding gaps. Verify existing seeded phases and signed-in delivery before use in the unified app.
 
 ## Integrated Math 3 Module 1 approval report
@@ -272,6 +272,13 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
   - [x] Record the remaining IM3 and AP source gaps. The original crosswalk lacked direct worked tasks for geometric series derivation and probability-weighted means. It had partial evidence for inverse graph construction. The [local lesson checks](./hs-curricular-coherence-review.md#lesson-checks-for-task-33) supplement the original material. Shared placements still need review.
   Resolve the concept/skill contract before changing target types. Review all modules and units. Correct containment, capability bindings, and missing or overbroad skills. Do not assign a concept's evidence to an arbitrary child or all children without assessment support.
 - [~] Task 3.4: Correct cross-course prerequisites and equivalence.
+  - [x] Enable **Mark Complete** and **Skip** when the page can save the click. Verify the first action on three lessons. `152aab05a`
+  - [x] Compare plotted points with table values and vertical asymptotes in Guided practice. Keep server grading separate. `3bd1ad0ae`
+  - [x] Check the student’s period, midline and amplitude during Guided practice. Accept landmarks in any order. Verify six saved scores. `3bd1ad0ae`
+  - [x] Retain the course on dashboard returns from My skills, practice and IM3 lessons. Check one student in four courses. `805b9e2c0`
+  - [x] Show the correct module or unit in each teacher report. Use the IM3 title list only in IM3. `c69849e7b`
+  - [x] Ask for both standard deviations on paper in IM3 Lesson 8.3. Offer a separate scored population question. Keep all four saved answer fields. `961e893cd`
+  - [x] Restore the latest IM3 miss by student, skill and question after 24 other attempts. A later correction takes precedence. `d7c34a8f8`
   - [x] Link the IM2 Lesson 10.6 coefficient error to signed addition. Check all 15 matched IM1 and IM2 checkpoint returns. `7a6312520`
   - [x] Keep the original IM3 question open during reference angle practice. Check the three saved questions before and after correction. `c7daee7ce`
   - [x] Link all five teacher exports to the private report. Name each review section. Keep student details out of the address. `ad3e0f5a9`

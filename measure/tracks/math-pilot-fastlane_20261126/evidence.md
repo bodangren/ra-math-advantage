@@ -1040,3 +1040,25 @@ One browser script timed out while waiting for a request event during a download
 **Checks.** The isolated unified app passed 1,079 tests in 61 files. Line coverage for the selected files was 96.6%. The lesson renderer passed 58 tests in five files. Both type checks and builds passed. Formatting, lint, release markers and the project check passed. The local Worker passed 36 sign-in redirect checks. A report request without sign-in returned 401. Commit `c5f6b4580` passed 37 selected report checks, including all 12 Integrated Math areas. The app used a synthetic backend address. The school site and real class records remain outside these checks.
 
 The local logs in `/tmp/hs-review.HYJ8fm` use suffix 537 for the app, 535 for the lesson renderer and 536 for the report. Chrome used `optional-536.spec.ts` for IM3 and `optional-537.spec.ts` for the checkpoint and export workflow in the isolated browser copy.
+
+### Course selection and IM3 graphs on 28 December
+
+**Course selection.** In local Chrome, one synthetic student enrolled in four courses opened **My skills** in each course. The dashboard kept the selected course after each return. Before `805b9e2c0`, the IM3 link could return the student to IM1. Commit `c69849e7b` corrected the teacher report. The report showed 14 IM1 modules, 13 IM2 modules, nine IM3 modules and four AP Precalculus units. Only IM3 used the IM3 module titles. When the source lacks a title, the report shows the number once.
+
+**Corrections.** The IM3 student missed the coefficient of a radical difference on question 3. The student opened the prerequisite check, submitted 24 other answers and returned. The form restored the missed coefficient. The student corrected it and submitted 24 more answers. The form then opened blank. The teacher still saw 24 recent answers. Commit `d7c34a8f8` uses an index on the student, skill and question to find an older response. It reads the latest response only when the requested question is outside the recent list.
+
+**Statistics.** In `961e893cd`, the student opened a separate population standard deviation exercise from IM3 Lesson 8.3. Chrome checked the mean, squared differences, divisor and final value of 1.633 for 1, 3 and 5. The student returned to the comparison and submitted the four answers. All four remained correct after reload. The teacher still checks the two population standard deviations on paper.
+
+**Graph construction.** The first click on **Mark Complete** did not advance the student in three lessons. The initial page enabled both phase actions before the browser could handle them. Two tests reproduced the error. Commit `152aab05a` waits for the click handlers. The next Chrome run confirmed all 18 phase saves needed to reach the three Guided tasks. Commit `3bd1ad0ae` compares graph entries during Guided practice. The display accepts points in any order for the sinusoidal cycle. Earlier published prompts and server grades did not change.
+
+| IM3 lesson | Guided score | Independent score | Browser check |
+|---|---|---|---|
+| 1.1, Example 1 | 7/7 | 8/8 | Plot five quadratic points with the keyboard. Edit the table and check the hint. |
+| 7.4, Example 1 | 12/12 | 12/12 | Check a vertical asymptote. Plot four points with fractional coordinates on the two branches. |
+| 9.4, Example 3 | 4/4 | 4/4 | Check the period and midline. Submit all five points from right to left. |
+
+The student reloaded each of the six scored graphs. The teacher saw the same six scores at a width of 390 pixels. The first teacher test joined the date to the score when it read all text at once. The corrected test read each score separately.
+
+**Local verification.** The first run passed 1,311 tests in 76 files. The second passed 1,119 tests in 81 files. The suites overlap. Line coverage for the selected files was 95.38% and 87.01%, respectively. Both runs passed formatting, lint, type checks, the production build, both release markers and the repository checks. The final local Worker sent 45 signed-out requests to the correct sign-in destinations. The teacher download returned HTTP 401 when signed out.
+
+These checks used the isolated copy, a local database and synthetic accounts. The build used the proposed math subdomain and a synthetic production target. The school deployment, independent graph approval and live class checks remain open. No domain record changed.

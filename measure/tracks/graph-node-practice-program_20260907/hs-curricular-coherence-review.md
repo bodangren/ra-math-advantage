@@ -6470,3 +6470,21 @@ The [local teacher checks](../math-pilot-fastlane_20261126/evidence.md#teacher-r
 Commit `c5f6b4580` matches the report overview to Mastery Advantage candidate `839f814`. The graph has 139 prerequisites and 286 optional skill supports. The 385 IM3 Independent assignments include 201 original and 184 optional questions. They all have matching placements. The independent question bank includes 58 draft skills first taught in IM3. These counts do not approve a draft link or establish student mastery.
 
 The [local check](../math-pilot-fastlane_20261126/evidence.md#practice-and-teacher-exports-on-28-december) used synthetic data. A separate test matched three anonymous IM2 Functions records across tabs. It verified the calculation and the separate controls to clear entries. No school correlation was calculated.
+
+### Check a graph against a student's entries on 28 December
+
+Use **Try together** to compare the graph with the student’s work. A student can make the same error in a table and a graph. A match between them does not prove the function is correct. The server grades the submitted response.
+
+| Lesson | What to check |
+|---|---|
+| IM3 1.1, Example 1 | Change a table value after plotting the point. Check the y-coordinate at that input. Verify the output with the quadratic rule. |
+| IM3 7.4, Example 1 | A point cannot be on the vertical asymptote of this function. Check the input and the asymptote. Check the table values on both branches. |
+| IM3 9.4, Example 3 | Enter the five points in any order. Compare the spacing with a quarter of the period. The mean height of two points half a period apart is the midline. Check the starting point and the direction of the curve. |
+
+The student can change one entry before submitting. These hints do not change **Try alone**. Check independent work before you record mastery. The [local test](../math-pilot-fastlane_20261126/evidence.md#course-selection-and-im3-graphs-on-28-december) used the same server, grade and saved response format.
+
+The source review also names Lesson 7.4 item 12 and Lesson 9.4 items 13 and 16. The current assignments cover the graph types. We did not find a separate assigned prompt for each of these three items. Keep the item review open. Lesson 1.2 Examples 4 and 5 check estimates and calculator use. They do not prove manual point placement.
+
+**Population standard deviation.** The IM1 9.4 to IM3 8.3 exercise uses rows 356 and 831. Check both square roots on paper. For A, the population variance is 3.6 min² and the standard deviation is about 1.897 minutes. For B, the variance is 8 min² and the standard deviation is about 2.828 minutes. The four saved fields check the divisor, the two variances and the comparison. Use the separate calculation to check the square root. A score of 4 out of 4 on the comparison alone does not prove that step.
+
+The review of the 44 cross-course links found no clear reason to change a required link to optional. This check did not approve the candidate. The 112 draft prerequisites remain separate from the 27 reviewed links. Keep draft links out of placement and mastery decisions.

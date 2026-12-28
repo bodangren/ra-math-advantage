@@ -293,6 +293,13 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 
 ### Direct entry and correction in the unified app
 
+- [x] Enable **Mark Complete** and **Skip** when the page can save the click. Verify the first action on three lessons. `152aab05a`
+- [x] Compare plotted points with table values and vertical asymptotes in Guided practice. Keep server grading separate. `3bd1ad0ae`
+- [x] Check the student’s period, midline and amplitude during Guided practice. Accept landmarks in any order. Verify six saved scores. `3bd1ad0ae`
+- [x] Retain the course on dashboard returns from My skills, practice and IM3 lessons. Check one student in four courses. `805b9e2c0`
+- [x] Show the correct module or unit in each teacher report. Use the IM3 title list only in IM3. `c69849e7b`
+- [x] Ask for both standard deviations on paper in IM3 Lesson 8.3. Offer a separate scored population question. Keep all four saved answer fields. `961e893cd`
+- [x] Restore the latest IM3 miss by student, skill and question after 24 other attempts. A later correction takes precedence. `d7c34a8f8`
 - [x] Link the IM2 Lesson 10.6 coefficient error to signed addition. Check all 15 matched IM1 and IM2 checkpoint returns. `7a6312520`
 - [x] Keep the original IM3 question open during reference angle practice. Check the three saved questions before and after correction. `c7daee7ce`
 - [x] Link all five teacher exports to the private report. Name each review section. Keep student details out of the address. `ad3e0f5a9`
