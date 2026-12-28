@@ -44,6 +44,20 @@ function grade(number: number, mode: Mode, answers: Record<string, unknown>) {
 }
 
 describe("Lesson 6.2 server grading", () => {
+  it("credits all four steps of the published IM3 logarithm task in a different factor order", () => {
+    const answers = {
+      "independent-13-factorization": "30=5*3*2",
+      "independent-13-expand": "log_4(30)=log_4(5)+log_4(3)+log_4(2)",
+      "independent-13-substitute": "1.161+0.7925+0.5",
+      "independent-13-approximation": "2.4535",
+    };
+    const result = grade(3, "independent", answers);
+    expect(result).toMatchObject({ score: 4, maxScore: 4, submissionData: { answers } });
+    expect(
+      grade(3, "independent", { ...answers, "independent-13-substitute": "2.4535" }).score,
+    ).toBe(3);
+  });
+
   it.each(["guided", "independent"] as const)("grades each complete %s activity", (mode) => {
     for (const example of lesson62Examples) {
       const practice = example[mode];
