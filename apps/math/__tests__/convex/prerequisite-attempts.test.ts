@@ -160,6 +160,147 @@ it("rejects wrong course, unsupported stage, incomplete and withdrawn work, and 
   expect(await query(ctx, { ...input, courseKey: "im1" })).toBeNull();
 });
 
+it("matches only the six identical earlier checks across courses in the current curriculum", async () => {
+  const { ctx, rows } = fixture();
+  const query = Reflect.get(getPrerequisiteAnswers, "_handler");
+  const targets = new Map<string, string>();
+  for (const { from, to, target } of links) {
+    const courseKey = lessons.find((lesson) => lesson.code === target && lesson.target)!.course;
+    targets.set(target, courseKey);
+    const pair = from + ">" + to;
+    const answers = keys[pair as keyof typeof keys].check.map((field) => String(field[1]));
+    rows.push({
+      ...example,
+      courseKey,
+      pair,
+      answers,
+      correct: answers.map(() => true),
+      submittedAt: to,
+      _creationTime: to,
+      attemptId: pair,
+    });
+  }
+  const matches: string[] = [];
+  for (const [target, courseKey] of targets) {
+    const { relatedChecks } = await query(ctx, { userId, courseKey, target });
+    for (const { pair, otherPair } of relatedChecks) matches.push(pair + ":" + otherPair);
+  }
+  // The same prompt for 745 asks for units in IM3 and total change in AP.
+  // The other check for 753 asks about different roots and a repeated factor.
+  expect(matches.sort()).toEqual([
+    "230>237:230>655",
+    "230>655:230>237",
+    "680>677:680>786",
+    "680>786:680>677",
+    "708>709:708>755",
+    "708>710:708>755",
+    "708>711:708>755",
+    "708>755:708>711",
+    "753>760:753>872",
+    "753>872:753>760",
+    "780>782:780>899",
+    "780>899:780>782",
+    "954>767:954>960",
+    "954>960:954>767",
+  ]);
+});
+
+it("keeps the latest other-course check separate from this student's saved results", async () => {
+  const { ctx, rows, runQuery } = fixture();
+  const query = Reflect.get(getPrerequisiteAnswers, "_handler");
+  const scope = { userId, courseKey: "im3", target: "IM3.1.5" };
+  const read = () => query(ctx, scope);
+  const current = { courseKey: "im3", status: "active" };
+  const other = { courseKey: "im2", status: "completed" };
+  const check = {
+    ...example,
+    pair: "708>711",
+    answers: ["-7/2", "49/4"],
+    correct: [true, true],
+    submittedAt: 100,
+    _creationTime: 1,
+  };
+  const latest = {
+    ...check,
+    pair: "708>709",
+    answers: ["-7/2", "12"],
+    correct: [true, false],
+    attemptId: "new",
+    submittedAt: 200,
+    _creationTime: 2,
+  };
+  rows.push(
+    check,
+    latest,
+    { ...check, _creationTime: 3, userId: "other" },
+    { ...check, _creationTime: 4, stage: "practice" },
+    { ...check, _creationTime: 5, stage: "retry" },
+  );
+  const relatedChecks = [
+    {
+      pair: "708>755",
+      otherPair: "708>709",
+      courseKey: "im2",
+      submittedAt: 200,
+      correct: [true, false],
+    },
+  ];
+  runQuery.mockResolvedValueOnce([current, other]);
+  expect(await read()).toEqual({ canSubmit: true, results: [], relatedChecks });
+  expect(runQuery).toHaveBeenCalledTimes(1);
+  const saved = { ...check, courseKey: "im3", pair: "708>755", attemptId: "here" };
+  rows.push(saved);
+  runQuery.mockResolvedValueOnce([
+    { ...current, status: "completed" },
+    { ...other, status: "active" },
+  ]);
+  expect(await read()).toMatchObject({
+    canSubmit: false,
+    results: [{ pair: saved.pair, answers: saved.answers, correct: saved.correct }],
+    relatedChecks,
+  });
+  runQuery.mockResolvedValueOnce([current]);
+  expect((await read()).relatedChecks).toEqual([]);
+  runQuery.mockResolvedValueOnce([current, { ...other, status: "withdrawn" }]);
+  expect((await read()).relatedChecks).toEqual([]);
+  runQuery.mockResolvedValueOnce([other]);
+  expect(await read()).toBeNull();
+  runQuery.mockResolvedValueOnce([other, { ...current, status: "withdrawn" }]);
+  expect(await read()).toBeNull();
+});
+
+it("does not replace a malformed latest check with an older match from another pair", async () => {
+  const { ctx, rows } = fixture();
+  const query = Reflect.get(getPrerequisiteAnswers, "_handler");
+  const valid = {
+    ...example,
+    pair: "708>709",
+    answers: ["-3.5", "12.25"],
+    correct: [true, true],
+    submittedAt: 100,
+    _creationTime: 1,
+  };
+  rows.push(valid);
+  for (const invalid of [
+    { correct: [true, false] },
+    { correct: [true] },
+    { answers: ["", "12.25"] },
+    { submittedAt: Number.NaN },
+  ]) {
+    rows.push({
+      ...valid,
+      pair: "708>711",
+      attemptId: "bad",
+      submittedAt: 200,
+      _creationTime: 2,
+      ...invalid,
+    });
+    const result = await query(ctx, { userId, courseKey: "im3", target: "IM3.1.5" });
+    expect(result.relatedChecks).toEqual([]);
+    rows.pop();
+  }
+});
+
 it("keeps one latest result per older step after 24 newer attempts in any course", async () => {
   const { ctx, rows } = fixture();
   for (const courseKey of ["im1", "im2", "im3", "precalc"]) {

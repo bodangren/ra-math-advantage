@@ -107,6 +107,13 @@ export default async function Prerequisites({
     }));
   const saved: {
     canSubmit: boolean;
+    relatedChecks?: {
+      pair: string;
+      otherPair: string;
+      courseKey: string;
+      submittedAt: number;
+      correct: boolean[];
+    }[];
     results: {
       pair: string;
       stage: Stage;
@@ -122,6 +129,32 @@ export default async function Prerequisites({
       })
     : null;
   if (lesson && !saved) notFound();
+  function relatedPractice(pair: string) {
+    const match = saved?.relatedChecks?.find((row) => row.pair === pair);
+    if (!match || !isCourseKey(match.courseKey)) return null;
+    const id = match.otherPair.replace(">", "-");
+    const time = new Date(match.submittedAt).toISOString();
+    return (
+      <aside aria-label="Practice in another course" className="rounded-lg border p-3">
+        <p>
+          You practiced this step in {getCourse(match.courseKey).title}. You got{" "}
+          {match.correct.filter(Boolean).length} of {match.correct.length} correct.
+        </p>
+        <p className="text-sm text-muted-foreground">
+          Saved <time dateTime={time}>{time.slice(0, 16).replace("T", " ")} UTC</time>
+        </p>
+        <a
+          className={linkStyle}
+          target="_blank"
+          rel="noopener noreferrer"
+          href={coursePath("student", match.courseKey, `prerequisites?pair=${id}#check-${id}`)}
+        >
+          Review the saved check in a new tab
+        </a>
+        <p>This course records your answers separately.</p>
+      </aside>
+    );
+  }
   function earlierHelp(from: number) {
     // A skill can itself have several prerequisites. Offer them as choices,
     // without assigning a cause to the student's error.
@@ -268,6 +301,7 @@ export default async function Prerequisites({
                     </a>
                   )}
                 </header>
+                {relatedPractice(from + ">" + to)}
                 <section id={`check-${from}-${to}`} tabIndex={-1} className="scroll-mt-24">
                   <h3 className="font-semibold">Check this step</h3>
                   <Prompt question={check} />

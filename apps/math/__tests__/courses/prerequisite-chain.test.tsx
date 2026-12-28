@@ -122,3 +122,69 @@ it("shows optional help only after a miss and removes the suggestion on correcti
       stage: "check",
     });
 });
+
+it.each([
+  ["230>655", "230>237", "im1", "Integrated Math 1"],
+  ["708>755", "708>709", "im2", "Integrated Math 2"],
+  ["780>899", "780>782", "im3", "Integrated Math 3"],
+  ["780>782", "780>899", "precalc", "AP Precalculus"],
+])(
+  "shows the saved result from another course separately on %s",
+  async (pair, otherPair, courseKey, title) => {
+    const row = links.find((item) => key(item) === pair)!;
+    const correct = publicFields(pair, "check").map((_, i) => i !== 0);
+    const submittedAt = Date.UTC(2026, 11, 15, 9, 20);
+    access.mockResolvedValue([]);
+    history.mockReturnValue({
+      canSubmit: true,
+      results: [],
+      relatedChecks: [
+        { pair: "999>888", otherPair: "999>889", courseKey, submittedAt, correct: [true] },
+        { pair, otherPair, courseKey, submittedAt, correct },
+      ],
+    });
+    await open(row);
+    const notice = screen.getByRole("complementary", { name: "Practice in another course" });
+    expect(notice).toHaveTextContent(title);
+    expect(notice).toHaveTextContent("2026-12-15 09:20 UTC");
+    expect(notice).toHaveTextContent(correct.length - 1 + " of " + correct.length + " correct");
+    const link = within(notice).getByRole("link", { name: /in a new tab/ });
+    const id = otherPair.replace(">", "-");
+    expect(link).toHaveAttribute(
+      "href",
+      "/student/" + courseKey + "/prerequisites?pair=" + id + "#check-" + id,
+    );
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    const form = document.querySelector(
+      "#check-" + pair.replace(">", "-") + " form",
+    )! as HTMLElement;
+    expect(within(form).getByRole("status")).toBeEmptyDOMElement();
+    expect(form.querySelector('[aria-invalid="true"]')).toBeNull();
+    expect(
+      Array.from(form.querySelectorAll("input,select")).map(
+        (element) => (element as HTMLInputElement).value,
+      ),
+    ).toEqual(correct.map(() => ""));
+  },
+);
+
+it("keeps results for another pair out of this check", async () => {
+  const row = links.find((item) => key(item) === "708>709")!;
+  access.mockResolvedValue([]);
+  history.mockReturnValue({
+    canSubmit: true,
+    results: [],
+    relatedChecks: [
+      {
+        pair: "708>710",
+        otherPair: "708>755",
+        courseKey: "im3",
+        submittedAt: 1700000000000,
+        correct: [true],
+      },
+    ],
+  });
+  await open(row);
+  expect(screen.queryByRole("complementary", { name: "Practice in another course" })).toBeNull();
+});

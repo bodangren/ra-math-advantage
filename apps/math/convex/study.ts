@@ -768,14 +768,27 @@ export const getIm3SkillAttempts = internalQuery({
 // A prerequisite check belongs to the target course. Earlier enrollment is optional.
 const prerequisiteScope = { userId: v.id("profiles"), courseKey: v.string() };
 type Scope = { userId: Id<"profiles">; courseKey: string };
-async function prerequisiteAccess(ctx: QueryCtx, { userId, courseKey }: Scope) {
+async function prerequisiteAccess(ctx: QueryCtx, userId: Id<"profiles">) {
+  const access = new Map<string, "active" | "completed">();
   const profile = await ctx.db.get(userId);
-  if (profile?.role !== "student") return;
+  if (profile?.role !== "student") return access;
   const courses: { courseKey: string; status: string }[] = await ctx.runQuery(
     internal.auth.listCourseAccess,
     { profileId: userId },
   );
-  return courses.find((c) => c.courseKey === courseKey)?.status;
+  for (const { courseKey, status } of courses) {
+    if (status === "active" || status === "completed") access.set(courseKey, status);
+  }
+  return access;
+}
+
+function validPrerequisiteInput(attemptId: string, answers: string[]) {
+  return (
+    attemptId.trim().length > 0 &&
+    attemptId.length <= 100 &&
+    answers.length > 0 &&
+    answers.every((answer) => answer.length <= 100)
+  );
 }
 
 export async function recordPrerequisite(
@@ -788,16 +801,9 @@ export async function recordPrerequisite(
   },
 ) {
   const { userId, courseKey, pair, stage, attemptId, answers } = args;
-  if (
-    !attemptId.trim() ||
-    attemptId.length > 100 ||
-    !answers.length ||
-    answers.some((a) => a.length > 100) ||
-    !pairFor(courseKey, pair)
-  )
-    return null;
+  if (!validPrerequisiteInput(attemptId, answers) || !pairFor(courseKey, pair)) return null;
   const correct = checkFields(stageFields(pair, stage), answers);
-  if (!correct || (await prerequisiteAccess(ctx, args)) !== "active") return null;
+  if (!correct || (await prerequisiteAccess(ctx, userId)).get(courseKey) !== "active") return null;
   const prior = await ctx.db
     .query("prerequisite_attempts")
     .withIndex("by_user_and_attempt", (q) => q.eq("userId", userId).eq("attemptId", attemptId))
@@ -847,6 +853,22 @@ function prerequisiteResult({
   return { pair, stage, attemptId, answers, correct, submittedAt };
 }
 
+function latestPrerequisite(
+  ctx: QueryCtx,
+  userId: Id<"profiles">,
+  courseKey: string,
+  pair: string,
+  stage: Stage,
+) {
+  return ctx.db
+    .query("prerequisite_attempts")
+    .withIndex("by_user_and_course_and_pair_and_stage", (q) =>
+      q.eq("userId", userId).eq("courseKey", courseKey).eq("pair", pair).eq("stage", stage),
+    )
+    .order("desc")
+    .first();
+}
+
 // The teacher and student use the same latest attempt for each step.
 async function latestPrerequisites(
   ctx: QueryCtx,
@@ -859,15 +881,7 @@ async function latestPrerequisites(
     pairs.flatMap((pair) =>
       stages
         .filter((stage) => !recent.some((row) => row.pair === pair && row.stage === stage))
-        .map((stage) =>
-          ctx.db
-            .query("prerequisite_attempts")
-            .withIndex("by_user_and_course_and_pair_and_stage", (q) =>
-              q.eq("userId", userId).eq("courseKey", courseKey).eq("pair", pair).eq("stage", stage),
-            )
-            .order("desc")
-            .first(),
-        ),
+        .map((stage) => latestPrerequisite(ctx, userId, courseKey, pair, stage)),
     ),
   );
   return rows.filter((row) => row !== null);
@@ -897,17 +911,79 @@ export async function recentPrerequisites(
 
 export const getPrerequisiteAnswers = internalQuery({
   args: { ...prerequisiteScope, target: v.string() },
+  returns: v.union(
+    v.null(),
+    v.object({
+      canSubmit: v.boolean(),
+      results: v.array(
+        schema
+          .doc("prerequisite_attempts")
+          .pick("pair", "stage", "attemptId", "answers", "correct", "submittedAt"),
+      ),
+      relatedChecks: v.array(
+        schema
+          .doc("prerequisite_attempts")
+          .pick("pair", "courseKey", "submittedAt", "correct")
+          .extend({ otherPair: v.string() }),
+      ),
+    }),
+  ),
   handler: async (ctx, { userId, courseKey, target }) => {
-    const pairs = links
-      .filter((link) => link.target === target)
-      .map((link) => link.from + ">" + link.to);
+    const questions = links.filter((link) => link.target === target);
+    const pairs = questions.map((link) => link.from + ">" + link.to);
     if (!pairs.length || !pairFor(courseKey, pairs[0])) return null;
-    const access = await prerequisiteAccess(ctx, { userId, courseKey });
-    if (!access) return null;
+    const access = await prerequisiteAccess(ctx, userId);
+    if (!access.has(courseKey)) return null;
     const rows = await latestPrerequisites(ctx, userId, courseKey, pairs);
+    const otherCourses = [...access.keys()].filter((key) => key !== courseKey);
+    const reads = [];
+    for (const other of links) {
+      if (other.target === target) continue;
+      const otherPair = other.from + ">" + other.to;
+      // The same prompt can ask for different fields in another course.
+      const matches = pairs.filter(
+        (pair, i) =>
+          questions[i].from === other.from &&
+          questions[i].check === other.check &&
+          JSON.stringify(stageFields(pair, "check")) ===
+            JSON.stringify(stageFields(otherPair, "check")),
+      );
+      if (!matches.length) continue;
+      const key = otherCourses.find((key) => pairFor(key, otherPair));
+      if (!key) continue;
+      reads.push(
+        latestPrerequisite(ctx, userId, key, otherPair, "check").then((row) => ({ matches, row })),
+      );
+    }
+    const checks = await Promise.all(reads);
+    const relatedChecks = pairs.flatMap((pair) => {
+      // Choose the newest attempt before validation. A stale success must not replace it.
+      const latest = checks
+        .filter(({ matches }) => matches.includes(pair))
+        .map(({ row }) => row)
+        .filter((row) => row !== null)
+        .sort((a, b) => b._creationTime - a._creationTime)[0];
+      if (!latest) return [];
+      const { answers, correct, submittedAt, attemptId } = latest;
+      if (
+        !validPrerequisiteInput(attemptId, answers) ||
+        !Number.isFinite(new Date(submittedAt).getTime()) ||
+        submittedAt <= 0
+      )
+        return [];
+      const verified = checkFields(stageFields(pair, "check"), answers);
+      if (
+        !verified ||
+        verified.length !== correct.length ||
+        verified.some((ok, i) => ok !== correct[i])
+      )
+        return [];
+      return [{ pair, otherPair: latest.pair, courseKey: latest.courseKey, submittedAt, correct }];
+    });
     return {
-      canSubmit: access === "active",
+      canSubmit: access.get(courseKey) === "active",
       results: rows.map(prerequisiteResult),
+      relatedChecks,
     };
   },
 });
@@ -921,8 +997,8 @@ export const getPrerequisiteReview = internalQuery({
     v.array(schema.doc("prerequisite_attempts").pick("pair", "stage", "correct")),
   ),
   handler: async (ctx, scope) => {
-    const access = await prerequisiteAccess(ctx, scope);
-    if (access !== "active" && access !== "completed") return null;
+    const access = await prerequisiteAccess(ctx, scope.userId);
+    if (!access.has(scope.courseKey)) return null;
     const rows = await recentPrerequisites(ctx, scope.userId, scope.courseKey);
     const seen = new Set<string>();
     return rows.flatMap(({ pair, stage, correct }) => {
