@@ -45,10 +45,7 @@ describe("ComprehensionQuiz", () => {
       expect(container.querySelectorAll(".katex")).toHaveLength(3);
       expect(container.textContent).not.toContain("$");
       expect(screen.queryByText(/makes the parabola narrower/)).toBeNull();
-      expect(screen.getByRole("radio", { name: "Narrower" })).toHaveAttribute(
-        "aria-checked",
-        "false",
-      );
+      expect(screen.getByRole("radio", { name: "Narrower" })).not.toBeChecked();
     });
 
     it("renders all question types, preserves input labels, and submits the original values", async () => {
@@ -106,7 +103,7 @@ describe("ComprehensionQuiz", () => {
       await user.click(screen.getByRole("radio", { name: "$x^6$" }));
       await user.click(screen.getByRole("button", { name: "Submit All Answers" }));
       expect(screen.getByRole("status")).toHaveTextContent("Saving answers");
-      expect(correct).not.toHaveClass("bg-green-100");
+      expect(correct.closest("label")).not.toHaveTextContent("✓");
       expect(screen.queryByText(/Add the exponents/)).toBeNull();
       await act(async () => resolve("retry"));
       expect(screen.getByRole("status")).toBeEmptyDOMElement();
@@ -301,7 +298,7 @@ describe("ComprehensionQuiz", () => {
       render(<ComprehensionQuiz {...props} mode="teaching" />);
 
       const correctOption = screen.getByRole("radio", { name: "(0, 0) (Correct)" });
-      expect(correctOption).toHaveClass("bg-green-100");
+      expect(correctOption.closest("label")).toHaveTextContent("(Correct)");
     });
 
     it("is read-only - no interaction allowed", () => {
@@ -319,7 +316,7 @@ describe("ComprehensionQuiz", () => {
 
       const options = screen.getAllByRole("radio");
       options.forEach((option) => {
-        expect(option).toHaveAttribute("aria-disabled", "true");
+        expect(option).toBeDisabled();
       });
     });
 

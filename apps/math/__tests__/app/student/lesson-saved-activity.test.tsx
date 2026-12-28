@@ -148,10 +148,7 @@ describe("reload with a saved activity", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent("Try again");
     expect(screen.getByText(/Saved score 1 of 2/)).toBeInTheDocument();
     expect(screen.queryByText(/100%/)).not.toBeInTheDocument();
-    expect(screen.getByRole("radio", { name: "Hyperbola" })).toHaveAttribute(
-      "aria-checked",
-      "true",
-    );
+    expect(screen.getByRole("radio", { name: "Hyperbola" })).toBeChecked();
     fireEvent.click(submit);
     expect(await screen.findByText(/All 2 answers are right/)).toBeVisible();
     expect(save).toHaveBeenCalledTimes(2);

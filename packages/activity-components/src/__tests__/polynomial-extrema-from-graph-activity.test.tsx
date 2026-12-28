@@ -163,9 +163,13 @@ describe("PolynomialExtremaFromGraphActivity", () => {
     const submit = screen.getByRole("button", { name: "Submit answer" }) as HTMLButtonElement;
     expect(submit.disabled).toBe(true);
     const rawAnswers = ["1", "4", "not-sure"];
-    screen
-      .getAllByRole("textbox")
-      .forEach((input, index) => fireEvent.change(input, { target: { value: rawAnswers[index] } }));
+    screen.getAllByRole("textbox").forEach((input, index) => {
+      expect(input.getAttribute("inputmode")).toBe("text");
+      expect(input.getAttribute("autocapitalize")).toBe("none");
+      expect(input.getAttribute("autocorrect")).toBe("off");
+      expect(input.getAttribute("spellcheck")).toBe("false");
+      fireEvent.change(input, { target: { value: rawAnswers[index] } });
+    });
     expect(submit.disabled).toBe(false);
     fireEvent.click(submit);
     expect(onSubmit).toHaveBeenCalledOnce();

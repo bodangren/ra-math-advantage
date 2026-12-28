@@ -79,11 +79,20 @@ describe("PointwiseLeastRateChoiceActivity", () => {
     expect(screen.getByTestId("pointwise-axes").getAttribute("d")).toBe("M42 80H346M194 146V14");
     const xScale = (x: number) => 42 + ((x + 5) / 10) * 304;
     const yScale = (y: number) => 14 + ((4 - y) / 8) * 132;
+    expect(
+      Array.from(
+        screen.getByTestId("pointwise-x-ticks").querySelectorAll("text"),
+        (tick) => tick.textContent,
+      ),
+    ).toEqual(["-5", "-4", "-3", "-2", "-1", "0", "1", "2", "3", "4", "5"]);
     for (const point of variant.labeledPoints) {
       const label = screen.getByTestId(`point-label-${point.label}`);
       expect(label.textContent).toBe(point.label);
       expect(label.getAttribute("x")).toBe(String(xScale(point.x)));
-      expect(label.getAttribute("y")).toBe(String(yScale(point.y)));
+      const marker = label.parentElement!.querySelector("circle")!;
+      expect(marker.getAttribute("cx")).toBe(String(xScale(point.x)));
+      expect(marker.getAttribute("cy")).toBe(String(yScale(point.y)));
+      expect(label.getAttribute("y")).toBe(String(yScale(point.y) - 10));
       expect(label.getAttribute("data-point-x")).toBe(String(point.x));
       expect(label.getAttribute("data-point-y")).toBe(String(point.y));
     }

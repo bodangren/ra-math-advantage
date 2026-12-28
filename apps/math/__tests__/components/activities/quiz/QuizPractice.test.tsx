@@ -86,9 +86,9 @@ it.each([true, false])(
       expect(screen.queryByText(/makes the parabola narrower/)).toBeNull();
       expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
       const otherOption = screen.getByRole("radio", { name: "Narrower" });
-      expect(otherOption).toHaveAttribute("aria-disabled", "true");
-      fireEvent.click(otherOption);
-      expect(otherOption).toHaveAttribute("aria-checked", "false");
+      expect(otherOption).toBeDisabled();
+      otherOption.click();
+      expect(otherOption).not.toBeChecked();
       fireEvent.click(retry);
     }
     expect(await screen.findByText("Score 1 of 2")).toBeVisible();

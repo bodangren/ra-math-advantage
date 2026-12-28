@@ -23,6 +23,14 @@ vi.mock("@math-platform/activity-components/graphing", () => ({
     ),
 }));
 
+function expectMathKeyboard(label: string) {
+  const field = screen.getByRole("textbox", { name: label });
+  expect(field).toHaveAttribute("inputmode", "text");
+  expect(field).toHaveAttribute("autocapitalize", "none");
+  expect(field).toHaveAttribute("autocorrect", "off");
+  expect(field).toHaveAttribute("spellcheck", "false");
+}
+
 it("grades the student's rounded coordinates without replacing the submitted values", async () => {
   const props = publicLesson11Practice(lesson51Examples[5].independent);
   const submit = vi.fn();
@@ -49,6 +57,8 @@ it("grades the student's rounded coordinates without replacing the submitted val
     "approaches 0",
   ];
   props.fields!.forEach((field, i) => enter(field.label, values[i]));
+  expectMathKeyboard("x-coordinate");
+  expectMathKeyboard("y-coordinate");
   enter("x-coordinate", "y=-2");
   enter("y-coordinate", "2.25");
   expect(screen.getByRole("button", { name: "Plot point" })).toBeDisabled();
@@ -56,13 +66,14 @@ it("grades the student's rounded coordinates without replacing the submitted val
   enter("y-coordinate", "x=2.25");
   expect(screen.getByRole("button", { name: "Plot point" })).toBeDisabled();
   outputs.forEach((value, i) => {
-    enter("x-coordinate", String(i - 2));
-    enter("y-coordinate", i === 0 ? "y=" + value : value);
+    enter("x-coordinate", i === 0 ? "-4/2" : String(i - 2));
+    enter("y-coordinate", i === 0 ? "y=9/4" : value);
     fireEvent.click(screen.getByRole("button", { name: "Plot point" }));
   });
   fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
   expect(await screen.findByText("Responses submitted.")).toBeVisible();
   const payload = submit.mock.calls[0][0];
+  expect(payload.answers.plot[0]).toEqual({ x: -2, y: 2.25 });
   expect(payload.answers.plot.slice(-2)).toEqual([
     { x: 1, y: 0.67 },
     { x: 2, y: 0.44 },
@@ -247,9 +258,15 @@ it.each(["guided", "independent"] as const)(
     enter("Axis of symmetry", guided ? "2" : "3");
     enter("Offset 1", "1");
     enter("Offset 2", "2");
-    if (!guided) enter("Input x for row 2", "2");
+    expectMathKeyboard("Axis of symmetry");
+    if (!guided) {
+      expectMathKeyboard("Input x for row 2");
+      enter("Input x for row 2", "4/2");
+    }
     const output = guided ? "Output at x = 2" : "Output for row 2";
+    expectMathKeyboard(output);
     enter(output, guided ? "-3" : "3");
+    expect(screen.getByLabelText(output)).toHaveValue(guided ? "-3" : "3");
     fireEvent.click(screen.getByRole("button", { name: "Plot (2, -1)" }));
     expect(screen.getByText("1 of 5 points plotted")).toBeVisible();
     const mismatch = /Check the y-coordinate .*your table/i;
@@ -322,6 +339,11 @@ it.each([
     function mark(message: string) {
       fireEvent.click(screen.getByRole("button", { name: "Mark crossing on graph" }));
       expect(screen.getByText(message)).toBeVisible();
+    }
+    for (const bound of ["Lower x-bound", "Upper x-bound"]) {
+      const field = screen.getByRole("spinbutton", { name: bound });
+      expect(field).not.toHaveAttribute("inputmode", "decimal");
+      expect(field).toHaveAttribute("step", "any");
     }
     mark(missing);
     enter(rule[0], rule[1]);

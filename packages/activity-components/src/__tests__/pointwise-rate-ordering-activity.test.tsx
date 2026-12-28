@@ -96,7 +96,7 @@ describe("PointwiseRateOrderingActivity", () => {
         screen.getByTestId("pointwise-ordering-x-ticks").querySelectorAll("text"),
         (tick) => tick.textContent,
       ),
-    ).toEqual(["-5", "-3", "-1", "2.3", "5"]);
+    ).toEqual(["-5", "-4", "-3", "-2", "-1", "0", "1", "2", "3", "4", "5"]);
     expect(
       Array.from(
         screen.getByTestId("pointwise-ordering-y-ticks").querySelectorAll("text"),
@@ -107,7 +107,10 @@ describe("PointwiseRateOrderingActivity", () => {
       const label = screen.getByTestId(`pointwise-ordering-label-${point.label}`);
       expect(label.textContent).toBe(point.label);
       expect(label.getAttribute("x")).toBe(String(xScale(point.x)));
-      expect(label.getAttribute("y")).toBe(String(yScale(point.y)));
+      const marker = label.parentElement!.querySelector("circle")!;
+      expect(marker.getAttribute("cx")).toBe(String(xScale(point.x)));
+      expect(marker.getAttribute("cy")).toBe(String(yScale(point.y)));
+      expect(label.getAttribute("y")).toBe(String(yScale(point.y) - 10));
       expect(label.getAttribute("data-point-x")).toBe(String(point.x));
       expect(label.getAttribute("data-point-y")).toBe(String(point.y));
     }

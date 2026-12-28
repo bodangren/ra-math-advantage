@@ -6,6 +6,7 @@ import "katex/dist/katex.min.css";
 import { GraphingCanvas, Point, FunctionPlot } from "./GraphingCanvas";
 import { InteractiveTableOfValues } from "./InteractiveTableOfValues";
 import { HintPanel, HintData } from "./HintPanel";
+import { practiceOption, practiceSecondary } from "../practice-controls";
 import { InterceptIdentification, InterceptData } from "./InterceptIdentification";
 import { toConvexActivityId } from "@math-platform/practice-core";
 import type { PracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
@@ -38,6 +39,7 @@ export interface GraphingExplorerProps {
 
 const DEFAULT_DOMAIN: [number, number] = [-10, 10];
 const DEFAULT_RANGE: [number, number] = [-10, 10];
+const TABLE_INPUTS = [-2, -1, 0, 1, 2];
 
 /**
  * Render an interactive graphing explorer with multiple activity variants.
@@ -270,6 +272,27 @@ export function GraphingExplorer({
   const isPractice = mode === "practice";
   const isExplore = mode === "explore";
 
+  // Keep fractional answers reachable when a task needs them.
+  const snapToGrid = (() => {
+    if (isGuided) return variant === "plot_from_equation";
+    if (!isPractice || locked) return false;
+    if (variant === "graph_system" && linearEquation) {
+      const points = graphIntersections(equation, linearEquation);
+      return (
+        !!points?.length && points.every(({ x, y }) => Number.isInteger(x) && Number.isInteger(y))
+      );
+    }
+    if (variant !== "plot_from_equation") return false;
+    if (initialPoints.length)
+      return initialPoints.every(([x, y]) => Number.isInteger(x) && Number.isInteger(y));
+    return TABLE_INPUTS.every((x) => {
+      const y = evaluateFunction(equation, x);
+      return (
+        x >= domain[0] && x <= domain[1] && Number.isInteger(y) && y >= range[0] && y <= range[1]
+      );
+    });
+  })();
+
   const workedExample = (() => {
     if (!isTeaching || variant !== "plot_from_equation") return null;
     const coefficients = parseQuadratic(equation);
@@ -336,13 +359,10 @@ export function GraphingExplorer({
             </div>
           )}
 
-          <div className="bg-slate-50 border border-slate-200 rounded-md p-4 space-y-4">
+          <div className="bg-card text-foreground border border-border rounded-md p-4 space-y-4">
             <div className="flex items-center justify-between mb-2">
               <h3 className="text-lg font-semibold text-foreground">Parameter Controls</h3>
-              <button
-                onClick={handleSliderReset}
-                className="px-3 py-1 text-sm bg-slate-200 hover:bg-slate-300 rounded-md transition-colors"
-              >
+              <button type="button" onClick={handleSliderReset} className={practiceSecondary}>
                 Reset
               </button>
             </div>
@@ -350,7 +370,7 @@ export function GraphingExplorer({
             <div className="space-y-4">
               <div className="flex items-center gap-4">
                 <label className="w-24 font-medium text-foreground">
-                  a: <span className="text-blue-600">{sliderA.toFixed(1)}</span>
+                  a: <span className="font-mono">{sliderA.toFixed(1)}</span>
                 </label>
                 <input
                   type="range"
@@ -359,14 +379,14 @@ export function GraphingExplorer({
                   step="0.1"
                   value={sliderA}
                   onChange={(e) => setSliderA(parseFloat(e.target.value))}
-                  className="flex-1 h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  className="flex-1 min-w-0 h-2 bg-current/60 rounded-lg appearance-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                   aria-label="Coefficient a"
                 />
               </div>
 
               <div className="flex items-center gap-4">
                 <label className="w-24 font-medium text-foreground">
-                  b: <span className="text-blue-600">{sliderB.toFixed(1)}</span>
+                  b: <span className="font-mono">{sliderB.toFixed(1)}</span>
                 </label>
                 <input
                   type="range"
@@ -375,14 +395,14 @@ export function GraphingExplorer({
                   step="0.5"
                   value={sliderB}
                   onChange={(e) => setSliderB(parseFloat(e.target.value))}
-                  className="flex-1 h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  className="flex-1 min-w-0 h-2 bg-current/60 rounded-lg appearance-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                   aria-label="Coefficient b"
                 />
               </div>
 
               <div className="flex items-center gap-4">
                 <label className="w-24 font-medium text-foreground">
-                  c: <span className="text-blue-600">{sliderC.toFixed(1)}</span>
+                  c: <span className="font-mono">{sliderC.toFixed(1)}</span>
                 </label>
                 <input
                   type="range"
@@ -391,14 +411,14 @@ export function GraphingExplorer({
                   step="0.5"
                   value={sliderC}
                   onChange={(e) => setSliderC(parseFloat(e.target.value))}
-                  className="flex-1 h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  className="flex-1 min-w-0 h-2 bg-current/60 rounded-lg appearance-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                   aria-label="Coefficient c"
                 />
               </div>
             </div>
 
-            <div className="pt-2 border-t border-slate-200">
-              <p className="text-lg font-mono text-center text-blue-700" aria-hidden="true">
+            <div className="pt-2 border-t border-border">
+              <p className="text-lg font-mono text-center text-foreground" aria-hidden="true">
                 {exploreEquation}
               </p>
               <div
@@ -514,7 +534,7 @@ export function GraphingExplorer({
           {(isDeferredTableGraph ||
             (isGuided && variant === "plot_from_equation" && !tableComplete)) && (
             <InteractiveTableOfValues
-              xValues={[-2, -1, 0, 1, 2]}
+              xValues={TABLE_INPUTS}
               functionExpression={equation}
               onTableComplete={handleTableComplete}
               assessmentMode={isDeferredTableGraph ? "deferred" : undefined}
@@ -609,7 +629,7 @@ export function GraphingExplorer({
                 onPointAdd={canPlot ? handlePointAdd : undefined}
                 onPointRemove={canPlot ? handlePointRemove : undefined}
                 readonly={isTeaching || locked}
-                snapToGrid={isGuided && variant === "plot_from_equation"}
+                snapToGrid={snapToGrid}
                 onAnnounce={setFeedbackMessage}
               />
             </>
@@ -633,11 +653,11 @@ export function GraphingExplorer({
           )}
 
           {variant === "compare_functions" && comparisonQuestion && (
-            <div className="bg-white border border-gray-200 rounded-md p-4">
+            <div className="bg-card text-foreground border border-border rounded-md p-4">
               <p className="font-medium text-foreground mb-3">{comparisonQuestion}</p>
               {!isTeaching ? (
                 <div className="space-y-2">
-                  <label className="flex items-center space-x-2 cursor-pointer">
+                  <label className={practiceOption}>
                     <input
                       type="radio"
                       name="comparison"
@@ -647,11 +667,11 @@ export function GraphingExplorer({
                       onChange={(e) =>
                         handleComparisonAnswerSelect(e.target.value as "first" | "second")
                       }
-                      className="w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500"
+                      className="w-4 h-4 accent-primary"
                     />
                     <span className="text-foreground">First function: {equation}</span>
                   </label>
-                  <label className="flex items-center space-x-2 cursor-pointer">
+                  <label className={practiceOption}>
                     <input
                       type="radio"
                       name="comparison"
@@ -661,13 +681,13 @@ export function GraphingExplorer({
                       onChange={(e) =>
                         handleComparisonAnswerSelect(e.target.value as "first" | "second")
                       }
-                      className="w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500"
+                      className="w-4 h-4 accent-primary"
                     />
                     <span className="text-foreground">Second function: {comparisonEquation}</span>
                   </label>
                 </div>
               ) : (
-                <p className="text-sm text-green-700 font-medium">
+                <p className="text-sm text-foreground font-medium">
                   Correct answer: {comparisonAnswer === "first" ? "First" : "Second"} function
                 </p>
               )}

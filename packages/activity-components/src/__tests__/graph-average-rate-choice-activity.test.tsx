@@ -91,7 +91,13 @@ describe("GraphAverageRateChoiceActivity", () => {
       (tick) => tick.textContent,
     );
     expect(yTickLabels).toEqual(["0", "2", "4", "6", "8", "10", "11"]);
-    expect(yTickLabels).toHaveLength(7);
+    const ticks = screen.getByTestId("graph-y-ticks").querySelectorAll("text");
+    expect(
+      Number(ticks[5].getAttribute("y")) - Number(ticks[6].getAttribute("y")),
+    ).toBeGreaterThanOrEqual(16);
+    expect(Number(screen.getByText(props.yLabel).getAttribute("x"))).toBeGreaterThan(
+      Number(ticks[6].getAttribute("x")),
+    );
     expect(screen.getAllByRole("radio")).toHaveLength(4);
     const correct = screen.getByRole("radio", { name: /C.*5 to 7/ }) as HTMLInputElement;
     expect(correct.checked).toBe(true);

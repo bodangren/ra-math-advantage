@@ -112,6 +112,12 @@ type Props = Lesson11PublicProps & {
 
 const pointLabel = (point: Point) => `(${point.x}, ${point.y})`;
 const inputClass = "w-full rounded-md border border-input bg-background px-3 py-2 text-foreground";
+const mathInputProps = {
+  inputMode: "text",
+  autoCapitalize: "none",
+  autoCorrect: "off",
+  spellCheck: false,
+} as const;
 const curveColors = ["#a44216", "#1d4ed8", "#12665a"];
 const exponentialColors = ["#12665a", "#a44216"];
 const inequalityChoices: Record<string, readonly string[]> = {
@@ -1447,7 +1453,7 @@ export function Lesson11PracticeActivity({
               <span className="block">{axis}-coordinate</span>
               <input
                 className={inputClass}
-                inputMode={axis === "x" && graph.radianTicks ? "text" : "decimal"}
+                {...mathInputProps}
                 value={coordinate[axis]}
                 disabled={!interactive || points.length >= plotCount}
                 onChange={(event) => setCoordinate({ ...coordinate, [axis]: event.target.value })}
@@ -1490,7 +1496,6 @@ export function Lesson11PracticeActivity({
                 <input
                   className={inputClass}
                   type="number"
-                  inputMode="decimal"
                   step="any"
                   min={graph.domain[0]}
                   max={graph.domain[1]}
@@ -1600,6 +1605,7 @@ export function Lesson11PracticeActivity({
           <input
             id={`${id}-${field.id}`}
             className={inputClass}
+            {...mathInputProps}
             aria-describedby={correctParts.has(field.id) ? `${id}-grade-${field.id}` : undefined}
             value={answers[field.id] ?? ""}
             maxLength={240}
@@ -1925,7 +1931,7 @@ export function Lesson11PracticeActivity({
                             className={inputClass}
                             id={index === 0 ? id + "-inputs" : undefined}
                             aria-label={`Input x for row ${index + 1}`}
-                            inputMode="decimal"
+                            {...mathInputProps}
                             maxLength={40}
                             value={studentInputs[index] ?? ""}
                             onChange={(event) =>
@@ -1945,7 +1951,7 @@ export function Lesson11PracticeActivity({
                               ? `Output for row ${index + 1}`
                               : `Output at x = ${key}`
                           }
-                          inputMode="decimal"
+                          {...mathInputProps}
                           maxLength={40}
                           value={outputs[key] ?? ""}
                           onChange={(event) =>

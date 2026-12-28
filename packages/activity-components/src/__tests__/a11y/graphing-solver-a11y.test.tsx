@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import React from "react";
 import axe from "axe-core";
@@ -27,6 +27,22 @@ async function runAxeSummary(container: HTMLElement) {
 }
 
 describe("GraphingExplorer keyboard and focus", () => {
+  it("uses the course theme for parameter values, Reset and the updated equation", async () => {
+    const user = userEvent.setup();
+    render(<GraphingExplorer activityId="explore-colors" mode="explore" equation="y = x^2" />);
+    const reset = screen.getByRole("button", { name: "Reset" });
+    expect(reset.closest(".bg-card")?.className).toContain("text-foreground");
+    expect(reset.className).toContain("text-secondary-foreground");
+    const slider = screen.getByRole<HTMLInputElement>("slider", { name: "Coefficient a" });
+    fireEvent.change(slider, { target: { value: "1.1" } });
+    expect(screen.getByText("1.1").className).not.toContain("text-blue-600");
+    expect(screen.getByTestId("explore-equation-live").previousElementSibling?.className).toContain(
+      "text-foreground",
+    );
+    await user.click(reset);
+    expect(slider.value).toBe("1");
+  });
+
   it("tab reaches the canvas operable region and submit button in practice mode", async () => {
     const user = userEvent.setup();
     const { container } = render(

@@ -131,6 +131,10 @@ export function MathInputField({
         <input
           id={resolvedInputId}
           type="text"
+          inputMode="text"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           disabled={disabled}
