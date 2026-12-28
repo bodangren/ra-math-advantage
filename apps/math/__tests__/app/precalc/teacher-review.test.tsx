@@ -321,6 +321,53 @@ it("keeps a temporary key and recommendation with the selected written response"
   }
 });
 
+it("copies all valid grades on this page and clears the key on selection, page or student changes", async () => {
+  const writeText = vi.fn().mockResolvedValue(undefined);
+  vi.stubGlobal("navigator", Object.create(navigator, { clipboard: { value: { writeText } } }));
+  const second = {
+    ...grade,
+    _id: "second",
+    createdAt: createdAt - 1,
+    gradedAt: createdAt + 987,
+    score: 1.5,
+    maxScore: 1.5,
+  };
+  show(grade, { ...grade, _id: "invalid", gradedAt: createdAt - 1 }, second);
+  const view = render(await responses());
+  fireEvent.click(screen.getByText("Export"));
+  const key = () => screen.getByLabelText(/Temporary review key/);
+  const select = (value: string) =>
+    fireEvent.change(screen.getByLabelText("Graded response"), { target: { value } });
+  const selectAll = () =>
+    select(screen.getByText<HTMLOptionElement>("All valid grades on this page").value);
+  const rows = [
+    "APPC\t4.14\t3\tIndependent Practice\t2026-12-20T23:59:59.000Z\t2026-12-21T00:00:01.000Z\t0\t3\t" +
+      grade.writtenReview,
+    "APPC\t4.14\t3\tIndependent Practice\t2026-12-20T23:59:58.999Z\t2026-12-20T23:59:59.987Z\t1.5\t1.5",
+  ];
+  fireEvent.change(key(), { target: { value: "A_12" } });
+  selectAll();
+  expect(key()).toHaveValue("");
+  expect(screen.getByLabelText("AP Precalculus grade rows")).toHaveValue(rows.join("\n"));
+  fireEvent.change(key(), { target: { value: "B_27" } });
+  fireEvent.click(screen.getByRole("button", { name: "Copy evidence text" }));
+  expect(writeText).toHaveBeenCalledWith(rows.map((line) => "@B_27\t" + line).join("\n"));
+  expect(await screen.findByText("Evidence text copied.")).toBeVisible();
+  select(second._id);
+  expect(key()).toHaveValue("");
+  expect(screen.getByLabelText("AP Precalculus grade row")).toHaveValue(rows[1]);
+  expect(screen.queryByText("Evidence text copied.")).toBeNull();
+  for (const student of ["student", "other"]) {
+    selectAll();
+    fireEvent.change(key(), { target: { value: "C_38" } });
+    show(grade, second);
+    view.rerender(await responses({ cursor: "older" }, student));
+    fireEvent.click(screen.getByText("Export"));
+    expect(key()).toHaveValue("");
+    expect(screen.getByLabelText("AP Precalculus grade row")).toHaveValue(rows[0]);
+  }
+});
+
 it("keeps step history and shared answers out of the practice export", async () => {
   const title = "Test signs between consecutive roots";
   const earlierLesson = "Integrated Math 3, Lesson 1.7";
