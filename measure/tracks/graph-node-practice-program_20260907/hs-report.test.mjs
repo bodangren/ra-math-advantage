@@ -13483,6 +13483,69 @@ test("check earlier mastery concerns independently of the latest MAP comparison"
   assert.doesNotMatch(await cards.first().textContent(),/Recheck/);
 });
 
+test("omit unresolved mastery warnings from the MAP comparison and strand totals on request", async (t) => {
+  const page = await comparisonPage(t);
+  await page.click("#match");
+  const checkbox = page.getByRole("checkbox", { name: "Exclude tests with an unresolved mastery warning" });
+  const cards = page.locator("#matches details summary");
+  const calculate = async () => {
+    await page.click("#calc");
+    return page.innerText("output");
+  };
+  for (const kind of ["area", "overall", "range"]) {
+    for (const course of ["IM2", "IM3"]) {
+      await page.selectOption("#score-kind", kind);
+      const area = kind === "overall" ? "Overall" : "Functions";
+      await page.selectOption("#pick", course + " · " + area);
+      const parts = course === "IM2";
+      const selected = parts ? ["F-IF.C.8a", "F-IF.C.8b"] : ["F-IF.C.8"];
+      const other = parts ? "F-IF.C.8" : "F-IF.C.8b";
+      const keys = ["Pending_A", "Resolved_B", "Developing_C", "Clear_D", "Missing_E"];
+      const scores = keys.map((key, i) => [
+        key, "2026-05-15", course, "1.1", "Spring", area,
+        i === 4 ? "" : kind === "range" ? "190-201" : i % 2 ? 210 : 180,
+      ].join(",")).join("\n");
+      const evidence = [
+        ...keys.flatMap((key, i) => selected.map(code =>
+          [key, "2026-05-02", code, i === 2 ? "D" : "M"].join(","))),
+        "Pending_A,2026-05-01," + selected[0] + ",D",
+        "Pending_A,2026-05-12," + other + ",D",
+        "Pending_A,2026-05-15," + other + ",M",
+        "Resolved_B,2026-05-02," + other + ",U",
+        "Resolved_B,2026-05-10," + other + ",M",
+        "Clear_D,2026-05-01," + other + ",D",
+        "Missing_E,2026-05-14," + other + ",U",
+      ].join("\n");
+      await page.fill("#scope", selected.join(" "));
+      await page.fill("#scores", scores);
+      await page.fill("#work", evidence);
+      await page.fill("#baseline", "2026-05-05");
+      assert.match(await calculate(), kind === "range" ? /4 ranges/ : /4 pairs · Pearson r = 0.577/);
+      assert.equal(await checkbox.count(), 1);
+      assert.equal(await checkbox.isChecked(), false);
+      await checkbox.check();
+      assert.equal(await page.innerText("output"), "");
+      assert.equal(await cards.count(), 0);
+      await page.check("#preceding-date");
+      const result = await calculate();
+      assert.match(result, /2 excluded tests.*2 mastery warnings/);
+      assert.match(result, kind === "range" ? /3 ranges.*No correlation/ : /3 pairs · Pearson r = 1.000/);
+      assert.match(await cards.first().innerText(), /Excluded · mastery warning.*Before the test · Recheck/);
+      assert.match(await cards.nth(1).innerText(), /Included.*Earlier review · Recheck/);
+      assert.match(await cards.last().innerText(), /missing score, preceding date, mastery warning/);
+      const group = await page.textContent("#cohort");
+      assert.match(group, /Tests included 3 of 5/);
+      assert.match(group, parts ? /4 of 6 mastered/ : /2 of 3 mastered/);
+      assert.doesNotMatch(group, /Before the test · Recheck|Pending_A|Missing_E/);
+      assert.match(group, /Earlier review · Recheck/);
+      assert.equal(await page.inputValue("#scores"), scores);
+      assert.equal(await page.inputValue("#work"), evidence);
+      await checkbox.uncheck();
+      assert.match(await calculate(), kind === "range" ? /4 ranges/ : /4 pairs · Pearson r = 0.577/);
+    }
+  }
+});
+
 test("flag later IM2 subpart decisions without changing IM3 MAP matches", async (t) => {
   const page = await comparisonPage(t);
   await page.click("#match");
