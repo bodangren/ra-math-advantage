@@ -4,6 +4,8 @@
 // A nonlocal HTTPS target also requires PILOT_LIVE_CONFIRM=origin/course/runId/size.
 // Each run creates a permanent synthetic class and new synthetic accounts.
 // The report contains counts and timings only. Record the network route separately.
+import { JSDOM } from "jsdom";
+
 const im3Skill = "math.us-hs.skill.build-and-simplify-a-quadratic-profit-model-from-context";
 const skills = "/student/im3/practice/skills";
 const classes = "/api/teacher/classes";
@@ -35,6 +37,46 @@ function gradebookRows(html, students, classId) {
   ).length;
 }
 
+// Submit the bound action served with the selected class and lesson. Never post to a supplied URL.
+async function assignLesson(teacher, course, classId) {
+  const path = `/teacher/${course}/lessons?classId=${classId}`;
+  const preview = `/teacher/${course}/lesson/${lessonId}?classId=${classId}`;
+  async function fields(assigned) {
+    const page = JSDOM.fragment(await teacher(path));
+    const form = page.querySelector(`a[href="${preview}"]`)?.parentElement?.nextElementSibling;
+    check(form?.matches("form") && form.querySelector('[data-testid="teacher-assign-toggle"]'));
+    const data = new FormData();
+    for (const input of form.querySelectorAll('input[type="hidden"][name]'))
+      data.append(input.name, input.value);
+    check(
+      data.get("classId") === classId &&
+        data.get("lessonId") &&
+        data.get("isAssigned") === String(assigned),
+    );
+    return data;
+  }
+  const form = await fields(false);
+  await teacher(path, form);
+  check((await fields(true)).get("lessonId") === form.get("lessonId"));
+}
+
+function checkpointRows(html, students, classId) {
+  const page = JSDOM.fragment(html);
+  check(page.querySelector('select[name="classId"] option[selected]')?.value === classId);
+  const table = page.querySelector('[aria-label="Checkpoint results"] table');
+  check(table?.tHead?.rows[0]?.cells[1]?.querySelector("span")?.textContent.startsWith("1.1 "));
+  const rows = Array.from(table.tBodies[0].rows);
+  check(rows.length === students.length);
+  return students.filter(({ user, displayName }) =>
+    rows.some(
+      (row) =>
+        row.cells[0]?.querySelector("span")?.textContent === user &&
+        row.cells[0].textContent.trim() === displayName + user &&
+        row.cells[1]?.textContent.trim() === "Correct on first try",
+    ),
+  ).length;
+}
+
 export async function rehearse(env, send) {
   const {
     PILOT_ORIGIN: origin,
@@ -57,15 +99,17 @@ export async function rehearse(env, send) {
   );
   check(
     password &&
-      ["im3", "precalc"].includes(course) &&
+      ["im1", "im2", "im3", "precalc"].includes(course) &&
       ["1", "40"].includes(size) &&
       runId &&
       /^[a-z0-9]{5,10}$/.test(runId),
   );
   const im3 = course === "im3";
-  const lesson = im3
-    ? `/student/im3/lesson/${lessonId}`
-    : "/student/precalc/lesson/1-1-change-in-tandem";
+  const answer = course === "im1" ? "47" : course === "im2" ? "4" : undefined;
+  const lesson =
+    course === "precalc"
+      ? "/student/precalc/lesson/1-1-change-in-tandem"
+      : `/student/${course}/lesson/${lessonId}`;
   const report = {
     course,
     runId,
@@ -87,15 +131,15 @@ export async function rehearse(env, send) {
   }
   function client() {
     let cookie;
-    return async (path, body, key) => {
-      const headers = new Headers({ Origin: origin });
-      if (body) headers.set("Content-Type", "application/json");
+    return async (path, body, extraHeaders) => {
+      const headers = new Headers({ Origin: origin, ...extraHeaders });
+      const form = body instanceof FormData;
+      if (body && !form) headers.set("Content-Type", "application/json");
       if (cookie) headers.set("Cookie", cookie);
-      if (key) headers.set("Idempotency-Key", key);
       const response = await send(origin + path, {
         method: body ? "POST" : "GET",
         headers,
-        body: JSON.stringify(body),
+        body: form ? body : JSON.stringify(body),
         redirect: "error",
         signal: AbortSignal.timeout(60000),
       });
@@ -147,6 +191,10 @@ export async function rehearse(env, send) {
       academicYear: "2026-2027",
     });
     check(typeof classId === "string" && /^[\w-]+$/.test(classId));
+    if (answer) {
+      stage = "assignment";
+      await assignLesson(teacher, course, classId);
+    }
     stage = "account";
     for (let i = 1; i <= report.students; i++) {
       const tag = `${course}_${runId}_${String(i).padStart(2, "0")}`;
@@ -184,7 +232,12 @@ export async function rehearse(env, send) {
     });
     await wave("open", async (student) => {
       const html = await student.request(lesson);
-      if (im3) {
+      if (answer) {
+        check(
+          /<h2[^>]*id="checkpoint-title"[^>]*>Checkpoint<\/h2>/.test(html) &&
+            html.includes(">Check answer</button>"),
+        );
+      } else if (im3) {
         check(html.includes("Explore"));
         check((await student.request(skills)).includes(`value="${im3Skill}"`));
       } else {
@@ -196,7 +249,14 @@ export async function rehearse(env, send) {
     });
     await wave("save", async (student) => {
       const start = performance.now();
-      if (im3) {
+      if (answer) {
+        const { state } = await student.request(
+          "/api/course-checkpoint",
+          { courseKey: course, lessonSlug: lessonId, ordinal: 0, answer },
+          { "x-lesson-user": student.id },
+        );
+        check(state?.stage === "solved" && state.ordinal === 1 && state.lastAnswer === answer);
+      } else if (im3) {
         const saved = await student.request("/api/practice/im3-skills", {
           attemptId: student.tag,
           id: im3Skill,
@@ -208,7 +268,7 @@ export async function rehearse(env, send) {
         const saved = await student.request(
           "/api/precalc/course/response",
           { phaseId: student.phaseId, response: student.work },
-          student.tag,
+          { "Idempotency-Key": student.tag },
         );
         check(typeof saved.id === "string" && saved.id.length > 0);
       }
@@ -228,7 +288,12 @@ export async function rehearse(env, send) {
       });
     await wave("reload", async (student) => {
       const html = await student.request(im3 ? skills : lesson);
-      if (im3) {
+      if (answer) {
+        check(
+          /<h2[^>]*id="checkpoint-title"[^>]*>Checkpoint complete<\/h2>/.test(html) &&
+            html.includes(`>Your answer: ${answer}</p>`),
+        );
+      } else if (im3) {
         check(
           html.includes("Recent practice") &&
             html.includes(
@@ -243,8 +308,17 @@ export async function rehearse(env, send) {
       report.reloaded++;
     });
     stage = "gradebook";
-    const html = await teacher(`/teacher/gradebook?unit=1&course=${course}&classId=${classId}`);
-    report.gradebook = gradebookRows(html, students, classId);
+    report.gradebook = answer
+      ? checkpointRows(
+          await teacher(`/teacher/${course}/checkpoints?unit=1&classId=${classId}`),
+          students,
+          classId,
+        )
+      : gradebookRows(
+          await teacher(`/teacher/gradebook?unit=1&course=${course}&classId=${classId}`),
+          students,
+          classId,
+        );
     check(report.gradebook === report.students);
     report.passed = report.reloaded === report.students;
   } catch {
