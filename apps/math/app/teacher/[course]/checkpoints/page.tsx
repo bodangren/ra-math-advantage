@@ -9,6 +9,7 @@ import { coursePath } from "@/lib/courses/paths";
 import { getCourse } from "@/lib/courses/registry";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import type { CheckpointReport } from "@/convex/integrated";
+import { CheckpointHistory } from "./CheckpointHistory";
 import {
   TeacherRosterFilter,
   rosterFilter,
@@ -28,7 +29,7 @@ export default async function Checkpoints({
   searchParams,
 }: {
   params: CourseParams;
-  searchParams: Promise<RosterFilter & { unit?: string }>;
+  searchParams: Promise<RosterFilter & { unit?: string; studentId?: string }>;
 }) {
   const { courseKey } = await requireCourse("teacher", params, "/auth/login");
   if (courseKey !== "im1" && courseKey !== "im2") notFound();
@@ -38,6 +39,12 @@ export default async function Checkpoints({
   const unit = Number(search.unit ?? 1);
   if (!Number.isInteger(unit) || unit < 1 || unit > count) notFound();
   const page = coursePath("teacher", courseKey, "checkpoints");
+  const studentId = typeof search.studentId === "string" ? search.studentId.trim() : "";
+  const moduleLink = (number: number, id?: string) =>
+    rosterHref(
+      page + "?unit=" + number + (id ? "&studentId=" + encodeURIComponent(id) : ""),
+      filter,
+    );
   const reviews = courseKey === "im1" ? im1Reviews : im2Reviews;
   const assessments = coursePath("teacher", courseKey, "assessments");
   const scope = await teacherRosterScope(filter.classId);
@@ -46,10 +53,12 @@ export default async function Checkpoints({
       courseKey,
       ...scope,
       unitNumber: unit,
+      ...(studentId && { studentId }),
       ...filter,
       reportStart,
     }).catch(() => null),
   );
+  const selected = report?.rows.find((row) => row.studentId === studentId);
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-8">
       <Link
@@ -75,12 +84,18 @@ export default async function Checkpoints({
             key={number}
             aria-current={unit === number ? "page" : undefined}
             className="inline-flex min-h-11 min-w-11 items-center justify-center rounded border aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground"
-            href={rosterHref(page + "?unit=" + number, filter)}
+            href={moduleLink(number, studentId)}
+            prefetch={false}
           >
             {number}
           </Link>
         ))}
       </nav>
+      {studentId && (
+        <Link className="inline-flex min-h-11 items-center underline" href={moduleLink(unit)}>
+          Back to checkpoint results
+        </Link>
+      )}
       {!report ? (
         <p role="alert">Checkpoint results are unavailable. Refresh this page to try again.</p>
       ) : (
@@ -91,7 +106,19 @@ export default async function Checkpoints({
             page={page}
             unit={String(unit)}
           />
-          {!report.rows.length || !report.lessons.length ? (
+          {studentId ? (
+            selected?.history ? (
+              <CheckpointHistory
+                key={JSON.stringify([courseKey, unit, studentId])}
+                course={courseKey}
+                unit={unit}
+                student={selected}
+                lessons={report.lessons}
+              />
+            ) : (
+              <p role="alert">Checkpoint history is unavailable for this selection.</p>
+            )
+          ) : !report.rows.length || !report.lessons.length ? (
             <p>No results match this selection.</p>
           ) : (
             <div
@@ -154,7 +181,13 @@ export default async function Checkpoints({
                         scope="row"
                         className="sticky left-0 max-w-40 bg-card p-3 [overflow-wrap:anywhere]"
                       >
-                        {row.displayName}
+                        <Link
+                          className="inline-flex min-h-11 items-center text-primary underline"
+                          href={moduleLink(unit, row.studentId)}
+                          prefetch={false}
+                        >
+                          {row.displayName}
+                        </Link>
                         <span className="block font-normal">{row.username}</span>
                       </th>
                       {row.results.map((value, i) => (

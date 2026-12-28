@@ -1,0 +1,110 @@
+import { formatSchoolTime } from "@math-platform/app-shell/components";
+import { EvidenceRows } from "@math-platform/lesson-renderer/components";
+import type { CheckpointAttempt, CheckpointReport } from "@/convex/integrated";
+
+type Answers = CheckpointAttempt["step"];
+
+function outcome(answers: Answers) {
+  if (!answers.length) return "none";
+  if (answers.length === 1) return answers[0].correct ? "correct" : "hint";
+  return answers[1].correct ? "assisted" : "solution";
+}
+
+const iso = (at: number) => new Date(at).toISOString();
+const dates = (answers: Answers) => answers.map(({ at }) => iso(at)).join(",") || "-";
+
+function submitted(at: number) {
+  return <time dateTime={iso(at)}>{formatSchoolTime(at)}</time>;
+}
+
+export function CheckpointHistory({
+  course,
+  unit,
+  lessons,
+  student,
+}: {
+  course: "im1" | "im2";
+  unit: number;
+  lessons: CheckpointReport["lessons"];
+  student: CheckpointReport["rows"][number];
+}) {
+  const history = student.history ?? [];
+  const incomplete = history.length !== lessons.length || history.includes(null);
+  const im1 = course === "im1";
+  // The offline report counts checkpoints separately for each lesson. Guided answers stay on that row.
+  const rows = incomplete
+    ? []
+    : lessons.flatMap(({ number }, i) =>
+        history[i]!.map(({ at, result, step, retry }, j) => {
+          const cells = [course.toUpperCase(), iso(at), `module-${unit}-lesson-${number}`, j + 1];
+          if (!im1) cells.push(result === "correct" ? 1 : 0);
+          if (im1 || result !== "correct") cells.push(result, outcome(step), outcome(retry));
+          if (step.length) cells.push(dates(step), dates(retry));
+          return cells.join("\t");
+        }),
+      );
+  return (
+    <section className="space-y-4 [overflow-wrap:anywhere]" aria-labelledby="checkpoint-history">
+      <h2 id="checkpoint-history" className="text-xl font-semibold">
+        Checkpoint history · {student.displayName} ({student.username})
+      </h2>
+      <p>
+        This history shows course-wide work for this module. Attempts do not identify the class.
+      </p>
+      {incomplete && <p role="alert">This history is incomplete. You cannot export this module.</p>}
+      {lessons.map((lesson, i) => {
+        const attempts = history[i];
+        return (
+          <section key={lesson.id} className="space-y-2 rounded-xl border p-4">
+            <h3 className="font-semibold">
+              {unit}.{lesson.number} {lesson.title}
+            </h3>
+            {!!lesson.standards.length && <p>Lesson standards · {lesson.standards.join(", ")}</p>}
+            {!attempts ? (
+              <p>History unavailable.</p>
+            ) : !attempts.length ? (
+              <p>No attempts.</p>
+            ) : (
+              <ol className="divide-y">
+                {attempts.map(({ at, result, step, retry }, j) => (
+                  <li key={j} className="space-y-1 py-2">
+                    <p>
+                      Checkpoint {j + 1} ·{" "}
+                      {result === "correct" ? "Correct" : `Incorrect · ${result} check`} ·{" "}
+                      {submitted(at)}
+                    </p>
+                    {[step, retry].map((answers, stage) =>
+                      answers.map((answer, index) => (
+                        <p key={stage + "-" + index} className="pl-4 text-sm">
+                          {stage === 0 ? "Guided step" : "Guided retry"} ·{" "}
+                          {answer.correct ? "Correct" : "Incorrect"}
+                          {index === 1 && " after a hint"} · {submitted(answer.at)}
+                        </p>
+                      )),
+                    )}
+                  </li>
+                ))}
+              </ol>
+            )}
+          </section>
+        );
+      })}
+      {rows.length > 0 && (
+        <details className="space-y-3 rounded-xl border p-4">
+          <summary className="cursor-pointer py-2 font-semibold">Export this module</summary>
+          <p>
+            In Student progress, paste these rows into{" "}
+            {im1 ? "Review IM1 practice" : "Review IM2 checkpoints"}. Use rows for one student only.
+          </p>
+          <EvidenceRows
+            label={im1 ? "IM1 practice rows" : "IM2 checkpoint rows"}
+            value={rows.join("\n")}
+            rows={5}
+            copy
+            className="input-field block w-full select-all font-mono text-sm"
+          />
+        </details>
+      )}
+    </section>
+  );
+}
