@@ -943,3 +943,27 @@ Squarespace Domains II LLC is the registrar. The four nameservers use the `ns-cl
 The isolated build used the proposed site and parent domain with a synthetic Convex target. Its only route was the proposed hostname. Both public previews and `workers.dev` stayed off. The 44 tests, type check, formatting, lint, build, release check and project check passed. The local Worker preserved all 14 sign-in destinations and denied the signed-out report request. These checks do not verify an active Cloudflare zone or a live certificate.
 
 The commands and log directory match the preceding check for `apps/math`. Use log suffix 503 instead of 501. The test command was `npm run test --workspace=apps/math -- --maxWorkers=2 --testTimeout=60000 __tests__/setup/pilot-release.test.ts __tests__/scripts/classroom.test.ts __tests__/app/api/teacher/curriculum-review.test.ts`. All commands exited 0. No DNS record, nameserver or cloud service changed.
+
+### Local Pages test on 28 December
+
+The current release requires a [Worker custom domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) in an active Cloudflare zone. Daniel wants to use the existing site. [Cloudflare Pages](https://developers.cloudflare.com/pages/configuration/custom-domains/) supports a subdomain at an external DNS provider. A [service binding](https://developers.cloudflare.com/pages/functions/bindings/#service-bindings) lets the Pages site call the app Worker.
+
+**Local result.** The first test put the server bundle in Pages. Static files returned 404. A static route restored the files. The second build step still caused a browser error in the theme script. Keep the existing application bundle in the Worker.
+
+The next test ran the app Worker and a separate Pages site. The last run used an isolated Worker configuration with no routes. It kept `workers_dev` and `preview_urls` off. The Pages function accepted only the configured site origin. It sent the original request to the Worker through the service binding. The local origin used the loopback address. The app build used the proposed school address and a synthetic backend.
+
+| Check | Local result |
+|---|---|
+| Worker upload estimate from `wrangler deploy --dry-run` | 25,271.00 KiB before compression and 4,814.25 KiB after compression for the first build |
+| IM1 and IM2 prerequisites, IM3 lesson review and AP Precalculus prerequisites | Chrome showed the sign-in form at 390 pixels. Each return address retained its course and query fields. |
+| Browser checks | No script errors or failed resources. The site icon returned 200. |
+| Teacher report without sign-in | 401 |
+| Alternate site name, Worker script and configuration paths | 404 |
+
+The local test used Wrangler 4.116.0 and Chrome. Start the local Worker with the isolated configuration. Start Pages in a separate folder with `wrangler pages dev public --service MATH=integrated-math-3` and a site origin for the local port. Keep the Worker configuration outside the Pages folder and its parent configuration search. The final test used ports 18942 and 18944. The local files are in `/tmp/hs-review.HYJ8fm/bind513.p5G5er`. The command exited 0.
+
+**Proposed deployment.** Wait for Daniel to approve the change to the release plan. Check the new site and the private Worker as separate targets. Refuse any public Worker route. Reject the default Pages hostname and all preview hosts before forwarding a request. Register the exact math hostname in Pages before creating its DNS alias. Use only the assigned Pages target. Keep the main site, wildcard, mail records, DNS security settings and nameservers. To restore the current wildcard behavior, remove only the new math alias before disconnecting the Pages hostname.
+
+The test did not publish a site, verify a certificate, sign in to a live account or change DNS. The existing release check still requires a direct Worker route. The new production Convex deployment, school approval and live class checks remain open.
+
+**Verification.** In the isolated copy at `/tmp/hs-review.HYJ8fm/unified`, the workspace was `apps/math`. The commands `npm run format:check`, `npm run lint` and the 44-test command above exited 0. The logs are `../f513`, `../l513` and `../g513`. The app type check, build, release markers and project check used the preceding commands with log suffix 504. Each exited 0. The original direct Worker passed all 14 sign-in paths.

@@ -30,6 +30,11 @@ The [Worker custom domain](https://developers.cloudflare.com/workers/configurati
 The build checks the hostname format. It cannot confirm control of the domain.
 Do not deploy until the operator verifies the active zone and the approved hostname.
 
+The [local Pages test](./evidence.md#local-pages-test-on-28-december) used a separate site and a private Worker.
+This option would keep the current DNS provider. The release configuration does not yet support this option.
+Wait for a hosting decision before changing the configuration.
+Do not point the math alias at a Worker or at an unregistered Pages domain.
+
 ## Before the build
 
 1. Complete T7.1, T7.2 and T7.4. Keep artificial intelligence tutoring and demo accounts off.

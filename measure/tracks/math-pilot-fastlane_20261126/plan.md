@@ -234,6 +234,7 @@ The orchestrator runs all deployment and live smoke commands. Roles write config
     - Done when the custom URL serves the checked release with `workers.dev` and previews off. Record the version and marker result.
 - [~] Task: T4.4 — Select the custom domain (orchestrator; Green).
     - Daniel selected the existing `reading-advantage.com` domain. The isolated build passed with `math.reading-advantage.com`. The [DNS checks](./evidence.md#reading-advantage-subdomain-on-28-december) found a wildcard and no matching Cloudflare zone. Keep the current records until Daniel confirms the hosting method.
+    - [x] Check local Pages routing and the Worker upload size. See the [result](./evidence.md#local-pages-test-on-28-december). Keep the existing release rules until Daniel approves a change.
     - Select an existing zone in the Cloudflare account of `wrangler`.
     - Record the domain in `deploy-runbook.md`.
     - If no suitable zone exists, stop and report the options to the PM.
