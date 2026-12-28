@@ -67,6 +67,30 @@ function displayAnswer(partId: string, answer: unknown, graph: boolean): string 
   return "This answer cannot be displayed.";
 }
 
+function checkpointQuestion(data: SubmissionEvidence["submissionData"]) {
+  const { artifact, mode } = data ?? {};
+  if (
+    !artifact ||
+    typeof artifact !== "object" ||
+    !("stage" in artifact) ||
+    !("prompt" in artifact)
+  )
+    return null;
+  const { stage, prompt } = artifact;
+  if (typeof prompt !== "string" || !prompt.trim()) return null;
+  let label: string;
+  if (mode === "assessment" && stage === "checkpoint") label = "Checkpoint question";
+  else if (mode === "guided_practice" && stage === "step") label = "Guided step";
+  else if (mode === "guided_practice" && stage === "retry") label = "Guided retry";
+  else return null;
+  return (
+    <div className="space-y-1">
+      <h4 className="text-sm font-medium">{label}</h4>
+      <p>{prompt}</p>
+    </div>
+  );
+}
+
 function timeSpent(timing: unknown) {
   if (!timing || typeof timing !== "object" || !("activeMs" in timing)) return null;
   const { activeMs } = timing;
@@ -356,6 +380,8 @@ export function SubmissionReviewPanel({
       ) : (
         <div className="border rounded-lg p-4 space-y-4">
           <h3 className="font-medium text-foreground">{evidence.activityTitle}</h3>
+          {evidence.componentKey === "course-checkpoint" &&
+            checkpointQuestion(evidence.submissionData)}
           {evidence.componentKey === LESSON11_COMPONENT &&
             evidence.submissionData?.mode === "guided_practice" && (
               <p className="text-sm">

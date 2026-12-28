@@ -1,7 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
+import { practiceSubmissionEnvelopeSchema } from "@math-platform/practice-core";
 import { SubmissionReviewPanel } from "@/components/teacher/SubmissionReviewPanel";
 import { reviewChecks } from "@/lib/activities/lesson-review";
+import { gradeCheckpoint, type Stage } from "@/lib/courses/checkpoints";
 import type {
   SubmissionEvidence,
   DeterministicErrorSummary,
@@ -192,6 +194,96 @@ describe("SubmissionReviewPanel", () => {
       />,
     );
     expect(screen.getAllByText("Incorrect")).toHaveLength(3);
+  });
+
+  it("shows the saved ladder, ramp and cable questions with their own results", () => {
+    const initial = "20";
+    function panel(stage: Stage, attemptNumber: number) {
+      const response = stage === "checkpoint" ? initial : "12";
+      const { prompt, correct } = gradeCheckpoint(
+        "im2",
+        "module-4-lesson-6",
+        stage,
+        response,
+        initial,
+      );
+      const score = Number(correct);
+      const submissionData = practiceSubmissionEnvelopeSchema.parse({
+        ...mockSubmissionData,
+        status: "graded",
+        mode: stage === "checkpoint" ? "assessment" : "guided_practice",
+        attemptNumber,
+        answers: { response },
+        parts: [
+          {
+            partId: "response",
+            rawAnswer: response,
+            isCorrect: correct,
+            score,
+            maxScore: 1,
+            hintsUsed: 0,
+          },
+        ],
+        artifact: {
+          stage,
+          prompt,
+          initial,
+          next: stage === "checkpoint" ? "step" : "retry",
+          hint: stage === "retry",
+        },
+      });
+      const evidence = {
+        ...mockPracticeEvidence,
+        componentKey: "course-checkpoint",
+        activityTitle: "Trigonometry checkpoint",
+        attemptNumber,
+        score,
+        maxScore: 1,
+        submissionData,
+      };
+      return <SubmissionReviewPanel evidence={evidence} errorSummary={null} isOpen />;
+    }
+    const view = render(panel("checkpoint", 1));
+    expect(screen.getByText("Checkpoint question")).toBeVisible();
+    expect(screen.getByText(/A 10 m ladder/)).toBeVisible();
+    expect(screen.getByText("Score: 0/1")).toBeVisible();
+
+    view.rerender(panel("step", 2));
+    expect(screen.getByText("Guided step")).toBeVisible();
+    expect(screen.getByText(/A ramp has length 28 m/)).toBeVisible();
+    expect(screen.queryByText(/A 10 m ladder/)).toBeNull();
+    expect(screen.getByText("12")).toBeVisible();
+    expect(screen.getByText("Correct")).toBeVisible();
+    expect(screen.queryByText(/Score:/)).toBeNull();
+
+    view.rerender(panel("retry", 3));
+    expect(screen.getByText("Guided retry")).toBeVisible();
+    expect(screen.getByText(/A straight cable runs/)).toBeVisible();
+    expect(screen.queryByText(/A ramp has length 28 m/)).toBeNull();
+    expect(screen.getByText("12")).toBeVisible();
+    expect(screen.getByText("Incorrect")).toBeVisible();
+    expect(screen.getByText(/does not change the checkpoint score/)).toBeVisible();
+    expect(screen.queryByText(/Score:/)).toBeNull();
+  });
+
+  it.each([
+    undefined,
+    { stage: "step" },
+    { prompt: "Unverified question" },
+    { stage: "checkpoint", prompt: "Unverified question" },
+    { stage: "retry", prompt: { value: "Unverified question" } },
+  ])("keeps older guided answers visible without guessing a question for %j", (artifact) => {
+    const evidence = {
+      ...mockPracticeEvidence,
+      componentKey: "course-checkpoint",
+      submissionData: { ...mockSubmissionData, mode: "guided_practice", artifact },
+    };
+    render(<SubmissionReviewPanel evidence={evidence} errorSummary={null} isOpen />);
+    expect(screen.getByText("2x + 1")).toBeVisible();
+    expect(screen.getByText(/does not change the checkpoint score/)).toBeVisible();
+    expect(
+      screen.queryByText(/Unverified question|Guided step|Guided retry|Checkpoint question|Score:/),
+    ).toBeNull();
   });
 
   it.each([
