@@ -1260,3 +1260,81 @@ The [operator functions](../../../apps/math/convex/studentData.ts) cover work ac
 Four offline browser tests passed with synthetic input. They checked the 12 Integrated Math test areas, the dates of evidence, the same temporary key across courses and separate clearing of student and group tabs. Clearing one tab left the other open with its own entries. No school test results were used. The report does not send these entries to the app.
 
 The note fit on one page on both A4 and US Letter paper in an offline print check with 11-point text and 16 mm margins. No production student export or deletion ran.
+
+### School domain and sign-in on 28 December
+
+The owner completed the domain verification. The operator used the existing Squarespace account to add only the `hsmath` CNAME. The alias points to `ra-hsmath.pages.dev` with a four-hour lifetime. All four authoritative servers and the public resolver returned the new alias. The existing wildcard still points to `www.reading-advantage.com`. Cloudflare confirmed the certificate. The [school sign-in page](https://hsmath.reading-advantage.com/auth/login) returned HTTP 200. Chrome displayed both fields and the sign-in button.
+
+The first live IM3 run `my6wdax7` stopped at teacher sign-in with HTTP 500. It created no class or student. The private diagnostic tests failed four cases at `925706fd7`. The route at `ba3101c50` records only fixed operation names. The test run passed 99 tests. The type check after the build found 14 navigation errors. The build treated the Pages configuration directory as a second router. Moving the files to `cloudflare-pages` fixed the error at `5b63592d4`. All 100 tests in 12 suites passed. The clean build passed the type check, both server marker checks and the Worker dry run. The diagnostic Worker version `bcd45cfe-1b55-44ff-a4df-d1fab69d9b7e` reported an iteration limit at password verification.
+
+The existing password checks require 120,000 iterations. Release `da62dcca8` runs the same functions in two private school actions. The Worker still checks access and issues sessions. It validates the full batch before it requests account creation. No algorithm, iteration count, stored credential or database schema changed. The other apps keep their existing defaults.
+
+The isolated copy used the locked dependencies. The seven test files at `b431658f8` reported two missing modules, 16 failures and 28 passes. The corrected version passed 153 tests in 17 school suites and 69 tests in five shared authentication suites. Root formatting and lint passed before each commit. Both workspace type checks passed. The logs in `/tmp/hs-review.HYJ8fm` are `f630`, `l630`, `r630`, `f631`, `l631`, `t631`, `u631` and `ts631`.
+
+Before the update, the named Sydney deployment contained 299 lessons, one profile, no classes and no enrollments. Both Lesson 1.1 example activities existed. This code update requires no seed or data change. If a check fails, stop the class test. Follow the [recovery instructions](./deploy-runbook.md). Keep the data and the school target. The earlier Worker cannot complete sign-in.
+
+### Live IM3 on 28 December
+
+The operator verified release `da62dcca86e9fd1dbcc0fdfe49f8d580dbe4d5ae` on [the school site](https://hsmath.reading-advantage.com/auth/login). The clean build, type check, both server markers and Worker dry run passed. See `b632.log`, `ts632` and `w632.log` in the same log directory. The Sydney deployment accepted the actions. The operator confirmed removal of the temporary key. No seed ran.
+
+The private Worker version is `709bfb82-e00b-4216-94fc-d47ae1ec32c0`. The upload was 4,831.12 KiB after compression. Startup took 50 ms. Pages deployment `f292101a-531c-495f-b117-303570649535` reported the release commit and the correct service binding. The custom hostname, verification and certificate were active. Both alternate addresses returned 404. The Worker had no public subdomain or preview.
+
+The operator used Node on this Mac with the direct connection. No Hong Kong route was available. All accounts were synthetic. The [class script](../../../apps/math/scripts/pilot/classroom.mjs) created each class and used the same network for all students. The 95th percentile measures the save request. It excludes login, phase completion and reload.
+
+| IM3 run | Signed in, saved, reloaded and shown in gradebook | 95th percentile | HTTP 429 | Provider limits |
+| --- | --- | --- | --- | --- |
+| `my6x3pwj` | 1 of 1 | 459 ms | 0 | 0 |
+| `my6x4527` | 40 of 40 | 1,302 ms | 0 | 0 |
+| `my6x5nq3` | 1 of 1 | 450 ms | 0 | 0 |
+
+**Stage A operator sign-off, 28 December.** The last run used additional checks in memory. The teacher assigned Lesson 1.1. The student saw the assignment. The student and teacher saw the same three practice answers, time and 3/3 result. The student finished phases 1 through 5. The guided graph scored 7/7. The independent graph scored 8/8. The student reloaded all eight saved answers and their results. The teacher saw both scores for attempt 1. The gradebook showed In Progress.
+
+The teacher reset the synthetic password. The student signed in, changed the password and signed in again. Two additional students joined through one bulk request. Both signed in and opened the lesson. No request failed. T8.2 and T8.3 cover the data procedure. This run passed the IM3 teacher test. The later capacity check found a [Worker limit](#worker-capacity-on-28-december). Real records still require the school decision in T8.3a.
+
+### Worker capacity on 28 December
+
+The AP Precalculus check `my6x7c3s` passed with one student. The teacher assigned Topic 1.1. The student saw it, saved a written response in 515 ms and reloaded the same work. The teacher saw the result and reset the password. The student signed in again.
+
+The AP run `my6x822l` signed in all 40 students. Twelve lesson opens returned HTTP 500. All 28 submitted responses saved. Their 95th percentile was 625 ms. Ten reloads returned HTTP 500. The gradebook showed 28 saved results. The IM3 follow-up `my6xcn8r` saved and reloaded one response. Its gradebook request returned HTTP 500. Neither run passed. No HTTP 429 occurred.
+
+The Sydney logs showed 68 successful AP lesson queries and 28 successful saves. A separate check opened one synthetic lesson 40 times. Fourteen reads returned HTTP 500. The Worker trace captured 11 `exceededCpu` outcomes. Pages reported a Worker exception. The script did not identify this response as a provider limit. Do not treat the zero counter as proof of capacity.
+
+The teacher gave the first AP response 1/4 for the completed part. The first grade reload returned HTTP 500. A separate read verified the saved score and feedback in both views without a second grade submission. The Cloudflare dashboard showed Workers Free with a 10 ms CPU limit. Resolve this limit before the class release.
+
+IM1 run `my6xfrbx` and IM2 run `my6xgq3o` stopped during assignment with HTTP 500. Neither created a student. A separate check made six read requests to the three Integrated Math teacher pages. Four succeeded. The IM2 assignment page and the IM3 gradebook returned HTTP 500. The trace reported four successful invocations and two CPU limit errors. The first IM3 result above applies only to that run. Keep the class release open.
+
+### Common Core evidence on 28 December
+
+Three reviewers checked all 187 proposed Common Core links in the Mastery Advantage review sheet at `measure/tracks/hs_curriculum_coherence_20261215/standards-for-review.csv`. The sheet includes 16 IM1, 48 IM2, 57 IM3 and 66 AP Precalculus rows. The reviewers checked the task and the named standard. The IM1 and IM2 review used selected worksheet items. It did not verify every diagram. The IM3 review checked 62 independent exercises. The AP review compared 62 authored sections with the seed. It located 50 cited problems and their keys.
+
+| Lesson | What the teacher can count |
+| --- | --- |
+| IM1 9.5 | Items 12, 16a and 23a require a histogram and a description. Check the drawing separately. |
+| IM2 8.1 | In relation R, input 0 has two outputs. In S, two inputs share an output. Check the function rule before asking if the function is one-to-one. |
+| IM3 8.5 | The normal approximation checks an estimate. Use the simulation task before recording evidence of the simulation method. |
+| AP Precalculus 4.12 | Problem 1 checks a stretch and an area factor of 2. Problem 2 checks reflection across the line y = x. |
+
+The operator also compared the 22 draft exception proposals with the candidate. No standard edge connected those tasks to a standard. The IM1 Lesson 13.5 worksheet asks for classification in Items 6–8. Item 22 asks for a definition. Mastery Advantage commit `d999e1a` corrected the source. For IM1 Lesson 1.1, [5.OA.A.2](https://www.thecorestandards.org/Math/Content/5/OA/A/2/) covers the writing of numerical expressions. Require the written expression for that evidence. The answer 47 alone cannot show the grouping or an exponent.
+
+Mastery Advantage commit `db93f2d` corrected 31 draft explanations. All 187 reasons matched across the graph, crosswalk and review sheet. The 106 course tests passed twice. The structure check passed for 2,998 nodes and 7,135 edges. The corrections changed no credit, prerequisite or approval. The school still needs a curriculum decision before it can use the candidate for placement.
+
+### P4 live release verification on 28 December
+
+The phase starts after `d1396923f`. The [school site](https://hsmath.reading-advantage.com/auth/login) serves the [tested IM3 release](#live-im3-on-28-december). The school uses Sydney. The first teacher and student completed the sign-in and saved score checks. The release does not yet meet the later class capacity requirement. Daniel approved Workers Paid at $5 per month plus applicable usage. The checkout required the owner to enter billing details. Confirm activation before deploying a new version.
+
+**Local checks.** The clean copies used Node 24 and the locked dependencies. The baseline came from the accepted P1 logs at `p1-96aa23b87`, the S4 logs and a repeat of D2 at `db7b4bb30`. The comparison included `apps/math`, `apps/integrated-math-1`, `apps/integrated-math-2`, `apps/pre-calculus` and these ten packages. They were `core-auth`, `core-convex`, `rate-limiter`, `lesson-renderer`, `activity-components`, `math-content`, `knowledge-space-core`, `knowledge-space-practice`, `practice-core` and `app-shell`.
+
+The additional D2 results are in `/tmp/hs-review.HYJ8fm/baselines631` and `baselines633`. All four added packages passed all four commands. The earlier IM1 and AP apps had 54 and 52 test failures respectively. The earlier AP type check failed. The IM2 test needed local pipe access. Its permitted repeat passed all 362 tests. The comparator used the repeat. It did not allow the pipe error.
+
+From the repository root, set `CI=true`, `GATES_IM3_BASE=measure/runs/math-pilot-fastlane_20261126/gates/p1-96aa23b87` and `GATES_WORKSPACES` to the named workspace paths. Run `bash measure/tracks/math-pilot-fastlane_20261126/gates.sh <gate> green`. The logs below use the path `measure/runs/math-pilot-fastlane_20261126/gates/green/` inside the specified copy.
+
+| Copy under `/tmp/hs-review.HYJ8fm` | Gate and log | Result |
+| --- | --- | --- |
+| `live-gates.Mvop1sw0` at `da62dcca8` | `lint/run.EYJjIE28` | Exit 0 in all 14 workspaces. |
+| Same | `checks-all/run.FBSzCAHP` | Formatting, type checks and builds passed. Exit 0. |
+| Same | `test/run.iblhquyM` | Exit 1. The IM2 fixture omitted the shared course paths. The other 13 workspaces passed. |
+| `im2-gates.apz0B5iQ` at `a226c1f5d` | `test/run.MoV33X9R` | Exit 0. The required unified app and the corrected IM2 workspace passed. |
+
+The unified suite passed 20,772 tests in 1,124 files on both runs. It skipped six tests. The corrected IM2 fixture uses the real command and its imports. It leaves the original files intact. All 1,052 IM2 tests passed in 81 files. Five separate extractor tests passed. The IM2 lint, type check and build passed again. The logs are `im2g642`, `extr642` and `guard-*-644`.
+
+The builds regenerated local route declarations. A test copy also rewrote the route list. The operator excluded these generated changes. The clean copy at `a226c1f5d` had no generated changes. The architecture check verified five files. The doctor passed all checks in both copies.

@@ -227,24 +227,32 @@ The orchestrator runs all deployment and live smoke commands. Roles write config
     - Check the RSC build markers before the backend deploy. Set the actual production URL in the Worker config before the Worker deploy.
     - [x] The [Sydney release](./evidence.md#sydney-release-on-28-december) has 299 lessons and topics. All 388 current IM3 assignments matched. The account tables were empty after the seed.
     - [x] Check [published practice](./evidence.md#published-practice-on-28-december) in Sydney. All 3,475 phases have content. The 388 assigned IM3 exercises and 88 practice exercises link to the correct phases.
-    - [x] The [first synthetic teacher](./evidence.md#first-synthetic-teacher-on-28-december) is the only active account. The operator removed all three setup settings. The live sign-in test stays in T4.5.
+    - [x] The [first synthetic teacher](./evidence.md#first-synthetic-teacher-on-28-december) was the only active account before the rehearsals. The operator removed all three setup settings.
     - Done when production `public:getCurriculum` returns 52 IM3 lessons and the default demo account does not exist.
-- [~] Task: T4.3 — Deploy the unified math Worker (orchestrator; Green).
+- [x] Task: T4.3 — Deploy the unified math Worker (orchestrator; Green). `5b63592d4`
     - Use a checked master build at `472fd719` or later.
     - Find the RSC server chunk per D13 in `prod-deploy-pipeline_20261114/spec.md`.
     - Require both fixed markers before a deploy command. Stop if a marker is missing.
     - [x] Deploy `ra-hsmath-app` and bind the Pages site `ra-hsmath`. Verify both alternate addresses return 404. `9a6dd4e02`
-    - [~] Cloudflare registered the hostname. Check for an existing record. Add only the school alias. Verify the authoritative DNS response, certificate and sign-in path.
+    - [x] Cloudflare confirmed the hostname and certificate. Chrome loaded the sign-in form. The alias and release checks passed.
+    - [x] The owner completed verification. The custom records had no explicit `hsmath` entry before setup.
+    - [x] The four authoritative servers returned `ra-hsmath.pages.dev` for the new alias. The wildcard still points to `www.reading-advantage.com`.
+    - [x] The `pages` folder enabled the Pages Router in the generated types. The move to `cloudflare-pages` fixed the type check after the build. `5b63592d4`
     - Done when the custom URL serves the checked release with `workers.dev` and previews off. Record the version and marker result.
 - [x] Task: T4.4 — Daniel selected `hsmath.reading-advantage.com` with the existing DNS provider. Use Cloudflare Pages and a private Worker.
     - The [local test](./evidence.md#local-pages-test-on-28-december) verified the design. Register the hostname in Pages before adding its alias. Keep the wildcard, main site, mail and nameservers unchanged.
 - [x] Task: T4.4a — Daniel selected an existing domain. No purchase is needed.
-- [ ] Task: T4.5 — Run the first live smoke test (orchestrator; Green).
+- [x] Task: T4.5 — Run the first live smoke test (orchestrator; Green). `da62dcca8`
+    - [x] Identify the failed operation without logging input, account values or exceptions. The live Worker reported the iteration limit. Red `925706fd7`, Green `ba3101c50`.
+    - [x] Keep the existing 120,000 iterations. Red `b431658f8`. Green `da62dcca8`. Run the existing password operations on the private school backend for sign-in, account creation, changes and resets. Check single and bulk enrollment. Preserve the existing access checks and session requirements.
+    - [x] The [live student and teacher views](./evidence.md#live-im3-on-28-december) showed the same practice answers. The teacher saw 7/7 for guided work and 8/8 for independent work. The gradebook showed In Progress.
     - Sign in as a synthetic student. Complete a phase of Lesson 1-1.
     - Reload the lesson. Check the teacher gradebook against the saved result.
     - Done when the student and teacher see the same result after reload on the custom URL. Record the proof in `evidence.md`.
 
 ### Local migration for all four courses
+
+- [x] Restore the shared course paths for the isolated IM2 inventory test. The command refused both IM2 and all-course extraction. `a226c1f5d`
 
 The user requested the full migration on 28 December. Prepare and verify all four imports locally in parallel. Retain the earlier apps. Keep the production stages in order.
 
@@ -291,6 +299,8 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 - [x] Preserve the return to AP practice after sign-in. Check the lesson and the separate prerequisite page. Keep the IM3 review step after sign-in. Reject unrelated or incomplete return values. `370cc21ef`
 
 ### Direct entry and correction in the unified app
+
+- [x] Check the [draft Common Core links](./evidence.md#common-core-evidence-on-28-december) against the unified lesson tasks. Mastery Advantage commits `d999e1a` and `db93f2d` correct the evidence. Keep draft decisions out of student results.
 
 - [x] Add IM3 Lesson 7.4 item 12 and Lesson 9.4 items 13 and 16 as optional scored graphs. Keep the required phases and saved answers. Check the student and teacher records. `dd2ed0d9a`
 - [x] Show the latest missed fields for each saved prerequisite step in all four courses. Open the matching question from My skills and prerequisite practice. Keep corrections separate from mastery. `5239f419c`
@@ -406,7 +416,7 @@ Keep `apps/pre-calculus` intact. Do not apply its old app removal or cloud clean
     - Extend the existing glossary page course filter and lesson matching.
     - Update the review file and send its path to the PM.
     - Done when the page and lesson lookup tests work for both courses and the review file matches both term inventories.
-- [ ] Task: T5.8 — Deploy Stage B on the same URL (orchestrator; Green).
+- [~] Task: T5.8 — Deploy Stage B on the same URL (orchestrator; Green).
     - Verify the Stage A data before schema deployment. Record the recovery procedure and preserve the data during the update.
     - Check the new RSC build markers. Deploy the schema and seed Precalculus in the same production backend.
     - Deploy the unified Worker with the build commit tag on the existing custom domain.
@@ -459,7 +469,7 @@ Complete T7.1 through T7.4 for Stage A. T7.5 closes the remaining Precalculus wo
     - Add an operator script or internal mutation for the first teacher. Read the password from an environment variable.
     - Done when a test proves `seedAll` creates no demo account by default. Test the explicit demo switch and the operator creation path.
     - The orchestrator executes the operator path during T4.2. Never record a password.
-- [~] Task: T7.2 — Remove blocked external font and video dependencies (Green).
+- [x] Task: T7.2 — Remove blocked external font and video dependencies from the unified app (Green). `ff3bcca9a`
     - [x] The unified app passed the local network checks at `ff3bcca9a`. The Business Math session owns the separate font import.
     - Remove the Google Fonts imports in every `apps/*/app/globals.css`.
     - Use local font files in `public/` or a local system font stack with the same look.
@@ -492,6 +502,8 @@ Complete T8.1 through T8.4 for Stage A. Complete T8.5 through T8.7 after P5.
 - [x] Restore the IM3 text fallback for an approved skill with incomplete lesson data. Block links to other courses. `ff3bcca9a`
 - [x] Read the ordered course index in batches. `21d84487e` Check next-lesson suggestions under class load.
 - [~] Task: T8.1 — Measure class load (Green; orchestrator runs the script).
+    - [x] IM3 passed the live run with 40 students. The 95th percentile was 1,302 ms.
+    - [~] IM1 and IM2 stopped during assignment. Repeat the class runs after the Worker can serve both teacher pages.
     - All [four local classes](./evidence.md#four-local-classes-on-28-december) passed. Repeat on the school domain and record the route.
     - Write a script in `apps/math/scripts/pilot/` with Node `fetch`. Add no dependency.
     - Use 40 synthetic students on one network. Sign in, answer, and reload on the live URL.
@@ -512,11 +524,14 @@ Complete T8.1 through T8.4 for Stage A. Complete T8.5 through T8.7 after P5.
     - Attribute the school terms to Daniel. Mark terms that Daniel has not supplied as pending.
     - Done when the note contains each required item and distinguishes verified facts from pending school terms.
 - [b] Task: T8.3a — Approve the school privacy terms. Done when Daniel supplies the school terms, retention rule, and approval for real records. deferred:daniel
-- [ ] Task: T8.4 — Teacher-ready live URL (IM3) (orchestrator; Stage A milestone).
+- [x] Task: T8.4 — Teacher-ready live URL (IM3) (orchestrator; Stage A milestone). [Signed check](./evidence.md#live-im3-on-28-december) at `da62dcca8`.
     - Verify the Stage A teacher rehearsal with synthetic data on the checked release. Include class creation, enrollment, assignment, grading, reload, and password reset.
     - Verify the IM3 capacity and data evidence from T8.1 through T8.3.
     - Done when the orchestrator signs the rehearsal checklist and records the teacher-ready IM3 URL and build commit. Report the URL to the PM.
 - [~] Task: T8.5 — Verify class capacity for Precalculus (Green; orchestrator runs the script).
+    - [x] The teacher and student saw the same grade and feedback on the saved AP response.
+    - [~] Daniel approved Workers Paid. Verify the account after billing setup. Deploy a new Worker version and repeat all four class tests.
+    - [~] Resolve the [Worker CPU limit](./evidence.md#worker-capacity-on-28-december) before recording class capacity. Repeat the full run on the verified version.
     - Repeat T8.1 for `precalc` on the live Stage B release. Include a separate IM3 smoke check.
     - Use the Hong Kong route if available. Otherwise record the direct route.
     - Done when the gradebook displays each saved result for the synthetic class with no limit error. Record p95 and route.
@@ -524,7 +539,7 @@ Complete T8.1 through T8.4 for Stage A. Complete T8.5 through T8.7 after P5.
     - Include the imported Precalculus tables and shared records in the export and deletion paths.
     - Update the data note to cover both courses.
     - Done when the synthetic export and deletion tests cover both courses without loss of other students' records.
-- [ ] Task: T8.7 — Both courses live (orchestrator; Stage B milestone).
+- [~] Task: T8.7 — Both courses live (orchestrator; Stage B milestone).
     - Verify the P5 release, P6 and P7 reviews and checkpoints, and the P8 capacity and data evidence.
     - Run the synthetic teacher and student rehearsal in both courses on the checked release.
     - Done when both course flows pass on the same live URL. Record the build commit and report the URL to the PM.

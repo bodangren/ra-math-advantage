@@ -15,7 +15,7 @@ Keep credentials out of commands, files and logs.
 | Production Convex deployment | [school](https://dashboard.convex.dev/d/reliable-bullfrog-377) in Sydney, `aws-ap-southeast-2` |
 | School site | `https://hsmath.reading-advantage.com` |
 | DNS alias | `hsmath` CNAME `ra-hsmath.pages.dev` |
-| Checked commit and Worker version | [9a6dd4e02 and active versions](./evidence.md#sydney-release-on-28-december) |
+| Checked commit and Worker version | [da62dcca8 and active versions](./evidence.md#live-im3-on-28-december) |
 
 The Worker has no public route. Keep `workers.dev` and preview URLs off.
 Use the [Pages service binding](https://developers.cloudflare.com/pages/functions/bindings/#service-bindings) named `MATH`.
@@ -179,7 +179,8 @@ Verify the binding and the 404 response at the default and preview addresses.
 )
 ```
 
-Confirm that [Pages lists the custom hostname](https://developers.cloudflare.com/pages/configuration/custom-domains/#add-a-custom-subdomain) before adding the alias.
+The school alias is active. Skip DNS setup on subsequent releases.
+For initial setup, confirm that [Pages lists the custom hostname](https://developers.cloudflare.com/pages/configuration/custom-domains/#add-a-custom-subdomain) before adding the alias.
 At the existing DNS provider, add only the `hsmath` alias in the table above. Stop if an explicit record conflicts.
 Check for an active certificate and the school sign-in page. Record both deployment identifiers.
 Sign in as the first teacher. Open Classes. Use a synthetic student for the first lesson.
@@ -191,6 +192,8 @@ Record the result. Repeat the checks for each release. Use the same backend and 
 Run the checks separately for `im1`, `im2`, `im3` and `precalc` on the checked release.
 Use one network. Record the network route. Each run adds a class and synthetic accounts.
 Use a dedicated synthetic teacher with access to the course. Do not use a school roster.
+
+Check the [Worker CPU limit](https://developers.cloudflare.com/workers/platform/limits/#cpu-time) for the deployed version. If the account plan changes, deploy a new version. A Pages HTTP 500 response can hide a Worker resource limit. Check the Worker outcome before you interpret the limit count. Record aggregate counts only.
 
 1. Set `PILOT_ORIGIN` to the verified HTTPS origin without a trailing slash. Set `PILOT_COURSE` to the course key.
 2. Use a new `PILOT_RUN_ID` of 5 to 10 lowercase letters or digits. Set `PILOT_SIZE` to `1` for the first run. Use `40` for the class run.
