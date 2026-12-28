@@ -1627,11 +1627,13 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
 
 Use the [28 December review](../../reports/complete-review-bus-math-2026-12-28.md) and each independent check. Keep the 61 source identifiers. Fix duplicate findings together. Limit changes to Business Math. Use synthetic accounts. Keep the existing release and curriculum approval requirements.
 
+The report contains one critical, nine high, 32 medium and 19 low findings. The local Worker accepts the existing iteration count. Only a deployed Worker can confirm the production result. Keep Convex Auth v2 on its existing track.
+
 - [~] B2-auth-01. Move the existing password operations to private Convex Node actions. Keep current accounts and the iteration count. Test sign-in, changes, resets and batches of 100. Verify a normal account on a deployed Worker before release.
-- [ ] B2-auth-02, C3-19, B2-auth-03. Remove public demo credentials. Restrict demo seeds before enabling first teacher setup. Test a clean database, publication and student creation.
+- [~] B2-auth-02, C3-19, B2-auth-03. Remove public demo credentials. Restrict demo seeds before enabling first teacher setup. Test a clean database, publication and student creation.
 - [ ] B2-auth-04, B2-auth-05, B2-auth-10, B2-auth-11 and the login part of B3-13. Isolate sign-in limits by account. Clear failures on teacher reset. Retire old sessions and handle inactive accounts and service errors separately.
-- [ ] B5-02, C2-06. Identify numeric and percent questions without sending answers. Preserve prior scores and attempt limits.
-- [ ] C2-01 with B5-01 and C2-02 with B5-04. Check writing, formatted amounts, dependent formulas and saved evidence. Keep formula controls.
+- [~] B5-02, C2-06. Identify numeric and percent questions without sending answers. Preserve prior scores and attempt limits.
+- [~] C2-01 with B5-01 and C2-02 with B5-04. Check writing, formatted amounts, dependent formulas and saved evidence. Keep formula controls.
 - [ ] C2-03, B4-07, C2-16. Protect unsaved work during phase and page changes. Recover only the current student's answers. Do not consume attempts for drafts.
 - [ ] C2-04, C2-05, C2-12, B4-08 with C2-07, B4-16, C2-08 to C2-11 and C2-13. Check phones, keyboard access, feedback and retry behavior. Keep the grading rules.
 - [ ] B3-04 and B3-11. Prevent changes to published keys in place. Before any production update, verify a backup on an isolated deployment. Compare accounts, enrollments, submissions, progress and grades. B3-05 stays with the deployment owner.
