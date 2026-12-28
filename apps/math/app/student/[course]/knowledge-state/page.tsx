@@ -88,6 +88,8 @@ function SkillList({ title, items, empty }: { title: string; items: ReadySkill[]
   );
 }
 
+export const metadata = { title: "My skills" };
+
 export default async function StudentKnowledgeStatePage({ params }: { params: CourseParams }) {
   const { course } = await params;
   const studentSkillsPath = isCourseKey(course)

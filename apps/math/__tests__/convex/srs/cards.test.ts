@@ -5,6 +5,7 @@ import {
   getCardHandler,
   getCardsByStudentHandler,
   getCardByStudentAndFamilyHandler,
+  findCardByStudentAndVariant,
 } from "@/convex/srs/cards";
 import type { Id } from "@/convex/_generated/dataModel";
 
@@ -704,4 +705,47 @@ describe("updatedAt consistency (caller-provided timestamp)", () => {
     const replaced = mockReplace.mock.calls[0][1];
     expect(replaced.updatedAt).toBe(expectedMs);
   });
+});
+
+describe("findCardByStudentAndVariant", () => {
+  it.each(["legacyProblemFamilyId", "problemFamilyId"])(
+    "finds each student's own old card when students share a %s",
+    async (field) => {
+      const rows = ["student-1", "student-2"].map((studentId) => ({
+        _id: "card-" + studentId,
+        studentId,
+        [field]: "shared-family",
+      })) as Record<string, unknown>[];
+      const db = {
+        query: () => ({
+          withIndex: (_name: string, apply: (q: unknown) => void) => {
+            let selected = rows;
+            const q = {
+              eq(key: string, value: unknown) {
+                selected = selected.filter((row) => row[key] === value);
+                return q;
+              },
+            };
+            apply(q);
+            return { first: async () => selected[0] ?? null, collect: async () => selected };
+          },
+        }),
+      };
+      for (const studentId of ["student-1", "student-2"])
+        expect(
+          await findCardByStudentAndVariant(
+            { db } as never,
+            studentId as Id<"profiles">,
+            "shared-family",
+          ),
+        ).toMatchObject({ _id: "card-" + studentId });
+      expect(
+        await findCardByStudentAndVariant(
+          { db } as never,
+          "student-3" as Id<"profiles">,
+          "shared-family",
+        ),
+      ).toBeNull();
+    },
+  );
 });

@@ -676,6 +676,8 @@ export default defineSchema({
     name: v.string(),
     description: v.optional(v.string()),
     academicYear: v.optional(v.string()),
+    // The class starts at this module or unit. No value means the first one.
+    startUnit: v.optional(v.number()),
     archived: v.boolean(),
     metadata: v.optional(v.record(v.string(), v.any())),
     createdAt: v.number(),

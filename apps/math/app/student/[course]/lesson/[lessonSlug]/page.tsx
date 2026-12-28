@@ -1,3 +1,4 @@
+import { lessonPageTitle } from "@/lib/student/page-title";
 import { practiceOrigin } from "@/lib/precalc/practice/dashboard-checks";
 import {
   referenceAnglePair,
@@ -5,6 +6,7 @@ import {
   studentPrerequisitePath,
 } from "@/lib/courses/prerequisites";
 import { isCourseKey } from "@/lib/courses/registry";
+import { LessonDraftOwner } from "@/components/precalc/course/LessonResponse";
 import { IntegratedLesson } from "@/components/courses/IntegratedLesson";
 import { coursePath } from "@/lib/courses/paths";
 import { resolveRoleModel } from "@math-platform/ai-tutoring";
@@ -46,6 +48,11 @@ interface PageProps {
   searchParams?: Promise<{ review?: string | string[]; exercise?: string | string[] }>;
 }
 
+export async function generateMetadata({ params }: { params: PageProps["params"] }) {
+  const { course, lessonSlug } = await params;
+  return { title: lessonPageTitle(course, lessonSlug) };
+}
+
 /**
  * Renders an individual lesson page with its phase-based progression,
  * fetching lesson data and phase sections from the server.
@@ -76,12 +83,14 @@ export default async function StudentLessonPage({ params, searchParams }: PagePr
   if (courseKey === "precalc") {
     const { default: PrecalcLesson } = await import("@/components/precalc/Lesson");
     return (
-      <PrecalcLesson
-        lessonSlug={lessonSlug}
-        learnerId={claims.sub}
-        exercise={exercise}
-        savedPracticeBase={savedPracticeBase}
-      />
+      <LessonDraftOwner learnerId={claims.sub}>
+        <PrecalcLesson
+          lessonSlug={lessonSlug}
+          learnerId={claims.sub}
+          exercise={exercise}
+          savedPracticeBase={savedPracticeBase}
+        />
+      </LessonDraftOwner>
     );
   }
   if (courseKey === "im1" || courseKey === "im2")

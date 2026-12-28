@@ -10,13 +10,20 @@
 @source "../../../packages/practice-test-engine/src";
 @source "../../../packages/study-hub-core/src";
 
+/* font-sans, font-serif and font-mono use the course fonts. */
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-display);
+  --font-mono: var(--font-mono-num);
+}
+
 @layer base {
   :root {
     --radius: 0.5rem;
-    /* Font families */
-    --font-display: "Lora", Georgia, "Times New Roman", serif;
+    /* Font families. The fallback fonts have clear digits: a Georgia 1 looks like the letter I. */
+    --font-display: "Lora", Charter, Cambria, "Noto Serif", "Times New Roman", serif;
     --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
-    --font-mono-num: "Fira Code", "Courier New", monospace;
+    --font-mono-num: "Fira Code", ui-monospace, Menlo, Consolas, monospace;
 
     /* Integrated Math 3 Theme — warm academic orange */
     --background: 0.985 0.003 75; /* barely warm white */
@@ -36,7 +43,7 @@
     --destructive: 0.55 0.22 15;
     --destructive-foreground: 0.98 0.003 250;
     --border: 0.87 0.01 70;
-    --input: 0.92 0.008 70;
+    --input: 0.62 0.012 70; /* field outline, at least 3:1 */
     --ring: 0.55 0.19 40;
     /* Chart colors */
     --chart-1: 0.55 0.19 40; /* orange */
@@ -64,7 +71,7 @@
     --destructive: 0.65 0.25 15;
     --destructive-foreground: 0.93 0.008 230;
     --border: 0.24 0.024 40;
-    --input: 0.21 0.022 40;
+    --input: 0.5 0.024 40; /* field outline, at least 3:1 */
     --ring: 0.7 0.21 40;
     --chart-1: 0.7 0.21 40;
     --chart-2: 0.65 0.16 195;
@@ -91,6 +98,19 @@
   h6 {
     font-family: var(--font-display);
     line-height: 1.25;
+  }
+  /* AP Precalculus pages use plain headings. A text utility still changes the size. */
+  [data-course="precalc"] h1 {
+    font-size: 2rem;
+    font-weight: 700;
+  }
+  [data-course="precalc"] h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+  [data-course="precalc"] h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
   }
 }
 
@@ -137,13 +157,15 @@
   .card-workbook {
     background: oklch(var(--card));
     border: 1px solid oklch(var(--border));
-    border-left: 3px solid transparent;
     border-radius: var(--radius);
     box-shadow: 0 1px 4px oklch(0 0 0 / 0.06);
     transition:
       box-shadow 0.2s ease,
       border-left-color 0.2s ease,
       transform 0.2s ease;
+  }
+  .card-workbook {
+    border-left-width: 3px;
   }
   .card-workbook:hover {
     border-left-color: oklch(var(--primary));

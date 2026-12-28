@@ -10,6 +10,8 @@ const modes = [
   ["speed-round", "Speed Round", "Match terms before time runs out."],
 ];
 
+export const metadata = { title: "Study Hub" };
+
 export default async function StudyHubPage({ params }: { params: CourseParams }) {
   await requireCourse("student", params, coursePath("student", "im3", "study"));
 

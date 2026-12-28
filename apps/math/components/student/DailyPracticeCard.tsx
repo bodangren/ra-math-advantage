@@ -1,4 +1,5 @@
 import { coursePath } from "@/lib/courses/paths";
+import { SCHOOL_TIME_ZONE } from "@/lib/srs/school-day";
 import Link from "next/link";
 
 export interface DailyPracticeCardProps {
@@ -55,15 +56,20 @@ export function DailyPracticeCard({
       <div className="flex flex-wrap items-center justify-between gap-4">
         {lastPracticedAt && (
           <p className="text-sm text-muted-foreground">
-            Last practiced {new Date(lastPracticedAt).toLocaleDateString()}
+            Last practiced{" "}
+            {new Date(lastPracticedAt).toLocaleDateString("en-US", { timeZone: SCHOOL_TIME_ZONE })}
           </p>
         )}
         <Link
-          href={coursePath("student", "im3", "practice")}
-          className="inline-flex min-h-11 items-center gap-2 rounded-md px-5 py-2 text-sm font-medium text-primary-foreground bg-primary hover:opacity-90 transition-opacity flex-shrink-0"
+          href={coursePath("student", "im3", dueCount > 0 ? "practice" : "practice/skills")}
+          className={`inline-flex min-h-11 items-center gap-2 rounded-md px-5 py-2 text-sm font-medium flex-shrink-0 ${
+            dueCount > 0
+              ? "bg-primary text-primary-foreground hover:opacity-90 transition-opacity"
+              : "border border-input text-primary hover:bg-muted"
+          }`}
           data-testid="practice-link"
         >
-          {dueCount > 0 ? "Start Practice →" : "View Practice →"}
+          {dueCount > 0 ? "Start Practice →" : "Practice a specific skill"}
         </Link>
       </div>
     </div>

@@ -1,3 +1,4 @@
+import { beforeClassStart, studentStartUnit } from "./lib/class_start";
 import { courseLessons, courseOf, lessonByCourseAndSlug } from "./lib/courses";
 import { isCourseKey } from "../lib/courses/registry";
 import { MASTERY_THRESHOLDS_DEFAULT } from "@math-platform/knowledge-space-core";
@@ -340,26 +341,27 @@ export const getDashboardData = internalQuery({
     const allLessons = await courseLessons(ctx, args.courseKey ?? "im3");
     if (allLessons.length === 0) return [];
 
-    const [lessonVersions, phaseVersions, userProgress, assigned] = await Promise.all([
-      ctx.db.query("lesson_versions").collect(),
-      ctx.db.query("phase_versions").collect(),
+    const [versionsByLesson, userProgress, assigned, startUnit] = await Promise.all([
+      Promise.all(
+        allLessons.map((lesson) =>
+          ctx.db
+            .query("lesson_versions")
+            .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
+            .collect(),
+        ),
+      ),
       ctx.db
         .query("student_progress")
         .withIndex("by_user", (q) => q.eq("userId", args.userId))
         .collect(),
       activeLessonAssignments(ctx, args.userId, undefined, args.courseKey),
+      studentStartUnit(ctx, args.userId, args.courseKey ?? "im3"),
     ]);
 
-    const versionsByLesson = new Map<Id<"lessons">, Doc<"lesson_versions">[]>();
-    for (const version of lessonVersions) {
-      const versions = versionsByLesson.get(version.lessonId) ?? [];
-      versions.push(version);
-      versionsByLesson.set(version.lessonId, versions);
-    }
     const visible = [];
-    const editions = [];
-    for (const lesson of allLessons) {
-      const edition = lessonEdition(lesson, versionsByLesson.get(lesson._id) ?? []);
+    const editions: Doc<"lesson_versions">[] = [];
+    for (const [i, lesson] of allLessons.entries()) {
+      const edition = lessonEdition(lesson, versionsByLesson[i]);
       if (!edition) continue;
       const version = edition.latestVersion;
       if (version?.teacherId !== undefined && !assigned.get(lesson._id)?.has(version.teacherId))
@@ -368,6 +370,17 @@ export const getDashboardData = internalQuery({
       if (version) editions.push(version);
     }
     const published = buildLatestPublishedLessonVersionMap(editions);
+    // Read only the phases of the current editions in this course.
+    const phaseVersions = (
+      await Promise.all(
+        [...published.values()].map((version) =>
+          ctx.db
+            .query("phase_versions")
+            .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", version._id))
+            .collect(),
+        ),
+      )
+    ).flat();
     const units = buildPublishedUnitProgressRows({
       lessons: visible.map((lesson) => ({
         ...lesson,
@@ -419,6 +432,7 @@ export const getDashboardData = internalQuery({
     }
     return units.map((unit) => ({
       ...unit,
+      ...(beforeClassStart(unit.unitNumber, startUnit) && { beforeStart: true as const }),
       lessons: unit.lessons.map((lesson) => ({
         ...lesson,
         ...(assigned.has(lesson.id) && published.has(lesson.id)
@@ -721,8 +735,14 @@ export const getNextLesson = internalQuery({
   handler: async (ctx, { userId, unitNumber, lessonNumber, courseKey }) => {
     if (unitNumber <= 0) return null;
     const lessons = await courseLessons(ctx, courseKey ?? "im3");
+    // An Integrated Math 2 student can open only assigned lessons.
+    const assigned =
+      courseKey === "im2" ? await activeLessonAssignments(ctx, userId, undefined, courseKey) : null;
+    // A student who reviews an earlier lesson continues with the class.
+    const startUnit = await studentStartUnit(ctx, userId, courseKey ?? "im3");
     for (const lesson of lessons) {
-      if (lesson.unitNumber < unitNumber) continue;
+      if (beforeClassStart(lesson.unitNumber, startUnit)) continue;
+      if (lesson.unitNumber < unitNumber || (assigned && !assigned.has(lesson._id))) continue;
       if (isClassLesson(lesson)) continue;
       if (lesson.unitNumber === unitNumber && lesson.orderIndex <= lessonNumber) continue;
       const versions = ctx.db

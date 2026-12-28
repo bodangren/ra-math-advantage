@@ -247,7 +247,12 @@ export function makeRosterMockCtx(options: MakeRosterCtxOptions = {}): RosterMoc
   const rosterImportsQuery = { withIndex: rosterImportsWrappedWithIndex };
 
   const classesChain = makeIndexChain(classes);
-  const classesQuery = { withIndex: classesChain.withIndex };
+  const classesQuery = {
+    withIndex: classesChain.withIndex,
+    async *[Symbol.asyncIterator]() {
+      yield* classes;
+    },
+  };
 
   const insertSpy = vi.fn().mockImplementation((table: string, doc: Record<string, unknown>) => {
     const now = Date.now();

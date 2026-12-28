@@ -50,7 +50,7 @@ describe("review authentication boundaries", () => {
       unique: async () => credential,
     };
     const result = await (getCredentialByUsername as any)._handler(
-      { db: { query: () => query } },
+      { db: { query: () => query, get: async () => ({}) } },
       { username: "alice" },
     );
     mocks.query.mockResolvedValue(result);
@@ -61,6 +61,27 @@ describe("review authentication boundaries", () => {
     mocks.query.mockResolvedValue({ ...credential, [field]: "changed" });
     const { requireStudentRequestClaims } = await import("@/lib/auth/server");
     expect(await requireStudentRequestClaims(request())).toMatchObject({ status: 401 });
+  });
+  it.each(["getRequestSessionClaims", "requireRequestSessionClaims"] as const)(
+    "%s rejects an inactive account",
+    async (name) => {
+      mocks.query.mockResolvedValue(null);
+      const result = await (await import("@/lib/auth/server"))[name](request());
+      if (name === "getRequestSessionClaims") expect(result).toBeNull();
+      else expect(result).toMatchObject({ status: 401 });
+    },
+  );
+  it("rejects a session from before the last password update", async () => {
+    const { getServerSessionClaims } = await import("@/lib/auth/server");
+    mocks.token.mockResolvedValue({ ...claims, iat: 1000 });
+    for (const [sessionsValidFrom, valid] of [
+      [999_000, true],
+      [1_000_900, true],
+      [1_001_000, false],
+    ] as const) {
+      mocks.query.mockResolvedValue({ ...credential, sessionsValidFrom });
+      expect((await getServerSessionClaims()) !== null).toBe(valid);
+    }
   });
   it("revokes a teacher request and server page after deactivation", async () => {
     mocks.token.mockResolvedValue({ ...claims, role: "teacher" });

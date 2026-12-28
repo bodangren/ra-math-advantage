@@ -1084,6 +1084,42 @@ it("reads only the selected unit's current phases on each gradebook page", async
   expect(phaseReads).toEqual([2, 2]);
 });
 
+it("reads only the phases of current lessons in the selected course", async () => {
+  let phases = 0;
+  const ctx = context(
+    "completed",
+    false,
+    (tables) => {
+      tables.lessons.push({
+        _id: "other",
+        title: "Other",
+        slug: "other",
+        unitNumber: 1,
+        orderIndex: 1,
+        courseKey: "im1",
+      });
+      tables.lesson_versions.push({
+        _id: "ov",
+        lessonId: "other",
+        version: 1,
+        status: "published",
+      });
+      tables.phase_versions.push({
+        _id: "op",
+        lessonVersionId: "ov",
+        phaseNumber: 1,
+        phaseType: "learn",
+      });
+    },
+    (table, count) => {
+      if (table === "phase_versions") phases += count;
+    },
+  );
+  const data = await runQuery(getTeacherDashboardData, ctx, { userId, now: 100 });
+  expect(data).toMatchObject({ students: [{ completedPhases: 2, totalPhases: 2 }] });
+  expect(phases).toBe(2);
+});
+
 it.each(["dashboard", "gradebook"])("limits full-year progress reads on the %s", async (view) => {
   let scanned = 0;
   const ids = Array.from({ length: 40 }, (_, i) => "student" + String(i).padStart(2, "0"));

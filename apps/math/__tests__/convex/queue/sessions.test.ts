@@ -194,7 +194,7 @@ describe("startDailySessionHandler", () => {
     const existingSession = {
       _id: "session-existing" as Id<"srs_sessions">,
       studentId: "student-1" as Id<"profiles">,
-      startedAt: now - 3600000, // 1 hour ago, same UTC day
+      startedAt: now - 3600000, // 1 hour ago, same school day
       plannedCards: 5,
       completedCards: 2,
       config: { newCardsPerDay: 5, maxReviewsPerDay: 20, prioritizeOverdue: true },
@@ -248,7 +248,7 @@ describe("startDailySessionHandler", () => {
     const existingSession = {
       _id: "session-first" as Id<"srs_sessions">,
       studentId: "student-1" as Id<"profiles">,
-      startedAt: now - 3600000, // 1 hour ago, same UTC day
+      startedAt: now - 3600000, // 1 hour ago, same school day
       plannedCards: 3,
       completedCards: 1,
       config: { newCardsPerDay: 5, maxReviewsPerDay: 20, prioritizeOverdue: true },
@@ -283,7 +283,7 @@ describe("getActiveSessionHandler", () => {
     const existingSession = {
       _id: "session-active" as Id<"srs_sessions">,
       studentId: "student-1" as Id<"profiles">,
-      startedAt: now - 3600000, // 1 hour ago, same UTC day
+      startedAt: now - 3600000, // 1 hour ago, same school day
       plannedCards: 3,
       completedCards: 1,
       config: { newCardsPerDay: 5, maxReviewsPerDay: 20, prioritizeOverdue: true },
@@ -343,12 +343,12 @@ describe("getActiveSessionHandler", () => {
     expect(srsSessionsFilterMock).toHaveBeenCalled();
   });
 
-  it("returns null just after UTC midnight for a session from the previous day", async () => {
-    const now = Date.UTC(2026, 11, 26, 0, 5);
+  it("returns null just after midnight in Bangkok for a session from the previous day", async () => {
+    const now = Date.UTC(2026, 11, 25, 17, 5);
     const existingSession = {
       _id: "session-yesterday" as Id<"srs_sessions">,
       studentId: "student-1" as Id<"profiles">,
-      startedAt: Date.UTC(2026, 11, 25, 23, 55),
+      startedAt: Date.UTC(2026, 11, 25, 16, 55),
       plannedCards: 3,
       completedCards: 0,
       config: { newCardsPerDay: 5, maxReviewsPerDay: 20, prioritizeOverdue: true },
@@ -423,7 +423,7 @@ describe("completeDailySessionHandler", () => {
     "uses the last saved answer when a delayed %s crosses midnight",
     async (action) => {
       const yesterday = new Date(Date.now() - 86400000);
-      const startedAt = yesterday.setUTCHours(23, 45, 0, 0);
+      const startedAt = yesterday.setUTCHours(16, 45, 0, 0);
       const studentId = "student-1" as Id<"profiles">;
       const existingSession = {
         _id: "session-active" as Id<"srs_sessions">,

@@ -8,7 +8,7 @@ import { coursePath } from "@/lib/courses/paths";
 import { getCourse } from "@/lib/courses/registry";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import type { CheckpointReport } from "@/convex/integrated";
-import { CheckpointHistory } from "./CheckpointHistory";
+import { CheckpointHistory, IndependentWork } from "./CheckpointHistory";
 import {
   TeacherRosterFilter,
   rosterFilter,
@@ -72,7 +72,8 @@ export default async function Checkpoints({
         <p>
           Each result shows one checkpoint. Guided steps do not count as correct checkpoint answers.
           Lesson standards describe the material. Standard mastery requires separate evidence.
-          Select a linked standard to open the private teacher review.
+          Select a linked standard to open the private teacher review. Independent work shows the
+          number of correct answers on the first try and on the latest try.
         </p>
       </header>
       <nav className="flex flex-wrap gap-1" aria-label="Module">
@@ -116,7 +117,13 @@ export default async function Checkpoints({
               <p role="alert">Checkpoint history is unavailable for this selection.</p>
             )
           ) : !report.rows.length || !report.lessons.length ? (
-            <p>No results match this selection.</p>
+            <p>
+              {!report.lessons.length
+                ? "No published checkpoints are available for this module."
+                : filter.q || filter.classId
+                  ? "No students match these filters."
+                  : "No students are enrolled."}
+            </p>
           ) : (
             <div
               role="region"
@@ -190,6 +197,7 @@ export default async function Checkpoints({
                       {row.results.map((value, i) => (
                         <td key={report.lessons[i].id} className="p-3">
                           {labels[value]}
+                          <IndependentWork score={row.independent?.[i]} />
                         </td>
                       ))}
                     </tr>

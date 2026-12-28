@@ -23,12 +23,6 @@ const techDebtSrc =
 // ---------------------------------------------------------------------------
 
 describe("IM3 auth server composition (FR-14) — arch-lint", () => {
-  it("imports requireRequestSessionClaims from @math-platform/core-auth", () => {
-    expect(serverSrc).toMatch(
-      /import\s*\{[^}]*\brequireRequestSessionClaims\b[^}]*\}\s*from\s*['"]@math-platform\/core-auth['"]/,
-    );
-  });
-
   it("uses the active credential guard for protected roles", () => {
     expect(serverSrc).toMatch(/requireActiveRoleRequestClaims/);
   });
@@ -92,7 +86,6 @@ describe("IM3 auth server composition (FR-14) — arch-lint", () => {
 // ---------------------------------------------------------------------------
 
 const mockGetRequestSessionClaims = vi.fn();
-const mockRequireRequestSessionClaims = vi.fn();
 const mockRequireRoleRequestClaims = vi.fn();
 const mockRequireActiveRoleRequestClaims = vi.fn();
 const mockRequireActiveRequestSessionClaims = vi.fn();
@@ -127,7 +120,6 @@ vi.mock("@math-platform/core-auth", async () => {
     SESSION_COOKIE_NAME: "session",
     getAuthJwtSecret: () => "test-secret",
     getRequestSessionClaims: mockGetRequestSessionClaims,
-    requireRequestSessionClaims: mockRequireRequestSessionClaims,
     requireRoleRequestClaims: mockRequireRoleRequestClaims,
     requireActiveRoleRequestClaims: mockRequireActiveRoleRequestClaims,
     requireActiveRequestSessionClaims: mockRequireActiveRequestSessionClaims,
@@ -201,7 +193,7 @@ describe("IM3 auth server composition (FR-14) — delegation to core-auth", () =
     expect(result).toEqual(claims);
   });
 
-  it("requireRequestSessionClaims delegates to core-auth", async () => {
+  it("requireRequestSessionClaims also checks the active account", async () => {
     const claims = {
       sub: "p1",
       username: "alice",
@@ -209,12 +201,12 @@ describe("IM3 auth server composition (FR-14) — delegation to core-auth", () =
       iat: 1,
       exp: 9999999999,
     };
-    mockRequireRequestSessionClaims.mockResolvedValue(claims);
+    mockRequireActiveRequestSessionClaims.mockResolvedValue(claims);
 
     const { requireRequestSessionClaims } = await import("@/lib/auth/server");
     const result = await requireRequestSessionClaims(makeRequest("session=tok"));
 
-    expect(mockRequireRequestSessionClaims).toHaveBeenCalledTimes(1);
+    expect(mockRequireActiveRequestSessionClaims).toHaveBeenCalledTimes(1);
     expect(result).toEqual(claims);
   });
 });

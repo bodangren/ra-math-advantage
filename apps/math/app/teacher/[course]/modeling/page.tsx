@@ -27,7 +27,7 @@ export default async function ModelingPractice({
     return (
       <div className="mx-auto max-w-4xl px-6 py-12 space-y-6">
         <Link className="underline" href="/teacher/precalc/review">
-          Teacher dashboard
+          Review AP Precalculus work
         </Link>
         <h1 className="font-display text-3xl">Free-response practice</h1>
         <p>

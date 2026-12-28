@@ -52,7 +52,7 @@ function draw(number: number, plot: Point[]) {
       ...props,
     }),
   );
-  const svg = screen.getByRole("img", { name: "Coordinate plane for graphing" });
+  const svg = screen.getByRole("application", { name: "Coordinate plane for graphing" });
   const [, , width, height] = svg.getAttribute("viewBox")!.split(" ").map(Number);
   const { domain, range, coordinateEntry, fitDegree } = props.graph!;
   expect(coordinateEntry).toBe(true);

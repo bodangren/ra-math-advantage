@@ -25,6 +25,7 @@ function makeMockCtx(
   const mockQuery = {
     withIndex: vi.fn().mockReturnValue({
       first: vi.fn().mockResolvedValue(existingCard ?? null),
+      collect: vi.fn().mockResolvedValue(existingCard ? [existingCard] : []),
     }),
   };
 

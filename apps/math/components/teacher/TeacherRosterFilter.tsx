@@ -1,5 +1,9 @@
 import Link from "next/link";
 
+// The shared report pages are outside the AP theme that styles .input-field.
+const field =
+  "min-h-11 min-w-0 w-full rounded-md border border-muted-foreground bg-card px-3 py-2 text-card-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+
 export type RosterFilter = { course?: string; classId?: string; q?: string };
 
 export function rosterFilter(search?: RosterFilter): RosterFilter {
@@ -46,11 +50,7 @@ export function TeacherRosterFilter({
       {unit && <input type="hidden" name="unit" value={unit} />}
       <label className="grid min-w-0 flex-1 basis-32 gap-1">
         Class
-        <select
-          name="classId"
-          defaultValue={filter.classId ?? ""}
-          className="input-field min-h-11 min-w-0 w-full"
-        >
+        <select name="classId" defaultValue={filter.classId ?? ""} className={field}>
           <option value="">All classes</option>
           {unavailable && (
             <option value={filter.classId} disabled>
@@ -66,12 +66,7 @@ export function TeacherRosterFilter({
       </label>
       <label className="grid min-w-0 flex-1 basis-40 gap-1">
         Student name or username
-        <input
-          className="input-field min-h-11 min-w-0 w-full"
-          type="search"
-          name="q"
-          defaultValue={filter.q ?? ""}
-        />
+        <input className={field} type="search" name="q" defaultValue={filter.q ?? ""} />
       </label>
       <button
         type="submit"

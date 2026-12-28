@@ -103,11 +103,15 @@ it("renders the first response, feedback, follow-up, retry and missed questions 
   fireEvent.click(screen.getByRole("button", { name: "Start Test" }));
   const heading = screen.getByRole("heading", { level: 3 });
   expect(heading.querySelector(".katex")).toBeTruthy();
-  const options = screen.getAllByRole("button");
+  const checkAnswer = () => fireEvent.click(screen.getByText("Check answer"));
+  const options = screen
+    .getAllByRole("button")
+    .filter(({ textContent }) => textContent !== "Check answer");
   expect(options.every((b) => !!b.querySelector(".katex"))).toBe(true);
   const option = (formula: string) =>
     options.find((b) => b.querySelector("annotation")?.textContent === formula)!;
   fireEvent.click(option(answer));
+  checkAnswer();
   const review = await screen.findByRole("region", { name: "Check one step" });
   await waitFor(() =>
     expect(screen.getByRole("status").querySelectorAll(".katex").length).toBeGreaterThanOrEqual(2),
@@ -128,6 +132,7 @@ it("renders the first response, feedback, follow-up, retry and missed questions 
   });
   fireEvent.click(screen.getByText("Try the original question again"));
   fireEvent.click(option(correctAnswer));
+  checkAnswer();
   expect(screen.getByText("Correct on retry.")).toBeVisible();
   fireEvent.click(screen.getByText("Continue"));
   fireEvent.click(screen.getByText("Review missed questions"));

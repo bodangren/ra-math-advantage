@@ -1,4 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
+import { readFileSync } from "node:fs";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 
 const mockClaims = {
@@ -131,6 +132,64 @@ describe("TeacherLessonPreviewPage", () => {
     expect(
       screen.queryByRole("button", { name: /submit|complete|check answer/i }),
     ).not.toBeInTheDocument();
+  });
+
+  it("shows the AP keys below the questions before class", async () => {
+    const source = readFileSync(
+      "curriculum/precalc/modules/unit-03-trigonometric-polar/lesson-3-10/lesson.md",
+      "utf8",
+    );
+    const text = (title: string) =>
+      source.split(`## ${title}\n\n### Section: text\n\n`)[1].split("\n## ")[0].trim();
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    vi.mocked(fetchInternalQuery).mockResolvedValue({
+      lessonTitle: "Trigonometric Equations",
+      unitNumber: 3,
+      lessonNumber: 10,
+      phases: (
+        [
+          ["Explore", "explore"],
+          ["Learn", "learn"],
+          ["Independent Practice", "independent_practice"],
+        ] as const
+      ).map(([title, phaseType], i) => ({
+        phaseId: "p" + i,
+        phaseNumber: i + 1,
+        phaseType,
+        title,
+        sections: [
+          {
+            id: "s" + i,
+            sequenceOrder: 1,
+            sectionType: "text",
+            content: { markdown: text(title) },
+          },
+        ],
+      })),
+    });
+    const { availableCourses } = await import("@/__tests__/fixtures/course-catalog");
+    const { getCourse } = await import("@/lib/courses/registry");
+    availableCourses.push(getCourse("precalc"));
+    const { default: Page } = await import("@/app/teacher/[course]/lesson/[lessonSlug]/page");
+    const { container } = render(
+      await Page({
+        params: Promise.resolve({
+          course: "precalc",
+          lessonSlug: "3-10-trig-equations-inequalities",
+        }),
+      }),
+    );
+    expect(await screen.findByRole("heading", { name: "Teacher key" })).toBeInTheDocument();
+    expect(container.querySelector("#lesson-work")).toHaveTextContent("Inverse cosine gives only");
+    fireEvent.click(screen.getAllByRole("button", { name: /phase 2: learn/i })[0]);
+    await waitFor(() =>
+      expect(container.querySelector("#lesson-work")).toHaveTextContent("Multiple angles"),
+    );
+    expect(screen.queryByRole("heading", { name: "Teacher key" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole("button", { name: /phase 3:/i })[0]);
+    expect(await screen.findByRole("heading", { name: "Teacher key" })).toBeInTheDocument();
+    expect(container.querySelector("#lesson-work")).toHaveTextContent("Objectives for this work");
+    availableCourses.pop();
   });
 
   it("renders lesson title", async () => {

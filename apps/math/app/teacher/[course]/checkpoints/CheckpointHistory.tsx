@@ -2,6 +2,7 @@ import { formatSchoolTime } from "@math-platform/app-shell/components";
 import { EvidenceRows } from "@math-platform/lesson-renderer/components";
 import { CurriculumReviewDownload } from "@/components/teacher/CurriculumReviewDownload";
 import type { CheckpointAttempt, CheckpointReport } from "@/convex/integrated";
+import type { IndependentScore } from "@/convex/lib/independent_work";
 import { teacherCheckpointReview, type IntegratedKey } from "@/lib/courses/checkpoints";
 import { coursePath } from "@/lib/courses/paths";
 import { links } from "@/curriculum/prerequisite-practice.json";
@@ -65,6 +66,17 @@ function reviewStep(course: IntegratedKey, unit: number, number: number, result:
   );
 }
 
+export function IndependentWork({ score }: { score?: IndependentScore }) {
+  return (
+    <span className="block">
+      Independent work ·{" "}
+      {score
+        ? `First ${score.first}/${score.maxScore} · Latest ${score.latest}/${score.maxScore}`
+        : "No score"}
+    </span>
+  );
+}
+
 export function CheckpointHistory({
   course,
   unit,
@@ -108,6 +120,7 @@ export function CheckpointHistory({
               {unit}.{lesson.number} {lesson.title}
             </h3>
             {!!lesson.standards.length && <p>Lesson standards · {lesson.standards.join(", ")}</p>}
+            <IndependentWork score={student.independent?.[i]} />
             {!attempts ? (
               <p>History unavailable.</p>
             ) : !attempts.length ? (
@@ -155,7 +168,7 @@ export function CheckpointHistory({
             value={rows.join("\n")}
             rows={5}
             copy
-            className="input-field block w-full select-all font-mono text-sm"
+            className="block w-full select-all rounded-md border border-muted-foreground bg-card p-2 font-mono text-sm"
           />
         </details>
       )}

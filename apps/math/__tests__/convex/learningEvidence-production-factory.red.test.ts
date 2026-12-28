@@ -1346,7 +1346,7 @@ function makeCtx({
             },
           };
           configure(range);
-          return { first: vi.fn(async () => null) };
+          return { first: vi.fn(async () => null), collect: vi.fn(async () => []) };
         }),
       };
     }
@@ -1530,13 +1530,7 @@ function makeMaximumReadingPracticeCtx({
     if (tableName === "srs_cards") {
       return {
         withIndex: vi.fn((indexName: string, configure: (range: IndexRange) => unknown) => {
-          if (
-            ![
-              "by_student_and_variant",
-              "by_legacy_problem_family",
-              "by_historic_problem_family",
-            ].includes(indexName)
-          ) {
+          if (!["by_student_and_variant", "by_student"].includes(indexName)) {
             throw new Error(`Unexpected SRS card index: ${indexName}`);
           }
           const conditions = new Map<string, unknown>();
@@ -1549,6 +1543,11 @@ function makeMaximumReadingPracticeCtx({
           configure(range);
           return {
             first: vi.fn(async () => findByConditions("srs_cards", conditions)),
+            collect: vi.fn(async () =>
+              rows.srs_cards.filter((row) =>
+                [...conditions].every(([field, value]) => row[field] === value),
+              ),
+            ),
           };
         }),
       };

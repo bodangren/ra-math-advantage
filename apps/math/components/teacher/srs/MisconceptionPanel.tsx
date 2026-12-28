@@ -151,6 +151,9 @@ export function MisconceptionPanel({
         )}
       </div>
 
+      <p className="mb-3 text-sm text-muted-foreground">
+        Each bar shows how many times a type of error occurred in the last {selectedWindow} days.
+      </p>
       <div className="h-64">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={chartData} layout="vertical" margin={{ left: 0, right: 16 }}>

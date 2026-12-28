@@ -62,3 +62,14 @@ it.each([
   expect(screen.getByRole("link", { name: /back to dashboard/i })).toHaveAttribute("href", path);
   expect(container.firstElementChild).toHaveClass("px-4", "sm:px-6");
 });
+
+it.each([
+  ["student", 1],
+  ["teacher", 0],
+] as const)("shows the class code field only to a student: %s", async (role, count) => {
+  const { requireServerSessionClaims } = await import("@/lib/auth/server");
+  vi.mocked(requireServerSessionClaims).mockResolvedValueOnce({ ...mockClaims, role });
+  const { default: SettingsPage } = await import("@/app/settings/page");
+  render(await SettingsPage());
+  expect(screen.queryAllByLabelText("Class code")).toHaveLength(count);
+});

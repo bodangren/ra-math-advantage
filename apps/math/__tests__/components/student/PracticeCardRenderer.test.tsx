@@ -306,7 +306,9 @@ describe("PracticeCardRenderer", () => {
         fireEvent.click(button("Next"));
         expect(screen.queryByText(/Correct answer:/)).toBeNull();
         expect(screen.queryByText("99")).toBeNull();
-        expect(screen.getByText(props.blanks[0].correctAnswer)).toHaveTextContent("Shown");
+        expect(
+          screen.getByText(props.blanks[0].correctAnswer, { ignore: "sup" }),
+        ).toHaveTextContent("Shown");
         if (/^\d{2,}$/.test(blank.correctAnswer)) {
           type(blank.correctAnswer.split("").join(" "));
           fireEvent.click(button("Check"));

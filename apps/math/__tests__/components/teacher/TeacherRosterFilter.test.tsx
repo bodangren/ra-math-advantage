@@ -35,6 +35,11 @@ it("uses a named class and student search with a unit-preserving reset", () => {
     "/teacher/students?id=s1&classId=c1&q=Zo%C3%AB+%26+Max#graph-confirmation",
   );
 });
+it("draws a border on both fields outside the AP theme", () => {
+  render(<TeacherRosterFilter classes={[]} filter={{}} page="/teacher/students" />);
+  for (const field of [screen.getByRole("combobox"), screen.getByRole("searchbox")])
+    expect(field).toHaveClass("border", "border-muted-foreground", "bg-card");
+});
 it("keeps a stale selection visible and provides a way back to all classes", () => {
   render(
     <TeacherRosterFilter

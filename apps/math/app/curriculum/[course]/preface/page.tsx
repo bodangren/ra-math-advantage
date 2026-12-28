@@ -1,3 +1,4 @@
+import { coursePageTitle } from "@/lib/student/page-title";
 import Link from "next/link";
 import { requirePublishedCourse, type CourseParams } from "@/lib/courses/access";
 import { api, fetchQuery } from "@/lib/convex/server";
@@ -13,6 +14,10 @@ const overview = {
 
 type Unit = { unitNumber: number; lessons: { title: string }[] };
 
+export async function generateMetadata({ params }: { params: CourseParams }) {
+  return { title: coursePageTitle((await params).course, "Course guide") };
+}
+
 export default async function PrefacePage({ params }: { params: CourseParams }) {
   const { title, unitLabel, courseKey } = await requirePublishedCourse(params);
   const published: Unit[] = await fetchQuery(api.public.getCurriculum, { courseKey });
@@ -22,14 +27,14 @@ export default async function PrefacePage({ params }: { params: CourseParams }) 
     <div className="mx-auto max-w-3xl space-y-9 px-6 py-12">
       <header className="space-y-4">
         <p className="font-semibold text-primary">{title}</p>
-        <h1 className="font-display text-4xl font-bold">Preface</h1>
+        <h1 className="font-display text-4xl font-bold">Course guide</h1>
         <p className="text-lg">{overview[courseKey]}</p>
       </header>
       <section className="space-y-3">
         <h2 className="text-2xl font-semibold">How to use this course</h2>
         <p>Open the lesson your teacher assigned. Read the example. Try the next question on your own. Show your steps and explain your answer.</p>
         {courseKey === "precalc" && (
-          <p>Your teacher reviews written answers. Complete the class introduction before you use Mastery Advantage. Check your practice page for scheduled reviews.</p>
+          <p>Your teacher reviews written answers. Complete the class introduction before you use Mastery Advantage. Check your dashboard for scheduled reviews.</p>
         )}
         {courseKey === "im3" && (
           <p>Reflect on your courage, adaptability and persistence. Which task was difficult? What did you change? What will you try next?</p>

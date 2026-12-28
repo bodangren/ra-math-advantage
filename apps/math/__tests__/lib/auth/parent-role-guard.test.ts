@@ -8,18 +8,7 @@
 // Concretely:
 //   1. The `UserRole` type in `packages/core-auth/src/session.ts` must widen
 //      from `'student' | 'teacher' | 'admin'` to also include `'parent'`.
-//   2. A new request-scoped guard `requireParentRequestClaims(request, studentId)`
-//      must:
-//        a. return a 401 JSON response when the session cookie is missing or
-//           invalid (no authenticated claims),
-//        b. return a 403 JSON response when the authenticated session is not a
-//           parent (fail-closed role check),
-//        c. return a 403 JSON response when the parent is authenticated but the
-//           requested `studentId` does not have an active link in the
-//           `parent_links` Convex table (fail-closed link check),
-//        d. return the parent claims verbatim when the parent is authenticated
-//           AND an active `parent_links` row exists for the requested student.
-//   3. A new redirect-based server guard `requireParentServerSessionClaims`
+//   2. A new redirect-based server guard `requireParentServerSessionClaims`
 //      must:
 //        a. redirect unauthenticated requests to the login surface,
 //        b. redirect non-parent roles to the appropriate surface,
@@ -72,18 +61,9 @@ vi.mock("@math-platform/core-auth", async () => {
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: mockFetchInternalQuery,
   internal: {
-    parent: {
-      links: {
-        listParentLinksQuery: "parent:links:listParentLinksQuery",
-      },
-    },
+    auth: { getCredentialByUsername: "auth:getCredentialByUsername" },
   },
 }));
-
-const makeRequest = (cookie?: string) =>
-  new Request("http://localhost/api/parent/dashboard", {
-    headers: cookie ? { cookie } : {},
-  });
 
 // ---------------------------------------------------------------------------
 // Type-level invariants (AC1 surface) — fail at TypeScript compile time if
@@ -136,94 +116,6 @@ function makeNonParentClaim(role: "student" | "teacher" | "admin"): SessionClaim
 }
 
 // ---------------------------------------------------------------------------
-// requireParentRequestClaims — request-scoped, returns Response | SessionClaims
-// ---------------------------------------------------------------------------
-
-describe("requireParentRequestClaims", () => {
-  type ParentGuardFn = (request: Request, studentId: string) => Promise<SessionClaims | Response>;
-  let requireParentRequestClaims: ParentGuardFn;
-
-  beforeEach(async () => {
-    vi.clearAllMocks();
-    const mod = await import("@/lib/auth/parent-server-guards");
-    requireParentRequestClaims = mod.requireParentRequestClaims;
-  });
-
-  it("returns 401 when no cookie is present", async () => {
-    const res = await requireParentRequestClaims(makeRequest(), "student_1");
-    expect(res).toBeInstanceOf(Response);
-    expect((res as Response).status).toBe(401);
-  });
-
-  it("returns 401 when token verification fails", async () => {
-    mockVerifySessionToken.mockResolvedValue(null);
-    const res = await requireParentRequestClaims(makeRequest("session=bad-token"), "student_1");
-    expect(res).toBeInstanceOf(Response);
-    expect((res as Response).status).toBe(401);
-  });
-
-  it("returns 403 when the authenticated session is a student (fail-closed role)", async () => {
-    mockVerifySessionToken.mockResolvedValue(makeNonParentClaim("student"));
-    const res = await requireParentRequestClaims(makeRequest("session=valid-token"), "student_1");
-    expect(res).toBeInstanceOf(Response);
-    expect((res as Response).status).toBe(403);
-  });
-
-  it("returns 403 when the authenticated session is a teacher (fail-closed role)", async () => {
-    mockVerifySessionToken.mockResolvedValue(makeNonParentClaim("teacher"));
-    const res = await requireParentRequestClaims(makeRequest("session=valid-token"), "student_1");
-    expect(res).toBeInstanceOf(Response);
-    expect((res as Response).status).toBe(403);
-  });
-
-  it("returns 403 when the authenticated session is an admin (fail-closed role)", async () => {
-    mockVerifySessionToken.mockResolvedValue(makeNonParentClaim("admin"));
-    const res = await requireParentRequestClaims(makeRequest("session=valid-token"), "student_1");
-    expect(res).toBeInstanceOf(Response);
-    expect((res as Response).status).toBe(403);
-  });
-
-  it("returns 403 when a parent session has no active link to the requested student", async () => {
-    mockVerifySessionToken.mockResolvedValue(makeParentClaim());
-    mockFetchInternalQuery.mockResolvedValue([]); // no active links
-    const res = await requireParentRequestClaims(makeRequest("session=valid-token"), "student_1");
-    expect(res).toBeInstanceOf(Response);
-    expect((res as Response).status).toBe(403);
-    expect(mockFetchInternalQuery).toHaveBeenCalledWith(
-      "parent:links:listParentLinksQuery",
-      expect.objectContaining({ parentProfileId: "parent_profile_1" }),
-    );
-  });
-
-  it("returns 403 when only revoked links exist for the requested student", async () => {
-    mockVerifySessionToken.mockResolvedValue(makeParentClaim());
-    mockFetchInternalQuery.mockResolvedValue([{ studentId: "student_1", status: "revoked" }]);
-    const res = await requireParentRequestClaims(makeRequest("session=valid-token"), "student_1");
-    expect(res).toBeInstanceOf(Response);
-    expect((res as Response).status).toBe(403);
-  });
-
-  it("returns the parent claims when an active link exists for the requested student", async () => {
-    const claims = makeParentClaim();
-    mockVerifySessionToken.mockResolvedValue(claims);
-    mockFetchInternalQuery.mockResolvedValue([{ studentId: "student_1", status: "active" }]);
-    const res = await requireParentRequestClaims(makeRequest("session=valid-token"), "student_1");
-    expect(res).toEqual(claims);
-  });
-
-  it("returns 401 (does not throw) when the session cookie value has malformed percent-encoding", async () => {
-    // Adversarial boundary: a malicious or truncated client could send
-    // `session=%ZZ` (invalid percent escape). The internal cookie parser
-    // calls decodeURIComponent on the value, which throws URIError on bad
-    // input. The guard must convert that into a 401, not propagate the
-    // throw (which would surface as a 500 in Next.js).
-    const res = await requireParentRequestClaims(makeRequest("session=%ZZ"), "student_1");
-    expect(res).toBeInstanceOf(Response);
-    expect((res as Response).status).toBe(401);
-  });
-});
-
-// ---------------------------------------------------------------------------
 // requireParentServerSessionClaims — page-level, redirect-based
 // ---------------------------------------------------------------------------
 
@@ -245,9 +137,12 @@ describe("requireParentServerSessionClaims", () => {
 
   beforeEach(async () => {
     vi.clearAllMocks();
+    mockFetchInternalQuery.mockImplementation(async () => {
+      const claims = await mockVerifySessionToken.mock.results.at(-1)?.value;
+      return claims ? { ...claims, profileId: claims.sub, isActive: true } : null;
+    });
     // vi.doMock only takes effect for subsequent dynamic imports; the guard
-    // module was already loaded by an earlier `requireParentRequestClaims`
-    // describe block, so its cached `next/headers` and `next/navigation`
+    // module can already be loaded, so its cached `next/headers` and `next/navigation`
     // bindings still point at the unmocked real modules. vi.resetModules
     // forces a fresh import of the guard with the new mocks in place.
     vi.resetModules();
@@ -293,6 +188,15 @@ describe("requireParentServerSessionClaims", () => {
     expect(mockRedirect).toHaveBeenCalledWith("/auth/login?redirect=/parent/dashboard");
   });
 
+  it("redirects a parent whose account is inactive", async () => {
+    mockCookieGet.mockReturnValue({ value: "valid-token" });
+    mockVerifySessionToken.mockResolvedValue(makeParentClaim());
+    mockFetchInternalQuery.mockResolvedValue(null);
+    await expect(requireParentServerSessionClaims("/parent")).rejects.toMatchObject({
+      message: "NEXT_REDIRECT:/auth/login?redirect=/parent",
+    });
+  });
+
   it("returns the parent claims verbatim when the role is parent", async () => {
     const claims = makeParentClaim();
     mockCookieGet.mockReturnValue({ value: "valid-token" });
@@ -300,72 +204,6 @@ describe("requireParentServerSessionClaims", () => {
     const result = await requireParentServerSessionClaims("/parent/dashboard");
     expect(result).toEqual(claims);
     expect(mockRedirect).not.toHaveBeenCalled();
-  });
-});
-
-// ---------------------------------------------------------------------------
-// Phase 1 Acceptance Audit (2026-06-19) — Regression test for cross-module
-// argument-name contract.
-//
-// Bug found and fixed: the guard previously called the Convex internal query
-// with `{ parentId }`, but the registered validator in
-// `convex/parent/links.ts::listParentLinksQuery` declares the key as
-// `parentProfileId`. Convex argument validation would have rejected every
-// real call at runtime with ArgumentValidationError (manifesting as a 500,
-// not the intended fail-closed 403). The original test asserted the bug.
-//
-// This regression test reads the implementation source files and asserts
-// that the key the guard sends to Convex matches the key the Convex
-// validator declares. It is intentionally source-text based (not
-// runtime-introspection based) so it survives Convex codegen changes and
-// catches drift on either side of the boundary.
-// ---------------------------------------------------------------------------
-
-describe("parent guard ↔ Convex validator argument contract", () => {
-  it("the guard calls listParentLinksQuery with the same key the Convex validator declares", async () => {
-    const { readFile } = await import("node:fs/promises");
-    const { fileURLToPath } = await import("node:url");
-    const { dirname, resolve } = await import("node:path");
-
-    const here = dirname(fileURLToPath(import.meta.url));
-    const guardPath = resolve(here, "../../../lib/auth/parent-server-guards.ts");
-    const linksPath = resolve(here, "../../../convex/parent/links.ts");
-
-    const guardSrc = await readFile(guardPath, "utf8");
-    const linksSrc = await readFile(linksPath, "utf8");
-
-    // Convex validator side: extract the args block of listParentLinksQuery.
-    const queryMatch = linksSrc.match(
-      /listParentLinksQuery\s*=\s*internalQuery\(\{[\s\S]*?args:\s*\{([\s\S]*?)\}/,
-    );
-    expect(queryMatch, "listParentLinksQuery validator block must be present").not.toBeNull();
-    const validatorBlock = queryMatch![1];
-    const validatorKeys = Array.from(validatorBlock.matchAll(/(\w+)\s*:\s*v\./g)).map((m) => m[1]);
-    expect(validatorKeys).toContain("parentProfileId");
-    expect(validatorKeys).not.toContain("parentId");
-
-    // Guard caller side: extract the args object passed to fetchInternalQuery
-    // for listParentLinksQuery.
-    const callMatch = guardSrc.match(
-      /fetchInternalQuery\(\s*internal\.parent\.links\.listParentLinksQuery\s*,\s*\{([\s\S]*?)\}\s*\)/,
-    );
-    expect(
-      callMatch,
-      "guard must invoke fetchInternalQuery against listParentLinksQuery",
-    ).not.toBeNull();
-    const callBlock = callMatch![1];
-    const callKeys = Array.from(callBlock.matchAll(/(\w+)\s*:/g)).map((m) => m[1]);
-
-    // Every key the guard sends must be a key the validator declared, and
-    // every required validator key must be present in the guard's call.
-    for (const key of callKeys) {
-      expect(validatorKeys, `guard sent key "${key}" that validator does not declare`).toContain(
-        key,
-      );
-    }
-    for (const key of validatorKeys) {
-      expect(callKeys, `validator requires key "${key}" but guard does not send it`).toContain(key);
-    }
   });
 });
 

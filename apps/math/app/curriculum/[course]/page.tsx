@@ -1,9 +1,10 @@
+import { coursePageTitle } from "@/lib/student/page-title";
 import { requirePublishedCourse, type CourseParams } from "@/lib/courses/access";
 import { getServerSessionClaims } from "@/lib/auth/server";
 import { studentLessonPath } from "@/lib/student/navigation";
 import Link from "next/link";
 import { fetchQuery, api } from "@/lib/convex/server";
-import { getModuleConfig } from "@/lib/practice-tests/modules";
+import { moduleTitle } from "@/lib/student/module-title";
 
 // A new publication can change the public catalog without a Worker deployment.
 export const dynamic = "force-dynamic";
@@ -22,6 +23,10 @@ interface CurriculumUnit {
   description: string;
   objectives: string[];
   lessons: CurriculumLesson[];
+}
+
+export async function generateMetadata({ params }: { params: CourseParams }) {
+  return { title: coursePageTitle((await params).course, "Curriculum") };
 }
 
 /**
@@ -85,7 +90,8 @@ export default async function CurriculumPage({params}: {params: CourseParams}) {
                   id={`module-${unit.unitNumber}`}
                   className="font-display text-2xl font-semibold"
                 >
-                  {(courseKey==="im3"?getModuleConfig(unit.unitNumber)?.title:undefined) ?? unit.title}
+                  {moduleTitle(courseKey, unit.unitNumber, unit.title) ??
+                    `${unitLabel} ${unit.unitNumber}`}
                 </h2>
                 {unit.description && (
                   <p className="text-card-foreground/90 leading-relaxed">{unit.description}</p>

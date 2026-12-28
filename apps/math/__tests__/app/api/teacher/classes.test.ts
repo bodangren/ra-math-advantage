@@ -16,6 +16,10 @@ vi.mock("@/lib/convex/server", () => ({
   internal: {
     auth: {
       createClass: "create",
+      createTeacherAccount: "teacher",
+      classJoinCode: "code",
+      closeClass: "close",
+      updateStudentAccount: "update",
       createStudentAccount: "account",
       enrollStudent: "add",
       getClassRoster: "roster",
@@ -110,6 +114,9 @@ it("denies invalid roles, forged identities, bad input, and cross-site posts bef
     { ...create, academicYear: "2025-2027" },
     { action: "create", name: "A" },
     { ...account, username: "bad name" },
+    { action: "teacher", username: "bad name", displayName: "A" },
+    { action: "teacher", username: "ann", displayName: "A", role: "admin" },
+    { action: "update", studentId: "s", teacherProfileId: "other" },
     { ...account, password: "supplied" },
     { action: "add", username: "river" },
   ]) {
@@ -154,4 +161,47 @@ it("binds roster reads and status changes to the signed-in teacher and exact enr
     status: "withdrawn",
   });
   expect((await post({ ...data, status: "active" })).status).toBe(409);
+});
+
+it("binds account changes, join codes and closing to the signed-in teacher", async () => {
+  const teacherProfileId = "owner";
+  const scope = { classId: "one", courseKey: "im3" };
+  m.mutate.mockResolvedValueOnce("ABCD3479").mockResolvedValue({ ok: true });
+  const response = await post({ action: "code", ...scope, renew: false });
+  expect(await response.json()).toEqual({ code: "ABCD3479" });
+  expect((await post({ action: "close", classId: "one" })).ok).toBe(true);
+  expect((await post({ action: "update", studentId: "s", displayName: " B " })).ok).toBe(true);
+  expect((await post({ action: "update", studentId: "s", deactivate: true })).ok).toBe(true);
+  expect(m.mutate.mock.calls).toEqual([
+    ["code", { teacherProfileId, ...scope, renew: false }],
+    ["close", { teacherProfileId, classId: "one" }],
+    ["update", { teacherProfileId, studentProfileId: "s", displayName: "B" }],
+    ["update", { teacherProfileId, studentProfileId: "s", deactivate: true }],
+  ]);
+  m.mutate.mockResolvedValueOnce({ ok: false, reason: "shared_student" }).mockResolvedValue(null);
+  const shared = await post({ action: "update", studentId: "s", deactivate: true });
+  expect(shared.status).toBe(409);
+  expect((await shared.json()).error).toMatch(/another teacher/);
+  expect((await post({ action: "code", ...scope, renew: true })).status).toBe(403);
+});
+
+it("creates a teacher account and returns its password once", async () => {
+  m.mutate
+    .mockResolvedValueOnce({ ok: true })
+    .mockResolvedValueOnce({ ok: false, reason: "username_unavailable" });
+  const body = { action: "teacher", username: "ann_lee", displayName: "Ann Lee" };
+  const response = await post(body);
+  expect(response.headers.get("cache-control")).toContain("no-store");
+  const { username, password } = await response.json();
+  expect(username).toBe("ann_lee");
+  const [name, args] = m.mutate.mock.calls[0];
+  expect(name).toBe("teacher");
+  expect(args).toMatchObject({
+    teacherProfileId: "owner",
+    teacher: { preferredUsername: "ann_lee", displayName: "Ann Lee" },
+  });
+  expect(JSON.stringify(args).includes(password)).toBe(false);
+  const failed = await post(body);
+  expect(failed.status).toBe(409);
+  expect(await failed.json()).not.toHaveProperty("password");
 });

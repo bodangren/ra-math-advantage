@@ -63,12 +63,14 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
   const [testQuestions, setTestQuestions] = useState<StudentPracticeTestConfig["questions"]>([]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<CheckedAnswer[]>([]);
+  const [choice, setChoice] = useState<string>();
   const [checking, setChecking] = useState(false);
   const [checkFailed, setCheckFailed] = useState(false);
   const [retry, setRetry] = useState<"ready" | { answer: string } | null>(null);
   const current = testQuestions[currentQuestionIndex];
   const feedback = answers[currentQuestionIndex];
-  const selected = retry === "ready" ? undefined : (retry ?? feedback)?.answer;
+  const answering = !feedback || retry === "ready";
+  const selected = answering ? choice : (retry ?? feedback)?.answer;
   const score = answers.filter((answer) => answer.correct).length;
   const perLessonBreakdown = moduleConfig.lessons.flatMap(({ lessonId, title }) => {
     const sampled = answers.filter((_, index) => testQuestions[index].lessonId === lessonId);
@@ -115,6 +117,9 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
       })),
     );
     setAnswers([]);
+    setChoice(undefined);
+    setRetry(null);
+    setCheckFailed(false);
     setCurrentQuestionIndex(0);
     setCurrentPhase("assessment");
   };
@@ -138,6 +143,7 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
         typeof explanation !== "string"
       )
         throw new Error("Invalid practice feedback");
+      setChoice(undefined);
       setAnswers([...answers, { ...submitted, correct, correctAnswer, explanation, review }]);
     } catch {
       setCheckFailed(true);
@@ -190,14 +196,14 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
                   {moduleConfig.messaging.selectLessons}
                 </h3>
                 <div className="flex gap-2 mb-3">
-                  <Button variant="secondary" size="sm" onClick={handleSelectAllLessons}>
+                  <Button variant="secondary" className="min-h-11" onClick={handleSelectAllLessons}>
                     Select All
                   </Button>
-                  <Button variant="secondary" size="sm" onClick={handleClearAllLessons}>
+                  <Button variant="secondary" className="min-h-11" onClick={handleClearAllLessons}>
                     Clear All
                   </Button>
                 </div>
-                <div className="space-y-2">
+                <div>
                   {moduleConfig.lessons.map((lesson) => (
                     <div key={lesson.lessonId} className="flex items-center gap-2">
                       <Checkbox
@@ -205,7 +211,12 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
                         checked={selectedLessonIds.includes(lesson.lessonId)}
                         onCheckedChange={() => handleToggleLesson(lesson.lessonId)}
                       />
-                      <Label htmlFor={lesson.lessonId}>{lesson.title}</Label>
+                      <Label
+                        htmlFor={lesson.lessonId}
+                        className="flex min-h-11 flex-1 cursor-pointer items-center"
+                      >
+                        {lesson.title}
+                      </Label>
                     </div>
                   ))}
                 </div>
@@ -235,6 +246,7 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
 
               <div className="flex justify-end">
                 <Button
+                  className="min-h-11"
                   onClick={handleStartTest}
                   disabled={availableQuestions === 0 || questionCount === 0}
                 >
@@ -262,15 +274,28 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
                     key={option}
                     option={option}
                     selected={option === selected}
-                    correct={retry !== "ready" && option === feedback?.correctAnswer}
-                    onClick={() => {
-                      if (retry === "ready" && feedback) setRetry({ answer: option });
-                      else void handleAnswerQuestion(option);
-                    }}
-                    disabled={checking || (!!feedback && retry !== "ready")}
+                    checked={!answering}
+                    correct={!answering && option === feedback?.correctAnswer}
+                    onClick={() => setChoice(option)}
+                    disabled={checking || !answering}
                   />
                 ))}
               </div>
+              {answering && (
+                <Button
+                  className="mb-4 min-h-11"
+                  disabled={checking || choice === undefined}
+                  onClick={() => {
+                    if (choice === undefined) return;
+                    if (feedback) {
+                      setRetry({ answer: choice });
+                      setChoice(undefined);
+                    } else void handleAnswerQuestion(choice);
+                  }}
+                >
+                  Check answer
+                </Button>
+              )}
               {checking && <p role="status">Checking your answer…</p>}
               {checkFailed && <p role="alert">We could not check your answer. Try again.</p>}
               {retry === "ready" && <p role="status">Try again. Your first answer still counts.</p>}
@@ -305,7 +330,7 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
                       retry={() => setRetry("ready")}
                     />
                   )}
-                  <Button onClick={handleContinueQuestion}>
+                  <Button className="min-h-11" onClick={handleContinueQuestion}>
                     {moduleConfig.phaseContent.assessment.continueButton}
                   </Button>
                 </div>
@@ -394,12 +419,14 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
 function AnswerChoice({
   option,
   selected,
+  checked = true,
   correct,
   disabled,
   onClick,
 }: {
   option: string;
   selected: boolean;
+  checked?: boolean;
   correct: boolean;
   disabled: boolean;
   onClick: () => void;
@@ -408,8 +435,15 @@ function AnswerChoice({
     <Button
       variant="secondary"
       value={option}
+      aria-pressed={selected}
       className={`h-auto min-h-11 min-w-0 w-full flex-wrap [&_.katex_svg]:[width:revert-layer] [&_.katex_svg]:[height:revert-layer] whitespace-normal justify-start text-left disabled:opacity-100 ${
-        correct ? "border-2 border-green-600" : selected ? "border-2 border-red-600" : ""
+        correct
+          ? "border-2 border-green-600"
+          : selected
+            ? checked
+              ? "border-2 border-red-600"
+              : "border-2 border-primary"
+            : ""
       }`}
       onClick={onClick}
       disabled={disabled}
@@ -417,8 +451,8 @@ function AnswerChoice({
       <span className="min-w-0 max-w-full">
         <PracticeTestText text={option} answer />
       </span>
-      {selected && " "}
-      {selected && <strong>Your answer</strong>}
+      {checked && selected && " "}
+      {checked && selected && <strong>Your answer</strong>}
       {correct && " "}
       {correct && <strong>Correct answer</strong>}
     </Button>

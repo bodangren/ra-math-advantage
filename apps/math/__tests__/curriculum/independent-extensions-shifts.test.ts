@@ -53,7 +53,7 @@ it.each([
         ...props,
       }),
     );
-    const plane = screen.getByRole("img", { name: "Coordinate plane for graphing" });
+    const plane = screen.getByRole("application", { name: "Coordinate plane for graphing" });
     expect(plane.querySelector(".function-curve")).toBeNull();
     fireEvent.change(screen.getByLabelText(/midline/i), { target: { value: values[3] } });
     for (const { x, y } of plot) {

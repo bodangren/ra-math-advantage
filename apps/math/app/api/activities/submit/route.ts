@@ -127,6 +127,12 @@ export async function POST(request: Request) {
         { status: 409 },
       );
     }
+    if (error instanceof ConvexError && error.data === "unavailable") {
+      return NextResponse.json(
+        { error: "Ask your teacher to check your enrollment and lesson assignment." },
+        { status: 403 },
+      );
+    }
     const isConflict =
       error instanceof ConvexError
         ? error.data === IDEMPOTENCY_CONFLICT

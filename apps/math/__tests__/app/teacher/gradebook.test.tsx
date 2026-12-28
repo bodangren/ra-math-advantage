@@ -411,19 +411,36 @@ describe("GradebookPage", () => {
     const jsx = await GradebookPage({ searchParams: Promise.resolve({ unit: "1" }) });
     render(jsx);
 
-    const unitButtons = screen.getAllByRole("link", { name: /U\d+/ });
+    const unitButtons = screen.getAllByRole("link", { name: /^Module \d+$/ });
     expect(unitButtons.length).toBe(9);
+  });
+
+  it("does not report missing students for a module without lessons", async () => {
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    vi.mocked(fetchInternalQuery).mockResolvedValueOnce({ rows: [], lessons: [] });
+    const { default: Page } = await import("@/app/teacher/gradebook/page");
+    render(await Page({ searchParams: Promise.resolve({ unit: "2", q: "Al" }) }));
+    expect(screen.getByText("No published lessons are available for Module 2.")).toBeVisible();
+    expect(screen.queryByText(/No students/)).toBeNull();
   });
 
   it("shows no data message when rows are empty", async () => {
     const { fetchInternalQuery } = await import("@/lib/convex/server");
-    vi.mocked(fetchInternalQuery).mockResolvedValue({ rows: [], lessons: [] });
+    vi.mocked(fetchInternalQuery).mockResolvedValue({
+      rows: [],
+      lessons: createMockGradebookData().lessons,
+    });
 
     const { default: GradebookPage } = await import("@/app/teacher/gradebook/page");
     const jsx = await GradebookPage({ searchParams: Promise.resolve({ unit: "1" }) });
     render(jsx);
 
-    expect(screen.getByText(/no data for this unit/i)).toBeInTheDocument();
+    expect(screen.getByText(/No students are enrolled/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Add students" })).toHaveAttribute(
+      "href",
+      "/teacher/classes",
+    );
+    expect(screen.getByRole("link", { name: "Module 1" })).toHaveAttribute("aria-current", "page");
   });
 });
 
@@ -445,7 +462,7 @@ it("numbers lessons by module and order and keeps the whole title visible withou
   expect(screen.getByRole("columnheader", { name: /5\.11.*Unit Test/ })).toBeVisible();
   expect(screen.getByText("Intro to Quadratics")).not.toHaveClass("truncate");
   expect(screen.getByRole("region", { name: "Lesson progress" })).toHaveAttribute("tabindex", "0");
-  expect(screen.getByRole("link", { name: "U2" })).toHaveAttribute(
+  expect(screen.getByRole("link", { name: "Module 2" })).toHaveAttribute(
     "href",
     "/teacher/gradebook?unit=2&classId=one&q=Al",
   );

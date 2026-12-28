@@ -382,8 +382,10 @@ describe("SubmissionReviewPanel", () => {
       />,
     );
     const table = within(screen.getByRole("table", { name: "Compare attempts" }));
-    expect(table.getByRole("row", { name: "Rule Correct 2x - 1 Incorrect 2x + 1" })).toBeVisible();
-    expect(table.getByRole("row", { name: "Output Incorrect 6 Correct 5" })).toBeVisible();
+    expect(
+      table.getByRole("row", { name: "Rule Correct 2x - 1 Not correct 2x + 1" }),
+    ).toBeVisible();
+    expect(table.getByRole("row", { name: "Output Not correct 6 Correct 5" })).toBeVisible();
     expect(screen.queryByText("Practice with a different problem")).toBeNull();
     expect(screen.queryByText(/Suggested prerequisite check/)).toBeNull();
   });

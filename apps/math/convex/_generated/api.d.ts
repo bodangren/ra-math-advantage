@@ -10,6 +10,7 @@
 
 import type * as activities from "../activities.js";
 import type * as auth from "../auth.js";
+import type * as classStart from "../classStart.js";
 import type * as crons from "../crons.js";
 import type * as dashboardHelpers from "../dashboardHelpers.js";
 import type * as dev from "../dev.js";
@@ -19,9 +20,11 @@ import type * as efficacy_suppression from "../efficacy/suppression.js";
 import type * as exports from "../exports.js";
 import type * as integrated from "../integrated.js";
 import type * as learningEvidence from "../learningEvidence.js";
+import type * as lib_class_start from "../lib/class_start.js";
 import type * as lib_courses from "../lib/courses.js";
 import type * as lib_im3_practice from "../lib/im3_practice.js";
 import type * as lib_independent_history from "../lib/independent_history.js";
+import type * as lib_independent_work from "../lib/independent_work.js";
 import type * as lib_legacy_practice from "../lib/legacy_practice.js";
 import type * as lib_lesson_1_6_quiz from "../lib/lesson_1_6_quiz.js";
 import type * as lib_lesson_review from "../lib/lesson_review.js";
@@ -262,6 +265,7 @@ import type {
 declare const fullApi: ApiFromModules<{
   activities: typeof activities;
   auth: typeof auth;
+  classStart: typeof classStart;
   crons: typeof crons;
   dashboardHelpers: typeof dashboardHelpers;
   dev: typeof dev;
@@ -271,9 +275,11 @@ declare const fullApi: ApiFromModules<{
   exports: typeof exports;
   integrated: typeof integrated;
   learningEvidence: typeof learningEvidence;
+  "lib/class_start": typeof lib_class_start;
   "lib/courses": typeof lib_courses;
   "lib/im3_practice": typeof lib_im3_practice;
   "lib/independent_history": typeof lib_independent_history;
+  "lib/independent_work": typeof lib_independent_work;
   "lib/legacy_practice": typeof lib_legacy_practice;
   "lib/lesson_1_6_quiz": typeof lib_lesson_1_6_quiz;
   "lib/lesson_review": typeof lib_lesson_review;

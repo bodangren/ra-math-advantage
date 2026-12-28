@@ -160,7 +160,7 @@ it("infers a class course for a prior progress link and keeps it on module 13", 
     "gradebook",
     expect.objectContaining({ courseKey: "im2", unitNumber: 13, classId: "a" }),
   );
-  expect(screen.getByRole("link", { name: "U13" })).toHaveAttribute(
+  expect(screen.getByRole("link", { name: "Module 13" })).toHaveAttribute(
     "href",
     "/teacher/gradebook?unit=13&classId=a&course=im2",
   );

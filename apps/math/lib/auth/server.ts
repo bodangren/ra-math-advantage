@@ -22,7 +22,6 @@ import {
   getRequestSessionClaims as _getRequestSessionClaims,
   requireActiveRequestSessionClaims as _requireActiveRequestSessionClaims,
   requireActiveRoleRequestClaims as _requireActiveRoleRequestClaims,
-  requireRequestSessionClaims as _requireRequestSessionClaims,
 } from "@math-platform/core-auth";
 
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
@@ -45,23 +44,11 @@ export async function getServerSessionClaims(): Promise<SessionClaims | null> {
 }
 
 /**
- * Reads session claims from a request cookie header.
+ * Reads the session claims of an active account from a request cookie header.
  */
 export async function getRequestSessionClaims(request: Request): Promise<SessionClaims | null> {
-  return _getRequestSessionClaims(request, verifyToken, SESSION_COOKIE_NAME);
-}
-
-/**
- * Requires an authenticated request session and returns a JSON 401 response when absent.
- */
-export async function requireRequestSessionClaims(
-  request: Request,
-  unauthorizedMessage = "Unauthorized",
-): Promise<SessionClaims | Response> {
-  return _requireRequestSessionClaims(request, verifyToken, {
-    cookieName: SESSION_COOKIE_NAME,
-    unauthorizedMessage,
-  });
+  const claims = await _getRequestSessionClaims(request, verifyToken, SESSION_COOKIE_NAME);
+  return claims && (await verifyActiveCredential(claims)) ? claims : null;
 }
 
 /**
@@ -185,6 +172,9 @@ const verifyActiveCredential: ActiveCredentialVerifier = async (claims) => {
   return (
     credential !== null &&
     credential.isActive === true &&
+    // Token times use whole seconds. A new sign-in in the same second stays valid.
+    (!credential.sessionsValidFrom ||
+      claims.iat >= Math.floor(credential.sessionsValidFrom / 1000)) &&
     credential.profileId === claims.sub &&
     credential.username === claims.username &&
     credential.role === claims.role &&
@@ -206,6 +196,9 @@ export async function requireActiveRequestSessionClaims(
     serviceUnavailableMessage: "Service unavailable. Please try again later.",
   });
 }
+
+/** Keeps the name that routes for more than one role use. It has the same active-account check. */
+export const requireRequestSessionClaims = requireActiveRequestSessionClaims;
 
 /**
  * Requires a student server session for student-facing dashboard routes.

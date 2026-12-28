@@ -3,6 +3,7 @@ import { getStandardsCoverage } from "@/convex/teacher";
 import type { Doc, Id } from "@/convex/_generated/dataModel";
 import {
   assignLessonToClassHandler,
+  assignModuleToClassHandler,
   unassignLessonFromClassHandler,
   getTeacherClassesWithLessonsHandler,
   getAvailableLessonsHandler,
@@ -25,6 +26,7 @@ function makeQueryMockCtx(
       name: string;
       teacherId: Id<"profiles">;
       archived?: boolean;
+      startUnit?: number;
       createdAt: number;
       updatedAt: number;
     }>;
@@ -804,6 +806,59 @@ describe("teacher course boundaries", () => {
         classId: second._id,
       }),
     ).resolves.toEqual({ success: true, alreadyExists: false });
+    expect(insertCalls).toHaveLength(1);
+  });
+  it("returns the class start only when the teacher selected one", async () => {
+    const { mockCtx } = makeMutationMockCtx({
+      ...data,
+      classes: [{ ...second, startUnit: 6 }],
+    });
+    const read = { userId: owner, courseKey: "im2" };
+    await expect(getTeacherClassesWithLessonsHandler(mockCtx, read)).resolves.toMatchObject([
+      { classId: second._id, startUnit: 6 },
+    ]);
+    const plain = await getTeacherClassesWithLessonsHandler(
+      makeMutationMockCtx({ ...data, classes: [second] }).mockCtx,
+      read,
+    );
+    expect(plain[0]).not.toHaveProperty("startUnit");
+  });
+  it("assigns the published lessons of one module and keeps earlier assignments", async () => {
+    const module6 = [11, 12, 13].map((n) => ({ ...lesson(n), courseKey: "im2", unitNumber: 6 }));
+    const { mockCtx, insertCalls, deleteCalls } = makeMutationMockCtx({
+      ...data,
+      lessons: [...data.lessons, ...module6],
+      versions: [
+        ...data.versions,
+        ...module6.map(({ _id }, n) => ({
+          lessonId: _id,
+          version: 1,
+          status: n === 2 ? ("draft" as const) : ("published" as const),
+        })),
+      ],
+      classLessons: [
+        {
+          _id: "kept" as Id<"class_lessons">,
+          classId: second._id,
+          lessonId: module6[0]._id,
+          assignedAt: 1,
+          createdAt: 1,
+        },
+      ],
+    });
+    const args = { userId: owner, courseKey: "im2", classId: second._id, unitNumber: 6 };
+    await expect(assignModuleToClassHandler(mockCtx, args)).resolves.toEqual({
+      success: true,
+      added: 1,
+    });
+    expect(insertCalls.map((row) => row.lessonId)).toEqual([module6[1]._id]);
+    expect(deleteCalls).toEqual([]);
+    await expect(
+      assignModuleToClassHandler(mockCtx, { ...args, classId: targetClass }),
+    ).rejects.toThrow("Unauthorized");
+    await expect(assignModuleToClassHandler(mockCtx, { ...args, unitNumber: 7 })).rejects.toThrow(
+      "not available",
+    );
     expect(insertCalls).toHaveLength(1);
   });
   it("rejects mixed course IDs before reusing or changing an assignment", async () => {

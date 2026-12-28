@@ -1,6 +1,7 @@
 "use client";
 import { coursePath } from "@/lib/courses/paths";
 
+import { getCourse } from "@/lib/courses/registry";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { CompetencyHeatmapGrid } from "@/components/teacher/CompetencyHeatmapGrid";
@@ -41,7 +42,12 @@ export default function CompetencyHeatmapClient({
           <ChevronLeft className="size-4" aria-hidden="true" />
           Teacher dashboard
         </Link>
+        <p>{getCourse(courseKey).title}</p>
         <h1 className="text-3xl font-display font-bold text-foreground">Scores by standard</h1>
+        <p className="text-sm text-muted-foreground">
+          A standard is one learning goal of the course. A score appears after the app or a teacher
+          records evidence for that standard.
+        </p>
       </header>
       <TeacherRosterFilter
         classes={classes}

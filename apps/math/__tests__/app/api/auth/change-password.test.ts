@@ -2,6 +2,8 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 
 const mockRequireActiveRequestSessionClaims = vi.fn();
 const mockFetchInternalQuery = vi.fn();
+const mockSetCookie = vi.fn();
+vi.mock("next/headers", () => ({ cookies: async () => ({ set: mockSetCookie }) }));
 const mockFetchInternalMutation = vi.fn();
 vi.mock("@/lib/auth/server", () => ({
   requireActiveRequestSessionClaims: mockRequireActiveRequestSessionClaims,
@@ -17,7 +19,10 @@ vi.mock("@/lib/convex/server", () => ({
   },
 }));
 import {
+  SESSION_COOKIE_NAME,
   generatePasswordSalt,
+  getAuthJwtSecret,
+  verifySessionToken,
   hashPassword,
   PASSWORD_HASH_ITERATIONS,
   verifyPassword,
@@ -95,6 +100,7 @@ describe("POST /api/auth/change-password", () => {
       }),
     );
     expect(res.status).toBe(403);
+    expect(mockSetCookie).not.toHaveBeenCalled();
   });
 
   it("returns 200 when password changed successfully", async () => {
@@ -113,6 +119,12 @@ describe("POST /api/auth/change-password", () => {
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body.ok).toBe(true);
+    // Earlier sessions end. This browser gets a new session.
+    const [[cookie, token]] = mockSetCookie.mock.calls;
+    expect(cookie).toBe(SESSION_COOKIE_NAME);
+    const renewed = await verifySessionToken(token, getAuthJwtSecret());
+    expect(renewed).toMatchObject(identity);
+    expect(renewed!.iat).toBeGreaterThan(Date.now() / 1000 - 60);
     const [ref, args] = mockFetchInternalMutation.mock.calls[0];
     const [next, salt, iterations = PASSWORD_HASH_ITERATIONS] = mockHashPassword.mock.calls[0];
     expect(next === validChange.newPassword).toBe(true);

@@ -95,17 +95,16 @@ export async function findCardByStudentAndVariant(
     .first();
   if (current) return current;
 
-  const widenedLegacy = await ctx.db
+  // Many students share a legacy key. Read only this student's cards.
+  const cards = await ctx.db
     .query("srs_cards")
-    .withIndex("by_legacy_problem_family", (q) => q.eq("legacyProblemFamilyId", variantKey))
-    .first();
-  if (widenedLegacy?.studentId === studentId) return widenedLegacy;
-
-  const historic = await ctx.db
-    .query("srs_cards")
-    .withIndex("by_historic_problem_family", (q) => q.eq("problemFamilyId", variantKey))
-    .first();
-  return historic?.studentId === studentId ? historic : null;
+    .withIndex("by_student", (q) => q.eq("studentId", studentId))
+    .collect();
+  return (
+    cards.find((card) => card.legacyProblemFamilyId === variantKey) ??
+    cards.find((card) => card.problemFamilyId === variantKey) ??
+    null
+  );
 }
 
 export function dualWriteFields(variantKey: string, sourceTimestamp: number) {

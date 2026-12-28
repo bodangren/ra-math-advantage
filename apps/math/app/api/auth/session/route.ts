@@ -1,16 +1,13 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
-import {
-  SESSION_COOKIE_NAME,
-  getAuthJwtSecret,
-  verifySessionToken,
-} from "@math-platform/core-auth";
+import { SESSION_COOKIE_NAME } from "@math-platform/core-auth";
+import { getServerSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 
 /**
  * Handles GET requests to check the current authentication session.
- * Reads the JWT session cookie, verifies it, and returns the user's
+ * Reads the JWT session cookie, verifies it and the active account, and returns the user's
  * profile data if authenticated, or { authenticated: false } otherwise.
  *
  * @returns {JSX.Element} A JSON response with session info or an unauthenticated status.
@@ -23,7 +20,8 @@ export async function GET() {
     return NextResponse.json({ authenticated: false });
   }
 
-  const claims = await verifySessionToken(token, getAuthJwtSecret());
+  // This call throws when the account service is unavailable. Only a definite result clears the cookie.
+  const claims = await getServerSessionClaims();
   if (!claims) {
     cookieStore.set(SESSION_COOKIE_NAME, "", {
       httpOnly: true,

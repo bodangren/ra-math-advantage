@@ -56,7 +56,7 @@ function check(key: string, parent: number, entries: (string | number)[], pairs:
     enter("y-coordinate", String(y));
     fireEvent.click(screen.getByText("Plot point"));
   }
-  const svg = screen.getByRole("img", { name: "Coordinate plane for graphing" });
+  const svg = screen.getByRole("application", { name: "Coordinate plane for graphing" });
   expect(svg.querySelectorAll(".point-marker")).toHaveLength(plot.length);
   const path = svg.querySelector(
     graph.trigBranches ? ".polygon-line" : ".function-curve:not([stroke-dasharray])",

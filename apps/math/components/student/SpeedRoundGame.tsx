@@ -60,6 +60,7 @@ function generateQuestions(terms: GlossaryTerm[], count: number): Question[] {
 export function SpeedRoundGame({ terms, onComplete }: SpeedRoundGameProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [timeLeft, setTimeLeft] = useState(GAME_DURATION);
+  const [timed, setTimed] = useState(true);
   const [missed, setMissed] = useState<Question[]>([]);
   const lives = INITIAL_LIVES - missed.length;
   const [streak, setStreak] = useState(0);
@@ -95,7 +96,7 @@ export function SpeedRoundGame({ terms, onComplete }: SpeedRoundGameProps) {
   }, [startTime]);
 
   useEffect(() => {
-    if (isComplete) return;
+    if (isComplete || !timed) return;
 
     let remaining = GAME_DURATION;
     const timer = setInterval(() => {
@@ -108,7 +109,7 @@ export function SpeedRoundGame({ terms, onComplete }: SpeedRoundGameProps) {
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [isComplete, finish]);
+  }, [isComplete, timed, finish]);
 
   useEffect(() => {
     if (!isComplete || reported.current) return;
@@ -212,9 +213,9 @@ export function SpeedRoundGame({ terms, onComplete }: SpeedRoundGameProps) {
         <div className="flex items-center gap-1">
           <span className="text-muted-foreground">Time:</span>
           <span
-            className={`font-mono-num ${timeLeft <= 10 ? "text-red-500 animate-pulse" : "text-foreground"}`}
+            className={`font-mono-num ${timed && timeLeft <= 10 ? "text-red-500 animate-pulse" : "text-foreground"}`}
           >
-            {timeLeft}s
+            {timed ? `${timeLeft}s` : "No limit"}
           </span>
         </div>
         <div className="flex items-center gap-1">
@@ -229,6 +230,16 @@ export function SpeedRoundGame({ terms, onComplete }: SpeedRoundGameProps) {
           <span className="text-foreground font-mono-num">{streak}🔥</span>
         </div>
       </div>
+
+      {timed && (
+        <button
+          type="button"
+          className="min-h-11 rounded-md border px-3 py-2 text-sm"
+          onClick={() => setTimed(false)}
+        >
+          Turn off the time limit
+        </button>
+      )}
 
       <div className="h-2 bg-secondary rounded-full overflow-hidden">
         <div
@@ -245,7 +256,7 @@ export function SpeedRoundGame({ terms, onComplete }: SpeedRoundGameProps) {
       {feedback === "wrong" ? (
         <div className="space-y-4">
           <div role="status" className="rounded-xl border border-border bg-card p-4">
-            <p className="mb-2 font-semibold">Incorrect. Read the correct definition.</p>
+            <p className="mb-2 font-semibold">Not correct. Read the correct definition.</p>
             <p>{currentQuestion.correctDef}</p>
           </div>
           <button

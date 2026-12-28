@@ -46,12 +46,21 @@ describe("DailyPracticeCard", () => {
     expect(screen.getByTestId("practice-link")).toHaveTextContent("Start Practice →");
   });
 
-  it("shows view practice when no items are due", () => {
+  it("offers skill practice with a quiet link when no items are due", () => {
     render(
       <DailyPracticeCard dueCount={0} streak={3} lastPracticedAt="2026-04-15T10:00:00.000Z" />,
     );
 
-    expect(screen.getByTestId("practice-link")).toHaveTextContent("View Practice →");
+    const link = screen.getByTestId("practice-link");
+    expect(link).toHaveTextContent("Practice a specific skill");
+    expect(link).toHaveAttribute("href", "/student/im3/practice/skills");
+    expect(link).not.toHaveClass("bg-primary");
+  });
+
+  it("shows the school day in Bangkok, not the UTC day", () => {
+    // 06:30 on 5 January in Bangkok is still 4 January in UTC.
+    render(<DailyPracticeCard dueCount={0} streak={1} lastPracticedAt="2027-01-04T23:30:00Z" />);
+    expect(screen.getByText("Last practiced 1/5/2027")).toBeVisible();
   });
 
   it("renders last practiced date when available", () => {

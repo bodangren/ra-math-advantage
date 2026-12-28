@@ -23,14 +23,14 @@ describe("StudentNavigation", () => {
       render(<StudentNavigation {...defaultProps} activeRoute="/student/dashboard" />);
 
       const dashboardLink = screen.getByText("Dashboard");
-      expect(dashboardLink.closest("a")).toHaveClass("text-orange-600");
+      expect(dashboardLink.closest("a")).toHaveClass("text-primary");
     });
 
     it("does not highlight inactive routes", () => {
       render(<StudentNavigation {...defaultProps} activeRoute="/student/dashboard" />);
 
       const lessonsLink = screen.getByText("Lessons");
-      expect(lessonsLink.closest("a")).not.toHaveClass("text-orange-600");
+      expect(lessonsLink.closest("a")).not.toHaveClass("text-primary");
     });
   });
 

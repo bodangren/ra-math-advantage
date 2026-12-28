@@ -1,5 +1,6 @@
 import { moduleCounts } from "@/app/teacher/roster";
 import { coursePath } from "@/lib/courses/paths";
+import { getCourse } from "@/lib/courses/registry";
 import { requireCourse, type CourseParams } from "@/lib/courses/access";
 import {
   rosterFilter,
@@ -59,7 +60,22 @@ export default async function TeacherUnitsPage({ params: route, searchParams }: 
 
   return (
     <div className="max-w-5xl mx-auto min-w-0 space-y-6 py-8">
-      <h1 className="text-3xl font-display font-bold text-foreground">{unitLabel}s</h1>
+      <header className="space-y-1">
+        <p>{getCourse(courseKey).title}</p>
+        <h1 className="text-3xl font-display font-bold text-foreground">{unitLabel}s</h1>
+        <p className="text-sm text-muted-foreground">
+          Preview each lesson before class. To give a lesson to a class, open{" "}
+          <Link
+            className="underline"
+            href={rosterHref(coursePath("teacher", courseKey, "lessons"), {
+              classId: filter.classId,
+            })}
+          >
+            Assign lessons
+          </Link>
+          .
+        </p>
+      </header>
       <nav aria-label={`${unitLabel}s`} className="flex flex-wrap gap-2">
         {Array.from({ length: MODULE_COUNT }, (_, i) => i + 1).map((number) => (
           <Link

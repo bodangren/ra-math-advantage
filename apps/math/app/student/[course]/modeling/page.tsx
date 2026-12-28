@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { requireCourse, type CourseParams } from "@/lib/courses/access";
 import tasks from "@/curriculum/precalc/modeling.json";
 
+export const metadata = { title: "Free-response practice" };
+
 export default async function ModelingPractice({
   params,
   searchParams,
@@ -22,7 +24,7 @@ export default async function ModelingPractice({
   return (
     <main className="mx-auto max-w-4xl space-y-6 px-5 py-8">
       <nav className="print:hidden flex gap-4 flex-wrap underline" aria-label="Practice">
-        <Link href="/student/precalc/practice">Practice</Link>
+        <Link href="/student/dashboard?course=precalc">Dashboard</Link>
         <Link href="/student/precalc/assessments">Skill checks</Link>
         <Link href="/student/precalc/lesson">All lessons</Link>
       </nav>

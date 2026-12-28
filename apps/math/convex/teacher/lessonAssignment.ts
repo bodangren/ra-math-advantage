@@ -62,6 +62,7 @@ export interface ClassWithLessons {
   courseKey: MathCourse;
   classId: string;
   className: string;
+  startUnit?: number;
   assignedLessonIds: string[];
   assignedLessonTitles?: Record<string, string>;
 }
@@ -113,6 +114,7 @@ export async function getTeacherClassesWithLessonsHandler(
       courseKey,
       classId: cls._id,
       className: cls.name,
+      ...(cls.startUnit !== undefined && { startUnit: cls.startUnit }),
       // Retain missing lessons so the teacher can remove the obsolete assignment.
       assignedLessonIds: classLessons.flatMap(({ lessonId }, i) =>
         !lessons[i] || courseOf(lessons[i]) === courseKey ? [lessonId] : [],
@@ -291,6 +293,39 @@ export const assignLessonToClass = internalMutation({
     courseKey: v.optional(v.string()),
   },
   handler: assignLessonToClassHandler,
+});
+
+/** Assigns each published lesson of one module in one transaction. Earlier assignments stay. */
+export async function assignModuleToClassHandler(
+  ctx: MutationCtx,
+  args: {
+    userId: Id<"profiles">;
+    classId: Id<"classes">;
+    unitNumber: number;
+    courseKey?: string;
+  },
+) {
+  const { unitNumber, ...assignment } = args;
+  const editions = (await getAuthorizedTeacher(ctx, args.userId))
+    ? await getModuleEditions(ctx, args.userId, unitNumber, args.courseKey)
+    : [];
+  if (!editions.length) throw new Error("This module is not available for assignment.");
+  let added = 0;
+  for (const { lesson } of editions) {
+    const result = await assignLessonToClassHandler(ctx, { ...assignment, lessonId: lesson._id });
+    if (!result.alreadyExists) added += 1;
+  }
+  return { success: true, added };
+}
+
+export const assignModuleToClass = internalMutation({
+  args: {
+    userId: v.id("profiles"),
+    classId: v.id("classes"),
+    unitNumber: v.number(),
+    courseKey: v.optional(v.string()),
+  },
+  handler: assignModuleToClassHandler,
 });
 
 export interface UnassignLessonResult {

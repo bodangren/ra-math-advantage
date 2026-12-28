@@ -19,6 +19,7 @@ import { graphSteps } from "../../lib/activities/graph-review";
 import { polynomialSteps } from "../../lib/activities/polynomial-review";
 import { rationalSteps } from "../../lib/activities/rational-review";
 import { independentExtensions } from "../../curriculum/im3/independent-extensions";
+import { independentPracticeFor } from "../../lib/courses/independent";
 import { authoredPractice } from "../../lib/activities/server-grading";
 import type { QueryCtx } from "../_generated/server";
 import type { Doc } from "../_generated/dataModel";
@@ -339,14 +340,10 @@ export function currentLessonPractice({
   const match = /^math\.im3\.lesson\.(\d+\.\d+)\.example-([1-9]\d*)\.(guided|independent)$/.exec(
     stableActivityId ?? "",
   );
-  if (!match || !props) return;
-  const [, lesson, number, mode] = match;
-  const practice = authoredPractice(
-    lesson,
-    Number(number),
-    mode === "guided" ? "guided" : "independent",
-  );
-  if (!practice) return;
+  const practice = match
+    ? authoredPractice(match[1], Number(match[2]), match[3] === "guided" ? "guided" : "independent")
+    : independentPracticeFor(stableActivityId);
+  if (!practice || !props) return;
   const expected = publicLesson11Practice(practice);
   if (
     JSON.stringify(convexToJson(props as Value)) === JSON.stringify(convexToJson(expected as Value))

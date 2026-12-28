@@ -42,7 +42,7 @@ it("shows signed-out links on phones and keeps the sign-in label readable", asyn
   expect(toggle).toHaveFocus();
   fireEvent.click(toggle);
   const mobile = within(screen.getByRole("navigation", { name: "Course navigation" }));
-  for (const name of ["Home", "Preface", "Curriculum"])
+  for (const name of ["Home", "Curriculum", "Glossary"])
     expect(mobile.getByRole("link", { name })).toBeVisible();
   fireEvent.click(mobile.getByRole("link", { name: "Curriculum" }));
   expect(toggle.closest("details")).not.toHaveAttribute("open");
@@ -62,12 +62,9 @@ it.each([
     const nav = within(screen.getByRole("navigation", { name }));
     expect(nav.getByRole("link", { name: "Dashboard" })).toHaveAttribute("href", url);
     expect(nav.queryByRole("link", { name: "Home" })).toBeNull();
-    if (role === "student")
-      expect(nav.getByRole("link", { name: "My courses" })).toHaveAttribute(
-        "href",
-        "/student/dashboard",
-      );
-    else expect(nav.queryByRole("link", { name: "My courses" })).toBeNull();
+    const targets = nav.getAllByRole("link").map((link) => link.getAttribute("href"));
+    expect(new Set(targets).size).toBe(targets.length);
+    expect(nav.queryByRole("link", { name: "Preface" })).toBeNull();
   }
   const account = screen.getByLabelText(/^Account menu, /);
   expect(account).toHaveAttribute("aria-label", "Account menu, DU");

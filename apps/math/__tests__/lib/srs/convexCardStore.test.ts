@@ -36,6 +36,7 @@ describe("ConvexCardStore.saveCardAndReview", () => {
     const mockQuery = {
       withIndex: vi.fn().mockReturnValue({
         first: vi.fn().mockResolvedValue(null),
+        collect: async () => [],
       }),
     };
     const mockRunMutation = vi.fn().mockResolvedValue(undefined);

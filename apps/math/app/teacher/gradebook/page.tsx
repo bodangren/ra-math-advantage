@@ -35,20 +35,26 @@ export default async function GradebookPage({ searchParams }: PageProps) {
   const { filter, scope, query, course } = await teacherReportScope(params);
   const UNIT_COUNT = moduleCounts[course.courseKey];
   const apGradebook = course.courseKey === "precalc" ? "/teacher/precalc/review/gradebook" : null;
-  const unitNumber = Math.max(1, Math.min(UNIT_COUNT, parseInt(unit ?? "1", 10) || 1));
+  // Without a selected unit, the report opens at the class start.
+  const selectedUnit =
+    unit === undefined ? undefined : Math.max(1, Math.min(UNIT_COUNT, parseInt(unit, 10) || 1));
 
   const data: {
     classes: { id: string; name: string }[];
     rows: GradebookRow[];
     lessons: GradebookLesson[];
+    startUnit?: number;
   } | null = await readProgressReport("rows", (reportStart) =>
     fetchInternalQuery(internal.teacher.getTeacherGradebookData, {
       ...scope,
-      unitNumber,
+      unitNumber: selectedUnit,
       ...query,
       reportStart,
     }).catch(() => null),
   );
+
+  const startUnit = data?.startUnit ?? 1;
+  const unitNumber = selectedUnit ?? startUnit;
 
   if (!data) {
     return (
@@ -78,7 +84,8 @@ export default async function GradebookPage({ searchParams }: PageProps) {
           <p>{course.title}</p>
           <h1 className="text-3xl font-display font-bold text-foreground">Lesson progress</h1>
           <p className="text-sm text-muted-foreground">
-            The table shows phase progress. Select a status to review answers and scores.
+            Each lesson has several phases. Completed means that the student finished each phase. It
+            does not mean that each answer is correct. Select a status to review answers and scores.
           </p>
           <Link
             href={rosterHref(coursePath("teacher", course.courseKey, "competency"), filter)}
@@ -105,23 +112,30 @@ export default async function GradebookPage({ searchParams }: PageProps) {
         classes={data?.classes ?? []}
         unit={String(unitNumber)}
       />
-      {/* Unit selector */}
-      <div className="flex flex-wrap gap-2">
+      <nav aria-label={`${course.unitLabel}s`} className="flex flex-wrap gap-2">
         {Array.from({ length: UNIT_COUNT }, (_, i) => i + 1).map((u) => (
           <Link
             key={u}
             href={rosterHref(`/teacher/gradebook?unit=${u}`, filter)}
+            aria-current={u === unitNumber ? "page" : undefined}
             className={[
-              "px-3 py-1.5 rounded-md text-sm font-mono-num font-medium border transition-colors",
+              "inline-flex min-h-11 items-center px-3 py-1.5 rounded-md text-sm font-mono-num font-medium border transition-colors",
               u === unitNumber
                 ? "bg-primary text-primary-foreground border-transparent"
                 : "border-border text-muted-foreground hover:bg-muted/40",
             ].join(" ")}
           >
-            U{u}
+            {course.unitLabel} {u}
           </Link>
         ))}
-      </div>
+      </nav>
+
+      {unitNumber < startUnit && (
+        <p>
+          The class starts at {course.unitLabel} {startUnit}. Work in this{" "}
+          {course.unitLabel.toLowerCase()} is review. It is not missing work.
+        </p>
+      )}
 
       {/* Grid */}
       <div
@@ -130,7 +144,7 @@ export default async function GradebookPage({ searchParams }: PageProps) {
         tabIndex={0}
         className="rounded-xl border border-border overflow-x-auto"
       >
-        <table className="w-full text-xs">
+        <table className="w-full text-sm">
           <thead className="bg-muted/50 border-b border-border">
             <tr>
               <th className="text-left px-4 py-3 font-medium text-muted-foreground min-w-28 max-w-32 sticky left-0 bg-card">
@@ -140,12 +154,12 @@ export default async function GradebookPage({ searchParams }: PageProps) {
                 <th
                   key={lesson.lessonId}
                   scope="col"
-                  className="text-center px-2 py-3 font-medium text-muted-foreground min-w-48 align-top"
+                  className="text-center px-2 py-3 font-medium text-muted-foreground min-w-28 align-top"
                 >
                   <span className="block font-semibold text-foreground">
                     Lesson {unitNumber}.{lesson.orderIndex}
                   </span>
-                  <span className="block text-balance [overflow-wrap:anywhere]">
+                  <span className="block text-xs text-balance break-words">
                     {lesson.lessonTitle}
                   </span>
                 </th>
@@ -159,9 +173,18 @@ export default async function GradebookPage({ searchParams }: PageProps) {
                   colSpan={lessons.length + 1}
                   className="px-4 py-8 text-center text-muted-foreground"
                 >
-                  {filter.q || filter.classId
-                    ? "No students match these filters."
-                    : "No data for this unit."}
+                  {!lessons.length ? (
+                    `No published lessons are available for ${course.unitLabel} ${unitNumber}.`
+                  ) : filter.q || filter.classId ? (
+                    "No students match these filters."
+                  ) : (
+                    <>
+                      No students are enrolled.{" "}
+                      <Link className="underline" href={rosterHref("/teacher/classes", filter)}>
+                        Add students
+                      </Link>
+                    </>
+                  )}
                 </td>
               </tr>
             ) : (
@@ -221,7 +244,7 @@ export default async function GradebookPage({ searchParams }: PageProps) {
           In Progress
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded bg-muted/30 inline-block" />
+          <span className="w-3 h-3 rounded border border-muted-foreground bg-muted/30 inline-block" />
           Not Started
         </span>
       </div>

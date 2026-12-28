@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
 const mockFetchInternalQuery = vi.fn();
-const mockVerifySessionToken = vi.fn();
+const mockGetServerSessionClaims = vi.fn();
 const mockCookiesGet = vi.fn();
 const mockCookiesSet = vi.fn();
 const mockCookies = vi.fn(() => Promise.resolve({ get: mockCookiesGet, set: mockCookiesSet }));
@@ -11,11 +11,7 @@ vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: mockFetchInternalQuery,
   internal: { auth: { getAccountSettingsContext: "auth:getAccountSettingsContext" } },
 }));
-vi.mock("@math-platform/core-auth", () => ({
-  verifySessionToken: mockVerifySessionToken,
-  SESSION_COOKIE_NAME: "bm_session",
-  getAuthJwtSecret: () => "test-secret",
-}));
+vi.mock("@/lib/auth/server", () => ({ getServerSessionClaims: mockGetServerSessionClaims }));
 
 describe("GET /api/auth/session", () => {
   beforeEach(() => {
@@ -32,9 +28,9 @@ describe("GET /api/auth/session", () => {
     expect(body.authenticated).toBe(false);
   });
 
-  it("returns authenticated: false and clears cookie when token invalid", async () => {
+  it("returns authenticated: false and clears the cookie for an invalid token or an inactive account", async () => {
     mockCookiesGet.mockReturnValue({ value: "bad-token" });
-    mockVerifySessionToken.mockResolvedValue(null);
+    mockGetServerSessionClaims.mockResolvedValue(null);
     const { GET } = await import("@/app/api/auth/session/route");
     const res = await GET();
     const body = await res.json();
@@ -48,7 +44,7 @@ describe("GET /api/auth/session", () => {
 
   it("returns authenticated: true with user and profile", async () => {
     mockCookiesGet.mockReturnValue({ value: "valid-token" });
-    mockVerifySessionToken.mockResolvedValue({
+    mockGetServerSessionClaims.mockResolvedValue({
       sub: "p1",
       username: "alice",
       role: "student",
@@ -69,5 +65,13 @@ describe("GET /api/auth/session", () => {
     expect(body.authenticated).toBe(true);
     expect(body.user.username).toBe("alice");
     expect(body.profile).toBeDefined();
+  });
+
+  it("keeps the cookie when the account service is unavailable", async () => {
+    mockCookiesGet.mockReturnValue({ value: "valid-token" });
+    mockGetServerSessionClaims.mockRejectedValue(new Error("offline"));
+    const { GET } = await import("@/app/api/auth/session/route");
+    await expect(GET()).rejects.toThrow();
+    expect(mockCookiesSet).not.toHaveBeenCalled();
   });
 });

@@ -5,12 +5,14 @@ import { StudentDashboardLayout } from "@math-platform/app-shell/layout";
 import Link from "next/link";
 import { requireStudentSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
-import { getModuleConfig } from "@/lib/practice-tests/modules";
+import { moduleTitle } from "@/lib/student/module-title";
 import { buildStudentDashboardViewModel, type StudentDashboardUnit } from "@/lib/student/dashboard";
 import { DailyPracticeCard } from "@/components/student/DailyPracticeCard";
 import { RecommendedNextPanel } from "@/components/student/RecommendedNextPanel";
 import { resolveStudentSkills } from "@/lib/student/skill-lessons.server";
 import type { StudentVisualizationV1 } from "@math-platform/knowledge-space-practice";
+
+export const metadata = { title: "Dashboard" };
 
 /** Renders course progress and daily practice. */
 export default async function StudentDashboardPage({
@@ -54,37 +56,32 @@ export default async function StudentDashboardPage({
             key={key}
             href={`/student/dashboard?course=${key}`}
             aria-current={key === courseKey ? "page" : undefined}
-            className="inline-flex min-h-11 items-center rounded-lg border px-4 text-sm font-semibold text-primary underline aria-current:bg-muted"
+            className="inline-flex min-h-11 items-center rounded-lg border px-4 text-sm font-semibold text-primary underline aria-[current=page]:border-primary aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground aria-[current=page]:no-underline"
           >
             {title}
           </Link>
         ))}
       </nav>
     ) : null;
-  if (courseKey === "precalc")
+  if (courseKey === "precalc") {
+    const { default: PrecalcDashboard } = await import("@/components/precalc/Dashboard");
     return (
-      <StudentDashboardLayout nextWork={switcher} practice={null}>
-        <section aria-label={selected.title} data-course={courseKey} className="space-y-4">
-          <h2 className="text-xl font-semibold">{selected.title}</h2>
-          <div className="flex flex-wrap gap-6">
-            <Link className="py-3 text-primary underline" href="/student/precalc/practice">
-              Continue practice
-            </Link>
-            <Link className="py-3 text-primary underline" href="/student/precalc/lesson">
-              All lessons
-            </Link>
-            <Link
-              className="py-3 text-primary underline"
-              href="/student/precalc/lesson?view=history"
-            >
-              My written work
-            </Link>
+      <div data-course={courseKey}>
+        <section
+          aria-label={selected.title}
+          className="mx-auto max-w-4xl space-y-3 px-4 pt-6 sm:px-6"
+        >
+          {switcher}
+          <p className="font-semibold text-primary">{selected.title}</p>
+          <div className="flex flex-wrap gap-x-6">
             {skills}
             {prerequisites}
           </div>
         </section>
-      </StudentDashboardLayout>
+        {await PrecalcDashboard({ learnerId: claims.sub })}
+      </div>
     );
+  }
   const rawUnits: StudentDashboardUnit[] = await fetchInternalQuery(
     internal.student.getDashboardData,
     { userId: claims.sub, courseKey },
@@ -212,7 +209,10 @@ export default async function StudentDashboardPage({
             {completed} of {total} lesson{total === 1 ? "" : "s"} complete
           </p>
         )}
-        {vm.units.map((unit) => (
+        {[
+          ...vm.units.filter((unit) => !unit.beforeStart),
+          ...vm.units.filter((unit) => unit.beforeStart),
+        ].map((unit) => (
           <details key={unit.unitNumber} open={unit.nextLesson !== null} className="space-y-3">
             <summary className="cursor-pointer py-2 text-primary">
               <h2 className="inline font-display text-lg font-semibold text-foreground">
@@ -223,9 +223,12 @@ export default async function StudentDashboardPage({
                     <span className="font-mono-num text-primary">
                       {unitLabel} {unit.unitNumber}
                     </span>
-                    {" · "}
-                    {(im3 ? getModuleConfig(unit.unitNumber)?.title : undefined) ?? unit.unitTitle}
+                    {moduleTitle(courseKey, unit.unitNumber, unit.unitTitle) &&
+                      ` · ${moduleTitle(courseKey, unit.unitNumber, unit.unitTitle)}`}
                   </>
+                )}{" "}
+                {unit.beforeStart && (
+                  <span className="ml-2 text-sm text-muted-foreground">Review</span>
                 )}{" "}
                 <span className="ml-2 inline-block font-mono-num text-sm text-muted-foreground">
                   {unit.completedLessons} of {unit.lessons.length} lesson
@@ -273,7 +276,7 @@ export default async function StudentDashboardPage({
                         <span className="font-semibold text-foreground">Done</span>
                       ) : (
                         <span>
-                          {lesson.completedPhases} of {lesson.totalPhases} step
+                          {lesson.completedPhases} of {lesson.totalPhases} phase
                           {lesson.totalPhases === 1 ? "" : "s"}
                         </span>
                       )}
