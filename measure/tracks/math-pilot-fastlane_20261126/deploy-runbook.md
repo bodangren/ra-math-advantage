@@ -121,6 +121,25 @@ Sign in as the first teacher. Open Classes. Use a synthetic student for the firs
 Complete a phase of Integrated Math 3 Lesson 1.1. Reload and compare the teacher gradebook.
 Record the result. Repeat the checks for each release. Use the same backend and domain for AP Precalculus.
 
+## Class rehearsal
+
+Run the checks separately for `im1`, `im2`, `im3` and `precalc` on the checked release.
+Use one network. Record the network route. Each run adds a class and synthetic accounts.
+Use a dedicated synthetic teacher with access to the course. Do not use a school roster.
+
+1. Set `PILOT_ORIGIN` to the verified HTTPS origin without a trailing slash. Set `PILOT_COURSE` to the course key.
+2. Use a new `PILOT_RUN_ID` of 5 to 10 lowercase letters or digits. Set `PILOT_SIZE` to `1` for the first run. Use `40` for the class run.
+3. Supply `PILOT_TEACHER_USERNAME` and `PILOT_TEACHER_PASSWORD` through the approved secret entry method. Do not write the password to a file or log.
+4. Check the target, course, run identifier and size. Set `PILOT_LIVE_CONFIRM` to those four values in that order. Separate them with a slash.
+5. From `apps/math`, run `node scripts/pilot/classroom.mjs` with Node 24. Record the counts, the 95th percentile save time, errors and provider limits.
+6. Check that every student signed in, saved and reloaded. Check the same number of results in the teacher view. Stop on any mismatch.
+
+For IM1 and IM2 the script assigns Lesson 1.1 and checks **Checkpoint results** for the selected class.
+For IM3 and AP Precalculus the script checks the restored work and the lesson gradebook.
+Use a separate synthetic student to check a correction. In **Checkpoint results**, select the student and **Export this module**.
+Open the private report from the teacher dashboard. In **Student progress**, review the matching course.
+Check the dates of the first answer, the guided answers and the correction. A correction alone does not establish mastery.
+
 ## Failure procedure
 
 Follow D13 in [the deployment specification](../prod-deploy-pipeline_20261114/spec.md).

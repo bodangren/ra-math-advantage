@@ -865,3 +865,22 @@ The tests at `9c15ed31f` and `0f77d853a` found 16 failures. Each study read, rat
 Chrome initially ignored a click on **Start Flashcard Session** before the page attached its controls. Three tests at `822d7a301` reproduced the issue. At `b7ea1b019`, Chrome opened Matching, Speed Round and Flashcards on the first click. The synthetic student saved a rating and reloaded the review list. The final 204 tests in 17 suites passed. Formatting, lint, the type check, the release build, the local Worker checks and the project checks passed. These runs overlap. Do not add their totals.
 
 Wrangler confirmed access. The account had no active or pending zone. The signed-in Convex command line found the existing IM3 project and no deployment with the reference `school`. The browser requires a separate sign-in. No purchase, production change or school data transfer occurred.
+
+### Four local classes on 28 December
+
+The script at `62562f8c8` ran in the locked copy on Node 24. It used an isolated Convex backend and a direct localhost connection. Each course first passed a one-student check. Each class below then used 40 new synthetic accounts. The script ran one course at a time.
+
+| Course | Run | Students signed in | Saved | Reloaded | Teacher results | 95th percentile save time |
+|---|---|---:|---:|---:|---:|---:|
+| IM1 | sy6j19zk | 40 | 40 | 40 | 40 | 809 ms |
+| IM2 | sy6j1mwb | 40 | 40 | 40 | 40 | 769 ms |
+| IM3 | sy6j21g0 | 40 | 40 | 40 | 40 | 424 ms |
+| AP Precalculus | sy6j2anj | 40 | 40 | 40 | 40 | 649 ms |
+
+No request failed. No run reported HTTP 429 or a provider limit. For IM1 and IM2 the teacher assigned Lesson 1.1 before the students opened it. The script read the selected class and the first checkpoint column. For IM3 it checked the saved skill and the lesson gradebook. For AP it checked the written response and the lesson gradebook. The results do not measure the school network or a remote deployment.
+
+In separate local classes, two synthetic students missed Lesson 1.1 and corrected it. The IM1 student needed a hint on the earlier step. The IM2 student needed a hint on the retry. Chrome exported both histories from **Checkpoint results** and imported them in **Student progress**. Each report showed two checkpoint attempts and the correct follow-up dates. Neither report created a mastery decision or a MAP Growth comparison. No name, user identifier or class identifier appeared in either export.
+
+The class filter controls which students the teacher can select. A saved attempt identifies the course activity and the student. It does not identify the class. The export covers the selected student's work across classes in the course. The app blocks a module export if it cannot verify the sequence or if any lesson exceeds 100 saved answers, including guided answers.
+
+The four initial history checks, four teacher checks, eleven rehearsal checks and two offline instructions checks failed before their fixes. The final 126 focused tests in 11 suites passed. All three offline Chrome tests passed. Formatting, lint, the type check, the build, the release markers and the project checks passed. The local Worker denied a signed-out report request. It preserved the 14 checked sign-in destinations.

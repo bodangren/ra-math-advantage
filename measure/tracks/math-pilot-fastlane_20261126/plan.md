@@ -307,6 +307,8 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 - [x] Merge the 16 remote commits through `aabd3e6b7` with the unified app. Daniel approved this local merge only. All 266 checks passed. Wait for track closeout before the push. `151859144`
 - [x] Check IM3 access on every Study Hub request. Keep each retry with the original student. Use separate labels for polynomial degree and angle measure. `9c15ed31f` `0f77d853a` `0adc230e8` `a4b08866e`
 - [x] Prevent the first click from failing while IM3 study controls load. Verify immediate use in Chrome. `822d7a301` `b7ea1b019`
+- [x] Show dated IM1 and IM2 checkpoint attempts for one authorized student. Keep follow-up answers separate. Export anonymous rows to the offline report. Check both courses in Chrome. `814524176` `48db682e0` `145b5ebf9` `c061abfc5` `105260aae` `e8785efee`
+- [x] Cover IM1 and IM2 in the classroom rehearsal. Verify assignment, save, reload and class results locally. Keep the live checks open under T8.1. `d0746b239` `62562f8c8`
 
 ## Phase P5: AP Precalculus import and Stage B deployment
 
@@ -439,6 +441,7 @@ Complete T8.1 through T8.4 for Stage A. Complete T8.5 through T8.7 after P5.
 - [x] Restore the IM3 text fallback for an approved skill with incomplete lesson data. Block links to other courses. `ff3bcca9a`
 - [x] Read the ordered course index in batches. `21d84487e` Check next-lesson suggestions under class load.
 - [~] Task: T8.1 — Measure class load (Green; orchestrator runs the script).
+    - All [four local classes](./evidence.md#four-local-classes-on-28-december) passed. Repeat on the school domain and record the route.
     - Write a script in `apps/math/scripts/pilot/` with Node `fetch`. Add no dependency.
     - Use 40 synthetic students on one network. Sign in, answer, and reload on the live URL.
     - Use a Hong Kong route if one exists on this machine. Otherwise run direct. Record the route in `evidence.md`.
