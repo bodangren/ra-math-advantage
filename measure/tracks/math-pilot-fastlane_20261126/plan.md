@@ -497,7 +497,7 @@ Complete T7.1 through T7.4 for Stage A. T7.5 closes the remaining Precalculus wo
 The unified app passed the combined Review A+B at `ff3bcca9a`. Business Math is outside the user scope.
 The [school release](./evidence.md#school-release-on-workers-paid) used the checked build for the live classes.
 
-## Phase P8: Class load and data
+## Phase P8: Class load and data [checkpoint: 367d19c5a]
 
 Complete T8.1 through T8.4 for Stage A. Complete T8.5 through T8.7 after P5.
 
@@ -555,21 +555,21 @@ Complete T8.1 through T8.4 for Stage A. Complete T8.5 through T8.7 after P5.
     - Use `git rm --cached` for the publisher files. Add the applicable pattern to `.gitignore`.
     - Keep the files on disk. Do not rewrite history.
     - Done when the publisher PDFs remain on disk but Git does not track them. CI does not require those tracked paths.
-- [ ] Task: T9.2 — Compute repository CI cost (Green).
+- [~] Task: T9.2 — Compute repository CI cost (Green).
     - Inspect `.github/workflows` for jobs, matrix dimensions, and triggers.
     - Use `gh run list` for typical runtime. Calculate monthly Actions minutes for the current workload.
     - Record the calculation and applicable free Actions allowance in `evidence.md`.
     - Done when the evidence shows whether private repository CI fits the free allowance.
-- [b] Task: T9.2a — Make the repo private only if CI stays inside the free Actions minutes; else leave it public without the PDFs. deferred:orchestrator
+- [~] Task: T9.2a — Change repository visibility only if the free allowance covers the expected workload.
     - Done when the evidence records the decision and the resulting visibility.
-- [ ] Task: T9.3 — Rehearse the class on the live URL (orchestrator; Green).
+- [~] Task: T9.3 — Rehearse the class on the live URL (orchestrator; Green).
     - Use a synthetic class in each course. Sign in as the teacher, create a class, create students, and assign a lesson.
     - Sign in as a student. Finish a phase and reload. Verify the gradebook score.
     - Reset a student password as the teacher. Verify the student can sign in with the new password.
     - Check access through the school's Hong Kong VPN when available. Check direct access for home users. Record the devices and networks.
     - Done when the signed checklist records the result of each action, the URL, and the tested commit. Report the URL to the PM.
 - [b] Task: T9.3a — Approve the real school class day. Done when Daniel authorizes the class after school privacy and access checks. deferred:daniel
-- [ ] Task: T9.4 — Prepare whole-track phase acceptance and closeout (Green; orchestrator).
+- [~] Task: T9.4 — Prepare whole-track phase acceptance and closeout (Green; orchestrator).
     - Complete the checkpoint protocol and commit all acceptance inputs.
     - Verify that the deployed code matches the accepted release commit. Record any later record-only commits.
     - Done when the evidence and checkpoint identify the immutable HEAD for whole-track acceptance.

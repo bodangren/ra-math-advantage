@@ -1,7 +1,7 @@
 # Pilot Evidence
 
 Planning base: `9be40b4b`. The PM amendment of 2026-11-26 establishes the unified-app pilot scope.
-The first pilot phase covers local IM3 checks. The school deployment remains open.
+The [school release](#school-release-on-workers-paid) passed [four class tests](#four-live-classes) with synthetic data. Daniel must approve school terms and real classes. Earlier records describe the status at each check.
 
 ## P1: IM3 readiness
 
@@ -315,7 +315,7 @@ The [review sheet](./glossary-review.csv) from `d2e5187b4` contains 1,236 unchec
 
 ## P4: Stage A deployment
 
-Record the production target, curriculum query, build commit, RSC marker result, Worker version, URL, and smoke test.
+See the [Sydney release](#sydney-release-on-28-december), [live IM3 checks](#live-im3-on-28-december) and [current versions](#school-release-on-workers-paid).
 
 ## P5: Precalculus and Stage B deployment
 
