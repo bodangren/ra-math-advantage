@@ -427,8 +427,8 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
   - [x] Resolve skill scope, prerequisite direction and the three practice modes. Test direct entry and error diagnosis before adaptive use. Keep the current pilot restrictions.
   Earlier Unit 1 source reviews are in `e3cc8eec` and `3e20e0d0`. The 33 task records do not grant individual mastery. The separate catalog approval remains open.
 - [~] Task 3.6: Verify graph corrections through actual learning decisions.
-  - [~] Check the remaining IM1 and IM2 checkpoint prompts against existing practice. Link only an operation that the worked example, practice and return question all cover. Verify the selected branch, original source, saved review and teacher key. Keep unrelated misses on the lesson menu. Use the two course review files and the existing checkpoint tests.
-  - [~] Restore the Chromium prerequisite for the math browser tests in the GitHub workflow. Test the step order in the existing math workflow tests. Keep the other jobs unchanged.
+  - [x] In `c878e193f`, add direct practice to nine IM1 review prompts and one IM2 prompt. Check all 386 review prompts and their teacher keys. Keep the original source and grade. IM2 Lesson 12.5 retains its menu because the candidate repeats the checkpoint and retry values.
+  - [x] In `276eba6e3`, install Chromium in the GitHub math job after `npm ci`. Test the step order. The 742 local tests, workflow validation, format, lint, type, build and architecture checks passed. The signed-out tablet check passed in installed Chrome. Verify the hosted runner after the next track push.
   - [x] In `08401b3d0`, preserve the return to AP Precalculus check 913 when a student opens check 942 from 911. Test direct entry, a new error, a saved error and a correction.
   - [x] In `08401b3d0`, separate IM2 A-REI.C.7 from the leash model in row 598. Distinguish the sample and population standard deviations in IM3 row 1001. Keep both decisions in draft. Nine browser checks passed.
   - [x] In `08401b3d0`, link the product and intercept steps in IM1 Lesson 5.1 to 59-106. Preserve both original review sources.

@@ -22,6 +22,10 @@ The teacher report separates the Integrated Math 2 leash model from the line and
 
 The local run passed 699 application tests and nine report checks. The school release has not changed.
 
+In `c878e193f`, ten more review prompts open an optional check. The check covers the operation in the prompt. For example, an answer of 10% for two successive increases of 5% leads to practice with repeated growth factors. A student who counts an overlap twice can practice counting each outcome once. Of the 186 Integrated Math 1 review prompts, 23 now link to one specific check. Of the 200 Integrated Math 2 prompts, nine link to one specific check. The other prompts keep their guided questions. Lesson menus remain available where the lesson has relevant practice.
+
+The expanded local run passed 742 tests. The tablet check passed in installed Chrome without a signed-in session. This check does not verify a signed-in dashboard. The GitHub job now installs Chromium before the test. The hosted result is pending.
+
 ### IM3 reference angles on 28 December
 
 The [teacher report](../../../outputs/hs-curriculum-review.html#prerequisites-840-1005) and the unified app match Mastery Advantage draft `1d7877e`. The 139 prerequisites cover 121 target skills. Of these links, 112 are drafts and 27 have a review. The 44 links between courses include 40 drafts. The 95 links within courses include 72 drafts. The 286 optional skill supports remain available.
