@@ -162,6 +162,10 @@ export function topic11Db() {
         if (_name === "by_course_unit_order")
           selected.sort((a, b) => a.unitNumber - b.unitNumber || a.orderIndex - b.orderIndex);
         if (_name === "by_lesson_and_version") selected.sort((a, b) => a.version - b.version);
+        if (_name === "by_user_activity_attempt_ordinal")
+          selected.sort(
+            (a, b) => (a.attemptOrdinal ?? -Infinity) - (b.attemptOrdinal ?? -Infinity),
+          );
         return result;
       },
     };

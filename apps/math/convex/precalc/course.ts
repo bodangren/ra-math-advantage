@@ -939,6 +939,7 @@ export const getTeacherPractice = internalQuery({
       score: v.number(),
       maxScore: v.number(),
       missed: v.array(v.string()),
+      exportBlocked: v.optional(v.literal(true)),
       stepProgress: v.optional(
         v.array(
           v.object({
@@ -962,35 +963,57 @@ export const getTeacherPractice = internalQuery({
       .withIndex("by_user", (q) => q.eq("userId", learnerId))
       .order("desc")
       .paginate(paginationOpts);
-    const seen = new Set<string>();
-    const attempts = await Promise.all(
-      page
-        .filter(
-          (s) =>
-            s.stableActivityId?.endsWith(".transfer.v1") ||
-            (typeof s.submissionData?.activityId === "string" &&
-              s.submissionData.activityId.endsWith(".transfer.v1")),
+    const checks = await Promise.all(
+      page.map((s) =>
+        s.stableActivityId?.endsWith(".transfer.v1") ||
+        (typeof s.submissionData?.activityId === "string" &&
+          s.submissionData.activityId.endsWith(".transfer.v1"))
+          ? verifiedTransfer(ctx, s)
+          : undefined,
+      ),
+    );
+    async function latestVerifiedId(activityId: Id<"activities">) {
+      // Use insertion order. A missing attempt number can hide a newer submission.
+      const saved = await ctx.db
+        .query("activity_submissions")
+        .withIndex("by_user_and_activity", (q) =>
+          q.eq("userId", learnerId).eq("activityId", activityId),
         )
-        .map(async (s) => {
-          const firstOnPage = !seen.has(s.activityId);
-          seen.add(s.activityId);
-          const attempt = await verifiedTransfer(ctx, s);
-          if (!attempt) return null;
-          // A skill's latest attempt can follow a full page of other skills.
-          const newest =
-            firstOnPage &&
-            attempt.attempt >= 2 &&
-            (paginationOpts.cursor === null ||
-              (await transferState(ctx, learnerId, attempt.row))?.last?._id === s._id);
-          const progress = newest
+        .order("desc")
+        .first();
+      if (!saved) return;
+      const index = page.findIndex((item) => item._id === saved._id);
+      const verified = index < 0 ? await verifiedTransfer(ctx, saved) : checks[index];
+      return verified ? saved._id : undefined;
+    }
+    const latest = new Map<Id<"activities">, Promise<Id<"activity_submissions"> | undefined>>();
+    const attempts = await Promise.all(
+      checks.map(async (attempt, index) => {
+        const s = page[index];
+        // On the first page, keep the first submission per activity even if its labels are missing.
+        let current = latest.get(s.activityId);
+        if (!current && paginationOpts.cursor === null) {
+          current = Promise.resolve(attempt ? s._id : undefined);
+          latest.set(s.activityId, current);
+        }
+        if (!attempt) return null;
+        // On older pages check the latest attempt once per skill, including attempt 1.
+        if (!current) {
+          current = latestVerifiedId(s.activityId);
+          latest.set(s.activityId, current);
+        }
+        const latestId = await current;
+        const progress =
+          latestId === s._id && attempt.attempt >= 2
             ? await transferProgress(ctx, learnerId, s.activityId, attempt.row, attempt.attempt)
             : {};
-          return {
-            ...attempt,
-            ...progress,
-            ...(s.precalcSharedSteps && { sharedSteps: s.precalcSharedSteps }),
-          };
-        }),
+        return {
+          ...attempt,
+          ...progress,
+          ...(!latestId && { exportBlocked: true as const }),
+          ...(s.precalcSharedSteps && { sharedSteps: s.precalcSharedSteps }),
+        };
+      }),
     );
     const verified = attempts.filter((row) => row !== null);
 
@@ -999,7 +1022,7 @@ export const getTeacherPractice = internalQuery({
       username: learner.username,
       continueCursor,
       isDone,
-      invalid: attempts.length - verified.length,
+      invalid: checks.filter((attempt) => attempt === null).length,
       page: verified,
     };
   },

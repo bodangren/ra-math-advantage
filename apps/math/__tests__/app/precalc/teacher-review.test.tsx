@@ -360,6 +360,46 @@ it("keeps step history and shared answers out of the practice export", async () 
   );
 });
 
+it("shows verified practice but omits a skill with an invalid latest attempt from every export", async () => {
+  const blocked = {
+    title: "Cart velocity",
+    row: 967,
+    attempt: 1,
+    score: 5,
+    maxScore: 7,
+    missed: ["horizontal", "speed"],
+    submittedAt: createdAt,
+    exportBlocked: true,
+  };
+  const valid = {
+    title: "Solve a polynomial inequality",
+    row: 760,
+    attempt: 1,
+    score: 3,
+    maxScore: 4,
+    missed: ["signs"],
+    submittedAt: createdAt,
+  };
+  query.mockResolvedValueOnce({ ...learner, isDone: true, invalid: 1, page: [blocked, valid] });
+  const view = render(await responses({ practice: "1" }));
+  const item = screen.getByText("Cart velocity").closest("li");
+  expect(item).toHaveTextContent("Attempt 1 · 5/7");
+  expect(item).toHaveTextContent(/could not verify the latest attempt/i);
+  expect(item).toHaveTextContent(/export excludes this skill/i);
+  expect(item).toHaveTextContent("skill 967");
+  expect(screen.getByText(/Excluded attempts on this page/)).toBeVisible();
+  expect(screen.getByLabelText("AP Precalculus practice rows")).toHaveValue(
+    "APPC\ttransfer.v1\t2026-12-20T23:59:59.000Z\t760\t1\t3\t4\tsigns",
+  );
+
+  query.mockResolvedValueOnce({ ...learner, isDone: true, invalid: 0, page: [blocked] });
+  view.rerender(await responses({ practice: "1", cursor: "older" }));
+  expect(screen.getByText("Cart velocity")).toBeVisible();
+  expect(screen.getByText(/export excludes this skill/i)).toBeVisible();
+  expect(screen.queryByText("Export")).toBeNull();
+  expect(screen.queryByLabelText("AP Precalculus practice rows")).toBeNull();
+});
+
 it("separates the original missed step from the corrected practice and removes the export on lost access", async () => {
   const attempt = { title: "Cart velocity", row: 967, maxScore: 7 };
   query.mockResolvedValue({

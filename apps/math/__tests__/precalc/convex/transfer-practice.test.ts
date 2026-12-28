@@ -703,6 +703,67 @@ it("keeps the practice cursor through unrelated attempts and excludes other lear
   ]);
 });
 
+it("keeps verified history but blocks only the skill with an invalid latest attempt on every page", async () => {
+  const { seed, submit, rows, history } = setup();
+  await seed();
+  await submit(874, 1, attemptAnswers(874, 1, "degree"));
+  await submit(859, 1, attemptAnswers(859, 1));
+  await submit(874, 2, attemptAnswers(874, 2, "degree"));
+  await submit(874, 3, attemptAnswers(874, 3));
+  const latest = rows.activity_submissions!.at(-1)!;
+  latest.score = 0;
+
+  const blocked = [
+    { row: 874, attempt: 2, missed: ["degree"], exportBlocked: true },
+    { row: 859, attempt: 1 },
+    { row: 874, attempt: 1, missed: ["degree"], exportBlocked: true },
+  ];
+  const together = await history();
+  expect(together).toMatchObject({ invalid: 1, page: blocked });
+  expect(together.page[1]).not.toHaveProperty("exportBlocked");
+  const first = await history(null, 1);
+  expect(first).toMatchObject({ invalid: 1, page: [], isDone: false });
+  const older = await history(first.continueCursor);
+  expect(older).toMatchObject({ invalid: 0, page: blocked });
+  expect(older.page[1]).not.toHaveProperty("exportBlocked");
+
+  await submit(874, 4, attemptAnswers(874, 4));
+  const restored = await history();
+  expect(restored).toMatchObject({
+    invalid: 1,
+    page: [
+      { row: 874, attempt: 4 },
+      { row: 874, attempt: 2 },
+      { row: 859 },
+      { row: 874, attempt: 1 },
+    ],
+  });
+  const prior = await history((await history(null, 1)).continueCursor);
+  expect(prior.invalid).toBe(1);
+  expect(prior.page).toEqual(restored.page.slice(1));
+  for (const item of restored.page) expect(item).not.toHaveProperty("exportBlocked");
+});
+
+it.each(["transfer labels", "attempt number"])(
+  "checks earlier pages after a newer attempt loses its %s",
+  async (missing) => {
+    const { seed, submit, rows, history } = setup();
+    await seed();
+    await submit(874, 1, attemptAnswers(874, 1, "degree"));
+    await submit(874, 2, attemptAnswers(874, 2));
+    const latest = rows.activity_submissions!.at(-1)!;
+    if (missing === "attempt number") delete latest.attemptOrdinal;
+    else {
+      delete latest.stableActivityId;
+      latest.submissionData.activityId = "unknown";
+    }
+    const prior = [{ row: 874, attempt: 1, exportBlocked: true }];
+    expect((await history()).page).toMatchObject(prior);
+    const first = await history(null, 1);
+    expect((await history(first.continueCursor)).page).toMatchObject(prior);
+  },
+);
+
 it("applies the same teacher and roster checks on each page of skill practice", async () => {
   const { history, rows, run } = setup();
   await expect(history(null, 51)).rejects.toThrow("Invalid page");

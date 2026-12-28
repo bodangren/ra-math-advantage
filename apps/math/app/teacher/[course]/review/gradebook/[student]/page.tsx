@@ -119,6 +119,7 @@ export default async function TeacherResponses({
         learnerId: student,
         paginationOpts: { cursor: pageCursor, numItems: 50 },
       }).catch(() => null);
+    const exportRows = history?.page.filter((item) => !item.exportBlocked) ?? [];
     return (
       <main className="max-w-4xl mx-auto space-y-4 p-6">
         <Link href="/teacher/precalc/review/gradebook" className="underline">
@@ -170,6 +171,12 @@ export default async function TeacherResponses({
                           Attempt {item.attempt} · {item.score}/{item.maxScore} ·{" "}
                           {formatSchoolTime(item.submittedAt)}
                         </p>
+                        {item.exportBlocked && (
+                          <p className="font-semibold">
+                            The app could not verify the latest attempt. The export excludes this
+                            skill. Remove earlier rows for skill {item.row} from the report.
+                          </p>
+                        )}
                         {advice && (
                           <p>
                             <strong>Review of attempt {item.attempt}</strong> · {advice}
@@ -241,19 +248,19 @@ export default async function TeacherResponses({
                 Older practice
               </Link>
             )}
-            {history.page.length > 0 && (
+            {exportRows.length > 0 && (
               <details
                 key={`${student}:${pageCursor ?? ""}`}
                 className="space-y-3 rounded-panel border border-subtle p-3"
               >
                 <summary className="cursor-pointer font-semibold">Export</summary>
-                <p>Paste this page into Student progress under Review AP Precalculus practice.</p>
+                <p>Paste these rows into Student progress under Review AP Precalculus practice.</p>
                 <EvidenceRows
                   label="AP Precalculus practice rows"
                   className="input-field block w-full select-all font-mono text-sm"
                   rows={5}
                   copy
-                  value={history.page
+                  value={exportRows
                     .map((item) =>
                       [
                         "APPC",
