@@ -1,9 +1,12 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
+import im1Reviews from "../../../curriculum/im1/standard-review.json";
+import im2Reviews from "../../../curriculum/im2/standard-review.json";
 import checks from "../../../curriculum/im3/standard-checks.json";
 import credit from "../../../curriculum/im3/skill-graph/im3-independent-practice-credit.json";
 import { beforeEach, expect, it, vi } from "vitest";
 import TeacherStudentCompetencyPage from "@/app/teacher/[course]/students/[studentId]/competency/page";
 import TeacherCompetencyPage from "@/app/teacher/[course]/competency/page";
+import { availableCourses, enrolledCourses } from "@/lib/courses/catalog";
 
 const query = vi.hoisted(() => vi.fn());
 vi.mock("next/navigation", () => ({
@@ -30,7 +33,10 @@ function page(cursor: string | string[]) {
     searchParams: Promise.resolve({ cursor }),
   });
 }
-beforeEach(() => query.mockReset().mockResolvedValue({ history: [], competencies: [] }));
+beforeEach(() => {
+  query.mockReset().mockResolvedValue({ history: [], competencies: [] });
+  vi.mocked(enrolledCourses).mockResolvedValue([...availableCourses]);
+});
 const student = { userId: "teacher", studentId: "learner" };
 const request = { ...student, courseKey: "im3", now: expect.any(Number) };
 
@@ -320,11 +326,14 @@ it("offers exact matches for linked assignment standards and preserves out-of-co
   const select = screen.getByLabelText("Common Core standard");
   expect(links).toHaveLength(66);
   let matched = 0;
+  let earlier = 0;
   for (const { code } of links) {
     fireEvent.change(select, { target: { value: code } });
     const entry = screen.queryByRole("link", { name: "Direct entry" });
+    const reviews = screen.queryAllByRole("link", { name: /Earlier check/ });
     if (Object.hasOwn(checks, code)) {
       matched++;
+      expect(reviews).toHaveLength(0);
       expect(entry).toHaveAttribute(
         "href",
         "/teacher/assessments?standard=" + code + "&form=entry",
@@ -332,6 +341,19 @@ it("offers exact matches for linked assignment standards and preserves out-of-co
     } else {
       expect(entry).toBeNull();
       expect(screen.getByText(/No IM3 standard check for this code/)).toBeVisible();
+      const expected = [
+        ...(Object.hasOwn(im1Reviews, code) ? ["im1"] : []),
+        ...(Object.hasOwn(im2Reviews, code) ? ["im2"] : []),
+      ];
+      expect(
+        reviews.map((link) => link.getAttribute("href")),
+        code,
+      ).toEqual(
+        expected.map(
+          (course) => `/teacher/${course}/assessments?standard=${code}&form=review&view=key`,
+        ),
+      );
+      if (reviews.length) earlier++;
     }
     const rows = screen
       .getByLabelText<HTMLTextAreaElement>("Common Core evidence text")
@@ -339,7 +361,40 @@ it("offers exact matches for linked assignment standards and preserves out-of-co
     expect(rows.map((row) => row.split("\t")[6])).toEqual([code]);
   }
   expect(matched).toBe(29);
+  expect(earlier).toBe(21);
 });
+
+it.each(["im1", "im2", "neither"])(
+  "offers only authorized earlier teacher checks for F-IF.C.7a with access to %s",
+  async (allowed) => {
+    vi.mocked(enrolledCourses).mockResolvedValue(
+      availableCourses.filter(({ courseKey }) => courseKey === "im3" || courseKey === allowed),
+    );
+    query.mockResolvedValue({
+      ...student,
+      username: "lee",
+      competencies: [],
+      history: [],
+      nextCursor: "next",
+    });
+    render(
+      await TeacherStudentCompetencyPage({
+        params: Promise.resolve({ course: "im3", studentId: "learner" }),
+        searchParams: Promise.resolve({ standard: "F-IF.C.7a", cursor: "older" }),
+      }),
+    );
+    fireEvent.click(screen.getByText("Check a standard"));
+    const reviews = screen.queryAllByRole("link", { name: /Earlier check/ });
+    expect(reviews).toHaveLength(allowed === "neither" ? 0 : 1);
+    if (allowed !== "neither") {
+      expect(reviews[0]).toHaveAttribute(
+        "href",
+        `/teacher/${allowed}/assessments?standard=F-IF.C.7a&form=review&view=key`,
+      );
+    }
+    expect(screen.queryByText("Export")).toBeNull();
+  },
+);
 
 it.each([
   ["im1", "A-REI.B.3", "A-REI.C.7"],
@@ -398,5 +453,5 @@ it("keeps Integrated Math checks out of AP student reports", async () => {
 
 vi.mock("@/lib/courses/catalog", async () => {
   const { COURSES } = await import("@/lib/courses/registry");
-  return { availableCourses: COURSES, enrolledCourses: async () => COURSES };
+  return { availableCourses: COURSES, enrolledCourses: vi.fn() };
 });

@@ -2,6 +2,7 @@ import { PrecalcRating } from "./PrecalcRating";
 import { standardReviewPath } from "../../../standard-review";
 import { coursePath } from "@/lib/courses/paths";
 import { requireCourse } from "@/lib/courses/access";
+import { enrolledCourses } from "@/lib/courses/catalog";
 import checks from "@/curriculum/im3/standard-checks.json";
 import credit from "@/curriculum/im3/skill-graph/im3-independent-practice-credit.json";
 import { redirect } from "next/navigation";
@@ -60,7 +61,7 @@ async function loadStudent(
  * @returns {JSX.Element} The rendered TeacherStudentCompetencyPage JSX.
  */
 export default async function TeacherStudentCompetencyPage({ params, searchParams }: PageProps) {
-  const { courseKey } = await requireCourse("teacher", params, "/auth/login");
+  const { courseKey, claims } = await requireCourse("teacher", params, "/auth/login");
   const { studentId } = await params;
   const search = await searchParams;
   const filter = { ...rosterFilter(search), course: courseKey };
@@ -78,6 +79,17 @@ export default async function TeacherStudentCompetencyPage({ params, searchParam
   for (const { standardCode } of studentCompetencyDetail.competencies) {
     const href = standardReviewPath(courseKey, standardCode);
     if (href) reviewLinks[standardCode] = href;
+  }
+  const earlierReviews: Record<string, { title: string; href: string }[]> = {};
+  if (courseKey === "im3") {
+    for (const { courseKey: earlier, title } of await enrolledCourses(claims.sub)) {
+      if (earlier !== "im1" && earlier !== "im2") continue;
+      for (const code of im3Standards) {
+        if (Object.hasOwn(checks, code)) continue;
+        const href = standardReviewPath(earlier, code);
+        if (href) (earlierReviews[code] ??= []).push({ title, href });
+      }
+    }
   }
 
   return (
@@ -116,6 +128,7 @@ export default async function TeacherStudentCompetencyPage({ params, searchParam
         <StudentCompetencyDetailGrid
           detail={studentCompetencyDetail}
           reviewLinks={reviewLinks}
+          earlierReviews={earlierReviews}
           filter={{ ...filter, strand, standard }}
           cursor={cursor}
           core={

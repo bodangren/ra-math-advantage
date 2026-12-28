@@ -651,6 +651,48 @@ it("links only exact core codes in recorded scores, with or without the HS prefi
   expect(screen.getByText("HSA-APR.D.6")).toBeVisible();
 });
 
+it("shows private earlier checks only for the selected standard and keeps IM3 evidence separate", () => {
+  const code = "F-IF.C.7a";
+  const detail = {
+    ...createMockDetail(),
+    history: [
+      {
+        lesson: "1.1",
+        example: 1,
+        attempt: 1,
+        at: Date.UTC(2026, 11, 1),
+        score: 7,
+        maxScore: 8,
+        skill: "Graph quadratic functions",
+        standards: [{ code, scope: "direct" }],
+      },
+    ],
+  };
+  const href = "/teacher/im2/assessments?standard=F-IF.C.7a&form=review&view=key";
+  render(
+    <StudentCompetencyDetailGrid
+      detail={detail}
+      core={{ "F-IF.C.7e": "Trigonometric functions" }}
+      earlierReviews={{ [code]: [{ title: "Integrated Math 2", href }] }}
+    />,
+  );
+  const select = screen.getByLabelText("Common Core standard");
+  expect(screen.queryByRole("link", { name: /Earlier check/ })).toBeNull();
+  fireEvent.change(select, { target: { value: code } });
+  const review = screen.getByRole("link", { name: /Earlier check.*Integrated Math 2/ });
+  expect(review).toHaveAttribute("href", href);
+  expect(review).toHaveAttribute("target", "_blank");
+  expect(review).toHaveAttribute("rel", "noopener noreferrer");
+  expect(screen.getByText(/private teacher.*whole standard/i)).toBeVisible();
+  expect(screen.getByText("7/8")).toBeVisible();
+  expect(screen.getByLabelText("Common Core evidence text")).toHaveValue(
+    "2026-12-01T00:00:00.000Z\t1.1\t1\t1\t7\t8\tF-IF.C.7a\tdirect\t0",
+  );
+  fireEvent.change(select, { target: { value: "F-IF.C.7e" } });
+  expect(screen.queryByRole("link", { name: /Earlier check/ })).toBeNull();
+  expect(screen.getByRole("link", { name: "Direct entry" })).toBeVisible();
+});
+
 it("separates component work, new tasks and repeated scores and clears a previous selection", () => {
   const code = "A-APR.D.6";
   const core = { [code]: "Polynomial division", "S-IC.B.5": "Comparing treatments" };

@@ -28,6 +28,7 @@ interface StudentCompetencyDetailGridProps {
   cursor?: string;
   core?: Record<string, string>;
   reviewLinks?: Record<string, string>;
+  earlierReviews?: Record<string, { title: string; href: string }[]>;
   detail: StudentCompetencyDetail & Partial<Awaited<ReturnType<typeof independentHistory>>>;
 }
 
@@ -111,6 +112,7 @@ export function StudentCompetencyDetailGrid({
   detail,
   core = {},
   reviewLinks = {},
+  earlierReviews,
   filter = {},
   cursor,
 }: StudentCompetencyDetailGridProps) {
@@ -158,6 +160,7 @@ export function StudentCompetencyDetailGrid({
         ])}
         detail={detail}
         core={core}
+        earlierReviews={earlierReviews}
         filter={filter}
         cursor={cursor}
       />
@@ -182,6 +185,7 @@ function strand(code: string) {
 function IndependentWork({
   detail,
   core = {},
+  earlierReviews = {},
   filter = {},
   cursor,
 }: StudentCompetencyDetailGridProps) {
@@ -195,6 +199,7 @@ function IndependentWork({
       : "",
   );
   const [active, setStandard] = useState(filter.standard ?? "");
+  const earlier = Object.hasOwn(earlierReviews, active) ? earlierReviews[active] : [];
   if (!history.length && !Object.keys(core).length && !cursor && !nextCursor) return null;
 
   const codes = [
@@ -358,6 +363,26 @@ function IndependentWork({
                     rel="noopener noreferrer"
                   >
                     {label}
+                  </a>
+                ))}
+              </div>
+            </>
+          ) : earlier.length ? (
+            <>
+              <p>
+                No IM3 standard check for this code. Each link opens a private teacher review in a
+                new tab. An earlier check does not confirm mastery of the whole standard.
+              </p>
+              <div className="flex flex-wrap gap-x-5 gap-y-3">
+                {earlier.map(({ title, href }) => (
+                  <a
+                    key={href}
+                    href={href}
+                    className="underline"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Earlier check · {title}
                   </a>
                 ))}
               </div>
