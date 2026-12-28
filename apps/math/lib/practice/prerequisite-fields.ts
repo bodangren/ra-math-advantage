@@ -3,6 +3,7 @@ import lessons from "../../curriculum/prerequisite-lessons.json";
 import { links } from "../../curriculum/prerequisite-practice.json";
 import type { Field } from "./im3-questions";
 
+export const recentPrerequisiteLimit = 24;
 export const stages = ["check", "practice", "retry"] as const;
 export type Stage = (typeof stages)[number];
 export function pairFor(courseKey: string, pair: string) {

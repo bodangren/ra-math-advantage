@@ -154,3 +154,73 @@ it("rejects wrong course, unsupported stage, incomplete and withdrawn work, and 
   expect(await query(ctx, input)).toBeNull();
   expect(await query(ctx, { ...input, courseKey: "im1" })).toBeNull();
 });
+
+it("keeps one latest result per older step after 24 newer attempts in any course", async () => {
+  const { ctx, rows } = fixture();
+  for (const courseKey of ["im1", "im2", "im3", "precalc"]) {
+    const targets = new Set(
+      lessons.filter((l) => l.course === courseKey && l.target).map((l) => l.code),
+    );
+    const pairs = links.filter((l) => targets.has(l.target)).map((l) => l.from + ">" + l.to);
+    const add = (pair: string, stage: "check" | "practice" | "retry", wrong: boolean) => {
+      const answers = keys[pair as keyof typeof keys][stage].map((field) => String(field[1]));
+      if (wrong) answers[0] = "999";
+      const row = {
+        userId,
+        courseKey,
+        pair,
+        stage,
+        answers,
+        correct: answers.map((_, i) => !wrong || i > 0),
+        attemptId: String(rows.length),
+        submittedAt: 300,
+        _creationTime: rows.length + 1,
+      };
+      rows.push(row);
+      return row;
+    };
+    const expected = [];
+    for (const pair of pairs) {
+      for (const stage of ["check", "practice", "retry"] as const) {
+        add(pair, stage, stage !== "check");
+        const latest = add(pair, stage, stage === "check");
+        if (pair !== pairs[0] || stage !== "retry") expected.push(latest.attemptId);
+      }
+    }
+    const newer = Array.from({ length: 24 }, () => add(pairs[0], "retry", false).attemptId);
+    rows.push({
+      ...rows.at(-1),
+      userId: "other",
+      pair: pairs[0],
+      stage: "check",
+      attemptId: "peer",
+    });
+    const read = () => recentPrerequisites(ctx, userId, courseKey);
+    const report = await read();
+    expect(report.slice(0, 24).map((r) => r.attemptId)).toEqual(newer.reverse());
+    expect(report.slice(24).map((r) => r.attemptId)).toEqual(expected.reverse());
+    expect(report.filter((r) => r.correct.includes(false))).toHaveLength(pairs.length);
+    const fixed = add(pairs[0], "check", false);
+    const corrected = (await read()).filter((r) => r.pair === pairs[0] && r.stage === "check");
+    expect(corrected).toHaveLength(1);
+    expect(corrected[0].attemptId).toBe(fixed.attemptId);
+    expect(corrected[0].correct.every(Boolean)).toBe(true);
+    expect(corrected[0]).not.toHaveProperty("_creationTime");
+    expect(corrected[0]).not.toHaveProperty("userId");
+  }
+});
+
+it("reads only recent history when it contains all attempts", async () => {
+  const { ctx, rows } = fixture();
+  const read = vi.spyOn(ctx.db, "query");
+  for (let i = 0; i < 24; i++)
+    rows.push({
+      ...example,
+      attemptId: String(i),
+      submittedAt: i,
+      answers: ["5", "7", "6"],
+      correct: [true, true, true],
+    });
+  expect(await recentPrerequisites(ctx, userId, "im2")).toHaveLength(24);
+  expect(read).toHaveBeenCalledTimes(1);
+});

@@ -133,12 +133,15 @@ export default async function Prerequisites({
         fields={publicFields(pair, stage)}
         canSubmit={saved?.canSubmit === true}
         returnHref={returnHref}
+        showTabHint={stage === "retry" && !!selected && !origin && !review && !apQuery}
         returnLabel={
           topic
             ? "Return to the skill check"
-            : origin || backToCheckpoint || review
-              ? "Return to the original question"
-              : "Return to the lesson"
+            : backToCheckpoint
+              ? "Go to the checkpoint"
+              : origin || review
+                ? "Return to the original question"
+                : "Return to the lesson"
         }
       />
     );

@@ -1,5 +1,11 @@
 import { internal } from "./_generated/api";
-import { pairFor, stageFields, stages, type Stage } from "../lib/practice/prerequisite-fields";
+import {
+  pairFor,
+  recentPrerequisiteLimit,
+  stageFields,
+  stages,
+  type Stage,
+} from "../lib/practice/prerequisite-fields";
 import { checkFields } from "../lib/practice/check-fields";
 import { links } from "../curriculum/prerequisite-practice.json";
 import type { Doc } from "./_generated/dataModel";
@@ -816,6 +822,33 @@ function prerequisiteResult({
 }: Doc<"prerequisite_attempts">) {
   return { pair, stage, attemptId, answers, correct, submittedAt };
 }
+
+// The teacher and student use the same latest attempt for each step.
+async function latestPrerequisites(
+  ctx: QueryCtx,
+  userId: Id<"profiles">,
+  courseKey: string,
+  pairs: string[],
+  recent: Doc<"prerequisite_attempts">[] = [],
+) {
+  const rows = await Promise.all(
+    pairs.flatMap((pair) =>
+      stages
+        .filter((stage) => !recent.some((row) => row.pair === pair && row.stage === stage))
+        .map((stage) =>
+          ctx.db
+            .query("prerequisite_attempts")
+            .withIndex("by_user_and_course_and_pair_and_stage", (q) =>
+              q.eq("userId", userId).eq("courseKey", courseKey).eq("pair", pair).eq("stage", stage),
+            )
+            .order("desc")
+            .first(),
+        ),
+    ),
+  );
+  return rows.filter((row) => row !== null);
+}
+
 export async function recentPrerequisites(
   ctx: QueryCtx,
   userId: Id<"profiles">,
@@ -825,9 +858,19 @@ export async function recentPrerequisites(
     .query("prerequisite_attempts")
     .withIndex("by_user_and_course", (q) => q.eq("userId", userId).eq("courseKey", courseKey))
     .order("desc")
-    .take(24);
-  return rows.map(prerequisiteResult);
+    .take(recentPrerequisiteLimit + 1);
+  if (rows.length <= recentPrerequisiteLimit) return rows.map(prerequisiteResult);
+
+  // Keep all recent corrections. Read at most one older answer per remaining course step.
+  const recent = rows.slice(0, recentPrerequisiteLimit);
+  const pairs = links
+    .map(({ from, to }) => from + ">" + to)
+    .filter((pair) => pairFor(courseKey, pair));
+  const older = await latestPrerequisites(ctx, userId, courseKey, pairs, recent);
+  older.sort((a, b) => b._creationTime - a._creationTime);
+  return recent.concat(older).map(prerequisiteResult);
 }
+
 export const getPrerequisiteAnswers = internalQuery({
   args: { ...prerequisiteScope, target: v.string() },
   handler: async (ctx, { userId, courseKey, target }) => {
@@ -837,22 +880,10 @@ export const getPrerequisiteAnswers = internalQuery({
     if (!pairs.length || !pairFor(courseKey, pairs[0])) return null;
     const access = await prerequisiteAccess(ctx, { userId, courseKey });
     if (!access) return null;
-    const rows = await Promise.all(
-      pairs.flatMap((pair) =>
-        stages.map((stage) =>
-          ctx.db
-            .query("prerequisite_attempts")
-            .withIndex("by_user_and_course_and_pair_and_stage", (q) =>
-              q.eq("userId", userId).eq("courseKey", courseKey).eq("pair", pair).eq("stage", stage),
-            )
-            .order("desc")
-            .first(),
-        ),
-      ),
-    );
+    const rows = await latestPrerequisites(ctx, userId, courseKey, pairs);
     return {
       canSubmit: access === "active",
-      results: rows.flatMap((row) => (row ? [prerequisiteResult(row)] : [])),
+      results: rows.map(prerequisiteResult),
     };
   },
 });

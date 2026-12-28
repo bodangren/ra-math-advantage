@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { enrolledCourses } from "@/__tests__/fixtures/course-catalog";
 import { getCourse } from "@/lib/courses/registry";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 
 const mockClaims = {
   sub: "teacher-1",
@@ -764,6 +764,53 @@ it("lists only fields still missed on the latest attempt for each pair and stage
   expect(panel).toHaveTextContent("Increase · Incorrect");
   expect(panel).not.toHaveTextContent(/The volume decreased by|mastered/i);
   expect(panel.querySelectorAll("details")).toHaveLength(3);
+  expect(within(panel).queryByText(/Older results/)).toBeNull();
+});
+
+it("keeps older misses actionable and shows the latest answer for each older step separately", async () => {
+  const at = Date.parse("2026-12-01T10:00:00Z");
+  await renderStudent({
+    ...mockStudentDetail,
+    prerequisites: [
+      ...Array.from({ length: 24 }, (_, i) => ({
+        ...rateCheck,
+        stage: "retry",
+        attemptId: "recent-" + i,
+        submittedAt: at + (24 - i) * 60_000,
+        answers: ["63", "9", "7"],
+        correct: [true, true, true],
+      })),
+      { ...rateCheck, submittedAt: at },
+      {
+        ...rateCheck,
+        stage: "practice",
+        attemptId: "fixed",
+        submittedAt: at - 60_000,
+        answers: ["-35", "7", "-5"],
+        correct: [true, true, true],
+      },
+    ],
+  });
+  const panel = within(screen.getByRole("region", { name: "Prerequisite checks" }));
+  const missed = panel.getByRole("list", { name: "Steps to review" });
+  expect(missed).toHaveTextContent("Rate units");
+  expect(within(missed).getByRole("link")).toHaveAttribute(
+    "href",
+    "/teacher/im3/assessments?prerequisites=module-1-lesson-1#prerequisite-745-735-check",
+  );
+  expect(panel.getAllByText(/Return to the lesson skill · 3 of 3 correct/)).toHaveLength(24);
+  const summary = panel.getByText(/Older results/);
+  const older = within(summary.closest("details")!);
+  const miss = panel.getByText(/Check this step · 1 of 3 correct/);
+  expect(miss).not.toBeVisible();
+  fireEvent.click(summary);
+  expect(miss).toBeVisible();
+  fireEvent.click(miss);
+  expect(older.getByText(/2026-12-01 10:00 UTC/)).toBeVisible();
+  expect(older.getByText(/Rate units · Degrees Celsius per minute · Incorrect/)).toBeVisible();
+  fireEvent.click(panel.getByText(/Try it · 3 of 3 correct/));
+  expect(older.getByText(/2026-12-01 09:59 UTC/)).toBeVisible();
+  expect(older.getByText(/Average rate \(L\/min\) · -5 · Correct/)).toBeVisible();
 });
 
 it("omits checks from other courses and keeps corrected history without an open step", async () => {

@@ -502,6 +502,7 @@ it("dates each saved answer and starts a blank attempt only for the selected que
     const fields = retry.getAllByRole("textbox");
     expect(fields[0]).toHaveFocus();
     expect(retry.queryByText(/of 4 correct/)).toBeNull();
+    expect(retry.queryByText(/your unsaved answers/i)).toBeNull();
     expect(within(forms[0]).getByDisplayValue("78")).toBeInTheDocument();
     expect(within(forms[0]).getByText(/2026-12-22 23:55 UTC/)).toBeInTheDocument();
     expect(send).toHaveBeenCalledTimes(i);
@@ -511,9 +512,8 @@ it("dates each saved answer and starts a blank attempt only for the selected que
     });
     fireEvent.click(retry.getByRole("button", { name: "Check answers" }));
     await retry.findByText(/2026-12-23 00:55 UTC/);
-    expect(
-      retry.getByRole("link", { name: "Return to the original question" }),
-    ).toBeInTheDocument();
+    expect(retry.getByRole("link", { name: "Go to the checkpoint" })).toBeInTheDocument();
+    expect(retry.getByText(/your unsaved answers/i)).toBeVisible();
   }
   expect(send).toHaveBeenCalledTimes(2);
   const attempts = send.mock.calls.map(([, options]) => JSON.parse(options.body));
@@ -634,13 +634,68 @@ it("opens each pair on its own and returns to the intended checkpoint or AP chec
 }, 15000);
 
 it("keeps the original AP check when an earlier AP question also needs help", async () => {
+  prior.mockResolvedValueOnce({
+    canSubmit: true,
+    results: [
+      {
+        pair: "745>860",
+        stage: "retry",
+        answers: ["72", "30", "-14", "Down"],
+        correct: [true, true, true, true],
+      },
+    ],
+  });
   const view = render(await openSelection("precalc", { pair: "745-860", from: "929" }));
+  expect(screen.queryByText(/your unsaved answers/i)).toBeNull();
   expect(
     view.container.querySelector(
       'a[href="/student/precalc/lesson/1.2/checks/860?from=929#skill-check"]',
     ),
   ).toBeTruthy();
 });
+
+it.each([
+  [
+    "im1",
+    "173-172",
+    ["-12", "Closed circle, right"],
+    "Go to the checkpoint",
+    "module-6-lesson-1#checkpoint",
+  ],
+  [
+    "im3",
+    "1005-840",
+    ["7π/6 in quadrant III", "π/6", "√3/3", "Positive"],
+    "Return to the lesson",
+    "module-9-lesson-2",
+  ],
+  [
+    "precalc",
+    "745-860",
+    ["72", "30", "-14", "Down"],
+    "Return to the skill check",
+    "1.2/checks/860#skill-check",
+  ],
+] as const)(
+  "distinguishes the unsaved optional exercise from the saved %s destination",
+  async (course, pair, answers, name, destination) => {
+    access.mockResolvedValue([{ courseKey: course, status: "active" }]);
+    prior.mockResolvedValueOnce({
+      canSubmit: true,
+      results: [
+        { pair: pair.replace("-", ">"), stage: "retry", answers, correct: answers.map(() => true) },
+      ],
+    });
+    render(await openSelection(course, { pair }));
+    const retry = within(document.getElementById("retry-" + pair)!);
+    expect(retry.getByText(/optional practice.*another tab.*your unsaved answers/i)).toBeVisible();
+    expect(retry.getByRole("link", { name })).toHaveAttribute(
+      "href",
+      `/student/${course}/lesson/${destination}`,
+    );
+    expect(screen.queryByText("Return to the original question")).toBeNull();
+  },
+);
 
 it("returns to a checkpoint after optional lesson practice without assuming a particular cause", async () => {
   access.mockResolvedValue([{ courseKey: "im2", status: "active" }]);
@@ -737,7 +792,7 @@ it("allows direct entry and guides saved work in the same pair without granting 
     results: [{ pair, stage: "retry", correct: [true, true], answers: ["0.55", "0.47"] }],
   });
   render(await openSelection("im2", { pair: "1012-630" }));
-  expect(screen.getByRole("link", { name: "Return to the original question" })).toHaveAttribute(
+  expect(screen.getByRole("link", { name: "Go to the checkpoint" })).toHaveAttribute(
     "href",
     "/student/im2/lesson/module-7-lesson-6#checkpoint",
   );

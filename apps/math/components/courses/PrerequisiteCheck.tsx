@@ -37,6 +37,7 @@ export function PrerequisiteCheck({
   canSubmit,
   returnHref,
   returnLabel,
+  showTabHint,
 }: {
   studentId: string;
   courseKey: string;
@@ -46,6 +47,7 @@ export function PrerequisiteCheck({
   canSubmit: boolean;
   returnHref: string;
   returnLabel: string;
+  showTabHint?: boolean;
 }) {
   const ready = useFormReady();
   const { results, update } = useContext(StepResults)!;
@@ -143,6 +145,12 @@ export function PrerequisiteCheck({
           </>
         )}
       </p>
+      {canSubmit && success && showTabHint && (
+        <p>
+          If optional practice is open in another tab, switch to that tab to continue. Your unsaved
+          answers stay there.
+        </p>
+      )}
       {canSubmit &&
         correct &&
         (!success && stage !== "retry" ? (

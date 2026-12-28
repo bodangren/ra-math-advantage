@@ -2,7 +2,11 @@ import { PrerequisitePrompt } from "@/components/courses/PrerequisitePrompt";
 import prerequisiteLessons from "@/curriculum/prerequisite-lessons.json";
 import { coursePath } from "@/lib/courses/paths";
 import { links } from "@/curriculum/prerequisite-practice.json";
-import { publicFields, type Stage } from "@/lib/practice/prerequisite-fields";
+import {
+  publicFields,
+  recentPrerequisiteLimit,
+  type Stage,
+} from "@/lib/practice/prerequisite-fields";
 import { IM3_PROBLEM_FAMILIES } from "@math-platform/math-content/problem-families/im3";
 import { PracticeAttemptDetail, type SavedAttempt } from "@/components/student/Im3SkillPractice";
 import { im3SkillSets, publicProblem } from "@/lib/practice/im3-skills";
@@ -269,7 +273,29 @@ function StudentDetailView({
     }[attempt.stage];
     return [{ ...attempt, link, lesson, fields, label }];
   });
-  // The course query returns up to 24 attempts, newest first. Keep corrections in history.
+  const history = checks.map(
+    ({ link: row, label, fields, stage, attemptId, submittedAt, answers, correct }) => (
+      <details className="rounded-lg border p-3" key={attemptId}>
+        <summary className="cursor-pointer py-2">
+          {row.title} · {label} · {correct.filter(Boolean).length} of {correct.length} correct
+        </summary>
+        <p>
+          {row.source} → {row.target} ·{" "}
+          {new Date(submittedAt).toISOString().slice(0, 16).replace("T", " ")} UTC
+        </p>
+        <PrerequisitePrompt question={row[stage]} />
+        <ul className="space-y-1 break-words">
+          {fields.map(({ label }, i) => (
+            <li key={i}>
+              {label} · {answers[i]} · {correct[i] ? "Correct" : "Incorrect"}
+            </li>
+          ))}
+        </ul>
+      </details>
+    ),
+  );
+  const older = history.slice(recentPrerequisiteLimit);
+  // The first result for each step is the latest, even if it falls outside recent attempts.
   const missed = checks.flatMap(({ pair, stage, fields, correct, link, lesson, label }, i) => {
     if (checks.findIndex((item) => item.pair === pair && item.stage === stage) !== i) return [];
     const names = fields.filter((_, index) => correct[index] === false).map((field) => field.label);
@@ -366,10 +392,7 @@ function StudentDetailView({
       {checks.length > 0 && (
         <section className="space-y-2" aria-label="Prerequisite checks">
           <h2 className="text-lg font-semibold">Prerequisite checks</h2>
-          <p>
-            This report includes the last 24 attempts in this course. Review the written work before
-            you decide on mastery.
-          </p>
+          <p>Review the written work before you decide on mastery.</p>
           {missed.length > 0 && (
             <>
               <h3 className="font-semibold">Steps to review</h3>
@@ -379,28 +402,22 @@ function StudentDetailView({
               </ul>
             </>
           )}
-          <h3 className="font-semibold">Attempt history</h3>
-          {checks.map(
-            ({ link: row, label, fields, stage, attemptId, submittedAt, answers, correct }) => (
-              <details className="rounded-lg border p-3" key={attemptId}>
-                <summary className="cursor-pointer py-2">
-                  {row.title} · {label} · {correct.filter(Boolean).length} of {correct.length}{" "}
-                  correct
-                </summary>
-                <p>
-                  {row.source} → {row.target} ·{" "}
-                  {new Date(submittedAt).toISOString().slice(0, 16).replace("T", " ")} UTC
-                </p>
-                <PrerequisitePrompt question={row[stage]} />
-                <ul className="space-y-1 break-words">
-                  {fields.map(({ label }, i) => (
-                    <li key={i}>
-                      {label} · {answers[i]} · {correct[i] ? "Correct" : "Incorrect"}
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            ),
+          <h3 className="font-semibold">Recent attempts</h3>
+          <p>
+            This list shows up to {recentPrerequisiteLimit} recent attempts in this course,
+            including corrections.
+          </p>
+          {history.slice(0, recentPrerequisiteLimit)}
+          {older.length > 0 && (
+            <details className="space-y-2">
+              <summary className="min-h-11 cursor-pointer py-3 font-semibold">
+                Older results ({older.length})
+              </summary>
+              <p>
+                Each result shows the latest answer for a step missing from the recent attempts.
+              </p>
+              {older}
+            </details>
           )}
         </section>
       )}
