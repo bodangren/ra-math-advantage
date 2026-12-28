@@ -93,7 +93,11 @@ import { parseRationalFunction, rationalLineExpression } from "@/lib/activities/
 
 type Props = Lesson11PublicProps & {
   onOpenCheck?: (index: number, href: string) => void;
-  optionalCheck?: { number: number; title: string };
+  optionalCheck?: {
+    number: number;
+    title: string;
+    imaginaryRoots?: { number: number; title: string };
+  };
   anglePractice?: string;
   practiceOnly?: boolean;
   lessonUser?: string;
@@ -182,7 +186,7 @@ function signInMessage(action: string) {
 }
 
 export function Lesson11PracticeActivity({
-  optionalCheck,
+  optionalCheck: defaultCheck,
   anglePractice,
   practiceOnly,
   lessonUser,
@@ -773,6 +777,15 @@ export function Lesson11PracticeActivity({
   const intersectionLower = lesson11NumericInput(intersectionBounds[0]);
   const intersectionUpper = lesson11NumericInput(intersectionBounds[1]);
   const correctParts = new Map(receipt?.parts.map(({ partId, isCorrect }) => [partId, isCorrect]));
+  // An earlier algebra error can change both roots. Check that work first.
+  const optionalCheck =
+    defaultCheck?.imaginaryRoots &&
+    ["normalized", "square-term", "squared-form", "real-part", "radicand"].every(
+      (id) => correctParts.get(id) === true,
+    ) &&
+    (correctParts.get("positive-branch") === false || correctParts.get("negative-branch") === false)
+      ? defaultCheck.imaginaryRoots
+      : defaultCheck;
   const missed =
     independentTable && receipt
       ? receipt.parts.filter((p) => !p.isCorrect).map((p) => p.partId)

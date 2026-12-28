@@ -173,6 +173,10 @@ export default async function StudentLessonPage({ params, searchParams }: PagePr
       // Only the check comes from the parent. The extension keeps its own saved exercise.
       const checkExample = extension?.after ?? example;
       const index = checks?.findIndex((check) => check.examples?.includes(checkExample)) ?? -1;
+      const rootsIndex =
+        lesson === "1.5" && checkExample === 8
+          ? checks.findIndex((check) => check.savedPracticePath === "prerequisites?pair=750-755")
+          : -1;
       const angle = lesson === "9.2" && referenceAngleReview(referenceAnglePair, match[2]);
       const practiceOnly = !extension && Object.hasOwn(exerciseChecks, key);
       if (!extension && index < 0 && !practiceOnly && !angle) return section;
@@ -190,7 +194,15 @@ export default async function StudentLessonPage({ params, searchParams }: PagePr
               anglePractice: `/student/im3/prerequisites?pair=${referenceAnglePair}&review=${angle}`,
             }),
             ...(practiceOnly && { practiceOnly }),
-            ...(index >= 0 && { optionalCheck: { number: index + 1, title: checks[index].title } }),
+            ...(index >= 0 && {
+              optionalCheck: {
+                number: index + 1,
+                title: checks[index].title,
+                ...(rootsIndex >= 0 && {
+                  imaginaryRoots: { number: rootsIndex + 1, title: checks[rootsIndex].title },
+                }),
+              },
+            }),
           },
         },
       };

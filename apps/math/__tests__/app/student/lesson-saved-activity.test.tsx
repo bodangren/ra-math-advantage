@@ -831,6 +831,12 @@ it.each([
   ["2.1", 1, 8, 1, false],
   ["2.1", 2, 9, 0, false], // The pressure model asks for domains and a graph.
   ["1.5", 8, 15, 1, false],
+  ["1.5", 8, 8, 2, false, ["positive-branch"]],
+  ["1.5", 8, 15, 2, false, ["negative-branch"]],
+  ["1.5", 8, 16, 2, false, ["positive-branch", "negative-branch"]],
+  ["1.5", 8, 15, 1, false, ["squared-form", "positive-branch"]],
+  ["1.5", 8, 16, 1, false, ["radicand", "negative-branch"]],
+  ["1.5", 8, 15, 0, true, ["negative-branch"]],
   ["8.1", 2, 8, 2, false],
   ["8.1", 3, 10, 1, false],
   ["7.4", 4, 11, 1, false],
@@ -839,9 +845,23 @@ it.each([
   ["1.5", 4, 12, 0, false], // No check covers the parent exercise.
 ] as const)(
   "matches IM3 %s phase example %i, scored Example %i, to check %i (stale %s)",
-  async (lesson, parent, example, checkNumber, stale) => {
+  async (lesson, parent, example, checkNumber, stale, errors?: readonly string[]) => {
     const { fetchInternalQuery } = await import("@/lib/convex/server");
     const [unitNumber, lessonNumber] = lesson.split(".").map(Number);
+    const ids = errors
+      ? [
+          "normalized",
+          "square-term",
+          "squared-form",
+          "real-part",
+          "radicand",
+          "positive-branch",
+          "negative-branch",
+        ]
+      : ["answer"];
+    const missed = new Set<string>(errors ?? ids);
+    const parts = ids.map((partId) => ({ partId, isCorrect: !missed.has(partId) }));
+    const points = parts.filter((part) => part.isCorrect).length;
     vi.mocked(fetchInternalQuery).mockResolvedValueOnce({
       lessonTitle: "Practice",
       unitNumber,
@@ -861,7 +881,7 @@ it.each([
               activityId: "question-" + n,
               stableActivityId: `math.im3.lesson.${lesson}.example-${n}.independent`,
               componentKey: "lesson-1-1-practice",
-              activityProps: { fields: [{ id: "answer", label: "Answer " + n }] },
+              activityProps: { fields: ids.map((id) => ({ id, label: id + " " + n })) },
             },
           })),
         },
@@ -870,10 +890,10 @@ it.each([
     vi.mocked(fetchInternalQuery).mockResolvedValueOnce(null);
     const read = vi.spyOn(globalThis, "fetch").mockImplementation(async (url) => {
       const receipt = {
-        score: 0,
-        maxScore: 1,
-        parts: [{ partId: "answer", isCorrect: false }],
-        answers: { answer: "17" },
+        score: points,
+        maxScore: ids.length,
+        parts,
+        answers: Object.fromEntries(ids.map((id) => [id, "17"])),
         ...(stale && { readOnly: true }),
       };
       return Response.json({
@@ -888,7 +908,11 @@ it.each([
           searchParams: Promise.resolve({ review: String(example) }),
         }),
       );
-      const score = await screen.findByText("Score 0 of 1", {}, { timeout: 10000 });
+      const score = await screen.findByText(
+        `Score ${points} of ${ids.length}`,
+        {},
+        { timeout: 10000 },
+      );
       const form = score.closest("form")!;
       const button = within(form).queryByRole("button", { name: /Practice this step/ });
       if (!checkNumber) {
@@ -902,7 +926,8 @@ it.each([
       const back = screen.getByRole("link", { name: "Return to the exercise" });
       expect(back).toHaveAttribute("href", "#exercise-question-" + example);
       expect(document.getElementById(back.getAttribute("href")!.slice(1))).toBe(form);
-      expect(within(form).getByLabelText("Answer " + example)).toHaveValue("17");
+      for (const id of ids)
+        expect(within(form).getByLabelText(id + " " + example)).toHaveValue("17");
     } finally {
       read.mockRestore();
     }
