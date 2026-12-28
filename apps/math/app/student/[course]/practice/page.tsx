@@ -8,6 +8,7 @@ import { requireCourse, type CourseParams } from "@/lib/courses/access";
 import { fetchInternalQuery, fetchInternalMutation, internal } from "@/lib/convex/server";
 import { PracticeSessionProvider } from "@/components/student/PracticeSessionProvider";
 import { EmptyPracticeState } from "@/components/student/EmptyPracticeState";
+import { studentDashboardPath } from "@/lib/student/navigation";
 import { buildStudentDashboardViewModel, type StudentDashboardUnit } from "@/lib/student/dashboard";
 import type { SrsSession } from "@math-platform/srs-engine/contract";
 import type { ResolvedQueueItem } from "@/convex/queue/queue";
@@ -41,7 +42,7 @@ export default async function StudentPracticePage({ params }: { params: CoursePa
       internal.integrated.studentCheckpoints,
       { profileId: claims.sub, courseKey },
     );
-    if (!practice) redirect("/student/dashboard");
+    if (!practice) redirect(studentDashboardPath(courseKey));
     const { canSave, lessons } = practice;
     const groups = [
       {
@@ -63,7 +64,7 @@ export default async function StudentPracticePage({ params }: { params: CoursePa
     return (
       <main className="mx-auto max-w-3xl space-y-6 px-4 py-6">
         <header className="space-y-2">
-          <Link className={linkStyle} href={`/student/dashboard?course=${courseKey}`}>
+          <Link className={linkStyle} href={studentDashboardPath(courseKey)}>
             Back to dashboard
           </Link>
           <p className="text-muted-foreground">{getCourse(courseKey).title}</p>
@@ -169,7 +170,11 @@ export default async function StudentPracticePage({ params }: { params: CoursePa
     return (
       <>
         {skillLink}
-        <EmptyPracticeState continueUrl={continueUrl} courseComplete={allLessonsComplete} />
+        <EmptyPracticeState
+          courseKey={courseKey}
+          continueUrl={continueUrl}
+          courseComplete={allLessonsComplete}
+        />
       </>
     );
   }
@@ -177,7 +182,12 @@ export default async function StudentPracticePage({ params }: { params: CoursePa
   return (
     <>
       {skillLink}
-      <PracticeSessionProvider session={session} queue={queue} studentId={claims.sub} />
+      <PracticeSessionProvider
+        courseKey={courseKey}
+        session={session}
+        queue={queue}
+        studentId={claims.sub}
+      />
     </>
   );
 }

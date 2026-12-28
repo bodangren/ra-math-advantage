@@ -140,7 +140,7 @@ describe("Lesson Page Keyboard Navigation", () => {
   describe("Tab order through lesson shell", () => {
     it("reaches the skip link, dashboard and mobile sidebar toggle in order", async () => {
       const user = userEvent.setup();
-      render(<LessonRenderer {...defaultProps} />);
+      render(<LessonRenderer {...defaultProps} courseKey="im3" />);
 
       await user.tab();
       const skipLink = screen.getByRole("link", { name: /skip to main content/i });
@@ -148,7 +148,7 @@ describe("Lesson Page Keyboard Navigation", () => {
 
       await user.tab();
       expect(screen.getByRole("link", { name: "Dashboard" })).toHaveFocus();
-      expect(document.activeElement).toHaveAttribute("href", "/student/dashboard");
+      expect(document.activeElement).toHaveAttribute("href", "/student/dashboard?course=im3");
       await user.tab();
       const toggle = screen.getByRole("button", { name: /toggle phases navigation/i });
       expect(toggle).toHaveFocus();

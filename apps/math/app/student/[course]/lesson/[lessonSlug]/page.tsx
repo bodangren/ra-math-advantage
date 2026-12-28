@@ -223,6 +223,7 @@ export default async function StudentLessonPage({ params, searchParams }: PagePr
   return (
     <LessonRenderer
       key={review ? lessonSlug + ":" + review : lessonSlug}
+      courseKey={courseKey}
       reviewPhaseId={reviewPhaseId}
       nextLesson={nextLesson}
       lessonId={lessonSlug}

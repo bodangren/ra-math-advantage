@@ -77,6 +77,7 @@ function unfinished(phase: LessonPhase) {
 }
 
 export interface LessonRendererProps {
+  courseKey?: string;
   lessonId: string;
   lessonTitle: string;
   moduleLabel: string;
@@ -102,6 +103,7 @@ export interface LessonRendererProps {
  * @returns {JSX.Element} A complete lesson page.
  */
 export function LessonRenderer({
+  courseKey,
   lessonId,
   lessonTitle,
   moduleLabel,
@@ -812,6 +814,7 @@ export function LessonRenderer({
   if (isLoading) {
     return (
       <LessonPageLayout
+        courseKey={courseKey}
         lessonTitle={lessonTitle}
         moduleLabel={moduleLabel}
         lessonNumber={lessonNumber}
@@ -828,6 +831,7 @@ export function LessonRenderer({
   if (showLessonComplete) {
     return (
       <LessonPageLayout
+        courseKey={courseKey}
         lessonTitle={lessonTitle}
         moduleLabel={moduleLabel}
         lessonNumber={lessonNumber}
@@ -837,6 +841,7 @@ export function LessonRenderer({
         onPhaseSelect={openPhase}
       >
         <LessonCompleteScreen
+          courseKey={courseKey}
           lessonTitle={lessonTitle}
           lessonNumber={lessonNumber}
           phasesCompleted={phases.filter((p) => p.completed).length}
@@ -851,6 +856,7 @@ export function LessonRenderer({
   return (
     <>
       <LessonPageLayout
+        courseKey={courseKey}
         lessonTitle={lessonTitle}
         moduleLabel={moduleLabel}
         lessonNumber={lessonNumber}

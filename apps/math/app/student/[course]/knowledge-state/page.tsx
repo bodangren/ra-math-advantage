@@ -1,5 +1,5 @@
 import { coursePath } from "@/lib/courses/paths";
-import { studentLessonPath } from "@/lib/student/navigation";
+import { studentDashboardPath, studentLessonPath } from "@/lib/student/navigation";
 import { isCourseKey } from "@/lib/courses/registry";
 import Link from "next/link";
 import type { LessonPracticeReceipt } from "@/lib/activities/submission";
@@ -81,7 +81,7 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
 
   const back = (
     <Link
-      href={im3 ? "/student/dashboard" : `/student/dashboard?course=${courseKey}`}
+      href={studentDashboardPath(courseKey)}
       className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4"
     >
       Back to Dashboard

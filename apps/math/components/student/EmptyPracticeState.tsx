@@ -1,13 +1,16 @@
 "use client";
 import { coursePath } from "@/lib/courses/paths";
+import { studentDashboardPath } from "@/lib/student/navigation";
 
 import Link from "next/link";
 
 /** Shows one available destination when no practice is due. */
 export function EmptyPracticeState({
+  courseKey,
   continueUrl,
   courseComplete,
 }: {
+  courseKey?: string;
   continueUrl?: string | null;
   courseComplete?: boolean;
 }) {
@@ -19,7 +22,9 @@ export function EmptyPracticeState({
         <Link
           href={
             continueUrl ??
-            (courseComplete ? coursePath("student", "im3", "study") : "/student/dashboard")
+            (courseComplete
+              ? coursePath("student", "im3", "study")
+              : studentDashboardPath(courseKey))
           }
           className="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
         >

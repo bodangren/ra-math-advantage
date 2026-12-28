@@ -82,7 +82,7 @@ async function page(
   expect(container.firstElementChild).toHaveClass("px-4", "sm:px-6");
   expect(screen.getByRole("link", { name: "Back to Dashboard" })).toHaveAttribute(
     "href",
-    "/student/dashboard",
+    "/student/dashboard?course=im3",
   );
 }
 afterEach(() => vi.restoreAllMocks());

@@ -23,6 +23,7 @@ function phaseName(phase: PhaseNavItem) {
 }
 
 export interface LessonPageLayoutProps {
+  courseKey?: string;
   lessonTitle: string;
   moduleLabel: string;
   lessonNumber: number;
@@ -41,6 +42,7 @@ export interface LessonPageLayoutProps {
  * @returns {JSX.Element} A responsive lesson page with sidebar navigation.
  */
 export function LessonPageLayout({
+  courseKey,
   lessonTitle,
   moduleLabel,
   lessonNumber,
@@ -119,7 +121,7 @@ export function LessonPageLayout({
               {!showTeacherPreviewBadge && (
                 // Use document navigation so the browser can warn about an unsaved graph.
                 <a
-                  href={studentDashboardPath()}
+                  href={studentDashboardPath(courseKey)}
                   className="font-medium text-primary underline underline-offset-4"
                 >
                   Dashboard

@@ -3,8 +3,8 @@ import { isCourseKey } from "@/lib/courses/registry";
 export const studentSkillsPath = coursePath("student", "im3", "knowledge-state");
 
 /** Returns the student dashboard route path. */
-export function studentDashboardPath() {
-  return "/student/dashboard";
+export function studentDashboardPath(courseKey?: string) {
+  return isCourseKey(courseKey) ? `/student/dashboard?course=${courseKey}` : "/student/dashboard";
 }
 
 /** Returns a dashboard anchor link targeting a specific unit section. */

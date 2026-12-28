@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 export type NextLesson = { slug: string; title: string; number: string };
 
 interface LessonCompleteScreenProps {
+  courseKey?: string;
   lessonTitle: string;
   lessonNumber: number;
   phasesCompleted: number;
@@ -26,6 +27,7 @@ interface LessonCompleteScreenProps {
  * @returns {JSX.Element} A lesson completion screen.
  */
 export function LessonCompleteScreen({
+  courseKey,
   lessonTitle,
   lessonNumber,
   phasesCompleted,
@@ -79,7 +81,7 @@ export function LessonCompleteScreen({
           </Link>
         )}
         <Link
-          href={studentDashboardPath()}
+          href={studentDashboardPath(courseKey)}
           className={cn(buttonVariants({ variant: "outline" }), "min-h-11")}
         >
           Back to dashboard

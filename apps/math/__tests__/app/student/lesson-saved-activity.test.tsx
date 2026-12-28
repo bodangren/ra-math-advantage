@@ -913,7 +913,7 @@ it("keeps the saved lesson and dashboard exit if the next lesson cannot load", a
   expect(screen.getByText("1 / 1 phases completed")).toBeVisible();
   expect(screen.getByRole("link", { name: "Back to dashboard" })).toHaveAttribute(
     "href",
-    "/student/dashboard",
+    "/student/dashboard?course=im3",
   );
   expect(screen.queryByRole("link", { name: /next lesson/i })).toBeNull();
   expect(fetchInternalQuery).toHaveBeenCalledTimes(2);

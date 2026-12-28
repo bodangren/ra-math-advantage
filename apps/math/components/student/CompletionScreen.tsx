@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { STUDENT_DAILY_PRACTICE_COPY } from "@math-platform/srs-engine/contract";
+import { studentDashboardPath } from "@/lib/student/navigation";
 
 interface CompletionScreenProps {
+  courseKey?: string;
   completedCount: number;
   totalCount: number;
 }
@@ -15,7 +17,7 @@ interface CompletionScreenProps {
  * @param {CompletionScreenProps} props - Completion screen configuration.
  * @returns {JSX.Element} A completion screen.
  */
-export function CompletionScreen({ completedCount, totalCount }: CompletionScreenProps) {
+export function CompletionScreen({ courseKey, completedCount, totalCount }: CompletionScreenProps) {
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -62,7 +64,7 @@ export function CompletionScreen({ completedCount, totalCount }: CompletionScree
         </p>
 
         <Link
-          href="/student/dashboard"
+          href={studentDashboardPath(courseKey)}
           className="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
           data-testid="dashboard-link"
         >

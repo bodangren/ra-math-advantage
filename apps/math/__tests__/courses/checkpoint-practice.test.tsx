@@ -15,8 +15,8 @@ vi.mock("@/lib/convex/server", () => ({
   fetchInternalMutation: write,
 }));
 vi.mock("next/navigation", () => ({
-  redirect: () => {
-    throw new Error("Redirect");
+  redirect: (path: string) => {
+    throw new Error("Redirect " + path);
   },
 }));
 
@@ -75,6 +75,15 @@ it("keeps completed courses read-only", async () => {
   );
   expect(screen.getByText(/cannot save/i)).toBeVisible();
   expect(screen.queryByText(/try again/i)).toBeNull();
+});
+it("keeps the enrolled course if checkpoint results are unavailable", async () => {
+  read
+    .mockReset()
+    .mockResolvedValueOnce([{ courseKey: "im2", status: "active" }])
+    .mockResolvedValueOnce(null);
+  await expect(PracticePage({ params: Promise.resolve({ course: "im2" }) })).rejects.toThrow(
+    "Redirect /student/dashboard?course=im2",
+  );
 });
 it("checks enrollment before reading checkpoint results", async () => {
   read.mockReset().mockResolvedValueOnce([{ courseKey: "im1", status: "active" }]);

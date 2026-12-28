@@ -70,13 +70,16 @@ vi.mock("@/components/student/PracticeSessionProvider", () => ({
     session,
     queue,
     studentId,
+    courseKey,
   }: {
     session: typeof mockSession;
     queue: typeof mockQueue;
     studentId: string;
+    courseKey?: string;
   }) => (
     <div
       data-testid="practice-session-provider"
+      data-course={courseKey}
       data-queue-length={queue.length}
       data-student-id={studentId}
     >
@@ -116,7 +119,7 @@ describe("StudentPracticePage", () => {
       "href",
       "/student/im3/practice/skills?topics=1",
     );
-    expect(screen.getByTestId("practice-session-provider")).toBeInTheDocument();
+    expect(screen.getByTestId("practice-session-provider")).toHaveAttribute("data-course", "im3");
     expect(screen.getByTestId("practice-session-provider")).toHaveAttribute(
       "data-queue-length",
       "1",
@@ -194,9 +197,14 @@ describe("StudentPracticePage", () => {
         { ...lesson, unitNumber: 0, slug: "custom", isAssigned: true, completedPhases: 12 },
       ],
       label: "Dashboard",
-      href: "/student/dashboard",
+      href: "/student/dashboard?course=im3",
     },
-    { state: "no published lessons", lessons: [], label: "Dashboard", href: "/student/dashboard" },
+    {
+      state: "no published lessons",
+      lessons: [],
+      label: "Dashboard",
+      href: "/student/dashboard?course=im3",
+    },
   ])(
     "uses the dashboard's accessible destination for an empty queue with $state",
     async ({ lessons, label, href }) => {
@@ -226,7 +234,7 @@ describe("StudentPracticePage", () => {
     render(await PracticePage({ params: Promise.resolve({ course: "im3" }) }));
     expect(screen.getByRole("link", { name: "Dashboard" })).toHaveAttribute(
       "href",
-      "/student/dashboard",
+      "/student/dashboard?course=im3",
     );
   });
 

@@ -53,6 +53,7 @@ import { CompletionScreen } from "./CompletionScreen";
 import { EmptyPracticeState } from "./EmptyPracticeState";
 
 interface PracticeSessionProviderProps {
+  courseKey?: string;
   session: SrsSession;
   queue: ResolvedQueueItem[];
   studentId: string;
@@ -106,6 +107,7 @@ function isSelectedQuadraticCard(card: ResolvedQueueItem | undefined): boolean {
  * @returns {JSX.Element} A practice session with card navigation and submission.
  */
 export function PracticeSessionProvider({
+  courseKey,
   session: initialSession,
   queue,
   studentId,
@@ -369,7 +371,7 @@ export function PracticeSessionProvider({
   }, [retrySubmission, submitAttempt]);
 
   if (queue.length === 0) {
-    return <EmptyPracticeState />;
+    return <EmptyPracticeState courseKey={courseKey} />;
   }
 
   const isComplete = currentCardIndex >= queue.length;
@@ -387,7 +389,13 @@ export function PracticeSessionProvider({
     );
   }
   if (isComplete) {
-    return <CompletionScreen completedCount={completedCount} totalCount={queue.length} />;
+    return (
+      <CompletionScreen
+        courseKey={courseKey}
+        completedCount={completedCount}
+        totalCount={queue.length}
+      />
+    );
   }
 
   return (

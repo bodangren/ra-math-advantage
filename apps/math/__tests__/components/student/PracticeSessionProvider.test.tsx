@@ -612,8 +612,25 @@ describe("PracticeSessionProvider - Submission Flow", () => {
     expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct!");
   });
 
+  it("keeps the selected course when the queue is empty", () => {
+    render(
+      <PracticeSessionProvider session={mockSession} queue={[]} studentId="p1" courseKey="im3" />,
+    );
+    expect(screen.getByRole("link", { name: "Dashboard" })).toHaveAttribute(
+      "href",
+      "/student/dashboard?course=im3",
+    );
+  });
+
   it("triggers completion API and shows completion screen after final card", async () => {
-    render(<PracticeSessionProvider session={mockSession} queue={mockQueue} studentId="p1" />);
+    render(
+      <PracticeSessionProvider
+        session={mockSession}
+        queue={mockQueue}
+        studentId="p1"
+        courseKey="im3"
+      />,
+    );
 
     // Submit first card
     fireEvent.click(screen.getByTestId("mock-submit-btn"));
@@ -640,6 +657,10 @@ describe("PracticeSessionProvider - Submission Flow", () => {
       expect(screen.getByText(/All done for today!/)).toBeInTheDocument();
     });
 
+    expect(screen.getByRole("link", { name: "Back to Dashboard" })).toHaveAttribute(
+      "href",
+      "/student/dashboard?course=im3",
+    );
     expect(global.fetch).toHaveBeenCalledWith("/api/practice/complete", {
       signal: expect.any(AbortSignal),
       method: "POST",
