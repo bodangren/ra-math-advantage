@@ -277,6 +277,10 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
   - [x] Link IM3 standard errors to the matching IM1 and IM2 teacher checks. Show only courses the teacher can open. Preserve the IM3 score and return path. `51bdd0707`
   - [x] Open the matching optional check for general checkpoint reviews in IM1 Lessons 5.3 and 14.3 and IM2 Lesson 11.2. Keep unmatched errors on the lesson list. `7e091a5b8`
   - [x] Give IM3 optional questions the matching earlier check from their original example. Return to the saved question. Keep the original score. `377a3d3d1`
+  - [x] Open the published IM1 lessons on the dashboard and My skills. Keep lesson and assignment rules for the other courses. `1beb41e5b`
+  - [x] Keep fresh IM3 practice available after unrelated work. Use the latest eligible exercise. Stop on an error in that exercise. `e011ff265`
+  - [x] Keep the AP Precalculus teacher check after successful alternate practice. Show both scores until the student passes the regular Independent check. `3bae8de5d`
+  - [x] Open IM3 skill practice from My skills. Link recent errors to the exact question. Keep practice results separate from readiness and mastery. `5f7629a11`
   - [x] Enable the teacher strand and Common Core filters when the page can apply the first selection. Check the visible attempts and the export after reload. `9dff7f41a`
   - [x] Enable **Mark Complete** and **Skip** when the page can save the click. Verify the first action on three lessons. `152aab05a`
   - [x] Compare plotted points with table values and vertical asymptotes in Guided practice. Keep server grading separate. `3bd1ad0ae`

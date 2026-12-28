@@ -1107,3 +1107,23 @@ One student account used all four courses. The student entered a wrong value on 
 **Verification.** The combined run passed 1,263 tests in 62 files. The type check then found that the optional exercise lookup assumed every key existed. The corrected lookup checks the key first. The final run passed 430 tests in 23 files. The suites overlap. Line coverage for the four selected components was 94%. Formatting, lint, type checks, the release build, both server markers and Measure Doctor passed. The local Worker preserved all 51 sign-in destinations. An unsigned report request returned 401. See `g558r`, `g558g`, `pw560`, `pw561`, `g562test`, `ts562`, `g564test`, `ts564`, `f564`, `l564`, `b564.log`, `s564.log`, `d564`, `worker564.log` and `pw565` in `/tmp/hs-review.HYJ8fm`.
 
 The local build used a synthetic production target. These checks do not verify the school site, approve a draft prerequisite or establish mastery.
+
+### Direct entry and practice review on 28 December
+
+| Change | Problem and check |
+|---|---|
+| IM1 access `1beb41e5b` | Practice allowed access to published checkpoints. The dashboard locked 92 of 93 lessons for a new student. The same test now opens all 93. It records zero completions. IM2 still requires assignments. |
+| IM3 next question `e011ff265` | A separate practice result or a long AP history could hide the next IM3 question. The query now reads up to 40 submissions in the IM3 course. Lesson 1.5 Example 7 remains available after a correct Example 5 and a separate Example 6. An assigned miss or an invalid result stops the offer. The tests also checked 40 intervening AP submissions. |
+| AP Precalculus teacher review `3bae8de5d` | A correct alternate response hid a regular Independent miss. The teacher can now see the earlier check after successful Guided practice and Form B. A later regular success clears the check. |
+| IM3 skill practice `5f7629a11` | Students can open a skill from **My skills**. The page can also reopen one unresolved question from the latest 24 practice answers. It names the missed fields. It skips topic practice and corrected questions. This link does not change the grade or mastery. |
+
+**Checks in the isolated copy**
+
+- The new tests first failed on the previous code. All 1,383 tests passed in 57 suites after the changes. The five selected files had 88.17% line coverage. The root format check found one test file. After formatting that file, the format and lint checks passed. All 155 tests in that suite passed again.
+- The unified app passed the type check and the production build. The release check verified both markers. The repository check passed. The local Worker kept the correct sign-in return address for 54 paths. The teacher report returned 401 without sign-in.
+- The first browser run timed out during sign-in while other checks ran. The local login page took 71 seconds to load. The three signed-in Chromium tests passed in sequence after the build. They used a local database and synthetic accounts.
+- IM1 at 390 pixels. A new student opened Lesson 1.2 from the dashboard and the ready skill. Lesson 1.1 stayed unfinished. The checkpoint stayed blank. The completion count stayed at zero.
+- IM3 at 390 pixels. The student opened skill practice and missed different fields on Questions 1 and 3 of the profit model. The student opened Question 3 from **My skills** and corrected coefficient b. A reload exposed the remaining error on Question 1. The student corrected c. The mastery count stayed the same.
+- AP Precalculus Topic 1.5. The test submitted three student answers through the local app. The teacher opened the gradebook. The regular 0/1 kept its earlier check after a Form B score of 1/1. A regular 1/1 cleared the check. All three scores remained visible.
+
+The checks used the proposed site name and a synthetic production target. No public site or school data was used. The school deployment, live checks and graph approvals remain open.

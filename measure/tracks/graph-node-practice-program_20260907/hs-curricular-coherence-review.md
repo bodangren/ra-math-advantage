@@ -6520,3 +6520,12 @@ Open **My skills** or **Prerequisite practice** in the current course. **Saved s
 **Teacher review.** In **Independent practice by strand**, select F-IF.C.7a. An authorized teacher can open IM1 Lesson 4.1 for linear intercepts and IM2 Lesson 12.1 for the quadratic graph. Both open in separate tabs. Check the complete standard before recording a decision. The report retains the original IM3 filter and score.
 
 See the [four-course browser checks](../math-pilot-fastlane_20261126/evidence.md#saved-steps-and-earlier-checks-on-28-december).
+
+### Direct entry and practice review on 28 December
+
+- An enrolled IM1 student can open a published lesson from the dashboard. The student can also open the matching lesson from **My skills** when the skill is ready. Opening a lesson gives no credit. IM2 still requires the teacher to assign the lesson. IM3 retains its lesson sequence.
+- An IM3 student can select **Practice a specific skill** from **My skills** without a previous score. **Review skill practice** opens the latest unresolved question from the 24 most recent practice answers. It shows the missed fields. A correction clears only that question. The 105 skill sets each have three questions. These answers do not count as a grade or mastery.
+- IM3 checks the 40 most recent course submissions for a new Independent question. Verified practice outside the assignment does not cancel the offer. A miss on the latest assigned question stops the offer. A missing or invalid record does not support an offer.
+- For AP Precalculus, review the regular Independent attempt. A correct answer in Guided practice or on Form B keeps the earlier Independent check visible. A correct regular answer clears that check. Keep all scores separate.
+
+See the [test results](../math-pilot-fastlane_20261126/evidence.md#direct-entry-and-practice-review-on-28-december).
