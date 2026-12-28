@@ -84,10 +84,11 @@ it.each(COURSES.filter((c) => c.courseKey !== "im3"))(
       "href",
       `/student/dashboard?course=${courseKey}`,
     );
-    expect(screen.getByRole("link", { name: "Open practice" })).toHaveAttribute(
-      "href",
-      `/student/${courseKey}/practice`,
-    );
+    expect(
+      screen.getByRole("link", {
+        name: courseKey === "precalc" ? "Daily Practice" : "Open practice",
+      }),
+    ).toHaveAttribute("href", `/student/${courseKey}/practice`);
     if (node)
       expect(screen.getByRole("link", { name: node.title })).toHaveAttribute(
         "href",

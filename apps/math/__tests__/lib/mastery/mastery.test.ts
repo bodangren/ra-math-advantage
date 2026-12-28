@@ -166,4 +166,19 @@ describe("next question", () => {
       reason: "return",
     });
   });
+
+  it("gives class work after each question about an earlier skill", () => {
+    const input = {
+      targets: ["missed", "other"],
+      prerequisitesOf: (id: string) => (id === "missed" ? [{ id: "a" }, { id: "b" }] : []),
+      hasQuestions: () => true,
+    };
+    const results = [say("missed", false)];
+    const step = () => nextSkill({ ...input, results, now: results.at(-1)!.at + 1 });
+    expect(step()).toMatchObject({ skillId: "a", reason: "check" });
+    results.push(say("a", true));
+    expect(step()).toMatchObject({ skillId: "other", reason: "class" });
+    results.push(say("other", true));
+    expect(step()).toMatchObject({ skillId: "b", reason: "check", target: "missed" });
+  });
 });

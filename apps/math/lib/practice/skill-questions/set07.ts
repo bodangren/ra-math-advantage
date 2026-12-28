@@ -27,12 +27,12 @@ const angleRule = (name: string, a: number, b: number, isSum: boolean) => {
 };
 const comparisons = ["x < c", "x ≤ c", "x > c", "x ≥ c"];
 
-/** Statements about an average rate. Only the first one is a correct interpretation. */
+/** Statements about an average rate. Only the first one is a correct interpretation. R hides the value. */
 function rateStatement(subject: string, rate: number, unit: string, per: string): Field {
-  const amount = `${Math.abs(rate).toLocaleString("en-US")} ${unit}`;
+  const amount = `R ${unit}`;
   const [verb, wrong] = rate > 0 ? ["increased", "decreased"] : ["decreased", "increased"];
   return choice(
-    "Statement that the rate supports",
+    "Statement that the rate supports (R is the average rate without its sign)",
     `On average, ${subject} ${verb} by ${amount} per ${per}.`,
     `On average, ${subject} ${wrong} by ${amount} per ${per}.`,
     `In total, ${subject} ${verb} by ${amount}.`,
@@ -484,7 +484,7 @@ export const set07: SkillQuestions[] = [
         ),
       ],
       [
-        "A weather balloon measures the air temperature at different altitudes: 18 °C at 0 km, 6 °C at 2 km, −12 °C at 5 km and −30 °C at 8 km. Use the interval from 2 km to 8 km.",
+        "A weather balloon measures the air temperature at different altitudes: 18 °C at 0 km, 6 °C at 2 km, −15 °C at 5 km and −30 °C at 8 km. Use the interval from 2 km to 8 km.",
         -36,
         6,
         "the temperature",

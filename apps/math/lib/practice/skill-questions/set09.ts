@@ -129,7 +129,7 @@ export const set09: SkillQuestions[] = [
     id: "math.us-hs.skill.find-values-of-trigonometric-functions-of-general-angles",
     make: (form) => {
       const hint =
-        "Find r with r² = x² + y². Then use sin θ = y/r, cos θ = x/r and tan θ = y/x. Keep the signs of x and y.";
+        "Find r with r² = x² + y². Then use sin θ = y/r, cos θ = x/r and tan θ = y/x. The values of csc θ, sec θ and cot θ are the reciprocals of these. Keep the signs of x and y.";
       const ask = (x: number, y: number, fields: Field[]) =>
         q(
           `The terminal side of θ in standard position goes through ${pair([x, y])}. Let r be the distance from the origin to this point. Find r and the exact trigonometric values.`,
@@ -692,12 +692,6 @@ export const set09: SkillQuestions[] = [
         ];
         return choice("Domain of the model in this situation", correct, ...others);
       };
-      const range = (low: number, high: number, ...others: Point[]) =>
-        choice(
-          "Range of y",
-          `${show(low)} ≤ y ≤ ${show(high)}`,
-          ...others.map(([a, b]) => `${show(a)} ≤ y ≤ ${show(b)}`),
-        );
       const rows: Row[] = [
         {
           story:
@@ -723,22 +717,23 @@ export const set09: SkillQuestions[] = [
         },
         {
           story:
-            "A speaker makes one note. The displacement of its cone is y = 0.2 sin(880πt) mm, t in seconds.",
+            "A speaker makes one note for 3 seconds from t = 0. The displacement of its cone is y = 0.2 sin(880πt) mm, t in seconds.",
           speed: 880,
           pi: true,
           period: 1 / 440,
           frequency: 440,
-          limits: range(-0.2, 0.2, [0, 0.2], [-440, 440], [-0.1, 0.1]),
+          limits: domain(3, 0.2, "1/440"),
           value: "440",
           meaning: 1,
         },
         {
-          story: "The height of a platform is y = 6 + 2 cos(πt/3) m, t in seconds.",
+          story:
+            "A platform moves for 90 seconds from t = 0. Its height is y = 6 + 2 cos(πt/3) m, t in seconds.",
           speed: 1 / 3,
           pi: true,
           period: 6,
           frequency: 1 / 6,
-          limits: range(4, 8, [-2, 2], [6, 8], [-8, 8]),
+          limits: domain(90, 2, "6"),
           value: "1/6",
           meaning: 1,
         },
@@ -754,23 +749,24 @@ export const set09: SkillQuestions[] = [
           meaning: 0,
         },
         {
-          story: "The displacement of a pendulum tip is y = 12 sin(3t) cm, t in seconds.",
+          story:
+            "A pendulum starts to move at t = 0. The displacement of its tip is y = 12 sin(3t) cm, t in seconds. The model applies at all times after the start.",
           speed: 3,
           pi: false,
           period: 2 / 3,
           frequency: round(3 / (2 * Math.PI)),
-          limits: range(-12, 12, [0, 12], [-3, 3], [-6, 6]),
+          limits: domain(null, 12, "2π/3"),
           value: "3",
           meaning: 2,
         },
         {
           story:
-            "The volume of air in a breathing machine is y = 0.5 + 0.25 sin(2πt/5) liters, t in seconds.",
+            "A breathing machine runs for 60 seconds from t = 0. The volume of air in it is y = 0.5 + 0.25 sin(2πt/5) liters, t in seconds.",
           speed: 2 / 5,
           pi: true,
           period: 5,
           frequency: 1 / 5,
-          limits: range(0.25, 0.75, [-0.25, 0.25], [0, 0.5], [0.5, 0.75]),
+          limits: domain(60, 0.25, "5"),
           value: "1/5",
           meaning: 1,
         },
@@ -809,22 +805,24 @@ export const set09: SkillQuestions[] = [
           meaning: 3,
         },
         {
-          story: "The height of a seat on a wheel is y = 10 − 9 cos(πt/20) m, t in seconds.",
+          story:
+            "A ride on a wheel takes 120 seconds from t = 0. The height of a seat is y = 10 − 9 cos(πt/20) m, t in seconds.",
           speed: 1 / 20,
           pi: true,
           period: 40,
           frequency: 1 / 40,
-          limits: range(1, 19, [-9, 9], [10, 19], [-19, 19]),
+          limits: domain(120, 9, "40"),
           value: "1/40",
           meaning: 1,
         },
         {
-          story: "The displacement of a bridge in the wind is y = 0.3 sin(2.5t) m, t in seconds.",
+          story:
+            "A bridge starts to move in the wind at t = 0. Its displacement is y = 0.3 sin(2.5t) m, t in seconds. The model applies at all times after the start.",
           speed: 2.5,
           pi: false,
           period: 4 / 5,
           frequency: round(2.5 / (2 * Math.PI)),
-          limits: range(-0.3, 0.3, [0, 0.3], [-2.5, 2.5], [-0.6, 0.6]),
+          limits: domain(null, 0.3, "4π/5"),
           value: "2.5",
           meaning: 2,
         },
@@ -834,7 +832,7 @@ export const set09: SkillQuestions[] = [
       const meanings = [
         `Number of ${one}s for one full cycle`,
         `Number of full cycles in one ${one}`,
-        `Change of the angle in one ${one}, in radians`,
+        `Change of the angle in the function in one ${one}, in radians`,
         "Greatest distance from the middle position",
       ];
       return q(
@@ -846,7 +844,7 @@ export const set09: SkillQuestions[] = [
           limits,
           pick(`Meaning of the number ${value} in this situation`, meanings, meanings[meaning]),
         ],
-        "The multiplier of t gives the radians per unit of time. One cycle is 2π radians. The frequency is the reciprocal of the period.",
+        "The multiplier of t gives the radians per unit of time. One cycle is 2π radians. The frequency is the reciprocal of the period. The domain contains only the times that the story gives.",
       );
     },
   },

@@ -5,6 +5,7 @@ import {
   question,
   skillsWithQuestions,
 } from "@/lib/practice/skill-questions";
+import { checkFields } from "@/lib/practice/check-fields";
 import { getSkill } from "@/lib/mastery/graph";
 
 it.each(skillsWithQuestions())("%s has 12 different questions that accept their own key", (id) => {
@@ -28,4 +29,10 @@ it.each(skillsWithQuestions())("%s has 12 different questions that accept their 
     expect(publicQuestion(id, form)!.fields.every((field) => !("answer" in field))).toBe(true);
   }
   expect(seen.size).toBe(12);
+});
+
+it("accepts a comma for thousands, but not another comma", () => {
+  expect(checkFields([["n", 12500]], ["12,500"])).toEqual([true]);
+  expect(checkFields([["n", 12500]], ["-12,500"])).toEqual([false]);
+  expect(checkFields([["n", 12]], ["1,2"])).toEqual([false]);
 });

@@ -60,13 +60,17 @@ describe.each([
   });
 
   it("gives different next questions and different reports to a correct and an incorrect student", async () => {
-    const { w, scope, next, answer } = await school(courseKey, lesson);
+    const { w, scope, answer } = await school(courseKey, lesson);
+    const asked = { Ana: [] as string[], Ben: [] as string[] };
     for (let i = 0; i < 6; i++) {
       at(0, i);
-      await answer(true, "Ana");
-      await answer(false, "Ben");
+      for (const student of ["Ana", "Ben"] as const) {
+        const { item } = await answer(student === "Ana", student);
+        asked[student].push(item.skillId);
+      }
     }
-    expect((await next("Ana")).skillId).not.toBe((await next("Ben")).skillId);
+    expect(asked.Ana[0]).toBe(asked.Ben[0]);
+    expect(asked.Ana).not.toEqual(asked.Ben);
     const report = (student: Student) =>
       w.run("mastery:getObjectives", { ...scope(student), now: Date.now() });
     expect(await report("Ana")).not.toEqual(await report("Ben"));

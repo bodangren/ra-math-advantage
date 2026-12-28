@@ -41,6 +41,8 @@ import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+// daily-practice.test.ts tests the objective states. This file tests the graph projection.
+vi.mock("@/convex/mastery", () => ({ objectiveReports: vi.fn(async () => null) }));
 import { getStudentVisualizationHandler } from "@/convex/student";
 import { projectParentVisualizationHandler } from "@/convex/parent/visualization";
 import { parentVisualizationV1Schema } from "@math-platform/knowledge-space-practice";
