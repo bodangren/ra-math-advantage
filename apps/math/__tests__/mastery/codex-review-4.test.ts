@@ -5,7 +5,7 @@ import practiceSets from "@/curriculum/im3/practice-set-skills.json";
 import { VERSION } from "@/convex/mastery";
 import { getSkill, objectivesOf } from "@/lib/mastery/graph";
 import { checkResults, practiceSetResult } from "@/lib/mastery/lesson-evidence";
-import { im3SkillSets } from "@/lib/practice/im3-skills";
+import { checkProblem, im3SkillSets } from "@/lib/practice/im3-skills";
 import { transferSkills, transferTask } from "@/lib/precalc/practice/transfer-questions";
 import { question, skillsWithQuestions } from "@/lib/practice/skill-questions";
 import { FORMS } from "@/lib/practice/skill-questions/types";
@@ -189,6 +189,20 @@ describe("the older IM3 skill practice", () => {
       `${SKILL}determine-the-horizontal-asymptote-of-an-exponential-function`,
     ]);
   });
+
+  it.each([
+    [0, ["120", "2", "-0.5"]],
+    [1, ["60", "-2", "0.5"]],
+    [2, ["60", "1", "0.5"]],
+  ] as const)(
+    "keeps periodicity form %i as practice without credit for reference angles",
+    (form, answers) => {
+      const id = SKILL + "use-periodicity-to-evaluate-a-trigonometric-value";
+      const correct = checkProblem(id, form, [...answers])!.correct;
+      expect(correct).toEqual([true, true, true]);
+      expect(practiceSetResult({ id, form, correct, submittedAt: 1 })).toEqual([]);
+    },
+  );
 
   it("names real sets and skills", () => {
     const sets = new Set(im3SkillSets.map(({ id }) => id));

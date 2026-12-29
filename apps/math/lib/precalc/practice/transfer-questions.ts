@@ -137,7 +137,8 @@ export function transferTask(
     motionTransfer(row, seed) ??
     conicsTransfer(row, seed) ??
     vectorsTransfer(row, seed) ??
-    matricesTransfer(row, seed) ??
+    // The original matrix had a zero in the lower right and a fixed zero inverse entry.
+    matricesTransfer(row, seed, saved?.submissionData?.parts?.[2]?.partId === "first") ??
     // Only saved attempts can use the original question that supplied the coordinates.
     tangentTransfer(row, seed, saved?.submissionData?.parts?.[0]?.partId === "slope");
   if (!task) throw new Error("Unknown transfer question");

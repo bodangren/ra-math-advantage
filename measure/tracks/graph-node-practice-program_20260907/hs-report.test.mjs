@@ -5737,7 +5737,7 @@ test("connect current AP misses only when the same earlier operation needs a che
     [907,"output","rate",1], [907,"output","initial",2],
     [907,"input","rate",1], [907,"input","initial",2],
     [915,"frequency","period",3], [917,"b","period",3],
-    [938,"area","det",1], [938,"second","det",1], [938,"third","det",1], [938,"last","det",1],
+    [938,"area","det",1], [938,"upperLeft","det",1], [938,"second","det",1], [938,"third","det",1], [938,"last","det",1],
     [939,"linear","origin",4],
   ]) {
     await run(row(id,1,"02",[part]),row(id,2,"03",[input,part]));
@@ -5751,8 +5751,9 @@ test("connect current AP misses only when the same earlier operation needs a che
   assert.match(await tank.innerText(), /Check part 1 first.*part 2/i);
   assert.match(await tank.innerText(), /attempt 1/);
   await run(row(938,1,"02",["first"]),row(938,2,"03",["det","first","last","singular"]));
-  assert.match(await operation(938,"first").innerText(), /Check part 1 first.*part 6/i);
-  assert.match(await operation(938,"first").innerText(), /attempt 1/);
+  // The earlier zero entry used the same operation as the current upper left entry.
+  assert.match(await operation(938,"upperLeft").innerText(), /Check part 1 first.*part 6/i);
+  assert.match(await operation(938,"upperLeft").innerText(), /attempt 1/);
   assert.doesNotMatch(await operation(938,"singular").innerText(), /Check part 1 first/);
   await run(row(968,1,"02",["first"]),row(968,2,"03",["next"]));
   assert.doesNotMatch(await tank.innerText(), /Check part 1 first/);

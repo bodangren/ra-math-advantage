@@ -779,7 +779,7 @@
           "parts": {
             "det": "Subtract the other diagonal product",
             "area": "Distinguish a signed determinant from area",
-            "first": "Exchange diagonal entries before scaling the inverse",
+            "upperLeft": "Exchange diagonal entries before scaling the inverse",
             "second": "Change the off-diagonal signs before division",
             "third": "Change the off-diagonal signs before division",
             "last": "Exchange diagonal entries before scaling the inverse",
@@ -105224,6 +105224,7 @@
       "936.velocity": ["change"],
       "936.distance": ["start"],
       "938.area": ["det"],
+      "938.upperLeft": ["det"],
       "938.second": ["det"],
       "938.third": ["det"],
       "938.last": ["det"],
@@ -107227,6 +107228,9 @@
         const { x, y, ...originalTangent } = db.apPractice[919].parts;
         const { r1, r2, r3, ...originalPolar } = polar.parts;
         const originalPositive = { ...originalPolar, ray: polar.positiveRay };
+        // Earlier matrices had a zero in the lower right. The first inverse entry was always zero.
+        const { det, area, upperLeft, ...otherEntries } = db.apPractice[938].parts;
+        const originalMatrix = { det, area, first: upperLeft, ...otherEntries };
         const conics = db.apPractice[932];
         const parabolaParts = { ...conics.parts, k: conics.vertexHeight };
         const text = studentRows($("#transfer-evidence").value, message);
@@ -107259,8 +107263,9 @@
           }
           if (id === "932" && n % 4 === 3) layout = parabolaParts;
           if (task?.listParts && max === "3" && listTurn) layout = task.listParts;
-          const parts = layout ? Object.keys(layout) : [];
           const missed = errors === "-" ? [] : (errors?.split(",") ?? []);
+          if (id === "938" && missed.includes("first")) layout = originalMatrix;
+          const parts = layout ? Object.keys(layout) : [];
           const positions = parts.filter((part) => missed.includes(part));
           const time = Date.parse(at);
           if (

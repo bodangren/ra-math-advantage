@@ -440,7 +440,7 @@
       },
       {
         "id": "q3",
-        "skill": "",
+        "skill": "math.us-hs.skill.evaluate-absolute-value-expressions-by-substituting-given-va",
         "question": "A bag must weigh 75 grams. The function E(x) = |x − 75| gives the error, in grams, for a bag that weighs x grams. What is the error for a bag that weighs 71 grams?",
         "answer": 4,
         "wrong": [

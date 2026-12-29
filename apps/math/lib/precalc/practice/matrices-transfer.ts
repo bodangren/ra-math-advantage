@@ -1,5 +1,9 @@
 import type { TransferQuestion } from "./transfer-question";
-export function matricesTransfer(row: number, seed: number): TransferQuestion | undefined {
+export function matricesTransfer(
+  row: number,
+  seed: number,
+  earlierMatrix = false,
+): TransferQuestion | undefined {
   const n = seed + 2,
     k = seed % 2 ? -1 : 1;
   if (row === 937)
@@ -48,44 +52,70 @@ export function matricesTransfer(row: number, seed: number): TransferQuestion | 
         },
       ],
     };
-  if (row === 938)
+  if (row === 938) {
+    // Two original rows, then the replacement row. Each determinant has a different magnitude.
+    // The inverse entries have terminating decimals, so the grader can check exact fractions.
+    const [a, b, c, d, u, v] = earlierMatrix
+      ? [n, k, 2, 0, 2 * n, 2 * k]
+      : [
+          [3, 1, 2, 2, 6, 2],
+          [2, 4, 3, 1, 3, 4],
+          [2, 3, 3, 2, 4, 7],
+          [5, 2, 2, 4, -5, -2],
+          [-3, -2, 5, -5, 6, 4],
+          [2, 5, 8, 4, 3, 8],
+          [2, -1, 2, 3, -6, 3],
+          [2, 4, 6, 2, 4, 7],
+          [-2, 7, 8, -3, -4, 14],
+          [7, 2, 1, 6, 3, 1],
+          [8, -4, 2, 7, -4, 2],
+          [2, 9, 10, 5, -2, -8],
+        ][seed];
+    const determinant = a * d - b * c;
+    const replacement = a * v - b * u;
     return {
-      prompt: `A has rows (${n}, ${k}) and (2, 0). Find its determinant, the area spanned by its columns and the inverse. Verify both products on paper. Then replace the second row by twice the first row. Describe the new columns and explain whether the new matrix has an inverse.`,
+      prompt: earlierMatrix
+        ? `A has rows (${n}, ${k}) and (2, 0). Find its determinant, the area spanned by its columns and the inverse. Verify both products on paper. Then replace the second row by twice the first row. Describe the new columns and explain whether the new matrix has an inverse.`
+        : `A has rows (${a}, ${b}) and (${c}, ${d}). Find its determinant, the area spanned by its columns and its inverse. Use exact fractions or decimals. Verify both products on paper. Then replace the second row with (${u}, ${v}). Are the new columns independent or dependent? Explain whether the new matrix has an inverse.`,
       parts: [
         {
           id: "det",
           label: "Original determinant",
-          answer: -2 * k,
-          feedback: `Use the main diagonal product minus the other product. Compute 0 − 2 × (${k}).`,
+          answer: determinant,
+          feedback: earlierMatrix
+            ? `Use the main diagonal product minus the other product. Compute 0 − 2 × (${k}).`
+            : `Subtract the other diagonal product from the main diagonal product. Compute ${a * d} − (${b * c}).`,
         },
         {
           id: "area",
           label: "Original parallelogram area",
-          answer: 2,
+          answer: Math.abs(determinant),
           feedback: "Area is the absolute value of the determinant.",
         },
         {
-          id: "first",
+          id: earlierMatrix ? "first" : "upperLeft",
           label: "Inverse entry (1, 1)",
-          answer: 0,
+          answer: earlierMatrix ? 0 : d / determinant,
           feedback: "Move the original bottom right entry to the top left before dividing.",
         },
         {
           id: "second",
           label: "Inverse entry (1, 2)",
-          answer: 0.5,
+          answer: -b / determinant,
           feedback: "Negate the top right entry and divide by the signed determinant.",
         },
         {
           id: "third",
           label: "Inverse entry (2, 1)",
-          answer: k,
-          feedback: "Divide −2 by the signed determinant.",
+          answer: -c / determinant,
+          feedback: earlierMatrix
+            ? "Divide −2 by the signed determinant."
+            : "Negate the bottom left entry and divide by the signed determinant.",
         },
         {
           id: "last",
           label: "Inverse entry (2, 2)",
-          answer: (-n * k) / 2,
+          answer: a / determinant,
           feedback:
             "Move the original top left entry to the bottom right and divide by the determinant.",
         },
@@ -93,12 +123,16 @@ export function matricesTransfer(row: number, seed: number): TransferQuestion | 
           id: "singular",
           label: "Columns after replacement",
           choices: ["Independent", "Dependent"],
-          answer: "Dependent",
-          feedback:
-            "Each new column is a multiple of (1, 2). The determinant is zero. No inverse exists.",
+          answer: replacement === 0 ? "Dependent" : "Independent",
+          feedback: earlierMatrix
+            ? "Each new column is a multiple of (1, 2). The determinant is zero. No inverse exists."
+            : replacement === 0
+              ? "The new determinant is zero. The columns are dependent. There is no inverse."
+              : `The new determinant is ${replacement}. The columns are independent. The matrix has an inverse.`,
         },
       ],
     };
+  }
   if (row === 939)
     return {
       prompt: `T has matrix rows (0, −1) and (${n}, 1). Write three input columns (0, 1), (2, −${n + 1}) and (0, 0). Multiply to obtain all three output columns. Explain whether adding (1, 0) to every output would preserve linearity.`,
