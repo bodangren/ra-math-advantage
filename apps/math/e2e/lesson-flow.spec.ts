@@ -51,9 +51,13 @@ test.describe("Lesson progress", () => {
 
     // Both browser projects share the demo student. Start a fresh multi-phase lesson.
     const lesson = page
-      .locator('a[data-testid="student-dashboard-lesson-link"]:visible')
+      .locator('a[data-testid="student-dashboard-lesson-link"][aria-disabled="false"]')
       .filter({ has: page.getByText(/^0 of (?:[2-9]|\d{2,}) phases$/) })
       .first();
+    // The lesson can be in a closed module.
+    const closed = page.locator("details").filter({ has: lesson });
+    if ((await closed.count()) && !(await lesson.isVisible()))
+      await closed.first().locator("summary").click();
     await lesson.click();
     await page.waitForURL(/\/student\/im3\/lesson\/.+/);
     await expect(page.getByTestId(SEL_PHASE2_LESSON.lessonRenderer)).toBeVisible();
