@@ -101,6 +101,7 @@ Tasks 2.1 and 2.2 can run together. They cover all four courses. The entry units
   - **Files:** the same graph source and `id-map.json`.
   - **Result on 28 December (proposals):** each of the 87 groups has a decision and a reason in [duplicates.csv](./proposed-links/duplicates.csv). A second agent disproved 8 of 24 merges. 17 merges remain, one of them new.
 - [ ] Task 2.3: Review and approve the links.
+  - [x] `44768daed` The [teacher review](./proposed-links/current-sample.md) includes 40 required links and [four examples of alternative methods](./proposed-links/current-sample.md#choices-of-method). The examples show eight of the 80 alternative links. The full graph has 37 groups of methods. A separate reviewer checked all four solutions. Teacher approval remains open.
   - **Result:** Decision 6 is followed. The release records which links are approved. Skills with an open question stay "not examined".
 - [~] Task 2.4: Use one graph in the app. This is S1 and S2 of [math-graph-consume_20261114](../math-graph-consume_20261114/plan.md).
   - First, confirm that the open v3.2 data narrowing does not change skill IDs. Then remove that start gate.
@@ -342,12 +343,24 @@ Codex review 7 (29 December, `codex-review-7.md`): not approved for all four cou
 
 #### Verification and open decisions
 
-- At `3c2bc39d0` the complete high school run passed 22,992 tests in 1,161 files. Six tests were skipped. No test failed. The earlier focus failure is fixed. The package run passed 4,142 tests in 20 workspaces. Formatting, lint, type checks, Measure Doctor and both builds passed.
-- Local Chrome passed 45 signed-in checks. Three deliberate layout failures stayed disabled. A separate Chrome check verified focus and the exit warning with a simulated teacher account response. See the [school app plan](../graph-node-practice-program_20260907/plan.md#change-of-28-december-2026).
+- [x] `71dd036de` AP 4.12. Check 939 now uses both basis vectors and a third vector. Each of the 12 matrices gives different images. Earlier five-part answers still open. They cannot prove both basis images. All 509 focused tests passed. Chrome checked both report versions. A separate reviewer accepted the change.
+- [x] Task 7.3. The [local rehearsal](../graph-node-practice-program_20260907/plan.md#change-of-28-december-2026) kept prior work and assignments. The second setup left 14,089 synthetic records unchanged. The school backup and release checks remain open.
+- [x] Task 7.1. In the local school simulation, all 289 IM3 Guided examples gave zero mastery evidence. Two students then submitted all 476 IM3 Independent exercises and all 112 AP checks. One answered correctly. The other made an error on each task. All results matched these expectations. IM3 8.2 used simulation seed 2026. AP 3.13 shared check 912 with 3.3. The test assigned both topics.
+  - Student, teacher and parent reports agreed for each student. This work alone supplied some evidence for 99 of 105 IM3 objectives and 63 of 90 AP objectives. These counts do not indicate mastery. The calendar simulations below include Daily Practice.
+- [x] Task 6.1. `9b501a806` The private report explains the earlier IM3 link status. Chrome checked the directions. A signed-in local teacher downloaded the exact private file. The server disabled caching and rejected an anonymous request. The original standard mappings stayed in place.
+- [x] Task 3.2. `ba867f130` IM3 1.1 Example 3 has no cost data. The museum has revenue of $10,140 at the maximum. A correct answer now demonstrates the feasible domain and range of a quadratic model. It gives no profit evidence.
+- [x] Tasks 3.2 and 6.1. `ba867f130`, `8da05aa02` and `ec3dd8408` align IM3 practice notices and teacher history with the skills in the graph. The teacher sees both attempts at Lesson 1.3 Example 5. Only one result counts toward objective 1f. A separate written check cannot change the original submission.
+  - In the 388 exercises with registered variants, 372 have one skill. In the other 88 exercises, 79 have one skill. Across all 476, 451 can supply skill evidence and 25 provide feedback only. A hint, reveal or repeat cannot supply independent evidence.
+  - The teacher history test submitted all 88 additional exercises. It showed the 79 complete skill-linked responses on three pages. A test that omitted the graph input on five exercises kept those incomplete records out. The standards export retains its 372 reviewed mappings. The additional exercises have no verified exercise-level links in that file.
+  - The focused runs passed 111 history and objective tests, 289 student tests and 186 teacher tests. Local Chrome counted 88 written checks. At 390 pixels it opened the keys for Lessons 1.3, 4.4 and 8.2.
+
+- At `ec3dd8408` the full high school run passed 23,015 tests in 1,161 files. Six were skipped. Two concern symbolic equivalence. Three use deliberately broken layouts. One needs the original AP source files. The separate package run passed 4,142 tests in 20 workspaces. Three checks timed out during a concurrent run. All passed in isolation.
+- Formatting, lint, type checks, Measure Doctor and both builds passed. The final wording change in the private report had its own Chrome test and build. No school data was copied. No release ran.
+- At `ec3dd8408` local Chrome passed 45 signed-in checks. Three deliberate layout failures stayed disabled. The earlier teacher focus test used a simulated account response. See the [school app plan](../graph-node-practice-program_20260907/plan.md#change-of-28-december-2026).
 
 - The simulations reached 463 of 463 objectives with the adjusted IM1 calendar. All three individual reports agreed. All 12 acceptance scenarios passed. The cases below include errors and correct answers. The results do not establish classroom timing.
 - The focused run passed 1,767 tests in 47 files. It included the 1,201 skills, saved work, the practice queue and the reports. The bank tests checked every generated question against its key. The independent checks included the full IM1 proof comparisons, polynomial order, change of base, periodic functions and the AP task types. Key agreement alone cannot verify the mathematics of every problem.
-- A separate reviewer accepted the changes for AP two-task evidence, reciprocal equations, IM2 lesson standards and the IM1 calendar. The 2,074 proposed links still need the teacher decision. See [40 examples](./proposed-links/current-sample.md).
+- A separate reviewer accepted the changes for AP two-task evidence, reciprocal equations, IM2 lesson standards and the IM1 calendar. The 2,074 proposed links still need the teacher decision. See the [required links and choices of method](./proposed-links/current-sample.md).
 - The school tests still need an ordinary class period, a mastery period, an iPhone and the additional teacher in the actual school. Use Task 7.2. Obtain Daniel's approval for a protected school backup. Verify the restore in isolation. Obtain release approval and verify the live site. The local restore used test data only.
 
 #### Verification on the school calendars
