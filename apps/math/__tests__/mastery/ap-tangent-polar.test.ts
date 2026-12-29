@@ -31,6 +31,42 @@ function coefficient(value: string) {
   return n / Number(bottom);
 }
 
+it("specifies the original tangent branch when different shifts give the same graph", () => {
+  for (let form = 0; form < formsOf(tangent); form += 2) {
+    expect(publicQuestion(tangent, form)!.prompt).toContain("branch centered at (0, 0)");
+  }
+  // The 36° period makes shifts of ±90° equivalent for the whole graph.
+  const { prompt, fields } = publicQuestion(tangent, 10)!;
+  expect(prompt).toContain("(90°, 4)");
+  const right = fields[0].options!.find((s) => s.includes("1/5, then a shift right"))!;
+  const rest = ["36", "72", "108", "0"];
+  expect(checkQuestion(tangent, 10, [right, ...rest])?.correct).toEqual([
+    true,
+    true,
+    true,
+    true,
+    true,
+  ]);
+  expect(checkQuestion(tangent, 10, [right.replace("right", "left"), ...rest])?.correct?.[0]).toBe(
+    false,
+  );
+});
+
+it("keeps the selected interval out of the polar estimate until the student answers", () => {
+  const rates = "math.us-hs.skill.analyze-rates-of-change-in-polar-functions";
+  for (let form = 2; form < formsOf(rates); form += 4) {
+    const { fields } = publicQuestion(rates, form)!;
+    expect(fields[2].label).toContain("midpoint of the " + fields[0].label.toLowerCase());
+    expect(fields[2].label).not.toMatch(/θ = |\d/);
+  }
+  expect(checkQuestion(rates, 2, ["θ = 3 to θ = 4", "-4", "-3", "-3"])?.correct).toEqual([
+    true,
+    true,
+    true,
+    true,
+  ]);
+});
+
 it("requires the tangent parameters from the asymptotes and two heights on odd forms", () => {
   for (let form = 1; form < formsOf(tangent); form += 2) {
     const { prompt, fields } = publicQuestion(tangent, form)!;

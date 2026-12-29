@@ -1184,7 +1184,7 @@ export const b02: SkillQuestions[] = [
       const change = (stretch: boolean, right: boolean) =>
         `Horizontal ${stretch ? `stretch by the factor ${n}` : `compression by the factor 1/${n}`}, then a shift ${right ? "right" : "left"} by ${size}`;
       return q(
-        `Compare the graph of y = ${co(a)}tan(${kind === 2 ? expanded : inside})${plus(m(d))} with the graph of y = tan θ. Look at the branch with the center (${center}, ${m(d)}).`,
+        `Start with the branch centered at (0, 0) on y = tan θ. Transform this branch into the branch of y = ${co(a)}tan(${kind === 2 ? expanded : inside})${plus(m(d))} centered at (${center}, ${m(d)}).`,
         [
           choice(
             "Horizontal changes from y = tan θ",

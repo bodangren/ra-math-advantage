@@ -1113,7 +1113,7 @@ const polarRates = rotate(
         [`Interval with the ${goal} average rate of change of r`, names[best], names],
         [`The ${goal} average rate of change of r`, rates[best]],
         [
-          `Estimate of r at θ = ${(ts[best] + ts[best + 1]) / 2}. Use the average rate on ${names[best]}`,
+          `Estimate r at the midpoint of the interval with the ${goal} average rate of change of r. Use that rate.`,
           (rs[best] + rs[best + 1]) / 2,
         ],
         [
