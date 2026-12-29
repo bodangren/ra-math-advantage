@@ -1,4 +1,4 @@
-import { seedDashboardWorked } from "./dashboard_worked";
+import { seedDashboardWorked, updateActivityIfChanged } from "./dashboard_worked";
 import { type Attachment, upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../../_generated/server";
 import type { Id } from "../../_generated/dataModel";
@@ -35,19 +35,6 @@ interface SeedLesson1_1Result {
   lessonVersionId: Id<"lesson_versions">;
   phasesCreated: number;
   activitiesCreated: number;
-}
-
-function canonicalJson(value: unknown): string {
-  if (Array.isArray(value)) {
-    return `[${value.map(canonicalJson).join(",")}]`;
-  }
-  if (value !== null && typeof value === "object") {
-    return `{${Object.entries(value as Record<string, unknown>)
-      .sort(([left], [right]) => left.localeCompare(right))
-      .map(([key, entry]) => `${JSON.stringify(key)}:${canonicalJson(entry)}`)
-      .join(",")}}`;
-  }
-  return JSON.stringify(value) ?? "null";
 }
 
 export const seedLesson1_1 = internalMutation({
@@ -312,19 +299,7 @@ export const seedLesson1_1 = internalMutation({
       updatedAt: now,
     };
     if (existingPilotActivity) {
-      const contentChanged =
-        JSON.stringify({
-          stableActivityId: existingPilotActivity.stableActivityId,
-          componentKey: existingPilotActivity.componentKey,
-          displayName: existingPilotActivity.displayName,
-          description: existingPilotActivity.description,
-          props: existingPilotActivity.props,
-          gradingConfig: existingPilotActivity.gradingConfig,
-        }) !== JSON.stringify({ ...pilotActivityFields, updatedAt: undefined });
-      await ctx.db.patch(existingPilotActivity._id, {
-        ...pilotActivityFields,
-        ...(contentChanged ? { approval: { status: "unreviewed" as const } } : {}),
-      });
+      await updateActivityIfChanged(ctx, existingPilotActivity, pilotActivityFields);
     } else {
       await ctx.db.insert("activities", {
         ...pilotActivityFields,
@@ -354,19 +329,7 @@ export const seedLesson1_1 = internalMutation({
       updatedAt: now,
     };
     if (existingIndependentActivity) {
-      const contentChanged =
-        JSON.stringify({
-          stableActivityId: existingIndependentActivity.stableActivityId,
-          componentKey: existingIndependentActivity.componentKey,
-          displayName: existingIndependentActivity.displayName,
-          description: existingIndependentActivity.description,
-          props: existingIndependentActivity.props,
-          gradingConfig: existingIndependentActivity.gradingConfig,
-        }) !== JSON.stringify({ ...independentActivityFields, updatedAt: undefined });
-      await ctx.db.patch(existingIndependentActivity._id, {
-        ...independentActivityFields,
-        ...(contentChanged ? { approval: { status: "unreviewed" as const } } : {}),
-      });
+      await updateActivityIfChanged(ctx, existingIndependentActivity, independentActivityFields);
     } else {
       await ctx.db.insert("activities", {
         ...independentActivityFields,
@@ -377,7 +340,7 @@ export const seedLesson1_1 = internalMutation({
     }
 
     const existingTopic11SourceActivity = topic11SourceMatches[0] ?? null;
-    const topic11SourceIdentity = {
+    const topic11SourceFields = {
       stableActivityId: PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID,
       componentKey: PRECALCULUS_TOPIC_11_SOURCE_COMPONENT_KEY,
       displayName: "Topic 1.1: Identify Graph Intervals with Your Teacher",
@@ -389,26 +352,12 @@ export const seedLesson1_1 = internalMutation({
         source: "teacher_led" as const,
       },
       gradingConfig: PRECALCULUS_PILOT_GRADING_CONFIG,
-    };
-    const topic11SourceFields = {
-      ...topic11SourceIdentity,
+
       updatedAt: now,
     };
     let topic11SourceActivityId: Id<"activities">;
     if (existingTopic11SourceActivity) {
-      const contentChanged =
-        canonicalJson({
-          stableActivityId: existingTopic11SourceActivity.stableActivityId,
-          componentKey: existingTopic11SourceActivity.componentKey,
-          displayName: existingTopic11SourceActivity.displayName,
-          description: existingTopic11SourceActivity.description,
-          props: existingTopic11SourceActivity.props,
-          gradingConfig: existingTopic11SourceActivity.gradingConfig,
-        }) !== canonicalJson(topic11SourceIdentity);
-      await ctx.db.patch(existingTopic11SourceActivity._id, {
-        ...topic11SourceFields,
-        ...(contentChanged ? { approval: { status: "unreviewed" as const } } : {}),
-      });
+      await updateActivityIfChanged(ctx, existingTopic11SourceActivity, topic11SourceFields);
       topic11SourceActivityId = existingTopic11SourceActivity._id;
     } else {
       topic11SourceActivityId = await ctx.db.insert("activities", {
@@ -480,7 +429,11 @@ export const seedLesson1_1 = internalMutation({
       updatedAt: now,
     };
     if (existingPhysicalGuidedActivity) {
-      await ctx.db.patch(existingPhysicalGuidedActivity._id, physicalGuidedActivityFields);
+      await updateActivityIfChanged(
+        ctx,
+        existingPhysicalGuidedActivity,
+        physicalGuidedActivityFields,
+      );
     } else {
       await ctx.db.insert("activities", {
         ...physicalGuidedActivityFields,
@@ -511,8 +464,9 @@ export const seedLesson1_1 = internalMutation({
       updatedAt: now,
     };
     if (existingPhysicalIndependentActivity) {
-      await ctx.db.patch(
-        existingPhysicalIndependentActivity._id,
+      await updateActivityIfChanged(
+        ctx,
+        existingPhysicalIndependentActivity,
         physicalIndependentActivityFields,
       );
     } else {

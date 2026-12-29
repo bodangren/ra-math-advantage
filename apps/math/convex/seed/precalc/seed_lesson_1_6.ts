@@ -1,4 +1,4 @@
-import { seedDashboardWorked } from "./dashboard_worked";
+import { seedDashboardWorked, updateActivityIfChanged } from "./dashboard_worked";
 import { questionProps, type Attachment, upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../../_generated/server";
 import type { Id } from "../../_generated/dataModel";
@@ -248,8 +248,9 @@ export const seedLesson1_6 = internalMutation({
       )
       .unique();
     if (existingEquationEndBehaviorGuidedActivity) {
-      await ctx.db.patch(
-        existingEquationEndBehaviorGuidedActivity._id,
+      await updateActivityIfChanged(
+        ctx,
+        existingEquationEndBehaviorGuidedActivity,
         equationEndBehaviorGuidedActivityFields,
       );
     } else {
@@ -287,8 +288,9 @@ export const seedLesson1_6 = internalMutation({
       )
       .unique();
     if (existingEquationEndBehaviorIndependentActivity) {
-      await ctx.db.patch(
-        existingEquationEndBehaviorIndependentActivity._id,
+      await updateActivityIfChanged(
+        ctx,
+        existingEquationEndBehaviorIndependentActivity,
         equationEndBehaviorIndependentActivityFields,
       );
     } else {

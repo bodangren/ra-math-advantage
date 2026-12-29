@@ -1,4 +1,4 @@
-import { seedDashboardWorked } from "./dashboard_worked";
+import { seedDashboardWorked, updateActivityIfChanged } from "./dashboard_worked";
 import { type Attachment, upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../../_generated/server";
 import type { Id } from "../../_generated/dataModel";
@@ -261,7 +261,11 @@ export const seedLesson1_3 = internalMutation({
       updatedAt: now,
     };
     if (existingRatePatternGuidedActivity) {
-      await ctx.db.patch(existingRatePatternGuidedActivity._id, ratePatternGuidedActivityFields);
+      await updateActivityIfChanged(
+        ctx,
+        existingRatePatternGuidedActivity,
+        ratePatternGuidedActivityFields,
+      );
     } else {
       await ctx.db.insert("activities", {
         ...ratePatternGuidedActivityFields,
@@ -295,8 +299,9 @@ export const seedLesson1_3 = internalMutation({
       updatedAt: now,
     };
     if (existingRatePatternIndependentActivity) {
-      await ctx.db.patch(
-        existingRatePatternIndependentActivity._id,
+      await updateActivityIfChanged(
+        ctx,
+        existingRatePatternIndependentActivity,
         ratePatternIndependentActivityFields,
       );
     } else {
@@ -366,7 +371,11 @@ export const seedLesson1_3 = internalMutation({
       )
       .unique();
     if (existingConcavityGuidedActivity) {
-      await ctx.db.patch(existingConcavityGuidedActivity._id, concavityGuidedActivityFields);
+      await updateActivityIfChanged(
+        ctx,
+        existingConcavityGuidedActivity,
+        concavityGuidedActivityFields,
+      );
     } else {
       await ctx.db.insert("activities", {
         ...concavityGuidedActivityFields,
@@ -395,8 +404,9 @@ export const seedLesson1_3 = internalMutation({
       )
       .unique();
     if (existingConcavityIndependentActivity) {
-      await ctx.db.patch(
-        existingConcavityIndependentActivity._id,
+      await updateActivityIfChanged(
+        ctx,
+        existingConcavityIndependentActivity,
         concavityIndependentActivityFields,
       );
     } else {

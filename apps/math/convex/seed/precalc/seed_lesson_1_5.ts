@@ -1,4 +1,4 @@
-import { seedDashboardWorked } from "./dashboard_worked";
+import { seedDashboardWorked, updateActivityIfChanged } from "./dashboard_worked";
 import { questionProps, type Attachment, upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../../_generated/server";
 import type { Id } from "../../_generated/dataModel";
@@ -268,7 +268,11 @@ export const seedLesson1_5 = internalMutation({
       )
       .unique();
     if (existingRealZerosGuidedActivity) {
-      await ctx.db.patch(existingRealZerosGuidedActivity._id, realZerosGuidedActivityFields);
+      await updateActivityIfChanged(
+        ctx,
+        existingRealZerosGuidedActivity,
+        realZerosGuidedActivityFields,
+      );
     } else {
       await ctx.db.insert("activities", {
         ...realZerosGuidedActivityFields,
@@ -303,8 +307,9 @@ export const seedLesson1_5 = internalMutation({
       )
       .unique();
     if (existingRealZerosIndependentActivity) {
-      await ctx.db.patch(
-        existingRealZerosIndependentActivity._id,
+      await updateActivityIfChanged(
+        ctx,
+        existingRealZerosIndependentActivity,
         realZerosIndependentActivityFields,
       );
     } else {
@@ -379,8 +384,9 @@ export const seedLesson1_5 = internalMutation({
       )
       .unique();
     if (existingLeastPolynomialDegreeGuidedActivity) {
-      await ctx.db.patch(
-        existingLeastPolynomialDegreeGuidedActivity._id,
+      await updateActivityIfChanged(
+        ctx,
+        existingLeastPolynomialDegreeGuidedActivity,
         leastPolynomialDegreeGuidedActivityFields,
       );
     } else {
@@ -417,8 +423,9 @@ export const seedLesson1_5 = internalMutation({
       )
       .unique();
     if (existingLeastPolynomialDegreeIndependentActivity) {
-      await ctx.db.patch(
-        existingLeastPolynomialDegreeIndependentActivity._id,
+      await updateActivityIfChanged(
+        ctx,
+        existingLeastPolynomialDegreeIndependentActivity,
         leastPolynomialDegreeIndependentActivityFields,
       );
     } else {
@@ -495,8 +502,9 @@ export const seedLesson1_5 = internalMutation({
       )
       .unique();
     if (existingPolynomialInequalityGuidedActivity) {
-      await ctx.db.patch(
-        existingPolynomialInequalityGuidedActivity._id,
+      await updateActivityIfChanged(
+        ctx,
+        existingPolynomialInequalityGuidedActivity,
         polynomialInequalityGuidedActivityFields,
       );
     } else {
@@ -533,8 +541,9 @@ export const seedLesson1_5 = internalMutation({
       )
       .unique();
     if (existingPolynomialInequalityIndependentActivity) {
-      await ctx.db.patch(
-        existingPolynomialInequalityIndependentActivity._id,
+      await updateActivityIfChanged(
+        ctx,
+        existingPolynomialInequalityIndependentActivity,
         polynomialInequalityIndependentActivityFields,
       );
     } else {

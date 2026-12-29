@@ -71,12 +71,13 @@ export async function upsertLessonPhases(
       };
       if (
         previous &&
-        section.sectionType === "activity" &&
-        (previous.sectionType !== "activity" ||
-          !("activityId" in previous.content) ||
-          !("componentKey" in previous.content) ||
-          previous.content.activityId !== section.content.activityId ||
-          previous.content?.componentKey !== section.content.componentKey)
+        (previous.sectionType !== section.sectionType ||
+          (section.sectionType === "activity" &&
+            (previous.sectionType !== "activity" ||
+              !("activityId" in previous.content) ||
+              !("componentKey" in previous.content) ||
+              previous.content.activityId !== section.content.activityId ||
+              previous.content.componentKey !== section.content.componentKey)))
       )
         throw new Error("The lesson activity position is occupied.");
       if (previous) await ctx.db.patch(previous._id, fields);

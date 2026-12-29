@@ -243,8 +243,11 @@ describe("Precalculus Topic 1.4 polynomial end behavior activity seed", () => {
 
     const firstDocumentIds = firstRows.map((row) => row._id);
     const firstCreatedAt = firstRows.map((row) => row.createdAt);
+    const titles = firstRows.map((row) => row.displayName);
+    for (const row of firstRows) row.displayName = "Outdated title";
     const secondResult = await handler(harness.context, {});
     const secondRows = rowsForIds(harness.rows.activities, END_BEHAVIOR_ACTIVITY_IDS);
+    expect(secondRows.map((row) => row.displayName)).toEqual(titles);
     expect((secondResult as { activitiesCreated: number }).activitiesCreated).toBe(0);
     expect(secondRows).toHaveLength(3);
     expect(secondRows.map((row) => row._id)).toEqual(firstDocumentIds);

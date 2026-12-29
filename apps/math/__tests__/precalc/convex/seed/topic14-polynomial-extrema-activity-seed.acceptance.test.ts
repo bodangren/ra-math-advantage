@@ -254,8 +254,11 @@ describe("Precalculus Topic 1.4 polynomial extrema activity seed", () => {
       }
     }
 
+    const titles = firstExtremaRows.map((row) => row.displayName);
+    for (const row of firstExtremaRows) row.displayName = "Outdated title";
     const secondResult = await handler(harness.context, {});
     const secondExtremaRows = rowsForIds(harness.rows.activities, EXTREMA_ACTIVITY_IDS);
+    expect(secondExtremaRows.map((row) => row.displayName)).toEqual(titles);
     expect(secondExtremaRows).toHaveLength(3);
     expect(secondExtremaRows.map((row) => row._id)).toEqual(firstDocumentIds);
     expect(secondExtremaRows.map((row) => row.createdAt)).toEqual(firstCreatedAt);

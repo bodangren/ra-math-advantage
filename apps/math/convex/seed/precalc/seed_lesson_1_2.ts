@@ -1,4 +1,4 @@
-import { seedDashboardWorked } from "./dashboard_worked";
+import { seedDashboardWorked, updateActivityIfChanged } from "./dashboard_worked";
 import { questionProps, type Attachment, upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../../_generated/server";
 import type { Id } from "../../_generated/dataModel";
@@ -290,7 +290,7 @@ export const seedLesson1_2 = internalMutation({
       updatedAt: now,
     };
     if (existingGuidedActivity) {
-      await ctx.db.patch(existingGuidedActivity._id, guidedActivityFields);
+      await updateActivityIfChanged(ctx, existingGuidedActivity, guidedActivityFields);
     } else {
       await ctx.db.insert("activities", {
         ...guidedActivityFields,
@@ -321,7 +321,7 @@ export const seedLesson1_2 = internalMutation({
       updatedAt: now,
     };
     if (existingIndependentActivity) {
-      await ctx.db.patch(existingIndependentActivity._id, independentActivityFields);
+      await updateActivityIfChanged(ctx, existingIndependentActivity, independentActivityFields);
     } else {
       await ctx.db.insert("activities", {
         ...independentActivityFields,
@@ -391,7 +391,7 @@ export const seedLesson1_2 = internalMutation({
       updatedAt: now,
     };
     if (existingGraphGuidedActivity) {
-      await ctx.db.patch(existingGraphGuidedActivity._id, graphGuidedActivityFields);
+      await updateActivityIfChanged(ctx, existingGraphGuidedActivity, graphGuidedActivityFields);
     } else {
       await ctx.db.insert("activities", {
         ...graphGuidedActivityFields,
@@ -425,7 +425,11 @@ export const seedLesson1_2 = internalMutation({
       updatedAt: now,
     };
     if (existingGraphIndependentActivity) {
-      await ctx.db.patch(existingGraphIndependentActivity._id, graphIndependentActivityFields);
+      await updateActivityIfChanged(
+        ctx,
+        existingGraphIndependentActivity,
+        graphIndependentActivityFields,
+      );
     } else {
       await ctx.db.insert("activities", {
         ...graphIndependentActivityFields,
@@ -490,8 +494,9 @@ export const seedLesson1_2 = internalMutation({
       updatedAt: now,
     };
     if (existingNegativeRateContextGuidedActivity) {
-      await ctx.db.patch(
-        existingNegativeRateContextGuidedActivity._id,
+      await updateActivityIfChanged(
+        ctx,
+        existingNegativeRateContextGuidedActivity,
         negativeRateContextGuidedActivityFields,
       );
     } else {
@@ -527,8 +532,9 @@ export const seedLesson1_2 = internalMutation({
       updatedAt: now,
     };
     if (existingNegativeRateContextIndependentActivity) {
-      await ctx.db.patch(
-        existingNegativeRateContextIndependentActivity._id,
+      await updateActivityIfChanged(
+        ctx,
+        existingNegativeRateContextIndependentActivity,
         negativeRateContextIndependentActivityFields,
       );
     } else {
@@ -616,8 +622,9 @@ export const seedLesson1_2 = internalMutation({
       updatedAt: now,
     };
     if (existingQuadraticNegativeRateIntervalGuidedActivity) {
-      await ctx.db.patch(
-        existingQuadraticNegativeRateIntervalGuidedActivity._id,
+      await updateActivityIfChanged(
+        ctx,
+        existingQuadraticNegativeRateIntervalGuidedActivity,
         quadraticNegativeRateIntervalGuidedActivityFields,
       );
     } else {
@@ -658,8 +665,9 @@ export const seedLesson1_2 = internalMutation({
       updatedAt: now,
     };
     if (existingQuadraticNegativeRateIntervalIndependentActivity) {
-      await ctx.db.patch(
-        existingQuadraticNegativeRateIntervalIndependentActivity._id,
+      await updateActivityIfChanged(
+        ctx,
+        existingQuadraticNegativeRateIntervalIndependentActivity,
         quadraticNegativeRateIntervalIndependentActivityFields,
       );
     } else {
@@ -733,7 +741,11 @@ export const seedLesson1_2 = internalMutation({
       updatedAt: now,
     };
     if (existingPointwiseGuidedActivity) {
-      await ctx.db.patch(existingPointwiseGuidedActivity._id, pointwiseGuidedActivityFields);
+      await updateActivityIfChanged(
+        ctx,
+        existingPointwiseGuidedActivity,
+        pointwiseGuidedActivityFields,
+      );
     } else {
       await ctx.db.insert("activities", {
         ...pointwiseGuidedActivityFields,
@@ -767,8 +779,9 @@ export const seedLesson1_2 = internalMutation({
       updatedAt: now,
     };
     if (existingPointwiseIndependentActivity) {
-      await ctx.db.patch(
-        existingPointwiseIndependentActivity._id,
+      await updateActivityIfChanged(
+        ctx,
+        existingPointwiseIndependentActivity,
         pointwiseIndependentActivityFields,
       );
     } else {
@@ -847,8 +860,9 @@ export const seedLesson1_2 = internalMutation({
       updatedAt: now,
     };
     if (existingPointwiseOrderingGuidedActivity) {
-      await ctx.db.patch(
-        existingPointwiseOrderingGuidedActivity._id,
+      await updateActivityIfChanged(
+        ctx,
+        existingPointwiseOrderingGuidedActivity,
         pointwiseOrderingGuidedActivityFields,
       );
     } else {
@@ -884,8 +898,9 @@ export const seedLesson1_2 = internalMutation({
       updatedAt: now,
     };
     if (existingPointwiseOrderingIndependentActivity) {
-      await ctx.db.patch(
-        existingPointwiseOrderingIndependentActivity._id,
+      await updateActivityIfChanged(
+        ctx,
+        existingPointwiseOrderingIndependentActivity,
         pointwiseOrderingIndependentActivityFields,
       );
     } else {

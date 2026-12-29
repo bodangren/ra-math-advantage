@@ -156,8 +156,11 @@ describe("Precalculus Topic 1.3 rate-pattern classification activity seed", () =
     expect(firstTargetRows.map((row) => row.stableActivityId)).toEqual(TARGET_ACTIVITY_IDS);
     expect(firstTargetInserts).toHaveLength(3);
 
+    const titles = firstTargetRows.map((row) => row.displayName);
+    for (const row of firstTargetRows) row.displayName = "Outdated title";
     const secondResult = await handler(harness.context, {});
     const secondTargetRows = targetRows(harness.rows.activities);
+    expect(secondTargetRows.map((row) => row.displayName)).toEqual(titles);
     expect(secondTargetRows).toHaveLength(3);
     expect(secondTargetRows.map((row) => row._id)).toEqual(firstTargetDocumentIds);
     expect((secondResult as { activitiesCreated: number }).activitiesCreated).toBe(0);
