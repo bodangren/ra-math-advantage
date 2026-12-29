@@ -211,7 +211,7 @@ it("updates only the earlier IM1 teaching sections and preserves teacher edition
     return messages;
   };
   await load();
-  const sections = [];
+  const sections: { section: Row; expected: unknown; markdown: string }[] = [];
   for (const [slug, prior] of Object.entries(previous.im1)) {
     const lesson = rows("lessons").find((l) => l.slug === slug)!;
     const version = rows("lesson_versions").find((v) => v.lessonId === lesson._id)!;
@@ -241,6 +241,18 @@ it("updates only the earlier IM1 teaching sections and preserves teacher edition
     expect(section.content, section._id).toEqual(expected);
     expect(section.content, section._id).not.toEqual({ markdown });
   }
+  // The original diagrams supply the exterior angle in 14.1 and the intersection in 14.2.
+  const updated = (prior: string) =>
+    (sections.find(({ markdown }) => markdown === prior)!.section.content as { markdown: string })
+      .markdown;
+  const light = updated(previous.im1["module-14-lesson-1"][5]);
+  expect(light).toContain("exterior angle measures $116^\\circ$");
+  expect(light).toContain("8x + (7x - 4) = 116");
+  expect(light).toContain("m\\angle 1 = 8(8) = 64^\\circ");
+  const proof = updated(previous.im1["module-14-lesson-2"][7]);
+  const bisector = "$\\overline{AC}$ bisects $\\overline{BD}$ at $E$";
+  expect(proof).toContain(", " + bisector);
+  expect(proof).toContain("| " + bisector + " | Given |");
   expect(copy.content).toEqual({ markdown: sections[0].markdown });
   original.content = { markdown: sections[0].markdown + "\nExtra note" };
   const result = structuredClone(tables);
