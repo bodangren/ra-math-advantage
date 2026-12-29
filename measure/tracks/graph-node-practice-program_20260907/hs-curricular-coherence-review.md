@@ -1,14 +1,32 @@
 # Review report for the continuous math knowledge graph
 
-Audit on 15 December 2026 · Updated on 28 December 2026 · Graph Node Practice Program · Tasks 3.3, 3.4 and 3.6
+Audit on 15 December 2026 · Updated on 30 December 2026 · Graph Node Practice Program · Tasks 3.3, 3.4 and 3.6
 
 ## Summary
 
-**Use one graph for teacher decisions across the four courses.** The [current report](../../../outputs/hs-curriculum-review.html) links missed parts to earlier questions. Each of the [1,012 graph skills](#check-union-and-intersection-before-the-addition-rule-on-26-december) has three distinct questions with keys. All 112 AP Precalculus skills now have scored practice. Teachers must still check the earlier work before assigning remediation or acceleration. A missing score is not a failed attempt. Keep automatic placement and credit transfer off.
+The local school app uses one graph for Integrated Math 1 (IM1), Integrated Math 2 (IM2), Integrated Math 3 (IM3) and AP Precalculus. It has 1,201 skills and 463 learning objectives. The 2,074 prerequisite links still need [teacher review](../mastery-advantage-foundation_20261228/proposed-links/current-sample.md). Keep automatic placement and credit transfer off.
 
-A student can complete the square correctly and still omit the imaginary unit. The system should check the imaginary unit in that case. It should preserve evidence for completing the square. A final answer alone often cannot distinguish these errors.
+The [earlier worksheet report](../../../outputs/hs-curriculum-review.html) lists [1,012 skills](#check-union-and-intersection-before-the-addition-rule-on-26-december). Use it to find a follow-up question. Use the app to check current evidence. The [last school release](../../archive/math-pilot-fastlane_20261126/evidence.md#four-live-classes) predates the local changes of 30 December.
 
-The [school release](../../archive/math-pilot-fastlane_20261126/evidence.md#four-live-classes) now serves all four courses. The synthetic classes passed. Earlier audit entries describe the app at the time of each check.
+## Check progress before the last unit test
+
+1. Open **Class mastery**. Select the class. Select **Apply**. In **Daily Practice**, select the student's name.
+2. Under **Objectives**, find an unfinished objective. Check its review status. Open **Skills**. Check the answer count and the last result for each skill.
+3. Check the student's work on that step. For example, a student can complete the square correctly and omit the imaginary unit. Check the imaginary unit separately.
+4. Read **Proposed prerequisites**. Give a short check for a required step marked **not known**. If **One method is enough**, accept any method marked **met**. If none is met, check one marked **not known**. If all methods are **not met**, teach one. In AP 2.14, a student can use substitution or elimination to construct a logarithmic model from two points.
+5. Give a new question on the original objective. A correct prerequisite answer alone cannot prove that objective. Guided work and immediate corrections supply no independent evidence.
+6. If a review is due, give the student time for Daily Practice. If the report requests an answer on another day, schedule that check before the test.
+
+Use the following [calendar trials](../mastery-advantage-foundation_20261228/plan.md#verification-on-the-school-calendars) to plan time for unfinished work. Each simulated student missed every twentieth Daily Practice question. IM1 and IM2 included practice on test days. IM3 and AP Precalculus excluded practice on quiz and test days. Each extra session included 12 correct answers. Check the time with your class.
+
+| Course | Objectives mastered on schedule | Extra sessions to finish | Work to check |
+| --- | --- | --- | --- |
+| IM1 | 141 of 145 | 5 | Triangle constructions, congruence proofs and coordinate proofs |
+| IM2 | 122 of 123 | 1 | The geometric mean in a right triangle |
+| IM3 | 103 of 105 | 1 | Tangent graphs and inverse trigonometric functions |
+| AP Precalculus | 88 of 90 | 2 | Inverse transformations and transition matrices |
+
+These are planning estimates. Use each student's report to decide how much practice to give. Use a separate teacher decision for each standard. A lesson link alone does not establish mastery of a standard.
 
 ## Implementation after the audit
 
