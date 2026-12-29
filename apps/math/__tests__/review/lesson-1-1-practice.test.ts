@@ -80,6 +80,41 @@ describe("Lesson 1-1 practice", () => {
     }
   });
 
+  it("uses ÷ in the visible axis, linked inputs and table without changing saved marks", () => {
+    const problem = lesson11Examples[0].independent;
+    const answers = {
+      axis: "x=6÷2",
+      vertex: "(3,4)",
+      domain: "(-∞,∞)",
+      range: "(-∞,4]",
+      offsets: ["1", "2"],
+      inputs: ["1", "2", "6÷2", "4", "5"],
+      table: ["0", "3", "8÷2", "3", "0"],
+      plot: [1, 2, 3, 4, 5].map((x) => ({ x, y: -x * x + 6 * x - 5 })),
+    };
+    expect(lesson11TableInputs(answers.axis, answers.offsets)).toEqual([1, 2, 3, 4, 5]);
+    expect(lesson11TableInputs("x=6÷0", answers.offsets)).toEqual([]);
+    const parts = gradeLesson11Practice(problem, answers, true);
+    for (const [partId, rawAnswer] of Object.entries(answers)) {
+      expect(parts).toContainEqual(expect.objectContaining({ partId, rawAnswer, isCorrect: true }));
+    }
+    const saved = gradeLesson11Practice(problem, answers, true, "divisionSign");
+    expect(saved.filter((part) => !part.isCorrect).map((part) => part.partId)).toEqual([
+      "axis",
+      "inputs",
+      "table",
+      "plot",
+    ]);
+    const savedTable = { ...answers, axis: "x=3", inputs: [1, 2, 3, 4, 5] };
+    expect(gradeLesson11Practice(problem, savedTable, true, "divisionSign")).toContainEqual(
+      expect.objectContaining({ partId: "table", isCorrect: false }),
+    );
+    const invalid = { ...answers, table: ["0", "3", "8÷0", "3", "0"] };
+    expect(gradeLesson11Practice(problem, invalid, true)).toContainEqual(
+      expect.objectContaining({ partId: "table", isCorrect: false }),
+    );
+  });
+
   it("accepts full-width independent rows and flow limits in Lesson 2.1", () => {
     const answers = {
       axis: "Ｘ＝０",

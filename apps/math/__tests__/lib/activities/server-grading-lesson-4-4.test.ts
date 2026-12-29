@@ -175,6 +175,25 @@ describe("Lesson 4.4 server grading", () => {
     expect(result.score).toBe(0);
   });
 
+  it("reads the same division sign in the two coordinates and the boundary value", () => {
+    const answers = {
+      ...responses(4, "independent"),
+      "test-x": "-6÷2",
+      "test-y": "y=0÷2",
+      "test-value": "-2÷2",
+      "test-satisfies": "true",
+    };
+    const result = grade(4, "independent", answers);
+    expect(result.score).toBe(result.maxScore);
+    expect(result.submissionData.parts.find((part) => part.partId === "test-x")?.rawAnswer).toBe(
+      "-6÷2",
+    );
+    const invalid = grade(4, "independent", { ...answers, "test-x": "-6÷0" });
+    expect(invalid.submissionData.parts.find((part) => part.partId === "test-x")?.isCorrect).toBe(
+      false,
+    );
+  });
+
   it("accepts a coherent test point within the domain and distinguishes strict inequalities", () => {
     const data = { "test-x": -3, "test-y": 0, "test-value": 0, "test-satisfies": "true" };
     const inclusive = grade(4, "guided", { ...responses(4, "guided"), ...data });

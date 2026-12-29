@@ -118,6 +118,30 @@ describe("Lesson 6.2 server grading", () => {
     expect(parts.find(({ partId }) => partId === "independent-12-valid")?.isCorrect).toBe(false);
   });
 
+  it("checks both candidates and their arguments with a division sign", () => {
+    const answers = {
+      ...responses(2, "independent"),
+      "independent-12-candidates": "−1÷3, 3÷2",
+      "independent-12-left-small": "−7÷3",
+      "independent-12-right-small": "-7 ÷ 3",
+      "independent-12-left-large": "21÷2",
+      "independent-12-right-large": "21÷2",
+      "independent-12-valid": "3÷2",
+    };
+    const result = grade(2, "independent", answers);
+    expect(result.score).toBe(result.maxScore);
+    expect(result.submissionData.answers).toEqual(answers);
+    const wrong = grade(2, "independent", {
+      ...answers,
+      "independent-12-candidates": "-3÷1, 3÷2",
+      "independent-12-valid": "3÷0",
+    });
+    expect(wrong.submissionData.parts.filter((part) => !part.isCorrect)).toMatchObject([
+      { partId: "independent-12-candidates" },
+      { partId: "independent-12-valid" },
+    ]);
+  });
+
   it("retains four-decimal numerical precision using the given logarithm values", () => {
     const guided = grade(3, "guided", {
       ...responses(3, "guided"),

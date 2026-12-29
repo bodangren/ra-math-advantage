@@ -512,12 +512,16 @@ export function lessonKeyboardInput(value: unknown) {
   return normalizeMathNotation(value);
 }
 
+export function divisionInput(value: unknown) {
+  return typeof value === "string" && value.length <= 240 ? value.replaceAll("÷", "/") : value;
+}
+
 function quadraticNumber(value: unknown) {
   return lesson11NumericInput(lessonKeyboardInput(value));
 }
 
 export function lesson11TableInputs(axis: unknown, rawOffsets: unknown): number[] {
-  const center = quadraticNumber(axis);
+  const center = quadraticNumber(divisionInput(axis));
   if (!Number.isFinite(center) || !Array.isArray(rawOffsets) || rawOffsets.length !== 2) return [];
   const [small, large] = rawOffsets.map(quadraticNumber).sort((a, b) => a - b);
   if (![small, large].every((n) => Number.isInteger(n) && n >= 1 && n <= 3) || small === large)
@@ -752,11 +756,13 @@ function samePointsInOrder(raw: unknown, expected: Point[]): boolean {
 function testPointChecks(
   practice: Lesson11Practice,
   answers: Record<string, unknown>,
+  acceptDivisionSign: boolean,
 ): Record<string, boolean> {
   const { graph, testPoint } = practice;
   if (!graph || !testPoint) return {};
-  const x = lesson11NumericInput(answers["test-x"]);
-  const y = rationalAsymptoteInput(answers["test-y"], "horizontal");
+  const read = (id: string) => (acceptDivisionSign ? divisionInput(answers[id]) : answers[id]);
+  const x = lesson11NumericInput(read("test-x"));
+  const y = rationalAsymptoteInput(read("test-y"), "horizontal");
   const radical = "radical" in testPoint;
   const value = radical
     ? (parseRadicalFunction(testPoint.radical)?.evaluate(x) ?? NaN)
@@ -781,8 +787,8 @@ function testPointChecks(
     "test-value":
       valid &&
       (radical
-        ? Math.abs(lesson11NumericInput(answers["test-value"]) - value) <= 0.01
-        : matches(answers["test-value"], value)),
+        ? Math.abs(lesson11NumericInput(read("test-value")) - value) <= 0.01
+        : matches(read("test-value"), value)),
     "test-satisfies": valid && matches(answers["test-satisfies"], String(satisfies)),
   };
 }
@@ -791,7 +797,7 @@ export function gradeLesson11Practice(
   practice: Lesson11Practice,
   answers: Record<string, unknown>,
   requireInputs = false,
-  rule?:
+  savedRule?:
     | "joinedDigits"
     | "shiftText"
     | "roundedRatio"
@@ -799,8 +805,11 @@ export function gradeLesson11Practice(
     | "keyboard"
     | "textForms"
     | "stepForms"
-    | "equationSides",
+    | "equationSides"
+    | "divisionSign",
 ) {
+  // The last rubric read equations in either order but accepted ÷ only in written steps.
+  const rule = savedRule === "divisionSign" ? undefined : savedRule;
   // stepForms compared the written steps, but not the forms that logNotation, withoutName
   // and matchesDomainForm read.
   const currentRule = rule === undefined || rule === "equationSides";
@@ -814,7 +823,7 @@ export function gradeLesson11Practice(
     score: isCorrect ? 1 : 0,
     maxScore: 1,
   });
-  const pointChecks = testPointChecks(practice, answers);
+  const pointChecks = testPointChecks(practice, answers, !savedRule);
   const restrictedFunctions = practice.graph?.restrictedFunctions ?? [];
   const functionFields = new Set([
     ...(practice.graph?.functionFields ?? []),
@@ -864,9 +873,11 @@ export function gradeLesson11Practice(
   // Choose and grade one solution path with the same keyboard form. Store the original answer.
   function readField({ id, options }: Lesson11Field) {
     const value = answers[id];
-    return practice.quadraticTable || ((!earlierRule || earlierRule === "textForms") && !options)
-      ? lessonKeyboardInput(value)
-      : value;
+    const input =
+      practice.quadraticTable || ((!earlierRule || earlierRule === "textForms") && !options)
+        ? lessonKeyboardInput(value)
+        : value;
+    return !savedRule && !options ? divisionInput(input) : input;
   }
   // Use the first recognizable step if the multiplier is wrong. Keep the rest of the work on that path.
   let alternate = practice.alternateRationalization;
@@ -1351,7 +1362,9 @@ export function gradeLesson11Practice(
     const { a, b, c } = quadratic;
     const axis = -b / (2 * a);
     const input = lesson11TableInputs(axis, answers.offsets);
-    const correctAxis = Math.abs(quadraticNumber(answers.axis) - axis) <= 1e-8;
+    const readTable = (value: unknown) =>
+      lessonKeyboardInput(savedRule ? value : divisionInput(value));
+    const correctAxis = Math.abs(lesson11NumericInput(readTable(answers.axis)) - axis) <= 1e-8;
     const table = Array.isArray(answers.table) ? answers.table : [];
     expectedPoints = input.map((x) => ({ x, y: a * x ** 2 + b * x + c }));
     const studentInputs = Array.isArray(answers.inputs) ? answers.inputs : [];
@@ -1359,7 +1372,7 @@ export function gradeLesson11Practice(
       !requireInputs ||
       (studentInputs.length === 5 &&
         input.length === 5 &&
-        input.every((x, index) => matches(lessonKeyboardInput(studentInputs[index]), x)));
+        input.every((x, index) => matches(readTable(studentInputs[index]), x)));
     if (requireInputs) parts.push(grade("inputs", correctAxis && validInputs));
     parts.push(
       grade("offsets", input.length === 5),
@@ -1369,9 +1382,7 @@ export function gradeLesson11Practice(
           validInputs &&
           table.length === 5 &&
           expectedPoints.length === 5 &&
-          expectedPoints.every((point, index) =>
-            matches(lessonKeyboardInput(table[index]), point.y),
-          ),
+          expectedPoints.every((point, index) => matches(readTable(table[index]), point.y)),
       ),
     );
     parts.push(
@@ -1389,8 +1400,10 @@ export function gradeLesson11Practice(
     if (practice.acceptRoundedPlotFromTable && practice.table) {
       for (const { input, fieldId } of practice.table.rows) {
         const part = parts.find(({ partId }) => partId === fieldId);
-        if (part?.isCorrect)
-          tableValues.set(lesson11NumericInput(input), lesson11NumericInput(part.rawAnswer));
+        if (part?.isCorrect) {
+          const output = savedRule ? part.rawAnswer : divisionInput(part.rawAnswer);
+          tableValues.set(lesson11NumericInput(input), lesson11NumericInput(output));
+        }
       }
     }
     const polygonSizes = practice.graph?.polygonSizes;
