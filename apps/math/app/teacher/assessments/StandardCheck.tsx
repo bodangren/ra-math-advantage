@@ -3,17 +3,12 @@ import { renderStandardCheck, type AssessmentParams } from "@math-platform/app-s
 import checks from "../../../curriculum/im3/standard-checks.json";
 import skills from "../../../curriculum/im3/independent-skill-checks.json";
 import methods from "../../../curriculum/im3/assessment-methods.json";
-import credit from "../../../curriculum/im3/skill-graph/im3-independent-practice-credit.json";
 import exercises from "../../../curriculum/im3/exercise-checks.json";
 import written from "../../../curriculum/im3/independent-written-review.json";
 
 const root = "/teacher/assessments";
 const path = (code: string) => root + "?standard=" + code;
 const exerciseGroups = Map.groupBy(Object.entries(exercises), ([code]) => code.split(".")[0]);
-const creditNote = (code: string) =>
-  Object.hasOwn(credit.withdrawn, code)
-    ? "Original skill link withdrawn."
-    : "Original skill link on hold.";
 const areas = {
   "A-": "Algebra",
   "F-": "Functions",
@@ -120,14 +115,17 @@ export function StandardList() {
         className="mx-auto max-w-4xl space-y-5 px-6 pb-12 [overflow-wrap:anywhere]"
       >
         <h2 className="font-display text-3xl">Exercise checks</h2>
-        <p>Use a separate check for the missing step. Keep the original work.</p>
+        <p>
+          Use these written checks for practice only. Review the original Independent submission
+          separately.
+        </p>
         <details>
           <summary className="cursor-pointer py-2.5 font-semibold underline">
             What counts as evidence
           </summary>
           <p>
-            The hold or withdrawal applies to the original skill link. These checks give no
-            automatic mastery credit.
+            The original Independent submission can count toward an objective. A written check does
+            not change the score or add mastery evidence.
           </p>
           <p>
             Give Direct entry without hints. Check the method before you give help. The return
@@ -149,7 +147,6 @@ export function StandardList() {
                       </strong>
                       {item.title}
                     </Link>
-                    <p className="pb-2 text-sm">{creditNote(code)}</p>
                   </li>
                 );
               })}
@@ -169,7 +166,7 @@ export function StandardCheck(params: AssessmentParams & { standard?: string }) 
     const reference = {
       lesson: "IM3 " + lesson + " · Example " + number,
       row: null,
-      creditNote: creditNote(code),
+      creditNote: "This written check is for practice only.",
     };
     if ("check" in item)
       return renderStandardCheck(params, "Integrated Math 3", {

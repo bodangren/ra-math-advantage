@@ -396,15 +396,15 @@ export function SubmissionReviewPanel({
           {evidence.sharedChecks && <SharedChecks history={evidence.sharedChecks} />}
           {evidence.exerciseCheck && (
             <p className="text-sm">
-              This exercise gives no automatic mastery credit. Check the student&apos;s work first.
-              If you need more evidence,{" "}
+              This written check is for practice only. It does not change the score or mastery
+              evidence from the original Independent submission.{" "}
               <a
                 className="underline font-medium text-primary"
                 target="_blank"
                 rel="noopener noreferrer"
                 href={"/teacher/assessments?standard=" + evidence.exerciseCheck}
               >
-                open exercise check {evidence.exerciseCheck} in a new tab
+                Open exercise check {evidence.exerciseCheck} in a new tab
               </a>
               .
             </p>

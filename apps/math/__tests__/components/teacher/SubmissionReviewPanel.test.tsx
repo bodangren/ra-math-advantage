@@ -940,7 +940,11 @@ it("links to a separate exercise check only from teacher evidence, even after a 
   const link = screen.getByRole("link", { name: /exercise check 8.2-1/i });
   expect(link).toHaveAttribute("href", "/teacher/assessments?standard=8.2-1");
   expect(screen.getByText("Result · Correct")).toBeVisible();
-  expect(screen.getByText(/no automatic mastery credit/i)).toBeVisible();
+  expect(link.closest("p")).toHaveTextContent("This written check is for practice only.");
+  expect(link.closest("p")).toHaveTextContent(
+    "It does not change the score or mastery evidence from the original Independent submission.",
+  );
+  expect(screen.queryByText(/this exercise gives no/i)).toBeNull();
 });
 
 it.each([undefined, []])("shows a saved written answer without any scored parts (%o)", (parts) => {
