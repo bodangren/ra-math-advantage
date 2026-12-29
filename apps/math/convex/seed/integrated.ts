@@ -6,6 +6,7 @@ import { internalMutation, type MutationCtx } from "../_generated/server";
 import type { Doc, Id } from "../_generated/dataModel";
 import { publishedCheckpoint } from "../integrated";
 import { findIndependentWork } from "../lib/independent_work";
+import { currentLessonPractice } from "../lib/lesson_review";
 import { lessonByCourseAndSlug, seedCourse } from "../lib/courses";
 import { canonicalCcssCode } from "../../lib/courses/ccss";
 import { checkpoint, type IntegratedKey } from "../../lib/courses/checkpoints";
@@ -127,7 +128,7 @@ function courseMarkdown(courseKey: IntegratedKey, section: string) {
   return section.replaceAll("/curriculum/module-", `/curriculum/${courseKey}/module-`);
 }
 
-/** Adds the Independent work before the checkpoint, or updates its questions. */
+/** Adds missing Independent work before the checkpoint. */
 async function seedIndependent(
   ctx: MutationCtx,
   courseKey: IntegratedKey,
@@ -140,14 +141,6 @@ async function seedIndependent(
   const now = Date.now();
   const props = independentProps(lesson);
   const stableActivityId = independentActivityId(courseKey, row.unitNumber, row.orderIndex);
-  const prior = await ctx.db
-    .query("activities")
-    .withIndex("by_stable_activity_id", (q) => q.eq("stableActivityId", stableActivityId))
-    .unique();
-  if (prior) {
-    if (text(prior.props) !== text(props)) await ctx.db.patch(prior._id, { props, updatedAt: now });
-    return;
-  }
   const phaseNumber = row.phases.length + 1;
   // Move only the number of the checkpoint. Its ID, attempts and progress do not change.
   if (checkpointPhaseId) await ctx.db.patch(checkpointPhaseId, { phaseNumber: phaseNumber + 1 });
@@ -209,6 +202,7 @@ async function updateLesson(
   row: CourseLesson,
   existing: Doc<"lessons"> | null,
   prior: Doc<"activities"> | null,
+  priorIndependent: Doc<"activities"> | null,
 ): Promise<string[]> {
   const name = courseKey + "/" + row.slug;
   const problem = ["Existing lesson does not match " + name + ". It was not updated."];
@@ -225,7 +219,13 @@ async function updateLesson(
     return problem;
   const { phases, phase: checkpointPhase, version } = published;
   const independent = await findIndependentWork(ctx, existing, phases);
-  if (phases.length !== row.phases.length + (independent ? 2 : 1)) return problem;
+  // Keep a detached activity or an edited question for review. The grader requires the same public question.
+  if (
+    phases.length !== row.phases.length + (independent ? 2 : 1) ||
+    independent?.activity._id !== priorIndependent?._id ||
+    (independent && !currentLessonPractice(independent.activity))
+  )
+    return problem;
   const props = checkpoint(courseKey, row.slug);
   if (!("prompt" in prior.props) || prior.props.prompt !== props.prompt)
     await ctx.db.patch(prior._id, { props, updatedAt: Date.now() });
@@ -257,7 +257,7 @@ async function updateLesson(
       await ctx.db.patch(section._id, { content: { markdown } });
     else kept.push(`Kept the stored text of ${name}, section ${index + 1}. It has other changes.`);
   }
-  await seedIndependent(ctx, courseKey, row, version._id, checkpointPhase._id);
+  if (!independent) await seedIndependent(ctx, courseKey, row, version._id, checkpointPhase._id);
   await seedLessonStandards(ctx, courseKey, row.slug, version._id);
   return kept;
 }
@@ -282,8 +282,15 @@ export async function seedModule(
       .query("activities")
       .withIndex("by_stable_activity_id", (q) => q.eq("stableActivityId", stableActivityId))
       .unique();
-    if (existing || prior) {
-      messages.push(...(await updateLesson(ctx, courseKey, row, existing, prior)));
+    const independentId = independentActivityId(courseKey, unitNumber, orderIndex);
+    const priorIndependent = await ctx.db
+      .query("activities")
+      .withIndex("by_stable_activity_id", (q) => q.eq("stableActivityId", independentId))
+      .unique();
+    if (existing || prior || priorIndependent) {
+      messages.push(
+        ...(await updateLesson(ctx, courseKey, row, existing, prior, priorIndependent)),
+      );
       continue;
     }
     const lessonId = await ctx.db.insert("lessons", {
