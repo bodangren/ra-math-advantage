@@ -417,7 +417,21 @@ it("opens IM1 Daily Practice and later lessons without requiring the first lesso
   );
 });
 
-it("shows the next AP lesson and the due reviews on the main dashboard", async () => {
+it("shows the AP review in Daily Practice even if there are no older lesson cards", async () => {
+  vi.mocked(loadDailyPractice).mockResolvedValueOnce({
+    today: 0,
+    usedUp: [],
+    question: {
+      skillId: "period",
+      form: 1,
+      version: 8,
+      reason: "review",
+      title: "Period",
+      prompt: "Find the period.",
+      fields: [],
+      chart: undefined,
+    },
+  });
   const { enrolledCourses } = await import("@/lib/courses/catalog");
   const { getCourse } = await import("@/lib/courses/registry");
   vi.mocked(enrolledCourses).mockResolvedValueOnce([getCourse("im3"), getCourse("precalc")]);
@@ -440,7 +454,12 @@ it("shows the next AP lesson and the due reviews on the main dashboard", async (
     "href",
     "/student/precalc/lesson/3.1",
   );
-  expect(screen.getByRole("heading", { name: "Due reviews" })).toBeVisible();
+  expect(screen.getByText("Your next question is a review.")).toBeVisible();
+  expect(screen.getByRole("link", { name: "Start practice" })).toHaveAttribute(
+    "href",
+    "/student/precalc/practice",
+  );
+  expect(screen.queryByText("No practice reviews are due.")).toBeNull();
   expect(screen.getByRole("link", { name: "Integrated Math 3" })).toBeVisible();
   expect(screen.getByRole("link", { name: "My skills" })).toHaveAttribute(
     "href",

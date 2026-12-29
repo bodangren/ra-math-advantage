@@ -55,14 +55,9 @@ export default async function PrecalcDashboard({ learnerId }: { learnerId: strin
       (status === "ready_for_practice" &&
         approved.some((activity: { mode: string }) => activity.mode === review.mode)),
   );
-  const review = available.find((item) => item.canUpdate);
   const assignment = assignments.find((item) => !item.hasReflection);
   const lesson: Lesson | null = assignment ?? dashboard.firstUnfinished;
-  const href = review
-    ? practiceHref(review.nodeId, review.mode)
-    : lesson
-      ? `/student/precalc/lesson/${lesson.topic}`
-      : "/student/precalc/lesson";
+  const href = lesson ? `/student/precalc/lesson/${lesson.topic}` : "/student/precalc/lesson";
   const misses: {
     nodeId: string;
     score: number;
@@ -103,18 +98,9 @@ export default async function PrecalcDashboard({ learnerId }: { learnerId: strin
             Next
           </h2>
           <p className="mt-2 text-xl font-semibold">
-            {review
-              ? review.title
-              : lesson
-                ? `${lesson.topic} ${lesson.title}`
-                : "Choose a lesson to review."}
+            {lesson ? `${lesson.topic} ${lesson.title}` : "Choose a lesson to review."}
           </p>
-          {review ? (
-            <p className="mt-1 text-text-secondary">
-              Due now ·{" "}
-              {review.mode === "guided_practice" ? "Guided practice" : "Independent practice"}
-            </p>
-          ) : lesson ? (
+          {lesson ? (
             <p className="mt-1 text-text-secondary">
               {assignment ? `Assigned by ${assignment.className}. ` : ""}
               {assignment?.earlierReflection
@@ -123,13 +109,13 @@ export default async function PrecalcDashboard({ learnerId }: { learnerId: strin
             </p>
           ) : null}
           <Link className="btn-primary mt-5 inline-block" href={href}>
-            {review ? "Start review" : lesson ? "Open lesson" : "All lessons"}
+            {lesson ? "Open lesson" : "All lessons"}
           </Link>
         </section>
       }
       practice={
         <nav className="flex flex-wrap gap-4" aria-label="Course work">
-          {(review || lesson) && (
+          {lesson && (
             <Link href="/student/precalc/lesson" className="underline">
               All lessons
             </Link>
@@ -170,31 +156,30 @@ export default async function PrecalcDashboard({ learnerId }: { learnerId: strin
             ))}
           </ul>
         </section>
-        <section>
-          <h2 className="text-lg">Due reviews</h2>
-          {due.length === 0 && (
-            <p className="mt-2 text-text-secondary">No practice reviews are due.</p>
-          )}
-          {available.length < due.length && (
-            <Link className="mt-2 block underline" href="/student/precalc/lesson/1.1">
-              Check Topic 1.1 status before this review
-            </Link>
-          )}
-          <ul className="mt-2 max-h-56 space-y-3 overflow-auto p-1">
-            {available.map((item) => (
-              <li key={item.id}>
-                <Link
-                  className="underline"
-                  prefetch={false}
-                  href={practiceHref(item.nodeId, item.mode)}
-                >
-                  {item.title} ({item.mode.replaceAll("_", " ")})
-                </Link>
-                {!item.canUpdate && " · Practice only. This does not change the review date."}
-              </li>
-            ))}
-          </ul>
-        </section>
+        {due.length > 0 && (
+          <section>
+            <h2 className="text-lg">Earlier lesson practice</h2>
+            {available.length < due.length && (
+              <Link className="mt-2 block underline" href="/student/precalc/lesson/1.1">
+                Check Topic 1.1 status before you practice
+              </Link>
+            )}
+            <ul className="mt-2 max-h-56 space-y-3 overflow-auto p-1">
+              {available.map((item) => (
+                <li key={item.id}>
+                  <Link
+                    className="underline"
+                    prefetch={false}
+                    href={practiceHref(item.nodeId, item.mode)}
+                  >
+                    {item.title} ({item.mode.replaceAll("_", " ")})
+                  </Link>
+                  {!item.canUpdate && " · Practice only."}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
       {transferMisses.length > 0 && (
         <section aria-labelledby="transfer-review">

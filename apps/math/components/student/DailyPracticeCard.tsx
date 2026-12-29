@@ -8,7 +8,7 @@ export function DailyPracticeCard({
 }: {
   courseKey: string;
   /** Null if the practice state could not be loaded. */
-  daily: { today: number; question: object | null } | null;
+  daily: { today: number; question: { reason?: string } | null } | null;
 }) {
   const finished = daily && !daily.question;
   return (
@@ -23,7 +23,9 @@ export function DailyPracticeCard({
       <p>
         {finished
           ? "You finished the practice that is due now. Come back tomorrow."
-          : "Practice the class skills, the earlier skills that they need, and your due reviews."}
+          : daily?.question?.reason === "review"
+            ? "Your next question is a review."
+            : "Practice the class skills, the earlier skills that they need, and your due reviews."}
       </p>
       {!!daily?.today && <p>Questions answered today: {daily.today}</p>}
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2">

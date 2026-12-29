@@ -103,7 +103,8 @@ it("offers a lesson and enrollment instructions when there are no assignments or
   await dashboard({ firstUnfinished });
   expect(nextLink()).toHaveAttribute("href", base + "1.2");
   expect(screen.getByText(/No lessons are assigned/)).toHaveTextContent(/username.*teacher/);
-  expect(screen.getByText("No practice reviews are due.")).toBeVisible();
+  expect(screen.queryByText("No practice reviews are due.")).toBeNull();
+  expect(screen.queryByText("Earlier lesson practice")).toBeNull();
   expect(screen.queryByText("Skill checks to review")).toBeNull();
   expect(screen.queryByText("Continue earlier steps")).toBeNull();
   expect(screen.queryByText("Independent practice to review")).toBeNull();
@@ -196,7 +197,7 @@ it.each([
   ["needs_acknowledgement", mode, false],
   ["ready_for_practice", "guided_practice", false],
 ] as const)(
-  "offers only the available review before assigned work (%s, %s)",
+  "keeps earlier practice separate from the next assigned lesson (%s, %s)",
   async (status, approved, ready) => {
     await dashboard(
       {
@@ -213,10 +214,13 @@ it.each([
       approved,
     );
     const next = within(screen.getByRole("region", { name: "Next" }));
-    expect(next.getByRole("link")).toHaveAttribute(
-      "href",
-      base + (ready ? "1.1#" + intervals + "-" + mode : "2.1"),
-    );
+    expect(next.getByRole("link")).toHaveAttribute("href", base + "2.1");
+    expect(screen.getByRole("heading", { name: "Earlier lesson practice" })).toBeVisible();
+    if (ready)
+      expect(screen.getByRole("link", { name: /Intervals/ })).toHaveAttribute(
+        "href",
+        base + "1.1#" + intervals + "-" + mode,
+      );
     expect(screen.getByRole("link", { name: /End behavior/ }).closest("li")).toHaveTextContent(
       "Practice only",
     );
