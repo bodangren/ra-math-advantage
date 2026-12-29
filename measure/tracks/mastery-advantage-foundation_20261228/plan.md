@@ -351,6 +351,9 @@ Codex review 7 (29 December, `codex-review-7.md`): not approved for all four cou
 
 #### Verification and open decisions
 
+- [x] Task 7.1. The [school app track](../graph-node-practice-program_20260907/plan.md#change-of-28-december-2026) verified the 734 test and retake questions. `f5df4f220` and `8f06d3e0e` align the requested work and the teacher checks. The printed forms do not give automatic credit.
+- [x] Task 7.1. `f16d7fb4b`, `ef546e1f3`, `d76a60a91` and `141f095e7` correct the written follow-ups. The [school app checks](../graph-node-practice-program_20260907/plan.md#change-of-28-december-2026) cover 161 Integrated Math standards, 189 Independent papers, 189 confirmations, 88 IM3 exercises and 112 AP skills. The paper tasks leave original submissions and skill credit unchanged. All 1,910 tests in the 44 affected suites passed. The full app test counts below predate these changes.
+
 - [x] A5-graph-08. `d8447634a` On day 80, an AP student had 12 answers each for 3.1.A and 3.1.B. Both objectives needed review. The earlier lesson list had no cards and incorrectly reported no reviews due. The dashboard now uses the next Daily Practice question for review status. The Next link opens the assigned lesson. Earlier lesson exercises have separate links.
 - [x] On 30 December, all 1,163 high school test files passed through `00ae11205`. The run passed 23,076 tests and skipped six. The skips cover two algebra checks, three overflow fixtures and an AP source check that needs the local PDF files. After the AP dashboard change, all 120 affected tests passed. The 4,142 shared package tests passed before these app changes. No shared package changed.
 - [x] A Chrome test timed out during a concurrent run. It passed twice with retries disabled. The final run on `d8447634a` passed all 45 enabled Chrome tests without retries. Three deliberate overflow fixtures stayed skipped. Formatting, lint, type checks, Measure Doctor and both builds passed.
