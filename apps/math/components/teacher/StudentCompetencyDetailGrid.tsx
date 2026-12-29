@@ -207,7 +207,6 @@ function IndependentWork({
     ).size;
   const evidence = visible
     .flatMap((entry) => {
-      if (entry.changedSkill) return [];
       const fields = [
         new Date(entry.at).toISOString(),
         entry.lesson,
@@ -225,12 +224,13 @@ function IndependentWork({
               ...(writtenReview.otherChecks ?? []).map(({ partId }) => partId),
             ])
           : [];
-      const extra =
+      const steps =
         entry.score < entry.maxScore &&
         checks.length &&
         checks.every((id) => /^[A-Za-z][A-Za-z0-9_-]{0,63}$/.test(id))
-          ? [checks.join(",")]
-          : [];
+          ? checks.join(",")
+          : "";
+      const extra = entry.changedSkill ? [steps, entry.skill] : steps ? [steps] : [];
       return entry.standards
         .filter(matches)
         .map(({ code, scope, plus }) =>
@@ -402,10 +402,6 @@ function IndependentWork({
                 {!entry.standards.length ? (
                   <p className="text-sm">
                     No current standard link. Review this exercise separately.
-                  </p>
-                ) : entry.changedSkill ? (
-                  <p className="text-sm">
-                    The earlier report uses a different skill. The export omits this exercise.
                   </p>
                 ) : null}
                 {entry.standards.filter(matches).map(({ code, scope, plus }) => (

@@ -121,9 +121,7 @@ it("filters the teacher's roster and preserves the class and name on the empty s
   fireEvent.click(screen.getByText("Standards and MAP Growth"));
   const guidance = screen.getByText(/current skill evidence in Students/);
   expect(guidance).toBeVisible();
-  expect(guidance).toHaveTextContent(
-    /Integrated Math 3 export omits exercises with changed skill links/,
-  );
+  expect(guidance).toHaveTextContent(/latest file for current Integrated Math 3 exports/);
   expect(guidance).toHaveTextContent(/each standard before you record a decision/);
   expect(screen.getByRole("link", { name: /Download the standards/ })).toHaveAttribute(
     "href",
@@ -348,15 +346,15 @@ it("offers all 41 standard checks without a prior score or any teacher answers",
   }
 });
 
-it("shows a corrected IM3 skill but keeps it out of the earlier report export", async () => {
+it("exports the current IM3 skill with its missed checks and keeps unlinked exercises out", async () => {
   const entry = {
-    lesson: "6.1",
-    example: 3,
+    lesson: "6.3",
+    example: 5,
     attempt: 1,
     at: Date.UTC(2026, 11, 18),
-    score: 3,
-    maxScore: 3,
-    skill: "Evaluate logarithmic expressions",
+    score: 5,
+    maxScore: 5,
+    skill: "Evaluate logarithms with the Change of Base Formula",
     standards: [{ code: "F-BF.B.5", scope: "component", plus: true }],
   };
   query.mockResolvedValueOnce({
@@ -365,17 +363,52 @@ it("shows a corrected IM3 skill but keeps it out of the earlier report export", 
     competencies: [],
     history: [
       { ...entry, changedSkill: true },
+      {
+        ...entry,
+        changedSkill: true,
+        example: 9,
+        score: 4,
+        writtenReview: {
+          partId: "independent-26-change-base",
+          step: "Change of base",
+          check: { prompt: "Which quotient equals log₇ 3?", answer: "log₁₀ 3 / log₁₀ 7" },
+        },
+      },
       { ...entry, lesson: "6.3", example: 2, skill: "Solve logarithmic equations" },
       { ...entry, lesson: "7.4", example: 2, skill: "Independent practice", standards: [] },
     ],
   });
   render(await page("first"));
-  expect(screen.getByText("Evaluate logarithmic expressions")).toBeVisible();
-  expect(screen.getByText(/The earlier report uses a different skill/)).toBeVisible();
+  expect(screen.getAllByText(entry.skill)).toHaveLength(2);
   expect(screen.getByText(/No current standard link/)).toBeVisible();
   const exported = screen.getByLabelText<HTMLTextAreaElement>("Common Core evidence text").value;
-  expect(exported.split("\n")).toHaveLength(1);
-  expect(exported).toContain("\t6.3\t2\t");
+  const rows = exported.split("\n").map((row) => row.split("\t"));
+  expect(rows).toHaveLength(3);
+  expect(rows[0].slice(1)).toEqual([
+    "6.3",
+    "5",
+    "1",
+    "5",
+    "5",
+    "F-BF.B.5",
+    "component",
+    "1",
+    "",
+    entry.skill,
+  ]);
+  expect(rows[1].slice(1)).toEqual([
+    "6.3",
+    "9",
+    "1",
+    "4",
+    "5",
+    "F-BF.B.5",
+    "component",
+    "1",
+    "independent-26-change-base",
+    entry.skill,
+  ]);
+  expect(rows[2]).toHaveLength(9);
 });
 
 it("offers exact matches for linked assignment standards and preserves out-of-course evidence", async () => {
