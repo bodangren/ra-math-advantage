@@ -1,5 +1,5 @@
 import { q, round, type Field } from "../im3-questions";
-import type { SkillQuestions } from "./types";
+import { later, type SkillQuestions } from "./types";
 
 type Question = ReturnType<typeof q>;
 type Point = [x: number, y: number];
@@ -1526,16 +1526,16 @@ const makeSets = (sign: number, noise: number[], keep: (r: number) => boolean): 
 const strong = (r: number) => r >= 0.82 && r < 0.99;
 const weak = (r: number) => r > 0.07 && r < 0.4;
 const middle = (r: number) => r > 0.52 && r < 0.78;
-const strongUp = makeSets(1, [1, 1.5, 0.5, 2, 1], strong);
-const strongDown = makeSets(-1, [1, 0.5, 2, 1.5, 1], strong);
-const weakUp = makeSets(1, [4, 6, 5, 7, 4.5], weak);
-const weakDown = makeSets(-1, [5, 4, 7, 6, 4.5], weak);
-const middleUp = makeSets(1, [2, 3, 4, 2.5, 3.5], middle);
-const middleDown = makeSets(-1, [3, 2, 2.5, 4, 3.5], middle);
+const strongUp = later(() => makeSets(1, [1, 1.5, 0.5, 2, 1], strong));
+const strongDown = later(() => makeSets(-1, [1, 0.5, 2, 1.5, 1], strong));
+const weakUp = later(() => makeSets(1, [4, 6, 5, 7, 4.5], weak));
+const weakDown = later(() => makeSets(-1, [5, 4, 7, 6, 4.5], weak));
+const middleUp = later(() => makeSets(1, [2, 3, 4, 2.5, 3.5], middle));
+const middleDown = later(() => makeSets(-1, [3, 2, 2.5, 4, 3.5], middle));
 /** The six kinds of data in turn. */
 const anySet = (i: number) =>
   at(
-    at([strongUp, middleDown, weakUp, strongDown, middleUp, weakDown], i),
+    at([strongUp, middleDown, weakUp, strongDown, middleUp, weakDown], i)(),
     Math.floor(i / 6) * 3 + (i % 6),
   );
 const dataText = (s: DataSet) => points(zip(s.xs, s.ys));
@@ -1599,13 +1599,16 @@ const studentLine = (i: number) => {
   return { xs, ys, m, b, s, t, slope, start: ys[s] - slope * xs[s] };
 };
 const whole = (x: number) => Math.abs(x * 2 - Math.round(x * 2)) < 1e-9;
-const studentLines = Array.from({ length: 200 }, (_, i) => studentLine(i)).filter(
-  (d, i, all) =>
-    whole(d.slope) &&
-    whole(d.start) &&
-    d.slope * d.m > 0 &&
-    Math.abs(d.slope - d.m) > 0.1 &&
-    all.findIndex((o) => points(zip(o.xs, o.ys)) === points(zip(d.xs, d.ys)) && o.s === d.s) === i,
+const studentLines = later(() =>
+  Array.from({ length: 200 }, (_, i) => studentLine(i)).filter(
+    (d, i, all) =>
+      whole(d.slope) &&
+      whole(d.start) &&
+      d.slope * d.m > 0 &&
+      Math.abs(d.slope - d.m) > 0.1 &&
+      all.findIndex((o) => points(zip(o.xs, o.ys)) === points(zip(d.xs, d.ys)) && o.s === d.s) ===
+        i,
+  ),
 );
 /** Description of a method and the lines that it fits: 0 both, 1 only a drawn line, 2 only regression. */
 const METHODS: [string, number][] = [
@@ -1628,7 +1631,7 @@ const LINES = [
 ];
 const compareLines = rotate(
   (i) => {
-    const d = at(studentLines, i);
+    const d = at(studentLines(), i);
     const next = Math.max(...d.xs) + 1 + (i % 3);
     return q(
       `The data are ${points(zip(d.xs, d.ys))}. Omar draws a line of fit through (${d.xs[d.s]}, ${num(d.ys[d.s])}) and (${d.xs[d.t]}, ${num(d.ys[d.t])}). Find his equation in the form y = mx + b. Then find the least-squares line y = ax + b. ${TOOL} Compare their predictions for x = ${next}.`,
@@ -1642,7 +1645,7 @@ const compareLines = rotate(
     );
   },
   (i) => {
-    const d = at(studentLines, 2 * i + 1);
+    const d = at(studentLines(), 2 * i + 1);
     const next = Math.max(...d.xs) + 1 + (i % 4);
     const [mine, tool] = [d.slope * next + d.start, d.m * next + d.b];
     const gap = Math.abs(mine - tool);
@@ -1666,7 +1669,7 @@ const compareLines = rotate(
     );
   },
   (i) => {
-    const d = at(studentLines, 3 * i + 2);
+    const d = at(studentLines(), 3 * i + 2);
     const lines: [number, number][] =
       i % 2
         ? [
@@ -1693,7 +1696,7 @@ const compareLines = rotate(
     );
   },
   (i) => {
-    const d = at(studentLines, 5 * i + 3);
+    const d = at(studentLines(), 5 * i + 3);
     const next = Math.max(...d.xs) + 2 + (i % 3);
     const rows = [0, 4, 9].map((k) => at(METHODS, i + k));
     return q(
@@ -1966,7 +1969,7 @@ const DIRECTION_STRENGTH = [
 ];
 const bestFit = (i: number): Question => {
   const kind = [0, 1, 2, 1, 0, 3][i % 6];
-  const s = at([strongUp, strongDown, weakUp, weakDown][kind], i);
+  const s = at([strongUp, strongDown, weakUp, weakDown][kind](), i);
   const [x, y] = context(s.r, i + Math.floor(i / 6));
   const first = 2007 + (i % 8);
   const pairs = zip(s.xs, s.ys);

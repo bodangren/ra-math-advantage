@@ -1,16 +1,13 @@
 import { q, round, type Chart, type Field } from "../im3-questions";
-import type { SkillQuestions } from "./types";
+import { later, type SkillQuestions } from "./types";
 
 type Question = ReturnType<typeof q>;
 /** The equation px + qy = c. */
 type Line = [p: number, q: number, c: number];
 
-/** A list that is built at its first use. A server function has 64 MB, so only 240 rows stay. */
+/** Only the first rows stay in memory. */
+const firstRows = <T>(make: () => T[]) => later(() => make().slice(0, 240));
 type Later<T> = () => T[];
-const later = <T>(make: () => T[]): Later<T> => {
-  let rows: T[] | undefined;
-  return () => (rows ??= make().slice(0, 240));
-};
 const at = <T>(list: readonly T[] | Later<T>, i: number): T => {
   const rows = typeof list === "function" ? list() : list;
   return rows[i % rows.length];
@@ -44,7 +41,7 @@ const combine = (...lists: (readonly number[])[]) =>
 type Pass = (...values: number[]) => boolean;
 const allRows = (lists: (readonly number[])[], pass: Pass) =>
   mixed(combine(...lists).filter((row) => pass(...row)));
-const chosen = (lists: (readonly number[])[], pass: Pass) => later(() => allRows(lists, pass));
+const chosen = (lists: (readonly number[])[], pass: Pass) => firstRows(() => allRows(lists, pass));
 /** Removes the binary error of a short decimal, and negative zero. */
 const tidy = (x: number) => round(x, 9) + 0;
 const isWhole = (x: number) => Math.abs(x - Math.round(x)) < 1e-9;
@@ -130,7 +127,7 @@ const screenList = (
   xs: number[],
   pass: (s: Screen, y: number) => boolean,
 ) =>
-  later(() =>
+  firstRows(() =>
     mixed(
       combine(
         slopes.map((_, i) => i),
@@ -234,7 +231,7 @@ const crossings = () =>
 type Crossing = ReturnType<typeof crossings>[number];
 const onGrid = (v: number, grid: number) => isWhole(v / grid);
 const readingList = (grids: number[], pass: (s: Crossing, grid: number) => boolean) =>
-  later(() => {
+  firstRows(() => {
     const all = crossings();
     return mixed(
       grids.flatMap((grid) => all.filter((s) => pass(s, grid)).map((s) => ({ ...s, grid }))),
@@ -249,7 +246,7 @@ const readings = [
   ),
   readingList([0.5, 1, 2], (s) => Math.abs(s.y) > 9 && Math.abs(s.x) < 6),
 ];
-const readable = later(() =>
+const readable = firstRows(() =>
   mixed(
     crossings().filter(({ x, y }) => {
       const near = (v: number) => Math.abs(v - Math.round(v)) < 0.35;
@@ -759,7 +756,7 @@ const REASONS = [
   "It is already alone on one side",
 ];
 const easy = (kind: number) =>
-  later(() =>
+  firstRows(() =>
     mixed(
       combine(
         kind === 1 ? [-1] : kind === 2 ? [2, 3, 4, -2, -3] : [1],
@@ -1088,7 +1085,7 @@ const allDirect = (kind: number) => {
     kind % 2 === 0 ? [same, r1, sign * same, r2, u, v] : [r1, same, r2, sign * same, u, v],
   );
 };
-const direct = [0, 1, 2, 3].map((kind) => later(() => allDirect(kind)));
+const direct = [0, 1, 2, 3].map((kind) => firstRows(() => allDirect(kind)));
 const unequal = chosen(
   [
     [2, 3, -4, 5],
@@ -1121,7 +1118,7 @@ const firstStep = (kind: number) => (i: number) => {
 const chooseOperation = rotate(...[2, 1, 4, 3, 0].map(firstStep));
 
 const factored = [0, 1, 2, 3].map((kind) =>
-  later(() => allDirect(kind).filter(([p, r]) => gcd(p, r) > 1 && p > 0)),
+  firstRows(() => allDirect(kind).filter(([p, r]) => gcd(p, r) > 1 && p > 0)),
 );
 const eliminate = (kind: number) => (i: number) => {
   const style = i % 3;
@@ -1195,7 +1192,7 @@ const large = (list: number[][]) =>
       reduced(s[0], s[1], s[4], s[5]) &&
       reduced(s[2], s[3], s[4], s[5]),
   );
-const largeDirect = [0, 1, 2, 3].map((kind) => later(() => large(allDirect(kind))));
+const largeDirect = [0, 1, 2, 3].map((kind) => firstRows(() => large(allDirect(kind))));
 const bestMethod = (kind: number) => (i: number) => {
   let row: number[];
   let first: string;
@@ -1475,8 +1472,8 @@ const factorsFor = (a: number, b: number) => {
   const m = lcm(a, b);
   return [m / Math.abs(a), (-Math.sign(a) * m) / b];
 };
-const oneFactor = later(() => scalable().filter(([p1, , p2]) => p2 % p1 === 0));
-const twoFactors = later(() =>
+const oneFactor = firstRows(() => scalable().filter(([p1, , p2]) => p2 % p1 === 0));
+const twoFactors = firstRows(() =>
   scalable().filter(([p1, q1, p2, q2]) => p2 % p1 && p1 % p2 && q2 % q1 && q1 % q2),
 );
 const equationsOf = ([p1, q1, p2, q2, x, y]: number[]) =>
