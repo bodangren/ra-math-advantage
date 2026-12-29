@@ -54,7 +54,9 @@ export default async function ParentPage({ searchParams }: PageProps = {}): Prom
     parentProfileId: claims.sub,
   })) as ParentLinkRow[] | null;
 
-  const allLinks: ParentLinkRow[] = Array.isArray(rawLinks) ? rawLinks : [];
+  const allLinks = Array.isArray(rawLinks)
+    ? rawLinks.filter((link) => link.status !== "revoked")
+    : [];
 
   // Pre-link empty state: parent has no links at all (active or pending).
   if (allLinks.length === 0) {
@@ -79,7 +81,7 @@ export default async function ParentPage({ searchParams }: PageProps = {}): Prom
     ).values(),
   ];
 
-  // No active links (all are pending/revoked) — show the pending empty state.
+  // Only pending links remain.
   if (activeLinks.length === 0) {
     return (
       <div className="max-w-4xl mx-auto py-8 px-4">
