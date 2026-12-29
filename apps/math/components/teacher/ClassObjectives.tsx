@@ -38,7 +38,7 @@ export function ClassObjectives({
         return (
           <li key={name} className="card-workbook space-y-3 p-4">
             <div>
-              <h2 className="font-semibold first-letter:uppercase">{name}</h2>
+              <h3 className="font-semibold first-letter:uppercase">{name}</h3>
               <p className="text-sm text-muted-foreground">Lesson {lessons.join(", ")}</p>
             </div>
             <dl className="space-y-1 text-sm">

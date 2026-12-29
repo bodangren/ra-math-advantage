@@ -50,7 +50,6 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import { GradebookGrid } from "@/components/teacher/gradebook/GradebookGrid";
-import { CompetencyHeatmapGrid } from "@/components/teacher/CompetencyHeatmapGrid";
 import { SubmissionDetailModal } from "@/components/teacher/gradebook/SubmissionDetailModal";
 import type { GradebookRow, GradebookLesson } from "@math-platform/teacher-reporting-core";
 import type {
@@ -165,53 +164,6 @@ function makeGradebookLessons(): GradebookLesson[] {
   return [
     { lessonId: "l1", lessonTitle: "Intro to Quadratics", orderIndex: 1, isUnitTest: false },
     { lessonId: "l2", lessonTitle: "Graphing Quadratics", orderIndex: 2, isUnitTest: false },
-  ];
-}
-
-function makeHeatmapRows(): CompetencyHeatmapRow[] {
-  return [
-    {
-      studentId: "s1",
-      displayName: "Alice Johnson",
-      username: "alice",
-      cells: [
-        {
-          standardId: "std1",
-          standardCode: "A-SSE.2",
-          standardDescription: "Desc 1",
-          category: "Algebra",
-          masteryLevel: 95,
-          color: "green",
-        },
-        {
-          standardId: "std2",
-          standardCode: "A-APR.1",
-          standardDescription: "Desc 2",
-          category: "Algebra",
-          masteryLevel: 70,
-          color: "yellow",
-        },
-      ],
-    },
-  ];
-}
-
-function makeHeatmapStandards(): CompetencyStandard[] {
-  return [
-    {
-      id: "std1",
-      code: "A-SSE.2",
-      description: "Desc 1",
-      studentFriendlyDescription: null,
-      category: "Algebra",
-    },
-    {
-      id: "std2",
-      code: "A-APR.1",
-      description: "Desc 2",
-      studentFriendlyDescription: null,
-      category: "Algebra",
-    },
   ];
 }
 
@@ -357,69 +309,6 @@ describe("Phase 3 — teacher views degrade gracefully on tablet (FR4 / AC4, aud
           html.slice(0, 400) +
           '..."',
       ).toBe(true);
-    });
-
-    it("CompetencyHeatmapGrid container declares a horizontal-scroll affordance (audit #3)", () => {
-      // Audit finding #3 (critical): same UX gap as GradebookGrid (#1)
-      // but for the heatmap. The matrix of student × standard becomes a
-      // single-column scroll without orientation cues on phone/tablet.
-      const { container } = render(
-        <CompetencyHeatmapGrid rows={makeHeatmapRows()} standards={makeHeatmapStandards()} />,
-      );
-
-      const html = container.innerHTML;
-      const hasGradientFade =
-        /\bbg-gradient-(?:to-r|to-l)\b/.test(html) ||
-        /mask-image\s*:\s*linear-gradient/i.test(html) ||
-        /\[-webkit-mask-image\s*:\s*linear-gradient/i.test(html);
-      const hasScrollHint =
-        /data-scroll-hint/i.test(html) ||
-        /aria-label\s*=\s*"[^"]*more columns?/i.test(html) ||
-        /aria-label\s*=\s*"[^"]*scroll[^"]*right/i.test(html) ||
-        /scroll\s*(?:→|&#x2192;|for|&rarr;)/i.test(html);
-
-      expect(
-        hasGradientFade || hasScrollHint,
-        "CompetencyHeatmapGrid container must declare a horizontal-scroll affordance so " +
-          "teachers on phone/tablet can discover additional columns (audit #3 — critical). " +
-          "Acceptable forms: bg-gradient-(to-r|to-l) / [mask-image:linear-gradient] for a " +
-          "gradient fade, OR data-scroll-hint / aria-label mentioning more columns / scroll " +
-          'hint text. Current HTML snippet: "' +
-          html.slice(0, 400) +
-          '..."',
-      ).toBe(true);
-    });
-
-    it("CompetencyHeatmapGrid sortable header button meets 44x44 min hit target (audit #4)", () => {
-      // Audit finding #4: "CompetencyHeatmapGrid's sortable headers and
-      // cell density exceed comfortable touch targets. Row toggles and
-      // column sort controls are < 36px on tablet, below WCAG 44×44
-      // recommendation." Current sortable header button uses default
-      // button classes (no min-h/min-w declaration). Green must add
-      // 44×44 sizing to the sort button.
-      render(<CompetencyHeatmapGrid rows={makeHeatmapRows()} standards={makeHeatmapStandards()} />);
-
-      const sortButton = screen.getByRole("button", { name: /sort by student name/i });
-      expect(
-        meetsHitTargetContract(sortButton),
-        "CompetencyHeatmapGrid sortable header button must meet 44x44 hit target " +
-          '(audit #4 — touch targets < 36px on tablet). Current classes: "' +
-          (sortButton.getAttribute("class") ?? "(none)") +
-          '" / inline style: "' +
-          (sortButton.getAttribute("style") ?? "(none)") +
-          '".',
-      ).toBe(true);
-    });
-
-    it("CompetencyHeatmapGrid cells meet 44x44 min hit target (audit #4)", () => {
-      render(<CompetencyHeatmapGrid rows={makeHeatmapRows()} standards={makeHeatmapStandards()} />);
-      const cells = screen.getAllByRole("cell");
-      expect(cells).toHaveLength(makeHeatmapRows()[0].cells.length);
-      for (const cell of cells) {
-        const link = within(cell).getByRole("link");
-        expect(link).toHaveTextContent(/^(?:\d+%|—)$/);
-        expect(meetsHitTargetContract(link)).toBe(true);
-      }
     });
 
     it("SubmissionDetailModal dialog content max-width respects phone viewport (audit #14 generalised)", () => {

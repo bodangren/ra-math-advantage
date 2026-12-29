@@ -9,7 +9,8 @@ import {
   type RosterFilter,
 } from "@/components/teacher/TeacherRosterFilter";
 import { ClassObjectives } from "@/components/teacher/ClassObjectives";
-import { loadObjectives } from "@/lib/mastery/load";
+import { ClassPractice } from "@/components/teacher/ClassPractice";
+import { loadObjectives, loadPractice } from "@/lib/mastery/load";
 import CompetencyHeatmapClient from "./CompetencyHeatmapClient";
 
 /** The class mastery report: each objective of the class and the students in each state. */
@@ -31,14 +32,18 @@ export default async function TeacherCompetencyPage({
     });
   if (!heatmapData) redirect(rosterHref("/teacher/dashboard", filter));
   const reports = await Promise.all(
-    heatmapData.rows.map(async ({ studentId, displayName, username }) => ({
-      id: studentId,
-      name: displayName ?? username,
-      objectives: await loadObjectives(studentId, courseKey),
-    })),
+    heatmapData.rows.map(async ({ studentId, displayName, username }) => {
+      const [objectives, practice] = await Promise.all([
+        loadObjectives(studentId, courseKey),
+        loadPractice(studentId, courseKey),
+      ]);
+      return { id: studentId, name: displayName ?? username, objectives, practice };
+    }),
   );
   return (
     <CompetencyHeatmapClient courseKey={courseKey} heatmapData={heatmapData} filter={filter}>
+      <ClassPractice students={reports} filter={filter} />
+      <h2 className="text-xl font-semibold">Objectives</h2>
       <ClassObjectives students={reports} filter={filter} />
     </CompetencyHeatmapClient>
   );

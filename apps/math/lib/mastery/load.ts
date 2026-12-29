@@ -1,4 +1,5 @@
 import type { ObjectiveRow } from "@/components/courses/ObjectiveStates";
+import type { StudentPractice } from "@/components/teacher/ClassPractice";
 import type { DailyQuestion } from "@/components/student/DailyPractice";
 import { fetchInternalQuery } from "@/lib/convex/server";
 
@@ -14,3 +15,9 @@ export const loadObjectives = async (
   courseKey: string,
 ): Promise<ObjectiveRow[] | null> =>
   fetchInternalQuery("mastery:getObjectives", { studentId, courseKey, now: Date.now() });
+
+export const loadPractice = async (
+  studentId: string,
+  courseKey: string,
+): Promise<StudentPractice | null> =>
+  fetchInternalQuery("mastery:getPractice", { studentId, courseKey, now: Date.now() });

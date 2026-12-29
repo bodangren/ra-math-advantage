@@ -4,7 +4,6 @@ import { coursePath } from "@/lib/courses/paths";
 import { getCourse } from "@/lib/courses/registry";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
-import { CompetencyHeatmapGrid } from "@/components/teacher/CompetencyHeatmapGrid";
 import {
   TeacherRosterFilter,
   rosterHref,
@@ -20,11 +19,7 @@ interface CompetencyHeatmapClientProps {
 }
 
 /**
- * Client component that renders the competency heatmap view with a
- * clickable grid for navigating to individual student competency pages.
- *
- * @param {CompetencyHeatmapResponse} heatmapData - The heatmap response containing rows and standards data.
- * @returns {JSX.Element} The competency heatmap page JSX element.
+ * The frame of the class mastery report: the title, the class filter and the report.
  */
 export default function CompetencyHeatmapClient({
   heatmapData,
@@ -32,7 +27,7 @@ export default function CompetencyHeatmapClient({
   filter = {},
   children,
 }: CompetencyHeatmapClientProps) {
-  const { rows, standards, classes = [] } = heatmapData;
+  const { classes = [] } = heatmapData;
 
   return (
     <div className="max-w-6xl mx-auto space-y-8 py-8">
@@ -56,19 +51,6 @@ export default function CompetencyHeatmapClient({
         page={coursePath("teacher", courseKey, "competency")}
       />
       {children}
-      <details data-testid="teacher-competency-heatmap">
-        <summary className="min-h-11 cursor-pointer py-2 font-semibold">Work by standard</summary>
-        <p className="pb-3 text-sm text-muted-foreground">
-          These older results come from lesson work and teacher ratings. They do not change the
-          mastery states.
-        </p>
-        <CompetencyHeatmapGrid
-          courseKey={courseKey}
-          rows={rows}
-          standards={standards}
-          filter={filter}
-        />
-      </details>
     </div>
   );
 }

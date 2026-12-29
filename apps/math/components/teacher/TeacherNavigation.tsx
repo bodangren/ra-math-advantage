@@ -24,8 +24,7 @@ function pages(course?: CourseEntry) {
     },
     { href: destination("lessons"), label: "Lesson assignments" },
     {
-      href:
-        key === "precalc" ? destination("review") : key === "im3" ? "/teacher/dashboard/srs" : "",
+      href: key === "precalc" ? destination("review") : "",
       label: "Practice review",
     },
     {
@@ -67,12 +66,7 @@ export function TeacherNavigation({ courses }: { courses: readonly CourseEntry[]
     ...(course?.courseKey === "im1" || course?.courseKey === "im2" ? [destination("units")] : []),
   ];
 
-  const classPages = [
-    "/teacher/classes",
-    destination("class-start"),
-    destination("lessons"),
-    "/teacher/dashboard/srs",
-  ];
+  const classPages = ["/teacher/classes", destination("class-start"), destination("lessons")];
 
   const section =
     course && path.startsWith(destination("students/"))

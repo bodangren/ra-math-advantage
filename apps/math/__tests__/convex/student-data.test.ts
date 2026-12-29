@@ -207,7 +207,10 @@ describe("operator access to one student", () => {
   });
   it("rejects an oversized transaction without a partial export or delete", async () => {
     const { ctx, data, writes } = fixture();
-    data.due_reviews = Array.from({ length: 30_200 }, (_, i) => ({ _id: "row" + i, userId: first }));
+    data.due_reviews = Array.from({ length: 30_200 }, (_, i) => ({
+      _id: "row" + i,
+      userId: first,
+    }));
     await expect(exportStudentHandler(ctx, { studentId: first })).rejects.toThrow();
     await expect(deleteStudentHandler(ctx, args)).rejects.toThrow();
     expect(writes()).toBe(0);

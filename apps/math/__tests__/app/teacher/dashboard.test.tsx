@@ -86,10 +86,7 @@ describe("TeacherDashboardPage", () => {
       "href",
       "/teacher/im3/lessons",
     );
-    expect(screen.getByRole("link", { name: "Practice review" })).toHaveAttribute(
-      "href",
-      "/teacher/dashboard/srs",
-    );
+    expect(screen.queryByRole("link", { name: "Practice review" })).toBeNull();
     expect(screen.getByRole("link", { name: "Common Core checks" })).toHaveAttribute(
       "href",
       "/teacher/assessments#standards",

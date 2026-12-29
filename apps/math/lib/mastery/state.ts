@@ -45,6 +45,12 @@ export function freshResults(results: readonly Result[]): Result[] {
     });
 }
 
+/** Three misses in the last four different questions. */
+export const isDifficult = (results: readonly Result[]) =>
+  freshResults(results)
+    .slice(-4)
+    .filter((result) => !result.correct).length >= 3;
+
 /** Two correct answers to different questions meet a prerequisite. One miss does not. */
 export function skillState(results: readonly Result[]): SkillState {
   const fresh = freshResults(results);
@@ -101,7 +107,7 @@ export function objectiveState(
   });
   if (!fresh.length || !skills.length || skills.some((id) => !measurable.has(id)))
     return report("not measured");
-  if (fresh.slice(-4).filter((result) => !result.correct).length >= 3) return report("difficulty");
+  if (isDifficult(fresh)) return report("difficulty");
   const bySkill = skills.map((id) => fresh.filter((result) => result.skillId === id));
   if (
     fresh.length < RESULTS_NEEDED ||

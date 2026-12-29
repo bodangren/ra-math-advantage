@@ -26,7 +26,6 @@ const links = [
   ["Lesson progress", "/teacher/gradebook"],
   ["Class mastery", "/teacher/im3/competency"],
   ["Lesson assignments", "/teacher/im3/lessons"],
-  ["Practice review", "/teacher/dashboard/srs"],
   ["Tests and retakes", "/teacher/assessments"],
   ["Modules", "/teacher/im3/units"],
   ["Account settings", "/settings"],
@@ -103,13 +102,13 @@ it("keeps filters only between roster pages and drops a student ID and answer li
   }
 });
 
-it.each(["/teacher/im3/lessons", "/teacher/dashboard/srs", "/teacher/classes"])(
+it.each(["/teacher/im3/lessons", "/teacher/classes"])(
   "keeps the selected class from %s without student details",
   async (path) => {
     mock.path.mockReturnValue(path);
     mock.search.mockReturnValue(new URLSearchParams("classId=c2&q=Lee&id=one"));
     render(await TeacherLayout({ children: "Class" }));
-    for (const [name, href] of links.slice(0, 8)) {
+    for (const [name, href] of links.slice(0, 7)) {
       expect(screen.getByRole("link", { name })).toHaveAttribute("href", href + "?classId=c2");
     }
   },
@@ -118,7 +117,6 @@ it.each(["/teacher/im3/lessons", "/teacher/dashboard/srs", "/teacher/classes"])(
 it.each([
   ["/teacher/im3/lessons", "/teacher/precalc/lessons", "/teacher/im1/lessons"],
   ["/teacher/gradebook", "/teacher/gradebook?course=precalc", "/teacher/gradebook?course=im1"],
-  ["/teacher/dashboard/srs", "/teacher/precalc/review", "/teacher/im1/units"],
   ["/teacher/assessments", "/teacher/precalc/assessments", "/teacher/im1/assessments"],
   ["/teacher/im3/lesson/intro", "/teacher/precalc/units", "/teacher/im1/units"],
 ])("keeps the page and drops the class when the course changes from %s", (path, ap, first) => {

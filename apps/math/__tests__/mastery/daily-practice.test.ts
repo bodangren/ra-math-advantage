@@ -203,6 +203,20 @@ describe("saved answers", () => {
     expect(await proven()).toEqual(before);
   });
 
+  it("shows the teacher the skills that need help and the reviews that are due", async () => {
+    const { w, scope, answer } = await school("im3", "6.1");
+    const practice = (now = Date.now()) => w.run("mastery:getPractice", { ...scope("Ana"), now });
+    expect(await practice()).toEqual({ today: 0, lastAt: null, reviews: 0, help: [] });
+    for (let i = 0; i < 24; i++) {
+      at(0, i);
+      await answer(false).catch(() => null);
+    }
+    const first = await practice();
+    expect(first.today).toBe(rows(w).length);
+    expect(first.help.length).toBeGreaterThan(0);
+    expect((await practice(Date.now() + 30 * 86_400_000)).reviews).toBeGreaterThan(0);
+  });
+
   it("does not bring AP Precalculus reviews into Integrated Math 3", async () => {
     const { w, scope } = await school("precalc", "3.1");
     await w.lesson("im3", "6.1");
