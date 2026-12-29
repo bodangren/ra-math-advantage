@@ -61,6 +61,47 @@ it("returns to the filtered roster when a requested report is unavailable", asyn
     now: expect.any(Number),
   });
 });
+it("reads a class of 40 once per student with bounded concurrency and one report time", async () => {
+  const rows = Array.from({ length: 40 }, (_, i) => ({
+    studentId: "id" + i,
+    username: "Student " + i,
+    competencies: [],
+  }));
+  let active = 0,
+    peak = 0;
+  const seen: string[] = [];
+  const times = new Set<number>();
+  query.mockImplementation(async (ref, args) => {
+    if (ref === "heatmap") {
+      times.add(args.now);
+      return { rows, standards: [], classes: [] };
+    }
+    seen.push(args.studentId);
+    times.add(args.now);
+    peak = Math.max(peak, ++active);
+    await Promise.resolve();
+    active--;
+    const objectives = [
+      {
+        name: "Find a midpoint",
+        lessons: ["4.3"],
+        state: "not enough evidence",
+        results: 1,
+        needed: 12,
+      },
+    ];
+    if (ref === "mastery:getObjectives") return objectives;
+    return { objectives, today: 1, lastAt: null, reviews: 0, help: [], usedUp: [] };
+  });
+  const page = await TeacherCompetencyPage({ params: Promise.resolve({ course: "im3" }) });
+  expect(seen).toEqual(rows.map((r) => r.studentId));
+  expect(peak).toBeLessThanOrEqual(4);
+  expect(times.size).toBe(1);
+  render(page);
+  expect(screen.getByText("Find a midpoint")).toBeInTheDocument();
+  expect(screen.getAllByText("Student 39").length).toBeGreaterThan(0);
+});
+
 it("filters the teacher's roster and preserves the class and name on the empty score page", async () => {
   query.mockResolvedValueOnce({ rows: [], standards: [], classes: [{ id: "g", name: "Group A" }] });
   render(

@@ -253,7 +253,15 @@ describe("saved answers", () => {
   it("shows the teacher the skills that need help and the reviews that are due", async () => {
     const { w, scope, answer } = await school("im3", "6.1");
     const practice = (now = Date.now()) => w.run("mastery:getPractice", { ...scope("Ana"), now });
-    expect(await practice()).toEqual({ today: 0, lastAt: null, reviews: 0, help: [], usedUp: [] });
+    const objectives = await w.run("mastery:getObjectives", { ...scope("Ana"), now: Date.now() });
+    expect(await practice()).toEqual({
+      today: 0,
+      lastAt: null,
+      reviews: 0,
+      help: [],
+      usedUp: [],
+      objectives,
+    });
     for (let i = 0; i < 24; i++) {
       at(0, i);
       await answer(false).catch(() => null);

@@ -19,5 +19,6 @@ export const loadObjectives = async (
 export const loadPractice = async (
   studentId: string,
   courseKey: string,
-): Promise<StudentPractice | null> =>
-  fetchInternalQuery("mastery:getPractice", { studentId, courseKey, now: Date.now() });
+  now: number,
+): Promise<(StudentPractice & { objectives: ObjectiveRow[] }) | null> =>
+  fetchInternalQuery("mastery:getPractice", { studentId, courseKey, now });

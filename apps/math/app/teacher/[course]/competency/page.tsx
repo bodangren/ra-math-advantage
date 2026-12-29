@@ -11,7 +11,7 @@ import {
 import { ClassObjectives } from "@/components/teacher/ClassObjectives";
 import { StandardsAndMap } from "@/components/teacher/CurriculumReviewDownload";
 import { ClassPractice } from "@/components/teacher/ClassPractice";
-import { loadObjectives, loadPractice } from "@/lib/mastery/load";
+import { loadPractice } from "@/lib/mastery/load";
 import CompetencyHeatmapClient from "./CompetencyHeatmapClient";
 
 /** The class mastery report: each objective of the class and the students in each state. */
@@ -32,15 +32,25 @@ export default async function TeacherCompetencyPage({
       ...(filter.q && { q: filter.q }),
     });
   if (!heatmapData) redirect(rosterHref("/teacher/dashboard", filter));
-  const reports = await Promise.all(
-    heatmapData.rows.map(async ({ studentId, displayName, username }) => {
-      const [objectives, practice] = await Promise.all([
-        loadObjectives(studentId, courseKey),
-        loadPractice(studentId, courseKey),
-      ]);
-      return { id: studentId, name: displayName ?? username, objectives, practice };
-    }),
-  );
+  // Each query reads a learner's history. Limit simultaneous reads on a full roster.
+  const reports = [];
+  const batch = 4;
+  for (let i = 0; i < heatmapData.rows.length; i += batch) {
+    const rows = heatmapData.rows.slice(i, i + batch);
+    reports.push(
+      ...(await Promise.all(
+        rows.map(async ({ studentId, displayName, username }) => {
+          const practice = await loadPractice(studentId, courseKey, scope.now);
+          return {
+            id: studentId,
+            name: displayName ?? username,
+            objectives: practice?.objectives ?? null,
+            practice,
+          };
+        }),
+      )),
+    );
+  }
   return (
     <CompetencyHeatmapClient courseKey={courseKey} heatmapData={heatmapData} filter={filter}>
       <ClassPractice students={reports} filter={filter} />
