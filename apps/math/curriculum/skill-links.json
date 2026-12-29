@@ -3253,12 +3253,7 @@
    "lessons": [
     "im1 6.4"
    ],
-   "objectives": [
-    [
-     "Solve inequalities with absolute values of linear expressions",
-     "im1 6.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.write-absolute-value-inequalities-from-symmetric-exterior-graphs",
@@ -3267,12 +3262,7 @@
    "lessons": [
     "im1 6.4"
    ],
-   "objectives": [
-    [
-     "Solve inequalities with absolute values of linear expressions",
-     "im1 6.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.analyze-a-continuous-bound-and-whether-an-endpoint-is-attain",
@@ -3281,12 +3271,7 @@
    "lessons": [
     "im1 6.5"
    ],
-   "objectives": [
-    [
-     "Graph inequalities in two variables",
-     "im1 6.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.analyze-and-explain-errors-in-a-graph-of-a-two-variable-ineq",
@@ -3309,12 +3294,7 @@
    "lessons": [
     "im1 6.5"
    ],
-   "objectives": [
-    [
-     "Graph inequalities in two variables",
-     "im1 6.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.construct-a-two-variable-linear-inequality-from-required-sol",
@@ -3323,12 +3303,7 @@
    "lessons": [
     "im1 6.5"
    ],
-   "objectives": [
-    [
-     "Graph inequalities in two variables",
-     "im1 6.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.find-and-interpret-feasible-integer-solutions-to-one-context",
@@ -3337,12 +3312,7 @@
    "lessons": [
     "im1 6.5"
    ],
-   "objectives": [
-    [
-     "Graph inequalities in two variables",
-     "im1 6.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.graph-linear-inequalities-in-slope-intercept-form",
@@ -3356,14 +3326,6 @@
     [
      "Graph inequalities in two variables",
      "im1 6.5"
-    ],
-    [
-     "Graph linear inequalities in two variables",
-     "im1 6.5"
-    ],
-    [
-     "Graph inequalities in two variables",
-     "im2 8.5"
     ],
     [
      "Graph linear inequalities in two variables",
@@ -3406,12 +3368,7 @@
    "lessons": [
     "im1 6.5"
    ],
-   "objectives": [
-    [
-     "Graph inequalities in two variables",
-     "im1 6.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.optimize-a-discrete-integer-quantity-under-one-contextual-li",
@@ -3420,12 +3377,7 @@
    "lessons": [
     "im1 6.5"
    ],
-   "objectives": [
-    [
-     "Graph inequalities in two variables",
-     "im1 6.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.rewrite-and-graph-linear-inequalities-from-standard-form-wit",
@@ -3449,24 +3401,7 @@
     "im1 6.5",
     "im2 8.5"
    ],
-   "objectives": [
-    [
-     "Graph inequalities in two variables",
-     "im1 6.5"
-    ],
-    [
-     "Graph linear inequalities in two variables",
-     "im1 6.5"
-    ],
-    [
-     "Graph inequalities in two variables",
-     "im2 8.5"
-    ],
-    [
-     "Graph linear inequalities in two variables",
-     "im2 8.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.classify-a-linear-system-by-its-solution-set",
@@ -3477,56 +3412,7 @@
     "im1 7.3",
     "im1 7.4"
    ],
-   "objectives": [
-    [
-     "Add equations to solve a system",
-     "im1 7.1"
-    ],
-    [
-     "Multiply before eliminating a variable in a system",
-     "im1 7.1"
-    ],
-    [
-     "Subtract equations to solve a system",
-     "im1 7.1"
-    ],
-    [
-     "Use graphs to solve equation systems",
-     "im1 7.1"
-    ],
-    [
-     "Add equations to solve a system",
-     "im1 7.3"
-    ],
-    [
-     "Multiply before eliminating a variable in a system",
-     "im1 7.3"
-    ],
-    [
-     "Subtract equations to solve a system",
-     "im1 7.3"
-    ],
-    [
-     "Use graphs to solve equation systems",
-     "im1 7.3"
-    ],
-    [
-     "Add equations to solve a system",
-     "im1 7.4"
-    ],
-    [
-     "Multiply before eliminating a variable in a system",
-     "im1 7.4"
-    ],
-    [
-     "Subtract equations to solve a system",
-     "im1 7.4"
-    ],
-    [
-     "Use graphs to solve equation systems",
-     "im1 7.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.construct-systems-with-a-specified-number-of-solutions",
@@ -3536,24 +3422,7 @@
     "im1 7.1",
     "im1 7.2"
    ],
-   "objectives": [
-    [
-     "Use graphs to solve equation systems",
-     "im1 7.1"
-    ],
-    [
-     "Use substitution to solve equation systems",
-     "im1 7.1"
-    ],
-    [
-     "Use graphs to solve equation systems",
-     "im1 7.2"
-    ],
-    [
-     "Use substitution to solve equation systems",
-     "im1 7.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.determine-a-system-solution-from-a-graph",
@@ -3601,24 +3470,7 @@
     "im1 7.1",
     "im1 7.4"
    ],
-   "objectives": [
-    [
-     "Multiply before eliminating a variable in a system",
-     "im1 7.1"
-    ],
-    [
-     "Use graphs to solve equation systems",
-     "im1 7.1"
-    ],
-    [
-     "Multiply before eliminating a variable in a system",
-     "im1 7.4"
-    ],
-    [
-     "Use graphs to solve equation systems",
-     "im1 7.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.evaluate-a-graphical-claim-when-an-intersection-is-outside-the-viewing-window",
@@ -3646,18 +3498,6 @@
     [
      "Use graphs to solve equation systems",
      "im1 7.1"
-    ],
-    [
-     "Use substitution to solve equation systems",
-     "im1 7.1"
-    ],
-    [
-     "Use graphs to solve equation systems",
-     "im1 7.2"
-    ],
-    [
-     "Use substitution to solve equation systems",
-     "im1 7.2"
     ]
    ]
   },
@@ -3729,68 +3569,8 @@
    ],
    "objectives": [
     [
-     "Add equations to solve a system",
-     "im1 7.1"
-    ],
-    [
-     "Multiply before eliminating a variable in a system",
-     "im1 7.1"
-    ],
-    [
-     "Subtract equations to solve a system",
-     "im1 7.1"
-    ],
-    [
      "Use graphs to solve equation systems",
      "im1 7.1"
-    ],
-    [
-     "Add equations to solve a system",
-     "im1 7.2"
-    ],
-    [
-     "Multiply before eliminating a variable in a system",
-     "im1 7.2"
-    ],
-    [
-     "Subtract equations to solve a system",
-     "im1 7.2"
-    ],
-    [
-     "Use graphs to solve equation systems",
-     "im1 7.2"
-    ],
-    [
-     "Add equations to solve a system",
-     "im1 7.3"
-    ],
-    [
-     "Multiply before eliminating a variable in a system",
-     "im1 7.3"
-    ],
-    [
-     "Subtract equations to solve a system",
-     "im1 7.3"
-    ],
-    [
-     "Use graphs to solve equation systems",
-     "im1 7.3"
-    ],
-    [
-     "Add equations to solve a system",
-     "im1 7.4"
-    ],
-    [
-     "Multiply before eliminating a variable in a system",
-     "im1 7.4"
-    ],
-    [
-     "Subtract equations to solve a system",
-     "im1 7.4"
-    ],
-    [
-     "Use graphs to solve equation systems",
-     "im1 7.4"
     ]
    ]
   },
@@ -3909,24 +3689,8 @@
      "im1 7.3"
     ],
     [
-     "Multiply before eliminating a variable in a system",
-     "im1 7.3"
-    ],
-    [
      "Subtract equations to solve a system",
      "im1 7.3"
-    ],
-    [
-     "Add equations to solve a system",
-     "im1 7.4"
-    ],
-    [
-     "Multiply before eliminating a variable in a system",
-     "im1 7.4"
-    ],
-    [
-     "Subtract equations to solve a system",
-     "im1 7.4"
     ]
    ]
   },
@@ -3944,23 +3708,11 @@
      "im1 7.3"
     ],
     [
-     "Solve systems of equations by graphing, by substitution, and by elimination",
-     "im1 7.3"
-    ],
-    [
      "Subtract equations to solve a system",
      "im1 7.3"
     ],
     [
-     "Add equations to solve a system",
-     "im2 9.5"
-    ],
-    [
      "Solve systems of equations by graphing, by substitution, and by elimination",
-     "im2 9.5"
-    ],
-    [
-     "Subtract equations to solve a system",
      "im2 9.5"
     ]
    ]
@@ -4014,12 +3766,7 @@
    "lessons": [
     "im1 7.4"
    ],
-   "objectives": [
-    [
-     "Multiply before eliminating a variable in a system",
-     "im1 7.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.select-equation-scale-factors-for-elimination",
@@ -4033,18 +3780,6 @@
     [
      "Multiply before eliminating a variable in a system",
      "im1 7.4"
-    ],
-    [
-     "Solve systems of equations by graphing, by substitution, and by elimination",
-     "im1 7.4"
-    ],
-    [
-     "Multiply before eliminating a variable in a system",
-     "im2 9.5"
-    ],
-    [
-     "Solve systems of equations by graphing, by substitution, and by elimination",
-     "im2 9.5"
     ]
    ]
   },
@@ -4063,14 +3798,6 @@
     ],
     [
      "Solve systems of equations by graphing, by substitution, and by elimination",
-     "im1 7.4"
-    ],
-    [
-     "Multiply before eliminating a variable in a system",
-     "im2 9.5"
-    ],
-    [
-     "Solve systems of equations by graphing, by substitution, and by elimination",
      "im2 9.5"
     ]
    ]
@@ -4086,18 +3813,6 @@
    "objectives": [
     [
      "Solve systems of inequalities in two variables",
-     "im1 7.5"
-    ],
-    [
-     "Use graphs to solve inequality systems",
-     "im1 7.5"
-    ],
-    [
-     "Solve systems of inequalities in two variables",
-     "im2 9.6"
-    ],
-    [
-     "Use graphs to solve inequality systems",
      "im2 9.6"
     ]
    ]
@@ -4137,12 +3852,7 @@
    "lessons": [
     "im1 7.5"
    ],
-   "objectives": [
-    [
-     "Use graphs to solve inequality systems",
-     "im1 7.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.find-the-area-of-a-bounded-feasible-region",
@@ -4168,19 +3878,11 @@
    ],
    "objectives": [
     [
-     "Solve systems of inequalities in two variables",
-     "im1 7.5"
-    ],
-    [
      "Use graphs to solve inequality systems",
      "im1 7.5"
     ],
     [
      "Solve systems of inequalities in two variables",
-     "im2 9.6"
-    ],
-    [
-     "Use graphs to solve inequality systems",
      "im2 9.6"
     ]
    ]
@@ -4197,39 +3899,7 @@
    "objectives": [
     [
      "Solve systems of inequalities in two variables",
-     "im1 7.5"
-    ],
-    [
-     "Use graphs to solve inequality systems",
-     "im1 7.5"
-    ],
-    [
-     "Use linear programming to find maximum and minimum values of a function",
-     "im1 7.5"
-    ],
-    [
-     "Solve systems of inequalities in two variables",
      "im2 9.6"
-    ],
-    [
-     "Use graphs to solve inequality systems",
-     "im2 9.6"
-    ],
-    [
-     "Use linear programming to find maximum and minimum values of a function",
-     "im2 9.6"
-    ],
-    [
-     "Solve systems of inequalities in two variables",
-     "im2 9.7"
-    ],
-    [
-     "Use graphs to solve inequality systems",
-     "im2 9.7"
-    ],
-    [
-     "Use linear programming to find maximum and minimum values of a function",
-     "im2 9.7"
     ]
    ]
   },
@@ -4272,52 +3942,8 @@
    ],
    "objectives": [
     [
-     "Graph exponential decay",
-     "im1 8.1"
-    ],
-    [
-     "Graph exponential growth",
-     "im1 8.1"
-    ],
-    [
-     "Use exponential growth and decay to solve problems",
-     "im1 8.1"
-    ],
-    [
-     "graph exponential decay functions",
-     "im1 8.1"
-    ],
-    [
-     "Graph exponential decay",
-     "im1 8.3"
-    ],
-    [
-     "Graph exponential growth",
-     "im1 8.3"
-    ],
-    [
      "Use exponential growth and decay to solve problems",
      "im1 8.3"
-    ],
-    [
-     "graph exponential decay functions",
-     "im1 8.3"
-    ],
-    [
-     "Graph exponential decay",
-     "im3 5.1"
-    ],
-    [
-     "Graph exponential growth",
-     "im3 5.1"
-    ],
-    [
-     "Use exponential growth and decay to solve problems",
-     "im3 5.1"
-    ],
-    [
-     "graph exponential decay functions",
-     "im3 5.1"
     ]
    ]
   },
@@ -4330,11 +3956,11 @@
    ],
    "objectives": [
     [
-     "Graph exponential decay",
+     "Graph exponential growth",
      "im1 8.1"
     ],
     [
-     "Graph exponential growth",
+     "Graph exponential decay",
      "im1 8.1"
     ]
    ]
@@ -4348,11 +3974,11 @@
    ],
    "objectives": [
     [
-     "Graph exponential decay",
+     "Graph exponential growth",
      "im1 8.1"
     ],
     [
-     "Graph exponential growth",
+     "Graph exponential decay",
      "im1 8.1"
     ]
    ]
@@ -4366,11 +3992,11 @@
    ],
    "objectives": [
     [
-     "Graph exponential decay",
+     "Graph exponential growth",
      "im1 8.1"
     ],
     [
-     "Graph exponential growth",
+     "Graph exponential decay",
      "im1 8.1"
     ]
    ]
@@ -4431,52 +4057,20 @@
    ],
    "objectives": [
     [
-     "Graph exponential decay",
-     "im1 8.1"
-    ],
-    [
      "Graph exponential growth",
      "im1 8.1"
     ],
     [
-     "graph exponential decay functions",
-     "im1 8.1"
-    ],
-    [
-     "graph exponential growth functions",
-     "im1 8.1"
-    ],
-    [
      "Graph exponential decay",
-     "im3 5.1"
-    ],
-    [
-     "Graph exponential growth",
-     "im3 5.1"
-    ],
-    [
-     "graph exponential decay functions",
-     "im3 5.1"
+     "im1 8.1"
     ],
     [
      "graph exponential growth functions",
      "im3 5.1"
     ],
     [
-     "Graph exponential decay",
-     "im3 5.3"
-    ],
-    [
-     "Graph exponential growth",
-     "im3 5.3"
-    ],
-    [
      "graph exponential decay functions",
-     "im3 5.3"
-    ],
-    [
-     "graph exponential growth functions",
-     "im3 5.3"
+     "im3 5.1"
     ]
    ]
   },
@@ -4489,26 +4083,6 @@
     "im1 8.3"
    ],
    "objectives": [
-    [
-     "Graph exponential decay",
-     "im1 8.1"
-    ],
-    [
-     "Graph exponential growth",
-     "im1 8.1"
-    ],
-    [
-     "Use exponential growth and decay to solve problems",
-     "im1 8.1"
-    ],
-    [
-     "Graph exponential decay",
-     "im1 8.3"
-    ],
-    [
-     "Graph exponential growth",
-     "im1 8.3"
-    ],
     [
      "Use exponential growth and decay to solve problems",
      "im1 8.3"
@@ -4524,11 +4098,11 @@
    ],
    "objectives": [
     [
-     "Graph exponential decay",
+     "Graph exponential growth",
      "im1 8.1"
     ],
     [
-     "Graph exponential growth",
+     "Graph exponential decay",
      "im1 8.1"
     ]
    ]
@@ -4690,26 +4264,6 @@
     [
      "Translate exponential graphs",
      "im1 8.2"
-    ],
-    [
-     "graph exponential growth functions",
-     "im1 8.2"
-    ],
-    [
-     "Dilate exponential graphs",
-     "im3 5.1"
-    ],
-    [
-     "Reflect exponential graphs",
-     "im3 5.1"
-    ],
-    [
-     "Translate exponential graphs",
-     "im3 5.1"
-    ],
-    [
-     "graph exponential growth functions",
-     "im3 5.1"
     ]
    ]
   },
@@ -4725,18 +4279,6 @@
     [
      "Use exponential growth and decay to solve problems",
      "im1 8.3"
-    ],
-    [
-     "solve exponential equations",
-     "im1 8.3"
-    ],
-    [
-     "Use exponential growth and decay to solve problems",
-     "im3 5.2"
-    ],
-    [
-     "solve exponential equations",
-     "im3 5.2"
     ]
    ]
   },
@@ -4898,18 +4440,6 @@
    ],
    "objectives": [
     [
-     "Generate geometric sequence terms",
-     "im1 8.5"
-    ],
-    [
-     "understand and use geometric sequences",
-     "im1 8.5"
-    ],
-    [
-     "Generate geometric sequence terms",
-     "im3 5.4"
-    ],
-    [
      "understand and use geometric sequences",
      "im3 5.4"
     ]
@@ -4927,14 +4457,6 @@
     [
      "Generate geometric sequence terms",
      "im1 8.5"
-    ],
-    [
-     "understand and use geometric sequences",
-     "im1 8.5"
-    ],
-    [
-     "Generate geometric sequence terms",
-     "im3 5.4"
     ],
     [
      "understand and use geometric sequences",
@@ -4957,14 +4479,6 @@
     ],
     [
      "understand and use geometric sequences",
-     "im1 8.5"
-    ],
-    [
-     "Generate geometric sequence terms",
-     "im3 5.4"
-    ],
-    [
-     "understand and use geometric sequences",
      "im3 5.4"
     ]
    ]
@@ -4979,38 +4493,6 @@
     "im3 5.4"
    ],
    "objectives": [
-    [
-     "Convert between recursive and explicit rules",
-     "im1 8.5"
-    ],
-    [
-     "Generate geometric sequence terms",
-     "im1 8.5"
-    ],
-    [
-     "understand and use geometric sequences",
-     "im1 8.5"
-    ],
-    [
-     "Convert between recursive and explicit rules",
-     "im1 8.6"
-    ],
-    [
-     "Generate geometric sequence terms",
-     "im1 8.6"
-    ],
-    [
-     "understand and use geometric sequences",
-     "im1 8.6"
-    ],
-    [
-     "Convert between recursive and explicit rules",
-     "im3 5.4"
-    ],
-    [
-     "Generate geometric sequence terms",
-     "im3 5.4"
-    ],
     [
      "understand and use geometric sequences",
      "im3 5.4"
@@ -5060,14 +4542,6 @@
     ],
     [
      "understand and use geometric sequences",
-     "im1 8.6"
-    ],
-    [
-     "Convert between recursive and explicit rules",
-     "im3 5.4"
-    ],
-    [
-     "understand and use geometric sequences",
      "im3 5.4"
     ]
    ]
@@ -5101,14 +4575,6 @@
     ],
     [
      "understand and use geometric sequences",
-     "im1 8.6"
-    ],
-    [
-     "Convert between recursive and explicit rules",
-     "im3 5.4"
-    ],
-    [
-     "understand and use geometric sequences",
      "im3 5.4"
     ]
    ]
@@ -5134,12 +4600,7 @@
    "lessons": [
     "im1 8.6"
    ],
-   "objectives": [
-    [
-     "Write recursive rules",
-     "im1 8.6"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.write-a-recursive-formula-from-a-discrete-sequence-graph",
@@ -5254,7 +4715,8 @@
      "Find a data set’s measures of center",
      "im1 9.1"
     ]
-   ]
+   ],
+   "root": "The student counts equal values and compares the counts. The question states when a data set has no mode. This needs no earlier skill in the list."
   },
   {
    "id": "math.us-hs.skill.analyze-data-displays-to-draw-conclusions-and-answer-questio",
@@ -15786,26 +15248,6 @@
  "links": [
   [
    2,
-   211
-  ],
-  [
-   2,
-   243
-  ],
-  [
-   2,
-   247
-  ],
-  [
-   2,
-   281
-  ],
-  [
-   2,
-   299
-  ],
-  [
-   2,
    420
   ],
   [
@@ -15994,22 +15436,6 @@
   ],
   [
    7,
-   220
-  ],
-  [
-   7,
-   242
-  ],
-  [
-   7,
-   243
-  ],
-  [
-   7,
-   249
-  ],
-  [
-   7,
    420
   ],
   [
@@ -16155,19 +15581,6 @@
   ],
   [
    14,
-   277
-  ],
-  [
-   14,
-   283
-  ],
-  [
-   14,
-   292,
-   "first-term"
-  ],
-  [
-   14,
    468
   ],
   [
@@ -16245,14 +15658,6 @@
   ],
   [
    17,
-   243
-  ],
-  [
-   17,
-   247
-  ],
-  [
-   17,
    420
   ],
   [
@@ -16314,10 +15719,6 @@
   [
    17,
    820
-  ],
-  [
-   18,
-   239
   ],
   [
    19,
@@ -16420,14 +15821,6 @@
    692
   ],
   [
-   20,
-   209
-  ],
-  [
-   20,
-   210
-  ],
-  [
    21,
    89,
    "x-intercepts"
@@ -16471,10 +15864,6 @@
   ],
   [
    24,
-   238
-  ],
-  [
-   24,
    812
   ],
   [
@@ -16484,18 +15873,6 @@
   [
    27,
    150
-  ],
-  [
-   27,
-   261
-  ],
-  [
-   27,
-   265
-  ],
-  [
-   27,
-   300
   ],
   [
    27,
@@ -16533,26 +15910,6 @@
   [
    30,
    162
-  ],
-  [
-   30,
-   265
-  ],
-  [
-   30,
-   276
-  ],
-  [
-   30,
-   277
-  ],
-  [
-   30,
-   283
-  ],
-  [
-   30,
-   290
   ],
   [
    30,
@@ -16670,10 +16027,6 @@
   ],
   [
    36,
-   267
-  ],
-  [
-   36,
    711
   ],
   [
@@ -16704,10 +16057,6 @@
   [
    37,
    804
-  ],
-  [
-   38,
-   262
   ],
   [
    38,
@@ -16862,14 +16211,6 @@
   ],
   [
    53,
-   216
-  ],
-  [
-   53,
-   224
-  ],
-  [
-   53,
    639
   ],
   [
@@ -16898,22 +16239,6 @@
   ],
   [
    55,
-   216
-  ],
-  [
-   55,
-   221
-  ],
-  [
-   55,
-   227
-  ],
-  [
-   55,
-   232
-  ],
-  [
-   55,
    478
   ],
   [
@@ -16924,10 +16249,6 @@
    57,
    101,
    "finish-equation"
-  ],
-  [
-   57,
-   224
   ],
   [
    58,
@@ -16943,10 +16264,6 @@
   ],
   [
    66,
-   301
-  ],
-  [
-   66,
    947
   ],
   [
@@ -16958,20 +16275,8 @@
    946
   ],
   [
-   70,
-   298
-  ],
-  [
-   71,
-   296
-  ],
-  [
    71,
    946
-  ],
-  [
-   72,
-   294
   ],
   [
    72,
@@ -17016,28 +16321,12 @@
    89
   ],
   [
-   86,
-   271
-  ],
-  [
    87,
    86
   ],
   [
-   87,
-   268
-  ],
-  [
-   87,
-   272
-  ],
-  [
    88,
    86
-  ],
-  [
-   88,
-   270
   ],
   [
    90,
@@ -17051,14 +16340,6 @@
   [
    90,
    94
-  ],
-  [
-   90,
-   269
-  ],
-  [
-   90,
-   273
   ],
   [
    91,
@@ -17114,23 +16395,11 @@
   ],
   [
    100,
-   218
-  ],
-  [
-   100,
-   257
-  ],
-  [
-   100,
    515
   ],
   [
    100,
    524
-  ],
-  [
-   101,
-   257
   ],
   [
    102,
@@ -17181,10 +16450,6 @@
   ],
   [
    105,
-   214
-  ],
-  [
-   105,
    479
   ],
   [
@@ -17194,10 +16459,6 @@
   [
    105,
    964
-  ],
-  [
-   106,
-   251
   ],
   [
    106,
@@ -17553,10 +16814,6 @@
    197
   ],
   [
-   165,
-   213
-  ],
-  [
    167,
    169
   ],
@@ -17587,14 +16844,6 @@
   [
    170,
    192
-  ],
-  [
-   170,
-   220
-  ],
-  [
-   171,
-   220
   ],
   [
    174,
@@ -17637,14 +16886,6 @@
    202
   ],
   [
-   175,
-   216
-  ],
-  [
-   175,
-   217
-  ],
-  [
    176,
    166
   ],
@@ -17663,10 +16904,6 @@
   [
    176,
    197
-  ],
-  [
-   176,
-   221
   ],
   [
    178,
@@ -17695,10 +16932,6 @@
   [
    178,
    204
-  ],
-  [
-   178,
-   219
   ],
   [
    178,
@@ -17746,14 +16979,6 @@
   ],
   [
    186,
-   211
-  ],
-  [
-   186,
-   218
-  ],
-  [
-   186,
    530
   ],
   [
@@ -17792,10 +17017,6 @@
   [
    190,
    207
-  ],
-  [
-   190,
-   208
   ],
   [
    190,
@@ -17840,10 +17061,6 @@
   ],
   [
    194,
-   208
-  ],
-  [
-   194,
    961
   ],
   [
@@ -17878,14 +17095,6 @@
   [
    198,
    183
-  ],
-  [
-   198,
-   209
-  ],
-  [
-   198,
-   210
   ],
   [
    198,
@@ -17942,14 +17151,6 @@
    207
   ],
   [
-   205,
-   208
-  ],
-  [
-   205,
-   210
-  ],
-  [
    206,
    199
   ],
@@ -17972,99 +17173,11 @@
   ],
   [
    206,
-   208
-  ],
-  [
-   206,
-   209
-  ],
-  [
-   206,
    651
   ],
   [
    209,
    651
-  ],
-  [
-   213,
-   215
-  ],
-  [
-   213,
-   222
-  ],
-  [
-   213,
-   250
-  ],
-  [
-   216,
-   221
-  ],
-  [
-   217,
-   255
-  ],
-  [
-   218,
-   255
-  ],
-  [
-   219,
-   211
-  ],
-  [
-   219,
-   215
-  ],
-  [
-   219,
-   216
-  ],
-  [
-   219,
-   217
-  ],
-  [
-   219,
-   220
-  ],
-  [
-   219,
-   256
-  ],
-  [
-   221,
-   212
-  ],
-  [
-   221,
-   217
-  ],
-  [
-   221,
-   255
-  ],
-  [
-   222,
-   212
-  ],
-  [
-   222,
-   214
-  ],
-  [
-   222,
-   216
-  ],
-  [
-   222,
-   218
-  ],
-  [
-   222,
-   257
   ],
   [
    222,
@@ -18075,34 +17188,6 @@
    800
   ],
   [
-   223,
-   224
-  ],
-  [
-   223,
-   230
-  ],
-  [
-   225,
-   229
-  ],
-  [
-   225,
-   230
-  ],
-  [
-   225,
-   231
-  ],
-  [
-   225,
-   232
-  ],
-  [
-   225,
-   254
-  ],
-  [
    225,
    655,
    "intersection"
@@ -18110,41 +17195,6 @@
   [
    225,
    719
-  ],
-  [
-   226,
-   223,
-   "count"
-  ],
-  [
-   226,
-   230
-  ],
-  [
-   226,
-   231
-  ],
-  [
-   227,
-   223,
-   "count"
-  ],
-  [
-   227,
-   224
-  ],
-  [
-   227,
-   228
-  ],
-  [
-   227,
-   230
-  ],
-  [
-   230,
-   234,
-   "solve-system"
   ],
   [
    230,
@@ -18172,64 +17222,11 @@
   ],
   [
    235,
-   230
-  ],
-  [
-   235,
-   234
-  ],
-  [
-   235,
-   238
-  ],
-  [
-   235,
-   240
-  ],
-  [
-   235,
-   243
-  ],
-  [
-   235,
-   249
-  ],
-  [
-   235,
    652
   ],
   [
    235,
    658
-  ],
-  [
-   236,
-   244
-  ],
-  [
-   241,
-   229
-  ],
-  [
-   241,
-   234,
-   "solve-system"
-  ],
-  [
-   241,
-   236
-  ],
-  [
-   241,
-   237
-  ],
-  [
-   241,
-   238
-  ],
-  [
-   241,
-   239
   ],
   [
    241,
@@ -18275,27 +17272,6 @@
    "system"
   ],
   [
-   242,
-   243
-  ],
-  [
-   242,
-   248
-  ],
-  [
-   243,
-   234,
-   "solve-system"
-  ],
-  [
-   243,
-   244
-  ],
-  [
-   243,
-   249
-  ],
-  [
    243,
    479,
    "system"
@@ -18314,23 +17290,6 @@
    243,
    962,
    "system"
-  ],
-  [
-   248,
-   245
-  ],
-  [
-   248,
-   249
-  ],
-  [
-   249,
-   234,
-   "solve-system"
-  ],
-  [
-   249,
-   246
   ],
   [
    249,
@@ -18357,33 +17316,7 @@
   ],
   [
    250,
-   253,
-   "find"
-  ],
-  [
-   250,
-   258
-  ],
-  [
-   250,
    653
-  ],
-  [
-   251,
-   252
-  ],
-  [
-   255,
-   251
-  ],
-  [
-   255,
-   253,
-   "find"
-  ],
-  [
-   255,
-   254
   ],
   [
    255,
@@ -18396,27 +17329,11 @@
   ],
   [
    256,
-   253
-  ],
-  [
-   256,
-   255
-  ],
-  [
-   256,
    653
   ],
   [
    256,
    654
-  ],
-  [
-   257,
-   258
-  ],
-  [
-   259,
-   260
   ],
   [
    259,
@@ -18436,14 +17353,6 @@
   ],
   [
    261,
-   260
-  ],
-  [
-   261,
-   267
-  ],
-  [
-   261,
    806
   ],
   [
@@ -18460,18 +17369,6 @@
   ],
   [
    262,
-   261
-  ],
-  [
-   262,
-   265
-  ],
-  [
-   262,
-   277
-  ],
-  [
-   262,
    806
   ],
   [
@@ -18485,22 +17382,6 @@
   [
    262,
    950
-  ],
-  [
-   263,
-   260
-  ],
-  [
-   263,
-   274
-  ],
-  [
-   263,
-   282
-  ],
-  [
-   263,
-   283
   ],
   [
    263,
@@ -18516,19 +17397,7 @@
   ],
   [
    264,
-   278
-  ],
-  [
-   264,
-   293
-  ],
-  [
-   264,
    952
-  ],
-  [
-   265,
-   277
   ],
   [
    265,
@@ -18552,19 +17421,6 @@
   ],
   [
    266,
-   282
-  ],
-  [
-   266,
-   283,
-   "find-b"
-  ],
-  [
-   266,
-   289
-  ],
-  [
-   266,
    722
   ],
   [
@@ -18576,28 +17432,8 @@
    963
   ],
   [
-   268,
-   271
-  ],
-  [
-   269,
-   271
-  ],
-  [
-   269,
-   275
-  ],
-  [
-   270,
-   271
-  ],
-  [
    270,
    950
-  ],
-  [
-   271,
-   276
   ],
   [
    271,
@@ -18612,26 +17448,6 @@
    810
   ],
   [
-   272,
-   271
-  ],
-  [
-   272,
-   275
-  ],
-  [
-   273,
-   271
-  ],
-  [
-   276,
-   277
-  ],
-  [
-   279,
-   286
-  ],
-  [
    280,
    810
   ],
@@ -18639,14 +17455,6 @@
    280,
    952,
    "solve-for-time"
-  ],
-  [
-   281,
-   278
-  ],
-  [
-   281,
-   285
   ],
   [
    282,
@@ -18666,10 +17474,6 @@
   ],
   [
    283,
-   288
-  ],
-  [
-   283,
    950
   ],
   [
@@ -18682,18 +17486,6 @@
   ],
   [
    284,
-   279
-  ],
-  [
-   284,
-   286
-  ],
-  [
-   284,
-   293
-  ],
-  [
-   284,
    685
   ],
   [
@@ -18701,37 +17493,12 @@
    952
   ],
   [
-   286,
-   285
-  ],
-  [
-   287,
-   286
-  ],
-  [
    287,
    952
   ],
   [
    289,
-   291
-  ],
-  [
-   289,
-   292
-  ],
-  [
-   289,
-   301
-  ],
-  [
-   289,
    947
-  ],
-  [
-   290,
-   288,
-   "first-term"
   ],
   [
    290,
@@ -18755,16 +17522,6 @@
   ],
   [
    291,
-   288,
-   "first-term"
-  ],
-  [
-   291,
-   292,
-   "first-term"
-  ],
-  [
-   291,
    459
   ],
   [
@@ -18781,26 +17538,6 @@
   ],
   [
    292,
-   288
-  ],
-  [
-   292,
-   290
-  ],
-  [
-   292,
-   293
-  ],
-  [
-   292,
-   295
-  ],
-  [
-   292,
-   297
-  ],
-  [
-   292,
    812
   ],
   [
@@ -18810,46 +17547,6 @@
   [
    292,
    946
-  ],
-  [
-   294,
-   298
-  ],
-  [
-   295,
-   298
-  ],
-  [
-   296,
-   298
-  ],
-  [
-   297,
-   298
-  ],
-  [
-   299,
-   294
-  ],
-  [
-   299,
-   295
-  ],
-  [
-   301,
-   296
-  ],
-  [
-   301,
-   297
-  ],
-  [
-   301,
-   300
-  ],
-  [
-   303,
-   304
   ],
   [
    303,
@@ -18893,10 +17590,6 @@
   ],
   [
    305,
-   304
-  ],
-  [
-   305,
    343
   ],
   [
@@ -18914,10 +17607,6 @@
   [
    305,
    384
-  ],
-  [
-   306,
-   304
   ],
   [
    306,
@@ -18953,19 +17642,11 @@
   ],
   [
    311,
-   310
-  ],
-  [
-   311,
    315
   ],
   [
    311,
    326
-  ],
-  [
-   313,
-   310
   ],
   [
    313,
@@ -18992,10 +17673,6 @@
    321,
    318,
    "evidence"
-  ],
-  [
-   322,
-   308
   ],
   [
    324,
@@ -20922,19 +19599,6 @@
   ],
   [
    663,
-   275
-  ],
-  [
-   663,
-   283,
-   "find-b"
-  ],
-  [
-   663,
-   287
-  ],
-  [
-   663,
    797
   ],
   [
@@ -21019,10 +19683,6 @@
   ],
   [
    671,
-   265
-  ],
-  [
-   671,
    777
   ],
   [
@@ -21040,14 +19700,6 @@
   [
    671,
    961
-  ],
-  [
-   672,
-   265
-  ],
-  [
-   673,
-   287
   ],
   [
    673,
@@ -25852,6 +24504,811 @@
   [
    82,
    78
+  ],
+  [
+   205,
+   208
+  ],
+  [
+   206,
+   208
+  ],
+  [
+   194,
+   208
+  ],
+  [
+   20,
+   209
+  ],
+  [
+   198,
+   209
+  ],
+  [
+   206,
+   209
+  ],
+  [
+   20,
+   210
+  ],
+  [
+   198,
+   210
+  ],
+  [
+   205,
+   210
+  ],
+  [
+   219,
+   211
+  ],
+  [
+   186,
+   211
+  ],
+  [
+   165,
+   211
+  ],
+  [
+   221,
+   212
+  ],
+  [
+   222,
+   212
+  ],
+  [
+   165,
+   213
+  ],
+  [
+   105,
+   214
+  ],
+  [
+   213,
+   214
+  ],
+  [
+   219,
+   215
+  ],
+  [
+   171,
+   215
+  ],
+  [
+   170,
+   215
+  ],
+  [
+   213,
+   215
+  ],
+  [
+   53,
+   216
+  ],
+  [
+   222,
+   216
+  ],
+  [
+   219,
+   217
+  ],
+  [
+   43,
+   217
+  ],
+  [
+   221,
+   217
+  ],
+  [
+   216,
+   217
+  ],
+  [
+   186,
+   218
+  ],
+  [
+   100,
+   218
+  ],
+  [
+   222,
+   218
+  ],
+  [
+   178,
+   219
+  ],
+  [
+   98,
+   219
+  ],
+  [
+   34,
+   219
+  ],
+  [
+   219,
+   220
+  ],
+  [
+   7,
+   220
+  ],
+  [
+   171,
+   220
+  ],
+  [
+   170,
+   220
+  ],
+  [
+   55,
+   221
+  ],
+  [
+   176,
+   221
+  ],
+  [
+   216,
+   221
+  ],
+  [
+   213,
+   222
+  ],
+  [
+   95,
+   222
+  ],
+  [
+   226,
+   223
+  ],
+  [
+   227,
+   223
+  ],
+  [
+   223,
+   224
+  ],
+  [
+   227,
+   224
+  ],
+  [
+   57,
+   224
+  ],
+  [
+   55,
+   227
+  ],
+  [
+   95,
+   228
+  ],
+  [
+   227,
+   228
+  ],
+  [
+   19,
+   229
+  ],
+  [
+   225,
+   229
+  ],
+  [
+   55,
+   230
+  ],
+  [
+   223,
+   230
+  ],
+  [
+   225,
+   230
+  ],
+  [
+   226,
+   230
+  ],
+  [
+   95,
+   231
+  ],
+  [
+   225,
+   231
+  ],
+  [
+   227,
+   231
+  ],
+  [
+   55,
+   232
+  ],
+  [
+   225,
+   232
+  ],
+  [
+   235,
+   234
+  ],
+  [
+   225,
+   234,
+   "solve-system"
+  ],
+  [
+   241,
+   234,
+   "solve-system"
+  ],
+  [
+   249,
+   234,
+   "solve-system"
+  ],
+  [
+   7,
+   236
+  ],
+  [
+   24,
+   236
+  ],
+  [
+   241,
+   237
+  ],
+  [
+   24,
+   238
+  ],
+  [
+   235,
+   238
+  ],
+  [
+   241,
+   238
+  ],
+  [
+   18,
+   239
+  ],
+  [
+   241,
+   239
+  ],
+  [
+   235,
+   240
+  ],
+  [
+   241,
+   240
+  ],
+  [
+   7,
+   242
+  ],
+  [
+   17,
+   243
+  ],
+  [
+   242,
+   243
+  ],
+  [
+   241,
+   244
+  ],
+  [
+   243,
+   244
+  ],
+  [
+   249,
+   244
+  ],
+  [
+   2,
+   245
+  ],
+  [
+   248,
+   245
+  ],
+  [
+   249,
+   246
+  ],
+  [
+   2,
+   247
+  ],
+  [
+   17,
+   247
+  ],
+  [
+   242,
+   248
+  ],
+  [
+   248,
+   249
+  ],
+  [
+   7,
+   249
+  ],
+  [
+   243,
+   249
+  ],
+  [
+   213,
+   250
+  ],
+  [
+   106,
+   251
+  ],
+  [
+   255,
+   251
+  ],
+  [
+   251,
+   252
+  ],
+  [
+   256,
+   253
+  ],
+  [
+   250,
+   253
+  ],
+  [
+   215,
+   253
+  ],
+  [
+   255,
+   254
+  ],
+  [
+   216,
+   255
+  ],
+  [
+   218,
+   255
+  ],
+  [
+   221,
+   255
+  ],
+  [
+   175,
+   255
+  ],
+  [
+   225,
+   255
+  ],
+  [
+   219,
+   256
+  ],
+  [
+   101,
+   257
+  ],
+  [
+   100,
+   257
+  ],
+  [
+   222,
+   257
+  ],
+  [
+   257,
+   258
+  ],
+  [
+   250,
+   258
+  ],
+  [
+   264,
+   259
+  ],
+  [
+   261,
+   260
+  ],
+  [
+   263,
+   260
+  ],
+  [
+   259,
+   260
+  ],
+  [
+   262,
+   261
+  ],
+  [
+   27,
+   261
+  ],
+  [
+   38,
+   262
+  ],
+  [
+   263,
+   262
+  ],
+  [
+   30,
+   265
+  ],
+  [
+   262,
+   265
+  ],
+  [
+   50,
+   266
+  ],
+  [
+   36,
+   267
+  ],
+  [
+   261,
+   267
+  ],
+  [
+   87,
+   268
+  ],
+  [
+   90,
+   269
+  ],
+  [
+   88,
+   270
+  ],
+  [
+   270,
+   271
+  ],
+  [
+   272,
+   271
+  ],
+  [
+   268,
+   271
+  ],
+  [
+   269,
+   271
+  ],
+  [
+   273,
+   271
+  ],
+  [
+   87,
+   272
+  ],
+  [
+   90,
+   273
+  ],
+  [
+   263,
+   274
+  ],
+  [
+   0,
+   275
+  ],
+  [
+   269,
+   275
+  ],
+  [
+   272,
+   275
+  ],
+  [
+   263,
+   275
+  ],
+  [
+   272,
+   276
+  ],
+  [
+   268,
+   276
+  ],
+  [
+   270,
+   276
+  ],
+  [
+   269,
+   276
+  ],
+  [
+   273,
+   276
+  ],
+  [
+   262,
+   277
+  ],
+  [
+   30,
+   277
+  ],
+  [
+   276,
+   277
+  ],
+  [
+   281,
+   278
+  ],
+  [
+   264,
+   278
+  ],
+  [
+   259,
+   279
+  ],
+  [
+   22,
+   279
+  ],
+  [
+   284,
+   281
+  ],
+  [
+   263,
+   282
+  ],
+  [
+   266,
+   282
+  ],
+  [
+   266,
+   283
+  ],
+  [
+   14,
+   283
+  ],
+  [
+   263,
+   283
+  ],
+  [
+   286,
+   285
+  ],
+  [
+   287,
+   286
+  ],
+  [
+   279,
+   286
+  ],
+  [
+   284,
+   286
+  ],
+  [
+   0,
+   287
+  ],
+  [
+   283,
+   288
+  ],
+  [
+   291,
+   288,
+   "first-term"
+  ],
+  [
+   290,
+   288,
+   "first-term"
+  ],
+  [
+   266,
+   289
+  ],
+  [
+   292,
+   290
+  ],
+  [
+   30,
+   290
+  ],
+  [
+   289,
+   291
+  ],
+  [
+   289,
+   292
+  ],
+  [
+   291,
+   292
+  ],
+  [
+   284,
+   293
+  ],
+  [
+   292,
+   293
+  ],
+  [
+   264,
+   293
+  ],
+  [
+   299,
+   294
+  ],
+  [
+   72,
+   294
+  ],
+  [
+   299,
+   295
+  ],
+  [
+   292,
+   295
+  ],
+  [
+   71,
+   296
+  ],
+  [
+   72,
+   296
+  ],
+  [
+   301,
+   296
+  ],
+  [
+   290,
+   297
+  ],
+  [
+   292,
+   297
+  ],
+  [
+   301,
+   297
+  ],
+  [
+   294,
+   298
+  ],
+  [
+   295,
+   298
+  ],
+  [
+   296,
+   298
+  ],
+  [
+   297,
+   298
+  ],
+  [
+   2,
+   299
+  ],
+  [
+   26,
+   300
+  ],
+  [
+   301,
+   300
+  ],
+  [
+   66,
+   301
+  ],
+  [
+   289,
+   301
+  ],
+  [
+   299,
+   301
+  ],
+  [
+   11,
+   302
+  ],
+  [
+   303,
+   304
+  ],
+  [
+   305,
+   304
+  ],
+  [
+   306,
+   304
+  ],
+  [
+   322,
+   308
+  ],
+  [
+   165,
+   308
+  ],
+  [
+   311,
+   310
+  ],
+  [
+   313,
+   310
   ]
  ],
  "merged": {
