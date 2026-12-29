@@ -21,6 +21,7 @@
     "./discriminant": "./src/components/discriminant/index.ts",
     "./roc": "./src/components/roc/index.ts",
     "./algebraic": "./src/components/algebraic/index.ts",
+    "./plain-tex": "./src/components/algebraic/plain-tex.ts",
     "./graphing": "./src/components/graphing/index.ts",
     "./renderer": "./src/renderer/ActivityRenderer.tsx"
   },

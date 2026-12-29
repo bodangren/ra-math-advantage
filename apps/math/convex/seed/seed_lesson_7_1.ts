@@ -258,11 +258,11 @@ export const seedLesson7_1 = internalMutation({
                     expression: "(3x * 12x^2y) / (8y * 9xy^3)",
                     explanation: "Multiply numerators and denominators",
                   },
-                  { expression: "36x^3y / (72x y^3)", explanation: "Simplify the product" },
+                  { expression: "36x^3y / (72x y^4)", explanation: "Simplify the product" },
                   {
                     expression: "x^2 / (2y^3)",
                     explanation:
-                      "Divide out common factors (36/72 = 1/2, x^3/x = x^2, y/y^3 = 1/y^2)",
+                      "Divide out common factors (36/72 = 1/2, x^3/x = x^2, y/y^4 = 1/y^3)",
                   },
                 ],
               },

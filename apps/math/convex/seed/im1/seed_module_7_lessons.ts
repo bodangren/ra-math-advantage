@@ -645,7 +645,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Learn: Graphing Systems of Linear Inequalities\n\nA system of linear inequalities is graphed by shading each inequality on the same coordinate plane. The solution to the system is the intersection of all shaded regions.\n\n### Key Concept: Graphing a System of Inequalities\n\n- Graph each inequality separately: draw the boundary line (dashed for `<` or `>`, solid for `≤` or `≥`), then shade the appropriate half-plane.\n- The solution region is where all shaded areas overlap.\n- If the boundary lines are parallel, the system may have no solution, a bounded strip of solutions, or an unbounded region depending on the inequality directions.\n- To test a point without graphing, substitute its coordinates into every inequality; it must satisfy all of them.",
+                "## Learn: Graphing Systems of Linear Inequalities\n\nA system of linear inequalities is graphed by shading each inequality on the same coordinate plane. The solution to the system is the intersection of all shaded regions.\n\n### Key Concept: Graphing a System of Inequalities\n\n- Graph each inequality separately: draw the boundary line (dashed for `<` or `>`, solid for `≤` or `≥`), then shade the appropriate half-plane.\n- The solution region is where all shaded areas overlap.\n- If the boundary lines are parallel, the system may have no solution, a strip of solutions between the lines, or a half-plane of solutions, depending on the inequality directions.\n- To test a point without graphing, substitute its coordinates into every inequality; it must satisfy all of them.",
             },
           },
         ],

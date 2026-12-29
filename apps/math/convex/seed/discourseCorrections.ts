@@ -1,3 +1,4 @@
+import { plainTex } from "@math-platform/activity-components/plain-tex";
 import { normalizeSeedProps } from "../../lib/activities/seed-props";
 import type { Doc } from "../_generated/dataModel";
 
@@ -123,6 +124,12 @@ function withoutWorksheet(text: string) {
 
 // [earlier text, current text]. The current text must not contain the earlier text.
 const currentWording: Record<string, readonly (readonly [string, string])[]> = {
+  "8.3": [
+    [
+      "a distribution where the mean and median are approximately equal",
+      "a distribution whose left and right sides are approximately mirror images. Its mean and median are approximately equal",
+    ],
+  ],
   "1.2": [
     [
       "How does the discriminant (from the quadratic formula) relate to the number of x-intercepts?",
@@ -227,6 +234,9 @@ const currentWording: Record<string, readonly (readonly [string, string])[]> = {
     ],
   ],
   "6.5": [
+    ["`f(x) = ae^(kt)`", "`f(t) = ae^(kt)`"],
+    ["`f(x) = ae^(-kt)`", "`f(t) = ae^(-kt)`"],
+
     [
       "The textbook rounds $k$ to $0.0159$ and prints $y=15.98e^{0.0159t}$.",
       "If you round $k$ to $0.0159$, the model is $y=15.98e^{0.0159t}$.",
@@ -242,6 +252,11 @@ const currentWording: Record<string, readonly (readonly [string, string])[]> = {
   ],
   "7.2": [["Simplify the printed Check expression.", "Simplify the complex fraction."]],
   "7.3": [
+    [
+      "A horizontal line that the graph approaches but never reaches.",
+      "A horizontal line that the graph approaches as $x$ goes to positive or negative infinity.",
+    ],
+
     ["![Reveal Example 4 graph of", "![Graph of"],
     ["The source graph also shows", "The graph also shows"],
     ["shown in the Reveal Example 5 graph.", "shown in the graph."],
@@ -260,6 +275,8 @@ const currentWording: Record<string, readonly (readonly [string, string])[]> = {
   ],
   "8.2": [["In the printed simulation, one run", "In one simulation, one run"]],
   "8.5": [
+    ["`sigma_x = sigma / sqrt(n)`", "$\\sigma_{\\bar{x}}=\\frac{\\sigma}{\\sqrt{n}}$"],
+
     [
       "The source uses the course's proportion formula",
       "This calculation uses the course's proportion formula",
@@ -272,7 +289,7 @@ const currentWording: Record<string, readonly (readonly [string, string])[]> = {
 export function currentText(lessonKey: string, text: string) {
   return withoutWorksheet(
     (currentWording[lessonKey] ?? []).reduce(
-      (result, [earlier, current]) => result.replace(earlier, () => current),
+      (result, [earlier, current]) => result.replaceAll(earlier, () => current),
       text,
     ),
   );
@@ -309,9 +326,57 @@ export function currentPractice(lessonKey: string, props: Record<string, unknown
   };
 }
 
-/** Correct one explanation in the Lesson 1.5 Explore task. The steps and answers stay the same. */
+/** Wrong or missing words in published solver steps. The IDs and the answers stay the same. */
+const solverCorrections: readonly (readonly [string, string])[] = [
+  [
+    "Add 9 after completing the square.",
+    "Add 5 to both sides. Then add 4 to both sides to complete the square.",
+  ],
+  ["Compare distances from the vertex.", "Compare distances from the x-axis."],
+  ["Points are twice as far from vertex", "Each point is twice as far from the x-axis"],
+  ["The function increases by 7 units", "The function increases by an average of 7 units"],
+  ["36x^3y / (72x y^3)", "36x^3y / (72x y^4)"],
+  ["y/y^3 = 1/y^2", "y/y^4 = 1/y^3"],
+];
 export function currentSolver<Props>(props: Props): Props {
-  const earlier = "Add 9 after completing the square.";
-  const current = "Add 5 to both sides. Then add 4 to both sides to complete the square.";
-  return JSON.parse(JSON.stringify(props).replaceAll(earlier, current));
+  return JSON.parse(
+    solverCorrections.reduce(
+      (text, [earlier, current]) => text.replaceAll(earlier, current),
+      JSON.stringify(props),
+    ),
+  );
+}
+
+// Calculator keys, commands and lists stay code.
+const CALCULATOR = /^(?:zero|intersect|LOG|Y=|normalcdf|L[12])$/;
+/** Show the plain notation between backticks, such as `sin theta = y/r`, as math. */
+export function withMath(markdown: string) {
+  return markdown.replace(/`([^`\n]+)`/g, (code, text: string) => {
+    if (CALCULATOR.test(text)) return code;
+    if (/^\$[\d,.]+$/.test(text)) return "\\" + text;
+    const names = text
+      .replace(/([a-z])-bar\b/g, "\\bar{$1}")
+      .replace(/([pq])-hat\b/g, "\\hat{$1}")
+      .replace(/\blogb/g, "log_b")
+      .replace(/\bsum\(/g, "\\sum(")
+      .replace(/\bdeg\b/g, "\\deg")
+      .replace(/\b(Arcsin|Arccos|Arctan|Sin|Cos|Tan)(?:\^-1)?(?![a-z])/g, (name) => {
+        const [word, inverse] = name.split("^");
+        return "\\operatorname{" + word + "}" + (inverse ? "^{-1}" : "");
+      })
+      .replace(/(\d ?)?(mu|sigma)\b/g, "$1\\$2 ")
+      .replace(/\b(opp|adj|hyp|period|frequency)\b/g, "\\text{$1}")
+      .replace(/\binfinity\b/g, "\\infty")
+      .replace(/->/g, "\\to ")
+      .replace(/([a-z])([12])(?=[a-z/= )]|$)/g, "$1_$2")
+      .replace(/\bT(0|a)\b/g, "T_$1")
+      .replace(/^\{(.*)\}$/, "\\{$1\\}")
+      .replace(/°/g, "^\\circ ");
+    // In Lesson 9.7, a capital letter names the function with the restricted domain.
+    const tex = plainTex(names).replace(
+      /(?<=operatorname\{)\\([sct])(in|os|an) (?=\})/g,
+      (_, first: string, rest: string) => first.toUpperCase() + rest,
+    );
+    return "$" + tex.trim() + "$";
+  });
 }

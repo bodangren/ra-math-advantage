@@ -219,7 +219,7 @@ export const seedLesson9_2 = internalMutation({
                 questions: [
                   {
                     question: "For terminal side through (-6, 4), what is tan theta?",
-                    options: ["4/(-6)", "-3/2", "-2/3"],
+                    options: ["2/3", "-3/2", "-2/3"],
                     correctIndex: 2,
                   },
                 ],

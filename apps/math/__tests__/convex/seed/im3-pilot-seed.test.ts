@@ -106,7 +106,7 @@ describe("IM3 lesson 1.1 pilot seed", () => {
       "f(x) = x^2 (base parabola)",
       "g(x) = 2x^2",
       "Vertex remains at (0, 0)",
-      "Points are twice as far from vertex",
+      "Each point is twice as far from the x-axis",
       "Parabola is narrower",
     ]);
   });
@@ -138,7 +138,7 @@ describe("IM3 lesson 1.1 pilot seed", () => {
       "f(3) = 3^2 + 3(3) - 4 = 14",
       "Average rate of change = [f(3) - f(1)] / (3 - 1)",
       "= (14 - 0) / 2 = 7",
-      "The function increases by 7 units per unit increase in x",
+      "The function increases by an average of 7 units per unit increase in x",
     ]);
   });
 
@@ -152,7 +152,7 @@ describe("IM3 lesson 1.1 pilot seed", () => {
       "f(5) = 28, f(2) = 7",
       "Average rate of change = [28 - 7] / [5 - 2]",
       "= 21 / 3 = 7",
-      "The function increases by 7 units for each unit of x",
+      "The function increases by an average of 7 units for each unit of x",
     ]);
   });
 

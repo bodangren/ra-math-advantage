@@ -1026,7 +1026,7 @@ export const seedLesson2 = internalMutation({
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 3: Estimate Roots from a Graph\n\nWhen the intercepts aren't integers, we estimate from the graph.\n\nFor $x^2 - 2x - 3 = 0$, the graph shows intercepts at approximately $x = -1$ and $x = 3$.",
+                "## Example 3: Estimate Roots from a Graph\n\nRead the intercepts from the graph. Then substitute to see if they are exact.\n\nFor $x^2 - 2x - 3 = 0$, the graph shows intercepts at $x = -1$ and $x = 3$. Both numbers make the equation true.",
             },
           },
           {

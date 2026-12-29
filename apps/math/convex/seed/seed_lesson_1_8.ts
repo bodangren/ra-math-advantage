@@ -231,7 +231,7 @@ export const seedLesson8 = internalMutation({
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 4: Real-World — Revenue Model\n\nA company's revenue is modeled by:\n$$R = -0.1x^2 + 4x$$\n\nTo determine the price for which the company earns $4.2 million, solve the system:\n$$R = -0.1x^2 + 4x$$ $$R = 42$$ (in millions)\n\n**Step 1**: Set equal:\n$$-0.1x^2 + 4x = 42$$\n\n**Step 2**: Rearrange:\n$$-0.1x^2 + 4x - 42 = 0$$\n\n**Step 3**: Multiply by -10:\n$$x^2 - 40x + 420 = 0$$\n\n**Step 4**: Calculate discriminant:\n$$D = (-40)^2 - 4(1)(420) = 1600 - 1680 = -80$$\n\n**Since $D < 0$**, there are **no real solutions**.\n\nThe graphs do not intersect, so the company cannot earn exactly $4.2 million at any price point.",
+                "## Example 4: Real-World — Revenue Model\n\nA company's revenue is modeled by:\n$$R = -0.1x^2 + 4x$$\n\nTo determine the price for which the company earns $4.2 million, solve the system:\n$$R = -0.1x^2 + 4x$$ $$R = 42$$ (in hundreds of thousands of dollars)\n\n**Step 1**: Set equal:\n$$-0.1x^2 + 4x = 42$$\n\n**Step 2**: Rearrange:\n$$-0.1x^2 + 4x - 42 = 0$$\n\n**Step 3**: Multiply by -10:\n$$x^2 - 40x + 420 = 0$$\n\n**Step 4**: Calculate discriminant:\n$$D = (-40)^2 - 4(1)(420) = 1600 - 1680 = -80$$\n\n**Since $D < 0$**, there are **no real solutions**.\n\nThe graphs do not intersect, so the company cannot earn exactly $4.2 million at any price point.",
             },
           },
           {

@@ -262,7 +262,7 @@ export const seedLesson9_1 = internalMutation({
                 questions: [
                   {
                     question: "What is -100° in radians?",
-                    options: ["-5π/9", "-10π/18", "-π/2"],
+                    options: ["-5π/9", "-10π/9", "-π/2"],
                     correctIndex: 0,
                   },
                 ],

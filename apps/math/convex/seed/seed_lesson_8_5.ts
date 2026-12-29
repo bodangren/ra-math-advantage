@@ -83,7 +83,7 @@ export const seedLesson8_5 = internalMutation({
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Key Terms\n\n- **inferential statistics**: using sample data to make statements about a population\n- **sampling error**: the random variation between samples of the same population\n- **standard error of the mean**: `sigma_x = sigma / sqrt(n)`\n- **confidence interval**: an interval estimate for a population parameter\n- **maximum error of the estimate**: `E = z * s / sqrt(n)`\n- **population proportion**: the proportion of the population with a given characteristic",
+                "## Key Terms\n\n- **inferential statistics**: using sample data to make statements about a population\n- **sampling error**: the random variation between samples of the same population\n- **standard error of the mean**: $\\sigma_{\\bar{x}}=\\frac{\\sigma}{\\sqrt{n}}$\n- **confidence interval**: an interval estimate for a population parameter\n- **maximum error of the estimate**: `E = z * s / sqrt(n)`\n- **population proportion**: the proportion of the population with a given characteristic",
             },
           },
         ],
@@ -99,7 +99,7 @@ export const seedLesson8_5 = internalMutation({
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Estimating the Population Mean\n\nUsing sample data to make statements about a population is called **inferential statistics**.\n\n**Sampling error** is the random variation between samples of the same population. As sample size increases, sampling error decreases.\n\nThe standard error of the mean is:\n\n`sigma_x = sigma / sqrt(n)`\n\nThe maximum error of the estimate is:\n\n`E = z * s / sqrt(n)`\n\nCommon confidence levels:\n\n- `90%`: `z = 1.645`\n- `95%`: `z = 1.960`\n- `99%`: `z = 2.576`\n\n### Key Concept: Estimating the Population Mean\n\n1. Find the sample mean `x-bar`\n2. Choose the confidence level\n3. Find the maximum error `E`\n4. Use the interval `(x-bar - E, x-bar + E)`",
+                "## Estimating the Population Mean\n\nUsing sample data to make statements about a population is called **inferential statistics**.\n\n**Sampling error** is the random variation between samples of the same population. As sample size increases, sampling error decreases.\n\nThe standard error of the mean is:\n\n$\\sigma_{\\bar{x}}=\\frac{\\sigma}{\\sqrt{n}}$\n\nThe maximum error of the estimate is:\n\n`E = z * s / sqrt(n)`\n\nCommon confidence levels:\n\n- `90%`: `z = 1.645`\n- `95%`: `z = 1.960`\n- `99%`: `z = 2.576`\n\n### Key Concept: Estimating the Population Mean\n\n1. Find the sample mean `x-bar`\n2. Choose the confidence level\n3. Find the maximum error `E`\n4. Use the interval `(x-bar - E, x-bar + E)`",
             },
           },
         ],

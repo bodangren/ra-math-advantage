@@ -17,7 +17,7 @@ A radar antenna rotates so that its beam angle $\theta$ satisfies $2\cos(\theta)
 - **Trigonometric equation**: An equation containing one or more trigonometric functions of a variable, such as $2\sin(x) = \sqrt{3}$.
 - **General solution**: A formula capturing every solution, typically using $+$ $2k\pi$ (for sin/cos) or $+$ $k\pi$ (for tan) where $k$ is any integer.
 - **Sign chart**: A number line with solutions marked as boundary points, intervals labeled positive or negative to determine where an inequality holds.
-- **$\sin^n x$**: Shorthand notation meaning $(\sin x)^n$ — for example, $\sin^2 x = (\sin x)^2$.
+- **$\sin^n x$**: For a positive integer $n$, shorthand notation meaning $(\sin x)^n$ — for example, $\sin^2 x = (\sin x)^2$. The notation $\sin^{-1} x$ means the inverse sine, not $1/\sin x$.
 
 ## Learn
 

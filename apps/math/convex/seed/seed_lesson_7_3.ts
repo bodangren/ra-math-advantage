@@ -95,7 +95,7 @@ export const seedLesson7_3 = internalMutation({
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Key Terms\n\n- **Reciprocal function**: A function of the form `f(x) = n / b(x)` where `n` is a real number and `b(x)` is a linear expression.\n- **Vertical asymptote**: A vertical line that the graph approaches but never crosses.\n- **Horizontal asymptote**: A horizontal line that the graph approaches but never reaches.\n- **Hyperbola**: The curved graph of a reciprocal function.\n- **Excluded values**: Values of `x` that make the denominator zero.",
+                "## Key Terms\n\n- **Reciprocal function**: A function of the form `f(x) = n / b(x)` where `n` is a real number and `b(x)` is a linear expression.\n- **Vertical asymptote**: A vertical line that the graph approaches but never crosses.\n- **Horizontal asymptote**: A horizontal line that the graph approaches as $x$ goes to positive or negative infinity.\n- **Hyperbola**: The curved graph of a reciprocal function.\n- **Excluded values**: Values of `x` that make the denominator zero.",
             },
           },
         ],

@@ -17,7 +17,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Vocabulary\n\n- **Exponential function** — A function of the form $y = ab^x$, where $a \\ne 0$, $b > 0$, and $b \\ne 1$.\n- **Exponential growth** — A situation modeled by an exponential function with base $b > 1$, where values increase over time.\n- **Exponential decay** — A situation modeled by an exponential function with base $0 < b < 1$, where values decrease over time.\n- **Half-life** — The time required for a quantity to decrease to half its initial value.\n- **Asymptote** — A line that a graph approaches but never touches; for basic exponential functions, the horizontal asymptote is $y = 0$.\n- **Common ratio** — The constant factor by which each term in an exponential sequence is multiplied to get the next term.\n- **Initial value** — The value of $y$ when $x = 0$, represented by the parameter $a$ in $y = ab^x$.",
+                "## Vocabulary\n\n- **Exponential function** — A function of the form $y = ab^x$, where $a \\ne 0$, $b > 0$, and $b \\ne 1$.\n- **Exponential growth** — A situation modeled by an exponential function with $a > 0$ and base $b > 1$, where values increase over time.\n- **Exponential decay** — A situation modeled by an exponential function with $a > 0$ and base $0 < b < 1$, where values decrease over time.\n- **Half-life** — The time required for a quantity to decrease to half its initial value.\n- **Asymptote** — A line that a graph approaches but never touches; for basic exponential functions, the horizontal asymptote is $y = 0$.\n- **Common ratio** — The constant factor by which each term in an exponential sequence is multiplied to get the next term.\n- **Initial value** — The value of $y$ when $x = 0$, represented by the parameter $a$ in $y = ab^x$.",
             },
           },
         ],
@@ -49,7 +49,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Learn: Key Features of Exponential Functions\n\nExponential functions have a distinctive shape and predictable properties that make them useful for modeling growth and decay.\n\n### Key Concept: Exponential Function Features\n\n- The graph passes through $(0, a)$, so the $y$-intercept is the initial value $a$.\n- The domain is all real numbers: $(-\\infty, \\infty)$.\n- The range depends on the sign of $a$: if $a > 0$, range is $(0, \\infty)$; if $a < 0$, range is $(-\\infty, 0)$.\n- The horizontal asymptote is $y = 0$ unless the function is shifted vertically.\n- For $b > 1$, the function shows growth; for $0 < b < 1$, it shows decay.",
+                "## Learn: Key Features of Exponential Functions\n\nExponential functions have a distinctive shape and predictable properties that make them useful for modeling growth and decay.\n\n### Key Concept: Exponential Function Features\n\n- The graph passes through $(0, a)$, so the $y$-intercept is the initial value $a$.\n- The domain is all real numbers: $(-\\infty, \\infty)$.\n- The range depends on the sign of $a$: if $a > 0$, range is $(0, \\infty)$; if $a < 0$, range is $(-\\infty, 0)$.\n- The horizontal asymptote is $y = 0$ unless the function is shifted vertically.\n- For $a > 0$, the function shows growth if $b > 1$ and decay if $0 < b < 1$.",
             },
           },
         ],
@@ -355,7 +355,7 @@ export const lessonsData = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Examples 4–6 — Apply Compound Interest and Exponential Models\n\nSolve multi-step financial and population problems using the compound-interest formula or exponential growth/decay models.\n\n### Step 1: Choose the Correct Formula\n\nFor compound interest:\n$$\nA = P\\left(1 + \\frac{r}{n}\\right)^{nt}\n$$\n\nFor continuous exponential growth or decay:\n$$\ny = ab^x \\quad \\text{or} \\quad y = a(1 + r)^t\n$$\n\n### Step 2: Substitute Known Values\n\nIdentify $P$, $r$, $n$, and $t$ from the problem statement. Watch for whether the rate is given as a percent or decimal.\n\n### Step 3: Solve and Interpret\n\nEvaluate the expression to find the account balance, population, or remaining value. Round as directed by the problem context.",
+                "## Examples 4–6 — Apply Compound Interest and Exponential Models\n\nSolve multi-step financial and population problems using the compound-interest formula or exponential growth/decay models.\n\n### Step 1: Choose the Correct Formula\n\nFor compound interest:\n$$\nA = P\\left(1 + \\frac{r}{n}\\right)^{nt}\n$$\n\nFor exponential growth or decay by a fixed percent each time period (use a negative $r$ for decay):\n$$\ny = ab^x \\quad \\text{or} \\quad y = a(1 + r)^t\n$$\n\n### Step 2: Substitute Known Values\n\nIdentify $P$, $r$, $n$, and $t$ from the problem statement. Watch for whether the rate is given as a percent or decimal.\n\n### Step 3: Solve and Interpret\n\nEvaluate the expression to find the account balance, population, or remaining value. Round as directed by the problem context.",
             },
           },
         ],

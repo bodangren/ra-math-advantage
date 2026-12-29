@@ -82,7 +82,7 @@ export const seedLesson3_10 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "- **Trigonometric equation**: An equation containing one or more trigonometric functions of a variable, such as $2\\sin(x) = \\sqrt{3}$.\n- **General solution**: A formula capturing every solution, typically using $+$ $2k\\pi$ (for sin/cos) or $+$ $k\\pi$ (for tan) where $k$ is any integer.\n- **Sign chart**: A number line with solutions marked as boundary points, intervals labeled positive or negative to determine where an inequality holds.\n- **$\\sin^n x$**: Shorthand notation meaning $(\\sin x)^n$ — for example, $\\sin^2 x = (\\sin x)^2$.",
+                "- **Trigonometric equation**: An equation containing one or more trigonometric functions of a variable, such as $2\\sin(x) = \\sqrt{3}$.\n- **General solution**: A formula capturing every solution, typically using $+$ $2k\\pi$ (for sin/cos) or $+$ $k\\pi$ (for tan) where $k$ is any integer.\n- **Sign chart**: A number line with solutions marked as boundary points, intervals labeled positive or negative to determine where an inequality holds.\n- **$\\sin^n x$**: For a positive integer $n$, shorthand notation meaning $(\\sin x)^n$ — for example, $\\sin^2 x = (\\sin x)^2$. The notation $\\sin^{-1} x$ means the inverse sine, not $1/\\sin x$.",
             },
           },
         ],

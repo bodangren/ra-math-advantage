@@ -176,7 +176,7 @@ export const seedLesson4_5 = internalMutation({
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 2 — Simplify Expressions with the Quotient Property\n\n### a. $\\sqrt[3]{\\frac{24a^6}{125}}$\n\n$= \\frac{\\sqrt[3]{24a^6}}{\\sqrt[3]{125}}$\n\n$= \\frac{\\sqrt[3]{2^3 \\cdot 3 \\cdot (a^2)^3}}{\\sqrt[3]{5^3}}$\n\n$= \\frac{2a^2\\sqrt[3]{3}}{5}$\n\n### b. $\\sqrt[4]{\\frac{80y^{14}}{256z^4}}$\n\n$= \\frac{\\sqrt[4]{80y^{14}}}{\\sqrt[4]{256z^4}}$\n\nFactor into fourth powers and simplify:\n\n$= \\frac{|y^3|\\sqrt[4]{5y^2}}{2z}$",
+                "## Example 2 — Simplify Expressions with the Quotient Property\n\n### a. $\\sqrt[3]{\\frac{24a^6}{125}}$\n\n$= \\frac{\\sqrt[3]{24a^6}}{\\sqrt[3]{125}}$\n\n$= \\frac{\\sqrt[3]{2^3 \\cdot 3 \\cdot (a^2)^3}}{\\sqrt[3]{5^3}}$\n\n$= \\frac{2a^2\\sqrt[3]{3}}{5}$\n\n### b. $\\sqrt[4]{\\frac{80y^{14}}{256z^4}}$\n\n$= \\frac{\\sqrt[4]{80y^{14}}}{\\sqrt[4]{256z^4}}$\n\nFactor into fourth powers and simplify:\n\n$= \\frac{|y^3|\\sqrt[4]{5y^2}}{2|z|}$",
             },
           },
           {
@@ -272,7 +272,7 @@ export const seedLesson4_5 = internalMutation({
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 4 — Multiply Radicals\n\nSimplify: $4\\sqrt[5]{-10x^2y^6} \\cdot 3\\sqrt[5]{16x^4y^4}$\n\nMultiply coefficients and radicands:\n\n$= 12\\sqrt[5]{(-10x^2y^6)(16x^4y^4)}$\n\nFactor and simplify:\n\n$= 12\\sqrt[5]{-1 \\cdot 2^5 \\cdot 5 \\cdot x^5 \\cdot x \\cdot y^{10}}$\n\n$= 12(-1)xy^2\\sqrt[5]{5x}$",
+                "## Example 4 — Multiply Radicals\n\nSimplify: $4\\sqrt[5]{-10x^2y^6} \\cdot 3\\sqrt[5]{16x^4y^4}$\n\nMultiply coefficients and radicands:\n\n$= 12\\sqrt[5]{(-10x^2y^6)(16x^4y^4)}$\n\nFactor and simplify:\n\n$= 12\\sqrt[5]{-1 \\cdot 2^5 \\cdot 5 \\cdot x^5 \\cdot x \\cdot y^{10}}$\n\n$= 12(-1)(2)xy^2\\sqrt[5]{5x} = -24xy^2\\sqrt[5]{5x}$",
             },
           },
           {
@@ -290,10 +290,10 @@ export const seedLesson4_5 = internalMutation({
                   },
                   {
                     expression: "12*fifthroot(-1 * 2^5 * 5 * x^5 * x * y^10)",
-                    explanation: "Factor into powers of 5",
+                    explanation: "Factor into fifth powers",
                   },
                   {
-                    expression: "12(-1)xy^2*fifthroot(5x)",
+                    expression: "12(-1)(2)xy^2*fifthroot(5x) = -24xy^2*fifthroot(5x)",
                     explanation: "Take fifth roots of perfect fifth powers",
                   },
                 ],

@@ -14,7 +14,7 @@ Consider the polynomial $f(x) = -2x^5 + 3x^3 - x + 6$. What is the highest power
 
 ### Section: text
 
-- **Polynomial function**: Any function equivalent to $p(x) = a_n x^n + a_{n-1}x^{n-1} + \cdots + a_1 x + a_0$, where $n$ is a positive integer, each $a_i$ is a real number, and $a_n \neq 0$.
+- **Polynomial function**: Any function equivalent to $p(x) = a_n x^n + a_{n-1}x^{n-1} + \cdots + a_1 x + a_0$, where $n$ is a nonnegative integer, each $a_i$ is a real number, and $a_n \neq 0$.
 - **Degree**: The highest power of $x$ with a nonzero coefficient.
 - **Leading coefficient (LC)**: The coefficient $a_n$ of the highest-degree term.
 - **Leading term**: The term $a_n x^n$ — determines the polynomial's end behavior.

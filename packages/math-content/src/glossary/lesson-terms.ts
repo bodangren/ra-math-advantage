@@ -160,7 +160,7 @@ const vocabulary: [
     "precalc-polynomial-function",
     "Polynomial function",
     "多项式函数",
-    "Any function equivalent to $p(x) = a_n x^n + a_{n-1}x^{n-1} + \\cdots + a_1 x + a_0$, where $n$ is a positive integer, each $a_i$ is a real number, and $a_n \\neq 0$.",
+    "Any function equivalent to $p(x) = a_n x^n + a_{n-1}x^{n-1} + \\cdots + a_1 x + a_0$, where $n$ is a nonnegative integer, each $a_i$ is a real number, and $a_n \\neq 0$.",
     ["1.4"],
   ],
   [
@@ -1248,7 +1248,7 @@ const vocabulary: [
     "precalc-sin-x",
     "sinⁿ x",
     "正弦的幂",
-    "Shorthand notation meaning $(\\sin x)^n$ — for example, $\\sin^2 x = (\\sin x)^2$.",
+    "For a positive integer $n$, shorthand notation meaning $(\\sin x)^n$ — for example, $\\sin^2 x = (\\sin x)^2$. The notation $\\sin^{-1} x$ means the inverse sine, not $1/\\sin x$.",
     ["3.10"],
   ],
   [
@@ -4200,7 +4200,7 @@ const vocabulary: [
     "im1-exponential-growth",
     "Exponential growth",
     "指数增长",
-    "A situation modeled by an exponential function with base [ b > 1 ], where values increase over time.",
+    "A situation modeled by an exponential function with $a > 0$ and base $b > 1$, where values increase over time.",
     ["8.1"],
   ],
   [
@@ -4208,7 +4208,7 @@ const vocabulary: [
     "im1-exponential-decay",
     "Exponential decay",
     "指数衰减",
-    "A situation modeled by an exponential function with base [ 0 < b < 1 ], where values decrease over time.",
+    "A situation modeled by an exponential function with $a > 0$ and base $0 < b < 1$, where values decrease over time.",
     ["8.1"],
   ],
   [
@@ -5066,7 +5066,7 @@ const vocabulary: [
     "im1-prism",
     "Prism",
     "棱柱",
-    "A polyhedron with two parallel congruent bases and rectangular lateral faces.",
+    "A polyhedron with two parallel congruent bases and parallelogram lateral faces. In a right prism, the lateral faces are rectangles.",
     ["11.5", "11.6"],
   ],
   [
@@ -8332,7 +8332,7 @@ const vocabulary: [
     "im2-nth-root",
     "nth Root",
     "方根",
-    "A number that when raised to the [n]th power gives the original number: $\\sqrt[n]{a} = b$ means [b^n = a].",
+    "If $b^n = a$, then $b$ is an $n$th root of $a$. The symbol $\\sqrt[n]{a}$ names the principal root. For an even $n$, this root is not negative.",
     ["10.4"],
   ],
   [

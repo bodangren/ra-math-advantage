@@ -315,7 +315,7 @@ export const seedLesson2_2 = internalMutation({
                   { expression: "For 2015, x = 15", explanation: "Convert year to x-value" },
                   {
                     expression: "y ≈ 3523 million = $3.523 billion",
-                    explanation: "Evaluate model",
+                    explanation: "Evaluate the model with the unrounded coefficients",
                   },
                 ],
               },

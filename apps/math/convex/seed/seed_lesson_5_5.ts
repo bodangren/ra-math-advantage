@@ -215,8 +215,8 @@ export const seedLesson5_5 = internalMutation({
                     explanation: "Evaluate model at x = 10",
                   },
                   {
-                    expression: "After 42 years: y ≈ 0.655(1.317)^42 ≈ 70,116 shops",
-                    explanation: "Evaluate model at x = 42",
+                    expression: "After 42 years: y ≈ 70,116 shops",
+                    explanation: "Evaluate the unrounded model at x = 42",
                   },
                 ],
               },

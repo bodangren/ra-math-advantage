@@ -93,7 +93,13 @@ b) $h(x) = (4/3)^{2x}$
 
 **Problem 3:** Which of the following is an exponential decay function?
 
-(A) $k(x) = (4/3)^{2x}$ \quad (B) $k(x) = 4^{-2x+3}$ \quad (C) $k(x) = (1/2)^{4x-3}$ \quad (D) Both B and C
+(A) $k(x) = (4/3)^{2x}$
+
+(B) $k(x) = 4^{-2x+3}$
+
+(C) $k(x) = (1/2)^{4x-3}$
+
+(D) Both B and C
 
 **Problem 4:** Sketch the graph of an exponential function where $\lim_{x \to \infty} f(x) = -\infty$ and $\lim_{x \to -\infty} f(x) = 0$. Write a possible equation.
 
