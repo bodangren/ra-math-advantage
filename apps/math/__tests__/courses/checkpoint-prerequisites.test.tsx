@@ -55,6 +55,21 @@ function lesson(
 }
 
 it.each([
+  ["im1", "1.1"],
+  ["im2", "1.3"],
+  ["im2", "7.2"],
+] as const)("describes the prompt and answer format in %s %s", async (course, number) => {
+  const { page, lessonSlug } = lesson(course, number);
+  render(await page());
+  const { prompt } = checkpoint(course, lessonSlug);
+  const format = "Enter the value without units. Use / for fractions.";
+  expect(screen.getByText(format)).toBeVisible();
+  expect(screen.getByRole("textbox", { name: "Your answer" })).toHaveAccessibleDescription(
+    `${prompt} ${format}`,
+  );
+});
+
+it.each([
   ["im1", "1.5", "3", 4, 10],
   ["im1", "2.3", "10", 15, 17],
   ["im1", "3.2", "4", 4, 32],
