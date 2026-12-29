@@ -789,7 +789,10 @@
         "939": {
           "title": "Transform several input vectors with one matrix",
           "parts": {
-            "basis": "Read the images of the two basis vectors as columns",
+            "firstX": "Read the images of the two basis vectors as columns",
+            "firstY": "Read the images of the two basis vectors as columns",
+            "secondX": "Read the images of the two basis vectors as columns",
+            "secondY": "Read the images of the two basis vectors as columns",
             "x": "Pair one row with the requested column",
             "y": "Pair one row with the requested column",
             "origin": "Multiply each vector component by zero",
@@ -36367,7 +36370,7 @@
           "First lesson": "APPC.4.12",
           "Skill": "Apply linear transformations using matrices",
           "Proposed decision": "Check method or prior skill",
-          "Diagnostic check": "Apply the matrix to a basis vector and then to a new point.",
+          "Diagnostic check": "Apply the matrix to both basis vectors, a new point and the origin.",
           "Reason or limit": "A fixed two-by-two action does not establish general dimension checking.",
           "Required operation rows": "",
           "Cross-course credit check": "",
@@ -107231,6 +107234,14 @@
         // Earlier matrices had a zero in the lower right. The first inverse entry was always zero.
         const { det, area, upperLeft, ...otherEntries } = db.apPractice[938].parts;
         const originalMatrix = { det, area, first: upperLeft, ...otherEntries };
+        const images = db.apPractice[939].parts;
+        const originalImages = {
+          basis: images.secondX,
+          x: images.x,
+          y: images.y,
+          origin: images.origin,
+          linear: images.linear,
+        };
         const conics = db.apPractice[932];
         const parabolaParts = { ...conics.parts, k: conics.vertexHeight };
         const text = studentRows($("#transfer-evidence").value, message);
@@ -107265,6 +107276,7 @@
           if (task?.listParts && max === "3" && listTurn) layout = task.listParts;
           const missed = errors === "-" ? [] : (errors?.split(",") ?? []);
           if (id === "938" && missed.includes("first")) layout = originalMatrix;
+          if (id === "939" && max === "5") layout = originalImages;
           const parts = layout ? Object.keys(layout) : [];
           const positions = parts.filter((part) => missed.includes(part));
           const time = Date.parse(at);

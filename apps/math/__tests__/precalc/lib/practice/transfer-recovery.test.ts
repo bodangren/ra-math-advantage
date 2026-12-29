@@ -128,7 +128,7 @@ it("routes all scored parts to a specific earlier step, retry and return with on
       expect(recoveryChecks(row, ["unrelated"])).toEqual([]);
     }
   }
-  expect(count).toBe(6588);
+  expect(count).toBe(6624);
   // Tangent graphs, inverse compositions and polynomial products reuse checks with new returns.
   expect(returns.size).toBe(360);
 });
@@ -740,7 +740,10 @@ it("matches the teacher report to every scored part and its actual earlier quest
     [938, "third", 938],
     [938, "last", 938],
     [938, "singular", 938],
-    [939, "basis", 939],
+    [939, "firstX", 939],
+    [939, "firstY", 939],
+    [939, "secondX", 939],
+    [939, "secondY", 939],
     [939, "x", 937],
     [939, "y", 937],
     [939, "origin", 935],

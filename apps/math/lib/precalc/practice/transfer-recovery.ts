@@ -578,7 +578,7 @@ export function firstStepAdvice(row: number, missed: string[], attempt = 1): str
     if (advice.length) return "Check the original determinant first. " + advice.join(" ");
   }
   if (row === 939 && has("origin") && has("linear"))
-    return "Check the image of zero first. Apply the shift to that image. A linear map must send zero to zero.";
+    return "Check the image of zero first. Does the rule add a fixed shift or the input vector? A linear map must send zero to zero.";
   if (row === 941 && has("steady") && (has("enter") || has("leave")))
     return "Check both transfer percentages first. Use the starting tank for each column. At steady state, the same volume moves in each direction.";
   if (row === 967) {

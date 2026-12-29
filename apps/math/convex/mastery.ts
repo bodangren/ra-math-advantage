@@ -128,6 +128,7 @@ async function studentHistory(ctx: QueryCtx, studentId: Id<"profiles">) {
     919: "x",
     925: "r1",
     938: "upperLeft",
+    939: "firstX",
   };
   for (const { activityId, stableActivityId } of checks.filter(
     (row) => row.attemptOrdinal === CHECK_ATTEMPTS,
