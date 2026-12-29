@@ -48,6 +48,24 @@ it("shows each complete pair and closes the image only after the last vertex", (
   expect(plot.querySelector("polygon")).toBeNull();
 });
 
+it("draws the two absolute value rays from the entered rules", () => {
+  const { plot, enter } = draw("math.us-hs.skill.graph-an-absolute-value-function-as-two-rays");
+  expect(plot.querySelectorAll("line")).toHaveLength(0);
+  enter(0, "2");
+  enter(1, "-2");
+  expect(plot.querySelectorAll("line")).toHaveLength(1);
+  enter(2, "-2");
+  enter(3, "10");
+  const [left, right] = plot.querySelectorAll("line");
+  expect(left.getAttribute("y1")).toBe(right.getAttribute("y1"));
+  expect(plot.getAttribute("aria-label")).toContain("3, 4");
+  expect(plot.getAttribute("aria-label")).toContain("2, 6");
+  expect(plot.getAttribute("aria-label")).toContain("4, 6");
+  enter(3, "7");
+  expect(left.getAttribute("y1")).not.toBe(right.getAttribute("y1"));
+  expect(plot.getAttribute("aria-label")).toContain("3, 1");
+});
+
 it("shows separate steps and waits for the student's endpoint choice", () => {
   const { plot, enter } = draw(steps);
   expect(plot.querySelectorAll("line")).toHaveLength(0);

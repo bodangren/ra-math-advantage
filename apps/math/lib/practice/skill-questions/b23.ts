@@ -1737,7 +1737,19 @@ const absoluteAsRays = rotate((i) => {
         "All real numbers",
       ),
     ],
-    "On the right side, the number between the bars is positive, so remove the bars. On the left side, use the opposite of the number between the bars. Then simplify each rule.",
+    `For x ≥ ${num(h)}, the expression inside the bars is zero or positive. For x < ${num(h)}, use the opposite expression. Then simplify each rule.`,
+    {
+      kind: "rays",
+      description: "The graph shows the two rays from your rules.",
+      inputStart: 0,
+      pieces: { middle: h },
+      points: [
+        [h, 0],
+        [h, 0],
+        [h - 1, 0],
+        [h + 1, 0],
+      ],
+    },
   );
 });
 
