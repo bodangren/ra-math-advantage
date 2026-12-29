@@ -47,7 +47,7 @@ The chain is: question → question type → skill → objective → mastery →
 
 ## Acceptance: student scenarios
 
-These scenarios are the main acceptance tests. Each one runs through the real server functions. Scenarios 1 to 10 fail in the app today, but the IM3 part of scenario 6 passes. Scenario 11 fails when links are approved. The tests are in `apps/math/__tests__/mastery/`.
+The [student scenarios](../../../apps/math/__tests__/mastery/) run through the server functions. See the [current results and open checks](./plan.md#verification-and-open-decisions). The initial failures are in the [engineering review](../../reports/mastery-advantage-engineering-review-2026-12-28.md).
 
 | No. | Scenario | Required result |
 | --- | --- | --- |
@@ -62,7 +62,7 @@ These scenarios are the main acceptance tests. Each one runs through the real se
 | 9 | A student cannot factor and fails 7a. | The queue offers factoring, then a new 7a question. |
 | 10 | A student proves a skill in IM3 and starts AP Precalculus. | AP Precalculus shows the evidence with its date. |
 | 11 | A student returns after 80 days without practice. | Proven skills need a short review. They do not block the course. |
-| 12 | A student answers with help, or corrects the same question at once. | No independent evidence is recorded. This works for Guided work and immediate corrections in IM3 today and must continue. An answer that reports a hint still makes a review and a "struggling" student. |
+| 12 | A student answers with help, or corrects the same question at once. | The app records no independent evidence for Guided work, an answer with help or an immediate correction. The first independent answer keeps its original result. |
 
 ## Limits
 

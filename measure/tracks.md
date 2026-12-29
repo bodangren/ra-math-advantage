@@ -1,6 +1,9 @@
 # Project Tracks
 
 - [~] **Track: Mastery Advantage Foundation** — **IN PROGRESS** (2026-12-28)
+   In the class closure test, all 463 objectives stayed in both reports after each of the four courses closed. The parent report reads one history for all courses. The teacher can follow a lesson standard to the lesson and its objectives.
+   Daily Practice version 8 revises 211 forms. IM3 6.4 requires the two conversions before accepting calculator values. AP shows current reviews in Daily Practice. Earlier lesson exercises stay available.
+   In local Chrome at 390 pixels, all four completed courses showed the same objectives and blocked new answers. Check the [remaining school requirements](./tracks/mastery-advantage-foundation_20261228/plan.md#verification-and-open-decisions).
    The IM3 update accepts the earlier labels in 6.2 and 6.4. The IM1 update keeps teacher changes. Chrome checked the revised IM1 14.7 and AP 3.8 lessons at 390 pixels.
    IM1 14.7 shows five coordinate proofs and the map calculation. IM2 4.1 specifies the shared angle. IM3 6.2 to 6.4 accept equivalent steps. AP 3.8 identifies the tangent branch. AP 3.15 keeps the required interval out of the answer prompt.
    Daily Practice shows a worked example after a missed earlier-course question without a lesson in this course. This covers 325 skills.
@@ -12,7 +15,7 @@
    The [teacher review](./tracks/mastery-advantage-foundation_20261228/proposed-links/current-sample.md) includes 40 required links and four choices of method. The 2,074 prerequisite links need a curriculum decision.
    IM3 has 476 Independent exercises. Of these, 451 can supply evidence for a specific skill. Written teacher checks give practice only.
    The local school upgrade kept all 14,089 synthetic records on a second run. Chrome confirmed IM3 test recovery. AP 4.12 now tests both basis images.
-   The full run passed 23,058 high school tests. Both IM3 upgrade failures passed after correction. All 4,142 package tests and 45 enabled Chrome checks passed. One Chrome check needed a retry. Six high school tests and three Chrome checks were skipped. The [school checks](./tracks/mastery-advantage-foundation_20261228/plan.md#verification-and-open-decisions) remain open. No release has started.
+   All 1,163 high school test files passed with 23,076 tests and six skips. All 120 affected tests passed after the AP dashboard correction. The final local Chrome run passed 45 tests with retries disabled and skipped three fixtures. Both builds passed. No release has started.
    IM3 6.3 found an IM1 equation gap at question 4. AP 3.1 found an IM1 function gap at question 2. The queue returned to fresh target questions at 16 and 14. Only the target answers increased the objective counts.
    The teacher report shows assigned IM2 lessons 1.5 and 5.8 as practice with Common Core links. The school has 123 IM2 objectives.
    The 180-day IM1 trial reached 145 of 145 objectives with 2,342 answers. It allowed 11 questions per ordinary day through Module 11, then 15. All 36 mastery days allowed 20 questions each.
