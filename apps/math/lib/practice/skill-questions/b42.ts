@@ -1677,13 +1677,19 @@ const blanks = (p: Proof, last: Reason, turn: number, salt: number, i: number, k
   const d = dice(i, salt);
   const rows = allRows(p, last);
   const open = openRows(rows, kit);
-  const chosen = open
-    .map((_, k) => open[(k + turn) % open.length])
-    .slice(0, 3)
-    .sort((a, b) => a - b);
+  // The proof must not give the postulate that the objective names.
+  const asksLast = last !== "definition" && !kit.keepLast;
+  const others = asksLast ? open.slice(0, -1) : open;
+  const chosen = [
+    ...others.map((_, k) => others[(k + turn) % others.length]).slice(0, asksLast ? 2 : 3),
+    ...(asksLast ? [rows.length - 1] : []),
+  ].sort((a, b) => a - b);
   // The definition is always the last reason. Ask for the last statement in these proofs.
   const asStatement = (k: number) =>
-    rows[k][1] === "definition" || (Boolean(rows[k][2]) && (chosen.indexOf(k) + turn) % 2 === 1);
+    rows[k][1] === "definition" ||
+    (Boolean(rows[k][2]) &&
+      (chosen.indexOf(k) + turn) % 2 === 1 &&
+      !(asksLast && k === rows.length - 1));
   const paragraph = (i + turn) % 2 === 1;
   return q(
     `${heading(p)}\n${paragraph ? "Complete the paragraph proof." : "Complete the two-column proof."}\n${rows
@@ -1709,20 +1715,32 @@ const blanks = (p: Proof, last: Reason, turn: number, salt: number, i: number, k
   );
 };
 /** Find and correct one wrong reason. */
-const mistake = (p: Proof, last: Reason, turn: number, salt: number, i: number, kit: Kit) => {
+const mistake = (
+  p: Proof,
+  last: Reason,
+  turn: number,
+  salt: number,
+  i: number,
+  kit: Kit,
+  criterion?: Field,
+) => {
   const d = dice(i, salt);
   const rows = allRows(p, last);
-  const open = openRows(rows, kit);
+  const open = openRows(rows, kit).filter((k) => !criterion || k < rows.length - 1);
   const bad = open[(i + turn) % open.length];
   const reason = rows[bad][1];
   const wrong = wrongReasons(d, reason, kit.pool, kit.finals);
   return q(
-    `${heading(p)}\nA student wrote this proof. Exactly one reason is wrong.\n${rows
-      .map(([s, r], k) => `${k + 1}. ${s} | ${k === bad ? wrong[0] : R[r]}`)
+    `${heading(p)}\nA student wrote this proof. Exactly one reason is wrong.${criterion ? " The last reason is missing." : ""}\n${rows
+      .map(
+        ([s, r], k) =>
+          `${k + 1}. ${s} | ${k === bad ? wrong[0] : criterion && k === rows.length - 1 ? "?" : R[r]}`,
+      )
       .join("\n")}`,
     [
       ["Number of the step with the wrong reason", bad + 1],
       choice("Correct reason for this step", R[reason], ...wrong),
+      ...(criterion ? [criterion] : []),
     ],
     "Read one step at a time. Ask if the reason really makes the statement true in this figure.",
   );
@@ -2175,17 +2193,149 @@ const coordinateSss = (i: number, salt: number) => {
   );
 };
 const SSS = SSS_SAS.filter(([, last]) => last === "sss");
-const SAS = SSS_SAS.filter(([, last]) => last === "sas");
+const MORE_SAS: [Draw, Reason][] = [
+  [
+    ([A, B, C, D, E]) => ({
+      figure: `Segments ${A}${D} and ${B}${C} intersect at ${E}. They make triangles ${A}${E}${B} and ${D}${E}${C}.`,
+      given: [`${E} is the midpoint of ${A}${D}`, `${E} is the midpoint of ${B}${C}`],
+      prove: [A + E + B, D + E + C],
+      rows: [
+        [`${E} is the midpoint of ${A}${D} and of ${B}${C}`, "given"],
+        [
+          `${A}${E} ≅ ${D}${E}`,
+          "midpoint",
+          [`${A}${E} ≅ ${B}${E}`, `${A}${D} ≅ ${B}${C}`, `${A}${B} ≅ ${C}${D}`],
+        ],
+        [
+          `∠${A}${E}${B} ≅ ∠${D}${E}${C}`,
+          "vertical",
+          [
+            `∠${A}${E}${B} ≅ ∠${B}${E}${D}`,
+            `∠${A}${E}${B} ≅ ∠${A}${E}${C}`,
+            `∠${E}${A}${B} ≅ ∠${D}${E}${C}`,
+          ],
+        ],
+        [
+          `${B}${E} ≅ ${C}${E}`,
+          "midpoint",
+          [`${B}${E} ≅ ${D}${E}`, `${A}${E} ≅ ${C}${E}`, `${B}${A} ≅ ${C}${E}`],
+        ],
+      ],
+    }),
+    "sas",
+  ],
+  [
+    ([A, B, C, D]) => ({
+      figure: `Quadrilateral ${A}${B}${C}${D} has diagonal ${A}${C}.`,
+      given: [`${A}${B} ≅ ${C}${D}`, `${A}${B} ∥ ${C}${D}`],
+      prove: [B + A + C, D + C + A],
+      rows: [
+        [`${A}${B} ≅ ${C}${D}`, "given"],
+        [`${A}${B} ∥ ${C}${D}`, "given"],
+        [
+          `∠${B}${A}${C} ≅ ∠${D}${C}${A}`,
+          "alternate",
+          [
+            `∠${B}${A}${C} ≅ ∠${D}${A}${C}`,
+            `∠${B}${A}${C} ≅ ∠${B}${C}${A}`,
+            `∠${A}${B}${C} ≅ ∠${D}${C}${A}`,
+          ],
+        ],
+        [
+          `${A}${C} ≅ ${C}${A}`,
+          "reflexive",
+          [`${A}${C} ≅ ${B}${D}`, `${A}${B} ≅ ${B}${C}`, `${A}${C} ≅ ${C}${D}`],
+        ],
+      ],
+    }),
+    "sas",
+  ],
+  [
+    ([A, B, C, D, E, F]) => ({
+      figure: `Points ${B}, ${E}, ${C} and ${F} are on a line in this order. Triangles ${A}${B}${C} and ${D}${E}${F} are on the same side of this line.`,
+      given: [`${A}${B} ≅ ${D}${E}`, `${A}${B} ∥ ${D}${E}`, `${B}${E} ≅ ${C}${F}`],
+      prove: [A + B + C, D + E + F],
+      rows: [
+        [`${A}${B} ≅ ${D}${E} and ${A}${B} ∥ ${D}${E}`, "given"],
+        [
+          `∠${A}${B}${C} ≅ ∠${D}${E}${F}`,
+          "corresponding",
+          [
+            `∠${A}${B}${C} ≅ ∠${D}${F}${E}`,
+            `∠${A}${C}${B} ≅ ∠${D}${E}${F}`,
+            `∠${B}${A}${C} ≅ ∠${D}${E}${F}`,
+          ],
+        ],
+        [`${B}${E} ≅ ${C}${F}`, "given"],
+        [`${E}${C} ≅ ${E}${C}`, "reflexive"],
+        [
+          `${B}${C} ≅ ${E}${F}`,
+          "addition",
+          [`${B}${C} ≅ ${B}${F}`, `${B}${E} ≅ ${E}${C}`, `${B}${C} ≅ ${D}${E}`],
+        ],
+      ],
+    }),
+    "sas",
+  ],
+  [
+    ([A, B, C, D]) => ({
+      figure: `Quadrilateral ${A}${B}${C}${D} has the diagonals ${A}${C} and ${B}${D}. Triangles ${A}${B}${C} and ${D}${C}${B} overlap.`,
+      given: [`${A}${B} ≅ ${D}${C}`, `∠${A}${B}${C} and ∠${D}${C}${B} are right angles`],
+      prove: [A + B + C, D + C + B],
+      rows: [
+        [`${A}${B} ≅ ${D}${C}`, "given"],
+        [`∠${A}${B}${C} and ∠${D}${C}${B} are right angles`, "given"],
+        [
+          `∠${A}${B}${C} ≅ ∠${D}${C}${B}`,
+          "right",
+          [
+            `∠${B}${A}${C} ≅ ∠${D}${C}${B}`,
+            `∠${A}${B}${C} ≅ ∠${D}${B}${C}`,
+            `∠${A}${C}${B} ≅ ∠${D}${C}${B}`,
+          ],
+        ],
+        [
+          `${B}${C} ≅ ${C}${B}`,
+          "reflexive",
+          [`${B}${C} ≅ ${A}${D}`, `${A}${C} ≅ ${C}${B}`, `${B}${C} ≅ ${D}${C}`],
+        ],
+      ],
+    }),
+    "sas",
+  ],
+  [
+    ([A, B, C, D, E]) => ({
+      figure: `Point ${D} is on segment ${A}${B}, and point ${E} is on segment ${A}${C}. Triangles ${A}${B}${E} and ${A}${C}${D} overlap at ∠${B}${A}${C}.`,
+      given: [`${A}${B} ≅ ${A}${C}`, `${A}${E} ≅ ${A}${D}`],
+      prove: [A + B + E, A + C + D],
+      rows: [
+        [`${A}${B} ≅ ${A}${C}`, "given"],
+        [`${A}${E} ≅ ${A}${D}`, "given"],
+        [
+          `∠${B}${A}${E} ≅ ∠${C}${A}${D}`,
+          "reflexive",
+          [
+            `∠${A}${B}${E} ≅ ∠${C}${A}${D}`,
+            `∠${B}${A}${E} ≅ ∠${A}${D}${C}`,
+            `∠${A}${E}${B} ≅ ∠${C}${A}${D}`,
+          ],
+        ],
+      ],
+    }),
+    "sas",
+  ],
+];
+const SAS = [...SSS_SAS.filter(([, last]) => last === "sas"), ...MORE_SAS];
 const sidesProofs = rotate(
   (i) => blanks(...draw(SSS, i), 0, 53, i, SIDES_KIT),
-  (i) => mistake(...draw(SSS, i + 4), 1, 55, i, SIDES_KIT),
+  (i) => mistake(...draw(SSS, i + 4), 1, 55, i, SIDES_KIT, criterionField("sss", SIDES_KIT.finals)),
   (i) => plan(...draw(SSS, i + 2), 56, i, SIDES_KIT, criterionField("sss", SIDES_KIT.finals)),
   (i) => blanks(...draw(SSS, i + 1), 1, 57, i, SIDES_KIT),
 );
 const includedAngleProofs = rotate(
   (i) => blanks(...draw(SAS, i), 0, 53, i, SIDES_KIT),
   (i) => plan(...draw(SAS, i + 2), 56, i, SIDES_KIT, criterionField("sas", SIDES_KIT.finals)),
-  (i) => mistake(...draw(SAS, i + 4), 1, 55, i, SIDES_KIT),
+  (i) => mistake(...draw(SAS, i + 4), 1, 55, i, SIDES_KIT, criterionField("sas", SIDES_KIT.finals)),
   (i) => blanks(...draw(SAS, i + 1), 1, 57, i, SIDES_KIT),
 );
 

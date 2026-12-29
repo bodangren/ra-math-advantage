@@ -69,7 +69,9 @@ it("does not ask the same numbers with the same answers two times in one skill",
           ? String(+answer.toFixed(4))
           : answer.toLowerCase().replace(/\s/g, ""),
       );
-      const key = JSON.stringify([given.length > 2 ? given : prompt, chart, answers.sort()]);
+      // The numbers of a proof only count its steps.
+      const isData = given.length > 2 && !prompt.includes("Prove:");
+      const key = JSON.stringify([isData ? given : prompt, chart, answers.sort()]);
       expect(seen.get(key), `${getSkill(skill)!.title}, form ${form}`).toBeUndefined();
       seen.set(key, form);
     }
