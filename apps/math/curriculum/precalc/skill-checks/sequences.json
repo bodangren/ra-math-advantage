@@ -64,7 +64,7 @@
     "lesson": "Topic 2.2",
     "row": 894,
     "criteria": "Check the linear and exponential rules at each given index. Require a positive exponential base. Check each extension at a fractional input. Separate the domain of the sequence from the domain of the extension.",
-    "check": "A positive geometric sequence starts at 5 and multiplies by 9 each step. Its exponential extension multiplies by 3 over a half step. At input 0.5 it gives 15.",
+    "check": "A positive geometric sequence has value 5 at index 0 and multiplies by 9 each step. Its exponential extension multiplies by 3 over a half step. At input 0.5 it gives 15.",
     "help": "Use AP Precalculus Topic 2.1 to identify the starting value and step. Use Integrated Math 3 Lesson 4.3 for the half power. Test each formula on whole inputs first.",
     "entry": {
       "prompt": "For whole indices starting at 0, an arithmetic sequence has A(1) = 7 and A(2) = 11. A positive geometric sequence has G(1) = 12 and G(2) = 48. Write the linear and exponential extensions for all real inputs. Check them at 1 and 2. Evaluate both at 1.5.",
