@@ -261,14 +261,14 @@
     "section": "Fluency",
     "objective": "2h",
     "initial": {
-      "prompt": "Use synthetic division to divide 2x³ − 7x + 4 by x − 3. Show the coefficient rows. State the quotient and remainder.",
+      "prompt": "Use synthetic division to divide 2x³ − 7x + 4 by x − 3. Show the coefficient row, product row and bottom row. State the quotient and remainder.",
       "solution": "Use 3 with 2, 0, −7, 4. The products are 6, 18, 33. The bottom row is 2, 6, 11, 37. The quotient is 2x² + 6x + 11 and the remainder is 37.",
-      "criteria": "1 point for using 3 with the coefficient row 2, 0, −7, 4. 1 point for the quotient 2x² + 6x + 11 and remainder 37."
+      "criteria": "1 point for using 3 with the coefficient row 2, 0, −7, 4 and the correct product row. 1 point for the correct bottom row, quotient 2x² + 6x + 11 and remainder 37."
     },
     "retake": {
-      "prompt": "Use synthetic division to divide 3x³ − 5x + 2 by x + 2. Show the coefficient rows. State the quotient and remainder.",
+      "prompt": "Use synthetic division to divide 3x³ − 5x + 2 by x + 2. Show the coefficient row, product row and bottom row. State the quotient and remainder.",
       "solution": "Use −2 with 3, 0, −5, 2. The products are −6, 12, −14. The bottom row is 3, −6, 7, −12. The quotient is 3x² − 6x + 7 and the remainder is −12.",
-      "criteria": "1 point for using −2 with the coefficient row 3, 0, −5, 2. 1 point for the quotient 3x² − 6x + 7 and remainder −12."
+      "criteria": "1 point for using −2 with the coefficient row 3, 0, −5, 2 and the correct product row. 1 point for the correct bottom row, quotient 3x² − 6x + 7 and remainder −12."
     }
   },
   "module-2-lesson-5": {
@@ -353,14 +353,14 @@
     "section": "Fluency",
     "objective": "3e",
     "initial": {
-      "prompt": "Use synthetic substitution to find P(−3) for P(x) = −x³ + 4x − 7. Show the coefficient row and the bottom row.",
+      "prompt": "Use synthetic substitution to find P(−3) for P(x) = −x³ + 4x − 7. Show the coefficient row, product row and bottom row.",
       "solution": "Use −3 with the coefficients −1, 0, 4, −7. Bring down −1. Multiply and add at each step. The products are 3, −9, 15. The bottom row is −1, 3, −5, 8. Thus P(−3) = 8.",
-      "criteria": "1 point for using −3 with the zero coefficient for x². 1 point for the correct bottom row and P(−3) = 8."
+      "criteria": "1 point for using −3 with the zero coefficient for x² and the correct product row. 1 point for the correct bottom row and P(−3) = 8."
     },
     "retake": {
-      "prompt": "Use synthetic substitution to find Q(−2) for Q(x) = −2x³ + 5x + 6. Show the coefficient row and the bottom row.",
+      "prompt": "Use synthetic substitution to find Q(−2) for Q(x) = −2x³ + 5x + 6. Show the coefficient row, product row and bottom row.",
       "solution": "Use −2 with the coefficients −2, 0, 5, 6. Bring down −2. Multiply and add at each step. The products are 4, −8, 6. The bottom row is −2, 4, −3, 12. Thus Q(−2) = 12.",
-      "criteria": "1 point for using −2 with the zero coefficient for x². 1 point for the correct bottom row and Q(−2) = 12."
+      "criteria": "1 point for using −2 with the zero coefficient for x² and the correct product row. 1 point for the correct bottom row and Q(−2) = 12."
     }
   },
   "module-3-lesson-5": {
@@ -679,12 +679,12 @@
     "section": "Conceptual reasoning",
     "objective": "7b",
     "initial": {
-      "prompt": "Simplify [(x²−16)/(x−7)] ÷ [(x+4)/(x−7)]. State all excluded inputs and explain each restriction.",
+      "prompt": "Simplify [(x²−16)/(x−7)] ÷ [(x+4)/(x−7)]. Multiply by the reciprocal and show the factors. State all excluded inputs and explain each restriction.",
       "solution": "Both denominators exclude 7. The divisor is zero at −4. On the remaining domain multiply by (x−7)/(x+4). Factoring x²−16 leaves x−4.",
       "criteria": "1 point for using the reciprocal and factoring to obtain x−4. 1 point for explaining both the zero denominators at 7 and the zero divisor at −4."
     },
     "retake": {
-      "prompt": "Simplify [(x²−81)/(x+2)] ÷ [(x−9)/(x+2)]. State all excluded inputs and explain each restriction.",
+      "prompt": "Simplify [(x²−81)/(x+2)] ÷ [(x−9)/(x+2)]. Multiply by the reciprocal and show the factors. State all excluded inputs and explain each restriction.",
       "solution": "Both denominators exclude −2. The divisor is zero at 9. On the remaining domain multiply by (x+2)/(x−9). Factoring x²−81 leaves x+9.",
       "criteria": "1 point for using the reciprocal and factoring to obtain x+9. 1 point for explaining both the zero denominators at −2 and the zero divisor at 9."
     }

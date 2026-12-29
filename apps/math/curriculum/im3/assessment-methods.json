@@ -116,7 +116,7 @@
   "1t": {
     "title": "Eliminate y from two quadratic equations",
     "lesson": "IM3 1.8",
-    "criteria": "Check the sign of each term when subtracting the second quadratic. Require both intersection points with the correct outputs.",
+    "criteria": "Accept subtraction in either order. Check the sign of each term. Require both intersection points with the correct outputs.",
     "check": "Simplify (x² + 2x − 6) − (−x² + 8x − 9). Explain the sign of the second squared term.",
     "help": "Subtracting −x² adds x². Distribute the minus sign to every term to get x² + 2x − 6 + x² − 8x + 9 = 2x² − 6x + 3.",
     "entry": {
@@ -192,19 +192,19 @@
   "2h": {
     "title": "Use synthetic division with a missing power",
     "lesson": "IM3 2.4",
-    "criteria": "Check the divisor zero and the zero coefficient for x². Require the product and sum rows. Read the last entry as the remainder.",
+    "criteria": "Check the divisor zero and the zero coefficient for x². Require the product row and bottom row. Read the last entry as the remainder.",
     "check": "For (7x³ − 6x + 9) ÷ (x + 5), which number and coefficient row start synthetic division?",
     "help": "Solve x + 5 = 0 to get −5. Include 0 for the missing x² term. Use 7, 0, −6, 9.",
     "entry": {
-      "prompt": "Use synthetic division to divide 4x³ − 9x + 11 by x + 4. Show all rows. Give the quotient and remainder.",
+      "prompt": "Use synthetic division to divide 4x³ − 9x + 11 by x + 4. Show the coefficient row, product row and bottom row. Give the quotient and remainder.",
       "solution": "Use −4 with 4, 0, −9, 11. Bring down 4. The products are −16, 64, −220. The bottom row is 4, −16, 55, −209. The quotient is 4x² − 16x + 55. The remainder is −209."
     },
     "return": {
-      "prompt": "Divide 5x³ + 6x − 8 by x − 2 using synthetic division. Show the rows. Identify the quotient and remainder.",
+      "prompt": "Divide 5x³ + 6x − 8 by x − 2 using synthetic division. Show the coefficient row, product row and bottom row. Identify the quotient and remainder.",
       "solution": "Use 2 with 5, 0, 6, −8. Bring down 5. The products are 10, 20, 52. The bottom row is 5, 10, 26, 44. The quotient is 5x² + 10x + 26. The remainder is 44."
     },
     "confirmation": {
-      "prompt": "Is x − 5 a factor of −2x³ + 11x − 9? Use synthetic division. Show each row and state the quotient and remainder.",
+      "prompt": "Is x − 5 a factor of −2x³ + 11x − 9? Use synthetic division. Show the coefficient row, product row and bottom row. State the quotient and remainder.",
       "solution": "Use 5 with −2, 0, 11, −9. Bring down −2. The products are −10, −50, −195. The bottom row is −2, −10, −39, −204. The quotient is −2x² − 10x − 39. The remainder is −204, so the divisor is not a factor."
     }
   },
@@ -257,7 +257,7 @@
       "solution": "Set u = x². Factor u² − 13u + 36 as (u − 4)(u − 9). The roots of the original equation are ±2 and ±3."
     },
     "return": {
-      "prompt": "Use a quadratic equation in u = t² to solve t⁴ − 26t² + 25 = 0. Give all real roots.",
+      "prompt": "Solve t⁴ − 26t² + 25 = 0. Set u = t² and factor the quadratic in u. Give all real roots.",
       "solution": "Factor u² − 26u + 25 as (u − 1)(u − 25). Then t² = 1 or 25, so t = ±1 or ±5."
     },
     "confirmation": {
@@ -268,19 +268,19 @@
   "3e": {
     "title": "Evaluate a polynomial by synthetic substitution",
     "lesson": "IM3 3.4",
-    "criteria": "Check the signed input and the zero for the missing power. Require the coefficient row and bottom row. Read the last value as the output.",
+    "criteria": "Check the signed input and the zero for the missing power. Require the coefficient row, product row and bottom row. Read the last value as the output.",
     "check": "For synthetic substitution at −6, the first two coefficients are 4 and 0. Which numbers start the bottom row?",
     "help": "Bring down 4. Multiply 4 by −6 to get −24. Add the next coefficient, 0. The row starts with 4, −24.",
     "entry": {
-      "prompt": "Use synthetic substitution to find P(−4) for P(x) = 3x³ + 7x + 1. Show the coefficient row and the bottom row.",
+      "prompt": "Use synthetic substitution to find P(−4) for P(x) = 3x³ + 7x + 1. Show the coefficient row, product row and bottom row.",
       "solution": "Use −4 with 3, 0, 7, 1. Bring down 3. Multiply and add in turn. The products are −12, 48, −220. The bottom row is 3, −12, 55, −219. Thus P(−4) = −219."
     },
     "return": {
-      "prompt": "Evaluate Q(−1) for Q(x) = −4x³ − 8x + 9 by synthetic substitution. Write the coefficient row and each entry of the bottom row.",
+      "prompt": "Evaluate Q(−1) for Q(x) = −4x³ − 8x + 9 by synthetic substitution. Show the coefficient row, product row and bottom row.",
       "solution": "Use −1 with −4, 0, −8, 9. Bring down −4. The products are 4, −4, 12. The bottom row is −4, 4, −12, 21. Thus Q(−1) = 21."
     },
     "confirmation": {
-      "prompt": "A student claims R(−5) is positive for R(x) = 5x³ − 13x + 8. Check the claim by synthetic substitution. Show the coefficient row and bottom row.",
+      "prompt": "A student claims R(−5) is positive for R(x) = 5x³ − 13x + 8. Check the claim by synthetic substitution. Show the coefficient row, product row and bottom row.",
       "solution": "Use −5 with 5, 0, −13, 8. Bring down 5. The products are −25, 125, −560. The bottom row is 5, −25, 112, −552. Thus R(−5) = −552. The value is negative."
     }
   },
@@ -557,15 +557,15 @@
     "check": "A divisor is (r − 3)/(r + 8). Where is it undefined? Where is it zero?",
     "help": "At r = −8 the denominator is zero. At r = 3 the numerator is zero and the denominator is 11. Neither input permits division by this expression.",
     "entry": {
-      "prompt": "Simplify [(x² − 25)/(x + 1)] ÷ [(x − 5)/(x + 1)]. Explain every excluded input.",
+      "prompt": "Simplify [(x² − 25)/(x + 1)] ÷ [(x − 5)/(x + 1)]. Multiply by the reciprocal. Explain every excluded input.",
       "solution": "Both denominators exclude −1. The divisor is zero at 5. Multiply the first fraction by (x + 1)/(x − 5). Factor x² − 25 as (x − 5)(x + 5). The result is x + 5 for x ≠ −1 and x ≠ 5."
     },
     "return": {
-      "prompt": "A student excludes only 6 from [(t² − 121)/(t − 6)] ÷ [(t + 11)/(t − 6)]. Check the claim and reduce the quotient.",
+      "prompt": "A student excludes only 6 from [(t² − 121)/(t − 6)] ÷ [(t + 11)/(t − 6)]. Check the claim. Multiply by the reciprocal to reduce the quotient.",
       "solution": "Both denominators exclude 6. Also exclude −11 because it makes the divisor zero. Multiply by (t − 6)/(t + 11). Factor t² − 121 as (t − 11)(t + 11) to obtain t − 11 on the allowed domain."
     },
     "confirmation": {
-      "prompt": "Divide (49 − 4u²)/(u + 3) by (7 − 2u)/(u + 3). Give a simplified rule and justify all restrictions.",
+      "prompt": "Divide (49 − 4u²)/(u + 3) by (7 − 2u)/(u + 3). Multiply by the reciprocal. Give a simplified rule and justify all restrictions.",
       "solution": "Exclude −3 because both denominators vanish. Exclude 7/2 because the divisor is zero. Multiply by (u + 3)/(7 − 2u). Since 49 − 4u² = (7 − 2u)(7 + 2u), the quotient is 7 + 2u on the remaining domain."
     }
   },
@@ -580,8 +580,8 @@
       "solution": "The inner denominators require x ≠ 0. Multiply the top and bottom by x to obtain (x + 8)/(2x − 5). Exclude 5/2 as well because 2 − 5/x equals zero there."
     },
     "return": {
-      "prompt": "A student says (4 − 9/t)/(3 + 2/t) is defined at t = 0 after simplification. Reduce it and give the correct restrictions.",
-      "solution": "The original inner fractions exclude t = 0. Multiply both parts by t to get (4t − 9)/(3t + 2). The outer denominator is zero at t = −2/3. Exclude both 0 and −2/3."
+      "prompt": "Simplify (4 − 9/t)/(3 + 2/t). Show how you clear the inner denominators. Does the original expression have a value at t = 0? Explain all restrictions.",
+      "solution": "The original expression is undefined at t = 0 because both inner fractions divide by zero. For t ≠ 0, multiply both parts by t to get (4t − 9)/(3t + 2). This reduced formula alone gives −9/2 at 0. The outer denominator is zero at t = −2/3. Exclude both 0 and −2/3."
     },
     "confirmation": {
       "prompt": "Write (7/u − 2)/(5/u + 3) as a quotient of polynomials. Show each multiplication and list the excluded inputs.",
@@ -672,7 +672,7 @@
     "help": "About 5% lies outside. Symmetry puts half in each tail, so the upper tail has about 2.5%.",
     "entry": {
       "prompt": "An approximately normal set of 800 masses has mean 120 g and standard deviation 5 g. Use the Empirical Rule to estimate how many lie between 110 g and 115 g. Explain.",
-      "solution": "The endpoints are two and one standard deviations below the mean. Use half of 95% − 68%, or 13.5%. Estimate 0.135 × 800 = 108 masses."
+      "solution": "The endpoints are two and one standard deviations below the mean. By symmetry, use (95% − 68%)/2 = 13.5%. Estimate 0.135 × 800 = 108 masses."
     },
     "return": {
       "prompt": "The lengths of 450 bolts are approximately normal with mean 70 mm and standard deviation 2 mm. About how many are between 70 mm and 72 mm? Use the Empirical Rule.",
@@ -680,7 +680,7 @@
     },
     "confirmation": {
       "prompt": "Times for 2,000 trips are approximately normal with mean 30 minutes and standard deviation 4 minutes. Use the Empirical Rule to estimate the number between 38 and 42 minutes. Show how you select the region.",
-      "solution": "The endpoints are two and three standard deviations above the mean. Half of 99.7% − 95% is 2.35%. Estimate 0.0235 × 2,000 = 47 trips."
+      "solution": "The endpoints are two and three standard deviations above the mean. By symmetry, use (99.7% − 95%)/2 = 2.35%. Estimate 0.0235 × 2,000 = 47 trips."
     }
   },
   "9c": {
