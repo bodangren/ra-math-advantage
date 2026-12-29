@@ -89,6 +89,12 @@ The simulation used correct answers and kept all assignments open. The time esti
 - IM3 and AP Precalculus allowed up to 24 minutes per day.
 - Allow time for errors, checks of earlier skills, repairs and written proofs. Measure the actual time in an ordinary class and a mastery period before you use these estimates. See Task 7.2 in the [plan](./plan.md#phase-7-acceptance).
 
+### Allow time for unfinished work
+
+In the [class calendar trials](./plan.md#verification-on-the-school-calendars), the simulated students selected “I do not know” on every twentieth question. They had nine unfinished objectives across the four courses. The IM1 student needed four extra sessions. IM2 and IM3 each needed one. AP Precalculus needed two. Each session used 12 fresh correct answers. At two minutes per answer, each session would take 24 minutes. The time is an estimate.
+
+Check the remaining objectives before the last unit test. Allow time for triangle proofs in IM1, the geometric mean in IM2, trigonometry in IM3 and matrices in AP Precalculus. If a student has the correct method but needs a later answer, schedule the next check on a different day.
+
 ## 7. Check of the rules
 
 A small model of rules 2 to 4 gave these results:
