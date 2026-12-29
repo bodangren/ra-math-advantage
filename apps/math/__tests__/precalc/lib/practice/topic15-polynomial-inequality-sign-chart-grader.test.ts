@@ -302,6 +302,11 @@ describe("topic15 polynomial inequality sign-chart grader", () => {
     ["(-inf, -2) U [-2, 5]", true],
     ["(-inf, -2] U (-2, 5]", true],
     ["[-2, 5] ∪ (-∞, 0)", true],
+    ["(-inf, -2) U (-2, 5] U [-2, 5)", true],
+    ["[-2, 5) ∪ (-2, 5] ∪ (-∞, -2)", true],
+    ["(-∞, -2) ∪ (-2, 0) ∪ [-2, 5]", true],
+    ["(-∞, -2) ∪ (-2, 0) ∪ (-2, 5]", false],
+    ["(-∞, -2) ∪ (-2, 0) ∪ [-2, 5)", false],
     ["(-inf, -2) U (-2, 5]", false],
     ["(-∞, -2] ∪ [-2, 5)", false],
     ["(-∞, 5] ∪ (4, 6)", false],
@@ -313,6 +318,7 @@ describe("topic15 polynomial inequality sign-chart grader", () => {
       1,
       makeAnswers({ ...expected, solution }),
     );
+    expect(result.score).toBe(isCorrect ? 3 : 2);
     expect(result.parts[2]?.isCorrect).toBe(isCorrect);
   });
 
