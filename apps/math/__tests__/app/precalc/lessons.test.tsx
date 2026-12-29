@@ -78,6 +78,10 @@ it("renders the imported topics and opens their independent checks under the AP 
     const lessonSlug = String(item.slug);
     query.mockClear();
     const markup = renderToStaticMarkup(await PrecalcLesson({ learnerId, lessonSlug }));
+    expect(markup, lessonSlug).toMatch(
+      /href="\/student\/dashboard\?course=precalc"[^>]*>Dashboard<\/a>/,
+    );
+    expect(markup, lessonSlug).toMatch(/href="\/student\/precalc\/lesson"[^>]*>All lessons<\/a>/);
     const reads = query.mock.calls.map(([ref]) => getFunctionName(ref));
     expect(
       reads.filter(
