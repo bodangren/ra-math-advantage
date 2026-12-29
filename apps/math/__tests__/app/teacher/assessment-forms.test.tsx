@@ -280,6 +280,48 @@ it.each(days.map((d, i) => [i + 1, d]))(
   },
 );
 
+it("requires the product and bottom rows before accepting a synthetic calculation", () => {
+  for (const [slug, form, products, bottom] of [
+    ["module-2-lesson-4", "initial", "6, 18, 33", "2, 6, 11, 37"],
+    ["module-2-lesson-4", "retake", "−6, 12, −14", "3, −6, 7, −12"],
+    ["module-3-lesson-4-3e", "initial", "3, −9, 15", "−1, 3, −5, 8"],
+    ["module-3-lesson-4-3e", "retake", "4, −8, 6", "−2, 4, −3, 12"],
+  ] as const) {
+    const question = items[slug][form];
+    expect(question.prompt).toMatch(/coefficient.*product.*bottom/);
+    expect(question.criteria).toMatch(/product.*bottom/);
+    expect(question.solution).toContain(products);
+    expect(question.solution).toContain(bottom);
+  }
+  for (const method of [methodChecks["2h"], methodChecks["3e"]]) {
+    expect(method.criteria).toMatch(/product.*bottom/);
+    for (const { prompt } of [method.entry, method.return, method.confirmation]) {
+      expect(prompt).toMatch(/coefficient.*product.*bottom/);
+    }
+  }
+});
+
+it("asks for the polynomial and rational methods that the key requires", () => {
+  expect(methodChecks["1t"].criteria).toContain("either order");
+  expect(methodChecks["3c"].return.prompt).toMatch(/factor.*quadratic/i);
+  const division = items["module-7-lesson-1"];
+  const method = methodChecks["7b"];
+  for (const task of [
+    division.initial,
+    division.retake,
+    method.entry,
+    method.return,
+    method.confirmation,
+  ]) {
+    expect(task.prompt).toMatch(/multiply.*reciprocal/i);
+  }
+  const reduction = methodChecks["7d"].return;
+  expect(reduction.prompt).toMatch(/original.*t = 0/);
+  expect(reduction.prompt).toMatch(/clear.*denominators/);
+  expect(reduction.solution).toContain("−9/2");
+  expect(reduction.solution).toContain("Exclude both 0 and −2/3");
+});
+
 it("asks for the actual graph and factoring evidence on both forms", () => {
   for (const form of ["initial", "retake"] as const) {
     const graph = items["module-2-lesson-2"][form];
