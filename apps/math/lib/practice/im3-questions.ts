@@ -1,11 +1,25 @@
 export type Field = [label: string, answer: number | string, choices?: string[]];
 export type Chart = {
-  kind: "curve" | "scatter" | "histogram" | "angle" | "wave" | "space";
+  kind:
+    | "curve"
+    | "scatter"
+    | "histogram"
+    | "angle"
+    | "wave"
+    | "space"
+    | "polygon"
+    | "steps"
+    | "pieces"
+    | "polar";
   points: [number, number][];
   description: string;
   inputStart?: number;
   split?: number;
   comparison?: [number, number][];
+  given?: [number, number];
+  pieces?: { middle: number; end?: number };
+  turns?: number;
+  partial?: boolean;
 };
 export function q(prompt: string, fields: Field[], hint: string, chart?: Chart) {
   return { prompt, fields, hint, chart };

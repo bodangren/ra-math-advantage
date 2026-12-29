@@ -1581,17 +1581,63 @@ const stepRange = rotate(
   },
 );
 
+function graphPair(
+  f: Two,
+  g: Step,
+  c: number,
+  prompt: string,
+  fields: Field[],
+  hint: string,
+  end?: number,
+) {
+  const left = c - 0.5;
+  const right = c + 0.5;
+  return q(
+    prompt,
+    [
+      [`Height of the left step of g at x = ${num(left)}`, step(g, left)],
+      [`Height of the right step of g at x = ${num(right)}`, step(g, right)],
+      pick(`Which step of g includes x = ${num(c)}?`, g.flip ? "Left" : "Right", "Left", "Right"),
+      pick(
+        `Which piece of f includes x = ${num(f.c)}?`,
+        f.closed === "none" ? "Neither" : f.closed === "left" ? "Left" : "Right",
+        "Left",
+        "Right",
+        "Neither",
+      ),
+      ...endHeights(f),
+      [
+        end ? "Height of the open end of f at x = 0" : `Left piece of f at x = ${num(f.c - 1)}`,
+        value(f.left, end ? 0 : f.c - 1),
+      ],
+      [`Right piece of f at x = ${num(end ?? f.c + 1)}`, value(f.right, end ?? f.c + 1)],
+      ...fields,
+    ],
+    hint,
+    {
+      kind: "steps",
+      pieces: end ? { middle: f.c, end } : { middle: f.c },
+      inputStart: 0,
+      points: [
+        [left, 0],
+        [right, 0],
+      ],
+      description: `Two steps of g at the boundary x = ${num(c)}.`,
+    },
+  );
+}
+
 const bothGraphs = rotate(
   (i) => {
     const f = sameSlope(i + 4);
     const g = at(raised, i * 2 + 1);
-    const x = at([-1.5, 2.4, -0.2, 3.7, -2.6], i);
-    return q(
+    return graphPair(
+      f,
+      g,
+      at([-2, 2, -1, 3, -3], i),
       `Graph the two functions. ${two(f)}. g(x) = ${stepRule(g)}. ${FLOOR_NOTE} Then answer the questions. ${FRACTION_NOTE}`,
       [
-        ...endHeights(f),
         gapRange(f, "Range of f"),
-        [`Height of the step of g that contains x = ${num(x)}`, step(g, x)],
         ["Vertical distance between two steps of g that are next to each other", Math.abs(g.a)],
       ],
       "For f, calculate the two heights at the boundary and look at the direction of each ray. For g, round down before you multiply.",
@@ -1604,10 +1650,12 @@ const bothGraphs = rotate(
     const r = p + at([3, 4, 5], i);
     const open = i % 2 === 0;
     const all = outputs(g, p, r, open);
-    return q(
+    return graphPair(
+      f,
+      g,
+      p + 1,
       `Graph the two functions. ${two(f)}. g(x) = ${stepRule(g)} for ${windowText(p, r, open)}. ${FLOOR_NOTE} Then answer the questions. ${FRACTION_NOTE}`,
       [
-        ...endHeights(f),
         rayRange(f, "Range of f"),
         ["Number of different outputs of g", all.length],
         ["Greatest output of g", all[all.length - 1]],
@@ -1622,17 +1670,12 @@ const bothGraphs = rotate(
     };
     const g = at([...shifted, ...flipped], i * 5 + 7);
     const c = at([2, -1, 3, 0, -2], i);
-    const y = f.closed === "left" ? value(f.left, f.c) : value(f.right, f.c);
-    const outside = f.closed === "none" ? f.c + 1 : f.c;
-    return q(
+    return graphPair(
+      f,
+      g,
+      c,
       `Graph the two functions. ${two(f)}. g(x) = ${stepRule(g)}. ${FLOOR_NOTE} Then answer the questions. ${FRACTION_NOTE}`,
-      [
-        [`f(${num(outside)})`, f.closed === "none" ? value(f.right, outside) : y],
-        domainOf(f, "Domain of f"),
-        i % 2 ? gapRange(f, "Range of f") : rayRange(f, "Range of f"),
-        [`Height of the closed point of g at x = ${num(c)}`, step(g, c)],
-        [`Height of the open point of g at x = ${num(c)}`, step(g, c + (g.flip ? 0.5 : -0.5))],
-      ],
+      [domainOf(f, "Domain of f"), i % 2 ? gapRange(f, "Range of f") : rayRange(f, "Range of f")],
       "The closed point shows the output at the integer. The open point belongs to the step on the other side.",
     );
   },
@@ -1646,9 +1689,12 @@ const bothGraphs = rotate(
     const f2 = through(m2, t, y + extra);
     const last = value(f2, end);
     const g = { a: at([5, 4, 6, 3], i), h: 0, k: at([12, 8, 15, 10, 20], i) };
-    const x = t + at([0.5, 1.5], i);
+    const x = t + 1.5;
     const broken = `0 < y ≤ ${y} or ${y + (extra || 2)} < y ≤ ${last}`;
-    return q(
+    return graphPair(
+      { left: [m1, 0], right: f2, c: t, closed: "left" },
+      g,
+      t,
       `Two shops rent the same ${at(["boat", "drill", "tent"], i)} for more than 0 hours and at most ${end} hours. For x hours, shop A charges f(x) = ${line(m1, 0)} dollars if 0 < x ≤ ${t}, and f(x) = ${line(...f2)} dollars if ${t} < x ≤ ${end}. Shop B charges g(x) = ${stepRule(g)} dollars. ${FLOOR_NOTE} Graph the two models. Then use them.`,
       [
         [`Price in shop A for ${x} hours, in dollars`, value(f2, x)],
@@ -1663,6 +1709,7 @@ const bothGraphs = rotate(
         ["Number of different prices in shop B", outputs(g, 0.1, end, false).length],
       ],
       "For shop A, find the correct rule for the time. For shop B, count only the full hours. The time can be less than 1 hour.",
+      end,
     );
   },
 );

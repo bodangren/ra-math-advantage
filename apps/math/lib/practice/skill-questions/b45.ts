@@ -624,56 +624,85 @@ const listOf = (names: string, points: Point[], mark = "") => {
 };
 const fractionPoint = ([x, y]: Point, [top, bottom]: [number, number]) =>
   `(${ratio(x * top, bottom)}, ${ratio(y * top, bottom)})`;
+function plotImage(points: Point[], letters: string, top: number, bottom: number, shown?: number) {
+  // Start with the given vertex so the remaining entries follow the polygon in order.
+  const vertices = points.map((_, i) => {
+    const j = (i + (shown ?? 0)) % points.length;
+    const [x, y] = points[j];
+    return {
+      name: letters[j] + "′",
+      original: points[j],
+      image: [(x * top) / bottom, (y * top) / bottom] as Point,
+    };
+  });
+  const unknown = vertices.slice(shown === undefined ? 0 : 1);
+  return {
+    instruction: `Plot ${unknown.map((v) => v.name).join(", ")} in this order.`,
+    fields: unknown.flatMap(({ name, image }): Field[] => [
+      [`x-coordinate of ${name}`, image[0]],
+      [`y-coordinate of ${name}`, image[1]],
+    ]),
+    chart: {
+      kind: "polygon" as const,
+      points: [],
+      inputStart: 0,
+      comparison: [...vertices.map((v) => v.original), vertices[0].original],
+      ...(shown !== undefined && { given: vertices[0].image }),
+      description: "The dashed outline shows the original figure. Your coordinates draw its image.",
+    },
+  };
+}
 const dilatedFigures = rotate(
   (i) => {
     const [name, points, perimeter] = at(FIGURES, i);
     const letters = at(LETTERS, i);
     const [top, bottom] = at(DILATIONS, i);
-    const v = (i + 2) % points.length;
+    const plot = plotImage(points, letters, top, bottom);
     return q(
-      `${name} ${letters.slice(0, points.length)} has the vertices ${listOf(letters, points)}. Draw its image after a dilation about the origin with scale factor ${ratio(top, bottom)}. Use the two perimeters to check the type of dilation. ${FRACTION_NOTE}`,
+      `${name} ${letters.slice(0, points.length)} has the vertices ${listOf(letters, points)}. Draw its image after a dilation about the origin with scale factor ${ratio(top, bottom)}. ${plot.instruction} Use the two perimeters to check the type of dilation. ${FRACTION_NOTE}`,
       [
-        [`x-coordinate of ${letters[v]}′`, (points[v][0] * top) / bottom],
-        [`y-coordinate of ${letters[v]}′`, (points[v][1] * top) / bottom],
+        ...plot.fields,
         ["Perimeter of the original figure (units)", perimeter],
         ["Perimeter of the image (units)", (perimeter * top) / bottom],
         pick("Type of dilation", TYPES, typeOf(top / bottom)),
       ],
       "Multiply each coordinate by the scale factor. Use the Distance Formula for a slanted side.",
+      plot.chart,
     );
   },
   (i) => {
     const [name, points, perimeter] = at(FIGURES, i + 5);
     const letters = at(LETTERS, i + 1);
-    const d = at(DILATIONS, i + 3);
+    const d = at(DILATIONS, i + 2);
     const [top, bottom] = d;
     const known = points.findIndex(([x, y]) => x !== 0 && y !== 0);
-    const [shown, asked] = known >= 0 ? [known, (known + 1 + (i % 2)) % points.length] : [0, 1];
+    const shown = Math.max(0, known);
+    const plot = plotImage(points, letters, top, bottom, shown);
     return q(
-      `${name} ${letters.slice(0, points.length)} has the vertices ${listOf(letters, points)}. A dilation about the origin moves ${letters[shown]} to ${letters[shown]}′${fractionPoint(points[shown], d)}. Find the scale factor and draw the image. ${FRACTION_NOTE}`,
+      `${name} ${letters.slice(0, points.length)} has the vertices ${listOf(letters, points)}. A dilation about the origin moves ${letters[shown]} to ${letters[shown]}′${fractionPoint(points[shown], d)}. Find the scale factor and draw the image. ${plot.instruction} ${FRACTION_NOTE}`,
       [
+        ...plot.fields,
         ["Scale factor", top / bottom],
-        [`x-coordinate of ${letters[asked]}′`, (points[asked][0] * top) / bottom],
-        [`y-coordinate of ${letters[asked]}′`, (points[asked][1] * top) / bottom],
         ["Perimeter of the image (units)", (perimeter * top) / bottom],
       ],
-      "Compare one coordinate of the vertex with the same coordinate of its image. Use this scale factor for all lengths and coordinates.",
+      "Divide a nonzero coordinate of the image by the matching coordinate of the original vertex. Use this scale factor for all lengths and coordinates.",
+      plot.chart,
     );
   },
   (i) => {
     const [name, points, perimeter] = at(FIGURES, i + 2);
     const letters = at(LETTERS, i + 3);
     const [top, bottom] = at(DILATIONS, i + 8);
-    const v = (i + 1) % points.length;
+    const plot = plotImage(points, letters, top, bottom);
     return q(
-      `${name} ${letters.slice(0, points.length)} has the vertices ${listOf(letters, points)}. A dilation about the origin gives an image with a perimeter of ${ratio(perimeter * top, bottom)} units. Find the perimeter of the original figure. Then find the scale factor and the image of ${letters[v]}. ${FRACTION_NOTE}`,
+      `${name} ${letters.slice(0, points.length)} has the vertices ${listOf(letters, points)}. A dilation about the origin gives an image with a perimeter of ${ratio(perimeter * top, bottom)} units. Find the perimeter of the original figure. Find the positive scale factor and draw the image. ${plot.instruction} ${FRACTION_NOTE}`,
       [
+        ...plot.fields,
         ["Perimeter of the original figure (units)", perimeter],
         ["Scale factor", top / bottom],
-        [`x-coordinate of ${letters[v]}′`, (points[v][0] * top) / bottom],
-        [`y-coordinate of ${letters[v]}′`, (points[v][1] * top) / bottom],
       ],
       "Find each side length of the original figure. The perimeter changes by the same factor as each side.",
+      plot.chart,
     );
   },
 );
