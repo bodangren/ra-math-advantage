@@ -1621,179 +1621,162 @@ const logProperties = rotate(
 );
 
 // ---------- 826 Logarithmic equations ----------
+const isolatedLog = kind(
+  30,
+  (vary, found) => {
+    const fact = logFact(vary, found % 2 ? 2 : 0);
+    const [a, d] = [pick(vary, [1, 1, 2, 3, 4, 5]), pick(vary, [0, 0, 4, 7, -3, -6])];
+    const [m, c] = [between(vary, 1, 5), between(vary, -9, 9)];
+    const x = (fact.value - c) / m;
+    const right = a * fact.exponent + d;
+    return fact.value <= 700 && Number.isInteger(2 * x) && x && Number.isInteger(2 * right)
+      ? { fact, a, d, m, c, x, right }
+      : undefined;
+  },
+  ({ fact, a, d, m, c, x, right }) =>
+    q(
+      `Solve the equation ${a === 1 ? "" : `${a} `}${log(fact.b, linear(m, c))}${plus(d)} = ${Number.isInteger(right) ? show(right) : `${show(2 * right)}/2`}.`,
+      [
+        [`Value of the argument ${linear(m, c)}`, fact.value],
+        ["x, as an integer or a fraction", x],
+      ],
+      "Isolate the logarithm. Then write the equation in exponential form.",
+    ),
+);
+const equalLinear = kind(
+  15,
+  (vary, found) => {
+    const b = between(vary, 2, 12);
+    const [m, n] = [between(vary, 1, 7), between(vary, 1, 7)];
+    const [x, value] = [between(vary, -6, 9), between(vary, 1, 30) * (found % 5 < 2 ? -1 : 1)];
+    const [c, d] = [value - m * x, value - n * x];
+    return m !== n && x && c && d && Math.abs(c) < 40 && Math.abs(d) < 40
+      ? { b, m, c, n, d, x, value }
+      : undefined;
+  },
+  ({ b, m, c, n, d, x, value }) =>
+    q(
+      `Use the Property of Equality to solve ${log(b, linear(m, c))} = ${log(b, linear(n, d))}. Then check the candidate in the original equation.`,
+      [
+        ["Candidate for x from the equation of the arguments", x],
+        ["Value of each argument at this candidate", value],
+        oneOf(
+          "Solution of the original equation",
+          value > 0 ? "The candidate is a solution" : "There is no solution",
+          ["The candidate is a solution", "There is no solution", "Each real number is a solution"],
+        ),
+      ],
+      "The bases are the same. Set the arguments equal. A logarithm has a value only for a positive argument.",
+    ),
+);
+const equalQuadratic = kind(
+  30,
+  (vary, found) => {
+    const [b, lead] = [between(vary, 2, 12), between(vary, 1, 2)];
+    const small = between(vary, -7, 5);
+    const large = small + between(vary, 1, 9);
+    const [m, n] = [pick(vary, [1, 2, 3, 4, 5, -1, -2]), between(vary, -9, 20)];
+    const [low, high] = [m * small + n > 0, m * large + n > 0];
+    if (!m || m * small + n === 0 || m * large + n === 0) return undefined;
+    const answer = [2, 0, 1, 2, 0, 1, 3][found % 7];
+    if ((low && high ? 2 : low ? 0 : high ? 1 : 3) !== answer) return undefined;
+    const [p, r] = [m - lead * (small + large), lead * small * large + n];
+    return p && Math.abs(r) < 60 ? { b, lead, p, r, m, n, small, large, answer } : undefined;
+  },
+  ({ b, lead, p, r, m, n, small, large, answer }) =>
+    q(
+      `Solve ${log(b, `${times(lead, "x²")}${p > 0 ? " + " : " − "}${times(Math.abs(p), "x")}${plus(r)}`)} = ${log(b, linear(m, n))}. Find both candidates. Then check them in the original equation.`,
+      [
+        ["Smaller candidate", small],
+        ["Larger candidate", large],
+        oneOf(
+          "Solutions of the original equation",
+          ["Only the smaller candidate", "Only the larger candidate", "Both candidates", "None"][
+            answer
+          ],
+          ["Only the smaller candidate", "Only the larger candidate", "Both candidates", "None"],
+        ),
+      ],
+      "The bases are the same. Set the arguments equal and solve the quadratic equation. Then find the value of an original argument at each candidate.",
+    ),
+);
+const condensedProduct = kind(
+  30,
+  (vary, found) => {
+    const b = pick(vary, [2, 3, 4, 5, 6, 10]);
+    // log x + log(x + c) = log(x · (x + c)), with a positive solution
+    const [x, c] = [between(vary, 1, 12), between(vary, -9, 9)];
+    const product = x * (x + c);
+    const e = Math.round(Math.log(product) / Math.log(b));
+    const whole = b ** e === product;
+    return c && x + c > 0 && product > 5 && (found % 2 === 0) === whole
+      ? { b, c, x, right: whole ? show(e) : log(b, String(product)) }
+      : undefined;
+  },
+  (item) =>
+    q(
+      `Solve ${log(item.b, "x")} + ${log(item.b, linear(1, item.c))} = ${item.right}. First write the left side as one logarithm. Then check each candidate in the original equation.`,
+      [
+        ["Smaller candidate", Math.min(item.x, -item.x - item.c)],
+        ["Larger candidate", Math.max(item.x, -item.x - item.c)],
+        ["Solution of the original equation", item.x],
+      ],
+      "Use the Product Property on the left side. Write the equation without logarithms. Each original argument must be positive.",
+    ),
+);
+const logStories = kind(
+  15,
+  (vary, found) => {
+    if (found % 3 === 0) {
+      const [e, level] = [between(vary, 4, 7), between(vary, 62, 99)];
+      const x = 10 ** (level / 10 - e);
+      return x > 5 && x < 600 && clear(x, 0) ? { type: 0, given: level, e, x } : undefined;
+    }
+    const given =
+      found % 3 === 1 ? between(vary, 41, 89) / 10 : between(vary, 101, 149) + vary(2) / 2;
+    const exponent = found % 3 === 1 ? 11.8 + 1.5 * given : given / 10;
+    const e = Math.floor(exponent);
+    const x = 10 ** (exponent - e);
+    return exponent - e > 0.03 && exponent - e < 0.97 && clear(x, 2)
+      ? { type: found % 3, given, e, x }
+      : undefined;
+  },
+  ({ type, given, e, x }) =>
+    type === 0
+      ? q(
+          `The loudness L of a sound, in decibels, is L = 10 log₁₀ R. One singer has the relative intensity 10^${e}. A choir with x equal singers has R = x · 10^${e}. Find x for a loudness of ${given} decibels.`,
+          [
+            ["Value of log₁₀ R", given / 10],
+            ["x, to the nearest whole number", round(x, 0)],
+          ],
+          "Substitute the loudness for L. Isolate the logarithm. Then write the equation in exponential form.",
+        )
+      : q(
+          type === 1
+            ? `The energy E of an earthquake, in ergs, satisfies log₁₀ E = 11.8 + 1.5M. M is the magnitude. An earthquake has the magnitude ${given}. Find E in scientific notation, E = s × 10^n.`
+            : `The loudness L of a siren, in decibels, is L = 10 log₁₀ R. R is the relative intensity. A siren has a loudness of ${given} decibels. Find R in scientific notation, R = s × 10^n.`,
+          [
+            [
+              type === 1 ? "Value of log₁₀ E" : "Value of log₁₀ R",
+              round(type === 1 ? 11.8 + 1.5 * given : given / 10, 4),
+            ],
+            ["s, with 1 ≤ s < 10, to two decimal places", round(x, 2)],
+            ["n", e],
+          ],
+          "Substitute the given number. Isolate the logarithm. Then write the equation in exponential form.",
+        ),
+);
 const logEquations = rotate(
   "solve-logarithmic-equations-using-properties-of-equality",
-  kind(
-    12,
-    (vary, found) => {
-      const fact = logFact(vary, found % 2 ? 2 : 0);
-      const [a, d] = [pick(vary, [1, 1, 2, 3, 4, 5]), pick(vary, [0, 0, 4, 7, -3, -6])];
-      const [m, c] = [between(vary, 1, 5), between(vary, -9, 9)];
-      const x = (fact.value - c) / m;
-      const right = a * fact.exponent + d;
-      return fact.value <= 700 && Number.isInteger(2 * x) && x && Number.isInteger(2 * right)
-        ? { fact, a, d, m, c, x, right }
-        : undefined;
-    },
-    ({ fact, a, d, m, c, x, right }) =>
-      q(
-        `Solve the equation ${a === 1 ? "" : `${a} `}${log(fact.b, linear(m, c))}${plus(d)} = ${Number.isInteger(right) ? show(right) : `${show(2 * right)}/2`}.`,
-        [
-          [`Value of the argument ${linear(m, c)}`, fact.value],
-          ["x, as an integer or a fraction", x],
-        ],
-        "Isolate the logarithm. Then write the equation in exponential form.",
-      ),
-  ),
-  kind(
-    12,
-    (vary, found) => {
-      const b = between(vary, 2, 12);
-      const [m, n] = [between(vary, 1, 7), between(vary, 1, 7)];
-      const [x, value] = [between(vary, -6, 9), between(vary, 1, 30) * (found % 5 < 2 ? -1 : 1)];
-      const [c, d] = [value - m * x, value - n * x];
-      return m !== n && x && c && d && Math.abs(c) < 40 && Math.abs(d) < 40
-        ? { b, m, c, n, d, x, value }
-        : undefined;
-    },
-    ({ b, m, c, n, d, x, value }) =>
-      q(
-        `Use the Property of Equality to solve ${log(b, linear(m, c))} = ${log(b, linear(n, d))}. Then check the candidate in the original equation.`,
-        [
-          ["Candidate for x from the equation of the arguments", x],
-          ["Value of each argument at this candidate", value],
-          oneOf(
-            "Solution of the original equation",
-            value > 0 ? "The candidate is a solution" : "There is no solution",
-            [
-              "The candidate is a solution",
-              "There is no solution",
-              "Each real number is a solution",
-            ],
-          ),
-        ],
-        "The bases are the same. Set the arguments equal. A logarithm has a value only for a positive argument.",
-      ),
-  ),
-  kind(
-    12,
-    (vary, found) => {
-      const [b, lead] = [between(vary, 2, 12), between(vary, 1, 2)];
-      const small = between(vary, -7, 5);
-      const large = small + between(vary, 1, 9);
-      const [m, n] = [pick(vary, [1, 2, 3, 4, 5, -1, -2]), between(vary, -9, 20)];
-      const [low, high] = [m * small + n > 0, m * large + n > 0];
-      if (!m || m * small + n === 0 || m * large + n === 0) return undefined;
-      const answer = [2, 0, 1, 2, 0, 1, 3][found % 7];
-      if ((low && high ? 2 : low ? 0 : high ? 1 : 3) !== answer) return undefined;
-      const [p, r] = [m - lead * (small + large), lead * small * large + n];
-      return p && Math.abs(r) < 60 ? { b, lead, p, r, m, n, small, large, answer } : undefined;
-    },
-    ({ b, lead, p, r, m, n, small, large, answer }) =>
-      q(
-        `Solve ${log(b, `${times(lead, "x²")}${p > 0 ? " + " : " − "}${times(Math.abs(p), "x")}${plus(r)}`)} = ${log(b, linear(m, n))}. Find both candidates. Then check them in the original equation.`,
-        [
-          ["Smaller candidate", small],
-          ["Larger candidate", large],
-          oneOf(
-            "Solutions of the original equation",
-            ["Only the smaller candidate", "Only the larger candidate", "Both candidates", "None"][
-              answer
-            ],
-            ["Only the smaller candidate", "Only the larger candidate", "Both candidates", "None"],
-          ),
-        ],
-        "The bases are the same. Set the arguments equal and solve the quadratic equation. Then find the value of an original argument at each candidate.",
-      ),
-  ),
-  kind(
-    12,
-    (vary, found) => {
-      const b = pick(vary, [2, 3, 4, 5, 6, 10]);
-      if (found % 2) {
-        // log(mx + c) − log(x + d) = log k
-        const [m, c, d, k] = [
-          between(vary, 2, 7),
-          between(vary, -9, 20),
-          between(vary, -6, 9),
-          between(vary, 2, 9),
-        ];
-        const x = (k * d - c) / (m - k);
-        return m !== k && c && d && Number.isInteger(x) && x + d > 0 && x && Math.abs(x) < 30
-          ? { b, quotient: true as const, m, c, d, k, x }
-          : undefined;
-      }
-      // log x + log(x + c) = log(x · (x + c)), with a positive solution
-      const [x, c] = [between(vary, 1, 12), between(vary, -9, 9)];
-      const product = x * (x + c);
-      const e = Math.round(Math.log(product) / Math.log(b));
-      const whole = b ** e === product;
-      return c && x + c > 0 && product > 5 && (found % 4 === 0) === whole
-        ? { b, quotient: false as const, c, x, right: whole ? show(e) : log(b, String(product)) }
-        : undefined;
-    },
-    (item) =>
-      item.quotient
-        ? q(
-            `Solve ${log(item.b, linear(item.m, item.c))} − ${log(item.b, linear(1, item.d))} = ${log(item.b, String(item.k))}. First write the left side as one logarithm.`,
-            [
-              ["x", item.x],
-              [`Check: value of ${linear(1, item.d)} at this x`, item.x + item.d],
-            ],
-            "Use the Quotient Property on the left side. Then set the arguments equal.",
-          )
-        : q(
-            `Solve ${log(item.b, "x")} + ${log(item.b, linear(1, item.c))} = ${item.right}. First write the left side as one logarithm. Then check each candidate in the original equation.`,
-            [
-              ["Smaller candidate", Math.min(item.x, -item.x - item.c)],
-              ["Larger candidate", Math.max(item.x, -item.x - item.c)],
-              ["Solution of the original equation", item.x],
-            ],
-            "Use the Product Property on the left side. Write the equation without logarithms. Each original argument must be positive.",
-          ),
-  ),
-  kind(
-    12,
-    (vary, found) => {
-      if (found % 3 === 0) {
-        const [e, level] = [between(vary, 4, 7), between(vary, 62, 99)];
-        const x = 10 ** (level / 10 - e);
-        return x > 5 && x < 600 && clear(x, 0) ? { type: 0, given: level, e, x } : undefined;
-      }
-      const given =
-        found % 3 === 1 ? between(vary, 41, 89) / 10 : between(vary, 101, 149) + vary(2) / 2;
-      const exponent = found % 3 === 1 ? 11.8 + 1.5 * given : given / 10;
-      const e = Math.floor(exponent);
-      const x = 10 ** (exponent - e);
-      return exponent - e > 0.03 && exponent - e < 0.97 && clear(x, 2)
-        ? { type: found % 3, given, e, x }
-        : undefined;
-    },
-    ({ type, given, e, x }) =>
-      type === 0
-        ? q(
-            `The loudness L of a sound, in decibels, is L = 10 log₁₀ R. One singer has the relative intensity 10^${e}. A choir with x equal singers has R = x · 10^${e}. Find x for a loudness of ${given} decibels.`,
-            [
-              ["Value of log₁₀ R", given / 10],
-              ["x, to the nearest whole number", round(x, 0)],
-            ],
-            "Substitute the loudness for L. Isolate the logarithm. Then write the equation in exponential form.",
-          )
-        : q(
-            type === 1
-              ? `The energy E of an earthquake, in ergs, satisfies log₁₀ E = 11.8 + 1.5M. M is the magnitude. An earthquake has the magnitude ${given}. Find E in scientific notation, E = s × 10^n.`
-              : `The loudness L of a siren, in decibels, is L = 10 log₁₀ R. R is the relative intensity. A siren has a loudness of ${given} decibels. Find R in scientific notation, R = s × 10^n.`,
-            [
-              [
-                type === 1 ? "Value of log₁₀ E" : "Value of log₁₀ R",
-                round(type === 1 ? 11.8 + 1.5 * given : given / 10, 4),
-              ],
-              ["s, with 1 ≤ s < 10, to two decimal places", round(x, 2)],
-              ["n", e],
-            ],
-            "Substitute the given number. Isolate the logarithm. Then write the equation in exponential form.",
-          ),
-  ),
+  (index) => isolatedLog(2 * index),
+  equalLinear,
+  (index) => isolatedLog(2 * index + 1),
+  logStories,
+);
+const logQuadratics = rotate(
+  "solve-logarithmic-equations-that-lead-to-a-quadratic-equation",
+  condensedProduct,
+  equalQuadratic,
 );
 
 // ---------- 827 Evaluate logarithms ----------
@@ -2547,6 +2530,7 @@ export const b01: SkillQuestions[] = [
   logForms,
   logProperties,
   logEquations,
+  logQuadratics,
   logValues,
   changeOfBase,
   logIntersection,

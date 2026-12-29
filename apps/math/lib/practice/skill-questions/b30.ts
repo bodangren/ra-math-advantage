@@ -1145,7 +1145,8 @@ const eliminate = (kind: number) => (i: number) => {
     `${style === 1 ? "Remove the parentheses first. " : ""}Look for two coefficients that are equal or opposite. Then combine the left sides and the right sides.`,
   );
 };
-const directElimination = rotate(...[1, 2, 0, 3].map(eliminate));
+const addElimination = rotate(...[1, 0].map(eliminate));
+const subtractElimination = rotate(...[2, 3].map(eliminate));
 
 // ---------- 244: substitution or elimination ----------
 
@@ -1583,7 +1584,8 @@ const makers: [name: string, make: (seed: number) => Question][] = [
   ["recognize-no-solution-or-infinitely-many-solutions-during-su", specialSystems],
   ["represent-a-two-digit-number-and-its-digit-reversal-with-lin", digitReversal],
   ["choose-addition-or-subtraction-for-direct-elimination", chooseOperation],
-  ["solve-systems-of-linear-equations-using-elimination-by-addit", directElimination],
+  ["solve-systems-of-linear-equations-using-elimination-by-addit", addElimination],
+  ["solve-systems-of-linear-equations-by-subtracting-the-equations", subtractElimination],
   ["choose-between-substitution-and-elimination", chooseMethod],
   ["construct-a-system-for-a-specified-elimination-multiplier", buildSystem],
   ["diagnose-equation-combination-errors-in-elimination", eliminationErrors],

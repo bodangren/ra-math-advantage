@@ -41,9 +41,18 @@ export default async function StudentPracticePage({ params }: { params: CoursePa
       ) : (
         <p>
           {daily
-            ? "You finished the practice that is due now. Come back tomorrow, or continue your lessons."
+            ? daily.usedUp.length
+              ? "You used all the questions of these skills. Ask your teacher for help."
+              : "You finished the practice that is due now. Come back tomorrow, or continue your lessons."
             : "Ask your teacher to add you to a class."}
         </p>
+      )}
+      {!daily?.question && !!daily?.usedUp.length && (
+        <ul className="list-disc pl-5">
+          {daily.usedUp.map((title) => (
+            <li key={title}>{title}</li>
+          ))}
+        </ul>
       )}
       <Link className={link} href={coursePath("student", courseKey, "knowledge-state")}>
         See your objectives

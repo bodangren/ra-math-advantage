@@ -2438,11 +2438,6 @@ const findVector = rotate(
   },
 );
 
-const RIGID = [
-  "It is a translation, so the triangles are congruent",
-  "It is a different rigid motion, so the triangles are congruent",
-  "It is not a rigid motion, so the triangles are not congruent",
-];
 const isTranslation = rotate(
   (i) => {
     const kind = (i * 3 + 1) % 4;
@@ -2500,45 +2495,6 @@ const isTranslation = rotate(
     );
   },
   (i) => {
-    const kind = i % 3;
-    const [w, h] = at(
-      [
-        [4, 2],
-        [3, 5],
-        [6, 4],
-        [2, 6],
-        [5, 3],
-      ] as Point[],
-      i,
-    );
-    const a: Point = [at([1, 2, -7, -3, 0], i), at([2, -6, 1, -4], i)];
-    const figure: Point[] = [a, add(a, [w, 0]), add(a, [0, h])];
-    const v = at(VECTORS, i + 3);
-    const rigid = at(
-      [mirrorX(-1), turn(2, [0, 0]), turn(1, [1, 0]), mirrorY(2), turn(3, [0, -1])],
-      i,
-    );
-    const stretch: Move = at(
-      [
-        ([x, y]) => [2 * x, 2 * y],
-        ([x, y]) => [x + v[0], 2 * y],
-        ([x, y]) => [3 * x, y + v[1]],
-      ] as Move[],
-      Math.floor(i / 3),
-    );
-    const image = figure.map(kind === 0 ? (p) => add(p, v) : kind === 1 ? rigid : stretch);
-    const length = (p: Point, r: Point) => Math.abs(p[0] - r[0]) + Math.abs(p[1] - r[1]);
-    return q(
-      `Triangle ABC has a right angle at A and the vertices ${named("ABC", figure)}. Triangle A′B′C′ has a right angle at A′ and the vertices ${named("ABC", image, "′")}. Find the lengths of the two legs of the image. Compare them with AB and AC. Then compare the vectors from each vertex to its image, and choose the correct conclusion.`,
-      [
-        ["Length of A′B′ (units)", length(image[0], image[1])],
-        ["Length of A′C′ (units)", length(image[0], image[2])],
-        choice("Conclusion", RIGID[kind], ...RIGID.filter((_, k) => k !== kind)),
-      ],
-      "The legs are horizontal or vertical, so you can count units. A rigid motion keeps all lengths. A translation also moves all vertices by the same vector.",
-    );
-  },
-  (i) => {
     const v = at(VECTORS, i + 22);
     const figure = at(QUADRILATERALS, i + 2).map((p) => add(p, [-(i % 3), i % 5]));
     const bad = (i * 3 + 1 + Math.floor(i / 4)) % 4;
@@ -2563,6 +2519,80 @@ const isTranslation = rotate(
       "Find the vector from each vertex to its image. Three vectors are equal. Use this vector for the other vertex.",
     );
   },
+);
+
+const RIGID = [
+  "It is a translation, so the figures are congruent",
+  "It is a different rigid motion, so the figures are congruent",
+  "It is not a rigid motion, so the figures are not congruent",
+];
+/** A right triangle or a rectangle and its image. */
+const compareFigures = (i: number, corners: 3 | 4) => {
+  const kind = (i + corners) % 3;
+  const [w, h] = at(
+    [
+      [4, 2],
+      [3, 5],
+      [6, 4],
+      [2, 6],
+      [5, 3],
+    ] as Point[],
+    i + corners,
+  );
+  const a: Point = [at([1, 2, -7, -3, 0], i), at([2, -6, 1, -4], i + corners)];
+  const square: Point[] = [a, add(a, [w, 0]), add(a, [w, h]), add(a, [0, h])];
+  const figure = corners === 4 ? square : [square[0], square[1], square[3]];
+  const v = at(VECTORS, i + 3 * corners);
+  const rigid = at(
+    [mirrorX(-1), turn(2, [0, 0]), turn(1, [1, 0]), mirrorY(2), turn(3, [0, -1])],
+    i,
+  );
+  const stretch: Move = at(
+    [
+      ([x, y]) => [2 * x, 2 * y],
+      ([x, y]) => [x + v[0], 2 * y],
+      ([x, y]) => [3 * x, y + v[1]],
+    ] as Move[],
+    Math.floor(i / 3),
+  );
+  const image = figure.map(kind === 0 ? (p) => add(p, v) : kind === 1 ? rigid : stretch);
+  const length = (p: Point, r: Point) => Math.abs(p[0] - r[0]) + Math.abs(p[1] - r[1]);
+  const names = corners === 4 ? "ABCD" : "ABC";
+  const last = names[corners - 1];
+  const start =
+    corners === 4
+      ? `Rectangle ABCD has the vertices ${named(names, figure)}. Rectangle A′B′C′D′ has the vertices ${named(names, image, "′")}.`
+      : `Triangle ABC has a right angle at A and the vertices ${named(names, figure)}. Triangle A′B′C′ has a right angle at A′ and the vertices ${named(names, image, "′")}.`;
+  return q(
+    `${start} Find the lengths of A′B′ and A′${last}′. Compare them with AB and A${last}. Then compare the vectors from each vertex to its image, and choose the correct conclusion.`,
+    [
+      ["Length of A′B′ (units)", length(image[0], image[1])],
+      [`Length of A′${last}′ (units)`, length(image[0], image[corners - 1])],
+      choice("Conclusion", RIGID[kind], ...RIGID.filter((_, k) => k !== kind)),
+    ],
+    "The sides are horizontal or vertical, so you can count units. A rigid motion keeps all lengths. A translation also moves all vertices by the same vector.",
+  );
+};
+const translationCongruence = rotate(
+  (i) => compareFigures(i, 3),
+  (i) => {
+    const v = at(VECTORS, i + 11);
+    const a = spot(i + 1);
+    const [ab, bc] = [5 + ((i * 3) % 8), 7 + ((i * 5) % 9)];
+    const angle = 41 + ((i * 17) % 73);
+    return q(
+      `In triangle ABC, AB = ${ab} cm, BC = ${bc} cm and m∠B = ${angle}°. A translation maps triangle ABC to triangle DEF. A goes to D, B goes to E and C goes to F. The translation moves A${pt(a)} to D${pt(add(a, v))}. Find the translation vector ⟨a, b⟩. Then use the congruent triangles to find the measures in triangle DEF.`,
+      [
+        ["a", v[0]],
+        ["b", v[1]],
+        ["DE in cm", ab],
+        ["EF in cm", bc],
+        ["m∠E in degrees", angle],
+      ],
+      "A translation is a rigid motion. It keeps each length and each angle measure. Match the vertices in order.",
+    );
+  },
+  (i) => compareFigures(i, 4),
 );
 
 const ERRORS = [
@@ -2696,6 +2726,10 @@ export const b41: SkillQuestions[] = [
   { id: `${ID}find-the-distance-from-a-point-to-a-line-in-the-coordinate-p`, make: pointToLine },
   { id: `${ID}graph-the-image-of-a-figure-after-a-reflection-over-a-given`, make: reflections },
   { id: `${ID}determine-whether-a-given-transformation-between-two-figures`, make: isTranslation },
+  {
+    id: `${ID}use-a-translation-to-decide-that-two-figures-are-congruent`,
+    make: translationCongruence,
+  },
   { id: `${ID}find-the-translation-vector-that-maps-a-preimage-to-its-imag`, make: findVector },
   { id: `${ID}translate-a-point-or-figure-by-a-given-vector`, make: translate },
   { id: `${ID}analyze-properties-preserved-under-rotations-and-identify-co`, make: rotationFacts },

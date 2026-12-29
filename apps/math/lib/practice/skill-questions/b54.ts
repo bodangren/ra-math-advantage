@@ -1075,6 +1075,12 @@ const boundaryRows = chosen(
   ],
   (m, b) => gcd(m, b) === 1,
 );
+const CURVES = [
+  "It rises and gets flatter",
+  "It falls and gets flatter",
+  "It rises and gets steeper",
+  "It falls and gets steeper",
+];
 const squareRootGraphs = rotate(
   (i) => {
     const [a, h, k] = at(rootRows, i);
@@ -1129,28 +1135,18 @@ const squareRootGraphs = rotate(
   },
   (i) => {
     const [m, b, k, s] = at(boundaryRows, i);
-    const x = (s * s - b) / m;
-    const [sign, line, side] = [
-      ["<", "Dashed", "below"],
-      ["≥", "Solid", "above"],
-      [">", "Dashed", "above"],
-      ["≤", "Solid", "below"],
-    ][i % 4];
-    const d = (i % 3) - 1;
-    const y = s + k + d;
-    const inside = { "<": d < 0, "≥": d >= 0, ">": d > 0, "≤": d <= 0 }[sign] as boolean;
-    const OPTIONS = ["Dashed", "Solid"].flatMap((l) =>
-      ["above", "below"].map((t) => `${l} boundary, shade ${t} it`),
-    );
+    const x = ratio(s * s - b, m);
+    const up = i % 2 === 0;
+    const root = `${up ? "" : "−"}√(${sum([m, "x"], [b, ""])})`;
     return q(
-      `Graph y ${sign} √(${sum([m, "x"], [b, ""])})${plus(k)}. Find the start of the domain. Then test the point (${ratio(s * s - b, m)}, ${num(y)}). ${FRACTION}`,
+      `Graph y = ${root}${plus(k)}. Find the start point and one more point. Then describe the graph. ${FRACTION}`,
       [
-        ["Smallest x where the root is a real number", -b / m],
-        [`Height of the boundary at x = ${ratio(s * s - b, m)}`, tidy(Math.sqrt(m * x + b) + k)],
-        from("Boundary and shaded region", OPTIONS, `${line} boundary, shade ${side} it`),
-        from("Is the test point a solution?", ["Yes", "No"], inside ? "Yes" : "No"),
+        ["Start point: x-coordinate", -b / m],
+        ["Start point: y-coordinate", k],
+        [`y at x = ${x}`, (up ? s : -s) + k],
+        from("Shape of the graph from left to right", CURVES, CURVES[up ? 0 : 1]),
       ],
-      "Find where the expression below the root is 0. The inequality sign tells you if points on the boundary are solutions.",
+      "Find where the expression below the root is 0. The graph starts there. Compare the heights of the two points.",
     );
   },
   (i) => {

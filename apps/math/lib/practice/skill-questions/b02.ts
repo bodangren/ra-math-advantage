@@ -1,5 +1,5 @@
 import { q, choice, round, samples, graphInputs, type Chart, type Field } from "../im3-questions";
-import type { SkillQuestions } from "./types";
+import { later, type SkillQuestions } from "./types";
 
 const at = <T>(list: readonly T[], i: number): T =>
   list[((i % list.length) + list.length) % list.length];
@@ -118,6 +118,227 @@ function sinusoidGraph(seed: number) {
 }
 
 // Mastery Advantage questions for the skills of batch 2.
+// ---------- 914: trigonometric equations and inequalities ----------
+
+const angleField = (label: string, u: number): Field => [asPi(label), u / 12];
+const solutionFields = (list: number[]) =>
+  list.map((u, i) =>
+    angleField(
+      `Solution ${i + 1}${i === 0 ? ", the least one" : i === list.length - 1 ? ", the greatest one" : ""}`,
+      u,
+    ),
+  );
+const ORDERED = "Enter all the solutions in this interval from the least to the greatest.";
+/** The angles in one turn, in order, with the given exact sine or cosine. */
+const specialAngles = (f: "sin" | "cos", value: string) =>
+  [2, 3, 4, 8, 9, 10, 14, 15, 16, 20, 21, 22].filter((u) => exact(f, u) === value);
+const EVERY =
+  "Every solution is one of these angles plus a whole multiple of T. Find the least positive T";
+
+function linearTrig(seed: number) {
+  const t = Math.floor(seed / 4);
+  const again = Math.floor(t / 10);
+  const value = at(
+    ["1/2", "−√2/2", "√3/2", "−1/2", "√2/2", "−√3/2", "√2/2", "1/2", "−√3/2", "−1/2"],
+    t,
+  );
+  const twice = value.replace("/2", "");
+  const opposite = twice.startsWith("−") ? twice.slice(1) : `−${twice}`;
+  const f = (t + again) % 2 ? "sin" : "cos";
+  switch (seed % 4) {
+    case 0: {
+      const n = at([3, 5, 2, 7, 4], t + again);
+      return q(
+        `Solve ${2 * n} ${f} θ${plus(opposite === "1" || opposite === "−1" ? m(n * Number(opposite.replace("−", "-"))) : opposite.replace("√", `${n}√`))} = 0. First find the solutions for 0 ≤ θ < 2π. ${ORDERED} Then find all real solutions.`,
+        [...solutionFields(specialAngles(f, value)), angleField(EVERY, 24)],
+        `Isolate ${f} θ. Find the reference angle. Use the sign to find the two quadrants. Then use the period of the function.`,
+      );
+    }
+    case 1: {
+      const [u, b] = at(
+        [
+          [4, 1],
+          [9, 1],
+          [2, 2],
+          [8, 1],
+          [3, 2],
+          [10, 1],
+          [4, 2],
+          [8, 2],
+          [9, 2],
+          [2, 1],
+          [10, 2],
+          [3, 1],
+          [4, 1],
+          [8, 1],
+          [2, 2],
+        ],
+        t,
+      );
+      const text = exact("tan", u);
+      const [left, right] = text.endsWith("/3")
+        ? ["3", text.replace("/3", "")]
+        : t % 2
+          ? ["2", text === "−1" ? "−2" : text === "1" ? "2" : text.replace("√3", "2√3")]
+          : ["", text];
+      const [k, side] = t < 12 ? [left, right] : ["5", text.replace("√3", "5√3")];
+      const factor = text.endsWith("/3") ? left : k;
+      return q(
+        `Solve ${factor}${factor && " "}tan${b === 1 ? " θ" : "(2θ)"} = ${text.endsWith("/3") ? right : side}. First look at the interval ${t === 14 ? "0 ≤ θ < π" : "0 ≤ θ < 2π"}. ${ORDERED} Then find all real solutions.`,
+        [
+          ...solutionFields(
+            Array.from({ length: t === 14 ? b : 2 * b }, (_, i) => (u + 12 * i) / b),
+          ),
+          angleField(EVERY, 12 / b),
+        ],
+        "Isolate the tangent. Find one angle with this tangent. The tangent repeats after π. If the argument is 2θ, find each value of 2θ first and divide by 2 at the end.",
+      );
+    }
+    case 2: {
+      const g = t % 2 ? "cos" : "sin";
+      const b = at([2, 3, 4], t + Math.floor(t / 6));
+      const height = at(["1/2", "−√2/2", "√3/2", "−1/2", "√2/2", "−√3/2"], t);
+      const turns = b === 2 ? 2 : b === 4 ? 4 : 3;
+      const end = b === 2 ? 24 : 12;
+      const list = Array.from({ length: turns }, (_, i) =>
+        specialAngles(g, height).map((u) => (u + 24 * i) / b),
+      )
+        .flat()
+        .filter((u) => u < end);
+      return q(
+        `Solve 2 ${g}(${b}θ) = ${height.replace("/2", "")}. First look at the interval 0 ≤ θ < ${pi(end, 12)}. ${ORDERED} Then find all real solutions.`,
+        [...solutionFields(list), angleField(EVERY, 24 / b)],
+        `Find every value of the argument ${b}θ first. If θ goes through one turn, ${b}θ goes through ${b} turns. Divide by ${b} at the end.`,
+      );
+    }
+    default: {
+      const [one, two] = specialAngles(f, value);
+      const sign = at(["≥", ">", "<", "≤", "≤", "<", ">", "≥", "<", ">"], t + again);
+      const greater = sign === ">" || sign === "≥";
+      // Test the angle halfway between the two boundary angles.
+      const middle = (Math.PI * (one + two)) / 24;
+      const big = (f === "sin" ? Math.sin(middle) : Math.cos(middle)) > 0.99;
+      const between = big === greater;
+      const closed = sign === "≥" || sign === "≤";
+      return q(
+        `Solve 2 ${f} θ ${sign} ${twice} for 0 ≤ θ < 2π. Let A and B be the two boundary angles, with A < B.`,
+        [
+          angleField("A", one),
+          angleField("B", two),
+          pick("Solution", setTypes, setTypes[(between ? 0 : 2) + (closed ? 1 : 0)]),
+        ],
+        "Change the inequality to an equation to find the boundary angles. Test one angle in each interval between them.",
+      );
+    }
+  }
+}
+
+/** Twice a value of sine or cosine. The numbers ±4 and ±6 have no angle. */
+const halves = [0, 1, -1, 2, -2, 4, -4, 6, -6];
+/** u − r as a factor with whole numbers. */
+const factorOf = (r: number, u: string) =>
+  r % 2 ? `(2 ${u}${plus(m(-r))})` : r === 0 ? u : `(${u}${plus(m(-r / 2))})`;
+/** The terms of (u − r/2)(u − s/2), multiplied by its denominators. */
+const expanded = (r: number, s: number, f: string) => {
+  const [p, k] = [r % 2 ? 2 : 1, s % 2 ? 2 : 1];
+  const [c, d] = [(-r * p) / 2, (-s * k) / 2];
+  const term = (n: number, name: string) =>
+    n === 0 ? "0" : `${n < 0 ? "−" : ""}${Math.abs(n) === 1 ? "" : `${Math.abs(n)} `}${name}`;
+  return [term(p * k, `${f}²θ`), term(p * d + k * c, `${f} θ`), m(c * d || 0)];
+};
+const whereHalf = (f: "sin" | "cos", r: number) =>
+  Array.from({ length: 24 }, (_, u) => u).filter(
+    (u) => Math.abs(2 * Math[f]((u * Math.PI) / 12) - r) < 1e-9,
+  );
+/** Two different roots. At least one of them has an angle. The order is mixed. */
+const quadraticCases = later(() => {
+  const all = (["sin", "cos"] as const).flatMap((f) =>
+    halves.flatMap((r, i) =>
+      halves
+        .slice(i + 1)
+        .filter(() => Math.abs(r) <= 2)
+        .map((s) => ({ f, r: Math.min(r, s), s: Math.max(r, s) })),
+    ),
+  );
+  return all.map((_, i) => all[(i * 23) % all.length]);
+});
+
+function quadraticTrig(seed: number) {
+  const { f, r, s } = at(quadraticCases(), seed);
+  const [square, middle, last] = expanded(r, s, f);
+  const minus = (text: string) =>
+    text === "0" ? "0" : text.startsWith("−") ? text.slice(1) : `−${text}`;
+  // Some equations have terms on the right side.
+  const equation = [
+    `${square}${plus(middle)}${plus(last)} = 0`,
+    `${square}${plus(middle)} = ${minus(last)}`,
+    `${square}${plus(last)} = ${minus(middle)}`,
+  ][seed % 3];
+  const list = [...whereHalf(f, r), ...whereHalf(f, s)].sort((a, b) => a - b);
+  return q(
+    `Solve ${equation} for 0 ≤ θ < 2π. First let u = ${f} θ and solve the quadratic equation for u by factoring. Then find the angles. ${ORDERED}`,
+    [
+      ["Smaller root u of the quadratic equation", r / 2],
+      ["Larger root u of the quadratic equation", s / 2],
+      ...solutionFields(list),
+    ],
+    "Move all terms to one side and factor. Sine and cosine are never less than −1 or greater than 1, so a root u outside this range gives no angle. Find every angle for each other root.",
+  );
+}
+
+/** Inequalities with a solution of one or two open or closed intervals. */
+const inequalityCases = later(() => {
+  const list = quadraticCases().flatMap(({ f, r, s }) =>
+    (["<", ">", "≤", "≥"] as const).flatMap((relation) => {
+      const value = (u: number) => {
+        const x = 2 * Math[f]((u * Math.PI) / 12);
+        return Math.round((x - r) * (x - s) * 1e6);
+      };
+      const wants = relation === "<" || relation === "≤" ? -1 : 1;
+      const zeros = [...whereHalf(f, r), ...whereHalf(f, s)].sort((a, b) => a - b);
+      const cuts = [...zeros.filter((u) => u > 0), 24];
+      const intervals: [number, number][] = [];
+      let from = 0;
+      for (const to of cuts) {
+        if (Math.sign(value((from + to) / 2)) === wants) intervals.push([from, to]);
+        from = to;
+      }
+      // The ends 0 and 2π must not change the type of an interval, and no zero is alone.
+      const ends = intervals.flat();
+      const clean =
+        ends.every((u) => value(u % 24) === 0) &&
+        new Set(ends).size ===
+          (relation === "<" || relation === ">" ? new Set(ends).size : ends.length) &&
+        (relation === "<" ||
+          relation === ">" ||
+          (ends.every((u) => u > 0 && u < 24) && zeros.every((u) => ends.includes(u))));
+      return clean && (intervals.length === 1 || intervals.length === 2)
+        ? [{ f, r, s, relation, ends }]
+        : [];
+    }),
+  );
+  return list;
+});
+
+function quadraticTrigInequality(seed: number) {
+  const { f, r, s, relation, ends } = at(inequalityCases(), seed);
+  const [square, middle, last] = expanded(r, s, f);
+  const u = `${f} θ`;
+  const left =
+    seed % 4 === 3
+      ? r === 0 || s === 0
+        ? `${factorOf(0, u)} · ${factorOf(r || s, u)}`
+        : `${factorOf(r, u)}${factorOf(s, u)}`
+      : `${square}${plus(middle)}${plus(last)}`;
+  const mark = relation === "<" || relation === ">" ? "<" : "≤";
+  const part = (a: string, b: string) => `${a} ${mark} θ ${mark} ${b}`;
+  return q(
+    `Solve ${left} ${relation} 0 for 0 ≤ θ < 2π. ${ends.length === 4 ? `The solution is ${part("A", "B")} or ${part("C", "D")}, with A < B ≤ C < D.` : `The solution is one interval, ${part("A", "B")}.`}`,
+    ends.map((angle, i) => angleField("ABCD"[i], angle)),
+    "Write the left side as a product. Find the angles that make each factor zero. Put them on a sign chart from 0 to 2π and test one angle in each interval.",
+  );
+}
+
 export const b02: SkillQuestions[] = [
   {
     id: "math.us-hs.skill.fit-a-continuous-exponential-rate",
@@ -918,7 +1139,6 @@ export const b02: SkillQuestions[] = [
       const t = Math.floor(seed / 2);
       const secant = seed % 4 > 1;
       const f = secant ? "sec" : "csc";
-      const base = secant ? "cos" : "sin";
       const inside = (b: number, below: number) =>
         `${b === 1 ? "" : b}x${below === 1 ? "" : `/${below}`}`;
       if (seed % 2 === 0) {
@@ -951,55 +1171,55 @@ export const b02: SkillQuestions[] = [
           "Write each function with sine and cosine. A vertical asymptote occurs where the denominator is zero. Use the highest and lowest values of the sine or cosine function to find the range. A cotangent is zero where its cosine is zero.",
         );
       }
-      const [top, bottom] = at(
+      const [b, below] = at(
         [
-          [2, 1],
-          [-1, 1],
-          [5, 2],
-          [1, 2],
-          [-4, 3],
-          [3, 1],
           [1, 1],
-          [-3, 4],
-          [-5, 1],
-        ],
-        t,
-      );
-      const [ct, cb] = at(
-        [
-          [-1, 3],
           [2, 1],
-          [3, 4],
-          [-5, 2],
           [1, 2],
-          [-4, 1],
-          [2, 5],
-        ],
+          [3, 1],
+          [1, 3],
+          [4, 1],
+          [1, 4],
+        ] as const,
         t,
       );
-      const p = at([5, -3, 7, 2, -6], t);
-      const s = at([2, -1, 4, -5], t);
-      const k = bottom * at([2, -1, 3, 1], t);
-      const j = cb * at([1, -2, 3], t);
-      const size = Math.abs(bottom / top);
-      const turns = at([2, 3, 4, 5], t);
-      const term = (n: number, name: string) =>
-        plus(`${n < 0 ? "−" : ""}${Math.abs(n) === 1 ? "" : `${Math.abs(n)} `}${name}`);
+      const size = at([2, 5, 3, 7, 4], t);
+      const a = Math.floor(t / 2) % 2 ? -size : size;
+      const d = at([1, -2, 4, -5, 3, 6, -1], t + Math.floor(t / 7));
+      if (seed % 4 === 1) {
+        // One period has two branches. A quarter of the period is this multiple of π.
+        const quarter = below / (2 * b);
+        const h = Math.floor(seed / 4) % 2 ? "sec" : "csc";
+        const first = h === "sec" ? 0 : quarter;
+        const types = ["Relative minimum", "Relative maximum"];
+        return q(
+          `Graph h(x) = ${co(a)}${h}(${inside(b, below)})${plus(m(d))} for ${h === "sec" ? "0 ≤ x" : "0 < x"} < ${pi(2 * below, b)}. This is one period. Give the points where the two branches turn, in order from left to right, and the asymptote between them.`,
+          [
+            [asPi("First turning point: x-value"), first],
+            ["First turning point: y-value", d + a],
+            pick("Type of the first turning point", [...types, "Neither"], types[a > 0 ? 0 : 1]),
+            [asPi("Vertical asymptote between the two turning points: x-value"), first + quarter],
+            [asPi("Second turning point: x-value"), first + 2 * quarter],
+            ["Second turning point: y-value", d - a],
+          ],
+          `Start with the graph of the ${h === "sec" ? "cosine" : "sine"} function that has the same argument. The reciprocal function has an asymptote at each zero of this function. It turns at each highest and lowest point.`,
+        );
+      }
+      const period = below / b;
+      const turns = at([1, 2, 1, 3], t);
       return q(
-        `Solve each equation for the reciprocal function. Then change it to an equation with sine, cosine or tangent.\nEquation 1: ${m(p)}${term(k, `${f} x`)} = ${m(p + (k * top) / bottom)}\nEquation 2: ${m(s)}${term(j, "cot x")} = ${m(s + (j * ct) / cb)}`,
+        `Graph h(x) = ${co(a)}cot(${inside(b, below)})${plus(m(d))}. Look at the branch that starts at the vertical asymptote x = ${pi((turns - 1) * below, b)} and continues to the right to the next asymptote.`,
         [
-          [`Equation 1: ${f} x${orFraction}`, top / bottom],
-          [`Equation 1: ${base} x${orFraction}`, bottom / top],
-          size === 1
-            ? [
-                asPi("The one solution of equation 1 for 0 ≤ x < 2π"),
-                (top < 0 ? 1 : 0) + (secant ? 0 : 1 / 2),
-              ]
-            : ["Number of solutions of equation 1 for 0 ≤ x < 2π", size > 1 ? 0 : 2],
-          [`Equation 2: tan x${orFraction}`, cb / ct],
-          [`Number of solutions of equation 2 for 0 ≤ x < ${turns}π`, turns],
+          [asPi("Next vertical asymptote: x-value"), turns * period],
+          [asPi("Point on the midline y = " + m(d) + ": x-value"), (turns - 1 / 2) * period],
+          [`y-value where the argument is ${pi(4 * turns - 3, 4)}`, d + a],
+          pick(
+            "Direction of the branch from left to right",
+            ["It rises", "It falls", "It falls and then rises"],
+            a > 0 ? "It falls" : "It rises",
+          ),
         ],
-        `Isolate the reciprocal function first. Then take the reciprocal of both sides. The values of ${base} x are from −1 to 1. The tangent graph repeats after π.`,
+        "Write the cotangent as cosine divided by sine. The asymptotes are at the zeros of the sine. The cotangent is 0 at the zeros of the cosine. A negative outer factor turns the branch over.",
       );
     },
   },
@@ -1283,149 +1503,15 @@ export const b02: SkillQuestions[] = [
   },
   {
     id: "math.us-hs.skill.solve-trigonometric-equations-on-specified-intervals",
-    make: (seed) => {
-      const t = Math.floor(seed / 6);
-      const least = (label: string, u: number): Field => [asPi(label), u / 12];
-      // The angles in one turn, in order, with the given exact sine or cosine.
-      const angles = (f: "sin" | "cos", value: string) =>
-        [2, 3, 4, 8, 9, 10, 14, 15, 16, 20, 21, 22].filter((u) => exact(f, u) === value);
-      const value = at(
-        ["1/2", "−√2/2", "√3/2", "−1/2", "√2/2", "−√3/2", "√2/2", "1/2", "−√3/2", "−1/2"],
-        t,
-      );
-      const twice = value.replace("/2", "");
-      const opposite = twice.startsWith("−") ? twice.slice(1) : `−${twice}`;
-      const f = t % 2 ? "sin" : "cos";
-      const every =
-        "Every solution is one of these two angles plus a whole multiple of T. Find the least positive T";
-      switch (seed % 6) {
-        case 0: {
-          const [one, two] = angles(f, value);
-          const n = at([3, 5, 2, 7, 4], t);
-          return q(
-            `Solve ${2 * n} ${f} θ${plus(opposite === "1" || opposite === "−1" ? m(n * Number(opposite.replace("−", "-"))) : opposite.replace("√", `${n}√`))} = 0. First find the solutions for 0 ≤ θ < 2π. Then find all real solutions.`,
-            [
-              least("Smaller solution in the interval", one),
-              least("Greater solution in the interval", two),
-              least(every, 24),
-            ],
-            `Isolate ${f} θ. Find the reference angle. Use the sign to find the two quadrants. Then use the period of the function.`,
-          );
-        }
-        case 1: {
-          const u = at([4, 9, 2, 8, 3, 10, 4, 8, 9, 2], t);
-          const b = at([1, 1, 1, 1, 1, 1, 2, 2, 2, 2], t);
-          const text = exact("tan", u);
-          const [left, right] = text.endsWith("/3")
-            ? ["3", text.replace("/3", "")]
-            : t % 2
-              ? ["2", text === "−1" ? "−2" : text.replace("√3", "2√3")]
-              : ["", text];
-          return q(
-            `Solve ${left}${left && " "}tan${b === 1 ? " θ" : "(2θ)"} = ${right}. First look at the interval 0 ≤ θ < 2π. Then find all real solutions.`,
-            [
-              least("Least solution in the interval", u / b),
-              least("Greatest solution in the interval", (u + 12 * (2 * b - 1)) / b),
-              least(
-                "Every solution is the least solution plus a whole multiple of T. Find the least positive T",
-                12 / b,
-              ),
-            ],
-            "Isolate the tangent. Find one angle with this tangent. The tangent repeats after π. If the argument is 2θ, find each value of 2θ first and divide by 2 at the end.",
-          );
-        }
-        case 2: {
-          const g = t % 2 ? "cos" : "sin";
-          const [one, two] = angles(g, value);
-          const b = at([2, 3, 4, 2, 3, 4, 2, 3, 4, 3], t);
-          return q(
-            `Solve 2 ${g}(${b}θ) = ${twice}. First look at the interval 0 ≤ θ < 2π. Then find all real solutions.`,
-            [
-              least("Least solution in the interval", one / b),
-              least("Second least solution in the interval", two / b),
-              ["Number of solutions in the interval", 2 * b],
-              least(every, 24 / b),
-            ],
-            `Find every value of the argument ${b}θ first. If θ goes through one turn, ${b}θ goes through ${b} turns. Divide by ${b} at the end.`,
-          );
-        }
-        case 3: {
-          const [one, two] = angles(f, value);
-          const sign = at(["≥", ">", "<", "≤", "≤", "<", ">", "≥", "<", ">"], t);
-          const greater = sign === ">" || sign === "≥";
-          // Test the angle halfway between the two boundary angles.
-          const middle = (Math.PI * (one + two)) / 24;
-          const above = (f === "sin" ? Math.sin(middle) : Math.cos(middle)) > 0;
-          const big = Math.abs(f === "sin" ? Math.sin(middle) : Math.cos(middle)) > 0.99 && above;
-          const between = big === greater;
-          const closed = sign === "≥" || sign === "≤";
-          return q(
-            `Solve 2 ${f} θ ${sign} ${twice} for 0 ≤ θ < 2π. Let A and B be the two boundary angles, with A < B.`,
-            [
-              least("A", one),
-              least("B", two),
-              pick("Solution", setTypes, setTypes[(between ? 0 : 2) + (closed ? 1 : 0)]),
-            ],
-            "Change the inequality to an equation to find the boundary angles. Put them on a sign chart from 0 to 2π. Test one angle in each interval.",
-          );
-        }
-        case 4: {
-          const parts = "The solution is A < θ < B or C < θ < D, with A < B ≤ C < D.";
-          const chartHint =
-            "Write the left side as a product. Find the angles that make each factor zero. Put them on a sign chart from 0 to 2π and test one angle in each interval.";
-          if (t % 5 === 4) {
-            const v = t === 4 ? "1" : "√3";
-            const [one, two] = angles("cos", `${v}/2`);
-            return q(
-              `Solve (2 cos θ − ${v})(sin θ + 1) < 0 for 0 ≤ θ < 2π. ${parts}`,
-              [least("A", one), least("B", 18), least("C", 18), least("D", two)],
-              chartHint,
-            );
-          }
-          const g = Math.floor(t / 2) % 2 ? "cos" : "sin";
-          const v = at(
-            ["1/2", "−1/2", "√2/2", "−√3/2", "1/2", "√3/2", "−√2/2", "1/2", "√2/2", "1/2"],
-            t,
-          );
-          const [one, two] = angles(g, v);
-          const zeros = g === "cos" ? [6, 18] : v.startsWith("−") ? [12, 24] : [0, 12];
-          const [A, B, C, D] = [one, two, ...zeros].sort((p, r) => p - r);
-          const back = v.replace("/2", "");
-          const middle = back.startsWith("−") ? ` + ${back.slice(1)}` : ` − ${back}`;
-          return q(
-            `Solve 2 ${g}²θ${middle.replace(/ 1$/, " ")}${middle.endsWith(" 1") ? "" : " "}${g} θ < 0 for 0 ≤ θ < 2π. ${parts}`,
-            [least("A", A), least("B", B), least("C", C), least("D", D)],
-            chartHint,
-          );
-        }
-        default: {
-          const [equation, ...solutions] = at<[string, ...number[]]>(
-            [
-              ["2 cos²θ + cos θ − 1 = 0", 4, 12, 20],
-              ["2 sin²θ − 5 sin θ + 2 = 0", 2, 10],
-              ["2 sin²θ + sin θ − 1 = 0", 2, 10, 18],
-              ["cos²θ = cos θ + 2", 12],
-              ["2 cos²θ − cos θ − 1 = 0", 0, 8, 16],
-              ["4 sin²θ = 3", 4, 8, 16, 20],
-              ["2 sin²θ − sin θ − 1 = 0", 6, 14, 22],
-              ["2 cos²θ + 5 cos θ + 2 = 0", 8, 16],
-              ["sin²θ + 3 sin θ + 2 = 0", 18],
-              ["2 cos²θ = 1", 3, 9, 15, 21],
-            ],
-            t,
-          );
-          return q(
-            `Find all solutions of ${equation} for 0 ≤ θ < 2π. If there is only one solution, enter it as the least and as the greatest solution.`,
-            [
-              ["Number of solutions in the interval", solutions.length],
-              least("Least solution", solutions[0]),
-              least("Greatest solution", solutions[solutions.length - 1]),
-            ],
-            "Let u be the sine or the cosine. Solve the quadratic equation for u. Sine and cosine are never less than −1 or greater than 1. Then find every angle for each possible value of u.",
-          );
-        }
-      }
-    },
+    make: linearTrig,
+  },
+  {
+    id: "math.us-hs.skill.solve-quadratic-trigonometric-equations-by-factoring",
+    make: quadraticTrig,
+  },
+  {
+    id: "math.us-hs.skill.solve-quadratic-trigonometric-inequalities-with-a-sign-chart",
+    make: quadraticTrigInequality,
   },
   {
     id: "math.us-hs.skill.determine-concavity-from-rate-of-change",
@@ -1575,6 +1661,8 @@ export const b02: SkillQuestions[] = [
       const t = Math.floor(seed / 4);
       const hint =
         "Mark the start point. Add the time of each stage to the previous time and mark the next point. Join the points of a constant-speed stage with a straight segment. Then add one period to each time to repeat the cycle.";
+      const CORNERS =
+        "The graph starts at t = 0. Number the corners after the start from left to right: corner 1, corner 2, and so on.";
       const task = (quantity: string) =>
         `Sketch two cycles of the graph of ${quantity} against time on paper. Then give these facts about your sketch.`;
       switch (seed % 4) {
@@ -1583,18 +1671,18 @@ export const b02: SkillQuestions[] = [
           const speed = at([2, 3, 4], t);
           const up = at([3, 4, 6, 5], t);
           const wait = at([2, 5, 3, 4, 7, 6], t);
-          const [down, drop] = (up * speed) % 2 ? [1, up * speed] : [2, (up * speed) / 2];
+          const down = (up * speed) % 2 ? 1 : 2;
           const high = low + up * speed;
           const period = up + wait + down;
-          const part = at([1, 2], t);
           return q(
-            `A lift starts ${low} m above the floor. It rises at constant speed to ${high} m in ${up} seconds. It stops for ${wait} seconds. It returns at constant speed to its starting height in ${down} ${down === 1 ? "second" : "seconds"}. It repeats this motion without a pause. ${task("height")}`,
+            `A lift starts ${low} m above the floor. It rises at constant speed to ${high} m in ${up} seconds. It stops for ${wait} seconds. It returns at constant speed to its starting height in ${down} ${down === 1 ? "second" : "seconds"}. It repeats this motion without a pause. ${task("height")} ${CORNERS}`,
             [
-              ["Time when the first cycle ends, in seconds", period],
-              ["Left end of the horizontal segment in the second cycle: time", period + up],
-              ["Right end of the horizontal segment in the second cycle: time", period + up + wait],
-              ["Slope of the falling segment, in meters per second", -drop],
-              [`Height in meters at t = ${period + part} seconds`, low + part * speed],
+              ["Corner 2: time in seconds", up + wait],
+              ["Corner 3: time in seconds", period],
+              ["Corner 3: height in meters", low],
+              ["Corner 4: time in seconds", period + up],
+              ["Corner 5: time in seconds", period + up + wait],
+              ["Corner 5: height in meters", high],
             ],
             hint,
           );
@@ -1608,16 +1696,14 @@ export const b02: SkillQuestions[] = [
           const high = low + rise;
           const period = fill + drain;
           return q(
-            `A tank holds ${low} liters of water. It fills at a constant rate to ${high} liters in ${fill} ${fill === 1 ? "minute" : "minutes"}. It then drains at a constant rate to ${low} liters in ${drain} minutes. The cycle repeats without a pause. ${task("volume")}`,
+            `A tank holds ${low} liters of water. It fills at a constant rate to ${high} liters in ${fill} ${fill === 1 ? "minute" : "minutes"}. It then drains at a constant rate to ${low} liters in ${drain} minutes. The cycle repeats without a pause. ${task("volume")} ${CORNERS}`,
             [
-              ["Time of the second peak, in minutes", period + fill],
-              ["Time when the second cycle ends, in minutes", 2 * period],
-              ["Slope of the rising segments, in liters per minute", rate],
-              [
-                "Slope of the falling segments, in liters per minute (a fraction is allowed)",
-                -rise / drain,
-              ],
-              [`Volume in liters at t = ${m(2 * period - drain / 2)} minutes`, low + rise / 2],
+              ["Corner 1: time in minutes", fill],
+              ["Corner 2: time in minutes", period],
+              ["Corner 2: volume in liters", low],
+              ["Corner 3: time in minutes", period + fill],
+              ["Corner 3: volume in liters", high],
+              ["Right end of the second cycle: time in minutes", 2 * period],
             ],
             hint,
           );
@@ -1642,10 +1728,11 @@ export const b02: SkillQuestions[] = [
                 `Height in inches at t = ${m(time)} seconds`,
                 heights[n],
               ]),
-              [
-                `Slope of the straight line through your points at t = ${m(times[0])} and t = ${m(times[1])}, in inches per second (a fraction is allowed)`,
-                (heights[1] - heights[0]) / (period / 4),
-              ],
+              pick(
+                "Shape of the graph at its highest points",
+                ["A smooth turn", "A sharp corner", "A horizontal segment"],
+                "A smooth turn",
+              ),
             ],
             "Find the height at each quarter turn: the highest point, the center height and the lowest point. The second cycle starts after one period.",
             graphInputs(
@@ -1664,16 +1751,14 @@ export const b02: SkillQuestions[] = [
           const high = low + up * speed;
           const period = wait + up + down;
           return q(
-            `A gate moves in a pattern that repeats without a pause, before and after t = 0. At t = 0 minutes the gate is ${low} cm open. It stays there for ${wait} minutes. It opens at constant speed to ${high} cm in ${up} minutes. It closes at constant speed to ${low} cm in ${down} ${down === 1 ? "minute" : "minutes"}. Sketch the graph of the opening against time on paper. Show the cycle that starts at t = 0 and the cycle before it. Then give these facts about your sketch.`,
+            `A gate moves in a pattern that repeats without a pause, before and after t = 0. At t = 0 minutes the gate is ${low} cm open. It stays there for ${wait} minutes. It opens at constant speed to ${high} cm in ${up} minutes. It closes at constant speed to ${low} cm in ${down} ${down === 1 ? "minute" : "minutes"}. Sketch the graph of the opening against time on paper. Show the cycle that starts at t = 0 and the cycle before it. Number the corners after the left end of the sketch from left to right: corner 1, corner 2, and so on. Then give these facts about your sketch.`,
             [
-              ["Time of the peak in the cycle before t = 0, in minutes", -down],
-              ["Time when the cycle before t = 0 starts, in minutes", -period],
-              ["Slope of the rising segments, in cm per minute", speed],
-              ["Slope of the falling segments, in cm per minute", (low - high) / down],
-              [
-                `Opening in cm at t = ${m(-down - 1)} ${down + 1 === 1 ? "minute" : "minutes"}`,
-                high - speed,
-              ],
+              ["Left end of the sketch: time in minutes", -period],
+              ["Corner 1: time in minutes", -up - down],
+              ["Corner 2: time in minutes", -down],
+              ["Corner 2: opening in cm", high],
+              ["Corner 3: opening in cm", low],
+              ["Corner 5: time in minutes", wait + up],
             ],
             hint,
           );

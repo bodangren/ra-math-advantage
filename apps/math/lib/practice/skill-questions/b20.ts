@@ -1,4 +1,4 @@
-import { q, round, type Field } from "../im3-questions";
+import { choice, q, round, type Field } from "../im3-questions";
 import type { SkillQuestions } from "./types";
 
 type Question = ReturnType<typeof q>;
@@ -575,16 +575,15 @@ const classifyVariable = rotate(
       ...Array.from({ length: 5 - exact - part }, (_, k) => at(WHOLE_ITEMS, i * 2 + k)),
     ];
     const order = [0, 1, 2, 3, 4].map((k) => (k * 2 + i) % 5);
-    const place = part ? LETTERS[order.indexOf(exact)] : "None of them";
     return q(
       `Classify each random variable. ${order.map((k, j) => `${LETTERS[j]}: ${items[k]}.`).join(" ")}`,
       [
-        ["Number of continuous variables in the list", exact],
-        ["Number of discrete variables in the list", 5 - exact],
-        pick(
-          "Discrete variable with some possible values that are not whole numbers",
-          [...LETTERS, "None of them"],
-          place,
+        ...order.map((k, j) =>
+          pick(
+            `Variable ${LETTERS[j]}`,
+            ["Discrete", "Continuous"],
+            k < exact ? "Continuous" : "Discrete",
+          ),
         ),
       ],
       "A continuous variable can have each value in an interval. A discrete variable has separate values. The separate values can include decimals.",
@@ -596,10 +595,29 @@ const classifyVariable = rotate(
       (v) =>
         v >= 0 && v <= most && (step === 0 || Math.abs(v / step - Math.round(v / step)) < 1e-9),
     );
+    const text = (values: number[]) => values.map(num).join(", ");
+    const inside = list.filter((v) => v >= 0 && v <= most);
+    const options = [
+      ...new Set([
+        text(possible),
+        text(inside),
+        text(list.filter((v) => v >= 0)),
+        text(inside.filter((v) => Number.isInteger(v))),
+        text(inside.filter((v) => v > 0 && v < most)),
+        text(possible.slice(1)),
+        text(possible.slice(0, -1)),
+      ]),
+    ]
+      .filter((option) => option)
+      .slice(0, 4);
     return q(
       `Random variable X is ${variable}. Its least possible value is 0 and its greatest possible value is ${most}. Look at this list: ${list.map(num).join(", ")}. Decide which numbers are possible values of X.`,
       [
-        ["How many numbers in the list are possible values of X?", possible.length],
+        choice(
+          "Numbers in the list that are possible values of X",
+          options[0],
+          ...options.slice(1),
+        ),
         ["Greatest number in the list that is a possible value of X", Math.max(...possible)],
         pick("Type of X", KINDS, KINDS[step === 0 ? 2 : step === 1 ? 0 : 1]),
       ],
@@ -1894,29 +1912,29 @@ const parametricCurves = rotate(
     const [a, b, c, d, t0, t1] = at(parabolas, i);
     const ends = [a * t0 + b, a * t1 + b];
     return q(
-      `A curve has x = ${sum([a, "t"], [b, ""])} and y = ${sum([c, "t²"], [d, ""])} for ${num(t0)} ≤ t ≤ ${num(t1)}. Eliminate the parameter t. Write the result as y = A(x − h)² + k. Then find the ends of the curve. ${FRACTION_NOTE}`,
+      `A curve has x = ${sum([a, "t"], [b, ""])} and y = ${sum([c, "t²"], [d, ""])} for ${num(t0)} ≤ t ≤ ${num(t1)}. Make a table with whole-number values of t and draw the curve. Find the first point and the last point of the curve as t increases. Then find the ${c > 0 ? "least" : "greatest"} height of the curve.`,
       [
-        ["A", c / (a * a)],
-        ["h", b],
-        ["k", d],
-        ["Least x-coordinate on the curve", Math.min(...ends)],
-        ["Greatest x-coordinate on the curve", Math.max(...ends)],
+        ["First point: x-coordinate", ends[0]],
+        ["First point: y-coordinate", c * t0 * t0 + d],
+        ["Last point: x-coordinate", ends[1]],
+        ["Last point: y-coordinate", c * t1 * t1 + d],
+        [`${c > 0 ? "Least" : "Greatest"} y-coordinate on the curve`, d],
       ],
-      "Solve the rule for x for t. Substitute the result in the rule for y. Then use the first and the last value of t.",
+      "The interval gives the first and the last value of t. Substitute each value in the two rules. Then compare all heights in the table.",
     );
   },
   (i) => {
     const [p, m, r, s, end] = at(slantedLines, i);
     return q(
-      `A point moves with x = ${sum([p, ""], [m, "t"])} and y = ${sum([r, ""], [s, "t"])} for 0 ≤ t ≤ ${end}. Eliminate the parameter t. Write the path as y = mx + b. Then find the end point of the path and the direction of the motion. ${FRACTION_NOTE}`,
+      `A point moves with x = ${sum([p, ""], [m, "t"])} and y = ${sum([r, ""], [s, "t"])} for 0 ≤ t ≤ ${end}. Make a table for t = 0, 1 and ${end}. Plot the points in the order of t. Find the start point and the end point of the path. Then find the direction of the motion.`,
       [
-        ["m", s / m],
-        ["b", r - (s * p) / m],
+        ["x-coordinate of the start point", p],
+        ["y-coordinate of the start point", r],
         ["x-coordinate of the end point", p + m * end],
         ["y-coordinate of the end point", r + s * end],
         pick("Direction of the motion", PATHS, heading(m, s)),
       ],
-      "Solve the rule for x for t. Substitute the result in the rule for y. For the direction, compare the points at the first and the last value of t.",
+      "Substitute the first and the last value of t in the two rules. For the direction, compare the two points.",
     );
   },
   (i) => {
@@ -1987,25 +2005,6 @@ const throws: [number, number, number, number][] = [
   [11, 6, 1, 2],
   [24, 2.5, 1.5, 0.5],
 ];
-/** [speed of A, speed of B, time at the same x-coordinate, height of A then, start height of B, height of B then] */
-const pairsOfObjects: [number, number, number, number, number, number][] = [
-  [3, 3, 2, 8, 0, 16],
-  [4, 2, 3, 15, 6, 15],
-  [5, 1, 2, 14, 20, 8],
-  [2, 6, 4, 12, 28, 12],
-  [7, 3, 1, 9, 2, 5],
-  [1, 4, 5, 20, 5, 30],
-  [6, 2, 2, 18, 4, 18],
-  [3, 5, 3, 21, 27, 12],
-  [8, 4, 2, 10, 24, 16],
-  [2, 3, 6, 24, 0, 24],
-  [5, 5, 4, 8, 32, 4],
-  [4, 3, 3, 6, 21, 9],
-  [6, 1, 5, 35, 10, 35],
-  [9, 2, 1, 13, 4, 7],
-  [1, 2, 4, 28, 8, 32],
-];
-const MEETINGS = ["They meet", "They do not meet. A is above B", "They do not meet. A is below B"];
 /** [r, s, last t, a, b] for x = (t − r)(t − s) and y = at + b */
 const bends: number[][] = [
   [1, 5, 6, 2, -4],
@@ -2055,20 +2054,19 @@ const planarMotion = rotate(
     );
   },
   (i) => {
-    const [u, w, t, yA, start, yB] = at(pairsOfObjects, i);
+    const [r, s, end, a, b] = at(bends, i + 7);
+    const y = (t: number) => (t - r) * (t - s);
+    const xs = [a * r + b, a * s + b];
     return q(
-      `Object A has x = ${u === 1 ? "" : u}t and y = ${sum([yA / t, "t"])}. Object B has x = ${(u + w) * t} − ${w === 1 ? "" : w}t and y = ${start ? sum([start, ""], [(yB - start) / t, "t"]) : sum([yB / t, "t"])}. ${UNITS_NOTE} The objects start at t = 0. Find the time when they have the same x-coordinate. Then decide if they meet.`,
+      `A toy boat has x(t) = ${sum([a, "t"], [b, ""])} and y(t) = ${sum([1, "t²"], [-(r + s), "t"], [r * s, ""])} for 0 ≤ t ≤ ${end}. ${UNITS_NOTE} Find the lowest and the highest positions of its path. Then find where the path crosses each axis. Check the two ends of the time interval.`,
       [
-        ["Time with the same x-coordinate (seconds)", t],
-        ["Height of A at this time (feet)", yA],
-        ["Height of B at this time (feet)", yB],
-        pick(
-          "Position of the objects at this time",
-          MEETINGS,
-          MEETINGS[yA === yB ? 0 : yA > yB ? 1 : 2],
-        ),
+        ["Least y-coordinate (feet)", y((r + s) / 2)],
+        ["Greatest y-coordinate (feet)", Math.max(y(0), y(end))],
+        ["y-coordinate where the path crosses the y-axis (feet)", y(-b / a)],
+        ["Left x-coordinate on the x-axis (feet)", Math.min(...xs)],
+        ["Right x-coordinate on the x-axis (feet)", Math.max(...xs)],
       ],
-      "Write one equation from the two horizontal positions and solve it for t. Two objects meet only if the two coordinates agree at the same time.",
+      "y(t) is a quadratic function of t. Use its vertex and the two end times. On the x-axis, y = 0. On the y-axis, x = 0.",
     );
   },
   (i) => {
@@ -2299,9 +2297,16 @@ const wave = (center: number, sign: number, radius: number, f: string) =>
   center
     ? `${num(center)} ${sign < 0 ? "−" : "+"} ${radius} ${f} t`
     : `${sign < 0 ? "−" : ""}${radius} ${f} t`;
-const linesAndCircles = rotate(
+/** After the first use of the list, the two coordinates change places. */
+const segment = (i: number) => {
+  const [x0, y0, x1, y1, time, t] = at(segments, i);
+  return Math.floor(i / segments.length) % 2
+    ? [y0, x0, y1, x1, time, t]
+    : [x0, y0, x1, y1, time, t];
+};
+const lineSegments = rotate(
   (i) => {
-    const [x0, y0, x1, y1, time, t] = at(segments, i);
+    const [x0, y0, x1, y1, time, t] = segment(i);
     const [a, b] = [(x1 - x0) / time, (y1 - y0) / time];
     return q(
       `A cart moves at constant speed on the segment from (${num(x0)}, ${num(y0)}) to (${num(x1)}, ${num(y1)}) in ${time} seconds. Let t be the number of seconds after the start. Write x = A + Bt and y = C + Dt for 0 ≤ t ≤ ${time}. Check the two ends. ${FRACTION_NOTE}`,
@@ -2316,7 +2321,26 @@ const linesAndCircles = rotate(
     );
   },
   (i) => {
-    const [h, k, r, start, quarters, time] = at(arcs, i);
+    const [x0, y0, x1, y1, time] = segment(i + 8);
+    const [a, b] = [(x1 - x0) / time, (y1 - y0) / time];
+    const back = 2 + ((i * 3 + time) % 5) * 2;
+    return q(
+      `Cart 1 moves with x = ${sum([x0, ""], [a, "t"])} and y = ${sum([y0, ""], [b, "t"])} for 0 ≤ t ≤ ${time}. Cart 2 moves at constant speed on the same segment in the opposite direction. It uses ${back} seconds. Write x = A + Bt and y = C + Dt for cart 2, for 0 ≤ t ≤ ${back}. ${FRACTION_NOTE}`,
+      [
+        ["A", x1],
+        ["B", (x0 - x1) / back],
+        ["C", y1],
+        ["D", (y0 - y1) / back],
+      ],
+      "Find the two ends of the segment from the rules of cart 1. Cart 2 starts at the last point of cart 1.",
+    );
+  },
+);
+const circles = rotate(
+  (i) => {
+    const [h0, k0, r0, start, quarters, time] = at(arcs, i);
+    const more = Math.floor(i / arcs.length);
+    const [h, k, r] = [h0 + more, k0 - 2 * more, r0 + more];
     const point = (n: number) => [h + r * quarterCos(n), k + r * quarterSin(n)];
     const [p, e] = [point(start), point(start + quarters)];
     const amount = ["a quarter turn", "a half turn", "three quarters of a turn"][
@@ -2349,21 +2373,6 @@ const linesAndCircles = rotate(
       "Find the points at t = 0 and at t = π/2. Compare the two points with the center of the circle.",
     );
   },
-  (i) => {
-    const [x0, y0, x1, y1, time] = at(segments, i + 8);
-    const [a, b] = [(x1 - x0) / time, (y1 - y0) / time];
-    const back = 2 + ((i * 3 + time) % 5) * 2;
-    return q(
-      `Cart 1 moves with x = ${sum([x0, ""], [a, "t"])} and y = ${sum([y0, ""], [b, "t"])} for 0 ≤ t ≤ ${time}. Cart 2 moves at constant speed on the same segment in the opposite direction. It uses ${back} seconds. Write x = A + Bt and y = C + Dt for cart 2, for 0 ≤ t ≤ ${back}. ${FRACTION_NOTE}`,
-      [
-        ["A", x1],
-        ["B", (x0 - x1) / back],
-        ["C", y1],
-        ["D", (y0 - y1) / back],
-      ],
-      "Find the two ends of the segment from the rules of cart 1. Cart 2 starts at the last point of cart 1.",
-    );
-  },
 );
 
 // ---------- implicit equations ----------
@@ -2382,6 +2391,9 @@ const ellipses: number[][] = [
   [16, 1, 400, 3, 4],
   [1, 1, 625, 7, 15],
   [1, 4, 400, 12, 16],
+  [1, 1, 841, 20, 21],
+  [9, 1, 900, 6, 8],
+  [25, 1, 2500, 6, 8],
 ];
 /** [c, x of the point, y of the point, other axis] for x² − y² = c or y² − x² = c */
 const hyperbolas: [number, number, number, boolean][] = [
@@ -2397,6 +2409,9 @@ const hyperbolas: [number, number, number, boolean][] = [
   [144, 5, 13, true],
   [64, 17, 15, false],
   [36, 8, 10, true],
+  [49, 25, 24, false],
+  [49, 24, 25, true],
+  [100, 26, 24, false],
 ];
 /** [product, x of the point] for xy = product */
 const products: [number, number][] = [
@@ -2412,6 +2427,9 @@ const products: [number, number][] = [
   [-21, 3],
   [36, -9],
   [-45, -5],
+  [28, 7],
+  [-16, 2],
+  [54, -6],
 ];
 const TOGETHER = ["y increases", "y decreases", "y decreases and then increases"];
 const ALL_OR_PART = (a: number) => [
@@ -2434,6 +2452,9 @@ const relations: [string, (x: number) => number, number[], number][] = [
   ["y² − x² = 9", () => 2, [0, 4, -4], 0],
   ["xy = −10", (x) => (x === 0 ? 0 : 1), [0, -5, 4], 1],
   ["x² + y² + 1 = 0", () => 0, [1, 0, -1], 2],
+  ["x² + y² = 64", (x) => 1 + Math.sign(64 - x * x), [8, -9, 5], 0],
+  ["y + 2x² = 3", () => 1, [1, -2, 0], 1],
+  ["x + y² = 4", (x) => 1 + Math.sign(4 - x), [4, 5, 0], 0],
 ];
 const FUNCTION_TEST = [
   "No. Some x-values have two y-values",
@@ -2455,8 +2476,84 @@ const circlePoints: number[][] = [
   [6, -6, 0, -5.98, -5.98],
   [9, 0, -9, -1, 1],
   [17, -8, -15, -8.1, -7.9],
+  [8, 8, 0, 7.97, 7.97],
+  [25, 7, 24, 6.8, 7.2],
+  [11, 0, 11, -0.5, 0.5],
 ];
-const implicitEquations = rotate(
+const implicitGraphs = rotate(
+  (i) => {
+    const [a, b, c, x1, x2] = at(ellipses, i);
+    const y = (x: number) => Math.sqrt((c - a * x * x) / b);
+    const end = Math.sqrt(c / a);
+    return q(
+      `Solve ${sum([a, "x²"], [b, "y²"])} = ${c} for y. Write the two branches as y = √(M − Nx²) and y = −√(M − Nx²). Then sketch the full curve. Find the domain and two points of the curve. ${FRACTION_NOTE}`,
+      [
+        ["M", c / b],
+        ["N", a / b],
+        ["Least x-value on the curve", -end],
+        ["Greatest x-value on the curve", end],
+        [`y-coordinate on the upper branch at x = ${x1}`, y(x1)],
+        [`y-coordinate on the lower branch at x = ${num(-x2)}`, -y(x2)],
+      ],
+      "Get y² alone on one side. Then take the two square roots. The number below the root cannot be negative.",
+    );
+  },
+  (i) => {
+    const [c, x0, y0, other] = at(hyperbolas, i);
+    const near = x0 + 1 + (i % 3);
+    const value = round(Math.sqrt(near * near + (other ? c : -c)), 2);
+    return q(
+      `Solve ${other ? "y² − x²" : "x² − y²"} = ${c} for y. Then sketch the two branches of the curve. Find the x-values of the curve. Find the points with x = ${num(-x0)} and the points with x = ${near}.`,
+      [
+        pick(
+          "Values of x that have a point on the curve",
+          ALL_OR_PART(Math.sqrt(c)),
+          ALL_OR_PART(Math.sqrt(c))[other ? 2 : 1],
+        ),
+        [`Greater y-coordinate at x = ${num(-x0)}`, y0],
+        [`Smaller y-coordinate at x = ${num(-x0)}`, -y0],
+        [`Greater y-coordinate at x = ${near}, to the nearest hundredth`, value],
+        [`Smaller y-coordinate at x = ${near}, to the nearest hundredth`, -value],
+      ],
+      "Get y² alone on one side. Then take the two square roots. The number below the root cannot be negative.",
+    );
+  },
+  (i) => {
+    const [k, x] = at(products, i);
+    const xs = [x, -x, 2 * x];
+    return q(
+      `Make a table for the curve xy = ${num(k)}. Use x = ${xs
+        .map(num)
+        .join(", ")
+        .replace(
+          /, ([^,]*)$/,
+          " and $1",
+        )}. Plot the points and sketch the two branches. ${FRACTION_NOTE}`,
+      [
+        ...xs.map((v): Field => [`y-coordinate at x = ${num(v)}`, k / v]),
+        pick(
+          "Quadrants that contain the curve",
+          ["I and III", "II and IV", "I and II", "III and IV"],
+          k > 0 ? "I and III" : "II and IV",
+        ),
+        ["x-value that has no point on the curve", 0],
+      ],
+      "Divide the product by each value of x. Division by zero is not possible.",
+    );
+  },
+  (i) => {
+    const [equation, count, xs, kind] = at(relations, i);
+    return q(
+      `Examine the equation ${equation}. For each given value of x, find how many real values of y are possible. Then decide if the graph shows y as a function of x.`,
+      [
+        ...xs.map((x): Field => [`Number of points with x = ${num(x)}`, count(x)]),
+        pick("Is y a function of x?", FUNCTION_TEST, FUNCTION_TEST[kind]),
+      ],
+      "Substitute each value of x. Solve for y. A square of a real number cannot be negative.",
+    );
+  },
+);
+const changeTogether = rotate(
   (i) => {
     const [a, b, c, x1, x2] = at(ellipses, i);
     const lower = i % 2 === 0;
@@ -2464,15 +2561,14 @@ const implicitEquations = rotate(
     const y = (x: number) => sign * Math.sqrt((c - a * x * x) / b);
     const branch = lower ? "lower" : "upper";
     return q(
-      `Solve ${sum([a, "x²"], [b, "y²"])} = ${c} for y. Write the ${branch} branch as y = ${lower ? "−" : ""}√(M − Nx²). Sketch the curve. Use the ${branch} branch for the two points with x = ${x1} and x = ${x2}. Then find the secant slope between the two points. It shows how y changes on this part of the curve. ${FRACTION_NOTE}`,
+      `Solve ${sum([a, "x²"], [b, "y²"])} = ${c} for y. Use the ${branch} branch for the two points with x = ${x1} and x = ${x2}. Then find the secant slope between the two points. It shows how y changes on this part of the curve. ${FRACTION_NOTE}`,
       [
-        ["M", c / b],
-        ["N", a / b],
-        ["Greatest x-value in the domain", Math.sqrt(c / a)],
         [`y-coordinate on the ${branch} branch at x = ${x1}`, y(x1)],
+        [`y-coordinate on the ${branch} branch at x = ${x2}`, y(x2)],
         [`Secant slope from x = ${x1} to x = ${x2}`, (y(x2) - y(x1)) / (x2 - x1)],
+        pick("Change on this part when x increases", TOGETHER, TOGETHER[lower ? 0 : 1]),
       ],
-      "Get y² alone on one side. Then take the square root and choose the sign of the branch. The number below the root cannot be negative.",
+      "Take the square root and choose the sign of the branch. Divide the change of y by the change of x.",
     );
   },
   (i) => {
@@ -2483,13 +2579,8 @@ const implicitEquations = rotate(
     const [x, y, xn, yn] = [sx * x0, sy * y0, sx * near, sy * value];
     const slope = (round(yn, 3) - y) / (xn - x);
     return q(
-      `The curve ${other ? "y² − x²" : "x² − y²"} = ${c} contains the point (${num(x)}, ${num(y)}). Solve the equation for y and sketch the two branches. Find the ${sy > 0 ? "positive" : "negative"} y-value at x = ${num(xn)}. Round it to the nearest thousandth. Then use it to estimate the slope at (${num(x)}, ${num(y)}).`,
+      `The curve ${other ? "y² − x²" : "x² − y²"} = ${c} contains the point (${num(x)}, ${num(y)}). Solve the equation for y near this point. Find the ${sy > 0 ? "positive" : "negative"} y-value at x = ${num(xn)}. Round it to the nearest thousandth. Then use it to estimate the slope at (${num(x)}, ${num(y)}).`,
       [
-        pick(
-          "Values of x that have a point on the curve",
-          ALL_OR_PART(Math.sqrt(c)),
-          ALL_OR_PART(Math.sqrt(c))[other ? 2 : 1],
-        ),
         [`y-coordinate at x = ${num(xn)}, to the nearest thousandth`, round(yn, 3)],
         ["Estimate of the slope, to the nearest hundredth", round(slope, 2)],
         pick("Change near the point when x increases", TOGETHER, TOGETHER[slope > 0 ? 0 : 1]),
@@ -2503,26 +2594,14 @@ const implicitEquations = rotate(
     const yn = k / near;
     const slope = (yn - k / x) / (near - x);
     return q(
-      `The curve xy = ${num(k)} contains one point with x = ${num(x)}. Find this point. Use the near point at x = ${num(near)} to estimate the slope. Do not round before the last step. Then describe the graph.`,
+      `The curve xy = ${num(k)} contains one point with x = ${num(x)}. Find this point. Use the near point at x = ${num(near)} to estimate the slope. Do not round before the last step. Then describe how y changes.`,
       [
         [`y-coordinate at x = ${num(x)} (exact)`, k / x],
         [`y-coordinate at x = ${num(near)}, to the nearest hundredth`, round(yn, 2)],
         ["Estimate of the slope, to the nearest hundredth", round(slope, 2)],
         pick("Change near the point when x increases", TOGETHER, TOGETHER[slope > 0 ? 0 : 1]),
-        [`Number of points on the curve with x = ${i % 2 ? 0 : num(-x)}`, i % 2 ? 0 : 1],
       ],
-      "Divide the product by x to find y. The slope is the change of y divided by the change of x. Division by zero is not possible.",
-    );
-  },
-  (i) => {
-    const [equation, count, xs, kind] = at(relations, i);
-    return q(
-      `Examine the equation ${equation}. For each given value of x, find how many real values of y are possible. Then decide if the graph shows y as a function of x.`,
-      [
-        ...xs.map((x): Field => [`Number of points with x = ${num(x)}`, count(x)]),
-        pick("Is y a function of x?", FUNCTION_TEST, FUNCTION_TEST[kind]),
-      ],
-      "Substitute each value of x. Solve for y. A square of a real number cannot be negative.",
+      "Divide the product by x to find y. The slope is the change of y divided by the change of x.",
     );
   },
   (i) => {
@@ -2607,6 +2686,11 @@ export const b20: SkillQuestions[] = [
     id: "math.us-hs.skill.compute-rates-of-change-for-parametric-functions",
     make: parametricRates,
   },
-  { id: "math.us-hs.skill.parametrize-lines-and-circles", make: linesAndCircles },
-  { id: "math.us-hs.skill.work-with-implicitly-defined-functions", make: implicitEquations },
+  { id: "math.us-hs.skill.parametrize-lines-and-circles", make: circles },
+  { id: "math.us-hs.skill.parametrize-motion-along-a-line-segment", make: lineSegments },
+  { id: "math.us-hs.skill.work-with-implicitly-defined-functions", make: implicitGraphs },
+  {
+    id: "math.us-hs.skill.describe-how-x-and-y-change-together-on-an-implicit-curve",
+    make: changeTogether,
+  },
 ];

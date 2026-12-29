@@ -3,7 +3,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.6.1.graph-the-solution-set-of-a-one-step-inequality-on-a-number",
+        "skill": "math.us-hs.skill.write-inequalities-from-number-line-graphs",
         "question": "A number line has an open circle at −3. The shading goes to the right. Write the inequality. Use the variable x.",
         "answer": [
           "x>-3",
@@ -19,7 +19,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.6.1.graph-the-solution-set-of-a-one-step-inequality-on-a-number",
+        "skill": "math.us-hs.skill.graph-solved-one-step-inequalities-on-number-lines",
         "question": "Solve x + 9 ≤ 4. How do you graph the solution on a number line?",
         "options": [
           "Closed circle at −5, shade to the left",
@@ -69,7 +69,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.6.2.solve-multi-step-linear-inequalities-using-the-distributive",
+        "skill": "math.us-hs.skill.apply-the-distributive-property-in-linear-inequalities",
         "question": "Solve 3(x − 4) + 2 < 11. Enter an inequality.",
         "answer": [
           "x<7",
@@ -85,7 +85,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.6.2.solve-multi-step-linear-inequalities-using-the-distributive",
+        "skill": "math.us-hs.skill.solve-multi-step-linear-inequalities-by-simplifying-and-collecting-terms",
         "question": "Solve 4x − 7 > 9x + 8. Enter an inequality.",
         "answer": [
           "x<-3",
@@ -101,7 +101,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.6.2.solve-multi-step-linear-inequalities-using-the-distributive",
+        "skill": "math.us-hs.skill.apply-the-distributive-property-in-linear-inequalities",
         "question": "Solve 5 − 2(x + 3) ≥ 9. Enter an inequality.",
         "answer": [
           "x<=-5",
@@ -117,7 +117,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.6.2.solve-multi-step-linear-inequalities-using-the-distributive",
+        "skill": "math.us-hs.skill.solve-contextual-inequalities",
         "question": "A class plans a trip. Each student needs a ticket for $9 and a lunch for $6. The bus costs $70 for the whole class. The class can spend at most $250. What is the greatest number of students that can go?",
         "answer": 12,
         "wrong": [
@@ -134,7 +134,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.6.3.solve-compound-inequalities-involving-and-and-or-and-express",
+        "skill": "math.us-hs.skill.solve-three-part-linear-inequalities",
         "question": "Solve −4 < x + 3 ≤ 9. Write one inequality with x in the middle.",
         "answer": [
           "-7<x<=6",
@@ -158,7 +158,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.6.3.solve-compound-inequalities-involving-and-and-or-and-express",
+        "skill": "math.us-hs.skill.solve-or-compound-inequalities-as-unions",
         "question": "Solve x − 5 < −8 or 2x ≥ 10. Enter two inequalities. Write the word \"or\" between them.",
         "answer": [
           "x<-3 or x>=5",
@@ -181,7 +181,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.6.3.solve-compound-inequalities-involving-and-and-or-and-express",
+        "skill": "math.us-hs.skill.solve-three-part-linear-inequalities",
         "question": "Solve −5 ≤ 4x + 7 < 23. Write one inequality with x in the middle.",
         "answer": [
           "-3<=x<4",
@@ -205,7 +205,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.6.3.solve-compound-inequalities-involving-and-and-or-and-express",
+        "skill": "math.us-hs.skill.model-bounded-contextual-ranges-with-compound-inequalities",
         "question": "An empty box has a mass of 2 kg. Each book has a mass of 3 kg. The total mass of the box and the books must be at least 14 kg and at most 23 kg. How many different numbers of books are possible?",
         "answer": 4,
         "wrong": [
@@ -222,7 +222,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.6.4.solve-absolute-value-inequalities-and-rewrite-them-as-compou",
+        "skill": "math.us-hs.skill.rewrite-and-solve-less-than-absolute-value-inequalities",
         "question": "Solve |x − 4| < 9. Write one inequality with x in the middle.",
         "answer": [
           "-5<x<13",
@@ -246,7 +246,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.6.4.solve-absolute-value-inequalities-and-rewrite-them-as-compou",
+        "skill": "math.us-hs.skill.rewrite-and-solve-greater-than-absolute-value-inequalities",
         "question": "Solve |x + 1| ≥ 7. Enter two inequalities. Write the word \"or\" between them.",
         "answer": [
           "x<=-8 or x>=6",
@@ -269,7 +269,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.6.4.solve-absolute-value-inequalities-and-rewrite-them-as-compou",
+        "skill": "math.us-hs.skill.classify-negative-bound-absolute-value-inequalities",
         "question": "What is the solution of |3x + 5| < −2?",
         "options": [
           "All real numbers",
@@ -283,7 +283,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.6.4.solve-absolute-value-inequalities-and-rewrite-them-as-compou",
+        "skill": "math.us-hs.skill.rewrite-and-solve-less-than-absolute-value-inequalities",
         "question": "A bag of rice should have a mass of 250 grams. A bag passes the check if its mass m differs from 250 grams by at most 6 grams. So |m − 250| ≤ 6. Solve for m. Write one inequality with m in the middle.",
         "answer": [
           "244<=m<=256",
@@ -312,7 +312,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.6.5.graph-linear-inequalities-in-two-variables-written-in-slope",
+        "skill": "math.us-hs.skill.graph-linear-inequalities-in-slope-intercept-form",
         "question": "How do you graph y > 2x − 5?",
         "options": [
           "Solid line y = 2x − 5, shade above",
@@ -326,7 +326,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.6.5.graph-linear-inequalities-in-two-variables-written-in-slope",
+        "skill": "math.us-hs.skill.rewrite-and-graph-linear-inequalities-from-standard-form-wit",
         "question": "How do you graph x + 2y ≤ 8?",
         "options": [
           "Solid line x + 2y = 8, shade the side with (0, 0)",
@@ -340,7 +340,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.6.5.graph-linear-inequalities-in-two-variables-written-in-slope",
+        "skill": "math.us-hs.skill.graph-linear-inequalities-from-standard-form",
         "question": "You want to graph 6x − 2y > 8. First solve the inequality for y. Enter an inequality with y alone on one side.",
         "answer": [
           "y<3x-4",
@@ -359,7 +359,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.6.5.graph-linear-inequalities-in-two-variables-written-in-slope",
+        "skill": "math.us-hs.skill.model-a-contextual-constraint-with-one-two-variable-linear-i",
         "question": "A school sells x adult tickets for $5 each and y child tickets for $3 each. It wants to collect at least $120. Write an inequality for this situation. Keep the x term and the y term on the same side.",
         "answer": [
           "5x+3y>=120",

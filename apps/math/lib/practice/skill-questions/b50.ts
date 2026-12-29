@@ -188,10 +188,11 @@ const absoluteInequalityGraphs = rotate(
     const whole = Array.from({ length: 41 }, (_, j) => j - 20).filter((x) => x > p && x < r);
     const ends = [p, r].filter((x) => op === "≤" && Number.isInteger(x)).length;
     return q(
-      `Use the graphs of y = ${left} and y = ${num(k + c)} to solve ${left} ${op} ${num(k + c)}. Find the x-values where the graphs meet. Then count the integers in the solution. Give exact values.`,
+      `Use the graphs of y = ${left} and y = ${num(k + c)} to solve ${left} ${op} ${num(k + c)}. Find the x-values where the graphs meet. ${PR} Then count the integers in the solution. Give exact values.`,
       [
-        ["Smaller x-value where the graphs meet", tidy(p)],
-        ["Larger x-value where the graphs meet", tidy(r)],
+        ["p", tidy(p)],
+        ["r", tidy(r)],
+        regionField(op, true),
         ["Number of integers in the solution", whole.length + ends],
       ],
       "Find the two intersection points. Then list the integers for which the V is on the correct side of the line. Check the end values.",
@@ -1598,14 +1599,19 @@ const multiplyAreas = rotate(
     );
   },
   (i) => {
-    const h = at([4, 1, 2, 3, 5], i);
-    const p = at([-3, 2, 5, -1], i);
-    const s = at([6, 2, 9, 4], i + 1);
+    const [a, b] = [at([3, 2, 4, 5], i), at([5, 7, 4, 8, 6], i)];
+    const [c, d] = [at([2, 3, 1], i), at([6, 3, 5, 4], i + 1)];
+    const [e, f] = [1 + (i % 3), 2 - (i % 2)];
     const v = at(["x", "n", "w"], i);
+    const wall = multiply([a, b], [c, d]);
+    const hole = multiply([1, e], [1, f]);
     return q(
-      `A company builds storage units. The floor area of a unit is (${poly([1, p, s], v)}) square meters. The height is (${poly([1, h], v)}) meters. The volume is the floor area times the height. Write the volume as an expanded polynomial. Enter 0 for a term that is not in the answer.`,
-      areaFields(multiply([1, p, s], [1, h]), v).slice(1),
-      "Multiply each of the three terms of the floor area by each term of the height. Then combine like terms.",
+      `A wall is (${poly([a, b], v)}) meters long and (${poly([c, d], v)}) meters high. A window in the wall is (${poly([1, e], v)}) meters long and (${poly([1, f], v)}) meters high. Write the area of the wall without the window in square meters as an expanded polynomial.`,
+      areaFields(
+        wall.map((n, k) => n - hole[k]),
+        v,
+      ),
+      "Multiply two binomials to find each area. Then subtract each term of the area of the window.",
     );
   },
 );

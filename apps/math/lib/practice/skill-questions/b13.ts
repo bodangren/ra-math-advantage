@@ -30,6 +30,8 @@ const PI_NOTE =
 const ARC_NOTE =
   "For an exact value with π, enter only the factor of π. For example, enter 3/4 for 3π/4.";
 const PI = "(multiple of π)";
+/** Names for a complete list in order from smallest to largest. */
+const ORDINALS = ["First", "Second", "Third", "Fourth", "Fifth"];
 const FRACTION_NOTE = "You can enter a fraction such as −3/4.";
 const QUADRANTS = ["I", "II", "III", "IV"];
 const quadrant = (degrees: number) => QUADRANTS[Math.floor(mod(degrees, 360) / 90)];
@@ -257,10 +259,10 @@ const SPINS: [thing: string, degrees: number][] = [
 const TURNS = [2, -1, 1, -3, 3, -2, 4, -4, 2, -3, 1, -2];
 const WINDOWS: Pair[] = [
   [-720, 720],
-  [-1000, 1000],
+  [-800, 600],
   [-500, 900],
   [-900, 400],
-  [0, 1500],
+  [0, 1440],
   [-1200, 0],
 ];
 const coterminal = rotate(
@@ -333,11 +335,12 @@ const coterminal = rotate(
     const first = low + mod(a - low, 360);
     const last = high - mod(high - a, 360);
     return q(
-      `Find all the angles from ${deg(low)} to ${deg(high)} that have the same terminal side as ${deg(a)}. Count ${deg(a)} too if it is in this interval. Then name the quadrant of the terminal side.`,
+      `Find all the angles from ${deg(low)} to ${deg(high)} that have the same terminal side as ${deg(a)}. Count ${deg(a)} too if it is in this interval. Write the angles in order from smallest to largest. Then name the quadrant of the terminal side.`,
       [
-        ["Smallest of these angles (degrees)", first],
-        ["Largest of these angles (degrees)", last],
-        ["Number of these angles", (last - first) / 360 + 1],
+        ...Array.from({ length: (last - first) / 360 + 1 }, (_, k): Field => [
+          `${ORDINALS[k]} angle (degrees)`,
+          first + 360 * k,
+        ]),
         quadrantField(a),
       ],
       "Start at the given angle. Add 360° again and again. Then subtract 360° again and again. Stop at the ends of the interval.",
@@ -1288,20 +1291,21 @@ const waveGraphs = rotate(
     const b = [2, 3, 4, 5, 6, 2, 3, 8, 4, 5, 9, 6, 10, 2, 3][i];
     const f: Wave = i % 2 ? "sin" : "cos";
     const T = 360 / b;
-    const top = topQuarter(f, a);
-    const first = (top * T) / 4;
+    // The turning points inside the interval, in quarter cycles.
+    const inner = f === "sin" ? [1, 3, 5] : [2, 4, 6];
     const turns = i % 3 === 0 ? 2 : 1;
     const end = 360 * turns;
-    const last = first + T * (b * turns - 1) + (top === 0 ? T : 0);
     return q(
-      `Draw y = ${rule(a, f, [b, 1], "θ")} from θ = 0° to θ = ${end}°, with both ends included. Find the features of the complete graph on this interval. The angle θ is in degrees.`,
+      `Draw y = ${rule(a, f, [b, 1], "θ")} from θ = 0° to θ = ${end}°, with both ends included. Count the cycles. Then find the first three points where the graph changes direction, from left to right. Do not count the point at θ = 0°. The angle θ is in degrees.`,
       [
         ["Number of complete cycles", b * turns],
-        ["Greatest value of y", Math.abs(a)],
-        ["Smallest θ with the greatest value (degrees)", first],
-        ["Largest θ with the greatest value (degrees)", last],
+        ["First point: θ (degrees)", (inner[0] * T) / 4],
+        ["First point: y", a * quarter(f, inner[0])],
+        ["Second point: θ (degrees)", (inner[1] * T) / 4],
+        ["Second point: y", a * quarter(f, inner[1])],
+        ["Third point: θ (degrees)", (inner[2] * T) / 4],
       ],
-      "Find the length of one cycle and count the cycles. Find the maximum points in the first cycle. Then add full periods.",
+      "Find the length of one cycle and count the cycles. Find the key points of the first cycle. Then add full periods.",
     );
   },
   (i) => {
@@ -1880,13 +1884,8 @@ const everySolution = rotate(
     const key = (t: number) => (degrees ? 15 * t : t / 12);
     const unit = degrees ? "(degrees)" : PI;
     return q(
-      `Find every solution of tan θ = ${value} on the interval ${show(low)} ≤ θ < ${show(low + size)}. ${degrees ? "Give the exact angles in degrees." : PI_NOTE} Use your complete list for the answers.`,
-      [
-        ["Number of solutions in the interval", list.length],
-        [`Smallest solution ${unit}`, key(list[0])],
-        [`Second solution ${unit}`, key(list[1])],
-        [`Largest solution ${unit}`, key(list[list.length - 1])],
-      ],
+      `Find every solution of tan θ = ${value} on the interval ${show(low)} ≤ θ < ${show(low + size)}. ${degrees ? "Give the exact angles in degrees." : PI_NOTE} Write the solutions in order from smallest to largest.`,
+      [...list.map((t, k): Field => [`${ORDINALS[k]} solution ${unit}`, key(t)])],
       "Find one angle with this tangent. Tangent repeats after a half turn. Add or subtract half turns until you leave the interval.",
     );
   },
@@ -1898,11 +1897,9 @@ const everySolution = rotate(
     const end = [low, high][Math.floor(i / 2) % 2];
     const status = ENDS[solves(end) ? (end === low ? 0 : 1) : end === low ? 2 : 3];
     return q(
-      `Find every solution of ${text} on the interval ${angle(low, 12)} ≤ θ < ${angle(high, 12)}. Check the two ends of the interval. ${PI_NOTE}`,
+      `Find every solution of ${text} on the interval ${angle(low, 12)} ≤ θ < ${angle(high, 12)}. Write the solutions in order from smallest to largest. Check the two ends of the interval. ${PI_NOTE}`,
       [
-        ["Number of solutions in the interval", list.length],
-        [`Smallest solution ${PI}`, list[0] / 12],
-        [`Largest solution ${PI}`, list[list.length - 1] / 12],
+        ...list.map((t, k): Field => [`${ORDINALS[k]} solution ${PI}`, t / 12]),
         [`What is true about θ = ${angle(end, 12)}?`, status, ENDS],
       ],
       "Find the points on the unit circle that have this value. Then list the angles for all the turns in the interval. Look at the signs ≤ and <.",

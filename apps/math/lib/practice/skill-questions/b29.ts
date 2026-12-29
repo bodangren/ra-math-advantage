@@ -199,6 +199,7 @@ const twoSided = rotate(
         ["Smallest integer solution", left[0]],
         ["Largest integer in the left group", left[left.length - 1]],
         ["Smallest integer in the right group", right[0]],
+        ["Largest integer solution", right[right.length - 1]],
       ],
       "Find the two intervals first. Then examine each endpoint before you count.",
     );
@@ -664,10 +665,7 @@ const checkPair = rotate(
     return q(
       `Test the points A${point(points[0])}, B${point(points[1])}, C${point(points[2])} and D${point(points[3])} in the inequality ${standard(a, b)} ${s} ${num(c)}.`,
       [
-        [
-          "Number of these points that are solutions",
-          points.filter((p) => holds(value(p), s, c)).length,
-        ],
+        ...points.map((p, k) => yes(`Is ${"ABCD"[k]} a solution?`, holds(value(p), s, c))),
         [`Value of ${standard(a, b)} at A`, value(points[0])],
         [`Value of ${standard(a, b)} at D`, value(points[3])],
       ],
@@ -1942,7 +1940,7 @@ const constructSystem = rotate(
       `y = ${rule(last.top, last.bottom, last.b)}`,
     ].sort();
     return q(
-      `The first equation of a system is ${slopeText(first)}. Four equations are possible for the second equation: ${options.slice(0, 3).join("; ")}; ${options[3]}. Select an equation for each type of system.`,
+      `The first equation of a system is ${slopeText(first)}. Four equations are possible for the second equation: ${options.slice(0, 3).join("; ")}; ${options[3]}. Select an equation for an inconsistent system. Then select an equation for a consistent and dependent system.`,
       [
         select("Second equation for an inconsistent system", inconsistent, options),
         ["y-intercept of that second line", parallel.b],

@@ -388,7 +388,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.11.7.distinguish-between-accuracy-and-precision-in-measurement-co",
+        "skill": "math.us-hs.skill.calculate-absolute-measurement-error",
         "question": "A shop tests two scales with an object of exactly 200 grams. Scale A shows 196.5 grams. Scale B shows 202 grams. Find the approximate error of the more accurate scale, in grams. Use: approximate error = measured value − actual value.",
         "answer": 2,
         "wrong": [
@@ -446,7 +446,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.11.8.count-the-number-of-significant-digits-in-a-given-measuremen",
+        "skill": "math.us-hs.skill.round-calculations-to-match-measurement-precision",
         "question": "A triangle has a base of 12.50 centimeters and a height of 0.36 centimeters. You multiply to find the area. How many significant digits must the reported area have?",
         "answer": 2,
         "wrong": [
@@ -459,7 +459,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.11.8.count-the-number-of-significant-digits-in-a-given-measuremen",
+        "skill": "math.us-hs.skill.round-calculations-to-match-measurement-precision",
         "question": "A rectangular floor is 7.5 meters long and 3.12 meters wide. Which area has the correct number of significant digits?",
         "options": [
           "23.4 m²",

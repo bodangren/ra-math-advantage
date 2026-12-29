@@ -1,0 +1,75 @@
+{
+  "901": {
+    "vertex": "math.us-hs.skill.find-inverse-function-values-from-tables-and-graphs"
+  },
+  "923": {
+    "missing": "math.us-hs.skill.rewrite-trigonometric-expressions-with-the-pythagorean-identity",
+    "square": "math.us-hs.skill.rewrite-trigonometric-expressions-with-the-pythagorean-identity",
+    "domain": "math.us-hs.skill.rewrite-trigonometric-expressions-with-the-pythagorean-identity"
+  },
+  "930": {
+    "vx": "math.us-hs.skill.parametrize-motion-along-a-line-segment",
+    "vy": "math.us-hs.skill.parametrize-motion-along-a-line-segment"
+  },
+  "931": {
+    "trend": "math.us-hs.skill.describe-how-x-and-y-change-together-on-an-implicit-curve",
+    "slope": "math.us-hs.skill.describe-how-x-and-y-change-together-on-an-implicit-curve"
+  },
+  "933": {
+    "inverse": "math.us-hs.skill.parametrize-the-graph-of-a-function-and-its-inverse"
+  },
+  "935": {
+    "components": "math.us-hs.skill.find-the-components-length-and-direction-of-a-vector",
+    "magnitude": "math.us-hs.skill.find-the-components-length-and-direction-of-a-vector",
+    "direction": "math.us-hs.skill.find-the-components-length-and-direction-of-a-vector"
+  },
+  "938": {
+    "det": "math.us-hs.skill.use-the-determinant-of-a-2-by-2-matrix",
+    "area": "math.us-hs.skill.use-the-determinant-of-a-2-by-2-matrix",
+    "singular": "math.us-hs.skill.use-the-determinant-of-a-2-by-2-matrix"
+  },
+  "940": {
+    "column": "math.us-hs.skill.write-the-matrix-of-a-linear-transformation",
+    "area": null,
+    "undo": "math.us-hs.skill.find-the-inverse-of-a-linear-transformation"
+  },
+  "941": {
+    "steady": null
+  },
+  "939": {
+    "linear": null
+  },
+  "910": {
+    "slope": null
+  },
+  "962": {
+    "value": null,
+    "allowed": null
+  },
+  "890": {
+    "prediction": "math.us-hs.skill.apply-a-regression-model-to-answer-questions-about-data",
+    "residual": "math.us-hs.skill.apply-a-regression-model-to-answer-questions-about-data",
+    "reliability": "math.us-hs.skill.apply-a-regression-model-to-answer-questions-about-data"
+  },
+  "891": {
+    "ratio": "math.us-hs.skill.write-a-geometric-sequence-as-a-function-of-whole-numbers",
+    "initialG": "math.us-hs.skill.write-a-geometric-sequence-as-a-function-of-whole-numbers"
+  },
+  "899": {
+    "forward": "math.us-hs.skill.evaluate-compositions-of-functions-for-given-values",
+    "reverse": "math.us-hs.skill.evaluate-compositions-of-functions-for-given-values"
+  },
+  "905": {
+    "power": "math.us-hs.skill.solve-exponential-equations-by-rewriting-or-by-logarithms",
+    "exact": "math.us-hs.skill.solve-exponential-equations-by-rewriting-or-by-logarithms"
+  },
+  "906": {
+    "threshold": "math.us-hs.skill.solve-exponential-inequalities-by-comparing-exponents-or-by-logarithms",
+    "exponential": "math.us-hs.skill.solve-exponential-inequalities-by-comparing-exponents-or-by-logarithms"
+  },
+  "867": {
+    "coefficient": "math.us-hs.skill.determine-polynomial-end-behavior-from-equations",
+    "left": "math.us-hs.skill.determine-polynomial-end-behavior-from-equations",
+    "right": "math.us-hs.skill.determine-polynomial-end-behavior-from-equations"
+  }
+}

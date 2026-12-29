@@ -7,7 +7,7 @@ import { fetchInternalQuery } from "@/lib/convex/server";
 export const loadDailyPractice = async (
   studentId: string,
   courseKey: string,
-): Promise<{ today: number; question: DailyQuestion | null } | null> =>
+): Promise<{ today: number; question: DailyQuestion | null; usedUp: string[] } | null> =>
   fetchInternalQuery("mastery:getNext", { studentId, courseKey, now: Date.now() });
 
 export const loadObjectives = async (

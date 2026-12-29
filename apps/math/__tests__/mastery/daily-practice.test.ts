@@ -3,7 +3,7 @@
 import { afterAll, describe, expect, it, vi } from "vitest";
 import checkpointSkills from "@/curriculum/checkpoint-skills.json";
 import { INDEPENDENT_MODULES } from "@/lib/courses/independent";
-import { currentSkillId, getSkill } from "@/lib/mastery/graph";
+import { currentSkillId, getSkill, isTaughtBy } from "@/lib/mastery/graph";
 import { lessonResults, lessonSkillId } from "@/lib/mastery/lesson-evidence";
 import { question } from "@/lib/practice/skill-questions";
 import { at, world, type Course, type Student } from "./world";
@@ -331,14 +331,18 @@ describe("the work of a lesson", () => {
     expect(lessonResults(id, { ...row, submissionData: { parts: helped } })).toEqual([]);
   });
 
-  it("gives each lesson question a skill that its own lesson teaches", () => {
+  it("gives each lesson question a skill that the class has met", () => {
     for (const course of ["im1", "im2"] as const) {
       for (const lessons of INDEPENDENT_MODULES[course])
         for (const [slug, { questions }] of Object.entries(lessons))
-          for (const { skill } of questions)
-            expect(getSkill(lessonSkillId(skill))?.lessons, skill).toContain(
-              `${course} ${slug.replace("module-", "").replace("-lesson-", ".")}`,
-            );
+          for (const { skill, question } of questions) {
+            // An empty name: the answer proves no single skill.
+            if (!skill) continue;
+            const id = lessonSkillId(skill);
+            expect(getSkill(id), skill).toBeDefined();
+            const lesson = slug.replace("module-", "").replace("-lesson-", ".");
+            expect(isTaughtBy(course, [lesson], id), `${course} ${lesson} ${question}`).toBe(true);
+          }
       for (const [slug, skill] of Object.entries(checkpointSkills[course]))
         if (skill) expect(getSkill(skill), slug).toBeDefined();
     }

@@ -4,11 +4,14 @@ import { FORMS, type SkillQuestions } from "./types";
 type Question = ReturnType<typeof q>;
 
 const at = <T>(list: readonly T[], i: number): T => list[i % list.length];
-/** Consecutive seeds go through the cases. Each case gets 0, 1, 2 and so on. Seed 60 is seed 0 again. */
+/** Consecutive seeds go through the cases. Each case gets 0, 1, 2 and so on. */
 const rotate =
   (...cases: ((i: number) => Question)[]) =>
   (seed: number) =>
-    cases[seed % cases.length](Math.floor((seed % FORMS) / cases.length));
+    cases[seed % cases.length](Math.floor(seed / cases.length));
+/** Some cases of a question set that has n cases. They keep the order 0, 1, 2 for i. */
+const only = (make: (seed: number) => Question, n: number, ...cases: number[]) =>
+  cases.map((c) => (i: number) => make(n * i + c));
 /** One option of the list is correct. The others are wrong. */
 const oneOf = (label: string, correct: string, options: readonly string[]): Field => [
   label,
@@ -129,6 +132,7 @@ const squareInContext = rotate(
       [
         ["Width for the greatest area (m)", x],
         ["Greatest area (m²)", top],
+        [`Smaller width for ${top - a * m * m} m² (m)`, x - m],
         [`Larger width for ${top - a * m * m} m² (m)`, x + m],
       ],
       "Take out the coefficient of x². Complete the square to find the vertex. Then set the vertex form equal to the given area.",
@@ -148,6 +152,7 @@ const squareInContext = rotate(
       [
         ["Number of increases for the greatest revenue", x],
         ["Greatest revenue (dollars)", top],
+        [`Smaller number of increases that gives $${goal}`, x - m],
         [`Larger number of increases that gives $${goal}`, x + m],
       ],
       "Take out the coefficient of x² from the first two terms. Find the vertex form of R(x) first.",
@@ -1499,28 +1504,21 @@ const missingLine = (blank: 1 | 2) => (i: number) => {
     `Find the part that is different in line ${blank} and line ${blank + 2}. A function with a denominator of 0 is not defined.`,
   );
 };
-const SIX = ["sin θ", "cos θ", "tan θ", "sec θ", "csc θ", "cot θ"];
-/** [expression with coefficients, coefficient, function]. */
-const simplification = (i: number, a: number, b: number): [string, number, string] =>
-  (
-    [
-      [`${a} tan θ · ${b} cos θ`, a * b, "sin θ"],
-      [`${a} csc²θ · tan θ − ${a} tan θ`, a, "cot θ"],
-      [`${a} sin θ · ${b} sec θ`, a * b, "tan θ"],
-      [`${a} cos θ + ${a} sin θ · tan θ`, a, "sec θ"],
-      [`${a} cot θ · ${b} sin θ`, a * b, "cos θ"],
-      [`${a} sin θ + ${a} cos θ · cot θ`, a, "csc θ"],
-      [`(${a} − ${a} cos²θ) · ${b} csc θ`, a * b, "sin θ"],
-      [`${a} cos θ · ${b} csc θ`, a * b, "cot θ"],
-      [`(${a} sec²θ − ${a}) · ${b} cot θ`, a * b, "tan θ"],
-      [`${a} tan θ · ${b} csc θ`, a * b, "sec θ"],
-      [`${a} sec θ − ${a} sin θ · tan θ`, a, "cos θ"],
-      [`${a} cot θ · ${b} sec θ`, a * b, "csc θ"],
-      [`${a} csc θ − ${a} cos θ · cot θ`, a, "sin θ"],
-      [`(${a} − ${a} sin²θ) · ${b} sec θ`, a * b, "cos θ"],
-      [`(${a} + ${a} cot²θ) · ${b} sin θ`, a * b, "csc θ"],
-    ] as [string, number, string][]
-  )[i];
+/** Two lines of the proof are missing. */
+const missingLines = (i: number) => {
+  const { lines, reasons, wrong } = PROOFS[(i * 4 + 2) % 15];
+  const [second, third] = [1, 2].map((blank): Field => {
+    const others = wrong[blank - 1];
+    const place = (i + 2 * blank) % 4;
+    const options = [...others.slice(0, place), lines[blank], ...others.slice(place)];
+    return oneOf(`Line ${blank + 1}`, lines[blank], options);
+  });
+  return q(
+    `Verify the identity ${lines[0]} = ${lines[3]}. The work changes only the left side. Line 1: ${lines[0]}. Lines 2 and 3 are missing. Line 4: ${lines[3]}. The reason for line 2 is: ${reasons[0]}. Complete the two lines.`,
+    [second, third, oneOf("Reason that changes line 2 to line 3", reasons[1], REASONS)],
+    "Use the reason for line 2 to change line 1. Then find the step that gets you nearer to line 4.",
+  );
+};
 type Sides = (s: number, c: number) => number;
 /**
  * [text, left side, right side], with s = sin θ and c = cos θ. The claims 5, 7 and 13 are true
@@ -1544,39 +1542,27 @@ const CLAIMS: [string, Sides, Sides][] = [
   ["sin²θ · sec²θ = sec²θ − 1", (s, c) => (s / c) ** 2, (_, c) => 1 / (c * c) - 1],
 ];
 
-const verifyIdentities = rotate(
-  missingLine(1),
-  (i) => {
-    const [text, k, f] = simplification(i, 2 + (i % 5), 2 + ((i * 2) % 3));
-    return q(
-      `Simplify ${text}. Write the result as K times one trigonometric function. Use the values of θ for which the expression is defined.`,
-      [["K", k], oneOf("Function", f, SIX)],
-      "Write each function with sin θ and cos θ. Take out a common factor if there is one. Look for a Pythagorean identity.",
-    );
-  },
-  missingLine(2),
-  (i) => {
-    const [text, left, right] = CLAIMS[i];
-    const [x, y, h] = at(
-      [
-        [4, 3, 5],
-        [3, 4, 5],
-        [12, 5, 13],
-        [5, 12, 13],
-      ],
-      i,
-    );
-    return q(
-      `A student says that ${text} is an identity. Test it for an acute angle with sin θ = ${y}/${h} and cos θ = ${x}/${h}. Then use known identities to decide if it is true for each angle in its domain. You can enter a fraction such as 5/19.`,
-      [
-        ["Value of the left side", left(y / h, x / h)],
-        ["Value of the right side", right(y / h, x / h)],
-        yes("Is the equation an identity?", i % 2 === 0),
-      ],
-      "Find the other function values from sin θ and cos θ. Different values disprove an identity. Equal values at one angle do not prove it.",
-    );
-  },
-);
+const verifyIdentities = rotate(missingLine(1), missingLines, missingLine(2), (i) => {
+  const [text, left, right] = CLAIMS[i];
+  const [x, y, h] = at(
+    [
+      [4, 3, 5],
+      [3, 4, 5],
+      [12, 5, 13],
+      [5, 12, 13],
+    ],
+    i,
+  );
+  return q(
+    `A student says that ${text} is an identity. Test it for an acute angle with sin θ = ${y}/${h} and cos θ = ${x}/${h}. Then use known identities to decide if it is true for each angle in its domain. You can enter a fraction such as 5/19.`,
+    [
+      ["Value of the left side", left(y / h, x / h)],
+      ["Value of the right side", right(y / h, x / h)],
+      yes("Is the equation an identity?", i % 2 === 0),
+    ],
+    "Find the other function values from sin θ and cos θ. Different values disprove an identity. Equal values at one angle do not prove it.",
+  );
+});
 
 // ---------- 736: identities with angle sums and differences ----------
 
@@ -1853,21 +1839,21 @@ const DOMAINS: [from: number, text: string, radians: boolean][] = [
   [-180, "−180° ≤ θ < 180°", false],
 ];
 const MULTIPLE = "Give each angle as a multiple of π. For example, enter 3/11 for 3π/11.";
+const PLACE = ["First", "Second", "Third", "Fourth"];
 const onDomain =
   (equations: () => Equation[], shift: number, hint: string) =>
   (i: number): Question => {
-    const [text, f] = equations()[i];
+    const [text, f] = at(equations(), i);
     const [from, domain, radians] = at(DOMAINS, i + shift);
     const found = solutions(f, from);
     const unit = radians ? "multiple of π" : "degrees";
     const value = (d: number) => (radians ? tidy(d) / 180 : d);
     return q(
-      `Solve ${text} for ${domain}. Find all the solutions in this interval.${radians ? ` ${MULTIPLE}` : ""}`,
-      [
-        ["Number of solutions in the interval", found.length],
-        [`Smallest solution (${unit})`, value(found[0])],
-        [`Largest solution (${unit})`, value(found[found.length - 1])],
-      ],
+      `Solve ${text} for ${domain}. Find all the solutions in this interval. Enter them from the smallest to the largest.${radians ? ` ${MULTIPLE}` : ""}`,
+      found.map((d, k): Field => [
+        found.length === 1 ? `Solution (${unit})` : `${PLACE[k]} solution (${unit})`,
+        value(d),
+      ]),
       hint,
     );
   };
@@ -1933,6 +1919,7 @@ const MANY = (): Equation[] => [
   ["sin 2θ = 1", (d) => sinOf(2 * d) - 1],
 ];
 
+/** Case 0, 1 and 5 use no identity. */
 const trigEquations = rotate(
   onDomain(
     LINEAR,
@@ -1956,15 +1943,17 @@ const trigEquations = rotate(
   ),
   (i) => {
     // c·g(θ) = e + o·h(θ). Squaring gives a quadratic in h.
-    const g: Wave = i % 2 ? "cos" : "sin";
-    const h: Wave = i % 2 ? "sin" : "cos";
-    const strong = i % 4 > 1;
+    const j = i % 10;
+    const g: Wave = j % 2 ? "cos" : "sin";
+    const h: Wave = j % 2 ? "sin" : "cos";
+    const strong = j % 4 > 1;
     const c = strong ? S3 : 1;
-    const e = i < 4 || i === 9 ? 1 : -1;
-    const o = [1, 1, 1, 1, 1, 1, 1, 1, -1, -1][i];
+    const e = j < 4 || j === 9 ? 1 : -1;
+    const o = j < 8 ? 1 : -1;
     const of = (f: Wave, d: number) => (f === "sin" ? sinOf(d) : cosOf(d));
     const right = o > 0 ? `${h} θ ${e > 0 ? "+" : "−"} 1` : `${num(e)} − ${h} θ`;
-    const [, domain, radians] = DOMAINS[i % 3 === 1 ? 1 : 0];
+    // The same equation comes back after ten forms with the other unit.
+    const [, domain, radians] = DOMAINS[((i % 10) % 3 === 1) === i < 10 ? 1 : 0];
     const difference = (d: number) => c * of(g, d) - e - o * of(h, d);
     const good = solutions(difference, 0);
     const candidates = solutions((d) => (c * of(g, d)) ** 2 - (e + o * of(h, d)) ** 2, 0);
@@ -2013,7 +2002,7 @@ const turnChart = (
 const graphChecks = rotate(
   (i) => {
     const f: Wave = i % 2 ? "sin" : "cos";
-    const k = VALUES[[3, 1, 5, 4, 0, 2, 1, 3, 4, 5, 2, 0][i]];
+    const k = VALUES[at([3, 1, 5, 4, 0, 2, 1, 3, 4, 5, 2, 0], i)];
     // Reference angle in units of 15°.
     const ref = k.includes("√3")
       ? f === "sin"
@@ -2052,9 +2041,9 @@ const graphChecks = rotate(
     );
   },
   (i) => {
-    const a = 1 + (i % 3);
+    const a = 1 + (i % 3) + 3 * Math.floor(i / 12);
     const [g, h]: Wave[] = i % 2 ? ["cos", "sin"] : ["sin", "cos"];
-    const e = i < 6 ? 1 : -1;
+    const e = i % 12 < 6 ? 1 : -1;
     const of = (f: Wave, d: number) => (f === "sin" ? sinOf(d) : cosOf(d));
     const left = (d: number) => a * of(g, d);
     const right = (d: number) => a * (of(h, d) + e);
@@ -2095,63 +2084,12 @@ const graphChecks = rotate(
       turnChart(30, y, () => k, "line"),
     );
   },
-  (i) => {
-    const f: Wave = i % 2 ? "cos" : "sin";
-    const a = at([2, 3, 1, 4], i);
-    const mid = at([1, -1, 2, 0, 3], i);
-    const count = i % 3;
-    // Above the maximum or below the minimum, at an extreme value, and between them.
-    const side = i % 4 < 2 ? 1 : -1;
-    const k = mid + side * [a + 1, a, 0][count];
-    const y = (d: number) => a * (f === "sin" ? sinOf(d) : cosOf(d)) + mid;
-    const rule = spaced([a, `${f} θ`], [mid, ""]);
-    const claim = (count + 1 + (Math.floor(i / 3) % 2)) % 3;
-    return q(
-      `The graph shows y = ${rule} for one full turn. The dashed line is the midline. A student says that ${rule} = ${num(k)} has ${claim} solution${claim === 1 ? "" : "s"} for 0° ≤ θ < 360°. Draw the line y = ${num(k)} on the graph. Find the correct number of solutions.`,
-      [
-        ["Greatest height of the curve", mid + a],
-        ["Least height of the curve", mid - a],
-        ["Correct number of solutions", count],
-      ],
-      "Compare the height of the line with the greatest and the least height of the curve. Count the points where they meet.",
-      {
-        ...turnChart(45, y, () => mid, "midline"),
-        description:
-          "One full turn of a solid wave and its dashed midline. One unit on the horizontal axis is 45°. The question gives the equation of the wave.",
-      },
-    );
-  },
-  (i) => {
-    const f: Wave = i % 2 ? "cos" : "sin";
-    const a = at([2, 3, 1, 4], i);
-    const mid = at([1, 2, -1, 0, 3], i);
-    const level = [0, 1, -1][Math.floor(i / 2) % 3];
-    const k = mid + a * level;
-    const wave = (d: number) => (f === "sin" ? sinOf(2 * d) : cosOf(2 * d));
-    const found = solutions((d) => wave(d) - level, 0);
-    const rule = spaced([a, `${f} 2θ`], [mid, ""]);
-    const half = found.filter((d) => d < 180).length;
-    return q(
-      `The graph shows y = ${rule} as a solid curve and y = ${num(k)} as a dashed line. One unit on the horizontal axis is 45°. A student solves ${rule} = ${num(k)} and finds only the solution${half === 1 ? "" : "s"} less than 180°. Use the graph to find all the solutions for 0° ≤ θ < 360°.`,
-      [
-        ["Total number of solutions", found.length],
-        ["Smallest solution (degrees)", found[0]],
-        ["Largest solution (degrees)", found[found.length - 1]],
-      ],
-      "Count each point where the curve meets the line. The interval includes 0°, but it does not include 360°.",
-      turnChart(
-        45,
-        (d) => a * wave(d) + mid,
-        () => k,
-        "line",
-      ),
-    );
-  },
 );
 
+/** Seed 60 is seed 0 again. */
 const entry = (name: string, make: SkillQuestions["make"]): SkillQuestions => ({
   id: `math.us-hs.skill.${name}`,
-  make,
+  make: (seed) => make(seed % FORMS),
 });
 
 export const b51: SkillQuestions[] = [
@@ -2163,7 +2101,7 @@ export const b51: SkillQuestions[] = [
   entry("source-objective-2-5", systemAlgebra),
   entry("source-objective-3-5", systemContexts),
   entry("source-objective-1-6", modelType),
-  entry("source-objective-2-6", modelEquation),
+  entry("source-objective-2-6", rotate(...only(modelEquation, 4, 0, 2, 3))),
   entry("source-objective-1-7", addFunctions),
   entry("source-objective-2-7", multiplyFunctions),
   entry("source-objective-3-7", sumModels),
@@ -2171,6 +2109,13 @@ export const b51: SkillQuestions[] = [
   entry("verify-trigonometric-identities-using-fundamental-relationsh", verifyIdentities),
   entry("verify-identities-with-angle-sums-and-differences", sumIdentities),
   entry("derive-and-apply-half-angle-identities", halfAngles),
-  entry("solve-trigonometric-equations-on-a-restricted-domain-using-a", trigEquations),
+  entry(
+    "solve-trigonometric-equations-on-a-restricted-domain-using-a",
+    rotate(...only(trigEquations, 6, 2, 3, 4)),
+  ),
+  entry(
+    "solve-basic-and-quadratic-trigonometric-equations-on-a-restricted-domain",
+    rotate(...only(trigEquations, 6, 0, 1, 5)),
+  ),
   entry("use-graphical-methods-to-verify-solutions-of-trigonometric-e", graphChecks),
 ];

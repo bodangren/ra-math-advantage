@@ -203,7 +203,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.12.4.apply-geometric-postulates-about-points-lines-and-planes-to",
+        "skill": "math.us-hs.skill.determine-the-maximum-number-of-distinct-lines-or-planes-formed-by-point-subsets",
         "question": "Seven points are in one plane. No three of the points are on one line. A student draws a line through each pair of points. How many different lines does the student draw?",
         "answer": 21,
         "wrong": [

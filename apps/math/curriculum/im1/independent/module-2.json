@@ -68,7 +68,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.2.2.solve-one-step-equations-involving-addition-subtraction-mult",
+        "skill": "math.us-hs.skill.solve-one-step-equations-by-addition-or-subtraction",
         "question": "Solve x − 17 = −25.",
         "answer": -8,
         "alsoCorrect": [
@@ -159,7 +159,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.2.3.solve-literal-equations-for-a-specified-variable-and-solve-e",
+        "skill": "math.us-hs.skill.solve-multi-step-equations-with-the-distributive-property",
         "question": "Solve −2(x + 5) + 7 = 15.",
         "answer": -9,
         "alsoCorrect": [
@@ -425,7 +425,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.2.7.use-dimensional-analysis-to-convert-between-units-of-measure",
+        "skill": "math.us-hs.skill.solve-one-step-equations-involving-addition-subtraction-mult",
         "question": "The formula I = Prt gives simple interest. P is the money saved, r is the yearly rate and t is the time in years. Leo saves $600 at a yearly rate of 0.05. He gets $90 in interest. What is t, in years? Enter only the number.",
         "answer": 3,
         "wrong": [

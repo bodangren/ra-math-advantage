@@ -16,7 +16,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.4.1.graph-linear-equations-by-making-a-table-of-values-and-by-fi",
+        "skill": "math.us-hs.skill.graph-a-linear-equation-from-its-intercepts",
         "question": "What is the x-intercept of 5x − 4y = 20? Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(4,0)",
@@ -64,7 +64,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.4.2.calculate-the-rate-of-change-from-tables-graphs-and-real-wor",
+        "skill": "math.us-hs.skill.compute-the-slope-of-a-line-passing-through-two-given-points",
         "question": "Find the slope of the line through (−3, −2) and (1, 8). Enter a fraction or a decimal. Do not enter a mixed number.",
         "answer": "5/2",
         "answerFormat": "exactValue",
@@ -82,7 +82,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.4.2.calculate-the-rate-of-change-from-tables-graphs-and-real-wor",
+        "skill": "math.us-hs.skill.calculate-the-rate-of-change-from-a-table",
         "question": "A printer has printed 35 pages after 2 minutes, 56 pages after 5 minutes and 84 pages after 9 minutes. What is the rate of change, in pages per minute?",
         "answer": 7,
         "wrong": [
@@ -127,7 +127,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.4.3.write-linear-equations-in-slope-intercept-form-given-the-slo",
+        "skill": "math.us-hs.skill.write-slope-intercept-equations-from-slope-and-y-intercept",
         "question": "Write the equation of the line with slope −4 and y-intercept 9. Use the form y = mx + b.",
         "answer": [
           "y=-4x+9"
@@ -146,7 +146,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.4.3.write-linear-equations-in-slope-intercept-form-given-the-slo",
+        "skill": "math.us-hs.skill.rewrite-standard-form-equations-in-slope-intercept-form",
         "question": "Write 6x − 2y = 10 in the form y = mx + b.",
         "answer": [
           "y=3x-5"
@@ -202,7 +202,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.4.4.describe-translations-dilations-and-reflections-of-linear-fu",
+        "skill": "math.us-hs.skill.describe-translations-of-linear-functions-relative-to-the-parent-function",
         "question": "The parent function is f(x) = x. How do you move its graph to get the graph of g(x) = (x − 6)?",
         "options": [
           "Move it 6 units left.",
@@ -216,7 +216,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.4.4.describe-translations-dilations-and-reflections-of-linear-fu",
+        "skill": "math.us-hs.skill.describe-reflections-of-linear-functions-relative-to-the-parent-function",
         "question": "The parent function is f(x) = x. How is the graph of g(x) = −(1/4)(x) related to the graph of f?",
         "options": [
           "It is reflected across the x-axis and vertically compressed by a factor of 1/4.",
@@ -250,7 +250,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.4.4.write-transformed-linear-functions-from-verbal-descriptions",
+        "skill": "math.us-hs.skill.write-transformed-linear-functions-from-real-world-contexts",
         "question": "The price, in dollars, to rent a boat for x hours is f(x) = 6x + 4. The company doubles every price. Write the new rule in the form y = mx + b.",
         "answer": [
           "y=12x+8"
@@ -322,7 +322,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.4.5.write-an-explicit-equation-for-an-arithmetic-sequence",
+        "skill": "math.us-hs.skill.model-a-real-world-situation-with-an-arithmetic-sequence",
         "question": "A worker makes a stack of boxes. Row 1 has 40 boxes. Each new row has 3 fewer boxes than the row before it. Write an expression for the number of boxes in row n. Enter only the simplified expression.",
         "answer": {
           "polynomial": "-3n+43"
@@ -345,7 +345,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.4.6.graph-piecewise-defined-functions-and-step-functions-greates",
+        "skill": "math.us-hs.skill.graph-piecewise-defined-functions",
         "question": "A function has two rules. f(x) = 2x + 1 if x < 4. f(x) = 15 − x if x ≥ 4. Its graph has an open circle and a closed circle at x = 4. What is the y-coordinate of the closed circle? Enter only the number.",
         "answer": 11,
         "wrong": [
@@ -358,7 +358,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.4.6.graph-piecewise-defined-functions-and-step-functions-greates",
+        "skill": "math.us-hs.skill.identify-the-domain-and-range-of-step-functions",
         "question": "In f(x) = 2⌊x⌋, the symbol ⌊x⌋ means the greatest integer that is less than or equal to x. What is the range of f?",
         "options": [
           "All real numbers",
@@ -408,7 +408,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.4.7.describe-translations-dilations-and-reflections-of-absolute",
+        "skill": "math.us-hs.skill.describe-translations-of-absolute-value-functions-from-equations",
         "question": "How is the graph of g(x) = |x + 5| − 2 translated from the graph of f(x) = |x|?",
         "options": [
           "5 units right and 2 units down",

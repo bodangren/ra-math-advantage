@@ -3,7 +3,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.9.1.calculate-the-mean-median-and-mode-of-a-data-set",
+        "skill": "math.us-hs.skill.calculate-the-arithmetic-mean-of-a-data-set",
         "question": "Five students read 12, 7, 20, 15 and 11 pages. What is the mean number of pages?",
         "answer": 13,
         "wrong": [
@@ -211,7 +211,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.9.4.calculate-the-range-interquartile-range-and-standard-deviati",
+        "skill": "math.us-hs.skill.calculate-the-interquartile-range-of-a-data-set",
         "question": "Eight trips take 12, 15, 17, 20, 24, 26, 30 and 45 minutes. Use the median of each half for the quartiles. What is the interquartile range, in minutes?",
         "answer": 12,
         "wrong": [
@@ -225,7 +225,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.9.4.calculate-the-range-interquartile-range-and-standard-deviati",
+        "skill": "math.us-hs.skill.calculate-standard-deviation-under-a-stated-divisor-convention",
         "question": "Four boxes have masses of 13, 19, 21 and 27 kilograms. These four boxes are the full population. What is the population standard deviation, in kilograms?",
         "answer": 5,
         "wrong": [
@@ -302,7 +302,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.9.6.describe-how-adding-or-multiplying-every-value-in-a-data-set",
+        "skill": "math.us-hs.skill.determine-a-named-center-statistic-after-adding-a-constant",
         "question": "A data set has mean 24 and range 10. Add 5 to every value. What is the new mean?",
         "answer": 29,
         "wrong": [

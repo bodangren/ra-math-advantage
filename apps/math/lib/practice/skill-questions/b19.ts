@@ -1532,14 +1532,11 @@ const graphInequality = rotate(
     const relation = at(RELATIONS, i + Math.floor(i / 4));
     const flipped = ({ "<": ">", "≤": "≥", ">": "<", "≥": "≤" } as const)[relation];
     return q(
-      `The solid graph is f(x) = ${curveText(c, h)}. The dashed graph is g(x) = ${poly([m, b])}. Use the graphs to solve g(x) ${relation} f(x). Then count the integers from ${num(h - LIMIT)} to ${num(h + LIMIT)} in the solution set.`,
+      `The solid graph is f(x) = ${curveText(c, h)}. The dashed graph is g(x) = ${poly([m, b])}. Use the graphs to solve g(x) ${relation} f(x).`,
       [
         ["Smaller x-coordinate of an intersection", low],
         ["Larger x-coordinate of an intersection", high],
-        [
-          `Number of integers from ${num(h - LIMIT)} to ${num(h + LIMIT)} in the solution set`,
-          rational(-m, [low, high], [h], flipped).count(h - LIMIT, h + LIMIT),
-        ],
+        rational(-m, [low, high], [h], flipped).field,
       ],
       "Find the intervals where the line has the correct position. Check each end point. The function f has no value at its asymptote.",
       graphs(c, h, 0, m, b),
@@ -1676,15 +1673,27 @@ const graphEquation = rotate(
   },
   (i) => {
     const [c, h, k, m, b] = solutionCounts[i];
-    const xs = solutions(c, h, k, m, b);
+    const xs = solutions(c, h, k, m, b).sort((x, y) => x - y);
+    // Other inputs near the asymptote complete the list of options.
+    const near = [h + 1, h - 1, h + 2, h - 2].filter((x) => !xs.includes(x));
+    const [s, t] = [...xs, ...near].slice(0, 2).sort((x, y) => x - y);
+    const sets = [
+      "No solution",
+      `Only x = ${num(s)}`,
+      `Only x = ${num(t)}`,
+      `x = ${num(s)} and x = ${num(t)}`,
+    ];
     return q(
       `The solid graph is f(x) = ${curveText(c, h, k)}. The dashed graph is g(x) = ${poly([m, b])}. Use the graphs to solve f(x) = g(x). Check each solution in the equation.`,
       [
         ["Input x for which f has no value", h],
-        ["Number of solutions", xs.length],
-        ["Sum of the solutions (enter 0 if there is no solution)", xs.reduce((s, x) => s + x, 0)],
+        pick(
+          "All solutions",
+          sets,
+          sets[xs.length === 2 ? 3 : xs.length === 0 ? 0 : xs[0] === s ? 1 : 2],
+        ),
       ],
-      "Count the points that are on both graphs. A line can touch a branch at one point. A line can also be an asymptote.",
+      "Find each point that is on both graphs. A line can touch a branch at one point. A line can also be an asymptote.",
       graphs(c, h, k, m, b),
     );
   },
@@ -1801,6 +1810,12 @@ const possiblyNone = [
   [5, 6, -6, -6],
   [4, -2, 2, -1],
 ];
+const VALID = [
+  "Only the smaller candidate",
+  "Only the larger candidate",
+  "Both candidates",
+  "No solution",
+];
 const OUTCOMES = [
   "The candidate is the only solution",
   "The equation has no solution",
@@ -1831,11 +1846,13 @@ const rationalEquation = rotate(
       [
         ["Smaller candidate", Math.min(s, t)],
         ["Larger candidate", Math.max(s, t)],
-        ["Number of solutions of the original equation", valid.length],
-        [
-          "Sum of the solutions of the original equation (enter 0 if there is no solution)",
-          valid.reduce((total, x) => total + x, 0),
-        ],
+        pick(
+          "Solutions of the original equation",
+          VALID,
+          VALID[
+            valid.length === 2 ? 2 : valid.length === 0 ? 3 : valid[0] === Math.min(s, t) ? 0 : 1
+          ],
+        ),
       ],
       "After you clear the fractions, write the quadratic equation in standard form. A candidate that makes a denominator zero is not a solution.",
     );
@@ -3031,22 +3048,6 @@ const DESIGN = {
   random: "The sample was selected at random from the population",
   volunteer: "People decided to take part",
 };
-/** [question for the people, population, singular place, too wide] */
-const polls = [
-  ["want a later start time", "students at a high school", "All students in the country"],
-  ["support a new library", "registered voters in a city", "All residents of the state"],
-  ["use the train each week", "adult residents of a town", "All adults in the country"],
-  ["like the new menu", "customers of a restaurant", "All people who eat at restaurants"],
-  ["want a recycling program", "employees of a company", "All workers in the city"],
-  ["have a library card", "families in a village", "All families in the region"],
-  ["prefer an online ticket", "ticket holders of a theater", "All people who like plays"],
-  ["own a bicycle", "members of a sports club", "All athletes in the state"],
-  ["read the school news", "parents at a school", "All parents in the city"],
-  ["want a longer season", "players in a league", "All players of all sports"],
-  ["work on weekends", "nurses at a hospital", "All nurses in the country"],
-  ["plan to travel by plane", "guests of a hotel", "All people who travel"],
-];
-
 const comparisonStudy = (kind: "assigned" | "existing" | "mixedUp") => (i: number) => {
   const turn = { assigned: 0, existing: 5, mixedUp: 9 }[kind];
   const [people, place, method, control, result, confounder] = at(comparisons, i + turn);
@@ -3082,51 +3083,9 @@ const comparisonStudy = (kind: "assigned" | "existing" | "mixedUp") => (i: numbe
     "Ask how each subject got into its group. Ask if the method is the only difference. A cause needs both random assignment and a fair comparison.",
   );
 };
-const pollStudy = (kind: "random" | "volunteer") => (i: number) => {
-  const [answer, people, wide] = at(polls, i + (kind === "random" ? 0 : 5));
-  const percent = [36, 45, 62, 28, 55, 70, 24, 85, 48, 65, 32, 75][
-    (i + (kind === "random" ? 0 : 4)) % 12
-  ];
-  const sample = [100, 200, 300, 400][(i + 1) % 4];
-  const count = (sample * percent) / 100;
-  const population = sample * [8, 10, 20, 16, 25][i % 5];
-  const known = people.replace(/ a /, " the ");
-  const text =
-    kind === "random"
-      ? `There are ${big(population)} ${people}. A computer selects ${sample} of them at random, and all ${sample} answer.`
-      : `There are ${big(population)} ${people}. All of them can see an online form. Only ${sample} of them decide to complete it.`;
-  const conclusions = [
-    `The sample percent is a fair estimate for all the ${known}`,
-    "The sample percent describes only the people who answered",
-    `The sample percent is exactly right for all the ${known}`,
-    `The sample percent is a fair estimate for this group: ${wide.toLowerCase()}`,
-  ];
-  return q(
-    `${text} Of the ${sample} people who answer, ${count} ${answer}. Calculate the results. Then evaluate the conclusion.`,
-    [
-      [`Percent of the sample who ${answer}`, percent],
-      kind === "random"
-        ? [`Estimated number of all the ${known} who ${answer}`, (population * percent) / 100]
-        : [
-            `Percent of all the ${known} who completed the form`,
-            round((100 * sample) / population, 6),
-          ],
-      pick(
-        "Conclusion that the study supports",
-        conclusions,
-        conclusions[kind === "random" ? 0 : 1],
-      ),
-      pick("Fact about the design that decides this", Object.values(DESIGN), DESIGN[kind]),
-    ],
-    `Divide the number of people by the correct total. Then ask how the people got into the sample. ${kind === "volunteer" ? "Enter 5 for 5%." : "Use the sample percent to estimate the population."}`,
-  );
-};
-
 const evaluateStudy = rotate(
   comparisonStudy("assigned"),
-  pollStudy("volunteer"),
   comparisonStudy("mixedUp"),
-  pollStudy("random"),
   comparisonStudy("existing"),
 );
 

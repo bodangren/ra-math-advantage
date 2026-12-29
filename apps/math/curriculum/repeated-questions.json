@@ -1,0 +1,615 @@
+{
+  "math.us-hs.skill.analyze-periodic-phenomena-and-periodic-functions": [
+    3
+  ],
+  "math.us-hs.skill.analyze-rates-of-change-in-polar-functions": [
+    1
+  ],
+  "math.us-hs.skill.analyze-the-tangent-function-and-its-transformations": [
+    0
+  ],
+  "math.us-hs.skill.analyze-vector-valued-functions": [
+    1
+  ],
+  "math.us-hs.skill.apply-angle-measure-relationships-to-find-arc-measures-and-u": [
+    0
+  ],
+  "math.us-hs.skill.apply-complex-conjugate-zeros-theorem": [
+    5,
+    50
+  ],
+  "math.us-hs.skill.apply-double-angle-identities-for-sine-cosine-all-three-form": [
+    2,
+    3
+  ],
+  "math.us-hs.skill.apply-function-transformations-to-polynomial-functions": [
+    5
+  ],
+  "math.us-hs.skill.apply-geometric-postulates-about-points-lines-and-planes-to": [
+    0
+  ],
+  "math.us-hs.skill.apply-kite-properties-and-solve-perimeterarea-problems": [
+    0,
+    1
+  ],
+  "math.us-hs.skill.apply-parabolic-equations-to-real-world-contexts-highways-tu": [
+    0,
+    1
+  ],
+  "math.us-hs.skill.apply-properties-of-rhombi-and-squares-to-find-angle-measure": [
+    0,
+    1
+  ],
+  "math.us-hs.skill.apply-proportions-to-percent-situations-scaling-problems-and": [
+    0
+  ],
+  "math.us-hs.skill.apply-reflections-translations-and-rotations-to-figures-on-t": [
+    2
+  ],
+  "math.us-hs.skill.apply-the-compound-interest-formula-to-investment-and-deprec": [
+    4
+  ],
+  "math.us-hs.skill.apply-the-triangle-inequality-theorem-in-proofs-and-real-wor": [
+    35
+  ],
+  "math.us-hs.skill.apply-the-triangle-proportionality-theorem-to-find-unknown-l": [
+    3
+  ],
+  "math.us-hs.skill.apply-trigonometric-identities-and-equivalent-representations": [
+    0,
+    3,
+    27,
+    31
+  ],
+  "math.us-hs.skill.build-and-simplify-a-quadratic-profit-model-from-context": [
+    0
+  ],
+  "math.us-hs.skill.calculate-average-rate-of-change-from-an-equation": [
+    0
+  ],
+  "math.us-hs.skill.calculate-residuals-from-observed-and-predicted-values": [
+    0
+  ],
+  "math.us-hs.skill.classify-and-analyze-conic-sections": [
+    9
+  ],
+  "math.us-hs.skill.classify-and-graph-polar-functions": [
+    2
+  ],
+  "math.us-hs.skill.classify-quadrilaterals-and-prove-that-a-quadrilateral-is-a": [
+    0
+  ],
+  "math.us-hs.skill.combine-two-functions-from-a-context-and-interpret-the-res": [
+    5
+  ],
+  "math.us-hs.skill.compare-theoretical-and-experimental-probabilities": [
+    1
+  ],
+  "math.us-hs.skill.compare-two-polynomial-functions-in-different-forms": [
+    8
+  ],
+  "math.us-hs.skill.compare-two-radical-functions-in-different-forms": [
+    1
+  ],
+  "math.us-hs.skill.compare-two-rational-functions-in-different-forms": [
+    10
+  ],
+  "math.us-hs.skill.complete-two-column-proofs-by-supplying-missing-statements-a": [
+    0
+  ],
+  "math.us-hs.skill.compute-and-analyze-function-compositions": [
+    0,
+    36
+  ],
+  "math.us-hs.skill.compute-combinations-and-interpret-ncr-in-context": [
+    9
+  ],
+  "math.us-hs.skill.compute-the-slope-of-a-line-passing-through-two-given-points": [
+    0
+  ],
+  "math.us-hs.skill.construct-an-inverse-graph-for-an-exponential-function": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    18,
+    22,
+    23,
+    24,
+    27,
+    28,
+    30,
+    33,
+    34,
+    36,
+    38,
+    40,
+    41,
+    42,
+    45,
+    46,
+    47,
+    50,
+    51,
+    53,
+    54,
+    55,
+    58,
+    59
+  ],
+  "math.us-hs.skill.construct-logarithmic-models-from-data": [
+    0,
+    1
+  ],
+  "math.us-hs.skill.construct-the-tangent-graph-from-the-unit-circle": [
+    33,
+    49,
+    53
+  ],
+  "math.us-hs.skill.convert-between-degree-and-radian-measures-and-find-arc-leng": [
+    3
+  ],
+  "math.us-hs.skill.convert-between-natural-logarithmic-and-base-e-exponential": [
+    2
+  ],
+  "math.us-hs.skill.convert-between-polar-and-rectangular-coordinates": [
+    0,
+    1,
+    7,
+    42,
+    49
+  ],
+  "math.us-hs.skill.decompose-a-function-into-a-composition": [
+    1
+  ],
+  "math.us-hs.skill.describe-domain-and-range-restrictions-in-terms-of-real-worl": [
+    1
+  ],
+  "math.us-hs.skill.describe-events-as-subsets": [
+    1
+  ],
+  "math.us-hs.skill.describe-how-x-and-y-change-together-on-an-implicit-curve": [
+    4
+  ],
+  "math.us-hs.skill.describe-reflections-of-linear-functions-relative-to-the-parent-function": [
+    45
+  ],
+  "math.us-hs.skill.describe-translations-of-linear-functions-relative-to-the-parent-function": [
+    1
+  ],
+  "math.us-hs.skill.determine-an-effective-percent-rate-for-a-specified-time-interval": [
+    0
+  ],
+  "math.us-hs.skill.determine-domain-and-range-under-transformations": [
+    1
+  ],
+  "math.us-hs.skill.determine-the-coordinates-of-the-image-of-a-point-after-a-re": [
+    39
+  ],
+  "math.us-hs.skill.determine-the-maximum-number-of-distinct-lines-or-planes-formed-by-point-subsets": [
+    40
+  ],
+  "math.us-hs.skill.determine-whether-a-dilation-is-an-enlargement-or-reduction": [
+    42
+  ],
+  "math.us-hs.skill.determine-whether-a-figure-has-rotational-symmetry-and-justi": [
+    1,
+    2,
+    20
+  ],
+  "math.us-hs.skill.determine-whether-a-given-conjecture-is-true-or-false": [
+    0,
+    1,
+    5
+  ],
+  "math.us-hs.skill.determine-whether-a-regular-polygon-will-tessellate-the-plan": [
+    28
+  ],
+  "math.us-hs.skill.distinguish-between-accuracy-and-precision-in-measurement-co": [
+    1
+  ],
+  "math.us-hs.skill.divide-powers-with-the-same-base": [
+    2
+  ],
+  "math.us-hs.skill.evaluate-a-specified-term-of-a-geometric-sequence-with-an-explicit-formula": [
+    8
+  ],
+  "math.us-hs.skill.evaluate-functions-at-algebraic-inputs": [
+    0
+  ],
+  "math.us-hs.skill.evaluate-inverse-trigonometric-functions": [
+    16,
+    27,
+    46,
+    57
+  ],
+  "math.us-hs.skill.extend-a-geometric-sequence-forward-or-backward-using-its-common-ratio": [
+    8
+  ],
+  "math.us-hs.skill.factor-polynomials-using-gcf-grouping-trinomials-and-differe": [
+    0
+  ],
+  "math.us-hs.skill.find-and-verify-inverse-functions": [
+    41
+  ],
+  "math.us-hs.skill.find-angle-measures-formed-by-chords-tangents-and-secants-in": [
+    3
+  ],
+  "math.us-hs.skill.find-areas-of-trapezoids-and-kites-solve-real-world-area-pro": [
+    0
+  ],
+  "math.us-hs.skill.find-compositions-of-functions": [
+    4
+  ],
+  "math.us-hs.skill.find-exact-trigonometric-values-at-special-angles": [
+    0,
+    2,
+    5,
+    7,
+    10,
+    12,
+    15,
+    17,
+    20,
+    22,
+    25,
+    27,
+    30,
+    32,
+    35,
+    37,
+    40,
+    42,
+    45,
+    47,
+    50,
+    52,
+    55,
+    57
+  ],
+  "math.us-hs.skill.find-inverses-of-relations": [
+    18,
+    48
+  ],
+  "math.us-hs.skill.find-lateral-areas-and-surface-areas-of-prisms-and-cylinders": [
+    1
+  ],
+  "math.us-hs.skill.find-lateral-areas-and-surface-areas-of-pyramids-and-cones": [
+    3
+  ],
+  "math.us-hs.skill.find-lengths-of-medians-using-the-centroid-theorem": [
+    4,
+    12,
+    13
+  ],
+  "math.us-hs.skill.find-missing-side-lengths-in-45-45-90-and-30-60-90-triangles": [
+    13,
+    51
+  ],
+  "math.us-hs.skill.find-points-of-intersection-between-a-circle-and-a-line-appl": [
+    0
+  ],
+  "math.us-hs.skill.find-population-density-and-mass-density-solve-real-world-de": [
+    55
+  ],
+  "math.us-hs.skill.find-the-area-and-perimeter-of-parallelograms-and-solve-for": [
+    6
+  ],
+  "math.us-hs.skill.find-the-area-of-a-circle-and-relate-diameter-and-radius": [
+    0,
+    1
+  ],
+  "math.us-hs.skill.find-the-area-of-a-sector-of-a-circle": [
+    0
+  ],
+  "math.us-hs.skill.find-the-area-of-composite-figures-involving-regular-polygon": [
+    1
+  ],
+  "math.us-hs.skill.find-the-geometric-mean-between-two-numbers-and-write-simila": [
+    0
+  ],
+  "math.us-hs.skill.find-the-length-of-a-segment-by-reading-coordinates-from-a-n": [
+    48
+  ],
+  "math.us-hs.skill.find-the-sum-of-exterior-angles-and-apply-exterior-angle-rel": [
+    6,
+    30
+  ],
+  "math.us-hs.skill.find-the-sum-of-interior-angles-and-the-measure-of-each-inte": [
+    0
+  ],
+  "math.us-hs.skill.find-the-value-of-c-that-completes-the-square-for-a-trinomia": [
+    1,
+    3
+  ],
+  "math.us-hs.skill.find-unknown-side-lengths-in-right-triangles-using-the-pytha": [
+    15
+  ],
+  "math.us-hs.skill.find-values-of-angle-measures-by-using-inverse-trigonometric": [
+    5
+  ],
+  "math.us-hs.skill.find-values-of-trigonometric-functions-given-a-point-on-a-un": [
+    49
+  ],
+  "math.us-hs.skill.find-values-of-trigonometric-functions-of-general-angles": [
+    6,
+    8
+  ],
+  "math.us-hs.skill.find-volumes-of-cylinders-cones-and-spheres": [
+    10
+  ],
+  "math.us-hs.skill.generate-geometric-sequences": [
+    12
+  ],
+  "math.us-hs.skill.graph-a-quadratic-from-a-vertex-and-y-intercept-using-symmetry": [
+    0
+  ],
+  "math.us-hs.skill.graph-an-exponential-function-from-its-equation": [
+    33
+  ],
+  "math.us-hs.skill.graph-and-analyze-power-functions": [
+    24
+  ],
+  "math.us-hs.skill.graph-and-analyze-rational-functions-with-oblique-asymptotes": [
+    2
+  ],
+  "math.us-hs.skill.graph-and-analyze-rational-functions-with-vertical-and-horiz": [
+    0
+  ],
+  "math.us-hs.skill.graph-quadratic-functions-using-key-features-or-a-table-of-v": [
+    40
+  ],
+  "math.us-hs.skill.graph-quadratic-inequalities-in-two-variables": [
+    0
+  ],
+  "math.us-hs.skill.graph-sine-and-cosine-parent-functions": [
+    0,
+    30,
+    40,
+    45,
+    50
+  ],
+  "math.us-hs.skill.identify-and-draw-lines-of-symmetry-for-two-dimensional-figu": [
+    15
+  ],
+  "math.us-hs.skill.identify-and-name-circles-radii-chords-and-diameters-use-the": [
+    2,
+    5
+  ],
+  "math.us-hs.skill.identify-and-name-the-parts-of-an-angle-including-the-vertex": [
+    0
+  ],
+  "math.us-hs.skill.identify-domain-and-range-from-various-representations": [
+    0
+  ],
+  "math.us-hs.skill.identify-inverses-of-exponential-functions": [
+    25
+  ],
+  "math.us-hs.skill.identify-lurking-variables-or-common-causes": [
+    0
+  ],
+  "math.us-hs.skill.identify-pairs-of-congruent-angles-and-write-proportions-for": [
+    1
+  ],
+  "math.us-hs.skill.identify-solids-formed-by-rotating-two-dimensional-shapes-ab": [
+    0
+  ],
+  "math.us-hs.skill.identify-the-center-radius-apothem-and-central-angle-of-a-re": [
+    24
+  ],
+  "math.us-hs.skill.identify-the-hypothesis-and-conclusion-of-a-conditional-stat": [
+    2,
+    54
+  ],
+  "math.us-hs.skill.interpret-average-rate-of-change-in-context": [
+    0
+  ],
+  "math.us-hs.skill.interpret-correlation-direction-and-strength-in-context": [
+    0
+  ],
+  "math.us-hs.skill.interpret-slope-and-rate-of-change-in-real-world-contexts-in": [
+    0,
+    1
+  ],
+  "math.us-hs.skill.interpret-the-vertex-of-a-quadratic-model": [
+    10
+  ],
+  "math.us-hs.skill.manipulate-exponential-expressions-into-standard-form": [
+    28
+  ],
+  "math.us-hs.skill.model-contexts-with-slope-intercept-equations-and-interpret-parameters": [
+    0
+  ],
+  "math.us-hs.skill.model-planar-motion-with-parametric-functions": [
+    0
+  ],
+  "math.us-hs.skill.model-with-exponential-functions-and-handle-hidden-proportionality": [
+    5
+  ],
+  "math.us-hs.skill.multiply-polynomials-in-real-world-area-and-geometric-contex": [
+    1
+  ],
+  "math.us-hs.skill.multiply-polynomials-using-the-distributive-property-and-foi": [
+    37
+  ],
+  "math.us-hs.skill.multiply-polynomials-with-trinomial-factors-and-model-a-vo": [
+    1,
+    3
+  ],
+  "math.us-hs.skill.multiply-powers-with-the-same-base": [
+    4
+  ],
+  "math.us-hs.skill.parametrize-motion-along-a-line-segment": [
+    2
+  ],
+  "math.us-hs.skill.parametrize-the-graph-of-a-function-and-its-inverse": [
+    0
+  ],
+  "math.us-hs.skill.raise-a-quotient-to-a-power": [
+    1
+  ],
+  "math.us-hs.skill.recognize-and-apply-special-product-patterns-ab-ab-abab": [
+    40
+  ],
+  "math.us-hs.skill.recognize-patterns-in-numerical-geometric-and-real-world-seq": [
+    1,
+    7
+  ],
+  "math.us-hs.skill.rewrite-exponential-functions-so-rates-share-the-same-time-u": [
+    0
+  ],
+  "math.us-hs.skill.rewrite-expressions-with-negative-exponents-using-positive-e": [
+    4
+  ],
+  "math.us-hs.skill.rewrite-standard-form-equations-in-slope-intercept-form": [
+    0,
+    8
+  ],
+  "math.us-hs.skill.round-calculations-to-match-measurement-precision": [
+    44
+  ],
+  "math.us-hs.skill.simplify-expressions-in-exponential-or-radical-form": [
+    1
+  ],
+  "math.us-hs.skill.simplify-radical-expressions": [
+    5,
+    11
+  ],
+  "math.us-hs.skill.solve-a-continuous-compounding-model-for-time-or-principal": [
+    5
+  ],
+  "math.us-hs.skill.solve-a-quadratic-equation-by-graphing-both-sides": [
+    0
+  ],
+  "math.us-hs.skill.solve-and-graph-one-variable-and-two-variable-linear-inequal": [
+    5
+  ],
+  "math.us-hs.skill.solve-exponential-and-logarithmic-equations": [
+    2
+  ],
+  "math.us-hs.skill.solve-exponential-equations-by-rewriting-or-by-logarithms": [
+    12,
+    13
+  ],
+  "math.us-hs.skill.solve-exponential-inequalities-by-comparing-exponents-or-by-logarithms": [
+    4
+  ],
+  "math.us-hs.skill.solve-for-unknown-variables-using-properties-of-isosceles-an": [
+    7
+  ],
+  "math.us-hs.skill.solve-linear-and-quadratic-equations-by-graphing-and-find-th": [
+    2
+  ],
+  "math.us-hs.skill.solve-polynomial-equations-by-expansion-and-cancellation": [
+    2
+  ],
+  "math.us-hs.skill.solve-polynomial-inequalities-using-sign-charts": [
+    4
+  ],
+  "math.us-hs.skill.solve-problems-with-rational-exponents": [
+    17
+  ],
+  "math.us-hs.skill.solve-proportions-algebraically-including-those-with-variabl": [
+    1
+  ],
+  "math.us-hs.skill.solve-quadratic-equations-by-completing-the-square": [
+    1
+  ],
+  "math.us-hs.skill.solve-quadratic-equations-by-factoring": [
+    51
+  ],
+  "math.us-hs.skill.solve-quadratic-equations-with-imaginary-solutions-by-squa": [
+    28
+  ],
+  "math.us-hs.skill.solve-quadratic-equations-with-nonreal-roots-by-factoring": [
+    23
+  ],
+  "math.us-hs.skill.solve-quadratic-inequalities-in-one-variable-by-graphing": [
+    19
+  ],
+  "math.us-hs.skill.solve-systems-of-linear-equations-using-elimination-when-mul": [
+    1
+  ],
+  "math.us-hs.skill.solve-trigonometric-equations-on-specified-intervals": [
+    15,
+    17,
+    31,
+    39,
+    43
+  ],
+  "math.us-hs.skill.source-objective-1-14": [
+    25
+  ],
+  "math.us-hs.skill.source-objective-2-6": [
+    0
+  ],
+  "math.us-hs.skill.source-objective-3-5": [
+    0
+  ],
+  "math.us-hs.skill.translate-algebraic-equations-and-formulas-into-complete-ver": [
+    1
+  ],
+  "math.us-hs.skill.use-dimensional-analysis-to-convert-between-units-of-measure": [
+    30
+  ],
+  "math.us-hs.skill.use-inverse-functions-to-solve-contextual-problems": [
+    9
+  ],
+  "math.us-hs.skill.use-relationships-among-arcs-chords-and-central-angles-apply": [
+    54
+  ],
+  "math.us-hs.skill.use-the-commutative-associative-identity-and-inverse-propert": [
+    0
+  ],
+  "math.us-hs.skill.use-the-distance-formula-to-find-the-distance-between-two-po": [
+    0
+  ],
+  "math.us-hs.skill.use-the-midpoint-formula-to-find-the-coordinates-of-the-midp": [
+    0
+  ],
+  "math.us-hs.skill.verify-that-two-relations-are-inverses-by-using-compositions": [
+    0
+  ],
+  "math.us-hs.skill.work-with-implicitly-defined-functions": [
+    3,
+    24,
+    44
+  ],
+  "math.us-hs.skill.write-a-logarithmic-rule-from-a-graph": [
+    10
+  ],
+  "math.us-hs.skill.write-absolute-value-expressions-that-model-real-world-dista": [
+    0
+  ],
+  "math.us-hs.skill.write-an-explicit-formula-for-a-geometric-sequence-from-displayed-terms": [
+    52
+  ],
+  "math.us-hs.skill.write-and-solve-exponential-decay-equations": [
+    42
+  ],
+  "math.us-hs.skill.write-inequalities-from-number-line-graphs": [
+    1
+  ],
+  "math.us-hs.skill.write-the-equation-of-a-circle-in-standard-form-given-center": [
+    17
+  ],
+  "math.us-hs.skill.write-the-equation-of-a-parabola-given-the-focus-and-directr": [
+    2
+  ],
+  "math.us-hs.skill.write-transformed-linear-functions-from-verbal-descriptions": [
+    2
+  ],
+  "math.us-hs.skill.write-two-column-proofs-to-justify-angle-relationships-inclu": [
+    9
+  ]
+}

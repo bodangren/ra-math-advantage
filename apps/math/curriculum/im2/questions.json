@@ -559,9 +559,9 @@
   },
   "module-13-lesson-3": {
     "kind": "numeric",
-    "prompt": "Use a difference identity to evaluate [cos(60° − 30°)]².",
-    "answer": 0.75,
-    "explanation": "Cos(60 - 30) = cos60 cos30 + sin60 sin30 = square root of 3 divided by 2. Squaring gives 3/4."
+    "prompt": "Use one identity to find the exact value of cos 80° cos 20° + sin 80° sin 20°.",
+    "answer": 0.5,
+    "explanation": "The difference identity is cos A cos B + sin A sin B = cos(A − B). The value is cos(80° − 20°) = cos 60° = 1/2."
   },
   "module-13-lesson-4": {
     "kind": "numeric",

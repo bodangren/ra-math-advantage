@@ -233,7 +233,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.6.5.describe-planes-of-symmetry-for-three-dimensional-solids-ide",
+        "skill": "math.us-hs.skill.identify-cross-sections-of-solids",
         "question": "A plane cuts a right cylinder. The plane contains the axis of the cylinder. What is the shape of the cross section?",
         "options": [
           "Circle",
@@ -247,7 +247,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.6.5.describe-planes-of-symmetry-for-three-dimensional-solids-ide",
+        "skill": "math.us-hs.skill.identify-cross-sections-of-solids",
         "question": "A right cone has a base radius of 15 cm and a height of 20 cm. A plane parallel to the base cuts the cone 8 cm from the vertex. The cross section is a circle. Find its radius in centimeters.",
         "answer": 6,
         "wrong": [
@@ -464,7 +464,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.6.9.find-population-density-and-mass-density-solve-real-world-de",
+        "skill": "math.us-hs.skill.find-and-use-population-density",
         "question": "A town has 18,600 people. Its area is 12 square kilometers. Find the population density in people per square kilometer.",
         "answer": 1550,
         "wrong": [
@@ -502,7 +502,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.6.9.find-population-density-and-mass-density-solve-real-world-de",
+        "skill": "math.us-hs.skill.find-and-use-population-density",
         "question": "A concert is on a rectangular field that is 40 m by 30 m. The stage covers 200 square meters. People can use the other part of the field. The safety limit is 2.5 people per square meter. Find the greatest number of people that the limit permits.",
         "answer": 2500,
         "wrong": [

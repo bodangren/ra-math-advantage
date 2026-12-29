@@ -174,14 +174,11 @@ const zerosAndBehavior = rotate(
     const r = d.different(3, -7, 7).sort(up);
     const zeros = r.map((v, k): Zero => [v, m[k]]);
     return q(
-      `Find all zeros of f(x) = ${product(d.nonzero(-6, 6), d.shuffle(zeros))} with their multiplicities. Then describe the graph at each zero.`,
-      [
-        ["Smallest zero", r[0]],
-        ["Multiplicity of the smallest zero", m[0]],
-        graphAt("Graph at the smallest zero", m[0]),
-        graphAt("Graph at the middle zero", m[1]),
-        graphAt("Graph at the largest zero", m[2]),
-      ],
+      `Find all zeros of f(x) = ${product(d.nonzero(-6, 6), d.shuffle(zeros))}. Use the multiplicity of each zero to describe the graph there.`,
+      ["smallest", "middle", "largest"].flatMap((name, k): Field[] => [
+        [`${name[0].toUpperCase()}${name.slice(1)} zero`, r[k]],
+        graphAt(`Graph at the ${name} zero`, m[k]),
+      ]),
       SHAPE_HINT,
     );
   },
@@ -191,15 +188,17 @@ const zerosAndBehavior = rotate(
     const a = d.pick([1, -1, 2, -2, 3, -3]);
     const cs = times([...Array(k).fill(0), a], times([-r, 1], [-s, 1]));
     const all = [...Array(k).fill(0), r, s];
-    const [low, high] = [Math.min(...all), Math.max(...all)];
+    const different = [...new Set(all)].sort(up);
+    const names =
+      different.length === 3 ? ["Smallest", "Middle", "Largest"] : ["Smaller", "Larger"];
     const count = (z: number) => all.filter((v) => v === z).length;
     return q(
-      `Factor f(x) = ${standard(cs)} completely. Find all zeros with their multiplicities. Then describe the graph at x = 0.`,
+      `Factor f(x) = ${standard(cs)} completely. Find the ${different.length === 3 ? "three" : "two"} different zeros. Then give the multiplicity of ${different.length === 3 ? "the zero x = 0" : "each zero"} and describe the graph at x = 0.`,
       [
-        ["Smallest zero", low],
-        ["Multiplicity of the smallest zero", count(low)],
-        ["Largest zero", high],
-        ["Multiplicity of the largest zero", count(high)],
+        ...different.map((z, n): Field => [`${names[n]} zero`, z]),
+        ...different
+          .filter((z) => z === 0 || different.length === 2)
+          .map((z): Field => [`Multiplicity of the zero x = ${num(z)}`, count(z)]),
         graphAt("Graph at x = 0", count(0)),
       ],
       "Take out the greatest common factor first. Then factor the trinomial or the binomial that stays. Count equal factors together.",
@@ -1259,17 +1258,14 @@ const modelChoice = rotate(
     );
     const xs = [0, 1, 2, 3, 4].map((k) => k * h);
     const ys = xs.map((x) => value(cs, x));
-    const k = d.int(1, 4);
-    const miss = d.nonzero(-5, 5);
     return q(
-      `The pairs give the time t in seconds and the position of a cart in meters: ${rows(xs, ys)}. Use successive differences to choose the polynomial of least degree that fits. Write it as p(t) = at² + bt + c. Enter 0 for a if the model is linear. A second model predicts ${num(ys[k] + miss)} m at ${xs[k]} s. Find the residual of the second model at this time.`,
+      `The pairs give the time t in seconds and the position of a cart in meters: ${rows(xs, ys)}. Use successive differences to choose the polynomial of least degree that fits. Write it as p(t) = at² + bt + c. Enter 0 for a if the model is linear.`,
       [
         ["a", cs[2]],
         ["b", cs[1]],
         ["c", cs[0]],
-        ["Residual of the second model (m)", -miss],
       ],
-      `The time step is ${h} s, not 1 s. Compare the first differences and then the second differences. Residual = actual value − predicted value.`,
+      `The time step is ${h} s, not 1 s. Compare the first differences and then the second differences.`,
     );
   },
   (i, d) => {
@@ -1489,7 +1485,10 @@ const PERCENTS = [
   "the percentage of a battery charge that remains",
   "the percentage of trees with new leaves",
 ];
-const UNROUNDED = "Use the unrounded coefficients for each calculation.";
+const PLACES3 = "Round each coefficient to 3 decimal places.";
+/** All coefficients of a model, from the highest power down. */
+const coefficients = (cs: number[], names: string): Field[] =>
+  [...names].map((name, k) => [name, round(cs[cs.length - 1 - k], 3) + 0]);
 type Data = { xs: number[]; ys: number[]; cs: number[]; x: number; y: number };
 /** Percentages near a polynomial, with a prediction that has the wanted judgment. */
 const percentData = (d: Dice, degree: number, goal: string, xs: () => number[]) =>
@@ -1534,57 +1533,36 @@ const regressions = rotate(
   (i, d) => {
     const goal = at([POSSIBLE, IMPOSSIBLE, INSIDE], i);
     const step = d.pick([2, 3, 4]);
-    const { xs, ys, cs, x, y } = percentData(d, 1, goal, () =>
-      [0, 1, 2, 3, 4].map((k) => k * step),
-    );
-    const k = d.int(0, 4);
+    const { xs, ys, cs } = percentData(d, 1, goal, () => [0, 1, 2, 3, 4].map((k) => k * step));
     return q(
-      `The pairs give the week and ${at(PERCENTS, i)}: ${rows(xs, ys)}. Use a calculator to fit a least-squares line y = mx + b. ${UNROUNDED} Find the residual at week ${xs[k]}. Predict the percentage at week ${x} and judge the prediction.`,
-      [
-        ["m, to 3 decimal places", round(cs[1], 3)],
-        ["b, to 3 decimal places", round(cs[0], 3)],
-        [`Residual at week ${xs[k]}, to 2 decimal places`, round(ys[k] - value(cs, xs[k]))],
-        [`Prediction for week ${x}, to 2 decimal places`, round(y)],
-        ["Judgment of the prediction", goal, JUDGMENTS],
-      ],
-      "Enter the inputs and the outputs in two lists. Run linear regression. Residual = actual value − predicted value. Compare the new input with the data range.",
+      `The pairs give the week and ${at(PERCENTS, i)}: ${rows(xs, ys)}. Use a calculator to fit a least-squares line y = mx + b. ${PLACES3}`,
+      coefficients(cs, "mb"),
+      "Enter the inputs and the outputs in two lists. Run linear regression. The number in front of x is m.",
     );
   },
   (i, d) => {
     const goal = at([IMPOSSIBLE, INSIDE, POSSIBLE], i);
-    const { xs, ys, cs, x, y } = percentData(d, 2, goal, unequal(d, 6, 0));
+    const { xs, ys, cs } = percentData(d, 2, goal, unequal(d, 6, 0));
     return q(
-      `The pairs give the month and ${at(PERCENTS, i + 2)}: ${rows(xs, ys)}. Use a calculator to fit a quadratic regression y = ax² + bx + c. ${UNROUNDED} Predict the percentage at month ${x} and judge the prediction.`,
-      [
-        ["a, to 3 decimal places", round(cs[2], 3)],
-        ["b, to 3 decimal places", round(cs[1], 3)],
-        ["c, to 3 decimal places", round(cs[0], 3)],
-        [`Prediction for month ${x}, to 2 decimal places`, round(y)],
-        ["Judgment of the prediction", goal, JUDGMENTS],
-      ],
-      "Enter the data in two lists. Run quadratic regression. Then evaluate the stored equation at the new input. Compare the output with 0% and 100%.",
+      `The pairs give the month and ${at(PERCENTS, i + 2)}: ${rows(xs, ys)}. Use a calculator to fit a quadratic regression y = ax² + bx + c. ${PLACES3}`,
+      coefficients(cs, "abc"),
+      "Enter the data in two lists. Run quadratic regression. Keep the sign of each coefficient.",
     );
   },
   (i, d) => {
     const goal = at([INSIDE, POSSIBLE, IMPOSSIBLE], i);
-    const { xs, ys, cs, x, y } = percentData(d, 3, goal, unequal(d, 6, 0));
-    const k = d.int(0, 5);
+    const { xs, ys, cs } = percentData(d, 3, goal, unequal(d, 6, 0));
     return q(
-      `The pairs give the year after 2015 and ${at(PERCENTS, i + 1)}: ${rows(xs, ys)}. Use a calculator to fit a cubic regression y = ax³ + bx² + cx + d. ${UNROUNDED} Find the residual for ${2015 + xs[k]}. Predict the percentage for ${2015 + x} and judge the prediction.`,
-      [
-        ["d, to 3 decimal places", round(cs[0], 3)],
-        [`Residual for ${2015 + xs[k]}, to 2 decimal places`, round(ys[k] - value(cs, xs[k]))],
-        [`Prediction for ${2015 + x}, to 2 decimal places`, round(y)],
-        ["Judgment of the prediction", goal, JUDGMENTS],
-      ],
-      "Change each calendar year to years after 2015. Run cubic regression. Then evaluate the stored equation. Compare the new input with the data range.",
+      `The pairs give the year after 2015 and ${at(PERCENTS, i + 1)}: ${rows(xs, ys)}. Use a calculator to fit a cubic regression y = ax³ + bx² + cx + d. ${PLACES3}`,
+      coefficients(cs, "abcd"),
+      "Enter the data in two lists. Run cubic regression. Keep the sign of each coefficient.",
     );
   },
   (i, d) => {
     const n = i % 2 ? 2 : 1;
     const goal = at([IMPOSSIBLE, POSSIBLE, INSIDE, INSIDE, IMPOSSIBLE, POSSIBLE], i);
     const step = d.pick([2, 4]);
-    const { xs, ys, x, y } = seek(
+    const { xs, ys, cs } = seek(
       () => percentData(d, n, goal, () => [0, 1, 2, 3, 4, 5].map((k) => k * step)),
       ({ ys }) => {
         const first = differences(ys);
@@ -1593,13 +1571,97 @@ const regressions = rotate(
       },
     );
     return q(
-      `The pairs give the day and ${at(PERCENTS, i + 3)}: ${rows(xs, ys)}. Call a list of differences nearly constant if its values differ by 3 or less. Choose a linear model if the first differences are nearly constant. Choose a quadratic model if only the second differences are nearly constant. Fit your model with a calculator. ${UNROUNDED} Predict the percentage at day ${x}.`,
+      `The pairs give the day and ${at(PERCENTS, i + 3)}: ${rows(xs, ys)}. Call a list of differences nearly constant if its values differ by 3 or less. Choose a linear model if the first differences are nearly constant. Choose a quadratic model if only the second differences are nearly constant. Fit your model with a calculator. ${PLACES3}`,
       [
         ["Model to fit", MODELS[n - 1], [...MODELS.slice(0, 2), "Neither"]],
-        [`Prediction for day ${x}, to 2 decimal places`, round(y)],
-        ["Judgment of the prediction", goal, JUDGMENTS],
+        [`Coefficient of the highest power of x, to 3 decimal places`, round(cs[n], 3)],
+        ["Constant term, to 3 decimal places", round(cs[0], 3)],
       ],
-      "Subtract each percentage from the next percentage. Compare these differences first. Then run the correct regression and evaluate it.",
+      "Subtract each percentage from the next percentage. Compare these differences first. Then run the correct regression.",
+    );
+  },
+);
+
+// ---------- a given model answers questions about its data ----------
+
+/** The model in the question has rounded coefficients. All answers use these coefficients. */
+const givenModel = (d: Dice, degree: number, goal: string, xs: () => number[]) =>
+  seek(
+    () => {
+      const data = percentData(d, degree, goal, xs);
+      const cs = data.cs.map((c) => round(c, 3) + 0);
+      return { ...data, cs, y: value(cs, data.x), k: d.int(1, data.xs.length - 1) };
+    },
+    ({ xs, ys, cs, x, y, k }) =>
+      judge(x, y, xs) === goal &&
+      Math.abs(y) > 1 &&
+      Math.abs(y - 100) > 1 &&
+      clear(y, 2) &&
+      clear(ys[k] - value(cs, xs[k]), 2),
+  );
+const KEEP = "Use the coefficients of this model as they are.";
+const GOALS = [POSSIBLE, IMPOSSIBLE, INSIDE];
+const modelAnswers = rotate(
+  1945,
+  (i, d) => {
+    const step = d.pick([2, 3, 4]);
+    const { xs, ys, cs, x, y, k } = givenModel(d, 1, at(GOALS, i), () =>
+      [0, 1, 2, 3, 4].map((n) => n * step),
+    );
+    return q(
+      `The pairs give the week x and ${at(PERCENTS, i + 1)}: ${rows(xs, ys)}. The line y = ${standard(cs)} is a model of the data. ${KEEP} Find the residual at week ${xs[k]}. Predict the percentage at week ${x} and judge the prediction.`,
+      [
+        [`Residual at week ${xs[k]}, to 2 decimal places`, round(ys[k] - value(cs, xs[k])) + 0],
+        [`Prediction for week ${x}, to 2 decimal places`, round(y)],
+        ["Judgment of the prediction", judge(x, y, xs), JUDGMENTS],
+      ],
+      "Residual = actual value − predicted value. Compare the new input with the data range. Then compare the output with 0% and 100%.",
+    );
+  },
+  (i, d) => {
+    const { xs, ys, cs, x, y, k } = givenModel(d, 2, at(GOALS, i + 1), unequal(d, 6, 0));
+    return q(
+      `The pairs give the month x and ${at(PERCENTS, i + 3)}: ${rows(xs, ys)}. The quadratic function y = ${standard(cs)} is a model of the data. ${KEEP} Find the predicted percentage at month ${xs[k]} and the residual there. Then predict the percentage at month ${x} and judge the prediction.`,
+      [
+        [`Predicted percentage at month ${xs[k]}, to 2 decimal places`, round(value(cs, xs[k]))],
+        [`Residual at month ${xs[k]}, to 2 decimal places`, round(ys[k] - value(cs, xs[k])) + 0],
+        [`Prediction for month ${x}, to 2 decimal places`, round(y)],
+        ["Judgment of the prediction", judge(x, y, xs), JUDGMENTS],
+      ],
+      "Put the input in parentheses and square it first. Residual = actual value − predicted value. Compare the new input with the data range.",
+    );
+  },
+  (i, d) => {
+    const { xs, ys, cs, x, y, k } = givenModel(d, 3, at(GOALS, i + 2), unequal(d, 6, 0));
+    return q(
+      `The pairs give the year after 2015 and ${at(PERCENTS, i + 2)}: ${rows(xs, ys)}. The cubic function y = ${standard(cs)} is a model of the data, with x in years after 2015. ${KEEP} Find the residual for ${2015 + xs[k]}. Predict the percentage for ${2015 + x} and judge the prediction.`,
+      [
+        [`Value of x for ${2015 + x}`, x],
+        [`Residual for ${2015 + xs[k]}, to 2 decimal places`, round(ys[k] - value(cs, xs[k])) + 0],
+        [`Prediction for ${2015 + x}, to 2 decimal places`, round(y)],
+        ["Judgment of the prediction", judge(x, y, xs), JUDGMENTS],
+      ],
+      "Change each calendar year to years after 2015. Then put the input in the model. Compare the new input with the data range.",
+    );
+  },
+  (i, d) => {
+    const step = d.pick([2, 3, 5]);
+    const { xs, cs, x, y, goal, when } = seek(
+      () => {
+        const data = givenModel(d, 1, at(GOALS, i + 1), () => [0, 1, 2, 3, 4].map((n) => n * step));
+        const goal = d.int(2, 19) * 5;
+        return { ...data, goal, when: (goal - data.cs[0]) / data.cs[1] };
+      },
+      ({ xs, when }) => when > 0.5 && when < xs[4] * 2 && clear(when, 1),
+    );
+    return q(
+      `The line y = ${standard(cs)} is a model of ${at(PERCENTS, i)} at day x. The data were measured from day 0 to day ${xs[4]}. ${KEEP} Find when the model gives ${goal}%. Then predict the percentage at day ${x} and judge the prediction.`,
+      [
+        [`Value of x that gives ${goal}%, to 1 decimal place`, round(when, 1)],
+        [`Prediction for day ${x}, to 2 decimal places`, round(y)],
+        ["Judgment of the prediction", judge(x, y, xs), JUDGMENTS],
+      ],
+      "For the first answer, put the percentage in the place of y and solve for x. For the second answer, put the day in the place of x.",
     );
   },
 );
@@ -1612,7 +1674,14 @@ const INPUTS = (last: number) => [
   `All real numbers from 0 to ${last}`,
 ];
 
-const sequences = rotate(
+const ROWS: [story: string, unit: string][] = [
+  ["The height of a drone, in meters, changes by one constant amount each hour", "hour"],
+  ["The balance of an account, in dollars, changes by one constant amount each week", "week"],
+  ["The number of chairs in a row changes by one constant amount from each row to the next", "row"],
+  ["The volume of water in a tank, in liters, changes by one constant amount each day", "day"],
+  ["The number of members changes by one constant amount each month", "month"],
+];
+const arithmeticRules = rotate(
   946,
   (i, d) => {
     const [k, gap] = [d.int(2, 5), d.pick([2, 4, 5, 6])];
@@ -1632,6 +1701,31 @@ const sequences = rotate(
       "Divide the change in the terms by the change in the index. Then go back to index 0 to find c.",
     );
   },
+  (i, d) => {
+    const [story, unit] = at(ROWS, i);
+    const first = at([0, 1, 2, 1, 2, 0, 2], i);
+    const [k, gap] = [first + d.int(first ? 0 : 1, 2), d.int(2, 5)];
+    const far = k + gap + d.int(1, 3);
+    const [step, start] = seek(
+      () => [d.nonzero(-12, 15), d.int(20, 260)],
+      ([step, start]) => start + step * (far + 1) > 0 && start + step * first > 0,
+    );
+    const a = (n: number) => start + step * n;
+    const domain = INPUTS(far + 1);
+    return q(
+      `${story}. The value for ${unit} ${k} is ${a(k)}. The value for ${unit} ${k + gap} is ${a(k + gap)}. The first value is for ${unit} ${first}. The last value is for ${unit} ${far + 1}. Write aₙ = c + dn for the value for ${unit} n. Then find the value for ${unit} ${far}.`,
+      [
+        ["d", step],
+        ["c", start],
+        [`Value for ${unit} ${far}`, a(far)],
+        ["Inputs of this sequence", domain[first], d.shuffle(domain)],
+      ],
+      "Divide the change in the values by the change in n. Then find c, the value of the rule at n = 0. The inputs are the numbers that have a value.",
+    );
+  },
+);
+const geometricRules = rotate(
+  1946,
   (i, d) => {
     const [top, bottom, gap, k] = seek(
       () => [
@@ -1699,36 +1793,6 @@ const sequences = rotate(
         ["Inputs of this sequence", domain[first], d.shuffle(domain)],
       ],
       "Divide the later value by the earlier value. Count how many times the factor acts between them. The factor is positive. Then find a, the value of the rule at n = 0.",
-    );
-  },
-  (i, d) => {
-    const [n1, n2] = at(
-      [
-        [1, 4],
-        [2, 5],
-        [1, 3],
-        [2, 4],
-      ],
-      i,
-    );
-    const r = d.pick([2, 2, 3]);
-    const [step, a0, g0] = seek(
-      () => [d.nonzero(-6, 9), d.int(10, 60), d.int(1, 6)],
-      ([step, a0]) => a0 + step * 6 > 0,
-    );
-    const a = (n: number) => a0 + step * n;
-    const g = (n: number) => g0 * r ** n;
-    const day = n2 + 1;
-    return q(
-      `Two masses are measured in grams on days 0 to 6. On day ${n1}, A = ${a(n1)} and G = ${g(n1)}. On day ${n2}, A = ${a(n2)} and G = ${g(n2)}. The values of A form an arithmetic sequence. The values of G form a geometric sequence with positive terms. Write A(n) = A₀ + dn and G(n) = G₀·rⁿ. Then find G on day ${day}.`,
-      [
-        ["d", step],
-        ["A₀", a0],
-        ["r", r],
-        ["G₀", g0],
-        [`G(${day})`, g(day)],
-      ],
-      "For A, divide the change by the number of days. For G, divide the two masses and find the factor for one day. Then go back to day 0.",
     );
   },
 );
@@ -2258,7 +2322,12 @@ export const b56: SkillQuestions[] = [
   { id: `${ID}select-function-models-using-successive-differences`, make: modelChoice },
   { id: `${ID}construct-a-rational-model-from-context`, make: rationalModels },
   { id: `${ID}construct-regression-models-and-evaluate-appropriateness`, make: regressions },
-  { id: `${ID}construct-arithmetic-and-geometric-sequences`, make: sequences },
+  { id: `${ID}apply-a-regression-model-to-answer-questions-about-data`, make: modelAnswers },
+  { id: `${ID}construct-arithmetic-and-geometric-sequences`, make: arithmeticRules },
+  {
+    id: `${ID}write-a-geometric-sequence-as-a-function-of-whole-numbers`,
+    make: geometricRules,
+  },
   { id: `${ID}classify-sequences-as-arithmetic-or-geometric`, make: classified },
   {
     id: `${ID}compare-linear-and-exponential-functions-on-equal-intervals`,

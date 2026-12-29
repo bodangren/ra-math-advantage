@@ -1,0 +1,87 @@
+// @vitest-environment node
+import { describe, expect, it } from "vitest";
+import partSkills from "@/curriculum/precalc/check-part-skills.json";
+import exerciseSkills from "@/curriculum/im3/exercise-skills.json";
+import { getSkill, objectivesOf } from "@/lib/mastery/graph";
+import { checkResults } from "@/lib/mastery/lesson-evidence";
+import { transferSkills, transferTask } from "@/lib/precalc/practice/transfer-questions";
+import { formsOf, isInLessons, skillsWithQuestions } from "@/lib/practice/skill-questions";
+
+const SKILL = "math.us-hs.skill.";
+const check = (row: number) => transferSkills.find((item) => item.row === row)!;
+/** One attempt of an AP check. The listed parts are incorrect. */
+const attempt = (row: number, attemptOrdinal: number, wrong: string[] = []) => {
+  const { parts } = transferTask(row, attemptOrdinal);
+  return checkResults(`${check(row).nodeId}.transfer.v1`, {
+    attemptOrdinal,
+    score: parts.length - wrong.length,
+    maxScore: parts.length,
+    submittedAt: 1,
+    submissionData: {
+      parts: parts.map(({ id }) => ({ partId: id, isCorrect: !wrong.includes(id) })),
+    },
+  });
+};
+
+describe("the parts of an AP check", () => {
+  it("count for the skill that each part proves", () => {
+    const vector = SKILL + "find-the-components-length-and-direction-of-a-vector";
+    const results = attempt(935, 1, ["dot"]);
+    expect(results.map(({ skillId, correct }) => [skillId, correct])).toEqual([
+      [vector, true],
+      [check(935).nodeId, false],
+    ]);
+    // An error in the sum does not hide the objective of the components.
+    expect(getSkill(vector)!.objectives[0][0]).toMatch(/^4\.8\.A/);
+    expect(getSkill(check(935).nodeId)!.objectives[0][0]).toMatch(/^4\.8\.B/);
+  });
+
+  it("do not count if they prove no skill", () => {
+    const [result, ...rest] = attempt(941, 1, ["steady"]);
+    expect(rest).toEqual([]);
+    expect(result).toMatchObject({ skillId: check(941).nodeId, correct: true });
+  });
+
+  it("count for the inverse tangent in each third question of check 921", () => {
+    const tangent = SKILL + "find-an-inverse-rule-on-a-restricted-tangent-domain";
+    for (let n = 1; n <= 12; n++) {
+      const usesTangent = transferTask(921, n).prompt.includes("tan(");
+      expect(attempt(921, n)[0].skillId === tangent, String(n)).toBe(usesTangent);
+    }
+  });
+
+  it("name real parts and skills", () => {
+    for (const [row, parts] of Object.entries(partSkills))
+      for (const [part, skill] of Object.entries(parts)) {
+        const ids = transferTask(Number(row), 1).parts.map(({ id }) => id);
+        expect(ids, row).toContain(part);
+        if (skill) expect(getSkill(skill), skill).toBeDefined();
+      }
+  });
+});
+
+it("gives each IM3 exercise a skill of the graph", () => {
+  for (const [exercise, skill] of Object.entries(exerciseSkills as Record<string, string | null>))
+    if (skill) expect(getSkill(skill), exercise).toBeDefined();
+});
+
+it("keeps enough questions for Daily Practice without the problems of the lessons", () => {
+  for (const id of skillsWithQuestions()) {
+    const left = Array.from({ length: formsOf(id) }, (_, form) => form).filter(
+      (form) => !isInLessons(id, form),
+    );
+    expect(left.length, id).toBeGreaterThanOrEqual(20);
+  }
+});
+
+it("has one to six skills for each objective of the four courses", () => {
+  const counts = (["im1", "im2", "im3", "precalc"] as const).map((course) => {
+    const objectives = objectivesOf(course);
+    for (const { name, skills } of objectives) {
+      expect(skills.length, name).toBeGreaterThan(0);
+      expect(skills.length, name).toBeLessThanOrEqual(6);
+    }
+    return objectives.length;
+  });
+  expect(counts).toEqual([145, 128, 105, 90]);
+});

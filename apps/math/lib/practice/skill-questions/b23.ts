@@ -1470,6 +1470,17 @@ const windowRange = (f: Step, p: number, r: number, open: boolean): Field[] => {
     ["Greatest output", all[all.length - 1]],
   ];
 };
+/** The complete range. The other sets have one more output or one output less, or all numbers between. */
+const windowSet = (f: Step, p: number, r: number, open: boolean): Field => {
+  const all = outputs(f, p, r, open);
+  return pick(
+    "Range",
+    setText(all),
+    setText([...all, all[all.length - 1] + Math.abs(f.a)]),
+    setText([all[0] - Math.abs(f.a), ...all]),
+    `${frac(all[0])} ≤ y ≤ ${frac(all[all.length - 1])}`,
+  );
+};
 
 const stepRange = rotate(
   (i) => {
@@ -1534,20 +1545,9 @@ const stepRange = rotate(
     const p = at([-2, -4, 0, -1, -3], i);
     const r = p + at([3, 5, 4], i);
     const open = i % 2 === 0;
-    const all = outputs(f, p, r, open);
-    const longer = [...all, all[all.length - 1] + Math.abs(f.a)];
     return q(
       `Let f(x) = ${stepRule(f)} for ${windowText(p, r, open)}. ${FLOOR_NOTE} Graph the function. State the range. ${FRACTION_NOTE}`,
-      [
-        ...windowRange(f, p, r, open),
-        pick(
-          "Range",
-          setText(all),
-          setText(longer),
-          setText([all[0] - Math.abs(f.a), ...all]),
-          `${frac(all[0])} ≤ y ≤ ${frac(all[all.length - 1])}`,
-        ),
-      ],
+      [...windowRange(f, p, r, open), windowSet(f, p, r, open)],
       "Find the output at each integer in the domain. Check if the right end of the domain is included.",
     );
   },
@@ -1556,8 +1556,8 @@ const stepRange = rotate(
     const p = at([-1.5, 0.5, -2.5, 1.5], i);
     const r = p + at([4, 3, 5, 2.5, 3.5], i);
     return q(
-      `Let f(x) = ${stepRule(f)} for ${windowText(p, r, false)}. ${FLOOR_NOTE} Graph the function. Describe the range.`,
-      windowRange(f, p, r, false),
+      `Let f(x) = ${stepRule(f)} for ${windowText(p, r, false)}. ${FLOOR_NOTE} Graph the function. State the range. ${FRACTION_NOTE}`,
+      [...windowRange(f, p, r, false), windowSet(f, p, r, false)],
       "Find the outputs at the two ends of the domain. Then find the output at each integer between them.",
     );
   },
@@ -1567,8 +1567,8 @@ const stepRange = rotate(
     const r = p + at([3, 4, 2], i);
     const open = i % 2 === 1;
     return q(
-      `Let f(x) = ${stepRule(f)} for ${windowText(p, r, open)}. ${FLOOR_NOTE} Take care: the symbol contains −x. Graph the function. Describe the range.`,
-      windowRange(f, p, r, open),
+      `Let f(x) = ${stepRule(f)} for ${windowText(p, r, open)}. ${FLOOR_NOTE} Take care: the symbol contains −x. Graph the function. State the range. ${FRACTION_NOTE}`,
+      [...windowRange(f, p, r, open), windowSet(f, p, r, open)],
       "Change the sign of x before you round down. Find the output at each integer and at one number between each two integers.",
     );
   },

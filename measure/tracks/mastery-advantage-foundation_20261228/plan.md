@@ -252,13 +252,33 @@ The last rule: a repair starts with the missed class skill that needs the fewest
 
 A student who starts with nothing cannot prove a complete course with 12 questions each day. This student needs more practice time or help in class.
 
-The upstream list has one more IM1 item, "Write equations for parallel or perpendicular lines" (Module 7). Lesson 5.2 already reports it with another name.
+The upstream list has one more IM1 item, "Write equations for parallel or perpendicular lines" (Module 7). It is now a separate objective with the skills of Lesson 5.2.
 
-- [ ] Merge each checked batch into `curriculum/skill-links.json` and `lib/practice/skill-questions/`. Remove the first question sets after the last batch.
-- [ ] Correct each skill whose questions need a later lesson than its first lesson. The merge script lists them. Known: exponential inequalities with unequal bases (Lesson 5.2 before Lesson 6.3).
+Codex review 2 (29 December, `codex-review-2.md`): not approved for all four courses. 6 of the 19 first findings are fixed and 13 are partly fixed. The corrections in progress:
+
+- [x] While class work is ready, earlier work takes at most half of the practice of the day. Each day starts with class work, also for a student who missed every class skill. A strict half for that student was tested and rejected: the simulated student proved 13 AP objectives, not 28, because half of the questions were not yet possible for this student. With one class question at the start of the day the result is 27.
+- [x] An objective stays in the reports after a missed review.
+- [x] The student and the teacher see the skills that have no new question. Such a skill is not a review that is due.
+- [x] A used question cannot return, also beyond the limit of the evidence. The two types of questions of AP check 776 are separate evidence.
+- [x] The last answer date comes from the selected course.
+- [x] The export reads large tables in pages. Deletion works in steps and first closes the account.
+- [x] Each question type of each skill is checked against its objectives and prerequisites. The links, objectives or name of 593 of the 1,020 skills changed. 49 skills are new, because other skills mixed different operations. The graph now has 1,069 skills and 1,761 links. A link that another link already gives is not listed.
+- [x] Each lesson exercise and checkpoint is checked against its skill. 37 checkpoints, 122 IM1 and IM2 lesson questions and 62 IM3 exercises changed. The checkpoint of IM2 Lesson 13.3 now needs the difference identity.
+- [x] An AP check gives evidence to the skill that each part proves (`curriculum/precalc/check-part-skills.json`). Before, 18 checks gave parts to a skill that they do not prove.
+- [x] Daily Practice does not select 277 practice questions that a lesson or an AP check also has (`curriculum/repeated-questions.json`). Each skill keeps at least 22 other questions.
+- [x] No page shows a grade, a score or a percentage for a student. The AP grade export and the unused gradebook pages are removed. The paper tests list checks, not points.
+
+- [x] Merge each checked batch into `curriculum/skill-links.json` and `lib/practice/skill-questions/`. Remove the first question sets after the last batch.
+- [x] Correct each skill whose questions need a later lesson than its first lesson. The merge script lists them. Known: exponential inequalities with unequal bases (Lesson 5.2 before Lesson 6.3).
 - [ ] Run the student paths of the review, all tests, the build and the browser checks.
 - [ ] Send the result to Codex. Correct the findings. Repeat until Codex approves IM1, IM2, IM3 and AP Precalculus.
 - Open for Daniel: the approval of the links as a teacher, and the practice time with a real class.
+
+Known limits after the check of 29 December:
+
+- 254 skills prove no reported objective. They stay as practice and as prerequisites. The upstream IM2 list has no objective for Lessons 1.5 and 5.8.
+- No question type asks for equations with sec, csc or cot.
+- Four IM1 lesson questions, four IM1 and IM2 checkpoints and three IM3 exercises prove no single skill. They do not count as evidence.
 
 ## Work moved or stopped
 

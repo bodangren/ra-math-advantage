@@ -1361,6 +1361,7 @@ export default defineSchema({
     submittedAt: v.number(),
   })
     .index("by_student", ["studentId"])
+    .index("by_student_and_skill", ["studentId", "skillId"])
     .index("by_student_and_course", ["studentId", "courseKey"]),
 
   im3_skill_attempts: defineTable({

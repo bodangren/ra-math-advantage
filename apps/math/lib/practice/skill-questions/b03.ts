@@ -1,5 +1,5 @@
 import { choice, q, round, type Field } from "../im3-questions";
-import type { SkillQuestions } from "./types";
+import { later, type SkillQuestions } from "./types";
 
 type Question = ReturnType<typeof q>;
 type Wave = "sin" | "cos";
@@ -328,25 +328,22 @@ const inverseRule = (f: string, [A, C, D]: [number, number, number]) => {
   return choice("Rule of the inverse function", rule(D, C), rule(D, -C), rule(-D, C), rule(-D, -C));
 };
 /** [function, given input, input on the chosen branch, output], inputs in twelfths of π. */
-const repeats: ["sin" | "cos" | "tan", number, number, string][] = [
+const repeats: [Wave, number, number, string][] = [
   ["sin", 10, 2, "1/2"],
   ["cos", 14, 10, "−√3/2"],
-  ["tan", 9, -3, "−1"],
   ["sin", 16, -4, "−√3/2"],
   ["cos", 21, 3, "√2/2"],
-  ["tan", 16, 4, "√3"],
   ["sin", 9, 3, "√2/2"],
   ["cos", 16, 8, "−1/2"],
-  ["tan", 10, -2, "−√3/3"],
   ["sin", 14, -2, "−1/2"],
   ["cos", -2, 2, "√3/2"],
-  ["tan", 15, 3, "1"],
   ["sin", 8, 4, "√3/2"],
   ["cos", 20, 4, "1/2"],
-  ["tan", 8, -4, "−√3"],
   ["sin", 15, -3, "−√2/2"],
   ["cos", 15, 9, "−√2/2"],
-  ["tan", 14, 2, "√3/3"],
+  ["sin", 22, -2, "−1/2"],
+  ["cos", 22, 2, "√3/2"],
+  ["sin", 21, -3, "−√2/2"],
 ];
 const bounded = (f: Wave, i: number) => {
   const s = at(shifts, i);
@@ -365,8 +362,90 @@ const bounded = (f: Wave, i: number) => {
   );
 };
 
+/** The input on the standard branch goes to the point on the inverse graph. */
+const branchPoint = (f: string, given: number, inside: number, out: string, ends: number[]) => {
+  const [a, b] = [angle(given, 12), angle(inside, 12)];
+  return q(
+    `The graph of y = ${f} x contains the point (${a}, ${out}). The input ${a} is not on the standard branch that we use for arc${f}. Find the ends of the standard branch. Find the input on this branch that has the same output. Then choose the point on the inverse graph. ${PI_NOTE}`,
+    [
+      ["Left end of the standard branch (multiple of π)", ends[0]],
+      ["Right end of the standard branch (multiple of π)", ends[1]],
+      [`Input on the branch with output ${out} (multiple of π)`, inside / 12],
+      choice(
+        `Point on the graph of y = arc${f} x`,
+        `(${out}, ${b})`,
+        `(${b}, ${out})`,
+        `(${out}, ${a})`,
+        `(${a}, ${out})`,
+      ),
+    ],
+    "The standard branch must contain each output only once. The inverse graph exchanges the two coordinates.",
+  );
+};
+
 const restrictedInverse = rotate(
   (i) => bounded("sin", i),
+  (i) => bounded("cos", i + 10),
+  (i) => {
+    const [f, given, inside, out] = at(repeats, i);
+    return branchPoint(f, given, inside, out, f === "cos" ? [0, 1] : [-0.5, 0.5]);
+  },
+  (i) => {
+    const s = at(shifts, i + 5);
+    const [A, C, D] = s;
+    const f = at(WAVES, i);
+    // The standard inputs for the values 0, 1 and 1/2, in twelfths of π.
+    const [zero, one, half] = f === "sin" ? [0, 6, 2] : [6, 0, 4];
+    return q(
+      `Let f(x) = ${shifted(f, s)}. Use the standard one-to-one branch of ${f === "sin" ? "sine" : "cosine"} for the expression in parentheses. Find the inverse function. Then find three points of its graph. ${PI_NOTE}`,
+      [
+        inverseRule(f, s),
+        [`Output of the inverse at x = ${num(D)} (multiple of π)`, (C + zero) / 12],
+        [`Output of the inverse at x = ${num(D + A)} (multiple of π)`, (C + one) / 12],
+        [`Output of the inverse at x = ${num(D + A / 2)} (multiple of π)`, (C + half) / 12],
+      ],
+      "Exchange x and y and undo each operation. Then put each input into the inverse rule. The output must be in the restricted domain of f.",
+    );
+  },
+);
+
+/** [input on the standard branch, full periods to the other input, output] */
+const tangentRepeats = later(() =>
+  mixed(
+    pairs(
+      [
+        [-4, "−√3"],
+        [-3, "−1"],
+        [-2, "−√3/3"],
+        [2, "√3/3"],
+        [3, "1"],
+        [4, "√3"],
+      ] as [number, string][],
+      [1, -1, 2, -2],
+    ),
+    7,
+  ),
+);
+/** [A, factor of x as text, factor] for y = A tan(kx). */
+const stretches: [number, string, number][] = [
+  [2, "5x", 5],
+  [-3, "x/2", 1 / 2],
+  [5, "3x", 3],
+  [-4, "2x", 2],
+  [3, "x/3", 1 / 3],
+  [-2, "4x", 4],
+  [7, "x/2", 1 / 2],
+  [-5, "3x", 3],
+  [6, "2x", 2],
+  [-6, "x/4", 1 / 4],
+  [4, "5x", 5],
+  [-7, "x/3", 1 / 3],
+  [9, "3x", 3],
+  [-8, "x/2", 1 / 2],
+  [8, "2x", 2],
+];
+
+const tangentInverse = rotate(
   (i) => {
     const s = at(shifts, i + 5);
     const [A, C, D] = s;
@@ -382,26 +461,52 @@ const restrictedInverse = rotate(
       "Find the two vertical asymptotes of the branch of f. The inverse exchanges the coordinates of each point and each asymptote.",
     );
   },
-  (i) => bounded("cos", i + 10),
   (i) => {
-    const [f, given, inside, out] = at(repeats, i);
-    const [low, high] = f === "cos" ? [0, 1] : [-0.5, 0.5];
-    const [a, b] = [angle(given, 12), angle(inside, 12)];
+    const s = at(shifts, i);
+    const [A, C, D] = s;
+    const [low, high] = [D - Math.abs(A), D + Math.abs(A)].map(num);
     return q(
-      `The graph of y = ${f} x contains the point (${a}, ${out}). The input ${a} is not on the standard branch that we use for arc${f}. Find the ends of the standard branch. Find the input on this branch that has the same output. Then choose the point on the inverse graph. ${PI_NOTE}`,
+      `Let f(x) = ${shifted("tan", s)}. Use the standard one-to-one branch of tangent for the expression in parentheses. Its ends are not in the domain. Find the restricted domain of f. Then find the inverse function and its domain. ${PI_NOTE}`,
       [
-        ["Left end of the standard branch (multiple of π)", low],
-        ["Right end of the standard branch (multiple of π)", high],
-        [`Input on the branch with output ${out} (multiple of π)`, inside / 12],
+        ["Restricted domain of f: left end (multiple of π)", (C - 6) / 12],
+        ["Restricted domain of f: right end (multiple of π)", (C + 6) / 12],
         choice(
-          `Point on the graph of y = arc${f} x`,
-          `(${out}, ${b})`,
-          `(${b}, ${out})`,
-          `(${out}, ${a})`,
-          `(${a}, ${out})`,
+          "Domain of the inverse",
+          "All real numbers",
+          `${low} ≤ x ≤ ${high}`,
+          `${low} < x < ${high}`,
+          `All real numbers except ${num(D)}`,
+        ),
+        inverseRule("tan", s),
+      ],
+      "Write the interval of the standard branch for the expression in parentheses. Solve it for x. The domain of the inverse is the range of the branch.",
+    );
+  },
+  (i) => {
+    const [[inside, out], turns] = at(tangentRepeats(), i);
+    return branchPoint("tan", inside + 12 * turns, inside, out, [-0.5, 0.5]);
+  },
+  (i) => {
+    const [A, inner, k] = at(stretches, i);
+    const size = Math.abs(A);
+    const x = A < 0 ? "−x" : "x";
+    const [outer, wrong] =
+      k > 1 ? [`(1/${k}) `, `${k} `] : [`${Math.round(1 / k)} `, `(1/${Math.round(1 / k)}) `];
+    return q(
+      `Let f(x) = ${num(A)} tan(${inner}). Use the standard one-to-one branch of tangent for the expression in parentheses. Find the restricted domain of f and the inverse function. ${PI_NOTE}`,
+      [
+        ["Restricted domain of f: left end (multiple of π)", -0.5 / k],
+        ["Restricted domain of f: right end (multiple of π)", 0.5 / k],
+        [`Output of the inverse at x = ${num(A)} (multiple of π)`, 0.25 / k],
+        choice(
+          "Rule of the inverse function",
+          `y = ${outer}arctan(${x}/${size})`,
+          `y = ${wrong}arctan(${x}/${size})`,
+          `y = ${outer}arctan(${size === 1 ? "" : size}${x === "x" ? "x" : "(−x)"})`,
+          `y = ${size === 1 ? "" : `(1/${size}) `}arctan(${x}/${k > 1 ? k : `(1/${Math.round(1 / k)})`})`,
         ),
       ],
-      "The standard branch must contain each output only once. The inverse graph exchanges the two coordinates.",
+      "The expression in parentheses must be between −π/2 and π/2. Solve this condition for x. For the rule, exchange x and y and undo each operation.",
     );
   },
 );
@@ -452,10 +557,11 @@ const exactValue = (f: Wave, degrees: number) => {
   return EXACT[[r6 + r2, r6 - r2, r2 - r6, -r6 - r2].findIndex((x) => Math.abs(x / 4 - v) < 1e-9)];
 };
 
+const pointsForDouble = mixed(circlePoints, 11);
+
+/** Only the sum, difference and double-angle identities. */
 const identities = rotate(
   (i) => {
-    const [a, b] = at(SQUARES, i);
-    const toCos = i % 2 === 0;
     const [m, n] = at(MULTIPLES, i);
     const plus = i % 4 < 2;
     const isSin = i % 2 === 0;
@@ -463,38 +569,84 @@ const identities = rotate(
       ? [`${wave("sin", m)} ${wave("cos", n)}`, `${wave("cos", m)} ${wave("sin", n)}`]
       : [`${wave("cos", m)} ${wave("cos", n)}`, `${wave("sin", m)} ${wave("sin", n)}`];
     const sign = plus === isSin ? "+" : "−";
+    const [degrees, f] = at(exactAngles, i);
     return q(
-      `Part 1: Write ${sum([a, "sin²θ"], [b, "cos²θ"])} as A + B ${toCos ? "cos²θ" : "sin²θ"}. Part 2: Write ${first} ${sign} ${second} as one function of kx, with k > 0.`,
+      `Part 1: Write ${first} ${sign} ${second} as one function of kx, with k > 0. Part 2: Use a sum or difference identity to find the exact value of ${f} ${degrees}°.`,
       [
-        ["Part 1: A", toCos ? a : b],
-        ["Part 1: B", toCos ? b - a : a - b],
         [
-          "Part 2: the function",
+          "Part 1: the function",
           isSin ? "sin(kx)" : "cos(kx)",
           ["sin(kx)", "cos(kx)", "−sin(kx)", "−cos(kx)"],
         ],
-        ["Part 2: k", plus ? m + n : m - n],
+        ["Part 1: k", plus ? m + n : m - n],
+        [`Part 2: ${f} ${degrees}°`, exactValue(f, degrees), EXACT],
       ],
-      "In part 1, use the Pythagorean identity to replace one square. In part 2, compare the products with the sum and difference identities.",
+      "In part 1, compare the products with the sum and difference identities. In part 2, write the angle as a sum or difference of special angles.",
     );
   },
   (i) => {
     const p = at(givenPairs, i);
     const s = at(circlePoints, 5 * i + 6);
     const plus = i % 2 === 0;
-    const giveSin = i % 4 < 2;
-    const quadrant = p.x > 0 ? (p.y > 0 ? "I" : "IV") : p.y > 0 ? "II" : "III";
     const o = plus ? 1 : -1;
     const h = p.h * s.h;
     const sumText = plus ? "a + b" : "a − b";
     return q(
-      `Angle a is in quadrant ${quadrant} and ${giveSin ? "sin" : "cos"} a = ${ratio(giveSin ? p.y : p.x, p.h)}. For angle b, sin b = ${ratio(s.y, s.h)} and cos b = ${ratio(s.x, s.h)}. Find each exact value as a fraction, such as −3/4.`,
+      `For angle a, sin a = ${ratio(p.y, p.h)} and cos a = ${ratio(p.x, p.h)}. For angle b, sin b = ${ratio(s.y, s.h)} and cos b = ${ratio(s.x, s.h)}. Find each exact value as a fraction, such as −3/4.`,
       [
-        giveSin ? ["cos a", p.x / p.h] : ["sin a", p.y / p.h],
         [`sin(${sumText})`, (p.y * s.x + o * p.x * s.y) / h],
         [`cos(${sumText})`, (p.x * s.x - o * p.y * s.y) / h],
       ],
-      "Use the Pythagorean identity and the quadrant to find the missing value of a. Then use the sum or difference identity.",
+      `Write the ${plus ? "sum" : "difference"} identity for sine and for cosine. Then put the four given values into each identity.`,
+    );
+  },
+  (i) => {
+    const a = 2 + ((i * 5) % 8);
+    const d = [3, -1, 0, 5, -4, 2, -2][i % 7];
+    const inSin = i % 2 === 0;
+    const c = 1 + ((i * 2) % 5);
+    const n = [14, 9, 10, 24, 18, 5, 16, 7, 22, 15, 11][i % 11];
+    const isSin = i % 4 < 2;
+    const text = isSin
+      ? `${2 * c} sin(π/${n}) cos(π/${n})`
+      : sum([c, `cos²(π/${n})`], [-c, `sin²(π/${n})`]);
+    return q(
+      `Part 1: Write ${sum([a, "cos(2x)"], [d, ""])} as A + B ${inSin ? "sin²x" : "cos²x"}. Part 2: Use a double-angle identity to write ${text} as N times one function of one angle.`,
+      [
+        ["Part 1: A", inSin ? a + d : d - a],
+        ["Part 1: B", inSin ? -2 * a : 2 * a],
+        ["Part 2: N", c],
+        ["Part 2: the function", isSin ? "sin" : "cos", ["sin", "cos", "tan"]],
+        ["Part 2: the angle (multiple of π, such as 3/8)", 2 / n],
+      ],
+      "In part 1, use the form of cos(2x) that contains only the square in the answer. In part 2, look for the double-angle pattern.",
+    );
+  },
+  (i) => {
+    const p = at(pointsForDouble, i);
+    return q(
+      `For angle a, sin a = ${ratio(p.y, p.h)} and cos a = ${ratio(p.x, p.h)}. Use the double-angle identities. Find each exact value as a fraction, such as −3/4.`,
+      [
+        ["sin(2a)", (2 * p.x * p.y) / p.h ** 2],
+        ["cos(2a)", (p.x ** 2 - p.y ** 2) / p.h ** 2],
+      ],
+      "The identities are the sum identities with the same angle two times. Put the two given values into each identity. Keep the signs.",
+    );
+  },
+);
+
+/** Only the Pythagorean identity and its forms with tangent, cotangent, secant and cosecant. */
+const pythagoreanRewrites = rotate(
+  (i) => {
+    const [a, b] = at(SQUARES, i);
+    const toCos = i % 2 === 0;
+    return q(
+      `Write ${sum([a, "sin²θ"], [b, "cos²θ"])} as A + B ${toCos ? "cos²θ" : "sin²θ"}.`,
+      [
+        ["A", toCos ? a : b],
+        ["B", toCos ? b - a : a - b],
+      ],
+      `Use the Pythagorean identity to replace ${toCos ? "sin²θ" : "cos²θ"}. Then multiply and combine the equal terms.`,
     );
   },
   (i) => {
@@ -509,60 +661,53 @@ const identities = rotate(
       [`(${c} sec²x − ${c})/(${m} sin²x)`, "sec²x"],
       [`sin²x (${c} csc²x − ${c})/${m}`, "cos²x"],
     ][i % 6];
-    const a = 2 + ((i * 5) % 8);
-    const d = [3, -1, 0, 5, -4, 2, -2][i % 7];
-    const inSin = i % 2 === 0;
     return q(
-      `Keep the original domain when you simplify. Part 1: Write ${text} as N times the square of one function. Part 2: Write ${sum([a, "cos(2x)"], [d, ""])} as A + B ${inSin ? "sin²x" : "cos²x"}.`,
+      `Write ${text} as N times the square of one function. Keep the original domain when you simplify.`,
       [
-        ["Part 1: N", k],
-        ["Part 1: the square", f, FUNCTIONS],
-        ["Part 2: A", inSin ? a + d : d - a],
-        ["Part 2: B", inSin ? -2 * a : 2 * a],
+        ["N", k],
+        ["The square", f, FUNCTIONS],
       ],
-      "In part 1, use a Pythagorean identity to get one term. Then write it with sine and cosine. In part 2, use the form of cos(2x) that contains only the square in the answer.",
+      "Take out the common factor. Use a Pythagorean identity to get one term. Then write it with sine and cosine.",
     );
   },
   (i) => {
     const k = 2 + ((i * 4) % 9);
     const m = [1, -3, 4, 2, -1, 5, -2][i % 7];
     const [terms, value, limit] = [
-      [`${sum([k, "sec²θ"], [-k, "tan²θ"], [m, ""])}`, k + m, 0],
+      [sum([k, "sec²θ"], [-k, "tan²θ"], [m, ""]), k + m, 0],
       [`${k}(sin θ − cos θ)² + ${k}(sin θ + cos θ)²`, 2 * k, 3],
-      [`${sum([k, "cot²θ"], [-k, "csc²θ"], [m, ""])}`, m - k, 1],
+      [sum([k, "cot²θ"], [-k, "csc²θ"], [m, ""]), m - k, 1],
       [`${k} tan²θ csc²θ − ${k} tan²θ`, k, 2],
     ][i % 4] as [string, number, number];
-    const [degrees, f] = at(exactAngles, i);
     return q(
-      `Part 1: The expression ${terms} is equal to one number on its domain. Find the number and the restriction on θ. Part 2: Use a sum or difference identity to find the exact value of ${f} ${degrees}°.`,
+      `The expression ${terms} is equal to one number on its domain. Find the number and the restriction on θ.`,
       [
-        ["Part 1: the number", value],
-        ["Part 1: the restriction", RESTRICTIONS[limit], RESTRICTIONS],
-        [`Part 2: ${f} ${degrees}°`, exactValue(f, degrees), EXACT],
+        ["The number", value],
+        ["The restriction", RESTRICTIONS[limit], RESTRICTIONS],
       ],
-      "In part 1, use a Pythagorean identity. Check each function for a zero denominator. In part 2, write the angle as a sum or difference of special angles.",
+      "Use a Pythagorean identity. Then check each function of the original expression for a zero denominator.",
     );
   },
   (i) => {
     const k = 2 + ((i * 3) % 8);
-    const m = [4, -1, 3, -5, 1, 6, -2][i % 7];
-    const plus = i % 3 !== 1;
-    const c = 1 + ((i * 2) % 5);
-    const n = [14, 9, 10, 24, 18, 5, 16, 7, 22, 15, 11][i % 11];
-    const isSin = i % 2 === 0;
-    const text = isSin
-      ? `${2 * c} sin(π/${n}) cos(π/${n})`
-      : `${sum([c, `cos²(π/${n})`], [-c, `sin²(π/${n})`])}`;
+    const m = 1 + (i % 4);
+    const pair = (one: string, two: string, sign: string) =>
+      `${k}/(${one} − ${two}) ${sign} ${k}/(${one} + ${two})`;
+    const [text, n, f] = [
+      [pair("1", "sin x", "+"), 2 * k, "sec²x"],
+      [`(${k} − ${k} sin x)(${m} + ${m === 1 ? "" : `${m} `}sin x)`, k * m, "cos²x"],
+      [pair("sec x", "1", "−"), 2 * k, "cot²x"],
+      [pair("1", "cos x", "+"), 2 * k, "csc²x"],
+      [`(${k} + ${k} cos x)(${m} − ${m === 1 ? "" : `${m} `}cos x)`, k * m, "sin²x"],
+      [pair("csc x", "1", "−"), 2 * k, "tan²x"],
+    ][i % 6] as [string, number, string];
     return q(
-      `Part 1: Write ${k}(sin x ${plus ? "+" : "−"} cos x)²${m > 0 ? " + " : " − "}${Math.abs(m)} as A + B sin(2x). Part 2: Use a double-angle identity to write ${text} as N times one function of one angle.`,
+      `Write ${text} as N times the square of one function. Keep the original domain when you simplify.`,
       [
-        ["Part 1: A", k + m],
-        ["Part 1: B", plus ? k : -k],
-        ["Part 2: N", c],
-        ["Part 2: the function", isSin ? "sin" : "cos", ["sin", "cos", "tan"]],
-        ["Part 2: the angle (multiple of π, such as 3/8)", 2 / n],
+        ["N", n],
+        ["The square", f, FUNCTIONS],
       ],
-      "Expand the square in part 1. Find the terms that match the Pythagorean identity and the double-angle identity. In part 2, look for the double-angle pattern.",
+      "Two factors such as 1 − u and 1 + u give the product 1 − u². Use this product as the common denominator, or multiply the factors. Then use a Pythagorean identity.",
     );
   },
 );
@@ -574,7 +719,12 @@ const solutions = (f: Wave, value: number) =>
   Array.from({ length: 24 }, (_, t) => t).filter(
     (t) => Math.abs(Math[f]((t * Math.PI) / 12) - value) < 1e-9,
   );
-const total = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / 12;
+const ORDERED = "Enter all the solutions in this interval from the least to the greatest.";
+const solutionFields = (xs: number[]) =>
+  xs.map((t, i): Field => [
+    `Solution ${i + 1}${i === 0 ? ", the least one" : i === xs.length - 1 ? ", the greatest one" : ""} (multiple of π)`,
+    t / 12,
+  ]);
 const rootPairs: [number, number][] = [
   [-1, 0.5],
   [0, 0.5],
@@ -591,19 +741,15 @@ const rootPairs: [number, number][] = [
   [0, 2],
   [-2, 1],
 ];
-const COUNT = "Number of solutions from 0 to 2π, without 2π";
-const SUM = "Sum of all the solutions (multiple of π)";
 const quadraticEquation = (f: Wave, i: number, text: (p: number, r: number) => string) => {
   const [r1, r2] = at(rootPairs, i);
   const xs = [...solutions(f, r1), ...solutions(f, r2)].sort((a, b) => a - b);
   return q(
-    `Solve ${text(r1 + r2, r1 * r2)} for 0 ≤ x < 2π. First use an identity to write a quadratic equation in u = ${f} x. Find the roots u. If ${f} x cannot be equal to a root, reject that root. ${PI_NOTE}`,
+    `Solve ${text(r1 + r2, r1 * r2)} for 0 ≤ x < 2π. First use an identity to write a quadratic equation in u = ${f} x. Find the roots u. If ${f} x cannot be equal to a root, reject that root. ${ORDERED} ${PI_NOTE}`,
     [
       ["Smaller root u of the quadratic", r1],
       ["Larger root u of the quadratic", r2],
-      [COUNT, xs.length],
-      ["Smallest solution x (multiple of π)", xs[0] / 12],
-      [SUM, total(xs)],
+      ...solutionFields(xs),
     ],
     `Replace the part that does not contain ${f} x. Move all terms to one side and factor. Then find every angle for each possible value of ${f} x.`,
   );
@@ -658,11 +804,9 @@ const identityEquations = rotate(
     const xs = [...new Set([...kept, ...zeros])].sort((a, b) => a - b);
     const right = `${factor}${factor && factor !== "−" ? " " : ""}${g} x`;
     return q(
-      `Solve sin(2x) = ${right} for 0 ≤ x < 2π. A student divides both sides by ${g} x and solves the new equation. Find how many solutions the student loses. ${PI_NOTE}`,
+      `Solve sin(2x) = ${right} for 0 ≤ x < 2π. ${ORDERED} A student divides both sides by ${g} x and solves the new equation. Find how many solutions the student loses. ${PI_NOTE}`,
       [
-        [COUNT, xs.length],
-        ["Largest solution x (multiple of π)", xs[xs.length - 1] / 12],
-        [SUM, total(xs)],
+        ...solutionFields(xs),
         ["Number of solutions that the student loses", xs.length - kept.length],
       ],
       "Use the double-angle identity for sine. Move all terms to one side and take out the common factor. Set each factor equal to 0.",
@@ -679,14 +823,26 @@ const identityEquations = rotate(
   (i) => {
     const [equation, limit, f, values] = at(quotients, i);
     const blocked = (t: number) => (limit !== C && t % 12 === 0) || (limit !== S && t % 12 === 6);
-    const xs = values.flatMap((v) => solutions(f, v)).filter((t) => !blocked(t));
+    const found = values.flatMap((v) => solutions(f, v));
+    const xs = found.filter((t) => !blocked(t)).sort((a, b) => a - b);
+    const restriction: Field = [
+      "Restriction from the original equation",
+      limit,
+      [S, C, SC, "There is no restriction"],
+    ];
     return q(
-      `Solve ${equation} for 0 ≤ x < 2π. First state the restriction from the original equation. Then rewrite the equation with an identity. Check each angle in the original equation. ${PI_NOTE}`,
-      [
-        ["Restriction from the original equation", limit, [S, C, SC, "There is no restriction"]],
-        [COUNT, xs.length],
-        [`${SUM}. Enter 0 if there is no solution`, total(xs)],
-      ],
+      `Solve ${equation} for 0 ≤ x < 2π. First state the restriction from the original equation. Then rewrite the equation with an identity. Check each angle in the original equation. ${xs.length ? `${ORDERED} ` : ""}${PI_NOTE}`,
+      xs.length
+        ? [restriction, ...solutionFields(xs)]
+        : [
+            restriction,
+            ["Angle that the simplified equation gives (multiple of π)", found[0] / 12],
+            [
+              "Solutions of the original equation",
+              "There is no solution",
+              ["Only this angle", "There is no solution", "This angle and one more angle"],
+            ],
+          ],
       "Write each function with sine and cosine. Each original denominator must not be 0. Keep this restriction after you simplify.",
     );
   },
@@ -1099,8 +1255,16 @@ export const b03: SkillQuestions[] = [
     make: restrictedInverse,
   },
   {
+    id: "math.us-hs.skill.find-an-inverse-rule-on-a-restricted-tangent-domain",
+    make: tangentInverse,
+  },
+  {
     id: "math.us-hs.skill.apply-trigonometric-identities-and-equivalent-representations",
     make: identities,
+  },
+  {
+    id: "math.us-hs.skill.rewrite-trigonometric-expressions-with-the-pythagorean-identity",
+    make: pythagoreanRewrites,
   },
   {
     id: "math.us-hs.skill.solve-trigonometric-equations-by-rewriting-with-identities",

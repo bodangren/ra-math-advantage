@@ -43,7 +43,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.1.1.evaluate-numerical-expressions-accurately-using-the-order-of",
+        "skill": "",
         "question": "Luis buys 3 notebooks for $4 each and 2 pens for $1.50 each. He pays with $20. How much change does he get, in dollars?",
         "answer": 5,
         "alsoCorrect": [

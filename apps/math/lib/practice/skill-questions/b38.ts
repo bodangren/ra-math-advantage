@@ -413,21 +413,9 @@ const geometryTypes = rotate(
     );
     const pools = METHODS.map((m) => r.shuffle(m));
     const cards = r.shuffle(kinds.map((kind, k) => ({ kind, text: pools[kind][k] })));
-    const count = (kind: number) => cards.filter((c) => c.kind === kind).length;
     return q(
       `Each card tells what one student does. ${cards.map((c, k) => `Card ${k + 1}: The student ${c.text}.`).join(" ")} Sort the cards into analytic geometry, synthetic geometry and cards that do not give enough facts.`,
-      [
-        ["Number of cards that show analytic geometry", count(0)],
-        ["Number of cards that show synthetic geometry", count(1)],
-        [
-          "Smallest card number that shows analytic geometry",
-          cards.findIndex((c) => c.kind === 0) + 1,
-        ],
-        [
-          "Smallest card number that shows synthetic geometry",
-          cards.findIndex((c) => c.kind === 1) + 1,
-        ],
-      ],
+      cards.map((c, k) => pick(`Card ${k + 1}`, TYPES[c.kind], TYPES)),
       "Find the reason on each card. Mark each card that uses coordinates. Then mark each card that uses a property of a figure.",
     );
   },

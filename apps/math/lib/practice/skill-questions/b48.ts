@@ -1,4 +1,4 @@
-import { choice, q, round, yes, type Field } from "../im3-questions";
+import { choice, q, round, type Field } from "../im3-questions";
 import type { SkillQuestions } from "./types";
 
 type Question = ReturnType<typeof q>;
@@ -9,6 +9,9 @@ const rotate =
   (...cases: ((i: number) => Question)[]) =>
   (seed: number) =>
     cases[seed % cases.length](Math.floor(seed / cases.length));
+/** Some cases of a question set that has n cases. They keep the order 0, 1, 2 for i. */
+const only = (make: (seed: number) => Question, n: number, ...cases: number[]) =>
+  cases.map((c) => (i: number) => make(n * i + c));
 /** One of n values, from first. The step makes the order mixed. */
 const pick = (i: number, first: number, n: number, step = 1) => first + ((i * step) % n);
 /** One option of the list is correct. The others are wrong. */
@@ -1486,21 +1489,100 @@ const TWO_EVENTS = [
 const DECK =
   "A standard deck has 52 cards. It has 4 suits: clubs, diamonds, hearts and spades. Each suit has 13 cards: ace, 2 to 10, jack, queen and king. Diamonds and hearts are red. Jacks, queens and kings are face cards.";
 /** Two events for one card: the text, the counts of each event and of both. */
-const CARDS: [string, string, number, number, number][] = [
+type Cards = [string, string, number, number, number];
+const SHARED_CARDS: Cards[] = [
   ["a queen", "a heart", 4, 13, 1],
-  ["an ace", "a 7", 4, 4, 0],
   ["a face card", "a spade", 12, 13, 3],
   ["a red card", "a 5", 26, 4, 2],
-  ["a club", "a diamond", 13, 13, 0],
   ["a black card", "a face card", 26, 12, 6],
+  ["an ace", "a club", 4, 13, 1],
+  ["a face card", "a king", 12, 4, 4],
+  ["a black card", "a 10", 26, 4, 2],
+  ["a red card", "a heart", 26, 13, 13],
+  ["a diamond", "a 7", 13, 4, 1],
+  ["a red card", "a face card", 26, 12, 6],
+];
+const SEPARATE_CARDS: Cards[] = [
+  ["an ace", "a 7", 4, 4, 0],
+  ["a club", "a diamond", 13, 13, 0],
   ["a face card", "a 10", 12, 4, 0],
   ["a red card", "a spade", 26, 13, 0],
+  ["a king", "a queen", 4, 4, 0],
+  ["an ace", "a face card", 4, 12, 0],
+  ["a black card", "a heart", 26, 13, 0],
+  ["a heart", "a spade", 13, 13, 0],
+  ["a 3", "a face card", 4, 12, 0],
+  ["a diamond", "a black card", 13, 26, 0],
+  ["a jack", "a 2", 4, 4, 0],
+  ["a club", "a red card", 13, 26, 0],
+  ["a face card", "a 6", 12, 4, 0],
+  ["a spade", "a diamond", 13, 13, 0],
+  ["a 9", "an ace", 4, 4, 0],
 ];
-const both = (label: string, n: number) => yes(label, n === 0);
-const EXCLUSIVE = "Are the two events mutually exclusive?";
+/** [number of tickets, first factor, second factor]. */
+const SHARED_TICKETS = [
+  [20, 4, 6],
+  [30, 6, 4],
+  [40, 10, 8],
+  [36, 9, 12],
+  [25, 3, 4],
+  [32, 5, 3],
+  [28, 4, 7],
+  [45, 6, 9],
+  [50, 10, 15],
+  [24, 8, 6],
+];
+const SEPARATE_TICKETS = [
+  [18, 7, 5],
+  [24, 5, 6],
+  [25, 9, 4],
+  [16, 5, 4],
+  [20, 3, 8],
+  [30, 7, 6],
+  [35, 9, 5],
+  [22, 6, 8],
+  [40, 9, 7],
+  [32, 11, 3],
+  [28, 10, 8],
+  [27, 7, 4],
+  [23, 12, 8],
+  [45, 10, 7],
+  [36, 8, 15],
+];
 const isMultiple = (k: number) => (x: number) => x % k === 0;
 
-const additionRule = rotate(
+const ticketUnion =
+  (tickets: number[][]) =>
+  (i: number): Question => {
+    const [N, x, y] = at(tickets, i);
+    const all = range(1, N);
+    const A = all.filter(isMultiple(x)).length;
+    const B = all.filter(isMultiple(y)).length;
+    const AB = all.filter((k) => k % x === 0 && k % y === 0).length;
+    return q(
+      `Tickets have the numbers 1 to ${N}. Choose one ticket at random. Event A is “the number is a multiple of ${x}”. Event B is “the number is a multiple of ${y}”. ${FRACTION}`,
+      [
+        ["Number of tickets in both events", AB],
+        ["P(A or B)", (A + B - AB) / N],
+      ],
+      "List the numbers in each event. Look for a number that is in both lists.",
+    );
+  };
+const cardUnion =
+  (cards: Cards[]) =>
+  (i: number): Question => {
+    const [e1, e2, a, b, c] = at(cards, i);
+    return q(
+      `${DECK} Choose one card at random. Find the probability that the card is ${e1} or ${e2}. ${FRACTION}`,
+      [
+        ["Number of cards that are in both events", c],
+        [`P(${e1} or ${e2})`, (a + b - c) / 52],
+      ],
+      "Count the cards in each event. Then ask if one card can be in both events.",
+    );
+  };
+/** Events that can occur together. */
+const overlapRule = rotate(
   (i) => {
     const [a1, b1, many, one, or] = at(TWO_EVENTS, i);
     const n = 20 * pick(i, 3, 5, 2);
@@ -1516,47 +1598,7 @@ const additionRule = rotate(
       "Some people are in both groups. If you add the two counts, you count them twice.",
     );
   },
-  (i) => {
-    const [r, b, g] = [pick(i, 3, 7, 2), pick(i, 4, 6, 5), pick(i, 5, 5, 3)];
-    const w = pick(i, 2, 4, 3);
-    const n = r + b + g + w;
-    return q(
-      `A bag has ${r} red, ${b} blue, ${g} green and ${w} white marbles. Take one marble at random. Event A is “the marble is red”. Event B is “the marble is ${i % 2 ? "green" : "blue"}”. ${FRACTION}`,
-      [
-        ["P(A and B)", 0],
-        ["P(A or B)", (r + (i % 2 ? g : b)) / n],
-      ],
-      "Can one marble have both colors? Use the answer in the Addition Rule.",
-    );
-  },
-  (i) => {
-    const [N, x, y] = at(
-      [
-        [20, 4, 6],
-        [18, 7, 5],
-        [24, 5, 6],
-        [30, 6, 4],
-        [25, 9, 4],
-        [40, 10, 8],
-        [16, 5, 4],
-        [36, 9, 12],
-      ],
-      i,
-    );
-    const all = range(1, N);
-    const A = all.filter(isMultiple(x)).length;
-    const B = all.filter(isMultiple(y)).length;
-    const AB = all.filter((k) => k % x === 0 && k % y === 0).length;
-    return q(
-      `Tickets have the numbers 1 to ${N}. Choose one ticket at random. Event A is “the number is a multiple of ${x}”. Event B is “the number is a multiple of ${y}”. ${FRACTION}`,
-      [
-        ["Number of tickets in both events", AB],
-        both(EXCLUSIVE, AB),
-        ["P(A or B)", (A + B - AB) / N],
-      ],
-      "List the numbers in each event. Look for a number that is in both lists.",
-    );
-  },
+  ticketUnion(SHARED_TICKETS),
   (i) => {
     const c = pick(i, 6, 11, 4);
     const a = c + pick(i, 14, 17, 5);
@@ -1570,39 +1612,7 @@ const additionRule = rotate(
       "Write the Addition Rule with the three known numbers. The unknown number is the overlap.",
     );
   },
-  (i) => {
-    const [e1, e2, a, b, c] = at(CARDS, i);
-    return q(
-      `${DECK} Choose one card at random. Find the probability that the card is ${e1} or ${e2}. ${FRACTION}`,
-      [
-        ["Number of cards that are in both events", c],
-        both(EXCLUSIVE, c),
-        [`P(${e1} or ${e2})`, (a + b - c) / 52],
-      ],
-      "Count the cards in each event. Then ask if one card can be in both events.",
-    );
-  },
-  (i) => {
-    const a = 5 * pick(i, 3, 5, 2);
-    const b = 5 * pick(i, 4, 6, 5);
-    return i % 2
-      ? q(
-          `A bowler gets a strike with probability ${a / 100}. The bowler gets a spare with probability ${b / 100}. A strike and a spare cannot both occur in one frame. Find the probabilities for one frame.`,
-          [
-            ["P(strike and spare)", 0],
-            ["P(strike or spare)", (a + b) / 100],
-          ],
-          "The two events have no outcomes in common. Decide if you need to subtract an overlap.",
-        )
-      : q(
-          `Events A and B are mutually exclusive. P(A) = ${a / 100} and P(A or B) = ${(a + b) / 100}. Find the other probabilities.`,
-          [
-            ["P(A and B)", 0],
-            ["P(B)", b / 100],
-          ],
-          "Mutually exclusive events have no outcomes in common. Write the Addition Rule with the known numbers.",
-        );
-  },
+  cardUnion(SHARED_CARDS),
   (i) => {
     const [fo, fs, mo, ms] = [pick(i, 2, 4, 3), pick(i, 3, 3), pick(i, 1, 3, 2), pick(i, 2, 5, 2)];
     const n = fo + fs + mo + ms;
@@ -1630,6 +1640,45 @@ const additionRule = rotate(
       "Write the Addition Rule for the counts. Then divide by the number of essays.",
     );
   },
+);
+/** Events that cannot occur together. */
+const exclusiveRule = rotate(
+  (i) => {
+    const [r, b, g] = [pick(i, 3, 7, 2), pick(i, 4, 6, 5), pick(i, 5, 5, 3)];
+    const w = pick(i, 2, 4, 3);
+    const n = r + b + g + w;
+    return q(
+      `A bag has ${r} red, ${b} blue, ${g} green and ${w} white marbles. Take one marble at random. Event A is “the marble is red”. Event B is “the marble is ${i % 2 ? "green" : "blue"}”. ${FRACTION}`,
+      [
+        ["P(A and B)", 0],
+        ["P(A or B)", (r + (i % 2 ? g : b)) / n],
+      ],
+      "Can one marble have both colors? Use the answer in the Addition Rule.",
+    );
+  },
+  ticketUnion(SEPARATE_TICKETS),
+  (i) => {
+    const a = 5 * pick(i, 3, 5, 2);
+    const b = 5 * pick(i, 4, 6, 5);
+    return i % 2
+      ? q(
+          `A bowler gets a strike with probability ${a / 100}. The bowler gets a spare with probability ${b / 100}. A strike and a spare cannot both occur in one frame. Find the probabilities for one frame.`,
+          [
+            ["P(strike and spare)", 0],
+            ["P(strike or spare)", (a + b) / 100],
+          ],
+          "The two events have no outcomes in common. Decide if you need to subtract an overlap.",
+        )
+      : q(
+          `Events A and B are mutually exclusive. P(A) = ${a / 100} and P(A or B) = ${(a + b) / 100}. Find the other probabilities.`,
+          [
+            ["P(A and B)", 0],
+            ["P(B)", b / 100],
+          ],
+          "Mutually exclusive events have no outcomes in common. Write the Addition Rule with the known numbers.",
+        );
+  },
+  cardUnion(SEPARATE_CARDS),
 );
 
 // ---------- 625: expected value and decisions ----------
@@ -2114,7 +2163,7 @@ const independence = rotate(
 export const b48: SkillQuestions[] = [
   {
     id: "math.us-hs.skill.identify-solids-formed-by-rotating-two-dimensional-shapes-ab",
-    make: revolution,
+    make: rotate(...only(revolution, 8, 0, 1, 2, 3, 4, 5, 6)),
   },
   {
     id: "math.us-hs.skill.find-volumes-of-composite-solids-and-solve-real-world-volume",
@@ -2136,13 +2185,24 @@ export const b48: SkillQuestions[] = [
   },
   {
     id: "math.us-hs.skill.find-population-density-and-mass-density-solve-real-world-de",
-    make: density,
+    make: rotate(...only(density, 8, 2, 3, 6, 7)),
+  },
+  {
+    id: "math.us-hs.skill.find-and-use-population-density",
+    make: rotate(...only(density, 8, 0, 1, 4, 5)),
   },
   {
     id: "math.us-hs.skill.apply-the-fundamental-counting-principle-to-determine-the-nu",
     make: counting,
   },
-  { id: "math.us-hs.skill.find-geometric-probability-from-lengths-and-areas", make: geometric },
+  {
+    id: "math.us-hs.skill.find-geometric-probability-from-lengths-and-areas",
+    make: rotate(...only(geometric, 8, 0, 1, 2, 6)),
+  },
+  {
+    id: "math.us-hs.skill.find-geometric-probability-from-areas-and-sectors",
+    make: rotate(...only(geometric, 8, 3, 4, 5, 7)),
+  },
   { id: "math.us-hs.skill.compute-combinations-and-interpret-ncr-in-context", make: combinations },
   { id: "math.us-hs.skill.compute-permutations-and-interpret-npr-in-context", make: permutations },
   {
@@ -2155,7 +2215,11 @@ export const b48: SkillQuestions[] = [
   },
   {
     id: "math.us-hs.skill.find-probability-of-a-union-using-the-addition-rule",
-    make: additionRule,
+    make: overlapRule,
+  },
+  {
+    id: "math.us-hs.skill.find-the-probability-of-a-union-of-mutually-exclusive-events",
+    make: exclusiveRule,
   },
   { id: "math.us-hs.skill.source-objective-1-8", make: conditional },
   { id: "math.us-hs.skill.source-objective-2-8", make: restricted },

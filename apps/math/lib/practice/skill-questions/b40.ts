@@ -1,4 +1,4 @@
-import { q, round, type Field } from "../im3-questions";
+import { q, round, yes, type Field } from "../im3-questions";
 import { later, type SkillQuestions } from "./types";
 
 type Question = ReturnType<typeof q>;
@@ -814,18 +814,10 @@ const roundedBounds = rotate(
       .filter((_, k) => k !== [2, 3, 0, 6][i % 4])
       .map((d) => tidy(x + d));
     const good = list.filter((v) => v >= tidy(x - 0.05) && v < tidy(x + 0.05));
+    const shown = mixed(list, i + 2);
     return q(
-      `A report gives the length of a rod as ${fixed(x, 1)} cm to the nearest tenth of a centimeter. ${TIES} The actual length is one of these values, in cm: ${mixed(
-        list,
-        i + 2,
-      )
-        .map(num)
-        .join(", ")}. Find the values that agree with the report.`,
-      [
-        ["How many values agree with the report?", good.length],
-        ["Least value in the list that agrees, in cm", good[0]],
-        ["Greatest value in the list that agrees, in cm", good[good.length - 1]],
-      ],
+      `A report gives the length of a rod as ${fixed(x, 1)} cm to the nearest tenth of a centimeter. ${TIES} The actual length is one of these values, in cm: ${shown.map(num).join(", ")}. Find the values that agree with the report.`,
+      shown.map((v) => yes(`Does ${num(v)} cm agree with the report?`, good.includes(v))),
       "Find the two limits first. The report says that a tie rounds up, so test each limit separately.",
     );
   },
@@ -1427,8 +1419,8 @@ const patterns = rotate(
             ? `Each term is ${a} more than the term before it`
             : `Each term is ${b} less than the term before it`,
         ),
-        ["Next term (term 5)", start * r ** 4],
-        ["Term 6", start * r ** 5],
+        ["Next term (term 5)", tidy(start * r ** 4)],
+        ["Term 6", tidy(start * r ** 5)],
       ],
       "Compare the differences first. If they are not equal, divide each term by the term before it.",
     );
@@ -1585,8 +1577,8 @@ const compoundTruth = rotate(
     return q(
       `Use these statements.\np: ${n} ${FACTS[a][0]}.\nq: ${n} ${FACTS[b][0]}.\nr: ${n} ${FACTS[c][0]}.\nDecide if each statement is true or false. Then find the compound statement that is ${TF(wanted)}.`,
       [
-        ["How many of the statements p, q and r are true?", v.filter(Boolean).length],
-        sorted(`The only ${TF(wanted)} statement in this list`, right, ...wrong),
+        ...v.map((x, k) => pick(`Statement ${"pqr"[k]}`, x ? "True" : "False", ["True", "False"])),
+        sorted(`The only ${TF(wanted)} statement in the choices`, right, ...wrong),
       ],
       "An “and” statement is true only if both parts are true. An “or” statement is true if at least one part is true.",
     );
@@ -1604,10 +1596,10 @@ const compoundTruth = rotate(
     const wanted = i % 2 === 1;
     const [right, ...wrong] = only(v, wanted, "text", i + 50);
     return q(
-      `Statement p is ${TF(v[0])}. Statement q is ${TF(v[1])}. Statement r is ${TF(v[2])}. ${LOGIC_KEY}\nLook at these five compound statements: ${list.map((c) => c.text).join("; ")}.`,
+      `Statement p is ${TF(v[0])}. Statement q is ${TF(v[1])}. Statement r is ${TF(v[2])}. ${LOGIC_KEY}\nFind the truth value of these five compound statements: ${list.map((c) => c.text).join("; ")}.`,
       [
-        ["How many of the five statements are true?", list.filter((c) => c.value(v)).length],
-        sorted(`The only ${TF(wanted)} statement in this list`, right, ...wrong),
+        ...list.map((c) => pick(c.text, c.value(v) ? "True" : "False", ["True", "False"])),
+        sorted(`The only ${TF(wanted)} statement in the choices`, right, ...wrong),
       ],
       "Find the truth value of each part first. The sign ~ changes true to false and false to true.",
     );
@@ -2372,7 +2364,8 @@ const laws = rotate(
       : [arrow(a, b), arrow(b, c), arrow(c, d)];
     const facts = mixed(rules, i + 6);
     const known = [a, b, c][Math.floor(i / 3) % 3];
-    const count = broken ? (known === b ? 1 : 2) : { [a]: 3, [b]: 2, [c]: 1 }[known];
+    const chain = broken ? [known, b, d] : order;
+    const proved = chain.slice(chain.lastIndexOf(known) + 1);
     const options = broken
       ? [arrow(a, d), arrow(a, c), arrow(d, a), arrow(d, b)]
       : [arrow(a, d), arrow(d, a), arrow(c, a), arrow(d, b)];
@@ -2380,7 +2373,9 @@ const laws = rotate(
       `These three conditional statements are true: ${facts.join(", ")}. The statement ${known} is also true. Use the Law of Syllogism to find a new conditional statement. Then use the Law of Detachment.`,
       [
         sorted("Conditional statement that follows", options[0], ...options.slice(1)),
-        [`How many other statements of ${names.join(", ")} must be true?`, count ?? 0],
+        ...names
+          .filter((n) => n !== known)
+          .map((n) => yes(`Do the rules prove that ${n} is true?`, proved.includes(n))),
       ],
       "Put the statements in a chain. The end of one arrow must be the start of the next arrow. Then start at the true statement.",
     );

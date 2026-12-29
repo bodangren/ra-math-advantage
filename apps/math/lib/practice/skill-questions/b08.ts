@@ -273,11 +273,26 @@ const evaluateModel = rotate(
   },
   (i) => {
     const [a, top, bottom] = at(decays, i);
+    const [text, unit] = at(
+      [
+        ["A patient takes a medicine.", "milligrams"],
+        ["Water leaks from a tank.", "liters"],
+        ["A battery loses its charge.", "units of charge"],
+        ["A block of ice melts.", "grams"],
+        ["A sample is radioactive.", "micrograms"],
+      ],
+      i,
+    );
     const xs = i % 2 ? [0, 1, 3] : [0, 2, 3];
     return q(
-      `Make a table for the graph of the decay function f(x) = ${a}(${top}/${bottom})^x. Find the exact height of the graph at each input. You can enter a fraction such as 5/4.`,
-      xs.map((x): Field => [`Height at x = ${x}`, (a * top ** x) / bottom ** x]),
-      "The height is the output of the function. A power with exponent 0 is equal to 1.",
+      `${text} After x hours, f(x) = ${a}(${top}/${bottom})^x ${unit} are left. Find the exact values. You can enter a fraction such as 5/4.`,
+      xs.map((x): Field => [
+        x === 0
+          ? `Number of ${unit} at the start`
+          : `Number of ${unit} that are left after ${x} ${x === 1 ? "hour" : "hours"}`,
+        (a * top ** x) / bottom ** x,
+      ]),
+      "At the start, x is 0. A power with exponent 0 is equal to 1. Calculate the power before you multiply.",
     );
   },
   (i) => {
@@ -1945,7 +1960,6 @@ const algebra: [number, number, number, number][] = [
 ];
 const linear = (m: number, b: number) =>
   `${m === 1 ? "" : m}x${b === 0 ? "" : b > 0 ? ` + ${b}` : ` − ${-b}`}`;
-const PI_LENGTH = "The circumference is kπ";
 
 const circleParts = rotate(
   (i) => {
@@ -1955,7 +1969,7 @@ const circleParts = rotate(
     const options = [`${A}${B}`, `${B}${Y}`, `${O}${Y}`, `${O}${A}`];
     const ask = i % 2;
     return q(
-      `A circle has center ${O}. Points ${A}, ${B} and ${Y} are on the circle. Segment ${A}${B} passes through ${O}. Segment ${B}${Y} does not pass through ${O}. ${giveDiameter ? `${A}${B}` : `${O}${A}`} = ${n} mm. Name the segments and find the length. The circumference is C = πd.`,
+      `A circle has center ${O}. Points ${A}, ${B} and ${Y} are on the circle. Segment ${A}${B} passes through ${O}. Segment ${B}${Y} does not pass through ${O}. ${giveDiameter ? `${A}${B}` : `${O}${A}`} = ${n} mm. Name the segments and find the length.`,
       [
         ["Diameter", options[0], options],
         ["Chord that is not a diameter", options[1], options],
@@ -1969,7 +1983,6 @@ const circleParts = rotate(
         giveDiameter
           ? [`Length of ${O}${Y} in millimeters`, n / 2]
           : [`Length of ${A}${B} in millimeters`, 2 * n],
-        [`${PI_LENGTH} mm. Enter k`, giveDiameter ? n : 2 * n],
       ],
       "A chord has both endpoints on the circle. A radius has one endpoint at the center. All the radii of one circle are equal.",
     );
@@ -1989,13 +2002,12 @@ const circleParts = rotate(
     const start = i % names.length;
     const list = [...names.slice(start), ...names.slice(0, start)];
     return q(
-      `A circle has center O and a radius of ${r} cm. Points A, B, C, D, E, F, G and H are on the circle. Point T is inside the circle. AB and CD are the only segments between two of these points that pass through O. Use only the segments in this list: ${list.join(", ")}. The circumference is C = 2πr.`,
+      `A circle has center O and a radius of ${r} cm. Points A, B, C, D, E, F, G and H are on the circle. Point T is inside the circle. AB and CD are the only segments between two of these points that pass through O. Use only the segments in this list: ${list.join(", ")}.`,
       [
         ["Number of radii in the list", radii],
         ["Number of chords in the list", chords + diameters],
         ["Number of diameters in the list", diameters],
         ["Length of AB in centimeters", 2 * r],
-        [`${PI_LENGTH} cm. Enter k`, 2 * r],
       ],
       "Check the two endpoints of each segment. Each diameter is also a chord. Point T is not on the circle.",
     );
@@ -2004,12 +2016,11 @@ const circleParts = rotate(
     const [x, m, b, n] = at(algebra, i);
     const r = m * x + b;
     return q(
-      `A circle has center M. Point T is on the circle. MT = ${linear(m, b)} feet. A diameter of the circle is ${linear(n, 2 * r - n * x)} feet long. Find x, the radius and the diameter. The circumference is C = 2πr.`,
+      `A circle has center M. Point T is on the circle. MT = ${linear(m, b)} feet. A diameter of the circle is ${linear(n, 2 * r - n * x)} feet long. Find x, the radius and the diameter.`,
       [
         ["x", x],
         ["Radius in feet", r],
         ["Diameter in feet", 2 * r],
-        [`${PI_LENGTH} ft. Enter k`, 2 * r],
       ],
       "MT joins the center to the circle. Decide what it is. Then write an equation with the diameter and two times the radius.",
     );
@@ -2019,27 +2030,25 @@ const circleParts = rotate(
     const less = [3, 5, 2, 4, 6, 1.5, 7, 8, 2.5, 9, 5, 3][i % 12];
     const r = d / 2 - less;
     return q(
-      `Two circles have the same center. A diameter of the large circle is ${d} cm long. The radius of the small circle is ${less} cm less than the radius of the large circle. Describe the circles. The circumference is C = πd.`,
+      `Two circles have the same center. A diameter of the large circle is ${d} cm long. The radius of the small circle is ${less} cm less than the radius of the large circle. Describe the circles.`,
       [
         ["Radius of the large circle in centimeters", d / 2],
         ["Diameter of the small circle in centimeters", 2 * r],
-        [`${PI_LENGTH} cm for the small circle. Enter k`, 2 * r],
       ],
-      "Find the two radii first. A diameter is two times a radius. Then use the diameter of the small circle in the formula.",
+      "Find the two radii first. A diameter is two times a radius.",
     );
   },
   (i) => {
     const n = 3 + (i % 4);
     const r = [12, 9.5, 11, 7, 14, 8.5, 10, 6, 13, 15, 4.5, 16][i % 12];
     return q(
-      `${n} identical coins lie in a straight row. Each coin touches the next coin. The centers are on one line. The row is ${big(2 * r * n)} mm long. Find the measures. The circumference is C = 2πr.`,
+      `${n} identical coins lie in a straight row. Each coin touches the next coin. The centers are on one line. The row is ${big(2 * r * n)} mm long. Find the measures.`,
       [
         ["Radius of one coin in millimeters", r],
         [
           "Distance between the centers of the first and last coins in millimeters",
           2 * r * (n - 1),
         ],
-        [`${PI_LENGTH} mm for one coin. Enter k`, 2 * r],
       ],
       "The row contains one diameter for each coin. The distance between the centers of two coins that touch is two radii.",
     );
@@ -2079,10 +2088,11 @@ const circleContexts: [string, string][] = [
   ["A radio station sends signals to the area inside a circle.", "kilometer"],
 ];
 
+const circleRadii = [6, 3, 5, 9, 4, 7, 10, 8, 2, 11, 12, 1.5];
 const circleEquation = rotate(
   (i) => {
     const [h, k] = at(centers, i);
-    const r = [6, 3, 5, 9, 4, 7, 10, 8, 2, 11, 12, 1.5][i % 12];
+    const r = at(circleRadii, i + 5 * Math.floor(i / 12));
     const giveDiameter = i % 2 === 1;
     return q(
       `A circle has center ${point([h, k])} and ${giveDiameter ? `a diameter of ${2 * r}` : `a radius of ${r}`}. ${WRITE}`,
@@ -2091,7 +2101,36 @@ const circleEquation = rotate(
     );
   },
   (i) => {
-    const c = at(centers, i + 1);
+    const [h, k] = at(centers, 5 * i + 2);
+    const r = at(circleRadii, i + 3 + 4 * Math.floor(i / 12));
+    // A zero coordinate has only one sign. Use a wrong right side in its place.
+    const wrong = [
+      circle(-h || 1, -k || 1, r * r),
+      circle(h, k, r),
+      circle(k === h ? h + 1 : k, h, r * r),
+    ];
+    return q(
+      `A circle has center ${point([h, k])} and a diameter of ${2 * r}. Find the radius. Then choose the equation of the circle.`,
+      [["Radius", r], choice("Equation of the circle", circle(h, k, r * r), ...wrong)],
+      "The radius is one half of the diameter. In the equation, subtract each coordinate of the center. Then check the right side.",
+    );
+  },
+  (i) => {
+    const [h, k] = at(centers, 7 * i + 3);
+    const r = at(circleRadii, i + 7 + 2 * Math.floor(i / 12));
+    const [text, unit] = at(circleContexts, i);
+    return q(
+      `${text} Each unit is 1 ${unit}. The center of the circle is at ${point([h, k])}. The ${i % 3 ? `radius is ${r}` : `diameter is ${2 * r}`} ${unit}s. Write the equation of the boundary in the form ${FORM}.`,
+      circleFields([h, k], r * r),
+      "The center gives h and k. Square the radius for the right side of the equation.",
+    );
+  },
+);
+
+/** The center or the radius comes from the coordinates of points. */
+const circleFromPoints = rotate(
+  (i) => {
+    const c = at(centers, i + 5 * Math.floor(i / 12) + 1);
     const s = at(steps, i);
     const p = move(c, s, i);
     return q(
@@ -2101,7 +2140,7 @@ const circleEquation = rotate(
     );
   },
   (i) => {
-    const c = at(centers, i + 4);
+    const c = at(centers, i + 5 * Math.floor(i / 12) + 4);
     const s = at(steps, i + 5);
     const [a, b] = [move(c, s, i), move(c, s, i + 2)];
     return q(
@@ -2111,7 +2150,7 @@ const circleEquation = rotate(
     );
   },
   (i) => {
-    const [h, k] = at(centers, 5 * i + 2);
+    const [h, k] = at(centers, 5 * i + 2 + Math.floor(i / 12));
     const [dx, dy, r] = at(triples, i + 2);
     const p = move([h, k], [dx, dy], i + 1);
     // A zero coordinate has only one sign. Use a wrong right side in its place.
@@ -2131,7 +2170,7 @@ const circleEquation = rotate(
     );
   },
   (i) => {
-    const [h, k] = at(centers, 7 * i + 3);
+    const [h, k] = at(centers, 7 * i + 3 + Math.floor(i / 12));
     const [dx, dy, r] = at(triples, 7 * i + 4);
     const [a, b] = [move([h, k], [dx, dy], i), move([h, k], [dx, dy], i + 2)];
     const [text, unit] = at(circleContexts, i);
@@ -3099,6 +3138,7 @@ export const b08: SkillQuestions[] = [
   skill("find-trigonometric-ratios-sine-cosine-tangent-for-acute-angl", trigRatios),
   skill("identify-and-name-circles-radii-chords-and-diameters-use-the", circleParts),
   skill("write-the-equation-of-a-circle-in-standard-form-given-center", circleEquation),
+  skill("write-the-equation-of-a-circle-from-points", circleFromPoints),
   skill("describe-domain-and-range-restrictions-in-terms-of-real-worl", contextDomain),
   skill("find-domain-and-range-from-graphs-tables-equations-and-word", domainRange),
   skill("identify-domain-and-range-from-various-representations", representations),

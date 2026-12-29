@@ -1007,29 +1007,36 @@ const REPEATED: [Point[], number][] = [
     3,
   ],
 ];
-const inversePairs = (i: number) => {
-  const j = Math.floor(i / 2);
-  if (i % 2 === 0) {
-    const pairs = at(PAIRS, j);
-    const inputs = pairs.map(([x]) => x);
-    // First ask for a number that is also an input of f.
-    const [a, ya] = pairs.find(([x, y]) => x !== y && inputs.includes(y)) ?? pairs[0];
-    const rest = pairs.filter(([x]) => x !== a);
-    const [b, yb] = at(rest, j + 1);
-    const [c] = at(rest, j + 3);
-    return q(
-      `A function f has exactly these pairs: ${pairs.map(pt).join(", ")}. Let g be the inverse function of f. Find each value.`,
-      [
-        [`g(${num(ya)})`, a],
-        [`g(${num(yb)})`, b],
-        [`g(f(${num(c)}))`, c],
-        ["Smallest number in the domain of g", Math.min(...pairs.map(([, y]) => y))],
-        ["Largest number in the range of g", Math.max(...inputs)],
-      ],
-      "Exchange the two coordinates of each pair of f. The new pairs belong to g. The first coordinate is the input of g.",
-    );
-  }
-  const [pairs, limit] = at(REPEATED, j);
+/** Each table gives four functions: the same pairs, the exchanged pairs, and these two with opposite signs. */
+const variant = (pairs: Point[], turn: number): Point[] =>
+  pairs
+    .map(([x, y]): Point => (turn % 2 ? [y, x] : [x, y]))
+    .map(([x, y]): Point => (turn > 1 ? [0 - x, 0 - y] : [x, y]))
+    .sort((p, r) => p[0] - r[0]);
+const inversePairs = (j: number) => {
+  const pairs = variant(at(PAIRS, j), Math.floor(j / 6) % 4);
+  const inputs = pairs.map(([x]) => x);
+  // First ask for a number that is also an input of f.
+  const [a, ya] = pairs.find(([x, y]) => x !== y && inputs.includes(y)) ?? pairs[0];
+  const rest = pairs.filter(([x]) => x !== a);
+  const [b, yb] = at(rest, j + 1);
+  const [c] = at(rest, j + 3);
+  return q(
+    `A function f has exactly these pairs: ${pairs.map(pt).join(", ")}. Let g be the inverse function of f. Find each value.`,
+    [
+      [`g(${num(ya)})`, a],
+      [`g(${num(yb)})`, b],
+      [`g(f(${num(c)}))`, c],
+      ["Smallest number in the domain of g", Math.min(...pairs.map(([, y]) => y))],
+      ["Largest number in the range of g", Math.max(...inputs)],
+    ],
+    "Exchange the two coordinates of each pair of f. The new pairs belong to g. The first coordinate is the input of g.",
+  );
+};
+const repeatedOutput = (j: number) => {
+  const [table, limit] = at(REPEATED, j);
+  const turn = Math.floor(j / 6) % 4;
+  const pairs = table.map(([x, y]): Point => [x, [y, 0 - y, y + 5, 4 - y][turn]]);
   const value = pairs.find(([x, y]) => pairs.some(([u, v]) => u !== x && v === y))?.[1] ?? 0;
   const [first, second] = pairs.filter(([, y]) => y === value).map(([x]) => x);
   return q(
@@ -1058,6 +1065,14 @@ const FRACTIONS = [
   [-3, 1, 1, 2],
   [6, 5, 1, 1],
   [2, -7, 3, -4],
+  [3, -1, 1, 2],
+  [1, 7, 1, -2],
+  [2, -5, 1, 4],
+  [4, 3, 1, -1],
+  [5, 1, 2, -5],
+  [-2, 9, 1, 1],
+  [3, 8, 1, -4],
+  [1, -9, 3, 1],
 ];
 const rationalInverse = (i: number) => {
   const [a, b, c, d] = at(FRACTIONS, i);
@@ -1094,6 +1109,14 @@ const BRANCHES = [
   [1, -6, 2, 1, 1],
   [1, 7, -8, -1, 5],
   [4, 3, -1, 1, 2],
+  [1, -2, 9, 1, 3],
+  [1, 6, -1, 1, 4],
+  [2, 5, -7, -1, 2],
+  [1, 8, 3, 1, 5],
+  [3, 1, -4, 1, 3],
+  [1, -5, -6, -1, 4],
+  [1, 2, -9, 1, 6],
+  [2, -3, 4, 1, 1],
 ];
 const quadraticInverse = (i: number) => {
   const [a, h, k, side, t] = at(BRANCHES, i);
@@ -1126,6 +1149,10 @@ const LINES = [
   [5, -10, 5, 5],
   [-2, 9, -9, -2],
   [3, -6, 6, -3],
+  [4, -12, 12, 4],
+  [6, 5, 5, 6],
+  [-5, 8, -8, -5],
+  [2, 7, 7, 2],
 ];
 /** n(x) = A/(x − B) and p(x) = A/x + C, with an input t. */
 const QUOTIENTS = [
@@ -1135,6 +1162,10 @@ const QUOTIENTS = [
   [10, -2, 2, 5],
   [9, -1, -1, 3],
   [15, 2, 4, 5],
+  [6, 4, 4, 2],
+  [18, 7, -7, 3],
+  [20, -3, -3, 5],
+  [16, 1, 3, 4],
 ];
 const checkCompositions = (i: number) => {
   const j = Math.floor(i / 2);
@@ -1245,7 +1276,8 @@ const GRAPHS: Point[][] = [
   ],
 ];
 const reflectGraph = (i: number) => {
-  const corners = at(GRAPHS, i);
+  // After the first 12 graphs, the same corners have opposite y-values.
+  const corners = at(GRAPHS, i).map(([x, y]): Point => [x, i < 12 ? y : 0 - y]);
   const falls = corners[3][1] < corners[0][1];
   const [l, r] = [corners[1], corners[2]];
   const middle: Point = [(l[0] + r[0]) / 2, (l[1] + r[1]) / 2];
@@ -1294,6 +1326,10 @@ export const b14: SkillQuestions[] = [
   },
   {
     id: "math.us-hs.skill.find-and-verify-inverse-functions",
-    make: rotate(inversePairs, rationalInverse, quadraticInverse, checkCompositions, reflectGraph),
+    make: rotate(rationalInverse, quadraticInverse, checkCompositions),
+  },
+  {
+    id: "math.us-hs.skill.find-inverse-function-values-from-tables-and-graphs",
+    make: rotate(inversePairs, repeatedOutput, reflectGraph),
   },
 ];

@@ -12,6 +12,9 @@ const rotate =
   (...cases: ((i: number) => Question)[]) =>
   (seed: number) =>
     cases[seed % cases.length](Math.floor(seed / cases.length));
+/** Some cases of a question set that has n cases. They keep the order 0, 1, 2 for i. */
+const only = (make: (seed: number) => Question, n: number, ...cases: number[]) =>
+  cases.map((c) => (i: number) => make(n * i + c));
 
 type Roll = {
   int: (low: number, high: number) => number;
@@ -1741,12 +1744,19 @@ const vertices = rotate(
     const xs = cut && s.m > 0 ? zero : s.left;
     const xe = cut && s.m < 0 ? zero : s.right;
     return q(
-      `Graph the system ${stripText(s)}. Find the vertices of the feasible region. A boundary line can be outside the region.`,
+      `Graph the system ${stripText(s)}. The feasible region has ${cut ? "three" : "four"} vertices. Two of them are on the line y = ${num(s.low)}. Find all the vertices.`,
       [
-        ["Number of vertices of the region", cut ? 3 : 4],
-        ["Least x-coordinate of a vertex", xs],
-        ["Greatest x-coordinate of a vertex", xe],
-        ["Greatest y-coordinate of a vertex", Math.max(s.y1, s.y2)],
+        [`Vertices on y = ${num(s.low)}: smaller value of x`, xs],
+        [`Vertices on y = ${num(s.low)}: larger value of x`, xe],
+        ...(cut
+          ? ([
+              ["Third vertex: value of x", s.m > 0 ? s.right : s.left],
+              ["Third vertex: value of y", Math.max(s.y1, s.y2)],
+            ] as Field[])
+          : ([
+              [`Other vertex on x = ${num(s.left)}: value of y`, s.y1],
+              [`Other vertex on x = ${num(s.right)}: value of y`, s.y2],
+            ] as Field[])),
       ],
       "Draw the two vertical lines, the horizontal line and the slanted line. Shade the region. Find each corner from the two lines that meet there.",
     );
@@ -1763,12 +1773,14 @@ const vertices = rotate(
     const [L1, L2, L3] = [join(A, B), join(B, C), join(C, A)];
     const text = [show(L1, side(L1, C)), show(L2, side(L2, A)), show(L3, side(L3, B))];
     return q(
-      `Graph the system. Inequality 1: ${text[0]}. Inequality 2: ${text[1]}. Inequality 3: ${text[2]}. The feasible region is a triangle. Find two of its vertices.`,
+      `Graph the system. Inequality 1: ${text[0]}. Inequality 2: ${text[1]}. Inequality 3: ${text[2]}. The feasible region is a triangle. Find its three vertices.`,
       [
         ["Vertex on boundary lines 1 and 2: x", B[0]],
         ["Vertex on boundary lines 1 and 2: y", B[1]],
         ["Vertex on boundary lines 2 and 3: x", C[0]],
         ["Vertex on boundary lines 2 and 3: y", C[1]],
+        ["Vertex on boundary lines 3 and 1: x", A[0]],
+        ["Vertex on boundary lines 3 and 1: y", A[1]],
       ],
       "Replace each inequality symbol with an equals sign. Solve the system of the two boundary lines that meet at the vertex.",
     );
@@ -2184,6 +2196,7 @@ const interpretTriple = rotate(
       `${s.rows.map((row) => `${list(row.slice(0, 3), names)} cost ${usd(row[3])}.`).join(" ")} Write a system for the prices. Give the solution as the ordered triple (x, y, z). Here x is the price of one ${names[0]}, y is the price of one ${names[1]} and z is the price of one ${names[2]}.`,
       [
         ["x, in dollars", s.t[0]],
+        ["y, in dollars", s.t[1]],
         ["z, in dollars", s.t[2]],
         sorted(
           `Meaning of the ${place} number of the triple`,
@@ -2416,10 +2429,10 @@ export const b49: SkillQuestions[] = [
     make: ineqContext,
   },
   { id: "math.us-hs.skill.source-objective-2-14", make: barEquations },
-  { id: "math.us-hs.skill.source-objective-4-10", make: tolerance },
+  { id: "math.us-hs.skill.source-objective-4-10", make: rotate(...only(tolerance, 4, 0, 2, 3)) },
   {
     id: "math.us-hs.skill.solve-systems-of-equations-by-graphing-substitution-and-elim",
-    make: systems,
+    make: rotate(...only(systems, 5, 1, 2, 3, 4)),
   },
   { id: "math.us-hs.skill.source-objective-4-8", make: limits },
   {

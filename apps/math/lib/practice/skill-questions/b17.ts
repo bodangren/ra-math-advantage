@@ -1287,13 +1287,14 @@ const cleared = (seed: number, draw: (r: Draw) => { given: number[]; keys: numbe
     const found = draw(r);
     return found.keys.every((x) => clear(x, 1) && x > 0) ? found : undefined;
   });
-const STORIES: [
+type Story = [
   text: (a: number, b: number) => string,
   label: string,
   key: (a: number, b: number) => number,
   a: [number, number],
   b: [number, number],
-][] = [
+];
+const SIDE_STORIES: Story[] = [
   [
     (a, b) =>
       `A straight ladder is ${a} ft long. It leans against a vertical wall and makes an angle of ${b}° with the level ground. Find the height of its top end.`,
@@ -1301,14 +1302,6 @@ const STORIES: [
     (a, b) => a * Math.sin(rad(b)),
     [12, 30],
     [58, 76],
-  ],
-  [
-    (a, b) =>
-      `A straight road goes up ${b} m for each ${a} m of horizontal distance. Find the angle that the road makes with the horizontal.`,
-    "Angle (degrees)",
-    (a, b) => deg(Math.atan(b / a)),
-    [12, 40],
-    [2, 7],
   ],
   [
     (a, b) =>
@@ -1320,6 +1313,24 @@ const STORIES: [
   ],
   [
     (a, b) =>
+      `A tree stands on level ground. Its shadow is ${a} ft long. A line from the end of the shadow to the top of the tree makes an angle of ${b}° with the ground. Find the height of the tree.`,
+    "Height (ft)",
+    (a, b) => a * Math.tan(rad(b)),
+    [18, 60],
+    [28, 61],
+  ],
+];
+const ANGLE_STORIES: Story[] = [
+  [
+    (a, b) =>
+      `A straight road goes up ${b} m for each ${a} m of horizontal distance. Find the angle that the road makes with the horizontal.`,
+    "Angle (degrees)",
+    (a, b) => deg(Math.atan(b / a)),
+    [12, 40],
+    [2, 7],
+  ],
+  [
+    (a, b) =>
       `A straight cable is ${a} m long. It goes from the top of a vertical pole to a point on level ground. This point is ${b} m from the base of the pole. Find the angle between the cable and the ground.`,
     "Angle (degrees)",
     (a, b) => deg(Math.acos(b / a)),
@@ -1328,13 +1339,25 @@ const STORIES: [
   ],
   [
     (a, b) =>
-      `A tree stands on level ground. Its shadow is ${a} ft long. A line from the end of the shadow to the top of the tree makes an angle of ${b}° with the ground. Find the height of the tree.`,
-    "Height (ft)",
-    (a, b) => a * Math.tan(rad(b)),
-    [18, 60],
-    [28, 61],
+      `A straight ramp is ${a} ft long. Its top end is ${b} ft above the level ground. Find the angle between the ramp and the ground.`,
+    "Angle (degrees)",
+    (a, b) => deg(Math.asin(b / a)),
+    [14, 36],
+    [2, 9],
   ],
 ];
+const story = (list: Story[], first: number) => (i: number) => {
+  const [text, label, key, a, b] = at(list, i);
+  const { given, keys } = cleared(first + i, (r) => {
+    const pair = [r(...a), r(...b)];
+    return { given: pair, keys: [key(pair[0], pair[1])] };
+  });
+  return q(
+    `${text(given[0], given[1])} Round to the nearest tenth. Do not round before the last step.`,
+    [[label, tenth(keys[0])]],
+    "Draw a right triangle. Write the known measures on it. Decide which two sides are in the ratio.",
+  );
+};
 const rightTriangles = rotate(
   (i) => {
     const [unit, A, B, C] = at(RIGHT, i);
@@ -1375,6 +1398,9 @@ const rightTriangles = rotate(
       `Decide if leg ${known} is opposite angle ${A} or adjacent to it. Write a ratio that contains one unknown side.`,
     );
   },
+  story(SIDE_STORIES, 3120),
+);
+const acuteAngles = rotate(
   (i) => {
     const [unit, A, B, C] = at(RIGHT, i + 2);
     const { given, keys } = cleared(3060 + i, (r) => {
@@ -1411,18 +1437,7 @@ const rightTriangles = rotate(
       `Decide if the known leg is opposite angle ${A} or adjacent to it. The hypotenuse is also known. Select the ratio and use its inverse.`,
     );
   },
-  (i) => {
-    const [text, label, key, a, b] = at(STORIES, i);
-    const { given, keys } = cleared(3120 + i, (r) => {
-      const pair = [r(...a), r(...b)];
-      return { given: pair, keys: [key(pair[0], pair[1])] };
-    });
-    return q(
-      `${text(given[0], given[1])} Round to the nearest tenth. Do not round before the last step.`,
-      [[label, tenth(keys[0])]],
-      "Draw a right triangle. Write the known measures on it. Decide which two sides are in the ratio.",
-    );
-  },
+  story(ANGLE_STORIES, 3150),
 );
 
 // ---------- 574: Law of Cosines ----------
@@ -2313,6 +2328,10 @@ export const b17: SkillQuestions[] = [
   {
     id: "math.us-hs.skill.use-trigonometric-ratios-to-find-missing-side-lengths-and-an",
     make: rightTriangles,
+  },
+  {
+    id: "math.us-hs.skill.find-acute-angles-with-inverse-trigonometric-ratios",
+    make: acuteAngles,
   },
   {
     id: "math.us-hs.skill.apply-the-law-of-cosines-to-find-missing-sides-and-angles-in",

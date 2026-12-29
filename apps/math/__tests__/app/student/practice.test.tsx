@@ -86,7 +86,7 @@ it("lets the student say that the skill is not known", async () => {
 });
 
 it("says when no practice is due, and does not open a completed course", async () => {
-  query.mockResolvedValue({ today: 0, question: null });
+  query.mockResolvedValue({ today: 0, question: null, usedUp: [] });
   render(await Practice({ params }));
   expect(screen.getByText(/You finished the practice/)).toBeVisible();
   access.mockResolvedValue({ claims: { sub: "ana" }, courseKey: "im3", completed: true });

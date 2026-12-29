@@ -248,13 +248,34 @@ const orderBoth = rotate(
     );
   },
   (i) => {
+    const v = at(TRIANGLES, i + 5).split("");
+    const names = opposite(v);
+    const n = 9 + ((i * 5) % 11);
+    const s = permute([n, n + 1 + (i % 2), n + 3 + (i % 4)], i + 1);
+    const x = 3 + ((i * 3) % 5);
+    const text = at(COEFFICIENTS, i + 2).map((c, k) => lin(c, s[k] - c * x));
+    return q(
+      `Triangle ${v.join("")} has a perimeter of ${s[0] + s[1] + s[2]} cm. The side lengths in centimeters are ${names[0]} = ${text[0]}, ${names[1]} = ${text[1]} and ${names[2]} = ${text[2]}. Find x. Then put the sides and the angles in order.`,
+      [
+        ["x", x],
+        orderField("Sides from shortest to longest", names, s),
+        orderField("Angles from smallest to largest", angles(v), s),
+      ],
+      "The three sides add to the perimeter. Solve for x and find each side. Then use the angle opposite each side.",
+    );
+  },
+);
+
+// ---------- Exterior angle inequality ----------
+
+const exteriorInequality = rotate(
+  (i) => {
     const letters = at(TRIANGLES, i + 2).split("");
     const [a, b, c] = permute(letters, i);
     const out = at(["W", "V", "U"], Math.floor(i / 2));
     const first = 34 + ((i * 11) % 29);
     let second = 41 + ((i * 7) % 26) + (i % 2);
     while (new Set([first, second, 180 - first - second]).size < 3) second += 1;
-    const m = [first, second, 180 - first - second];
     // The numbers of the angles at a, b, c and of the exterior angle.
     const [n1, n2, n3, n4] = at(
       [
@@ -275,7 +296,7 @@ const orderBoth = rotate(
       listText([n1, n2, n3].sort().map((k) => `∠${k}`)),
     ];
     return q(
-      `Side ${b}${c} of triangle ${letters.join("")} continues past ${c} to point ${out}. The angles of the triangle are ∠${n1} at ${a}, ∠${n2} at ${b} and ∠${n3} at ${c}. The exterior angle at ${c} is ∠${n4}. The measures are m∠${n4} = ${first + second}° and m∠${n1} = ${first}°. Compare the angles and the sides.`,
+      `Side ${b}${c} of triangle ${letters.join("")} continues past ${c} to point ${out}. The angles of the triangle are ∠${n1} at ${a}, ∠${n2} at ${b} and ∠${n3} at ${c}. The exterior angle at ${c} is ∠${n4}. The measures are m∠${n4} = ${first + second}° and m∠${n1} = ${first}°. Compare the angles.`,
       [
         [`m∠${n2}, in degrees`, second],
         pick(
@@ -283,7 +304,6 @@ const orderBoth = rotate(
           options[0],
           [...options].sort(),
         ),
-        orderField("Sides of this triangle from shortest to longest", opposite([a, b, c]), m),
       ],
       "The exterior angle is the sum of the two angles that do not touch it. Compare the sum with each part.",
     );
@@ -297,8 +317,6 @@ const orderBoth = rotate(
     const exterior = base + top;
     let last = 36 + ((i * 13) % 31);
     while (new Set([exterior, last, 180 - exterior - last]).size < 3) last += 1;
-    const names = [seg(a, far), seg(a, d), seg(d, far)];
-    const values = [exterior, last, 180 - exterior - last];
     return q(
       `Point ${d} is on side ${seg(b, c)} of triangle ${a}${b}${c}. In triangle ${[a, near, d].join("")}, m∠${near} = ${base}° and m∠${near}${a}${d} = ${top}°. Also, m∠${far} = ${last}°. Compare the angles in the figure.`,
       [
@@ -310,9 +328,37 @@ const orderBoth = rotate(
             ? [`∠${b}`, `∠${c}`, `∠${d}${a}${far}`]
             : [`∠${b}${a}${d}`, `∠${c}${a}${d}`, `∠${far}`],
         ),
-        orderField(`Sides of triangle ${a}${d}${far} from shortest to longest`, names, values),
+        [`m∠${d}${a}${far}, in degrees`, 180 - exterior - last],
       ],
       `Angle ${a}${d}${far} is an exterior angle of triangle ${[a, near, d].join("")}. Find it first. Then find the last angle of triangle ${a}${d}${far}.`,
+    );
+  },
+  (i) => {
+    const [a, b, c] = permute(at(TRIANGLES, i + 1).split(""), i);
+    const out = at(["W", "V", "U"], i);
+    const e = 53 + ((i * 17) % 89);
+    return q(
+      `Side ${b}${c} of triangle ${[a, b, c].sort().join("")} continues past ${c} to point ${out}. The exterior angle ∠${a}${c}${out} measures ${e}°. Each angle of the triangle measures a whole number of degrees. Find the limits.`,
+      [
+        [`Greatest possible m∠${a}, in degrees`, e - 1],
+        [`m∠${a}${c}${b}, in degrees`, 180 - e],
+        yesNo(`Is ∠${a}${c}${out} greater than ∠${a}${c}${b}?`, e > 90),
+      ],
+      `The exterior angle is greater than each angle that does not touch it. Angle ${a}${c}${b} touches it, so you must calculate that angle.`,
+    );
+  },
+  (i) => {
+    const [a, b, c, d, e] = at(["ABCDE", "PQRST", "JKLMN", "UVWXY", "FGHKL"], i).split("");
+    const [m, n, k] = [21 + ((i * 7) % 18), 14 + ((i * 5) % 13), 17 + ((i * 3) % 16)];
+    const names = [`∠${a}${d}${b}`, `∠${d}${a}${c}`, `∠${d}${e}${c}`];
+    return q(
+      `Point ${d} is on side ${b}${c} of triangle ${a}${b}${c}. Point ${e} is on segment ${a}${d}. Segment ${e}${c} is drawn. The measures are m∠${d}${a}${c} = ${m}°, m∠${a}${c}${e} = ${n}° and m∠${e}${c}${d} = ${k}°. Use the exterior angles of triangles ${a}${e}${c} and ${e}${d}${c} to compare the angles.`,
+      [
+        [`m${names[2]}, in degrees`, m + n],
+        [`m${names[0]}, in degrees`, m + n + k],
+        orderField("Angles from smallest to largest", names, [m + n + k, m, m + n]),
+      ],
+      `Angle ${d}${e}${c} is outside triangle ${a}${e}${c}. Angle ${a}${d}${b} is outside triangle ${e}${d}${c}. Each exterior angle is greater than the two angles that do not touch it.`,
     );
   },
 );
@@ -869,7 +915,9 @@ const triangleInequalityInContext = rotate(
     return q(
       `You have four straight pieces of wood. They measure ${rods.join(" in., ")} in. You use three full pieces for each triangle. Examine each group of three pieces.`,
       [
-        ["Number of groups that form a triangle", good.length],
+        ...triples(rods).map(([x, y, z]) =>
+          yesNo(`Do ${x} in., ${y} in. and ${z} in. form a triangle?`, x + y > z),
+        ),
         ["Greatest perimeter of a possible triangle, in inches", Math.max(...perimeters)],
         ["Smallest perimeter of a possible triangle, in inches", Math.min(...perimeters)],
       ],
@@ -972,16 +1020,11 @@ const thirdSide = rotate(
       [lo, lo + 1, b - 1, b + 1, hi],
       [lo - 2, lo, lo + 3, hi + 1, hi + 4],
     ][i % 5];
-    const fits = pool.filter((s) => s > lo && s < hi);
     const start = i % 5;
     const shown = pool.map((_, k) => pool[(start + k * 2) % 5]);
     return q(
       `Two pieces of a triangular frame measure ${b} in. and ${a} in. A box has pieces of ${shown.slice(0, 4).join(" in., ")} in. and ${shown[4]} in. Decide which pieces can be the third side.`,
-      [
-        ["Number of pieces in the box that can be the third side", fits.length],
-        ["Shortest piece that can be the third side, in inches", Math.min(...fits)],
-        ["Longest piece that can be the third side, in inches", Math.max(...fits)],
-      ],
+      shown.map((p) => yesNo(`Can the ${p} in. piece be the third side?`, p > lo && p < hi)),
       "Find the two limits for the third side. A piece that is equal to a limit does not form a triangle.",
     );
   },
@@ -1609,22 +1652,18 @@ const TESTS = [
   "Both pairs of opposite sides are congruent",
   "One pair of opposite sides is parallel and congruent",
   "Both pairs of opposite angles are congruent",
-  "The diagonals bisect each other",
   "The facts do not prove a parallelogram",
 ];
 const facts = (v: string[], kind: number, i: number) => {
-  const [ab, bc, cd, ad, ac, bd] = [
+  const [ab, bc, cd, ad] = [
     [0, 1],
     [1, 2],
     [2, 3],
     [0, 3],
-    [0, 2],
-    [1, 3],
   ].map(([p, r]) => seg(v[p], v[r]));
   const x = 9 + ((i * 5) % 12);
   const y = x + 3 + (i % 4);
   const t = 61 + ((i * 7) % 24);
-  const m = v.includes("T") ? "O" : "T";
   return [
     [`${ab} is parallel to ${cd}, and ${bc} is parallel to ${ad}`],
     [`${ab} = ${cd} = ${x} cm and ${bc} = ${ad} = ${y} cm`],
@@ -1634,14 +1673,9 @@ const facts = (v: string[], kind: number, i: number) => {
     ],
     [`m∠${v[0]} = m∠${v[2]} = ${t}° and m∠${v[1]} = m∠${v[3]} = ${180 - t}°`],
     [
-      `The diagonals meet at ${m}, with ${v[0]}${m} = ${m}${v[2]} = ${x} cm and ${v[1]}${m} = ${m}${v[3]} = ${y} cm`,
-    ],
-    [
       `${ab} is parallel to ${cd}, and ${bc} = ${ad} = ${x} cm`,
-      `${ac} = ${bd} = ${y} cm`,
       `${ab} = ${bc} = ${x} cm and ${cd} = ${ad} = ${y} cm`,
       `m∠${v[0]} = m∠${v[2]} = ${t}°`,
-      `The diagonals meet at ${m}, with ${v[0]}${m} = ${m}${v[2]} = ${x} cm, ${v[1]}${m} = ${y} cm and ${m}${v[3]} = ${y + 2} cm`,
     ],
   ][kind];
 };
@@ -1650,14 +1684,14 @@ const parallelogramTests = rotate(
   (i) => {
     const [one, two] = [at(QUADS, i).split(""), at(QUADS, i + 3).split("")];
     const [k1, k2] = [
-      [5, 2],
-      [1, 5],
-      [4, 0],
-      [3, 5],
-      [5, 4],
+      [4, 2],
+      [1, 4],
+      [3, 0],
+      [4, 1],
+      [2, 4],
+      [0, 3],
       [2, 1],
-      [0, 5],
-      [5, 3],
+      [4, 3],
     ][i % 8];
     return q(
       `Quadrilateral ${one.join("")}: ${at(facts(one, k1, i), i)}. Quadrilateral ${two.join("")}: ${at(facts(two, k2, i + 5), i + 2)}. For each quadrilateral, select the test that uses the given facts directly. If the facts can also describe a figure that is not a parallelogram, select the last option.`,
@@ -1665,7 +1699,7 @@ const parallelogramTests = rotate(
         pick(`Quadrilateral ${one.join("")}`, TESTS[k1], TESTS),
         pick(`Quadrilateral ${two.join("")}`, TESTS[k2], TESTS),
       ],
-      "Write which sides, angles or parts of diagonals are equal. Try to draw a different figure with the same facts.",
+      "Write which sides or angles are equal or parallel. Try to draw a different figure with the same facts.",
     );
   },
   (i) => {
@@ -1689,11 +1723,41 @@ const parallelogramTests = rotate(
       [
         ["x", x],
         [`${what}, for this value of x`, value],
-        pick("Test that proves the parallelogram", test, TESTS.slice(0, 5)),
+        pick("Test that proves the parallelogram", test, TESTS.slice(0, 4)),
       ],
       "Find the condition that is already true. Then find the condition that is missing to complete a test. Write an equation for it.",
     );
   },
+  (i) => {
+    const v = at(QUADS, i + 2).split("");
+    const [x, y] = [7 + ((i * 5) % 12), 11 + ((i * 3) % 10)];
+    if (i % 2 === 0) {
+      const t = 53 + ((i * 7) % 71) + (i % 2);
+      return q(
+        `A worker makes a gate with four corners ${listText(v)}, in this order. Angle ${v[0]} measures ${t}°. The gate must be a parallelogram. The worker uses the test about opposite angles. Find the other angles that the gate must have.`,
+        [
+          [`m∠${v[2]}, in degrees`, t],
+          [`m∠${v[1]}, in degrees`, 180 - t],
+          [`m∠${v[3]}, in degrees`, 180 - t],
+        ],
+        "Each pair of opposite angles must be equal. The four angles add to 360°.",
+      );
+    }
+    return q(
+      `Four rods are the sides of a frame ${v.join("")}. Rod ${seg(v[0], v[1])} is ${x} in. long and rod ${seg(v[1], v[2])} is ${y} in. long. You can select the lengths of the other two rods. The frame must be a parallelogram for each shape that the hinges permit. Find the rods and the total length.`,
+      [
+        [`Length of ${seg(v[2], v[3])}, in inches`, x],
+        [`Length of ${seg(v[0], v[3])}, in inches`, y],
+        ["Total length of the four rods, in inches", 2 * (x + y)],
+      ],
+      "Use the test about both pairs of opposite sides. Find the rod that is opposite each known rod.",
+    );
+  },
+);
+
+// ---------- Diagonal test for parallelograms ----------
+
+const diagonalTest = rotate(
   (i) => {
     const v = at(QUADS, i + 4).split("");
     const m = v.includes("T") ? "O" : "T";
@@ -1715,39 +1779,54 @@ const parallelogramTests = rotate(
   (i) => {
     const v = at(QUADS, i + 2).split("");
     const m = v.includes("T") ? "O" : "T";
-    const kind = i % 3;
     const [x, y] = [7 + ((i * 5) % 12), 11 + ((i * 3) % 10)];
-    if (kind === 0) {
-      const t = 53 + ((i * 7) % 71) + (i % 2);
-      return q(
-        `A worker makes a gate with four corners ${listText(v)}, in this order. Angle ${v[0]} measures ${t}°. The gate must be a parallelogram. The worker uses the test about opposite angles. Find the other angles that the gate must have.`,
-        [
-          [`m∠${v[2]}, in degrees`, t],
-          [`m∠${v[1]}, in degrees`, 180 - t],
-          [`m∠${v[3]}, in degrees`, 180 - t],
-        ],
-        "Each pair of opposite angles must be equal. The four angles add to 360°.",
-      );
-    }
-    if (kind === 1) {
-      return q(
-        `Two sticks form an X. They cross at ${m}. The ends of the sticks are the corners of quadrilateral ${v.join("")}, and the sticks are its diagonals. Stick ${seg(v[0], v[2])} is ${2 * y + (i % 2)} cm long. The part ${v[1]}${m} of the other stick is ${x} cm long. The quadrilateral must be a parallelogram. Find the lengths.`,
-        [
-          [`Length of ${v[0]}${m}, in centimeters`, y + (i % 2) / 2],
-          [`Length of ${m}${v[3]}, in centimeters`, x],
-          [`Length of the stick ${seg(v[1], v[3])}, in centimeters`, 2 * x],
-        ],
-        "Use the test about diagonals. Decide where the sticks must cross.",
-      );
-    }
     return q(
-      `Four rods are the sides of a frame ${v.join("")}. Rod ${seg(v[0], v[1])} is ${x} in. long and rod ${seg(v[1], v[2])} is ${y} in. long. You can select the lengths of the other two rods. The frame must be a parallelogram for each shape that the hinges permit. Find the rods and the total length.`,
+      `Two sticks form an X. They cross at ${m}. The ends of the sticks are the corners of quadrilateral ${v.join("")}, and the sticks are its diagonals. Stick ${seg(v[0], v[2])} is ${2 * y + (i % 2)} cm long. The part ${v[1]}${m} of the other stick is ${x} cm long. The quadrilateral must be a parallelogram. Find the lengths.`,
       [
-        [`Length of ${seg(v[2], v[3])}, in inches`, x],
-        [`Length of ${seg(v[0], v[3])}, in inches`, y],
-        ["Total length of the four rods, in inches", 2 * (x + y)],
+        [`Length of ${v[0]}${m}, in centimeters`, y + (i % 2) / 2],
+        [`Length of ${m}${v[3]}, in centimeters`, x],
+        [`Length of the stick ${seg(v[1], v[3])}, in centimeters`, 2 * x],
       ],
-      "Use the test about both pairs of opposite sides. Find the rod that is opposite each known rod.",
+      "Use the test about diagonals. Decide where the sticks must cross.",
+    );
+  },
+  (i) => {
+    const v = at(QUADS, i).split("");
+    const m = v.includes("T") ? "O" : "T";
+    const kind = i % 4;
+    const [x, y] = [6 + ((i * 5) % 11), 8 + ((i * 7) % 13)];
+    // Kinds 0 and 2 bisect. In kind 1 one diagonal is not cut in half. In kind 3 the diagonals are only equal.
+    const [am, mc, bm, md] = [
+      [x, x, y, y],
+      [x, x, y, y + 1 + (i % 3)],
+      [y, y, x, x],
+      [x, x + 3, x, x + 3],
+    ][kind];
+    const [ac, bd] = [seg(v[0], v[2]), seg(v[1], v[3])];
+    return q(
+      `The diagonals of quadrilateral ${v.join("")} meet at ${m}. ${ac} = ${am + mc} cm and ${v[0]}${m} = ${am} cm. ${bd} = ${bm + md} cm and ${v[1]}${m} = ${bm} cm. Find the other part of each diagonal. Then decide if ${v.join("")} is a parallelogram.`,
+      [
+        [`Length of ${m}${v[2]}, in centimeters`, mc],
+        [`Length of ${m}${v[3]}, in centimeters`, md],
+        yesNo(`Is ${v.join("")} a parallelogram?`, kind % 2 === 0),
+      ],
+      "Each diagonal must cut the other diagonal into two equal parts. Diagonals of equal length are not sufficient.",
+    );
+  },
+  (i) => {
+    const v = at(QUADS, i + 5).split("");
+    const m = v.includes("T") ? "O" : "T";
+    const x = 3 + ((i * 5) % 9);
+    const [known, half] = [6 + ((i * 7) % 12), 10 + ((i * 3) % 14)];
+    const [one, two] = equalPair(x, half, 2 + (i % 3), 5 + (i % 2));
+    return q(
+      `The diagonals of quadrilateral ${v.join("")} meet at ${m}. The lengths in centimeters are ${v[0]}${m} = ${m}${v[2]} = ${known}, ${v[1]}${m} = ${one} and ${m}${v[3]} = ${two}. Find x so that ${v.join("")} must be a parallelogram. Then find the diagonals.`,
+      [
+        ["x", x],
+        [`Length of ${seg(v[0], v[2])}, in centimeters`, 2 * known],
+        [`Length of ${seg(v[1], v[3])}, in centimeters`, 2 * half],
+      ],
+      `One diagonal is already cut in half. Point ${m} must also be the midpoint of the other diagonal.`,
     );
   },
 );
@@ -2151,6 +2230,7 @@ const skill = (id: string, make: SkillQuestions["make"]): SkillQuestions => ({
 export const b44: SkillQuestions[] = [
   skill("apply-triangle-inequality-relationships-in-proofs-and-real-w", inequalitiesInContext),
   skill("order-angles-and-sides-of-a-triangle-from-smallest-to-larges", orderBoth),
+  skill("use-the-exterior-angle-inequality-to-compare-angles", exteriorInequality),
   skill("order-triangle-angles-from-side-lengths", anglesFromSides),
   skill("order-triangle-sides-from-angle-measures", sidesFromAngles),
   skill("use-indirect-reasoning-with-integer-properties-and-geometry", indirectIntegers),
@@ -2167,6 +2247,7 @@ export const b44: SkillQuestions[] = [
   skill("find-the-area-and-perimeter-of-parallelograms-and-solve-for", areaPerimeter),
   skill("use-properties-of-parallelograms-to-find-angle-measures-and", parallelogramProperties),
   skill("determine-whether-a-quadrilateral-is-a-parallelogram-using-s", parallelogramTests),
+  skill("use-the-diagonals-to-prove-or-complete-a-parallelogram", diagonalTest),
   skill("use-coordinate-geometry-to-verify-parallelograms-and-write-c", coordinateParallelograms),
   skill("apply-properties-of-rectangles-to-find-angle-measures-diagon", rectangleProperties),
   skill("use-coordinate-geometry-to-determine-whether-a-quadrilateral", coordinateRectangles),

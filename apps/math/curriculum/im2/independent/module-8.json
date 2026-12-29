@@ -44,7 +44,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.8.1.identify-domain-and-range-from-various-representations",
+        "skill": "math.us-hs.skill.describe-domain-and-range-restrictions-in-terms-of-real-worl",
         "question": "A candle is 24 centimeters tall. It burns 3 centimeters each hour until nothing is left. The height after t hours is h(t) = 24 − 3t. What is the domain in this situation?",
         "options": [
           "0 ≤ t ≤ 24",
@@ -363,7 +363,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.8.6.graph-piecewise-defined-functions-and-step-functions-greates",
+        "skill": "math.us-hs.skill.model-real-world-situations-with-piecewise-linear-functions",
         "question": "A hall costs $300 plus $15 for each of the first 20 guests. Each guest after the first 20 costs $12. What is the total cost in dollars for 32 guests?",
         "answer": 744,
         "wrong": [
@@ -431,7 +431,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.8.5.graph-reflections-stretches-and-compressions-of-parent-funct",
+        "skill": "math.us-hs.skill.source-objective-4-7",
         "question": "The cross-section of a roof has the shape of y = a|x − 4| + 10. The units are meters. The top of the roof is at (4, 10). The left edge of the roof is at (0, 8). Find a.",
         "answer": -0.5,
         "wrong": [

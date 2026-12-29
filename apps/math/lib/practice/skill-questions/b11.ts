@@ -794,6 +794,13 @@ const PRODUCTS: [string, number][] = [
   ["tan θ / sec θ", 0],
   ["csc θ / sec θ", 3],
   ["sec θ / tan θ", 5],
+  ["tan θ · cos θ · csc²θ", 5],
+  ["sin²θ · cot θ · sec θ", 0],
+  ["cos²θ · tan θ · csc θ", 1],
+  ["sec²θ · cot θ · cos θ", 5],
+  ["csc²θ · tan θ · sin θ", 4],
+  ["cot²θ · sec θ · sin θ", 3],
+  ["tan²θ · csc θ · cos θ", 2],
 ];
 /** [left side, exponents of sine and cosine, right side, exponents of sine and cosine]. */
 const POWER_SIDES: [string, number, number, string, number, number][] = [
@@ -812,6 +819,21 @@ const POWER_SIDES: [string, number, number, string, number, number][] = [
   ["tan²θ · cos θ", 2, -1, "sin²θ · cos θ", 2, 1],
   ["sec²θ · sin²θ", 2, -2, "tan θ · sin θ · sec θ", 2, -2],
   ["cos²θ · csc θ", -1, 2, "cot θ · sin θ", 0, 1],
+  ["cot²θ · sin θ", -1, 2, "cos θ · cot θ", -1, 2],
+  ["sec²θ · csc θ", -1, -2, "tan θ · csc²θ", -1, -1],
+  ["tan²θ · csc²θ", 0, -2, "sec θ · csc θ · tan θ", 0, -2],
+  ["cos²θ · sec θ · tan θ", 1, 0, "sin²θ · csc θ", 1, 0],
+  ["sin θ · cot²θ · sec θ", -1, 1, "cos²θ · csc θ · sec θ", -1, 1],
+  ["csc²θ · sin θ · cos θ", -1, 1, "tan θ · cos²θ", 1, 1],
+  ["tan²θ · cos²θ", 2, 0, "sin θ · cos θ · tan θ", 2, 0],
+  ["sec²θ · cos θ · cot θ", -1, 0, "csc²θ · cos θ", -2, 1],
+  ["cot θ · tan²θ · csc θ", 0, -1, "sin θ · sec θ · cot θ", 0, 0],
+  ["sin²θ · csc θ · sec θ", 1, -1, "cos θ · tan θ · sec θ", 1, -1],
+  ["cot²θ · csc θ", -3, 2, "cos²θ · csc²θ", -2, 2],
+  ["sec²θ · csc²θ · cos θ", -2, -1, "csc θ · cot θ · sec²θ", -2, -1],
+  ["tan θ · sec²θ", 1, -3, "sin²θ · sec²θ · csc θ", 1, -2],
+  ["cos²θ · cot θ", -1, 3, "sin θ · cot²θ · cos θ", -1, 3],
+  ["csc²θ · cot θ · sin²θ", -1, 1, "cos²θ · sec θ", 0, 1],
 ];
 
 /** The product (sin θ)^a · (cos θ)^b as a fraction. */
@@ -824,20 +846,6 @@ const sineCosine = (a: number, b: number) => {
 };
 
 const reciprocal = rotate(
-  (i) => {
-    const [text, result] = at(PRODUCTS, i);
-    const p = signedPoints[i];
-    const other = [4, 5, 3][i % 3] === result ? 2 : [4, 5, 3][i % 3];
-    return q(
-      `Simplify ${text} to one trigonometric function. All the functions are defined at θ. Then use ${given(p, 0)} and ${given(p, 1)} to find the exact values. ${FRACTION_NOTE}`,
-      [
-        pick(`${text} is equal to`, TRIG[result], TRIG),
-        [`Value of ${text}`, trigValue(p, result)],
-        [`Value of ${TRIG[other]}`, trigValue(p, other)],
-      ],
-      "Write each function with sin θ and cos θ. Then cancel the common factors.",
-    );
-  },
   (i) => {
     const [x, y, r] = at(mixed(TRIPLES, 5), i);
     const k = 1 + ((i + Math.floor(i / 12)) % 4);
@@ -858,11 +866,31 @@ const reciprocal = rotate(
       [4, 2, 1, 0, 5],
       [2, 1, 0, 4, 3],
       [3, 0, 1, 5, 2],
-    ][i % 4];
+      [0, 1, 2, 5, 4],
+    ][i % 5];
     return q(
       `For an angle θ, ${given(p, first)} and ${given(p, second)}. Use reciprocal and quotient identities to find the exact values. ${FRACTION_NOTE}`,
       [a, b, c].map((k): Field => [TRIG[k], trigValue(p, k)]),
       "First use a reciprocal identity or a quotient identity that contains only one unknown function.",
+    );
+  },
+);
+
+// ---------- simplification with reciprocal and quotient identities (split from 730) ----------
+
+const simplifyByIdentity = rotate(
+  (i) => {
+    const [text, result] = at(PRODUCTS, i);
+    const p = signedPoints[i];
+    const other = [4, 5, 3][i % 3] === result ? 2 : [4, 5, 3][i % 3];
+    return q(
+      `Simplify ${text} to one trigonometric function. All the functions are defined at θ. Then use ${given(p, 0)} and ${given(p, 1)} to find the exact values. ${FRACTION_NOTE}`,
+      [
+        pick(`${text} is equal to`, TRIG[result], TRIG),
+        [`Value of ${text}`, trigValue(p, result)],
+        [`Value of ${TRIG[other]}`, trigValue(p, other)],
+      ],
+      "Write each function with sin θ and cos θ. Then cancel the common factors.",
     );
   },
   (i) => {
@@ -875,7 +903,7 @@ const reciprocal = rotate(
         r,
         sineCosine(b, a),
         ...[1, 2, 3, 4, 5, 6].map((k) => {
-          const [, u, v] = POWER_SIDES[(i + k) % 15];
+          const [, u, v] = POWER_SIDES[(i + k) % POWER_SIDES.length];
           return sineCosine(u, v);
         }),
       ]),
@@ -927,35 +955,7 @@ const pythagorean = rotate(
     );
   },
   (i) => {
-    // a·(first) + b·(second), with first + second = 1 or first − second = 1.
-    const a = [5, 3, 7, 2, 6, 9, 4, 8][i % 8];
-    const b = [2, 8, 4, 9, 1, 5, 7][i % 7];
-    const k = i % 3;
-    const text = [
-      trigSum([a, "sin²θ"], [b, "cos²θ"]),
-      trigSum([a, "sec²θ"], [b, "tan²θ"]),
-      trigSum([a, "csc²θ"], [b, "cot²θ"]),
-    ][k];
-    const m = 2 + ((i * 5) % 9);
-    const n = [3, -4, 6, 0, -7, 5, 1][(i * 2) % 7];
-    const tail = n ? ` ${n < 0 ? "−" : "+"} ${Math.abs(n)}` : "";
-    const [constant, value] = [
-      [trigSum([m, "sec²θ"], [-m, "tan²θ"]) + tail, m + n],
-      [trigSum([m, "cos²θ"], [m, "sin²θ"]) + tail, m + n],
-      [trigSum([m, "cot²θ"], [-m, "csc²θ"]) + tail, n - m],
-    ][(k + Math.floor(i / 3)) % 3] as [string, number];
-    return q(
-      `Part 1: Write ${text} as A + B ${["cos²θ", "tan²θ", "cot²θ"][k]}. Part 2: The expression ${constant} is equal to one number where it is defined. Find this number.`,
-      [
-        ["Part 1: A", a],
-        ["Part 1: B", k ? a + b : b - a],
-        ["Part 2: the number", value],
-      ],
-      "In each part, find the Pythagorean identity with the same two functions. Replace one square.",
-    );
-  },
-  (i) => {
-    const k = 2 + ((i * 3) % 8);
+    const k = 2 + ((i * 3 + Math.floor(i / 24)) % 8);
     const byCos = i % 2 === 0;
     const [x, y] = [at(acutePoints, i + 3).x, at(acutePoints, i + 3).y];
     const start = i % 4 < 2 ? 1 : 0;
@@ -974,24 +974,6 @@ const pythagorean = rotate(
         ],
       ],
       "Write each quotient as the square of one function. Use the quotient identity and the reciprocal identity.",
-    );
-  },
-  (i) => {
-    // p sin²θ + r cos θ = s becomes an equation in cos θ, or the same with the functions exchanged.
-    const p = [2, 4, 3, 5, 6, 2, 8, 1, 3, 7, 2, 4, 9, 5, 6][i];
-    const r = [3, -1, 5, 2, -7, -5, 6, 4, -2, 3, 1, 9, -4, -8, 5][i];
-    const s = [3, 5, 1, 4, 3, -1, 9, 2, 3, 5, 1, -3, 4, 2, 7][i];
-    const toCos = i % 2 === 0;
-    const [square, other] = toCos ? ["sin²θ", "cos θ"] : ["cos²θ", "sin θ"];
-    const left = trigSum([p, square], [r, other]);
-    return q(
-      `To solve ${left} = ${num(s)}, use a Pythagorean identity to get only one function. Write the equation as A ${toCos ? "cos²θ" : "sin²θ"} + B ${other} + C = 0, with A > 0. Find A, B and C.`,
-      [
-        ["A", p],
-        ["B", -r],
-        ["C", s - p],
-      ],
-      `Replace ${square} with an expression that contains the square of the other function. Then put all the terms on one side.`,
     );
   },
 );
@@ -1062,17 +1044,7 @@ const missingValues = rotate(
     );
   },
   (i) => {
-    const [text, result] = at(SIMPLIFY, i);
-    const k = [2, 3, 5, 4, 6, 7, 2, 9, 3][i % 9];
-    const m = [3, 2, 4, 5, 2][i % 5];
-    return q(
-      `Simplify ${text(k * m, m)} for each angle where it is defined. Write the result as N times the square of one trigonometric function.`,
-      [["N", k], pick("Square of one function", SQUARES[result], SQUARES)],
-      "Take out the common number. Use a Pythagorean identity to replace the sum or difference with one square. Then use sine and cosine.",
-    );
-  },
-  (i) => {
-    const [a, c] = smallSines[i];
+    const [a, c] = at(smallSines, i);
     const giveSin = i % 2 === 0;
     const [quadrant, sx, sy, range] =
       QUADRANTS[(giveSin ? [3, 1, 3, 2] : [1, 2, 1, 3])[Math.floor(i / 2) % 4]];
@@ -1089,6 +1061,67 @@ const missingValues = rotate(
         ["N", c * c - a * a],
       ],
       "Substitute the given value in sin²θ + cos²θ = 1. Then use the quadrant to choose the sign.",
+    );
+  },
+);
+
+// ---------- rewriting with the Pythagorean identities (split from 731 and 732) ----------
+
+const rewritePythagorean = rotate(
+  (i) => {
+    // a·(first) + b·(second), with first + second = 1 or first − second = 1.
+    const a = [5, 3, 7, 2, 6, 9, 4, 8][i % 8];
+    const b = [2, 8, 4, 9, 1, 5, 7][i % 7];
+    const k = i % 3;
+    const text = [
+      trigSum([a, "sin²θ"], [b, "cos²θ"]),
+      trigSum([a, "sec²θ"], [b, "tan²θ"]),
+      trigSum([a, "csc²θ"], [b, "cot²θ"]),
+    ][k];
+    const m = 2 + ((i * 5) % 9);
+    const n = [3, -4, 6, 0, -7, 5, 1][(i * 2) % 7];
+    const tail = n ? ` ${n < 0 ? "−" : "+"} ${Math.abs(n)}` : "";
+    const [constant, value] = [
+      [trigSum([m, "sec²θ"], [-m, "tan²θ"]) + tail, m + n],
+      [trigSum([m, "cos²θ"], [m, "sin²θ"]) + tail, m + n],
+      [trigSum([m, "cot²θ"], [-m, "csc²θ"]) + tail, n - m],
+    ][(k + Math.floor(i / 3)) % 3] as [string, number];
+    return q(
+      `Part 1: Write ${text} as A + B ${["cos²θ", "tan²θ", "cot²θ"][k]}. Part 2: The expression ${constant} is equal to one number where it is defined. Find this number.`,
+      [
+        ["Part 1: A", a],
+        ["Part 1: B", k ? a + b : b - a],
+        ["Part 2: the number", value],
+      ],
+      "In each part, find the Pythagorean identity with the same two functions. Replace one square.",
+    );
+  },
+  (i) => {
+    const [text, result] = at(SIMPLIFY, i);
+    const k = [2, 3, 5, 4, 6, 7, 2, 9, 3][i % 9];
+    const m = [3, 2, 4, 5, 2][i % 5];
+    return q(
+      `Simplify ${text(k * m, m)} for each angle where it is defined. Write the result as N times the square of one trigonometric function.`,
+      [["N", k], pick("Square of one function", SQUARES[result], SQUARES)],
+      "Take out the common number. Use a Pythagorean identity to replace the sum or difference with one square. Then use sine and cosine.",
+    );
+  },
+  (i) => {
+    // p sin²θ + r cos θ = s becomes an equation in cos θ, or the same with the functions exchanged.
+    const p = [2, 4, 3, 5, 6, 2, 8, 1, 3, 7, 2, 4, 9, 5, 6][i];
+    const r = [3, -1, 5, 2, -7, -5, 6, 4, -2, 3, 1, 9, -4, -8, 5][i];
+    const s = [3, 5, 1, 4, 3, -1, 9, 2, 3, 5, 1, -3, 4, 2, 7][i];
+    const toCos = i % 2 === 0;
+    const [square, other] = toCos ? ["sin²θ", "cos θ"] : ["cos²θ", "sin θ"];
+    const left = trigSum([p, square], [r, other]);
+    return q(
+      `To solve ${left} = ${num(s)}, use a Pythagorean identity to get only one function. Write the equation as A ${toCos ? "cos²θ" : "sin²θ"} + B ${other} + C = 0, with A > 0. Find A, B and C.`,
+      [
+        ["A", p],
+        ["B", -r],
+        ["C", s - p],
+      ],
+      `Replace ${square} with an expression that contains the square of the other function. Then put all the terms on one side.`,
     );
   },
   (i) => {
@@ -1114,7 +1147,6 @@ const missingValues = rotate(
 // ---------- 734: sum and difference identities ----------
 
 const HALVES = ["−√3/2", "−√2/2", "−1/2", "1/2", "√2/2", "√3/2"];
-const DOUBLES = ["−√3", "−√2", "−1", "1", "√2", "√3"];
 const exact = (v: number) =>
   HALVES[
     [-Math.sqrt(3) / 2, -Math.SQRT1_2, -0.5, 0.5, Math.SQRT1_2, Math.sqrt(3) / 2].findIndex(
@@ -1131,7 +1163,7 @@ const supplied = (...angles: number[]) => {
   return list.length ? ` Use ${list.join(", and ")}.` : "";
 };
 const expansions = mixed(
-  pairs(pairs([30, 45, 60, 120, 135, 150], ["sin", "cos"] as const), ["+", "−"] as const),
+  pairs(pairs([30, 60, 120, 150], ["sin", "cos"] as const), ["+", "−"] as const),
   7,
 );
 const secondPoints = mixed(circlePoints, 17);
@@ -1208,25 +1240,22 @@ const sumIdentities = rotate(
   },
   (i) => {
     const [[d, f], op] = expansions[i];
+    const p = signedPoints[i + 20];
     const o = op === "+" ? 1 : -1;
-    // f(d + θ) = A sin θ + B cos θ
-    const [A, B] = f === "sin" ? [cosOf(d), sinOf(d)] : [-sinOf(d), cosOf(d)];
-    const useSum = i % 2 === 0;
-    const double = 2 * (useSum ? B : A);
-    const index = HALVES.indexOf(exact(double / 2));
+    // f(d ± θ) = [first · f(d) ± second · g(d)] / r. One of f(d) and g(d) is ±1/2 and the other is ±√3/2.
+    const [first, second] = f === "sin" ? [p.x, o * p.y] : [p.x, -o * p.y];
+    const [one, two] = f === "sin" ? [sinOf(d), cosOf(d)] : [cosOf(d), sinOf(d)];
+    const plain = Math.abs(Math.abs(one) - 0.5) < 1e-9;
+    const [P, Q] = plain
+      ? [first * Math.sign(one), second * Math.sign(two)]
+      : [second * Math.sign(two), first * Math.sign(one)];
     return q(
-      `Use sum and difference identities to simplify ${f}(${d}° + θ) ${useSum ? "+" : "−"} ${f}(${d}° − θ).${supplied(d)} First write ${f}(${d}° ${op} θ) as A sin θ + B cos θ. Then write the complete expression as K sin θ or K cos θ.`,
+      `For an angle θ, sin θ = ${ratio(p.y, p.r)} and cos θ = ${ratio(p.x, p.r)}. Use a sum or difference identity to find the exact value of ${f}(${d}° ${op} θ).${supplied(d)} Write the value as (P + Q√3)/${2 * p.r}, where P and Q are integers. P or Q can be negative.`,
       [
-        pick("A", exact(o * A), HALVES),
-        pick("B", exact(B), HALVES),
-        pick("The complete expression contains only", useSum ? "cos θ" : "sin θ", [
-          "sin θ",
-          "cos θ",
-          "tan θ",
-        ]),
-        pick("K", DOUBLES[index], DOUBLES),
+        ["P", P],
+        ["Q", Q],
       ],
-      `Expand each function with its identity. Replace sin ${d}° and cos ${d}° with exact values. Then combine like terms.`,
+      `Write the identity first. Replace sin ${d}° and cos ${d}° with exact values. Then write the two products over the denominator ${2 * p.r}.`,
     );
   },
 );
@@ -1451,37 +1480,45 @@ const doubleAngles = rotate(
     const k = [4, 3, 5, 6, 2, 7, 10, 9][i % 8];
     const m = [1, 3, 2, 5, 4][i % 5];
     const x = m === 1 ? "θ" : `(${m}θ)`;
+    const space = m === 1 ? " θ" : x;
+    const p = doublePoints[i + 30];
+    const double = [(2 * p.x * p.y) / p.r ** 2, (p.x ** 2 - p.y ** 2) / p.r ** 2];
     const [text, f, factorOut] = (
       [
-        [`${2 * k} sin${m === 1 ? " θ" : x} cos${m === 1 ? " θ" : x}`, "sin(kθ)", k],
+        [`${2 * k} sin${space} cos${space}`, "sin(kθ)", k],
         [`${2 * k} cos²${x} − ${k}`, "cos(kθ)", k],
         [`${k} − ${2 * k} sin²${x}`, "cos(kθ)", k],
         [`${k} cos²${x} − ${k} sin²${x}`, "cos(kθ)", k],
-        [`${2 * k} tan${m === 1 ? " θ" : x}/(1 − tan²${x})`, "tan(kθ)", k],
-        [`${k} sin${m === 1 ? " θ" : x} cos${m === 1 ? " θ" : x}`, "sin(kθ)", k / 2],
+        [`${2 * k} tan${space}/(1 − tan²${x})`, "tan(kθ)", k],
+        [`${k} sin${space} cos${space}`, "sin(kθ)", k / 2],
       ] as [string, string, number][]
     )[i % 6];
     return q(
-      `Use a double-angle identity to write ${text} as A times one function of kθ, with k > 0. ${FRACTION_NOTE}`,
-      [["A", factorOut], pick("Function", f, ["sin(kθ)", "cos(kθ)", "tan(kθ)"]), ["k", 2 * m]],
+      `Use a double-angle identity to write ${text} as A times one function of kθ, with k > 0. Then use sin${space} = ${ratio(p.y, p.r)} and cos${space} = ${ratio(p.x, p.r)} to find the value of the expression. ${FRACTION_NOTE}`,
+      [
+        ["A", factorOut],
+        pick("Function", f, ["sin(kθ)", "cos(kθ)", "tan(kθ)"]),
+        ["k", 2 * m],
+        [
+          "Value of the expression",
+          factorOut *
+            { "sin(kθ)": double[0], "cos(kθ)": double[1], "tan(kθ)": double[0] / double[1] }[f]!,
+        ],
+      ],
       "Take out a common number so that the other factor is one side of a double-angle identity. The new angle is two times the old angle.",
     );
   },
   (i) => {
-    const p = [1, 2, 1, 3, 1, 2, 4, 1, 3, 2, 1, 5][i];
-    const r = [3, -1, -5, 2, 1, 7, -3, -2, 8, 5, 6, -4][i];
-    const s = [1, 0, 2, -3, 0, 5, 1, -1, 4, 3, -4, 2][i];
-    const toCos = i % 2 === 0;
-    const other = toCos ? "cos θ" : "sin θ";
-    const left = trigSum([p, "cos 2θ"], [r, other]);
+    const p = doublePoints[i + 15];
     return q(
-      `To solve ${left} = ${num(s)}, use a double-angle identity to get only ${other}. Write the equation as A ${toCos ? "cos²θ" : "sin²θ"} + B ${other} + C = 0, with A > 0. Find A, B and C.`,
+      `Given ${given(p, 2 + (i % 2))} and ${p.range}, find sin θ and cos θ. Then use double-angle identities to find the other values. Give exact values. ${FRACTION_NOTE}`,
       [
-        ["A", 2 * p],
-        ["B", toCos ? r : -r],
-        ["C", toCos ? -p - s : s - p],
+        ["sin θ", p.y / p.r],
+        ["cos θ", p.x / p.r],
+        ["sin 2θ", (2 * p.x * p.y) / p.r ** 2],
+        ["cos 2θ", (p.x ** 2 - p.y ** 2) / p.r ** 2],
       ],
-      "Choose the form of cos 2θ that contains only the function in the other term. Then put all the terms on one side.",
+      "Use a Pythagorean identity to find sec θ or csc θ. The interval gives the signs of sin θ and cos θ. Then use the double-angle identities.",
     );
   },
 );
@@ -2190,6 +2227,13 @@ const FACTORS = [
   [5, -4],
   [2, 7],
 ];
+/** Names for a complete list of zeros from least to greatest. */
+const ZERO_ORDER: Record<number, string[]> = {
+  2: ["Smallest", "Largest"],
+  3: ["Smallest", "Middle", "Largest"],
+  4: ["Smallest", "Second", "Third", "Largest"],
+  5: ["Smallest", "Second", "Third", "Fourth", "Largest"],
+};
 const WHOLE = [4, -3, 6, -5, 1, -8, 3, 7, -2];
 
 const realZeros = rotate(
@@ -2213,9 +2257,7 @@ const realZeros = rotate(
       `Find all the different real zeros of f(x) = ${i % 2 ? "x" : ""}${factor(p, r)}${sup(m)}${factor(1, s)}${sup(n)}(${last}). Check each factor. ${FRACTION_NOTE}`,
       [
         [`Number of real zeros of the factor ${last}`, real ? 2 : 0],
-        ["Number of different real zeros of f", zeros.length],
-        ["Smallest real zero", zeros[0]],
-        ["Largest real zero", zeros[zeros.length - 1]],
+        ...zeros.map((z, j): Field => [`${ZERO_ORDER[zeros.length][j]} real zero of f`, z]),
       ],
       "A product is 0 only when one of its factors is 0. Set each factor equal to 0. A real square cannot be negative.",
     );
@@ -2498,8 +2540,10 @@ export const b11: SkillQuestions[] = [
   entry("use-the-quadratic-formula-to-solve-equations", byFormula),
   entry("find-compositions-of-functions", composition),
   entry("apply-reciprocal-and-quotient-identities-to-simplify-and-eva", reciprocal),
+  entry("simplify-expressions-with-reciprocal-and-quotient-identities", simplifyByIdentity),
   entry("apply-sin-cos-1-and-its-pythagorean-variants", pythagorean),
   entry("use-pythagorean-identities-to-find-missing-trig-values-and-s", missingValues),
+  entry("rewrite-expressions-with-the-pythagorean-identities", rewritePythagorean),
   entry("apply-sum-and-difference-identities-for-sine-cosine-and-tang", sumIdentities),
   entry("evaluate-angle-sums-and-differences", angleSums),
   entry("apply-double-angle-identities-for-sine-cosine-all-three-form", doubleAngles),

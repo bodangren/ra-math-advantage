@@ -477,6 +477,7 @@ const polynomialGraphs = rotate(
       `Sketch f(x) = ${lead(a)}${[s, r, t].map(inside).join("")}. Use the intercepts and the ends. Then find where the graph is above the x-axis.`,
       [
         ["Smallest zero", r],
+        ["Middle zero", s],
         ["Largest zero", t],
         [`f(${num(t + 1)})`, value(fromRoots(a, r, s, t), t + 1)],
         pick(
@@ -538,6 +539,12 @@ const FALLS = [
   "For all real numbers",
   "The function never decreases",
 ];
+const SYMMETRIES = [
+  "Symmetric in the vertical axis",
+  "Symmetric about the origin",
+  "Symmetric in the horizontal axis",
+  "No symmetry",
+];
 const powerModels: [string, string, string, number, number[], string][] = [
   ["The volume of a cone-shaped drill bit", "V", "r", 3, [0.6, 0.2, 1.1], "cubic centimeters"],
   ["The stopping distance of a cart", "d", "v", 2, [0.4, 0.3, 0.7], "meters"],
@@ -598,13 +605,14 @@ const powerFunctions = rotate(
     const input = y === "P" ? "wind speed" : source;
     const measure = input.endsWith("speed") ? "meters for each second" : "centimeters";
     return q(
-      `${thing} is modeled by ${y} = ${num(a)}${pow(x, n)}, with ${y} in ${unit}. The variable ${x} is the ${input} in ${measure}. Find two points for the graph. Then compare them.`,
+      `${thing} is modeled by ${y} = ${num(a)}${pow(x, n)}, with ${y} in ${unit}. The variable ${x} is the ${input} in ${measure}. Find two points for the graph and compare them. Then think of the full graph of the same rule for all real numbers ${x}.`,
       [
         [`${y} for ${x} = ${c}`, tidy(a * c ** n)],
         [`${y} for ${x} = ${c * times}`, tidy(a * (c * times) ** n)],
         [`When ${x} is multiplied by ${times}, ${y} is multiplied by this number`, times ** n],
+        pick("Symmetry of the full graph", SYMMETRIES, SYMMETRIES[n % 2]),
       ],
-      "Calculate the power before you multiply. Then divide the second result by the first result.",
+      "Calculate the power before you multiply. Divide the second result by the first result. For the full graph, compare the outputs of 1 and −1.",
     );
   },
 );
@@ -1671,12 +1679,14 @@ const solveByGraphing = rotate(
             [-p[3], 0],
           ];
     return q(
-      `Solve ${poly(left)} = ${poly(right)} by graphing. Use a related function and its x-intercepts. Give the number of real solutions, the smallest one and the largest one.`,
-      [
-        ["Number of real solutions", z.length],
-        ["Smallest solution, to the nearest hundredth", round(z[0]) + 0],
-        ["Largest solution, to the nearest hundredth", round(z[z.length - 1]) + 0],
-      ],
+      `Solve ${poly(left)} = ${poly(right)} by graphing. Use a related function and its x-intercepts. ${four ? "Give all four real solutions in increasing order." : "Give the number of real solutions, the smallest one and the largest one."}`,
+      four
+        ? z.map((r, k): Field => [`Solution ${k + 1}, to the nearest hundredth`, round(r) + 0])
+        : [
+            ["Number of real solutions", z.length],
+            ["Smallest solution, to the nearest hundredth", round(z[0]) + 0],
+            ["Largest solution, to the nearest hundredth", round(z[1]) + 0],
+          ],
       "Write the equation with 0 on one side. Use a window that shows all the turning points of the graph.",
     );
   },
@@ -1845,7 +1855,7 @@ const largerSets = chosen([
   [5, 6, 7, 9],
 ]);
 const nested = chosen([
-  [2, 3, 4],
+  [2, 3, 4, 5],
   [2, 3, 4, 5, 6, 7],
 ]);
 const realAndNot = chosen([[1, 2, 3], [-7, -5, -3, -2, 2, 4, 6], span(1, 6)]);
@@ -1879,6 +1889,38 @@ const byFactoring = rotate(
     );
   },
   (i) => {
+    const [k, m, n] = at(realAndNot, i);
+    return q(
+      `Solve ${poly(product([k, k * m], [1, 0, n * n]))} = 0 over the complex numbers. Factor by grouping. One solution is real. The other two solutions are bi and −bi with b > 0.`,
+      [
+        ["Real solution", -m],
+        ["Value of b", n],
+      ],
+      "Take a common factor from each group. Then set each factor equal to 0. Use i² = −1 for the quadratic factor.",
+    );
+  },
+);
+
+// ---------- equations with a sum or a difference of cubes ----------
+
+const cubeRoots = chosen([[-10, -9, -8, -7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7, 8, 9, 10]]);
+const byCubes = rotate(
+  (i) => {
+    const [a, size] = at(cubeBases, i + 5);
+    const b = signOf(i) * size;
+    return q(
+      `Solve ${sum([a ** 3, "x³"], [b ** 3, ""])} = 0. Factor the left side as (${sum([a, "x"], [b, ""])})(Ax² + Bx + C). Then use the discriminant of the quadratic factor to find all the real solutions. ${FRACTION}`,
+      [
+        ["Value of A", a * a],
+        ["Value of B", -a * b],
+        ["Value of C", b * b],
+        ["Discriminant of the quadratic factor", -3 * a * a * b * b],
+        ["Real solution of the equation", -b / a],
+      ],
+      "Use the pattern for a sum or a difference of cubes. A quadratic factor with a negative discriminant gives no real solution.",
+    );
+  },
+  (i) => {
     const [m, x] = at(nested, i);
     const cube = i % 2 === 0;
     const s = cube ? x : -x;
@@ -1897,14 +1939,16 @@ const byFactoring = rotate(
     );
   },
   (i) => {
-    const [k, m, n] = at(realAndNot, i);
+    const [c] = at(cubeRoots, i);
+    const k = 1 + (i % 4);
     return q(
-      `Solve ${poly(product([k, k * m], [1, 0, n * n]))} = 0 over the complex numbers. Factor by grouping. One solution is real. The other two solutions are bi and −bi with b > 0.`,
+      `Solve ${sum([k, "x³"], [-k * c ** 3, ""])} = 0 over the complex numbers. Use a pattern for cubes to factor the left side. One solution is real. The other two solutions are p ± qi√3 with q > 0. ${FRACTION}`,
       [
-        ["Real solution", -m],
-        ["Value of b", n],
+        ["Real solution", c],
+        ["Value of p", -c / 2],
+        ["Value of q", Math.abs(c) / 2],
       ],
-      "Take a common factor from each group. Then set each factor equal to 0. Use i² = −1 for the quadratic factor.",
+      "Set each factor equal to 0. Use the Quadratic Formula for the quadratic factor. Write the square root of the negative number with i.",
     );
   },
 );
@@ -1921,7 +1965,12 @@ const leadRows = chosen(
     [1, 3, 5, 4, 9],
   ],
   (a, b, c, d) =>
-    gcd(a, b) === 1 && gcd(c, d) === 1 && a * c > 1 && b / a < d / c && clear(Math.sqrt(d / c), 2),
+    gcd(a, b) === 1 &&
+    gcd(c, d) === 1 &&
+    a * c > 1 &&
+    b / a < d / c &&
+    clear(Math.sqrt(d / c), 2) &&
+    (b < 0 || clear(Math.sqrt(b / a), 2)),
 );
 const cubePairs = chosen([[-4, -3, -2, -1, 1, 2, 3], span(1, 5)], (r, s) => r < s && r + s !== 0);
 
@@ -1954,12 +2003,16 @@ const quadraticForm = rotate(
   (i) => {
     const [a, b, c, d] = at(leadRows, i);
     const [low, high] = [b / a, d / c];
+    const roots = [low, high]
+      .filter((u) => u > 0)
+      .flatMap((u) => [-Math.sqrt(u), Math.sqrt(u)])
+      .sort((x, y) => x - y);
     return q(
-      `Solve ${poly([a * c, 0, -(a * d + b * c), 0, b * d])} = 0. Write the equation in quadratic form and factor it. Find the two values of x². Then find the largest real solution x. ${FRACTION}`,
+      `Solve ${poly([a * c, 0, -(a * d + b * c), 0, b * d])} = 0. Write the equation in quadratic form and factor it. Find the two values of x². Then give ${roots.length === 4 ? "all four" : "the two"} real solutions in increasing order. ${FRACTION}`,
       [
         ["Smaller value of x²", low],
         ["Larger value of x²", high],
-        ["Largest real solution x, to the nearest hundredth", round(Math.sqrt(high))],
+        ...roots.map((x, k): Field => [`Solution ${k + 1}, to the nearest hundredth`, round(x)]),
       ],
       "Let u = x². Factor the quadratic in u with its leading coefficient. A value of u can be a fraction or a negative number.",
     );
@@ -2310,6 +2363,7 @@ export const b53: SkillQuestions[] = [
   skill("solve-polynomial-equations-by-graphing", solveByGraphing),
   skill("factor-sums-and-differences-of-cubes", cubes),
   skill("solve-polynomial-equations-by-factoring-using-the-zero-produ", byFactoring),
+  skill("solve-equations-with-a-sum-or-difference-of-cubes", byCubes),
   skill("solve-polynomial-equations-by-writing-them-in-quadratic-form", quadraticForm),
   skill("write-a-polynomial-in-quadratic-form", writeForm),
   skill("prove-polynomial-identities-and-use-them-to-describe-numeric", identities),

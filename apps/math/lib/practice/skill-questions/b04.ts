@@ -1364,70 +1364,112 @@ const FACTORS: [number, number][] = [
   [5, 2],
 ];
 
-const oneStepEquations = rotate(
+/** A student does the operation again. This is not the inverse operation. */
+const oneStepCheck = (
+  left: string,
+  right: number,
+  wrong: number,
+  value: number,
+  x: number,
+  hint: string,
+) =>
+  q(
+    `A student solves ${left} = ${num(right)} and gets y = ${num(wrong)}. Substitute this number in the left side. Compare the result with ${num(right)}. Then find the correct solution.`,
+    [
+      [`Value of the left side for y = ${num(wrong)}`, value],
+      ["Correct solution", x],
+    ],
+    `A solution makes the two sides equal. ${hint}`,
+  );
+
+const multiplyOrDivide = rotate(
   (i) => {
     const v = at(LETTERS, i);
-    const [x, a] = [(i % 3 === 0 ? 1 : -1) * pick(i, 5, 13, 4), pick(i, 7, 15, 8)];
     const [k, y] = [-pick(i, 5, 8, 3), (i % 2 ? 1 : -1) * pick(i, 7, 9, 3)];
-    const minus = i % 2 === 0;
-    const left = lin([1, v], [minus ? -a : a, ""]);
+    const [d, n] = [pick(i, 5, 11, 3), (i % 3 === 1 ? 1 : -1) * pick(i, 7, 8, 5)];
+    const right = i % 2 === 1;
     return oneStep(
-      [`${left} = ${num(minus ? x - a : x + a)}`, x],
-      [`${lin([k, "t"])} = ${num(k * y)}`, y],
-      i % 3 === 2 ? [2, 3] : [1, minus ? 0 : 1],
+      [`${lin([k, v])} = ${num(k * y)}`, y],
+      [right ? `c/${d} = ${num(n)}` : `${num(n)} = c/${d}`, n * d],
+      i % 3 === 2 ? [1, 3] : [2, 2],
       "Find the operation on the variable. Do the inverse operation on both sides.",
     );
   },
   (i) => {
-    const [a, x] = [100 + 7 * pick(i, 5, 17, 3), -10 * pick(i, 3, 11, 12) - pick(i, 7, 9, 1)];
-    const [d, y] = [pick(i, 5, 11, 3), (i % 3 === 1 ? 1 : -1) * pick(i, 7, 8, 5)];
-    const v = at(LETTERS, i + 5);
-    const right = i % 2 === 1;
+    const [top, bottom] = at(FACTORS, i);
+    const [m, s] = [pick(i, 5, 7, 2), i % 3 === 0 ? -1 : 1];
+    const [d, n] = [pick(i, 3, 7, 3), pick(i, 5, 8, 2)];
+    const t = i % 2 ? -1 : 1;
     return oneStep(
-      [right ? `${num(x + a)} = ${a} + ${v}` : `${v} + ${a} = ${num(x + a)}`, x],
-      [right ? `c/${d} = ${num(y)}` : `${num(y)} = c/${d}`, y * d],
-      [2, 2],
-      "In part 1, a number is added to the variable. In part 2, the variable is divided by a number. Undo each operation.",
+      [`(${top}/${bottom})x = ${num(s * top * m)}`, s * bottom * m],
+      [`−k/${d} = ${num(t * n)}`, -t * n * d],
+      null,
+      "In part 1, multiply both sides by the reciprocal of the fraction. In part 2, keep the negative sign when you undo the division.",
+    );
+  },
+  (i) => {
+    const [a, x] = [pick(i, 5, 7, 3), (i % 2 ? 1 : -1) * pick(i, 7, 9, 2)];
+    return i % 3
+      ? oneStepCheck(`${a}y`, a * x, a * a * x, a ** 3 * x, x, "Undo the multiplication.")
+      : oneStepCheck(`y/${a}`, x, x, x / a, a * x, `Undo the division. ${FRACTION_NOTE}`);
+  },
+  (i) => {
+    const [a, x] = [pick(i, 5, 9, 2) / 10, (i % 3 ? 1 : -1) * pick(i, 7, 11, 4)];
+    const [d, n] = [-pick(i, 7, 9, 2), (i % 2 ? 1 : -1) * pick(i, 5, 7, 4)];
+    return oneStep(
+      [`${a}w = ${num(round(a * x, 1))}`, x],
+      [`${num(n)} = z ÷ (${num(d)})`, n * d],
+      null,
+      "In part 1, divide both sides by the decimal number. In part 2, multiply both sides by the negative number.",
+    );
+  },
+);
+
+const addOrSubtract = rotate(
+  (i) => {
+    const v = at(LETTERS, i);
+    const [x, a] = [(i % 3 === 0 ? 1 : -1) * pick(i, 5, 13, 4), pick(i, 7, 15, 8)];
+    const [b, y] = [100 + 7 * pick(i, 5, 17, 3), -10 * pick(i, 3, 11, 12) - pick(i, 7, 9, 1)];
+    const minus = i % 2 === 0;
+    return oneStep(
+      [`${lin([1, v], [minus ? -a : a, ""])} = ${num(minus ? x - a : x + a)}`, x],
+      [i % 4 < 2 ? `${num(y + b)} = ${b} + h` : `h + ${b} = ${num(y + b)}`, y],
+      i % 3 === 2 ? [2, 1] : [1, minus ? 0 : 1],
+      "Find the operation on the variable. Do the inverse operation on both sides.",
     );
   },
   (i) => {
     const [a, b, c, d] = at(ADD, i);
-    const minus = i % 2 === 1;
-    const [top, bottom] = at(FACTORS, i);
-    const [m, s] = [pick(i, 5, 7, 2), i % 3 === 0 ? -1 : 1];
+    const minus = (i + Math.floor(i / 12)) % 2 === 1;
+    const [e, x] = [pick(i, 7, 17, 9), pick(i, 5, 19, 6) * (i % 3 === 1 ? -1 : 1)];
     return oneStep(
       [`w ${minus ? "−" : "+"} ${a}/${b} = ${c}/${d}`, minus ? c / d + a / b : c / d - a / b],
-      [`(${top}/${bottom})x = ${num(s * top * m)}`, s * bottom * m],
+      [`${e} − (−f) = ${num(e + x)}`, x],
       null,
-      "In part 1, use a common denominator. In part 2, multiply both sides by the reciprocal of the fraction.",
+      "In part 1, use a common denominator. In part 2, write the subtraction of a negative as an addition.",
       `Give exact answers. ${FRACTION_NOTE}`,
     );
   },
   (i) => {
-    const [a, x] = [pick(i, 7, 17, 9), pick(i, 5, 19, 6) * (i % 3 === 1 ? -1 : 1)];
-    const [d, n] = [pick(i, 3, 7, 3), pick(i, 5, 8, 2)];
-    const s = i % 2 ? -1 : 1;
-    return oneStep(
-      [`${a} − (−f) = ${num(a + x)}`, x],
-      [`−k/${d} = ${num(s * n)}`, -s * n * d],
-      i % 2 ? [1, 1] : [2, 2],
-      "In part 1, write the subtraction of a negative as an addition. In part 2, keep the negative sign when you undo the division.",
+    const [x, a] = [(i % 2 ? 1 : -1) * pick(i, 5, 9, 3), pick(i, 7, 11, 6)];
+    const s = i % 3 ? 1 : -1;
+    return oneStepCheck(
+      `y ${s > 0 ? "+" : "−"} ${a}`,
+      x + s * a,
+      x + 2 * s * a,
+      x + 3 * s * a,
+      x,
+      `Undo the ${s > 0 ? "addition" : "subtraction"}.`,
     );
   },
   (i) => {
-    const [x, a] = [(i % 2 ? 1 : -1) * pick(i, 5, 9, 3), pick(i, 7, 11, 6)];
-    // The student adds the number again. This is not the inverse operation.
-    const guess = x + 2 * a;
-    const [top, bottom] = at(FACTORS, i + 3);
-    const m = pick(i, 5, 6, 2);
-    return q(
-      `Part 1: A student solves y + ${a} = ${num(x + a)} and gets y = ${num(guess)}. Substitute this number in the left side. Compare the result with ${num(x + a)}. Then find the correct solution. Part 2: Solve −(${top}/${bottom})x = ${num(-top * m)}.`,
-      [
-        [`Part 1: value of the left side for y = ${num(guess)}`, guess + a],
-        ["Part 1: correct solution", x],
-        ["Part 2: solution", bottom * m],
-      ],
-      "A solution makes the two sides equal. In part 1, undo the addition. In part 2, multiply both sides by the reciprocal.",
+    const [a, x] = [pick(i, 7, 19, 12) / 10, (i % 3 ? -1 : 1) * (pick(i, 5, 23, 11) / 10)];
+    const [b, y] = [pick(i, 5, 11, 14), pick(i, 3, 7, 2) * (i % 2 ? 1 : -1)];
+    return oneStep(
+      [`z + ${a} = ${num(round(x + a, 1))}`, x],
+      [`${num(y - b)} = −${b} + g`, y],
+      null,
+      "In part 1, subtract the decimal number from both sides. In part 2, find the number that you must add to both sides.",
     );
   },
 );
@@ -1531,7 +1573,7 @@ const literalForms: ((n: number, b: number) => [text: string, wrong: number])[] 
   (n, b) => [`(ax − ${b})/2 = ${num((n - b) / 2)}`, (n - b) / 2],
   (n, b) => [`${2 * n}/(ax) + ${b} = ${b + 2}`, 2 * n],
 ];
-const literalAnswer = (i: number) => {
+const literalAnswer = (i: number, label: string) => {
   const kind = i % literalForms.length;
   const b = pick(i, 7, 12, 3);
   // For the fourth form, n and b are different, and both are odd or both are even.
@@ -1541,7 +1583,7 @@ const literalAnswer = (i: number) => {
   const signed = kind < 3 && i % 2 ? -n : n;
   const [text, wrong] = literalForms[kind](signed, b);
   const field = wordChoice(
-    "Part 2: x",
+    label,
     `${num(signed)}/a`,
     [
       `${num(signed)}a`,
@@ -1554,7 +1596,16 @@ const literalAnswer = (i: number) => {
   );
   return [text, field] as const;
 };
-const literalAndDistributive = (seed: number) => {
+const literalSolve = (seed: number) => {
+  const [one, first] = literalAnswer(seed, "Part 1: x");
+  const [two, second] = literalAnswer(3 * seed + Math.floor(seed / 5) + 1, "Part 2: x");
+  return q(
+    `Solve each equation for x. The number a is not 0. Part 1: ${one}. Part 2: ${two}.`,
+    [first, second],
+    "Use the same steps as for an equation with one variable. Undo each operation in the opposite order. The letter a stays in the answer.",
+  );
+};
+const distributiveEquation = (seed: number) => {
   const i = Math.floor(seed / 5);
   const x = (seed % 2 ? -1 : 1) * pick(seed, 7, 9, 1);
   const [k, c, b] = [pick(seed, 5, 4, 2), pick(seed, 7, 8, 1), pick(seed, 5, 9, 3)];
@@ -1578,11 +1629,10 @@ const literalAndDistributive = (seed: number) => {
       "Multiply both terms by the fraction",
     ],
   ][seed % 5]();
-  const [literal, field] = literalAnswer(seed + i);
   return q(
-    `Part 1: Solve ${text}. Part 2: Solve ${literal} for x. The number a is not 0.`,
-    [["Part 1: x", x], field],
-    `In part 1, simplify the side with the parentheses. ${hint}. In part 2, use the same steps as for a number. The letter a stays in the answer.`,
+    `Solve ${text}.`,
+    [["x", x]],
+    `First simplify the side with the parentheses. ${hint}. Then undo each operation.`,
   );
 };
 
@@ -2033,31 +2083,25 @@ const factorChoice = (names: string, from: string, to: string, n: string, m: str
     `(${n} ${to})/(${m} ${from})`,
     `(${m} ${from})/(${n} ${to})`,
   );
-const interest = (i: number): [string, Field] => {
-  const [P, r, t] = [
-    100 * pick(i, 5, 7, 4),
-    at([0.05, 0.04, 0.03, 0.06, 0.02], i),
-    pick(i, 3, 5, 2),
-  ];
-  const I = round(P * r * t);
-  const rule =
-    "The formula I = Prt gives simple interest. P is the money saved, r is the yearly rate and t is the time in years.";
+/** A second rate with other units. */
+const secondRate = (i: number): [string, Field] => {
+  const n = pick(i, 3, 5, 2);
   return at<[string, Field]>(
     [
       [
-        `${rule} Leo saves ${dollars(P)} at a yearly rate of ${r}. He gets ${dollars(I)} of interest. Find t.`,
-        ["Part 2: t (years)", t],
+        `A pipe delivers ${50 * n} liters each minute. Find the rate in cubic meters per hour. Use 1 cubic meter = 1000 liters.`,
+        ["Part 2: rate (cubic meters per hour)", 3 * n],
       ],
       [
-        `${rule} Ana saves ${dollars(P)} for ${t} years. She gets ${dollars(I)} of interest. Find r as a decimal.`,
-        ["Part 2: r (decimal)", r],
+        `A worker earns $${12 * n} each hour. Find the rate in cents per minute.`,
+        ["Part 2: rate (cents per minute)", 20 * n],
       ],
       [
-        `${rule} Sam gets ${dollars(I)} of interest in ${t} years at a yearly rate of ${r}. Find P.`,
-        ["Part 2: P (dollars)", P],
+        `A snail moves ${5 * n} millimeters each second. Find its speed in meters per hour. Use 1 m = 1000 mm.`,
+        ["Part 2: speed (meters per hour)", 18 * n],
       ],
     ],
-    i,
+    i + Math.floor(i / 3),
   );
 };
 
@@ -2084,11 +2128,11 @@ const conversions = rotate(
         ],
       ] as [string, string, number][]
     )[kind];
-    const [formula, field] = interest(i);
+    const [second, field] = secondRate(i);
     return q(
-      `Part 1: ${text} Part 2: ${formula}`,
+      `Part 1: ${text} Part 2: ${second}`,
       [[label, key], field],
-      "In part 1, multiply by conversion factors so that the old units cancel. In part 2, put the known values in the formula. Then solve for the unknown.",
+      "Write each conversion as a fraction. Multiply by conversion factors so that the old units cancel. Change the unit in the numerator and the unit in the denominator.",
     );
   },
   (i) => {
@@ -2682,8 +2726,10 @@ export const b04: SkillQuestions[] = (
     ["evaluate-absolute-value-expressions-by-substituting-given-va", absoluteValue],
     ["use-ratios-and-percentages-as-metrics-to-model-real-world-si", metrics],
     ["translate-verbal-sentences-and-real-world-situations-into-al", moved(wordsToEquations)],
-    ["solve-one-step-equations-involving-addition-subtraction-mult", oneStepEquations],
-    ["solve-literal-equations-for-a-specified-variable-and-solve-e", moved(literalAndDistributive)],
+    ["solve-one-step-equations-involving-addition-subtraction-mult", multiplyOrDivide],
+    ["solve-one-step-equations-by-addition-or-subtraction", addOrSubtract],
+    ["solve-literal-equations-for-a-specified-variable-and-solve-e", moved(literalSolve)],
+    ["solve-multi-step-equations-with-the-distributive-property", distributiveEquation],
     ["solve-multi-step-linear-equations-using-properties-of-equali", multiStep],
     ["solve-linear-equations-that-have-the-variable-on-both-sides", bothSides],
     ["solve-proportions-algebraically-including-those-with-variabl", proportions],

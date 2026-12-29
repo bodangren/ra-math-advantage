@@ -3,7 +3,11 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import type { Id } from "@/convex/_generated/dataModel";
 import type { MutationCtx } from "@/convex/_generated/server";
-import { deleteStudentHandler, exportStudentHandler } from "@/convex/studentData";
+import {
+  deleteStudentHandler,
+  exportRecordsHandler,
+  exportStudentHandler,
+} from "@/convex/studentData";
 
 const first = "first" as Id<"profiles">;
 const second = "second" as Id<"profiles">;
@@ -114,6 +118,14 @@ function fixture() {
           return chain;
         },
         take: async (n: number) => rows.slice(0, n),
+        paginate: async ({ cursor, numItems }: { cursor: string | null; numItems: number }) => {
+          const end = Number(cursor ?? 0) + numItems;
+          return {
+            page: rows.slice(end - numItems, end),
+            isDone: end >= rows.length,
+            continueCursor: String(end),
+          };
+        },
         unique: async () => {
           if (rows.length > 1) throw Error("duplicate");
           return rows[0] ?? null;
@@ -123,7 +135,10 @@ function fixture() {
     },
     async delete(table: string, id: string) {
       writes++;
-      data[table] = data[table].filter((row) => row._id !== id);
+      data[table].splice(
+        data[table].findIndex((row) => row._id === id),
+        1,
+      );
     },
     async patch(table: string, id: string, patch: object) {
       writes++;
@@ -205,15 +220,36 @@ describe("operator access to one student", () => {
     await expect(deleteStudentHandler(ctx, args)).rejects.toThrow();
     expect(writes()).toBe(0);
   });
-  it("rejects an oversized transaction without a partial export or delete", async () => {
-    const { ctx, data, writes } = fixture();
-    data.due_reviews = Array.from({ length: 30_200 }, (_, i) => ({
+  it("exports and deletes a student with more rows than one transaction permits", async () => {
+    const { ctx, data } = fixture();
+    const answer = (_: unknown, i: number) => ({
       _id: "row" + i,
-      userId: first,
-    }));
-    await expect(exportStudentHandler(ctx, { studentId: first })).rejects.toThrow();
-    await expect(deleteStudentHandler(ctx, args)).rejects.toThrow();
-    expect(writes()).toBe(0);
+      _creationTime: i,
+      studentId: first,
+    });
+    data.skill_answers.push(...Array.from({ length: 30_001 }, answer));
+    const { records, more } = await exportStudentHandler(ctx, { studentId: first });
+    expect(more).toEqual(["skill_answers"]);
+    expect(records.skill_answers).toBeUndefined();
+    const ids = new Set<unknown>();
+    let cursor: string | null = null;
+    do {
+      const page = await exportRecordsHandler(ctx, {
+        studentId: first,
+        table: "skill_answers",
+        cursor,
+      });
+      for (const row of page.rows) ids.add(row.recordId);
+      cursor = page.cursor;
+    } while (cursor !== null);
+    expect(ids.size).toBe(30_002);
+
+    expect(await deleteStudentHandler(ctx, args)).toBe("repeat");
+    // The student cannot sign in after the first call.
+    expect(data.auth_credentials.map((row) => row.profileId)).toEqual([second]);
+    expect(await deleteStudentHandler(ctx, args)).toBe("repeat");
+    expect(await deleteStudentHandler(ctx, args)).toBe("deleted");
+    expect(JSON.stringify(data)).not.toContain('"' + first + '"');
   });
 });
 
@@ -221,7 +257,8 @@ it("writes a private, exclusive export only for the requested ID and explicit de
   const file = "../../scripts/export-student.mjs";
   const { writeStudentExport } = await import(file);
   const { ctx } = fixture();
-  const result = await exportStudentHandler(ctx, { studentId: first });
+  const { more, ...result } = await exportStudentHandler(ctx, { studentId: first });
+  expect(more).toEqual([]);
   const run = vi.fn(() => JSON.stringify(result));
   const write = vi.fn();
   expect(() => writeStudentExport([first, "one.json"], run, write)).toThrow();
