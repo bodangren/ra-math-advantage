@@ -135,13 +135,56 @@ it.each(["im1", "im2"] as const)(
   },
 );
 
-it("updates changed questions in place and keeps the activity ID", async () => {
-  const { ctx, activity, tables } = await classroom("im1");
-  const current = structuredClone(tables);
-  activity.props = { ...(activity.props as object), prompt: "Earlier text" };
-  await seedModule(ctx, "im1", 1);
-  const updated = tables.activities.find((a) => a._id === activity._id)!;
-  expect(updated.props).toEqual(current.activities.find((a) => a._id === activity._id)!.props);
+it.each(["im1", "im2"] as const)(
+  "keeps a changed %s Independent prompt and its saved answers for review",
+  async (course) => {
+    const { ctx, activity, tables, submit } = await classroom(course);
+    await submit(["q3"]);
+    activity.props = { ...(activity.props as object), prompt: "Use the table on page 4." };
+    const before = structuredClone(tables);
+    expect(await seedModule(ctx, course, 1)).toEqual([
+      `Existing lesson does not match ${course}/${slug}. It was not updated.`,
+    ]);
+    expect(tables).toEqual(before);
+    await expect(submit([], { attempt: 2 })).rejects.toThrow("lesson_practice_changed");
+  },
+);
+
+it.each(["im1", "im2"] as const)(
+  "flags a %s Independent activity without a phase before changing the lesson",
+  async (course) => {
+    const { ctx, rows, activity, tables } = await classroom(course);
+    const link = rows("phase_sections").find(
+      (s) => (s.content as { activityId?: string }).activityId === activity._id,
+    )!;
+    const phase = rows("phase_versions").find((p) => p._id === link.phaseVersionId)!;
+    const checkpoint = rows("phase_versions").find(
+      (p) => p.lessonVersionId === phase.lessonVersionId && p.title === "Checkpoint",
+    )!;
+    tables.phase_sections = rows("phase_sections").filter((s) => s !== link);
+    tables.phase_versions = rows("phase_versions").filter((p) => p !== phase);
+    checkpoint.phaseNumber = phase.phaseNumber;
+    const before = structuredClone(tables);
+    expect(await seedModule(ctx, course, 1)).toEqual([
+      `Existing lesson does not match ${course}/${slug}. It was not updated.`,
+    ]);
+    expect(tables).toEqual(before);
+  },
+);
+
+it("does not attach an unrelated Independent activity to a new IM1 lesson", async () => {
+  const { ctx, rows } = fixture();
+  await seedMetadata(ctx, "im1");
+  rows("activities").push({
+    _id: "activities:0",
+    stableActivityId: "math.im1.lesson.1.1.independent",
+    props: { prompt: "Keep this work." },
+  });
+  expect(await seedModule(ctx, "im1", 1)).toEqual([
+    `Existing lesson does not match im1/${slug}. It was not updated.`,
+  ]);
+  expect(rows("lessons").some((l) => l.slug === slug)).toBe(false);
+  expect(rows("activities")[0].props).toEqual({ prompt: "Keep this work." });
 });
 
 it("grades, corrects and restores the work without a key in the first response", async () => {
