@@ -146,7 +146,7 @@ describe("ComprehensionQuiz", () => {
       expect(container.textContent).not.toContain("$");
       await user.click(screen.getByRole("button", { name: "Try again" }));
       expect(screen.queryByText(/Add the exponents/)).toBeNull();
-      expect(screen.getByText(/saved score will not change/)).toBeVisible();
+      expect(screen.getByText(/saved answers will not change/)).toBeVisible();
       const check = screen.getByRole("button", { name: "Check answers" });
       expect(check).toBeDisabled();
       await user.click(screen.getByRole("radio", { name: "$x^5$" }));

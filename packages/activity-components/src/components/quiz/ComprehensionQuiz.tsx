@@ -383,7 +383,7 @@ export function ComprehensionQuiz({
     return (
       <div className="space-y-8 p-4">
         <h2 className="text-xl font-bold">Comprehension Quiz</h2>
-        {practiceOnly && <p>Practice only. Your saved score will not change.</p>}
+        {practiceOnly && <p>Practice only. Your saved answers will not change.</p>}
         {/* Always-present polite live region for submit feedback (a11y) */}
         <div role="status" aria-live="polite">
           {state.saving ? "Saving answers…" : submitFeedback}
