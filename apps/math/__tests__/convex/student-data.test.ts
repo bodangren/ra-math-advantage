@@ -118,6 +118,9 @@ function fixture() {
           return chain;
         },
         take: async (n: number) => rows.slice(0, n),
+        async *[Symbol.asyncIterator]() {
+          yield* rows;
+        },
         paginate: async ({ cursor, numItems }: { cursor: string | null; numItems: number }) => {
           const end = Number(cursor ?? 0) + numItems;
           return {
