@@ -11,3 +11,9 @@ export type SkillQuestions = {
   id: string;
   make: (form: number) => ReturnType<typeof q>;
 };
+
+/** A list that is built at its first use, because the server loads all question files for each request. */
+export const later = <T>(make: () => T) => {
+  let value: T | undefined;
+  return () => (value ??= make());
+};
