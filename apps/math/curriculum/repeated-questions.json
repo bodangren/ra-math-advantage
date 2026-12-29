@@ -1,13 +1,30 @@
 {
   "math.us-hs.skill.add-and-subtract-complex-numbers": [
-    16
+    16,
+    39
+  ],
+  "math.us-hs.skill.analyze-a-piecewise-function-with-an-exponential-part": [
+    1,
+    10,
+    25,
+    30,
+    35,
+    45,
+    53,
+    58
   ],
   "math.us-hs.skill.analyze-and-explain-errors-in-a-graph-of-a-two-variable-ineq": [
+    10,
+    16,
+    17,
+    24,
+    28,
     30,
     34,
     38,
     42,
-    46
+    46,
+    57
   ],
   "math.us-hs.skill.analyze-equivalence-and-structural-claims-about-absolute-value-inequalities": [
     16,
@@ -21,11 +38,20 @@
     51,
     54
   ],
+  "math.us-hs.skill.analyze-expressions-and-functions-involving-the-natural-base": [
+    5,
+    25
+  ],
+  "math.us-hs.skill.analyze-rates-of-change-in-polar-functions": [
+    41,
+    50
+  ],
   "math.us-hs.skill.analyze-reciprocal-trigonometric-functions": [
     9,
     10,
     22,
-    46
+    46,
+    55
   ],
   "math.us-hs.skill.analyze-the-tangent-function-and-its-transformations": [
     20,
@@ -45,6 +71,7 @@
     16,
     18,
     21,
+    23,
     31,
     46,
     57
@@ -53,6 +80,7 @@
     43
   ],
   "math.us-hs.skill.apply-double-angle-identities-for-sine-cosine-all-three-form": [
+    2,
     3,
     9,
     12,
@@ -72,13 +100,36 @@
     3,
     15,
     39,
+    43,
+    51
+  ],
+  "math.us-hs.skill.apply-function-transformations-to-polynomial-functions": [
+    37
+  ],
+  "math.us-hs.skill.apply-kite-properties-and-solve-perimeterarea-problems": [
+    9,
+    23,
+    37,
     51
   ],
   "math.us-hs.skill.apply-parabolic-equations-to-real-world-contexts-highways-tu": [
     48
   ],
+  "math.us-hs.skill.apply-properties-of-rectangles-to-find-angle-measures-diagon": [
+    4,
+    21
+  ],
   "math.us-hs.skill.apply-properties-of-rhombi-and-squares-to-find-angle-measure": [
-    0
+    0,
+    12,
+    13,
+    16,
+    24,
+    28,
+    36,
+    37,
+    40,
+    42
   ],
   "math.us-hs.skill.apply-proportions-to-percent-situations-scaling-problems-and": [
     0
@@ -90,25 +141,40 @@
     9,
     10,
     26,
+    37,
+    43,
     49,
+    52,
+    53,
     54,
+    57,
     58
   ],
   "math.us-hs.skill.apply-sin-cos-1-and-its-pythagorean-variants": [
-    40
+    40,
+    46,
+    48,
+    54
   ],
   "math.us-hs.skill.apply-special-right-triangle-ratios-to-solve-real-world-prob": [
     25
   ],
   "math.us-hs.skill.apply-the-fundamental-counting-principle-to-determine-the-nu": [
-    32
+    32,
+    49,
+    57
   ],
   "math.us-hs.skill.apply-the-hinge-theorem-to-compare-sides-and-angles-in-two-t": [
     5,
     13,
     37
   ],
+  "math.us-hs.skill.apply-the-leg-leg-ll-hypotenuse-angle-ha-leg-angle-la-and-hy": [
+    0,
+    50
+  ],
   "math.us-hs.skill.apply-the-segment-addition-postulate-to-find-missing-segment": [
+    41,
     56
   ],
   "math.us-hs.skill.apply-the-triangle-inequality-theorem-in-proofs-and-real-wor": [
@@ -116,7 +182,22 @@
   ],
   "math.us-hs.skill.apply-the-triangle-proportionality-theorem-to-find-unknown-l": [
     3,
-    39
+    36,
+    37,
+    39,
+    40,
+    42,
+    43,
+    45,
+    46,
+    48,
+    49,
+    51,
+    52,
+    54,
+    55,
+    57,
+    58
   ],
   "math.us-hs.skill.assess-linear-model-appropriateness-from-residual-plots": [
     5,
@@ -137,13 +218,38 @@
     57,
     58
   ],
+  "math.us-hs.skill.calculate-average-rate-of-change-from-a-table": [
+    17,
+    30,
+    36
+  ],
   "math.us-hs.skill.calculate-average-rate-of-change-from-an-equation": [
     0,
     11,
     39
   ],
   "math.us-hs.skill.calculate-residuals-from-observed-and-predicted-values": [
-    0
+    0,
+    5,
+    27,
+    29
+  ],
+  "math.us-hs.skill.check-an-ordered-pair-against-a-system-of-inequalities": [
+    18
+  ],
+  "math.us-hs.skill.check-whether-values-satisfy-inequalities": [
+    36
+  ],
+  "math.us-hs.skill.choose-an-efficient-substitution-expression-and-justify-the": [
+    22,
+    31,
+    46
+  ],
+  "math.us-hs.skill.choose-between-substitution-and-elimination": [
+    24,
+    32,
+    56,
+    57
   ],
   "math.us-hs.skill.classify-a-linear-system-by-its-solution-set": [
     0,
@@ -157,22 +263,29 @@
     44,
     45,
     50,
+    54,
     59
   ],
   "math.us-hs.skill.classify-a-system-feasible-set-from-boundary-relationships": [
-    39
+    11,
+    20,
+    21,
+    39,
+    41
   ],
   "math.us-hs.skill.classify-and-analyze-conic-sections": [
     24,
     30
   ],
   "math.us-hs.skill.classify-lines-as-parallel-perpendicular-or-neither": [
+    20,
     47
   ],
   "math.us-hs.skill.classify-negative-bound-absolute-value-inequalities": [
     0,
     3,
     6,
+    12,
     51
   ],
   "math.us-hs.skill.classify-polynomial-functions-as-even-odd-or-neither": [
@@ -190,13 +303,50 @@
     39,
     46
   ],
+  "math.us-hs.skill.classify-real-imaginary-and-complex-numbers": [
+    2,
+    8,
+    23,
+    38,
+    44,
+    56,
+    59
+  ],
+  "math.us-hs.skill.compare-lines-of-fit-and-justify-model-choice": [
+    3,
+    14,
+    34
+  ],
   "math.us-hs.skill.compare-maximum-values-of-quadratic-functions": [
     30
   ],
+  "math.us-hs.skill.compare-sampling-frames-for-bias": [
+    19,
+    22,
+    25,
+    28,
+    31,
+    34,
+    37,
+    40,
+    43,
+    46,
+    49,
+    52,
+    55,
+    58
+  ],
+  "math.us-hs.skill.compare-successive-rates-of-change-from-values": [
+    0,
+    2,
+    32
+  ],
   "math.us-hs.skill.compare-two-or-more-functions-represented-as-graphs-tables-e": [
-    31
+    31,
+    43
   ],
   "math.us-hs.skill.compare-two-polynomial-functions-in-different-forms": [
+    8,
     32,
     42
   ],
@@ -206,6 +356,7 @@
     38
   ],
   "math.us-hs.skill.compute-and-analyze-function-compositions": [
+    7,
     37
   ],
   "math.us-hs.skill.compute-and-interpret-average-rate-of-change": [
@@ -215,8 +366,22 @@
   "math.us-hs.skill.compute-combinations-and-interpret-ncr-in-context": [
     9
   ],
+  "math.us-hs.skill.compute-permutations-and-interpret-npr-in-context": [
+    33,
+    39,
+    45,
+    51,
+    57
+  ],
+  "math.us-hs.skill.compute-rates-of-change-for-parametric-functions": [
+    38,
+    41
+  ],
   "math.us-hs.skill.connect-completing-the-square-to-vertex-form": [
     19
+  ],
+  "math.us-hs.skill.construct-a-biased-comparative-data-display": [
+    38
   ],
   "math.us-hs.skill.construct-a-conic-equation-from-geometric-data": [
     0,
@@ -226,20 +391,28 @@
     39
   ],
   "math.us-hs.skill.construct-a-system-of-linear-inequalities-with-no-solution": [
+    0,
+    4,
     36,
-    48
+    48,
+    57
   ],
   "math.us-hs.skill.construct-an-inverse-graph-for-an-exponential-function": [
     1,
     5,
+    7,
     10,
     13,
     17,
+    20,
     22,
+    31,
     38,
+    44,
     45,
     46,
-    49
+    49,
+    52
   ],
   "math.us-hs.skill.construct-multi-step-inequalities-with-specified-solution-sets": [
     1,
@@ -268,22 +441,32 @@
     59
   ],
   "math.us-hs.skill.construct-systems-with-a-specified-number-of-solutions": [
-    4
+    4,
+    15,
+    20,
+    35,
+    57,
+    59
   ],
   "math.us-hs.skill.convert-a-recursive-arithmetic-formula-to-an-explicit-formula": [
     10,
-    18
+    18,
+    47
   ],
   "math.us-hs.skill.convert-a-recursive-geometric-formula-to-an-explicit-formula": [
     15,
     31
   ],
   "math.us-hs.skill.convert-an-explicit-arithmetic-formula-to-a-recursive-formula": [
-    18
+    18,
+    43
   ],
   "math.us-hs.skill.convert-an-explicit-geometric-formula-to-a-recursive-formula": [
     3,
     5
+  ],
+  "math.us-hs.skill.convert-between-polar-and-rectangular-coordinates": [
+    59
   ],
   "math.us-hs.skill.convert-linear-equations-to-standard-form": [
     13
@@ -301,6 +484,7 @@
     50
   ],
   "math.us-hs.skill.decompose-a-function-into-a-composition": [
+    18,
     29
   ],
   "math.us-hs.skill.describe-combined-transformations-of-absolute-value-functions": [
@@ -324,7 +508,11 @@
     1
   ],
   "math.us-hs.skill.describe-events-as-subsets": [
+    0,
     1
+  ],
+  "math.us-hs.skill.describe-horizontal-translations-of-exponential-functions-from-equations": [
+    18
   ],
   "math.us-hs.skill.describe-how-the-graph-of-a-quadratic-relates-to-y-x-based-o": [
     4,
@@ -335,6 +523,7 @@
   ],
   "math.us-hs.skill.describe-how-x-and-y-change-together-on-an-implicit-curve": [
     4,
+    24,
     35,
     48
   ],
@@ -356,6 +545,7 @@
     44
   ],
   "math.us-hs.skill.describe-translations-dilations-and-reflections-of-linear-fu": [
+    24,
     27,
     51
   ],
@@ -364,21 +554,37 @@
     8,
     18,
     36,
+    52,
     54
   ],
   "math.us-hs.skill.describe-translations-of-linear-functions-relative-to-the-parent-function": [
     7,
+    38,
+    54,
+    59
+  ],
+  "math.us-hs.skill.determine-a-context-relevant-domain-and-range-for-an-exponential-model": [
+    31,
+    39,
+    42,
+    50,
     54
   ],
   "math.us-hs.skill.determine-a-system-solution-from-a-graph": [
     2,
+    8,
+    13,
+    16,
     19,
+    21,
     23,
     24,
+    25,
     32,
     36,
     40,
     42,
+    46,
     52,
     56
   ],
@@ -415,7 +621,15 @@
     59
   ],
   "math.us-hs.skill.determine-least-polynomial-degree-from-zeros-and-conjugate-pairs": [
+    15,
+    19,
+    20,
+    28,
     32,
+    41,
+    43,
+    45,
+    48,
     50
   ],
   "math.us-hs.skill.determine-negative-rate-intervals-for-quadratics": [
@@ -432,6 +646,7 @@
   ],
   "math.us-hs.skill.determine-the-domain-and-range-of-an-exponential-function": [
     2,
+    15,
     55
   ],
   "math.us-hs.skill.determine-the-number-and-type-of-roots-of-polynomial-equatio": [
@@ -441,14 +656,22 @@
   ],
   "math.us-hs.skill.determine-the-number-of-solutions-from-equation-structure": [
     3,
+    5,
     9,
     14,
+    15,
     17,
     21,
     25,
     26,
     30,
-    50
+    31,
+    50,
+    58
+  ],
+  "math.us-hs.skill.determine-whether-a-function-represented-by-a-graph-equation": [
+    22,
+    49
   ],
   "math.us-hs.skill.determine-whether-a-given-conjecture-is-true-or-false": [
     0,
@@ -479,18 +702,50 @@
     58
   ],
   "math.us-hs.skill.determine-whether-a-point-lies-on-a-line": [
+    25,
     40,
     44
+  ],
+  "math.us-hs.skill.determine-whether-a-quadrilateral-is-a-parallelogram-using-s": [
+    52
+  ],
+  "math.us-hs.skill.determine-whether-a-triangle-has-no-solution-one-solution-or": [
+    45
   ],
   "math.us-hs.skill.determine-whether-two-triangles-are-similar-using-the-aa-sim": [
     0,
     22,
     41,
-    44
+    44,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59
+  ],
+  "math.us-hs.skill.diagnose-and-correct-an-algebraic-substitution-error": [
+    4,
+    11,
+    17,
+    27,
+    32,
+    35,
+    39,
+    42,
+    43,
+    54,
+    59
   ],
   "math.us-hs.skill.diagnose-equation-combination-errors-in-elimination": [
+    18,
+    27,
     37,
     40,
+    47,
+    52,
     56
   ],
   "math.us-hs.skill.diagnose-inequality-solving-errors": [
@@ -500,12 +755,15 @@
     12
   ],
   "math.us-hs.skill.distinguish-inverse-function-notation-from-reciprocal-notation": [
-    34
+    34,
+    40
   ],
   "math.us-hs.skill.distinguish-rational-irrational-and-nonreal-quadratic-roots": [
     12,
     28,
-    56
+    44,
+    56,
+    57
   ],
   "math.us-hs.skill.divide-and-simplify-radical-expressions-by-rationalizing-the": [
     25
@@ -521,6 +779,7 @@
   "math.us-hs.skill.divide-powers-with-the-same-base": [
     2,
     9,
+    21,
     30
   ],
   "math.us-hs.skill.estimate-roots-by-graphing": [
@@ -532,7 +791,8 @@
   ],
   "math.us-hs.skill.evaluate-a-graphical-claim-when-an-intersection-is-outside-the-viewing-window": [
     9,
-    18
+    18,
+    26
   ],
   "math.us-hs.skill.evaluate-absolute-value-expressions-by-substituting-given-va": [
     5,
@@ -558,12 +818,16 @@
   "math.us-hs.skill.evaluate-compositions-of-functions-for-given-values": [
     0,
     6,
+    14,
     24,
     27,
     39,
     42,
     45,
     51
+  ],
+  "math.us-hs.skill.evaluate-expressions-with-identity-and-inverse-properties": [
+    10
   ],
   "math.us-hs.skill.evaluate-extrapolation-reliability-and-assumptions": [
     26,
@@ -578,11 +842,15 @@
   "math.us-hs.skill.evaluate-functions-at-numerical-inputs": [
     5,
     8,
+    13,
     15,
+    16,
     28,
     33,
     35,
+    38,
     40,
+    48,
     50,
     51,
     57,
@@ -592,6 +860,25 @@
   "math.us-hs.skill.evaluate-functions-using-function-notation-for-numerical-and": [
     2,
     8
+  ],
+  "math.us-hs.skill.evaluate-numerical-expressions-accurately-using-the-order-of": [
+    25,
+    34,
+    35,
+    46,
+    50
+  ],
+  "math.us-hs.skill.evaluate-whether-a-supplied-candidate-model-satisfies-every-stated-axiom": [
+    33,
+    39,
+    45,
+    47,
+    51,
+    57
+  ],
+  "math.us-hs.skill.evaluate-whether-point-evidence-proves-functions-are-inverses": [
+    0,
+    19
   ],
   "math.us-hs.skill.expand-and-condense-logarithmic-expressions": [
     58
@@ -611,6 +898,20 @@
     53,
     56
   ],
+  "math.us-hs.skill.explain-bias-from-selected-survey-information": [
+    30,
+    39,
+    43
+  ],
+  "math.us-hs.skill.explain-how-the-pythagorean-theorem-produces-the-distance-formula": [
+    23,
+    27,
+    39,
+    43,
+    47,
+    51,
+    55
+  ],
   "math.us-hs.skill.explain-the-limits-of-graphing-as-a-system-solving-method": [
     6,
     29,
@@ -621,6 +922,11 @@
   ],
   "math.us-hs.skill.extend-a-geometric-sequence-forward-or-backward-using-its-common-ratio": [
     13
+  ],
+  "math.us-hs.skill.extend-a-sequence-to-a-real-domain-function": [
+    1,
+    10,
+    25
   ],
   "math.us-hs.skill.extend-an-arithmetic-sequence": [
     0,
@@ -659,6 +965,36 @@
     52,
     55
   ],
+  "math.us-hs.skill.factor-by-grouping-then-a-difference-of-squares": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59
+  ],
   "math.us-hs.skill.factor-by-reversing-distribution": [
     21
   ],
@@ -669,14 +1005,41 @@
     9,
     11
   ],
+  "math.us-hs.skill.factor-sums-and-differences-of-cubes": [
+    44
+  ],
   "math.us-hs.skill.find-a-missing-solution-coordinate-and-equation-parameter": [
     2,
     7,
     11,
+    31,
+    45,
     59
+  ],
+  "math.us-hs.skill.find-a-principal-angle-with-a-calculator": [
+    10
+  ],
+  "math.us-hs.skill.find-a-side-or-a-diagonal-of-a-rectangle-with-a-right-triangle": [
+    24
   ],
   "math.us-hs.skill.find-a-slant-height-and-the-surface-area-of-a-pyramid-or-cone": [
     31
+  ],
+  "math.us-hs.skill.find-all-angles-with-a-given-exact-trigonometric-value": [
+    4,
+    5,
+    9,
+    11,
+    13,
+    14,
+    15,
+    17,
+    18,
+    23,
+    26,
+    32,
+    36,
+    44
   ],
   "math.us-hs.skill.find-all-real-common-ratios-and-intermediate-geometric-terms": [
     15,
@@ -705,6 +1068,9 @@
   "math.us-hs.skill.find-an-inverse-rule-on-a-restricted-trigonometric-domain": [
     0
   ],
+  "math.us-hs.skill.find-and-interpret-the-average-rate-of-change": [
+    38
+  ],
   "math.us-hs.skill.find-and-verify-inverse-functions": [
     0,
     2,
@@ -716,15 +1082,33 @@
     53,
     56
   ],
+  "math.us-hs.skill.find-angle-measures-with-vertical-angles-and-an-equation": [
+    49
+  ],
+  "math.us-hs.skill.find-angles-that-a-diagonal-makes-in-a-rectangle": [
+    0
+  ],
   "math.us-hs.skill.find-compositions-of-functions": [
     36
   ],
   "math.us-hs.skill.find-compositions-with-a-quadratic-outside-function": [
     1,
-    29
+    6,
+    16,
+    18,
+    29,
+    34,
+    51
+  ],
+  "math.us-hs.skill.find-coordinates-of-the-circumcenter": [
+    37
   ],
   "math.us-hs.skill.find-domain-and-range-from-graphs-tables-equations-and-word": [
+    21,
     39
+  ],
+  "math.us-hs.skill.find-excluded-inputs-from-original-denominators": [
+    24
   ],
   "math.us-hs.skill.find-geometric-probability-from-lengths-and-areas": [
     18
@@ -734,26 +1118,56 @@
     1,
     4,
     10,
+    18,
     38,
     42,
     44,
     57
   ],
   "math.us-hs.skill.find-inverses-of-relations": [
+    7,
+    18,
     31,
     38,
+    48,
     50,
+    58,
     59
   ],
   "math.us-hs.skill.find-lateral-areas-and-surface-areas-of-prisms-and-cylinders": [
     1
   ],
+  "math.us-hs.skill.find-measures-of-segments-and-angles-using-perpendicular-bis": [
+    6,
+    18,
+    27,
+    39,
+    49
+  ],
   "math.us-hs.skill.find-missing-side-lengths-in-45-45-90-and-30-60-90-triangles": [
     13,
     59
   ],
+  "math.us-hs.skill.find-perpendicular-distance-between-parallel-lines": [
+    9,
+    35,
+    42
+  ],
+  "math.us-hs.skill.find-probability-of-a-union-using-the-addition-rule": [
+    39
+  ],
   "math.us-hs.skill.find-products-of-functions-as-polynomials": [
     53
+  ],
+  "math.us-hs.skill.find-quadrantal-angles-with-a-given-trigonometric-value": [
+    18,
+    25,
+    32,
+    39,
+    46,
+    51,
+    53,
+    58
   ],
   "math.us-hs.skill.find-rational-function-zeros-with-domain-restrictions": [
     2,
@@ -781,6 +1195,11 @@
   "math.us-hs.skill.find-the-area-and-perimeter-of-parallelograms-and-solve-for": [
     6
   ],
+  "math.us-hs.skill.find-the-area-of-a-bounded-feasible-region": [
+    30,
+    33,
+    58
+  ],
   "math.us-hs.skill.find-the-area-of-a-sector-of-a-circle": [
     0
   ],
@@ -802,16 +1221,48 @@
     34,
     53
   ],
+  "math.us-hs.skill.find-the-coordinates-of-the-orthocenter-and-compare-medians": [
+    4,
+    49
+  ],
   "math.us-hs.skill.find-the-domain-and-range-of-a-composition-of-functions": [
     3,
     7
+  ],
+  "math.us-hs.skill.find-the-domain-of-a-composition-of-two-functions": [
+    33
+  ],
+  "math.us-hs.skill.find-the-focus-and-directrix-from-the-equation-of-a-parabola": [
+    2,
+    20,
+    21,
+    39,
+    42,
+    43
+  ],
+  "math.us-hs.skill.find-the-inradius-from-equal-perpendicular-distances": [
+    42
+  ],
+  "math.us-hs.skill.find-the-inverse-of-a-linear-transformation": [
+    17
   ],
   "math.us-hs.skill.find-the-inverse-of-a-relation-given-its-graph-table-or-set": [
     0,
     44
   ],
   "math.us-hs.skill.find-the-length-of-a-segment-by-reading-coordinates-from-a-n": [
+    30,
     48
+  ],
+  "math.us-hs.skill.find-the-probability-of-a-union-of-mutually-exclusive-events": [
+    27,
+    31,
+    39,
+    47,
+    55
+  ],
+  "math.us-hs.skill.find-the-sum-of-exterior-angles-and-apply-exterior-angle-rel": [
+    42
   ],
   "math.us-hs.skill.find-the-translation-vector-that-maps-a-preimage-to-its-imag": [
     39
@@ -896,10 +1347,12 @@
     38
   ],
   "math.us-hs.skill.graph-absolute-value-functions": [
+    0,
     1
   ],
   "math.us-hs.skill.graph-an-absolute-value-function-as-two-rays": [
-    21
+    21,
+    39
   ],
   "math.us-hs.skill.graph-and-analyze-cube-root-functions": [
     0,
@@ -941,6 +1394,7 @@
   "math.us-hs.skill.graph-and-analyze-rational-functions-with-oblique-asymptotes": [
     1,
     6,
+    9,
     13,
     16,
     17,
@@ -954,7 +1408,9 @@
     57
   ],
   "math.us-hs.skill.graph-and-analyze-rational-functions-with-vertical-and-horiz": [
-    42
+    21,
+    42,
+    51
   ],
   "math.us-hs.skill.graph-and-analyze-reciprocal-trigonometric-functions": [
     39
@@ -987,6 +1443,9 @@
     38,
     53,
     54
+  ],
+  "math.us-hs.skill.graph-compound-inequality-solution-sets": [
+    26
   ],
   "math.us-hs.skill.graph-cotangent-functions": [
     0,
@@ -1040,6 +1499,16 @@
   "math.us-hs.skill.graph-inverse-relations-by-reflecting-across-y-equals-x": [
     26
   ],
+  "math.us-hs.skill.graph-limacons-cardioids-and-polar-circles": [
+    1,
+    2,
+    14,
+    26,
+    41
+  ],
+  "math.us-hs.skill.graph-linear-equations-by-making-a-table-of-values-and-by-fi": [
+    16
+  ],
   "math.us-hs.skill.graph-linear-equations-using-slope-intercept-standard-and-po": [
     0,
     1,
@@ -1052,6 +1521,10 @@
     43,
     53
   ],
+  "math.us-hs.skill.graph-linear-functions-from-slope-intercept-or-standard-form": [
+    48,
+    54
+  ],
   "math.us-hs.skill.graph-linear-inequalities-from-standard-form": [
     4,
     6,
@@ -1063,6 +1536,7 @@
     57
   ],
   "math.us-hs.skill.graph-linear-inequalities-in-slope-intercept-form": [
+    2,
     16,
     18,
     23,
@@ -1086,13 +1560,20 @@
     53
   ],
   "math.us-hs.skill.graph-quadratic-functions-from-a-table": [
-    10
+    10,
+    20,
+    50,
+    52
   ],
   "math.us-hs.skill.graph-quadratic-functions-using-key-features-or-a-table-of-v": [
-    24
+    24,
+    26
   ],
   "math.us-hs.skill.graph-quadratic-inequalities-in-two-variables": [
     0,
+    3,
+    23,
+    30,
     45,
     54
   ],
@@ -1104,24 +1585,57 @@
     9,
     15,
     18,
-    36
+    36,
+    51
   ],
   "math.us-hs.skill.graph-sine-and-cosine-parent-functions": [
     0,
+    2,
     6,
+    8,
+    10,
+    14,
+    16,
+    20,
+    22,
     24,
+    26,
+    28,
+    30,
     34,
     36,
+    38,
     42,
-    48
+    44,
+    48,
+    52,
+    54
   ],
   "math.us-hs.skill.graph-solved-one-step-inequalities-on-number-lines": [
-    33
+    33,
+    41,
+    42,
+    43,
+    44,
+    46,
+    47,
+    48,
+    49,
+    51,
+    52,
+    53,
+    54,
+    56,
+    57,
+    58,
+    59
   ],
   "math.us-hs.skill.graph-systems-of-linear-equations-and-determine-the-number-o": [
     2,
+    8,
     14,
     22,
+    26,
     30,
     42,
     46,
@@ -1136,6 +1650,7 @@
     20,
     29,
     31,
+    32,
     43,
     52,
     56,
@@ -1146,7 +1661,19 @@
     58
   ],
   "math.us-hs.skill.graph-the-image-of-a-figure-after-a-reflection-over-a-given": [
-    36
+    16,
+    19,
+    28,
+    31,
+    36,
+    40,
+    43,
+    44,
+    47,
+    52,
+    55,
+    56,
+    59
   ],
   "math.us-hs.skill.graph-the-image-of-a-polygon-after-a-rotation-of-90-180-or-2": [
     43
@@ -1155,24 +1682,70 @@
     50
   ],
   "math.us-hs.skill.graph-the-solution-set-of-an-absolute-value-equation-on-a-nu": [
+    0,
     10,
     16,
     40,
     41,
     55
   ],
+  "math.us-hs.skill.graph-transformations-of-logarithmic-functions": [
+    4,
+    14,
+    42,
+    54,
+    58
+  ],
   "math.us-hs.skill.graph-vertical-and-horizontal-shifts-of-parent-functions": [
-    27
+    2,
+    18,
+    20,
+    27,
+    36
   ],
   "math.us-hs.skill.graph-vertical-translations-of-trigonometric-functions": [
     53,
     54
   ],
+  "math.us-hs.skill.identify-all-congruent-corresponding-parts-of-polygons-and-w": [
+    18,
+    36,
+    40,
+    56
+  ],
   "math.us-hs.skill.identify-and-classify-three-dimensional-figures-as-polyhedra": [
     5
   ],
+  "math.us-hs.skill.identify-and-name-circles-radii-chords-and-diameters-use-the": [
+    52,
+    56
+  ],
+  "math.us-hs.skill.identify-and-name-the-parts-of-an-angle-including-the-vertex": [
+    13,
+    18,
+    19,
+    21,
+    25,
+    27,
+    36,
+    37,
+    39,
+    43,
+    45,
+    49,
+    51,
+    54,
+    55,
+    57
+  ],
   "math.us-hs.skill.identify-and-solve-direct-variation": [
     0
+  ],
+  "math.us-hs.skill.identify-and-solve-inverse-variation": [
+    22
+  ],
+  "math.us-hs.skill.identify-equations-with-no-solution-or-infinitely-many-solut": [
+    20
   ],
   "math.us-hs.skill.identify-inverses-of-exponential-functions": [
     0
@@ -1186,29 +1759,54 @@
     48,
     56
   ],
+  "math.us-hs.skill.identify-pairs-of-congruent-angles-and-write-proportions-for": [
+    12,
+    15,
+    18,
+    24,
+    27,
+    30,
+    36,
+    39,
+    42
+  ],
   "math.us-hs.skill.identify-relative-and-absolute-extrema-from-graphs": [
     22,
     28,
+    31,
     46,
     58
   ],
+  "math.us-hs.skill.identify-sample-bias-in-survey-and-sampling-methods-and-expl": [
+    49
+  ],
   "math.us-hs.skill.identify-sinusoidal-function-parameters": [
-    5
+    5,
+    13
   ],
   "math.us-hs.skill.identify-solids-formed-by-rotating-two-dimensional-shapes-ab": [
     0,
     5
   ],
+  "math.us-hs.skill.identify-the-domain-and-range-of-absolute-value-functions": [
+    5,
+    57
+  ],
   "math.us-hs.skill.identify-the-domain-and-range-of-piecewise-defined-functions": [
+    9,
     30,
-    36
+    36,
+    37
   ],
   "math.us-hs.skill.identify-the-domain-and-range-of-step-functions": [
     55
   ],
   "math.us-hs.skill.identify-the-hypothesis-and-conclusion-of-a-conditional-stat": [
     2,
-    54
+    51,
+    54,
+    55,
+    59
   ],
   "math.us-hs.skill.identify-the-included-angle-and-apply-the-sas-congruence-pos": [
     35
@@ -1229,9 +1827,25 @@
   "math.us-hs.skill.interpret-matrices-as-functions": [
     34
   ],
+  "math.us-hs.skill.interpret-orthographic-drawings-to-build-models-of-three-dim": [
+    57
+  ],
   "math.us-hs.skill.interpret-slope-and-rate-of-change-in-real-world-contexts-in": [
     0,
     1
+  ],
+  "math.us-hs.skill.interpret-the-intersection-points-of-two-graphs-in-context": [
+    33,
+    39,
+    45,
+    51,
+    57
+  ],
+  "math.us-hs.skill.interpret-the-vertex-of-a-quadratic-model": [
+    4
+  ],
+  "math.us-hs.skill.interpret-zeros-of-a-quadratic-function-in-real-world-contex": [
+    7
   ],
   "math.us-hs.skill.isolate-a-variable-and-then-substitute": [
     31,
@@ -1247,19 +1861,29 @@
     54,
     59
   ],
+  "math.us-hs.skill.justify-why-a-nonzero-exponential-function-has-no-x-intercept": [
+    38
+  ],
   "math.us-hs.skill.locate-a-zero-by-continuity-and-opposite-signs": [
     35
   ],
   "math.us-hs.skill.locate-holes-in-a-rational-graph": [
+    4,
+    7,
+    9,
+    12,
     13,
-    48
+    48,
+    52
   ],
   "math.us-hs.skill.logarithms-with-negative-and-fractional-exponents": [
     4,
     15,
     20,
+    21,
     38,
     44,
+    47,
     54
   ],
   "math.us-hs.skill.manipulate-exponential-expressions-into-standard-form": [
@@ -1288,6 +1912,9 @@
     56,
     59
   ],
+  "math.us-hs.skill.model-planar-motion-with-parametric-functions": [
+    5
+  ],
   "math.us-hs.skill.model-two-segment-constraints-as-a-linear-system": [
     49
   ],
@@ -1310,8 +1937,12 @@
     49,
     58
   ],
+  "math.us-hs.skill.model-with-a-quadratic-equation-and-solve-it-by-factoring": [
+    37
+  ],
   "math.us-hs.skill.multiply-a-polynomial-by-a-monomial": [
     2,
+    8,
     10,
     12,
     18,
@@ -1328,7 +1959,25 @@
     58
   ],
   "math.us-hs.skill.multiply-and-divide-radicals-of-numbers": [
-    45
+    7,
+    10,
+    11,
+    25,
+    29,
+    36,
+    39,
+    45,
+    51,
+    53
+  ],
+  "math.us-hs.skill.multiply-independent-event-probabilities": [
+    23,
+    27,
+    35,
+    39,
+    47,
+    51,
+    59
   ],
   "math.us-hs.skill.multiply-polynomials-in-real-world-area-and-geometric-contex": [
     1,
@@ -1347,7 +1996,9 @@
     33,
     36,
     42,
-    45
+    45,
+    58,
+    59
   ],
   "math.us-hs.skill.multiply-polynomials-with-three-or-more-terms-or-factors": [
     4,
@@ -1357,13 +2008,53 @@
     37,
     49
   ],
+  "math.us-hs.skill.multiply-polynomials-with-trinomial-factors-and-model-a-vo": [
+    9
+  ],
   "math.us-hs.skill.multiply-powers-with-the-same-base": [
+    1,
     2,
     4,
+    5,
     11,
     14,
+    17,
+    21,
     30,
+    33,
+    37,
     42,
+    49,
+    53,
+    59
+  ],
+  "math.us-hs.skill.multiply-square-roots-of-negative-numbers": [
+    27
+  ],
+  "math.us-hs.skill.name-a-parallelogram-from-facts-about-its-sides-angles-and-diagonals": [
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
     59
   ],
   "math.us-hs.skill.normalize-a-nonzero-vector": [
@@ -1373,6 +2064,18 @@
     8,
     40
   ],
+  "math.us-hs.skill.parametrize-the-graph-of-a-function-and-its-inverse": [
+    3,
+    7,
+    10,
+    28,
+    31,
+    49
+  ],
+  "math.us-hs.skill.parametrize-the-inverse-relation-of-a-function": [
+    6,
+    34
+  ],
   "math.us-hs.skill.perform-operations-with-complex-numbers": [
     31,
     37
@@ -1380,13 +2083,18 @@
   "math.us-hs.skill.perpendicular-bisector-equidistance": [
     55
   ],
+  "math.us-hs.skill.predict-future-states-with-a-transition-matrix": [
+    35
+  ],
   "math.us-hs.skill.predict-response-values-with-lines-of-fit": [
     42,
     48
   ],
   "math.us-hs.skill.prove-polynomial-identities-and-use-them-to-describe-numeric": [
+    12,
     45,
-    50
+    50,
+    56
   ],
   "math.us-hs.skill.prove-triangle-congruence-with-the-aas-theorem": [
     4,
@@ -1411,6 +2119,31 @@
     56,
     57
   ],
+  "math.us-hs.skill.prove-triangle-congruence-with-the-sas-postulate": [
+    22,
+    25,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    39,
+    40,
+    46,
+    50,
+    53,
+    54,
+    57,
+    58,
+    59
+  ],
+  "math.us-hs.skill.raise-a-product-to-a-power": [
+    0
+  ],
   "math.us-hs.skill.raise-a-quotient-to-a-power": [
     2,
     4,
@@ -1424,29 +2157,54 @@
   ],
   "math.us-hs.skill.reason-about-common-solutions-of-three-linear-equations": [
     0,
+    2,
     9,
     13,
+    14,
     15,
+    16,
     18,
     20,
     21,
     25,
-    40
+    40,
+    46,
+    48,
+    59
   ],
   "math.us-hs.skill.recognize-and-apply-special-product-patterns-ab-ab-abab": [
+    9,
     46,
     55
   ],
+  "math.us-hs.skill.recognize-and-classify-a-tessellation": [
+    31,
+    41,
+    56
+  ],
   "math.us-hs.skill.recognize-and-solve-direct-and-joint-variation-equations": [
     31
+  ],
+  "math.us-hs.skill.recognize-no-solution-or-infinitely-many-solutions-during-su": [
+    50
   ],
   "math.us-hs.skill.recognize-patterns-in-numerical-geometric-and-real-world-seq": [
     1,
     7
   ],
+  "math.us-hs.skill.recognize-special-factor-patterns-gcf-trinomials-difference": [
+    3,
+    18,
+    34,
+    39,
+    54
+  ],
   "math.us-hs.skill.reflect-a-figure-in-the-line-y-equals-x-or-y-equals-negative-x": [
     17,
     52
+  ],
+  "math.us-hs.skill.reject-insufficient-data-for-triangle-congruence": [
+    50
   ],
   "math.us-hs.skill.relate-domain-and-range-under-inversion": [
     23
@@ -1454,17 +2212,23 @@
   "math.us-hs.skill.relate-intercepts-of-linear-relations-and-their-inverses": [
     15,
     20,
-    35
+    30,
+    35,
+    38
   ],
   "math.us-hs.skill.relate-slopes-of-nonconstant-linear-functions-and-their-inverses": [
     48
   ],
   "math.us-hs.skill.represent-curves-using-parametric-functions": [
     0,
+    6,
+    7,
+    9,
     10,
     20,
     25,
     40,
+    45,
     52
   ],
   "math.us-hs.skill.rewrite-a-sum-as-one-rational-function": [
@@ -1478,7 +2242,9 @@
     7,
     17,
     18,
+    21,
     25,
+    32,
     40,
     50
   ],
@@ -1543,7 +2309,9 @@
     16,
     36,
     44,
-    52
+    48,
+    52,
+    56
   ],
   "math.us-hs.skill.rewrite-linear-equations-in-equivalent-forms-to-identify-int": [
     1,
@@ -1558,24 +2326,71 @@
     16,
     21,
     23,
-    29
+    29,
+    35
   ],
   "math.us-hs.skill.round-calculations-to-match-measurement-precision": [
     44
   ],
+  "math.us-hs.skill.select-and-interpret-graph-scales": [
+    40
+  ],
+  "math.us-hs.skill.select-equation-scale-factors-for-elimination": [
+    33
+  ],
   "math.us-hs.skill.simplify-and-perform-operations-with-radical-expressions": [
     18
+  ],
+  "math.us-hs.skill.simplify-exact-solutions-of-the-quadratic-formula": [
+    9,
+    23
+  ],
+  "math.us-hs.skill.simplify-expressions-in-exponential-or-radical-form": [
+    32
   ],
   "math.us-hs.skill.simplify-expressions-with-reciprocal-and-quotient-identities": [
     16,
     20,
     54
   ],
-  "math.us-hs.skill.simplify-rational-expressions": [
+  "math.us-hs.skill.simplify-nth-roots-with-variables": [
+    43,
+    50
+  ],
+  "math.us-hs.skill.simplify-overlapping-and-special-compound-solution-sets": [
+    51
+  ],
+  "math.us-hs.skill.simplify-products-with-powers-of-i": [
     2
   ],
+  "math.us-hs.skill.simplify-rational-expressions": [
+    2,
+    12,
+    42
+  ],
+  "math.us-hs.skill.simplify-rational-expressions-by-adding-and-subtracting": [
+    9,
+    39,
+    47
+  ],
   "math.us-hs.skill.simplify-rational-expressions-by-multiplying-and-dividing": [
+    26,
     32
+  ],
+  "math.us-hs.skill.simplify-square-root-property-solutions-with-radicals": [
+    9,
+    25,
+    41
+  ],
+  "math.us-hs.skill.simplify-square-roots-and-cube-roots-of-numbers": [
+    0,
+    26,
+    52
+  ],
+  "math.us-hs.skill.sine-and-cosine-at-quadrantal-angles-on-a-circle": [
+    13,
+    31,
+    55
   ],
   "math.us-hs.skill.sketch-polynomial-functions-from-end-behavior": [
     1,
@@ -1593,25 +2408,39 @@
     57
   ],
   "math.us-hs.skill.solve-a-linear-equation-by-graphing-its-two-sides-as-a-system": [
+    16,
+    17,
+    24,
     25,
     28,
+    30,
     42
   ],
+  "math.us-hs.skill.solve-a-literal-equation-with-the-variable-in-two-terms": [
+    17,
+    51
+  ],
   "math.us-hs.skill.solve-a-polynomial-equation-with-a-common-factor-and-a-trinomial": [
-    6
+    6,
+    11
   ],
   "math.us-hs.skill.solve-a-quadratic-equation-by-graphing-both-sides": [
     8,
     15,
+    21,
     30,
+    43,
     45,
-    53
+    53,
+    55
   ],
   "math.us-hs.skill.solve-a-quadratic-equation-with-one-real-solution-by-graphing": [
     3,
     11,
     15,
     23,
+    27,
+    31,
     32,
     35,
     48
@@ -1619,12 +2448,20 @@
   "math.us-hs.skill.solve-a-rational-inequality-by-graph-comparison": [
     1,
     5,
+    7,
+    12,
     20,
     35,
+    45,
     55
+  ],
+  "math.us-hs.skill.solve-a-segment-addition-equation-with-quadratic-expressions-and-reject-a-negative-length-root": [
+    12,
+    28
   ],
   "math.us-hs.skill.solve-absolute-value-equations-of-the-form": [
     5,
+    7,
     10,
     11,
     13,
@@ -1654,6 +2491,7 @@
     11,
     12,
     14,
+    15,
     18,
     28,
     29,
@@ -1665,8 +2503,12 @@
     51,
     54
   ],
+  "math.us-hs.skill.solve-an-equal-angle-equation-and-find-the-whole-angle": [
+    17
+  ],
   "math.us-hs.skill.solve-and-compound-inequalities-as-intersections": [
     2,
+    5,
     9,
     14,
     21,
@@ -1674,12 +2516,16 @@
     58
   ],
   "math.us-hs.skill.solve-and-graph-one-variable-and-two-variable-linear-inequal": [
+    1,
     5,
+    37,
     41
   ],
   "math.us-hs.skill.solve-basic-and-quadratic-trigonometric-equations-on-a-restricted-domain": [
     0,
     3,
+    8,
+    10,
     11,
     14,
     15,
@@ -1688,11 +2534,13 @@
     21,
     23,
     24,
+    28,
     30,
     33,
     35,
     38,
     41,
+    43,
     44,
     48,
     50,
@@ -1700,24 +2548,59 @@
     53,
     54
   ],
+  "math.us-hs.skill.solve-compound-inequalities-involving-and-and-or-and-express": [
+    12
+  ],
+  "math.us-hs.skill.solve-equations-with-a-sum-or-difference-of-cubes": [
+    38
+  ],
+  "math.us-hs.skill.solve-equations-with-two-equal-logarithms": [
+    22
+  ],
+  "math.us-hs.skill.solve-exponential-and-logarithmic-equations": [
+    26,
+    32,
+    35,
+    41,
+    44,
+    48,
+    49,
+    50,
+    56,
+    57,
+    59
+  ],
   "math.us-hs.skill.solve-exponential-equations-by-using-common-logarithms": [
     3
   ],
   "math.us-hs.skill.solve-exponential-equations-by-using-natural-logarithms": [
     33
   ],
+  "math.us-hs.skill.solve-exponential-equations-in-one-variable": [
+    9,
+    45
+  ],
   "math.us-hs.skill.solve-exponential-inequalities-in-one-variable": [
     24,
     51
   ],
   "math.us-hs.skill.solve-for-unknown-variables-using-properties-of-isosceles-an": [
-    11
+    10,
+    11,
+    17,
+    43,
+    50
+  ],
+  "math.us-hs.skill.solve-geometry-problems-with-the-variable-on-both-sides": [
+    34
   ],
   "math.us-hs.skill.solve-inequalities-with-variable-terms-on-both-sides": [
     49,
     51
   ],
   "math.us-hs.skill.solve-linear-and-quadratic-equations-by-graphing-and-find-th": [
+    0,
+    10,
     13,
     22,
     25,
@@ -1734,6 +2617,11 @@
   "math.us-hs.skill.solve-multi-step-linear-equations-using-properties-of-equali": [
     49
   ],
+  "math.us-hs.skill.solve-multi-step-linear-inequalities-by-simplifying-and-collecting-terms": [
+    35,
+    38,
+    52
+  ],
   "math.us-hs.skill.solve-one-step-equations-involving-addition-subtraction-mult": [
     10
   ],
@@ -1744,7 +2632,8 @@
     8,
     15,
     26,
-    42
+    42,
+    47
   ],
   "math.us-hs.skill.solve-polynomial-equations-by-expansion-and-cancellation": [
     0,
@@ -1777,6 +2666,7 @@
   ],
   "math.us-hs.skill.solve-proportions-algebraically-including-those-with-variabl": [
     3,
+    20,
     24,
     26,
     30,
@@ -1798,9 +2688,11 @@
     37,
     39,
     40,
-    52
+    52,
+    55
   ],
   "math.us-hs.skill.solve-quadratic-equations-by-factoring": [
+    7,
     13,
     28,
     30,
@@ -1808,6 +2700,7 @@
   ],
   "math.us-hs.skill.solve-quadratic-equations-by-factoring-a-leading-coefficient": [
     21,
+    49,
     52,
     54
   ],
@@ -1824,42 +2717,68 @@
     34,
     41,
     43,
-    50
+    50,
+    54,
+    56
   ],
   "math.us-hs.skill.solve-quadratic-equations-using-the-square-root-property": [
+    1,
     26,
+    31,
     36,
     40
   ],
+  "math.us-hs.skill.solve-quadratic-equations-with-imaginary-solutions-by-squa": [
+    12,
+    28,
+    53
+  ],
   "math.us-hs.skill.solve-quadratic-equations-with-nonreal-roots-by-completing-the-square": [
     8,
-    25
+    25,
+    26
   ],
   "math.us-hs.skill.solve-quadratic-equations-with-nonreal-roots-by-factoring": [
     4,
-    56
+    9,
+    15,
+    19,
+    56,
+    59
   ],
   "math.us-hs.skill.solve-quadratic-equations-with-nonreal-roots-using-the-quadratic-formula": [
     11,
+    24,
     54
+  ],
+  "math.us-hs.skill.solve-quadratic-equations-with-special-factoring-patterns": [
+    7,
+    22,
+    44,
+    59
   ],
   "math.us-hs.skill.solve-quadratic-inequalities-in-one-variable-by-graphing": [
     5,
+    9,
     10,
+    12,
     14,
     15,
     16,
     19,
+    22,
     24,
     30,
     35,
     39,
     49,
+    50,
     55,
     59
   ],
   "math.us-hs.skill.solve-rational-equations-by-graphing": [
     20,
+    22,
     40,
     43,
     45
@@ -1867,35 +2786,64 @@
   "math.us-hs.skill.solve-rational-equations-in-one-variable": [
     24
   ],
+  "math.us-hs.skill.solve-rational-equations-that-give-a-quadratic-equation": [
+    24
+  ],
   "math.us-hs.skill.solve-rational-inequalities-by-sign-chart": [
     3,
     50
   ],
   "math.us-hs.skill.solve-rational-inequalities-in-one-variable": [
-    26
+    4,
+    26,
+    34,
+    54
   ],
   "math.us-hs.skill.solve-rational-inequalities-that-give-a-quadratic-equation": [
-    52
+    52,
+    55
   ],
   "math.us-hs.skill.solve-systems-involving-a-linear-and-a-quadratic-equation": [
     0,
     5,
     8,
     12,
+    15,
+    18,
     40
   ],
+  "math.us-hs.skill.solve-systems-of-linear-equations-by-subtracting-the-equations": [
+    43,
+    57
+  ],
+  "math.us-hs.skill.solve-systems-of-linear-equations-using-elimination-by-addit": [
+    4,
+    27,
+    32,
+    38
+  ],
   "math.us-hs.skill.solve-systems-of-linear-equations-using-elimination-when-mul": [
-    1
+    1,
+    2
   ],
   "math.us-hs.skill.solve-systems-of-linear-equations-using-the-substitution-met": [
     1,
+    13,
+    27,
+    31,
     37
   ],
   "math.us-hs.skill.solve-systems-of-two-quadratic-equations": [
     5,
+    13,
+    18,
     19,
+    36,
     45,
     57
+  ],
+  "math.us-hs.skill.solve-three-part-linear-inequalities": [
+    15
   ],
   "math.us-hs.skill.solve-trigonometric-equations-with-a-common-factor": [
     0,
@@ -1903,6 +2851,7 @@
     16,
     21,
     24,
+    36,
     40,
     45,
     54,
@@ -1915,15 +2864,28 @@
     11,
     41
   ],
+  "math.us-hs.skill.solve-two-sided-bounds-on-absolute-value-expressions": [
+    47
+  ],
   "math.us-hs.skill.solve-unknown-parameters-from-inverse-function-conditions": [
     6,
     37
+  ],
+  "math.us-hs.skill.source-objective-1-10": [
+    11,
+    24,
+    36,
+    57
   ],
   "math.us-hs.skill.source-objective-1-12": [
     57
   ],
   "math.us-hs.skill.source-objective-1-14": [
-    20
+    0,
+    3,
+    20,
+    29,
+    38
   ],
   "math.us-hs.skill.source-objective-1-2": [
     13,
@@ -1942,6 +2904,15 @@
     43,
     46
   ],
+  "math.us-hs.skill.source-objective-1-5": [
+    1,
+    12,
+    15,
+    19,
+    30,
+    37,
+    49
+  ],
   "math.us-hs.skill.source-objective-1-7": [
     0,
     5
@@ -1949,13 +2920,30 @@
   "math.us-hs.skill.source-objective-2": [
     17
   ],
+  "math.us-hs.skill.source-objective-2-10": [
+    7,
+    8,
+    24,
+    29
+  ],
   "math.us-hs.skill.source-objective-2-14": [
     0,
     21,
+    22,
+    31,
     59
   ],
+  "math.us-hs.skill.source-objective-2-3": [
+    40
+  ],
   "math.us-hs.skill.source-objective-2-5": [
-    0
+    0,
+    7,
+    11,
+    14,
+    16,
+    30,
+    51
   ],
   "math.us-hs.skill.source-objective-2-6": [
     0
@@ -1969,15 +2957,23 @@
   "math.us-hs.skill.source-objective-3-14": [
     9,
     12,
+    26,
     27,
     30,
     33,
     37,
-    44
+    44,
+    45
+  ],
+  "math.us-hs.skill.source-objective-3-3": [
+    31
   ],
   "math.us-hs.skill.source-objective-3-5": [
     0,
     20
+  ],
+  "math.us-hs.skill.source-objective-3-7": [
+    0
   ],
   "math.us-hs.skill.source-objective-4-3": [
     9,
@@ -1993,10 +2989,15 @@
     58
   ],
   "math.us-hs.skill.source-objective-4-4": [
+    30,
     39,
     54
   ],
+  "math.us-hs.skill.source-objective-4-7": [
+    32
+  ],
   "math.us-hs.skill.source-objective-5": [
+    1,
     4,
     22
   ],
@@ -2007,6 +3008,11 @@
     27,
     33,
     39
+  ],
+  "math.us-hs.skill.test-one-to-one-and-onto": [
+    15,
+    19,
+    45
   ],
   "math.us-hs.skill.translate-algebraic-equations-and-formulas-into-complete-ver": [
     1
@@ -2022,6 +3028,9 @@
     38,
     46,
     54
+  ],
+  "math.us-hs.skill.use-boundary-inclusion-and-a-valid-test-point-to-select-a-so": [
+    28
   ],
   "math.us-hs.skill.use-double-angle-identities-to-rewrite-and-evaluate-expressions": [
     3,
@@ -2041,8 +3050,37 @@
     57,
     59
   ],
+  "math.us-hs.skill.use-equal-chords-and-equal-arcs-to-find-arc-measures": [
+    16
+  ],
+  "math.us-hs.skill.use-inverse-functions-to-solve-contextual-problems": [
+    9
+  ],
+  "math.us-hs.skill.use-properties-of-parallel-lines-midpoints-and-angle-bisecto": [
+    11,
+    13,
+    19,
+    29,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    44,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59
+  ],
   "math.us-hs.skill.use-properties-of-parallelograms-to-find-angle-measures-and": [
-    22
+    22,
+    24,
+    33
   ],
   "math.us-hs.skill.use-pythagorean-identities-to-find-missing-trig-values-and-s": [
     0,
@@ -2068,7 +3106,37 @@
   ],
   "math.us-hs.skill.use-the-converse-of-the-triangle-proportionality-theorem": [
     10,
-    46
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59
+  ],
+  "math.us-hs.skill.use-the-diagonals-to-prove-or-complete-a-parallelogram": [
+    40,
+    42,
+    50,
+    55,
+    58
   ],
   "math.us-hs.skill.use-the-discriminant-to-determine-the-number-and-type-of-sol": [
     20,
@@ -2079,26 +3147,47 @@
     0
   ],
   "math.us-hs.skill.use-the-distributive-property-to-simplify-algebraic-expressi": [
+    12,
     35,
     38,
+    51,
     58
+  ],
+  "math.us-hs.skill.use-the-hinge-theorem-and-its-converse-to-find-ranges-of-val": [
+    38,
+    41,
+    44,
+    47,
+    50,
+    53,
+    56,
+    59
   ],
   "math.us-hs.skill.use-the-quadratic-formula-to-solve-equations": [
     0,
     3,
     18,
     24,
+    32,
     45,
-    48
+    48,
+    59
   ],
   "math.us-hs.skill.use-the-square-root-property-with-a-perfect-square-trinomial": [
     9,
     24,
     26,
+    29,
     48
   ],
   "math.us-hs.skill.verify-an-inverse-pair-from-a-formula-with-a-physical-doma": [
     4
+  ],
+  "math.us-hs.skill.verify-inverse-functions-by-graphing-with-y-equals-x": [
+    15,
+    39,
+    45,
+    51
   ],
   "math.us-hs.skill.verify-inverse-relations-by-reversing-ordered-pairs": [
     0
@@ -2106,7 +3195,12 @@
   "math.us-hs.skill.verify-that-two-relations-are-inverses-by-using-compositions": [
     0
   ],
+  "math.us-hs.skill.verify-trigonometric-identities-using-fundamental-relationsh": [
+    23,
+    55
+  ],
   "math.us-hs.skill.work-with-implicitly-defined-functions": [
+    4,
     20,
     24,
     32
@@ -2114,10 +3208,27 @@
   "math.us-hs.skill.write-a-geometric-sequence-as-a-function-of-whole-numbers": [
     16
   ],
+  "math.us-hs.skill.write-a-recursive-formula-from-displayed-sequence-terms": [
+    46
+  ],
+  "math.us-hs.skill.write-a-sinusoidal-function-from-its-graph": [
+    5,
+    37
+  ],
   "math.us-hs.skill.write-a-transformed-exponential-equation-from-a-verbal-description": [
     4,
     24,
     34
+  ],
+  "math.us-hs.skill.write-a-two-column-proof-that-solves-an-equation-from-a-congruence": [
+    45,
+    55
+  ],
+  "math.us-hs.skill.write-absolute-value-inequalities-from-symmetric-bounded-graphs": [
+    12
+  ],
+  "math.us-hs.skill.write-absolute-value-inequalities-from-symmetric-exterior-graphs": [
+    33
   ],
   "math.us-hs.skill.write-an-explicit-equation-for-an-arithmetic-sequence": [
     1,
@@ -2141,8 +3252,13 @@
     40,
     53
   ],
+  "math.us-hs.skill.write-and-solve-equations-for-the-angles-of-a-triangle": [
+    46,
+    54
+  ],
   "math.us-hs.skill.write-equations-of-lines-in-slope-intercept-form-that-are-pa": [
     14,
+    50,
     59
   ],
   "math.us-hs.skill.write-inverse-functions-from-linear-equations-in-two-variables": [
@@ -2152,6 +3268,7 @@
     39
   ],
   "math.us-hs.skill.write-linear-equations-in-slope-intercept-form-given-the-slo": [
+    2,
     3,
     13,
     17,
@@ -2171,7 +3288,8 @@
     54
   ],
   "math.us-hs.skill.write-one-sided-limit-statements-at-vertical-asymptotes": [
-    22
+    22,
+    45
   ],
   "math.us-hs.skill.write-parallel-line-equations-through-a-point": [
     31,
@@ -2194,6 +3312,9 @@
     53,
     54
   ],
+  "math.us-hs.skill.write-piecewise-functions-from-tables": [
+    50
+  ],
   "math.us-hs.skill.write-point-slope-equations-from-a-point-and-slope": [
     17,
     27,
@@ -2209,11 +3330,23 @@
     24,
     56
   ],
+  "math.us-hs.skill.write-similarity-statements-for-the-altitude-to-the-hypotenuse": [
+    28,
+    32,
+    36,
+    47,
+    50,
+    54,
+    56,
+    58
+  ],
   "math.us-hs.skill.write-slope-intercept-equations-from-a-point-and-slope": [
     33,
     52
   ],
   "math.us-hs.skill.write-slope-intercept-equations-from-slope-and-y-intercept": [
+    3,
+    23,
     27,
     31,
     39,
@@ -2237,10 +3370,14 @@
     23
   ],
   "math.us-hs.skill.write-the-matrix-of-a-linear-transformation": [
+    12,
+    14,
     32,
-    36
+    36,
+    56
   ],
   "math.us-hs.skill.write-transformed-linear-functions-from-real-world-contexts": [
+    0,
     12,
     34
   ],
@@ -2258,7 +3395,21 @@
     35,
     37,
     48,
+    52,
+    54,
     55,
+    58
+  ],
+  "math.us-hs.skill.write-two-column-paragraph-and-flow-proofs-to-prove-triangle": [
+    22,
+    29,
+    30,
+    40,
+    41,
+    43,
+    44,
+    49,
+    54,
     58
   ],
   "math.us-hs.skill.write-two-column-paragraph-and-flow-proofs-to-prove-triangle-2": [
@@ -2281,6 +3432,15 @@
     42,
     44,
     47,
+    50,
+    52,
+    57
+  ],
+  "math.us-hs.skill.write-two-column-proofs-and-paragraph-proofs-to-show-that-tw": [
+    22,
+    26,
+    41,
+    45,
     50,
     52,
     57

@@ -93,7 +93,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.12.2.describe-how-the-graph-of-a-quadratic-relates-to-y-x-based-o",
+        "skill": "math.us-hs.skill.source-objective-1-10",
         "question": "How do you move the graph of y = x² to get the graph of y = (x + 6)² − 4?",
         "options": [
           "Right 6 and down 4",
@@ -107,7 +107,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.12.2.describe-how-the-graph-of-a-quadratic-relates-to-y-x-based-o",
+        "skill": "math.us-hs.skill.source-objective-2-10",
         "question": "Compare the graph of y = −(1/3)x² with the graph of y = x².",
         "options": [
           "It opens down and is wider",
@@ -121,7 +121,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.12.2.write-quadratic-equations-given-a-graph-using-transformation",
+        "skill": "math.us-hs.skill.source-objective-1-10",
         "question": "A parabola has the same shape and direction as y = x². Its vertex is (−4, 3). Write its equation in the form y = ax² + bx + c.",
         "answer": [
           "y=x^2+8x+19"
@@ -139,7 +139,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.12.2.write-quadratic-equations-given-a-graph-using-transformation",
+        "skill": "math.us-hs.skill.source-objective-3-10",
         "question": "The path of water from a fountain is a parabola with the equation y = a(x − h)² + k. The water starts at (0, 0). The vertex is (6, 9). Find a. Enter only the number, as a fraction or a decimal.",
         "answer": "-1/4",
         "answerFormat": "exactValue",
@@ -181,7 +181,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.12.3.solve-quadratic-equations-by-finding-x-intercepts-of-the-rel",
+        "skill": "",
         "question": "Use the graph to solve x² + 2x − 8 = 0. Separate the numbers with a comma.",
         "answer": "-4, 2",
         "answerFormat": "numberSet",
@@ -212,7 +212,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.12.3.interpret-zeros-of-a-quadratic-function-in-real-world-contex",
+        "skill": "",
         "question": "A ball is thrown from a roof. Its height after t seconds is h = −5t² + 15t + 50 meters. The graph of h crosses the t-axis at t = −2 and t = 5. After how many seconds does the ball hit the ground?",
         "answer": 5,
         "wrong": [
@@ -226,7 +226,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.12.3.interpret-zeros-of-a-quadratic-function-in-real-world-contex",
+        "skill": "",
         "question": "A shop sells a toy for x dollars. The graph of its daily profit crosses the x-axis at x = 10 and x = 40. What do the two zeros mean?",
         "options": [
           "The greatest profit is $40",
@@ -590,7 +590,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.12.9.source-objective-1",
+        "skill": "math.us-hs.skill.add-and-subtract-polynomials-by-combining-like-terms",
         "question": "Let f(x) = 4x² − 3x + 2 and g(x) = x² + 5x − 6. Find (f + g)(x).",
         "answer": {
           "polynomial": "5x^2+2x-4"
@@ -636,7 +636,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.12.9.source-objective-2",
+        "skill": "",
         "question": "A jacket has a price of x dollars. First, the store cuts the price in half. The rule is f(x) = 0.5x. Next, a coupon takes away $15. The rule is g(x) = x − 15. Which expression gives the final price?",
         "options": [
           "f(g(x))",

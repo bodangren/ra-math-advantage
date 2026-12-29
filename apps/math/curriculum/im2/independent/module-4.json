@@ -15,7 +15,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.us-hs.skill.write-similarity-statements-for-the-altitude-to-the-hypotenuse",
+        "skill": "",
         "question": "Triangle PQR has a right angle at R. S is the foot of the altitude from R to hypotenuse PQ. Which statement has the vertices in the correct order?",
         "options": [
           "Triangle PQR is similar to triangle PSR.",
@@ -141,7 +141,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.4.3.find-the-midpoint-of-a-segment-in-three-dimensional-space-an",
+        "skill": "",
         "question": "Find the midpoint of the segment from A(−5, 3, 8) to B(1, 7, −2). Enter three coordinates, such as (1, 2, 3).",
         "answer": [
           "(-2,5,3)",
@@ -161,7 +161,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.4.3.find-the-midpoint-of-a-segment-in-three-dimensional-space-an",
+        "skill": "math.us-hs.skill.graph-a-rectangular-solid-and-find-the-distance-between-two",
         "question": "Two drones are at A(2, 8, 30) and B(14, 24, 51). The coordinates are in meters. A third drone is at the midpoint of AB. How far is the third drone from A, in meters?",
         "answer": 14.5,
         "wrong": [
@@ -177,7 +177,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.4.4.find-missing-side-lengths-in-45-45-90-and-30-60-90-triangles",
+        "skill": "",
         "question": "The shorter leg of a 30°-60°-90° triangle is 11 cm long. Find the longer leg in centimeters. Give an exact answer. You can type 2√5 as 2sqrt(5).",
         "answer": "11√3",
         "answerFormat": "trigExact",
@@ -228,7 +228,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.4.4.apply-special-right-triangle-ratios-to-solve-real-world-prob",
+        "skill": "",
         "question": "A straight ramp makes a 30° angle with level ground. The top of the ramp is 1.5 m above the ground. Find the length of the ramp in meters.",
         "answer": 3,
         "wrong": [
@@ -244,7 +244,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.4.5.find-trigonometric-ratios-sine-cosine-tangent-for-acute-angl",
+        "skill": "",
         "question": "Triangle ABC has a right angle at C. AC = 8 cm, BC = 15 cm and AB = 17 cm. Find cos A as a fraction.",
         "answer": "8/17",
         "answerFormat": "exactValue",
@@ -312,7 +312,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.us-hs.skill.use-an-angle-of-elevation-to-find-a-height-or-a-distance",
+        "skill": "math.us-hs.skill.use-trigonometric-ratios-to-find-missing-side-lengths-and-an",
         "question": "You stand on level ground 40 m from the base of a building. From ground level, the angle of elevation to the top is 52°. Find the height of the building in meters. Round to the nearest tenth.",
         "answer": {
           "value": 51.2,
@@ -440,7 +440,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.4.8.apply-the-law-of-cosines-to-find-missing-sides-and-angles-in",
+        "skill": "",
         "question": "Two sides of a triangle are 8 cm and 15 cm. The angle between them is 60°. Find the length of the third side in centimeters.",
         "answer": 13,
         "wrong": [
@@ -469,7 +469,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.4.8.determine-whether-to-use-law-of-sines-or-law-of-cosines-and",
+        "skill": "",
         "question": "Which triangle must you begin to solve with the Law of Cosines?",
         "options": [
           "A = 40°, B = 65°, a = 9",

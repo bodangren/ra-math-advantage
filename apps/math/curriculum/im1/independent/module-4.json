@@ -33,7 +33,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.4.1.interpret-intercepts-in-the-context-of-real-world-situations",
+        "skill": "math.us-hs.skill.solve-multi-step-linear-equations-using-properties-of-equali",
         "question": "The equation y = 24 − 1.5x gives the height of a candle, in centimeters, after it burns for x hours. After how many hours does the candle have no height left?",
         "answer": 16,
         "wrong": [
@@ -46,7 +46,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.4.1.interpret-intercepts-in-the-context-of-real-world-situations",
+        "skill": "",
         "question": "The equation y = 20x + 45 gives the cost, in dollars, to rent a bike for x days. What does the y-intercept mean?",
         "options": [
           "There is a fixed cost of $45 before any days are added.",
@@ -184,7 +184,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.us-hs.skill.interpret-slope-and-rate-of-change-in-real-world-contexts-in",
+        "skill": "",
         "question": "The equation y = 0.5x + 12 gives the height of a plant, in centimeters, after x days. What does the 0.5 mean?",
         "options": [
           "The plant is 0.5 cm tall at the start.",
@@ -250,7 +250,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.us-hs.skill.write-transformed-linear-functions-from-real-world-contexts",
+        "skill": "",
         "question": "The price, in dollars, to rent a boat for x hours is f(x) = 6x + 4. The company doubles every price. Write the new rule in the form y = mx + b.",
         "answer": [
           "y=12x+8"
@@ -322,7 +322,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.us-hs.skill.model-a-real-world-situation-with-an-arithmetic-sequence",
+        "skill": "math.us-hs.skill.write-an-explicit-equation-for-an-arithmetic-sequence",
         "question": "A worker makes a stack of boxes. Row 1 has 40 boxes. Each new row has 3 fewer boxes than the row before it. Write an expression for the number of boxes in row n. Enter only the simplified expression.",
         "answer": {
           "polynomial": "-3n+43"
@@ -358,7 +358,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.us-hs.skill.identify-the-domain-and-range-of-step-functions",
+        "skill": "",
         "question": "In f(x) = 2⌊x⌋, the symbol ⌊x⌋ means the greatest integer that is less than or equal to x. What is the range of f?",
         "options": [
           "All real numbers",
@@ -372,7 +372,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.4.6.model-real-world-situations-with-step-functions",
+        "skill": "",
         "question": "Parking costs $4 for each hour. A part of an hour costs the same as a full hour. How much do you pay for 3 hours and 20 minutes, in dollars?",
         "answer": 16,
         "alsoCorrect": [
@@ -440,7 +440,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.us-hs.skill.evaluate-absolute-value-expressions-by-substituting-given-va",
+        "skill": "",
         "question": "A bag must weigh 75 grams. The function E(x) = |x − 75| gives the error, in grams, for a bag that weighs x grams. What is the error for a bag that weighs 71 grams?",
         "answer": 4,
         "wrong": [

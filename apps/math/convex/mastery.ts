@@ -11,7 +11,12 @@ import {
   skillsOfLesson,
   type CourseKey,
 } from "../lib/mastery/graph";
-import { CHECK_ATTEMPTS, checkResults, lessonResults } from "../lib/mastery/lesson-evidence";
+import {
+  CHECK_ATTEMPTS,
+  checkResults,
+  lessonResults,
+  practiceSetResult,
+} from "../lib/mastery/lesson-evidence";
 import { dueReviews, nextSkill } from "../lib/mastery/next";
 import {
   isDifficult,
@@ -81,14 +86,7 @@ export async function studentResults(ctx: QueryCtx, studentId: Id<"profiles">) {
     correct: correct.every(Boolean),
     at: submittedAt,
   }));
-  for (const row of attempts)
-    if (getSkill(row.id))
-      results.push({
-        skillId: currentSkillId(row.id),
-        question: `im3-skill.${row.form}`,
-        correct: row.correct.every(Boolean),
-        at: row.submittedAt,
-      });
+  for (const row of attempts) results.push(...practiceSetResult(row));
   for (const row of firstWork) results.push(...lessonResults(names.get(row.activityId), row));
   for (const row of checks) results.push(...checkResults(row.stableActivityId, row));
   return results;
@@ -190,6 +188,9 @@ export async function nextFor(
     hasNew: (id) => newForm(id) !== undefined,
     // A reported objective can have skills of a lesson that is not assigned now.
     canReview: (id) => measured.has(id) || isTaughtBy(courseKey, lessons, id),
+    unfinished: objectives
+      .filter((o) => !PROVEN.has(o.state) && !unproven.includes(o))
+      .flatMap((o) => o.skillIds),
     results,
     today,
     now,

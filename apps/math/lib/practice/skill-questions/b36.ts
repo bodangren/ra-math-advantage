@@ -684,9 +684,11 @@ const compareSets = (i: number): Question => {
     [1, 1],
   ];
   const [one, two] = both[(i * 4) % 9];
+  // Few draws have this combination. The search is long unless A starts higher.
+  const rare = kind === 1 && one === 2 && two === 1;
   const [a, b] = search(4280 + i, (r) => {
     const make = (shape: number) => {
-      const start = r(5, 30);
+      const start = rare && shape === one ? r(35, 45) : r(5, 30);
       const d = shaped(r, shape, n).map((x) => start + x);
       const [p, u, v, w, z] = summary(d);
       const [outer, inner] = [z - w - (u - p), w - v - (v - u)];

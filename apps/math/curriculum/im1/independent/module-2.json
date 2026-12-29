@@ -50,7 +50,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.2.1.translate-algebraic-equations-and-formulas-into-complete-ver",
+        "skill": "",
         "question": "The formula C = 12h + 30 gives the cost C, in dollars, to rent a boat for h hours. What does the 30 mean?",
         "options": [
           "The cost for each hour is $30.",
@@ -99,7 +99,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.2.2.write-and-solve-one-step-equations-to-model-real-world-situa",
+        "skill": "math.us-hs.skill.solve-one-step-equations-by-addition-or-subtraction",
         "question": "The temperature rises 15°C. It is now 4°C. Write and solve an equation. What was the temperature at the start, in °C?",
         "answer": -11,
         "wrong": [
@@ -111,7 +111,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.2.2.write-and-solve-one-step-equations-to-model-real-world-situa",
+        "skill": "math.us-hs.skill.solve-one-step-equations-involving-addition-subtraction-mult",
         "question": "A store takes 30% off the price of a jacket. The sale price is $63. Write and solve an equation. What was the first price, in dollars?",
         "answer": 90,
         "alsoCorrect": [
@@ -193,7 +193,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.2.4.solve-linear-equations-that-have-the-variable-on-both-sides",
+        "skill": "math.us-hs.skill.solve-multi-step-linear-equations-using-properties-of-equali",
         "question": "Solve 9x − 4 = 5x + 24.",
         "answer": 7,
         "alsoCorrect": [
@@ -380,7 +380,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.2.7.solve-literal-equations-and-formulas-for-a-specified-variabl",
+        "skill": "",
         "question": "Solve y = 3x + b for b. Enter only the expression that equals b. Do not enter \"b =\".",
         "answer": {
           "polynomial": "y-3x"

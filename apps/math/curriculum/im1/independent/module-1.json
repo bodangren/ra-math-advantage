@@ -156,7 +156,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.1.3.use-the-commutative-associative-identity-and-inverse-propert",
+        "skill": "",
         "question": "Use properties to find 25 × 7 × 4 in an easy way. What is the product?",
         "answer": 700,
         "wrong": [
@@ -168,7 +168,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.1.3.use-the-commutative-associative-identity-and-inverse-propert",
+        "skill": "",
         "question": "Which property explains this step? (17 + 6) + 4 = 17 + (6 + 4)",
         "options": [
           "Commutative Property of Addition",
@@ -186,7 +186,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.1.4.apply-the-distributive-property-to-rewrite-and-evaluate-nume",
+        "skill": "",
         "question": "Use the Distributive Property to find 7 × 103.",
         "answer": 721,
         "wrong": [
@@ -198,7 +198,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.1.4.apply-the-distributive-property-to-rewrite-and-evaluate-nume",
+        "skill": "",
         "question": "One costume needs 4 1/2 yards of cloth. How many yards do 8 costumes need?",
         "answer": 36,
         "wrong": [
@@ -263,7 +263,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.1.5.write-absolute-value-expressions-that-model-real-world-dista",
+        "skill": "",
         "question": "The temperature is −4 °C in the morning and 9 °C at noon. Find the distance between these temperatures, in degrees Celsius.",
         "answer": 13,
         "wrong": [
@@ -275,7 +275,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.1.5.evaluate-absolute-value-expressions-by-substituting-given-va",
+        "skill": "",
         "question": "Evaluate |x + 3| when x = −11.",
         "answer": 8,
         "wrong": [
@@ -303,7 +303,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.1.6.use-ratios-and-percentages-as-metrics-to-model-real-world-si",
+        "skill": "",
         "question": "A player makes 18 of 24 shots. What percent of the shots does the player make?",
         "answer": 75,
         "answerFormat": "percent",
@@ -319,7 +319,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.1.6.use-ratios-and-percentages-as-metrics-to-model-real-world-si",
+        "skill": "",
         "question": "A family earns $4,000 each month and pays $1,300 each month for debt. What percent of the income pays for debt?",
         "answer": 32.5,
         "answerFormat": "percent",
@@ -335,7 +335,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.1.6.determine-a-reasonable-level-of-accuracy-when-performing-mul",
+        "skill": "",
         "question": "One van holds 7 students. 45 students go on a trip. How many vans does the school need?",
         "answer": 7,
         "wrong": [
@@ -347,7 +347,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.1.6.determine-a-reasonable-level-of-accuracy-when-performing-mul",
+        "skill": "",
         "question": "A scale shows mass to the nearest gram. A calculator gives 48.66667 grams for the mean of three masses. Which report has a reasonable accuracy for this scale?",
         "options": [
           "48.66667 grams",

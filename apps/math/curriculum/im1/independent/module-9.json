@@ -62,7 +62,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.9.2.select-an-appropriate-data-display-and-justify-the-choice",
+        "skill": "",
         "question": "A student asks 90 people, \"What is your favorite sport?\" The student wants to compare the number of people for each sport. Which display is best?",
         "options": [
           "Histogram",
@@ -75,7 +75,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.9.2.select-an-appropriate-data-display-and-justify-the-choice",
+        "skill": "",
         "question": "A city measures the time of 300 bus trips. The times are measurements such as 12.4 minutes. Why is a histogram a good display for these data?",
         "options": [
           "It shows every exact time",
@@ -89,7 +89,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.9.2.analyze-data-displays-to-draw-conclusions-and-answer-questio",
+        "skill": "",
         "question": "A dot plot shows the number of goals that each player scored. There are 4 dots above 0, 6 dots above 1, 5 dots above 2, 2 dots above 3 and 1 dot above 4. How many players scored 2 or more goals?",
         "answer": 8,
         "wrong": [
@@ -103,7 +103,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.9.2.analyze-data-displays-to-draw-conclusions-and-answer-questio",
+        "skill": "",
         "question": "A histogram shows wait times in minutes. The interval 0 ≤ t < 10 has 6 people. The interval 10 ≤ t < 20 has 9 people. The interval 20 ≤ t < 30 has 7 people. The interval 30 ≤ t < 40 has 3 people. What percent of the people wait 20 minutes or more?",
         "answer": 40,
         "answerFormat": "percent",
@@ -122,7 +122,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.9.3.identify-sample-bias-in-survey-and-sampling-methods-and-expl",
+        "skill": "",
         "question": "A school wants to know how all its students travel to school. A teacher asks only the students at the bus stop. Why is this sample biased?",
         "options": [
           "The question tells the students which answer to give",
@@ -136,7 +136,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.9.3.identify-sample-bias-in-survey-and-sampling-methods-and-expl",
+        "skill": "",
         "question": "A company has 400 workers. It wants to know if all its workers like the new lunch menu. Which sample is best?",
         "options": [
           "40 workers chosen at random from the list of all workers",
@@ -150,7 +150,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.9.3.evaluate-graph-scale-misrepresentation",
+        "skill": "",
         "question": "A bar graph shows 60 visits for Monday and 90 visits for Friday. The vertical axis starts at 50. The Friday bar looks 4 times as tall as the Monday bar. The real number of visits on Friday is how many times the real number on Monday?",
         "answer": 1.5,
         "alsoCorrect": [
@@ -166,7 +166,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.9.3.evaluate-graph-scale-misrepresentation",
+        "skill": "",
         "question": "A bar graph compares the votes for three students: 200, 204 and 207. The vertical axis starts at 198. How does this scale affect the graph?",
         "options": [
           "The differences look smaller than they are",
@@ -256,7 +256,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.us-hs.skill.explain-interquartile-range-as-middle-half-spread",
+        "skill": "",
         "question": "A box plot shows the ages of many visitors. The minimum is 12, the first quartile is 20, the median is 26, the third quartile is 34 and the maximum is 60. About what percent of the visitors are from 20 to 60 years old?",
         "answer": 75,
         "answerFormat": "percent",
@@ -285,7 +285,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.us-hs.skill.select-a-measure-of-center-and-justify-the-selection",
+        "skill": "math.us-hs.skill.determine-the-median-of-a-data-set",
         "question": "Five repairs cost $40, $45, $50, $55 and $310. One cost is an outlier. Choose the mean or the median to describe a typical cost. What is the value of the better measure, in dollars?",
         "answer": 50,
         "wrong": [
@@ -302,7 +302,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.us-hs.skill.determine-a-named-center-statistic-after-adding-a-constant",
+        "skill": "",
         "question": "A data set has mean 24 and range 10. Add 5 to every value. What is the new mean?",
         "answer": 29,
         "wrong": [
@@ -315,7 +315,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.us-hs.skill.determine-a-named-spread-statistic-after-multiplying-by-a-constant",
+        "skill": "",
         "question": "A scientist records temperatures in degrees Celsius. The standard deviation is 4. To change each value to degrees Fahrenheit, multiply it by 1.8 and then add 32. What is the new standard deviation?",
         "answer": 7.2,
         "wrong": [
@@ -328,7 +328,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.us-hs.skill.compare-distribution-spreads-using-given-evidence",
+        "skill": "",
         "question": "Two box plots show test scores. Class A has first quartile 70, median 78 and third quartile 86. Class B has first quartile 66, median 82 and third quartile 92. How much greater is the interquartile range of Class B than the interquartile range of Class A?",
         "answer": 10,
         "wrong": [
@@ -341,7 +341,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.us-hs.skill.interpret-standard-deviation-in-context",
+        "skill": "",
         "question": "Two histograms show delivery times in minutes. Both distributions are symmetric. Service P has mean 40 and standard deviation 3. Service Q has mean 40 and standard deviation 9. Which statement is true?",
         "options": [
           "The centers are equal, and P has more spread",
@@ -386,7 +386,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.9.7.calculate-a-conditional-relative-frequency-in-a-stated-direction",
+        "skill": "",
         "question": "A survey asks 50 adults and 30 teenagers about a map app. The app is used by 16 of the adults and 24 of the teenagers. What percent of the teenagers use the app?",
         "answer": 80,
         "answerFormat": "percent",

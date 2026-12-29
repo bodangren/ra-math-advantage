@@ -17,7 +17,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.8.1.identify-exponential-behavior-from-data-using-common-ratios",
+        "skill": "",
         "question": "A phone is worth $800 when it is new. It is worth $600 after 1 year, $450 after 2 years and $337.50 after 3 years. What is the common ratio?",
         "answer": 0.75,
         "alsoCorrect": [
@@ -33,7 +33,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.8.1.determine-the-domain-and-range-of-an-exponential-function",
+        "skill": "",
         "question": "What is the range of the function y = −5(3)^x?",
         "options": [
           "y > 0",
@@ -47,7 +47,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.8.1.determine-the-domain-and-range-of-an-exponential-function",
+        "skill": "",
         "question": "What is the range of the function y = 2^x + 6? Enter an inequality, such as y < 1.",
         "answer": [
           "y>6",
@@ -68,7 +68,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.us-hs.skill.describe-transformations-of-exponential-functions-verbally-a",
+        "skill": "math.us-hs.skill.describe-horizontal-translations-of-exponential-functions-from-equations",
         "question": "Let f(x) = 6^x and g(x) = 6^(x − 4) + 9. How does the graph of f move to make the graph of g?",
         "options": [
           "Left 4 units and up 9 units",
@@ -95,7 +95,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.us-hs.skill.write-a-transformed-exponential-equation-from-a-verbal-description",
+        "skill": "",
         "question": "Start with f(x) = 2^x. Shift the graph left 3 units and down 5 units. Which rule describes the new graph?",
         "options": [
           "g(x) = 2^(x − 3) − 5",
@@ -109,7 +109,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.8.2.write-a-transformed-exponential-equation-from-a-verbal-description",
+        "skill": "",
         "question": "Start with f(x) = 3^x. Stretch the graph vertically by a factor of 4. Next, reflect it across the x-axis. Then shift it up 7 units. The new rule is g(x) = a(3)^x + k. Find (a, k). Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(-4,7)",
@@ -129,7 +129,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.8.3.write-an-exponential-function-given-two-points-on-its-graph",
+        "skill": "",
         "question": "The graph of f(x) = a(b)^x contains the points (0, 6) and (1, 30). Find (a, b). Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(6,5)",
@@ -269,7 +269,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.8.5.determine-whether-a-given-sequence-is-geometric-by-checking",
+        "skill": "",
         "question": "The sequence 64, −48, 36, −27 is geometric. Check the ratio of each pair of terms. What is the common ratio?",
         "answer": -0.75,
         "alsoCorrect": [
@@ -285,7 +285,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.8.5.evaluate-a-specified-term-of-a-geometric-sequence-with-an-explicit-formula",
+        "skill": "",
         "question": "A geometric sequence has first term 4 and common ratio 3. What is the 7th term?",
         "answer": 2916,
         "wrong": [
@@ -299,7 +299,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.8.5.evaluate-a-specified-term-of-a-geometric-sequence-with-an-explicit-formula",
+        "skill": "",
         "question": "A ball bounces many times. The first bounce is 162 centimeters high. Each new bounce is 2/3 as high as the bounce before it. How high is the 5th bounce, in centimeters?",
         "answer": 32,
         "wrong": [

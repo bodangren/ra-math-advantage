@@ -17,7 +17,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.5.1.identify-and-name-circles-radii-chords-and-diameters-use-the",
+        "skill": "",
         "question": "A circle has center K. Points D, E and F are on the circle. Segment DE passes through K. Segment EF does not pass through K. Which segment is a chord but not a diameter?",
         "options": [
           "DE",
@@ -31,7 +31,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.us-hs.skill.solve-linear-equations-that-have-the-variable-on-both-sides",
+        "skill": "math.us-hs.skill.solve-geometry-problems-with-the-variable-on-both-sides",
         "question": "A circle has center M. Point T is on the circle. MT = 2x + 3 feet. A diameter of the circle is 5x − 1 feet long. Find the radius in feet.",
         "answer": 17,
         "wrong": [
@@ -59,7 +59,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.5.2.find-central-angle-measures-and-arc-measures-in-degrees-clas",
+        "skill": "",
         "question": "Points A, B and C are on a circle. Minor arc AB measures 128°. Major arc ACB is the other arc from A to B. Find the measure of arc ACB in degrees.",
         "answer": 232,
         "answerFormat": "degrees",
@@ -215,7 +215,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.5.4.prove-theorems-about-inscribed-angles-and-apply-properties-o",
+        "skill": "",
         "question": "Points J, K and L are on a circle. Angle JKL is a right angle. Which statement must be true?",
         "options": [
           "Segment JL has the same length as a radius.",
@@ -351,7 +351,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.5.7.write-the-equation-of-a-circle-in-standard-form-given-center",
+        "skill": "",
         "question": "A circle has center (−4, 3) and radius 6. Which equation is correct?",
         "options": [
           "(x − 4)² + (y + 3)² = 36",
@@ -365,7 +365,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.us-hs.skill.write-the-equation-of-a-circle-from-points",
+        "skill": "",
         "question": "A circle has center (1, 2). The point (7, 10) is on the circle. The equation of the circle is (x − 1)² + (y − 2)² = k. Find k. Enter only the number.",
         "answer": 100,
         "wrong": [
@@ -409,7 +409,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.5.8.write-the-equation-of-a-parabola-given-the-focus-and-directr",
+        "skill": "",
         "question": "A parabola has focus (0, 7) and directrix y = −7. Its equation is x² = ky. Find k. Enter only the number.",
         "answer": 28,
         "wrong": [
@@ -422,7 +422,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.us-hs.skill.find-the-focus-and-directrix-from-the-equation-of-a-parabola",
+        "skill": "",
         "question": "A parabola has the equation (x − 3)² = −12(y − 4). Find its focus. Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(3,1)",
@@ -442,7 +442,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.5.8.apply-parabolic-equations-to-real-world-contexts-highways-tu",
+        "skill": "",
         "question": "The mirror in a flashlight has the shape of the parabola x² = 10y. The units are centimeters. The vertex is (0, 0). The bulb is at the focus. Find the distance from the vertex to the bulb in centimeters.",
         "answer": 2.5,
         "wrong": [

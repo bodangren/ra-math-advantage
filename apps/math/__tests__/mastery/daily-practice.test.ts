@@ -313,7 +313,7 @@ describe("the work of a lesson", () => {
   it.each([
     ["im1", "1.1", 0],
     ["im2", "1.1", 0],
-    ["im3", "6.4", 4],
+    ["im3", "6.4", 9],
   ] as const)(
     "counts the first answers of %s Lesson %s one time",
     async (courseKey, n, example) => {
@@ -330,12 +330,13 @@ describe("the work of a lesson", () => {
   );
 
   it.each(["im1", "im2"] as const)("counts the first answer to a checkpoint of %s", async (key) => {
-    const skill = (checkpointSkills[key] as Record<string, string | null>)["module-1-lesson-1"]!;
+    const [slug, skill] = Object.entries(checkpointSkills[key]).find((entry) => entry[1])!;
     const row = { attemptOrdinal: 1, score: 1, maxScore: 1, submittedAt: 5 };
     const parts = [{ partId: "response", isCorrect: true, hintsUsed: 0 }];
-    const id = `math.${key}.lesson.1.1.checkpoint`;
+    const [, unit, lesson] = /^module-(\d+)-lesson-(\d+)$/.exec(slug)!;
+    const id = `math.${key}.lesson.${unit}.${lesson}.checkpoint`;
     expect(lessonResults(id, { ...row, submissionData: { parts } })).toEqual([
-      { skillId: currentSkillId(skill), question: `${id}.all`, correct: true, at: 5 },
+      { skillId: currentSkillId(skill!), question: `${id}.all`, correct: true, at: 5 },
     ]);
     expect(lessonResults(id, { ...row, attemptOrdinal: 2, submissionData: { parts } })).toEqual([]);
     const helped = [{ ...parts[0], hintsUsed: 1 }];

@@ -31,7 +31,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.2.1.find-the-sum-of-exterior-angles-and-apply-exterior-angle-rel",
+        "skill": "",
         "question": "A regular polygon has 40 sides. Find the measure of each exterior angle in degrees.",
         "answer": 9,
         "answerFormat": "degrees",
@@ -233,7 +233,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.us-hs.skill.use-slopes-to-decide-if-a-quadrilateral-is-a-rectangle",
+        "skill": "",
         "question": "ABCD is a parallelogram with vertices A(−1, 0), B(5, 2), C(6, 6) and D(0, 4). Is ABCD a rectangle? Choose the correct decision with a correct reason.",
         "options": [
           "Yes. Opposite sides are parallel.",
@@ -251,7 +251,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.2.5.apply-properties-of-rhombi-and-squares-to-find-angle-measure",
+        "skill": "",
         "question": "ABCD is a rhombus with diagonal AC. Angle BAC measures 29°. Find the measure of angle ABC in degrees.",
         "answer": 122,
         "answerFormat": "degrees",
@@ -262,7 +262,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.2.5.apply-properties-of-rhombi-and-squares-to-find-angle-measure",
+        "skill": "",
         "question": "Each side of a rhombus is 25 cm long. One diagonal is 14 cm long. Find the length of the other diagonal in centimeters.",
         "answer": 48,
         "wrong": [

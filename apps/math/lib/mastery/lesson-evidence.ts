@@ -1,6 +1,7 @@
 import checkpointSkills from "../../curriculum/checkpoint-skills.json";
 import checkPartSkills from "../../curriculum/precalc/check-part-skills.json";
 import exerciseSkills from "../../curriculum/im3/exercise-skills.json";
+import practiceSetSkills from "../../curriculum/im3/practice-set-skills.json";
 import credit from "../../curriculum/im3/skill-graph/im3-independent-practice-credit.json";
 import { independentLesson } from "../courses/independent";
 import { stepProgressLimit } from "../precalc/practice/transfer-question";
@@ -89,6 +90,35 @@ export function lessonResults(stableActivityId: string | undefined, row: Submiss
   );
 }
 
+/**
+ * The skill that a question of the older IM3 skill practice proves. A set without an entry proves the
+ * skill of its own name. A set with null, or one form of a set with null, proves no skill.
+ */
+const practiceSets: Record<string, string | null> = practiceSetSkills;
+
+/** What one answer of the older IM3 skill practice proves. */
+export function practiceSetResult(row: {
+  id: string;
+  form: number;
+  correct: boolean[];
+  submittedAt: number;
+}): Result[] {
+  const entry = practiceSets[`${row.id} ${row.form}`];
+  const skill = entry === undefined ? practiceSets[row.id] : entry;
+  const skillId = currentSkillId(skill === undefined ? row.id : (skill ?? ""));
+  return getSkill(skillId)
+    ? [
+        {
+          skillId,
+          // Two sets can prove one skill, so the question keeps the name of its set.
+          question: skill ? `im3-skill.${row.id}.${row.form}` : `im3-skill.${row.form}`,
+          correct: row.correct.every(Boolean),
+          at: row.submittedAt,
+        },
+      ]
+    : [];
+}
+
 const checks = new Map(transferSkills.map((check) => [`${check.nodeId}.transfer.v1`, check]));
 /**
  * The parts of an AP check that prove another skill than the check. These parts must prove that skill
@@ -101,8 +131,11 @@ const CHECK_QUESTIONS = 12;
 /** Check 776 has two types of question, so it has 24. */
 export const CHECK_ATTEMPTS = stepProgressLimit(776);
 const SKILL = "math.us-hs.skill.";
-/** These checks change the type of question with the attempt. Some attempts prove another skill. */
-const typeSkills: Record<number, (seed: number) => string | false> = {
+/** These checks change the type of question with the attempt. Some attempts prove another skill or none. */
+const typeSkills: Record<number, (seed: number) => string | null | false> = {
+  // The function has its usual period, so the student does not use the step of the skill.
+  916: (seed) => seed < 4 && null,
+  918: (seed) => seed % 3 === 0 && null,
   921: (seed) => seed % 3 === 2 && `${SKILL}find-an-inverse-rule-on-a-restricted-tangent-domain`,
   925: (seed) => seed % 4 < 2 && `${SKILL}graph-limacons-cardioids-and-polar-circles`,
   933: (seed) => seed % 3 !== 0 && `${SKILL}parametrize-a-hyperbola-with-secant-and-tangent`,
@@ -113,7 +146,8 @@ export function checkResults(stableActivityId: string | undefined, row: Submissi
   const check = checks.get(stableActivityId ?? "");
   if (!check || !row.attemptOrdinal || row.score === undefined || !row.maxScore) return [];
   const seed = (row.attemptOrdinal - 1) % CHECK_QUESTIONS;
-  const own = typeSkills[check.row]?.(seed) || check.nodeId;
+  const type = typeSkills[check.row]?.(seed);
+  const own = type === null ? null : type || check.nodeId;
   const groups = Map.groupBy(row.submissionData.parts, ({ partId }) => {
     const skill = partSkills[check.row]?.[partId];
     return skill === undefined ? own : skill;

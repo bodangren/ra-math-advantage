@@ -1,20 +1,20 @@
 {
   "901": {
     "vertex": null,
-    "branch": "math.us-hs.skill.find-inverses-of-relations",
-    "domain": "math.us-hs.skill.find-inverses-of-relations",
-    "value": "math.us-hs.skill.find-inverses-of-relations",
-    "verify": "math.us-hs.skill.find-inverses-of-relations"
+    "branch": null,
+    "domain": null,
+    "value": null,
+    "verify": null
   },
   "923": {
-    "missing": "math.us-hs.skill.rewrite-trigonometric-expressions-with-the-pythagorean-identity",
-    "square": "math.us-hs.skill.rewrite-trigonometric-expressions-with-the-pythagorean-identity",
-    "domain": "math.us-hs.skill.rewrite-trigonometric-expressions-with-the-pythagorean-identity",
+    "missing": null,
+    "square": null,
+    "domain": null,
     "double": null
   },
   "930": {
-    "vx": "math.us-hs.skill.parametrize-motion-along-a-line-segment",
-    "vy": "math.us-hs.skill.parametrize-motion-along-a-line-segment"
+    "vx": null,
+    "vy": null
   },
   "931": {
     "trend": "math.us-hs.skill.describe-how-x-and-y-change-together-on-an-implicit-curve",
@@ -57,7 +57,9 @@
   "890": {
     "prediction": null,
     "residual": null,
-    "reliability": null
+    "reliability": null,
+    "slope": "math.us-hs.skill.calculate-linear-regression-equations-with-technology",
+    "intercept": "math.us-hs.skill.calculate-linear-regression-equations-with-technology"
   },
   "891": {
     "ratio": "math.us-hs.skill.write-a-geometric-sequence-as-a-function-of-whole-numbers",
@@ -66,11 +68,13 @@
   "899": {
     "forward": "math.us-hs.skill.evaluate-compositions-of-functions-for-given-values",
     "reverse": "math.us-hs.skill.evaluate-compositions-of-functions-for-given-values",
-    "domain": "math.us-hs.skill.find-the-domain-of-a-composition-of-two-functions"
+    "domain": null,
+    "middle": "math.us-hs.skill.find-compositions-with-a-quadratic-outside-function",
+    "constant": "math.us-hs.skill.find-compositions-with-a-quadratic-outside-function"
   },
   "905": {
-    "power": "math.us-hs.skill.solve-exponential-equations-by-writing-equal-bases",
-    "exact": "math.us-hs.skill.solve-exponential-equations-by-rewriting-or-by-logarithms"
+    "power": null,
+    "exact": null
   },
   "906": {
     "threshold": "math.us-hs.skill.solve-exponential-inequalities-by-comparing-exponents",
@@ -78,17 +82,27 @@
   },
   "867": {},
   "885": {
-    "remainder": null
+    "remainder": null,
+    "hole": "math.us-hs.skill.find-rational-function-zeros-with-domain-restrictions",
+    "pole": "math.us-hs.skill.find-rational-function-zeros-with-domain-restrictions",
+    "zero": "math.us-hs.skill.find-rational-function-zeros-with-domain-restrictions"
   },
   "878": {},
   "860": {
-    "speed": null
+    "speed": null,
+    "displacement": "math.us-hs.skill.estimate-and-verify-average-rate-of-change-from-a-graph",
+    "velocity": "math.us-hs.skill.estimate-and-verify-average-rate-of-change-from-a-graph"
   },
   "861": {
     "rate": null
   },
   "866": {
-    "speed": null
+    "speed": null,
+    "velocity1": "math.us-hs.skill.estimate-and-verify-average-rate-of-change-from-a-graph",
+    "velocity2": "math.us-hs.skill.estimate-and-verify-average-rate-of-change-from-a-graph",
+    "velocity3": "math.us-hs.skill.estimate-and-verify-average-rate-of-change-from-a-graph",
+    "sign": "math.us-hs.skill.estimate-and-verify-average-rate-of-change-from-a-graph",
+    "trend": "math.us-hs.skill.estimate-and-verify-average-rate-of-change-from-a-graph"
   },
   "872": {
     "crossings": null
@@ -103,16 +117,19 @@
     "identity": null
   },
   "889": {
-    "residual": "math.us-hs.skill.calculate-residuals-from-observed-and-predicted-values"
+    "residual": null
   },
   "42": {
-    "symmetry": null
+    "symmetry": null,
+    "turn": null,
+    "zero": null,
+    "end": null
   },
   "873": {
     "intercept": null
   },
   "271": {
-    "seconds": "math.us-hs.skill.find-an-equivalent-growth-factor-for-another-time-unit"
+    "seconds": null
   },
   "897": {
     "time": null
@@ -148,13 +165,20 @@
   "922": {
     "sec": "math.us-hs.skill.find-values-of-trigonometric-functions-of-general-angles",
     "csc": "math.us-hs.skill.find-values-of-trigonometric-functions-of-general-angles",
-    "cot": "math.us-hs.skill.find-values-of-trigonometric-functions-of-general-angles"
+    "cot": "math.us-hs.skill.find-values-of-trigonometric-functions-of-general-angles",
+    "pole": null,
+    "zero": null,
+    "range": null
   },
   "927": {
     "rule": null
   },
   "932": {
-    "zero": null
+    "zero": null,
+    "family": null,
+    "h": null,
+    "k": null,
+    "constant": null
   },
   "968": {
     "first": "math.us-hs.skill.predict-future-states-with-a-transition-matrix",
@@ -167,5 +191,50 @@
     "distance": "math.us-hs.skill.write-the-equation-of-a-parabola-from-its-vertex-and-a-point",
     "factor": "math.us-hs.skill.write-the-equation-of-a-parabola-from-its-vertex-and-a-point",
     "check": "math.us-hs.skill.write-the-equation-of-a-parabola-from-its-vertex-and-a-point"
+  },
+  "854": {
+    "first": "math.us-hs.skill.compare-successive-rates-of-change-from-values",
+    "second": "math.us-hs.skill.compare-successive-rates-of-change-from-values",
+    "trend": "math.us-hs.skill.compare-successive-rates-of-change-from-values",
+    "curve": "math.us-hs.skill.compare-successive-rates-of-change-from-values"
+  },
+  "760": {
+    "lower": null,
+    "upper": null,
+    "signs": null,
+    "solution": null
+  },
+  "880": {
+    "first": null,
+    "middle": null,
+    "last": null,
+    "signs": null,
+    "solution": null
+  },
+  "879": {
+    "zero": null,
+    "lower": null,
+    "upper": null
+  },
+  "882": {
+    "left": null,
+    "right": null,
+    "second-left": null,
+    "second-right": null
+  },
+  "914": {
+    "coordinate": null,
+    "first": null,
+    "second": null,
+    "third": null,
+    "peak": null,
+    "symmetry": null
+  },
+  "924": {
+    "rewrite": null,
+    "factor": null,
+    "extreme": null,
+    "allowed": null,
+    "count": null
   }
 }

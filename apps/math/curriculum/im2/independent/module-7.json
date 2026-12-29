@@ -60,7 +60,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.7.2.identify-unions-and-intersections",
+        "skill": "math.us-hs.skill.describe-events-as-subsets",
         "question": "Choose a whole number from 1 to 12. Event A is \"a multiple of 3\". Event B is \"an even number\". List all the numbers in the intersection of A and B. Separate the numbers with a comma.",
         "answer": "6, 12",
         "answerFormat": "numberSet",

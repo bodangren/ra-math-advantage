@@ -15,7 +15,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.9.1.solve-multi-step-linear-equations-with-variables-on-one-or-b",
+        "skill": "",
         "question": "A club sells shirts for $18 each. The cost to make x shirts is 6x + 156 dollars. The club sells every shirt. How many shirts must the club sell so that the money it gets equals its cost?",
         "answer": 13,
         "wrong": [
@@ -27,7 +27,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.us-hs.skill.solve-multi-step-linear-inequalities-by-simplifying-and-collecting-terms",
+        "skill": "",
         "question": "Solve 8 − 5x ≥ 23. Enter an inequality with x on the left side. You can type <= for ≤ and >= for ≥.",
         "answer": [
           "x<=-3",
@@ -106,7 +106,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.us-hs.skill.source-objective-4-10",
+        "skill": "",
         "question": "A machine fills bottles. A bottle passes the test if its volume V is from 494 milliliters to 506 milliliters, with both ends included. The rule is |V − c| ≤ d. Find d in milliliters.",
         "answer": 6,
         "wrong": [
@@ -154,7 +154,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.us-hs.skill.convert-linear-equations-to-standard-form",
+        "skill": "",
         "question": "The equation y − 4 = 3(x + 2) can have the standard form 3x − y = C. Find C.",
         "answer": -10,
         "wrong": [
@@ -271,7 +271,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.us-hs.skill.determine-a-system-solution-from-a-graph",
+        "skill": "",
         "question": "Pool A costs $20 to join and $4 for each visit. Pool B costs $5 to join and $7 for each visit. You graph the total cost of each pool. The x-axis shows the number of visits. What is the x-coordinate of the point where the lines cross?",
         "answer": 5,
         "wrong": [
@@ -306,7 +306,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.9.5.substitute-an-isolated-expression-to-solve-a-one-solution-li",
+        "skill": "",
         "question": "A garden is a rectangle. Its length L is 3 meters more than 2 times its width W. The perimeter is 48 meters. Use L = 2W + 3 and 2L + 2W = 48. Find the width in meters.",
         "answer": 7,
         "wrong": [
@@ -337,7 +337,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.9.5.solve-one-solution-systems-by-scaled-elimination",
+        "skill": "",
         "question": "Four adult tickets and three student tickets cost $61. Two adult tickets and five student tickets cost $55. Find the cost in dollars of one student ticket.",
         "answer": 7,
         "wrong": [
@@ -367,7 +367,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.9.5.graph-systems-of-linear-inequalities-and-identify-the-soluti",
+        "skill": "",
         "question": "The solution region of x ≥ 1, y ≥ 2 and x + y ≤ 9 is a triangle. Find the vertex that is farthest to the right. Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(7,2)",
@@ -386,7 +386,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.9.6.source-objective-4",
+        "skill": "math.us-hs.skill.solve-contextual-inequalities",
         "question": "A theater has 200 seats. Adult tickets cost $10, and student tickets cost $6. The theater must get at least $1,500. It sells 90 adult tickets. What is the least number of student tickets that it must sell?",
         "answer": 100,
         "wrong": [
@@ -414,7 +414,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.9.7.source-objective-2",
+        "skill": "",
         "question": "A feasible region has the vertices (0, 0), (6, 0), (4, 5) and (0, 7). Find the maximum value of P = 4x + 3y in this region.",
         "answer": 31,
         "wrong": [
@@ -426,7 +426,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.9.7.source-objective-2",
+        "skill": "",
         "question": "A feasible region has the vertices (2, 1), (8, 1), (5, 6) and (2, 4). Find the minimum value of C = 5x − 2y in this region.",
         "answer": 2,
         "wrong": [
@@ -467,7 +467,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.9.8.source-objective-1",
+        "skill": "",
         "question": "Solve the system x + y + z = 12, y + z = 7 and z = 3. Enter the solution as (x, y, z), such as (1, 2, 3).",
         "answer": [
           "(5,4,3)",
@@ -555,7 +555,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.9.9.source-objective-1",
+        "skill": "math.us-hs.skill.solve-absolute-value-equations-of-the-form",
         "question": "The graphs of y = |x + 1| and y = 6 meet at two points. Use this to solve |x + 1| = 6. Enter the two solutions. Separate the numbers with a comma.",
         "answer": "-7, 5",
         "answerFormat": "numberSet",
@@ -569,7 +569,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.9.9.source-objective-1",
+        "skill": "math.us-hs.skill.source-objective-2-14",
         "question": "Solve 2|x − 3| + 1 = 9. Isolate the absolute value first. Then find where its graph meets a horizontal line. Enter the two solutions. Separate the numbers with a comma.",
         "answer": "-1, 7",
         "answerFormat": "numberSet",

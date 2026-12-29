@@ -34,7 +34,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.3.1.distinguish-independent-and-dependent-variables-in-real-worl",
+        "skill": "",
         "question": "Ken walks at the same speed each day. He records the number of minutes he walks and the number of calories he burns. Which quantity is the dependent variable?",
         "options": [
           "The number of calories he burns",
@@ -224,7 +224,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.3.4.estimate-and-interpret-the-x-and-y-intercepts-of-a-function",
+        "skill": "",
         "question": "Use the graph. For which x-values is the function negative?",
         "options": [
           "x < 0",
@@ -336,7 +336,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.3.5.locate-relative-maxima-and-minima-on-a-graph-and-describe-th",
+        "skill": "",
         "question": "A graph shows the height of a drone, in meters, after x seconds. Line segments join (0, 0), (4, 30), (7, 12), (10, 25) and (12, 0) in order. What is the height of the drone at the relative minimum between the two highest points, in meters?",
         "answer": 12,
         "wrong": [
@@ -353,7 +353,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.3.6.sketch-graphs-of-real-world-functions-from-verbal-descriptio",
+        "skill": "",
         "question": "A pool holds 900 liters of water. A pump removes 60 liters each minute until the pool is empty. A graph shows the liters of water over time. In each point, the first number is minutes. The second is liters. Which description of the graph is correct?",
         "options": [
           "A line segment that goes up from (0, 0) to (15, 900)",

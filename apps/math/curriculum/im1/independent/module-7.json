@@ -46,7 +46,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.us-hs.skill.solve-and-interpret-a-contextual-system",
+        "skill": "math.us-hs.skill.solve-multi-step-linear-equations-using-properties-of-equali",
         "question": "Tank A holds 40 liters of water and loses 2 liters each minute. Tank B holds 10 liters and gains 3 liters each minute. Graph the amount of water in each tank on paper. After how many minutes do the tanks hold the same amount?",
         "answer": 6,
         "wrong": [
@@ -111,7 +111,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.7.2.solve-systems-of-linear-equations-using-the-substitution-met",
+        "skill": "math.us-hs.skill.solve-multi-step-equations-with-the-distributive-property",
         "question": "A shop sells pens for $2 each and books for $7 each. Today it sells 6 more pens than books. It collects $93 in total. How many books does it sell?",
         "answer": 9,
         "wrong": [
@@ -239,7 +239,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.7.4.solve-systems-of-linear-equations-using-elimination-when-mul",
+        "skill": "",
         "question": "At a cafe, 3 smoothies and 2 sandwiches cost $24. 4 smoothies and 5 sandwiches cost $46. What is the price of one sandwich, in dollars?",
         "answer": 6,
         "wrong": [
@@ -256,7 +256,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.7.5.graph-systems-of-linear-inequalities-and-identify-the-overla",
+        "skill": "",
         "question": "Graph x > 2 and y ≤ −1 on the same axes. Which description matches the overlapping region?",
         "options": [
           "Left of dashed line x = 2, and on or below solid line y = −1",

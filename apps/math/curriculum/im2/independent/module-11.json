@@ -17,7 +17,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.11.1.classify-polynomials-by-degree-number-of-terms-and-write-in",
+        "skill": "",
         "question": "Classify 3a²b + 5ab by its number of terms and its total degree.",
         "options": [
           "Binomial with degree 2",
@@ -428,7 +428,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.11.7.source-objective-2",
+        "skill": "",
         "question": "Which trinomial is a perfect square trinomial?",
         "options": [
           "x² + 10x + 100",

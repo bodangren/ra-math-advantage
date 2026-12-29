@@ -95,7 +95,8 @@ describe("Scenario 2: the same correct answers on days 0, 0, 0 and on days 0, 7,
     const { ana, ben, first, now } = await scenario();
     for (const saved of [ana, ben])
       expect(saved).toMatchObject(fullMarks.map((marks) => ({ ...marks, ...reviewed })));
-    const evidence = { state: "not enough evidence", results: 3 };
+    // Exercise 4 needs only a common factor. It proves an earlier skill, not 7a.
+    const evidence = { state: "not enough evidence", results: 2 };
     const proven = { ...evidence, proficient: true, struggling: false };
     expect(first).toEqual({ ...proven, memory: 1 });
     expect(now).toEqual([
@@ -139,7 +140,7 @@ describe("Scenario 3: the first question is missed, then fresh questions are cor
     expect(correct.map(({ jobs }) => jobs.length)).toEqual([1, 1]);
     expect(now).toMatchObject({
       state: "not enough evidence",
-      results: 3,
+      results: 2,
       proficient: false,
       struggling: true,
     });
@@ -180,14 +181,14 @@ describe("Scenario 4: a proven skill has one more correct answer", () => {
     expect(saved).toMatchObject([7, 6, 10, 5].map((n) => ({ score: n, maxScore: n, ...reviewed })));
     expect(before).toEqual({
       state: "not enough evidence",
-      results: 3,
+      results: 2,
       proficient: true,
       struggling: false,
       memory: 0.72,
     });
     expect(after).toEqual({
       state: "not enough evidence",
-      results: 4,
+      results: 3,
       proficient: false,
       struggling: true,
       memory: 0.79,
@@ -244,7 +245,11 @@ describe("Scenario 12: help, Guided work and an immediate correction in IM3 less
     const corrections = await answer7a(w, "Ana", [0, 0, 0]);
     expect(corrections).toMatchObject(fullMarks.map((marks) => ({ ...marks, jobs: [] })));
     expect(await result(w, "Ana")).toEqual(before);
-    expect(before).toMatchObject({ state: "difficulty", results: 3, proficient: false });
+    expect(before).toMatchObject({
+      state: "not enough evidence",
+      results: 2,
+      proficient: false,
+    });
     expect(w.rows.srs_review_log).toHaveLength(3);
   });
 

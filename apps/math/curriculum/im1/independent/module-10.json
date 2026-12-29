@@ -17,7 +17,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.10.1.understand-the-structure-of-an-axiomatic-system-and-distingu",
+        "skill": "",
         "question": "A sports league has 6 teams. The league has two rules. Rule 1: Each game has exactly two teams. Rule 2: Each pair of teams plays exactly one game. How many games follow from these rules?",
         "answer": 15,
         "wrong": [
@@ -63,7 +63,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.10.2.identify-and-name-points-lines-and-planes-from-geometric-fig",
+        "skill": "",
         "question": "Two different planes intersect. What is their intersection?",
         "options": [
           "A point",
@@ -77,7 +77,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.10.2.identify-and-name-points-lines-and-planes-from-geometric-fig",
+        "skill": "",
         "question": "Points R, S and T are on line m. Point V is not on line m. Which is another name for line RS?",
         "options": [
           "Line RV",
