@@ -275,7 +275,7 @@
       },
       {
         "id": "q3",
-        "skill": "",
+        "skill": "math.us-hs.skill.evaluate-absolute-value-expressions-by-substituting-given-va",
         "question": "Evaluate |x + 3| when x = −11.",
         "answer": 8,
         "wrong": [

@@ -5,6 +5,8 @@ import { seedMetadata, seedModule } from "@/convex/seed/integrated";
 import { objectiveReports } from "@/convex/mastery";
 import { INDEPENDENT_MODULES, type IndependentLesson } from "@/lib/courses/independent";
 import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
+import { lessonResults } from "@/lib/mastery/lesson-evidence";
+import { freshResults } from "@/lib/mastery/state";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import { fixture, type Row } from "./_helpers/fixture";
 
@@ -226,6 +228,49 @@ it.each(["im1", "im2"] as const)(
       expect(["not measured", "not enough evidence"]).toContain(state);
   },
 );
+
+function answer(activity: string, partId: string, at: number, correct: boolean, attempt = 1) {
+  return lessonResults(activity, {
+    attemptOrdinal: attempt,
+    score: Number(correct),
+    maxScore: 1,
+    submittedAt: at,
+    submissionData: { parts: [{ partId, isCorrect: correct }] },
+  });
+}
+
+it.each([
+  ["math.im1.lesson.1.5.independent", "q3"],
+  ["math.im1.lesson.1.5.checkpoint", "response"],
+  ["math.im1.lesson.4.7.independent", "q3"],
+])("counts the first absolute value evaluation in %s", (activity, part) => {
+  const skillId = "math.us-hs.skill.evaluate-absolute-value-expressions-by-substituting-given-va";
+  expect(answer(activity, part, 1, true)).toMatchObject([{ skillId, correct: true }]);
+  expect(answer(activity, part, 1, false)).toMatchObject([{ skillId, correct: false }]);
+  expect(answer(activity, part, 2, true, 2)).toEqual([]);
+});
+
+it("requires the distance after the midpoint and an application of the density", () => {
+  expect(answer("math.im2.lesson.4.3.independent", "q3", 1, true)).toEqual([]);
+  expect(answer("math.im2.lesson.6.9.independent", "q1", 1, true)).toEqual([]);
+  expect(answer("math.im2.lesson.6.9.checkpoint", "response", 1, true)).toEqual([]);
+});
+
+it.each([
+  ["math.im1.lesson.5.1.independent", "q1", "math.im2.lesson.9.3.independent", "q1"],
+  ["math.im1.lesson.6.4.independent", "q1", "math.im2.lesson.9.2.independent", "q1"],
+  ["math.im1.lesson.10.4.checkpoint", "response", "math.im1.lesson.14.3.independent", "q4"],
+])("counts the same problem in %s %s and %s %s once", (a, partA, b, partB) => {
+  const miss = answer(a, partA, 2, false);
+  const later = answer(b, partB, 3, true);
+  expect(miss).toMatchObject([{ correct: false }]);
+  expect(later).toMatchObject([{ correct: true }]);
+  expect(answer(a, partA, 4, true, 2)).toEqual([]);
+  expect(freshResults([...later, ...miss])).toEqual(miss);
+  // A student can start in the later lesson. Preserve that answer even after a miss in the other.
+  const earlier = answer(b, partB, 1, true);
+  expect(freshResults([...miss, ...earlier])).toEqual(earlier);
+});
 
 it("reports the first and the latest score to the teacher", async () => {
   const { scope, rows, submit } = await classroom("im1");

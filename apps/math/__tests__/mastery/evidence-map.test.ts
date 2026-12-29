@@ -1,10 +1,13 @@
 // @vitest-environment node
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { studentResults } from "@/convex/mastery";
+import { world } from "./world";
 import partSkills from "@/curriculum/precalc/check-part-skills.json";
 import skillLinks from "@/curriculum/skill-links.json";
 import exerciseSkills from "@/curriculum/im3/exercise-skills.json";
 import { getSkill, objectivesOf } from "@/lib/mastery/graph";
 import { checkResults } from "@/lib/mastery/lesson-evidence";
+import { freshResults } from "@/lib/mastery/state";
 import { transferSkills, transferTask } from "@/lib/precalc/practice/transfer-questions";
 import { formsOf, guessChance, isInLessons } from "@/lib/mastery/questions";
 import * as bank from "@/lib/practice/skill-questions";
@@ -26,6 +29,85 @@ const attempt = (row: number, attemptOrdinal: number, wrong: string[] = []) => {
 };
 
 describe("the parts of an AP check", () => {
+  it.each([776, 919, 925, 937, 938])(
+    "keeps the first result for AP check %i even after 24 earlier attempts",
+    async (row) => {
+      const w = await world();
+      const userId = w.students.Ana;
+      const stableActivityId = `${check(row).nodeId}.transfer.v1`;
+      const earlier = {
+        submissionData: {
+          parts: [
+            { partId: row === 919 ? "slope" : "real" },
+            {},
+            { partId: row === 925 ? "ray" : "first" },
+          ],
+        },
+      };
+      const query = vi.spyOn(w.ctx.db, "query");
+      const read = () => studentResults(w.ctx, userId as never);
+      await read();
+      const normal = query.mock.calls.length;
+      for (const old of [0, 1, 17, 24, 49]) {
+        const history = Array.from({ length: old + 48 }, (_, index) => {
+          const attemptOrdinal = index + 1;
+          const { parts } = transferTask(row, attemptOrdinal, index < old ? earlier : undefined);
+          const correct = index < old || index >= old + 2;
+          return {
+            userId,
+            activityId: "activity",
+            courseKey: "precalc",
+            stableActivityId,
+            attemptOrdinal,
+            submittedAt: attemptOrdinal,
+            score: correct ? parts.length : 0,
+            maxScore: parts.length,
+            submissionData: {
+              answers: Object.fromEntries(
+                parts.map(({ id, answer }) => [id, correct ? String(answer) : "99"]),
+              ),
+              parts: parts.map(({ id }) => ({ partId: id, isCorrect: correct })),
+            },
+          };
+        });
+        w.rows.activity_submissions = history;
+        query.mockClear();
+        const results = freshResults(await read());
+        const all = history.flatMap((item) => checkResults(stableActivityId, item));
+        expect(results, `${old} earlier attempts`).toEqual(freshResults(all));
+        // Check 937 did not change. One old answer still leaves a complete cycle in the first 24.
+        expect(query.mock.calls).toHaveLength(normal + (row !== 937 && old > 1 ? 1 : 0));
+      }
+    },
+  );
+
+  it("keeps both old determinant calculations and every distinct inverse in check 938", () => {
+    const inverse = check(938).nodeId;
+    const original = (attemptOrdinal: number) =>
+      checkResults(`${inverse}.transfer.v1`, {
+        attemptOrdinal,
+        score: 7,
+        maxScore: 7,
+        submittedAt: attemptOrdinal,
+        submissionData: {
+          parts: ["det", "area", "first", "second", "third", "last", "singular"].map((partId) => ({
+            partId,
+            isCorrect: true,
+          })),
+        },
+      });
+    const cycle = Array.from({ length: 12 }, (_, i) => i + 1);
+    const old = cycle.flatMap(original);
+    const fresh = freshResults([...old, ...cycle.flatMap((n) => original(n + 12))]);
+    expect(fresh.filter((item) => item.skillId === inverse)).toHaveLength(12);
+    expect(fresh.filter((item) => item.skillId !== inverse)).toHaveLength(2);
+    const next = cycle.flatMap((n) => attempt(938, n + 12, ["upperLeft"]));
+    expect(next.filter((item) => item.skillId === inverse && !item.correct)).toHaveLength(12);
+    expect(next.filter((item) => item.skillId !== inverse && item.correct)).toHaveLength(12);
+    expect(freshResults([...old, ...next])).toHaveLength(38);
+    expect(freshResults([...cycle.flatMap((n) => attempt(938, n)), ...next])).toHaveLength(24);
+  });
+
   it("counts tangent work only when the check required both unit circle coordinates", () => {
     const skillId = check(919).nodeId;
     for (let n = 1; n <= 12; n++) {

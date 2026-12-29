@@ -630,6 +630,40 @@ it("preserves the original conjugate question on old attempts and rejects stale 
   expect((await history()).invalid).toBe(1);
 });
 
+it("keeps the old matrix for check 938 reviews and rejects it for new work", async () => {
+  const { rows, seed, run, read, submit, history } = setup();
+  await seed();
+  const answers = {
+    det: "-2",
+    area: "2",
+    first: "0",
+    second: "0.5",
+    third: "1",
+    last: "-1",
+    singular: "Dependent",
+  };
+  expect(await submit(938, 1, answers)).toBeNull();
+  expect(await submitAt(submit, 938, 1)).toMatchObject({ score: 7 });
+  const old = rows.activity_submissions![0]!.submissionData;
+  old.answers = answers;
+  for (const [i, [partId, rawAnswer]] of Object.entries(answers).entries()) {
+    Object.assign(old.parts[i], { partId, rawAnswer });
+  }
+  const last = (await read(938)).last;
+  expect(last.review.prompt).toContain("rows (2, 1) and (2, 0)");
+  expect(last.review.parts[2]).toMatchObject({ id: "first", rawAnswer: "0", isCorrect: true });
+  expect(await submit(938, 1, answers)).toEqual(last);
+  expect(await submit(938, 2, answers)).toBeNull();
+  const teacher = await run(getTeacherData, {
+    teacherId: "teacher",
+    view: "review",
+    reviewIds: ["student"],
+  });
+  expect(teacher.students[0].submissions[0].transferReview.prompt).toBe(last.review.prompt);
+  expect((await submitAt(submit, 938, 2)).score).toBe(7);
+  expect((await history()).invalid).toBe(0);
+});
+
 it("saves 24 distinct conjugate checks without automatic credit", async () => {
   const { seed, read, submit, history, rows } = setup();
   await seed();
@@ -1657,6 +1691,7 @@ it.each([
   [928, "collision", "time"],
   [928, "collision", "height"],
   [938, "area", "det"],
+  [938, "upperLeft", "det"],
   [938, "second", "det"],
   [938, "third", "det"],
   [938, "last", "det"],

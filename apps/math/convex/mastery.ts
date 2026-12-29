@@ -29,6 +29,7 @@ import {
   type Result,
 } from "../lib/mastery/state";
 import { formsOf, guessChance, isInLessons } from "../lib/mastery/questions";
+import { transferSkills } from "../lib/precalc/practice/transfer-questions";
 import { schoolDayStart } from "../lib/srs/school-day";
 import { courseLessons } from "./lib/courses";
 import { studentStartUnit } from "./lib/class_start";
@@ -90,9 +91,7 @@ function showsRequiredWork(id: string, form: number, parts: number, version: num
  * checkpoints of the lessons, the AP skill checks and the practice of one IM3 skill. Each question
  * keeps its own identity, also if the skill is the same.
  *
- * There is no limit on the number of rows, because a limit would remove evidence from the reports.
- * The questions set the limit: 60 for each skill, one first attempt for each activity of a lesson
- * and at most 24 for each AP check. Later attempts repeat a question, so the indexes skip them.
+ * The first 24 AP attempts cover each question unless the check changed during practice.
  */
 async function studentHistory(ctx: QueryCtx, studentId: Id<"profiles">) {
   const [answers, checks, attempts, firstWork] = await Promise.all([
@@ -121,6 +120,34 @@ async function studentHistory(ctx: QueryCtx, studentId: Id<"profiles">) {
       )
       .collect(),
   ]);
+  // Each revised check introduced a part that occurs once per new question. Check 776
+  // alternates forms, so its 12 unmatched-zero questions can span 24 attempts.
+  const revisedParts: Record<number, string> = {
+    776: "unmatched",
+    919: "x",
+    925: "r1",
+    938: "upperLeft",
+  };
+  for (const { activityId, stableActivityId } of checks.filter(
+    (row) => row.attemptOrdinal === CHECK_ATTEMPTS,
+  )) {
+    const skill = transferSkills.find(({ nodeId }) => `${nodeId}.transfer.v1` === stableActivityId);
+    const part = skill && revisedParts[skill.row];
+    if (!part) continue;
+    const seen = checks.filter(
+      (row) =>
+        row.activityId === activityId && row.submissionData.parts.some((p) => p.partId === part),
+    ).length;
+    if (seen >= 12) continue;
+    const later = await ctx.db
+      .query("activity_submissions")
+      .withIndex("by_user_activity_attempt_ordinal", (q) =>
+        q.eq("userId", studentId).eq("activityId", activityId).gt("attemptOrdinal", CHECK_ATTEMPTS),
+      )
+      .filter((q) => q.neq(q.field(`submissionData.answers.${part}`), undefined))
+      .take(12 - seen);
+    checks.push(...later);
+  }
   // A submission of IM1, IM2 or IM3 does not store the lasting name of its activity.
   const names = new Map(
     await Promise.all(

@@ -39,6 +39,14 @@ export const lessonSkillId = (name: string) => {
   return currentSkillId(name.replace(/^math\.im\d\.skill\.\d+\.\d+\./, "math.us-hs.skill."));
 };
 
+// Each pair asks for the same line, inequality or distance. Keep both grades.
+// A shared question ID lets freshResults keep the first answer in either lesson order.
+const repeatedQuestions: Record<string, string> = {
+  "math.im2.lesson.9.3.independent.q1": "math.im1.lesson.5.1.independent.q1",
+  "math.im2.lesson.9.2.independent.q1": "math.im1.lesson.6.4.independent.q1",
+  "math.im1.lesson.14.3.independent.q4": "math.im1.lesson.10.4.checkpoint.all",
+};
+
 /**
  * What the first answer to the independent work of one lesson proves. A later attempt is a
  * correction. A hint or revealed step excludes that question from the evidence.
@@ -83,7 +91,7 @@ export function lessonResults(stableActivityId: string | undefined, row: Submiss
       ? [
           {
             skillId: currentSkillId(skill),
-            question: `${stableActivityId}.${id}`,
+            question: repeatedQuestions[`${stableActivityId}.${id}`] ?? `${stableActivityId}.${id}`,
             correct,
             at: row.submittedAt,
           },
@@ -177,6 +185,8 @@ export function checkResults(stableActivityId: string | undefined, row: Submissi
       return [];
   }
   const seed = (row.attemptOrdinal - 1) % CHECK_QUESTIONS;
+  // Original check 938 alternated two determinant calculations. All twelve inverses differed.
+  const earlierMatrix = check.row === 938 && row.submissionData.parts[2]?.partId === "first";
   const type = typeSkills[check.row]?.(seed);
   const own = type === null ? null : type || check.nodeId;
   const groups = Map.groupBy(row.submissionData.parts, ({ partId }) => {
@@ -189,7 +199,11 @@ export function checkResults(stableActivityId: string | undefined, row: Submissi
           {
             skillId: currentSkillId(skill),
             // One check has two types of question. The names of the parts show the type.
-            question: [stableActivityId, seed, ...parts.map((part) => part.partId)].join("."),
+            question: [
+              stableActivityId,
+              earlierMatrix && parts[0].partId === "det" ? `original${seed % 2}` : seed,
+              ...parts.map((part) => part.partId),
+            ].join("."),
             correct: row.score === row.maxScore || parts.every((part) => part.isCorrect === true),
             at: row.submittedAt,
           },

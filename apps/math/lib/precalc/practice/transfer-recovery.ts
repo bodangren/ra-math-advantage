@@ -165,6 +165,7 @@ const requiredInputs: Record<string, string[]> = {
   "936.velocity": ["change"],
   "936.distance": ["start"],
   "938.area": ["det"],
+  "938.upperLeft": ["det"],
   "938.second": ["det"],
   "938.third": ["det"],
   "938.last": ["det"],
@@ -570,7 +571,7 @@ export function firstStepAdvice(row: number, missed: string[], attempt = 1): str
   if (row === 938 && has("det")) {
     const advice = [];
     if (has("area")) advice.push("Use its absolute value for the area.");
-    if (has("second") || has("third") || has("last"))
+    if (has("upperLeft") || has("second") || has("third") || has("last"))
       advice.push(
         "Exchange the diagonal entries. Negate the other two entries. Divide each entry by the signed determinant.",
       );

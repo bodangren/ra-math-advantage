@@ -538,7 +538,16 @@ const feasible: Recovery = {
 };
 const groups: Record<number, Record<string, Recovery>> = {
   937: { shape, reverse: shape, aa: entry, ab: entry, ba: signed, bb: signed },
-  938: { det, area: absolute, first: swap, second: negate, third: negate, last: swap, singular },
+  938: {
+    det,
+    area: absolute,
+    first: swap,
+    upperLeft: swap,
+    second: negate,
+    third: negate,
+    last: swap,
+    singular,
+  },
   939: { basis, x: entry, y: entry, origin, linear },
   940: {
     column: basis,

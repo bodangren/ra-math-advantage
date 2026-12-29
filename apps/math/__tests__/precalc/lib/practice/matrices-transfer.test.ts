@@ -26,20 +26,21 @@ it.each(seeds)("checks entries and inverse products on both sides for seed %i", 
     ).flat(),
   ]);
   const [det, area, a, b, c, d, singular] = answers(938);
-  expect([det, area, singular]).toEqual([-2 * k, 2, "Dependent"]);
+  const prompt = matricesTransfer(938, seed)!.prompt;
+  const [p, q, r, s, newLeft, newRight] = prompt.match(/-?\d+/g)!.map(Number);
+  expect(det).toBe(p * s - q * r);
+  expect(area).toBe(Math.abs(+det));
+  expect(singular).toBe(p * newRight === q * newLeft ? "Dependent" : "Independent");
   const m = [
-      [n, k],
-      [2, 0],
+      [p, q],
+      [r, s],
     ],
     inv = [
       [+a, +b],
       [+c, +d],
     ];
   for (const ab of [product(m, inv), product(inv, m)])
-    expect(ab).toEqual([
-      [1, 0],
-      [0, 1],
-    ]);
+    ab.flat().forEach((entry, index) => expect(entry).toBeCloseTo(index % 3 === 0 ? 1 : 0, 12));
   const [[x], [y]] = product(
     [
       [0, -1],
@@ -67,6 +68,14 @@ it.each(seeds)("checks entries and inverse products on both sides for seed %i", 
     n,
   ]);
   expect(product(composite, [[+undo], [-6]])).toEqual([[6], [3 * n]]);
+});
+it("varies the determinant calculation separately from the inverse in check 938", () => {
+  const answers = seeds.map((seed) => matricesTransfer(938, seed)!.parts);
+  expect(new Set(answers.map((parts) => parts[0].answer)).size).toBe(12);
+  expect(new Set(answers.map((parts) => parts[1].answer)).size).toBe(12);
+  expect(new Set(answers.map((parts) => parts[6].answer))).toEqual(
+    new Set(["Dependent", "Independent"]),
+  );
 });
 it.each(seeds)(
   "conserves both states, verifies each time step and checks past feasibility for seed %i",
