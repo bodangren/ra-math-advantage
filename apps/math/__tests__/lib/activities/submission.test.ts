@@ -91,7 +91,7 @@ describe("submitActivity generic practice path", () => {
       }),
     );
 
-    const result = await submitActivity(IDEMPOTENT_GENERIC_ENVELOPE);
+    const result = await submitActivity(IDEMPOTENT_GENERIC_ENVELOPE, "learner");
 
     expect(result).toEqual({
       success: true,
@@ -103,6 +103,7 @@ describe("submitActivity generic practice path", () => {
     expect(mockFetch).toHaveBeenCalledTimes(1);
     const [url, options] = mockFetch.mock.calls[0] ?? [];
     expect(url).toBe("/api/activities/submit");
+    expect(new Headers(options?.headers).get("x-lesson-user")).toBe("learner");
     expect(options).toMatchObject({
       method: "POST",
       headers: {

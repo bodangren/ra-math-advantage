@@ -806,7 +806,8 @@ it("shows earlier checks separately from the original miss and correction withou
   expect(panel).toHaveTextContent("Axis of symmetry, x =");
   expect(panel).toHaveTextContent("Partly correct");
   expect(panel).toHaveTextContent("Correct");
-  expect(panel).toHaveTextContent("This practice does not change mastery.");
+  expect(panel).toHaveTextContent("The first answer to a skill question can count toward mastery.");
+  expect(panel).toHaveTextContent("Corrections and topic practice do not count.");
 });
 
 it("shows the earlier skill and target together when a student misses a prerequisite check", async () => {

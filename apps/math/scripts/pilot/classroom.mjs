@@ -257,12 +257,16 @@ export async function rehearse(env, send) {
         );
         check(state?.stage === "solved" && state.ordinal === 1 && state.lastAnswer === answer);
       } else if (im3) {
-        const saved = await student.request("/api/practice/im3-skills", {
-          attemptId: student.tag,
-          id: im3Skill,
-          form: 0,
-          answers: ["-1", "10", "200"],
-        });
+        const saved = await student.request(
+          "/api/practice/im3-skills",
+          {
+            attemptId: student.tag,
+            id: im3Skill,
+            form: 0,
+            answers: ["-1", "10", "200"],
+          },
+          { "x-lesson-user": student.id },
+        );
         check(saved.correct?.length === 3 && saved.correct.every((value) => value === true));
       } else {
         const saved = await student.request(

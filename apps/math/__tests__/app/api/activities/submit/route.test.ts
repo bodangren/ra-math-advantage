@@ -65,6 +65,7 @@ function makeRequest(
     method: "POST",
     headers: {
       "content-type": "application/json",
+      "x-lesson-user": SERVER_LEARNER_ID,
       ...(idempotencyKey === null ? {} : { "Idempotency-Key": idempotencyKey }),
     },
     body: JSON.stringify(body),
@@ -170,6 +171,16 @@ describe("POST /api/activities/submit", () => {
     expect((await POST(request)).status).toBe(200);
     expect(mocks.fetchInternalMutation).toHaveBeenCalledTimes(1);
     expect(mocks.fetchInternalMutation.mock.calls[0][1].userId).toBe(SERVER_LEARNER_ID);
+  });
+
+  it("does not read or save work from a tab with no student ID", async () => {
+    const save = makeRequest(GENERIC_ENVELOPE);
+    save.headers.delete("x-lesson-user");
+    expect((await POST(save)).status).toBe(401);
+    const read = new Request("http://localhost/api/activities/submit?activityId=activity");
+    expect((await GET(read)).status).toBe(401);
+    expect(mocks.fetchInternalMutation).not.toHaveBeenCalled();
+    expect(mocks.fetchInternalQuery).not.toHaveBeenCalled();
   });
 
   it("rejects a missing idempotency key before the mutation", async () => {
@@ -325,6 +336,7 @@ describe("GET /api/activities/submit", () => {
     const response = await GET(
       new Request(
         `http://localhost/api/activities/submit?activityId=activity&userId=${FORGED_LEARNER_ID}`,
+        { headers: { "x-lesson-user": SERVER_LEARNER_ID } },
       ),
     );
 

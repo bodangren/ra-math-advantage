@@ -87,7 +87,11 @@ const answers = {
 function submissionRequest(responses: Record<string, unknown> = answers, attemptNumber = 1) {
   return new Request("http://localhost/api/activities/submit", {
     method: "POST",
-    headers: { "Idempotency-Key": "fixture-long-division", "content-type": "application/json" },
+    headers: {
+      "x-lesson-user": learner,
+      "Idempotency-Key": "fixture-long-division",
+      "content-type": "application/json",
+    },
     body: JSON.stringify({
       contractVersion: "practice.v1",
       activityId,
@@ -101,8 +105,10 @@ function submissionRequest(responses: Record<string, unknown> = answers, attempt
   });
 }
 
-function receiptRequest() {
-  return new Request(`http://localhost/api/activities/submit?activityId=${activityId}`);
+function receiptRequest(studentId = learner) {
+  return new Request(`http://localhost/api/activities/submit?activityId=${activityId}`, {
+    headers: { "x-lesson-user": studentId },
+  });
 }
 
 type Row = Record<string, unknown>;
@@ -1522,7 +1528,11 @@ describe("isolated staged long-division evidence", () => {
       });
       return new Request("http://localhost/api/activities/submit", {
         method: "POST",
-        headers: { "Idempotency-Key": key, "content-type": "application/json" },
+        headers: {
+          "x-lesson-user": learner,
+          "Idempotency-Key": key,
+          "content-type": "application/json",
+        },
         body: JSON.stringify(submissionData),
       });
     };
@@ -2215,7 +2225,10 @@ describe("isolated staged long-division evidence", () => {
     expect(await setup.results()).toEqual(evidence);
 
     transport.auth.mockResolvedValue({ sub: otherLearner, username: "other", role: "student" });
-    await expect((await GET(receiptRequest())).json()).resolves.toEqual({ receipt: null });
+    expect((await GET(receiptRequest())).status).toBe(401);
+    await expect((await GET(receiptRequest(otherLearner))).json()).resolves.toEqual({
+      receipt: null,
+    });
     expect(await setup.results(otherLearner)).toEqual([]);
   });
 

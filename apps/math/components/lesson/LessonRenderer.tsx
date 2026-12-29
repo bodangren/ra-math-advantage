@@ -84,6 +84,7 @@ function unfinished(phase: LessonPhase) {
 
 export interface LessonRendererProps {
   courseKey?: string;
+  studentId?: string;
   lessonId: string;
   lessonTitle: string;
   moduleLabel: string;
@@ -110,6 +111,7 @@ export interface LessonRendererProps {
  */
 export function LessonRenderer({
   courseKey,
+  studentId,
   lessonId,
   lessonTitle,
   moduleLabel,
@@ -692,7 +694,7 @@ export function LessonRenderer({
       if (lessonPractice) setSavingPractice((requests) => [...requests, request]);
       let result;
       try {
-        result = await submitActivity(request);
+        result = await submitActivity(request, studentId);
       } finally {
         if (lessonPractice)
           setSavingPractice((requests) => requests.filter((item) => item !== request));
@@ -717,6 +719,7 @@ export function LessonRenderer({
     [
       activePhase,
       markActivityComplete,
+      studentId,
       pendingPractice,
       mode,
       quadraticFormulaAttempt,
