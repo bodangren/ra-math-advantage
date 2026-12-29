@@ -1071,6 +1071,13 @@ export const b02: SkillQuestions[] = [
         const a = at([3, -2, 5, 4, -6], t);
         const d = at([1, -4, 5, 2, -3, 6], t);
         const g = at([-4, 2, 7, -3], t);
+        // These ratios keep the given output different from the five earlier answers.
+        const ratio = at([2, 2, -1, -2, -2, 2, -2, 1, 2, 1, -1], t);
+        const cotangent = Math.abs(ratio) === 1;
+        const output = cotangent ? g * ratio : a * ratio + d;
+        const least = cotangent
+          ? ((ratio > 0 ? 1 : 3) * under) / (4 * c)
+          : (specialAngles(secant ? "cos" : "sin", signed(ratio, "1/2"))[0] * below) / (12 * b);
         return q(
           `Let f(x) = ${co(a)}${f}(${inside(b, below)})${plus(m(d))} and g(x) = ${co(g)}cot(${inside(c, under)}), with x in radians.`,
           [
@@ -1082,8 +1089,12 @@ export const b02: SkillQuestions[] = [
             ["Enter U", d + Math.abs(a)],
             [asPi("Least positive x-value of a vertical asymptote of g"), under / c],
             [asPi("Least positive x-value where g(x) = 0"), under / (2 * c)],
+            [
+              asPi(`Least positive x-value where ${cotangent ? "g" : "f"}(x) = ${m(output)}`),
+              least,
+            ],
           ],
-          "Write each function with sine and cosine. A vertical asymptote occurs where the denominator is zero. Use the highest and lowest values of the sine or cosine function to find the range. A cotangent is zero where its cosine is zero.",
+          "Use sec u = 1/cos u, csc u = 1/sin u and cot u = cos u/sin u. Exclude zeros of the denominator. They give the vertical asymptotes. Use the extremes of sine or cosine to find the range. Cotangent is zero where cosine is zero. For a nonzero output, isolate the trigonometric function. Find the least positive angle on the unit circle. Then solve for x.",
         );
       }
       const graphs = [
