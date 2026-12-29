@@ -48,7 +48,13 @@ it.each(seeds)("checks entries and inverse products on both sides for seed %i", 
     ],
     [[2], [-n - 1]],
   );
-  expect(answers(939)).toEqual(["(−1, 1)", x, y, "(0, 0)", "No"]);
+  expect(matricesTransfer(939, seed, true)!.parts.map((p) => p.answer)).toEqual([
+    "(−1, 1)",
+    x,
+    y,
+    "(0, 0)",
+    "No",
+  ]);
   const S = [
       [k * n, 0],
       [0, 1],
@@ -110,6 +116,50 @@ it.each(seeds)(
     expect([feasible, unique]).toEqual([seed % 2 ? "Yes" : "No", "More than one"]);
   },
 );
+it("requires both basis images, another vector and the zero test on all 12 forms", () => {
+  const forms = seeds.map((seed) => matricesTransfer(939, seed)!);
+  for (const { prompt, parts } of forms) {
+    const [row1, row2, e1, e2, input, zero] = Array.from(
+      prompt.matchAll(/\((-?\d+), (-?\d+)\)/g),
+      ([, x, y]) => [Number(x), Number(y)],
+    );
+    expect([e1, e2, zero]).toEqual([
+      [1, 0],
+      [0, 1],
+      [0, 0],
+    ]);
+    const image = (v: number[]) =>
+      product(
+        [row1, row2],
+        v.map((x) => [x]),
+      ).flat();
+    const linear = prompt.includes("T(x, y) + (x, y)");
+    const shift = `(${input.join(", ")})`;
+    if (!linear) expect(prompt).toContain("T(x, y) + " + shift);
+    expect(parts.slice(0, 6).every((p) => !p.choices)).toBe(true);
+    expect(parts.map((p) => p.answer)).toEqual([
+      ...image(e1),
+      ...image(e2),
+      ...image(input),
+      "(0, 0) and " + (linear ? "(0, 0)" : shift),
+      linear ? "Yes" : "No",
+    ]);
+  }
+  for (const offset of [0, 2, 4]) {
+    expect(
+      new Set(
+        forms.map(({ parts }) =>
+          parts
+            .slice(offset, offset + 2)
+            .map((p) => p.answer)
+            .join(","),
+        ),
+      ).size,
+    ).toBe(12);
+  }
+  expect(new Set(forms.map(({ parts }) => parts.at(-1)!.answer))).toEqual(new Set(["Yes", "No"]));
+});
+
 it.each(Object.values(sheets))(
   "keeps prompts and correct responses distinct and routes each part for $row",
   ({ row }) => {

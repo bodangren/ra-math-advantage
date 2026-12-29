@@ -184,6 +184,18 @@ export function checkResults(stableActivityId: string | undefined, row: Submissi
     )
       return [];
   }
+  // The earlier transformation check asked for only the second basis image.
+  if (check.row === 939) {
+    const { parts } = row.submissionData;
+    if (
+      row.maxScore !== 8 ||
+      parts.length !== 8 ||
+      ["firstX", "firstY", "secondX", "secondY", "x", "y", "origin", "linear"].some(
+        (id, i) => parts[i].partId !== id,
+      )
+    )
+      return [];
+  }
   const seed = (row.attemptOrdinal - 1) % CHECK_QUESTIONS;
   // Original check 938 alternated two determinant calculations. All twelve inverses differed.
   const earlierMatrix = check.row === 938 && row.submissionData.parts[2]?.partId === "first";

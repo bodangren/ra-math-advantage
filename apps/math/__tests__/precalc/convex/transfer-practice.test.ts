@@ -589,7 +589,7 @@ it("uses each stored wrong answer for the same step on save, replay, reload and 
     expect(rows.learning_evidence).toEqual([]);
     expect(rows.srs_cards).toEqual([]);
   }
-  expect(count).toBe(549);
+  expect(count).toBe(552);
 });
 
 it("preserves the original conjugate question on old attempts and rejects stale new answers", async () => {
@@ -628,6 +628,39 @@ it("preserves the original conjugate question on old attempts and rejects stale 
   expect((await history()).invalid).toBe(0);
   old.submissionData.parts[0].partId = "unmatched";
   expect((await history()).invalid).toBe(1);
+});
+
+it("keeps earlier single-basis answers in both reviews but requires both images on new work", async () => {
+  const { rows, seed, run, read, submit, history } = setup();
+  await seed();
+  const answers = { basis: "(−1, 1)", x: "3", y: "1", origin: "(0, 0)", linear: "No" };
+  expect(await submit(939, 1, answers)).toBeNull();
+  await submitAt(submit, 939, 1);
+  const saved = rows.activity_submissions![0]!;
+  saved.score = saved.maxScore = 5;
+  saved.submissionData.answers = answers;
+  saved.submissionData.parts = Object.entries(answers).map(([partId, rawAnswer]) => ({
+    ...saved.submissionData.parts[0],
+    partId,
+    rawAnswer,
+  }));
+  const last = (await read(939)).last;
+  expect(last.review.prompt).toContain("rows (0, −1) and (2, 1)");
+  expect(last.review.parts[0]).toMatchObject({
+    id: "basis",
+    rawAnswer: "(−1, 1)",
+    isCorrect: true,
+  });
+  expect(await submit(939, 1, answers)).toEqual(last);
+  expect(await submit(939, 2, answers)).toBeNull();
+  const teacher = await run(getTeacherData, {
+    teacherId: "teacher",
+    view: "review",
+    reviewIds: ["student"],
+  });
+  expect(teacher.students[0].submissions[0].transferReview.prompt).toBe(last.review.prompt);
+  expect((await submitAt(submit, 939, 2)).score).toBe(8);
+  expect((await history()).invalid).toBe(0);
 });
 
 it("keeps the old matrix for check 938 reviews and rejects it for new work", async () => {
@@ -1804,7 +1837,7 @@ it.each([
   [924, "count", ["extreme"]],
   [925, "pole", ["radius", "ray"]],
   [938, "singular", ["det", "area"]],
-  [939, "linear", ["basis", "x", "y"]],
+  [939, "linear", ["firstX", "secondY", "x", "y"]],
   [939, "origin", ["linear"]],
   [941, "steady", ["stay", "remain"]],
   [968, "past", ["first", "next"]],

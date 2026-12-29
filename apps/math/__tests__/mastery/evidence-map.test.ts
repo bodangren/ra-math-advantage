@@ -29,7 +29,7 @@ const attempt = (row: number, attemptOrdinal: number, wrong: string[] = []) => {
 };
 
 describe("the parts of an AP check", () => {
-  it.each([776, 919, 925, 937, 938])(
+  it.each([776, 919, 925, 937, 938, 939])(
     "keeps the first result for AP check %i even after 24 earlier attempts",
     async (row) => {
       const w = await world();
@@ -38,7 +38,7 @@ describe("the parts of an AP check", () => {
       const earlier = {
         submissionData: {
           parts: [
-            { partId: row === 919 ? "slope" : "real" },
+            { partId: row === 919 ? "slope" : row === 939 ? "basis" : "real" },
             {},
             { partId: row === 925 ? "ray" : "first" },
           ],
@@ -80,6 +80,26 @@ describe("the parts of an AP check", () => {
       }
     },
   );
+
+  it("requires the coordinates of both basis images for AP 4.12 evidence", () => {
+    const skillId = check(939).nodeId;
+    const result = (ids: string[]) =>
+      checkResults(`${skillId}.transfer.v1`, {
+        attemptOrdinal: 1,
+        score: ids.length,
+        maxScore: ids.length,
+        submittedAt: 1,
+        submissionData: { parts: ids.map((partId) => ({ partId, isCorrect: true })) },
+      });
+    expect(result(["basis", "x", "y", "origin", "linear"])).toEqual([]);
+    const ids = transferTask(939, 1).parts.map(({ id }) => id);
+    expect(result(ids)).toMatchObject([{ skillId, correct: true }]);
+    for (const name of ["firstX", "firstY", "secondX", "secondY"]) {
+      expect(result(ids.filter((id) => id !== name))).toEqual([]);
+      expect(attempt(939, 1, [name])).toMatchObject([{ skillId, correct: false }]);
+    }
+    expect(attempt(939, 1, ["linear"])).toMatchObject([{ skillId, correct: true }]);
+  });
 
   it("keeps both old determinant calculations and every distinct inverse in check 938", () => {
     const inverse = check(938).nodeId;

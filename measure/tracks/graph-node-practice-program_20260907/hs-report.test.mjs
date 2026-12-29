@@ -5738,7 +5738,7 @@ test("connect current AP misses only when the same earlier operation needs a che
     [907,"input","rate",1], [907,"input","initial",2],
     [915,"frequency","period",3], [917,"b","period",3],
     [938,"area","det",1], [938,"upperLeft","det",1], [938,"second","det",1], [938,"third","det",1], [938,"last","det",1],
-    [939,"linear","origin",4],
+    [939,"linear","origin",7],
   ]) {
     await run(row(id,1,"02",[part]),row(id,2,"03",[input,part]));
     const card = operation(id,part);
@@ -5755,6 +5755,12 @@ test("connect current AP misses only when the same earlier operation needs a che
   assert.match(await operation(938,"upperLeft").innerText(), /Check part 1 first.*part 6/i);
   assert.match(await operation(938,"upperLeft").innerText(), /attempt 1/);
   assert.doesNotMatch(await operation(938,"singular").innerText(), /Check part 1 first/);
+  await run("APPC\ttransfer.v1\t2026-12-02T12:00:00.000Z\t939\t1\t4\t5\tbasis",row(939,2,"03",["secondY"]));
+  const images = await report.locator("[data-practice-row] > ul > li").allInnerTexts();
+  assert.equal(images.length, 2);
+  assert.ok(images[0].endsWith("Missed parts in question order · 1"));
+  assert.ok(images[1].endsWith("Missed parts in question order · 4"));
+  assert.equal(await report.locator("[data-repeat], [data-comparison]").count(),0);
   await run(row(968,1,"02",["first"]),row(968,2,"03",["next"]));
   assert.doesNotMatch(await tank.innerText(), /Check part 1 first/);
   assert.match(await tank.innerText(), /attempt 1/);

@@ -548,7 +548,17 @@ const groups: Record<number, Record<string, Recovery>> = {
     last: swap,
     singular,
   },
-  939: { basis, x: entry, y: entry, origin, linear },
+  939: {
+    basis,
+    firstX: basis,
+    firstY: basis,
+    secondX: basis,
+    secondY: basis,
+    x: entry,
+    y: entry,
+    origin,
+    linear,
+  },
   940: {
     column: basis,
     order: lessonChecks["4.13"][0],

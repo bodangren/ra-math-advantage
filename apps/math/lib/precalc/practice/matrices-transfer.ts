@@ -133,7 +133,7 @@ export function matricesTransfer(
       ],
     };
   }
-  if (row === 939)
+  if (row === 939 && earlierMatrix)
     return {
       prompt: `T has matrix rows (0, −1) and (${n}, 1). Write three input columns (0, 1), (2, −${n + 1}) and (0, 0). Multiply to obtain all three output columns. Explain whether adding (1, 0) to every output would preserve linearity.`,
       parts: [
@@ -172,6 +172,89 @@ export function matricesTransfer(
         },
       ],
     };
+  if (row === 939) {
+    // Two rows and a third input vector. Each basis image changes on every form.
+    const [a, b, c, d, u, v] = [
+      [2, -3, 3, 1, 1, -2],
+      [-2, 3, 1, 4, 3, -2],
+      [1, 4, -3, 2, -2, 2],
+      [4, 1, -2, -3, 3, 1],
+      [-3, -2, 2, 5, 2, -3],
+      [3, -4, 1, -2, -2, -1],
+      [-1, 2, -4, -3, 1, -3],
+      [2, -3, -1, 4, -2, 3],
+      [-4, 1, 2, -1, 3, 2],
+      [3, -2, -4, 3, -1, 4],
+      [1, -4, 2, 3, 4, -3],
+      [-3, 5, -1, -2, 2, 3],
+    ][seed];
+    const input = `(${u}, ${v})`;
+    const linear = seed % 4 === 1 || seed % 4 === 2;
+    const zero = "(0, 0)";
+    const origins = `${zero} and ${linear ? zero : input}`;
+    return {
+      prompt: `Use column vectors. T has matrix rows (${a}, ${b}) and (${c}, ${d}). Find the images under T of (1, 0), (0, 1), ${input} and (0, 0). Let U(x, y) = T(x, y) + ${linear ? "(x, y)" : input}. Compare the images of zero. Explain whether U is linear.`,
+      parts: [
+        {
+          id: "firstX",
+          label: "First coordinate of T(1, 0)",
+          answer: a,
+          feedback: "Read the top entry of the first column.",
+        },
+        {
+          id: "firstY",
+          label: "Second coordinate of T(1, 0)",
+          answer: c,
+          feedback: "Read the bottom entry of the first column.",
+        },
+        {
+          id: "secondX",
+          label: "First coordinate of T(0, 1)",
+          answer: b,
+          feedback: "Read the top entry of the second column.",
+        },
+        {
+          id: "secondY",
+          label: "Second coordinate of T(0, 1)",
+          answer: d,
+          feedback: "Read the bottom entry of the second column.",
+        },
+        {
+          id: "x",
+          label: `First coordinate of T${input}`,
+          answer: a * u + b * v,
+          feedback: `Use the first row. Compute ${a} × (${u}) + (${b}) × (${v}).`,
+        },
+        {
+          id: "y",
+          label: `Second coordinate of T${input}`,
+          answer: c * u + d * v,
+          feedback: `Use the second row. Compute ${c} × (${u}) + (${d}) × (${v}).`,
+        },
+        {
+          id: "origin",
+          label: "Images of (0, 0) under T and U, in that order",
+          choices: [
+            `${input} and ${zero}`,
+            `${zero} and ${input}`,
+            `${zero} and ${zero}`,
+            `${input} and ${input}`,
+          ],
+          answer: origins,
+          feedback: `Both rows give zero at the origin. U then adds ${linear ? zero : input}.`,
+        },
+        {
+          id: "linear",
+          label: "Is U linear?",
+          choices: ["Yes", "No"],
+          answer: linear ? "Yes" : "No",
+          feedback: linear
+            ? "U adds the input vector itself. The sum of two linear maps is linear."
+            : `U sends zero to ${input}. A linear map must send zero to zero.`,
+        },
+      ],
+    };
+  }
   if (row === 940)
     return {
       prompt: `Use column vectors. Apply S(x, y) = (${k * n}x, y), then rotate 90° counterclockwise about the origin with R. Find both matrices from the basis images. Write both products and compare their action on (2, −3). Compute the area factor. Find and verify the inverse of the original composition.`,
