@@ -2,11 +2,15 @@
 
 Status: in progress. Daniel approved Decisions 1 to 5 on 28 December 2026. Read [spec.md](./spec.md) first.
 
+The [series goal](./goal.md) covers all units of all four courses. Daniel confirmed this scope on 29 December. Each teacher report must show the objectives learned from skill practice. This is one requirement of the complete series. The earlier stop after the link proposals no longer applies. Curriculum approval and release approval remain separate.
+
 The phases follow the dependencies: rules → graph → evidence → mastery → next question → reports.
 Each task gives the result to prove and the files that it owns. Two tasks with a common file do not run at the same time.
 A task is complete when its result is shown with a student example through the real server function. A passing schema or a count is not enough.
 
 ## Decisions
+
+Daniel clarified the reporting goal on 29 December. Teachers track the learning objectives that each student has learned. Independent answers give evidence for the skills that each objective requires. Show the status of the objective first. Use the skill evidence to explain gaps and select practice. Success on a prerequisite does not prove the target objective.
 
 Daniel approved the recommendations for Decisions 1 to 5 on 28 December 2026. For Decision 5, Daniel wrote: "No - there is not grading. Only reporting of skill mastery."
 Thus the app checks each part and records it as evidence. It gives no exercise score, percentage or grade. Daniel approved Decisions 6 and 7 on the same day and added: "We need to record the seed of the question." The agent decided 8 and 9 on 29 December.
@@ -325,10 +329,24 @@ Codex review 7 (29 December, `codex-review-7.md`): not approved for all four cou
 - [x] Skill 995 (IM3 6f): each question asks for the change of base.
 - [x] Skill 1047 (IM1 14.3): the repeated forms 34, 50 and 58 are skipped.
 - [x] Daily Practice shows the name of the skill only after the answer. It shows "Partly correct". Skill 543 asks for an estimate of the angles.
-- [ ] Add the missing link from skill 471 to skill 1047 (angles of parallel lines).
-- [ ] Search all questions for the same four kinds of error: a false general rule or missing data; an objective that a student can complete without its operation; a repeated proof with a different wrong reason; a necessary theorem that is not an earlier skill.
-- [ ] Repeat the simulations, all tests, the build and the browser tests. The simulations of this table are older than these corrections.
+- [x] Add the provisional link from skill 471 to skill 1047 (angles of parallel lines). `230e42906`
+  - IM1 14.3. Ana knows the included angle and a proof format. She misses form 9 of the side-angle-side (SAS) proof. Check that `dailyPractice:getNext` uses `nextFor` and `prerequisitesOf` to check 12.7 before another proof. After her correct angle answer, verify that she gets a fresh proof.
+  - The server returned another proof without checking angles before the correction. With the provisional link, the server checked angles first. The SAS objective kept three results after the angle answer. Daily Practice then returned to a different proof.
+- [~] Search all questions for the same four kinds of error: a false general rule or missing data; an objective that a student can complete without its operation; a repeated proof with a different wrong reason; a necessary theorem that is not an earlier skill.
+- [~] Repeat the simulations, all tests, the build and the browser tests. The simulations of this table are older than these corrections.
 - [ ] Send the result to Codex. Repeat until it approves the four courses.
+
+### Full series work after the handoff on 29 December
+
+- [x] Restore the existing public export check. `531d715fb` IM3 lessons use `plainTex` in `convex/seed/discourseCorrections.ts`. The app must show an expression such as `x^2` as mathematics. Measure Doctor reported two violations for the same missing entry. The contract in `scripts/architecture/repository-graph.mjs` requires the public entries to match the package exports. Added only the existing `./plain-tex` export and regenerated the export list. Doctor passed for 26 workspaces and 1,031 internal imports.
+- [x] Replace the earlier proposal-only goal with the [complete series goal](./goal.md). Keep the other school release requirements in the [program plan](../graph-node-practice-program_20260907/plan.md).
+- [x] In `230e42906`, verify the named question changes. All 1,301 selected tests passed. The question bank checks cover 1,200 generators. Format, lint and type checks passed. In IM2 11.1, 12 correct answers led to mastery. Correct classifications with 12 ordering errors led to difficulty. The IM1 selector exhausted all 36 SAS questions without offering the three repeated proofs. The AP period tests included 30 forms with an extra peak. The 20 affected IM3 forms require the change-of-base quotient.
+- [ ] Check 15 possible repeats across paragraph and two-column proofs in skills 505 and 506. Check the third-angle and angle-bisector requirements for skills 501, 509 and 1047. Do not add a broader skill solely because its title contains a related term.
+- [ ] Correct any false mastery in IM2 8.4 (skill 639), IM3 2g and AP 1.11.B (shared skill 778), and AP 3.8.A (skill 968). The initial checks found that a student could compare graphs without sketching one, give a quotient without long division, or give tangent values without using unit-circle points. Verify each objective with and without the required work. Preserve the meaning of saved answers.
+- [x] Run the January cases with both courses. The in-memory server tests assigned IM3 6.1–6.5 and AP 3.1–3.15 from 4 January 2027. Each weekday started with AP. Each course allowed up to eight answers. Both students reached all 10 IM3 and 20 AP objectives. The first needed 420 different questions over 32 practice days. After 96 initial misses, the second needed 748 over 55 days. The second history included 65 checks, 77 repairs and 50 returns. After 90 days away and one missed review per course, both regained full mastery within two practice days. This checks scheduling. The evidence gaps above still block approval.
+- [~] Verify the signed-in app, the full suite and the build. Local Chrome passed 36 of 47 browser checks on the first run. Eleven were skipped. The separate run with the student and teacher test accounts passed all 11 accessibility checks, including seven skipped on the first run. Four other browser checks remained skipped. No course has release approval.
+
+Codex resumed the review on 29 December at `08963d0ae`. Check the seven corrections against the conditions in [review 7](./codex-review-7.md#8-exact-conditions-for-approval). Check repeated proofs by their correct solution. Verify the evidence of each objective, the information in the prompt and the prerequisite paths. Keep provisional links separate from approval. Test locally. Preserve the open Business Math edits.
 
 Simulation with the graph and the rules after review 2. It uses 12 Daily Practice questions each day and no lesson work. "Proven" counts proficient, mastered and review due.
 
