@@ -7,6 +7,8 @@ import data from "../../curriculum/skill-links.json";
 export type Skill = {
   id: string;
   title: string;
+  /** For students who need this skill in a course without a lesson on it. */
+  workedExample?: string;
   goal: string | null;
   lessons: string[];
   /** Each objective that the questions of this skill help to prove, with its lesson. */

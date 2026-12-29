@@ -40,16 +40,23 @@ function why({ reason, target }: DailyQuestion) {
 export function DailyPractice({
   courseKey,
   studentId,
+  today = 0,
   question,
 }: {
   courseKey: string;
   studentId: string;
+  today?: number;
   question: DailyQuestion;
 }) {
   const router = useRouter();
   const ready = useFormReady();
   const [answers, setAnswers] = useState(() => question.fields.map(() => ""));
-  const [result, setResult] = useState<{ correct: boolean[]; hints: string[] }>();
+  const [result, setResult] = useState<{
+    correct: boolean[];
+    hints: string[];
+    workedExample?: string;
+  }>();
+  const answered = result ? today + 1 : today;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const { chart } = question;
@@ -91,6 +98,7 @@ export function DailyPractice({
         void save(answers);
       }}
     >
+      {answered > 0 && <p aria-live="polite">Questions answered today: {answered}</p>}
       <p className="text-muted-foreground">{why(question)}</p>
       {/* The name of the skill can tell the student the method or an answer. */}
       <h2 className="text-xl font-semibold">{result ? question.title : "Question"}</h2>
@@ -132,6 +140,12 @@ export function DailyPractice({
         {result?.hints.map((hint) => (
           <p key={hint}>{hint}</p>
         ))}
+        {!question.lesson && result?.workedExample && (
+          <section className="rounded-lg bg-muted p-4">
+            <h3 className="mb-1 font-semibold">Worked example</h3>
+            <p className="leading-relaxed wrap-anywhere">{result.workedExample}</p>
+          </section>
+        )}
         {question.lesson && result?.correct.includes(false) && (
           <Link
             className="inline-flex min-h-11 items-center text-primary underline underline-offset-4"

@@ -62,6 +62,9 @@ export const saveAnswer = internalMutation({
     const checked = checkQuestion(skillId, form, answers);
     // An entry that is not a number says nothing about mathematics. The student can correct it.
     if (!checked || "invalid" in checked) return checked;
+    // Show a different worked problem only after a missed attempt is saved.
+    const workedExample = checked.correct.includes(false) && getSkill(skillId)?.workedExample;
+    const feedback = workedExample ? { ...checked, workedExample } : checked;
     // A lost reply can arrive after another class has saved work.
     const prior = await ctx.db
       .query("skill_answers")
@@ -72,7 +75,7 @@ export const saveAnswer = internalMutation({
       return prior.courseKey === courseKey &&
         prior.answers.length === answers.length &&
         prior.answers.every((answer, i) => answer === answers[i])
-        ? checked
+        ? feedback
         : null;
     const next = (await nextFor(ctx, studentId, courseKey, now))?.next;
     if (next?.skillId !== skillId || next.form !== form) return null;
@@ -87,6 +90,6 @@ export const saveAnswer = internalMutation({
       correct: checked.correct,
       submittedAt: now,
     });
-    return checked;
+    return feedback;
   },
 });

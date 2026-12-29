@@ -60,6 +60,7 @@ it("saves the answer, shows the result and loads the next question", async () =>
   expect(await screen.findByText("Find two numbers with the product 6.")).toBeVisible();
   expect(screen.getByText(question.title)).toBeVisible();
   expect(screen.getByText(/^Partly correct\./)).toBeVisible();
+  expect(screen.getByText("Questions answered today: 3")).toBeVisible();
   const [, request] = fetchMock.mock.calls[0];
   expect(JSON.parse(request.body)).toEqual({
     courseKey: "im3",
@@ -74,22 +75,54 @@ it("saves the answer, shows the result and loads the next question", async () =>
   expect(refresh).toHaveBeenCalled();
 });
 
-it("keeps the work after a failed save", async () => {
-  fetchMock.mockResolvedValue(new Response(null, { status: 500 }));
+it("shows a worked example after a missed prerequisite without opening another course", async () => {
+  const workedExample =
+    "For x² + 7x + 10, 2 × 5 = 10 and 2 + 5 = 7. The factors are (x + 2)(x + 5).";
+  fetchMock.mockResolvedValue(
+    Response.json({ correct: [false, false], hints: ["Check the sum."], workedExample }),
+  );
   render(await Practice({ params }));
+  expect(screen.queryByText(workedExample)).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "I do not know this yet" }));
+  expect(await screen.findByText(workedExample)).toBeVisible();
+  expect(screen.getByRole("heading", { name: "Worked example" })).toBeVisible();
+  expect(screen.getByRole("button", { name: "Next question" })).toBeEnabled();
+});
+
+it("counts the twentieth answer once after a failed save, a retry and a refresh", async () => {
+  query.mockResolvedValue({ today: 19, question });
+  fetchMock
+    .mockResolvedValueOnce(new Response(null, { status: 500 }))
+    .mockResolvedValueOnce(Response.json({ correct: [true, true], hints: [] }));
+  const view = render(await Practice({ params }));
   fireEvent.change(screen.getByLabelText("a"), { target: { value: "2" } });
   fireEvent.change(screen.getByLabelText("b"), { target: { value: "3" } });
   fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
   expect(await screen.findByRole("alert")).toHaveTextContent("Your work is still here");
   expect(screen.getByLabelText("a")).toHaveValue("2");
+  expect(screen.getByText("Questions answered today: 19")).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+  expect(await screen.findByText("Questions answered today: 20")).toBeVisible();
+  expect(screen.queryByText("Questions answered today: 19")).toBeNull();
+  expect(screen.getByText("Correct.")).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "Next question" }));
+  query.mockResolvedValue({ today: 20, question: { ...question, form: 4 } });
+  view.rerender(await Practice({ params }));
+  expect(screen.getByText("Questions answered today: 20")).toBeVisible();
+  expect(screen.queryByText("Correct.")).toBeNull();
+  query.mockResolvedValue({ today: 20, question: null, usedUp: [] });
+  view.rerender(await Practice({ params }));
+  expect(screen.getByText("Questions answered today: 20")).toBeVisible();
 });
 
 it("lets the student say that the skill is not known", async () => {
+  query.mockResolvedValue({ today: 0, question });
   fetchMock.mockResolvedValue(Response.json({ correct: [false, false], hints: [] }));
   render(await Practice({ params }));
   fireEvent.click(screen.getByRole("button", { name: "I do not know this yet" }));
   await waitFor(() => expect(fetchMock).toHaveBeenCalled());
   expect(JSON.parse(fetchMock.mock.calls[0][1].body).answers).toEqual([]);
+  expect(await screen.findByText("Questions answered today: 1")).toBeVisible();
 });
 
 it("asks for a paper question when the required type has run out", async () => {

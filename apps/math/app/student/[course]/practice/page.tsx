@@ -29,13 +29,14 @@ export default async function StudentPracticePage({ params }: { params: CoursePa
         </Link>
         <p className="text-muted-foreground">{getCourse(courseKey).title}</p>
         <h1 className="font-display text-3xl font-bold">Daily Practice</h1>
-        {!!daily?.today && <p>Questions answered today: {daily.today}</p>}
+        {!daily?.question && !!daily?.today && <p>Questions answered today: {daily.today}</p>}
       </header>
       {daily?.question ? (
         <DailyPractice
           key={`${claims.sub} ${courseKey} ${daily.question.skillId} ${daily.question.version} ${daily.question.form} ${daily.today}`}
           courseKey={courseKey}
           studentId={claims.sub}
+          today={daily.today}
           question={daily.question}
         />
       ) : (
