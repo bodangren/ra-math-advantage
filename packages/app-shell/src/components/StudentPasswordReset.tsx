@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Props = { studentId: string; username: string; classId?: string };
 
@@ -15,6 +15,12 @@ export function StudentPasswordReset(props: Props) {
 function ResetControl({ studentId, username, classId }: Props) {
   const [state, setState] = useState<"idle" | "confirm" | "saving" | "error">("idle");
   const [password, setPassword] = useState("");
+  const control = useRef<HTMLButtonElement>(null);
+  const started = useRef(false);
+  useEffect(() => {
+    if (started.current && state !== "saving") control.current?.focus();
+  }, [state, password]);
+
   async function reset() {
     if (state !== "confirm") return;
     setState("saving");
@@ -48,7 +54,7 @@ function ResetControl({ studentId, username, classId }: Props) {
           only once.
         </p>
         <code className="block select-all break-all">{password}</code>
-        <button type="button" className={button} onClick={() => setPassword("")}>
+        <button ref={control} type="button" className={button} onClick={() => setPassword("")}>
           Hide password
         </button>
       </div>
@@ -61,6 +67,7 @@ function ResetControl({ studentId, username, classId }: Props) {
         </p>
         <div className="flex flex-wrap gap-2">
           <button
+            ref={control}
             type="button"
             className={button}
             disabled={state === "saving"}
@@ -82,10 +89,14 @@ function ResetControl({ studentId, username, classId }: Props) {
         </p>
       )}
       <button
+        ref={control}
         type="button"
         className={button}
         aria-label={"Reset password for " + username}
-        onClick={() => setState("confirm")}
+        onClick={() => {
+          started.current = true;
+          setState("confirm");
+        }}
       >
         Reset password
       </button>

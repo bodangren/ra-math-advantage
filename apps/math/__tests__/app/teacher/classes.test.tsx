@@ -53,10 +53,12 @@ it("starts with an empty roster, creates a class, enrolls a student and offers a
     "/teacher/precalc/lessons?classId=a",
   );
   await waitFor(() => expect(location.search).toBe("?classId=a&course=precalc"));
+  expect(screen.getByRole("button", { name: "Create class" })).toHaveFocus();
   fill("Student name", "River");
   fill("New username", "river");
   click("Create account");
   expect(await screen.findByText("sample-only")).toBeVisible();
+  expect(screen.getByRole("heading", { name: "Sign-in details" })).toHaveFocus();
   expect(JSON.parse(send.mock.calls[1][1].body)).toEqual({
     action: "account",
     displayName: "River",
@@ -65,9 +67,11 @@ it("starts with an empty roster, creates a class, enrolls a student and offers a
   });
   click("Hide password");
   expect(screen.queryByText("sample-only")).toBeNull();
+  expect(screen.getByRole("button", { name: "Create account" })).toHaveFocus();
   fill("Existing username", "brook");
   click("Add student");
   expect(await screen.findByText(/Added brook to Period 1/)).toBeVisible();
+  expect(screen.getByRole("button", { name: "Add student" })).toHaveFocus();
 });
 it("shows the selected class and keeps input after a failed request", async () => {
   query.mockResolvedValueOnce(classes);
@@ -83,6 +87,7 @@ it("shows the selected class and keeps input after a failed request", async () =
   fill("Existing username", "river");
   click("Add student");
   expect(await screen.findByRole("alert")).toBeVisible();
+  expect(screen.getByRole("alert")).toHaveFocus();
   expect(screen.getByLabelText("Existing username")).toHaveValue("river");
 });
 
@@ -148,6 +153,7 @@ it("imports aliases into the selected class and clears all temporary passwords t
     roster: "alice\nbob",
   });
   click("Hide passwords");
+  expect(screen.getByRole("button", { name: "Create and enroll students" })).toHaveFocus();
   expect(screen.queryByText("sample-1")).toBeNull();
   expect(screen.queryByText("sample-2")).toBeNull();
   expect(screen.getByLabelText("Student aliases")).toHaveValue("");
@@ -198,6 +204,7 @@ it("confirms withdrawal, restores the same enrollment and clears the roster on c
   render(await Classes({ searchParams: Promise.resolve({ classId: "p" }) }));
   click("Manage enrollment");
   const withdraw = await screen.findByRole("button", { name: "Withdraw river" });
+  expect(screen.getByRole("button", { name: "Refresh class list" })).toHaveFocus();
   expect(JSON.parse(send.mock.calls[0][1].body)).toEqual({ action: "roster", ...scope });
   fireEvent.click(withdraw);
   expect(confirm).toHaveBeenCalledWith(expect.stringMatching(/river.*Calculus/));
@@ -303,6 +310,7 @@ it("edits an account, shows a class code and closes a class", async () => {
   expect(sent()).toEqual({ action: "update", studentId: "s", deactivate: false });
   click("Close class");
   expect(await screen.findByText("Closed Period 1.")).toBeVisible();
+  expect(screen.getByText("Closed Period 1.")).toHaveFocus();
   expect(sent()).toEqual({ action: "close", classId: "a" });
   expect(screen.getByLabelText("Class")).toHaveValue("b");
   expect(screen.queryByRole("option", { name: "Period 1" })).toBeNull();

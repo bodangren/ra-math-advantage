@@ -36,6 +36,16 @@ export function ClassSetup({
   const [access, setAccess] = useState<{ username: string; password: string }[] | null>(null);
   const [code, setCode] = useState<{ classId: string; value: string } | null>(null);
   const accessHeading = useRef<HTMLHeadingElement>(null);
+  const returnFocus = useRef<HTMLElement | null>(null);
+  const failure = useRef<HTMLParagraphElement>(null);
+  const status = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (pending || access || !returnFocus.current) return;
+    const control = returnFocus.current;
+    returnFocus.current = null;
+    (failure.current ?? (control.isConnected ? control : status.current))?.focus();
+  }, [pending, access, error]);
+
   useEffect(() => {
     if (!access) return;
     accessHeading.current?.focus();
@@ -130,6 +140,10 @@ export function ClassSetup({
         fields.status = student.status === "active" ? "withdrawn" : "active";
       }
     }
+    // The fieldset is disabled while saving and while sign-in details are visible.
+    // After a closure the old button can belong to a different class.
+    returnFocus.current =
+      action === "close" ? status.current : form.querySelector('button[type="submit"]');
     setError("");
     setMessage("");
     setPending(true);
@@ -611,11 +625,11 @@ export function ClassSetup({
           </form>
         </details>
       </fieldset>
-      <div role="status" className="break-words">
+      <div ref={status} role="status" tabIndex={-1} className="scroll-mt-24 break-words">
         {pending ? "Saving…" : message}
       </div>
       {error && (
-        <p role="alert" className="font-semibold">
+        <p ref={failure} role="alert" tabIndex={-1} className="scroll-mt-24 font-semibold">
           {error}
         </p>
       )}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { teacherPreviewPath } from "@/lib/student/navigation";
@@ -45,6 +45,11 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<"idle" | "submitting" | "signedIn">("idle");
   const submitting = status === "submitting";
+  const failure = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (error) failure.current?.focus();
+  }, [error]);
 
   useEffect(() => {
     if (status !== "signedIn" || loading || !user?.id || user.id !== profile?.id) return;
@@ -84,7 +89,12 @@ export default function LoginPage() {
 
       <form onSubmit={handleSubmit} data-testid="login-form" className="space-y-4">
         {error && (
-          <div className="rounded-md bg-destructive/10 px-4 py-3 text-sm text-destructive">
+          <div
+            ref={failure}
+            role="alert"
+            tabIndex={-1}
+            className="rounded-md bg-destructive/10 px-4 py-3 text-sm text-destructive"
+          >
             {error}
           </div>
         )}

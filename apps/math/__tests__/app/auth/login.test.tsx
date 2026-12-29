@@ -225,7 +225,7 @@ describe("LoginPage", () => {
     });
   });
 
-  it("shows error on failed sign in", async () => {
+  it("focuses a failed sign-in message and lets the student tab to the username", async () => {
     const user = userEvent.setup();
     mockSignIn.mockRejectedValue(new Error("Invalid credentials"));
     const { default: LoginPage } = await import("@/app/auth/login/page");
@@ -236,8 +236,13 @@ describe("LoginPage", () => {
     await user.click(screen.getByRole("button", { name: /sign in/i }));
 
     await waitFor(() => {
-      expect(screen.getByText(/invalid credentials/i)).toBeInTheDocument();
+      expect(screen.getByRole("alert")).toHaveTextContent(/invalid credentials/i);
+      expect(screen.getByRole("alert")).toHaveFocus();
       expect(replace).not.toHaveBeenCalled();
     });
+    await user.tab();
+    expect(screen.getByLabelText(/username/i)).toHaveFocus();
+    await user.type(screen.getByLabelText(/username/i), "b");
+    expect(screen.getByLabelText(/username/i)).toHaveFocus();
   });
 });
