@@ -529,7 +529,7 @@ export async function masteryReport(
           needed,
         }))
       : publicReports(courseKey, reports, results, now);
-  return { objectives, practice };
+  return { lessons, objectives, practice };
 }
 
 export const getPractice = internalQuery({

@@ -74,6 +74,33 @@ it(
   },
 );
 
+it("shows IM2 lesson standards without creating an objective for indirect proof or parabolas", async () => {
+  at(0);
+  const w = await world();
+  const detail = (classId: string) =>
+    w.run("teacher:getTeacherStudentDetail", {
+      userId: w.teacher,
+      studentId: w.students.Ana,
+      courseKey: "im2",
+      classId,
+      now: Date.now(),
+    });
+  await w.lesson("im2", "1.5");
+  const first = await detail(w.classes.im2);
+  expect(first.objectives).toEqual([]);
+  expect(first.lessonStandards).toEqual({ "1.5": ["HSN-RN.B.3"] });
+
+  await w.lesson("im2", "5.8");
+  const both = await detail(w.classes.im2);
+  expect(both.objectives).toEqual([]);
+  expect(both.lessonStandards).toEqual({
+    "1.5": ["HSN-RN.B.3"],
+    "5.8": ["HSG-GPE.A.2", "HSG-GPE.B.4"],
+  });
+  expect(w.rows.student_competency ?? []).toHaveLength(0);
+  expect(await detail(w.classes.im1)).toEqual({ status: "not_found" });
+});
+
 it("shows the missing midpoint skill to the student, teacher and parent in IM2 Lesson 4.3", async () => {
   at(0);
   const w = await world();

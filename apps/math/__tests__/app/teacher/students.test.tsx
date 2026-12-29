@@ -632,7 +632,12 @@ it("connects the objective to lesson standards and keeps standard decisions sepa
   fireEvent.click(section.getByText("Skills"));
   expect(section.getByText(/Functions · HSF-LE.A.4/)).toBeVisible();
   expect(section.getByText(/Functions · HSF-BF.B.5/)).toBeVisible();
-  expect(section.queryByText(/HSA-APR.A.1/)).toBeNull();
+  const skills = within(section.getByRole("list", { name: "Skills for Use logarithms" }));
+  expect(skills.queryByText(/HSA-APR.A.1/)).toBeNull();
+  const practice = within(section.getByRole("region", { name: "Assigned lesson practice only" }));
+  expect(practice.getByText("Lesson 2.1")).toBeVisible();
+  expect(practice.getByText("Algebra · HSA-APR.A.1")).toBeVisible();
+  expect(practice.queryByText(/HSF-LE.A.4|Mastered/)).toBeNull();
   expect(section.getByText(/Review each standard separately/)).toBeVisible();
   expect(section.getByRole("link", { name: /Review standards/ }).getAttribute("href")).toContain(
     "/teacher/im3/students/student-1/competency",
@@ -691,7 +696,39 @@ it("groups each objective once per linked standard and keeps the objective state
     expect(rows[1]).toHaveTextContent("Proficient. A review is due.");
   }
   expect(within(section).getByText("Find a length")).toBeVisible();
-  expect(within(section).queryByText(/HSA-APR.A.1/)).toBeNull();
+  expect(within(section).queryByRole("heading", { name: "HSA-APR.A.1" })).toBeNull();
+});
+
+it("shows assigned lesson practice and standards without an approved objective", async () => {
+  enrolledCourses.mockResolvedValueOnce([getCourse("im2")]);
+  await renderStudent(
+    {
+      ...mockStudentDetail,
+      objectives: [],
+      lessonStandards: { "1.5": ["HSN-RN.B.3"], "5.8": ["HSG-GPE.A.2"] },
+    },
+    { course: "im2" },
+  );
+  const section = within(screen.getByRole("region", { name: "Objectives" }));
+  const practice = within(section.getByRole("region", { name: "Assigned lesson practice only" }));
+  const rows = practice.getAllByRole("listitem");
+  expect(rows).toHaveLength(2);
+  expect(rows[0]).toHaveTextContent(/Lesson 1\.5.*Number and Quantity · HSN-RN.B.3/);
+  expect(rows[1]).toHaveTextContent(/Lesson 5\.8.*Geometry · HSG-GPE.A.2/);
+  expect(
+    section.queryByText(/No objectives are assigned yet|Open Skills|independent answers/),
+  ).toBeNull();
+  expect(section.queryByText("Objectives by strand and standard")).toBeNull();
+  expect(section.getByRole("link", { name: /Review standards/ })).toHaveAttribute(
+    "href",
+    "/teacher/im2/students/student-1/competency",
+  );
+});
+
+it("keeps the ordinary empty state without assigned lessons or objectives", async () => {
+  await renderStudent({ ...mockStudentDetail, objectives: [], lessonStandards: {} });
+  expect(screen.getByText("No objectives are assigned yet.")).toBeVisible();
+  expect(screen.queryByText("Assigned lesson practice only")).toBeNull();
 });
 
 it("keeps the objective evidence visible if the lesson has no linked standard", async () => {

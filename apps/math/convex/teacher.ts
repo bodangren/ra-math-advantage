@@ -1377,6 +1377,8 @@ export const getTeacherStudentDetail = internalQuery({
 
     // A lesson link helps the teacher review the work. It cannot award standard mastery.
     const assigned = new Set(mastery?.objectives.flatMap((o) => o.lessons));
+    // Some class lessons have standards and practice without a school objective.
+    for (const lesson of mastery?.lessons ?? []) assigned.add(lesson);
     const lessonStandards: Record<string, string[]> = {};
     if (assigned.size) {
       const numbers = new Map(
