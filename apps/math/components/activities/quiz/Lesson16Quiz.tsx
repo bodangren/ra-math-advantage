@@ -207,7 +207,7 @@ export function Lesson16Quiz({
     <div data-testid="comprehension-quiz" className="space-y-4">
       {grade && (
         <p role="status">
-          Score {grade.score} of {grade.maxScore}
+          {grade.score} of {grade.maxScore} correct
         </p>
       )}
       {practice && <p>Practice only. Your saved score will not change.</p>}

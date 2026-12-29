@@ -11,6 +11,7 @@ import {
   skillsOfLesson,
   type CourseKey,
 } from "../lib/mastery/graph";
+import { lessonResults } from "../lib/mastery/lesson-evidence";
 import { nextSkill } from "../lib/mastery/next";
 import {
   isDifficult,
@@ -43,11 +44,11 @@ const transferIds = new Map(
 );
 
 /**
- * All independent first answers of one student: Daily Practice, the AP skill checks and the
- * practice of one IM3 skill. Each question keeps its own identity, also if the skill is the same.
+ * All independent first answers of one student: Daily Practice, the independent work and the
+ * checkpoints of the lessons, the AP skill checks and the practice of one IM3 skill. Each question keeps its own identity, also if the skill is the same.
  */
 export async function studentResults(ctx: QueryCtx, studentId: Id<"profiles">) {
-  const [answers, checks, attempts] = await Promise.all([
+  const [answers, checks, attempts, lessonWork] = await Promise.all([
     ctx.db
       .query("skill_answers")
       .withIndex("by_student", (q) => q.eq("studentId", studentId))
@@ -63,7 +64,15 @@ export async function studentResults(ctx: QueryCtx, studentId: Id<"profiles">) {
       .withIndex("by_user", (q) => q.eq("userId", studentId))
       .order("desc")
       .take(2_000),
+    ctx.db
+      .query("activity_submissions")
+      .withIndex("by_user_and_course", (q) => q.eq("userId", studentId).eq("courseKey", undefined))
+      .order("desc")
+      .take(1_000),
   ]);
+  // A submission of IM1, IM2 or IM3 does not store the lasting name of its activity.
+  const firstWork = lessonWork.filter((row) => row.attemptOrdinal === 1);
+  const activities = await Promise.all(firstWork.map((row) => ctx.db.get(row.activityId)));
   const results: Result[] = answers.map(({ skillId, version, form, correct, submittedAt }) => ({
     skillId: currentSkillId(skillId),
     question: `daily.${version}.${form}`,
@@ -78,6 +87,8 @@ export async function studentResults(ctx: QueryCtx, studentId: Id<"profiles">) {
         correct: row.correct.every(Boolean),
         at: row.submittedAt,
       });
+  for (const [index, row] of firstWork.entries())
+    results.push(...lessonResults(activities[index]?.stableActivityId, row));
   for (const row of checks) {
     const skillId = transferIds.get(row.stableActivityId ?? "");
     if (!skillId || !row.attemptOrdinal || row.score === undefined || !row.maxScore) continue;

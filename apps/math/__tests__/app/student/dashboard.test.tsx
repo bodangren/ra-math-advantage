@@ -395,14 +395,14 @@ it("switches courses and shows only assigned IM2 work without IM3 links", async 
     "/student/im2/lesson/solve-quadratics",
   );
   expect(container.querySelector('a[href^="/student/im3/"]')).toBeNull();
-  expect(screen.getByRole("link", { name: "Practice checkpoints" })).toHaveAttribute(
+  expect(screen.getByRole("link", { name: "Start practice" })).toHaveAttribute(
     "href",
     "/student/im2/practice",
   );
   expect(container.querySelector('a[href*="module-1-lesson-1"]')).toBeNull();
 });
 
-it("opens IM1 checkpoint practice and later lessons without requiring the first lesson", async () => {
+it("opens IM1 Daily Practice and later lessons without requiring the first lesson", async () => {
   const { enrolledCourses } = await import("@/lib/courses/catalog");
   const { getCourse } = await import("@/lib/courses/registry");
   vi.mocked(enrolledCourses).mockResolvedValueOnce([getCourse("im1")]);
@@ -433,7 +433,7 @@ it("opens IM1 checkpoint practice and later lessons without requiring the first 
   expect(
     screen.getByRole("heading", { name: "Module 1 · Expressions 0 of 2 lessons" }),
   ).toBeVisible();
-  expect(screen.getByRole("link", { name: "Practice checkpoints" })).toHaveAttribute(
+  expect(screen.getByRole("link", { name: "Start practice" })).toHaveAttribute(
     "href",
     "/student/im1/practice",
   );

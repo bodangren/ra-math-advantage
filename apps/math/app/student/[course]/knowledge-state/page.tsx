@@ -188,7 +188,7 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
           className="inline-flex min-h-11 items-center text-primary underline"
           href={coursePath("student", courseKey, "practice")}
         >
-          {im3 || courseKey === "precalc" ? "Daily Practice" : "Open practice"}
+          Daily Practice
         </Link>
         {im3 && (
           <Link

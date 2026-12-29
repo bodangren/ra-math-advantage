@@ -86,7 +86,7 @@ it.each(COURSES.filter((c) => c.courseKey !== "im3"))(
     );
     expect(
       screen.getByRole("link", {
-        name: courseKey === "precalc" ? "Daily Practice" : "Open practice",
+        name: "Daily Practice",
       }),
     ).toHaveAttribute("href", `/student/${courseKey}/practice`);
     if (node)

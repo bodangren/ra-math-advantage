@@ -103,7 +103,9 @@ export default async function StudentDashboardPage({
   const completed = vm.summary.completedLessons - (custom?.completedLessons ?? 0);
   const showAssigned = vm.units.some((unit) => unit.lessons.some((lesson) => !lesson.isAssigned));
 
-  const daily = im3 ? await loadDailyPractice(claims.sub, courseKey).catch(() => null) : null;
+  const daily = selected.completed
+    ? null
+    : await loadDailyPractice(claims.sub, courseKey).catch(() => null);
 
   let studentVisualization: StudentVisualizationV1 | null = null;
   if (im3)
@@ -164,19 +166,15 @@ export default async function StudentDashboardPage({
           {!vm.nextLesson && !vm.allLessonsComplete && studyHub}
           {!im3 && (
             <nav aria-label="Practice" className="flex flex-wrap gap-x-6">
-              <Link
-                href={coursePath("student", courseKey, "practice")}
-                className="inline-flex min-h-11 items-center text-primary underline"
-              >
-                Practice checkpoints
-              </Link>
               {skills}
               {prerequisites}
             </nav>
           )}
         </section>
       }
-      practice={!im3 ? null : <DailyPracticeCard courseKey={courseKey} daily={daily} />}
+      practice={
+        selected.completed ? null : <DailyPracticeCard courseKey={courseKey} daily={daily} />
+      }
     >
       {im3 && (
         <>

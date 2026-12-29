@@ -408,7 +408,7 @@ export default async function TeacherResponses({
                 <p>
                   {row.score === undefined
                     ? "Awaiting review"
-                    : `Score ${row.score}/${row.maxScore}`}
+                    : `${row.score} of ${row.maxScore} correct`}
                 </p>
                 {row.score !== undefined && (
                   <p>

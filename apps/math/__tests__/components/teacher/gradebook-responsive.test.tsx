@@ -48,54 +48,15 @@
 // `fileURLToPath(import.meta.url)` + `dirname()` — never `process.cwd()`.
 
 import { describe, it, expect, beforeAll } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { GradebookGrid } from "@/components/teacher/gradebook/GradebookGrid";
 import { SubmissionDetailModal } from "@/components/teacher/gradebook/SubmissionDetailModal";
 import type { GradebookRow, GradebookLesson } from "@math-platform/teacher-reporting-core";
-import type {
-  CompetencyHeatmapRow,
-  CompetencyStandard,
-} from "@math-platform/teacher-reporting-core";
+import type {} from "@math-platform/teacher-reporting-core";
 import type {
   SubmissionEvidence,
   DeterministicErrorSummary,
 } from "@math-platform/practice-core/error-analysis";
-
-// Strategy §2 + audit-finding contract: 44×44 minimum touch target,
-// shared with the wcag-aa-remediation track (test-strategy §2). Pixel
-// and rem forms are both accepted so authors can pick a Tailwind
-// arbitrary-value form.
-const MIN_HIT_TARGET_PX = 44;
-
-const HIT_TARGET_CLASS_PATTERNS: ReadonlyArray<RegExp> = [
-  /\bmin-h-\[\s*44px\s*\]/i,
-  /\bmin-w-\[\s*44px\s*\]/i,
-  /\bmin-h-\[\s*2\.75rem\s*\]/i,
-  /\bmin-w-\[\s*2\.75rem\s*\]/i,
-  /\bh-11\b/i,
-  /\bw-11\b/i,
-  /\bmin-h-11\b/i,
-  /\bmin-w-11\b/i,
-  /\bmin-h-\[\s*(?:4[8-9]|[5-9]\d|\d{3,})px\s*\]/i,
-  /\bmin-w-\[\s*(?:4[8-9]|[5-9]\d|\d{3,})px\s*\]/i,
-];
-
-function meetsHitTargetContract(el: Element): boolean {
-  const className = el.getAttribute("class") ?? "";
-  const style = el.getAttribute("style") ?? "";
-  const mh = /min-height\s*:\s*([0-9.]+)px/i.exec(style);
-  const mw = /min-width\s*:\s*([0-9.]+)px/i.exec(style);
-  const heightOk = mh ? parseFloat(mh[1]) >= MIN_HIT_TARGET_PX : true;
-  const widthOk = mw ? parseFloat(mw[1]) >= MIN_HIT_TARGET_PX : true;
-  if (heightOk && widthOk && (mh || mw)) return true;
-  const hasHeightClass = HIT_TARGET_CLASS_PATTERNS.some(
-    (re) => /\b(min-h|h)-/i.test(re.source) && re.test(className),
-  );
-  const hasWidthClass = HIT_TARGET_CLASS_PATTERNS.some(
-    (re) => /\b(min-w|w)-/i.test(re.source) && re.test(className),
-  );
-  return hasHeightClass && hasWidthClass;
-}
 
 function makeGradebookRows(): GradebookRow[] {
   return [

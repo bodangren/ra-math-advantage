@@ -1857,7 +1857,7 @@ export function Lesson11PracticeActivity({
           tabIndex={-1}
           className="scroll-mt-24 rounded-lg bg-secondary px-4 py-3 text-xl font-semibold text-secondary-foreground"
         >
-          {receipt ? `Score ${receipt.score} of ${receipt.maxScore}` : "Responses submitted."}
+          {receipt ? `${receipt.score} of ${receipt.maxScore} correct` : "Responses submitted."}
           {receipt?.superseded && " A newer answer is saved. Reload the lesson to see it."}
           {mode === "practice" && practiceOnly && (
             <span className="block text-base font-normal">

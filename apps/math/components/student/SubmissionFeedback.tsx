@@ -57,7 +57,7 @@ export function SubmissionFeedback({
       </p>
       {score !== undefined && maxScore !== undefined && (
         <p>
-          Score {score} of {maxScore}
+          {score} of {maxScore} correct
         </p>
       )}
       {answers.some(Boolean) && <ul className="mt-3 space-y-1">{answers}</ul>}

@@ -44,7 +44,7 @@ it("retries the original ungraded submission and restores both saved selections"
     fireEvent.click(screen.getByRole("radio", { name: option }));
   fireEvent.click(screen.getByRole("button", { name: "Submit quiz" }));
   fireEvent.click(await screen.findByRole("button", { name: "Try again" }));
-  expect(await screen.findByText("Score 1 of 2")).toBeVisible();
+  expect(await screen.findByText("1 of 2 correct")).toBeVisible();
   expect(fetcher.mock.calls[1]).toEqual(fetcher.mock.calls[2]);
   expect(JSON.parse(fetcher.mock.calls[1][1].body).parts).toEqual(
     Object.entries(answers).map(([partId, rawAnswer]) => ({ partId, rawAnswer })),
@@ -53,7 +53,7 @@ it("retries the original ungraded submission and restores both saved selections"
   expect(await screen.findByText("Check the sign.")).toBeVisible();
   view.unmount();
   render(quiz);
-  expect(await screen.findByText("Score 1 of 2")).toBeVisible();
+  expect(await screen.findByText("1 of 2 correct")).toBeVisible();
   for (const option of Object.values(answers))
     expect(screen.getByRole("radio", { name: option })).toBeChecked();
 });
@@ -98,7 +98,7 @@ it("restores marks, retries a failed read and practices without posting another 
     fireEvent.click(screen.getByLabelText(name));
   fireEvent.click(button);
   expect(await screen.findAllByText("Correct")).toHaveLength(2);
-  expect(screen.getByText("Score 1 of 2")).toBeVisible();
+  expect(screen.getByText("1 of 2 correct")).toBeVisible();
   expect(onSaved).toHaveBeenCalledTimes(1);
   expect(check).toHaveBeenCalledTimes(4);
   for (const [url, options] of check.mock.calls.slice(1)) {

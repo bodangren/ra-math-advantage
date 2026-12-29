@@ -106,7 +106,7 @@ it("keeps checks private until selected, saves a retry once and prevents a corre
   expect(steps().getByText("Shared with your teacher.")).toBeVisible();
   expect(shareButtons()).toHaveLength(1);
   expect(correct).toBeEnabled();
-  expect(screen.getByText("Score 0 of 2")).toBeVisible();
+  expect(screen.getByText("0 of 2 correct")).toBeVisible();
   request.mockResolvedValueOnce(Response.json({ shared: true }));
   fireEvent.click(second);
   expect(JSON.parse(String(request.mock.calls[2][1]?.body)).check).toEqual({
@@ -295,7 +295,7 @@ it("keeps an optional rate check in progress after the student solves the new gr
       retry: ["-5/2"],
     },
   });
-  expect(screen.getByText("Score 4 of 6")).toBeVisible();
+  expect(screen.getByText("4 of 6 correct")).toBeVisible();
   expect(submit).not.toHaveBeenCalled();
 });
 

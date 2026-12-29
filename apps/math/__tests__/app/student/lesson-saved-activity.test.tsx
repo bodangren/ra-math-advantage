@@ -417,7 +417,7 @@ it("keeps graph work through sign-in, server errors and incomplete replies", asy
       expect(screen.getByLabelText("Vertex")).toHaveValue(answers.vertex);
     }
     fireEvent.click(screen.getByRole("button", { name: "Retry submission" }));
-    expect(await screen.findByText("Score 2 of 2")).toBeVisible();
+    expect(await screen.findByText("2 of 2 correct")).toBeVisible();
     expect(calls).toHaveBeenCalledTimes(9);
     expect(canLeave()).toBe(true);
     earlier();
@@ -569,7 +569,7 @@ it("keeps unsent corrections when a phase completes and discards only the select
     expect(canLeave()).toBe(false);
     fireEvent.click(screen.getAllByRole("button", { name: "Discard correction" })[1]);
     expect(screen.getByLabelText("Domain")).toHaveValue("old");
-    expect(screen.getByText("Score 0 of 1")).toHaveFocus();
+    expect(screen.getByText("0 of 1 correct")).toHaveFocus();
     expect(canLeave()).toBe(false);
     const next = screen.getByRole("button", { name: "Next" });
     fireEvent.click(next);
@@ -651,7 +651,7 @@ it.each([
       .mockResolvedValueOnce({ success: false, error: "offline" })
       .mockResolvedValueOnce({ success: true, submissionId: "second", receipt: receipt(1) });
     const checkScore = async (score: number) => {
-      const panel = await screen.findByText(`Score ${score} of 1`);
+      const panel = await screen.findByText(`${score} of 1 correct`);
       expect(panel).toBeVisible();
       if (practiceOnly) {
         expect(panel).toHaveTextContent(/no automatic mastery credit/i);
@@ -783,7 +783,7 @@ it.each([
         });
         fireEvent.click(screen.getByRole("button", { name: "Mark Complete" }));
       }
-      await screen.findByText("Score 1 of 1", {}, { timeout: 10000 });
+      await screen.findByText("1 of 1 correct", {}, { timeout: 10000 });
       const button = screen.queryByRole("button", { name: /Practice this step/ });
       expect(Boolean(button)).toBe(matched);
       if (!matched) return;
@@ -794,7 +794,7 @@ it.each([
       expect(summary).toHaveFocus();
       const link = screen.getByRole("link", { name: "Return to the exercise" });
       const target = document.getElementById(link.getAttribute("href")!.slice(1));
-      expect(target).toBe(screen.getByText("Score 1 of 1").closest("form"));
+      expect(target).toBe(screen.getByText("1 of 1 correct").closest("form"));
       expect(target).toHaveAttribute("tabindex", "-1");
       expect(summary.closest("details")).toHaveAttribute("open");
       expect(screen.getByText(check.entry.prompt)).toBeVisible();
@@ -906,7 +906,7 @@ it.each([
         }),
       );
       const score = await screen.findByText(
-        `Score ${points} of ${ids.length}`,
+        `${points} of ${ids.length} correct`,
         {},
         { timeout: 10000 },
       );
