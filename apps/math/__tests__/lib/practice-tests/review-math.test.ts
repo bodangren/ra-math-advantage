@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
+import checks from "@/curriculum/im3/practice-test-checks.json";
 import { getModuleConfig, getRegisteredModules } from "@/lib/practice-tests/modules";
 import module2 from "@/lib/practice-tests/modules/module-2";
 import module3 from "@/lib/practice-tests/modules/module-3";
@@ -281,6 +282,19 @@ it("preserves exclusions in rational expressions and distinguishes holes from po
   expect(question("m7-l2-q3").explanation).toContain("x \\ne 4");
   expect(question("m7-l4-q4").correctAnswer).toMatch(/reduced denominator.*nonzero/i);
   expect(question("m7-l6-q3").explanation).toMatch(/x \\ne 0.*x \\ne -1/);
+});
+
+it("uses one complete cycle in Lesson 9.3 before frequency scaling in Lesson 9.4", () => {
+  const item = question("m9-l3-q1-v2");
+  expect(item.lessonId).toBe("lesson-9-3");
+  expect(item.prompt).toMatch(/one complete cycle.*x=-3.*x=8/);
+  expect(Number(item.correctAnswer)).toBe(8 - -3);
+  expect(item.objectiveTags).toEqual([]);
+  expect(getModuleConfig(9)!.questions.some((q) => q.id === "m9-l3-q1")).toBe(false);
+  const check = checks[item.id as keyof typeof checks];
+  expect(check.prompt).toMatch(/horizontal distance.*x=-2.*x=5/);
+  expect(check.correctAnswer).toBe("5 − (−2)");
+  expect(check.distractor).toBe("5 − 2");
 });
 
 it("distinguishes period from a repeat and accounts for vertical translations", () => {
