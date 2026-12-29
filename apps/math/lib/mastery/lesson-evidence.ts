@@ -210,6 +210,9 @@ export function checkResults(stableActivityId: string | undefined, row: Submissi
       ? [
           {
             skillId: currentSkillId(skill),
+            // Group parts from one submission after removing repeated questions per skill.
+            // A later edition of the check can reuse a seed for a different task.
+            ...(groups.size > 1 && { check: `${stableActivityId}.${row.attemptOrdinal}` }),
             // One check has two types of question. The names of the parts show the type.
             question: [
               stableActivityId,

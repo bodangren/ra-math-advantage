@@ -16,6 +16,8 @@ export type Result = {
   skillId: string;
   /** The identity of the question: its source, version and seed. */
   question: string;
+  /** Shared question for the skills of a multipart check. */
+  check?: string;
   version?: number;
   paperTask?: "first" | "second";
   correct: boolean;
@@ -108,7 +110,15 @@ export function objectiveState(
 ): ObjectiveReport {
   const required = new Set(skills);
   const own = all.filter((result) => required.has(result.skillId));
-  const fresh = freshResults(own);
+  const answers = freshResults(own);
+  // A check supplies one result for this objective. Other questions, such as daily.0,
+  // can have the same form number on different skills and must stay separate.
+  const fresh = answers.some((item) => item.check)
+    ? [...Map.groupBy(answers, (item) => item.check ?? item).values()].map((parts) => ({
+        ...parts[0],
+        correct: parts.every((part) => part.correct),
+      }))
+    : answers;
   const report = (state: ObjectiveState): ObjectiveReport => ({
     state,
     results: fresh.length,
@@ -118,7 +128,7 @@ export function objectiveState(
   if (!fresh.length || !skills.length || skills.some((id) => !measurable.has(id)))
     return report("not measured");
   if (isDifficult(fresh)) return report("difficulty");
-  const bySkill = skills.map((id) => fresh.filter((result) => result.skillId === id));
+  const bySkill = skills.map((id) => answers.filter((result) => result.skillId === id));
   if (
     fresh.length < RESULTS_NEEDED ||
     bySkill.some((results) => results.length < RESULTS_FOR_EACH_SKILL)

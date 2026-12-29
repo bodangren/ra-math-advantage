@@ -8,7 +8,7 @@ import skillLinks from "@/curriculum/skill-links.json";
 import exerciseSkills from "@/curriculum/im3/exercise-skills.json";
 import { getSkill, objectivesOf } from "@/lib/mastery/graph";
 import { checkResults } from "@/lib/mastery/lesson-evidence";
-import { freshResults } from "@/lib/mastery/state";
+import { freshResults, objectiveState } from "@/lib/mastery/state";
 import { transferSkills, transferTask } from "@/lib/precalc/practice/transfer-questions";
 import { formsOf, guessChance, isInLessons } from "@/lib/mastery/questions";
 import * as bank from "@/lib/practice/skill-questions";
@@ -126,6 +126,15 @@ describe("the parts of an AP check", () => {
     expect(next.filter((item) => item.skillId === inverse && !item.correct)).toHaveLength(12);
     expect(next.filter((item) => item.skillId !== inverse && item.correct)).toHaveLength(12);
     expect(freshResults([...old, ...next])).toHaveLength(38);
+    const determinant = fresh.find((item) => item.skillId !== inverse)!.skillId;
+    for (const [skill, count] of [
+      [inverse, 24],
+      [determinant, 14],
+    ] as const) {
+      expect(objectiveState([skill], new Set([skill]), [...old, ...next], 0, 24).results).toBe(
+        count,
+      );
+    }
     expect(freshResults([...cycle.flatMap((n) => attempt(938, n)), ...next])).toHaveLength(24);
   });
 
@@ -149,6 +158,23 @@ describe("the parts of an AP check", () => {
       for (const id of ["x", "y", "slope"]) {
         expect(attempt(919, n, [id])).toMatchObject([{ skillId, correct: false }]);
       }
+    }
+  });
+
+  it.each([870, 906])("uses all parts of AP check %i once per objective", (row) => {
+    const first = attempt(row, 1);
+    const ids = first.map((item) => item.skillId);
+    expect(ids).toHaveLength(2);
+    const report = (results: typeof first) => objectiveState(ids, new Set(ids), results, 0, 1);
+    const all = Array.from({ length: 12 }, (_, i) => attempt(row, i + 1)).flat();
+    expect(report(all.slice(0, 22))).toMatchObject({ results: 11, state: "not enough evidence" });
+    expect(report([...all, ...attempt(row, 13)])).toMatchObject({
+      results: 12,
+      state: "proficient",
+    });
+    for (const { id } of transferTask(row, 1).parts) {
+      const partial = [1, 2, 3].flatMap((n) => attempt(row, n, [id]));
+      expect(report(partial)).toMatchObject({ results: 3, state: "difficulty" });
     }
   });
 
