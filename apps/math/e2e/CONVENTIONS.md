@@ -27,8 +27,22 @@ before you run each command. Keep `IM3_SEED_DEMO` unset for classroom use.
 npx convex run seed:seedAll '{}'
 ```
 
-Check all 52 lessons, the standards and the lesson links. Check `objectivePolicies`
-and `problemFamilies` for errors. The `practiceItems` results describe only the older
+Check the lesson counts for all four courses.
+
+| Course | Result field | Lessons |
+| --- | --- | ---: |
+| Integrated Math 1 (IM1) | `integrated.im1` | 93 |
+| Integrated Math 2 (IM2) | `integrated.im2` | 96 |
+| Integrated Math 3 (IM3) | `lessons` | 52 |
+| AP Precalculus | `precalc.lessons` | 58 |
+
+Read each message in `integratedWarnings`. A lesson count can include a lesson with an unavailable checkpoint.
+If setup kept a local edit, compare that section with the course text. Open the affected lesson as a student.
+Check Independent work and the checkpoint. Keep the original response when a question changes.
+
+Check each IM3 lesson result, the standards and the lesson links.
+Check `objectivePolicies` and `problemFamilies` for errors.
+The `practiceItems` results describe only the older
 practice links. See the [IM3 setup checks](../../../measure/tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#check-the-im3-curriculum-load-on-27-december)
 for the expected skips. Check that both `demo.skipped` and `progress.skipped` are true.
 

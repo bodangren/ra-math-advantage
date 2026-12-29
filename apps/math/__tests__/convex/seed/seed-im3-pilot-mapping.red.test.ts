@@ -28,6 +28,8 @@ function makeCtx({ duplicatePracticeItems = false } = {}) {
     masteryNodeId: IM3_PILOT_NODE,
     componentKey: "graphing-explorer",
     srsEligible: true,
+    createdAt: 10,
+    updatedAt: 20,
   };
   const variant = {
     _id: "im3-pilot-mapping-variant",
@@ -92,6 +94,11 @@ function makeCtx({ duplicatePracticeItems = false } = {}) {
   });
   const patch = vi.fn(async (...args: unknown[]) => {
     patchCalls.push(args);
+    const row = [activity, variant, ...practiceItems].find(
+      (candidate) => candidate._id === args[0],
+    );
+    if (!row) throw new Error("Unknown pilot row");
+    Object.assign(row, args[1]);
     return undefined;
   });
 
@@ -106,6 +113,7 @@ function makeCtx({ duplicatePracticeItems = false } = {}) {
     insert,
     insertCalls,
     patchCalls,
+    activity,
   };
 }
 
@@ -165,18 +173,54 @@ describe("seedIm3Pilot mapping", () => {
   });
 
   it("is idempotent when the standalone pilot seed runs twice against one exact mapping", async () => {
-    const { ctx, insertCalls } = makeCtx();
+    const { ctx, insertCalls, patchCalls, activity } = makeCtx();
+    const clock = vi.spyOn(Date, "now").mockReturnValueOnce(100).mockReturnValueOnce(200);
+    try {
+      const first = await seedIm3PilotHandler(ctx);
+      expect(activity).toMatchObject({ createdAt: 10, updatedAt: 100 });
+      const prior = structuredClone(activity);
+      const patches = patchCalls.length;
+      const second = await seedIm3PilotHandler(ctx);
 
-    const first = await seedIm3PilotHandler(ctx);
-    const second = await seedIm3PilotHandler(ctx);
+      expect(second).toEqual(first);
+      expect(activity).toEqual(prior);
+      expect(patchCalls).toHaveLength(patches);
+      expect(insertCalls).toHaveLength(0);
+    } finally {
+      clock.mockRestore();
+    }
+  });
 
-    expect(second).toEqual(first);
-    expect(insertCalls).toHaveLength(0);
+  it("keeps the original creation time, review and practice eligibility", async () => {
+    const { ctx, activity, patchCalls } = makeCtx();
+    Object.assign(activity, buildIm3PilotSeedDocuments(ACTIVITY_ID as never, 10).activity, {
+      approval: { status: "approved", reviewedBy: "profiles:teacher", reviewedAt: 20 },
+      srsEligible: true,
+      updatedAt: 20,
+    });
+    const prior = structuredClone(activity);
+    await seedIm3PilotHandler(ctx);
+    expect(activity).toEqual(prior);
+    expect(patchCalls.some(([id]) => id === ACTIVITY_ID)).toBe(false);
+  });
+
+  it("does not replace approved content that differs from the generator", async () => {
+    const { ctx, activity, patchCalls } = makeCtx();
+    Object.assign(activity, buildIm3PilotSeedDocuments(ACTIVITY_ID as never, 10).activity, {
+      approval: { status: "approved", reviewedBy: "profiles:teacher", reviewedAt: 20 },
+      props: { equation: "x^2 + 4" },
+    });
+    await expect(seedIm3PilotHandler(ctx)).rejects.toThrow(
+      "Approved selected IM3 activity content changed",
+    );
+    expect(patchCalls).toHaveLength(0);
   });
 
   it("fails closed instead of leaving duplicate practice-item mappings for the pilot activity", async () => {
     const { ctx } = makeCtx({ duplicatePracticeItems: true });
 
-    await expect(seedIm3PilotHandler(ctx)).rejects.toThrow(/duplicate.*pilot.*mapping/i);
+    await expect(seedIm3PilotHandler(ctx)).rejects.toThrow(
+      "Duplicate or conflicting selected IM3 practice-item mapping",
+    );
   });
 });

@@ -606,10 +606,15 @@ export const seedAll = internalAction({
 
     const integrated = internal.seed.integrated;
     const counts: Record<string, number> = {};
+    const integratedWarnings: string[] = [];
     for (const courseKey of ["im1", "im2"] as const) {
       const units: number[] = await ctx.runMutation(integrated.prepare, { courseKey });
       for (const unitNumber of units) {
-        await ctx.runMutation(integrated.load, { courseKey, unitNumber });
+        const warnings: string[] = await ctx.runMutation(integrated.load, {
+          courseKey,
+          unitNumber,
+        });
+        integratedWarnings.push(...warnings);
       }
       counts[courseKey] = await ctx.runMutation(integrated.finish, { courseKey });
     }
@@ -622,6 +627,7 @@ export const seedAll = internalAction({
     const curriculum = {
       ...results,
       integrated: counts,
+      integratedWarnings,
       precalc,
       objectivePolicies,
       problemFamilies,

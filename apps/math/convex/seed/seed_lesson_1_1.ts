@@ -514,6 +514,9 @@ async function upsertSelectedActivity(
     throw new Error("Approved selected IM3 activity content changed");
   }
   const contentIsIdentical = reviewedContent === nextContent;
+  if (contentIsIdentical && existing.approval && existing.srsEligible !== undefined) {
+    return existing._id;
+  }
   await ctx.db.patch(existing._id, {
     ...document,
     approval: contentIsIdentical ? (existing.approval ?? document.approval) : document.approval,
@@ -529,9 +532,17 @@ async function upsertSelectedPracticeDocuments(
     | ReturnType<typeof buildIm3PilotSeedDocuments>
     | ReturnType<typeof buildIm3GuidedPilotSeedDocuments>,
 ): Promise<void> {
+  // Keep the source time when the pilot data has not changed.
+  function changed(stored: Record<string, unknown>, seed: Record<string, unknown>) {
+    return Object.entries(seed).some(
+      ([key, value]) =>
+        (key !== "sourceTimestamp" || stored[key] === undefined) &&
+        serializeSelectedSeedContent(stored[key]) !== serializeSelectedSeedContent(value),
+    );
+  }
   const variant = await im3SeedVariant(ctx, documents.variant.variantKey);
-  if (variant) await ctx.db.patch(variant._id, documents.variant);
-  else await ctx.db.insert("practice_variants", documents.variant);
+  if (!variant) await ctx.db.insert("practice_variants", documents.variant);
+  else if (changed(variant, documents.variant)) await ctx.db.patch(variant._id, documents.variant);
 
   const byVariant = await ctx.db
     .query("practice_items")
@@ -554,8 +565,8 @@ async function upsertSelectedPracticeDocuments(
     )
   )
     throw new Error("Duplicate or conflicting selected IM3 practice-item mapping");
-  if (items[0]) await ctx.db.patch(items[0]._id, documents.item);
-  else await ctx.db.insert("practice_items", documents.item);
+  if (!items[0]) await ctx.db.insert("practice_items", documents.item);
+  else if (changed(items[0], documents.item)) await ctx.db.patch(items[0]._id, documents.item);
 }
 
 export async function upsertIm3SelectedPilotSeed(
@@ -4142,52 +4153,13 @@ export async function upsertIm3PilotSeed(
   variantKey: typeof IM3_PILOT_VARIANT_KEY;
   practiceItemId: string;
 }> {
-  const existingActivity = await ctx.db
-    .query("activities")
-    .withIndex("by_stable_activity_id", (q) =>
-      q.eq("stableActivityId", IM3_MASTERY_ADVANTAGE_ACTIVITY_ID),
-    )
-    .unique();
-  const activityId =
-    existingActivity?._id ??
-    (await ctx.db.insert("activities", {
-      ...buildIm3PilotSeedDocuments("activities:pending" as Id<"activities">, now).activity,
-    }));
-  const documents = buildIm3PilotSeedDocuments(activityId, now);
-  if (existingActivity) {
-    await ctx.db.patch(existingActivity._id, documents.activity);
-  }
-
-  const existingVariant = await im3SeedVariant(ctx, IM3_PILOT_VARIANT_KEY);
-  if (existingVariant) {
-    await ctx.db.patch(existingVariant._id, documents.variant);
-  } else {
-    await ctx.db.insert("practice_variants", documents.variant);
-  }
-
-  const byVariant = await ctx.db
-    .query("practice_items")
-    .withIndex("by_variantKey", (q) => q.eq("variantKey", IM3_PILOT_VARIANT_KEY))
-    .take(2);
-  const byActivity = await ctx.db
-    .query("practice_items")
-    .withIndex("by_activityId", (q) => q.eq("activityId", activityId))
-    .take(2);
-  const mappedRows = [
-    ...new Map([...byVariant, ...byActivity].map((row) => [String(row._id), row])).values(),
-  ];
-  if (
-    mappedRows.length > 1 ||
-    mappedRows.some(
-      (row) =>
-        row.variantKey !== IM3_PILOT_VARIANT_KEY ||
-        String(row.activityId) !== String(activityId) ||
-        row.practiceItemId !== documents.item.practiceItemId,
-    )
-  ) {
-    throw new Error("Duplicate or conflicting IM3 pilot practice-item mapping");
-  }
-
+  const documents = buildIm3PilotSeedDocuments("activities:pending" as Id<"activities">, now);
+  const activityId = await upsertSelectedActivity(
+    ctx,
+    documents.activity.stableActivityId,
+    documents.activity,
+  );
+  documents.item.activityId = activityId;
   const parsedItem = practiceItemSchema.safeParse({
     practiceItemId: documents.item.practiceItemId,
     activityId,
@@ -4198,12 +4170,7 @@ export async function upsertIm3PilotSeed(
     throw new Error(`IM3 pilot practice item is invalid: ${parsedItem.error.message}`);
   }
 
-  const existingItem = mappedRows[0];
-  if (existingItem) {
-    await ctx.db.patch(existingItem._id, documents.item);
-  } else {
-    await ctx.db.insert("practice_items", documents.item);
-  }
+  await upsertSelectedPracticeDocuments(ctx, documents);
 
   return {
     activityId,
@@ -4518,6 +4485,21 @@ export const seedLesson1 = internalMutation({
     if (publishedLessonVersions.length > 1)
       throw new Error("Lesson 1.1 has duplicate published version 1 records");
     const existingLessonVersion = publishedLessonVersions[0];
+    // Once version 2 is live, keep the original pilot activities and their history intact.
+    if (
+      existingLessonVersion &&
+      existingLessonVersions.some(
+        (version) => version.version === 2 && version.status === "published",
+      )
+    ) {
+      await seedLesson11PracticeV2(ctx, lessonId, now);
+      return {
+        lessonId,
+        lessonVersionId: existingLessonVersion._id,
+        phasesCreated: 0,
+        activitiesCreated: 0,
+      };
+    }
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id

@@ -194,6 +194,55 @@ function createUpgradeState() {
 }
 
 describe("IM3 one-real-solution Lesson 1.2 seed upgrade", () => {
+  it("creates both versions in a new school and finds the original in either order", async () => {
+    const state = createUpgradeState();
+    for (const rows of Object.values(state.rows)) rows.length = 0;
+    const first = await seedLesson2Handler(state.ctx);
+    expect(state.rows.lesson_versions).toMatchObject([
+      { _id: first.lessonVersionId, version: 1, status: "published" },
+      { version: 2, status: "published" },
+    ]);
+    state.rows.lesson_versions.reverse();
+    const prior = structuredClone(state.rows);
+    expect(await seedLesson2Handler(state.ctx)).toEqual({
+      ...first,
+      phasesCreated: 0,
+      activitiesCreated: 0,
+    });
+    expect(state.rows).toEqual(prior);
+  });
+
+  it("stops if the original published version is missing or duplicated", async () => {
+    const state = createUpgradeState();
+    const original = state.rows.lesson_versions[0]!;
+    original.status = "draft";
+    await expect(seedLesson2Handler(state.ctx)).rejects.toThrow("no published version 1");
+    original.status = "published";
+    state.rows.lesson_versions.push({ ...original, _id: "lesson_versions:duplicate" });
+    await expect(seedLesson2Handler(state.ctx)).rejects.toThrow("duplicate published version 1");
+    expect(state.insertCalls).toHaveLength(0);
+  });
+
+  it("keeps the original lesson and checks current practice after version 2 is published", async () => {
+    const state = createUpgradeState();
+    await seedLesson2Handler(state.ctx);
+    const text = state.rows.phase_sections.find(
+      (section) => section.phaseVersionId === state.phaseFourId && section.sequenceOrder === 1,
+    )!;
+    text.content = { markdown: "Use the class example." };
+    const prior = structuredClone(state.rows);
+    const patches = state.patchCalls.length;
+    await seedLesson2Handler(state.ctx);
+    expect(state.rows).toEqual(prior);
+    expect(state.patchCalls).toHaveLength(patches);
+
+    const current = state.rows.activities.find(
+      (activity) => activity.stableActivityId === "math.im3.lesson.1.2.example-1.independent",
+    )!;
+    current.props = { prompt: "Use the class data." };
+    await expect(seedLesson2Handler(state.ctx)).rejects.toThrow(/conflicts with authored content/);
+  });
+
   it("converges activities and the Worked Phase 4 link across two handler runs", async () => {
     const state = createUpgradeState();
     const nowSpy = vi.spyOn(Date, "now").mockReturnValueOnce(100).mockReturnValueOnce(200);
@@ -334,11 +383,11 @@ describe("IM3 one-real-solution Lesson 1.2 seed upgrade", () => {
       }
 
       const expectedActivities = [
-        [IM3_ONE_REAL_SOLUTION_WORKED_ACTIVITY_ID, buildIm3OneRealSolutionWorkedSeedDocument(200)],
-        [IM3_ONE_REAL_SOLUTION_GUIDED_ACTIVITY_ID, buildIm3OneRealSolutionGuidedSeedDocument(200)],
+        [IM3_ONE_REAL_SOLUTION_WORKED_ACTIVITY_ID, buildIm3OneRealSolutionWorkedSeedDocument(100)],
+        [IM3_ONE_REAL_SOLUTION_GUIDED_ACTIVITY_ID, buildIm3OneRealSolutionGuidedSeedDocument(100)],
         [
           IM3_ONE_REAL_SOLUTION_INDEPENDENT_ACTIVITY_ID,
-          buildIm3OneRealSolutionIndependentSeedDocument(200),
+          buildIm3OneRealSolutionIndependentSeedDocument(100),
         ],
       ] as const;
       for (const [stableActivityId, expectedActivity] of expectedActivities) {
@@ -377,7 +426,7 @@ describe("IM3 one-real-solution Lesson 1.2 seed upgrade", () => {
       expect(guidedActivity).toBeDefined();
       const guidedDocuments = buildIm3OneRealSolutionGuidedPracticeSeedDocuments(
         guidedActivity!._id as Id<"activities">,
-        200,
+        100,
       );
       const guidedVariants = state.rows.practice_variants.filter(
         (variant) => variant.variantKey === IM3_ONE_REAL_SOLUTION_GUIDED_ACTIVITY_ID,
@@ -395,8 +444,8 @@ describe("IM3 one-real-solution Lesson 1.2 seed upgrade", () => {
         ...guidedDocuments.item,
         _id: guidedItems[0]!._id,
       });
-      expect(state.patchCalls.map(([id]) => id)).toContain(guidedVariants[0]!._id);
-      expect(state.patchCalls.map(([id]) => id)).toContain(guidedItems[0]!._id);
+      expect(state.patchCalls.map(([id]) => id)).not.toContain(guidedVariants[0]!._id);
+      expect(state.patchCalls.map(([id]) => id)).not.toContain(guidedItems[0]!._id);
 
       const independentActivity = state.rows.activities.find(
         (activity) => activity.stableActivityId === IM3_ONE_REAL_SOLUTION_INDEPENDENT_ACTIVITY_ID,
@@ -404,7 +453,7 @@ describe("IM3 one-real-solution Lesson 1.2 seed upgrade", () => {
       expect(independentActivity).toBeDefined();
       const independentDocuments = buildIm3OneRealSolutionIndependentPracticeSeedDocuments(
         independentActivity!._id as Id<"activities">,
-        200,
+        100,
       );
       const independentVariants = state.rows.practice_variants.filter(
         (variant) => variant.variantKey === IM3_ONE_REAL_SOLUTION_INDEPENDENT_ACTIVITY_ID,
@@ -422,21 +471,21 @@ describe("IM3 one-real-solution Lesson 1.2 seed upgrade", () => {
         ...independentDocuments.item,
         _id: independentItems[0]!._id,
       });
-      expect(state.patchCalls.map(([id]) => id)).toContain(independentVariants[0]!._id);
-      expect(state.patchCalls.map(([id]) => id)).toContain(independentItems[0]!._id);
+      expect(state.patchCalls.map(([id]) => id)).not.toContain(independentVariants[0]!._id);
+      expect(state.patchCalls.map(([id]) => id)).not.toContain(independentItems[0]!._id);
 
       const expectedTwoRealActivities = [
         [
           IM3_TWO_REAL_SOLUTIONS_WORKED_ACTIVITY_ID,
-          buildIm3TwoRealSolutionsWorkedSeedDocument(200),
+          buildIm3TwoRealSolutionsWorkedSeedDocument(100),
         ],
         [
           IM3_TWO_REAL_SOLUTIONS_GUIDED_ACTIVITY_ID,
-          buildIm3TwoRealSolutionsGuidedSeedDocument(200),
+          buildIm3TwoRealSolutionsGuidedSeedDocument(100),
         ],
         [
           IM3_TWO_REAL_SOLUTIONS_INDEPENDENT_ACTIVITY_ID,
-          buildIm3TwoRealSolutionsIndependentSeedDocument(200),
+          buildIm3TwoRealSolutionsIndependentSeedDocument(100),
         ],
       ] as const;
       for (const [stableActivityId, expectedActivity] of expectedTwoRealActivities) {
@@ -449,7 +498,7 @@ describe("IM3 one-real-solution Lesson 1.2 seed upgrade", () => {
           createdAt: 100,
           _id: activities[0]?._id,
         });
-        expect(activities[0]?.updatedAt).toBe(200);
+        expect(activities[0]?.updatedAt).toBe(100);
         expect(activities[0]?.masteryNodeId).toBe(IM3_TWO_REAL_SOLUTIONS_NODE);
       }
 
@@ -497,7 +546,7 @@ describe("IM3 one-real-solution Lesson 1.2 seed upgrade", () => {
       expect(twoRealGuidedActivity).toBeDefined();
       const twoRealGuidedDocuments = buildIm3TwoRealSolutionsGuidedPracticeSeedDocuments(
         twoRealGuidedActivity!._id as Id<"activities">,
-        200,
+        100,
       );
       const twoRealGuidedVariants = state.rows.practice_variants.filter(
         (variant) => variant.variantKey === IM3_TWO_REAL_SOLUTIONS_GUIDED_ACTIVITY_ID,
@@ -522,7 +571,7 @@ describe("IM3 one-real-solution Lesson 1.2 seed upgrade", () => {
       expect(twoRealIndependentActivity).toBeDefined();
       const twoRealIndependentDocuments = buildIm3TwoRealSolutionsIndependentPracticeSeedDocuments(
         twoRealIndependentActivity!._id as Id<"activities">,
-        200,
+        100,
       );
       const twoRealIndependentVariants = state.rows.practice_variants.filter(
         (variant) => variant.variantKey === IM3_TWO_REAL_SOLUTIONS_INDEPENDENT_ACTIVITY_ID,
