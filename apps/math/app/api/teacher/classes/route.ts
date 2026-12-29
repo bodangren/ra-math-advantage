@@ -172,7 +172,12 @@ export async function POST(request: Request) {
       });
       return changed.ok
         ? Response.json({ ok: true })
-        : error("The enrollment is unavailable. Refresh the class list.", 409);
+        : error(
+            status === "active"
+              ? "Could not restore this enrollment. If the student has a new teacher, make a new class code. Ask the student to enter it in Settings."
+              : "The enrollment is unavailable. Refresh the class list.",
+            409,
+          );
     }
     if (data.action === "create") {
       const section = await fetchInternalMutation(internal.auth.createClass, {

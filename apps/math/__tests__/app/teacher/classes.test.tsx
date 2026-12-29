@@ -281,6 +281,9 @@ it("edits an account, shows a class code and closes a class", async () => {
   const sent = () => JSON.parse(send.mock.lastCall![1].body);
   click("Show class join code");
   expect(await screen.findByText("ABCD3479")).toBeVisible();
+  expect(screen.getByText(/make a new code after withdrawal/i)).toBeVisible();
+  expect(screen.getByText(/select Reactivate on the class list/i)).toBeVisible();
+  expect(screen.getByText(/the account stays deactivated/i)).toBeVisible();
   expect(sent()).toEqual({ action: "code", ...scope, renew: false });
   click("Make a new code");
   expect(await screen.findByText("WXYZ3479")).toBeVisible();
