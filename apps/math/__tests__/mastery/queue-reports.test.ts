@@ -153,6 +153,41 @@ it("shows the missing midpoint skill to the student, teacher and parent in IM2 L
     state: "met",
   });
 });
+it("counts two missed AP checks once each while showing both skills in all three reports", async () => {
+  at(0);
+  const w = await world();
+  for (const [lesson, row] of [
+    ["1.5", 870],
+    ["2.13", 906],
+  ] as const) {
+    await w.skillCheck("Ana", lesson, row, { wrong: true });
+    await w.skillCheck("Ana", lesson, row, { wrong: true });
+  }
+  const scope = { studentId: w.students.Ana, courseKey: "precalc", now: Date.now() };
+  const student = await w.run("mastery:getObjectives", scope);
+  const teacher = await w.run("teacher:getTeacherStudentDetail", {
+    ...scope,
+    classId: w.classes.precalc,
+    userId: w.teacher,
+  });
+  const parent = await w.run("parent/visualization:projectParentVisualizationQuery", {
+    studentId: scope.studentId,
+    parentProfileId: w.parent,
+  });
+  expect(teacher.objectives).toEqual(student);
+  expect(parent.find((c: { courseKey: string }) => c.courseKey === "precalc").objectives).toEqual(
+    student,
+  );
+  for (const code of ["1.5.A", "2.13.A"]) {
+    const objective = student.find((o: { name: string }) => o.name.startsWith(code));
+    expect(objective).toMatchObject({ state: "not enough evidence", results: 2 });
+    expect(objective.skills.filter((s: { results: number }) => s.results)).toMatchObject([
+      { results: 2, lastCorrect: false },
+      { results: 2, lastCorrect: false },
+    ]);
+  }
+});
+
 const stateOf = (rows: Objective[], lesson: string) =>
   rows
     .filter(({ lessons }) => lessons.includes(lesson))
