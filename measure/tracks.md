@@ -1,6 +1,8 @@
 # Project Tracks
 
 - [~] **Track: Mastery Advantage Foundation** — **IN PROGRESS** (2026-12-28)
+   Test the AP requirement for two independent problem families. Check 859 can currently prove an objective by changing numbers only. Five single-skill objectives need another operation in Daily Practice.
+   Daily Practice checks the displayed version. The first answer remains available after a switch of course. IM1 and IM2 repeats count once. IM3 periodicity no longer proves an angle. AP 4.11 uses twelve distinct determinant calculations. Revised AP checks retain the first answer after 24 earlier attempts.
    AP 3.2 evidence now satisfies a prerequisite in IM3 9.2 without giving any result to the target. The queue still asks the second repair question.
    The IM1 calendar reached 141 of 145 objectives in the shorter run. IM2 reached 123 of 123. Individual reports show proposed prerequisites and alternative methods. The private report accepts all 372 IM3 exercises with one skill.
    The four courses meet the conditions of review 7. Daniel has the [40 prerequisite examples](./tracks/mastery-advantage-foundation_20261228/proposed-links/current-sample.md). The simulations reached all 463 objectives with the longer IM1 schedule. IM1 used 2,653 answers. A revealed step excludes that answer. The MAP Growth comparison uses dated teacher decisions.
@@ -8,6 +10,7 @@
    *Link: [./tracks/mastery-advantage-foundation_20261228/](./tracks/mastery-advantage-foundation_20261228/)*
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   Lesson and practice submissions require the same student after an account change. Each AP lesson has a Dashboard link. The private report reads earlier and current AP 4.11.B checks.
    IM3 accepts 56 valid reversed equations and the additional function, midline and pole examples. Required forms and earlier attempts keep their rules. AP and IM3 skill checks use “Check answers”. Chrome checked earlier and current AP and IM3 records. The four courses use result text in the private report.
    One student used all four classes in Chrome. All five IM3 Module 2 Explore questions now use the graph controls. AP 3.6 and 3.8 fit a 390-pixel window. All 44 active browser checks passed. The full high school app run passed 22,880 tests in 1,154 files. Six tests stayed disabled. Check a physical iPhone and verify the school backup before any production update.
    The [28 December HS Math review](./reports/complete-review-hs-math-2026-12-28.md) guides the 1 January release under [Task 3.6](./tracks/graph-node-practice-program_20260907/plan.md). Check each Independent answer and report mastery. Guided work stays formative. The local test covered two teachers and repeated updates to IM2 7.2. Verify separate access at the school before launch. The foundation track owns mastery and prerequisite approval. Keep Business Math work separate.

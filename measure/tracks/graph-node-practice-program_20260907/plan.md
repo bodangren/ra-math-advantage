@@ -8,6 +8,12 @@ Read [spec.md](./spec.md) and [investigation.md](./investigation.md).
 
 The [foundation plan](../mastery-advantage-foundation_20261228/plan.md) now controls the graph, evidence, mastery, practice selection and objective reports for the high school courses. Its source is the [engineering review](../../reports/mastery-advantage-engineering-review-2026-12-28.md). This plan keeps lesson content, grading, access, saved work, release checks and Business Math. A task with "Moved" or "On hold" does not continue here.
 
+- [x] C3-13. `f14a0ffa4` All 58 AP lessons have the course Dashboard link. Separate links open the AP lesson list, practice and written work. All 18 selected tests passed.
+- [x] `ff39c996d` Each lesson activity now sends the original student ID. A different account cannot read the saved answer or submit work from an old tab. The nine selected suites passed 381 tests.
+- [x] `ff39c996d` IM3 skill and topic practice, AP checks and AP steps require the same student. An older request without the ID fails. The local rehearsal sends the ID. All 50 focused tests passed.
+- [x] `6972ed70b` Two local Chrome tests read the old and new AP 4.11.B formats. Only the new first inverse entry depends on the determinant.
+- [x] `ff39c996d` IM3 students and teachers see that the first answer to a skill question can count. Corrections and topic practice do not count. Both suites passed 46 tests.
+
 ## Planning work
 
 - [x] Inspect graph scope, reusable components, runtime paths, and existing tracks.
