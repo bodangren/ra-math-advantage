@@ -163,6 +163,7 @@ it.each(days.map((day, i) => [i + 1, ...day]))(
               "1.11/38",
               "1.13/48",
               "1.14/48",
+              "2.1/47",
               "2.7/20",
               "2.12/47",
               "2.13/34",
@@ -234,7 +235,9 @@ it.each(["initial", "retake"] as const)(
     const key = solution.replaceAll("−", "-");
     expect(key).toContain(`(${next}, ${product / next})`);
     expect(key).toContain(`${dy}/${Number(dx.toFixed(2))} = ${Number((dy / dx).toFixed(2))}`);
-    expect(key).toContain(dy > 0 ? "y increases" : "y decreases");
+    const interval = `as x increases from ${x} to ${next}`;
+    expect(prompt).toContain(interval);
+    expect(key.toLowerCase()).toContain(`${interval}, y ${dy > 0 ? "increases" : "decreases"}`);
     expect(criteria).toContain("Δy/Δx");
   },
 );
@@ -288,6 +291,7 @@ it("selects the scored step when a topic appears on more than one assessment", (
   expect(items["unit-1-topic-1-day-11"].followUp.row).toBe(855);
   expect(items["unit-1-topic-1-day-21"].followUp.row).toBe(854);
   expect(items["unit-1-topic-1-day-48"].followUp.row).toBe(42);
+  expect(items["unit-2-topic-1-day-47"].followUp.row).toBe(892);
   expect(new Set(Object.values(items).map((pair) => pair.followUp.focus)).size).toBe(111);
 });
 
@@ -337,6 +341,23 @@ it("uses different inverse values to compute the retake rate", () => {
   expect(retake.solution).toContain("(4 − 0)/(81 − 1) = 1/20");
   expect(retake.criteria).toContain("1/20");
 });
+
+it.each(["initial", "retake"] as const)(
+  "uses a full cycle and a unique turn to justify the least period on the %s form",
+  (form) => {
+    const motion = items["unit-3-topic-1-day-12"][form];
+    const durations = [...motion.prompt.matchAll(/in (\d+) (?:minutes|seconds)/g)];
+    const graph = items["unit-3-topic-5-day-47"][form];
+    const [start, , , , end] = graph.prompt.match(/\d+/g)!.map(Number);
+    for (const { solution } of [motion, graph]) {
+      expect(solution).toMatch(/one (maximum|minimum) per cycle/i);
+    }
+    const period = durations.reduce((total, match) => total + Number(match[1]), 0);
+    expect(motion.solution).toContain(`least period is ${period}`);
+    expect(graph.solution).toContain(`least period is ${end - start}`);
+    expect(graph.criteria).toContain("full cycle");
+  },
+);
 
 it("checks independent columns as well as dependent columns on Day 31", () => {
   const pair = items["unit-4-topic-11-day-31"];
