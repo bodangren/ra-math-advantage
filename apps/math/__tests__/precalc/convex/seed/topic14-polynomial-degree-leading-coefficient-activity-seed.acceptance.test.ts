@@ -182,8 +182,11 @@ describe("Precalculus Topic 1.4 degree and leading coefficient activity seed", (
       3,
     );
 
+    const titles = firstTargetRows.map((row) => row.displayName);
+    for (const row of firstTargetRows) row.displayName = "Outdated title";
     const secondResult = await handler(harness.context, {});
     const secondTargetRows = targetRows(harness.rows.activities);
+    expect(secondTargetRows.map((row) => row.displayName)).toEqual(titles);
     expect(secondTargetRows).toHaveLength(3);
     expect(secondTargetRows.map((row) => row._id)).toEqual(firstTargetDocumentIds);
     expect(secondTargetRows.map((row) => row.createdAt)).toEqual(firstTargetCreatedAt);

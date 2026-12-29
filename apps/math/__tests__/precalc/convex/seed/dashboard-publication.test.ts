@@ -34,6 +34,38 @@ async function seededLessons({ db, rows } = createHarness()) {
   return { db, rows };
 }
 
+it("leaves all 54 AP activities unchanged on a second setup and updates only a changed question", async () => {
+  const clock = vi.spyOn(Date, "now").mockReturnValue(100);
+  const { db, rows } = await seededLessons();
+  expect(rows.activities).toHaveLength(54);
+  // Convex can return the same fields in a different order.
+  for (const a of rows.activities) {
+    a.props = Object.fromEntries(Object.entries(a.props as object).reverse());
+  }
+  const before = structuredClone(rows.activities);
+  clock.mockReturnValue(200);
+  await seededLessons({ db, rows });
+  expect(rows.activities).toEqual(before);
+
+  const activity = rows.activities.find((a) =>
+    String(a.stableActivityId).endsWith(".guided_practice"),
+  )!;
+  activity.displayName = "Earlier title";
+  await seededLessons({ db, rows });
+  expect(rows.activities.filter((a) => a.updatedAt === 200)).toEqual([activity]);
+  expect(activity.displayName).toBe(before.find((a) => a._id === activity._id)?.displayName);
+  expect(activity.createdAt).toBe(100);
+});
+
+it("does not replace an existing activity with lesson text", async () => {
+  const { db, rows } = await seededLessons();
+  const section = rows.phase_sections.find((s) => s.sectionType === "text")!;
+  const content = { componentKey: "lesson-quiz", activityId: rows.activities[0]._id };
+  Object.assign(section, { sectionType: "activity", content });
+  await expect(seededLessons({ db, rows })).rejects.toThrow(/occupied/);
+  expect(section).toMatchObject({ sectionType: "activity", content });
+});
+
 it("keeps the 17 seeded dashboard reviews separate from the assigned Topic 1.1 interval example", async () => {
   const { dashboardSource } = await import("@/convex/precalc/dashboardIntroduction");
   const { rows } = await seededLessons();
