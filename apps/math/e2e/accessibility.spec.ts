@@ -182,10 +182,7 @@ test.describe("Accessibility Audit — Student Routes", () => {
 
   test("/student/im3/practice — zero critical/serious violations", async () => {
     await openPage(page, "/student/im3/practice");
-    const card = page.getByRole("progressbar", { name: /^Question \d+ of \d+$/ });
-    const empty = page.getByText("No practice is due today.", { exact: true });
-    const complete = page.getByRole("heading", { name: "Session complete", exact: true });
-    await expect(card.or(empty).or(complete)).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Daily Practice" })).toBeVisible();
     await checkPage(page);
   });
 
@@ -229,7 +226,13 @@ test.describe("Accessibility Audit — Teacher Routes", () => {
     await page.getByRole("link", { name: "Class mastery" }).click();
     await expect(page).toHaveURL((url) => url.pathname === "/teacher/im3/competency");
     await expect(page.getByRole("heading", { level: 1, name: "Class mastery" })).toBeVisible();
-    await expect(page.getByRole("table", { name: /recorded scores by standard/i })).toBeVisible();
+    await expect(page.getByRole("list", { name: "Objectives" })).toBeVisible();
+    await page.getByText("Work by standard").click();
+    await expect(
+      page
+        .getByRole("table", { name: /recorded scores by standard/i })
+        .or(page.getByText("No scores yet.")),
+    ).toBeVisible();
     await checkPage(page);
   });
 
@@ -242,6 +245,7 @@ test.describe("Accessibility Audit — Teacher Routes", () => {
   for (const scored of [true, false]) {
     test(`the keyboard opens the selected student's ${scored ? "scored" : "unscored"} standard`, async () => {
       await openPage(page, "/teacher/im3/competency", "Class mastery");
+      await page.getByText("Work by standard").click();
       const table = page.getByRole("table", { name: /recorded scores by standard/i });
       const scoreLink = page.getByRole("link", { name: scored ? /%$/ : /, no score$/ });
       const row = table.locator("tbody tr").filter({ has: scoreLink }).first();

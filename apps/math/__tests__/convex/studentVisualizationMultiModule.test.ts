@@ -69,12 +69,14 @@ function makeStudentMockCtx(placements: PlacementResultRow[] = []) {
             if (builder) builder(eqChain);
             return {
               collect: () => Promise.resolve(filtered),
+              take: (n: number) => Promise.resolve(filtered.slice(0, n)),
               first: () => Promise.resolve(filtered[0] ?? null),
               unique: () => Promise.resolve(filtered[0] ?? null),
             };
           },
         ),
       collect: () => Promise.resolve(rows),
+      take: (n: number) => Promise.resolve(rows.slice(0, n)),
       first: () => Promise.resolve(rows[0] ?? null),
       unique: () => Promise.resolve(rows[0] ?? null),
     };
@@ -154,12 +156,14 @@ function makeParentMockCtx(placements: PlacementResultRow[] = []) {
             if (builder) builder(eqChain);
             return {
               collect: () => Promise.resolve(filtered),
+              take: (n: number) => Promise.resolve(filtered.slice(0, n)),
               first: () => Promise.resolve(filtered[0] ?? null),
               unique: () => Promise.resolve(filtered[0] ?? null),
             };
           },
         ),
       collect: () => Promise.resolve(rows),
+      take: (n: number) => Promise.resolve(rows.slice(0, n)),
       first: () => Promise.resolve(rows[0] ?? null),
       unique: () => Promise.resolve(rows[0] ?? null),
     };
