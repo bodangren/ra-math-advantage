@@ -40,6 +40,28 @@ async function standard(ctx: MutationCtx, raw: string) {
     .withIndex("by_code", (q) => q.eq("code", code))
     .unique();
 }
+
+// These are the IM2 standards stored by the school release at 9a6dd4e02.
+const previousIm2Objectives: Record<string, string[]> = {
+  "step-by-step-solver:permutations": ["HSS-CP.A.1"],
+  "step-by-step-solver:combinations": ["HSS-CP.A.1"],
+  "step-by-step-solver:solving-linear-equations": ["HSF-IF.A.2"],
+  "graphing-explorer:graphing-linear-equations": ["HSF-IF.C.7", "HSG-GPE.B.5"],
+  "graphing-explorer:linear-inequalities": ["HSF-IF.C.7", "HSF-IF.B.5"],
+  "step-by-step-solver:systems-of-equations": ["HSF-IF.A.2", "HSF-BF.A.1"],
+  "graphing-explorer:systems-of-inequalities": ["HSF-IF.C.7", "HSG-GPE.B.5"],
+  "fill-in-the-blank:polynomial-vocabulary": ["HSF-IF.B.4"],
+  "step-by-step-solver:add-subtract-polynomials": ["HSF-BF.A.1"],
+  "step-by-step-solver:multiply-polynomials": ["HSF-BF.A.1"],
+  "step-by-step-solver:special-products": ["HSF-BF.A.1"],
+  "step-by-step-solver:factoring-polynomials": ["HSF-BF.A.1"],
+  "step-by-step-solver:solving-polynomial-equations": ["HSF-IF.B.4", "HSF-BF.A.1"],
+  "step-by-step-solver:factoring-quadratics": ["HSF-IF.C.7"],
+  "step-by-step-solver:completing-the-square": ["HSG-GPE.A.1", "HSF-IF.C.7"],
+  "step-by-step-solver:quadratic-formula": ["HSF-IF.C.7"],
+};
+const text = (value: unknown) => JSON.stringify(convexToJson(value as Value));
+
 export async function seedMetadata(ctx: MutationCtx, courseKey: IntegratedKey) {
   const { standards, families } = catalogs[courseKey];
   const createdAt = Date.now();
@@ -80,17 +102,25 @@ export async function seedMetadata(ctx: MutationCtx, courseKey: IntegratedKey) {
         q.eq("courseKey", courseKey).eq("variantKey", variantKey),
       )
       .unique();
-    if (!found)
-      await ctx.db.insert("practice_variants", {
-        courseKey,
-        variantKey,
-        componentKey,
-        displayName,
-        description,
-        difficulty,
-        metadata,
-        objectiveIds: objectiveIds.map(canonicalCcssCode),
-      });
+    const variant = {
+      courseKey,
+      variantKey,
+      componentKey,
+      displayName,
+      description,
+      difficulty,
+      metadata,
+      objectiveIds: objectiveIds.map(canonicalCcssCode),
+    };
+    if (!found) {
+      await ctx.db.insert("practice_variants", variant);
+    } else if (courseKey === "im2" && previousIm2Objectives[variantKey]) {
+      const { _id, _creationTime, ...saved } = found;
+      // Only the standards changed. Preserve any other edit to this variant.
+      if (text(saved) === text({ ...variant, objectiveIds: previousIm2Objectives[variantKey] })) {
+        await ctx.db.patch(_id, { objectiveIds: variant.objectiveIds });
+      }
+    }
   }
 }
 function courseMarkdown(courseKey: IntegratedKey, section: string) {
@@ -115,7 +145,6 @@ async function seedIndependent(
     .withIndex("by_stable_activity_id", (q) => q.eq("stableActivityId", stableActivityId))
     .unique();
   if (prior) {
-    const text = (value: unknown) => JSON.stringify(convexToJson(value as Value));
     if (text(prior.props) !== text(props)) await ctx.db.patch(prior._id, { props, updatedAt: now });
     return;
   }
