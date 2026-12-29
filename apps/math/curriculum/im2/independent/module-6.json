@@ -233,7 +233,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.us-hs.skill.identify-cross-sections-of-solids",
+        "skill": "",
         "question": "A plane cuts a right cylinder. The plane contains the axis of the cylinder. What is the shape of the cross section?",
         "options": [
           "Circle",
@@ -274,7 +274,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.6.5.identify-solids-formed-by-rotating-two-dimensional-shapes-ab",
+        "skill": "",
         "question": "A flat rectangular card is 8 cm wide and 11 cm high. A straight stick passes through the midpoints of the two 8 cm sides. The card turns one full turn about the stick. It makes a cylinder. Find the radius of the cylinder in centimeters.",
         "answer": 4,
         "wrong": [
@@ -434,7 +434,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.6.8.find-volumes-of-similar-solids-and-apply-similarity-to-real",
+        "skill": "",
         "question": "Two cones are similar. The ratio of a length in the smaller cone to the matching length in the larger cone is 2:5. The volume of the smaller cone is 24 cubic centimeters. Find the volume of the larger cone in cubic centimeters.",
         "answer": 375,
         "wrong": [
@@ -464,7 +464,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.us-hs.skill.find-and-use-population-density",
+        "skill": "",
         "question": "A town has 18,600 people. Its area is 12 square kilometers. Find the population density in people per square kilometer.",
         "answer": 1550,
         "wrong": [

@@ -82,7 +82,7 @@ describe("Scenario 5: a proven skill passes its review date", () => {
     ]);
     // Three answers are evidence. The time without practice makes a review due, but it removes nothing.
     const evidence = [
-      { state: "not enough evidence", results: 3 },
+      { state: "not enough evidence", results: 2 },
       { state: "not measured", results: 0 },
     ];
     expect(stateOf(before.student, "7.1")).toEqual(evidence);
@@ -90,7 +90,8 @@ describe("Scenario 5: a proven skill passes its review date", () => {
     const now = await views(w, "im3", "Ana");
     expect(now.student).toEqual(before.student);
     expect(now.parent).toEqual(before.student);
-    expect(now.practice.reviews).toBe(1);
+    // Exercise 4 proves an earlier skill, which has its own review.
+    expect(now.practice.reviews).toBe(2);
     expect(teacherCount).toBe(3);
     expect(queue).toMatchObject({ items: [], dueReviewCount: 0 });
   });
@@ -119,7 +120,7 @@ describe("Scenario 6: one student is all correct and one is all wrong", () => {
         for (let question = 0; question < 4; question++)
           add(await w.skillCheck(name, "1.2", 859, { wrong }));
       else
-        for (const lesson of courseKey === "im1" ? ["7.3", "7.4"] : ["11.6", "11.7"]) {
+        for (const lesson of courseKey === "im1" ? ["10.3", "10.4"] : ["5.2", "5.3"]) {
           add(await w.answer(name, courseKey, lesson, 0, { wrong }));
           add(await w.checkpoint(name, courseKey, lesson, { wrong }));
         }
@@ -147,8 +148,8 @@ describe("Scenario 6: one student is all correct and one is all wrong", () => {
   });
 
   it.each([
-    ["im1", "7.4", 5],
-    ["im2", "11.7", 5],
+    ["im1", "10.4", 5],
+    ["im2", "5.3", 5],
     ["im3", "7.1", 3],
     ["precalc", "1.2", 4],
   ] as const)(
@@ -239,7 +240,7 @@ describe("Scenario 8: a student is perfect in Lesson 9.1", () => {
           .map((row: { name: string; results: number }) => [row.name, row.results]),
       );
     expect(await counts("Ana")).toEqual({
-      "9a. Draw angles in standard position and identify coterminal angles": 3,
+      "9a. Draw angles in standard position and identify coterminal angles": 2,
       "9b. Convert between degree and radian measures and find arc lengths by using central angles": 3,
     });
     expect(await counts("Ben")).toEqual({

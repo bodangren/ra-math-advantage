@@ -3,7 +3,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.3.1.determine-whether-a-dilation-is-an-enlargement-or-reduction",
+        "skill": "",
         "question": "A dilation changes a segment of 20 cm to an image segment of 8 cm. Find the scale factor. Enter a fraction or a decimal.",
         "answer": "2/5",
         "answerFormat": "exactValue",
@@ -172,7 +172,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.us-hs.skill.use-aa-similarity-and-parallel-lines-to-find-lengths",
+        "skill": "math.us-hs.skill.find-unknown-side-lengths-in-similar-polygons-using-proporti",
         "question": "A boy is 1.5 m tall. His shadow on level ground is 2 m long. At the same time, a tree has a shadow 14 m long. The boy and the tree are vertical, so the two triangles are similar by AA. Find the height of the tree in meters.",
         "answer": 10.5,
         "wrong": [
@@ -203,7 +203,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.3.4.determine-whether-triangles-are-similar-using-sss-and-sas-si",
+        "skill": "",
         "question": "In triangle ABC, AB = 8 cm, AC = 12 cm and angle A = 40°. In triangle DEF, DE = 10 cm and DF = 15 cm. Which fact completes a proof that triangle ABC is similar to triangle DEF by SAS similarity?",
         "options": [
           "Angle D = 40°",

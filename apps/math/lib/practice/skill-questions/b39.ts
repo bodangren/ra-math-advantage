@@ -927,15 +927,16 @@ const wholeAndHalf = later(() =>
 );
 const twoParts = later(() =>
   spread(
-    grid(range(4, 15), range(20, 80), range(20, 85), [2, 3, 4, 5], [3, 5, 6, 7]).filter(
-      ([x, p, r, a, c]) =>
-        p !== r &&
-        p - a * x !== 0 &&
-        r - c * x !== 0 &&
-        Math.abs(p - a * x) < 35 &&
-        Math.abs(r - c * x) < 35 &&
-        (p + r) % 5 === 0,
-    ),
+    grid(range(4, 15), range(20, 80), range(20, 85))
+      .filter(([, p, r]) => p !== r && (p + r) % 5 === 0)
+      .flatMap(([x, p, r]) => grid([x], [p], [r], [2, 3, 4, 5], [3, 5, 6, 7]))
+      .filter(
+        ([x, p, r, a, c]) =>
+          p - a * x !== 0 &&
+          r - c * x !== 0 &&
+          Math.abs(p - a * x) < 35 &&
+          Math.abs(r - c * x) < 35,
+      ),
   ).slice(0, 240),
 );
 const straightParts = later(() =>

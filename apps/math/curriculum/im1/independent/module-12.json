@@ -3,7 +3,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.12.1.recognize-patterns-in-numerical-geometric-and-real-world-seq",
+        "skill": "",
         "question": "Look at the sequence 160, 80, 40, 20. Make a conjecture about the pattern. Use it to find the next term.",
         "answer": 10,
         "wrong": [
@@ -98,7 +98,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.12.2.identify-the-hypothesis-and-conclusion-of-a-conditional-stat",
+        "skill": "",
         "question": "A sports rule says: \"If it rains, then the game is canceled.\" Which statement is the contrapositive of this rule?",
         "options": [
           "If the game is canceled, then it rains.",
@@ -112,7 +112,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.12.2.identify-the-hypothesis-and-conclusion-of-a-conditional-stat",
+        "skill": "math.us-hs.skill.determine-whether-a-given-conjecture-is-true-or-false",
         "question": "A true statement says: \"If x = 6, then x² = 36.\" Its converse is false. Find the value of x that is a counterexample to the converse.",
         "answer": -6,
         "wrong": [
@@ -157,7 +157,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.12.3.apply-the-law-of-detachment-and-the-law-of-syllogism-to-draw",
+        "skill": "",
         "question": "These two statements are true. If Leo finishes his project, then he goes to the fair. If Leo goes to the fair, then he meets his cousin. Which conclusion follows from the Law of Syllogism?",
         "options": [
           "If Leo finishes his project, then he meets his cousin.",
@@ -171,7 +171,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.12.3.apply-the-law-of-detachment-and-the-law-of-syllogism-to-draw",
+        "skill": "",
         "question": "These two statements are true. If two angles form a linear pair, then they are supplementary. If two angles are supplementary, then the sum of their measures is 180°. ∠1 and ∠2 form a linear pair. ∠1 measures 47°. What is the measure of ∠2 in degrees?",
         "answer": 133,
         "answerFormat": "degrees",
@@ -189,7 +189,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.12.4.apply-geometric-postulates-about-points-lines-and-planes-to",
+        "skill": "",
         "question": "Points E and F are two different points in plane K. Line n goes through E and F. Which statement must be true?",
         "options": [
           "Line n meets plane K at exactly one point.",
@@ -248,7 +248,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.12.5.complete-two-column-proofs-by-supplying-missing-statements-a",
+        "skill": "",
         "question": "A proof has these rows. Row 1: Segments JK and LM are congruent (Given). Row 2: JK = LM. What is the reason for row 2?",
         "options": [
           "Definition of midpoint",
@@ -262,7 +262,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.12.5.complete-two-column-proofs-by-supplying-missing-statements-a",
+        "skill": "",
         "question": "Points A, B, C and D are on a line in that order. A proof has these rows. Row 1: AC = BD (Given). Row 2: AB + BC = BC + CD (Segment Addition Postulate and Substitution). Row 3: AB = CD. What is the reason for row 3?",
         "options": [
           "Subtraction Property of Equality",
@@ -276,7 +276,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.12.5.complete-two-column-proofs-by-supplying-missing-statements-a",
+        "skill": "",
         "question": "Q is the midpoint of segment PR. A proof shows that PR is 2 times PQ. Row 1: Q is the midpoint of segment PR (Given). Row 2: PQ = QR (Definition of midpoint). Row 3: PQ + QR = PR (Segment Addition Postulate). Which statement and reason come next?",
         "options": [
           "PQ = PR, by the Transitive Property of Equality",
@@ -308,7 +308,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.us-hs.skill.complete-two-column-proofs-by-supplying-missing-statements-a",
+        "skill": "",
         "question": "A proof has these rows. Row 1: ∠1 and ∠2 are complementary (Given). Row 2: ∠3 and ∠2 are complementary (Given). Row 3: ∠1 ≅ ∠3. What is the reason for row 3?",
         "options": [
           "Congruent Supplements Theorem",
@@ -322,7 +322,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.us-hs.skill.complete-two-column-proofs-by-supplying-missing-statements-a",
+        "skill": "",
         "question": "A proof has these rows. Row 1: m∠4 + m∠5 = 180° (Supplementary angles). Row 2: m∠6 + m∠5 = 180° (Supplementary angles). Row 3: m∠4 + m∠5 = m∠6 + m∠5 (Substitution). Row 4: m∠4 = m∠6. What is the reason for row 4?",
         "options": [
           "Angle Addition Postulate",
@@ -336,7 +336,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.us-hs.skill.solve-problems-involving-complementary-supplementary-and-ver",
+        "skill": "math.us-hs.skill.solve-multi-step-linear-equations-using-properties-of-equali",
         "question": "∠7 and ∠8 are congruent, and they form a linear pair. A proof shows that each angle is a right angle. ∠7 measures (6x − 12)°. Find x.",
         "answer": 17,
         "wrong": [
@@ -490,7 +490,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.12.9.use-angle-relationships-formed-by-a-transversal-to-prove-tha",
+        "skill": "",
         "question": "A line crosses lines a and b in one plane. Two alternate exterior angles each measure 74°. Which reason proves that lines a and b are parallel?",
         "options": [
           "Alternate Interior Angles Converse",
@@ -504,7 +504,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.12.9.use-angle-relationships-formed-by-a-transversal-to-prove-tha",
+        "skill": "math.us-hs.skill.solve-multi-step-linear-equations-using-properties-of-equali",
         "question": "A line crosses lines p and q in one plane. Two consecutive interior angles measure (5x + 12)° and (3x + 8)°. Find the value of x that proves that p and q are parallel.",
         "answer": 20,
         "wrong": [
@@ -517,7 +517,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.12.9.apply-parallel-line-theorems-to-solve-real-world-and-geometr",
+        "skill": "math.us-hs.skill.use-properties-of-parallel-lines-and-transversals-to-find-un",
         "question": "Two shelves are parallel. A straight metal bar crosses both shelves. Two alternate interior angles measure (3x − 14)° and (x + 38)°. Find the measure of each of these angles in degrees.",
         "answer": 64,
         "answerFormat": "degrees",
@@ -563,7 +563,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.12.10.find-the-distance-from-a-point-to-a-line-in-the-coordinate-p",
+        "skill": "",
         "question": "A line has the equation y = 2x. Point P is (10, 0). Find the point on the line that is closest to P. Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(2,4)",

@@ -88,7 +88,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.11.2.use-the-fact-that-perpendicular-lines-form-right-angles-to-w",
+        "skill": "math.us-hs.skill.solve-multi-step-linear-equations-using-properties-of-equali",
         "question": "Ray BA is perpendicular to ray BC. Point D is inside ∠ABC. The measure of ∠ABD is (2x + 5)°. The measure of ∠DBC is (3x − 10)°. Find x.",
         "answer": 19,
         "wrong": [
@@ -146,7 +146,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.11.3.apply-coordinate-geometry-to-identify-figures-from-vertices",
+        "skill": "",
         "question": "A figure has vertices A(−2, −1), B(4, −1), C(4, 5) and D(−2, 5), in that order. Which name is the best name for the figure?",
         "options": [
           "Trapezoid",
@@ -301,7 +301,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.11.6.interpret-orthographic-drawings-to-build-models-of-three-dim",
+        "skill": "",
         "question": "A solid box is made of unit cubes with no spaces. Its top view is a rectangle 5 squares wide and 2 squares deep. Its front view is a rectangle 5 squares wide and 3 squares high. How many unit cubes are in the box?",
         "answer": 30,
         "wrong": [
@@ -446,7 +446,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.us-hs.skill.round-calculations-to-match-measurement-precision",
+        "skill": "math.us-hs.skill.count-the-number-of-significant-digits-in-a-given-measuremen",
         "question": "A triangle has a base of 12.50 centimeters and a height of 0.36 centimeters. You multiply to find the area. How many significant digits must the reported area have?",
         "answer": 2,
         "wrong": [

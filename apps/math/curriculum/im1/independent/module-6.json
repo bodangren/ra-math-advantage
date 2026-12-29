@@ -117,7 +117,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.us-hs.skill.solve-contextual-inequalities",
+        "skill": "",
         "question": "A class plans a trip. Each student needs a ticket for $9 and a lunch for $6. The bus costs $70 for the whole class. The class can spend at most $250. What is the greatest number of students that can go?",
         "answer": 12,
         "wrong": [
@@ -134,7 +134,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.us-hs.skill.solve-three-part-linear-inequalities",
+        "skill": "",
         "question": "Solve −4 < x + 3 ≤ 9. Write one inequality with x in the middle.",
         "answer": [
           "-7<x<=6",
@@ -312,7 +312,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.us-hs.skill.graph-linear-inequalities-in-slope-intercept-form",
+        "skill": "",
         "question": "How do you graph y > 2x − 5?",
         "options": [
           "Solid line y = 2x − 5, shade above",
@@ -326,7 +326,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.us-hs.skill.rewrite-and-graph-linear-inequalities-from-standard-form-wit",
+        "skill": "math.us-hs.skill.use-boundary-inclusion-and-a-valid-test-point-to-select-a-so",
         "question": "How do you graph x + 2y ≤ 8?",
         "options": [
           "Solid line x + 2y = 8, shade the side with (0, 0)",
@@ -359,7 +359,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.us-hs.skill.model-a-contextual-constraint-with-one-two-variable-linear-i",
+        "skill": "",
         "question": "A school sells x adult tickets for $5 each and y child tickets for $3 each. It wants to collect at least $120. Write an inequality for this situation. Keep the x term and the y term on the same side.",
         "answer": [
           "5x+3y>=120",

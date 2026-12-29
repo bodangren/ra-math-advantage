@@ -3,7 +3,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.us-hs.skill.determine-the-coordinates-of-the-image-of-a-point-after-a-re",
+        "skill": "math.us-hs.skill.apply-reflections-translations-and-rotations-to-figures-on-t",
         "question": "Reflect the point (−6, 5) across the x-axis. What are the coordinates of the image? Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(-6,-5)",
@@ -69,7 +69,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.13.2.find-the-translation-vector-that-maps-a-preimage-to-its-imag",
+        "skill": "",
         "question": "A translation sends the point (6, 1) to (−2, 4). Its translation vector is ⟨a, b⟩. What is (a, b)? Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(-8,3)",
@@ -117,7 +117,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.13.2.determine-whether-a-given-transformation-between-two-figures",
+        "skill": "",
         "question": "Triangle DEF has vertices D(1, 2), E(6, 2) and F(1, 5). Its image has vertices D′(−3, 8), E′(2, 8) and F′(−3, k). What value of k makes this a translation?",
         "answer": 11,
         "wrong": [
@@ -134,7 +134,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.13.3.graph-the-image-of-a-polygon-after-a-rotation-of-90-180-or-2",
+        "skill": "math.us-hs.skill.rotate-figures-about-the-origin-on-the-coordinate-plane",
         "question": "Rotate the point (−5, 2) by 180° about the origin. What are the coordinates of the image? Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(5,-2)",
@@ -166,7 +166,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.13.3.analyze-properties-preserved-under-rotations-and-identify-co",
+        "skill": "",
         "question": "In triangle XYZ, side XY is 9 centimeters long and angle Y measures 64°. The triangle rotates 90° counterclockwise about the point (2, 1). Which statement about the image is true?",
         "options": [
           "X′Y′ = 9 centimeters and angle Y′ = 154°",
@@ -180,7 +180,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.13.3.analyze-properties-preserved-under-rotations-and-identify-co",
+        "skill": "math.us-hs.skill.use-the-distance-formula-to-find-the-distance-between-two-po",
         "question": "A wheel turns about its center, C(2, 3). A light on the wheel is at P(10, 9). The wheel rotates 90° counterclockwise, and the light moves to P′. Each unit is 1 meter. How far is P′ from C, in meters?",
         "answer": 10,
         "wrong": [
@@ -229,7 +229,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.us-hs.skill.use-the-theorems-for-reflections-in-parallel-or-intersecting-lines",
+        "skill": "",
         "question": "Lines m and n intersect at point P. The angle between them is 35°. A figure is reflected across line m and then across line n. Which single transformation gives the same final image?",
         "options": [
           "A rotation of 35° about P",
@@ -243,7 +243,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.us-hs.skill.use-the-theorems-for-reflections-in-parallel-or-intersecting-lines",
+        "skill": "",
         "question": "A machine prints a leaf pattern. It reflects the leaf across a line. Then it reflects the image across a second line that is parallel to the first line. The two lines are 9 centimeters apart. How far is each point of the leaf from its final image, in centimeters?",
         "answer": 18,
         "wrong": [
@@ -274,7 +274,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.13.5.determine-whether-a-regular-polygon-will-tessellate-the-plan",
+        "skill": "",
         "question": "Each interior angle of a regular 18-sided polygon measures 160°. Can copies of this polygon alone tessellate the plane?",
         "options": [
           "Yes. 160 is less than 180.",
@@ -302,7 +302,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.13.5.determine-whether-a-tessellation-can-be-created-from-a-given",
+        "skill": "",
         "question": "An artist covers a floor with copies of one triangle. Its angles are 40°, 60° and 80°. There are no gaps and no overlaps. At each point where corners meet, the artist uses the same number of each angle. No corner touches the middle of a side. How many triangle corners meet at each point?",
         "answer": 6,
         "wrong": [

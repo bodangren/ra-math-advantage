@@ -63,7 +63,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.14.2.identify-all-congruent-corresponding-parts-of-polygons-and-w",
+        "skill": "",
         "question": "Two triangles are congruent. Angle A matches angle T. Angle B matches angle R. Angle C matches angle S. Which congruence statement is correct?",
         "options": [
           "△ABC ≅ △RST",
@@ -90,7 +90,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.us-hs.skill.complete-two-column-proofs-by-supplying-missing-statements-a",
+        "skill": "",
         "question": "Triangles KLM and KNM share side KM. A proof has the statement \"KM ≅ KM\". Which reason is correct for this statement?",
         "options": [
           "Definition of midpoint",
@@ -104,7 +104,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.us-hs.skill.complete-two-column-proofs-by-supplying-missing-statements-a",
+        "skill": "",
         "question": "A kite has the shape of quadrilateral PQRS. A stick goes from Q to S and makes triangles PQS and RQS. A proof already shows that angle P ≅ angle R and angle PQS ≅ angle RQS. Which statement follows from the sum of the angles in each triangle?",
         "options": [
           "Angle PSQ ≅ angle RSQ",
@@ -122,7 +122,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.14.3.identify-the-included-angle-and-apply-the-sas-congruence-pos",
+        "skill": "",
         "question": "In triangles RST and XYZ, RS ≅ XY and RT ≅ XZ. Which other pair must be congruent to prove △RST ≅ △XYZ by SAS?",
         "options": [
           "Angle S ≅ angle Y",
@@ -149,7 +149,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.14.3.write-two-column-paragraph-and-flow-proofs-to-prove-triangle",
+        "skill": "",
         "question": "In triangle PQR, M is the midpoint of side PR. A proof shows three facts. QP ≅ QR is given. PM ≅ RM is true by the definition of midpoint. QM ≅ QM is true by the Reflexive Property. Which reason proves △PQM ≅ △RQM from these facts?",
         "options": [
           "SAS Congruence Postulate",
@@ -180,7 +180,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.us-hs.skill.prove-triangle-congruence-with-the-aas-theorem",
+        "skill": "",
         "question": "In triangles RST and XYZ, angle R ≅ angle X, angle S ≅ angle Y and side ST ≅ side YZ. Which reason proves △RST ≅ △XYZ?",
         "options": [
           "ASA",
@@ -207,7 +207,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.14.4.use-properties-of-parallel-lines-midpoints-and-angle-bisecto",
+        "skill": "",
         "question": "Segments AB and CD are parallel. Segments AD and BC intersect at point E. Which angles are congruent because they are alternate interior angles?",
         "options": [
           "Angle BAE and angle DCE",
@@ -221,7 +221,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.14.4.use-properties-of-parallel-lines-midpoints-and-angle-bisecto",
+        "skill": "",
         "question": "On a bridge, beams PQ and RS are parallel. Cables PS and QR intersect at T. T is the midpoint of cable PS. PQ = 24 meters, PT = 13 meters and QT = 15 meters. Find the perimeter of triangle SRT, in meters.",
         "answer": 52,
         "wrong": [
@@ -238,7 +238,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.14.5.apply-the-leg-leg-ll-hypotenuse-angle-ha-leg-angle-la-and-hy",
+        "skill": "",
         "question": "Two right triangles have congruent hypotenuses. One acute angle of the first triangle is congruent to the corresponding acute angle of the second triangle. Which theorem proves that the triangles are congruent?",
         "options": [
           "HA (Hypotenuse-Angle)",
@@ -265,7 +265,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.us-hs.skill.apply-the-leg-leg-ll-hypotenuse-angle-ha-leg-angle-la-and-hy",
+        "skill": "",
         "question": "A tent has a vertical pole TP. The ground is flat. Ropes TA and TB have the same length. They go from the top T to points A and B on the ground. A proof shows that triangles APT and BPT have right angles at P, that TA ≅ TB and that TP ≅ TP. Which theorem completes the proof that the triangles are congruent?",
         "options": [
           "LL Congruence Theorem",
@@ -279,7 +279,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.us-hs.skill.apply-the-leg-leg-ll-hypotenuse-angle-ha-leg-angle-la-and-hy",
+        "skill": "",
         "question": "Two straight ramps go from flat ground to the top of vertical walls. Each ramp, its wall and the ground make a right triangle. The two ramps have the same length. Ana wants to prove the triangles congruent by HL. What other fact does she need?",
         "options": [
           "The two ramps make the same angle with the ground.",
@@ -297,7 +297,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.14.6.solve-for-unknown-variables-using-properties-of-isosceles-an",
+        "skill": "math.us-hs.skill.apply-the-triangle-angle-sum-theorem-to-find-unknown-interio",
         "question": "Each base angle of an isosceles triangle measures 48°. Find the measure of the vertex angle, in degrees.",
         "answer": 84,
         "answerFormat": "degrees",
@@ -324,7 +324,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.14.6.write-two-column-proofs-using-the-isosceles-triangle-theorem",
+        "skill": "",
         "question": "In triangle DEF, angle D ≅ angle F. Which conclusion follows from the Converse of the Isosceles Triangle Theorem?",
         "options": [
           "Side DE ≅ side DF",
@@ -338,7 +338,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.14.6.write-two-column-proofs-using-the-isosceles-triangle-theorem",
+        "skill": "",
         "question": "A roof frame has the shape of triangle ABC, with AB ≅ AC. Points D and E are on side BC, with BD ≅ CE. A proof uses SAS to show △ABD ≅ △ACE. It needs the statement \"angle B ≅ angle C\". Which reason is correct for this statement?",
         "options": [
           "Isosceles Triangle Theorem",
@@ -403,7 +403,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.us-hs.skill.apply-coordinate-geometry-to-identify-figures-from-vertices",
+        "skill": "",
         "question": "On a town map, a school is at A(1, 1), a library is at B(5, 3) and a park is at C(−1, 5). Use side lengths and slopes to classify triangle ABC. Which description is correct?",
         "options": [
           "Isosceles and not right",

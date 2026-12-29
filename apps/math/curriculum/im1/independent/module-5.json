@@ -219,7 +219,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.us-hs.skill.write-line-of-fit-equations-from-specified-points",
+        "skill": "math.us-hs.skill.find-a-missing-coordinate-for-collinear-points",
         "question": "A line of fit shows plant height y, in cm, after x weeks. The line passes through (2, 14) and (6, 34). Use the line to predict the height after 9 weeks, in cm.",
         "answer": 49,
         "wrong": [
@@ -236,7 +236,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.5.4.distinguish-between-correlation-and-causation-in-real-world",
+        "skill": "",
         "question": "A town records coat sales and home heating costs each month. In months with more coat sales, heating costs are higher. What does this data show?",
         "options": [
           "Buying coats causes higher heating costs.",
@@ -342,7 +342,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.us-hs.skill.interpret-correlation-direction-and-strength-in-context",
+        "skill": "",
         "question": "Four data sets have these correlation coefficients. Which value shows the strongest linear relationship?",
         "options": [
           "0.62",
@@ -433,7 +433,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.us-hs.skill.use-inverse-functions-to-solve-contextual-problems",
+        "skill": "math.us-hs.skill.solve-multi-step-linear-equations-using-properties-of-equali",
         "question": "A club sells x candles. Its profit in dollars is P(x) = 4x − 60. Find P⁻¹(100). This is the number of candles that the club must sell to make a profit of $100.",
         "answer": 40,
         "wrong": [

@@ -44,7 +44,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.us-hs.skill.describe-domain-and-range-restrictions-in-terms-of-real-worl",
+        "skill": "",
         "question": "A candle is 24 centimeters tall. It burns 3 centimeters each hour until nothing is left. The height after t hours is h(t) = 24 − 3t. What is the domain in this situation?",
         "options": [
           "0 ≤ t ≤ 24",
@@ -139,7 +139,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.us-hs.skill.locate-relative-maxima-and-minima-on-a-graph-and-describe-th",
+        "skill": "",
         "question": "Use the graph. What is the relative maximum value of the function? Enter the y-coordinate.",
         "answer": 3,
         "wrong": [
@@ -151,7 +151,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.us-hs.skill.locate-relative-maxima-and-minima-on-a-graph-and-describe-th",
+        "skill": "",
         "question": "Use the graph. At which x-value does the function have a relative minimum?",
         "answer": 2,
         "wrong": [
@@ -194,7 +194,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.8.6.compare-two-or-more-functions-represented-as-graphs-tables-e",
+        "skill": "math.us-hs.skill.compute-the-slope-of-a-line-passing-through-two-given-points",
         "question": "Function f has the rule f(x) = 5x − 4. Function g is linear, with g(0) = 1 and g(2) = 15. How much greater is the rate of change of g than the rate of change of f?",
         "answer": 2,
         "wrong": [
@@ -220,7 +220,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.8.6.compare-two-or-more-functions-represented-as-graphs-tables-e",
+        "skill": "",
         "question": "Function f has the rule f(x) = x² − 9. The graph of function g is a line with y-intercept −10 and slope 2. Each function has one positive x-intercept. How much greater is the positive x-intercept of g than that of f?",
         "answer": 2,
         "wrong": [
@@ -267,7 +267,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.us-hs.skill.graph-linear-functions-from-slope-intercept-or-standard-form",
+        "skill": "",
         "question": "You graph the line y = −3/4 x + 5. You start at the y-intercept and move 4 units to the right. Which point on the line do you reach? Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(4,2)",
@@ -337,7 +337,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.us-hs.skill.evaluate-functions-at-numerical-inputs",
+        "skill": "",
         "question": "The floor function gives the greatest integer less than or equal to its input. Let g(x) = 2 × floor(x). Find g(−1.5).",
         "answer": -4,
         "wrong": [
@@ -363,7 +363,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.us-hs.skill.model-real-world-situations-with-piecewise-linear-functions",
+        "skill": "",
         "question": "A hall costs $300 plus $15 for each of the first 20 guests. Each guest after the first 20 costs $12. What is the total cost in dollars for 32 guests?",
         "answer": 744,
         "wrong": [
@@ -379,7 +379,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.8.5.graph-vertical-and-horizontal-shifts-of-parent-functions",
+        "skill": "math.us-hs.skill.source-objective-1-10",
         "question": "Find the vertex of the graph of y = (x + 7)² − 2. Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(-7,-2)",
@@ -398,7 +398,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.8.5.graph-vertical-and-horizontal-shifts-of-parent-functions",
+        "skill": "math.us-hs.skill.source-objective-1-10",
         "question": "The graph of y = |x| moves 4 units right and 6 units down. What is the new equation?",
         "options": [
           "y = |x − 4| − 6",
@@ -412,7 +412,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.8.5.graph-reflections-stretches-and-compressions-of-parent-funct",
+        "skill": "",
         "question": "The point (2, 4) is on the graph of y = f(x). Let g(x) = −3f(x). Which point must be on the graph of g? Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(2,-12)",
@@ -431,7 +431,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.us-hs.skill.source-objective-4-7",
+        "skill": "math.us-hs.skill.source-objective-3-10",
         "question": "The cross-section of a roof has the shape of y = a|x − 4| + 10. The units are meters. The top of the roof is at (4, 10). The left edge of the roof is at (0, 8). Find a.",
         "answer": -0.5,
         "wrong": [

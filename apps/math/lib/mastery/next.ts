@@ -22,6 +22,8 @@ type Input = {
   hasNew: (id: string) => boolean;
   /** This course can review the skill. */
   canReview: (id: string) => boolean;
+  /** Skills of the unproven objectives in the report whose lessons are not assigned now. */
+  unfinished: readonly string[];
   results: readonly Result[];
   /** The reasons of the questions that this course gave today, in order. */
   today: readonly Reason[];
@@ -73,6 +75,7 @@ export function nextSkill({
   prerequisitesOf,
   hasNew,
   canReview,
+  unfinished,
   results,
   today,
   now,
@@ -216,7 +219,13 @@ export function nextSkill({
         : { skillId: target, reason: "repair", target };
   }
 
-  return review ?? classStep;
+  if (review ?? classStep) return review ?? classStep;
+  // The report shows an earlier objective that is not proven. Without this step, only a review from
+  // time to time could prove it.
+  const [rest] = unfinished
+    .filter(isOpen)
+    .sort((a, b) => of(a).length - of(b).length || of(a).at(-1)!.at - of(b).at(-1)!.at);
+  return rest ? { skillId: rest, reason: "repair" } : null;
 }
 
 /** The student met this skill at some time. */

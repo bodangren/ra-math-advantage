@@ -105,6 +105,7 @@ describe("next question", () => {
           ),
           prerequisitesOf: (id) => links[id] ?? [],
           hasNew: (id) => id !== "none" && results.filter((r) => r.skillId === id).length < forms,
+          unfinished: [],
           canReview: (id) => id !== "later course",
           results,
           today,

@@ -165,7 +165,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.1.3.find-the-coordinates-of-the-orthocenter-and-compare-medians",
+        "skill": "",
         "question": "A triangle has vertices A(2, 3), B(8, 3) and C(2, 11). Find its orthocenter. Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(2,3)",
@@ -187,7 +187,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.1.4.order-triangle-angles-from-side-lengths",
+        "skill": "",
         "question": "In triangle ABC, AB = 7 cm, BC = 10 cm and AC = 5 cm. Which angle is the largest?",
         "options": [
           "Angle C",
@@ -215,7 +215,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.1.4.order-triangle-sides-from-angle-measures",
+        "skill": "",
         "question": "In triangle PQR, angle P measures 50° and angle Q measures 60°. Which side is the longest?",
         "options": [
           "QR",
@@ -246,7 +246,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.1.5.write-indirect-proofs-of-algebraic-and-geometric-statements",
+        "skill": "",
         "question": "You want to write an indirect proof of this statement: If 3x + 2 > 14, then x > 4. What do you assume first?",
         "options": [
           "x > 4",
@@ -288,7 +288,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.1.5.use-indirect-reasoning-with-integer-properties-and-geometry",
+        "skill": "",
         "question": "A proof starts with \"n is odd.\" A later step shows that n = 2k for an integer k. Why is this a contradiction?",
         "options": [
           "An odd integer is always negative.",
@@ -334,7 +334,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.1.6.apply-the-triangle-inequality-theorem-in-proofs-and-real-wor",
+        "skill": "",
         "question": "A garden is a triangle. Two sides measure 8 m and 13 m. The third side is a whole number of meters. Find its smallest possible length in meters.",
         "answer": 6,
         "wrong": [
@@ -346,7 +346,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.1.6.apply-the-triangle-inequality-theorem-in-proofs-and-real-wor",
+        "skill": "",
         "question": "Ana's home is 12 km from the school and 7 km from the library. The three places form a triangle. The distance from the school to the library is a whole number of kilometers. Find its greatest possible value in kilometers.",
         "answer": 18,
         "wrong": [
@@ -390,7 +390,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.1.7.use-the-hinge-theorem-and-its-converse-to-find-ranges-of-val",
+        "skill": "math.us-hs.skill.apply-the-hinge-theorem-to-compare-sides-and-angles-in-two-t",
         "question": "Two triangles have two pairs of equal sides. The angles between these sides measure 70° and (3x + 10)°. The side opposite the 70° angle is longer than the side opposite the other angle. What number must x be less than?",
         "answer": 20,
         "wrong": [
@@ -402,7 +402,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.1.7.use-the-hinge-theorem-and-its-converse-to-find-ranges-of-val",
+        "skill": "math.us-hs.skill.apply-the-hinge-theorem-to-compare-sides-and-angles-in-two-t",
         "question": "Two triangles have two pairs of equal sides. The angles between these sides measure 80° and 55°. The third side opposite 80° measures 4y − 3 cm. The third side opposite 55° measures 17 cm. What number must y be greater than?",
         "answer": 5,
         "wrong": [

@@ -283,7 +283,19 @@ Codex review 3 (29 December, `codex-review-3.md`): not approved for all four cou
 - [x] No page or API route shows a score to a student or a parent.
 - [x] Check all 1,069 skills again for each type of question. Mixed skills are now separate skills. The graph has about 1,190 skills.
 - [x] Check the links between the changed skills, and what each of 945 IM1 and IM2 questions, 473 IM3 exercises and 112 AP checks proves.
-- [ ] Remove the repeated questions of different skills from Daily Practice.
+- [x] Remove the repeated questions of different skills from Daily Practice.
+- [x] Repeat the simulations, all tests, the build and the browser tests. Send the result to Codex.
+
+Codex review 4 (29 December, `codex-review-4.md`): not approved for all four courses. The corrections:
+
+- [x] A missed skill stays in repair until its last two answers are correct. A test runs this history for each skill of each objective.
+- [x] An unproven objective in the report has practice, also if its lesson is not assigned now.
+- [x] Check what each older IM3 practice question proves (`curriculum/im3/practice-set-skills.json`).
+- [x] Check each group of parts of the 112 AP checks again. Count all 24 questions of check 776.
+- [x] Check each IM1, IM2 and IM3 lesson question again. An answer that shows only a part of a skill does not count.
+- [x] Search again for repeated questions: inside one skill with other names, and in one task of a longer question.
+- [x] Compare each link with the questions: what the question gives, and which step no earlier skill practices. Six skills are new. The graph has 1,200 skills and 2,066 links.
+- [x] Two box plot questions needed 2 seconds. The server stops a function after 1 second. All questions are now fast.
 - [ ] Repeat the simulations, all tests, the build and the browser tests. Send the result to Codex.
 
 Simulation with the graph and the rules after review 2. It uses 12 Daily Practice questions each day and no lesson work. "Proven" counts proficient, mastered and review due.
@@ -305,7 +317,7 @@ Known limits after the check of 29 December:
 
 - 254 skills prove no reported objective. They stay as practice and as prerequisites. The upstream IM2 list has no objective for Lessons 1.5 and 5.8.
 - No question type asks for equations with sec, csc or cot.
-- Four IM1 lesson questions, four IM1 and IM2 checkpoints and three IM3 exercises prove no single skill. They do not count as evidence.
+- About one third of the IM1 and IM2 lesson questions (307 of 945) ask only for a part of a skill. They do not count as evidence. Daily Practice supplies the evidence.
 
 ## Work moved or stopped
 

@@ -43,7 +43,11 @@ describe("Scenario 11: a student returns after 80 days without practice", () => 
       });
     const before = await ask("getObjectives");
     expect(before).toContainEqual(
-      expect.objectContaining({ lessons: [lesson], state: "not enough evidence", results: 3 }),
+      expect.objectContaining({
+        lessons: [lesson],
+        state: "not enough evidence",
+        results: item.course === "im3" ? 2 : 3,
+      }),
     );
     const next = (await ask("getNext")).question;
     expect(next.reason).toBe("class");
@@ -51,7 +55,10 @@ describe("Scenario 11: a student returns after 80 days without practice", () => 
 
     at(80);
     expect(await ask("getObjectives")).toEqual(before);
-    expect(await ask("getPractice")).toMatchObject({ reviews: 1, help: [] });
+    expect(await ask("getPractice")).toMatchObject({
+      reviews: course === "im3" ? 2 : 1,
+      help: [],
+    });
     // The day starts with class work.
     const save = (item: { skillId: string; form: number }) =>
       w.run("dailyPractice:saveAnswer", {
