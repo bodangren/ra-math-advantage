@@ -21,6 +21,11 @@ import { b20 } from "./b20";
 import { b21 } from "./b21";
 import { b22 } from "./b22";
 import { b23 } from "./b23";
+import { b29 } from "./b29";
+import { b30 } from "./b30";
+import { b31 } from "./b31";
+import { b32 } from "./b32";
+import { b33 } from "./b33";
 import { set01 } from "./set01";
 import { set02 } from "./set02";
 import { set03 } from "./set03";
@@ -84,6 +89,11 @@ const rebuilt: SkillQuestions[] = [
   ...b21,
   ...b22,
   ...b23,
+  ...b29,
+  ...b30,
+  ...b31,
+  ...b32,
+  ...b33,
 ];
 const bank = new Map([...sets, ...rebuilt].map((set) => [set.id, set.make]));
 const seeded = new Set(rebuilt.map((set) => set.id));
