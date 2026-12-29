@@ -185,12 +185,13 @@ export default async function PrecalcLesson({
       </h1>
       <div>
         {prerequisite && (
-          <a
+          <Link
             href={prerequisite}
+            prefetch={false}
             className="inline-flex min-h-11 items-center text-primary underline underline-offset-4"
           >
             Practice earlier skills
-          </a>
+          </Link>
         )}
       </div>
       {unit === 4 && <p>Unit 4 is not assessed on the AP Exam.</p>}

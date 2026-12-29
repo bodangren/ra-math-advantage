@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
+import Link from "next/link";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LessonDraftOwner, LessonResponse } from "@/components/precalc/course/LessonResponse";
 import { POST } from "@/app/api/precalc/course/response/route";
@@ -199,5 +200,59 @@ describe("draft on this device", () => {
     expect(screen.getByText(/cannot keep a draft/i)).toBeVisible();
     expect(leave()).toBe(true);
     vi.restoreAllMocks();
+  });
+
+  it("asks once before following a lesson link with unsaved responses", () => {
+    const confirm = vi.fn().mockReturnValueOnce(false).mockReturnValue(true);
+    vi.stubGlobal("confirm", confirm);
+    const follow = vi.fn();
+    render(
+      <LessonDraftOwner learnerId="student-a">
+        <Link
+          href="/student/precalc/lesson"
+          prefetch={false}
+          onClick={(event) => {
+            event.preventDefault();
+            follow();
+          }}
+        >
+          <span>All lessons</span>
+        </Link>
+        <LessonResponse phaseId="first" />
+        <LessonResponse phaseId="second" />
+      </LessonDraftOwner>,
+    );
+    const link = screen.getByText("All lessons");
+    const [first, second] = screen.getAllByRole("textbox");
+    fireEvent.change(first, { target: { value: "Saved draft" } });
+    fireEvent.click(link);
+    expect(follow).toHaveBeenCalledOnce();
+    expect(confirm).not.toHaveBeenCalled();
+
+    const storage = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new Error("full");
+    });
+    fireEvent.change(first, { target: { value: "First answer" } });
+    fireEvent.change(second, { target: { value: "Second answer" } });
+    storage.mockRestore();
+    for (const key of ["ctrlKey", "metaKey", "shiftKey", "altKey"]) {
+      fireEvent.click(link, { [key]: true });
+    }
+    expect(follow).toHaveBeenCalledTimes(5);
+    expect(confirm).not.toHaveBeenCalled();
+    follow.mockClear();
+    fireEvent.click(link);
+    expect(confirm).toHaveBeenCalledOnce();
+    expect(follow).not.toHaveBeenCalled();
+    expect(first).toHaveValue("First answer");
+    expect(second).toHaveValue("Second answer");
+    fireEvent.click(link);
+    expect(confirm).toHaveBeenCalledTimes(2);
+    expect(follow).toHaveBeenCalledOnce();
+    fireEvent.change(first, { target: { value: "Saved again" } });
+    fireEvent.change(second, { target: { value: "" } });
+    fireEvent.click(link);
+    expect(confirm).toHaveBeenCalledTimes(2);
+    expect(follow).toHaveBeenCalledTimes(2);
   });
 });
