@@ -52,6 +52,8 @@ function showsRequiredWork(id: string, form: number, parts: number, version: num
   }
   if (version >= 3) return true;
   switch (id) {
+    // The original question did not say when a full cycle ends. Both prompts used version 2.
+    case "math.us-hs.skill.analyze-periodic-phenomena-and-periodic-functions":
     case "math.us-hs.skill.find-the-midpoint-of-a-segment-in-three-dimensional-space-an":
     case "math.us-hs.skill.compare-two-or-more-functions-represented-as-graphs-tables-e":
     case "math.us-hs.skill.divide-polynomials-by-using-long-division":
