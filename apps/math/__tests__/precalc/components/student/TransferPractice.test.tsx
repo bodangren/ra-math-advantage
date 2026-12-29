@@ -5,6 +5,7 @@ import { firstStepAdvice, recoveryChecks } from "@/lib/precalc/practice/transfer
 import { afterEach, expect, it, vi } from "vitest";
 import { TransferPractice as StudentTransferPractice } from "@/components/precalc/student/TransferPractice";
 import type { TransferTask } from "@/lib/precalc/practice/transfer-question";
+import { polarTransfer } from "@/lib/precalc/practice/polar-transfer";
 
 function TransferPractice({ task }: { task: TransferTask }) {
   return <StudentTransferPractice task={task} lessonUser="learner" />;
@@ -29,6 +30,53 @@ const task: TransferTask = {
     { id: "increasing", label: "Direction", choices: ["Down", "Up"] },
   ],
 };
+
+it.each([1, 6, 11, 12])(
+  "plots the four student radii in angle order for polar attempt %i",
+  (attempt) => {
+    const { prompt, parts } = polarTransfer(925, attempt - 1)!;
+    const current = {
+      ...task,
+      topic: "3.14",
+      row: 925,
+      attempt,
+      prompt,
+      points: undefined,
+      parts: parts.map(({ id, label, choices }) => ({ id, label, choices })),
+    };
+    const { rerender } = render(<TransferPractice task={current} />);
+    const chart = screen.getByRole("img");
+    expect(chart.querySelector("polyline")).toBeNull();
+    for (const p of parts.filter((p) => !p.choices && p.id !== "passes")) {
+      fireEvent.change(screen.getByLabelText(p.label), { target: { value: String(p.answer) } });
+    }
+    expect(chart.querySelector("polyline")).not.toBeNull();
+    const turns = [1, 1, 2, 3][(attempt - 1) % 4];
+    const start = attempt <= 4 ? 0 : 2;
+    expect(chart.getAttribute("aria-label")).toContain(
+      `θ = ${start}π/${2 * turns}, r = ${String(parts[1].answer).replace("-", "−")}`,
+    );
+    fireEvent.change(screen.getByLabelText(parts[1].label), { target: { value: "" } });
+    expect(chart.querySelector("polyline")).toBeNull();
+    const review = {
+      prompt,
+      parts: parts.map(({ id, label, answer, feedback }) => ({
+        id,
+        label,
+        rawAnswer: String(answer),
+        isCorrect: true,
+        explanation: feedback,
+      })),
+    };
+    const last = { attempt, score: 9, maxScore: 9, missed: [], feedback: "", review };
+    rerender(<TransferPractice task={{ ...current, attempt: attempt + 1, last }} />);
+    expect(
+      within(screen.getByLabelText(`Answers for attempt ${attempt}`))
+        .getByRole("img")
+        .querySelector("polyline"),
+    ).not.toBeNull();
+  },
+);
 
 function receipt(rise: string, direction: "Up" | "Down", attempt = 1) {
   const correct = direction === "Up";

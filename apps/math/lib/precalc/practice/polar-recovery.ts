@@ -325,7 +325,7 @@ const farthest: Recovery = {
 export function polarRecovery(row: number, part: string, attempt = 1): Recovery | undefined {
   if (row === 925) {
     if (part === "family") return family;
-    if (part === "radius") return radius;
+    if (["radius", "r1", "r2", "r3"].includes(part)) return radius;
     if (part === "ray") return (attempt - 1) % 12 >= 8 ? positiveRay : ray;
     if (part === "quadrant") return quadrant;
     if (part === "pole") return pole;

@@ -28,6 +28,17 @@ export type SharedStep = {
 
 const digits = (n: number) => String(n).replace("-", "−");
 
+/** In check 925 the marked angle is first in the form. The plot uses increasing angle order. */
+export function polarSamples(seed: number) {
+  const turns = [1, 1, 2, 3][seed % 4];
+  const angles = [
+    ["0", "π/2", "π", "3π/2"],
+    ["0", "π/4", "π/2", "3π/4"],
+    ["0", "π/6", "π/3", "π/2"],
+  ][turns - 1];
+  return { turns, angles, order: seed < 4 ? [0, 1, 2, 3] : [2, 0, 1, 3] };
+}
+
 // Writes a leading term such as 3x, x or −x.
 export function leadingTerm(n: number, factor: string) {
   if (n === 1) return factor;

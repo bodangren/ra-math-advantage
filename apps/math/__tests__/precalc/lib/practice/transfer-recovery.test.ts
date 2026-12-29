@@ -128,7 +128,7 @@ it("routes all scored parts to a specific earlier step, retry and return with on
       expect(recoveryChecks(row, ["unrelated"])).toEqual([]);
     }
   }
-  expect(count).toBe(6552);
+  expect(count).toBe(6588);
   // Tangent graphs, inverse compositions and polynomial products reuse checks with new returns.
   expect(returns.size).toBe(360);
 });
@@ -658,6 +658,9 @@ it("matches the teacher report to every scored part and its actual earlier quest
     [924, "count", 852],
     [925, "family", 925],
     [925, "radius", 914],
+    [925, "r1", 914],
+    [925, "r2", 914],
+    [925, "r3", 914],
     [925, "ray", 912],
     [925, "pole", 925],
     [925, "quadrant", 912],
