@@ -1,5 +1,6 @@
 "use client";
 
+import { outcomeText } from "@/lib/practice/outcome";
 import type { SharedCheckHistory } from "@/convex/teacher";
 import type { LessonPracticeReceipt } from "@/lib/activities/submission";
 import { AttemptComparison } from "@/components/activities/lesson-1-1/AttemptComparison";
@@ -115,8 +116,8 @@ function SharedChecks({ history }: { history: SharedCheckHistory }) {
       className="space-y-2 text-sm [overflow-wrap:anywhere]"
     >
       <p>
-        These checks do not change the grade. Check independent work on a different problem before
-        you decide on mastery.
+        These checks do not change the saved result. Check independent work on a different problem
+        before you decide on mastery.
       </p>
       {history.hasOlder && <p>Only the five most recent shared attempts appear here.</p>}
       {history.attempts.map(({ attempt, steps }) => (
@@ -204,14 +205,10 @@ export function SubmissionReviewPanel({
   };
 
   const renderScore = () => {
-    if (Number.isFinite(evidence.score) && Number.isFinite(evidence.maxScore)) {
-      return (
-        <span className="font-mono-num text-sm">
-          Score: {evidence.score}/{evidence.maxScore}
-        </span>
-      );
-    }
-    return null;
+    const { score, maxScore } = evidence;
+    if (score == null || maxScore == null) return null;
+    if (!Number.isFinite(score) || !Number.isFinite(maxScore)) return null;
+    return <span className="text-sm">Result · {outcomeText(score, maxScore)}</span>;
   };
 
   const renderStudentAnswers = () => {
@@ -289,7 +286,7 @@ export function SubmissionReviewPanel({
                       ].join(" ")}
                     >
                       {typeof part.isCorrect !== "boolean"
-                        ? "Ungraded"
+                        ? "Not checked"
                         : part.isCorrect
                           ? "Correct"
                           : quadraticGradeAdvice(part.partId, missed) || "Incorrect"}
@@ -340,13 +337,6 @@ export function SubmissionReviewPanel({
       <div className="mt-4 p-4 bg-muted/50 rounded-lg space-y-3">
         <h4 className="text-sm font-semibold text-foreground">Error Analysis</h4>
 
-        <div className="text-sm">
-          <span className="text-muted-foreground">Class Average: </span>
-          <span className="font-mono-num font-medium">
-            {Math.round(errorSummary.averageAccuracy * 100)}% accuracy
-          </span>
-        </div>
-
         {errorSummary.topMisconceptions.length > 0 && (
           <div>
             <span className="text-sm text-muted-foreground">Top Misconceptions: </span>
@@ -391,7 +381,7 @@ export function SubmissionReviewPanel({
             )}
           {guidedCheckpoint && (
             <p className="text-sm">
-              Guided practice. This answer does not change the checkpoint score.
+              Guided practice. This answer does not change the checkpoint result.
             </p>
           )}
           {renderStudentAnswers()}

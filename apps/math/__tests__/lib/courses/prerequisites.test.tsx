@@ -538,7 +538,7 @@ it("shows saved answers without editable controls for a completed target course"
   render(await page("im2", "module-7-lesson-6"));
   expect(screen.getByText(/completed this course/i)).toBeInTheDocument();
   expect(screen.getByDisplayValue("9")).toBeDisabled();
-  expect(screen.getByText(/2 of 3 correct/)).toBeInTheDocument();
+  expect(screen.getByText(/^Partly correct\./)).toBeInTheDocument();
   expect(screen.queryByRole("button", { name: "Check answers" })).toBeNull();
   expect(screen.queryByRole("button", { name: "Try this question again" })).toBeNull();
   expect(assigned).not.toHaveBeenCalled();
@@ -627,7 +627,7 @@ it("retains answers and resends the same request after a failed save", async () 
   await form.findByRole("alert");
   expect(form.getByDisplayValue("6")).toBeEnabled();
   fireEvent.click(submit);
-  await form.findByText(/3 of 3 correct/);
+  await form.findByText(/^Correct\./);
   expect(form.queryByRole("alert")).toBeNull();
   expect(send.mock.calls[0][1].body).toBe(send.mock.calls[1][1].body);
 });
@@ -667,7 +667,7 @@ it.each([true, false])(
     });
     render(await openSelection("im3", { pair: "356-831" }));
     const retry = within(document.getElementById("retry-356-831")!);
-    expect(retry.getByText(/4 of 4 correct/)).toBeVisible();
+    expect(retry.getByText(/^Correct\./)).toBeVisible();
     expect(retry.getByText(/only the four fields/i)).toBeVisible();
     expect(retry.getByLabelText("Variance of A (min²)")).toHaveValue("3.6");
     expect(retry.getByLabelText("Variance of B (min²)")).toHaveValue("8");
@@ -1066,7 +1066,7 @@ it("keeps correct terms and switches guidance as each missed part of a radical p
   expect(answers[0]).toHaveValue("4");
   fireEvent.change(answers[3], { target: { value: "5" } });
   submit();
-  expect(await result.findByText(/4 of 4 correct/)).toBeVisible();
+  expect(await result.findByText(/^Correct\./)).toBeVisible();
   expect(result.queryByText(/Divide the radicands/)).toBeNull();
   expect(send).toHaveBeenCalledTimes(3);
 });

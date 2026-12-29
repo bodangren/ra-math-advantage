@@ -1,4 +1,5 @@
 "use client";
+import { outcomeText } from "@/lib/practice/outcome";
 import { SegmentGraph } from "./SegmentGraph";
 import {
   formatSchoolTime,
@@ -66,7 +67,7 @@ export type TeacherData = {
   students: Student[];
 };
 const actionText = {
-  gradeResponse: ["Save grade", "Grade saved."],
+  gradeResponse: ["Save review", "Review saved."],
 } as const;
 
 function ActionForm({
@@ -127,6 +128,8 @@ function ActionForm({
     </form>
   );
 }
+const reviewScores = ["2", "1", "0"];
+
 export function ResponseGradeForm({
   response,
   practice,
@@ -142,51 +145,44 @@ export function ResponseGradeForm({
     rationalReview?: "restrictions" | "cancellation" | "zeros";
   };
 }) {
-  const [score, setScore] = useState(String(response.score ?? ""));
-  const [maxScore, setMaxScore] = useState(String(response.maxScore ?? 4));
+  // Show an earlier review with the same three results.
+  const [score, setScore] = useState(() => {
+    if (response.score === undefined || response.maxScore === undefined) return "";
+    const saved = outcomeText(response.score, response.maxScore);
+    return reviewScores.find((value) => outcomeText(Number(value), 2) === saved) ?? "";
+  });
   const [review, setReview] = useState<string>(
     practice && response.writtenReview === practice.title
       ? practice.topic
       : (response.rationalReview ?? ""),
   );
-  const partial = score !== "" && Number(score) >= 0 && Number(score) < Number(maxScore);
+  const partial = score === "1" || score === "0";
 
   return (
     <ActionForm action="gradeResponse">
       <input type="hidden" name="responseId" value={response._id} />
+      <input type="hidden" name="maxScore" value="2" />
       <label>
-        Score
-        <input
+        Result
+        <select
           className="input-field w-full"
           name="score"
-          type="number"
-          min="0"
-          step="any"
           value={score}
           onChange={(event) => {
-            const value = event.target.value;
-            setScore(value);
-            if (value !== "" && maxScore !== "" && Number(value) >= Number(maxScore)) setReview("");
+            setScore(event.target.value);
+            if (event.target.value === "2") setReview("");
           }}
           required
-        />
-      </label>
-      <label>
-        Maximum score
-        <input
-          className="input-field w-full"
-          name="maxScore"
-          type="number"
-          min="0.01"
-          step="any"
-          value={maxScore}
-          onChange={(event) => {
-            const value = event.target.value;
-            setMaxScore(value);
-            if (score !== "" && value !== "" && Number(score) >= Number(value)) setReview("");
-          }}
-          required
-        />
+        >
+          <option value="" disabled>
+            Select a result
+          </option>
+          {reviewScores.map((value) => (
+            <option key={value} value={value}>
+              {outcomeText(Number(value), 2)}
+            </option>
+          ))}
+        </select>
       </label>
       {practice && (
         <div>
@@ -204,7 +200,7 @@ export function ResponseGradeForm({
           </label>
           <p id={response._id + "-step"}>
             Select this only if the work shows the error in the teacher key. The practice does not
-            change the grade.
+            change the review.
           </p>
         </div>
       )}
@@ -256,7 +252,7 @@ function PracticeReview({ check }: { check: Omit<LessonCheck, "entry"> }) {
     <details className="my-2 rounded-panel border border-subtle p-3">
       <summary>Check one possible earlier step · {check.title}</summary>
       <p className="mt-2">
-        A score alone cannot identify the error. Ask the student to show the work.
+        The result alone cannot identify the error. Ask the student to show the work.
       </p>
       {(
         [
@@ -383,7 +379,7 @@ function PracticeResults({
         s.stableActivityId === `${node}.guided_practice` ||
         s.stableActivityId === `${node}.independent_practice`,
     );
-    // Do not fall back to a stale score if the latest result is unclear.
+    // Do not fall back to a stale result if the latest result is unclear.
     if (attempts.some((s) => !Number.isSafeInteger(s.submittedAt) || s.submittedAt <= 0)) continue;
     const latest = latestScoredAttempt(attempts, max);
     if (!latest) continue;
@@ -441,7 +437,7 @@ function PracticeResults({
               <li key={s._id}>
                 <strong>{topic && `Topic ${topic} · `}Skill check</strong>
                 <p>{submissionTime(s.submittedAt)}</p>
-                <p>Cannot verify this score. Check fresh work before you decide on practice.</p>
+                <p>Cannot verify this result. Check fresh work before you decide on practice.</p>
               </li>
             );
           }
@@ -454,10 +450,10 @@ function PracticeResults({
             <li key={s._id} className="space-y-2">
               <strong>
                 {topic && `Topic ${topic} · `}
-                {transfer.title} · Attempt {transfer.attempt} · {s.score}/{s.maxScore}
+                {transfer.title} · Attempt {transfer.attempt} · {outcomeText(s.score, s.maxScore)}
               </strong>
               <p>{submissionTime(s.submittedAt)}</p>
-              <p>This check is evidence for the student&rsquo;s objectives. It is not a grade.</p>
+              <p>This check is evidence for the student&rsquo;s objectives.</p>
               <p>{transfer.prompt}</p>
               {transfer.wave && <WaveGraph wave={transfer.wave} />}
               {transfer.semiLog && <SemiLogGraph graph={transfer.semiLog} />}
@@ -501,12 +497,15 @@ function PracticeResults({
               {topic && s.skillTitle && `Topic ${topic} · `}
               {s.skillTitle || "Skill unavailable"} · {practiceMode(s.stableActivityId)}
             </strong>{" "}
-            {s.score ?? "Ungraded"}/{s.maxScore ?? "—"} · {submissionTime(s.submittedAt)}
+            {s.score === undefined || s.maxScore === undefined
+              ? "No result"
+              : outcomeText(s.score, s.maxScore)}{" "}
+            · {submissionTime(s.submittedAt)}
             {s.feedback && <p className="whitespace-pre-line">{s.feedback}</p>}
             {s.alternate && <p>{formBLabel}</p>}
             {s === degreeResult && (
               <p className="mt-2">
-                This score checks only the least degree. In Topic 1.5 Independent Practice, Problem
+                This result checks only the least degree. In Topic 1.5 Independent Practice, Problem
                 2, check both conjugates and the count with multiplicities. Give the Day 16
                 polynomial from the teacher key. Ask for a separate written response that shows the
                 complete factorization with all four linear factors.
@@ -531,7 +530,7 @@ function PracticeResults({
                 >
                   Check the earlier skill · {written.earlier.title}
                 </Link>
-                . Use separate written work. This score gives no automatic credit for the earlier
+                . Use separate written work. This result gives no automatic credit for the earlier
                 skill.
               </p>
             )}
@@ -705,9 +704,7 @@ export function TeacherCourse({
         </div>
       ))}
       <section>
-        <h2 className="text-xl font-semibold">
-          {gradebook ? "Student work and grades" : "Class roster"}
-        </h2>
+        <h2 className="text-xl font-semibold">{gradebook ? "Student work" : "Class roster"}</h2>
         {data.students.length === 0 && (
           <p>
             No students are enrolled in your active classes.{" "}
@@ -778,7 +775,7 @@ export function TeacherCourse({
                           student.
                         </p>
                         <p>
-                          These scores can include draft activities. Check independent work before
+                          These results can include draft activities. Check independent work before
                           recording mastery. A saved worked example does not confirm classroom
                           instruction.
                         </p>

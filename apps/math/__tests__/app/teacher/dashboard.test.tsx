@@ -200,7 +200,7 @@ describe("TeacherDashboardPage", () => {
       "href",
       "/teacher/students?id=s1&reviewLesson=lesson1#lesson-responses",
     );
-    expect(review.getByText(/Quadratics/)).toHaveTextContent(/without a score/i);
+    expect(review.getByText(/Quadratics/)).toHaveTextContent(/answer to review/i);
     expect(review.getByRole("link", { name: /Carol/ })).toHaveAttribute(
       "href",
       "/teacher/students?id=s3#graph-confirmation",

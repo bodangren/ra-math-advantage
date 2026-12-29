@@ -10,7 +10,6 @@ const SEL_PHASE2_AUTH = {
   studentDashboardHeading: "student-dashboard-heading",
   loginError: "login-error",
   logoutButton: "logout-button",
-  deactivatedLoginError: "deactivated-login-error",
 } as const;
 
 const KEBAB_CASE_PATTERN = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
@@ -85,12 +84,13 @@ test.describe("Authentication", () => {
 });
 
 test.describe("Authentication — Phase 2 Red: logout, role redirects, deactivated denial", () => {
-  test("logout clears the session and redirects to /auth/login", async ({ studentPage: page }) => {
+  test("logout closes the session", async ({ studentPage: page }) => {
     // Strategy §3 (Reload persistence, FR2/AC2) depends on a clean logout
     // contract: the session cookie must be cleared server-side and the user
     // must be bounced back to the login page.
-    await expect(page.locator(`[data-testid="student-dashboard"]`)).toBeVisible();
+    await expect(page.locator(`[data-testid="student-dashboard-heading"]`)).toBeVisible();
 
+    await page.locator("header details > summary").last().click();
     const logoutButton = page.locator(`[data-testid="${SEL_PHASE2_AUTH.logoutButton}"]`);
     await expect(
       logoutButton,
@@ -98,6 +98,10 @@ test.describe("Authentication — Phase 2 Red: logout, role redirects, deactivat
     ).toBeVisible();
     await logoutButton.click();
 
+    await expect(page.getByRole("banner").getByRole("link", { name: "Sign in" })).toBeVisible({
+      timeout: 15_000,
+    });
+    await page.goto("/student/dashboard");
     await page.waitForURL(/\/auth\/login/, { timeout: 15_000 });
     await expect(page.getByRole("heading", { name: "Sign In" })).toBeVisible();
   });
@@ -110,7 +114,7 @@ test.describe("Authentication — Phase 2 Red: logout, role redirects, deactivat
     // guard should bounce them back to their dashboard.
     await page.goto("/teacher/dashboard");
     await page.waitForURL(/\/student\/dashboard/, { timeout: 15_000 });
-    await expect(page.locator(`[data-testid="student-dashboard"]`)).toBeVisible();
+    await expect(page.locator(`[data-testid="student-dashboard-heading"]`)).toBeVisible();
   });
 
   test("teacher session visiting /student is redirected to /teacher", async ({
@@ -122,25 +126,15 @@ test.describe("Authentication — Phase 2 Red: logout, role redirects, deactivat
     await page.waitForURL(/\/teacher\//, { timeout: 15_000 });
   });
 
-  test("deactivated student is denied access to protected API routes", async ({ page }) => {
-    // Strategy §3 (Deactivated-credential denial, FR1): the seed must create
-    // a deactivated student with a still-valid JWT. The protected API route
-    // (POST /api/phases/complete) must return 401/403 because
-    // requireActiveRequestSessionClaims fails-closed on inactive credentials.
-    //
-    // This is the Red contract: the seed action does not yet expose a
-    // `deactivated: true` option, and the API route does not yet enforce the
-    // active-credential check. The test fails on the first 401 expectation.
+  test("deactivated student cannot sign in or use the API", async ({ page }) => {
     await page.goto("/auth/login");
     await page.getByLabel("Username").fill("deactivated@demo");
     await page.getByLabel("Password").fill("Demo1234!");
     await page.getByRole("button", { name: "Sign In" }).click();
 
-    // If login is rejected outright, the deactivated-login-error region
-    // must surface a specific message — not the generic "Invalid login
-    // credentials" string used for unknown accounts.
-    await expect(
-      page.locator(`[data-testid="${SEL_PHASE2_AUTH.deactivatedLoginError}"]`),
-    ).toBeVisible({ timeout: 10_000 });
+    // The message is the same as for a wrong password. It does not show that the account exists.
+    await expect(page.getByText("Invalid login credentials")).toBeVisible({ timeout: 10_000 });
+    const response = await page.request.post("/api/phases/complete", { data: {} });
+    expect([401, 403]).toContain(response.status());
   });
 });

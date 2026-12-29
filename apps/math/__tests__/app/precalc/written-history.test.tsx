@@ -117,7 +117,7 @@ it("shows submission and grading times and links back to the newest work after c
     });
   render(await page("history", "older"));
   expect(screen.getByRole("article")).toHaveTextContent("Submitted 2026-12-01 00:00:00 UTC");
-  expect(screen.getByRole("article")).toHaveTextContent("Last graded 2026-12-02 00:00:00 UTC");
+  expect(screen.getByRole("article")).toHaveTextContent("Last reviewed 2026-12-02 00:00:00 UTC");
   expect(screen.getByRole("link", { name: "Newest submissions" })).toHaveAttribute(
     "href",
     base + "?view=history",

@@ -237,7 +237,7 @@ describe("PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot", () => {
     expect(submit).toBeEnabled();
     fireEvent.click(submit);
 
-    await waitFor(() => expect(screen.getByText("Score: 2 of 2")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/^Correct\./)).toBeTruthy());
     expect(screen.getByText("Correct.")).toBeTruthy();
     expect(screen.getByText("Saved.")).toBeTruthy();
     expect(fetchMock).toHaveBeenCalledTimes(2);
@@ -302,7 +302,7 @@ describe("PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot", () => {
     expect(submit).toBeEnabled();
     fireEvent.click(submit);
 
-    await waitFor(() => expect(screen.getByText("Score: 2 of 2")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/^Correct\./)).toBeTruthy());
     expect(screen.getByText("Correct.")).toBeTruthy();
     expect(
       screen.getByText(
@@ -426,7 +426,7 @@ describe("PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot", () => {
     const alert = await screen.findByRole("alert");
     expect(alert).toHaveTextContent("Your work is saved. We could not confirm your progress.");
     expect(alert.textContent).not.toContain("private evidence detail");
-    expect(screen.getByText("Score: 2 of 2")).toBeTruthy();
+    expect(screen.getByText(/^Correct\./)).toBeTruthy();
     expect(screen.getByText("Correct.")).toBeTruthy();
     const firstEvidenceCall = fetchMock.mock.calls[1] as unknown[];
     const firstEvidenceBody = (firstEvidenceCall[1] as RequestInit).body;
@@ -541,7 +541,7 @@ describe("PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot", () => {
       const alert = await screen.findByRole("alert");
       expect(alert).toHaveTextContent("Your work is saved. We could not confirm your progress.");
       expect(alert.textContent).not.toContain("private evidence detail");
-      expect(screen.getByText("Score: 2 of 2")).toBeTruthy();
+      expect(screen.getByText(/^Correct\./)).toBeTruthy();
       expect(screen.getByText("Correct.")).toBeTruthy();
       expect(screen.queryByText(/\bSaved\.$/)).toBeNull();
       fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));

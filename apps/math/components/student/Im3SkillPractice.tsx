@@ -1,4 +1,5 @@
 "use client";
+import { outcomeText } from "@/lib/practice/outcome";
 import Link from "next/link";
 import { AnswerFields, useFormReady } from "./AnswerFields";
 import { LocalTime } from "./LocalTime";
@@ -285,7 +286,7 @@ function Attempt({
       <div role="status">
         {result && (
           <p>
-            {result.correct.filter(Boolean).length} of {answers.length} correct.{" "}
+            {outcomeText(result.correct.filter(Boolean).length, answers.length)}.{" "}
             {result.hint ??
               (result.correct.every(Boolean)
                 ? "All steps are correct."
@@ -466,8 +467,8 @@ export function PracticeAttemptDetail({
   return (
     <details className="rounded-lg border p-3">
       <summary className="cursor-pointer py-2">
-        {title} · Question {attempt.form + 1} · {attempt.correct.filter(Boolean).length} of{" "}
-        {attempt.correct.length} correct
+        {title} · Question {attempt.form + 1} ·{" "}
+        {outcomeText(attempt.correct.filter(Boolean).length, attempt.correct.length)}
       </summary>
       <LocalTime at={attempt.submittedAt} />
       <p className="my-3">{problem.prompt}</p>

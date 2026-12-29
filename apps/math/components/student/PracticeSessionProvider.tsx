@@ -447,7 +447,7 @@ export function PracticeSessionProvider({
           >
             <p className="font-medium">
               {submissionError === "grade"
-                ? "Your grade is not available. Select Retry."
+                ? "Your result is not available. Select Retry."
                 : retrySubmission?.submissionId
                   ? "Your answer is saved. Select Retry to update your progress."
                   : "We could not confirm the save. Select Retry."}

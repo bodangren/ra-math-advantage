@@ -240,7 +240,7 @@ export function LessonCheckPanel({
             unshared answers.
           </p>
         ) : (
-          <p>The app does not save these answers or change your grade.</p>
+          <p>The app does not save these answers.</p>
         )}
         <div id={name}>
           <p className="font-semibold">{stages[stage]}</p>
@@ -276,8 +276,8 @@ export function LessonCheckPanel({
                     Try a saved check (opens in a new tab)
                   </a>
                   <p>
-                    Your teacher can see the saved answers. This check does not change your grade or
-                    mastery. Return to this tab to continue.
+                    Your teacher can see the saved answers. This check does not change your mastery.
+                    Return to this tab to continue.
                   </p>
                 </div>
               )}

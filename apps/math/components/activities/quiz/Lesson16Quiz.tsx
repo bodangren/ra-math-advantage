@@ -1,5 +1,6 @@
 "use client";
 
+import { outcomeText } from "@/lib/practice/outcome";
 import { useEffect, useRef, useState, useMemo } from "react";
 import { z } from "zod";
 import { FieldVerdict } from "@/components/activities/lesson-1-1/FieldVerdict";
@@ -205,12 +206,8 @@ export function Lesson16Quiz({
 
   return (
     <div data-testid="comprehension-quiz" className="space-y-4">
-      {grade && (
-        <p role="status">
-          {grade.score} of {grade.maxScore} correct
-        </p>
-      )}
-      {practice && <p>Practice only. Your saved score will not change.</p>}
+      {grade && <p role="status">Result · {outcomeText(grade.score, grade.maxScore)}</p>}
+      {practice && <p>Practice only. Your saved result will not change.</p>}
       {publicQuestions.map(({ id, prompt, options }) => (
         <fieldset
           key={id}
@@ -242,7 +239,7 @@ export function Lesson16Quiz({
           {review === "checking" && <p>Checking answers…</p>}
           {review === "failed" && (
             <>
-              <p role="alert">We could not load your feedback. Your score is saved.</p>
+              <p role="alert">We could not load your feedback. Your answers are saved.</p>
               <button className="underline" type="button" onClick={() => setReview("checking")}>
                 Load feedback again
               </button>

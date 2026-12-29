@@ -1,3 +1,4 @@
+import { outcomeText } from "@/lib/practice/outcome";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { dashboardChecks as routes } from "@/lib/precalc/practice/dashboard-checks";
@@ -255,8 +256,8 @@ it("distinguishes a degree attempt from a separate written review of conjugate z
   respond(1, 1);
   fireEvent.click(screen.getByText("Submit fixture"));
   await screen.findByRole("button", { name: "Start new attempt" });
-  expect(screen.getByText(/degree score does not give credit for conjugate zeros/i)).toBeVisible();
-  expect(screen.getByText("Score: 1 of 1")).toBeVisible();
+  expect(screen.getByText(/degree result does not give credit for conjugate zeros/i)).toBeVisible();
+  expect(screen.getByText(/^Correct\./)).toBeVisible();
   expect(screen.queryByRole("link")).toBeNull();
   rerender(
     <PrecalculusTopic15LeastPolynomialDegreePracticePilot
@@ -343,7 +344,9 @@ it.each(checks)(
     const fresh = await screen.findByRole("button", { name: "Start new attempt" });
     expectPracticeLink(topic, index);
     expect(screen.getByText(interval ? /We updated your progress/ : /\bSaved\.$/)).toBeVisible();
-    expect(screen.getByText("Score: " + (maxScore - 1) + " of " + maxScore)).toBeVisible();
+    expect(
+      screen.getByText(new RegExp("^" + outcomeText(maxScore - 1, maxScore) + "\\.")),
+    ).toBeVisible();
     expect(request).toHaveBeenCalledTimes(2);
     fireEvent.click(fresh);
     expect(screen.queryByRole("link")).toBeNull();
@@ -400,12 +403,14 @@ it.each(dashboardChecks)(
       fireEvent.click(screen.getByText("Submit fixture"));
       const again = await screen.findByRole("button", { name: "Start new attempt" });
       expect(
-        screen.getByText(/Practice only\. This score does not count toward mastery\./),
+        screen.getByText(/Practice only\. This work does not count toward mastery\./),
       ).toBeVisible();
       expect(
         screen.queryByText(/Complete this skill with your teacher|We updated your progress/),
       ).toBeNull();
-      expect(screen.getByText("Score: " + (maxScore - 1) + " of " + maxScore)).toBeVisible();
+      expect(
+        screen.getByText(new RegExp("^" + outcomeText(maxScore - 1, maxScore) + "\\.")),
+      ).toBeVisible();
       expectPracticeLink(topic, index);
       fireEvent.click(again);
       expect(screen.queryByRole("link")).toBeNull();
@@ -429,7 +434,7 @@ it.each(dashboardChecks)(
       expect(
         screen.getByText(
           Pilot === PrecalculusTopic15LeastPolynomialDegreePracticePilot
-            ? /degree score does not give credit for conjugate zeros/
+            ? /degree result does not give credit for conjugate zeros/
             : /the app cannot confirm the earlier skill/i,
         ),
       ).toBeVisible();
@@ -465,7 +470,9 @@ it.each(dashboardChecks)(
       const again = await screen.findByRole("button", { name: "Start new attempt" });
       expectPracticeLink(topic, index);
       expect(screen.getByText(/Complete this skill with your teacher/)).toBeVisible();
-      expect(screen.getByText("Score: " + (maxScore - 1) + " of " + maxScore)).toBeVisible();
+      expect(
+        screen.getByText(new RegExp("^" + outcomeText(maxScore - 1, maxScore) + "\\.")),
+      ).toBeVisible();
       expect(screen.queryByText(/We updated your progress|\bSaved\.$/)).toBeNull();
       fireEvent.click(again);
       expect(screen.queryByRole("link")).toBeNull();
@@ -747,7 +754,7 @@ it("preserves the Guided exercise on a separate check after a scored end behavio
     "href",
     "/student/precalc/lesson/1.4/checks/868?exercise=" + nodeId + "-guided_practice",
   );
-  expect(screen.getByText("Score: 1 of 2")).toBeVisible();
+  expect(screen.getByText(/^Partly correct\./)).toBeVisible();
 });
 
 it("sends a scored equation miss to the leading term check and keeps its independent return", async () => {

@@ -6,7 +6,7 @@ import { teacherReview } from "@/app/teacher/[course]/review/review";
 import Gradebook from "@/app/teacher/[course]/review/gradebook/page";
 import Responses from "@/app/teacher/[course]/review/gradebook/[student]/page";
 import { POST } from "@/app/api/precalc/teacher/course/route";
-import { originalPrompt, writtenPrompt } from "@/lib/precalc/lesson-source";
+import { writtenPrompt } from "@/lib/precalc/lesson-source";
 import { writtenChecks } from "@/lib/precalc/written-checks";
 
 const { query, write, session, refresh } = vi.hoisted(() => ({
@@ -221,7 +221,7 @@ const grade = {
 };
 const show = (...page: object[]) => query.mockResolvedValueOnce({ ...learner, isDone: true, page });
 
-it("reviews a selected answer, keeps feedback out of the export and clears the recommendation on correction", async () => {
+it("reviews a selected answer, shows the result in words and clears the recommendation on correction", async () => {
   show(grade);
   const view = render(await responses({ response: "first" }));
   expect(session).toHaveBeenCalledWith(path);
@@ -234,37 +234,37 @@ it("reviews a selected answer, keeps feedback out of the export and clears the r
   expect(screen.getByRole("link", { name: "All written responses" })).toHaveAttribute("href", path);
   expect(screen.getByText(row.response)).toBeVisible();
   expect(screen.getByText("Submitted 21 Dec 2026, 07:59:59 Beijing time")).toBeVisible();
-  expect(screen.getByText("Last graded 21 Dec 2026, 08:00:01 Beijing time")).toBeVisible();
-  const exported = () => screen.getByLabelText("AP Precalculus grade row");
-  const prefix = "APPC\t4.14\t3\tIndependent Practice\t2026-12-20T23:59:59.000Z\t";
-  expect(exported()).toHaveValue(prefix + "2026-12-21T00:00:01.000Z\t0\t3\t" + grade.writtenReview);
+  expect(screen.getByText("Last reviewed 21 Dec 2026, 08:00:01 Beijing time")).toBeVisible();
+  expect(screen.getByText("Not correct yet", { selector: "p" })).toBeVisible();
+  expect(screen.queryByText("Export")).toBeNull();
+  expect(screen.getByLabelText("Result")).toHaveValue("0");
   expect(screen.getByRole("checkbox")).toBeChecked();
   const feedback = screen.getByLabelText("Feedback");
   expect(feedback).toHaveValue(grade.feedback);
   fireEvent.change(feedback, { target: { value: "Corrected." } });
-  fireEvent.change(screen.getByLabelText("Score"), { target: { value: "3" } });
+  fireEvent.change(screen.getByLabelText("Result"), { target: { value: "2" } });
   expect(screen.getByRole("checkbox")).not.toBeChecked();
   expect(screen.getByRole("checkbox")).toBeDisabled();
   query.mockResolvedValueOnce([{ courseKey: "precalc", status: "active" }]);
   vi.stubGlobal("fetch", (url: string, init: RequestInit) =>
     POST(new Request("https://school.example" + url, init)),
   );
-  fireEvent.click(screen.getByRole("button", { name: "Save grade" }));
-  await screen.findByText("Grade saved.");
+  fireEvent.click(screen.getByRole("button", { name: "Save review" }));
+  await screen.findByText("Review saved.");
   expect(write).toHaveBeenCalledWith("grade", {
     teacherId: "teacher",
     responseId: "first",
-    score: 3,
-    maxScore: 3,
+    score: 2,
+    maxScore: 2,
     feedback: "Corrected.",
   });
   expect(refresh).toHaveBeenCalledOnce();
-  show({ ...grade, score: 3, gradedAt: createdAt + 5000, feedback: "Corrected." });
+  show({ ...grade, score: 2, maxScore: 2, gradedAt: createdAt + 5000, feedback: "Corrected." });
   view.rerender(await responses({ response: "first" }));
-  expect(exported()).toHaveValue(prefix + "2026-12-21T00:00:04.000Z\t3\t3");
+  expect(screen.getByText("Correct", { selector: "p" })).toBeVisible();
 });
 
-it("limits teacher keys to exact prompts and editions and exports only valid dated scores", async () => {
+it("limits teacher keys to exact prompts and editions and shows each result in words", async () => {
   show(
     grade,
     ...[
@@ -278,134 +278,9 @@ it("limits teacher keys to exact prompts and editions and exports only valid dat
   render(await responses());
   expect(screen.getAllByText("Teacher key")).toHaveLength(4);
   expect(screen.getByText("Awaiting review")).toBeVisible();
-  expect(screen.getAllByLabelText("Score").at(-1)).toHaveValue(null);
-  expect(screen.getByLabelText("Graded response").querySelectorAll("option")).toHaveLength(1);
-});
-
-it("exports a fractional grade with its exact time and excludes unusable scores and dates", async () => {
-  const at = createdAt + 987;
-  show(
-    { ...grade, score: 1.5, maxScore: 1.5, createdAt: at, gradedAt: at },
-    ...[
-      { score: -1 },
-      { maxScore: undefined },
-      { maxScore: 0 },
-      { maxScore: Infinity },
-      { gradedAt: undefined },
-      { gradedAt: Number.MAX_VALUE },
-      { createdAt: 0 },
-    ].map((change, i) => ({ ...grade, _id: String(i), ...change })),
-  );
-  render(await responses());
-  fireEvent.click(screen.getByText("Export"));
-  expect(screen.getByLabelText("Graded response").querySelectorAll("option")).toHaveLength(1);
-  const exported = screen.getByLabelText("AP Precalculus grade row");
-  expectReportDownload(exported, "Review AP Precalculus grades");
-  expect(exported).toHaveAttribute("readonly");
-  expect(exported).toHaveValue(
-    "APPC\t4.14\t3\tIndependent Practice\t2026-12-20T23:59:59.987Z\t2026-12-20T23:59:59.987Z\t1.5\t1.5",
-  );
-});
-
-it("exports only the current recommendation for a partial grade", async () => {
-  const rational = {
-    ...grade,
-    topic: "1.8",
-    prompts: [originalPrompt("1.8", "Independent Practice")],
-    canReviewWritten: false,
-    writtenReview: undefined,
-    canReviewRationalZeros: true,
-    rationalReview: "zeros",
-  };
-  const answers = [
-    { ...grade, writtenReview: "Edited" },
-    rational,
-    { ...rational, score: 3 },
-    { ...rational, canReviewRationalZeros: false },
-  ];
-  show(...answers.map((answer, i) => ({ ...answer, _id: String(i) })));
-  render(await responses());
-  const selector = screen.getByLabelText("Graded response");
-  expect(
-    answers.map((_, i) => {
-      fireEvent.change(selector, { target: { value: String(i) } });
-      const text = screen.getByLabelText<HTMLTextAreaElement>("AP Precalculus grade row");
-      return text.value.split("\t").slice(8);
-    }),
-  ).toEqual([[], ["zeros"], [], []]);
-});
-
-it("keeps a temporary key and recommendation with the selected written response", async () => {
-  const second = { ...grade, _id: "second", score: 2, canReviewWritten: false };
-  show(grade, second);
-  const view = render(await responses());
-  const key = () => screen.getByLabelText(/Temporary review key/);
-  const select = () => screen.getByLabelText("Graded response");
-  const exported = () => screen.getByLabelText("AP Precalculus grade row");
-  const prefix =
-    "APPC\t4.14\t3\tIndependent Practice\t2026-12-20T23:59:59.000Z\t2026-12-21T00:00:01.000Z\t";
-  fireEvent.change(key(), { target: { value: "A_12" } });
-  expect(exported()).toHaveValue("@A_12\t" + prefix + "0\t3\t" + grade.writtenReview);
-  fireEvent.change(select(), { target: { value: second._id } });
-  expect(key()).toHaveValue("");
-  expect(exported()).toHaveValue(prefix + "2\t3");
-  // Keep the same response IDs so each change must clear the selection on its own.
-  for (const student of ["student", "other"]) {
-    fireEvent.change(select(), { target: { value: second._id } });
-    fireEvent.change(key(), { target: { value: "B_27" } });
-    show(grade, second);
-    view.rerender(await responses({ cursor: "older" }, student));
-    expect(select()).toHaveValue(grade._id);
-    expect(key()).toHaveValue("");
-    expect(exported()).toHaveValue(prefix + "0\t3\t" + grade.writtenReview);
-  }
-});
-
-it("copies all valid grades on this page and clears the key on selection, page or student changes", async () => {
-  const writeText = vi.fn().mockResolvedValue(undefined);
-  vi.stubGlobal("navigator", Object.create(navigator, { clipboard: { value: { writeText } } }));
-  const second = {
-    ...grade,
-    _id: "second",
-    createdAt: createdAt - 1,
-    gradedAt: createdAt + 987,
-    score: 1.5,
-    maxScore: 1.5,
-  };
-  show(grade, { ...grade, _id: "invalid", gradedAt: createdAt - 1 }, second);
-  const view = render(await responses());
-  fireEvent.click(screen.getByText("Export"));
-  const key = () => screen.getByLabelText(/Temporary review key/);
-  const select = (value: string) =>
-    fireEvent.change(screen.getByLabelText("Graded response"), { target: { value } });
-  const selectAll = () =>
-    select(screen.getByText<HTMLOptionElement>("All valid grades on this page").value);
-  const rows = [
-    "APPC\t4.14\t3\tIndependent Practice\t2026-12-20T23:59:59.000Z\t2026-12-21T00:00:01.000Z\t0\t3\t" +
-      grade.writtenReview,
-    "APPC\t4.14\t3\tIndependent Practice\t2026-12-20T23:59:58.999Z\t2026-12-20T23:59:59.987Z\t1.5\t1.5",
-  ];
-  fireEvent.change(key(), { target: { value: "A_12" } });
-  selectAll();
-  expect(key()).toHaveValue("");
-  expect(screen.getByLabelText("AP Precalculus grade rows")).toHaveValue(rows.join("\n"));
-  fireEvent.change(key(), { target: { value: "B_27" } });
-  fireEvent.click(screen.getByRole("button", { name: "Copy evidence text" }));
-  expect(writeText).toHaveBeenCalledWith(rows.map((line) => "@B_27\t" + line).join("\n"));
-  expect(await screen.findByText("Evidence text copied.")).toBeVisible();
-  select(second._id);
-  expect(key()).toHaveValue("");
-  expect(screen.getByLabelText("AP Precalculus grade row")).toHaveValue(rows[1]);
-  expect(screen.queryByText("Evidence text copied.")).toBeNull();
-  for (const student of ["student", "other"]) {
-    selectAll();
-    fireEvent.change(key(), { target: { value: "C_38" } });
-    show(grade, second);
-    view.rerender(await responses({ cursor: "older" }, student));
-    fireEvent.click(screen.getByText("Export"));
-    expect(key()).toHaveValue("");
-    expect(screen.getByLabelText("AP Precalculus grade row")).toHaveValue(rows[0]);
-  }
+  expect(screen.getByText("Correct", { selector: "p" })).toBeVisible();
+  expect(screen.getByText("Review time unavailable")).toBeVisible();
+  expect(screen.getAllByLabelText("Result").at(-1)).toHaveValue("");
 });
 
 it("keeps step history and shared answers out of the practice export", async () => {
@@ -472,7 +347,7 @@ it("shows verified practice but omits a skill with an invalid latest attempt fro
   query.mockResolvedValueOnce({ ...learner, isDone: true, invalid: 1, page: [blocked, valid] });
   const view = render(await responses({ practice: "1" }));
   const item = screen.getByText("Cart velocity").closest("li");
-  expect(item).toHaveTextContent("Attempt 1 · 5/7");
+  expect(item).toHaveTextContent("Attempt 1 · Partly correct");
   expect(item).toHaveTextContent(/could not verify the latest attempt/i);
   expect(item).toHaveTextContent(/export excludes this skill/i);
   expect(item).toHaveTextContent("skill 967");
@@ -505,7 +380,7 @@ it("separates the original missed step from the corrected practice and removes t
   const [corrected, original] = screen.getAllByRole("listitem");
   expect(corrected).not.toHaveTextContent(/velocity components first/i);
   expect(original).toHaveTextContent(/Review of attempt 1.*velocity components first/i);
-  expect(screen.getByText(/These scores are not grades/)).toBeVisible();
+  expect(screen.getByText(/This history can include several classes/)).toBeVisible();
   const rows = [
     "APPC\ttransfer.v1\t2026-12-21T00:00:01.000Z\t967\t2\t7\t7\t-",
     "APPC\ttransfer.v1\t2026-12-20T23:59:59.000Z\t967\t1\t5\t7\thorizontal,speed",

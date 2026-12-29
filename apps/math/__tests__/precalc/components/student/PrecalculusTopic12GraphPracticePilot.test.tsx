@@ -123,9 +123,11 @@ describe("PrecalculusTopic12GraphPracticePilot", () => {
       expect(screen.getByRole("button", { name: "Submit answer" })).toBeEnabled();
       fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
-      await waitFor(() => expect(screen.getByText(`Score: ${score} of 1`)).toBeTruthy());
+      await waitFor(() =>
+        expect(screen.getByText(score ? /^Correct\./ : /^Not correct yet\./)).toBeTruthy(),
+      );
       expect(screen.getByRole("status")).toHaveTextContent(
-        score === 1 ? "Correct." : "Not correct.",
+        score === 1 ? "Correct." : "Not correct yet.",
       );
       expect(fetchMock).toHaveBeenCalledTimes(2);
 
@@ -244,7 +246,7 @@ describe("PrecalculusTopic12GraphPracticePilot", () => {
     expect(screen.getByRole("button", { name: "Retry progress update" })).toBeEnabled();
 
     fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
-    await waitFor(() => expect(screen.getByText("Score: 1 of 1")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/^Correct\./)).toBeTruthy());
     expect(fetchMock).toHaveBeenCalledTimes(4);
     expect(fetchMock.mock.calls[3]?.[0]).toBe("/api/precalc/learning-evidence/precalculus-pilot");
     expect(requestBody(fetchMock.mock.calls[3] as unknown[])).toEqual({
@@ -271,7 +273,7 @@ describe("PrecalculusTopic12GraphPracticePilot", () => {
     chooseOption(independentVariant, "A");
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
-    await waitFor(() => expect(screen.getByText("Score: 0 of 1")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/^Not correct yet\./)).toBeTruthy());
     expect(screen.getByRole("status")).toHaveTextContent(/complete this skill with your teacher/i);
   });
 

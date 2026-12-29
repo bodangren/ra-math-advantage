@@ -52,10 +52,12 @@ it("shows exactly two separate draft forms per test day without rendering questi
   expect(screen.getAllByRole("link", { name: /Initial test for Block/ })).toHaveLength(9);
   expect(screen.getAllByRole("link", { name: /Retake for Block/ })).toHaveLength(9);
   expect(screen.getByText(/Review each draft before use/)).toBeVisible();
-  const guidance = screen.getByText("Timing and scoring").closest("details")!;
+  const guidance = screen.getByText("Timing and checking").closest("details")!;
   expect(guidance.open).toBe(false);
-  expect(guidance).toHaveTextContent("85%");
-  expect(guidance).toHaveTextContent("Record the two scores separately");
+  expect(guidance).toHaveTextContent("The test gives no grade");
+  expect(guidance).toHaveTextContent(
+    "Record each item as correct, partly correct or not correct yet",
+  );
   expect(guidance).toHaveTextContent("Check individual skills before you report mastery");
   const first = screen.getByRole("heading", { name: /^Block 1 ·/ }).closest("section")!;
   expect(first.closest("details")).toBeNull();
@@ -223,16 +225,16 @@ it("covers all 96 lessons once per form and separates every key from the printed
       for (const view of ["questions", "key"]) {
         const result = render(await page({ block, form, view }));
         if (view === "key") {
-          const scoring = screen.getByText(/85%/);
-          expect(scoring).toHaveTextContent("Record both raw scores");
+          const scoring = screen.getByText(/meets both checks/);
+          expect(scoring).toHaveTextContent("Record each item");
           expect(scoring).toHaveTextContent("Use a check only if it tests the missed step.");
           expect(scoring.querySelector("span")).toHaveTextContent("Draft");
           expect(scoring.querySelector("span")).toHaveClass("hidden", "print:inline");
-        } else expect(screen.queryByText(/85%/)).toBeNull();
+        } else expect(screen.queryByText(/meets both checks/)).toBeNull();
         const list = within(screen.getByRole("list"));
         const rows = list.getAllByRole("listitem");
         expect(rows).toHaveLength(ids.length);
-        expect(screen.getByText(new RegExp(2 * ids.length + " points"))).toBeVisible();
+        expect(screen.getByText(new RegExp(ids.length + " questions"))).toBeVisible();
         expect(
           screen.getByText(new RegExp(view === "key" ? "Teacher key" : "Student copy")),
         ).toBeVisible();
@@ -293,11 +295,13 @@ it("covers all 96 lessons once per form and separates every key from the printed
             expect(known.has(task.prompt), id).toBe(false);
             known.add(task.prompt);
             expect(document.body.textContent).not.toContain(task.solution);
-            expect(document.body.textContent).not.toContain(task.criteria);
+            expect(document.body.textContent).not.toContain(
+              task.criteria.replace(/1 point for /gi, "Check for "),
+            );
           } else {
             expect(row).toContain(id.split("-")[1] + "." + id.split("-")[3]);
             expect(row).toContain(task.solution);
-            expect(row).toContain(task.criteria);
+            expect(row).toContain(task.criteria.replace(/1 point for /gi, "Check for "));
             expect(task.solution.trim().length).toBeGreaterThan(15);
             expect(task.criteria.match(/1 point/gi), id).toHaveLength(2);
           }
@@ -358,7 +362,7 @@ it("shows each course reference on its own teacher page with the original questi
   expect(section.textContent).not.toContain("Where a lesson has no exact skill match");
   expect(section.querySelector("details[open]")).toBeNull();
   expect(section.querySelector("a")!.closest("details")).not.toBeNull();
-  expect(section).toHaveTextContent("do not change grades or placement");
+  expect(section).toHaveTextContent("do not change placement");
   expect(document.querySelector("#checkpoints select")!.closest("details")).toBeNull();
   expect(document.querySelector("#checkpoints details")).toHaveTextContent("another day");
   const links = new Map(
@@ -406,7 +410,7 @@ it("shows each course reference on its own teacher page with the original questi
       ref.lesson,
       task.prompt,
       task.solution,
-      task.criteria,
+      task.criteria.replace(/1 point for /gi, "Check for "),
       ref.note,
       "Teacher review",
     ])
@@ -463,7 +467,12 @@ it("keeps three independent questions and separate keys for all core standards",
         expect(text).toContain(item[form].prompt);
         for (const other of stages)
           if (other !== form) expect(text).not.toContain(item[other].prompt);
-        for (const field of [item[form].solution, item.check, item.help, item.criteria]) {
+        for (const field of [
+          item[form].solution,
+          item.check,
+          item.help,
+          item.criteria.replace(/1 point for /gi, "Check for "),
+        ]) {
           expect(field.length).toBeGreaterThan(15);
           expect(text.includes(field), standard).toBe(view === "key");
         }

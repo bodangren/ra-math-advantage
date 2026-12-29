@@ -57,7 +57,7 @@ it("submits the work, keeps one key for a retry and offers a correction", async 
   await fill();
   fireEvent.click(screen.getByRole("button", { name: "Submit" }));
   fireEvent.click(await screen.findByRole("button", { name: "Retry submission" }));
-  expect(await screen.findByText(/3 of 4 correct/)).toBeVisible();
+  expect(await screen.findByText(/Partly correct/)).toBeVisible();
   const [first, second] = fetchMock.mock.calls.slice(1).map(([, init]) => init);
   expect(first.headers["Idempotency-Key"]).toBeTruthy();
   expect(second.headers["Idempotency-Key"]).toBe(first.headers["Idempotency-Key"]);
@@ -83,7 +83,7 @@ it("restores a saved score and shows the hint for a missed question", async () =
       canSave={false}
     />,
   );
-  expect(await screen.findByText(/3 of 4 correct/)).toBeVisible();
+  expect(await screen.findByText(/Partly correct/)).toBeVisible();
   expect(screen.getByText("Hint: " + source.questions[3].hint)).toBeVisible();
   expect(screen.queryByText("Hint: " + source.questions[0].hint)).toBeNull();
   // A completed course is read-only.

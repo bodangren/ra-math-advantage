@@ -1,3 +1,4 @@
+import { outcomeText } from "@/lib/practice/outcome";
 import { formatSchoolTime } from "@math-platform/app-shell/components";
 import { EvidenceRows } from "@math-platform/lesson-renderer/components";
 import { CurriculumReviewDownload } from "@/components/teacher/CurriculumReviewDownload";
@@ -71,8 +72,8 @@ export function IndependentWork({ score }: { score?: IndependentScore }) {
     <span className="block">
       Independent work ·{" "}
       {score
-        ? `First ${score.first}/${score.maxScore} · Latest ${score.latest}/${score.maxScore}`
-        : "No score"}
+        ? `First try ${outcomeText(score.first, score.maxScore)} · Latest try ${outcomeText(score.latest, score.maxScore)}`
+        : "No answers"}
     </span>
   );
 }

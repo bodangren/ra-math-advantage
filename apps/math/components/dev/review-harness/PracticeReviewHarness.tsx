@@ -1,5 +1,6 @@
 "use client";
 
+import { outcomeText } from "@/lib/practice/outcome";
 import { useState, useCallback, useEffect } from "react";
 
 interface SubmissionEnvelope {
@@ -168,7 +169,7 @@ export function PracticeReviewHarness({
                       env.score === 100 ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"
                     }`}
                   >
-                    Score: {env.score}%
+                    {outcomeText(env.score ?? 0, 100)}
                   </span>
                 </div>
                 <div className="text-xs text-muted-foreground font-mono mt-1">

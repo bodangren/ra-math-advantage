@@ -1,3 +1,4 @@
+import { outcomeText } from "@/lib/practice/outcome";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import { TeacherCourse, type TeacherData } from "@/components/precalc/course/TeacherCourse";
@@ -140,7 +141,7 @@ it.each([
     "/teacher/precalc/review/gradebook/0",
   );
   const row = screen.getByRole("listitem");
-  expect(row).toHaveTextContent(`${max - 1}/${max}`);
+  expect(row).toHaveTextContent(outcomeText(max - 1, max));
   expect(within(row).getByText("Feedback 10")).toBeVisible();
   const summary = within(row).getByText(/Check one possible earlier step/);
   expect(summary).toHaveTextContent(title);
@@ -148,7 +149,7 @@ it.each([
   fireEvent.click(summary);
   const review = summary.closest("details")!;
   expect(review).toHaveTextContent(check.earlierLesson);
-  expect(review).toHaveTextContent(/score alone cannot identify/i);
+  expect(review).toHaveTextContent(/result alone cannot identify/i);
   for (const question of [check.step, check.retry, check.returnTask]) {
     expect(review).toHaveTextContent(question.prompt);
     expect(review).toHaveTextContent(question.answer);
@@ -175,7 +176,7 @@ it("names each practice skill and mode, including prior attempts and worked exam
   expect(rows[0]).toHaveTextContent(tableTitle);
   expect(rows[0]).toHaveTextContent("Guided practice");
   expect(rows[0]).toHaveTextContent("Topic 1.2");
-  expect(rows[0]).toHaveTextContent("0/1");
+  expect(rows[0]).toHaveTextContent("Not correct yet");
   expect(rows[0]).toHaveTextContent("1 Jan 1970, 08:00:00 Beijing time");
   expect(within(rows[0]!).getByText("Feedback 1").tagName).toBe("P");
   expect(rows[1]).toHaveTextContent(tableTitle);
@@ -196,7 +197,7 @@ it("keeps scores and feedback without naming an unknown or inexact activity", ()
   expect(rows).toHaveLength(3);
   rows.forEach((row, index) => {
     expect(row).toHaveTextContent("Skill unavailable");
-    expect(row).toHaveTextContent("1/2");
+    expect(row).toHaveTextContent("Partly correct");
     expect(within(row).getByText(`Feedback ${index + 1}`)).toBeVisible();
     expect(row).not.toHaveTextContent(/math\.precalc|Compare average rates/);
   });
@@ -252,9 +253,9 @@ it("keeps an Independent miss after full Guided work until a full Independent an
   );
   const prompts = screen.getAllByText(/Check one possible earlier step/);
   expect(prompts).toHaveLength(2);
-  expect(prompts[0].closest("li")).toHaveTextContent("0/1");
+  expect(prompts[0].closest("li")).toHaveTextContent("Not correct yet");
   expect(prompts[0].closest("li")).toHaveTextContent("Feedback 10");
-  expect(prompts[1].closest("li")).toHaveTextContent("11/12");
+  expect(prompts[1].closest("li")).toHaveTextContent("Partly correct");
   expect(prompts[1].closest("li")).toHaveTextContent("Feedback 11");
 });
 
@@ -277,8 +278,8 @@ it.each(["guided_practice", "independent_practice"])(
   "limits a full %s degree score to the number and requests separate evidence",
   (mode) => {
     show([attempt(degree, 4, 0, 1, mode), attempt(degree, 5, 1, 1, mode)]);
-    const note = screen.getByText(/This score checks only the least degree/);
-    expect(note.closest("li")).toHaveTextContent("1/1");
+    const note = screen.getByText(/This result checks only the least degree/);
+    expect(note.closest("li")).toHaveTextContent("Correct");
     expect(note.closest("li")).toHaveTextContent("Feedback 5");
     expect(note).toHaveTextContent("Topic 1.5 Independent Practice, Problem 2");
     expect(note).toHaveTextContent(/both conjugates/);
@@ -298,8 +299,8 @@ it("shows the degree limit for an incomplete score without attaching it to anoth
     [attempt(degree, 4, 0, 1), attempt(degree, 5, 2, 2)],
     [attempt(degree, 6, 1, 1), attempt(degree, 6, 0, 1, "independent_practice")],
   );
-  const note = screen.getByText(/This score checks only the least degree/);
-  expect(note.closest("li")).toHaveTextContent("0/1");
+  const note = screen.getByText(/This result checks only the least degree/);
+  expect(note.closest("li")).toHaveTextContent("Not correct yet");
   expect(note.closest("li")).toHaveTextContent("Feedback 1");
   expect(note.closest("li")).toHaveTextContent("Check one possible earlier step");
 });
@@ -312,11 +313,11 @@ it("keeps the regular Independent miss on its own row after a correct Form B", (
   };
   show([original, alternate]);
   const row = screen.getByText("Form B · Practice only").closest("li");
-  expect(row).toHaveTextContent("1/1");
+  expect(row).toHaveTextContent("Correct");
   expect(row).toHaveTextContent("Feedback 2");
   expect(row).not.toHaveTextContent("Feedback 1");
   const missed = screen.getByText(/Check one possible earlier step/).closest("li");
-  expect(missed).toHaveTextContent("0/1");
+  expect(missed).toHaveTextContent("Not correct yet");
   expect(missed).toHaveTextContent("Feedback 1");
   expect(missed).not.toHaveTextContent("Form B");
 });
@@ -386,7 +387,7 @@ it.each([
   expect(row).toHaveTextContent("Compare rates of change");
   expect(row).toHaveTextContent("Learner 0");
   expect(row.querySelector("time")).toHaveAttribute("datetime", new Date(reviewTime).toISOString());
-  expect(row).not.toHaveTextContent(/Ungraded|math\.precalc|increase and decrease/);
+  expect(row).not.toHaveTextContent(/Ungraded|No result|math\.precalc|increase and decrease/);
   expect(within(row).queryByRole("button")).toBeNull();
   expect(within(row).queryByRole("combobox")).toBeNull();
 });
@@ -584,8 +585,8 @@ it("keeps earlier transfer answers but suggests help only for a learner's latest
     [cart(1, 10, ["speed"]), cart(2, 20, [])],
     [cart(2, 10, ["velocity"]), cart(1, 10, ["speed"]), attempt(table, 12, 1, 1)],
   );
-  expect(screen.getAllByText(/Cart motion · Attempt 1 · 2\/3/)).toHaveLength(2);
-  expect(screen.getByText(/Cart motion · Attempt 2 · 3\/3/)).toBeTruthy();
+  expect(screen.getAllByText(/Cart motion · Attempt 1 · Partly correct/)).toHaveLength(2);
+  expect(screen.getByText(/Cart motion · Attempt 2 · Correct/)).toBeTruthy();
   expect(screen.getAllByText(/speed · 2 · Check/)).toHaveLength(2);
   const help = screen.getAllByText(/Check one possible earlier step/);
   expect(help).toHaveLength(1);
@@ -613,7 +614,7 @@ it("uses the latest line fit and its own residual week for each learner", () => 
   show([before], [before, zero], [zero, survey(4, [])]);
   expect(screen.getAllByText(/fitted line first/i)).toHaveLength(1);
   const note = screen.getByText(/week zero.*intercept/i);
-  expect(note.closest("li")).toHaveTextContent("Survey model · Attempt 3 · 3/5");
+  expect(note.closest("li")).toHaveTextContent("Survey model · Attempt 3 · Partly correct");
 });
 
 it("checks a missed velocity before speed only on the latest valid attempt", () => {
@@ -637,11 +638,11 @@ it("checks a missed velocity before speed only on the latest valid attempt", () 
   const notes = screen.getAllByText(/velocity components first/i);
   expect(notes).toHaveLength(1);
   const current = notes[0].closest("li")!;
-  expect(current).toHaveTextContent("Cart velocity · Attempt 1 · 5/7");
+  expect(current).toHaveTextContent("Cart velocity · Attempt 1 · Partly correct");
   expect(current).toHaveTextContent("horizontal · 2 · Check");
   expect(current).toHaveTextContent("speed · 2 · Check");
   expect(screen.getAllByText(/Check one possible earlier step/)).toHaveLength(2);
-  expect(screen.getByText(/Cart velocity · Attempt 2 · 7\/7/)).toBeVisible();
+  expect(screen.getByText(/Cart velocity · Attempt 2 · Correct/)).toBeVisible();
 });
 
 it("keeps shared answers on the original attempt after a successful return and correction", () => {
@@ -661,7 +662,7 @@ it("keeps shared answers on the original attempt after a successful return and c
   show([cart(2, 20, []), first], [cart(1, 11, ["speed"]), cart(2, 21, [])]);
   const shared = screen.getByText("Shared steps · " + check.title);
   const original = shared.closest("li")!;
-  expect(original).toHaveTextContent("Cart motion · Attempt 1 · 2/3");
+  expect(original).toHaveTextContent("Cart motion · Attempt 1 · Partly correct");
   expect(original).not.toHaveTextContent("Attempt 2");
   expect(screen.queryByText(/Check one possible earlier step/)).toBeNull();
   const panel = shared.closest("details")!;
@@ -713,9 +714,11 @@ it("withholds unverified skill check scores and keeps the earlier result visible
     [earlier, { ...next, score: 3, transferReview: undefined, feedback: "Full marks" }],
     [earlier, { ...next, score: 3 }],
   );
-  expect(screen.getAllByText(/Cart motion · Attempt 1 · 2\/3/)).toHaveLength(2);
-  expect(screen.queryByText(/3\/3|Full marks|Check one possible earlier step/)).toBeNull();
-  expect(screen.getAllByText(/Cannot verify this score/)).toHaveLength(2);
+  expect(screen.getAllByText(/Cart motion · Attempt 1 · Partly correct/)).toHaveLength(2);
+  expect(
+    screen.queryByText(/Attempt 2 · Correct|Full marks|Check one possible earlier step/),
+  ).toBeNull();
+  expect(screen.getAllByText(/Cannot verify this result/)).toHaveLength(2);
 });
 
 it("does not reuse old transfer advice after a conflicting, invalid or unreadable attempt", () => {

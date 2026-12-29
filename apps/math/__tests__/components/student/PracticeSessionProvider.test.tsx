@@ -372,7 +372,7 @@ describe("PracticeSessionProvider - Submission Flow", () => {
     expect(answer).toBeEnabled();
     expect(screen.queryByRole("button", { name: "Next question" })).toBeNull();
     fireEvent.click(screen.getByTestId("mock-submit-btn"));
-    expect(await screen.findByTestId("submission-feedback")).toHaveTextContent("Correct!");
+    expect(await screen.findByTestId("submission-feedback")).toHaveTextContent("Correct");
     await act(async () => {
       vi.advanceTimersByTime(10000);
     });
@@ -382,7 +382,7 @@ describe("PracticeSessionProvider - Submission Flow", () => {
     expect(answer).toBeDisabled();
     expect(screen.getByTestId("mock-submit-btn")).toBeDisabled();
     expect(screen.queryByText(/Saving/)).toBeNull();
-    expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct!");
+    expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct");
     fireEvent.click(screen.getByTestId("mock-submit-btn"));
     expect(mockSubmitActivity).toHaveBeenCalledTimes(1);
     fireEvent.click(screen.getByRole("button", { name: "Next question" }));
@@ -456,11 +456,11 @@ describe("PracticeSessionProvider - Submission Flow", () => {
     });
 
     await waitFor(() => {
-      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Not correct.");
+      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Not correct yet");
       expect(screen.queryByTestId("card-counter")).toBeNull();
       expect(screen.getByRole("textbox")).toBeDisabled();
       expect(screen.queryByText(/Saving/)).toBeNull();
-      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("0 of 6");
+      expect(screen.getByTestId("submission-feedback")).not.toHaveTextContent(/\d/);
     });
   });
 
@@ -478,7 +478,7 @@ describe("PracticeSessionProvider - Submission Flow", () => {
     };
     render(<PracticeSessionProvider session={mockSession} queue={[graph]} studentId="p1" />);
     fireEvent.click(screen.getByTestId("mock-submit-btn"));
-    expect(await screen.findByRole("alert")).toHaveTextContent(/grade/);
+    expect(await screen.findByRole("alert")).toHaveTextContent(/result is not available/);
     expect(mocks.submitResult).toHaveBeenCalledWith("retry");
     expect(screen.queryByTestId("submission-feedback")).toBeNull();
     expect(mockSubmitIm3PilotActivity).not.toHaveBeenCalled();
@@ -609,7 +609,7 @@ describe("PracticeSessionProvider - Submission Flow", () => {
       knownScore: 0,
       knownMaxScore: 2,
     });
-    expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct!");
+    expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct");
   });
 
   it("keeps the selected course when the queue is empty", () => {

@@ -100,7 +100,7 @@ it.each([
         answers.forEach((value, i) => fireEvent.change(fields[i], { target: { value } }));
         fireEvent.click(question.getByRole("button", { name: "Check answers" }));
       }
-      await question.findByText(/3 of 4 correct/);
+      await question.findByText(/Partly correct/);
       fireEvent.click(view.container.querySelector("details summary")!);
       const links = screen.getAllByRole("link", { name: /reference angle.*new tab/i });
       expect(links).toHaveLength(2);

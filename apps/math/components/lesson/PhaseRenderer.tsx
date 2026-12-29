@@ -1,3 +1,4 @@
+import { outcomeText } from "@/lib/practice/outcome";
 import { parabolaWidthQuestion } from "@/lib/curriculum/student-language";
 import {
   checkQuadraticFormulaDiscriminant,
@@ -209,10 +210,10 @@ export function PhaseRenderer({
         className="rounded-lg border p-4"
       >
         <summary className="cursor-pointer py-2 font-semibold text-primary">
-          Optional scored question · Example {section.optionalExample}
+          Optional question · Example {section.optionalExample}
         </summary>
         <p className="mt-2 text-sm">
-          This question has a separate score. You can finish the lesson without it.
+          The app saves this question separately. You can finish the lesson without it.
         </p>
         {block}
       </details>
@@ -386,8 +387,9 @@ function SectionBlock({
             <p>Attempt {attempt.attemptOrdinal}</p>
             {saved && (
               <p>
-                Score: {attempt.score ?? "Saved"}
-                {attempt.maxScore === undefined ? "" : ` / ${attempt.maxScore}`}
+                {attempt.score === undefined || attempt.maxScore === undefined
+                  ? "Answer saved."
+                  : `Result · ${outcomeText(attempt.score, attempt.maxScore)}`}
               </p>
             )}
             {attempt.state === "saving-submission" && <p role="status">Saving answer…</p>}
@@ -409,9 +411,9 @@ function SectionBlock({
                     {part && (
                       <dd>
                         {part.isCorrect ? "Correct" : "Incorrect"}
-                        {field === "x2" && part.maxScore === 0
-                          ? ". A repeated root needs only one answer."
-                          : ` (${part.score} / ${part.maxScore})`}
+                        {field === "x2" &&
+                          part.maxScore === 0 &&
+                          ". A repeated root needs only one answer."}
                       </dd>
                     )}
                   </div>

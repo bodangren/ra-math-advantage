@@ -42,7 +42,7 @@ export default function CompetencyHeatmapClient({
         <p>{getCourse(courseKey).title}</p>
         <h1 className="text-3xl font-display font-bold text-foreground">Class mastery</h1>
         <p className="text-sm text-muted-foreground">
-          The states come from independent answers only. They are not grades.
+          The states come from independent answers only.
         </p>
       </header>
       <TeacherRosterFilter

@@ -247,7 +247,7 @@ it.each(["precalc", "im1", "im2", "im3"] as const)(
       rows: [{ studentId: "s1", displayName: "Sam", username: "sam", cells: [] }],
     });
     render(await Gradebook({ searchParams: Promise.resolve({ course }) }));
-    const gradebook = screen.queryByRole("link", { name: "AP Precalculus gradebook" });
+    const gradebook = screen.queryByRole("link", { name: "AP Precalculus student responses" });
     const progress = screen.queryByRole("link", { name: "Topic progress for Sam" });
     if (course === "precalc") {
       expect(gradebook).toHaveAttribute("href", "/teacher/precalc/review/gradebook");

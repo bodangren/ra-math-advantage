@@ -180,15 +180,15 @@ describe("PrecalculusMasteryAdvantagePilot acceptance", () => {
   it("shows a saved result without a write and starts a blank new attempt", async () => {
     const Pilot = await loadPilot();
     render(<Pilot savedResult={{ ...savedAttempt, deliveryState: "delivered" }} />);
-    expect(screen.getByText("Score: 2 of 3")).toBeInTheDocument();
-    expect(screen.getByText("Stored feedback.")).toBeInTheDocument();
+    expect(screen.getByText(/^Partly correct\./)).toBeInTheDocument();
+    expect(screen.getByText("Partly correct. Stored feedback.")).toBeInTheDocument();
     expect(
       screen.queryByRole("textbox", { name: /increasing intervals/i }),
     ).not.toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Start new attempt" }));
     expect(screen.getByRole("textbox", { name: /increasing intervals/i })).toHaveValue("");
-    expect(screen.getByText("Score: 2 of 3")).toBeInTheDocument();
+    expect(screen.getByText(/^Partly correct\./)).toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -236,7 +236,7 @@ describe("PrecalculusMasteryAdvantagePilot acceptance", () => {
       fireEvent.click(screen.getByRole("button", { name: "Start new attempt" }));
       const graph = screen.getByRole("img", { name: /interval graph/i });
       expect(graph).toHaveTextContent(alternate ? "Domain 0 to 8" : "Domain 0 to 9");
-      expect(screen.getByText("Score: 2 of 3")).toBeInTheDocument();
+      expect(screen.getByText(/^Partly correct\./)).toBeInTheDocument();
       expect(fetchMock).not.toHaveBeenCalled();
     },
   );
@@ -400,7 +400,7 @@ describe("PrecalculusMasteryAdvantagePilot acceptance", () => {
     render(<Pilot savedResult={savedAttempt} />);
     fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(/teacher.*try again/i);
-    expect(screen.getByText("Score: 2 of 3")).toBeVisible();
+    expect(screen.getByText(/^Partly correct\./)).toBeVisible();
     expect(screen.getByRole("button", { name: "Retry progress update" })).toBeInTheDocument();
   });
 
@@ -444,7 +444,7 @@ describe("PrecalculusMasteryAdvantagePilot acceptance", () => {
       />,
     );
     expect(screen.getByText("Attempt 5")).toBeInTheDocument();
-    expect(screen.getByText("Score: 3 of 3")).toBeInTheDocument();
+    expect(screen.getByText(/^Correct\./)).toBeInTheDocument();
     expect(screen.queryByText(/evidence delivered|receipt|Update your progress/i)).toBeNull();
     expect(screen.queryByText("Your work is saved. Update your progress.")).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Retry progress update" })).not.toBeInTheDocument();
@@ -457,7 +457,7 @@ describe("PrecalculusMasteryAdvantagePilot acceptance", () => {
     view.rerender(
       <Pilot savedResult={{ ...savedAttempt, deliveryState: "delivery_unavailable" }} />,
     );
-    expect(screen.getByText("Score: 2 of 3")).toBeInTheDocument();
+    expect(screen.getByText(/^Partly correct\./)).toBeInTheDocument();
     expect(
       screen.getByText("Your work is saved but not counted. Tell your teacher."),
     ).toBeInTheDocument();
@@ -538,7 +538,7 @@ describe("PrecalculusMasteryAdvantagePilot acceptance", () => {
     expect(JSON.stringify(evidenceBody)).not.toContain("constantIntervals");
     expect(JSON.stringify(evidenceBody)).not.toContain("score");
     expect(JSON.stringify(evidenceBody)).not.toContain("maxScore");
-    expect(await screen.findByText("Score: 3 of 3")).toBeInTheDocument();
+    expect(await screen.findByText(/^Correct\./)).toBeInTheDocument();
     expect(
       screen.getAllByRole("status").some((status) => status.textContent?.includes("Correct.")),
     ).toBe(true);
@@ -634,7 +634,7 @@ describe("PrecalculusMasteryAdvantagePilot acceptance", () => {
     render(<Pilot />);
     completeTopicOnePointOne();
 
-    expect(await screen.findByText("Score: 3 of 3")).toBeInTheDocument();
+    expect(await screen.findByText(/^Correct\./)).toBeInTheDocument();
     expect(
       screen.getAllByRole("status").some((status) => status.textContent?.includes("Correct.")),
     ).toBe(true);

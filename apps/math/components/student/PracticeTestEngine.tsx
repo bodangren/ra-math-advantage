@@ -1,4 +1,5 @@
 "use client";
+import { outcomeText } from "@/lib/practice/outcome";
 import { coursePath } from "@/lib/courses/paths";
 
 import { PracticeTestText } from "./PracticeTestText";
@@ -188,7 +189,7 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
         <CardContent className="px-3 sm:px-6">
           {currentPhase === "introduction" && (
             <div>
-              <p className="mb-2">This practice test is ungraded.</p>
+              <p className="mb-2">This test is for practice only.</p>
               <p className="text-lg mb-6">{moduleConfig.phaseContent.introduction.body}</p>
 
               <div className="mb-6">
@@ -342,15 +343,14 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
             <div>
               <p className="text-lg mb-6">{moduleConfig.phaseContent.closing.heading}</p>
               <div className="mb-6">
-                <h3 className="text-md font-semibold mb-3">
-                  {moduleConfig.phaseContent.closing.scoreLabel}
-                </h3>
-                <div className="text-4xl font-bold mb-2">
-                  {score}/{testQuestions.length}
-                </div>
-                <div className="text-lg text-gray-600">
-                  {testQuestions.length > 0 ? Math.round((score / testQuestions.length) * 100) : 0}%
-                </div>
+                <h3 className="text-md font-semibold mb-3">Your answers</h3>
+                <ol className="space-y-2">
+                  {answers.map((answer, index) => (
+                    <li key={answer.questionId}>
+                      Question {index + 1} · {outcomeText(Number(answer.correct), 1)}
+                    </li>
+                  ))}
+                </ol>
               </div>
               <div className="mb-6">
                 <h3 className="text-md font-semibold mb-3">
@@ -360,9 +360,7 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
                   {perLessonBreakdown.map((data) => (
                     <div key={data.lessonId} className="flex justify-between">
                       <span>{data.lessonTitle}</span>
-                      <span>
-                        {data.correct}/{data.total}
-                      </span>
+                      <span>{outcomeText(data.correct, data.total)}</span>
                     </div>
                   ))}
                 </div>
@@ -506,7 +504,9 @@ function PracticeStep({
       className="mb-4 space-y-3 rounded-lg border p-4 [overflow-wrap:anywhere]"
     >
       <h4 className="font-semibold">Check one step · {review.skill}</h4>
-      <p>Check this step before you continue. This check and the retry do not change your score.</p>
+      <p>
+        Check this step before you continue. This check and the retry do not change your result.
+      </p>
       <p>
         <PracticeTestText text={review.prompt} />
       </p>

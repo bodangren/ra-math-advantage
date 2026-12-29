@@ -1,3 +1,4 @@
+import { outcomeText } from "@/lib/practice/outcome";
 import { quadraticGradeAdvice } from "@/lib/activities/lesson-review";
 import type { LessonPracticeReceipt } from "@/lib/activities/submission";
 
@@ -23,10 +24,10 @@ export function AttemptComparison({
               Part
             </th>
             <th scope="col" className="pb-2">
-              Attempt 1 · {firstScore}/{maxScore}
+              Attempt 1 · {outcomeText(firstScore, maxScore)}
             </th>
             <th scope="col" className="pb-2">
-              Attempt {attempt} · {currentScore}/{maxScore}
+              Attempt {attempt} · {outcomeText(currentScore, maxScore)}
             </th>
           </tr>
         </thead>

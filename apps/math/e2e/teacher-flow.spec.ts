@@ -19,7 +19,6 @@ const SEL_PHASE4_TEACHER = {
   teacherClassSelector: "teacher-class-selector",
   teacherAssignToggle: "teacher-assign-toggle",
   teacherSubmissionReview: "teacher-submission-review",
-  teacherCompetencyHeatmap: "teacher-competency-heatmap",
   teacherStudentList: "teacher-student-list",
   teacherStudentListRow: "teacher-student-list-row",
 } as const;
@@ -210,46 +209,32 @@ test.describe("Teacher Flow — Phase 4 Red: gradebook drilldown + student detai
     await expect(firstToggle).toBeVisible({ timeout: 15_000 });
   });
 
-  test("submission review panel is reachable from the student detail view (FR5 submission review)", async ({
-    teacherPage: page,
-  }) => {
-    // Strategy §5: "gradebook/heatmap drilldown, student detail,
-    // submission review, assignment". The SubmissionReviewPanel is
-    // surfaced by the student-detail page; the panel must expose a
-    // stable data-testid so the spec can assert its presence without
-    // coupling to copy or class names.
-    await page.goto("/teacher/gradebook");
-    await page.waitForLoadState("networkidle");
-
-    const firstCell = page
-      .locator(`[data-testid="${SEL_PHASE4_TEACHER.teacherGradebookCell}"]`)
-      .first();
-    await expect(firstCell).toBeVisible({ timeout: 15_000 });
-    await firstCell.click();
-
-    await page.waitForURL(/\/teacher\/students\?id=/, { timeout: 15_000 });
-
-    // The submission review panel testid is the seam between the
-    // detail view and the practice evidence surface.
-    await expect(
-      page.locator(`[data-testid="${SEL_PHASE4_TEACHER.teacherSubmissionReview}"]`),
-    ).toBeVisible({ timeout: 15_000 });
+  test("the teacher opens the responses of a student", async ({ teacherPage: page }) => {
+    await page.goto("/teacher/students?course=im3");
+    const links = page.locator('main a[href*="/teacher/students?id="]');
+    await expect(links.first()).toBeVisible({ timeout: 15_000 });
+    const students = await links.evaluateAll((all) => [
+      ...new Set(all.map((link) => link.getAttribute("href")!)),
+    ]);
+    const review = page.getByRole("link", { name: /^Review responses for / }).first();
+    for (const href of students) {
+      await page.goto(href);
+      await expect(page.getByTestId(SEL_PHASE4_TEACHER.teacherStudentDetailBackLink)).toBeVisible();
+      if (await review.count()) break;
+    }
+    test.skip(!(await review.count()), "No demo student has a response.");
+    // The lesson can be in a closed section. The test follows the link of the page.
+    await page.goto((await review.getAttribute("href"))!);
+    await expect(page.getByTestId(SEL_PHASE4_TEACHER.teacherSubmissionReview).first()).toBeVisible({
+      timeout: 15_000,
+    });
   });
 
-  test("competency heatmap view renders for the teacher (FR5 heatmap)", async ({
-    teacherPage: page,
-  }) => {
-    // Strategy §5: "gradebook/heatmap drilldown, student detail,
-    // submission review, assignment". The /teacher/im3/competency page
-    // (CompetencyHeatmapClient) renders a heatmap; the section must
-    // expose a stable data-testid so the spec can assert presence
-    // without depending on aria-label alone (aria-label is fine for
-    // a11y; the spec needs a deterministic bridge to the assertion).
+  test("class mastery page shows the states without a score", async ({ teacherPage: page }) => {
     await page.goto("/teacher/im3/competency");
-    await page.waitForLoadState("networkidle");
-
-    await expect(
-      page.locator(`[data-testid="${SEL_PHASE4_TEACHER.teacherCompetencyHeatmap}"]`),
-    ).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole("heading", { name: "Class mastery", level: 1 })).toBeVisible({
+      timeout: 15_000,
+    });
+    await expect(page.locator("main").last()).not.toContainText(/\d+ ?%/);
   });
 });

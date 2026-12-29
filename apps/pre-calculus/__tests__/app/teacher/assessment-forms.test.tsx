@@ -71,10 +71,12 @@ it("lists only the scheduled quizzes and tests and keeps the items off the list"
   expect(screen.getAllByRole("heading", { name: /Quiz/ })).toHaveLength(4);
   expect(screen.getAllByRole("link", { name: /Retake for/ })).toHaveLength(17);
   expect(screen.getByText(/Review each draft before use/)).toBeVisible();
-  const guidance = screen.getByText("Timing and scoring").closest("details")!;
+  const guidance = screen.getByText("Timing and checking").closest("details")!;
   expect(guidance.open).toBe(false);
-  expect(guidance).toHaveTextContent("85%");
-  expect(guidance).toHaveTextContent("Record the two scores separately");
+  expect(guidance).toHaveTextContent("The test gives no grade");
+  expect(guidance).toHaveTextContent(
+    "Record each item as correct, partly correct or not correct yet",
+  );
   expect(guidance).toHaveTextContent("Check individual skills before you report mastery");
   const first = screen.getByRole("heading", { name: /^Block 1 ·/ }).closest("section")!;
   expect(first.closest("details")).toBeNull();
@@ -129,7 +131,7 @@ it.each(days.map((day, i) => [i + 1, ...day]))(
         const article = result.container.querySelector("article")!;
         expect(article.querySelector("h1")).toHaveTextContent("Unit " + unit);
         expect(article.querySelector("h1")).toHaveTextContent("Day " + day);
-        expect(article).toHaveTextContent(String(2 * (last - first + 1)) + " points");
+        expect(article).toHaveTextContent(String(last - first + 1) + " questions");
         const questions = article.querySelectorAll("ol > li");
         expect(questions).toHaveLength(last - first + 1);
         questions.forEach((li, i) => {
@@ -142,7 +144,7 @@ it.each(days.map((day, i) => [i + 1, ...day]))(
           );
           if (view === "key") {
             expect(li.textContent).toContain(item.solution);
-            expect(li.textContent).toContain(item.criteria);
+            expect(li.textContent).toContain(item.criteria.replace(/1 point for /gi, "Check for "));
             const topic = "Topic " + unit + "." + (first + i);
             expect(li.querySelector("p + p")?.textContent).toBe(topic);
             const key = "/teacher/assessments?standard=" + pair.followUp.row + "&view=key";

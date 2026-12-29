@@ -1,5 +1,6 @@
 "use client";
 
+import { outcomeText } from "@/lib/practice/outcome";
 import { useEffect, useId, useRef, useState } from "react";
 import { FieldVerdict } from "@/components/activities/lesson-1-1/FieldVerdict";
 
@@ -232,9 +233,7 @@ export function Topic18RationalSelfCheck({
           {feedback === "missing" && <p>Select an answer for each question.</p>}
           {checked &&
             (feedback.length > 0 ? (
-              <p>
-                {round.skills.length - feedback.length} of {round.skills.length} correct
-              </p>
+              <p>{outcomeText(round.skills.length - feedback.length, round.skills.length)}</p>
             ) : (
               <p>{returning ? "Your return answers are correct." : "Your answers are correct."}</p>
             ))}

@@ -115,7 +115,7 @@ export default async function TeacherDashboardPage({
         filter={filter}
         key={student.id + ":" + lesson.id}
         student={student}
-        reason={`Answer without a score in ${lesson.title}`}
+        reason={`Answer to review in ${lesson.title}`}
         target={`&reviewLesson=${lesson.id}#lesson-responses`}
       />
     ));

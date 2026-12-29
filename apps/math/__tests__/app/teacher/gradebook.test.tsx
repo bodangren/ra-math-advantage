@@ -328,7 +328,7 @@ describe("GradebookPage", () => {
     );
   });
 
-  it("shows progress and links to separate scores by standard", async () => {
+  it("shows progress and links to class mastery", async () => {
     const { fetchInternalQuery } = await import("@/lib/convex/server");
     vi.mocked(fetchInternalQuery).mockResolvedValue(createMockGradebookData());
     const { default: GradebookPage } = await import("@/app/teacher/gradebook/page");

@@ -79,16 +79,16 @@ describe("StudentCompetencyDetailGrid", () => {
 
     it("distinguishes recorded scores from evidence of full mastery", () => {
       render(<StudentCompetencyDetailGrid detail={createMockDetail()} />);
-      expect(screen.getByRole("columnheader", { name: "Recorded score" })).toBeVisible();
+      expect(screen.getByRole("columnheader", { name: "Recorded result" })).toBeVisible();
       expect(screen.getByText(/Check independent work for the full standard/)).toBeVisible();
     });
 
-    it("renders mastery percentages", () => {
+    it("shows each recorded result in words", () => {
       const detail = createMockDetail();
       render(<StudentCompetencyDetailGrid detail={detail} />);
 
-      expect(screen.getByText("95%")).toBeInTheDocument();
-      expect(screen.getByText("70%")).toBeInTheDocument();
+      expect(screen.getAllByRole("cell", { name: "Partly correct" })).toHaveLength(2);
+      expect(screen.queryByText(/%/)).toBeNull();
     });
 
     it("lists scored standards first and closes standards without scores", () => {
@@ -96,13 +96,13 @@ describe("StudentCompetencyDetailGrid", () => {
       detail.competencies.reverse();
       detail.competencies[1].masteryLevel = 0;
       render(<StudentCompetencyDetailGrid detail={detail} />);
-      expect(screen.getByText("0%")).toBeVisible();
+      expect(screen.getByText("Not correct yet")).toBeVisible();
       expect(screen.getByText("F-IF.7")).not.toBeVisible();
       expect(
         screen.getByText("A-APR.1").compareDocumentPosition(screen.getByText("F-IF.7")) &
           Node.DOCUMENT_POSITION_FOLLOWING,
       ).toBeTruthy();
-      fireEvent.click(screen.getByText(/Standards without scores/));
+      fireEvent.click(screen.getByText(/Standards without results/));
       expect(screen.getByText("F-IF.7")).toBeVisible();
       expect(screen.getByText("Graph functions")).toBeVisible();
       expect(screen.getByText("F-IF.7").closest("tr")).toHaveAttribute("id", "standard-std3");
@@ -119,23 +119,12 @@ describe("StudentCompetencyDetailGrid", () => {
     });
   });
 
-  describe("Color coding", () => {
-    it("applies correct background colors for mastery levels", () => {
-      const detail = createMockDetail();
-      render(<StudentCompetencyDetailGrid detail={detail} />);
-
-      expect(document.querySelectorAll(".bg-green-100").length).toBeGreaterThan(0);
-      expect(document.querySelectorAll(".bg-yellow-100").length).toBeGreaterThan(0);
-      expect(screen.getByText("F-IF.7")).not.toBeVisible();
-    });
-  });
-
   describe("Empty state", () => {
     it("shows no data message when competencies are empty", () => {
       const detail = createMockDetail({ competencies: [] });
       render(<StudentCompetencyDetailGrid detail={detail} />);
 
-      expect(screen.getByText("No scores yet.")).toBeVisible();
+      expect(screen.getByText("No results yet.")).toBeVisible();
       expect(screen.getByRole("link", { name: "Lesson progress" })).toHaveAttribute(
         "href",
         "/teacher/gradebook",
@@ -151,7 +140,7 @@ describe("StudentCompetencyDetailGrid", () => {
           filter={{ classId: "one", q: "Lee" }}
         />,
       );
-      expect(screen.getByText("No scores yet.")).toBeVisible();
+      expect(screen.getByText("No results yet.")).toBeVisible();
       expect(screen.getByRole("link", { name: "Lesson progress" })).toHaveAttribute(
         "href",
         "/teacher/gradebook?classId=one&q=Lee",
@@ -159,7 +148,7 @@ describe("StudentCompetencyDetailGrid", () => {
       expect(screen.queryByText("No linked Independent work on this page.")).toBeNull();
       expect(screen.getByLabelText("Common Core standard")).not.toBeVisible();
       expect(screen.getByText("F-IF.7", { selector: "div" })).not.toBeVisible();
-      fireEvent.click(screen.getByText(/Standards without scores/));
+      fireEvent.click(screen.getByText(/Standards without results/));
       expect(screen.getByText("F-IF.7", { selector: "div" })).toBeVisible();
       expect(screen.getByRole("link", { name: /Check standard F-IF.7/ })).toHaveAttribute(
         "href",
@@ -262,7 +251,7 @@ it.each([
     if (review === "polyEstimate")
       expect(advice).toHaveTextContent("nearest whole dollar per hour");
     expect(advice).toHaveTextContent(key);
-    expect(screen.getByText("1/2")).toBeVisible();
+    expect(screen.getByText("Result · Partly correct")).toBeVisible();
   },
 );
 
@@ -294,7 +283,7 @@ it("keeps the missed step with its original score and standard", () => {
   const { rerender } = render(<StudentCompetencyDetailGrid detail={detail} />);
   expect(screen.getByText(writtenReview.step)).toBeVisible();
   expect(screen.getByText(writtenReview.question)).toBeVisible();
-  expect(screen.getByText("7/8")).toBeVisible();
+  expect(screen.getByText("Result · Partly correct")).toBeVisible();
   fireEvent.click(screen.getByText("Export"));
   const rows = screen.getByLabelText("Common Core evidence text");
   const original = "2026-12-20T00:00:00.000Z\t1.1\t1\t1\t7\t8\tF-IF.C.7a\tcomponent\t0";
@@ -367,7 +356,7 @@ it("shows step progress without history or scores and clears it for another stud
     stepProgress: [{ title: "Check the constant", lesson: "1.5", example: 4, correct: 3 }],
   };
   const { rerender } = render(<StudentCompetencyDetailGrid detail={detail} />);
-  expect(screen.getByText("No scores yet.")).toBeVisible();
+  expect(screen.getByText("No results yet.")).toBeVisible();
   const progress = screen.getByRole("region", { name: "Progress on earlier steps" });
   expect(progress).toHaveTextContent("Lesson 1.5 · Example 4");
   expect(progress).toHaveTextContent("Practice goal met");
@@ -440,8 +429,8 @@ it("shows dated evidence even without a whole-standard score and filters by stra
   expect(
     screen.getByText("19 Dec 2026, 08:00:00 Beijing time", { selector: "time" }),
   ).toBeVisible();
-  expect(screen.getByText("6/7")).toBeVisible();
-  expect(screen.getByText("No scores yet.")).toBeVisible();
+  expect(screen.getByText("Result · Partly correct")).toBeVisible();
+  expect(screen.getByText("No results yet.")).toBeVisible();
   expect(screen.getByText(/IM2 Lesson 12.5/)).toBeVisible();
   expect(screen.getByText(/Find c so that x² − 10x \+ c/)).toBeVisible();
   expect(screen.getByText(/A-REI.B.4b · Component/)).toBeVisible();
@@ -684,7 +673,7 @@ it("shows private earlier checks only for the selected standard and keeps IM3 ev
   expect(review).toHaveAttribute("target", "_blank");
   expect(review).toHaveAttribute("rel", "noopener noreferrer");
   expect(screen.getByText(/private teacher.*whole standard/i)).toBeVisible();
-  expect(screen.getByText("7/8")).toBeVisible();
+  expect(screen.getByText("Result · Partly correct")).toBeVisible();
   expect(screen.getByLabelText("Common Core evidence text")).toHaveValue(
     "2026-12-01T00:00:00.000Z\t1.1\t1\t1\t7\t8\tF-IF.C.7a\tdirect\t0",
   );
@@ -730,8 +719,8 @@ it("separates component work, new tasks and repeated scores and clears a previou
   expect(screen.getByText(/17 Dec 2026 to 21 Dec 2026/)).toBeVisible();
   expect(screen.queryByText("Another skill")).toBeNull();
   expect(screen.queryByText(/F-IF.B.4 · Component/)).toBeNull();
-  expect(screen.getByText("8/8")).toBeVisible();
-  expect(screen.getAllByText("7/8")).toHaveLength(2);
+  expect(screen.getByText("Result · Correct")).toBeVisible();
+  expect(screen.getAllByText("Result · Partly correct")).toHaveLength(2);
   const evidence = screen.getByLabelText<HTMLTextAreaElement>("Common Core evidence text");
   expect(evidence.value.split("\n")).toHaveLength(3);
   expect(evidence.value).not.toContain("F-IF");

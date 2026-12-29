@@ -626,7 +626,7 @@ describe("PracticeCardRenderer", () => {
         const retry = await screen.findByRole("button", { name: "Retry" });
         expect(screen.queryByRole("status", { name: "Answer check" })).toBeNull();
         fireEvent.click(retry);
-        expect(await screen.findByText("Not correct.")).toBeVisible();
+        expect(await screen.findByText("Partly correct")).toBeVisible();
         expect(screen.queryByRole("alert")).toBeNull();
         expect(screen.getByRole("status", { name: "Answer check" })).toHaveTextContent(/= -6$/);
         expect(screen.queryByRole("button", { name: "Submit" })).toBeNull();

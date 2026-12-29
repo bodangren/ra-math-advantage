@@ -10,7 +10,7 @@ import {
 } from "@math-platform/practice-core/contract";
 
 export const LESSON_ANSWER_CHANGED =
-  "A newer answer is saved. This response was not saved. Reload the lesson to see the latest score.";
+  "A newer answer is saved. This response was not saved. Reload the lesson to see the latest result.";
 export const LESSON_PRACTICE_CHANGED =
   "This exercise does not match the answer key. Ask your teacher to check the lesson.";
 export const LESSON_SIGN_IN_REQUIRED = "Sign in with the same account.";

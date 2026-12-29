@@ -83,7 +83,9 @@ it.each([unit2, unit3])(
         for (const p of t.parts) {
           expect(sheet.textContent?.includes(p.prompt)).toBe(t.unit === unit);
           expect(sheet.textContent?.includes(p.solution)).toBe(t.unit === unit && view === "key");
-          expect(sheet.textContent?.includes(p.criteria)).toBe(t.unit === unit && view === "key");
+          expect(
+            sheet.textContent?.includes(p.criteria.replace(/1 point for /gi, "Check for ")),
+          ).toBe(t.unit === unit && view === "key");
         }
       }
       unmount();

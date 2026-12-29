@@ -1,5 +1,6 @@
 "use client";
 
+import { outcomeText } from "@/lib/practice/outcome";
 import {
   ConfirmInstruction,
   InstructionTime,
@@ -85,7 +86,7 @@ export function Im3GraphExposureForm({ candidates }: { candidates: Im3GraphExpos
             Submission status:{" "}
             {selected.score === null || selected.maxScore === null
               ? "Worked example reviewed"
-              : `${selected.score}/${selected.maxScore}`}
+              : outcomeText(selected.score, selected.maxScore)}
           </p>
           <p className="text-sm text-muted-foreground">
             Confirm only if you taught this skill to the selected student. This action does not

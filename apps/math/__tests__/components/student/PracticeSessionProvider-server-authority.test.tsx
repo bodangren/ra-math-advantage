@@ -978,7 +978,7 @@ describe("PracticeSessionProvider server authority", () => {
     fireEvent.click(screen.getByTestId("server-authority-submit"));
 
     await waitFor(() =>
-      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Not correct."),
+      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Not correct yet"),
     );
     expect(mockSubmitIm3PilotActivity).toHaveBeenCalledOnce();
     expect(mockSubmitActivity).not.toHaveBeenCalled();
@@ -1002,7 +1002,7 @@ describe("PracticeSessionProvider server authority", () => {
     fireEvent.click(screen.getByTestId("server-authority-submit"));
 
     await waitFor(() => {
-      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct!");
+      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct");
     });
     expect(mockSubmitIm3PilotActivity).toHaveBeenCalledOnce();
     expect(mockSubmitActivity).not.toHaveBeenCalled();
@@ -1042,7 +1042,7 @@ describe("PracticeSessionProvider server authority", () => {
     fireEvent.click(screen.getByTestId("server-authority-submit"));
 
     await waitFor(() => {
-      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct!");
+      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct");
     });
     expect(mockSubmitIm3PilotActivity).toHaveBeenCalledOnce();
     expect(mockSubmitActivity).not.toHaveBeenCalled();
@@ -1161,7 +1161,7 @@ describe("PracticeSessionProvider server authority", () => {
     fireEvent.click(screen.getByTestId("server-authority-submit"));
 
     await waitFor(() => {
-      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct!");
+      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct");
     });
     expect(mockSubmitIm3PilotActivity).toHaveBeenCalledOnce();
     expect(mockSubmitActivity).not.toHaveBeenCalled();
@@ -1318,7 +1318,7 @@ describe("PracticeSessionProvider server authority", () => {
       fireEvent.click(screen.getByTestId("server-authority-submit"));
 
       await waitFor(() => {
-        expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct!");
+        expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct");
       });
       expect(mockSubmitIm3PilotActivity).toHaveBeenCalledOnce();
       expect(mockSubmitActivity).not.toHaveBeenCalled();
@@ -1363,7 +1363,7 @@ describe("PracticeSessionProvider server authority", () => {
       fireEvent.click(screen.getByTestId("server-authority-submit"));
 
       await waitFor(() => {
-        expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct!");
+        expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct");
       });
       expect(mockSubmitIm3PilotActivity).toHaveBeenCalledOnce();
       expect(mockSubmitActivity).not.toHaveBeenCalled();
@@ -1431,7 +1431,7 @@ describe("PracticeSessionProvider server authority", () => {
     fireEvent.click(screen.getByTestId("server-authority-submit"));
 
     await waitFor(() => {
-      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct!");
+      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct");
     });
     expect(mockSubmitIm3PilotActivity).toHaveBeenCalledOnce();
     expect(mockSubmitActivity).not.toHaveBeenCalled();
@@ -1527,7 +1527,7 @@ describe("PracticeSessionProvider server authority", () => {
     fireEvent.click(screen.getByTestId("server-authority-submit"));
 
     await waitFor(() => {
-      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct!");
+      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct");
     });
     expect(mockSubmitIm3PilotActivity).toHaveBeenCalledOnce();
     expect(mockSubmitActivity).not.toHaveBeenCalled();
@@ -1619,7 +1619,7 @@ describe("PracticeSessionProvider server authority", () => {
     fireEvent.click(screen.getByTestId("server-authority-submit"));
 
     await waitFor(() => {
-      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct!");
+      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct");
     });
     expect(mockSubmitIm3PilotActivity).toHaveBeenCalledOnce();
     expect(mockSubmitActivity).not.toHaveBeenCalled();
@@ -1711,7 +1711,7 @@ describe("PracticeSessionProvider server authority", () => {
     fireEvent.click(screen.getByTestId("server-authority-submit"));
 
     await waitFor(() => {
-      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct!");
+      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct");
     });
     expect(mockSubmitIm3PilotActivity).toHaveBeenCalledOnce();
     expect(mockSubmitActivity).not.toHaveBeenCalled();
@@ -1904,7 +1904,7 @@ describe("PracticeSessionProvider server authority", () => {
     fireEvent.click(screen.getByTestId("server-authority-submit"));
 
     await waitFor(() => {
-      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct!");
+      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct");
     });
     expect(mockSubmitIm3PilotActivity).toHaveBeenCalledOnce();
     expect(mockSubmitActivity).not.toHaveBeenCalled();
@@ -1976,7 +1976,7 @@ describe("PracticeSessionProvider server authority", () => {
     fireEvent.click(screen.getByTestId("server-authority-submit"));
 
     await waitFor(() => {
-      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct!");
+      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct");
     });
     expect(mockSubmitIm3PilotActivity).toHaveBeenCalledOnce();
     expect(mockSubmitActivity).not.toHaveBeenCalled();
@@ -2047,7 +2047,7 @@ describe("PracticeSessionProvider server authority", () => {
     fireEvent.click(screen.getByTestId("server-authority-submit"));
 
     const feedback = await screen.findByTestId("submission-feedback");
-    expect(feedback).toHaveTextContent("Correct!");
+    expect(feedback).toHaveTextContent("Correct");
     expect(mockSubmitIm3PilotActivity).toHaveBeenCalledOnce();
     expect(mockSubmitActivity).not.toHaveBeenCalled();
     expect(mockSubmitIm3PilotActivity.mock.calls[0]?.[0]).toEqual(
@@ -2119,7 +2119,7 @@ describe("PracticeSessionProvider server authority", () => {
     fireEvent.click(screen.getByTestId("server-authority-submit"));
 
     const feedback = await screen.findByTestId("submission-feedback");
-    expect(feedback).toHaveTextContent("Correct!");
+    expect(feedback).toHaveTextContent("Correct");
     expect(mockSubmitIm3PilotActivity).toHaveBeenCalledOnce();
     expect(mockSubmitActivity).not.toHaveBeenCalled();
     expect(mockSubmitIm3PilotActivity.mock.calls[0]?.[0]).toEqual(
@@ -2191,7 +2191,7 @@ describe("PracticeSessionProvider server authority", () => {
     fireEvent.click(screen.getByTestId("server-authority-submit"));
 
     await waitFor(() => {
-      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct!");
+      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct");
     });
     expect(mockSubmitIm3PilotActivity).toHaveBeenCalledOnce();
     expect(mockSubmitActivity).not.toHaveBeenCalled();
@@ -2274,7 +2274,7 @@ describe("PracticeSessionProvider server authority", () => {
     fireEvent.click(screen.getByTestId("server-authority-submit"));
 
     await waitFor(() => {
-      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct!");
+      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct");
     });
     expect(mockSubmitIm3PilotActivity).toHaveBeenCalledOnce();
     expect(mockSubmitActivity).not.toHaveBeenCalled();
@@ -2440,7 +2440,7 @@ describe("PracticeSessionProvider server authority", () => {
     fireEvent.click(screen.getByTestId("server-authority-submit"));
 
     await waitFor(() => {
-      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct!");
+      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct");
     });
     expect(mockSubmitIm3PilotActivity).toHaveBeenCalledOnce();
     expect(mockSubmitActivity).not.toHaveBeenCalled();
@@ -2485,7 +2485,7 @@ describe("PracticeSessionProvider server authority", () => {
     fireEvent.click(screen.getByTestId("server-authority-submit"));
 
     await waitFor(() => {
-      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct!");
+      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct");
     });
     expect(mockSubmitIm3PilotActivity).toHaveBeenCalledOnce();
     expect(mockSubmitActivity).not.toHaveBeenCalled();

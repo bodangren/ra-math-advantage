@@ -302,7 +302,7 @@ it("connects the actual Worked, teacher confirmation, Guided, and Independent se
       screen.getByRole("heading", { name: `Saved ${mode} attempt` }).closest("section")!,
     );
     expect(result.getByText(`Attempt ${ordinal}`)).toBeInTheDocument();
-    expect(result.getByText(/^Score: /)).toBeVisible();
+    expect(result.getByText(/^(Correct|Partly correct|Not correct yet)\./)).toBeVisible();
     expect(result.queryByText(/evidence|receipt|retry progress update/i)).toBeNull();
   }
 

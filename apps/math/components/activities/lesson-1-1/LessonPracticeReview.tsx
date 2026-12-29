@@ -287,7 +287,7 @@ export function LessonPracticeReview({
       ) : (
         <>
           <p className="text-sm text-muted-foreground">
-            Extra practice does not change your score.
+            Extra practice does not change your saved result.
           </p>
           <h3 className="font-semibold" aria-live="polite">
             {stage === "done" ? retry.feedback : task.title}

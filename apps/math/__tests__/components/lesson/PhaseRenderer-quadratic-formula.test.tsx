@@ -190,7 +190,8 @@ describe("PhaseRenderer selected quadratic-formula mode", () => {
       />,
     );
     expect(screen.getByText("selected = 0")).toBeInTheDocument();
-    expect(screen.queryByText(/Correct/)).toBeNull();
+    expect(screen.getByText("Result · Correct")).toBeVisible();
+    expect(screen.queryByText(/^Correct/)).toBeNull();
     rerender(
       <PhaseRenderer
         phaseType="independent_practice"
@@ -209,7 +210,7 @@ describe("PhaseRenderer selected quadratic-formula mode", () => {
     expect(screen.getByText("Discriminant")).toBeVisible();
     expect(screen.getByText("First root")).toBeVisible();
     expect(screen.getByText("Second root")).toBeVisible();
-    expect(screen.getAllByText("Correct (1 / 1)")).toHaveLength(2);
+    expect(screen.getAllByText("Correct")).toHaveLength(2);
     expect(screen.getByText("Correct. A repeated root needs only one answer.")).toBeVisible();
     expect(screen.queryByText(/x1:|x2:|discriminant:|0 \/ 0/)).toBeNull();
   });
@@ -419,14 +420,14 @@ describe("PhaseRenderer selected quadratic-formula mode", () => {
     expect(screen.queryByText(/x1:|x2:|discriminant:/)).toBeNull();
     expect(strictSubmit).toHaveBeenCalledTimes(1);
     await user.click(screen.getByRole("button", { name: "Try submit again" }));
-    await screen.findByText("Score: 3 / 3");
+    await screen.findByText("Result · Correct");
     expect(strictSubmit).toHaveBeenCalledTimes(2);
     expect(strictSubmit.mock.calls[1][0]).toBe(original);
     expect(screen.getByRole("button", { name: "Mark Complete" })).toBeEnabled();
 
     await openReflection();
     await openPractice();
-    expect(await screen.findByText("Score: 3 / 3")).toBeInTheDocument();
+    expect(await screen.findByText("Result · Correct")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Submit answer" })).not.toBeInTheDocument();
     expect(strictSubmit).toHaveBeenCalledTimes(2);
   });

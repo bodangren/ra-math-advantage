@@ -343,7 +343,7 @@ describe("PrecalculusTopic16EquationEndBehaviorPracticePilot", () => {
       PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_GUIDED_ACTIVITY_ID,
       1,
       NODE_NOT_ENABLED_EVIDENCE,
-      "Saved. This score does not count toward mastery.",
+      "Saved. This work does not count toward mastery.",
     ],
     [
       "Guided awaiting reason",
@@ -374,7 +374,7 @@ describe("PrecalculusTopic16EquationEndBehaviorPracticePilot", () => {
       fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
       await waitFor(() => expect(screen.getByText(expectedMessage, { exact: true })).toBeTruthy());
-      expect(screen.getByText("Score: 11 of 12", { exact: true })).toBeTruthy();
+      expect(screen.getByText(/^Partly correct\./)).toBeTruthy();
       expect(screen.getByText("Partly correct.", { exact: true })).toBeTruthy();
       expect(fetchMock).toHaveBeenCalledTimes(2);
       expectEnvelope(fetchMock.mock.calls[0] as unknown[], activityId, mode, answers);
@@ -394,8 +394,8 @@ describe("PrecalculusTopic16EquationEndBehaviorPracticePilot", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
     await waitFor(() => expect(screen.getByText(SUCCESS_MESSAGE, { exact: true })).toBeTruthy());
-    expect(screen.getByText("Score: 0 of 12", { exact: true })).toBeTruthy();
-    expect(screen.getByText("Not correct.", { exact: true })).toBeTruthy();
+    expect(screen.getByText(/^Not correct yet\./)).toBeTruthy();
+    expect(screen.getByText("Not correct yet.", { exact: true })).toBeTruthy();
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expectEvidenceCall(fetchMock.mock.calls[1] as unknown[], ZERO_RESULT.submissionId);
     expectNoOpaqueSubmissionId(ZERO_RESULT.submissionId);
@@ -450,7 +450,7 @@ describe("PrecalculusTopic16EquationEndBehaviorPracticePilot", () => {
     fireEvent.click(screen.getByRole("button", { name: "Retry save" }));
     await waitFor(() =>
       expect(
-        screen.getByText("Saved. This score does not count toward mastery.", { exact: true }),
+        screen.getByText("Saved. This work does not count toward mastery.", { exact: true }),
       ).toBeTruthy(),
     );
     const secondCall = fetchMock.mock.calls[1] as unknown[];
@@ -473,7 +473,7 @@ describe("PrecalculusTopic16EquationEndBehaviorPracticePilot", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
     await waitFor(() => expect(screen.getByText(MASTERY_MESSAGE, { exact: true })).toBeTruthy());
-    expect(screen.getByText("Score: 11 of 12", { exact: true })).toBeTruthy();
+    expect(screen.getByText(/^Partly correct\./)).toBeTruthy();
     expect(screen.getByText("Partly correct.", { exact: true })).toBeTruthy();
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expectEvidenceCall(fetchMock.mock.calls[1] as unknown[], SERVER_RESULT.submissionId);
@@ -493,7 +493,7 @@ describe("PrecalculusTopic16EquationEndBehaviorPracticePilot", () => {
     const alert = await screen.findByRole("alert");
     expect(alert).toHaveTextContent("Your work is saved. We could not confirm your progress.");
     expect(alert.textContent).not.toContain("private evidence detail");
-    expect(screen.getByText("Score: 11 of 12", { exact: true })).toBeTruthy();
+    expect(screen.getByText(/^Partly correct\./)).toBeTruthy();
     expect(screen.getByText("Partly correct.", { exact: true })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Retry progress update" })).toBeEnabled();
     expectEvidenceCall(fetchMock.mock.calls[1] as unknown[], SERVER_RESULT.submissionId);
@@ -550,7 +550,7 @@ describe("PrecalculusTopic16EquationEndBehaviorPracticePilot", () => {
       const alert = await screen.findByRole("alert");
       expect(alert).toHaveTextContent("Your work is saved. We could not confirm your progress.");
       expect(alert.textContent).not.toContain("private evidence detail");
-      expect(screen.getByText("Score: 11 of 12", { exact: true })).toBeTruthy();
+      expect(screen.getByText(/^Partly correct\./)).toBeTruthy();
       expect(screen.getByText("Partly correct.", { exact: true })).toBeTruthy();
       expect(screen.getByRole("button", { name: "Retry progress update" })).toBeEnabled();
       expect(fetchMock).toHaveBeenCalledTimes(2);
@@ -634,7 +634,7 @@ describe("PrecalculusTopic16EquationEndBehaviorPracticePilot", () => {
     const alert = await screen.findByRole("alert");
     expect(alert).toHaveTextContent("Your work is saved. We could not confirm your progress.");
     expect(alert.textContent).not.toContain("private");
-    expect(screen.getByText("Score: 11 of 12", { exact: true })).toBeTruthy();
+    expect(screen.getByText(/^Partly correct\./)).toBeTruthy();
     expect(screen.getByText("Partly correct.", { exact: true })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Retry progress update" })).toBeEnabled();
     expect(fetchMock).toHaveBeenCalledTimes(2);

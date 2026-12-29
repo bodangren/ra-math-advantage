@@ -94,7 +94,7 @@ export function StudentReview({
           <h3 className="font-semibold">Step answers · Attempt {share.attempt}</h3>
           <p>
             Only you can see an answer until you share it with your teacher. Sharing does not change
-            your score.
+            your saved result.
           </p>
           {steps.map((check) => (
             <div key={check.step} className="mt-3 space-y-1 border-t pt-3">

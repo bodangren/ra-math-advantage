@@ -347,7 +347,7 @@ it("offers a saved check only after a missed default retry and keeps the lesson 
   expect(link.getAttribute("rel")).toBe("noopener noreferrer");
   expect(
     screen.getByText(
-      "Your teacher can see the saved answers. This check does not change your grade or mastery. Return to this tab to continue.",
+      "Your teacher can see the saved answers. This check does not change your mastery. Return to this tab to continue.",
     ),
   ).toBeTruthy();
   expect(screen.getByRole("button", { name: "Try the question again" })).toBeTruthy();

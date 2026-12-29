@@ -131,7 +131,7 @@ export async function POST(request: Request) {
       requestData.action === "recordTopic11Exposure" ||
       requestData.action === "recordPracticeExposure"
         ? "Could not complete this action. Check the selected class, student, and lesson."
-        : "Could not save the grade. Check the score and response.";
+        : "Could not save the review. Check the result and the feedback.";
     return NextResponse.json({ error }, { status: 400 });
   }
 }

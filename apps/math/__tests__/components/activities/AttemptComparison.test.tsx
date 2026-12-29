@@ -45,8 +45,8 @@ function compare(first: typeof answers, current: typeof answers) {
 
 it("explains why the same outputs and points earn credit after correcting one input", () => {
   compare({ ...answers, inputs: ["1", "2", "3", "4", "6"] }, answers);
-  expect(screen.getByRole("columnheader", { name: "Attempt 1 · 5/8" })).toBeVisible();
-  expect(screen.getByRole("columnheader", { name: "Attempt 2 · 8/8" })).toBeVisible();
+  expect(screen.getByRole("columnheader", { name: "Attempt 1 · Partly correct" })).toBeVisible();
+  expect(screen.getByRole("columnheader", { name: "Attempt 2 · Correct" })).toBeVisible();
   expect(screen.getByRole("row", { name: /^inputs Not correct .* Correct / })).toBeVisible();
   for (const part of ["table", "plot"] as const) {
     const value = JSON.stringify(answers[part]);

@@ -1,5 +1,6 @@
 "use client";
 
+import { outcomeText } from "@/lib/practice/outcome";
 import { SemiLogGraph, WaveGraph } from "@math-platform/app-shell/components";
 import Link from "next/link";
 import { SegmentGraph } from "../course/SegmentGraph";
@@ -97,7 +98,7 @@ function ShareSteps({
     <div className="mt-3 space-y-2">
       <p>
         Teachers who can view this attempt will see the answers above if you share them. Sharing
-        saves these answers with attempt {data.attempt}. It does not change your score.
+        saves these answers with attempt {data.attempt}. It does not change your saved result.
       </p>
       <button
         type="button"
@@ -314,7 +315,7 @@ export function TransferPractice({
         setResult(saved);
       }
     } catch {
-      setError("The server did not confirm your score. Submit the same answers again.");
+      setError("The server did not confirm your result. Submit the same answers again.");
     } finally {
       finish();
     }
@@ -322,8 +323,8 @@ export function TransferPractice({
   return (
     <section className="mt-5 space-y-4">
       <p>
-        This score is not a grade. Your teacher can see your submitted answers. Your answers are
-        evidence for your objectives. A question counts as correct only if all parts are correct.
+        Your teacher can see your submitted answers. Your answers are evidence for your objectives.
+        A question counts as correct only if all parts are correct.
       </p>
       {completed && (
         <p id="skill-check" tabIndex={-1}>
@@ -338,7 +339,7 @@ export function TransferPractice({
         <section className="rounded-lg border p-4 space-y-3">
           <div role="status" ref={status} tabIndex={-1}>
             <h2>
-              {result ? "Result" : "Previous result"} · {latest.score}/{latest.maxScore}
+              {result ? "Result" : "Previous result"} · {outcomeText(latest.score, latest.maxScore)}
             </h2>
             {!latest.review && <p className="whitespace-pre-line">{latest.feedback}</p>}
           </div>
@@ -370,7 +371,7 @@ export function TransferPractice({
               <p>
                 Open a check for a part you missed. If you can do that step, try the new problem.{" "}
                 {!completed && "Only you can see these step answers unless you share them. "}
-                These checks do not change your score.
+                These checks do not change your saved result.
               </p>
               {latest.sharedSteps?.map((step) => (
                 <details

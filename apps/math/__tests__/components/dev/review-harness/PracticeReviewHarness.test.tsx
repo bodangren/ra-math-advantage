@@ -24,7 +24,7 @@ describe("PracticeReviewHarness", () => {
       fireEvent.click(correctButton);
 
       expect(screen.getByText("Attempt #1")).toBeInTheDocument();
-      expect(screen.getByText("Score: 100%")).toBeInTheDocument();
+      expect(screen.getByText("Correct")).toBeInTheDocument();
     });
 
     it("adds incorrect attempt to submission history", () => {
@@ -34,7 +34,7 @@ describe("PracticeReviewHarness", () => {
       fireEvent.click(incorrectButton);
 
       expect(screen.getByText("Attempt #1")).toBeInTheDocument();
-      expect(screen.getByText("Score: 0%")).toBeInTheDocument();
+      expect(screen.getByText("Not correct yet")).toBeInTheDocument();
     });
 
     it("calls onCorrectAttempt callback", () => {

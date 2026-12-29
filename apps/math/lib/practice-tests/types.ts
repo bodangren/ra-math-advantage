@@ -41,7 +41,6 @@ export type PracticeTestPhaseContent = {
   };
   closing: {
     heading: string;
-    scoreLabel: string;
     perLessonBreakdownLabel: string;
     retryButton: string;
     backToModulesButton: string;

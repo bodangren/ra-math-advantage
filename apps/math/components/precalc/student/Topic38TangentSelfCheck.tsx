@@ -1,5 +1,6 @@
 "use client";
 
+import { outcomeText } from "@/lib/practice/outcome";
 import { useEffect, useRef, useState } from "react";
 import { FieldVerdict } from "@/components/activities/lesson-1-1/FieldVerdict";
 
@@ -223,9 +224,7 @@ export function Topic38TangentSelfCheck({ lessonAnchor }: { lessonAnchor: string
           {feedback === "missing" && <p>Select an answer for each question.</p>}
           {checked &&
             (feedback.length > 0 ? (
-              <p>
-                {round.steps.length - feedback.length} of {round.steps.length} correct
-              </p>
+              <p>{outcomeText(round.steps.length - feedback.length, round.steps.length)}</p>
             ) : (
               <p>{successMessage(round.steps)}</p>
             ))}

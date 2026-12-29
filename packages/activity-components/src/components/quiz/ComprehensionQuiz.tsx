@@ -136,8 +136,10 @@ export function ComprehensionQuiz({
     const score = questions.length > 0 ? Math.round((correctCount / questions.length) * 100) : 0;
     const feedback =
       correctCount === questions.length
-        ? `Correct! All ${questions.length} answers are right (${score}%).`
-        : `Incorrect — ${correctCount} of ${questions.length} correct (${score}%).`;
+        ? "Correct. All your answers are right."
+        : correctCount > 0
+          ? "Partly correct. Check the marked questions."
+          : "Not correct yet. Check the marked questions.";
     if (practiceOnly) {
       setSubmitFeedback(feedback);
       return;

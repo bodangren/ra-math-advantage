@@ -281,7 +281,7 @@ export function CourseCheckpoint({
         </a>
       )}
       <p className="text-sm text-muted-foreground">
-        The lesson saves each answer. Review questions do not change the original score.
+        The lesson saves each answer. Review questions do not change your saved answers.
       </p>
     </section>
   );

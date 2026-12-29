@@ -1,6 +1,10 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+/** The stored criteria give points. The app reports mastery, so the key lists checks. */
+const checks = (criteria: string) =>
+  criteria.replace(/\b(?:\d+|one|two) points? for /gi, "Check for ");
+
 export type AssessmentParams = { block?: string; form?: string; view?: string };
 type Task = {
   prompt: string;
@@ -32,14 +36,14 @@ export function renderAssessmentForms(
         <p>Review each draft before use. Keep retakes and keys private.</p>
         <details>
           <summary className="cursor-pointer py-2.5 font-semibold underline">
-            Timing and scoring
+            Timing and checking
           </summary>
           <div className="space-y-2 pb-2">
             <p>Check the questions and the time limit. Each item samples one lesson.</p>
             <p>{timing}</p>
             <p>
-              Give the test in class. Record the two scores separately. Limit the retake grade to
-              85%. Check individual skills before you report mastery.
+              Give the test in class. Record each item as correct, partly correct or not correct
+              yet. The test gives no grade. Check individual skills before you report mastery.
             </p>
           </div>
         </details>
@@ -57,7 +61,7 @@ export function renderAssessmentForms(
               </h2>
               <p>
                 {!day.label && <>Day {day.number} · </>}
-                {day.sourceLessons.length} questions · {day.sourceLessons.length * 2} points
+                {day.sourceLessons.length} questions
               </p>
               <div className="flex flex-wrap gap-x-5">
                 <Link
@@ -103,7 +107,7 @@ export function renderAssessmentForms(
       <nav className="print:hidden flex flex-wrap gap-5 underline" aria-label="Assessment copies">
         <Link href={assessments}>Tests and retakes</Link>
         <Link href={path + (key ? "" : "&view=key")}>
-          {key ? "Open questions" : "Open scoring guide"}
+          {key ? "Open questions" : "Open teacher key"}
         </Link>
       </nav>
       <p className="print:hidden">
@@ -119,27 +123,23 @@ export function renderAssessmentForms(
         {form === "initial" ? (day.label ? "Initial form" : "Initial test") : "Retake"}
       </h1>
       <p className="font-semibold">
-        {key ? "Teacher key" : "Student copy"} · {2 * day.sourceLessons.length} points
+        {key ? "Teacher key" : "Student copy"} · {day.sourceLessons.length} questions
       </p>
       {key ? (
         <p>
-          <span className="hidden print:inline">Draft. Review this key before scoring. </span>
-          Give up to two points per item. Accept equivalent work that meets the criteria. Record
-          both raw scores. Limit the retake grade to 85%.
+          <span className="hidden print:inline">Draft. Review this key before you use it. </span>
+          An item is correct if the work meets both checks. Accept equivalent work. Record each item
+          as correct, partly correct or not correct yet.
           {followUp === "checkpoint" && (
             <span className="block">
               Use a check only if it tests the missed step. Ask the student to explain the answer.
-              Keep the test score separate.
             </span>
           )}
         </p>
       ) : (
         <>
           <p>Name ________________________ &nbsp; Date ____________</p>
-          <p>
-            Work on separate paper. Number each answer. Show your reasoning and include units. Each
-            question is worth two points.
-          </p>
+          <p>Work on separate paper. Number each answer. Show your reasoning and include units.</p>
         </>
       )}
       <p>Use graph paper and a ruler for graphs. {materials(day.assessmentModules)}</p>
@@ -166,10 +166,10 @@ export function renderAssessmentForms(
                         {items[slug].objective && " · Objective " + items[slug].objective}
                       </p>
                       <p>{task.solution}</p>
-                      <p>{task.criteria}</p>
+                      <p>{checks(task.criteria)}</p>
                       {task.check && (
                         <div className="space-y-1 border-l-2 pl-3">
-                          <p className="font-semibold">Check separately · No extra points</p>
+                          <p className="font-semibold">Check separately</p>
                           <p>
                             <strong>Check the earlier step</strong> · {task.check.earlier}
                           </p>

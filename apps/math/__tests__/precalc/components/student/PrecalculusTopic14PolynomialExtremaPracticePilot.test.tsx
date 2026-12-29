@@ -183,7 +183,7 @@ describe("PrecalculusTopic14PolynomialExtremaPracticePilot", () => {
     expect(submit).toBeEnabled();
     fireEvent.click(submit);
 
-    await waitFor(() => expect(screen.getByText("Score: 3 of 3")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/^Correct\./)).toBeTruthy());
     expect(screen.getByRole("status")).toHaveTextContent("Correct.");
     expect(screen.getByRole("status")).toHaveTextContent("Saved. We updated your progress.");
     expect(fetchMock).toHaveBeenCalledTimes(2);
@@ -243,7 +243,7 @@ describe("PrecalculusTopic14PolynomialExtremaPracticePilot", () => {
     fillAnswers({ relative_minimum_x: "2", relative_maximum_x: "5", absolute_minimum_x: "bad" });
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
-    await waitFor(() => expect(screen.getByText("Score: 0 of 3")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/^Not correct yet\./)).toBeTruthy());
     expect(screen.getByRole("status")).toHaveTextContent(
       "Saved. Complete this skill with your teacher before it can count toward mastery.",
     );
@@ -282,7 +282,7 @@ describe("PrecalculusTopic14PolynomialExtremaPracticePilot", () => {
     const firstKey = new Headers((firstCall[1] as RequestInit).headers).get("Idempotency-Key");
 
     fireEvent.click(screen.getByRole("button", { name: "Retry save" }));
-    await waitFor(() => expect(screen.getByText("Score: 2 of 3")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/^Partly correct\./)).toBeTruthy());
     const secondCall = fetchMock.mock.calls[1] as unknown[];
     expect((secondCall[1] as RequestInit).body).toBe(firstBody);
     expect(new Headers((secondCall[1] as RequestInit).headers).get("Idempotency-Key")).toBe(
@@ -400,7 +400,7 @@ describe("PrecalculusTopic14PolynomialExtremaPracticePilot", () => {
     fillAnswers();
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
     await screen.findByRole("button", { name: "Retry progress update" });
-    expect(screen.getByText("Score: 3 of 3")).toBeTruthy();
+    expect(screen.getByText("Correct")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Saved."));
     expect(fetchMock).toHaveBeenCalledTimes(3);

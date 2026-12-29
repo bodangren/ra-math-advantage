@@ -85,7 +85,7 @@ export default async function GradebookPage({ searchParams }: PageProps) {
           <h1 className="text-3xl font-display font-bold text-foreground">Lesson progress</h1>
           <p className="text-sm text-muted-foreground">
             Each lesson has several phases. Completed means that the student finished each phase. It
-            does not mean that each answer is correct. Select a status to review answers and scores.
+            does not mean that each answer is correct. Select a status to review the answers.
           </p>
           <Link
             href={rosterHref(coursePath("teacher", course.courseKey, "competency"), filter)}
@@ -97,7 +97,7 @@ export default async function GradebookPage({ searchParams }: PageProps) {
             <p className="text-sm">
               For reflections and skill checks, open the{" "}
               <Link href={apGradebook} className="text-primary underline">
-                AP Precalculus gradebook
+                AP Precalculus student responses
               </Link>
               .
             </p>

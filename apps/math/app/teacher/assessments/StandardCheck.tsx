@@ -43,7 +43,7 @@ export function StandardList() {
           <p>
             Check a new problem without help before you decide on mastery. Record the date and any
             help separately. Enter each decision in the Common Core review. These checks do not
-            change grades or placement.
+            change placement.
           </p>
         </details>
         <a href="#method-checks" className="block py-2 underline">
@@ -120,7 +120,7 @@ export function StandardList() {
         className="mx-auto max-w-4xl space-y-5 px-6 pb-12 [overflow-wrap:anywhere]"
       >
         <h2 className="font-display text-3xl">Exercise checks</h2>
-        <p>Use a separate check for the missing step. Keep the original grade.</p>
+        <p>Use a separate check for the missing step. Keep the original work.</p>
         <details>
           <summary className="cursor-pointer py-2.5 font-semibold underline">
             What counts as evidence

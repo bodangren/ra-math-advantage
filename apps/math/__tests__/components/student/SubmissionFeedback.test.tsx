@@ -9,7 +9,7 @@ describe("SubmissionFeedback", () => {
     const feedback = screen.getByTestId("submission-feedback");
     expect(feedback).toBeInTheDocument();
     expect(feedback).toHaveAttribute("role", "status");
-    expect(feedback).toHaveTextContent("Correct!");
+    expect(feedback).toHaveTextContent("Correct");
   });
 
   it("renders incorrect feedback with accessible role", () => {

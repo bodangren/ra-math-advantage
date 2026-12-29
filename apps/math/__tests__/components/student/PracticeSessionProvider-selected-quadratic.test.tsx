@@ -150,7 +150,7 @@ describe("PracticeSessionProvider selected quadratic submission", () => {
         ),
       );
       expect(mocks.submitActivity).not.toHaveBeenCalled();
-      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Not correct.");
+      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Not correct yet");
     },
   );
 

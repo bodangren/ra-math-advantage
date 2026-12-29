@@ -51,7 +51,7 @@ describe("Practice test module page", () => {
         expect(new Set(q.choices).size, q.id).toBe(4);
       }
       render(page);
-      expect(screen.getByText(/ungraded/i)).toBeInTheDocument();
+      expect(screen.getByText(/for practice only/i)).toBeInTheDocument();
       fireEvent.click(screen.getByRole("button", { name: "Start Test" }));
       expect(screen.getByText(/Question 1 of /)).toBeInTheDocument();
       expect(screen.getAllByRole("button")).toHaveLength(5);

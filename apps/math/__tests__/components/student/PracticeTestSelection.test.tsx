@@ -36,7 +36,7 @@ describe("Practice test selection", () => {
     render(await PracticeTestsHubPage({ params: Promise.resolve({ course: "im3" }) }));
     expect(requireStudent).toHaveBeenCalledWith("/student/im3/study/practice-tests");
     expect(screen.getByRole("heading", { name: "Practice Tests" })).toBeInTheDocument();
-    expect(screen.getByText(/ungraded/i)).toBeInTheDocument();
+    expect(screen.getByText(/Select a module for a practice test/)).toBeInTheDocument();
     const links = screen.getAllByRole("link", { name: /Start Test/i });
     expect(links).toHaveLength(9);
     expect(links[0]).toHaveTextContent("Quadratic Functions and Complex Numbers");

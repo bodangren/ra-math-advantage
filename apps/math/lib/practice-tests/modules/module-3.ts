@@ -282,7 +282,6 @@ const MODULE_3_CONFIG: PracticeTestModuleConfig = {
     },
     closing: {
       heading: "Test Complete!",
-      scoreLabel: "Your Score",
       perLessonBreakdownLabel: "Breakdown by Lesson",
       retryButton: "Retry Test",
       backToModulesButton: "Back to Modules",

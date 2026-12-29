@@ -1,5 +1,6 @@
 "use client";
 
+import { outcomeText } from "@/lib/practice/outcome";
 import { useState, type FormEvent } from "react";
 import { formatSchoolTime } from "@math-platform/app-shell/components";
 import type { StudentCompetencyDetail } from "@math-platform/teacher-reporting-core";
@@ -62,7 +63,7 @@ export function PrecalcRating({
       <h2 className="font-display text-xl font-semibold">AP rubric</h2>
       <p>
         Your rating replaces your previous rating for this standard. It does not change student
-        scores, evidence or mastery.
+        evidence or mastery.
       </p>
       <fieldset disabled={pending} className="flex flex-wrap items-end gap-3">
         <label className="grid gap-1">
@@ -84,7 +85,7 @@ export function PrecalcRating({
               return (
                 <option key={row.standardId} value={row.standardId}>
                   {row.standardCode}
-                  {entry ? " · " + entry.rating + "/4" : ""}
+                  {entry ? " · " + outcomeText(entry.rating, 4) : ""}
                 </option>
               );
             })}
@@ -96,16 +97,19 @@ export function PrecalcRating({
             name="rating"
             key={standardId}
             required
-            defaultValue={current?.rating ?? ""}
+            // Show an earlier rating of 1 or 3 as "Partly correct".
+            defaultValue={
+              current ? (current.rating > 0 && current.rating < 4 ? 2 : current.rating) : ""
+            }
             disabled={!standard}
             className="min-h-11 rounded-md border bg-card p-2"
           >
             <option value="" disabled>
-              Select 0 to 4
+              Select a result
             </option>
-            {[0, 1, 2, 3, 4].map((r) => (
+            {[4, 2, 0].map((r) => (
               <option key={r} value={r}>
-                {r}
+                {outcomeText(r, 4)}
               </option>
             ))}
           </select>
@@ -118,7 +122,7 @@ export function PrecalcRating({
       <p role="status">
         {standard &&
           (current
-            ? `Saved ${current.rating} out of 4 · ${formatSchoolTime(current.updatedAt)}`
+            ? `Saved · ${outcomeText(current.rating, 4)} · ${formatSchoolTime(current.updatedAt)}`
             : "No rating yet.")}
       </p>
       {failed && (

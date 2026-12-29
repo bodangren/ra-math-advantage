@@ -26,9 +26,9 @@ test.describe("Lesson Navigation", () => {
     await lessonLink.click();
     await page.waitForURL(/\/student\/im3\/lesson\/.+/);
 
-    const phaseButtons = page.locator(
-      '[data-testid="phase-tab"], button:has-text("Phase"), [class*="phase"]',
-    );
+    const phaseButtons = page
+      .getByRole("navigation", { name: "Lesson outline" })
+      .getByRole("button");
     await expect(phaseButtons.first()).toBeVisible();
   });
 });

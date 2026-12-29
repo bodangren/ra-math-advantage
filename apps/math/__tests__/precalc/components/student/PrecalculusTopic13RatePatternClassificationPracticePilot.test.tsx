@@ -205,7 +205,7 @@ describe("PrecalculusTopic13RatePatternClassificationPracticePilot", () => {
     expect(submit).toBeEnabled();
     fireEvent.click(submit);
 
-    await waitFor(() => expect(screen.getByText("Score: 3 of 3")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/^Correct\./)).toBeTruthy());
     expect(screen.getByRole("status")).toHaveTextContent("Correct.");
     expect(screen.getByRole("status")).toHaveTextContent("Saved. We updated your progress.");
 
@@ -271,8 +271,8 @@ describe("PrecalculusTopic13RatePatternClassificationPracticePilot", () => {
     const answers = { a: "linear", b: "quadratic", c: "neither" } as const;
     chooseAnswers(answers);
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
-    await waitFor(() => expect(screen.getByText("Score: 0 of 3")).toBeTruthy());
-    expect(screen.getByRole("status")).toHaveTextContent("Not correct.");
+    await waitFor(() => expect(screen.getByText(/^Not correct yet\./)).toBeTruthy());
+    expect(screen.getByRole("status")).toHaveTextContent("Not correct yet.");
     expect(screen.getByRole("status")).toHaveTextContent(
       "Saved. Complete this skill with your teacher before it can count toward mastery.",
     );

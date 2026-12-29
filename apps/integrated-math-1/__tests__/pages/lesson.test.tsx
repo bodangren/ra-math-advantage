@@ -881,7 +881,7 @@ it("keeps the class assignment through sign-in and reload and submits the curren
       asOf: expect.any(Number),
     });
     expect(screen.getByText(/Period 2.*teacher can see/)).toBeVisible();
-    expect(screen.getByText(/does not change your grade or mastery/)).toBeVisible();
+    expect(screen.getByText(/does not change your mastery/)).toBeVisible();
     expect(screen.getByText(practice.prompt)).toBeVisible();
     expect(screen.getByText("This lesson")).toBeVisible();
     expect(screen.getByLabelText("Answer for this step")).toHaveValue("");

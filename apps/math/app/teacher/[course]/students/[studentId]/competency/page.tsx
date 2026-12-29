@@ -100,7 +100,7 @@ export default async function TeacherStudentCompetencyPage({ params, searchParam
           className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
         >
           <ChevronLeft className="size-4" aria-hidden="true" />
-          Scores by standard
+          Class mastery
         </Link>
         <h1 className="text-3xl font-display font-bold text-foreground [overflow-wrap:anywhere]">
           {studentCompetencyDetail.displayName?.trim() || studentCompetencyDetail.username}

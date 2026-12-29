@@ -323,7 +323,7 @@ describe("SubmissionDetailModal", () => {
       render(<SubmissionDetailModal open={true} onOpenChange={vi.fn()} data={data} />);
 
       expect(screen.getByText(/Error Analysis/i)).toBeInTheDocument();
-      expect(screen.getByText(/% accuracy/i)).toBeInTheDocument();
+      expect(screen.queryByText(/%|average/i)).toBeNull();
     });
   });
 
