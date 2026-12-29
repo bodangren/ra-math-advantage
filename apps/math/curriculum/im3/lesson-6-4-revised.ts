@@ -271,14 +271,17 @@ The solution is approximately $-0.6021$.`,
           "Add 1 first. Then divide by 2 before you apply the natural logarithm.",
         ),
         field("guided-28-divide", "Divide by 2", "e^x=6"),
-        field("guided-28-natural-log", "Take the natural logarithm", "x=ln(6)"),
+        field("guided-28-natural-log", "Take the natural logarithm", ["x=ln(6)", "ln(e^x)=ln(6)"]),
         numberField("guided-28-value", "x to four decimal places", 1.7918),
       ],
     },
     independent: {
       prompt: String.raw`Solve $e^{3x}=30$. Take the natural logarithm of each side. Isolate $x$ and round to four decimal places.`,
       fields: [
-        field("independent-30-natural-log", "Take the natural logarithm", "3x=ln(30)"),
+        field("independent-30-natural-log", "Take the natural logarithm", [
+          "3x=ln(30)",
+          "ln(e^(3x))=ln(30)",
+        ]),
         field("independent-30-isolate", "Isolate x", "x=ln(30)/3"),
         numberField("independent-30-value", "x to four decimal places", 1.1337),
       ],
@@ -326,9 +329,10 @@ The original argument is $5x=e^{12}>0$, so the solution is in the domain of $\ln
       fields: [
         field("independent-37-combine", "Combine the logarithms", "ln(6x^2)=9"),
         field("independent-37-exponential", "Rewrite in exponential form", "6x^2=e^9"),
-        field("independent-37-candidates", "Algebraic candidates", [
+        field("independent-37-candidates", "Both algebraic candidates in exact form", [
           "-e^(9/2)/sqrt(6), e^(9/2)/sqrt(6)",
           "±e^(9/2)/sqrt(6)",
+          "±sqrt(e^9/6)",
         ]),
         numberField(
           "independent-37-negative-candidate",

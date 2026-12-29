@@ -115,7 +115,7 @@ When you solve a logarithmic equation, check every candidate in the original arg
           ["2x^2-4=2x", "2x=2x^2-4"],
           "Equate the expressions inside the two logs. Check positivity in the original arguments after solving.",
         ),
-        field("guided-7-quadratic", "Quadratic equation in standard form", "x^2-x-2=0"),
+        field("guided-7-quadratic", "Quadratic equation with zero on one side. Divide both sides by 2.", "x^2-x-2=0"),
         field("guided-7-factor", "Factorization", "(x-2)(x+1)=0"),
         field(
           "guided-7-candidates",
@@ -139,7 +139,7 @@ When you solve a logarithmic equation, check every candidate in the original arg
           "Equation after setting arguments equal",
           "6x^2-3=7x",
         ),
-        field("independent-12-quadratic", "Quadratic equation in standard form", "6x^2-7x-3=0"),
+        field("independent-12-quadratic", "Quadratic equation with zero on one side", "6x^2-7x-3=0"),
         field("independent-12-factor", "Factorization", "(3x+1)(2x-3)=0"),
         field(
           "independent-12-candidates",

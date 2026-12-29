@@ -184,6 +184,21 @@ describe.each(present)("$name", ({ course, unit, slug }) => {
   });
 });
 
+it("accepts typed symbols in IM1 14.7 without changing earlier results or choice IDs", () => {
+  const practice = independentPractice(INDEPENDENT_MODULES.im1[13]["module-14-lesson-7"]);
+  const answers = { q2: "(6a ÷ 2, 2b)" };
+  const saved = gradeLesson11Practice(practice, answers, true, "equationSides")[1];
+  expect(saved.isCorrect).toBe(false);
+  expect(gradeLesson11Practice(practice, answers, true)[1]).toMatchObject({
+    isCorrect: true,
+    rawAnswer: answers.q2,
+  });
+  const choice = { ...practice.fields[1], answer: "(6a/2,2b)", options: ["(6a/2,2b)", "(6a,2b)"] };
+  expect(gradeLesson11Practice({ ...practice, fields: [choice] }, answers)[0].isCorrect).toBe(
+    false,
+  );
+});
+
 it("lists the lessons without Independent work", () => {
   if (missing.length)
     console.info(`Lessons without Independent work (${missing.length}):\n${missing.join("\n")}`);

@@ -335,6 +335,7 @@ it("keeps the argument below one and the base above one in change of base", () =
   });
   expect(props.prompt).toContain("log_3");
   expect(props.prompt).toContain("0.6");
+  expect(missed({ "independent-26-common-logs": "log_10(0.6)/log_10(3)" })).toEqual([]);
   expect(missed({ "independent-26-common-logs": "log(3)/log(0.6)" })).toEqual([
     "independent-26-common-logs",
   ]);

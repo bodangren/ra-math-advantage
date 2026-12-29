@@ -105,12 +105,15 @@ describe("Lesson 6.3 server grading", () => {
 
   it.each([
     [5, "guided", "guided-21-change-base", "log(22)/log(4) = log_4(22)"],
+    [5, "guided", "guided-21-change-base", "log_10(22)/log_10(4) = log_4(22)"],
     [5, "independent", "independent-26-change-base", "log(.4)/log(5) = log_5(0.40)"],
     [5, "independent", "independent-26-common-logs", "log(.4) / log(5)"],
+    [5, "independent", "independent-26-common-logs", "log₁₀(.4) / log_10(5)"],
     [6, "guided", "guided-27-isolate", "log_4(x) = 2"],
     [6, "guided", "guided-27-common-logs", "log(x)/log(4) = 2"],
     [6, "independent", "independent-28-isolate", "log_9(x+2) = 1.3"],
     [6, "independent", "independent-28-common-logs", "log(x+2)/log(9) = 1.3"],
+    [6, "independent", "independent-28-common-logs", "1.3=log_10(x+2)/log_10(9)"],
   ] as const)("accepts an equivalent change of base step for %s %s %s", (n, mode, id, input) => {
     const result = grade(n, mode, { ...responses(n, mode), [id]: input });
     expect(result.score).toBe(result.maxScore);
@@ -120,6 +123,10 @@ describe("Lesson 6.3 server grading", () => {
     [5, "independent-26-change-base", "log(0.4)/log(5)"],
     [5, "independent-26-change-base", "log_4(0.4)=log(0.4)/log(5)"],
     [5, "independent-26-common-logs", "log(5)/log(.4)"],
+    [5, "independent-26-common-logs", "log_10(5)/log_10(.4)"],
+    [5, "independent-26-common-logs", "log_2(.4)/log_2(5)"],
+    [5, "independent-26-common-logs", "log_100(.4)/log_10(5)"],
+    [5, "independent-26-common-logs", "ln(.4)/ln(5)"],
     [5, "independent-26-common-logs", "log(0. 4)/log(5)"],
     [6, "independent-28-isolate", "log_9(x)=1.3"],
     [6, "independent-28-common-logs", "log(9)/log(x+2)=1.3"],
@@ -146,6 +153,27 @@ describe("Lesson 6.3 server grading", () => {
         false,
       );
     }
+  });
+
+  it.each([
+    ["guided", "guided-15-divisor", "positive", true],
+    ["guided", "guided-15-divisor", "negative", false],
+    ["independent", "independent-32-log-inequality", "log(7^(2n))>log(52^(4n+3))", true],
+    ["independent", "independent-32-log-inequality", "log(7^(2n))>=log(52^(4n+3))", false],
+    ["independent", "independent-32-log-inequality", "log(7^(2n))<log(52^(4n+3))", false],
+    ["independent", "independent-32-log-inequality", "log(7^(2n))>log(52^(4n))+3", false],
+    ["independent", "independent-32-divisor-sign", "negative", true],
+    ["independent", "independent-32-divisor-sign", "positive", false],
+    ["independent", "independent-32-test", "1/49>1/52", true],
+    ["independent", "independent-32-test", "7^-2>52^-1", true],
+    ["independent", "independent-32-test", "1/49<1/52", false],
+    ["independent", "independent-32-test", "true", false],
+  ] as const)("checks the %s inequality step %s with %s", (mode, id, input, correct) => {
+    const result = grade(4, mode, { ...responses(4, mode), [id]: input });
+    expect(result.submissionData.parts.find((p) => p.partId === id)).toMatchObject({
+      rawAnswer: input,
+      isCorrect: correct,
+    });
   });
 
   it("distinguishes the legal inequality directions after division", () => {

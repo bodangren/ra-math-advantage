@@ -916,23 +916,64 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
     await expect(seed._handler({ db }, {})).rejects.toThrow(/conflicts/);
     activity.data.props = current;
   }
-  if (file === "seed_lesson_7_4.ts") {
+  for (const [lesson, task, id, current, previous] of [
+    [
+      "6.2",
+      "2.guided",
+      "guided-7-quadratic",
+      "Quadratic equation with zero on one side. Divide both sides by 2.",
+      "#7 quadratic equation in standard form",
+    ],
+    [
+      "6.2",
+      "2.independent",
+      "independent-12-quadratic",
+      "Quadratic equation with zero on one side",
+      "#12 quadratic equation in standard form",
+    ],
+    [
+      "6.4",
+      "5.independent",
+      "independent-37-candidates",
+      "Both algebraic candidates in exact form",
+      "#37 algebraic candidates",
+    ],
+    [
+      "7.4",
+      "2.independent",
+      "independent-7-at-6",
+      "Model cost at 6 parts (cents per part)",
+      "#7 cost for the sixth part (cents per part)",
+    ],
+  ] as const) {
+    if (file !== `seed_lesson_${lesson.replace(".", "_")}.ts`) continue;
     const activity = activities.find(
-      (row) => row.data.stableActivityId === "math.im3.lesson.7.4.example-2.independent",
+      (row) => row.data.stableActivityId === `math.im3.lesson.${lesson}.example-${task}`,
     )!;
-    const field = () =>
-      activity.data.props.fields.find((f: { id: string }) => f.id === "independent-7-at-6");
-    expect(field().label).toBe("Model cost at 6 parts (cents per part)");
+    const field = () => activity.data.props.fields.find((f: { id: string }) => f.id === id);
+    expect(field().label).toBe(current);
     const saved = structuredClone(activity.data.props);
-    field().label = "#7 cost for the sixth part (cents per part)";
-    await seed._handler({ db }, {});
-    expect(activity.data.props).toEqual(saved);
+    // The first edition had a worksheet number. The next edition removed it.
+    const unnumbered = previous.replace(/^#\d+ ([a-z])/, (_, letter: string) =>
+      letter.toUpperCase(),
+    );
+    const earlier = [previous, unnumbered];
+    if (lesson === "6.2") earlier.push(current.replace("one side", "the right"));
+    for (const label of earlier) {
+      field().label = label;
+      await seed._handler({ db }, {});
+      expect(activity.data.props).toEqual(saved);
+    }
     const snapshot = structuredClone(rows);
     await seed._handler({ db }, {});
     expect(rows).toEqual(snapshot);
-    field().label = "#7 cost for the sixth part (cents per part)";
+    field().label = "Teacher instructions";
+    await expect(seed._handler({ db }, {})).rejects.toThrow(/conflicts/);
+    expect(field().label).toBe("Teacher instructions");
+    field().label = previous;
     activity.data.props.prompt = "A different model";
     await expect(seed._handler({ db }, {})).rejects.toThrow(/conflicts/);
+    expect(activity.data.props.prompt).toBe("A different model");
     activity.data.props = saved;
   }
   if (file === "seed_lesson_4_6.ts" || file === "seed_lesson_5_2.ts") {

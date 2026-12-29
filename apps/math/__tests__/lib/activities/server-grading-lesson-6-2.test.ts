@@ -78,6 +78,25 @@ describe("Lesson 6.2 server grading", () => {
     }
   });
 
+  it("checks the quadratic equation before factoring without requiring a term order", () => {
+    for (const [mode, id, polynomial] of [
+      ["guided", "guided-7-quadratic", "-2-x+x^2"],
+      ["independent", "independent-12-quadratic", "-3-7x+6x^2"],
+    ] as const) {
+      const field = lesson62Examples[1][mode].fields.find((f) => f.id === id)!;
+      expect(field.label).toContain("zero on one side");
+      const result = (value: string) =>
+        grade(2, mode, { ...responses(2, mode), [id]: value }).submissionData.parts.find(
+          (p) => p.partId === id,
+        )?.isCorrect;
+      expect(result(polynomial + "=0")).toBe(true);
+      expect(result("0=" + polynomial)).toBe(true);
+      expect(result(polynomial)).toBe(false);
+      expect(result(polynomial + "=1")).toBe(false);
+      expect(result(polynomial.replace("+", "-") + "=0")).toBe(false);
+    }
+  });
+
   it("accepts candidate sets in either order and rejects the extraneous candidate", () => {
     const mode = "independent";
     const answers = {
