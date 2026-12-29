@@ -423,20 +423,24 @@ export function matchesLogForm(input: string, expected: string, label: string) {
     target.sign === "=" &&
     /\b(?:solve|isolate)\b/i.test(label) &&
     /^[a-z]$/.test(target.left!.form) &&
-    !target.right.form.replace(/log|sqrt/g, "").includes(target.left!.form)
-  )
-    return right.form === target.right.form;
-  // "Solve for k" permits each exact form, such as -ln(0.5)/32 for ln(2)/32.
-  if (
-    /\bsolve for\b/i.test(label) &&
-    sign === "=" &&
-    target.sign === "=" &&
-    /^[a-z]$/.test(left!.form) &&
-    left!.form === target.left!.form &&
-    right.form.includes("log_") &&
-    same(right.value, target.right.value)
+    !target.right.form.replace(/log|sqrt/g, "").includes(target.left!.form) &&
+    right.form === target.right.form
   )
     return true;
+  // The student can collect the logarithms in one fraction or split the fraction.
+  // Keep the logarithm step separate from the rounded answer.
+  if (
+    /\b(?:solve for|isolate)\b/i.test(label) &&
+    (!sign || sign === "=") &&
+    target.sign === "=" &&
+    /^[a-z]$/.test(target.left!.form) &&
+    target.right.form.includes("log_")
+  ) {
+    const variable = target.left!.form;
+    const value =
+      !sign || left?.form === variable ? right : right.form === variable ? left : undefined;
+    if (value?.form.includes("log_") && same(value.value, target.right.value)) return true;
+  }
   // A property step needs its result. The start of the step can be omitted or written out.
   if (
     (target.sign && target.sign !== "=") ||
