@@ -1,5 +1,7 @@
 # Prerequisite Links and Duplicate Skills: Result of 28 December 2026
 
+See the [current teacher review](./current-sample.md) for the graph in the local app. The rest of this file describes the proposals of 28 December.
+
 All links and all decisions here are proposals. No agent approved a link, and the app does not use them. Daniel asked the agent to decide the open points of this work during the night. Each such decision can be reversed.
 
 ## Result
