@@ -4,11 +4,13 @@
 @source "../";
 @source "../../../packages/app-shell/src";
 @source "../../../packages/activity-components/src";
+@source "../../../packages/activity-runtime/src";
 @source "../../../packages/graphing-core/src";
 @source "../../../packages/knowledge-space-practice/src";
 @source "../../../packages/lesson-renderer/src";
 @source "../../../packages/practice-test-engine/src";
 @source "../../../packages/study-hub-core/src";
+@source "../../../packages/teacher-reporting-core/src";
 
 /* font-sans, font-serif and font-mono use the course fonts. */
 @theme inline {

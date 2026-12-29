@@ -51,11 +51,13 @@ it("scans the shared UI packages used by IM3", () => {
   for (const name of [
     "app-shell",
     "activity-components",
+    "activity-runtime",
     "graphing-core",
     "knowledge-space-practice",
     "lesson-renderer",
     "practice-test-engine",
     "study-hub-core",
+    "teacher-reporting-core",
   ]) {
     expect(css).toContain(`@source "../../../packages/${name}/src";`);
   }

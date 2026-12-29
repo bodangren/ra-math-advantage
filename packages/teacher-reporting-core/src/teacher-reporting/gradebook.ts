@@ -108,11 +108,11 @@ export function sortRowsByName(rows: GradebookRow[]): GradebookRow[] {
 export function cellBgClass(color: CellColor): string {
   switch (color) {
     case "green":
-      return "bg-green-100 text-green-800";
+      return "bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-100";
     case "yellow":
-      return "bg-yellow-100 text-yellow-800";
+      return "bg-yellow-100 text-yellow-800 dark:bg-yellow-950 dark:text-yellow-100";
     case "red":
-      return "bg-red-100 text-red-800";
+      return "bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-100";
     case "gray":
     default:
       return "bg-muted/30 text-muted-foreground";

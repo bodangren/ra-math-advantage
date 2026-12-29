@@ -134,15 +134,19 @@ describe("sortRowsByName", () => {
 
 describe("cellBgClass", () => {
   it("returns correct Tailwind class for green", () => {
-    expect(cellBgClass("green")).toBe("bg-green-100 text-green-800");
+    expect(cellBgClass("green")).toBe(
+      "bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-100",
+    );
   });
 
   it("returns correct Tailwind class for yellow", () => {
-    expect(cellBgClass("yellow")).toBe("bg-yellow-100 text-yellow-800");
+    expect(cellBgClass("yellow")).toBe(
+      "bg-yellow-100 text-yellow-800 dark:bg-yellow-950 dark:text-yellow-100",
+    );
   });
 
   it("returns correct Tailwind class for red", () => {
-    expect(cellBgClass("red")).toBe("bg-red-100 text-red-800");
+    expect(cellBgClass("red")).toBe("bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-100");
   });
 
   it("returns correct Tailwind class for gray", () => {
