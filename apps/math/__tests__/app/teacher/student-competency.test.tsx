@@ -119,7 +119,12 @@ it("filters the teacher's roster and preserves the class and name on the empty s
   });
   expect(screen.getByRole("heading", { level: 1, name: "Class mastery" })).toBeVisible();
   fireEvent.click(screen.getByText("Standards and MAP Growth"));
-  expect(screen.getByText(/current skill evidence in Students/)).toBeVisible();
+  const guidance = screen.getByText(/current skill evidence in Students/);
+  expect(guidance).toBeVisible();
+  expect(guidance).toHaveTextContent(
+    /Integrated Math 3 export omits exercises with changed skill links/,
+  );
+  expect(guidance).toHaveTextContent(/each standard before you record a decision/);
   expect(screen.getByRole("link", { name: /Download the standards/ })).toHaveAttribute(
     "href",
     "/api/teacher/curriculum-review",

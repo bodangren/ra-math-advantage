@@ -29,8 +29,9 @@ export function CurriculumReviewDownload({ section }: { section?: string }) {
       </a>
       <p>This draft contains answer keys for all four courses. Keep the file private.</p>
       <p>
-        The file has an earlier skill list. Check current skill evidence in Students. Review the
-        work for each standard before you record a decision.
+        The file uses an earlier skill list. The Integrated Math 3 export omits exercises with
+        changed skill links. Check current skill evidence in Students. Review the work for each
+        standard before you record a decision.
       </p>
       {section && (
         <p>
