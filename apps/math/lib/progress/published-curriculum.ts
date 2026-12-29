@@ -87,6 +87,11 @@ export interface LessonPhaseProgressStatusRow {
   timeSpentSeconds: number | null;
 }
 
+/** Students must answer Independent work and checkpoints without lesson help. */
+export function phaseAllowsHelp(phaseType: string) {
+  return phaseType !== "independent_practice" && phaseType !== "assessment";
+}
+
 /** A skip can advance the lesson only for an optional phase. */
 export function phaseAllowsProgress(
   phaseType: string,

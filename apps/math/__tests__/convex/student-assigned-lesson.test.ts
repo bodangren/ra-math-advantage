@@ -111,6 +111,25 @@ it("allows active students to open and record their teacher's current assignment
   await expect(f.skip()).resolves.toMatchObject({ success: true });
 });
 
+it("offers the lesson helper for Guided work but omits Independent work and checkpoints", async () => {
+  const f = fixture();
+  for (const [i, phaseType] of [
+    "guided_practice",
+    "independent_practice",
+    "assessment",
+  ].entries()) {
+    f.tables.phase_versions.push({
+      _id: phaseType,
+      lessonVersionId: "published",
+      phaseType,
+      phaseNumber: i + 2,
+    });
+  }
+  await expect(f.chatbot()).resolves.toMatchObject({
+    phases: [{ phaseNumber: 1 }, { phaseNumber: 2 }],
+  });
+});
+
 it("checks course access for authored lessons on the dashboard and direct links", async () => {
   const { tables, db } = fixture();
   const args = { userId: student, courseKey: "im1" };

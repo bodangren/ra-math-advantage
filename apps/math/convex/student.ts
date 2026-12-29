@@ -16,6 +16,7 @@ import {
   buildLatestPublishedLessonVersionMap,
   buildLessonPhaseProgress,
   buildPublishedUnitProgressRows,
+  phaseAllowsHelp,
   phaseAllowsProgress,
   resolveLatestPublishedLessonVersion,
 } from "../lib/progress/published-curriculum";
@@ -1072,11 +1073,12 @@ export const getLessonForChatbot = internalQuery({
     const { lesson, latestVersion } = edition;
     if (!latestVersion) return null;
 
-    const phases = await ctx.db
+    const lessonPhases = await ctx.db
       .query("phase_versions")
       .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", latestVersion._id))
       .collect();
 
+    const phases = lessonPhases.filter((phase) => phaseAllowsHelp(phase.phaseType));
     phases.sort((a, b) => a.phaseNumber - b.phaseNumber);
 
     const phasesWithSections: ChatbotPhase[] = [];

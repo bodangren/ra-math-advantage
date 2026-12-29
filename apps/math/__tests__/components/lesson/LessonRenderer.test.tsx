@@ -78,6 +78,21 @@ describe("LessonRenderer", () => {
       expect(screen.queryByRole("button", { name: "Open lesson help" })).toBeNull();
     });
 
+    it.each(["independent_practice", "assessment"] as const)(
+      "keeps lesson help out of %s",
+      (phaseType) => {
+        render(
+          <LessonRenderer
+            {...defaultProps}
+            phases={[{ ...defaultProps.phases[0], phaseType }]}
+            lessonHelpAvailable
+          />,
+        );
+        expect(screen.getByTestId("phase-renderer")).toHaveAttribute("data-phase-type", phaseType);
+        expect(screen.queryByRole("button", { name: "Open lesson help" })).toBeNull();
+      },
+    );
+
     it("keeps the full title and help control in the lesson header", () => {
       render(<LessonRenderer {...defaultProps} mode="practice" lessonHelpAvailable />);
       const title = screen.getByTestId("lesson-title");
