@@ -34,6 +34,41 @@ describe("ComprehensionQuiz", () => {
       explanation: "Add the exponents $2+3=5$.",
     };
 
+    it("shows IM3 square and cube roots and saves the original options", async () => {
+      const user = userEvent.setup();
+      const questions: Question[] = [
+        {
+          id: "root",
+          type: "multiple_choice",
+          prompt: "Which pair consists of like radicals after simplification?",
+          options: ["sqrt(12) and sqrt(18)", "sqrt(8) and 2*sqrt(2)"],
+          correctAnswer: "sqrt(8) and 2*sqrt(2)",
+        },
+        {
+          id: "cube",
+          type: "multiple_choice",
+          prompt: "Which form of $x^{2/3}$ shows the square inside the cube root?",
+          options: ["sqrt(x^3)", "cuberoot(x^2)", "sqrt[3](x)^2"],
+          correctAnswer: "cuberoot(x^2)",
+        },
+      ];
+      const props = createQuizProps(questions);
+      const { container } = render(<ComprehensionQuizActivity {...props} mode="practice" />);
+      const formulas = [...container.querySelectorAll("annotation")].map(
+        (node) => node.textContent,
+      );
+      expect(formulas).toContain("\\sqrt{12}");
+      expect(formulas).toContain("\\sqrt[3]{x^2}");
+      expect(formulas).toContain("(\\sqrt[3]{x})^2");
+      expect(container.textContent).not.toMatch(/sqrt\(|cuberoot\(|sqrt\[3\]\(/);
+      for (const { correctAnswer } of questions)
+        await user.click(screen.getByRole("radio", { name: String(correctAnswer) }));
+      await user.click(screen.getByRole("button", { name: "Submit All Answers" }));
+      expect(
+        props.onSubmit.mock.calls[0][0].parts.map((part: { rawAnswer: unknown }) => part.rawAnswer),
+      ).toEqual(["sqrt(8) and 2*sqrt(2)", "cuberoot(x^2)"]);
+    });
+
     it("renders both seeded Think About It prompts without exposing the answer", () => {
       const { container } = render(
         <ComprehensionQuizActivity

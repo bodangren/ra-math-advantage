@@ -2,12 +2,23 @@
 
 import { ComprehensionQuiz } from "@math-platform/activity-components/quiz";
 import { MathText } from "@math-platform/activity-components/algebraic";
+import { useFormReady } from "@math-platform/lesson-renderer/components";
 import { MathInline } from "@math-platform/lesson-renderer/textbook";
 import { shuffleQuizOptions } from "@/lib/activities/quiz-order";
 import { parseMathSegments } from "@/lib/textbook/parse-math-segments";
 
 function renderQuizText(text: string) {
-  return parseMathSegments(text).map((segment, index) =>
+  // The original option is also the saved answer. Format only the text on screen.
+  const display = text.replace(
+    /\*?(sqrt(?:\[3\])?|cuberoot)\(([\da-z +^-]+)\)(\^2)?/g,
+    (match, name, value, squared) => {
+      const root = name === "sqrt" ? "\\sqrt" : "\\sqrt[3]";
+      const expression = root + "{" + value + "}";
+      const product = match.startsWith("*") ? "\\cdot " : "";
+      return "$" + product + (squared ? "(" + expression + ")^2" : expression) + "$";
+    },
+  );
+  return parseMathSegments(display).map((segment, index) =>
     segment.type === "markdown" ? (
       <MathText key={index} text={segment.content} />
     ) : (
@@ -49,6 +60,7 @@ export function ComprehensionQuizActivity({
   quizSeed,
   quizSaved,
 }: ActivityComponentProps) {
+  const ready = useFormReady();
   const resolvedQuestions = questions ?? [
     {
       id: "q1",
@@ -105,7 +117,7 @@ export function ComprehensionQuizActivity({
   }
 
   return (
-    <div data-testid="comprehension-quiz">
+    <div data-testid="comprehension-quiz" inert={!ready}>
       <ComprehensionQuiz
         key={activityId}
         renderText={renderQuizText}
