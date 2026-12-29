@@ -673,8 +673,9 @@
       "criteria": "1 point for using the three-step gap to find r = −3. 1 point for using two more steps to obtain g₈ = −1215."
     },
     "followUp": {
-      "row": 891,
-      "focus": "If the common ratio has the wrong sign, check the number of steps and the sign of the total factor."
+      "row": 892,
+      "form": "return",
+      "focus": "If the common ratio has the wrong sign, ask which factor makes the signs alternate in the first sequence. Then ask how three steps affect the sign in the original problem."
     }
   },
   "unit-2-topic-2-day-47": {
@@ -905,12 +906,12 @@
   "unit-3-topic-1-day-12": {
     "initial": {
       "prompt": "A tank fills from 2 to 8 liters in 4 minutes. It drains to 2 liters in 3 minutes. Both rates are constant. The cycle repeats. Sketch two cycles. Give the least period and the interval of decrease in the second cycle.",
-      "solution": "Join (0, 2), (4, 8), (7, 2), (11, 8) and (14, 2) with segments. The peaks are 7 minutes apart. The volume decreases from minute 11 to minute 14.",
+      "solution": "Join (0, 2), (4, 8), (7, 2), (11, 8) and (14, 2) with segments. Filling and draining take 4 + 3 = 7 minutes. There is only one maximum per cycle, so no shorter repeat is possible. The least period is 7 minutes. The volume decreases from minute 11 to minute 14.",
       "criteria": "1 point for drawing both cycles with the correct vertices. 1 point for the 7-minute period and the decrease from minute 11 to minute 14."
     },
     "retake": {
       "prompt": "A lift descends from 9 to 1 meters in 3 seconds. It rises back to 9 meters in 5 seconds. Both speeds are constant. The cycle repeats. Sketch two cycles. Give the least period and the interval of increase in the second cycle.",
-      "solution": "Join (0, 9), (3, 1), (8, 9), (11, 1) and (16, 9) with segments. The low points are 8 seconds apart. Height increases from second 11 to second 16.",
+      "solution": "Join (0, 9), (3, 1), (8, 9), (11, 1) and (16, 9) with segments. The trip down and back takes 3 + 5 = 8 seconds. There is only one minimum per cycle, so no shorter repeat is possible. The least period is 8 seconds. Height increases from second 11 to second 16.",
       "criteria": "1 point for drawing both cycles with the correct vertices. 1 point for the 8-second period and the increase from second 11 to second 16."
     },
     "followUp": {
@@ -1211,18 +1212,18 @@
   },
   "unit-3-topic-5-day-47": {
     "initial": {
-      "prompt": "A graph repeats straight segments joining (0, 3), (2, 7) and (5, 3) in order. Find the least period. Can a sinusoid have this graph? Explain.",
-      "solution": "Successive peaks are 5 units apart, so the least period is 5. The slope changes abruptly at a peak. A sinusoid has no corners.",
-      "criteria": "1 point for the least period 5 from the spacing of peaks or valleys. 1 point for ruling out a sinusoid because of the corners."
+      "prompt": "A graph repeats straight segments joining (0, 3), (2, 7) and (5, 3) in order. Find and justify the least period. Can a sinusoid have this graph? Explain.",
+      "solution": "The rise and fall repeat every 5 units. There is only one maximum per cycle, at x = 2 in the first cycle. A shorter period would require another maximum in the same cycle. The least period is 5. The slope changes abruptly at a peak. A sinusoid has no corners.",
+      "criteria": "1 point for showing why 5 units give the shortest full cycle. 1 point for ruling out a sinusoid because of the corners."
     },
     "retake": {
-      "prompt": "A graph repeats straight segments joining (0, 9), (2, 1) and (7, 9) in order. Find the least period. Can a sinusoid have this graph? Explain.",
-      "solution": "Successive valleys are 7 units apart, so the least period is 7. The slope changes abruptly at a valley. A sinusoid has no corners.",
-      "criteria": "1 point for the least period 7 from the spacing of valleys or peaks. 1 point for ruling out a sinusoid because of the corners."
+      "prompt": "A graph repeats straight segments joining (0, 9), (2, 1) and (7, 9) in order. Find and justify the least period. Can a sinusoid have this graph? Explain.",
+      "solution": "The fall and rise repeat every 7 units. There is only one minimum per cycle, at x = 2 in the first cycle. A shorter period would require another minimum in the same cycle. The least period is 7. The slope changes abruptly at a valley. A sinusoid has no corners.",
+      "criteria": "1 point for showing why 7 units give the shortest full cycle. 1 point for ruling out a sinusoid because of the corners."
     },
     "followUp": {
       "row": 843,
-      "focus": "If the student reports a partial cycle, ask which matching turns are closest together. Check separately whether the shape at each turn fits a sinusoid."
+      "focus": "If the student reports a partial cycle, ask where the full pattern repeats. Ask why a shorter shift cannot match every turn. Check separately whether the shape at each turn fits a sinusoid."
     }
   },
   "unit-3-topic-6-day-47": {
@@ -1628,13 +1629,13 @@
   },
   "unit-4-topic-5-day-34": {
     "initial": {
-      "prompt": "On xy = 12, use x = 3 and 3.2 to estimate the slope at (3, 4). Give the second point. Show both signed changes and the secant slope. Describe how y changes as x increases.",
-      "solution": "The second point is (3.2, 3.75). The changes are Δx = 0.2 and Δy = −0.25. The secant slope is −0.25/0.2 = −1.25. As x increases, y decreases.",
+      "prompt": "On xy = 12, use x = 3 and 3.2 to estimate the slope at (3, 4). Give the second point. Show both signed changes and the secant slope. Describe how y changes as x increases from 3 to 3.2.",
+      "solution": "The second point is (3.2, 3.75). The changes are Δx = 0.2 and Δy = −0.25. The secant slope is −0.25/0.2 = −1.25. As x increases from 3 to 3.2, y decreases.",
       "criteria": "1 point for the second point and the direction of change. 1 point for using both signed changes to calculate Δy/Δx."
     },
     "retake": {
-      "prompt": "On xy = −27, use x = 4 and 4.5 to estimate the slope at (4, −6.75). Give the second point. Show both signed changes and the secant slope. Describe how y changes as x increases.",
-      "solution": "The second point is (4.5, −6). The changes are Δx = 0.5 and Δy = 0.75. The secant slope is 0.75/0.5 = 1.5. As x increases, y increases.",
+      "prompt": "On xy = −27, use x = 4 and 4.5 to estimate the slope at (4, −6.75). Give the second point. Show both signed changes and the secant slope. Describe how y changes as x increases from 4 to 4.5.",
+      "solution": "The second point is (4.5, −6). The changes are Δx = 0.5 and Δy = 0.75. The secant slope is 0.75/0.5 = 1.5. As x increases from 4 to 4.5, y increases.",
       "criteria": "1 point for the second point and the direction of change. 1 point for using both signed changes to calculate Δy/Δx."
     },
     "followUp": {
