@@ -51,6 +51,43 @@ Set these nonsecret variables in the operator shell. Use the confirmed values.
 The build binds `CONVEX_URL` and `NEXT_PUBLIC_CONVEX_URL` to the same origin. It also binds `NEXT_PUBLIC_SITE_URL`.
 Leave `OPENROUTER_API_KEY`, `OPENROUTER_MODEL_STUDENT_TUTOR` and `IM3_SEED_DEMO` unset.
 
+## Protect school records before a deployment, seed or migration
+
+1. Obtain Daniel's approval for the school export. Confirm the school deployment in the target table. The default production deployment is a different database.
+2. Schedule the update outside class hours. Stop submissions until the data checks pass. An older IM3 worksheet can reject saves between the backend update and the lesson seed.
+3. Use a new private directory on an encrypted volume outside this repository. Set `BACKUP_DIR` to that directory. Disable shell tracing. From `apps/math`, export the named school database once. Use the installed Convex command line interface (CLI).
+
+```sh
+umask 077
+CONVEX_CLI="$PWD/../../node_modules/.bin/convex"
+test -x "$CONVEX_CLI" &&
+test -z "$CONVEX_DEPLOY_KEY$CONVEX_SELF_HOSTED_URL$CONVEX_SELF_HOSTED_ADMIN_KEY" &&
+test "$CONVEX_DEPLOYMENT" = prod:reliable-bullfrog-377 &&
+test "$("$CONVEX_CLI" dashboard --deployment bodangren:integrated-math-3:school --no-open)" = https://dashboard.convex.dev/d/reliable-bullfrog-377 &&
+test -d "$BACKUP_DIR" && test ! -e "$BACKUP_DIR/school.zip" &&
+"$CONVEX_CLI" export --deployment reliable-bullfrog-377 --include-file-storage --path "$BACKUP_DIR/school.zip"
+```
+
+4. Start an empty local Convex instance with a separate database and storage directory. Bind only to loopback. Use separate ports from the development app. Set `RESTORE_PORT` to the port of the empty instance. Verify the instance name and address before import.
+5. In a separate shell, select only that local instance. Set `CONVEX_SELF_HOSTED_URL` and provide `CONVEX_SELF_HOSTED_ADMIN_KEY` in memory. Clear any deployment name or deploy key. Set `CONVEX_CLI` to the same absolute path. Copy only `apps/math/package.json` to the empty working directory. Change to that directory. Check that no project environment files are present.
+
+```sh
+test -z "$CONVEX_DEPLOYMENT$CONVEX_DEPLOY_KEY" &&
+test -n "$CONVEX_SELF_HOSTED_ADMIN_KEY" &&
+test -n "$RESTORE_PORT" &&
+test "$CONVEX_SELF_HOSTED_URL" = "http://127.0.0.1:$RESTORE_PORT" &&
+"$CONVEX_CLI" import "$BACKUP_DIR/school.zip" &&
+"$CONVEX_CLI" export --include-file-storage --path "$BACKUP_DIR/restored.zip"
+```
+
+6. Compare the table names, counts and documents by ID in both archives. Compare the stored files. Check profiles, accounts, classes, enrollments, submissions, progress and skill answers. Record counts and elapsed time only. Stop on any unexplained difference.
+7. Stop the isolated instance. Remove the temporary database and comparison export. Keep the verified source backup under school access controls until rollback is no longer necessary. Keep credentials, records and backups out of Git and logs.
+8. After the release, check class access, lesson assignments, previous answers and progress before reopening the site. Repeat the seed check. A second run must keep the same records.
+
+### If recovery is necessary
+
+Keep submissions closed. A Worker rollback does not restore the database. Preserve any work after the snapshot separately. Restore the snapshot to an isolated instance first. Compare the changes and plan how to recover later submissions. Obtain separate authorization for any production restore. A replacement can erase work saved after the snapshot. Verify the named school deployment again before recovery. Recheck records and class access before the school resumes work.
+
 ## Build and deploy
 
 Run the following commands from `apps/math`. Stop on any failure.
