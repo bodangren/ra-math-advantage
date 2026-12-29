@@ -24,7 +24,9 @@ Combine all evidence for the skills of the objective. An objective is **proficie
 3. The latest result of each required type and of each required skill is correct.
 4. The corrected result is 0.70 or more. Use the recency weight, the 95% lower limit and the guess correction of section 13.1.
 
-An objective has at most six required types, so 12 results are sufficient. Each required type must be able to supply new questions. If one cannot, the state is "not measured".
+For a question with choices, use the probability of guessing all the required parts correctly. Count an open answer as zero chance. For different question formats, use the mean of these probabilities with the same recency weights as the answers.
+
+An objective has at most six required types. Twelve results can cover each type twice. The student must also meet the other conditions. Each required type must be able to supply new questions. If one cannot, the state is "not measured".
 
 | Results | Corrected result | Proficient |
 | --- | --- | --- |
@@ -91,7 +93,7 @@ The simulation used correct answers and kept all assignments open. The time esti
 
 ### Allow time for unfinished work
 
-In the [class calendar trials](./plan.md#verification-on-the-school-calendars), the simulated students selected “I do not know” on every twentieth question. They had nine unfinished objectives across the four courses. The IM1 student needed four extra sessions. IM2 and IM3 each needed one. AP Precalculus needed two. Each session used 12 fresh correct answers. At two minutes per answer, each session would take 24 minutes. The time is an estimate.
+In the [class calendar trials](./plan.md#verification-on-the-school-calendars), the simulated students selected “I do not know” on every twentieth question. They had nine unfinished objectives across the four courses. The IM1 student needed five extra sessions. IM2 and IM3 each needed one. AP Precalculus needed two. Each session used 12 fresh correct answers. At two minutes per answer, each session would take 24 minutes. The time is an estimate.
 
 Check the remaining objectives before the last unit test. Allow time for triangle proofs in IM1, the geometric mean in IM2, trigonometry in IM3 and matrices in AP Precalculus. If a student has the correct method but needs a later answer, schedule the next check on a different day.
 

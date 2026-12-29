@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Mastery Advantage Foundation** — **IN PROGRESS** (2026-12-28)
+   The local school app uses the choices on each question to calculate proficiency. Daily Practice checks an alternative method before it assigns repair. The teacher must still approve the proposed links.
    In the class closure test, all 463 objectives stayed in both reports after each of the four courses closed. The parent report reads one history for all courses. The teacher can follow a lesson standard to the lesson and its objectives.
    Daily Practice version 8 revises 211 forms. IM3 6.4 requires the two conversions before accepting calculator values. AP shows current reviews in Daily Practice. Earlier lesson exercises stay available.
    In local Chrome at 390 pixels, all four completed courses showed the same objectives and blocked new answers. Check the [remaining school requirements](./tracks/mastery-advantage-foundation_20261228/plan.md#verification-and-open-decisions).
@@ -8,7 +9,7 @@
    IM1 14.7 shows five coordinate proofs and the map calculation. IM2 4.1 specifies the shared angle. IM3 6.2 to 6.4 accept equivalent steps. AP 3.8 identifies the tangent branch. AP 3.15 keeps the required interval out of the answer prompt.
    Daily Practice shows a worked example after a missed earlier-course question without a lesson in this course. This covers 325 skills.
    Daily Practice counts each save during feedback. AP and IM3 check the version and store the server seed or form.
-   With one miss in 20, the [course calendars](./tracks/mastery-advantage-foundation_20261228/plan.md#verification-on-the-school-calendars) reached 454 of 463 objectives. Extra practice took four sessions in IM1, one in IM2, one in IM3 and two in AP. All three reports agreed.
+   With one miss in 20, the [course calendars](./tracks/mastery-advantage-foundation_20261228/plan.md#verification-on-the-school-calendars) reached 454 of 463 objectives. Extra practice took five sessions in IM1, one in IM2, one in IM3 and two in AP. All three reports agreed.
    The local calendar simulations reached all 463 objectives with correct answers. The [time estimates](./tracks/mastery-advantage-foundation_20261228/rules.md#6-review-schedule-changes-section-121) exclude the time for lesson work. In IM3 7.1 a first miss did not prevent mastery. One new review restored mastery after an 80-day break.
    An AP check now counts once for each objective. IM1 and IM3 accept one sufficient method. The private IM2 report separates 123 school objectives from seven textbook topic labels.
    The private report distinguishes earlier IM3 link decisions from current Independent evidence. Local Chrome verified the teacher download and the access restriction.
@@ -29,6 +30,7 @@
    *Link: [./tracks/mastery-advantage-foundation_20261228/](./tracks/mastery-advantage-foundation_20261228/)*
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [teacher guide](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#check-progress-before-the-last-unit-test) shows how to use Class mastery to plan the last practice sessions. It separates the old worksheet list from current evidence.
    All 88 test and retake forms and 88 teacher keys passed the local print checks. The [written assessments](./tracks/graph-node-practice-program_20260907/plan.md#change-of-28-december-2026) now specify the required work. The update test covered 571 original sections. All 1,910 affected tests passed.
    Teacher sign-in details now receive focus and exit protection together. The 528 teacher tests and the separate Chrome check passed.
    IM3 8.3 now restores the result of an incorrect answer after a reload. The student can try again or finish the phase.
