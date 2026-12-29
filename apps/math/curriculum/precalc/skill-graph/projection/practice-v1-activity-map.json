@@ -3197,7 +3197,7 @@
       "mode": "guided_practice",
       "alignmentNodeIds": [],
       "props": {
-        "prompt": "Determine the rate sign and rate trend of h on the displayed interval. (2, 3).",
+        "prompt": "Determine the rate sign and rate trend of h on the displayed interval (2, 3).",
         "functionName": "h",
         "interval": [
           2,
@@ -3266,7 +3266,7 @@
       "mode": "independent_practice",
       "alignmentNodeIds": [],
       "props": {
-        "prompt": "Determine the rate sign and rate trend of h on the displayed interval. (3, 4).",
+        "prompt": "Determine the rate sign and rate trend of h on the displayed interval (3, 4).",
         "functionName": "h",
         "interval": [
           3,

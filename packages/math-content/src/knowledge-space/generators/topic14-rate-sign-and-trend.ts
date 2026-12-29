@@ -24,7 +24,7 @@ export const TOPIC14_RATE_SIGN_AND_TREND_NODE_ID =
   "math.precalc.skill.1.4.describe-rate-of-change-behavior-on-intervals";
 
 const SOURCE_PROMPT = "Determine the rate sign and rate trend of h on the interval (3, 4).";
-const GENERATED_PROMPT = "Determine the rate sign and rate trend of h on the displayed interval.";
+const GENERATED_PROMPT = "Determine the rate sign and rate trend of h on the displayed interval";
 const SAMPLE_STEP = 0.25;
 
 type RateAnswer = {

@@ -94,6 +94,9 @@ describe("Topic 1.4 rate sign and trend generator", () => {
       const { interval, points } = variant;
       const derived = classifyFromPoints(points);
 
+      expect(output.prompt).toContain(
+        `on the displayed interval (${interval[0]}, ${interval[1]}).`,
+      );
       expect(points).toHaveLength(5);
       expect(points[0]!.x).toBe(interval[0]);
       expect(points.at(-1)!.x).toBe(interval[1]);
