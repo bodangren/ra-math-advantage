@@ -1,4 +1,5 @@
 "use client";
+import { useLessonHeaders } from "@/components/auth/AuthProvider";
 import { useRouter } from "next/navigation";
 
 import { useRef, useState } from "react";
@@ -53,6 +54,7 @@ export function PrecalculusTopic11DailyCurriculumPilot({
   activityProps: IntervalClassificationProps;
 }) {
   const router = useRouter();
+  const lessonHeaders = useLessonHeaders();
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [message, setMessage] = useState<string | null>(null);
   const idempotencyKeyRef = useRef<string | null>(null);
@@ -67,7 +69,7 @@ export function PrecalculusTopic11DailyCurriculumPilot({
       const response = await fetch("/api/precalc/activities/precalculus-topic-1-1/submissions", {
         method: "POST",
         headers: {
-          "content-type": "application/json",
+          ...lessonHeaders,
           "Idempotency-Key": idempotencyKeyRef.current,
         },
         body: JSON.stringify({}),

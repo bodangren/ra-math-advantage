@@ -1,4 +1,5 @@
 "use client";
+import { useLessonHeaders } from "@/components/auth/AuthProvider";
 import { PracticeProgress, PracticeRetry } from "./PracticeFeedback";
 import { formBLabel, practiceSeed } from "@/lib/precalc/practice/independent-form";
 import {
@@ -126,6 +127,7 @@ export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
           presentationMode: "independent_practice",
         });
   const router = useRouter();
+  const lessonHeaders = useLessonHeaders();
   const [status, setStatus] = useState<PracticeStatus>("idle");
   const [serverResult, setServerResult] = useState<{
     score: number;
@@ -144,7 +146,7 @@ export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
     const evidenceBody = (evidenceBodyRef.current ??= JSON.stringify({ submissionId }));
     const response = await fetch(EVIDENCE_URL, {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: lessonHeaders,
       body: evidenceBody,
     });
     if (!response.ok) throw new Error(PRACTICE_ERROR);
@@ -183,7 +185,7 @@ export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
         const response = await fetch(CREATE_URL, {
           method: "POST",
           headers: {
-            "content-type": "application/json",
+            ...lessonHeaders,
             "Idempotency-Key": idempotencyKey,
             ...(alternate ? { "X-Practice-Form": "B" } : {}),
           },

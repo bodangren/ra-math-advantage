@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+import { StudentSession } from "@/components/auth/AuthProvider";
 import { PrecalculusTopic12PracticePilot } from "@/components/precalc/student/PrecalculusTopic12PracticePilot";
 import {
   PRECALCULUS_TOPIC_12_GUIDED_ACTIVITY_ID,
@@ -131,7 +132,11 @@ describe("PrecalculusTopic12PracticePilot", () => {
           }),
         );
       vi.stubGlobal("fetch", fetchMock);
-      render(<PrecalculusTopic12PracticePilot mode={mode} />);
+      render(
+        <StudentSession id="ana">
+          <PrecalculusTopic12PracticePilot mode={mode} />
+        </StudentSession>,
+      );
 
       chooseOption(variant);
       fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
@@ -161,6 +166,8 @@ describe("PrecalculusTopic12PracticePilot", () => {
       expect(envelope).not.toHaveProperty("correctAnswer");
 
       const evidenceCall = fetchMock.mock.calls[1] as unknown[];
+      for (const call of [createCall, evidenceCall])
+        expect(new Headers((call[1] as RequestInit).headers).get("x-lesson-user")).toBe("ana");
       expect(evidenceCall[0]).toBe("/api/precalc/learning-evidence/precalculus-pilot");
       expect(requestBody(evidenceCall)).toEqual({ submissionId: `${mode}-submission` });
     },

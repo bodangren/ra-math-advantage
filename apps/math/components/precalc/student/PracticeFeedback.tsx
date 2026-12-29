@@ -34,6 +34,7 @@ export function PracticeRetry({
             ? "Your answer was not saved. Ask your teacher to check the Worked example and confirm instruction. Then retry the save."
             : "We could not confirm the save. Try again."}
       </p>
+      <p>If another student signed in, sign in to your account in a new tab. Then retry here.</p>
       <button type="button" className="btn-secondary" onClick={() => void retry()}>
         {saved ? "Retry progress update" : "Retry save"}
       </button>

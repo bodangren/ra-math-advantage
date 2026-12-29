@@ -1,4 +1,5 @@
 "use client";
+import { useLessonHeaders } from "@/components/auth/AuthProvider";
 import { PracticeProgress, PracticeRetry } from "./PracticeFeedback";
 import { formBLabel, practiceSeed } from "@/lib/precalc/practice/independent-form";
 import {
@@ -127,6 +128,7 @@ export function PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot({
           presentationMode: "independent_practice",
         };
   const router = useRouter();
+  const lessonHeaders = useLessonHeaders();
   const [status, setStatus] = useState<PracticeStatus>("idle");
   const [serverFeedback, setServerFeedback] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -140,7 +142,7 @@ export function PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot({
   async function deliverEvidence(submissionId: string) {
     const response = await fetch(EVIDENCE_URL, {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: lessonHeaders,
       body: JSON.stringify({ submissionId }),
     });
     if (!response.ok) throw new Error(PRACTICE_ERROR);
@@ -174,7 +176,7 @@ export function PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot({
         const response = await fetch(CREATE_URL, {
           method: "POST",
           headers: {
-            "content-type": "application/json",
+            ...lessonHeaders,
             "Idempotency-Key": createKeyRef.current ?? createIdempotencyKey(),
             ...(alternate ? { "X-Practice-Form": "B" } : {}),
           },

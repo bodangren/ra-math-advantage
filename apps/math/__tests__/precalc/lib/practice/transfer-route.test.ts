@@ -1,9 +1,13 @@
 import { expect, it, vi } from "vitest";
 import { POST } from "@/app/api/precalc/activities/transfer/submissions/route";
 const { claims, save } = vi.hoisted(() => ({ claims: vi.fn(), save: vi.fn() }));
-vi.mock("@/lib/precalc/request", () => ({ requirePrecalcStudent: claims }));
+vi.mock("@/lib/auth/server", () => ({ requireStudentRequestClaims: claims }));
 vi.mock("@/lib/convex/server", () => ({
-  internal: { precalc: { course: { submitTransferPractice: "save" } } },
+  fetchInternalQuery: async () => [{ courseKey: "precalc", status: "active" }],
+  internal: {
+    auth: { listCourseAccess: "access" },
+    precalc: { course: { submitTransferPractice: "save" } },
+  },
   fetchInternalMutation: save,
 }));
 it("uses the signed-in account and rejects browser scores, bad answers and changed attempts", async () => {
