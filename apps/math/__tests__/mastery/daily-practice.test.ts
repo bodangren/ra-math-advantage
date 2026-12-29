@@ -231,6 +231,25 @@ describe("saved answers", () => {
     expect(new Set(report.map((row: any) => row.state))).toEqual(new Set(["mastered"]));
   });
 
+  it("resets both practice counts at midnight in Bangkok and keeps the last answer", async () => {
+    const { w, scope, answer } = await school("im3", "6.1");
+    const check = async (today: number, lastAt: number) => {
+      const args = { ...scope("Ana"), now: Date.now() };
+      expect(await w.run("dailyPractice:getNext", args)).toMatchObject({ today });
+      expect(await w.run("mastery:getPractice", args)).toMatchObject({ today, lastAt });
+    };
+    const midnight = Date.parse("2027-01-05T00:00:00+07:00");
+    vi.setSystemTime(midnight - 1);
+    await answer(true);
+    await check(1, midnight - 1);
+    vi.setSystemTime(midnight);
+    await check(0, midnight - 1);
+    await answer(false);
+    await check(1, midnight);
+    vi.setSystemTime(Date.parse("2027-01-05T00:00:00Z"));
+    await check(1, midnight);
+  });
+
   it("shows the teacher the skills that need help and the reviews that are due", async () => {
     const { w, scope, answer } = await school("im3", "6.1");
     const practice = (now = Date.now()) => w.run("mastery:getPractice", { ...scope("Ana"), now });
