@@ -31,6 +31,18 @@ it("keeps the worked step distinct from the answer to the return problem", () =>
   }
 });
 
+it("gives enough information for the sampling, wheel and regression checks", () => {
+  expect(written["8.1-1"][0]).toContain("fixed interval");
+  expect(written["8.1-5"][3]).toMatch(/select one/i);
+  expect(written["9.3-4"][0]).toMatch(/rim.*vertical wheel.*fixed axle/);
+  const key = written["2.2-4"][3];
+  expect(key).toContain("48 + t");
+  expect(key).toContain("0.003");
+  expect(key).toContain("0.945");
+  expect(key).toMatch(/cubic coefficient is zero/);
+  expect(key).toContain("283 vehicles");
+});
+
 it("states the assumptions needed for the model and the full boundary", () => {
   expect(written["1.1-2"][2]).toMatch(/quadratic function/);
   expect(written["1.5-11"][0]).toMatch(/downward-opening quadratic/);

@@ -167,7 +167,7 @@
     "check": "Solve Q = 3(u + v) for v. Why can you divide by 3?",
     "help": "The factor 3 is nonzero. Divide both sides by 3 to get Q/3 = u + v. Subtract u to obtain v = Q/3 − u.",
     "entry": {
-      "prompt": "A car starts at speed v. It moves in a straight line with constant acceleration a. In t seconds it travels a distance d = vt + at²/2. Solve for a. What restriction does division require? Find a for d = 76 m, v = 5 m/s and t = 4 s. Check your answer.",
+      "prompt": "A car moves in a straight line with initial velocity v and constant acceleration a. Its displacement after t seconds is d = vt + at²/2. Solve for a. What restriction does division require? Find a for d = 76 m, v = 5 m/s and t = 4 s. Check your answer.",
       "solution": "Subtract vt from both sides. Multiply by 2 to get 2(d − vt) = at². Divide by t², with t ≠ 0. Thus a = 2(d − vt)/t². The acceleration is 2(76 − 20)/16 = 7 m/s². Check 5(4) + 7(4²)/2 = 76 m."
     },
     "return": {
@@ -271,7 +271,7 @@
       "solution": "Treat x + 4 and 2x − 1 as the two bases of a difference of squares. Multiply their difference by their sum. This gives (5 − x)(3x + 3). The product is zero at x = 5 or x = −1."
     },
     "return": {
-      "prompt": "A formula contains 25t² − (3t + 14)². Find a form that shows exactly when this quantity is zero. Explain which features led you to that form. State every such value of t.",
+      "prompt": "A formula contains 25t² − (3t + 14)². Factor the expression. Explain which features led you to those factors. Find all values of t that make the expression zero.",
       "solution": "Recognize 25t² as (5t)². Use the difference and sum of 5t and the whole expression 3t + 14. This gives (2t − 14)(8t + 14). The zeros are t = 7 and t = −7/4."
     },
     "confirmation": {
@@ -284,7 +284,7 @@
     "lesson": "IM1 8.5",
     "row": 300,
     "criteria": "Require a general derivation with cancellation and the restriction on the ratio. Check the first term, ratio, term count and units in the application. A list of terms alone does not show the derivation.",
-    "check": "The first three terms are 7, 21 and 63. Write a formula for term n, starting at n = 1. Which power of the ratio occurs in term 5?",
+    "check": "A geometric sequence starts with 7, 21 and 63. Write a formula for term n, starting at n = 1. Which power of the ratio occurs in term 5?",
     "help": "Divide consecutive terms to get the ratio 3. The first term uses 3⁰. Term n is 7 × 3ⁿ⁻¹. Term 5 uses 3⁴ because only four multiplications follow the first term.",
     "entry": {
       "prompt": "A display has 6 lights in the first row. Each new row has three times as many lights as the preceding row. Derive the sum formula for n terms of a geometric sequence with first term a and common ratio r ≠ 1. Explain the restriction on r. Use the formula to find the total lights in the first five rows.",
@@ -589,15 +589,15 @@
     "check": "If the vertex is wrong, write x² − 12x + 8 as (x − h)² + k. Find the axis and vertex. If the rate is wrong, use IM2 10.7. Rewrite 0.7225^(t/2) with exponent t. If t is in months, what is the monthly percent change?",
     "help": "Half of −12 is −6. Add and subtract 36 to get (x − 6)² − 28. The axis is x = 6 and the vertex is (6, −28). For the rate, 0.85² = 0.7225. The power rule gives (0.85²)^(t/2) = 0.85^t. The multiplier is 0.85, so the monthly decrease is 15%.",
     "entry": {
-      "prompt": "An arch has profile q(x) = −x² + 4x − 3. Both coordinates are in meters. The input x gives horizontal position relative to a marker. The output gives height relative to a horizontal reference line. Negative heights are below the line. Rewrite the formula in two ways. Explain what the zeros, symmetry and extreme value tell you about the arch. An account has balance B(t) = 80(1.21)^(t/2) dollars after t years. Rewrite B with exponent t. Explain the yearly percent change.",
+      "prompt": "An arch has profile q(x) = −x² + 4x − 3. Both coordinates are in meters. The input x gives horizontal position relative to a marker. The output gives height relative to a horizontal reference line. Negative heights are below the line. Factor the quadratic. Then complete the square. Explain what the zeros, symmetry and extreme value tell you about the arch. An account has balance B(t) = 80(1.21)^(t/2) dollars after t years. Rewrite B with exponent t. Explain the yearly percent change.",
       "solution": "Factor to get −(x − 1)(x − 3), so the zeros are 1 and 3. Completing the square gives −(x − 2)² + 1. The axis is x = 2. The maximum is 1 because the squared term is subtracted. The arch meets the line at x = 1 m and x = 3 m. Its highest point is 1 m above the line at x = 2 m. Points at equal distances from x = 2 m have the same height. Since √1.21 = 1.1, B(t) = 80(1.1)^t. Each year the balance increases by 10%."
     },
     "return": {
-      "prompt": "A trough has profile g(x) = x² + 6x + 5. Both coordinates are in meters. The input x gives horizontal position relative to a marker. The output gives height relative to a horizontal reference line. Negative heights are below the line. Rewrite the formula in two ways. Explain what the zeros, symmetry and extreme value tell you about the trough. A filter leaves M(t) = 45(0.5625)^(t/2) grams after t hours. Write an equivalent formula with exponent t. Interpret the hourly percent change.",
+      "prompt": "A trough has profile g(x) = x² + 6x + 5. Both coordinates are in meters. The input x gives horizontal position relative to a marker. The output gives height relative to a horizontal reference line. Negative heights are below the line. Factor the quadratic. Then complete the square. Explain what the zeros, symmetry and extreme value tell you about the trough. A filter leaves M(t) = 45(0.5625)^(t/2) grams after t hours. Write an equivalent formula with exponent t. Interpret the hourly percent change.",
       "solution": "The factors (x + 1)(x + 5) give zeros −1 and −5. Add and subtract 9 to get (x + 3)² − 4. The axis is x = −3. The minimum is −4 because the square is nonnegative. The trough meets the line at x = −5 m and x = −1 m. Its lowest point is 4 m below the line at x = −3 m. Points at equal distances from x = −3 m have the same height. Since √0.5625 = 0.75, M(t) = 45(0.75)^t. The mass decreases by 25% each hour."
     },
     "confirmation": {
-      "prompt": "A channel has profile p(x) = 2x² − 28x + 90. Both coordinates are in meters. The input x gives horizontal position relative to a marker. The output gives height relative to a horizontal reference line. Negative heights are below the line. Rewrite the formula in two ways. Explain what the zeros, symmetry and extreme value tell you about the channel. A culture has mass C(t) = 66(1.728)^(t/3) milligrams after t days. Rewrite the model with exponent t. Explain the percent change each day.",
+      "prompt": "A channel has profile p(x) = 2x² − 28x + 90. Both coordinates are in meters. The input x gives horizontal position relative to a marker. The output gives height relative to a horizontal reference line. Negative heights are below the line. Factor the quadratic. Then complete the square. Explain what the zeros, symmetry and extreme value tell you about the channel. A culture has mass C(t) = 66(1.728)^(t/3) milligrams after t days. Rewrite the model with exponent t. Explain the percent change each day.",
       "solution": "Factor out 2. Then 2(x − 5)(x − 9) gives zeros 5 and 9. Completing the square gives 2((x − 7)² − 4) = 2(x − 7)² − 8. The axis is x = 7. The minimum is −8 because the square has a positive coefficient. The channel meets the line at x = 5 m and x = 9 m. Its lowest point is 8 m below the line at x = 7 m. Points at equal distances from x = 7 m have the same height. Since 1.2³ = 1.728, C(t) = 66(1.2)^t. The mass increases by 20% per day."
     }
   },
@@ -686,7 +686,7 @@
     "lesson": "IM3 9.3",
     "row": 842,
     "criteria": "Check the amplitude, midline, frequency with units and the starting position or direction. Accept any equivalent sinusoidal model. Check that the model predicts the requested value.",
-    "check": "If the frequency is wrong, a fan turns 3 times in 12 seconds. Find the period and the angle in radians through which it turns in one second.",
+    "check": "A fan turns at constant speed. It makes 3 turns in 12 seconds. Find the period and the angle in radians through which it turns in one second.",
     "help": "One turn takes 12/3 = 4 seconds. A full turn is 2π radians, so the fan turns through 2π/4 = π/2 radians in one second.",
     "entry": {
       "prompt": "A buoy moves sinusoidally from 1 m to 5 m above a sensor. It completes 3 cycles per minute. At t = 0 it crosses its midline going up. Choose a function for height in meters at t seconds. Explain the amplitude, midline, frequency and starting direction. Predict the height after 15 seconds.",
