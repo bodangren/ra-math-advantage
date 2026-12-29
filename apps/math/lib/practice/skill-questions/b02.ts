@@ -1146,6 +1146,20 @@ export const b02: SkillQuestions[] = [
         ],
         t + 3 * kind,
       );
+      if (seed % 2 === 1) {
+        const left = pi(2 * b * c - below * cb, 2 * b * cb);
+        const right = pi(2 * b * c + below * cb, 2 * b * cb);
+        return q(
+          `A branch of y = A tan(B(θ − h)) + D has consecutive vertical asymptotes at θ = ${left} and θ = ${right}. Use radians. Take B > 0 and choose h between the asymptotes.\nMeasure the horizontal distance from the left asymptote to the right one. At one quarter of this distance, y = ${m(d - a)}. At three quarters, y = ${m(d + a)}. Find the four parameters.`,
+          [
+            [asPi("h"), c / cb],
+            [`B${orFraction}`, b / below],
+            ["A", a],
+            ["D", d],
+          ],
+          "The midpoint gives h. The distance between the asymptotes is π/B. At the quarter points, the tangent values are −1 and 1. Use both heights to find A and D.",
+        );
+      }
       const degrees = kind === 1;
       const center = degrees ? `${m((180 * c) / cb)}°` : pi(c, cb);
       const minus = plus(center.startsWith("−") ? center.slice(1) : `−${center}`);
@@ -1770,44 +1784,48 @@ export const b02: SkillQuestions[] = [
       const kind = seed % 6;
       // Point B is on an axis for one kind of question.
       const axis = at([18, 12, 6, 18, 12], t);
-      const B: [x: string, y: string, radius: Field, u: number] =
+      const B: [x: string, y: string, radiusCoefficient: number, u: number] =
         kind === 5
           ? [
               axis === 12 ? `−${n}` : "0",
               axis === 6 ? `${n}` : axis === 18 ? `−${n}` : "0",
-              ["Point B: r", n],
+              n,
               axis,
             ]
           : kind % 3 === 0
-            ? [
-                signed(sx, `${n}`),
-                signed(sy, `${n}`),
-                ["Point B: r. Write it as n√2 and enter n", n],
-                3,
-              ]
+            ? [signed(sx, `${n}`), signed(sy, `${n}`), n, 3]
             : kind % 3 === 1
-              ? [signed(sx, `${n}`), signed(sy, root), ["Point B: r", 2 * n], 4]
-              : [signed(sx, root), signed(sy, `${n}`), ["Point B: r", 2 * n], 2];
+              ? [signed(sx, `${n}`), signed(sy, root), 2 * n, 4]
+              : [signed(sx, root), signed(sy, `${n}`), 2 * n, 2];
       const angle =
         kind === 5 ? axis : sx > 0 ? (sy > 0 ? B[3] : 24 - B[3]) : sy > 0 ? 12 - B[3] : 12 + B[3];
       const complex = seed % 4 === 3 && kind !== 5;
       const point = complex
         ? `Point B shows the complex number ${B[0]}${B[1].startsWith("−") ? ` − ${B[1].slice(1)}` : ` + ${B[1]}`}${B[1].includes("√") ? " " : ""}i. Write this number as r(cos θ + i sin θ)`
         : `Point B has the rectangular coordinates (${B[0]}, ${B[1]}). Find its polar coordinates (r, θ)`;
+      const bothRadii = seed % 2 === 1;
+      const format = kind % 3 === 0 ? ". Write it as n√2 and enter n" : "";
+      const fields: Field[] = [
+        coordinate("x-coordinate", cosSign(u), 6 - reference(u)),
+        coordinate("y-coordinate", sinSign(u), reference(u)),
+        [`Point B: ${bothRadii ? "positive r" : "r"}${format}`, B[2]],
+        pick(
+          "Point B: position",
+          [...quadrants, "On an axis"],
+          kind === 5 ? "On an axis" : quadrant(sx, sy),
+        ),
+        [asPi(bothRadii ? "Point B: θ for positive r" : "Point B: θ"), angle / 12],
+      ];
+      if (bothRadii) {
+        fields.push(
+          [`Point B: negative r${format}`, -B[2]],
+          [asPi("Point B: θ for negative r"), turn(angle + 12) / 12],
+        );
+      }
       return q(
-        `Point A has the polar coordinates (${m(r)}, ${pi(u, 12)}). Find its rectangular coordinates.\n${point} with r > 0 and 0 ≤ θ < 2π.`,
-        [
-          coordinate("x-coordinate", cosSign(u), 6 - reference(u)),
-          coordinate("y-coordinate", sinSign(u), reference(u)),
-          B[2],
-          pick(
-            "Point B: position",
-            [...quadrants, "On an axis"],
-            kind === 5 ? "On an axis" : quadrant(sx, sy),
-          ),
-          [asPi("Point B: θ"), angle / 12],
-        ],
-        "For point A, use x = r cos θ and y = r sin θ. Keep the sign of r. For point B, use r² = x² + y² and tan θ = y/x. Then use the signs of x and y to put the angle in the correct quadrant or on the correct axis.",
+        `Point A has the polar coordinates (${m(r)}, ${pi(u, 12)}). Find its rectangular coordinates.\n${point} with r > 0 and 0 ≤ θ < 2π.${bothRadii ? " Give another pair (r, θ) for point B with r < 0 and 0 ≤ θ < 2π." : ""}`,
+        fields,
+        `For point A, use x = r cos θ and y = r sin θ. Keep the sign of r. For point B, use r² = x² + y². Check for points on the axes before you use tan θ = y/x. Use the signs of x and y to select the quadrant.${bothRadii ? " For a negative radius, turn the ray by π. Keep the angle in the given interval." : ""}`,
       );
     },
   },

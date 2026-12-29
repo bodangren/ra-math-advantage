@@ -8,6 +8,7 @@ const bodySchema = z.strictObject({
   courseKey: z.string().refine(isCourseKey),
   skillId: z.string().trim().min(1).max(180),
   recorded: z.number().int().min(0).max(1000),
+  paperTask: z.enum(["first", "second"]).optional(),
   correct: z.boolean(),
 });
 

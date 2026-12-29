@@ -1436,6 +1436,7 @@ export const recordPaperResult = internalMutation({
     skillId: v.string(),
     /** The number of recorded results that the page showed. Thus a second click saves nothing. */
     recorded: v.number(),
+    paperTask: v.optional(v.union(v.literal("first"), v.literal("second"))),
     correct: v.boolean(),
   },
   returns: v.boolean(),
@@ -1448,7 +1449,7 @@ export const recordPaperResult = internalMutation({
     const now = Date.now();
     const report = await masteryReport(ctx, studentId, courseKey, now);
     const skill = report?.practice.usedUp.find((item) => item.skillId === skillId);
-    if (skill?.recorded !== recorded) return false;
+    if (skill?.recorded !== recorded || skill.paperTask !== args.paperTask) return false;
     await ctx.db.insert("skill_answers", {
       studentId,
       courseKey,
@@ -1456,6 +1457,7 @@ export const recordPaperResult = internalMutation({
       skillId,
       form: recorded,
       version: 0,
+      ...(skill.paperTask && { paperTask: skill.paperTask }),
       answers: [],
       correct: [correct],
       submittedAt: now,

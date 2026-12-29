@@ -42,7 +42,7 @@ export default async function StudentPracticePage({ params }: { params: CoursePa
         <p>
           {daily
             ? daily.usedUp.length
-              ? "You used all the questions of these skills. Ask your teacher for help."
+              ? "No new questions are available for this work. Ask your teacher for a question on paper."
               : "You finished the practice that is due now. Come back tomorrow, or continue your lessons."
             : "Ask your teacher to add you to a class."}
         </p>

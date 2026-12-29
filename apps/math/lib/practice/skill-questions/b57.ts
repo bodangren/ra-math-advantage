@@ -513,6 +513,28 @@ const dataModels = rotate(
   threeModels(MIXED, 1),
 );
 
+const separateModels = (i: number) => {
+  const m = at([4, -5, 3, -7], i);
+  const b = at([12, 17, -15, 11, 23], i);
+  const c = at([8, 32, 16, 24], i);
+  const k = at([3, 0.5, 2, 1.5, 1.25], i);
+  const a = at([2, -3, 1, -2, 3], i);
+  const d = at([5, -7, 9, -11], i);
+  const initial = 20 + (i % 7);
+  return q(
+    `Fit each model to its own points.\nL(x) = mx + b passes through (1, ${show(m + b)}) and (3, ${show(3 * m + b)}).\nE(x) = c · k^x passes through (1, ${show(c * k)}) and (3, ${show(c * k ** 3)}). Use a positive base.\nQ(x) = ax² + dx + ${initial} passes through (1, ${show(a + d + initial)}) and (3, ${show(9 * a + 3 * d + initial)}). ${EXACT}`,
+    [
+      ["Slope m of the line", m],
+      ["Intercept b of the line", b],
+      ["Initial value c of the exponential model", c],
+      ["Base k of the exponential model", k],
+      ["Coefficient a of x² in the quadratic", a],
+      ["Coefficient d of x in the quadratic", d],
+    ],
+    "Use the slope to find the intercept. Divide the exponential outputs to find the square of the base. Substitute both points of the quadratic to get two equations for a and d.",
+  );
+};
+
 // ---------- 954: residual analysis ----------
 
 // c, m, p, r for L(t) = c + mt and E(t) = c·(p/r)^t
@@ -2001,7 +2023,10 @@ export const b57: SkillQuestions[] = [
     id: id("model-with-exponential-functions-and-handle-hidden-proportionality"),
     make: exponentialModels,
   },
-  { id: id("fit-three-function-families-to-data"), make: dataModels },
+  {
+    id: id("fit-three-function-families-to-data"),
+    make: (form) => (form % 3 === 1 ? separateModels(Math.floor(form / 3)) : dataModels(form)),
+  },
   { id: id("validate-function-models-with-residual-analysis"), make: residualAnalysis },
   { id: id("compute-and-analyze-function-compositions"), make: compositions },
   { id: id("evaluate-compositions-of-functions-for-given-values"), make: compositionValues },

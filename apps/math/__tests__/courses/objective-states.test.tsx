@@ -10,6 +10,11 @@ const objective: ObjectiveRow = {
   needed: 12,
 };
 
+it("explains why twelve correct answers of one type still need practice", () => {
+  render(<ObjectiveStates rows={[{ ...objective, otherTypeNeeded: 2 }]} />);
+  expect(screen.getByText("Answer 2 more questions of a different type.")).toBeVisible();
+});
+
 it("shows missing answers separately from errors, even after 12 answers", () => {
   const skills = [
     { title: "Plot a midpoint", results: 0 },

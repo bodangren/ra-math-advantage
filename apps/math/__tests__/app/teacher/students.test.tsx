@@ -16,6 +16,9 @@ vi.mock("@/lib/auth/server", () => ({
   requireTeacherSessionClaims: vi.fn().mockResolvedValue(mockClaims),
 }));
 
+const example = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/practice/skill-questions", () => ({ publicQuestion: example }));
+
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: vi.fn() as unknown as import("vitest").Mock<any>,
   internal: {
@@ -131,6 +134,37 @@ const mockStudentDetail = {
 describe("StudentsPage", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+  });
+
+  it("loads only the requested paper example, including form zero and its graph", async () => {
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    example.mockReturnValue({
+      prompt: "Find the slope.",
+      fields: [{ label: "Slope of the line" }],
+      chart: {
+        kind: "curve",
+        description: "A line",
+        points: [
+          [0, 0],
+          [2, 4],
+        ],
+      },
+    });
+    vi.mocked(fetchInternalQuery)
+      .mockResolvedValueOnce(mockDashboardData)
+      .mockResolvedValueOnce({
+        ...mockStudentDetail,
+        usedUp: [
+          { skillId: "a", title: "Slope", recorded: 0, paperTask: "first", exampleForm: 0 },
+          { skillId: "b", title: "Intercept", recorded: 1 },
+        ],
+      })
+      .mockResolvedValueOnce([]);
+    const { default: Page } = await import("@/app/teacher/students/page");
+    render(await Page({ searchParams: Promise.resolve({ id: "student-1" }) }));
+    expect(example).toHaveBeenCalledExactlyOnceWith("a", 0);
+    expect(screen.getByText("Find the slope.")).toBeVisible();
+    expect(screen.getByRole("img", { name: "A line" })).toBeVisible();
   });
 
   it("shows saved written responses only for the selected lesson", async () => {

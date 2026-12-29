@@ -60,6 +60,35 @@ async function sharedObjective(w: World, courseKey: Course, goal: string) {
   return student.find((row) => row.name.startsWith(goal))!;
 }
 
+it("requires another way to compare rates after twelve AP 1.2.A graph checks", async () => {
+  const { w, next, answer } = await school("precalc", "1.2");
+  for (let i = 0; i < 12; i++) {
+    at(Math.floor(i / 6), i);
+    await w.skillCheck("Ana", "1.2", 859);
+  }
+  const report = () => sharedObjective(w, "precalc", "1.2.A");
+  expect(await report()).toMatchObject({ results: 12, state: "not enough evidence" });
+  at(2);
+  let comparisons = 0;
+  for (let i = 0; i < 12 && comparisons < 2; i++) {
+    at(2, i);
+    const item = await next();
+    expect(item).toBeTruthy();
+    if (item.skillId.endsWith("compare-pointwise-rates-of-change-from-graphs"))
+      expect(item.form % 3).not.toBe(0);
+    const { saved } = await answer(true);
+    expect(saved.correct.every(Boolean)).toBe(true);
+    if (
+      item.skillId.endsWith("compare-pointwise-rates-of-change-from-graphs") &&
+      item.form % 3 !== 0
+    )
+      comparisons++;
+    if (comparisons < 2) expect((await report()).state).toBe("not enough evidence");
+  }
+  expect(comparisons).toBe(2);
+  expect((await report()).state).toBe("mastered");
+});
+
 it.each([
   ["precalc", "3.2", "3.2.A", "Evaluate tangent from terminal ray coordinates"],
   ["im2", "11.1", "Add polynomials", "Add polynomials by combining like terms"],
