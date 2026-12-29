@@ -276,8 +276,8 @@ Codex review 2 (29 December, `codex-review-2.md`): not approved for all four cou
 
 - [x] Merge each checked batch into `curriculum/skill-links.json` and `lib/practice/skill-questions/`. Remove the first question sets after the last batch.
 - [x] Correct each skill whose questions need a later lesson than its first lesson. The merge script lists them. Known: exponential inequalities with unequal bases (Lesson 5.2 before Lesson 6.3).
-- [ ] Run the student paths of the review, all tests, the build and the browser checks.
-- [ ] Send the result to Codex. Correct the findings. Repeat until Codex approves IM1, IM2, IM3 and AP Precalculus.
+- [x] Ran the student paths, application tests, builds and browser checks. See [the latest results](#full-series-work-after-the-handoff-on-29-december).
+- [x] Two independent reviewers accepted the changes for the four courses under the conditions of review 7. Classroom and release approval remain open.
 - Open for Daniel: the approval of the links as a teacher, and the practice time with a real class.
 
 Codex review 3 (29 December, `codex-review-3.md`): not approved for all four courses. It has 12 findings. The corrections:
@@ -322,7 +322,7 @@ Codex review 6 (29 December, `codex-review-6.md`): not approved for all four cou
 - [x] The proofs for SSS and SAS do not show the postulate. The student selects it.
 - [x] Lesson 7.1, Example 3 has the correct product. The text of all lessons of the four courses was checked step by step. About 70 statements, steps and exercises are corrected.
 - [x] The formulas of IM3 Modules 6 to 9 showed as code, for example `sin theta = y/r`. They show as math now.
-- [ ] Repeat the simulations, all tests, the build and the browser tests. Send the result to Codex.
+- [x] Repeated the simulations, application tests, builds and browser journeys. See the results after review 7.
 
 Codex review 7 (29 December, `codex-review-7.md`): not approved for all four courses. This decision applied before the corrections and the independent review below.
 
@@ -340,21 +340,41 @@ Codex review 7 (29 December, `codex-review-7.md`): not approved for all four cou
 
 ### Full series work after the handoff on 29 December
 
+#### Verification and open decisions
+
+- At `3c2bc39d0` the complete high school run passed 22,992 tests in 1,161 files. Six tests were skipped. No test failed. The earlier focus failure is fixed. The package run passed 4,142 tests in 20 workspaces. Formatting, lint, type checks, Measure Doctor and both builds passed.
+- Local Chrome passed 45 signed-in checks. Three deliberate layout failures stayed disabled. A separate Chrome check verified focus and the exit warning with a simulated teacher account response. See the [school app plan](../graph-node-practice-program_20260907/plan.md#change-of-28-december-2026).
+
+- The simulations reached 463 of 463 objectives with the adjusted IM1 calendar. All three individual reports agreed. All 12 acceptance scenarios passed. The cases below include errors and correct answers. The results do not establish classroom timing.
+- The focused run passed 1,767 tests in 47 files. It included the 1,201 skills, saved work, the practice queue and the reports. The bank tests checked every generated question against its key. The independent checks included the full IM1 proof comparisons, polynomial order, change of base, periodic functions and the AP task types. Key agreement alone cannot verify the mathematics of every problem.
+- A separate reviewer accepted the changes for AP two-task evidence, reciprocal equations, IM2 lesson standards and the IM1 calendar. The 2,074 proposed links still need the teacher decision. See [40 examples](./proposed-links/current-sample.md).
+- The school tests still need an ordinary class period, a mastery period, an iPhone and the additional teacher in the actual school. Use Task 7.2. Obtain Daniel's approval for a protected school backup. Verify the restore in isolation. Obtain release approval and verify the live site. The local restore used test data only.
+
 #### Verification on the school calendars
+
+- [x] Task 7.1. `bca144e20` The [IM1 pacing option](../../../apps/math/curriculum/im1/calendar.md) keeps the annual allowance below 2,448 answers. The adjusted limits allow 2,436. The student used 2,342. All 145 objectives reached mastery. Verify the time in class.
 
 These simulations use the local server functions in memory. They keep each assignment open. They check fresh questions and compare the full student, teacher and parent reports. All three reports agreed. A correct simulated student used the answer key. The runs measure time and coverage under the stated assumptions. They cannot establish the accuracy of the keys.
 
 | Course | Schedule | Daily Practice answers | Mastered objectives |
 | --- | --- | ---: | ---: |
-| IM1 | 180 school days, 93 lessons. Up to 12 daily and up to 20 total on mastery days | 2,335 | 141 of 145 |
-| IM1 | Same calendar. Up to 12 daily plus 20 more on each of 36 mastery days | 2,653 | 145 of 145 |
+| IM1 | 180 school days, 93 lessons. Up to 12 daily and up to 20 total on mastery days | 2,333 | 141 of 145 |
+| IM1 | Same calendar. Up to 11 daily in Modules 1 to 11 and 15 in Modules 12 to 14. Up to 20 total on mastery days | 2,342 | 145 of 145 |
+| IM1 | Same calendar. Up to 12 daily plus 20 more on each of 36 mastery days | 2,651 | 145 of 145 |
 | IM2 | 180 school days, 96 lessons. Up to 12 daily and up to 20 total on mastery days | 2,032 | 123 of 123 |
 | IM3 | 52 lessons. Three weekdays per lesson, up to 12 each day | 1,828 | 105 of 105 |
-| AP Precalculus | 58 lessons. Three weekdays per lesson, up to 12 each day | 1,428 | 90 of 90 |
+| AP Precalculus | 58 lessons. Three weekdays per lesson, up to 12 each day | 1,431 | 90 of 90 |
 
-The IM1 and IM2 simulations also submitted all 189 Independent sets and checkpoints on the last instruction day of each lesson. The longer IM1 run used 1,713 class questions and 940 reviews. IM3 and AP measured the queue alone. The shorter IM1 run left four triangle objectives incomplete. The student still needed at least 34 fresh answers. The construction objective had six answers. Angle-side-angle and angle-angle-side proofs each had three. Coordinate proofs had two. At two minutes per answer, the longer run allows 24 minutes outside the mastery period and 40 minutes in it. Verify the time with students before treating it as a class schedule. Keep the same evidence requirement.
+The IM1 and IM2 simulations submitted all 189 Independent sets and checkpoints. The student completed each set on the last instruction day of the lesson. IM3 and AP measured the queue alone. The uniform IM1 schedule left four triangle objectives incomplete. Construction had six answers. Angle-side-angle and angle-angle-side proofs each had three. Coordinate proofs had two.
+
+The adjusted IM1 schedule used 1,645 class questions and 697 reviews. The longer schedule used 1,711 class questions and 940 reviews. Both retained all lesson assignments and the same evidence rules. The adjusted schedule used nine more answers than the uniform schedule. It moved time to the last 40 days. At two minutes per answer, allow up to 22 minutes on 111 days, 30 minutes on 33 days and 40 minutes on the 36 mastery days. Errors and written proofs can take longer. Check this with students.
 
 #### January entry and return after a break
+
+- [x] Task 5.2. Two students started without a history. Both missed the first question and the first IM1 check. All later answers were correct. The server alternated class work and repair. Each student answered eight questions per day.
+  - IM3 6.3. The student missed an exponential equation that requires common logarithms. Question 4 found a gap in IM1 2.3. Questions 12 and 14 checked new multi-step equations. Question 16 returned to the original IM3 skill with a different equation.
+  - AP 3.1. Question 2 found a gap in IM1 3.2 after a missed periodic function question. Questions 6, 8 and 10 checked numerical function inputs. Question 14 returned to a different periodic function question.
+  - In both cases the target objective stayed at one result through the repair. Only the new answer to the target increased the count to two.
 
 In each simulation, one student entered both IM3 6.1–6.5 and AP 3.1–3.15. AP ran first. Each course allowed eight answers per weekday. Both students reached all 10 IM3 and 20 AP objectives. Each missed a review in both courses after 90 days away.
 
@@ -367,9 +387,14 @@ The first check counted all AP report rows as assigned work. The shared IM3 evid
 
 #### Classroom paths
 
-- [~] Task 3.4. Add a second operation to Daily Practice for AP 1.3.A, 2.6.A, 3.8.C, 3.13.A and 4.12.A. Keep earlier answers with their original question type. Use the existing version field. Preserve the set of 60 forms for each skill.
+- [x] Task 6.1. `1fcd6631d` The teacher sees IM2 1.5 under Number and Quantity and 5.8 under Geometry when assigned. Neither has a school objective. Both show lesson practice and the relevant standards. The report retains 123 objectives. A teacher in a different class cannot read these results. All 80 focused tests passed.
+- [x] Task 3.4. `4f6921648` AP 3.11 now includes 30 nonzero reciprocal equations in Daily Practice. For example, the least positive solution of 3 csc(2x) + 1 = 7 is π/12. The server accepts 1/12 in the field for multiples of π. It rejects 5/12. The tests verified all 30 equations independently. Version 6 keeps older answers separate. The 58 lessons and both January simulations passed with these questions.
 
-- [~] Tasks 3.2 and 4.3. AP check 859 can prove 1.2.A through twelve copies of the same operation. Verify which AP objectives already test two different operations. Identify distinct tasks in the existing generators. Enforce the two-family rule in the shared calculation. Verify recovery and the queue.
+- [x] Tasks 3.5 and 4.3. `4952c190f` AP 4.12.A had an unused direct question but no remaining question on basis images. The teacher saw an example for the missing operation. Two new matching paper results supplied the required evidence. An earlier paper answer with no specified task could not prove either operation. The server rejects stale or mismatched results.
+
+- [x] Task 3.4. `4952c190f` Daily Practice now has a second operation for AP 1.3.A, 2.6.A, 3.8.C, 3.13.A and 4.12.A. The tests checked 60 different forms for each skill. Version 5 preserves the first results on older forms. A new version does not make a used form fresh.
+
+- [x] Tasks 3.2 and 4.3. `4952c190f` The 35 AP objectives with multiple required skills already test separate operations. For each of the 55 objectives with one skill, verify two operations within that skill. Twelve correct versions of AP check 859 still need two answers of the other type. The queue supplies the missing task. A correct final result is required for both types. The three reports agree. AP 1.11.C accepts a full expansion from IM3 but does not infer an expansion from selected terms.
 
 - [x] Task 3.4. `6972ed70b` When an AP check changed after attempt 24, the first new answer was missing from reports. Checks 776, 919, 925 and 938 now include the first results for each new question. A correct repeat cannot erase a miss. The history test compared five checks at five change points. The three suites passed 400 tests. Older records that a query skips can still use Convex reads.
 
@@ -467,12 +492,12 @@ The longest time without a class question is 11 questions. It was 35.
 
 Server load: the class mastery page passed the limit of 1 second on a busy computer, because each report loaded all questions (5 MB). The questions are now only in `convex/dailyPractice.ts`. The reports load in a third of the time. The next question for a complete IM1 history needs about 50 ms.
 
-Known limits after the check of 29 December:
+Status of the earlier limits on 29 December
 
-- 307 skills prove no reported objective. They stay as practice and as prerequisites. The upstream IM2 list has no objective for Lessons 1.5 and 5.8.
-- Some IM3 review quizzes show plain notation such as `sqrt(12)`. The quizzes do not count for mastery. A change of the option text would separate stored answers from their question.
-- No question type asks for equations with sec, csc or cot.
-- About one third of the IM1 and IM2 lesson questions (307 of 945) ask only for a part of a skill. They do not count as evidence. Daily Practice supplies the evidence.
+- 307 skills supply practice or prerequisite checks without direct credit for an objective. IM2 1.5 and 5.8 have no upstream objective. They now appear in the teacher report with their Common Core links.
+- IM3 review quizzes now show square and cube roots. They preserve the saved option strings. These reviews give no mastery credit.
+- AP 3.11 has reciprocal equations in Independent work and in Daily Practice. IM2 13.5 does not require a separate objective for these equations.
+- Of the 945 fixed IM1 and IM2 lesson questions, 305 give only partial evidence. Daily Practice checks the complete skill. Three pairs of the other 640 questions repeat a task. Each pair supplies only one independent result.
 
 ## Work moved or stopped
 
@@ -481,7 +506,7 @@ Known limits after the check of 29 December:
 | Program plan Task 3.6, items A5-graph-01 to -13 | Moved here | They are symptoms of RC1 to RC10. Separate repairs would conflict. |
 | Program plan Task 3.6, "Use IM1 and IM2 work to update My skills" | Moved to Tasks 3.3 and 4.3 | The present calculation would give a false result. |
 | Program plan, exact credit for the other IM3 examples | Moved to Task 3.2 | It must start from the objectives. |
-| Program plan, two AP Precalculus problem families | Moved to Tasks 3.2 and 3.4 | The requirement stays. The second type is missing. |
+| Program plan, two AP Precalculus problem families | Tasks 3.2, 3.4 and 4.3 | Implemented locally in `4952c190f`. Each AP objective requires two different tasks. |
 | Program plan, review of the 40 cross-course draft links | Moved to Tasks 2.1 and 2.3 | They were selected with the old rule. |
 | Program plan Tasks 5.1 to 5.4 and 5.6: three activities for each graph node | Stopped, subject to your approval | The target counts activities for each node. The need is question types for each objective. Tasks 3.2 and 3.4 replace it. |
 | Program plan Task 3.6, other items | Stay there | Answer checking, access, saved work, text and release do not depend on the mastery calculation. |
