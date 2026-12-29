@@ -43,24 +43,29 @@ it.each(["im1", "im2", "im3", "precalc"])(
         ],
       },
     ];
+    const history = vi.spyOn(mastery, "studentResults").mockResolvedValue([]);
     const reports = vi.spyOn(mastery, "objectiveReports").mockResolvedValue(objectives);
     // The row has no other field.
     expect(await read(ctx, pair)).toEqual([{ courseKey, objectives }]);
     expect(ctx.runQuery).toHaveBeenCalledWith(expect.anything(), { profileId: pair.studentId });
+    expect(history).toHaveBeenCalledExactlyOnceWith(ctx, pair.studentId);
     expect(reports).toHaveBeenCalledExactlyOnceWith(
       ctx,
       pair.studentId,
       courseKey,
       expect.any(Number),
+      [],
     );
   },
 );
 
 it("does not fall back to Integrated Math 3 without course access", async () => {
+  const history = vi.spyOn(mastery, "studentResults");
   const reports = vi.spyOn(mastery, "objectiveReports");
   const ctx = context([{ courseKey: "im3", status: "withdrawn" }]);
   expect(await read(ctx, pair)).toEqual([]);
   expect(reports).not.toHaveBeenCalled();
+  expect(history).not.toHaveBeenCalled();
 });
 
 it("rejects a revoked parent link before loading the student's courses", async () => {

@@ -32,7 +32,8 @@ import { formsOf, guessChance, isInLessons } from "../lib/mastery/questions";
 import { secondDailyTask } from "../lib/mastery/ap-question-types";
 import { transferSkills } from "../lib/precalc/practice/transfer-questions";
 import { schoolDayStart } from "../lib/srs/school-day";
-import { courseLessons } from "./lib/courses";
+import { courseLessons, courseOf } from "./lib/courses";
+import { getAuthorizedTeacher } from "./auth";
 import { studentStartUnit } from "./lib/class_start";
 import { activeLessonAssignments } from "./teacher/content_authoring";
 
@@ -205,15 +206,68 @@ export async function studentResults(ctx: QueryCtx, studentId: Id<"profiles">) {
   return (await studentHistory(ctx, studentId)).results;
 }
 
+/** Closed classes keep their lesson list for reports only. A new active class takes priority. */
+async function completedLessons(
+  ctx: QueryCtx,
+  studentId: Id<"profiles">,
+  courseKey: CourseKey,
+  lessons: Awaited<ReturnType<typeof courseLessons>>,
+) {
+  const enrolled = await ctx.db
+    .query("class_enrollments")
+    .withIndex("by_student", (q) => q.eq("studentId", studentId))
+    .collect();
+  if (!enrolled.some((row) => row.status === "completed")) return;
+  const student = await ctx.db.get(studentId);
+  if (student?.role !== "student" || student.metadata?.isDeactivated) return;
+  const assigned = new Set<Id<"lessons">>();
+  let startUnit = Infinity;
+  for (const { classId, status } of enrolled) {
+    if (status === "withdrawn") continue;
+    const section = await ctx.db.get(classId);
+    if (!section || courseOf(section) !== courseKey) continue;
+    const teacher = await getAuthorizedTeacher(ctx, section.teacherId);
+    if (
+      !teacher ||
+      teacher.metadata?.isDeactivated ||
+      teacher.organizationId !== student.organizationId
+    )
+      continue;
+    if (status === "active") {
+      if (!section.archived) return;
+      continue;
+    }
+    const rows = await ctx.db
+      .query("class_lessons")
+      .withIndex("by_class_and_lesson", (q) => q.eq("classId", classId))
+      .collect();
+    const ids = new Set(rows.map((row) => row.lessonId));
+    const start = section.startUnit ?? 1;
+    startUnit = Math.min(startUnit, start);
+    for (const lesson of lessons)
+      if (lesson.unitNumber >= start && ids.has(lesson._id)) assigned.add(lesson._id);
+  }
+  if (Number.isFinite(startUnit)) return { startUnit, assigned };
+}
+
 /** The lessons that the teacher assigned, from the unit where the class starts. */
-async function classLessons(ctx: QueryCtx, studentId: Id<"profiles">, courseKey: CourseKey) {
+async function classLessons(
+  ctx: QueryCtx,
+  studentId: Id<"profiles">,
+  courseKey: CourseKey,
+  forReport = false,
+) {
   const [assigned, all, startUnit] = await Promise.all([
     activeLessonAssignments(ctx, studentId, undefined, courseKey),
     courseLessons(ctx, courseKey),
     studentStartUnit(ctx, studentId, courseKey),
   ]);
-  const open = all.filter((lesson) => lesson.unitNumber >= startUnit);
-  const current = open.filter((lesson) => assigned.has(lesson._id));
+  const prior =
+    forReport && !assigned.size
+      ? await completedLessons(ctx, studentId, courseKey, all)
+      : undefined;
+  const open = all.filter((lesson) => lesson.unitNumber >= (prior?.startUnit ?? startUnit));
+  const current = open.filter((lesson) => (prior?.assigned ?? assigned).has(lesson._id));
   // Before the first assignment, practice prepares for the first lesson of the class.
   return (current.length ? current : open.slice(0, 1)).map(
     (lesson) => `${lesson.unitNumber}.${lesson.orderIndex}`,
@@ -446,11 +500,12 @@ export async function objectiveReports(
   studentId: Id<"profiles">,
   courseKey: string,
   now: number,
+  history?: readonly Result[],
 ) {
   if (!isCourseKey(courseKey)) return null;
   const [lessons, results] = await Promise.all([
-    classLessons(ctx, studentId, courseKey),
-    studentResults(ctx, studentId),
+    classLessons(ctx, studentId, courseKey, true),
+    history ?? studentResults(ctx, studentId),
   ]);
   return publicReports(courseKey, reportsFor(courseKey, lessons, results, now), results, now);
 }
