@@ -3,6 +3,7 @@ import checkPartSkills from "../../curriculum/precalc/check-part-skills.json";
 import exerciseSkills from "../../curriculum/im3/exercise-skills.json";
 import credit from "../../curriculum/im3/skill-graph/im3-independent-practice-credit.json";
 import { independentLesson } from "../courses/independent";
+import { stepProgressLimit } from "../precalc/practice/transfer-question";
 import { transferSkills } from "../precalc/practice/transfer-questions";
 import { currentSkillId, getSkill } from "./graph";
 import type { Result } from "./state";
@@ -96,7 +97,9 @@ const checks = new Map(transferSkills.map((check) => [`${check.nodeId}.transfer.
  */
 const partSkills: Record<string, Record<string, string | null>> = checkPartSkills;
 /** The check has 12 questions. Attempt 13 shows the first one again. */
-export const CHECK_QUESTIONS = 12;
+const CHECK_QUESTIONS = 12;
+/** Check 776 has two types of question, so it has 24. */
+export const CHECK_ATTEMPTS = stepProgressLimit(776);
 const SKILL = "math.us-hs.skill.";
 /** These checks change the type of question with the attempt. Some attempts prove another skill. */
 const typeSkills: Record<number, (seed: number) => string | false> = {
