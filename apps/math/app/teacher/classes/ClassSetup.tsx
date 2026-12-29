@@ -484,7 +484,11 @@ export function ClassSetup({
                       className="mt-1"
                     />
                   </label>
-                  <p className="text-sm">Use the username of a student you teach or taught.</p>
+                  <p className="text-sm">
+                    Use the username of a student you teach or taught. If you deactivated the
+                    account, the account stays deactivated. To restore sign-in, open the class list
+                    and select Activate account.
+                  </p>
                   <Button variant="outline" type="submit">
                     Add student
                   </Button>
@@ -495,8 +499,12 @@ export function ClassSetup({
                     className="space-y-3 border-t pt-4"
                   >
                     <p className="text-sm">
-                      Does another teacher teach the student? Give the student the class join code.
-                      The student signs in, opens Settings and enters the code.
+                      If another teacher teaches the student, give the student the class join code.
+                      If a withdrawn student now has a different teacher, make a new code after
+                      withdrawal. The student signs in, opens Settings and enters the code.
+                    </p>
+                    <p className="text-sm">
+                      For other withdrawals, select Reactivate on the class list.
                     </p>
                     {code?.classId === classId && (
                       <p>

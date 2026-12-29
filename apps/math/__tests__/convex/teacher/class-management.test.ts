@@ -1,4 +1,4 @@
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { makeRosterMockCtx, type ProfileRow } from "../_helpers/mockRosterCtx";
 import * as auth from "@/convex/auth";
 import { getTeacherStudentDetail } from "@/convex/teacher";
@@ -418,6 +418,77 @@ it("adds a student of another teacher only with the class code that the student 
   expect(await join(next)).toEqual({ ok: false });
 });
 
+it("requires a transferred student to use a code renewed after withdrawal", async ({
+  onTestFinished,
+}) => {
+  vi.useFakeTimers({ now: new Date("2026-10-05T12:00:00Z"), toFake: ["Date"] });
+  onTestFinished(() => {
+    vi.useRealTimers();
+  });
+  const { ctx, run, sides, teachers } = await twoTeachers();
+  const [former, current] = sides;
+  const { studentId, username } = former.student;
+  const original = { ...ctx.classEnrollments[0] };
+  const join = (code: string) => run("joinClass", { studentProfileId: studentId, code });
+  const change = (status: string) =>
+    former.as("setEnrollmentStatus", {
+      ...former.scope,
+      studentId,
+      enrollmentId: original._id,
+      status,
+    });
+  const oldCode = await former.as("classJoinCode", { ...former.scope, renew: true });
+  const otherCode = await current.as("classJoinCode", { ...current.scope, renew: false });
+  expect(await join(otherCode)).toMatchObject({ ok: true });
+  vi.setSystemTime(Date.now() + 1000);
+  expect(await change("withdrawn")).toEqual({ ok: true });
+  ctx.patchSpy.mockClear();
+  expect(await join(oldCode)).toEqual({ ok: false });
+  expect(await change("active")).toEqual({ ok: false });
+  expect(await former.as("enrollStudent", { classId: former.scope.classId, username })).toEqual({
+    ok: false,
+  });
+  for (const { scope } of sides) {
+    expect(
+      await Reflect.get(getTeacherStudentDetail, "_handler")(ctx, {
+        userId: teachers[0],
+        studentId,
+        ...scope,
+      }),
+    ).toEqual({ status: "not_found" });
+  }
+  expect(
+    await former.as("resetStudentPassword", {
+      studentProfileId: studentId,
+      passwordHash: "next",
+      passwordSalt: "fixture",
+      passwordHashIterations: 1,
+    }),
+  ).toMatchObject({ ok: false });
+  expect(ctx.patchSpy).not.toHaveBeenCalled();
+
+  vi.setSystemTime(Date.now() + 1000);
+  const renewed = await former.as("classJoinCode", { ...former.scope, renew: true });
+  expect(renewed).not.toBe(oldCode);
+  expect(await join(oldCode)).toEqual({ ok: false });
+  expect(await change("active")).toEqual({ ok: false });
+  expect(ctx.classEnrollments[0].status).toBe("withdrawn");
+  ctx.classEnrollments.push({
+    ...ctx.classEnrollments[0],
+    _id: "duplicate" as Id<"class_enrollments">,
+  });
+  expect(await join(renewed)).toEqual({ ok: false });
+  ctx.classEnrollments.pop();
+  expect(await join(renewed)).toMatchObject({ ok: true, courseKey: former.scope.courseKey });
+  expect(ctx.classEnrollments).toHaveLength(3);
+  expect(ctx.classEnrollments[0]).toMatchObject({ ...original, updatedAt: expect.any(Number) });
+  expect(ctx.classEnrollments[2]).toMatchObject({
+    classId: current.scope.classId,
+    studentId,
+    status: "active",
+  });
+});
+
 it("renames, deactivates and activates a student and keeps the enrollment", async () => {
   const { ctx, sides } = await twoTeachers();
   const [{ as, scope, student }] = sides;
@@ -454,6 +525,49 @@ it("closes a class, keeps read access and lets the teacher add its students next
   expect(next).toMatchObject({ ok: true });
   const { username } = student;
   expect(await as("enrollStudent", { classId: next.classId, username })).toEqual({ ok: true });
+});
+
+it("lets the last teacher enroll a deactivated student next year without enabling sign-in", async () => {
+  const { ctx, run, sides } = await twoTeachers();
+  const [{ as, scope, student }, other] = sides;
+  const { studentId, username } = student;
+  const signIn = () => run("getCredentialByUsername", { username });
+  expect(
+    await as("updateStudentAccount", { studentProfileId: studentId, deactivate: true }),
+  ).toMatchObject({ ok: true });
+  expect(await as("closeClass", { classId: scope.classId })).toEqual({ ok: true });
+  const completed = { ...ctx.classEnrollments[0] };
+  expect(completed.status).toBe("completed");
+  expect(await signIn()).toBeNull();
+  expect(await other.as("enrollStudent", { classId: other.scope.classId, username })).toEqual({
+    ok: false,
+  });
+
+  const courseKey = "precalc";
+  const { classId } = await as("createClass", {
+    name: "Period 1",
+    courseKey,
+    academicYear: "2027-2028",
+  });
+  const add = () => as("enrollStudent", { classId, username });
+  const credential = ctx.authCredentials.find((row) => row.profileId === studentId)!;
+  credential.username = "mismatch";
+  expect(await add()).toEqual({ ok: false });
+  credential.username = username;
+  ctx.patchSpy.mockClear();
+  expect(await add()).toEqual({ ok: true });
+  expect(ctx.patchSpy).not.toHaveBeenCalled();
+  expect(await signIn()).toBeNull();
+  const roster = () => as("getClassRoster", { classId, courseKey });
+  const rows = await roster();
+  expect(rows).toMatchObject([{ studentId, username, status: "active", deactivated: true }]);
+  expect(
+    await as("updateStudentAccount", { studentProfileId: rows[0].studentId, deactivate: false }),
+  ).toMatchObject({ ok: true });
+  expect(await signIn()).toMatchObject({ profileId: studentId, isActive: true });
+  expect(await roster()).toMatchObject([{ studentId, deactivated: false }]);
+  expect(ctx.classEnrollments[0]).toEqual(completed);
+  expect(ctx.classEnrollments).toHaveLength(3);
 });
 
 it("requires the class code when a former student is now in another teacher's class", async () => {

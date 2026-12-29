@@ -601,14 +601,21 @@ export const enrollStudent = internalMutation({
       .query("profiles")
       .withIndex("by_username", (q) => q.eq("username", username))
       .unique();
-    if (
-      !student ||
-      student.role !== "student" ||
-      student.organizationId !== teacher.organizationId ||
-      student.metadata?.isDeactivated
-    )
+    if (!student || student.role !== "student" || student.organizationId !== teacher.organizationId)
       return { ok: false };
-    if (!(await activeCredential(ctx, student))) return { ok: false };
+    const credential = await matchingCredential(ctx, student);
+    if (!credential) return { ok: false };
+    // The teacher who disabled a returning account can put it on the roster. Sign-in stays disabled.
+    if (!credential.isActive || student.metadata?.isDeactivated) {
+      if (
+        credential.isActive ||
+        !student.metadata?.isDeactivated ||
+        student.metadata.deactivatedBy !== teacherProfileId ||
+        !(await teachesStudent(ctx, teacherProfileId, student._id, true)) ||
+        (await sharedWithAnotherTeacher(ctx, teacherProfileId, student._id))
+      )
+        return { ok: false };
+    }
     const prior = await ctx.db
       .query("class_enrollments")
       .withIndex("by_class_and_student", (q) =>
@@ -733,6 +740,13 @@ export const setEnrollmentStatus = internalMutation({
       row.status === status
     )
       return { ok: false };
+    // A withdrawn enrollment alone cannot restore access to another teacher's student.
+    if (
+      status === "active" &&
+      !(await teachesStudent(ctx, teacher._id, studentId)) &&
+      (await sharedWithAnotherTeacher(ctx, teacher._id, studentId))
+    )
+      return { ok: false };
     // Keep the original enrollment date. AP reflection checks use updatedAt for reactivation.
     await ctx.db.patch(row._id, { status, updatedAt: Date.now() });
     return { ok: true };
@@ -748,9 +762,10 @@ export const classJoinCode = internalMutation({
     const metadata = asMetadataRecord((await ctx.db.get(scope.classId))?.metadata);
     if (!renew && typeof metadata.joinCode === "string") return metadata.joinCode;
     const joinCode = generateClassCode();
+    const now = Date.now();
     await ctx.db.patch(scope.classId, {
-      metadata: { ...metadata, joinCode },
-      updatedAt: Date.now(),
+      metadata: { ...metadata, joinCode, joinCodeIssuedAt: now },
+      updatedAt: now,
     });
     return joinCode;
   },
@@ -777,15 +792,25 @@ export const joinClass = internalMutation({
         courseKey: courseOf(section),
       });
       if (!teacher || teacher.organizationId !== student.organizationId) break;
-      const prior = await ctx.db
+      const [prior, duplicate] = await ctx.db
         .query("class_enrollments")
         .withIndex("by_class_and_student", (q) =>
           q.eq("classId", section._id).eq("studentId", student._id),
         )
-        .first();
-      // Only the teacher can restore a withdrawn student.
-      if (prior && prior.status !== "active") break;
-      if (!prior) await enroll(ctx, section._id, student._id);
+        .take(2);
+      if (duplicate) break;
+      if (prior?.status === "withdrawn") {
+        // A transfer needs a new invitation and the student's own signed-in request.
+        const issued = section.metadata.joinCodeIssuedAt;
+        if (
+          typeof issued !== "number" ||
+          issued <= prior.updatedAt ||
+          !(await sharedWithAnotherTeacher(ctx, teacher._id, student._id))
+        )
+          break;
+        await ctx.db.patch(prior._id, { status: "active", updatedAt: Date.now() });
+      } else if (prior?.status === "completed") break;
+      else if (!prior) await enroll(ctx, section._id, student._id);
       return { ok: true as const, className: section.name, courseKey: courseOf(section) };
     }
     return { ok: false as const };
