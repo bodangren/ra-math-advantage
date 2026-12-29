@@ -22,7 +22,7 @@ export const metadata = { title: "Practice test" };
 export default async function PracticeTestModulePage({ params }: PracticeTestModulePageProps) {
   const { moduleNumber } = await params;
   const validModule = /^[1-9]$/.test(moduleNumber);
-  await requireCourse(
+  const { claims } = await requireCourse(
     "student",
     params,
     validModule
@@ -40,5 +40,12 @@ export default async function PracticeTestModulePage({ params }: PracticeTestMod
     prompt: question.prompt,
     choices: shuffleAnswers(question).choices,
   }));
-  return <PracticeTestPageClient key={moduleNumber} moduleConfig={{ ...config, questions }} />;
+  const draftKey = `im3-practice-test:${claims.sub}:${moduleNumber}`;
+  return (
+    <PracticeTestPageClient
+      key={draftKey}
+      draftKey={draftKey}
+      moduleConfig={{ ...config, questions }}
+    />
+  );
 }
