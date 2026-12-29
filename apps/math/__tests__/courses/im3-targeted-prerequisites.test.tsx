@@ -133,16 +133,16 @@ it("targets a live wording error and clears the current link on edit", async () 
   );
   const view = render(await page(id, 0));
   const form = within(view.container.querySelector("form")!);
-  const fields = form.getAllByRole("combobox");
-  ["Convenience", "Nonmembers may be missed", "Yes"].forEach((value, index) =>
-    fireEvent.change(fields[index], { target: { value } }),
-  );
+  fireEvent.click(form.getByRole("radio", { name: "Convenience" }));
+  fireEvent.click(form.getByRole("radio", { name: "Nonmembers may be missed" }));
+  const neutral = form.getByRole("combobox", { name: /neutral/ });
+  fireEvent.change(neutral, { target: { value: "Yes" } });
   fireEvent.click(form.getByRole("button", { name: "Check answers" }));
   expect(await form.findByRole("link")).toHaveAttribute(
     "href",
     `/student/im3/prerequisites?skill=${id}&form=0&pair=345-825`,
   );
-  fireEvent.change(fields[2], { target: { value: "No" } });
+  fireEvent.change(neutral, { target: { value: "No" } });
   expect(form.queryByRole("link")).toBeNull();
   expect(screen.getByText("Recent practice")).toBeDefined();
 });
@@ -163,13 +163,14 @@ it("starts a new practice view when the learner or question changes", async () =
     .mockResolvedValue([]);
   const view = render(await page(id, 0));
   expect(screen.getByText("Recent practice")).toBeDefined();
-  fireEvent.change(screen.getByRole("combobox", { name: "Sampling method" }), {
-    target: { value: "Convenience" },
-  });
+  const method = screen.getByRole("group", { name: "Sampling method" });
+  fireEvent.click(within(method).getByRole("radio", { name: "Convenience" }));
+  expect(within(method).getByRole("radio", { name: "Convenience" })).toBeChecked();
   student = "second";
   view.rerender(await page(id, 0));
   expect(screen.queryByText("Recent practice")).toBeNull();
-  expect(screen.getByRole("combobox", { name: "Sampling method" })).toHaveValue("");
+  const fresh = screen.getByRole("group", { name: "Sampling method" });
+  expect(within(fresh).queryByRole("radio", { checked: true })).toBeNull();
   view.rerender(await page(id, 2));
   expect(history).toHaveBeenLastCalledWith("history", {
     userId: "second",

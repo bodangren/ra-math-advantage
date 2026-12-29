@@ -160,11 +160,11 @@ export function PrerequisiteCheck({
             <button
               type="button"
               className={action}
-              onClick={(event) =>
-                event.currentTarget.form
-                  ?.querySelector<HTMLElement>('[aria-invalid="true"]')
-                  ?.focus()
-              }
+              onClick={(event) => {
+                const marked =
+                  event.currentTarget.form?.querySelector<HTMLElement>('[aria-invalid="true"]');
+                (marked?.querySelector<HTMLInputElement>("input:checked") ?? marked)?.focus();
+              }}
             >
               Correct the marked answer
             </button>
