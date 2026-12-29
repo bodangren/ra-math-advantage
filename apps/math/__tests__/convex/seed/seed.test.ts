@@ -17,7 +17,11 @@ import { seedProblemFamilies } from "@/convex/seed/seed_problem_families";
 import { seedIm3Pilot } from "@/convex/seed/seed_im3_pilot";
 import { seedLesson2_1 } from "@/convex/seed/seed_lesson_2_1";
 import { seedAll, createFirstTeacher, saveStaffAccount } from "@/convex/seed";
+import type { Id } from "@/convex/_generated/dataModel";
+import type { QueryCtx } from "@/convex/_generated/server";
+import { getTeacherClassesWithLessonsHandler } from "@/convex/teacher/lessonAssignment";
 import { verifyPassword } from "@math-platform/core-auth/session";
+import { MATH_LOGIN_RATE_LIMIT } from "@math-platform/rate-limiter";
 import { stepByStepSolverSchema } from "@/lib/activities/schemas/step-by-step-solver.schema";
 import type { SeedLesson, SeedCompetencyStandard, SeedDemoEnvironment } from "@/convex/seed/types";
 
@@ -96,6 +100,12 @@ function makeSeedContext() {
           const id = `${table}:${nextId++}`;
           rows(table).push({ _id: id, ...value });
           return id;
+        },
+        async delete(id: string) {
+          const stored = rows(id.split(":")[0]);
+          const index = stored.findIndex((row) => row._id === id);
+          if (index < 0) throw new Error("Missing test record");
+          stored.splice(index, 1);
         },
         async patch(id: string, value: Record<string, unknown>) {
           for (const stored of stores.values()) {
@@ -595,6 +605,58 @@ describe("seed main entry point", () => {
           iterations: Number(credential.passwordHashIterations),
         }),
       ).toBe(true);
+    });
+    it("restores the same teacher's classes and clears only that teacher's sign-in lock", async () => {
+      const { ctx, rows } = makeSeedContext();
+      vi.stubEnv("IM3_SEED_DEMO", undefined);
+      vi.stubEnv("MATH_SCHOOL_NAME", "School");
+      vi.stubEnv("MATH_TEACHER_USERNAME", "pilot");
+      vi.stubEnv("MATH_TEACHER_PASSWORD", "Test1" + crypto.randomUUID());
+      await (createFirstTeacher as unknown as SeedHandler)._handler(ctx);
+      const teacherId = rows("profiles")[0]._id;
+      const first = await ctx.db.insert("classes", { teacherId, name: "A", courseKey: "im1" });
+      const second = await ctx.db.insert("classes", { teacherId, name: "B", courseKey: "im2" });
+      const classes = () =>
+        getTeacherClassesWithLessonsHandler(ctx as unknown as QueryCtx, {
+          userId: rows("auth_credentials")[0].profileId as Id<"profiles">,
+          allCourses: true,
+        });
+      const before = await classes();
+      expect(before).toMatchObject([{ classId: first }, { classId: second }]);
+
+      await ctx.db.patch(teacherId, { metadata: { isDeactivated: true } });
+      await ctx.db.patch(rows("auth_credentials")[0]._id, { isActive: false });
+      for (const username of ["pilot", "other"]) {
+        await ctx.db.insert("login_attempts", {
+          username,
+          requestCount: MATH_LOGIN_RATE_LIMIT.maxRequests,
+          windowStart: Date.now(),
+        });
+      }
+      expect(await classes()).toEqual([]);
+      const password = "Test1" + crypto.randomUUID();
+      vi.stubEnv("MATH_TEACHER_PASSWORD", password);
+      const restore = saveStaffAccount as unknown as {
+        _handler(ctx: unknown, args: { role: "teacher" }): Promise<unknown>;
+      };
+      await expect(restore._handler(ctx, { role: "teacher" })).resolves.toBe("restored");
+      expect(rows("login_attempts")).toMatchObject([{ username: "other" }]);
+      expect(rows("profiles")).toMatchObject([
+        {
+          _id: teacherId,
+          metadata: { isDeactivated: false, lastPasswordResetAt: expect.any(String) },
+        },
+      ]);
+      expect(rows("auth_credentials")).toMatchObject([{ profileId: teacherId, isActive: true }]);
+      const credential = rows("auth_credentials")[0];
+      expect(
+        await verifyPassword(password, {
+          salt: String(credential.passwordSalt),
+          passwordHash: String(credential.passwordHash),
+          iterations: Number(credential.passwordHashIterations),
+        }),
+      ).toBe(true);
+      expect(await classes()).toEqual(before);
     });
     it.each(["organizations", "profiles", "auth_credentials"])(
       "refuses prior %s before writing any account",
