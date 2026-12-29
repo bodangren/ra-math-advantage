@@ -1452,17 +1452,15 @@ const studentLine = (i: number) => {
   return { xs, ys, m, b, s, t, slope, start: ys[s] - slope * xs[s] };
 };
 const whole = (x: number) => Math.abs(x * 2 - Math.round(x * 2)) < 1e-9;
-const studentLines = later(() =>
-  Array.from({ length: 770 }, (_, i) => studentLine(i)).filter(
-    (d, i, all) =>
-      whole(d.slope) &&
-      whole(d.start) &&
-      d.slope * d.m > 0 &&
-      Math.abs(d.slope - d.m) > 0.1 &&
-      all.findIndex((o) => points(zip(o.xs, o.ys)) === points(zip(d.xs, d.ys)) && o.s === d.s) ===
-        i,
-  ),
-);
+const studentLines = later(() => {
+  const seen = new Set<string>();
+  return Array.from({ length: 770 }, (_, i) => studentLine(i)).filter((d) => {
+    const key = JSON.stringify([d.xs, d.ys, d.s]);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return whole(d.slope) && whole(d.start) && d.slope * d.m > 0 && Math.abs(d.slope - d.m) > 0.1;
+  });
+});
 const compareLines = rotate((i) => {
   const d = at(studentLines(), i);
   const squares = [

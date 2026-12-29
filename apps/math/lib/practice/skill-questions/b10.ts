@@ -1,5 +1,5 @@
 import { choice, graphInputs, q, samples, type Chart, type Field } from "../im3-questions";
-import type { SkillQuestions } from "./types";
+import { later, type SkillQuestions } from "./types";
 
 type Question = ReturnType<typeof q>;
 
@@ -331,12 +331,12 @@ const bothSides = (sign: number) =>
       return good ? [{ b, left: [sign * p, a, c], right: [r, d, e], x }] : [];
     }),
   );
-const plain = bothSides(1);
-const inverted = bothSides(-1);
+const plain = later(() => bothSides(1));
+const inverted = later(() => bothSides(-1));
 
 const solveExponential = rotate(
   (i) => {
-    const { b, left, right, x } = at(plain, i);
+    const { b, left, right, x } = at(plain(), i);
     return q(
       `Solve ${power(b, left)} = ${power(b, right)}. Give the exact value. ${FRACTION}`,
       [["x", x]],
@@ -344,7 +344,7 @@ const solveExponential = rotate(
     );
   },
   (i) => {
-    const { b, left, right, x } = at(inverted, i);
+    const { b, left, right, x } = at(inverted(), i);
     return q(
       `Solve ${power(b, left)} = ${power(b, right)}. Give the exact value. ${FRACTION}`,
       [["x", x]],
