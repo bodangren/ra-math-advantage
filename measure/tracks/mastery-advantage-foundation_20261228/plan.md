@@ -224,6 +224,17 @@ Rule from Daniel: work does not stop until Codex approves the entire course set.
 | 18: R² in Lesson 6.4 | Changed. Students already saw the correct value. Only the earlier draft in the seed was wrong. |
 | 1, 3, 6, 14, 15: seeded questions, objective mapping, links, roots, question coverage | In progress. All 994 skills get a new generator with at least 60 different questions, new links and a new objective mapping. A second agent solves and corrects each batch. There are 57 batches. |
 
+Progress: batches 01 to 43 are merged. These are 747 of the 994 skills, and 3 added skills.
+
+Found and corrected during the merge:
+
+- The local Convex server refused the code at its 64 MB limit. Batch 30 kept 69 MB of number lists. The lists of batches 26, 30, 39, 40 and 43 are now built at their first use. All question files together use 20 MB. The merge script measures the memory of each file.
+- The student pages recommended skills from the four old course graphs, and the parent query calculated an old report. Both are removed. All pages now read `convex/mastery.ts`.
+- Work in IM3 Lessons 7.5 and 9.1 gave no evidence. It now counts. About 75 other IM3 exercises have no skill. A review of each one is in progress.
+- "Needs help with" named skills with correct answers. It now names a skill only after misses.
+- IM2 Lesson 8.5 had no skill for inequalities in standard form with a negative y coefficient. The skill is added.
+- Old reports in `convex/teacher/srs_queries.ts` and `getTeacherSrsDashboardData` have no page. They stay as tech debt.
+
 - [ ] Merge each checked batch into `curriculum/skill-links.json` and `lib/practice/skill-questions/`. Remove the first question sets after the last batch.
 - [ ] Correct each skill whose questions need a later lesson than its first lesson. The merge script lists them. Known: exponential inequalities with unequal bases (Lesson 5.2 before Lesson 6.3).
 - [ ] Run the student paths of the review, all tests, the build and the browser checks.
