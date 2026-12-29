@@ -2725,7 +2725,7 @@
   },
   "module-13-lesson-3": {
     "title": "Choose the sign in the cosine difference identity",
-    "teacher": "Ask the student to write both products in the identity. Check the sign between them and when the student squares the result.",
+    "teacher": "Ask the student to match both products to the cosine difference identity. Check why the sum gives cos(80° − 20°).",
     "source": "This lesson",
     "step": {
       "prompt": "In cos(A − B) = cos A cos B + k sin A sin B, which coefficient k makes this true for all angles A and B?",
@@ -2742,7 +2742,7 @@
     "specific": {
       "wrong": 0,
       "title": "Choose the sign in the cosine difference identity",
-      "teacher": "Subtracting the equal products gives 0 before squaring. Ask the student to write the identity and circle its sign.",
+      "teacher": "Ask the student to write the cosine difference identity. Check the plus sign between the products and evaluate cos(80° − 20°).",
       "prompt": "For acute angles A and B, cos A = 4/5, sin A = 3/5, cos B = 3/5 and sin B = 4/5. Find cos(A − B) as a fraction.",
       "answer": 0.96,
       "hint": "Form the product of the cosines and the product of the sines. Check which sign connects them for a difference of angles.",

@@ -415,6 +415,7 @@ export async function world() {
       courseKey,
       lessonSlug,
       ordinal: attempts(profileId, activity._id).length,
+      prompt: (activity.props as { prompt: string }).prompt,
       answer: wrong ? "987/1" : checkpointKey(courseKey, lessonSlug),
     });
     const { _id: submissionId, score, maxScore } = attempts(profileId, activity._id).at(-1)!;

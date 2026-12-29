@@ -40,6 +40,12 @@ function request(body: Record<string, unknown>, user = "s") {
     }),
   );
 }
+it("asks an earlier IM2 13.3 page to reload before checking a different question", async () => {
+  expect(
+    (await request({ lessonSlug: "module-13-lesson-3", ordinal: 0, answer: "3/4" })).status,
+  ).toBe(409);
+  expect(mocks.save).not.toHaveBeenCalled();
+});
 it("submits only authenticated student answers and rejects supplied grades", async () => {
   const input = { ordinal: 0, answer: "4" };
   expect((await request({ ...input, score: 1 })).status).toBe(400);
@@ -86,6 +92,7 @@ it("offers a guided step after an incorrect answer and keeps the response", asyn
     });
     fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
     expect(await screen.findByText("Find the other distance.")).toBeVisible();
+    expect(JSON.parse(send.mock.calls[0][1].body)).toMatchObject({ prompt: "Find x." });
     expect(screen.getByText(/Your answer: 14/)).toBeVisible();
     expect(screen.getByText("Not correct.")).toBeVisible();
     expect(screen.getByRole("heading", { name: "Review one step" })).toHaveFocus();
