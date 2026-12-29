@@ -127,6 +127,8 @@ Task 3.1 can start after Phase 1. It does not wait for the link review.
   - **Result:** each objective shows its question types and the operation that each one tests. New numbers do not add a type. An objective that cannot be proved is listed by name. Scenario 8 passes.
   - **Files:** `curriculum/<course>/`, `convex/seed/authored_practice_credit.ts`.
 - [~] Task 3.3: Record each independent answer in one way.
+  - [x] `8573fd2f9` AP lesson checks save the server seed and generator version. The attempt also identifies which task to use on check 776. The app keeps earlier answers. All 530 focused tests passed. In local Chrome, AP check 843 rejected a missing version and a stale version. It returned the same result for an exact retry.
+  - [x] `53bbab8c9` IM3 skill practice stores the generator version with the form number. The schema allows an earlier row without the version. All 331 focused tests passed. Chrome rejected missing and stale versions. A retry after a valid answer returned the same result.
   - **Result:** IM1, IM2, IM3 and AP Precalculus write the same evidence record. It has the question type, seed, generator version, parts, help and time. The server sets the seed. A repeated request adds nothing. A repeated type and seed adds no evidence. Today no evidence record has a seed field: the quadratic formula questions put it in the practice item ID, the IM3 skill practice stores a form number, and AP Precalculus calculates it from the attempt number. Scenario 12 passes.
   - **Files:** `convex/activities.ts`, `integrated.ts`, `study.ts`, `precalc/transferPractice.ts`, `srs/submissionSrs.ts`.
 - [~] Task 3.4: Supply fresh questions.
@@ -156,10 +158,12 @@ Task 3.1 can start after Phase 1. It does not wait for the link review.
 ## Phase 5: Next question (RC9)
 
 - [~] Task 5.1: Use one queue for the four courses.
+  - [x] `866e50ad6` The count now shows 20 when the twentieth answer has a saved result. It stays at 19 if the save fails. The student can read the feedback before moving on.
   - [x] `5e68b1cb0` IM1 Lesson 5.2 and IM3 Lesson 1.7. One successful method is sufficient for the next class question. The student can still repair the other method.
   - Replace the fixed list in `convex/queue/queue.ts`. Order the work by due reviews, class objectives that are not proven, and repair.
   - **Result:** each question states its reason. A different result changes the next question. Scenario 5 passes.
 - [~] Task 5.2: Find and repair a gap.
+  - [x] `866e50ad6` The graph has worked examples for 249 direct and 76 indirect earlier skills. Only a saved miss can show the example. It supplies no independent evidence. At 390 pixels an AP-only student missed AP 3.1 and then IM1 3.2. Local Chrome showed a different quadratic example and a count of two. No link required IM1 enrollment. A server test checked the return to fresh AP work.
   - Start from the student's error. Test the most probable earlier skill first. Use the present gap search only if it passes the test.
   - **Result:** scenario 9 passes. A simulation finds a gap two or more courses back in a stated number of questions. The present search found about half with a denser graph. The student returns to a new class question.
 - [~] Task 5.3: Place a student who enters without history.
@@ -347,6 +351,10 @@ Codex review 7 (29 December, `codex-review-7.md`): not approved for all four cou
 
 #### Verification and open decisions
 
+- [x] On 30 December, `866e50ad6` passed 23,026 high school tests. Six were skipped. All 45 enabled local Chrome checks passed.
+- [x] After the lesson changes, the full run passed 23,058 tests. Of 1,161 files, 1,160 passed. One file had two failures. The six earlier skips remained. The two failures reproduced the IM3 6.2 and 6.4 upgrade conflicts. The final run of the affected files passed all 143 tests in five files, including both failures. All 4,142 package tests passed in 20 workspaces with two workers. Four timed out in an earlier concurrent run.
+- [x] Chrome passed 44 tests on the first attempt. The invalid sign-in test timed out while waiting for the username control. It passed on retry and twice more with retries off after the build. The same three layout cases were skipped. Formatting, lint, type checks, Measure Doctor and both builds passed. The school deployment has not changed.
+
 - [x] A5-graph-01/02. One simulated IM3 student missed Lesson 7.1 Example 1. The correction left one result for objective 7a. Eleven fresh correct answers over three days gave mastery. After 11 days away, mastery remained. After 80 days the report showed a review due. Form 13 restored mastery with result 13. The student, teacher and parent reports agreed throughout.
 - [x] `5e68b1cb0` A student who could use slope-intercept form in IM1 5.1 could start the two-point problem in 5.2 after a miss on point-slope form. In IM3 1.7 the server selected the context problem after the student demonstrated graphing and missed a sign chart. The old selector repeated graphing. A separate reviewer checked all 37 groups of alternative methods.
 - [x] `f1534e71e` The 24 forms of AP checks 870 and 906 count once per objective. A reviewer checked all 1,356 current AP forms. The first change combined different editions of check 938. The final change preserved 24 inverse results and 14 determinant results. All 292 focused mastery tests passed.
@@ -376,6 +384,21 @@ Codex review 7 (29 December, `codex-review-7.md`): not approved for all four cou
 - The school tests still need an ordinary class period, a mastery period, an iPhone and the additional teacher in the actual school. Use Task 7.2. Obtain Daniel's approval for a protected school backup. Verify the restore in isolation. Obtain release approval and verify the live site. The local restore used test data only.
 
 #### Verification on the school calendars
+
+- [x] Task 7.1. On 30 December, four simulated students selected “I do not know” on every twentieth Daily Practice question. They answered the lesson work correctly. The student, teacher and parent reports agreed at the last scheduled lesson and after extra practice. No student repeated a skill and form. No question type ran out. Reviews remained due.
+
+| Course | School days | Assigned work | Daily Practice answers | Misses | Mastered by the end | Extra sessions of 12 | Mastered after extra practice |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| IM1 | 180 | 93 Independent sets and 93 checkpoints | 2,374 | 118 | 141 of 145 | 4 | 145 of 145 |
+| IM2 | 180 | 96 Independent sets and 96 checkpoints | 2,321 | 116 | 122 of 123 | 1 | 123 of 123 |
+| IM3 | 180 | 476 Independent exercises in 52 lessons | 2,263 | 113 | 103 of 105 | 1 | 105 of 105 |
+| AP Precalculus | 176 | 112 checks in 58 topics | 1,804 | 90 | 88 of 90 | 2 | 90 of 90 |
+
+The IM1 and IM2 calendars used the adjusted IM1 limits and the IM2 limits below. These two runs included practice on test days. IM3 and AP used the lesson plans for each class period. They assigned work on the first day of a lesson. AP check 912 waited until Topic 3.13. These runs allowed up to 12 questions, or 20 on IM3 mastery days. They omitted test and quiz days. Each extra session used 12 correct answers. The simulations cannot measure student time.
+
+At the end, IM1 needed triangle construction, angle-side-angle proofs, angle-angle-side proofs and coordinate proofs. IM2 needed the geometric mean. IM3 needed a review of tangent graphs and a later inverse trigonometry answer. AP needed inverse transformations and transition matrices. Allow time for this work before the end of each course. Keep the mastery rule unchanged. Include the extra practice in the guidance for teachers.
+
+For comparison, the earlier three-weekday schedule used Daily Practice alone in IM3 and AP. At the same error rate IM3 reached 99 of 105 after 1,872 questions and needed six extra sessions. AP reached 89 of 90 after 1,973 and needed one extra session.
 
 - [x] Task 7.1. `bca144e20` The [IM1 pacing option](../../../apps/math/curriculum/im1/calendar.md) keeps the annual allowance below 2,448 answers. The adjusted limits allow 2,436. The student used 2,342. All 145 objectives reached mastery. Verify the time in class.
 
@@ -411,6 +434,14 @@ In each simulation, one student entered both IM3 6.1–6.5 and AP 3.1–3.15. AP
 The first check counted all AP report rows as assigned work. The shared IM3 evidence also proved earlier AP objectives. The repeat counted only assigned units for the completion check. It kept 22 AP rows for the first student and 24 for the second in the report comparison. Both cases passed again after the cross-course prerequisite correction.
 
 #### Classroom paths
+
+- [x] Task 7.3. The local upgrade stopped on IM3 6.2. `e91c280d3` accepts the earlier numbered and unnumbered labels in 6.2 and 6.4. It retains the student responses and rejects unrelated activity edits. IM3 6.2 to 6.4 loaded locally. A second load of 6.2 succeeded. The upgrade tests include the earlier wording about which side of the equation must be zero.
+- [x] Task 7.1. `907a53208` IM1 14.7 now shows the calculations for five proofs. The map example gives squared distances of 52, 13 and 65. It locates the right angle at the school. The 32 tests for the lesson text and import passed. A signed-in student opened the revised lesson at 390 pixels in local Chrome. The page rendered 144 math expressions without a formula error or horizontal overflow.
+  - Six IM1 Module 14 sections in the local test database matched `96d902cb4`. The school comparison correctly kept those different sections. The local update used the matching six sections from that development version. A repeat load gave zero warnings. The original school comparison file still matches all 563 earlier sections generated from `da62dcca8`. The import tests checked that teacher edits stay intact.
+- [x] Task 3.2. `e91c280d3` IM1 14.7 accepts the typed symbols in (6a ÷ 2, 2b) and (3·a, 2⋅b). A different divisor fails. The old grading rule and choice identifiers did not change. All 654 focused tests passed.
+  - IM3 6.2 accepts zero on either side of the quadratic equation. The question now states this. IM3 6.3 and 6.4 accept the first logarithm step before simplification. They keep the inequality sign, base and candidate checks. All 171 focused tests passed. A separate reviewer checked the revisions for the four courses and identified the IM3 6.2 wording issue.
+- [x] Task 3.2. `424d7ee81` Daily Practice version 7 keeps the same numerical keys. In IM2 4.1 the student must match each shared acute angle to itself. Both possible orders had been valid in the 45° case. The regression checked all choices in forms 31 and 50. In AP 3.8 the specified branch starts at (0, 0). The polar estimate in AP 3.15 no longer gives the required interval. The tests cover 30 tangent forms and 15 polar rate forms.
+- [x] Task 7.1. `5efe2f6a3` AP 3.8 edition 7 distinguishes the least positive period from other periods. The lesson explains a one-sided infinite limit. A signed-in local student saw the corrected text at 390 pixels. The page rendered 185 math expressions without a formula error or horizontal overflow. The five focused suites passed 340 tests.
 
 - [x] Task 6.1. `1fcd6631d` The teacher sees IM2 1.5 under Number and Quantity and 5.8 under Geometry when assigned. Neither has a school objective. Both show lesson practice and the relevant standards. The report retains 123 objectives. A teacher in a different class cannot read these results. All 80 focused tests passed.
 - [x] Task 3.4. `4f6921648` AP 3.11 now includes 30 nonzero reciprocal equations in Daily Practice. For example, the least positive solution of 3 csc(2x) + 1 = 7 is π/12. The server accepts 1/12 in the field for multiples of π. It rejects 5/12. The tests verified all 30 equations independently. Version 6 keeps older answers separate. The 58 lessons and both January simulations passed with these questions.
