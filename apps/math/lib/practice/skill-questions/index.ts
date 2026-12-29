@@ -7,6 +7,12 @@ import { set06 } from "./set06";
 import { set07 } from "./set07";
 import { set08 } from "./set08";
 import { set09 } from "./set09";
+import { set10 } from "./set10";
+import { set11 } from "./set11";
+import { set12 } from "./set12";
+import { set13 } from "./set13";
+import { set14 } from "./set14";
+import { set15 } from "./set15";
 import { transferSkills, transferTask } from "../../precalc/practice/transfer-questions";
 import type { TransferQuestion } from "../../precalc/practice/transfer-question";
 import { currentSkillId } from "../../mastery/graph";
@@ -24,6 +30,12 @@ const sets: SkillQuestions[] = [
   ...set07,
   ...set08,
   ...set09,
+  ...set10,
+  ...set11,
+  ...set12,
+  ...set13,
+  ...set14,
+  ...set15,
 ];
 const bank = new Map(sets.map((set) => [set.id, set.make]));
 const transferRows = new Map(transferSkills.map((s) => [currentSkillId(s.nodeId), s.row]));
