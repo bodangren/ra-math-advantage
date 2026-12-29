@@ -3,9 +3,16 @@
 import { afterAll, describe, expect, it, vi } from "vitest";
 import type { ObjectiveRow } from "@/components/courses/ObjectiveStates";
 import { VERSION } from "@/convex/mastery";
+import graph from "@/curriculum/skill-links.json";
 import checkpointSkills from "@/curriculum/checkpoint-skills.json";
 import { INDEPENDENT_MODULES } from "@/lib/courses/independent";
-import { currentSkillId, getSkill, isTaughtBy } from "@/lib/mastery/graph";
+import {
+  courseNames,
+  currentSkillId,
+  getSkill,
+  isTaughtBy,
+  prerequisitesOf,
+} from "@/lib/mastery/graph";
 import { lessonResults, lessonSkillId } from "@/lib/mastery/lesson-evidence";
 import { question } from "@/lib/practice/skill-questions";
 import { at, world, type Course, type Student } from "./world";
@@ -139,6 +146,48 @@ it.each([
     expect(second.form).not.toBe(first.form);
   },
 );
+
+it("has a worked example for every reachable prerequisite without a lesson in this course", () => {
+  for (const course of Object.values(courseNames)) {
+    const here = new Set(
+      graph.skills
+        .filter((s) => s.lessons.some((l) => l.startsWith(course + " ")))
+        .map((s) => s.id),
+    );
+    const accessible = new Set(here);
+    for (const id of accessible) {
+      for (const prerequisite of prerequisitesOf(id)) accessible.add(prerequisite.id);
+      if (!here.has(id)) expect(getSkill(id)?.workedExample, id).toMatch(/\S/);
+    }
+  }
+});
+
+it("teaches an IM1 prerequisite after a saved miss in AP without crediting the target", async () => {
+  const { w, next, answer } = await school("precalc", "3.1");
+  const target = await next();
+  await answer(false);
+  at(0, 1);
+  const earlier = await next();
+  expect(earlier.title).toBe("Evaluate functions at numerical inputs");
+  expect(earlier.lesson).toBeUndefined();
+  expect(earlier.workedExample).toBeUndefined();
+  const { saved } = await answer(false);
+  expect(saved.workedExample).toContain("f(");
+  expect((await sharedObjective(w, "precalc", "3.1.B")).results).toBe(1);
+  for (let i = 2; i < 32; i++) {
+    at(Math.floor(i / 10), i % 10);
+    const q = await next();
+    if (!q) continue;
+    if (q.skillId === target.skillId) {
+      expect(q.form).not.toBe(target.form);
+      expect(q.reason).toBe("return");
+      expect((await sharedObjective(w, "precalc", "3.1.B")).results).toBe(1);
+      return;
+    }
+    expect((await answer(true)).saved.workedExample).toBeUndefined();
+  }
+  throw Error("Missing return to AP 3.1");
+});
 
 it.each([
   ["im3", "6.3", "6f.", "Evaluate functions at numerical inputs"],

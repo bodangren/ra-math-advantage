@@ -4,6 +4,7 @@
   {
    "id": "math.us-hs.skill.evaluate-numerical-expressions-accurately-using-the-order-of",
    "title": "Evaluate numerical expressions accurately using the order of operations",
+   "workedExample": "Evaluate 47 − 2(9 − 5)². First subtract inside the parentheses and square the result, so 4² = 16. Multiply before you subtract to get 47 − 32 = 15.",
    "goal": "1b",
    "lessons": [
     "im1 1.1"
@@ -23,6 +24,7 @@
   {
    "id": "math.us-hs.skill.translate-verbal-descriptions-into-correct-numerical-express",
    "title": "Translate verbal descriptions into correct numerical expressions using operation symbols and grouping",
+   "workedExample": "Write an expression for three times the sum of 17 and 26. The sum is 17 + 26. Put the sum in parentheses so 3 multiplies both numbers, as in 3 × (17 + 26).",
    "goal": "1a",
    "lessons": [
     "im1 1.1"
@@ -38,6 +40,7 @@
   {
    "id": "math.us-hs.skill.evaluate-algebraic-expressions-by-substituting-given-values",
    "title": "Evaluate algebraic expressions by substituting given values for variables and following the order of operations",
+   "workedExample": "Find 4p² + 3q for p = −5 and q = −7. Replace each letter with its value, so 4(−5)² + 3(−7) = 4(25) − 21. The result is 79.",
    "goal": "1d",
    "lessons": [
     "im1 1.2"
@@ -52,6 +55,7 @@
   {
    "id": "math.us-hs.skill.translate-between-algebraic-expressions-and-verbal-expressio",
    "title": "Translate between algebraic expressions and verbal expressions using correct mathematical terminology",
+   "workedExample": "Write “13 less than twice t” as an expression. Twice t is 2t. Subtract 13 from that amount to get 2t − 13.",
    "goal": "1c",
    "lessons": [
     "im1 1.2"
@@ -66,6 +70,7 @@
   {
    "id": "math.us-hs.skill.identify-and-apply-the-reflexive-symmetric-and-transitive-pr",
    "title": "Identify and apply the reflexive, symmetric, and transitive properties of equality",
+   "workedExample": "A length a equals itself, so a = a is reflexive. If a = b, reverse the order to get b = a by symmetry. If a = b and b = 27, use the shared value b to get a = 27 by transitivity.",
    "goal": "1e",
    "lessons": [
     "im1 1.3"
@@ -95,6 +100,7 @@
   {
    "id": "math.us-hs.skill.apply-the-distributive-property-to-rewrite-and-evaluate-nume",
    "title": "Apply the Distributive Property to rewrite and evaluate numerical expressions, including mixed numbers and decimals",
+   "workedExample": "Find 8 × 39.75. Write 39.75 as 40 − 0.25. Multiply both parts by 8 to get 8 × 40 − 8 × 0.25 = 320 − 2 = 318.",
    "goal": "1g",
    "lessons": [
     "im1 1.4"
@@ -109,6 +115,7 @@
   {
    "id": "math.us-hs.skill.use-the-distributive-property-to-simplify-algebraic-expressi",
    "title": "Use the Distributive Property to simplify algebraic expressions and combine like terms",
+   "workedExample": "Simplify 9t − 4(3t − 7) + 6. Multiply both terms in parentheses by −4 to get 9t − 12t + 28 + 6. Combine like terms to get −3t + 34.",
    "goal": "1h",
    "lessons": [
     "im1 1.4"
@@ -123,6 +130,7 @@
   {
    "id": "math.us-hs.skill.evaluate-absolute-value-expressions-by-substituting-given-va",
    "title": "Evaluate absolute value expressions by substituting given values and simplify correctly",
+   "workedExample": "Find 5 − 3|2n + 7| when n = −8. Inside the bars, 2(−8) + 7 = −9. Use |−9| = 9 to get 5 − 3(9) = −22.",
    "goal": "1j",
    "lessons": [
     "im1 1.5"
@@ -137,6 +145,7 @@
   {
    "id": "math.us-hs.skill.write-absolute-value-expressions-that-model-real-world-dista",
    "title": "Write absolute value expressions that model real-world distances and accuracy as positive differences",
+   "workedExample": "A board must be 83 cm long. If its actual length is L cm, the error in centimeters is |L − 83|. At 81 cm the error is |−2| = 2 cm, the same as at 85 cm.",
    "goal": "1i",
    "lessons": [
     "im1 1.5"
@@ -166,6 +175,7 @@
   {
    "id": "math.us-hs.skill.use-ratios-and-percentages-as-metrics-to-model-real-world-si",
    "title": "Use ratios and percentages as metrics to model real-world situations and make decisions",
+   "workedExample": "Team A made 18 of 24 shots. Team B made 21 of 30 shots. Divide successful shots by total shots to get 18/24 = 75% and 21/30 = 70%. Team A made a larger percentage of its shots.",
    "goal": "1k",
    "lessons": [
     "im1 1.6"
@@ -195,6 +205,7 @@
   {
    "id": "math.us-hs.skill.translate-verbal-sentences-and-real-world-situations-into-al",
    "title": "Translate verbal sentences and real-world situations into algebraic equations and formulas",
+   "workedExample": "A rental costs 19 dollars plus 7 dollars per hour. The total is 61 dollars. For h hours, the hourly charges add up to 7h dollars. Add the fixed fee to write 7h + 19 = 61.",
    "goal": "2a",
    "lessons": [
     "im1 2.1"
@@ -209,6 +220,7 @@
   {
    "id": "math.us-hs.skill.solve-one-step-equations-involving-addition-subtraction-mult",
    "title": "Solve one-step equations by multiplication or division",
+   "workedExample": "Solve −12x = 84. Divide both sides by −12 to get x = −7. For y/13 = −4, multiply both sides by 13 instead to get y = −52.",
    "goal": "2c",
    "lessons": [
     "im1 2.2"
@@ -237,6 +249,7 @@
   {
    "id": "math.us-hs.skill.solve-literal-equations-for-a-specified-variable-and-solve-e",
    "title": "Solve a multi-step equation for one variable when another letter is a coefficient",
+   "workedExample": "Solve bx − 17 = 26 for x, with b ≠ 0. Add 17 to both sides to get bx = 43. Divide by b to get x = 43/b.",
    "goal": "2f",
    "lessons": [
     "im1 2.3"
@@ -251,6 +264,7 @@
   {
    "id": "math.us-hs.skill.solve-multi-step-linear-equations-using-properties-of-equali",
    "title": "Solve multi-step linear equations using properties of equality and check solutions by substitution",
+   "workedExample": "Solve 4(2x − 3) + 7 = 51. Subtract 7 and divide by 4 to get 2x − 3 = 11. Add 3 and divide by 2 to get x = 7. Substitution confirms the solution because 4(14 − 3) + 7 = 51.",
    "goal": "2e",
    "lessons": [
     "im1 2.3"
@@ -265,6 +279,7 @@
   {
    "id": "math.us-hs.skill.determine-whether-an-equation-has-one-solution-no-solution-o",
    "title": "Find if an equation has one solution, no solution, or all real numbers as solutions",
+   "workedExample": "Expand 7(x + 3) to get 7x + 21. Setting this equal to 7x + 21 gives 21 = 21, so every real x works. Setting it equal to 7x + 20 gives 21 = 20, so no x works. Setting it equal to 8x gives just x = 21.",
    "goal": "2h",
    "lessons": [
     "im1 2.4"
@@ -279,6 +294,7 @@
   {
    "id": "math.us-hs.skill.solve-linear-equations-that-have-the-variable-on-both-sides",
    "title": "Solve linear equations that have the variable on both sides of the equation, including those with fractions and grouping symbols",
+   "workedExample": "Solve (3x + 17)/2 = x + 13. Multiply both sides by 2 to get 3x + 17 = 2x + 26. Subtract 2x and then 17 from both sides to get x = 9.",
    "goal": "2g",
    "lessons": [
     "im1 2.4",
@@ -308,6 +324,7 @@
   {
    "id": "math.us-hs.skill.solve-absolute-value-equations-of-the-form",
    "title": "Solve absolute value equations of the form |expression| = constant and recognize when no solution exists",
+   "workedExample": "Solve |3x − 8| = 13. The expression inside the bars can equal 13 or −13. Add 8 and divide by 3 to get x = 7 or x = −5/3. If the right side were −13, no x would work because an absolute value cannot be negative.",
    "goal": "2i",
    "lessons": [
     "im1 2.5"
@@ -336,6 +353,7 @@
   {
    "id": "math.us-hs.skill.solve-proportions-algebraically-including-those-with-variabl",
    "title": "Solve proportions with variable expressions in numerators and denominators",
+   "workedExample": "Solve (x + 7)/(x − 1) = 5/3, with x ≠ 1. Cross multiply to get 3x + 21 = 5x − 5. Then 26 = 2x, so x = 13. Both ratios equal 5/3 because 20/12 = 5/3.",
    "goal": "2k",
    "lessons": [
     "im1 2.6"
@@ -350,6 +368,7 @@
   {
    "id": "math.us-hs.skill.solve-literal-equations-and-formulas-for-a-specified-variabl",
    "title": "Solve literal equations and formulas for a specified variable using inverse operations",
+   "workedExample": "Solve P = 2L + 2w for w. Subtract 2L from both sides to get P − 2L = 2w. Divide by 2 to get w = (P − 2L)/2.",
    "goal": "2m",
    "lessons": [
     "im1 2.7"
@@ -364,6 +383,7 @@
   {
    "id": "math.us-hs.skill.use-dimensional-analysis-to-convert-between-units-of-measure",
    "title": "Use dimensional analysis to convert between units of measurement and apply formulas to solve real-world problems",
+   "workedExample": "A cyclist travels at 27 km/h. Convert to meters per second by multiplying 27 km/h × 1000 m/km × 1 h/3600 s = 7.5 m/s. In 12 seconds the cyclist travels 7.5 × 12 = 90 meters.",
    "goal": "2n",
    "lessons": [
     "im1 2.7"
@@ -378,6 +398,7 @@
   {
    "id": "math.us-hs.skill.distinguish-independent-and-dependent-variables-in-real-worl",
    "title": "Distinguish independent and dependent variables in real-world situations and interpret the axes and the origin of a graph",
+   "workedExample": "A graph shows 6 liters of water for each minute a tap runs. Time is the independent variable on the horizontal axis. Volume depends on time, so it goes on the vertical axis. The origin means 0 liters at 0 minutes.",
    "goal": "3b",
    "lessons": [
     "im1 3.1"
@@ -393,6 +414,7 @@
   {
    "id": "math.us-hs.skill.express-a-relation-as-a-table-a-graph-a-mapping-and-a-set-of",
    "title": "Express a relation as a table, a graph, a mapping, and a set of ordered pairs and identify the domain and range",
+   "workedExample": "A table pairs 3 with 8, 5 with 8 and 7 with 11. Plot (3, 8), (5, 8) and (7, 11). The inputs give the domain {3, 5, 7}. List each output once for the range {8, 11}.",
    "goal": "3a",
    "lessons": [
     "im1 3.1"
@@ -408,6 +430,7 @@
   {
    "id": "math.us-hs.skill.determine-whether-a-relation-represented-as-a-graph-table-ma",
    "title": "Determine whether a relation represented as a graph, table, mapping, set of ordered pairs, or equation is a function",
+   "workedExample": "A relation contains (−7, 12), (3, 12) and (−7, 19). The repeated output 12 is allowed. The input −7 gives both 12 and 19, so the relation is not a function.",
    "goal": "3c",
    "lessons": [
     "im1 3.2",
@@ -423,6 +446,7 @@
   {
    "id": "math.us-hs.skill.evaluate-functions-at-algebraic-inputs",
    "title": "Evaluate functions at algebraic inputs",
+   "workedExample": "Let f(x) = 7x − 13. Find f(2t − 5) by replacing x with the whole expression in parentheses. Distribute to get 7(2t − 5) − 13 = 14t − 35 − 13 = 14t − 48.",
    "goal": null,
    "lessons": [
     "im1 3.2"
@@ -437,6 +461,7 @@
   {
    "id": "math.us-hs.skill.evaluate-functions-at-numerical-inputs",
    "title": "Evaluate functions at numerical inputs",
+   "workedExample": "Let f(x) = 2x² − 7x + 11. For f(−4), replace both copies of x with (−4). Square first, so 2(−4)² − 7(−4) + 11 = 2(16) + 28 + 11 = 71.",
    "goal": null,
    "lessons": [
     "im1 3.2"
@@ -466,6 +491,7 @@
   {
    "id": "math.us-hs.skill.interpret-function-values-in-context",
    "title": "Interpret function values in context",
+   "workedExample": "A candle has length L(t) = 26 − 1.5t centimeters after t hours. Substitute 6 for t to get L(6) = 26 − 9 = 17. After 6 hours, the candle is 17 cm long.",
    "goal": null,
    "lessons": [
     "im1 3.2"
@@ -480,6 +506,7 @@
   {
    "id": "math.us-hs.skill.convert-linear-equations-to-standard-form",
    "title": "Convert linear equations to standard form",
+   "workedExample": "Write y = (5/7)x − 9 in standard form. Multiply both sides by 7 to get 7y = 5x − 63. Move the variable terms to the same side and make the x coefficient positive to get 5x − 7y = 63.",
    "goal": null,
    "lessons": [
     "im1 3.3",
@@ -499,6 +526,7 @@
   {
    "id": "math.us-hs.skill.determine-whether-a-function-represented-by-a-graph-equation",
    "title": "Determine whether a function represented by a graph, equation, table, or real-world situation is discrete, continuous, or neither",
+   "workedExample": "Plot the cost of tickets at 6 yuan each against the number of tickets. Only whole numbers are possible inputs. The points (0, 0), (1, 6) and (2, 12) are separate. The graph is discrete.",
    "goal": "3e",
    "lessons": [
     "im1 3.3",
@@ -538,6 +566,7 @@
   {
    "id": "math.us-hs.skill.estimate-and-interpret-the-x-and-y-intercepts-of-a-function",
    "title": "Read the intercepts and the sign of a function from its graph",
+   "workedExample": "A rising line crosses the axes at (−6, 0) and (0, 15). Its x-intercept is −6 and its y-intercept is 15. The line is below the x-axis for x < −6, so f(x) is negative there and positive for x > −6.",
    "goal": "3g",
    "lessons": [
     "im1 3.4",
@@ -571,6 +600,7 @@
   {
    "id": "math.us-hs.skill.describe-left-and-right-end-behavior-from-a-function-graph",
    "title": "Describe left and right end behavior from a function graph",
+   "workedExample": "A curve falls without bound at the left end and rises without bound at the right end. Read the left end as x → −∞, so f(x) → −∞. On the right, as x → ∞, f(x) → ∞.",
    "goal": null,
    "lessons": [
     "im1 3.5",
@@ -590,6 +620,7 @@
   {
    "id": "math.us-hs.skill.identify-line-symmetry-in-the-graph-of-a-function-and-determ",
    "title": "Find where a function increases, decreases or is constant from its graph",
+   "workedExample": "A graph joins (−6, 1), (−2, 8), (3, 8) and (9, 2) in order with line segments. Read the heights from left to right. The function increases on (−6, −2), stays constant on (−2, 3) and decreases on (3, 9).",
    "goal": "3i",
    "lessons": [
     "im1 3.5",
@@ -605,6 +636,7 @@
   {
    "id": "math.us-hs.skill.locate-relative-maxima-and-minima-on-a-graph-and-describe-th",
    "title": "Locate relative maxima and minima from a graph",
+   "workedExample": "A graph joins (−8, 2), (−3, 9), (4, −6) and (7, 1) with line segments in order. The rise changes to a fall at (−3, 9), so the relative maximum is 9. The fall changes to a rise at (4, −6), so the relative minimum is −6.",
    "goal": null,
    "lessons": [
     "im1 3.5"
@@ -684,6 +716,7 @@
   {
    "id": "math.us-hs.skill.calculate-the-rate-of-change-from-a-graph",
    "title": "Calculate the rate of change from a graph",
+   "workedExample": "A graph of height in meters against time in seconds passes through (7, 52) and (12, 17). The height changes by 17 − 52 = −35 meters in 12 − 7 = 5 seconds. The average rate is −35/5 = −7 m/s.",
    "goal": null,
    "lessons": [
     "im1 4.2"
@@ -698,6 +731,7 @@
   {
    "id": "math.us-hs.skill.calculate-the-rate-of-change-from-a-table",
    "title": "Calculate the rate of change from a table",
+   "workedExample": "A table shows 145 books in week 3 and 209 books in week 11. Subtract in the same order to find the changes in books and weeks. The average rate is (209 − 145)/(11 − 3) = 64/8 = 8 books per week.",
    "goal": null,
    "lessons": [
     "im1 4.2",
@@ -726,6 +760,7 @@
   {
    "id": "math.us-hs.skill.compute-the-slope-of-a-line-passing-through-two-given-points",
    "title": "Compute the slope of a line passing through two given points",
+   "workedExample": "A line passes through (−7, 16) and (5, −2). The vertical change is −2 − 16 = −18. The horizontal change is 5 − (−7) = 12. Divide to get the slope −18/12 = −3/2.",
    "goal": null,
    "lessons": [
     "im1 4.2"
@@ -740,6 +775,7 @@
   {
    "id": "math.us-hs.skill.determine-whether-a-function-is-linear-by-checking-for-a-con",
    "title": "Determine whether a function is linear by checking for a constant rate of change",
+   "workedExample": "A tank holds 19 liters at minute 1, 31 at minute 4 and 51 at minute 9. The rates are (31 − 19)/(4 − 1) = 4 and (51 − 31)/(9 − 4) = 4 liters per minute. The rates match, so one line fits all three points.",
    "goal": null,
    "lessons": [
     "im1 4.2"
@@ -754,6 +790,7 @@
   {
    "id": "math.us-hs.skill.interpret-slope-and-rate-of-change-in-real-world-contexts-in",
    "title": "Interpret slope and rate of change in real-world contexts including grade, elevation, and positioning",
+   "workedExample": "A trail rises 42 m over a horizontal distance of 560 m. Divide the rise by the horizontal distance to get 42/560 = 0.075. The grade is 7.5%, which means a rise of 7.5 m per 100 horizontal meters.",
    "goal": "4e",
    "lessons": [
     "im1 4.2"
@@ -768,6 +805,7 @@
   {
    "id": "math.us-hs.skill.solve-for-an-unknown-coordinate-given-two-points-and-a-targe",
    "title": "Solve for an unknown coordinate given two points and a target slope",
+   "workedExample": "The line through (−8, 17) and (7, k) has slope −2/5. Use the change in y over the change in x to write (k − 17)/15 = −2/5. Multiply by 15 to get k − 17 = −6, so k = 11.",
    "goal": null,
    "lessons": [
     "im1 4.2"
@@ -782,6 +820,7 @@
   {
    "id": "math.us-hs.skill.graph-linear-functions-from-slope-intercept-or-standard-form",
    "title": "Graph linear functions given in slope-intercept form",
+   "workedExample": "Graph y = −(3/5)x + 11. Plot the y-intercept (0, 11). The slope −3/5 means move 5 units right and 3 down to (5, 8). Draw the line through both points.",
    "goal": null,
    "lessons": [
     "im1 4.3",
@@ -811,6 +850,7 @@
   {
    "id": "math.us-hs.skill.rewrite-standard-form-equations-in-slope-intercept-form",
    "title": "Rewrite linear equations from standard form into slope-intercept form",
+   "workedExample": "Rewrite 7x − 4y = 36. Subtract 7x to get −4y = −7x + 36. Divide every term by −4 to get y = (7/4)x − 9. The slope is 7/4 and the y-intercept is −9.",
    "goal": null,
    "lessons": [
     "im1 4.3"
@@ -839,6 +879,7 @@
   {
    "id": "math.us-hs.skill.write-slope-intercept-equations-from-slope-and-y-intercept",
    "title": "Write linear equations in slope-intercept form from a slope and y-intercept",
+   "workedExample": "A line has slope −5/8 and crosses the y-axis at (0, 13). In y = mx + b, use m = −5/8 and b = 13. The equation is y = −(5/8)x + 13.",
    "goal": null,
    "lessons": [
     "im1 4.3"
@@ -854,6 +895,7 @@
   {
    "id": "math.us-hs.skill.describe-dilations-of-linear-functions-relative-to-the-parent-function",
    "title": "Describe dilations of linear functions relative to the parent function",
+   "workedExample": "Let f(x) = x and g(x) = 2.5f(x). The factor outside f multiplies the output, so (4, 4) moves to (4, 10). This is a vertical stretch by a factor of 2.5.",
    "goal": null,
    "lessons": [
     "im1 4.4"
@@ -868,6 +910,7 @@
   {
    "id": "math.us-hs.skill.describe-reflections-of-linear-functions-relative-to-the-parent-function",
    "title": "Describe reflections of linear functions relative to the parent function",
+   "workedExample": "Let f(x) = x. For g(x) = −f(x), each output changes sign, so (7, 7) moves to (7, −7). This reflects the graph across the x-axis. For f(−x), the input changes sign, so the reflection is across the y-axis.",
    "goal": null,
    "lessons": [
     "im1 4.4"
@@ -891,6 +934,7 @@
   {
    "id": "math.us-hs.skill.describe-translations-of-linear-functions-relative-to-the-parent-function",
    "title": "Describe translations of linear functions relative to the parent function",
+   "workedExample": "Let f(x) = x and g(x) = f(x − 13). For the input of f to be 0, x − 13 must equal 0. Thus (0, 0) moves to (13, 0), a shift of 13 units right.",
    "goal": null,
    "lessons": [
     "im1 4.4"
@@ -905,6 +949,7 @@
   {
    "id": "math.us-hs.skill.distinguish-vertical-and-horizontal-transformations-from-a-function-rule",
    "title": "Distinguish vertical and horizontal transformations from a function rule",
+   "workedExample": "Let f(x) = x. In f(x + 14), the input is 0 at x = −14, so (0, 0) moves 14 units left. In f(x) + 14, the output at 0 is 14, so (0, 0) moves 14 units up. Both rules give the same line.",
    "goal": null,
    "lessons": [
     "im1 4.4"
@@ -956,6 +1001,7 @@
   {
    "id": "math.us-hs.skill.determine-whether-a-given-sequence-is-arithmetic-and-justify",
    "title": "Determine whether a given sequence is arithmetic and justify the reasoning using the common difference",
+   "workedExample": "Check 38, 27, 16, 4. The consecutive differences are 27 − 38 = −11, 16 − 27 = −11 and 4 − 16 = −12. The last difference changes, so the sequence is not arithmetic.",
    "goal": "4j",
    "lessons": [
     "im1 4.5"
@@ -970,6 +1016,7 @@
   {
    "id": "math.us-hs.skill.extend-an-arithmetic-sequence",
    "title": "Extend an arithmetic sequence using its common difference",
+   "workedExample": "Extend the arithmetic sequence 7.25, 9.75, 12.25. The common difference is 9.75 − 7.25 = 2.5. Add 2.5 each time to get 14.75, 17.25 and 19.75.",
    "goal": null,
    "lessons": [
     "im1 4.5",
@@ -985,6 +1032,7 @@
   {
    "id": "math.us-hs.skill.find-the-common-difference-of-an-arithmetic-sequence",
    "title": "Find the common difference of an arithmetic sequence",
+   "workedExample": "Find the common difference of 41, 28, 15, 2. Subtract the previous term from each term after the first. The differences 28 − 41, 15 − 28 and 2 − 15 all equal −13.",
    "goal": null,
    "lessons": [
     "im1 4.5"
@@ -1023,6 +1071,7 @@
   {
    "id": "math.us-hs.skill.use-an-explicit-equation-to-find-a-sequence-term",
    "title": "Use an explicit equation to find a specified term of an arithmetic sequence",
+   "workedExample": "An arithmetic sequence starts with 31, 27 and 23. Its common difference is −4, so aₙ = 31 − 4(n − 1). Term 18 is 17 steps from the first term, so a₁₈ = 31 − 4(17) = −37.",
    "goal": null,
    "lessons": [
     "im1 4.5"
@@ -1037,6 +1086,7 @@
   {
    "id": "math.us-hs.skill.write-an-explicit-equation-for-an-arithmetic-sequence",
    "title": "Write an explicit equation for an arithmetic sequence",
+   "workedExample": "An arithmetic sequence starts with 23, 34 and 45. The common difference is 34 − 23 = 11. From term 1 to term n there are n − 1 steps, so aₙ = 23 + 11(n − 1) = 11n + 12.",
    "goal": null,
    "lessons": [
     "im1 4.5",
@@ -1052,6 +1102,7 @@
   {
    "id": "math.us-hs.skill.graph-greatest-integer-step-functions",
    "title": "Graph greatest integer step functions",
+   "workedExample": "Graph one step of f(x) = 3⌊x + 4⌋. For −3 ≤ x < −2, we have 1 ≤ x + 4 < 2, so ⌊x + 4⌋ = 1. The step has height 3 × 1 = 3. Draw it with a closed point at (−3, 3) and an open point at (−2, 3).",
    "goal": null,
    "lessons": [
     "im1 4.6"
@@ -1061,6 +1112,7 @@
   {
    "id": "math.us-hs.skill.graph-piecewise-defined-functions",
    "title": "Graph piecewise-defined functions",
+   "workedExample": "Graph f(x) = x + 11 for x < −4 and f(x) = −2x for x ≥ −4. At −4 the first rule gives 7, but it excludes −4, so put an open point at (−4, 7). Start the second ray with a closed point at (−4, 8).",
    "goal": null,
    "lessons": [
     "im1 4.6",
@@ -1086,6 +1138,7 @@
   {
    "id": "math.us-hs.skill.identify-the-domain-and-range-of-piecewise-defined-functions",
    "title": "Identify the domain and range of piecewise-defined functions",
+   "workedExample": "Let f(x) = x − 3 for x < −2 and f(x) = x + 6 for x ≥ −2. The pieces cover all real inputs. The first gives y < −5 and the second gives y ≥ 4. The domain is all real numbers and the range is (−∞, −5) ∪ [4, ∞).",
    "goal": null,
    "lessons": [
     "im1 4.6"
@@ -1232,6 +1285,7 @@
   {
    "id": "math.us-hs.skill.describe-translations-of-absolute-value-functions-from-equations",
    "title": "Describe translations of absolute value functions from equations",
+   "workedExample": "Compare g(x) = |x − 12| + 7 with f(x) = |x|. The expression inside the bars is zero at x = 12, where the output is 7. The vertex moves from (0, 0) to (12, 7), so shift right 12 units and up 7.",
    "goal": null,
    "lessons": [
     "im1 4.7"
@@ -1246,6 +1300,7 @@
   {
    "id": "math.us-hs.skill.graph-absolute-value-functions",
    "title": "Graph absolute value functions",
+   "workedExample": "Graph y = |x + 11| − 6. The inside equals zero at x = −11, so the vertex is (−11, −6). At x = −13 and x = −9 the output is 2 − 6 = −4. Draw a ray from the vertex through each of these points.",
    "goal": null,
    "lessons": [
     "im1 4.7"
@@ -1287,6 +1342,7 @@
   {
    "id": "math.us-hs.skill.determine-whether-a-point-lies-on-a-line",
    "title": "Determine whether a point lies on a line",
+   "workedExample": "Check (−8, 17) on y = −(3/2)x + 4. Substitute x = −8 to get y = 12 + 4 = 16. The given height is 17, so the point is off the line.",
    "goal": null,
    "lessons": [
     "im1 5.1"
@@ -1296,6 +1352,7 @@
   {
    "id": "math.us-hs.skill.find-an-additional-point-on-a-line",
    "title": "Find an additional point on a line",
+   "workedExample": "A line passes through (−5, 13) and (1, 9). The slope is (9 − 13)/(1 − (−5)) = −4/6 = −2/3. From (1, 9), move right 3 and down 2 to reach (4, 7). Repeat to reach (7, 5).",
    "goal": null,
    "lessons": [
     "im1 5.1"
@@ -1314,6 +1371,7 @@
   {
    "id": "math.us-hs.skill.model-contexts-from-a-rate-and-initial-value",
    "title": "Model real-world contexts from a rate and initial value",
+   "workedExample": "A rain barrel starts with 37 liters and gains 2.5 liters per minute. After t minutes it has gained 2.5t liters. Add the starting volume to get V(t) = 2.5t + 37 while the barrel fills.",
    "goal": null,
    "lessons": [
     "im1 5.1"
@@ -1323,6 +1381,7 @@
   {
    "id": "math.us-hs.skill.model-contexts-from-two-data-points",
    "title": "Model real-world contexts from two data points",
+   "workedExample": "A printer charges a fixed fee plus the same price per book. Four books cost 53 dollars and ten cost 107 dollars. Each book adds (107 − 53)/(10 − 4) = 9 dollars. The fee is 53 − 4(9) = 17, so C(n) = 9n + 17 dollars.",
    "goal": null,
    "lessons": [
     "im1 5.1"
@@ -1337,6 +1396,7 @@
   {
    "id": "math.us-hs.skill.write-horizontal-and-vertical-line-equations-from-two-points",
    "title": "Write horizontal and vertical line equations from two points",
+   "workedExample": "The points (2, 15) and (−8, 15) share a y-coordinate, so their line is horizontal with equation y = 15 and slope 0. The points (−8, 15) and (−8, 3) share x = −8, so their line is vertical with undefined slope.",
    "goal": null,
    "lessons": [
     "im1 5.1"
@@ -1346,6 +1406,7 @@
   {
    "id": "math.us-hs.skill.write-linear-equations-from-graphs",
    "title": "Write linear equations from graphs",
+   "workedExample": "A line on a graph passes through the grid points (3, 19) and (9, 7). It falls 12 units over 6 units to the right, so m = −12/6 = −2. Use 19 = −2(3) + b to get b = 25. The equation is y = −2x + 25.",
    "goal": null,
    "lessons": [
     "im1 5.1"
@@ -1388,6 +1449,7 @@
   {
    "id": "math.us-hs.skill.write-slope-intercept-equations-from-a-point-and-slope",
    "title": "Write slope-intercept equations from a point and slope",
+   "workedExample": "A line with slope 3/4 passes through (−12, 8). Substitute in y = mx + b to get 8 = (3/4)(−12) + b = −9 + b. Add 9 to get b = 17, so y = (3/4)x + 17.",
    "goal": null,
    "lessons": [
     "im1 5.1"
@@ -1402,6 +1464,7 @@
   {
    "id": "math.us-hs.skill.write-slope-intercept-equations-from-two-points",
    "title": "Write slope-intercept equations from two points",
+   "workedExample": "Find the line through (−4, 17) and (11, −3). Its slope is (−3 − 17)/(11 − (−4)) = −20/15 = −4/3. From 17 = (−4/3)(−4) + b, get b = 35/3. The equation is y = −(4/3)x + 35/3.",
    "goal": null,
    "lessons": [
     "im1 5.1"
@@ -1416,6 +1479,7 @@
   {
    "id": "math.us-hs.skill.classify-lines-as-parallel-perpendicular-or-neither",
    "title": "Classify lines as parallel, perpendicular, or neither",
+   "workedExample": "Compare y = (7/3)x + 11 and 3x + 7y = 14. Solve the second equation for y to get y = −(3/7)x + 2. The slopes multiply to (7/3)(−3/7) = −1, so the lines are perpendicular.",
    "goal": null,
    "lessons": [
     "im1 5.2",
@@ -1431,6 +1495,7 @@
   {
    "id": "math.us-hs.skill.convert-point-slope-form-to-slope-intercept-form",
    "title": "Convert point-slope form to slope-intercept form",
+   "workedExample": "Rewrite y − 13 = −4(x + 8). Distribute −4 to get y − 13 = −4x − 32. Add 13 to both sides to get y = −4x − 19.",
    "goal": null,
    "lessons": [
     "im1 5.2"
@@ -1525,6 +1590,7 @@
   {
    "id": "math.us-hs.skill.write-point-slope-equations-from-a-point-and-slope",
    "title": "Write point-slope equations from a point and slope",
+   "workedExample": "A line has slope −5/6 and passes through (−12, 17). Subtract the point coordinates in y − y₁ = m(x − x₁). Since x − (−12) = x + 12, the equation is y − 17 = (−5/6)(x + 12).",
    "goal": null,
    "lessons": [
     "im1 5.2"
@@ -1683,6 +1749,7 @@
   {
    "id": "math.us-hs.skill.evaluate-extrapolation-reliability-and-assumptions",
    "title": "Evaluate extrapolation reliability and assumptions",
+   "workedExample": "A plant grows 2 cm per week from week 1 to week 6. A linear model predicts another 2(40 − 6) = 68 cm by week 40. This extrapolation assumes the same rate far beyond the data. Growth can slow, so the prediction is uncertain.",
    "goal": null,
    "lessons": [
     "im1 5.3",
@@ -1716,6 +1783,7 @@
   {
    "id": "math.us-hs.skill.predict-response-values-with-lines-of-fit",
    "title": "Predict response values with lines of fit",
+   "workedExample": "A line of fit predicts tree height in meters as h = 0.65a + 1.8 for age a in years. Substitute a = 14 to get h = 0.65(14) + 1.8 = 9.1 + 1.8. The predicted height is 10.9 meters.",
    "goal": null,
    "lessons": [
     "im1 5.3",
@@ -1800,6 +1868,7 @@
   {
    "id": "math.us-hs.skill.explain-why-correlation-alone-does-not-establish-causation",
    "title": "Explain why correlation alone does not establish causation",
+   "workedExample": "Students who attend more rehearsals tend to score higher in auditions. They may also practice more at home. The comparison cannot separate these effects, so it cannot prove that attendance caused the higher scores.",
    "goal": null,
    "lessons": [
     "im1 5.4",
@@ -1815,6 +1884,7 @@
   {
    "id": "math.us-hs.skill.identify-lurking-variables-or-common-causes",
    "title": "Identify lurking variables or common causes",
+   "workedExample": "On days with more umbrella sales, buses carry more passengers. Rain can lead people to buy umbrellas and to ride instead of walk. Rain is a possible common cause of both increases.",
    "goal": null,
    "lessons": [
     "im1 5.4"
@@ -1849,6 +1919,7 @@
   {
    "id": "math.us-hs.skill.calculate-linear-regression-equations-with-technology",
    "title": "Use technology to calculate linear regression equations",
+   "workedExample": "Enter the points (2, 7), (4, 10) and (6, 17) in two calculator lists. Use linear regression with the first list for x and the second for y. The slope is 2.5 and the intercept is 4/3, so the fitted line is y = 2.5x + 4/3.",
    "goal": null,
    "lessons": [
     "im1 5.5"
@@ -1863,6 +1934,7 @@
   {
    "id": "math.us-hs.skill.calculate-residuals-from-observed-and-predicted-values",
    "title": "Calculate residuals from observed and predicted values",
+   "workedExample": "The line y = 3.5x + 11 predicts y = 3.5(8) + 11 = 39 at x = 8. The observed point is (8, 34). Subtract the prediction from the observation to get a residual of 34 − 39 = −5.",
    "goal": null,
    "lessons": [
     "im1 5.5"
@@ -1973,6 +2045,7 @@
   {
    "id": "math.us-hs.skill.find-inverse-relations-from-ordered-pairs",
    "title": "Find inverse relations from ordered pairs",
+   "workedExample": "Find the inverse of {(−7, 12), (4, 12), (9, −5)}. Swap the coordinates of each pair, so (−7, 12) becomes (12, −7). The inverse relation is {(12, −7), (12, 4), (−5, 9)}.",
    "goal": null,
    "lessons": [
     "im1 5.6"
@@ -1997,6 +2070,7 @@
   {
    "id": "math.us-hs.skill.find-inverses-of-nonconstant-linear-functions-algebraically",
    "title": "Find inverses of nonconstant linear functions algebraically",
+   "workedExample": "Find the inverse of f(x) = 11x − 22. Swap x and y to get x = 11y − 22. Add 22 and divide by 11 to get y = (x + 22)/11. Thus f⁻¹(x) = x/11 + 2.",
    "goal": null,
    "lessons": [
     "im1 5.6",
@@ -2030,6 +2104,7 @@
   {
    "id": "math.us-hs.skill.graph-inverse-relations-by-reflecting-across-y-equals-x",
    "title": "Graph inverse relations by reflecting across y = x",
+   "workedExample": "A line passes through (−8, 3) and (2, 18). Reflection across y = x swaps each pair of coordinates. Plot (3, −8) and (18, 2), then draw the line through them to graph the inverse.",
    "goal": null,
    "lessons": [
     "im1 5.6",
@@ -2049,6 +2124,7 @@
   {
    "id": "math.us-hs.skill.interpret-inverse-function-inputs-and-outputs-in-context",
    "title": "Interpret inverse-function inputs and outputs in context",
+   "workedExample": "A taxi fare in dollars is F(d) = 6 + 2.5d for d kilometers. For a fare of 41 dollars, solve 41 = 6 + 2.5d to get d = 35/2.5 = 14. Thus F⁻¹(41) = 14 takes a fare in dollars and gives a distance in kilometers.",
    "goal": null,
    "lessons": [
     "im1 5.6"
@@ -2067,6 +2143,7 @@
   {
    "id": "math.us-hs.skill.relate-domain-and-range-under-inversion",
    "title": "Relate domain and range under inversion",
+   "workedExample": "For 2 ≤ x ≤ 9, the function f(x) = 5x − 3 increases from 7 to 42. Its inverse swaps inputs and outputs. The inverse has domain [7, 42] and range [2, 9].",
    "goal": null,
    "lessons": [
     "im1 5.6"
@@ -2164,6 +2241,7 @@
   {
    "id": "math.us-hs.skill.check-whether-values-satisfy-inequalities",
    "title": "Check whether values satisfy inequalities",
+   "workedExample": "Check x = −8 and x = −9 in −3x + 5 > 29. At −8 the left side is 24 + 5 = 29, so the strict inequality fails. At −9 it is 27 + 5 = 32, and 32 > 29, so −9 works.",
    "goal": null,
    "lessons": [
     "im1 6.1",
@@ -2205,6 +2283,7 @@
   {
    "id": "math.us-hs.skill.graph-symbolic-inequalities-on-number-lines",
    "title": "Graph symbolic inequalities on number lines",
+   "workedExample": "Graph x ≥ −14 on a number line. Equality includes −14, so put a closed point there. Larger values lie to the right, so shade to the right.",
    "goal": null,
    "lessons": [
     "im1 6.1"
@@ -2234,6 +2313,7 @@
   {
    "id": "math.us-hs.skill.interpret-inequality-solutions-in-context",
    "title": "Interpret inequality solutions in context",
+   "workedExample": "A van can carry 250 kg, and each crate weighs 24 kg. For n crates, 24n ≤ 250 gives n ≤ 125/12. Ten crates weigh 240 kg and eleven weigh 264 kg, so at most ten whole crates fit.",
    "goal": null,
    "lessons": [
     "im1 6.1",
@@ -2247,6 +2327,7 @@
   {
    "id": "math.us-hs.skill.solve-contextual-inequalities",
    "title": "Solve contextual inequalities with more than one step",
+   "workedExample": "A group has 143 dollars. A room costs 38 dollars plus 9 dollars per guest. For g guests, 38 + 9g ≤ 143 gives 9g ≤ 105 and g ≤ 105/9. The group can pay for at most 11 guests.",
    "goal": null,
    "lessons": [
     "im1 6.1",
@@ -2266,6 +2347,7 @@
   {
    "id": "math.us-hs.skill.solve-inequalities-with-variable-terms-on-both-sides",
    "title": "Solve inequalities with variable terms on both sides",
+   "workedExample": "Solve 4x + 17 ≥ 9x − 13. Subtract 9x and 17 from both sides to get −5x ≥ −30. Divide by −5 and reverse the inequality sign to get x ≤ 6.",
    "goal": null,
    "lessons": [
     "im1 6.1"
@@ -2289,6 +2371,7 @@
   {
    "id": "math.us-hs.skill.solve-one-step-inequalities-by-addition-or-subtraction",
    "title": "Solve one-step inequalities by addition or subtraction",
+   "workedExample": "Solve x + 17 ≤ 42. Subtract 17 from both sides to get x ≤ 42 − 17. Thus x ≤ 25.",
    "goal": null,
    "lessons": [
     "im1 6.1"
@@ -2303,6 +2386,7 @@
   {
    "id": "math.us-hs.skill.solve-one-step-inequalities-with-negative-factors",
    "title": "Solve one-step inequalities with negative factors and reverse the inequality symbol",
+   "workedExample": "Solve −8p ≥ 104. Divide both sides by −8 and reverse the inequality sign because the divisor is negative. The result is p ≤ −13.",
    "goal": null,
    "lessons": [
     "im1 6.1"
@@ -2317,6 +2401,7 @@
   {
    "id": "math.us-hs.skill.solve-one-step-inequalities-with-positive-factors",
    "title": "Solve one-step inequalities with positive factors",
+   "workedExample": "Solve 11k > 143. Divide both sides by 11 to get k > 13. The sign stays the same because 11 is positive.",
    "goal": null,
    "lessons": [
     "im1 6.1"
@@ -2331,6 +2416,7 @@
   {
    "id": "math.us-hs.skill.translate-comparative-statements-into-symbolic-inequalities",
    "title": "Translate comparative statements into symbolic inequalities",
+   "workedExample": "Write “17 more than a number is at least 41” as an inequality. Use n + 17 for the sum. “At least” includes 41, so n + 17 ≥ 41.",
    "goal": null,
    "lessons": [
     "im1 6.1",
@@ -2341,6 +2427,7 @@
   {
    "id": "math.us-hs.skill.write-inequalities-from-contextual-statements",
    "title": "Write inequalities from contextual statements",
+   "workedExample": "A bicycle rental costs $13 plus $7 per hour. For h hours, the cost is 7h + 13 dollars. A budget of $64 allows a cost of $64 or less, so 7h + 13 ≤ 64.",
    "goal": null,
    "lessons": [
     "im1 6.1",
@@ -2351,6 +2438,7 @@
   {
    "id": "math.us-hs.skill.write-inequalities-from-number-line-graphs",
    "title": "Write inequalities from number-line graphs",
+   "workedExample": "A number line has a closed circle halfway between 12 and 13. The shading goes right from the circle. The graph includes 12.5 and all greater numbers, so x ≥ 12.5 or 12.5 ≤ x.",
    "goal": null,
    "lessons": [
     "im1 6.1"
@@ -2371,6 +2459,7 @@
   {
    "id": "math.us-hs.skill.apply-the-distributive-property-in-linear-inequalities",
    "title": "Apply the Distributive Property in linear inequalities, including a negative factor",
+   "workedExample": "Solve −4(3x − 5) ≥ x − 19. Distribute −4 to get −12x + 20 ≥ x − 19. Subtract x and 20 to get −13x ≥ −39. Divide by −13 and reverse the sign to get x ≤ 3.",
    "goal": null,
    "lessons": [
     "im1 6.2"
@@ -2427,6 +2516,7 @@
   {
    "id": "math.us-hs.skill.solve-multi-step-linear-inequalities-by-simplifying-and-collecting-terms",
    "title": "Solve multi-step linear inequalities by simplifying and collecting terms",
+   "workedExample": "Solve 13x + 9 − 4x < 2x + 58. Combine like terms to get 9x + 9 < 2x + 58. Subtract 2x and 9 to get 7x < 49. Divide by 7 to get x < 7.",
    "goal": null,
    "lessons": [
     "im1 6.2"
@@ -2441,6 +2531,7 @@
   {
    "id": "math.us-hs.skill.solve-multi-step-linear-inequalities-using-the-distributive",
    "title": "Solve multi-step linear inequalities using the Distributive Property, combining like terms, and inverse operations",
+   "workedExample": "Solve 12x − 5(x − 3) > 4x + 48. Distribute to get 12x − 5x + 15 > 4x + 48. Combine like terms and subtract 4x and 15 to get 3x > 33. Thus x > 11.",
    "goal": "6c",
    "lessons": [
     "im1 6.2"
@@ -2525,6 +2616,7 @@
   {
    "id": "math.us-hs.skill.solve-and-compound-inequalities-as-intersections",
    "title": "Solve compound inequalities joined by and as intersections",
+   "workedExample": "Solve 3x + 7 ≥ 40 and 2x − 5 < 29. The first gives 3x ≥ 33, so x ≥ 11. The second gives 2x < 34, so x < 17. Both hold when 11 ≤ x < 17.",
    "goal": null,
    "lessons": [
     "im1 6.3"
@@ -2548,6 +2640,7 @@
   {
    "id": "math.us-hs.skill.solve-or-compound-inequalities-as-unions",
    "title": "Solve compound inequalities joined by or as unions",
+   "workedExample": "Solve 4x + 7 < −45 or 3x − 8 ≥ 37. The first gives 4x < −52, so x < −13. The second gives 3x ≥ 45, so x ≥ 15. Either condition works, so the solution is x < −13 or x ≥ 15.",
    "goal": null,
    "lessons": [
     "im1 6.3"
@@ -2562,6 +2655,7 @@
   {
    "id": "math.us-hs.skill.solve-three-part-linear-inequalities",
    "title": "Solve three-part linear inequalities by applying each operation to all three parts",
+   "workedExample": "Solve −19 ≤ 5x + 6 < 71. Subtract 6 from all three parts to get −25 ≤ 5x < 65. Divide all three parts by 5 to get −5 ≤ x < 13.",
    "goal": null,
    "lessons": [
     "im1 6.3"
@@ -2576,6 +2670,7 @@
   {
    "id": "math.us-hs.skill.write-compound-inequalities-from-number-line-graphs",
    "title": "Write compound inequalities from number-line graphs",
+   "workedExample": "A number line is shaded between an open circle at 13 and a closed circle at 17. Include only the closed endpoint, so 13 < x ≤ 17. The four integers are 14, 15, 16 and 17.",
    "goal": null,
    "lessons": [
     "im1 6.3"
@@ -2594,6 +2689,7 @@
   {
    "id": "math.us-hs.skill.classify-negative-bound-absolute-value-inequalities",
    "title": "Classify negative-bound absolute value inequalities as no solution or all real numbers",
+   "workedExample": "For every real x, |x − 14| ≥ 0 because an absolute value is a distance from zero. Thus |x − 14| < −6 has no solution. All real numbers satisfy |x − 14| > −6.",
    "goal": null,
    "lessons": [
     "im1 6.4"
@@ -2617,6 +2713,7 @@
   {
    "id": "math.us-hs.skill.isolate-scaled-absolute-value-expressions-before-solving",
    "title": "Isolate scaled or rational absolute value expressions before solving",
+   "workedExample": "Solve 3|x − 11| + 2 ≤ 23. Subtract 2 and divide by 3 to get |x − 11| ≤ 7. Add 11 to each part of −7 ≤ x − 11 ≤ 7 to get 4 ≤ x ≤ 18. For 3|x − 11| + 2 > 23, the solution is x < 4 or x > 18.",
    "goal": null,
    "lessons": [
     "im1 6.4"
@@ -2631,6 +2728,7 @@
   {
    "id": "math.us-hs.skill.model-centered-within-tolerance-ranges-with-absolute-value-inequalities",
    "title": "Model centered within-tolerance ranges with absolute value inequalities",
+   "workedExample": "A rod must be within 0.4 cm of 36 cm, including both limits. Its length L in cm must satisfy |L − 36| ≤ 0.4. Add 36 to all parts of −0.4 ≤ L − 36 ≤ 0.4 to get 35.6 ≤ L ≤ 36.4.",
    "goal": null,
    "lessons": [
     "im1 6.4"
@@ -2659,6 +2757,7 @@
   {
    "id": "math.us-hs.skill.rewrite-and-solve-greater-than-absolute-value-inequalities",
    "title": "Rewrite and solve greater-than absolute value inequalities as exterior or inequalities",
+   "workedExample": "Solve |x − 13| > 8. The distance from 13 must exceed 8, so x − 13 < −8 or x − 13 > 8. Add 13 to get x < 5 or x > 21.",
    "goal": null,
    "lessons": [
     "im1 6.4"
@@ -2673,6 +2772,7 @@
   {
    "id": "math.us-hs.skill.rewrite-and-solve-less-than-absolute-value-inequalities",
    "title": "Rewrite and solve less-than absolute value inequalities as bounded and inequalities",
+   "workedExample": "Solve |x + 15| < 7. This means −7 < x + 15 < 7. Subtract 15 from all three parts to get −22 < x < −8.",
    "goal": null,
    "lessons": [
     "im1 6.4"
@@ -2752,6 +2852,7 @@
   {
    "id": "math.us-hs.skill.check-whether-an-ordered-pair-satisfies-a-two-variable-inequ",
    "title": "Check whether an ordered pair satisfies a two-variable inequality",
+   "workedExample": "Test (−4, 11) in 3x + 2y > 10. Substitute to get 3(−4) + 2(11) = −12 + 22 = 10. Since 10 is not greater than 10, the point fails the test.",
    "goal": null,
    "lessons": [
     "im1 6.5"
@@ -2826,6 +2927,7 @@
   {
    "id": "math.us-hs.skill.model-a-contextual-constraint-with-one-two-variable-linear-i",
    "title": "Model a contextual constraint with one two-variable linear inequality and state the source-supported variable domain",
+   "workedExample": "A club has $76 for notebooks at $7 each and pens at $3 each. For x notebooks and y pens, the cost in dollars is 7x + 3y. The budget gives 7x + 3y ≤ 76. Both counts must be nonnegative integers.",
    "goal": null,
    "lessons": [
     "im1 6.5"
@@ -2844,6 +2946,7 @@
   {
    "id": "math.us-hs.skill.rewrite-and-graph-linear-inequalities-from-standard-form-wit",
    "title": "Rewrite and graph linear inequalities from standard form with a positive y coefficient",
+   "workedExample": "Graph 3x + 2y ≤ 26. Subtract 3x and divide by 2 to get y ≤ −(3/2)x + 13. Draw a solid line through (0, 13) and (2, 10), using slope −3/2. Shade below the line.",
    "goal": null,
    "lessons": [
     "im1 6.5"
@@ -2858,6 +2961,7 @@
   {
    "id": "math.us-hs.skill.use-boundary-inclusion-and-a-valid-test-point-to-select-a-so",
    "title": "Use boundary inclusion and a valid test point to select a solution half-plane",
+   "workedExample": "Graph 2x − 5y > 17. Draw a dashed boundary at 2x − 5y = 17 because equality is excluded. Test (0, 0), which gives 0 > 17. This is false, so shade the side away from (0, 0).",
    "goal": null,
    "lessons": [
     "im1 6.5",
@@ -2889,6 +2993,7 @@
   {
    "id": "math.us-hs.skill.determine-a-system-solution-from-a-graph",
    "title": "Solve a system by graphing two lines",
+   "workedExample": "Graph y = 3x + 1 through (0, 1) and (1, 4). Graph y = 13 − x through (0, 13) and (1, 12). The lines cross at (3, 10) because 3(3) + 1 = 13 − 3 = 10. The solution is (3, 10).",
    "goal": null,
    "lessons": [
     "im1 7.1",
@@ -2913,6 +3018,7 @@
   {
    "id": "math.us-hs.skill.determine-the-number-of-solutions-from-a-graph",
    "title": "Read the solution and the number of solutions of a system from a given graph",
+   "workedExample": "On a graph, two straight lines cross at a point 6 units left of the origin and 11 units up. Read x = −6 and y = 11. The lines cross only once, so the system has one solution, (−6, 11).",
    "goal": null,
    "lessons": [
     "im1 7.1",
@@ -2994,6 +3100,7 @@
   {
    "id": "math.us-hs.skill.solve-a-linear-equation-by-graphing-its-two-sides-as-a-system",
    "title": "Solve a linear equation by graphing its two sides as a system",
+   "workedExample": "Solve 4x − 9 = 21 − 2x by graphing each side. Draw y = 4x − 9 through (3, 3) and (4, 7). Draw y = 21 − 2x through (3, 15) and (4, 13). The lines cross at (5, 11), so x = 5.",
    "goal": null,
    "lessons": [
     "im1 7.1"
@@ -3020,6 +3127,7 @@
   {
    "id": "math.us-hs.skill.write-a-two-equation-system-from-a-context",
    "title": "Write a two-equation system from a context",
+   "workedExample": "A shop sells 23 bags for $163. It sells x small bags at $5 each and y large bags at $9 each. The count gives x + y = 23 and the cost gives 5x + 9y = 163. Check (11, 12) with 11 + 12 = 23 and 55 + 108 = 163.",
    "goal": null,
    "lessons": [
     "im1 7.1",
@@ -3092,6 +3200,7 @@
   {
    "id": "math.us-hs.skill.solve-systems-of-linear-equations-using-the-substitution-met",
    "title": "Solve systems by substitution when one equation is solved for a variable",
+   "workedExample": "Solve y = 3x + 7 and 2x + 5y = 103. Substitute to get 2x + 5(3x + 7) = 103. Then 17x + 35 = 103, so x = 4. Use y = 3(4) + 7 = 19 to get (4, 19).",
    "goal": "7c",
    "lessons": [
     "im1 7.2",
@@ -3107,6 +3216,7 @@
   {
    "id": "math.us-hs.skill.choose-addition-or-subtraction-for-direct-elimination",
    "title": "Choose addition or subtraction to eliminate a variable from an aligned linear system",
+   "workedExample": "For 7x + 4y = 43 and 7x − 3y = 29, the x coefficients are equal. Adding gives 14x + y = 72, so x remains. Subtract the second equation from the first to get 0x + 7y = 14.",
    "goal": null,
    "lessons": [
     "im1 7.3",
@@ -3117,6 +3227,7 @@
   {
    "id": "math.us-hs.skill.solve-systems-of-linear-equations-using-elimination-by-addit",
    "title": "Solve systems of linear equations by adding the equations",
+   "workedExample": "Solve 5x + 7y = 41 and 8x − 7y = 11. Add the equations to cancel the y terms and get 13x = 52. Then x = 4, so 20 + 7y = 41 gives y = 3. The solution is (4, 3).",
    "goal": "7e",
    "lessons": [
     "im1 7.3",
@@ -3182,6 +3293,7 @@
   {
    "id": "math.us-hs.skill.select-equation-scale-factors-for-elimination",
    "title": "Select one or two equation scale factors that create equal or opposite coefficients",
+   "workedExample": "To eliminate x by addition in 3x + 4y = 17 and 15x − 2y = 41, make the x coefficients opposites. Since −15 ÷ 3 = −5, multiply the first equation by −5. The result is −15x − 20y = −85.",
    "goal": null,
    "lessons": [
     "im1 7.4",
@@ -3197,6 +3309,7 @@
   {
    "id": "math.us-hs.skill.solve-systems-of-linear-equations-using-elimination-when-mul",
    "title": "Solve systems of linear equations using elimination when multiplication of one or both equations is required",
+   "workedExample": "Solve 4x + 7y = 37 and −12x + 5y = −33. Multiply the first equation by 3 to get 12x + 21y = 111. Add the second equation to get 26y = 78, so y = 3. Then 4x + 21 = 37 gives x = 4.",
    "goal": "7g",
    "lessons": [
     "im1 7.4",
@@ -3320,6 +3433,7 @@
   {
    "id": "math.us-hs.skill.classify-growth-or-decay-in-an-exponential-model",
    "title": "Classify growth or decay in an exponential model and explain the direction of change",
+   "workedExample": "A tank holds V(t) = 750(0.8)ᵗ liters after t hours. After one hour it holds 750 × 0.8 = 600 liters. After two hours it holds 600 × 0.8 = 480 liters. The factor 0.8 is between 0 and 1, so this is decay.",
    "goal": null,
    "lessons": [
     "im1 8.1",
@@ -3340,6 +3454,7 @@
   {
    "id": "math.us-hs.skill.determine-the-domain-and-range-of-an-exponential-function",
    "title": "Determine the domain and range of an exponential function from its equation or graph",
+   "workedExample": "For y = 7ˣ − 12, the exponent x can be any real number. The values of 7ˣ cover all positive numbers. Subtracting 12 gives the range y > −12, so −12 is excluded.",
    "goal": null,
    "lessons": [
     "im1 8.1"
@@ -3349,6 +3464,7 @@
   {
    "id": "math.us-hs.skill.determine-the-horizontal-asymptote-of-an-exponential-function",
    "title": "Determine the horizontal asymptote of an exponential function from its equation or graph",
+   "workedExample": "For y = 3(7ˣ) + 11, the term 3(7ˣ) approaches 0 as x decreases without bound. The horizontal asymptote is y = 11. At x = 0, y = 3(1) + 11 = 14, which is 3 units above the asymptote.",
    "goal": null,
    "lessons": [
     "im1 8.1"
@@ -3358,6 +3474,7 @@
   {
    "id": "math.us-hs.skill.determine-the-initial-value-or-y-intercept-of-an-exponential-function",
    "title": "Determine and interpret the initial value or y-intercept of an exponential function",
+   "workedExample": "A culture has N(t) = 275(1.4)ᵗ cells after t hours. The initial time is t = 0, so N(0) = 275(1.4)⁰ = 275. The intercept (0, 275) means the culture starts with 275 cells.",
    "goal": null,
    "lessons": [
     "im1 8.1",
@@ -3368,6 +3485,7 @@
   {
    "id": "math.us-hs.skill.evaluate-and-interpret-an-exponential-model-at-a-given-input",
    "title": "Evaluate and interpret an exponential model at a given input",
+   "workedExample": "A machine has a value of V(t) = 9600(0.85)ᵗ dollars after t years. Substitute 2 to get V(2) = 9600(0.85)² = 9600 × 0.7225 = 6936. The machine is worth $6,936 after two years.",
    "goal": null,
    "lessons": [
     "im1 8.1",
@@ -3406,6 +3524,7 @@
   {
    "id": "math.us-hs.skill.identify-exponential-behavior-from-data-using-common-ratios",
    "title": "Identify exponential behavior from equally spaced table data using common ratios",
+   "workedExample": "At x = 1, 4, 7 and 10, the outputs are 432, 144, 48 and 16. Each input step is 3. The ratios 144/432, 48/144 and 16/48 all equal 1/3. This constant factor shows exponential decay.",
    "goal": null,
    "lessons": [
     "im1 8.1",
@@ -3439,6 +3558,7 @@
   {
    "id": "math.us-hs.skill.describe-horizontal-translations-of-exponential-functions-from-equations",
    "title": "Describe horizontal translations of exponential functions from equations",
+   "workedExample": "Let f(x) = 7ˣ and g(x) = f(x − 6). To get the input 1 for f, solve x − 6 = 1, so x = 7. The point (1, 7) moves to (7, 7). The graph shifts 6 units right.",
    "goal": null,
    "lessons": [
     "im1 8.2"
@@ -3453,6 +3573,7 @@
   {
    "id": "math.us-hs.skill.describe-reflections-of-exponential-functions-from-equations",
    "title": "Describe reflections of exponential functions from equations",
+   "workedExample": "Let f(x) = 11ˣ and g(x) = −f(x). The minus sign reverses each y-coordinate and keeps x fixed. Since f(1) = 11, the point (1, 11) moves to (1, −11). This reflects the graph across the x-axis.",
    "goal": null,
    "lessons": [
     "im1 8.2"
@@ -3476,6 +3597,7 @@
   {
    "id": "math.us-hs.skill.describe-vertical-dilations-of-exponential-functions-from-equations",
    "title": "Describe vertical dilations of exponential functions from equations",
+   "workedExample": "Let f(x) = 7ˣ and g(x) = 5f(x). Multiply each y-coordinate by 5 and keep x fixed. Since f(1) = 7, g(1) = 5 × 7 = 35. This is a vertical stretch by a factor of 5.",
    "goal": null,
    "lessons": [
     "im1 8.2"
@@ -3490,6 +3612,7 @@
   {
    "id": "math.us-hs.skill.describe-vertical-translations-of-exponential-functions-from-equations",
    "title": "Describe vertical translations of exponential functions from equations",
+   "workedExample": "Let f(x) = 11ˣ and g(x) = 11ˣ − 14. Subtract 14 from each y-coordinate and keep x fixed. The point (1, 11) moves to (1, −3), so the graph shifts 14 units down.",
    "goal": null,
    "lessons": [
     "im1 8.2"
@@ -3561,6 +3684,7 @@
   {
    "id": "math.us-hs.skill.determine-the-percent-growth-rate-from-an-exponential-growth-factor",
    "title": "Determine the percent growth rate from an exponential growth factor",
+   "workedExample": "A plant's mass grows by a factor of 1.37 each week. A mass of 100 g becomes 100 × 1.37 = 137 g. The increase is 37 g per 100 g, so the weekly growth rate is 37%.",
    "goal": null,
    "lessons": [
     "im1 8.3"
@@ -3589,6 +3713,7 @@
   {
    "id": "math.us-hs.skill.write-a-compound-interest-model-from-financial-terms",
    "title": "Write a compound-interest model from financial terms",
+   "workedExample": "An account earns 6% annual interest compounded monthly on $2,750. The monthly factor is 1 + 0.06/12 = 1.005. After t years, 12t months have passed. The balance in dollars is A = 2750(1.005)¹²ᵗ.",
    "goal": null,
    "lessons": [
     "im1 8.3"
@@ -3612,6 +3737,7 @@
   {
    "id": "math.us-hs.skill.write-an-exponential-function-given-two-points-on-its-graph",
    "title": "Write an exponential function from two points",
+   "workedExample": "The graph of y = abˣ with b > 0 passes through (1, 35) and (3, 1715). Divide the outputs to get b² = 1715/35 = 49, so b = 7. Then 7a = 35 gives a = 5. The rule is y = 5(7ˣ).",
    "goal": null,
    "lessons": [
     "im1 8.3"
@@ -3626,6 +3752,7 @@
   {
    "id": "math.us-hs.skill.write-an-exponential-growth-or-decay-model-from-context",
    "title": "Write an exponential growth or decay model from context",
+   "workedExample": "A kiln costs $18,400 and loses 17% of its value each year. The yearly factor is 1 − 0.17 = 0.83. Its value in dollars after t years is V(t) = 18400(0.83)ᵗ.",
    "goal": null,
    "lessons": [
     "im1 8.3",
@@ -3671,6 +3798,7 @@
   {
    "id": "math.us-hs.skill.rewrite-exponential-functions-so-rates-share-the-same-time-u",
    "title": "Rewrite an exponential model with an equivalent factor for a specified time unit",
+   "workedExample": "A population starts at 650 and grows by a factor of 1.04 every six months. Two such periods give a yearly factor of 1.04² = 1.0816. For t years, P(t) = 650(1.04)²ᵗ = 650(1.0816)ᵗ.",
    "goal": null,
    "lessons": [
     "im1 8.4"
@@ -3699,6 +3827,7 @@
   {
    "id": "math.us-hs.skill.determine-whether-a-given-sequence-is-geometric-by-checking",
    "title": "Determine whether a sequence is geometric by checking consecutive ratios",
+   "workedExample": "For 81, −27, 9, −3, divide each term by the previous term. The ratios are −27/81 = −1/3, 9/(−27) = −1/3 and −3/9 = −1/3. The equal ratios make the sequence geometric.",
    "goal": null,
    "lessons": [
     "im1 8.5",
@@ -3710,6 +3839,7 @@
   {
    "id": "math.us-hs.skill.evaluate-a-specified-term-of-a-geometric-sequence-with-an-explicit-formula",
    "title": "Evaluate a specified term of a geometric sequence with an explicit formula",
+   "workedExample": "For the geometric sequence 13, 39, 117, … the ratio is 39/13 = 3. Term n is aₙ = 13 × 3ⁿ⁻¹. Term 5 uses four factors of 3, so a₅ = 13 × 3⁴ = 13 × 81 = 1053.",
    "goal": null,
    "lessons": [
     "im1 8.5",
@@ -3725,6 +3855,7 @@
   {
    "id": "math.us-hs.skill.extend-a-geometric-sequence-forward-or-backward-using-its-common-ratio",
    "title": "Extend a geometric sequence forward or backward using its common ratio",
+   "workedExample": "In the geometric sequence 14, 42, 126, … the ratio is 42/14 = 3. Multiply 126 by 3 to get 378. Repeat to get 1134 and 3402.",
    "goal": null,
    "lessons": [
     "im1 8.5",
@@ -3740,6 +3871,7 @@
   {
    "id": "math.us-hs.skill.write-an-explicit-formula-for-a-geometric-sequence-from-displayed-terms",
    "title": "Write an explicit formula for a geometric sequence from displayed terms",
+   "workedExample": "For the geometric sequence 176, 88, 44, 22, … the ratio is 88/176 = 1/2. Starting at 176, multiply by 1/2 a total of n − 1 times to reach term n. Thus aₙ = 176(1/2)ⁿ⁻¹.",
    "goal": null,
    "lessons": [
     "im1 8.5",
@@ -3845,6 +3977,7 @@
   {
    "id": "math.us-hs.skill.find-the-first-several-terms-of-a-sequence-given-a-recursive",
    "title": "Generate terms of a sequence from an initial condition and recursive rule",
+   "workedExample": "Start with a₁ = 62 and use aₙ = aₙ₋₁ − 9 for n ≥ 2. Subtract 9 from 62 to get 53. Subtract 9 from each new term to get 44, 35 and 26. The first five terms are 62, 53, 44, 35 and 26.",
    "goal": null,
    "lessons": [
     "im1 8.6"
@@ -3896,6 +4029,7 @@
   {
    "id": "math.us-hs.skill.calculate-the-arithmetic-mean-of-a-data-set",
    "title": "Calculate the arithmetic mean of a data set",
+   "workedExample": "Four boxes hold 43, 56, 61 and 72 beads. The total is 43 + 56 + 61 + 72 = 232 beads. Divide by the number of boxes to get a mean of 232 ÷ 4 = 58 beads per box.",
    "goal": null,
    "lessons": [
     "im1 9.1",
@@ -3927,6 +4061,7 @@
   {
    "id": "math.us-hs.skill.determine-the-median-of-a-data-set",
    "title": "Determine the median of a data set",
+   "workedExample": "Order the scores 81, 63, 95, 70 and 77 to get 63, 70, 77, 81, 95. The middle score is 77. Add 84 and the middle two scores are 77 and 81. The new median is (77 + 81)/2 = 79.",
    "goal": null,
    "lessons": [
     "im1 9.1",
@@ -3977,6 +4112,7 @@
   {
    "id": "math.us-hs.skill.classify-count-data-as-discrete",
    "title": "Classify count data as discrete",
+   "workedExample": "A student counts 5, 8 and 11 birds on three mornings. A count can be 8 or 9 birds, but it cannot be 8.5 birds. The counts are discrete because only whole numbers are possible.",
    "goal": null,
    "lessons": [
     "im1 9.2"
@@ -3996,6 +4132,7 @@
   {
    "id": "math.us-hs.skill.construct-a-bar-graph-from-categorical-frequencies",
    "title": "Construct a bar graph from categorical frequencies",
+   "workedExample": "Students cast 15 votes for art, 9 for music and 12 for drama. Label the categories and start the vote scale at 0. At 3 votes per space, 15 ÷ 3 = 5. Draw separate bars 5, 3 and 4 spaces high in that order.",
    "goal": null,
    "lessons": [
     "im1 9.2"
@@ -4021,6 +4158,7 @@
   {
    "id": "math.us-hs.skill.construct-a-histogram-from-grouped-frequencies",
    "title": "Construct a histogram from grouped frequencies",
+   "workedExample": "Of 45 trips, 9 took under 5 minutes, 21 took 5 to under 10 and 15 took 10 to under 15. Start the count at 0 and use 3 trips per space. Divide by 3 to draw touching bars 3, 7 and 5 spaces high.",
    "goal": null,
    "lessons": [
     "im1 9.2"
@@ -4120,6 +4258,7 @@
   {
    "id": "math.us-hs.skill.identify-the-greatest-value-in-a-data-set",
    "title": "Identify the greatest value in a data set",
+   "workedExample": "The scores are 71, 87, 76, 83 and 87. In order they are 71, 76, 83, 87, 87. The greatest score is 87. It occurs twice, so place two dots above 87.",
    "goal": null,
    "lessons": [
     "im1 9.2"
@@ -4130,6 +4269,7 @@
   {
    "id": "math.us-hs.skill.scale-a-dot-plot-number-line",
    "title": "Scale a dot-plot number line",
+   "workedExample": "Plot 53, 58, 62 and 71 with at most six marks. Choose a step of 1, 2, 5 or 10. A step of 2 spans only 10 units in five gaps, less than 71 − 53 = 18. Use a step of 5 with marks at 50, 55, 60, 65, 70 and 75.",
    "goal": null,
    "lessons": [
     "im1 9.2"
@@ -4189,6 +4329,7 @@
   {
    "id": "math.us-hs.skill.design-an-unbiased-sampling-method",
    "title": "Design an unbiased sampling method",
+   "workedExample": "To estimate how many students walk to school, a survey at the bicycle racks could miss many walkers. Number all 620 students on the school list. Draw 50 different numbers at random so each student has the same chance.",
    "goal": null,
    "lessons": [
     "im1 9.3"
@@ -4388,6 +4529,7 @@
   {
    "id": "math.us-hs.skill.calculate-the-interquartile-range-of-a-data-set",
    "title": "Calculate the interquartile range of a data set",
+   "workedExample": "The ordered scores are 51, 55, 61, 68, 71, 75, 83, 92. The lower half has median Q₁ = (55 + 61)/2 = 58. The upper half has median Q₃ = (75 + 83)/2 = 79. The interquartile range is 79 − 58 = 21 points.",
    "goal": null,
    "lessons": [
     "im1 9.4"
@@ -4406,6 +4548,7 @@
   {
    "id": "math.us-hs.skill.calculate-the-range-of-a-data-set",
    "title": "Calculate the range of a data set",
+   "workedExample": "Five runs took 73, 65, 81, 69 and 78 seconds. The shortest time was 65 seconds and the longest was 81 seconds. The range is 81 − 65 = 16 seconds.",
    "goal": null,
    "lessons": [
     "im1 9.4"
@@ -4415,6 +4558,7 @@
   {
    "id": "math.us-hs.skill.construct-a-box-plot-from-a-five-number-summary",
    "title": "Construct a box plot from a five-number summary",
+   "workedExample": "A box plot has the summary 12, 24, 42, 54, 72. On a scale of 6 units per cm from 0, divide by 6 to get 2, 4, 7, 9 and 12 cm. Draw the box from 4 to 9 cm and the median at 7 cm. Extend whiskers to 2 and 12 cm.",
    "goal": null,
    "lessons": [
     "im1 9.4",
@@ -4444,6 +4588,7 @@
   {
    "id": "math.us-hs.skill.determine-the-five-number-summary-of-a-data-set",
    "title": "Determine the five-number summary of a data set",
+   "workedExample": "Order the values 72, 63, 88, 57, 66, 90, 83 to get 57, 63, 66, 72, 83, 88, 90. Set aside the median, 72. The lower three have median 63 and the upper three have median 88. The summary is 57, 63, 72, 88, 90.",
    "goal": null,
    "lessons": [
     "im1 9.4",
@@ -4491,6 +4636,7 @@
   {
    "id": "math.us-hs.skill.explain-interquartile-range-as-middle-half-spread",
    "title": "Explain interquartile range as middle-half spread",
+   "workedExample": "For 24 race times, the quartiles are 63 and 77 seconds. No time equals either quartile. The middle half contains 24 ÷ 2 = 12 times between 63 and 77 seconds. The interquartile range is 77 − 63 = 14 seconds.",
    "goal": null,
    "lessons": [
     "im1 9.4"
@@ -4636,6 +4782,7 @@
   {
    "id": "math.us-hs.skill.describe-distribution-center-from-a-box-plot",
    "title": "Describe distribution center from a box plot",
+   "workedExample": "A box plot shows 32 scores with a line at 74 inside the box. That line marks the median, so the center is 74 points. If no score equals 74, then 32 ÷ 2 = 16 scores are below 74 and 16 are above it.",
    "goal": null,
    "lessons": [
     "im1 9.5"
@@ -4660,6 +4807,7 @@
   {
    "id": "math.us-hs.skill.describe-distribution-spread-from-a-box-plot",
    "title": "Describe distribution spread from a box plot",
+   "workedExample": "The whiskers of a box plot reach the minimum of 12 and the maximum of 93. The box edges are at 31 and 68. The full range is 93 − 12 = 81. The middle half spans the box, so the interquartile range is 68 − 31 = 37.",
    "goal": null,
    "lessons": [
     "im1 9.5"
@@ -4895,6 +5043,7 @@
   {
    "id": "math.us-hs.skill.calculate-an-overall-joint-relative-frequency",
    "title": "Calculate an overall joint relative frequency",
+   "workedExample": "Of 160 students, 28 are in grade 9 and take art. Divide the count for both conditions by the total group size. The joint relative frequency is 28/160 = 0.175 = 17.5%.",
    "goal": null,
    "lessons": [
     "im1 9.7"
@@ -4909,6 +5058,7 @@
   {
    "id": "math.us-hs.skill.calculate-an-overall-marginal-relative-frequency",
    "title": "Calculate an overall marginal relative frequency",
+   "workedExample": "A library lends 150 books. Of these, 38 fiction books and 22 nonfiction books are hardcovers. Add across both categories to get 60 hardcovers. The marginal relative frequency is 60/150 = 40%.",
    "goal": null,
    "lessons": [
     "im1 9.7"
@@ -4941,6 +5091,7 @@
   {
    "id": "math.us-hs.skill.construct-a-conditional-relative-frequency-table-for-a-stated-conditioning-variable",
    "title": "Construct a conditional relative frequency table for a stated conditioning variable",
+   "workedExample": "A club has 8 girls and 12 boys in chess, and 9 girls and 6 boys in art. For percentages within each activity, divide by its total. The chess row is 8/20 = 40% girls and 60% boys. The art row is 9/15 = 60% girls and 40% boys.",
    "goal": null,
    "lessons": [
     "im1 9.7"
@@ -4955,6 +5106,7 @@
   {
    "id": "math.us-hs.skill.construct-an-overall-two-way-relative-frequency-table",
    "title": "Construct an overall two-way relative frequency table",
+   "workedExample": "A shop sold 6 red and 14 blue hats, plus 12 red and 18 blue scarves. Divide each count by the total, 6 + 14 + 12 + 18 = 50. In the red and blue columns, enter 12% and 28% for hats and 24% and 36% for scarves. Hats total 40%.",
    "goal": null,
    "lessons": [
     "im1 9.7"
@@ -5025,6 +5177,7 @@
   {
    "id": "math.us-hs.skill.interpret-a-conditional-relative-frequency-in-context",
    "title": "Interpret a conditional relative frequency in context",
+   "workedExample": "A table gives percentages within each grade. The grade 10 row shows 35% under “walk to school.” This means 35% of grade 10 students walk to school. For 80 students in that grade, 0.35 × 80 = 28 walk.",
    "goal": null,
    "lessons": [
     "im1 9.7"
@@ -5034,6 +5187,7 @@
   {
    "id": "math.us-hs.skill.interpret-a-joint-or-marginal-relative-frequency-in-context",
    "title": "Interpret a joint or marginal relative frequency in context",
+   "workedExample": "An overall table for 250 students shows 14% in the grade 11 row and band column. Thus 14% of all students are both in grade 11 and in band. Multiply 0.14 × 250 to get 35 students.",
    "goal": null,
    "lessons": [
     "im1 9.7"
@@ -5043,6 +5197,7 @@
   {
    "id": "math.us-hs.skill.read-a-joint-frequency-from-a-two-way-frequency-table",
    "title": "Read a joint frequency from a two-way frequency table",
+   "workedExample": "A table lists small and large sizes in that order. The red shirt row has 16 and 27, and the blue shirt row has 21 and 32. For large red shirts, read the second entry of the red row. The joint count is 27.",
    "goal": null,
    "lessons": [
     "im1 9.7"
@@ -5053,6 +5208,7 @@
   {
    "id": "math.us-hs.skill.read-a-marginal-frequency-from-a-two-way-frequency-table",
    "title": "Read a marginal frequency from a two-way frequency table",
+   "workedExample": "A table has columns for bus, walk and total. The grade 9 row reads 37, 28, 65. Read the last entry for all grade 9 students, regardless of travel method. The marginal count is 65, which equals 37 + 28.",
    "goal": null,
    "lessons": [
     "im1 9.7"
@@ -5265,6 +5421,7 @@
   {
    "id": "math.us-hs.skill.find-the-length-of-a-segment-by-reading-coordinates-from-a-n",
    "title": "Find the length of a segment by reading coordinates from a number line",
+   "workedExample": "On a number line, P is at −18 and Q is at 7. Subtract the coordinates and take the absolute value. The distance is PQ = |7 − (−18)| = |25| = 25 units.",
    "goal": "10e",
    "lessons": [
     "im1 10.3",
@@ -5298,6 +5455,7 @@
   {
    "id": "math.us-hs.skill.use-congruent-subsegments-equal-spacing-or-a-midpoint-to-determine-segment-measures",
    "title": "Use congruent subsegments, equal spacing, or a midpoint to find a segment length",
+   "workedExample": "Segment PQ has length 68. M is the midpoint of PQ, so PM = 68 ÷ 2 = 34. N is the midpoint of PM, so PN = 34 ÷ 2 = 17.",
    "goal": null,
    "lessons": [
     "im1 10.3"
@@ -5312,6 +5470,7 @@
   {
    "id": "math.us-hs.skill.write-a-segment-addition-equation-or-statement-from-betweenness",
    "title": "Write a segment-addition equation or statement from betweenness",
+   "workedExample": "Point F is between E and G, so EF + FG = EG. Given EF = 4x + 3, FG = 2x + 5 and EG = 50, write (4x + 3) + (2x + 5) = 50. Then 6x + 8 = 50, so x = 7.",
    "goal": null,
    "lessons": [
     "im1 10.3"
@@ -5364,6 +5523,7 @@
   {
    "id": "math.us-hs.skill.explain-how-the-pythagorean-theorem-produces-the-distance-formula",
    "title": "Explain how the Pythagorean Theorem produces the Distance Formula",
+   "workedExample": "From (2, 5) to (10, 20), the horizontal and vertical legs of a right triangle have lengths 10 − 2 = 8 and 20 − 5 = 15. The segment is the hypotenuse, so d² = 8² + 15² = 289. Taking the positive root gives d = 17.",
    "goal": null,
    "lessons": [
     "im1 10.4"
@@ -5378,6 +5538,7 @@
   {
    "id": "math.us-hs.skill.find-possible-values-of-one-coordinate-from-a-fixed-coordinate-and-distance",
    "title": "Find possible values of one coordinate from a fixed coordinate and distance",
+   "workedExample": "The distance from (4, 11) to (16, y) is 13. Square the distance to get 12² + (y − 11)² = 13². Then (y − 11)² = 25, so y − 11 is 5 or −5. The two possible values are 16 and 6.",
    "goal": null,
    "lessons": [
     "im1 10.4"
@@ -5406,6 +5567,7 @@
   {
    "id": "math.us-hs.skill.use-the-distance-formula-to-find-the-distance-between-two-po",
    "title": "Use the Distance Formula to find the distance between two points in the coordinate plane",
+   "workedExample": "Find the distance between (−11, 8) and (9, −13). The coordinate changes are 9 − (−11) = 20 and −13 − 8 = −21. The distance is √(20² + (−21)²) = √841 = 29 units.",
    "goal": "10g",
    "lessons": [
     "im1 10.4"
@@ -5420,6 +5582,7 @@
   {
    "id": "math.us-hs.skill.find-the-coordinate-of-a-point-located-at-a-fractional-dista",
    "title": "Find the coordinate of a point located at a fractional distance between two given points on a number line",
+   "workedExample": "A point is 2/5 of the way from 19 to −16 on a number line. The signed change is −16 − 19 = −35. Multiply by 2/5 to get −14. Add this to the starting coordinate to get 19 − 14 = 5.",
    "goal": "10i",
    "lessons": [
     "im1 10.5",
@@ -5449,6 +5612,7 @@
   {
    "id": "math.us-hs.skill.find-the-coordinates-of-a-missing-endpoint-when-the-midpoint",
    "title": "Find the coordinates of a missing endpoint when the midpoint and one endpoint are known",
+   "workedExample": "Segment AB has endpoint A(12, −9) and midpoint M(3, 7). From A to M, the changes are 3 − 12 = −9 and 7 − (−9) = 16. Repeat these changes from M to get 3 − 9 = −6 and 7 + 16 = 23. Thus B is at (−6, 23).",
    "goal": "10m",
    "lessons": [
     "im1 10.7"
@@ -5463,6 +5627,7 @@
   {
    "id": "math.us-hs.skill.use-the-midpoint-formula-to-find-the-coordinates-of-the-midp",
    "title": "Use the Midpoint Formula to find the coordinates of the midpoint of a segment in the coordinate plane",
+   "workedExample": "A segment joins (−14, 5) and (8, 17). Average each pair of coordinates. The midpoint is ((−14 + 8)/2, (5 + 17)/2) = (−3, 11).",
    "goal": "10l",
    "lessons": [
     "im1 10.7"
@@ -5491,6 +5656,7 @@
   {
    "id": "math.us-hs.skill.identify-and-name-the-parts-of-an-angle-including-the-vertex",
    "title": "Identify and name the parts of an angle, including the vertex and sides",
+   "workedExample": "In ∠HOB, the middle letter O names the vertex. Both sides start there, so they are rays OH and OB. Reversing the order gives the same angle, ∠BOH.",
    "goal": "11a",
    "lessons": [
     "im1 11.1"
@@ -5501,6 +5667,7 @@
   {
    "id": "math.us-hs.skill.solve-problems-involving-complementary-supplementary-and-ver",
    "title": "Find angle measures with complementary, supplementary, and vertical angles",
+   "workedExample": "Two angles are complementary. One is 3° more than twice the other. Their measures add to 90°, so x + 2x + 3 = 90. The angles measure 29° and 61°.",
    "goal": "11c",
    "lessons": [
     "im1 11.2",
@@ -5544,6 +5711,7 @@
   {
    "id": "math.us-hs.skill.calculate-the-perimeter-circumference-and-area-of-two-dimens",
    "title": "Calculate the perimeter, circumference, and area of two-dimensional figures from labeled diagrams",
+   "workedExample": "A round pond has radius 13 m. The distance around it is 2π × 13 = 26π m. Its area is π × 13² = 169π m².",
    "goal": "11e",
    "lessons": [
     "im1 11.3"
@@ -5558,6 +5726,7 @@
   {
    "id": "math.us-hs.skill.apply-reflections-translations-and-rotations-to-figures-on-t",
    "title": "Reflect figures in the axes on the coordinate plane",
+   "workedExample": "Reflect P(3, −7), Q(8, −7) and R(8, 5) across the y-axis. Change the sign of each x-coordinate. Join P′(−3, −7), Q′(−8, −7) and R′(−8, 5).",
    "goal": "11h",
    "lessons": [
     "im1 11.4"
@@ -5587,6 +5756,7 @@
   {
    "id": "math.us-hs.skill.calculate-the-surface-area-and-volume-of-prisms-cylinders-py",
    "title": "Calculate the surface area and volume of prisms, cylinders, pyramids, and cones",
+   "workedExample": "A closed cylinder has radius 7 cm and height 12 cm. Its two bases have area 2π × 7² = 98π cm² in total. Add the curved area to get 98π + 2π × 7 × 12 = 266π cm². Its volume is π × 7² × 12 = 588π cm³.",
    "goal": "11j",
    "lessons": [
     "im1 11.5"
@@ -5610,6 +5780,7 @@
   {
    "id": "math.us-hs.skill.identify-and-classify-three-dimensional-figures-as-polyhedra",
    "title": "Identify and classify three-dimensional figures as polyhedra or non-polyhedra",
+   "workedExample": "A prism has two hexagonal bases and six rectangular faces. All eight faces are flat polygons, so the prism is a polyhedron. A cylinder has a curved surface, so it is not a polyhedron.",
    "goal": "11i",
    "lessons": [
     "im1 11.5"
@@ -5785,6 +5956,7 @@
   {
    "id": "math.us-hs.skill.identify-the-hypothesis-and-conclusion-of-a-conditional-stat",
    "title": "Identify the hypothesis and conclusion of a conditional statement and write the converse, inverse, and contrapositive",
+   "workedExample": "Let P mean “14 divides n” and Q mean “n is even.” In P ⇒ Q, P is the hypothesis and Q the conclusion. Swap them for the converse Q ⇒ P. Negate both to get the inverse ¬P ⇒ ¬Q or swap and negate for the contrapositive ¬Q ⇒ ¬P.",
    "goal": "12d",
    "lessons": [
     "im1 12.2"
@@ -5868,6 +6040,7 @@
   {
    "id": "math.us-hs.skill.write-two-column-proofs-using-given-information-definitions",
    "title": "Write two-column proofs using given information, definitions, and properties",
+   "workedExample": "M lies between U and V, and UV = 2UM | Given. UM + MV = 2UM | Segment addition and substitution. MV = UM | Subtract UM from each side. M is the midpoint of UV | Definition of midpoint.",
    "goal": "12h",
    "lessons": [
     "im1 12.4"
@@ -5882,6 +6055,7 @@
   {
    "id": "math.us-hs.skill.complete-two-column-proofs-by-supplying-missing-statements-a",
    "title": "Complete two-column proofs by supplying missing statements and reasons",
+   "workedExample": "Fill the reason for each step. ∠J and ∠K form a linear pair, and m∠J = 124° | Given. 124° + m∠K = 180° | Linear pair and substitution. m∠K = 56° | Subtract 124° from both sides.",
    "goal": "12i",
    "lessons": [
     "im1 12.5"
@@ -5910,6 +6084,7 @@
   {
    "id": "math.us-hs.skill.classify-angle-pairs-formed-by-two-lines-cut-by-a-transversa",
    "title": "Classify angle pairs formed by two lines cut by a transversal as alternate interior, alternate exterior, corresponding, or consecutive interior angles",
+   "workedExample": "A transversal cuts two lines. Two angles lie between the lines, so both are interior. If they lie on opposite sides of the transversal, they are alternate interior angles. On the same side, they are consecutive interior angles.",
    "goal": "12k",
    "lessons": [
     "im1 12.7"
@@ -5925,6 +6100,7 @@
   {
    "id": "math.us-hs.skill.use-properties-of-parallel-lines-and-transversals-to-find-un",
    "title": "Use properties of parallel lines and transversals to find unknown angle measures",
+   "workedExample": "A transversal cuts two parallel lines. Alternate interior angles measure (7x − 3)° and 116°. Their measures are equal, so 7x − 3 = 116. Add 3 and divide by 7 to get x = 17.",
    "goal": "12l",
    "lessons": [
     "im1 12.7"
@@ -5985,6 +6161,7 @@
   {
    "id": "math.us-hs.skill.use-angle-relationships-formed-by-a-transversal-to-prove-tha",
    "title": "Use angle relationships formed by a transversal to prove that two lines are parallel",
+   "workedExample": "A transversal forms same-side interior angles of 31° and 149°. They add to 180°. By the converse of the same-side interior angles theorem, the two lines are parallel.",
    "goal": "12o",
    "lessons": [
     "im1 12.9"
@@ -6036,6 +6213,7 @@
   {
    "id": "math.us-hs.skill.determine-the-coordinates-of-the-image-of-a-point-after-a-re",
    "title": "Determine the coordinates of the image of a point after a reflection in a horizontal or vertical line",
+   "workedExample": "Reflect D(−8, 9) across x = 4. The point lies 4 − (−8) = 12 units left of the line. Move 12 units right of the line and keep y = 9 to get D′(16, 9).",
    "goal": "13b",
    "lessons": [
     "im1 13.1"
@@ -6086,6 +6264,7 @@
   {
    "id": "math.us-hs.skill.find-the-translation-vector-that-maps-a-preimage-to-its-imag",
    "title": "Find the translation vector that maps a preimage to its image and apply it",
+   "workedExample": "A translation sends (−7, 12) to (4, 8). Subtract the starting coordinates to get ⟨4 − (−7), 8 − 12⟩ = ⟨11, −4⟩. Add this vector to (2, 5) to get (13, 1).",
    "goal": "13d",
    "lessons": [
     "im1 13.2"
@@ -6100,6 +6279,7 @@
   {
    "id": "math.us-hs.skill.translate-a-point-or-figure-by-a-given-vector",
    "title": "Translate a point or figure by a given vector",
+   "workedExample": "Translate J(−6, 10) and K(4, 3) by ⟨9, −8⟩. Add 9 to each x and subtract 8 from each y. The images are J′(3, 2) and K′(13, −5).",
    "goal": null,
    "lessons": [
     "im1 13.2"
@@ -6132,6 +6312,7 @@
   {
    "id": "math.us-hs.skill.graph-the-image-of-a-polygon-after-a-rotation-of-90-180-or-2",
    "title": "Graph the image of a polygon after a rotation of 90°, 180°, or 270° about a given point on the coordinate plane",
+   "workedExample": "Rotate A(5, 2), B(7, 2) and C(5, 5) 90° counterclockwise about (4, 2). Relative to the center, (1, 0), (3, 0), (1, 3) become (0, 1), (0, 3), (−3, 1). Add the center back and join (4, 3), (4, 5), (1, 3).",
    "goal": "13e",
    "lessons": [
     "im1 13.3"
@@ -6277,6 +6458,7 @@
   {
    "id": "math.us-hs.skill.identify-and-draw-lines-of-symmetry-for-two-dimensional-figu",
    "title": "Identify and draw lines of symmetry for two-dimensional figures",
+   "workedExample": "A rectangle is 17 cm long and 6 cm wide. Draw a line through the midpoints of each pair of opposite sides. Each fold matches both halves. The diagonals would match unequal sides, so there are just two symmetry lines.",
    "goal": "13k",
    "lessons": [
     "im1 13.6"
@@ -6291,6 +6473,7 @@
   {
    "id": "math.us-hs.skill.apply-the-triangle-angle-sum-theorem-to-find-unknown-interio",
    "title": "Apply the Triangle Angle-Sum Theorem to find unknown interior angle measures",
+   "workedExample": "Two angles of a triangle measure 37° and 84°. All three angles add to 180°, so the third measures 180° − 37° − 84° = 59°. The largest exceeds the smallest by 84° − 37° = 47°.",
    "goal": "14a",
    "lessons": [
     "im1 14.1"
@@ -6306,6 +6489,7 @@
   {
    "id": "math.us-hs.skill.use-the-exterior-angle-theorem-to-relate-exterior-and-remote",
    "title": "Use the Exterior Angle Theorem to find angle measures",
+   "workedExample": "In △JKL, extend KL past L. The angles at J and K measure 42° and 73°. The exterior angle at L equals their sum, 115°. The interior angle at L measures 180° − 115° = 65°.",
    "goal": "14b",
    "lessons": [
     "im1 14.1"
@@ -6320,6 +6504,7 @@
   {
    "id": "math.us-hs.skill.find-missing-measures-from-congruent-corresponding-parts",
    "title": "Find missing measures from congruent corresponding parts",
+   "workedExample": "△FAN ≅ △RUG, so FA matches RU. If FA = 4x + 7 and RU = 75, then 4x + 7 = 75. Subtract 7 and divide by 4 to get x = 17.",
    "goal": null,
    "lessons": [
     "im1 14.2"
@@ -6334,6 +6519,7 @@
   {
    "id": "math.us-hs.skill.identify-all-congruent-corresponding-parts-of-polygons-and-w",
    "title": "Identify all congruent corresponding parts of polygons and write correct congruence statements",
+   "workedExample": "Two congruent triangles match ∠C to ∠M, ∠A to ∠U and ∠T to ∠D. Keep this order to write △CAT ≅ △MUD. The side pairs are CA and MU, AT and UD, and CT and MD.",
    "goal": "14c",
    "lessons": [
     "im1 14.2"
@@ -6381,6 +6567,7 @@
   {
    "id": "math.us-hs.skill.identify-the-included-angle-and-apply-the-sas-congruence-pos",
    "title": "Identify the included angle and apply the SAS Congruence Postulate correctly",
+   "workedExample": "In △HJK and △RST, HJ = RS = 11 cm and JK = ST = 19 cm. The sides meet at J and S. If ∠J and ∠S both measure 74°, the included angles match, so △HJK ≅ △RST by side-angle-side.",
    "goal": "14f",
    "lessons": [
     "im1 14.3"
@@ -7189,6 +7376,7 @@
   {
    "id": "math.us-hs.skill.find-unknown-side-lengths-in-right-triangles-using-the-pytha",
    "title": "Find unknown side lengths in right triangles using the Pythagorean Theorem",
+   "workedExample": "A ladder 41 ft long reaches 40 ft up a wall. The ground and wall meet at a right angle. The base is x feet from the wall, so x² = 41² − 40² = 81. The distance is √81 = 9 ft.",
    "goal": "4c",
    "lessons": [
     "im2 4.2"
@@ -7245,6 +7433,7 @@
   {
    "id": "math.us-hs.skill.find-missing-side-lengths-in-45-45-90-and-30-60-90-triangles",
    "title": "Find missing side lengths in 45°-45°-90° and 30°-60°-90° triangles using special ratios",
+   "workedExample": "A 30°-60°-90° triangle has a hypotenuse of 38 cm. The sides opposite 30°, 60° and 90° have ratio 1 to √3 to 2. The short leg is 38/2 = 19 cm and the long leg is 19√3 cm.",
    "goal": "4g",
    "lessons": [
     "im2 4.4"
@@ -7260,6 +7449,7 @@
   {
    "id": "math.us-hs.skill.find-trigonometric-ratios-sine-cosine-tangent-for-acute-angl",
    "title": "Find trigonometric ratios (sine, cosine, tangent) for acute angles in right triangles",
+   "workedExample": "In a right triangle, the legs opposite and adjacent to angle A are 36 and 77. The hypotenuse is √(36² + 77²) = 85. Thus sin A = 36/85, cos A = 77/85 and tan A = 36/77.",
    "goal": "4i",
    "lessons": [
     "im2 4.5",
@@ -7346,6 +7536,7 @@
   {
    "id": "math.us-hs.skill.apply-the-law-of-cosines-to-find-missing-sides-and-angles-in",
    "title": "Apply the Law of Cosines to find missing sides and angles in oblique triangles",
+   "workedExample": "Two sides of a triangle are 7 cm and 15 cm with a 60° angle between them. For the opposite side c, the Law of Cosines gives c² = 7² + 15² − 2 × 7 × 15 × cos 60° = 169. Therefore c = 13 cm.",
    "goal": "4o",
    "lessons": [
     "im2 4.8"
@@ -7374,6 +7565,7 @@
   {
    "id": "math.us-hs.skill.find-radius-diameter-and-circumference-given-any-one-of-thes",
    "title": "Find radius, diameter, and circumference given any one of these measures",
+   "workedExample": "A wheel has circumference 46π cm. Divide by π to get the diameter, 46 cm. The radius is half the diameter, or 23 cm.",
    "goal": "5b",
    "lessons": [
     "im2 5.1"
@@ -7388,6 +7580,7 @@
   {
    "id": "math.us-hs.skill.identify-and-name-circles-radii-chords-and-diameters-use-the",
    "title": "Identify and name circles, radii, chords, and diameters; use the relationship between radii and diameter",
+   "workedExample": "Points D, E and F lie on circle K. Chord DE passes through center K, so it is a diameter. If DE = 34 mm, radius KF is 34/2 = 17 mm.",
    "goal": "5a",
    "lessons": [
     "im2 5.1"
@@ -7427,6 +7620,7 @@
   {
    "id": "math.us-hs.skill.find-central-angle-measures-and-arc-measures-in-degrees-clas",
    "title": "Find central angle measures and arc measures in degrees; classify arcs as major, minor, or semicircles",
+   "workedExample": "In circle P, the central angle ∠JPK measures 116°. The minor arc JK has the same measure, 116°. The major arc JK measures 360° − 116° = 244°.",
    "goal": "5c",
    "lessons": [
     "im2 5.2"
@@ -7581,6 +7775,7 @@
   {
    "id": "math.us-hs.skill.write-the-equation-of-a-circle-in-standard-form-given-center",
    "title": "Write the equation of a circle from its center and its radius or diameter",
+   "workedExample": "A circle has center (11, −8) and diameter 26. Its radius is 26/2 = 13. Subtract each center coordinate and square the radius to get (x − 11)² + (y + 8)² = 169.",
    "goal": "5l",
    "lessons": [
     "im2 5.7"
@@ -7790,6 +7985,7 @@
   {
    "id": "math.us-hs.skill.find-volumes-of-prisms-and-pyramids",
    "title": "Find volumes of prisms and pyramids",
+   "workedExample": "A prism and a pyramid each have a square base of side 11 m and a perpendicular height of 6 m. The base area is 11² = 121 m². The prism holds 121 × 6 = 726 m³. The pyramid holds one third as much, 242 m³.",
    "goal": "6l",
    "lessons": [
     "im2 6.6"
@@ -7874,6 +8070,7 @@
   {
    "id": "math.us-hs.skill.apply-the-fundamental-counting-principle-to-determine-the-nu",
    "title": "Apply the Fundamental Counting Principle to determine the number of outcomes",
+   "workedExample": "A key tag comes in 6 shapes, 7 colors and 3 sizes. Each shape has 7 × 3 = 21 color and size combinations. All 6 shapes give 6 × 21 = 126 possible tags.",
    "goal": "7c",
    "lessons": [
     "im2 7.1"
@@ -7883,6 +8080,7 @@
   {
    "id": "math.us-hs.skill.describe-events-as-subsets",
    "title": "Describe events as subsets of a sample space",
+   "workedExample": "A bag holds cards numbered 4 through 11. Draw one card. The sample space is {4, 5, 6, 7, 8, 9, 10, 11}. Keep only prime numbers to get the event {5, 7, 11}.",
    "goal": null,
    "lessons": [
     "im2 7.1"
@@ -7897,6 +8095,7 @@
   {
    "id": "math.us-hs.skill.understand-experimental-vs-theoretical-probability-and-sampl",
    "title": "Describe sample spaces and outcome sets",
+   "workedExample": "A robot turns left or right, then moves 1 or 2 steps. Pair each turn with each distance. The sample space is {(left, 1), (left, 2), (right, 1), (right, 2)}.",
    "goal": "7a",
    "lessons": [
     "im2 7.1"
@@ -7907,6 +8106,7 @@
   {
    "id": "math.us-hs.skill.find-probabilities-of-complementary-events",
    "title": "Find probabilities of complementary events",
+   "workedExample": "A seed has a 0.83 probability of sprouting. Sprouting and failing to sprout cover all outcomes and cannot both occur. The probability of failure is 1 − 0.83 = 0.17.",
    "goal": null,
    "lessons": [
     "im2 7.2"
@@ -7991,6 +8191,7 @@
   {
    "id": "math.us-hs.skill.apply-the-conditional-product-rule",
    "title": "Apply the conditional product rule",
+   "workedExample": "A box has 5 new and 8 used batteries. Pick two at random without replacement. After one new battery, 4 of the remaining 12 are new. The chance of two new batteries is (5/13)(4/12) = 5/39.",
    "goal": null,
    "lessons": [
     "im2 7.5"
@@ -8015,6 +8216,7 @@
   {
    "id": "math.us-hs.skill.multiply-independent-event-probabilities",
    "title": "Multiply probabilities of independent events",
+   "workedExample": "Flip a fair coin and independently draw a random card from a standard 52-card deck. There are 13 hearts. The probability of heads and a heart is (1/2)(13/52) = 1/8.",
    "goal": null,
    "lessons": [
     "im2 7.5"
@@ -8132,6 +8334,7 @@
   {
    "id": "math.us-hs.skill.describe-domain-and-range-restrictions-in-terms-of-real-worl",
    "title": "Describe domain and range restrictions in terms of real-world context",
+   "workedExample": "A rack holds at most 7 bikes. Each bike weighs 14 kg. The bike count can only be a whole number from 0 to 7. Multiply each count by 14 to get the possible weights {0, 14, 28, 42, 56, 70, 84, 98} kg.",
    "goal": "8d",
    "lessons": [
     "im2 8.1",
@@ -8143,6 +8346,7 @@
   {
    "id": "math.us-hs.skill.find-domain-and-range-from-graphs-tables-equations-and-word",
    "title": "Find domain and range from tables, equations, and word problems",
+   "workedExample": "For f(x) = 2x² − 5, use only the inputs −4, 0 and 4. Substitution gives 27, −5 and 27. The domain is {−4, 0, 4}. Count each output once to get the range {−5, 27}.",
    "goal": "8c",
    "lessons": [
     "im2 8.1",
@@ -8154,6 +8358,7 @@
   {
    "id": "math.us-hs.skill.identify-domain-and-range-from-various-representations",
    "title": "Identify domain and range from various representations",
+   "workedExample": "A function has only the points (−8, 4), (3, 4) and (7, 12). Read the first coordinates for the domain {−8, 3, 7}. Read the distinct second coordinates for the range {4, 12}.",
    "goal": "8b",
    "lessons": [
     "im2 8.1"
@@ -8191,6 +8396,7 @@
   {
    "id": "math.us-hs.skill.identify-relative-and-absolute-extrema-from-graphs",
    "title": "Identify relative and absolute extrema from graphs",
+   "workedExample": "A graph rises from (0, 2) to (3, 11), falls to (5, 6) and rises to its endpoint (9, 15). The turns give a local maximum of 11 and a local minimum of 6. The absolute maximum is 15 and the absolute minimum is 2.",
    "goal": null,
    "lessons": [
     "im2 8.3",
@@ -8238,6 +8444,7 @@
   {
    "id": "math.us-hs.skill.graph-reflections-stretches-and-compressions-of-parent-funct",
    "title": "Graph reflections, stretches, and compressions of parent functions",
+   "workedExample": "To graph y = −7|x|, multiply each height on y = |x| by −7. This stretches the graph vertically by 7 and reflects it across the x-axis. Plot (−2, −14), (0, 0) and (2, −14), then draw the two rays.",
    "goal": "8j",
    "lessons": [
     "im2 8.7"
@@ -8252,6 +8459,7 @@
   {
    "id": "math.us-hs.skill.graph-vertical-and-horizontal-shifts-of-parent-functions",
    "title": "Graph vertical and horizontal shifts of parent functions",
+   "workedExample": "Graph y = (x + 9)² − 3 by moving y = x² left 9 and down 3. The vertex moves from (0, 0) to (−9, −3). The points (−1, 1) and (1, 1) move to (−10, −2) and (−8, −2). Draw the parabola through them.",
    "goal": "8i",
    "lessons": [
     "im2 8.7"
@@ -8266,6 +8474,7 @@
   {
    "id": "math.us-hs.skill.source-objective-1-10",
    "title": "Describe translations (shifts) of functions as they relate to the parent function",
+   "workedExample": "Compare y = |x − 11| + 7 with y = |x|. Set x − 11 = 0 to find the new vertex at x = 11. Adding 7 moves it up, so the shift is 11 units right and 7 units up.",
    "goal": null,
    "lessons": [
     "im2 8.7"
@@ -8280,6 +8489,7 @@
   {
    "id": "math.us-hs.skill.source-objective-2-10",
    "title": "Describe dilations and reflections of functions",
+   "workedExample": "In y = −(2/5)x², each output of y = x² is multiplied by −2/5. The factor 2/5 compresses the graph vertically. The minus sign reflects it across the x-axis, so (5, 25) moves to (5, −10).",
    "goal": null,
    "lessons": [
     "im2 8.7"
@@ -8294,6 +8504,7 @@
   {
    "id": "math.us-hs.skill.source-objective-3-10",
    "title": "Write equations for transformed functions given their graphs",
+   "workedExample": "A V-shaped graph has vertex (−9, 4), slopes of opposite sign with the same magnitude and a point at (−6, 10). Use y = a|x + 9| + 4. The point gives 10 = 3a + 4, so a = 2. The rule is y = 2|x + 9| + 4.",
    "goal": null,
    "lessons": [
     "im2 8.7"
@@ -8350,6 +8561,7 @@
   {
    "id": "math.us-hs.skill.solve-and-graph-one-variable-and-two-variable-linear-inequal",
    "title": "Solve and graph linear inequalities in one variable",
+   "workedExample": "Solve 11 − 4x ≥ 39. Subtract 11 to get −4x ≥ 28. Divide by −4 and reverse the inequality to get x ≤ −7. Draw a filled dot at −7 and shade to the left.",
    "goal": null,
    "lessons": [
     "im2 9.1"
@@ -8584,6 +8796,7 @@
   {
    "id": "math.us-hs.skill.multiply-powers-with-the-same-base",
    "title": "Multiply powers with the same base",
+   "workedExample": "Multiply (7r⁵s³)(4r⁸s). Multiply 7 by 4 and add the exponents of each base. The product is 28r¹³s⁴ because 5 + 8 = 13 and 3 + 1 = 4.",
    "goal": null,
    "lessons": [
     "im2 10.1",
@@ -8603,6 +8816,7 @@
   {
    "id": "math.us-hs.skill.raise-a-power-to-a-power",
    "title": "Raise a power to a power",
+   "workedExample": "Expand (w⁷)³ as w⁷ × w⁷ × w⁷. Add the exponents to get 7 + 7 + 7 = 21. Thus (w⁷)³ = w²¹.",
    "goal": null,
    "lessons": [
     "im2 10.1",
@@ -8622,6 +8836,7 @@
   {
    "id": "math.us-hs.skill.raise-a-product-to-a-power",
    "title": "Raise a product to a power",
+   "workedExample": "Raise every factor in (−2u³v²)⁴ to the fourth power. The number gives (−2)⁴ = 16. Multiply each variable exponent by 4 to get 16u¹²v⁸.",
    "goal": null,
    "lessons": [
     "im2 10.1",
@@ -8641,6 +8856,7 @@
   {
    "id": "math.us-hs.skill.divide-powers-with-the-same-base",
    "title": "Divide powers with the same nonzero base",
+   "workedExample": "Simplify 54m¹¹n⁷/(6m³n⁴), where m and n are nonzero. Divide 54 by 6 and subtract exponents for each base. The result is 9m⁸n³.",
    "goal": null,
    "lessons": [
     "im2 10.2"
@@ -8669,6 +8885,7 @@
   {
    "id": "math.us-hs.skill.rewrite-expressions-with-negative-exponents-using-positive-e",
    "title": "Rewrite expressions with negative exponents using positive exponents",
+   "workedExample": "Simplify 7a⁻³b⁴/a² for a ≠ 0. Subtract the exponents of a to get −3 − 2 = −5. Since a⁻⁵ = 1/a⁵, the result is 7b⁴/a⁵.",
    "goal": "10c",
    "lessons": [
     "im2 10.3"
@@ -8697,6 +8914,7 @@
   {
    "id": "math.us-hs.skill.simplify-expressions-in-exponential-or-radical-form",
    "title": "Convert between radical and rational exponent forms",
+   "workedExample": "In 125^(2/3), the denominator 3 gives a cube root and the numerator 2 gives a square. Write (∛125)². Since ∛125 = 5, the value is 5² = 25.",
    "goal": null,
    "lessons": [
     "im2 10.4",
@@ -8780,6 +8998,7 @@
   {
    "id": "math.us-hs.skill.source-objective-1",
    "title": "Add and subtract radical expressions by combining like radicals",
+   "workedExample": "Simplify 4√32 − √98. Use 32 = 16 × 2 and 98 = 49 × 2 to get 16√2 − 7√2. Subtract the coefficients to get 9√2.",
    "goal": null,
    "lessons": [
     "im2 10.6"
@@ -8808,6 +9027,7 @@
   {
    "id": "math.us-hs.skill.source-objective-3",
    "title": "Multiply radical expressions and distribute radicals over binomials",
+   "workedExample": "Distribute √14 across √7 − 3√2. The product is √98 − 3√28. Remove the square factors 49 and 4 to get 7√2 − 6√7.",
    "goal": null,
    "lessons": [
     "im2 10.6"
@@ -8836,6 +9056,7 @@
   {
    "id": "math.us-hs.skill.source-objective-1-2",
    "title": "Solve exponential equations by writing both sides with a common base",
+   "workedExample": "Solve 25^(x + 2) = 5^(3x − 7). Use 25 = 5² to write 5^(2x + 4) = 5^(3x − 7). Equal powers of 5 have equal exponents, so 2x + 4 = 3x − 7. Subtract 2x and add 7 to get x = 11.",
    "goal": null,
    "lessons": [
     "im2 10.7"
@@ -8850,6 +9071,7 @@
   {
    "id": "math.us-hs.skill.source-objective-2-2",
    "title": "Apply properties of exponents to rewrite exponential expressions",
+   "workedExample": "Write (1/16)^(3x − 5) as a power of 2. Since 1/16 = 2⁻⁴, multiply the exponents to get −4(3x − 5) = −12x + 20. The result is 2^(−12x + 20).",
    "goal": null,
    "lessons": [
     "im2 10.7"
@@ -8882,6 +9104,7 @@
   {
    "id": "math.us-hs.skill.add-and-subtract-polynomials-by-combining-like-terms",
    "title": "Add polynomials by combining like terms",
+   "workedExample": "Add (9t³ − 4t + 13) + (2t² + 7t − 8). Combine −4t + 7t = 3t and 13 − 8 = 5. The sum is 9t³ + 2t² + 3t + 5.",
    "goal": "11c",
    "lessons": [
     "im2 11.1",
@@ -8916,6 +9139,7 @@
   {
    "id": "math.us-hs.skill.classify-polynomials-by-degree-number-of-terms-and-write-in",
    "title": "Classify polynomials by degree, number of terms, and write in standard form",
+   "workedExample": "Put 12 − 7u² + 9u⁶ in order from highest to lowest exponent. The standard form is 9u⁶ − 7u² + 12. The highest exponent is 6 and there are three terms, so it is a trinomial of degree 6.",
    "goal": "11a",
    "lessons": [
     "im2 11.1"
@@ -8941,6 +9165,7 @@
   {
    "id": "math.us-hs.skill.multiply-a-polynomial-by-a-monomial",
    "title": "Multiply a polynomial by a monomial",
+   "workedExample": "Expand −4n³(3n² − 2n + 5). Multiply each term by −4n³ and add exponents of n. The result is −12n⁵ + 8n⁴ − 20n³.",
    "goal": null,
    "lessons": [
     "im2 11.2"
@@ -8955,6 +9180,7 @@
   {
    "id": "math.us-hs.skill.multiply-polynomials-using-the-distributive-property-and-foi",
    "title": "Multiply two binomials with the Distributive Property and FOIL",
+   "workedExample": "Expand (3r + 8)(5r − 1). Multiply each term in the first binomial by both terms in the second to get 15r² − 3r + 40r − 8. Combine the middle terms to get 15r² + 37r − 8.",
    "goal": "11e",
    "lessons": [
     "im2 11.2",
@@ -8989,6 +9215,7 @@
   {
    "id": "math.us-hs.skill.multiply-polynomials-in-real-world-area-and-geometric-contex",
    "title": "Multiply binomials in real-world area contexts",
+   "workedExample": "A rectangular sign is (2x + 9) cm wide and (5x + 4) cm high. Multiply the width by the height to get 10x² + 8x + 45x + 36. The area is (10x² + 53x + 36) cm².",
    "goal": "11f",
    "lessons": [
     "im2 11.3"
@@ -9003,6 +9230,7 @@
   {
    "id": "math.us-hs.skill.recognize-and-apply-special-product-patterns-ab-ab-abab",
    "title": "Recognize and apply special product patterns: (a+b)², (a−b)², (a+b)(a−b)",
+   "workedExample": "Compare (6u + 5)² and (6u + 5)(6u − 5). In the square, both middle terms are 30u, so the result is 36u² + 60u + 25. In the second product, 30u and −30u cancel, leaving 36u² − 25.",
    "goal": "11g",
    "lessons": [
     "im2 11.4"
@@ -9017,6 +9245,7 @@
   {
    "id": "math.us-hs.skill.factor-by-reversing-distribution",
    "title": "Factor by reversing the distributive property",
+   "workedExample": "Factor 42u³v² − 28u²v. The greatest common factor is 14u²v because 14 is the greatest common divisor of 42 and 28 and the smaller exponents are 2 and 1. Factor it out to get 14u²v(3uv − 2).",
    "goal": null,
    "lessons": [
     "im2 11.5"
@@ -9031,6 +9260,7 @@
   {
    "id": "math.us-hs.skill.factor-polynomials-using-gcf-grouping-trinomials-and-differe",
    "title": "Factor polynomials by grouping",
+   "workedExample": "Group 8uv + 56u − 3v − 21 into two pairs. Factor each pair to get 8u(v + 7) − 3(v + 7). Take out the common factor v + 7 to get (8u − 3)(v + 7).",
    "goal": "11h",
    "lessons": [
     "im2 11.5"
@@ -9045,6 +9275,7 @@
   {
    "id": "math.us-hs.skill.factor-quadratic-trinomials-by-grouping",
    "title": "Factor quadratic trinomials by grouping",
+   "workedExample": "For 6z² + 17z + 5, find two numbers with product 6 × 5 = 30 and sum 17. Split 17z into 15z + 2z. Group the terms to get 3z(2z + 5) + (2z + 5) = (3z + 1)(2z + 5).",
    "goal": null,
    "lessons": [
     "im2 11.6"
@@ -9059,6 +9290,7 @@
   {
    "id": "math.us-hs.skill.factor-quadratic-trinomials-over-the-integers",
    "title": "Factor quadratic trinomials over the integers",
+   "workedExample": "Factor n² + 14n − 51. The integers 17 and −3 multiply to −51 and add to 14. Thus n² + 14n − 51 = (n + 17)(n − 3).",
    "goal": null,
    "lessons": [
     "im2 11.6"
@@ -9068,6 +9300,7 @@
   {
    "id": "math.us-hs.skill.source-objective-1-3",
    "title": "Factor a difference of squares",
+   "workedExample": "Write 16w² − 121 as (4w)² − 11². Use the difference of squares to get (4w + 11)(4w − 11).",
    "goal": null,
    "lessons": [
     "im2 11.7"
@@ -9082,6 +9315,7 @@
   {
    "id": "math.us-hs.skill.source-objective-2-3",
    "title": "Recognize perfect square trinomials by verifying the relationship between the first, middle, and last terms, then factor them",
+   "workedExample": "Check whether 49t² − 126t + 81 is a square. The outer terms are (7t)² and 9². The middle term equals −2 × 7t × 9, so the trinomial is (7t − 9)².",
    "goal": null,
    "lessons": [
     "im2 11.7"
@@ -9119,6 +9353,7 @@
   {
    "id": "math.us-hs.skill.graph-quadratic-functions-using-key-features-or-a-table-of-v",
    "title": "Graph quadratic functions using key features",
+   "workedExample": "Graph y = (x + 6)² − 9. The square is smallest at x = −6, so the vertex is (−6, −9). Set y = 0 to get x + 6 = ±3. Plot (−9, 0) and (−3, 0), then draw an upward parabola symmetric about x = −6.",
    "goal": "12b",
    "lessons": [
     "im2 12.1",
@@ -9138,6 +9373,7 @@
   {
    "id": "math.us-hs.skill.identify-the-axis-of-symmetry-vertex-and-end-behavior-of-a-q",
    "title": "Identify the axis of symmetry, vertex, and end behavior of a quadratic function from its graph",
+   "workedExample": "A parabola rises through (10, 9) to (12, 13), then falls through (14, 9). The equal heights give an axis at x = (10 + 14)/2 = 12. The vertex is (12, 13). Both ends fall without bound.",
    "goal": "12a",
    "lessons": [
     "im2 12.1"
@@ -9152,6 +9388,7 @@
   {
    "id": "math.us-hs.skill.describe-how-the-graph-of-a-quadratic-relates-to-y-x-based-o",
    "title": "Describe how the graph of a quadratic relates to y = x² based on translations and dilations",
+   "workedExample": "Compare y = (1/4)(x − 10)² + 7 with y = x². The factor 1/4 compresses heights before the shift, so the graph is wider. Move the vertex 10 units right and 7 units up to (10, 7).",
    "goal": "12c",
    "lessons": [
     "im2 12.2"
@@ -9166,6 +9403,7 @@
   {
    "id": "math.us-hs.skill.write-quadratic-equations-given-a-graph-using-transformation",
    "title": "Write quadratic equations given a graph using transformations",
+   "workedExample": "A parabola has vertex (−8, 11) and passes through (−6, −1). Write y = a(x + 8)² + 11. Substitute the point to get −1 = 4a + 11, so a = −3. The equation is y = −3(x + 8)² + 11.",
    "goal": "12d",
    "lessons": [
     "im2 12.2"
@@ -9218,6 +9456,7 @@
   {
    "id": "math.us-hs.skill.solve-quadratic-equations-by-factoring",
    "title": "Solve quadratic equations by factoring a trinomial with leading coefficient 1",
+   "workedExample": "Solve x² − 24x = 52. Subtract 52 to get x² − 24x − 52 = 0. The factors are (x − 26)(x + 2) because −26 + 2 = −24 and −26 × 2 = −52. Set each factor to zero to get x = 26 or x = −2.",
    "goal": null,
    "lessons": [
     "im2 12.4",
@@ -9237,6 +9476,7 @@
   {
    "id": "math.us-hs.skill.solve-quadratic-equations-using-the-square-root-property",
    "title": "Solve quadratic equations with the Square Root Property",
+   "workedExample": "Solve (x + 9)² = 48. Take both square roots to get x + 9 = ±√48 = ±4√3. Subtract 9 to get x = −9 ± 4√3.",
    "goal": null,
    "lessons": [
     "im2 12.4",
@@ -9249,6 +9489,7 @@
   {
    "id": "math.us-hs.skill.write-polynomial-equations-given-zeros-or-a-graph-use-zeros",
    "title": "Write a polynomial function from zeros or a graph",
+   "workedExample": "A parabola has zeros −4 and 9 and passes through (0, −72). Its factors give y = a(x + 4)(x − 9). Substitute the point to get −72 = −36a, so a = 2. Expand to get y = 2x² − 10x − 72.",
    "goal": null,
    "lessons": [
     "im2 12.4",
@@ -9273,6 +9514,7 @@
   {
    "id": "math.us-hs.skill.connect-completing-the-square-to-vertex-form",
    "title": "Use completing the square to find the vertex and axis",
+   "workedExample": "For y = 3x² − 42x + 149, factor out 3 from the first two terms. Then y = 3(x² − 14x) + 149 = 3((x − 7)² − 49) + 149. Thus y = 3(x − 7)² + 2, with vertex (7, 2) and axis x = 7.",
    "goal": null,
    "lessons": [
     "im2 12.5",
@@ -9292,6 +9534,7 @@
   {
    "id": "math.us-hs.skill.find-the-value-of-c-that-completes-the-square-for-a-trinomia",
    "title": "Find the value of c that completes the square for a trinomial in the form x² + bx",
+   "workedExample": "Find c so that x² − 27x + c is a square. Halve −27 to get −27/2, then square it to get c = 729/4. The trinomial equals (x − 27/2)².",
    "goal": "12i",
    "lessons": [
     "im2 12.5",
@@ -9340,6 +9583,7 @@
   {
    "id": "math.us-hs.skill.use-the-discriminant-to-determine-the-number-and-type-of-sol",
    "title": "Use the discriminant to count real quadratic roots",
+   "workedExample": "For 4x² + 8x + 13 = 0, the discriminant is b² − 4ac = 8² − 4 × 4 × 13 = −144. It is negative, so there are no real solutions.",
    "goal": null,
    "lessons": [
     "im2 12.6",
@@ -9355,6 +9599,7 @@
   {
    "id": "math.us-hs.skill.use-the-quadratic-formula-to-solve-equations",
    "title": "Use the Quadratic Formula to find real solutions",
+   "workedExample": "Solve 7x² − 18x − 9 = 0. The discriminant is (−18)² − 4 × 7 × (−9) = 576. The quadratic formula gives x = (18 ± √576)/14 = (18 ± 24)/14. The solutions are 3 and −3/7.",
    "goal": null,
    "lessons": [
     "im2 12.6",
@@ -9374,6 +9619,7 @@
   {
    "id": "math.us-hs.skill.source-objective-1-5",
    "title": "Solve a system of linear and quadratic equations by graphing, identifying intersection points of the parabola and line",
+   "workedExample": "Graph y = (x − 3)² − 7 and y = x − 8. The parabola has vertex (3, −7) and passes through (2, −6) and (5, −3). Draw the line through (0, −8) and (8, 0). It crosses the parabola at (2, −6) and (5, −3).",
    "goal": null,
    "lessons": [
     "im2 12.7"
@@ -9416,6 +9662,7 @@
   {
    "id": "math.us-hs.skill.source-objective-1-6",
    "title": "Identify whether data is best modeled by a linear, quadratic, or exponential function by examining patterns in tables",
+   "workedExample": "For x = 0, 1, 2, 3, the outputs are 17, 34, 68, 136. Each step doubles the output. The exponential model y = 17 · 2ˣ fits these data.",
    "goal": null,
    "lessons": [
     "im2 12.8"
@@ -9425,6 +9672,7 @@
   {
    "id": "math.us-hs.skill.source-objective-2-6",
    "title": "Write a quadratic model from first and second differences",
+   "workedExample": "At x = 0, 1, 2, 3, the outputs are 13, 18, 29, 46. The differences are 5, 11, 17. The second difference 6 gives 2a = 6, so a = 3. The first output gives c = 13. From a + b = 5, b = 2. Thus y = 3x² + 2x + 13.",
    "goal": null,
    "lessons": [
     "im2 12.8"
@@ -9455,6 +9703,7 @@
   {
    "id": "math.us-hs.skill.find-compositions-of-functions",
    "title": "Find compositions of functions",
+   "workedExample": "Let p(x) = 4x − 17 and q(x) = x² + 2. In p(q(3)), first find q(3) = 11. Then p(11) = 44 − 17 = 27.",
    "goal": "4b",
    "lessons": [
     "im2 12.9",
@@ -9474,6 +9723,7 @@
   {
    "id": "math.us-hs.skill.source-objective-1-7",
    "title": "Add and subtract functions to create new functions",
+   "workedExample": "For f(x) = 3x + 17 and g(x) = 2x − 6, the sum is 5x + 11. To subtract, change both signs in g. Then (f − g)(x) = 3x + 17 − 2x + 6 = x + 23.",
    "goal": null,
    "lessons": [
     "im2 12.9"
@@ -9516,6 +9766,7 @@
   {
    "id": "math.us-hs.skill.source-objective-4-4",
    "title": "Analyze how function operations affect domain restrictions",
+   "workedExample": "Let f(x) = √(x − 11) and g(x) = x − 13. For f/g, the square root needs x ≥ 11. The denominator cannot be zero. Use x ≥ 11 except x = 13.",
    "goal": null,
    "lessons": [
     "im2 12.9"
@@ -9530,6 +9781,7 @@
   {
    "id": "math.us-hs.skill.apply-reciprocal-and-quotient-identities-to-simplify-and-eva",
    "title": "Find trigonometric values with reciprocal and quotient identities",
+   "workedExample": "If sin θ = 5/13 and cos θ = −12/13, then csc θ = 1/sin θ = 13/5. Divide sine by cosine to get tan θ = (5/13)/(−12/13) = −5/12.",
    "goal": "13a",
    "lessons": [
     "im2 13.1",
@@ -9546,6 +9798,7 @@
   {
    "id": "math.us-hs.skill.apply-sin-cos-1-and-its-pythagorean-variants",
    "title": "Find trigonometric values with the Pythagorean identities in Quadrant I",
+   "workedExample": "In Quadrant I, sin θ = 8/17. Since sin² θ + cos² θ = 1, cos² θ = 1 − 64/289 = 225/289. Cosine is positive here, so cos θ = 15/17.",
    "goal": "13c",
    "lessons": [
     "im2 13.1",
@@ -9594,6 +9847,7 @@
   {
    "id": "math.us-hs.skill.apply-sum-and-difference-identities-for-sine-cosine-and-tang",
    "title": "Apply sum and difference identities for sine, cosine, and tangent",
+   "workedExample": "Write 75° as 45° + 30°. Then sin 75° = sin 45° cos 30° + cos 45° sin 30° = (√6 + √2)/4.",
    "goal": "13e",
    "lessons": [
     "im2 13.3"
@@ -9636,6 +9890,7 @@
   {
    "id": "math.us-hs.skill.apply-double-angle-identities-for-sine-cosine-all-three-form",
    "title": "Apply double-angle identities for sine, cosine (all three forms), and tangent",
+   "workedExample": "Let sin θ = 5/13 and cos θ = 12/13. Then sin(2θ) = 2(5/13)(12/13) = 120/169 and cos(2θ) = (12/13)² − (5/13)² = 119/169. Divide to get tan(2θ) = 120/119.",
    "goal": "13g",
    "lessons": [
     "im2 13.4",
@@ -9702,6 +9957,7 @@
   {
    "id": "math.us-hs.skill.calculate-average-rate-of-change-from-a-table",
    "title": "Calculate average rate of change from a table",
+   "workedExample": "A table gives f(7) = 42 and f(19) = 24. The output changes by −18 while the input changes by 12. The average rate is −18/12 = −1.5.",
    "goal": null,
    "lessons": [
     "im3 1.1",
@@ -9717,6 +9973,7 @@
   {
    "id": "math.us-hs.skill.calculate-average-rate-of-change-from-an-equation",
    "title": "Calculate average rate of change from an equation",
+   "workedExample": "For h(t) = t² − 17, h(4) = −1 and h(9) = 64. Divide the output change by the input change. The average rate is (64 − (−1))/(9 − 4) = 13.",
    "goal": null,
    "lessons": [
     "im3 1.1"
@@ -9811,6 +10068,7 @@
   {
    "id": "math.us-hs.skill.interpret-average-rate-of-change-in-context",
    "title": "Interpret average rate of change in context",
+   "workedExample": "A tank holds 157 L at noon and 121 L at 3 p.m. The average rate is (121 − 157)/3 = −12 L per hour. The tank lost 12 L per hour on average.",
    "goal": null,
    "lessons": [
     "im3 1.1",
@@ -9821,6 +10079,7 @@
   {
    "id": "math.us-hs.skill.state-the-domain-and-range-of-a-quadratic-from-its-graph",
    "title": "State the domain and range of a quadratic function from its graph",
+   "workedExample": "A parabola opens upward from (−7, 13). Both arms continue without end. Every real x occurs, so the domain is all real numbers. The lowest point gives the range y ≥ 13.",
    "goal": null,
    "lessons": [
     "im3 1.1"
@@ -9862,6 +10121,7 @@
   {
    "id": "math.us-hs.skill.perform-operations-with-complex-numbers",
    "title": "Multiply and divide complex numbers",
+   "workedExample": "To divide (7 + 11i) by (2 + i), multiply both parts of the fraction by 2 − i. The top is 14 + 15i − 11i² = 25 + 15i. The bottom is 4 − i² = 5. The quotient is 5 + 3i.",
    "goal": "1f",
    "lessons": [
     "im3 1.3"
@@ -9876,6 +10136,7 @@
   {
    "id": "math.us-hs.skill.understand-and-use-the-imaginary-unit-i",
    "title": "Write the square root of a negative number with i",
+   "workedExample": "For the principal square root of −147, use √147 · i. Since 147 = 49 · 3, the result is 7√3 i.",
    "goal": "1e",
    "lessons": [
     "im3 1.3"
@@ -10365,6 +10626,7 @@
   {
    "id": "math.us-hs.skill.use-the-fundamental-theorem-of-algebra-to-determine-the-numb",
    "title": "Count polynomial roots with multiplicity using the Fundamental Theorem of Algebra",
+   "workedExample": "The polynomial (x − 11)³(x² + 4) has degree 5. Its five complex roots, with repeats, are 11 three times, 2i and −2i.",
    "goal": null,
    "lessons": [
     "im3 3.5"
@@ -10393,6 +10655,7 @@
   {
    "id": "math.us-hs.skill.find-inverses-of-relations",
    "title": "Find the inverse of a quadratic function with a restricted domain",
+   "workedExample": "For f(x) = (x − 11)² + 7 with x ≥ 11, solve y − 7 = (x − 11)². Since x − 11 ≥ 0, use the nonnegative square root. Then f⁻¹(x) = 11 + √(x − 7) for x ≥ 7.",
    "goal": "4c",
    "lessons": [
     "im3 4.2"
@@ -10570,6 +10833,7 @@
   {
    "id": "math.us-hs.skill.solve-exponential-equations-in-one-variable",
    "title": "Solve exponential equations in one variable",
+   "workedExample": "In 3 · 2ˣ = 384, divide by 3 to get 2ˣ = 128. Since 128 = 2⁷, x = 7.",
    "goal": "5c",
    "lessons": [
     "im3 5.2",
@@ -10586,6 +10850,7 @@
   {
    "id": "math.us-hs.skill.solve-exponential-inequalities-in-one-variable",
    "title": "Solve exponential inequalities in one variable",
+   "workedExample": "In (1/3)ˣ > 1/81, write 1/81 as (1/3)⁴. The function decreases as x increases. The larger output needs the smaller exponent, so x < 4.",
    "goal": "5d",
    "lessons": [
     "im3 5.2"
@@ -10795,6 +11060,7 @@
   {
    "id": "math.us-hs.skill.write-logarithmic-expressions-in-exponential-form-and-write",
    "title": "Write logarithmic expressions in exponential form and write exponential expressions in logarithmic form",
+   "workedExample": "The statement log₅ 625 = 4 asks which exponent gives 625 with base 5. It means 5⁴ = 625. The base stays 5 in both forms.",
    "goal": "6a",
    "lessons": [
     "im3 6.1",
@@ -10830,6 +11096,7 @@
   {
    "id": "math.us-hs.skill.solve-logarithmic-equations-using-properties-of-equality",
    "title": "Solve logarithmic equations with one logarithm",
+   "workedExample": "From log₃(2x − 7) = 3, write 2x − 7 = 27. Then x = 17. The input 27 is positive, so the solution is valid.",
    "goal": "6c",
    "lessons": [
     "im3 6.2",
@@ -10875,6 +11142,7 @@
   {
    "id": "math.us-hs.skill.solve-exponential-equations-by-using-common-logarithms",
    "title": "Solve exponential equations with one power by using common logarithms",
+   "workedExample": "To solve 5ˣ = 37, take common logarithms. Then x log 5 = log 37. Divide by log 5 to get x = log 37 / log 5 ≈ 2.244.",
    "goal": "6e",
    "lessons": [
     "im3 6.3"
@@ -10912,6 +11180,7 @@
   {
    "id": "math.us-hs.skill.solve-exponential-equations-by-using-natural-logarithms",
    "title": "Solve exponential equations by using natural logarithms",
+   "workedExample": "Solve 4e^(3t) = 76. Divide by 4 and take natural logarithms. Then 3t = ln 19, so t = (ln 19)/3.",
    "goal": "6h",
    "lessons": [
     "im3 6.4"
@@ -10972,6 +11241,7 @@
   {
    "id": "math.us-hs.skill.find-excluded-inputs-from-original-denominators",
    "title": "Find excluded inputs of denominators with quadratic factors",
+   "workedExample": "For 7/(x² − 9x − 22), factor the denominator as (x − 11)(x + 2). Exclude 11 and −2 because either input makes the denominator zero.",
    "goal": null,
    "lessons": [
     "im3 7.1",
@@ -10999,6 +11269,7 @@
   {
    "id": "math.us-hs.skill.simplify-rational-expressions",
    "title": "Simplify rational expressions",
+   "workedExample": "In (x² − 121)/(x² + 11x), factor to get (x − 11)(x + 11)/[x(x + 11)]. Cancel x + 11 to get (x − 11)/x. Keep both original exclusions, 0 and −11.",
    "goal": "7a",
    "lessons": [
     "im3 7.1"
@@ -11027,6 +11298,7 @@
   {
    "id": "math.us-hs.skill.simplify-rational-expressions-by-adding-and-subtracting",
    "title": "Add and subtract rational expressions with trinomial denominators",
+   "workedExample": "For 1/(x² + 5x + 6) − 1/(x² + 9x + 18), factor both denominators. The common denominator is (x + 2)(x + 3)(x + 6). The new numerator is (x + 6) − (x + 2) = 4. Exclude −2, −3 and −6.",
    "goal": "7c",
    "lessons": [
     "im3 7.2"
@@ -11055,6 +11327,7 @@
   {
    "id": "math.us-hs.skill.graph-reciprocal-functions-by-making-tables-of-values",
    "title": "Graph reciprocal functions by making tables of values",
+   "workedExample": "For y = 6/(x − 11), use x = 8, 10, 12, 14. The outputs are −2, −6, 6, 2. Plot each pair. Draw separate branches on either side of x = 11 that approach y = 0.",
    "goal": "7e",
    "lessons": [
     "im3 7.3"
@@ -11099,6 +11372,7 @@
   {
    "id": "math.us-hs.skill.find-slant-asymptotes-by-long-division",
    "title": "Find slant asymptotes using polynomial long division",
+   "workedExample": "Divide x² + 7x − 13 by x − 4. Subtract x(x − 4) to leave 11x − 13. Subtract 11(x − 4) to leave 31. The term 31/(x − 4) tends to zero as |x| grows, so the slant asymptote is y = x + 11.",
    "goal": null,
    "lessons": [
     "im3 7.4"
@@ -11122,6 +11396,7 @@
   {
    "id": "math.us-hs.skill.graph-and-analyze-rational-functions-with-vertical-and-horiz",
    "title": "Graph and analyze rational functions with vertical and horizontal asymptotes",
+   "workedExample": "Write y = (3x − 17)/(x − 5) as y = 3 − 2/(x − 5). The denominator vanishes at x = 5. The fraction tends to zero as |x| grows. Draw asymptotes x = 5 and y = 3, then plot (4, 5) and (6, 1).",
    "goal": "7g",
    "lessons": [
     "im3 7.4"
@@ -11151,6 +11426,7 @@
   {
    "id": "math.us-hs.skill.locate-holes-in-a-rational-graph",
    "title": "Locate holes in a rational graph",
+   "workedExample": "In (x² − 169)/(x − 13), cancel x − 13 to get x + 13 for x ≠ 13. The simplified rule gives 26 at the excluded input. The graph has a hole at (13, 26).",
    "goal": null,
    "lessons": [
     "im3 7.4"
@@ -11160,6 +11436,7 @@
   {
    "id": "math.us-hs.skill.identify-and-solve-combined-variation",
    "title": "Identify and solve combined variation problems",
+   "workedExample": "If y varies directly with x and inversely with z, write y = kx/z. When y = 15, x = 6 and z = 8, k = 15 · 8/6 = 20. For x = 7 and z = 5, y = 28.",
    "goal": null,
    "lessons": [
     "im3 7.5"
@@ -11174,6 +11451,7 @@
   {
    "id": "math.us-hs.skill.identify-and-solve-direct-variation",
    "title": "Identify and solve direct variation problems",
+   "workedExample": "The price varies directly with mass. A 7 kg bag costs 38.50 yuan. The unit price is 38.50/7 = 5.50 yuan per kg. A 9 kg bag costs 9 × 5.50 = 49.50 yuan.",
    "goal": null,
    "lessons": [
     "im3 7.5"
@@ -11188,6 +11466,7 @@
   {
    "id": "math.us-hs.skill.identify-and-solve-inverse-variation",
    "title": "Identify and solve inverse variation problems",
+   "workedExample": "For a fixed trip, time varies inversely with speed. At 48 km/h the trip takes 5 h, so the distance is 48 · 5 = 240 km. At 80 km/h it takes 240/80 = 3 h.",
    "goal": null,
    "lessons": [
     "im3 7.5"
@@ -11202,6 +11481,7 @@
   {
    "id": "math.us-hs.skill.identify-and-solve-joint-variation",
    "title": "Identify and solve joint variation problems",
+   "workedExample": "If z varies jointly with x and y, write z = kxy. Given z = 84 when x = 3 and y = 7, k = 84/(3 · 7) = 4. For x = 5 and y = 6, z = 120.",
    "goal": null,
    "lessons": [
     "im3 7.5"
@@ -11524,6 +11804,7 @@
   {
    "id": "math.us-hs.skill.convert-between-degrees-and-radians",
    "title": "Convert angle measures between degrees and radians",
+   "workedExample": "To convert 195° to radians, multiply by π/180°. Cancel 15 from the numerator and denominator to get 13π/12 radians. Multiply by 180°/π to convert back.",
    "goal": null,
    "lessons": [
     "im2 5.2",
@@ -11539,6 +11820,7 @@
   {
    "id": "math.us-hs.skill.draw-a-directed-angle-in-standard-position",
    "title": "Draw a directed angle in standard position",
+   "workedExample": "For −140°, start on the positive x-axis with the vertex at the origin. Turn 140° clockwise. The terminal ray lies in Quadrant III, 40° below the negative x-axis.",
    "goal": null,
    "lessons": [
     "im3 9.1"
@@ -11577,6 +11859,7 @@
   {
    "id": "math.us-hs.skill.find-positive-and-negative-coterminal-angles",
    "title": "Find positive and negative coterminal angles",
+   "workedExample": "Start with 127°. Add one full turn to get 487°. Subtract one full turn from 127° to get −233°. All three angles end on the same ray.",
    "goal": null,
    "lessons": [
     "im3 9.1"
@@ -11608,6 +11891,7 @@
   {
    "id": "math.us-hs.skill.find-a-reference-angle",
    "title": "Find a reference angle",
+   "workedExample": "The angle 239° lies in Quadrant III. Measure from the negative x-axis to the terminal ray. The reference angle is 239° − 180° = 59°.",
    "goal": null,
    "lessons": [
     "im3 9.2"
@@ -11719,6 +12003,7 @@
   {
    "id": "math.us-hs.skill.find-values-of-trigonometric-functions-that-model-periodic-e",
    "title": "Find values of trigonometric functions that model periodic events",
+   "workedExample": "A seat has height h(t) = 17 − 12 cos(πt/20) metres after t seconds. At 20 seconds the angle is π radians. Since cos π = −1, the height is 17 + 12 = 29 metres.",
    "goal": "9g",
    "lessons": [
     "im3 9.3"
@@ -11748,6 +12033,7 @@
   {
    "id": "math.us-hs.skill.read-a-period-from-consecutive-peaks-or-troughs",
    "title": "Read a period from consecutive peaks or troughs",
+   "workedExample": "A sinusoid has consecutive peaks at 3.5 s and 11 s. They mark one full cycle. Subtract the times to get a period of 7.5 s.",
    "goal": null,
    "lessons": [
     "im3 9.3"
@@ -11757,6 +12043,7 @@
   {
    "id": "math.us-hs.skill.find-amplitude-and-period-from-a-sinusoidal-rule",
    "title": "Find amplitude and period from a sinusoidal rule",
+   "workedExample": "For y = 12 − 7 sin(4x), the amplitude is |−7| = 7. The angle changes by 2π in one cycle, so 4T = 2π. The period T is π/2.",
    "goal": null,
    "lessons": [
     "im3 9.4"
@@ -11771,6 +12058,7 @@
   {
    "id": "math.us-hs.skill.graph-and-analyze-sine-and-cosine-functions",
    "title": "Graph and analyze sine and cosine functions",
+   "workedExample": "For y = 11 + 3 cos x, start at (0, 14). Move in steps of π/2. The next four heights are 11, 8, 11 and 14. Draw a smooth wave through the five points and repeat every 2π.",
    "goal": "9h",
    "lessons": [
     "im3 9.4"
@@ -11864,6 +12152,7 @@
   {
    "id": "math.us-hs.skill.graph-and-analyze-reciprocal-trigonometric-functions",
    "title": "Graph and analyze secant and cosecant functions",
+   "workedExample": "For y = csc x, sketch y = sin x first. At 0 and π, sine is zero. Draw vertical asymptotes there. Between them sine is positive. The reciprocal branch has its lowest point at (π/2, 1).",
    "goal": "9k",
    "lessons": [
     "im3 9.5"
@@ -11878,6 +12167,7 @@
   {
    "id": "math.us-hs.skill.graph-and-analyze-tangent-functions",
    "title": "Graph and analyze tangent functions",
+   "workedExample": "For y = 3 tan x, cosine vanishes at −π/2 and π/2. Draw vertical asymptotes there. The branch rises through (−π/4, −3), (0, 0) and (π/4, 3). Repeat every π.",
    "goal": "9j",
    "lessons": [
     "im3 9.5"
@@ -11901,6 +12191,7 @@
   {
    "id": "math.us-hs.skill.graph-horizontal-translations-of-trigonometric-functions",
    "title": "Graph horizontal translations of trigonometric functions",
+   "workedExample": "In y = sin(2x − π/3), write the angle as 2(x − π/6). Shift the graph of y = sin(2x) right by π/6. Its rising zero at x = 0 moves to x = π/6.",
    "goal": "9l",
    "lessons": [
     "im3 9.6"
@@ -11915,6 +12206,7 @@
   {
    "id": "math.us-hs.skill.graph-vertical-translations-of-trigonometric-functions",
    "title": "Graph vertical translations of trigonometric functions",
+   "workedExample": "For y = 4 sin x − 11, subtract 11 from each height on y = 4 sin x. The midline moves to y = −11. The maximum is −7 and the minimum is −15.",
    "goal": "9m",
    "lessons": [
     "im3 9.6"
@@ -11974,6 +12266,7 @@
   {
    "id": "math.us-hs.skill.find-all-solutions-of-a-basic-trigonometric-equation-on-an-interval",
    "title": "Find every solution of a basic trigonometric equation on an interval",
+   "workedExample": "Solve cos x = −√2/2 on 0 ≤ x < 2π. The reference angle is π/4. Cosine is negative in Quadrants II and III, so x = 3π/4 or 5π/4.",
    "goal": null,
    "lessons": [
     "im3 9.7"
@@ -11983,6 +12276,7 @@
   {
    "id": "math.us-hs.skill.find-values-of-angle-measures-by-using-inverse-trigonometric",
    "title": "Find exact principal values of inverse trigonometric functions",
+   "workedExample": "To find arcsin(sin(5π/6)), first calculate sin(5π/6) = 1/2. The principal range of arcsin runs from −π/2 to π/2. The angle in that range is π/6.",
    "goal": "9n",
    "lessons": [
     "im3 9.7"
@@ -13087,6 +13381,7 @@
   {
    "id": "math.us-hs.skill.solve-exponential-inequalities-by-using-common-logarithms",
    "title": "Solve exponential inequalities by using common logarithms",
+   "workedExample": "For (0.7)ˣ < 0.13, take common logarithms to get x log(0.7) < log(0.13). Since log(0.7) is negative, reverse the inequality when you divide. Thus x > log(0.13)/log(0.7).",
    "goal": "6e",
    "lessons": [
     "im3 6.3"
@@ -13159,6 +13454,7 @@
   {
    "id": "math.us-hs.skill.solve-quadratic-equations-with-imaginary-solutions-by-squa",
    "title": "Solve quadratic equations with imaginary solutions by square roots",
+   "workedExample": "In (x − 11)² = −49, take both square roots. Since i² = −1, x − 11 = ±7i. The solutions are 11 + 7i and 11 − 7i.",
    "goal": null,
    "lessons": [
     "im3 1.4"
@@ -13358,6 +13654,7 @@
   {
    "id": "math.us-hs.skill.convert-between-natural-logarithmic-and-base-e-exponential",
    "title": "Convert between natural logarithmic and base e exponential equations",
+   "workedExample": "The equation ln(2x + 1) = 3 means 2x + 1 = e³. Subtract 1 and divide by 2 to get x = (e³ − 1)/2.",
    "goal": null,
    "lessons": [
     "im3 6.4"
@@ -13493,6 +13790,7 @@
   {
    "id": "math.us-hs.skill.solve-one-step-equations-by-addition-or-subtraction",
    "title": "Solve one-step equations by addition or subtraction",
+   "workedExample": "For x − 17 = −46, add 17 to both sides. This gives x = −29. Check that −29 − 17 = −46.",
    "goal": null,
    "lessons": [
     "im1 2.2"
@@ -13507,6 +13805,7 @@
   {
    "id": "math.us-hs.skill.solve-multi-step-equations-with-the-distributive-property",
    "title": "Solve multi-step equations with the Distributive Property",
+   "workedExample": "For 7(2x − 5) = 119, distribute 7 to get 14x − 35 = 119. Add 35 to both sides, then divide 154 by 14. The solution is x = 11.",
    "goal": null,
    "lessons": [
     "im1 2.3",
@@ -13540,6 +13839,7 @@
   {
    "id": "math.us-hs.skill.test-a-graph-for-line-symmetry",
    "title": "Test a graph for a vertical line of symmetry",
+   "workedExample": "The graph y = (x − 11)² + 2 has the same height at x = 11 − d and x = 11 + d for every d. Both give d² + 2. The line x = 11 is an axis of symmetry.",
    "goal": null,
    "lessons": [
     "im1 3.5",
@@ -13583,6 +13883,7 @@
   {
    "id": "math.us-hs.skill.simplify-expressions-with-reciprocal-and-quotient-identities",
    "title": "Simplify trigonometric expressions with reciprocal and quotient identities",
+   "workedExample": "Where sin x and cos x are nonzero, replace tan x by sin x/cos x and csc x by 1/sin x. Then tan x · csc x = 1/cos x = sec x.",
    "goal": null,
    "lessons": [
     "im2 13.1",
@@ -13598,6 +13899,7 @@
   {
    "id": "math.us-hs.skill.rewrite-expressions-with-the-pythagorean-identities",
    "title": "Rewrite trigonometric expressions with the Pythagorean identities",
+   "workedExample": "Use sin² x + cos² x = 1. Then 3 − 3 cos² x = 3(1 − cos² x) = 3 sin² x.",
    "goal": null,
    "lessons": [
     "im2 13.1",
@@ -13627,6 +13929,7 @@
   {
    "id": "math.us-hs.skill.find-acute-angles-with-inverse-trigonometric-ratios",
    "title": "Find acute angles with inverse trigonometric ratios",
+   "workedExample": "A right triangle has sides 8, 15 and 17. For the acute angle θ opposite the side of length 8, sin θ = 8/17. In degree mode, θ = arcsin(8/17) ≈ 28.1°.",
    "goal": null,
    "lessons": [
     "im2 4.5",
@@ -13782,6 +14085,7 @@
   {
    "id": "math.us-hs.skill.solve-systems-of-linear-equations-by-subtracting-the-equations",
    "title": "Solve systems of linear equations by subtracting the equations",
+   "workedExample": "For 4x + 3y = 31 and 4x − y = 11, subtract the second equation from the first. Then 4y = 20, so y = 5. Substitute to get 4x − 5 = 11 and x = 4.",
    "goal": null,
    "lessons": [
     "im1 7.3",
@@ -14144,6 +14448,7 @@
   {
    "id": "math.us-hs.skill.solve-equations-with-two-equal-logarithms",
    "title": "Solve equations with two equal logarithms",
+   "workedExample": "If log₃(5x − 7) = log₃(2x + 26), set the inputs equal. Then 3x = 33 and x = 11. Both inputs equal 48, so both logarithms exist.",
    "goal": null,
    "lessons": [
     "im3 6.2"
@@ -14158,6 +14463,7 @@
   {
    "id": "math.us-hs.skill.solve-equations-with-equal-logarithms-that-give-a-quadratic-equation",
    "title": "Solve equations with equal logarithms that give a quadratic equation",
+   "workedExample": "For log₂(x² − 9) = log₂(8x), set the inputs equal. Factor x² − 8x − 9 as (x − 9)(x + 1). Reject −1 because 8x is negative. At x = 9 both inputs equal 72.",
    "goal": null,
    "lessons": [
     "im3 6.2"
@@ -14187,6 +14493,7 @@
   {
    "id": "math.us-hs.skill.solve-exponential-equations-with-two-different-bases-by-using-logarithms",
    "title": "Solve exponential equations with two different bases by using logarithms",
+   "workedExample": "For 3ˣ = 7 · 2ˣ, divide by 2ˣ. Then (3/2)ˣ = 7. Take logarithms and divide by ln(3/2) to get x = ln 7 / ln(3/2).",
    "goal": null,
    "lessons": [
     "im3 6.3"
@@ -14272,6 +14579,7 @@
   {
    "id": "math.us-hs.skill.solve-proportions-with-one-variable-term",
    "title": "Solve proportions with one variable term",
+   "workedExample": "For (x + 4)/13 = 9/3, multiply both sides by 13. Then x + 4 = 39. Subtract 4 to get x = 35.",
    "goal": null,
    "lessons": [
     "im1 2.6"
@@ -14286,6 +14594,7 @@
   {
    "id": "math.us-hs.skill.select-and-interpret-graph-scales",
    "title": "Select and interpret the scale of a graph",
+   "workedExample": "A graph must show a maximum of 235 on ten equal intervals from zero. Use 25 per interval so the axis reaches 250. The seventh mark above zero represents 7 · 25 = 175.",
    "goal": null,
    "lessons": [
     "im1 3.1"
@@ -14301,6 +14610,7 @@
   {
    "id": "math.us-hs.skill.translate-figures-along-a-vector-on-the-coordinate-plane",
    "title": "Translate figures along a vector on the coordinate plane",
+   "workedExample": "Translate a triangle by the vector ⟨−11, 6⟩. For each vertex, subtract 11 from x and add 6 to y. The vertex (4, −9) moves to (−7, −3).",
    "goal": null,
    "lessons": [
     "im1 11.4"
@@ -14316,6 +14626,7 @@
   {
    "id": "math.us-hs.skill.rotate-figures-about-the-origin-on-the-coordinate-plane",
    "title": "Rotate figures about the origin on the coordinate plane",
+   "workedExample": "Rotate 90° counterclockwise about the origin. The rule (x, y) → (−y, x) sends (11, −7) to (7, 11). Apply the same rule to the other vertices.",
    "goal": null,
    "lessons": [
     "im1 11.4"
@@ -14359,6 +14670,7 @@
   {
    "id": "math.us-hs.skill.simplify-square-roots-and-cube-roots-of-numbers",
    "title": "Simplify square roots and cube roots of numbers",
+   "workedExample": "Use a perfect square for √245 = √(49 · 5) = 7√5. Use a perfect cube for ∛250 = ∛(125 · 2) = 5∛2.",
    "goal": null,
    "lessons": [
     "im2 10.5",
@@ -14386,6 +14698,7 @@
   {
    "id": "math.us-hs.skill.subtract-polynomials",
    "title": "Subtract polynomials",
+   "workedExample": "Subtract (3x² − 5x + 11) from (8x² + 4x − 12). Distribute the minus sign across the polynomial you subtract. Then 8x² + 4x − 12 − 3x² + 5x − 11 = 5x² + 9x − 23.",
    "goal": null,
    "lessons": [
     "im2 11.1",
@@ -14406,6 +14719,7 @@
   {
    "id": "math.us-hs.skill.multiply-polynomials-with-three-or-more-terms-or-factors",
    "title": "Multiply polynomials with three or more terms or factors",
+   "workedExample": "To expand (x − 7)(x + 7)(x + 3), multiply the first two factors to get x² − 49. Distribute x² and −49 across the last factor. The result is x³ + 3x² − 49x − 147.",
    "goal": null,
    "lessons": [
     "im2 11.2",
@@ -14454,6 +14768,7 @@
   {
    "id": "math.us-hs.skill.factor-by-grouping-then-a-difference-of-squares",
    "title": "Factor by grouping and then a difference of squares",
+   "workedExample": "Group x³ + 11x² − 9x − 99 as x²(x + 11) − 9(x + 11). Take out x + 11. Then factor x² − 9 to get (x + 11)(x − 3)(x + 3).",
    "goal": null,
    "lessons": [
     "im2 11.7"
@@ -14487,6 +14802,7 @@
   {
    "id": "math.us-hs.skill.solve-quadratic-equations-by-factoring-a-leading-coefficient",
    "title": "Solve quadratic equations by factoring when the leading coefficient is not 1",
+   "workedExample": "For 6x² + 13x − 5 = 0, split 13x into 15x − 2x. Group to get 3x(2x + 5) − (2x + 5) = 0. Thus (3x − 1)(2x + 5) = 0, so x = 1/3 or x = −5/2.",
    "goal": null,
    "lessons": [
     "im2 12.4",
@@ -14544,6 +14860,7 @@
   {
    "id": "math.us-hs.skill.simplify-square-root-property-solutions-with-radicals",
    "title": "Simplify the radicals in square root property solutions",
+   "workedExample": "For (x + 4)² = 242, take both square roots. Since 242 = 121 · 2, x + 4 = ±11√2. Thus x = −4 ± 11√2.",
    "goal": null,
    "lessons": [
     "im2 12.4",
@@ -14583,6 +14900,7 @@
   {
    "id": "math.us-hs.skill.find-compositions-with-a-quadratic-outside-function",
    "title": "Find compositions with a quadratic outside function",
+   "workedExample": "For f(x) = 2x² − 11 and g(x) = x + 4, put x + 4 into f. Then f(g(x)) = 2(x + 4)² − 11 = 2x² + 16x + 21.",
    "goal": null,
    "lessons": [
     "im2 12.9",
@@ -14706,6 +15024,7 @@
   {
    "id": "math.us-hs.skill.graph-cotangent-functions",
    "title": "Graph cotangent functions",
+   "workedExample": "For y = cot x, write cos x/sin x. At 0 and π the denominator is zero. Draw vertical asymptotes there. The branch decreases through (π/4, 1), (π/2, 0) and (3π/4, −1). Repeat every π.",
    "goal": null,
    "lessons": [
     "im3 9.5"
@@ -14720,6 +15039,7 @@
   {
    "id": "math.us-hs.skill.find-a-principal-angle-with-a-calculator",
    "title": "Find a principal angle with a calculator",
+   "workedExample": "For arccos(−0.38), set the calculator to degrees. Enter cos⁻¹(−0.38). The principal value is about 112.3°. It lies between 90° and 180°, where cosine is negative.",
    "goal": null,
    "lessons": [
     "im3 9.7"
@@ -14762,6 +15082,7 @@
   {
    "id": "math.us-hs.skill.isolate-a-variable-and-then-substitute",
    "title": "Isolate a variable and then solve the system by substitution",
+   "workedExample": "For 2x + y = 17 and 3x − 2y = 1, isolate y = 17 − 2x. Substitute to get 3x − 2(17 − 2x) = 1. Then 7x = 35, so x = 5 and y = 7.",
    "goal": null,
    "lessons": [
     "im1 7.2",
@@ -14990,6 +15311,7 @@
   {
    "id": "math.us-hs.skill.use-an-angle-bisector-to-find-angle-measures-with-an-equation",
    "title": "Use an angle bisector to find angle measures with an equation",
+   "workedExample": "A ray bisects an angle. The two parts measure (3x + 7)° and (5x − 19)°. Set the measures equal to get 2x = 26. Then x = 13. Each part measures 46°.",
    "goal": null,
    "lessons": [
     "im1 11.1"
@@ -15051,6 +15373,7 @@
   {
    "id": "math.us-hs.skill.reflect-a-figure-in-the-line-y-equals-x-or-y-equals-negative-x",
    "title": "Reflect a figure in the line y = x or y = −x",
+   "workedExample": "To reflect across y = −x, swap the coordinates and change both signs. The rule (x, y) → (−y, −x) sends (11, −4) to (4, −11).",
    "goal": null,
    "lessons": [
     "im1 13.1"
@@ -15456,6 +15779,7 @@
   {
    "id": "math.us-hs.skill.simplify-products-with-powers-of-i",
    "title": "Simplify products with powers of i",
+   "workedExample": "Reduce powers of i in groups of four. Since i⁴ = 1, i¹⁹ = i³ = −i. Then (3i¹⁹)(5i) = −15i² = 15.",
    "goal": null,
    "lessons": [
     "im3 1.3"
@@ -15929,6 +16253,7 @@
   {
    "id": "math.us-hs.skill.identify-the-congruent-angles-of-an-angle-bisector",
    "title": "Identify the congruent angles of an angle bisector and find their measures",
+   "workedExample": "Ray BD bisects ∠ABC. It makes ∠ABD and ∠DBC congruent. If ∠ABC measures 114°, each part measures 114°/2 = 57°.",
    "goal": null,
    "lessons": [
     "im1 11.1"
