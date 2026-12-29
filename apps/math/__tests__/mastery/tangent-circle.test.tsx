@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { AnswerFields } from "@/components/student/AnswerFields";
 import { objectivesOf } from "@/lib/mastery/graph";
@@ -68,7 +68,12 @@ it.each([0, 1])("labels each unit circle control with its angle in form %i", (fo
     <AnswerFields fields={fields} answers={fields.map(() => "")} change={() => {}} busy={false} />,
   );
   for (const { label, options } of fields) {
-    expect(screen.getByRole(options ? "combobox" : "textbox", { name: label })).toBeRequired();
+    if (label.startsWith("As θ approaches")) {
+      const group = screen.getByRole("group", { name: label });
+      for (const name of options!)
+        expect(within(group).getByRole("radio", { name })).toBeRequired();
+    } else
+      expect(screen.getByRole(options ? "combobox" : "textbox", { name: label })).toBeRequired();
   }
 });
 

@@ -701,8 +701,9 @@ it("offers a direct IM3 reference angle check and keeps the exact magnitude sepa
   expect(screen.getByText(/322°/)).toBeVisible();
   const retry = within(container.querySelector<HTMLElement>("#retry-1005-840")!);
   expect(retry.getByText(/tan\(−5π\/6\)/)).toBeVisible();
+  const quadrant = retry.getByRole("group", { name: "Positive coterminal angle and quadrant" });
+  expect(within(quadrant).getByRole("radio", { name: "7π/6 in quadrant III" })).toBeEnabled();
   for (const name of [
-    "Positive coterminal angle and quadrant",
     "Reference angle in radians",
     "Magnitude of the tangent",
     "Sign of the tangent",
@@ -740,9 +741,15 @@ it.each([
     } else {
       expect(retry.queryByRole("link", { name: /earlier step/ })).toBeNull();
       fireEvent.click(retry.getByRole("button", { name: "Correct the marked answer" }));
-      const fields = retry.getAllByRole("combobox");
-      expect(fields[index]).toHaveFocus();
-      expect(fields[1]).toHaveValue("π/6");
+      const marked =
+        index === 0
+          ? retry.getByRole("radio", { name: answers[index], checked: true })
+          : retry.getByLabelText(index === 2 ? "Magnitude of the tangent" : "Sign of the tangent");
+      expect(marked).toHaveFocus();
+      expect(retry.getByLabelText("Reference angle in radians")).toHaveValue("π/6");
+      fireEvent.click(retry.getByRole("button", { name: "Try this question again" }));
+      expect(retry.queryByRole("radio", { checked: true })).toBeNull();
+      expect(retry.getAllByRole("radio")[0]).toHaveFocus();
     }
   },
 );
@@ -1033,7 +1040,7 @@ it.each([
         {
           pair,
           stage: "retry",
-          answers: fields.map(() => "0"),
+          answers: fields.map(({ options }) => options?.[0] ?? "0"),
           correct: fields.map((_, i) => i !== miss),
         },
       ],
@@ -1047,7 +1054,12 @@ it.each([
     );
     expect(link).toHaveTextContent(links.find((r) => r.from + "-" + r.to === expected)!.title);
     fireEvent.click(section.getByRole("button", { name: "Correct the marked answer" }));
-    expect(section.getByLabelText(fields[miss].label)).toHaveFocus();
+    const { label } = fields[miss];
+    const group = section.queryByRole("group", { name: label });
+    const marked = group
+      ? within(group).getByRole("radio", { checked: true })
+      : section.getByLabelText(label);
+    expect(marked).toHaveFocus();
   },
 );
 
