@@ -29,6 +29,7 @@
    *Link: [./tracks/mastery-advantage-foundation_20261228/](./tracks/mastery-advantage-foundation_20261228/)*
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   All 88 test and retake forms and 88 teacher keys passed the local print checks. The [written assessments](./tracks/graph-node-practice-program_20260907/plan.md#change-of-28-december-2026) now specify the required work. The update test covered 571 original sections. All 1,910 affected tests passed.
    Teacher sign-in details now receive focus and exit protection together. The 528 teacher tests and the separate Chrome check passed.
    IM3 8.3 now restores the result of an incorrect answer after a reload. The student can try again or finish the phase.
    In signed-in Chrome the IM3 8.3 quiz retained a selection after a failed save, rejected the wrong account and saved the retry.
