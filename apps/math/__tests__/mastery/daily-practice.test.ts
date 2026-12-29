@@ -1,6 +1,7 @@
 // @vitest-environment node
 /** Daily Practice through the real server functions, for a class that starts in the middle of a course. */
 import { afterAll, describe, expect, it, vi } from "vitest";
+import type { ObjectiveRow } from "@/components/courses/ObjectiveStates";
 import checkpointSkills from "@/curriculum/checkpoint-skills.json";
 import { INDEPENDENT_MODULES } from "@/lib/courses/independent";
 import { currentSkillId, getSkill, isTaughtBy } from "@/lib/mastery/graph";
@@ -37,6 +38,134 @@ async function school(courseKey: Course, lesson: string) {
   return { w, scope, next, answer };
 }
 const rows = (w: World) => w.rows.skill_answers ?? [];
+
+async function sharedObjective(w: World, courseKey: Course, goal: string) {
+  const args = { studentId: w.students.Ana, courseKey, now: Date.now() };
+  const student: ObjectiveRow[] = await w.run("mastery:getObjectives", args);
+  const teacher = await w.run("teacher:getTeacherStudentDetail", {
+    ...args,
+    userId: w.teacher,
+    classId: w.classes[courseKey],
+  });
+  const parent = await w.run("parent/visualization:projectParentVisualizationQuery", {
+    studentId: args.studentId,
+    parentProfileId: w.parent,
+  });
+  expect(teacher.objectives).toEqual(student);
+  expect(
+    parent.find((row: { courseKey: string }) => row.courseKey === courseKey).objectives,
+  ).toEqual(student);
+  return student.find((row) => row.name.startsWith(goal))!;
+}
+
+it.each([
+  ["precalc", "3.2", "3.2.A", "Evaluate tangent from terminal ray coordinates"],
+  ["im2", "11.1", "Add polynomials", "Add polynomials by combining like terms"],
+] as const)(
+  "counts a proven prerequisite and still finishes repair in %s Lesson %s",
+  async (courseKey, lesson, goal, title) => {
+    const { w, next, answer } = await school(courseKey, lesson);
+    const report = () => sharedObjective(w, courseKey, goal);
+    const status = (row: ObjectiveRow) =>
+      row
+        .skills!.flatMap((skill) => skill.prerequisites?.flat() ?? [])
+        .find((item) => item.title === title)?.state;
+    for (const day of [0, 1, 2, 4, 5]) {
+      for (let i = 0; i < 20; i++) {
+        at(day, i);
+        if (!(await next())) break;
+        await answer(true);
+      }
+    }
+    expect((await report()).state).toBe("mastered");
+    let minute = 0;
+    const nextOnSkill = async () => {
+      while (minute < 20) {
+        at(60, minute++);
+        const item = await next();
+        if (!item || item.title === title) return item;
+        await answer(true);
+      }
+    };
+    expect(await nextOnSkill()).toMatchObject({ title, reason: "review" });
+    await answer(false);
+    expect(status(await report())).toBe("not met");
+    const first = await nextOnSkill();
+    expect(first.title).toBe(title);
+    await answer(true);
+    const recovered = await report();
+    expect(recovered.state).toBe("mastered");
+    expect.soft(status(recovered)).toBe("met");
+    if (courseKey === "precalc") {
+      // IM3 uses the tangent skill. Only AP 3.2.A requires it for proficiency.
+      await w.lesson("im3", "9.2");
+      const earlier = await sharedObjective(w, "im3", "9d.");
+      expect(earlier.results).toBe(0);
+      expect.soft(status(earlier)).toBe("met");
+    }
+    const second = await nextOnSkill();
+    expect(second).toMatchObject({ title, reason: "repair" });
+    expect(second.form).not.toBe(first.form);
+  },
+);
+
+it.each([
+  ["im3", "6.3", "6f.", "Evaluate functions at numerical inputs"],
+  ["precalc", "3.8", "3.8.A", "Find exact trigonometric values at special angles"],
+] as const)(
+  "reports direct prerequisite evidence separately in %s Lesson %s",
+  async (courseKey, lesson, goal, earlier) => {
+    const { w, next, answer } = await school(courseKey, lesson);
+    const report = () => sharedObjective(w, courseKey, goal);
+    const status = (row: ObjectiveRow) =>
+      row.skills![0].prerequisites?.flat().find((item) => item.title === earlier)?.state;
+    const initial = await report();
+    expect(initial.provisionalLinks).toBe(true);
+    expect(status(initial)).toBe("not known");
+    const target = initial.skills![0].title;
+    let missed = false;
+    const states = [];
+    for (let i = 0; i < 36; i++) {
+      at(Math.floor(i / 10), i % 10);
+      const item = await next();
+      if (!item) continue;
+      if (item.title === target) {
+        if (missed) {
+          expect(item.reason).toBe("return");
+          expect(states).toEqual(["not met", "not known", "met"]);
+          return;
+        }
+        await answer(false);
+        missed = true;
+      } else if (missed && item.title === earlier) {
+        await answer(item.reason === "repair");
+        const current = await report();
+        expect(current).toMatchObject({ results: 1, state: "not enough evidence" });
+        states.push(status(current));
+      } else {
+        await answer(true);
+      }
+    }
+    throw new Error("The student did not return to the target skill");
+  },
+);
+
+it("keeps alternative prerequisite methods together in IM1 Lesson 8.5", async () => {
+  const { w, scope } = await school("im1", "8.5");
+  const report: ObjectiveRow[] = await w.run("mastery:getObjectives", {
+    ...scope("Ana"),
+    now: Date.now(),
+  });
+  const row = report.find((item) => item.name === "Generate geometric sequence terms")!;
+  const target = row.skills!.find((skill) => skill.title.startsWith("Determine an initial term"))!;
+  expect(target.prerequisites?.map((group) => group.map((item) => item.title))).toEqual([
+    ["Write an exponential function from two points"],
+    [
+      "Extend a geometric sequence forward or backward using its common ratio",
+      "Evaluate a specified term of a geometric sequence with an explicit formula",
+    ],
+  ]);
+});
 
 describe.each([
   ["im3", "6.1"],
@@ -253,14 +382,23 @@ describe("saved answers", () => {
   it("shows the teacher the skills that need help and the reviews that are due", async () => {
     const { w, scope, answer } = await school("im3", "6.1");
     const practice = (now = Date.now()) => w.run("mastery:getPractice", { ...scope("Ana"), now });
-    const objectives = await w.run("mastery:getObjectives", { ...scope("Ana"), now: Date.now() });
+    const objectives: ObjectiveRow[] = await w.run("mastery:getObjectives", {
+      ...scope("Ana"),
+      now: Date.now(),
+    });
     expect(await practice()).toEqual({
       today: 0,
       lastAt: null,
       reviews: 0,
       help: [],
       usedUp: [],
-      objectives,
+      objectives: objectives.map(({ name, lessons, state, results, needed }) => ({
+        name,
+        lessons,
+        state,
+        results,
+        needed,
+      })),
     });
     for (let i = 0; i < 24; i++) {
       at(0, i);

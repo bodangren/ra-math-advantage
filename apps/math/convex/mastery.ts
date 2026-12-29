@@ -1,13 +1,15 @@
 import { v } from "convex/values";
 import type { Id } from "./_generated/dataModel";
 import { internalQuery, type QueryCtx } from "./_generated/server";
-import { isCourseKey } from "../lib/courses/registry";
+import { COURSES, isCourseKey } from "../lib/courses/registry";
 import {
+  courseNames,
   currentSkillId,
   getSkill,
   isTaughtBy,
   objectivesOf,
   prerequisitesOf,
+  provisionalLinks,
   skillsOfLesson,
   type CourseKey,
 } from "../lib/mastery/graph";
@@ -235,10 +237,10 @@ export async function nextFor(
     );
     const left = Math.max(missing, o.needed - o.results);
     for (const [i, id] of o.skillIds.entries()) {
-      // This skill has its evidence. The objective waits for another skill, possibly of a later lesson.
+      // Required answers on the remaining skills will fill the objective minimum.
       const isComplete =
         (o.state === "not enough evidence" || o.state === "not measured") &&
-        o.results >= o.needed &&
+        o.results + missing >= o.needed &&
         own[i].length >= RESULTS_FOR_EACH_SKILL &&
         own[i].at(-1)!.correct;
       if (!isComplete) needed.set(id, Math.min(needed.get(id) ?? Infinity, left));
@@ -251,6 +253,7 @@ export async function nextFor(
     targets,
     needed,
     prerequisitesOf,
+    proven: (id) => hasProvenObjective(id, courseKey, objectives, results, now),
     hasNew: (id) => newForm(id) !== undefined,
     // A reported objective can have skills of a lesson that is not assigned now.
     canReview: (id) => measured.has(id) || isTaughtBy(courseKey, lessons, id),
@@ -306,9 +309,11 @@ function reportsFor(
   lessons: readonly string[],
   results: readonly Result[],
   now: number,
+  requiredSkill?: string,
 ) {
   const answered = Map.groupBy(results, (result) => result.skillId);
   return objectivesOf(courseKey)
+    .filter(({ skills }) => !requiredSkill || skills.some(({ id }) => id === requiredSkill))
     .map(({ name, skills, lessons: taught }) => {
       const skillIds = skills.map((skill) => skill.id);
       const report = objectiveState(
@@ -327,22 +332,55 @@ function reportsFor(
     );
 }
 
+// After a miss and one correction, an objective in another course can establish readiness.
+// The second repair question is still due. It uses the answer history alone.
+function hasProvenObjective(
+  id: string,
+  course: CourseKey,
+  reports: ReturnType<typeof reportsFor>,
+  history: readonly Result[],
+  now: number,
+) {
+  if (reports.some((o) => o.skillIds.includes(id) && PROVEN.has(o.state))) return true;
+  const skill = getSkill(id);
+  return COURSES.some(
+    ({ courseKey }) =>
+      courseKey !== course &&
+      skill?.objectives.some(([, place]) => place.startsWith(courseNames[courseKey] + " ")) &&
+      reportsFor(courseKey, [], history, now, id).some((o) => PROVEN.has(o.state)),
+  );
+}
+
 /** Explain the evidence for each objective without exposing answers or internal IDs. */
-function publicReports(reports: ReturnType<typeof reportsFor>, history: readonly Result[]) {
+function publicReports(
+  course: CourseKey,
+  reports: ReturnType<typeof reportsFor>,
+  history: readonly Result[],
+  now: number,
+) {
   const bySkill = Map.groupBy(freshResults(history), (result) => result.skillId);
+  const proven = (id: string) => hasProvenObjective(id, course, reports, history, now);
   return reports.map(({ name, lessons, state, results, needed, lastAt, skillIds }) => ({
     name,
     lessons,
     state,
     results,
     needed,
+    provisionalLinks,
     skills: skillIds.map((id) => {
       const answers = bySkill.get(id) ?? [];
       const last = answers.at(-1);
+      const steps = Map.groupBy(prerequisitesOf(id), (item) => item.group ?? item.id);
       return {
         title: getSkill(id)!.title,
         results: answers.length,
         ...(last && { lastCorrect: last.correct }),
+        prerequisites: [...steps.values()].map((methods) =>
+          methods.map(({ id: source }) => ({
+            title: getSkill(source)!.title,
+            state: skillState(bySkill.get(source) ?? [], proven),
+          })),
+        ),
       };
     }),
     ...(lastAt && { lastAt }),
@@ -361,7 +399,7 @@ export async function objectiveReports(
     classLessons(ctx, studentId, courseKey),
     studentResults(ctx, studentId),
   ]);
-  return publicReports(reportsFor(courseKey, lessons, results, now), results);
+  return publicReports(courseKey, reportsFor(courseKey, lessons, results, now), results, now);
 }
 
 export const getObjectives = internalQuery({
@@ -375,6 +413,7 @@ export async function masteryReport(
   studentId: Id<"profiles">,
   courseKey: string,
   now: number,
+  view: "student" | "class" = "student",
 ) {
   if (!isCourseKey(courseKey)) return null;
   const [lessons, { results, newForm }, today] = await Promise.all([
@@ -418,13 +457,24 @@ export async function masteryReport(
       recorded: paperResults(results, id),
     })),
   };
-  return { objectives: publicReports(reports, results), practice };
+  // The class view groups students by objective state. Only individual reports need skill details.
+  const objectives =
+    view === "class"
+      ? reports.map(({ name, lessons, state, results, needed }) => ({
+          name,
+          lessons,
+          state,
+          results,
+          needed,
+        }))
+      : publicReports(courseKey, reports, results, now);
+  return { objectives, practice };
 }
 
 export const getPractice = internalQuery({
   args: scope,
   handler: async (ctx, { studentId, courseKey, now }) => {
-    const report = await masteryReport(ctx, studentId, courseKey, now);
+    const report = await masteryReport(ctx, studentId, courseKey, now, "class");
     return report && { ...report.practice, objectives: report.objectives };
   },
 });

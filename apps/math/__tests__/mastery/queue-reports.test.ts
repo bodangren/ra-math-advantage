@@ -99,7 +99,8 @@ it("shows the missing midpoint skill to the student, teacher and parent in IM2 L
   const now = Date.now();
   const student = await w.run("mastery:getObjectives", { ...scope, now });
   const classReport = await w.run("mastery:getPractice", { ...scope, now });
-  expect(classReport.objectives).toEqual(student);
+  expect(student).toMatchObject(classReport.objectives);
+  expect(classReport.objectives[0]).not.toHaveProperty("skills");
   const teacher = await w.run("teacher:getTeacherStudentDetail", {
     ...scope,
     userId: w.teacher,
@@ -116,10 +117,14 @@ it("shows the missing midpoint skill to the student, teacher and parent in IM2 L
   );
   const objective = student.find((row: Objective) => row.lessons.includes("4.3"));
   expect(objective).toMatchObject({ state: "not enough evidence", results: 12 });
-  expect(objective.skills).toEqual([
+  expect(objective.skills).toMatchObject([
     { title: getSkill(midpoint)!.title, results: 0 },
     { title: getSkill(distance)!.title, results: 12, lastCorrect: true },
   ]);
+  expect(objective.skills[0].prerequisites.flat()).toContainEqual({
+    title: getSkill(distance)!.title,
+    state: "met",
+  });
 });
 const stateOf = (rows: Objective[], lesson: string) =>
   rows
