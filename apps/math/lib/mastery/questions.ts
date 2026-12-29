@@ -15,6 +15,10 @@ const inLessons: Record<string, number[]> = repeated;
 /** A lesson or an AP check has the same problem. Daily Practice does not select this form. */
 export const isInLessons = (skillId: string, form: number) => !!inLessons[skillId]?.includes(form);
 
-const chance: Record<string, number> = chances;
-/** The chance of a correct guess: a number has almost none, a choice has 1 of n for each field. */
-export const guessChance = (skillId: string) => chance[skillId] ?? 0;
+// Each list repeats in form order. A typed answer gives a guess chance of zero.
+// For a question with choices only, multiply 1 / number of choices for each field.
+const chancesBySkill: Record<string, number[]> = chances;
+export function guessChance(skillId: string, form = 0) {
+  const cycle = chancesBySkill[skillId];
+  return cycle ? cycle[form % cycle.length] : 0;
+}

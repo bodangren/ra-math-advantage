@@ -25,6 +25,21 @@ type Submission = {
 const exercises: Record<string, string | null> = { ...credit.assigned, ...exerciseSkills };
 export const im3ExerciseSkill = (key: string) => getSkill(exercises[key] ?? "");
 
+// Count the possible answers only when every field is a choice. The tests check these
+// counts against the questions so that reports do not need to load or generate them.
+const exerciseChoices: Record<string, number> = {
+  "5.5-3": 3 * 3,
+  "8.1-1": 3 * 3 * 5 * 3,
+  "8.1-2": 3 * 3 * 5 * 4 * 3,
+  "8.1-4": 3 ** 5,
+  "8.1-8": 3 * 3 * 5 * 4 * 3,
+  "8.1-9": 3 * 3 * 5 * 4 * 3,
+  "8.1-12": 3 ** 5,
+  "8.1-13": 3 ** 5,
+  "8.4-1": 3 * 2 * 3,
+};
+const guess = (choices?: number) => (choices ? { guessChance: 1 / choices } : {});
+
 const checkpoints: Record<string, Record<string, string | null>> = checkpointSkills;
 const format =
   /^math\.(im[123])\.lesson\.(\d+)\.(\d+)\.(?:(checkpoint)|(?:example-(\d+)\.)?independent)$/;
@@ -56,14 +71,20 @@ export function lessonResults(stableActivityId: string | undefined, row: Submiss
   if (!match || row.attemptOrdinal !== 1 || row.score === undefined || !row.maxScore) return [];
   const [, course, unit, lesson, checkpoint, example] = match;
   const slug = `module-${unit}-lesson-${lesson}`;
+  const exercise = `${unit}.${lesson}-${example}`;
   const { parts } = row.submissionData;
-  const answers: { skill?: string | null; id: string; correct: boolean; parts: Part[] }[] =
+  const answers: {
+    skill?: string | null;
+    id: string;
+    correct: boolean;
+    parts: Part[];
+    choices?: number;
+  }[] =
     example || checkpoint
       ? [
           {
-            skill: checkpoint
-              ? checkpoints[course]?.[slug]
-              : im3ExerciseSkill(`${unit}.${lesson}-${example}`)?.id,
+            skill: checkpoint ? checkpoints[course]?.[slug] : im3ExerciseSkill(exercise)?.id,
+            choices: example ? exerciseChoices[exercise] : undefined,
             id: "all",
             correct: row.score === row.maxScore,
             parts,
@@ -79,6 +100,7 @@ export function lessonResults(stableActivityId: string | undefined, row: Submiss
                     {
                       skill: lessonSkillId(question.skill),
                       id: question.id,
+                      choices: question.options?.length,
                       correct: part.isCorrect === true,
                       parts: [part],
                     },
@@ -86,12 +108,13 @@ export function lessonResults(stableActivityId: string | undefined, row: Submiss
                 : [];
             },
           );
-  return answers.flatMap(({ skill, id, correct, parts: own }) =>
+  return answers.flatMap(({ skill, id, correct, parts: own, choices }) =>
     skill && getSkill(skill) && !own.some((part) => part.hintsUsed || part.revealStepsSeen)
       ? [
           {
             skillId: currentSkillId(skill),
             question: repeatedQuestions[`${stableActivityId}.${id}`] ?? `${stableActivityId}.${id}`,
+            ...guess(choices),
             correct,
             at: row.submittedAt,
           },
@@ -105,6 +128,11 @@ export function lessonResults(stableActivityId: string | undefined, row: Submiss
  * skill of its own name. A set with null, or one form of a set with null, proves no skill.
  */
 const practiceSets: Record<string, string | null> = practiceSetSkills;
+const setChoices: Record<string, number> = {
+  "math.us-hs.skill.classify-sampling-methods-and-identify-bias-in-samples-and-s": 3 * 3 * 2,
+  "math.us-hs.skill.plan-a-sample-survey-with-unbiased-questions": 3 ** 4,
+  "math.us-hs.skill.classify-a-random-variable": 3 * 2 * 2,
+};
 
 /** What one answer of the older IM3 skill practice proves. */
 export function practiceSetResult(row: {
@@ -122,6 +150,7 @@ export function practiceSetResult(row: {
           skillId,
           // Two sets can prove one skill, so the question keeps the name of its set.
           question: skill ? `im3-skill.${row.id}.${row.form}` : `im3-skill.${row.form}`,
+          ...guess(setChoices[row.id]),
           correct: row.correct.every(Boolean),
           at: row.submittedAt,
         },
@@ -130,6 +159,13 @@ export function practiceSetResult(row: {
 }
 
 const checks = new Map(transferSkills.map((check) => [`${check.nodeId}.transfer.v1`, check]));
+const checkChoices: Record<number, number> = {
+  853: 3 ** 4,
+  856: 7 ** 3,
+  878: 7 ** 3,
+  913: 3 * 4 * 6 ** 3,
+  942: 4 ** 3 * 2,
+};
 /**
  * The parts of an AP check that prove another skill than the check. These parts must prove that skill
  * also if all the other answers are wrong. A part with null proves none: one entry of a matrix does
@@ -219,6 +255,7 @@ export function checkResults(stableActivityId: string | undefined, row: Submissi
               earlierMatrix && parts[0].partId === "det" ? `original${seed % 2}` : seed,
               ...parts.map((part) => part.partId),
             ].join("."),
+            ...guess(checkChoices[check.row]),
             correct: row.score === row.maxScore || parts.every((part) => part.isCorrect === true),
             at: row.submittedAt,
           },

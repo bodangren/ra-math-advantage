@@ -1,6 +1,7 @@
 import {
   computePracticeVariantEvidence,
   createCard,
+  PROFICIENCY_EVIDENCE_HALF_LIFE,
   PROFICIENCY_EVIDENCE_POLICY_VERSION,
   scheduleReview,
   stabilityToRetention,
@@ -20,6 +21,8 @@ export type Result = {
   check?: string;
   version?: number;
   paperTask?: "first" | "second";
+  /** Probability of a correct guess. A free response has zero chance. */
+  guessChance?: number;
   correct: boolean;
   at: number;
 };
@@ -104,7 +107,6 @@ export function objectiveState(
   skills: readonly string[],
   measurable: ReadonlySet<string>,
   all: readonly Result[],
-  guessFloor: number,
   now: number,
   apCode?: string,
 ): ObjectiveReport {
@@ -117,6 +119,7 @@ export function objectiveState(
     ? [...Map.groupBy(answers, (item) => item.check ?? item).values()].map((parts) => ({
         ...parts[0],
         correct: parts.every((part) => part.correct),
+        guessChance: parts.reduce((chance, part) => chance * (part.guessChance ?? 0), 1),
       }))
     : answers;
   const report = (state: ObjectiveState): ObjectiveReport => ({
@@ -156,11 +159,23 @@ export function objectiveState(
         nextTask: { code: apCode, second: !second.at(-1)!.correct },
       };
   }
+  // Section 18.2 uses the same recency weights for guessing and correctness.
+  let guesses = 0;
+  let weights = 0;
+  for (const [index, answer] of fresh.entries()) {
+    const weight = 0.5 ** ((fresh.length - 1 - index) / PROFICIENCY_EVIDENCE_HALF_LIFE);
+    guesses += weight * (answer.guessChance ?? 0);
+    weights += weight;
+  }
   const { retentionStrength } = computePracticeVariantEvidence({
     policyVersion: PROFICIENCY_EVIDENCE_POLICY_VERSION,
     variantKey: "objective",
     practiceCoverage: 1,
-    guessFloor: { policyVersion: "objective-evidence", answerFormat: "mixed", value: guessFloor },
+    guessFloor: {
+      policyVersion: "objective-evidence",
+      answerFormat: "mixed",
+      value: guesses / weights,
+    },
     attempts: fresh.map((result, sequence) => ({
       attemptId: String(sequence),
       sequence,

@@ -131,9 +131,7 @@ describe("the parts of an AP check", () => {
       [inverse, 24],
       [determinant, 14],
     ] as const) {
-      expect(objectiveState([skill], new Set([skill]), [...old, ...next], 0, 24).results).toBe(
-        count,
-      );
+      expect(objectiveState([skill], new Set([skill]), [...old, ...next], 24).results).toBe(count);
     }
     expect(freshResults([...cycle.flatMap((n) => attempt(938, n)), ...next])).toHaveLength(24);
   });
@@ -165,7 +163,7 @@ describe("the parts of an AP check", () => {
     const first = attempt(row, 1);
     const ids = first.map((item) => item.skillId);
     expect(ids).toHaveLength(2);
-    const report = (results: typeof first) => objectiveState(ids, new Set(ids), results, 0, 1);
+    const report = (results: typeof first) => objectiveState(ids, new Set(ids), results, 1);
     const all = Array.from({ length: 12 }, (_, i) => attempt(row, i + 1)).flat();
     expect(report(all.slice(0, 22))).toMatchObject({ results: 11, state: "not enough evidence" });
     expect(report([...all, ...attempt(row, 13)])).toMatchObject({
@@ -320,14 +318,15 @@ it("has one to six skills for each objective of the four courses", () => {
   expect(counts).toEqual([145, 123, 105, 90]);
 });
 
-it("states the facts about the questions correctly", () => {
+it("checks the guess chance of every Daily Practice form", { timeout: 60_000 }, () => {
   const ids = bank.skillsWithQuestions();
   for (const id of ids) {
     expect(formsOf(id), id).toBe(bank.formsOf(id));
-    const chance = bank
-      .publicQuestion(id, 0)!
-      .fields.reduce((p, { options }) => p * (options ? 1 / options.length : 0), 1);
-    expect(guessChance(id), id).toBeCloseTo(chance, 4);
+    for (let form = 0; form < formsOf(id); form++) {
+      const { fields } = bank.publicQuestion(id, form)!;
+      const chance = fields.reduce((p, { options }) => (options ? p / options.length : 0), 1);
+      expect(guessChance(id, form), `${id} form ${form}`).toBeCloseTo(chance, 12);
+    }
   }
   // Each skill of the graph has questions.
   expect(new Set(skillLinks.skills.map((skill) => skill.id))).toEqual(new Set(ids));

@@ -182,6 +182,7 @@ async function studentHistory(ctx: QueryCtx, studentId: Id<"profiles">) {
       question: version === 0 ? `paper.${form}` : `daily.${form}`,
       version,
       ...(paperTask && { paperTask }),
+      guessChance: version === 0 ? 0 : guessChance(id, form),
       correct: correct.every(Boolean),
       at: submittedAt,
     });
@@ -398,9 +399,6 @@ function usedUp(
 
 export const scope = { studentId: v.id("profiles"), courseKey: v.string(), now: v.number() };
 
-const guessFloor = (skillIds: readonly string[]) =>
-  skillIds.reduce((sum, id) => sum + guessChance(id), 0) / (skillIds.length || 1);
-
 const PROVEN = new Set<string>(["proficient", "mastered", "review due"]);
 
 /**
@@ -423,7 +421,6 @@ function reportsFor(
         skillIds,
         new Set(skillIds),
         skillIds.flatMap((id) => answered.get(id) ?? []),
-        guessFloor(skillIds),
         now,
         courseKey === "precalc" ? name.split(" ")[0] : undefined,
       );

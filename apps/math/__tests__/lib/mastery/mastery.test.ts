@@ -14,7 +14,7 @@ const answers = (skillId: string, marks: string, day: (i: number) => number = ()
     at: start + day(form) * DAY + form * 60_000,
   }));
 const state = (results: Result[], now = start + DAY / 4, skills = ["a"]) =>
-  objectiveState(skills, new Set(["a", "b"]), results, 0, now).state;
+  objectiveState(skills, new Set(["a", "b"]), results, now).state;
 
 describe("objective states", () => {
   it.each([
@@ -27,6 +27,22 @@ describe("objective states", () => {
     ["111111111110", "not yet proficient"],
   ])("answers %s on one day give %s", (marks, expected) => {
     expect(state(answers("a", marks))).toBe(expected);
+  });
+
+  it("weights recent choice questions more than earlier ones", () => {
+    const results = answers("a", "011111111111");
+    const choices = (first: number) =>
+      results.map((r, i) => (i >= first && i < first + 6 ? { ...r, guessChance: 1 / 5 } : r));
+    expect(state(choices(0))).toBe("proficient");
+    expect(state(choices(6))).toBe("not yet proficient");
+  });
+
+  it("counts the chance of answering both parts of a check correctly", () => {
+    const parts = ["a", "b"].flatMap((skill) =>
+      answers(skill, "011111111111").map((r) => ({ ...r, check: r.question, guessChance: 1 / 4 })),
+    );
+    expect(state(parts, start + DAY / 4, ["a", "b"])).toBe("proficient");
+    expect(state(parts)).toBe("not yet proficient");
   });
 
   it("gives mastered only with a success on a later day", () => {
@@ -272,7 +288,6 @@ describe("next question", () => {
         skills,
         new Set(skills),
         s.results,
-        0,
         start + day * DAY + DAY / 4,
       );
       expect(report.results).toBe(6 * (day + 1));
