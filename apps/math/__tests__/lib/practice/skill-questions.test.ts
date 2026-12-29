@@ -33,6 +33,32 @@ it.each(skillsWithQuestions())("%s has different questions that accept their own
   expect(seen.size).toBe(forms);
 });
 
+it("specifies the angle correspondence when either acute angle measures 45°", () => {
+  const id = "math.us-hs.skill.write-similarity-statements-for-the-altitude-to-the-hypotenuse";
+  const isosceles = [];
+  for (let form = 0; form < formsOf(id); form++) {
+    const { prompt, fields } = publicQuestion(id, form)!;
+    if (!prompt.includes("45°")) continue;
+    isosceles.push(form);
+    expect(prompt).toContain("match the shared acute angle to itself");
+    const [, a, b, c, d] = prompt.match(
+      /Triangle (\w)(\w)(\w) has a right angle at \w\. (\w) is the foot/,
+    )!;
+    const large = `△${a}${b}${c} ~ △`;
+    for (const left of fields[2].options!) {
+      for (const right of fields[3].options!) {
+        expect(checkQuestion(id, form, ["45", "45", left, right])?.correct).toEqual([
+          true,
+          true,
+          left === large + a + c + d,
+          right === large + c + b + d,
+        ]);
+      }
+    }
+  }
+  expect(isosceles).toEqual([31, 50]);
+});
+
 it("accepts a comma for thousands, but not another comma", () => {
   expect(checkFields([["n", 12500]], ["12,500"])).toEqual([true]);
   expect(checkFields([["n", 12500]], ["-12,500"])).toEqual([false]);

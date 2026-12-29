@@ -1695,7 +1695,7 @@ const geometricMean = rotate(
     const second = [`${R}${Q}${S}`, `${Q}${R}${S}`, `${S}${Q}${R}`, `${R}${S}${Q}`];
     const say = (u: string) => `△${P}${Q}${R} ~ △${u}`;
     return q(
-      `Triangle ${P}${Q}${R} has a right angle at ${R}. ${S} is the foot of the altitude from ${R} to hypotenuse ${P}${Q}. ∠${P} measures ${t}°. Compare the three right triangles.`,
+      `Triangle ${P}${Q}${R} has a right angle at ${R}. ${S} is the foot of the altitude from ${R} to hypotenuse ${P}${Q}. ∠${P} measures ${t}°. Compare the three right triangles.${t === 45 ? " In each statement, match the shared acute angle to itself." : ""}`,
       [
         [`Measure of ∠${P}${R}${S} (degrees)`, 90 - t],
         [`Measure of ∠${Q}${R}${S} (degrees)`, t],
