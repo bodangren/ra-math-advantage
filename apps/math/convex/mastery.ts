@@ -12,7 +12,13 @@ import {
   type CourseKey,
 } from "../lib/mastery/graph";
 import { nextSkill } from "../lib/mastery/next";
-import { objectiveState, skillState, type Result } from "../lib/mastery/state";
+import {
+  isDifficult,
+  objectiveState,
+  skillMemory,
+  skillState,
+  type Result,
+} from "../lib/mastery/state";
 import {
   checkQuestion,
   formsOf,
@@ -298,4 +304,29 @@ export async function objectiveReports(
 export const getObjectives = internalQuery({
   args: scope,
   handler: (ctx, { studentId, courseKey, now }) => objectiveReports(ctx, studentId, courseKey, now),
+});
+
+/** Daily Practice of one student for the teacher. It uses the same answers as the next question. */
+export const getPractice = internalQuery({
+  args: scope,
+  handler: async (ctx, { studentId, courseKey, now }) => {
+    if (!isCourseKey(courseKey)) return null;
+    const [lessons, results, today] = await Promise.all([
+      classLessons(ctx, studentId, courseKey),
+      studentResults(ctx, studentId),
+      answersToday(ctx, studentId, courseKey, now),
+    ]);
+    const skills = [...Map.groupBy(results, (result) => result.skillId)].filter(([id]) =>
+      isTaughtBy(courseKey, lessons, id),
+    );
+    return {
+      today: today.length,
+      lastAt: results.length ? Math.max(...results.map((result) => result.at)) : null,
+      reviews: skills.filter(([, own]) => skillMemory(own, now)!.due <= now).length,
+      // The student had several misses on different questions, or has no new question.
+      help: skills
+        .filter(([id, own]) => isDifficult(own) || own.length >= formsOf(id))
+        .map(([id]) => getSkill(id)!.title),
+    };
+  },
 });

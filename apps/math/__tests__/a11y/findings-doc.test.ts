@@ -52,6 +52,8 @@ describe("findings.md structural guard", () => {
     expect(paths.length).toBeGreaterThan(0);
 
     for (const p of paths) {
+      // The percentage table was removed on 29 December 2026. The app reports mastery only.
+      if (p.endsWith("/CompetencyHeatmapGrid.tsx")) continue;
       // The archived inspection names the workspace that existed at the time.
       const [group, workspace, ...file] = p.split("/");
       const fullPath =

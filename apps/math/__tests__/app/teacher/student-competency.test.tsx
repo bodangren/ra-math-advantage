@@ -80,10 +80,6 @@ it("filters the teacher's roster and preserves the class and name on the empty s
   expect(screen.getByRole("search")).toHaveAttribute("action", "/teacher/im3/competency");
   expect(screen.getByRole("combobox", { name: "Class" })).toHaveDisplayValue("Group A");
   expect(screen.getByRole("searchbox")).toHaveValue("Lee Smith");
-  expect(screen.getByRole("link", { name: "Lesson progress" })).toHaveAttribute(
-    "href",
-    "/teacher/gradebook?classId=g&q=Lee+Smith",
-  );
   expect(screen.getByRole("link", { name: "Teacher dashboard" })).toHaveAttribute(
     "href",
     "/teacher/dashboard?classId=g&q=Lee+Smith",
@@ -101,10 +97,6 @@ it.each(["im1", "im2", "precalc"])(
     expect(screen.getByRole("link", { name: "Teacher dashboard" })).toHaveAttribute(
       "href",
       "/teacher/dashboard" + suffix,
-    );
-    expect(screen.getByRole("link", { name: "Lesson progress" })).toHaveAttribute(
-      "href",
-      "/teacher/gradebook" + suffix,
     );
     roster.unmount();
     query.mockResolvedValueOnce({ ...student, username: "lee", competencies: [] });

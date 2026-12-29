@@ -1,7 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { GradebookGrid } from "@/components/teacher/gradebook/GradebookGrid";
-import { CompetencyHeatmapGrid } from "@/components/teacher/CompetencyHeatmapGrid";
 import type { GradebookRow, GradebookLesson } from "@math-platform/teacher-reporting-core";
 import type {
   CompetencyHeatmapRow,
@@ -81,18 +80,5 @@ describe("GradebookGrid color-not-only (Task 12 Group A)", () => {
     expect(table).toBeTruthy();
     const colHeaders = screen.getAllByRole("columnheader");
     expect(colHeaders.length).toBeGreaterThan(1);
-  });
-});
-
-describe("CompetencyHeatmapGrid color-not-only (Task 12 Group B)", () => {
-  it("every color-coded heatmap cell has accessible text describing value", () => {
-    const { rows, standards } = makeHeatmapFixture();
-    render(<CompetencyHeatmapGrid rows={rows} standards={standards} />);
-    const cells = screen.getAllByRole("cell").filter((td) => /%|—/.test(td.textContent || ""));
-    expect(cells.length).toBeGreaterThan(0);
-    for (const cell of cells) {
-      const txt = (cell.textContent || "").trim();
-      expect(txt.length).toBeGreaterThan(0);
-    }
   });
 });

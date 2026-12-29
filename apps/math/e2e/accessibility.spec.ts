@@ -227,12 +227,7 @@ test.describe("Accessibility Audit — Teacher Routes", () => {
     await expect(page).toHaveURL((url) => url.pathname === "/teacher/im3/competency");
     await expect(page.getByRole("heading", { level: 1, name: "Class mastery" })).toBeVisible();
     await expect(page.getByRole("list", { name: "Objectives" })).toBeVisible();
-    await page.getByText("Work by standard").click();
-    await expect(
-      page
-        .getByRole("table", { name: /recorded scores by standard/i })
-        .or(page.getByText("No scores yet.")),
-    ).toBeVisible();
+    await expect(page.getByRole("table", { name: "Daily Practice of each student" })).toBeVisible();
     await checkPage(page);
   });
 
@@ -241,36 +236,6 @@ test.describe("Accessibility Audit — Teacher Routes", () => {
     await expect(page.locator('tbody a[href*="reviewLesson="]').first()).toBeVisible();
     await checkPage(page);
   });
-
-  for (const scored of [true, false]) {
-    test(`the keyboard opens the selected student's ${scored ? "scored" : "unscored"} standard`, async () => {
-      await openPage(page, "/teacher/im3/competency", "Class mastery");
-      await page.getByText("Work by standard").click();
-      const table = page.getByRole("table", { name: /recorded scores by standard/i });
-      const scoreLink = page.getByRole("link", { name: scored ? /%$/ : /, no score$/ });
-      const row = table.locator("tbody tr").filter({ has: scoreLink }).first();
-      const student = await row.getByRole("rowheader").innerText();
-      const link = row.getByRole("cell").filter({ has: scoreLink }).first().getByRole("link");
-      const column = await link.evaluate((el) => el.closest("td")!.cellIndex);
-      const heading = await table.getByRole("columnheader").nth(column).innerText();
-      const code = heading.split("\n")[0];
-      const value = await link.innerText();
-      const href = await link.getAttribute("href");
-      expect(href).toContain("#standard-");
-      await link.focus();
-      await link.press("Enter");
-      await expect(page).toHaveURL((url) => url.pathname + url.search + url.hash === href);
-      const detail = page.getByRole("table", {
-        name: scored ? "Student competency detail" : "Standards without scores",
-      });
-      const target = detail.locator("tr:target");
-      await expect(target.getByRole("rowheader")).toContainText(code);
-      if (scored) await expect(target.getByRole("cell")).toHaveText(value);
-      else await expect(target.getByRole("cell")).toHaveCount(0);
-      await expect(target).toBeInViewport();
-      await expect(page.getByRole("heading", { level: 1 })).toContainText(student.split("\n")[0]);
-    });
-  }
 });
 
 test("each published course passes the contrast check", async ({ page }) => {
