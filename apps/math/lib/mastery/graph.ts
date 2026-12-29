@@ -75,5 +75,9 @@ export function objectivesOf(course: CourseKey): Objective[] {
       found.set(name, objective);
     }
   for (const objective of found.values()) objective.lessons.sort((a, b) => place(a) - place(b));
-  return [...found.values()].sort((a, b) => place(a.lessons[0]) - place(b.lessons[0]));
+  // The goals of IM3 and AP Precalculus start with a code, for example "6b" or "2.13.A".
+  const code = ({ name }: Objective) => /^\d\S*/.exec(name)?.[0] ?? "";
+  return [...found.values()].sort(
+    (a, b) => place(a.lessons[0]) - place(b.lessons[0]) || code(a).localeCompare(code(b)),
+  );
 }

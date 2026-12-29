@@ -81,7 +81,10 @@ describe("Scenario 5: a proven skill passes its review date", () => {
       { ok: true },
     ]);
     // Three answers are evidence. The time without practice makes a review due, but it removes nothing.
-    const evidence = [{ state: "not enough evidence", results: 3 }];
+    const evidence = [
+      { state: "not enough evidence", results: 3 },
+      { state: "not measured", results: 0 },
+    ];
     expect(stateOf(before.student, "7.1")).toEqual(evidence);
     expect(before.practice.reviews).toBe(0);
     const now = await views(w, "im3", "Ana");
@@ -143,10 +146,10 @@ describe("Scenario 6: one student is all correct and one is all wrong", () => {
     expect([Ana.teacher, Ben.teacher]).toEqual([[], []]);
   });
 
-  // IM2 is not in this list. Its objectives of Lessons 11.6 and 11.7 are not measured yet.
   it.each([
     ["im1", "7.4", 5],
-    ["im3", "7.1", 6],
+    ["im2", "11.7", 5],
+    ["im3", "7.1", 3],
     ["precalc", "1.2", 4],
   ] as const)(
     "the student and parent objectives differ in %s Lesson %s",
@@ -236,12 +239,12 @@ describe("Scenario 8: a student is perfect in Lesson 9.1", () => {
           .map((row: { name: string; results: number }) => [row.name, row.results]),
       );
     expect(await counts("Ana")).toEqual({
-      "draw angles in standard position": 3,
-      "convert between degree and radian measures of angles": 3,
+      "9a. Draw angles in standard position and identify coterminal angles": 3,
+      "9b. Convert between degree and radian measures and find arc lengths by using central angles": 3,
     });
     expect(await counts("Ben")).toEqual({
-      "draw angles in standard position": 0,
-      "convert between degree and radian measures of angles": 0,
+      "9a. Draw angles in standard position and identify coterminal angles": 0,
+      "9b. Convert between degree and radian measures and find arc lengths by using central angles": 0,
     });
   });
 });

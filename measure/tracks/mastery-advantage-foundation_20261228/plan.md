@@ -224,16 +224,26 @@ Rule from Daniel: work does not stop until Codex approves the entire course set.
 | 18: R² in Lesson 6.4 | Changed. Students already saw the correct value. Only the earlier draft in the seed was wrong. |
 | 1, 3, 6, 14, 15: seeded questions, objective mapping, links, roots, question coverage | In progress. All 994 skills get a new generator with at least 60 different questions, new links and a new objective mapping. A second agent solves and corrects each batch. There are 57 batches. |
 
-Progress: batches 01 to 43 are merged. These are 747 of the 994 skills, and 3 added skills.
+Progress: all skills are merged: the 994 original skills and 26 added skills. Each one has 60 different questions. The first question sets are removed. 23 of the added IM3 skills prove operations that the lesson goals name and that no question tested.
 
 Found and corrected during the merge:
 
-- The local Convex server refused the code at its 64 MB limit. Batch 30 kept 69 MB of number lists. The lists of batches 26, 30, 39, 40 and 43 are now built at their first use. All question files together use 20 MB. The merge script measures the memory of each file.
+- The local Convex server refused the code at its 64 MB limit. The question files kept long number lists. The lists are now built at their first use.
 - The student pages recommended skills from the four old course graphs, and the parent query calculated an old report. Both are removed. All pages now read `convex/mastery.ts`.
-- Work in IM3 Lessons 7.5 and 9.1 gave no evidence. It now counts. About 75 other IM3 exercises have no skill. A review of each one is in progress.
+- 88 IM3 exercises had no skill, so correct work did not count. 14 stay without a skill, because they mix skills or check only a small step.
 - "Needs help with" named skills with correct answers. It now names a skill only after misses.
-- IM2 Lesson 8.5 had no skill for inequalities in standard form with a negative y coefficient. The skill is added.
-- Old reports in `convex/teacher/srs_queries.ts` and `getTeacherSrsDashboardData` have no page. They stay as tech debt.
+- Daily Practice gave each skill the same number of questions. A student with only correct answers proved 50 of the 144 IM1 objectives. The new rule starts each new class skill, then finishes the objective that needs the fewest results.
+- 20 objectives needed up to 25 skills, which is 50 answers. An objective now needs at most six skills.
+- IM3 reported the textbook outcomes. It now reports the 105 lesson goals of `measure/course-objectives.md` (decision 2). AP Precalculus shows the codes, for example 2.13.B.
+- Eleven spelling errors in objective names are corrected.
+
+Simulation of a complete course with 12 Daily Practice questions each day and no lesson work. It uses the real server functions. The model student who starts with nothing learns a skill only after its prerequisites.
+
+| Course | Days for each lesson | All correct | Starts with nothing |
+| --- | --- | --- | --- |
+| IM1 | 2 | 130 of 144 | 64 of 144 |
+
+The other courses follow after the last merge. The upstream list has one more IM1 item, "Write equations for parallel or perpendicular lines" (Module 7). Lesson 5.2 already reports it with another name.
 
 - [ ] Merge each checked batch into `curriculum/skill-links.json` and `lib/practice/skill-questions/`. Remove the first question sets after the last batch.
 - [ ] Correct each skill whose questions need a later lesson than its first lesson. The merge script lists them. Known: exponential inequalities with unequal bases (Lesson 5.2 before Lesson 6.3).

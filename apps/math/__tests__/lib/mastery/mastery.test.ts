@@ -155,7 +155,7 @@ describe("next question", () => {
       s.day(day);
       return Array.from({ length: 6 }, () => s.next && s.answer(true).skillId);
     });
-    expect(asked.slice(0, 6)).toEqual(["a", "a", "b", "b", "c", "c"]);
+    expect(asked.slice(0, 6)).toEqual(["a", "b", "c", "a", "b", "c"]);
     const count = (id: string) => asked.filter((skill) => skill === id).length;
     expect(count("a")).toBeGreaterThan(count("c") + 2);
   });

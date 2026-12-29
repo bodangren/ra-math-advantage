@@ -703,7 +703,7 @@
      "im1 3.6"
     ],
     [
-     "Construct a graph representing two quantities that vary with respect to each other in a contextual scenario.",
+     "1.1.B Construct a graph representing two quantities that vary with respect to each other in a contextual scenario",
      "ap-precalc 1.1"
     ]
    ]
@@ -717,11 +717,11 @@
    ],
    "objectives": [
     [
-     "Graph a linear equation from a table.",
+     "Graph a linear equation from a table",
      "im1 4.1"
     ],
     [
-     "Graph a linear equation from its intercepts.",
+     "Graph a linear equation from its intercepts",
      "im1 4.1"
     ]
    ]
@@ -735,7 +735,7 @@
    ],
    "objectives": [
     [
-     "Graph a linear equation from its intercepts.",
+     "Graph a linear equation from its intercepts",
      "im1 4.1"
     ]
    ]
@@ -749,7 +749,7 @@
    ],
    "objectives": [
     [
-     "Graph a linear equation from its intercepts.",
+     "Graph a linear equation from its intercepts",
      "im1 4.1"
     ]
    ]
@@ -763,7 +763,7 @@
    ],
    "objectives": [
     [
-     "Find a rate of change.",
+     "Find a rate of change",
      "im1 4.2"
     ]
    ]
@@ -778,11 +778,11 @@
    ],
    "objectives": [
     [
-     "Find a rate of change.",
+     "Find a rate of change",
      "im1 4.2"
     ],
     [
-     "Find a rate of change.",
+     "Find a rate of change",
      "im1 8.3"
     ]
    ]
@@ -796,11 +796,11 @@
    ],
    "objectives": [
     [
-     "Determine the slope of a line.",
+     "Determine the slope of a line",
      "im1 4.2"
     ],
     [
-     "Find a rate of change.",
+     "Find a rate of change",
      "im1 4.2"
     ]
    ]
@@ -814,7 +814,7 @@
    ],
    "objectives": [
     [
-     "Determine the slope of a line.",
+     "Determine the slope of a line",
      "im1 4.2"
     ]
    ]
@@ -828,7 +828,7 @@
    ],
    "objectives": [
     [
-     "Find a rate of change.",
+     "Find a rate of change",
      "im1 4.2"
     ]
    ]
@@ -842,7 +842,7 @@
    ],
    "objectives": [
     [
-     "Find a rate of change.",
+     "Find a rate of change",
      "im1 4.2"
     ]
    ]
@@ -856,7 +856,7 @@
    ],
    "objectives": [
     [
-     "Determine the slope of a line.",
+     "Determine the slope of a line",
      "im1 4.2"
     ]
    ]
@@ -871,7 +871,7 @@
    ],
    "objectives": [
     [
-     "Graph a linear function in slope-intercept form.",
+     "Graph a linear function in slope-intercept form",
      "im1 4.3"
     ]
    ]
@@ -885,7 +885,7 @@
    ],
    "objectives": [
     [
-     "Write a linear equation in slope-intercept form.",
+     "Write a linear equation in slope-intercept form",
      "im1 4.3"
     ]
    ]
@@ -899,7 +899,7 @@
    ],
    "objectives": [
     [
-     "Write a linear equation in slope-intercept form.",
+     "Write a linear equation in slope-intercept form",
      "im1 4.3"
     ]
    ]
@@ -913,7 +913,7 @@
    ],
    "objectives": [
     [
-     "Write a linear equation in slope-intercept form.",
+     "Write a linear equation in slope-intercept form",
      "im1 4.3"
     ]
    ]
@@ -927,7 +927,7 @@
    ],
    "objectives": [
     [
-     "Write a linear equation in slope-intercept form.",
+     "Write a linear equation in slope-intercept form",
      "im1 4.3"
     ]
    ],
@@ -942,7 +942,7 @@
    ],
    "objectives": [
     [
-     "Translate, dilate, and reflect linear functions.",
+     "Translate, dilate, and reflect linear functions",
      "im1 4.4"
     ]
    ]
@@ -956,7 +956,7 @@
    ],
    "objectives": [
     [
-     "Translate, dilate, and reflect linear functions.",
+     "Translate, dilate, and reflect linear functions",
      "im1 4.4"
     ]
    ]
@@ -979,7 +979,7 @@
    ],
    "objectives": [
     [
-     "Translate, dilate, and reflect linear functions.",
+     "Translate, dilate, and reflect linear functions",
      "im1 4.4"
     ]
    ]
@@ -1002,7 +1002,7 @@
    ],
    "objectives": [
     [
-     "Translate, dilate, and reflect linear functions.",
+     "Translate, dilate, and reflect linear functions",
      "im1 4.4"
     ]
    ]
@@ -1016,7 +1016,7 @@
    ],
    "objectives": [
     [
-     "Translate, dilate, and reflect linear functions.",
+     "Translate, dilate, and reflect linear functions",
      "im1 4.4"
     ]
    ]
@@ -1030,7 +1030,7 @@
    ],
    "objectives": [
     [
-     "Recognize arithmetic sequences and find missing terms.",
+     "Recognize arithmetic sequences and find missing terms",
      "im1 4.5"
     ]
    ]
@@ -1044,7 +1044,7 @@
    ],
    "objectives": [
     [
-     "Recognize arithmetic sequences and find missing terms.",
+     "Recognize arithmetic sequences and find missing terms",
      "im1 4.5"
     ]
    ]
@@ -1059,7 +1059,7 @@
    ],
    "objectives": [
     [
-     "Recognize arithmetic sequences and find missing terms.",
+     "Recognize arithmetic sequences and find missing terms",
      "im1 4.5"
     ]
    ]
@@ -1083,7 +1083,7 @@
    ],
    "objectives": [
     [
-     "Represent arithmetic sequences as linear functions.",
+     "Represent arithmetic sequences as linear functions",
      "im1 4.5"
     ]
    ]
@@ -1097,7 +1097,7 @@
    ],
    "objectives": [
     [
-     "Represent arithmetic sequences as linear functions.",
+     "Represent arithmetic sequences as linear functions",
      "im1 4.5"
     ]
    ]
@@ -1111,7 +1111,7 @@
    ],
    "objectives": [
     [
-     "Recognize arithmetic sequences and find missing terms.",
+     "Recognize arithmetic sequences and find missing terms",
      "im1 4.5"
     ]
    ]
@@ -1126,7 +1126,7 @@
    ],
    "objectives": [
     [
-     "Represent arithmetic sequences as linear functions.",
+     "Represent arithmetic sequences as linear functions",
      "im1 4.5"
     ]
    ]
@@ -1192,7 +1192,7 @@
    ],
    "objectives": [
     [
-     "Use piecewise, step, and absolute value functions as models.",
+     "Use piecewise, step, and absolute value functions as models",
      "im1 4.6"
     ]
    ]
@@ -1206,7 +1206,7 @@
    ],
    "objectives": [
     [
-     "Use piecewise, step, and absolute value functions as models.",
+     "Use piecewise, step, and absolute value functions as models",
      "im1 4.6"
     ]
    ]
@@ -1238,7 +1238,7 @@
    ],
    "objectives": [
     [
-     "Use piecewise, step, and absolute value functions as models.",
+     "Use piecewise, step, and absolute value functions as models",
      "im1 4.6"
     ]
    ]
@@ -1270,7 +1270,7 @@
    ],
    "objectives": [
     [
-     "Use piecewise, step, and absolute value functions as models.",
+     "Use piecewise, step, and absolute value functions as models",
      "im1 4.6"
     ]
    ]
@@ -1284,7 +1284,7 @@
    ],
    "objectives": [
     [
-     "Translate absolute value functions.",
+     "Translate absolute value functions",
      "im1 4.7"
     ]
    ]
@@ -1316,7 +1316,7 @@
    ],
    "objectives": [
     [
-     "Translate absolute value functions.",
+     "Translate absolute value functions",
      "im1 4.7"
     ]
    ]
@@ -1330,7 +1330,7 @@
    ],
    "objectives": [
     [
-     "Translate absolute value functions.",
+     "Translate absolute value functions",
      "im1 4.7"
     ]
    ]
@@ -1362,7 +1362,7 @@
    ],
    "objectives": [
     [
-     "Use piecewise, step, and absolute value functions as models.",
+     "Use piecewise, step, and absolute value functions as models",
      "im1 4.7"
     ]
    ]
@@ -1376,7 +1376,7 @@
    ],
    "objectives": [
     [
-     "Translate absolute value functions.",
+     "Translate absolute value functions",
      "im1 4.7"
     ]
    ]
@@ -2140,10 +2140,6 @@
     [
      "Find inverses of linear functions and relations",
      "im1 5.6"
-    ],
-    [
-     "Find inverses of linear functions and relations",
-     "im3 4.2"
     ]
    ]
   },
@@ -2175,7 +2171,7 @@
      "im1 5.6"
     ],
     [
-     "Find inverses of linear functions and relations",
+     "4c. Find inverses of relations",
      "im3 4.2"
     ]
    ]
@@ -2246,10 +2242,6 @@
     [
      "Find inverses of linear functions and relations",
      "im1 5.6"
-    ],
-    [
-     "Find inverses of linear functions and relations",
-     "im3 4.2"
     ]
    ]
   },
@@ -3625,7 +3617,7 @@
    ],
    "objectives": [
     [
-     "Apply exponential models to answer questions about a data set or contextual scenario.",
+     "2.5.B Apply exponential models to answer questions about a data set or contextual scenario",
      "ap-precalc 2.5"
     ],
     [
@@ -3651,14 +3643,6 @@
     [
      "Graph exponential decay",
      "im1 8.1"
-    ],
-    [
-     "graph exponential growth functions",
-     "im3 5.1"
-    ],
-    [
-     "graph exponential decay functions",
-     "im3 5.1"
     ]
    ]
   },
@@ -3888,7 +3872,7 @@
      "im1 8.3"
     ],
     [
-     "solve exponential equations",
+     "5c. Solve exponential equations in one variable",
      "im3 5.2"
     ]
    ]
@@ -4011,7 +3995,12 @@
     "im1 8.5",
     "im3 5.4"
    ],
-   "objectives": []
+   "objectives": [
+    [
+     "5f. Generate geometric sequences",
+     "im3 5.4"
+    ]
+   ]
   },
   {
    "id": "math.us-hs.skill.evaluate-a-specified-term-of-a-geometric-sequence-with-an-explicit-formula",
@@ -4025,10 +4014,6 @@
     [
      "Generate geometric sequence terms",
      "im1 8.5"
-    ],
-    [
-     "understand and use geometric sequences",
-     "im3 5.4"
     ]
    ]
   },
@@ -4056,12 +4041,7 @@
     "im1 8.6",
     "im3 5.4"
    ],
-   "objectives": [
-    [
-     "understand and use geometric sequences",
-     "im3 5.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.write-and-use-explicit-formulas-to-model-real-world-situatio",
@@ -4105,7 +4085,7 @@
      "im1 8.6"
     ],
     [
-     "understand and use geometric sequences",
+     "5f. Generate geometric sequences",
      "im3 5.4"
     ]
    ]
@@ -4138,7 +4118,7 @@
      "im1 8.6"
     ],
     [
-     "understand and use geometric sequences",
+     "5f. Generate geometric sequences",
      "im3 5.4"
     ]
    ]
@@ -4222,10 +4202,6 @@
     [
      "Find a data set’s measures of center",
      "im1 9.1"
-    ],
-    [
-     "describe and compare distributions by finding their mean and standard deviation",
-     "im3 8.3"
     ]
    ]
   },
@@ -4607,7 +4583,7 @@
      "im1 9.3"
     ],
     [
-     "classify sampling methods and identify bias in samples and survey questions",
+     "8a. Classify sampling methods and identify bias in samples and survey questions",
      "im3 8.1"
     ]
    ],
@@ -4637,7 +4613,7 @@
      "im1 9.3"
     ],
     [
-     "classify sampling methods and identify bias in samples and survey questions",
+     "8a. Classify sampling methods and identify bias in samples and survey questions",
      "im3 8.1"
     ]
    ]
@@ -4650,12 +4626,7 @@
     "im1 9.3",
     "im3 8.1"
    ],
-   "objectives": [
-    [
-     "classify sampling methods and identify bias in samples and survey questions",
-     "im3 8.1"
-    ]
-   ],
+   "objectives": [],
    "root": "The student reads the goal of a survey and names the full group. No earlier skill is necessary."
   },
   {
@@ -4725,10 +4696,6 @@
     [
      "Find standard deviation",
      "im1 9.4"
-    ],
-    [
-     "describe and compare distributions by finding their mean and standard deviation",
-     "im3 8.3"
     ]
    ]
   },
@@ -4892,7 +4859,7 @@
      "im1 9.4"
     ],
     [
-     "describe and compare distributions by finding their mean and standard deviation",
+     "8e. Describe distributions by finding their mean and standard deviation",
      "im3 8.3"
     ]
    ]
@@ -4923,10 +4890,6 @@
     [
      "Analyze distributions",
      "im1 9.5"
-    ],
-    [
-     "describe and compare distributions by finding their mean and standard deviation",
-     "im3 8.3"
     ]
    ]
   },
@@ -4942,10 +4905,6 @@
     [
      "Analyze distributions",
      "im1 9.5"
-    ],
-    [
-     "describe and compare distributions by finding their mean and standard deviation",
-     "im3 8.3"
     ]
    ]
   },
@@ -5047,10 +5006,6 @@
     [
      "Analyze distributions",
      "im1 9.5"
-    ],
-    [
-     "use statistics and normal distributions to analyze data",
-     "im3 8.4"
     ]
    ]
   },
@@ -5464,7 +5419,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-2-9",
-   "title": "Construct and interpret relative frequency tables (by row, by column, and overall).",
+   "title": "Construct and interpret relative frequency tables (by row, by column, and overall)",
    "goal": null,
    "lessons": [
     "im1 9.7",
@@ -5476,14 +5431,14 @@
      "im1 9.7"
     ],
     [
-     "Decide if events are independent and approximate conditional probabiltiies using two-way frequency tables",
+     "Decide if events are independent and approximate conditional probabilities using two-way frequency tables",
      "im2 7.8"
     ]
    ]
   },
   {
    "id": "math.us-hs.skill.source-objective-3-9",
-   "title": "Find conditional probabilities from two-way tables.",
+   "title": "Find conditional probabilities from two-way tables",
    "goal": null,
    "lessons": [
     "im1 9.7",
@@ -5495,7 +5450,7 @@
      "im1 9.7"
     ],
     [
-     "Decide if events are independent and approximate conditional probabiltiies using two-way frequency tables",
+     "Decide if events are independent and approximate conditional probabilities using two-way frequency tables",
      "im2 7.8"
     ]
    ]
@@ -6992,7 +6947,7 @@
    ],
    "objectives": [
     [
-     "Solve problems using perpendiculary bisectiors in triangles",
+     "Solve problems using perpendicular bisectors in triangles",
      "im2 1.1"
     ]
    ]
@@ -7006,7 +6961,7 @@
    ],
    "objectives": [
     [
-     "Solve problems using perpendiculary bisectiors in triangles",
+     "Solve problems using perpendicular bisectors in triangles",
      "im2 1.1"
     ]
    ]
@@ -7020,7 +6975,7 @@
    ],
    "objectives": [
     [
-     "Solve problems using perpendiculary bisectiors in triangles",
+     "Solve problems using perpendicular bisectors in triangles",
      "im2 1.1"
     ]
    ]
@@ -7034,7 +6989,7 @@
    ],
    "objectives": [
     [
-     "Solve problems using perpendiculary bisectiors in triangles",
+     "Solve problems using perpendicular bisectors in triangles",
      "im2 1.1"
     ]
    ]
@@ -7133,7 +7088,7 @@
    ],
    "objectives": [
     [
-     "Solve problems using altitutdes in triangles",
+     "Solve problems using altitudes in triangles",
      "im2 1.3"
     ]
    ]
@@ -7711,7 +7666,7 @@
    ],
    "objectives": [
     [
-     "Graph points and find distances using the distance formula in three dimansions",
+     "Graph points and find distances using the distance formula in three dimensions",
      "im2 4.3"
     ]
    ]
@@ -7725,7 +7680,7 @@
    ],
    "objectives": [
     [
-     "Graph points and find distances using the distance formula in three dimansions",
+     "Graph points and find distances using the distance formula in three dimensions",
      "im2 4.3"
     ]
    ]
@@ -7930,10 +7885,6 @@
     [
      "Find measures of angles and arcs using the properties of circles",
      "im2 5.2"
-    ],
-    [
-     "convert between degree and radian measures of angles",
-     "im3 9.1"
     ]
    ]
   },
@@ -8006,7 +7957,7 @@
    ],
    "objectives": [
     [
-     "Solve problems ussing relationships between circles, tangents, and secants",
+     "Solve problems using relationships between circles, tangents, and secants",
      "im2 5.5"
     ]
    ]
@@ -8020,7 +7971,7 @@
    ],
    "objectives": [
     [
-     "Solve problems ussing relationships between circles, tangents, and secants",
+     "Solve problems using relationships between circles, tangents, and secants",
      "im2 5.5"
     ]
    ]
@@ -8034,7 +7985,7 @@
    ],
    "objectives": [
     [
-     "Solve problems ussing relationships between circles, tangents, and secants",
+     "Solve problems using relationships between circles, tangents, and secants",
      "im2 5.6"
     ]
    ]
@@ -8048,7 +7999,7 @@
    ],
    "objectives": [
     [
-     "Solve problems ussing relationships between circles, tangents, and secants",
+     "Solve problems using relationships between circles, tangents, and secants",
      "im2 5.6"
     ]
    ]
@@ -8355,7 +8306,7 @@
    ],
    "objectives": [
     [
-     "Find measures of similar two- and three-dimensional figures.",
+     "Find measures of similar two- and three-dimensional figures",
      "im2 6.8"
     ]
    ]
@@ -8369,7 +8320,7 @@
    ],
    "objectives": [
     [
-     "Find measures of similar two- and three-dimensional figures.",
+     "Find measures of similar two- and three-dimensional figures",
      "im2 6.8"
     ]
    ]
@@ -8383,7 +8334,7 @@
    ],
    "objectives": [
     [
-     "Solve real-world problems involving density using area and volume.",
+     "Solve real-world problems involving density using area and volume",
      "im2 6.9"
     ]
    ]
@@ -8482,7 +8433,7 @@
    ],
    "objectives": [
     [
-     "Solve problems involving probabilitiies of compound events using permutations and combinations",
+     "Solve problems involving probabilities of compound events using permutations and combinations",
      "im2 7.4"
     ]
    ]
@@ -8496,7 +8447,7 @@
    ],
    "objectives": [
     [
-     "Solve problems involving probabilitiies of compound events using permutations and combinations",
+     "Solve problems involving probabilities of compound events using permutations and combinations",
      "im2 7.4"
     ]
    ]
@@ -8510,7 +8461,7 @@
    ],
    "objectives": [
     [
-     "Solve problems involving probabilitiies of compound events using permutations and combinations",
+     "Solve problems involving probabilities of compound events using permutations and combinations",
      "im2 7.4"
     ]
    ]
@@ -8579,12 +8530,7 @@
     "im2 7.6",
     "im3 8.4"
    ],
-   "objectives": [
-    [
-     "classify variables and analyze probability distributions to determine expected outcomes",
-     "im3 8.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.find-probability-of-a-union-using-the-addition-rule",
@@ -8606,7 +8552,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-1-8",
-   "title": "Calculate conditional probabilities using the definition $P(B | A) = \\frac{P(A \\cap B)}{P(A)}$.",
+   "title": "Calculate conditional probabilities using the definition P(B | A) = P(A ∩ B) ÷ P(A)",
    "goal": null,
    "lessons": [
     "im2 7.7"
@@ -8620,7 +8566,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-2-8",
-   "title": "Find probabilities given new information that restricts the sample space.",
+   "title": "Find probabilities given new information that restricts the sample space",
    "goal": null,
    "lessons": [
     "im2 7.7"
@@ -8634,7 +8580,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-3-8",
-   "title": "Determine whether two events are independent using conditional probability.",
+   "title": "Determine whether two events are independent using conditional probability",
    "goal": null,
    "lessons": [
     "im2 7.7"
@@ -8648,7 +8594,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-4-5",
-   "title": "Apply conditional probability to real-world scenarios involving Venn diagrams and two-way tables.",
+   "title": "Apply conditional probability to real-world scenarios involving Venn diagrams and two-way tables",
    "goal": null,
    "lessons": [
     "im2 7.7"
@@ -8662,14 +8608,14 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-4-6",
-   "title": "Determine whether two events are independent using two-way table data.",
+   "title": "Determine whether two events are independent using two-way table data",
    "goal": null,
    "lessons": [
     "im2 7.8"
    ],
    "objectives": [
     [
-     "Decide if events are independent and approximate conditional probabiltiies using two-way frequency tables",
+     "Decide if events are independent and approximate conditional probabilities using two-way frequency tables",
      "im2 7.8"
     ]
    ]
@@ -8752,11 +8698,7 @@
      "im2 8.3"
     ],
     [
-     "Identify extrema of graphs and functions",
-     "ap-precalc 1.4"
-    ],
-    [
-     "Identify key characteristics of polynomial functions related to rates of change.",
+     "1.4.A Identify key characteristics of polynomial functions related to rates of change",
      "ap-precalc 1.4"
     ]
    ]
@@ -8819,7 +8761,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-1-10",
-   "title": "Describe translations (shifts) of functions as they relate to the parent function.",
+   "title": "Describe translations (shifts) of functions as they relate to the parent function",
    "goal": null,
    "lessons": [
     "im2 8.7"
@@ -8833,7 +8775,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-2-10",
-   "title": "Describe dilations and reflections of functions.",
+   "title": "Describe dilations and reflections of functions",
    "goal": null,
    "lessons": [
     "im2 8.7"
@@ -8847,7 +8789,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-3-10",
-   "title": "Write equations for transformed functions given their graphs.",
+   "title": "Write equations for transformed functions given their graphs",
    "goal": null,
    "lessons": [
     "im2 8.7"
@@ -8861,7 +8803,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-4-7",
-   "title": "Apply transformations to model real-world situations.",
+   "title": "Apply transformations to model real-world situations",
    "goal": null,
    "lessons": [
     "im2 8.7"
@@ -8917,7 +8859,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-2-14",
-   "title": "Solve absolute value equations algebraically by isolating the absolute value expression and considering both positive and negative cases.",
+   "title": "Solve absolute value equations algebraically by isolating the absolute value expression and considering both positive and negative cases",
    "goal": null,
    "lessons": [
     "im2 9.2",
@@ -8936,7 +8878,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-4-10",
-   "title": "Write absolute value equations and inequalities to model real-world tolerance and range problems.",
+   "title": "Write absolute value equations and inequalities to model real-world tolerance and range problems",
    "goal": null,
    "lessons": [
     "im2 9.2",
@@ -8974,7 +8916,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-4-8",
-   "title": "Apply systems of inequalities to solve problems involving maximum capacity, minimum revenue, and time allocation.",
+   "title": "Apply systems of inequalities to solve problems involving maximum capacity, minimum revenue, and time allocation",
    "goal": null,
    "lessons": [
     "im2 9.6"
@@ -9002,7 +8944,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-1-12",
-   "title": "Graph a system of linear inequalities and identify the vertices of the feasible region.",
+   "title": "Graph a system of linear inequalities and identify the vertices of the feasible region",
    "goal": null,
    "lessons": [
     "im2 9.7"
@@ -9016,7 +8958,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-2-12",
-   "title": "Evaluate a linear objective function at each vertex to find the maximum and minimum values.",
+   "title": "Evaluate a linear objective function at each vertex to find the maximum and minimum values",
    "goal": null,
    "lessons": [
     "im2 9.7"
@@ -9030,7 +8972,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-1-13",
-   "title": "Solve systems of three linear equations with three variables using elimination and substitution.",
+   "title": "Solve systems of three linear equations with three variables using elimination and substitution",
    "goal": null,
    "lessons": [
     "im2 9.8"
@@ -9044,7 +8986,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-2-13",
-   "title": "Set up and solve real-world problems that lead to systems of three equations in three variables.",
+   "title": "Set up and solve real-world problems that lead to systems of three equations in three variables",
    "goal": null,
    "lessons": [
     "im2 9.8"
@@ -9058,7 +9000,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-3-13",
-   "title": "Interpret solutions as ordered triples in the context of applied problems.",
+   "title": "Interpret solutions as ordered triples in the context of applied problems",
    "goal": null,
    "lessons": [
     "im2 9.8"
@@ -9072,7 +9014,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-1-14",
-   "title": "Solve absolute value equations by graphing the related function and identifying intersection points with a horizontal line.",
+   "title": "Solve absolute value equations by graphing the related function and identifying intersection points with a horizontal line",
    "goal": null,
    "lessons": [
     "im2 9.9"
@@ -9086,7 +9028,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-3-14",
-   "title": "Solve absolute value inequalities by graphing and by using a graphing calculator to identify solution regions.",
+   "title": "Solve absolute value inequalities by graphing and by using a graphing calculator to identify solution regions",
    "goal": null,
    "lessons": [
     "im2 9.9"
@@ -9100,7 +9042,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-5",
-   "title": "Recognize when an absolute value equation or inequality has no solution or all real numbers as its solution set.",
+   "title": "Recognize when an absolute value equation or inequality has no solution or all real numbers as its solution set",
    "goal": null,
    "lessons": [
     "im2 9.9"
@@ -9268,7 +9210,7 @@
    ],
    "objectives": [
     [
-     "Simpliify expressions with zero exponents",
+     "Simplify expressions with zero exponents",
      "im2 10.3"
     ]
    ]
@@ -9287,15 +9229,15 @@
      "im2 10.4"
     ],
     [
-     "write expressions with rational exponents",
+     "Write expressions with rational exponents",
      "im2 10.4"
     ],
     [
-     "Use rational exponents to solve problems",
+     "4e. Simplify expressions involving radicals and rational exponents",
      "im3 4.3"
     ],
     [
-     "write expressions with rational exponents",
+     "4f. Simplify expressions in exponential or radical form",
      "im3 4.3"
     ]
    ]
@@ -9329,35 +9271,15 @@
      "im2 10.5"
     ],
     [
-     "perform operations with radical expressions",
+     "Perform operations with radical expressions",
      "im2 10.5"
     ],
     [
-     "Simplify radical expressions",
-     "im3 4.3"
-    ],
-    [
-     "perform operations with radical expressions",
-     "im3 4.3"
-    ],
-    [
-     "Simplify radical expressions",
-     "im3 4.5"
-    ],
-    [
-     "perform operations with radical expressions",
-     "im3 4.5"
-    ],
-    [
-     "write expressions with rational exponents",
+     "Write expressions with rational exponents",
      "im2 10.5"
     ],
     [
-     "write expressions with rational exponents",
-     "im3 4.3"
-    ],
-    [
-     "write expressions with rational exponents",
+     "4i. Simplify radical expressions",
      "im3 4.5"
     ]
    ]
@@ -9372,7 +9294,7 @@
    ],
    "objectives": [
     [
-     "solve radical equations algebraically",
+     "4l. Solve radical equations in one variable and identify extraneous solutions",
      "im3 4.6"
     ]
    ]
@@ -9449,7 +9371,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-1-2",
-   "title": "Solve exponential equations by writing both sides with a common base.",
+   "title": "Solve exponential equations by writing both sides with a common base",
    "goal": null,
    "lessons": [
     "im2 10.7"
@@ -9463,7 +9385,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-2-2",
-   "title": "Apply properties of exponents to rewrite exponential expressions.",
+   "title": "Apply properties of exponents to rewrite exponential expressions",
    "goal": null,
    "lessons": [
     "im2 10.7"
@@ -9477,7 +9399,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-3-2",
-   "title": "Interpret exponential models in real-world contexts involving growth and decay.",
+   "title": "Interpret exponential models in real-world contexts involving growth and decay",
    "goal": null,
    "lessons": [
     "im2 10.7"
@@ -9486,7 +9408,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-4-2",
-   "title": "Use exponential equations to solve for unknown quantities in applied problems.",
+   "title": "Use exponential equations to solve for unknown quantities in applied problems",
    "goal": null,
    "lessons": [
     "im2 10.7"
@@ -9517,7 +9439,7 @@
      "im2 11.1"
     ],
     [
-     "add and subtract polynomials",
+     "2e. Add and subtract polynomials",
      "im3 2.3"
     ]
    ]
@@ -9594,7 +9516,7 @@
      "im2 11.3"
     ],
     [
-     "multiply polynomials",
+     "2f. Multiply polynomials",
      "im3 2.3"
     ]
    ]
@@ -9707,7 +9629,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-1-3",
-   "title": "Factor polynomials using the difference of squares pattern, including repeated application and factoring by grouping.",
+   "title": "Factor polynomials using the difference of squares pattern, including repeated application and factoring by grouping",
    "goal": null,
    "lessons": [
     "im2 11.7"
@@ -9721,7 +9643,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-2-3",
-   "title": "Recognize perfect square trinomials by verifying the relationship between the first, middle, and last terms, then factor them.",
+   "title": "Recognize perfect square trinomials by verifying the relationship between the first, middle, and last terms, then factor them",
    "goal": null,
    "lessons": [
     "im2 11.7"
@@ -9735,7 +9657,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-3-3",
-   "title": "Identify prime polynomials that cannot be factored over the integers.",
+   "title": "Identify prime polynomials that cannot be factored over the integers",
    "goal": null,
    "lessons": [
     "im2 11.7"
@@ -9744,7 +9666,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-4-3",
-   "title": "Apply special factoring patterns to solve real-world area and volume problems.",
+   "title": "Apply special factoring patterns to solve real-world area and volume problems",
    "goal": null,
    "lessons": [
     "im2 11.7"
@@ -9772,6 +9694,10 @@
     [
      "Graph quadratic equations using key features",
      "im2 12.1"
+    ],
+    [
+     "1a. Graph quadratic functions",
+     "im3 1.1"
     ]
    ]
   },
@@ -9829,6 +9755,10 @@
     [
      "Solve quadratic functions by graphing",
      "im2 12.3"
+    ],
+    [
+     "1d. Interpret solutions (roots) in context",
+     "im3 1.2"
     ]
    ]
   },
@@ -9846,7 +9776,7 @@
      "im2 12.3"
     ],
     [
-     "estimate solutions of quadratic equations by graphing",
+     "1c. Solve quadratic equations by graphing",
      "im3 1.2"
     ]
    ]
@@ -9865,7 +9795,7 @@
      "im2 12.4"
     ],
     [
-     "solve quadratic equations by factoring",
+     "1h. Solve quadratic equations by factoring",
      "im3 1.4"
     ]
    ]
@@ -9884,10 +9814,6 @@
     [
      "Solve quadratic equations by completing the square",
      "im2 12.5"
-    ],
-    [
-     "solve quadratic equations by completing the square",
-     "im3 1.5"
     ]
    ]
   },
@@ -9927,6 +9853,10 @@
     [
      "Find maximum and minimum values",
      "im2 12.5"
+    ],
+    [
+     "1m. Connect completing the square to vertex form",
+     "im3 1.5"
     ]
    ]
   },
@@ -9944,7 +9874,7 @@
      "im2 12.5"
     ],
     [
-     "solve quadratic equations by completing the square",
+     "1l. Rewrite quadratic expressions as perfect square trinomials",
      "im3 1.5"
     ]
    ]
@@ -9963,21 +9893,21 @@
      "im2 12.5"
     ],
     [
-     "solve quadratic equations by completing the square",
+     "1k. Solve quadratic equations by completing the square",
      "im3 1.5"
     ]
    ]
   },
   {
    "id": "math.us-hs.skill.source-objective-3-4",
-   "title": "Solve real-world problems modeled by quadratic equations, including business, physics, and geometry contexts.",
+   "title": "Solve real-world problems modeled by quadratic equations, including business, physics, and geometry contexts",
    "goal": null,
    "lessons": [
     "im2 12.6"
    ],
    "objectives": [
     [
-     "Solve quadratic equations using the qudratic formula",
+     "Solve quadratic equations using the quadratic formula",
      "im2 12.6"
     ]
    ]
@@ -9992,7 +9922,7 @@
    ],
    "objectives": [
     [
-     "use the discriminant to determine the number and type of roots of a quadratic equation",
+     "1o. Use the discriminant to determine the number and type of solutions",
      "im3 1.6"
     ]
    ]
@@ -10007,18 +9937,18 @@
    ],
    "objectives": [
     [
-     "Solve quadratic equations using the qudratic formula",
+     "Solve quadratic equations using the quadratic formula",
      "im2 12.6"
     ],
     [
-     "use the discriminant to determine the number and type of roots of a quadratic equation",
+     "1n. Use the Quadratic Formula to solve equations",
      "im3 1.6"
     ]
    ]
   },
   {
    "id": "math.us-hs.skill.source-objective-1-5",
-   "title": "Solve a system of linear and quadratic equations by graphing, identifying intersection points of the parabola and line.",
+   "title": "Solve a system of linear and quadratic equations by graphing, identifying intersection points of the parabola and line",
    "goal": null,
    "lessons": [
     "im2 12.7"
@@ -10032,7 +9962,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-2-5",
-   "title": "Solve a system of linear and quadratic equations algebraically by substitution or elimination.",
+   "title": "Solve a system of linear and quadratic equations algebraically by substitution or elimination",
    "goal": null,
    "lessons": [
     "im2 12.7"
@@ -10046,7 +9976,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-3-5",
-   "title": "Interpret real-world scenarios involving parabolic and linear relationships to find solution points and explain their meaning in context.",
+   "title": "Interpret real-world scenarios involving parabolic and linear relationships to find solution points and explain their meaning in context",
    "goal": null,
    "lessons": [
     "im2 12.7"
@@ -10090,7 +10020,12 @@
     "im3 5.5",
     "im3 6.4"
    ],
-   "objectives": []
+   "objectives": [
+    [
+     "5h. Choose the best function type to model sets of data",
+     "im3 5.5"
+    ]
+   ]
   },
   {
    "id": "math.us-hs.skill.find-compositions-of-functions",
@@ -10106,14 +10041,14 @@
      "im2 12.9"
     ],
     [
-     "combine functions using a composition of functions",
+     "4b. Find compositions of functions",
      "im3 4.1"
     ]
    ]
   },
   {
    "id": "math.us-hs.skill.source-objective-1-7",
-   "title": "Add and subtract functions to create new functions.",
+   "title": "Add and subtract functions to create new functions",
    "goal": null,
    "lessons": [
     "im2 12.9"
@@ -10155,7 +10090,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-4-4",
-   "title": "Analyze how function operations affect domain restrictions.",
+   "title": "Analyze how function operations affect domain restrictions",
    "goal": null,
    "lessons": [
     "im2 12.9"
@@ -10188,10 +10123,6 @@
     [
      "Verify trigonometric identities by transforming equations",
      "im2 13.2"
-    ],
-    [
-     "find values of trigonometric functions using general and reference angles",
-     "im3 9.2"
     ]
    ]
   },
@@ -10215,7 +10146,7 @@
      "im2 13.1"
     ],
     [
-     "Solve equations and determine extraneus solutions using trigonometric identities",
+     "Solve equations and determine extraneous solutions using trigonometric identities",
      "im2 13.5"
     ]
    ]
@@ -10272,7 +10203,7 @@
    ],
    "objectives": [
     [
-     "Find trigonometric values using sum and difference identitites",
+     "Find trigonometric values using sum and difference identities",
      "im2 13.3"
     ],
     [
@@ -10290,7 +10221,7 @@
    ],
    "objectives": [
     [
-     "Find trigonometric values using sum and difference identitites",
+     "Find trigonometric values using sum and difference identities",
      "im2 13.3"
     ]
    ]
@@ -10323,7 +10254,7 @@
      "im2 13.4"
     ],
     [
-     "Solve equations and determine extraneus solutions using trigonometric identities",
+     "Solve equations and determine extraneous solutions using trigonometric identities",
      "im2 13.5"
     ]
    ]
@@ -10351,7 +10282,7 @@
    ],
    "objectives": [
     [
-     "Solve equations and determine extraneus solutions using trigonometric identities",
+     "Solve equations and determine extraneous solutions using trigonometric identities",
      "im2 13.5"
     ]
    ]
@@ -10365,7 +10296,7 @@
    ],
    "objectives": [
     [
-     "Solve equations and determine extraneus solutions using trigonometric identities",
+     "Solve equations and determine extraneous solutions using trigonometric identities",
      "im2 13.5"
     ]
    ]
@@ -10389,7 +10320,7 @@
    ],
    "objectives": [
     [
-     "find and interpret average rate of change of a quadratic function",
+     "1b. Find and interpret the average rate of change",
      "im3 1.1"
     ]
    ]
@@ -10403,7 +10334,7 @@
    ],
    "objectives": [
     [
-     "find and interpret average rate of change of a quadratic function",
+     "1b. Find and interpret the average rate of change",
      "im3 1.1"
     ]
    ]
@@ -10415,7 +10346,12 @@
    "lessons": [
     "im3 1.1"
    ],
-   "objectives": []
+   "objectives": [
+    [
+     "1a. Graph quadratic functions",
+     "im3 1.1"
+    ]
+   ]
   },
   {
    "id": "math.us-hs.skill.determine-the-contextual-domain-and-range-of-a-quadratic-model",
@@ -10437,7 +10373,7 @@
    ],
    "objectives": [
     [
-     "find and interpret average rate of change of a quadratic function",
+     "1b. Find and interpret the average rate of change",
      "im3 1.1"
     ]
    ]
@@ -10451,7 +10387,7 @@
    ],
    "objectives": [
     [
-     "find and interpret average rate of change of a quadratic function",
+     "1b. Find and interpret the average rate of change",
      "im3 1.1"
     ]
    ]
@@ -10472,7 +10408,12 @@
    "lessons": [
     "im3 1.1"
    ],
-   "objectives": []
+   "objectives": [
+    [
+     "1a. Graph quadratic functions",
+     "im3 1.1"
+    ]
+   ]
   },
   {
    "id": "math.us-hs.skill.identify-a-quadratic-maximum-from-its-graph",
@@ -10491,12 +10432,7 @@
     "im3 1.1",
     "im3 2.2"
    ],
-   "objectives": [
-    [
-     "find and interpret average rate of change of a quadratic function",
-     "im3 1.1"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.state-the-domain-and-range-of-a-quadratic-from-its-graph",
@@ -10516,7 +10452,7 @@
    ],
    "objectives": [
     [
-     "estimate solutions of quadratic equations by graphing",
+     "1c. Solve quadratic equations by graphing",
      "im3 1.2"
     ]
    ]
@@ -10530,7 +10466,7 @@
    ],
    "objectives": [
     [
-     "estimate solutions of quadratic equations by graphing",
+     "1c. Solve quadratic equations by graphing",
      "im3 1.2"
     ]
    ]
@@ -10544,7 +10480,7 @@
    ],
    "objectives": [
     [
-     "estimate solutions of quadratic equations by graphing",
+     "1c. Solve quadratic equations by graphing",
      "im3 1.2"
     ]
    ]
@@ -10558,7 +10494,7 @@
    ],
    "objectives": [
     [
-     "perform operations with complex numbers",
+     "1f. Perform operations with complex numbers",
      "im3 1.3"
     ]
    ]
@@ -10572,7 +10508,7 @@
    ],
    "objectives": [
     [
-     "perform operations with complex numbers",
+     "1e. Understand and use the imaginary unit i",
      "im3 1.3"
     ]
    ]
@@ -10587,12 +10523,12 @@
    ],
    "objectives": [
     [
-     "solve quadratic equations by factoring",
-     "im3 1.4"
+     "1.5.A Identify key characteristics of a polynomial function related to its zeros when suitable factorizations are available or with technology",
+     "ap-precalc 1.5"
     ],
     [
-     "Identify key characteristics of a polynomial function related to its zeros when suitable factorizations are available or with technology.",
-     "ap-precalc 1.5"
+     "1i. Use the Zero Product Property",
+     "im3 1.4"
     ]
    ]
   },
@@ -10605,7 +10541,7 @@
    ],
    "objectives": [
     [
-     "solve quadratic equations by factoring",
+     "1j. Recognize special factor patterns (GCF, trinomials, difference of squares)",
      "im3 1.4"
     ]
    ]
@@ -10619,7 +10555,7 @@
    ],
    "objectives": [
     [
-     "solve quadratic equations by factoring",
+     "1g. Solve quadratic equations with imaginary solutions",
      "im3 1.4"
     ]
    ]
@@ -10633,7 +10569,7 @@
    ],
    "objectives": [
     [
-     "solve quadratic equations by completing the square",
+     "1k. Solve quadratic equations by completing the square",
      "im3 1.5"
     ]
    ]
@@ -10647,7 +10583,7 @@
    ],
    "objectives": [
     [
-     "use the discriminant to determine the number and type of roots of a quadratic equation",
+     "1o. Use the discriminant to determine the number and type of solutions",
      "im3 1.6"
     ]
    ]
@@ -10659,7 +10595,12 @@
    "lessons": [
     "im3 1.6"
    ],
-   "objectives": []
+   "objectives": [
+    [
+     "1n. Use the Quadratic Formula to solve equations",
+     "im3 1.6"
+    ]
+   ]
   },
   {
    "id": "math.us-hs.skill.graph-quadratic-inequalities-in-two-variables",
@@ -10670,7 +10611,7 @@
    ],
    "objectives": [
     [
-     "solve quadratic inequalities in two variables by graphing",
+     "1p. Graph quadratic inequalities in two variables",
      "im3 1.7"
     ]
    ]
@@ -10682,7 +10623,12 @@
    "lessons": [
     "im3 1.7"
    ],
-   "objectives": []
+   "objectives": [
+    [
+     "1r. Interpret solutions in context",
+     "im3 1.7"
+    ]
+   ]
   },
   {
    "id": "math.us-hs.skill.solve-polynomial-inequalities-using-sign-charts",
@@ -10694,7 +10640,7 @@
    ],
    "objectives": [
     [
-     "Identify key characteristics of a polynomial function related to its zeros when suitable factorizations are available or with technology.",
+     "1.5.A Identify key characteristics of a polynomial function related to its zeros when suitable factorizations are available or with technology",
      "ap-precalc 1.5"
     ]
    ]
@@ -10706,7 +10652,12 @@
    "lessons": [
     "im3 1.7"
    ],
-   "objectives": []
+   "objectives": [
+    [
+     "1q. Solve quadratic inequalities in one variable by graphing",
+     "im3 1.7"
+    ]
+   ]
   },
   {
    "id": "math.us-hs.skill.solve-systems-involving-a-linear-and-a-quadratic-equation",
@@ -10717,7 +10668,7 @@
    ],
    "objectives": [
     [
-     "solve systems of nonlinear relations",
+     "1s. Solve systems involving a linear and a quadratic equation",
      "im3 1.8"
     ]
    ]
@@ -10731,7 +10682,7 @@
    ],
    "objectives": [
     [
-     "solve systems of two quadratic equations",
+     "1t. Solve systems of two quadratic equations",
      "im3 1.8"
     ]
    ]
@@ -10746,8 +10697,8 @@
    ],
    "objectives": [
     [
-     "Describe end behaviors of polynomial functions.",
-     "ap-precalc 1.4"
+     "2b. Graph and analyze polynomial functions",
+     "im3 2.1"
     ]
    ]
   },
@@ -10761,7 +10712,7 @@
    ],
    "objectives": [
     [
-     "graph polynomial functions",
+     "2b. Graph and analyze polynomial functions",
      "im3 2.1"
     ]
    ]
@@ -10775,7 +10726,7 @@
    ],
    "objectives": [
     [
-     "graph power functions",
+     "2a. Graph and analyze power functions",
      "im3 2.1"
     ]
    ]
@@ -10790,11 +10741,7 @@
    ],
    "objectives": [
     [
-     "graph polynomial functions",
-     "im3 2.1"
-    ],
-    [
-     "Identify key characteristics of polynomial functions related to rates of change.",
+     "1.4.A Identify key characteristics of polynomial functions related to rates of change",
      "ap-precalc 1.4"
     ]
    ]
@@ -10808,7 +10755,7 @@
    ],
    "objectives": [
     [
-     "use the location principle to find zeros of a function",
+     "2c. Approximate zeros by graphing polynomial functions",
      "im3 2.2"
     ]
    ]
@@ -10822,7 +10769,7 @@
    ],
    "objectives": [
     [
-     "identify extrema of graphs of functions",
+     "2d. Find extrema of polynomial functions",
      "im3 2.2"
     ]
    ]
@@ -10836,7 +10783,7 @@
    ],
    "objectives": [
     [
-     "use the location principle to find zeros of a function",
+     "2c. Approximate zeros by graphing polynomial functions",
      "im3 2.2"
     ]
    ]
@@ -10860,12 +10807,12 @@
    ],
    "objectives": [
     [
-     "divide polynomials using long division",
-     "im3 2.4"
+     "1.11.B Determine the quotient of two polynomial functions using long division",
+     "ap-precalc 1.11"
     ],
     [
-     "Determine the quotient of two polynomial functions using long division.",
-     "ap-precalc 1.11"
+     "2g. Divide polynomials by using long division",
+     "im3 2.4"
     ]
    ]
   },
@@ -10878,7 +10825,7 @@
    ],
    "objectives": [
     [
-     "divide polynomials using synthetic division",
+     "2h. Divide polynomials by using synthetic division",
      "im3 2.4"
     ]
    ]
@@ -10902,12 +10849,12 @@
    ],
    "objectives": [
     [
-     "expand powers of binomials",
-     "im3 2.5"
+     "1.11.C Rewrite the repeated product of binomials using the binomial theorem",
+     "ap-precalc 1.11"
     ],
     [
-     "Rewrite the repeated product of binomials using the binomial theorem.",
-     "ap-precalc 1.11"
+     "2i. Expand powers of binomials by using Pascal's Triangle and the Binomial Theorem",
+     "im3 2.5"
     ]
    ]
   },
@@ -10920,7 +10867,7 @@
    ],
    "objectives": [
     [
-     "solve polynomial equations by graphing",
+     "3a. Solve polynomial equations by graphing",
      "im3 3.1"
     ]
    ]
@@ -10932,7 +10879,12 @@
    "lessons": [
     "im3 3.2"
    ],
-   "objectives": []
+   "objectives": [
+    [
+     "3b. Solve polynomial equations by factoring",
+     "im3 3.2"
+    ]
+   ]
   },
   {
    "id": "math.us-hs.skill.solve-polynomial-equations-by-factoring-using-the-zero-produ",
@@ -10943,7 +10895,7 @@
    ],
    "objectives": [
     [
-     "solve polynomial equations by factoring",
+     "3b. Solve polynomial equations by factoring",
      "im3 3.2"
     ]
    ]
@@ -10957,7 +10909,7 @@
    ],
    "objectives": [
     [
-     "solve polynomial equations in quadratic form",
+     "3c. Solve polynomial equations by writing them in quadratic form and factoring",
      "im3 3.2"
     ]
    ]
@@ -10969,7 +10921,12 @@
    "lessons": [
     "im3 3.2"
    ],
-   "objectives": []
+   "objectives": [
+    [
+     "3c. Solve polynomial equations by writing them in quadratic form and factoring",
+     "im3 3.2"
+    ]
+   ]
   },
   {
    "id": "math.us-hs.skill.prove-polynomial-identities-and-use-them-to-describe-numeric",
@@ -10980,7 +10937,7 @@
    ],
    "objectives": [
     [
-     "prove polynomial identities",
+     "3d. Prove polynomial identities and use them to describe numerical relationships",
      "im3 3.3"
     ]
    ]
@@ -10994,7 +10951,7 @@
    ],
    "objectives": [
     [
-     "apply the Remainder Theorem",
+     "3e. Evaluate functions by using synthetic substitution",
      "im3 3.4"
     ]
    ]
@@ -11008,7 +10965,7 @@
    ],
    "objectives": [
     [
-     "use the Factor Theorem to determine whether a binomial is a factor of a polynomial",
+     "3f. Use the Factor Theorem to determine factors of polynomials",
      "im3 3.4"
     ]
    ]
@@ -11023,11 +10980,7 @@
    ],
    "objectives": [
     [
-     "find zeros of polynomial functions",
-     "im3 3.5"
-    ],
-    [
-     "Identify key characteristics of a polynomial function related to its zeros when suitable factorizations are available or with technology.",
+     "1.5.A Identify key characteristics of a polynomial function related to its zeros when suitable factorizations are available or with technology",
      "ap-precalc 1.5"
     ]
    ]
@@ -11041,7 +10994,7 @@
    ],
    "objectives": [
     [
-     "use the Fundamental Theorem of Algebra",
+     "3g. Use the Fundamental Theorem of Algebra to determine the number and type of roots of polynomial equations",
      "im3 3.5"
     ]
    ]
@@ -11055,7 +11008,7 @@
    ],
    "objectives": [
     [
-     "find zeros of polynomial functions",
+     "3h. Determine the number and type of roots of polynomial equations, find zeros, and use zeros to graph polynomial functions",
      "im3 3.5"
     ]
    ]
@@ -11069,7 +11022,11 @@
    ],
    "objectives": [
     [
-     "use the Fundamental Theorem of Algebra",
+     "3g. Use the Fundamental Theorem of Algebra to determine the number and type of roots of polynomial equations",
+     "im3 3.5"
+    ],
+    [
+     "3h. Determine the number and type of roots of polynomial equations, find zeros, and use zeros to graph polynomial functions",
      "im3 3.5"
     ]
    ]
@@ -11083,7 +11040,7 @@
    ],
    "objectives": [
     [
-     "perform operations on functions",
+     "4a. Find sums, differences, products, and quotients of functions",
      "im3 4.1"
     ]
    ]
@@ -11097,7 +11054,7 @@
    ],
    "objectives": [
     [
-     "verify mathematically two relations or functions are inverses",
+     "4c. Find inverses of relations",
      "im3 4.2"
     ]
    ]
@@ -11111,7 +11068,7 @@
    ],
    "objectives": [
     [
-     "verify mathematically two relations or functions are inverses",
+     "4d. Verify that two relations are inverses by using compositions",
      "im3 4.2"
     ]
    ]
@@ -11125,7 +11082,11 @@
    ],
    "objectives": [
     [
-     "write expressions with rational exponents",
+     "4e. Simplify expressions involving radicals and rational exponents",
+     "im3 4.3"
+    ],
+    [
+     "4f. Simplify expressions in exponential or radical form",
      "im3 4.3"
     ]
    ]
@@ -11139,7 +11100,7 @@
    ],
    "objectives": [
     [
-     "graph square root functions",
+     "4g. Graph and analyze square root functions",
      "im3 4.4"
     ]
    ]
@@ -11153,7 +11114,7 @@
    ],
    "objectives": [
     [
-     "graph cube root functions",
+     "4h. Graph and analyze cube root functions",
      "im3 4.4"
     ]
    ]
@@ -11167,7 +11128,7 @@
    ],
    "objectives": [
     [
-     "graph square root functions",
+     "4g. Graph and analyze square root functions",
      "im3 4.4"
     ]
    ]
@@ -11181,7 +11142,7 @@
    ],
    "objectives": [
     [
-     "perform operations with radical expressions",
+     "4j. Add, subtract, and multiply radicals",
      "im3 4.5"
     ]
    ]
@@ -11195,7 +11156,7 @@
    ],
    "objectives": [
     [
-     "perform operations with radical expressions",
+     "4k. Divide and simplify radical expressions by rationalizing the denominator",
      "im3 4.5"
     ]
    ]
@@ -11207,12 +11168,7 @@
    "lessons": [
     "im3 4.6"
    ],
-   "objectives": [
-    [
-     "solve radical equations algebraically",
-     "im3 4.6"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.solve-radical-equations-by-graphing-systems-of-equations",
@@ -11223,7 +11179,7 @@
    ],
    "objectives": [
     [
-     "solve radical equations by graphing",
+     "4m. Solve radical equations by graphing systems of equations",
      "im3 4.6"
     ]
    ]
@@ -11237,7 +11193,7 @@
    ],
    "objectives": [
     [
-     "solve radical equations algebraically",
+     "4l. Solve radical equations in one variable and identify extraneous solutions",
      "im3 4.6"
     ]
    ]
@@ -11251,7 +11207,7 @@
    ],
    "objectives": [
     [
-     "graph exponential decay functions",
+     "5b. Graph exponential decay functions",
      "im3 5.1"
     ]
    ]
@@ -11265,7 +11221,7 @@
    ],
    "objectives": [
     [
-     "graph exponential growth functions",
+     "5a. Graph exponential growth functions",
      "im3 5.1"
     ]
    ]
@@ -11281,7 +11237,7 @@
    ],
    "objectives": [
     [
-     "solve exponential equations",
+     "5c. Solve exponential equations in one variable",
      "im3 5.2"
     ]
    ]
@@ -11295,21 +11251,21 @@
    ],
    "objectives": [
     [
-     "solve exponential inequalities",
+     "5d. Solve exponential inequalities in one variable",
      "im3 5.2"
     ]
    ]
   },
   {
    "id": "math.us-hs.skill.analyze-expressions-and-functions-involving-the-natural-base",
-   "title": "Analyze expressions and functions involving the natural base \\e\\",
+   "title": "Analyze expressions and functions involving the natural base e",
    "goal": "5e",
    "lessons": [
     "im3 5.3"
    ],
    "objectives": [
     [
-     "understand the natural base e, and use it to solve problems",
+     "5e. Analyze expressions and functions involving the natural base e",
      "im3 5.3"
     ]
    ]
@@ -11324,7 +11280,7 @@
    ],
    "objectives": [
     [
-     "understand the natural base e, and use it to solve problems",
+     "5e. Analyze expressions and functions involving the natural base e",
      "im3 5.3"
     ]
    ]
@@ -11336,12 +11292,7 @@
    "lessons": [
     "im3 5.4"
    ],
-   "objectives": [
-    [
-     "derive formulas for geometric series",
-     "im3 5.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.extend-and-graph-a-geometric-sequence",
@@ -11350,7 +11301,12 @@
    "lessons": [
     "im3 5.4"
    ],
-   "objectives": []
+   "objectives": [
+    [
+     "5f. Generate geometric sequences",
+     "im3 5.4"
+    ]
+   ]
   },
   {
    "id": "math.us-hs.skill.find-all-real-common-ratios-and-intermediate-geometric-terms",
@@ -11361,7 +11317,7 @@
    ],
    "objectives": [
     [
-     "understand and use geometric sequences",
+     "5f. Generate geometric sequences",
      "im3 5.4"
     ]
    ]
@@ -11375,7 +11331,7 @@
    ],
    "objectives": [
     [
-     "find sums of geometric series",
+     "5g. Find sums of geometric series",
      "im3 5.4"
     ]
    ]
@@ -11389,7 +11345,7 @@
    ],
    "objectives": [
     [
-     "understand and use geometric sequences",
+     "5f. Generate geometric sequences",
      "im3 5.4"
     ]
    ]
@@ -11401,12 +11357,7 @@
    "lessons": [
     "im3 5.4"
    ],
-   "objectives": [
-    [
-     "find sums of geometric series",
-     "im3 5.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.sum-a-geometric-series-from-a-later-index",
@@ -11417,7 +11368,7 @@
    ],
    "objectives": [
     [
-     "find sums of geometric series",
+     "5g. Find sums of geometric series",
      "im3 5.4"
     ]
    ]
@@ -11429,7 +11380,12 @@
    "lessons": [
     "im3 5.5"
    ],
-   "objectives": []
+   "objectives": [
+    [
+     "5h. Choose the best function type to model sets of data",
+     "im3 5.5"
+    ]
+   ]
   },
   {
    "id": "math.us-hs.skill.compare-regression-fits-on-the-original-response-scale",
@@ -11451,7 +11407,7 @@
    ],
    "objectives": [
     [
-     "Describe assumptions and restrictions related to building a function model.",
+     "1.13.B Describe assumptions and restrictions related to building a function model",
      "ap-precalc 1.13"
     ]
    ]
@@ -11466,12 +11422,12 @@
    ],
    "objectives": [
     [
-     "graph logarithmic functions",
-     "im3 6.1"
+     "2.11.A Identify key characteristics of logarithmic functions",
+     "ap-precalc 2.11"
     ],
     [
-     "Identify key characteristics of logarithmic functions.",
-     "ap-precalc 2.11"
+     "6b. Graph and analyze logarithmic functions",
+     "im3 6.1"
     ]
    ]
   },
@@ -11485,11 +11441,7 @@
    ],
    "objectives": [
     [
-     "write and evaluate logarithms",
-     "im3 6.1"
-    ],
-    [
-     "Construct the inverse function for exponential and logarithmic functions.",
+     "2.13.B Construct the inverse function for exponential and logarithmic functions",
      "ap-precalc 2.13"
     ]
    ]
@@ -11504,7 +11456,7 @@
    ],
    "objectives": [
     [
-     "write and evaluate logarithms",
+     "6a. Write logarithmic expressions in exponential form and write exponential expressions in logarithmic form",
      "im3 6.1"
     ]
    ]
@@ -11520,12 +11472,12 @@
    ],
    "objectives": [
     [
-     "simplify logarithmic expressions",
-     "im3 6.2"
+     "2.12.A Rewrite logarithmic expressions in equivalent forms",
+     "ap-precalc 2.12"
     ],
     [
-     "Rewrite logarithmic expressions in equivalent forms.",
-     "ap-precalc 2.12"
+     "6d. Simplify and evaluate expressions by using the properties of logarithms",
+     "im3 6.2"
     ]
    ]
   },
@@ -11540,12 +11492,8 @@
    ],
    "objectives": [
     [
-     "solve logarithmic equations",
+     "6c. Solve logarithmic equations using properties of equality",
      "im3 6.2"
-    ],
-    [
-     "solve logarithmic equations",
-     "im3 6.3"
     ]
    ]
   },
@@ -11560,12 +11508,12 @@
    ],
    "objectives": [
     [
-     "write and evaluate logarithms",
-     "im3 6.3"
+     "2.9.A Evaluate logarithmic expressions",
+     "ap-precalc 2.9"
     ],
     [
-     "Evaluate logarithmic expressions.",
-     "ap-precalc 2.9"
+     "6a. Write logarithmic expressions in exponential form and write exponential expressions in logarithmic form",
+     "im3 6.1"
     ]
    ]
   },
@@ -11576,12 +11524,7 @@
    "lessons": [
     "im3 6.3"
    ],
-   "objectives": [
-    [
-     "solve logarithmic equations",
-     "im3 6.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.solve-exponential-equations-by-using-common-logarithms",
@@ -11592,7 +11535,7 @@
    ],
    "objectives": [
     [
-     "solve exponential equations by using common logarithms",
+     "6e. Solve exponential equations by using common logarithms",
      "im3 6.3"
     ]
    ]
@@ -11604,12 +11547,7 @@
    "lessons": [
     "im3 6.4"
    ],
-   "objectives": [
-    [
-     "model datasets with natural logarithmic functions using technology",
-     "im3 6.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.simplify-expressions-with-natural-logarithms",
@@ -11620,7 +11558,7 @@
    ],
    "objectives": [
     [
-     "simplify logarithmic expressions",
+     "6g. Simplify expressions with natural logarithms",
      "im3 6.4"
     ]
    ]
@@ -11634,7 +11572,7 @@
    ],
    "objectives": [
     [
-     "solve exponential equations by using natural logarithms",
+     "6h. Solve exponential equations by using natural logarithms",
      "im3 6.4"
     ]
    ]
@@ -11646,12 +11584,7 @@
    "lessons": [
     "im3 6.5"
    ],
-   "objectives": [
-    [
-     "write and solve exponential growth and decay equations using logarithms",
-     "im3 6.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.fit-a-continuous-exponential-rate",
@@ -11660,12 +11593,7 @@
    "lessons": [
     "im3 6.5"
    ],
-   "objectives": [
-    [
-     "write and solve exponential growth and decay equations using logarithms",
-     "im3 6.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.write-and-solve-exponential-decay-equations",
@@ -11676,7 +11604,7 @@
    ],
    "objectives": [
     [
-     "write and solve exponential growth and decay equations using logarithms",
+     "6j. Write and solve exponential decay equations",
      "im3 6.5"
     ]
    ]
@@ -11690,7 +11618,7 @@
    ],
    "objectives": [
     [
-     "write and solve exponential growth and decay equations using logarithms",
+     "6i. Write and solve exponential growth equations and inequalities",
      "im3 6.5"
     ]
    ]
@@ -11706,20 +11634,7 @@
     "im3 7.4",
     "im3 7.6"
    ],
-   "objectives": [
-    [
-     "multiply and divide rational expressions",
-     "im3 7.1"
-    ],
-    [
-     "add and subtract rational expressions",
-     "im3 7.2"
-    ],
-    [
-     "graph and analyze reciprocal functions",
-     "im3 7.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.simplify-complex-fractions",
@@ -11730,7 +11645,7 @@
    ],
    "objectives": [
     [
-     "add and subtract rational expressions",
+     "7d. Simplify complex fractions",
      "im3 7.2"
     ]
    ]
@@ -11744,7 +11659,7 @@
    ],
    "objectives": [
     [
-     "multiply and divide rational expressions",
+     "7a. Simplify rational expressions",
      "im3 7.1"
     ]
    ]
@@ -11758,7 +11673,7 @@
    ],
    "objectives": [
     [
-     "multiply and divide rational expressions",
+     "7b. Simplify rational expressions by multiplying and dividing",
      "im3 7.1"
     ]
    ]
@@ -11772,7 +11687,7 @@
    ],
    "objectives": [
     [
-     "add and subtract rational expressions",
+     "7c. Simplify rational expressions by adding and subtracting",
      "im3 7.2"
     ]
    ]
@@ -11786,7 +11701,7 @@
    ],
    "objectives": [
     [
-     "graph and analyze reciprocal functions",
+     "7f. Graph and write reciprocal functions by using transformations",
      "im3 7.3"
     ]
    ]
@@ -11800,7 +11715,7 @@
    ],
    "objectives": [
     [
-     "graph and analyze reciprocal functions",
+     "7e. Graph reciprocal functions by making tables of values",
      "im3 7.3"
     ]
    ]
@@ -11815,12 +11730,8 @@
    ],
    "objectives": [
     [
-     "Determine holes in graphs of rational functions.",
+     "1.10.A Determine holes in graphs of rational functions",
      "ap-precalc 1.10"
-    ],
-    [
-     "graph and analyze rational functions",
-     "im3 7.4"
     ]
    ]
   },
@@ -11834,11 +11745,7 @@
    ],
    "objectives": [
     [
-     "graph and analyze rational functions",
-     "im3 7.4"
-    ],
-    [
-     "Determine the zeros of rational functions.",
+     "1.8.A Determine the zeros of rational functions",
      "ap-precalc 1.8"
     ]
    ]
@@ -11850,12 +11757,7 @@
    "lessons": [
     "im3 7.4"
    ],
-   "objectives": [
-    [
-     "graph and analyze rational functions",
-     "im3 7.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.graph-and-analyze-rational-functions-with-oblique-asymptotes",
@@ -11866,7 +11768,7 @@
    ],
    "objectives": [
     [
-     "graph and analyze rational functions",
+     "7h. Graph and analyze rational functions with oblique asymptotes",
      "im3 7.4"
     ]
    ]
@@ -11880,7 +11782,7 @@
    ],
    "objectives": [
     [
-     "graph and analyze rational functions",
+     "7g. Graph and analyze rational functions with vertical and horizontal asymptotes",
      "im3 7.4"
     ]
    ]
@@ -11895,11 +11797,7 @@
    ],
    "objectives": [
     [
-     "graph and analyze rational functions",
-     "im3 7.4"
-    ],
-    [
-     "Determine vertical asymptotes of graphs of rational functions.",
+     "1.9.A Determine vertical asymptotes of graphs of rational functions",
      "ap-precalc 1.9"
     ]
    ]
@@ -11922,11 +11820,7 @@
    ],
    "objectives": [
     [
-     "recognize and solve direct variation equations",
-     "im3 7.5"
-    ],
-    [
-     "recognize and solve inverse variation equations",
+     "7j. Recognize and solve inverse and combined variation equations",
      "im3 7.5"
     ]
    ]
@@ -11940,7 +11834,7 @@
    ],
    "objectives": [
     [
-     "recognize and solve direct variation equations",
+     "7i. Recognize and solve direct and joint variation equations",
      "im3 7.5"
     ]
    ]
@@ -11954,7 +11848,7 @@
    ],
    "objectives": [
     [
-     "recognize and solve inverse variation equations",
+     "7j. Recognize and solve inverse and combined variation equations",
      "im3 7.5"
     ]
    ]
@@ -11968,7 +11862,7 @@
    ],
    "objectives": [
     [
-     "recognize and solve joint variation equations",
+     "7i. Recognize and solve direct and joint variation equations",
      "im3 7.5"
     ]
    ]
@@ -11980,16 +11874,7 @@
    "lessons": [
     "im3 7.5"
    ],
-   "objectives": [
-    [
-     "recognize and solve direct variation equations",
-     "im3 7.5"
-    ],
-    [
-     "recognize and solve joint variation equations",
-     "im3 7.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.recognize-and-solve-inverse-and-combined-variation-equations",
@@ -12001,12 +11886,8 @@
    ],
    "objectives": [
     [
-     "Construct a rational function model based on a context.",
+     "1.14.B Construct a rational function model based on a context",
      "ap-precalc 1.14"
-    ],
-    [
-     "recognize and solve inverse variation equations",
-     "im3 7.5"
     ]
    ]
   },
@@ -12017,12 +11898,7 @@
    "lessons": [
     "im3 7.6"
    ],
-   "objectives": [
-    [
-     "solve rational equations and inequalities algebraically and by graphing",
-     "im3 7.6"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.solve-rational-equations-by-graphing",
@@ -12031,12 +11907,7 @@
    "lessons": [
     "im3 7.6"
    ],
-   "objectives": [
-    [
-     "solve rational equations and inequalities algebraically and by graphing",
-     "im3 7.6"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.solve-rational-equations-in-one-variable",
@@ -12047,7 +11918,7 @@
    ],
    "objectives": [
     [
-     "solve rational equations and inequalities algebraically and by graphing",
+     "7k. Solve rational equations in one variable",
      "im3 7.6"
     ]
    ]
@@ -12062,12 +11933,8 @@
    ],
    "objectives": [
     [
-     "Determine the zeros of rational functions.",
+     "1.8.A Determine the zeros of rational functions",
      "ap-precalc 1.8"
-    ],
-    [
-     "solve rational equations and inequalities algebraically and by graphing",
-     "im3 7.6"
     ]
    ]
   },
@@ -12080,7 +11947,7 @@
    ],
    "objectives": [
     [
-     "solve rational equations and inequalities algebraically and by graphing",
+     "7l. Solve rational inequalities in one variable",
      "im3 7.6"
     ]
    ]
@@ -12094,7 +11961,7 @@
    ],
    "objectives": [
     [
-     "classify sampling methods and identify bias in samples and survey questions",
+     "8a. Classify sampling methods and identify bias in samples and survey questions",
      "im3 8.1"
     ]
    ]
@@ -12106,7 +11973,12 @@
    "lessons": [
     "im3 8.1"
    ],
-   "objectives": []
+   "objectives": [
+    [
+     "8b. Distinguish among sample surveys, experiments, and observational studies",
+     "im3 8.1"
+    ]
+   ]
   },
   {
    "id": "math.us-hs.skill.evaluate-conclusions-from-a-study",
@@ -12115,12 +11987,7 @@
    "lessons": [
     "im3 8.1"
    ],
-   "objectives": [
-    [
-     "use sample data to make inferences about populations",
-     "im3 8.1"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.identify-a-systematic-sample",
@@ -12129,12 +11996,7 @@
    "lessons": [
     "im3 8.1"
    ],
-   "objectives": [
-    [
-     "classify sampling methods and identify bias in samples and survey questions",
-     "im3 8.1"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.plan-a-sample-survey-with-unbiased-questions",
@@ -12143,12 +12005,7 @@
    "lessons": [
     "im3 8.1"
    ],
-   "objectives": [
-    [
-     "classify sampling methods and identify bias in samples and survey questions",
-     "im3 8.1"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.compare-theoretical-and-experimental-probabilities",
@@ -12159,7 +12016,7 @@
    ],
    "objectives": [
     [
-     "compare theoretical and experimental probabilities",
+     "8c. Compare theoretical and experimental probabilities",
      "im3 8.2"
     ]
    ]
@@ -12173,7 +12030,7 @@
    ],
    "objectives": [
     [
-     "explore experimental probabilities and fair decision making",
+     "8d. Determine whether models are consistent with results from simulations of real-life situations",
      "im3 8.2"
     ]
    ]
@@ -12187,7 +12044,7 @@
    ],
    "objectives": [
     [
-     "describe and compare distributions by finding their mean and standard deviation",
+     "8e. Describe distributions by finding their mean and standard deviation",
      "im3 8.3"
     ]
    ]
@@ -12201,7 +12058,7 @@
    ],
    "objectives": [
     [
-     "use statistics and normal distributions to analyze data",
+     "8g. Analyze normally distributed variables by using the Empirical Rule",
      "im3 8.4"
     ]
    ]
@@ -12215,7 +12072,7 @@
    ],
    "objectives": [
     [
-     "use statistics and normal distributions to analyze data",
+     "8h. Analyze standardized data and distributions by using z-values",
      "im3 8.4"
     ]
    ]
@@ -12229,7 +12086,7 @@
    ],
    "objectives": [
     [
-     "use statistics and normal distributions to analyze data",
+     "8h. Analyze standardized data and distributions by using z-values",
      "im3 8.4"
     ]
    ]
@@ -12243,7 +12100,7 @@
    ],
    "objectives": [
     [
-     "classify variables and analyze probability distributions to determine expected outcomes",
+     "8f. Classify variables and analyze probability distributions to determine expected outcomes",
      "im3 8.4"
     ]
    ]
@@ -12257,7 +12114,7 @@
    ],
    "objectives": [
     [
-     "classify variables and analyze probability distributions to determine expected outcomes",
+     "8f. Classify variables and analyze probability distributions to determine expected outcomes",
      "im3 8.4"
     ]
    ]
@@ -12269,12 +12126,7 @@
    "lessons": [
     "im3 8.4"
    ],
-   "objectives": [
-    [
-     "use statistics and normal distributions to analyze data",
-     "im3 8.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.calculate-the-margin-of-error-for-a-population-mean",
@@ -12283,12 +12135,7 @@
    "lessons": [
     "im3 8.5"
    ],
-   "objectives": [
-    [
-     "use sample data to make inferences about populations",
-     "im3 8.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.check-the-counts-behind-a-proportion-interval",
@@ -12297,12 +12144,7 @@
    "lessons": [
     "im3 8.5"
    ],
-   "objectives": [
-    [
-     "use sample data to make inferences about populations",
-     "im3 8.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.use-sample-data-to-infer-a-population-mean-by-using-confiden",
@@ -12313,7 +12155,7 @@
    ],
    "objectives": [
     [
-     "use sample data to make inferences about populations",
+     "8i. Use sample data to infer a population mean by using confidence intervals",
      "im3 8.5"
     ]
    ]
@@ -12327,7 +12169,7 @@
    ],
    "objectives": [
     [
-     "use sample data to make inferences about populations",
+     "8j. Use sample data to infer a population proportion by using confidence intervals",
      "im3 8.5"
     ]
    ]
@@ -12341,7 +12183,7 @@
    ],
    "objectives": [
     [
-     "convert between degree and radian measures of angles",
+     "9b. Convert between degree and radian measures and find arc lengths by using central angles",
      "im3 9.1"
     ]
    ]
@@ -12355,7 +12197,7 @@
    ],
    "objectives": [
     [
-     "draw angles in standard position",
+     "9a. Draw angles in standard position and identify coterminal angles",
      "im3 9.1"
     ]
    ]
@@ -12367,12 +12209,7 @@
    "lessons": [
     "im3 9.1"
    ],
-   "objectives": [
-    [
-     "draw angles in standard position",
-     "im3 9.1"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.find-arc-length-from-radius-and-radian-measure",
@@ -12383,7 +12220,7 @@
    ],
    "objectives": [
     [
-     "convert between degree and radian measures of angles",
+     "9b. Convert between degree and radian measures and find arc lengths by using central angles",
      "im3 9.1"
     ]
    ]
@@ -12397,7 +12234,7 @@
    ],
    "objectives": [
     [
-     "draw angles in standard position",
+     "9a. Draw angles in standard position and identify coterminal angles",
      "im3 9.1"
     ]
    ]
@@ -12414,11 +12251,7 @@
    ],
    "objectives": [
     [
-     "find values of trigonometric functions using general and reference angles",
-     "im3 9.2"
-    ],
-    [
-     "Construct representations of the tangent function using the unit circle.",
+     "3.8.A Construct representations of the tangent function using the unit circle",
      "ap-precalc 3.8"
     ]
    ]
@@ -12442,12 +12275,8 @@
    ],
    "objectives": [
     [
-     "find values of trigonometric functions using general and reference angles",
+     "9e. Find values of trigonometric functions by using reference angles",
      "im3 9.2"
-    ],
-    [
-     "find trigonometric values using the unit circle and properties of periodic functions",
-     "im3 9.3"
     ]
    ]
   },
@@ -12460,7 +12289,7 @@
    ],
    "objectives": [
     [
-     "find values of trigonometric functions using general and reference angles",
+     "9c. Find values of trigonometric functions for acute angles",
      "im3 9.2"
     ]
    ]
@@ -12474,7 +12303,7 @@
    ],
    "objectives": [
     [
-     "find values of trigonometric functions using general and reference angles",
+     "9d. Find values of trigonometric functions of general angles",
      "im3 9.2"
     ]
    ]
@@ -12489,7 +12318,7 @@
    ],
    "objectives": [
     [
-     "Describe key characteristics of a periodic function based on a verbal representation.",
+     "3.1.B Describe key characteristics of a periodic function based on a verbal representation",
      "ap-precalc 3.1"
     ]
    ]
@@ -12504,11 +12333,7 @@
    ],
    "objectives": [
     [
-     "find trigonometric values using the unit circle and properties of periodic functions",
-     "im3 9.3"
-    ],
-    [
-     "Determine the sine, cosine, and tangent of an angle using the unit circle.",
+     "3.2.A Determine the sine, cosine, and tangent of an angle using the unit circle",
      "ap-precalc 3.2"
     ]
    ]
@@ -12523,11 +12348,7 @@
    ],
    "objectives": [
     [
-     "find trigonometric values using the unit circle and properties of periodic functions",
-     "im3 9.3"
-    ],
-    [
-     "Determine coordinates of points on a circle centered at the origin.",
+     "3.3.A Determine coordinates of points on a circle centered at the origin",
      "ap-precalc 3.3"
     ]
    ]
@@ -12541,7 +12362,7 @@
    ],
    "objectives": [
     [
-     "find trigonometric values using the unit circle and properties of periodic functions",
+     "9f. Find values of trigonometric functions given a point on a unit circle or the measure of a special angle",
      "im3 9.3"
     ]
    ]
@@ -12555,7 +12376,7 @@
    ],
    "objectives": [
     [
-     "find trigonometric values using the unit circle and properties of periodic functions",
+     "9g. Find values of trigonometric functions that model periodic events",
      "im3 9.3"
     ]
    ]
@@ -12568,7 +12389,12 @@
     "im3 9.3",
     "im3 9.4"
    ],
-   "objectives": []
+   "objectives": [
+    [
+     "9i. Model periodic real-world situations with sine and cosine functions",
+     "im3 9.4"
+    ]
+   ]
   },
   {
    "id": "math.us-hs.skill.read-a-period-from-consecutive-peaks-or-troughs",
@@ -12588,7 +12414,7 @@
    ],
    "objectives": [
     [
-     "graph and analyze sine and cosine functions and their reciprocals",
+     "9h. Graph and analyze sine and cosine functions",
      "im3 9.4"
     ]
    ]
@@ -12602,7 +12428,7 @@
    ],
    "objectives": [
     [
-     "graph and analyze sine and cosine functions and their reciprocals",
+     "9h. Graph and analyze sine and cosine functions",
      "im3 9.4"
     ]
    ]
@@ -12618,12 +12444,12 @@
    ],
    "objectives": [
     [
-     "graph and analyze sine and cosine functions and their reciprocals",
-     "im3 9.4"
+     "3.5.A Identify key characteristics of the sine and cosine functions",
+     "ap-precalc 3.5"
     ],
     [
-     "Identify key characteristics of the sine and cosine functions.",
-     "ap-precalc 3.5"
+     "9h. Graph and analyze sine and cosine functions",
+     "im3 9.4"
     ]
    ]
   },
@@ -12634,7 +12460,12 @@
    "lessons": [
     "im3 9.4"
    ],
-   "objectives": []
+   "objectives": [
+    [
+     "9h. Graph and analyze sine and cosine functions",
+     "im3 9.4"
+    ]
+   ]
   },
   {
    "id": "math.us-hs.skill.write-and-graph-sinusoidal-function-transformations",
@@ -12646,11 +12477,7 @@
    ],
    "objectives": [
     [
-     "graph and analyze sine and cosine functions and their reciprocals",
-     "im3 9.4"
-    ],
-    [
-     "Identify the amplitude, vertical shift, period, and phase shift of a sinusoidal function.",
+     "3.6.A Identify the amplitude, vertical shift, period, and phase shift of a sinusoidal function",
      "ap-precalc 3.6"
     ]
    ]
@@ -12665,15 +12492,7 @@
    ],
    "objectives": [
     [
-     "graph and analyze sine and cosine functions and their reciprocals",
-     "im3 9.5"
-    ],
-    [
-     "graph and analyze the tangent function and its reciprocal",
-     "im3 9.5"
-    ],
-    [
-     "Identify key characteristics of functions that involve quotients of the sine and cosine functions.",
+     "3.11.A Identify key characteristics of functions that involve quotients of the sine and cosine functions",
      "ap-precalc 3.11"
     ]
    ]
@@ -12688,15 +12507,11 @@
    ],
    "objectives": [
     [
-     "graph and analyze the tangent function and its reciprocal",
-     "im3 9.5"
-    ],
-    [
-     "Describe key characteristics of the tangent function.",
+     "3.8.B Describe key characteristics of the tangent function",
      "ap-precalc 3.8"
     ],
     [
-     "Describe additive and multiplicative transformations involving the tangent function.",
+     "3.8.C Describe additive and multiplicative transformations involving the tangent function",
      "ap-precalc 3.8"
     ]
    ]
@@ -12710,11 +12525,7 @@
    ],
    "objectives": [
     [
-     "graph and analyze sine and cosine functions and their reciprocals",
-     "im3 9.5"
-    ],
-    [
-     "graph and analyze the tangent function and its reciprocal",
+     "9k. Graph and analyze reciprocal trigonometric functions",
      "im3 9.5"
     ]
    ]
@@ -12728,7 +12539,7 @@
    ],
    "objectives": [
     [
-     "graph and analyze the tangent function and its reciprocal",
+     "9j. Graph and analyze tangent functions",
      "im3 9.5"
     ]
    ]
@@ -12751,7 +12562,7 @@
    ],
    "objectives": [
     [
-     "graph translations of trigonometric functions",
+     "9l. Graph horizontal translations of trigonometric functions",
      "im3 9.6"
     ]
    ]
@@ -12765,7 +12576,7 @@
    ],
    "objectives": [
     [
-     "graph translations of trigonometric functions",
+     "9m. Graph vertical translations of trigonometric functions",
      "im3 9.6"
     ]
    ]
@@ -12780,11 +12591,7 @@
    ],
    "objectives": [
     [
-     "graph translations of trigonometric functions",
-     "im3 9.6"
-    ],
-    [
-     "Construct sinusoidal function models of periodic phenomena.",
+     "3.7.A Construct sinusoidal function models of periodic phenomena",
      "ap-precalc 3.7"
     ]
    ]
@@ -12799,11 +12606,7 @@
    ],
    "objectives": [
     [
-     "graph translations of trigonometric functions",
-     "im3 9.6"
-    ],
-    [
-     "Identify the amplitude, vertical shift, period, and phase shift of a sinusoidal function.",
+     "3.6.A Identify the amplitude, vertical shift, period, and phase shift of a sinusoidal function",
      "ap-precalc 3.6"
     ]
    ]
@@ -12818,7 +12621,7 @@
    ],
    "objectives": [
     [
-     "find angle measures by using inverse trigonometric functions",
+     "9n. Find values of angle measures by using inverse trigonometric functions",
      "im3 9.7"
     ]
    ]
@@ -12830,12 +12633,7 @@
    "lessons": [
     "im3 9.7"
    ],
-   "objectives": [
-    [
-     "solve trigonometric equations",
-     "im3 9.7"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.find-values-of-angle-measures-by-using-inverse-trigonometric",
@@ -12846,7 +12644,7 @@
    ],
    "objectives": [
     [
-     "find angle measures by using inverse trigonometric functions",
+     "9n. Find values of angle measures by using inverse trigonometric functions",
      "im3 9.7"
     ]
    ]
@@ -12861,11 +12659,7 @@
    ],
    "objectives": [
     [
-     "solve trigonometric equations",
-     "im3 9.7"
-    ],
-    [
-     "Solve equations and inequalities involving trigonometric functions.",
+     "3.10.A Solve equations and inequalities involving trigonometric functions",
      "ap-precalc 3.10"
     ]
    ]
@@ -12879,7 +12673,7 @@
    ],
    "objectives": [
     [
-     "Describe how the input and output values of a function vary together by comparing function values.",
+     "1.1.A Describe how the input and output values of a function vary together by comparing function values",
      "ap-precalc 1.1"
     ]
    ]
@@ -12893,7 +12687,7 @@
    ],
    "objectives": [
     [
-     "Describe how the input and output values of a function vary together by comparing function values.",
+     "1.1.A Describe how the input and output values of a function vary together by comparing function values",
      "ap-precalc 1.1"
     ]
    ]
@@ -12907,7 +12701,7 @@
    ],
    "objectives": [
     [
-     "Describe how the input and output values of a function vary together by comparing function values.",
+     "1.1.A Describe how the input and output values of a function vary together by comparing function values",
      "ap-precalc 1.1"
     ]
    ]
@@ -12921,7 +12715,7 @@
    ],
    "objectives": [
     [
-     "Describe how the input and output values of a function vary together by comparing function values.",
+     "1.1.A Describe how the input and output values of a function vary together by comparing function values",
      "ap-precalc 1.1"
     ]
    ]
@@ -12935,7 +12729,7 @@
    ],
    "objectives": [
     [
-     "Construct a graph representing two quantities that vary with respect to each other in a contextual scenario.",
+     "1.1.B Construct a graph representing two quantities that vary with respect to each other in a contextual scenario",
      "ap-precalc 1.1"
     ]
    ]
@@ -12949,7 +12743,7 @@
    ],
    "objectives": [
     [
-     "Compare the rates of change at two points using average rates of change near the points.",
+     "1.2.A Compare the rates of change at two points using average rates of change near the points",
      "ap-precalc 1.2"
     ]
    ]
@@ -12963,7 +12757,7 @@
    ],
    "objectives": [
     [
-     "Describe how two quantities vary together at different points and over different intervals of a function.",
+     "1.2.B Describe how two quantities vary together at different points and over different intervals of a function",
      "ap-precalc 1.2"
     ]
    ]
@@ -12978,11 +12772,11 @@
    ],
    "objectives": [
     [
-     "Describe how two quantities vary together at different points and over different intervals of a function.",
+     "1.2.B Describe how two quantities vary together at different points and over different intervals of a function",
      "ap-precalc 1.2"
     ],
     [
-     "Determine the average rates of change for sequences and functions, including linear, quadratic, and other function types.",
+     "1.3.A Determine the average rates of change for sequences and functions, including linear, quadratic, and other function types",
      "ap-precalc 1.3"
     ]
    ]
@@ -12996,7 +12790,7 @@
    ],
    "objectives": [
     [
-     "Describe how two quantities vary together at different points and over different intervals of a function.",
+     "1.2.B Describe how two quantities vary together at different points and over different intervals of a function",
      "ap-precalc 1.2"
     ]
    ]
@@ -13010,7 +12804,7 @@
    ],
    "objectives": [
     [
-     "Describe how two quantities vary together at different points and over different intervals of a function.",
+     "1.2.B Describe how two quantities vary together at different points and over different intervals of a function",
      "ap-precalc 1.2"
     ]
    ]
@@ -13024,7 +12818,7 @@
    ],
    "objectives": [
     [
-     "Determine the change in the average rates of change for linear, quadratic, and other function types.",
+     "1.3.B Determine the change in the average rates of change for linear, quadratic, and other function types",
      "ap-precalc 1.3"
     ]
    ]
@@ -13039,11 +12833,11 @@
    ],
    "objectives": [
     [
-     "Determine the change in the average rates of change for linear, quadratic, and other function types.",
+     "1.3.B Determine the change in the average rates of change for linear, quadratic, and other function types",
      "ap-precalc 1.3"
     ],
     [
-     "Identify key characteristics of the sine and cosine functions.",
+     "3.5.A Identify key characteristics of the sine and cosine functions",
      "ap-precalc 3.5"
     ]
    ]
@@ -13057,7 +12851,7 @@
    ],
    "objectives": [
     [
-     "Identify key characteristics of polynomial functions related to rates of change.",
+     "1.4.A Identify key characteristics of polynomial functions related to rates of change",
      "ap-precalc 1.4"
     ]
    ]
@@ -13071,7 +12865,7 @@
    ],
    "objectives": [
     [
-     "Determine if a polynomial function is even or odd.",
+     "1.5.B Determine if a polynomial function is even or odd",
      "ap-precalc 1.5"
     ]
    ]
@@ -13085,7 +12879,7 @@
    ],
    "objectives": [
     [
-     "Identify key characteristics of a polynomial function related to its zeros when suitable factorizations are available or with technology.",
+     "1.5.A Identify key characteristics of a polynomial function related to its zeros when suitable factorizations are available or with technology",
      "ap-precalc 1.5"
     ]
    ]
@@ -13099,7 +12893,7 @@
    ],
    "objectives": [
     [
-     "Identify key characteristics of a polynomial function related to its zeros when suitable factorizations are available or with technology.",
+     "1.5.A Identify key characteristics of a polynomial function related to its zeros when suitable factorizations are available or with technology",
      "ap-precalc 1.5"
     ]
    ]
@@ -13113,7 +12907,7 @@
    ],
    "objectives": [
     [
-     "Identify key characteristics of a polynomial function related to its zeros when suitable factorizations are available or with technology.",
+     "1.5.A Identify key characteristics of a polynomial function related to its zeros when suitable factorizations are available or with technology",
      "ap-precalc 1.5"
     ]
    ]
@@ -13127,7 +12921,7 @@
    ],
    "objectives": [
     [
-     "Describe end behaviors of polynomial functions.",
+     "1.6.A Describe end behaviors of polynomial functions",
      "ap-precalc 1.6"
     ]
    ]
@@ -13141,7 +12935,7 @@
    ],
    "objectives": [
     [
-     "Describe end behaviors of polynomial functions.",
+     "1.6.A Describe end behaviors of polynomial functions",
      "ap-precalc 1.6"
     ]
    ]
@@ -13155,7 +12949,7 @@
    ],
    "objectives": [
     [
-     "Describe end behaviors of polynomial functions.",
+     "1.6.A Describe end behaviors of polynomial functions",
      "ap-precalc 1.6"
     ]
    ]
@@ -13169,7 +12963,7 @@
    ],
    "objectives": [
     [
-     "Describe end behaviors of polynomial functions.",
+     "1.6.A Describe end behaviors of polynomial functions",
      "ap-precalc 1.6"
     ]
    ]
@@ -13183,7 +12977,7 @@
    ],
    "objectives": [
     [
-     "Describe end behaviors of polynomial functions.",
+     "1.6.A Describe end behaviors of polynomial functions",
      "ap-precalc 1.6"
     ]
    ]
@@ -13197,7 +12991,7 @@
    ],
    "objectives": [
     [
-     "Describe end behaviors of rational functions.",
+     "1.7.A Describe end behaviors of rational functions",
      "ap-precalc 1.7"
     ]
    ]
@@ -13211,7 +13005,7 @@
    ],
    "objectives": [
     [
-     "Determine vertical asymptotes of graphs of rational functions.",
+     "1.9.A Determine vertical asymptotes of graphs of rational functions",
      "ap-precalc 1.9"
     ]
    ]
@@ -13225,7 +13019,7 @@
    ],
    "objectives": [
     [
-     "Determine holes in graphs of rational functions.",
+     "1.10.A Determine holes in graphs of rational functions",
      "ap-precalc 1.10"
     ]
    ]
@@ -13239,7 +13033,7 @@
    ],
    "objectives": [
     [
-     "Rewrite polynomial and rational expressions in equivalent forms.",
+     "1.11.A Rewrite polynomial and rational expressions in equivalent forms",
      "ap-precalc 1.11"
     ]
    ]
@@ -13253,7 +13047,7 @@
    ],
    "objectives": [
     [
-     "Construct a function that is an additive and/or multiplicative transformation of another function.",
+     "1.12.A Construct a function that is an additive and/or multiplicative transformation of another function",
      "ap-precalc 1.12"
     ]
    ]
@@ -13267,7 +13061,7 @@
    ],
    "objectives": [
     [
-     "Construct a function that is an additive and/or multiplicative transformation of another function.",
+     "1.12.A Construct a function that is an additive and/or multiplicative transformation of another function",
      "ap-precalc 1.12"
     ]
    ]
@@ -13281,7 +13075,7 @@
    ],
    "objectives": [
     [
-     "Identify an appropriate function type to construct a function model for a given scenario.",
+     "1.13.A Identify an appropriate function type to construct a function model for a given scenario",
      "ap-precalc 1.13"
     ]
    ]
@@ -13295,7 +13089,7 @@
    ],
    "objectives": [
     [
-     "Construct a rational function model based on a context.",
+     "1.14.B Construct a rational function model based on a context",
      "ap-precalc 1.14"
     ]
    ]
@@ -13310,11 +13104,11 @@
    ],
    "objectives": [
     [
-     "Apply a function model to answer questions about a data set or contextual scenario.",
+     "1.14.C Apply a function model to answer questions about a data set or contextual scenario",
      "ap-precalc 1.14"
     ],
     [
-     "Construct a linear, quadratic, cubic, quartic, polynomial of degree n, or related piecewise-defined function model.",
+     "1.14.A Construct a linear, quadratic, cubic, quartic, polynomial of degree n, or related piecewise-defined function model",
      "ap-precalc 1.14"
     ]
    ]
@@ -13328,11 +13122,11 @@
    ],
    "objectives": [
     [
-     "Express arithmetic sequences found in mathematical and contextual scenarios as functions of the whole numbers.",
+     "2.1.A Express arithmetic sequences found in mathematical and contextual scenarios as functions of the whole numbers",
      "ap-precalc 2.1"
     ],
     [
-     "Express geometric sequences found in mathematical and contextual scenarios as functions of the whole numbers.",
+     "2.1.B Express geometric sequences found in mathematical and contextual scenarios as functions of the whole numbers",
      "ap-precalc 2.1"
     ]
    ]
@@ -13346,7 +13140,7 @@
    ],
    "objectives": [
     [
-     "Describe similarities and differences between linear and exponential functions.",
+     "2.2.B Describe similarities and differences between linear and exponential functions",
      "ap-precalc 2.2"
     ]
    ]
@@ -13360,7 +13154,7 @@
    ],
    "objectives": [
     [
-     "Describe similarities and differences between linear and exponential functions.",
+     "2.2.B Describe similarities and differences between linear and exponential functions",
      "ap-precalc 2.2"
     ]
    ]
@@ -13374,7 +13168,7 @@
    ],
    "objectives": [
     [
-     "Construct functions of the real numbers that are comparable to arithmetic and geometric sequences.",
+     "2.2.A Construct functions of the real numbers that are comparable to arithmetic and geometric sequences",
      "ap-precalc 2.2"
     ]
    ]
@@ -13388,7 +13182,7 @@
    ],
    "objectives": [
     [
-     "Identify key characteristics of exponential functions.",
+     "2.3.A Identify key characteristics of exponential functions",
      "ap-precalc 2.3"
     ]
    ]
@@ -13402,7 +13196,7 @@
    ],
    "objectives": [
     [
-     "Rewrite exponential expressions in equivalent forms.",
+     "2.4.A Rewrite exponential expressions in equivalent forms",
      "ap-precalc 2.4"
     ]
    ]
@@ -13416,7 +13210,7 @@
    ],
    "objectives": [
     [
-     "Construct a model for situations involving proportional output values over equal-length input-value intervals.",
+     "2.5.A Construct a model for situations involving proportional output values over equal-length input-value intervals",
      "ap-precalc 2.5"
     ]
    ]
@@ -13430,7 +13224,7 @@
    ],
    "objectives": [
     [
-     "Construct linear, quadratic, and exponential models based on a data set.",
+     "2.6.A Construct linear, quadratic, and exponential models based on a data set",
      "ap-precalc 2.6"
     ]
    ]
@@ -13444,7 +13238,7 @@
    ],
    "objectives": [
     [
-     "Validate a model constructed from a data set.",
+     "2.6.B Validate a model constructed from a data set",
      "ap-precalc 2.6"
     ]
    ]
@@ -13458,11 +13252,11 @@
    ],
    "objectives": [
     [
-     "Construct a representation of the composition of two or more functions.",
+     "2.7.B Construct a representation of the composition of two or more functions",
      "ap-precalc 2.7"
     ],
     [
-     "Evaluate the composition of two or more functions for given values.",
+     "2.7.A Evaluate the composition of two or more functions for given values",
      "ap-precalc 2.7"
     ]
    ]
@@ -13476,7 +13270,7 @@
    ],
    "objectives": [
     [
-     "Rewrite a given function as a composition of two or more functions.",
+     "2.7.C Rewrite a given function as a composition of two or more functions",
      "ap-precalc 2.7"
     ]
    ]
@@ -13490,11 +13284,11 @@
    ],
    "objectives": [
     [
-     "Determine the input-output pairs of the inverse of a function.",
+     "2.8.A Determine the input-output pairs of the inverse of a function",
      "ap-precalc 2.8"
     ],
     [
-     "Determine the inverse of a function on an invertible domain.",
+     "2.8.B Determine the inverse of a function on an invertible domain",
      "ap-precalc 2.8"
     ]
    ]
@@ -13508,7 +13302,7 @@
    ],
    "objectives": [
     [
-     "Construct representations of the inverse of an exponential function with an initial value of 1.",
+     "2.10.A Construct representations of the inverse of an exponential function with an initial value of 1",
      "ap-precalc 2.10"
     ]
    ]
@@ -13522,7 +13316,7 @@
    ],
    "objectives": [
     [
-     "Construct representations of the inverse of an exponential function with an initial value of 1.",
+     "2.10.A Construct representations of the inverse of an exponential function with an initial value of 1",
      "ap-precalc 2.10"
     ]
    ]
@@ -13536,7 +13330,7 @@
    ],
    "objectives": [
     [
-     "Solve exponential and logarithmic equations and inequalities.",
+     "2.13.A Solve exponential and logarithmic equations and inequalities",
      "ap-precalc 2.13"
     ]
    ]
@@ -13550,7 +13344,7 @@
    ],
    "objectives": [
     [
-     "Solve exponential and logarithmic equations and inequalities.",
+     "2.13.A Solve exponential and logarithmic equations and inequalities",
      "ap-precalc 2.13"
     ]
    ]
@@ -13564,7 +13358,7 @@
    ],
    "objectives": [
     [
-     "Construct a logarithmic function model.",
+     "2.14.A Construct a logarithmic function model",
      "ap-precalc 2.14"
     ]
    ]
@@ -13578,7 +13372,7 @@
    ],
    "objectives": [
     [
-     "Determine if an exponential model is appropriate by examining a semi-log plot of a data set.",
+     "2.15.A Determine if an exponential model is appropriate by examining a semi-log plot of a data set",
      "ap-precalc 2.15"
     ]
    ]
@@ -13592,7 +13386,7 @@
    ],
    "objectives": [
     [
-     "Construct the linearization of exponential data.",
+     "2.15.B Construct the linearization of exponential data",
      "ap-precalc 2.15"
     ]
    ]
@@ -13606,7 +13400,7 @@
    ],
    "objectives": [
     [
-     "Construct graphs of periodic relationships based on verbal representations.",
+     "3.1.A Construct graphs of periodic relationships based on verbal representations",
      "ap-precalc 3.1"
     ]
    ]
@@ -13621,11 +13415,11 @@
    ],
    "objectives": [
     [
-     "Determine coordinates of points on a circle centered at the origin.",
+     "3.3.A Determine coordinates of points on a circle centered at the origin",
      "ap-precalc 3.3"
     ],
     [
-     "Determine the location of a point in the plane using both rectangular and polar coordinates.",
+     "3.13.A Determine the location of a point in the plane using both rectangular and polar coordinates",
      "ap-precalc 3.13"
     ]
    ]
@@ -13639,7 +13433,7 @@
    ],
    "objectives": [
     [
-     "Construct representations of the sine and cosine functions using the unit circle.",
+     "3.4.A Construct representations of the sine and cosine functions using the unit circle",
      "ap-precalc 3.4"
     ]
    ]
@@ -13653,7 +13447,7 @@
    ],
    "objectives": [
     [
-     "Construct representations of the tangent function using the unit circle.",
+     "3.8.A Construct representations of the tangent function using the unit circle",
      "ap-precalc 3.8"
     ]
    ]
@@ -13667,7 +13461,7 @@
    ],
    "objectives": [
     [
-     "Construct analytical and graphical representations of the inverse of the sine, cosine, and tangent functions over a restricted domain.",
+     "3.9.A Construct analytical and graphical representations of the inverse of the sine, cosine, and tangent functions over a restricted domain",
      "ap-precalc 3.9"
     ]
    ]
@@ -13681,11 +13475,11 @@
    ],
    "objectives": [
     [
-     "Rewrite trigonometric expressions in equivalent forms with sine and cosine sum identities.",
+     "3.12.B Rewrite trigonometric expressions in equivalent forms with sine and cosine sum identities",
      "ap-precalc 3.12"
     ],
     [
-     "Rewrite trigonometric expressions in equivalent forms with the Pythagorean identity.",
+     "3.12.A Rewrite trigonometric expressions in equivalent forms with the Pythagorean identity",
      "ap-precalc 3.12"
     ]
    ]
@@ -13699,7 +13493,7 @@
    ],
    "objectives": [
     [
-     "Solve equations using equivalent analytic representations of trigonometric functions.",
+     "3.12.C Solve equations using equivalent analytic representations of trigonometric functions",
      "ap-precalc 3.12"
     ]
    ]
@@ -13713,7 +13507,7 @@
    ],
    "objectives": [
     [
-     "Construct graphs of polar functions.",
+     "3.14.A Construct graphs of polar functions",
      "ap-precalc 3.14"
     ]
    ]
@@ -13727,7 +13521,7 @@
    ],
    "objectives": [
     [
-     "Describe characteristics of the graph of a polar function.",
+     "3.15.A Describe characteristics of the graph of a polar function",
      "ap-precalc 3.15"
     ]
    ]
@@ -13741,7 +13535,7 @@
    ],
    "objectives": [
     [
-     "Construct a graph or table of values for a parametric function represented analytically.",
+     "4.1.A Construct a graph or table of values for a parametric function represented analytically",
      "ap-precalc 4.1"
     ]
    ]
@@ -13755,7 +13549,7 @@
    ],
    "objectives": [
     [
-     "Identify key characteristics of a parametric planar motion function that are related to position.",
+     "4.2.A Identify key characteristics of a parametric planar motion function that are related to position",
      "ap-precalc 4.2"
     ]
    ]
@@ -13769,7 +13563,7 @@
    ],
    "objectives": [
     [
-     "Identify key characteristics of a parametric planar motion function that are related to direction and rate of change.",
+     "4.3.A Identify key characteristics of a parametric planar motion function that are related to direction and rate of change",
      "ap-precalc 4.3"
     ]
    ]
@@ -13783,7 +13577,7 @@
    ],
    "objectives": [
     [
-     "Express motion around a circle or along a line segment parametrically.",
+     "4.4.A Express motion around a circle or along a line segment parametrically",
      "ap-precalc 4.4"
     ]
    ]
@@ -13797,11 +13591,11 @@
    ],
    "objectives": [
     [
-     "Construct a graph of an equation involving two variables.",
+     "4.5.A Construct a graph of an equation involving two variables",
      "ap-precalc 4.5"
     ],
     [
-     "Determine how the two quantities related in an implicitly defined function vary together.",
+     "4.5.B Determine how the two quantities related in an implicitly defined function vary together",
      "ap-precalc 4.5"
     ]
    ]
@@ -13815,7 +13609,7 @@
    ],
    "objectives": [
     [
-     "Represent conic sections with horizontal or vertical symmetry analytically.",
+     "4.6.A Represent conic sections with horizontal or vertical symmetry analytically",
      "ap-precalc 4.6"
     ]
    ]
@@ -13829,7 +13623,7 @@
    ],
    "objectives": [
     [
-     "Represent conic sections with horizontal or vertical symmetry analytically.",
+     "4.6.A Represent conic sections with horizontal or vertical symmetry analytically",
      "ap-precalc 4.6"
     ]
    ]
@@ -13843,11 +13637,11 @@
    ],
    "objectives": [
     [
-     "Represent a curve in the plane parametrically.",
+     "4.7.A Represent a curve in the plane parametrically",
      "ap-precalc 4.7"
     ],
     [
-     "Represent conic sections parametrically.",
+     "4.7.B Represent conic sections parametrically",
      "ap-precalc 4.7"
     ]
    ]
@@ -13861,7 +13655,7 @@
    ],
    "objectives": [
     [
-     "Determine angle measures between vectors and magnitudes of vectors involved in vector addition.",
+     "4.8.D Determine angle measures between vectors and magnitudes of vectors involved in vector addition",
      "ap-precalc 4.8"
     ]
    ]
@@ -13875,7 +13669,7 @@
    ],
    "objectives": [
     [
-     "Determine angle measures between vectors and magnitudes of vectors involved in vector addition.",
+     "4.8.D Determine angle measures between vectors and magnitudes of vectors involved in vector addition",
      "ap-precalc 4.8"
     ]
    ]
@@ -13889,7 +13683,7 @@
    ],
    "objectives": [
     [
-     "Determine a unit vector for a given vector.",
+     "4.8.C Determine a unit vector for a given vector",
      "ap-precalc 4.8"
     ]
    ]
@@ -13903,11 +13697,11 @@
    ],
    "objectives": [
     [
-     "Determine sums and products involving vectors.",
+     "4.8.B Determine sums and products involving vectors",
      "ap-precalc 4.8"
     ],
     [
-     "Identify characteristics of a vector.",
+     "4.8.A Identify characteristics of a vector",
      "ap-precalc 4.8"
     ]
    ]
@@ -13921,7 +13715,7 @@
    ],
    "objectives": [
     [
-     "Represent planar motion in terms of vector-valued functions.",
+     "4.9.A Represent planar motion in terms of vector-valued functions",
      "ap-precalc 4.9"
     ]
    ]
@@ -13935,7 +13729,7 @@
    ],
    "objectives": [
     [
-     "Represent planar motion in terms of vector-valued functions.",
+     "4.9.A Represent planar motion in terms of vector-valued functions",
      "ap-precalc 4.9"
     ]
    ]
@@ -13949,7 +13743,7 @@
    ],
    "objectives": [
     [
-     "Determine the product of two matrices.",
+     "4.10.A Determine the product of two matrices",
      "ap-precalc 4.10"
     ]
    ]
@@ -13963,11 +13757,11 @@
    ],
    "objectives": [
     [
-     "Apply the value of the determinant to invertibility and vectors.",
+     "4.11.B Apply the value of the determinant to invertibility and vectors",
      "ap-precalc 4.11"
     ],
     [
-     "Determine the inverse of a 2 × 2 matrix.",
+     "4.11.A Determine the inverse of a 2 × 2 matrix",
      "ap-precalc 4.11"
     ]
    ]
@@ -13981,7 +13775,7 @@
    ],
    "objectives": [
     [
-     "Determine the output vectors of a linear transformation using a 2 × 2 matrix.",
+     "4.12.A Determine the output vectors of a linear transformation using a 2 × 2 matrix",
      "ap-precalc 4.12"
     ]
    ]
@@ -13995,15 +13789,15 @@
    ],
    "objectives": [
     [
-     "Determine the association between a linear transformation and a matrix.",
+     "4.13.A Determine the association between a linear transformation and a matrix",
      "ap-precalc 4.13"
     ],
     [
-     "Determine the composition of two linear transformations.",
+     "4.13.B Determine the composition of two linear transformations",
      "ap-precalc 4.13"
     ],
     [
-     "Determine the inverse of a linear transformation.",
+     "4.13.C Determine the inverse of a linear transformation",
      "ap-precalc 4.13"
     ]
    ]
@@ -14017,7 +13811,7 @@
    ],
    "objectives": [
     [
-     "Construct a model of a scenario involving transitions between two states using matrices.",
+     "4.14.A Construct a model of a scenario involving transitions between two states using matrices",
      "ap-precalc 4.14"
     ]
    ]
@@ -14031,7 +13825,7 @@
    ],
    "objectives": [
     [
-     "Apply matrix models to predict future and past states for n transition steps.",
+     "4.14.B Apply matrix models to predict future and past states for n transition steps",
      "ap-precalc 4.14"
     ]
    ]
@@ -14043,12 +13837,7 @@
    "lessons": [
     "im3 6.3"
    ],
-   "objectives": [
-    [
-     "solve exponential inequalities",
-     "im3 6.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.evaluate-logarithms-with-the-change-of-base-formula",
@@ -14061,16 +13850,16 @@
    ],
    "objectives": [
     [
-     "write and evaluate logarithms",
-     "im3 6.3"
-    ],
-    [
-     "Evaluate logarithmic expressions.",
+     "2.9.A Evaluate logarithmic expressions",
      "ap-precalc 2.9"
     ],
     [
-     "Rewrite logarithmic expressions in equivalent forms.",
+     "2.12.A Rewrite logarithmic expressions in equivalent forms",
      "ap-precalc 2.12"
+    ],
+    [
+     "6f. Evaluate logarithmic expressions by using the Change of Base Formula",
+     "im3 6.3"
     ]
    ]
   },
@@ -14085,6 +13874,328 @@
     [
      "Graph linear inequalities in two variables",
      "im2 8.5"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.interpret-the-intersection-points-of-two-graphs-in-context",
+   "title": "Interpret the intersection points of two graphs in context",
+   "goal": null,
+   "lessons": [
+    "im3 1.8"
+   ],
+   "objectives": [
+    [
+     "1u. Interpret solutions as points of intersection",
+     "im3 1.8"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.solve-a-quadratic-equation-by-graphing-both-sides",
+   "title": "Solve a quadratic equation by graphing both sides",
+   "goal": null,
+   "lessons": [
+    "im3 1.8"
+   ],
+   "objectives": [
+    [
+     "1s. Solve systems involving a linear and a quadratic equation",
+     "im3 1.8"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.solve-quadratic-equations-with-imaginary-solutions-by-squa",
+   "title": "Solve quadratic equations with imaginary solutions by square roots",
+   "goal": null,
+   "lessons": [
+    "im3 1.4"
+   ],
+   "objectives": [
+    [
+     "1g. Solve quadratic equations with imaginary solutions",
+     "im3 1.4"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.interpret-the-vertex-of-a-quadratic-model",
+   "title": "Interpret the vertex of a quadratic model",
+   "goal": null,
+   "lessons": [
+    "im3 1.5"
+   ],
+   "objectives": [
+    [
+     "1m. Connect completing the square to vertex form",
+     "im3 1.5"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.model-with-a-quadratic-equation-and-solve-it-by-factoring",
+   "title": "Model with a quadratic equation and solve it by factoring",
+   "goal": null,
+   "lessons": [
+    "im3 1.4"
+   ],
+   "objectives": [
+    [
+     "1h. Solve quadratic equations by factoring",
+     "im3 1.4"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.use-the-quadratic-formula-in-a-model-and-select-the-valid",
+   "title": "Use the Quadratic Formula in a model and select the valid root",
+   "goal": null,
+   "lessons": [
+    "im3 1.6"
+   ],
+   "objectives": [
+    [
+     "1n. Use the Quadratic Formula to solve equations",
+     "im3 1.6"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.classify-real-imaginary-and-complex-numbers",
+   "title": "Classify real, imaginary and complex numbers",
+   "goal": null,
+   "lessons": [
+    "im3 1.3"
+   ],
+   "objectives": [
+    [
+     "1e. Understand and use the imaginary unit i",
+     "im3 1.3"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.compare-two-polynomial-functions-in-different-forms",
+   "title": "Compare two polynomial functions in different forms",
+   "goal": null,
+   "lessons": [
+    "im3 2.1"
+   ],
+   "objectives": [
+    [
+     "2b. Graph and analyze polynomial functions",
+     "im3 2.1"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.fit-a-polynomial-model-to-data-with-technology",
+   "title": "Fit a polynomial model to data with technology",
+   "goal": null,
+   "lessons": [
+    "im3 2.2"
+   ],
+   "objectives": [
+    [
+     "2c. Approximate zeros by graphing polynomial functions",
+     "im3 2.2"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.multiply-polynomials-with-trinomial-factors-and-model-a-vo",
+   "title": "Multiply polynomials with trinomial factors and model a volume",
+   "goal": null,
+   "lessons": [
+    "im3 2.3"
+   ],
+   "objectives": [
+    [
+     "2f. Multiply polynomials",
+     "im3 2.3"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.combine-two-functions-from-a-context-and-interpret-the-res",
+   "title": "Combine two functions from a context and interpret the result",
+   "goal": null,
+   "lessons": [
+    "im3 4.1"
+   ],
+   "objectives": [
+    [
+     "4a. Find sums, differences, products, and quotients of functions",
+     "im3 4.1"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.find-the-domain-and-range-of-a-composition-of-functions",
+   "title": "Find the domain and range of a composition of functions",
+   "goal": null,
+   "lessons": [
+    "im3 4.1"
+   ],
+   "objectives": [
+    [
+     "4b. Find compositions of functions",
+     "im3 4.1"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.verify-an-inverse-pair-from-a-formula-with-a-physical-doma",
+   "title": "Verify an inverse pair from a formula with a physical domain",
+   "goal": null,
+   "lessons": [
+    "im3 4.2"
+   ],
+   "objectives": [
+    [
+     "4d. Verify that two relations are inverses by using compositions",
+     "im3 4.2"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.model-with-a-square-root-function-and-interpret-its-featur",
+   "title": "Model with a square root function and interpret its features",
+   "goal": null,
+   "lessons": [
+    "im3 4.4"
+   ],
+   "objectives": [
+    [
+     "4g. Graph and analyze square root functions",
+     "im3 4.4"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.compare-two-radical-functions-in-different-forms",
+   "title": "Compare two radical functions in different forms",
+   "goal": null,
+   "lessons": [
+    "im3 4.4"
+   ],
+   "objectives": [
+    [
+     "4h. Graph and analyze cube root functions",
+     "im3 4.4"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.analyze-a-piecewise-function-with-an-exponential-part",
+   "title": "Analyze a piecewise function with an exponential part",
+   "goal": null,
+   "lessons": [
+    "im3 5.1"
+   ],
+   "objectives": [
+    [
+     "5b. Graph exponential decay functions",
+     "im3 5.1"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.write-a-logarithmic-rule-from-a-graph",
+   "title": "Write a logarithmic rule from a graph",
+   "goal": null,
+   "lessons": [
+    "im3 6.1"
+   ],
+   "objectives": [
+    [
+     "6b. Graph and analyze logarithmic functions",
+     "im3 6.1"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.compare-two-logarithmic-functions-in-different-forms",
+   "title": "Compare two logarithmic functions in different forms",
+   "goal": null,
+   "lessons": [
+    "im3 6.1"
+   ],
+   "objectives": [
+    [
+     "6b. Graph and analyze logarithmic functions",
+     "im3 6.1"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.convert-between-natural-logarithmic-and-base-e-exponential",
+   "title": "Convert between natural logarithmic and base e exponential equations",
+   "goal": null,
+   "lessons": [
+    "im3 6.4"
+   ],
+   "objectives": [
+    [
+     "6g. Simplify expressions with natural logarithms",
+     "im3 6.4"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.solve-natural-logarithmic-equations",
+   "title": "Solve natural logarithmic equations",
+   "goal": null,
+   "lessons": [
+    "im3 6.4"
+   ],
+   "objectives": [
+    [
+     "6c. Solve logarithmic equations using properties of equality",
+     "im3 6.4"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.solve-a-continuous-compounding-model-for-time-or-principal",
+   "title": "Solve a continuous compounding model for time or principal",
+   "goal": null,
+   "lessons": [
+    "im3 6.4"
+   ],
+   "objectives": [
+    [
+     "6h. Solve exponential equations by using natural logarithms",
+     "im3 6.4"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.simplify-a-complex-fraction-with-two-rational-expressions",
+   "title": "Simplify a complex fraction with two rational expressions",
+   "goal": null,
+   "lessons": [
+    "im3 7.1"
+   ],
+   "objectives": [
+    [
+     "7b. Simplify rational expressions by multiplying and dividing",
+     "im3 7.1"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.compare-two-rational-functions-in-different-forms",
+   "title": "Compare two rational functions in different forms",
+   "goal": null,
+   "lessons": [
+    "im3 7.4"
+   ],
+   "objectives": [
+    [
+     "7g. Graph and analyze rational functions with vertical and horizontal asymptotes",
+     "im3 7.4"
     ]
    ]
   }
@@ -24352,6 +24463,234 @@
   [
    824,
    964
+  ],
+  [
+   225,
+   997
+  ],
+  [
+   32,
+   997
+  ],
+  [
+   703,
+   997
+  ],
+  [
+   719,
+   998
+  ],
+  [
+   233,
+   998
+  ],
+  [
+   710,
+   999
+  ],
+  [
+   757,
+   999
+  ],
+  [
+   713,
+   1000
+  ],
+  [
+   32,
+   1000
+  ],
+  [
+   709,
+   1001
+  ],
+  [
+   13,
+   1001
+  ],
+  [
+   707,
+   1001
+  ],
+  [
+   25,
+   1001
+  ],
+  [
+   718,
+   1002
+  ],
+  [
+   707,
+   1002
+  ],
+  [
+   13,
+   1002
+  ],
+  [
+   757,
+   1003
+  ],
+  [
+   17,
+   1003
+  ],
+  [
+   771,
+   1004
+  ],
+  [
+   32,
+   1004
+  ],
+  [
+   137,
+   1005
+  ],
+  [
+   724,
+   1005
+  ],
+  [
+   774,
+   1005
+  ],
+  [
+   691,
+   1006
+  ],
+  [
+   607,
+   1006
+  ],
+  [
+   794,
+   1007
+  ],
+  [
+   32,
+   1007
+  ],
+  [
+   725,
+   1008
+  ],
+  [
+   634,
+   1008
+  ],
+  [
+   703,
+   1008
+  ],
+  [
+   796,
+   1009
+  ],
+  [
+   633,
+   1009
+  ],
+  [
+   151,
+   1009
+  ],
+  [
+   13,
+   1010
+  ],
+  [
+   800,
+   1010
+  ],
+  [
+   633,
+   1010
+  ],
+  [
+   799,
+   1011
+  ],
+  [
+   800,
+   1011
+  ],
+  [
+   38,
+   1011
+  ],
+  [
+   806,
+   1012
+  ],
+  [
+   76,
+   1012
+  ],
+  [
+   822,
+   1013
+  ],
+  [
+   645,
+   1013
+  ],
+  [
+   822,
+   1014
+  ],
+  [
+   36,
+   1014
+  ],
+  [
+   824,
+   1015
+  ],
+  [
+   810,
+   1015
+  ],
+  [
+   649,
+   1015
+  ],
+  [
+   1015,
+   1016
+  ],
+  [
+   826,
+   1016
+  ],
+  [
+   710,
+   1016
+  ],
+  [
+   811,
+   1017
+  ],
+  [
+   832,
+   1017
+  ],
+  [
+   840,
+   1018
+  ],
+  [
+   842,
+   1019
+  ],
+  [
+   36,
+   1019
+  ],
+  [
+   848,
+   1019
   ]
  ],
  "merged": {

@@ -174,7 +174,7 @@ async function nextFor(ctx: QueryCtx, studentId: Id<"profiles">, courseKey: stri
     for (const [i, id] of o.skillIds.entries()) {
       // This skill has its evidence. The objective waits for another skill, possibly of a later lesson.
       const isComplete =
-        o.state === "not enough evidence" &&
+        (o.state === "not enough evidence" || o.state === "not measured") &&
         o.results >= o.needed &&
         own[i].length >= RESULTS_FOR_EACH_SKILL &&
         own[i].at(-1)!.correct;
