@@ -59,7 +59,14 @@ it("draws the entered line in Daily Practice and keeps the given line dashed", (
     <DailyPractice
       courseKey="im2"
       studentId="student"
-      question={{ ...publicQuestion(id, 0)!, form: 0, reason: "class", skillId: id, title: name }}
+      question={{
+        ...publicQuestion(id, 0)!,
+        form: 0,
+        version: 4,
+        reason: "class",
+        skillId: id,
+        title: name,
+      }}
     />,
   );
   const diagram = screen.getByRole("img");
@@ -95,10 +102,10 @@ it("counts only complete graph comparisons in Lesson 8.4", { timeout: 60_000 }, 
         now: Date.now(),
       });
       if (!item) break;
-      const { skillId, form } = item;
+      const { skillId, form, version } = item;
       const answers = question(skillId, form)!.fields.map(([, value]) => String(value));
       const submit = (work: string[]) =>
-        w.run("dailyPractice:saveAnswer", { ...scope, skillId, form, answers: work });
+        w.run("dailyPractice:saveAnswer", { ...scope, skillId, form, version, answers: work });
       if (skillId === id) {
         expect(await submit(answers.slice(-5))).toBeNull();
         expect((await report()).results).toBe(graphed);

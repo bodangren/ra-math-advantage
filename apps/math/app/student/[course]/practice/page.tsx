@@ -33,7 +33,7 @@ export default async function StudentPracticePage({ params }: { params: CoursePa
       </header>
       {daily?.question ? (
         <DailyPractice
-          key={`${claims.sub} ${daily.question.skillId} ${daily.question.form} ${daily.today}`}
+          key={`${claims.sub} ${courseKey} ${daily.question.skillId} ${daily.question.version} ${daily.question.form} ${daily.today}`}
           courseKey={courseKey}
           studentId={claims.sub}
           question={daily.question}

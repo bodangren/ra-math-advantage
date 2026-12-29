@@ -30,6 +30,7 @@ export const getNext = internalQuery({
       question: {
         skillId: next.skillId,
         form: next.form,
+        version: VERSION,
         reason: next.reason,
         title: skill.title,
         ...(lesson && {
@@ -50,28 +51,29 @@ export const saveAnswer = internalMutation({
     courseKey: v.string(),
     skillId: v.string(),
     form: v.number(),
+    // Older tabs omit the version. Ask them to reload before grading.
+    version: v.optional(v.number()),
     answers: v.array(v.string()),
   },
-  handler: async (ctx, { studentId, courseKey, skillId, form, answers }) => {
+  handler: async (ctx, { studentId, courseKey, skillId, form, version, answers }) => {
+    if (version !== VERSION) return null;
     if (answers.some((answer) => answer.length > MAX_ANSWER_LENGTH)) return null;
     const now = Date.now();
     const checked = checkQuestion(skillId, form, answers);
     // An entry that is not a number says nothing about mathematics. The student can correct it.
     if (!checked || "invalid" in checked) return checked;
-    // The browser can send the same answer again after a lost reply.
-    const last = await ctx.db
+    // A lost reply can arrive after another class has saved work.
+    const prior = await ctx.db
       .query("skill_answers")
-      .withIndex("by_student", (q) => q.eq("studentId", studentId))
-      .order("desc")
+      .withIndex("by_student_and_skill", (q) => q.eq("studentId", studentId).eq("skillId", skillId))
+      .filter((q) => q.and(q.eq(q.field("form"), form), q.eq(q.field("version"), version)))
       .first();
-    if (
-      last?.skillId === skillId &&
-      last.version === VERSION &&
-      last.form === form &&
-      last.answers.length === answers.length &&
-      last.answers.every((answer, i) => answer === answers[i])
-    )
-      return checked;
+    if (prior)
+      return prior.courseKey === courseKey &&
+        prior.answers.length === answers.length &&
+        prior.answers.every((answer, i) => answer === answers[i])
+        ? checked
+        : null;
     const next = (await nextFor(ctx, studentId, courseKey, now))?.next;
     if (next?.skillId !== skillId || next.form !== form) return null;
     await ctx.db.insert("skill_answers", {

@@ -12,6 +12,7 @@ import { Diagram } from "./Im3SkillPractice";
 export type DailyQuestion = PublicQuestion & {
   skillId: string;
   form: number;
+  version: number;
   reason: Reason;
   title: string;
   target?: string;
@@ -26,9 +27,11 @@ function why({ reason, target }: DailyQuestion) {
     case "class":
       return "Class skill.";
     case "check":
-      return `Check of an earlier skill. You need it for: ${target}.`;
+      return target ? `Check an earlier skill for ${target}.` : "Check an earlier skill.";
     case "repair":
-      return `Practice of an earlier skill. You need it for: ${target}.`;
+      return target
+        ? `Practice an earlier skill for ${target}.`
+        : "Practice after a missed question.";
     case "return":
       return "Back to the class skill. This is a new question.";
   }
@@ -63,6 +66,7 @@ export function DailyPractice({
           courseKey,
           skillId: question.skillId,
           form: question.form,
+          version: question.version,
           answers: work,
         }),
       });
@@ -71,6 +75,7 @@ export function DailyPractice({
       if (response.status === 422) return setError((await response.json()).error);
       if (!response.ok) throw new Error();
       setResult(await response.json());
+      if (!work.length) setAnswers(question.fields.map(() => ""));
     } catch {
       setError("We could not save your answer. Your work is still here. Try again.");
     } finally {

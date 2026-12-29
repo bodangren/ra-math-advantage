@@ -12,7 +12,7 @@ function draw(skillId: string, form = 0) {
     <DailyPractice
       courseKey="im2"
       studentId="student"
-      question={{ ...item, form, reason: "class", skillId, title: "Graph" }}
+      question={{ ...item, form, version: 4, reason: "class", skillId, title: "Graph" }}
     />,
   );
   const plot = screen.getAllByRole("img")[0];

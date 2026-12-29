@@ -9,6 +9,7 @@ const schema = z
   .object({
     courseKey: z.string().max(20),
     skillId: z.string().max(180),
+    version: z.number().int().positive().optional(),
     form: z
       .number()
       .int()

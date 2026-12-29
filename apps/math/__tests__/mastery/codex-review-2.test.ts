@@ -23,7 +23,14 @@ async function start(course: "im1" | "im3" | "precalc", lesson: string) {
     const answers = know
       ? question(item.skillId, item.form)!.fields.map(([, key]) => String(key))
       : [];
-    const args = { studentId, courseKey: course, skillId: item.skillId, form: item.form, answers };
+    const args = {
+      studentId,
+      courseKey: course,
+      skillId: item.skillId,
+      form: item.form,
+      version: item.version,
+      answers,
+    };
     if (!(await w.run("dailyPractice:saveAnswer", args))) throw new Error("Not saved");
     return item as { skillId: string; form: number; reason: string };
   };

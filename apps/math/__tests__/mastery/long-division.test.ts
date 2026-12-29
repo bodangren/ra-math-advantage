@@ -50,10 +50,10 @@ it(
             now: Date.now(),
           });
           if (!item) break;
-          const { skillId, form } = item;
+          const { skillId, form, version } = item;
           const answers = question(skillId, form)!.fields.map(([, key]) => String(key));
           const submit = (work: string[]) =>
-            w.run("dailyPractice:saveAnswer", { ...scope, skillId, form, answers: work });
+            w.run("dailyPractice:saveAnswer", { ...scope, skillId, form, version, answers: work });
           if (skillId === id) {
             expect(await submit(answers.slice(2))).toBeNull();
             if (student === "Ben") answers[1] = String(Number(answers[1]) + 1);

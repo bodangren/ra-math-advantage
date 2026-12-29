@@ -17,9 +17,15 @@ it("reserves four angle-pair answers for the two skills of IM1 12.9", async () =
   const answer = async (day: number, count: number) => {
     for (let i = 0; i < count; i++) {
       at(day, i);
-      const { skillId, form } = (await ask("dailyPractice:getNext")).question;
+      const { skillId, form, version } = (await ask("dailyPractice:getNext")).question;
       const answers = question(skillId, form)!.fields.map(([, key]) => String(key));
-      const saved = await w.run("dailyPractice:saveAnswer", { ...scope, skillId, form, answers });
+      const saved = await w.run("dailyPractice:saveAnswer", {
+        ...scope,
+        skillId,
+        form,
+        version,
+        answers,
+      });
       expect(saved.correct.every(Boolean)).toBe(true);
     }
   };
@@ -78,7 +84,13 @@ it(
       });
       if (!item) break;
       const answers = question(item.skillId, item.form)!.fields.map(([, v]) => String(v));
-      const submission = { ...scope, skillId: item.skillId, form: item.form, answers };
+      const submission = {
+        ...scope,
+        skillId: item.skillId,
+        form: item.form,
+        version: item.version,
+        answers,
+      };
       expect((await w.run("dailyPractice:saveAnswer", submission)).correct.every(Boolean)).toBe(
         true,
       );

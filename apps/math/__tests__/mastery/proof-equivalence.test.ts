@@ -160,7 +160,7 @@ it.each([
           return;
         }
         if (!next.question) break;
-        const { skillId, form } = next.question;
+        const { skillId, form, version } = next.question;
         if (skillId === target) offered.push(form);
         // Solve the three original proofs. Continue to need help with the other SAS proofs.
         const correct = skillId !== target || (target === sas && [2, 18, 26].includes(form));
@@ -171,6 +171,7 @@ it.each([
           ...student,
           skillId,
           form,
+          version,
           answers,
         });
         expect(saved.correct.every(Boolean)).toBe(correct);
