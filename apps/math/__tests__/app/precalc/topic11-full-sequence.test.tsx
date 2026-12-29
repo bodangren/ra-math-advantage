@@ -6,6 +6,7 @@ import * as course from "@/convex/precalc/course";
 import * as student from "@/convex/precalc/student";
 import * as learningEvidence from "@/convex/precalc/learningEvidence";
 import * as selectedLearningEvidence from "@/convex/precalc/selectedLearningEvidence";
+import { StudentSession } from "@/components/auth/AuthProvider";
 import PrecalcLesson from "@/components/precalc/Lesson";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
@@ -112,7 +113,7 @@ it("connects the actual Worked, teacher confirmation, Guided, and Independent se
   async function lesson() {
     const page = (await LessonPage({ params })).props.children;
     expect(page.type).toBe(PrecalcLesson);
-    return PrecalcLesson(page.props);
+    return <StudentSession id="student">{await PrecalcLesson(page.props)}</StudentSession>;
   }
   render(await lesson());
   expect(
@@ -128,7 +129,11 @@ it("connects the actual Worked, teacher confirmation, Guided, and Independent se
   const guidedRequest = () =>
     new Request("http://test.local/api/precalc/activities/precalculus-pilot/submissions", {
       method: "POST",
-      headers: { "content-type": "application/json", "Idempotency-Key": "premature-attempt" },
+      headers: {
+        "content-type": "application/json",
+        "Idempotency-Key": "premature-attempt",
+        "x-lesson-user": "student",
+      },
       body: JSON.stringify({
         contractVersion: "practice.v1",
         activityId: `${NODE}.guided_practice`,
@@ -191,7 +196,9 @@ it("connects the actual Worked, teacher confirmation, Guided, and Independent se
     screen.getByRole("heading", { name: "Saved guided attempt" }).closest("section")!,
   );
   expect(savedGuided.getByText("Attempt 1")).toBeInTheDocument();
-  expect(savedGuided.getByText("Your work is saved. Update your progress.")).toBeInTheDocument();
+  expect(
+    savedGuided.getByText("Your work is saved. We could not confirm your progress."),
+  ).toBeInTheDocument();
   fireEvent.click(savedGuided.getByRole("button", { name: "Start new attempt" }));
   for (const [name, answers] of [
     ["Guided", ["[0,3] U [7,9]", "[3,7]", "none"]],
@@ -270,7 +277,7 @@ it("connects the actual Worked, teacher confirmation, Guided, and Independent se
   const replay = await evidencePOST(
     new Request("http://test.local/api/precalc/learning-evidence/precalculus-pilot", {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: { "content-type": "application/json", "x-lesson-user": "student" },
       body: JSON.stringify({ submissionId: independent._id }),
     }),
   );

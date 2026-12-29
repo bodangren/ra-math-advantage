@@ -1,4 +1,5 @@
 "use client";
+import { useLessonHeaders } from "@/components/auth/AuthProvider";
 import { useRouter } from "next/navigation";
 
 import { useRef, useState } from "react";
@@ -30,6 +31,7 @@ async function readJson(response: Response): Promise<Record<string, unknown>> {
 
 export function PrecalculusPhysicalContextWorkedPilot() {
   const router = useRouter();
+  const lessonHeaders = useLessonHeaders();
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [message, setMessage] = useState<string | null>(null);
   const idempotencyKeyRef = useRef<string | null>(null);
@@ -62,7 +64,7 @@ export function PrecalculusPhysicalContextWorkedPilot() {
         {
           method: "POST",
           headers: {
-            "content-type": "application/json",
+            ...lessonHeaders,
             "Idempotency-Key": idempotencyKeyRef.current,
           },
           body: JSON.stringify({ selectedOptionId: sourceVariant.correctOptionId }),

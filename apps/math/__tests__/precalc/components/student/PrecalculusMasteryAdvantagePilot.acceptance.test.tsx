@@ -428,7 +428,9 @@ describe("PrecalculusMasteryAdvantagePilot acceptance", () => {
         }}
       />,
     );
-    expect(screen.getByText("Your work is saved. Update your progress.")).toBeInTheDocument();
+    expect(
+      screen.getByText("Your work is saved. We could not confirm your progress."),
+    ).toBeInTheDocument();
     view.rerender(
       <Pilot
         savedResult={{
@@ -446,7 +448,9 @@ describe("PrecalculusMasteryAdvantagePilot acceptance", () => {
     expect(screen.getByText("Attempt 5")).toBeInTheDocument();
     expect(screen.getByText(/^Correct\./)).toBeInTheDocument();
     expect(screen.queryByText(/evidence delivered|receipt|Update your progress/i)).toBeNull();
-    expect(screen.queryByText("Your work is saved. Update your progress.")).not.toBeInTheDocument();
+    expect(
+      screen.queryByText("Your work is saved. We could not confirm your progress."),
+    ).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Retry progress update" })).not.toBeInTheDocument();
   });
 

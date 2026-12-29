@@ -1,4 +1,5 @@
 "use client";
+import { useLessonHeaders } from "@/components/auth/AuthProvider";
 import { PracticeProgress, PracticeRetry } from "./PracticeFeedback";
 import { formBLabel, practiceSeed } from "@/lib/precalc/practice/independent-form";
 import { OptionalPracticeLink } from "./OptionalPracticeLink";
@@ -135,6 +136,7 @@ export function PrecalculusTopic15PolynomialInequalityPracticePilot({
           presentationMode: "independent_practice",
         });
   const router = useRouter();
+  const lessonHeaders = useLessonHeaders();
   const [status, setStatus] = useState<PracticeStatus>("idle");
   const [showReview, setShowReview] = useState(false);
   const [serverScore, setServerScore] = useState<{ score: number; maxScore: 3 } | null>(null);
@@ -147,7 +149,12 @@ export function PrecalculusTopic15PolynomialInequalityPracticePilot({
 
   async function deliverEvidence(submissionId: string) {
     const evidence = parseEvidenceResponse(
-      await postPracticeJson(EVIDENCE_URL, JSON.stringify({ submissionId }), PRACTICE_ERROR),
+      await postPracticeJson(
+        EVIDENCE_URL,
+        JSON.stringify({ submissionId }),
+        PRACTICE_ERROR,
+        lessonHeaders,
+      ),
       PRACTICE_ERROR,
       alternate || knowledgeState?.practiceOnly,
     );
@@ -181,7 +188,7 @@ export function PrecalculusTopic15PolynomialInequalityPracticePilot({
         const response = await fetch(CREATE_URL, {
           method: "POST",
           headers: {
-            "content-type": "application/json",
+            ...lessonHeaders,
             "Idempotency-Key": idempotencyKey,
             ...(alternate ? { "X-Practice-Form": "B" } : {}),
           },

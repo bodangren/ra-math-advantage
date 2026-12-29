@@ -97,19 +97,16 @@ export function canReviewScore(evidence: ReturnType<typeof parseEvidenceResponse
   );
 }
 
-/** Retries receive the same serialized body and creation key from the caller. */
+/** Send the saved submission ID with the account that opened the lesson. */
 export async function postPracticeJson(
   url: string,
   body: string,
   message: string,
-  idempotencyKey?: string,
+  headers: HeadersInit,
 ): Promise<unknown> {
   const response = await fetch(url, {
     method: "POST",
-    headers: {
-      "content-type": "application/json",
-      ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
-    },
+    headers,
     body,
   });
   if (!response.ok) throw new Error(message);

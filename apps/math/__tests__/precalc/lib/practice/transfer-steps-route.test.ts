@@ -3,9 +3,13 @@ import { POST } from "@/app/api/precalc/activities/transfer/steps/route";
 import { recoveryChecks } from "@/lib/precalc/practice/transfer-recovery";
 
 const { claims, share } = vi.hoisted(() => ({ claims: vi.fn(), share: vi.fn() }));
-vi.mock("@/lib/precalc/request", () => ({ requirePrecalcStudent: claims }));
+vi.mock("@/lib/auth/server", () => ({ requireStudentRequestClaims: claims }));
 vi.mock("@/lib/convex/server", () => ({
-  internal: { precalc: { course: { shareTransferSteps: "share" } } },
+  fetchInternalQuery: async () => [{ courseKey: "precalc", status: "active" }],
+  internal: {
+    auth: { listCourseAccess: "access" },
+    precalc: { course: { shareTransferSteps: "share" } },
+  },
   fetchInternalMutation: share,
 }));
 

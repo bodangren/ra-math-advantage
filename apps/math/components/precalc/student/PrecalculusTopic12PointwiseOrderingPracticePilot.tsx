@@ -1,4 +1,5 @@
 "use client";
+import { useLessonHeaders } from "@/components/auth/AuthProvider";
 import { outcomeText } from "@/lib/practice/outcome";
 import { PracticeProgress, PracticeRetry } from "./PracticeFeedback";
 import { formBLabel, practiceSeed } from "@/lib/precalc/practice/independent-form";
@@ -86,6 +87,7 @@ export function PrecalculusTopic12PointwiseOrderingPracticePilot({
   const seed = practiceSeed(activityId, mode === "guided_practice" ? 1 : 2, alternate);
   const variant = generateTopic12PointwiseRateOrdering(seed);
   const router = useRouter();
+  const lessonHeaders = useLessonHeaders();
   const [status, setStatus] = useState<"idle" | "saving" | "ready" | "error">("idle");
   const [feedback, setFeedback] = useState<string | null>(null);
   const [serverFeedback, setServerFeedback] = useState<string | null>(null);
@@ -127,7 +129,7 @@ export function PrecalculusTopic12PointwiseOrderingPracticePilot({
   async function deliverEvidence(submissionId: string) {
     const response = await fetch("/api/precalc/learning-evidence/precalculus-pilot", {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: lessonHeaders,
       body: JSON.stringify({ submissionId }),
     });
     const body = await readJson(response);
@@ -181,7 +183,7 @@ export function PrecalculusTopic12PointwiseOrderingPracticePilot({
           {
             method: "POST",
             headers: {
-              "content-type": "application/json",
+              ...lessonHeaders,
               "Idempotency-Key": createKeyRef.current,
               ...(alternate ? { "X-Practice-Form": "B" } : {}),
             },

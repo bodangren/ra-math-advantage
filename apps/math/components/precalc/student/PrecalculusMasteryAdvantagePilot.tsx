@@ -1,4 +1,5 @@
 "use client";
+import { useLessonHeaders } from "@/components/auth/AuthProvider";
 import { outcomeText } from "@/lib/practice/outcome";
 import { PracticeProgress, PracticeRetry } from "./PracticeFeedback";
 import { formBLabel, practiceSeed } from "@/lib/precalc/practice/independent-form";
@@ -153,10 +154,15 @@ function parseEvidenceReceipt(
   return value as unknown as EvidenceResponse;
 }
 
-async function sendEvidence(submissionId: string, mode: PrecalculusPilotMode, alternate: boolean) {
+async function sendEvidence(
+  lessonHeaders: HeadersInit,
+  submissionId: string,
+  mode: PrecalculusPilotMode,
+  alternate: boolean,
+) {
   const response = await fetch("/api/precalc/learning-evidence/precalculus-pilot", {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: lessonHeaders,
     body: JSON.stringify({ submissionId }),
   });
   const body = await readJson(response);
@@ -175,6 +181,7 @@ export function SavedPrecalculusPracticeResult({
   offerReview?: boolean;
 }) {
   const router = useRouter();
+  const lessonHeaders = useLessonHeaders();
   const [deliveryState, setDeliveryState] = useState(result.deliveryState);
   const [message, setMessage] = useState<string | null>(null);
   const submittingRef = useRef(false);
@@ -185,6 +192,7 @@ export function SavedPrecalculusPracticeResult({
     setMessage(null);
     try {
       const evidence = await sendEvidence(
+        lessonHeaders,
         result.submissionId,
         result.mode,
         result.alternate === true,
@@ -208,9 +216,7 @@ export function SavedPrecalculusPracticeResult({
       <p>Attempt {result.attemptOrdinal}</p>
       {result.alternate && <p>{formBLabel}</p>}
       <p>{practiceFeedback(result.feedback, result)}</p>
-      {deliveryState === "needs_delivery" && !message && (
-        <p>Your work is saved. Update your progress.</p>
-      )}
+      {deliveryState === "needs_delivery" && !message && <p>{unconfirmedProgress}</p>}
       {(deliveryState === "invalid_receipt" || deliveryState === "delivery_unavailable") && (
         <p>{uncountedPractice}</p>
       )}
@@ -263,6 +269,7 @@ export function PrecalculusMasteryAdvantagePilot({
   const [attemptKey, setAttemptKey] = useState(savedResult?.alternate ? 1 : 0);
   const alternate = mode === "independent_practice" && attemptKey % 2 === 1;
   const router = useRouter();
+  const lessonHeaders = useLessonHeaders();
   const [status, setStatus] = useState<"idle" | "saving" | "ready" | "error" | "unavailable">(
     "idle",
   );
@@ -309,7 +316,7 @@ export function PrecalculusMasteryAdvantagePilot({
     : (activityProps ?? generatedActivityProps);
 
   async function deliverEvidence(submissionId: string) {
-    const evidence = await sendEvidence(submissionId, mode, alternate);
+    const evidence = await sendEvidence(lessonHeaders, submissionId, mode, alternate);
     setFeedback(practiceSavedMessage(evidence));
     setEvidenceSaved(evidence.persisted && evidence.decision.exposureState === "introduced");
     setStatus("ready");
@@ -355,7 +362,7 @@ export function PrecalculusMasteryAdvantagePilot({
         const response = await fetch("/api/precalc/activities/precalculus-pilot/submissions", {
           method: "POST",
           headers: {
-            "content-type": "application/json",
+            ...lessonHeaders,
             "Idempotency-Key": createKeyRef.current,
             ...(alternate ? { "X-Practice-Form": "B" } : {}),
           },

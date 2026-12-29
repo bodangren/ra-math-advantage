@@ -9,7 +9,15 @@ export async function requirePrecalcStudent(request: Request) {
     internal.auth.listCourseAccess,
     { profileId: claims.sub },
   );
-  return access.some((row) => row.courseKey === "precalc" && row.status === "active")
-    ? claims
-    : Response.json({ error: "Active AP Precalculus enrollment is required." }, { status: 403 });
+  if (!access.some((row) => row.courseKey === "precalc" && row.status === "active"))
+    return Response.json(
+      { error: "Active AP Precalculus enrollment is required." },
+      { status: 403 },
+    );
+  if (request.headers.get("x-lesson-user") !== claims.sub)
+    return Response.json(
+      { error: "Sign in with the account that opened this lesson. Then try again." },
+      { status: 401 },
+    );
+  return claims;
 }

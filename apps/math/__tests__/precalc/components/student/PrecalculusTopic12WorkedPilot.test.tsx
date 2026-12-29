@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+import { StudentSession } from "@/components/auth/AuthProvider";
 import { PrecalculusTopic12WorkedPilot } from "@/components/precalc/student/PrecalculusTopic12WorkedPilot";
 import { PRECALCULUS_TOPIC_12_WORKED_ACTIVITY_ID } from "@/lib/precalc/learning-evidence/precalc-pilot";
 import { generateTopic12TableAverageRateChoice } from "@math-platform/math-content/knowledge-space";
@@ -26,7 +27,11 @@ describe("PrecalculusTopic12WorkedPilot", () => {
     );
     vi.stubGlobal("fetch", fetchMock);
 
-    render(<PrecalculusTopic12WorkedPilot />);
+    render(
+      <StudentSession id="ana">
+        <PrecalculusTopic12WorkedPilot />
+      </StudentSession>,
+    );
 
     expect(screen.getByText(sourceVariant.prompt)).toBeTruthy();
     expect(screen.getByRole("table", { name: "Life expectancy table" })).toBeTruthy();
@@ -51,6 +56,7 @@ describe("PrecalculusTopic12WorkedPilot", () => {
     expect(init.method).toBe("POST");
     expect(init.body).toBe(JSON.stringify({ selectedOptionId: sourceVariant.correctOptionId }));
     expect(new Headers(init.headers).get("content-type")).toBe("application/json");
+    expect(new Headers(init.headers).get("x-lesson-user")).toBe("ana");
     expect(new Headers(init.headers).get("Idempotency-Key")).toEqual(expect.any(String));
     expect(new Headers(init.headers).get("Idempotency-Key")).not.toBe("");
     expect(JSON.stringify(init.body)).not.toMatch(/score|maxScore|isCorrect|correctAnswer/);
