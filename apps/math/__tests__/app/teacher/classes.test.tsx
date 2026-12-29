@@ -202,8 +202,17 @@ it("confirms withdrawal, restores the same enrollment and clears the roster on c
   vi.stubGlobal("fetch", send);
   vi.stubGlobal("confirm", confirm);
   render(await Classes({ searchParams: Promise.resolve({ classId: "p" }) }));
-  click("Manage enrollment");
+  // Check the focus when the roster first appears, before a later effect can move it.
+  const manage = screen.getByRole("button", { name: "Manage enrollment" });
+  let focusedOnOpen = false;
+  const observer = new MutationObserver(() => {
+    focusedOnOpen = document.activeElement === manage;
+    observer.disconnect();
+  });
+  observer.observe(manage, { childList: true, subtree: true, characterData: true });
+  fireEvent.click(manage);
   const withdraw = await screen.findByRole("button", { name: "Withdraw river" });
+  expect(focusedOnOpen).toBe(true);
   expect(screen.getByRole("button", { name: "Refresh class list" })).toHaveFocus();
   expect(JSON.parse(send.mock.calls[0][1].body)).toEqual({ action: "roster", ...scope });
   fireEvent.click(withdraw);

@@ -39,7 +39,7 @@ export function ClassSetup({
   const returnFocus = useRef<HTMLElement | null>(null);
   const failure = useRef<HTMLParagraphElement>(null);
   const status = useRef<HTMLDivElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (pending || access || !returnFocus.current) return;
     const control = returnFocus.current;
     returnFocus.current = null;
