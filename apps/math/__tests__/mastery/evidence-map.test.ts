@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from "vitest";
+import { independentHistory, currentAssignedExercise } from "@/convex/lib/independent_history";
 import { studentResults } from "@/convex/mastery";
 import { world } from "./world";
 import partSkills from "@/curriculum/precalc/check-part-skills.json";
@@ -223,6 +224,48 @@ describe("the parts of an AP check", () => {
         if (skill) expect(getSkill(skill), skill).toBeDefined();
       }
   });
+});
+
+it("records the feasible domain and range of museum revenue without inferring profit", async () => {
+  const w = await world();
+  await w.answer("Ana", "im3", "1.1", 3);
+  expect(await studentResults(w.ctx, w.students.Ana as never)).toMatchObject([
+    {
+      skillId: SKILL + "determine-the-contextual-domain-and-range-of-a-quadratic-model",
+      correct: true,
+    },
+  ]);
+});
+
+it("shows a complex number answer in teacher history without granting a standard or a practice variant", async () => {
+  const w = await world();
+  const studentId = w.students.Ana;
+  await w.answer("Ana", "im3", "1.3", 5);
+  await w.answer("Ana", "im3", "1.3", 5, { wrong: true });
+  const history = async () => (await independentHistory(w.ctx, studentId as never, null)).history;
+  const skill = "Add and subtract complex numbers";
+  expect(await history()).toMatchObject([
+    { lesson: "1.3", example: 5, attempt: 2, skill, standards: [] },
+    { lesson: "1.3", example: 5, attempt: 1, skill, standards: [] },
+  ]);
+  const objectives = await w.run("mastery:getObjectives", {
+    studentId,
+    courseKey: "im3",
+    now: Date.now(),
+  });
+  expect(objectives.find((o: { name: string }) => o.name.startsWith("1f. "))).toMatchObject({
+    results: 1,
+  });
+  const activity = w.rows.activities.find(
+    (a) => a.stableActivityId === "math.im3.lesson.1.3.example-5.independent",
+  )!;
+  expect(await currentAssignedExercise(w.ctx, activity as never)).toBeUndefined();
+  const props = activity.props;
+  activity.props = {};
+  expect(await history()).toEqual([]);
+  activity.props = props;
+  w.rows.activities.push({ ...activity, _id: "activities|duplicate" });
+  expect(await history()).toEqual([]);
 });
 
 it("gives each IM3 exercise a skill of the graph", () => {

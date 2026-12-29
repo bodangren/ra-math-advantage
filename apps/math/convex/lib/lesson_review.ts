@@ -731,7 +731,7 @@ export function lessonReview(
   const key = lesson + "-" + example;
   const assigned = Object.hasOwn(credit.assigned, key);
   const withdrawn = Object.hasOwn(credit.withdrawn, key);
-  // A withdrawn exercise can still provide practice. It gives no mastery credit.
+  // A former assignment can keep its follow-up. Lesson evidence uses the current skill.
   const followUp = withdrawn ? exercises[key as keyof typeof credit.withdrawn] : undefined;
   if (!assigned && !withdrawn && !Object.hasOwn(written, key)) return;
   // Equivalent fields use the same earlier step. Only the new question supplies its score.
