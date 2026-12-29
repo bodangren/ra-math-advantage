@@ -2,10 +2,100 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
 import { catalogs } from "@/convex/seed/integrated";
+import checks from "@/curriculum/im2/standard-checks.json";
+import paper from "@/curriculum/im2/independent-paper.json";
 import { canonicalCcssCode } from "@/lib/courses/ccss";
 import { LessonMarkdownRenderer } from "@math-platform/lesson-renderer/markdown";
 
 const { lessons, links, families } = catalogs.im2;
+
+it("uses consistent square dimensions for the regular polygon area check", () => {
+  // For apothem 4 the square has perimeter 32. The pentagon already has perimeter below 30.
+  const { check, help } = checks["G-GMD.A.1"];
+  const [, perimeter, apothem] = check.match(/perimeter (\d+) cm and apothem (\d+) cm/)!;
+  expect.soft(Number(perimeter)).toBe(8 * Number(apothem));
+  expect.soft(help).toContain(`= ${(Number(perimeter) * Number(apothem)) / 2} cm²`);
+});
+
+it("limits extrema and division points to the given segments", () => {
+  expect.soft(checks["F-IF.C.9"].check).toContain("consists of");
+  // A length ratio alone also allows external division, for example Q(40, −23).
+  const ratio = checks["G-GPE.B.6"];
+  expect.soft(ratio.entry.prompt).toContain("Q on segment AB");
+  expect.soft(ratio.return.prompt).toContain("U on segment MN");
+  expect.soft(ratio.confirmation.prompt).toContain("Q on the path");
+});
+
+it("explains why the selected quadratic methods fit each equation", () => {
+  const roots = checks["A-REI.B.4b"];
+  expect.soft(roots.entry.solution).toContain("perfect square");
+  expect.soft(roots.return.solution).toContain("product 12 and sum −7");
+});
+
+it("supplies every graph value for the exponential comparisons", () => {
+  const comparisons = checks["F-LE.A.3"];
+  for (const [stage, start, end, base, linear, square, cube] of [
+    ["entry", 2, 11, 2, 10, 4, 1],
+    ["return", 2, 7, 3, 18, 8, 3],
+    ["confirmation", 6, 13, 2, 16, 9, 2],
+  ] as const) {
+    const inputs = Array.from({ length: end - start + 1 }, (_, i) => start + i);
+    for (const values of [
+      inputs.map((n) => base ** n),
+      inputs.map((n) => linear * n),
+      inputs.map((n) => square * n ** 2),
+      inputs.map((n) => cube * n ** 3),
+    ])
+      expect.soft(comparisons[stage].solution).toContain(values.join(", "));
+  }
+});
+
+it("asks for the product test and gives the counts in each two-way table", () => {
+  const product = checks["S-CP.A.2"];
+  for (const stage of ["entry", "return", "confirmation"] as const)
+    expect.soft(product[stage].prompt).toContain("product test");
+  expect.soft(product.help).toContain("7, 3 and 10");
+  expect.soft(product.help).toContain("2, 8 and 10");
+  expect.soft(checks["S-CP.A.4"].help).toContain("9, 3 and 12");
+  expect.soft(checks["S-CP.A.4"].help).toContain("8, 5 and 13");
+  const { help } = checks["S-CP.A.5"];
+  expect.soft(help).toContain("not large");
+  expect.soft(help).toContain("7, 13 and 20");
+});
+
+it("asks for the geometry evidence required on the IM2 paper", () => {
+  expect.soft(paper["module-1-lesson-2"].prompt).toContain("both perpendiculars");
+  expect.soft(paper["module-3-lesson-5"].prompt).toContain("converse");
+  expect.soft(paper["module-3-lesson-5"].prompt).toContain("Use triangle similarity");
+  const volume = paper["module-6-lesson-7"];
+  expect.soft(volume.prompt).toContain("Check the new height");
+  expect.soft(volume.solution).toContain("16π × 9 = 144π cm³");
+});
+
+it("specifies the counts and vertex comparisons used to judge the solution", () => {
+  const committee = paper["module-7-lesson-4"];
+  expect.soft(committee.prompt).toContain("Count all committees");
+  expect.soft(committee.solution).toContain("3 × 2 × 1 = 6");
+  expect.soft(paper["module-9-lesson-7"].prompt).toContain("each vertex");
+});
+
+it("allows a positive divisor and distinguishes cancellation from a change of degree", () => {
+  const inequality = paper["module-9-lesson-1"];
+  expect.soft(inequality.criteria).toContain("5x ≤ 20");
+  const polynomial = paper["module-11-lesson-2"];
+  expect.soft(polynomial.prompt).not.toContain("the degree decreases");
+  expect.soft(polynomial.prompt).toContain("fifth-degree terms");
+  expect.soft(paper["module-11-lesson-3"].prompt).toContain("four products");
+});
+
+it("asks for exact values and explains the quadrant of the double angle", () => {
+  const angles = paper["module-13-lesson-4"];
+  expect.soft(angles.prompt).toContain("exact values");
+  expect.soft(angles.prompt).toContain("quadrant");
+  expect.soft(angles.solution).toContain("2θ is in quadrant III");
+  expect.soft(paper["module-13-lesson-5"].prompt).toContain("by factoring");
+});
+
 const sections = lessons.flatMap((lesson) =>
   lesson.phases.flatMap((phase, i) =>
     phase.sections.map((text) => ({ at: `${lesson.slug} phase ${i + 1}`, text })),

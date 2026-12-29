@@ -5,7 +5,7 @@
     "criteria": "Check all four points, both distance equalities and the converse. Equal distances to A and B alone locate a line. Require a second bisector to locate the center."
   },
   "module-1-lesson-2": {
-    "prompt": "I is the incenter of triangle ABC. Angle BAI measures (2x + 5)° and angle IAC measures (3x − 11)°. The perpendicular from I to AB is 6 cm long. Sketch the angle bisector. Find x, angle BAC and the perpendicular distance from I to AC. Justify both equalities.",
+    "prompt": "I is the incenter of triangle ABC. Angle BAI measures (2x + 5)° and angle IAC measures (3x − 11)°. The perpendicular from I to AB is 6 cm long. Sketch the angle bisector and both perpendiculars from I to the sides of angle BAC. Mark the right angles. Find x, angle BAC and the perpendicular distance from I to AC. Justify both equalities.",
     "solution": "Draw AI inside angle BAC. Mark the two equal angles and both perpendiculars. Since AI bisects the angle, 2x + 5 = 3x − 11. Thus x = 16. Each half measures 37°, so angle BAC measures 74°. The incenter is equally far from the sides. The distance to AC is 6 cm.",
     "criteria": "Check the two equal angles and the right angle at each foot. Require the whole angle of 74°. A segment from I to a vertex does not measure distance to a side."
   },
@@ -85,7 +85,7 @@
     "criteria": "Require three matching side ratios in the first proof. In the second, require two ratios and the included angle. Two side ratios alone cannot prove similarity."
   },
   "module-3-lesson-5": {
-    "prompt": "In triangle ABC, D lies between A and B. E lies between A and C. The lengths in centimeters are AD = 8, DB = 12, AE = 6 and EC = 9. Must DE be parallel to BC? Justify your answer. If BC = 25 cm, find DE.\n\nIn a new triangle PQR, S is the midpoint of PQ. The parallel to QR through S meets PR at T. Prove that T is the midpoint of PR. If QR is 26 cm, find ST.",
+    "prompt": "In triangle ABC, D lies between A and B. E lies between A and C. The lengths in centimeters are AD = 8, DB = 12, AE = 6 and EC = 9. Must DE be parallel to BC? Use the converse of the Triangle Proportionality Theorem to justify your answer. If BC = 25 cm, find DE.\n\nIn a new triangle PQR, S is the midpoint of PQ. The parallel to QR through S meets PR at T. Use triangle similarity to prove that T is the midpoint of PR. If QR is 26 cm, find ST.",
     "solution": "The two ratios are AD/DB = 8/12 = 2/3 and AE/EC = 6/9 = 2/3. The converse of the Triangle Proportionality Theorem gives DE parallel to BC. The parallel segments give similar triangles ADE and ABC. The scale factor is AD/AB = 8/20 = 2/5. Thus DE = 25 × 2/5 = 10 cm.\n\nThe parallel lines give equal corresponding angles. Triangles PST and PQR are similar by angle-angle similarity. Thus PT/PR = PS/PQ = 1/2. This makes T the midpoint. Also ST/QR = 1/2, so ST = 13 cm.",
     "criteria": "Check the converse and the change from a part-to-part ratio to a part-to-whole ratio. Multiplying 25 by 2/3 uses the wrong denominator.\n\nCheck the angle relationship from parallel lines, the similarity argument and both ratios. A drawing alone cannot prove that T is the midpoint."
   },
@@ -205,8 +205,8 @@
     "criteria": "Check that the pyramid height starts at the top of the prism. Require separate volumes and cubic units. A total of 300 cm³ treats the pyramid as a prism."
   },
   "module-6-lesson-7": {
-    "prompt": "A solid consists of a cylinder with a cone on top. Both have radius 4 cm. The cylinder height is 6 cm and the cone height is 9 cm. Find the exact total volume. Find the height of a cylinder with the same radius and total volume.",
-    "solution": "Both bases have area 16π cm². The cylinder volume is 16π × 6 = 96π cm³. The cone volume is 16π × 9 ÷ 3 = 48π cm³. The total is 144π cm³. Divide by the common base area to get a cylinder height of 9 cm.",
+    "prompt": "A solid consists of a cylinder with a cone on top. Both have radius 4 cm. The cylinder height is 6 cm and the cone height is 9 cm. Find the exact total volume. Find the height of a cylinder with the same radius and total volume. Check the new height by calculating its volume.",
+    "solution": "Both bases have area 16π cm². The cylinder volume is 16π × 6 = 96π cm³. The cone volume is 16π × 9 ÷ 3 = 48π cm³. The total is 144π cm³. Divide by the common base area to get a cylinder height of 9 cm. The new volume is 16π × 9 = 144π cm³.",
     "criteria": "Require the two volumes, their sum and a check of the new height. A height of 15 cm gives the cone the volume of a full cylinder."
   },
   "module-6-lesson-8": {
@@ -235,8 +235,8 @@
     "criteria": "Check that the circle fits and that both measures are areas. Check that the square probabilities sum to 1. Require the uniformity condition. Dividing circumference by perimeter does not model landing across a surface."
   },
   "module-7-lesson-4": {
-    "prompt": "A club chooses a committee of 3 from 6 members. Each committee is equally likely. Find the probability that two specified members both join the committee. Then count the possible assignments of a chair, a recorder and a treasurer from the same 6 people. Each person can hold one role. Explain the change in counting method.",
-    "solution": "There are (6 × 5 × 4)/(3 × 2 × 1) = 20 committees. With two specified members, any of the other 4 can join them. The probability is 4/20 = 1/5. The three roles are distinct. There are 6 × 5 × 4 = 120 assignments because changing roles can change the outcome.",
+    "prompt": "A club chooses a committee of 3 from 6 members. Each committee is equally likely. Count all committees and those that include two specified members. Find the probability that both members join the committee. Then count the possible assignments of a chair, a recorder and a treasurer from the same 6 people. Each person can hold one role. Explain how many ways each committee can fill the three roles.",
+    "solution": "There are (6 × 5 × 4)/(3 × 2 × 1) = 20 committees. With two specified members, any of the other 4 can join them. The probability is 4/20 = 1/5. The three roles are distinct. Each committee has 3 choices for chair, 2 remaining choices for recorder and 1 for treasurer. This gives 3 × 2 × 1 = 6 assignments per committee and 20 × 6 = 120 in all.",
     "criteria": "Require 4 favorable committees out of 20 and 120 role assignments. Check why a set of three members gives six role assignments. A probability of 4/120 mixes two sample spaces."
   },
   "module-7-lesson-5": {
@@ -297,7 +297,7 @@
   "module-9-lesson-1": {
     "prompt": "Solve 5(2x − 3) − 4x = 3(x + 2). Explain why the same operation on both sides preserves equality. Check your solution.\n\nSolve 13 − 2x ≥ 3x − 7. Graph the solution set on a number line. Explain any change in the inequality sign and check the endpoint.",
     "solution": "Distribute and combine terms to get 6x − 15 = 3x + 6. Subtract 3x and add 15 on both sides. Equal quantities stay equal under the same addition or subtraction. Divide 3x = 21 by 3 to get x = 7. Both original sides equal 27.\n\nSubtract 3x and then 13. This gives −5x ≥ −20. Division by −5 reverses the order, so x ≤ 4. Use a closed point at 4 and shade left. At 4 both sides equal 5.",
-    "criteria": "Check distribution to both terms, a reason for preserving equality and the original substitution. Look for a missing factor of 5 on the constant.\n\nCheck the division by a negative number, the closed point and the direction of the ray. Require an endpoint check."
+    "criteria": "Check distribution to both terms, a reason for preserving equality and the original substitution. Look for a missing factor of 5 on the constant.\n\nCheck the direction of the inequality at each step. Accept 5x ≤ 20 followed by division by 5. If the student divides by a negative number, check that the sign reverses. Check the closed point and the direction of the ray. Require an endpoint check."
   },
   "module-9-lesson-2": {
     "prompt": "A machine cuts rods to a target length of 48 cm. The length can differ from the target by at most 1.5 cm. Write an absolute value inequality. Solve it and draw the solution on a number line.",
@@ -325,7 +325,7 @@
     "criteria": "Check boundary styles, overlap and both substitutions. The intersection of the boundary lines lies on an excluded boundary."
   },
   "module-9-lesson-7": {
-    "prompt": "A shop makes x stools and y benches. It has 14 hours. A stool takes 2 hours and a bench takes 3 hours. The shop can ship at most 6 items. Profit is 9 dollars per stool and 12 dollars per bench. Graph the constraints and justify the greatest profit for whole items.",
+    "prompt": "A shop makes x stools and y benches. It has 14 hours. A stool takes 2 hours and a bench takes 3 hours. The shop can ship at most 6 items. Profit is 9 dollars per stool and 12 dollars per bench. Graph the constraints. Calculate the profit at each vertex. Justify the greatest profit for whole items.",
     "solution": "Use x ≥ 0, y ≥ 0, 2x + 3y ≤ 14 and x + y ≤ 6. The boundaries 2x + 3y = 14 and x + y = 6 meet at (4, 2). The feasible vertices (0, 0), (6, 0), (4, 2) and (0, 14/3) give profits of 0, 54, 60 and 56 dollars. The largest value occurs at a whole-number point. Four stools and two benches earn 60 dollars.",
     "criteria": "Check both resource limits, the shaded region and the profit at each vertex. The fractional vertex bounds profit but cannot be a production plan."
   },
@@ -380,12 +380,12 @@
     "criteria": "Check all three signs from B, descending powers and the classification. Keeping the negative sign on −4x when subtracting B changes the linear term."
   },
   "module-11-lesson-2": {
-    "prompt": "Expand −2t²(3t³ − 5t + 4) + 6t⁵. Combine like terms. Explain why the degree decreases.\n\nSolve 3u(u + 2) − 4 = u(3u + 1) + 11. Expand both sides. Explain why the equation becomes linear. Check your answer in the original equation.",
+    "prompt": "Expand −2t²(3t³ − 5t + 4) + 6t⁵. Combine like terms. Explain what happens to the fifth-degree terms. State the degree of the polynomial.\n\nSolve 3u(u + 2) − 4 = u(3u + 1) + 11. Expand both sides. Explain why the equation becomes linear. Check your answer in the original equation.",
     "solution": "Distribute to get −6t⁵ + 10t³ − 8t² + 6t⁵. The two fifth-degree terms sum to zero. The result is 10t³ − 8t², so its degree is 3.\n\nExpand to get 3u² + 6u − 4 = 3u² + u + 11. Subtract 3u² from both sides. This removes the only quadratic terms. Now 6u − 4 = u + 11, so 5u = 15 and u = 3. The left side gives 3 · 3 · 5 − 4 = 41. The right side gives 3 · 10 + 11 = 41.",
     "criteria": "Check the three products and the cancellation. Multiplying the exponents instead of adding them changes the degree.\n\nCheck the two expansions and the cancellation of equal quadratic terms. Require a check of both sides of the original equation."
   },
   "module-11-lesson-3": {
-    "prompt": "A rectangle has length (2x + 5) meters and width (x − 3) meters. State the possible values of x. Expand the area formula and verify it at x = 6.",
+    "prompt": "A rectangle has length (2x + 5) meters and width (x − 3) meters. State the possible values of x. Expand the area formula. Show all four products. Verify the result at x = 6.",
     "solution": "Both lengths must be positive. The width requires x > 3, which also makes the length positive. The area is (2x + 5)(x − 3) = 2x² − 6x + 5x − 15 = 2x² − x − 15 square meters. At x = 6, both 17 · 3 and 72 − 6 − 15 give 51 square meters.",
     "criteria": "Require the physical domain, four products and area units. At x = 3 the width is zero."
   },
@@ -470,12 +470,12 @@
     "criteria": "Check the two exact products and the sign for each angle. Adding or subtracting the individual sines does not give the sine of the sum or difference.\n\nCheck both expansions and the common expression. A check at one angle cannot establish the identity."
   },
   "module-13-lesson-4": {
-    "prompt": "Let 90° < θ < 180° and sin θ = 4/5. Find cos θ, sin(2θ), cos(2θ), sin(θ/2) and cos(θ/2). Explain how you chose the signs of the square roots.",
-    "solution": "Since θ is in quadrant II, cos θ = −√(1 − 16/25) = −3/5. Then sin(2θ) = 2(4/5)(−3/5) = −24/25 and cos(2θ) = 9/25 − 16/25 = −7/25. Since 45° < θ/2 < 90°, both half-angle values are positive. Thus sin(θ/2) = √((1 − cos θ)/2) = √(4/5) = 2√5/5. Also, cos(θ/2) = √((1 + cos θ)/2) = √(1/5) = √5/5.",
+    "prompt": "Let 90° < θ < 180° and sin θ = 4/5. Find the exact values of cos θ, sin(2θ), cos(2θ), sin(θ/2) and cos(θ/2). Identify the quadrant of θ, 2θ and θ/2. Explain how you chose the signs of the square roots.",
+    "solution": "Since θ is in quadrant II, cos θ = −√(1 − 16/25) = −3/5. Then sin(2θ) = 2(4/5)(−3/5) = −24/25 and cos(2θ) = 9/25 − 16/25 = −7/25. Both double-angle values are negative, so 2θ is in quadrant III. Since 45° < θ/2 < 90°, θ/2 is in quadrant I. Both half-angle values are positive. Thus sin(θ/2) = √((1 − cos θ)/2) = √(4/5) = 2√5/5. Also, cos(θ/2) = √((1 + cos θ)/2) = √(1/5) = √5/5.",
     "criteria": "Require the correct quadrant for each angle and all five exact values. Check the minus sign inside the sine formula and the plus sign inside the cosine formula. Use the quadrant of θ/2 to choose both roots."
   },
   "module-13-lesson-5": {
-    "prompt": "Solve 2cos² θ − cos θ − 1 = 0 for 0° ≤ θ < 360°. Then describe all real solutions in degrees. Explain how the endpoints affect the list. Graph y = 2cos² θ and y = cos θ + 1 on the same axes in degree mode. Label both curves and the angle axis. Mark the common points in the restricted interval. Explain why their horizontal coordinates solve the original equation.",
+    "prompt": "Solve 2cos² θ − cos θ − 1 = 0 by factoring. Use the interval 0° ≤ θ < 360°. Then describe all real solutions in degrees. Explain how the endpoints affect the list. Graph y = 2cos² θ and y = cos θ + 1 on the same axes in degree mode. Label both curves and the angle axis. Mark the common points in the restricted interval. Explain why their horizontal coordinates solve the original equation.",
     "solution": "Factor to get (2cos θ + 1)(cos θ − 1) = 0. Thus cos θ = −1/2 or cos θ = 1. The interval contains 0°, 120° and 240°. It excludes 360°. All solutions are 0° + 360°k, 120° + 360°k and 240° + 360°k for integers k. The two graphs meet at (0°, 2), (120°, 1/2) and (240°, 1/2) in this interval. The first point lies at the left endpoint. Each common height means 2cos² θ = cos θ + 1. Subtracting the right side gives zero, as required.",
     "criteria": "Check both factors, both quadrants for negative cosine and all three solution families. Including 360° in the restricted list violates the upper bound. Check the graph separately. Require two labeled curves, a degree scale, all three common points and the equal-height explanation. A list of angles alone gives no evidence of graphical verification."
   }

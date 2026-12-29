@@ -17,6 +17,22 @@ vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: get,
 }));
 
+it("keeps the shape unknown and separates the model lines from real purchases", () => {
+  const shape = first["module-11-lesson-3"].paper;
+  expect(shape.prompt).toMatch(/identify the quadrilateral/i);
+  expect(shape.prompt).not.toMatch(/rectangle/i);
+  expect(shape.solution).toContain("rectangle");
+  const purchases = first["module-4-lesson-1"].paper;
+  expect(purchases.prompt).toMatch(/whole/i);
+  for (const point of ["(0, 9)", "(4, 6)", "(8, 3)", "(12, 0)"]) {
+    expect(purchases.solution).toContain(point);
+  }
+  const posters = first["module-7-lesson-1"].paper;
+  expect(posters.prompt).toMatch(/whole/i);
+  expect(posters.solution).toMatch(/whole.*poster/i);
+  expect(posters.solution).toContain("(4, 8)");
+});
+
 it.each(["im1", "im2"] as const)(
   "includes each paper problem once and selects each %s checkpoint review",
   (course) => {

@@ -108,11 +108,11 @@
     "criteria": "Check both signs, exact values and the reason for each method. Accept other sound methods. Check inspection, factoring, square roots, completing the square and the formula across the work. Require a ± bi for nonreal roots.",
     "entry": {
       "prompt": "Solve each equation exactly. Explain why each form suggests your method. Include nonreal roots. (1) x² = 64. (2) 2x² − 5x − 3 = 0. (3) x² + 6x + 13 = 0. Show how you know when there are no real roots.",
-      "solution": "Inspection gives ±8. The second factors as (2x + 1)(x − 3) = 0, giving −1/2 or 3. For the third, half of 6 is 3. Completing the square gives (x + 3)² = −4. A real square cannot be negative. The roots are −3 ± 2i."
+      "solution": "The first has an isolated square and 64 is a perfect square. Inspection gives ±8. For the second, −6 and 1 have product −6 and sum −5. Split the middle term to factor as (2x + 1)(x − 3) = 0, giving −1/2 or 3. The even coefficient of x in the third makes completing the square convenient. Half of 6 is 3. Completing the square gives (x + 3)² = −4. A real square cannot be negative. The roots are −3 ± 2i."
     },
     "return": {
       "prompt": "Find all roots exactly, including complex roots. Justify each method choice. (1) 3(x − 1)² = 15. (2) x² − 7x + 12 = 0. (3) 2x² − 4x + 7 = 0. How does the discriminant predict the last result?",
-      "solution": "The square is isolated after division by 3, so x = 1 ± √5. For the second, (x − 3)(x − 4) = 0 gives 3 and 4. For the third, the formula works without factoring. The discriminant is 16 − 56 = −40. Thus x = (4 ± i√40)/4 = 1 ± (√10/2)i. The negative sign predicts nonreal roots."
+      "solution": "The square is isolated after division by 3, so x = 1 ± √5. For the second, −3 and −4 have product 12 and sum −7. Factoring gives (x − 3)(x − 4) = 0, so the roots are 3 and 4. For the third, the formula works without factoring. The discriminant is 16 − 56 = −40. Thus x = (4 ± i√40)/4 = 1 ± (√10/2)i. The negative sign predicts nonreal roots."
     },
     "confirmation": {
       "prompt": "Choose and defend efficient methods. Find all roots exactly. (1) x² + 2x = 6. (2) 3x² − 2x = 0. (3) 5x² + 10x + 10 = 0. Show why the third pair is nonreal.",
@@ -687,7 +687,7 @@
     "title": "Compare functions in different forms",
     "lesson": "IM2 8.3",
     "row": 640,
-    "check": "A graph passes through (0,3), (2,8) and (5,1) with straight segments between them. Identify the maximum and state when the graph falls.",
+    "check": "A graph consists of the two segments joining (0,3), (2,8) and (5,1) in order. Identify the maximum and state when the graph falls.",
     "help": "The highest output is 8 at x = 2. The graph falls as x increases from 2 to 5. Read the input and output separately.",
     "criteria": "Require a comparison of the same features on a common domain. Check the use of each representation, reasoning about equality and the inclusion or exclusion of endpoints.",
     "entry": {
@@ -712,15 +712,15 @@
     "criteria": "Check the common input scale, the values around each crossing and a later comparison. Require both a table and a graph. A single early comparison cannot show which function eventually grows faster.",
     "entry": {
       "prompt": "For integer n from 2 through 11, make a table for 2ⁿ, 10n, 4n² and n³. Graph the four sets of points on the same axes. You may use a graphing tool. Find the first input in this range where 2ⁿ is strictly greater than each other rule separately. Compare all four at 11. What do the table and graph suggest for larger inputs?",
-      "solution": "Plot each column against n. The exponential first passes 10n at 6. It goes from 32 < 50 to 64 > 60. It equals 4n² at 8 with 256 and passes it at 9 with 512 > 324. It passes n³ at 10 after 512 < 729 at 9 and 1,024 > 1,000 at 10. At 11 the values in order are 2,048, 110, 484 and 1,331. The exponential now rises above all three and keeps doubling. The graph suggests it stays ahead."
+      "solution": "For n from 2 through 11, plot these columns against n. For 2ⁿ use 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048. For 10n use 20, 30, 40, 50, 60, 70, 80, 90, 100, 110. For 4n² use 16, 36, 64, 100, 144, 196, 256, 324, 400, 484. For n³ use 8, 27, 64, 125, 216, 343, 512, 729, 1000, 1331. The exponential first passes 10n at 6. It goes from 32 < 50 to 64 > 60. It equals 4n² at 8 with 256 and passes it at 9 with 512 > 324. It passes n³ at 10 after 512 < 729 at 9 and 1,024 > 1,000 at 10. At 11 the values in order are 2,048, 110, 484 and 1,331. The exponential now rises above all three and keeps doubling. The graph suggests it stays ahead."
     },
     "return": {
       "prompt": "Compare 3ⁿ with 18n, 8n² and 3n³ at integer inputs 2 through 7. Make a table and plot the data on one grid. A graphing tool is allowed. Find the first input in this interval where the exponential exceeds each polynomial. Check the ranking at 7. Explain what an early graph ending at 3 would miss.",
-      "solution": "At 3 the exponential gives 27, below 54, 72 and 81. It passes 18n at 4 with 81 > 72. It passes 8n² at 5 with 243 > 200 after 81 < 128. It passes 3n³ at 6 with 729 > 648 after 243 < 375. At 7 the ranking is 2,187 > 1,029 > 392 > 126. The graph begins with 3ⁿ below all three but ends with it above all three. Tripling at each step eventually gives the highest values."
+      "solution": "Plot these columns for n from 2 through 7. For 3ⁿ use 9, 27, 81, 243, 729, 2187. For 18n use 36, 54, 72, 90, 108, 126. For 8n² use 32, 72, 128, 200, 288, 392. For 3n³ use 24, 81, 192, 375, 648, 1029. At 3 the exponential gives 27, below 54, 72 and 81. It passes 18n at 4 with 81 > 72. It passes 8n² at 5 with 243 > 200 after 81 < 128. It passes 3n³ at 6 with 729 > 648 after 243 < 375. At 7 the ranking is 2,187 > 1,029 > 392 > 126. The graph begins with 3ⁿ below all three but ends with it above all three. Tripling at each step eventually gives the highest values."
     },
     "confirmation": {
       "prompt": "A student claims that 2ⁿ will always remain below 16n, 9n² and 2n³ because it is lower at n = 6. Test the claim. Make a table and graph all four rules together at integers 6 through 13. You may use technology. Give the first input in this range where 2ⁿ beats each other rule. Check all values at 13. Describe the long-term pattern.",
-      "solution": "At 6 the values in order are 64, 96, 324 and 432. The claim fails. The exponential passes 16n at 7 with 128 > 112. It passes 9n² at 10 after 512 < 729 and 1,024 > 900. It passes 2n³ at 12 after 2,048 < 2,662 and 4,096 > 3,456. At 13 the values in order are 8,192, 208, 1,521 and 4,394. The graph shows the doubling pattern overtaking all three polynomial patterns."
+      "solution": "Plot these columns for n from 6 through 13. For 2ⁿ use 64, 128, 256, 512, 1024, 2048, 4096, 8192. For 16n use 96, 112, 128, 144, 160, 176, 192, 208. For 9n² use 324, 441, 576, 729, 900, 1089, 1296, 1521. For 2n³ use 432, 686, 1024, 1458, 2000, 2662, 3456, 4394. At 6 the values in order are 64, 96, 324 and 432. The claim fails. The exponential passes 16n at 7 with 128 > 112. It passes 9n² at 10 after 512 < 729 and 1,024 > 900. It passes 2n³ at 12 after 2,048 < 2,662 and 4,096 > 3,456. At 13 the values in order are 8,192, 208, 1,521 and 4,394. The graph shows the doubling pattern overtaking all three polynomial patterns."
     }
   },
   "F-TF.C.8": {
@@ -888,8 +888,8 @@
     "lesson": "IM2 6.2",
     "row": 604,
     "criteria": "Require informal reasons for all five formulas. Check the limiting shape or polygon argument and the equal-height sections. The pyramid argument must explain why the factor is one third. Accept other sound dissections and limit arguments.",
-    "check": "A regular polygon has perimeter 30 cm and apothem 4 cm. Join its center to each vertex. Explain how the resulting triangles give the total area.",
-    "help": "Each triangle has height 4 cm. Their bases sum to 30 cm. Adding half the base times the height gives 30 · 4/2 = 60 cm².",
+    "check": "A regular polygon has perimeter 32 cm and apothem 4 cm. Join its center to each vertex. Explain how the resulting triangles give the total area.",
+    "help": "Each triangle has height 4 cm. Their bases sum to 32 cm. The total area is half the sum of their bases times the height, or 32 · 4/2 = 64 cm².",
     "entry": {
       "prompt": "Give informal arguments for circle circumference and area using radius r and π. Explain how thin layers give cylinder volume. Show why a pyramid has one third of the volume of a prism with equal base area and height. Explain why that factor also applies to a cone. Explain the slices or dissections you use.",
       "solution": "The circumference to diameter ratio is π, so C = 2πr. Inscribed regular polygons have area half the perimeter times the apothem. In the limit this gives Cr/2 = πr². Stacking disks gives πr²h. Join a cube center to its six faces. Each congruent pyramid has base s², height s/2 and volume s³/6, or Bh/3. Stretching vertically scales volume and height equally. At fraction t of the height from the apex, slice lengths scale by t and the base area B scales to Bt² for pyramids and cones. Equal heights and matching slices give Bh/3 for either."
@@ -991,15 +991,15 @@
     "check": "Find the midpoint of the segment from (−4, 1) to (8, −7). Check its horizontal and vertical displacements from the start.",
     "help": "The changes over the full segment are 12 and −8. Half gives 6 and −4. Adding those to the start gives (2, −3).",
     "entry": {
-      "prompt": "Let A(−5, 7) and B(10, −3). Find P between them with AP to PB in the ratio 2 to 3. Then find Q with BQ to QA also 2 to 3. Explain the difference and verify both ratios.",
+      "prompt": "Let A(−5, 7) and B(10, −3). Find P between them with AP to PB in the ratio 2 to 3. Then find Q on segment AB with BQ to QA also 2 to 3. Explain the difference and verify both ratios.",
       "solution": "From A to B the change is (15, −10). Take 2/5 of it to get (6, −4), so P = (1, 3). The remaining change (9, −6) gives the ratio 2 to 3. From B the first change is (−6, 4), so Q = (4, 1). The rest is (−9, 6). Reversing the start puts Q nearer B."
     },
     "return": {
-      "prompt": "Find the point T on the segment from M(12, −4) to N(−8, 8) where MT is three times TN. Check your result. If the same instruction starts at N, where is the new point U with NU three times UM?",
+      "prompt": "Find the point T on the segment from M(12, −4) to N(−8, 8) where MT is three times TN. Check your result. If the same instruction starts at N, where is the new point U on segment MN with NU three times UM?",
       "solution": "From M, take 3/4 of (−20, 12), giving (−15, 9). Thus T = (−3, 5). The remaining change (−5, 3) is one third as large in each coordinate. From N take 3/4 of (20, −12), giving U = (7, −1). The change to U is (15, −9) and the rest is (5, −3)."
     },
     "confirmation": {
-      "prompt": "A path runs straight from X(−3, −7) to Y(6, 5). A marker P divides the path so XP to PY is 1 to 5. A second marker Q has YQ to QX equal to 1 to 5. Find both locations exactly. Verify the lengths and explain which marker is closer to X.",
+      "prompt": "A path runs straight from X(−3, −7) to Y(6, 5). A marker P divides the path so XP to PY is 1 to 5. A second marker Q on the path has YQ to QX equal to 1 to 5. Find both locations exactly. Verify the lengths and explain which marker is closer to X.",
       "solution": "The total change is (9, 12), of length 15. Take 1/6 from X, or (1.5, 2), to get P = (−1.5, −5). Subtract that change from Y to get Q = (4.5, 3). The short length is √(1.5² + 2²) = 2.5 and the long length is 12.5. XP = YQ = 2.5 and PY = QX = 12.5. P is closer to X."
     }
   },
@@ -1346,10 +1346,10 @@
     "lesson": "IM1 9.7",
     "row": 408,
     "check": "A box has 7 red circles, 3 red squares, 2 blue circles and 8 blue squares. Make a two-way table. Find the red total, the circle total and the count for both.",
-    "help": "Use color for the rows and shape for the columns. There are 10 red pieces, 9 circles and 7 red circles out of 20 pieces.",
+    "help": "Use columns for circles, squares and the total. The red row has 7, 3 and 10. The blue row has 2, 8 and 10. The totals are 9, 11 and 20. There are 10 red pieces, 9 circles and 7 red circles.",
     "criteria": "Require both marginal probabilities and the joint probability. Use equality with the product to justify independence. A shared outcome alone cannot decide the question.",
     "entry": {
-      "prompt": "Pick one of 60 cards at random. Each card has the same chance. There are 24 striped cards and 15 round cards. Six cards are both striped and round. Are the two events independent? Use the probability of both events and explain your test.",
+      "prompt": "Pick one of 60 cards at random. Each card has the same chance. There are 24 striped cards and 15 round cards. Six cards are both striped and round. Are the two events independent? Use the product test. Explain how the probability of both events supports your answer.",
       "solution": "P(striped) = 24/60 and P(round) = 15/60. Their product is 1/10. The probability of both is 6/60 = 1/10. The two events are independent because the joint probability equals the product."
     },
     "return": {
@@ -1357,7 +1357,7 @@
       "solution": "P(A) = 6/12 and P(B) = 3/12. All three multiples of 4 are even, so P(both) = 3/12. This differs from (6/12)(3/12) = 1/8. The events are dependent."
     },
     "confirmation": {
-      "prompt": "Draw one ticket at random from 40 equally likely tickets. There are 16 green and 10 gold tickets. No ticket has both colors. Five tickets have a star, including two green ones. Test green with gold and green with a star for independence. Explain why absence of overlap does or does not imply independence.",
+      "prompt": "Draw one ticket at random from 40 equally likely tickets. There are 16 green and 10 gold tickets. No ticket has both colors. Five tickets have a star, including two green ones. Use the product test for independence. Test green with gold and green with a star. Explain why absence of overlap does or does not imply independence.",
       "solution": "For green and gold the joint probability is 0. The product (16/40)(10/40) = 1/10 is positive. These disjoint events are dependent. For green and a star, (16/40)(5/40) = 1/20 equals 2/40. These events overlap and are independent."
     }
   },
@@ -1386,7 +1386,7 @@
     "lesson": "IM1 9.7",
     "row": 408,
     "check": "A shelter has 9 adult dogs, 3 puppies, 8 adult cats and 5 kittens. Make a two-way table. Find the dog total and the adult total.",
-    "help": "Use rows for dogs and cats and columns for adults and young. The row totals are 12 and 13. The column totals are 17 and 8. The grand total is 25.",
+    "help": "Use columns for adults, young animals and the total. The dog row has 9, 3 and 12. The cat row has 8, 5 and 13. The totals are 17, 8 and 25. There are 12 dogs and 17 adults.",
     "criteria": "Require the four counts and all totals. Check both conditional denominators and compare with a marginal rate. Keep conclusions about independence within the observed table.",
     "entry": {
       "prompt": "A random sample of 50 parcels includes 30 local parcels. Of these, 12 are fragile. Eight other parcels are fragile. Make a two-way frequency table with totals. Estimate the probability of fragile given local and the reverse. Are the events independent in this table? Explain.",
@@ -1406,7 +1406,7 @@
     "lesson": "IM1 9.7",
     "row": 408,
     "check": "A box holds 12 red and 8 blue pins. Five red and two blue pins are large. Make a two-way table with totals. How many pins are large but not red?",
-    "help": "Use columns large and small. Red has 5 and 7. Blue has 2 and 6. The column totals are 7 and 13. Of the seven large pins, two are blue.",
+    "help": "Use columns for large pins, pins that are not large and the total. The red row has 5, 7 and 12. The blue row has 2, 6 and 8. The totals are 7, 13 and 20. Of the seven large pins, two are blue.",
     "criteria": "Check the reference group in each direction. Require an explanation of independence using the overall chance of the same event. Different conditional answers alone cannot establish dependence.",
     "entry": {
       "prompt": "A cafe sells 60 drinks. Of 24 cold drinks, 18 have milk. Of 36 hot drinks, 12 have milk. Choose a sale at random. What is the chance it has milk if it is cold? What is the chance it is cold if it has milk? Explain the difference to a customer. Does knowing a drink is cold change the chance it has milk?",

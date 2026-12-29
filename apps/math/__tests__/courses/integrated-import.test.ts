@@ -269,27 +269,32 @@ it("shows all three vowels and visible set braces in the IM2 7.2 Learn section",
   expect(practice).toContain("Correct both errors");
 });
 
-it("updates only the earlier IM1 teaching sections and preserves teacher editions", async () => {
+it("updates only the earlier IM1 and IM2 teaching sections and preserves teacher editions", async () => {
   const { ctx, rows, tables } = fixture();
-  await seedMetadata(ctx, "im1");
+  for (const course of keys) await seedMetadata(ctx, course);
   const load = async () => {
     const messages = [];
-    for (const unit of new Set(catalogs.im1.lessons.map((l) => l.unitNumber)))
-      messages.push(...(await seedModule(ctx, "im1", unit)));
+    for (const course of keys) {
+      for (const unit of new Set(catalogs[course].lessons.map((l) => l.unitNumber)))
+        messages.push(...(await seedModule(ctx, course, unit)));
+    }
     return messages;
   };
   await load();
   const sections: { section: Row; expected: unknown; markdown: string }[] = [];
-  for (const [slug, prior] of Object.entries(previous.im1)) {
-    const lesson = rows("lessons").find((l) => l.slug === slug)!;
-    const version = rows("lesson_versions").find((v) => v.lessonId === lesson._id)!;
-    for (const [number, markdown] of Object.entries(prior)) {
-      const phase = rows("phase_versions").find(
-        (p) => p.lessonVersionId === version._id && p.phaseNumber === Number(number),
-      )!;
-      const section = rows("phase_sections").find((s) => s.phaseVersionId === phase._id)!;
-      sections.push({ section, expected: section.content, markdown });
-      section.content = { markdown };
+  for (const course of keys) {
+    const earlier: Record<string, Record<string, string>> = previous[course];
+    for (const [slug, prior] of Object.entries(earlier)) {
+      const lesson = rows("lessons").find((l) => l.courseKey === course && l.slug === slug)!;
+      const version = rows("lesson_versions").find((v) => v.lessonId === lesson._id)!;
+      for (const [number, markdown] of Object.entries(prior)) {
+        const phase = rows("phase_versions").find(
+          (p) => p.lessonVersionId === version._id && p.phaseNumber === Number(number),
+        )!;
+        const section = rows("phase_sections").find((s) => s.phaseVersionId === phase._id)!;
+        sections.push({ section, expected: section.content, markdown });
+        section.content = { markdown };
+      }
     }
   }
   const original = sections[0].section;
@@ -310,9 +315,14 @@ it("updates only the earlier IM1 teaching sections and preserves teacher edition
     expect(section.content, section._id).not.toEqual({ markdown });
   }
   // The original diagrams supply the exterior angle in 14.1 and the intersection in 14.2.
-  const updated = (prior: string) =>
-    (sections.find(({ markdown }) => markdown === prior)!.section.content as { markdown: string })
-      .markdown;
+  const updated = (prior: string) => {
+    expect(prior, "Missing the original lesson text from the school release").toBeTruthy();
+    return (
+      sections.find(({ markdown }) => markdown === prior)!.section.content as { markdown: string }
+    ).markdown;
+  };
+  expect(updated(previous.im1["module-11-lesson-3"][8])).not.toMatch(/rectangle/);
+  expect(updated(previous.im2["module-13-lesson-5"][11])).toContain("by factoring");
   const light = updated(previous.im1["module-14-lesson-1"][5]);
   expect(light).toContain("exterior angle measures $116^\\circ$");
   expect(light).toContain("8x + (7x - 4) = 116");

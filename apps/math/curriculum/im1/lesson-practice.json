@@ -777,9 +777,9 @@
   "module-4-lesson-1": {
     "title": "Graphing Linear Functions",
     "paper": {
-      "prompt": "A workshop spends exactly 36 dollars on ink at 3 dollars per bottle and paper at 4 dollars per pack. Graph 3x + 4y = 36. Label both intercepts in context. Show one purchase that uses both items.",
-      "solution": "Put bottles on the x-axis and packs on the y-axis. At y = 0, x = 12. At x = 0, y = 9. Draw the line through (12, 0) and (0, 9). The intercepts represent 12 bottles only or 9 packs only. A purchase of 4 bottles and 6 packs costs 12 + 24 = 36 dollars.",
-      "criteria": "Check the intercept labels. Accept any positive whole-number pair on the line for the mixed purchase. Fractional packages cannot count."
+      "prompt": "A workshop spends exactly 36 dollars on ink at 3 dollars per bottle and paper at 4 dollars per pack. Graph the line 3x + 4y = 36. Label both intercepts in context. Mark all purchases that use whole bottles and packs. Give one that uses both items.",
+      "solution": "Put bottles on the x-axis and packs on the y-axis. At y = 0, x = 12. At x = 0, y = 9. Draw the line through (12, 0) and (0, 9). The intercepts represent 12 bottles only or 9 packs only. Only nonnegative whole counts are possible. Mark (0, 9), (4, 6), (8, 3) and (12, 0). A purchase of 4 bottles and 6 packs costs 12 + 24 = 36 dollars.",
+      "criteria": "Check the intercept labels and all four purchase points. Accept either positive whole-number pair on the line for the mixed purchase. Fractional packages cannot count."
     },
     "checkpoint": {
       "prompt": "Graph 2x + 3y = 18 using both intercepts. Enter the y-coordinate of the vertical intercept.",
@@ -1512,8 +1512,8 @@
   "module-7-lesson-1": {
     "title": "Graphing Systems of Equations",
     "paper": {
-      "prompt": "One print shop charges 6 dollars plus 0.50 dollars per poster. Another charges 2 dollars plus 1.50 dollars per poster. Graph both costs. Find the intersection and explain its meaning. Classify the system.",
-      "solution": "Let x count posters and y give cost in dollars. The lines y = 6 + 0.5x and y = 2 + 1.5x start at (0, 6) and (0, 2). For each 2 posters they rise 1 and 3 dollars. They meet at (4, 8). Four posters cost 8 dollars at either shop. The different slopes give one solution. The system is consistent and independent.",
+      "prompt": "One print shop charges 6 dollars plus 0.50 dollars per poster. Another charges 2 dollars plus 1.50 dollars per poster. Plot both costs for whole numbers of posters. Extend the patterns as lines to find the intersection. Explain its meaning. Classify the system.",
+      "solution": "Let x count posters and y give cost in dollars. Only nonnegative whole numbers of posters give possible orders. The lines y = 6 + 0.5x and y = 2 + 1.5x start at (0, 6) and (0, 2). For each 2 posters they rise 1 and 3 dollars. They meet at (4, 8). Four posters cost 8 dollars at either shop. The different slopes give one solution. The system is consistent and independent.",
       "criteria": "Require labeled axes and a point shared by both lines. If the student gives 8 posters, ask which axis represents the count. Only whole poster counts are possible."
     },
     "checkpoint": {
@@ -2613,7 +2613,7 @@
   "module-11-lesson-3": {
     "title": "Two-Dimensional Figures",
     "paper": {
-      "prompt": "Plot A = (−4, 1), B = (4, 1), C = (4, 7) and D = (−4, 7). Identify the quadrilateral. Find its perimeter and area. A circle of radius 2 units lies inside it. Find the exact area inside the rectangle but outside the circle.",
+      "prompt": "Plot A = (−4, 1), B = (4, 1), C = (4, 7) and D = (−4, 7). Identify the quadrilateral. Find its perimeter and area. A circle of radius 2 units lies inside it. Find the exact area inside the quadrilateral but outside the circle.",
       "solution": "Horizontal and vertical sides meet at right angles. Width 8 and height 6 give a rectangle. The perimeter is 2(8 + 6) = 28 units. The area is 8 × 6 = 48 square units. The circle covers 4π square units. The remaining area is 48 − 4π square units.",
       "criteria": "Check the side lengths, right angles and units. Check that the student subtracts the area of the circle."
     },
