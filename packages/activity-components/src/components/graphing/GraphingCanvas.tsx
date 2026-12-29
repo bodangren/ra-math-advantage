@@ -576,6 +576,7 @@ export function GraphingCanvas({
           onClick={fixedPoint ? undefined : (e) => handlePointClick(point, e)}
           onKeyDown={fixedPoint ? undefined : (e) => handlePointKeyDown(point, e)}
           tabIndex={fixedPoint || readonly ? undefined : 0}
+          role={fixedPoint || readonly ? "img" : "button"}
           aria-label={
             isTest
               ? `Test point at ${coordinates}`

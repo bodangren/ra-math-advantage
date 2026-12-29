@@ -32,7 +32,7 @@ describe("Rate of change", () => {
     "plots exact coordinates with accessible text in %s mode",
     (mode) => {
       render(<RateOfChangeCalculator {...graph} mode={mode} />);
-      const plot = screen.getByRole("img");
+      const plot = screen.getByRole("img", { name: "Completed coordinate plane graph" });
       expect(plot.querySelectorAll("circle")).toHaveLength(3);
       expect(plot.querySelector(".x-axis")).toBeTruthy();
       expect(plot.querySelector(".y-axis")).toBeTruthy();
@@ -63,7 +63,7 @@ describe("Rate of change", () => {
     expect((screen.getByRole("textbox", { name: "f(2)" }) as HTMLInputElement).value).toBe("-5");
     click("Next");
     expect(screen.getByText("Change in y = -8")).toBeTruthy();
-    expect(screen.getByRole("img")).toBeTruthy();
+    expect(screen.getByRole("img", { name: "Completed coordinate plane graph" })).toBeTruthy();
     expect(screen.queryByText(/= -2$/)).toBeNull();
     enter("Average rate of change", "-2");
     click("Submit Answer");
