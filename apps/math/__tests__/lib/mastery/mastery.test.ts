@@ -61,6 +61,14 @@ describe("objective states", () => {
     expect(skillState(repeat)).toBe("not known");
   });
 
+  it("uses a proven objective only with a correct latest answer for this skill", () => {
+    const proven = (id: string) => id === "a";
+    expect(skillState(answers("a", "01"), proven)).toBe("met");
+    expect(skillState(answers("a", "10"), proven)).toBe("not met");
+    expect(skillState(answers("b", "01"), proven)).toBe("not known");
+    expect(skillState([], proven)).toBe("not known");
+  });
+
   it("does not measure an objective with a skill that has no questions", () => {
     expect(state(answers("a", "111111111111"), undefined, ["a", "none"])).toBe("not measured");
   });
@@ -94,10 +102,12 @@ describe("next question", () => {
   /** A student who answers one question after the other. `knows` decides each answer. */
   function student(targets: string[], links = graph, forms = 60) {
     const results: Result[] = [];
+    const proven = new Set<string>();
     let today: Reason[] = [];
     let now = start;
     const self = {
       results,
+      proven,
       get next() {
         return nextSkill({
           targets,
@@ -105,6 +115,7 @@ describe("next question", () => {
             targets.map((id) => [id, 12 - results.filter((r) => r.skillId === id).length]),
           ),
           prerequisitesOf: (id) => links[id] ?? [],
+          proven: (id) => proven.has(id),
           hasNew: (id) => id !== "none" && results.filter((r) => r.skillId === id).length < forms,
           unfinished: [],
           canReview: (id) => id !== "later course",
@@ -136,6 +147,16 @@ describe("next question", () => {
   it("starts with the class skill", () => {
     expect(student(["rational"]).next).toMatchObject({ skillId: "rational", reason: "class" });
     expect(student(["none"]).next).toBeNull();
+  });
+
+  it("checks a missing step before repeating a prerequisite from a proven objective", () => {
+    const s = student(["rational"]);
+    s.add("factoring", false);
+    s.add("factoring", true);
+    s.answer(false);
+    expect(s.next).toMatchObject({ skillId: "factoring", reason: "repair" });
+    s.proven.add("factoring");
+    expect(s.next).toMatchObject({ skillId: "domain", reason: "check" });
   });
 
   it("finds the earliest gap, finishes the repair and returns to a class question", () => {

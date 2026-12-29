@@ -30,6 +30,39 @@ it("shows missing answers separately from errors, even after 12 answers", () => 
   expect(list).not.toHaveTextContent(/mastered|grade|score|%/i);
 });
 
+it("shows prerequisite evidence and alternative methods inside Skills", () => {
+  const rows: ObjectiveRow[] = [
+    {
+      ...objective,
+      provisionalLinks: true,
+      skills: [
+        {
+          title: "Solve a triangle",
+          results: 0,
+          prerequisites: [
+            [{ title: "Find the angle", state: "not known" }],
+            [
+              { title: "Use sine", state: "met" },
+              { title: "Use cosine", state: "not met" },
+            ],
+          ],
+        },
+      ],
+    },
+  ];
+  const { rerender } = render(<ObjectiveStates rows={rows} />);
+  expect(screen.getByText("Proposed prerequisites")).not.toBeVisible();
+  fireEvent.click(screen.getByText("Skills"));
+  expect(screen.getByText("Proposed prerequisites")).toBeVisible();
+  expect(screen.getByText("Find the angle · not known")).toBeVisible();
+  expect(screen.getByText("One method is enough.")).toBeVisible();
+  expect(screen.getByText("Use sine · met")).toBeVisible();
+  expect(screen.getByText("Use cosine · not met")).toBeVisible();
+  rerender(<ObjectiveStates rows={[{ ...rows[0], provisionalLinks: false }]} />);
+  expect(screen.getByText("Prerequisites")).toBeVisible();
+  expect(screen.queryByText("Proposed prerequisites")).toBeNull();
+});
+
 it("keeps the objective summary when skill details are unavailable", () => {
   const { rerender } = render(<ObjectiveStates rows={[objective]} />);
   expect(screen.getByText("Lesson 4.3 · 12 independent answers")).toBeVisible();

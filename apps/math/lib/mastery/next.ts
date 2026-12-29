@@ -18,6 +18,8 @@ type Input = {
    */
   needed: ReadonlyMap<string, number>;
   prerequisitesOf: (id: string) => readonly Prerequisite[];
+  /** The student has a proficient objective that requires this skill. */
+  proven?: (id: string) => boolean;
   /** The skill has a question that this student did not see. */
   hasNew: (id: string) => boolean;
   /** This course can review the skill. */
@@ -75,6 +77,7 @@ export function nextSkill({
   targets,
   needed,
   prerequisitesOf,
+  proven,
   hasNew,
   canReview,
   unfinished,
@@ -84,7 +87,7 @@ export function nextSkill({
 }: Input): NextSkill | null {
   const bySkill = Map.groupBy(freshResults(results), (result) => result.skillId);
   const of = (id: string) => bySkill.get(id) ?? [];
-  const state = (id: string) => skillState(of(id));
+  const state = (id: string) => skillState(of(id), proven);
   const day = schoolDayStart(now);
   const isOpen = (id: string, limit = ENOUGH_FOR_TODAY) =>
     hasNew(id) && of(id).filter((result) => result.at >= day).length < limit;

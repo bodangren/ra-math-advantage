@@ -33,9 +33,10 @@ for (const [source, target, group] of data.links as [number, number, string?][])
 /** An old ID of a merged skill gives the skill that replaced it. */
 export const currentSkillId = (id: string) => merged[id] ?? id;
 export const getSkill = (id: string) => byId.get(currentSkillId(id));
+export const provisionalLinks = data.status === "provisional";
 export const prerequisitesOf = (id: string) => prerequisites.get(currentSkillId(id)) ?? [];
 
-const courseNames = { im1: "im1", im2: "im2", im3: "im3", precalc: "ap-precalc" } as const;
+export const courseNames = { im1: "im1", im2: "im2", im3: "im3", precalc: "ap-precalc" } as const;
 export type CourseKey = keyof typeof courseNames;
 /** The skills of one lesson, in graph order. Lesson numbers have the form "6.1". */
 export const skillsOfLesson = (course: CourseKey, lesson: string) =>

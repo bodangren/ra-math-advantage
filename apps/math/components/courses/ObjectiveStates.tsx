@@ -1,4 +1,4 @@
-import { RESULTS_FOR_EACH_SKILL, type ObjectiveState } from "@/lib/mastery/state";
+import { RESULTS_FOR_EACH_SKILL, type ObjectiveState, type SkillState } from "@/lib/mastery/state";
 import { strand } from "@/lib/courses/ccss";
 
 export type ObjectiveRow = {
@@ -7,7 +7,14 @@ export type ObjectiveRow = {
   state: ObjectiveState;
   results: number;
   needed: number;
-  skills?: { title: string; results: number; lastCorrect?: boolean }[];
+  provisionalLinks?: boolean;
+  skills?: {
+    title: string;
+    results: number;
+    lastCorrect?: boolean;
+    /** Each step needs one of the listed methods. */
+    prerequisites?: { title: string; state: SkillState }[][];
+  }[];
 };
 
 export const labels: Record<ObjectiveState, string> = {
@@ -31,7 +38,7 @@ export function ObjectiveStates({
   if (!rows?.length) return <p>No objectives are assigned yet.</p>;
   return (
     <ul className="divide-y divide-border">
-      {rows.map(({ name, lessons, state, results, needed, skills }) => (
+      {rows.map(({ name, lessons, state, results, needed, skills, provisionalLinks }) => (
         <li key={name} className="flex flex-wrap justify-between gap-x-6 gap-y-1 py-3">
           <div className="min-w-0 flex-1 basis-64">
             <p className="font-medium first-letter:uppercase">{name}</p>
@@ -48,7 +55,7 @@ export function ObjectiveStates({
                 Skills<span className="sr-only"> for {name}</span>
               </summary>
               <ul aria-label={`Skills for ${name}`} className="space-y-2 pl-4">
-                {skills.map(({ title, results: count, lastCorrect }) => (
+                {skills.map(({ title, results: count, lastCorrect, prerequisites }) => (
                   <li key={title}>
                     <p className="font-medium">{title}</p>
                     <p>
@@ -57,6 +64,26 @@ export function ObjectiveStates({
                         ` · ${RESULTS_FOR_EACH_SKILL - count} more needed`}
                       {lastCorrect === false && " · Last answer needs correction"}
                     </p>
+                    {prerequisites && prerequisites.length > 0 && (
+                      <div className="mt-1 pl-4">
+                        <p className="font-medium">
+                          {provisionalLinks ? "Proposed prerequisites" : "Prerequisites"}
+                        </p>
+                        {prerequisites.map((methods) => (
+                          <div key={methods[0].title}>
+                            {methods.length > 1 && <p>One method is enough.</p>}
+                            {methods.map((method) => (
+                              <p
+                                key={method.title}
+                                className={methods.length > 1 ? "pl-4" : undefined}
+                              >
+                                {method.title} · {method.state}
+                              </p>
+                            ))}
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </li>
                 ))}
               </ul>

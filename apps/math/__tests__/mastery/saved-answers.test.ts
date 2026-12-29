@@ -8,6 +8,34 @@ import { at, world } from "./world";
 
 afterAll(() => void vi.useRealTimers());
 
+it("reserves four angle-pair answers for the two skills of IM1 12.9", async () => {
+  at(0);
+  const w = await world();
+  await w.lesson("im1", "12.7");
+  const scope = { studentId: w.students.Ana, courseKey: "im1" };
+  const ask = (name: string) => w.run(name, { ...scope, now: Date.now() });
+  const answer = async (day: number, count: number) => {
+    for (let i = 0; i < count; i++) {
+      at(day, i);
+      const { skillId, form } = (await ask("dailyPractice:getNext")).question;
+      const answers = question(skillId, form)!.fields.map(([, key]) => String(key));
+      const saved = await w.run("dailyPractice:saveAnswer", { ...scope, skillId, form, answers });
+      expect(saved.correct.every(Boolean)).toBe(true);
+    }
+  };
+  await answer(0, 8);
+  expect(await ask("mastery:getObjectives")).toMatchObject([
+    { state: "not enough evidence", results: 8, needed: 12 },
+  ]);
+  expect((await ask("dailyPractice:getNext")).question).toMatchObject({
+    skillId: "math.us-hs.skill.write-a-paragraph-proof-for-a-segment-or-angle-relationship",
+    reason: "class",
+  });
+  await w.lesson("im1", "12.9");
+  await answer(1, 4);
+  expect(await ask("mastery:getObjectives")).toMatchObject([{ state: "mastered", results: 12 }]);
+});
+
 it(
   "keeps the original work, skips its seeds and requires new work for the method",
   { timeout: 60_000 },

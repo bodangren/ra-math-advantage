@@ -51,13 +51,17 @@ export const isDifficult = (results: readonly Result[]) =>
     .slice(-4)
     .filter((result) => !result.correct).length >= 3;
 
-/** Two correct answers to different questions meet a prerequisite. One miss does not. */
-export function skillState(results: readonly Result[]): SkillState {
+/** A correct latest answer needs a second success or proficiency in a required objective. */
+export function skillState(
+  results: readonly Result[],
+  proven?: (id: string) => boolean,
+): SkillState {
   const fresh = freshResults(results);
   const last = fresh.at(-1);
   if (!last) return "not known";
   if (!last.correct) return "not met";
-  return fresh.at(-2)?.correct ? "met" : "not known";
+  if (fresh.length < RESULTS_FOR_EACH_SKILL) return "not known";
+  return fresh.at(-2)?.correct || proven?.(last.skillId) ? "met" : "not known";
 }
 
 /** Replays the answers of one skill through the scheduler. */

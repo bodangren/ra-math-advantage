@@ -37,7 +37,10 @@ it.each(["im1", "im2", "im3", "precalc"])(
         state: "mastered" as const,
         results: 12,
         needed: 12,
-        skills: [{ title: "Evaluate a logarithm", results: 12, lastCorrect: true }],
+        provisionalLinks: true,
+        skills: [
+          { title: "Evaluate a logarithm", results: 12, lastCorrect: true, prerequisites: [] },
+        ],
       },
     ];
     const reports = vi.spyOn(mastery, "objectiveReports").mockResolvedValue(objectives);
