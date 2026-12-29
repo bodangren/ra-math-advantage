@@ -868,10 +868,27 @@ export const seedLesson2 = internalMutation({
           updatedAt: now,
         });
 
-    const existingLessonVersion = await ctx.db
+    const versions = await ctx.db
       .query("lesson_versions")
       .withIndex("by_lesson", (q) => q.eq("lessonId", lessonId))
-      .first();
+      .collect();
+    const published = versions.filter((version) => version.status === "published");
+    const originals = published.filter((version) => version.version === 1);
+    const existingLessonVersion = originals[0];
+    if (versions.length && !existingLessonVersion)
+      throw new Error("Lesson 1.2 has no published version 1");
+    if (originals.length > 1)
+      throw new Error("Lesson 1.2 has duplicate published version 1 records");
+    // Once version 2 is live, keep the original pilot activities and their history intact.
+    if (existingLessonVersion && published.some((version) => version.version === 2)) {
+      await seedLesson12PracticeV2(ctx, lessonId, now);
+      return {
+        lessonId,
+        lessonVersionId: existingLessonVersion._id,
+        phasesCreated: 0,
+        activitiesCreated: 0,
+      };
+    }
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id

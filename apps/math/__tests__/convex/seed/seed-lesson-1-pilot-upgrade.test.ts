@@ -291,6 +291,26 @@ function createUpgradeState() {
 }
 
 describe("seedLesson1 IM3 pilot upgrade state", () => {
+  it("keeps the original lesson and checks current practice after version 2 is published", async () => {
+    const state = createUpgradeState();
+    await seedLesson1Handler(state.ctx);
+    const text = state.rows.phase_sections.find(
+      (section) => section.phaseVersionId === PHASE_EIGHT_ID && section.sequenceOrder === 1,
+    )!;
+    text.content = { markdown: "Use the class example." };
+    const prior = structuredClone(state.rows);
+    const writes = state.writeCalls.length;
+    await seedLesson1Handler(state.ctx);
+    expect(state.rows).toEqual(prior);
+    expect(state.writeCalls).toHaveLength(writes);
+
+    const current = state.rows.activities.find(
+      (activity) => activity.stableActivityId === "math.im3.lesson.1.1.example-1.independent",
+    )!;
+    current.props = { prompt: "Use the class data." };
+    await expect(seedLesson1Handler(state.ctx)).rejects.toThrow(/conflicts with authored content/);
+  });
+
   it("preserves existing lesson titles and converges the teacher source at phase 4 exactly once", async () => {
     const state = createUpgradeState();
 
@@ -654,18 +674,18 @@ describe("seedLesson1 IM3 pilot upgrade state", () => {
       state.patchCalls.filter(
         ([, document]) => document.stableActivityId === IM3_GRAPH_GUIDED_SEED_2_ACTIVITY_ID,
       ),
-    ).toHaveLength(1);
+    ).toHaveLength(0);
     expect(
       state.patchCalls.filter(
         ([, document]) =>
           document.variantKey === IM3_GRAPH_GUIDED_SEED_2_VARIANT_KEY && !document.practiceItemId,
       ),
-    ).toHaveLength(1);
+    ).toHaveLength(0);
     expect(
       state.patchCalls.filter(
         ([, document]) => document.practiceItemId === IM3_GRAPH_GUIDED_SEED_2_VARIANT_KEY,
       ),
-    ).toHaveLength(1);
+    ).toHaveLength(0);
   });
 
   it("stores the exact generated graph Independent seed 2 in seedLesson1 order", async () => {
@@ -847,7 +867,7 @@ describe("seedLesson1 IM3 pilot upgrade state", () => {
       expect(secondRows[0]).toMatchObject({
         ...expected,
         _id: firstActivityId,
-        updatedAt: 200,
+        updatedAt: 100,
       });
       expect(secondRows[0]?.createdAt).toBe(100);
       expect(
@@ -857,14 +877,7 @@ describe("seedLesson1 IM3 pilot upgrade state", () => {
             document.stableActivityId === IM3_EQUATION_RATE_WORKED_ACTIVITY_ID,
         ),
       ).toHaveLength(1);
-      expect(
-        state.patchCalls.filter(
-          ([id, document]) =>
-            id === firstActivityId &&
-            document.stableActivityId === IM3_EQUATION_RATE_WORKED_ACTIVITY_ID &&
-            document.updatedAt === 200,
-        ),
-      ).toHaveLength(1);
+      expect(state.patchCalls.filter(([id]) => id === firstActivityId)).toHaveLength(0);
     } finally {
       dateNow.mockRestore();
     }
@@ -1177,12 +1190,12 @@ describe("seedLesson1 IM3 pilot upgrade state", () => {
       ]).toEqual(firstIds);
       expect(finalWorkedActivity).toEqual({
         _id: finalWorkedActivity?._id,
-        ...buildIm3MaximumReadingWorkedSeedDocument(200),
+        ...buildIm3MaximumReadingWorkedSeedDocument(100),
         createdAt: 100,
       });
       expect(finalGuidedActivity).toEqual({
         _id: finalGuidedActivity?._id,
-        ...buildIm3MaximumReadingGuidedSeedDocuments(finalGuidedActivity?._id as never, 200)
+        ...buildIm3MaximumReadingGuidedSeedDocuments(finalGuidedActivity?._id as never, 100)
           .activity,
         createdAt: 100,
       });
@@ -1190,37 +1203,37 @@ describe("seedLesson1 IM3 pilot upgrade state", () => {
         _id: finalIndependentActivity?._id,
         ...buildIm3MaximumReadingIndependentSeedDocuments(
           finalIndependentActivity?._id as never,
-          200,
+          100,
         ).activity,
         createdAt: 100,
       });
       expect(finalGuidedVariant).toEqual({
         _id: finalGuidedVariant?._id,
-        ...buildIm3MaximumReadingGuidedSeedDocuments("activities:pending" as never, 200).variant,
+        ...buildIm3MaximumReadingGuidedSeedDocuments("activities:pending" as never, 100).variant,
       });
       expect(finalIndependentVariant).toEqual({
         _id: finalIndependentVariant?._id,
-        ...buildIm3MaximumReadingIndependentSeedDocuments("activities:pending" as never, 200)
+        ...buildIm3MaximumReadingIndependentSeedDocuments("activities:pending" as never, 100)
           .variant,
       });
       expect(finalGuidedItem).toEqual({
         _id: finalGuidedItem?._id,
-        ...buildIm3MaximumReadingGuidedSeedDocuments(finalGuidedActivity?._id as never, 200).item,
+        ...buildIm3MaximumReadingGuidedSeedDocuments(finalGuidedActivity?._id as never, 100).item,
       });
       expect(finalIndependentItem).toEqual({
         _id: finalIndependentItem?._id,
         ...buildIm3MaximumReadingIndependentSeedDocuments(
           finalIndependentActivity?._id as never,
-          200,
+          100,
         ).item,
       });
-      expect(finalWorkedActivity).toMatchObject({ createdAt: 100, updatedAt: 200 });
-      expect(finalGuidedActivity).toMatchObject({ createdAt: 100, updatedAt: 200 });
-      expect(finalIndependentActivity).toMatchObject({ createdAt: 100, updatedAt: 200 });
-      expect(finalGuidedVariant).toMatchObject({ sourceTimestamp: 200 });
-      expect(finalIndependentVariant).toMatchObject({ sourceTimestamp: 200 });
-      expect(finalGuidedItem).toMatchObject({ sourceTimestamp: 200 });
-      expect(finalIndependentItem).toMatchObject({ sourceTimestamp: 200 });
+      expect(finalWorkedActivity).toMatchObject({ createdAt: 100, updatedAt: 100 });
+      expect(finalGuidedActivity).toMatchObject({ createdAt: 100, updatedAt: 100 });
+      expect(finalIndependentActivity).toMatchObject({ createdAt: 100, updatedAt: 100 });
+      expect(finalGuidedVariant).toMatchObject({ sourceTimestamp: 100 });
+      expect(finalIndependentVariant).toMatchObject({ sourceTimestamp: 100 });
+      expect(finalGuidedItem).toMatchObject({ sourceTimestamp: 100 });
+      expect(finalIndependentItem).toMatchObject({ sourceTimestamp: 100 });
       expect(
         state.insertCalls.filter(
           ([tableName, document]) =>
@@ -1248,7 +1261,7 @@ describe("seedLesson1 IM3 pilot upgrade state", () => {
             document.variantKey === IM3_MAXIMUM_READING_INDEPENDENT_ACTIVITY_ID ||
             document.practiceItemId === `${IM3_MAXIMUM_READING_INDEPENDENT_ACTIVITY_ID}:seed-34`,
         ),
-      ).toHaveLength(7);
+      ).toHaveLength(0);
     } finally {
       dateNow.mockRestore();
     }
@@ -1404,44 +1417,44 @@ describe("seedLesson1 IM3 pilot upgrade state", () => {
       ]).toEqual(firstIds);
       expect(finalWorkedActivity).toEqual({
         _id: finalWorkedActivity?._id,
-        ...buildIm3SymmetryWorkedSeedDocument(200),
+        ...buildIm3SymmetryWorkedSeedDocument(100),
         createdAt: 100,
       });
       expect(finalGuidedActivity).toEqual({
         _id: finalGuidedActivity?._id,
-        ...buildIm3SymmetryGuidedSeedDocuments(finalGuidedActivity?._id as never, 200).activity,
+        ...buildIm3SymmetryGuidedSeedDocuments(finalGuidedActivity?._id as never, 100).activity,
         createdAt: 100,
       });
       expect(finalIndependentActivity).toEqual({
         _id: finalIndependentActivity?._id,
-        ...buildIm3SymmetryIndependentSeedDocuments(finalIndependentActivity?._id as never, 200)
+        ...buildIm3SymmetryIndependentSeedDocuments(finalIndependentActivity?._id as never, 100)
           .activity,
         createdAt: 100,
       });
       expect(finalGuidedVariant).toEqual({
         _id: finalGuidedVariant?._id,
-        ...buildIm3SymmetryGuidedSeedDocuments("activities:pending" as never, 200).variant,
+        ...buildIm3SymmetryGuidedSeedDocuments("activities:pending" as never, 100).variant,
       });
       expect(finalIndependentVariant).toEqual({
         _id: finalIndependentVariant?._id,
-        ...buildIm3SymmetryIndependentSeedDocuments("activities:pending" as never, 200).variant,
+        ...buildIm3SymmetryIndependentSeedDocuments("activities:pending" as never, 100).variant,
       });
       expect(finalGuidedItem).toEqual({
         _id: finalGuidedItem?._id,
-        ...buildIm3SymmetryGuidedSeedDocuments(finalGuidedActivity?._id as never, 200).item,
+        ...buildIm3SymmetryGuidedSeedDocuments(finalGuidedActivity?._id as never, 100).item,
       });
       expect(finalIndependentItem).toEqual({
         _id: finalIndependentItem?._id,
-        ...buildIm3SymmetryIndependentSeedDocuments(finalIndependentActivity?._id as never, 200)
+        ...buildIm3SymmetryIndependentSeedDocuments(finalIndependentActivity?._id as never, 100)
           .item,
       });
-      expect(finalWorkedActivity).toMatchObject({ createdAt: 100, updatedAt: 200 });
-      expect(finalGuidedActivity).toMatchObject({ createdAt: 100, updatedAt: 200 });
-      expect(finalIndependentActivity).toMatchObject({ createdAt: 100, updatedAt: 200 });
-      expect(finalGuidedVariant).toMatchObject({ sourceTimestamp: 200 });
-      expect(finalIndependentVariant).toMatchObject({ sourceTimestamp: 200 });
-      expect(finalGuidedItem).toMatchObject({ sourceTimestamp: 200 });
-      expect(finalIndependentItem).toMatchObject({ sourceTimestamp: 200 });
+      expect(finalWorkedActivity).toMatchObject({ createdAt: 100, updatedAt: 100 });
+      expect(finalGuidedActivity).toMatchObject({ createdAt: 100, updatedAt: 100 });
+      expect(finalIndependentActivity).toMatchObject({ createdAt: 100, updatedAt: 100 });
+      expect(finalGuidedVariant).toMatchObject({ sourceTimestamp: 100 });
+      expect(finalIndependentVariant).toMatchObject({ sourceTimestamp: 100 });
+      expect(finalGuidedItem).toMatchObject({ sourceTimestamp: 100 });
+      expect(finalIndependentItem).toMatchObject({ sourceTimestamp: 100 });
 
       const symmetryWrites = state.writeCalls.filter(
         ([, , document]) =>
@@ -1453,24 +1466,7 @@ describe("seedLesson1 IM3 pilot upgrade state", () => {
           document.variantKey === IM3_SYMMETRY_INDEPENDENT_ACTIVITY_ID ||
           document.practiceItemId === `${IM3_SYMMETRY_INDEPENDENT_ACTIVITY_ID}:seed-1`,
       );
-      expect(symmetryWrites).toHaveLength(14);
-      expect(
-        symmetryWrites
-          .slice(7)
-          .map(([kind, target, document]) => [
-            kind,
-            target,
-            document.stableActivityId ?? document.practiceItemId ?? document.variantKey,
-          ]),
-      ).toEqual([
-        ["patch", firstIds[0], IM3_SYMMETRY_WORKED_ACTIVITY_ID],
-        ["patch", firstIds[1], IM3_SYMMETRY_GUIDED_ACTIVITY_ID],
-        ["patch", firstIds[2], IM3_SYMMETRY_GUIDED_ACTIVITY_ID],
-        ["patch", firstIds[3], `${IM3_SYMMETRY_GUIDED_ACTIVITY_ID}:seed-0`],
-        ["patch", firstIds[4], IM3_SYMMETRY_INDEPENDENT_ACTIVITY_ID],
-        ["patch", firstIds[5], IM3_SYMMETRY_INDEPENDENT_ACTIVITY_ID],
-        ["patch", firstIds[6], `${IM3_SYMMETRY_INDEPENDENT_ACTIVITY_ID}:seed-1`],
-      ]);
+      expect(symmetryWrites).toHaveLength(7);
     } finally {
       dateNow.mockRestore();
     }
@@ -1627,12 +1623,12 @@ describe("seedLesson1 IM3 pilot upgrade state", () => {
       ]).toEqual(firstIds);
       expect(finalWorkedActivity).toEqual({
         _id: finalWorkedActivity?._id,
-        ...buildIm3CompareMaximumWorkedSeedDocument(200),
+        ...buildIm3CompareMaximumWorkedSeedDocument(100),
         createdAt: 100,
       });
       expect(finalGuidedActivity).toEqual({
         _id: finalGuidedActivity?._id,
-        ...buildIm3CompareMaximumGuidedSeedDocuments(finalGuidedActivity?._id as never, 200)
+        ...buildIm3CompareMaximumGuidedSeedDocuments(finalGuidedActivity?._id as never, 100)
           .activity,
         createdAt: 100,
       });
@@ -1640,37 +1636,37 @@ describe("seedLesson1 IM3 pilot upgrade state", () => {
         _id: finalIndependentActivity?._id,
         ...buildIm3CompareMaximumIndependentSeedDocuments(
           finalIndependentActivity?._id as never,
-          200,
+          100,
         ).activity,
         createdAt: 100,
       });
       expect(finalGuidedVariant).toEqual({
         _id: finalGuidedVariant?._id,
-        ...buildIm3CompareMaximumGuidedSeedDocuments("activities:pending" as never, 200).variant,
+        ...buildIm3CompareMaximumGuidedSeedDocuments("activities:pending" as never, 100).variant,
       });
       expect(finalIndependentVariant).toEqual({
         _id: finalIndependentVariant?._id,
-        ...buildIm3CompareMaximumIndependentSeedDocuments("activities:pending" as never, 200)
+        ...buildIm3CompareMaximumIndependentSeedDocuments("activities:pending" as never, 100)
           .variant,
       });
       expect(finalGuidedItem).toEqual({
         _id: finalGuidedItem?._id,
-        ...buildIm3CompareMaximumGuidedSeedDocuments(finalGuidedActivity?._id as never, 200).item,
+        ...buildIm3CompareMaximumGuidedSeedDocuments(finalGuidedActivity?._id as never, 100).item,
       });
       expect(finalIndependentItem).toEqual({
         _id: finalIndependentItem?._id,
         ...buildIm3CompareMaximumIndependentSeedDocuments(
           finalIndependentActivity?._id as never,
-          200,
+          100,
         ).item,
       });
-      expect(finalWorkedActivity).toMatchObject({ createdAt: 100, updatedAt: 200 });
-      expect(finalGuidedActivity).toMatchObject({ createdAt: 100, updatedAt: 200 });
-      expect(finalIndependentActivity).toMatchObject({ createdAt: 100, updatedAt: 200 });
-      expect(finalGuidedVariant).toMatchObject({ sourceTimestamp: 200 });
-      expect(finalIndependentVariant).toMatchObject({ sourceTimestamp: 200 });
-      expect(finalGuidedItem).toMatchObject({ sourceTimestamp: 200 });
-      expect(finalIndependentItem).toMatchObject({ sourceTimestamp: 200 });
+      expect(finalWorkedActivity).toMatchObject({ createdAt: 100, updatedAt: 100 });
+      expect(finalGuidedActivity).toMatchObject({ createdAt: 100, updatedAt: 100 });
+      expect(finalIndependentActivity).toMatchObject({ createdAt: 100, updatedAt: 100 });
+      expect(finalGuidedVariant).toMatchObject({ sourceTimestamp: 100 });
+      expect(finalIndependentVariant).toMatchObject({ sourceTimestamp: 100 });
+      expect(finalGuidedItem).toMatchObject({ sourceTimestamp: 100 });
+      expect(finalIndependentItem).toMatchObject({ sourceTimestamp: 100 });
 
       const compareWrites = state.writeCalls.filter(
         ([, , document]) =>
@@ -1682,24 +1678,7 @@ describe("seedLesson1 IM3 pilot upgrade state", () => {
           document.variantKey === IM3_COMPARE_MAXIMUM_INDEPENDENT_ACTIVITY_ID ||
           document.practiceItemId === `${IM3_COMPARE_MAXIMUM_INDEPENDENT_ACTIVITY_ID}:seed-1`,
       );
-      expect(compareWrites).toHaveLength(14);
-      expect(
-        compareWrites
-          .slice(7)
-          .map(([kind, target, document]) => [
-            kind,
-            target,
-            document.stableActivityId ?? document.practiceItemId ?? document.variantKey,
-          ]),
-      ).toEqual([
-        ["patch", firstIds[0], IM3_COMPARE_MAXIMUM_WORKED_ACTIVITY_ID],
-        ["patch", firstIds[1], IM3_COMPARE_MAXIMUM_GUIDED_ACTIVITY_ID],
-        ["patch", firstIds[2], IM3_COMPARE_MAXIMUM_GUIDED_ACTIVITY_ID],
-        ["patch", firstIds[3], `${IM3_COMPARE_MAXIMUM_GUIDED_ACTIVITY_ID}:seed-0`],
-        ["patch", firstIds[4], IM3_COMPARE_MAXIMUM_INDEPENDENT_ACTIVITY_ID],
-        ["patch", firstIds[5], IM3_COMPARE_MAXIMUM_INDEPENDENT_ACTIVITY_ID],
-        ["patch", firstIds[6], `${IM3_COMPARE_MAXIMUM_INDEPENDENT_ACTIVITY_ID}:seed-1`],
-      ]);
+      expect(compareWrites).toHaveLength(7);
     } finally {
       dateNow.mockRestore();
     }

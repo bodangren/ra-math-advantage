@@ -809,6 +809,7 @@ describe("seed main entry point", () => {
         return [];
       };
       await expect(handler._handler({ runMutation, runAction: vi.fn() })).resolves.toMatchObject({
+        integratedWarnings: [],
         objectivePolicies: [{ success: false, error: "seedObjectivePolicies" }],
         problemFamilies: [{ success: false, error: "seedProblemFamilies" }],
         practiceItems: [{ success: false, error: "seedPracticeItems" }],
@@ -832,6 +833,10 @@ describe("seed main entry point", () => {
       async (flag) => {
         vi.stubEnv("IM3_SEED_DEMO", flag);
         const mutationNames: string[] = [];
+        const im1Warning =
+          "Existing lesson does not match im1/module-1-lesson-1. It was not updated.";
+        const im2Warning =
+          "Kept the stored text of im2/module-1-lesson-2, section 1. It has other changes.";
         const lessonCounts = [8, 5, 5, 6, 5, 5, 6, 5, 7];
         const expectedNames = [
           "seed/seed_standards:seedStandards",
@@ -876,7 +881,10 @@ describe("seed main entry point", () => {
             const name = getFunctionName(reference as Parameters<typeof getFunctionName>[0]);
             if (name.startsWith("seed/integrated:")) {
               mutationNames.push(name + "-" + args.courseKey);
-              return name.endsWith(":prepare") ? [1] : 1;
+              if (name.endsWith(":prepare")) return [1];
+              if (name.endsWith(":load"))
+                return [args.courseKey === "im1" ? im1Warning : im2Warning];
+              return args.courseKey === "im1" ? 8 : 7;
             }
             mutationNames.push(name);
             if (
@@ -891,7 +899,13 @@ describe("seed main entry point", () => {
 
         expect(mutationNames).toHaveLength(flag === "true" ? 75 : 73);
         const status = flag === "true" ? { success: true } : { skipped: true };
-        expect(result).toMatchObject({ demo: status, progress: status });
+        expect(result).toMatchObject({
+          integrated: { im1: 8, im2: 7 },
+          integratedWarnings: [im1Warning, im2Warning],
+          precalc: { lessons: 58 },
+          demo: status,
+          progress: status,
+        });
         expect(mutationNames).toEqual(expectedNames);
       },
     );
