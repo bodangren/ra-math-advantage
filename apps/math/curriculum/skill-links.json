@@ -1228,12 +1228,7 @@
    "lessons": [
     "im1 4.6"
    ],
-   "objectives": [
-    [
-     "Use piecewise, step, and absolute value functions as models.",
-     "im1 4.6"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.write-piecewise-functions-from-tables",
@@ -1270,12 +1265,7 @@
    "lessons": [
     "im1 4.6"
    ],
-   "objectives": [
-    [
-     "Use piecewise, step, and absolute value functions as models.",
-     "im1 4.6"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.write-step-functions-from-tables",
@@ -1316,10 +1306,6 @@
     [
      "Translate absolute value functions.",
      "im1 4.7"
-    ],
-    [
-     "Use piecewise, step, and absolute value functions as models.",
-     "im1 4.7"
     ]
    ]
   },
@@ -1330,12 +1316,7 @@
    "lessons": [
     "im1 4.7"
    ],
-   "objectives": [
-    [
-     "Use piecewise, step, and absolute value functions as models.",
-     "im1 4.7"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.describe-reflections-of-absolute-value-functions-from-equations",
@@ -1344,12 +1325,7 @@
    "lessons": [
     "im1 4.7"
    ],
-   "objectives": [
-    [
-     "Use piecewise, step, and absolute value functions as models.",
-     "im1 4.7"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.describe-translations-dilations-and-reflections-of-absolute",
@@ -1361,10 +1337,6 @@
    "objectives": [
     [
      "Translate absolute value functions.",
-     "im1 4.7"
-    ],
-    [
-     "Use piecewise, step, and absolute value functions as models.",
      "im1 4.7"
     ]
    ]
@@ -1390,12 +1362,7 @@
    "lessons": [
     "im1 4.7"
    ],
-   "objectives": [
-    [
-     "Use piecewise, step, and absolute value functions as models.",
-     "im1 4.7"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.identify-the-domain-and-range-of-absolute-value-functions",
@@ -1404,12 +1371,7 @@
    "lessons": [
     "im1 4.7"
    ],
-   "objectives": [
-    [
-     "Use piecewise, step, and absolute value functions as models.",
-     "im1 4.7"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.model-real-world-situations-with-absolute-value-functions",
@@ -1435,10 +1397,6 @@
    "objectives": [
     [
      "Translate absolute value functions.",
-     "im1 4.7"
-    ],
-    [
-     "Use piecewise, step, and absolute value functions as models.",
      "im1 4.7"
     ]
    ]
@@ -1610,18 +1568,6 @@
    ],
    "objectives": [
     [
-     "Find equations of parallel and perpendicular lines",
-     "im1 5.2"
-    ],
-    [
-     "Use slopes to identify and apply parallel and perpendicular lines",
-     "im1 5.2"
-    ],
-    [
-     "Find equations of parallel and perpendicular lines",
-     "im1 12.8"
-    ],
-    [
      "Use slopes to identify and apply parallel and perpendicular lines",
      "im1 12.8"
     ]
@@ -1634,12 +1580,7 @@
    "lessons": [
     "im1 5.2"
    ],
-   "objectives": [
-    [
-     "Write a line equation in point-slope form",
-     "im1 5.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.find-a-missing-coordinate-for-collinear-points",
@@ -1694,18 +1635,6 @@
     [
      "Write a line equation in standard form",
      "im1 5.2"
-    ],
-    [
-     "Write equations of linear functions in standard, slope-intercept, and point-slope form",
-     "im1 5.2"
-    ],
-    [
-     "Write a line equation in point-slope form",
-     "im2 9.3"
-    ],
-    [
-     "Write a line equation in standard form",
-     "im2 9.3"
     ],
     [
      "Write equations of linear functions in standard, slope-intercept, and point-slope form",
@@ -1823,18 +1752,6 @@
     [
      "Describe paired data with scatter plots",
      "im1 5.3"
-    ],
-    [
-     "Distinguish causal relationships from correlations",
-     "im1 5.3"
-    ],
-    [
-     "Describe paired data with scatter plots",
-     "im1 5.4"
-    ],
-    [
-     "Distinguish causal relationships from correlations",
-     "im1 5.4"
     ]
    ]
   },
@@ -2089,12 +2006,8 @@
    "lessons": [
     "im1 5.5"
    ],
-   "objectives": [
-    [
-     "Find the best-fit line equation",
-     "im1 5.5"
-    ]
-   ]
+   "objectives": [],
+   "root": "The data pairs are given and a tool calculates r. The student only enters two lists, reads r and rounds it. No earlier skill of the graph teaches this step."
   },
   {
    "id": "math.us-hs.skill.calculate-linear-regression-equations-with-technology",
@@ -2183,12 +2096,7 @@
    "lessons": [
     "im1 5.5"
    ],
-   "objectives": [
-    [
-     "Find the best-fit line equation",
-     "im1 5.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.relate-correlation-sign-and-magnitude-to-linear-model-fit",
@@ -2197,12 +2105,7 @@
    "lessons": [
     "im1 5.5"
    ],
-   "objectives": [
-    [
-     "Find the best-fit line equation",
-     "im1 5.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.use-technology-to-calculate-the-equation-of-a-best-fit-line",
@@ -2248,12 +2151,7 @@
    "lessons": [
     "im1 5.6"
    ],
-   "objectives": [
-    [
-     "Find inverses of linear functions and relations",
-     "im1 5.6"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.find-inverse-relations-from-ordered-pairs",
@@ -2343,12 +2241,7 @@
    "lessons": [
     "im1 5.6"
    ],
-   "objectives": [
-    [
-     "Find inverses of linear functions and relations",
-     "im1 5.6"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.match-linear-functions-with-graphs-of-their-inverses",
@@ -2413,12 +2306,7 @@
    "lessons": [
     "im1 5.6"
    ],
-   "objectives": [
-    [
-     "Find inverses of linear functions and relations",
-     "im1 5.6"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.use-inverse-functions-to-solve-contextual-problems",
@@ -2434,15 +2322,7 @@
      "im1 5.6"
     ],
     [
-     "verify mathematically two relations or functions are inverses",
-     "im1 5.6"
-    ],
-    [
      "Find inverses of linear functions and relations",
-     "im3 4.2"
-    ],
-    [
-     "verify mathematically two relations or functions are inverses",
      "im3 4.2"
     ]
    ]
@@ -2454,12 +2334,7 @@
    "lessons": [
     "im1 5.6"
    ],
-   "objectives": [
-    [
-     "Find inverses of linear functions and relations",
-     "im1 5.6"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.verify-inverse-relations-by-reversing-ordered-pairs",
@@ -2529,52 +2404,12 @@
    ],
    "objectives": [
     [
-     "Solve compound linear inequalities",
-     "im1 6.1"
-    ],
-    [
-     "Solve inequalities with absolute values of linear expressions",
-     "im1 6.1"
-    ],
-    [
      "Use addition or subtraction to solve one-step inequalities",
      "im1 6.1"
     ],
     [
      "Use multiplication or division to solve one-step inequalities",
      "im1 6.1"
-    ],
-    [
-     "Solve compound linear inequalities",
-     "im1 6.3"
-    ],
-    [
-     "Solve inequalities with absolute values of linear expressions",
-     "im1 6.3"
-    ],
-    [
-     "Use addition or subtraction to solve one-step inequalities",
-     "im1 6.3"
-    ],
-    [
-     "Use multiplication or division to solve one-step inequalities",
-     "im1 6.3"
-    ],
-    [
-     "Solve compound linear inequalities",
-     "im1 6.4"
-    ],
-    [
-     "Solve inequalities with absolute values of linear expressions",
-     "im1 6.4"
-    ],
-    [
-     "Use addition or subtraction to solve one-step inequalities",
-     "im1 6.4"
-    ],
-    [
-     "Use multiplication or division to solve one-step inequalities",
-     "im1 6.4"
     ]
    ]
   },
@@ -2653,10 +2488,6 @@
    ],
    "objectives": [
     [
-     "Solve inequalities in multiple steps",
-     "im1 6.1"
-    ],
-    [
      "Use addition or subtraction to solve one-step inequalities",
      "im1 6.1"
     ],
@@ -2666,14 +2497,10 @@
     ],
     [
      "Solve inequalities in multiple steps",
-     "im1 6.2"
+     "im1 6.1"
     ],
     [
-     "Use addition or subtraction to solve one-step inequalities",
-     "im1 6.2"
-    ],
-    [
-     "Use multiplication or division to solve one-step inequalities",
+     "Solve inequalities in multiple steps",
      "im1 6.2"
     ]
    ]
@@ -2793,12 +2620,8 @@
    "lessons": [
     "im1 6.1"
    ],
-   "objectives": [
-    [
-     "Graph linear inequalities",
-     "im1 6.1"
-    ]
-   ]
+   "objectives": [],
+   "root": "The student only reads the position of the circle, its type and the shaded side. Comparison of numbers on a number line comes from earlier grades."
   },
   {
    "id": "math.us-hs.skill.analyze-dependent-geometric-constraints-with-linear-inequalities",
@@ -2810,19 +2633,11 @@
    ],
    "objectives": [
     [
-     "Solve compound linear inequalities",
-     "im1 6.2"
-    ],
-    [
      "Solve inequalities in multiple steps",
      "im1 6.2"
     ],
     [
      "Solve compound linear inequalities",
-     "im1 6.3"
-    ],
-    [
-     "Solve inequalities in multiple steps",
      "im1 6.3"
     ]
    ]
@@ -2865,20 +2680,8 @@
    ],
    "objectives": [
     [
-     "Solve compound linear inequalities",
-     "im1 6.2"
-    ],
-    [
      "Solve inequalities in multiple steps",
      "im1 6.2"
-    ],
-    [
-     "Solve compound linear inequalities",
-     "im1 6.3"
-    ],
-    [
-     "Solve inequalities in multiple steps",
-     "im1 6.3"
     ]
    ]
   },
@@ -2959,12 +2762,7 @@
    "lessons": [
     "im1 6.3"
    ],
-   "objectives": [
-    [
-     "Solve compound linear inequalities",
-     "im1 6.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.graph-compound-inequality-solution-sets",
@@ -3086,12 +2884,7 @@
    "lessons": [
     "im1 6.3"
    ],
-   "objectives": [
-    [
-     "Solve compound linear inequalities",
-     "im1 6.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.analyze-equivalence-and-structural-claims-about-absolute-value-inequalities",
@@ -3215,19 +3008,11 @@
    ],
    "objectives": [
     [
-     "Solve absolute value equations and inequalities",
-     "im1 6.4"
-    ],
-    [
      "Solve inequalities with absolute values of linear expressions",
      "im1 6.4"
     ],
     [
      "Solve absolute value equations and inequalities",
-     "im2 9.2"
-    ],
-    [
-     "Solve inequalities with absolute values of linear expressions",
      "im2 9.2"
     ]
    ]
@@ -15432,10 +15217,6 @@
   ],
   [
    7,
-   107
-  ],
-  [
-   7,
    420
   ],
   [
@@ -15476,35 +15257,11 @@
   ],
   [
    8,
-   91
-  ],
-  [
-   8,
-   94
-  ],
-  [
-   8,
-   200
-  ],
-  [
-   8,
    953
   ],
   [
    8,
    954
-  ],
-  [
-   9,
-   93
-  ],
-  [
-   9,
-   203
-  ],
-  [
-   9,
-   204
   ],
   [
    9,
@@ -15572,15 +15329,6 @@
   ],
   [
    14,
-   91,
-   "find-vertex"
-  ],
-  [
-   14,
-   159
-  ],
-  [
-   14,
    468
   ],
   [
@@ -15638,23 +15386,6 @@
   [
    14,
    817
-  ],
-  [
-   16,
-   107
-  ],
-  [
-   17,
-   94
-  ],
-  [
-   17,
-   124
-  ],
-  [
-   17,
-   152,
-   "inverse-value"
   ],
   [
    17,
@@ -15822,15 +15553,6 @@
   ],
   [
    21,
-   89,
-   "x-intercepts"
-  ],
-  [
-   21,
-   93
-  ],
-  [
-   21,
    650
   ],
   [
@@ -15860,19 +15582,7 @@
   ],
   [
    24,
-   173
-  ],
-  [
-   24,
    812
-  ],
-  [
-   27,
-   92
-  ],
-  [
-   27,
-   150
   ],
   [
    27,
@@ -15889,27 +15599,6 @@
   [
    29,
    955
-  ],
-  [
-   30,
-   147
-  ],
-  [
-   30,
-   152,
-   "inverse-value"
-  ],
-  [
-   30,
-   159
-  ],
-  [
-   30,
-   160
-  ],
-  [
-   30,
-   162
   ],
   [
    30,
@@ -15982,14 +15671,6 @@
   ],
   [
    32,
-   142
-  ],
-  [
-   32,
-   154
-  ],
-  [
-   32,
    721
   ],
   [
@@ -16001,29 +15682,8 @@
    728
   ],
   [
-   33,
-   111
-  ],
-  [
-   33,
-   112
-  ],
-  [
-   33,
-   113
-  ],
-  [
-   33,
-   117
-  ],
-  [
    34,
    776
-  ],
-  [
-   36,
-   89,
-   "x-intercepts"
   ],
   [
    36,
@@ -16075,48 +15735,12 @@
    804
   ],
   [
-   43,
-   116
-  ],
-  [
-   43,
-   157
-  ],
-  [
    44,
    707
   ],
   [
    45,
-   106
-  ],
-  [
-   45,
-   112
-  ],
-  [
-   45,
-   113
-  ],
-  [
-   45,
-   144
-  ],
-  [
-   45,
-   158
-  ],
-  [
-   45,
    639
-  ],
-  [
-   46,
-   80
-  ],
-  [
-   46,
-   101
   ],
   [
    46,
@@ -16134,30 +15758,6 @@
    47,
    639,
    "rate of change"
-  ],
-  [
-   49,
-   103
-  ],
-  [
-   49,
-   106
-  ],
-  [
-   49,
-   108
-  ],
-  [
-   49,
-   110
-  ],
-  [
-   49,
-   115
-  ],
-  [
-   49,
-   146
   ],
   [
    49,
@@ -16197,19 +15797,6 @@
    924
   ],
   [
-   52,
-   108,
-   "find-p"
-  ],
-  [
-   53,
-   155
-  ],
-  [
-   53,
-   161
-  ],
-  [
    53,
    639
   ],
@@ -16218,49 +15805,8 @@
    794
   ],
   [
-   54,
-   81
-  ],
-  [
-   54,
-   82
-  ],
-  [
-   54,
-   110
-  ],
-  [
-   55,
-   106
-  ],
-  [
-   55,
-   163
-  ],
-  [
    55,
    478
-  ],
-  [
-   57,
-   80
-  ],
-  [
-   57,
-   101,
-   "finish-equation"
-  ],
-  [
-   58,
-   87
-  ],
-  [
-   59,
-   88
-  ],
-  [
-   61,
-   90
   ],
   [
    66,
@@ -16287,91 +15833,12 @@
    946
   ],
   [
-   73,
-   79,
-   "step-graph"
-  ],
-  [
-   73,
-   83
-  ],
-  [
-   74,
-   79,
-   "step-graph"
-  ],
-  [
-   74,
-   80
-  ],
-  [
-   77,
-   79
-  ],
-  [
    81,
    943
   ],
   [
-   85,
-   79
-  ],
-  [
-   86,
-   89
-  ],
-  [
-   87,
-   86
-  ],
-  [
-   88,
-   86
-  ],
-  [
-   90,
-   86
-  ],
-  [
-   90,
-   91,
-   "find-vertex"
-  ],
-  [
-   90,
-   94
-  ],
-  [
-   91,
-   89
-  ],
-  [
-   91,
-   92
-  ],
-  [
-   91,
-   93
-  ],
-  [
    91,
    660
-  ],
-  [
-   92,
-   89
-  ],
-  [
-   94,
-   93
-  ],
-  [
-   97,
-   111
-  ],
-  [
-   97,
-   126
   ],
   [
    98,
@@ -16384,10 +15851,6 @@
   [
    98,
    944
-  ],
-  [
-   99,
-   111
   ],
   [
    99,
@@ -16415,38 +15878,7 @@
   ],
   [
    104,
-   103
-  ],
-  [
-   104,
-   112
-  ],
-  [
-   104,
-   113
-  ],
-  [
-   104,
-   146,
-   "line-equation"
-  ],
-  [
-   104,
    473
-  ],
-  [
-   105,
-   101,
-   "finish-equation"
-  ],
-  [
-   105,
-   102
-  ],
-  [
-   105,
-   108,
-   "find-p"
   ],
   [
    105,
@@ -16483,77 +15915,8 @@
    "rectangle-test"
   ],
   [
-   107,
-   111
-  ],
-  [
-   111,
-   146,
-   "line-equation"
-  ],
-  [
    113,
    524
-  ],
-  [
-   114,
-   110
-  ],
-  [
-   114,
-   112
-  ],
-  [
-   114,
-   113
-  ],
-  [
-   114,
-   115
-  ],
-  [
-   115,
-   111
-  ],
-  [
-   115,
-   117
-  ],
-  [
-   117,
-   116
-  ],
-  [
-   118,
-   122
-  ],
-  [
-   118,
-   143
-  ],
-  [
-   119,
-   118
-  ],
-  [
-   119,
-   132
-  ],
-  [
-   119,
-   144
-  ],
-  [
-   121,
-   123
-  ],
-  [
-   121,
-   132
-  ],
-  [
-   121,
-   140
   ],
   [
    121,
@@ -16568,82 +15931,12 @@
    820
   ],
   [
-   123,
-   120
-  ],
-  [
-   123,
-   128
-  ],
-  [
    125,
    945
   ],
   [
-   127,
-   145
-  ],
-  [
-   128,
-   139
-  ],
-  [
-   129,
-   124,
-   "line-equation"
-  ],
-  [
-   129,
-   128
-  ],
-  [
-   130,
-   132
-  ],
-  [
-   133,
-   130
-  ],
-  [
-   133,
-   131
-  ],
-  [
-   133,
-   132
-  ],
-  [
-   134,
-   130
-  ],
-  [
-   134,
-   132
-  ],
-  [
    135,
    954
-  ],
-  [
-   136,
-   145
-  ],
-  [
-   137,
-   124,
-   "line-equation"
-  ],
-  [
-   137,
-   139
-  ],
-  [
-   137,
-   140
-  ],
-  [
-   137,
-   145
   ],
   [
    137,
@@ -16652,10 +15945,6 @@
   [
    137,
    952
-  ],
-  [
-   138,
-   140
   ],
   [
    138,
@@ -16679,10 +15968,6 @@
   ],
   [
    140,
-   135
-  ],
-  [
-   140,
    954
   ],
   [
@@ -16690,248 +15975,12 @@
    954
   ],
   [
-   143,
-   145
-  ],
-  [
-   144,
-   143
-  ],
-  [
-   149,
-   146
-  ],
-  [
-   149,
-   150
-  ],
-  [
-   149,
-   152
-  ],
-  [
-   149,
-   154
-  ],
-  [
-   149,
-   157
-  ],
-  [
-   149,
-   159
-  ],
-  [
-   149,
-   162
-  ],
-  [
-   150,
-   152
-  ],
-  [
-   151,
-   146,
-   "inverse-rule"
-  ],
-  [
-   151,
-   147
-  ],
-  [
-   151,
-   152
-  ],
-  [
-   151,
-   155,
-   "inverse"
-  ],
-  [
-   151,
-   158
-  ],
-  [
-   151,
-   159
-  ],
-  [
-   151,
-   160
-  ],
-  [
-   151,
-   161
-  ],
-  [
-   151,
-   163
-  ],
-  [
-   153,
-   152
-  ],
-  [
-   153,
-   155,
-   "inverse"
-  ],
-  [
-   153,
-   161
-  ],
-  [
    153,
    958
   ],
   [
-   154,
-   160
-  ],
-  [
-   156,
-   152
-  ],
-  [
-   156,
-   160
-  ],
-  [
-   158,
-   146,
-   "inverse-rule"
-  ],
-  [
-   162,
-   148
-  ],
-  [
-   165,
-   195
-  ],
-  [
-   165,
-   197
-  ],
-  [
-   167,
-   169
-  ],
-  [
-   168,
-   167
-  ],
-  [
-   168,
-   191
-  ],
-  [
-   168,
-   192
-  ],
-  [
-   168,
-   195
-  ],
-  [
-   170,
-   171
-  ],
-  [
-   170,
-   191
-  ],
-  [
-   170,
-   192
-  ],
-  [
-   174,
-   167
-  ],
-  [
-   174,
-   171
-  ],
-  [
-   174,
-   197
-  ],
-  [
    174,
    662
-  ],
-  [
-   175,
-   166
-  ],
-  [
-   175,
-   167
-  ],
-  [
-   175,
-   171
-  ],
-  [
-   175,
-   173
-  ],
-  [
-   175,
-   199
-  ],
-  [
-   175,
-   202
-  ],
-  [
-   176,
-   166
-  ],
-  [
-   176,
-   167
-  ],
-  [
-   176,
-   171
-  ],
-  [
-   176,
-   173
-  ],
-  [
-   176,
-   197
-  ],
-  [
-   178,
-   171
-  ],
-  [
-   178,
-   180
-  ],
-  [
-   178,
-   185
-  ],
-  [
-   178,
-   191
-  ],
-  [
-   178,
-   192
-  ],
-  [
-   178,
-   203
-  ],
-  [
-   178,
-   204
   ],
   [
    178,
@@ -16944,38 +15993,6 @@
   [
    178,
    765
-  ],
-  [
-   179,
-   169
-  ],
-  [
-   179,
-   183
-  ],
-  [
-   179,
-   189
-  ],
-  [
-   179,
-   198
-  ],
-  [
-   181,
-   183
-  ],
-  [
-   181,
-   184
-  ],
-  [
-   186,
-   171
-  ],
-  [
-   186,
-   180
   ],
   [
    186,
@@ -16996,30 +16013,6 @@
   ],
   [
    190,
-   188
-  ],
-  [
-   190,
-   203
-  ],
-  [
-   190,
-   204
-  ],
-  [
-   190,
-   205
-  ],
-  [
-   190,
-   206
-  ],
-  [
-   190,
-   207
-  ],
-  [
-   190,
    765
   ],
   [
@@ -17031,145 +16024,12 @@
    532
   ],
   [
-   193,
-   188
-  ],
-  [
-   193,
-   189
-  ],
-  [
-   193,
-   199
-  ],
-  [
-   194,
-   180
-  ],
-  [
-   194,
-   191,
-   "solve"
-  ],
-  [
-   194,
-   193
-  ],
-  [
-   194,
-   195
-  ],
-  [
    194,
    961
   ],
   [
-   196,
-   192
-  ],
-  [
-   196,
-   193
-  ],
-  [
-   196,
-   195
-  ],
-  [
-   196,
-   205
-  ],
-  [
-   197,
-   191,
-   "solve"
-  ],
-  [
-   197,
-   195
-  ],
-  [
-   197,
-   206
-  ],
-  [
-   198,
-   183
-  ],
-  [
    198,
    661
-  ],
-  [
-   200,
-   199
-  ],
-  [
-   200,
-   201,
-   "solve"
-  ],
-  [
-   200,
-   202
-  ],
-  [
-   200,
-   207
-  ],
-  [
-   202,
-   207
-  ],
-  [
-   203,
-   207
-  ],
-  [
-   205,
-   166
-  ],
-  [
-   205,
-   199
-  ],
-  [
-   205,
-   201,
-   "solve"
-  ],
-  [
-   205,
-   202
-  ],
-  [
-   205,
-   204
-  ],
-  [
-   205,
-   207
-  ],
-  [
-   206,
-   199
-  ],
-  [
-   206,
-   201,
-   "solve"
-  ],
-  [
-   206,
-   202
-  ],
-  [
-   206,
-   203
-  ],
-  [
-   206,
-   207
   ],
   [
    206,
@@ -25309,6 +24169,860 @@
   [
    313,
    310
+  ],
+  [
+   73,
+   79
+  ],
+  [
+   85,
+   79
+  ],
+  [
+   14,
+   80
+  ],
+  [
+   46,
+   80
+  ],
+  [
+   57,
+   80
+  ],
+  [
+   74,
+   80
+  ],
+  [
+   7,
+   81
+  ],
+  [
+   14,
+   81
+  ],
+  [
+   47,
+   81
+  ],
+  [
+   54,
+   81
+  ],
+  [
+   3,
+   82
+  ],
+  [
+   7,
+   82
+  ],
+  [
+   54,
+   82
+  ],
+  [
+   73,
+   83
+  ],
+  [
+   72,
+   84
+  ],
+  [
+   73,
+   84
+  ],
+  [
+   72,
+   85
+  ],
+  [
+   73,
+   85
+  ],
+  [
+   87,
+   86
+  ],
+  [
+   88,
+   86
+  ],
+  [
+   90,
+   86
+  ],
+  [
+   8,
+   87
+  ],
+  [
+   58,
+   87
+  ],
+  [
+   8,
+   88
+  ],
+  [
+   59,
+   88
+  ],
+  [
+   21,
+   89,
+   "x-intercepts"
+  ],
+  [
+   36,
+   89,
+   "x-intercepts"
+  ],
+  [
+   86,
+   89
+  ],
+  [
+   91,
+   89
+  ],
+  [
+   92,
+   89
+  ],
+  [
+   61,
+   90
+  ],
+  [
+   8,
+   90
+  ],
+  [
+   8,
+   91
+  ],
+  [
+   14,
+   91,
+   "find-vertex"
+  ],
+  [
+   90,
+   91,
+   "find-vertex"
+  ],
+  [
+   27,
+   92
+  ],
+  [
+   91,
+   92
+  ],
+  [
+   9,
+   93
+  ],
+  [
+   21,
+   93
+  ],
+  [
+   91,
+   93
+  ],
+  [
+   94,
+   93
+  ],
+  [
+   8,
+   94
+  ],
+  [
+   17,
+   94
+  ],
+  [
+   90,
+   94
+  ],
+  [
+   46,
+   101
+  ],
+  [
+   105,
+   101
+  ],
+  [
+   105,
+   102
+  ],
+  [
+   104,
+   103
+  ],
+  [
+   105,
+   103
+  ],
+  [
+   49,
+   106
+  ],
+  [
+   55,
+   106
+  ],
+  [
+   7,
+   107
+  ],
+  [
+   14,
+   107
+  ],
+  [
+   49,
+   108
+  ],
+  [
+   52,
+   108,
+   "missing coordinate"
+  ],
+  [
+   105,
+   108,
+   "missing coordinate"
+  ],
+  [
+   51,
+   110
+  ],
+  [
+   114,
+   110
+  ],
+  [
+   33,
+   111
+  ],
+  [
+   107,
+   111
+  ],
+  [
+   114,
+   111
+  ],
+  [
+   115,
+   111
+  ],
+  [
+   104,
+   112
+  ],
+  [
+   104,
+   113
+  ],
+  [
+   49,
+   115
+  ],
+  [
+   114,
+   115
+  ],
+  [
+   36,
+   116
+  ],
+  [
+   117,
+   116
+  ],
+  [
+   115,
+   117,
+   "line equation"
+  ],
+  [
+   105,
+   117,
+   "line equation"
+  ],
+  [
+   33,
+   117
+  ],
+  [
+   26,
+   118
+  ],
+  [
+   119,
+   118
+  ],
+  [
+   121,
+   119
+  ],
+  [
+   123,
+   120
+  ],
+  [
+   127,
+   120
+  ],
+  [
+   118,
+   122
+  ],
+  [
+   119,
+   123
+  ],
+  [
+   121,
+   123
+  ],
+  [
+   49,
+   123
+  ],
+  [
+   17,
+   124
+  ],
+  [
+   44,
+   126
+  ],
+  [
+   2,
+   126
+  ],
+  [
+   123,
+   128
+  ],
+  [
+   129,
+   128
+  ],
+  [
+   133,
+   130
+  ],
+  [
+   133,
+   131
+  ],
+  [
+   119,
+   132
+  ],
+  [
+   130,
+   132
+  ],
+  [
+   140,
+   135
+  ],
+  [
+   129,
+   139
+  ],
+  [
+   137,
+   139
+  ],
+  [
+   138,
+   139
+  ],
+  [
+   121,
+   140
+  ],
+  [
+   137,
+   140
+  ],
+  [
+   138,
+   140
+  ],
+  [
+   127,
+   142
+  ],
+  [
+   124,
+   142
+  ],
+  [
+   32,
+   142
+  ],
+  [
+   118,
+   143
+  ],
+  [
+   144,
+   143
+  ],
+  [
+   119,
+   144
+  ],
+  [
+   45,
+   144
+  ],
+  [
+   137,
+   145
+  ],
+  [
+   136,
+   145
+  ],
+  [
+   143,
+   145
+  ],
+  [
+   104,
+   146
+  ],
+  [
+   151,
+   146
+  ],
+  [
+   30,
+   147
+  ],
+  [
+   151,
+   147
+  ],
+  [
+   162,
+   148
+  ],
+  [
+   149,
+   150
+  ],
+  [
+   150,
+   152
+  ],
+  [
+   151,
+   152
+  ],
+  [
+   153,
+   152
+  ],
+  [
+   32,
+   154
+  ],
+  [
+   149,
+   154
+  ],
+  [
+   53,
+   155
+  ],
+  [
+   151,
+   155,
+   "inverse"
+  ],
+  [
+   153,
+   155,
+   "inverse"
+  ],
+  [
+   43,
+   157
+  ],
+  [
+   149,
+   157
+  ],
+  [
+   45,
+   158
+  ],
+  [
+   151,
+   158
+  ],
+  [
+   149,
+   159
+  ],
+  [
+   30,
+   159
+  ],
+  [
+   17,
+   159
+  ],
+  [
+   151,
+   160
+  ],
+  [
+   30,
+   160
+  ],
+  [
+   154,
+   160
+  ],
+  [
+   53,
+   161
+  ],
+  [
+   153,
+   161
+  ],
+  [
+   30,
+   162
+  ],
+  [
+   149,
+   162
+  ],
+  [
+   55,
+   163
+  ],
+  [
+   151,
+   163
+  ],
+  [
+   2,
+   164
+  ],
+  [
+   174,
+   166
+  ],
+  [
+   175,
+   166
+  ],
+  [
+   176,
+   166
+  ],
+  [
+   174,
+   167
+  ],
+  [
+   175,
+   167
+  ],
+  [
+   176,
+   167
+  ],
+  [
+   168,
+   167
+  ],
+  [
+   167,
+   169
+  ],
+  [
+   179,
+   169
+  ],
+  [
+   178,
+   171
+  ],
+  [
+   174,
+   171
+  ],
+  [
+   176,
+   171
+  ],
+  [
+   170,
+   171
+  ],
+  [
+   24,
+   173
+  ],
+  [
+   176,
+   173
+  ],
+  [
+   175,
+   173
+  ],
+  [
+   178,
+   180
+  ],
+  [
+   186,
+   180
+  ],
+  [
+   179,
+   183
+  ],
+  [
+   181,
+   183
+  ],
+  [
+   17,
+   183
+  ],
+  [
+   181,
+   184
+  ],
+  [
+   178,
+   185
+  ],
+  [
+   186,
+   185
+  ],
+  [
+   24,
+   185
+  ],
+  [
+   193,
+   188
+  ],
+  [
+   190,
+   188
+  ],
+  [
+   179,
+   189
+  ],
+  [
+   193,
+   189
+  ],
+  [
+   178,
+   191
+  ],
+  [
+   194,
+   191,
+   "solve"
+  ],
+  [
+   197,
+   191,
+   "solve"
+  ],
+  [
+   170,
+   191
+  ],
+  [
+   178,
+   192
+  ],
+  [
+   196,
+   192
+  ],
+  [
+   170,
+   192
+  ],
+  [
+   194,
+   193
+  ],
+  [
+   196,
+   193
+  ],
+  [
+   194,
+   195
+  ],
+  [
+   196,
+   195
+  ],
+  [
+   197,
+   195
+  ],
+  [
+   174,
+   197
+  ],
+  [
+   176,
+   197
+  ],
+  [
+   175,
+   197
+  ],
+  [
+   179,
+   198
+  ],
+  [
+   205,
+   199
+  ],
+  [
+   206,
+   199
+  ],
+  [
+   193,
+   199
+  ],
+  [
+   200,
+   199
+  ],
+  [
+   8,
+   200
+  ],
+  [
+   9,
+   201
+  ],
+  [
+   200,
+   201
+  ],
+  [
+   205,
+   201
+  ],
+  [
+   206,
+   201
+  ],
+  [
+   175,
+   202
+  ],
+  [
+   205,
+   202
+  ],
+  [
+   206,
+   202
+  ],
+  [
+   200,
+   202
+  ],
+  [
+   9,
+   203
+  ],
+  [
+   178,
+   203
+  ],
+  [
+   206,
+   203
+  ],
+  [
+   9,
+   204
+  ],
+  [
+   178,
+   204
+  ],
+  [
+   205,
+   204
+  ],
+  [
+   21,
+   205
+  ],
+  [
+   196,
+   205
+  ],
+  [
+   21,
+   206
+  ],
+  [
+   194,
+   206,
+   "solve"
+  ],
+  [
+   197,
+   206,
+   "solve"
+  ],
+  [
+   202,
+   207
+  ],
+  [
+   200,
+   207
+  ],
+  [
+   205,
+   207
+  ],
+  [
+   206,
+   207
   ]
  ],
  "merged": {
