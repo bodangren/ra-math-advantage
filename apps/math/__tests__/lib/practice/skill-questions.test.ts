@@ -15,7 +15,7 @@ it.each(skillsWithQuestions())("%s has different questions that accept their own
   const forms = formsOf(id);
   for (let form = 0; form < forms; form++) {
     const { prompt, fields, chart, graph } = question(id, form)!;
-    seen.add(JSON.stringify([prompt, chart?.points, graph, fields.map(([label]) => label)]));
+    seen.add(JSON.stringify([prompt, chart, graph, fields.map(([label]) => label)]));
     expect(prompt).not.toMatch(/(?<!an )undefined|NaN|\+ −|− −|\[object/);
     for (const [label, key, options] of fields) {
       expect(label.trim()).not.toBe("");

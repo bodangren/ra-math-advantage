@@ -17,7 +17,8 @@
      "Evaluate numerical expressions",
      "im1 1.1"
     ]
-   ]
+   ],
+   "root": "This is the first skill of the first course. It needs only arithmetic with whole numbers. The student gets the expression in symbols, so no translation is necessary."
   },
   {
    "id": "math.us-hs.skill.translate-verbal-descriptions-into-correct-numerical-express",
@@ -31,7 +32,8 @@
      "Write numerical expressions",
      "im1 1.1"
     ]
-   ]
+   ],
+   "root": "This is the first writing skill of the first course. It needs only the meaning of the four operations. The student does not find the value."
   },
   {
    "id": "math.us-hs.skill.evaluate-algebraic-expressions-by-substituting-given-values",
@@ -175,7 +177,8 @@
      "Describe situations with descriptive models",
      "im1 1.6"
     ]
-   ]
+   ],
+   "root": "This is the first skill of the course with ratios and percents. It needs only division and percents from middle school. No earlier skill in the list teaches them."
   },
   {
    "id": "math.us-hs.skill.translate-algebraic-equations-and-formulas-into-complete-ver",
@@ -310,15 +313,7 @@
    ],
    "objectives": [
     [
-     "Solve equations with polynomial expressions",
-     "im1 2.4"
-    ],
-    [
      "Solve equations with variables on both sides",
-     "im1 2.4"
-    ],
-    [
-     "Solve linear equations",
      "im1 2.4"
     ],
     [
@@ -326,36 +321,8 @@
      "im1 2.4"
     ],
     [
-     "Solve equations with polynomial expressions",
-     "im2 9.1"
-    ],
-    [
-     "Solve equations with variables on both sides",
-     "im2 9.1"
-    ],
-    [
      "Solve linear equations",
      "im2 9.1"
-    ],
-    [
-     "Use distribution to solve equations",
-     "im2 9.1"
-    ],
-    [
-     "Solve equations with polynomial expressions",
-     "im2 11.2"
-    ],
-    [
-     "Solve equations with variables on both sides",
-     "im2 11.2"
-    ],
-    [
-     "Solve linear equations",
-     "im2 11.2"
-    ],
-    [
-     "Use distribution to solve equations",
-     "im2 11.2"
     ]
    ]
   },
@@ -459,7 +426,8 @@
      "Select and interpret graph scales",
      "im1 3.1"
     ]
-   ]
+   ],
+   "root": "This is the first skill of the course about graphs. It needs only number lines and first-quadrant points from earlier grades."
   },
   {
    "id": "math.us-hs.skill.express-a-relation-as-a-table-a-graph-a-mapping-and-a-set-of",
@@ -473,7 +441,8 @@
      "Represent relations in four forms",
      "im1 3.1"
     ]
-   ]
+   ],
+   "root": "This is the first skill of the course about relations. It needs only the coordinate plane from earlier grades. The lesson defines the table, the mapping, the domain and the range."
   },
   {
    "id": "math.us-hs.skill.determine-whether-a-relation-represented-as-a-graph-table-ma",
@@ -485,24 +454,8 @@
    ],
    "objectives": [
     [
-     "Identify discrete and continuous functions",
-     "im1 3.2"
-    ],
-    [
-     "Identify one-to-one and onto functions",
-     "im1 3.2"
-    ],
-    [
      "Test whether a relation is a function",
      "im1 3.2"
-    ],
-    [
-     "Identify discrete and continuous functions",
-     "im2 8.1"
-    ],
-    [
-     "Identify one-to-one and onto functions",
-     "im2 8.1"
     ],
     [
      "Test whether a relation is a function",
@@ -548,16 +501,8 @@
    ],
    "objectives": [
     [
-     "Identify extrema of graphs and functions",
-     "im1 3.2"
-    ],
-    [
      "Use function notation",
      "im1 3.2"
-    ],
-    [
-     "Identify extrema of graphs and functions",
-     "im2 8.3"
     ],
     [
      "Use function notation",
@@ -621,14 +566,6 @@
     ],
     [
      "Identify discrete and continuous functions",
-     "im1 3.3"
-    ],
-    [
-     "Classify graphs by continuity",
-     "im2 8.1"
-    ],
-    [
-     "Identify discrete and continuous functions",
      "im2 8.1"
     ]
    ]
@@ -648,14 +585,6 @@
     ],
     [
      "Identify linear and nonlinear functions",
-     "im1 3.3"
-    ],
-    [
-     "Distinguish linear and nonlinear functions",
-     "im2 8.2"
-    ],
-    [
-     "Identify linear and nonlinear functions",
      "im2 8.2"
     ]
    ]
@@ -670,24 +599,12 @@
    ],
    "objectives": [
     [
-     "Explain intercepts in context",
-     "im1 3.4"
-    ],
-    [
      "Find both axis intercepts",
      "im1 3.4"
     ],
     [
-     "Identify intercepts of graphs of functions",
-     "im1 3.4"
-    ],
-    [
      "Explain intercepts in context",
-     "im2 8.2"
-    ],
-    [
-     "Find both axis intercepts",
-     "im2 8.2"
+     "im1 3.4"
     ],
     [
      "Identify intercepts of graphs of functions",
@@ -724,14 +641,6 @@
     ],
     [
      "Identify end behavior of graphs and functions",
-     "im1 3.5"
-    ],
-    [
-     "Describe end behavior",
-     "im2 8.3"
-    ],
-    [
-     "Identify end behavior of graphs and functions",
      "im2 8.3"
     ]
    ]
@@ -750,20 +659,8 @@
      "im1 3.5"
     ],
     [
-     "Identify graphs that display line or point symmetry",
-     "im1 3.5"
-    ],
-    [
      "Test for line symmetry",
      "im1 3.5"
-    ],
-    [
-     "Find increasing and decreasing intervals",
-     "im2 8.2"
-    ],
-    [
-     "Identify graphs that display line or point symmetry",
-     "im2 8.2"
     ],
     [
      "Test for line symmetry",
@@ -813,19 +710,11 @@
    ],
    "objectives": [
     [
-     "Construct a graph representing two quantities that vary with respect to each other in a contextual scenario.",
-     "im1 3.6"
-    ],
-    [
      "Sketch function graphs",
      "im1 3.6"
     ],
     [
      "Construct a graph representing two quantities that vary with respect to each other in a contextual scenario.",
-     "ap-precalc 1.1"
-    ],
-    [
-     "Sketch function graphs",
      "ap-precalc 1.1"
     ]
    ]
@@ -904,15 +793,7 @@
      "im1 4.2"
     ],
     [
-     "Use exponential growth and decay to solve problems",
-     "im1 4.2"
-    ],
-    [
      "Find a rate of change.",
-     "im1 8.3"
-    ],
-    [
-     "Use exponential growth and decay to solve problems",
      "im1 8.3"
     ]
    ]
@@ -1003,18 +884,6 @@
     [
      "Graph a linear function in slope-intercept form.",
      "im1 4.3"
-    ],
-    [
-     "Use graphs to solve equation systems",
-     "im1 4.3"
-    ],
-    [
-     "Graph a linear function in slope-intercept form.",
-     "im1 7.1"
-    ],
-    [
-     "Use graphs to solve equation systems",
-     "im1 7.1"
     ]
    ]
   },
@@ -1072,7 +941,8 @@
      "Write a linear equation in slope-intercept form.",
      "im1 4.3"
     ]
-   ]
+   ],
+   "root": "The question gives the slope and the y-intercept. The skill is the meaning of m and b in y = mx + b. It needs only addition and subtraction of integers."
   },
   {
    "id": "math.us-hs.skill.describe-dilations-of-linear-functions-relative-to-the-parent-function",
@@ -1671,16 +1541,7 @@
    "lessons": [
     "im1 5.1"
    ],
-   "objectives": [
-    [
-     "Find slope-intercept form from a slope and point",
-     "im1 5.1"
-    ],
-    [
-     "Find slope-intercept form from two points",
-     "im1 5.1"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.find-an-additional-point-on-a-line",
@@ -2503,7 +2364,8 @@
      "Find inverses of linear functions and relations",
      "im1 5.6"
     ]
-   ]
+   ],
+   "root": "The skill is the definition of an inverse relation: exchange the two coordinates of each pair. The pairs are given."
   },
   {
    "id": "math.us-hs.skill.find-inverse-relations-from-tables",
@@ -2533,15 +2395,7 @@
      "im1 5.6"
     ],
     [
-     "verify mathematically two relations or functions are inverses",
-     "im1 5.6"
-    ],
-    [
      "Find inverses of linear functions and relations",
-     "im3 4.2"
-    ],
-    [
-     "verify mathematically two relations or functions are inverses",
      "im3 4.2"
     ]
    ]
@@ -2574,15 +2428,7 @@
      "im1 5.6"
     ],
     [
-     "verify mathematically two relations or functions are inverses",
-     "im1 5.6"
-    ],
-    [
      "Find inverses of linear functions and relations",
-     "im3 4.2"
-    ],
-    [
-     "verify mathematically two relations or functions are inverses",
      "im3 4.2"
     ]
    ]
@@ -2760,52 +2606,12 @@
    ],
    "objectives": [
     [
-     "Solve compound linear inequalities",
-     "im1 6.1"
-    ],
-    [
      "Solve inequalities in multiple steps",
      "im1 6.1"
     ],
     [
-     "Use addition or subtraction to solve one-step inequalities",
-     "im1 6.1"
-    ],
-    [
-     "Use multiplication or division to solve one-step inequalities",
-     "im1 6.1"
-    ],
-    [
-     "Solve compound linear inequalities",
-     "im1 6.2"
-    ],
-    [
      "Solve inequalities in multiple steps",
      "im1 6.2"
-    ],
-    [
-     "Use addition or subtraction to solve one-step inequalities",
-     "im1 6.2"
-    ],
-    [
-     "Use multiplication or division to solve one-step inequalities",
-     "im1 6.2"
-    ],
-    [
-     "Solve compound linear inequalities",
-     "im1 6.3"
-    ],
-    [
-     "Solve inequalities in multiple steps",
-     "im1 6.3"
-    ],
-    [
-     "Use addition or subtraction to solve one-step inequalities",
-     "im1 6.3"
-    ],
-    [
-     "Use multiplication or division to solve one-step inequalities",
-     "im1 6.3"
     ]
    ]
   },
@@ -2895,7 +2701,8 @@
      "Graph linear inequalities",
      "im1 6.1"
     ]
-   ]
+   ],
+   "root": "This is the first skill about inequalities. The student only reads one symbol, compares numbers and uses a number line. These are skills from before IM1, and no earlier skill in the list teaches them."
   },
   {
    "id": "math.us-hs.skill.graph-the-solution-set-of-a-one-step-inequality-on-a-number",
@@ -2924,84 +2731,12 @@
    ],
    "objectives": [
     [
-     "Graph inequalities in two variables",
-     "im1 6.1"
-    ],
-    [
-     "Solve compound linear inequalities",
-     "im1 6.1"
-    ],
-    [
      "Solve inequalities in multiple steps",
      "im1 6.1"
     ],
     [
-     "Solve inequalities with absolute values of linear expressions",
-     "im1 6.1"
-    ],
-    [
-     "Graph inequalities in two variables",
-     "im1 6.2"
-    ],
-    [
-     "Solve compound linear inequalities",
-     "im1 6.2"
-    ],
-    [
      "Solve inequalities in multiple steps",
      "im1 6.2"
-    ],
-    [
-     "Solve inequalities with absolute values of linear expressions",
-     "im1 6.2"
-    ],
-    [
-     "Graph inequalities in two variables",
-     "im1 6.3"
-    ],
-    [
-     "Solve compound linear inequalities",
-     "im1 6.3"
-    ],
-    [
-     "Solve inequalities in multiple steps",
-     "im1 6.3"
-    ],
-    [
-     "Solve inequalities with absolute values of linear expressions",
-     "im1 6.3"
-    ],
-    [
-     "Graph inequalities in two variables",
-     "im1 6.4"
-    ],
-    [
-     "Solve compound linear inequalities",
-     "im1 6.4"
-    ],
-    [
-     "Solve inequalities in multiple steps",
-     "im1 6.4"
-    ],
-    [
-     "Solve inequalities with absolute values of linear expressions",
-     "im1 6.4"
-    ],
-    [
-     "Graph inequalities in two variables",
-     "im1 6.5"
-    ],
-    [
-     "Solve compound linear inequalities",
-     "im1 6.5"
-    ],
-    [
-     "Solve inequalities in multiple steps",
-     "im1 6.5"
-    ],
-    [
-     "Solve inequalities with absolute values of linear expressions",
-     "im1 6.5"
     ]
    ]
   },
@@ -3124,23 +2859,7 @@
      "im1 6.1"
     ],
     [
-     "Use addition or subtraction to solve one-step inequalities",
-     "im1 6.1"
-    ],
-    [
-     "Use multiplication or division to solve one-step inequalities",
-     "im1 6.1"
-    ],
-    [
      "Solve inequalities in multiple steps",
-     "im1 6.2"
-    ],
-    [
-     "Use addition or subtraction to solve one-step inequalities",
-     "im1 6.2"
-    ],
-    [
-     "Use multiplication or division to solve one-step inequalities",
      "im1 6.2"
     ]
    ]
@@ -3159,23 +2878,7 @@
      "im1 6.1"
     ],
     [
-     "Use addition or subtraction to solve one-step inequalities",
-     "im1 6.1"
-    ],
-    [
-     "Use multiplication or division to solve one-step inequalities",
-     "im1 6.1"
-    ],
-    [
      "Solve inequalities in multiple steps",
-     "im1 6.2"
-    ],
-    [
-     "Use addition or subtraction to solve one-step inequalities",
-     "im1 6.2"
-    ],
-    [
-     "Use multiplication or division to solve one-step inequalities",
      "im1 6.2"
     ]
    ]
@@ -3972,51 +3675,15 @@
    ],
    "objectives": [
     [
-     "Add equations to solve a system",
-     "im1 7.1"
-    ],
-    [
-     "Solve systems of equations by graphing, by substitution, and by elimination",
-     "im1 7.1"
-    ],
-    [
-     "Subtract equations to solve a system",
-     "im1 7.1"
-    ],
-    [
      "Use graphs to solve equation systems",
      "im1 7.1"
-    ],
-    [
-     "Add equations to solve a system",
-     "im1 7.3"
-    ],
-    [
-     "Solve systems of equations by graphing, by substitution, and by elimination",
-     "im1 7.3"
-    ],
-    [
-     "Subtract equations to solve a system",
-     "im1 7.3"
     ],
     [
      "Use graphs to solve equation systems",
      "im1 7.3"
     ],
     [
-     "Add equations to solve a system",
-     "im2 9.4"
-    ],
-    [
      "Solve systems of equations by graphing, by substitution, and by elimination",
-     "im2 9.4"
-    ],
-    [
-     "Subtract equations to solve a system",
-     "im2 9.4"
-    ],
-    [
-     "Use graphs to solve equation systems",
      "im2 9.4"
     ]
    ]
@@ -4900,24 +4567,12 @@
    ],
    "objectives": [
     [
-     "Graph exponential decay",
-     "im1 8.1"
-    ],
-    [
      "Graph exponential growth",
      "im1 8.1"
     ],
     [
-     "Use exponential growth and decay to solve problems",
-     "im1 8.1"
-    ],
-    [
      "Graph exponential decay",
-     "im1 8.3"
-    ],
-    [
-     "Graph exponential growth",
-     "im1 8.3"
+     "im1 8.1"
     ],
     [
      "Use exponential growth and decay to solve problems",
@@ -4939,83 +4594,11 @@
    "objectives": [
     [
      "Apply exponential models to answer questions about a data set or contextual scenario.",
-     "im1 8.1"
-    ],
-    [
-     "Dilate exponential graphs",
-     "im1 8.1"
-    ],
-    [
-     "Generate geometric sequence terms",
-     "im1 8.1"
-    ],
-    [
-     "Graph exponential decay",
-     "im1 8.1"
-    ],
-    [
-     "Apply exponential models to answer questions about a data set or contextual scenario.",
-     "im1 8.2"
-    ],
-    [
-     "Dilate exponential graphs",
-     "im1 8.2"
-    ],
-    [
-     "Generate geometric sequence terms",
-     "im1 8.2"
-    ],
-    [
-     "Graph exponential decay",
-     "im1 8.2"
-    ],
-    [
-     "Apply exponential models to answer questions about a data set or contextual scenario.",
-     "im1 8.3"
-    ],
-    [
-     "Dilate exponential graphs",
-     "im1 8.3"
-    ],
-    [
-     "Generate geometric sequence terms",
-     "im1 8.3"
-    ],
-    [
-     "Graph exponential decay",
-     "im1 8.3"
-    ],
-    [
-     "Apply exponential models to answer questions about a data set or contextual scenario.",
-     "im1 8.5"
-    ],
-    [
-     "Dilate exponential graphs",
-     "im1 8.5"
-    ],
-    [
-     "Generate geometric sequence terms",
-     "im1 8.5"
-    ],
-    [
-     "Graph exponential decay",
-     "im1 8.5"
-    ],
-    [
-     "Apply exponential models to answer questions about a data set or contextual scenario.",
      "ap-precalc 2.5"
     ],
     [
-     "Dilate exponential graphs",
-     "ap-precalc 2.5"
-    ],
-    [
-     "Generate geometric sequence terms",
-     "ap-precalc 2.5"
-    ],
-    [
-     "Graph exponential decay",
-     "ap-precalc 2.5"
+     "Use exponential growth and decay to solve problems",
+     "im1 8.3"
     ]
    ]
   },
@@ -5368,14 +4951,6 @@
     ],
     [
      "solve exponential equations",
-     "im1 8.3"
-    ],
-    [
-     "Use exponential growth and decay to solve problems",
-     "im3 5.2"
-    ],
-    [
-     "solve exponential equations",
      "im3 5.2"
     ]
    ]
@@ -5434,68 +5009,8 @@
    ],
    "objectives": [
     [
-     "Generate geometric sequence terms",
-     "im1 8.3"
-    ],
-    [
      "Use exponential growth and decay to solve problems",
      "im1 8.3"
-    ],
-    [
-     "graph exponential growth functions",
-     "im1 8.3"
-    ],
-    [
-     "understand the natural base e, and use it to solve problems",
-     "im1 8.3"
-    ],
-    [
-     "Generate geometric sequence terms",
-     "im1 8.5"
-    ],
-    [
-     "Use exponential growth and decay to solve problems",
-     "im1 8.5"
-    ],
-    [
-     "graph exponential growth functions",
-     "im1 8.5"
-    ],
-    [
-     "understand the natural base e, and use it to solve problems",
-     "im1 8.5"
-    ],
-    [
-     "Generate geometric sequence terms",
-     "im3 5.1"
-    ],
-    [
-     "Use exponential growth and decay to solve problems",
-     "im3 5.1"
-    ],
-    [
-     "graph exponential growth functions",
-     "im3 5.1"
-    ],
-    [
-     "understand the natural base e, and use it to solve problems",
-     "im3 5.1"
-    ],
-    [
-     "Generate geometric sequence terms",
-     "im3 5.3"
-    ],
-    [
-     "Use exponential growth and decay to solve problems",
-     "im3 5.3"
-    ],
-    [
-     "graph exponential growth functions",
-     "im3 5.3"
-    ],
-    [
-     "understand the natural base e, and use it to solve problems",
-     "im3 5.3"
     ]
    ]
   },
@@ -8213,7 +7728,8 @@
      "Apply reflections, translations, and rotations",
      "im1 11.4"
     ]
-   ]
+   ],
+   "root": "It starts from integer coordinates on a grid, sums and changes of sign. Middle school teaches these, and no skill in the list is narrower."
   },
   {
    "id": "math.us-hs.skill.identify-rigid-motions-reflection-translation-rotation-from",
@@ -10089,18 +9605,6 @@
     [
      "Solve problems using the trigonometric ratios for acute triangles",
      "im2 4.5"
-    ],
-    [
-     "find values of trigonometric functions using general and reference angles",
-     "im2 4.5"
-    ],
-    [
-     "Solve problems using the trigonometric ratios for acute triangles",
-     "im3 9.2"
-    ],
-    [
-     "find values of trigonometric functions using general and reference angles",
-     "im3 9.2"
     ]
    ]
   },
@@ -11062,20 +10566,7 @@
     "im2 8.2",
     "im3 4.4"
    ],
-   "objectives": [
-    [
-     "graph square root functions",
-     "im2 8.1"
-    ],
-    [
-     "graph square root functions",
-     "im2 8.2"
-    ],
-    [
-     "graph square root functions",
-     "im3 4.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.find-domain-and-range-from-graphs-tables-equations-and-word",
@@ -11086,20 +10577,7 @@
     "im2 8.2",
     "im3 4.4"
    ],
-   "objectives": [
-    [
-     "graph square root functions",
-     "im2 8.1"
-    ],
-    [
-     "graph square root functions",
-     "im2 8.2"
-    ],
-    [
-     "graph square root functions",
-     "im3 4.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.identify-domain-and-range-from-various-representations",
@@ -17266,35 +16744,11 @@
  "links": [
   [
    0,
-   2
-  ],
-  [
-   0,
    5
   ],
   [
    0,
-   6
-  ],
-  [
-   0,
    10
-  ],
-  [
-   1,
-   0
-  ],
-  [
-   1,
-   3
-  ],
-  [
-   2,
-   8
-  ],
-  [
-   2,
-   14
   ],
   [
    2,
@@ -17302,51 +16756,11 @@
   ],
   [
    2,
-   17
-  ],
-  [
-   2,
-   25
-  ],
-  [
-   2,
-   30
-  ],
-  [
-   2,
    37
   ],
   [
    2,
-   43
-  ],
-  [
-   2,
-   49
-  ],
-  [
-   2,
    54
-  ],
-  [
-   2,
-   95
-  ],
-  [
-   2,
-   104
-  ],
-  [
-   2,
-   114
-  ],
-  [
-   2,
-   127
-  ],
-  [
-   2,
-   165
   ],
   [
    2,
@@ -17383,14 +16797,6 @@
   [
    2,
    425
-  ],
-  [
-   2,
-   433
-  ],
-  [
-   2,
-   437
   ],
   [
    2,
@@ -17566,10 +16972,6 @@
   ],
   [
    3,
-   2
-  ],
-  [
-   3,
    9
   ],
   [
@@ -17578,15 +16980,7 @@
   ],
   [
    3,
-   13
-  ],
-  [
-   3,
    63
-  ],
-  [
-   3,
-   177
   ],
   [
    3,
@@ -17633,26 +17027,6 @@
    509
   ],
   [
-   6,
-   7
-  ],
-  [
-   7,
-   13
-  ],
-  [
-   7,
-   16
-  ],
-  [
-   7,
-   19
-  ],
-  [
-   7,
-   29
-  ],
-  [
    7,
    33
   ],
@@ -17675,22 +17049,6 @@
   [
    7,
    107
-  ],
-  [
-   7,
-   151
-  ],
-  [
-   7,
-   181
-  ],
-  [
-   7,
-   182
-  ],
-  [
-   7,
-   186
   ],
   [
    7,
@@ -17846,10 +17204,6 @@
   ],
   [
    11,
-   51
-  ],
-  [
-   11,
    331
   ],
   [
@@ -17874,15 +17228,7 @@
   ],
   [
    13,
-   17
-  ],
-  [
-   13,
    18
-  ],
-  [
-   13,
-   19
   ],
   [
    13,
@@ -17891,10 +17237,6 @@
   [
    13,
    54
-  ],
-  [
-   13,
-   178
   ],
   [
    13,
@@ -17954,32 +17296,12 @@
   ],
   [
    14,
-   17
-  ],
-  [
-   14,
    91,
    "find-vertex"
   ],
   [
    14,
-   104
-  ],
-  [
-   14,
    159
-  ],
-  [
-   14,
-   174
-  ],
-  [
-   14,
-   175
-  ],
-  [
-   14,
-   176
   ],
   [
    14,
@@ -18005,14 +17327,6 @@
   [
    14,
    469
-  ],
-  [
-   14,
-   563
-  ],
-  [
-   14,
-   567
   ],
   [
    14,
@@ -18112,36 +17426,11 @@
   ],
   [
    17,
-   16
-  ],
-  [
-   17,
-   19
-  ],
-  [
-   17,
    21
   ],
   [
    17,
-   24
-  ],
-  [
-   17,
-   36
-  ],
-  [
-   17,
    37
-  ],
-  [
-   17,
-   43
-  ],
-  [
-   17,
-   52,
-   "solve-slope-equation"
   ],
   [
    17,
@@ -18303,19 +17592,7 @@
   ],
   [
    19,
-   23
-  ],
-  [
-   19,
-   24
-  ],
-  [
-   19,
    41
-  ],
-  [
-   19,
-   172
   ],
   [
    19,
@@ -18399,10 +17676,6 @@
   ],
   [
    19,
-   577
-  ],
-  [
-   19,
    581
   ],
   [
@@ -18468,11 +17741,6 @@
   ],
   [
    23,
-   52,
-   "solve-slope-equation"
-  ],
-  [
-   23,
    550,
    "similar-length"
   ],
@@ -18502,23 +17770,11 @@
   ],
   [
    24,
-   25
-  ],
-  [
-   24,
    33
   ],
   [
    24,
    45
-  ],
-  [
-   24,
-   55
-  ],
-  [
-   24,
-   151
   ],
   [
    24,
@@ -18550,31 +17806,7 @@
   ],
   [
    26,
-   36
-  ],
-  [
-   26,
-   40
-  ],
-  [
-   26,
-   42
-  ],
-  [
-   26,
-   46
-  ],
-  [
-   26,
    335
-  ],
-  [
-   27,
-   28
-  ],
-  [
-   27,
-   34
   ],
   [
    27,
@@ -18598,10 +17830,6 @@
   ],
   [
    27,
-   156
-  ],
-  [
-   27,
    261
   ],
   [
@@ -18614,19 +17842,7 @@
   ],
   [
    27,
-   634
-  ],
-  [
-   27,
-   635
-  ],
-  [
-   27,
    813
-  ],
-  [
-   28,
-   636
   ],
   [
    28,
@@ -18635,18 +17851,6 @@
   [
    28,
    978
-  ],
-  [
-   29,
-   31
-  ],
-  [
-   29,
-   39
-  ],
-  [
-   29,
-   62
   ],
   [
    29,
@@ -18682,26 +17886,6 @@
   ],
   [
    30,
-   29
-  ],
-  [
-   30,
-   31
-  ],
-  [
-   30,
-   32
-  ],
-  [
-   30,
-   38
-  ],
-  [
-   30,
-   39
-  ],
-  [
-   30,
    64
   ],
   [
@@ -18727,14 +17911,6 @@
   ],
   [
    30,
-   153
-  ],
-  [
-   30,
-   156
-  ],
-  [
-   30,
    159
   ],
   [
@@ -18744,14 +17920,6 @@
   [
    30,
    162
-  ],
-  [
-   30,
-   263
-  ],
-  [
-   30,
-   264
   ],
   [
    30,
@@ -18772,10 +17940,6 @@
   [
    30,
    290
-  ],
-  [
-   30,
-   633
   ],
   [
    30,
@@ -18900,19 +18064,11 @@
   ],
   [
    32,
-   31
-  ],
-  [
-   32,
    142
   ],
   [
    32,
    154
-  ],
-  [
-   32,
-   264
   ],
   [
    32,
@@ -18964,15 +18120,7 @@
   ],
   [
    34,
-   633
-  ],
-  [
-   34,
    776
-  ],
-  [
-   35,
-   42
   ],
   [
    36,
@@ -18984,24 +18132,12 @@
   ],
   [
    36,
-   42
-  ],
-  [
-   36,
-   43
-  ],
-  [
-   36,
    44
   ],
   [
    36,
    89,
    "x-intercepts"
-  ],
-  [
-   36,
-   263
   ],
   [
    36,
@@ -19058,10 +18194,6 @@
   ],
   [
    38,
-   42
-  ],
-  [
-   38,
    262
   ],
   [
@@ -19090,10 +18222,6 @@
   ],
   [
    39,
-   42
-  ],
-  [
-   39,
    637
   ],
   [
@@ -19107,10 +18235,6 @@
   [
    39,
    917
-  ],
-  [
-   40,
-   42
   ],
   [
    40,
@@ -19135,11 +18259,6 @@
   [
    43,
    45
-  ],
-  [
-   43,
-   53,
-   "standard-form-graph"
   ],
   [
    43,
@@ -19195,10 +18314,6 @@
   ],
   [
    46,
-   53
-  ],
-  [
-   46,
    80
   ],
   [
@@ -19216,14 +18331,6 @@
   [
    46,
    919
-  ],
-  [
-   47,
-   35
-  ],
-  [
-   47,
-   46
   ],
   [
    47,
@@ -19256,27 +18363,7 @@
   ],
   [
    49,
-   51
-  ],
-  [
-   49,
-   52
-  ],
-  [
-   49,
-   96
-  ],
-  [
-   49,
-   100
-  ],
-  [
-   49,
    103
-  ],
-  [
-   49,
-   105
   ],
   [
    49,
@@ -19382,10 +18469,6 @@
   ],
   [
    53,
-   153
-  ],
-  [
-   53,
    155
   ],
   [
@@ -19399,14 +18482,6 @@
   [
    53,
    224
-  ],
-  [
-   53,
-   225
-  ],
-  [
-   53,
-   226
   ],
   [
    53,
@@ -19435,15 +18510,6 @@
   [
    54,
    110
-  ],
-  [
-   55,
-   35
-  ],
-  [
-   55,
-   53,
-   "standard-form-graph"
   ],
   [
    55,
@@ -19479,10 +18545,6 @@
   ],
   [
    57,
-   53
-  ],
-  [
-   57,
    54
   ],
   [
@@ -19501,14 +18563,6 @@
    57,
    101,
    "finish-equation"
-  ],
-  [
-   57,
-   104
-  ],
-  [
-   57,
-   137
   ],
   [
    57,
@@ -19794,19 +18848,6 @@
    93
   ],
   [
-   95,
-   225
-  ],
-  [
-   95,
-   437
-  ],
-  [
-   96,
-   127,
-   "predict-from-two-points"
-  ],
-  [
    97,
    99
   ],
@@ -19869,10 +18910,6 @@
   ],
   [
    100,
-   480
-  ],
-  [
-   100,
    515
   ],
   [
@@ -19898,10 +18935,6 @@
   [
    104,
    103
-  ],
-  [
-   104,
-   105
   ],
   [
    104,
@@ -19937,10 +18970,6 @@
    105,
    108,
    "find-p"
-  ],
-  [
-   105,
-   129
   ],
   [
    105,
@@ -20087,10 +19116,6 @@
   ],
   [
    127,
-   138
-  ],
-  [
-   127,
    145
   ],
   [
@@ -20101,11 +19126,6 @@
    129,
    124,
    "line-equation"
-  ],
-  [
-   129,
-   127,
-   "predict-from-two-points"
   ],
   [
    129,
@@ -20242,23 +19262,11 @@
   ],
   [
    149,
-   151
-  ],
-  [
-   149,
    152
   ],
   [
    149,
-   153
-  ],
-  [
-   149,
    154
-  ],
-  [
-   149,
-   156
   ],
   [
    149,
@@ -20378,10 +19386,6 @@
   ],
   [
    165,
-   170
-  ],
-  [
-   165,
    195
   ],
   [
@@ -20410,10 +19414,6 @@
   ],
   [
    168,
-   187
-  ],
-  [
-   168,
    190
   ],
   [
@@ -20438,10 +19438,6 @@
   ],
   [
    170,
-   187
-  ],
-  [
-   170,
    191
   ],
   [
@@ -20457,14 +19453,6 @@
    220
   ],
   [
-   172,
-   182
-  ],
-  [
-   172,
-   186
-  ],
-  [
    174,
    167
   ],
@@ -20474,15 +19462,7 @@
   ],
   [
    174,
-   172
-  ],
-  [
-   174,
    197
-  ],
-  [
-   174,
-   634
   ],
   [
    174,
@@ -20503,10 +19483,6 @@
   [
    175,
    173
-  ],
-  [
-   175,
-   186
   ],
   [
    175,
@@ -20542,19 +19518,11 @@
   ],
   [
    176,
-   186
-  ],
-  [
-   176,
    197
   ],
   [
    176,
    221
-  ],
-  [
-   177,
-   178
   ],
   [
    178,
@@ -20567,10 +19535,6 @@
   [
    178,
    185
-  ],
-  [
-   178,
-   187
   ],
   [
    178,
@@ -20633,28 +19597,12 @@
    184
   ],
   [
-   181,
-   187
-  ],
-  [
-   182,
-   187
-  ],
-  [
    186,
    171
   ],
   [
    186,
    180
-  ],
-  [
-   186,
-   181
-  ],
-  [
-   186,
-   187
   ],
   [
    186,
@@ -21036,10 +19984,6 @@
   ],
   [
    225,
-   233
-  ],
-  [
-   225,
    254
   ],
   [
@@ -21063,10 +20007,6 @@
   [
    226,
    231
-  ],
-  [
-   226,
-   233
   ],
   [
    227,
@@ -21093,11 +20033,6 @@
   [
    230,
    652
-  ],
-  [
-   233,
-   280,
-   "find-time"
   ],
   [
    233,
@@ -21465,10 +20400,6 @@
   ],
   [
    263,
-   284
-  ],
-  [
-   263,
    684
   ],
   [
@@ -21482,11 +20413,6 @@
   [
    264,
    278
-  ],
-  [
-   264,
-   280,
-   "find-time"
   ],
   [
    264,
@@ -21653,10 +20579,6 @@
   [
    284,
    279
-  ],
-  [
-   284,
-   280
   ],
   [
    284,
@@ -22850,10 +21772,6 @@
   ],
   [
    433,
-   591
-  ],
-  [
-   433,
    889,
    "radius"
   ],
@@ -22901,10 +21819,6 @@
   [
    437,
    590
-  ],
-  [
-   437,
-   591
   ],
   [
    437,
@@ -23089,14 +22003,6 @@
   ],
   [
    444,
-   445
-  ],
-  [
-   444,
-   480
-  ],
-  [
-   444,
    486
   ],
   [
@@ -23106,10 +22012,6 @@
   [
    445,
    493
-  ],
-  [
-   445,
-   495
   ],
   [
    446,
@@ -23781,10 +22683,6 @@
   ],
   [
    563,
-   568
-  ],
-  [
-   563,
    581
   ],
   [
@@ -23811,10 +22709,6 @@
   [
    567,
    566
-  ],
-  [
-   567,
-   568
   ],
   [
    567,
@@ -23935,10 +22829,6 @@
   [
    577,
    581
-  ],
-  [
-   577,
-   591
   ],
   [
    577,
@@ -24214,10 +23104,6 @@
   ],
   [
    634,
-   633
-  ],
-  [
-   634,
    725
   ],
   [
@@ -24263,10 +23149,6 @@
   [
    634,
    942
-  ],
-  [
-   635,
-   636
   ],
   [
    635,
@@ -24648,10 +23530,6 @@
   [
    671,
    961
-  ],
-  [
-   672,
-   263
   ],
   [
    672,
@@ -25958,10 +24836,6 @@
   [
    800,
    804
-  ],
-  [
-   802,
-   567
   ],
   [
    802,
@@ -27379,6 +26253,584 @@
   [
    995,
    828
+  ],
+  [
+   0,
+   2
+  ],
+  [
+   1,
+   3
+  ],
+  [
+   0,
+   6
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   2,
+   8
+  ],
+  [
+   3,
+   13
+  ],
+  [
+   2,
+   14
+  ],
+  [
+   17,
+   16
+  ],
+  [
+   7,
+   16
+  ],
+  [
+   14,
+   17
+  ],
+  [
+   2,
+   17
+  ],
+  [
+   17,
+   19
+  ],
+  [
+   7,
+   19
+  ],
+  [
+   19,
+   23
+  ],
+  [
+   2,
+   23
+  ],
+  [
+   17,
+   24
+  ],
+  [
+   19,
+   24
+  ],
+  [
+   2,
+   25
+  ],
+  [
+   14,
+   25,
+   "solve-formula"
+  ],
+  [
+   24,
+   25,
+   "solve-formula"
+  ],
+  [
+   27,
+   28
+  ],
+  [
+   2,
+   28
+  ],
+  [
+   30,
+   29
+  ],
+  [
+   7,
+   29
+  ],
+  [
+   2,
+   30
+  ],
+  [
+   29,
+   31
+  ],
+  [
+   30,
+   31
+  ],
+  [
+   32,
+   31
+  ],
+  [
+   30,
+   32
+  ],
+  [
+   27,
+   34
+  ],
+  [
+   30,
+   34
+  ],
+  [
+   0,
+   35
+  ],
+  [
+   7,
+   35
+  ],
+  [
+   26,
+   35
+  ],
+  [
+   26,
+   36
+  ],
+  [
+   26,
+   38
+  ],
+  [
+   30,
+   38
+  ],
+  [
+   26,
+   39
+  ],
+  [
+   30,
+   39
+  ],
+  [
+   26,
+   40
+  ],
+  [
+   36,
+   42
+  ],
+  [
+   39,
+   42
+  ],
+  [
+   40,
+   42
+  ],
+  [
+   38,
+   42
+  ],
+  [
+   35,
+   42
+  ],
+  [
+   2,
+   43
+  ],
+  [
+   17,
+   43
+  ],
+  [
+   36,
+   43
+  ],
+  [
+   27,
+   43
+  ],
+  [
+   26,
+   46
+  ],
+  [
+   47,
+   46
+  ],
+  [
+   0,
+   47
+  ],
+  [
+   2,
+   49
+  ],
+  [
+   49,
+   51
+  ],
+  [
+   11,
+   51
+  ],
+  [
+   49,
+   52
+  ],
+  [
+   17,
+   52,
+   "solve-slope-equation"
+  ],
+  [
+   23,
+   52,
+   "solve-slope-equation"
+  ],
+  [
+   46,
+   53
+  ],
+  [
+   57,
+   53
+  ],
+  [
+   55,
+   53,
+   "standard-form-graph"
+  ],
+  [
+   43,
+   53,
+   "standard-form-graph"
+  ],
+  [
+   24,
+   55
+  ],
+  [
+   29,
+   62
+  ],
+  [
+   2,
+   95
+  ],
+  [
+   49,
+   96
+  ],
+  [
+   52,
+   96
+  ],
+  [
+   49,
+   100
+  ],
+  [
+   2,
+   104
+  ],
+  [
+   14,
+   104
+  ],
+  [
+   57,
+   104
+  ],
+  [
+   49,
+   105
+  ],
+  [
+   104,
+   105
+  ],
+  [
+   2,
+   114
+  ],
+  [
+   127,
+   125
+  ],
+  [
+   2,
+   127
+  ],
+  [
+   105,
+   129
+  ],
+  [
+   57,
+   137
+  ],
+  [
+   127,
+   138
+  ],
+  [
+   149,
+   151
+  ],
+  [
+   24,
+   151
+  ],
+  [
+   7,
+   151
+  ],
+  [
+   149,
+   153
+  ],
+  [
+   53,
+   153
+  ],
+  [
+   27,
+   156
+  ],
+  [
+   30,
+   156
+  ],
+  [
+   149,
+   156
+  ],
+  [
+   2,
+   165
+  ],
+  [
+   165,
+   170
+  ],
+  [
+   7,
+   172
+  ],
+  [
+   174,
+   172
+  ],
+  [
+   14,
+   174
+  ],
+  [
+   14,
+   175
+  ],
+  [
+   14,
+   176
+  ],
+  [
+   3,
+   177
+  ],
+  [
+   13,
+   178
+  ],
+  [
+   177,
+   178
+  ],
+  [
+   7,
+   181
+  ],
+  [
+   186,
+   181
+  ],
+  [
+   7,
+   182
+  ],
+  [
+   172,
+   182
+  ],
+  [
+   7,
+   186
+  ],
+  [
+   172,
+   186
+  ],
+  [
+   175,
+   186
+  ],
+  [
+   176,
+   186
+  ],
+  [
+   181,
+   187
+  ],
+  [
+   186,
+   187
+  ],
+  [
+   53,
+   225
+  ],
+  [
+   95,
+   225
+  ],
+  [
+   53,
+   226
+  ],
+  [
+   225,
+   233
+  ],
+  [
+   30,
+   263
+  ],
+  [
+   36,
+   263
+  ],
+  [
+   30,
+   264
+  ],
+  [
+   32,
+   264
+  ],
+  [
+   264,
+   280
+  ],
+  [
+   263,
+   284
+  ],
+  [
+   259,
+   284
+  ],
+  [
+   22,
+   284
+  ],
+  [
+   2,
+   433
+  ],
+  [
+   2,
+   437
+  ],
+  [
+   444,
+   445
+  ],
+  [
+   100,
+   480
+  ],
+  [
+   444,
+   480
+  ],
+  [
+   444,
+   495
+  ],
+  [
+   2,
+   563
+  ],
+  [
+   14,
+   563
+  ],
+  [
+   14,
+   567
+  ],
+  [
+   563,
+   568
+  ],
+  [
+   567,
+   568
+  ],
+  [
+   19,
+   577
+  ],
+  [
+   433,
+   591
+  ],
+  [
+   437,
+   591
+  ],
+  [
+   577,
+   591
+  ],
+  [
+   634,
+   633
+  ],
+  [
+   34,
+   633
+  ],
+  [
+   17,
+   633
+  ],
+  [
+   27,
+   634
+  ],
+  [
+   30,
+   634
+  ],
+  [
+   174,
+   634
+  ],
+  [
+   27,
+   635
+  ],
+  [
+   635,
+   636
+  ],
+  [
+   30,
+   636
   ]
  ],
  "merged": {
