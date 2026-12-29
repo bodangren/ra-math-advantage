@@ -1,6 +1,7 @@
 "use client";
 
 import { outcomeText } from "@/lib/practice/outcome";
+import { phaseAllowsHelp } from "@/lib/progress/published-curriculum";
 import { studentSkillsPath } from "@/lib/student/navigation";
 import { useState, useEffect, useLayoutEffect, useCallback, useMemo, useRef } from "react";
 import { LessonPageLayout, type PhaseNavItem } from "@/components/textbook/LessonPageLayout";
@@ -505,6 +506,17 @@ export function LessonRenderer({
     [activePhaseNumber, confirmLeave, hasPendingPractice, pendingPractice],
   );
 
+  const worked =
+    activePhase?.exampleNumber !== undefined &&
+    (activePhase.phaseType === "guided_practice" ||
+      activePhase.phaseType === "independent_practice") &&
+    phases.find(
+      (phase) =>
+        phase.phaseType === "worked_example" &&
+        phase.exampleNumber === activePhase.exampleNumber &&
+        phase.status !== "locked",
+    );
+
   const markActivityComplete = useCallback((activityId: string) => {
     setCompletedActivities((previous) =>
       previous.has(activityId) ? previous : new Set([...previous, activityId]),
@@ -873,7 +885,10 @@ export function LessonRenderer({
           lessonHelpAvailable &&
           !showTeacherPreviewBadge &&
           mode === "practice" &&
-          activePhase && <LessonChatbot lessonId={lessonId} phaseNumber={activePhase.phaseNumber} />
+          activePhase &&
+          phaseAllowsHelp(activePhase.phaseType) && (
+            <LessonChatbot lessonId={lessonId} phaseNumber={activePhase.phaseNumber} />
+          )
         }
         onPhaseSelect={openPhase}
       >
@@ -907,6 +922,7 @@ export function LessonRenderer({
           {activePhase && activePhase.status !== "locked" && !waitingForSave && (
             <PhaseRenderer
               phaseType={activePhase.phaseType}
+              onOpenExample={worked ? () => openPhase(worked.phaseNumber, true) : undefined}
               sections={activePhase.sections.flatMap<PhaseSection>((section) => {
                 if (section.sectionType !== "activity") return [section];
                 const { content } = section;

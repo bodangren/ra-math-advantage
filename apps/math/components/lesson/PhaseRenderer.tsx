@@ -150,6 +150,7 @@ export interface PhaseRendererProps {
   ) => LessonActivitySubmitResult | Promise<LessonActivitySubmitResult>;
   onActivityComplete?: (activityId: string) => void;
   onActivityRestore?: (activityId: string) => void;
+  onOpenExample?: () => void;
   quizSubmission?: ReturnType<typeof useLesson16Submission>;
   quadraticFormulaAttempt?: QuadraticFormulaAttemptView;
 }
@@ -171,6 +172,7 @@ export function PhaseRenderer({
   onActivitySubmit,
   onActivityComplete,
   onActivityRestore,
+  onOpenExample,
   quizSubmission,
   quadraticFormulaAttempt,
 }: PhaseRendererProps) {
@@ -196,6 +198,7 @@ export function PhaseRenderer({
           onActivitySubmit={onActivitySubmit}
           onActivityComplete={onActivityComplete}
           onActivityRestore={onActivityRestore}
+          onOpenExample={onOpenExample}
           quizSubmission={quizSubmission}
           quadraticFormulaAttempt={quadraticFormulaAttempt}
         />
@@ -253,6 +256,7 @@ function SectionBlock({
   onActivitySubmit,
   onActivityComplete,
   onActivityRestore,
+  onOpenExample,
   quizSubmission,
   quadraticFormulaAttempt,
 }: {
@@ -267,6 +271,7 @@ function SectionBlock({
   ) => LessonActivitySubmitResult | Promise<LessonActivitySubmitResult>;
   onActivityComplete?: (activityId: string) => void;
   onActivityRestore?: (activityId: string) => void;
+  onOpenExample?: () => void;
   quizSubmission?: ReturnType<typeof useLesson16Submission>;
   quadraticFormulaAttempt?: QuadraticFormulaAttemptView;
 }) {
@@ -441,7 +446,13 @@ function SectionBlock({
         <ActivityRenderer
           componentKey={section.content.componentKey}
           activityId={activityId}
-          activityProps={section.content.activityProps}
+          activityProps={
+            onOpenExample &&
+            section.optionalExample === undefined &&
+            section.content.componentKey === "lesson-1-1-practice"
+              ? { ...props, onOpenExample }
+              : props
+          }
           lessonId={lessonId}
           phaseNumber={phaseNumber}
           mode={

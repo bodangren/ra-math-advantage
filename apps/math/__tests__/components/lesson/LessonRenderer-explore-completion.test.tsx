@@ -1,6 +1,8 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { LessonRenderer, type LessonPhase } from "@/components/lesson/LessonRenderer";
+import { lesson21Examples } from "@/curriculum/im3/lesson-2-1-revised";
+import { publicLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
 import { completePhaseRequest, skipPhaseRequest } from "@/lib/phase-completion/client";
 
 vi.mock("@/components/student/LessonChatbot", () => ({ LessonChatbot: () => null }));
@@ -59,6 +61,100 @@ function lesson(phases: LessonPhase[]) {
     />
   );
 }
+
+it.each(["guided", "independent"] as const)(
+  "opens the matching example from a saved %s mistake and restores the answer on return",
+  async (mode) => {
+    const example = lesson21Examples[0];
+    const worked: LessonPhase = {
+      phaseId: "worked",
+      phaseNumber: 1,
+      phaseType: "worked_example",
+      exampleNumber: example.number,
+      title: "Worked Example 1",
+      sections: [
+        {
+          id: "method",
+          sequenceOrder: 1,
+          sectionType: "text",
+          content: { markdown: example.worked },
+        },
+      ],
+      status: "completed",
+      completed: true,
+    };
+    const practice: LessonPhase = {
+      ...worked,
+      phaseId: mode,
+      title: mode === "guided" ? "Guided Example 1" : "Independent Example 1",
+      phaseNumber: 2,
+      phaseType: mode === "guided" ? "guided_practice" : "independent_practice",
+      status: "current",
+      completed: false,
+      sections: [
+        {
+          id: "power",
+          sequenceOrder: 1,
+          sectionType: "activity",
+          content: {
+            activityId: mode,
+            componentKey: "lesson-1-1-practice",
+            activityProps: publicLesson11Practice(example[mode]),
+          },
+        },
+      ],
+    };
+    const load = vi.spyOn(globalThis, "fetch").mockImplementation(async () =>
+      Response.json({
+        receipt: {
+          answers: { degree: "7" },
+          parts: [{ partId: "degree", isCorrect: false }],
+          score: 0,
+          maxScore: 1,
+        },
+      }),
+    );
+    try {
+      const { rerender } = render(lesson([worked, practice]));
+      const action = { name: "See the matching worked example" };
+      await screen.findByRole("button", { name: "Correct my answers" }, { timeout: 4000 });
+      expect(screen.queryByRole("button", action)).toBeVisible();
+      fireEvent.click(screen.getByRole("button", action));
+      expect(document.getElementById("lesson-work")).toHaveFocus();
+      expect(screen.getByRole("button", { name: /^Phase 1:/ })).toHaveAttribute(
+        "aria-current",
+        "step",
+      );
+      fireEvent.click(screen.getByRole("button", { name: /^Phase 2:/ }));
+      expect(await screen.findByDisplayValue("7")).toBeVisible();
+      expect(load.mock.calls).toEqual(Array(2).fill(["/api/activities/submit?activityId=" + mode]));
+      rerender(lesson([{ ...worked, exampleNumber: 2 }, practice]));
+      expect(screen.queryByRole("button", action)).toBeNull();
+      rerender(lesson([{ ...worked, status: "locked", completed: false }, practice]));
+      expect(screen.queryByRole("button", action)).toBeNull();
+      if (mode === "independent") {
+        // The optional question numbered 7 shares a phase with Example 1.
+        rerender(
+          lesson([
+            worked,
+            {
+              ...practice,
+              sections: practice.sections.map((section) => ({
+                ...section,
+                optionalExample: 7,
+                openExample: true,
+              })),
+            },
+          ]),
+        );
+        await screen.findByRole("button", { name: "Correct my answers" });
+        expect(screen.queryByRole("button", action)).toBeNull();
+      }
+    } finally {
+      load.mockRestore();
+    }
+  },
+);
 
 describe("Explore phase progress", () => {
   beforeEach(() => {
