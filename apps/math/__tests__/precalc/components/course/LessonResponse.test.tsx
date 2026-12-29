@@ -4,16 +4,27 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LessonDraftOwner, LessonResponse } from "@/components/precalc/course/LessonResponse";
 import { POST } from "@/app/api/precalc/course/response/route";
 
-const mocks = vi.hoisted(() => ({ mutate: vi.fn(), refresh: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+  mutate: vi.fn(),
+  refresh: vi.fn(),
+  claims: vi.fn(async () => ({ sub: "student" })),
+  access: vi.fn(async () => [{ courseKey: "precalc", status: "active" }]),
+}));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: mocks.refresh }) }));
 vi.mock("@/lib/auth/server", () => ({
-  requireStudentRequestClaims: async () => ({ sub: "student" }),
+  requireStudentRequestClaims: mocks.claims,
 }));
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalMutation: mocks.mutate,
-  fetchInternalQuery: async () => [{ courseKey: "precalc", status: "active" }],
+  fetchInternalQuery: mocks.access,
   internal: { auth: { listCourseAccess: "access" }, precalc: { course: { saveResponse: "save" } } },
 }));
+const draft = (learnerId = "student") => (
+  <LessonDraftOwner learnerId={learnerId}>
+    <LessonResponse phaseId="phase" />
+  </LessonDraftOwner>
+);
+beforeEach(() => localStorage.clear());
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.clearAllMocks();
@@ -26,7 +37,7 @@ it.each([null, "saved-id"])(
     vi.stubGlobal("fetch", async (url: string, init: RequestInit) =>
       POST(new Request(new URL(url, "http://localhost"), init)),
     );
-    render(<LessonResponse phaseId="phase" />);
+    render(draft());
     const field = screen.getByRole("textbox");
     fireEvent.change(field, { target: { value: "My solution" } });
     fireEvent.click(screen.getByRole("button", { name: "Submit response" }));
@@ -55,7 +66,7 @@ it.each(["My solution", "Revised solution"])(
       }
       return result;
     });
-    render(<LessonResponse phaseId="phase" />);
+    render(draft());
     const input = screen.getByRole("textbox");
     const submit = (value: string) => {
       fireEvent.change(input, { target: { value } });
@@ -76,12 +87,26 @@ it.each(["My solution", "Revised solution"])(
   },
 );
 
+it("rejects written work when the page does not identify the student", async () => {
+  const response = await POST(
+    new Request("http://localhost/api/precalc/course/response", {
+      method: "POST",
+      body: JSON.stringify({ phaseId: "phase", response: "My solution" }),
+    }),
+  );
+  expect(response.status).toBe(401);
+  expect(mocks.mutate).not.toHaveBeenCalled();
+});
+
 it("rejects invalid retry keys and keeps legacy unkeyed requests separate", async () => {
   const request = (key?: string) =>
     POST(
       new Request("http://localhost/api/precalc/course/response", {
         method: "POST",
-        headers: key === undefined ? {} : { "Idempotency-Key": key },
+        headers: {
+          "x-lesson-user": "student",
+          ...(key !== undefined && { "Idempotency-Key": key }),
+        },
         body: JSON.stringify({ phaseId: "phase", response: "My solution" }),
       }),
     );
@@ -103,7 +128,7 @@ it("distinguishes conflicting work from an obsolete edition and retains the draf
     expect(result.status).toBe(409);
     return result;
   });
-  render(<LessonResponse phaseId="phase" />);
+  render(draft());
   const field = screen.getByRole("textbox");
   fireEvent.change(field, { target: { value: "My solution" } });
   fireEvent.click(screen.getByRole("button", { name: "Submit response" }));
@@ -118,7 +143,7 @@ it("retains the same key after an incomplete receipt when randomUUID is unavaila
   vi.stubGlobal("fetch", async (url: string, init: RequestInit) =>
     POST(new Request(new URL(url, "http://localhost"), init)),
   );
-  render(<LessonResponse phaseId="phase" />);
+  render(draft());
   const field = screen.getByRole("textbox");
   const submit = screen.getByRole("button", { name: "Submit response" });
   fireEvent.change(field, { target: { value: "My answer" } });
@@ -131,12 +156,6 @@ it("retains the same key after an incomplete receipt when randomUUID is unavaila
 });
 
 describe("draft on this device", () => {
-  beforeEach(() => localStorage.clear());
-  const draft = (learnerId: string) => (
-    <LessonDraftOwner learnerId={learnerId}>
-      <LessonResponse phaseId="phase" />
-    </LessonDraftOwner>
-  );
   const leave = () => {
     const event = new Event("beforeunload", { cancelable: true });
     window.dispatchEvent(event);
@@ -161,6 +180,62 @@ describe("draft on this device", () => {
     expect(localStorage).toHaveLength(0);
   });
 
+  it("keeps the AP 3.8 draft for its owner after another student signs in", async () => {
+    mocks.mutate.mockResolvedValue("saved-id");
+    vi.stubGlobal("fetch", async (url: string, init: RequestInit) =>
+      POST(new Request(new URL(url, "http://localhost"), init)),
+    );
+    const page = render(draft());
+    const answer = "The vertical ray has undefined slope.";
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: answer } });
+    mocks.claims.mockResolvedValueOnce({ sub: "classmate" });
+    fireEvent.click(screen.getByRole("button", { name: "Submit response" }));
+    await screen.findByText(/sign in.*same account/i);
+    expect(mocks.mutate).not.toHaveBeenCalled();
+    expect(mocks.refresh).not.toHaveBeenCalled();
+    expect(screen.getByRole("textbox")).toHaveValue(answer);
+    page.unmount();
+
+    render(draft());
+    expect(screen.getByRole("textbox")).toHaveValue(answer);
+    fireEvent.click(screen.getByRole("button", { name: "Submit response" }));
+    await screen.findByText(/saved for teacher review/i);
+    expect(mocks.mutate).toHaveBeenCalledOnce();
+    expect(mocks.mutate).toHaveBeenCalledWith(
+      "save",
+      expect.objectContaining({ learnerId: "student", response: answer }),
+    );
+    expect(localStorage).toHaveLength(0);
+  });
+
+  it("explains missing AP access and keeps the same draft and key for its owner", async () => {
+    mocks.mutate.mockResolvedValue("saved-id");
+    const keys: (string | null)[] = [];
+    vi.stubGlobal("fetch", async (url: string, init: RequestInit) => {
+      const request = new Request(new URL(url, "http://localhost"), init);
+      keys.push(request.headers.get("Idempotency-Key"));
+      return POST(request);
+    });
+    render(draft());
+    const field = screen.getByRole("textbox");
+    const submit = screen.getByRole("button", { name: "Submit response" });
+    fireEvent.change(field, { target: { value: "My work" } });
+    mocks.claims.mockResolvedValueOnce({ sub: "classmate" });
+    mocks.access.mockResolvedValueOnce([]);
+    fireEvent.click(submit);
+    await screen.findByText(/active AP Precalculus enrollment/i);
+    expect(screen.getByRole("status")).toHaveTextContent(/sign in.*same account/i);
+    expect(mocks.mutate).not.toHaveBeenCalled();
+    expect(mocks.refresh).not.toHaveBeenCalled();
+    expect(field).toHaveValue("My work");
+    fireEvent.click(submit);
+    await screen.findByText(/saved for teacher review/i);
+    expect(keys[0]).toBeTruthy();
+    expect(keys).toEqual([keys[0], keys[0]]);
+    expect(mocks.mutate).toHaveBeenCalledOnce();
+    expect(localStorage).toHaveLength(0);
+  });
+
   it("keeps the submission key with the draft and removes both after a confirmed save", async () => {
     mocks.mutate.mockResolvedValue("saved-id");
     let lost = true;
@@ -172,13 +247,13 @@ describe("draft on this device", () => {
       }
       return result;
     });
-    const first = render(draft("student-a"));
+    const first = render(draft());
     fireEvent.change(screen.getByRole("textbox"), { target: { value: "My work" } });
     fireEvent.click(screen.getByRole("button", { name: "Submit response" }));
     await screen.findByText(/try again/i);
     first.unmount();
 
-    render(draft("student-a"));
+    render(draft());
     const button = screen.getByRole("button", { name: "Submit response" });
     button.focus();
     fireEvent.click(button);

@@ -138,6 +138,34 @@ it.each([
   15000,
 );
 
+it("keeps written work and feedback available for review after AP enrollment ends", async () => {
+  const { db, rows, learnerId } = await published(seedLesson1_8);
+  const phaseId = rows.phase_versions.find((p) => p.phaseNumber === 6)!._id;
+  await db.insert("lesson_responses", {
+    learnerId,
+    phaseId,
+    response: "Only 2",
+    feedback: "Check the denominator.",
+  });
+  access.mockResolvedValueOnce({
+    claims: { sub: learnerId },
+    courseKey: "precalc",
+    completed: true,
+  });
+  const page = await StudentLessonPage({
+    params: Promise.resolve({ course: "precalc", lessonSlug: "1.8" }),
+    searchParams: Promise.resolve({}),
+  });
+  render(await Lesson(page.props.children.props));
+  expect(screen.queryByLabelText("Your work and explanation")).toBeNull();
+  expect(screen.queryByRole("button", { name: "Submit response" })).toBeNull();
+  expect(screen.getByText(/you completed this course/i)).toBeVisible();
+  fireEvent.click(screen.getByText("Your submitted work (1)"));
+  expect(screen.getByText("Only 2")).toBeVisible();
+  expect(screen.getByText("Check the denominator.")).toBeVisible();
+  selfCheck("Rational zeros self-check");
+});
+
 it("practices the recommended restriction and returns to rational zeros without writing a grade", async () => {
   const { db, rows, learnerId, open } = await published(seedLesson1_8);
   const phaseId = rows.phase_versions.find((p) => p.phaseNumber === 6)!._id;
