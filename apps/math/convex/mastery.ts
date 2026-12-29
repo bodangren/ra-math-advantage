@@ -15,7 +15,9 @@ import { lessonResults } from "../lib/mastery/lesson-evidence";
 import { nextSkill } from "../lib/mastery/next";
 import {
   isDifficult,
+  freshResults,
   objectiveState,
+  RESULTS_FOR_EACH_SKILL,
   skillMemory,
   skillState,
   type Result,
@@ -147,7 +149,8 @@ async function nextFor(ctx: QueryCtx, studentId: Id<"profiles">, courseKey: stri
   const today = todayRows.length;
   // Ordinary class questions stop when each objective of the skill is proven. Reviews continue.
   const objectives = reportsFor(courseKey, lessons, results, now);
-  const open = new Set(objectives.filter((o) => !PROVEN.has(o.state)).flatMap((o) => o.skillIds));
+  const unproven = objectives.filter((o) => !PROVEN.has(o.state));
+  const open = new Set(unproven.flatMap((o) => o.skillIds));
   const measured = new Set(objectives.flatMap((o) => o.skillIds));
   // An objective can also need a skill of an earlier lesson. The skills that prove an objective
   // of these lessons come first.
@@ -160,11 +163,27 @@ async function nextFor(ctx: QueryCtx, studentId: Id<"profiles">, courseKey: stri
     ]),
   ];
   const answered = Map.groupBy(results, (result) => result.skillId);
-  const needed = new Set(
-    targets.filter((id) =>
-      measured.has(id) ? open.has(id) : skillState(answered.get(id) ?? []) !== "met",
-    ),
-  );
+  const needed = new Map<string, number>();
+  for (const o of unproven) {
+    const own = o.skillIds.map((id) => freshResults(answered.get(id) ?? []));
+    const missing = own.reduce(
+      (n, list) => n + Math.max(0, RESULTS_FOR_EACH_SKILL - list.length),
+      0,
+    );
+    const left = Math.max(missing, o.needed - o.results);
+    for (const [i, id] of o.skillIds.entries()) {
+      // This skill has its evidence. The objective waits for another skill, possibly of a later lesson.
+      const isComplete =
+        o.state === "not enough evidence" &&
+        o.results >= o.needed &&
+        own[i].length >= RESULTS_FOR_EACH_SKILL &&
+        own[i].at(-1)!.correct;
+      if (!isComplete) needed.set(id, Math.min(needed.get(id) ?? Infinity, left));
+    }
+  }
+  // A skill without an objective needs two correct answers. It comes after the reported skills.
+  for (const id of targets)
+    if (!measured.has(id) && skillState(answered.get(id) ?? []) !== "met") needed.set(id, Infinity);
   const used = new Set(results.map((result) => `${result.skillId} ${result.question}`));
   const newForm = (id: string) => {
     for (let form = 0; form < formsOf(id); form++)
@@ -285,11 +304,18 @@ function reportsFor(
   results: readonly Result[],
   now: number,
 ) {
+  const answered = Map.groupBy(results, (result) => result.skillId);
   return objectivesOf(courseKey)
     .map(({ name, skills, lessons: taught }) => {
       const skillIds = skills.map((skill) => skill.id);
       const measurable = new Set(skillIds.filter(hasQuestions));
-      const report = objectiveState(skillIds, measurable, results, guessFloor(skillIds), now);
+      const report = objectiveState(
+        skillIds,
+        measurable,
+        skillIds.flatMap((id) => answered.get(id) ?? []),
+        guessFloor(skillIds),
+        now,
+      );
       return { name, lessons: taught, skillIds, ...report };
     })
     .filter((o) => PROVEN.has(o.state) || o.lessons.some((lesson) => lessons.includes(lesson)));

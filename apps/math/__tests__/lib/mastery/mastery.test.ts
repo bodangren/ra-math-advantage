@@ -100,7 +100,9 @@ describe("next question", () => {
       get next() {
         return nextSkill({
           targets,
-          needed: new Set(targets),
+          needed: new Map(
+            targets.map((id) => [id, 12 - results.filter((r) => r.skillId === id).length]),
+          ),
           prerequisitesOf: (id) => links[id] ?? [],
           hasNew: (id) => id !== "none" && results.filter((r) => r.skillId === id).length < forms,
           canReview: (id) => id !== "later course",
@@ -145,6 +147,17 @@ describe("next question", () => {
     expect(s.answer(true)).toMatchObject({ skillId: "factoring", reason: "repair" });
     expect(s.answer(true)).toMatchObject({ skillId: "domain", reason: "check" });
     expect(s.next).toMatchObject({ skillId: "rational", reason: "return" });
+  });
+
+  it("starts each class skill, then finishes one objective before the next", () => {
+    const s = student(["a", "b", "c"], {});
+    const asked = [1, 2, 3].flatMap((day) => {
+      s.day(day);
+      return Array.from({ length: 6 }, () => s.next && s.answer(true).skillId);
+    });
+    expect(asked.slice(0, 6)).toEqual(["a", "a", "b", "b", "c", "c"]);
+    const count = (id: string) => asked.filter((skill) => skill === id).length;
+    expect(count("a")).toBeGreaterThan(count("c") + 2);
   });
 
   it("checks one method of a group, not each of them", () => {

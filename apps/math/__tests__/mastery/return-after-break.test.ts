@@ -12,7 +12,7 @@ const courses = [
   {
     course: "im3",
     lesson: "7.4",
-    next: SHARED + "find-excluded-inputs-from-original-denominators",
+    next: SHARED + "find-slant-asymptotes-by-long-division",
   },
   { course: "precalc", lesson: "1.8", next: SHARED + "solve-rational-inequalities-by-sign-chart" },
 ] as const;

@@ -2,10 +2,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { PolynomialGraph, SemiLogGraph, WaveGraph } from "@math-platform/app-shell/components";
 import type { Reason } from "@/lib/mastery/next";
 import type { PublicQuestion } from "@/lib/practice/skill-questions";
-import { SegmentGraph } from "@/components/precalc/course/SegmentGraph";
 import { studentLessonPath } from "@/lib/student/navigation";
 import { AnswerFields, useFormReady } from "./AnswerFields";
 import { Diagram } from "./Im3SkillPractice";
@@ -50,7 +48,7 @@ export function DailyPractice({
   const [result, setResult] = useState<{ correct: boolean[]; hints: string[] }>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const { graph, chart } = question;
+  const { chart } = question;
 
   async function save(work: string[]) {
     if (busy || result) return;
@@ -91,10 +89,6 @@ export function DailyPractice({
       <h2 className="text-xl font-semibold">{question.title}</h2>
       <p className="text-lg leading-relaxed whitespace-pre-line">{question.prompt}</p>
       {chart && <Diagram chart={chart} answers={answers} />}
-      {graph?.wave && <WaveGraph wave={graph.wave} />}
-      {graph?.semiLog && <SemiLogGraph graph={graph.semiLog} />}
-      {graph?.points && <SegmentGraph points={graph.points} />}
-      {graph?.curve && <PolynomialGraph graph={graph.curve} />}
       <AnswerFields
         fields={question.fields}
         answers={answers}
