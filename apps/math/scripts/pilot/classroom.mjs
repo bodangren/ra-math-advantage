@@ -239,7 +239,10 @@ export async function rehearse(env, send) {
         );
       } else if (im3) {
         check(html.includes("Explore"));
-        check((await student.request(skills)).includes(`value="${im3Skill}"`));
+        const practice = await student.request(skills);
+        check(practice.includes(`value="${im3Skill}"`));
+        student.version = Number(practice.match(/data-question-version="(\d+)"/)?.[1]);
+        check(student.version > 0);
       } else {
         const guided = html.match(/<h2>Guided Practice<\/h2>([\s\S]*?)<\/section>/)?.[1];
         student.phaseId = guided?.match(/<textarea\b[^>]*\bid="response-([\w-]+)"/)?.[1];
@@ -263,6 +266,7 @@ export async function rehearse(env, send) {
             attemptId: student.tag,
             id: im3Skill,
             form: 0,
+            version: student.version,
             answers: ["-1", "10", "200"],
           },
           { "x-lesson-user": student.id },

@@ -36,6 +36,7 @@ it("adds three distinct questions for each of the 105 skills without a scored In
       expect(q.prompt, set.id).not.toMatch(/undefined|NaN|Infinity/);
       expect(q.fields.length, set.id).toBeGreaterThan(1);
       const visible = publicProblem(set.id, form)!;
+      expect(visible.version).toBeGreaterThan(0);
       expect(visible).not.toHaveProperty("hint");
       expect(visible.fields.every((field) => !("answer" in field))).toBe(true);
       const responses = q.fields.map(([, value]) => String(value));
@@ -85,9 +86,12 @@ it("validates identities and attempts at the server boundary", async () => {
       }),
     );
   const id = im3SkillSets[0].id;
-  const body = { id, attemptId: "request-1", form: 0, answers: ["-1", "10", "200"] };
+  const version = publicProblem(id, 0)!.version;
+  const body = { id, attemptId: "request-1", form: 0, version, answers: ["-1", "10", "200"] };
   expect((await request(body, {})).status).toBe(401);
   expect((await request(body, { "x-lesson-user": "other" })).status).toBe(401);
+  expect((await request({ ...body, version: undefined })).status).toBe(400);
+  expect((await request({ ...body, version: version + 1 })).status).toBe(409);
   expect(fetchInternalMutation).not.toHaveBeenCalled();
   for (const invalid of [
     { ...body, id: "foreign" },

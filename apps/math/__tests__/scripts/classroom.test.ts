@@ -147,7 +147,7 @@ function classroom(course = "im3", failure = "") {
     if (pathname === "/student/im3/practice/skills") {
       const saved = responses.has(name) && failure !== "missing";
       return new Response(
-        `<select><option value="math.us-hs.skill.build-and-simplify-a-quadratic-profit-model-from-context">1.1</option></select>${saved ? "<h2>Recent practice</h2><details><summary>Build and simplify a quadratic profit model from context · Question <!-- -->1 · 3 of 3 correct</summary><ul><li>a · -1 · Correct</li><li>b · 10 · Correct</li><li>c · 200 · Correct</li></ul></details>" : ""}`,
+        `<select><option value="math.us-hs.skill.build-and-simplify-a-quadratic-profit-model-from-context">1.1</option></select><form data-question-version="17"></form>${saved ? "<h2>Recent practice</h2><details><summary>Build and simplify a quadratic profit model from context · Question <!-- -->1 · 3 of 3 correct</summary><ul><li>a · -1 · Correct</li><li>b · 10 · Correct</li><li>c · 200 · Correct</li></ul></details>" : ""}`,
       );
     }
     if (
@@ -203,6 +203,7 @@ function classroom(course = "im3", failure = "") {
       headers.get("x-lesson-user") === "id" + name &&
       body.id === "math.us-hs.skill.build-and-simplify-a-quadratic-profit-model-from-context" &&
       body.form === 0 &&
+      body.version === 17 &&
       body.attemptId &&
       body.answers.join(",") === "-1,10,200"
     ) {

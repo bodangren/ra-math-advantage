@@ -3,7 +3,7 @@ import { expect, it } from "vitest";
 import type { MutationCtx } from "@/convex/_generated/server";
 import type { Id } from "@/convex/_generated/dataModel";
 import { recordIm3SkillAttempt, recentIm3SkillAttempts } from "@/convex/study";
-import { im3SkillSets } from "@/lib/practice/im3-skills";
+import { im3SkillSets, publicProblem } from "@/lib/practice/im3-skills";
 type Row = Record<string, unknown>;
 const userId = "learner" as Id<"profiles">;
 const input = {
@@ -11,6 +11,7 @@ const input = {
   attemptId: "request-1",
   id: im3SkillSets[0].id,
   form: 0,
+  version: publicProblem(im3SkillSets[0].id, 0)!.version,
   answers: ["-1", "-10", "200"],
 };
 function fixture() {
@@ -53,6 +54,8 @@ it("saves exact attempts once per student and retains each changed response", as
   expect(original?.correct).toEqual([true, false, true]);
   expect(await recordIm3SkillAttempt(ctx, input)).toEqual(original);
   expect(rows).toHaveLength(1);
+  expect(rows[0]).toMatchObject({ form: 0, version: expect.any(Number) });
+  expect(rows[0].version).toBe(input.version);
   const corrected = { ...input, answers: ["-1", "10", "200"] };
   expect(await recordIm3SkillAttempt(ctx, corrected)).toBeNull();
   await recordIm3SkillAttempt(ctx, { ...corrected, attemptId: "request-2" });
@@ -64,6 +67,22 @@ it("saves exact attempts once per student and retains each changed response", as
     { answers: input.answers, correct: [true, false, true] },
   ]);
   expect(recent[0]).not.toHaveProperty("userId");
+});
+it("refuses an old or missing version and keeps earlier answers readable", async () => {
+  const { ctx, rows } = fixture();
+  const { version, ...earlier } = input;
+  rows.push({ ...earlier, correct: [true, false, true], submittedAt: 1 });
+  expect(await recordIm3SkillAttempt(ctx, input)).toBeNull();
+  for (const stale of [undefined, version - 1, version + 1]) {
+    expect(
+      await recordIm3SkillAttempt(ctx, { ...input, version: stale, attemptId: "new" }),
+    ).toBeNull();
+  }
+  expect(rows).toHaveLength(1);
+  expect(rows[0]).not.toHaveProperty("version");
+  expect(await recentIm3SkillAttempts(ctx, { userId })).toMatchObject([
+    { answers: input.answers, correct: [true, false, true], submittedAt: 1 },
+  ]);
 });
 it("refuses unsupported forms, blank or oversized responses and missing identities", async () => {
   const { ctx, rows } = fixture();

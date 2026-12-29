@@ -429,21 +429,22 @@ function Attempt({
     prior ? { correct: prior.correct, hint: undefined } : null,
   );
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState("");
   function change(i: number, value: string) {
     pending.current = null;
     setAnswers(answers.map((old, j) => (i === j ? value : old)));
     setResult(null);
-    setError(false);
+    setError("");
   }
   return (
     <form
+      data-question-version={problem.version}
       className="space-y-5 rounded-xl border bg-card p-4 sm:p-6"
       onSubmit={async (e) => {
         e.preventDefault();
         if (busy) return;
         setBusy(true);
-        setError(false);
+        setError("");
         setResult(null);
         try {
           pending.current ??= crypto.randomUUID();
@@ -454,8 +455,18 @@ function Attempt({
               "Content-Type": "application/json",
               ...(studentId && { "x-lesson-user": studentId }),
             },
-            body: JSON.stringify({ id: set.id, form, answers, attemptId }),
+            body: JSON.stringify({
+              id: set.id,
+              form,
+              version: problem.version,
+              answers,
+              attemptId,
+            }),
           });
+          if (response.status === 409) {
+            setError("The question changed. Reload the page.");
+            return;
+          }
           if (!response.ok) throw new Error("Unable to check answers.");
           const checked = await response.json();
           setResult(checked);
@@ -468,7 +479,7 @@ function Attempt({
             submittedAt: checked.submittedAt,
           });
         } catch {
-          setError(true);
+          setError("We could not check your answers. Check each field and try again.");
         } finally {
           setBusy(false);
         }
@@ -521,9 +532,7 @@ function Attempt({
           Return to question {form + 1}
         </button>
       )}
-      {error && (
-        <p role="alert">We could not check your answers. Check each field and try again.</p>
-      )}
+      {error && <p role="alert">{error}</p>}
     </form>
   );
 }
