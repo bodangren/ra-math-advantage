@@ -114,6 +114,11 @@ it("shows optional help only after a miss and removes the suggestion on correcti
   enter(1, "4");
   check();
   await form.findByText("Correct.");
+  const saved = form.getByRole("status").querySelector("time");
+  expect(saved).toHaveAttribute("datetime", new Date(11).toISOString());
+  expect(saved).toHaveTextContent(
+    new Date(11).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }),
+  );
   expect(form.queryByText(/More help/)).toBeNull();
   expect(send).toHaveBeenCalledTimes(2);
   for (const [, request] of send.mock.calls)
@@ -147,7 +152,13 @@ it.each([
     await open(row);
     const notice = screen.getByRole("complementary", { name: "Practice in another course" });
     expect(notice).toHaveTextContent(title);
-    expect(notice).toHaveTextContent("2026-12-15 09:20 UTC");
+    expect(notice.querySelector("time")).toHaveAttribute(
+      "datetime",
+      new Date(submittedAt).toISOString(),
+    );
+    expect(notice).toHaveTextContent(
+      new Date(submittedAt).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }),
+    );
     expect(notice).toHaveTextContent("Result · " + outcomeText(correct.length - 1, correct.length));
     const link = within(notice).getByRole("link", { name: /in a new tab/ });
     const id = otherPair.replace(">", "-");
