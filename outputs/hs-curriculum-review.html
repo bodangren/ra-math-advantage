@@ -79824,12 +79824,12 @@
           "</h2><p>" +
           {
             lessons:
-              "Check for a skill and Worked example on the same objective. One match does not cover the whole lesson. Open an IM1 or IM2 lesson for a new checkpoint question.",
+              "The <strong>Listed objectives</strong> field shows the original curriculum links. The app can link a lesson to different objectives. For current results, open <strong>Students</strong> in the teacher app. Select a student. Find <strong>Objectives</strong>.</p><p>Check for a skill and Worked example on the same objective. One match does not cover the whole lesson. Open an IM1 or IM2 lesson for a new checkpoint question.",
             skills:
               "These rows include all 1,234 skill placements. A skill can have a different role in each lesson. The review status applies to the skill. Check the status of each prerequisite separately. Each conditional check now has a review decision. Check the method the student used. Only require a step that the full task needs. These checks never block progress. Row 841 supports row 919. Row 942 checks tangent. Check the tangent ratio and vertical rays separately. These other links also give support only. 50 → 737, 682 → 684, 750 → 776, 780 → 900, 868 → 874 and 868 → 877.",
             map: "These areas are local estimates from Appendix A and the NWEA domain list. Check the test version before comparing scores.",
             objectives:
-              "Direct links indicate curriculum scope. Check independent work before awarding credit. To find the 11 objectives with more than one required skill, filter by Verify the combined evidence before credit. Select Check all methods.",
+              "The seven IM2 textbook topic labels name lessons. The app tracks mastery of the school objectives.</p><p>Direct links indicate curriculum scope. Check independent work before awarding credit. To find the 11 objectives with more than one required skill, filter by Verify the combined evidence before credit. Select Check all methods.",
             standards:
               "Search by canonical code. A component supports part of a standard. IM3 direct skill only describes the original skill link. Check the IM3 component rows and the lesson before you award credit. Check other work before you report mastery. Select a course to see its skill links and listed standards. No exact skill means the graph has no matching skill link. Use the independent check to review a core standard.",
           }[id] +
@@ -79875,10 +79875,21 @@
             if (id === "skills" && /^\d+$/.test(q)) return r["Review row"] === q;
             return !q || Object.values(r).join(" ").toLowerCase().includes(q);
           });
+          let count = matches.length + " matches";
+          if (id === "objectives" && c === "IM2") {
+            const labels = matches.filter((row) => row.Framework === "IM2 textbook").length;
+            const objectives = matches.length - labels;
+            count =
+              objectives +
+              (objectives === 1 ? " school objective" : " school objectives") +
+              " · " +
+              labels +
+              (labels === 1 ? " textbook topic label" : " textbook topic labels");
+          }
           $("#list").innerHTML =
             '<p class="small" role="status">' +
-            matches.length +
-            " matches</p>" +
+            count +
+            "</p>" +
             matches
               .slice(0, limit)
               .map((r) => {

@@ -3217,6 +3217,37 @@ test("follow the shared tangent skill from the skill page and the teacher key", 
   assert.match(await page.innerText("#list summary"), /Evaluate tangent/);
 });
 
+test("separate IM2 textbook labels from school objectives and explain the lesson links", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 360, height: 800 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  const open = async (name) => {
+    await page.getByRole("button", { name, exact: true }).click();
+    await page.selectOption("#course", "IM2");
+  };
+  await open("Objectives");
+  const status = page.locator("#list [role=status]").first();
+  assert.equal(await status.innerText(), "123 school objectives · 7 textbook topic labels");
+  await page.selectOption("#filter", "Use as a topic label. Check school objectives separately.");
+  assert.equal(await status.innerText(), "0 school objectives · 7 textbook topic labels");
+  await page.selectOption("#filter", "All categories");
+  await page.fill("#search", "IM2-M01-L05");
+  assert.equal(await status.innerText(), "0 school objectives · 1 textbook topic label");
+  assert.match(await page.locator("#list summary").first().innerText(), /IM2-M01-L05/);
+  await page.fill("#search", "IM2-M10-A4");
+  assert.equal(await status.innerText(), "1 school objective · 0 textbook topic labels");
+  await page.fill("#search", "");
+  await page.selectOption("#course", "IM1");
+  assert.equal(await status.innerText(), "145 matches");
+  await open("Lessons");
+  await page.fill("#search", "IM2.10.2");
+  const intro = await page.locator("section > h2 + p").first().innerText();
+  assert.match(intro, /Listed objectives.*curriculum.*Students.*select a student.*Objectives/i);
+  await page.locator("#list summary").first().click();
+  assert.match(await page.locator("#list").innerText(), /IM2-M10-A3 \| IM2-M10-A5 \| IM2-M10-A6/);
+});
+
 test("match IM2 school objectives to the revised Worked phases without adding skill credit", () => {
   const html = readFileSync(
     new URL("../../../outputs/hs-curriculum-review.html", import.meta.url),
