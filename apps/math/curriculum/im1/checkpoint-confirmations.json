@@ -117,7 +117,7 @@
   },
   "module-5-lesson-4": {
     "prompt": "Each pair gives a price in dollars and the number of tickets sold. The pairs are (5, 86), (7, 78), (9, 78), (11, 61), (13, 65), (15, 54) and (17, 30). Compare sales at each price with sales at the previous price. How many times did sales decrease? Show those changes.",
-    "solution": "Sales decrease from 86 to 78, from 78 to 61, from 65 to 54 and from 54 to 30. The count is 4. Equal sales do not count as a decrease. Check separately whether the student can explain why the data alone cannot prove causation."
+    "solution": "Subtract each previous sales count from the next one. The changes in order are −8, 0, −17, 4, −11, −24 tickets. Count only negative changes. There are 4 decreases. Check separately whether the student can explain why the data alone cannot prove causation."
   },
   "module-5-lesson-5": {
     "prompt": "A regression line predicts y = 40 − 3x. The observation is (7, 25). Find the signed residual. Show the predicted value and your subtraction.",

@@ -31,6 +31,42 @@ function html(text: string) {
   return renderToStaticMarkup(<>{text}</>);
 }
 
+it("asks for the table that the im1 graph criteria require at every stage", () => {
+  const check = im1Checks["F-IF.B.4"];
+  for (const form of ["entry", "return", "confirmation"] as const) {
+    expect(check[form].prompt).toMatch(/\btable\b/i);
+    expect(check[form].solution).toMatch(/\btable\b/i);
+  }
+});
+
+it("limits the im1 tank model to its stated time interval", () => {
+  const { solution } = im1Checks["F-IF.A.2"].return;
+  expect(solution).toContain("V(15) = 0");
+  expect(solution).toMatch(/V\(16\) is (undefined|outside)/);
+});
+
+it("requires distinct lines in both directions of each im1 parallel slope test", () => {
+  const check = im1Checks["G-GPE.B.5"];
+  for (const form of ["entry", "return", "confirmation"] as const) {
+    expect(check[form].solution).toMatch(/\bdistinct\b/i);
+  }
+});
+
+it("counts im1 borrowers once even when they borrow multiple books", () => {
+  const { solution } = im1Checks["S-ID.B.5"].entry;
+  expect(solution).toMatch(/no fiction|without fiction|did not borrow fiction/i);
+  expect(solution).toContain("38/80 of all borrowers");
+});
+
+it("shows every consecutive sales change in the im1 checkpoint key", () => {
+  const { prompt, solution } = im1Confirm["module-5-lesson-4"];
+  const sales = Array.from(prompt.matchAll(/\(\d+, (\d+)\)/g), (pair) => Number(pair[1]));
+  const changes = sales.slice(1).map((value, i) => value - sales[i]);
+  expect(changes).toHaveLength(6);
+  expect(solution).toContain(changes.join(", ").replaceAll("-", "−"));
+  expect(solution).toContain(changes.filter((change) => change < 0).length + " decreases");
+});
+
 for (const [course, items, checks, confirmations] of [
   ["im1", im1, im1Checks, im1Confirm],
   ["im2", im2, im2Checks, im2Confirm],
