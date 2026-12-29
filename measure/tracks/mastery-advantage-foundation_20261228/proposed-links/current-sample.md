@@ -8,11 +8,13 @@ Review one question from each module or unit. Decide if a student needs the name
 Each arrow points from the required skill to the skill under test. Both numbers are positions in the graph's skills list.
 The first position is 0. The form number selects a question. The first form is 0.
 Each example shows a shortened question and the step to check.
-All examples use required links. A student can also use other skills in the same question.
+The first 40 examples use required links. The [last four examples](#choices-of-method) show alternative methods.
 
 Integrated Math 1, 2 and 3 use IM1, IM2 and IM3. AP means AP Precalculus.
 For a correction, give the lesson, the arrow and the step to change.
 The [earlier review](./README.md) records the two solutions, disagreements and proposed merges. Its counts apply to the earlier graph.
+
+## Required skills
 
 | Lesson | Skills | Form | Required skill | Question | Required step |
 | --- | --- | --- | --- | --- | --- |
@@ -56,3 +58,47 @@ The [earlier review](./README.md) records the two solutions, disagreements and p
 | AP 2.13 | 808 → 1184 | 0 | Solve an exponential equation | Solve 4^(x + 1) = 8 using powers of 2. | Write 2^(2x + 2) = 2³. Equate the exponents to get x = 1/2. |
 | AP 3.9 | 913 → 911 | 0 | Find the principal value of an inverse sine | Evaluate arcsin(sin(7π/6)) without a calculator. | The sine is −1/2. The angle in [−π/2, π/2] with this sine is −π/6. |
 | AP 4.6 | 713 → 979 | 0 | Complete the square | Complete the squares to classify 4x² + 9y² − 16x + 18y = 11 and find the center. | Write 4(x − 2)² + 9(y + 1)² = 36. The ellipse has center (2, −1). |
+
+## Choices of method
+
+The graph has 37 groups of alternative methods. Each example below uses form 0.
+Check whether either method is sufficient for the specified step.
+If the student can use one method, the other method must not delay the target.
+The student must still demonstrate the target skill.
+
+### IM1 5.2 · Write a line in standard form
+
+A line passes through (−6, −3) and (0, −5). Write its equation as Ax + By = C.
+
+- **115 → 117**. The slope is −1/3. Use point-slope form to write y + 3 = −(x + 6)/3.
+- **105 → 117**. Read the intercept at (0, −5). Use slope-intercept form to write y = −x/3 − 5.
+
+Both methods give **x + 3y = −15**. Require integer coefficients with no common factor and a positive value for A.
+
+### IM2 2.3 · Find a missing vertex
+
+Parallelogram RSTU has vertices R(0, −1), S(5, −3) and T(6, 1). Find U.
+
+- **483 → 1142**. The translation from S to T is (1, 4). Add that vector to R.
+- **436 → 1142**. The midpoint of RT is (3, 0). Find the other endpoint of the diagonal from S through this midpoint.
+
+Both methods give **U(1, 3)**.
+
+### IM3 6.2 · Solve a logarithmic equation
+
+Solve log₇(x² − 6x + 24) = log₇(5x − 4). Equate the arguments to get x² − 11x + 28 = 0.
+
+- **709 → 1072**. Factor the equation to get (x − 4)(x − 7) = 0.
+- **718 → 1072**. Use the quadratic formula to get x = (11 ± √9)/2.
+
+Both methods give **4 and 7**. Require the student to check both arguments. They equal 16 at x = 4 and 31 at x = 7.
+
+### AP 1.2 · Find a decreasing interval
+
+Let f(x) = x² − 4x + 16 for −3 ≤ x ≤ 6.
+Find the longest closed interval where every subinterval has a negative average rate of change.
+
+- **703 → 923**. Use the axis x = −b/(2a) = 2. The parabola opens upward.
+- **713 → 923**. Complete the square to get f(x) = (x − 2)² + 12.
+
+Both methods locate the minimum at x = 2. Require the full decreasing interval **[−3, 2]**.
