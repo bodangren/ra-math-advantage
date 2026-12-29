@@ -9,7 +9,7 @@ import { transferSkills } from "../precalc/practice/transfer-questions";
 import { currentSkillId, getSkill } from "./graph";
 import type { Result } from "./state";
 
-type Part = { partId: string; isCorrect?: boolean; hintsUsed?: number };
+type Part = { partId: string; isCorrect?: boolean; hintsUsed?: number; revealStepsSeen?: number };
 type Submission = {
   attemptOrdinal?: number;
   score?: number;
@@ -41,7 +41,7 @@ export const lessonSkillId = (name: string) => {
 
 /**
  * What the first answer to the independent work of one lesson proves. A later attempt is a
- * correction of a question that the student saw, and an answer with a hint is not independent.
+ * correction. A hint or revealed step excludes that question from the evidence.
  */
 export function lessonResults(stableActivityId: string | undefined, row: Submission): Result[] {
   const match = format.exec(stableActivityId ?? "");
@@ -79,7 +79,7 @@ export function lessonResults(stableActivityId: string | undefined, row: Submiss
             },
           );
   return answers.flatMap(({ skill, id, correct, parts: own }) =>
-    skill && getSkill(skill) && !own.some((part) => part.hintsUsed)
+    skill && getSkill(skill) && !own.some((part) => part.hintsUsed || part.revealStepsSeen)
       ? [
           {
             skillId: currentSkillId(skill),

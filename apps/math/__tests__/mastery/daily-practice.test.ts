@@ -356,6 +356,36 @@ describe("the work of a lesson", () => {
     },
   );
 
+  it("excludes IM3 6.3 Change of Base when the saved answer records a revealed step", async () => {
+    const { w } = await school("im3", "6.3");
+    const { submissionId } = await w.answer("Ana", "im3", "6.3", 5);
+    expect(Math.max(...(await reported(w, "im3")))).toBeGreaterThan(0);
+    const { submissionData } = await w.ctx.db.get(submissionId);
+    submissionData.parts[0].revealStepsSeen = 1;
+    await w.ctx.db.patch(submissionId, { submissionData });
+    expect(new Set(await reported(w, "im3"))).toEqual(new Set([0]));
+  });
+
+  it("keeps the independent answers when one IM1 1.1 question has a revealed step", () => {
+    const id = "math.im1.lesson.1.1.independent";
+    const parts = ["q1", "q2", "q3"].map((partId) => ({
+      partId,
+      isCorrect: true,
+      revealStepsSeen: partId === "q1" ? 1 : 0,
+    }));
+    const row = {
+      attemptOrdinal: 1,
+      score: 3,
+      maxScore: 3,
+      submittedAt: 5,
+      submissionData: { parts },
+    };
+    expect(lessonResults(id, row).map((result) => result.question)).toEqual([
+      `${id}.q2`,
+      `${id}.q3`,
+    ]);
+  });
+
   it.each(["im1", "im2"] as const)("counts the first answer to a checkpoint of %s", async (key) => {
     const [slug, skill] = Object.entries(checkpointSkills[key]).find((entry) => entry[1])!;
     const row = { attemptOrdinal: 1, score: 1, maxScore: 1, submittedAt: 5 };
@@ -368,6 +398,8 @@ describe("the work of a lesson", () => {
     expect(lessonResults(id, { ...row, attemptOrdinal: 2, submissionData: { parts } })).toEqual([]);
     const helped = [{ ...parts[0], hintsUsed: 1 }];
     expect(lessonResults(id, { ...row, submissionData: { parts: helped } })).toEqual([]);
+    const revealed = [{ ...parts[0], revealStepsSeen: 1 }];
+    expect(lessonResults(id, { ...row, submissionData: { parts: revealed } })).toEqual([]);
   });
 
   it("gives each lesson question a skill that the class has met", () => {
