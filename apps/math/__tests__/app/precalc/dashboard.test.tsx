@@ -484,7 +484,7 @@ it.each([
   async (row, parts) => {
     await open(row, { [row]: [...parts] });
     expect(screen.queryByRole("link", { name: /optional/i })).toBeNull();
-    expect(screen.getByRole("button", { name: "Check my work" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Check answers" })).toBeEnabled();
   },
 );
 
@@ -526,7 +526,7 @@ it("keeps the Topic 3.3 return while offering tangent practice for a new or save
   };
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(saved)));
   try {
-    fireEvent.click(screen.getByRole("button", { name: "Check my work" }));
+    fireEvent.click(screen.getByRole("button", { name: "Check answers" }));
     expect(await screen.findByRole("link", { name: "Try another question" })).toHaveAttribute(
       "href",
       path(911) + "?from=913",

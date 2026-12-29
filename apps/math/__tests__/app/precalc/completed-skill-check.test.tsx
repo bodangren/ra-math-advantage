@@ -61,7 +61,7 @@ it("keeps saved AP work and private help available after completion, without off
   expect(access).toHaveBeenCalledExactlyOnceWith({ profileId: "student" });
   expect(screen.getByText("Previous result · Partly correct")).toBeVisible();
   expect(screen.getByText("Your answer is 99")).toBeVisible();
-  expect(screen.queryByRole("button", { name: "Check my work" })).toBeNull();
+  expect(screen.queryByRole("button", { name: "Check answers" })).toBeNull();
   expect(screen.queryByRole("textbox")).toBeNull();
   expect(document.getElementById("skill-check")).toHaveTextContent(/completed/i);
   const [check] = recoveryChecks(860, ["velocity"]);
@@ -80,7 +80,7 @@ it("keeps saved AP work and private help available after completion, without off
   );
   enrollment.status = "active";
   view.rerender(await open());
-  expect(screen.getByRole("button", { name: "Check my work" })).toBeEnabled();
+  expect(screen.getByRole("button", { name: "Check answers" })).toBeEnabled();
   // A private rehearsal during completion must stay private after reactivation.
   expect(screen.queryByText("Share these steps")).toBeNull();
   expect(screen.getByText("Previous result · Partly correct")).toBeVisible();
@@ -90,7 +90,7 @@ it("does not offer a first attempt for a completed AP course even with active IM
   const { open, enrollment } = await setup();
   enrollment.status = "completed";
   render(await open());
-  expect(screen.queryByRole("button", { name: "Check my work" })).toBeNull();
+  expect(screen.queryByRole("button", { name: "Check answers" })).toBeNull();
   expect(screen.getByText(/no saved result/i)).toBeVisible();
   expect(screen.getByRole("link", { name: "Return to Topic 1.2" })).toHaveAttribute(
     "href",

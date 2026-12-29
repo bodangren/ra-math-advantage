@@ -354,7 +354,7 @@ it.each([
       expect(access).toHaveBeenLastCalledWith("student", expect.anything(), path);
       back();
       if (attempt === 2) expect(screen.getByText(/Previous result · Partly correct/)).toBeVisible();
-      const submitButton = screen.getByRole("button", { name: "Check my work" });
+      const submitButton = screen.getByRole("button", { name: "Check answers" });
       const form = within(submitButton.closest("form")!);
       for (const { id, label, answer, choices } of transferTask(row, attempt).parts) {
         const wrong = attempt === 1 && id === miss;
@@ -416,7 +416,7 @@ it.each([753, 760])(
           name: /Practice finding real zeros|Return to the polynomial inequality/,
         }),
       ).toBeNull();
-      expect(screen.getByRole("button", { name: "Check my work" })).toBeEnabled();
+      expect(screen.getByRole("button", { name: "Check answers" })).toBeEnabled();
       view.unmount();
     }
   },
