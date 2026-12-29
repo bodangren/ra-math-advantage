@@ -1,19 +1,25 @@
 import Link from "next/link";
 
-/**
- * Renders the forgot-password page that instructs users to contact their teacher or administrator.
- *
- * @returns {JSX.Element} The rendered forgot password page JSX.
- */
 export default function ForgotPasswordPage() {
   return (
     <div className="space-y-6">
-      <div className="space-y-2 text-center">
-        <h1 className="text-2xl font-display font-semibold text-foreground">Forgot Password?</h1>
-        <p className="text-sm text-muted-foreground">
-          Please contact your teacher or administrator to reset your password.
+      <h1 className="text-center text-2xl font-display font-semibold text-foreground">
+        Forgot Password?
+      </h1>
+      <section className="space-y-1">
+        <h2 className="font-semibold">Students</h2>
+        <p className="text-sm">Ask your current teacher to reset your password.</p>
+      </section>
+      <section className="space-y-1">
+        <h2 className="font-semibold">Teachers and administrators</h2>
+        <p className="text-sm">
+          Ask the person who manages the school app to restore your existing account. Give them your
+          username and role.
         </p>
-      </div>
+      </section>
+      <p className="text-sm">
+        Do not share your password. After you sign in, change your temporary password in Settings.
+      </p>
 
       <div className="text-center">
         <Link href="/auth/login" className="inline-flex min-h-11 items-center text-sm underline">
