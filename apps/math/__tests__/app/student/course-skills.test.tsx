@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import Page from "@/app/student/[course]/knowledge-state/page";
 import { COURSES } from "@/lib/courses/registry";
 
-const mocks = vi.hoisted(() => ({ query: vi.fn(), auth: vi.fn() }));
+const mocks = vi.hoisted(() => ({ query: vi.fn(), auth: vi.fn(), courses: vi.fn() }));
 vi.mock("@/lib/auth/server", () => ({ requireStudentSessionClaims: mocks.auth }));
 vi.mock("@/lib/convex/server", () => ({
   internal: {
@@ -14,10 +14,11 @@ vi.mock("@/lib/convex/server", () => ({
 }));
 vi.mock("@/lib/courses/catalog", async () => {
   const { COURSES } = await import("@/lib/courses/registry");
-  return { availableCourses: COURSES, enrolledCourses: async () => COURSES };
+  return { availableCourses: COURSES, enrolledCourses: mocks.courses };
 });
 beforeEach(() => {
   vi.clearAllMocks();
+  mocks.courses.mockResolvedValue(COURSES);
   mocks.auth.mockResolvedValue({ sub: "student" });
 });
 
@@ -84,3 +85,31 @@ it.each([
   expect(review).not.toHaveTextContent(correctField);
   expect(screen.queryByText(/There is nothing to show now/)).toBeNull();
 });
+
+it.each(COURSES)(
+  "keeps $courseKey objectives without new practice after class closure",
+  async ({ courseKey }) => {
+    mocks.courses.mockResolvedValue([{ courseKey, completed: true }]);
+    mocks.query.mockImplementation(async (ref) =>
+      ref === "mastery:getObjectives"
+        ? [
+            {
+              name: "Saved work",
+              lessons: ["6.4"],
+              state: "not enough evidence",
+              results: 1,
+              needed: 12,
+            },
+          ]
+        : [],
+    );
+    render(await Page({ params: Promise.resolve({ course: courseKey }) }));
+    expect(screen.getByRole("region", { name: "Objectives" })).toHaveTextContent(
+      /Saved work.*Not enough evidence/,
+    );
+    expect(screen.queryByRole("navigation", { name: "Practice" })).toBeNull();
+    expect(screen.queryByText(/continue your lessons/i)).toBeNull();
+    expect(screen.getByText(/course is complete/i)).toBeVisible();
+    expect(mocks.query).toHaveBeenCalledTimes(1);
+  },
+);
