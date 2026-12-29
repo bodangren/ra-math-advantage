@@ -1,7 +1,11 @@
 # Project Tracks
 
 - [~] **Track: Mastery Advantage Foundation** — **IN PROGRESS** (2026-12-28)
-   Local verification passed 22,992 high school tests, 4,142 package tests and 45 Chrome checks. Six high school tests and three Chrome checks were skipped. The [school checks](./tracks/mastery-advantage-foundation_20261228/plan.md#verification-and-open-decisions) remain open. No release has started.
+   The private report distinguishes earlier IM3 link decisions from current Independent evidence. Local Chrome verified the teacher download and the access restriction.
+   The [teacher review](./tracks/mastery-advantage-foundation_20261228/proposed-links/current-sample.md) includes 40 required links and four choices of method. The 2,074 prerequisite links need a curriculum decision.
+   IM3 has 476 Independent exercises. Of these, 451 can supply evidence for a specific skill. Written teacher checks give practice only.
+   The local school upgrade kept all 14,089 synthetic records on a second run. Chrome confirmed IM3 test recovery. AP 4.12 now tests both basis images.
+   Local verification passed 23,015 high school tests, 4,142 package tests and 45 Chrome checks. Six high school tests and three Chrome checks were skipped. The [school checks](./tracks/mastery-advantage-foundation_20261228/plan.md#verification-and-open-decisions) remain open. No release has started.
    IM3 6.3 found an IM1 equation gap at question 4. AP 3.1 found an IM1 function gap at question 2. The queue returned to fresh target questions at 16 and 14. Only the target answers increased the objective counts.
    The teacher report shows assigned IM2 lessons 1.5 and 5.8 as practice with Common Core links. The school has 123 IM2 objectives.
    The 180-day IM1 trial reached 145 of 145 objectives with 2,342 answers. It allowed 11 questions per ordinary day through Module 11, then 15. All 36 mastery days allowed 20 questions each.
