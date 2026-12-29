@@ -211,6 +211,25 @@ Not done:
 - The old queue, its tables and its teacher counts are still in the code.
 - Daniel has not reviewed the links.
 
+## Codex review 1 of 29 December: NOT APPROVED
+
+Codex rejected all four courses with [19 findings](./codex-review-1.md). The statements about readiness in "Build of 29 December" are withdrawn.
+Rule from Daniel: work does not stop until Codex approves the entire course set.
+
+| Findings | State |
+| --- | --- |
+| 2, 4, 5, 7, 8, 9, 11, 13, 16, 17, 19: mastery calculation, stable objectives, repair, question identity, reports | Changed, with tests. Codex must check them again. |
+| 10: lesson work as evidence | Changed. The first answers to independent lesson questions and to IM1 and IM2 checkpoints count. 16 of the 189 checkpoints prove no single skill and do not count. |
+| 12: percentages and old review counts | Changed. The teacher sees Daily Practice and objective states. The percentage table, the old review page and the checkpoint list are removed. |
+| 18: R² in Lesson 6.4 | Changed. Students already saw the correct value. Only the earlier draft in the seed was wrong. |
+| 1, 3, 6, 14, 15: seeded questions, objective mapping, links, roots, question coverage | In progress. All 994 skills get a new generator with at least 60 different questions, new links and a new objective mapping. A second agent solves and corrects each batch. There are 57 batches. |
+
+- [ ] Merge each checked batch into `curriculum/skill-links.json` and `lib/practice/skill-questions/`. Remove the first question sets after the last batch.
+- [ ] Correct each skill whose questions need a later lesson than its first lesson. The merge script lists them. Known: exponential inequalities with unequal bases (Lesson 5.2 before Lesson 6.3).
+- [ ] Run the student paths of the review, all tests, the build and the browser checks.
+- [ ] Send the result to Codex. Correct the findings. Repeat until Codex approves IM1, IM2, IM3 and AP Precalculus.
+- Open for Daniel: the approval of the links as a teacher, and the practice time with a real class.
+
 ## Work moved or stopped
 
 | Earlier task | Decision | Reason |
