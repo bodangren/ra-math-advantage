@@ -88,7 +88,7 @@ it("does not report AP 3.8.A mastery when slopes are correct but circle points a
           now: Date.now(),
         });
         if (!item) break;
-        const { skillId, form } = item;
+        const { skillId, form, version } = item;
         const fields = question(skillId, form)!.fields;
         const answers = fields.map(([, key]) => String(key));
         if (skillId === id) {
@@ -97,7 +97,13 @@ it("does not report AP 3.8.A mastery when slopes are correct but circle points a
           expect(x).toBeGreaterThanOrEqual(0);
           if (name === "Ben") answers[x] = fields[x][2]!.find((v) => v !== answers[x])!;
         }
-        const saved = await w.run("dailyPractice:saveAnswer", { ...scope, skillId, form, answers });
+        const saved = await w.run("dailyPractice:saveAnswer", {
+          ...scope,
+          skillId,
+          form,
+          version,
+          answers,
+        });
         expect(saved.correct.every(Boolean)).toBe(skillId !== id || name === "Ana");
       }
     expect(attempts).toBe(12);

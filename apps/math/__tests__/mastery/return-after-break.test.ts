@@ -60,12 +60,13 @@ describe("Scenario 11: a student returns after 80 days without practice", () => 
       help: [],
     });
     // The day starts with class work.
-    const save = (item: { skillId: string; form: number }) =>
+    const save = (item: { skillId: string; form: number; version: number }) =>
       w.run("dailyPractice:saveAnswer", {
         studentId: w.students.Ana,
         courseKey: course,
         skillId: item.skillId,
         form: item.form,
+        version: item.version,
         answers: question(item.skillId, item.form)!.fields.map(([, key]) => String(key)),
       });
     const first = (await ask("getNext")).question;

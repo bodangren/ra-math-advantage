@@ -2,6 +2,7 @@
 /** Daily Practice through the real server functions, for a class that starts in the middle of a course. */
 import { afterAll, describe, expect, it, vi } from "vitest";
 import type { ObjectiveRow } from "@/components/courses/ObjectiveStates";
+import { VERSION } from "@/convex/mastery";
 import checkpointSkills from "@/curriculum/checkpoint-skills.json";
 import { INDEPENDENT_MODULES } from "@/lib/courses/independent";
 import { currentSkillId, getSkill, isTaughtBy } from "@/lib/mastery/graph";
@@ -31,6 +32,7 @@ async function school(courseKey: Course, lesson: string) {
       ...scope(student),
       skillId: item.skillId,
       form: item.form,
+      version: item.version,
       answers,
     });
     return { item, saved };
@@ -285,12 +287,56 @@ describe("the required results of the scenarios", () => {
 });
 
 describe("saved answers", () => {
+  it("does not check an older question against the current answer key", async () => {
+    const { w, scope, next } = await school("im3", "6.1");
+    const { skillId, form, version } = await next();
+    const attempt = { ...scope("Ana"), skillId, form, answers: [] };
+    expect(
+      await w.run("dailyPractice:saveAnswer", { ...attempt, version: VERSION - 1 }),
+    ).toBeNull();
+    expect(rows(w)).toHaveLength(0);
+    expect(version).toBe(VERSION);
+    expect(await w.run("dailyPractice:saveAnswer", { ...attempt, version })).toBeTruthy();
+  });
+
+  it("recovers only the same answer in the original course after a second class saves work", async () => {
+    const { w, scope, next } = await school("im3", "6.1");
+    const { skillId, form, version } = await next();
+    const answers = question(skillId, form)!.fields.map(([, key]) => String(key));
+    const first = { ...scope("Ana"), skillId, form, version, answers };
+    const feedback = await w.run("dailyPractice:saveAnswer", first);
+    expect(feedback.correct.every(Boolean)).toBe(true);
+    await w.lesson("im1", "1.1");
+    at(0, 1);
+    const other = { ...scope("Ana"), courseKey: "im1" };
+    const { question: item } = await w.run("dailyPractice:getNext", { ...other, now: Date.now() });
+    await w.run("dailyPractice:saveAnswer", {
+      ...other,
+      skillId: item.skillId,
+      form: item.form,
+      version: item.version,
+      answers: [],
+    });
+    expect(rows(w)).toHaveLength(2);
+    expect(await w.run("dailyPractice:saveAnswer", first)).toEqual(feedback);
+    expect(await w.run("dailyPractice:saveAnswer", { ...first, answers: [] })).toBeNull();
+    expect(await w.run("dailyPractice:saveAnswer", { ...first, ...other })).toBeNull();
+    expect(rows(w)).toHaveLength(2);
+  });
+
   it("accepts only the question that the server selected, one time", async () => {
     const { w, scope, next } = await school("im3", "6.1");
-    const { skillId, form, fields } = await next();
+    const { skillId, form, version, fields } = await next();
     const answers = fields.map(({ options }: any) => options?.[0] ?? "0");
     const save = (changes: object) =>
-      w.run("dailyPractice:saveAnswer", { ...scope("Ana"), skillId, form, answers, ...changes });
+      w.run("dailyPractice:saveAnswer", {
+        ...scope("Ana"),
+        skillId,
+        form,
+        version,
+        answers,
+        ...changes,
+      });
     const other = question(skillId, form + 1)!.fields.map(([, key]) => String(key));
     expect(await save({ form: form + 1, answers: other })).toBeNull();
     expect(await save({ skillId: "unknown" })).toBeNull();
@@ -302,11 +348,12 @@ describe("saved answers", () => {
 
   it("does not save an entry that is not a number", async () => {
     const { w, scope, next } = await school("im3", "6.1");
-    const { skillId, form, fields } = await next();
+    const { skillId, form, version, fields } = await next();
     const saved = await w.run("dailyPractice:saveAnswer", {
       ...scope("Ana"),
       skillId,
       form,
+      version,
       answers: fields.map(() => "invalid"),
     });
     expect(saved.invalid).toEqual(fields.map((field: any) => field.label));
@@ -434,6 +481,7 @@ describe("saved answers", () => {
         ...who,
         skillId: item.skillId,
         form: item.form,
+        version: item.version,
         answers,
       });
       return { ...item, today };

@@ -76,7 +76,7 @@ it(
             now: Date.now(),
           });
           if (!item) break;
-          const { skillId, form } = item;
+          const { skillId, form, version } = item;
           const { fields } = question(skillId, form)!;
           const answers = fields.map(([, value]) => String(value));
           if (skillId === id) {
@@ -94,6 +94,7 @@ it(
             ...scope,
             skillId,
             form,
+            version,
             answers,
           });
           expect(saved.correct.every(Boolean)).toBe(skillId !== id || student === "Ana");

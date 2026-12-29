@@ -41,6 +41,7 @@ it("plots the student's signed coordinates in Daily Practice and removes an inco
       question={{
         ...publicQuestion(id, 0)!,
         form: 0,
+        version: 4,
         reason: "class",
         skillId: id,
         title: "Space",
