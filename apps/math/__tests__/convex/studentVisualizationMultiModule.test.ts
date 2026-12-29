@@ -70,6 +70,7 @@ function makeStudentMockCtx(placements: PlacementResultRow[] = []) {
             return {
               collect: () => Promise.resolve(filtered),
               take: (n: number) => Promise.resolve(filtered.slice(0, n)),
+              order: () => ({ take: (n: number) => Promise.resolve(filtered.slice(0, n)) }),
               first: () => Promise.resolve(filtered[0] ?? null),
               unique: () => Promise.resolve(filtered[0] ?? null),
             };
@@ -77,6 +78,7 @@ function makeStudentMockCtx(placements: PlacementResultRow[] = []) {
         ),
       collect: () => Promise.resolve(rows),
       take: (n: number) => Promise.resolve(rows.slice(0, n)),
+      order: () => ({ take: (n: number) => Promise.resolve(rows.slice(0, n)) }),
       first: () => Promise.resolve(rows[0] ?? null),
       unique: () => Promise.resolve(rows[0] ?? null),
     };
@@ -157,6 +159,7 @@ function makeParentMockCtx(placements: PlacementResultRow[] = []) {
             return {
               collect: () => Promise.resolve(filtered),
               take: (n: number) => Promise.resolve(filtered.slice(0, n)),
+              order: () => ({ take: (n: number) => Promise.resolve(filtered.slice(0, n)) }),
               first: () => Promise.resolve(filtered[0] ?? null),
               unique: () => Promise.resolve(filtered[0] ?? null),
             };
@@ -164,6 +167,7 @@ function makeParentMockCtx(placements: PlacementResultRow[] = []) {
         ),
       collect: () => Promise.resolve(rows),
       take: (n: number) => Promise.resolve(rows.slice(0, n)),
+      order: () => ({ take: (n: number) => Promise.resolve(rows.slice(0, n)) }),
       first: () => Promise.resolve(rows[0] ?? null),
       unique: () => Promise.resolve(rows[0] ?? null),
     };

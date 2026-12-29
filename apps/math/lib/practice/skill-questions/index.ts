@@ -16,7 +16,7 @@ import { set15 } from "./set15";
 import { transferSkills, transferTask } from "../../precalc/practice/transfer-questions";
 import type { TransferQuestion } from "../../precalc/practice/transfer-question";
 import { currentSkillId } from "../../mastery/graph";
-import { checkFields } from "../check-fields";
+import { checkFields, unreadable } from "../check-fields";
 import type { Chart, Field } from "../im3-questions";
 import { FORMS, type SkillQuestions } from "./types";
 
@@ -37,7 +37,12 @@ const sets: SkillQuestions[] = [
   ...set14,
   ...set15,
 ];
-const bank = new Map(sets.map((set) => [set.id, set.make]));
+const rebuilt: SkillQuestions[] = [];
+const bank = new Map([...sets, ...rebuilt].map((set) => [set.id, set.make]));
+const seeded = new Set(rebuilt.map((set) => set.id));
+/** The number of different questions of a skill. The first question sets have 12. */
+export const formsOf = (skillId: string) =>
+  seeded.has(skillId) ? FORMS : hasQuestions(skillId) ? 12 : 0;
 const transferRows = new Map(transferSkills.map((s) => [currentSkillId(s.nodeId), s.row]));
 
 export const skillsWithQuestions = () => [...new Set([...bank.keys(), ...transferRows.keys()])];
@@ -54,7 +59,7 @@ type Question = {
 export const hasQuestions = (skillId: string) => bank.has(skillId) || transferRows.has(skillId);
 
 export function question(skillId: string, form: number): Question | null {
-  if (!Number.isInteger(form) || form < 0 || form >= FORMS) return null;
+  if (!Number.isInteger(form) || form < 0 || form >= formsOf(skillId)) return null;
   const make = bank.get(skillId);
   if (make) {
     const { prompt, fields, hint, chart } = make(form);
@@ -89,9 +94,17 @@ export function publicQuestion(skillId: string, form: number) {
 }
 export type PublicQuestion = NonNullable<ReturnType<typeof publicQuestion>>;
 
+/** Empty answers mean "I do not know this yet". */
 export function checkQuestion(skillId: string, form: number, answers: string[]) {
   const item = question(skillId, form);
-  const correct = item && checkFields(item.fields, answers);
-  if (!item || !correct) return null;
-  return { correct, hints: [...new Set(item.hints.filter((_, i) => !correct[i]))] };
+  if (!item) return null;
+  if (!answers.length) return { correct: item.fields.map(() => false), hints: hintsOf(item) };
+  const correct = checkFields(item.fields, answers);
+  if (!correct) return null;
+  const invalid = unreadable(item.fields, answers);
+  if (invalid.length) return { invalid };
+  return { correct, hints: hintsOf(item, correct) };
 }
+const hintsOf = (item: Question, correct?: boolean[]) => [
+  ...new Set(item.hints.filter((_, i) => !correct?.[i])),
+];

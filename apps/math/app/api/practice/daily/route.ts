@@ -3,13 +3,19 @@ import { z } from "zod";
 import { requireStudentRequestClaims } from "@/lib/auth/server";
 import { fetchInternalMutation, internal } from "@/lib/convex/server";
 import { enrolledCourses } from "@/lib/courses/catalog";
+import { FORMS } from "@/lib/practice/skill-questions/types";
 
 const schema = z
   .object({
     courseKey: z.string().max(20),
     skillId: z.string().max(180),
-    form: z.number().int().min(0).max(11),
-    answers: z.array(z.string().trim().min(1).max(100)).min(1).max(16),
+    form: z
+      .number()
+      .int()
+      .min(0)
+      .max(FORMS - 1),
+    // An empty list means "I do not know this yet".
+    answers: z.array(z.string().trim().min(1).max(200)).max(16),
   })
   .strict();
 
@@ -31,5 +37,10 @@ export async function POST(request: Request) {
   });
   // The question changed, for example in another tab.
   if (!checked) return NextResponse.json({ error: "Load the next question." }, { status: 409 });
+  if ("invalid" in checked)
+    return NextResponse.json(
+      { error: `Type a number, for example 12, −0.5 or 3/4: ${checked.invalid.join("; ")}.` },
+      { status: 422 },
+    );
   return NextResponse.json(checked);
 }

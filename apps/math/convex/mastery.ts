@@ -5,55 +5,80 @@ import { isCourseKey } from "../lib/courses/registry";
 import {
   currentSkillId,
   getSkill,
+  isTaughtBy,
   objectivesOf,
   prerequisitesOf,
   skillsOfLesson,
   type CourseKey,
 } from "../lib/mastery/graph";
 import { nextSkill } from "../lib/mastery/next";
-import { objectiveState, type Result } from "../lib/mastery/state";
-import { checkQuestion, hasQuestions, publicQuestion } from "../lib/practice/skill-questions";
-import { FORMS } from "../lib/practice/skill-questions/types";
+import { objectiveState, skillState, type Result } from "../lib/mastery/state";
+import {
+  checkQuestion,
+  formsOf,
+  hasQuestions,
+  publicQuestion,
+} from "../lib/practice/skill-questions";
+import { schoolDayStart } from "../lib/srs/school-day";
 import { transferSkills } from "../lib/precalc/practice/transfer-questions";
 import { courseLessons } from "./lib/courses";
 import { studentStartUnit } from "./lib/class_start";
 import { activeLessonAssignments } from "./teacher/content_authoring";
 
 /** Increase this number when a change gives a form another question or another key. */
-const VERSION = 1;
-// A review can use a form again. This limit covers more than four years of daily work.
-const MAX_ANSWERS = 8_000;
+const VERSION = 2;
+// This is the work of several years. Read the latest answers if a student has more.
+const MAX_ANSWERS = 15_000;
+const MAX_ANSWER_LENGTH = 200;
+const seedOf = (form: number) => `daily.${VERSION}.${form}`;
 
 const transferIds = new Map(
   transferSkills.map((s) => [s.nodeId + ".transfer.v1", currentSkillId(s.nodeId)]),
 );
 
-/** All independent results of one student, from Daily Practice and the AP skill checks. */
+/**
+ * All independent first answers of one student: Daily Practice, the AP skill checks and the
+ * practice of one IM3 skill. Each question keeps its own identity, also if the skill is the same.
+ */
 export async function studentResults(ctx: QueryCtx, studentId: Id<"profiles">) {
-  const [answers, checks] = await Promise.all([
+  const [answers, checks, attempts] = await Promise.all([
     ctx.db
       .query("skill_answers")
       .withIndex("by_student", (q) => q.eq("studentId", studentId))
+      .order("desc")
       .take(MAX_ANSWERS),
     ctx.db
       .query("activity_submissions")
       .withIndex("by_user_and_course", (q) => q.eq("userId", studentId).eq("courseKey", "precalc"))
-      .take(MAX_ANSWERS),
+      .order("desc")
+      .take(2_000),
+    ctx.db
+      .query("im3_skill_attempts")
+      .withIndex("by_user", (q) => q.eq("userId", studentId))
+      .order("desc")
+      .take(2_000),
   ]);
-  const results: Result[] = answers
-    .filter((row) => row.version === VERSION)
-    .map(({ skillId, form, correct, submittedAt }) => ({
-      skillId: currentSkillId(skillId),
-      form,
-      correct: correct.every(Boolean),
-      at: submittedAt,
-    }));
+  const results: Result[] = answers.map(({ skillId, version, form, correct, submittedAt }) => ({
+    skillId: currentSkillId(skillId),
+    question: `daily.${version}.${form}`,
+    correct: correct.every(Boolean),
+    at: submittedAt,
+  }));
+  for (const row of attempts)
+    if (getSkill(row.id))
+      results.push({
+        skillId: currentSkillId(row.id),
+        question: `im3-skill.${row.form}`,
+        correct: row.correct.every(Boolean),
+        at: row.submittedAt,
+      });
   for (const row of checks) {
     const skillId = transferIds.get(row.stableActivityId ?? "");
     if (!skillId || !row.attemptOrdinal || row.score === undefined || !row.maxScore) continue;
     results.push({
       skillId,
-      form: (row.attemptOrdinal - 1) % FORMS,
+      // The check has 12 questions. Attempt 13 shows the first one again.
+      question: `${row.stableActivityId}.${(row.attemptOrdinal - 1) % 12}`,
       correct: row.score === row.maxScore,
       at: row.submittedAt,
     });
@@ -76,23 +101,62 @@ async function classLessons(ctx: QueryCtx, studentId: Id<"profiles">, courseKey:
   );
 }
 
+/** The answers that this course gave in Daily Practice today, in order. */
+async function answersToday(
+  ctx: QueryCtx,
+  studentId: Id<"profiles">,
+  courseKey: CourseKey,
+  now: number,
+) {
+  const rows = await ctx.db
+    .query("skill_answers")
+    .withIndex("by_student_and_course", (q) =>
+      q
+        .eq("studentId", studentId)
+        .eq("courseKey", courseKey)
+        .gte("_creationTime", schoolDayStart(now)),
+    )
+    .take(500);
+  return rows;
+}
+
 async function nextFor(ctx: QueryCtx, studentId: Id<"profiles">, courseKey: string, now: number) {
   if (!isCourseKey(courseKey)) return null;
-  const lessons = await classLessons(ctx, studentId, courseKey);
-  const results = await studentResults(ctx, studentId);
+  const [lessons, results, todayRows] = await Promise.all([
+    classLessons(ctx, studentId, courseKey),
+    studentResults(ctx, studentId),
+    answersToday(ctx, studentId, courseKey, now),
+  ]);
+  const today = todayRows.length;
   const targets = [
     ...new Set(lessons.flatMap((n) => skillsOfLesson(courseKey, n)).map((s) => s.id)),
   ];
-  const next = nextSkill({ targets, prerequisitesOf, hasQuestions, results, now });
-  if (!next) return { results, next: null };
-  // Use each form one time. After that, use the form with the oldest answer for a review.
-  const latest = new Map<number, number>();
-  for (const { skillId, form, at } of results)
-    if (skillId === next.skillId) latest.set(form, Math.max(at, latest.get(form) ?? 0));
-  const form = Array.from({ length: FORMS }, (_, i) => i).sort(
-    (a, b) => (latest.get(a) ?? 0) - (latest.get(b) ?? 0) || a - b,
-  )[0];
-  return { results, next: { ...next, form } };
+  // Ordinary class questions stop when each objective of the skill is proven. Reviews continue.
+  const objectives = reportsFor(courseKey, lessons, results, now);
+  const open = new Set(objectives.filter((o) => !PROVEN.has(o.state)).flatMap((o) => o.skillIds));
+  const measured = new Set(objectives.flatMap((o) => o.skillIds));
+  const answered = Map.groupBy(results, (result) => result.skillId);
+  const needed = new Set(
+    targets.filter((id) =>
+      measured.has(id) ? open.has(id) : skillState(answered.get(id) ?? []) !== "met",
+    ),
+  );
+  const used = new Set(results.map((result) => `${result.skillId} ${result.question}`));
+  const newForm = (id: string) => {
+    for (let form = 0; form < formsOf(id); form++)
+      if (!used.has(`${currentSkillId(id)} ${seedOf(form)}`)) return form;
+  };
+  const next = nextSkill({
+    targets,
+    needed,
+    prerequisitesOf,
+    hasNew: (id) => newForm(id) !== undefined,
+    canReview: (id) => isTaughtBy(courseKey, lessons, id),
+    results,
+    today: todayRows.map((row) => row.reason),
+    now,
+  });
+  return { today, next: next && { ...next, form: newForm(next.skillId)! } };
 }
 
 const scope = { studentId: v.id("profiles"), courseKey: v.string(), now: v.number() };
@@ -103,8 +167,7 @@ export const getNext = internalQuery({
   handler: async (ctx, { studentId, courseKey, now }) => {
     const found = await nextFor(ctx, studentId, courseKey, now);
     if (!found) return null;
-    const { next, results } = found;
-    const today = results.filter((r) => now - r.at < 12 * 3_600_000).length;
+    const { next, today } = found;
     if (!next) return { today, question: null };
     const skill = getSkill(next.skillId)!;
     // The student can study the skill in a lesson of this course.
@@ -131,7 +194,7 @@ export const getNext = internalQuery({
   },
 });
 
-/** Saves the first answer to the question that the server selected. */
+/** Saves the first answer to the question that the server selected. No answers mean "I do not know". */
 export const saveAnswer = internalMutation({
   args: {
     studentId: v.id("profiles"),
@@ -141,10 +204,11 @@ export const saveAnswer = internalMutation({
     answers: v.array(v.string()),
   },
   handler: async (ctx, { studentId, courseKey, skillId, form, answers }) => {
-    if (answers.some((answer) => answer.length > 100)) return null;
+    if (answers.some((answer) => answer.length > MAX_ANSWER_LENGTH)) return null;
     const now = Date.now();
     const checked = checkQuestion(skillId, form, answers);
-    if (!checked) return null;
+    // An entry that is not a number says nothing about mathematics. The student can correct it.
+    if (!checked || "invalid" in checked) return checked;
     // The browser can send the same answer again after a lost reply.
     const last = await ctx.db
       .query("skill_answers")
@@ -162,6 +226,8 @@ export const saveAnswer = internalMutation({
     if (next?.skillId !== skillId || next.form !== form) return null;
     await ctx.db.insert("skill_answers", {
       studentId,
+      courseKey,
+      reason: next.reason,
       skillId,
       form,
       version: VERSION,
@@ -183,6 +249,28 @@ function guessFloor(skillIds: readonly string[]) {
   return floors.length ? floors.reduce((a, b) => a + b, 0) / floors.length : 0;
 }
 
+const PROVEN = new Set<string>(["proficient", "mastered", "review due"]);
+
+/**
+ * The objectives of the class lessons. An objective that the student proved stays in the report
+ * when the teacher changes the assignments.
+ */
+function reportsFor(
+  courseKey: CourseKey,
+  lessons: readonly string[],
+  results: readonly Result[],
+  now: number,
+) {
+  return objectivesOf(courseKey)
+    .map(({ name, skills, lessons: taught }) => {
+      const skillIds = skills.map((skill) => skill.id);
+      const measurable = new Set(skillIds.filter(hasQuestions));
+      const report = objectiveState(skillIds, measurable, results, guessFloor(skillIds), now);
+      return { name, lessons: taught, skillIds, ...report };
+    })
+    .filter((o) => PROVEN.has(o.state) || o.lessons.some((lesson) => lessons.includes(lesson)));
+}
+
 /** The state of each objective of the class. Student, parent and teacher pages all use it. */
 export async function objectiveReports(
   ctx: QueryCtx,
@@ -191,17 +279,20 @@ export async function objectiveReports(
   now: number,
 ) {
   if (!isCourseKey(courseKey)) return null;
-  const lessons = await classLessons(ctx, studentId, courseKey);
-  const results = await studentResults(ctx, studentId);
-  return objectivesOf(courseKey, lessons).map(({ name, skills, lessons: taught }) => {
-    const ids = skills.map((skill) => skill.id);
-    const measurable = new Set(ids.filter(hasQuestions));
-    return {
+  const [lessons, results] = await Promise.all([
+    classLessons(ctx, studentId, courseKey),
+    studentResults(ctx, studentId),
+  ]);
+  return reportsFor(courseKey, lessons, results, now).map(
+    ({ name, lessons: taught, state, results: count, needed, lastAt }) => ({
       name,
       lessons: taught,
-      ...objectiveState(ids, measurable, results, guessFloor(ids), now),
-    };
-  });
+      state,
+      results: count,
+      needed,
+      ...(lastAt && { lastAt }),
+    }),
+  );
 }
 
 export const getObjectives = internalQuery({
