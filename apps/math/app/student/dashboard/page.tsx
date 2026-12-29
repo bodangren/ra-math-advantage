@@ -9,9 +9,6 @@ import { moduleTitle } from "@/lib/student/module-title";
 import { buildStudentDashboardViewModel, type StudentDashboardUnit } from "@/lib/student/dashboard";
 import { loadDailyPractice } from "@/lib/mastery/load";
 import { DailyPracticeCard } from "@/components/student/DailyPracticeCard";
-import { RecommendedNextPanel } from "@/components/student/RecommendedNextPanel";
-import { resolveStudentSkills } from "@/lib/student/skill-lessons.server";
-import type { StudentVisualizationV1 } from "@math-platform/knowledge-space-practice";
 
 export const metadata = { title: "Dashboard" };
 
@@ -107,19 +104,6 @@ export default async function StudentDashboardPage({
     ? null
     : await loadDailyPractice(claims.sub, courseKey).catch(() => null);
 
-  let studentVisualization: StudentVisualizationV1 | null = null;
-  if (im3)
-    try {
-      studentVisualization = (await fetchInternalQuery(
-        "student/knowledge_state:getStudentKnowledgeState",
-        { studentId: claims.sub },
-      )) as StudentVisualizationV1 | null;
-    } catch (error) {
-      console.error("Failed to load student visualization:", error);
-    }
-
-  const { recommendedNext } = resolveStudentSkills(studentVisualization, vm.units);
-
   const studyHub = !im3 ? null : (
     <Link
       href={coursePath("student", courseKey, "study")}
@@ -179,7 +163,6 @@ export default async function StudentDashboardPage({
       {im3 && (
         <>
           {" "}
-          <RecommendedNextPanel recommendedNext={recommendedNext} />
           <nav
             aria-label="Study links"
             className="flex flex-wrap gap-x-6 text-sm font-medium text-primary"

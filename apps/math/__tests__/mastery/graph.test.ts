@@ -2,14 +2,12 @@
 /** Scenarios 1, 9 and 10 of measure/tracks/mastery-advantage-foundation_20261228/spec.md. */
 import { afterAll, describe, expect, it, vi } from "vitest";
 import { resolveDailyPracticeQueueResult } from "@/convex/queue/queue";
-import { loadMathGraph } from "@/lib/curriculum/skill-graph-loader";
 import { at, world, type Course, type Student } from "./world";
 
 // The full seed is slow under load.
 vi.setConfig({ testTimeout: 60_000 });
 
 type World = Awaited<ReturnType<typeof world>>;
-type Shown = { nodeId: string; title: string; state: string };
 
 const SHARED = "math.us-hs.skill.";
 const RATIONAL = SHARED + "simplify-rational-expressions";
@@ -19,44 +17,23 @@ const INVERSES = SHARED + "find-inverses-of-exponential-and-logarithmic-function
 
 afterAll(() => void vi.useRealTimers());
 
-const knowledge = (w: World, student: Student, courseKey: Course) =>
-  w.run("student/knowledge_state:getStudentKnowledgeState", {
-    studentId: w.students[student],
-    courseKey,
-  });
-const ids = (nodes: Shown[]) => nodes.map((node) => node.nodeId);
-/** Each entry of the student page that names the skill, in any list. */
-const shown = (state: object, title: RegExp) =>
-  Object.values(state)
-    .filter(Array.isArray)
-    .flat()
-    .filter((node: Shown) => title.test(node.title ?? "")) as Shown[];
+const objectives = (w: World, student: Student, courseKey: Course) =>
+  w.run("mastery:getObjectives", { studentId: w.students[student], courseKey, now: Date.now() });
 
 describe("Scenario 1: a new student has no work", () => {
-  // One skill for each course that a student cannot start without earlier skills.
-  const courses: [Course, number, RegExp][] = [
-    ["im1", 105, /^Solve multi-step linear inequalities/],
-    ["im2", 131, /^(11h: )?Factor polynomials using GCF/],
-    ["im3", 0, /^(7a: )?Simplify rational expressions$/],
-    ["precalc", 0, /^Find inverses of exponential and logarithmic functions$/],
-  ];
-  const newStudent = async (course: Course) => {
+  it.each([
+    ["im1", "7.3"],
+    ["im2", "11.6"],
+    ["im3", "7.1"],
+    ["precalc", "2.13"],
+  ] as const)("reports nothing as measured in %s Lesson %s", async (course, lesson) => {
     at(0);
     const w = await world();
-    return { w, state: await knowledge(w, "Ana", course) };
-  };
-
-  it.each(courses)("today %s shows %i ready skills", async (course, ready, title) => {
-    const { w, state } = await newStudent(course);
+    await w.lesson(course, lesson);
     expect(w.rows.activity_submissions ?? []).toEqual([]);
-    expect(loadMathGraph().nodes.some((node) => title.test(node.title))).toBe(true);
-    expect(state.ready).toHaveLength(ready);
-    expect(state.recommendedNext).toHaveLength(ready ? 5 : 0);
-    for (const list of ["mastered", "nearlyReady", "blocked", "reviewDue"])
-      expect(state[list]).toEqual([]);
-    expect(new Set(shown(state, title).map((node) => node.state))).toEqual(
-      new Set(ready ? ["ready"] : []),
-    );
+    const rows = await objectives(w, "Ana", course);
+    expect(rows.length).toBeGreaterThan(0);
+    for (const row of rows) expect(row).toMatchObject({ state: "not measured", results: 0 });
   });
 });
 
@@ -136,13 +113,12 @@ describe("Scenario 9: a student cannot factor and fails 7a", () => {
 });
 
 describe("Scenario 10: a student proves a skill in IM3 and starts AP Precalculus", () => {
-  const title = /inverses of exponential and logarithmic functions/i;
   /** The two students give the same answers. Ana works on day 0 and Ben on day 2. */
   const proven = async () => {
     at(0);
     const w = await world();
     await w.lesson("precalc", "2.13");
-    const before = await knowledge(w, "Ana", "precalc");
+    const before = await objectives(w, "Ana", "precalc");
     const work = async (student: Student) => [
       await w.answer(student, "im3", "6.1", 4),
       await w.answer(student, "im3", "6.1", 9),
@@ -155,17 +131,21 @@ describe("Scenario 10: a student proves a skill in IM3 and starts AP Precalculus
     return { w, before, answers };
   };
 
-  it("today AP Precalculus shows no trace of the skill", async () => {
+  it("AP Precalculus shows the evidence with its date", async () => {
     const { w, before, answers } = await proven();
     expect(answers.map((row) => [row.score, row.maxScore])).toEqual(Array(6).fill([5, 5]));
     expect(new Set(w.rows.srs_cards.map((card) => card.objectiveId))).toEqual(new Set([INVERSES]));
-    expect(ids((await knowledge(w, "Ana", "im3")).mastered)).toEqual([INVERSES]);
-    // The AP graph has the same skill with an older ID.
-    expect(loadMathGraph().nodes.map((node) => node.id)).toContain(
-      "math.precalc.skill.2.13.find-inverses-of-exponential-and-logarithmic-functions",
-    );
-    const after = await knowledge(w, "Ana", "precalc");
-    expect(after).toEqual(before);
-    expect(shown(after, title)).toEqual([]);
+    const name = "Construct the inverse function for exponential and logarithmic functions.";
+    const row = (rows: { name: string }[]) => rows.find((item) => item.name === name);
+    expect(row(before)).toMatchObject({ state: "not measured", results: 0 });
+    for (const [student, day] of [
+      ["Ana", 4],
+      ["Ben", 6],
+    ] as const)
+      expect(row(await objectives(w, student, "precalc"))).toMatchObject({
+        state: "not enough evidence",
+        results: 3,
+        lastAt: Date.UTC(2027, 0, day, 14),
+      });
   });
 });

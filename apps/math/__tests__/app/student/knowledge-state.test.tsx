@@ -1,7 +1,6 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import { fetchInternalQuery } from "@/lib/convex/server";
-import * as graph from "@/lib/curriculum/skill-graph-loader";
 import KnowledgeStatePage from "@/app/student/[course]/knowledge-state/page";
 import { im3SkillSets } from "@/lib/practice/im3-skills";
 
@@ -16,17 +15,12 @@ vi.mock("@/lib/convex/server", () => ({
   },
 }));
 
-const skill = { nodeId: "quadratic", title: "Solve quadratics by graphing", state: "ready" };
-const progress = {
-  schemaVersion: "v1",
-  mastered: [{ nodeId: "graph", title: "Graph quadratic functions", state: "mastered" }],
-  ready: [skill],
-  nearlyReady: [],
-  blocked: [{ nodeId: "later", title: "Later topic", state: "blocked" }],
-  reviewDue: [{ nodeId: "complex", title: "Complex numbers", state: "review_due" }],
-  recommendedNext: [skill],
-  edges: [],
-  activeMisconceptionCount: 0,
+const objective = {
+  name: "graph quadratic functions",
+  lessons: ["1.2"],
+  state: "not enough evidence",
+  results: 3,
+  needed: 12,
 };
 const dashboardLesson = {
   id: "graphing",
@@ -38,26 +32,13 @@ const dashboardLesson = {
   progressPercentage: 0,
 };
 async function page(
-  result: unknown,
+  objectives: unknown = [],
   lessonsAvailable = true,
   steps: unknown = [],
   next: unknown = [],
   lessons = [dashboardLesson],
   attempts: unknown = [],
 ) {
-  vi.spyOn(graph, "loadFullCurriculumGraph").mockReturnValue({
-    nodes: [
-      {
-        id: skill.nodeId,
-        kind: "skill",
-        title: skill.title,
-        domain: "math.im3",
-        reviewStatus: "approved",
-        metadata: { course: "im3", module: "1", lesson: "2" },
-      },
-    ],
-    edges: [],
-  });
   vi.mocked(fetchInternalQuery).mockClear();
   vi.mocked(fetchInternalQuery).mockImplementation(async (ref) => {
     if (ref === "student/knowledge_state:getNextIndependent") {
@@ -68,7 +49,10 @@ async function page(
       if (steps instanceof Error) throw steps;
       return steps;
     }
-    if (ref === "mastery:getObjectives") return null;
+    if (ref === "mastery:getObjectives") {
+      if (objectives instanceof Error) throw objectives;
+      return objectives;
+    }
     if (ref === "misses") return [];
     if (ref === "skillAttempts") {
       if (attempts instanceof Error) throw attempts;
@@ -84,8 +68,7 @@ async function page(
         },
       ];
     }
-    if (result instanceof Error) throw result;
-    return result;
+    throw new Error("Unexpected request " + String(ref));
   });
   const { container } = render(
     await KnowledgeStatePage({ params: Promise.resolve({ course: "im3" }) }),
@@ -98,47 +81,26 @@ async function page(
 }
 afterEach(() => vi.restoreAllMocks());
 
-it("puts recommended lessons before progress and links only to accessible lessons", async () => {
-  await page(progress);
-  expect(fetchInternalQuery).toHaveBeenCalledWith(
-    "student/knowledge_state:getStudentKnowledgeState",
-    { studentId: "p1" },
-  );
-  expect(fetchInternalQuery).toHaveBeenCalledWith("lessons", { courseKey: "im3", userId: "p1" });
-  expect(screen.getAllByRole("heading", { level: 2 })[0]).toHaveTextContent(/Recommended next/i);
-  const panel = within(screen.getByTestId("recommended-next-panel"));
-  expect(panel.getByRole("link", { name: /Solve quadratics/ })).toHaveAttribute(
-    "href",
-    "/student/im3/lesson/module-1-lesson-2",
-  );
+it("shows each objective with its evidence", async () => {
+  await page([objective]);
+  expect(fetchInternalQuery).toHaveBeenCalledWith("mastery:getObjectives", {
+    studentId: "p1",
+    courseKey: "im3",
+    now: expect.any(Number),
+  });
   expect(
     screen.getByText(/^The app reports an objective after at least 12 independent answers/),
   ).toBeVisible();
-  expect(screen.queryByText(/blocked|mastered|ready to learn|review due|grade|score/i)).toBeNull();
-  expect(screen.queryByText("Graph quadratic functions")).toBeNull();
-  expect(screen.queryByText("Complex numbers")).toBeNull();
-  expect(screen.queryByText(/Go back to the dashboard to continue/)).toBeNull();
+  const region = screen.getByRole("region", { name: "Objectives" });
+  expect(region).toHaveTextContent(objective.name);
+  expect(region).toHaveTextContent("Lesson 1.2 · 3 independent answers of at least 12");
+  expect(region).toHaveTextContent("Not enough evidence");
+  expect(screen.queryByText(/grade|score/i)).toBeNull();
 });
 
-it("shows a recommended skill as text if lesson availability cannot be checked", async () => {
-  await page(progress, false);
-  expect(screen.getByRole("heading", { level: 1, name: "My skills" })).toBeVisible();
-  const panel = within(screen.getByTestId("recommended-next-panel"));
-  expect(panel.getByText(skill.title)).toBeVisible();
-  expect(panel.queryByRole("link")).toBeNull();
-});
-
-it("distinguishes empty progress from an error and offers no placement or unearned skill", async () => {
-  await page({
-    ...progress,
-    ready: [],
-    mastered: [],
-    reviewDue: [],
-    recommendedNext: [{ ...skill, state: "unknown" }],
-  });
-  expect(screen.queryByRole("alert")).toBeNull();
-  expect(screen.queryByTestId("recommended-next-panel")).toBeNull();
-  expect(screen.queryByText(skill.title)).toBeNull();
+it("distinguishes a student without work from an error and offers no placement", async () => {
+  await page([]);
+  expect(screen.queryByText(/could not load/i)).toBeNull();
   expect(screen.queryByRole("link", { name: /placement/i })).toBeNull();
   expect(screen.getByText("Go back to the dashboard to continue your lessons.")).toBeVisible();
   expect(screen.getByRole("link", { name: "Practice a specific skill" })).toHaveAttribute(
@@ -154,7 +116,7 @@ const skillReview = { name: "Review skill practice" };
 
 it("reopens the most recent unresolved skill question with no statement about grades or mastery", async () => {
   await page(
-    { ...progress, ready: [], mastered: [] },
+    [],
     false,
     [],
     [],
@@ -178,12 +140,11 @@ it("reopens the most recent unresolved skill question with no statement about gr
   );
   expect(area).toHaveTextContent("Check b.");
   expect(area).not.toHaveTextContent(/grade|mastery/i);
-  expect(screen.queryByTestId("recommended-next-panel")).toBeNull();
 });
 
 it("clears a corrected question and keeps a different skill separate", async () => {
   await page(
-    progress,
+    [],
     true,
     [],
     [],
@@ -194,33 +155,28 @@ it("clears a corrected question and keeps a different skill separate", async () 
   expect(screen.getByRole("heading", { level: 1, name: "My skills" })).toBeVisible();
 });
 
-it("keeps direct practice and progress if recent skill answers are unavailable", async () => {
-  await page(progress, true, [], [], [], new Error("Unavailable"));
+it("keeps direct practice if recent skill answers are unavailable", async () => {
+  await page([], true, [], [], [], new Error("Unavailable"));
   expect(screen.getByText(/could not load recent skill answers/i)).toBeVisible();
   expect(screen.getByRole("link", { name: "Practice a specific skill" })).toBeVisible();
   expect(screen.getByRole("heading", { level: 1, name: "My skills" })).toBeVisible();
 });
 
-it.each([null, new Error("Progress unavailable")])(
-  "offers retry and dashboard navigation if progress fails (%#)",
-  async (result) => {
-    await page(result);
-    expect(screen.getByRole("alert")).toHaveTextContent("Progress is unavailable");
-    expect(screen.getByRole("link", { name: "Retry" })).toHaveAttribute(
-      "href",
-      "/student/im3/knowledge-state",
-    );
-    expect(screen.queryByTestId("recommended-next-panel")).toBeNull();
-  },
-);
+it("keeps practice and the dashboard link if the objectives cannot load", async () => {
+  await page(new Error("Unavailable"), true, [], [next]);
+  expect(
+    screen.getByText("We could not load your objectives. Reload this page to try again."),
+  ).toBeVisible();
+  expect(screen.getByRole("link", { name: "Daily Practice" })).toBeVisible();
+  expect(screen.getByRole("region", scored)).toBeVisible();
+});
 
 const openStep = { lesson: "1.2", title: "Read the zeros", example: 4, correct: 1, nextExample: 5 };
 const next = { lesson: "1.2", skill: "Find the roots by graphing", example: 5, ready: true };
 const scored = { name: "Next question" };
-const noReady = { ...progress, ready: [] };
 
-it("opens the unused question even when there are no steps or recommendations", async () => {
-  await page(noReady, true, [], [next]);
+it("opens the unused question even when there are no steps", async () => {
+  await page([], true, [], [next]);
   expect(fetchInternalQuery).toHaveBeenCalledWith("student/knowledge_state:getNextIndependent", {
     studentId: "p1",
   });
@@ -247,7 +203,7 @@ it.each([false, true])(
       isAssigned: true,
     };
     await page(
-      noReady,
+      [],
       true,
       [],
       [task, { ...task, lesson: "6.1", example: 3 }],
@@ -277,7 +233,7 @@ const missed = { ...next, example: 4, reviewStep: "Check the constant" };
 const reviewRegion = { name: "Review a recent answer" };
 
 it("returns to a missed step without replacing a separate new question", async () => {
-  await page(noReady, true, [], [missed, next]);
+  await page([], true, [], [missed, next]);
   const review = within(screen.getByRole("region", reviewRegion));
   expect(review.getByText(missed.reviewStep)).toBeVisible();
   expect(review.getByRole("link", { name: "Review Lesson 1.2 · Example 4" })).toHaveAttribute(
@@ -291,7 +247,7 @@ it("returns to a missed step without replacing a separate new question", async (
 });
 
 it("offers the review by itself without calling it new practice", async () => {
-  await page(noReady, true, [], [missed]);
+  await page([], true, [], [missed]);
   expect(screen.getByRole("region", reviewRegion)).toBeVisible();
   expect(screen.queryByRole("region", scored)).toBeNull();
 });
@@ -299,7 +255,7 @@ it("offers the review by itself without calling it new practice", async () => {
 it("shows the new binomial error beside the original practice goal after a correction", async () => {
   const step = { ...openStep, lesson: "1.5", title: "Complete the square", correct: 0 };
   const review = { ...missed, lesson: "1.5", reviewStep: "Expand a squared binomial" };
-  await page(noReady, true, [step], [review], [{ ...dashboardLesson, slug: "module-1-lesson-5" }]);
+  await page([], true, [step], [review], [{ ...dashboardLesson, slug: "module-1-lesson-5" }]);
   const panel = within(screen.getByRole("region", { name: "Continue practice" }));
   expect(panel.getByText(step.title)).toBeVisible();
   expect(panel.getByText(/0 of 3/)).toBeVisible();
@@ -309,12 +265,12 @@ it("shows the new binomial error beside the original practice goal after a corre
 });
 
 it("shows the step only once if both recommendations name it", async () => {
-  await page(noReady, true, [openStep], [{ ...missed, reviewStep: openStep.title }]);
+  await page([], true, [openStep], [{ ...missed, reviewStep: openStep.title }]);
   expect(screen.getAllByText(/Read the zeros/)).toHaveLength(1);
 });
 
 it("keeps a different example separate from the open practice step", async () => {
-  await page(noReady, true, [openStep], [{ ...missed, example: 3 }]);
+  await page([], true, [openStep], [{ ...missed, example: 3 }]);
   const review = within(screen.getByRole("region", reviewRegion));
   expect(review.getByText(missed.reviewStep)).toBeVisible();
   expect(review.getByRole("link", { name: "Review Lesson 1.2 · Example 3" })).toBeVisible();
@@ -323,7 +279,7 @@ it("keeps a different example separate from the open practice step", async () =>
 });
 
 it("keeps one way back when the same question already has an open practice step", async () => {
-  await page(noReady, true, [openStep], [missed]);
+  await page([], true, [openStep], [missed]);
   expect(screen.getAllByRole("link", { name: "Review Lesson 1.2 · Example 4" })).toHaveLength(1);
   expect(screen.queryByRole("region", scored)).toBeNull();
 });
@@ -333,13 +289,13 @@ it.each([
   { ...missed, reviewStep: " " },
   { ...missed, reviewStep: 3 },
 ])("never offers an invalid review as new work (%#)", async (item) => {
-  await page(noReady, true, [], [item]);
+  await page([], true, [], [item]);
   expect(screen.queryByRole("region", reviewRegion)).toBeNull();
   expect(screen.queryByRole("region", scored)).toBeNull();
 });
 
 it("keeps practice first and opens only the lesson when the question is locked", async () => {
-  await page(noReady, true, [openStep], [{ ...next, ready: false }]);
+  await page([], true, [openStep], [{ ...next, ready: false }]);
   const headings = screen.getAllByRole("heading", { level: 2 });
   expect(headings[0]).toHaveTextContent("Continue practice");
   expect(headings[1]).toHaveTextContent(scored.name);
@@ -366,7 +322,7 @@ it.each([
   { ...next, example: 1.2 },
   { ...next, example: "5" },
 ])("keeps the page without a valid question (%#)", async (suggestion) => {
-  await page(noReady, true, [], suggestion instanceof Error ? suggestion : [suggestion]);
+  await page([], true, [], suggestion instanceof Error ? suggestion : [suggestion]);
   expect(screen.queryByRole("region", scored)).toBeNull();
   expect(screen.getByRole("heading", { level: 1, name: "My skills" })).toBeVisible();
   expect(fetchInternalQuery).not.toHaveBeenCalledWith("lessons", {
@@ -385,21 +341,21 @@ it.each(
     [dashboardLesson, { ...dashboardLesson, id: "duplicate" }],
   ].map((lessons) => ({ lessons })),
 )("omits an inaccessible or ambiguous question (%#)", async ({ lessons }) => {
-  await page(noReady, true, [], [missed, next], lessons);
+  await page([], true, [], [missed, next], lessons);
   expect(screen.queryByRole("region", reviewRegion)).toBeNull();
   expect(screen.queryByRole("region", scored)).toBeNull();
 });
 
 it("omits the question if the dashboard cannot confirm access", async () => {
-  await page(noReady, false, [], [next]);
+  await page([], false, [], [next]);
   expect(screen.queryByRole("region", scored)).toBeNull();
   expect(screen.getByText(/could not load your next work/i)).toBeVisible();
   expect(screen.queryByText(/Go back to the dashboard to continue/)).toBeNull();
   expect(screen.getByRole("heading", { level: 1, name: "My skills" })).toBeVisible();
 });
 
-it("opens the missed exercise even when there are no approved recommendations", async () => {
-  await page({ ...progress, ready: [] }, true, [
+it("opens the missed exercise even when there is no next question", async () => {
+  await page([], true, [
     openStep,
     { ...openStep, lesson: "7.4", correct: 2, nextExample: undefined },
   ]);
@@ -414,15 +370,14 @@ it("opens the missed exercise even when there are no approved recommendations", 
   expect(practice.getByText(/1 of 3/)).toBeVisible();
   expect(practice.getByText(/Try Example 5/)).toBeVisible();
   expect(practice.getAllByRole("link")).toHaveLength(1);
-  expect(screen.queryByTestId("recommended-next-panel")).toBeNull();
 });
 it("keeps the page when step practice cannot load", async () => {
-  await page(progress, true, new Error("Unavailable"));
+  await page([], true, new Error("Unavailable"));
   expect(screen.getByText(/could not load practice/i)).toBeVisible();
   expect(screen.getByRole("heading", { level: 1, name: "My skills" })).toBeVisible();
 });
 it("does not send a learner into a lesson when publication or access cannot be checked", async () => {
-  await page({ ...progress, ready: [] }, false, [openStep]);
+  await page([], false, [openStep]);
   expect(screen.queryByRole("link", { name: /Example 4/ })).toBeNull();
   expect(screen.getByRole("heading", { level: 1, name: "My skills" })).toBeVisible();
 });

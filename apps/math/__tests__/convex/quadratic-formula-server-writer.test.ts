@@ -27,7 +27,7 @@ import {
   getStudentProficiencySummaryHandler,
   getTeacherClassProficiencyHandler,
 } from "@/convex/objectiveProficiency";
-import { getStudentKnowledgeStateHandler } from "@/convex/student/knowledge_state";
+import { objectiveReports } from "@/convex/mastery";
 import { submitIm3PublishedEvidenceHandler } from "@/convex/learningEvidence";
 import { gradeLesson16Quiz, isLesson16QuizRequest } from "@/convex/lib/lesson_1_6_quiz";
 import { getLesson16QuizReceiptHandler, loadLesson16QuizAuthority } from "@/convex/activities";
@@ -938,7 +938,7 @@ describe("draft quadratic-formula server writer", () => {
       createdAt: 1,
       updatedAt: 1,
     });
-    f.table("classes").push({ _id: "classes:1", courseKey: "im3" });
+    f.table("classes").push({ _id: "classes:1", courseKey: "im3", teacherId: "profiles:teacher" });
     f.table("class_enrollments").push({
       _id: "class_enrollments:1",
       classId: "classes:1",
@@ -961,16 +961,14 @@ describe("draft quadratic-formula server writer", () => {
     const teacher = await getTeacherClassProficiencyHandler(f.ctx as never, {
       classId: "classes:1",
     });
-    const knowledge = await getStudentKnowledgeStateHandler(f.ctx as never, {
-      studentId: f.userId as never,
-    });
+    const objectives = await objectiveReports(f.ctx as never, f.userId as never, "im3", Date.now());
     expect(activityRead).toMatchObject({ id: f.activityId, componentKey: "quadratic-formula" });
     expect((lessonRead as any).phases[0].sections[0].content.activityId).toBe(f.activityId);
     expect(objective).toMatchObject({ objectiveId: IM3_QF_NODE });
     expect(JSON.stringify(student)).toContain(IM3_QF_NODE);
     expect(JSON.stringify(teacher)).toContain(IM3_QF_NODE);
-    expect(JSON.stringify(knowledge)).toContain(IM3_QF_NODE);
-    for (const result of [activityRead, lessonRead, objective, student, teacher, knowledge]) {
+    expect(objectives).toContainEqual(expect.objectContaining({ lessons: ["1.6"] }));
+    for (const result of [activityRead, lessonRead, objective, student, teacher, objectives]) {
       const serialized = JSON.stringify(result);
       expect(serialized).not.toContain("PRIVATE-QF-SEED");
       expect(serialized).not.toContain("privateSentinel");

@@ -27,7 +27,7 @@
 //      be built with `internalQuery`, never with the public `query` builder.
 //   4. The query flows permitted under `convex/parent/` are:
 //      - `listParentLinks*` (the parent's own link list).
-//      - `projectParentVisualization*` (parent-safe progress projection).
+//      - `projectParentVisualization*` (the objectives of a linked student).
 //
 // Status at HEAD: the contract is currently satisfied. `convex/parent/links.ts`
 // exports exactly the expected set:

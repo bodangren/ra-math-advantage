@@ -8,7 +8,6 @@ import { at, world, type Course, type Student } from "./world";
 vi.setConfig({ testTimeout: 60_000 });
 
 type World = Awaited<ReturnType<typeof world>>;
-const skill7a = "math.us-hs.skill.simplify-rational-expressions";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -17,27 +16,28 @@ afterEach(() => {
 /** The mastery views of one student. The student ID is removed, so that two students can be compared. */
 async function views(w: World, courseKey: Course, name: Student) {
   const studentId = w.students[name];
-  const projections = await w.run("parent/visualization:projectParentVisualizationQuery", {
+  const courses = await w.run("parent/visualization:projectParentVisualizationQuery", {
     studentId,
     parentProfileId: w.parent,
   });
   const result = {
-    student: await w.run("student/knowledge_state:getStudentKnowledgeState", {
-      studentId,
-      courseKey,
-    }),
-    parent: projections.find((item: { courseKey: string }) => item.courseKey === courseKey)
-      .projection,
+    student: await w.run("mastery:getObjectives", { studentId, courseKey, now: Date.now() }),
+    parent: courses.find((item: { courseKey: string }) => item.courseKey === courseKey).objectives,
     teacher: await w.run(getTeacherClassProficiencyHandler, {
       classId: w.classes[courseKey],
       studentIds: [studentId],
       now: Date.now(),
     }),
+    practice: await w.run("mastery:getPractice", { studentId, courseKey, now: Date.now() }),
   };
   return JSON.parse(JSON.stringify(result).replaceAll(studentId, "student")) as typeof result;
 }
 
-const ids = (nodes: { nodeId: string }[]) => nodes.map((node) => node.nodeId);
+type Objective = { lessons: string[]; state: string; results: number };
+const stateOf = (rows: Objective[], lesson: string) =>
+  rows
+    .filter(({ lessons }) => lessons.includes(lesson))
+    .map(({ state, results }) => ({ state, results }));
 
 describe("Scenario 5: a proven skill passes its review date", () => {
   async function overdue() {
@@ -68,7 +68,7 @@ describe("Scenario 5: a proven skill passes its review date", () => {
     return { w, answers, before, teacherCount, queue, dueItems };
   }
 
-  it("today: the teacher sees three overdue reviews and the student has no question", async () => {
+  it("today: the teacher sees three overdue reviews and the old queue has no question", async () => {
     const { w, answers, before, teacherCount, queue } = await overdue();
     expect(answers.map(({ score, maxScore }) => [score, maxScore])).toEqual([
       [6, 6],
@@ -80,10 +80,14 @@ describe("Scenario 5: a proven skill passes its review date", () => {
       { ok: true },
       { ok: true },
     ]);
-    expect(ids(before.student.mastered)).toEqual([skill7a]);
+    // Three answers are evidence. The time without practice makes a review due, but it removes nothing.
+    const evidence = [{ state: "not enough evidence", results: 3 }];
+    expect(stateOf(before.student, "7.1")).toEqual(evidence);
+    expect(before.practice.reviews).toBe(0);
     const now = await views(w, "im3", "Ana");
-    expect(ids(now.student.mastered)).toEqual([]);
-    expect(ids(now.student.reviewDue)).toEqual([skill7a]);
+    expect(now.student).toEqual(before.student);
+    expect(now.parent).toEqual(before.student);
+    expect(now.practice.reviews).toBe(1);
     expect(teacherCount).toBe(3);
     expect(queue).toMatchObject({ items: [], dueReviewCount: 0 });
   });
@@ -125,25 +129,38 @@ describe("Scenario 6: one student is all correct and one is all wrong", () => {
     };
   }
 
-  function expectDifferentViews({ Ana, Ben }: Awaited<ReturnType<typeof sameWork>>) {
-    expect(Ana.student).not.toEqual(Ben.student);
-    expect(Ana.parent).not.toEqual(Ben.parent);
-    expect(Ana.teacher).not.toEqual(Ben.teacher);
-  }
-
   it.each([
     ["im1", 10],
     ["im2", 10],
     ["precalc", 16],
-  ] as const)("today: the three mastery views are equal in %s", async (courseKey, total) => {
+  ] as const)("the practice report names the skills of Ben in %s", async (courseKey, total) => {
     const { w, points, Ana, Ben } = await sameWork(courseKey);
     expect(points).toEqual({ Ana: [total, total], Ben: [0, total] });
     expect(w.rows.srs_review_log ?? []).toEqual([]);
-    expect(Ana).toEqual(Ben);
-    expect(Ana.student.mastered).toEqual([]);
-    expect(Ana.parent.canDoSummary).toBe("No skills mastered yet");
-    expect(Ana.teacher).toEqual([]);
+    expect(Ana.practice.help).toEqual([]);
+    expect(Ben.practice.help).not.toEqual([]);
+    // The old class report reads only the review cards, which these courses do not make.
+    expect([Ana.teacher, Ben.teacher]).toEqual([[], []]);
   });
+
+  // IM2 is not in this list. Its objectives of Lessons 11.6 and 11.7 are not measured yet.
+  it.each([
+    ["im1", "7.4", 5],
+    ["im3", "7.1", 6],
+    ["precalc", "1.2", 4],
+  ] as const)(
+    "the student and parent objectives differ in %s Lesson %s",
+    async (courseKey, lesson, results) => {
+      const { Ana, Ben } = await sameWork(courseKey);
+      for (const view of ["student", "parent"] as const) {
+        expect(stateOf(Ana[view], lesson)).toContainEqual({
+          state: "not enough evidence",
+          results,
+        });
+        expect(stateOf(Ben[view], lesson)).toContainEqual({ state: "difficulty", results });
+      }
+    },
+  );
 
   // The lists of saved work do differ today. They report results, not mastery.
   it("today: the lists of saved work differ in im1, im2 and precalc", async () => {
@@ -170,16 +187,9 @@ describe("Scenario 6: one student is all correct and one is all wrong", () => {
     expect(await scores("Ben")).toEqual([0, 0, 0, 0]);
   });
 
-  it("required, passes today: the student, parent and teacher views differ in im3", async () => {
-    const result = await sameWork("im3");
-    expect(result.points).toEqual({ Ana: [52, 52], Ben: [0, 52] });
-    expectDifferentViews(result);
-  });
-
-  it("today: im3 shows Ana's proven skill and calls Ben's skills not proficient", async () => {
-    const { Ana, Ben } = await sameWork("im3");
-    expect(ids(Ana.student.mastered)).toEqual([skill7a]);
-    expect(ids(Ben.student.mastered)).toEqual([]);
+  it("the class report calls Ana's skill proficient and Ben's skills not proficient in im3", async () => {
+    const { points, Ana, Ben } = await sameWork("im3");
+    expect(points).toEqual({ Ana: [52, 52], Ben: [0, 52] });
     const proficient = (rows: { isProficient: boolean }[]) => rows.map((row) => row.isProficient);
     expect(proficient(Ana.teacher)).toEqual([true, false, false]);
     expect(proficient(Ben.teacher)).toEqual([false, false, false]);
@@ -199,7 +209,7 @@ describe("Scenario 8: a student is perfect in Lesson 9.1", () => {
     return { w, answers, Ana: await views(w, "im3", "Ana"), Ben: await views(w, "im3", "Ben") };
   }
 
-  it("today: six perfect exercises are saved and give no evidence", async () => {
+  it("six perfect exercises give evidence for the two objectives of the lesson", async () => {
     const { w, answers, Ana, Ben } = await perfect([...examples["9a"], ...examples["9b"]]);
     expect(answers.map(({ score, maxScore }) => [score, maxScore])).toEqual([
       [1, 1],
@@ -213,9 +223,25 @@ describe("Scenario 8: a student is perfect in Lesson 9.1", () => {
     expect(answers.flatMap(({ jobs }) => jobs)).toEqual(
       Array(6).fill({ ok: false, skipped: true, reason: "no_blueprint" }),
     );
-    expect(w.rows.srs_cards ?? []).toEqual([]);
-    expect(w.rows.srs_review_log ?? []).toEqual([]);
-    expect(Ana.teacher).toEqual([]);
-    expect(Ana).toEqual(Ben);
+    const counts = async (name: Student) =>
+      Object.fromEntries(
+        (
+          await w.run("mastery:getObjectives", {
+            studentId: w.students[name],
+            courseKey: "im3",
+            now: Date.now(),
+          })
+        )
+          .filter((row: { lessons: string[] }) => row.lessons.includes("9.1"))
+          .map((row: { name: string; results: number }) => [row.name, row.results]),
+      );
+    expect(await counts("Ana")).toEqual({
+      "draw angles in standard position": 3,
+      "convert between degree and radian measures of angles": 3,
+    });
+    expect(await counts("Ben")).toEqual({
+      "draw angles in standard position": 0,
+      "convert between degree and radian measures of angles": 0,
+    });
   });
 });

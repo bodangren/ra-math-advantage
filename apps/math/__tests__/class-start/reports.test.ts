@@ -7,7 +7,6 @@ import {
   getTeacherStudentDetail,
 } from "@/convex/teacher";
 import { buildStudentDashboardViewModel, type StudentDashboardUnit } from "@/lib/student/dashboard";
-import { resolveStudentSkills } from "@/lib/student/skill-lessons.server";
 import { topic11Db } from "../precalc/convex/topic11Db";
 
 const now = 1000;
@@ -219,38 +218,4 @@ describe("class start", () => {
       "/student/im3/lesson/module-5-lesson-1?phase=1",
     );
   });
-});
-
-it("does not recommend a lesson before the class start as the next step", () => {
-  const node = {
-    nodeId: "math.im2.skill.10.2.rewrite-expressions-with-negative-exponents-using-positive-e",
-    title: "Negative exponents",
-    state: "ready",
-  };
-  const units: StudentDashboardUnit[] = [
-    {
-      unitNumber: 10,
-      unitTitle: "Exponents",
-      lessons: ["1", "2", "3"].map((n) => ({
-        id: n,
-        unitNumber: 10,
-        title: n,
-        slug: `module-10-lesson-${n}`,
-        completedPhases: 0,
-        totalPhases: 1,
-        progressPercentage: 0,
-        isLocked: false,
-        isAssigned: true,
-      })),
-    },
-  ];
-  const recommend = (beforeStart: boolean) =>
-    resolveStudentSkills(
-      { ready: [node], recommendedNext: [node] } as any,
-      buildStudentDashboardViewModel([{ ...units[0], ...(beforeStart && { beforeStart }) }], "im2")
-        .units,
-      "im2",
-    );
-  expect(recommend(false).recommendedNext).toHaveLength(1);
-  expect(recommend(true)).toMatchObject({ ready: [{ title: node.title }], recommendedNext: [] });
 });

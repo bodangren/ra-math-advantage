@@ -1,93 +1,62 @@
 // @vitest-environment node
 /** Scenario 11 of measure/tracks/mastery-advantage-foundation_20261228/spec.md. */
 import { afterAll, describe, expect, it, vi } from "vitest";
-import type { KnowledgeSpace } from "@math-platform/knowledge-space-core";
-import { at, world, type Course } from "./world";
+import { question } from "@/lib/practice/skill-questions";
+import { at, world } from "./world";
 
 // The full seed is slow under load.
 vi.setConfig({ testTimeout: 60_000 });
 
-type World = Awaited<ReturnType<typeof world>>;
-
 const SHARED = "math.us-hs.skill.";
-const links = [
+const courses = [
   {
     course: "im3",
-    source: SHARED + "understand-and-use-the-imaginary-unit-i",
-    target: "math.im3.skill.1.3.perform-operations-with-complex-numbers",
+    lesson: "7.4",
+    next: SHARED + "find-excluded-inputs-from-original-denominators",
   },
-  {
-    course: "precalc",
-    source: SHARED + "find-rational-function-zeros-with-domain-restrictions",
-    target: "math.precalc.skill.1.8.solve-rational-inequalities-by-sign-chart",
-  },
+  { course: "precalc", lesson: "1.8", next: SHARED + "solve-rational-inequalities-by-sign-chart" },
 ] as const;
-
-// Only the graph data changes: the two real links and their skills are approved, and each source has
-// the shared ID that the exercises credit. All functions are real.
-vi.mock("@/lib/curriculum/skill-graph-loader", async (importActual) => {
-  const actual = await importActual<typeof import("@/lib/curriculum/skill-graph-loader")>();
-  const targets = [
-    "math.im3.skill.1.3.perform-operations-with-complex-numbers",
-    "math.precalc.skill.1.8.solve-rational-inequalities-by-sign-chart",
-  ];
-  const real = actual.loadMathGraph();
-  const edges = real.edges.filter(
-    ({ type, targetId }) => type === "prerequisite_for" && targets.includes(targetId),
-  );
-  const used = new Set(edges.flatMap((edge) => [edge.sourceId, edge.targetId]));
-  const sources = new Set(edges.map((edge) => edge.sourceId));
-  const shared = (id: string) =>
-    sources.has(id) ? id.replace(/^math\.\w+\.skill\.\d+\.\d+\./, "math.us-hs.skill.") : id;
-  const graph: KnowledgeSpace = {
-    nodes: real.nodes.map((node) =>
-      used.has(node.id) ? { ...node, id: shared(node.id), reviewStatus: "approved" } : node,
-    ),
-    edges: real.edges.map((edge) => ({
-      ...edge,
-      sourceId: shared(edge.sourceId),
-      targetId: shared(edge.targetId),
-      ...(edges.includes(edge) ? { reviewStatus: "approved" as const } : {}),
-    })),
-  };
-  return { ...actual, loadMathGraph: () => graph };
-});
+const ZEROS = SHARED + "find-rational-function-zeros-with-domain-restrictions";
 
 afterAll(() => void vi.useRealTimers());
 
 describe("Scenario 11: a student returns after 80 days without practice", () => {
-  const page = (w: World, courseKey: Course) =>
-    w.run("student/knowledge_state:getStudentKnowledgeState", {
-      studentId: w.students.Ana,
-      courseKey,
-    });
-  /** The lists of the student page that hold the skill. */
-  const lists = (state: object, id: string) =>
-    Object.entries(state)
-      .filter(
-        ([name, list]) =>
-          name !== "recommendedNext" &&
-          Array.isArray(list) &&
-          list.some((node) => node.nodeId === id),
-      )
-      .map(([name]) => name);
-
-  async function proven() {
+  it.each(courses)("$course offers a review and keeps the evidence", async (item) => {
+    const { course, lesson, next } = item;
     at(0);
     const w = await world();
-    const answers = [];
-    for (const example of [1, 8, 9]) answers.push(await w.answer("Ana", "im3", "1.3", example));
-    for (const example of [2, 7, 8]) answers.push(await w.answer("Ana", "im3", "7.4", example));
-    return { w, answers };
-  }
+    for (const example of [2, 7, 8]) {
+      const { score, maxScore } = await w.answer("Ana", "im3", "7.4", example);
+      expect(score).toBe(maxScore);
+    }
+    await w.lesson(course, lesson);
+    const ask = (name: string) =>
+      w.run("mastery:" + name, {
+        studentId: w.students.Ana,
+        courseKey: course,
+        now: Date.now(),
+      });
+    const before = await ask("getObjectives");
+    expect(before).toContainEqual(
+      expect.objectContaining({ lessons: [lesson], state: "not enough evidence", results: 3 }),
+    );
+    expect((await ask("getNext")).question).toMatchObject({ skillId: next, reason: "class" });
+    expect(await ask("getPractice")).toMatchObject({ reviews: 0, help: [] });
 
-  it.each(links)("today $course blocks the next skill", async ({ course, source, target }) => {
-    const { w, answers } = await proven();
-    expect(answers.map(({ score, maxScore }) => score === maxScore)).toEqual(Array(6).fill(true));
-    const before = await page(w, course);
-    expect([lists(before, source), lists(before, target)]).toEqual([["mastered"], ["ready"]]);
     at(80);
-    const after = await page(w, course);
-    expect([lists(after, source), lists(after, target)]).toEqual([["reviewDue"], ["blocked"]]);
+    expect(await ask("getObjectives")).toEqual(before);
+    expect(await ask("getPractice")).toMatchObject({ reviews: 1, help: [] });
+    const { question: review } = await ask("getNext");
+    expect(review).toMatchObject({ skillId: ZEROS, reason: "review" });
+    // One review is sufficient. Then the class work continues.
+    const answers = question(review.skillId, review.form)!.fields.map(([, key]) => String(key));
+    await w.run("mastery:saveAnswer", {
+      studentId: w.students.Ana,
+      courseKey: course,
+      skillId: review.skillId,
+      form: review.form,
+      answers,
+    });
+    expect((await ask("getNext")).question).toMatchObject({ skillId: next, reason: "class" });
   });
 });
