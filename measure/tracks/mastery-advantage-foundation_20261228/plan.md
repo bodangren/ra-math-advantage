@@ -306,6 +306,16 @@ Codex review 5 (29 December, `codex-review-5.md`): not approved for all four cou
 - [x] The IM2 report has 123 objectives. Five entries were not in the upstream list. Their skills stay in Daily Practice. The seven topic labels of Module 1 are not objectives, as the list says.
 - [x] Skill 1194 does not need 732. Skill 1197 needs 290 and not 288.
 - [x] Found with the browser test: the steps of the IM3 examples showed text such as "sqrt(-9)" as letters. They show as math now.
+- [x] Repeat the simulations, all tests, the build and the browser tests. Send the result to Codex.
+
+Codex review 6 (29 December, `codex-review-6.md`): not approved for all four courses. Findings 1, 2, 4 and 5 of review 5 are fixed. The corrections:
+
+- [x] A question does not return in another skill or course. The search compares the expression or the data, with new names for the variables, and the answers. It removed all three repeated binomial expansions.
+- [x] A proof does not return with other names for the points. The SAS proofs have eight figures and not three. A histogram does not return with another story.
+- [x] Each pair of an objective and a required skill was checked (971 pairs): is there an easier path without the operation of the objective? 15 skills do not prove their earlier objective now. In 11 skills, the question types without the operation are skipped. Two question types of skill 458 now ask for a counterexample.
+- [x] The proofs for SSS and SAS do not show the postulate. The student selects it.
+- [x] Lesson 7.1, Example 3 has the correct product. The text of all lessons of the four courses was checked step by step. About 70 statements, steps and exercises are corrected.
+- [x] The formulas of IM3 Modules 6 to 9 showed as code, for example `sin theta = y/r`. They show as math now.
 - [ ] Repeat the simulations, all tests, the build and the browser tests. Send the result to Codex.
 
 Simulation with the graph and the rules after review 2. It uses 12 Daily Practice questions each day and no lesson work. "Proven" counts proficient, mastered and review due.
@@ -325,7 +335,8 @@ Server load: the class mastery page passed the limit of 1 second on a busy compu
 
 Known limits after the check of 29 December:
 
-- 292 skills prove no reported objective. They stay as practice and as prerequisites. The upstream IM2 list has no objective for Lessons 1.5 and 5.8.
+- 307 skills prove no reported objective. They stay as practice and as prerequisites. The upstream IM2 list has no objective for Lessons 1.5 and 5.8.
+- Some IM3 review quizzes show plain notation such as `sqrt(12)`. The quizzes do not count for mastery. A change of the option text would separate stored answers from their question.
 - No question type asks for equations with sec, csc or cot.
 - About one third of the IM1 and IM2 lesson questions (307 of 945) ask only for a part of a skill. They do not count as evidence. Daily Practice supplies the evidence.
 

@@ -1069,6 +1069,15 @@ const primeRules = [
 const rule = ([a, b, c]: number[], n = "n") => sum([a, `${n}²`], [b, n], [c, ""]);
 const valueOf = ([a, b, c]: number[], n: number) => a * n * n + b * n + c;
 const first = (fails: (n: number) => boolean) => range(1, 200).find(fails) ?? 0;
+/** A true conjecture has no counterexample. A stronger conjecture, that is false, asks for one. */
+const stronger = (value: (n: number) => number, d: number): Field => {
+  const fails = (k: number) => first((n) => value(n) % (k * d) !== 0);
+  const k = [2, 3, 4, 5].find((m) => fails(m) > 1) ?? 2;
+  return [
+    `Another conjecture says that each of these values is divisible by ${k * d}. Smallest positive integer n that is a counterexample`,
+    fails(k),
+  ];
+};
 /** The number of consecutive integers, the divisor. */
 /** n² + p > kn is false for the first time at a number from 3 to 6. */
 const inequalities = [
@@ -1202,7 +1211,7 @@ const conjectures = rotate(
         [
           pick("Conjecture", n ? "False" : "True", TRUTH),
           [`Smallest counterexample n. ${ZERO_RULE}`, n],
-          ["Value of the sum for n = 2", total(2)],
+          n ? ["Value of the sum for n = 2", total(2)] : stronger(total, d),
         ],
         "Find the sums for n = 1, 2 and 3. Divide each sum by the number in the conjecture. For a conjecture that seems true, add all the terms with n and all the numbers.",
       );
@@ -1234,6 +1243,14 @@ const conjectures = rotate(
           AGREES,
           DISPROVES,
         ]),
+        ...(agrees
+          ? [
+              [
+                `Perimeter of a rectangle with this area and a width of ${w1} m. Use it to disprove the conjecture`,
+                perimeter(w1),
+              ] as Field,
+            ]
+          : []),
       ],
       "Put the width into the first formula. Put the length and the width into the second formula. Compare the perimeter with the conjecture. One example cannot test all rectangles.",
     );
@@ -1270,7 +1287,7 @@ const conjectures = rotate(
       [
         pick("Conjecture", n ? "False" : "True", TRUTH),
         [`Smallest counterexample n. ${ZERO_RULE}`, n],
-        [`Value of ${rule(r)} for n = 4`, valueOf(r, 4)],
+        n ? [`Value of ${rule(r)} for n = 4`, valueOf(r, 4)] : stronger((k) => valueOf(r, k), d),
       ],
       "Find the values for n = 1, 2, 3 and 4. Divide each value by the number in the conjecture.",
     );

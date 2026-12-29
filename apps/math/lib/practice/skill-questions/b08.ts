@@ -1738,7 +1738,10 @@ const trigRatios = rotate(
       `A ${given}. Find its other sides in exact form. Then use the sides to find the exact ratios for θ = ${degrees}°.`,
       [
         degrees === 45
-          ? [`The hypotenuse is ${n}√k ${u}. Enter k`, 2]
+          ? [
+              `The hypotenuse is c = ${n}√2 ${u}. Enter c, to the nearest tenth`,
+              round(n * Math.SQRT2, 1),
+            ]
           : [`Hypotenuse in ${u}`, 2 * n],
         ["sin θ", e.sin, ["1/2", "√2/2", "√3/2", "√3/3"]],
         ["cos θ", e.cos, ["1/2", "√2/2", "√3/2", "√3/3"]],

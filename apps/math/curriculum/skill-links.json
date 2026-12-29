@@ -303,12 +303,7 @@
    "lessons": [
     "im1 2.5"
    ],
-   "objectives": [
-    [
-     "Solve absolute value equations",
-     "im1 2.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.solve-absolute-value-equations-of-the-form",
@@ -2275,12 +2270,7 @@
    "lessons": [
     "im1 6.1"
    ],
-   "objectives": [
-    [
-     "Solve inequalities in multiple steps",
-     "im1 6.1"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.solve-literal-inequalities-with-unknown-coefficient-signs",
@@ -3714,12 +3704,7 @@
     "im1 8.5",
     "im3 5.4"
    ],
-   "objectives": [
-    [
-     "5f. Generate geometric sequences",
-     "im3 5.4"
-    ]
-   ],
+   "objectives": [],
    "root": "The student divides each term by the term before it. This is arithmetic from before IM1."
   },
   {
@@ -4231,12 +4216,7 @@
    "lessons": [
     "im1 9.3"
    ],
-   "objectives": [
-    [
-     "Gather data and evaluate bias",
-     "im1 9.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.evaluate-pictorial-graph-misrepresentation",
@@ -4245,12 +4225,7 @@
    "lessons": [
     "im1 9.3"
    ],
-   "objectives": [
-    [
-     "Gather data and evaluate bias",
-     "im1 9.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.evaluate-when-a-biased-sample-can-be-valid",
@@ -8450,12 +8425,7 @@
    "lessons": [
     "im2 9.6"
    ],
-   "objectives": [
-    [
-     "Solve systems of inequalities in two variables",
-     "im2 9.6"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.apply-linear-programming-to-real-world-optimization-problems",
@@ -9878,12 +9848,7 @@
    "lessons": [
     "im3 1.2"
    ],
-   "objectives": [
-    [
-     "1c. Solve quadratic equations by graphing",
-     "im3 1.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.solve-a-quadratic-equation-with-one-real-solution-by-graphing",
@@ -9892,12 +9857,7 @@
    "lessons": [
     "im3 1.2"
    ],
-   "objectives": [
-    [
-     "1c. Solve quadratic equations by graphing",
-     "im3 1.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.perform-operations-with-complex-numbers",
@@ -10153,12 +10113,7 @@
     "im3 2.1",
     "ap-precalc 1.4"
    ],
-   "objectives": [
-    [
-     "1.4.A Identify key characteristics of polynomial functions related to rates of change",
-     "ap-precalc 1.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.approximate-zeros-by-graphing-polynomial-functions",
@@ -12421,12 +12376,7 @@
    "lessons": [
     "ap-precalc 1.12"
    ],
-   "objectives": [
-    [
-     "1.12.A Construct a function that is an additive and/or multiplicative transformation of another function",
-     "ap-precalc 1.12"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.select-function-models-using-successive-differences",
@@ -13034,12 +12984,7 @@
    "lessons": [
     "ap-precalc 4.9"
    ],
-   "objectives": [
-    [
-     "4.9.A Represent planar motion in terms of vector-valued functions",
-     "ap-precalc 4.9"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.construct-a-vector-position-function",
@@ -13930,12 +13875,7 @@
    "lessons": [
     "im2 2.5"
    ],
-   "objectives": [
-    [
-     "Solve problems using the properties of rhombi",
-     "im2 2.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.decide-whether-two-polygons-are-similar",
@@ -15316,12 +15256,7 @@
    "lessons": [
     "im2 2.5"
    ],
-   "objectives": [
-    [
-     "Solve problems using the properties of rhombi",
-     "im2 2.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.use-aa-similarity-and-parallel-lines-to-find-lengths",
@@ -15683,12 +15618,7 @@
    "lessons": [
     "im3 4.6"
    ],
-   "objectives": [
-    [
-     "4m. Solve radical equations by graphing systems of equations",
-     "im3 4.6"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.solve-radical-equations-that-give-a-quadratic-equation",
@@ -15925,12 +15855,7 @@
    "lessons": [
     "im2 13.5"
    ],
-   "objectives": [
-    [
-     "Solve equations and determine extraneous solutions using trigonometric identities",
-     "im2 13.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.solve-trigonometric-equations-by-squaring-each-side",

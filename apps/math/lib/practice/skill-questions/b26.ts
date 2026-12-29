@@ -1673,7 +1673,12 @@ const relateFit = rotate(
     );
   },
   (i) => {
-    const [first, second] = [at(modelRows, i), at(modelRows, 4 * i + 4)];
+    // Each cycle through the models has other slopes and intercepts.
+    const [first, second] = [i, 4 * i + 4].map((k): [number, number, boolean] => {
+      const [m, b, constantFirst] = at(modelRows, k);
+      const cycle = Math.floor(i / modelRows.length);
+      return [round(m * (1 + 0.5 * cycle), 3), round(b + 7 * cycle, 1), constantFirst];
+    });
     const loose = [i % 4 === 1 || i % 4 === 2, i % 4 === 0 || i % 4 === 2];
     const closeTo = (row: [number, number, boolean], far: boolean) =>
       CLOSE[far ? 2 : row[0] > 0 ? 0 : 1];
