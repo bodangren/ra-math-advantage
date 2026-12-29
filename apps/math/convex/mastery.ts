@@ -145,13 +145,20 @@ async function nextFor(ctx: QueryCtx, studentId: Id<"profiles">, courseKey: stri
     answersToday(ctx, studentId, courseKey, now),
   ]);
   const today = todayRows.length;
-  const targets = [
-    ...new Set(lessons.flatMap((n) => skillsOfLesson(courseKey, n)).map((s) => s.id)),
-  ];
   // Ordinary class questions stop when each objective of the skill is proven. Reviews continue.
   const objectives = reportsFor(courseKey, lessons, results, now);
   const open = new Set(objectives.filter((o) => !PROVEN.has(o.state)).flatMap((o) => o.skillIds));
   const measured = new Set(objectives.flatMap((o) => o.skillIds));
+  // An objective can also need a skill of an earlier lesson. The skills that prove an objective
+  // of these lessons come first.
+  const lessonSkills = lessons.flatMap((n) => skillsOfLesson(courseKey, n)).map((s) => s.id);
+  const targets = [
+    ...new Set([
+      ...lessonSkills.filter((id) => measured.has(id)),
+      ...[...open].filter((id) => isTaughtBy(courseKey, lessons, id)),
+      ...lessonSkills,
+    ]),
+  ];
   const answered = Map.groupBy(results, (result) => result.skillId);
   const needed = new Set(
     targets.filter((id) =>

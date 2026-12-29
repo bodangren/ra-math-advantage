@@ -13,7 +13,11 @@ type Submission = {
   submissionData: { parts: Part[] };
 };
 
-const exercises: Record<string, string> = credit.assigned;
+const exercises: Record<string, string> = {
+  ...credit.assigned,
+  // Lesson 6.3 needs logarithms for its inequality. Lesson 5.2 uses equal bases.
+  "6.3-4": "math.us-hs.skill.solve-exponential-inequalities-by-using-common-logarithms",
+};
 const checkpoints: Record<string, Record<string, string | null>> = checkpointSkills;
 const format =
   /^math\.(im[123])\.lesson\.(\d+)\.(\d+)\.(?:(checkpoint)|(?:example-(\d+)\.)?independent)$/;

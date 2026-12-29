@@ -2100,50 +2100,6 @@
     [
      "Describe paired data with scatter plots",
      "im1 5.3"
-    ],
-    [
-     "Distinguish causal relationships from correlations",
-     "im1 5.3"
-    ],
-    [
-     "model datasets with natural logarithmic functions using technology",
-     "im1 5.3"
-    ],
-    [
-     "Describe paired data with scatter plots",
-     "im1 5.4"
-    ],
-    [
-     "Distinguish causal relationships from correlations",
-     "im1 5.4"
-    ],
-    [
-     "model datasets with natural logarithmic functions using technology",
-     "im1 5.4"
-    ],
-    [
-     "Describe paired data with scatter plots",
-     "im3 5.5"
-    ],
-    [
-     "Distinguish causal relationships from correlations",
-     "im3 5.5"
-    ],
-    [
-     "model datasets with natural logarithmic functions using technology",
-     "im3 5.5"
-    ],
-    [
-     "Describe paired data with scatter plots",
-     "im3 6.4"
-    ],
-    [
-     "Distinguish causal relationships from correlations",
-     "im3 6.4"
-    ],
-    [
-     "model datasets with natural logarithmic functions using technology",
-     "im3 6.4"
     ]
    ]
   },
@@ -12848,32 +12804,7 @@
     "im3 5.5",
     "im3 6.4"
    ],
-   "objectives": [
-    [
-     "Fit a quadratic function to data",
-     "im2 12.8"
-    ],
-    [
-     "model datasets with natural logarithmic functions using technology",
-     "im2 12.8"
-    ],
-    [
-     "Fit a quadratic function to data",
-     "im3 5.5"
-    ],
-    [
-     "model datasets with natural logarithmic functions using technology",
-     "im3 5.5"
-    ],
-    [
-     "Fit a quadratic function to data",
-     "im3 6.4"
-    ],
-    [
-     "model datasets with natural logarithmic functions using technology",
-     "im3 6.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.find-compositions-of-functions",
@@ -14336,38 +14267,6 @@
     [
      "solve exponential equations",
      "im3 5.2"
-    ],
-    [
-     "understand the natural base e, and use it to solve problems",
-     "im3 5.2"
-    ],
-    [
-     "write and evaluate logarithms",
-     "im3 5.2"
-    ],
-    [
-     "solve exponential equations",
-     "im3 5.3"
-    ],
-    [
-     "understand the natural base e, and use it to solve problems",
-     "im3 5.3"
-    ],
-    [
-     "write and evaluate logarithms",
-     "im3 5.3"
-    ],
-    [
-     "solve exponential equations",
-     "im3 6.1"
-    ],
-    [
-     "understand the natural base e, and use it to solve problems",
-     "im3 6.1"
-    ],
-    [
-     "write and evaluate logarithms",
-     "im3 6.1"
     ]
    ]
   },
@@ -14376,25 +14275,12 @@
    "title": "Solve exponential inequalities in one variable",
    "goal": "5d",
    "lessons": [
-    "im3 5.2",
-    "im3 6.3"
+    "im3 5.2"
    ],
    "objectives": [
     [
-     "solve exponential equations by using common logarithms",
-     "im3 5.2"
-    ],
-    [
      "solve exponential inequalities",
      "im3 5.2"
-    ],
-    [
-     "solve exponential equations by using common logarithms",
-     "im3 6.3"
-    ],
-    [
-     "solve exponential inequalities",
-     "im3 6.3"
     ]
    ]
   },
@@ -14424,18 +14310,6 @@
     [
      "understand the natural base e, and use it to solve problems",
      "im3 5.3"
-    ],
-    [
-     "write and solve exponential growth and decay equations using logarithms",
-     "im3 5.3"
-    ],
-    [
-     "understand the natural base e, and use it to solve problems",
-     "im3 6.4"
-    ],
-    [
-     "write and solve exponential growth and decay equations using logarithms",
-     "im3 6.4"
     ]
    ]
   },
@@ -14567,26 +14441,6 @@
    "objectives": [
     [
      "Describe assumptions and restrictions related to building a function model.",
-     "im3 5.5"
-    ],
-    [
-     "model datasets with natural logarithmic functions using technology",
-     "im3 5.5"
-    ],
-    [
-     "Describe assumptions and restrictions related to building a function model.",
-     "im3 6.4"
-    ],
-    [
-     "model datasets with natural logarithmic functions using technology",
-     "im3 6.4"
-    ],
-    [
-     "Describe assumptions and restrictions related to building a function model.",
-     "ap-precalc 1.13"
-    ],
-    [
-     "model datasets with natural logarithmic functions using technology",
      "ap-precalc 1.13"
     ]
    ]
@@ -14601,19 +14455,11 @@
    ],
    "objectives": [
     [
-     "Identify key characteristics of logarithmic functions.",
-     "im3 6.1"
-    ],
-    [
      "graph logarithmic functions",
      "im3 6.1"
     ],
     [
      "Identify key characteristics of logarithmic functions.",
-     "ap-precalc 2.11"
-    ],
-    [
-     "graph logarithmic functions",
      "ap-precalc 2.11"
     ]
    ]
@@ -14628,19 +14474,11 @@
    ],
    "objectives": [
     [
-     "Construct the inverse function for exponential and logarithmic functions.",
-     "im3 6.1"
-    ],
-    [
      "write and evaluate logarithms",
      "im3 6.1"
     ],
     [
      "Construct the inverse function for exponential and logarithmic functions.",
-     "ap-precalc 2.13"
-    ],
-    [
-     "write and evaluate logarithms",
      "ap-precalc 2.13"
     ]
    ]
@@ -14657,10 +14495,6 @@
     [
      "write and evaluate logarithms",
      "im3 6.1"
-    ],
-    [
-     "write and evaluate logarithms",
-     "im3 6.4"
     ]
    ]
   },
@@ -14675,27 +14509,11 @@
    ],
    "objectives": [
     [
-     "Rewrite logarithmic expressions in equivalent forms.",
-     "im3 6.2"
-    ],
-    [
      "simplify logarithmic expressions",
      "im3 6.2"
     ],
     [
      "Rewrite logarithmic expressions in equivalent forms.",
-     "im3 6.4"
-    ],
-    [
-     "simplify logarithmic expressions",
-     "im3 6.4"
-    ],
-    [
-     "Rewrite logarithmic expressions in equivalent forms.",
-     "ap-precalc 2.12"
-    ],
-    [
-     "simplify logarithmic expressions",
      "ap-precalc 2.12"
     ]
    ]
@@ -14717,10 +14535,6 @@
     [
      "solve logarithmic equations",
      "im3 6.3"
-    ],
-    [
-     "solve logarithmic equations",
-     "im3 6.4"
     ]
    ]
   },
@@ -14729,24 +14543,17 @@
    "title": "Evaluate logarithmic expressions and convert between forms",
    "goal": null,
    "lessons": [
+    "im3 6.1",
     "im3 6.3",
     "ap-precalc 2.9"
    ],
    "objectives": [
     [
-     "Evaluate logarithmic expressions.",
-     "im3 6.3"
-    ],
-    [
      "write and evaluate logarithms",
      "im3 6.3"
     ],
     [
      "Evaluate logarithmic expressions.",
-     "ap-precalc 2.9"
-    ],
-    [
-     "write and evaluate logarithms",
      "ap-precalc 2.9"
     ]
    ]
@@ -15726,67 +15533,11 @@
    ],
    "objectives": [
     [
-     "Construct representations of the tangent function using the unit circle.",
-     "im3 9.2"
-    ],
-    [
-     "Determine the sine, cosine, and tangent of an angle using the unit circle.",
-     "im3 9.2"
-    ],
-    [
-     "find trigonometric values using the unit circle and properties of periodic functions",
-     "im3 9.2"
-    ],
-    [
      "find values of trigonometric functions using general and reference angles",
      "im3 9.2"
     ],
     [
      "Construct representations of the tangent function using the unit circle.",
-     "im3 9.3"
-    ],
-    [
-     "Determine the sine, cosine, and tangent of an angle using the unit circle.",
-     "im3 9.3"
-    ],
-    [
-     "find trigonometric values using the unit circle and properties of periodic functions",
-     "im3 9.3"
-    ],
-    [
-     "find values of trigonometric functions using general and reference angles",
-     "im3 9.3"
-    ],
-    [
-     "Construct representations of the tangent function using the unit circle.",
-     "ap-precalc 3.2"
-    ],
-    [
-     "Determine the sine, cosine, and tangent of an angle using the unit circle.",
-     "ap-precalc 3.2"
-    ],
-    [
-     "find trigonometric values using the unit circle and properties of periodic functions",
-     "ap-precalc 3.2"
-    ],
-    [
-     "find values of trigonometric functions using general and reference angles",
-     "ap-precalc 3.2"
-    ],
-    [
-     "Construct representations of the tangent function using the unit circle.",
-     "ap-precalc 3.8"
-    ],
-    [
-     "Determine the sine, cosine, and tangent of an angle using the unit circle.",
-     "ap-precalc 3.8"
-    ],
-    [
-     "find trigonometric values using the unit circle and properties of periodic functions",
-     "ap-precalc 3.8"
-    ],
-    [
-     "find values of trigonometric functions using general and reference angles",
      "ap-precalc 3.8"
     ]
    ]
@@ -15871,18 +15622,6 @@
    "objectives": [
     [
      "Describe key characteristics of a periodic function based on a verbal representation.",
-     "im3 9.3"
-    ],
-    [
-     "find trigonometric values using the unit circle and properties of periodic functions",
-     "im3 9.3"
-    ],
-    [
-     "Describe key characteristics of a periodic function based on a verbal representation.",
-     "ap-precalc 3.1"
-    ],
-    [
-     "find trigonometric values using the unit circle and properties of periodic functions",
      "ap-precalc 3.1"
     ]
    ]
@@ -15897,19 +15636,11 @@
    ],
    "objectives": [
     [
-     "Determine the sine, cosine, and tangent of an angle using the unit circle.",
-     "im3 9.3"
-    ],
-    [
      "find trigonometric values using the unit circle and properties of periodic functions",
      "im3 9.3"
     ],
     [
      "Determine the sine, cosine, and tangent of an angle using the unit circle.",
-     "ap-precalc 3.2"
-    ],
-    [
-     "find trigonometric values using the unit circle and properties of periodic functions",
      "ap-precalc 3.2"
     ]
    ]
@@ -15924,19 +15655,11 @@
    ],
    "objectives": [
     [
-     "Determine coordinates of points on a circle centered at the origin.",
-     "im3 9.3"
-    ],
-    [
      "find trigonometric values using the unit circle and properties of periodic functions",
      "im3 9.3"
     ],
     [
      "Determine coordinates of points on a circle centered at the origin.",
-     "ap-precalc 3.3"
-    ],
-    [
-     "find trigonometric values using the unit circle and properties of periodic functions",
      "ap-precalc 3.3"
     ]
    ]
@@ -16049,27 +15772,11 @@
    ],
    "objectives": [
     [
-     "Identify key characteristics of the sine and cosine functions.",
-     "im3 9.4"
-    ],
-    [
      "graph and analyze sine and cosine functions and their reciprocals",
      "im3 9.4"
     ],
     [
      "Identify key characteristics of the sine and cosine functions.",
-     "ap-precalc 3.4"
-    ],
-    [
-     "graph and analyze sine and cosine functions and their reciprocals",
-     "ap-precalc 3.4"
-    ],
-    [
-     "Identify key characteristics of the sine and cosine functions.",
-     "ap-precalc 3.5"
-    ],
-    [
-     "graph and analyze sine and cosine functions and their reciprocals",
      "ap-precalc 3.5"
     ]
    ]
@@ -16098,19 +15805,11 @@
    ],
    "objectives": [
     [
-     "Identify the amplitude, vertical shift, period, and phase shift of a sinusoidal function.",
-     "im3 9.4"
-    ],
-    [
      "graph and analyze sine and cosine functions and their reciprocals",
      "im3 9.4"
     ],
     [
      "Identify the amplitude, vertical shift, period, and phase shift of a sinusoidal function.",
-     "ap-precalc 3.6"
-    ],
-    [
-     "graph and analyze sine and cosine functions and their reciprocals",
      "ap-precalc 3.6"
     ]
    ]
@@ -16125,10 +15824,6 @@
    ],
    "objectives": [
     [
-     "Identify key characteristics of functions that involve quotients of the sine and cosine functions.",
-     "im3 9.5"
-    ],
-    [
      "graph and analyze sine and cosine functions and their reciprocals",
      "im3 9.5"
     ],
@@ -16138,14 +15833,6 @@
     ],
     [
      "Identify key characteristics of functions that involve quotients of the sine and cosine functions.",
-     "ap-precalc 3.11"
-    ],
-    [
-     "graph and analyze sine and cosine functions and their reciprocals",
-     "ap-precalc 3.11"
-    ],
-    [
-     "graph and analyze the tangent function and its reciprocal",
      "ap-precalc 3.11"
     ]
    ]
@@ -16160,27 +15847,15 @@
    ],
    "objectives": [
     [
-     "Describe additive and multiplicative transformations involving the tangent function.",
-     "im3 9.5"
-    ],
-    [
-     "Describe key characteristics of the tangent function.",
-     "im3 9.5"
-    ],
-    [
      "graph and analyze the tangent function and its reciprocal",
      "im3 9.5"
-    ],
-    [
-     "Describe additive and multiplicative transformations involving the tangent function.",
-     "ap-precalc 3.8"
     ],
     [
      "Describe key characteristics of the tangent function.",
      "ap-precalc 3.8"
     ],
     [
-     "graph and analyze the tangent function and its reciprocal",
+     "Describe additive and multiplicative transformations involving the tangent function.",
      "ap-precalc 3.8"
     ]
    ]
@@ -16269,19 +15944,11 @@
    ],
    "objectives": [
     [
-     "Construct sinusoidal function models of periodic phenomena.",
-     "im3 9.6"
-    ],
-    [
      "graph translations of trigonometric functions",
      "im3 9.6"
     ],
     [
      "Construct sinusoidal function models of periodic phenomena.",
-     "ap-precalc 3.7"
-    ],
-    [
-     "graph translations of trigonometric functions",
      "ap-precalc 3.7"
     ]
    ]
@@ -16296,19 +15963,11 @@
    ],
    "objectives": [
     [
-     "Identify the amplitude, vertical shift, period, and phase shift of a sinusoidal function.",
-     "im3 9.6"
-    ],
-    [
      "graph translations of trigonometric functions",
      "im3 9.6"
     ],
     [
      "Identify the amplitude, vertical shift, period, and phase shift of a sinusoidal function.",
-     "ap-precalc 3.6"
-    ],
-    [
-     "graph translations of trigonometric functions",
      "ap-precalc 3.6"
     ]
    ]
@@ -16323,20 +15982,8 @@
    ],
    "objectives": [
     [
-     "Construct analytical and graphical representations of the inverse of the sine, cosine, and tangent functions over a restricted domain.",
-     "im3 9.7"
-    ],
-    [
      "find angle measures by using inverse trigonometric functions",
      "im3 9.7"
-    ],
-    [
-     "Construct analytical and graphical representations of the inverse of the sine, cosine, and tangent functions over a restricted domain.",
-     "ap-precalc 3.9"
-    ],
-    [
-     "find angle measures by using inverse trigonometric functions",
-     "ap-precalc 3.9"
     ]
    ]
   },
@@ -16378,19 +16025,11 @@
    ],
    "objectives": [
     [
-     "Solve equations and inequalities involving trigonometric functions.",
-     "im3 9.7"
-    ],
-    [
      "solve trigonometric equations",
      "im3 9.7"
     ],
     [
      "Solve equations and inequalities involving trigonometric functions.",
-     "ap-precalc 3.10"
-    ],
-    [
-     "solve trigonometric equations",
      "ap-precalc 3.10"
     ]
    ]
@@ -16574,14 +16213,6 @@
     [
      "Determine the change in the average rates of change for linear, quadratic, and other function types.",
      "ap-precalc 1.3"
-    ],
-    [
-     "Identify key characteristics of the sine and cosine functions.",
-     "ap-precalc 1.3"
-    ],
-    [
-     "Determine the change in the average rates of change for linear, quadratic, and other function types.",
-     "ap-precalc 3.5"
     ],
     [
      "Identify key characteristics of the sine and cosine functions.",
@@ -17183,14 +16814,6 @@
     ],
     [
      "Determine the location of a point in the plane using both rectangular and polar coordinates.",
-     "ap-precalc 3.3"
-    ],
-    [
-     "Determine coordinates of points on a circle centered at the origin.",
-     "ap-precalc 3.13"
-    ],
-    [
-     "Determine the location of a point in the plane using both rectangular and polar coordinates.",
      "ap-precalc 3.13"
     ]
    ]
@@ -17600,6 +17223,44 @@
      "ap-precalc 4.14"
     ]
    ]
+  },
+  {
+   "id": "math.us-hs.skill.solve-exponential-inequalities-by-using-common-logarithms",
+   "title": "Solve exponential inequalities by using common logarithms",
+   "goal": "6e",
+   "lessons": [
+    "im3 6.3"
+   ],
+   "objectives": [
+    [
+     "solve exponential inequalities",
+     "im3 6.3"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.evaluate-logarithms-with-the-change-of-base-formula",
+   "title": "Evaluate logarithms with the Change of Base Formula",
+   "goal": null,
+   "lessons": [
+    "im3 6.3",
+    "ap-precalc 2.9",
+    "ap-precalc 2.12"
+   ],
+   "objectives": [
+    [
+     "write and evaluate logarithms",
+     "im3 6.3"
+    ],
+    [
+     "Evaluate logarithmic expressions.",
+     "ap-precalc 2.9"
+    ],
+    [
+     "Rewrite logarithmic expressions in equivalent forms.",
+     "ap-precalc 2.12"
+    ]
+   ]
   }
  ],
  "links": [
@@ -17873,15 +17534,7 @@
   ],
   [
    2,
-   811
-  ],
-  [
-   2,
    815
-  ],
-  [
-   2,
-   834
   ],
   [
    2,
@@ -18121,11 +17774,6 @@
   ],
   [
    7,
-   910,
-   "constant-c"
-  ],
-  [
-   7,
    928
   ],
   [
@@ -18163,10 +17811,6 @@
   [
    8,
    954
-  ],
-  [
-   8,
-   973
   ],
   [
    9,
@@ -18459,11 +18103,6 @@
    905
   ],
   [
-   14,
-   910,
-   "constant-c"
-  ],
-  [
    16,
    107
   ],
@@ -18635,30 +18274,6 @@
   ],
   [
    17,
-   821
-  ],
-  [
-   17,
-   826
-  ],
-  [
-   17,
-   828
-  ],
-  [
-   17,
-   829
-  ],
-  [
-   17,
-   830
-  ],
-  [
-   17,
-   832
-  ],
-  [
-   17,
    842
   ],
   [
@@ -18671,20 +18286,8 @@
   ],
   [
    17,
-   902
-  ],
-  [
-   17,
-   903
-  ],
-  [
-   17,
    907,
    "phase-start"
-  ],
-  [
-   17,
-   914
   ],
   [
    18,
@@ -18821,10 +18424,6 @@
   [
    19,
    692
-  ],
-  [
-   19,
-   808
   ],
   [
    19,
@@ -18967,10 +18566,6 @@
   ],
   [
    26,
-   121
-  ],
-  [
-   26,
    335
   ],
   [
@@ -18996,10 +18591,6 @@
   [
    27,
    92
-  ],
-  [
-   27,
-   121
   ],
   [
    27,
@@ -19208,10 +18799,6 @@
   ],
   [
    30,
-   724
-  ],
-  [
-   30,
    725
   ],
   [
@@ -19265,19 +18852,11 @@
   ],
   [
    30,
-   821
-  ],
-  [
-   30,
    843
   ],
   [
    30,
    850
-  ],
-  [
-   30,
-   890
   ],
   [
    30,
@@ -19320,10 +18899,6 @@
    894
   ],
   [
-   31,
-   909
-  ],
-  [
    32,
    31
   ],
@@ -19362,10 +18937,6 @@
   [
    32,
    748
-  ],
-  [
-   32,
-   828
   ],
   [
    33,
@@ -19511,10 +19082,6 @@
   ],
   [
    38,
-   822
-  ],
-  [
-   38,
    932
   ],
   [
@@ -19539,10 +19106,6 @@
   ],
   [
    39,
-   822
-  ],
-  [
-   39,
    917
   ],
   [
@@ -19560,10 +19123,6 @@
   [
    42,
    41
-  ],
-  [
-   42,
-   965
   ],
   [
    43,
@@ -19754,15 +19313,7 @@
   ],
   [
    49,
-   885
-  ],
-  [
-   49,
    920
-  ],
-  [
-   49,
-   965
   ],
   [
    49,
@@ -20256,10 +19807,6 @@
    "predict-from-two-points"
   ],
   [
-   96,
-   890
-  ],
-  [
    97,
    99
   ],
@@ -20471,10 +20018,6 @@
    115
   ],
   [
-   114,
-   973
-  ],
-  [
    115,
    111
   ],
@@ -20520,10 +20063,6 @@
   ],
   [
    121,
-   724
-  ],
-  [
-   121,
    746
   ],
   [
@@ -20535,24 +20074,12 @@
    820
   ],
   [
-   121,
-   830
-  ],
-  [
    123,
    120
   ],
   [
    123,
    128
-  ],
-  [
-   125,
-   724
-  ],
-  [
-   125,
-   821
   ],
   [
    125,
@@ -20651,10 +20178,6 @@
   ],
   [
    137,
-   724
-  ],
-  [
-   137,
    945
   ],
   [
@@ -20664,10 +20187,6 @@
   [
    138,
    140
-  ],
-  [
-   138,
-   909
   ],
   [
    138,
@@ -20843,10 +20362,6 @@
   [
    156,
    795
-  ],
-  [
-   156,
-   823
   ],
   [
    156,
@@ -21606,10 +21121,6 @@
   ],
   [
    233,
-   828
-  ],
-  [
-   233,
    858
   ],
   [
@@ -21983,14 +21494,6 @@
   ],
   [
    264,
-   833
-  ],
-  [
-   264,
-   835
-  ],
-  [
-   264,
    952
   ],
   [
@@ -22100,10 +21603,6 @@
   ],
   [
    280,
-   808
-  ],
-  [
-   280,
    810
   ],
   [
@@ -22170,18 +21669,6 @@
   [
    284,
    685
-  ],
-  [
-   284,
-   808
-  ],
-  [
-   284,
-   835
-  ],
-  [
-   284,
-   836
   ],
   [
    284,
@@ -23372,15 +22859,6 @@
   ],
   [
    433,
-   891,
-   "radius"
-  ],
-  [
-   433,
-   966
-  ],
-  [
-   433,
    983
   ],
   [
@@ -23852,10 +23330,6 @@
   [
    480,
    749
-  ],
-  [
-   480,
-   885
   ],
   [
    481,
@@ -24331,20 +23805,6 @@
    "radius"
   ],
   [
-   563,
-   891,
-   "radius"
-  ],
-  [
-   563,
-   892
-  ],
-  [
-   563,
-   911,
-   "other-coordinate"
-  ],
-  [
    565,
    564
   ],
@@ -24379,10 +23839,6 @@
   [
    567,
    887
-  ],
-  [
-   567,
-   892
   ],
   [
    568,
@@ -24527,10 +23983,6 @@
   [
    591,
    590
-  ],
-  [
-   591,
-   972
   ],
   [
    591,
@@ -24794,10 +24246,6 @@
   ],
   [
    634,
-   822
-  ],
-  [
-   634,
    843
   ],
   [
@@ -24817,10 +24265,6 @@
    942
   ],
   [
-   634,
-   967
-  ],
-  [
    635,
    636
   ],
@@ -24835,10 +24279,6 @@
   [
    637,
    928
-  ],
-  [
-   637,
-   967
   ],
   [
    638,
@@ -24858,10 +24298,6 @@
   ],
   [
    641,
-   822
-  ],
-  [
-   641,
    842
   ],
   [
@@ -24878,10 +24314,6 @@
   ],
   [
    641,
-   901
-  ],
-  [
-   641,
    904
   ],
   [
@@ -24890,19 +24322,11 @@
   ],
   [
    641,
-   910
-  ],
-  [
-   641,
    941
   ],
   [
    642,
    641
-  ],
-  [
-   642,
-   822
   ],
   [
    642,
@@ -24978,10 +24402,6 @@
   ],
   [
    645,
-   822
-  ],
-  [
-   645,
    842
   ],
   [
@@ -24999,14 +24419,6 @@
   [
    649,
    798
-  ],
-  [
-   649,
-   809
-  ],
-  [
-   649,
-   822
   ],
   [
    655,
@@ -25131,14 +24543,6 @@
   ],
   [
    667,
-   808
-  ],
-  [
-   667,
-   826
-  ],
-  [
-   667,
    950
   ],
   [
@@ -25235,14 +24639,6 @@
   ],
   [
    671,
-   808
-  ],
-  [
-   671,
-   822
-  ],
-  [
-   671,
    950
   ],
   [
@@ -25262,10 +24658,6 @@
    265
   ],
   [
-   672,
-   822
-  ],
-  [
    673,
    287
   ],
@@ -25280,10 +24672,6 @@
   [
    673,
    805
-  ],
-  [
-   673,
-   824
   ],
   [
    673,
@@ -25408,18 +24796,6 @@
   [
    682,
    685
-  ],
-  [
-   682,
-   808
-  ],
-  [
-   682,
-   824
-  ],
-  [
-   682,
-   827
   ],
   [
    682,
@@ -25578,10 +24954,6 @@
   ],
   [
    691,
-   826
-  ],
-  [
-   691,
    847,
    "expand-square"
   ],
@@ -25651,10 +25023,6 @@
   [
    695,
    812
-  ],
-  [
-   695,
-   901
   ],
   [
    695,
@@ -25923,11 +25291,6 @@
   ],
   [
    709,
-   826,
-   "quadratic"
-  ],
-  [
-   709,
    837
   ],
   [
@@ -25938,14 +25301,6 @@
    709,
    859,
    "quadratic"
-  ],
-  [
-   709,
-   914
-  ],
-  [
-   709,
-   971
   ],
   [
    709,
@@ -26012,10 +25367,6 @@
   ],
   [
    710,
-   826
-  ],
-  [
-   710,
    978
   ],
   [
@@ -26059,10 +25410,6 @@
   [
    714,
    715
-  ],
-  [
-   714,
-   972
   ],
   [
    714,
@@ -26125,11 +25472,6 @@
   ],
   [
    718,
-   826,
-   "quadratic"
-  ],
-  [
-   718,
    859,
    "quadratic"
   ],
@@ -26178,24 +25520,12 @@
    820
   ],
   [
-   724,
-   830
-  ],
-  [
    725,
    729
   ],
   [
    725,
    796
-  ],
-  [
-   725,
-   890
-  ],
-  [
-   725,
-   911
   ],
   [
    725,
@@ -26251,20 +25581,7 @@
   ],
   [
    730,
-   902
-  ],
-  [
-   730,
    904
-  ],
-  [
-   730,
-   911,
-   "tangent-ratio"
-  ],
-  [
-   730,
-   970
   ],
   [
    731,
@@ -26280,10 +25597,6 @@
   ],
   [
    731,
-   970
-  ],
-  [
-   731,
    974
   ],
   [
@@ -26295,25 +25608,12 @@
    737
   ],
   [
-   732,
-   892
-  ],
-  [
-   732,
-   911,
-   "other-coordinate"
-  ],
-  [
    733,
    736
   ],
   [
    734,
    736
-  ],
-  [
-   734,
-   970
   ],
   [
    735,
@@ -26326,10 +25626,6 @@
   [
    737,
    739
-  ],
-  [
-   737,
-   970
   ],
   [
    741,
@@ -26476,10 +25772,6 @@
   [
    766,
    860
-  ],
-  [
-   766,
-   914
   ],
   [
    766,
@@ -26637,19 +25929,11 @@
   ],
   [
    795,
-   823
-  ],
-  [
-   795,
    957
   ],
   [
    795,
    981
-  ],
-  [
-   796,
-   823
   ],
   [
    796,
@@ -26676,16 +25960,8 @@
    804
   ],
   [
-   801,
-   970
-  ],
-  [
    802,
    567
-  ],
-  [
-   802,
-   892
   ],
   [
    802,
@@ -26693,24 +25969,12 @@
   ],
   [
    808,
-   809
-  ],
-  [
-   808,
    960,
    "exponential"
   ],
   [
-   809,
-   833
-  ],
-  [
-   809,
+   994,
    961
-  ],
-  [
-   811,
-   836
   ],
   [
    814,
@@ -26734,10 +25998,6 @@
   ],
   [
    821,
-   830
-  ],
-  [
-   821,
    945
   ],
   [
@@ -26746,35 +26006,7 @@
   ],
   [
    822,
-   823
-  ],
-  [
-   822,
    961
-  ],
-  [
-   824,
-   822
-  ],
-  [
-   824,
-   823
-  ],
-  [
-   824,
-   825
-  ],
-  [
-   824,
-   826
-  ],
-  [
-   824,
-   827
-  ],
-  [
-   824,
-   832
   ],
   [
    824,
@@ -26783,22 +26015,6 @@
   [
    824,
    964
-  ],
-  [
-   825,
-   826
-  ],
-  [
-   825,
-   829
-  ],
-  [
-   825,
-   831
-  ],
-  [
-   825,
-   833
   ],
   [
    825,
@@ -26815,18 +26031,6 @@
   [
    826,
    962
-  ],
-  [
-   827,
-   825
-  ],
-  [
-   827,
-   828
-  ],
-  [
-   827,
-   830
   ],
   [
    827,
@@ -26855,39 +26059,7 @@
   ],
   [
    832,
-   833
-  ],
-  [
-   832,
-   834
-  ],
-  [
-   832,
-   835
-  ],
-  [
-   832,
-   836
-  ],
-  [
-   832,
    960
-  ],
-  [
-   833,
-   836
-  ],
-  [
-   834,
-   833
-  ],
-  [
-   834,
-   835
-  ],
-  [
-   834,
-   836
   ],
   [
    837,
@@ -26944,10 +26116,6 @@
   [
    837,
    956
-  ],
-  [
-   837,
-   970
   ],
   [
    838,
@@ -27185,10 +26353,6 @@
   ],
   [
    880,
-   892
-  ],
-  [
-   880,
    913
   ],
   [
@@ -27198,14 +26362,6 @@
   [
    881,
    886
-  ],
-  [
-   881,
-   891
-  ],
-  [
-   883,
-   891
   ],
   [
    884,
@@ -27224,42 +26380,12 @@
    912
   ],
   [
-   884,
-   966
-  ],
-  [
    885,
    889
   ],
   [
-   885,
-   891
-  ],
-  [
-   885,
-   911,
-   "tangent-ratio"
-  ],
-  [
-   885,
-   968
-  ],
-  [
    886,
    887
-  ],
-  [
-   886,
-   892
-  ],
-  [
-   886,
-   966,
-   "angle"
-  ],
-  [
-   887,
-   892
   ],
   [
    887,
@@ -27278,10 +26404,6 @@
    887
   ],
   [
-   890,
-   965
-  ],
-  [
    891,
    732
   ],
@@ -27295,23 +26417,11 @@
   ],
   [
    891,
-   892
-  ],
-  [
-   891,
    893
   ],
   [
    891,
    905
-  ],
-  [
-   891,
-   967
-  ],
-  [
-   891,
-   972
   ],
   [
    891,
@@ -27347,51 +26457,11 @@
   ],
   [
    892,
-   911
-  ],
-  [
-   892,
    912
   ],
   [
    892,
    913
-  ],
-  [
-   892,
-   966
-  ],
-  [
-   892,
-   967
-  ],
-  [
-   892,
-   968
-  ],
-  [
-   892,
-   970
-  ],
-  [
-   892,
-   973
-  ],
-  [
-   894,
-   909
-  ],
-  [
-   895,
-   909
-  ],
-  [
-   896,
-   890
-  ],
-  [
-   896,
-   899
   ],
   [
    897,
@@ -27408,14 +26478,6 @@
   [
    897,
    900
-  ],
-  [
-   897,
-   901
-  ],
-  [
-   897,
-   910
   ],
   [
    898,
@@ -27446,10 +26508,6 @@
    895
   ],
   [
-   899,
-   910
-  ],
-  [
    900,
    895
   ],
@@ -27459,67 +26517,15 @@
   ],
   [
    904,
-   902
-  ],
-  [
-   904,
    906
-  ],
-  [
-   905,
-   903
   ],
   [
    905,
    908
   ],
   [
-   907,
-   901
-  ],
-  [
-   907,
-   903
-  ],
-  [
-   907,
-   910
-  ],
-  [
-   908,
-   901
-  ],
-  [
-   908,
-   903
-  ],
-  [
-   908,
-   910
-  ],
-  [
-   910,
-   909
-  ],
-  [
    911,
    982
-  ],
-  [
-   912,
-   902
-  ],
-  [
-   912,
-   914
-  ],
-  [
-   913,
-   902
-  ],
-  [
-   913,
-   911
   ],
   [
    913,
@@ -27527,20 +26533,7 @@
   ],
   [
    913,
-   966,
-   "angle"
-  ],
-  [
-   913,
    985
-  ],
-  [
-   914,
-   971
-  ],
-  [
-   914,
-   972
   ],
   [
    915,
@@ -27568,10 +26561,6 @@
   ],
   [
    918,
-   926
-  ],
-  [
-   918,
    927
   ],
   [
@@ -27580,19 +26569,11 @@
   ],
   [
    922,
-   926
-  ],
-  [
-   922,
    927
   ],
   [
    922,
    959
-  ],
-  [
-   922,
-   973
   ],
   [
    922,
@@ -27659,10 +26640,6 @@
    942
   ],
   [
-   942,
-   969
-  ],
-  [
    943,
    945
   ],
@@ -27683,16 +26660,8 @@
    956
   ],
   [
-   957,
-   969
-  ],
-  [
    958,
    959
-  ],
-  [
-   966,
-   972
   ],
   [
    966,
@@ -27701,18 +26670,6 @@
   [
    966,
    985
-  ],
-  [
-   967,
-   969
-  ],
-  [
-   968,
-   969
-  ],
-  [
-   970,
-   971
   ],
   [
    974,
@@ -27806,6 +26763,622 @@
   [
    990,
    991
+  ],
+  [
+   26,
+   121
+  ],
+  [
+   30,
+   724
+  ],
+  [
+   125,
+   724
+  ],
+  [
+   682,
+   808
+  ],
+  [
+   671,
+   808
+  ],
+  [
+   808,
+   809
+  ],
+  [
+   649,
+   809
+  ],
+  [
+   22,
+   811
+  ],
+  [
+   264,
+   811
+  ],
+  [
+   30,
+   821
+  ],
+  [
+   125,
+   821
+  ],
+  [
+   824,
+   822
+  ],
+  [
+   649,
+   822
+  ],
+  [
+   642,
+   822
+  ],
+  [
+   641,
+   822
+  ],
+  [
+   38,
+   822
+  ],
+  [
+   39,
+   822
+  ],
+  [
+   151,
+   823
+  ],
+  [
+   824,
+   823
+  ],
+  [
+   671,
+   824
+  ],
+  [
+   673,
+   824
+  ],
+  [
+   824,
+   825
+  ],
+  [
+   824,
+   826
+  ],
+  [
+   825,
+   826
+  ],
+  [
+   19,
+   826
+  ],
+  [
+   709,
+   826,
+   "quadratic"
+  ],
+  [
+   718,
+   826,
+   "quadratic"
+  ],
+  [
+   824,
+   827
+  ],
+  [
+   682,
+   827
+  ],
+  [
+   280,
+   828
+  ],
+  [
+   17,
+   828
+  ],
+  [
+   32,
+   828
+  ],
+  [
+   825,
+   829
+  ],
+  [
+   827,
+   829
+  ],
+  [
+   19,
+   829
+  ],
+  [
+   121,
+   830
+  ],
+  [
+   137,
+   830
+  ],
+  [
+   724,
+   830
+  ],
+  [
+   821,
+   830
+  ],
+  [
+   825,
+   831
+  ],
+  [
+   663,
+   831
+  ],
+  [
+   671,
+   831
+  ],
+  [
+   673,
+   831
+  ],
+  [
+   17,
+   832
+  ],
+  [
+   824,
+   832
+  ],
+  [
+   827,
+   832
+  ],
+  [
+   284,
+   833
+  ],
+  [
+   264,
+   833
+  ],
+  [
+   994,
+   833
+  ],
+  [
+   832,
+   833
+  ],
+  [
+   14,
+   834
+  ],
+  [
+   832,
+   834
+  ],
+  [
+   264,
+   835
+  ],
+  [
+   832,
+   835
+  ],
+  [
+   834,
+   835
+  ],
+  [
+   809,
+   836
+  ],
+  [
+   832,
+   836
+  ],
+  [
+   833,
+   836
+  ],
+  [
+   834,
+   836
+  ],
+  [
+   49,
+   885
+  ],
+  [
+   30,
+   890
+  ],
+  [
+   896,
+   890
+  ],
+  [
+   433,
+   891,
+   "radius"
+  ],
+  [
+   563,
+   891,
+   "radius"
+  ],
+  [
+   881,
+   891
+  ],
+  [
+   885,
+   891
+  ],
+  [
+   567,
+   892
+  ],
+  [
+   884,
+   892
+  ],
+  [
+   886,
+   892
+  ],
+  [
+   891,
+   892
+  ],
+  [
+   896,
+   899
+  ],
+  [
+   17,
+   901
+  ],
+  [
+   641,
+   901
+  ],
+  [
+   642,
+   901
+  ],
+  [
+   897,
+   901
+  ],
+  [
+   898,
+   901
+  ],
+  [
+   17,
+   902
+  ],
+  [
+   642,
+   902
+  ],
+  [
+   730,
+   902
+  ],
+  [
+   898,
+   902
+  ],
+  [
+   904,
+   902
+  ],
+  [
+   905,
+   902
+  ],
+  [
+   17,
+   903
+  ],
+  [
+   641,
+   903
+  ],
+  [
+   642,
+   903
+  ],
+  [
+   905,
+   903
+  ],
+  [
+   894,
+   909
+  ],
+  [
+   897,
+   909
+  ],
+  [
+   899,
+   909
+  ],
+  [
+   907,
+   909
+  ],
+  [
+   908,
+   909
+  ],
+  [
+   897,
+   910
+  ],
+  [
+   899,
+   910
+  ],
+  [
+   907,
+   910
+  ],
+  [
+   908,
+   910
+  ],
+  [
+   891,
+   911
+  ],
+  [
+   892,
+   911
+  ],
+  [
+   913,
+   911
+  ],
+  [
+   17,
+   914
+  ],
+  [
+   709,
+   914
+  ],
+  [
+   766,
+   914
+  ],
+  [
+   884,
+   914
+  ],
+  [
+   912,
+   914
+  ],
+  [
+   918,
+   926
+  ],
+  [
+   922,
+   926
+  ],
+  [
+   42,
+   965
+  ],
+  [
+   49,
+   965
+  ],
+  [
+   890,
+   965
+  ],
+  [
+   433,
+   966,
+   "radius"
+  ],
+  [
+   563,
+   966,
+   "radius"
+  ],
+  [
+   886,
+   966
+  ],
+  [
+   892,
+   966
+  ],
+  [
+   913,
+   966
+  ],
+  [
+   884,
+   967
+  ],
+  [
+   891,
+   967
+  ],
+  [
+   892,
+   967
+  ],
+  [
+   918,
+   967
+  ],
+  [
+   885,
+   968
+  ],
+  [
+   892,
+   968
+  ],
+  [
+   938,
+   968
+  ],
+  [
+   913,
+   969
+  ],
+  [
+   942,
+   969
+  ],
+  [
+   957,
+   969
+  ],
+  [
+   967,
+   969,
+   "parent graph"
+  ],
+  [
+   968,
+   969,
+   "parent graph"
+  ],
+  [
+   694,
+   970
+  ],
+  [
+   730,
+   970
+  ],
+  [
+   731,
+   970
+  ],
+  [
+   732,
+   970
+  ],
+  [
+   734,
+   970
+  ],
+  [
+   737,
+   970
+  ],
+  [
+   801,
+   970
+  ],
+  [
+   837,
+   970
+  ],
+  [
+   892,
+   970
+  ],
+  [
+   709,
+   971
+  ],
+  [
+   730,
+   971
+  ],
+  [
+   731,
+   971
+  ],
+  [
+   737,
+   971
+  ],
+  [
+   837,
+   971
+  ],
+  [
+   912,
+   971
+  ],
+  [
+   884,
+   972
+  ],
+  [
+   891,
+   972
+  ],
+  [
+   912,
+   972
+  ],
+  [
+   966,
+   972
+  ],
+  [
+   8,
+   973
+  ],
+  [
+   96,
+   973
+  ],
+  [
+   921,
+   973
+  ],
+  [
+   922,
+   973
+  ],
+  [
+   829,
+   994
+  ],
+  [
+   649,
+   994
+  ],
+  [
+   827,
+   995
+  ],
+  [
+   995,
+   828
   ]
  ],
  "merged": {
