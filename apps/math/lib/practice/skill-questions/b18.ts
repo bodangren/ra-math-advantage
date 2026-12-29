@@ -1,4 +1,4 @@
-import { q, round, samples, type Chart, type Field } from "../im3-questions";
+import { choice, q, round, samples, type Chart, type Field } from "../im3-questions";
 import type { SkillQuestions } from "./types";
 
 type Question = ReturnType<typeof q>;
@@ -754,14 +754,14 @@ const solveByGraphing = rotate(
         ["x-coordinate of the vertex", h],
         ["y-coordinate of the vertex", k],
         ["Number of real solutions", ROOTS[kind], ROOTS],
-        [
-          kind === 1
-            ? "The solution"
-            : kind === 2
-              ? "The larger solution"
-              : "y-coordinate of the point at x = 0",
-          kind === 1 ? h : kind === 2 ? h + size : cs[2],
-        ],
+        ...(kind === 2
+          ? ([
+              ["Smaller solution", h - size],
+              ["Larger solution", h + size],
+            ] as Field[])
+          : ([
+              kind === 1 ? ["The solution", h] : ["y-coordinate of the point at x = 0", cs[2]],
+            ] as Field[])),
       ],
       "Find the vertex and the direction of opening. Then count the points at which the graph meets the x-axis.",
     );
@@ -1512,10 +1512,19 @@ const slantAnalysis = rotate(
     // The sum with 0 prevents a key of −0.
     const f = (x: number) => evaluate(cs, x) / (x - v) + 0;
     const [left, right] = [v - 1 - (i % 2), v + 1 + (i % 3)];
+    const zero = none ? 2 + (i % 4) : p;
     return q(
-      `Analyze f(x) = (${poly(cs)})/(${poly([1, -v])}). Find the number of x-intercepts and the asymptotes. Then find one point on each branch. ${FRACTION}`,
+      `Analyze f(x) = (${poly(cs)})/(${poly([1, -v])}). Find the x-intercepts and the asymptotes. Then find one point on each branch. ${FRACTION}`,
       [
-        ["Number of x-intercepts", none ? 0 : 1],
+        choice(
+          "x-intercepts",
+          none ? "No x-intercept" : `Only x = ${num(zero)}`,
+          none ? `Only x = ${num(zero)}` : "No x-intercept",
+          `Only x = ${num(zero === 0 ? v : -zero)}`,
+          zero === 0
+            ? `x = 0 and x = ${num(v)}`
+            : `x = ${num(-Math.abs(zero))} and x = ${Math.abs(zero)}`,
+        ),
         ["The vertical asymptote is x =", v],
         ["y-intercept of the oblique asymptote", v + cs[1]],
         [`f(${num(left)})`, f(left)],

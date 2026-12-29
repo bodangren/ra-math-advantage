@@ -3,7 +3,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.5.1.write-linear-equations-in-slope-intercept-form-given-a-point",
+        "skill": "math.us-hs.skill.write-slope-intercept-equations-from-a-point-and-slope",
         "question": "A line has slope 4 and passes through (3, 5). Write its equation in the form y = mx + b.",
         "answer": [
           "y=4x-7"
@@ -18,7 +18,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.5.1.write-linear-equations-in-slope-intercept-form-given-a-point",
+        "skill": "math.us-hs.skill.write-slope-intercept-equations-from-a-point-and-slope",
         "question": "A line has slope −2 and passes through (−4, 3). Write its equation in the form y = mx + b.",
         "answer": [
           "y=-2x-5"
@@ -33,7 +33,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.5.1.write-linear-equations-in-slope-intercept-form-given-a-point",
+        "skill": "math.us-hs.skill.write-slope-intercept-equations-from-two-points",
         "question": "A line passes through (−1, 8) and (3, −4). Write its equation in the form y = mx + b.",
         "answer": [
           "y=-3x+5"
@@ -48,7 +48,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.5.1.write-linear-equations-in-slope-intercept-form-given-a-point",
+        "skill": "math.us-hs.skill.model-contexts-from-two-data-points",
         "question": "A shop prints T-shirts. It charges one design fee and the same price for each shirt. 5 shirts cost $55 in total. 12 shirts cost $104 in total. Write an equation for the total cost y, in dollars, of x shirts. Use the form y = mx + b.",
         "answer": [
           "y=7x+20"
@@ -67,7 +67,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.5.2.write-linear-equations-in-point-slope-form-given-a-point-and",
+        "skill": "math.us-hs.skill.write-point-slope-equations-from-a-point-and-slope",
         "question": "A line has slope 5 and passes through (−2, 7). Which equation is in point-slope form for this line?",
         "options": [
           "y + 7 = 5(x − 2)",
@@ -81,7 +81,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.5.2.write-linear-equations-in-point-slope-form-given-a-point-and",
+        "skill": "math.us-hs.skill.model-contexts-in-point-slope-form",
         "question": "A canoe moves away from a camp at a constant speed. It is 13 km from the camp after 2 hours. It is 25 km from the camp after 5 hours. Let x be the time in hours. Let y be the distance in km. Which equation models the distance?",
         "options": [
           "y − 13 = 4(x − 2)",
@@ -95,7 +95,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.5.2.write-linear-equations-in-point-slope-form-given-a-point-and",
+        "skill": "math.us-hs.skill.convert-point-slope-form-to-slope-intercept-form",
         "question": "Rewrite y + 6 = −4(x − 3) in the form y = mx + b.",
         "answer": [
           "y=-4x+6"
@@ -110,7 +110,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.5.2.write-linear-equations-in-point-slope-form-given-a-point-and",
+        "skill": "math.us-hs.skill.convert-linear-equations-to-standard-form",
         "question": "Rewrite y − 1 = (2/3)(x − 6) in standard form, Ax + By = C. Use integers with no common factor. Make A positive.",
         "answer": [
           "2x-3y=9",
@@ -179,7 +179,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.5.3.analyze-scatter-plots-to-determine-whether-they-show-positiv",
+        "skill": "math.us-hs.skill.classify-scatter-plot-correlation",
         "question": "The graph shows data for 7 music students. Each pair gives practice time in hours and mistakes: (1, 14), (2, 13), (3, 10), (4, 9), (5, 7), (6, 4), (7, 3). Which type of correlation does it show?",
         "options": [
           "Positive correlation",
@@ -219,7 +219,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.5.3.predict-response-values-with-lines-of-fit",
+        "skill": "math.us-hs.skill.write-line-of-fit-equations-from-specified-points",
         "question": "A line of fit shows plant height y, in cm, after x weeks. The line passes through (2, 14) and (6, 34). Use the line to predict the height after 9 weeks, in cm.",
         "answer": 49,
         "wrong": [
@@ -250,7 +250,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.5.4.distinguish-between-correlation-and-causation-in-real-world",
+        "skill": "math.us-hs.skill.identify-lurking-variables-or-common-causes",
         "question": "Cities with more schools also have more restaurants. Which lurking variable best explains this relationship?",
         "options": [
           "The color of the school buildings",
@@ -264,7 +264,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.5.4.distinguish-between-correlation-and-causation-in-real-world",
+        "skill": "math.us-hs.skill.assess-causal-interpretations-of-described-relationships",
         "question": "Which statement describes causation?",
         "options": [
           "When a lamp is on for more hours, it uses more electrical energy.",
@@ -278,7 +278,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.5.4.distinguish-between-correlation-and-causation-in-real-world",
+        "skill": "math.us-hs.skill.explain-why-correlation-alone-does-not-establish-causation",
         "question": "A survey finds that students who eat breakfast tend to have higher grades. A reporter writes, \"Breakfast causes higher grades.\" What is the best reason that the survey does not prove this?",
         "options": [
           "The survey shows a negative correlation.",
@@ -297,7 +297,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.5.5.use-technology-to-calculate-the-equation-of-a-best-fit-line",
+        "skill": "math.us-hs.skill.calculate-linear-regression-equations-with-technology",
         "question": "Use technology to find the best-fit line for the data in the table. Write its equation in the form y = ax + b. Do not round.",
         "answer": [
           "y=2.6x+0.2"
@@ -312,7 +312,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.5.5.use-technology-to-calculate-the-equation-of-a-best-fit-line",
+        "skill": "math.us-hs.skill.calculate-correlation-coefficients-with-technology",
         "question": "Use technology to find the correlation coefficient r for the data in the table. Round to the nearest hundredth. Enter only the number.",
         "answer": {
           "value": 0.98,
@@ -328,7 +328,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.5.5.use-technology-to-calculate-the-equation-of-a-best-fit-line",
+        "skill": "math.us-hs.skill.interpret-correlation-direction-and-strength-in-context",
         "question": "A study compares daily screen time and hours of sleep for a group of students. The correlation coefficient is r = −0.91. What does this value mean?",
         "options": [
           "Weak negative: with more screen time, sleep tends to decrease slightly.",
@@ -342,7 +342,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.5.5.use-technology-to-calculate-the-equation-of-a-best-fit-line",
+        "skill": "math.us-hs.skill.interpret-correlation-direction-and-strength-in-context",
         "question": "Four data sets have these correlation coefficients. Which value shows the strongest linear relationship?",
         "options": [
           "0.62",
@@ -360,7 +360,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.5.6.find-the-inverse-of-a-relation-given-its-graph-table-or-set",
+        "skill": "math.us-hs.skill.find-inverse-relations-from-ordered-pairs",
         "question": "A relation is {(−2, 5), (0, 1), (3, −5)}. Which set is its inverse?",
         "options": [
           "{(2, −5), (0, −1), (−3, 5)}",
@@ -374,7 +374,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.5.6.find-the-inverse-of-a-relation-given-its-graph-table-or-set",
+        "skill": "math.us-hs.skill.find-inverses-of-nonconstant-linear-functions-algebraically",
         "question": "Find the inverse of f(x) = (1/2)x − 3. Write it in the form y = mx + b.",
         "answer": [
           "y=2x+6",
@@ -392,7 +392,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.5.6.find-the-inverse-of-a-relation-given-its-graph-table-or-set",
+        "skill": "math.us-hs.skill.find-inverses-of-nonconstant-linear-functions-algebraically",
         "question": "Find the inverse of f(x) = 5x + 10. Write it in the form y = mx + b.",
         "answer": [
           "y=0.2x-2",
@@ -433,7 +433,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.5.6.find-the-inverse-of-a-relation-given-its-graph-table-or-set",
+        "skill": "math.us-hs.skill.use-inverse-functions-to-solve-contextual-problems",
         "question": "A club sells x candles. Its profit in dollars is P(x) = 4x − 60. Find P⁻¹(100). This is the number of candles that the club must sell to make a profit of $100.",
         "answer": 40,
         "wrong": [

@@ -1214,15 +1214,15 @@ const factorPatterns = rotate(
     const [a, b, c] = product(f);
     const move = at([6, -13, 5, 18, -7], i);
     const m = type === 1 || type === 0 ? 0 : at([2, -3, 0, 5], i);
-    const roots = [-f[1] / f[0] + 0, -f[3] / f[2]].sort((p, r) => p - r);
     return q(
-      `Solve ${poly(a, b + m, c + move, x)} = ${sum([m, x], [move, ""])} by factoring. Put zero on one side. Name the pattern of the left side. If there is only one root, enter it in both root fields. ${EXACT} ${PATTERN_NOTE}`,
+      `Write ${poly(a, b + m, c + move, x)} = ${sum([m, x], [move, ""])} with zero on the right side. Do not solve the equation. Name the pattern of the left side. Then factor the left side completely. ${PATTERN_NOTE}`,
       [
         pick("Pattern", PATTERNS, PATTERNS[type]),
-        ["Smaller root", roots[0]],
-        ["Greater root", roots[1]],
+        factorField("One factor of the left side", f, x),
+        [`Coefficient of ${x}² on the left side`, a],
+        ["Constant term on the left side", c + 0],
       ],
-      "Move all the terms to the left side. Factor the result. Then use the factors that are equal to zero.",
+      "Move all the terms to the left side. Count the terms. Then check for a common factor and for squares.",
     );
   },
   (i) => {

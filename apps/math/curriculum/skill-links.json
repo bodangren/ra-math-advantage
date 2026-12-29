@@ -80,7 +80,7 @@
   },
   {
    "id": "math.us-hs.skill.use-the-commutative-associative-identity-and-inverse-propert",
-   "title": "Use the commutative, associative, identity, and inverse properties to simplify calculations and justify each step",
+   "title": "Use the commutative and associative properties to simplify calculations",
    "goal": "1f",
    "lessons": [
     "im1 1.3"
@@ -88,10 +88,6 @@
    "objectives": [
     [
      "Evaluate expressions with commutative, associative, and distributive properties",
-     "im1 1.3"
-    ],
-    [
-     "Evaluate expressions with identity and inverse properties",
      "im1 1.3"
     ]
    ]
@@ -211,16 +207,12 @@
   },
   {
    "id": "math.us-hs.skill.solve-one-step-equations-involving-addition-subtraction-mult",
-   "title": "Solve one-step equations involving addition, subtraction, multiplication, and division using the Properties of Equality",
+   "title": "Solve one-step equations by multiplication or division",
    "goal": "2c",
    "lessons": [
     "im1 2.2"
    ],
    "objectives": [
-    [
-     "Solve one-step equations with addition or subtraction",
-     "im1 2.2"
-    ],
     [
      "Solve one-step equations with multiplication or division",
      "im1 2.2"
@@ -236,14 +228,6 @@
    ],
    "objectives": [
     [
-     "Solve one-step equations with addition or subtraction",
-     "im1 2.2"
-    ],
-    [
-     "Solve one-step equations with multiplication or division",
-     "im1 2.2"
-    ],
-    [
      "Write equations for relationships",
      "im1 2.2"
     ]
@@ -251,7 +235,7 @@
   },
   {
    "id": "math.us-hs.skill.solve-literal-equations-for-a-specified-variable-and-solve-e",
-   "title": "Solve literal equations for a specified variable and solve equations requiring the Distributive Property",
+   "title": "Solve a multi-step equation for one variable when another letter is a coefficient",
    "goal": "2f",
    "lessons": [
     "im1 2.3"
@@ -259,14 +243,6 @@
    "objectives": [
     [
      "Solve for one variable in an equation with several variables",
-     "im1 2.3"
-    ],
-    [
-     "Solve multi-step equations",
-     "im1 2.3"
-    ],
-    [
-     "Use distribution to solve equations",
      "im1 2.3"
     ]
    ]
@@ -315,10 +291,6 @@
    "objectives": [
     [
      "Solve equations with variables on both sides",
-     "im1 2.4"
-    ],
-    [
-     "Use distribution to solve equations",
      "im1 2.4"
     ],
     [
@@ -584,7 +556,7 @@
   },
   {
    "id": "math.us-hs.skill.estimate-and-interpret-the-x-and-y-intercepts-of-a-function",
-   "title": "Estimate and interpret the x- and y-intercepts of a function from its graph and describe where the function is positive and negative",
+   "title": "Read the intercepts and the sign of a function from its graph",
    "goal": "3g",
    "lessons": [
     "im1 3.4",
@@ -593,10 +565,6 @@
    "objectives": [
     [
      "Find both axis intercepts",
-     "im1 3.4"
-    ],
-    [
-     "Explain intercepts in context",
      "im1 3.4"
     ],
     [
@@ -640,7 +608,7 @@
   },
   {
    "id": "math.us-hs.skill.identify-line-symmetry-in-the-graph-of-a-function-and-determ",
-   "title": "Identify line symmetry in the graph of a function and determine the intervals where a function is increasing, decreasing, or constant",
+   "title": "Find where a function increases, decreases or is constant from its graph",
    "goal": "3i",
    "lessons": [
     "im1 3.5",
@@ -650,14 +618,6 @@
     [
      "Find increasing and decreasing intervals",
      "im1 3.5"
-    ],
-    [
-     "Test for line symmetry",
-     "im1 3.5"
-    ],
-    [
-     "Test for line symmetry",
-     "im2 8.2"
     ]
    ]
   },
@@ -710,7 +670,7 @@
   },
   {
    "id": "math.us-hs.skill.graph-linear-equations-by-making-a-table-of-values-and-by-fi",
-   "title": "Graph linear equations by making a table of values and by finding and plotting the x- and y-intercepts",
+   "title": "Graph a linear equation from a table of values",
    "goal": "4a",
    "lessons": [
     "im1 4.1"
@@ -718,10 +678,6 @@
    "objectives": [
     [
      "Graph a linear equation from a table",
-     "im1 4.1"
-    ],
-    [
-     "Graph a linear equation from its intercepts",
      "im1 4.1"
     ]
    ]
@@ -733,12 +689,7 @@
    "lessons": [
     "im1 4.1"
    ],
-   "objectives": [
-    [
-     "Graph a linear equation from its intercepts",
-     "im1 4.1"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.rewrite-linear-equations-in-equivalent-forms-to-identify-int",
@@ -794,16 +745,7 @@
    "lessons": [
     "im1 4.2"
    ],
-   "objectives": [
-    [
-     "Determine the slope of a line",
-     "im1 4.2"
-    ],
-    [
-     "Find a rate of change",
-     "im1 4.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.compute-the-slope-of-a-line-passing-through-two-given-points",
@@ -1282,12 +1224,7 @@
    "lessons": [
     "im1 4.7"
    ],
-   "objectives": [
-    [
-     "Translate absolute value functions",
-     "im1 4.7"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.describe-dilations-of-absolute-value-functions-from-equations",
@@ -1314,12 +1251,7 @@
    "lessons": [
     "im1 4.7"
    ],
-   "objectives": [
-    [
-     "Translate absolute value functions",
-     "im1 4.7"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.describe-translations-of-absolute-value-functions-from-equations",
@@ -1397,12 +1329,7 @@
    "lessons": [
     "im1 5.1"
    ],
-   "objectives": [
-    [
-     "Find slope-intercept form from a slope and point",
-     "im1 5.1"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.interpret-slope-and-y-intercept-in-context",
@@ -1411,12 +1338,7 @@
    "lessons": [
     "im1 5.1"
    ],
-   "objectives": [
-    [
-     "Find slope-intercept form from a slope and point",
-     "im1 5.1"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.model-contexts-from-a-rate-and-initial-value",
@@ -1453,12 +1375,7 @@
    "lessons": [
     "im1 5.1"
    ],
-   "objectives": [
-    [
-     "Find slope-intercept form from two points",
-     "im1 5.1"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.write-linear-equations-from-graphs",
@@ -1496,10 +1413,6 @@
     "im1 5.1"
    ],
    "objectives": [
-    [
-     "Find slope-intercept form from a slope and point",
-     "im1 5.1"
-    ],
     [
      "Find slope-intercept form from two points",
      "im1 5.1"
@@ -1574,12 +1487,7 @@
    "lessons": [
     "im1 5.2"
    ],
-   "objectives": [
-    [
-     "Write a line equation in point-slope form",
-     "im1 5.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.model-contexts-in-point-slope-form",
@@ -1605,10 +1513,6 @@
    ],
    "objectives": [
     [
-     "Write a line equation in point-slope form",
-     "im1 5.2"
-    ],
-    [
      "Write a line equation in standard form",
      "im1 5.2"
     ],
@@ -1623,12 +1527,17 @@
    "title": "Write parallel-line equations through a point",
    "goal": null,
    "lessons": [
-    "im1 5.2"
+    "im1 5.2",
+    "im1 7.1"
    ],
    "objectives": [
     [
      "Find equations of parallel and perpendicular lines",
      "im1 5.2"
+    ],
+    [
+     "Write equations for parallel or perpendicular lines",
+     "im1 7.1"
     ]
    ]
   },
@@ -1637,12 +1546,17 @@
    "title": "Write perpendicular-line equations through a point",
    "goal": null,
    "lessons": [
-    "im1 5.2"
+    "im1 5.2",
+    "im1 7.1"
    ],
    "objectives": [
     [
      "Find equations of parallel and perpendicular lines",
      "im1 5.2"
+    ],
+    [
+     "Write equations for parallel or perpendicular lines",
+     "im1 7.1"
     ]
    ]
   },
@@ -2070,12 +1984,7 @@
    "lessons": [
     "im1 5.5"
    ],
-   "objectives": [
-    [
-     "Find the best-fit line equation",
-     "im1 5.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.construct-inverse-linear-equations-from-slope-and-point-conditions",
@@ -2140,6 +2049,10 @@
     [
      "Find inverses of linear functions and relations",
      "im1 5.6"
+    ],
+    [
+     "4c. Find inverses of relations",
+     "im3 4.2"
     ]
    ]
   },
@@ -2242,6 +2155,10 @@
     [
      "Find inverses of linear functions and relations",
      "im1 5.6"
+    ],
+    [
+     "4c. Find inverses of relations",
+     "im3 4.2"
     ]
    ]
   },
@@ -2299,7 +2216,7 @@
   },
   {
    "id": "math.us-hs.skill.diagnose-inequality-solving-errors",
-   "title": "Diagnose inequality-solving errors",
+   "title": "Diagnose errors in inequalities with one multiplication or division",
    "goal": null,
    "lessons": [
     "im1 6.1",
@@ -2307,10 +2224,6 @@
     "im1 6.4"
    ],
    "objectives": [
-    [
-     "Use addition or subtraction to solve one-step inequalities",
-     "im1 6.1"
-    ],
     [
      "Use multiplication or division to solve one-step inequalities",
      "im1 6.1"
@@ -2375,21 +2288,13 @@
   },
   {
    "id": "math.us-hs.skill.solve-contextual-inequalities",
-   "title": "Solve contextual inequalities",
+   "title": "Solve contextual inequalities with more than one step",
    "goal": null,
    "lessons": [
     "im1 6.1",
     "im1 6.2"
    ],
    "objectives": [
-    [
-     "Use addition or subtraction to solve one-step inequalities",
-     "im1 6.1"
-    ],
-    [
-     "Use multiplication or division to solve one-step inequalities",
-     "im1 6.1"
-    ],
     [
      "Solve inequalities in multiple steps",
      "im1 6.1"
@@ -3210,12 +3115,7 @@
    "lessons": [
     "im1 7.2"
    ],
-   "objectives": [
-    [
-     "Use substitution to solve equation systems",
-     "im1 7.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.recognize-no-solution-or-infinitely-many-solutions-during-su",
@@ -3238,12 +3138,7 @@
    "lessons": [
     "im1 7.2"
    ],
-   "objectives": [
-    [
-     "Use substitution to solve equation systems",
-     "im1 7.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.solve-systems-of-linear-equations-using-the-substitution-met",
@@ -3272,20 +3167,11 @@
     "im1 7.3",
     "im1 7.4"
    ],
-   "objectives": [
-    [
-     "Add equations to solve a system",
-     "im1 7.3"
-    ],
-    [
-     "Subtract equations to solve a system",
-     "im1 7.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.solve-systems-of-linear-equations-using-elimination-by-addit",
-   "title": "Solve systems of linear equations using elimination by addition or subtraction and recognize when adding or subtracting equations will eliminate a variable",
+   "title": "Solve systems of linear equations by adding the equations",
    "goal": "7e",
    "lessons": [
     "im1 7.3",
@@ -3294,10 +3180,6 @@
    "objectives": [
     [
      "Add equations to solve a system",
-     "im1 7.3"
-    ],
-    [
-     "Subtract equations to solve a system",
      "im1 7.3"
     ],
     [
@@ -3313,12 +3195,7 @@
    "lessons": [
     "im1 7.4"
    ],
-   "objectives": [
-    [
-     "Multiply before eliminating a variable in a system",
-     "im1 7.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.construct-a-system-for-a-specified-elimination-multiplier",
@@ -3427,12 +3304,7 @@
    "lessons": [
     "im1 7.5"
    ],
-   "objectives": [
-    [
-     "Use graphs to solve inequality systems",
-     "im1 7.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.find-and-interpret-viable-solutions-to-a-contextual-system",
@@ -3485,12 +3357,7 @@
     "im2 9.6",
     "im2 9.7"
    ],
-   "objectives": [
-    [
-     "Solve systems of inequalities in two variables",
-     "im2 9.6"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.write-a-system-of-linear-inequalities-from-a-shaded-region",
@@ -3513,12 +3380,7 @@
    "lessons": [
     "im1 7.5"
    ],
-   "objectives": [
-    [
-     "Use graphs to solve inequality systems",
-     "im1 7.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.classify-growth-or-decay-in-an-exponential-model",
@@ -3538,16 +3400,7 @@
    "lessons": [
     "im1 8.1"
    ],
-   "objectives": [
-    [
-     "Graph exponential growth",
-     "im1 8.1"
-    ],
-    [
-     "Graph exponential decay",
-     "im1 8.1"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.determine-the-domain-and-range-of-an-exponential-function",
@@ -3556,16 +3409,7 @@
    "lessons": [
     "im1 8.1"
    ],
-   "objectives": [
-    [
-     "Graph exponential growth",
-     "im1 8.1"
-    ],
-    [
-     "Graph exponential decay",
-     "im1 8.1"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.determine-the-horizontal-asymptote-of-an-exponential-function",
@@ -3663,16 +3507,7 @@
    "lessons": [
     "im1 8.1"
    ],
-   "objectives": [
-    [
-     "Graph exponential growth",
-     "im1 8.1"
-    ],
-    [
-     "Graph exponential decay",
-     "im1 8.1"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.describe-horizontal-dilations-of-exponential-functions-from-equations",
@@ -3726,10 +3561,6 @@
    "objectives": [
     [
      "Dilate exponential graphs",
-     "im1 8.2"
-    ],
-    [
-     "Reflect exponential graphs",
      "im1 8.2"
     ],
     [
@@ -3820,14 +3651,6 @@
     "im3 5.1"
    ],
    "objectives": [
-    [
-     "Dilate exponential graphs",
-     "im1 8.2"
-    ],
-    [
-     "Reflect exponential graphs",
-     "im1 8.2"
-    ],
     [
      "Translate exponential graphs",
      "im1 8.2"
@@ -4233,7 +4056,8 @@
      "Find a data set’s measures of center",
      "im1 9.1"
     ]
-   ]
+   ],
+   "root": "The student puts values in order and finds the middle value or the number halfway between two values. No skill of the graph is necessary."
   },
   {
    "id": "math.us-hs.skill.identify-all-modes-of-a-data-set",
@@ -4257,12 +4081,7 @@
    "lessons": [
     "im1 9.2"
    ],
-   "objectives": [
-    [
-     "Display data in dot plots, bar graphs, and histograms",
-     "im1 9.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.choose-histogram-intervals-for-measurement-data",
@@ -4706,12 +4525,7 @@
    "lessons": [
     "im1 9.4"
    ],
-   "objectives": [
-    [
-     "Display data in box plots",
-     "im1 9.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.calculate-the-range-interquartile-range-and-standard-deviati",
@@ -4720,12 +4534,7 @@
    "lessons": [
     "im1 9.4"
    ],
-   "objectives": [
-    [
-     "Find standard deviation",
-     "im1 9.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.calculate-the-range-of-a-data-set",
@@ -4734,12 +4543,7 @@
    "lessons": [
     "im1 9.4"
    ],
-   "objectives": [
-    [
-     "Display data in box plots",
-     "im1 9.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.construct-a-box-plot-from-a-five-number-summary",
@@ -4782,10 +4586,6 @@
     [
      "Display data in box plots",
      "im1 9.4"
-    ],
-    [
-     "Analyze distributions",
-     "im1 9.5"
     ]
    ]
   },
@@ -4824,12 +4624,7 @@
    "lessons": [
     "im1 9.4"
    ],
-   "objectives": [
-    [
-     "Find standard deviation",
-     "im1 9.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.explain-interquartile-range-as-middle-half-spread",
@@ -4838,12 +4633,7 @@
    "lessons": [
     "im1 9.4"
    ],
-   "objectives": [
-    [
-     "Display data in box plots",
-     "im1 9.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.interpret-standard-deviation-in-context",
@@ -5080,12 +4870,7 @@
    "lessons": [
     "im1 9.6"
    ],
-   "objectives": [
-    [
-     "Compare data sets",
-     "im1 9.6"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.construct-a-data-table-with-a-specified-mean",
@@ -5429,10 +5214,6 @@
     [
      "Find frequencies, including marginal and conditional relative frequencies",
      "im1 9.7"
-    ],
-    [
-     "Decide if events are independent and approximate conditional probabilities using two-way frequency tables",
-     "im2 7.8"
     ]
    ]
   },
@@ -5568,12 +5349,7 @@
    "lessons": [
     "im1 10.2"
    ],
-   "objectives": [
-    [
-     "Identify points, lines, planes, and intersections",
-     "im1 10.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.draw-and-label-figures-that-accurately-represent-given-geome",
@@ -5908,7 +5684,7 @@
   },
   {
    "id": "math.us-hs.skill.calculate-the-perimeter-circumference-and-area-of-two-dimens",
-   "title": "Calculate the perimeter, circumference, and area of two-dimensional figures from coordinate grids and labeled diagrams",
+   "title": "Calculate the perimeter, circumference, and area of two-dimensional figures from labeled diagrams",
    "goal": "11e",
    "lessons": [
     "im1 11.3"
@@ -6057,12 +5833,7 @@
     "im1 11.7",
     "im1 11.8"
    ],
-   "objectives": [
-    [
-     "Determine precision and accuracy",
-     "im1 11.7"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.find-bounds-from-a-rounded-measurement",
@@ -6077,7 +5848,8 @@
      "Determine precision and accuracy",
      "im1 11.7"
     ]
-   ]
+   ],
+   "root": "The lesson teaches the limits. The student needs only rounding and one-half of a unit from earlier grades."
   },
   {
    "id": "math.us-hs.skill.count-the-number-of-significant-digits-in-a-given-measuremen",
@@ -6116,10 +5888,6 @@
     "im1 12.1"
    ],
    "objectives": [
-    [
-     "Form and analyze conjectures by induction",
-     "im1 12.1"
-    ],
     [
      "Refute conjectures with counterexamples",
      "im1 12.1"
@@ -6167,7 +5935,8 @@
      "Write and analyze conditional and biconditional statements",
      "im1 12.2"
     ]
-   ]
+   ],
+   "root": "The lesson defines conditional, hypothesis, converse, inverse and contrapositive. The student only reads the statement."
   },
   {
    "id": "math.us-hs.skill.write-and-analyze-a-biconditional-from-two-conditionals",
@@ -6352,12 +6121,7 @@
    "lessons": [
     "im1 12.9"
    ],
-   "objectives": [
-    [
-     "Identify and apply angle-pair relationships",
-     "im1 12.9"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.use-angle-relationships-formed-by-a-transversal-to-prove-tha",
@@ -6380,12 +6144,7 @@
    "lessons": [
     "im1 12.10"
    ],
-   "objectives": [
-    [
-     "Solve problems involving distance and parallel or perpendicular lines",
-     "im1 12.10"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.find-perpendicular-distance-between-parallel-lines",
@@ -6459,10 +6218,6 @@
     "im1 13.2"
    ],
    "objectives": [
-    [
-     "Define congruence with rigid motions",
-     "im1 13.2"
-    ],
     [
      "Draw and analyze translations",
      "im1 13.2"
@@ -6544,10 +6299,6 @@
    "objectives": [
     [
      "Define congruence with rigid motions",
-     "im1 13.4"
-    ],
-    [
-     "Draw and analyze compositions of transformations",
      "im1 13.4"
     ]
    ]
@@ -6662,7 +6413,8 @@
      "Identify rotational symmetry",
      "im1 13.6"
     ]
-   ]
+   ],
+   "root": "The student needs only the meaning of a turn and a division of 360."
   },
   {
    "id": "math.us-hs.skill.identify-and-draw-lines-of-symmetry-for-two-dimensional-figu",
@@ -6789,20 +6541,11 @@
     "im1 14.3",
     "im1 14.4"
    ],
-   "objectives": [
-    [
-     "Apply the side-side-side congruence postulate",
-     "im1 14.3"
-    ],
-    [
-     "Apply the side-angle-side congruence postulate",
-     "im1 14.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.write-two-column-paragraph-and-flow-proofs-to-prove-triangle",
-   "title": "Write two-column, paragraph, and flow proofs to prove triangle congruence using the SSS and SAS postulates",
+   "title": "Write two-column, paragraph, and flow proofs to prove triangle congruence using the SSS postulate",
    "goal": "14e",
    "lessons": [
     "im1 14.3"
@@ -6810,10 +6553,6 @@
    "objectives": [
     [
      "Apply the side-side-side congruence postulate",
-     "im1 14.3"
-    ],
-    [
-     "Apply the side-angle-side congruence postulate",
      "im1 14.3"
     ]
    ]
@@ -6825,16 +6564,7 @@
    "lessons": [
     "im1 14.4"
    ],
-   "objectives": [
-    [
-     "Apply the angle-side-angle congruence postulate",
-     "im1 14.4"
-    ],
-    [
-     "Apply the angle-angle-side congruence theorem",
-     "im1 14.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.write-two-column-paragraph-and-flow-proofs-to-prove-triangle-2",
@@ -6917,12 +6647,7 @@
    "lessons": [
     "im1 14.7"
    ],
-   "objectives": [
-    [
-     "Write coordinate proofs",
-     "im1 14.7"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.write-coordinate-proofs-for-geometric-statements-about-trian",
@@ -6973,12 +6698,7 @@
    "lessons": [
     "im2 1.1"
    ],
-   "objectives": [
-    [
-     "Solve problems using perpendicular bisectors in triangles",
-     "im2 1.1"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.perpendicular-bisector-equidistance",
@@ -7117,10 +6837,6 @@
    "objectives": [
     [
      "Solve problems using inequalities in the angles and sides of a triangle",
-     "im2 1.4"
-    ],
-    [
-     "Solve problems using inequalities in the angles of a triangle",
      "im2 1.4"
     ]
    ]
@@ -7285,16 +7001,12 @@
   },
   {
    "id": "math.us-hs.skill.determine-whether-a-quadrilateral-is-a-parallelogram-using-s",
-   "title": "Determine whether a quadrilateral is a parallelogram using side, angle, and diagonal properties",
+   "title": "Determine whether a quadrilateral is a parallelogram using side and angle properties",
    "goal": "2e",
    "lessons": [
     "im2 2.3"
    ],
    "objectives": [
-    [
-     "Solve problems involving the diagonals of parallelograms",
-     "im2 2.3"
-    ],
     [
      "Solve problems using the properties of parallelograms",
      "im2 2.3"
@@ -7345,7 +7057,7 @@
   },
   {
    "id": "math.us-hs.skill.apply-properties-of-rhombi-and-squares-to-find-angle-measure",
-   "title": "Apply properties of rhombi and squares to find angle measures and diagonal lengths",
+   "title": "Apply properties of rhombi to find angles, side lengths and diagonals",
    "goal": "2i",
    "lessons": [
     "im2 2.5"
@@ -7354,16 +7066,12 @@
     [
      "Solve problems using the properties of rhombi",
      "im2 2.5"
-    ],
-    [
-     "Solve problems using the properties of squares",
-     "im2 2.5"
     ]
    ]
   },
   {
    "id": "math.us-hs.skill.classify-quadrilaterals-and-prove-that-a-quadrilateral-is-a",
-   "title": "Classify quadrilaterals and prove that a quadrilateral is a rhombus or square",
+   "title": "Prove that a parallelogram is a rhombus",
    "goal": "2j",
    "lessons": [
     "im2 2.5"
@@ -7371,10 +7079,6 @@
    "objectives": [
     [
      "Solve problems using the properties of rhombi",
-     "im2 2.5"
-    ],
-    [
-     "Solve problems using the properties of squares",
      "im2 2.5"
     ]
    ]
@@ -7415,10 +7119,6 @@
     "im2 2.6"
    ],
    "objectives": [
-    [
-     "Solve problems using the properties of kites",
-     "im2 2.6"
-    ],
     [
      "Solve problems using the properties of trapezoids",
      "im2 2.6"
@@ -7461,10 +7161,6 @@
     "im2 3.2"
    ],
    "objectives": [
-    [
-     "Solve problems involving identifying similar polygons based on corresponding sides and angles",
-     "im2 3.2"
-    ],
     [
      "Solve problems using the definition of similar polygons",
      "im2 3.2"
@@ -7533,21 +7229,16 @@
   },
   {
    "id": "math.us-hs.skill.apply-the-triangle-proportionality-theorem-to-find-unknown-l",
-   "title": "Apply the Triangle Proportionality Theorem to find unknown lengths; use the converse to identify parallel lines",
+   "title": "Apply the Triangle Proportionality Theorem and parallel lines to find unknown lengths",
    "goal": "3h",
    "lessons": [
     "im2 3.5"
    ],
-   "objectives": [
-    [
-     "Use the converse of the Triangle Proportionality Theorem to determine if lines are parallel",
-     "im2 3.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.find-lengths-using-midsegments-and-apply-triangle-proportion",
-   "title": "Find lengths using midsegments and apply triangle proportionality to real-world problems",
+   "title": "Find lengths with triangle midsegments",
    "goal": "3i",
    "lessons": [
     "im2 3.5"
@@ -7561,7 +7252,7 @@
   },
   {
    "id": "math.us-hs.skill.apply-the-triangle-angle-bisector-theorem-and-relate-special",
-   "title": "Apply the Triangle Angle Bisector Theorem and relate special segments in similar triangles",
+   "title": "Apply the Triangle Angle Bisector Theorem",
    "goal": "3k",
    "lessons": [
     "im2 3.6"
@@ -7575,7 +7266,7 @@
   },
   {
    "id": "math.us-hs.skill.find-unknown-side-lengths-and-altitudes-in-similar-triangles",
-   "title": "Find unknown side lengths and altitudes in similar triangles using proportional reasoning",
+   "title": "Find side lengths, altitudes, medians and angle bisectors in similar triangles",
    "goal": "3j",
    "lessons": [
     "im2 3.6"
@@ -7603,7 +7294,7 @@
   },
   {
    "id": "math.us-hs.skill.find-the-geometric-mean-between-two-numbers-and-write-simila",
-   "title": "Find the geometric mean between two numbers and write similarity statements for the three similar right triangles",
+   "title": "Find the geometric mean of two numbers",
    "goal": "4a",
    "lessons": [
     "im2 4.1"
@@ -7730,7 +7421,7 @@
   },
   {
    "id": "math.us-hs.skill.use-trigonometric-ratios-to-find-missing-side-lengths-and-an",
-   "title": "Use trigonometric ratios to find missing side lengths and angle measures; solve right triangles",
+   "title": "Use trigonometric ratios to find missing side lengths in right triangles",
    "goal": "4j",
    "lessons": [
     "im2 4.5",
@@ -7739,10 +7430,6 @@
    "objectives": [
     [
      "Solve problems using the trigonometric ratios for acute triangles",
-     "im2 4.5"
-    ],
-    [
-     "Solve problems using the inverse trigonometric ratios for acute triangles",
      "im2 4.5"
     ]
    ]
@@ -7763,7 +7450,7 @@
   },
   {
    "id": "math.us-hs.skill.use-trigonometry-to-find-areas-of-triangles-and-solve-indire",
-   "title": "Use trigonometry to find areas of triangles and solve indirect measurement problems with two angles",
+   "title": "Derive and use a trigonometric formula for the area of a triangle",
    "goal": "4l",
    "lessons": [
     "im2 4.6"
@@ -7852,12 +7539,8 @@
    "lessons": [
     "im2 5.1"
    ],
-   "objectives": [
-    [
-     "Use the formula for the circumference of a circle",
-     "im2 5.1"
-    ]
-   ]
+   "objectives": [],
+   "root": "The skill gives the definitions of the parts of a circle. Each form needs only the operation times 2 or divided by 2."
   },
   {
    "id": "math.us-hs.skill.prove-that-all-circles-are-similar",
@@ -7932,16 +7615,12 @@
   },
   {
    "id": "math.us-hs.skill.prove-theorems-about-inscribed-angles-and-apply-properties-o",
-   "title": "Prove theorems about inscribed angles and apply properties of angles inscribed in semicircles",
+   "title": "Prove theorems about inscribed angles and polygons",
    "goal": "5g",
    "lessons": [
     "im2 5.4"
    ],
    "objectives": [
-    [
-     "Solve problems using inscribed angles",
-     "im2 5.4"
-    ],
     [
      "Solve problems using inscribed polygons",
      "im2 5.4"
@@ -7950,7 +7629,7 @@
   },
   {
    "id": "math.us-hs.skill.find-angle-measures-involving-tangents-find-perimeters-of-po",
-   "title": "Find angle measures involving tangents; find perimeters of polygons circumscribed about circles",
+   "title": "Use equal tangent segments to find lengths and perimeters",
    "goal": "5i",
    "lessons": [
     "im2 5.5"
@@ -7964,7 +7643,7 @@
   },
   {
    "id": "math.us-hs.skill.identify-the-number-of-common-tangents-to-pairs-of-circles-d",
-   "title": "Identify the number of common tangents to pairs of circles; determine whether a segment is tangent",
+   "title": "Identify the number of common tangents to two circles",
    "goal": "5h",
    "lessons": [
     "im2 5.5"
@@ -7992,7 +7671,7 @@
   },
   {
    "id": "math.us-hs.skill.find-angle-measures-formed-by-chords-tangents-and-secants-in",
-   "title": "Find angle measures formed by chords, tangents, and secants (inside, on, and outside circles)",
+   "title": "Find angle measures formed by chords, tangents and secants that meet inside or outside a circle",
    "goal": "5j",
    "lessons": [
     "im2 5.6"
@@ -8048,7 +7727,7 @@
   },
   {
    "id": "math.us-hs.skill.write-the-equation-of-a-circle-in-standard-form-given-center",
-   "title": "Write the equation of a circle in standard form given center and radius, center and diameter, or center and a point on the circle",
+   "title": "Write the equation of a circle from its center and its radius or diameter",
    "goal": "5l",
    "lessons": [
     "im2 5.7"
@@ -8229,7 +7908,7 @@
   },
   {
    "id": "math.us-hs.skill.identify-solids-formed-by-rotating-two-dimensional-shapes-ab",
-   "title": "Identify solids formed by rotating two-dimensional shapes about an axis; determine axis symmetry",
+   "title": "Identify solids formed by rotating two-dimensional shapes about an axis",
    "goal": "6k",
    "lessons": [
     "im2 6.5"
@@ -8327,7 +8006,7 @@
   },
   {
    "id": "math.us-hs.skill.find-population-density-and-mass-density-solve-real-world-de",
-   "title": "Find population density and mass density; solve real-world density problems",
+   "title": "Find and use mass density",
    "goal": "6r",
    "lessons": [
     "im2 6.9"
@@ -8346,12 +8025,7 @@
    "lessons": [
     "im2 7.1"
    ],
-   "objectives": [
-    [
-     "Describe events using subsets",
-     "im2 7.1"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.describe-events-as-subsets",
@@ -8374,12 +8048,7 @@
    "lessons": [
     "im2 7.1"
    ],
-   "objectives": [
-    [
-     "Describe events using subsets",
-     "im2 7.1"
-    ]
-   ],
+   "objectives": [],
    "root": "The student lists the outcomes of a simple experiment. This is the first probability skill. It needs only an organized list and counting."
   },
   {
@@ -8412,7 +8081,7 @@
   },
   {
    "id": "math.us-hs.skill.find-geometric-probability-from-lengths-and-areas",
-   "title": "Find geometric probability from lengths and areas",
+   "title": "Find geometric probability from lengths and times",
    "goal": null,
    "lessons": [
     "im2 7.3"
@@ -8534,7 +8203,7 @@
   },
   {
    "id": "math.us-hs.skill.find-probability-of-a-union-using-the-addition-rule",
-   "title": "Find a union probability with the Addition Rule",
+   "title": "Find the probability of a union of events that are not mutually exclusive",
    "goal": null,
    "lessons": [
     "im2 7.6"
@@ -8542,10 +8211,6 @@
    "objectives": [
     [
      "Solve problems involving events that are not mutually exclusive using the addition rule",
-     "im2 7.6"
-    ],
-    [
-     "Solve problems involving mutually exclusive events using the addition rule",
      "im2 7.6"
     ]
    ]
@@ -8649,12 +8314,7 @@
    "lessons": [
     "im2 8.1"
    ],
-   "objectives": [
-    [
-     "Identify one-to-one and onto functions",
-     "im2 8.1"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.test-one-to-one-and-onto",
@@ -8897,7 +8557,7 @@
   },
   {
    "id": "math.us-hs.skill.solve-systems-of-equations-by-graphing-substitution-and-elim",
-   "title": "Solve systems of equations by graphing, substitution, and elimination",
+   "title": "Solve systems of equations by substitution or elimination",
    "goal": "9g",
    "lessons": [
     "im2 9.4",
@@ -9221,13 +8881,10 @@
    "goal": null,
    "lessons": [
     "im2 10.4",
-    "im3 4.3"
+    "im3 4.3",
+    "im2 10.5"
    ],
    "objectives": [
-    [
-     "Use rational exponents to solve problems",
-     "im2 10.4"
-    ],
     [
      "Write expressions with rational exponents",
      "im2 10.4"
@@ -9239,6 +8896,10 @@
     [
      "4f. Simplify expressions in exponential or radical form",
      "im3 4.3"
+    ],
+    [
+     "Write expressions with rational exponents",
+     "im2 10.5"
     ]
    ]
   },
@@ -9272,10 +8933,6 @@
     ],
     [
      "Perform operations with radical expressions",
-     "im2 10.5"
-    ],
-    [
-     "Write expressions with rational exponents",
      "im2 10.5"
     ],
     [
@@ -9390,12 +9047,7 @@
    "lessons": [
     "im2 10.7"
    ],
-   "objectives": [
-    [
-     "Solve exponential equations",
-     "im2 10.7"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.source-objective-3-2",
@@ -9537,7 +9189,7 @@
   },
   {
    "id": "math.us-hs.skill.multiply-polynomials-in-real-world-area-and-geometric-contex",
-   "title": "Multiply polynomials in real-world area and geometric contexts",
+   "title": "Multiply binomials in real-world area contexts",
    "goal": "11f",
    "lessons": [
     "im2 11.3"
@@ -9545,10 +9197,6 @@
    "objectives": [
     [
      "Multiply binomials",
-     "im2 11.3"
-    ],
-    [
-     "Multiply polynomials",
      "im2 11.3"
     ]
    ]
@@ -9587,7 +9235,7 @@
   },
   {
    "id": "math.us-hs.skill.factor-polynomials-using-gcf-grouping-trinomials-and-differe",
-   "title": "Factor polynomials using GCF, grouping, trinomials, and difference of squares",
+   "title": "Factor polynomials by grouping",
    "goal": "11h",
    "lessons": [
     "im2 11.5"
@@ -9810,12 +9458,7 @@
     "im3 1.3",
     "im3 1.5"
    ],
-   "objectives": [
-    [
-     "Solve quadratic equations by completing the square",
-     "im2 12.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.write-polynomial-equations-given-zeros-or-a-graph-use-zeros",
@@ -9869,10 +9512,6 @@
     "im3 1.5"
    ],
    "objectives": [
-    [
-     "Solve quadratic equations by completing the square",
-     "im2 12.5"
-    ],
     [
      "1l. Rewrite quadratic expressions as perfect square trinomials",
      "im3 1.5"
@@ -9999,7 +9638,7 @@
   },
   {
    "id": "math.us-hs.skill.source-objective-2-6",
-   "title": "Write equations that model data using first/second differences and ratios",
+   "title": "Write a quadratic model from first and second differences",
    "goal": null,
    "lessons": [
     "im2 12.8"
@@ -10104,7 +9743,7 @@
   },
   {
    "id": "math.us-hs.skill.apply-reciprocal-and-quotient-identities-to-simplify-and-eva",
-   "title": "Apply reciprocal and quotient identities to simplify and evaluate trigonometric expressions",
+   "title": "Find trigonometric values with reciprocal and quotient identities",
    "goal": "13a",
    "lessons": [
     "im2 13.1",
@@ -10115,20 +9754,12 @@
     [
      "Find trigonometric values using trigonometric identities",
      "im2 13.1"
-    ],
-    [
-     "Simplify trigonometric expressions using trigonometric identities",
-     "im2 13.1"
-    ],
-    [
-     "Verify trigonometric identities by transforming equations",
-     "im2 13.2"
     ]
    ]
   },
   {
    "id": "math.us-hs.skill.apply-sin-cos-1-and-its-pythagorean-variants",
-   "title": "Apply sin²θ + cos²θ = 1 and its Pythagorean variants",
+   "title": "Find trigonometric values with the Pythagorean identities in Quadrant I",
    "goal": "13c",
    "lessons": [
     "im2 13.1",
@@ -10140,20 +9771,12 @@
     [
      "Find trigonometric values using trigonometric identities",
      "im2 13.1"
-    ],
-    [
-     "Simplify trigonometric expressions using trigonometric identities",
-     "im2 13.1"
-    ],
-    [
-     "Solve equations and determine extraneous solutions using trigonometric identities",
-     "im2 13.5"
     ]
    ]
   },
   {
    "id": "math.us-hs.skill.use-pythagorean-identities-to-find-missing-trig-values-and-s",
-   "title": "Use Pythagorean identities to find missing trig values and simplify expressions",
+   "title": "Use Pythagorean identities and the quadrant to find missing trigonometric values",
    "goal": "13d",
    "lessons": [
     "im2 13.1",
@@ -10164,30 +9787,18 @@
     [
      "Find trigonometric values using trigonometric identities",
      "im2 13.1"
-    ],
-    [
-     "Simplify trigonometric expressions using trigonometric identities",
-     "im2 13.1"
-    ],
-    [
-     "Verify trigonometric identities by transforming equations",
-     "im2 13.2"
     ]
    ]
   },
   {
    "id": "math.us-hs.skill.verify-trigonometric-identities-using-fundamental-relationsh",
-   "title": "Verify trigonometric identities using fundamental relationships",
+   "title": "Verify trigonometric identities by transforming one side",
    "goal": "13b",
    "lessons": [
     "im2 13.1",
     "im2 13.2"
    ],
    "objectives": [
-    [
-     "Simplify trigonometric expressions using trigonometric identities",
-     "im2 13.1"
-    ],
     [
      "Verify trigonometric identities by transforming equations",
      "im2 13.2"
@@ -10204,10 +9815,6 @@
    "objectives": [
     [
      "Find trigonometric values using sum and difference identities",
-     "im2 13.3"
-    ],
-    [
-     "Verify identities using sum and difference identities",
      "im2 13.3"
     ]
    ]
@@ -10252,10 +9859,6 @@
     [
      "Find value of sine and cosine using double angle and half angle identities",
      "im2 13.4"
-    ],
-    [
-     "Solve equations and determine extraneous solutions using trigonometric identities",
-     "im2 13.5"
     ]
    ]
   },
@@ -10275,7 +9878,7 @@
   },
   {
    "id": "math.us-hs.skill.solve-trigonometric-equations-on-a-restricted-domain-using-a",
-   "title": "Solve trigonometric equations on a restricted domain using algebraic manipulation and identities",
+   "title": "Solve trigonometric equations with identities on a restricted domain",
    "goal": "13i",
    "lessons": [
     "im2 13.5"
@@ -10346,12 +9949,7 @@
    "lessons": [
     "im3 1.1"
    ],
-   "objectives": [
-    [
-     "1a. Graph quadratic functions",
-     "im3 1.1"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.determine-the-contextual-domain-and-range-of-a-quadratic-model",
@@ -10781,12 +10379,7 @@
    "lessons": [
     "im3 2.2"
    ],
-   "objectives": [
-    [
-     "2c. Approximate zeros by graphing polynomial functions",
-     "im3 2.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.divide-a-polynomial-by-a-monomial",
@@ -10879,12 +10472,7 @@
    "lessons": [
     "im3 3.2"
    ],
-   "objectives": [
-    [
-     "3b. Solve polynomial equations by factoring",
-     "im3 3.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.solve-polynomial-equations-by-factoring-using-the-zero-produ",
@@ -10921,12 +10509,7 @@
    "lessons": [
     "im3 3.2"
    ],
-   "objectives": [
-    [
-     "3c. Solve polynomial equations by writing them in quadratic form and factoring",
-     "im3 3.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.prove-polynomial-identities-and-use-them-to-describe-numeric",
@@ -10992,12 +10575,7 @@
    "lessons": [
     "im3 3.5"
    ],
-   "objectives": [
-    [
-     "3g. Use the Fundamental Theorem of Algebra to determine the number and type of roots of polynomial equations",
-     "im3 3.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.determine-the-number-and-type-of-roots-of-polynomial-equatio",
@@ -11024,10 +10602,6 @@
     [
      "3g. Use the Fundamental Theorem of Algebra to determine the number and type of roots of polynomial equations",
      "im3 3.5"
-    ],
-    [
-     "3h. Determine the number and type of roots of polynomial equations, find zeros, and use zeros to graph polynomial functions",
-     "im3 3.5"
     ]
    ]
   },
@@ -11047,7 +10621,7 @@
   },
   {
    "id": "math.us-hs.skill.find-inverses-of-relations",
-   "title": "Find inverses of relations",
+   "title": "Find the inverse of a quadratic function with a restricted domain",
    "goal": "4c",
    "lessons": [
     "im3 4.2"
@@ -11357,7 +10931,12 @@
    "lessons": [
     "im3 5.4"
    ],
-   "objectives": []
+   "objectives": [
+    [
+     "5g. Find sums of geometric series",
+     "im3 5.4"
+    ]
+   ]
   },
   {
    "id": "math.us-hs.skill.sum-a-geometric-series-from-a-later-index",
@@ -11483,7 +11062,7 @@
   },
   {
    "id": "math.us-hs.skill.solve-logarithmic-equations-using-properties-of-equality",
-   "title": "Solve logarithmic equations using properties of equality",
+   "title": "Solve logarithmic equations with one logarithm or with equal logarithms",
    "goal": "6c",
    "lessons": [
     "im3 6.2",
@@ -11886,8 +11465,8 @@
    ],
    "objectives": [
     [
-     "1.14.B Construct a rational function model based on a context",
-     "ap-precalc 1.14"
+     "7j. Recognize and solve inverse and combined variation equations",
+     "im3 7.5"
     ]
    ]
   },
@@ -12200,7 +11779,8 @@
      "9a. Draw angles in standard position and identify coterminal angles",
      "im3 9.1"
     ]
-   ]
+   ],
+   "root": "The student counts full turns of 360° and compares the rest with the four axes. The questions check the direction and the axes directly. No skill of the graph is necessary."
   },
   {
    "id": "math.us-hs.skill.draw-angles-in-standard-position-and-identify-coterminal-ang",
@@ -12253,6 +11833,10 @@
     [
      "3.8.A Construct representations of the tangent function using the unit circle",
      "ap-precalc 3.8"
+    ],
+    [
+     "3.2.A Determine the sine, cosine, and tangent of an angle using the unit circle",
+     "ap-precalc 3.2"
     ]
    ]
   },
@@ -12651,7 +12235,7 @@
   },
   {
    "id": "math.us-hs.skill.solve-trigonometric-equations-on-specified-intervals",
-   "title": "Solve trigonometric equations and inequalities on specified intervals",
+   "title": "Solve linear trigonometric equations and inequalities on an interval",
    "goal": null,
    "lessons": [
     "im3 9.7",
@@ -12685,12 +12269,7 @@
    "lessons": [
     "ap-precalc 1.1"
    ],
-   "objectives": [
-    [
-     "1.1.A Describe how the input and output values of a function vary together by comparing function values",
-     "ap-precalc 1.1"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.identify-intervals-of-increase-decrease-from-graphs",
@@ -12772,10 +12351,6 @@
    ],
    "objectives": [
     [
-     "1.2.B Describe how two quantities vary together at different points and over different intervals of a function",
-     "ap-precalc 1.2"
-    ],
-    [
      "1.3.A Determine the average rates of change for sequences and functions, including linear, quadratic, and other function types",
      "ap-precalc 1.3"
     ]
@@ -12802,12 +12377,7 @@
    "lessons": [
     "ap-precalc 1.2"
    ],
-   "objectives": [
-    [
-     "1.2.B Describe how two quantities vary together at different points and over different intervals of a function",
-     "ap-precalc 1.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.classify-linear-vs-quadratic-from-rate-patterns",
@@ -12835,10 +12405,6 @@
     [
      "1.3.B Determine the change in the average rates of change for linear, quadratic, and other function types",
      "ap-precalc 1.3"
-    ],
-    [
-     "3.5.A Identify key characteristics of the sine and cosine functions",
-     "ap-precalc 3.5"
     ]
    ]
   },
@@ -12961,12 +12527,7 @@
    "lessons": [
     "ap-precalc 1.6"
    ],
-   "objectives": [
-    [
-     "1.6.A Describe end behaviors of polynomial functions",
-     "ap-precalc 1.6"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.write-polynomial-end-behavior-in-limit-notation",
@@ -13017,12 +12578,7 @@
    "lessons": [
     "ap-precalc 1.10"
    ],
-   "objectives": [
-    [
-     "1.10.A Determine holes in graphs of rational functions",
-     "ap-precalc 1.10"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.convert-between-equivalent-representations-of-rational-functions",
@@ -13096,17 +12652,13 @@
   },
   {
    "id": "math.us-hs.skill.construct-regression-models-and-evaluate-appropriateness",
-   "title": "Construct regression models and evaluate appropriateness",
+   "title": "Construct a regression model for a data set",
    "goal": null,
    "lessons": [
     "ap-precalc 1.14",
     "ap-precalc 2.6"
    ],
    "objectives": [
-    [
-     "1.14.C Apply a function model to answer questions about a data set or contextual scenario",
-     "ap-precalc 1.14"
-    ],
     [
      "1.14.A Construct a linear, quadratic, cubic, quartic, polynomial of degree n, or related piecewise-defined function model",
      "ap-precalc 1.14"
@@ -13115,7 +12667,7 @@
   },
   {
    "id": "math.us-hs.skill.construct-arithmetic-and-geometric-sequences",
-   "title": "Construct arithmetic and geometric sequences from given terms",
+   "title": "Write an arithmetic sequence as a function of whole numbers",
    "goal": null,
    "lessons": [
     "ap-precalc 2.1"
@@ -13123,10 +12675,6 @@
    "objectives": [
     [
      "2.1.A Express arithmetic sequences found in mathematical and contextual scenarios as functions of the whole numbers",
-     "ap-precalc 2.1"
-    ],
-    [
-     "2.1.B Express geometric sequences found in mathematical and contextual scenarios as functions of the whole numbers",
      "ap-precalc 2.1"
     ]
    ]
@@ -13138,12 +12686,7 @@
    "lessons": [
     "ap-precalc 2.2"
    ],
-   "objectives": [
-    [
-     "2.2.B Describe similarities and differences between linear and exponential functions",
-     "ap-precalc 2.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.compare-linear-and-exponential-functions-on-equal-intervals",
@@ -13245,7 +12788,7 @@
   },
   {
    "id": "math.us-hs.skill.compute-and-analyze-function-compositions",
-   "title": "Compute and analyze function compositions",
+   "title": "Write the composition of two functions and find its domain",
    "goal": null,
    "lessons": [
     "ap-precalc 2.7"
@@ -13253,10 +12796,6 @@
    "objectives": [
     [
      "2.7.B Construct a representation of the composition of two or more functions",
-     "ap-precalc 2.7"
-    ],
-    [
-     "2.7.A Evaluate the composition of two or more functions for given values",
      "ap-precalc 2.7"
     ]
    ]
@@ -13277,16 +12816,12 @@
   },
   {
    "id": "math.us-hs.skill.find-and-verify-inverse-functions",
-   "title": "Find and verify inverse functions analytically and graphically",
+   "title": "Find an inverse function rule and verify it by composition",
    "goal": null,
    "lessons": [
     "ap-precalc 2.8"
    ],
    "objectives": [
-    [
-     "2.8.A Determine the input-output pairs of the inverse of a function",
-     "ap-precalc 2.8"
-    ],
     [
      "2.8.B Determine the inverse of a function on an invertible domain",
      "ap-precalc 2.8"
@@ -13323,7 +12858,7 @@
   },
   {
    "id": "math.us-hs.skill.solve-exponential-and-logarithmic-equations",
-   "title": "Solve exponential and logarithmic equations",
+   "title": "Solve logarithmic equations and test the candidates",
    "goal": null,
    "lessons": [
     "ap-precalc 2.13"
@@ -13337,7 +12872,7 @@
   },
   {
    "id": "math.us-hs.skill.solve-exponential-and-logarithmic-inequalities",
-   "title": "Solve exponential and logarithmic inequalities",
+   "title": "Solve logarithmic inequalities with the domain",
    "goal": null,
    "lessons": [
     "ap-precalc 2.13"
@@ -13415,10 +12950,6 @@
    ],
    "objectives": [
     [
-     "3.3.A Determine coordinates of points on a circle centered at the origin",
-     "ap-precalc 3.3"
-    ],
-    [
      "3.13.A Determine the location of a point in the plane using both rectangular and polar coordinates",
      "ap-precalc 3.13"
     ]
@@ -13454,7 +12985,7 @@
   },
   {
    "id": "math.us-hs.skill.find-an-inverse-rule-on-a-restricted-trigonometric-domain",
-   "title": "Find an inverse rule on a restricted trigonometric domain",
+   "title": "Find an inverse rule on a restricted sine or cosine domain",
    "goal": null,
    "lessons": [
     "ap-precalc 3.9"
@@ -13468,7 +12999,7 @@
   },
   {
    "id": "math.us-hs.skill.apply-trigonometric-identities-and-equivalent-representations",
-   "title": "Apply Pythagorean, double-angle, and sum/difference identities",
+   "title": "Use the sum, difference and double-angle identities for sine and cosine",
    "goal": null,
    "lessons": [
     "ap-precalc 3.12"
@@ -13476,10 +13007,6 @@
    "objectives": [
     [
      "3.12.B Rewrite trigonometric expressions in equivalent forms with sine and cosine sum identities",
-     "ap-precalc 3.12"
-    ],
-    [
-     "3.12.A Rewrite trigonometric expressions in equivalent forms with the Pythagorean identity",
      "ap-precalc 3.12"
     ]
    ]
@@ -13570,7 +13097,7 @@
   },
   {
    "id": "math.us-hs.skill.parametrize-lines-and-circles",
-   "title": "Parametrize line segments and circular arcs",
+   "title": "Parametrize motion around a circle",
    "goal": null,
    "lessons": [
     "ap-precalc 4.4"
@@ -13584,7 +13111,7 @@
   },
   {
    "id": "math.us-hs.skill.work-with-implicitly-defined-functions",
-   "title": "Construct and interpret graphs of implicit equations",
+   "title": "Construct graphs of implicit equations",
    "goal": null,
    "lessons": [
     "ap-precalc 4.5"
@@ -13592,10 +13119,6 @@
    "objectives": [
     [
      "4.5.A Construct a graph of an equation involving two variables",
-     "ap-precalc 4.5"
-    ],
-    [
-     "4.5.B Determine how the two quantities related in an implicitly defined function vary together",
      "ap-precalc 4.5"
     ]
    ]
@@ -13636,10 +13159,6 @@
     "ap-precalc 4.7"
    ],
    "objectives": [
-    [
-     "4.7.A Represent a curve in the plane parametrically",
-     "ap-precalc 4.7"
-    ],
     [
      "4.7.B Represent conic sections parametrically",
      "ap-precalc 4.7"
@@ -13690,7 +13209,7 @@
   },
   {
    "id": "math.us-hs.skill.perform-vector-operations",
-   "title": "Perform vector operations and interpret the components",
+   "title": "Find sums and products of vectors",
    "goal": null,
    "lessons": [
     "ap-precalc 4.8"
@@ -13698,10 +13217,6 @@
    "objectives": [
     [
      "4.8.B Determine sums and products involving vectors",
-     "ap-precalc 4.8"
-    ],
-    [
-     "4.8.A Identify characteristics of a vector",
      "ap-precalc 4.8"
     ]
    ]
@@ -13750,16 +13265,12 @@
   },
   {
    "id": "math.us-hs.skill.compute-determinant-and-inverse-of-matrices",
-   "title": "Compute the determinant and inverse of a 2×2 matrix",
+   "title": "Find the inverse of a 2×2 matrix",
    "goal": null,
    "lessons": [
     "ap-precalc 4.11"
    ],
    "objectives": [
-    [
-     "4.11.B Apply the value of the determinant to invertibility and vectors",
-     "ap-precalc 4.11"
-    ],
     [
      "4.11.A Determine the inverse of a 2 × 2 matrix",
      "ap-precalc 4.11"
@@ -13782,22 +13293,14 @@
   },
   {
    "id": "math.us-hs.skill.interpret-matrices-as-functions",
-   "title": "Interpret and compose 2×2 matrix transformations",
+   "title": "Find the matrix of a composition of two linear transformations",
    "goal": null,
    "lessons": [
     "ap-precalc 4.13"
    ],
    "objectives": [
     [
-     "4.13.A Determine the association between a linear transformation and a matrix",
-     "ap-precalc 4.13"
-    ],
-    [
      "4.13.B Determine the composition of two linear transformations",
-     "ap-precalc 4.13"
-    ],
-    [
-     "4.13.C Determine the inverse of a linear transformation",
      "ap-precalc 4.13"
     ]
    ]
@@ -13868,7 +13371,8 @@
    "title": "Graph linear inequalities from standard form with a positive or negative y coefficient",
    "goal": null,
    "lessons": [
-    "im2 8.5"
+    "im2 8.5",
+    "im1 6.5"
    ],
    "objectives": [
     [
@@ -13982,12 +13486,7 @@
    "lessons": [
     "im3 2.1"
    ],
-   "objectives": [
-    [
-     "2b. Graph and analyze polynomial functions",
-     "im3 2.1"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.fit-a-polynomial-model-to-data-with-technology",
@@ -13996,12 +13495,7 @@
    "lessons": [
     "im3 2.2"
    ],
-   "objectives": [
-    [
-     "2c. Approximate zeros by graphing polynomial functions",
-     "im3 2.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.multiply-polynomials-with-trinomial-factors-and-model-a-vo",
@@ -14038,12 +13532,7 @@
    "lessons": [
     "im3 4.1"
    ],
-   "objectives": [
-    [
-     "4b. Find compositions of functions",
-     "im3 4.1"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.verify-an-inverse-pair-from-a-formula-with-a-physical-doma",
@@ -14080,12 +13569,7 @@
    "lessons": [
     "im3 4.4"
    ],
-   "objectives": [
-    [
-     "4h. Graph and analyze cube root functions",
-     "im3 4.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.analyze-a-piecewise-function-with-an-exponential-part",
@@ -14094,12 +13578,7 @@
    "lessons": [
     "im3 5.1"
    ],
-   "objectives": [
-    [
-     "5b. Graph exponential decay functions",
-     "im3 5.1"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.write-a-logarithmic-rule-from-a-graph",
@@ -14136,12 +13615,7 @@
    "lessons": [
     "im3 6.4"
    ],
-   "objectives": [
-    [
-     "6g. Simplify expressions with natural logarithms",
-     "im3 6.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.solve-natural-logarithmic-equations",
@@ -14198,6 +13672,714 @@
      "im3 7.4"
     ]
    ]
+  },
+  {
+   "id": "math.us-hs.skill.solve-logarithmic-equations-that-lead-to-a-quadratic-equation",
+   "title": "Solve logarithmic equations that lead to a quadratic equation",
+   "goal": null,
+   "lessons": [
+    "im3 6.2"
+   ],
+   "objectives": [
+    [
+     "6c. Solve logarithmic equations using properties of equality",
+     "im3 6.2"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.solve-quadratic-trigonometric-equations-by-factoring",
+   "title": "Solve quadratic trigonometric equations by factoring",
+   "goal": null,
+   "lessons": [
+    "ap-precalc 3.10"
+   ],
+   "objectives": [
+    [
+     "3.10.A Solve equations and inequalities involving trigonometric functions",
+     "ap-precalc 3.10"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.solve-quadratic-trigonometric-inequalities-with-a-sign-chart",
+   "title": "Solve quadratic trigonometric inequalities with a sign chart",
+   "goal": null,
+   "lessons": [
+    "ap-precalc 3.10"
+   ],
+   "objectives": [
+    [
+     "3.10.A Solve equations and inequalities involving trigonometric functions",
+     "ap-precalc 3.10"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.find-an-inverse-rule-on-a-restricted-tangent-domain",
+   "title": "Find an inverse rule on a restricted tangent domain",
+   "goal": null,
+   "lessons": [
+    "ap-precalc 3.9"
+   ],
+   "objectives": [
+    [
+     "3.9.A Construct analytical and graphical representations of the inverse of the sine, cosine, and tangent functions over a restricted domain",
+     "ap-precalc 3.9"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.rewrite-trigonometric-expressions-with-the-pythagorean-identity",
+   "title": "Rewrite trigonometric expressions with the Pythagorean identity",
+   "goal": null,
+   "lessons": [
+    "ap-precalc 3.12"
+   ],
+   "objectives": [
+    [
+     "3.12.A Rewrite trigonometric expressions in equivalent forms with the Pythagorean identity",
+     "ap-precalc 3.12"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.solve-one-step-equations-by-addition-or-subtraction",
+   "title": "Solve one-step equations by addition or subtraction",
+   "goal": null,
+   "lessons": [
+    "im1 2.2"
+   ],
+   "objectives": [
+    [
+     "Solve one-step equations with addition or subtraction",
+     "im1 2.2"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.solve-multi-step-equations-with-the-distributive-property",
+   "title": "Solve multi-step equations with the Distributive Property",
+   "goal": null,
+   "lessons": [
+    "im1 2.3",
+    "im1 2.4"
+   ],
+   "objectives": [
+    [
+     "Solve multi-step equations",
+     "im1 2.3"
+    ],
+    [
+     "Use distribution to solve equations",
+     "im1 2.3"
+    ],
+    [
+     "Use distribution to solve equations",
+     "im1 2.4"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.explain-the-intercepts-of-a-graph-in-context",
+   "title": "Explain the intercepts of a graph in context",
+   "goal": null,
+   "lessons": [
+    "im1 3.4"
+   ],
+   "objectives": [
+    [
+     "Explain intercepts in context",
+     "im1 3.4"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.test-a-graph-for-line-symmetry",
+   "title": "Test a graph for a vertical line of symmetry",
+   "goal": null,
+   "lessons": [
+    "im1 3.5",
+    "im2 8.2"
+   ],
+   "objectives": [
+    [
+     "Test for line symmetry",
+     "im1 3.5"
+    ],
+    [
+     "Test for line symmetry",
+     "im2 8.2"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.graph-a-linear-equation-from-its-intercepts",
+   "title": "Graph a linear equation from its intercepts",
+   "goal": null,
+   "lessons": [
+    "im1 4.1"
+   ],
+   "objectives": [
+    [
+     "Graph a linear equation from its intercepts",
+     "im1 4.1"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.write-the-equation-of-a-circle-from-points",
+   "title": "Write the equation of a circle from points",
+   "goal": null,
+   "lessons": [
+    "im2 5.7"
+   ],
+   "objectives": [
+    [
+     "Use equations of circles to solve problems",
+     "im2 5.7"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.simplify-expressions-with-reciprocal-and-quotient-identities",
+   "title": "Simplify trigonometric expressions with reciprocal and quotient identities",
+   "goal": null,
+   "lessons": [
+    "im2 13.1",
+    "im2 13.2"
+   ],
+   "objectives": [
+    [
+     "Simplify trigonometric expressions using trigonometric identities",
+     "im2 13.1"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.rewrite-expressions-with-the-pythagorean-identities",
+   "title": "Rewrite trigonometric expressions with the Pythagorean identities",
+   "goal": null,
+   "lessons": [
+    "im2 13.1",
+    "im2 13.2"
+   ],
+   "objectives": [
+    [
+     "Simplify trigonometric expressions using trigonometric identities",
+     "im2 13.1"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.find-inverse-function-values-from-tables-and-graphs",
+   "title": "Find values of an inverse function from tables and graphs",
+   "goal": null,
+   "lessons": [
+    "ap-precalc 2.8"
+   ],
+   "objectives": [
+    [
+     "2.8.A Determine the input-output pairs of the inverse of a function",
+     "ap-precalc 2.8"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.find-acute-angles-with-inverse-trigonometric-ratios",
+   "title": "Find acute angles with inverse trigonometric ratios",
+   "goal": null,
+   "lessons": [
+    "im2 4.5",
+    "im3 9.2"
+   ],
+   "objectives": [
+    [
+     "Solve problems using the inverse trigonometric ratios for acute triangles",
+     "im2 4.5"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.parametrize-motion-along-a-line-segment",
+   "title": "Parametrize motion along a line segment",
+   "goal": null,
+   "lessons": [
+    "ap-precalc 4.4"
+   ],
+   "objectives": [
+    [
+     "4.4.A Express motion around a circle or along a line segment parametrically",
+     "ap-precalc 4.4"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.describe-how-x-and-y-change-together-on-an-implicit-curve",
+   "title": "Describe how x and y change together on an implicit curve",
+   "goal": null,
+   "lessons": [
+    "ap-precalc 4.5"
+   ],
+   "objectives": [
+    [
+     "4.5.B Determine how the two quantities related in an implicitly defined function vary together",
+     "ap-precalc 4.5"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.parametrize-the-graph-of-a-function-and-its-inverse",
+   "title": "Parametrize the graph of a function and its inverse",
+   "goal": null,
+   "lessons": [
+    "ap-precalc 4.7"
+   ],
+   "objectives": [
+    [
+     "4.7.A Represent a curve in the plane parametrically",
+     "ap-precalc 4.7"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.find-the-components-length-and-direction-of-a-vector",
+   "title": "Find the components, length and direction of a vector",
+   "goal": null,
+   "lessons": [
+    "ap-precalc 4.8"
+   ],
+   "objectives": [
+    [
+     "4.8.A Identify characteristics of a vector",
+     "ap-precalc 4.8"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.use-the-determinant-of-a-2-by-2-matrix",
+   "title": "Use the determinant of a 2×2 matrix",
+   "goal": null,
+   "lessons": [
+    "ap-precalc 4.11"
+   ],
+   "objectives": [
+    [
+     "4.11.B Apply the value of the determinant to invertibility and vectors",
+     "ap-precalc 4.11"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.write-the-matrix-of-a-linear-transformation",
+   "title": "Write the matrix of a linear transformation",
+   "goal": null,
+   "lessons": [
+    "ap-precalc 4.13"
+   ],
+   "objectives": [
+    [
+     "4.13.A Determine the association between a linear transformation and a matrix",
+     "ap-precalc 4.13"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.find-the-inverse-of-a-linear-transformation",
+   "title": "Find the inverse of a linear transformation",
+   "goal": null,
+   "lessons": [
+    "ap-precalc 4.13"
+   ],
+   "objectives": [
+    [
+     "4.13.C Determine the inverse of a linear transformation",
+     "ap-precalc 4.13"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.evaluate-expressions-with-identity-and-inverse-properties",
+   "title": "Use the identity and inverse properties to evaluate expressions",
+   "goal": null,
+   "lessons": [
+    "im1 1.3"
+   ],
+   "objectives": [
+    [
+     "Evaluate expressions with identity and inverse properties",
+     "im1 1.3"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.solve-contextual-inequalities-with-addition-or-subtraction",
+   "title": "Solve contextual inequalities with one addition or subtraction",
+   "goal": null,
+   "lessons": [
+    "im1 6.1"
+   ],
+   "objectives": [
+    [
+     "Use addition or subtraction to solve one-step inequalities",
+     "im1 6.1"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.solve-contextual-inequalities-with-multiplication-or-division",
+   "title": "Solve contextual inequalities with one multiplication or division",
+   "goal": null,
+   "lessons": [
+    "im1 6.1"
+   ],
+   "objectives": [
+    [
+     "Use multiplication or division to solve one-step inequalities",
+     "im1 6.1"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.solve-systems-of-linear-equations-by-subtracting-the-equations",
+   "title": "Solve systems of linear equations by subtracting the equations",
+   "goal": null,
+   "lessons": [
+    "im1 7.3",
+    "im2 9.5"
+   ],
+   "objectives": [
+    [
+     "Subtract equations to solve a system",
+     "im1 7.3"
+    ],
+    [
+     "Solve systems of equations by graphing, by substitution, and by elimination",
+     "im2 9.5"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.use-a-translation-to-decide-that-two-figures-are-congruent",
+   "title": "Use a translation to decide that two figures are congruent",
+   "goal": null,
+   "lessons": [
+    "im1 13.2"
+   ],
+   "objectives": [
+    [
+     "Define congruence with rigid motions",
+     "im1 13.2"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.prove-triangle-congruence-with-the-sas-postulate",
+   "title": "Write two-column and paragraph proofs to prove triangle congruence using the SAS postulate",
+   "goal": null,
+   "lessons": [
+    "im1 14.3"
+   ],
+   "objectives": [
+    [
+     "Apply the side-angle-side congruence postulate",
+     "im1 14.3"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.use-the-exterior-angle-inequality-to-compare-angles",
+   "title": "Use the Exterior Angle Inequality Theorem to compare angles",
+   "goal": null,
+   "lessons": [
+    "im2 1.4"
+   ],
+   "objectives": [
+    [
+     "Solve problems using inequalities in the angles of a triangle",
+     "im2 1.4"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.use-the-diagonals-to-prove-or-complete-a-parallelogram",
+   "title": "Use the diagonals to prove that a quadrilateral is a parallelogram and to find lengths",
+   "goal": null,
+   "lessons": [
+    "im2 2.3"
+   ],
+   "objectives": [
+    [
+     "Solve problems involving the diagonals of parallelograms",
+     "im2 2.3"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.use-square-properties-to-find-side-lengths-diagonals-and-angles",
+   "title": "Use the properties of squares to find side lengths, diagonals and angles",
+   "goal": null,
+   "lessons": [
+    "im2 2.5"
+   ],
+   "objectives": [
+    [
+     "Solve problems using the properties of squares",
+     "im2 2.5"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.classify-a-parallelogram-from-coordinates-as-a-rectangle-rhombus-or-square",
+   "title": "Classify a parallelogram from coordinates as a rectangle, a rhombus or a square",
+   "goal": null,
+   "lessons": [
+    "im2 2.5"
+   ],
+   "objectives": [
+    [
+     "Solve problems using the properties of rhombi",
+     "im2 2.5"
+    ],
+    [
+     "Solve problems using the properties of squares",
+     "im2 2.5"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.decide-whether-two-polygons-are-similar",
+   "title": "Decide whether two polygons are similar",
+   "goal": null,
+   "lessons": [
+    "im2 3.2"
+   ],
+   "objectives": [
+    [
+     "Solve problems involving identifying similar polygons based on corresponding sides and angles",
+     "im2 3.2"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.use-the-converse-of-the-triangle-proportionality-theorem",
+   "title": "Use the converse of the Triangle Proportionality Theorem to decide when lines are parallel",
+   "goal": null,
+   "lessons": [
+    "im2 3.5"
+   ],
+   "objectives": [
+    [
+     "Use the converse of the Triangle Proportionality Theorem to determine if lines are parallel",
+     "im2 3.5"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.prove-the-triangle-midsegment-theorem-and-its-results",
+   "title": "Prove the Triangle Midsegment Theorem and its results",
+   "goal": null,
+   "lessons": [
+    "im2 3.5"
+   ],
+   "objectives": [
+    [
+     "Solve problems and prove relationships using the Triangle Midsegment Theorem and its corollaries",
+     "im2 3.5"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.write-similarity-statements-for-the-altitude-to-the-hypotenuse",
+   "title": "Write similarity statements for the altitude to the hypotenuse of a right triangle",
+   "goal": null,
+   "lessons": [
+    "im2 4.1"
+   ],
+   "objectives": [
+    [
+     "Solve problems using geometric mean and parts of a right triangle when an altitude is drawn to the hypotenuse",
+     "im2 4.1"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.find-a-height-from-two-angles-of-elevation",
+   "title": "Find a height from two angles of elevation",
+   "goal": null,
+   "lessons": [
+    "im2 4.6"
+   ],
+   "objectives": [
+    [
+     "Solve problems using the trigonometric ratios for acute triangles",
+     "im2 4.6"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.use-the-right-angle-between-a-tangent-and-a-radius",
+   "title": "Use the right angle between a tangent and a radius",
+   "goal": null,
+   "lessons": [
+    "im2 5.5"
+   ],
+   "objectives": [
+    [
+     "Solve problems using relationships between circles, tangents, and secants",
+     "im2 5.5"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.test-if-a-segment-is-tangent-to-a-circle",
+   "title": "Test if a segment is tangent to a circle",
+   "goal": null,
+   "lessons": [
+    "im2 5.5"
+   ],
+   "objectives": [
+    [
+     "Solve problems using relationships between circles, tangents, and secants",
+     "im2 5.5"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.find-and-use-population-density",
+   "title": "Find and use population density",
+   "goal": null,
+   "lessons": [
+    "im2 6.9"
+   ],
+   "objectives": [
+    [
+     "Solve real-world problems involving density using area and volume",
+     "im2 6.9"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.find-geometric-probability-from-areas-and-sectors",
+   "title": "Find geometric probability from areas and sectors",
+   "goal": null,
+   "lessons": [
+    "im2 7.3"
+   ],
+   "objectives": [
+    [
+     "Find the probability of an event by using lengths of segments and areas",
+     "im2 7.3"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.find-the-probability-of-a-union-of-mutually-exclusive-events",
+   "title": "Find the probability of a union of mutually exclusive events",
+   "goal": null,
+   "lessons": [
+    "im2 7.6"
+   ],
+   "objectives": [
+    [
+     "Solve problems involving mutually exclusive events using the addition rule",
+     "im2 7.6"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.solve-basic-and-quadratic-trigonometric-equations-on-a-restricted-domain",
+   "title": "Solve basic and quadratic trigonometric equations on a restricted domain",
+   "goal": null,
+   "lessons": [
+    "im2 13.5"
+   ],
+   "objectives": []
+  },
+  {
+   "id": "math.us-hs.skill.solve-equations-with-a-sum-or-difference-of-cubes",
+   "title": "Solve equations with a sum or difference of cubes by factoring",
+   "goal": null,
+   "lessons": [
+    "im3 3.2"
+   ],
+   "objectives": [
+    [
+     "3b. Solve polynomial equations by factoring",
+     "im3 3.2"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.apply-a-regression-model-to-answer-questions-about-data",
+   "title": "Apply a regression model to answer questions about a data set",
+   "goal": null,
+   "lessons": [
+    "ap-precalc 1.14",
+    "ap-precalc 2.6"
+   ],
+   "objectives": [
+    [
+     "1.14.C Apply a function model to answer questions about a data set or contextual scenario",
+     "ap-precalc 1.14"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.write-a-geometric-sequence-as-a-function-of-whole-numbers",
+   "title": "Write a geometric sequence as a function of whole numbers",
+   "goal": null,
+   "lessons": [
+    "ap-precalc 2.1"
+   ],
+   "objectives": [
+    [
+     "2.1.B Express geometric sequences found in mathematical and contextual scenarios as functions of the whole numbers",
+     "ap-precalc 2.1"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.evaluate-compositions-of-functions-for-given-values",
+   "title": "Evaluate compositions of functions for given values",
+   "goal": null,
+   "lessons": [
+    "ap-precalc 2.7"
+   ],
+   "objectives": [
+    [
+     "2.7.A Evaluate the composition of two or more functions for given values",
+     "ap-precalc 2.7"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.solve-exponential-equations-by-rewriting-or-by-logarithms",
+   "title": "Solve exponential equations by rewriting or by logarithms",
+   "goal": null,
+   "lessons": [
+    "ap-precalc 2.13"
+   ],
+   "objectives": [
+    [
+     "2.13.A Solve exponential and logarithmic equations and inequalities",
+     "ap-precalc 2.13"
+    ]
+   ]
+  },
+  {
+   "id": "math.us-hs.skill.solve-exponential-inequalities-by-comparing-exponents-or-by-logarithms",
+   "title": "Solve exponential inequalities by comparing exponents or by logarithms",
+   "goal": null,
+   "lessons": [
+    "ap-precalc 2.13"
+   ],
+   "objectives": [
+    [
+     "2.13.A Solve exponential and logarithmic equations and inequalities",
+     "ap-precalc 2.13"
+    ]
+   ]
   }
  ],
  "links": [
@@ -14214,14 +14396,6 @@
    724
   ],
   [
-   682,
-   808
-  ],
-  [
-   671,
-   808
-  ],
-  [
    808,
    809
   ],
@@ -14230,44 +14404,12 @@
    809
   ],
   [
-   22,
-   811
-  ],
-  [
-   264,
-   811
-  ],
-  [
    30,
    821
   ],
   [
    125,
    821
-  ],
-  [
-   824,
-   822
-  ],
-  [
-   649,
-   822
-  ],
-  [
-   642,
-   822
-  ],
-  [
-   641,
-   822
-  ],
-  [
-   38,
-   822
-  ],
-  [
-   39,
-   822
   ],
   [
    151,
@@ -14291,153 +14433,11 @@
   ],
   [
    824,
-   826
-  ],
-  [
-   825,
-   826
-  ],
-  [
-   19,
-   826
-  ],
-  [
-   709,
-   826,
-   "quadratic"
-  ],
-  [
-   718,
-   826,
-   "quadratic"
-  ],
-  [
-   824,
    827
   ],
   [
    682,
    827
-  ],
-  [
-   280,
-   828
-  ],
-  [
-   17,
-   828
-  ],
-  [
-   32,
-   828
-  ],
-  [
-   825,
-   829
-  ],
-  [
-   827,
-   829
-  ],
-  [
-   19,
-   829
-  ],
-  [
-   121,
-   830
-  ],
-  [
-   137,
-   830
-  ],
-  [
-   724,
-   830
-  ],
-  [
-   821,
-   830
-  ],
-  [
-   825,
-   831
-  ],
-  [
-   663,
-   831
-  ],
-  [
-   671,
-   831
-  ],
-  [
-   673,
-   831
-  ],
-  [
-   17,
-   832
-  ],
-  [
-   824,
-   832
-  ],
-  [
-   827,
-   832
-  ],
-  [
-   284,
-   833
-  ],
-  [
-   264,
-   833
-  ],
-  [
-   994,
-   833
-  ],
-  [
-   832,
-   833
-  ],
-  [
-   14,
-   834
-  ],
-  [
-   832,
-   834
-  ],
-  [
-   264,
-   835
-  ],
-  [
-   832,
-   835
-  ],
-  [
-   834,
-   835
-  ],
-  [
-   809,
-   836
-  ],
-  [
-   832,
-   836
-  ],
-  [
-   833,
-   836
-  ],
-  [
-   834,
-   836
   ],
   [
    49,
@@ -14470,336 +14470,16 @@
    891
   ],
   [
-   567,
-   892
-  ],
-  [
-   884,
-   892
-  ],
-  [
-   886,
-   892
-  ],
-  [
-   891,
-   892
-  ],
-  [
    896,
    899
   ],
   [
-   17,
-   901
-  ],
-  [
-   641,
-   901
-  ],
-  [
-   642,
-   901
-  ],
-  [
-   897,
-   901
-  ],
-  [
-   898,
-   901
-  ],
-  [
-   17,
-   902
-  ],
-  [
-   642,
-   902
-  ],
-  [
-   730,
-   902
-  ],
-  [
-   898,
-   902
-  ],
-  [
-   904,
-   902
-  ],
-  [
-   905,
-   902
-  ],
-  [
-   17,
-   903
-  ],
-  [
-   641,
-   903
-  ],
-  [
-   642,
-   903
-  ],
-  [
-   905,
-   903
-  ],
-  [
-   894,
-   909
-  ],
-  [
-   897,
-   909
-  ],
-  [
-   899,
-   909
-  ],
-  [
-   907,
-   909
-  ],
-  [
-   908,
-   909
-  ],
-  [
-   897,
-   910
-  ],
-  [
-   899,
-   910
-  ],
-  [
-   907,
-   910
-  ],
-  [
-   908,
-   910
-  ],
-  [
-   891,
-   911
-  ],
-  [
-   892,
-   911
-  ],
-  [
-   913,
-   911
-  ],
-  [
-   17,
-   914
-  ],
-  [
-   709,
-   914
-  ],
-  [
-   766,
-   914
-  ],
-  [
-   884,
-   914
-  ],
-  [
-   912,
-   914
-  ],
-  [
    918,
    926
   ],
   [
    922,
    926
-  ],
-  [
-   42,
-   965
-  ],
-  [
-   49,
-   965
-  ],
-  [
-   890,
-   965
-  ],
-  [
-   433,
-   966,
-   "radius"
-  ],
-  [
-   563,
-   966,
-   "radius"
-  ],
-  [
-   886,
-   966
-  ],
-  [
-   892,
-   966
-  ],
-  [
-   913,
-   966
-  ],
-  [
-   884,
-   967
-  ],
-  [
-   891,
-   967
-  ],
-  [
-   892,
-   967
-  ],
-  [
-   918,
-   967
-  ],
-  [
-   885,
-   968
-  ],
-  [
-   892,
-   968
-  ],
-  [
-   938,
-   968
-  ],
-  [
-   913,
-   969
-  ],
-  [
-   942,
-   969
-  ],
-  [
-   957,
-   969
-  ],
-  [
-   967,
-   969,
-   "parent graph"
-  ],
-  [
-   968,
-   969,
-   "parent graph"
-  ],
-  [
-   694,
-   970
-  ],
-  [
-   730,
-   970
-  ],
-  [
-   731,
-   970
-  ],
-  [
-   732,
-   970
-  ],
-  [
-   734,
-   970
-  ],
-  [
-   737,
-   970
-  ],
-  [
-   801,
-   970
-  ],
-  [
-   837,
-   970
-  ],
-  [
-   892,
-   970
-  ],
-  [
-   709,
-   971
-  ],
-  [
-   730,
-   971
-  ],
-  [
-   731,
-   971
-  ],
-  [
-   737,
-   971
-  ],
-  [
-   837,
-   971
-  ],
-  [
-   912,
-   971
-  ],
-  [
-   884,
-   972
-  ],
-  [
-   891,
-   972
-  ],
-  [
-   912,
-   972
-  ],
-  [
-   966,
-   972
-  ],
-  [
-   8,
-   973
-  ],
-  [
-   96,
-   973
-  ],
-  [
-   921,
-   973
-  ],
-  [
-   922,
-   973
   ],
   [
    829,
@@ -14812,10 +14492,6 @@
   [
    827,
    995
-  ],
-  [
-   995,
-   828
   ],
   [
    0,
@@ -14842,70 +14518,12 @@
    13
   ],
   [
-   2,
-   14
-  ],
-  [
-   17,
-   16
-  ],
-  [
-   7,
-   16
-  ],
-  [
-   14,
-   17
-  ],
-  [
-   2,
-   17
-  ],
-  [
    17,
    19
   ],
   [
    7,
    19
-  ],
-  [
-   19,
-   23
-  ],
-  [
-   2,
-   23
-  ],
-  [
-   17,
-   24
-  ],
-  [
-   19,
-   24
-  ],
-  [
-   2,
-   25
-  ],
-  [
-   14,
-   25,
-   "solve-formula"
-  ],
-  [
-   24,
-   25,
-   "solve-formula"
-  ],
-  [
-   27,
-   28
-  ],
-  [
-   2,
-   28
   ],
   [
    30,
@@ -14920,18 +14538,6 @@
    30
   ],
   [
-   29,
-   31
-  ],
-  [
-   30,
-   31
-  ],
-  [
-   32,
-   31
-  ],
-  [
    30,
    32
   ],
@@ -14944,76 +14550,8 @@
    34
   ],
   [
-   0,
-   35
-  ],
-  [
-   7,
-   35
-  ],
-  [
-   26,
-   35
-  ],
-  [
-   26,
-   36
-  ],
-  [
-   26,
-   38
-  ],
-  [
-   30,
-   38
-  ],
-  [
-   26,
-   39
-  ],
-  [
-   30,
-   39
-  ],
-  [
    26,
    40
-  ],
-  [
-   36,
-   42
-  ],
-  [
-   39,
-   42
-  ],
-  [
-   40,
-   42
-  ],
-  [
-   38,
-   42
-  ],
-  [
-   35,
-   42
-  ],
-  [
-   2,
-   43
-  ],
-  [
-   17,
-   43
-  ],
-  [
-   36,
-   43
-  ],
-  [
-   27,
-   43
   ],
   [
    26,
@@ -15033,14 +14571,6 @@
   ],
   [
    49,
-   51
-  ],
-  [
-   11,
-   51
-  ],
-  [
-   49,
    52
   ],
   [
@@ -15052,24 +14582,6 @@
    23,
    52,
    "solve-slope-equation"
-  ],
-  [
-   46,
-   53
-  ],
-  [
-   57,
-   53
-  ],
-  [
-   55,
-   53,
-   "standard-form-graph"
-  ],
-  [
-   43,
-   53,
-   "standard-form-graph"
   ],
   [
    24,
@@ -15085,27 +14597,7 @@
   ],
   [
    49,
-   96
-  ],
-  [
-   52,
-   96
-  ],
-  [
-   49,
    100
-  ],
-  [
-   2,
-   104
-  ],
-  [
-   14,
-   104
-  ],
-  [
-   57,
-   104
   ],
   [
    49,
@@ -15140,26 +14632,6 @@
    138
   ],
   [
-   149,
-   151
-  ],
-  [
-   24,
-   151
-  ],
-  [
-   7,
-   151
-  ],
-  [
-   149,
-   153
-  ],
-  [
-   53,
-   153
-  ],
-  [
    27,
    156
   ],
@@ -15189,10 +14661,6 @@
   ],
   [
    14,
-   174
-  ],
-  [
-   14,
    175
   ],
   [
@@ -15212,54 +14680,6 @@
    178
   ],
   [
-   7,
-   181
-  ],
-  [
-   186,
-   181
-  ],
-  [
-   7,
-   182
-  ],
-  [
-   172,
-   182
-  ],
-  [
-   7,
-   186
-  ],
-  [
-   172,
-   186
-  ],
-  [
-   175,
-   186
-  ],
-  [
-   176,
-   186
-  ],
-  [
-   181,
-   187
-  ],
-  [
-   186,
-   187
-  ],
-  [
-   53,
-   225
-  ],
-  [
-   95,
-   225
-  ],
-  [
    53,
    226
   ],
@@ -15276,28 +14696,8 @@
    263
   ],
   [
-   30,
-   264
-  ],
-  [
-   32,
-   264
-  ],
-  [
    264,
    280
-  ],
-  [
-   263,
-   284
-  ],
-  [
-   259,
-   284
-  ],
-  [
-   22,
-   284
   ],
   [
    2,
@@ -15312,160 +14712,16 @@
    445
   ],
   [
-   100,
-   480
-  ],
-  [
-   444,
-   480
-  ],
-  [
-   444,
-   495
-  ],
-  [
-   2,
-   563
-  ],
-  [
-   14,
-   563
-  ],
-  [
    14,
    567
-  ],
-  [
-   563,
-   568
-  ],
-  [
-   567,
-   568
-  ],
-  [
-   19,
-   577
-  ],
-  [
-   433,
-   591
-  ],
-  [
-   437,
-   591
-  ],
-  [
-   577,
-   591
-  ],
-  [
-   634,
-   633
-  ],
-  [
-   34,
-   633
-  ],
-  [
-   17,
-   633
-  ],
-  [
-   27,
-   634
-  ],
-  [
-   30,
-   634
-  ],
-  [
-   174,
-   634
   ],
   [
    27,
    635
   ],
   [
-   635,
-   636
-  ],
-  [
-   30,
-   636
-  ],
-  [
-   29,
-   637
-  ],
-  [
-   39,
-   637
-  ],
-  [
-   495,
-   637
-  ],
-  [
-   40,
-   638
-  ],
-  [
-   38,
-   638
-  ],
-  [
-   30,
-   638
-  ],
-  [
-   644,
-   641
-  ],
-  [
-   30,
-   641
-  ],
-  [
-   14,
-   641
-  ],
-  [
-   643,
-   642
-  ],
-  [
-   30,
-   642
-  ],
-  [
    62,
    643
-  ],
-  [
-   62,
-   644
-  ],
-  [
-   30,
-   644
-  ],
-  [
-   643,
-   645
-  ],
-  [
-   644,
-   645
-  ],
-  [
-   17,
-   645
-  ],
-  [
-   30,
-   645
   ],
   [
    168,
@@ -15474,26 +14730,6 @@
   [
    187,
    649
-  ],
-  [
-   666,
-   663
-  ],
-  [
-   667,
-   663
-  ],
-  [
-   668,
-   663
-  ],
-  [
-   669,
-   663
-  ],
-  [
-   670,
-   663
   ],
   [
    0,
@@ -15514,58 +14750,6 @@
   [
    668,
    670
-  ],
-  [
-   669,
-   671
-  ],
-  [
-   668,
-   671
-  ],
-  [
-   670,
-   671
-  ],
-  [
-   2,
-   672
-  ],
-  [
-   17,
-   672
-  ],
-  [
-   669,
-   672
-  ],
-  [
-   667,
-   673
-  ],
-  [
-   2,
-   673
-  ],
-  [
-   668,
-   673
-  ],
-  [
-   666,
-   675
-  ],
-  [
-   667,
-   675
-  ],
-  [
-   673,
-   675
-  ],
-  [
-   8,
-   675
   ],
   [
    7,
@@ -15594,18 +14778,6 @@
   [
    683,
    682
-  ],
-  [
-   7,
-   683
-  ],
-  [
-   667,
-   683
-  ],
-  [
-   671,
-   683
   ],
   [
    7,
@@ -15660,62 +14832,6 @@
    698
   ],
   [
-   694,
-   699
-  ],
-  [
-   696,
-   699
-  ],
-  [
-   694,
-   700
-  ],
-  [
-   695,
-   700
-  ],
-  [
-   30,
-   703
-  ],
-  [
-   704,
-   703
-  ],
-  [
-   38,
-   704
-  ],
-  [
-   39,
-   704
-  ],
-  [
-   638,
-   704
-  ],
-  [
-   17,
-   709
-  ],
-  [
-   695,
-   709
-  ],
-  [
-   698,
-   709
-  ],
-  [
-   699,
-   709
-  ],
-  [
-   700,
-   709
-  ],
-  [
    17,
    710
   ],
@@ -15726,102 +14842,6 @@
   [
    700,
    710
-  ],
-  [
-   700,
-   714
-  ],
-  [
-   2,
-   718
-  ],
-  [
-   14,
-   718
-  ],
-  [
-   675,
-   718
-  ],
-  [
-   695,
-   718
-  ],
-  [
-   29,
-   725
-  ],
-  [
-   30,
-   725
-  ],
-  [
-   691,
-   725
-  ],
-  [
-   568,
-   730
-  ],
-  [
-   669,
-   730
-  ],
-  [
-   7,
-   731
-  ],
-  [
-   710,
-   731
-  ],
-  [
-   730,
-   731
-  ],
-  [
-   695,
-   732
-  ],
-  [
-   730,
-   732
-  ],
-  [
-   731,
-   732
-  ],
-  [
-   567,
-   734
-  ],
-  [
-   568,
-   734
-  ],
-  [
-   567,
-   735
-  ],
-  [
-   680,
-   735
-  ],
-  [
-   734,
-   735
-  ],
-  [
-   7,
-   737
-  ],
-  [
-   675,
-   737
-  ],
-  [
-   732,
-   737
   ],
   [
    47,
@@ -15836,18 +14856,6 @@
    743
   ],
   [
-   742,
-   747
-  ],
-  [
-   743,
-   747
-  ],
-  [
-   751,
-   747
-  ],
-  [
    51,
    751
   ],
@@ -15864,20 +14872,6 @@
    752
   ],
   [
-   17,
-   758
-  ],
-  [
-   699,
-   758,
-   "square-factor"
-  ],
-  [
-   710,
-   758,
-   "square-factor"
-  ],
-  [
    30,
    766
   ],
@@ -15888,242 +14882,10 @@
   [
    758,
    766
-  ],
-  [
-   688,
-   773
-  ],
-  [
-   689,
-   773
-  ],
-  [
-   691,
-   773
-  ],
-  [
-   28,
-   795
-  ],
-  [
-   149,
-   795
-  ],
-  [
-   151,
-   795
-  ],
-  [
-   153,
-   795
-  ],
-  [
-   156,
-   795
-  ],
-  [
-   710,
-   795
-  ],
-  [
-   714,
-   795
-  ],
-  [
-   675,
-   796
-  ],
-  [
-   725,
-   796
-  ],
-  [
-   675,
-   801
-  ],
-  [
-   679,
-   801
-  ],
-  [
-   680,
-   801
-  ],
-  [
-   691,
-   801
-  ],
-  [
-   675,
-   802
-  ],
-  [
-   680,
-   802
-  ],
-  [
-   694,
-   802
-  ],
-  [
-   17,
-   837
-  ],
-  [
-   709,
-   837
-  ],
-  [
-   758,
-   837
-  ],
-  [
-   837,
-   838
-  ],
-  [
-   840,
-   838
-  ],
-  [
-   841,
-   838
-  ],
-  [
-   696,
-   839
-  ],
-  [
-   837,
-   839
-  ],
-  [
-   663,
-   840
-  ],
-  [
-   837,
-   840
-  ],
-  [
-   839,
-   840
-  ],
-  [
-   7,
-   841
-  ],
-  [
-   695,
-   841
-  ],
-  [
-   698,
-   841
-  ],
-  [
-   837,
-   841
-  ],
-  [
-   839,
-   841
-  ],
-  [
-   17,
-   842
-  ],
-  [
-   641,
-   842
-  ],
-  [
-   642,
-   842
-  ],
-  [
-   645,
-   842
-  ],
-  [
-   843,
-   842
-  ],
-  [
-   23,
-   843
-  ],
-  [
-   30,
-   843
-  ],
-  [
-   634,
-   843
-  ],
-  [
-   837,
-   843
-  ],
-  [
-   709,
-   845
-  ],
-  [
-   837,
-   845
-  ],
-  [
-   773,
-   848
-  ],
-  [
-   843,
-   848
-  ],
-  [
-   845,
-   848
-  ],
-  [
-   849,
-   848
-  ],
-  [
-   850,
-   848
-  ],
-  [
-   837,
-   849
-  ],
-  [
-   839,
-   849
-  ],
-  [
-   30,
-   850
-  ],
-  [
-   53,
-   850
-  ],
-  [
-   837,
-   850
-  ],
-  [
-   839,
-   850
   ],
   [
    25,
    880
-  ],
-  [
-   486,
-   881
   ],
   [
    577,
@@ -16134,130 +14896,8 @@
    883
   ],
   [
-   880,
-   884
-  ],
-  [
-   881,
-   884
-  ],
-  [
-   880,
-   886
-  ],
-  [
-   881,
-   886
-  ],
-  [
-   884,
-   886
-  ],
-  [
-   567,
-   887
-  ],
-  [
-   568,
-   887
-  ],
-  [
-   730,
-   887
-  ],
-  [
-   884,
-   887
-  ],
-  [
-   886,
-   887
-  ],
-  [
-   889,
-   887
-  ],
-  [
-   433,
-   889,
-   "radius"
-  ],
-  [
-   563,
-   889,
-   "radius"
-  ],
-  [
-   675,
-   889
-  ],
-  [
-   730,
-   889
-  ],
-  [
-   885,
-   889
-  ],
-  [
-   14,
-   894
-  ],
-  [
-   30,
-   894
-  ],
-  [
-   884,
-   894
-  ],
-  [
-   890,
-   894
-  ],
-  [
-   892,
-   894
-  ],
-  [
-   14,
-   895
-  ],
-  [
-   641,
-   895
-  ],
-  [
-   642,
-   895
-  ],
-  [
-   890,
-   895
-  ],
-  [
-   892,
-   895
-  ],
-  [
    40,
    896
-  ],
-  [
-   8,
-   897
-  ],
-  [
-   641,
-   898
-  ],
-  [
-   891,
-   898
-  ],
-  [
-   897,
-   898
   ],
   [
    633,
@@ -16268,124 +14908,8 @@
    900
   ],
   [
-   730,
-   904
-  ],
-  [
-   898,
-   904
-  ],
-  [
-   905,
-   904
-  ],
-  [
-   14,
-   905
-  ],
-  [
-   641,
-   905
-  ],
-  [
-   891,
-   905
-  ],
-  [
-   642,
-   907
-  ],
-  [
-   898,
-   907
-  ],
-  [
-   905,
-   907
-  ],
-  [
-   634,
-   908
-  ],
-  [
-   642,
-   908
-  ],
-  [
-   898,
-   908
-  ],
-  [
-   905,
-   908
-  ],
-  [
-   884,
-   912
-  ],
-  [
-   886,
-   912
-  ],
-  [
-   913,
-   912
-  ],
-  [
-   568,
-   913
-  ],
-  [
-   880,
-   913
-  ],
-  [
-   892,
-   913
-  ],
-  [
    39,
    917
-  ],
-  [
-   47,
-   918
-  ],
-  [
-   915,
-   918
-  ],
-  [
-   917,
-   918
-  ],
-  [
-   52,
-   922
-  ],
-  [
-   742,
-   922
-  ],
-  [
-   743,
-   922
-  ],
-  [
-   751,
-   922
-  ],
-  [
-   29,
-   941
-  ],
-  [
-   641,
-   941
-  ],
-  [
-   642,
-   941
   ],
   [
    634,
@@ -16396,30 +14920,6 @@
    942
   ],
   [
-   16,
-   957
-  ],
-  [
-   636,
-   957
-  ],
-  [
-   695,
-   957
-  ],
-  [
-   795,
-   957
-  ],
-  [
-   796,
-   957
-  ],
-  [
-   838,
-   957
-  ],
-  [
    19,
    18
   ],
@@ -16428,19 +14928,11 @@
    18
   ],
   [
-   43,
-   44
-  ],
-  [
    32,
    44
   ],
   [
    24,
-   45
-  ],
-  [
-   43,
    45
   ],
   [
@@ -16454,18 +14946,6 @@
   [
    104,
    97
-  ],
-  [
-   57,
-   98
-  ],
-  [
-   51,
-   98
-  ],
-  [
-   2,
-   98
   ],
   [
    105,
@@ -16512,40 +14992,8 @@
    235
   ],
   [
-   24,
-   241
-  ],
-  [
-   7,
-   241
-  ],
-  [
-   17,
-   241
-  ],
-  [
-   2,
-   241
-  ],
-  [
    0,
    303
-  ],
-  [
-   303,
-   305
-  ],
-  [
-   317,
-   307
-  ],
-  [
-   321,
-   307
-  ],
-  [
-   11,
-   307
   ],
   [
    311,
@@ -16600,28 +15048,8 @@
    352
   ],
   [
-   347,
-   356
-  ],
-  [
-   350,
-   356
-  ],
-  [
    346,
    357
-  ],
-  [
-   303,
-   359
-  ],
-  [
-   305,
-   359
-  ],
-  [
-   369,
-   359
   ],
   [
    346,
@@ -16630,30 +15058,6 @@
   [
    371,
    360
-  ],
-  [
-   313,
-   361
-  ],
-  [
-   350,
-   361
-  ],
-  [
-   352,
-   361
-  ],
-  [
-   367,
-   361
-  ],
-  [
-   370,
-   361
-  ],
-  [
-   375,
-   361
   ],
   [
    350,
@@ -16692,72 +15096,8 @@
    375
   ],
   [
-   7,
-   497
-  ],
-  [
-   13,
-   497
-  ],
-  [
-   17,
-   497
-  ],
-  [
-   14,
-   569
-  ],
-  [
-   23,
-   569
-  ],
-  [
-   497,
-   569
-  ],
-  [
-   568,
-   569
-  ],
-  [
-   2,
-   574
-  ],
-  [
-   17,
-   574
-  ],
-  [
-   569,
-   574
-  ],
-  [
-   2,
-   579
-  ],
-  [
-   25,
-   579
-  ],
-  [
-   577,
-   579
-  ],
-  [
-   580,
-   579
-  ],
-  [
    615,
    614
-  ],
-  [
-   614,
-   616
-  ],
-  [
-   617,
-   616
   ],
   [
    614,
@@ -16816,18 +15156,6 @@
    708
   ],
   [
-   714,
-   713
-  ],
-  [
-   695,
-   713
-  ],
-  [
-   705,
-   713
-  ],
-  [
    98,
    741
   ],
@@ -16848,18 +15176,6 @@
    713,
    748,
    "find the vertex"
-  ],
-  [
-   36,
-   767
-  ],
-  [
-   708,
-   767
-  ],
-  [
-   190,
-   767
   ],
   [
    669,
@@ -16890,216 +15206,24 @@
    844
   ],
   [
-   778,
-   846
-  ],
-  [
-   773,
-   846
-  ],
-  [
-   845,
-   847
-  ],
-  [
-   849,
-   847
-  ],
-  [
-   846,
-   847
-  ],
-  [
-   843,
-   847
-  ],
-  [
-   53,
-   847
-  ],
-  [
    852,
    851
   ],
   [
    853,
    851
-  ],
-  [
-   2,
-   852
-  ],
-  [
-   14,
-   852
-  ],
-  [
-   2,
-   853
-  ],
-  [
-   14,
-   853
   ],
   [
    852,
    854
   ],
   [
-   852,
-   855
-  ],
-  [
-   854,
-   855
-  ],
-  [
-   851,
-   856
-  ],
-  [
-   853,
-   856
-  ],
-  [
-   854,
-   856
-  ],
-  [
-   858,
-   857
-  ],
-  [
-   36,
-   857
-  ],
-  [
-   233,
-   858
-  ],
-  [
-   837,
-   858
-  ],
-  [
-   843,
-   858
-  ],
-  [
-   13,
-   859
-  ],
-  [
-   17,
-   859
-  ],
-  [
-   691,
-   859
-  ],
-  [
-   709,
-   859,
-   "quadratic"
-  ],
-  [
-   718,
-   859,
-   "quadratic"
-  ],
-  [
-   837,
-   859
-  ],
-  [
-   841,
-   859
-  ],
-  [
-   766,
-   860
-  ],
-  [
-   837,
-   860
-  ],
-  [
-   845,
-   860
-  ],
-  [
-   178,
-   861
-  ],
-  [
-   841,
-   861,
-   "find-critical-zeros"
-  ],
-  [
-   859,
-   861,
-   "find-critical-zeros"
-  ],
-  [
-   860,
-   861
-  ],
-  [
-   336,
-   862
-  ],
-  [
-   338,
-   862
-  ],
-  [
-   339,
-   862
-  ],
-  [
    339,
    863
   ],
   [
-   22,
-   864
-  ],
-  [
-   133,
-   864
-  ],
-  [
-   141,
-   864
-  ],
-  [
-   303,
-   864
-  ],
-  [
-   338,
-   864
-  ],
-  [
-   863,
-   864
-  ],
-  [
    339,
    865
-  ],
-  [
-   329,
-   866
-  ],
-  [
-   336,
-   866
-  ],
-  [
-   339,
-   866
   ],
   [
    11,
@@ -17108,50 +15232,6 @@
   [
    614,
    867
-  ],
-  [
-   616,
-   868
-  ],
-  [
-   623,
-   868
-  ],
-  [
-   867,
-   868
-  ],
-  [
-   303,
-   869
-  ],
-  [
-   346,
-   869
-  ],
-  [
-   357,
-   869
-  ],
-  [
-   359,
-   869
-  ],
-  [
-   360,
-   869
-  ],
-  [
-   2,
-   870
-  ],
-  [
-   22,
-   870
-  ],
-  [
-   357,
-   870
   ],
   [
    872,
@@ -17168,18 +15248,6 @@
   [
    309,
    873
-  ],
-  [
-   626,
-   874
-  ],
-  [
-   867,
-   874
-  ],
-  [
-   873,
-   874
   ],
   [
    616,
@@ -17206,244 +15274,6 @@
    879
   ],
   [
-   881,
-   882
-  ],
-  [
-   884,
-   882
-  ],
-  [
-   563,
-   888
-  ],
-  [
-   568,
-   888
-  ],
-  [
-   675,
-   888
-  ],
-  [
-   730,
-   888
-  ],
-  [
-   802,
-   888
-  ],
-  [
-   730,
-   893
-  ],
-  [
-   802,
-   893
-  ],
-  [
-   891,
-   893
-  ],
-  [
-   892,
-   893
-  ],
-  [
-   24,
-   906
-  ],
-  [
-   569,
-   906
-  ],
-  [
-   633,
-   906
-  ],
-  [
-   888,
-   906
-  ],
-  [
-   904,
-   906
-  ],
-  [
-   24,
-   974
-  ],
-  [
-   28,
-   974
-  ],
-  [
-   29,
-   974
-  ],
-  [
-   30,
-   974
-  ],
-  [
-   891,
-   974
-  ],
-  [
-   19,
-   975
-  ],
-  [
-   703,
-   975,
-   "vertex"
-  ],
-  [
-   713,
-   975,
-   "vertex"
-  ],
-  [
-   709,
-   975,
-   "zero-time"
-  ],
-  [
-   718,
-   975,
-   "zero-time"
-  ],
-  [
-   974,
-   975
-  ],
-  [
-   49,
-   976
-  ],
-  [
-   922,
-   976
-  ],
-  [
-   974,
-   976
-  ],
-  [
-   98,
-   977
-  ],
-  [
-   591,
-   977
-  ],
-  [
-   891,
-   977
-  ],
-  [
-   974,
-   977
-  ],
-  [
-   976,
-   977
-  ],
-  [
-   24,
-   978
-  ],
-  [
-   28,
-   978
-  ],
-  [
-   49,
-   978
-  ],
-  [
-   710,
-   978
-  ],
-  [
-   766,
-   978,
-   "quadratic-inequality"
-  ],
-  [
-   767,
-   978,
-   "quadratic-inequality"
-  ],
-  [
-   798,
-   978
-  ],
-  [
-   591,
-   979
-  ],
-  [
-   695,
-   979
-  ],
-  [
-   705,
-   979
-  ],
-  [
-   710,
-   979
-  ],
-  [
-   714,
-   979
-  ],
-  [
-   437,
-   980
-  ],
-  [
-   591,
-   980
-  ],
-  [
-   706,
-   980
-  ],
-  [
-   979,
-   980
-  ],
-  [
-   731,
-   981
-  ],
-  [
-   795,
-   981
-  ],
-  [
-   902,
-   981
-  ],
-  [
-   977,
-   981
-  ],
-  [
-   979,
-   981
-  ],
-  [
-   913,
-   982
-  ],
-  [
-   985,
-   982
-  ],
-  [
    433,
    983
   ],
@@ -17456,124 +15286,8 @@
    984
   ],
   [
-   483,
-   985
-  ],
-  [
-   966,
-   985
-  ],
-  [
-   974,
-   986
-  ],
-  [
-   976,
-   986
-  ],
-  [
-   985,
-   986
-  ],
-  [
-   98,
-   987
-  ],
-  [
-   99,
-   987
-  ],
-  [
-   986,
-   987
-  ],
-  [
    0,
    988
-  ],
-  [
-   8,
-   989
-  ],
-  [
-   988,
-   989
-  ],
-  [
-   444,
-   990
-  ],
-  [
-   891,
-   990
-  ],
-  [
-   985,
-   990
-  ],
-  [
-   988,
-   990
-  ],
-  [
-   989,
-   990
-  ],
-  [
-   988,
-   991
-  ],
-  [
-   989,
-   991
-  ],
-  [
-   990,
-   991
-  ],
-  [
-   22,
-   992
-  ],
-  [
-   241,
-   992
-  ],
-  [
-   988,
-   992
-  ],
-  [
-   988,
-   993
-  ],
-  [
-   989,
-   993
-  ],
-  [
-   0,
-   5
-  ],
-  [
-   3,
-   9
-  ],
-  [
-   7,
-   9
-  ],
-  [
-   8,
-   9
-  ],
-  [
-   0,
-   10
-  ],
-  [
-   11,
-   10
   ],
   [
    3,
@@ -17616,80 +15330,8 @@
    22
   ],
   [
-   7,
-   33
-  ],
-  [
-   24,
-   33
-  ],
-  [
-   36,
-   37
-  ],
-  [
-   30,
-   37
-  ],
-  [
-   17,
-   37
-  ],
-  [
-   37,
-   41
-  ],
-  [
-   13,
-   41
-  ],
-  [
-   7,
-   41
-  ],
-  [
-   36,
-   41
-  ],
-  [
-   40,
-   41
-  ],
-  [
-   49,
-   48
-  ],
-  [
-   47,
-   48
-  ],
-  [
-   46,
-   48
-  ],
-  [
    47,
    50
-  ],
-  [
-   13,
-   54
-  ],
-  [
-   57,
-   54
-  ],
-  [
-   51,
-   54
-  ],
-  [
-   44,
-   54
-  ],
-  [
-   2,
-   54
   ],
   [
    57,
@@ -17705,67 +15347,7 @@
   ],
   [
    62,
-   59
-  ],
-  [
-   58,
-   59
-  ],
-  [
-   58,
-   60
-  ],
-  [
-   59,
-   60
-  ],
-  [
-   61,
-   60
-  ],
-  [
-   62,
    61
-  ],
-  [
-   3,
-   63
-  ],
-  [
-   7,
-   63
-  ],
-  [
-   29,
-   63
-  ],
-  [
-   58,
-   63
-  ],
-  [
-   61,
-   63
-  ],
-  [
-   7,
-   64
-  ],
-  [
-   29,
-   64
-  ],
-  [
-   58,
-   64
-  ],
-  [
-   59,
-   64
-  ],
-  [
-   61,
-   64
   ],
   [
    17,
@@ -17786,18 +15368,6 @@
   [
    68,
    67
-  ],
-  [
-   27,
-   69
-  ],
-  [
-   34,
-   69
-  ],
-  [
-   67,
-   69
   ],
   [
    34,
@@ -17836,60 +15406,12 @@
    74
   ],
   [
-   8,
-   75
-  ],
-  [
-   73,
-   75
-  ],
-  [
-   74,
-   75
-  ],
-  [
-   76,
-   75
-  ],
-  [
-   77,
-   75
-  ],
-  [
-   27,
-   76
-  ],
-  [
-   74,
-   76
-  ],
-  [
    27,
    77
   ],
   [
    73,
    77
-  ],
-  [
-   74,
-   78
-  ],
-  [
-   82,
-   78
-  ],
-  [
-   205,
-   208
-  ],
-  [
-   206,
-   208
-  ],
-  [
-   194,
-   208
   ],
   [
    20,
@@ -17928,40 +15450,8 @@
    211
   ],
   [
-   221,
-   212
-  ],
-  [
-   222,
-   212
-  ],
-  [
    165,
    213
-  ],
-  [
-   105,
-   214
-  ],
-  [
-   213,
-   214
-  ],
-  [
-   219,
-   215
-  ],
-  [
-   171,
-   215
-  ],
-  [
-   170,
-   215
-  ],
-  [
-   213,
-   215
   ],
   [
    53,
@@ -17972,100 +15462,12 @@
    216
   ],
   [
-   219,
-   217
-  ],
-  [
-   43,
-   217
-  ],
-  [
-   221,
-   217
-  ],
-  [
-   216,
-   217
-  ],
-  [
-   186,
-   218
-  ],
-  [
-   100,
-   218
-  ],
-  [
-   222,
-   218
-  ],
-  [
-   178,
-   219
-  ],
-  [
-   98,
-   219
-  ],
-  [
-   34,
-   219
-  ],
-  [
-   219,
-   220
-  ],
-  [
-   7,
-   220
-  ],
-  [
-   171,
-   220
-  ],
-  [
-   170,
-   220
-  ],
-  [
-   55,
-   221
-  ],
-  [
-   176,
-   221
-  ],
-  [
-   216,
-   221
-  ],
-  [
    213,
    222
   ],
   [
    95,
    222
-  ],
-  [
-   226,
-   223
-  ],
-  [
-   227,
-   223
-  ],
-  [
-   223,
-   224
-  ],
-  [
-   227,
-   224
-  ],
-  [
-   57,
-   224
   ],
   [
    55,
@@ -18078,50 +15480,6 @@
   [
    227,
    228
-  ],
-  [
-   19,
-   229
-  ],
-  [
-   225,
-   229
-  ],
-  [
-   55,
-   230
-  ],
-  [
-   223,
-   230
-  ],
-  [
-   225,
-   230
-  ],
-  [
-   226,
-   230
-  ],
-  [
-   95,
-   231
-  ],
-  [
-   225,
-   231
-  ],
-  [
-   227,
-   231
-  ],
-  [
-   55,
-   232
-  ],
-  [
-   225,
-   232
   ],
   [
    235,
@@ -18143,28 +15501,8 @@
    "solve-system"
   ],
   [
-   7,
-   236
-  ],
-  [
-   24,
-   236
-  ],
-  [
    241,
    237
-  ],
-  [
-   24,
-   238
-  ],
-  [
-   235,
-   238
-  ],
-  [
-   241,
-   238
   ],
   [
    18,
@@ -18195,18 +15533,6 @@
    243
   ],
   [
-   241,
-   244
-  ],
-  [
-   243,
-   244
-  ],
-  [
-   249,
-   244
-  ],
-  [
    2,
    245
   ],
@@ -18219,28 +15545,8 @@
    246
   ],
   [
-   2,
-   247
-  ],
-  [
-   17,
-   247
-  ],
-  [
    242,
    248
-  ],
-  [
-   248,
-   249
-  ],
-  [
-   7,
-   249
-  ],
-  [
-   243,
-   249
   ],
   [
    213,
@@ -18275,26 +15581,6 @@
    254
   ],
   [
-   216,
-   255
-  ],
-  [
-   218,
-   255
-  ],
-  [
-   221,
-   255
-  ],
-  [
-   175,
-   255
-  ],
-  [
-   225,
-   255
-  ],
-  [
    219,
    256
   ],
@@ -18323,18 +15609,6 @@
    259
   ],
   [
-   261,
-   260
-  ],
-  [
-   263,
-   260
-  ],
-  [
-   259,
-   260
-  ],
-  [
    262,
    261
   ],
@@ -18351,24 +15625,8 @@
    262
   ],
   [
-   30,
-   265
-  ],
-  [
-   262,
-   265
-  ],
-  [
    50,
    266
-  ],
-  [
-   36,
-   267
-  ],
-  [
-   261,
-   267
   ],
   [
    87,
@@ -18383,26 +15641,6 @@
    270
   ],
   [
-   270,
-   271
-  ],
-  [
-   272,
-   271
-  ],
-  [
-   268,
-   271
-  ],
-  [
-   269,
-   271
-  ],
-  [
-   273,
-   271
-  ],
-  [
    87,
    272
   ],
@@ -18415,70 +15653,6 @@
    274
   ],
   [
-   0,
-   275
-  ],
-  [
-   269,
-   275
-  ],
-  [
-   272,
-   275
-  ],
-  [
-   263,
-   275
-  ],
-  [
-   272,
-   276
-  ],
-  [
-   268,
-   276
-  ],
-  [
-   270,
-   276
-  ],
-  [
-   269,
-   276
-  ],
-  [
-   273,
-   276
-  ],
-  [
-   262,
-   277
-  ],
-  [
-   30,
-   277
-  ],
-  [
-   276,
-   277
-  ],
-  [
-   281,
-   278
-  ],
-  [
-   264,
-   278
-  ],
-  [
-   259,
-   279
-  ],
-  [
-   22,
-   279
-  ],
-  [
    284,
    281
   ],
@@ -18489,18 +15663,6 @@
   [
    266,
    282
-  ],
-  [
-   266,
-   283
-  ],
-  [
-   14,
-   283
-  ],
-  [
-   263,
-   283
   ],
   [
    286,
@@ -18553,26 +15715,6 @@
    291
   ],
   [
-   289,
-   292
-  ],
-  [
-   291,
-   292
-  ],
-  [
-   284,
-   293
-  ],
-  [
-   292,
-   293
-  ],
-  [
-   264,
-   293
-  ],
-  [
    299,
    294
   ],
@@ -18587,30 +15729,6 @@
   [
    292,
    295
-  ],
-  [
-   71,
-   296
-  ],
-  [
-   72,
-   296
-  ],
-  [
-   301,
-   296
-  ],
-  [
-   290,
-   297
-  ],
-  [
-   292,
-   297
-  ],
-  [
-   301,
-   297
   ],
   [
    294,
@@ -18633,14 +15751,6 @@
    299
   ],
   [
-   26,
-   300
-  ],
-  [
-   301,
-   300
-  ],
-  [
    66,
    301
   ],
@@ -18657,84 +15767,12 @@
    302
   ],
   [
-   303,
-   304
-  ],
-  [
-   305,
-   304
-  ],
-  [
-   306,
-   304
-  ],
-  [
    322,
    308
   ],
   [
    165,
    308
-  ],
-  [
-   311,
-   310
-  ],
-  [
-   313,
-   310
-  ],
-  [
-   73,
-   79
-  ],
-  [
-   85,
-   79
-  ],
-  [
-   14,
-   80
-  ],
-  [
-   46,
-   80
-  ],
-  [
-   57,
-   80
-  ],
-  [
-   74,
-   80
-  ],
-  [
-   7,
-   81
-  ],
-  [
-   14,
-   81
-  ],
-  [
-   47,
-   81
-  ],
-  [
-   54,
-   81
-  ],
-  [
-   3,
-   82
-  ],
-  [
-   7,
-   82
-  ],
-  [
-   54,
-   82
   ],
   [
    73,
@@ -18785,28 +15823,6 @@
    88
   ],
   [
-   21,
-   89,
-   "x-intercepts"
-  ],
-  [
-   36,
-   89,
-   "x-intercepts"
-  ],
-  [
-   86,
-   89
-  ],
-  [
-   91,
-   89
-  ],
-  [
-   92,
-   89
-  ],
-  [
    61,
    90
   ],
@@ -18815,18 +15831,8 @@
    90
   ],
   [
-   8,
-   91
-  ],
-  [
-   14,
-   91,
-   "find-vertex"
-  ],
-  [
    90,
-   91,
-   "find-vertex"
+   91
   ],
   [
    27,
@@ -18835,34 +15841,6 @@
   [
    91,
    92
-  ],
-  [
-   9,
-   93
-  ],
-  [
-   21,
-   93
-  ],
-  [
-   91,
-   93
-  ],
-  [
-   94,
-   93
-  ],
-  [
-   8,
-   94
-  ],
-  [
-   17,
-   94
-  ],
-  [
-   90,
-   94
   ],
   [
    46,
@@ -18877,14 +15855,6 @@
    102
   ],
   [
-   104,
-   103
-  ],
-  [
-   105,
-   103
-  ],
-  [
    49,
    106
   ],
@@ -18897,46 +15867,12 @@
    107
   ],
   [
-   14,
-   107
-  ],
-  [
-   49,
-   108
-  ],
-  [
-   52,
-   108,
-   "missing coordinate"
-  ],
-  [
-   105,
-   108,
-   "missing coordinate"
-  ],
-  [
    51,
    110
   ],
   [
    114,
    110
-  ],
-  [
-   33,
-   111
-  ],
-  [
-   107,
-   111
-  ],
-  [
-   114,
-   111
-  ],
-  [
-   115,
-   111
   ],
   [
    104,
@@ -18955,14 +15891,6 @@
    115
   ],
   [
-   36,
-   116
-  ],
-  [
-   117,
-   116
-  ],
-  [
    115,
    117,
    "line equation"
@@ -18975,14 +15903,6 @@
   [
    33,
    117
-  ],
-  [
-   26,
-   118
-  ],
-  [
-   119,
-   118
   ],
   [
    121,
@@ -19001,28 +15921,8 @@
    122
   ],
   [
-   119,
-   123
-  ],
-  [
-   121,
-   123
-  ],
-  [
-   49,
-   123
-  ],
-  [
    17,
    124
-  ],
-  [
-   44,
-   126
-  ],
-  [
-   2,
-   126
   ],
   [
    123,
@@ -19053,18 +15953,6 @@
    135
   ],
   [
-   129,
-   139
-  ],
-  [
-   137,
-   139
-  ],
-  [
-   138,
-   139
-  ],
-  [
    121,
    140
   ],
@@ -19077,32 +15965,12 @@
    140
   ],
   [
-   127,
-   142
-  ],
-  [
-   124,
-   142
-  ],
-  [
-   32,
-   142
-  ],
-  [
    118,
    143
   ],
   [
    144,
    143
-  ],
-  [
-   119,
-   144
-  ],
-  [
-   45,
-   144
   ],
   [
    137,
@@ -19141,18 +16009,6 @@
    150
   ],
   [
-   150,
-   152
-  ],
-  [
-   151,
-   152
-  ],
-  [
-   153,
-   152
-  ],
-  [
    32,
    154
   ],
@@ -19173,10 +16029,6 @@
    153,
    155,
    "inverse"
-  ],
-  [
-   43,
-   157
   ],
   [
    149,
@@ -19203,26 +16055,6 @@
    159
   ],
   [
-   151,
-   160
-  ],
-  [
-   30,
-   160
-  ],
-  [
-   154,
-   160
-  ],
-  [
-   53,
-   161
-  ],
-  [
-   153,
-   161
-  ],
-  [
    30,
    162
   ],
@@ -19243,56 +16075,12 @@
    164
   ],
   [
-   174,
-   166
-  ],
-  [
-   175,
-   166
-  ],
-  [
-   176,
-   166
-  ],
-  [
-   174,
-   167
-  ],
-  [
-   175,
-   167
-  ],
-  [
-   176,
-   167
-  ],
-  [
-   168,
-   167
-  ],
-  [
    167,
    169
   ],
   [
    179,
    169
-  ],
-  [
-   178,
-   171
-  ],
-  [
-   174,
-   171
-  ],
-  [
-   176,
-   171
-  ],
-  [
-   170,
-   171
   ],
   [
    24,
@@ -19343,14 +16131,6 @@
    185
   ],
   [
-   193,
-   188
-  ],
-  [
-   190,
-   188
-  ],
-  [
    179,
    189
   ],
@@ -19360,24 +16140,6 @@
   ],
   [
    178,
-   191
-  ],
-  [
-   194,
-   191,
-   "solve"
-  ],
-  [
-   197,
-   191,
-   "solve"
-  ],
-  [
-   170,
-   191
-  ],
-  [
-   178,
    192
   ],
   [
@@ -19395,86 +16157,14 @@
   [
    196,
    193
-  ],
-  [
-   194,
-   195
-  ],
-  [
-   196,
-   195
-  ],
-  [
-   197,
-   195
-  ],
-  [
-   174,
-   197
-  ],
-  [
-   176,
-   197
-  ],
-  [
-   175,
-   197
   ],
   [
    179,
    198
   ],
   [
-   205,
-   199
-  ],
-  [
-   206,
-   199
-  ],
-  [
-   193,
-   199
-  ],
-  [
-   200,
-   199
-  ],
-  [
    8,
    200
-  ],
-  [
-   9,
-   201
-  ],
-  [
-   200,
-   201
-  ],
-  [
-   205,
-   201
-  ],
-  [
-   206,
-   201
-  ],
-  [
-   175,
-   202
-  ],
-  [
-   205,
-   202
-  ],
-  [
-   206,
-   202
-  ],
-  [
-   200,
-   202
   ],
   [
    9,
@@ -19523,56 +16213,8 @@
    "solve"
   ],
   [
-   202,
-   207
-  ],
-  [
-   200,
-   207
-  ],
-  [
-   205,
-   207
-  ],
-  [
-   206,
-   207
-  ],
-  [
-   55,
-   996
-  ],
-  [
-   175,
-   996
-  ],
-  [
-   216,
-   996
-  ],
-  [
    323,
    314
-  ],
-  [
-   314,
-   315
-  ],
-  [
-   311,
-   315
-  ],
-  [
-   313,
-   315
-  ],
-  [
-   324,
-   315
-  ],
-  [
-   317,
-   315
   ],
   [
    317,
@@ -19581,22 +16223,6 @@
   [
    321,
    318
-  ],
-  [
-   310,
-   319
-  ],
-  [
-   308,
-   319
-  ],
-  [
-   313,
-   319
-  ],
-  [
-   317,
-   319
   ],
   [
    323,
@@ -19611,32 +16237,8 @@
    324
   ],
   [
-   338,
-   325
-  ],
-  [
-   11,
-   325
-  ],
-  [
    335,
    326
-  ],
-  [
-   338,
-   327
-  ],
-  [
-   11,
-   327
-  ],
-  [
-   338,
-   328
-  ],
-  [
-   11,
-   328
   ],
   [
    10,
@@ -19655,64 +16257,12 @@
    332
   ],
   [
-   338,
-   333
-  ],
-  [
-   11,
-   333
-  ],
-  [
-   336,
-   334
-  ],
-  [
-   11,
-   334
-  ],
-  [
-   336,
-   340
-  ],
-  [
-   337,
-   340
-  ],
-  [
-   345,
-   341
-  ],
-  [
-   305,
-   341
-  ],
-  [
    303,
    342
   ],
   [
    305,
    343
-  ],
-  [
-   336,
-   344
-  ],
-  [
-   337,
-   344
-  ],
-  [
-   340,
-   344
-  ],
-  [
-   303,
-   345
-  ],
-  [
-   305,
-   345
   ],
   [
    349,
@@ -19735,52 +16285,8 @@
    354
   ],
   [
-   303,
-   355
-  ],
-  [
-   346,
-   355
-  ],
-  [
-   370,
-   358
-  ],
-  [
-   345,
-   358
-  ],
-  [
-   377,
-   358
-  ],
-  [
    370,
    362
-  ],
-  [
-   370,
-   363
-  ],
-  [
-   306,
-   363
-  ],
-  [
-   370,
-   364
-  ],
-  [
-   349,
-   364
-  ],
-  [
-   303,
-   365
-  ],
-  [
-   305,
-   365
   ],
   [
    346,
@@ -19819,30 +16325,6 @@
    372
   ],
   [
-   365,
-   373
-  ],
-  [
-   357,
-   373
-  ],
-  [
-   370,
-   373
-  ],
-  [
-   365,
-   374
-  ],
-  [
-   352,
-   374
-  ],
-  [
-   357,
-   374
-  ],
-  [
    369,
    376
   ],
@@ -19855,22 +16337,6 @@
    376
   ],
   [
-   346,
-   377
-  ],
-  [
-   366,
-   377
-  ],
-  [
-   370,
-   377
-  ],
-  [
-   371,
-   377
-  ],
-  [
    369,
    378
   ],
@@ -19881,34 +16347,6 @@
   [
    371,
    378
-  ],
-  [
-   303,
-   379
-  ],
-  [
-   342,
-   379
-  ],
-  [
-   384,
-   379
-  ],
-  [
-   358,
-   380
-  ],
-  [
-   359,
-   380
-  ],
-  [
-   360,
-   380
-  ],
-  [
-   361,
-   380
   ],
   [
    383,
@@ -19943,18 +16381,6 @@
    383
   ],
   [
-   303,
-   384
-  ],
-  [
-   305,
-   384
-  ],
-  [
-   306,
-   384
-  ],
-  [
    346,
    385
   ],
@@ -19977,30 +16403,6 @@
   [
    349,
    386
-  ],
-  [
-   347,
-   387
-  ],
-  [
-   359,
-   387
-  ],
-  [
-   360,
-   387
-  ],
-  [
-   359,
-   388
-  ],
-  [
-   360,
-   388
-  ],
-  [
-   317,
-   388
   ],
   [
    303,
@@ -20087,18 +16489,6 @@
    398
   ],
   [
-   392,
-   399
-  ],
-  [
-   398,
-   399
-  ],
-  [
-   408,
-   399
-  ],
-  [
    408,
    400
   ],
@@ -20171,10 +16561,6 @@
    414
   ],
   [
-   417,
-   416
-  ],
-  [
    419,
    417
   ],
@@ -20184,41 +16570,11 @@
   ],
   [
    426,
-   420
-  ],
-  [
-   19,
-   420
-  ],
-  [
-   13,
-   420
-  ],
-  [
-   426,
    421
   ],
   [
    8,
    422
-  ],
-  [
-   426,
-   423
-  ],
-  [
-   241,
-   423,
-   "solve-system"
-  ],
-  [
-   249,
-   423,
-   "solve-system"
-  ],
-  [
-   13,
-   423
   ],
   [
    426,
@@ -20249,22 +16605,6 @@
    428
   ],
   [
-   422,
-   429
-  ],
-  [
-   433,
-   429
-  ],
-  [
-   422,
-   430
-  ],
-  [
-   0,
-   430
-  ],
-  [
    433,
    431
   ],
@@ -20275,14 +16615,6 @@
   [
    435,
    432
-  ],
-  [
-   422,
-   434
-  ],
-  [
-   0,
-   434
   ],
   [
    434,
@@ -20303,46 +16635,6 @@
    "undo the midpoint"
   ],
   [
-   439,
-   438
-  ],
-  [
-   19,
-   438
-  ],
-  [
-   2,
-   438
-  ],
-  [
-   439,
-   440
-  ],
-  [
-   13,
-   440
-  ],
-  [
-   19,
-   440
-  ],
-  [
-   2,
-   440
-  ],
-  [
-   438,
-   441
-  ],
-  [
-   17,
-   441
-  ],
-  [
-   2,
-   441
-  ],
-  [
    106,
    442
   ],
@@ -20353,18 +16645,6 @@
   [
    443,
    442
-  ],
-  [
-   422,
-   443
-  ],
-  [
-   433,
-   443
-  ],
-  [
-   2,
-   443
   ],
   [
    443,
@@ -20417,148 +16697,8 @@
    454
   ],
   [
-   177,
-   455
-  ],
-  [
-   456,
-   457
-  ],
-  [
-   443,
-   457
-  ],
-  [
-   2,
-   458
-  ],
-  [
-   443,
-   458
-  ],
-  [
-   67,
-   459
-  ],
-  [
-   291,
-   459
-  ],
-  [
-   72,
-   459
-  ],
-  [
-   458,
-   461
-  ],
-  [
-   461,
-   462
-  ],
-  [
    461,
    463
-  ],
-  [
-   2,
-   465
-  ],
-  [
-   4,
-   465
-  ],
-  [
-   425,
-   465
-  ],
-  [
-   426,
-   465
-  ],
-  [
-   440,
-   465
-  ],
-  [
-   2,
-   466
-  ],
-  [
-   4,
-   466
-  ],
-  [
-   19,
-   466
-  ],
-  [
-   425,
-   466
-  ],
-  [
-   426,
-   466
-  ],
-  [
-   2,
-   467
-  ],
-  [
-   4,
-   467
-  ],
-  [
-   19,
-   467
-  ],
-  [
-   425,
-   467
-  ],
-  [
-   426,
-   468
-  ],
-  [
-   467,
-   468
-  ],
-  [
-   467,
-   469
-  ],
-  [
-   440,
-   469
-  ],
-  [
-   438,
-   469
-  ],
-  [
-   441,
-   469
-  ],
-  [
-   470,
-   471
-  ],
-  [
-   440,
-   471
-  ],
-  [
-   19,
-   471
-  ],
-  [
-   49,
-   472
-  ],
-  [
-   51,
-   472
   ],
   [
    112,
@@ -20569,86 +16709,8 @@
    473
   ],
   [
-   471,
-   474
-  ],
-  [
-   476,
-   474
-  ],
-  [
-   470,
-   475
-  ],
-  [
-   471,
-   475
-  ],
-  [
-   476,
-   475
-  ],
-  [
-   470,
-   476
-  ],
-  [
-   19,
-   476
-  ],
-  [
-   425,
-   477
-  ],
-  [
-   100,
-   477
-  ],
-  [
-   479,
-   478
-  ],
-  [
-   55,
-   478
-  ],
-  [
-   473,
-   479
-  ],
-  [
-   105,
-   479
-  ],
-  [
-   241,
-   479,
-   "system"
-  ],
-  [
-   243,
-   479,
-   "system"
-  ],
-  [
-   433,
-   479
-  ],
-  [
-   100,
-   479
-  ],
-  [
    480,
    481
-  ],
-  [
-   483,
-   482
-  ],
-  [
-   445,
-   482
   ],
   [
    484,
@@ -20668,22 +16730,6 @@
   ],
   [
    489,
-   487
-  ],
-  [
-   483,
-   487
-  ],
-  [
-   445,
-   487
-  ],
-  [
-   485,
-   487
-  ],
-  [
-   489,
    488
   ],
   [
@@ -20700,14 +16746,6 @@
   ],
   [
    489,
-   490
-  ],
-  [
-   483,
-   490
-  ],
-  [
-   489,
    491
   ],
   [
@@ -20716,347 +16754,15 @@
   ],
   [
    492,
-   493
-  ],
-  [
-   445,
-   493
-  ],
-  [
-   483,
-   493
-  ],
-  [
-   492,
    494
-  ],
-  [
-   445,
-   496
-  ],
-  [
-   480,
-   496
-  ],
-  [
-   440,
-   498
-  ],
-  [
-   19,
-   498
-  ],
-  [
-   500,
-   499
-  ],
-  [
-   17,
-   499
-  ],
-  [
-   19,
-   499
-  ],
-  [
-   497,
-   499
   ],
   [
    439,
    500
   ],
   [
-   500,
-   501
-  ],
-  [
-   497,
-   501
-  ],
-  [
-   4,
-   501
-  ],
-  [
-   425,
-   501
-  ],
-  [
-   438,
-   501
-  ],
-  [
-   440,
-   501
-  ],
-  [
-   469,
-   501
-  ],
-  [
-   471,
-   501
-  ],
-  [
-   465,
-   501,
-   "proof-format"
-  ],
-  [
-   468,
-   501,
-   "proof-format"
-  ],
-  [
-   500,
-   502
-  ],
-  [
-   503,
-   502
-  ],
-  [
-   505,
-   502
-  ],
-  [
-   484,
-   502
-  ],
-  [
-   480,
-   502
-  ],
-  [
-   439,
-   503
-  ],
-  [
-   499,
-   503
-  ],
-  [
-   438,
-   503
-  ],
-  [
-   503,
-   504
-  ],
-  [
-   505,
-   504
-  ],
-  [
-   503,
-   505
-  ],
-  [
-   4,
-   505
-  ],
-  [
-   425,
-   505
-  ],
-  [
-   438,
-   505
-  ],
-  [
-   440,
-   505
-  ],
-  [
-   469,
-   505
-  ],
-  [
-   471,
-   505
-  ],
-  [
-   433,
-   505
-  ],
-  [
-   465,
-   505,
-   "proof-format"
-  ],
-  [
-   466,
-   505,
-   "proof-format"
-  ],
-  [
-   468,
-   505,
-   "proof-format"
-  ],
-  [
-   471,
-   506
-  ],
-  [
-   425,
-   506
-  ],
-  [
-   438,
-   506
-  ],
-  [
-   440,
-   506
-  ],
-  [
-   469,
-   506
-  ],
-  [
-   4,
-   506
-  ],
-  [
-   499,
-   506
-  ],
-  [
-   465,
-   506,
-   "proof-format"
-  ],
-  [
-   468,
-   506,
-   "proof-format"
-  ],
-  [
-   506,
-   507
-  ],
-  [
-   4,
-   507
-  ],
-  [
-   440,
-   507
-  ],
-  [
-   499,
-   507
-  ],
-  [
-   465,
-   507,
-   "proof-format"
-  ],
-  [
-   466,
-   507,
-   "proof-format"
-  ],
-  [
-   467,
-   507,
-   "proof-format"
-  ],
-  [
-   499,
-   508
-  ],
-  [
-   4,
-   508
-  ],
-  [
-   17,
-   508
-  ],
-  [
-   508,
-   509
-  ],
-  [
-   506,
-   509
-  ],
-  [
-   441,
-   509
-  ],
-  [
-   465,
-   509,
-   "proof-format"
-  ],
-  [
-   467,
-   509,
-   "proof-format"
-  ],
-  [
-   4,
-   509
-  ],
-  [
-   440,
-   509
-  ],
-  [
-   19,
-   510
-  ],
-  [
-   497,
-   510
-  ],
-  [
-   2,
-   510
-  ],
-  [
-   505,
-   511
-  ],
-  [
-   497,
-   511
-  ],
-  [
-   507,
-   511
-  ],
-  [
-   4,
-   511
-  ],
-  [
    437,
    512
-  ],
-  [
-   512,
-   513
-  ],
-  [
-   437,
-   513
-  ],
-  [
-   433,
-   513
-  ],
-  [
-   472,
-   513
-  ],
-  [
-   106,
-   513
   ],
   [
    515,
@@ -21075,112 +16781,8 @@
    515
   ],
   [
-   19,
-   516
-  ],
-  [
-   2,
-   516
-  ],
-  [
-   19,
-   517
-  ],
-  [
-   2,
-   517
-  ],
-  [
-   19,
-   518
-  ],
-  [
-   2,
-   518
-  ],
-  [
-   19,
-   519
-  ],
-  [
-   2,
-   519
-  ],
-  [
-   438,
-   519
-  ],
-  [
-   518,
-   520
-  ],
-  [
-   521,
-   520
-  ],
-  [
-   19,
-   521
-  ],
-  [
-   2,
-   521
-  ],
-  [
-   438,
-   521
-  ],
-  [
-   497,
-   521
-  ],
-  [
    303,
    522
-  ],
-  [
-   100,
-   524
-  ],
-  [
-   437,
-   524
-  ],
-  [
-   2,
-   524
-  ],
-  [
-   527,
-   525
-  ],
-  [
-   528,
-   525
-  ],
-  [
-   497,
-   525
-  ],
-  [
-   498,
-   525
-  ],
-  [
-   497,
-   526
-  ],
-  [
-   498,
-   526
-  ],
-  [
-   527,
-   526
-  ],
-  [
-   528,
-   526
   ],
   [
    439,
@@ -21195,42 +16797,6 @@
    528
   ],
   [
-   530,
-   529
-  ],
-  [
-   7,
-   529
-  ],
-  [
-   5,
-   529
-  ],
-  [
-   497,
-   529
-  ],
-  [
-   461,
-   530
-  ],
-  [
-   175,
-   530
-  ],
-  [
-   176,
-   530
-  ],
-  [
-   2,
-   530
-  ],
-  [
-   497,
-   530
-  ],
-  [
    532,
    531
   ],
@@ -21239,120 +16805,6 @@
    532
   ],
   [
-   503,
-   533
-  ],
-  [
-   440,
-   533
-  ],
-  [
-   533,
-   534
-  ],
-  [
-   186,
-   534
-  ],
-  [
-   194,
-   534
-  ],
-  [
-   440,
-   535
-  ],
-  [
-   17,
-   535
-  ],
-  [
-   2,
-   536
-  ],
-  [
-   17,
-   536
-  ],
-  [
-   538,
-   537
-  ],
-  [
-   13,
-   537
-  ],
-  [
-   17,
-   537
-  ],
-  [
-   19,
-   538
-  ],
-  [
-   2,
-   538
-  ],
-  [
-   19,
-   539
-  ],
-  [
-   538,
-   539
-  ],
-  [
-   106,
-   540
-  ],
-  [
-   437,
-   540
-  ],
-  [
-   539,
-   540
-  ],
-  [
-   483,
-   540,
-   "fourth-vertex"
-  ],
-  [
-   436,
-   540,
-   "fourth-vertex"
-  ],
-  [
-   538,
-   541
-  ],
-  [
-   19,
-   541
-  ],
-  [
-   441,
-   541
-  ],
-  [
-   510,
-   541
-  ],
-  [
-   497,
-   541
-  ],
-  [
-   500,
-   541
-  ],
-  [
-   2,
-   541
-  ],
-  [
    106,
    542
   ],
@@ -21367,136 +16819,12 @@
   [
    541,
    542
-  ],
-  [
-   430,
-   543
-  ],
-  [
-   438,
-   543
-  ],
-  [
-   538,
-   543
-  ],
-  [
-   19,
-   544
-  ],
-  [
-   433,
-   544
-  ],
-  [
-   468,
-   544
-  ],
-  [
-   471,
-   544
-  ],
-  [
-   505,
-   544
-  ],
-  [
-   510,
-   544
-  ],
-  [
-   541,
-   544
-  ],
-  [
-   542,
-   544
-  ],
-  [
-   543,
-   544
-  ],
-  [
-   19,
-   545
-  ],
-  [
-   430,
-   545
-  ],
-  [
-   536,
-   545
-  ],
-  [
-   17,
-   546
-  ],
-  [
-   420,
-   546
-  ],
-  [
-   437,
-   546
-  ],
-  [
-   471,
-   546
-  ],
-  [
-   433,
-   547
-  ],
-  [
-   472,
-   547
-  ],
-  [
-   476,
-   547
-  ],
-  [
-   536,
-   547
-  ],
-  [
-   538,
-   547
-  ],
-  [
-   541,
-   547
-  ],
-  [
-   543,
-   547
-  ],
-  [
-   545,
-   547
-  ],
-  [
-   546,
-   547
   ],
   [
    14,
    548
   ],
   [
-   433,
-   549
-  ],
-  [
-   443,
-   549
-  ],
-  [
-   548,
-   549
-  ],
-  [
    23,
    550
   ],
@@ -21509,188 +16837,12 @@
    550
   ],
   [
-   500,
-   551
-  ],
-  [
-   536,
-   551
-  ],
-  [
-   17,
-   552
-  ],
-  [
-   471,
-   552
-  ],
-  [
-   497,
-   552
-  ],
-  [
-   550,
-   552
-  ],
-  [
-   551,
-   552
-  ],
-  [
-   440,
-   553
-  ],
-  [
-   550,
-   553
-  ],
-  [
-   554,
-   553
-  ],
-  [
-   503,
-   554
-  ],
-  [
-   550,
-   554
-  ],
-  [
-   551,
-   554
-  ],
-  [
    23,
    555
   ],
   [
    420,
    555
-  ],
-  [
-   19,
-   556
-  ],
-  [
-   425,
-   556
-  ],
-  [
-   468,
-   556
-  ],
-  [
-   471,
-   556
-  ],
-  [
-   476,
-   556
-  ],
-  [
-   554,
-   556
-  ],
-  [
-   555,
-   556
-  ],
-  [
-   23,
-   557
-  ],
-  [
-   420,
-   557
-  ],
-  [
-   551,
-   557
-  ],
-  [
-   420,
-   558
-  ],
-  [
-   550,
-   558
-  ],
-  [
-   438,
-   559
-  ],
-  [
-   440,
-   559
-  ],
-  [
-   468,
-   559
-  ],
-  [
-   471,
-   559
-  ],
-  [
-   476,
-   559
-  ],
-  [
-   510,
-   559
-  ],
-  [
-   551,
-   559
-  ],
-  [
-   552,
-   559
-  ],
-  [
-   554,
-   559
-  ],
-  [
-   555,
-   559
-  ],
-  [
-   14,
-   560
-  ],
-  [
-   497,
-   560
-  ],
-  [
-   551,
-   560
-  ],
-  [
-   552,
-   560
-  ],
-  [
-   560,
-   561
-  ],
-  [
-   23,
-   561
-  ],
-  [
-   420,
-   561
-  ],
-  [
-   433,
-   562
-  ],
-  [
-   532,
-   562
   ],
   [
    437,
@@ -21705,60 +16857,12 @@
    565
   ],
   [
-   567,
-   566
-  ],
-  [
-   510,
-   566
-  ],
-  [
    569,
    570
   ],
   [
    471,
    570
-  ],
-  [
-   569,
-   571
-  ],
-  [
-   443,
-   571
-  ],
-  [
-   570,
-   571
-  ],
-  [
-   241,
-   571
-  ],
-  [
-   497,
-   571
-  ],
-  [
-   23,
-   572
-  ],
-  [
-   497,
-   572
-  ],
-  [
-   569,
-   572
-  ],
-  [
-   569,
-   573
-  ],
-  [
-   572,
-   573
   ],
   [
    572,
@@ -21769,440 +16873,20 @@
    575
   ],
   [
-   577,
-   576
-  ],
-  [
-   443,
-   576
-  ],
-  [
-   14,
-   576
-  ],
-  [
-   484,
-   578
-  ],
-  [
-   548,
-   578
-  ],
-  [
-   577,
-   578
-  ],
-  [
-   577,
-   580
-  ],
-  [
-   17,
-   580
-  ],
-  [
-   563,
-   581
-  ],
-  [
-   580,
-   581
-  ],
-  [
-   19,
-   581
-  ],
-  [
-   580,
-   582
-  ],
-  [
-   19,
-   582
-  ],
-  [
-   582,
-   583
-  ],
-  [
-   510,
-   583
-  ],
-  [
-   497,
-   583
-  ],
-  [
-   17,
-   583
-  ],
-  [
-   468,
-   583
-  ],
-  [
-   536,
-   584
-  ],
-  [
-   497,
-   584
-  ],
-  [
-   580,
-   584
-  ],
-  [
-   19,
-   584
-  ],
-  [
-   420,
-   584
-  ],
-  [
-   563,
-   584
-  ],
-  [
-   562,
-   585
-  ],
-  [
-   577,
-   585
-  ],
-  [
-   587,
-   586
-  ],
-  [
-   580,
-   586
-  ],
-  [
-   17,
-   586
-  ],
-  [
-   7,
-   586
-  ],
-  [
-   580,
-   587
-  ],
-  [
-   582,
-   587
-  ],
-  [
-   440,
-   587
-  ],
-  [
-   515,
-   588
-  ],
-  [
-   433,
-   588
-  ],
-  [
-   431,
-   588
-  ],
-  [
-   477,
-   588
-  ],
-  [
-   518,
-   589
-  ],
-  [
-   584,
-   589
-  ],
-  [
-   438,
-   589
-  ],
-  [
-   497,
-   589
-  ],
-  [
-   563,
-   589
-  ],
-  [
-   477,
-   589
-  ],
-  [
-   591,
-   590
-  ],
-  [
-   2,
-   590
-  ],
-  [
-   431,
-   590
-  ],
-  [
-   7,
-   590
-  ],
-  [
-   14,
-   590
-  ],
-  [
-   593,
-   592
-  ],
-  [
-   2,
-   592
-  ],
-  [
-   14,
-   592
-  ],
-  [
-   437,
-   593
-  ],
-  [
-   14,
-   593
-  ],
-  [
-   433,
-   593
-  ],
-  [
-   537,
-   594
-  ],
-  [
-   14,
-   594
-  ],
-  [
-   2,
-   595
-  ],
-  [
-   17,
-   595
-  ],
-  [
-   597,
-   596
-  ],
-  [
-   443,
-   596
-  ],
-  [
-   443,
-   597
-  ],
-  [
-   567,
-   597
-  ],
-  [
-   569,
-   597
-  ],
-  [
-   577,
-   598
-  ],
-  [
-   2,
-   598
-  ],
-  [
-   14,
-   598
-  ],
-  [
-   598,
-   599
-  ],
-  [
-   580,
-   599
-  ],
-  [
-   14,
-   599
-  ],
-  [
-   443,
-   600
-  ],
-  [
-   576,
-   600
-  ],
-  [
-   598,
-   600
-  ],
-  [
-   14,
-   600
-  ],
-  [
-   443,
-   601
-  ],
-  [
-   598,
-   601
-  ],
-  [
-   563,
-   601
-  ],
-  [
-   14,
-   601
-  ],
-  [
-   576,
-   602
-  ],
-  [
-   598,
-   602
-  ],
-  [
-   600,
-   602
-  ],
-  [
-   601,
-   602
-  ],
-  [
-   496,
-   603
-  ],
-  [
-   565,
-   603
-  ],
-  [
-   604,
-   603
-  ],
-  [
-   446,
-   603
-  ],
-  [
-   550,
-   604
-  ],
-  [
-   443,
-   604
-  ],
-  [
-   448,
-   604
-  ],
-  [
-   448,
-   605
-  ],
-  [
-   577,
-   605
-  ],
-  [
-   495,
-   605
-  ],
-  [
    607,
    606
-  ],
-  [
-   446,
-   607
-  ],
-  [
-   14,
-   607
   ],
   [
    609,
    608
   ],
   [
-   446,
-   609
-  ],
-  [
-   2,
-   609
-  ],
-  [
-   598,
-   609
-  ],
-  [
-   14,
-   609
-  ],
-  [
-   550,
-   610
-  ],
-  [
-   2,
-   610
-  ],
-  [
    610,
    611
   ],
   [
-   443,
-   612
-  ],
-  [
-   607,
-   612
-  ],
-  [
-   14,
-   612
-  ],
-  [
    614,
    613
-  ],
-  [
-   422,
-   618
-  ],
-  [
-   443,
-   618
-  ],
-  [
-   598,
-   618
   ],
   [
    620,
@@ -22211,34 +16895,6 @@
   [
    613,
    620
-  ],
-  [
-   619,
-   621
-  ],
-  [
-   620,
-   621
-  ],
-  [
-   616,
-   625
-  ],
-  [
-   626,
-   625
-  ],
-  [
-   627,
-   625
-  ],
-  [
-   617,
-   627
-  ],
-  [
-   14,
-   627
   ],
   [
    617,
@@ -22251,197 +16907,6 @@
   [
    628,
    630
-  ],
-  [
-   617,
-   631
-  ],
-  [
-   398,
-   631
-  ],
-  [
-   628,
-   631,
-   "conditional probability"
-  ],
-  [
-   629,
-   631,
-   "conditional probability"
-  ],
-  [
-   408,
-   631,
-   "conditional probability"
-  ],
-  [
-   398,
-   632
-  ],
-  [
-   408,
-   632
-  ],
-  [
-   393,
-   632
-  ],
-  [
-   630,
-   632
-  ],
-  [
-   23,
-   632
-  ],
-  [
-   55,
-   639
-  ],
-  [
-   49,
-   639
-  ],
-  [
-   47,
-   639
-  ],
-  [
-   46,
-   639
-  ],
-  [
-   98,
-   639
-  ],
-  [
-   30,
-   639
-  ],
-  [
-   36,
-   639
-  ],
-  [
-   40,
-   639
-  ],
-  [
-   43,
-   640
-  ],
-  [
-   53,
-   640
-  ],
-  [
-   643,
-   646
-  ],
-  [
-   644,
-   646
-  ],
-  [
-   645,
-   646
-  ],
-  [
-   30,
-   646
-  ],
-  [
-   7,
-   647
-  ],
-  [
-   18,
-   647
-  ],
-  [
-   178,
-   648
-  ],
-  [
-   187,
-   648
-  ],
-  [
-   172,
-   648
-  ],
-  [
-   170,
-   648
-  ],
-  [
-   17,
-   650
-  ],
-  [
-   21,
-   650
-  ],
-  [
-   19,
-   650
-  ],
-  [
-   203,
-   651
-  ],
-  [
-   204,
-   651
-  ],
-  [
-   21,
-   651
-  ],
-  [
-   230,
-   652
-  ],
-  [
-   241,
-   652
-  ],
-  [
-   249,
-   652
-  ],
-  [
-   239,
-   652
-  ],
-  [
-   256,
-   653
-  ],
-  [
-   250,
-   653
-  ],
-  [
-   187,
-   653
-  ],
-  [
-   170,
-   653
-  ],
-  [
-   256,
-   654
-  ],
-  [
-   655,
-   654
-  ],
-  [
-   656,
-   654
   ],
   [
    255,
@@ -22463,14 +16928,6 @@
    "intersection"
   ],
   [
-   655,
-   656
-  ],
-  [
-   2,
-   656
-  ],
-  [
    249,
    657
   ],
@@ -22485,14 +16942,6 @@
   [
    657,
    658
-  ],
-  [
-   658,
-   659
-  ],
-  [
-   25,
-   659
   ],
   [
    91,
@@ -22511,44 +16960,8 @@
    661
   ],
   [
-   202,
-   662
-  ],
-  [
-   21,
-   662
-  ],
-  [
-   91,
-   662
-  ],
-  [
-   666,
-   664
-  ],
-  [
-   667,
-   664
-  ],
-  [
-   668,
-   664
-  ],
-  [
    666,
    665
-  ],
-  [
-   673,
-   674
-  ],
-  [
-   667,
-   674
-  ],
-  [
-   446,
-   674
   ],
   [
    17,
@@ -22563,132 +16976,12 @@
    677
   ],
   [
-   679,
-   681
-  ],
-  [
-   680,
-   681
-  ],
-  [
-   443,
-   681
-  ],
-  [
-   263,
-   684
-  ],
-  [
-   264,
-   684
-  ],
-  [
-   259,
-   684
-  ],
-  [
-   279,
-   684
-  ],
-  [
-   284,
-   685
-  ],
-  [
-   14,
-   685
-  ],
-  [
-   682,
-   685
-  ],
-  [
-   686,
-   687
-  ],
-  [
-   2,
-   687
-  ],
-  [
-   688,
-   689
-  ],
-  [
-   14,
-   689
-  ],
-  [
    690,
    692
   ],
   [
    19,
    692
-  ],
-  [
-   691,
-   693
-  ],
-  [
-   3,
-   693
-  ],
-  [
-   443,
-   693
-  ],
-  [
-   698,
-   701
-  ],
-  [
-   699,
-   701
-  ],
-  [
-   695,
-   701
-  ],
-  [
-   699,
-   702
-  ],
-  [
-   700,
-   702
-  ],
-  [
-   708,
-   707
-  ],
-  [
-   633,
-   707
-  ],
-  [
-   36,
-   711
-  ],
-  [
-   14,
-   711
-  ],
-  [
-   691,
-   711
-  ],
-  [
-   715,
-   712
-  ],
-  [
-   713,
-   712
-  ],
-  [
-   707,
-   712
   ],
   [
    714,
@@ -22699,283 +16992,12 @@
    715
   ],
   [
-   718,
-   716
-  ],
-  [
-   13,
-   716
-  ],
-  [
-   690,
-   716
-  ],
-  [
-   707,
-   716
-  ],
-  [
-   2,
-   717
-  ],
-  [
    17,
    717
   ],
   [
-   703,
-   719
-  ],
-  [
-   640,
-   719
-  ],
-  [
-   225,
-   719
-  ],
-  [
-   241,
-   720,
-   "combine-equations"
-  ],
-  [
-   243,
-   720,
-   "combine-equations"
-  ],
-  [
-   709,
-   720,
-   "solve-quadratic"
-  ],
-  [
-   715,
-   720,
-   "solve-quadratic"
-  ],
-  [
-   718,
-   720,
-   "solve-quadratic"
-  ],
-  [
-   717,
-   720
-  ],
-  [
-   719,
-   721,
-   "solve-system"
-  ],
-  [
-   720,
-   721,
-   "solve-system"
-  ],
-  [
-   32,
-   721
-  ],
-  [
-   707,
-   721
-  ],
-  [
-   50,
-   722
-  ],
-  [
    266,
    722
-  ],
-  [
-   722,
-   723
-  ],
-  [
-   102,
-   723
-  ],
-  [
-   282,
-   723
-  ],
-  [
-   14,
-   723
-  ],
-  [
-   30,
-   723
-  ],
-  [
-   686,
-   726
-  ],
-  [
-   7,
-   726
-  ],
-  [
-   691,
-   727
-  ],
-  [
-   13,
-   727
-  ],
-  [
-   30,
-   727
-  ],
-  [
-   32,
-   727
-  ],
-  [
-   633,
-   727
-  ],
-  [
-   726,
-   728
-  ],
-  [
-   98,
-   728
-  ],
-  [
-   32,
-   728
-  ],
-  [
-   634,
-   729
-  ],
-  [
-   649,
-   729
-  ],
-  [
-   725,
-   729
-  ],
-  [
-   726,
-   729
-  ],
-  [
-   730,
-   733
-  ],
-  [
-   731,
-   733
-  ],
-  [
-   690,
-   733
-  ],
-  [
-   695,
-   733
-  ],
-  [
-   734,
-   736
-  ],
-  [
-   567,
-   736
-  ],
-  [
-   733,
-   736
-  ],
-  [
-   568,
-   736
-  ],
-  [
-   737,
-   738
-  ],
-  [
-   710,
-   738
-  ],
-  [
-   732,
-   738
-  ],
-  [
-   675,
-   738
-  ],
-  [
-   567,
-   738
-  ],
-  [
-   568,
-   738
-  ],
-  [
-   709,
-   739
-  ],
-  [
-   710,
-   739
-  ],
-  [
-   731,
-   739
-  ],
-  [
-   737,
-   739
-  ],
-  [
-   567,
-   739
-  ],
-  [
-   568,
-   739
-  ],
-  [
-   694,
-   739
-  ],
-  [
-   233,
-   740
-  ],
-  [
-   40,
-   740
-  ],
-  [
-   567,
-   740
-  ],
-  [
-   568,
-   740
-  ],
-  [
-   750,
-   744
-  ],
-  [
-   749,
-   744
-  ],
-  [
-   703,
-   744
   ],
   [
    633,
@@ -23032,54 +17054,6 @@
   [
    686,
    755
-  ],
-  [
-   757,
-   756
-  ],
-  [
-   686,
-   756
-  ],
-  [
-   691,
-   756
-  ],
-  [
-   17,
-   756
-  ],
-  [
-   675,
-   757
-  ],
-  [
-   680,
-   757
-  ],
-  [
-   666,
-   757
-  ],
-  [
-   695,
-   759
-  ],
-  [
-   698,
-   759
-  ],
-  [
-   699,
-   759
-  ],
-  [
-   700,
-   759
-  ],
-  [
-   758,
-   759
   ],
   [
    709,
@@ -23140,141 +17114,8 @@
    765
   ],
   [
-   241,
-   768,
-   "system"
-  ],
-  [
-   243,
-   768,
-   "system"
-  ],
-  [
-   709,
-   768,
-   "quadratic"
-  ],
-  [
-   715,
-   768,
-   "quadratic"
-  ],
-  [
-   718,
-   768,
-   "quadratic"
-  ],
-  [
-   717,
-   768
-  ],
-  [
-   768,
-   769
-  ],
-  [
-   686,
-   769
-  ],
-  [
-   718,
-   769
-  ],
-  [
-   717,
-   769
-  ],
-  [
    773,
    770
-  ],
-  [
-   30,
-   771
-  ],
-  [
-   758,
-   771
-  ],
-  [
-   770,
-   771
-  ],
-  [
-   36,
-   771
-  ],
-  [
-   40,
-   771
-  ],
-  [
-   30,
-   772
-  ],
-  [
-   770,
-   772
-  ],
-  [
-   634,
-   772
-  ],
-  [
-   39,
-   772
-  ],
-  [
-   30,
-   774
-  ],
-  [
-   776,
-   774
-  ],
-  [
-   36,
-   774
-  ],
-  [
-   30,
-   775
-  ],
-  [
-   638,
-   775
-  ],
-  [
-   770,
-   775
-  ],
-  [
-   30,
-   776
-  ],
-  [
-   34,
-   776
-  ],
-  [
-   669,
-   777
-  ],
-  [
-   671,
-   777
-  ],
-  [
-   689,
-   777
-  ],
-  [
-   688,
-   779
-  ],
-  [
-   17,
-   779
   ],
   [
    781,
@@ -23297,104 +17138,8 @@
    782
   ],
   [
-   668,
-   783
-  ],
-  [
-   667,
-   783
-  ],
-  [
-   695,
-   783
-  ],
-  [
-   699,
-   783
-  ],
-  [
-   696,
-   784
-  ],
-  [
-   758,
-   784
-  ],
-  [
-   783,
-   784
-  ],
-  [
-   717,
-   784
-  ],
-  [
-   757,
-   784
-  ],
-  [
-   786,
-   785
-  ],
-  [
-   709,
-   785
-  ],
-  [
-   710,
-   785
-  ],
-  [
-   757,
-   785
-  ],
-  [
-   667,
-   786
-  ],
-  [
-   668,
-   786
-  ],
-  [
-   691,
-   787
-  ],
-  [
-   686,
-   787
-  ],
-  [
-   2,
-   787
-  ],
-  [
    779,
    788
-  ],
-  [
-   788,
-   789,
-   "evaluate"
-  ],
-  [
-   30,
-   789,
-   "evaluate"
-  ],
-  [
-   779,
-   789,
-   "quotient"
-  ],
-  [
-   778,
-   789,
-   "quotient"
-  ],
-  [
-   698,
-   789
   ],
   [
    756,
@@ -23417,345 +17162,6 @@
    791
   ],
   [
-   788,
-   792
-  ],
-  [
-   789,
-   792
-  ],
-  [
-   709,
-   792
-  ],
-  [
-   763,
-   792,
-   "quadratic"
-  ],
-  [
-   761,
-   792,
-   "quadratic"
-  ],
-  [
-   770,
-   792
-  ],
-  [
-   36,
-   792
-  ],
-  [
-   711,
-   792
-  ],
-  [
-   695,
-   793
-  ],
-  [
-   699,
-   793
-  ],
-  [
-   758,
-   793
-  ],
-  [
-   710,
-   793,
-   "nonreal"
-  ],
-  [
-   760,
-   793,
-   "nonreal"
-  ],
-  [
-   757,
-   793
-  ],
-  [
-   773,
-   793
-  ],
-  [
-   726,
-   794
-  ],
-  [
-   691,
-   794
-  ],
-  [
-   698,
-   794
-  ],
-  [
-   729,
-   794
-  ],
-  [
-   663,
-   797
-  ],
-  [
-   671,
-   797
-  ],
-  [
-   673,
-   797
-  ],
-  [
-   675,
-   797
-  ],
-  [
-   757,
-   797
-  ],
-  [
-   30,
-   799
-  ],
-  [
-   675,
-   799
-  ],
-  [
-   643,
-   799
-  ],
-  [
-   644,
-   799
-  ],
-  [
-   645,
-   799
-  ],
-  [
-   634,
-   799
-  ],
-  [
-   36,
-   799
-  ],
-  [
-   30,
-   800
-  ],
-  [
-   798,
-   800
-  ],
-  [
-   643,
-   800
-  ],
-  [
-   644,
-   800
-  ],
-  [
-   645,
-   800
-  ],
-  [
-   36,
-   800
-  ],
-  [
-   222,
-   800
-  ],
-  [
-   2,
-   803
-  ],
-  [
-   676,
-   803
-  ],
-  [
-   710,
-   803
-  ],
-  [
-   673,
-   803
-  ],
-  [
-   233,
-   804
-  ],
-  [
-   800,
-   804
-  ],
-  [
-   799,
-   804
-  ],
-  [
-   37,
-   804
-  ],
-  [
-   776,
-   804
-  ],
-  [
-   676,
-   805
-  ],
-  [
-   673,
-   805
-  ],
-  [
-   694,
-   805
-  ],
-  [
-   680,
-   805
-  ],
-  [
-   709,
-   805,
-   "quadratic"
-  ],
-  [
-   715,
-   805,
-   "quadratic"
-  ],
-  [
-   718,
-   805,
-   "quadratic"
-  ],
-  [
-   19,
-   805
-  ],
-  [
-   265,
-   806
-  ],
-  [
-   259,
-   806
-  ],
-  [
-   261,
-   806
-  ],
-  [
-   271,
-   806
-  ],
-  [
-   38,
-   806
-  ],
-  [
-   671,
-   806
-  ],
-  [
-   284,
-   806
-  ],
-  [
-   262,
-   806
-  ],
-  [
-   265,
-   807
-  ],
-  [
-   259,
-   807
-  ],
-  [
-   261,
-   807
-  ],
-  [
-   271,
-   807
-  ],
-  [
-   38,
-   807
-  ],
-  [
-   671,
-   807
-  ],
-  [
-   284,
-   807
-  ],
-  [
-   262,
-   807
-  ],
-  [
-   664,
-   810
-  ],
-  [
-   7,
-   810
-  ],
-  [
-   265,
-   810
-  ],
-  [
-   261,
-   810
-  ],
-  [
-   271,
-   810
-  ],
-  [
-   38,
-   810
-  ],
-  [
-   280,
-   810
-  ],
-  [
-   262,
-   810
-  ],
-  [
-   292,
-   812
-  ],
-  [
-   666,
-   812
-  ],
-  [
-   695,
-   812
-  ],
-  [
-   24,
-   812
-  ],
-  [
    291,
    813
   ],
@@ -23764,96 +17170,12 @@
    813
   ],
   [
-   290,
-   814
-  ],
-  [
-   291,
-   814
-  ],
-  [
-   710,
-   814
-  ],
-  [
-   673,
-   814
-  ],
-  [
-   2,
-   815
-  ],
-  [
-   290,
-   815
-  ],
-  [
-   291,
-   815
-  ],
-  [
-   14,
-   816
-  ],
-  [
-   290,
-   816
-  ],
-  [
-   292,
-   816
-  ],
-  [
    14,
    817
   ],
   [
    815,
    817
-  ],
-  [
-   290,
-   818
-  ],
-  [
-   815,
-   818
-  ],
-  [
-   49,
-   819
-  ],
-  [
-   121,
-   819
-  ],
-  [
-   704,
-   819
-  ],
-  [
-   722,
-   819
-  ],
-  [
-   806,
-   819
-  ],
-  [
-   807,
-   819
-  ],
-  [
-   137,
-   820
-  ],
-  [
-   138,
-   820
-  ],
-  [
-   724,
-   820
   ],
   [
    917,
@@ -23862,34 +17184,6 @@
   [
    36,
    916
-  ],
-  [
-   42,
-   919
-  ],
-  [
-   49,
-   919
-  ],
-  [
-   98,
-   919
-  ],
-  [
-   447,
-   919
-  ],
-  [
-   918,
-   919
-  ],
-  [
-   49,
-   920
-  ],
-  [
-   743,
-   920
   ],
   [
    922,
@@ -23910,18 +17204,6 @@
    923
   ],
   [
-   51,
-   924
-  ],
-  [
-   98,
-   924
-  ],
-  [
-   633,
-   924
-  ],
-  [
    722,
    925
   ],
@@ -23930,74 +17212,8 @@
    925
   ],
   [
-   703,
-   927,
-   "parabola shape"
-  ],
-  [
-   705,
-   927,
-   "parabola shape"
-  ],
-  [
-   915,
-   927
-  ],
-  [
-   918,
-   927
-  ],
-  [
-   29,
-   928
-  ],
-  [
-   637,
-   928
-  ],
-  [
-   668,
-   928
-  ],
-  [
-   790,
-   929
-  ],
-  [
-   793,
-   929
-  ],
-  [
-   699,
-   930
-  ],
-  [
-   758,
-   930
-  ],
-  [
-   930,
-   931
-  ],
-  [
-   696,
-   931
-  ],
-  [
    38,
    932
-  ],
-  [
-   773,
-   933
-  ],
-  [
-   770,
-   933
-  ],
-  [
-   668,
-   933
   ],
   [
    30,
@@ -24008,40 +17224,8 @@
    934
   ],
   [
-   932,
-   935
-  ],
-  [
-   931,
-   935
-  ],
-  [
-   770,
-   935
-  ],
-  [
-   711,
-   935
-  ],
-  [
-   638,
-   935
-  ],
-  [
    933,
    936
-  ],
-  [
-   773,
-   937
-  ],
-  [
-   846,
-   937
-  ],
-  [
-   936,
-   937
   ],
   [
    849,
@@ -24050,419 +17234,6 @@
   [
    30,
    938
-  ],
-  [
-   844,
-   939
-  ],
-  [
-   711,
-   939
-  ],
-  [
-   937,
-   939
-  ],
-  [
-   938,
-   939
-  ],
-  [
-   848,
-   940
-  ],
-  [
-   778,
-   940
-  ],
-  [
-   841,
-   940
-  ],
-  [
-   691,
-   940
-  ],
-  [
-   925,
-   943
-  ],
-  [
-   723,
-   943
-  ],
-  [
-   742,
-   943
-  ],
-  [
-   138,
-   943
-  ],
-  [
-   98,
-   944
-  ],
-  [
-   633,
-   944
-  ],
-  [
-   30,
-   944
-  ],
-  [
-   137,
-   945
-  ],
-  [
-   138,
-   945
-  ],
-  [
-   821,
-   945
-  ],
-  [
-   943,
-   945
-  ],
-  [
-   49,
-   946
-  ],
-  [
-   71,
-   946
-  ],
-  [
-   814,
-   946
-  ],
-  [
-   288,
-   946
-  ],
-  [
-   69,
-   946
-  ],
-  [
-   290,
-   946
-  ],
-  [
-   66,
-   947
-  ],
-  [
-   289,
-   947
-  ],
-  [
-   30,
-   947
-  ],
-  [
-   50,
-   948
-  ],
-  [
-   266,
-   948
-  ],
-  [
-   283,
-   948
-  ],
-  [
-   30,
-   948
-  ],
-  [
-   946,
-   949
-  ],
-  [
-   673,
-   949
-  ],
-  [
-   671,
-   949
-  ],
-  [
-   259,
-   950
-  ],
-  [
-   270,
-   950
-  ],
-  [
-   262,
-   950
-  ],
-  [
-   918,
-   950
-  ],
-  [
-   667,
-   950
-  ],
-  [
-   666,
-   950
-  ],
-  [
-   671,
-   950
-  ],
-  [
-   936,
-   950
-  ],
-  [
-   667,
-   951
-  ],
-  [
-   666,
-   951
-  ],
-  [
-   671,
-   951
-  ],
-  [
-   670,
-   951
-  ],
-  [
-   673,
-   951
-  ],
-  [
-   668,
-   951
-  ],
-  [
-   282,
-   952
-  ],
-  [
-   283,
-   952
-  ],
-  [
-   682,
-   952
-  ],
-  [
-   284,
-   952
-  ],
-  [
-   279,
-   952
-  ],
-  [
-   287,
-   952
-  ],
-  [
-   810,
-   952
-  ],
-  [
-   264,
-   952
-  ],
-  [
-   105,
-   953
-  ],
-  [
-   283,
-   953
-  ],
-  [
-   249,
-   953,
-   "quadratic coefficients"
-  ],
-  [
-   241,
-   953,
-   "quadratic coefficients"
-  ],
-  [
-   723,
-   953,
-   "quadratic coefficients"
-  ],
-  [
-   138,
-   954
-  ],
-  [
-   30,
-   954
-  ],
-  [
-   8,
-   954
-  ],
-  [
-   140,
-   954
-  ],
-  [
-   135,
-   954
-  ],
-  [
-   142,
-   954
-  ],
-  [
-   725,
-   955
-  ],
-  [
-   798,
-   955
-  ],
-  [
-   671,
-   955
-  ],
-  [
-   955,
-   956
-  ],
-  [
-   798,
-   956
-  ],
-  [
-   837,
-   956
-  ],
-  [
-   667,
-   956
-  ],
-  [
-   265,
-   958
-  ],
-  [
-   153,
-   958
-  ],
-  [
-   824,
-   958
-  ],
-  [
-   266,
-   959
-  ],
-  [
-   958,
-   959
-  ],
-  [
-   827,
-   959
-  ],
-  [
-   922,
-   959
-  ],
-  [
-   808,
-   960
-  ],
-  [
-   829,
-   960
-  ],
-  [
-   832,
-   960
-  ],
-  [
-   826,
-   960
-  ],
-  [
-   809,
-   961
-  ],
-  [
-   826,
-   961
-  ],
-  [
-   822,
-   961
-  ],
-  [
-   194,
-   961
-  ],
-  [
-   243,
-   962,
-   "system"
-  ],
-  [
-   241,
-   962,
-   "system"
-  ],
-  [
-   827,
-   962
-  ],
-  [
-   825,
-   962
-  ],
-  [
-   830,
-   962
-  ],
-  [
-   821,
-   962
-  ],
-  [
-   827,
-   963
-  ],
-  [
-   50,
-   963
-  ],
-  [
-   30,
-   963
-  ],
-  [
-   105,
-   964
-  ],
-  [
-   825,
-   964
-  ],
-  [
-   824,
-   964
   ],
   [
    225,
@@ -24501,60 +17272,12 @@
    1000
   ],
   [
-   709,
-   1001
-  ],
-  [
-   13,
-   1001
-  ],
-  [
-   707,
-   1001
-  ],
-  [
-   25,
-   1001
-  ],
-  [
-   718,
-   1002
-  ],
-  [
-   707,
-   1002
-  ],
-  [
-   13,
-   1002
-  ],
-  [
-   757,
-   1003
-  ],
-  [
-   17,
-   1003
-  ],
-  [
    771,
    1004
   ],
   [
    32,
    1004
-  ],
-  [
-   137,
-   1005
-  ],
-  [
-   724,
-   1005
-  ],
-  [
-   774,
-   1005
   ],
   [
    691,
@@ -24583,18 +17306,6 @@
   [
    703,
    1008
-  ],
-  [
-   796,
-   1009
-  ],
-  [
-   633,
-   1009
-  ],
-  [
-   151,
-   1009
   ],
   [
    13,
@@ -24645,30 +17356,6 @@
    1014
   ],
   [
-   824,
-   1015
-  ],
-  [
-   810,
-   1015
-  ],
-  [
-   649,
-   1015
-  ],
-  [
-   1015,
-   1016
-  ],
-  [
-   826,
-   1016
-  ],
-  [
-   710,
-   1016
-  ],
-  [
    811,
    1017
   ],
@@ -24681,16 +17368,4161 @@
    1018
   ],
   [
-   842,
-   1019
+   826,
+   1020
+  ],
+  [
+   825,
+   1020
+  ],
+  [
+   709,
+   1020,
+   "quadratic"
+  ],
+  [
+   718,
+   1020,
+   "quadratic"
+  ],
+  [
+   912,
+   1021
+  ],
+  [
+   709,
+   1021
+  ],
+  [
+   1021,
+   1022
+  ],
+  [
+   766,
+   1022
+  ],
+  [
+   913,
+   1023
+  ],
+  [
+   957,
+   1023
+  ],
+  [
+   968,
+   1023
+  ],
+  [
+   1032,
+   1024
+  ],
+  [
+   2,
+   1025
+  ],
+  [
+   17,
+   1026
+  ],
+  [
+   7,
+   1026
   ],
   [
    36,
-   1019
+   1027
+  ],
+  [
+   26,
+   1028
+  ],
+  [
+   14,
+   1029
+  ],
+  [
+   36,
+   1029
+  ],
+  [
+   591,
+   1030
+  ],
+  [
+   433,
+   1030
+  ],
+  [
+   437,
+   1030
+  ],
+  [
+   2,
+   14
+  ],
+  [
+   17,
+   16
+  ],
+  [
+   14,
+   17
+  ],
+  [
+   1025,
+   17
+  ],
+  [
+   19,
+   23
+  ],
+  [
+   16,
+   24
+  ],
+  [
+   0,
+   25
+  ],
+  [
+   27,
+   28
+  ],
+  [
+   29,
+   31
+  ],
+  [
+   32,
+   31
+  ],
+  [
+   0,
+   35
+  ],
+  [
+   26,
+   36
+  ],
+  [
+   26,
+   38
+  ],
+  [
+   26,
+   39
+  ],
+  [
+   36,
+   42
+  ],
+  [
+   39,
+   42
+  ],
+  [
+   40,
+   42
+  ],
+  [
+   2,
+   43
+  ],
+  [
+   49,
+   51
+  ],
+  [
+   57,
+   53
+  ],
+  [
+   55,
+   53,
+   "standard-form-graph"
+  ],
+  [
+   1029,
+   53,
+   "standard-form-graph"
+  ],
+  [
+   52,
+   96
+  ],
+  [
+   1025,
+   104
+  ],
+  [
+   57,
+   104
+  ],
+  [
+   149,
+   151
+  ],
+  [
+   24,
+   151
+  ],
+  [
+   149,
+   153
+  ],
+  [
+   1025,
+   174
+  ],
+  [
+   186,
+   181
+  ],
+  [
+   172,
+   182
+  ],
+  [
+   172,
+   186
+  ],
+  [
+   175,
+   186
+  ],
+  [
+   176,
+   186
+  ],
+  [
+   181,
+   187
+  ],
+  [
+   53,
+   225
+  ],
+  [
+   32,
+   264
+  ],
+  [
+   263,
+   284
+  ],
+  [
+   259,
+   284
+  ],
+  [
+   11,
+   284
+  ],
+  [
+   444,
+   480
+  ],
+  [
+   1025,
+   563
+  ],
+  [
+   563,
+   568
+  ],
+  [
+   577,
+   591
+  ],
+  [
+   634,
+   633
+  ],
+  [
+   34,
+   633
+  ],
+  [
+   27,
+   634
+  ],
+  [
+   30,
+   634
+  ],
+  [
+   635,
+   636
+  ],
+  [
+   682,
+   808
+  ],
+  [
+   264,
+   811
+  ],
+  [
+   11,
+   811
+  ],
+  [
+   824,
+   822
+  ],
+  [
+   641,
+   822
+  ],
+  [
+   642,
+   822
+  ],
+  [
+   38,
+   822
+  ],
+  [
+   39,
+   822
+  ],
+  [
+   824,
+   826
+  ],
+  [
+   19,
+   826
+  ],
+  [
+   280,
+   828
+  ],
+  [
+   995,
+   828
+  ],
+  [
+   825,
+   829
+  ],
+  [
+   827,
+   829
+  ],
+  [
+   137,
+   830
+  ],
+  [
+   724,
+   830
+  ],
+  [
+   821,
+   830
+  ],
+  [
+   825,
+   831
+  ],
+  [
+   663,
+   831
+  ],
+  [
+   1015,
+   832
+  ],
+  [
+   17,
+   832
+  ],
+  [
+   284,
+   833
+  ],
+  [
+   994,
+   833
+  ],
+  [
+   832,
+   833
+  ],
+  [
+   832,
+   834
+  ],
+  [
+   834,
+   835
+  ],
+  [
+   809,
+   836
+  ],
+  [
+   834,
+   836
+  ],
+  [
+   567,
+   892
+  ],
+  [
+   886,
+   892
+  ],
+  [
+   891,
+   892
+  ],
+  [
+   17,
+   901
+  ],
+  [
+   642,
+   901
+  ],
+  [
+   898,
+   901
+  ],
+  [
+   904,
+   902
+  ],
+  [
+   642,
+   902
+  ],
+  [
+   17,
+   903
+  ],
+  [
+   642,
+   903
+  ],
+  [
+   905,
+   903
+  ],
+  [
+   894,
+   909
+  ],
+  [
+   899,
+   909
+  ],
+  [
+   907,
+   909
+  ],
+  [
+   908,
+   909
+  ],
+  [
+   899,
+   910
+  ],
+  [
+   907,
+   910
+  ],
+  [
+   908,
+   910
+  ],
+  [
+   913,
+   911
+  ],
+  [
+   912,
+   914
+  ],
+  [
+   42,
+   965
+  ],
+  [
+   890,
+   965
+  ],
+  [
+   913,
+   966
+  ],
+  [
+   892,
+   967
+  ],
+  [
+   892,
+   968
+  ],
+  [
+   913,
+   969
+  ],
+  [
+   942,
+   969
+  ],
+  [
+   957,
+   969
+  ],
+  [
+   967,
+   969
+  ],
+  [
+   734,
+   970
+  ],
+  [
+   737,
+   970
+  ],
+  [
+   737,
+   971
+  ],
+  [
+   1021,
+   971
+  ],
+  [
+   966,
+   972
+  ],
+  [
+   8,
+   973
+  ],
+  [
+   96,
+   973
+  ],
+  [
+   922,
+   973
+  ],
+  [
+   730,
+   1031
+  ],
+  [
+   669,
+   1031
+  ],
+  [
+   731,
+   1032
+  ],
+  [
+   1031,
+   1032
+  ],
+  [
+   7,
+   1032
+  ],
+  [
+   149,
+   1033
+  ],
+  [
+   40,
+   638
+  ],
+  [
+   38,
+   638
+  ],
+  [
+   644,
+   641
+  ],
+  [
+   643,
+   642
+  ],
+  [
+   62,
+   644
+  ],
+  [
+   643,
+   645
+  ],
+  [
+   644,
+   645
+  ],
+  [
+   17,
+   645
+  ],
+  [
+   669,
+   663
+  ],
+  [
+   670,
+   663
+  ],
+  [
+   669,
+   671
+  ],
+  [
+   670,
+   671
+  ],
+  [
+   2,
+   672
+  ],
+  [
+   667,
+   673
+  ],
+  [
+   2,
+   673
+  ],
+  [
+   667,
+   675
+  ],
+  [
+   7,
+   683
+  ],
+  [
+   671,
+   683
+  ],
+  [
+   694,
+   699
+  ],
+  [
+   695,
+   699
+  ],
+  [
+   694,
+   700
+  ],
+  [
+   704,
+   703
+  ],
+  [
+   38,
+   704
+  ],
+  [
+   40,
+   704
+  ],
+  [
+   698,
+   709
+  ],
+  [
+   17,
+   709
+  ],
+  [
+   700,
+   714
+  ],
+  [
+   2,
+   718
+  ],
+  [
+   29,
+   725
+  ],
+  [
+   568,
+   730
+  ],
+  [
+   730,
+   731
+  ],
+  [
+   731,
+   732
+  ],
+  [
+   568,
+   734
+  ],
+  [
+   680,
+   735
+  ],
+  [
+   734,
+   735
+  ],
+  [
+   732,
+   737
+  ],
+  [
+   743,
+   747
+  ],
+  [
+   751,
+   747
+  ],
+  [
+   17,
+   758
+  ],
+  [
+   688,
+   773
+  ],
+  [
+   151,
+   795
+  ],
+  [
+   156,
+   795
+  ],
+  [
+   710,
+   795
+  ],
+  [
+   725,
+   796
+  ],
+  [
+   679,
+   801
+  ],
+  [
+   680,
+   801
+  ],
+  [
+   691,
+   801
+  ],
+  [
+   680,
+   802
+  ],
+  [
+   694,
+   802
+  ],
+  [
+   709,
+   837
+  ],
+  [
+   840,
+   838
+  ],
+  [
+   841,
+   838
+  ],
+  [
+   837,
+   839
+  ],
+  [
+   839,
+   840
+  ],
+  [
+   839,
+   841
+  ],
+  [
+   843,
+   842
+  ],
+  [
+   645,
+   842
+  ],
+  [
+   30,
+   843
+  ],
+  [
+   14,
+   843
+  ],
+  [
+   837,
+   845
+  ],
+  [
+   773,
+   848
+  ],
+  [
+   843,
+   848
+  ],
+  [
+   845,
+   848
+  ],
+  [
+   849,
+   848
+  ],
+  [
+   839,
+   849
+  ],
+  [
+   839,
+   850
+  ],
+  [
+   30,
+   850
+  ],
+  [
+   881,
+   884
+  ],
+  [
+   884,
+   886
+  ],
+  [
+   886,
+   887
+  ],
+  [
+   889,
+   887
+  ],
+  [
+   730,
+   889
+  ],
+  [
+   885,
+   889
+  ],
+  [
+   890,
+   894
+  ],
+  [
+   892,
+   894
+  ],
+  [
+   890,
+   895
+  ],
+  [
+   8,
+   897
+  ],
+  [
+   880,
+   897
+  ],
+  [
+   641,
+   898
+  ],
+  [
+   891,
+   898
+  ],
+  [
+   897,
+   898
+  ],
+  [
+   730,
+   904
+  ],
+  [
+   898,
+   904
+  ],
+  [
+   641,
+   905
+  ],
+  [
+   891,
+   905
+  ],
+  [
+   642,
+   907
+  ],
+  [
+   898,
+   907
+  ],
+  [
+   642,
+   908
+  ],
+  [
+   898,
+   908
+  ],
+  [
+   913,
+   912
+  ],
+  [
+   880,
+   913
+  ],
+  [
+   892,
+   913
+  ],
+  [
+   47,
+   918
+  ],
+  [
+   915,
+   918
+  ],
+  [
+   743,
+   922
+  ],
+  [
+   751,
+   922
+  ],
+  [
+   641,
+   941
+  ],
+  [
+   642,
+   941
+  ],
+  [
+   795,
+   957
+  ],
+  [
+   57,
+   98
+  ],
+  [
+   51,
+   98
+  ],
+  [
+   24,
+   241
+  ],
+  [
+   317,
+   307
+  ],
+  [
+   11,
+   307
+  ],
+  [
+   568,
+   1034
+  ],
+  [
+   99,
+   1035
+  ],
+  [
+   974,
+   1035
+  ],
+  [
+   49,
+   1036
+  ],
+  [
+   978,
+   1036
+  ],
+  [
+   974,
+   1037
+  ],
+  [
+   483,
+   1038
+  ],
+  [
+   966,
+   1038
+  ],
+  [
+   2,
+   1039
+  ],
+  [
+   990,
+   1040
+  ],
+  [
+   989,
+   1041
+  ],
+  [
+   1040,
+   1041
+  ],
+  [
+   0,
+   1042
+  ],
+  [
+   347,
+   356
+  ],
+  [
+   369,
+   359
+  ],
+  [
+   367,
+   361
+  ],
+  [
+   370,
+   361
+  ],
+  [
+   375,
+   361
+  ],
+  [
+   7,
+   497
+  ],
+  [
+   17,
+   497
+  ],
+  [
+   23,
+   569
+  ],
+  [
+   497,
+   569
+  ],
+  [
+   568,
+   569
+  ],
+  [
+   569,
+   574
+  ],
+  [
+   1034,
+   574
+  ],
+  [
+   25,
+   579
+  ],
+  [
+   580,
+   579
+  ],
+  [
+   614,
+   616
+  ],
+  [
+   714,
+   713
+  ],
+  [
+   705,
+   713
+  ],
+  [
+   708,
+   767
+  ],
+  [
+   190,
+   767
+  ],
+  [
+   778,
+   846
+  ],
+  [
+   845,
+   847
+  ],
+  [
+   849,
+   847
+  ],
+  [
+   846,
+   847
+  ],
+  [
+   843,
+   847
+  ],
+  [
+   14,
+   852
+  ],
+  [
+   14,
+   853
+  ],
+  [
+   854,
+   855
+  ],
+  [
+   851,
+   856
+  ],
+  [
+   858,
+   857
+  ],
+  [
+   233,
+   858
+  ],
+  [
+   843,
+   858
+  ],
+  [
+   841,
+   859
+  ],
+  [
+   766,
+   860
+  ],
+  [
+   845,
+   860
+  ],
+  [
+   859,
+   861
+  ],
+  [
+   860,
+   861
+  ],
+  [
+   336,
+   862
+  ],
+  [
+   338,
+   862
+  ],
+  [
+   303,
+   864
+  ],
+  [
+   133,
+   864
+  ],
+  [
+   863,
+   864
+  ],
+  [
+   329,
+   866
+  ],
+  [
+   336,
+   866
+  ],
+  [
+   867,
+   868
+  ],
+  [
+   357,
+   869
+  ],
+  [
+   357,
+   870
+  ],
+  [
+   626,
+   874
+  ],
+  [
+   884,
+   882
+  ],
+  [
+   730,
+   888
+  ],
+  [
+   802,
+   888
+  ],
+  [
+   730,
+   893
+  ],
+  [
+   802,
+   893
+  ],
+  [
+   892,
+   893
+  ],
+  [
+   24,
+   906
+  ],
+  [
+   633,
+   906
+  ],
+  [
+   888,
+   906
+  ],
+  [
+   30,
+   974
+  ],
+  [
+   974,
+   975
+  ],
+  [
+   703,
+   975,
+   "vertex"
+  ],
+  [
+   713,
+   975,
+   "vertex"
+  ],
+  [
+   709,
+   975,
+   "zero-time"
+  ],
+  [
+   718,
+   975,
+   "zero-time"
+  ],
+  [
+   922,
+   976
+  ],
+  [
+   974,
+   976
+  ],
+  [
+   891,
+   977
+  ],
+  [
+   974,
+   977
+  ],
+  [
+   24,
+   978
+  ],
+  [
+   710,
+   978
+  ],
+  [
+   766,
+   978,
+   "quadratic-inequality"
+  ],
+  [
+   767,
+   978,
+   "quadratic-inequality"
+  ],
+  [
+   591,
+   979
+  ],
+  [
+   714,
+   979
+  ],
+  [
+   979,
+   980
+  ],
+  [
+   977,
+   981
+  ],
+  [
+   979,
+   981
+  ],
+  [
+   985,
+   982
+  ],
+  [
+   1038,
+   985
+  ],
+  [
+   974,
+   986
+  ],
+  [
+   985,
+   986
+  ],
+  [
+   98,
+   987
+  ],
+  [
+   986,
+   987
+  ],
+  [
+   1039,
+   989
+  ],
+  [
+   988,
+   989
+  ],
+  [
+   988,
+   990
+  ],
+  [
+   1040,
+   991
+  ],
+  [
+   11,
+   992
+  ],
+  [
+   988,
+   992
+  ],
+  [
+   989,
+   993
+  ],
+  [
+   0,
+   5
+  ],
+  [
+   3,
+   9
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   0,
+   10
+  ],
+  [
+   24,
+   33
+  ],
+  [
+   36,
+   37
+  ],
+  [
+   30,
+   37
+  ],
+  [
+   37,
+   41
+  ],
+  [
+   49,
+   48
+  ],
+  [
+   47,
+   48
+  ],
+  [
+   13,
+   54
+  ],
+  [
+   57,
+   54
+  ],
+  [
+   51,
+   54
+  ],
+  [
+   44,
+   54
+  ],
+  [
+   58,
+   59
+  ],
+  [
+   59,
+   60
+  ],
+  [
+   61,
+   60
+  ],
+  [
+   3,
+   63
+  ],
+  [
+   58,
+   63
+  ],
+  [
+   61,
+   63
+  ],
+  [
+   59,
+   64
+  ],
+  [
+   61,
+   64
+  ],
+  [
+   34,
+   69
+  ],
+  [
+   67,
+   69
+  ],
+  [
+   73,
+   75
+  ],
+  [
+   76,
+   75
+  ],
+  [
+   74,
+   76
+  ],
+  [
+   82,
+   78
+  ],
+  [
+   178,
+   1043
+  ],
+  [
+   174,
+   1043
+  ],
+  [
+   178,
+   1044
+  ],
+  [
+   176,
+   1044
+  ],
+  [
+   17,
+   1045
+  ],
+  [
+   242,
+   1045
+  ],
+  [
+   85,
+   79
+  ],
+  [
+   74,
+   80
+  ],
+  [
+   7,
+   81
+  ],
+  [
+   54,
+   81
+  ],
+  [
+   7,
+   82
+  ],
+  [
+   54,
+   82
+  ],
+  [
+   21,
+   89,
+   "x-intercepts"
+  ],
+  [
+   36,
+   89,
+   "x-intercepts"
+  ],
+  [
+   86,
+   89
+  ],
+  [
+   92,
+   89
+  ],
+  [
+   9,
+   93
+  ],
+  [
+   21,
+   93
+  ],
+  [
+   94,
+   93
+  ],
+  [
+   17,
+   94
+  ],
+  [
+   90,
+   94
+  ],
+  [
+   105,
+   103
+  ],
+  [
+   52,
+   108,
+   "missing coordinate"
+  ],
+  [
+   105,
+   108,
+   "missing coordinate"
+  ],
+  [
+   33,
+   111
+  ],
+  [
+   107,
+   111
+  ],
+  [
+   114,
+   111
+  ],
+  [
+   117,
+   116
+  ],
+  [
+   119,
+   118
+  ],
+  [
+   119,
+   123
+  ],
+  [
+   49,
+   123
+  ],
+  [
+   44,
+   126
+  ],
+  [
+   137,
+   139
+  ],
+  [
+   138,
+   139
+  ],
+  [
+   127,
+   142
+  ],
+  [
+   32,
+   142
+  ],
+  [
+   119,
+   144
+  ],
+  [
+   57,
+   144
+  ],
+  [
+   151,
+   152
+  ],
+  [
+   153,
+   152
+  ],
+  [
+   151,
+   160
+  ],
+  [
+   154,
+   160
+  ],
+  [
+   153,
+   161
+  ],
+  [
+   175,
+   166
+  ],
+  [
+   176,
+   166
+  ],
+  [
+   168,
+   167
+  ],
+  [
+   174,
+   167,
+   "one-step"
+  ],
+  [
+   175,
+   167,
+   "one-step"
+  ],
+  [
+   176,
+   167,
+   "one-step"
+  ],
+  [
+   178,
+   171
+  ],
+  [
+   174,
+   171
+  ],
+  [
+   176,
+   171
+  ],
+  [
+   170,
+   171
+  ],
+  [
+   193,
+   188
+  ],
+  [
+   178,
+   191
+  ],
+  [
+   194,
+   191,
+   "solve"
+  ],
+  [
+   197,
+   191,
+   "solve"
+  ],
+  [
+   194,
+   195,
+   "and"
+  ],
+  [
+   197,
+   195,
+   "and"
+  ],
+  [
+   196,
+   195
+  ],
+  [
+   174,
+   197
+  ],
+  [
+   176,
+   197
+  ],
+  [
+   206,
+   199
+  ],
+  [
+   193,
+   199
+  ],
+  [
+   206,
+   201
+  ],
+  [
+   205,
+   202
+  ],
+  [
+   206,
+   202
+  ],
+  [
+   202,
+   207
+  ],
+  [
+   205,
+   208
+  ],
+  [
+   206,
+   208
+  ],
+  [
+   221,
+   212
+  ],
+  [
+   213,
+   214
+  ],
+  [
+   219,
+   215
+  ],
+  [
+   171,
+   215
+  ],
+  [
+   213,
+   215
+  ],
+  [
+   219,
+   217
+  ],
+  [
+   221,
+   217
+  ],
+  [
+   174,
+   218
+  ],
+  [
+   176,
+   218
+  ],
+  [
+   100,
+   218
+  ],
+  [
+   222,
+   218
+  ],
+  [
+   178,
+   219
+  ],
+  [
+   34,
+   219
+  ],
+  [
+   219,
+   220
+  ],
+  [
+   7,
+   220
+  ],
+  [
+   171,
+   220
+  ],
+  [
+   176,
+   221
+  ],
+  [
+   216,
+   221
+  ],
+  [
+   175,
+   996
+  ],
+  [
+   216,
+   996
+  ],
+  [
+   227,
+   223
+  ],
+  [
+   223,
+   224
+  ],
+  [
+   225,
+   229
+  ],
+  [
+   223,
+   230
+  ],
+  [
+   225,
+   230
+  ],
+  [
+   226,
+   230
+  ],
+  [
+   225,
+   231
+  ],
+  [
+   227,
+   231
+  ],
+  [
+   225,
+   232
+  ],
+  [
+   24,
+   236
+  ],
+  [
+   235,
+   238
+  ],
+  [
+   241,
+   238
+  ],
+  [
+   241,
+   244
+  ],
+  [
+   249,
+   244
+  ],
+  [
+   17,
+   247
+  ],
+  [
+   248,
+   249
+  ],
+  [
+   243,
+   249
+  ],
+  [
+   216,
+   255
+  ],
+  [
+   225,
+   255
+  ],
+  [
+   261,
+   260
+  ],
+  [
+   259,
+   260
+  ],
+  [
+   262,
+   265
+  ],
+  [
+   261,
+   267
+  ],
+  [
+   270,
+   271
+  ],
+  [
+   272,
+   271
+  ],
+  [
+   269,
+   271
+  ],
+  [
+   273,
+   271
+  ],
+  [
+   269,
+   275
+  ],
+  [
+   272,
+   275
+  ],
+  [
+   272,
+   276
+  ],
+  [
+   269,
+   276
+  ],
+  [
+   273,
+   276
+  ],
+  [
+   262,
+   277
+  ],
+  [
+   276,
+   277
+  ],
+  [
+   281,
+   278
+  ],
+  [
+   259,
+   279
+  ],
+  [
+   11,
+   279
+  ],
+  [
+   266,
+   283
+  ],
+  [
+   14,
+   283
+  ],
+  [
+   264,
+   283
+  ],
+  [
+   291,
+   292
+  ],
+  [
+   284,
+   293
+  ],
+  [
+   292,
+   293
+  ],
+  [
+   71,
+   296
+  ],
+  [
+   301,
+   296
+  ],
+  [
+   290,
+   297
+  ],
+  [
+   301,
+   297
+  ],
+  [
+   301,
+   300
+  ],
+  [
+   305,
+   304
+  ],
+  [
+   306,
+   304
+  ],
+  [
+   313,
+   310
+  ],
+  [
+   314,
+   315
+  ],
+  [
+   313,
+   315
+  ],
+  [
+   310,
+   319
+  ],
+  [
+   308,
+   319
+  ],
+  [
+   338,
+   325
+  ],
+  [
+   338,
+   327
+  ],
+  [
+   338,
+   328
+  ],
+  [
+   338,
+   333
+  ],
+  [
+   336,
+   334
+  ],
+  [
+   336,
+   340
+  ],
+  [
+   345,
+   341
+  ],
+  [
+   337,
+   344
+  ],
+  [
+   340,
+   344
+  ],
+  [
+   305,
+   345
+  ],
+  [
+   346,
+   355
+  ],
+  [
+   345,
+   358
+  ],
+  [
+   377,
+   358
+  ],
+  [
+   370,
+   363
+  ],
+  [
+   370,
+   364
+  ],
+  [
+   305,
+   365
+  ],
+  [
+   365,
+   373
+  ],
+  [
+   370,
+   373
+  ],
+  [
+   365,
+   374
+  ],
+  [
+   352,
+   374
+  ],
+  [
+   366,
+   377
+  ],
+  [
+   370,
+   377
+  ],
+  [
+   303,
+   379
+  ],
+  [
+   361,
+   380
+  ],
+  [
+   359,
+   380
+  ],
+  [
+   305,
+   384
+  ],
+  [
+   306,
+   384
+  ],
+  [
+   359,
+   387
+  ],
+  [
+   360,
+   387
+  ],
+  [
+   359,
+   388
+  ],
+  [
+   360,
+   388
+  ],
+  [
+   392,
+   399
+  ],
+  [
+   408,
+   399
+  ],
+  [
+   483,
+   1046
+  ],
+  [
+   503,
+   1047
+  ],
+  [
+   465,
+   1047,
+   "proof-format"
+  ],
+  [
+   466,
+   1047,
+   "proof-format"
+  ],
+  [
+   468,
+   1047,
+   "proof-format"
+  ],
+  [
+   498,
+   1048
+  ],
+  [
+   538,
+   1049
+  ],
+  [
+   419,
+   416
+  ],
+  [
+   426,
+   420
+  ],
+  [
+   17,
+   420
+  ],
+  [
+   426,
+   423
+  ],
+  [
+   241,
+   423,
+   "solve-system"
+  ],
+  [
+   249,
+   423,
+   "solve-system"
+  ],
+  [
+   433,
+   429
+  ],
+  [
+   422,
+   430
+  ],
+  [
+   422,
+   434
+  ],
+  [
+   439,
+   438
+  ],
+  [
+   17,
+   438
+  ],
+  [
+   13,
+   440
+  ],
+  [
+   17,
+   440
+  ],
+  [
+   438,
+   441
+  ],
+  [
+   2,
+   443
+  ],
+  [
+   456,
+   457
+  ],
+  [
+   2,
+   458
+  ],
+  [
+   67,
+   459
+  ],
+  [
+   461,
+   462
+  ],
+  [
+   458,
+   462
+  ],
+  [
+   4,
+   465
+  ],
+  [
+   426,
+   465
+  ],
+  [
+   4,
+   466
+  ],
+  [
+   425,
+   466
+  ],
+  [
+   4,
+   467
+  ],
+  [
+   425,
+   467
+  ],
+  [
+   467,
+   468
+  ],
+  [
+   467,
+   469
+  ],
+  [
+   440,
+   469
+  ],
+  [
+   470,
+   471
+  ],
+  [
+   440,
+   471
+  ],
+  [
+   51,
+   472
+  ],
+  [
+   471,
+   474
+  ],
+  [
+   476,
+   475
+  ],
+  [
+   470,
+   476
+  ],
+  [
+   2,
+   476
+  ],
+  [
+   425,
+   477
+  ],
+  [
+   479,
+   478
+  ],
+  [
+   473,
+   479
+  ],
+  [
+   241,
+   479,
+   "solve-system"
+  ],
+  [
+   243,
+   479,
+   "solve-system"
+  ],
+  [
+   433,
+   479
+  ],
+  [
+   483,
+   482
+  ],
+  [
+   489,
+   487
+  ],
+  [
+   483,
+   487
+  ],
+  [
+   485,
+   487
+  ],
+  [
+   489,
+   490
+  ],
+  [
+   445,
+   490
+  ],
+  [
+   492,
+   493
+  ],
+  [
+   445,
+   493
+  ],
+  [
+   445,
+   496
+  ],
+  [
+   440,
+   498
+  ],
+  [
+   500,
+   499
+  ],
+  [
+   17,
+   499
+  ],
+  [
+   500,
+   501
+  ],
+  [
+   465,
+   501,
+   "proof-format"
+  ],
+  [
+   468,
+   501,
+   "proof-format"
+  ],
+  [
+   500,
+   502
+  ],
+  [
+   499,
+   503
+  ],
+  [
+   503,
+   504
+  ],
+  [
+   500,
+   505
+  ],
+  [
+   465,
+   505,
+   "proof-format"
+  ],
+  [
+   466,
+   505,
+   "proof-format"
+  ],
+  [
+   468,
+   505,
+   "proof-format"
+  ],
+  [
+   471,
+   506
+  ],
+  [
+   499,
+   506
+  ],
+  [
+   465,
+   506,
+   "proof-format"
+  ],
+  [
+   468,
+   506,
+   "proof-format"
+  ],
+  [
+   506,
+   507
+  ],
+  [
+   499,
+   508
+  ],
+  [
+   508,
+   509
+  ],
+  [
+   465,
+   509,
+   "proof-format"
+  ],
+  [
+   467,
+   509,
+   "proof-format"
+  ],
+  [
+   19,
+   510
+  ],
+  [
+   497,
+   510
+  ],
+  [
+   510,
+   511
+  ],
+  [
+   467,
+   511
+  ],
+  [
+   512,
+   513
+  ],
+  [
+   433,
+   513
+  ],
+  [
+   19,
+   516
+  ],
+  [
+   19,
+   517
+  ],
+  [
+   19,
+   518
+  ],
+  [
+   19,
+   519
+  ],
+  [
+   438,
+   519
+  ],
+  [
+   518,
+   520
+  ],
+  [
+   19,
+   521
+  ],
+  [
+   438,
+   521
+  ],
+  [
+   497,
+   521
+  ],
+  [
+   100,
+   524
+  ],
+  [
+   437,
+   524
+  ],
+  [
+   528,
+   525
+  ],
+  [
+   527,
+   526
+  ],
+  [
+   528,
+   526
+  ],
+  [
+   530,
+   529
+  ],
+  [
+   461,
+   530
+  ],
+  [
+   503,
+   533
+  ],
+  [
+   533,
+   534
+  ],
+  [
+   194,
+   534
+  ],
+  [
+   440,
+   535
+  ],
+  [
+   17,
+   536
+  ],
+  [
+   538,
+   537
+  ],
+  [
+   443,
+   537
+  ],
+  [
+   19,
+   538
+  ],
+  [
+   538,
+   539
+  ],
+  [
+   437,
+   540
+  ],
+  [
+   1049,
+   540
+  ],
+  [
+   483,
+   540,
+   "fourth-vertex"
+  ],
+  [
+   436,
+   540,
+   "fourth-vertex"
+  ],
+  [
+   538,
+   541
+  ],
+  [
+   543,
+   1050
+  ],
+  [
+   542,
+   1051
+  ],
+  [
+   1050,
+   1051
+  ],
+  [
+   548,
+   1052
+  ],
+  [
+   551,
+   1052
+  ],
+  [
+   555,
+   1053
+  ],
+  [
+   468,
+   1054
+  ],
+  [
+   554,
+   1054
+  ],
+  [
+   552,
+   1055
+  ],
+  [
+   570,
+   1056
+  ],
+  [
+   241,
+   1056
+  ],
+  [
+   497,
+   1057
+  ],
+  [
+   580,
+   1057
+  ],
+  [
+   562,
+   1058
+  ],
+  [
+   443,
+   1059
+  ],
+  [
+   443,
+   1060
+  ],
+  [
+   617,
+   1061
+  ],
+  [
+   567,
+   1062
+  ],
+  [
+   568,
+   1062
+  ],
+  [
+   709,
+   1062,
+   "solve-quadratic"
+  ],
+  [
+   710,
+   1062,
+   "solve-quadratic"
+  ],
+  [
+   430,
+   543
+  ],
+  [
+   538,
+   543
+  ],
+  [
+   1050,
+   544
+  ],
+  [
+   541,
+   544
+  ],
+  [
+   430,
+   545
+  ],
+  [
+   17,
+   546
+  ],
+  [
+   545,
+   547
+  ],
+  [
+   546,
+   547
+  ],
+  [
+   443,
+   549
+  ],
+  [
+   548,
+   549
+  ],
+  [
+   500,
+   551
+  ],
+  [
+   497,
+   552
+  ],
+  [
+   550,
+   552
+  ],
+  [
+   554,
+   553
+  ],
+  [
+   503,
+   554
+  ],
+  [
+   550,
+   554
+  ],
+  [
+   425,
+   556
+  ],
+  [
+   23,
+   557
+  ],
+  [
+   420,
+   557
+  ],
+  [
+   550,
+   558
+  ],
+  [
+   468,
+   559
+  ],
+  [
+   552,
+   559
+  ],
+  [
+   23,
+   560
+  ],
+  [
+   560,
+   561
+  ],
+  [
+   1055,
+   561
+  ],
+  [
+   532,
+   562
+  ],
+  [
+   563,
+   562
+  ],
+  [
+   567,
+   566
+  ],
+  [
+   569,
+   571
+  ],
+  [
+   443,
+   571
+  ],
+  [
+   569,
+   572
+  ],
+  [
+   572,
+   573
+  ],
+  [
+   577,
+   576
+  ],
+  [
+   484,
+   578
+  ],
+  [
+   548,
+   578
+  ],
+  [
+   577,
+   580
+  ],
+  [
+   563,
+   581
+  ],
+  [
+   580,
+   581
+  ],
+  [
+   580,
+   582
+  ],
+  [
+   582,
+   583
+  ],
+  [
+   497,
+   583
+  ],
+  [
+   420,
+   584
+  ],
+  [
+   577,
+   585
+  ],
+  [
+   587,
+   586
+  ],
+  [
+   582,
+   587
+  ],
+  [
+   515,
+   588
+  ],
+  [
+   433,
+   588
+  ],
+  [
+   518,
+   589
+  ],
+  [
+   591,
+   590
+  ],
+  [
+   431,
+   590
+  ],
+  [
+   593,
+   592
+  ],
+  [
+   437,
+   593
+  ],
+  [
+   14,
+   593
+  ],
+  [
+   537,
+   594
+  ],
+  [
+   17,
+   595
+  ],
+  [
+   597,
+   596
+  ],
+  [
+   443,
+   597
+  ],
+  [
+   569,
+   597
+  ],
+  [
+   577,
+   598
+  ],
+  [
+   2,
+   598
+  ],
+  [
+   598,
+   599
+  ],
+  [
+   580,
+   599
+  ],
+  [
+   443,
+   600
+  ],
+  [
+   443,
+   601
+  ],
+  [
+   598,
+   602
+  ],
+  [
+   600,
+   602
+  ],
+  [
+   496,
+   603
+  ],
+  [
+   604,
+   603
+  ],
+  [
+   448,
+   604
+  ],
+  [
+   448,
+   605
+  ],
+  [
+   446,
+   607
+  ],
+  [
+   446,
+   609
+  ],
+  [
+   598,
+   609
+  ],
+  [
+   550,
+   610
+  ],
+  [
+   607,
+   612
+  ],
+  [
+   420,
+   618
+  ],
+  [
+   619,
+   621
+  ],
+  [
+   626,
+   625
+  ],
+  [
+   617,
+   627
+  ],
+  [
+   617,
+   631
+  ],
+  [
+   628,
+   631,
+   "conditional probability"
+  ],
+  [
+   629,
+   631,
+   "conditional probability"
+  ],
+  [
+   408,
+   631,
+   "conditional probability"
+  ],
+  [
+   408,
+   632
+  ],
+  [
+   393,
+   632
+  ],
+  [
+   630,
+   632
+  ],
+  [
+   47,
+   639
+  ],
+  [
+   30,
+   639
+  ],
+  [
+   53,
+   640
+  ],
+  [
+   643,
+   646
+  ],
+  [
+   644,
+   646
+  ],
+  [
+   18,
+   647
+  ],
+  [
+   178,
+   648
+  ],
+  [
+   187,
+   648
+  ],
+  [
+   170,
+   648
+  ],
+  [
+   21,
+   650
+  ],
+  [
+   203,
+   651
+  ],
+  [
+   241,
+   652
+  ],
+  [
+   249,
+   652
+  ],
+  [
+   256,
+   653
+  ],
+  [
+   187,
+   653
+  ],
+  [
+   256,
+   654
+  ],
+  [
+   656,
+   654
+  ],
+  [
+   655,
+   656
+  ],
+  [
+   658,
+   659
+  ],
+  [
+   202,
+   662
+  ],
+  [
+   668,
+   664
+  ],
+  [
+   673,
+   674
+  ],
+  [
+   679,
+   681
+  ],
+  [
+   680,
+   681
+  ],
+  [
+   263,
+   684
+  ],
+  [
+   259,
+   684
+  ],
+  [
+   682,
+   685
+  ],
+  [
+   686,
+   687
+  ],
+  [
+   688,
+   689
+  ],
+  [
+   691,
+   693
+  ],
+  [
+   698,
+   701
+  ],
+  [
+   699,
+   702
+  ],
+  [
+   708,
+   707
+  ],
+  [
+   691,
+   711
+  ],
+  [
+   14,
+   711
+  ],
+  [
+   713,
+   712
+  ],
+  [
+   715,
+   712
+  ],
+  [
+   718,
+   716
+  ],
+  [
+   13,
+   716
+  ],
+  [
+   225,
+   719
+  ],
+  [
+   703,
+   719
+  ],
+  [
+   241,
+   720,
+   "combine-equations"
+  ],
+  [
+   243,
+   720,
+   "combine-equations"
+  ],
+  [
+   709,
+   720,
+   "solve-quadratic"
+  ],
+  [
+   715,
+   720,
+   "solve-quadratic"
+  ],
+  [
+   718,
+   720,
+   "solve-quadratic"
+  ],
+  [
+   719,
+   721,
+   "solve-system"
+  ],
+  [
+   720,
+   721,
+   "solve-system"
+  ],
+  [
+   707,
+   721
+  ],
+  [
+   722,
+   723
+  ],
+  [
+   686,
+   726
+  ],
+  [
+   691,
+   727
+  ],
+  [
+   32,
+   727
+  ],
+  [
+   726,
+   728
+  ],
+  [
+   634,
+   729
+  ],
+  [
+   649,
+   729
+  ],
+  [
+   725,
+   729
+  ],
+  [
+   734,
+   736
+  ],
+  [
+   737,
+   738
+  ],
+  [
+   1062,
+   739
+  ],
+  [
+   233,
+   740
+  ],
+  [
+   783,
+   1063
+  ],
+  [
+   717,
+   1063
+  ],
+  [
+   138,
+   1064
+  ],
+  [
+   821,
+   1064
+  ],
+  [
+   814,
+   1065
+  ],
+  [
+   288,
+   1065
+  ],
+  [
+   30,
+   1066
+  ],
+  [
+   808,
+   1067
+  ],
+  [
+   829,
+   1067,
+   "logarithm method"
+  ],
+  [
+   832,
+   1067,
+   "logarithm method"
+  ],
+  [
+   809,
+   1068
+  ],
+  [
+   994,
+   1068
+  ],
+  [
+   703,
+   744
+  ],
+  [
+   757,
+   756
+  ],
+  [
+   691,
+   756
+  ],
+  [
+   675,
+   757
+  ],
+  [
+   698,
+   759
+  ],
+  [
+   699,
+   759
+  ],
+  [
+   700,
+   759
+  ],
+  [
+   241,
+   768,
+   "linear system"
+  ],
+  [
+   243,
+   768,
+   "linear system"
+  ],
+  [
+   709,
+   768,
+   "quadratic equation"
+  ],
+  [
+   715,
+   768,
+   "quadratic equation"
+  ],
+  [
+   718,
+   768,
+   "quadratic equation"
+  ],
+  [
+   768,
+   769
+  ],
+  [
+   30,
+   771
+  ],
+  [
+   758,
+   771
+  ],
+  [
+   770,
+   771
+  ],
+  [
+   36,
+   771
+  ],
+  [
+   770,
+   772
+  ],
+  [
+   39,
+   772
+  ],
+  [
+   776,
+   774
+  ],
+  [
+   36,
+   774
+  ],
+  [
+   638,
+   775
+  ],
+  [
+   34,
+   776
+  ],
+  [
+   671,
+   777
+  ],
+  [
+   688,
+   779
+  ],
+  [
+   14,
+   779
+  ],
+  [
+   668,
+   783
+  ],
+  [
+   758,
+   784
+  ],
+  [
+   786,
+   785
+  ],
+  [
+   709,
+   785
+  ],
+  [
+   710,
+   785
+  ],
+  [
+   668,
+   786
+  ],
+  [
+   691,
+   787
+  ],
+  [
+   2,
+   787
+  ],
+  [
+   788,
+   789,
+   "evaluate a polynomial"
+  ],
+  [
+   30,
+   789,
+   "evaluate a polynomial"
+  ],
+  [
+   789,
+   792
+  ],
+  [
+   770,
+   792
+  ],
+  [
+   36,
+   792
+  ],
+  [
+   761,
+   792,
+   "factor a quadratic"
+  ],
+  [
+   763,
+   792,
+   "factor a quadratic"
+  ],
+  [
+   758,
+   793
+  ],
+  [
+   757,
+   793
+  ],
+  [
+   773,
+   793
+  ],
+  [
+   729,
+   794
+  ],
+  [
+   675,
+   797
+  ],
+  [
+   675,
+   799
+  ],
+  [
+   643,
+   799
+  ],
+  [
+   644,
+   799
+  ],
+  [
+   798,
+   800
+  ],
+  [
+   643,
+   800
+  ],
+  [
+   644,
+   800
+  ],
+  [
+   676,
+   803
+  ],
+  [
+   233,
+   804
+  ],
+  [
+   800,
+   804
+  ],
+  [
+   676,
+   805
+  ],
+  [
+   265,
+   806
+  ],
+  [
+   671,
+   806
+  ],
+  [
+   259,
+   806
+  ],
+  [
+   265,
+   807
+  ],
+  [
+   671,
+   807
+  ],
+  [
+   259,
+   807
+  ],
+  [
+   664,
+   810
+  ],
+  [
+   265,
+   810
+  ],
+  [
+   291,
+   812
+  ],
+  [
+   695,
+   812
+  ],
+  [
+   24,
+   812
+  ],
+  [
+   290,
+   814
+  ],
+  [
+   710,
+   814
+  ],
+  [
+   290,
+   815
+  ],
+  [
+   14,
+   816
+  ],
+  [
+   290,
+   816
+  ],
+  [
+   815,
+   818
+  ],
+  [
+   722,
+   819
+  ],
+  [
+   138,
+   820
+  ],
+  [
+   724,
+   820
+  ],
+  [
+   42,
+   919
+  ],
+  [
+   918,
+   919
+  ],
+  [
+   922,
+   920
+  ],
+  [
+   98,
+   924
+  ],
+  [
+   633,
+   924
+  ],
+  [
+   703,
+   927,
+   "parabola shape"
+  ],
+  [
+   705,
+   927,
+   "parabola shape"
+  ],
+  [
+   918,
+   927
+  ],
+  [
+   29,
+   928
+  ],
+  [
+   668,
+   928
+  ],
+  [
+   790,
+   929
+  ],
+  [
+   758,
+   930
+  ],
+  [
+   930,
+   931
+  ],
+  [
+   770,
+   933
+  ],
+  [
+   668,
+   933
+  ],
+  [
+   932,
+   935
+  ],
+  [
+   931,
+   935
+  ],
+  [
+   770,
+   935
+  ],
+  [
+   936,
+   937
+  ],
+  [
+   844,
+   939
+  ],
+  [
+   711,
+   939
+  ],
+  [
+   848,
+   940
+  ],
+  [
+   925,
+   943
+  ],
+  [
+   98,
+   944
+  ],
+  [
+   633,
+   944
+  ],
+  [
+   137,
+   945
+  ],
+  [
+   943,
+   945
+  ],
+  [
+   71,
+   946
+  ],
+  [
+   49,
+   946
+  ],
+  [
+   66,
+   947
+  ],
+  [
+   289,
+   947
+  ],
+  [
+   266,
+   948
+  ],
+  [
+   946,
+   949
+  ],
+  [
+   1065,
+   949
+  ],
+  [
+   673,
+   949
+  ],
+  [
+   259,
+   950
+  ],
+  [
+   270,
+   950
+  ],
+  [
+   262,
+   950
+  ],
+  [
+   918,
+   950
+  ],
+  [
+   936,
+   950
+  ],
+  [
+   667,
+   951
+  ],
+  [
+   283,
+   952
+  ],
+  [
+   284,
+   952
+  ],
+  [
+   105,
+   953
+  ],
+  [
+   283,
+   953
+  ],
+  [
+   249,
+   953,
+   "find the parameters"
+  ],
+  [
+   241,
+   953,
+   "find the parameters"
+  ],
+  [
+   723,
+   953,
+   "find the parameters"
+  ],
+  [
+   138,
+   954
+  ],
+  [
+   30,
+   954
+  ],
+  [
+   725,
+   955
+  ],
+  [
+   955,
+   956
+  ],
+  [
+   667,
+   956
+  ],
+  [
+   265,
+   958
+  ],
+  [
+   153,
+   958
+  ],
+  [
+   958,
+   959
+  ],
+  [
+   827,
+   959
+  ],
+  [
+   826,
+   960
+  ],
+  [
+   822,
+   961
+  ],
+  [
+   826,
+   961
+  ],
+  [
+   243,
+   962,
+   "linear system"
+  ],
+  [
+   241,
+   962,
+   "linear system"
+  ],
+  [
+   827,
+   962
+  ],
+  [
+   827,
+   963
+  ],
+  [
+   50,
+   963
+  ],
+  [
+   105,
+   964
+  ],
+  [
+   825,
+   964
+  ],
+  [
+   709,
+   1001
+  ],
+  [
+   13,
+   1001
+  ],
+  [
+   707,
+   1001
+  ],
+  [
+   718,
+   1002
+  ],
+  [
+   707,
+   1002
+  ],
+  [
+   757,
+   1003
+  ],
+  [
+   724,
+   1005
+  ],
+  [
+   774,
+   1005
+  ],
+  [
+   796,
+   1009
+  ],
+  [
+   633,
+   1009
+  ],
+  [
+   824,
+   1015
+  ],
+  [
+   810,
+   1015
+  ],
+  [
+   1015,
+   1016
+  ],
+  [
+   826,
+   1016
   ],
   [
    848,
    1019
+  ],
+  [
+   1025,
+   15
+  ],
+  [
+   1025,
+   80
+  ],
+  [
+   1025,
+   81
+  ],
+  [
+   1025,
+   91
+  ],
+  [
+   1025,
+   107
+  ],
+  [
+   1025,
+   627
+  ],
+  [
+   1025,
+   689
+  ],
+  [
+   1028,
+   637
+  ],
+  [
+   1028,
+   704
+  ],
+  [
+   1029,
+   44
+  ],
+  [
+   1029,
+   45
+  ],
+  [
+   1029,
+   157
+  ],
+  [
+   1032,
+   733
+  ],
+  [
+   1032,
+   739
+  ],
+  [
+   1034,
+   572
   ]
  ],
  "merged": {

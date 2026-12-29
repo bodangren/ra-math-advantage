@@ -267,10 +267,8 @@ const interceptsOfInverses = rotate(
       [
         ["Intercepts of the inverse of line 1", ONLY[flat ? 0 : 1], ONLY],
         ["Coordinate of this intercept that is not 0", c],
-        [
-          `${i % 4 < 2 ? "x" : "y"}-intercept of the inverse of line 2 (${i % 4 < 2 ? "x" : "y"}-coordinate)`,
-          i % 4 < 2 ? b : a,
-        ],
+        ["x-intercept of the inverse of line 2 (x-coordinate)", b],
+        ["y-intercept of the inverse of line 2 (y-coordinate)", a],
       ],
       "A horizontal line crosses only the y-axis. A vertical line crosses only the x-axis. Exchange the coordinates of each intercept.",
     );
@@ -735,7 +733,11 @@ const verifyWithMirrorLine = rotate(
     );
   },
   (i) => {
-    const [P, Q, R] = at(segments, i);
+    // The third round uses the mirror images of the segments, so that each picture is new.
+    const [P, Q, R] = at(segments, i).map(([x, y]): Point => [
+      x,
+      i < 2 * segments.length ? y : 0 - y,
+    ]);
     const kind = i % 3;
     const image = reflections[kind];
     const [P2, Q2, R2] = [image(P), image(Q), image(R)];
@@ -1106,11 +1108,11 @@ const reciprocalOrder = rotate(
 
 // ---------- 166: errors in the solution of an inequality ----------
 
-/** A one-step inequality with an integer solution: [text, operation, reverse the symbol?, wrong number]. */
+/** An inequality with one multiplication or division and an integer solution: [text, operation, reverse the symbol?, wrong number]. */
 type Step = { text: string; s: string; answer: number; reverses: boolean; wrong: number };
 const oneStep = (i: number, name: string): Step => {
-  const kind = i % 6;
-  const m = [3, 4, 2, 5, 6, 7][Math.floor(i / 6) % 6];
+  const kind = i % 4;
+  const m = [3, 4, 2, 5, 6, 7][Math.floor(i / 4) % 6];
   const n = [-7, 5, -4, 8, -9, 6, -3][i % 7];
   const s = SYMBOLS[(i + Math.floor(i / 4)) % 4];
   const step = (left: string, right: number, answer: number, wrong: number, reverses = false) => ({
@@ -1125,8 +1127,6 @@ const oneStep = (i: number, name: string): Step => {
     step(term(-m, 1, name), -m * n, n, -m * n + m, true),
     step(`${name}/${m}`, n, m * n, n + m),
     step(`${name}/(−${m})`, n, -m * n, n + m, true),
-    step(`${name} + ${m}`, n, n - m, n + m),
-    step(`${name} − ${m}`, n, n + m, n - m),
   ][kind];
 };
 const FOUND = [
@@ -1350,6 +1350,57 @@ const addContexts: ((i: number) => [string, string, number])[] = [
       floor + loss,
     ];
   },
+  (i) => {
+    const [now, full] = [140 + 15 * i, 400 + 20 * (i % 3)];
+    return [
+      `A tank contains ${now} liters of water. It can hold at most ${full} liters. You add x liters. For which values of x is there no overflow?`,
+      "≤",
+      full - now,
+    ];
+  },
+  (i) => {
+    const [used, rest] = [18 + 3 * i, 25 + 5 * (i % 4)];
+    return [
+      `A phone battery has a charge of x percent. A film uses ${used} percent. After the film, the charge must be more than ${rest} percent. Which start values x are possible?`,
+      ">",
+      rest + used,
+    ];
+  },
+  (i) => {
+    const [price, rest] = [14.5 + 2 * i, 30 + 6 * (i % 3)];
+    return [
+      `Mia has x dollars. She buys a book for $${price.toFixed(2)}. After that, she needs at least $${rest} for a ticket. Which start amounts x are possible?`,
+      "≥",
+      rest + price,
+    ];
+  },
+  (i) => {
+    const [done, plan] = [12.5 + 3 * i, 48 + 4 * (i % 3)];
+    return [
+      `A training plan permits less than ${plan} kilometers in one week. A runner already has ${done} kilometers this week. The runner runs x more kilometers. For which values of x does the runner follow the plan?`,
+      "<",
+      plan - done,
+    ];
+  },
+];
+/** [text with #a for the number of parts and #b for the limit of one part, symbol] */
+const divideContexts: [string, string][] = [
+  [
+    "#a friends share the cost of a gift equally. The gift costs x dollars. Each friend can pay at most $#b.",
+    "≤",
+  ],
+  [
+    "A teacher divides x sheets of paper equally among #a groups. Each group needs at least #b sheets.",
+    "≥",
+  ],
+  [
+    "A worker cuts a rope of x centimeters into #a equal pieces. Each piece must be longer than #b centimeters.",
+    ">",
+  ],
+  [
+    "A machine puts x grams of rice into #a equal bags. The rice in each bag must have a mass of less than #b grams.",
+    "<",
+  ],
 ];
 /** [text with #a for the amount and #b for the limit, items, amounts, "at most" or not] */
 const multiplyContexts: [string, string, number[], number[], boolean][] = [
@@ -1431,19 +1482,21 @@ const contextHint =
 const fill = (text: string, f: number, a: number, b: number) =>
   text.replace("#f", String(f)).replace("#a", String(a)).replace("#b", String(b));
 
-const contextualInequalities = rotate(
-  (i) => {
-    const [text, s, n] = addContexts[i % 4](Math.floor(i / 4));
-    return q(
-      `${text} Write and solve an inequality.`,
-      [symbolField("Symbol in the solution (x ? number)", s), ["Number in the solution", n]],
-      "Write an expression with x for the final quantity. Compare it with the limit. Then solve for x.",
-    );
-  },
+const addContextInequalities = (seed: number) => {
+  const i = seed % FORMS;
+  const [text, s, n] = addContexts[i % addContexts.length](Math.floor(i / addContexts.length));
+  return q(
+    `${text} Write and solve an inequality.`,
+    [symbolField("Symbol in the solution (x ? number)", s), ["Number in the solution", n]],
+    "Write an expression with x for the final quantity. Compare it with the limit. Then solve for x.",
+  );
+};
+
+const multiplyContextInequalities = rotate(
   (i) => {
     const [text, items, each, limits, top] = at(multiplyContexts, i);
     const j = Math.floor(i / 4);
-    const [a, b] = [at(each, j), at(limits, j) + (i > 11 ? 1 : 0)];
+    const [a, b] = [at(each, j), at(limits, j) + 5 * Math.floor(j / 3)];
     return q(
       `${fill(text, 0, a, b)} Let x be the number of ${items}. Write and solve an inequality.`,
       contextFields(b, 0, a, top, items),
@@ -1451,12 +1504,36 @@ const contextualInequalities = rotate(
     );
   },
   (i) => {
+    const [text, s] = at(divideContexts, i);
+    const j = Math.floor(i / 4);
+    const [a, b] = [[3, 4, 6, 5, 8, 7, 9, 12][j], [15, 24, 18, 35, 22, 40, 26, 32][(j + i) % 8]];
+    return q(
+      `${fill(text, 0, a, b)} Write and solve an inequality.`,
+      [
+        select(
+          i,
+          "Inequality for the situation",
+          `x/${a} ${s} ${b}`,
+          `${a}x ${s} ${b}`,
+          `x/${a} ${reversed(s)} ${b}`,
+          `${a}/x ${s} ${b}`,
+        ),
+        symbolField("Symbol in the solution (x ? number)", s),
+        ["Number in the solution", a * b],
+      ],
+      "Write an expression with x for one equal part. Compare it with the limit. Then solve for x.",
+    );
+  },
+);
+
+const contextualInequalities = rotate(
+  (i) => {
     const [text, items, starts, each, limits, top] = at(twoStepContexts, i);
     const j = Math.floor(i / 4);
-    const [f, a, b] = [at(starts, j), at(each, j), at(limits, j)];
+    const [f, a, b] = [at(starts, j), at(each, j), at(limits, j) + 5 * Math.floor(j / 3)];
     return q(
-      `${fill(text, f, a, b + (i > 11 ? 5 : 0))} Let x be the number of ${items}. Write and solve an inequality.`,
-      contextFields(b + (i > 11 ? 5 : 0), f, a, top, items),
+      `${fill(text, f, a, b)} Let x be the number of ${items}. Write and solve an inequality.`,
+      contextFields(b, f, a, top, items),
       contextHint,
     );
   },
@@ -1801,6 +1878,11 @@ export const b27: SkillQuestions[] = [
   skill("graph-solved-one-step-inequalities-on-number-lines", solveAndGraph),
   skill("graph-the-solution-set-of-a-one-step-inequality-on-a-number", graphsBothWays),
   skill("solve-contextual-inequalities", contextualInequalities),
+  skill("solve-contextual-inequalities-with-addition-or-subtraction", addContextInequalities),
+  skill(
+    "solve-contextual-inequalities-with-multiplication-or-division",
+    multiplyContextInequalities,
+  ),
   skill("solve-literal-inequalities-with-unknown-coefficient-signs", literalInequalities),
   skill("write-inequalities-from-number-line-graphs", inequalitiesFromGraphs),
   skill("analyze-dependent-geometric-constraints-with-linear-inequalities", dependentLengths),

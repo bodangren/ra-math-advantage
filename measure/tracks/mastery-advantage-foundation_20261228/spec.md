@@ -36,6 +36,15 @@ The chain is: question → question type → skill → objective → mastery →
 5. **Time.** The answers that the rules require fit the class and home practice time of each course.
 6. **Reports.** Student, parent and teacher see the same state for each objective. "Not known" and "not enough evidence" are visible states. There are no grades. The app checks answers to get evidence and reports only mastery.
 
+## Rules of the calculation and the selection
+
+- **Evidence.** The first independent answer to a question counts one time. The skill and the seed identify the question. A lesson question, a checkpoint and each part of an AP check count for the skill that they prove. A used question does not return in Daily Practice.
+- **Proven objective.** It needs 12 results, two or more for each of its skills, a correct latest answer for each skill, and 70% or more correct. An objective has at most six skills. "Mastered" also needs a correct answer on a later day.
+- **Class work.** Each day starts with class work. While a class skill is ready, earlier work takes at most half of the questions of the day.
+- **Repair.** After misses, the student gets the nearest earlier skill. The missed class skill that needs the fewest earlier skills comes first. Then the student gets a new question on the class skill.
+- **No question left.** The student and the teacher see the name of the skill.
+- **Reports.** A result of one answer is "Correct", "Partly correct" or "Not correct yet". There is no score, percentage or grade. An objective with sufficient evidence stays in the report after a missed review.
+
 ## Acceptance: student scenarios
 
 These scenarios are the main acceptance tests. Each one runs through the real server functions. Scenarios 1 to 10 fail in the app today, but the IM3 part of scenario 6 passes. Scenario 11 fails when links are approved. The tests are in `apps/math/__tests__/mastery/`.

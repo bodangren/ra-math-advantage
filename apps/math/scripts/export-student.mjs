@@ -13,31 +13,44 @@ export function writeStudentExport(args, run = execFileSync, write = writeFileSy
     !destination
   )
     throw new Error("Specify the deployment name, student ID and a new private file.");
-  const raw = run(
-    "npx",
-    [
-      "--no-install",
-      "convex",
-      "run",
-      "studentData:exportStudent",
-      JSON.stringify({ studentId }),
-      "--deployment-name",
-      deployment,
-    ],
-    {
-      cwd: fileURLToPath(new URL("../", import.meta.url)),
-      encoding: "utf8",
-      maxBuffer: 32 * 1024 * 1024,
-      stdio: ["ignore", "pipe", "pipe"],
-    },
-  );
-  const student = JSON.parse(raw);
+  const call = (name, values) =>
+    JSON.parse(
+      run(
+        "npx",
+        [
+          "--no-install",
+          "convex",
+          "run",
+          `studentData:${name}`,
+          JSON.stringify(values),
+          "--deployment-name",
+          deployment,
+        ],
+        {
+          cwd: fileURLToPath(new URL("../", import.meta.url)),
+          encoding: "utf8",
+          maxBuffer: 32 * 1024 * 1024,
+          stdio: ["ignore", "pipe", "pipe"],
+        },
+      ),
+    );
+  const { more = [], ...student } = call("exportStudent", { studentId });
   if (
-    student?.profile?.studentId !== studentId ||
+    student.profile?.studentId !== studentId ||
     student.profile.role !== "student" ||
     !student.records
   )
     throw new Error("The export does not match the requested student.");
+  // One transaction cannot read a large table. Read these tables in pages.
+  for (const table of more) {
+    student.records[table] = [];
+    let cursor = null;
+    do {
+      const page = call("exportRecords", { studentId, table, cursor });
+      student.records[table].push(...page.rows);
+      cursor = page.cursor;
+    } while (cursor !== null);
+  }
   write(destination, JSON.stringify(student, null, 2) + "\n", { flag: "wx", mode: 0o600 });
 }
 if (import.meta.main) {

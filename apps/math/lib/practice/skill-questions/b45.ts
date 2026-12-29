@@ -10,6 +10,9 @@ const rotate =
   (...cases: ((i: number) => Question)[]) =>
   (seed: number) =>
     cases[seed % cases.length](Math.floor(seed / cases.length));
+/** Some cases of a question set that has n cases. They keep the order 0, 1, 2 for i. */
+const only = (make: (seed: number) => Question, n: number, ...cases: number[]) =>
+  cases.map((c) => (i: number) => make(n * i + c));
 const num = (x: number) => String(x).replace("-", "−");
 const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : Math.abs(a));
 const ratio = (top: number, bottom: number) => {
@@ -139,7 +142,7 @@ const squareSides = [7, 5, 12, 9, 11, 6, 15, 8, 14, 13, 18, 20];
 const rhombiAndSquares = rotate(
   (i) => {
     const [A, B, C, D] = at(QUADS, i);
-    const t = at(halfAngles, i);
+    const t = at(halfAngles, i) + Math.floor(i / 12);
     const angles: Field[] = [
       [`Measure of ∠${B}${A}${C} (degrees)`, t],
       [`Measure of ∠${B}${A}${D} (degrees)`, 2 * t],
@@ -155,7 +158,7 @@ const rhombiAndSquares = rotate(
   },
   (i) => {
     const [A, B, C, D] = at(QUADS, i + 1);
-    const s = at(squareSides, i);
+    const s = at(squareSides, i) + 15 * Math.floor(i / 12);
     const unit = at(UNITS, i);
     return q(
       `The perimeter of square ${A}${B}${C}${D} is ${4 * s} ${unit}. Diagonal ${A}${C} divides the square into two right triangles. Find these measures.`,
@@ -169,7 +172,7 @@ const rhombiAndSquares = rotate(
   },
   (i) => {
     const [A, B, C, D] = at(QUADS, i + 2);
-    const [a, b, c] = at(RIGHT, i);
+    const [a, b, c] = at(RIGHT, i).map((n) => n * (1 + Math.floor(i / 12)));
     const unit = at(UNITS, i + 1);
     return q(
       `The diagonals of rhombus ${A}${B}${C}${D} are ${A}${C} = ${2 * b} ${unit} and ${B}${D} = ${2 * a} ${unit}. They meet at V. Find these measures.`,
@@ -183,7 +186,7 @@ const rhombiAndSquares = rotate(
   },
   (i) => {
     const [A, B, C, D] = at(QUADS, i + 3);
-    const h = at(squareSides, i + 5) + 2;
+    const h = at(squareSides, i + 5) + 2 + 15 * Math.floor(i / 12);
     const unit = at(UNITS, i + 2);
     return q(
       `The diagonals of square ${A}${B}${C}${D} meet at V. ${A}V = ${h} ${unit}. Find these measures.`,
@@ -200,7 +203,7 @@ const rhombiAndSquares = rotate(
   },
   (i) => {
     const [A, B, C, D] = at(QUADS, i + 4);
-    const [a, b, c] = at(RIGHT, i + 3);
+    const [a, b, c] = at(RIGHT, i + 3).map((n) => n * (1 + Math.floor(i / 12)));
     const [known, other] = i % 2 ? [b, a] : [a, b];
     const unit = at(UNITS, i + 3);
     return q(
@@ -858,7 +861,7 @@ const comparisons: [number, number, number, number][] = [
   [7, 4, 2, 5],
   [2, 1, 5, 3],
   [9, 3, 1, 4],
-  [5, 1, 2, 6],
+  [5, 1, 5, 6],
   [6, 0, 2, 4],
   [1, 6, 0, 4],
   [4, 3, 2, 5],
@@ -870,7 +873,7 @@ const hierarchy: [number, number][][] = [
   [
     [2, 0],
     [0, 1],
-    [3, 6],
+    [5, 0],
   ],
   [
     [1, 2],
@@ -893,7 +896,7 @@ const hierarchy: [number, number][][] = [
     [2, 3],
   ],
   [
-    [6, 0],
+    [6, 5],
     [1, 3],
     [1, 0],
   ],
@@ -930,7 +933,7 @@ const hierarchy: [number, number][][] = [
   [
     [2, 0],
     [2, 3],
-    [6, 3],
+    [4, 3],
   ],
   [
     [3, 5],
@@ -939,7 +942,7 @@ const hierarchy: [number, number][][] = [
   ],
   [
     [0, 2],
-    [1, 6],
+    [1, 4],
     [3, 2],
   ],
 ];
@@ -2840,7 +2843,8 @@ const meanData: [k: number, m: number, n: number][] = [
 const altitudeNames = ["ABCD", "PQRS", "JKLM", "XYZW", "EFGH"];
 const geometricMean = rotate(
   (i) => {
-    const [k, m, n] = at(meanData, i);
+    const [k0, m, n] = at(meanData, i);
+    const k = k0 + 7 * Math.floor(i / 12);
     const [a, b] = [k * m * m, k * n * n];
     return q(
       `Find the positive geometric mean g of ${a} and ${b}. Check it with the proportion ${a}/g = g/${b}. ${FRACTION_NOTE}`,
@@ -2853,7 +2857,7 @@ const geometricMean = rotate(
   },
   (i) => {
     const [P, Q, R, S] = at(altitudeNames, i);
-    const t = at([34, 28, 61, 52, 37, 23, 66, 41, 57, 32, 71, 48], i);
+    const t = at([34, 28, 61, 52, 37, 23, 66, 41, 57, 32, 71, 48], i) + Math.floor(i / 12);
     const first = [`${P}${R}${S}`, `${P}${S}${R}`, `${S}${P}${R}`, `${R}${P}${S}`];
     const second = [`${R}${Q}${S}`, `${Q}${R}${S}`, `${S}${Q}${R}`, `${R}${S}${Q}`];
     const say = (u: string) => `△${P}${Q}${R} ~ △${u}`;
@@ -2879,7 +2883,7 @@ const geometricMean = rotate(
     );
   },
   (i) => {
-    const [a, b] = at(
+    const [a0, b] = at(
       [
         [4, 6],
         [3, 10],
@@ -2896,6 +2900,7 @@ const geometricMean = rotate(
       ],
       i,
     );
+    const a = a0 + 12 * Math.floor(i / 12);
     return q(
       `The positive geometric mean of ${a} and ${b} is √N. Find N. Then give the geometric mean as a decimal.`,
       [
@@ -2907,7 +2912,8 @@ const geometricMean = rotate(
   },
   (i) => {
     const [A, B, C, D] = at(altitudeNames, i + 2);
-    const [k, m, n] = at(meanData, i + 5);
+    const [k0, m, n] = at(meanData, i + 5);
+    const k = k0 + 3 * Math.floor(i / 12);
     const [near, far] = i % 2 ? [n, m] : [m, n];
     const [ad, db] = [k * near * near, k * far * far];
     return q(
@@ -2953,11 +2959,19 @@ const geometricMean = rotate(
 export const b45: SkillQuestions[] = [
   {
     id: "math.us-hs.skill.apply-properties-of-rhombi-and-squares-to-find-angle-measure",
-    make: rhombiAndSquares,
+    make: rotate(...only(rhombiAndSquares, 5, 0, 2, 4)),
+  },
+  {
+    id: "math.us-hs.skill.use-square-properties-to-find-side-lengths-diagonals-and-angles",
+    make: rotate(...only(rhombiAndSquares, 5, 1, 3)),
   },
   {
     id: "math.us-hs.skill.classify-quadrilaterals-and-prove-that-a-quadrilateral-is-a",
-    make: classifyAndProve,
+    make: rotate(...only(classifyAndProve, 4, 1, 2, 3)),
+  },
+  {
+    id: "math.us-hs.skill.classify-a-parallelogram-from-coordinates-as-a-rectangle-rhombus-or-square",
+    make: rotate(...only(classifyAndProve, 4, 0)),
   },
   { id: "math.us-hs.skill.apply-kite-properties-and-solve-perimeterarea-problems", make: kites },
   {
@@ -2978,7 +2992,11 @@ export const b45: SkillQuestions[] = [
   },
   {
     id: "math.us-hs.skill.find-unknown-side-lengths-in-similar-polygons-using-proporti",
-    make: similarLengths,
+    make: rotate(...only(similarLengths, 6, 0, 2, 4, 5)),
+  },
+  {
+    id: "math.us-hs.skill.decide-whether-two-polygons-are-similar",
+    make: rotate(...only(similarLengths, 6, 1, 3)),
   },
   {
     id: "math.us-hs.skill.identify-pairs-of-congruent-angles-and-write-proportions-for",
@@ -2998,19 +3016,27 @@ export const b45: SkillQuestions[] = [
   },
   {
     id: "math.us-hs.skill.apply-the-triangle-proportionality-theorem-to-find-unknown-l",
-    make: proportionality,
+    make: rotate(...only(proportionality, 5, 0, 2), ...only(midsegments, 5, 1)),
+  },
+  {
+    id: "math.us-hs.skill.use-the-converse-of-the-triangle-proportionality-theorem",
+    make: rotate(...only(proportionality, 5, 1, 3, 4)),
   },
   {
     id: "math.us-hs.skill.find-lengths-using-midsegments-and-apply-triangle-proportion",
-    make: midsegments,
+    make: rotate(...only(midsegments, 5, 0, 2, 3)),
+  },
+  {
+    id: "math.us-hs.skill.prove-the-triangle-midsegment-theorem-and-its-results",
+    make: rotate(...only(midsegments, 5, 4)),
   },
   {
     id: "math.us-hs.skill.apply-the-triangle-angle-bisector-theorem-and-relate-special",
-    make: angleBisectors,
+    make: rotate(...only(angleBisectors, 5, 0, 2, 3, 4)),
   },
   {
     id: "math.us-hs.skill.find-unknown-side-lengths-and-altitudes-in-similar-triangles",
-    make: similarParts,
+    make: rotate(...only(similarParts, 5, 0, 1, 2, 3, 4), ...only(angleBisectors, 5, 1)),
   },
   {
     id: "math.us-hs.skill.write-proofs-involving-similar-triangle-theorems-and-special",
@@ -3018,6 +3044,10 @@ export const b45: SkillQuestions[] = [
   },
   {
     id: "math.us-hs.skill.find-the-geometric-mean-between-two-numbers-and-write-simila",
-    make: geometricMean,
+    make: rotate(...only(geometricMean, 5, 0, 2, 4)),
+  },
+  {
+    id: "math.us-hs.skill.write-similarity-statements-for-the-altitude-to-the-hypotenuse",
+    make: rotate(...only(geometricMean, 5, 1, 3)),
   },
 ];

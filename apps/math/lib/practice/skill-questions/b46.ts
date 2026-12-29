@@ -10,6 +10,9 @@ const rotate =
   (...cases: ((i: number) => Question)[]) =>
   (seed: number) =>
     cases[seed % cases.length](Math.floor(seed / cases.length));
+/** Some cases of a question set that has n cases. They keep the order 0, 1, 2 for i. */
+const only = (make: (seed: number) => Question, n: number, ...cases: number[]) =>
+  cases.map((c) => (i: number) => make(n * i + c));
 /** Repeatable whole numbers for form i. The salt separates the cases. Draws again until ok. */
 const draw = <T>(i: number, salt: number, make: (r: Range) => T, ok: (v: T) => boolean): T => {
   let state = (Math.imul(i + 1, 2654435761) ^ Math.imul(salt, 1597334677)) >>> 0;
@@ -370,12 +373,17 @@ const spaceMidpoint = rotate(
         [r(-9, 9), r(-9, 9), r(-9, 9)],
       ],
       ([A, B]) =>
-        A.every((v, j) => v !== B[j] && v !== -B[j]) && A.some((v, j) => (v + B[j]) % 2 !== 0),
+        A.every((v, j) => v !== B[j] && v !== -B[j]) &&
+        A.some((v, j) => (v + B[j]) % 2 !== 0) &&
+        clear(1, Math.hypot(...A.map((v, j) => v - B[j]))),
     );
     return q(
-      `Find the midpoint M of the segment from A${point(A)} to B${point(B)}.`,
-      AXES.map((n, j): Field => [`${n}-coordinate of M`, (A[j] + B[j]) / 2]),
-      "Use the two x-coordinates for the first answer. Find their average. Do the same for y and for z.",
+      `A segment goes from A${point(A)} to B${point(B)}. Find its midpoint M and its length.`,
+      [
+        ...AXES.map((n, j): Field => [`${n}-coordinate of M`, (A[j] + B[j]) / 2]),
+        [`Length of AB, ${TENTH}`, round(Math.hypot(...A.map((v, j) => v - B[j])), 1)],
+      ],
+      "Find the average of the two x-coordinates. Do the same for y and for z. For the length, use the Distance Formula in space.",
     );
   },
   (i) => {
@@ -923,7 +931,10 @@ const trigArea = rotate(
       69,
       (r) => {
         const angles = i % 4 === 0 ? [60, 30] : i % 4 === 1 ? [45, 30] : [r(38, 66), r(16, 40)];
-        return [...angles, r(12, 85), eye ? r(14, 18) / 10 : 0];
+        // The two special pairs of angles need different distances.
+        const low = i % 4 < 2 ? 12 + i : 12;
+        const gap = r(low, i % 4 < 2 ? low + 3 : 85);
+        return [...angles, gap, eye ? r(14, 18) / 10 : 0];
       },
       ([near, far, gap]) => {
         const d = (gap * tan(far)) / (tan(near) - tan(far));
@@ -2172,12 +2183,7 @@ const inscribedTheorems = rotate(
 
 const tangentProblems = rotate(
   (i) => {
-    const t = draw(
-      i,
-      161,
-      (r) => r(62, 168),
-      (v) => v !== 90,
-    );
+    const t = 62 + ((i * 37 + 5) % 107);
     const direct = i % 2 === 0;
     return q(
       `O is the center of a circle. PA and PB are tangent to the circle at A and B. ${direct ? `Angle AOB measures ${t}°` : `Angle APB measures ${180 - t}°`}. Find these angles.`,
@@ -2242,12 +2248,7 @@ const tangentProblems = rotate(
   },
   (i) => {
     if (i % 2) {
-      const f = draw(
-        i,
-        168,
-        (r) => r(12, 78),
-        (v) => v !== 45 && v !== 30,
-      );
+      const f = 12 + ((i * 23) % 67);
       return q(
         `PT is tangent to circle O at T. Line PO crosses the circle first at Q. Angle TPO measures ${f}°. Find angle OTP, angle TOP and the measure of minor arc TQ.`,
         [
@@ -2262,7 +2263,7 @@ const tangentProblems = rotate(
       i,
       166,
       (r) => {
-        const [a, b, c] = at(TRIPLES, r(0, TRIPLES.length - 1));
+        const [a, b, c] = at(TRIPLES, i / 2);
         return r(0, 1) ? [a, b, c] : [b, a, c];
       },
       () => true,
@@ -2303,7 +2304,7 @@ const nearTriple = (i: number, salt: number, pass: boolean) =>
     i,
     salt,
     (r) => {
-      const [a, b, c] = at(TRIPLES, r(0, TRIPLES.length - 1));
+      const [a, b, c] = at(TRIPLES, i + salt);
       const [p, s] = r(0, 1) ? [a, b] : [b, a];
       return [p, s, pass ? c : c + at([-1, 1], r(0, 1))];
     },
@@ -2337,7 +2338,7 @@ const commonTangents = rotate(
     );
   },
   (i) => {
-    const [R, r] = twoRadii(i, 173);
+    const [R, r] = twoRadii(i, 176);
     const u = at(UNITS, i + 2);
     return q(
       `Two circles have radii of ${R} ${u} and ${r} ${u}. The distance d between their centers can change. Find the values of d for each number of common tangents.`,
@@ -2397,7 +2398,11 @@ export const b46: SkillQuestions[] = [
   skill("graph-a-rectangular-solid-and-find-the-distance-between-two", spaceDistance),
   skill("apply-special-right-triangle-ratios-to-solve-real-world-prob", specialContext),
   skill("solve-problems-involving-angles-of-elevation-and-depression", elevation),
-  skill("use-trigonometry-to-find-areas-of-triangles-and-solve-indire", trigArea),
+  skill(
+    "use-trigonometry-to-find-areas-of-triangles-and-solve-indire",
+    rotate(...only(trigArea, 5, 0, 1, 3, 4)),
+  ),
+  skill("find-a-height-from-two-angles-of-elevation", rotate(...only(trigArea, 5, 2))),
   skill("apply-the-law-of-sines-to-find-missing-sides-and-angles-in-o", lawOfSines),
   skill("determine-whether-a-triangle-has-no-solution-one-solution-or", ambiguous),
   skill("determine-whether-to-use-law-of-sines-or-law-of-cosines-and", selectLaw),
@@ -2407,6 +2412,17 @@ export const b46: SkillQuestions[] = [
   skill("use-relationships-among-arcs-chords-and-central-angles-apply", chordsAndArcs),
   skill("find-the-measure-of-inscribed-angles-and-their-intercepted-a", inscribedAngles),
   skill("prove-theorems-about-inscribed-angles-and-apply-properties-o", inscribedTheorems),
-  skill("find-angle-measures-involving-tangents-find-perimeters-of-po", tangentProblems),
-  skill("identify-the-number-of-common-tangents-to-pairs-of-circles-d", commonTangents),
+  skill(
+    "find-angle-measures-involving-tangents-find-perimeters-of-po",
+    rotate(...only(tangentProblems, 5, 1, 2, 3)),
+  ),
+  skill(
+    "use-the-right-angle-between-a-tangent-and-a-radius",
+    rotate(...only(tangentProblems, 5, 0, 4)),
+  ),
+  skill(
+    "identify-the-number-of-common-tangents-to-pairs-of-circles-d",
+    rotate(...only(commonTangents, 5, 0, 2, 4)),
+  ),
+  skill("test-if-a-segment-is-tangent-to-a-circle", rotate(...only(commonTangents, 5, 1, 3))),
 ];

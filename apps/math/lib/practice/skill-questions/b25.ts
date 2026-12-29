@@ -608,8 +608,10 @@ const allForms = rotate(
         ? `${part(a, "x")} = ${part(-b, "y")}${then(ratio(c, d))}`
         : `${part(-b, "y")}${then(part(-a, "x"))}${then(constant.startsWith("−") ? constant.slice(1) : `−${constant}`)} = 0`;
     return q(
-      `Write ${text} in the form Ax + By = C. ${STANDARD}`,
+      `Write ${text} in the form y = mx + b. Then write it in the form Ax + By = C. ${STANDARD} ${FRACTION}`,
       [
+        ["m", -a / b],
+        ["b", c / b],
         ["A", a],
         ["B", b],
         ["C", c],
@@ -1480,12 +1482,9 @@ const createContexts = rotate(
       return { type, text: `${x} and ${ys[type]}` };
     });
     return q(
-      `Five students suggest situations for scatter plots. ${chosen.map((c, k) => `(${k + 1}) ${c.text[0].toUpperCase()}${c.text.slice(1)}.`).join(" ")} Decide which correlation each situation usually has. Count the situations of each type.`,
-      TYPES.map((type, k): Field => [
-        `Number of situations with ${type.toLowerCase()}`,
-        chosen.filter((c) => c.type === k).length,
-      ]),
-      "For each situation, imagine that the first quantity becomes greater. Write positive, negative or none next to it. Then count.",
+      `Five students suggest situations for scatter plots. ${chosen.map((c, k) => `(${k + 1}) ${c.text[0].toUpperCase()}${c.text.slice(1)}.`).join(" ")} Decide which correlation each situation usually has. Select the type for each situation.`,
+      chosen.map((c, k): Field => [`Situation ${k + 1}`, TYPES[c.type], TYPES]),
+      "For each situation, imagine that the first quantity becomes greater. Decide if the second quantity usually becomes greater, becomes smaller or does not depend on it.",
     );
   },
 );

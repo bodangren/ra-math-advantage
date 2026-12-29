@@ -693,6 +693,9 @@ const intervals: [number, number, number, number, number][] = [
   [-1, 2, -1, -3, 4],
 ];
 
+const TURN_KINDS = ["Relative maximum", "Relative minimum", "No relative extremum"];
+const kindAt = (x: number, kind: number) =>
+  pick(`Point of the graph at x = ${num(x)}`, TURN_KINDS[kind], TURN_KINDS);
 const extrema = rotate(
   (i) => {
     const points = at(closed, i);
@@ -727,7 +730,7 @@ const extrema = rotate(
     return q(
       `From left to right, the graph of a polynomial ${word(firstIsMax)} to ${pt(turns[0])}, ${path}, and then ${word((turns.length % 2 === 0) === firstIsMax)}. The left end and the right end continue without bound.`,
       [
-        ["Number of relative maxima", maxima.length],
+        ...turns.map((p, j) => kindAt(p[0], (j % 2 === 0) === firstIsMax ? 0 : 1)),
         ["Greatest value of a relative maximum", highest(maxima)],
         ["Least value of a relative minimum", lowest(minima)],
         pick(MISSING, missing[gap], missing),
@@ -751,12 +754,13 @@ const extrema = rotate(
         .join(", ")
         .replace(/, ([^,]*)$/, " and $1");
     const wantMax = maxima.length === 1;
-    const [target] = wantMax ? maxima : minima;
     return q(
       `f is a polynomial. Its graph rises (the rate of change is positive) for ${list(true)}. Its graph falls (the rate of change is negative) for ${list(false)}. Some values are ${turns.map(([x, y]) => `f(${num(x)}) = ${num(y)}`).join(", ")}. The left end and the right end of the graph continue without bound.`,
       [
-        ["Number of relative extrema", turns.length],
-        [`x-value of the only relative ${wantMax ? "maximum" : "minimum"}`, target[0]],
+        ...bounds.map((b) => {
+          const j = turns.findIndex(([x]) => x === b);
+          return kindAt(b, j < 0 ? 2 : (j % 2 === 0) === firstIsMax ? 0 : 1);
+        }),
         [
           wantMax ? "Least value of a relative minimum" : "Greatest value of a relative maximum",
           wantMax ? lowest(minima) : highest(maxima),
@@ -2856,19 +2860,20 @@ const simplifyRadicals = rotate(
     );
     const under = r * k ** 3;
     return q(
-      `Simplify each expression. The variable ${x} is a real number. Part 1: Write ∛(${mono(under, [x, 3 * e + rest])}) as c${x}ᵐ · ∛(d${x}ⁿ). The number d is positive and as small as possible, and n is 1 or 2. Part 2: Write ∛(${pow(y, s)}) · ∛(${pow(y, t)}) as one power ${y}ᵏ for ${y} > 0. ${FRACTION_NOTE}`,
+      `Simplify each expression. The variable ${x} is a real number. Part 1: Write ∛(${mono(under, [x, 3 * e + rest])}) as c${x}ᵐ · ∛(d${x}ⁿ). The number d is positive and as small as possible, and n is 1 or 2. Part 2: Write ∛(${pow(y, s)}) · ∛(${pow(y, t)}) as ${y}ʲ · ∛(${y}ᵏ), where k is 1 or 2. The variable ${y} is also a real number.`,
       [
         ["Part 1: c", k],
         ["Part 1: m", e],
         ["Part 1: d", r],
         ["Part 1: n", rest],
-        ["Part 2: k", (s + t) / 3],
+        ["Part 2: j", Math.floor((s + t) / 3)],
+        ["Part 2: k", (s + t) % 3],
       ],
-      "Find the greatest perfect cube that is a factor of the number. Separate the power of the variable into groups of three factors. In part 2, use one radical first. Then use the index in the exponent.",
+      "Find the greatest perfect cube that is a factor of the number. Separate the power of the variable into groups of three factors. In part 2, multiply the expressions under the radicals first.",
     );
   },
   (i) => {
-    const [x, y] = letters(i + 2);
+    const [x] = letters(i + 2);
     // [number under the radical, index, exponent under the radical, number in front]
     const [n, index, e, c] = at(
       [
@@ -2910,14 +2915,12 @@ const simplifyRadicals = rotate(
       i,
     );
     const inner = mono(n, [x, e]);
-    const [m, s] = at(exponentsMN, i + 1);
     return q(
-      `Part 1: Simplify ${rootSign(index)}(${inner}). The variable ${x} can be any real number, also a negative number. Use an absolute value only if it is necessary. Part 2: Find ${rootSign(root)}${top}/${rootSign(root)}${bottom}. Part 3: Write ${rootSign(s)}(${pow(y, m)}) as ${y}ᵏ for ${y} > 0. ${FRACTION_NOTE}`,
+      `Part 1: Simplify ${rootSign(index)}(${inner}). The variable ${x} can be any real number, also a negative number. Use an absolute value only if it is necessary. Part 2: Find ${rootSign(root)}${top}/${rootSign(root)}${bottom}.`,
       [
         pick("Part 1: simplest form", options[absolute ? 2 : c < 0 ? 1 : 0], options),
         [`Part 1: value when ${x} = ${num(v)}`, absolute ? c * Math.abs(v ** out) : c * v ** out],
         ["Part 2: value", result],
-        ["Part 3: k", m / s],
       ],
       "An even root is never negative. An odd root has the same sign as the number under the radical. Test your form with a negative number.",
     );

@@ -148,7 +148,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.7.3.find-geometric-probability-from-lengths-and-areas",
+        "skill": "math.us-hs.skill.find-geometric-probability-from-areas-and-sectors",
         "question": "A rectangular board is 10 inches wide and 8 inches high. A square with sides of 4 inches is on the board. A small ball hits a random point on the board. Each point is equally likely. Find the probability that the ball hits the square. Enter a fraction.",
         "answer": "1/5",
         "answerFormat": "exactValue",
@@ -162,7 +162,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.7.3.find-geometric-probability-from-lengths-and-areas",
+        "skill": "math.us-hs.skill.find-geometric-probability-from-areas-and-sectors",
         "question": "A round target has a radius of 12 cm. A small circle with a radius of 3 cm is at its center. A dart hits a random point on the target. Each point is equally likely. Find the probability that the dart hits the target outside the small circle. Enter a fraction.",
         "answer": "15/16",
         "answerFormat": "exactValue",
@@ -207,7 +207,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.7.4.use-combinations-and-permutations-to-solve-real-world-select",
+        "skill": "math.us-hs.skill.compute-combinations-and-interpret-ncr-in-context",
         "question": "A pizza shop has 10 toppings. You choose 3 different toppings for one pizza. The order is not important. How many different groups of 3 toppings are possible?",
         "answer": 120,
         "wrong": [
@@ -298,7 +298,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.7.6.find-probability-of-a-union-using-the-addition-rule",
+        "skill": "math.us-hs.skill.find-the-probability-of-a-union-of-mutually-exclusive-events",
         "question": "Events C and D are mutually exclusive. P(C) = 0.35 and P(D) = 0.2. Find P(C or D). Enter a decimal.",
         "answer": 0.55,
         "wrong": [

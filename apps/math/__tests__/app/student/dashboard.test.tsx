@@ -316,7 +316,7 @@ describe("StudentDashboardPage", () => {
   });
 
   it("says when the daily practice is finished", async () => {
-    vi.mocked(loadDailyPractice).mockResolvedValueOnce({ today: 9, question: null });
+    vi.mocked(loadDailyPractice).mockResolvedValueOnce({ today: 9, question: null, usedUp: [] });
     const { default: DashboardPage } = await import("@/app/student/dashboard/page");
     render(await DashboardPage());
     expect(screen.getByText(/You finished the practice that is due now/)).toBeVisible();

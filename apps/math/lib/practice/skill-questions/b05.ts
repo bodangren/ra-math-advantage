@@ -1,4 +1,4 @@
-import { choice, q, round, samples, type Chart, type Field } from "../im3-questions";
+import { choice, graphInputs, q, round, samples, type Chart, type Field } from "../im3-questions";
 import type { SkillQuestions } from "./types";
 
 type Question = ReturnType<typeof q>;
@@ -1350,7 +1350,7 @@ const interceptsOfGraph = rotate(
   (i) => {
     const [r1, r2, s] = at(crossings, i);
     const f = (x: number) => s * (x - r1) * (x - r2);
-    const negative = i % 4 < 2;
+    const negative = (i + Math.floor(i / crossings.length)) % 2 === 0;
     const between = s > 0 === negative;
     const middle = (r1 + r2) / 2;
     return q(
@@ -1372,66 +1372,9 @@ const interceptsOfGraph = rotate(
     );
   },
   (i) => {
-    const [about, start, stop, each] = at(runsOut, i);
-    const [b, a] = [at([18, 60, 8, 50, 14, 40, 30], i), at([9, 6, 12, 5, 8], i)];
-    const x = i % 2 === 0;
-    const options = [start, stop, each];
-    return q(
-      `The graph is one straight segment. It shows ${about}. Read the two intercepts.`,
-      [
-        ["y-value of the y-intercept", b],
-        ["x-value of the x-intercept", a],
-        choice(
-          `Meaning of the ${x ? "x" : "y"}-intercept`,
-          x ? stop : start,
-          ...options.filter((o) => o !== (x ? stop : start)),
-        ),
-      ],
-      "Find the point on each axis. One coordinate of each point is 0. Use the words on the axes to explain the other coordinate.",
-      {
-        kind: "curve",
-        points: [
-          [0, b],
-          [a, 0],
-        ],
-        description: `A straight segment from the vertical axis to the horizontal axis. It goes through ${list([1, 2, 3].map((k) => pt([(a * k) / 4, (b * (4 - k)) / 4])))}. These points divide the segment into four equal parts.`,
-      },
-    );
-  },
-  (i) => {
-    const [about, start, zero, negative] = at(belowZero, i);
-    const [c, b] = [at([3, 5, 4, 2], i), at([10, 20, 5, 15, 30], i)];
-    const up = at([1, 0, 0, 1, 1, 0, 1], i) === 1;
-    const s = up ? 1 : -1;
-    const x = i % 2 === 1;
-    const three = [
-      start,
-      zero,
-      `The change for each ${about.endsWith("hours") ? "hour" : "minute"}`,
-    ];
-    return q(
-      `The graph is a straight line. It shows ${about}. Read the two intercepts.`,
-      [
-        ["y-value of the y-intercept", -s * b],
-        ["x-value of the x-intercept", c],
-        pick(negative, WHEN[up ? 0 : 1], WHEN),
-        pick(`Meaning of the ${x ? "x" : "y"}-intercept`, three[x ? 1 : 0], three),
-      ],
-      "The y-intercept shows the quantity at time 0. The quantity is less than zero where the graph is below the horizontal axis.",
-      {
-        kind: "curve",
-        points: [
-          [0, -s * b],
-          [2 * c, s * b],
-        ],
-        description: `A straight line. It ${up ? "rises" : "falls"} from left to right. It goes through ${pt([c / 2, (-s * b) / 2])} and ${pt([(3 * c) / 2, (s * b) / 2])}. It starts on the vertical axis.`,
-      },
-    );
-  },
-  (i) => {
     const [r1, r2, y0] = at(estimates, i);
     const f = (x: number) => (y0 * (x - r1) * (x - r2)) / (r1 * r2);
-    const positive = i % 3 !== 1;
+    const positive = (i + Math.floor(i / estimates.length)) % 2 === 0;
     const between = y0 > 0 === positive;
     return q(
       "The diagram shows part of the graph of f. The curve continues in the same way at both ends. Estimate each intercept to the nearest whole number.",
@@ -1471,6 +1414,69 @@ const interceptsOfGraph = rotate(
       ],
       "Read the point on the vertical axis first. Then find the two points on the horizontal axis. The function is negative where the graph is below this axis.",
       joined(points),
+    );
+  },
+);
+
+const explainIntercepts = rotate(
+  (i) => {
+    const [about, start, stop, each] = at(runsOut, i);
+    const [b, a] = [at([18, 60, 8, 50, 14, 40, 30], i), at([9, 6, 12, 5, 8], i)];
+    const options = at(
+      [
+        [start, stop, each],
+        [stop, each, start],
+        [each, start, stop],
+      ],
+      i,
+    );
+    return q(
+      `The graph is one straight segment. It shows ${about}. Read the two intercepts. Then explain them.`,
+      [
+        ["y-value of the y-intercept", b],
+        ["x-value of the x-intercept", a],
+        pick("Meaning of the y-intercept", start, options),
+        pick("Meaning of the x-intercept", stop, options),
+      ],
+      "Find the point on each axis. One coordinate of each point is 0. Use the words on the axes to explain the other coordinate.",
+      {
+        kind: "curve",
+        points: [
+          [0, b],
+          [a, 0],
+        ],
+        description: `A straight segment from the vertical axis to the horizontal axis. It goes through ${list([1, 2, 3].map((k) => pt([(a * k) / 4, (b * (4 - k)) / 4])))}. These points divide the segment into four equal parts.`,
+      },
+    );
+  },
+  (i) => {
+    const [about, start, zero, negative] = at(belowZero, i);
+    const [c, b] = [at([3, 5, 4, 2], i), at([10, 20, 5, 15, 30], i)];
+    const up = at([1, 0, 0, 1, 1, 0, 1], i) === 1;
+    const s = up ? 1 : -1;
+    const three = [
+      start,
+      zero,
+      `The change for each ${about.endsWith("hours") ? "hour" : "minute"}`,
+    ];
+    return q(
+      `The graph is a straight line. It shows ${about}. Read the two intercepts. Then explain them.`,
+      [
+        ["y-value of the y-intercept", -s * b],
+        ["x-value of the x-intercept", c],
+        pick(negative, WHEN[up ? 0 : 1], WHEN),
+        pick("Meaning of the y-intercept", start, three),
+        pick("Meaning of the x-intercept", zero, three),
+      ],
+      "The y-intercept shows the quantity at time 0. The quantity is less than zero where the graph is below the horizontal axis.",
+      {
+        kind: "curve",
+        points: [
+          [0, -s * b],
+          [2 * c, s * b],
+        ],
+        description: `A straight line. It ${up ? "rises" : "falls"} from left to right. It goes through ${pt([c / 2, (-s * b) / 2])} and ${pt([(3 * c) / 2, (s * b) / 2])}. It starts on the vertical axis.`,
+      },
     );
   },
 );
@@ -1633,7 +1639,7 @@ const endBehavior = rotate(
 // ---------- 39: line symmetry, increasing and decreasing ----------
 
 const noLine = "There is no vertical line of symmetry";
-const symmetryAndIntervals = rotate(
+const intervalsOfChange = rotate(
   (i) => {
     const [h, d1, d2] = [at([1, -1, 2, 3, -2], i), at([2, 1, 3, 2], i), at([4, 5, 4], i)];
     const [y0, y1, y2] = at(
@@ -1648,7 +1654,8 @@ const symmetryAndIntervals = rotate(
       ],
       i,
     );
-    const m = y1 > y0;
+    const word = i % 2 ? "decrease" : "increase";
+    const m = y1 > y0 === (i % 2 === 0);
     const points: Point[] = [
       [h - d2, y2],
       [h - d1, y1],
@@ -1657,15 +1664,14 @@ const symmetryAndIntervals = rotate(
       [h + d2, y2],
     ];
     return q(
-      "The diagram shows the complete graph of f. Find the vertical line of symmetry. Then find the two intervals where f increases. Use x-values.",
+      `The diagram shows the complete graph of f. Find the two intervals where f ${word}s. Use x-values.`,
       [
-        ["Line of symmetry: x =", h],
-        ["Left interval of increase: smaller x", m ? h - d2 : h - d1],
-        ["Left interval of increase: larger x", m ? h - d1 : h],
-        ["Right interval of increase: smaller x", m ? h : h + d1],
-        ["Right interval of increase: larger x", m ? h + d1 : h + d2],
+        [`Left interval of ${word}: smaller x`, m ? h - d2 : h - d1],
+        [`Left interval of ${word}: larger x`, m ? h - d1 : h],
+        [`Right interval of ${word}: smaller x`, m ? h : h + d1],
+        [`Right interval of ${word}: larger x`, m ? h + d1 : h + d2],
       ],
-      "A fold along the line of symmetry puts the left half on the right half. A function increases where its graph goes up from left to right.",
+      "Read the graph from left to right. A function increases where its graph goes up. It decreases where its graph goes down.",
       joined(points),
     );
   },
@@ -1683,77 +1689,46 @@ const symmetryAndIntervals = rotate(
     ];
     const falls = level > low ? [h + w, last] : [h - w - d, h - w];
     return q(
-      "The diagram shows the complete graph of f. Test it for a vertical line of symmetry. Then find the intervals. Use x-values.",
+      "The diagram shows the complete graph of f. Find the interval where f is constant and the interval where f decreases. Use x-values.",
       [
-        pick("Line of symmetry", same ? `x = ${num(h)}` : noLine, [
-          ...near3(h, 1, i).map((x) => `x = ${x}`),
-          noLine,
-        ]),
         ["f is constant: smaller x", h - w],
         ["f is constant: larger x", h + w],
         ["f decreases: smaller x", falls[0]],
         ["f decreases: larger x", falls[1]],
       ],
-      "For the symmetry test, compare the two sides of the level part. Each point must have a partner at the same height and the same distance from the line.",
+      "Read the graph from left to right. A level part shows that f is constant. A part that goes down shows that f decreases.",
       joined(points),
-    );
-  },
-  (i) => {
-    const [h, a, b] = [
-      at([3, -2, 5, 0, -4], i),
-      at([2, 1, 4, 3], i),
-      at([8, -3, 12, 5, -6, 1, 10], i),
-    ];
-    const [near1, far] = [at([0, 1, 2], i), at([4, 6, 5, 7], i)];
-    const right = i % 2 === 0;
-    const side = right ? 1 : -1;
-    const kind = at([0, 1, 2, 1, 0, 2, 0], i);
-    const BEHAVIOR = ["f increases", "f decreases", "f is constant"];
-    const given = [h + side * near1, h + side * far].sort((x, y) => x - y);
-    const other = [h - side * near1, h - side * far].sort((x, y) => x - y);
-    return q(
-      `The graph of f has the line of symmetry x = ${num(h)}. The point ${pt([h - side * a, b])} is on the graph. ${BEHAVIOR[kind]} for ${num(given[0])} < x < ${num(given[1])}.`.replace(
-        "graph. f",
-        "graph. The function f",
-      ),
-      [
-        [`x-value of the partner point of ${pt([h - side * a, b])}`, h + side * a],
-        ["y-value of the partner point", b],
-        [`Matching interval on the ${right ? "left" : "right"} side: smaller x`, other[0]],
-        [`Matching interval on the ${right ? "left" : "right"} side: larger x`, other[1]],
-        pick("Behavior on the matching interval", BEHAVIOR[kind === 2 ? 2 : 1 - kind], BEHAVIOR),
-      ],
-      "Partner points have the same height and the same distance from the line. When you read from left to right, the two sides have opposite directions.",
     );
   },
   (i) => {
     const h = at([1, -2, 0, 2, -1], i);
     const s = i % 4 < 2 ? 1 : -1;
-    if (i % 2 === 0) {
-      const k = at([-3, 4, 1], i);
-      const f = (x: number) => k + s * (x - h) ** 2;
-      const SIDES = [
-        "Only to the left of the line of symmetry",
-        "Only to the right of the line of symmetry",
-        "On the two sides of the line of symmetry",
-      ];
-      return q(
-        "The diagram shows part of the graph of f. Both ends continue in the same way. Find the line of symmetry. Then find where f increases.",
-        [
-          ["Line of symmetry: x =", h],
-          pick("Where does f increase?", SIDES[s > 0 ? 1 : 0], SIDES),
-          [`Another x-value where the height is the same as at x = ${num(h + 5)}`, h - 5],
-        ],
-        "The line of symmetry goes through the turn of the curve. Then read the curve from left to right.",
-        smooth(
-          f,
-          h - 3,
-          h + 3,
-          [-3, -2, -1, 1, 2, 3].map((u) => h + u),
-        ),
-      );
-    }
-    const d = at([1, 2, 1], i);
+    const f = (x: number) => at([-3, 4, 1], i) + s * (x - h) ** 2;
+    const word = i % 2 ? "decreases" : "increases";
+    const right = s > 0 === (i % 2 === 0);
+    return q(
+      `The diagram shows part of the graph of f. Both ends continue in the same way. Find the x-value where the behavior changes. Then find where f ${word}.`,
+      [
+        ["x-value h where the behavior changes", h],
+        pick(`Where does f ${word.slice(0, -1)}?`, right ? "For x > h" : "For x < h", [
+          "For x < h",
+          "For x > h",
+          "For all x",
+        ]),
+      ],
+      "The behavior changes at the turn of the curve. Read the curve from left to right.",
+      smooth(
+        f,
+        h - 3,
+        h + 3,
+        [-3, -2, -1, 1, 2, 3].map((u) => h + u),
+      ),
+    );
+  },
+  (i) => {
+    const h = at([1, -2, 0, 2, -1], i);
+    const s = i % 4 < 2 ? 1 : -1;
+    const d = at([1, 2], i);
     const f = (x: number) =>
       ((s * (d === 1 ? 1 : 0.25)) / 1) * ((x - h) ** 3 - 3 * d * d * (x - h));
     const word = s > 0 ? "decreases" : "increases";
@@ -1775,6 +1750,92 @@ const symmetryAndIntervals = rotate(
         h + 2.2 * d,
         [-2.2, -1.5, -0.5, 0, 0.5, 1.5, 2.2].map((u) => round(h + u * d)),
       ),
+    );
+  },
+);
+
+const lineSymmetry = rotate(
+  (i) => {
+    const [h, d1, d2] = [at([1, -1, 2, 3, -2], i), at([2, 1, 3, 2], i), at([4, 5, 4], i)];
+    const [y0, y1, y2] = at(
+      [
+        [1, 5, 2],
+        [4, -1, 3],
+        [-2, 3, 0],
+        [5, 1, 6],
+        [0, 4, -3],
+        [3, -2, 5],
+        [2, 6, 3],
+      ],
+      i,
+    );
+    const side = i % 2 ? 1 : -1;
+    const points: Point[] = [
+      [h - d2, y2],
+      [h - d1, y1],
+      [h, y0],
+      [h + d1, y1],
+      [h + d2, y2],
+    ];
+    return q(
+      "The diagram shows the complete graph of f. It has one vertical line of symmetry. Find this line. Then find the partner of each given point.",
+      [
+        ["Line of symmetry: x =", h],
+        [`x-value of the partner of ${pt([h + side * d1, y1])}`, h - side * d1],
+        [`x-value of the partner of ${pt([h - side * d2, y2])}`, h + side * d2],
+      ],
+      "A fold along the line of symmetry puts the left half on the right half. Partner points have the same height and the same distance from the line.",
+      joined(points),
+    );
+  },
+  (i) => {
+    const same = at([1, 0, 0, 1, 1], i) === 1;
+    const [h, w] = [at([2, -1, 3, -2], i), at([1, 2, 1], i)];
+    const d = Math.min(at([3, 2, 4, 3, 2], i), 5 - w);
+    const [level, low] = [at([5, -2, 4, -3, 6], i), at([1, 3, -1], i)];
+    const last = same ? h + w + d : h + w + d - 1;
+    const points: Point[] = [
+      [h - w - d, low],
+      [h - w, level],
+      [h + w, level],
+      [last, same ? low : low + 1 === level ? low - 1 : low + 1],
+    ];
+    return q(
+      "The diagram shows the complete graph of f. Test it for a vertical line of symmetry. For the test, use the line in the middle of the level part. Compare the two ends of the graph.",
+      [
+        pick("Line of symmetry", same ? `x = ${num(h)}` : noLine, [
+          ...near3(h, 1, i).map((x) => `x = ${x}`),
+          noLine,
+        ]),
+        ["Line in the middle of the level part: x =", h],
+        ["Distance from this line to the left end of the graph", w + d],
+        ["Distance from this line to the right end of the graph", last - h],
+        ["Height of the graph at its left end", low],
+        ["Height of the graph at its right end", points[3][1]],
+      ],
+      "For the symmetry test, compare the two sides of the level part. Each point must have a partner at the same height and the same distance from the line.",
+      joined(points),
+    );
+  },
+  (i) => {
+    const [h, a, b] = [
+      at([3, -2, 5, 0, -4], i),
+      at([2, 1, 4, 3], i),
+      at([8, -3, 12, 5, -6, 1, 10], i),
+    ];
+    const right = i % 2 === 0;
+    const side = right ? 1 : -1;
+    const far = at([4, 6, 5, 7], i);
+    const second = b + at([3, -2, 4], i);
+    return q(
+      `The graph of f has the line of symmetry x = ${num(h)}. The points A${pt([h - side * a, b])} and B${pt([h + side * far, second])} are on the graph. Find the partner point of each point on the other side of the line.`,
+      [
+        ["Partner of A: x-value", h + side * a],
+        ["Partner of A: y-value", b],
+        ["Partner of B: x-value", h - side * far],
+        ["Partner of B: y-value", second],
+      ],
+      "Partner points have the same height and the same distance from the line.",
     );
   },
   (i) => {
@@ -2430,7 +2491,7 @@ const standard = (a: number, b: number, c: number) => `${sum([a, "x"], [b, "y"])
 const PICTURES = ["The solid line", "The dashed line", "Neither line"];
 const HAS = ["Only an x-intercept", "Only a y-intercept", "An x-intercept and a y-intercept"];
 
-const graphLinear = rotate(
+const graphFromTable = rotate(
   (i) => {
     const [n, d] = at(
       [
@@ -2445,25 +2506,14 @@ const graphLinear = rotate(
     const b = at([1, -4, 5], i);
     const xs = [-d * at([1, 2], i), 0, d * at([1, 2, 1], i)];
     return q(
-      `You graph y = ${fractionRule(n, d, b)}. Complete the table of values for x = ${list(xs)}. The three points are on the line.`,
+      `You graph y = ${fractionRule(n, d, b)}. Complete the table of values for x = ${list(xs)}. The app plots your points below. They must be on one line.`,
       xs.map((x): Field => [`y when x = ${num(x)}`, (n * x) / d + b]),
       "Put each x-value into the equation. Multiply before you add or subtract.",
-    );
-  },
-  (i) => {
-    const [p, r] = [at([4, -3, 6, 5, -2], i), at([-5, 2, -7, 3], i)];
-    const k = at([1, 2, 1], i);
-    const s = i % 3 === 0 ? -1 : 1;
-    // The line with intercepts p and r is rx + py = pr.
-    const g = gcd(p, r);
-    const [a, b, c] = [r, p, p * r].map((v) => (s * k * v) / g);
-    return q(
-      `You graph ${standard(a, b, c)} with its intercepts. Find the two points that you plot.`,
-      [
-        ["x-value of the x-intercept", p],
-        ["y-value of the y-intercept", r],
-      ],
-      "The x-intercept is on the x-axis, so its y-value is 0. The y-intercept is on the y-axis, so its x-value is 0.",
+      graphInputs(
+        xs,
+        xs.map((x) => (n * x) / d + b),
+        "Your graph. The app plots the points that you enter.",
+      ),
     );
   },
   (i) => {
@@ -2477,27 +2527,14 @@ const graphLinear = rotate(
       `${num(b)} − y = ${linear(-m, 0)}`,
     ];
     return q(
-      `You make a table of values to graph ${at(forms, i)}. Find y for each x-value.`,
+      `You make a table of values to graph ${at(forms, i)}. Find y for each x-value. The app plots your points below. They must be on one line.`,
       [x1, 0, x2].map((x): Field => [`y when x = ${num(x)}`, m * x + b]),
       "You can first get y alone on one side. Then put each x-value into the equation.",
-    );
-  },
-  (i) => {
-    const [m, p] = [at([2, -6, 3, -4, 5], i), at([-2, 3, 1.5, -5], i)];
-    const b = -m * p;
-    const byY = i % 3 === 2;
-    const text = byY
-      ? `x = ${linear(m, p * 2, "y")}`
-      : i % 3 === 0
-        ? `y = ${b < 0 ? num(b) : b} ${m < 0 ? "−" : "+"} ${Math.abs(m)}x`
-        : `y = ${linear(m, b)}`;
-    return q(
-      `You graph ${text} with its intercepts. Find the two points that you plot. ${FRACTION}`,
-      [
-        ["x-value of the x-intercept", byY ? p * 2 : p],
-        ["y-value of the y-intercept", byY ? (-p * 2) / m : b],
-      ],
-      "Put y = 0 into the equation and solve for x. Then put x = 0 into the equation and find y.",
+      graphInputs(
+        [x1, 0, x2],
+        [x1, 0, x2].map((x) => m * x + b),
+        "Your graph. The app plots the points that you enter.",
+      ),
     );
   },
   (i) => {
@@ -2527,6 +2564,51 @@ const graphLinear = rotate(
         comparison: dashed,
         description: `The solid line goes through ${read(solid)}. The dashed line goes through ${read(dashed)}.`,
       }),
+    );
+  },
+);
+
+const graphFromIntercepts = rotate(
+  (i) => {
+    const [p, r] = [at([4, -3, 6, 5, -2], i), at([-5, 2, -7, 3], i)];
+    const k = at([1, 2, 1], i);
+    const s = i % 3 === 0 ? -1 : 1;
+    // The line with intercepts p and r is rx + py = pr.
+    const g = gcd(p, r);
+    const [a, b, c] = [r, p, p * r].map((v) => (s * k * v) / g);
+    return q(
+      `You graph ${standard(a, b, c)} with its intercepts. Find the two points that you plot. Then draw the line through them.`,
+      [
+        ["x-value of the x-intercept", p],
+        ["y-value of the y-intercept", r],
+        pick("Direction of the line from left to right", -r / p > 0 ? "It rises" : "It falls", [
+          "It rises",
+          "It falls",
+        ]),
+      ],
+      "The x-intercept is on the x-axis, so its y-value is 0. The y-intercept is on the y-axis, so its x-value is 0.",
+    );
+  },
+  (i) => {
+    const [m, p] = [at([2, -6, 3, -4, 5], i), at([-2, 3, 1.5, -5], i)];
+    const b = -m * p;
+    const byY = i % 3 === 2;
+    const text = byY
+      ? `x = ${linear(m, p * 2, "y")}`
+      : i % 3 === 0
+        ? `y = ${b < 0 ? num(b) : b} ${m < 0 ? "−" : "+"} ${Math.abs(m)}x`
+        : `y = ${linear(m, b)}`;
+    return q(
+      `You graph ${text} with its intercepts. Find the two points that you plot. Then draw the line through them. ${FRACTION}`,
+      [
+        ["x-value of the x-intercept", byY ? p * 2 : p],
+        ["y-value of the y-intercept", byY ? (-p * 2) / m : b],
+        pick("Direction of the line from left to right", m > 0 ? "It rises" : "It falls", [
+          "It rises",
+          "It falls",
+        ]),
+      ],
+      "Put y = 0 into the equation and solve for x. Then put x = 0 into the equation and find y.",
     );
   },
   (i) => {
@@ -3223,13 +3305,18 @@ export const b05: SkillQuestions[] = [
     make: interceptsOfGraph,
   },
   {
+    id: "math.us-hs.skill.explain-the-intercepts-of-a-graph-in-context",
+    make: explainIntercepts,
+  },
+  {
     id: "math.us-hs.skill.describe-left-and-right-end-behavior-from-a-function-graph",
     make: endBehavior,
   },
   {
     id: "math.us-hs.skill.identify-line-symmetry-in-the-graph-of-a-function-and-determ",
-    make: symmetryAndIntervals,
+    make: intervalsOfChange,
   },
+  { id: "math.us-hs.skill.test-a-graph-for-line-symmetry", make: lineSymmetry },
   {
     id: "math.us-hs.skill.locate-relative-maxima-and-minima-on-a-graph-and-describe-th",
     make: relativeExtrema,
@@ -3240,7 +3327,11 @@ export const b05: SkillQuestions[] = [
   },
   {
     id: "math.us-hs.skill.graph-linear-equations-by-making-a-table-of-values-and-by-fi",
-    make: graphLinear,
+    make: graphFromTable,
+  },
+  {
+    id: "math.us-hs.skill.graph-a-linear-equation-from-its-intercepts",
+    make: graphFromIntercepts,
   },
   { id: "math.us-hs.skill.calculate-the-rate-of-change-from-a-graph", make: rateFromGraph },
   { id: "math.us-hs.skill.calculate-the-rate-of-change-from-a-table", make: rateFromTable },

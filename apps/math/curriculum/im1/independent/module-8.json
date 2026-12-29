@@ -68,7 +68,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.8.2.describe-transformations-of-exponential-functions-verbally-a",
+        "skill": "math.us-hs.skill.describe-horizontal-translations-of-exponential-functions-from-equations",
         "question": "Let f(x) = 6^x and g(x) = 6^(x − 4) + 9. How does the graph of f move to make the graph of g?",
         "options": [
           "Left 4 units and up 9 units",
@@ -82,7 +82,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.8.2.describe-transformations-of-exponential-functions-verbally-a",
+        "skill": "math.us-hs.skill.describe-vertical-dilations-of-exponential-functions-from-equations",
         "question": "After x years, account A has f(x) = 150(1.02)^x dollars. Account B has g(x) = 600(1.02)^x dollars. The graph of g is a vertical stretch of the graph of f. What is the stretch factor?",
         "answer": 4,
         "wrong": [
@@ -95,7 +95,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.8.2.write-a-transformed-exponential-equation-from-a-verbal-description",
+        "skill": "math.us-hs.skill.describe-horizontal-translations-of-exponential-functions-from-equations",
         "question": "Start with f(x) = 2^x. Shift the graph left 3 units and down 5 units. Which rule describes the new graph?",
         "options": [
           "g(x) = 2^(x − 3) − 5",
@@ -162,7 +162,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.8.3.apply-the-compound-interest-formula-to-investment-and-deprec",
+        "skill": "math.us-hs.skill.write-a-compound-interest-model-from-financial-terms",
         "question": "You put $2,000 in an account. The annual interest rate is 6%, compounded quarterly (4 times each year). Which expression gives the balance after 5 years, in dollars?",
         "options": [
           "2000(1.015)^20",
@@ -342,7 +342,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.8.6.convert-between-recursive-and-explicit-formulas-for-arithmet",
+        "skill": "math.us-hs.skill.convert-a-recursive-arithmetic-formula-to-an-explicit-formula",
         "question": "A sequence has a(1) = 9 and a(n) = a(n − 1) + 6 for n ≥ 2. Write the explicit rule for a(n). Simplify it. Enter only the expression in n.",
         "answer": {
           "polynomial": "6n+3"
@@ -361,7 +361,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.8.6.convert-between-recursive-and-explicit-formulas-for-arithmet",
+        "skill": "math.us-hs.skill.convert-an-explicit-geometric-formula-to-a-recursive-formula",
         "question": "A sequence has the explicit rule a(n) = 12(0.5)^(n − 1). Which recursive rule gives the same sequence for n ≥ 2?",
         "options": [
           "a(1) = 0.5 and a(n) = 12a(n − 1)",

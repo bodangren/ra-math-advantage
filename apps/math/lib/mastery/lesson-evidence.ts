@@ -1,7 +1,9 @@
 import checkpointSkills from "../../curriculum/checkpoint-skills.json";
+import checkPartSkills from "../../curriculum/precalc/check-part-skills.json";
 import exerciseSkills from "../../curriculum/im3/exercise-skills.json";
 import credit from "../../curriculum/im3/skill-graph/im3-independent-practice-credit.json";
 import { independentLesson } from "../courses/independent";
+import { transferSkills } from "../precalc/practice/transfer-questions";
 import { currentSkillId, getSkill } from "./graph";
 import type { Result } from "./state";
 
@@ -79,6 +81,38 @@ export function lessonResults(stableActivityId: string | undefined, row: Submiss
             skillId: currentSkillId(skill),
             question: `${stableActivityId}.${id}`,
             correct,
+            at: row.submittedAt,
+          },
+        ]
+      : [],
+  );
+}
+
+const checks = new Map(transferSkills.map((check) => [`${check.nodeId}.transfer.v1`, check]));
+/** The parts of an AP check that prove another skill than the check. A part with null proves none. */
+const partSkills: Record<string, Record<string, string | null>> = checkPartSkills;
+const TANGENT_INVERSE = "math.us-hs.skill.find-an-inverse-rule-on-a-restricted-tangent-domain";
+
+/** What one attempt of an AP skill check proves: one result for each skill of its parts. */
+export function checkResults(stableActivityId: string | undefined, row: Submission): Result[] {
+  const check = checks.get(stableActivityId ?? "");
+  if (!check || !row.attemptOrdinal || row.score === undefined || !row.maxScore) return [];
+  // The check has 12 questions. Attempt 13 shows the first one again.
+  const seed = (row.attemptOrdinal - 1) % 12;
+  // Each third question of this check uses tangent.
+  const own = check.row === 921 && seed % 3 === 2 ? TANGENT_INVERSE : check.nodeId;
+  const groups = Map.groupBy(row.submissionData.parts, ({ partId }) => {
+    const skill = partSkills[check.row]?.[partId];
+    return skill === undefined ? own : skill;
+  });
+  return [...groups].flatMap(([skill, parts]) =>
+    skill
+      ? [
+          {
+            skillId: currentSkillId(skill),
+            // One check has two types of question. The names of the parts show the type.
+            question: [stableActivityId, seed, ...parts.map((part) => part.partId)].join("."),
+            correct: row.score === row.maxScore || parts.every((part) => part.isCorrect === true),
             at: row.submittedAt,
           },
         ]

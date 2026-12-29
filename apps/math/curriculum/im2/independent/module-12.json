@@ -572,7 +572,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.12.8.source-objective-2",
+        "skill": "math.us-hs.skill.write-an-exponential-function-from-equally-spaced-table-data",
         "question": "A scientist counts bacteria each hour. At 0, 1, 2 and 3 hours, the counts are 40, 120, 360 and 1,080. Write a model of the form y = a · bˣ. Use it to predict the count at 5 hours.",
         "answer": 9720,
         "wrong": [
@@ -605,7 +605,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.12.9.source-objective-1",
+        "skill": "math.us-hs.skill.source-objective-3-7",
         "question": "A club sells n cakes. Its income is R(n) = 15n dollars. Its cost is C(n) = 6n + 45 dollars. The profit is (R − C)(n). Write the profit as a simplified expression.",
         "answer": {
           "polynomial": "9n-45"

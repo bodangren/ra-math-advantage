@@ -1882,7 +1882,7 @@ const solutionCount = rotate(
   },
   (i) => {
     const kind = (i + Math.floor(i / 6)) % 3;
-    const m = at([1, -1, 2, 0, -2, 1], i);
+    const m = at([1, -1, 2, 0, -2, 3], i);
     const [b, x1] = [((i * 2) % 5) - 2, at([1, -1, 2, -2], i)];
     const n = kind === 1 ? m + (m > 0 ? -2 : 2) : m;
     // The common point and the points at x = −1 and x = 1 stay inside the picture.

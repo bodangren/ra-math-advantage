@@ -917,10 +917,10 @@ const critiqueCause = rotate(
   (i) => {
     const c = claimRow(i);
     return q(
-      `Report: ${c.report} Conclusion: “${c.claim}” Choose the critique and the fact that explain this report best. The two answers must agree.`,
+      `Report: ${c.report} Conclusion: “${c.claim}” Choose the best critique. Then choose the most reasonable explanation of the data. The two answers must agree.`,
       [
         oneOf("Best critique of the conclusion", CRITIQUES[c.kind], CRITIQUES),
-        pick("Best reason", c.fact, c.facts, i + 2),
+        pick("Most reasonable explanation", c.fact, c.facts, i + 2),
       ],
       "First ask if a change in the first quantity directly makes the second quantity change. If it does not, look for another factor or for an effect in the other direction.",
     );
@@ -1006,9 +1006,9 @@ const critiqueCause = rotate(
     const effect = [0, 15 + (i % 3), 0, -(9 + (i % 4))][i % 4];
     const ends = [start[0] - drop - effect, start[1] - drop];
     const options = [
-      `The action did not change the ${y}`,
-      `The action made the ${y} lower`,
-      `The action made the ${y} higher`,
+      `The data show no effect of the action on the ${y}`,
+      `The data suggest that the action made the ${y} lower`,
+      `The data suggest that the action made the ${y} higher`,
     ];
     return q(
       `The ${x} and the ${y} have a strong positive correlation. A person concludes: “Fewer ${x} will make the ${y} lower.” Two similar towns with the same weather test this. In town A, the shops stop these sales for one month. In town B, nothing changes. Values of the ${y}: town A, ${start[0]} before and ${ends[0]} after. Town B, ${start[1]} before and ${ends[1]} after.`,
@@ -1016,7 +1016,7 @@ const critiqueCause = rotate(
         [`Decrease in town A (${unit})`, start[0] - ends[0]],
         [`Decrease in town B (${unit})`, start[1] - ends[1]],
         oneOf(
-          "What does the comparison of the two towns suggest?",
+          "Comparison of the two towns",
           options[effect === 0 ? 0 : effect > 0 ? 1 : 2],
           options,
         ),

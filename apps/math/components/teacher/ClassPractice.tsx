@@ -6,7 +6,7 @@ export type StudentPractice = {
   lastAt: number | null;
   /** Skills with a review that is due now. */
   reviews: number;
-  /** Skills with several misses, or without a new question. */
+  /** Skills with several misses, or with evidence to give and no new question. */
   help: string[];
 };
 

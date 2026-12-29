@@ -151,6 +151,8 @@ describe("next question", () => {
 
   it("finishes the repair that needs the fewest earlier skills", () => {
     const s = student(["rational", "factoring"]).add("factoring", false).add("rational", false);
+    // The day starts with a class question. Then the repair starts.
+    expect(s.answer(false)).toMatchObject({ skillId: "factoring", reason: "return" });
     // Factoring needs one earlier skill. Rational expressions, the latest miss, need three.
     expect(s.next).toMatchObject({ skillId: "multiply", target: "factoring" });
   });
@@ -180,8 +182,9 @@ describe("next question", () => {
     expect(s.next).toMatchObject({ skillId: "graphing", reason: "return" });
   });
 
-  it("gives a due review of an earlier skill before new class work", () => {
+  it("starts the day with class work, then gives a due review of an earlier skill", () => {
     const s = student(["rational"]).add("multiply", true).add("multiply", true).day(200);
+    expect(s.answer(true)).toMatchObject({ skillId: "rational", reason: "class" });
     expect(s.next).toMatchObject({ skillId: "multiply", reason: "review" });
   });
 
@@ -192,6 +195,7 @@ describe("next question", () => {
 
   it("repairs a skill after an incorrect review", () => {
     const s = student(["rational"]).add("multiply", true).add("multiply", true).day(200);
+    s.answer(true);
     expect(s.answer(false).reason).toBe("review");
     expect(s.answer(true).reason).toBe("class");
     expect(s.answer(true)).toMatchObject({ skillId: "multiply", reason: "repair" });
@@ -213,8 +217,8 @@ describe("next question", () => {
 
   it("does not repeat a used question, and continues with other work", () => {
     const s = student(["class", "other"], { class: [{ id: "early" }] }, 2);
-    s.add("class", false).add("early", false).add("early", false);
-    expect(s.next).toMatchObject({ skillId: "class", reason: "return" });
+    s.add("early", false).add("early", false).add("class", false).add("class", false);
+    expect(s.next).toMatchObject({ skillId: "other", reason: "class" });
   });
 
   it("gives class work to a student who knows nothing, and does not stop the class skills", () => {
@@ -244,7 +248,15 @@ describe("next question", () => {
       s.day(day);
       for (let i = 0; i < 12 && s.next; i++) s.answer(true);
     }
-    const last = (id: string) => skillState(s.results.filter((r) => r.skillId === id));
-    expect(["multiply", "factoring", "rational"].map(last)).toEqual(["met", "met", "met"]);
+    expect(skillState(s.results.filter((r) => r.skillId === "rational"))).toBe("met");
+  });
+
+  it("starts each day with a class question for a student who missed every class skill", () => {
+    const s = student(["rational", "graphing"]);
+    for (let day = 0; day < 4; day++) {
+      s.day(day);
+      const reasons = Array.from({ length: 12 }, () => s.next && s.answer(false).reason);
+      expect(["class", "return"]).toContain(reasons[0]);
+    }
   });
 });

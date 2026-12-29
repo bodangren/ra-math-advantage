@@ -558,7 +558,7 @@ const notation = (a: number, h: number, k: number) => {
 };
 const combined = rotate(
   (i) => {
-    const a = at([5, -3, 1 / 2, -1, 4, -1 / 4, 2, -2, 1 / 3, -5, 3, -2 / 3], i);
+    const a = at([5, -3, 1 / 2, -6, 4, -1 / 4, 2, -2, 1 / 3, -5, 3, -2 / 3], i);
     const h = at([-2, 4, 3, -1, -5, 2, 6, -3, 1, 5, -4, 7], i);
     const k = at([-4, 1, 3, 6, -2, 5, -7, 2, -1, 8, 4, -3], i);
     const base = at(["3", "2", "4", "5", "1/2"], i);
@@ -574,7 +574,7 @@ const combined = rotate(
     );
   },
   (i) => {
-    const a = at([-3, 2, -1, 4, 1 / 2, -2, 5, -1 / 3, 1, -4, 3, -1], i);
+    const a = at([-3, 2, -1, 4, 1 / 2, -2, 5, -1 / 3, 6, -4, 3, -5], i);
     const c = at([-1, -1, 2, 1 / 2, -1, 3, 4, -1, -1, 1 / 3, 1 / 4, -1], i);
     const k = at([1, -5, 3, -2, 6, -1, 4, 2, -3, 7, -6, 5], i);
     const base = at(["2", "3", "5", "4", "6"], i);
@@ -592,7 +592,7 @@ const combined = rotate(
     );
   },
   (i) => {
-    const a = at([5, -2, 3, 1 / 2, -1, 4, -3, 2, -4, 1 / 4, 6, -5], i);
+    const a = at([5, -2, 3, 1 / 2, -6, 4, -3, 2, -4, 1 / 4, 6, -5], i);
     const h = at([-2, 3, 1, -4, 2, 5, -1, -3, 4, 6, -5, 7], i);
     const k = at([-4, 6, 2, -1, 5, -3, 7, 1, -2, 3, -6, 4], i);
     const b = at([3, 2, 5, 4, 10, 2, 3], i);
@@ -610,7 +610,7 @@ const combined = rotate(
     );
   },
   (i) => {
-    const a = at([2, -1, 1 / 2, -3, 3, -2, 1 / 3, 4, -1 / 2, 5, -4, -1], i);
+    const a = at([2, -5, 1 / 2, -3, 3, -2, 1 / 3, 4, -1 / 2, 5, -4, -6], i);
     const h = at([3, -2, -5, 1, -4, 6, 2, -1, 4, -3, 5, -6], i);
     const k = at([-5, 4, 1, -2, 7, 3, -6, 2, 9, -8, 6, -1], i);
     const x = at([4, 1, 6, 3, 2], i);
@@ -632,21 +632,16 @@ const combined = rotate(
     );
   },
   (i) => {
-    const kind = at([1, 0, 3, 2, 0, 1, 2, 3, 3, 0, 2, 1], i);
+    const kind = at([2, 3, 3, 2, 2, 3, 2, 3, 3, 2, 2, 3], i);
     const m = at([2, -1, 1, 3, 4, -2, -3, 5, -4, 6, 1, 7], i);
     const move = at([4, 5, -3, 2, -6, 3, 7, -5, 1, -2, -4, -8], i);
     const base = at(["5", "1.4", "3", "2", "6"], i);
-    const g = [
-      rule(-1, base, "x", -m + move),
-      rule(1, base, "−x", m + move),
-      rule(2, base, "x", 2 * m + move),
-      rule(1, base, "2x", m + move),
-    ][kind];
+    const g = kind === 2 ? rule(2, base, "x", 2 * m + move) : rule(1, base, "2x", m + move);
     return q(
-      `Two steps change the graph of f(x) = ${rule(1, base, "x", m)} to the graph of g(x) = ${g}. The first step is a reflection or a dilation of the complete graph of f. The second step is a vertical translation. Find the two steps.`,
+      `Two steps change the graph of f(x) = ${rule(1, base, "x", m)} to the graph of g(x) = ${g}. The first step changes the complete graph of f. The second step is a vertical translation. Find the two steps.`,
       [
         ["First step", FIRST[kind], FIRST],
-        ["Number added to the power, after the first step only", [-m, m, 2 * m, m][kind]],
+        ["Number added to the power, after the first step only", kind === 2 ? 2 * m : m],
         ["Second step: vertical translation, in units (negative for down)", move],
       ],
       "First compare the two exponential parts. Then do this step for the complete rule of f, with its added number. Compare the result with g.",
@@ -798,9 +793,10 @@ const equivalents = rotate(
     const at3 = b ** (3 + n);
     const showAll = b ** (3 + n) <= 100000;
     return q(
-      `A graph has the rule g(x) = ${rule(b ** n, String(b))}. Write the rule as g(x) = ${b}^(x + n). Then describe the graph as a translation of y = ${b}^x. The number n can be negative. Use the two forms to calculate and check g(${showAll ? 3 : 1}).`,
+      `A graph has the rule g(x) = ${rule(b ** n, String(b))}. Write the rule as g(x) = ${b}^(x + n). Then describe the same graph as a dilation and as a translation of y = ${b}^x. The number n can be negative. Use the two forms to calculate and check g(${showAll ? 3 : 1}).`,
       [
         ["n", n],
+        ["Type of the dilation", scale(b ** n), SCALES],
         ["Direction of the translation", sideways(-n), MOVES],
         [`g(${showAll ? 3 : 1})`, showAll ? at3 : b ** (1 + n)],
       ],
@@ -861,10 +857,11 @@ const equivalents = rotate(
     );
     const k = at([1, -6, 4, 10, -3, 5, 7, -8, 2, -5, 12, -2], i);
     return q(
-      `The functions f(x) = ${rule(a, String(b), `x + ${n}`, k)} and g(x) = A(${b})^x${plus(k)} have the same graph. Use a property of exponents to find A. Then find the y-intercept of this graph.`,
+      `The functions f(x) = ${rule(a, String(b), `x + ${n}`, k)} and g(x) = A(${b})^x${plus(k)} have the same graph. Use a property of exponents to find A. Then find the horizontal move that gives this graph from the graph of y = ${rule(a, String(b), "x", k)}.`,
       [
         ["A", a * b ** n],
-        ["y-coordinate of the y-intercept", a * b ** n + k],
+        ["Direction of the horizontal move", sideways(-n), MOVES],
+        ["Number of units", n],
       ],
       `Write ${b}^(x + ${n}) as ${b}^x times one number. Then multiply this number by the number in front.`,
     );
@@ -896,11 +893,12 @@ const equivalents = rotate(
       "The graph of g is higher at each x",
     ];
     return q(
-      `Compare the graphs of f(x) = ${rule(1, String(b), `x + ${n}`)} and g(x) = ${C}(${b})^x. Write f(x) as a number times ${b}^x. Then compare the graphs.`,
+      `Compare the graphs of f(x) = ${rule(1, String(b), `x + ${n}`)} and g(x) = ${C}(${b})^x. Write f(x) as a number times ${b}^x. Compare the graphs. Then describe f as a translation of y = ${b}^x.`,
       [
         [`Exponent p in ${b}^(x + ${n}) = ${b}^x × ${b}^p`, n],
         [`Number that multiplies ${b}^x in f`, A],
         ["Comparison", NAMES[kind], NAMES],
+        [`Direction of the translation from y = ${b}^x to f`, sideways(-n), MOVES],
       ],
       "When you multiply powers with the same base, you add the exponents. Use this rule from right to left.",
     );
@@ -932,10 +930,10 @@ const writeRule = rotate(
   },
   (i) => {
     const c = at([3, 1 / 4, 2, 1 / 2, 5, 1 / 3, 4, 1 / 5, 6, 1 / 6, 10, 1 / 8], i);
-    const k = at([0, 0, -5, 3, 1, -2, 7, 4, -1, -6, 2, 5], i);
+    const k = at([6, -3, -5, 3, 1, -2, 7, 4, -1, -6, 2, 5], i);
     const base = at(["2", "5", "3", "6", "7"], i);
     return q(
-      `${c > 1 ? "Compress" : "Stretch"} the graph of f(x) = ${rule(1, base)} horizontally by a factor of ${frac(1 / c)}. ${k ? `Then move it ${units(k)} ${k > 0 ? "up" : "down"}. ` : "Do not move it. "}Write the new rule as g(x) = (${base})^(cx) + k. ${FRACTION}`,
+      `${c > 1 ? "Compress" : "Stretch"} the graph of f(x) = ${rule(1, base)} horizontally by a factor of ${frac(1 / c)}. Then move it ${units(k)} ${k > 0 ? "up" : "down"}. Write the new rule as g(x) = (${base})^(cx) + k. ${FRACTION}`,
       [
         ["c", c],
         ["k", k],
@@ -948,24 +946,34 @@ const writeRule = rotate(
     const base = at(["6", "2", "3", "5", "4", "1/2"], i);
     const n = at([2, 5, 3, 4, 6], i);
     const [text, a, h, k] = [
-      [`Move it ${n} units down and ${n + 1} units left.`, 1, -(n + 1), m - n],
       [
-        `Stretch it vertically by a factor of ${n}. Multiply each height by this factor.`,
+        `Stretch it vertically by a factor of ${n}. Then move it ${n} units down and ${n + 1} units left.`,
         n,
-        0,
-        n * m,
+        -(n + 1),
+        n * m - n,
       ],
-      [`Reflect it across the x-axis. Then move it ${n} units right.`, -1, n, -m],
-      [`Move it ${n} units up. Then stretch it vertically by a factor of 2.`, 2, 0, 2 * (m + n)],
+      [`Stretch it vertically by a factor of ${n}. Then move it ${n} units right.`, n, n, n * m],
+      [
+        `Compress it vertically by a factor of 1/2. Then move it ${n} units right.`,
+        1 / 2,
+        n,
+        m / 2,
+      ],
+      [
+        `Move it ${n} units left and ${n} units up. Then stretch it vertically by a factor of 2.`,
+        2,
+        -n,
+        2 * (m + n),
+      ],
     ][i % 4] as [string, number, number, number];
     return q(
-      `Start with the graph of f(x) = ${rule(1, base, "x", m)}. ${text} ${FORM(base, "x − h")}${h ? "" : " There is no horizontal translation."}`,
+      `Start with the graph of f(x) = ${rule(1, base, "x", m)}. ${text} A vertical dilation multiplies each height by its factor. ${FORM(base, "x − h")} ${FRACTION}`,
       [
         ["a", a],
         ["h", h],
         ["k", k],
       ],
-      "Do the steps in the given order. A vertical dilation or a reflection across the x-axis changes each term of the rule.",
+      "Do the steps in the given order. A vertical dilation changes each term of the rule at that time.",
     );
   },
   (i) => {
@@ -999,7 +1007,8 @@ const writeRule = rotate(
       const rules = all(b, v);
       return choice(label, rules[kind][1], ...wrong[kind].map((w) => rules[w][1]));
     };
-    const [one, two] = [i % 8, (i * 3 + 3) % 8];
+    // Part 1 is a translation. Part 2 is a dilation.
+    const [one, two] = [i % 4, 4 + ((i + Math.floor(i / 4)) % 4)];
     return q(
       `Part 1: The graph of f(x) = ${rule(1, base)} is ${all(base, n)[one][0]}. Choose the new rule. Part 2: The graph of p(x) = ${rule(1, base2)} is ${all(base2, n2)[two][0]}. Choose the new rule.`,
       [pick("Part 1: new rule", base, n, one), pick("Part 2: new rule", base2, n2, two)],
@@ -1008,12 +1017,12 @@ const writeRule = rotate(
   },
   (i) => {
     const mirror = at([1, 2, 0], i);
-    const s = at([2, 1, 5, 1 / 2, 3, 4, 1, 1 / 4, 6, 1 / 3, 7, 3], i);
+    const s = at([2, 3 / 2, 5, 1 / 2, 3, 4, 8, 1 / 4, 6, 1 / 3, 7, 3], i);
     const k = at([-3, 4, 1, 6, -2, -5, 8, 3, -1, 2, -7, 5], i);
     const base = at(["3", "2", "6", "4", "5"], i);
     const [a, c] = [mirror === 1 ? s : -s, mirror === 0 ? 1 : -1];
     return q(
-      `Start with the graph of f(x) = ${rule(1, base)}. Reflect it across ${["the x-axis", "the y-axis", "the x-axis and across the y-axis"][mirror]}. ${s === 1 ? "" : `${stretchWords(s)} `}Then move it ${units(k)} ${k > 0 ? "up" : "down"}. ${FORM(base, "cx")} ${FRACTION}`,
+      `Start with the graph of f(x) = ${rule(1, base)}. Reflect it across ${["the x-axis", "the y-axis", "the x-axis and across the y-axis"][mirror]}. ${stretchWords(s)} Then move it ${units(k)} ${k > 0 ? "up" : "down"}. ${FORM(base, "cx")} ${FRACTION}`,
       [
         ["a", a],
         ["c", c],
@@ -1537,6 +1546,21 @@ const tableTopics: [text: string, start: string][] = [
   ["The number of cells in a dish", "hour"],
   ["The number of members of a club", "month"],
 ];
+const GROWTH = [
+  "The area of some algae is y square meters",
+  "The mass of the bacteria in a dish is y milligrams",
+  "The volume of a foam is y liters",
+  "The area of a mold spot is y square centimeters",
+];
+const DECAY = [
+  "The mass of a sample is y milligrams",
+  "The pressure in a tank is y units",
+  "The medicine in a patient is y milligrams",
+  "The volume of a balloon is y liters",
+];
+/** A situation with the time x. A negative x is a time before noon. */
+const situation = (b: number, i: number, before: boolean) =>
+  `${at(b > 1 ? GROWTH : DECAY, i)} at x hours after noon. ${before ? "A negative x is a time before noon. " : ""}The amount changes by the same factor each hour.`;
 const fromTable = rotate(
   (i) => {
     const [a, b, topic] = at(
@@ -1579,10 +1603,10 @@ const fromTable = rotate(
         [3, 2, 2],
         [96, 0.25, -1],
         [8, 1.5, 1],
-        [-2, 3, 1],
+        [9, 3, 1],
         [80, 0.5, 2],
         [10, 5, 1],
-        [-5, 2, 1],
+        [15, 2, 1],
         [0.5, 6, 1],
         [27, 1 / 3, -1],
         [7, 10, -1],
@@ -1593,7 +1617,7 @@ const fromTable = rotate(
     const xs = [0, 1, 2, 3].map((j) => first + j);
     const outputs = xs.map((x) => frac(a * b ** x)).join(", ");
     return q(
-      `An exponential function has these values. x: ${xs.map(num).join(", ")}. y: ${outputs}. Write the function as y = a(b)^x. ${FRACTION}`,
+      `${situation(b, i, first < 0)} The table has these values. x: ${xs.map(num).join(", ")}. y: ${outputs}. Write the model as y = a(b)^x. ${FRACTION}`,
       [
         ["b", b],
         ["a", a],
@@ -1669,7 +1693,7 @@ const fromTable = rotate(
     const line = `y = ${step < 0 ? `${num(a)} − ${num(-step)}x` : `${num(step)}x + ${num(a)}`}`;
     const wrongStart = a * b === b || Math.abs(a * b - Math.round(a * b)) > 1e-9 ? 2 * a : a * b;
     return q(
-      `A table has these values. x: 0, 1, 2. y: ${list([0, 1, 2].map((x) => a * b ** x))}. The pattern of equal ratios continues. Choose the function that fits all the values. Then find y at x = 3. ${FRACTION}`,
+      `${situation(b, i + 1, false)} A table has these values. x: 0, 1, 2. y: ${list([0, 1, 2].map((x) => a * b ** x))}. Choose the function that fits all the values. Then find the amount at x = 3. ${FRACTION}`,
       [
         choice(
           "Function",
@@ -1694,7 +1718,7 @@ const twoPoints = (rows: [a: number, b: number, x1: number, x2: number][]) => (i
   const [a, b, x1, x2] = at(rows, i);
   const f = (x: number) => a * b ** x;
   return q(
-    `The graph of y = a(b)^x passes through (${num(x1)}, ${exactText(f(x1))}) and (${num(x2)}, ${exactText(f(x2))}). The base b is positive. Find the function. ${FRACTION}`,
+    `${situation(b, i, x1 < 0)} The graph of y passes through (${num(x1)}, ${exactText(f(x1))}) and (${num(x2)}, ${exactText(f(x2))}). Write the model y = a(b)^x with b > 0. ${FRACTION}`,
     [
       ["b", b],
       ["a", a],
@@ -1706,17 +1730,17 @@ const graphPoints: [number, number, number][] = [
   [3, 2, 1],
   [1, 3, 2],
   [4, 0.5, -1],
-  [-1, 3, 1],
+  [1, 4, 1],
   [2, 2, 2],
   [1, 0.25, -1],
   [2, 5, 1],
-  [-2, 2, 2],
+  [2, 3, 1],
   [3, 1 / 3, -1],
   [1, 2, 3],
-  [-1, 0.5, -3],
+  [1, 0.5, -3],
   [2, 0.5, -2],
   [4, 1.5, 2],
-  [-3, 3, 1],
+  [4, 2, 1],
   [2, 0.2, -1],
 ];
 const fromPoints = rotate(
@@ -1731,11 +1755,11 @@ const fromPoints = rotate(
     [0.35, 2, 2, 4],
     [5, 3, 1, 3],
     [32, 1.5, 1, 3],
-    [-2, 3, 1, 3],
+    [7, 3, 1, 3],
     [7, 2, 3, 5],
     [48, 0.25, 1, 2],
     [2, 6, 1, 3],
-    [-4, 5, 2, 3],
+    [4, 5, 2, 3],
   ]),
   twoPoints([
     [1, 0.5, -2, 1],
@@ -1749,7 +1773,7 @@ const fromPoints = rotate(
     [40, 0.5, -1, 3],
     [3, 5, 0, 3],
     [1, 4, -1, 2],
-    [-3, 2, 2, 5],
+    [9, 2, 2, 5],
     [0.5, 10, 1, 4],
     [32, 0.25, -1, 2],
     [12, 2, -2, 2],
@@ -1791,7 +1815,7 @@ const fromPoints = rotate(
     const up = b > 1;
     const edge = up ? x + 0.05 : x - 0.05;
     return q(
-      `The graph shows an exponential function y = a(b)^x with b > 0. The x-axis is its asymptote. The curve passes through grid points at x = 0 and at x = ${num(x)}. Write the function. ${FRACTION}`,
+      `${situation(b, i, true)} The graph shows y. The x-axis is its asymptote. The curve passes through grid points at x = 0 and at x = ${num(x)}. Write the model y = a(b)^x with b > 0. ${FRACTION}`,
       [
         ["a", a],
         ["b", b],

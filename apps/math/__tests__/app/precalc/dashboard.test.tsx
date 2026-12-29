@@ -83,7 +83,7 @@ it("reads no AP progress if course access fails", async () => {
 });
 
 it("opens Daily Practice for AP Precalculus", async () => {
-  query.mockResolvedValueOnce({ today: 0, question: null });
+  query.mockResolvedValueOnce({ today: 0, question: null, usedUp: [] });
   render(await Practice({ params }));
   expect(access).toHaveBeenCalledWith("student", params, "/student/precalc/practice");
   expect(screen.getByRole("heading", { name: "Daily Practice" })).toBeVisible();
@@ -268,7 +268,7 @@ it("shows pending delivery and saved scores separately from mastery and unfinish
   );
   const history = screen.getByRole("region", { name: "Saved Topic 1.1 practice" });
   expect(history).toHaveTextContent(
-    /Guided practice.*Attempt 4.*Score: 2 of 3.*Check the intervals.*Independent practice.*Score: 1 of 3/,
+    /Guided practice.*Attempt 4.*Partly correct.*Check the intervals.*Independent practice.*Partly correct/,
   );
   expect(history).toHaveTextContent("Your work is saved but not counted");
   expect(history).not.toHaveTextContent(/mastered|completed/i);
@@ -280,7 +280,7 @@ it("shows pending delivery and saved scores separately from mastery and unfinish
     [
       "Skill checks to review",
       "3.3/checks/912",
-      "Attempt 2 · 3 of 4",
+      "Attempt 2 · Partly correct",
       "Each check is evidence for your objectives",
     ],
     [

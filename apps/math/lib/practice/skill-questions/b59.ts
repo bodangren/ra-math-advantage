@@ -1621,7 +1621,7 @@ const lnEquation = rotate(
   (i) => {
     const [n, a, c] = at(
       [
-        [6, 5, 2],
+        [6, 7, 2],
         [2, 3, 4],
         [4, 7, 0.5],
         [3, 2, -1],
@@ -1649,7 +1649,7 @@ const lnEquation = rotate(
   (i) => {
     const [a, b, k, m, c] = at(
       [
-        [1, -6, 1, 0, 1],
+        [1, -5, 1, 0, 3],
         [2, 5, 3, 4, 10],
         [3, -4, 2, -1, 5],
         [1, 9, 4, 3, 7],
@@ -1676,7 +1676,7 @@ const lnEquation = rotate(
   (i) => {
     const [a, b, c, left] = at(
       [
-        [3, 2, 9, 0],
+        [2, 11, 9, 0],
         [5, 1, 4, 0],
         [2, 7, 6, 1],
         [4, 3, 5, 0],
@@ -1985,8 +1985,20 @@ const group = (part: string) => (part.includes(" ") ? `(${part})` : part);
 const over = (top: string, bottom: string, under: string, base: string) =>
   `[${group(top)}/(${bottom})] / [${group(under)}/(${base})]`;
 const NEG = "A number in the form can be negative.";
-const least = (...xs: number[]): Field => ["Least excluded value of x", Math.min(...xs)];
-const most = (...xs: number[]): Field => ["Greatest excluded value of x", Math.max(...xs)];
+/** The full set of excluded values. The wrong sets have a wrong sign or a missing value. */
+const excluded = (i: number, ...xs: number[]): Field => {
+  const text = (values: number[]) => list([...new Set(values)].sort((a, b) => a - b).map(num));
+  const right = text(xs);
+  const flip = (k: number) => xs.map((x, j) => (j === k ? -x : x));
+  const drop = (k: number) => xs.filter((_, j) => j !== k);
+  const signs = [xs.map((x) => -x), ...xs.map((_, k) => flip((k + i) % xs.length))].map(text);
+  const gaps = xs.map((_, k) => text(drop((k + i) % xs.length)));
+  const other = (options: string[], used: string[]) =>
+    options.filter((t, k) => t !== right && !used.includes(t) && options.indexOf(t) === k);
+  const near = other(signs, []).slice(0, 2);
+  const others = [...near, ...other(gaps, near)].slice(0, 3);
+  return ["All excluded values of x", right, place(i, right, others)];
+};
 
 const complexFraction = rotate(
   (i) => {
@@ -2010,13 +2022,7 @@ const complexFraction = rotate(
     );
     return q(
       `Simplify the complex fraction ${over(`x² − ${a * a}`, line(m, -m * p), quad(a, s), quad(-p, u))}. Write the result as (x + A)(x + B)/[${m}(x + C)], where A < B. Then use the original fraction to find the excluded values. ${NEG}`,
-      [
-        ["A", Math.min(-a, u)],
-        ["B", Math.max(-a, u)],
-        ["C", s],
-        least(p, -u, -a, -s),
-        most(p, -u, -a, -s),
-      ],
+      [["A", Math.min(-a, u)], ["B", Math.max(-a, u)], ["C", s], excluded(i, p, -u, -a, -s)],
       "Write the fraction as a division. Multiply by the reciprocal of the lower fraction. Factor each polynomial before you cancel.",
     );
   },
@@ -2042,12 +2048,7 @@ const complexFraction = rotate(
     const ny = sum([n, "y"]);
     return q(
       `Simplify the complex fraction ${over(`${a}x`, `x − ${ny}`, `${b}xy`, `${c === 1 ? "" : c}x² − ${c * n * n}y²`)}. Write the result as N(x + My)/y. Then find the excluded values of x when y = ${y}. ${FRACTION}`,
-      [
-        ["N", (a * c) / b],
-        ["M", n],
-        ["Least excluded value of x", -n * y],
-        ["Greatest excluded value of x", n * y],
-      ],
+      [["N", (a * c) / b], ["M", n], excluded(i, n * y, 0, -n * y)],
       "Factor the common number and the difference of squares. The three original denominators cannot be zero. The numerator of the lower fraction is one of them.",
     );
   },
@@ -2107,14 +2108,8 @@ const complexFraction = rotate(
         ? `Simplify the complex fraction ${over(quad(a, b), quad(c, d), quad(b, f), line(1, c))}. Write the result as (x + A)/[(x + B)(x + C)], where B < C. Then use the original fraction to find the excluded values. ${NEG}`
         : `Simplify the complex fraction ${over(quad(a, b), quad(c, d), quad(b, f), quad(c, d))}. Write the result as (x + A)/(x + B). Then use the original fraction to find the excluded values. ${NEG}`,
       short
-        ? [
-            ["A", a],
-            ["B", Math.min(d, f)],
-            ["C", Math.max(d, f)],
-            least(-c, -d, -b, -f),
-            most(-c, -d, -b, -f),
-          ]
-        : [["A", a], ["B", f], least(-c, -d, -b, -f), most(-c, -d, -b, -f)],
+        ? [["A", a], ["B", Math.min(d, f)], ["C", Math.max(d, f)], excluded(i, -c, -d, -b, -f)]
+        : [["A", a], ["B", f], excluded(i, -c, -d, -b, -f)],
       "Factor each trinomial first. Multiply by the reciprocal of the lower fraction. For the excluded values, use the factors before you cancel them.",
     );
   },
@@ -2139,7 +2134,7 @@ const complexFraction = rotate(
     );
     return q(
       `Simplify the complex fraction ${over(`x − ${a}`, line(m, m * c), `${a * a} − x²`, quad(c, d))}. Write the result as K(x + A)/(x + B). Then use the original fraction to find the excluded values. ${FRACTION}`,
-      [["K", -1 / m], ["A", d], ["B", a], least(-c, -d, a, -a), most(-c, -d, a, -a)],
+      [["K", -1 / m], ["A", d], ["B", a], excluded(i, -c, -d, a, -a)],
       `Factor ${a * a} − x². One of its factors is the opposite of x − ${a}. The quotient of opposite factors is −1.`,
     );
   },

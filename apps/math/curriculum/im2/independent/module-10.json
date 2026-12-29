@@ -3,7 +3,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.10.1.apply-the-product-rule-quotient-rule-and-power-rule-to-simpl",
+        "skill": "math.us-hs.skill.multiply-powers-with-the-same-base",
         "question": "Simplify (3x²y)(5x⁴y³). Write each variable one time.",
         "answer": {
           "polynomial": "15x^6y^4"
@@ -17,7 +17,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.10.1.apply-the-product-rule-quotient-rule-and-power-rule-to-simpl",
+        "skill": "math.us-hs.skill.raise-a-product-to-a-power",
         "question": "A cube has a side length of 3m²n centimeters. Its volume is (3m²n)³ cubic centimeters. Simplify the volume.",
         "answer": {
           "polynomial": "27m^6n^3"
@@ -298,7 +298,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.10.4.simplify-and-perform-operations-with-radical-expressions",
+        "skill": "math.us-hs.skill.source-objective-1",
         "question": "Simplify 7√3 + 5√3 − 2√3. Write one radical term in simplest form.",
         "answer": [
           "10√3",
@@ -325,7 +325,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.10.4.simplify-and-perform-operations-with-radical-expressions",
+        "skill": "math.us-hs.skill.source-objective-2",
         "question": "Simplify √75 − √12. Write one radical term in simplest form.",
         "answer": [
           "3√3",
@@ -353,7 +353,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.10.4.simplify-and-perform-operations-with-radical-expressions",
+        "skill": "math.us-hs.skill.source-objective-3",
         "question": "Multiply and simplify √3(√6 + 2√3).",
         "options": [
           "3√2 + 2√3",
@@ -367,7 +367,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.10.4.simplify-and-perform-operations-with-radical-expressions",
+        "skill": "math.us-hs.skill.source-objective-4",
         "question": "A rectangle has a length of √50 centimeters and a width of √8 centimeters. Find its exact perimeter in centimeters. Write one radical term in simplest form.",
         "answer": [
           "14√2",

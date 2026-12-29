@@ -237,21 +237,11 @@ const identityFacts = (v: number): [string, number, string] => {
     v,
   );
 };
-const secondPart = (seed: number): [string, Field[]] => {
-  const [equation, x, property] = identityFacts(seed);
-  return [
-    `Part 2. Find x in ${equation}. Name the property that gives x. ${FRACTION}`,
-    [["Part 2: x", x], pick("Part 2: property", property, OPERATIONS)],
-  ];
-};
-
 const numberProperties = rotate(
   (i) => {
     const [u, v, easy] = at(easyProducts, i);
     const m = at([7, 11, 13, 9, 17, 19, 21, 23, 14, 18, 27, 31, 33, 16, 22, 6, 29, 37, 24, 26], i);
-    const [text, fields] = secondPart(i * 3 + 1);
     const start = i % 2 === 0;
-    const asked = Math.floor(i / 2) % 2;
     // In some questions the groups change first. Then the step number does not show the property.
     const groupsFirst = i % 8 > 3;
     const steps = groupsFirst
@@ -260,26 +250,20 @@ const numberProperties = rotate(
         ? [`${u} × (${m} × ${v})`, `${u} × (${v} × ${m})`, `(${u} × ${v}) × ${m}`]
         : [`(${u} × ${m}) × ${v}`, `(${m} × ${u}) × ${v}`, `${m} × (${u} × ${v})`];
     return q(
-      `Part 1. Use properties to find a product in an easy way.\n${steps[0]}\nStep 1: = ${steps[1]}\nStep 2: = ${steps[2]}\n${text}`,
+      `Use properties to find a product in an easy way.\n${steps[0]}\nStep 1: = ${steps[1]}\nStep 2: = ${steps[2]}`,
       [
-        [`Part 1: value of ${u} × ${v}`, easy],
-        ["Part 1: final product", easy * m],
-        pick(
-          `Part 1: property in step ${asked + 1}`,
-          OPERATIONS[(asked === 1) === groupsFirst ? 1 : 3],
-          OPERATIONS,
-        ),
-        ...fields,
+        [`Value of ${u} × ${v}`, easy],
+        ["Final product", easy * m],
+        pick("Property in step 1", OPERATIONS[groupsFirst ? 3 : 1], OPERATIONS),
+        pick("Property in step 2", OPERATIONS[groupsFirst ? 1 : 3], OPERATIONS),
       ],
-      "In part 1, look for a change of order or a change of parentheses. In part 2, ask what number gives 0, gives 1 or changes nothing.",
+      "Look for a change of order or a change of parentheses in each step.",
     );
   },
   (i) => {
     const [u, v] = at(easySums, i);
     const m = 14 + ((i * 3) % 10);
     const other = 50 - m;
-    const [text, fields] = secondPart(i * 5 + 2);
-    const asked = Math.floor(i / 2) % 2;
     const groupsFirst = i % 8 < 4;
     const steps = groupsFirst
       ? [
@@ -293,18 +277,45 @@ const numberProperties = rotate(
           `(${u} + ${v}) + (${m} + ${other})`,
         ];
     return q(
-      `Part 1. Use properties to find a sum in an easy way.\n${steps[0]}\nStep 1: = ${steps[1]}\nStep 2: = ${steps[2]}\n${text}`,
+      `Use properties to find a sum in an easy way.\n${steps[0]}\nStep 1: = ${steps[1]}\nStep 2: = ${steps[2]}`,
       [
-        [`Part 1: value of ${u} + ${v}`, round(u + v)],
-        ["Part 1: final sum", round(u + v + 50)],
-        pick(
-          `Part 1: property in step ${asked + 1}`,
-          OPERATIONS[(asked === 1) === groupsFirst ? 0 : 2],
-          OPERATIONS,
-        ),
-        ...fields,
+        [`Value of ${u} + ${v}`, round(u + v)],
+        ["Final sum", round(u + v + 50)],
+        pick("Property in step 1", OPERATIONS[groupsFirst ? 2 : 0], OPERATIONS),
+        pick("Property in step 2", OPERATIONS[groupsFirst ? 0 : 2], OPERATIONS),
       ],
-      "In part 1, look for a change of order or a change of parentheses. In part 2, ask what number gives 0, gives 1 or changes nothing.",
+      "Look for a change of order or a change of parentheses in each step.",
+    );
+  },
+  (i) => {
+    // The student chooses the order and the groups.
+    const [d, e] = [20 * (2 + (i % 4)), 5];
+    const c = 11 + ((i * 7) % 13);
+    const [n, m] = [13 + ((i * 7) % 20), 27 + ((i * 11) % 30)];
+    const rest = 100 - n;
+    const order = i % 2 === 0;
+    return q(
+      `Change the order and the groups to find each value in an easy way.\nProduct: ${d} × ${c} × ${e}\nSum: ${n} + (${m} + ${rest})\nThen find the property for this step: ${order ? `${m} + ${rest} = ${rest} + ${m}` : `(${d} × ${e}) × ${c} = ${d} × (${e} × ${c})`}`,
+      [
+        ["Product", d * c * e],
+        ["Sum", 100 + m],
+        pick("Property for the step", OPERATIONS[order ? 0 : 3], OPERATIONS),
+      ],
+      "In the product, find two factors that give a multiple of 100. In the sum, find two numbers that give 100.",
+    );
+  },
+);
+
+const identityAndInverse = rotate(
+  (i) => {
+    const facts = [identityFacts(i), identityFacts(i * 3 + 5)];
+    return q(
+      `Find x in each equation. Name the property that gives x. ${FRACTION}\nEquation 1: ${facts[0][0]}\nEquation 2: ${facts[1][0]}`,
+      facts.flatMap(([, x, property], j): Field[] => [
+        [`Equation ${j + 1}: x`, x],
+        pick(`Equation ${j + 1}: property`, property, OPERATIONS),
+      ]),
+      "Ask what number gives 0, gives 1 or changes nothing.",
     );
   },
   (i) => {
@@ -327,25 +338,21 @@ const numberProperties = rotate(
           `${c} + 0`,
         ];
     const reasons = (sumFirst ? [2, 5, 4, 7, 6] : [3, 7, 6, 5, 4]).map((k) => OPERATIONS[k]);
+    // Step 1 changes only the groups. The other steps use an identity or an inverse.
     const asked = [
-      [0, 1, 3],
-      [0, 2, 4],
       [1, 2, 3],
-      [0, 3, 4],
       [1, 2, 4],
-    ][i % 5];
-    const [d, e] = [20 * (2 + (i % 4)), 5];
+      [1, 3, 4],
+      [2, 3, 4],
+    ][i % 4];
     return q(
-      `Part 1. Each step uses one property.\n${lines[0]}\n${lines
+      `Each step uses one property.\n${lines[0]}\n${lines
         .slice(1, 5)
         .map((l, j) => `Step ${j + 1}: = ${l}`)
-        .join(
-          "\n",
-        )}\nStep 5: = the final value\nPart 2. Change the order and the groups to find ${d} × ${c} × ${e} in an easy way.`,
+        .join("\n")}\nStep 5: = the final value`,
       [
-        ["Part 1: final value", c],
-        ...asked.map((s) => pick(`Part 1: property in step ${s + 1}`, reasons[s], OPERATIONS)),
-        ["Part 2: product", d * c * e],
+        ["Final value", c],
+        ...asked.map((s) => pick(`Property in step ${s + 1}`, reasons[s], OPERATIONS)),
       ],
       "Compare each line with the line before it. Find the one thing that changed.",
     );
@@ -2137,38 +2144,55 @@ const sales: [number, number, number][] = [
   [10, 40, 5],
   [20, 100, 0],
   [50, 150, 25],
-  [10, 30, 4],
+  [10, 60, 4],
   [20, 60, 8],
   [50, 100, 0],
 ];
 
+/** [profit for one item, fixed cost] of shop A, then of shop B. The graph shows 0 to 10 items. */
+const profits: [number, number, number, number][] = [
+  [8, 40, 10, 30],
+  [10, 60, 8, 32],
+  [25, 100, 20, 120],
+  [5, 30, 6, 48],
+  [16, 80, 12, 36],
+  [30, 150, 40, 280],
+  [5, 20, 8, 56],
+  [10, 40, 15, 105],
+  [25, 200, 20, 100],
+  [5, 40, 4, 12],
+  [20, 100, 15, 45],
+  [25, 150, 35, 280],
+  [6, 30, 9, 27],
+  [12, 60, 10, 70],
+  [50, 100, 40, 200],
+];
+
 const compareFunctions = rotate(
   (i) => {
-    const [thing, one] = at(
-      [
-        ["bicycles", "bicycle"],
-        ["lamps", "lamp"],
-        ["chairs", "chair"],
-        ["shirts", "shirt"],
-        ["phone cases", "phone case"],
-      ],
-      i,
-    );
-    const [margin, even] = [6 + ((i * 5) % 17), 20 + 5 * ((i * 3) % 7)];
-    const cost = 9 + ((i * 11) % 23);
-    const n = even + (i % 2 ? -8 : 12);
+    const thing = at(["bicycles", "lamps", "chairs", "shirts"], i);
+    const [m, fixed, margin, start] = at(profits, i);
+    const n = 9 + (i % 2);
+    const [a, b] = [m * n - fixed, margin * n - start];
     return q(
-      `A shop has a fixed cost of ${usd(margin * even)}. It also pays ${usd(cost)} to make each ${one}. It sells each ${one} for ${usd(cost + margin)}. Write the revenue R(x) and the cost C(x) for x ${thing}. Profit is revenue minus cost. The profit function is P(x) = Ax − B.`,
+      `The graph shows the profit of shop A, in dollars, for x ${thing}. The profit of shop B for x ${thing} is P(x) = ${linear(margin, -start)}, in dollars. A negative profit is a loss. Compare the two functions.`,
       [
-        ["A", margin],
-        ["B", margin * even],
-        [`Number of ${thing} at the break-even point`, even],
-        [
-          `Profit for ${n} ${thing}, in dollars. Use a negative number for a loss`,
-          margin * (n - even),
-        ],
+        ["Profit of shop A for 0 items, in dollars", -fixed],
+        ["Break-even point of shop A, in items", fixed / m],
+        ["Break-even point of shop B, in items", start / margin],
+        ["Profit of shop B for 0 items, in dollars", -start],
+        pick(
+          `Shop with more profit for ${n} items`,
+          a > b ? "Shop A" : a < b ? "Shop B" : "The profits are equal",
+          ["Shop A", "Shop B", "The profits are equal"],
+        ),
       ],
-      "Write R(x) and C(x) first. Put C(x) in parentheses when you subtract it. At the break-even point, the graph of P crosses the horizontal axis.",
+      "At the break-even point, the profit is 0 and the graph crosses the horizontal axis. For shop B, find the input that makes P(x) equal to 0.",
+      {
+        kind: "curve",
+        points: samples(0, 10, 10, (x) => m * x - fixed),
+        description: `A line for the profit of shop A. It goes from (0, ${num(-fixed)}) to (10, ${num(10 * m - fixed)}).`,
+      },
     );
   },
   (i) => {
@@ -2600,17 +2624,13 @@ const slopeInterceptModels = rotate(
   },
   (i) => {
     const s = variant(i + 2);
-    const [size, b] = [String(Math.abs(s.m)), String(s.b)];
-    const options = [s.start(b), s.start(size), s.change(b), s.change(size)];
-    const x = 4 + (i % 6);
-    const meanings = [
-      pick(`Meaning of the number ${b}`, options[0], options),
-      pick(`Meaning of the number ${size}`, options[3], options),
-    ];
+    const first = 1 + (i % 3);
+    const xs = [first, first + 2, first + 5];
+    const x = 9 + (i % 3);
     return q(
-      `The equation y = ${linear(s.m, s.b)} gives the ${s.noun}, in ${s.unit}, ${link(s.x)} x ${s.x}. Explain the numbers in the equation.`,
-      [...(i % 2 ? meanings.reverse() : meanings), [`y for x = ${x}`, s.m * x + s.b]],
-      `Find y ${link(s.x)} 0 ${s.x}. Then find the change in y for each ${s.one}.`,
+      `The table shows the ${s.noun}, in ${s.unit}, ${link(s.x)} x ${s.x}. The relationship is linear. Write the equation y = mx + b.\nx: ${xs.join(", ")}\ny: ${xs.map((v) => num(s.m * v + s.b)).join(", ")}`,
+      [["m", s.m], ["b", s.b], meaningOf(s, i), [`y for x = ${x}`, s.m * x + s.b]],
+      `Divide a change in y by the change in x. Then find the value of y for 0 ${s.x}.`,
     );
   },
   (i) => {
@@ -2831,6 +2851,10 @@ export const b22: SkillQuestions[] = [
   {
     id: id("use-the-commutative-associative-identity-and-inverse-propert"),
     make: numberProperties,
+  },
+  {
+    id: id("evaluate-expressions-with-identity-and-inverse-properties"),
+    make: identityAndInverse,
   },
   {
     id: id("write-absolute-value-expressions-that-model-real-world-dista"),

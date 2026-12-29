@@ -220,13 +220,6 @@ const square = ([x, y]: Point) => x * x + y * y;
 const size = (v: Point) => Math.sqrt(square(v));
 const segmentText = (name: string, start: Point, change: Point) =>
   `${name[0]}${point(start)} and ${name[1]}${point(move(start, change))}`;
-const linePoints = later(() =>
-  spread(
-    grid(range(-15, -4), range(2, 6), range(3, 8), range(2, 9)).filter(
-      ([, first, gap, last]) => first !== last && gap !== last,
-    ),
-  ).slice(0, 240),
-);
 const axisLengths = later(() =>
   spread(
     grid(range(1, 5), range(1, 6), range(1, 7), [0, 1, 2, 3]).filter(
@@ -237,22 +230,19 @@ const axisLengths = later(() =>
 
 const congruentFromCoordinates = rotate(
   (i) => {
-    const [s, first, gap, rest] = at(linePoints, i);
-    const last = isSame(i) ? first : rest;
-    const [a, b, c, d] = at(["STUV", "JKLM", "ABCD", "PQRS", "WXYZ"], i);
-    const xs = [s, s + first, s + first + gap, s + first + gap + last];
-    const overlap = i % 2 === 0;
-    const [n1, l1, n2, l2] = overlap
-      ? [a + c, xs[2] - xs[0], b + d, xs[3] - xs[1]]
-      : [a + b, xs[1] - xs[0], c + d, xs[3] - xs[2]];
+    const same = isSame(i);
+    const [u, v] = at(same ? equalChanges : unequalChanges, i + 7);
+    const a = at(SHIFTS, i + 30);
+    const c = at(SHIFTS, i + 65);
+    const thing = at(["trail", "pipe", "cable", "road", "fence"], i);
     return q(
-      `On a number line, ${a} is at ${num(xs[0])}, ${b} is at ${num(xs[1])}, ${c} is at ${num(xs[2])} and ${d} is at ${num(xs[3])}. Decide if segments ${n1} and ${n2} are congruent.`,
+      `On a map, a straight ${thing} goes from ${point(a)} to ${point(move(a, u))}. A second straight ${thing} goes from ${point(c)} to ${point(move(c, v))}. Compare the two segments on the map. Give the square of each length, so that you do not round.`,
       [
-        [`Length of ${n1}`, l1],
-        [`Length of ${n2}`, l2],
-        yes("Are the two segments congruent?", l1 === l2),
+        [`Square of the length of the first ${thing}`, square(u)],
+        [`Square of the length of the second ${thing}`, square(v)],
+        yes("Are the two segments congruent?", same),
       ],
-      "The length is the absolute value of the difference of the two coordinates.",
+      "Use the Distance Formula for each segment. Stop before the square root. Equal squares give equal lengths.",
     );
   },
   (i) => {
@@ -1071,7 +1061,7 @@ const angleParts = rotate(
       return q(
         `An angle has the sides ray ${v}${a} and ray ${v}${c}. A student writes these names: ${list(shown)}. Find the names that are correct for this angle.`,
         [
-          ["Number of correct names in the list", shown.filter((s) => good.includes(s)).length],
+          ...shown.map((s) => yes(`Is ${s} a correct name?`, good.includes(s))),
           ["Vertex", v, [a, v, c].sort()],
         ],
         "The vertex is the endpoint that the two rays have in common. Where must it be in a name with three letters?",
@@ -1668,6 +1658,24 @@ const figuresFromVertices = rotate(
     );
     return figure("quadrilateral", points, QUADS[4], QUADS, ((long + short) * h) / 2);
   },
+  (i) => {
+    const center = at(SHIFTS, i + 27);
+    const change: Point = i % 3 === 0 ? signed(i + 1) : i % 3 === 1 ? [2 + i, 0] : [0, 3 + i];
+    const r = size(change);
+    const diameter = i % 2 === 1;
+    const start = diameter ? move(center, [-change[0], -change[1]]) : center;
+    return q(
+      diameter
+        ? `A circle on a grid has a diameter with endpoints ${point(start)} and ${point(move(center, change))}. Each unit is 1 m. Find the circumference and the area of the circle. Give each answer to the nearest tenth. Use the π key, not 3.14.`
+        : `A circle on a grid has center ${point(center)} and goes through the point ${point(move(center, change))}. Each unit is 1 m. Find the circumference and the area of the circle. Give each answer to the nearest tenth. Use the π key, not 3.14.`,
+      [
+        ["Radius in m", r],
+        ["Circumference in m, to the nearest tenth", tenth(2 * Math.PI * r)],
+        ["Area in m², to the nearest tenth", tenth(Math.PI * r * r)],
+      ],
+      "Find the radius from the two points first. Do not mix the radius and the diameter.",
+    );
+  },
 );
 
 // ---------- 443: perimeter, circumference and area ----------
@@ -1693,50 +1701,59 @@ const labeled = [
   [13, 7, 4, 5, 5],
 ];
 
+/** Three sides of a triangle and the height to the first side. */
+const heightTriangles = [
+  [14, 13, 15, 12],
+  [21, 10, 17, 8],
+  [10, 13, 13, 12],
+  [25, 15, 20, 12],
+  [16, 10, 10, 6],
+  [28, 17, 25, 15],
+  [6, 5, 5, 4],
+  [21, 13, 20, 12],
+  [24, 13, 13, 5],
+  [9, 10, 17, 8],
+  [16, 17, 17, 15],
+  [11, 13, 20, 12],
+];
+const discs: [thing: string, size: number, unit: string][] = [
+  ["round table", 6, "ft"],
+  ["pond", 9, "m"],
+  ["coin", 13, "mm"],
+  ["pizza", 30, "cm"],
+  ["round window", 2.5, "ft"],
+  ["running wheel", 14, "cm"],
+  ["clock face", 11, "cm"],
+  ["flower bed", 3.2, "m"],
+  ["plate", 26, "cm"],
+  ["round pool", 7.5, "m"],
+  ["round carpet", 4, "m"],
+  ["button", 18, "mm"],
+];
+
 const twoDimensional = rotate(
   (i) => {
-    const [l, r, h] = at(slantTriangles, i + 5);
-    const right = i % 2 === 0;
-    const points = place(
-      right
-        ? [
-            [0, 0],
-            [l + 1, 0],
-            [0, h + 2],
-          ]
-        : [
-            [-l, 0],
-            [r, 0],
-            [0, h],
-          ],
-      i + 3,
-      at(SHIFTS, i + 7),
-    );
+    const [base, s, t, h] = at(heightTriangles, i);
     return q(
-      `A grid shows a triangle with vertices ${list(points.map((p, k) => `${"ABC"[k]}${point(p)}`))}. Each unit is 1 cm. Find the perimeter and the area.`,
+      `A diagram shows a triangle. Its sides are ${base} cm, ${s} cm and ${t} cm long. The height from the ${base} cm side to the opposite vertex is ${h} cm. Find the perimeter and the area.`,
       [
-        ["Perimeter in cm, to the nearest tenth", tenth(perimeter(points))],
-        ["Area in cm²", right ? ((l + 1) * (h + 2)) / 2 : ((l + r) * h) / 2],
+        ["Perimeter in cm", base + s + t],
+        ["Area in cm²", (base * h) / 2],
       ],
-      "Find the horizontal or vertical side first. Use the Distance Formula for each slanted side.",
+      "The perimeter uses the three sides. The area uses one side and the height to this side.",
     );
   },
   (i) => {
-    const center = at(SHIFTS, i + 27);
-    const change: Point = i % 3 === 0 ? signed(i + 1) : i % 3 === 1 ? [2 + i, 0] : [0, 3 + i];
-    const r = size(change);
+    const [thing, size, unit] = at(discs, i);
     const diameter = i % 2 === 1;
-    const start = diameter ? move(center, [-change[0], -change[1]]) : center;
+    const r = diameter ? size / 2 : size;
     return q(
-      diameter
-        ? `A circle on a grid has a diameter with endpoints ${point(start)} and ${point(move(center, change))}. Each unit is 1 m. Find the circumference and the area of the circle. Give each answer to the nearest tenth. Use the π key, not 3.14.`
-        : `A circle on a grid has center ${point(center)} and goes through the point ${point(move(center, change))}. Each unit is 1 m. Find the circumference and the area of the circle. Give each answer to the nearest tenth. Use the π key, not 3.14.`,
+      `A diagram of a ${thing} shows a circle with a ${diameter ? "diameter" : "radius"} of ${size} ${unit}. Find the circumference and the area. Give each answer to the nearest tenth. Use the π key, not 3.14.`,
       [
-        ["Radius in m", r],
-        ["Circumference in m, to the nearest tenth", tenth(2 * Math.PI * r)],
-        ["Area in m², to the nearest tenth", tenth(Math.PI * r * r)],
+        [`Circumference in ${unit}, to the nearest tenth`, tenth(2 * Math.PI * r)],
+        [`Area in ${unit}², to the nearest tenth`, tenth(Math.PI * r * r)],
       ],
-      "Find the radius from the two points first. Do not mix the radius and the diameter.",
+      "Decide first if the number is the radius or the diameter. The area uses the square of the radius.",
     );
   },
   (i) => {
@@ -2112,10 +2129,9 @@ const polyhedra = rotate(
     const items = [0, 1, 2, 3, 4].map((k) => at(collection, i * 7 + k * step));
     const good = items.filter(([, , poly]) => poly);
     return q(
-      `A box contains ${list(items.map(([name]) => name))}. Classify each solid.`,
+      `A box contains ${list(items.map(([name]) => name))}. Decide for each solid if it is a polyhedron. Then count the faces of all the polyhedra together.`,
       [
-        ["Number of polyhedra in the box", good.length],
-        ["Number of solids with a curved surface", 5 - good.length],
+        ...items.map(([name, , poly]) => yes(`Is ${name} a polyhedron?`, poly)),
         [
           "Total number of faces of all the polyhedra",
           good.reduce((sum, [, faces]) => sum + faces, 0),

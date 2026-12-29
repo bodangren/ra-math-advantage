@@ -1397,14 +1397,9 @@ const negativeBounds = rotate(
       const c = 1 + ((i * 2 + j * 3) % 8);
       return bounded(i + j * 2, s, negative ? -c : c);
     });
-    const count = (name: string) => list.filter((a) => absClass(a) === name).length;
     return q(
-      `Look at these six inequalities. (1) ${list.map((a) => absText(a)).reduce((t, a, j) => `${t}; (${j + 1}) ${a}`)}. Count the inequalities of each type.`,
-      [
-        ["Number of inequalities with no solution", count(NONE)],
-        ["Number of inequalities with all real numbers as solutions", count(ALL)],
-        ["Number of inequalities with some real numbers, but not all, as solutions", count(SOME)],
-      ],
+      `Look at these six inequalities. (1) ${list.map((a) => absText(a)).reduce((t, a, j) => `${t}; (${j + 1}) ${a}`)}. Classify the solution set of each inequality.`,
+      list.map((a, j): Field => [`Solution of (${j + 1})`, absClass(a), CLASSES]),
       "Look at the sign of each bound first. For a negative bound, decide if the inequality is false for each x or true for each x.",
     );
   },

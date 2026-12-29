@@ -1923,15 +1923,13 @@ const zerosWithMultiplicity = rotate(
     // The factor x stands directly after the number.
     const front = text.startsWith("x") ? "" : at(["", `(x² + ${e})`], i);
     const back = front ? "" : `(x² + ${e})`;
+    const names = last === 2 ? ["least", "middle", "greatest"] : ["least", "greatest"];
     return q(
-      `Find all real zeros of f(x) = ${lead(c)}${front}${text}${back}. Give the multiplicities of the least zero and of the greatest zero.`,
-      [
-        ["Number of different real zeros", used.length],
-        ["Least real zero", z[sorted[0]]],
-        ["Multiplicity of the least zero", m[sorted[0]]],
-        ["Greatest real zero", z[sorted[last]]],
-        ["Multiplicity of the greatest zero", m[sorted[last]]],
-      ],
+      `Find the ${last === 2 ? "three" : "two"} real zeros of f(x) = ${lead(c)}${front}${text}${back}. Give the multiplicity of each zero.`,
+      sorted.flatMap((j, k): Field[] => [
+        [`${names[k][0].toUpperCase()}${names[k].slice(1)} real zero`, z[j]],
+        [`Multiplicity of the ${names[k]} zero`, m[j]],
+      ]),
       `${ZERO_HINT} The factor x also gives a zero.`,
     );
   },

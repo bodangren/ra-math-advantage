@@ -1,5 +1,5 @@
 import { choice, q, round, yes, type Field } from "../im3-questions";
-import type { SkillQuestions } from "./types";
+import { later, type SkillQuestions } from "./types";
 
 type Question = ReturnType<typeof q>;
 type Pair = [number, number];
@@ -134,21 +134,30 @@ const PARABOLA_FACTORS: Pair[] = [
   [1, 8],
   [1, 1],
 ];
-/** [A, B] of the squares and [C, r, type]: Ax² + By² = C with largest intercept r. */
-const CENTRAL: [number, number, number, number][] = [
-  [9, 16, 144, 4],
-  [-9, 1, 81, 9],
-  [3, 3, 75, 5],
-  [25, 4, 100, 5],
-  [4, -25, 100, 5],
-  [1, 1, 49, 7],
-  [16, 9, 144, 4],
-  [-4, 1, 64, 8],
-  [2, 2, 72, 6],
-  [4, 1, 36, 6],
-  [9, -4, 36, 2],
-  [5, 5, 45, 3],
+/** [A, B, C] of Ax² + By² = C. */
+const CENTRAL: [number, number, number][] = [
+  [9, 16, 144],
+  [-9, 1, 81],
+  [3, 3, 75],
+  [25, 4, 100],
+  [4, -25, 100],
+  [1, 1, 49],
+  [16, 9, 144],
+  [-4, 1, 64],
+  [2, 2, 72],
+  [4, 1, 36],
+  [9, -4, 36],
+  [5, 5, 45],
 ];
+/** The points of a central conic on one axis, for the square of the coordinate on this axis. */
+const crossings = (square: number, horizontal: boolean): [string, ...string[]] => {
+  const size = Math.sqrt(Math.abs(square));
+  const pair = (n: number) =>
+    horizontal ? `${point(-n, 0)} and ${point(n, 0)}` : `${point(0, -n)} and ${point(0, n)}`;
+  const options = [pair(size), pair(size * size), "No points", "Only (0, 0)"];
+  const correct = square > 0 ? options[0] : options[2];
+  return [correct, ...options.filter((option) => option !== correct)];
+};
 const DEGENERATE: Pair[] = [
   [4, 9],
   [1, 4],
@@ -259,16 +268,19 @@ const classifyConics = rotate(
     );
   },
   (i) => {
-    const [A, B, C, r] = at(CENTRAL, i);
+    const [A, B, C] = at(CENTRAL, i);
     const type = A === B ? 0 : A * B > 0 ? 1 : 3;
     const equation = A > 0 ? sum([A, "x²"], [B, "y²"]) : sum([B, "y²"], [A, "x²"]);
     return q(
       `Classify the graph of ${equation} = ${C}. Divide to get 1 on the right side. Then find the points where the graph meets the axes.`,
       [
         ["Type of the graph", TYPES[type], TYPES],
-        ["Number of points on the x-axis", A > 0 ? 2 : 0],
-        ["Number of points on the y-axis", B > 0 ? 2 : 0],
-        ["Largest distance from the origin to one of these points", r],
+        choice("Points on the x-axis", ...crossings(C / A, true)),
+        choice("Points on the y-axis", ...crossings(C / B, false)),
+        [
+          "Distance from the origin to the nearest point of the graph",
+          Math.sqrt(Math.min(...[C / A, C / B].filter((v) => v > 0))),
+        ],
       ],
       "Compare the signs and the sizes of the two coefficients. Use y = 0 for the x-axis and x = 0 for the y-axis.",
     );
@@ -522,6 +534,64 @@ const parametrizeConics = rotate(
     );
   },
   (i) => {
+    const [a, b] = at(RADII, i + 7);
+    const [h, k] = at(CENTERS, 2 * i);
+    const useSin = i % 2 === 0;
+    const sa = i % 4 < 2 ? a : -a;
+    const sb = i % 3 === 0 ? -b : b;
+    const px = (n: number) => h + sa * (useSin ? quarterSin(n) : quarterCos(n));
+    const py = (n: number) => k + sb * (useSin ? quarterCos(n) : quarterSin(n));
+    // The target is one, two or three quarter turns after the start.
+    const n = 1 + ((i + Math.floor(i / 3)) % 3);
+    const target = [
+      [h + a, k],
+      [h, k + b],
+      [h - a, k],
+      [h, k - b],
+    ].findIndex(([x, y]) => x === px(n) && y === py(n));
+    const cross = (px(0) - h) * (py(1) - k) - (py(0) - k) * (px(1) - h);
+    const [X, Y] = conic(1, a, b, h, k);
+    return q(
+      `The equations x = ${sum([h, ""], [sa, useSin ? " sin t" : " cos t"])} and y = ${sum([k, ""], [sb, useSin ? " cos t" : " sin t"])} parametrize the ellipse ${X} + ${Y} = 1 for 0 ≤ t ≤ 2π. Find the start and the direction. Then find when the path reaches the ${POSITIONS[target]} point. Give this t as a multiple of π. For example, enter 3/4 for 3π/4.`,
+      [
+        ["x-coordinate of the start", px(0)],
+        ["y-coordinate of the start", py(0)],
+        ["Direction of the motion", TURNS[cross > 0 ? 1 : 0], TURNS],
+        [`Value of t at the ${POSITIONS[target]} point (multiple of π)`, n / 2],
+      ],
+      "Make a table for t = 0, π/2, π and 3π/2. Mark the points in this order.",
+    );
+  },
+);
+
+// ---------- new: parametrize the graph of a function and its inverse ----------
+
+/** Coefficients of y = ax² + bx + c. */
+const CURVE_RULES: [number, number, number][] = [
+  [1, 0, -3],
+  [2, 0, 1],
+  [1, 2, 0],
+  [-1, 0, 4],
+  [1, -3, 2],
+  [3, 0, -5],
+  [-2, 1, 3],
+  [1, 4, -1],
+  [2, -5, 0],
+  [-1, 6, 2],
+  [1, -1, 7],
+];
+const SUBSTITUTIONS: Pair[] = [
+  [2, 1],
+  [3, -1],
+  [-1, 2],
+  [2, -3],
+  [4, 1],
+  [-2, 5],
+  [1, 4],
+];
+
+const parametrizeFunctions = rotate(
+  (i) => {
     const p = at([2, -3, 1, -1, 4, -2, 3], i);
     const c = at([1, -4, 3, -2, 5], i);
     const right = i % 2 === 0;
@@ -551,32 +621,56 @@ const parametrizeConics = rotate(
     );
   },
   (i) => {
-    const [a, b] = at(RADII, i + 7);
-    const [h, k] = at(CENTERS, 2 * i);
-    const useSin = i % 2 === 0;
-    const sa = i % 4 < 2 ? a : -a;
-    const sb = i % 3 === 0 ? -b : b;
-    const px = (n: number) => h + sa * (useSin ? quarterSin(n) : quarterCos(n));
-    const py = (n: number) => k + sb * (useSin ? quarterCos(n) : quarterSin(n));
-    // The target is one, two or three quarter turns after the start.
-    const n = 1 + ((i + Math.floor(i / 3)) % 3);
-    const target = [
-      [h + a, k],
-      [h, k + b],
-      [h - a, k],
-      [h, k - b],
-    ].findIndex(([x, y]) => x === px(n) && y === py(n));
-    const cross = (px(0) - h) * (py(1) - k) - (py(0) - k) * (px(1) - h);
-    const [X, Y] = conic(1, a, b, h, k);
+    const [a, b, c] = at(CURVE_RULES, i);
+    const [m, k] = at(SUBSTITUTIONS, i);
+    const t = at([2, -1, 3], i);
+    const y = [a * m * m, 2 * a * m * k + b * m, a * k * k + b * k + c];
     return q(
-      `The equations x = ${sum([h, ""], [sa, useSin ? " sin t" : " cos t"])} and y = ${sum([k, ""], [sb, useSin ? " cos t" : " sin t"])} parametrize the ellipse ${X} + ${Y} = 1 for 0 ≤ t ≤ 2π. Find the start and the direction. Then find when the path reaches the ${POSITIONS[target]} point. Give this t as a multiple of π. For example, enter 3/4 for 3π/4.`,
+      `Represent the curve y = ${sum([a, "x²"], [b, "x"], [c, ""])} with a parameter t. Use x = ${sum([m, "t"], [k, ""])} for all real numbers t. Write y = At² + Bt + C. Then find the point of the curve for t = ${num(t)}.`,
       [
-        ["x-coordinate of the start", px(0)],
-        ["y-coordinate of the start", py(0)],
-        ["Direction of the motion", TURNS[cross > 0 ? 1 : 0], TURNS],
-        [`Value of t at the ${POSITIONS[target]} point (multiple of π)`, n / 2],
+        ["A", y[0]],
+        ["B", y[1]],
+        ["C", y[2]],
+        [`x-coordinate for t = ${num(t)}`, m * t + k],
+        [`y-coordinate for t = ${num(t)}`, y[0] * t * t + y[1] * t + y[2]],
       ],
-      "Make a table for t = 0, π/2, π and 3π/2. Mark the points in this order.",
+      "Substitute the expression for x in the equation of the curve. The equation must be true for each t.",
+    );
+  },
+  (i) => {
+    const cube = i % 2 === 0;
+    const c = at([2, -5, 1, 4, -3, 0, 6], i);
+    const [from, to] = cube
+      ? at(
+          [
+            [-2, 1],
+            [0, 2],
+            [-1, 3],
+            [1, 2],
+            [-3, 0],
+          ] as Pair[],
+          i,
+        )
+      : at(
+          [
+            [0, 4],
+            [1, 9],
+            [4, 16],
+            [0, 25],
+            [9, 16],
+          ] as Pair[],
+          i,
+        );
+    const f = (x: number) => (cube ? x ** 3 : Math.sqrt(x)) + c;
+    return q(
+      `Represent the curve y = ${cube ? "x³" : "√x"}${c ? ` ${c > 0 ? "+" : "−"} ${Math.abs(c)}` : ""} for ${num(from)} ≤ x ≤ ${num(to)} with x = t. Then use the same values of t to parametrize the inverse relation. Find the first point and the last point of the inverse relation as t increases.`,
+      [
+        ["First point of the inverse: x-coordinate", f(from)],
+        ["First point of the inverse: y-coordinate", from],
+        ["Last point of the inverse: x-coordinate", f(to)],
+        ["Last point of the inverse: y-coordinate", to],
+      ],
+      "The curve has the points (t, f(t)). The inverse relation has the points (f(t), t).",
     );
   },
 );
@@ -1012,7 +1106,7 @@ const unitVectors = rotate(
   },
 );
 
-// ---------- 985: vector operations ----------
+// ---------- 985: vector operations, and new: characteristics of a vector ----------
 
 const LENGTHS_AND_ANGLES: [number, number, number][] = [
   [10, 60, -2],
@@ -1030,7 +1124,7 @@ const LENGTHS_AND_ANGLES: [number, number, number][] = [
 ];
 const RELATIONS = ["The same", "Opposite", "Perpendicular"];
 
-const vectorOperations = rotate(
+const vectorCharacteristics = rotate(
   (i) => {
     const [x, y] = at(FIRST, i + 1);
     const [h, k] = at(CENTERS, i + 3);
@@ -1045,6 +1139,38 @@ const vectorOperations = rotate(
       "Subtract the start from the end. Sketch the vector to find its quadrant before you calculate the angle.",
     );
   },
+  (i) => {
+    const [m] = at(LENGTHS_AND_ANGLES, i);
+    const a = at(LENGTHS_AND_ANGLES, 5 * i + 2 + Math.floor(i / 12))[1];
+    const [x, y] = parts(m, a);
+    const thing = at(["Vector v", "A force", "The velocity of a boat", "A displacement"], i);
+    return q(
+      `${thing} has length ${m} and direction angle ${a}°. Find its components. Then find the quadrant of its direction when the tail is at the origin.`,
+      [
+        [`Horizontal component, ${HUNDREDTH}`, round(x, 2)],
+        [`Vertical component, ${HUNDREDTH}`, round(y, 2)],
+        ["Quadrant (1, 2, 3 or 4)", Math.floor(a / 90) + 1],
+      ],
+      "The cosine of the direction angle gives the horizontal component. The sine gives the vertical component.",
+    );
+  },
+  (i) => {
+    const [x, y] = at(SECOND, i + 1);
+    const [h, k] = at(CENTERS, 2 * i + 1);
+    return q(
+      `Vector w = ${vector(x, y)} has its tail at P${point(h, k)}. Find its head Q. Then find its length and its direction angle. Measure the direction angle counterclockwise from the positive x-axis. Use 0° ≤ θ < 360°.`,
+      [
+        ["x-coordinate of Q", h + x],
+        ["y-coordinate of Q", k + y],
+        [`Length of w, ${HUNDREDTH}`, round(Math.hypot(x, y), 2)],
+        [`Direction angle of w, ${TENTH} of a degree`, round(direction(x, y), 1)],
+      ],
+      "Add the components to the coordinates of the tail. The position of the tail does not change the length or the direction.",
+    );
+  },
+);
+
+const vectorOperations = rotate(
   (i) => {
     const u = at(FIRST, i + 5);
     const v = at(SECOND, i + 2);
@@ -1072,17 +1198,16 @@ const vectorOperations = rotate(
     );
   },
   (i) => {
-    const [m, a, c] = at(LENGTHS_AND_ANGLES, i);
-    const [x, y] = parts(m, a);
+    const [m, a] = at(LENGTHS_AND_ANGLES, i);
+    const c = at(LENGTHS_AND_ANGLES, 7 * i + Math.floor(i / 12))[2];
+    const name = `${c === -1 ? "−" : num(c)}v`;
     return q(
-      `Vector v has length ${m} and direction angle ${a}°. Find its components. Then find the length and the direction angle of ${c === -1 ? "−" : num(c)}v. Use 0° ≤ θ < 360°.`,
+      `Vector v has length ${m} and direction angle ${a}°. Find the length and the direction angle of ${name}. Use 0° ≤ θ < 360°.`,
       [
-        [`Horizontal component of v, ${HUNDREDTH}`, round(x, 2)],
-        [`Vertical component of v, ${HUNDREDTH}`, round(y, 2)],
-        [`Length of ${c === -1 ? "−" : num(c)}v`, Math.abs(c) * m],
-        [`Direction angle of ${c === -1 ? "−" : num(c)}v (degrees)`, c > 0 ? a : (a + 180) % 360],
+        [`Length of ${name}`, Math.abs(c) * m],
+        [`Direction angle of ${name} (degrees)`, c > 0 ? a : (a + 180) % 360],
       ],
-      "The cosine of the direction angle gives the horizontal component. The sine gives the vertical component. A negative scalar reverses the direction.",
+      "The scalar multiplies the length by its absolute value. A negative scalar reverses the direction.",
     );
   },
   (i) => {
@@ -1093,35 +1218,32 @@ const vectorOperations = rotate(
     const [x, y] = [u[0] + v[0], u[1] + v[1]];
     const thing = at(["hiker", "ship", "drone", "truck"], i);
     return q(
-      `A ${thing} moves ${words(u)}. Then the ${thing} moves ${words(v)}. Write each part as a vector. Put the tail of the second vector at the head of the first vector. East and north are the positive directions. Find the total displacement.`,
+      `A ${thing} moves ${words(u)}. Then the ${thing} moves ${words(v)}. Write each part as a vector. Put the tail of the second vector at the head of the first vector. East and north are the positive directions. Find the total displacement. Then find the vector that takes the ${thing} back to the start.`,
       [
         ["East component of the total displacement (km)", x],
         ["North component of the total displacement (km)", y],
-        [`Distance from the start in kilometers, ${HUNDREDTH}`, round(Math.hypot(x, y), 2)],
-        [
-          `Direction angle from east, counterclockwise from 0° to 360°, ${TENTH} of a degree`,
-          round(direction(x, y), 1),
-        ],
+        ["East component of the vector that goes back to the start (km)", -x + 0],
+        ["North component of the vector that goes back to the start (km)", -y + 0],
       ],
-      "Movement to the west or to the south has a negative component. Add matching components. Then find the length and the direction.",
+      "Movement to the west or to the south has a negative component. Add matching components. Multiply the sum by −1 for the way back.",
     );
   },
   (i) => {
-    const { x, y, h } = wholeVector(i + 1);
+    const { x, y } = wholeVector(i + 1);
     const c = at([-2, 3, -4, 2, -3, 5, 4], i);
     const right = i % 2 === 0;
     const s = at([1, -2, 2, -1, 3], i);
     const v: Pair = right ? [-s * y, s * x] : [s * y, s * x];
     return q(
-      `Let u = ${vector(x, y)} and v = ${vector(...v)}. Compare u with the vector w = ${num(c)}u. Then use the dot product to compare u with v.`,
+      `Let u = ${vector(x, y)} and v = ${vector(...v)}. Find the vector w = ${num(c)}u and compare its direction with u. Then use the dot product to compare u with v.`,
       [
-        ["Length of u", h],
-        ["Length of w", Math.abs(c) * h],
+        ["First component of w", c * x],
+        ["Second component of w", c * y],
         ["Direction of w compared with the direction of u", RELATIONS[c > 0 ? 0 : 1], RELATIONS],
         ["u · v", exact(x * v[0] + y * v[1])],
         yes("Is u perpendicular to v?", right),
       ],
-      "The scalar multiplies the length by its absolute value. Its sign decides the direction. Two nonzero vectors are perpendicular only when their dot product is 0.",
+      "Multiply each component by the scalar. The sign of the scalar decides the direction. Two nonzero vectors are perpendicular only when their dot product is 0.",
     );
   },
 );
@@ -1578,6 +1700,50 @@ const INVERTIBLE: Matrix[] = [
     [1, 6],
     [-1, 2],
   ],
+  [
+    [2, 3],
+    [1, 4],
+  ],
+  [
+    [-1, 3],
+    [2, 2],
+  ],
+  [
+    [5, 2],
+    [1, 1],
+  ],
+  [
+    [3, -2],
+    [4, -1],
+  ],
+  [
+    [1, -5],
+    [1, 3],
+  ],
+  [
+    [6, 4],
+    [-1, 1],
+  ],
+  [
+    [2, 5],
+    [-2, 3],
+  ],
+  [
+    [-4, 1],
+    [2, 1],
+  ],
+  [
+    [7, 3],
+    [2, 1],
+  ],
+  [
+    [4, 0],
+    [3, -2],
+  ],
+  [
+    [-3, -1],
+    [5, 2],
+  ],
 ];
 const DEPENDENCE = ["Linearly dependent", "Linearly independent"];
 const columns = (m: Matrix) =>
@@ -1588,15 +1754,7 @@ const entries = (name: string, m: Matrix, only = [0, 1, 2, 3]) =>
     m[Math.floor(k / 2)][k % 2],
   ]);
 
-const determinantInverse = rotate(
-  (i) => {
-    const A = at(INVERTIBLE, i);
-    return q(
-      `Matrix A has ${rows(A)}. Find its determinant and its inverse A⁻¹. ${ENTRY} ${FRACTION}`,
-      [["Determinant of A", det(A)], ...entries("A⁻¹", inverse(A))],
-      "Subtract the product of the other two entries from the product of the main diagonal. Use this number to find the inverse. Then check that AA⁻¹ is the identity matrix.",
-    );
-  },
+const useDeterminant = rotate(
   (i) => {
     const [a, b] = at(FIRST, i);
     const dependent = i % 2 === 0;
@@ -1654,6 +1812,31 @@ const determinantInverse = rotate(
         ["The columns of AB are", DEPENDENCE[singular ? 0 : 1], DEPENDENCE],
       ],
       "For two square matrices, the determinant of the product is the product of the determinants. Write B with its columns in the correct positions first.",
+    );
+  },
+);
+
+const findInverse = rotate(
+  (i) => {
+    const A = at(INVERTIBLE, i);
+    return q(
+      `Matrix A has ${rows(A)}. Find its determinant and its inverse A⁻¹. ${ENTRY} ${FRACTION}`,
+      [["Determinant of A", det(A)], ...entries("A⁻¹", inverse(A))],
+      "Subtract the product of the other two entries from the product of the main diagonal. Use this number to find the inverse. Then check that AA⁻¹ is the identity matrix.",
+    );
+  },
+  (i) => {
+    const A = at(INVERTIBLE, i + 5);
+    const N = inverse(A);
+    const input = at(CENTERS, i + Math.floor(i / 12) + 2);
+    const output = [
+      A[0][0] * input[0] + A[0][1] * input[1],
+      A[1][0] * input[0] + A[1][1] * input[1],
+    ];
+    return q(
+      `Matrix A has ${rows(A)}. The product of A and the column (x, y) is the column ${point(output[0], output[1])}. Find A⁻¹. Then multiply by A⁻¹ to find x and y. ${ENTRY} ${FRACTION}`,
+      [...entries("A⁻¹", N), ["x", input[0]], ["y", input[1]]],
+      "Exchange the entries on the main diagonal. Change the signs of the other two entries. Divide each entry by the determinant.",
     );
   },
   (i) => {
@@ -1743,58 +1926,15 @@ const applyTransformations = rotate(
     const A = at(INVERTIBLE, i + 3);
     const [u, w] = [at(CENTERS, i), at(CENTERS, i + 5)];
     const [U, W] = [apply(A, u), apply(A, w)];
-    const area = at([4, 7, 2.5, 6, 10], i);
     return q(
-      `A linear transformation T multiplies each input column by the matrix with ${rows(A)}. Find the images of the vectors ${vector(...u)} and ${vector(...w)}. T also changes a figure with an area of ${area} square units. Find the area of the image.`,
+      `A linear transformation T multiplies each input column by the matrix with ${rows(A)}. Find the images of the vectors ${vector(...u)} and ${vector(...w)}.`,
       [
         [`First component of T${vector(...u)}`, U[0]],
         [`Second component of T${vector(...u)}`, U[1]],
         [`First component of T${vector(...w)}`, W[0]],
         [`Second component of T${vector(...w)}`, W[1]],
-        ["Area of the image in square units", Math.abs(det(A)) * area],
       ],
-      "Use each row of the matrix for one output component. The absolute value of the determinant multiplies each area.",
-    );
-  },
-  (i) => {
-    const [name, A] = at(NAMED, i);
-    const p = at(CENTERS, i + 7);
-    const [x, y] = apply(A, p);
-    const names = NAMED.map(([n]) => n);
-    return q(
-      `Matrix A has ${rows(A)}. Use A to transform the point ${point(...p)}. Then use the images of (1, 0) and (0, 1) to name the transformation.`,
-      [
-        ["x-coordinate of the image", x],
-        ["y-coordinate of the image", y],
-        ["Name of the transformation", name, names],
-      ],
-      "Multiply A by the column of each point. Sketch the points (1, 0) and (0, 1) and their images.",
-    );
-  },
-  (i) => {
-    const A = at(INVERTIBLE, i + 7);
-    const p = at(CENTERS, i + 3);
-    const image = apply(A, p);
-    const [c, d] = at(
-      [
-        [2, 1],
-        [3, -1],
-        [-1, 2],
-        [1, 3],
-        [-2, -1],
-      ] as Pair[],
-      i,
-    );
-    const second = apply(A, [c, d]);
-    return q(
-      `T is a linear transformation. T sends ⟨1, 0⟩ to ${vector(A[0][0], A[1][0])}, and it sends ⟨0, 1⟩ to ${vector(A[0][1], A[1][1])}. Find the images of ${vector(...p)} and ${vector(c, d)}.`,
-      [
-        [`First component of T${vector(...p)}`, image[0]],
-        [`Second component of T${vector(...p)}`, image[1]],
-        [`First component of T${vector(c, d)}`, second[0]],
-        [`Second component of T${vector(c, d)}`, second[1]],
-      ],
-      "The images of ⟨1, 0⟩ and ⟨0, 1⟩ are the columns of the matrix. You can also combine the two images with the input components.",
+      "Use each row of the matrix for one output component. Multiply the entries of the row by the input components and add.",
     );
   },
   (i) => {
@@ -1810,18 +1950,47 @@ const applyTransformations = rotate(
       ] as Pair[],
       i,
     );
+    const first = apply(A, [x, y]);
     const second = apply(A, [x + w, y]);
     const third = apply(A, [x, y + h]);
     return q(
       `A triangle has the vertices ${point(x, y)}, ${point(x + w, y)} and ${point(x, y + h)}. Multiply the matrix with ${rows(A)} by the 2 × 3 matrix that has these vertices as its columns, in the same order. Use the product to find the image of the triangle.`,
       [
+        [`x-coordinate of the image of ${point(x, y)}`, first[0]],
+        [`y-coordinate of the image of ${point(x, y)}`, first[1]],
         [`x-coordinate of the image of ${point(x + w, y)}`, second[0]],
         [`y-coordinate of the image of ${point(x + w, y)}`, second[1]],
         [`x-coordinate of the image of ${point(x, y + h)}`, third[0]],
         [`y-coordinate of the image of ${point(x, y + h)}`, third[1]],
-        ["Area of the image in square units", (Math.abs(det(A)) * w * h) / 2],
       ],
-      "Each column of the product is the image of the vertex in the same column. Use the determinant and the area of the first triangle for the new area.",
+      "Each column of the product is the image of the vertex in the same column.",
+    );
+  },
+);
+
+// ---------- new: write the matrix of a linear transformation ----------
+
+const rulePair = (m: Matrix, x = "x", y = "y") =>
+  `(${sum([m[0][0], x], [m[0][1], y])}, ${sum([m[1][0], x], [m[1][1], y])})`;
+
+const transformationMatrices = rotate(
+  (i) => {
+    const [name, A] = at(NAMED, i);
+    const p = at(CENTERS, i + 7);
+    const [x, y] = apply(A, p);
+    const [other, B] = at(NAMED, i + 1 + (Math.floor(i / 6) % 5));
+    const names = NAMED.map(([n]) => n);
+    return q(
+      `Matrix A has ${rows(A)}. Use the images of (1, 0) and (0, 1) to name the transformation with matrix A. Then find the image of ${point(...p)}. A second transformation is the ${other.toLowerCase()}. Write its matrix. ${ENTRY}`,
+      [
+        ["Name of the transformation with matrix A", name, names],
+        ["x-coordinate of the image", x],
+        ["y-coordinate of the image", y],
+        ["Second matrix: entry (1, 1)", B[0][0]],
+        ["Second matrix: entry (1, 2)", B[0][1]],
+        ["Second matrix: entry (2, 1)", B[1][0]],
+      ],
+      "The columns of a matrix are the images of (1, 0) and (0, 1). Sketch these points and their images.",
     );
   },
   (i) => {
@@ -1835,6 +2004,7 @@ const applyTransformations = rotate(
     return q(
       `A rotation about the origin moves each point counterclockwise by the angle θ. Here cos θ = ${scale(x)} and sin θ = ${scale(y)}. Write the matrix of this rotation. Then find the image of ${point(...p)}. ${ENTRY} ${FRACTION}`,
       [
+        ["Entry (1, 1) of the matrix", x / h],
         ["Entry (1, 2) of the matrix", -s],
         ["Entry (2, 1) of the matrix", s],
         ["x-coordinate of the image", (x * p[0] - y * p[1]) / h],
@@ -1843,12 +2013,40 @@ const applyTransformations = rotate(
       "The first column is the image of (1, 0). The second column is the image of (0, 1). Find where the rotation moves these two points.",
     );
   },
+  (i) => {
+    const A = at(INVERTIBLE, i + 5);
+    const [p, r] = at(
+      [
+        [2, 3],
+        [3, 2],
+        [2, -1],
+        [-2, 4],
+        [5, 2],
+      ] as Pair[],
+      i,
+    );
+    return q(
+      `A linear transformation T sends (${num(p)}, 0) to ${point(p * A[0][0], p * A[1][0])} and (0, ${num(r)}) to ${point(r * A[0][1], r * A[1][1])}. Find the matrix of T. ${ENTRY}`,
+      entries("the matrix of T", A),
+      "Divide to find the images of (1, 0) and (0, 1). These images are the columns of the matrix.",
+    );
+  },
+  (i) => {
+    const A = at(INVERTIBLE, i + 3 + Math.floor(i / 12));
+    const area = at([4, 7, 2.5, 6, 10], i);
+    return q(
+      `The transformation T has the rule T(x, y) = ${rulePair(A)}. Write its matrix. T changes a figure with an area of ${area} square units. Use the absolute value of the determinant to find the area of the image. ${ENTRY}`,
+      [
+        ...entries("the matrix of T", A),
+        ["Area of the image in square units", Math.abs(det(A)) * area],
+      ],
+      "The coefficients of each output are one row of the matrix. The absolute value of the determinant multiplies each area.",
+    );
+  },
 );
 
 // ---------- 991: interpret and compose transformations ----------
 
-const rulePair = (m: Matrix, x = "x", y = "y") =>
-  `(${sum([m[0][0], x], [m[0][1], y])}, ${sum([m[1][0], x], [m[1][1], y])})`;
 const scaled = (kx: number, ky: number): Matrix => [
   [kx, 0],
   [0, ky],
@@ -1861,40 +2059,21 @@ const STEPS: [string, Matrix][] = [
   ["rotates the plane by 90° clockwise about the origin", NAMED[5][1]],
   ["multiplies the x-coordinate by 4 and the y-coordinate by 5", scaled(4, 5)],
 ];
-/** Each pair gives a different result when you change the order. */
-const COMPOSITIONS: Pair[] = [
-  [0, 1],
-  [2, 3],
-  [4, 0],
-  [3, 1],
-  [0, 2],
-  [5, 4],
-  [1, 3],
-  [2, 5],
-  [3, 4],
-  [2, 0],
-  [1, 5],
-  [3, 2],
-];
-const RANGES = ["All points of the plane", "One line through the origin", "Only the origin"];
+/** Each pair of steps that gives a different result when you change the order. */
+const compositions = later(() =>
+  STEPS.flatMap(([, f], a) =>
+    STEPS.map(([, g], b) => ({
+      pair: [a, b] as Pair,
+      differs: String(times(f, g)) !== String(times(g, f)),
+    })),
+  )
+    .filter(({ differs }) => differs)
+    .map(({ pair }) => pair),
+);
 
 const composeTransformations = rotate(
   (i) => {
-    const A = at(INVERTIBLE, 7 * i + 5);
-    const N = inverse(A);
-    return q(
-      `The transformation S has the rule S(x, y) = ${rulePair(A)}. Write its matrix. Then find the inverse transformation. Write it as S⁻¹(u, v) = (Au + Bv, Cu + Dv). ${FRACTION}`,
-      [
-        ["A", N[0][0]],
-        ["B", N[0][1]],
-        ["C", N[1][0]],
-        ["D", N[1][1]],
-      ],
-      "The coefficients of each output are one row of the matrix. The inverse transformation uses the inverse matrix.",
-    );
-  },
-  (i) => {
-    const [f, g] = at(COMPOSITIONS, i);
+    const [f, g] = at(compositions(), 5 * i);
     const M = times(STEPS[g][1], STEPS[f][1]);
     return q(
       `First, the transformation S ${STEPS[f][0]}. Then the transformation R ${STEPS[g][0]}. Find the one matrix that does S first and R second. ${ENTRY}`,
@@ -1918,69 +2097,99 @@ const composeTransformations = rotate(
     );
   },
   (i) => {
-    const kind = i % 4 === 1 ? 1 : i % 4 === 3 ? 2 : 0;
-    const [a, b] = at(FIRST, i + 1);
-    const S = at(INVERTIBLE, i + 10);
-    const line = [
-      [a, 2 * a],
-      [b, 2 * b],
-    ];
-    // The two factors of the third kind send each input to the origin.
-    const n = 1 + (i % 5);
-    const [first, second] =
-      kind === 0
-        ? [S, at(INVERTIBLE, i + 3)]
-        : kind === 1
-          ? [S, line]
-          : [
-              [
-                [n, 2 * n],
-                [-1, -2],
-              ],
-              [
-                [1, n],
-                [3, 3 * n],
-              ],
-            ];
-    const M = times(second, first);
-    const area = at([7, 4, 3, 5, 6], i);
+    const [first, second] = [at(INVERTIBLE, i + 10), at(INVERTIBLE, 5 * i + 3)];
     return q(
-      `The matrix of S has ${rows(first)}. The matrix of R has ${rows(second)}. Do S first and then R. Study the matrix of this composition. ${ENTRY}`,
+      `The matrix of S has ${rows(first)}. The matrix of R has ${rows(second)}. A point goes through S first and then through R. Find the matrix of this composition. ${ENTRY}`,
+      entries("the matrix of the composition", times(second, first)),
+      "The matrix of the first transformation is on the right side of the product.",
+    );
+  },
+  (i) => {
+    const [S, R] = [at(INVERTIBLE, i + 1), at(INVERTIBLE, i + 6)];
+    const M = times(S, R);
+    return q(
+      `Let S(x, y) = ${rulePair(S)} and R(x, y) = ${rulePair(R)}. Do R first and then S. Write the composition as S(R(x, y)) = (Ax + By, Cx + Dy).`,
       [
-        ...entries("the matrix of the composition", M, [1]),
-        ["Determinant of the matrix of the composition", det(M)],
-        [
-          `Area of the image of a figure with an area of ${area} square units`,
-          Math.abs(det(M)) * area,
-        ],
-        ["All possible outputs of the composition", RANGES[kind], RANGES],
-        yes("Does the composition have an inverse?", kind === 0),
+        ["A", M[0][0]],
+        ["B", M[0][1]],
+        ["C", M[1][0]],
+        ["D", M[1][1]],
       ],
-      "Multiply the matrices in the correct order. If the determinant is 0, compare the two columns of the product.",
+      "Use the two outputs of R as the inputs of S. You can also multiply the two matrices in the correct order.",
+    );
+  },
+);
+
+// ---------- new: inverse of a linear transformation ----------
+
+const invertTransformations = rotate(
+  (i) => {
+    const A = at(INVERTIBLE, 7 * i + 5);
+    const N = inverse(A);
+    return q(
+      `The transformation S has the rule S(x, y) = ${rulePair(A)}. Write its matrix. Then find the inverse transformation. Write it as S⁻¹(u, v) = (Au + Bv, Cu + Dv). ${FRACTION}`,
+      [
+        ["A", N[0][0]],
+        ["B", N[0][1]],
+        ["C", N[1][0]],
+        ["D", N[1][1]],
+      ],
+      "The coefficients of each output are one row of the matrix. The inverse transformation uses the inverse matrix.",
     );
   },
   (i) => {
     const A = at(INVERTIBLE, i + 5);
-    const [p, r] = at(
-      [
-        [2, 3],
-        [3, 2],
-        [2, -1],
-        [-2, 4],
-        [5, 2],
-      ] as Pair[],
-      i,
-    );
+    const N = inverse(A);
     const input = at(CENTERS, i + 8);
-    const output = apply(A, input);
     return q(
-      `A linear transformation T sends (${num(p)}, 0) to ${point(p * A[0][0], p * A[1][0])} and (0, ${num(r)}) to ${point(r * A[0][1], r * A[1][1])}. Find the matrix of T. Then find the input that T sends to ${point(...output)}. ${ENTRY}`,
+      `The matrix of the linear transformation T has ${rows(A)}. T sends a point P to ${point(...apply(A, input))}. Find the matrix of the inverse transformation T⁻¹. Then use it to find P. ${ENTRY} ${FRACTION}`,
       [
-        ...entries("the matrix of T", A, [1, 2]),
-        ["x-coordinate of the input", input[0]],
-        ["y-coordinate of the input", input[1]],
+        ...entries("the matrix of T⁻¹", N),
+        ["x-coordinate of P", input[0]],
+        ["y-coordinate of P", input[1]],
       ],
-      "Divide to find the images of (1, 0) and (0, 1). These images are the columns of the matrix. Then use the inverse matrix.",
+      "The inverse transformation has the inverse matrix. It sends the image back to the first point.",
+    );
+  },
+  (i) => {
+    const S = at(INVERTIBLE, i + 8);
+    const D = det(S);
+    const [[a, b], [c, d]] = S;
+    const correct = i % 2 === 0;
+    // A typical error: the signs of the other two entries do not change.
+    const s = correct ? -1 : 1;
+    const R = [
+      [d, s * b + 0],
+      [s * c + 0, a],
+    ];
+    const P = times(R, S);
+    return q(
+      `The matrix of S has ${rows(S)}. The matrix of R is 1/k times the matrix with ${rows(R)}, where k = ${num(D)}. Do S first and then R. Find the matrix of this composition. Then decide if R is the inverse of S. ${ENTRY} ${FRACTION}`,
+      [
+        ...entries(
+          "the matrix of the composition",
+          P.map((line) => line.map((n) => n / D + 0)),
+        ),
+        yes("Is R the inverse of S?", correct),
+      ],
+      "R is the inverse of S only if the composition returns each input. Then its matrix has the rows (1, 0) and (0, 1).",
+    );
+  },
+  (i) => {
+    const { x, y, h } = wholeVector(i + 3, 2);
+    const p = at(CENTERS, i + 6);
+    const scale = (n: number) => `${num(n)}/${h}`;
+    return q(
+      `The linear transformation T rotates the plane counterclockwise by the angle θ about the origin. Here cos θ = ${scale(x)} and sin θ = ${scale(y)}. Find the matrix of the inverse transformation T⁻¹. T sends a point P to ${point(...p)}. Find P. ${ENTRY} ${FRACTION}`,
+      [
+        ...entries("the matrix of T⁻¹", [
+          [x / h, y / h],
+          [-y / h, x / h],
+        ]),
+        ["x-coordinate of P", (x * p[0] + y * p[1]) / h],
+        ["y-coordinate of P", (x * p[1] - y * p[0]) / h],
+      ],
+      "The inverse rotation turns the plane by the same angle in the opposite direction. You can also find the inverse of the rotation matrix.",
     );
   },
 );
@@ -2031,14 +2240,12 @@ const transitionModels = rotate(
     const rates = at(RATES, i);
     const T = transition(...rates);
     const start = [[20 * (2 + (i % 7))], [20 * (3 + ((3 * i) % 8))]];
-    const next = times(T, start);
     return q(
-      `${a} and ${b} share ${start[0][0] + start[1][0]} ${unit}. ${moves([a, b], rates, step)} Now there are ${start[0][0]} in ${a} and ${start[1][0]} in ${b}. Write a transition matrix. ${orderText(a, b)} ${ENTRY}`,
+      `${a} and ${b} share ${start[0][0] + start[1][0]} ${unit}. ${moves([a, b], rates, step)} Now there are ${start[0][0]} in ${a} and ${start[1][0]} in ${b}. Write the state column and a transition matrix. ${orderText(a, b)} ${ENTRY}`,
       [
-        ["Entry (1, 1) of the matrix", T[0][0]],
-        ["Entry (1, 2) of the matrix", T[0][1]],
-        [`Number in ${a} after one ${step}`, next[0][0]],
-        [`Number in ${b} after one ${step}`, next[1][0]],
+        ...entries("the matrix", T),
+        ["Entry (1, 1) of the state column now", start[0][0]],
+        ["Entry (2, 1) of the state column now", start[1][0]],
       ],
       "Each column shows where one starting state goes. The first row collects everything that ends in the first state. Use decimals for the percents.",
     );
@@ -2060,40 +2267,31 @@ const transitionModels = rotate(
     const start = [[20 * (4 + (i % 5))], [20 * (2 + ((2 * i) % 7))]];
     const [out, back] = [(start[0][0] * p) / 100, (start[1][0] * r) / 100];
     const T = transition(p, r);
-    const two = times(T, times(T, start));
     return q(
       `A record starts with ${start[0][0]} ${unit} in ${a} and ${start[1][0]} in ${b}. In the first ${step}, ${out} ${unit} move from ${a} to ${b}, and ${back} ${unit} move from ${b} to ${a}. The same fractions move each ${step}. Write a transition matrix. ${orderText(a, b)} ${ENTRY}`,
-      [
-        ["Entry (1, 2) of the matrix", T[0][1]],
-        ["Entry (2, 1) of the matrix", T[1][0]],
-        [`Amount in ${a} after one ${step}`, start[0][0] - out + back],
-        [`Amount in ${a} after two ${step}s (exact decimal)`, two[0][0]],
-      ],
-      "Divide each amount that moves by the starting amount of the same state. Use the new amounts for the second step.",
+      entries("the matrix", T),
+      "Divide each amount that moves by the starting amount of the same state. The numbers in each column have the sum 1.",
     );
   },
   (i) => {
     const [unit, a, b, step] = i % 2 ? at(GROUPS, i) : at(FLOWS, i + 2);
     const [p, r] = at(RATES, i + 8);
-    // The amounts r·k and p·k give equal transfers in the two directions.
-    const k = at([4, 2, 6, 8], i) * (p % 10 || r % 10 ? 2 : 1);
-    const [A, B] = [r * k, p * k];
+    const T = transition(p, r);
     return q(
-      `${a} and ${b} share ${A + B} ${unit}. ${moves([a, b], [p, r], step)} Write the transition matrix. ${orderText(a, b)} ${ENTRY} In a steady state, the amount in each place stays the same after each ${step}. Find the steady state.`,
+      `${a} and ${b} share a fixed number of ${unit}. ${moves([a, b], [p, r], step)} Let a be the amount in ${a} now. Let b be the amount in ${b} now. After one ${step}, the amount in ${a} is Ka + Lb, and the amount in ${b} is Ma + Nb. Find the model. Use decimals.`,
       [
-        ["Entry (1, 2) of the matrix", r / 100],
-        [`Steady amount in ${a}`, A],
-        [`Steady amount in ${b}`, B],
-        [`Amount that moves from ${a} to ${b} each ${step} in the steady state`, (A * p) / 100],
+        ["K", T[0][0]],
+        ["L", T[0][1]],
+        ["M", T[1][0]],
+        ["N", T[1][1]],
       ],
-      "In a steady state, the two amounts that move are equal. Write this as one equation. Use the fixed total as the second equation.",
+      "The first expression collects everything that is in the first place after the step. It has the part that stays and the part that arrives. K, L, M and N are the entries of the transition matrix.",
     );
   },
   (i) => {
     const [unit, a, b, step] = i % 2 ? at(FLOWS, i + 3) : at(GROUPS, i + 1);
     const [p, r] = at(RATES, i + 3);
     const T = transition(p, r);
-    const start = [[20 * (3 + ((2 * i) % 9))], [20 * (2 + (i % 5))]];
     const cell = i % 4;
     const meanings = [
       `Fraction of ${a} that stays in ${a}`,
@@ -2110,7 +2308,7 @@ const transitionModels = rotate(
       [T[0][1], T[1][1]],
     ];
     return q(
-      `${moves([a, b], [p, r], step)} At the start, there are ${start[0][0]} ${unit} in ${a} and ${start[1][0]} in ${b}. Choose the matrix that models one ${step}. ${orderText(a, b)} ${ENTRY}`,
+      `${moves([a, b], [p, r], step)} The two places share a fixed number of ${unit}. Choose the matrix that models one ${step}. ${orderText(a, b)} ${ENTRY}`,
       [
         choice(
           "Transition matrix",
@@ -2124,7 +2322,7 @@ const transitionModels = rotate(
           meanings[cell],
           meanings,
         ],
-        [`Amount in ${b} after one ${step}`, times(T, start)[1][0]],
+        ["Entry (2, 1) of the correct matrix", T[1][0]],
       ],
       "The column of an entry is the place at the start of the step. The row of an entry is the place at the end of the step.",
     );
@@ -2243,6 +2441,25 @@ const transitionStates = rotate(
       "Multiply the rows of T by the columns of T. The columns of T² also have the sum 1. Then multiply T² by the state column.",
     );
   },
+  (i) => {
+    const [unit, a, b, step] = i % 2 ? at(GROUPS, i) : at(FLOWS, i + 1);
+    const [p, r] = at(STEP_RATES, i + 2);
+    const T = transition(p, r);
+    // The amounts 10r and 10p give equal transfers in the two directions.
+    const steady: Matrix = [[10 * r], [10 * p]];
+    const other: Matrix = p === r ? [[5 * r], [15 * p]] : [[10 * p], [10 * r]];
+    const [one, two] = i % 3 === 1 ? [steady, other] : [other, steady];
+    const names = ["State 1", "State 2"];
+    return q(
+      `${model(T, a, b, step)} State 1 has ${stateText([a, b], one, unit)}. State 2 has ${stateText([a, b], two, unit)}. A steady state does not change after a step. Predict each state after one ${step}. Then find the steady state.`,
+      [
+        [`State 1: amount in ${a} after one ${step}`, times(T, one)[0][0]],
+        [`State 2: amount in ${a} after one ${step}`, times(T, two)[0][0]],
+        ["Steady state", names[one === steady ? 0 : 1], names],
+      ],
+      "Multiply T by each state column. Compare each result with the state before the step.",
+    );
+  },
 );
 
 const PREFIX = "math.us-hs.skill.";
@@ -2255,16 +2472,21 @@ export const b21: SkillQuestions[] = [
   skill("classify-and-analyze-conic-sections", classifyConics),
   skill("construct-a-conic-equation-from-geometric-data", constructConics),
   skill("parametrize-implicitly-defined-conics", parametrizeConics),
+  skill("parametrize-the-graph-of-a-function-and-its-inverse", parametrizeFunctions),
   skill("determine-vector-angle-and-resultant-length", vectorAngles),
   skill("find-the-angle-between-vectors-using-the-law-of-cosines", lawOfCosinesAngle),
   skill("normalize-a-nonzero-vector", unitVectors),
+  skill("find-the-components-length-and-direction-of-a-vector", vectorCharacteristics),
   skill("perform-vector-operations", vectorOperations),
   skill("analyze-vector-valued-functions", positionFunctions),
   skill("construct-a-vector-position-function", buildPosition),
   skill("perform-matrix-operations", multiplyMatrices),
-  skill("compute-determinant-and-inverse-of-matrices", determinantInverse),
+  skill("use-the-determinant-of-a-2-by-2-matrix", useDeterminant),
+  skill("compute-determinant-and-inverse-of-matrices", findInverse),
   skill("apply-linear-transformations-using-matrices", applyTransformations),
+  skill("write-the-matrix-of-a-linear-transformation", transformationMatrices),
   skill("interpret-matrices-as-functions", composeTransformations),
+  skill("find-the-inverse-of-a-linear-transformation", invertTransformations),
   skill("model-contexts-with-matrices", transitionModels),
   skill("predict-and-recover-transition-states", transitionStates),
 ];

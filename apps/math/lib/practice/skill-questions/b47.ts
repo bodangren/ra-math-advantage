@@ -9,6 +9,9 @@ const rotate =
   (...cases: ((i: number) => Question)[]) =>
   (seed: number) =>
     cases[seed % cases.length](Math.floor(seed / cases.length));
+/** Some cases of a question set that has n cases. They keep the order 0, 1, 2 for i. */
+const only = (make: (seed: number) => Question, n: number, ...cases: number[]) =>
+  cases.map((c) => (i: number) => make(n * i + c));
 const num = (x: number) => String(x).replace("-", "−");
 const point = (x: number, y: number) => `(${num(x)}, ${num(y)})`;
 const tenth = (x: number) => round(x, 1);
@@ -253,7 +256,7 @@ const tangencyArcs = [110, 128, 96, 143, 75, 152, 118, 134, 87, 161, 102, 139];
 
 const circleAngles = rotate(
   (i) => {
-    const [a, b] = at(crossingArcs, i);
+    const [a, b] = at(crossingArcs, i).map((arc) => arc + 3 * Math.floor(i / 12));
     return q(
       `Chords AB and CD cross at E inside a circle. Arc AC measures ${a}°. Arc BD measures ${b}°. These arcs are inside the vertical angles AEC and BED. Find angle AEC and angle AED.`,
       [
@@ -276,7 +279,7 @@ const circleAngles = rotate(
     );
   },
   (i) => {
-    const [near, far] = at(secantArcs, i);
+    const [near, far] = at(secantArcs, i).map((arc) => arc + 3 * Math.floor(i / 12));
     return q(
       `A secant from a point P outside a circle meets the circle at A and then at B. Another secant from P meets the circle at C and then at D. The near arc AC measures ${near}°. The far arc BD measures ${far}°. The chords AD and BC cross at E inside the circle. Find angle P and angle AEC.`,
       [
@@ -287,7 +290,7 @@ const circleAngles = rotate(
     );
   },
   (i) => {
-    const [tq, qr] = at(tangentSecant, i);
+    const [tq, qr] = at(tangentSecant, i).map((arc) => arc + 3 * Math.floor(i / 12));
     const tr = 360 - tq - qr;
     return q(
       `Line PT is tangent to a circle at T. A secant from P meets the circle at Q and then at R. The points T, Q and R divide the circle into three arcs. Arc TQ measures ${tq}° and arc QR measures ${qr}°. Find arc RT, which is the far arc between the lines. Then find angle P.`,
@@ -299,7 +302,7 @@ const circleAngles = rotate(
     );
   },
   (i) => {
-    const minor = at(tangencyArcs, i);
+    const minor = at(tangencyArcs, i) + Math.floor(i / 12);
     const given = i % 2 ? 360 - minor : minor;
     return q(
       `Two tangents to a circle meet at a point P outside the circle. They touch the circle at A and B. The ${i % 2 ? "larger" : "smaller"} arc between A and B measures ${given}°. Find the other arc and angle P.`,
@@ -2959,7 +2962,7 @@ export const b47: SkillQuestions[] = [
   },
   {
     id: `${ID}find-angle-measures-formed-by-chords-tangents-and-secants-in`,
-    make: circleAngles,
+    make: rotate(...only(circleAngles, 5, 0, 2, 3, 4)),
   },
   {
     id: `${ID}construct-the-circumcircle-of-a-triangle-in-the-coordinate-plane`,

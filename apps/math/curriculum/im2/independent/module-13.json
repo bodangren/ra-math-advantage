@@ -34,7 +34,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.13.1.apply-reciprocal-and-quotient-identities-to-simplify-and-eva",
+        "skill": "math.us-hs.skill.simplify-expressions-with-reciprocal-and-quotient-identities",
         "question": "Simplify cot θ · sec θ for angles where both functions are defined.",
         "options": [
           "sin θ",
@@ -48,7 +48,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.13.2.use-pythagorean-identities-to-find-missing-trig-values-and-s",
+        "skill": "math.us-hs.skill.rewrite-expressions-with-the-pythagorean-identities",
         "question": "Simplify (1 − sin² θ) · tan² θ for angles where tan θ is defined.",
         "options": [
           "sin² θ",
@@ -66,7 +66,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.13.2.apply-sin-cos-1-and-its-pythagorean-variants",
+        "skill": "math.us-hs.skill.rewrite-expressions-with-the-pythagorean-identities",
         "question": "Which expression is equal to sec² θ − 1 for all angles where sec θ is defined?",
         "options": [
           "cos² θ",
@@ -260,7 +260,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.13.5.solve-trigonometric-equations-on-a-restricted-domain-using-a",
+        "skill": "math.us-hs.skill.solve-basic-and-quadratic-trigonometric-equations-on-a-restricted-domain",
         "question": "Solve 2 sin θ + √3 = 0 for 0° ≤ θ < 360°. Enter only the numbers of degrees, without the ° sign. Separate the numbers with a comma.",
         "answer": "240, 300",
         "answerFormat": "numberSet",
@@ -278,7 +278,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.13.5.solve-trigonometric-equations-on-a-restricted-domain-using-a",
+        "skill": "math.us-hs.skill.solve-basic-and-quadratic-trigonometric-equations-on-a-restricted-domain",
         "question": "Solve 2 sin² θ − sin θ = 0 for 0° ≤ θ < 360°. Enter only the numbers of degrees, without the ° sign. Separate the numbers with a comma.",
         "answer": "0, 30, 150, 180",
         "answerFormat": "numberSet",

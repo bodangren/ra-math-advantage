@@ -15,7 +15,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.4.1.find-the-geometric-mean-between-two-numbers-and-write-simila",
+        "skill": "math.us-hs.skill.write-similarity-statements-for-the-altitude-to-the-hypotenuse",
         "question": "Triangle PQR has a right angle at R. S is the foot of the altitude from R to hypotenuse PQ. Which statement has the vertices in the correct order?",
         "options": [
           "Triangle PQR is similar to triangle PSR.",
@@ -288,7 +288,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.4.5.use-trigonometric-ratios-to-find-missing-side-lengths-and-an",
+        "skill": "math.us-hs.skill.find-acute-angles-with-inverse-trigonometric-ratios",
         "question": "A straight road goes up 2 m for each 11 m of horizontal distance. Find the angle that the road makes with the horizontal, in degrees. Round to the nearest tenth.",
         "answer": {
           "value": 10.3,
@@ -360,7 +360,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.4.6.use-trigonometry-to-find-areas-of-triangles-and-solve-indire",
+        "skill": "math.us-hs.skill.solve-problems-involving-angles-of-elevation-and-depression",
         "question": "From point A on level ground, the angle of elevation to the top of a tower is 45°. You move 20 m directly away from the tower to point B. The angle is now 30°. Find the height of the tower in meters. Round to the nearest tenth.",
         "answer": {
           "value": 27.3,

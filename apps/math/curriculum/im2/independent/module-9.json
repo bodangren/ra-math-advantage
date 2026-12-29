@@ -106,7 +106,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.9.2.solve-absolute-value-inequalities-and-rewrite-them-as-compou",
+        "skill": "math.us-hs.skill.source-objective-4-10",
         "question": "A machine fills bottles. A bottle passes the test if its volume V is from 494 milliliters to 506 milliliters, with both ends included. The rule is |V − c| ≤ d. Find d in milliliters.",
         "answer": 6,
         "wrong": [
@@ -353,7 +353,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.9.5.graph-systems-of-linear-inequalities-and-identify-the-soluti",
+        "skill": "math.us-hs.skill.check-an-ordered-pair-against-a-system-of-inequalities",
         "question": "A system has the inequalities y > 2x − 1 and y ≤ −x + 8. Which point is in the solution region?",
         "options": [
           "(2, 3)",
@@ -597,7 +597,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.9.9.source-objective-3",
+        "skill": "math.us-hs.skill.source-objective-5",
         "question": "Think about the graph of y = |x − 6| + 5 and the line y = 3. What is the solution of |x − 6| + 5 ≤ 3?",
         "options": [
           "All real numbers",

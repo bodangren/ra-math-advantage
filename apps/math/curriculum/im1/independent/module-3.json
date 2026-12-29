@@ -98,7 +98,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.3.2.evaluate-functions-using-function-notation-for-numerical-and",
+        "skill": "math.us-hs.skill.evaluate-functions-at-numerical-inputs",
         "question": "The function h(t) = 20t − 5t² gives the height of a ball, in meters, after t seconds. What is h(3)? Enter only the number.",
         "answer": 15,
         "wrong": [
@@ -111,7 +111,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.3.2.evaluate-functions-using-function-notation-for-numerical-and",
+        "skill": "math.us-hs.skill.evaluate-functions-at-algebraic-inputs",
         "question": "Let f(x) = 4x − 5. Find f(n + 2). Enter only the simplified expression.",
         "answer": {
           "polynomial": "4n+3"
@@ -292,7 +292,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.3.5.identify-line-symmetry-in-the-graph-of-a-function-and-determ",
+        "skill": "math.us-hs.skill.test-a-graph-for-line-symmetry",
         "question": "A graph has line symmetry. The line of symmetry is x = 3. The point (1, 8) is on the graph. Which other point must be on the graph? Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(5,8)",
@@ -322,7 +322,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.3.5.locate-relative-maxima-and-minima-on-a-graph-and-describe-th",
+        "skill": "math.us-hs.skill.describe-left-and-right-end-behavior-from-a-function-graph",
         "question": "Use the graph. The curve continues in the same way at both ends. What is the end behavior?",
         "options": [
           "As x → ∞, y → ∞. As x → −∞, y → ∞.",
@@ -380,7 +380,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.3.6.compare-two-functions-by-interpreting-their-key-features-fro",
+        "skill": "",
         "question": "A shop spends $240 to start. Then it spends $14 to make each lamp. It sells each lamp for $30. Write an expression for the profit, in dollars, from x lamps. Profit is revenue minus cost. Enter only the simplified expression.",
         "answer": {
           "polynomial": "16x-240"

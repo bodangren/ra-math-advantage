@@ -36,9 +36,19 @@
         "id": "q3",
         "skill": "math.im2.skill.3.1.graph-dilated-images-and-find-perimeter-relationships",
         "question": "Point J(−10, 15) is a vertex of a triangle. The triangle is dilated about the origin with scale factor 3/5. Find the image of J. Enter an ordered pair, such as (1, 2).",
-        "answer": ["(-6,9)", "-6,9"],
-        "alsoCorrect": ["(-6, 9)", "(−6, 9)"],
-        "wrong": ["(6,9)", "(-6,15)", "(9,-6)"],
+        "answer": [
+          "(-6,9)",
+          "-6,9"
+        ],
+        "alsoCorrect": [
+          "(-6, 9)",
+          "(−6, 9)"
+        ],
+        "wrong": [
+          "(6,9)",
+          "(-6,15)",
+          "(9,-6)"
+        ],
         "hint": "Multiply both coordinates by the scale factor. Keep the signs.",
         "explanation": "The image is (3/5 × (−10), 3/5 × 15) = (−6, 9)."
       },
@@ -248,7 +258,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.3.5.apply-the-triangle-proportionality-theorem-to-find-unknown-l",
+        "skill": "math.us-hs.skill.use-the-converse-of-the-triangle-proportionality-theorem",
         "question": "In triangle ABC, D is on AB and E is on AC. AD = 9 cm, DB = 6 cm and AC = 25 cm. Find AE in centimeters so that DE must be parallel to BC.",
         "answer": 15,
         "wrong": [
@@ -274,7 +284,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.3.5.find-lengths-using-midsegments-and-apply-triangle-proportion",
+        "skill": "math.us-hs.skill.apply-the-triangle-proportionality-theorem-to-find-unknown-l",
         "question": "Three parallel streets cross two straight roads. The streets cut the first road into parts of 120 m and 180 m. On the second road, the part that matches 120 m is 140 m long. Find the other part of the second road in meters.",
         "answer": 210,
         "wrong": [
@@ -327,7 +337,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.3.6.apply-the-triangle-angle-bisector-theorem-and-relate-special",
+        "skill": "math.us-hs.skill.find-unknown-side-lengths-and-altitudes-in-similar-triangles",
         "question": "Triangle RST is similar to triangle XYZ, in this order. RS = 9 cm and XY = 12 cm. The median from R is 2x + 1 cm long. The median from X is 3x − 1 cm long. Find the length of the median from X in centimeters.",
         "answer": 20,
         "wrong": [

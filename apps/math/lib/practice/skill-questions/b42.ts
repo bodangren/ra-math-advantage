@@ -2403,16 +2403,21 @@ const coordinateSss = (i: number, salt: number) => {
     "Use the distance formula. Add the square of the horizontal change and the square of the vertical change.",
   );
 };
+const SSS = SSS_SAS.filter(([, last]) => last === "sss");
+const SAS = SSS_SAS.filter(([, last]) => last === "sas");
 const sidesProofs = rotate(
-  (i) => blanks(...draw(SSS_SAS, i), 0, 53, i, SIDES_KIT),
+  (i) => blanks(...draw(SSS, i), 0, 53, i, SIDES_KIT),
   (i) => coordinateSss(i, 54),
-  (i) => mistake(...draw(SSS_SAS, i + 4), 1, 55, i, SIDES_KIT),
-  (i) => {
-    const [p, last] = draw(SSS_SAS, i + 7);
-    return plan(p, last, 56, i, SIDES_KIT, criterionField(last, SIDES_KIT.finals));
-  },
-  (i) => blanks(...draw(SSS_SAS, i + 2), 1, 57, i, SIDES_KIT),
+  (i) => mistake(...draw(SSS, i + 4), 1, 55, i, SIDES_KIT),
+  (i) => plan(...draw(SSS, i + 2), 56, i, SIDES_KIT, criterionField("sss", SIDES_KIT.finals)),
+  (i) => blanks(...draw(SSS, i + 1), 1, 57, i, SIDES_KIT),
   (i) => coordinateSss(i, 58),
+);
+const includedAngleProofs = rotate(
+  (i) => blanks(...draw(SAS, i), 0, 53, i, SIDES_KIT),
+  (i) => plan(...draw(SAS, i + 2), 56, i, SIDES_KIT, criterionField("sas", SIDES_KIT.finals)),
+  (i) => mistake(...draw(SAS, i + 4), 1, 55, i, SIDES_KIT),
+  (i) => blanks(...draw(SAS, i + 1), 1, 57, i, SIDES_KIT),
 );
 
 // ---------- 506: congruent parts for ASA and AAS ----------
@@ -3134,6 +3139,7 @@ export const b42: SkillQuestions[] = [
   ["identify-the-included-angle-and-apply-the-sas-congruence-pos", includedAngle],
   ["reject-insufficient-data-for-triangle-congruence", insufficient],
   ["write-two-column-paragraph-and-flow-proofs-to-prove-triangle", sidesProofs],
+  ["prove-triangle-congruence-with-the-sas-postulate", includedAngleProofs],
   ["use-properties-of-parallel-lines-midpoints-and-angle-bisecto", neededParts],
 ].map(([name, make]) => ({
   id: `math.us-hs.skill.${name as string}`,

@@ -23,7 +23,7 @@ The downloaded report contains answer keys for all four courses. It contains no 
 1. Confirm the deployment, student identifier (ID) and alias. Both operations cover all four courses, including AP written work and teacher ratings.
 2. From `apps/math`, use the authorized operator account. Run `node scripts/export-student.mjs reliable-bullfrog-377 <student-id> <new-file>`. Use a new private file outside the repository.
 3. Check the student ID. The export omits credentials and sign-in counters. Review display names, parent and teacher IDs and free text before release.
-4. After school authorization, select `reliable-bullfrog-377` in the Convex dashboard. Run `studentData:deleteStudent` with `studentId` and the exact alias in `confirmUsername`.
+4. After school authorization, select `reliable-bullfrog-377` in the Convex dashboard. Run `studentData:deleteStudent` with `studentId` and the exact alias in `confirmUsername`. If the result is `repeat`, run it again until the result is `deleted`.
 5. Verify removal of the account and work. Check another student in the same class. Deletion removes the student ID from shared imports. It keeps other accounts and shared lessons.
 
-The 8,000-row limit counts the student’s activity and related records plus **all** roster imports in the deployment. Convex can apply a lower limit. Check any error before you retry. Deletion leaves exports, local report entries, clipboard copies, printouts and backups intact. Keep these copies private. The school must specify when to remove them.
+The export reads a large table in pages. Deletion removes 14,000 rows in one call. The first call closes the account. Check any error before you retry. Deletion leaves exports, local report entries, clipboard copies, printouts and backups intact. Keep these copies private. The school must specify when to remove them.

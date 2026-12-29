@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { z } from "zod";
-import im1Nodes from "@/curriculum/im1/skill-graph/nodes.json";
-import im2Nodes from "@/curriculum/im2/skill-graph/nodes.json";
 import { catalogs } from "@/convex/seed/integrated";
 import { gradeLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
 import {
@@ -32,6 +30,7 @@ const number = z
 const question = z
   .strictObject({
     id: z.string().regex(/^q[1-4]$/),
+    // An empty name: the answer proves no single skill. daily-practice.test.ts checks the names.
     skill: z.string(),
     question: plain(420),
     options: z.array(plain(120)).min(3).max(5).optional(),
@@ -111,16 +110,7 @@ const lesson = z
     if (questions.some((q, i) => q.id !== `q${i + 1}`))
       fail("Use the IDs q1, q2, q3, q4 in order.");
     if (new Set(questions.map((q) => q.question)).size !== 4) fail("Two questions are the same.");
-    for (const skill of new Set(questions.map((q) => q.skill)))
-      if (questions.filter((q) => q.skill === skill).length < 2)
-        fail("Give each skill at least two questions: " + skill);
   });
-
-type Skill = { kind: string; reviewStatus: string; metadata: { module?: string; lesson?: string } };
-const skills = {
-  im1: new Map(im1Nodes.nodes.map((node) => [node.id, node as Skill])),
-  im2: new Map(im2Nodes.nodes.map((node) => [node.id, node as Skill])),
-};
 
 function correct(set: IndependentLesson, id: string, value: string) {
   return gradeLesson11Practice(independentPractice(set), { [id]: value }, true).find(
@@ -168,14 +158,6 @@ describe.each(present)("$name", ({ course, unit, slug }) => {
     const result = lesson.safeParse(set);
     expect(result.success ? [] : z.prettifyError(result.error)).toEqual([]);
   });
-  it("links each question to a skill of this lesson", () => {
-    for (const { id, skill } of set.questions) {
-      const node = skills[course].get(skill);
-      expect(node, `${id}: unknown skill ${skill}`).toBeDefined();
-      expect([node?.kind, node?.reviewStatus === "rejected"], id).toEqual(["skill", false]);
-      expect(`module-${node?.metadata.module}-lesson-${node?.metadata.lesson}`, id).toBe(slug);
-    }
-  });
   it("accepts the key and rejects near misses", () => {
     for (const { id, answer, alsoCorrect = [], wrong = [], options = [] } of set.questions) {
       for (const value of [...keyForms(answer), ...alsoCorrect])
@@ -197,7 +179,7 @@ describe.each(present)("$name", ({ course, unit, slug }) => {
       expect(["id", "label", "options"]).toEqual(expect.arrayContaining(Object.keys(field)));
     const page = JSON.stringify(independentProps(set));
     for (const { hint, explanation, skill } of set.questions)
-      for (const text of [hint, explanation, skill])
+      for (const text of [hint, explanation, skill].filter(Boolean))
         expect(page.includes(JSON.stringify(text).slice(1, -1))).toBe(false);
   });
 });

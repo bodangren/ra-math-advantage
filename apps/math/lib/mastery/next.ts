@@ -127,25 +127,6 @@ export function nextSkill({
         of(a.id).length - of(b.id).length ||
         a.order - b.order,
     );
-  const classStep: NextSkill | null = open[0]
-    ? { skillId: open[0].id, reason: "class", target: open[0].id }
-    : null;
-
-  // While class work is open, earlier work takes at most half of the practice.
-  if (classStep && isEarlier(today.at(-1))) return classStep;
-
-  // Reviews that are due, the weakest memory first. This includes skills of earlier courses.
-  // A missed skill is not a review. It needs repair.
-  const due = [...bySkill.keys()]
-    .filter((id) => canReview(id) && isOpen(id) && !inRepair(id))
-    .map((id) => ({ id, memory: skillMemory(of(id), now)! }))
-    .filter(({ memory }) => memory.due <= now)
-    .sort((a, b) => a.memory.recall - b.memory.recall);
-  const review: NextSkill | null = due[0] ? { skillId: due[0].id, reason: "review" } : null;
-  // Reviews and repairs take turns. Without this rule, a student with many gaps gets no review.
-  const lastEarlier = today.findLast(isEarlier);
-  if (review && lastEarlier && lastEarlier !== "review") return review;
-
   /** The number of earlier skills to prove before the return to a missed skill. */
   const distances = new Map<string, number>();
   const distance = (id: string): number => {
@@ -161,6 +142,34 @@ export function nextSkill({
     distances.set(id, count);
     return count;
   };
+
+  const classStep: NextSkill | null = open[0]
+    ? { skillId: open[0].id, reason: "class", target: open[0].id }
+    : null;
+
+  // While class work is open, earlier work takes at most half of the practice of the day.
+  const earlier = today.filter(isEarlier).length;
+  if (classStep && earlier >= today.length - earlier) return classStep;
+  // The student missed each class skill. The day starts with a new question of the nearest one, then
+  // the practice closes the gap. More class questions before that only produce more misses.
+  if (!classStep && !today.length) {
+    const nearest = targets
+      .filter((id) => needed.has(id) && isOpen(id) && state(id) === "not met")
+      .sort((a, b) => distance(a) - distance(b) || of(a).at(-1)!.at - of(b).at(-1)!.at)[0];
+    if (nearest) return { skillId: nearest, reason: "return", target: nearest };
+  }
+
+  // Reviews that are due, the weakest memory first. This includes skills of earlier courses.
+  // A missed skill is not a review. It needs repair.
+  const due = [...bySkill.keys()]
+    .filter((id) => canReview(id) && isOpen(id) && !inRepair(id))
+    .map((id) => ({ id, memory: skillMemory(of(id), now)! }))
+    .filter(({ memory }) => memory.due <= now)
+    .sort((a, b) => a.memory.recall - b.memory.recall);
+  const review: NextSkill | null = due[0] ? { skillId: due[0].id, reason: "review" } : null;
+  // Reviews and repairs take turns. Without this rule, a student with many gaps gets no review.
+  const lastEarlier = today.findLast(isEarlier);
+  if (review && lastEarlier && lastEarlier !== "review") return review;
 
   // Finish the repair that needs the fewest earlier skills, then the latest miss. Then return to
   // the missed skill. If the latest miss always came first, a student with large gaps would start

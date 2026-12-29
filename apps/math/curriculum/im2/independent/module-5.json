@@ -246,7 +246,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.5.5.identify-the-number-of-common-tangents-to-pairs-of-circles-d",
+        "skill": "math.us-hs.skill.test-if-a-segment-is-tangent-to-a-circle",
         "question": "O is the center of a circle. T is on the circle, and P is outside it. OT = 9 cm, TP = 40 cm and OP = 42 cm. Is segment PT tangent to the circle at T?",
         "options": [
           "Yes, because OT is a radius.",
@@ -260,7 +260,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.5.5.find-angle-measures-involving-tangents-find-perimeters-of-po",
+        "skill": "math.us-hs.skill.use-the-right-angle-between-a-tangent-and-a-radius",
         "question": "O is the center of a circle. PA and PB are tangent to the circle at A and B. Angle AOB measures 132°. Find the measure of angle APB in degrees.",
         "answer": 48,
         "answerFormat": "degrees",
@@ -365,7 +365,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.5.7.write-the-equation-of-a-circle-in-standard-form-given-center",
+        "skill": "math.us-hs.skill.write-the-equation-of-a-circle-from-points",
         "question": "A circle has center (1, 2). The point (7, 10) is on the circle. The equation of the circle is (x − 1)² + (y − 2)² = k. Find k. Enter only the number.",
         "answer": 100,
         "wrong": [

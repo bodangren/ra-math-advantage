@@ -17,9 +17,9 @@ const courses = [
   },
   {
     course: "precalc",
-    lesson: "1.8",
-    done: { lesson: "7.4", examples: [2, 7, 8] },
-    proven: SHARED + "find-rational-function-zeros-with-domain-restrictions",
+    lesson: "2.12",
+    done: { lesson: "6.2", examples: [3, 4, 5] },
+    proven: SHARED + "expand-and-condense-logarithmic-expressions",
   },
 ] as const;
 
@@ -52,20 +52,23 @@ describe("Scenario 11: a student returns after 80 days without practice", () => 
     at(80);
     expect(await ask("getObjectives")).toEqual(before);
     expect(await ask("getPractice")).toMatchObject({ reviews: 1, help: [] });
+    // The day starts with class work.
+    const save = (item: { skillId: string; form: number }) =>
+      w.run("mastery:saveAnswer", {
+        studentId: w.students.Ana,
+        courseKey: course,
+        skillId: item.skillId,
+        form: item.form,
+        answers: question(item.skillId, item.form)!.fields.map(([, key]) => String(key)),
+      });
+    const first = (await ask("getNext")).question;
+    expect(first.reason).toBe("class");
+    await save(first);
+    at(80, 1);
     const { question: review } = await ask("getNext");
     expect(review).toMatchObject({ skillId: proven, reason: "review" });
     // One review is sufficient. Then the class work continues.
-    const answers = question(review.skillId, review.form)!.fields.map(([, key]) => String(key));
-    await w.run("mastery:saveAnswer", {
-      studentId: w.students.Ana,
-      courseKey: course,
-      skillId: review.skillId,
-      form: review.form,
-      answers,
-    });
-    expect((await ask("getNext")).question).toMatchObject({
-      skillId: next.skillId,
-      reason: "class",
-    });
+    await save(review);
+    expect((await ask("getNext")).question.reason).toBe("class");
   });
 });

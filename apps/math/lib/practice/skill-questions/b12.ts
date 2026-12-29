@@ -85,6 +85,17 @@ const over = (top: string, bottom: string) => {
 };
 const ends = (xs: number[]) => [Math.min(...xs), Math.max(...xs)];
 
+const ORDER: Record<number, string[]> = {
+  1: ["Only"],
+  2: ["Least", "Greatest"],
+  3: ["Least", "Middle", "Greatest"],
+  4: ["Least", "Second", "Third", "Greatest"],
+};
+/** One field for each different value, from least to greatest. */
+const inOrder = (label: string, values: number[]): Field[] => {
+  const list = [...new Set(values)].sort((a, b) => a - b);
+  return list.map((x, j) => [`${ORDER[list.length][j]} ${label}`, x]);
+};
 const FRACTION = "You can enter a fraction such as −3/4.";
 const NEGATIVE = "A number in the form can be negative.";
 
@@ -215,21 +226,14 @@ const degreeAndLead = rotate(
   },
 );
 
-// ---------- 795: inverses of relations ----------
+// ---------- 795: inverses of quadratic functions ----------
 
-const LINEAR_CONTEXTS: [string, string, string][] = [
-  ["The cost of n shirts is C(n) = Rn + F dollars.", "total cost in dollars", "number of shirts"],
-  ["A tank contains V(t) = Rt + F liters after t minutes.", "volume in liters", "time in minutes"],
-  ["A taxi ride of m miles costs P(m) = Rm + F dollars.", "price in dollars", "distance in miles"],
-  ["A plant is H(w) = Rw + F cm tall after w weeks.", "height in cm", "time in weeks"],
-  ["A worker earns E(h) = Rh + F dollars for h hours of work.", "pay in dollars", "time in hours"],
-];
 const root = (inside: number, v = "x") => `√(${poly([1, inside], v)})`;
 
 const inverses = rotate(
   (i) => {
     const c = [9, 7, -4, 3, 12, -6, 5, -1, 10, -8][i % 10];
-    const left = i % 3 !== 1;
+    const left = (i + Math.floor(i / 10)) % 2 === 0;
     const m = 2 + (i % 5);
     const side = left ? "≤" : "≥";
     const correct = (left ? "−" : "") + root(-c);
@@ -283,74 +287,12 @@ const inverses = rotate(
         ["p", h],
         ["r", k],
         ["Sign in front of the root", signs[kind], signs],
-        [
-          `Output of the inverse at x = ${num(k + m * m)} (if there are two outputs, give the greater one)`,
-          kind === 1 ? h - m : h + m,
-        ],
+        ...inOrder(`output of the inverse at x = ${num(k + m * m)}`, [
+          ...(kind === 1 ? [] : [h + m]),
+          ...(kind === 0 ? [] : [h - m]),
+        ]),
       ],
       "Exchange x and y. Complete the square for y. Then take the square root of each side.",
-    );
-  },
-  (i) => {
-    const a = [3, -2, 5, 4, -3, 7, 2, -5, 6, -4][i % 10];
-    const c = [2, 3, 4, 5, 7][i % 5];
-    const b = [5, -7, 1, -9, 8, -3, 11, -2, 13, 7][i % 10];
-    const t = 2 + (i % 6);
-    return q(
-      `Let f(x) = (${poly([a, b])})/${c}. Find the inverse in the form f⁻¹(x) = mx + b. ${FRACTION}`,
-      [
-        ["Slope m of the inverse", c / a],
-        ["Constant b of the inverse", -b / a],
-        [`f⁻¹(${t})`, (c * t - b) / a],
-      ],
-      "Write y = f(x). Exchange x and y. Multiply each side by the denominator. Then solve for y.",
-    );
-  },
-  (i) => {
-    const kind = i % 4;
-    const [a, b, c, d] = pick(FOUR, i, 5339);
-    const [e, f, g, h] = pick(FOUR, i, 7267, (t) => t.every((y, j) => y !== [a, b, c, d][j]));
-    const xs = kind > 1 ? [a, b, c, a] : [a, b, c, d];
-    const ys = kind % 2 ? [e, f, f, h] : [e, f, g, h];
-    const names = [
-      "Both relations",
-      "Only the original relation",
-      "Only the inverse relation",
-      "Neither relation",
-    ];
-    const [low, high] = ends(ys);
-    return q(
-      `The vertices of a figure are the relation {${xs.map((x, j) => `(${num(x)}, ${num(ys[j])})`).join(", ")}}. Reflect the figure across the line y = x. The new vertices are the inverse relation.`,
-      [
-        [`Image of (${num(xs[1])}, ${num(ys[1])}): x-coordinate`, ys[1]],
-        [`Image of (${num(xs[1])}, ${num(ys[1])}): y-coordinate`, xs[1]],
-        ["Least number in the domain of the inverse", low],
-        ["Greatest number in the domain of the inverse", high],
-        ["Which relations are functions?", names[kind], names],
-      ],
-      "The reflection exchanges the two coordinates of each point. In a function, each input has only one output.",
-    );
-  },
-  (i) => {
-    const [text, input, output] = at(LINEAR_CONTEXTS, i);
-    const r = [12, 8, 3, 5, 15, 9, 6, 4, 7, 18][i];
-    const f = [45, 30, 4, 10, 25, 20, 50, 6, 16, 40][i];
-    const n = 3 + ((i * 3) % 8);
-    return q(
-      `${text.replace("R", String(r)).replace("F", String(f))} Find the inverse function in the form y = (x − p)/r. Then use it.`,
-      [
-        ["p", f],
-        ["r", r],
-        [`Output of the inverse when x = ${r * n + f}`, n],
-        choice(
-          "Meaning of the inverse function",
-          `Input: ${input}. Output: ${output}.`,
-          `Input: ${output}. Output: ${input}.`,
-          `Input: ${input}. Output: ${input}.`,
-          `Input: ${output}. Output: ${output}.`,
-        ),
-      ],
-      "Exchange the input and the output. Then solve for the new output.",
     );
   },
 );
@@ -743,14 +685,9 @@ const excludedInputs = rotate(
     const top = `${k}y${factor(p, "y")}(${poly(fromRoots(1, s, -s - 1), "y")})`;
     const quadratic = poly(fromRoots(1, p, r), "y");
     const bottom = m ? `${l}y${power(m)}(${quadratic})` : quadratic;
-    const [low, high] = ends(values);
     return q(
       `Find all values of y that the original denominator of ${over(top, bottom)} excludes. Do not cancel factors first.`,
-      [
-        ["Number of different excluded values", values.length],
-        ["Least excluded value", low],
-        ["Greatest excluded value", high],
-      ],
+      inOrder("excluded value", values),
       "Set the full original denominator equal to 0. Factor it. Then set each factor equal to 0.",
     );
   },
@@ -771,14 +708,11 @@ const excludedInputs = rotate(
   (i) => {
     const [p, r, s, t] = pick(FOUR, i, 1511);
     const divisorZero = i % 3 === 1 ? p : s;
-    const values = [...new Set([p, r, divisorZero, t])];
-    const [low, high] = ends(values);
+    const values = [p, r, divisorZero, t];
     return q(
       `Look at the division ${over(poly([2, 2 * i + 3]), expanded(1, p, r))} ÷ ${over(poly([1, -divisorZero]), poly([1, -t]))}. Find all values of x that make a denominator or the divisor equal to 0.`,
       [
-        ["Number of different excluded values", values.length],
-        ["Least excluded value", low],
-        ["Greatest excluded value", high],
+        ...inOrder("excluded value", values),
         ["Value that makes the divisor equal to 0", divisorZero],
       ],
       "Check both denominators. Then check the numerator of the divisor, because you cannot divide by 0.",
@@ -806,14 +740,13 @@ const excludedInputs = rotate(
     const bottomF = i % 2 ? poly([1, 0, -a * a, 0]) : poly([1, -a, 0, 0]);
     const valuesF = i % 2 ? [-a, 0, a] : [0, a];
     const bottomG = [poly([1, 0, c]), expanded(1, r, r), poly([1, 0, -(a + 1) * (a + 1)])][kind];
-    const countG = [0, 1, 2][kind];
-    const greatest = Math.max(...valuesF);
+    const valuesG = [[], [r], [-a - 1, a + 1]][kind];
     return q(
       `Find the real inputs that are not in the domain of each rational function. Function f: f(x) = ${over(poly([1, 0, -a * a]), bottomF)}. Function g: g(x) = ${over(poly([1, i + 2]), bottomG)}.`,
       [
-        ["Number of different excluded inputs for f", valuesF.length],
-        ["Greatest excluded input for f", greatest],
-        ["Number of different excluded inputs for g", countG],
+        ...inOrder("excluded input for f", valuesF),
+        ["Number of different excluded inputs for g", valuesG.length],
+        ...inOrder("excluded input for g", valuesG),
       ],
       "Use the original denominator of each function. Factor it. Count each different real zero one time.",
     );
@@ -845,13 +778,8 @@ const complexFractions = rotate(
     const t = 2 + (i % 3);
     return q(
       `Simplify the complex fraction ${bracket(over(`${a}x`, sum([1, "x"], [-k, "y"])))} / ${bracket(over(`${b}xy`, sum([c, "x²"], [-c * k * k, "y²"])))}. Write the result as N(x + My)/y. Then use the original fraction to find the excluded values of x when y = ${t}.`,
-      [
-        ["N", N],
-        ["M", k],
-        [`Greatest excluded value of x when y = ${t}`, k * t],
-        [`Least excluded value of x when y = ${t}`, -k * t],
-      ],
-      "Write the complex fraction as a division. Multiply by the reciprocal of the divisor. Factor the difference of squares.",
+      [["N", N], ["M", k], ...inOrder(`excluded value of x when y = ${t}`, [-k * t, 0, k * t])],
+      "Write the complex fraction as a division. Multiply by the reciprocal of the divisor. Factor the difference of squares. For the excluded values, also find where the divisor is 0.",
     );
   },
   (i) => {
@@ -902,7 +830,6 @@ const complexFractions = rotate(
     const d = up ? c - 1 : c + 1;
     const [a, b] = [2 + (i % 5), 1 + ((i * 3) % 6)];
     const s = up ? 1 : -1;
-    const values = [p, -p, s * c * p];
     const bx = sum([b, "x"]);
     const square = `(${poly([1, 0, -p * p])})`;
     return q(
@@ -911,8 +838,7 @@ const complexFractions = rotate(
         ["A", s * (a + b)],
         ["B", s * a * p],
         ["C", -s * c * p],
-        ["Greatest excluded value of x", Math.max(...values)],
-        ["Least excluded value of x", Math.min(...values)],
+        ...inOrder("excluded value of x", [p, -p, s * c * p]),
       ],
       "Write each small sum over one common denominator. Then divide. For the excluded values, also find where the full lower expression is 0.",
     );
@@ -920,15 +846,9 @@ const complexFractions = rotate(
   (i) => {
     const [a, r] = pick(TWO, i, 41, ([x, y]) => x + y !== 0);
     const [, m, n] = fromRoots(1, a, r);
-    const [low, high] = ends([0, a, r]);
     return q(
       `Simplify the complex fraction ${bracket(`1 − ${a * a}/x²`)} / ${bracket(`1${m ? ` ${m > 0 ? "+" : "−"} ${Math.abs(m)}/x` : ""} ${n > 0 ? "+" : "−"} ${Math.abs(n)}/x²`)}. Write the result in simplest form as (x + A)/(x + B). Then find the excluded values of x. ${NEGATIVE}`,
-      [
-        ["A", a],
-        ["B", -r],
-        ["Least excluded value of x", low],
-        ["Greatest excluded value of x", high],
-      ],
+      [["A", a], ["B", -r], ...inOrder("excluded value of x", [0, a, r])],
       "Multiply the numerator and the denominator by x². Then factor both polynomials. Use the original fraction for the excluded values.",
     );
   },
@@ -946,31 +866,18 @@ const simplify = rotate(
     );
     const r = Math.abs(c);
     const k = 1 + (i % 4);
-    const [low, high] = ends([p, s, r, -r]);
     return q(
       `Simplify ${over(`${k > 1 ? k : ""}${factor(p)}(${expanded(1, s, r)})`, `(${r * r} − x²)(${expanded(1, s, p)})`)}. Write the result as N/(x + B). Then find the values that the original denominator excludes. ${NEGATIVE}`,
-      [
-        ["N", -k],
-        ["B", r],
-        ["Least excluded value", low],
-        ["Greatest excluded value", high],
-      ],
+      [["N", -k], ["B", r], ...inOrder("excluded value", [p, s, r, -r])],
       "Factor each polynomial. Look for opposite factors, such as x − 5 and 5 − x. Their quotient is −1.",
     );
   },
   (i) => {
     const [p, s, r] = pick(THREE, i, 733, ([a, b, c]) => a + b !== 0 && a + c !== 0);
     const k = 2 + (i % 5);
-    const [low, high] = ends([0, p, r]);
     return q(
       `Simplify ${over(expanded(1, p, s), expanded(k, p, r, 0))}. Write the result as (x + A)/[Kx(x + B)]. Then find the values that the original denominator excludes. ${NEGATIVE}`,
-      [
-        ["A", -s],
-        ["K", k],
-        ["B", -r],
-        ["Least excluded value", low],
-        ["Greatest excluded value", high],
-      ],
+      [["A", -s], ["K", k], ["B", -r], ...inOrder("excluded value", [0, p, r])],
       "First take the greatest common factor out of the denominator. Then factor both trinomials and cancel the common factor.",
     );
   },
@@ -1171,31 +1078,18 @@ const multiplyDivide = rotate(
       [3, -1],
       [2, -7],
     ][i];
-    const [low, high] = ends([r, -b / a, -t / s]);
     return q(
       `Find the quotient ${over(poly(times([a, b], [a, b])), poly(times([s, t], [1, -r])))} ÷ ${over(poly([a, b]), expanded(1, r, r))}. Write the result as (${a}x + A)(x + B)/(${s}x + C), where A, B and C are integers. Then find the excluded values. ${FRACTION}`,
-      [
-        ["A", b],
-        ["B", -r],
-        ["C", t],
-        ["Least excluded value of x", low],
-        ["Greatest excluded value of x", high],
-      ],
+      [["A", b], ["B", -r], ["C", t], ...inOrder("excluded value of x", [r, -b / a, -t / s])],
       "Factor each polynomial. Multiply by the reciprocal of the divisor. For the excluded values, use each original denominator and the numerator of the divisor.",
     );
   },
   (i) => {
     const [p, a, r, b] = pick(FOUR, i, 1231, (t) => t[0] + t[1] !== 0);
     const u = [-9, 8, 9, -8, 7, -7][i % 6];
-    const [low, high] = ends([p, r, b, u]);
     return q(
       `Find the product ${over(expanded(1, p, a), expanded(1, r, b))} · ${over(expanded(1, r, u), expanded(1, p, u))}. Write the result as (x + A)/(x + B). Then find the excluded values. ${NEGATIVE}`,
-      [
-        ["A", -a],
-        ["B", -b],
-        ["Least excluded value of x", low],
-        ["Greatest excluded value of x", high],
-      ],
+      [["A", -a], ["B", -b], ...inOrder("excluded value of x", [p, r, b, u])],
       "Factor all four polynomials. Cancel a factor only when it is in a numerator and in a denominator. Use the original denominators for the excluded values.",
     );
   },
@@ -1287,15 +1181,9 @@ const addSubtract = rotate(
       if (x + y === 0 || x + z === 0) return false;
       return ![x, y, z].some((v) => Math.abs(v - zero) < 1e-9);
     });
-    const [low, high] = ends([p, a, b]);
     return q(
       `Simplify ${over(String(k), expanded(1, p, a))} ${minus ? "−" : "+"} ${over(String(m), expanded(1, p, b))}. The denominator of the result is the least common denominator, with a leading coefficient of 1. Write the numerator as Ax + B. Then find the excluded values. ${NEGATIVE}`,
-      [
-        ["A", k + s],
-        ["B", -k * b - s * a],
-        ["Least excluded value", low],
-        ["Greatest excluded value", high],
-      ],
+      [["A", k + s], ["B", -k * b - s * a], ...inOrder("excluded value", [p, a, b])],
       "Factor both denominators. The least common denominator uses the shared factor one time. Put the full second numerator in parentheses before you subtract.",
     );
   },
@@ -1713,21 +1601,22 @@ const rationalZeros = rotate(
     const [p, r, z] = pick(THREE, i, 853);
     const c = SQUARE_SUMS[i % 12];
     const a = 2 + (i % 7);
-    const types: [string, number, number][] = [
-      [over(poly([1, 0, c]), expanded(1, p, r)), 0, 2],
-      [over(expanded(1, p, p), expanded(1, p, r)), 0, 2],
-      [over(poly([1, 0, -a * a]), poly([1, 0, c])), 2, 0],
-      [over(expanded(1, z, z), expanded(1, p, r)), 1, 2],
-      [over(poly([1, -a, 0]), poly([1, -a])), 1, 1],
+    // [rule, real zeros, inputs that are not in the domain]
+    const types: [string, number[], number[]][] = [
+      [over(poly([1, 0, c]), expanded(1, p, r)), [], [p, r]],
+      [over(expanded(1, p, p), expanded(1, p, r)), [], [p, r]],
+      [over(poly([1, 0, -a * a]), poly([1, 0, c])), [-a, a], []],
+      [over(expanded(1, z, z), expanded(1, p, r)), [z], [p, r]],
+      [over(poly([1, -a, 0]), poly([1, -a])), [0], [a]],
     ];
-    const [f, g] = [types[i % 5], types[(i + 1 + (i % 3)) % 5]];
+    const [text, zeros, excluded] = types[i % 5];
     return q(
-      `Function f is f(x) = ${f[0]}. Function g is g(x) = ${g[0]}. For each function, count the different real inputs that are not in the domain. Then count the different real zeros.`,
+      `Function f is f(x) = ${text}. Find all the real inputs that are not in the domain. Then find all the real zeros. Count each different number one time.`,
       [
-        ["Excluded inputs of f", f[2]],
-        ["Real zeros of f", f[1]],
-        ["Excluded inputs of g", g[2]],
-        ["Real zeros of g", g[1]],
+        ["Number of excluded real inputs", excluded.length],
+        ...inOrder("excluded input", excluded),
+        ["Number of real zeros of f", zeros.length],
+        ...inOrder("zero of f", zeros),
       ],
       "Find the excluded inputs before you cancel. Then solve numerator = 0 and remove each solution that is excluded. A square of a real number is not negative.",
     );
@@ -1801,7 +1690,7 @@ const analyzeRational = rotate(
     return q(
       `Analyze f(x) = ${over(poly(top), poly(bottom))} before you draw its graph. ${FRACTION}`,
       [
-        same ? ["Greater zero of f: x =", Math.abs(p)] : ["Zero of f: x =", p],
+        ...inOrder("zero of f", same ? [-p, p] : [p]),
         ["Left vertical asymptote: x =", low],
         ["Right vertical asymptote: x =", high],
         ["Horizontal asymptote: y =", same ? m / n : 0],
@@ -1919,20 +1808,17 @@ const verticalAsymptotes = rotate(
   (i) => {
     const [p, r, z] = pick(THREE, i, 541);
     const kind = i % 3;
-    const [text, inputs, lines, x] = [
-      [over(expanded(1, p, r), `${factor(p)}²`), 1, 1, p],
-      [over(`${factor(p)}²`, expanded(1, p, r)), 2, 1, r],
-      [over(`${factor(p)}${factor(z)}`, `${factor(p)}²${factor(r)}`), 2, 2, Math.max(p, r)],
-    ][kind] as [string, number, number, number];
+    const [text, inputs, lines] = [
+      [over(expanded(1, p, r), `${factor(p)}²`), 1, [p]],
+      [over(`${factor(p)}²`, expanded(1, p, r)), 2, [r]],
+      [over(`${factor(p)}${factor(z)}`, `${factor(p)}²${factor(r)}`), 2, [p, r]],
+    ][kind] as [string, number, number[]];
     return q(
       `Find the vertical asymptotes of p(x) = ${text}. Compare the number of equal factors in the numerator and in the denominator.`,
       [
         ["Number of different excluded inputs", inputs],
-        ["Number of vertical asymptotes", lines],
-        [
-          lines === 1 ? "Vertical asymptote: x =" : "Vertical asymptote farthest to the right: x =",
-          x,
-        ],
+        ["Number of vertical asymptotes", lines.length],
+        ...inOrder("x-value of a vertical asymptote", lines),
       ],
       "One factor of the numerator cancels only one equal factor of the denominator. Look for factors that remain in the denominator.",
     );
@@ -1957,22 +1843,23 @@ const verticalAsymptotes = rotate(
     const c = SQUARE_SUMS[i % 12];
     const r = [3, -2, 5, -4, 1, 6, -7, 2, -1, 4, -5, 7, -3, 8, -6][i];
     const a = 2 + (i % 5);
-    const pool: [string, number, number][] = [
-      [over("1", poly([1, 0, c, 0])), 1, 0],
-      [over(poly([1, -r]), poly(times([1, -r], [1, 0, c]))), 0, 0],
-      [over(poly([1, r + 9]), poly(times([1, -r], [1, 0, c]))), 1, r],
-      [over(poly([1, 0, c]), poly([1, 0, -a * a])), 2, a],
+    const pool: [string, number[]][] = [
+      [over("1", poly([1, 0, c, 0])), [0]],
+      [over(poly([1, -r]), poly(times([1, -r], [1, 0, c]))), []],
+      [over(poly([1, r + 9]), poly(times([1, -r], [1, 0, c]))), [r]],
+      [over(poly([1, 0, c]), poly([1, 0, -a * a])), [-a, a]],
     ];
     const f = pool[[0, 2, 3][i % 3]];
     const g = pool[[1, 3, 0, 2][i % 4]];
     const same = f[0] === g[0];
     const other = same ? pool[1] : g;
     return q(
-      `Function f is f(x) = ${f[0]}. Function g is g(x) = ${other[0]}. Find the real vertical asymptotes of each graph. For f, give the location of the asymptote. If there are two, give the greater x-value.`,
+      `Function f is f(x) = ${f[0]}. Function g is g(x) = ${other[0]}. Find the real vertical asymptotes of each graph. Then give all their x-values.`,
       [
-        ["Number of vertical asymptotes of f", f[1]],
-        ["Location on f: x =", f[2]],
-        ["Number of vertical asymptotes of g", other[1]],
+        ["Number of vertical asymptotes of f", f[1].length],
+        ...inOrder("x-value of an asymptote of f", f[1]),
+        ["Number of vertical asymptotes of g", other[1].length],
+        ...inOrder("x-value of an asymptote of g", other[1]),
       ],
       "Factor each denominator. A factor such as x² + 9 has no real zero. Cancel each factor that is also in the numerator.",
     );

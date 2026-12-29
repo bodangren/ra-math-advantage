@@ -1379,9 +1379,9 @@ const graphFromPoint = rotate(
 // ---------- 133: correlation and causation ----------
 
 const WHY = {
-  third: "One other factor changes both quantities",
-  reverse: "The claim has the cause and the effect in the wrong order",
-  chance: "The two quantities match by coincidence",
+  third: "One other factor can change both quantities",
+  reverse: "The second quantity can cause the first quantity",
+  chance: "The two quantities can match by coincidence",
 };
 /** Report, claim, one true and three other statements, one explanation and three other facts, kind. */
 const causeRows: [string, string, string[], string[], keyof typeof WHY][] = [
@@ -1803,11 +1803,15 @@ const correlationCausation = rotate(
   (i) => {
     const [report, claim, statements, facts, why] = at(mixedCauses, i);
     return q(
-      `${report} A person claims: “${claim}” Explain why the report does not prove this claim.`,
+      `${report} A person claims: “${claim}” The report shows only a relationship. It does not prove a cause. Find another possible explanation. The report cannot show if that explanation is the true one.`,
       [
         choice("Statement that the report supports", statements[0], ...statements.slice(1)),
-        choice("Fact that explains the pattern without the claim", facts[0], ...facts.slice(1)),
-        oneOf("Problem with the claim", WHY[why], Object.values(WHY)),
+        choice(
+          "Statement that, if it is true, can explain the pattern without the claim",
+          facts[0],
+          ...facts.slice(1),
+        ),
+        oneOf("Type of this possible explanation", WHY[why], Object.values(WHY)),
       ],
       "First state only what the data show. Then ask what else can produce the same pattern. Do not assume that the first quantity causes the second.",
     );

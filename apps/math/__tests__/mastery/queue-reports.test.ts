@@ -213,7 +213,7 @@ describe("Scenario 8: a student is perfect in Lesson 9.1", () => {
   }
 
   it("six perfect exercises give evidence for the two objectives of the lesson", async () => {
-    const { w, answers, Ana, Ben } = await perfect([...examples["9a"], ...examples["9b"]]);
+    const { w, answers } = await perfect([...examples["9a"], ...examples["9b"]]);
     expect(answers.map(({ score, maxScore }) => [score, maxScore])).toEqual([
       [1, 1],
       [3, 3],

@@ -3,7 +3,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.7.1.graph-systems-of-linear-equations-and-determine-the-number-o",
+        "skill": "math.us-hs.skill.determine-a-system-solution-from-a-graph",
         "question": "Graph y = 2x − 7 and y = −x + 5 on paper. Find the solution of the system. Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(4,1)",
@@ -46,7 +46,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.7.1.graph-systems-of-linear-equations-and-determine-the-number-o",
+        "skill": "math.us-hs.skill.solve-and-interpret-a-contextual-system",
         "question": "Tank A holds 40 liters of water and loses 2 liters each minute. Tank B holds 10 liters and gains 3 liters each minute. Graph the amount of water in each tank on paper. After how many minutes do the tanks hold the same amount?",
         "answer": 6,
         "wrong": [
@@ -128,7 +128,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.7.3.solve-systems-of-linear-equations-using-elimination-by-addit",
+        "skill": "math.us-hs.skill.choose-addition-or-subtraction-for-direct-elimination",
         "question": "A system is 7x − 4y = 10 and 7x + 9y = 36. What is the best first step for elimination?",
         "options": [
           "Add the equations to eliminate x.",
@@ -158,7 +158,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.7.3.solve-systems-of-linear-equations-using-elimination-by-addit",
+        "skill": "math.us-hs.skill.solve-systems-of-linear-equations-by-subtracting-the-equations",
         "question": "Use elimination to solve 5x + 2y = 4 and 3x + 2y = 8. Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(-2,7)",
@@ -174,7 +174,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.7.3.solve-systems-of-linear-equations-using-elimination-by-addit",
+        "skill": "math.us-hs.skill.solve-systems-of-linear-equations-by-subtracting-the-equations",
         "question": "At a cinema, 2 adult tickets and 5 child tickets cost $61. 2 adult tickets and 2 child tickets cost $40. What is the price of one adult ticket, in dollars?",
         "answer": 13,
         "wrong": [
