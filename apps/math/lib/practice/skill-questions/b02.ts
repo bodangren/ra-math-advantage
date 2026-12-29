@@ -285,10 +285,15 @@ function quadraticTrig(seed: number) {
   const list = zerosOf(item)
     .map((u) => from + turn(u - from))
     .sort((a, b) => a - b);
+  const [a, b, c, d] = item.p < 2 ? [item.p, item.s, 2, item.r] : [2, item.r, item.p, item.s];
   const roots = [-item.r / 2, -item.s / item.p].sort((a, b) => a - b);
   return q(
-    `Solve ${equation} for ${interval}. First let u = ${item.f} θ and solve the quadratic equation for u by factoring. Then find the angles. ${ORDERED}`,
+    `Solve ${equation} for ${interval}. Let u = ${item.f} θ. Factor the quadratic as (au + b)(cu + d) = 0. Use integers with 0 < a < c. Find both roots of the quadratic. Then find the angles. ${ORDERED}`,
     [
+      ["a in au + b", a],
+      ["b in au + b", b],
+      ["c in cu + d", c],
+      ["d in cu + d", d],
       ["Smaller root u of the quadratic equation", roots[0]],
       ["Larger root u of the quadratic equation", roots[1]],
       ...solutionFields(list),
@@ -297,52 +302,47 @@ function quadraticTrig(seed: number) {
   );
 }
 
-/** Inequalities with a solution of one or two open or closed intervals. */
-const inequalityCases = later(() => {
-  const find = (item: Factors, k: number) =>
-    (["<", ">", "≤", "≥"] as const).flatMap((relation) => {
-      const value = (u: number) => {
-        const x = Math[item.f]((u * Math.PI) / 12);
-        return Math.round((2 * x + item.r) * (item.p * x + item.s) * 1e6);
-      };
-      const wants = relation === "<" || relation === "≤" ? -1 : 1;
-      const zeros = zerosOf(item);
-      const cuts = [...zeros.filter((u) => u > 0), 24];
-      const intervals: [number, number][] = [];
-      let from = 0;
-      for (const to of cuts) {
-        if (Math.sign(value((from + to) / 2)) === wants) intervals.push([from, to]);
-        from = to;
-      }
-      // The ends 0 and 2π must not change the type of an interval, and no zero is alone.
-      const ends = intervals.flat();
-      const strict = relation === "<" || relation === ">";
-      const clean =
-        ends.every((u) => value(u % 24) === 0) &&
-        (strict ||
-          (new Set(ends).size === ends.length &&
-            ends.every((u) => u > 0 && u < 24) &&
-            zeros.every((u) => ends.includes(u))));
-      return clean && (intervals.length === 1 || intervals.length === 2)
-        ? [{ item, k, relation, ends }]
-        : [];
-    });
-  const one = factorCases([1, 10], [2, 9], [3, 7], [3, 8]).flatMap((item) => find(item, 1));
-  const both = [1, 2, 3].flatMap((k) => find({ f: "cos", r: 1, p: 1, s: -1 }, k));
-  // Every tenth form has an equation with two factors that give angles.
-  return [...both.slice(0, 6).flatMap((x, j) => [x, ...one.slice(9 * j, 9 * j + 9)])];
-});
+const inequalityCases = later(() => factorCases([1, 10], [2, 9], [3, 7], [3, 8]));
 
 function quadraticTrigInequality(seed: number) {
-  const { item, k, relation, ends } = at(inequalityCases(), seed);
+  // Keep each seed's polynomial. Every tenth form has an extra zero at θ = 0.
+  const group = Math.floor(seed / 10);
+  const zeroAtStart = seed % 10 === 0;
+  const n = seed - group - 1;
+  const pair = Math.floor(n / 2);
+  const item: Factors = zeroAtStart ? { f: "cos", r: 1, p: 1, s: -1 } : at(inequalityCases(), pair);
+  const k = zeroAtStart ? 1 + Math.floor(group / 2) : 1;
   const [square, middle, last] = expanded(item, k);
   const left = `${square}${plus(middle)}${plus(last)}`;
-  const mark = relation === "<" || relation === ">" ? "<" : "≤";
-  const part = (a: string, b: string) => `${a} ${mark} θ ${mark} ${b}`;
+  const [A, B] = zerosOf(item).filter((u) => u > 0);
+  const signs = [A / 2, (A + B) / 2, (B + 24) / 2].map((u) => {
+    const x = Math[item.f]((u * Math.PI) / 12);
+    return (2 * x + item.r) * (item.p * x + item.s) > 0 ? "Positive" : "Negative";
+  });
+  // Rotate the solution across pairs. The lesson exclusions can remove one form of a pair.
+  const outside = zeroAtStart ? group % 2 === 0 : pair % 2 === 1;
+  const strict = zeroAtStart || (n + Math.floor(pair / 2)) % 2 === 0;
+  const positive = signs[outside ? 0 : 1] === "Positive";
+  const relation = strict ? (positive ? ">" : "<") : positive ? "≥" : "≤";
+  const includeZero = outside && !zeroAtStart;
+  const intervals = ["0 < θ < A", "A < θ < B", "B < θ < 2π"];
+  const outer = `${intervals[0]} or ${intervals[2]}`;
   return q(
-    `Solve ${left} ${relation} 0 for 0 ≤ θ < 2π. ${ends.length === 4 ? `The solution is ${part("A", "B")} or ${part("C", "D")}, with A < B ≤ C < D.` : `The solution is one interval, ${part("A", "B")}.`}`,
-    ends.map((angle, i) => angleField("ABCD"[i], angle)),
-    "Write the left side as a product. Find the angles that make each factor zero. Put them on a sign chart from 0 to 2π and test one angle in each interval.",
+    `Solve ${left} ${relation} 0 for 0 ≤ θ < 2π. Let A and B be the zeros of the left side with 0 < A < B < 2π. Complete the sign chart. Select the open intervals in the solution. Then select the endpoints that belong to the solution.`,
+    [
+      angleField("A", A),
+      angleField("B", B),
+      ...intervals.map((interval, i) =>
+        pick(`Sign of the left side for ${interval}`, ["Positive", "Negative"], signs[i]),
+      ),
+      pick("Open intervals in the solution", [...intervals, outer], outside ? outer : intervals[1]),
+      pick(
+        "Which of 0, A, B and 2π are in the solution?",
+        ["None", "0 only", "A and B", "0, A and B", "A, B and 2π", "All four"],
+        includeZero ? (strict ? "0 only" : "0, A and B") : strict ? "None" : "A and B",
+      ),
+    ],
+    "Factor the left side. Find the zeros. Test one angle in each open interval. Check the inequality and the given domain at each endpoint.",
   );
 }
 

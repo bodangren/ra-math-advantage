@@ -3,6 +3,7 @@ import { outcomeText } from "@/lib/practice/outcome";
 import Link from "next/link";
 import { AnswerFields, useFormReady } from "./AnswerFields";
 import { LocalTime } from "./LocalTime";
+import { PolarPlot } from "./PolarPlot";
 import { useState, useRef } from "react";
 import { numericAnswer } from "@math-platform/practice-core";
 import type { publicProblem, checkProblem, im3SkillSets } from "@/lib/practice/im3-skills";
@@ -27,6 +28,36 @@ export function Diagram({
   answers: string[];
 }) {
   const { points, kind, description } = chart;
+  if (kind === "polar") return <PolarPlot chart={chart} answers={answers} />;
+  if (kind === "steps" && chart.pieces) {
+    const { middle, end } = chart.pieces;
+    return (
+      <div className="grid gap-3 md:grid-cols-2">
+        <figure>
+          <figcaption>Steps of g</figcaption>
+          <Diagram chart={{ ...chart, pieces: undefined }} answers={answers} />
+        </figure>
+        <figure>
+          <figcaption>Pieces of f</figcaption>
+          <Diagram
+            chart={{
+              kind: "pieces",
+              description: "The two pieces of f.",
+              pieces: chart.pieces,
+              points: [
+                [middle, 0],
+                [middle, 0],
+                [end ? 0 : middle - 1, 0],
+                [end ?? middle + 1, 0],
+              ],
+              inputStart: 0,
+            }}
+            answers={answers.slice(4, 8).concat(answers[3])}
+          />
+        </figure>
+      </div>
+    );
+  }
   if (kind === "space") {
     const coords = answers.slice(0, 3).map(numericAnswer);
     const complete = coords.length === 3 && coords.every((v) => v !== undefined);
@@ -131,12 +162,47 @@ export function Diagram({
         return y === undefined || Math.abs(y) > 100000 ? [] : [[x, y] as Point];
       })
     : points;
-  const xs = [0, ...points.map(([x]) => x), ...(chart.comparison ?? []).map(([x]) => x)];
-  const ys = [0, 1, ...data.map(([, y]) => y), ...(chart.comparison ?? []).map(([, y]) => y)];
-  const x0 = Math.min(...xs),
+  const vertices = (chart.comparison?.length ?? 1) - 1;
+  if (kind === "polygon") {
+    if (chart.given) data.push(chart.given);
+    const pairs = vertices - data.length;
+    for (let i = 0; i < pairs; i++) {
+      const a = numericAnswer(answers[2 * i] ?? "");
+      const b = numericAnswer(answers[2 * i + 1] ?? "");
+      if (a !== undefined && b !== undefined && Math.max(Math.abs(a), Math.abs(b)) <= 100000)
+        data.push([a, b]);
+    }
+  }
+  const boundary = kind === "steps" ? points[0][0] + 0.5 : 0;
+  const closed = kind === "steps" && answers[2];
+  const included = kind === "pieces" && answers[4];
+  const xs =
+    kind === "pieces"
+      ? points.map(([x]) => x)
+      : kind === "steps"
+        ? [boundary - 1, boundary + 1]
+        : [
+            0,
+            ...points.map(([x]) => x),
+            ...data.map(([x]) => x),
+            ...(chart.comparison ?? []).map(([x]) => x),
+          ];
+  const ys =
+    (kind === "steps" || kind === "pieces") && data.length
+      ? data.flatMap(([, y]) => [y - 0.5, y + 0.5])
+      : [0, 1, ...data.map(([, y]) => y), ...(chart.comparison ?? []).map(([, y]) => y)];
+  let x0 = Math.min(...xs),
     x1 = Math.max(...xs),
     y0 = Math.floor(Math.min(...ys)),
     y1 = Math.ceil(Math.max(...ys));
+  if (kind === "polygon") {
+    // Keep horizontal and vertical units equal so the image has the right shape.
+    const scale = Math.max((x1 - x0) / 300, (y1 - y0) / 166);
+    x0 = (x0 + x1 - 300 * scale) / 2;
+    x1 = x0 + 300 * scale;
+    y0 = (y0 + y1 - 166 * scale) / 2;
+    y1 = y0 + 166 * scale;
+  }
   const x = (v: number) => 44 + (300 * (v - x0)) / (x1 - x0);
   const y = (v: number) => 190 - (166 * (v - y0)) / (y1 - y0);
   const line = (ps: Point[]) => ps.map(([a, b]) => x(a) + "," + y(b)).join(" ");
@@ -152,7 +218,13 @@ export function Diagram({
       className="mx-auto w-full max-w-lg"
       role="img"
       aria-label={
-        submitted ? description + " " + data.map((p) => p.join(", ")).join(". ") : description
+        submitted
+          ? description +
+            " " +
+            data.map((p) => p.join(", ")).join(". ") +
+            (closed ? ". " + closed + " step includes x = " + boundary + "." : "") +
+            (included ? ". " + included + " piece includes x = " + chart.pieces!.middle + "." : "")
+          : description
       }
     >
       {ticks(x0, x1).map((t) => (
@@ -180,30 +252,95 @@ export function Diagram({
           fill="none"
         />
       )}
-      {kind === "histogram"
-        ? data.map(([a, b]) => (
-            <rect
-              key={a}
-              x={x(a) - 28}
-              y={y(b)}
-              width={56}
-              height={y(0) - y(b)}
-              fill="currentColor"
-            />
-          ))
-        : kind === "curve"
-          ? segments.map((ps, j) => (
-              <polyline
-                key={j}
-                points={line(ps)}
-                stroke="currentColor"
-                strokeWidth="2"
-                fill="none"
-              />
+      {kind === "polygon" && data.length === vertices && (
+        <polygon points={line(data)} stroke="currentColor" strokeWidth="2" fill="none" />
+      )}
+      {kind === "pieces"
+        ? [0, 1].map((i) => {
+            const at = numericAnswer(answers[i] ?? "");
+            const away = numericAnswer(answers[i + 2] ?? "");
+            if (
+              at === undefined ||
+              away === undefined ||
+              Math.max(Math.abs(at), Math.abs(away)) > 100000
+            )
+              return null;
+            const cx = x(points[i][0]),
+              cy = y(at),
+              toX = x(points[i + 2][0]),
+              toY = y(away);
+            const open = "oklch(var(--background))";
+            const fill = included === (i === 0 ? "Left" : "Right") ? "currentColor" : open;
+            const same = at === numericAnswer(answers[1 - i] ?? "");
+            return (
+              <g key={i} stroke="currentColor" strokeWidth="2">
+                <line x1={cx} y1={cy} x2={toX} y2={toY} />
+                {included && (
+                  <circle
+                    cx={cx}
+                    cy={cy}
+                    r="5"
+                    fill={same && included !== "Neither" ? "currentColor" : fill}
+                  />
+                )}
+                {chart.pieces!.end ? (
+                  <circle cx={toX} cy={toY} r="5" fill={i === 0 ? open : "currentColor"} />
+                ) : (
+                  <path
+                    d="M-8 -4L0 0L-8 4"
+                    fill="none"
+                    transform={`translate(${toX} ${toY}) rotate(${(Math.atan2(toY - cy, toX - cx) * 180) / Math.PI})`}
+                  />
+                )}
+              </g>
+            );
+          })
+        : kind === "steps"
+          ? data.map(([a, b]) => (
+              <g key={a} stroke="currentColor" strokeWidth="2">
+                <line x1={x(a - 0.5)} x2={x(a + 0.5)} y1={y(b)} y2={y(b)} />
+                {closed && (
+                  <>
+                    <circle
+                      cx={x(a - 0.5)}
+                      cy={y(b)}
+                      r="5"
+                      fill={closed === "Right" ? "currentColor" : "oklch(var(--background))"}
+                    />
+                    <circle
+                      cx={x(a + 0.5)}
+                      cy={y(b)}
+                      r="5"
+                      fill={closed === "Left" ? "currentColor" : "oklch(var(--background))"}
+                    />
+                  </>
+                )}
+              </g>
             ))
-          : data.map(([a, b], i) => (
-              <circle key={i} cx={x(a)} cy={y(b)} r="4" fill="currentColor" />
-            ))}
+          : kind === "histogram"
+            ? data.map(([a, b]) => (
+                <rect
+                  key={a}
+                  x={x(a) - 28}
+                  y={y(b)}
+                  width={56}
+                  height={y(0) - y(b)}
+                  fill="currentColor"
+                />
+              ))
+            : kind === "curve"
+              ? segments.map((ps, j) => (
+                  <polyline
+                    key={j}
+                    points={line(ps)}
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    fill="none"
+                  />
+                ))
+              : data.map(([a, b], i) => (
+                  <circle key={i} cx={x(a)} cy={y(b)} r="4" fill="currentColor" />
+                ))}
     </svg>
   );
 }

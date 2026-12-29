@@ -111,6 +111,26 @@ it("counts unchanged questions once across versions and keeps teacher evidence s
   await add(log, 2, 2, 2);
   await add(order, 2, 4, 5);
   await add(log, 2, 5, 3);
+  await add("math.us-hs.skill.graph-dilated-images-and-find-perimeter-relationships", 3, 0, 5);
+  await add("math.us-hs.skill.classify-and-graph-polar-functions", 3, 2, 3);
+  await add("math.us-hs.skill.graph-limacons-cardioids-and-polar-circles", 3, 5, 3);
+  await add("math.us-hs.skill.solve-quadratic-trigonometric-equations-by-factoring", 3, 6, 5);
+  await add(
+    "math.us-hs.skill.solve-quadratic-trigonometric-inequalities-with-a-sign-chart",
+    3,
+    1,
+    2,
+  );
+  await add(
+    "math.us-hs.skill.graph-piecewise-defined-functions-and-step-functions-greates",
+    3,
+    1,
+    6,
+  );
+  await add(graph, 3, 2, 7);
+  const conversion = "math.us-hs.skill.logarithms-with-negative-and-fractional-exponents";
+  await add(conversion, 3, 0, 2);
+  await add(conversion, 3, 1, 2);
   await add(graph, VERSION, 1, 7);
   expect((await results()).map((r) => r.skillId)).toEqual([
     unchanged,
@@ -118,6 +138,8 @@ it("counts unchanged questions once across versions and keeps teacher evidence s
     sas,
     order,
     log,
+    graph,
+    conversion,
     graph,
   ]);
 });

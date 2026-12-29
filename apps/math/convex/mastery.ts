@@ -33,10 +33,23 @@ import { studentStartUnit } from "./lib/class_start";
 import { activeLessonAssignments } from "./teacher/content_authoring";
 
 /** Increase this number when a change gives a form another question or another key. */
-export const VERSION = 3;
+export const VERSION = 4;
 
 /** Some older forms asked only for the final answer. Keep the attempt, but do not infer the method. */
 function showsRequiredWork(id: string, form: number, parts: number, version: number) {
+  if (version < 4) {
+    switch (id) {
+      case "math.us-hs.skill.logarithms-with-negative-and-fractional-exponents":
+        return form % 2 === 1;
+      case "math.us-hs.skill.graph-dilated-images-and-find-perimeter-relationships":
+      case "math.us-hs.skill.graph-piecewise-defined-functions-and-step-functions-greates":
+      case "math.us-hs.skill.classify-and-graph-polar-functions":
+      case "math.us-hs.skill.graph-limacons-cardioids-and-polar-circles":
+      case "math.us-hs.skill.solve-quadratic-trigonometric-equations-by-factoring":
+      case "math.us-hs.skill.solve-quadratic-trigonometric-inequalities-with-a-sign-chart":
+        return false;
+    }
+  }
   if (version >= 3) return true;
   switch (id) {
     case "math.us-hs.skill.find-the-midpoint-of-a-segment-in-three-dimensional-space-an":

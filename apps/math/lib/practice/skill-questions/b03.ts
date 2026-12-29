@@ -779,13 +779,34 @@ const CURVES = [
   "Limaçon without an inner loop",
 ];
 
+const POLAR_NOTE = "Use radians. Enter each signed radius r to draw the graph.";
+/** Each index h marks θ = hπ/(2n). In a reverse problem the student must find n. */
+function polarPlot(n: number | undefined, radius: (h: number) => number, indices = [0, 1, 2, 3]) {
+  return {
+    fields: indices.map((h): Field => {
+      const t = n === undefined ? ["0", "π/(2n)", "π/n", "3π/(2n)"][h] : angle(h, 2 * n);
+      return [`r at θ = ${t}`, radius(h) + 0];
+    }),
+    chart: {
+      kind: "polar" as const,
+      inputStart: 0,
+      points: indices.map((h): [number, number] => [h, 0]),
+      ...(n !== undefined && { turns: n }),
+      ...(indices[0] > 0 && { partial: true }),
+      description: "The polar graph uses the signed radii that you enter.",
+    },
+  };
+}
+
 const polarRoses = rotate(
   (i) => {
     const [a, f, n] = at(roses, i);
     const tips = f === "sin" ? 3 : n % 2 === 0 ? 2 : a > 0 ? 0 : 1;
+    const plot = polarPlot(n, (h) => a * quarter(f, h));
     return q(
-      `Draw the polar graph of ${polar(a, f, n)} for 0 ≤ θ ≤ 2π. Use a table of θ and r to find the features. ${PI_NOTE}`,
+      `Draw the polar graph of ${polar(a, f, n)} for 0 ≤ θ ≤ 2π. ${POLAR_NOTE} ${PI_NOTE}`,
       [
+        ...plot.fields,
         ["Number of petals", n % 2 ? n : 2 * n],
         ["Length of each petal", Math.abs(a)],
         [
@@ -795,15 +816,26 @@ const polarRoses = rotate(
         ["Where on the x-axis does the graph have petal tips?", AXIS_TIPS[tips], AXIS_TIPS],
       ],
       "Check if the number that multiplies θ is odd or even. Then find r at θ = 0 and at θ = π. Remember the direction of a negative radius.",
+      plot.chart,
     );
   },
   (i) => {
     const { a, f, n, start, length, tip, part } = at(at(tracesByPart, i), i);
+    const plot = polarPlot(
+      n,
+      (h) => a * quarter(f, h),
+      Array.from({ length: length + 1 }, (_, j) => start + j),
+    );
+    // On a half petal, also check the radius one third of the way from the pole to the tip.
+    if (length === 1) {
+      const pole = start === tip ? start + 1 : start;
+      plot.chart.points.push([(2 * pole + tip) / 3, 0]);
+      plot.fields.push([`r at θ = ${angle(2 * pole + tip, 6 * n)}`, -a / 2]);
+    }
     return q(
-      `The full graph of ${polar(a, f, n)} is a rose. Draw only the part for ${angle(start, 2 * n)} ≤ θ ≤ ${angle(start + length, 2 * n)}. One petal tip in this part has a negative radius. Find where you plot this tip. ${PI_NOTE}`,
+      `The full graph of ${polar(a, f, n)} is a rose. Draw only the part for ${angle(start, 2 * n)} ≤ θ ≤ ${angle(start + length, 2 * n)}. ${POLAR_NOTE} Find the petal tip with a negative radius. ${PI_NOTE}`,
       [
-        [`r at θ = ${angle(start, 2 * n)}`, a * quarter(f, start)],
-        [`r at θ = ${angle(start + length, 2 * n)}`, a * quarter(f, start + length)],
+        ...plot.fields,
         ["Angle θ in this part where r is most negative (multiple of π)", tip / (2 * n)],
         [
           "Direction φ from the pole to the plotted tip, 0 ≤ φ < 2π (multiple of π)",
@@ -812,6 +844,7 @@ const polarRoses = rotate(
         ["Part of the rose that you draw", PARTS[part], PARTS],
       ],
       "Find the angles in this part where r is 0 and where the size of r is greatest. A negative radius points opposite to the angle θ.",
+      plot.chart,
     );
   },
   (i) => {
@@ -833,21 +866,19 @@ const polarRoses = rotate(
         [2, "cos", 9],
         [7, "sin", 2],
         [8, "cos", 4],
-        [5, "sin", 9],
+        [8, "sin", 9],
         [11, "cos", 3],
         [12, "sin", 3],
         [3, "cos", 8],
       ] as [number, Wave, number][],
       i,
     );
+    const plot = polarPlot(undefined, (h) => a * quarter(f, h));
     return q(
-      `A rose has ${n % 2 ? n : 2 * n} petals. Each petal has length ${a}. ${f === "cos" ? `One petal tip is at the rectangular point (${a}, 0).` : "The graph has no petal tip on the x-axis."} Write the equation as r = a sin(nθ) or r = a cos(nθ). Use a > 0 and a positive integer n.`,
-      [
-        ["a", a],
-        ["n", n],
-        ["Function in the equation", f, ["sin", "cos", "tan"]],
-      ],
+      `A rose has ${n % 2 ? n : 2 * n} petals. Each petal has length ${a}. ${f === "cos" ? "One petal points along the positive x-axis." : "The graph has no petal tip on the x-axis."} Write the equation as r = a sin(nθ) or r = a cos(nθ). Use a > 0 and a positive integer n. Draw the rose for 0 ≤ θ ≤ 2π. ${POLAR_NOTE}`,
+      [...plot.fields, ["a", a], ["n", n], ["Function in the equation", f, ["sin", "cos", "tan"]]],
       "Use the number of petals to find n. Check if this number is odd or even. Then test θ = 0 in each equation.",
+      plot.chart,
     );
   },
 );
@@ -858,9 +889,11 @@ const polarLimacons = rotate(
     const h = (f === "cos" ? 2 : 3) - (b < 0 ? 2 : 0);
     const r = a - Math.abs(b);
     const [axis, value] = f === "cos" ? ["x", r * quarter("cos", h)] : ["y", r * quarter("sin", h)];
+    const plot = polarPlot(1, (j) => a + b * quarter(f, j));
     return q(
-      `Draw the polar graph of r = ${sum([a, ""], [b, `${f} θ`])} for 0 ≤ θ ≤ 2π. Find r at each quarter turn. Then find the features of the graph.`,
+      `Draw the polar graph of r = ${sum([a, ""], [b, `${f} θ`])} for 0 ≤ θ ≤ 2π. ${POLAR_NOTE} Then find the features of the graph.`,
       [
+        ...plot.fields,
         ["Type of curve", limaconKind(a, b), LIMACONS],
         ["Greatest distance from the pole", a + Math.abs(b)],
         ["Location of the point with the greatest distance", AXES[(h + 2) % 4], AXES],
@@ -870,36 +903,44 @@ const polarLimacons = rotate(
         ],
       ],
       "Compare the constant with the size of the coefficient. If r is negative, plot the point in the opposite direction.",
+      plot.chart,
     );
   },
   (i) => {
-    const kind = [0, 1, 4, 5][i % 4];
+    const kind = i % 4;
     const turn = Math.floor(i / 4);
     const k = 3 + ((i * 2) % 5);
     const f = at(WAVES, i + turn);
     // The circle through the pole gets an angle where the point is not at the pole.
     const h =
-      kind === 1
-        ? 2 * (turn % 2) + (f === "sin" ? 1 : 0)
-        : ((i * 3 + turn) % 4) + (kind === 0 ? 1 : 0);
-    const v = quarter(f, h);
-    const [rule, r] = (
-      [
-        [`r = ${turn % 2 ? num(-k) : k}`, turn % 2 ? -k : k],
-        [polar(k, f, 1), k * v],
-        [`r = ${sum([k, ""], [k + 2, `${f} θ`])}`, k + (k + 2) * v],
-        [`r = ${sum([k + 4, ""], [-k, `${f} θ`])}`, k + 4 - k * v],
-      ] as [string, number][]
-    )[i % 4];
+      kind === 0
+        ? 1 + (turn % 3)
+        : kind === 1
+          ? 2 * (turn % 2) + (f === "sin" ? 1 : 0)
+          : (i * 3 + turn) % 4;
+    const [a, b] = [
+      [turn % 2 ? -k : k, 0],
+      [0, k],
+      [k, k + 2],
+      [k + 4, -k],
+    ][kind];
+    const radius = (j: number) => a + b * quarter(f, j);
+    const r = radius(h);
+    const plot = polarPlot(1, radius, b ? undefined : [0]);
+    const given = b
+      ? `The equation is r = ${sum([a, ""], [b, `${f} θ`])}.`
+      : `A polar curve has constant r. At θ = π/3, x = ${num(a / 2)}. Use x = r cos θ to find r.`;
     const clean = (x: number) => (x === 0 ? 0 : x);
     return q(
-      `A polar graph has the equation ${rule}. Name the type of curve. Then find the rectangular coordinates of its point at θ = ${angle(h, 2)}.`,
+      `${given} Draw the polar graph for 0 ≤ θ ≤ 2π. ${POLAR_NOTE} Name the type of curve. Then find the rectangular coordinates of its point at θ = ${angle(h, 2)}.`,
       [
-        ["Type of curve", CURVES[i % 4], CURVES],
+        ...plot.fields,
+        ["Type of curve", CURVES[kind], CURVES],
         [`x-coordinate at θ = ${angle(h, 2)}`, clean(r * quarter("cos", h))],
         [`y-coordinate at θ = ${angle(h, 2)}`, clean(r * quarter("sin", h))],
       ],
       "Find how r changes when θ increases. For the point, find r first. Then go in the direction of θ, or in the opposite direction if r is negative.",
+      plot.chart,
     );
   },
   (i) => {
@@ -916,8 +957,8 @@ const polarLimacons = rotate(
         [1, 4, "cos"],
         [5, -2, "sin"],
         [7, 7, "cos"],
-        [3, 5, "sin"],
-        [10, -6, "cos"],
+        [3, 8, "sin"],
+        [11, -6, "cos"],
         [4, -4, "sin"],
         [6, -9, "cos"],
         [8, 5, "sin"],
@@ -928,18 +969,13 @@ const polarLimacons = rotate(
       ] as [number, number, Wave][],
       i,
     );
-    const [point, first] =
-      f === "cos"
-        ? [`(${num(a + b)}, 0)`, `At θ = π/2, its point is (0, ${a}).`]
-        : [`(0, ${num(a + b)})`, `At θ = 0, its point is (${a}, 0).`];
+    const [axis, first, second] = f === "cos" ? ["x", "π/3", "2π/3"] : ["y", "π/6", "7π/6"];
+    const plot = polarPlot(1, (h) => a + b * quarter(f, h));
     return q(
-      `The graph of r = a + b ${f} θ has a > 0. ${first} At θ = ${f === "cos" ? "0" : "π/2"}, its point is ${point}. These points are in rectangular coordinates. Find the equation and the type of curve.`,
-      [
-        ["a", a],
-        ["b", b],
-        ["Type of curve", limaconKind(a, b), LIMACONS],
-      ],
-      `Find the angle where ${f} θ is 0. There, r is equal to a. Use the second point to find b.`,
+      `The graph of r = a + b ${f} θ has a > 0. At θ = ${first}, ${axis} = ${num((a + b / 2) / 2)}. At θ = ${second}, ${axis} = ${num((b / 2 - a) / 2)}. Find the equation and the type of curve. Draw the graph for 0 ≤ θ ≤ 2π. ${POLAR_NOTE}`,
+      [...plot.fields, ["a", a], ["b", b], ["Type of curve", limaconKind(a, b), LIMACONS]],
+      `Use ${axis} = r ${f} θ to find r at each given angle. Substitute the two radii into the equation to find a and b.`,
+      plot.chart,
     );
   },
 );

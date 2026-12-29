@@ -1374,15 +1374,34 @@ const oddLogs = rotate(
       const [fact, c, e] = [rootFact(vary), between(vary, 2, 12), between(vary, 1, 4)];
       return c !== fact.b && c ** e <= 1000 && (e > 1 || c > 6) ? { ...fact, c, e } : undefined;
     },
-    ({ b, top, bottom, value, c, e }) =>
-      q(
-        `1. Write log${lower(b)} x = ${top}/${bottom} in exponential form. Then find x. 2. Write y = log${lower(c)}(1/${comma(c ** e)}) in exponential form. Then find y.`,
+    ({ b, top, bottom, value, c, e }) => {
+      const exponent = `${top}/${bottom}`;
+      const argument = `1/${comma(c ** e)}`;
+      return q(
+        `1. Write log${lower(b)} x = ${exponent} in exponential form. Then find x. 2. Write y = log${lower(c)}(${argument}) in exponential form. Then find y.`,
         [
+          turned(
+            "Part 1: exponential form",
+            b + bottom + c,
+            `${b}^(${exponent}) = x`,
+            `x^(${exponent}) = ${b}`,
+            `${b}^x = ${exponent}`,
+            `x^${b} = ${exponent}`,
+          ),
           ["Part 1: x", value],
+          turned(
+            "Part 2: exponential form",
+            c + top + bottom,
+            `${c}^y = ${argument}`,
+            `y^${c} = ${argument}`,
+            `${c}^(${argument}) = y`,
+            `(${argument})^${c} = y`,
+          ),
           ["Part 2: y", -e],
         ],
         "The logarithm is the exponent. A fractional exponent gives a root and a power. A negative exponent gives a unit fraction.",
-      ),
+      );
+    },
   ),
   lateKind(
     30,
