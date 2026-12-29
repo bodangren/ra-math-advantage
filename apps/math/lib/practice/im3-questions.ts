@@ -1,6 +1,6 @@
 export type Field = [label: string, answer: number | string, choices?: string[]];
 export type Chart = {
-  kind: "curve" | "scatter" | "histogram" | "angle" | "wave";
+  kind: "curve" | "scatter" | "histogram" | "angle" | "wave" | "space";
   points: [number, number][];
   description: string;
   inputStart?: number;

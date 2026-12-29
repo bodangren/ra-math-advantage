@@ -33,8 +33,40 @@ import { studentStartUnit } from "./lib/class_start";
 import { activeLessonAssignments } from "./teacher/content_authoring";
 
 /** Increase this number when a change gives a form another question or another key. */
-export const VERSION = 2;
-const seedOf = (form: number) => `daily.${VERSION}.${form}`;
+export const VERSION = 3;
+
+/** Some older forms asked only for the final answer. Keep the attempt, but do not infer the method. */
+function showsRequiredWork(id: string, form: number, parts: number, version: number) {
+  if (version >= 3) return true;
+  switch (id) {
+    case "math.us-hs.skill.find-the-midpoint-of-a-segment-in-three-dimensional-space-an":
+    case "math.us-hs.skill.compare-two-or-more-functions-represented-as-graphs-tables-e":
+    case "math.us-hs.skill.divide-polynomials-by-using-long-division":
+    case "math.us-hs.skill.divide-polynomials-when-the-divisor-has-a-leading-coefficient":
+    case "math.us-hs.skill.solve-polynomial-equations-by-factoring-using-the-zero-produ":
+    case "math.us-hs.skill.solve-a-polynomial-equation-with-a-common-factor-and-a-trinomial":
+    case "math.us-hs.skill.solve-polynomial-equations-by-writing-them-in-quadratic-form":
+    case "math.us-hs.skill.solve-equations-in-quadratic-form-with-imaginary-solutions":
+    case "math.us-hs.skill.construct-the-tangent-graph-from-the-unit-circle":
+      return false;
+    case "math.us-hs.skill.divide-polynomials-by-using-synthetic-division":
+      return form % 3 === 2; // Only the missing entries required the product row.
+    case "math.us-hs.skill.solve-exponential-equations-by-using-common-logarithms":
+      return form % 3 !== 1; // The other two variants already required a base 10 logarithm.
+    // The second copy of a proof used different names or a different layout.
+    case "math.us-hs.skill.prove-triangle-congruence-with-the-sas-postulate":
+    case "math.us-hs.skill.write-two-column-paragraph-and-flow-proofs-to-prove-triangle":
+    case "math.us-hs.skill.use-properties-of-parallel-lines-midpoints-and-angle-bisecto":
+      return !isInLessons(id, form);
+    // These two generators added a field during version 2.
+    case "math.us-hs.skill.classify-polynomials-by-degree-number-of-terms-and-write-in":
+      return form % 3 !== 1 || parts === 5;
+    case "math.us-hs.skill.evaluate-logarithms-with-the-change-of-base-formula":
+      return form % 3 !== 2 || parts === 3;
+    default:
+      return true;
+  }
+}
 
 /**
  * All independent first answers of one student: Daily Practice, the independent work and the
@@ -45,7 +77,7 @@ const seedOf = (form: number) => `daily.${VERSION}.${form}`;
  * The questions set the limit: 60 for each skill, one first attempt for each activity of a lesson
  * and at most 24 for each AP check. Later attempts repeat a question, so the indexes skip them.
  */
-export async function studentResults(ctx: QueryCtx, studentId: Id<"profiles">) {
+async function studentHistory(ctx: QueryCtx, studentId: Id<"profiles">) {
   const [answers, checks, attempts, firstWork] = await Promise.all([
     ctx.db
       .query("skill_answers")
@@ -80,16 +112,36 @@ export async function studentResults(ctx: QueryCtx, studentId: Id<"profiles">) {
       ),
     ),
   );
-  const results: Result[] = answers.map(({ skillId, version, form, correct, submittedAt }) => ({
-    skillId: currentSkillId(skillId),
-    question: `daily.${version}.${form}`,
-    correct: correct.every(Boolean),
-    at: submittedAt,
-  }));
+  const used = new Set<string>();
+  const results: Result[] = [];
+  for (const { skillId, version, form, correct, submittedAt } of answers) {
+    const id = currentSkillId(skillId);
+    // A generator update does not make the same seed a fresh question. Paper uses a separate count.
+    if (version !== 0) {
+      const key = `${id} ${form}`;
+      if (used.has(key)) continue;
+      used.add(key);
+      if (!showsRequiredWork(id, form, correct.length, version)) continue;
+    }
+    results.push({
+      skillId: id,
+      question: version === 0 ? `paper.${form}` : `daily.${form}`,
+      correct: correct.every(Boolean),
+      at: submittedAt,
+    });
+  }
   for (const row of attempts) results.push(...practiceSetResult(row));
   for (const row of firstWork) results.push(...lessonResults(names.get(row.activityId), row));
   for (const row of checks) results.push(...checkResults(row.stableActivityId, row));
-  return results;
+  const newForm = (id: string) => {
+    for (let form = 0; form < formsOf(id); form++)
+      if (!isInLessons(id, form) && !used.has(`${currentSkillId(id)} ${form}`)) return form;
+  };
+  return { results, newForm };
+}
+
+export async function studentResults(ctx: QueryCtx, studentId: Id<"profiles">) {
+  return (await studentHistory(ctx, studentId)).results;
 }
 
 /** The lessons that the teacher assigned, from the unit where the class starts. */
@@ -134,9 +186,9 @@ export async function nextFor(
   now: number,
 ) {
   if (!isCourseKey(courseKey)) return null;
-  const [lessons, results, today] = await Promise.all([
+  const [lessons, { results, newForm }, today] = await Promise.all([
     classLessons(ctx, studentId, courseKey),
-    studentResults(ctx, studentId),
+    studentHistory(ctx, studentId),
     answersToday(ctx, studentId, courseKey, now),
   ]);
   // Ordinary class questions stop when each objective of the skill is proven. Reviews continue.
@@ -180,7 +232,6 @@ export async function nextFor(
   // A skill without an objective needs two correct answers. It comes after the reported skills.
   for (const id of targets)
     if (!measured.has(id) && skillState(answered.get(id) ?? []) !== "met") needed.set(id, Infinity);
-  const newForm = newForms(results);
   const next = nextSkill({
     targets,
     needed,
@@ -198,16 +249,7 @@ export async function nextFor(
   return {
     today: today.length,
     next: next && { ...next, form: newForm(next.skillId)! },
-    usedUp: usedUp(objectives, targets, results),
-  };
-}
-
-/** The first question of a skill that the student did not see. */
-function newForms(results: readonly Result[]) {
-  const used = new Set(results.map((result) => `${result.skillId} ${result.question}`));
-  return (id: string) => {
-    for (let form = 0; form < formsOf(id); form++)
-      if (!isInLessons(id, form) && !used.has(`${currentSkillId(id)} ${seedOf(form)}`)) return form;
+    usedUp: usedUp(objectives, targets, results, newForm),
   };
 }
 
@@ -216,8 +258,8 @@ function usedUp(
   objectives: ReturnType<typeof reportsFor>,
   targets: readonly string[],
   results: readonly Result[],
+  newForm: (id: string) => number | undefined,
 ) {
-  const newForm = newForms(results);
   const answered = Map.groupBy(results, (result) => result.skillId);
   const waiting = new Set([
     ...objectives
@@ -309,9 +351,9 @@ export async function masteryReport(
   now: number,
 ) {
   if (!isCourseKey(courseKey)) return null;
-  const [lessons, results, today] = await Promise.all([
+  const [lessons, { results, newForm }, today] = await Promise.all([
     classLessons(ctx, studentId, courseKey),
-    studentResults(ctx, studentId),
+    studentHistory(ctx, studentId),
     answersToday(ctx, studentId, courseKey, now),
   ]);
   const last = await ctx.db
@@ -328,9 +370,8 @@ export async function masteryReport(
   const skills = [...Map.groupBy(results, (result) => result.skillId)].filter(([id]) =>
     canReview(id),
   );
-  const newForm = newForms(results);
   const ids = skills.map(([id]) => id);
-  const empty = new Set(usedUp(reports, ids, results));
+  const empty = new Set(usedUp(reports, ids, results, newForm));
   const practice = {
     today: today.length,
     lastAt: last?.submittedAt ?? null,
@@ -362,5 +403,4 @@ export const getPractice = internalQuery({
 
 /** The number of paper questions that the teacher recorded for a skill. */
 const paperResults = (results: readonly Result[], id: string) =>
-  results.filter((result) => result.skillId === id && result.question.startsWith("daily.0."))
-    .length;
+  results.filter((result) => result.skillId === id && result.question.startsWith("paper.")).length;

@@ -4,6 +4,26 @@ import { objectivesOf } from "@/lib/mastery/graph";
 import { checkQuestion, question } from "@/lib/practice/skill-questions";
 import { FORMS } from "@/lib/practice/skill-questions/types";
 
+it("requires the common logarithms after isolating an exponential term in IM3 6e", () => {
+  const id = "math.us-hs.skill.solve-exponential-equations-by-using-common-logarithms";
+  for (let form = 1; form < FORMS; form += 3) {
+    const { prompt, fields } = question(id, form)!;
+    const [, factor, base, m, extra, right] = prompt
+      .replaceAll("−", "-")
+      .replace(/[ ,()]/g, "")
+      .match(/Solve(\d+)·(\d+)\^(\d*)x([+-]\d+)=(\d+)by/)!;
+    const n = (Number(right) - Number(extra)) / Number(factor);
+    const coefficient = Number(m || 1) * Math.log10(Number(base));
+    const x = (Math.log10(n) / coefficient).toFixed(4);
+    const work = [String(n), coefficient.toFixed(4), Math.log10(n).toFixed(4), x];
+    expect(checkQuestion(id, form, [String(n), x])).toBeNull();
+    expect(fields[1][0]).toMatch(/coefficient of x/i);
+    expect(checkQuestion(id, form, work)?.correct).toEqual([true, true, true, true]);
+    work[2] = Math.log(n).toFixed(4);
+    expect(checkQuestion(id, form, work)?.correct).toEqual([true, true, false, true]);
+  }
+});
+
 it("uses a complete cycle for AP 3.1.B, even when two peaks occur within a period", () => {
   const { skills } = objectivesOf("precalc").find((row) => row.name.startsWith("3.1.B "))!;
   expect(skills).toHaveLength(1);

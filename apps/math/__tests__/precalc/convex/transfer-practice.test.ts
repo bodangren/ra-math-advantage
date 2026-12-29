@@ -589,7 +589,7 @@ it("uses each stored wrong answer for the same step on save, replay, reload and 
     expect(rows.learning_evidence).toEqual([]);
     expect(rows.srs_cards).toEqual([]);
   }
-  expect(count).toBe(544);
+  expect(count).toBe(546);
 });
 
 it("preserves the original conjugate question on old attempts and rejects stale new answers", async () => {
@@ -887,7 +887,8 @@ it("requires published Topic 3.8 even if Topic 1.8 is available and accepts all 
       .slice(1)
       .map((x) => Number(x.replace("−", "-")));
     expect(Math.abs(a / b - n)).toBeLessThan(0.5);
-    const coords = q.prompt.match(/unit circle point is \(([^,]+), ([^)]+)\)/)!.slice(1);
+    expect(task.prompt).not.toMatch(/unit circle point is|√/);
+    const coords = ["x", "y"].map((id) => String(q.parts.find((p) => p.id === id)!.answer));
     for (const [i, c] of coords.entries()) {
       const magnitude = Number(c.replace("−", "").replace("√", "").split("/")[0]);
       const coordinate = ((c.startsWith("−") ? -1 : 1) * Math.sqrt(magnitude)) / 2;
@@ -897,6 +898,8 @@ it("requires published Topic 3.8 even if Topic 1.8 is available and accepts all 
     const value = Math.abs(slope) > 1.5 ? "√3" : Math.abs(slope) < 0.75 ? "√3/3" : "1";
     const right = q.prompt.includes("right endpoint");
     const answers = {
+      x: coords[0],
+      y: coords[1],
       slope: (slope < 0 ? "−" : "") + value,
       axes: q.prompt.includes("vertical ray first") ? "Undefined, then 0" : "0, then undefined",
       left: 2 * n - 1 + "/2",
@@ -906,7 +909,7 @@ it("requires published Topic 3.8 even if Topic 1.8 is available and accepts all 
     };
     seen.add(JSON.stringify(answers));
     const score = await submit(919, attempt, answers);
-    expect(score, q.prompt).toMatchObject({ score: 6, maxScore: 6, missed: [] });
+    expect(score, q.prompt).toMatchObject({ score: 8, maxScore: 8, missed: [] });
     expect(await submit(919, attempt, answers)).toEqual(score);
     if (attempt === 1) {
       version.status = "draft";
@@ -918,6 +921,44 @@ it("requires published Topic 3.8 even if Topic 1.8 is available and accepts all 
   expect((await history(null, 50)).page).toHaveLength(12);
   expect(rows.learning_evidence).toEqual([]);
   expect(rows.srs_cards).toEqual([]);
+});
+
+it("keeps saved tangent feedback but refuses new answers that omit the unit circle point", async () => {
+  const { rows, seed, run, read, submit, history } = setup();
+  await seed();
+  const answers = {
+    slope: "−√3",
+    axes: "Undefined, then 0",
+    left: "-6.5",
+    right: "-5.5",
+    limit: "+∞",
+    adjacent: "-5",
+  };
+  expect(await submit(919, 1, answers)).toBeNull();
+  const result = await submit(919, 1, { x: "√3/2", y: "−1/2", ...answers });
+  expect(result.missed).toEqual(["slope"]);
+  // Restore the six parts that the earlier form saved.
+  const old = rows.activity_submissions![0]!;
+  old.score = 5;
+  old.maxScore = 6;
+  old.submissionData.parts.splice(0, 2);
+  old.submissionData.answers = answers;
+  const last = (await read(919)).last;
+  expect(last.review.prompt).toContain("unit circle point is (√3/2, −1/2)");
+  expect(last.review.parts[0]).toMatchObject({
+    id: "slope",
+    explanation: "Divide y by x. Here (−1/2)/(√3/2) = −√3/3.",
+  });
+  expect(last.feedback).toBe(result.feedback);
+  expect(await submit(919, 1, answers)).toEqual(last);
+  const teacher = await run(getTeacherData, {
+    teacherId: "teacher",
+    view: "review",
+    reviewIds: ["student"],
+  });
+  expect(teacher.students[0].submissions[0].transferReview.prompt).toBe(last.review.prompt);
+  expect((await history()).invalid).toBe(0);
+  expect(await submit(919, 2, answers)).toBeNull();
 });
 
 it("reuses the published coordinate practice in Topic 3.13 without a second record or credit", async () => {
@@ -1192,7 +1233,7 @@ it("matches shared answers to each missed operation across the entire AP course"
       checks.map((c) => c.title),
     );
   }
-  expect(total).toBe(449);
+  expect(total).toBe(451);
   expect(rows.activity_submissions).toHaveLength(112);
   expect(rows.learning_evidence).toEqual([]);
   expect(rows.srs_cards).toEqual([]);
@@ -1595,6 +1636,8 @@ it.each([
   [872, "crossings", "upperCount"],
   [915, "frequency", "period"],
   [917, "b", "period"],
+  [919, "slope", "x"],
+  [919, "slope", "y"],
   [920, "principal", "interval"],
   [921, "range", "branch"],
   [921, "point", "branch"],

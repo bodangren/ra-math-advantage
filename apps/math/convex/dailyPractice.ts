@@ -66,6 +66,7 @@ export const saveAnswer = internalMutation({
       .first();
     if (
       last?.skillId === skillId &&
+      last.version === VERSION &&
       last.form === form &&
       last.answers.length === answers.length &&
       last.answers.every((answer, i) => answer === answers[i])

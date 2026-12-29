@@ -15925,6 +15925,20 @@
     "im3 7.6"
    ],
    "objectives": []
+  },
+  {
+   "id": "math.us-hs.skill.identify-the-congruent-angles-of-an-angle-bisector",
+   "title": "Identify the congruent angles of an angle bisector and find their measures",
+   "goal": null,
+   "lessons": [
+    "im1 11.1"
+   ],
+   "objectives": [
+    [
+     "Use angle definitions, congruence, and bisectors to find angle measures",
+     "im1 11.1"
+    ]
+   ]
   }
  ],
  "links": [
@@ -21140,6 +21154,10 @@
   ],
   [
    439,
+   1200
+  ],
+  [
+   1200,
    1128
   ],
   [
@@ -24272,6 +24290,30 @@
   [
    290,
    1197
+  ],
+  [
+   497,
+   501
+  ],
+  [
+   1200,
+   501
+  ],
+  [
+   1200,
+   506
+  ],
+  [
+   1200,
+   509
+  ],
+  [
+   1200,
+   511
+  ],
+  [
+   1200,
+   1047
   ]
  ],
  "merged": {

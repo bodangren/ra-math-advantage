@@ -1613,6 +1613,53 @@ const correspondingParts = rotate(
   },
 );
 
+// ---------- Angle bisectors ----------
+
+function angleBisector(form: number) {
+  const d = dice(form, 79);
+  const [v, a, x, y, z, b, c] = d.shuffle([..."ABCDEFGHJKLMNPQRSTVWXYZ"]);
+  const inside = [x, y, z];
+  const middle = d.pick(inside);
+  const ray = (p: string) => `Ray ${v}${p}`;
+  const angle = (p: string, r: string) => `∠${p}${v}${r}`;
+  const pair = (p: string, mid: string, r: string) => `${angle(p, mid)} ≅ ${angle(mid, r)}`;
+  const whole = angle(a, b);
+  const halves = pair(a, middle, b);
+  // Each form uses a different half. The smaller angles also fit a second bisection.
+  const half = 10 + ((11 * form + 21) % 60);
+  const nested = half < 30;
+  const reverse = form % 2 === 1;
+  const fromHalf = nested ? reverse : [1, 2].includes(form % 4);
+  const outer = nested ? angle(a, c) : whole;
+  const total = nested ? 4 * half : 2 * half;
+  const given = reverse ? halves : `${ray(middle)} bisects ${whole}`;
+  const part = d.pick([angle(a, middle), angle(middle, b)]);
+  const known = fromHalf ? `m${part} = ${half}°` : `m${outer} = ${total}°`;
+  const others = inside.filter((p) => p !== middle);
+  // Keep the bisector but replace one half with a smaller angle.
+  const unequal = others.map((p) =>
+    inside.indexOf(p) < inside.indexOf(middle) ? pair(p, middle, b) : pair(a, middle, p),
+  );
+  return q(
+    `Rays ${v}${x}, ${v}${y} and ${v}${z} lie inside ${whole}. They are distinct and occur in that order from ${v}${a} to ${v}${b}. ` +
+      (nested ? `${ray(b)} bisects ${outer}. ` : "") +
+      `${given}. ${known}. Choose the ${reverse ? "bisector" : "congruent halves"} of ${whole}. Then find the missing measure.`,
+    [
+      reverse
+        ? choice(`Bisector of ${whole}`, ray(middle), ...others.map(ray))
+        : choice(`Congruent halves of ${whole}`, halves, ...unequal, pair(a, others[0], b)),
+      fromHalf
+        ? [`m${outer} (degrees)`, total]
+        : [`Measure of each half of ${whole} (degrees)`, half],
+    ],
+    "An angle bisector is the common side of the two congruent halves. " +
+      (fromHalf
+        ? "Double one half to find the whole angle."
+        : "Divide the whole angle measure by two to find each half.") +
+      (nested ? " Apply this rule twice." : ""),
+  );
+}
+
 // ---------- Proofs ----------
 
 const R = {
@@ -2326,11 +2373,41 @@ const MORE_SAS: [Draw, Reason][] = [
   ],
 ];
 const SAS = [...SSS_SAS.filter(([, last]) => last === "sas"), ...MORE_SAS];
+// Forms 40–43 use a midpoint for one pair and transitivity for another.
+const sideFigure = (i: number, offset: number): [Proof, Reason] => {
+  if (i !== 10) return draw(SSS, i + offset);
+  const [a, b, c, d, e] = at(LETTERS, offset);
+  const midpoint = `${e} is the midpoint of ${a}${c}`;
+  const chain = `${b}${e} ≅ XY and XY ≅ ${d}${e}`;
+  return [
+    {
+      figure: `Segments ${a}${c} and ${b}${d} intersect at ${e}. XY is a separate segment.`,
+      given: [`${a}${b} ≅ ${c}${d}`, midpoint, chain],
+      prove: [a + e + b, c + e + d],
+      rows: [
+        [`${a}${b} ≅ ${c}${d}`, "given"],
+        [midpoint, "given"],
+        [chain, "given"],
+        [
+          `${a}${e} ≅ ${c}${e}`,
+          "midpoint",
+          [`${a}${e} ≅ ${a}${c}`, `${a}${e} ≅ ${d}${e}`, `${a}${e} ≅ ${b}${e}`],
+        ],
+        [
+          `${b}${e} ≅ ${d}${e}`,
+          "transitive",
+          [`${b}${e} ≅ ${b}${d}`, `${b}${e} ≅ ${a}${e}`, `${b}${e} ≅ ${c}${e}`],
+        ],
+      ],
+    },
+    "sss",
+  ];
+};
 const sidesProofs = rotate(
-  (i) => blanks(...draw(SSS, i), 0, 53, i, SIDES_KIT),
-  (i) => mistake(...draw(SSS, i + 4), 1, 55, i, SIDES_KIT, criterionField("sss", SIDES_KIT.finals)),
-  (i) => plan(...draw(SSS, i + 2), 56, i, SIDES_KIT, criterionField("sss", SIDES_KIT.finals)),
-  (i) => blanks(...draw(SSS, i + 1), 1, 57, i, SIDES_KIT),
+  (i) => blanks(...sideFigure(i, 0), 0, 53, i, SIDES_KIT),
+  (i) => mistake(...sideFigure(i, 4), 1, 55, i, SIDES_KIT, criterionField("sss", SIDES_KIT.finals)),
+  (i) => plan(...sideFigure(i, 2), 56, i, SIDES_KIT, criterionField("sss", SIDES_KIT.finals)),
+  (i) => blanks(...sideFigure(i, 1), 1, 57, i, SIDES_KIT),
 );
 const includedAngleProofs = rotate(
   (i) => blanks(...draw(SAS, i), 0, 53, i, SIDES_KIT),
@@ -2502,11 +2579,39 @@ const PARALLEL_KIT: Kit = {
   pool: ["given", "reflexive", "midpoint", "bisector", "vertical", "alternate", "right"],
   finals: ["asa", "aas", "sas", "sss"],
 };
+// In forms 40–43 the common side is opposite the equal base angles.
+// In forms 44–47 it lies between a right angle and a bisected angle.
+const angleFigure = (i: number, offset: number): [Proof, Reason] => {
+  if (i !== 10 && i !== 11) return draw(ASA_AAS, i + offset);
+  const [a, b, c, d] = at(LETTERS, offset);
+  const bisector = `${b}${d} bisects ∠${a}${b}${c}`;
+  const other = i === 10 ? `∠${b}${a}${d} ≅ ∠${b}${c}${d}` : `${b}${d} ⟂ ${a}${c}`;
+  const rows: Row[] = [
+    [bisector, "given"],
+    [other, "given"],
+    [`∠${a}${b}${d} ≅ ∠${c}${b}${d}`, "bisector", angleWrong(a + b + c + d)],
+    [
+      `${b}${d} ≅ ${b}${d}`,
+      "reflexive",
+      [`${b}${d} ≅ ${a}${b}`, `${b}${d} ≅ ${c}${d}`, `${b}${d} ≅ ${a}${c}`],
+    ],
+  ];
+  if (i === 11) rows.push([`∠${a}${d}${b} ≅ ∠${c}${d}${b}`, "right", angleWrong(a + b + c + d)]);
+  return [
+    {
+      figure: `In triangle ${a}${b}${c}, point ${d} is between ${a} and ${c}.`,
+      given: [bisector, other],
+      prove: [a + b + d, c + b + d],
+      rows,
+    },
+    i === 10 ? "aas" : "asa",
+  ];
+};
 const neededParts = rotate(
-  (i) => blanks(...draw(ASA_AAS, i), 0, 60, i, PARALLEL_KIT),
-  (i) => mistake(...draw(ASA_AAS, i + 2), 0, 61, i, PARALLEL_KIT),
-  (i) => blanks(...draw(ASA_AAS, i + 3), 1, 64, i, PARALLEL_KIT),
-  (i) => mistake(...draw(ASA_AAS, i + 4), 1, 62, i, PARALLEL_KIT),
+  (i) => blanks(...angleFigure(i, 0), 0, 60, i, PARALLEL_KIT),
+  (i) => mistake(...angleFigure(i, 2), 0, 61, i, PARALLEL_KIT),
+  (i) => blanks(...angleFigure(i, 3), 1, 64, i, PARALLEL_KIT),
+  (i) => mistake(...angleFigure(i, 4), 1, 62, i, PARALLEL_KIT),
 );
 
 // ---------- 502: constructions ----------
@@ -2876,6 +2981,7 @@ const insufficient = rotate(
 );
 
 export const b42: SkillQuestions[] = [
+  ["identify-the-congruent-angles-of-an-angle-bisector", angleBisector],
   ["decide-congruence-by-a-sequence-of-rigid-motions", congruence],
   ["determine-how-the-order-of-two-rigid-motions-affects-the-image", orderMatters],
   ["graph-the-image-of-a-figure-after-a-glide-reflection-or-othe", composition],

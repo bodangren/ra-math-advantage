@@ -135,6 +135,7 @@ const requiredInputs: Record<string, string[]> = {
   "918.left": ["shift", "period"],
   "918.right": ["shift", "period"],
   "918.bend": ["direction"],
+  "919.slope": ["x", "y"],
   "920.principal": ["interval"],
   "920.composite": ["leg"],
   "921.range": ["branch"],

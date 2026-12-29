@@ -56,8 +56,15 @@ it("does not ask the same numbers with the same answers two times in one skill",
       text
         .replaceAll("²", "^2")
         .replaceAll("³", "^3")
-        .match(/\d+(?:[.,]\d+)*/g) ?? []
+        .replace(/[−-]\s*/g, "-")
+        // Keep a signed coefficient with its power. A renamed variable does not change it.
+        .replace(/([0-9])[a-z]\^(\d+)/gi, "$1x^$2")
+        .match(/-?\d+(?:[.,]\d+)*(?:x\^\d+)?/g) ?? []
     ).sort();
+  // The constant in the binomial and its root swap signs. Their sorted answers alone are equal.
+  expect(numbers("x³ − 2x² − 9x + 18")).not.toEqual(numbers("x³ + 2x² − 9x − 18"));
+  expect(numbers("x³ − 2x² − x + 2")).not.toEqual(numbers("x³ + 2x² − x − 2"));
+  expect(numbers("x³ − 2x² − 9x + 18")).toEqual(numbers("t³ -2t² -9t + 18"));
   for (const skill of skillsWithQuestions()) {
     const seen = new Map<string, number>();
     for (let form = 0; form < FORMS; form++) {

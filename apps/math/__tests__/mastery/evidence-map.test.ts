@@ -26,6 +26,29 @@ const attempt = (row: number, attemptOrdinal: number, wrong: string[] = []) => {
 };
 
 describe("the parts of an AP check", () => {
+  it("counts tangent work only when the check required both unit circle coordinates", () => {
+    const skillId = check(919).nodeId;
+    for (let n = 1; n <= 12; n++) {
+      const { parts } = transferTask(919, n);
+      for (const omit of [["x", "y"], ["x"], ["y"], ["slope"]]) {
+        const kept = parts.filter(({ id }) => !omit.includes(id));
+        expect(
+          checkResults(`${skillId}.transfer.v1`, {
+            attemptOrdinal: n,
+            score: kept.length,
+            maxScore: kept.length,
+            submittedAt: 1,
+            submissionData: { parts: kept.map(({ id }) => ({ partId: id, isCorrect: true })) },
+          }),
+        ).toEqual([]);
+      }
+      expect(attempt(919, n)).toMatchObject([{ skillId, correct: true }]);
+      for (const id of ["x", "y", "slope"]) {
+        expect(attempt(919, n, [id])).toMatchObject([{ skillId, correct: false }]);
+      }
+    }
+  });
+
   it("count for the skill that each part proves", () => {
     const vector = SKILL + "find-the-components-length-and-direction-of-a-vector";
     const results = attempt(935, 1, ["dot"]);

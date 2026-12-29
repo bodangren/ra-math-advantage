@@ -2,6 +2,7 @@
 /** The student histories that failed the fourth independent review. */
 import { afterAll, describe, expect, it, vi } from "vitest";
 import practiceSets from "@/curriculum/im3/practice-set-skills.json";
+import { VERSION } from "@/convex/mastery";
 import { getSkill, objectivesOf } from "@/lib/mastery/graph";
 import { checkResults, practiceSetResult } from "@/lib/mastery/lesson-evidence";
 import { im3SkillSets } from "@/lib/practice/im3-skills";
@@ -37,7 +38,7 @@ describe("a missed review", () => {
         reason: "class",
         skillId,
         form,
-        version: 2,
+        version: VERSION,
         answers: [],
         correct: [correct],
         submittedAt: Date.now(),
@@ -108,7 +109,7 @@ it("offers practice for an unproven objective of a lesson that is not assigned n
   const { name, skills } = objectivesOf("im1").find((o) => o.lessons.includes("7.1"))!;
   const add = (skillId: string, form: number, correct: boolean, reason = "repair") =>
     w.ctx.db.insert("skill_answers", {
-      ...{ studentId, courseKey: "im1", reason, skillId, form, version: 2, answers: [] },
+      ...{ studentId, courseKey: "im1", reason, skillId, form, version: VERSION, answers: [] },
       ...{ correct: [correct], submittedAt: Date.now() },
     });
   // Six early misses, then correct answers. The latest answers are correct.

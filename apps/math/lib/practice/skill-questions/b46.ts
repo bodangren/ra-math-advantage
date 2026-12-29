@@ -1,4 +1,4 @@
-import { choice, q, round, yes, type Field } from "../im3-questions";
+import { choice, q, round, yes, type Chart, type Field } from "../im3-questions";
 import type { SkillQuestions } from "./types";
 
 type Question = ReturnType<typeof q>;
@@ -305,6 +305,12 @@ const spaceMove = (i: number, salt: number, low: number, high: number) => {
   return { start, size, change, end: start.map((v, j) => v + change[j]), d };
 };
 const AXES = ["x", "y", "z"];
+const SPACE_PLOT: Chart = {
+  kind: "space",
+  inputStart: 0,
+  points: [],
+  description: "Positive x goes right. Positive y goes up and right. Positive z goes up.",
+};
 
 const spaceMidpoint = rotate(
   (i) => {
@@ -321,12 +327,13 @@ const spaceMidpoint = rotate(
         clear(1, Math.hypot(...A.map((v, j) => v - B[j]))),
     );
     return q(
-      `A segment goes from A${point(A)} to B${point(B)}. Find its midpoint M and its length.`,
+      `A segment goes from A${point(A)} to B${point(B)}. Plot the midpoint M. Find the length of AB.`,
       [
         ...AXES.map((n, j): Field => [`${n}-coordinate of M`, (A[j] + B[j]) / 2]),
         [`Length of AB, ${TENTH}`, round(Math.hypot(...A.map((v, j) => v - B[j])), 1)],
       ],
       "Find the average of the two x-coordinates. Do the same for y and for z. For the length, use the Distance Formula in space.",
+      SPACE_PLOT,
     );
   },
   (i) => {
@@ -340,12 +347,13 @@ const spaceMidpoint = rotate(
       i,
     );
     return q(
-      `${one} are at A${point(start)} and B${point(end)}. The coordinates are in meters. ${mid} is at the midpoint of AB. Find its position. Then find its distance from the ${two} at A.`,
+      `${one} are at A${point(start)} and B${point(end)}. The coordinates are in meters. ${mid} is at the midpoint M of AB. Plot M. Then find its distance from the ${two} at A.`,
       [
-        ...AXES.map((n, j): Field => [`${n}-coordinate of the midpoint`, (start[j] + end[j]) / 2]),
+        ...AXES.map((n, j): Field => [`${n}-coordinate of M`, (start[j] + end[j]) / 2]),
         ["Distance from A to the midpoint, in meters", d / 2],
       ],
       "Average each pair of coordinates. Then use the Distance Formula in space.",
+      SPACE_PLOT,
     );
   },
   (i) => {
@@ -368,12 +376,13 @@ const spaceMidpoint = rotate(
       i,
     );
     return q(
-      `${cable} goes in a straight line from A${point(A)} to B${point(B)}. ${hook} is at the midpoint of AB. ${thing} is at C${point(C)}. All coordinates are in feet. Find the distance from the midpoint to C.`,
+      `${cable} goes in a straight line from A${point(A)} to B${point(B)}. ${hook} is at the midpoint M of AB. ${thing} is at C${point(C)}. All coordinates are in feet. Plot M. Find the distance from M to C.`,
       [
-        ...AXES.map((n, j): Field => [`${n}-coordinate of the midpoint`, M[j]]),
+        ...AXES.map((n, j): Field => [`${n}-coordinate of M`, M[j]]),
         ["Distance from the midpoint to C, in feet", d],
       ],
       "Find the midpoint of AB first. Then use the changes from the midpoint to C.",
+      SPACE_PLOT,
     );
   },
   (i) => {
@@ -385,12 +394,13 @@ const spaceMidpoint = rotate(
     const P = start.map((v, j) => (j === swap ? end[j] : v));
     const Q = end.map((v, j) => (j === swap ? start[j] : v));
     return q(
-      `${room} is a rectangular solid. Its edges are parallel to the axes. P${point(P)} and Q${point(Q)} are opposite corners. The coordinates are in ${u}. A sensor is at the center of the solid. The center is the midpoint of PQ. Find the center and its distance from corner P.`,
+      `${room} is a rectangular solid. Its edges are parallel to the axes. P${point(P)} and Q${point(Q)} are opposite corners. The coordinates are in ${u}. A sensor is at the center of the solid. The center is the midpoint M of PQ. Plot M. Find its distance from corner P.`,
       [
-        ...AXES.map((n, j): Field => [`${n}-coordinate of the center`, (P[j] + Q[j]) / 2]),
+        ...AXES.map((n, j): Field => [`${n}-coordinate of M`, (P[j] + Q[j]) / 2]),
         [`Distance from the center to P, in ${u}`, d / 2],
       ],
       "Average the coordinates of P and Q. The distance from the center to P is one half of the diagonal.",
+      SPACE_PLOT,
     );
   },
 );

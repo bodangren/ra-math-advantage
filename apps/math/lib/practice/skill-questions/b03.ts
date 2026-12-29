@@ -176,6 +176,7 @@ const sineCosineGraphs = rotate(
 // ---------- 968: tangent graph ----------
 
 const SLOPES = ["Undefined", "−√3", "−1", "−√3/3", "0", "√3/3", "1", "√3"];
+const COORDINATES = ["−1", ...HEIGHTS.slice(0, 3), "0", ...HEIGHTS.slice(3), "1"];
 /** The exact slope of the terminal ray at t·π/12. */
 const slope = (t: number) => {
   const r = ((t % 12) + 12) % 12;
@@ -192,6 +193,15 @@ const slope = (t: number) => {
     } as Record<number, string>
   )[r];
 };
+function unitCircleRay(t: number): Field[] {
+  const radians = (t * Math.PI) / 12;
+  const label = " at θ = " + angle(t, 12);
+  return [
+    ["x-coordinate" + label, root(Math.cos(radians)), COORDINATES],
+    ["y-coordinate" + label, root(Math.sin(radians)), COORDINATES],
+    ["Slope" + label, slope(t), SLOPES],
+  ];
+}
 const slanted = mixed([-10, -9, -8, -4, -3, -2, 2, 3, 4, 8, 9, 10, 14, 15, 16, 20, 21, 22], 7);
 const onAxis = mixed([-6, 0, 6, 12, 18, 24, -12], 3);
 const UP = "It increases without bound";
@@ -206,8 +216,8 @@ const tangentGraph = rotate(
     const order = [0, 1, 2].map((k) => angles[(k + i) % 3]);
     return q(
       `Make a table for the graph of y = tan θ at θ = ${angle(order[0], 12)}, ${angle(order[1], 12)} and ${angle(order[2], 12)}. Find the unit circle point at each angle. Then find the slope of the ray from the origin through that point.`,
-      order.map((t): Field => [`Slope at θ = ${angle(t, 12)}`, slope(t), SLOPES]),
-      "Divide the vertical coordinate of the circle point by the horizontal coordinate. Check for a zero in the denominator.",
+      order.flatMap(unitCircleRay),
+      "For a unit circle point (x, y), the slope is y/x. If x = 0, the ray is vertical and its slope is undefined.",
     );
   },
   (i) => {
@@ -221,12 +231,12 @@ const tangentGraph = rotate(
       ],
     ][i % 3];
     return q(
-      `Draw the branch of y = tan θ that contains the angle ${angle(t, 12)}. Find the zero of this branch, the vertical asymptotes on its two sides and the height at ${angle(t, 12)}. ${PI_NOTE}`,
+      `Find the unit circle point at θ = ${angle(t, 12)}. Use the slope of the ray from the origin to find the height of y = tan θ. Draw this branch. Find its zero and both vertical asymptotes. ${PI_NOTE}`,
       [
+        ...unitCircleRay(t),
         ["Left asymptote θ (multiple of π)", k - 0.5],
         ["Zero θ (multiple of π)", k],
         ["Right asymptote θ (multiple of π)", k + 0.5],
-        [`Height at θ = ${angle(t, 12)}`, slope(t), SLOPES],
         [place, behavior, [UP, DOWN, "It approaches one number"]],
       ],
       "At an asymptote, the circle point has horizontal coordinate 0. At a zero, it has vertical coordinate 0. Find the nearest of these angles on each side.",

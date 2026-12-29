@@ -153,6 +153,17 @@ const typeSkills: Record<number, (seed: number) => string | null | false> = {
 export function checkResults(stableActivityId: string | undefined, row: Submission): Result[] {
   const check = checks.get(stableActivityId ?? "");
   if (!check || !row.attemptOrdinal || row.score === undefined || !row.maxScore) return [];
+  // In the old tangent check the question gave both coordinates.
+  if (check.row === 919) {
+    const { parts } = row.submissionData;
+    if (
+      row.maxScore !== 8 ||
+      parts.length !== 8 ||
+      parts[0].partId !== "x" ||
+      parts[1].partId !== "y"
+    )
+      return [];
+  }
   const seed = (row.attemptOrdinal - 1) % CHECK_QUESTIONS;
   const type = typeSkills[check.row]?.(seed);
   const own = type === null ? null : type || check.nodeId;
