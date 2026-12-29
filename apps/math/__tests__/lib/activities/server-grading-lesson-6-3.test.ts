@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
 import { lesson63Examples } from "@/curriculum/im3/lesson-6-3-revised";
-import { LESSON11_COMPONENT, publicLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
+import {
+  gradeLesson11Practice,
+  LESSON11_COMPONENT,
+  publicLesson11Practice,
+} from "@/lib/activities/lesson-1-1-practice";
 import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
 
 type Mode = "guided" | "independent";
@@ -44,6 +48,41 @@ function grade(number: number, mode: Mode, answers: Record<string, unknown>) {
 }
 
 describe("Lesson 6.3 server grading", () => {
+  it("accepts an equivalent fraction for x and preserves the earlier saved miss", () => {
+    const answers = {
+      ...responses(3, "independent"),
+      "independent-12-isolate": "x=(log(120)+2log(5))/(4log(5))",
+    };
+    const saved = gradeLesson11Practice(
+      lesson63Examples[2].independent,
+      answers,
+      true,
+      "stepForms",
+    );
+    expect(saved.map(({ isCorrect }) => isCorrect)).toEqual([true, true, false, true]);
+    expect(grade(3, "independent", answers)).toMatchObject({
+      score: 4,
+      maxScore: 4,
+      submissionData: { answers },
+    });
+  });
+
+  it.each([
+    ["x=log(120)/(4log(5))+0.5", true],
+    ["(log(120)+2log(5))/(4log(5))=x", true],
+    ["log(120)/(4log(5))+0.5", true],
+    ["x=(log(120)-2log(5))/(4log(5))", false],
+    ["y=log(120)/(4log(5))+0.5", false],
+    ["x=log(120)/(4log(5))+0.5*x", false],
+    ["x=1.2437", false],
+  ] as const)("checks the isolated variable in %s", (input, correct) => {
+    const result = grade(3, "independent", {
+      ...responses(3, "independent"),
+      "independent-12-isolate": input,
+    });
+    expect(result.score).toBe(correct ? 4 : 3);
+  });
+
   it.each(["guided", "independent"] as const)("grades each complete %s activity", (mode) => {
     for (const example of lesson63Examples) {
       const practice = example[mode];
