@@ -98,6 +98,8 @@ it("shows the missing midpoint skill to the student, teacher and parent in IM2 L
   }
   const now = Date.now();
   const student = await w.run("mastery:getObjectives", { ...scope, now });
+  const classReport = await w.run("mastery:getPractice", { ...scope, now });
+  expect(classReport.objectives).toEqual(student);
   const teacher = await w.run("teacher:getTeacherStudentDetail", {
     ...scope,
     userId: w.teacher,

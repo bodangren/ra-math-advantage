@@ -423,8 +423,10 @@ export async function masteryReport(
 
 export const getPractice = internalQuery({
   args: scope,
-  handler: async (ctx, { studentId, courseKey, now }) =>
-    (await masteryReport(ctx, studentId, courseKey, now))?.practice ?? null,
+  handler: async (ctx, { studentId, courseKey, now }) => {
+    const report = await masteryReport(ctx, studentId, courseKey, now);
+    return report && { ...report.practice, objectives: report.objectives };
+  },
 });
 
 /** The number of paper questions that the teacher recorded for a skill. */
