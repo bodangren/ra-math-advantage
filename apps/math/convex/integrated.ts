@@ -48,16 +48,32 @@ type Current = { publicState: StageResult; initial: string; hint: boolean };
 // IM2 7.2 accepted precise decimals before the prompt required a fraction.
 const earlierQuestion =
   "A code consists of one letter from A, B and C followed by one digit from 0, 1, 2 and 3. Select a code at random. All codes are equally likely. What is the probability that the letter is A and the digit is even?";
-function earlierProbabilityPrompt(course: IntegratedKey, slug: string, prompt: unknown) {
-  return course === "im2" && slug === "module-7-lesson-2" && prompt === earlierQuestion;
+const earlierCosine = "Use a difference identity to evaluate [cos(60° − 30°)]².";
+function earlierAnswer(course: IntegratedKey, slug: string, prompt: unknown) {
+  if (course !== "im2") return;
+  if (slug === "module-7-lesson-2" && prompt === earlierQuestion) return 1 / 6;
+  if (slug === "module-13-lesson-3" && prompt === earlierCosine) return 3 / 4;
+}
+
+// Only the exponent notation changed in these questions and their guided steps.
+function earlierExponent(course: IntegratedKey, slug: string, prompt: unknown, current: string) {
+  return (
+    course === "im1" &&
+    (slug === "module-8-lesson-2" || slug === "module-8-lesson-3") &&
+    current.includes("ˣ") &&
+    prompt === current.replace("ˣ", "^x")
+  );
 }
 
 function matchesCheckpointPrompt(course: IntegratedKey, slug: string, prompt: unknown) {
   const current = checkpoint(course, slug).prompt;
   return (
     prompt === current ||
-    (current === earlierQuestion + " Enter a fraction." &&
-      earlierProbabilityPrompt(course, slug, prompt))
+    earlierExponent(course, slug, prompt, current) ||
+    (earlierAnswer(course, slug, prompt) !== undefined &&
+      (current === earlierQuestion + " Enter a fraction." ||
+        current ===
+          "Use one identity to find the exact value of cos 80° cos 20° + sin 80° sin 20°."))
   );
 }
 
@@ -87,7 +103,8 @@ function savedState(
   const solvedEarlier =
     stage === "solved" &&
     artifact.stage === "checkpoint" &&
-    earlierProbabilityPrompt(course, slug, artifact.prompt);
+    typeof artifact.prompt === "string" &&
+    matchesCheckpointPrompt(course, slug, artifact.prompt);
   return {
     initial: artifact.initial,
     hint: artifact.hint === true,
@@ -102,7 +119,7 @@ function savedState(
           : stage === "retry"
             ? guide.retry.prompt
             : solvedEarlier
-              ? earlierQuestion
+              ? artifact.prompt
               : prompt,
       ...(stage === "step" && { source: guide.source }),
     },
@@ -352,7 +369,12 @@ function nextStage(stage: Stage, correct: boolean, hint: boolean) {
 }
 
 export const submit = internalMutation({
-  args: { ...request.fields, ordinal: v.number(), answer: v.string() },
+  args: {
+    ...request.fields,
+    ordinal: v.number(),
+    answer: v.string(),
+    prompt: v.optional(v.string()),
+  },
   handler: async (ctx, args) => {
     const data = await load(ctx, args, true);
     if (!data || "unassigned" in data) throw new ConvexError("unavailable");
@@ -362,7 +384,17 @@ export const submit = internalMutation({
       publicState: { ordinal, stage },
     } = data.current;
     const { courseKey, lessonSlug, answer, profileId } = args;
-    if (stage === "solved" || args.ordinal !== ordinal) throw new ConvexError("stale");
+    if (
+      stage === "solved" ||
+      args.ordinal !== ordinal ||
+      // An older Worker can still send the answer to the squared cosine question.
+      (stage === "checkpoint" &&
+        courseKey === "im2" &&
+        lessonSlug === "module-13-lesson-3" &&
+        !args.prompt) ||
+      (args.prompt !== undefined && args.prompt !== data.current.publicState.prompt)
+    )
+      throw new ConvexError("stale");
     let result;
     try {
       result = gradeCheckpoint(courseKey, lessonSlug, stage, answer, initial);
@@ -557,9 +589,11 @@ async function checkpointHistory(
     if (stage === "checkpoint") initial = answer;
     let graded;
     try {
-      if (stage === "checkpoint" && earlierProbabilityPrompt(course, slug, data.artifact.prompt)) {
+      const oldAnswer =
+        stage === "checkpoint" ? earlierAnswer(course, slug, data.artifact.prompt) : undefined;
+      if (oldAnswer !== undefined) {
         if (answer.length > 128 || numericAnswer(answer) === undefined) return null;
-        graded = { correct: matchesNumericAnswer(answer, 1 / 6), prompt: earlierQuestion };
+        graded = { correct: matchesNumericAnswer(answer, oldAnswer), prompt: data.artifact.prompt };
       } else graded = gradeCheckpoint(course, slug, stage, answer, initial);
     } catch {
       return null;
@@ -572,7 +606,8 @@ async function checkpointHistory(
       part.maxScore !== 1 ||
       part.score !== row.score ||
       part.isCorrect !== correct ||
-      data.artifact.prompt !== prompt ||
+      (data.artifact.prompt !== prompt &&
+        !earlierExponent(course, slug, data.artifact.prompt, prompt)) ||
       data.artifact.initial !== initial ||
       data.artifact.next !== next ||
       data.artifact.hint !== (stage === next)

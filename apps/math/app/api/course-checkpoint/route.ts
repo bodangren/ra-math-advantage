@@ -11,7 +11,11 @@ const lesson = z.strictObject({
     .regex(/^module-[1-9]\d*-lesson-[1-9]\d*$/),
 });
 const submission = z.union([
-  lesson.extend({ ordinal: z.number().int().nonnegative(), answer: z.string().min(1).max(128) }),
+  lesson.extend({
+    ordinal: z.number().int().nonnegative(),
+    answer: z.string().min(1).max(128),
+    prompt: z.string().min(1).max(2048).optional(),
+  }),
   lesson.extend({ phaseNumber: z.number().int().positive().max(32) }),
 ]);
 export async function POST(request: Request) {
@@ -28,6 +32,9 @@ export async function POST(request: Request) {
       await fetchInternalMutation(internal.integrated.completeReading, args);
       return Response.json({ complete: true });
     }
+    // A page left open before the IM2 13.3 correction sends no prompt and has a different key.
+    if (args.courseKey === "im2" && args.lessonSlug === "module-13-lesson-3" && !args.prompt)
+      return Response.json({ error: "This question changed. Reload the lesson." }, { status: 409 });
     const state = await fetchInternalMutation(internal.integrated.submit, args);
     return Response.json({ state });
   } catch (error) {

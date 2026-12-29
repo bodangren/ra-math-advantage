@@ -25,7 +25,7 @@ const button =
   "min-h-11 rounded-md bg-primary px-4 py-2 font-semibold text-primary-foreground disabled:opacity-60 aria-disabled:opacity-60";
 async function save(
   lesson: Lesson,
-  data: { phaseNumber: number } | { answer: string; ordinal: number },
+  data: { phaseNumber: number } | { answer: string; ordinal: number; prompt: string },
 ) {
   const response = await fetch("/api/course-checkpoint", {
     method: "POST",
@@ -189,7 +189,7 @@ export function CourseCheckpoint({
     setBusy(true);
     setError("");
     try {
-      const result = await save(lesson, { ordinal: state.ordinal, answer });
+      const result = await save(lesson, { ordinal: state.ordinal, answer, prompt: state.prompt });
       if (result.error) {
         setError(result.error);
         return;

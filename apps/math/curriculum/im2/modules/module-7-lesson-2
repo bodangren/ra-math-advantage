@@ -126,7 +126,7 @@ Problems 15–26 provide practice with all skills:
 * Create a Venn diagram for months with 31 days and months beginning with J.
 * Explain intersections and unions to someone with no prior knowledge.
 * Analyze whether the union of two sets always has more elements than their intersection.
-* Error analysis: Truc says $A \cup B = {A, E, O, U, J}$, Alan says $A \cup B = \emptyset$ — determine who is correct.
+* Error analysis: A spinner has ten equal sections labeled A to J. Event $A$ means a vowel. Event $B$ means the letter J. Truc says $A \cup B = \{A, E, O, U, J\}$. Alan says $A \cup B = \emptyset$. Correct both errors. Write the union and explain your answer.
 
 ## Review Notes
 
