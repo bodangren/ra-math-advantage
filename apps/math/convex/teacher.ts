@@ -3,6 +3,7 @@ import { recentIm3SkillAttempts, recentPrerequisites } from "./study";
 import { beforeClassStart, studentStartUnit } from "./lib/class_start";
 import { courseOf, courseRow, courseLessons, lessonByCourseAndSlug } from "./lib/courses";
 import { isCourseKey } from "../lib/courses/registry";
+import { canonicalCcssCode } from "../lib/courses/ccss";
 import { parabolaWidthQuestion } from "../lib/curriculum/student-language";
 import { getAssignableVersion, getModuleEditions } from "./teacher/lessonAssignment";
 import { independentHistory, independentProgress } from "./lib/independent_history";
@@ -1374,6 +1375,31 @@ export const getTeacherStudentDetail = internalQuery({
       now,
     );
 
+    // A lesson link helps the teacher review the work. It cannot award standard mastery.
+    const assigned = new Set(mastery?.objectives.flatMap((o) => o.lessons));
+    const lessonStandards: Record<string, string[]> = {};
+    if (assigned.size) {
+      const numbers = new Map(
+        curriculum.lessons.map((l) => [l._id, `${l.unitNumber}.${l.orderIndex}`]),
+      );
+      const [links, standards] = await Promise.all([
+        ctx.db.query("lesson_standards").collect(),
+        ctx.db.query("competency_standards").collect(),
+      ]);
+      const codes = new Map(
+        standards.filter((s) => s.isActive).map((s) => [s._id, canonicalCcssCode(s.code)]),
+      );
+      const byVersion = Map.groupBy(links, (l) => l.lessonVersionId);
+      for (const version of curriculum.lessonVersions) {
+        const number = numbers.get(version.lessonId);
+        if (!number || !assigned.has(number)) continue;
+        const values = (byVersion.get(version._id) ?? []).flatMap(
+          (link) => codes.get(link.standardId) ?? [],
+        );
+        if (values.length) lessonStandards[number] = [...new Set(values)];
+      }
+    }
+
     return {
       status: "success" as const,
       canResetPassword:
@@ -1387,6 +1413,7 @@ export const getTeacherStudentDetail = internalQuery({
       snapshot,
       practice,
       prerequisites,
+      lessonStandards,
       objectives: mastery?.objectives ?? null,
       usedUp: mastery?.practice.usedUp ?? [],
       units: units.map((unit) =>

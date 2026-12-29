@@ -1,4 +1,5 @@
 import { RESULTS_FOR_EACH_SKILL, type ObjectiveState } from "@/lib/mastery/state";
+import { strand } from "@/lib/courses/ccss";
 
 export type ObjectiveRow = {
   name: string;
@@ -20,7 +21,13 @@ export const labels: Record<ObjectiveState, string> = {
 };
 
 /** The student, the parent and the teacher see the same state and the same amount of evidence. */
-export function ObjectiveStates({ rows }: { rows: ObjectiveRow[] | null }) {
+export function ObjectiveStates({
+  rows,
+  lessonStandards,
+}: {
+  rows: ObjectiveRow[] | null;
+  lessonStandards?: Record<string, string[]>;
+}) {
   if (!rows?.length) return <p>No objectives are assigned yet.</p>;
   return (
     <ul className="divide-y divide-border">
@@ -53,6 +60,21 @@ export function ObjectiveStates({ rows }: { rows: ObjectiveRow[] | null }) {
                   </li>
                 ))}
               </ul>
+              {lessonStandards &&
+                lessons.map((lesson) => (
+                  <div key={lesson} className="mt-2">
+                    <p className="font-medium">Lesson {lesson} · Common Core</p>
+                    {lessonStandards[lesson]?.length ? (
+                      lessonStandards[lesson].map((code) => (
+                        <p key={code}>
+                          {strand(code)} · {code}
+                        </p>
+                      ))
+                    ) : (
+                      <p>No standard linked to this lesson.</p>
+                    )}
+                  </div>
+                ))}
             </details>
           )}
         </li>

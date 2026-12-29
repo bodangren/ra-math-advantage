@@ -579,6 +579,32 @@ async function renderStudent(detail: unknown, params: Record<string, string> = {
   return query;
 }
 
+it("connects the objective to lesson standards and keeps standard decisions separate", async () => {
+  await renderStudent({
+    ...mockStudentDetail,
+    objectives: [
+      {
+        name: "Use logarithms",
+        lessons: ["6.3"],
+        state: "mastered",
+        results: 12,
+        needed: 12,
+        skills: [{ title: "Change of base", results: 12, lastCorrect: true }],
+      },
+    ],
+    lessonStandards: { "6.3": ["HSF-LE.A.4", "HSF-BF.B.5"], "2.1": ["HSA-APR.A.1"] },
+  });
+  const section = within(screen.getByRole("region", { name: "Objectives" }));
+  fireEvent.click(section.getByText("Skills"));
+  expect(section.getByText(/Functions · HSF-LE.A.4/)).toBeVisible();
+  expect(section.getByText(/Functions · HSF-BF.B.5/)).toBeVisible();
+  expect(section.queryByText(/HSA-APR.A.1/)).toBeNull();
+  expect(section.getByText(/Review each standard separately/)).toBeVisible();
+  expect(section.getByRole("link", { name: /Review standards/ }).getAttribute("href")).toContain(
+    "/teacher/im3/students/student-1/competency",
+  );
+});
+
 it("puts current and started work ahead of nine closed modules with one card per lesson", async () => {
   const unit = mockStudentDetail.units[0];
   const units = [

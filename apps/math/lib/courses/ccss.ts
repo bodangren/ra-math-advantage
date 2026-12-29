@@ -4,3 +4,17 @@ export const CCSS_NOTICE =
 export function canonicalCcssCode(code: string): string {
   return /^[NAFGS]-/.test(code) ? "HS" + code : code;
 }
+
+export const strands: Record<string, string> = {
+  F: "Functions",
+  A: "Algebra",
+  N: "Number and Quantity",
+  S: "Statistics and Probability",
+  G: "Geometry",
+  other: "Prior grades",
+};
+
+export function strand(code: string) {
+  const prefix = code.replace(/^HS(?=[NAFGS]-)/, "").split("-")[0];
+  return Object.hasOwn(strands, prefix) ? strands[prefix] : strands.other;
+}
