@@ -644,7 +644,7 @@ it("connects the objective to lesson standards and keeps standard decisions sepa
   );
 });
 
-it("groups each objective once per linked standard and keeps the objective state", async () => {
+it("links standards to lessons and shows the objective results separately", async () => {
   enrolledCourses.mockResolvedValueOnce([getCourse("im3"), getCourse("im1")]);
   const query = await renderStudent(
     {
@@ -681,22 +681,63 @@ it("groups each objective once per linked standard and keeps the objective state
     "href",
     "/teacher/im1/students/student-1/competency?classId=one&q=Doe",
   );
-  fireEvent.click(within(section).getByText("Objectives by strand and standard"));
-  for (const [name, code] of [
-    ["Functions", "HSF-IF.C.7"],
-    ["Algebra", "HSA-CED.A.2"],
-  ]) {
+  fireEvent.click(within(section).getByText("Lessons by strand and standard"));
+  for (const [name, code, lessons] of [
+    ["Functions", "HSF-IF.C.7", ["4.5", "4.6"]],
+    ["Algebra", "HSA-CED.A.2", ["4.6"]],
+  ] as const) {
     const group = within(screen.getByRole("region", { name }));
     expect(group.getByRole("heading", { name: code })).toBeVisible();
-    const rows = group.getAllByRole("listitem");
-    expect(rows).toHaveLength(2);
-    expect(rows[0]).toHaveTextContent("Graph a line");
-    expect(rows[0]).toHaveTextContent("Mastered");
-    expect(rows[1]).toHaveTextContent("Write an equation");
-    expect(rows[1]).toHaveTextContent("Proficient. A review is due.");
+    expect(group.queryByText("Mastered")).toBeNull();
+    expect(group.queryByText("Write an equation")).toBeNull();
+    expect(group.getAllByRole("link")).toHaveLength(lessons.length);
+    for (const lesson of lessons) {
+      const link = group.getByRole<HTMLAnchorElement>("link", { name: "Lesson " + lesson });
+      const target = document.getElementById(link.hash.slice(1))!;
+      expect(target).toHaveTextContent("Lesson " + lesson);
+      expect(target).toHaveTextContent("Graph a line");
+      if (lesson === "4.6") expect(target).toHaveTextContent("Write an equation");
+      else expect(target).not.toHaveTextContent("Write an equation");
+    }
+  }
+  const lesson = screen.getByRole("region", { name: "Lesson 4.6" });
+  for (const [name, state] of [
+    ["Graph a line", "Mastered"],
+    ["Write an equation", "Proficient. A review is due."],
+  ]) {
+    const target = within(lesson).getByRole<HTMLAnchorElement>("link", { name });
+    expect(document.getElementById(target.hash.slice(1))).toHaveTextContent(state);
   }
   expect(within(section).getByText("Find a length")).toBeVisible();
   expect(within(section).queryByRole("heading", { name: "HSA-APR.A.1" })).toBeNull();
+});
+
+it("shows each IM1 Mathematical Practice even when the lesson has no content standard", async () => {
+  enrolledCourses.mockResolvedValueOnce([getCourse("im1")]);
+  const lessons = ["10.1", "10.2", "12.1", "12.2", "12.3", "12.4", "12.5", "13.5"];
+  await renderStudent(
+    {
+      ...mockStudentDetail,
+      objectives: lessons.map((lesson) => ({
+        name: "Objective " + lesson,
+        lessons: [lesson],
+        state: "not measured",
+        results: 0,
+        needed: 12,
+        skills: [{ title: "Skill " + lesson, results: 0 }],
+      })),
+      lessonStandards: {},
+    },
+    { course: "im1" },
+  );
+  const section = within(screen.getByRole("region", { name: "Objectives" }));
+  for (const summary of section.getAllByText("Skills")) fireEvent.click(summary);
+  expect(section.queryByText("No standard linked to this lesson.")).toBeNull();
+  expect(section.getAllByText(/Mathematical practice MP3\./)).toHaveLength(6);
+  expect(section.getByText(/MP3\. Use a counterexample to test a conjecture/)).toBeVisible();
+  expect(section.getByText(/MP6\. Name each point, line and plane/)).toBeVisible();
+  expect(section.getByText(/MP7\. Use the angles/)).toBeVisible();
+  expect(section.queryByText("Lessons by strand and standard")).toBeNull();
 });
 
 it("shows assigned lesson practice and standards without an approved objective", async () => {
@@ -718,7 +759,7 @@ it("shows assigned lesson practice and standards without an approved objective",
   expect(
     section.queryByText(/No objectives are assigned yet|Open Skills|independent answers/),
   ).toBeNull();
-  expect(section.queryByText("Objectives by strand and standard")).toBeNull();
+  expect(section.queryByText("Lessons by strand and standard")).toBeNull();
   expect(section.getByRole("link", { name: /Review standards/ })).toHaveAttribute(
     "href",
     "/teacher/im2/students/student-1/competency",
@@ -740,7 +781,7 @@ it("keeps the objective evidence visible if the lesson has no linked standard", 
     lessonStandards: {},
   });
   expect(screen.getByText("Find a length")).toBeVisible();
-  expect(screen.queryByText("Objectives by strand and standard")).toBeNull();
+  expect(screen.queryByText("Lessons by strand and standard")).toBeNull();
 });
 
 it("puts current and started work ahead of nine closed modules with one card per lesson", async () => {

@@ -32,16 +32,25 @@ export const labels: Record<ObjectiveState, string> = {
 export function ObjectiveStates({
   rows,
   lessonStandards,
+  lessonPractices,
 }: {
   rows: ObjectiveRow[] | null;
   lessonStandards?: Record<string, string[]>;
+  lessonPractices?: Record<string, string>;
 }) {
   if (!rows?.length) return <p>No objectives are assigned yet.</p>;
   return (
     <ul className="divide-y divide-border">
       {rows.map(
-        ({ name, lessons, state, results, needed, skills, provisionalLinks, otherTypeNeeded }) => (
-          <li key={name} className="flex flex-wrap justify-between gap-x-6 gap-y-1 py-3">
+        (
+          { name, lessons, state, results, needed, skills, provisionalLinks, otherTypeNeeded },
+          index,
+        ) => (
+          <li
+            key={name}
+            id={lessonStandards ? `objective-${index}` : undefined}
+            className="flex scroll-mt-20 flex-wrap justify-between gap-x-6 gap-y-1 py-3"
+          >
             <div className="min-w-0 flex-1 basis-64">
               <p className="font-medium first-letter:uppercase">{name}</p>
               <p className="text-sm text-muted-foreground">
@@ -99,13 +108,15 @@ export function ObjectiveStates({
                   lessons.map((lesson) => (
                     <div key={lesson} className="mt-2">
                       <p className="font-medium">Lesson {lesson} · Common Core</p>
-                      {lessonStandards[lesson]?.length ? (
-                        lessonStandards[lesson].map((code) => (
-                          <p key={code}>
-                            {strand(code)} · {code}
-                          </p>
-                        ))
-                      ) : (
+                      {lessonPractices?.[lesson] && (
+                        <p>Mathematical practice {lessonPractices[lesson]}</p>
+                      )}
+                      {lessonStandards[lesson]?.map((code) => (
+                        <p key={code}>
+                          {strand(code)} · {code}
+                        </p>
+                      ))}
+                      {!lessonStandards[lesson]?.length && !lessonPractices?.[lesson] && (
                         <p>No standard linked to this lesson.</p>
                       )}
                     </div>
