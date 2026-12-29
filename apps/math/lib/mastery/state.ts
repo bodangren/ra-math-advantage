@@ -31,7 +31,7 @@ export type ObjectiveState =
 export const RESULTS_NEEDED = 12;
 export const RESULTS_FOR_EACH_SKILL = 2;
 const PROFICIENT = 0.7;
-const REMEMBERED = 0.7;
+export const REMEMBERED = 0.7;
 const DAY = 86_400_000;
 
 /** The same question again is not new evidence. Keep its first answer. */
