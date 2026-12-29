@@ -47,6 +47,43 @@ async function start(course: "im1" | "im2" | "im3" | "precalc", lesson: string) 
   return { w, studentId, ask, reply, add, state };
 }
 
+it("checks parallel angles after a missed SAS proof and returns to a fresh proof", async () => {
+  const { add, ask, reply } = await start("im1", "14.3");
+  const proof = "math.us-hs.skill.prove-triangle-congruence-with-the-sas-postulate";
+  const angles = "math.us-hs.skill.use-properties-of-parallel-lines-and-transversals-to-find-un";
+  const included = "math.us-hs.skill.identify-the-included-angle-and-apply-the-sas-congruence-pos";
+  const format = "math.us-hs.skill.write-a-paragraph-proof-for-a-segment-or-angle-relationship";
+  for (const id of [included, format]) {
+    await add(id, 0, true);
+    await add(id, 1, true);
+  }
+  at(0, 1);
+  expect(question(proof, 9)!.fields.map(([, key]) => key)).toContain(
+    "Alternate interior angles of parallel lines are congruent",
+  );
+  await add(proof, 9, false);
+  at(0, 2);
+  const objective = async () =>
+    (await ask("getObjectives")).find((row: { name: string }) =>
+      row.name.startsWith("Apply the side-angle-side"),
+    );
+  expect(await objective()).toMatchObject({ results: 3, state: "not enough evidence" });
+  expect((await ask("getNext")).question).toMatchObject({ skillId: angles, reason: "check" });
+  await reply(true);
+  // The prerequisite answer does not prove the SAS objective.
+  expect(await objective()).toMatchObject({ results: 3, state: "not enough evidence" });
+  for (let minute = 3; minute < 12; minute++) {
+    at(0, minute);
+    const next = await reply(true);
+    if (next?.skillId === proof) {
+      expect(next.form).not.toBe(9);
+      expect(next.reason).toBe("return");
+      return;
+    }
+  }
+  throw new Error("The student did not return to the SAS proof.");
+});
+
 it("keeps the evidence of an objective after 15,000 later answers", async () => {
   const { w, ask, reply } = await start("precalc", "3.1");
   for (let day = 0; day < 4; day++)
