@@ -28,14 +28,18 @@ function checks(): Record<string, Task> {
   return JSON.parse(readFileSync("curriculum/im3/standard-checks.json", "utf8"));
 }
 
-function checkTeacherDecision(text: string, confirmationKey: boolean, held = false) {
+function checkTeacherDecision(text: string, confirmationKey: boolean, writtenCheck = false) {
   expect(text.includes("Teacher decision")).toBe(confirmationKey);
   expect(text.includes("new problem without help on another day")).toBe(confirmationKey);
   expect(text.includes("later work that conflicts")).toBe(confirmationKey);
-  expect(text.includes("which practice the student may skip")).toBe(confirmationKey && !held);
-  expect(text.includes("which work remains")).toBe(confirmationKey && !held);
-  expect(text.includes("no automatic credit")).toBe(confirmationKey && !held);
-  expect(text.includes("hold or withdrawal in effect")).toBe(confirmationKey && held);
+  expect(text.includes("which practice the student may skip")).toBe(
+    confirmationKey && !writtenCheck,
+  );
+  expect(text.includes("which work remains")).toBe(confirmationKey && !writtenCheck);
+  expect(text.includes("no automatic credit")).toBe(confirmationKey && !writtenCheck);
+  expect(text.includes("Use this result to choose the next practice problem.")).toBe(
+    confirmationKey && writtenCheck,
+  );
 }
 
 it("requires a teacher before showing a standard question or its key", async () => {
@@ -352,12 +356,19 @@ it("keeps the arc and period questions distinct from both scheduled Module 9 tes
   expect(final.solution).toContain("30 − 4√2 mm");
 });
 
-it("offers a teacher check for each hold and withdrawal without giving students keys", async () => {
+it("keeps written checks separate from Independent evidence without giving students keys", async () => {
   session.mockRejectedValueOnce(Error("staff only"));
   await expect(page({ standard: "8.2-1", view: "key" })).rejects.toThrow("staff only");
   const index = render(await page({}));
   const links = index.container.querySelectorAll("#exercise-checks li a");
   expect(links).toHaveLength(88);
+  const exercises = index.container.querySelector("#exercise-checks");
+  expect(exercises).toHaveTextContent("Use these written checks for practice only.");
+  expect(exercises).toHaveTextContent("Review the original Independent submission separately.");
+  expect(exercises).toHaveTextContent(
+    "The original Independent submission can count toward an objective.",
+  );
+  expect(exercises).not.toHaveTextContent(/\bon hold\b|withdraw/i);
   const tasks = JSON.parse(readFileSync("curriculum/im3/exercise-checks.json", "utf8")) as Record<
     string,
     Task
@@ -385,11 +396,6 @@ it("offers a teacher check for each hold and withdrawal without giving students 
     const group = link.closest("details")!;
     expect(group.open).toBe(false);
     expect(group.querySelector("summary")).toHaveTextContent("Module " + key.split(".")[0]);
-    expect(link.closest("li")).toHaveTextContent(
-      Object.hasOwn(credit.withdrawn, key)
-        ? "Original skill link withdrawn"
-        : "Original skill link on hold",
-    );
     for (const q of [task.entry, task.confirmation, ...(task.return ? [task.return] : [])]) {
       expect(prompts.has(q.prompt), key).toBe(false);
       prompts.add(q.prompt);
@@ -417,10 +423,9 @@ it("offers a teacher check for each hold and withdrawal without giving students 
         const printed = article.cloneNode(true) as HTMLElement;
         printed.querySelectorAll(".print\\:hidden").forEach((node) => node.remove());
         const key = view === "key";
-        const status = Object.hasOwn(credit.withdrawn, standard)
-          ? "Original skill link withdrawn."
-          : "Original skill link on hold.";
+        const status = "This written check is for practice only.";
         expect(text.split(status)).toHaveLength(2);
+        expect(text).not.toMatch(/\bon hold\b|withdraw|this exercise gives no/i);
         expect(printed.textContent?.includes(status)).toBe(key);
         expect(printed.textContent?.includes("It can repeat earlier practice.")).toBe(
           key && form === "return",
@@ -436,7 +441,7 @@ it("offers a teacher check for each hold and withdrawal without giving students 
           check,
           help,
           t.criteria,
-          "no automatic mastery credit",
+          "It does not change the score or mastery evidence from the original Independent submission.",
         ]) {
           expect(text.includes(part), standard + " " + form + " " + part).toBe(view === "key");
         }

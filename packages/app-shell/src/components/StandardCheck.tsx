@@ -21,7 +21,7 @@ type Question = {
 type Check = {
   title: string;
   lesson: string;
-  // A course objective can have a paper check without a graph row. Null marks a held or withdrawn exercise.
+  // A null row identifies a separate written exercise check in Integrated Math 3.
   row?: number | null;
   creditNote?: string;
   teaching?: { worked: string; hint: string; prompt?: string; solution?: string };
@@ -242,7 +242,8 @@ export function renderStandardCheck(
           <p>{item.criteria}</p>
           {item.row === null && (
             <p>
-              <strong>{item.creditNote}</strong> This exercise gives no automatic mastery credit.{" "}
+              <strong>{item.creditNote}</strong> It does not change the score or mastery evidence
+              from the original Independent submission.{" "}
               {form === "entry"
                 ? "Give this problem without hints. Check each step before you offer help."
                 : form === "return"
@@ -287,7 +288,7 @@ export function renderStandardCheck(
               <strong>Teacher decision</strong> · Review any later work that conflicts with this
               result.{" "}
               {item.row === null
-                ? "Keep the hold or withdrawal in effect."
+                ? "Use this result to choose the next practice problem."
                 : "Decide which practice the student may skip and which work remains. This check gives no automatic credit."}
             </p>
           )}

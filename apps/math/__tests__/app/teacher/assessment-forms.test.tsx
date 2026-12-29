@@ -382,7 +382,7 @@ it("opens the selected part of an existing check without changing its credit lim
       const key = render(await page({ standard, form, view: "key" }));
       expect(key.container.textContent).toContain("Check one step");
       if (standard.includes("-") && /^\d/.test(standard))
-        expect(key.container.textContent).toContain("on hold");
+        expect(key.container.textContent).toContain("This written check is for practice only.");
       key.unmount();
     }
   }
