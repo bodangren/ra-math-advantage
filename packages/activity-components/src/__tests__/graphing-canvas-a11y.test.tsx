@@ -14,6 +14,70 @@ it("reads the cursor position after each arrow key", () => {
   expect(screen.getByRole("status").textContent).toBe("x -1, y -1");
 });
 
+it.each(["Enter", " ", "Delete", "Backspace"])(
+  "removes the selected intersection with %j without plotting the cursor",
+  (key) => {
+    const add = vi.fn();
+    const remove = vi.fn();
+    render(
+      <GraphingCanvas
+        domain={[-3, 5]}
+        range={[-2, 18]}
+        points={[{ x: -1, y: 3, label: "(-1, 3)" }]}
+        onPointAdd={add}
+        onPointRemove={remove}
+      />,
+    );
+    const point = screen.getByRole("button", { name: /Point at -1.0, 3.0/ });
+    point.focus();
+    fireEvent.keyDown(point, { key });
+    expect(add).not.toHaveBeenCalled();
+    expect(remove).toHaveBeenCalledExactlyOnceWith("(-1, 3)");
+    expect(screen.getByRole("status").textContent).toBe("Point (-1, 3) removed");
+    fireEvent.keyDown(screen.getByRole("application"), { key: "Enter" });
+    expect(add).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ x: 0, y: 0 }));
+  },
+);
+
+it("keeps coordinate text outside the point's touch target", () => {
+  const remove = vi.fn();
+  render(
+    <GraphingCanvas
+      domain={[-3, 5]}
+      range={[-2, 18]}
+      points={[{ x: 1, y: 2, label: "P" }]}
+      onPointRemove={remove}
+    />,
+  );
+  expect(screen.getByText("1.0, 2.0").getAttribute("pointer-events")).toBe("none");
+  fireEvent.click(screen.getByRole("button").querySelector("circle")!);
+  expect(remove).toHaveBeenCalledExactlyOnceWith("P");
+});
+
+it("keeps fixed points and points without a removal action out of the tab order", () => {
+  const { container, rerender } = render(
+    <GraphingCanvas
+      domain={[-3, 5]}
+      range={[-2, 18]}
+      points={[
+        { x: 1, y: 2 },
+        { x: 3, y: 4, label: "endpoint", type: "openEndpoint" },
+        { x: 4, y: 5, label: "test", type: "test" },
+      ]}
+      onPointRemove={vi.fn()}
+    />,
+  );
+  expect(screen.queryByRole("button")).toBeNull();
+  expect(container.querySelector("g[tabindex]")).toBeNull();
+  rerender(
+    <GraphingCanvas domain={[-3, 5]} range={[-2, 18]} points={[{ x: 1, y: 2, label: "P" }]} />,
+  );
+  expect(screen.queryByRole("button")).toBeNull();
+  expect(screen.getByRole("img", { name: "Point at 1.0, 2.0" }).hasAttribute("tabindex")).toBe(
+    false,
+  );
+});
+
 it("gives each read-only graph its own description of the curve and points", () => {
   render(
     <>
