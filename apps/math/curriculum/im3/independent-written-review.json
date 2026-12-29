@@ -1209,7 +1209,7 @@
     "Two models for the same data give R² values of 0.91 and 0.98. Which is closer to 1? Does this guarantee a correct forecast?",
     "The gaps from 1 are 0.09 and 0.02. The second gives the closer fit on these observations. The pattern can change outside the data.",
     "At hours 0 through 6 the vehicle counts are 101, 37, 23, 23, 25, 41 and 107. Plot the pairs. Use technology to fit polynomials of degrees 1 through 4. Choose by R² closest to 1. Estimate the count for hour 7 and explain a limit.",
-    "Plot the seven counts against hours 0 to 6. The degree 4 model P(t) = 20 + t + (t − 3)⁴ fits every point, so R² = 1. No lower degree fits all seven. P(7) = 27 + 256 = 283 vehicles. This forecast extends beyond the observed times."
+    "Plot the seven counts against hours 0 to 6. The linear fit is 48 + t with R² ≈ 0.003. The quadratic fit is (671 − 395t + 67t²)/7 with R² ≈ 0.945. The cubic coefficient is zero, so the cubic fit gives the same curve and R². The degree 4 model P(t) = 20 + t + (t − 3)⁴ fits every point, so R² = 1. No lower degree fits all seven. P(7) = 27 + 256 = 283 vehicles. This forecast extends beyond the observed times."
   ],
   "2.3-2": [
     "Which terms combine in 5t² + 4t − 2t² + 9? Simplify.",
@@ -1434,7 +1434,7 @@
     "Solve −4x = 0, x + 8 = 0 and 5x − 11 = 0. The first domain contains all real numbers except 0. The second excludes only −8. The third excludes only 11/5."
   ],
   "8.1-1": [
-    "A factory numbers the boxes on a line. It checks boxes 3, 11, 19 and 27. How does it select the next box?",
+    "A factory numbers the boxes on a line. It checks boxes at a fixed interval, starting with 3, 11, 19 and 27. How does it select the next box?",
     "Each box number increases by 8. Add 8 to 27 to get 35. The selection uses a fixed interval.",
     "A lab makes 600 lenses in one shift. An inspector randomly chooses a starting number from 1 to 12. The number is 7. She checks lens 7 and every twelfth lens after it. Identify the population, sample and sampling method. Explain.",
     "The population is all 600 lenses from that shift. The sample consists of the 50 lenses numbered 7, 19, 31 and so on through 595. This is systematic sampling. After the random start, the inspector always advances 12 positions."
@@ -1443,7 +1443,7 @@
     "A cinema wants to learn which extra showtime patrons prefer. Why is “Would you welcome our excellent new morning show?” a poor question?",
     "The word “excellent” favors one response. The question also offers only one time. Ask for a preferred time without suggesting an answer.",
     "A public library wants to learn which weekend activities its visitors would like and what matters most when choosing one. State the objective and population. Write one neutral question for each measure. Supply separate response choices, including other and no preference. Ask each visitor to select one choice per question.",
-    "The population is all visitors to this library. The objective is to identify activity preferences and the main factor in the choice. One example asks “Which weekend activity would you prefer?” Offer a book discussion, a craft workshop, a coding class, another activity, no new activity or no preference. Then ask “Which factor matters most when you choose an activity?” Offer the topic, starting time, cost, another factor or no preference. Accept other neutral questions with distinct choices."
+    "The population is all visitors to this library. The objective is to identify activity preferences and the main factor in the choice. Tell visitors to select one answer for each question. Ask “Which weekend activity would you prefer?” Offer a book discussion, a craft workshop, a coding class, another activity, no new activity or no preference. Then ask “Which factor matters most when you choose an activity?” Offer the topic, starting time, cost, another factor or no preference. Accept other neutral questions with distinct choices."
   ],
   "8.4-1": [
     "A counter records the number of people entering a museum in one hour. Can a result be 6.5 people? Explain.",
@@ -1494,7 +1494,7 @@
     "Draw a smooth curve through the points. It rises to the first maximum at x = 2, falls to the minimum at x = 6 and rises to the next maximum at x = 10. The period is 10 − 2 = 8 input units."
   ],
   "9.3-4": [
-    "A point on a wheel travels between heights of 3 m and 15 m. What are the axle height and radius?",
+    "A point on the rim of a vertical wheel with a fixed axle reaches a minimum height of 3 m and a maximum height of 15 m. What are the axle height and radius?",
     "The axle height is (3 + 15)/2 = 9 m. The radius is half of 15 − 3, or 6 m.",
     "A wheel turns uniformly at 5 revolutions per minute. Its diameter is 16 m. A marked seat begins at its lowest point, 2 m above the ground. Find the period in seconds, minimum, maximum and midline. Give a cosine height rule and draw one smooth cycle through five landmarks.",
     "The period is 60/5 = 12 s. Heights run from 2 to 18 m with midline 10 m and amplitude 8 m. Start at the minimum with h(t) = 10 − 8 cos(πt/6), using radians. Join (0,2), (3,10), (6,18), (9,10) and (12,2) smoothly."

@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import Page from "@/app/teacher/assessments/page";
 import forms from "@/curriculum/im3/assessment-forms.json";
+import writtenTasks from "@/curriculum/im3/exercise-checks.json";
 import credit from "@/curriculum/im3/skill-graph/im3-independent-practice-credit.json";
 
 const session = vi.hoisted(() => vi.fn());
@@ -495,6 +496,21 @@ it("asks for estimates before giving exact readings", async () => {
   }
 });
 
+it("matches the work in each exercise prompt to the teacher checks", () => {
+  expect(writtenTasks["3.3-1"].entry.prompt).toMatch(/expansion/);
+  expect(writtenTasks["4.4-1"].return.prompt).toContain("endpoint");
+  expect(writtenTasks["4.5-3"].entry.prompt).toContain("four products");
+  for (const form of ["entry", "confirmation"] as const) {
+    expect(writtenTasks["4.6-2"][form].prompt).toContain("separately");
+    expect(writtenTasks["8.5-4"][form].prompt).toMatch(/interpret.*interval/i);
+    expect(writtenTasks["9.2-7"][form].prompt).toContain("separate equations");
+    expect(writtenTasks["9.4-1"][form].prompt).toContain("midline crossings");
+  }
+  const cycle = writtenTasks["9.4-1"];
+  expect(cycle.criteria).toMatch(/peaks.*troughs/);
+  expect(cycle.confirmation.solution).toContain("260° − (−60°) = 320°");
+});
+
 it("describes the plotted cycle without naming the extrema", async () => {
   for (const [standard, form, xs, ys] of [
     ["9.3-3", "entry", [3, 5.5, 8, 10.5, 13], [11, 6, 1, 6, 11]],
@@ -563,6 +579,23 @@ it("uses the plotted root curve to elicit the rule and asks for construction sep
   }
 });
 
+it("states the pattern and rate assumptions needed for the earlier step", () => {
+  const data = checks();
+  const sequence = data["A-SSE.B.4"];
+  expect(sequence.check).toMatch(/geometric sequence.*7, 21 and 63/i);
+  expect(sequence.help).toContain("3⁴");
+  const fan = data["F-TF.B.5"];
+  expect(fan.check).toMatch(/constant speed/);
+  expect(fan.help).toContain("π/2 radians");
+  expect(data["A-CED.A.4"].entry.prompt).toContain("displacement");
+});
+
+it("asks for the factors that the key uses to identify both zeros", () => {
+  const task = checks()["A-SSE.A.2"].return;
+  expect(task.prompt).toMatch(/factor/i);
+  expect(task.solution).toContain("(2t − 14)(8t + 14)");
+});
+
 it("requires a physical interpretation of each quadratic without disclosing the zeros", () => {
   const item = checks()["F-IF.C.8"];
   for (const [stage, shape, left, right, axis, height, percent] of [
@@ -572,6 +605,7 @@ it("requires a physical interpretation of each quadratic without disclosing the 
   ] as const) {
     const { prompt, solution } = item[stage];
     expect(prompt).toContain(shape);
+    expect(prompt).toMatch(/factor.*complete the square/i);
     expect(prompt).toMatch(/meters.*reference line/);
     expect(prompt).toMatch(/explain.*zeros.*symmetry.*(maximum|minimum|extreme)/i);
     expect(prompt).not.toContain(`x = ${left} m`);

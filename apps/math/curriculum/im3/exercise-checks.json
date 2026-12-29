@@ -431,7 +431,7 @@
     "title": "Cubic identities in arithmetic",
     "criteria": "Check all partial products. Require a general proof and a separate numerical application.",
     "entry": {
-      "prompt": "Prove (a + b)(a² − ab + b²) = a³ + b³ for all real a and b. Use the identity to compute 21³ + 9³.",
+      "prompt": "Use expansion to prove (a + b)(a² − ab + b²) = a³ + b³ for all real a and b. Use the identity to compute 21³ + 9³.",
       "solution": "Expand to obtain a³ − a²b + ab² + a²b − ab² + b³. Both mixed pairs cancel for all a and b. With a = 21 and b = 9, the result is 30(441 − 189 + 81) = 9990."
     },
     "confirmation": {
@@ -513,7 +513,7 @@
     "check": "For y = 7 − √(x − 8), where is the endpoint? Can the output exceed 7?",
     "help": "Set x − 8 = 0 to get (8,7). The square root is nonnegative, so subtracting it cannot give a value above 7.",
     "return": {
-      "prompt": "Give the domain and range of y = 2√(x − 5) − 4. Justify both. Draw the graph through three points.",
+      "prompt": "Give the domain and range of y = 2√(x − 5) − 4. Justify both. Draw the graph through its endpoint and two other points.",
       "solution": "Since x − 5 ≥ 0, use x ≥ 5. Twice the root takes every nonnegative value, so y ≥ −4. Start at (5,−4) and rise to the right through (6,−2) and (9,0)."
     }
   },
@@ -559,7 +559,7 @@
     "title": "Combining and multiplying radicals",
     "criteria": "Require simplified radical terms, signs in the difference and both cross products. Check unlike radicals separately.",
     "entry": {
-      "prompt": "Let A = √80 + √2 and B = √125 − 2√2. Simplify A + B, A − B and AB. Show how you group like radicals.",
+      "prompt": "Let A = √80 + √2 and B = √125 − 2√2. Simplify A + B, A − B and AB. Show the four products in AB. Show how you group like radicals.",
       "solution": "Use A = 4√5 + √2 and B = 5√5 − 2√2. Their sum is 9√5 − √2 and their difference is −√5 + 3√2. The product is 100 − 8√10 + 5√10 − 4 = 96 − 3√10."
     },
     "confirmation": {
@@ -583,11 +583,11 @@
     "title": "Checking radical equations",
     "criteria": "Require a correct odd power and a separate check of both candidates after squaring. Ask why squaring can introduce an extra answer.",
     "entry": {
-      "prompt": "Solve ∛(3x − 2) = −2 and √(x + 6) = x over the reals. Test all candidates in the original equations. Explain the difference between cubing and squaring.",
+      "prompt": "Solve these equations separately over the real numbers. ∛(3x − 2) = −2 and √(x + 6) = x. Test all candidates in the original equations. Explain the difference between cubing and squaring.",
       "solution": "Cubing preserves equivalence. Solve 3x − 2 = −8 to get x = −2, which gives ∛(−8) = −2. Squaring loses the sign. From x² − x − 6 = (x − 3)(x + 2) = 0, test 3 and −2. Only 3 works because √9 = 3 and √4 ≠ −2."
     },
     "confirmation": {
-      "prompt": "Solve ∛(5t + 1) = 3 and √(2t + 8) = t. Verify each candidate. Explain any rejection.",
+      "prompt": "Solve these equations separately over the real numbers. ∛(5t + 1) = 3 and √(2t + 8) = t. Verify each candidate. Explain any rejection.",
       "solution": "Cubing gives 5t + 1 = 27, so t = 26/5 and ∛27 = 3. Squaring gives (t − 4)(t + 2) = 0. The input 4 gives √16 = 4. Reject −2 since √4 = 2. Squaring allowed opposite signs to give the same square."
     }
   },
@@ -961,11 +961,11 @@
     "title": "Check and estimate a population proportion",
     "criteria": "Check the implied count and the course minimum of five per outcome. Require a separate valid estimate from the new sample. Check both bounds and the population interpretation.",
     "entry": {
-      "prompt": "A report gives an exact symmetric interval from 0.74 to 0.82 for a sample of 18. It centers the interval on the sample proportion. Check the midpoint, margin, implied counts and minimum of five per outcome. In a new independent random sample of 400 from a large town, 300 favor a park. Use z = 1.96 to estimate the town proportion at 95% confidence.",
+      "prompt": "A report gives an exact symmetric interval from 0.74 to 0.82 for a sample of 18. It centers the interval on the sample proportion. Check the midpoint, margin, implied counts and minimum of five per outcome. In a new independent random sample of 400 from a large town, 300 favor a park. Use z = 1.96 to find and interpret the 95% confidence interval for the town proportion.",
       "solution": "The center is 0.78 and the margin is 0.04. Counts 14.04 and 3.96 are impossible. The second is below five. The new counts 300 and 100 pass. Use 0.75 ± 1.96√(0.75 × 0.25/400). We are 95% confident that about 70.76% to 79.24% of the town favor the park."
     },
     "confirmation": {
-      "prompt": "A report gives an exact symmetric interval from 0.06 to 0.16 for 30 people. It centers the interval on the sample proportion. Check the center, margin, implied counts and minimum of five per outcome. A new independent random survey of 625 city residents finds 125 cyclists. Use z = 1.96 to estimate the city proportion at 95% confidence.",
+      "prompt": "A report gives an exact symmetric interval from 0.06 to 0.16 for 30 people. It centers the interval on the sample proportion. Check the center, margin, implied counts and minimum of five per outcome. A new independent random survey of 625 city residents finds 125 cyclists. Use z = 1.96 to find and interpret the 95% confidence interval for the city proportion.",
       "solution": "The center is 0.11 and the margin is 0.05. Counts 3.3 and 26.7 are impossible. The first is below five. The fresh counts 125 and 500 pass. Use 0.20 ± 1.96√(0.20 × 0.80/625). We are 95% confident that about 16.86% to 23.14% of city residents are cyclists."
     }
   },
@@ -1057,11 +1057,11 @@
     "title": "Two right triangles with different angles",
     "criteria": "Check which leg touches each marked angle. Require separate equations for the sloping length and the ground distance. Check units and rounding.",
     "entry": {
-      "prompt": "A vertical mast is 21 m tall on level ground. A guy wire from the top to the ground makes a 35° angle with the mast. A separate shadow gives a 50° angle of elevation to the top. Sketch both triangles. Find the wire length and shadow length to the nearest tenth.",
+      "prompt": "A vertical mast is 21 m tall on level ground. A guy wire from the top to the ground makes a 35° angle with the mast. A separate shadow gives a 50° angle of elevation to the top. Sketch both triangles. Write separate equations for the two lengths. Find the wire length and shadow length to the nearest tenth.",
       "solution": "The mast is the vertical leg of each triangle. Label the wire L as the hypotenuse and the shadow s as the base. Then cos 35° = 21/L and tan 50° = 21/s. Divide to obtain L ≈ 25.6 m and s ≈ 17.6 m."
     },
     "confirmation": {
-      "prompt": "A 12 m pole stands on level ground. At the top, a ray to the shadow tip makes a 40° angle with the pole. Later, the tip gives a 55° angle of elevation to the top. Sketch both triangles. Find the first sloping distance and the later shadow length to tenths of a meter.",
+      "prompt": "A 12 m pole stands on level ground. At the top, a ray to the shadow tip makes a 40° angle with the pole. Later, the tip gives a 55° angle of elevation to the top. Sketch both triangles. Write separate equations for the two lengths. Find the first sloping distance and the later shadow length to tenths of a meter.",
       "solution": "Use a vertical leg of 12 m in both sketches. For the first hypotenuse h, cos 40° = 12/h gives h ≈ 15.7 m. For the second base b, tan 55° = 12/b gives b ≈ 8.4 m."
     }
   },
@@ -1119,10 +1119,10 @@
   },
   "9.4-1": {
     "title": "Rebuild a wave from its graph features",
-    "criteria": "Check the half-range, average height and peak spacing separately. Require both midline crossings and the direction through each one.",
+    "criteria": "Check the half-range, average height and spacing of consecutive peaks or consecutive troughs. Require both midline crossings and the direction through each one.",
     "entry": {
-      "prompt": "Use the sinusoidal graph to find the amplitude, midline and period. Reconstruct one cycle with five labeled points.",
-      "solution": "The amplitude is (9 + 3)/2 = 6. The midline is y = (9 − 3)/2 = 3. The period is 200°. Draw a smooth curve through (40°,9), (90°,3), (140°,−3), (190°,3) and (240°,9).",
+      "prompt": "Use the sinusoidal graph to find the amplitude, midline and period. Reconstruct one cycle with five labeled points. Show the direction at both midline crossings.",
+      "solution": "The amplitude is (9 + 3)/2 = 6. The midline is y = (9 − 3)/2 = 3. The peaks give a period of 240° − 40° = 200°. Draw a smooth curve through (40°,9), (90°,3), (140°,−3), (190°,3) and (240°,9). It crosses the midline downward at 90° and upward at 190°.",
       "graph": {
         "xLabel": "Angle (degrees)",
         "yLabel": "y",
@@ -1133,8 +1133,8 @@
       }
     },
     "confirmation": {
-      "prompt": "Read the extrema from this sinusoidal graph. Find the amplitude, midline and period. Draw one cycle with five labeled landmarks.",
-      "solution": "The amplitude is (2 + 8)/2 = 5. The midline is y = (2 − 8)/2 = −3. The period is 260° − (−60°) = 320°. Draw a smooth curve through (−60°,−8), (20°,−3), (100°,2), (180°,−3) and (260°,−8).",
+      "prompt": "Read the extrema from this sinusoidal graph. Find the amplitude, midline and period. Draw one cycle with five labeled landmarks. Show the direction at both midline crossings.",
+      "solution": "The amplitude is (2 + 8)/2 = 5. The midline is y = (2 − 8)/2 = −3. The troughs give a period of 260° − (−60°) = 320°. Draw a smooth curve through (−60°,−8), (20°,−3), (100°,2), (180°,−3) and (260°,−8). It crosses the midline upward at 20° and downward at 180°.",
       "graph": {
         "xLabel": "Angle (degrees)",
         "yLabel": "y",
