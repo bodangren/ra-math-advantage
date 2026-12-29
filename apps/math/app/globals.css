@@ -69,7 +69,7 @@
     --accent: 0.65 0.16 195;
     --accent-foreground: 0.1 0.01 195;
     --destructive: 0.65 0.25 15;
-    --destructive-foreground: 0.93 0.008 230;
+    --destructive-foreground: 0.1 0.01 40;
     --border: 0.24 0.024 40;
     --input: 0.5 0.024 40; /* field outline, at least 3:1 */
     --ring: 0.7 0.21 40;
