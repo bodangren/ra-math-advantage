@@ -17,8 +17,8 @@ Trace the slope of the terminal ray for one full revolution from $0$ to $2\pi$. 
 ### Section: text
 
 - **Tangent function**: Defined as $\tan \theta = \sin \theta / \cos \theta$, or equivalently the slope of the terminal ray. Range: all real numbers.
-- **Vertical asymptote**: A vertical line where the function is undefined and the graph approaches $\pm\infty$. For $\tan \theta$, vertical asymptotes occur at $\theta = \pi/2 + k\pi$ where $\cos \theta = 0$.
-- **Period of tangent**: The tangent function has period $\pi$ (not $2\pi$ like sine and cosine), because the slope pattern repeats every half-rotation.
+- **Vertical asymptote**: The line $x=a$ is a vertical asymptote if $f(x)$ approaches $+\infty$ or $-\infty$ as $x$ approaches $a$ from at least one side. For $\tan \theta$, vertical asymptotes occur at $\theta = \pi/2 + k\pi$ where $\cos \theta = 0$.
+- **Period of tangent**: The least positive period is $\pi$. A half turn reverses both coordinates and preserves the slope. A full turn of $2\pi$ also preserves the slope.
 
 ## Learn
 
@@ -28,7 +28,7 @@ The tangent function $\tan \theta = \sin \theta / \cos \theta$ has fundamentally
 
 - **Domain**: All real numbers except $\theta = \pi/2 + k\pi$ (where $\cos \theta = 0$).
 - **Range**: All real numbers — tangent is unbounded, so it has **no amplitude** in the traditional sense.
-- **Period**: $\pi$ — the pattern repeats every half-rotation, not a full rotation.
+- **Least positive period**: $\pi$. The graph repeats after a half turn. The first positive zero is $\pi$, so no smaller positive shift can repeat the graph.
 - **Vertical asymptotes**: At $\theta = \pi/2 + k\pi$ for every integer $k$.
 
 Between consecutive asymptotes, the tangent function increases. On $(-\pi/2,\pi/2)$, its values approach $-\infty$ near the left endpoint and $+\infty$ near the right endpoint. The graph passes through $(0,0)$. The function has no value at either endpoint. The branch is concave down to the left of its center and concave up to the right of its center.
@@ -129,4 +129,4 @@ The factor 3 gives a horizontal compression to one third of the original width. 
 
 **Exit Ticket:** Find the period and all vertical asymptotes of $f(\theta)=2\tan(4\theta-\pi/3)+1$. Explain how you found them.
 
-**Lesson Summary:** The tangent function differs from sine and cosine in three key ways: its period is $\pi$ (not $2\pi$), it has vertical asymptotes wherever $\cos \theta = 0$, and its range is all real numbers (no amplitude). The tangent graph rises from $-\infty$ to $+\infty$ between consecutive asymptotes. Transformed tangent $a\tan(b(\theta - c)) + d$ has period $\pi/|b|$ and asymptotes shifted by $c$. Each branch crosses $y = d$ halfway between its asymptotes. Exact tangent values come from dividing known sine and cosine values.
+**Lesson Summary:** The least positive period of tangent is $\pi$. Its vertical asymptotes occur where $\cos \theta=0$. Its range is all real numbers. It has no amplitude. The tangent graph rises from $-\infty$ to $+\infty$ between consecutive asymptotes. Transformed tangent $a\tan(b(\theta - c)) + d$ has period $\pi/|b|$ and asymptotes shifted by $c$. Each branch crosses $y = d$ halfway between its asymptotes. Exact tangent values come from dividing known sine and cosine values.

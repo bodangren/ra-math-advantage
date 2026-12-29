@@ -45,7 +45,7 @@ Check the period and asymptotes of transformed graphs separately under 3.8.B and
 
 Passwater reintroduces tangent as slope: "We first introduced the tangent of an angle in Topic 3.2. We defined the tangent of an angle as the slope of the terminal ray, or as the ratio of the angle's sine to its cosine values." The graph development traces the slope of the terminal ray as θ increases: from 0 at θ = 0, to +∞ as θ → π/2⁻, undefined at π/2 ("The slope of a vertical line is **undefined**"), then from −∞ to 0 on (π/2, π). Key fill-in-the-blank: "Each time that the terminal ray is vertical, the slopes are **undefined**. When we graph the tangent function, this means that we will see **vertical asymptotes** when θ = π/2, 3π/2, etc."
 
-The asymptote pattern is reinforced: "Each half-turn around the circle will create another vertical asymptote!" The period is π (not 2π like sin/cos) because the tangent pattern repeats every half-rotation.
+The asymptote pattern is reinforced: "Each half-turn around the circle will create another vertical asymptote!" The least positive period is π. A full turn of 2π gives two repetitions.
 
 For transformed tangent f(θ) = a tan(b(θ − c)) + d: vertical dilation by |a|, period = π/|b|, phase shift c units, vertical translation d units. Scaffolding moves from graph reading (find a, b, d from graph) → asymptote identification → slope/angle connections → exact value evaluation.
 
@@ -85,7 +85,7 @@ FRQ 4 (Symbolic Manipulations, NO calculator) begins here. Subskills for 3.8: id
   - Guided Practice: Worksheet A Problems 1–6 (period and asymptote problems).
   - Independent Practice: Worksheet A Problems 20–28 (exact tan values).
   - Exit Evidence: Find the period and vertical asymptotes of f(θ) = 3 tan(2θ − π).
-  - CAP Reflection: "Why is the period of tangent π instead of 2π? How does the unit circle explain the asymptotes?"
+  - CAP Reflection: "Why is π the least positive period of tangent? How does the unit circle explain the asymptotes?"
 
 ## Additional Notes
 
@@ -93,11 +93,11 @@ The tangent function has no amplitude in the traditional sense — it is unbound
 
 Exact tangent values at standard angles derive from sin/cos: tan(π/6) = sin(π/6)/cos(π/6) = (1/2)/(√3/2) = √3/3. Students should be comfortable computing these from known sin/cos values rather than memorizing separately. The quiz after Topic 3.8 tests period, asymptote, and exact value skills for tangent.
 
-Tangent has period π rather than 2π because the terminal ray reaches a vertical position (undefined slope) twice per full revolution — at π/2 and 3π/2 — and the slope pattern between these asymptotes repeats.
+The ray is vertical at π/2 and 3π/2. Its slope is undefined at each of these angles. A half turn preserves each defined slope. The first zero after 0 is π. Thus π is the least positive period.
 
 ## Lesson answers
 
-Use these answers only for [Version 6](../modules/unit-03-trigonometric-polar/lesson-3-8/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 7](../modules/unit-03-trigonometric-polar/lesson-3-8/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 

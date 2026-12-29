@@ -64,10 +64,18 @@ it("has one written lesson per topic in every unit", () => {
   ]);
 });
 
+it("distinguishes the least tangent period from other periods in Topic 3.8", () => {
+  const lesson = source("3_8");
+  expect(lesson).toContain("from at least one side");
+  expect(lesson).toContain("least positive period");
+  expect(lesson).toContain("A full turn of $2\\pi$ also preserves the slope");
+  expect(lesson).not.toMatch(/not (?:a full rotation|\$2\\pi\$)/);
+});
+
 it.each(ids)("matches the seven authored sections and keeps prior work for %s", async (id) => {
   const { db, rows } = createHarness();
   const topic = id.replace("_", ".");
-  const sixth = ["3.4", "3.8", "3.12"];
+  const sixth = ["3.4", "3.12"];
   const fifth = ["1.14", "2.13", "3.1", "3.10", "3.14"];
   const fourth = [
     "1.1",
@@ -88,15 +96,18 @@ it.each(ids)("matches the seven authored sections and keeps prior work for %s", 
     "3.13",
     "3.15",
   ];
-  const edition = sixth.includes(topic)
-    ? 6
-    : fifth.includes(topic)
-      ? 5
-      : fourth.includes(topic)
-        ? 4
-        : topic === "2.6"
-          ? 2
-          : 3;
+  const edition =
+    topic === "3.8"
+      ? 7
+      : sixth.includes(topic)
+        ? 6
+        : fifth.includes(topic)
+          ? 5
+          : fourth.includes(topic)
+            ? 4
+            : topic === "2.6"
+              ? 2
+              : 3;
   expect(read("topics/unit-" + topic[0] + "-topic-" + topic + ".md")).toContain(
     "[Version " + edition + "]",
   );
@@ -287,11 +298,14 @@ it.each([
       .slice(-4)
       .map((part) => part.trim());
     const topic = id.replace("_", ".");
-    const version = ["3.4", "3.8", "3.12"].includes(topic)
-      ? 6
-      : ["1.14", "2.13", "3.10", "3.14"].includes(topic)
-        ? 5
-        : 4;
+    const version =
+      topic === "3.8"
+        ? 7
+        : ["3.4", "3.12"].includes(topic)
+          ? 6
+          : ["1.14", "2.13", "3.10", "3.14"].includes(topic)
+            ? 5
+            : 4;
     const row = { topic, version, prompts: [independent], phaseTitle: "Independent Practice" };
     expect(worked.toLowerCase()).toContain(example.toLowerCase());
     expect(independent).toContain(task);
