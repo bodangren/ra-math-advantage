@@ -51,7 +51,7 @@ test.describe("Lesson progress", () => {
 
     // Both browser projects share the demo student. Start a fresh multi-phase lesson.
     const lesson = page
-      .locator('a[data-testid="student-dashboard-lesson-link"]')
+      .locator('a[data-testid="student-dashboard-lesson-link"]:visible')
       .filter({ has: page.getByText(/^0 of (?:[2-9]|\d{2,}) phases$/) })
       .first();
     await lesson.click();

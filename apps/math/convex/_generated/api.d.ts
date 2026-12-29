@@ -12,6 +12,7 @@ import type * as activities from "../activities.js";
 import type * as auth from "../auth.js";
 import type * as classStart from "../classStart.js";
 import type * as crons from "../crons.js";
+import type * as dailyPractice from "../dailyPractice.js";
 import type * as dashboardHelpers from "../dashboardHelpers.js";
 import type * as dev from "../dev.js";
 import type * as edgeCalibration from "../edgeCalibration.js";
@@ -268,6 +269,7 @@ declare const fullApi: ApiFromModules<{
   auth: typeof auth;
   classStart: typeof classStart;
   crons: typeof crons;
+  dailyPractice: typeof dailyPractice;
   dashboardHelpers: typeof dashboardHelpers;
   dev: typeof dev;
   edgeCalibration: typeof edgeCalibration;

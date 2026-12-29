@@ -22,23 +22,16 @@ import {
   skillState,
   type Result,
 } from "../lib/mastery/state";
-import {
-  checkQuestion,
-  formsOf,
-  hasQuestions,
-  isInLessons,
-  publicQuestion,
-} from "../lib/practice/skill-questions";
+import { formsOf, guessChance, isInLessons } from "../lib/mastery/questions";
 import { schoolDayStart } from "../lib/srs/school-day";
 import { courseLessons } from "./lib/courses";
 import { studentStartUnit } from "./lib/class_start";
 import { activeLessonAssignments } from "./teacher/content_authoring";
 
 /** Increase this number when a change gives a form another question or another key. */
-const VERSION = 2;
+export const VERSION = 2;
 // 12 answers on each day of six years. The four courses take four years.
 const MAX_ANSWERS = 15_000;
-const MAX_ANSWER_LENGTH = 200;
 const seedOf = (form: number) => `daily.${VERSION}.${form}`;
 
 /**
@@ -130,7 +123,13 @@ async function answersToday(
   return rows;
 }
 
-async function nextFor(ctx: QueryCtx, studentId: Id<"profiles">, courseKey: string, now: number) {
+/** Selects the next question of Daily Practice. */
+export async function nextFor(
+  ctx: QueryCtx,
+  studentId: Id<"profiles">,
+  courseKey: string,
+  now: number,
+) {
   if (!isCourseKey(courseKey)) return null;
   const [lessons, results, todayRows] = await Promise.all([
     classLessons(ctx, studentId, courseKey),
@@ -237,100 +236,13 @@ function usedUp(
     ...objectives.filter((o) => !done.has(o.state)).flatMap((o) => o.skillIds),
     ...targets.filter((id) => skillState(answered.get(id) ?? []) !== "met"),
   ]);
-  return [...waiting].filter((id) => hasQuestions(id) && newForm(id) === undefined);
+  return [...waiting].filter((id) => newForm(id) === undefined);
 }
 
-const scope = { studentId: v.id("profiles"), courseKey: v.string(), now: v.number() };
+export const scope = { studentId: v.id("profiles"), courseKey: v.string(), now: v.number() };
 
-/** The next Daily Practice question. It has no answer key. */
-export const getNext = internalQuery({
-  args: scope,
-  handler: async (ctx, { studentId, courseKey, now }) => {
-    const found = await nextFor(ctx, studentId, courseKey, now);
-    if (!found) return null;
-    const { next, today } = found;
-    const usedUp = found.usedUp.map((id) => getSkill(id)!.title);
-    if (!next) return { today, question: null, usedUp };
-    const skill = getSkill(next.skillId)!;
-    // The student can study the skill in a lesson of this course.
-    const lesson = (await courseLessons(ctx, courseKey)).find((row) =>
-      skill.lessons.includes(
-        `${courseKey === "precalc" ? "ap-precalc" : courseKey} ${row.unitNumber}.${row.orderIndex}`,
-      ),
-    );
-    return {
-      today,
-      usedUp,
-      question: {
-        skillId: next.skillId,
-        form: next.form,
-        reason: next.reason,
-        title: skill.title,
-        ...(lesson && {
-          lesson: { slug: lesson.slug, number: `${lesson.unitNumber}.${lesson.orderIndex}` },
-        }),
-        ...(next.target &&
-          next.target !== next.skillId && { target: getSkill(next.target)!.title }),
-        ...publicQuestion(next.skillId, next.form)!,
-      },
-    };
-  },
-});
-
-/** Saves the first answer to the question that the server selected. No answers mean "I do not know". */
-export const saveAnswer = internalMutation({
-  args: {
-    studentId: v.id("profiles"),
-    courseKey: v.string(),
-    skillId: v.string(),
-    form: v.number(),
-    answers: v.array(v.string()),
-  },
-  handler: async (ctx, { studentId, courseKey, skillId, form, answers }) => {
-    if (answers.some((answer) => answer.length > MAX_ANSWER_LENGTH)) return null;
-    const now = Date.now();
-    const checked = checkQuestion(skillId, form, answers);
-    // An entry that is not a number says nothing about mathematics. The student can correct it.
-    if (!checked || "invalid" in checked) return checked;
-    // The browser can send the same answer again after a lost reply.
-    const last = await ctx.db
-      .query("skill_answers")
-      .withIndex("by_student", (q) => q.eq("studentId", studentId))
-      .order("desc")
-      .first();
-    if (
-      last?.skillId === skillId &&
-      last.form === form &&
-      last.answers.length === answers.length &&
-      last.answers.every((answer, i) => answer === answers[i])
-    )
-      return checked;
-    const next = (await nextFor(ctx, studentId, courseKey, now))?.next;
-    if (next?.skillId !== skillId || next.form !== form) return null;
-    await ctx.db.insert("skill_answers", {
-      studentId,
-      courseKey,
-      reason: next.reason,
-      skillId,
-      form,
-      version: VERSION,
-      answers,
-      correct: checked.correct,
-      submittedAt: now,
-    });
-    return checked;
-  },
-});
-
-/** The chance of a correct guess: a number has almost none, a choice has 1 of n for each field. */
-function guessFloor(skillIds: readonly string[]) {
-  const floors = skillIds
-    .filter(hasQuestions)
-    .map((id) =>
-      publicQuestion(id, 0)!.fields.reduce((p, f) => p * (f.options ? 1 / f.options.length : 0), 1),
-    );
-  return floors.length ? floors.reduce((a, b) => a + b, 0) / floors.length : 0;
-}
+const guessFloor = (skillIds: readonly string[]) =>
+  skillIds.reduce((sum, id) => sum + guessChance(id), 0) / (skillIds.length || 1);
 
 const PROVEN = new Set<string>(["proficient", "mastered", "review due"]);
 
@@ -348,10 +260,9 @@ function reportsFor(
   return objectivesOf(courseKey)
     .map(({ name, skills, lessons: taught }) => {
       const skillIds = skills.map((skill) => skill.id);
-      const measurable = new Set(skillIds.filter(hasQuestions));
       const report = objectiveState(
         skillIds,
-        measurable,
+        new Set(skillIds),
         skillIds.flatMap((id) => answered.get(id) ?? []),
         guessFloor(skillIds),
         now,

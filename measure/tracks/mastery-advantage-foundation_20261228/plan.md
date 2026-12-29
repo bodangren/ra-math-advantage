@@ -274,6 +274,21 @@ Codex review 2 (29 December, `codex-review-2.md`): not approved for all four cou
 - [ ] Send the result to Codex. Correct the findings. Repeat until Codex approves IM1, IM2, IM3 and AP Precalculus.
 - Open for Daniel: the approval of the links as a teacher, and the practice time with a real class.
 
+Simulation with the graph and the rules after review 2. It uses 12 Daily Practice questions each day and no lesson work. "Proven" counts proficient, mastered and review due.
+
+| Course | All correct | Starts with nothing |
+| --- | --- | --- |
+| IM1 | 125 of 145 | 73 of 145 |
+| IM2 | 127 of 128 | 61 of 128 |
+| IM3 | 103 of 105 | 44 of 105 |
+| IM3 from Module 6 | 46 of 46 | 15 of 46 |
+| AP Precalculus | 90 of 90 | 66 of 90 |
+| AP Precalculus from Unit 3 | 43 of 43 | 28 of 43 |
+
+The longest time without a class question is 11 questions. It was 35.
+
+Server load: the class mastery page passed the limit of 1 second on a busy computer, because each report loaded all questions (5 MB). The questions are now only in `convex/dailyPractice.ts`. The reports load in a third of the time. The next question for a complete IM1 history needs about 50 ms.
+
 Known limits after the check of 29 December:
 
 - 254 skills prove no reported objective. They stay as practice and as prerequisites. The upstream IM2 list has no objective for Lessons 1.5 and 5.8.

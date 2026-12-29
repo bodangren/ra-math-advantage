@@ -1,4 +1,3 @@
-import repeated from "../../../curriculum/repeated-questions.json";
 import { b01 } from "./b01";
 import { b02 } from "./b02";
 import { b03 } from "./b03";
@@ -129,10 +128,6 @@ export const skillsWithQuestions = () => [...bank.keys()];
 export const hasQuestions = (skillId: string) => bank.has(skillId);
 /** The number of different questions of a skill. */
 export const formsOf = (skillId: string) => (hasQuestions(skillId) ? FORMS : 0);
-
-const inLessons: Record<string, number[]> = repeated;
-/** A lesson or an AP check has the same problem. Daily Practice does not select this form. */
-export const isInLessons = (skillId: string, form: number) => !!inLessons[skillId]?.includes(form);
 
 type Question = {
   prompt: string;
