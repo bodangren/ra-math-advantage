@@ -1019,10 +1019,12 @@ it("keeps older misses actionable and shows the latest answer for each older ste
   fireEvent.click(summary);
   expect(miss).toBeVisible();
   fireEvent.click(miss);
-  expect(older.getByText(/2026-12-01 10:00 UTC/)).toBeVisible();
+  const local = (at: number) =>
+    new Date(at).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
+  expect(older.getByText(local(at))).toHaveAttribute("datetime", new Date(at).toISOString());
   expect(older.getByText(/Rate units · Degrees Celsius per minute · Incorrect/)).toBeVisible();
   fireEvent.click(panel.getByText(/Try it · Correct/));
-  expect(older.getByText(/2026-12-01 09:59 UTC/)).toBeVisible();
+  expect(older.getByText(local(at - 60_000))).toBeVisible();
   expect(older.getByText(/Average rate \(L\/min\) · -5 · Correct/)).toBeVisible();
   fireEvent.click(screen.getByText("Export prerequisite results"));
   const rows = (screen.getByLabelText("Prerequisite results") as HTMLTextAreaElement).value.split(

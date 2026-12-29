@@ -1,3 +1,4 @@
+import { LocalTime } from "@/components/student/LocalTime";
 import { outcomeText } from "@/lib/practice/outcome";
 import { PrerequisitePrompt } from "@/components/courses/PrerequisitePrompt";
 import { EvidenceRows } from "@math-platform/lesson-renderer/components";
@@ -302,8 +303,7 @@ function StudentDetailView({
           {row.title} · {label} · {outcomeText(correct.filter(Boolean).length, correct.length)}
         </summary>
         <p>
-          {row.source} → {row.target} ·{" "}
-          {new Date(submittedAt).toISOString().slice(0, 16).replace("T", " ")} UTC
+          {row.source} → {row.target} · <LocalTime at={submittedAt} />
         </p>
         <PrerequisitePrompt question={row[stage]} />
         <ul className="space-y-1 break-words">

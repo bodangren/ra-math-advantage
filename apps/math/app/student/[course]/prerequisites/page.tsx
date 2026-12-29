@@ -1,3 +1,4 @@
+import { LocalTime } from "@/components/student/LocalTime";
 import { outcomeText } from "@/lib/practice/outcome";
 import { savedPrerequisiteReview } from "@/components/courses/SavedPrerequisiteReview";
 import { PrerequisiteCheck, PrerequisiteSet } from "@/components/courses/PrerequisiteCheck";
@@ -136,7 +137,6 @@ export default async function Prerequisites({
     const match = saved?.relatedChecks?.find((row) => row.pair === pair);
     if (!match || !isCourseKey(match.courseKey)) return null;
     const id = match.otherPair.replace(">", "-");
-    const time = new Date(match.submittedAt).toISOString();
     return (
       <aside aria-label="Practice in another course" className="rounded-lg border p-3">
         <p>
@@ -144,7 +144,7 @@ export default async function Prerequisites({
           {outcomeText(match.correct.filter(Boolean).length, match.correct.length)}.
         </p>
         <p className="text-sm text-muted-foreground">
-          Saved <time dateTime={time}>{time.slice(0, 16).replace("T", " ")} UTC</time>
+          Saved <LocalTime at={match.submittedAt} />
         </p>
         <a
           className={linkStyle}

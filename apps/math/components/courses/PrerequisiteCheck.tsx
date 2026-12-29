@@ -1,4 +1,5 @@
 "use client";
+import { LocalTime } from "@/components/student/LocalTime";
 import { outcomeText } from "@/lib/practice/outcome";
 import { createContext, useContext, useRef, useState, type ReactNode } from "react";
 import { AnswerFields, useFormReady } from "@/components/student/AnswerFields";
@@ -132,7 +133,7 @@ export function PrerequisiteCheck({
             {outcomeText(correct.filter(Boolean).length, correct.length)}.
             {submittedAt !== undefined && (
               <span className="block text-sm text-muted-foreground">
-                Saved {new Date(submittedAt).toISOString().slice(0, 16).replace("T", " ")} UTC
+                Saved <LocalTime at={submittedAt} />
               </span>
             )}
           </>
