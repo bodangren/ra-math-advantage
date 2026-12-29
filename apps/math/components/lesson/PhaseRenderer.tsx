@@ -1,5 +1,5 @@
 import { outcomeText } from "@/lib/practice/outcome";
-import { parabolaWidthQuestion } from "@/lib/curriculum/student-language";
+import { parabolaWidthQuestion, polynomialExplore } from "@/lib/curriculum/student-language";
 import {
   checkQuadraticFormulaDiscriminant,
   type LessonActivitySubmitResult,
@@ -17,7 +17,7 @@ import {
   Lesson16Quiz,
   type useLesson16Submission,
 } from "@/components/activities/quiz/Lesson16Quiz";
-import { WorkedSteps } from "@math-platform/activity-components/algebraic";
+import { MathText, WorkedSteps } from "@math-platform/activity-components/algebraic";
 import { groupWorkedSteps } from "./worked-steps";
 import { LessonGlossary } from "./LessonGlossary";
 import { ActivityRenderer } from "./ActivityRenderer";
@@ -383,7 +383,9 @@ function SectionBlock({
             }
             className="space-y-2"
           >
-            <p>{attempt.props.equation}</p>
+            <p>
+              <MathText text={attempt.props.equation} />
+            </p>
             <p>Attempt {attempt.attemptOrdinal}</p>
             {saved && (
               <p>
@@ -460,6 +462,23 @@ function SectionBlock({
           onSubmissionRestored={onActivityRestore && (() => onActivityRestore(activityId))}
         />
       );
+      const opening = lessonId && polynomialExplore[lessonId];
+      if (
+        opening &&
+        phaseNumber === 1 &&
+        phaseType === "explore" &&
+        section.content.componentKey === "graphing-explorer" &&
+        props?.equation === opening[0] &&
+        !props.linearEquation &&
+        !props.responseVariant
+      ) {
+        return (
+          <>
+            <p className="mb-4 text-foreground">{opening[1]}</p>
+            {activity}
+          </>
+        );
+      }
       if (
         lessonId === "module-1-lesson-1" &&
         phaseNumber === 1 &&
