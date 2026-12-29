@@ -1414,7 +1414,7 @@ const cubes = rotate(
     const b = signOf(i) * size;
     const [x, y] = at(CUBE_LETTERS, i);
     return q(
-      `Factor ${cubeText(a, x, b, y)} completely. Write it as (A${x} + B${y})(C${x}² + D${x}${y} + E${y}²) with A > 0. A coefficient can be negative.`,
+      `Factor ${cubeText(a, x, b, y)} completely. Write it as (A${x} + B${y})(C${x}² + D${x}${y} + E${y}²) with integer coefficients and A > 0. A coefficient can be negative.`,
       [
         ["Value of A", a],
         ["Value of B", b],
@@ -1431,7 +1431,7 @@ const cubes = rotate(
     const p = 2 + (i % 3);
     const [x, y] = at(CUBE_LETTERS, i);
     return q(
-      `Factor ${sum([a ** 3, `${x}³`], [b ** 3, pow(y, 3 * p)])}. Write it as (A${x} + B${y}ⁿ)(C${x}² + D${x}${y}ⁿ + E${pow(y, 2 * p)}) with A > 0.`,
+      `Factor ${sum([a ** 3, `${x}³`], [b ** 3, pow(y, 3 * p)])}. Write it as (A${x} + B${y}ⁿ)(C${x}² + D${x}${y}ⁿ + E${pow(y, 2 * p)}) with integer coefficients and A > 0.`,
       [
         ["Value of n", p],
         ["Value of A", a],
@@ -1461,7 +1461,7 @@ const cubesWithFactor = (i: number) => {
     [k * b ** 3, pow(x, m) + pow(y, n + 3)],
   );
   return q(
-    `Factor ${text} completely. Take out the greatest common factor first. Write the result as K${shared}(A${x} + B${y})(C${x}² + D${x}${y} + E${y}²) with A > 0.`,
+    `Factor ${text} completely. Take out the greatest common factor first. Write the result as K${shared}(A${x} + B${y})(C${x}² + D${x}${y} + E${y}²) with integer coefficients and A > 0.`,
     [
       ["Value of K", k],
       ["Value of A", a],

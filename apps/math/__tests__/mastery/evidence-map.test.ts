@@ -49,9 +49,14 @@ describe("the parts of an AP check", () => {
   });
 
   it("do not count if they prove no skill", () => {
-    const [result, ...rest] = attempt(941, 1, ["steady"]);
-    expect(rest).toEqual([]);
-    expect(result).toMatchObject({ skillId: check(941).nodeId, correct: true });
+    const { parts } = transferTask(941, 1);
+    expect(
+      attempt(
+        941,
+        1,
+        parts.map(({ id }) => id),
+      ),
+    ).toEqual([]);
   });
 
   it("count for the inverse tangent in each third question of check 921", () => {
@@ -95,7 +100,7 @@ it("has one to six skills for each objective of the four courses", () => {
     }
     return objectives.length;
   });
-  expect(counts).toEqual([145, 128, 105, 90]);
+  expect(counts).toEqual([145, 123, 105, 90]);
 });
 
 it("states the facts about the questions correctly", () => {

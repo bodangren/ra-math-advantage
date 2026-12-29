@@ -1858,7 +1858,7 @@ const powerOfQuotient = rotate(
       i,
     );
     return q(
-      `A power of a quotient is (c${x}ᵐ/(d${y}ᵏ))${sup(n)}. It simplifies to ${mono(c ** n, [x, a * n])}/(${mono(d ** n, [y, b * n])}). The numbers c and d are positive. Find c, d, m and k.`,
+      `A power of a quotient is (c${x}ᵐ/(d${y}ᵏ))${sup(n)}. It simplifies to ${mono(c ** n, [x, a * n])}/(${mono(d ** n, [y, b * n])}). The numbers c and d are positive integers with no common factor greater than 1. Find c, d, m and k.`,
       [
         ["c", c],
         ["d", d],

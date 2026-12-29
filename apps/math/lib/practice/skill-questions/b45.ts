@@ -227,7 +227,7 @@ const classifyAndProve = rotate(
       `${A}${C} and ${B}${D} bisect each other`,
       `∠${A}${B}${C} ≅ ∠${C}${D}${A}`,
     ];
-    const pair = at(rhombusPairs(), i * 7);
+    const pair = at(factPairs(), i * 5);
     const [r, s] = pair.map((f) => (f < 2 ? 0 : f < 5 ? 1 : 2));
     const both = [r, s];
     const name = both.includes(0) ? (both.includes(1) ? 0 : 2) : both.includes(1) ? 1 : 3;
@@ -1787,12 +1787,10 @@ const rhombusEquations = (i: number): Question => {
   );
 };
 
-/** The 36 ordered pairs of different facts. At least one fact of each pair proves a rhombus. */
-const rhombusPairs = later(() =>
+/** The 28 pairs of different facts. The order of the two facts changes. */
+const factPairs = later(() =>
   [0, 1, 2, 3, 4, 5, 6, 7].flatMap((r) =>
-    [0, 1, 2, 3, 4, 5, 6, 7].flatMap((s) =>
-      r !== s && [r, s].some((n) => n > 1 && n < 5) ? [[r, s]] : [],
-    ),
+    [0, 1, 2, 3, 4, 5, 6, 7].flatMap((s) => (r < s ? [(r + s) % 2 ? [r, s] : [s, r]] : [])),
   ),
 );
 

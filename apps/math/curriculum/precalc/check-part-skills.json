@@ -18,7 +18,12 @@
   },
   "931": {
     "trend": "math.us-hs.skill.describe-how-x-and-y-change-together-on-an-implicit-curve",
-    "slope": "math.us-hs.skill.describe-how-x-and-y-change-together-on-an-implicit-curve"
+    "slope": "math.us-hs.skill.describe-how-x-and-y-change-together-on-an-implicit-curve",
+    "point": null,
+    "upper": null,
+    "lower": null,
+    "function": null,
+    "maximum": null
   },
   "933": {
     "inverse": null
@@ -42,17 +47,27 @@
     "reversed": null
   },
   "941": {
-    "steady": null
+    "steady": null,
+    "stay": null,
+    "enter": null,
+    "leave": null,
+    "remain": null
   },
   "939": {
     "linear": null
   },
   "910": {
-    "slope": null
+    "slope": null,
+    "turn": null,
+    "pause": null,
+    "period": null,
+    "repeat": null
   },
   "962": {
     "value": null,
-    "allowed": null
+    "allowed": null,
+    "formula": null,
+    "capacity": null
   },
   "890": {
     "prediction": null,
@@ -74,7 +89,10 @@
   },
   "905": {
     "power": null,
-    "exact": null
+    "exact": null,
+    "boundary": null,
+    "product": null,
+    "solution": null
   },
   "906": {
     "threshold": "math.us-hs.skill.solve-exponential-inequalities-by-comparing-exponents",
@@ -90,19 +108,19 @@
   "878": {},
   "860": {
     "speed": null,
-    "displacement": "math.us-hs.skill.estimate-and-verify-average-rate-of-change-from-a-graph",
-    "velocity": "math.us-hs.skill.estimate-and-verify-average-rate-of-change-from-a-graph"
+    "displacement": null,
+    "velocity": null
   },
   "861": {
     "rate": null
   },
   "866": {
     "speed": null,
-    "velocity1": "math.us-hs.skill.estimate-and-verify-average-rate-of-change-from-a-graph",
-    "velocity2": "math.us-hs.skill.estimate-and-verify-average-rate-of-change-from-a-graph",
-    "velocity3": "math.us-hs.skill.estimate-and-verify-average-rate-of-change-from-a-graph",
-    "sign": "math.us-hs.skill.estimate-and-verify-average-rate-of-change-from-a-graph",
-    "trend": "math.us-hs.skill.estimate-and-verify-average-rate-of-change-from-a-graph"
+    "velocity1": null,
+    "velocity2": null,
+    "velocity3": null,
+    "sign": null,
+    "trend": null
   },
   "872": {
     "crossings": null
@@ -117,7 +135,10 @@
     "identity": null
   },
   "889": {
-    "residual": null
+    "residual": null,
+    "rate": null,
+    "spacing": null,
+    "family": null
   },
   "42": {
     "symmetry": null,
@@ -126,7 +147,9 @@
     "end": null
   },
   "873": {
-    "intercept": null
+    "intercept": null,
+    "left": null,
+    "right": null
   },
   "271": {
     "seconds": null
@@ -163,9 +186,9 @@
     "residual": null
   },
   "922": {
-    "sec": "math.us-hs.skill.find-values-of-trigonometric-functions-of-general-angles",
-    "csc": "math.us-hs.skill.find-values-of-trigonometric-functions-of-general-angles",
-    "cot": "math.us-hs.skill.find-values-of-trigonometric-functions-of-general-angles",
+    "sec": null,
+    "csc": null,
+    "cot": null,
     "pole": null,
     "zero": null,
     "range": null
@@ -181,9 +204,12 @@
     "constant": null
   },
   "968": {
-    "first": "math.us-hs.skill.predict-future-states-with-a-transition-matrix",
-    "next": "math.us-hs.skill.predict-future-states-with-a-transition-matrix",
-    "total": null
+    "first": null,
+    "next": null,
+    "past": null,
+    "total": null,
+    "possible": null,
+    "unique": null
   },
   "964": {
     "square": "math.us-hs.skill.write-the-equation-of-a-parabola-from-its-vertex-and-a-point",
@@ -236,5 +262,54 @@
     "extreme": null,
     "allowed": null,
     "count": null
+  },
+  "902": {
+    "reflection": null,
+    "point": null,
+    "anchor": null,
+    "asymptote": null,
+    "domain": null
+  },
+  "904": {
+    "inverseF": null,
+    "domain": null,
+    "inverseG": null,
+    "range": null
+  },
+  "908": {
+    "tick": null,
+    "middle": null,
+    "shape": null,
+    "fit": null
+  },
+  "934": {
+    "opposite": null,
+    "squared": null,
+    "cosine": null,
+    "angle": null
+  },
+  "857": {
+    "lowerRate": null,
+    "upperRate": null,
+    "joinTime": null,
+    "fillTime": null,
+    "graph": null
+  },
+  "767": {
+    "first": null,
+    "subtraction": null,
+    "constant": null,
+    "remainder": null
+  },
+  "875": {
+    "near": null,
+    "far": null,
+    "left": null,
+    "right": null
+  },
+  "888": {
+    "prediction": null,
+    "location": null,
+    "validity": null
   }
 }

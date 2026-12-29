@@ -296,6 +296,16 @@ Codex review 4 (29 December, `codex-review-4.md`): not approved for all four cou
 - [x] Search again for repeated questions: inside one skill with other names, and in one task of a longer question.
 - [x] Compare each link with the questions: what the question gives, and which step no earlier skill practices. Six skills are new. The graph has 1,200 skills and 2,066 links.
 - [x] Two box plot questions needed 2 seconds. The server stops a function after 1 second. All questions are now fast.
+- [x] Repeat all tests, the build and the browser tests. Send the result to Codex.
+
+Codex review 5 (29 December, `codex-review-5.md`): not approved for all four courses. The repair rule of review 4 passed 976 of 976 checks. The corrections:
+
+- [x] AP check 968 proves no matrix skill now. Two new audits read all attempts of the 112 AP checks. 18 more checks lose credit for all or some parts. Four checks lose credit for some attempts. No answer key was wrong.
+- [x] Skill 670 asks for integers without a common factor. A search for the same fault changed three more skills (760, 783, 1165).
+- [x] Two questions of one skill are a repeat if their complete answers agree and have two or more numbers, or if their numbers agree. 6,023 forms are skipped now. Each skill has 24 or more questions. Skills 1115, 1141, 1145 and 1146 have more different questions.
+- [x] The IM2 report has 123 objectives. Five entries were not in the upstream list. Their skills stay in Daily Practice. The seven topic labels of Module 1 are not objectives, as the list says.
+- [x] Skill 1194 does not need 732. Skill 1197 needs 290 and not 288.
+- [x] Found with the browser test: the steps of the IM3 examples showed text such as "sqrt(-9)" as letters. They show as math now.
 - [ ] Repeat the simulations, all tests, the build and the browser tests. Send the result to Codex.
 
 Simulation with the graph and the rules after review 2. It uses 12 Daily Practice questions each day and no lesson work. "Proven" counts proficient, mastered and review due.
@@ -315,7 +325,7 @@ Server load: the class mastery page passed the limit of 1 second on a busy compu
 
 Known limits after the check of 29 December:
 
-- 254 skills prove no reported objective. They stay as practice and as prerequisites. The upstream IM2 list has no objective for Lessons 1.5 and 5.8.
+- 292 skills prove no reported objective. They stay as practice and as prerequisites. The upstream IM2 list has no objective for Lessons 1.5 and 5.8.
 - No question type asks for equations with sec, csc or cot.
 - About one third of the IM1 and IM2 lesson questions (307 of 945) ask only for a part of a skill. They do not count as evidence. Daily Practice supplies the evidence.
 

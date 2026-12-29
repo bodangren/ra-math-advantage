@@ -1486,7 +1486,7 @@ const specialAngle = (t: number, text: string, i: number) => {
 };
 const specialAngles = (i: number) => {
   const turn = Math.floor(i / SPECIAL.length);
-  const t = at(SPECIAL, i) + 24 * [0, 0, 1, -1, 1][turn % 5];
+  const t = at(SPECIAL, i) + 24 * [0, 1, -1, 2, -2][turn % 5];
   return specialAngle(t, turn % 2 ? `${num(t * 15)}°` : angle(t, 12), i + turn);
 };
 /** [p, q, r] for a unit circle point with coordinates p/r and √q/r. */
