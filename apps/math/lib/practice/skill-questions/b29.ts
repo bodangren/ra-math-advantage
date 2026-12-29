@@ -1954,6 +1954,70 @@ const constructSystem = rotate(
 );
 
 /** The questions in the order of the skills. */
+// ---------- IM2 8.5: standard form with each sign of the y coefficient ----------
+
+const REVERSE_HINT =
+  "Move the x-term first. Then divide by the coefficient of y. If you divide by a negative number, reverse the symbol.";
+/** The question ax − cy (symbol) number, with the line y = (top/bottom)x + b. */
+const negativeY =
+  (fraction: boolean): Case =>
+  (r, kind) => {
+    const s = SIGNS[kind(4)];
+    const bottom = fraction ? r.int(2, 5) : 1;
+    let top = r.except(-7, 7, 0);
+    while (gcd(top, bottom) > 1) top = r.except(-7, 7, 0);
+    const k = fraction ? r.int(1, 2) : r.int(1, 6);
+    const b = r.except(-8, 8, 0);
+    return q(
+      `Graph ${standard(top * k, -bottom * k)} ${s} ${num(-bottom * k * b)} on paper. First, get y alone. Then describe the graph.${fraction ? ` ${FRACTION}` : ""}`,
+      [
+        symbol("Symbol after you get y alone (y ? mx + b)", REVERSED[s]),
+        ...slopeForm(top, bottom, b, REVERSED[s]),
+      ],
+      REVERSE_HINT,
+    );
+  };
+const anyStandardForm = rotate(
+  2851,
+  negativeY(false),
+  negativeY(true),
+  (r, kind) => {
+    const s = SIGNS[kind(4)];
+    const a = r.except(-7, 7, 0);
+    const b = -partner(r, a, 2, 6);
+    const x = r.except(-4, 5, 0);
+    const edge = r.int(-6, 8);
+    const c = a * x + b * edge;
+    return q(
+      `Graph ${standard(a, b)} ${s} ${num(c)} on paper. Look at the vertical line x = ${num(x)}.`,
+      [
+        ["Height of the boundary line at this x-value", edge],
+        symbol("Symbol after you get y alone (y ? mx + b)", REVERSED[s]),
+        graphField(REVERSED[s]),
+      ],
+      REVERSE_HINT,
+    );
+  },
+  (r, kind) => {
+    // Two inequalities with the same line. Only the sign of the y coefficient is different.
+    const s = SIGNS[kind(4)];
+    const positive = kind(2, 1) === 1;
+    const k = r.int(2, 6);
+    const m = r.except(-5, 5, 0);
+    const b = r.except(-8, 8, 0);
+    const sign = positive ? 1 : -1;
+    const after = positive ? s : REVERSED[s];
+    return q(
+      `Graph ${standard(-m * k * sign, k * sign)} ${s} ${num(k * b * sign)} on paper. Decide if you must reverse the symbol when you get y alone. Then describe the graph.`,
+      [
+        select("Reverse the symbol?", positive ? "No" : "Yes", ["Yes", "No"]),
+        ...slopeForm(m, 1, b, after),
+      ],
+      REVERSE_HINT,
+    );
+  },
+);
+
 export const b29: SkillQuestions[] = [
   {
     id: "math.us-hs.skill.solve-two-sided-bounds-on-absolute-value-expressions",
@@ -2010,6 +2074,10 @@ export const b29: SkillQuestions[] = [
   {
     id: "math.us-hs.skill.rewrite-and-graph-linear-inequalities-from-standard-form-wit",
     make: standardForm,
+  },
+  {
+    id: "math.us-hs.skill.graph-linear-inequalities-from-standard-form",
+    make: anyStandardForm,
   },
   {
     id: "math.us-hs.skill.use-boundary-inclusion-and-a-valid-test-point-to-select-a-so",

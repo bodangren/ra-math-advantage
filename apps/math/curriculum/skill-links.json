@@ -15028,6 +15028,20 @@
      "ap-precalc 2.12"
     ]
    ]
+  },
+  {
+   "id": "math.us-hs.skill.graph-linear-inequalities-from-standard-form",
+   "title": "Graph linear inequalities from standard form with a positive or negative y coefficient",
+   "goal": null,
+   "lessons": [
+    "im2 8.5"
+   ],
+   "objectives": [
+    [
+     "Graph linear inequalities in two variables",
+     "im2 8.5"
+    ]
+   ]
   }
  ],
  "links": [
@@ -25023,6 +25037,18 @@
   [
    206,
    207
+  ],
+  [
+   55,
+   996
+  ],
+  [
+   175,
+   996
+  ],
+  [
+   216,
+   996
   ]
  ],
  "merged": {
@@ -25088,6 +25114,7 @@
   "math.im2.skill.12.6.source-objective-2": "math.us-hs.skill.use-the-discriminant-to-determine-the-number-and-type-of-sol",
   "math.im2.skill.12.9.source-objective-2": "math.us-hs.skill.find-compositions-of-functions",
   "math.im2.skill.7.8.source-objective-1": "math.us-hs.skill.construct-and-complete-two-way-frequency-tables-from-verbal",
-  "math.im2.skill.10.1.apply-the-product-rule-quotient-rule-and-power-rule-to-simpl": "math.us-hs.skill.combine-multiple-laws-of-exponents-in-complex-expressions"
+  "math.im2.skill.10.1.apply-the-product-rule-quotient-rule-and-power-rule-to-simpl": "math.us-hs.skill.combine-multiple-laws-of-exponents-in-complex-expressions",
+  "math.im2.skill.8.5.graph-linear-inequalities-in-slope-intercept-form": "math.us-hs.skill.graph-linear-inequalities-from-standard-form"
  }
 }
