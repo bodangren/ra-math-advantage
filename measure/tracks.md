@@ -1,15 +1,25 @@
 # Project Tracks
 
 - [~] **Track: Mastery Advantage Foundation** — **IN PROGRESS** (2026-12-28)
-   Test the AP requirement for two independent problem families. Check 859 can currently prove an objective by changing numbers only. Five single-skill objectives need another operation in Daily Practice.
+   Local verification passed 22,992 high school tests, 4,142 package tests and 45 Chrome checks. Six high school tests and three Chrome checks were skipped. The [school checks](./tracks/mastery-advantage-foundation_20261228/plan.md#verification-and-open-decisions) remain open. No release has started.
+   IM3 6.3 found an IM1 equation gap at question 4. AP 3.1 found an IM1 function gap at question 2. The queue returned to fresh target questions at 16 and 14. Only the target answers increased the objective counts.
+   The teacher report shows assigned IM2 lessons 1.5 and 5.8 as practice with Common Core links. The school has 123 IM2 objectives.
+   The 180-day IM1 trial reached 145 of 145 objectives with 2,342 answers. It allowed 11 questions per ordinary day through Module 11, then 15. All 36 mastery days allowed 20 questions each.
+   AP 4.12.A now offers a paper example to the teacher if the required type of question runs out. An earlier paper result cannot prove a specific task.
+   AP requires two independent tasks per objective. Lesson check 859 alone cannot prove 1.2.A. The queue selects the missing task. AP 3.11 includes 30 new reciprocal equations.
    Daily Practice checks the displayed version. The first answer remains available after a switch of course. IM1 and IM2 repeats count once. IM3 periodicity no longer proves an angle. AP 4.11 uses twelve distinct determinant calculations. Revised AP checks retain the first answer after 24 earlier attempts.
    AP 3.2 evidence now satisfies a prerequisite in IM3 9.2 without giving any result to the target. The queue still asks the second repair question.
-   The IM1 calendar reached 141 of 145 objectives in the shorter run. IM2 reached 123 of 123. Individual reports show proposed prerequisites and alternative methods. The private report accepts all 372 IM3 exercises with one skill.
-   The four courses meet the conditions of review 7. Daniel has the [40 prerequisite examples](./tracks/mastery-advantage-foundation_20261228/proposed-links/current-sample.md). The simulations reached all 463 objectives with the longer IM1 schedule. IM1 used 2,653 answers. A revealed step excludes that answer. The MAP Growth comparison uses dated teacher decisions.
+   The uniform IM1 schedule left four geometry objectives incomplete. IM2 reached 123 of 123. Individual reports show proposed prerequisites and alternative methods. The private report accepts all 372 IM3 exercises with one skill.
+   The four courses meet the conditions of review 7. Daniel has the [40 prerequisite examples](./tracks/mastery-advantage-foundation_20261228/proposed-links/current-sample.md). The simulations reached all 463 objectives with the adjusted IM1 schedule. A revealed step excludes that answer. The MAP Growth comparison uses dated teacher decisions.
    [Complete the entire high school math series](./tracks/mastery-advantage-foundation_20261228/goal.md) in one app. Finish every course, lesson, practice set, assessment and Mastery Advantage path. Include the teacher reports of learning objectives. Follow the [engineering review](./reports/mastery-advantage-engineering-review-2026-12-28.md) and [review 7](./tracks/mastery-advantage-foundation_20261228/codex-review-7.md). The classroom tests and release decision remain open. The links are provisional. Daniel must approve release.
    *Link: [./tracks/mastery-advantage-foundation_20261228/](./tracks/mastery-advantage-foundation_20261228/)*
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   Teacher sign-in details now receive focus and exit protection together. The 528 teacher tests and the separate Chrome check passed.
+   IM3 8.3 now restores the result of an incorrect answer after a reload. The student can try again or finish the phase.
+   In signed-in Chrome the IM3 8.3 quiz retained a selection after a failed save, rejected the wrong account and saved the retry.
+   IM3 quizzes display square and cube roots. The original options and answer keys stay unchanged.
+   The student layout supplies the original account. The IM3 quiz data omits the account ID. Daily Practice explains the prerequisite and reveals the skill name after the answer.
    Lesson and practice submissions require the same student after an account change. Each AP lesson has a Dashboard link. The private report reads earlier and current AP 4.11.B checks.
    IM3 accepts 56 valid reversed equations and the additional function, midline and pole examples. Required forms and earlier attempts keep their rules. AP and IM3 skill checks use “Check answers”. Chrome checked earlier and current AP and IM3 records. The four courses use result text in the private report.
    One student used all four classes in Chrome. All five IM3 Module 2 Explore questions now use the graph controls. AP 3.6 and 3.8 fit a 390-pixel window. All 44 active browser checks passed. The full high school app run passed 22,880 tests in 1,154 files. Six tests stayed disabled. Check a physical iPhone and verify the school backup before any production update.
