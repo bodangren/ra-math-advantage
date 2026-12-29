@@ -5,7 +5,11 @@ import { studentSkillsPath } from "@/lib/student/navigation";
 import { useState, useEffect, useLayoutEffect, useCallback, useMemo, useRef } from "react";
 import { LessonPageLayout, type PhaseNavItem } from "@/components/textbook/LessonPageLayout";
 import { Button } from "@/components/ui/button";
-import { LessonChecks, type LessonCheck } from "@math-platform/lesson-renderer/components";
+import {
+  LessonChecks,
+  useFormReady,
+  type LessonCheck,
+} from "@math-platform/lesson-renderer/components";
 import {
   PhaseRenderer,
   getQuadraticFormulaSectionMode,
@@ -122,6 +126,7 @@ export function LessonRenderer({
   prerequisite,
   lessonHelpAvailable = false,
 }: LessonRendererProps) {
+  const ready = useFormReady();
   const [savedPhases, setSavedPhases] = useState(() => new Map<string, "completed" | "skipped">());
   // A save can close a gap before phases the student already completed.
   const phases = useMemo(() => {
@@ -801,7 +806,7 @@ export function LessonRenderer({
   const navPhases = phases.map((p) => ({
     phaseNumber: p.phaseNumber,
     exampleNumber: p.exampleNumber,
-    disabled: p.status === "locked" && mode !== "teaching",
+    disabled: !ready || (p.status === "locked" && mode !== "teaching"),
     phaseType: p.phaseType,
     label: p.exampleNumber === undefined ? p.title : (exampleActions[p.phaseType] ?? p.title),
     completed: p.completed,
@@ -1126,7 +1131,7 @@ export function LessonRenderer({
                 <Button
                   type="button"
                   className="min-h-11 basis-full"
-                  disabled={hasPendingPractice || waitingForSave}
+                  disabled={!ready || hasPendingPractice || waitingForSave}
                   onClick={() => {
                     if (confirmLeave()) setShowLessonComplete(true);
                   }}

@@ -1,6 +1,7 @@
 "use client";
 
 import { studentDashboardPath } from "@/lib/student/navigation";
+import { useFormReady } from "@math-platform/lesson-renderer/components";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { Menu, X, CheckCircle2, Circle, SkipForward } from "lucide-react";
 import type { PhaseType } from "@math-platform/activity-runtime/phase-types";
@@ -53,6 +54,7 @@ export function LessonPageLayout({
   showTeacherPreviewBadge = false,
   onPhaseSelect,
 }: LessonPageLayoutProps) {
+  const ready = useFormReady();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const outline = useRef<HTMLElement>(null);
   const content = useRef<HTMLElement>(null);
@@ -150,6 +152,7 @@ export function LessonPageLayout({
           <button
             type="button"
             aria-label="Toggle phases navigation"
+            disabled={!ready}
             aria-controls="lesson-outline"
             aria-expanded={sidebarOpen}
             onClick={() => setSidebarOpen((o) => !o)}
