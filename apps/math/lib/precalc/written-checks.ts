@@ -1764,7 +1764,7 @@ const checks = {
         "Divide 6x = π/2 + kπ by 6 to get x = π/12 + kπ/6. The integers 0, 1 and 2 give π/12, 3π/12 and 5π/12. The next value exceeds π/2.",
     },
     target: "Independent Practice Problem 2(a)",
-    version: 6,
+    version: 7,
   },
   "3.9": {
     title: "Endpoints and limits of inverse trigonometric graphs",
