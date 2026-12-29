@@ -1,7 +1,6 @@
 import { beforeClassStart, studentStartUnit } from "./lib/class_start";
 import { courseLessons, courseOf, lessonByCourseAndSlug } from "./lib/courses";
 import { isCourseKey } from "../lib/courses/registry";
-import { MASTERY_THRESHOLDS_DEFAULT } from "@math-platform/knowledge-space-core";
 import { studentMarkdown } from "../lib/curriculum/student-language";
 import { withQuizFeedback } from "../curriculum/im3/quiz-feedback";
 import { independentExtensions } from "../curriculum/im3/independent-extensions";
@@ -20,15 +19,6 @@ import {
   phaseAllowsProgress,
   resolveLatestPublishedLessonVersion,
 } from "../lib/progress/published-curriculum";
-import {
-  loadFullCurriculumGraph,
-  includeHistoricalEvidenceNodes,
-  projectApprovedReadinessGraph,
-} from "../lib/curriculum/skill-graph-loader";
-import {
-  projectStudentVisualization,
-  type StudentVisualizationV1,
-} from "@math-platform/knowledge-space-practice";
 import {
   getSelectedWorkedAcknowledgementHandler,
   isIm3GraphPilotPublished,
@@ -1158,94 +1148,4 @@ export const isStudentEnrolledInClassForLesson = internalQuery({
   handler: async (ctx, args): Promise<boolean> => {
     return (await studentLesson(ctx, args.studentId, args.lessonId, true)) !== null;
   },
-});
-
-/**
- * Computes the student visualization payload for the IM3 dashboard.
- *
- * Loads the full curriculum skill graph from JSON (no persisted graph table — per
- * `apps/math/convex/schema.ts` and the next-skill-planner
- * test-strategy §3), the student's `placement_results` to derive
- * `learnerState`, and the active `student_misconception_state` rows for the
- * active-misconception count.
- *
- * Exported as a named function so the IM3 mock-ctx tests can call it
- * directly without `convex-test` (see
- * `apps/math/__tests__/convex/studentVisualization.test.ts`).
- * The Convex query (`getStudentVisualization`) delegates here.
- *
- * @param {QueryCtx} ctx - The Convex query context.
- * @param {{ userId: Id<"profiles"> }} args - The student profile id.
- * @returns {Promise<StudentVisualizationV1>} The visualization payload,
- *   validated against `studentVisualizationV1Schema`.
- */
-export async function getStudentVisualizationHandler(
-  ctx: QueryCtx,
-  args: { userId: Id<"profiles"> },
-): Promise<StudentVisualizationV1> {
-  const fullGraph = loadFullCurriculumGraph();
-
-  const placements = await ctx.db
-    .query("placement_results")
-    .withIndex("by_student", (q) => q.eq("studentId", args.userId))
-    .collect();
-
-  const learnerState: Record<string, "mastered" | "ready" | "blocked"> = {};
-  for (const p of placements) {
-    if (!Number.isFinite(p.masteryEstimate) || p.masteryEstimate < 0 || p.masteryEstimate > 1)
-      continue;
-    if (p.confidence === "medium" && p.masteryEstimate >= MASTERY_THRESHOLDS_DEFAULT.masteryEnter) {
-      learnerState[p.nodeId] = "mastered";
-    } else if (p.masteryEstimate >= 0.3) {
-      learnerState[p.nodeId] = "ready";
-    } else {
-      learnerState[p.nodeId] = "blocked";
-    }
-  }
-
-  const historicalNodeIds = new Set(
-    Object.entries(learnerState)
-      .filter(([, state]) => state === "mastered")
-      .map(([nodeId]) => nodeId),
-  );
-  const { nodes, edges } = includeHistoricalEvidenceNodes(
-    projectApprovedReadinessGraph(fullGraph),
-    fullGraph,
-    historicalNodeIds,
-  );
-
-  const misconceptions = await ctx.db
-    .query("student_misconception_state")
-    .withIndex("by_student_status", (q) => q.eq("studentId", args.userId).eq("status", "active"))
-    .collect();
-
-  const activeMisconceptionSlugs = misconceptions.map((m) => m.misconceptionId);
-
-  return projectStudentVisualization(nodes, edges, learnerState, {
-    activeMisconceptionSlugs,
-  });
-}
-
-/**
- * Computes the student visualization payload for the IM3 dashboard.
- *
- * Loads the full curriculum skill graph from JSON (no persisted graph table — per
- * `apps/math/convex/schema.ts` and the next-skill-planner
- * test-strategy §3), the student's `placement_results` to derive
- * `learnerState`, and the active `student_misconception_state` rows for the
- * active-misconception count.
- *
- * Exported as a named function so the IM3 mock-ctx tests can call it
- * directly without `convex-test` (see
- * `apps/math/__tests__/convex/studentVisualization.test.ts`).
- * The Convex query (`getStudentVisualization`) delegates here.
- *
- * @param {QueryCtx} ctx - The Convex query context.
- * @param {{ userId: Id<"profiles"> }} args - The student profile id.
- * @returns {Promise<StudentVisualizationV1>} The visualization payload,
- *   validated against `studentVisualizationV1Schema`.
- */
-export const getStudentVisualization = internalQuery({
-  args: { userId: v.id("profiles") },
-  handler: getStudentVisualizationHandler,
 });

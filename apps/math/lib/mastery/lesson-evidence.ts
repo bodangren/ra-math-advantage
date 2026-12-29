@@ -19,6 +19,18 @@ const exercises: Record<string, string> = {
   "6.3-4": "math.us-hs.skill.solve-exponential-inequalities-by-using-common-logarithms",
   // This complex fraction is one quotient. Lesson 7.2 teaches the other complex fractions.
   "7.1-5": "math.us-hs.skill.simplify-rational-expressions-by-multiplying-and-dividing",
+  // The credit file has no entry for Lessons 7.5 and 9.1. These skills are what the app checks.
+  "7.5-1": "math.us-hs.skill.identify-and-solve-direct-variation",
+  "7.5-2": "math.us-hs.skill.identify-and-solve-joint-variation",
+  "7.5-3": "math.us-hs.skill.identify-and-solve-inverse-variation",
+  "7.5-4": "math.us-hs.skill.identify-and-solve-combined-variation",
+  "7.5-5": "math.us-hs.skill.recognize-and-solve-inverse-and-combined-variation-equations",
+  "9.1-1": "math.us-hs.skill.draw-a-directed-angle-in-standard-position",
+  "9.1-2": "math.us-hs.skill.draw-angles-in-standard-position-and-identify-coterminal-ang",
+  "9.1-3": "math.us-hs.skill.find-positive-and-negative-coterminal-angles",
+  "9.1-4": "math.us-hs.skill.convert-between-degrees-and-radians",
+  "9.1-5": "math.us-hs.skill.convert-between-degrees-and-radians",
+  "9.1-6": "math.us-hs.skill.find-arc-length-from-radius-and-radian-measure",
 };
 const checkpoints: Record<string, Record<string, string | null>> = checkpointSkills;
 const format =

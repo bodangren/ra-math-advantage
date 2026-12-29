@@ -341,9 +341,13 @@ export const getPractice = internalQuery({
       today: today.length,
       lastAt: results.length ? Math.max(...results.map((result) => result.at)) : null,
       reviews: skills.filter(([, own]) => skillMemory(own, now)!.due <= now).length,
-      // The student had several misses on different questions, or has no new question.
+      // The student had several misses on different questions, or used all questions without success.
       help: skills
-        .filter(([id, own]) => isDifficult(own) || own.length >= formsOf(id))
+        .filter(
+          ([id, own]) =>
+            isDifficult(own) ||
+            (hasQuestions(id) && own.length >= formsOf(id) && skillState(own) !== "met"),
+        )
         .map(([id]) => getSkill(id)!.title),
     };
   },

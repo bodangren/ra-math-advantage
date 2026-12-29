@@ -6,12 +6,9 @@ import Link from "next/link";
 import { loadObjectives } from "@/lib/mastery/load";
 import { ObjectiveStates, type ObjectiveRow } from "@/components/courses/ObjectiveStates";
 import type { LessonPracticeReceipt } from "@/lib/activities/submission";
-import type { StudentVisualizationV1 } from "@math-platform/knowledge-space-practice";
 import { requireCourse, type CourseParams } from "@/lib/courses/access";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { buildStudentDashboardViewModel, type StudentDashboardUnit } from "@/lib/student/dashboard";
-import { resolveStudentSkills } from "@/lib/student/skill-lessons.server";
-import { RecommendedNextPanel } from "@/components/student/RecommendedNextPanel";
 import { im3SkillSets, publicProblem } from "@/lib/practice/im3-skills";
 
 async function recentSkillReview(userId: string) {
@@ -76,17 +73,13 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
     ready: boolean;
     reviewStep?: string;
   };
-  const [progress, steps, suggestions, savedSteps, skillReview, objectives]: [
-    StudentVisualizationV1 | null,
+  const [steps, suggestions, savedSteps, skillReview, objectives]: [
     Step[] | null,
     Question[] | null,
     Awaited<ReturnType<typeof savedPrerequisiteReview>>,
     Awaited<ReturnType<typeof recentSkillReview>>,
     ObjectiveRow[] | null | undefined,
   ] = await Promise.all([
-    fetchInternalQuery("student/knowledge_state:getStudentKnowledgeState", student).catch(
-      () => null,
-    ),
     im3
       ? fetchInternalQuery("student/knowledge_state:getPracticeSteps", student).catch(() => null)
       : [],
@@ -106,22 +99,6 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
       Back to Dashboard
     </Link>
   );
-  if (!progress) {
-    return (
-      <section role="alert" className="max-w-4xl mx-auto space-y-4 px-4 sm:px-6 py-8">
-        {back}
-        <h1 className="text-2xl font-display font-bold">Progress is unavailable</h1>
-        <p>We could not load your progress. Try again.</p>
-        <Link
-          className="inline-flex min-h-11 items-center text-primary underline"
-          href={studentSkillsPath}
-        >
-          Retry
-        </Link>
-      </section>
-    );
-  }
-
   const questions = Array.isArray(suggestions)
     ? suggestions.filter(
         (suggestion) =>
@@ -141,14 +118,13 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
       )
     : [];
   const units: StudentDashboardUnit[] | null =
-    progress.ready.length || steps?.length || questions.length
+    steps?.length || questions.length
       ? await fetchInternalQuery(internal.student.getDashboardData, {
           userId: claims.sub,
           courseKey,
         }).catch(() => null)
       : [];
   const dashboard = buildStudentDashboardViewModel(units ?? [], courseKey);
-  const { recommendedNext } = resolveStudentSkills(progress, dashboard.units, courseKey);
   const lessons = dashboard.units.flatMap((unit) => unit.lessons);
   const accessible = lessons.filter((row) => !row.isLocked);
   const available = questions.flatMap((candidate) => {
@@ -165,13 +141,7 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
     steps?.find((step) => step.lesson === review.lesson && step.example === review.example);
   const loadFailed = units === null || suggestions === null;
   const nothingToShow =
-    !loadFailed &&
-    !recommendedNext.length &&
-    !savedSteps &&
-    !skillReview &&
-    steps?.length === 0 &&
-    !review &&
-    !question;
+    !loadFailed && !savedSteps && !skillReview && steps?.length === 0 && !review && !question;
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-6 py-6">
@@ -199,7 +169,6 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
           </Link>
         )}
       </nav>
-      <RecommendedNextPanel recommendedNext={recommendedNext} />
       {savedSteps}
       {skillReview}
       {steps === null ? (

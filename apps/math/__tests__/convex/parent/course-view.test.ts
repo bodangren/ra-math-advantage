@@ -1,8 +1,6 @@
 import { afterEach, expect, it, vi } from "vitest";
-import * as student from "@/convex/student/knowledge_state";
 import * as mastery from "@/convex/mastery";
 import { projectParentVisualizationQuery } from "@/convex/parent/visualization";
-import { courseView, loadMathGraph } from "@/lib/curriculum/skill-graph-loader";
 
 const read = Reflect.get(projectParentVisualizationQuery, "_handler");
 const pair = { studentId: "learner", parentProfileId: "parent" };
@@ -25,48 +23,34 @@ function context(access: { courseKey: string; status: string }[], link = "active
 
 afterEach(() => vi.restoreAllMocks());
 it.each(["im1", "im2", "im3", "precalc"])(
-  "projects only the enrolled student's %s graph",
+  "returns only the objectives of the enrolled %s course",
   async (courseKey) => {
     const ctx = context([
       { courseKey, status: "active" },
       { courseKey: "unknown", status: "active" },
     ]);
     ctx.rows.unshift({ status: "revoked", organizationId: "school" });
-    const graph = courseView(loadMathGraph(), courseKey);
-    const skill = graph.nodes.find((n) => n.kind === "skill")!;
-    const progress = vi.spyOn(student, "getStudentKnowledgeStateHandler").mockResolvedValue({
-      schemaVersion: "v1",
-      mastered: [{ nodeId: skill.id, title: skill.title, domain: skill.domain, state: "mastered" }],
-      ready: [],
-      nearlyReady: [],
-      blocked: [],
-      reviewDue: [],
-      recommendedNext: [],
-      edges: [],
-      activeMisconceptionCount: 0,
-    });
     const objectives = [
       { name: "Goal", lessons: ["6.1"], state: "mastered" as const, results: 12, needed: 12 },
     ];
-    vi.spyOn(mastery, "objectiveReports").mockResolvedValue(objectives as never);
-    const result = await read(ctx, pair);
-    expect(result[0].objectives).toBe(objectives);
+    const reports = vi.spyOn(mastery, "objectiveReports").mockResolvedValue(objectives);
+    // The row has no other field.
+    expect(await read(ctx, pair)).toEqual([{ courseKey, objectives }]);
     expect(ctx.runQuery).toHaveBeenCalledWith(expect.anything(), { profileId: pair.studentId });
-    expect(progress).toHaveBeenCalledExactlyOnceWith(ctx, { studentId: pair.studentId, courseKey });
-    expect(result).toHaveLength(1);
-    expect(result[0].courseKey).toBe(courseKey);
-    const members = new Set(graph.nodes.map((n) => n.id));
-    const nodes = result[0].projection.nodes;
-    expect(nodes).toContainEqual(expect.objectContaining({ nodeId: skill.id, state: "mastered" }));
-    expect(nodes.every(({ nodeId }: { nodeId: string }) => members.has(nodeId))).toBe(true);
+    expect(reports).toHaveBeenCalledExactlyOnceWith(
+      ctx,
+      pair.studentId,
+      courseKey,
+      expect.any(Number),
+    );
   },
 );
 
 it("does not fall back to Integrated Math 3 without course access", async () => {
-  const progress = vi.spyOn(student, "getStudentKnowledgeStateHandler");
+  const reports = vi.spyOn(mastery, "objectiveReports");
   const ctx = context([{ courseKey: "im3", status: "withdrawn" }]);
   expect(await read(ctx, pair)).toEqual([]);
-  expect(progress).not.toHaveBeenCalled();
+  expect(reports).not.toHaveBeenCalled();
 });
 
 it("rejects a revoked parent link before loading the student's courses", async () => {

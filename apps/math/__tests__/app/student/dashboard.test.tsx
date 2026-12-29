@@ -27,18 +27,6 @@ vi.mock("@/lib/convex/server", () => ({
         lastPracticedAt: "2026-04-15T10:00:00.000Z",
       });
     }
-    if (ref === "student/knowledge_state:getStudentKnowledgeState") {
-      return Promise.resolve({
-        schemaVersion: "v1",
-        mastered: [],
-        ready: [],
-        blocked: [],
-        reviewDue: [],
-        recommendedNext: [],
-        edges: [],
-        activeMisconceptionCount: 0,
-      });
-    }
     return Promise.resolve([
       {
         unitNumber: 1,
@@ -121,7 +109,10 @@ describe("StudentDashboardPage", () => {
       "href",
       "/student/im3/study",
     );
-    expect(screen.queryByRole("heading", { name: "Recommended next skills" })).toBeNull();
+    expect(screen.getByRole("link", { name: "My skills" })).toHaveAttribute(
+      "href",
+      "/student/im3/knowledge-state",
+    );
   });
 
   it("offers the Study Hub once when all published lessons are complete", async () => {
@@ -322,19 +313,6 @@ describe("StudentDashboardPage", () => {
     render(jsx);
     expect(screen.getByText("Daily Practice")).toBeInTheDocument();
     expect(screen.getByTestId("practice-link")).toHaveAttribute("href", "/student/im3/practice");
-  });
-
-  it("loads the canonical v3.2 KST projection for recommendations", async () => {
-    const { fetchInternalQuery } = await import("@/lib/convex/server");
-    const mockedFetchInternalQuery = fetchInternalQuery as unknown as ReturnType<typeof vi.fn>;
-    const { default: DashboardPage } = await import("@/app/student/dashboard/page");
-
-    await DashboardPage();
-
-    expect(mockedFetchInternalQuery).toHaveBeenCalledWith(
-      "student/knowledge_state:getStudentKnowledgeState",
-      { studentId: mockClaims.sub },
-    );
   });
 
   it("says when the daily practice is finished", async () => {

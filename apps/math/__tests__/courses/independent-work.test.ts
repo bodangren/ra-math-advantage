@@ -2,7 +2,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 import { getLesson, completeReading, teacherCheckpoints } from "@/convex/integrated";
 import { submitActivity, getLessonPracticeReceipt } from "@/convex/activities";
 import { seedMetadata, seedModule } from "@/convex/seed/integrated";
-import { getStudentKnowledgeStateHandler } from "@/convex/student/knowledge_state";
+import { objectiveReports } from "@/convex/mastery";
 import { INDEPENDENT_MODULES, type IndependentLesson } from "@/lib/courses/independent";
 import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
@@ -69,12 +69,9 @@ async function classroom(course: Course) {
         ),
       }),
     }) as Promise<{ score: number; maxScore: number; receipt: Record<string, unknown> }>;
-  const skills = (profileId = student, courseKey: string = course) =>
-    getStudentKnowledgeStateHandler(scope as never, {
-      studentId: profileId as never,
-      courseKey,
-    });
-  return { ctx, scope, rows, tables, activity, get, submit, skills, access };
+  const objectives = async () =>
+    (await objectiveReports(scope as never, student as never, course, Date.now()))!;
+  return { ctx, scope, rows, tables, activity, get, submit, objectives, access };
 }
 beforeEach(() => vi.clearAllMocks());
 
@@ -218,12 +215,15 @@ it("does not let a reading request complete the graded phase", async () => {
 it.each(["im1", "im2"] as const)(
   "saves %s work without a mastery claim from two answers",
   async (course) => {
-    const { submit, skills, rows } = await classroom(course);
-    const before = await skills();
+    const { submit, objectives, rows } = await classroom(course);
+    const total = async () =>
+      (await objectives()).reduce((sum, objective) => sum + objective.results, 0);
+    expect(await total()).toBe(0);
     await submit([]);
     expect(rows("activity_submissions")).toHaveLength(1);
-    expect(await skills()).toEqual(before);
-    expect(before.mastered).toEqual([]);
+    expect(await total()).toBeGreaterThan(0);
+    for (const { state } of await objectives())
+      expect(["not measured", "not enough evidence"]).toContain(state);
   },
 );
 

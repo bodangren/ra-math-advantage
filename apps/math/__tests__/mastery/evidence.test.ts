@@ -1,19 +1,19 @@
 // @vitest-environment node
 /**
  * Scenarios 2, 3, 4, 7 and 12 of the Mastery Advantage foundation: what one answer proves.
- * They describe the earlier lesson evidence. daily-practice.test.ts has the required results.
+ * They compare the objective report with the old class report, which reads the review cards.
+ * daily-practice.test.ts has the results of Daily Practice.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getTeacherClassProficiencyHandler } from "@/convex/objectiveProficiency";
 import { resolveDailyPracticeQueueResult } from "@/convex/queue/queue";
-import { getNextIndependent, getStudentKnowledgeState } from "@/convex/student/knowledge_state";
+import { getNextIndependent } from "@/convex/student/knowledge_state";
 import { at, world, type AnswerOptions, type Student } from "./world";
 
 // The full seed is slow under load.
 vi.setConfig({ testTimeout: 60_000 });
 
 type World = Awaited<ReturnType<typeof world>>;
-type Item = { nodeId: string };
 type Option = { lesson: string; example: number; reviewStep?: string };
 
 // Objective 7a: Lesson 7.1, examples 1, 2 and 4. Objective 7k: Lesson 7.6, examples 1 to 5.
@@ -24,8 +24,19 @@ const EXAMPLES = [1, 2, 4];
 beforeEach(() => void vi.useFakeTimers());
 afterEach(() => void vi.useRealTimers());
 
-const page = (w: World, student: Student) =>
-  w.run(getStudentKnowledgeState, { studentId: w.students[student], courseKey: "im3" });
+/** The state of the one objective of a lesson. The student, parent and teacher pages show it. */
+async function objective(w: World, student: Student, lesson: string) {
+  const rows = await w.run("mastery:getObjectives", {
+    studentId: w.students[student],
+    courseKey: "im3",
+    now: Date.now(),
+  });
+  const [{ state, results }, ...others] = rows.filter((row: { lessons: string[] }) =>
+    row.lessons.includes(lesson),
+  );
+  expect(others).toEqual([]);
+  return { state, results };
+}
 
 /** The teacher report about one student. The student ID is removed, so that two students can be compared. */
 const report = async (w: World, student: Student) =>
@@ -39,15 +50,13 @@ const report = async (w: World, student: Student) =>
     ).replaceAll(w.students[student], "student"),
   );
 
-/** What the student page and the teacher report say now about one skill of one student. */
+/** What the objective report and the class report say now about one student. */
 async function result(w: World, student: Student, skill = RATIONAL) {
-  const { mastered, reviewDue } = await page(w, student);
-  const has = (list: Item[]) => list.some(({ nodeId }) => nodeId === skill);
   const row = (await report(w, student)).find(
     (item: { objectiveId: string }) => item.objectiveId === skill,
   );
   return {
-    student: has(mastered) ? "mastered" : has(reviewDue) ? "review due" : "not shown",
+    ...(await objective(w, student, skill === RATIONAL ? "7.1" : "7.6")),
     proficient: row?.isProficient ?? false,
     struggling: row?.classStrugglingStudents.includes("student") ?? false,
     memory: row?.classAvgRetention,
@@ -83,15 +92,16 @@ describe("Scenario 2: the same correct answers on days 0, 0, 0 and on days 0, 7,
     return { ana, ben, first, now: [await result(w, "Ana"), await result(w, "Ben")] };
   }
 
-  it("today: Ana is proficient and Ben is struggling", async () => {
+  it("the objective report is equal, but the class report calls Ben struggling", async () => {
     const { ana, ben, first, now } = await scenario();
     for (const saved of [ana, ben])
       expect(saved).toMatchObject(fullMarks.map((marks) => ({ ...marks, ...reviewed })));
-    const proven = { proficient: true, struggling: false };
-    expect(first).toEqual({ student: "mastered", ...proven, memory: 1 });
+    const evidence = { state: "not enough evidence", results: 3 };
+    const proven = { ...evidence, proficient: true, struggling: false };
+    expect(first).toEqual({ ...proven, memory: 1 });
     expect(now).toEqual([
-      { student: "review due", ...proven, memory: 0.64 },
-      { student: "not shown", proficient: false, struggling: true, memory: 0.8 },
+      { ...proven, memory: 0.64 },
+      { ...evidence, proficient: false, struggling: true, memory: 0.8 },
     ]);
   });
 });
@@ -123,12 +133,17 @@ describe("Scenario 3: the first question is missed, then fresh questions are cor
     return { w, miss, correct, now: await result(w, "Ana") };
   }
 
-  it("today: only two fresh questions exist and Ana is struggling", async () => {
+  it("today: the lesson has only two fresh questions and a repeat is not evidence", async () => {
     const { w, miss, correct, now } = await scenario();
     expect(miss).toMatchObject({ score: 0, maxScore: 6, ...reviewed });
     expect(correct.every(({ score, maxScore }) => score === maxScore)).toBe(true);
     expect(correct.map(({ jobs }) => jobs.length)).toEqual([1, 1]);
-    expect(now).toMatchObject({ student: "not shown", proficient: false, struggling: true });
+    expect(now).toMatchObject({
+      state: "not enough evidence",
+      results: 3,
+      proficient: false,
+      struggling: true,
+    });
 
     // The complete IM3 seed has three questions for 7a. Ana used all of them.
     const questions = w.rows.practice_variants.filter((row) => row.objectiveIds.includes(RATIONAL));
@@ -161,17 +176,19 @@ describe("Scenario 4: a proven skill has one more correct answer", () => {
     return { saved, before, after: await result(w, "Ana", EQUATIONS) };
   }
 
-  it("today: the correct answer removes the mastered state", async () => {
+  it("the objective report gains one result, but the class report removes proficiency", async () => {
     const { saved, before, after } = await scenario();
     expect(saved).toMatchObject([7, 6, 10, 5].map((n) => ({ score: n, maxScore: n, ...reviewed })));
     expect(before).toEqual({
-      student: "mastered",
+      state: "not enough evidence",
+      results: 3,
       proficient: true,
       struggling: false,
       memory: 0.72,
     });
     expect(after).toEqual({
-      student: "not shown",
+      state: "not enough evidence",
+      results: 4,
       proficient: false,
       struggling: true,
       memory: 0.79,
@@ -186,29 +203,28 @@ describe("Scenario 7: a student has one correct answer of one", () => {
     const saved = await w.answer("Ana", "im3", "7.1", 1);
     return {
       saved,
-      teacher: await result(w, "Ana"),
-      reports: [await report(w, "Ana"), await report(w, "Ben")],
-      ana: await page(w, "Ana"),
-      ben: await page(w, "Ben"),
+      ana: await result(w, "Ana"),
+      ben: await objective(w, "Ben", "7.1"),
     };
   }
 
-  it("today: the teacher sees a struggling student and the student sees nothing", async () => {
-    const { saved, teacher, ana, ben } = await scenario();
+  it("the objective report asks for more evidence, but the class report says struggling", async () => {
+    const { saved, ana, ben } = await scenario();
     expect(saved).toMatchObject({ score: 6, maxScore: 6, ...reviewed });
-    expect(teacher).toEqual({
-      student: "not shown",
+    expect(ana).toEqual({
+      state: "not enough evidence",
+      results: 1,
       proficient: false,
       struggling: true,
       memory: 1,
     });
     // Ben has no work.
-    expect(ana).toEqual(ben);
+    expect(ben).toEqual({ state: "not measured", results: 0 });
   });
 });
 
 describe("Scenario 12: help, Guided work and an immediate correction in IM3 lessons", () => {
-  const noEvidence = { student: "not shown", proficient: false, struggling: false };
+  const noEvidence = { state: "not measured", results: 0, proficient: false, struggling: false };
 
   it("Guided answers record no evidence", async () => {
     at(0);
@@ -229,7 +245,7 @@ describe("Scenario 12: help, Guided work and an immediate correction in IM3 less
     const corrections = await answer7a(w, "Ana", [0, 0, 0]);
     expect(corrections).toMatchObject(fullMarks.map((marks) => ({ ...marks, jobs: [] })));
     expect(await result(w, "Ana")).toEqual(before);
-    expect(before).toMatchObject({ student: "not shown", proficient: false });
+    expect(before).toMatchObject({ state: "difficulty", results: 3, proficient: false });
     expect(w.rows.srs_review_log).toHaveLength(3);
   });
 
@@ -241,7 +257,7 @@ describe("Scenario 12: help, Guided work and an immediate correction in IM3 less
   }
 
   // The lesson form has no hint control. Only a direct submission can report a hint.
-  it("today: answers with hints give no mastery, but the teacher sees a struggling student", async () => {
+  it("answers with hints are not evidence, but the class report says struggling", async () => {
     const { w, saved, now } = await withHints();
     expect(saved).toMatchObject(fullMarks.map((marks) => ({ ...marks, ...reviewed })));
     expect(w.rows.srs_review_log.map((row) => row.rating)).toEqual(["Hard", "Hard", "Hard"]);

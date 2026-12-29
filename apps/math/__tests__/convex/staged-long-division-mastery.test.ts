@@ -50,10 +50,8 @@ import { resolveDailyPracticeQueue } from "@/convex/queue/queue";
 import { getCardByStudentAndVariantHandler } from "@/convex/srs/cards";
 import { processSubmissionSrsHandler } from "@/convex/srs/submissionSrs";
 import * as lessons from "@/convex/student";
-import {
-  getNextIndependent,
-  getStudentKnowledgeStateHandler,
-} from "@/convex/student/knowledge_state";
+import { studentResults } from "@/convex/mastery";
+import { getNextIndependent } from "@/convex/student/knowledge_state";
 import * as skillGraph from "@/lib/curriculum/skill-graph-loader";
 
 const learner = "profiles:fixture-learner" as Id<"profiles">;
@@ -306,7 +304,7 @@ function fixture(linkedObjective?: string) {
         }
       )._handler(ctx, { studentId }),
     queue: () => resolveDailyPracticeQueue(ctx, { studentId: learner }),
-    readState: (studentId = learner) => getStudentKnowledgeStateHandler(ctx, { studentId }),
+    results: (studentId = learner) => studentResults(ctx, studentId),
     drain: async () => {
       const job = scheduled.shift();
       if (!job) throw new Error("Expected one SRS job");
@@ -2166,17 +2164,16 @@ describe("isolated staged long-division evidence", () => {
     expect(setup.rows("student_competency")).toEqual([]);
   });
 
-  it("projects the exact staged skill as history after the third fixture variant", async () => {
+  it("records one result for the exact skill and one review for the third fixture variant", async () => {
     const setup = fixture(objectiveId);
     setup.rows("activities")[0].standardId = "competency_standards:old";
-    expect((await setup.readState()).mastered).toEqual([]);
+    expect(await setup.results()).toEqual([]);
 
     const response = await POST(submissionRequest());
     expect(response.status).toBe(200);
     const result = await response.json();
     expect(result).toMatchObject({ success: true, score: 8, maxScore: 8 });
     expect(setup.scheduled).toHaveLength(1);
-    expect((await setup.readState()).mastered).toEqual([]);
 
     expect(await setup.drain()).toMatchObject({ ok: true, skipped: false });
     expect(setup.rows("srs_cards")).toHaveLength(3);
@@ -2188,10 +2185,15 @@ describe("isolated staged long-division evidence", () => {
     });
     expect(setup.rows("srs_review_log")).toHaveLength(1);
 
-    const current = await setup.readState();
-    expect(current.mastered.map((node) => node.nodeId)).toEqual([objectiveId]);
-    expect(current.ready).toEqual([]);
-    expect(current.recommendedNext).toEqual([]);
+    const evidence = [
+      {
+        skillId: objectiveId,
+        question: variantKey + ".all",
+        correct: true,
+        at: Date.parse(submittedAt),
+      },
+    ];
+    expect(await setup.results()).toEqual(evidence);
     expect(stagedNode.reviewStatus).toBe("draft");
     expect(setup.rows("learning_evidence")).toEqual([]);
     expect(setup.rows("learning_evidence_receipts")).toEqual([]);
@@ -2201,10 +2203,11 @@ describe("isolated staged long-division evidence", () => {
     expect(setup.rows("activity_submissions")).toHaveLength(1);
     expect(setup.scheduled).toEqual([]);
     expect(setup.rows("srs_review_log")).toHaveLength(1);
+    expect(await setup.results()).toEqual(evidence);
 
     transport.auth.mockResolvedValue({ sub: otherLearner, username: "other", role: "student" });
     await expect((await GET(receiptRequest())).json()).resolves.toEqual({ receipt: null });
-    expect((await setup.readState(otherLearner)).mastered).toEqual([]);
+    expect(await setup.results(otherLearner)).toEqual([]);
   });
 
   it.each([
@@ -2220,7 +2223,6 @@ describe("isolated staged long-division evidence", () => {
     expect(await setup.drain()).toMatchObject({ ok: false, skipped: true });
     expect(setup.rows("srs_review_log")).toEqual([]);
     expect(setup.rows("srs_cards")).toHaveLength(2);
-    expect((await setup.readState()).mastered).toEqual([]);
   });
 
   it("checks the assignment again if a second copy appears before the review", async () => {
