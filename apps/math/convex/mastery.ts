@@ -312,16 +312,27 @@ function reportsFor(
     );
 }
 
-/** A report without the internal lists of skills. */
-const publicReports = (reports: ReturnType<typeof reportsFor>) =>
-  reports.map(({ name, lessons, state, results, needed, lastAt }) => ({
+/** Explain the evidence for each objective without exposing answers or internal IDs. */
+function publicReports(reports: ReturnType<typeof reportsFor>, history: readonly Result[]) {
+  const bySkill = Map.groupBy(freshResults(history), (result) => result.skillId);
+  return reports.map(({ name, lessons, state, results, needed, lastAt, skillIds }) => ({
     name,
     lessons,
     state,
     results,
     needed,
+    skills: skillIds.map((id) => {
+      const answers = bySkill.get(id) ?? [];
+      const last = answers.at(-1);
+      return {
+        title: getSkill(id)!.title,
+        results: answers.length,
+        ...(last && { lastCorrect: last.correct }),
+      };
+    }),
     ...(lastAt && { lastAt }),
   }));
+}
 
 /** The state of each objective of the class. Student, parent and teacher pages all use it. */
 export async function objectiveReports(
@@ -335,7 +346,7 @@ export async function objectiveReports(
     classLessons(ctx, studentId, courseKey),
     studentResults(ctx, studentId),
   ]);
-  return publicReports(reportsFor(courseKey, lessons, results, now));
+  return publicReports(reportsFor(courseKey, lessons, results, now), results);
 }
 
 export const getObjectives = internalQuery({
@@ -392,7 +403,7 @@ export async function masteryReport(
       recorded: paperResults(results, id),
     })),
   };
-  return { objectives: publicReports(reports), practice };
+  return { objectives: publicReports(reports, results), practice };
 }
 
 export const getPractice = internalQuery({

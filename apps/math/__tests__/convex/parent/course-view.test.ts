@@ -31,7 +31,14 @@ it.each(["im1", "im2", "im3", "precalc"])(
     ]);
     ctx.rows.unshift({ status: "revoked", organizationId: "school" });
     const objectives = [
-      { name: "Goal", lessons: ["6.1"], state: "mastered" as const, results: 12, needed: 12 },
+      {
+        name: "Goal",
+        lessons: ["6.1"],
+        state: "mastered" as const,
+        results: 12,
+        needed: 12,
+        skills: [{ title: "Evaluate a logarithm", results: 12, lastCorrect: true }],
+      },
     ];
     const reports = vi.spyOn(mastery, "objectiveReports").mockResolvedValue(objectives);
     // The row has no other field.
