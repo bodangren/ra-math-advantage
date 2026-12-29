@@ -343,6 +343,34 @@ async function expectRejected(
 }
 
 describe("Topic 1.5 polynomial-inequality evidence mapping", () => {
+  it("delivers the original union score once and rejects inconsistent stored grades", async () => {
+    const answers = { ...INDEPENDENT_ANSWER, solution: "(-∞, -5] ∪ (-5, -3) ∪ (1, 2)" };
+    const current = makeSubmission("independent_practice", { answers });
+    expect(current.score).toBe(3);
+    const parts = current.submissionData.parts as StoredPart[];
+    const saved = makeSubmission("independent_practice", {
+      answers,
+      overrides: { score: 2 },
+      dataOverrides: { parts: [parts[0], parts[1], { ...parts[2], isCorrect: false, score: 0 }] },
+    });
+    await expectEnabled(saved);
+    await expectRejected(saved, LEARNER_ID + "-other");
+    await expectRejected({ ...saved, score: 3 });
+    // Both graders accept the original two intervals. A saved deduction for them is invalid.
+    await expectRejected(
+      makeSubmission("independent_practice", {
+        overrides: { score: 2 },
+        dataOverrides: {
+          parts: [
+            parts[0],
+            parts[1],
+            { ...parts[2], rawAnswer: INDEPENDENT_ANSWER.solution, isCorrect: false, score: 0 },
+          ],
+        },
+      }),
+    );
+  });
+
   it("enables the Example 3 node exactly once without duplicate allow-list entries", () => {
     expect(
       PRECALCULUS_LEARNING_EVIDENCE_PILOT_NODE_IDS.filter(

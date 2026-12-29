@@ -154,6 +154,7 @@ function gradeSigns(rawAnswer: unknown, expectedSigns: readonly ("+" | "-")[]): 
 export function gradeTopic15PolynomialInequalitySignChart(
   seed: number,
   answers: Topic15PolynomialInequalitySignChartAnswers,
+  storedScore?: number,
 ) {
   const expected = generateTopic15PolynomialInequalityOutput(seed);
   const submitted =
@@ -173,10 +174,16 @@ export function gradeTopic15PolynomialInequalitySignChart(
   const actualSolution = parseSolution(rawSolution);
   const rootsCorrect = gradeRoots(rawRoots, expectedRoots);
   const intervalSignsCorrect = gradeSigns(rawIntervalSigns, expectedIntervalSigns);
+  // An earlier grader compared the individual intervals. Recheck that rule only
+  // when the saved score includes no point for the solution. New attempts use the union.
+  const normalizeIntervals =
+    storedScore === Number(rootsCorrect) + Number(intervalSignsCorrect)
+      ? sortIntervals
+      : joinIntervals;
   const solutionCorrect =
     expectedSolution !== null &&
     actualSolution !== null &&
-    sameIntervals(joinIntervals(actualSolution), joinIntervals(expectedSolution));
+    sameIntervals(normalizeIntervals(actualSolution), normalizeIntervals(expectedSolution));
 
   const parts = [
     {

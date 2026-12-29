@@ -239,6 +239,42 @@ async function createValidGuidedSubmission(
 }
 
 describe("Topic 1.5 polynomial-inequality submission", () => {
+  it("returns the original score on an exact retry and grades a new attempt with the corrected rule", async () => {
+    const handler = getHandler();
+    const harness = createHarness();
+    const answers = { ...GUIDED_ANSWERS, solution: "(-∞, -2] ∪ [-2, 5]" };
+    const request = argsFor(GUIDED_ACTIVITY_ID, "guided_practice", answers, "original");
+    await handler(harness.context, request);
+
+    // The earlier grader compared individual intervals and marked the union wrong.
+    const row = harness.rows.activity_submissions[0]!;
+    const data = row.submissionData as { parts: Record<string, unknown>[] };
+    Object.assign(data.parts[2]!, { isCorrect: false, score: 0 });
+    row.score = 2;
+    row.feedback = "2/3 polynomial-inequality-sign-chart response matched the server rubric.";
+    const saved = structuredClone(row);
+    await expect(handler(harness.context, request)).resolves.toEqual({
+      submissionId: row._id,
+      score: 2,
+      maxScore: 3,
+      attemptOrdinal: 1,
+      feedback: row.feedback,
+    });
+    await expectExistingConflict(
+      handler,
+      harness,
+      argsFor(GUIDED_ACTIVITY_ID, "guided_practice", GUIDED_ANSWERS, "original"),
+    );
+    await expect(
+      handler(harness.context, { ...request, idempotencyKey: "new" }),
+    ).resolves.toMatchObject({
+      score: 3,
+      attemptOrdinal: 2,
+    });
+    expect(harness.rows.activity_submissions[0]).toEqual(saved);
+    expectNoEvidence(harness);
+  });
+
   it("stores exact Guided full-credit grading with raw order and text", async () => {
     const handler = getHandler();
     const harness = createHarness();
