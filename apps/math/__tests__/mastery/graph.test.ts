@@ -135,7 +135,7 @@ describe("Scenario 10: a student proves a skill in IM3 and starts AP Precalculus
     const { w, before, answers } = await proven();
     expect(answers.map((row) => [row.score, row.maxScore])).toEqual(Array(6).fill([5, 5]));
     expect(new Set(w.rows.srs_cards.map((card) => card.objectiveId))).toEqual(new Set([INVERSES]));
-    const name = "Construct the inverse function for exponential and logarithmic functions.";
+    const name = "2.13.B Construct the inverse function for exponential and logarithmic functions";
     const row = (rows: { name: string }[]) => rows.find((item) => item.name === name);
     expect(row(before)).toMatchObject({ state: "not measured", results: 0 });
     for (const [student, day] of [

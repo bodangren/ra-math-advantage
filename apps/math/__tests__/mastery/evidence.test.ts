@@ -24,17 +24,16 @@ const EXAMPLES = [1, 2, 4];
 beforeEach(() => void vi.useFakeTimers());
 afterEach(() => void vi.useRealTimers());
 
-/** The state of the one objective of a lesson. The student, parent and teacher pages show it. */
-async function objective(w: World, student: Student, lesson: string) {
+/** The state of one lesson goal. The student, parent and teacher pages show it. */
+async function objective(w: World, student: Student, goal: string) {
   const rows = await w.run("mastery:getObjectives", {
     studentId: w.students[student],
     courseKey: "im3",
     now: Date.now(),
   });
-  const [{ state, results }, ...others] = rows.filter((row: { lessons: string[] }) =>
-    row.lessons.includes(lesson),
+  const [{ state, results }] = rows.filter((row: { name: string }) =>
+    row.name.startsWith(goal + ". "),
   );
-  expect(others).toEqual([]);
   return { state, results };
 }
 
@@ -56,7 +55,7 @@ async function result(w: World, student: Student, skill = RATIONAL) {
     (item: { objectiveId: string }) => item.objectiveId === skill,
   );
   return {
-    ...(await objective(w, student, skill === RATIONAL ? "7.1" : "7.6")),
+    ...(await objective(w, student, skill === RATIONAL ? "7a" : "7k")),
     proficient: row?.isProficient ?? false,
     struggling: row?.classStrugglingStudents.includes("student") ?? false,
     memory: row?.classAvgRetention,
@@ -204,7 +203,7 @@ describe("Scenario 7: a student has one correct answer of one", () => {
     return {
       saved,
       ana: await result(w, "Ana"),
-      ben: await objective(w, "Ben", "7.1"),
+      ben: await objective(w, "Ben", "7a"),
     };
   }
 

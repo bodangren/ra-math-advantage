@@ -96,27 +96,34 @@ export function nextSkill({
     return wait ? "wait" : null;
   };
 
-  // Class skills that still need evidence. A skill comes after the class skills that it needs.
-  // A missed one goes through its repair first.
-  // Start each new skill. Then finish the objective that needs the fewest results. If practice gives
-  // each skill the same number of questions, a student starts all objectives and proves few.
-  const rank = (id: string) =>
-    Math.max(
-      0,
-      ...prerequisitesOf(id)
-        .filter((item) => targets.includes(item.id) && hasNew(item.id))
-        .map((item) => ["met", "not known", "not met"].indexOf(state(item.id))),
-    );
-  const isNew = (id: string) =>
-    of(id).length < NEW_SKILL_RESULTS && Number.isFinite(needed.get(id)!);
+  // Class skills that still need evidence. A missed one goes through its repair first.
+  const classPrerequisites = (id: string) =>
+    prerequisitesOf(id).filter((item) => targets.includes(item.id) && hasNew(item.id));
+  // Only a missed class skill holds back the skills that need it.
+  const isBlocked = (id: string) =>
+    classPrerequisites(id).some((item) => state(item.id) === "not met");
+  // The reported skills, and the class skills that they use.
+  const reported = targets.filter((id) => Number.isFinite(needed.get(id) ?? Infinity));
+  const wanted = new Set([
+    ...reported,
+    ...reported.flatMap((id) => classPrerequisites(id).map((item) => item.id)),
+  ]);
+  const isNew = (id: string) => of(id).length < NEW_SKILL_RESULTS && wanted.has(id);
+  // Start each new skill, so that the lesson of today gets practice. Then finish the objective that
+  // needs the fewest results. If practice gives each skill the same number of questions, a student
+  // starts all objectives and proves few.
+  const effort = (id: string) =>
+    isNew(id)
+      ? classPrerequisites(id).filter((item) => state(item.id) !== "met").length
+      : needed.get(id)!;
   const open = targets
     .filter((id) => needed.has(id) && isOpen(id) && state(id) !== "not met")
-    .map((id, order) => ({ id, order, rank: rank(id) }))
+    .map((id, order) => ({ id, order, blocked: isBlocked(id), fresh: isNew(id), left: effort(id) }))
     .sort(
       (a, b) =>
-        a.rank - b.rank ||
-        Number(!isNew(a.id)) - Number(!isNew(b.id)) ||
-        needed.get(a.id)! - needed.get(b.id)! ||
+        Number(a.blocked) - Number(b.blocked) ||
+        Number(b.fresh) - Number(a.fresh) ||
+        a.left - b.left ||
         of(a.id).length - of(b.id).length ||
         a.order - b.order,
     );

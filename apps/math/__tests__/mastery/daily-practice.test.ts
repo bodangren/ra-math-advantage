@@ -140,7 +140,7 @@ describe("the required results of the scenarios", () => {
 
   it("uses a result from Integrated Math 3 in AP Precalculus", async () => {
     const s = await school("im3", "6.1");
-    await s.w.lesson("precalc", "2.13");
+    await s.w.lesson("precalc", "2.11");
     for (let i = 0; i < 12; i++) {
       at(0, i);
       if (await s.next()) await s.answer(true);
@@ -213,7 +213,7 @@ describe("saved answers", () => {
   });
 
   it("also asks the earlier skill that an objective of the lesson needs", async () => {
-    const { w, scope, next, answer } = await school("im3", "6.3");
+    const { w, scope, next, answer } = await school("im1", "7.3");
     const asked = new Set<string>();
     for (let day = 0; day < 20; day++)
       for (let i = 0; i < 12; i++) {
@@ -223,8 +223,9 @@ describe("saved answers", () => {
         asked.add(item.skillId);
         await answer(true);
       }
-    // The inequalities with equal bases belong to Lesson 5.2.
-    expect(asked).toContain("math.us-hs.skill.solve-exponential-inequalities-in-one-variable");
+    // The number of solutions belongs to Lesson 7.1. The objective "Use graphs to solve equation
+    // systems" needs it, and Lesson 7.3 has this objective too.
+    expect(asked).toContain("math.us-hs.skill.determine-the-number-of-solutions-from-a-graph");
     const report = await w.run("mastery:getObjectives", { ...scope("Ana"), now: Date.now() });
     expect(new Set(report.map((row: any) => row.state))).toEqual(new Set(["mastered"]));
   });

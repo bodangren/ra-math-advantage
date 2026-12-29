@@ -55,6 +55,8 @@ import { b54 } from "./b54";
 import { b55 } from "./b55";
 import { b56 } from "./b56";
 import { b57 } from "./b57";
+import { b58 } from "./b58";
+import { b59 } from "./b59";
 import { checkFields, unreadable } from "../check-fields";
 import type { Chart, Field } from "../im3-questions";
 import { FORMS, type SkillQuestions } from "./types";
@@ -117,6 +119,8 @@ const sets: SkillQuestions[] = [
   ...b55,
   ...b56,
   ...b57,
+  ...b58,
+  ...b59,
 ];
 const bank = new Map(sets.map((set) => [set.id, set.make]));
 
