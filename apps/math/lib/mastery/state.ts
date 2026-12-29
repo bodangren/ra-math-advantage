@@ -6,6 +6,7 @@ import {
   stabilityToRetention,
 } from "@math-platform/srs-engine";
 import { schoolDayStart } from "../srs/school-day";
+import { secondTask } from "./ap-question-types";
 
 /**
  * The one mastery calculation. It implements Section 18 "Objective Evidence Rules" of the shared
@@ -15,6 +16,8 @@ export type Result = {
   skillId: string;
   /** The identity of the question: its source, version and seed. */
   question: string;
+  version?: number;
+  paperTask?: "first" | "second";
   correct: boolean;
   at: number;
 };
@@ -86,6 +89,8 @@ export type ObjectiveReport = {
   /** Fresh independent results. */
   results: number;
   needed: number;
+  otherTypeNeeded?: number;
+  nextTask?: { code: string; second: boolean };
   lastAt?: number;
 };
 
@@ -99,6 +104,7 @@ export function objectiveState(
   all: readonly Result[],
   guessFloor: number,
   now: number,
+  apCode?: string,
 ): ObjectiveReport {
   const required = new Set(skills);
   const own = all.filter((result) => required.has(result.skillId));
@@ -118,6 +124,28 @@ export function objectiveState(
     bySkill.some((results) => results.length < RESULTS_FOR_EACH_SKILL)
   )
     return report("not enough evidence");
+  // Multiple required skills already test separate operations. A single AP skill
+  // must supply two tasks. Changing only the numbers does not establish breadth.
+  if (apCode && skills.length === 1) {
+    // A paper mark without a task still counts for the skill. It cannot prove a specific method.
+    const tasks = Map.groupBy(fresh, (item) =>
+      item.version === 0 ? item.paperTask && item.paperTask === "second" : secondTask(apCode, item),
+    );
+    const first = tasks.get(false) ?? [];
+    const second = tasks.get(true) ?? [];
+    const least = Math.min(first.length, second.length);
+    if (least < RESULTS_FOR_EACH_SKILL)
+      return {
+        ...report("not enough evidence"),
+        otherTypeNeeded: RESULTS_FOR_EACH_SKILL - least,
+        nextTask: { code: apCode, second: second.length < first.length },
+      };
+    if (!first.at(-1)!.correct || !second.at(-1)!.correct)
+      return {
+        ...report("not yet proficient"),
+        nextTask: { code: apCode, second: !second.at(-1)!.correct },
+      };
+  }
   const { retentionStrength } = computePracticeVariantEvidence({
     policyVersion: PROFICIENCY_EVIDENCE_POLICY_VERSION,
     variantKey: "objective",

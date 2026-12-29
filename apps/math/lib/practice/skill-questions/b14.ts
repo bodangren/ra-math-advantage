@@ -392,6 +392,35 @@ const averageRate = (make: (i: number) => Situation) => (i: number) => {
   );
 };
 
+const ratesFromRules = rotate(
+  averageRate(quadraticRule),
+  averageRate(sequenceRule),
+  averageRate(linearRule),
+  averageRate(quotientRule),
+  averageRate(cubicRule),
+);
+
+const consecutiveRates = (i: number) => {
+  const start = at([1, 3, 4, 2], i);
+  const middle = start + 2 + (i % 3);
+  const end = middle + 2 + (i % 4);
+  const given = at([4, -3, 6, -8, 5], i);
+  const rate = at([-5, 7, 2, -4, -6, 9, 3], i);
+  const volume = 100 + 7 * i;
+  const initial = volume - given * (middle - start);
+  const final = volume + rate * (end - middle);
+  const change = ["A net increase", "A net decrease", "No net change"];
+  return q(
+    `At minute ${start}, a tank holds ${initial} liters. From minute ${start} to minute ${middle}, the average rate of change in volume is ${num(given)} liters per minute. At minute ${end}, the tank holds ${final} liters. Find the missing volume. Then calculate and interpret the average rate on the second interval.`,
+    [
+      [`Volume at minute ${middle} in liters`, volume],
+      [`Average rate from minute ${middle} to minute ${end} in liters per minute`, rate],
+      ["Change in volume on the second interval", change[rate > 0 ? 0 : 1], change],
+    ],
+    "Multiply the first rate by the elapsed time. Add this change to the initial volume. Use the result as the starting volume for the second interval.",
+  );
+};
+
 // ---------- 941 and 942: transformations ----------
 
 /** g(x) = a f(bx + c) + d */
@@ -1191,13 +1220,8 @@ export const b14: SkillQuestions[] = [
   },
   {
     id: "math.us-hs.skill.compute-and-interpret-average-rate-of-change",
-    make: rotate(
-      averageRate(quadraticRule),
-      averageRate(sequenceRule),
-      averageRate(linearRule),
-      averageRate(quotientRule),
-      averageRate(cubicRule),
-    ),
+    make: (form) =>
+      form % 3 === 1 ? consecutiveRates(Math.floor(form / 3)) : ratesFromRules(form),
   },
   {
     id: "math.us-hs.skill.apply-function-transformations-to-polynomial-functions",

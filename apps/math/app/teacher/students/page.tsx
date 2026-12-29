@@ -654,6 +654,17 @@ export default async function StudentsPage({ searchParams }: PageProps) {
   }
 
   const showDetail = detail?.status === "success";
+  if (showDetail && detail?.usedUp?.some((item) => item.exampleForm !== undefined)) {
+    const { publicQuestion } = await import("@/lib/practice/skill-questions");
+    detail = {
+      ...detail,
+      usedUp: detail.usedUp.map((item) =>
+        item.exampleForm === undefined
+          ? item
+          : { ...item, example: publicQuestion(item.skillId, item.exampleForm) },
+      ),
+    };
+  }
   const reviewStudent = showDetail ? detail?.student : undefined;
   const reviewTarget =
     reviewStudent &&

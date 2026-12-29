@@ -1359,6 +1359,8 @@ export default defineSchema({
     // For a teacher question, "version" is 0 and "form" counts these questions for the skill.
     form: v.number(),
     version: v.number(),
+    // Earlier paper results do not identify a specific question type.
+    paperTask: v.optional(v.union(v.literal("first"), v.literal("second"))),
     // No answers: the student selected "I do not know this yet".
     answers: v.array(v.string()),
     correct: v.array(v.boolean()),

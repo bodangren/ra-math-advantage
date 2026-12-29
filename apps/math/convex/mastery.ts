@@ -29,6 +29,7 @@ import {
   type Result,
 } from "../lib/mastery/state";
 import { formsOf, guessChance, isInLessons } from "../lib/mastery/questions";
+import { secondDailyTask } from "../lib/mastery/ap-question-types";
 import { transferSkills } from "../lib/precalc/practice/transfer-questions";
 import { schoolDayStart } from "../lib/srs/school-day";
 import { courseLessons } from "./lib/courses";
@@ -36,7 +37,7 @@ import { studentStartUnit } from "./lib/class_start";
 import { activeLessonAssignments } from "./teacher/content_authoring";
 
 /** Increase this number when a change gives a form another question or another key. */
-export const VERSION = 4;
+export const VERSION = 5;
 
 /** Some older forms asked only for the final answer. Keep the attempt, but do not infer the method. */
 function showsRequiredWork(id: string, form: number, parts: number, version: number) {
@@ -158,7 +159,7 @@ async function studentHistory(ctx: QueryCtx, studentId: Id<"profiles">) {
   );
   const used = new Set<string>();
   const results: Result[] = [];
-  for (const { skillId, version, form, correct, submittedAt } of answers) {
+  for (const { skillId, version, form, paperTask, correct, submittedAt } of answers) {
     const id = currentSkillId(skillId);
     // A generator update does not make the same seed a fresh question. Paper uses a separate count.
     if (version !== 0) {
@@ -170,6 +171,8 @@ async function studentHistory(ctx: QueryCtx, studentId: Id<"profiles">) {
     results.push({
       skillId: id,
       question: version === 0 ? `paper.${form}` : `daily.${form}`,
+      version,
+      ...(paperTask && { paperTask }),
       correct: correct.every(Boolean),
       at: submittedAt,
     });
@@ -177,9 +180,15 @@ async function studentHistory(ctx: QueryCtx, studentId: Id<"profiles">) {
   for (const row of attempts) results.push(...practiceSetResult(row));
   for (const row of firstWork) results.push(...lessonResults(names.get(row.activityId), row));
   for (const row of checks) results.push(...checkResults(row.stableActivityId, row));
-  const newForm = (id: string) => {
+  const newForm = (id: string, reports: ReturnType<typeof reportsFor>) => {
+    const task = taskFor(reports, id);
     for (let form = 0; form < formsOf(id); form++)
-      if (!isInLessons(id, form) && !used.has(`${currentSkillId(id)} ${form}`)) return form;
+      if (
+        !isInLessons(id, form) &&
+        !used.has(`${currentSkillId(id)} ${form}`) &&
+        (!task || secondDailyTask(task.code, form, VERSION) === task.second)
+      )
+        return form;
   };
   return { results, newForm };
 }
@@ -262,10 +271,11 @@ export async function nextFor(
       (n, list) => n + Math.max(0, RESULTS_FOR_EACH_SKILL - list.length),
       0,
     );
-    const left = Math.max(missing, o.needed - o.results);
+    const left = o.otherTypeNeeded ?? Math.max(missing, o.needed - o.results);
     for (const [i, id] of o.skillIds.entries()) {
       // Required answers on the remaining skills will fill the objective minimum.
       const isComplete =
+        !o.otherTypeNeeded &&
         (o.state === "not enough evidence" || o.state === "not measured") &&
         o.results + missing >= o.needed &&
         own[i].length >= RESULTS_FOR_EACH_SKILL &&
@@ -281,7 +291,7 @@ export async function nextFor(
     needed,
     prerequisitesOf,
     proven: (id) => hasProvenObjective(id, courseKey, objectives, results, now),
-    hasNew: (id) => newForm(id) !== undefined,
+    hasNew: (id) => newForm(id, objectives) !== undefined,
     // A reported objective can have skills of a lesson that is not assigned now.
     canReview: (id) => measured.has(id) || isTaughtBy(courseKey, lessons, id),
     unfinished: objectives
@@ -293,9 +303,13 @@ export async function nextFor(
   });
   return {
     today: today.length,
-    next: next && { ...next, form: newForm(next.skillId)! },
+    next: next && { ...next, form: newForm(next.skillId, objectives)! },
     usedUp: usedUp(objectives, targets, results, newForm),
   };
+}
+
+function taskFor(reports: ReturnType<typeof reportsFor>, id: string) {
+  return reports.find((o) => o.nextTask && o.skillIds.includes(id))?.nextTask;
 }
 
 /** The skills that need more evidence or a review, but have no new question. The teacher must help. */
@@ -303,7 +317,7 @@ function usedUp(
   objectives: ReturnType<typeof reportsFor>,
   targets: readonly string[],
   results: readonly Result[],
-  newForm: (id: string) => number | undefined,
+  newForm: (id: string, reports: ReturnType<typeof reportsFor>) => number | undefined,
 ) {
   const answered = Map.groupBy(results, (result) => result.skillId);
   const waiting = new Set([
@@ -311,13 +325,13 @@ function usedUp(
       .filter(({ state, skillIds }) =>
         // One more answer on another day masters the objective. Any of its skills can supply it.
         state === "proficient"
-          ? skillIds.every((id) => newForm(id) === undefined)
+          ? skillIds.every((id) => newForm(id, objectives) === undefined)
           : state !== "mastered",
       )
       .flatMap((o) => o.skillIds),
     ...targets.filter((id) => skillState(answered.get(id) ?? []) !== "met"),
   ]);
-  return [...waiting].filter((id) => newForm(id) === undefined);
+  return [...waiting].filter((id) => newForm(id, objectives) === undefined);
 }
 
 export const scope = { studentId: v.id("profiles"), courseKey: v.string(), now: v.number() };
@@ -349,6 +363,7 @@ function reportsFor(
         skillIds.flatMap((id) => answered.get(id) ?? []),
         guessFloor(skillIds),
         now,
+        courseKey === "precalc" ? name.split(" ")[0] : undefined,
       );
       return { name, lessons: taught, skillIds, ...report };
     })
@@ -387,31 +402,34 @@ function publicReports(
 ) {
   const bySkill = Map.groupBy(freshResults(history), (result) => result.skillId);
   const proven = (id: string) => hasProvenObjective(id, course, reports, history, now);
-  return reports.map(({ name, lessons, state, results, needed, lastAt, skillIds }) => ({
-    name,
-    lessons,
-    state,
-    results,
-    needed,
-    provisionalLinks,
-    skills: skillIds.map((id) => {
-      const answers = bySkill.get(id) ?? [];
-      const last = answers.at(-1);
-      const steps = Map.groupBy(prerequisitesOf(id), (item) => item.group ?? item.id);
-      return {
-        title: getSkill(id)!.title,
-        results: answers.length,
-        ...(last && { lastCorrect: last.correct }),
-        prerequisites: [...steps.values()].map((methods) =>
-          methods.map(({ id: source }) => ({
-            title: getSkill(source)!.title,
-            state: skillState(bySkill.get(source) ?? [], proven),
-          })),
-        ),
-      };
+  return reports.map(
+    ({ name, lessons, state, results, needed, lastAt, skillIds, otherTypeNeeded }) => ({
+      name,
+      lessons,
+      state,
+      results,
+      needed,
+      ...(otherTypeNeeded && { otherTypeNeeded }),
+      provisionalLinks,
+      skills: skillIds.map((id) => {
+        const answers = bySkill.get(id) ?? [];
+        const last = answers.at(-1);
+        const steps = Map.groupBy(prerequisitesOf(id), (item) => item.group ?? item.id);
+        return {
+          title: getSkill(id)!.title,
+          results: answers.length,
+          ...(last && { lastCorrect: last.correct }),
+          prerequisites: [...steps.values()].map((methods) =>
+            methods.map(({ id: source }) => ({
+              title: getSkill(source)!.title,
+              state: skillState(bySkill.get(source) ?? [], proven),
+            })),
+          ),
+        };
+      }),
+      ...(lastAt && { lastAt }),
     }),
-    ...(lastAt && { lastAt }),
-  }));
+  );
 }
 
 /** The state of each objective of the class. Student, parent and teacher pages all use it. */
@@ -469,7 +487,7 @@ export async function masteryReport(
     lastAt: last?.submittedAt ?? null,
     reviews: dueReviews({
       results,
-      hasNew: (id) => newForm(id) !== undefined,
+      hasNew: (id) => newForm(id, reports) !== undefined,
       canReview,
       now,
     }).length,
@@ -478,11 +496,27 @@ export async function masteryReport(
       .filter(([id, own]) => isDifficult(own) || empty.has(id))
       .map(([id]) => getSkill(id)!.title + (empty.has(id) ? " (no new questions)" : "")),
     // The teacher can record the result of a question on paper for these skills.
-    usedUp: [...empty].map((id) => ({
-      skillId: id,
-      title: getSkill(id)!.title,
-      recorded: paperResults(results, id),
-    })),
+    usedUp: [...empty].map((id) => {
+      const skill = {
+        skillId: id,
+        title: getSkill(id)!.title,
+        recorded: paperResults(results, id),
+      };
+      const task = taskFor(reports, id);
+      const exampleForm =
+        task &&
+        Array.from({ length: formsOf(id) }, (_, i) => i).find(
+          (form) =>
+            !isInLessons(id, form) && secondDailyTask(task.code, form, VERSION) === task.second,
+        );
+      return {
+        ...skill,
+        ...(task && {
+          paperTask: task.second ? ("second" as const) : ("first" as const),
+          exampleForm,
+        }),
+      };
+    }),
   };
   // The class view groups students by objective state. Only individual reports need skill details.
   const objectives =

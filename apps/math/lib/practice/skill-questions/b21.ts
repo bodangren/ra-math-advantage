@@ -1948,17 +1948,18 @@ const apply = (m: Matrix, [x, y]: Pair): Pair => {
 const applyTransformations = rotate(
   (i) => {
     const A = at(INVERTIBLE, i + 3);
-    const [u, w] = [at(CENTERS, i), at(CENTERS, i + 5)];
-    const [U, W] = [apply(A, u), apply(A, w)];
+    const [[a, b], [c, d]] = A;
+    const [x, y] = at(CENTERS, i);
+    const u: Pair = [-x, y];
+    const U = apply(A, u);
     return q(
-      `A linear transformation T multiplies each input column by the matrix with ${rows(A)}. Find the images of the vectors ${vector(...u)} and ${vector(...w)}.`,
+      `A linear transformation T sends ⟨1, 0⟩ to ${vector(a, c)} and ⟨0, 1⟩ to ${vector(b, d)}. Write the matrix of T. Then use it to find the image of ${vector(...u)}. ${ENTRY}`,
       [
+        ...entries("the matrix of T", A),
         [`First component of T${vector(...u)}`, U[0]],
         [`Second component of T${vector(...u)}`, U[1]],
-        [`First component of T${vector(...w)}`, W[0]],
-        [`Second component of T${vector(...w)}`, W[1]],
       ],
-      "Use each row of the matrix for one output component. Multiply the entries of the row by the input components and add.",
+      "Use the image of ⟨1, 0⟩ as the first column and the image of ⟨0, 1⟩ as the second. Multiply each row by the input column.",
     );
   },
   (i) => {
