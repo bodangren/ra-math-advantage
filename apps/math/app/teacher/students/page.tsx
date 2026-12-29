@@ -7,7 +7,8 @@ import { coursePath } from "@/lib/courses/paths";
 import type { CourseEntry } from "@/lib/courses/registry";
 import { PaperResults } from "@/components/teacher/PaperResults";
 import type { StudentPractice } from "@/components/teacher/ClassPractice";
-import { ObjectiveStates, type ObjectiveRow } from "@/components/courses/ObjectiveStates";
+import { labels, ObjectiveStates, type ObjectiveRow } from "@/components/courses/ObjectiveStates";
+import { strand } from "@/lib/courses/ccss";
 import { links } from "@/curriculum/prerequisite-practice.json";
 import {
   publicFields,
@@ -272,6 +273,14 @@ function StudentDetailView({
   const { student, units } = detail;
   const snapshot = row ?? detail.snapshot;
   const { courseKey, unitLabel } = course;
+  const byStandard = Map.groupBy(
+    (detail.objectives ?? []).flatMap((objective) => {
+      const codes = objective.lessons.flatMap((lesson) => detail.lessonStandards?.[lesson] ?? []);
+      return [...new Set(codes)].map((code) => ({ code, objective }));
+    }),
+    ({ code }) => code,
+  );
+  const byStrand = Map.groupBy([...byStandard.keys()].sort(), strand);
   const checks = (detail.prerequisites ?? []).flatMap((attempt) => {
     const link = links.find((item) => item.from + ">" + item.to === attempt.pair);
     const lesson = prerequisiteLessons.find(
@@ -482,14 +491,44 @@ function StudentDetailView({
         </details>
       )}
       {detail.objectives && (
-        <section aria-label="Objectives" className="card-workbook p-5 space-y-2">
+        <section id="objectives" aria-label="Objectives" className="card-workbook p-5 space-y-2">
           <h2 className="text-lg font-semibold">Objectives</h2>
           {detail.lessonStandards && (
             <>
               <p>
-                Open Skills to see the Common Core standards for each lesson. Review each standard
-                separately before you record mastery.
+                Open Skills to see the Common Core standards for each lesson. Each result applies to
+                an objective. Review each standard separately before you record mastery.
               </p>
+              {byStrand.size > 0 && (
+                <details className="space-y-3 rounded-xl border px-3">
+                  <summary className="min-h-11 cursor-pointer py-3 font-medium">
+                    Objectives by strand and standard
+                  </summary>
+                  {Array.from(byStrand, ([name, codes]) => (
+                    <section key={name} aria-label={name} className="space-y-2 pb-3">
+                      <h3 className="font-semibold">{name}</h3>
+                      {codes.map((code) => (
+                        <div key={code}>
+                          <h4 className="font-medium">{code}</h4>
+                          <ul className="divide-y text-sm">
+                            {byStandard.get(code)?.map(({ objective }) => (
+                              <li
+                                key={objective.name}
+                                className="flex flex-wrap justify-between gap-x-4 py-1"
+                              >
+                                <span className="min-w-0 flex-1 basis-64">{objective.name}</span>
+                                <span className="basis-56 font-medium">
+                                  {labels[objective.state]}
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </section>
+                  ))}
+                </details>
+              )}
               <Link
                 className="inline-flex min-h-11 items-center font-medium underline"
                 href={rosterHref(

@@ -120,7 +120,16 @@ export function StudentCompetencyDetailGrid({
         </>
       ) : (
         <p>
-          No results yet.{" "}
+          No separate standard results yet.{" "}
+          <Link
+            className="mr-3 inline-flex min-h-11 items-center underline"
+            href={rosterHref(
+              `/teacher/students?id=${encodeURIComponent(detail.studentId)}#objectives`,
+              filter,
+            )}
+          >
+            Objectives
+          </Link>
           <Link className="underline" href={rosterHref("/teacher/gradebook", filter)}>
             Lesson progress
           </Link>
@@ -198,6 +207,7 @@ function IndependentWork({
     ).size;
   const evidence = visible
     .flatMap((entry) => {
+      if (entry.changedSkill) return [];
       const fields = [
         new Date(entry.at).toISOString(),
         entry.lesson,
@@ -246,9 +256,9 @@ function IndependentWork({
         <details className="text-sm text-muted-foreground">
           <summary className="cursor-pointer">How to read the practice record</summary>
           <p>
-            This page shows linked tasks from up to 40 submissions, newest first. The (+) mark
-            identifies additional mathematics. Older records may lack information about help. Check
-            written explanations separately.
+            This page shows tasks from up to 40 submissions, newest first. The (+) mark identifies
+            additional mathematics. Older records may lack information about help. Check written
+            explanations separately.
           </p>
           <p>
             A direct link identifies the standard for the skill. A component link covers part of a
@@ -389,6 +399,15 @@ function IndependentWork({
                   </p>
                 )}
                 <p className="font-medium">{entry.skill}</p>
+                {!entry.standards.length ? (
+                  <p className="text-sm">
+                    No current standard link. Review this exercise separately.
+                  </p>
+                ) : entry.changedSkill ? (
+                  <p className="text-sm">
+                    The earlier report uses a different skill. The export omits this exercise.
+                  </p>
+                ) : null}
                 {entry.standards.filter(matches).map(({ code, scope, plus }) => (
                   <p key={code} className="text-sm">
                     {strand(code)} · {code}

@@ -148,6 +148,10 @@ it.each(["im1", "im2", "precalc"])(
     roster.unmount();
     query.mockResolvedValueOnce({ ...student, username: "lee", competencies: [] });
     render(await TeacherStudentCompetencyPage({ params, searchParams }));
+    expect(screen.getByRole("link", { name: "Objectives" })).toHaveAttribute(
+      "href",
+      "/teacher/students?id=learner&q=Lee&course=" + course + "#objectives",
+    );
     expect(screen.getByRole("link", { name: "Lesson progress" })).toHaveAttribute(
       "href",
       "/teacher/gradebook" + suffix,
@@ -186,6 +190,10 @@ it("preserves the authorized scope through a cursor retry and both history links
   });
   expect(screen.getByRole("heading", { level: 1, name: "Lee Smith" })).toBeVisible();
   expect(screen.getByText("@lee")).toBeVisible();
+  expect(screen.getByRole("link", { name: "Objectives" })).toHaveAttribute(
+    "href",
+    "/teacher/students?id=learner&classId=g&q=Lee+Smith#objectives",
+  );
   const path = "/teacher/im3/students/learner/competency";
   for (const [name, href] of [
     ["Class mastery", "/teacher/im3/competency?"],
@@ -308,7 +316,7 @@ it("offers all 41 standard checks without a prior score or any teacher answers",
     competencies: [],
   });
   render(await page("private+cursor"));
-  expect(screen.getByText("No results yet.")).toBeVisible();
+  expect(screen.getByText("No separate standard results yet.")).toBeVisible();
   expect(screen.getByRole("link", { name: "Most recent work" })).toBeVisible();
   fireEvent.click(screen.getByText("Check a standard"));
   const select = screen.getByLabelText("Common Core standard");
@@ -333,6 +341,36 @@ it("offers all 41 standard checks without a prior score or any teacher answers",
     expect(document.body.innerHTML).not.toContain(item.entry.solution);
     expect(screen.queryByLabelText("Common Core evidence text")).toBeNull();
   }
+});
+
+it("shows a corrected IM3 skill but keeps it out of the earlier report export", async () => {
+  const entry = {
+    lesson: "6.1",
+    example: 3,
+    attempt: 1,
+    at: Date.UTC(2026, 11, 18),
+    score: 3,
+    maxScore: 3,
+    skill: "Evaluate logarithmic expressions",
+    standards: [{ code: "F-BF.B.5", scope: "component", plus: true }],
+  };
+  query.mockResolvedValueOnce({
+    ...student,
+    username: "learner",
+    competencies: [],
+    history: [
+      { ...entry, changedSkill: true },
+      { ...entry, lesson: "6.3", example: 2, skill: "Solve logarithmic equations" },
+      { ...entry, lesson: "7.4", example: 2, skill: "Independent practice", standards: [] },
+    ],
+  });
+  render(await page("first"));
+  expect(screen.getByText("Evaluate logarithmic expressions")).toBeVisible();
+  expect(screen.getByText(/The earlier report uses a different skill/)).toBeVisible();
+  expect(screen.getByText(/No current standard link/)).toBeVisible();
+  const exported = screen.getByLabelText<HTMLTextAreaElement>("Common Core evidence text").value;
+  expect(exported.split("\n")).toHaveLength(1);
+  expect(exported).toContain("\t6.3\t2\t");
 });
 
 it("offers exact matches for linked assignment standards and preserves out-of-course evidence", async () => {
@@ -363,7 +401,7 @@ it("offers exact matches for linked assignment standards and preserves out-of-co
   });
   render(await page("first"));
   const select = screen.getByLabelText("Common Core standard");
-  expect(links).toHaveLength(66);
+  expect(links).toHaveLength(74);
   let matched = 0;
   let earlier = 0;
   for (const { code } of links) {
@@ -399,8 +437,8 @@ it("offers exact matches for linked assignment standards and preserves out-of-co
       .value.split("\n");
     expect(rows.map((row) => row.split("\t")[6])).toEqual([code]);
   }
-  expect(matched).toBe(29);
-  expect(earlier).toBe(21);
+  expect(matched).toBe(31);
+  expect(earlier).toBe(26);
 });
 
 it.each(["im1", "im2", "neither"])(

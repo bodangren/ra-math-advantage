@@ -3,8 +3,9 @@ import {
   gradeLesson11Practice,
   publicLesson11Practice,
 } from "@/lib/activities/lesson-1-1-practice";
+import exerciseSkills from "@/curriculum/im3/exercise-skills.json";
+import { currentSkillId, getSkill } from "@/lib/mastery/graph";
 import credit from "@/curriculum/im3/skill-graph/im3-independent-practice-credit.json";
-import titles from "@/curriculum/im3/skill-graph/prerelease-skill-titles.json";
 import { describe, it, expect, vi } from "vitest";
 import type { Id } from "@/convex/_generated/dataModel";
 import type { QueryCtx } from "@/convex/_generated/server";
@@ -2286,7 +2287,7 @@ describe("dated Independent evidence for the student standards report", () => {
         score: 7,
         maxScore: 7,
         at: 2000,
-        skill: titles[skill as keyof typeof titles],
+        skill: getSkill(skill)!.title,
       },
       {
         lesson: "1.5",
@@ -2467,7 +2468,9 @@ describe("dated Independent evidence for the student standards report", () => {
     const withReview: string[] = [];
     const questions = new Set<string>();
     const problems = new Set<string>();
+    const current: Record<string, string | null> = { ...credit.assigned, ...exerciseSkills };
     for (const [key, skillId] of Object.entries(credit.assigned)) {
+      const skill = getSkill(current[key] ?? "");
       const [lesson, example] = key.split("-");
       const stable = "math.im3.lesson." + lesson + ".example-" + example + ".independent";
       const practice = authoredPractice(lesson, Number(example), "independent")!;
@@ -2502,10 +2505,30 @@ describe("dated Independent evidence for the student standards report", () => {
           example: Number(example),
           score,
           maxScore: parts.length,
-          standards: credit.standards[skillId as keyof typeof credit.standards],
+          skill: skill?.title ?? "Independent practice",
+          standards: skill
+            ? credit.standards[
+                (currentSkillId(skillId) === skill.id
+                  ? skillId
+                  : skill.id) as keyof typeof credit.standards
+              ]
+            : [],
         },
       ]);
       const entry = report!.history[0];
+      if (key === "6.3-5" || key === "6.3-9") {
+        expect(entry.skill).toMatch(/change of base/i);
+        expect(entry.standards).toEqual([{ code: "F-BF.B.5", scope: "component", plus: true }]);
+      }
+      if (key === "6.3-6") {
+        expect(entry.skill).toMatch(/graph intersection/i);
+        expect(entry.standards).toContainEqual({ code: "A-REI.D.11", scope: "component" });
+      }
+      if (key === "6.1-3") {
+        expect(entry).toHaveProperty("changedSkill", true);
+        expect(entry.skill).toContain("Evaluate logarithmic expressions");
+        expect(entry.standards).toEqual([{ code: "F-BF.B.5", scope: "component", plus: true }]);
+      }
       if (key === "8.4-2") expect(entry.writtenReview?.teacherCheck?.code).toBe("8f");
       if (key === "4.1-4") expect(entry.writtenReview?.teacherCheck).toBeUndefined();
       if (entry.review) {
@@ -2605,9 +2628,12 @@ describe("dated Independent evidence for the student standards report", () => {
     );
   });
   it("has a Common Core scope for every assigned skill and excludes withdrawals", () => {
-    expect(Object.keys(credit.standards).sort()).toEqual(
-      [...new Set(Object.values(credit.assigned))].sort(),
-    );
+    // Keep the original keys for saved editions and cover each reassigned skill.
+    const ids = new Set(Object.values(credit.assigned));
+    for (const [key, id] of Object.entries(exerciseSkills)) {
+      if (id && Object.hasOwn(credit.assigned, key)) ids.add(id);
+    }
+    expect(Object.keys(credit.standards).sort()).toEqual([...ids].sort());
     for (const links of Object.values(credit.standards)) {
       expect(links.length).toBeGreaterThan(0);
       for (const link of links) expect(["direct", "component"]).toContain(link.scope);

@@ -95,13 +95,29 @@ it("uses the reviewed shared standards for automatically mapped skills and retai
     if (!expected) continue;
     checked.add(ref.location);
     const normalized = targets(id).map((x) => x.replace(/^math\.standard\.ccss\.(hs)?/, ""));
+    // Two current exercises have a different scope from the earlier lesson projection.
+    if (id.startsWith("math.im3.skill.5.3.analyze-expressions")) {
+      expect(normalized.sort()).toEqual(["f-if-c-7e", "f-le-b-5"]);
+      // These questions only simplify powers of e.
+      expect(expected).toEqual([{ code: "8.EE.A.1", scope: "direct" }]);
+      continue;
+    }
+    if (id.startsWith("math.im3.skill.8.4.classify")) {
+      expect(normalized).toEqual(["s-md-a-1"]);
+      // The student must also compute the expected value.
+      expect(expected).toEqual([
+        { code: "S-MD.A.1", scope: "direct", plus: true },
+        { code: "S-MD.A.2", scope: "direct", plus: true },
+      ]);
+      continue;
+    }
     expect(normalized.sort(), id).toEqual(
       expected.map((v) => v.code.toLowerCase().replaceAll(".", "-")).sort(),
     );
     components += expected.filter((v) => v.scope === "component").length;
   }
-  expect(checked.size).toBe(77);
-  expect(components).toBe(71);
+  expect(checked.size).toBe(81);
+  expect(components).toBe(72);
 });
 it("separates complex arithmetic, polynomial graphing, random variables and expected value", () => {
   const codes = (key: string) =>
