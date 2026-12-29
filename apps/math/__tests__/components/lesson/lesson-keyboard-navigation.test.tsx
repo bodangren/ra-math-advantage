@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, within, fireEvent } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import userEvent from "@testing-library/user-event";
 import { LessonRenderer, type LessonRendererProps } from "@/components/lesson/LessonRenderer";
 import { completePhaseRequest, skipPhaseRequest } from "@/lib/phase-completion/client";
@@ -297,6 +298,62 @@ describe("Lesson progress after a save", () => {
     within(screen.getByRole("navigation", { name: "Lesson outline" })).getByRole("button", {
       name: new RegExp("Phase " + n + ":"),
     });
+
+  it("shows saved progress on reload and enables the outline only after hydration", () => {
+    const lesson = (
+      <LessonRenderer
+        {...defaultProps}
+        phases={[
+          { ...locked[0], status: "completed", completed: true },
+          { ...locked[1], status: "current" },
+          locked[2],
+        ]}
+      />
+    );
+    const container = document.createElement("div");
+    container.innerHTML = renderToString(lesson);
+    const view = within(container);
+    const toggle = view.getByRole("button", { name: "Toggle phases navigation" });
+    const [first, current, lockedPhase] = within(
+      view.getByRole("navigation", { name: "Lesson outline" }),
+    ).getAllByRole("button");
+    expect(view.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "33");
+    expect(first).toHaveAttribute("data-completed", "true");
+    expect(current).toHaveAttribute("aria-current", "step");
+    expect(first).toBeDisabled();
+    expect(current).toBeDisabled();
+    expect(toggle).toBeDisabled();
+
+    render(lesson, { container, hydrate: true });
+    expect(toggle).toBeEnabled();
+    expect(first).toBeEnabled();
+    expect(current).toBeEnabled();
+    expect(lockedPhase).toBeDisabled();
+    fireEvent.click(first);
+    expect(view.getByTestId("phase-complete-status")).toHaveAttribute("data-status", "completed");
+  });
+
+  it("enables review navigation and the lesson summary only after hydration", () => {
+    const lesson = (
+      <LessonRenderer
+        {...defaultProps}
+        reviewPhaseId="p2"
+        phases={[
+          { ...locked[0], status: "completed", completed: true },
+          { ...locked[1], phaseType: "independent_practice", status: "completed", completed: true },
+          { ...locked[2], status: "completed", completed: true },
+        ]}
+      />
+    );
+    const container = document.createElement("div");
+    container.innerHTML = renderToString(lesson);
+    const review = within(container).getByRole("navigation", { name: "Review phases" });
+    const controls = within(review).getAllByRole("button");
+    expect(controls).toHaveLength(3);
+    for (const button of controls) expect(button).toBeDisabled();
+    render(lesson, { container, hydrate: true });
+    for (const button of controls) expect(button).toBeEnabled();
+  });
 
   it.each(["Mark Complete", "Skip"])(
     "keeps the next phase accessible after %s without a reload",
