@@ -1,5 +1,5 @@
 import { coursePath } from "@/lib/courses/paths";
-import { CurriculumReviewDownload } from "@/components/teacher/CurriculumReviewDownload";
+import { StandardsAndMap } from "@/components/teacher/CurriculumReviewDownload";
 import {
   TeacherRosterFilter,
   rosterHref,
@@ -239,20 +239,7 @@ export default async function TeacherDashboardPage({
         </Link>
       )}
 
-      <details className="rounded-xl border border-border px-4">
-        <summary className="cursor-pointer py-3 font-medium">Standards and MAP Growth</summary>
-        <div className="space-y-2 pb-3 text-sm">
-          <p>
-            Open the file in a browser. Use Student progress to review mastery by standard and
-            strand. Use Score comparison to match dated decisions with Integrated Math 1, 2 or 3
-            test results.
-          </p>
-          <p>
-            Use anonymous student codes. The file does not import your class records automatically.
-          </p>
-          <CurriculumReviewDownload />
-        </div>
-      </details>
+      <StandardsAndMap />
 
       {/* Student table */}
       <div className="rounded-xl border border-border overflow-hidden">

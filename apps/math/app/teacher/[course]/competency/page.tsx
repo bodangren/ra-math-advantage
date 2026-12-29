@@ -9,6 +9,7 @@ import {
   type RosterFilter,
 } from "@/components/teacher/TeacherRosterFilter";
 import { ClassObjectives } from "@/components/teacher/ClassObjectives";
+import { StandardsAndMap } from "@/components/teacher/CurriculumReviewDownload";
 import { ClassPractice } from "@/components/teacher/ClassPractice";
 import { loadObjectives, loadPractice } from "@/lib/mastery/load";
 import CompetencyHeatmapClient from "./CompetencyHeatmapClient";
@@ -43,6 +44,7 @@ export default async function TeacherCompetencyPage({
   return (
     <CompetencyHeatmapClient courseKey={courseKey} heatmapData={heatmapData} filter={filter}>
       <ClassPractice students={reports} filter={filter} />
+      <StandardsAndMap />
       <h2 className="text-xl font-semibold">Objectives</h2>
       <ClassObjectives students={reports} filter={filter} />
     </CompetencyHeatmapClient>
