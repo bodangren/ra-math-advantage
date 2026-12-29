@@ -2,6 +2,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { getTeacherClassProficiencyHandler } from "@/convex/objectiveProficiency";
 import { resolveDailyPracticeQueueResult } from "@/convex/queue/queue";
+import { getSkill } from "@/lib/mastery/graph";
+import { isInLessons } from "@/lib/mastery/questions";
 import { at, world, type Course, type Student } from "./world";
 
 // The full seed is slow under load.
@@ -34,6 +36,52 @@ async function views(w: World, courseKey: Course, name: Student) {
 }
 
 type Objective = { lessons: string[]; state: string; results: number };
+
+it("shows the missing midpoint skill to the student, teacher and parent in IM2 Lesson 4.3", async () => {
+  at(0);
+  const w = await world();
+  await w.lesson("im2", "4.3");
+  const scope = { studentId: w.students.Ana, courseKey: "im2" };
+  const distance = "math.us-hs.skill.graph-a-rectangular-solid-and-find-the-distance-between-two";
+  const midpoint = "math.us-hs.skill.find-the-midpoint-of-a-segment-in-three-dimensional-space-an";
+  // Twelve earlier distance answers. The student has never plotted a midpoint.
+  for (let form = 0, n = 0; n < 12; form++) {
+    if (isInLessons(distance, form)) continue;
+    at(Math.floor(n / 4), n++);
+    await w.ctx.db.insert("skill_answers", {
+      ...scope,
+      skillId: distance,
+      form,
+      reason: "class",
+      version: 2,
+      correct: [true],
+      answers: ["12"],
+      submittedAt: Date.now(),
+    });
+  }
+  const now = Date.now();
+  const student = await w.run("mastery:getObjectives", { ...scope, now });
+  const teacher = await w.run("teacher:getTeacherStudentDetail", {
+    ...scope,
+    userId: w.teacher,
+    classId: w.classes.im2,
+    now,
+  });
+  const parent = await w.run("parent/visualization:projectParentVisualizationQuery", {
+    studentId: scope.studentId,
+    parentProfileId: w.parent,
+  });
+  expect(teacher.objectives).toEqual(student);
+  expect(parent.find((row: { courseKey: string }) => row.courseKey === "im2").objectives).toEqual(
+    student,
+  );
+  const objective = student.find((row: Objective) => row.lessons.includes("4.3"));
+  expect(objective).toMatchObject({ state: "not enough evidence", results: 12 });
+  expect(objective.skills).toEqual([
+    { title: getSkill(midpoint)!.title, results: 0 },
+    { title: getSkill(distance)!.title, results: 12, lastCorrect: true },
+  ]);
+});
 const stateOf = (rows: Objective[], lesson: string) =>
   rows
     .filter(({ lessons }) => lessons.includes(lesson))
