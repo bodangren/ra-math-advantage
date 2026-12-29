@@ -5,14 +5,14 @@ import { requireCourse, type CourseParams } from "@/lib/courses/access";
 import { readPracticeIndex } from "@/components/precalc/read";
 import { topicExamples } from "@/components/precalc/student/WorkedExampleLinks";
 
-function PracticeLinks({ topic }: { topic: string }) {
+function PracticeLinks({ topic, completed }: { topic: string; completed: boolean }) {
   const examples = topicExamples(topic);
   if (!examples.length) return null;
   const lesson = "/student/precalc/lesson/" + topic;
   return (
     <section className="space-y-2">
       <h3 className="font-semibold">Worked examples and practice</h3>
-      {topic === "1.1" && (
+      {!completed && topic === "1.1" && (
         <p>
           <Link href={lesson} className="underline" prefetch={false}>
             Open Topic 1.1
@@ -55,7 +55,7 @@ export default async function PracticeChecks({
   params: CourseParams;
   searchParams: Promise<{ view?: string; form?: string; block?: string }>;
 }) {
-  const { claims, courseKey } = await requireCourse(
+  const { claims, courseKey, completed } = await requireCourse(
     "student",
     params,
     "/student/precalc/assessments",
@@ -76,10 +76,14 @@ export default async function PracticeChecks({
         <Link href="/student/precalc/modeling">Free-response practice</Link>
       </nav>
       <h1 className="text-2xl font-semibold">AP Precalculus skill checks</h1>
-      <p>
-        Select a skill to practice. Open the same check to review your answers or try again. Each
-        first answer is evidence for your objectives.
-      </p>
+      {completed ? (
+        <p>You completed this course. You can review examples and saved answers.</p>
+      ) : (
+        <p>
+          Select a skill to practice. Open the same check to review your answers or try again. Each
+          first answer is evidence for your objectives.
+        </p>
+      )}
       {!topics.length && <p>No lessons are available. Ask your teacher to publish the course.</p>}
       {[1, 2, 3, 4].map((unit) => {
         const lessons = topics.filter((lesson) => lesson.topic.startsWith(unit + "."));
@@ -100,7 +104,7 @@ export default async function PracticeChecks({
                   </Link>
                 </h2>
                 <p>Reflection · {reflection}</p>
-                <PracticeLinks topic={topic} />
+                <PracticeLinks topic={topic} completed={completed} />
                 {!!checks.length && <h3 className="font-semibold">Skill checks</h3>}
                 {checks.map((check) => (
                   <Link

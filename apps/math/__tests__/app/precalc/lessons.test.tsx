@@ -8,6 +8,7 @@ import PracticeChecks from "@/app/student/[course]/assessments/page";
 import * as evidence from "@/convex/precalc/learningEvidence";
 import { getLesson, getTransferPractice, getPracticeIndex } from "@/convex/precalc/course";
 import PrecalcLesson from "@/components/precalc/Lesson";
+import { PRECALCULUS_PHYSICAL_CONTEXT_NODE_ID } from "@/lib/precalc/learning-evidence/precalc-pilot";
 import TransferPage from "@/app/student/[course]/lesson/[lessonSlug]/checks/[row]/page";
 const { query, access } = vi.hoisted(() => ({ query: vi.fn(), access: vi.fn() }));
 vi.mock("@/lib/convex/server", async () => ({
@@ -59,7 +60,10 @@ it("renders the imported topics and opens their independent checks under the AP 
       return Reflect.get(getLesson, "_handler")({ db }, args);
     if (name === "precalc/course:getTransferPractice")
       return Reflect.get(getTransferPractice, "_handler")({ db }, args);
-    if (name === "precalc/student:getDashboardData") return Promise.resolve({});
+    if (name === "precalc/student:getDashboardData")
+      return Promise.resolve({
+        independentMisses: [{ nodeId: PRECALCULUS_PHYSICAL_CONTEXT_NODE_ID }],
+      });
     return Promise.resolve(null);
   });
   const index = renderToStaticMarkup(
@@ -72,6 +76,20 @@ it("renders the imported topics and opens their independent checks under the AP 
   expect(targets).toHaveLength(17 * 3);
   expect(new Set(targets.map(([, , fragment]) => fragment)).size).toBe(17 * 3);
   expect(index).toContain("teacher confirmation");
+  access.mockResolvedValueOnce({
+    claims: { sub: learnerId },
+    courseKey: "precalc",
+    completed: true,
+  });
+  const reviewIndex = renderToStaticMarkup(
+    await PracticeChecks({
+      params: Promise.resolve({ course: "precalc" }),
+      searchParams: Promise.resolve({}),
+    }),
+  );
+  expect(reviewIndex).toContain("You completed this course.");
+  expect(reviewIndex).not.toMatch(/try again|teacher confirmation/i);
+  for (const [href] of targets) expect(reviewIndex).toContain(href);
   let checked = 0;
   const links = new Map<string, string>();
   for (const item of rows.lessons) {
@@ -92,11 +110,29 @@ it("renders the imported topics and opens their independent checks under the AP 
       /<iframe\b|<video\b|<(?:link|img|script)\b[^>]* (?:src|href)="(?:https?:)?\/\/|Open lesson help/i,
     );
     expect(markup).toContain("/student/precalc/assessments");
-    for (const [, topic, fragment] of targets)
-      if (topic === item.unitNumber + "." + item.orderIndex) {
+    const topic = item.unitNumber + "." + item.orderIndex;
+    const examples = targets.filter(([, target]) => target === topic);
+    if (examples.length) {
+      const review = document.createElement("div");
+      review.innerHTML = renderToStaticMarkup(
+        await PrecalcLesson({ learnerId, lessonSlug, completed: true }),
+      );
+      expect(review.textContent).not.toContain("Try a new problem without help.");
+      if (topic === "1.1") expect(review.textContent).toContain("Form B · Practice only");
+      for (const [, , fragment] of examples) {
         checked++;
         expect(markup.includes('id="' + fragment + '"'), fragment).toBe(true);
+        const section = review.querySelector(`[id="${fragment}"]`);
+        expect(section?.textContent?.trim(), fragment).toBeTruthy();
+        const controls = section!.querySelectorAll("button, input, select, textarea");
+        for (const control of controls) expect(control, fragment).toBeDisabled();
       }
+    }
+    if (topic === "1.1") {
+      expect(markup).toContain("Worked example B");
+      expect(markup).not.toContain("This worked example is not available.");
+      expect(markup).not.toContain("precalc-topic-1-1-daily");
+    }
     expect(markup).toContain("/student/precalc/lesson?view=history");
     expect(markup).toContain("/glossary?course=precalc");
     expect(markup).toContain('lang="zh-Hans"');

@@ -15,6 +15,7 @@ const pageMocks = vi.hoisted(() => ({
   worked: null as any,
   state: "needs_acknowledgement" as string | null,
   pilot: [] as any[],
+  savedPractice: null as object | null,
 }));
 
 vi.mock("@/components/precalc/student/TopicPractice", () => ({
@@ -31,7 +32,7 @@ vi.mock("@/lib/convex/server", () => ({
         workedSource: pageMocks.worked,
         deliveryState: pageMocks.state,
         approvedPilot: pageMocks.pilot,
-        savedPractice: null,
+        savedPractice: pageMocks.savedPractice,
       },
     };
   }),
@@ -202,9 +203,13 @@ describe("Topic 1.1 selected Worked projection", () => {
       }),
     ).toBeInTheDocument();
     expect(screen.getAllByText(/Increasing: \[0,3\] and \[7,9\]/).length).toBeGreaterThan(0);
-    expect(
-      screen.getByRole("button", { name: "Mark worked example reviewed" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Mark worked example reviewed" })).toBeEnabled();
+
+    cleanup();
+    const completed = { learnerId: "profiles:student", lessonSlug: "1.1", completed: true };
+    render(await PrecalcLesson(completed));
+    expect(screen.getByTestId("precalc-topic-1-1-daily")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Mark worked example reviewed" })).toBeDisabled();
 
     cleanup();
     pageMocks.worked = null;
@@ -214,7 +219,8 @@ describe("Topic 1.1 selected Worked projection", () => {
           .props.children.props,
       ),
     );
-    expect(screen.getByText("This worked example is not available.")).toBeInTheDocument();
+    expect(screen.getByText(/Worked example B/)).toBeInTheDocument();
+    expect(screen.queryByText("This worked example is not available.")).not.toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Mark worked example reviewed" }),
     ).not.toBeInTheDocument();
@@ -231,6 +237,11 @@ describe("Topic 1.1 selected Worked projection", () => {
     );
     expect(screen.getByText(/wait for your teacher/i)).toBeInTheDocument();
     expect(screen.queryByTestId("precalc-topic-1-1-daily")).not.toBeInTheDocument();
+
+    cleanup();
+    render(await PrecalcLesson(completed));
+    expect(screen.getByText(/Your acknowledgement is saved/)).toBeInTheDocument();
+    expect(screen.queryByText(/Wait for your teacher/)).not.toBeInTheDocument();
 
     cleanup();
     pageMocks.state = "ready_for_practice";
@@ -264,6 +275,33 @@ describe("Topic 1.1 selected Worked projection", () => {
     ).toBeInTheDocument();
 
     cleanup();
+    const savedPractice = {
+      guidedPractice: {
+        mode: "guided_practice",
+        submissionId: "saved",
+        attemptOrdinal: 2,
+        submittedAt: 40,
+        score: 2,
+        maxScore: 3,
+        feedback: "Check the horizontal interval.",
+        deliveryState: "needs_delivery",
+      },
+      independentPractice: null,
+    };
+    pageMocks.savedPractice = savedPractice;
+    render(await PrecalcLesson(completed));
+    expect(screen.getByText(/Check the horizontal interval/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Retry progress update" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Start new attempt" })).toBeDisabled();
+    const independent = screen
+      .getByRole("heading", { name: "Independent Practice: Classify Graph Intervals" })
+      .closest("section")!;
+    const controls = independent.querySelectorAll("button, input, textarea, select");
+    expect(controls.length).toBeGreaterThan(0);
+    for (const control of controls) expect(control).toBeDisabled();
+    pageMocks.savedPractice = null;
+
+    cleanup();
     pageMocks.pilot = pageMocks.pilot.filter((item) => item.mode === "guided_practice");
     render(
       await PrecalcLesson(
@@ -280,6 +318,14 @@ describe("Topic 1.1 selected Worked projection", () => {
 
     cleanup();
     pageMocks.state = null;
+    pageMocks.savedPractice = savedPractice;
+    render(await PrecalcLesson(completed));
+    expect(screen.getByText(/Check the horizontal interval/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Retry progress update" })).toBeDisabled();
+    pageMocks.savedPractice = null;
+    cleanup();
+    const workedPhase = lesson.phases.find((phase: any) => phase.phaseType === "worked_example");
+    workedPhase.sections = [sourceSection];
     render(
       await PrecalcLesson(
         (await LessonPage({ params: Promise.resolve({ course: "precalc", lessonSlug: "1.1" }) }))
