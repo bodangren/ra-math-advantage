@@ -2,6 +2,7 @@
 
 import { outcomeText, stepLeftText } from "@/lib/practice/outcome";
 import { SemiLogGraph, WaveGraph } from "@math-platform/app-shell/components";
+import { PolarPlot } from "@/components/student/PolarPlot";
 import Link from "next/link";
 import { SegmentGraph } from "../course/SegmentGraph";
 import { LessonCheckPanel } from "@math-platform/lesson-renderer/components";
@@ -19,6 +20,7 @@ import { numericAnswer } from "@math-platform/practice-core";
 import { type ReactNode, useState, useEffect, useRef, type FormEvent } from "react";
 import {
   freshStepCheck,
+  polarSamples,
   stepHistoryTitle,
   type TransferResult,
   type TransferTask,
@@ -115,6 +117,21 @@ function ShareSteps({
       )}
       {state === "error" && <p role="alert">The server did not confirm sharing. Try again.</p>}
     </div>
+  );
+}
+
+function PolarGraph({ attempt, radii }: { attempt: number; radii: string[] }) {
+  const { turns, order } = polarSamples((attempt - 1) % 12);
+  return (
+    <PolarPlot
+      chart={{
+        kind: "polar",
+        turns,
+        points: [0, 1, 2, 3].map((h) => [h, 0]),
+        description: "The polar graph uses your four signed radii.",
+      }}
+      answers={order.map((_, h) => radii[order.indexOf(h)] ?? "")}
+    />
   );
 }
 
@@ -232,6 +249,7 @@ export function TransferPractice({
     setPending(null);
   }
   const [result, setResult] = useState<TransferResult | null>(null);
+  const [radii, setRadii] = useState<string[]>([]);
   const [error, setError] = useState<ReactNode>(null);
   const status = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -350,6 +368,12 @@ export function TransferPractice({
             >
               <h3>Attempt {latest.attempt}</h3>
               <Question task={latest.review}>{result ? children : previousGraph}</Question>
+              {task.row === 925 && latest.review.parts[2]?.id === "r1" && (
+                <PolarGraph
+                  attempt={latest.attempt}
+                  radii={latest.review.parts.slice(1, 5).map((p) => p.rawAnswer)}
+                />
+              )}
               {latest.review.parts.map(({ id, label, rawAnswer, isCorrect, explanation }) => {
                 const choices = result && task.parts.find((part) => part.id === id)?.choices;
                 return (
@@ -597,13 +621,25 @@ export function TransferPractice({
             </p>
           )}
           <Question task={task}>{children}</Question>
+          {task.row === 925 && <PolarGraph attempt={task.attempt} radii={radii} />}
           {task.parts.some((p) => !p.choices) && (
             <p>
               Enter exact numbers or fractions. Round only when the question asks you to. Omit
               units.
             </p>
           )}
-          <form className="space-y-5" onSubmit={submit}>
+          <form
+            className="space-y-5"
+            onSubmit={submit}
+            onChange={
+              task.row === 925
+                ? (event) => {
+                    const values = new FormData(event.currentTarget);
+                    setRadii(task.parts.slice(1, 5).map(({ id }) => String(values.get(id) ?? "")));
+                  }
+                : undefined
+            }
+          >
             <fieldset disabled={pending === "submit"} className="min-w-0 space-y-5">
               {task.parts.map(({ id, label, choices }) =>
                 choices ? (

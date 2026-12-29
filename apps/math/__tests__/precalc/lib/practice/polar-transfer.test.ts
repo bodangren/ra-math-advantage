@@ -20,7 +20,7 @@ it.each(seeds)("checks signed plotting, the first pole and the trace for curve %
     k = Number(kk || 1);
   const r = (x: number) => a + b * Math.cos(k * x);
   const t = angle(mark);
-  const [family, radius, ray, pole, quad, count] = task.parts.map((p) => p.answer);
+  const [family, radius, , , , ray, pole, quad, count] = task.parts.map((p) => p.answer);
   expect(family).toEqual(
     a
       ? "Inner-loop limaçon"
@@ -31,6 +31,13 @@ it.each(seeds)("checks signed plotting, the first pole and the trace for curve %
           : "Three-petal rose",
   );
   expect(radius).toBeCloseTo(r(t));
+  const samples = task.parts.slice(2, 5);
+  expect(samples.map((p) => p.id)).toEqual(["r1", "r2", "r3"]);
+  const times = samples.map((p) => angle(p.label.split("θ = ")[1]));
+  expect([t, ...times].sort((a, b) => a - b)).toEqual(
+    [0, 1, 2, 3].map((h) => (h * Math.PI) / (2 * k)),
+  );
+  samples.forEach((sample, i) => expect(sample.answer).toBeCloseTo(r(times[i])));
   expect(angles).toContain(ray);
   expect(angles).toContain(pole);
   expect(Math.abs(r(t)) * Math.cos(angle(String(ray)))).toBeCloseTo(r(t) * Math.cos(t));

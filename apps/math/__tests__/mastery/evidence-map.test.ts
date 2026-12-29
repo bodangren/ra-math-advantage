@@ -61,6 +61,29 @@ describe("the parts of an AP check", () => {
     expect(getSkill(check(935).nodeId)!.objectives[0][0]).toMatch(/^4\.8\.B/);
   });
 
+  it("requires all four signed radii before an AP 3.14 check supplies graph evidence", () => {
+    const id = `${check(925).nodeId}.transfer.v1`;
+    for (let n = 1; n <= 12; n++) {
+      const { parts } = transferTask(925, n);
+      for (const omit of [["r1", "r2", "r3"], ["radius"], ["r1"], ["r2"], ["r3"]]) {
+        const kept = parts.filter(({ id }) => !omit.includes(id));
+        expect(
+          checkResults(id, {
+            attemptOrdinal: n,
+            score: kept.length,
+            maxScore: kept.length,
+            submittedAt: 1,
+            submissionData: { parts: kept.map(({ id }) => ({ partId: id, isCorrect: true })) },
+          }),
+        ).toEqual([]);
+      }
+      expect(attempt(925, n)[0].correct).toBe(true);
+      for (const field of ["radius", "r1", "r2", "r3"]) {
+        expect(attempt(925, n, [field])[0].correct).toBe(false);
+      }
+    }
+  });
+
   it("count for the type of curve that the attempt shows", () => {
     const skillOf = (row: number, n: number) => attempt(row, n)[0].skillId === check(row).nodeId;
     for (let n = 1; n <= 12; n++) {

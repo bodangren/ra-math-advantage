@@ -589,7 +589,7 @@ it("uses each stored wrong answer for the same step on save, replay, reload and 
     expect(rows.learning_evidence).toEqual([]);
     expect(rows.srs_cards).toEqual([]);
   }
-  expect(count).toBe(546);
+  expect(count).toBe(549);
 });
 
 it("preserves the original conjugate question on old attempts and rejects stale new answers", async () => {
@@ -2181,12 +2181,48 @@ it.each([
   },
 );
 
+it("shows the original six polar answers to both readers and requires new graph work", async () => {
+  const { seed, submit, read, rows, run, history } = setup();
+  await seed();
+  const full = attemptAnswers(925, 1, "ray");
+  const old = Object.fromEntries(
+    Object.entries(full).filter(([id]) => !["r1", "r2", "r3"].includes(id)),
+  );
+  expect(await submit(925, 1, old)).toBeNull();
+  const graded = await submit(925, 1, full);
+  expect(graded).toMatchObject({ score: 8, maxScore: 9, missed: ["ray"] });
+  const saved = rows.activity_submissions![0]!;
+  saved.score = 5;
+  saved.maxScore = 6;
+  saved.submissionData.parts.splice(2, 3);
+  saved.submissionData.answers = old;
+  const last = (await read(925)).last;
+  expect(last.review.parts.map((p: { id: string }) => p.id)).toEqual(Object.keys(old));
+  expect(last.review.prompt).toContain("Use a table");
+  expect(last.feedback).toEqual(graded.feedback);
+  expect(await submit(925, 1, old)).toEqual(last);
+  const teacher = await run(getTeacherData, {
+    teacherId: "teacher",
+    view: "review",
+    reviewIds: ["student"],
+  });
+  const review = teacher.students[0].submissions[0].transferReview;
+  expect(review.prompt).toBe(last.review.prompt);
+  expect(review.parts).toHaveLength(6);
+  expect((await history()).invalid).toBe(0);
+  expect(await submit(925, 2, old)).toBeNull();
+  const missed = await submit(925, 2, attemptAnswers(925, 2, "r2"));
+  expect(missed).toMatchObject({ score: 8, maxScore: 9, missed: ["r2"] });
+  expect((await read(925)).last).toEqual(missed);
+  expect((await history()).invalid).toBe(0);
+});
+
 it("keeps progress on the two polar rays separate on save, reload, teacher review and repeats", async () => {
   const { seed, submit, read, rows, history } = setup();
   await seed();
   for (let n = 1; n <= 7; n++) await submit(925, n, attemptAnswers(925, n));
   const miss = await submit(925, 8, attemptAnswers(925, 8, "ray"));
-  expect(miss).toMatchObject({ score: 5, maxScore: 6, missed: ["ray"] });
+  expect(miss).toMatchObject({ score: 8, maxScore: 9, missed: ["ray"] });
   const original = structuredClone(rows.activity_submissions!);
   for (let n = 9; n <= 15; n++) {
     const result = await submit(925, n, attemptAnswers(925, n));
@@ -2238,7 +2274,7 @@ it("keeps earlier shared polar work and counts corrections only for the sign che
   expect(await share(negative)).toBeNull();
   const saved = await share(positive);
   expect(saved.title).toMatch(/positive radius/);
-  expect((await read(925)).last).toMatchObject({ score: 5, sharedSteps: [previous, saved] });
+  expect((await read(925)).last).toMatchObject({ score: 8, sharedSteps: [previous, saved] });
   expect((await history()).page[0].sharedSteps).toEqual([previous, saved]);
   for (let n = 10; n <= 13; n++) {
     const result = await submit(925, n, attemptAnswers(925, n));

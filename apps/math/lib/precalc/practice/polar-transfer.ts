@@ -1,15 +1,19 @@
-import type { TransferQuestion } from "./transfer-question";
+import { polarSamples, type TransferQuestion } from "./transfer-question";
 
 const minus = (n: number) => String(n).replace("-", "−");
 
-export function polarTransfer(row: number, seed: number): TransferQuestion | undefined {
+export function polarTransfer(
+  row: number,
+  seed: number,
+  original = false,
+): TransferQuestion | undefined {
   if (row === 925) {
     const group = Math.floor(seed / 4);
     const kind = seed % 4;
-    const k = [1, 1, 2, 3][kind];
+    const { turns: k, angles, order } = polarSamples(seed);
     const b = (group === 1 ? 1 : -1) * (2 * seed + 4);
     const a = kind === 1 ? Math.abs(b) / 2 : 0;
-    const start = group === 0 ? "0" : ["π", "π", "π/2", "π/3"][kind];
+    const start = angles[order[0]];
     const radius = a + (group === 0 ? b : -b);
     const ray = group === 0 ? "π" : group === 1 ? ["0", "0", "3π/2", "4π/3"][kind] : start;
     const quadrant =
@@ -25,8 +29,24 @@ export function polarTransfer(row: number, seed: number): TransferQuestion | und
     ][group][kind];
     const families = ["Circle", "Inner-loop limaçon", "Four-petal rose", "Three-petal rose"];
     const twice = kind === 0 || kind === 3;
+    const prompt = `Sketch r = ${a ? a + (b < 0 ? " − " : " + ") + Math.abs(b) : minus(b)} cos(${k === 1 ? "" : k}θ) for 0 ≤ θ ≤ 2π. Mark the point at θ = ${start} radians.`;
+    const samples = original
+      ? []
+      : order.slice(1).map((h, i) => {
+          const cosine = [1, 0, -1, 0][h];
+          return {
+            id: `r${i + 1}`,
+            label: `Signed radius at θ = ${angles[h]}`,
+            answer: a + b * cosine,
+            feedback: `At θ = ${angles[h]}, the cosine is ${minus(cosine)}. Multiply by ${minus(b)} and add ${a}.`,
+          };
+        });
     return {
-      prompt: `Sketch r = ${a ? a + (b < 0 ? " − " : " + ") + Math.abs(b) : minus(b)} cos(${k === 1 ? "" : k}θ) for 0 ≤ θ ≤ 2π. Mark the point at θ = ${start} radians. Draw arrows from that point to the first later visit to the pole. Use a table to show which parts of the curve repeat.`,
+      prompt: original
+        ? prompt +
+          " Draw arrows from that point to the first later visit to the pole. Use a table to show which parts of the curve repeat."
+        : prompt +
+          " Enter four signed radii to draw the graph. Trace the curve from the marked point to the next visit to the pole. Check which parts repeat.",
       parts: [
         {
           id: "family",
@@ -46,6 +66,7 @@ export function polarTransfer(row: number, seed: number): TransferQuestion | und
           answer: radius,
           feedback: `The cosine argument is ${group === 0 ? "0" : "π"}. Its cosine is ${group === 0 ? "1" : "−1"}. Multiply by ${minus(b)} and add ${a}.`,
         },
+        ...samples,
         {
           id: "ray",
           label: "Angle of the plotted point with positive radius in [0, 2π)",

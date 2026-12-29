@@ -164,6 +164,16 @@ export function checkResults(stableActivityId: string | undefined, row: Submissi
     )
       return [];
   }
+  // The earlier six-part polar check located one point without constructing the curve.
+  if (check.row === 925) {
+    const { parts } = row.submissionData;
+    if (
+      row.maxScore !== 9 ||
+      parts.length !== 9 ||
+      ["radius", "r1", "r2", "r3"].some((id, i) => parts[i + 1].partId !== id)
+    )
+      return [];
+  }
   const seed = (row.attemptOrdinal - 1) % CHECK_QUESTIONS;
   const type = typeSkills[check.row]?.(seed);
   const own = type === null ? null : type || check.nodeId;

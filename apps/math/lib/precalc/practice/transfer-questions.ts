@@ -132,7 +132,8 @@ export function transferTask(
     wavesTransfer(row, seed) ??
     inverseTransfer(row, seed) ??
     identitiesTransfer(row, seed) ??
-    polarTransfer(row, seed) ??
+    // The original six-part polar check put the ray immediately after the marked radius.
+    polarTransfer(row, seed, saved?.submissionData?.parts?.[2]?.partId === "ray") ??
     motionTransfer(row, seed) ??
     conicsTransfer(row, seed) ??
     vectorsTransfer(row, seed) ??
