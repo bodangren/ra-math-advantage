@@ -1,6 +1,6 @@
 import { v } from "convex/values";
 import type { OrderedQuery } from "convex/server";
-import type { DataModel, Id, TableNames } from "./_generated/dataModel";
+import type { DataModel, Doc, Id, TableNames } from "./_generated/dataModel";
 import {
   internalMutation,
   internalQuery,
@@ -60,12 +60,10 @@ async function readStudent(ctx: QueryCtx, studentId: Id<"profiles">) {
   const profile = await ctx.db.get("profiles", studentId);
   if (!profile || profile.role !== "student") throw new Error("Student not found.");
   // This shared array has no student index. Check even imports from former classes.
-  const imports = await ctx.db.query("roster_imports").withIndex("by_creation_time").take(1_001);
-  if (imports.length > 1_000) throw new Error("The roster imports exceed the transaction limit.");
-  return {
-    profile,
-    rosterImports: imports.filter((row) => row.createdStudentIds.includes(studentId)),
-  };
+  const rosterImports: Doc<"roster_imports">[] = [];
+  for await (const row of ctx.db.query("roster_imports"))
+    if (row.createdStudentIds.includes(studentId)) rosterImports.push(row);
+  return { profile, rosterImports };
 }
 
 // Some submission and preference fields contain arbitrary nested values.
