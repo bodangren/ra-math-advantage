@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { objectivesOf } from "@/lib/mastery/graph";
+import { objectivesOf, prerequisitesOf } from "@/lib/mastery/graph";
 import { dueReviews, nextSkill } from "@/lib/mastery/next";
 import type { Reason } from "@/lib/mastery/next";
 import { objectiveState, skillState, type Result } from "@/lib/mastery/state";
@@ -189,6 +189,35 @@ describe("next question", () => {
     expect(asked.slice(0, 6)).toEqual(["a", "b", "c", "a", "b", "c"]);
     const count = (id: string) => asked.filter((skill) => skill === id).length;
     expect(count("a")).toBeGreaterThan(count("c") + 2);
+  });
+
+  it("uses the slope-intercept method from IM1 5.1 for a two-point equation in 5.2", () => {
+    const targets = [
+      "convert-linear-equations-to-standard-form",
+      "write-point-slope-equations-from-two-points",
+      "write-standard-form-equations-from-intercepts",
+      "write-standard-form-equations-from-two-points",
+    ].map((name) => "math.us-hs.skill." + name);
+    const [convert, pointSlope, intercepts, twoPoints] = targets;
+    const slopeIntercept = prerequisitesOf(twoPoints).find(
+      ({ id, group }) => group && id !== pointSlope,
+    )!.id;
+    const s = student(targets, Object.fromEntries(targets.map((id) => [id, prerequisitesOf(id)])))
+      .add(convert, true)
+      .add(convert, true)
+      .add(slopeIntercept, true)
+      .add(slopeIntercept, true)
+      .add(pointSlope, false);
+    // The student can now write the equation from two points, then use it for intercepts.
+    expect(prerequisitesOf(intercepts)).toContainEqual({ id: twoPoints });
+    expect(s.answer(true)).toMatchObject({ skillId: twoPoints, reason: "class" });
+    expect(s.next?.target).toBe(pointSlope);
+  });
+
+  it("counts one missing method as one step even if the student has two choices", () => {
+    const s = student(["graphing", "factoring", "table", "intercepts", "multiply"]);
+    for (const skill of ["table", "intercepts", "multiply"]) s.add(skill, false).add(skill, true);
+    expect(s.next?.skillId).toBe("graphing");
   });
 
   it("checks one method of a group, not each of them", () => {

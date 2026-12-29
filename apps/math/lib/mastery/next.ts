@@ -130,25 +130,30 @@ export function nextSkill({
   };
 
   // Class skills that still need evidence. A missed one goes through its repair first.
+  // A method learned in a previous lesson can satisfy the whole step.
   const classPrerequisites = (id: string) =>
-    prerequisitesOf(id).filter((item) => targets.includes(item.id) && hasNew(item.id));
-  // Only a missed class skill holds back the skills that need it.
+    [...Map.groupBy(prerequisitesOf(id), (item) => item.group ?? item.id).values()].filter(
+      (methods) =>
+        !methods.some((item) => state(item.id) === "met") &&
+        methods.some((item) => targets.includes(item.id) && hasNew(item.id)),
+    );
   const isBlocked = (id: string) =>
-    classPrerequisites(id).some((item) => state(item.id) === "not met");
+    classPrerequisites(id).some((methods) => methods.every((item) => state(item.id) === "not met"));
   // The reported skills, and the class skills that they use.
   const reported = targets.filter((id) => Number.isFinite(needed.get(id) ?? Infinity));
   const wanted = new Set([
     ...reported,
-    ...reported.flatMap((id) => classPrerequisites(id).map((item) => item.id)),
+    ...reported.flatMap((id) =>
+      classPrerequisites(id)
+        .flat()
+        .map((item) => item.id),
+    ),
   ]);
   const isNew = (id: string) => of(id).length < NEW_SKILL_RESULTS && wanted.has(id);
   // Start each new skill, so that the lesson of today gets practice. Then finish the objective that
   // needs the fewest results. If practice gives each skill the same number of questions, a student
   // starts all objectives and proves few.
-  const effort = (id: string) =>
-    isNew(id)
-      ? classPrerequisites(id).filter((item) => state(item.id) !== "met").length
-      : needed.get(id)!;
+  const effort = (id: string) => (isNew(id) ? classPrerequisites(id).length : needed.get(id)!);
   const classLimit = (id: string) =>
     Number.isFinite(needed.get(id)) && !isMissed(id) ? CLASS_LIMIT : ENOUGH_FOR_TODAY;
   const open = targets
