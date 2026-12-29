@@ -128,7 +128,7 @@ it("routes all scored parts to a specific earlier step, retry and return with on
       expect(recoveryChecks(row, ["unrelated"])).toEqual([]);
     }
   }
-  expect(count).toBe(6528);
+  expect(count).toBe(6552);
   // Tangent graphs, inverse compositions and polynomial products reuse checks with new returns.
   expect(returns.size).toBe(360);
 });
@@ -1048,6 +1048,7 @@ it("checks only the relevant inputs before tangent asymptotes and concavity", ()
 });
 
 it("distinguishes a wrong unit-circle ratio, vertical ray, boundary, limit and repeat", () => {
+  expect(recoveryChecks(919, ["x", "y"])).toEqual(recoveryChecks(913, ["cosine", "sine"]));
   const checks = recoveryChecks(919, ["slope", "axes", "left", "right", "limit", "adjacent"]);
   expect(checks).toHaveLength(5);
   expect(checks[0].earlierLesson).toBe("Integrated Math 3, Lesson 9.2");
@@ -1109,7 +1110,7 @@ it("does not reuse any scored unit-circle point or its revealed slope for the re
   const task = recoveryChecks(919, ["slope"])[0].returnTask;
   for (let seed = 0; seed < 12; seed++) {
     const q = tangentTransfer(919, seed)!;
-    const point = q.prompt.match(/unit circle point is (\([^)]+\))/)![1];
+    const point = `(${q.parts[0].answer}, ${q.parts[1].answer})`;
     expect(task.prompt).not.toContain(point);
     expect(task.answer).not.toBe(q.parts.find((p) => p.id === "slope")!.answer);
   }

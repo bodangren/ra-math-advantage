@@ -1195,6 +1195,19 @@ const quadraticDivisors = [
 ];
 const slopes = mixed(pairs([2, 3, 4, 5], [-3, -1, 1, 2, 5]), 7).filter(([m, r]) => m !== r);
 
+function firstDivisionStep(top: number[], divisor: number[], v = "x"): Field[] {
+  const power = v + POWERS[top.length - 2];
+  const firstTerm = "A" + v + POWERS[top.length - divisor.length];
+  const coefficient = (top[0] / divisor[0]) * divisor[1];
+  return [
+    [`Coefficient of ${power} in the first product (${firstTerm} times the divisor)`, coefficient],
+    [
+      `Coefficient of ${power} after you subtract this product from the dividend`,
+      top[1] - coefficient,
+    ],
+  ];
+}
+
 const longDivision = rotate(
   (i) => {
     const [r, a] = at(divisionRows, i);
@@ -1204,11 +1217,7 @@ const longDivision = rotate(
     const top = plus(product([1, -r], [a, b]), [rest]);
     return q(
       `Use long division to find (${poly(top, v)}) ÷ (${poly([1, -r], v)}). Write the quotient as A${v} + B. If there is no remainder, enter 0 for it.`,
-      [
-        ["A", a],
-        ["B", b],
-        ["Remainder", rest],
-      ],
+      [...firstDivisionStep(top, [1, -r], v), ["A", a], ["B", b], ["Remainder", rest]],
       "Divide the first term of the dividend by the first term of the divisor. Multiply back and subtract. Then repeat.",
     );
   },
@@ -1223,12 +1232,7 @@ const longDivision = rotate(
     const top = plus(product([1, -r], [a, b, c]), [rest]);
     return q(
       `Use long division to find (${poly(top, v)}) ÷ (${poly([1, -r], v)}). Write the quotient as A${v}² + B${v} + C. If there is no remainder, enter 0 for it.`,
-      [
-        ["A", a],
-        ["B", b],
-        ["C", c],
-        ["Remainder", rest],
-      ],
+      [...firstDivisionStep(top, [1, -r], v), ["A", a], ["B", b], ["C", c], ["Remainder", rest]],
       `One power of ${v} is missing in the dividend. Write it with the coefficient 0 before you divide. Then subtract like terms in columns.`,
     );
   },
@@ -1240,11 +1244,7 @@ const longDivision = rotate(
     const top = plus(product([m, -r], [a, b]), [rest]);
     return q(
       `Use long division to find (${poly(top)}) ÷ (${poly([m, -r])}). Write the result as Ax + B + R/(${poly([m, -r])}). If there is no remainder, enter 0 for R.`,
-      [
-        ["A", a],
-        ["B", b],
-        ["R", rest],
-      ],
+      [...firstDivisionStep(top, [m, -r]), ["A", a], ["B", b], ["R", rest]],
       `Divide each first term by ${m}x. Multiply the complete divisor by the result before you subtract.`,
     );
   },
@@ -1265,12 +1265,7 @@ const longDivision = rotate(
     const top = plus(product(d, [a, b]), rest);
     return q(
       `Use long division to find (${poly(top)}) ÷ (${poly(d)}). Write the quotient as Ax + B and the remainder as Cx + D. Enter 0 for a coefficient that is missing.`,
-      [
-        ["A", a],
-        ["B", b],
-        ["C", rest[0]],
-        ["D", rest[1]],
-      ],
+      [...firstDivisionStep(top, d), ["A", a], ["B", b], ["C", rest[0]], ["D", rest[1]]],
       "Divide by the first term of the divisor. Multiply all the terms of the divisor. Stop when the degree of the rest is less than the degree of the divisor.",
     );
   },

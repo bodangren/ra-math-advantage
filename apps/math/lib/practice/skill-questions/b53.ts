@@ -1035,13 +1035,21 @@ const unusual = chosen(
   (b, c) => gcd(b, c) === 1,
 );
 
+const syntheticSteps = (box: number, constant: number): Field[] => [
+  ["Number in the synthetic division box", box],
+  ["Product under the constant term", box * constant],
+];
 const syntheticDivision = rotate(
   (i) => {
     const [a, b, c, r, s] = at(quotientRows, i);
     const p = divided([a, b, c], s, r);
     return q(
       `Use synthetic division to divide ${poly(p)} by ${sum([1, "x"], [-s, ""])}. Give the quotient and the remainder.`,
-      [...names(3).map((n, k): Field => [n, [a, b, c][k]]), ["Remainder", r]],
+      [
+        ...syntheticSteps(s, c),
+        ...names(3).map((n, k): Field => [n, [a, b, c][k]]),
+        ["Remainder", r],
+      ],
       "Write the coefficients in a row. Find the value of x that makes the divisor zero. Bring down the first coefficient.",
     );
   },
@@ -1053,8 +1061,9 @@ const syntheticDivision = rotate(
     const quotient = i % 2 ? [a, a * s, a * s * s] : [a, a * s, c, d];
     const p = divided(quotient, s, i % 2 ? r + 2 : r);
     return q(
-      `Use synthetic division: (${poly(p, "t")}) ÷ (${sum([1, "t"], [-s, ""])}). Some powers can be missing. Give the quotient and the remainder.`,
+      `Use synthetic division for (${poly(p, "t")}) ÷ (${sum([1, "t"], [-s, ""])}). Include each missing power in the row. Give the quotient and the remainder.`,
       [
+        ...syntheticSteps(s, quotient.at(-1)!),
         ...names(quotient.length).map((n, k): Field => [n.replaceAll("x", "t"), quotient[k]]),
         ["Remainder", i % 2 ? r + 2 : r],
       ],
@@ -1092,15 +1101,16 @@ const leadingDivisor = (i: number) => {
   p[3] += r;
   const divisor = sum([b, "x"], [-c, ""]);
   return q(
-    `Use synthetic division for (${poly(p)}) ÷ (${divisor}). Write the answer as Ax² + Bx + C + R/(${divisor}). ${FRACTION}`,
+    `Use synthetic division for (${poly(p)}) ÷ (${divisor}). First divide both polynomials by ${b}. Give the result for the original divisor as Ax² + Bx + C + R/(${divisor}). ${FRACTION}`,
     [
-      ["Number that you write in the synthetic division box", c / b],
+      ...syntheticSteps(c / b, n),
+      ["Remainder in the bottom row", r / b],
       ["Value of A", a],
       ["Value of B", m],
       ["Value of C", n],
-      ["Value of R", r],
+      ["R for the original divisor", r],
     ],
-    `Divide the dividend and the divisor by ${b} first. Then the divisor has the form x − a.`,
+    `Write the new divisor as x − a. Use a in the box. Multiply the last entry in the bottom row by ${b} to find R.`,
   );
 };
 
@@ -1509,8 +1519,13 @@ const three = (values: number[]): Field[] => {
 const byGrouping = (i: number) => {
   const [p, r, m] = at(groupings, i);
   return q(
-    `Solve ${poly(product([p * p, 0, -r * r], [1, m]))} = 0. Factor by grouping. Then factor completely and use the Zero Product Property. ${FRACTION}`,
-    three([-r / p, r / p, -m]),
+    `Solve ${poly(product([p * p, 0, -r * r], [1, m]))} = 0. Factor by grouping. Write the factors as (x + M)(Px − R)(Px + R) with P and R positive. Use the Zero Product Property. ${FRACTION}`,
+    [
+      ["M in the common binomial x + M", m],
+      ["P in Px − R", p],
+      ["R in Px − R", r],
+      ...three([-r / p, r / p, -m]),
+    ],
     "Put the first two terms in one group and the last two terms in the other group. Take a common factor from each group.",
   );
 };
@@ -1525,8 +1540,14 @@ const byCommonFactor = (i: number) => {
     ? sum([a, zero(2)], [c, zero(0)])
     : sum([a, zero(2)], [b, zero(1)], [c, zero(0)]);
   return q(
-    `Solve ${left} = ${moved ? sum([-b, zero(1)]) : "0"} by factoring. The equation has three different real solutions.`,
-    three([0, r, s]),
+    `Solve ${left} = ${moved ? sum([-b, zero(1)]) : "0"} by factoring. ${moved ? "Move all terms to the left. " : ""}Write the factors as K·${x}^E (${x} + A)(${x} + B) with A < B. Give the three distinct real solutions.`,
+    [
+      ["K in the common factor", k],
+      [`Exponent E of ${x} in the common factor`, e],
+      [`A in ${x} + A`, -s],
+      [`B in ${x} + B`, -r],
+      ...three([0, r, s]),
+    ],
     "Write the equation with 0 on one side. Take out the greatest common factor. Do not divide by the variable.",
   );
 };
@@ -1581,12 +1602,21 @@ const valueRows = chosen(
   ],
   (u, v) => u < v && u + v !== 0 && !(u > 0 && isWhole(Math.sqrt(u)) && isWhole(Math.sqrt(v))),
 );
+const FORM_STEPS = "Use u = x^k to get a quadratic. Factor it as (u + A)(u + B) with A < B.";
+const quadraticFactors = (low: number, high: number): Field[] => [
+  ["Exponent k in the substitution", 2],
+  ["A in u + A", -high],
+  ["B in u + B", -low],
+];
 const quadraticForm = rotate(
   (i) => {
     const [r, s] = at(squarePairs, i);
     return q(
-      `Solve ${poly([1, 0, -(r * r + s * s), 0, r * r * s * s])} = 0 over the real numbers. Use u = x² and factor. Give all four solutions in increasing order.`,
-      [-s, -r, r, s].map((x, n): Field => [`Solution ${n + 1}`, x]),
+      `Solve ${poly([1, 0, -(r * r + s * s), 0, r * r * s * s])} = 0 over the real numbers. ${FORM_STEPS} Give all four solutions in increasing order.`,
+      [
+        ...quadraticFactors(r * r, s * s),
+        ...[-s, -r, r, s].map((x, n): Field => [`Solution ${n + 1}`, x]),
+      ],
       "Write the equation as a quadratic equation in u. Solve it for u. Then solve x² = u for each value.",
     );
   },
@@ -1597,10 +1627,9 @@ const quadraticForm = rotate(
       .flatMap((u) => [-Math.sqrt(u), Math.sqrt(u)])
       .sort((x, y) => x - y);
     return q(
-      `Solve ${poly([1, 0, -(low + high), 0, low * high])} = 0 over the real numbers. Write the equation in quadratic form and factor it. Find the two values of x². Then give ${roots.length === 4 ? "all four" : "the two"} real solutions in increasing order.`,
+      `Solve ${poly([1, 0, -(low + high), 0, low * high])} = 0 over the real numbers. ${FORM_STEPS} Give ${roots.length === 4 ? "all four" : "the two"} real solutions in increasing order.`,
       [
-        ["Smaller value of x²", low],
-        ["Larger value of x²", high],
+        ...quadraticFactors(low, high),
         ...roots.map((x, k): Field => [`Solution ${k + 1}, to the nearest hundredth`, round(x)]),
       ],
       "Let u = x². Factor the quadratic in u. A negative value of u gives no real solution.",
@@ -1612,14 +1641,14 @@ const imaginaryQuadraticForm = (i: number) => {
   const [u, n] = at(mixedRoots, i);
   const surd = !isWhole(Math.sqrt(u));
   return q(
-    `Solve ${poly([1, 0, n * n - u, 0, -u * n * n])} = 0 over the complex numbers. Two solutions are real. The other two solutions are bi and −bi with b > 0.`,
+    `Solve ${poly([1, 0, n * n - u, 0, -u * n * n])} = 0 over the complex numbers. ${FORM_STEPS} Give the roots as ±r and ±di, with r and d positive.`,
     [
-      ["Positive value of x²", u],
+      ...quadraticFactors(-n * n, u),
       [
-        surd ? "Positive real solution, to the nearest hundredth" : "Positive real solution",
+        surd ? "Real root r, to the nearest hundredth" : "Real root r",
         surd ? round(Math.sqrt(u)) : Math.sqrt(u),
       ],
-      ["Value of b", n],
+      ["Value of d in ±di", n],
     ],
     "Let u = x² and factor the quadratic. One value of u is negative. Use the imaginary unit i for it.",
   );

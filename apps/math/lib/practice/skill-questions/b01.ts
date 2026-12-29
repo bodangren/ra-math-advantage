@@ -1977,6 +1977,14 @@ const commonLogs = rotate(
         `Solve ${front} · ${power(a, linear(m, 0))}${plus(extra)} = ${comma(front * n + extra)} by using common logarithms (base 10). Do not round before the last step.`,
         [
           [`Value of ${power(a, linear(m, 0))}`, n],
+          [
+            "Coefficient of x after you take common logarithms, to four decimal places",
+            round(m * Math.log10(a), 4),
+          ],
+          [
+            "Right side after you take common logarithms, to four decimal places",
+            round(Math.log10(n), 4),
+          ],
           ["x, to four decimal places", round(x, 4)],
         ],
         commonHint,

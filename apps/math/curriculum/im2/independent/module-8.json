@@ -206,7 +206,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.8.6.compare-two-or-more-functions-represented-as-graphs-tables-e",
+        "skill": "",
         "question": "Function f has the rule f(x) = −2x + 8. The graph of function g is a line through (0, 5) and (4, 1). Which sentence is true?",
         "options": [
           "f has the greater y-intercept, but g decreases faster.",

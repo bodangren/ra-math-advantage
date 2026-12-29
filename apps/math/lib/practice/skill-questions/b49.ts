@@ -371,20 +371,26 @@ const compareFunctions = rotate((i) => {
   const given = table
     ? `The linear function f has the values f(0) = ${num(f(0))}, f(2) = ${num(f(2))} and f(4) = ${num(f(4))}.`
     : `The function f is f(x) = ${sum([m, "x"], [c, ""])}.`;
+  const xs = [-1, 1];
   return q(
-    `${given} The graph shows the linear function g. Compare the two functions. ${FRACTION}`,
+    `${given} The dashed line shows g. Enter two heights to draw the solid line for f. Then compare the functions. ${FRACTION}`,
     [
+      ...xs.map((x): Field => [`Plot f at x = ${num(x)}`, f(x)]),
       ["Slope of g", n],
       [`f(${k})`, f(k)],
       [`g(${k})`, g(k)],
       which(`Which function has the greater value at x = ${k}?`, f(k), g(k)),
       which("Which function has the greater slope?", m, n),
     ],
-    "Find two grid points on the graph of g. Count the rise and the run between them. Then continue the line with the same rate.",
+    "Use the rate of change of f to find both heights. Find the slope of g from the rise and run between two points on the dashed line.",
     {
+      ...graphInputs(
+        xs,
+        xs.map(f),
+        `The dashed line g passes through ${pt(ends[0], g(ends[0]))}, ${pt(0, b)} and ${pt(ends[1], g(ends[1]))}. Both lines continue beyond the window. The solid line connects your points for f.`,
+      ),
       kind: "curve",
-      points: ends.map((x): Point => [x, g(x)]),
-      description: `The graph of g is a straight line through ${pt(ends[0], g(ends[0]))}, ${pt(0, b)} and ${pt(ends[1], g(ends[1]))}. The line continues beyond the window.`,
+      comparison: ends.map((x): Point => [x, g(x)]),
     },
   );
 });

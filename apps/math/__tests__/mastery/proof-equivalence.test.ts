@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { afterEach, expect, it, vi } from "vitest";
-import { getSkill } from "@/lib/mastery/graph";
+import { getSkill, prerequisitesOf } from "@/lib/mastery/graph";
 import { formsOf, isInLessons } from "@/lib/mastery/questions";
 import { question, skillsWithQuestions } from "@/lib/practice/skill-questions";
 import { at, world } from "./world";
@@ -8,18 +8,51 @@ import { at, world } from "./world";
 afterEach(() => void vi.useRealTimers());
 
 const sas = "math.us-hs.skill.prove-triangle-congruence-with-the-sas-postulate";
+const sss = "math.us-hs.skill.write-two-column-paragraph-and-flow-proofs-to-prove-triangle";
+const parts = "math.us-hs.skill.use-properties-of-parallel-lines-midpoints-and-angle-bisecto";
+
+it("checks the definitions used by each proof without requiring an angle equation", () => {
+  const bisector = "math.us-hs.skill.identify-the-congruent-angles-of-an-angle-bisector";
+  const equation = "math.us-hs.skill.use-an-angle-bisector-to-find-angle-measures-with-an-equation";
+  const proof = "math.us-hs.skill.write-two-column-proofs-and-paragraph-proofs-to-show-that-tw";
+  const needs = (id: string) => prerequisitesOf(id).map((p) => p.id);
+  expect(needs(proof)).toContain(
+    "math.us-hs.skill.apply-the-triangle-angle-sum-theorem-to-find-unknown-interio",
+  );
+  expect(getSkill(bisector)?.lessons).toEqual(["im1 11.1"]);
+  expect(needs(bisector)).toEqual([
+    "math.us-hs.skill.identify-and-name-the-parts-of-an-angle-including-the-vertex",
+  ]);
+  expect(needs(equation)).toContain(bisector);
+  for (const id of [
+    proof,
+    parts,
+    sas,
+    "math.us-hs.skill.write-two-column-proofs-and-paragraph-proofs-for-right-trian",
+    "math.us-hs.skill.write-two-column-proofs-using-the-isosceles-triangle-theorem",
+  ]) {
+    expect(needs(id), id).toContain(bisector);
+    expect(needs(id), id).not.toContain(equation);
+  }
+});
 
 // Changing the wrong reason does not change the proof or the step that needs a correction.
 function correctedProof(id: string, form: number) {
   const { prompt, fields } = question(id, form)!;
-  if (!prompt.includes("Exactly one reason is wrong.")) return;
+  if (!prompt.includes("Prove:")) return;
   const [[, step], [, reason]] = fields;
-  const rows = prompt
-    .split("\n")
-    .map((row) => (row.startsWith(step + ". ") ? row.replace(/ \| .*$/, " | " + reason) : row));
+  const proof = prompt.includes("Exactly one reason is wrong.")
+    ? prompt
+        .split("\n")
+        .map((row) => (row.startsWith(step + ". ") ? row.replace(/ \| .*$/, " | " + reason) : row))
+        .join("\n")
+    : prompt;
   const names = new Map<string, number>();
-  return [...rows, ...fields.map(([, answer]) => answer)]
+  return [proof, ...fields.flatMap(([label, answer]) => [label, answer])]
     .join("\n")
+    .replace("Complete the paragraph proof.", "Complete the two-column proof.")
+    .replace(/\((\d+)\) ([^.]+)\. The reason is: ([^.]+)\./g, "$1. $2 | $3")
+    .replace(/\s+/g, " ")
     .replace(/\b(SSS|SAS|ASA|AAS|HL|CPCTC)\b/g, (word) => word.toLowerCase())
     .replace(/\b[A-Z]{1,6}\b/g, (word) =>
       [...word]
@@ -31,7 +64,7 @@ function correctedProof(id: string, form: number) {
     );
 }
 
-it("does not repeat a proof correction under new point names or with a different wrong reason", () => {
+it("does not repeat proofs by changing point names, wrong reasons or layout", () => {
   const seen = new Map<string, string>();
   for (const id of skillsWithQuestions()) {
     if (!/proof|prove/i.test(getSkill(id)!.title)) continue;
@@ -55,34 +88,77 @@ it("does not repeat a proof correction under new point names or with a different
   }
 });
 
-it(
-  "skips equivalent SAS proofs even when the student needs all available questions",
+it("uses a midpoint and transitivity for SSS and an angle bisector for ASA and AAS", () => {
+  const keys = (id: string, form: number) => question(id, form)!.fields.map(([, key]) => key);
+  expect(keys(sss, 40)).toEqual(["Definition of midpoint", "BE ≅ DE", "SSS Congruence Postulate"]);
+  expect(keys(sss, 42)).toEqual([
+    1,
+    "Definition of midpoint",
+    "Transitive Property of Congruence",
+    "SSS Congruence Postulate",
+  ]);
+  expect(keys(sss, 43)).toEqual([
+    "PT ≅ RT",
+    "Transitive Property of Congruence",
+    "SSS Congruence Postulate",
+  ]);
+  expect(keys(parts, 40)).toEqual(["Definition of angle bisector", "BD ≅ BD"]);
+  expect(keys(parts, 44)).toEqual([
+    "Definition of angle bisector",
+    "BD ≅ BD",
+    "All right angles are congruent",
+  ]);
+  for (let form = 40; form < 44; form++) {
+    const proof = question(sss, form)!;
+    expect(proof.prompt).toContain("midpoint");
+    expect(proof.fields.map(([, key]) => key)).toContain("SSS Congruence Postulate");
+    expect(proof.prompt).not.toContain("SSS Congruence Postulate");
+  }
+  for (let form = 40; form < 48; form++) {
+    const proof = question(parts, form)!;
+    expect(proof.prompt).toContain("bisects ∠");
+    expect(proof.prompt).toContain(
+      form < 44 ? "AAS Congruence Theorem" : "ASA Congruence Postulate",
+    );
+    expect(proof.fields.map(([label]) => label)).not.toContain(
+      "Reason for the last step (use only the given pairs and the pairs above)",
+    );
+  }
+});
+
+it.each([
+  [sas, "14.3", [34, 50, 58]],
+  [sss, "14.3", [20, 23, 28, 35, 39]],
+  [parts, "14.4", [20, 22, 24, 26, 28, 30, 32, 34, 36, 38]],
+] as const)(
+  "skips equivalent proofs even when the student needs all available questions for %s",
   { timeout: 60_000 },
-  async () => {
+  async (target, lesson, repeats) => {
     at(0);
     const school = await world();
-    await school.lesson("im1", "14.3");
+    await school.lesson("im1", lesson);
     const student = { studentId: school.students.Ana, courseKey: "im1" };
     const offered: number[] = [];
     for (let day = 0; day < 30; day++) {
       for (let minute = 0; minute < 12; minute++) {
         at(day, minute);
         const next = await school.run("dailyPractice:getNext", { ...student, now: Date.now() });
-        if (next.usedUp.includes(getSkill(sas)!.title)) {
+        if (next.usedUp.includes(getSkill(target)!.title)) {
           expect(offered).toEqual(
-            Array.from({ length: formsOf(sas) }, (_, form) => form).filter(
-              (form) => !isInLessons(sas, form),
+            Array.from({ length: formsOf(target) }, (_, form) => form).filter(
+              (form) => !isInLessons(target, form),
             ),
           );
-          expect(offered).toEqual(expect.arrayContaining([2, 18, 26]));
-          for (const duplicate of [34, 50, 58]) expect(offered).not.toContain(duplicate);
+          expect(offered.length).toBeGreaterThanOrEqual(24);
+          if (target === sas) expect(offered).toEqual(expect.arrayContaining([2, 18, 26]));
+          for (const duplicate of repeats) expect(offered).not.toContain(duplicate);
           return;
         }
         if (!next.question) break;
         const { skillId, form } = next.question;
-        if (skillId === sas) offered.push(form);
+        if (skillId === target) offered.push(form);
         // Solve the three original proofs. Continue to need help with the other SAS proofs.
-        const correct = skillId !== sas || [2, 18, 26].includes(form);
+        const correct = skillId !== target || (target === sas && [2, 18, 26].includes(form));
         const answers = correct
           ? question(skillId, form)!.fields.map(([, key]) => String(key))
           : [];
@@ -95,6 +171,6 @@ it(
         expect(saved.correct.every(Boolean)).toBe(correct);
       }
     }
-    throw new Error("Did not exhaust SAS questions: " + offered.join(", "));
+    throw new Error("Did not exhaust proof questions: " + offered.join(", "));
   },
 );

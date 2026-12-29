@@ -27,6 +27,66 @@ export function Diagram({
   answers: string[];
 }) {
   const { points, kind, description } = chart;
+  if (kind === "space") {
+    const coords = answers.slice(0, 3).map(numericAnswer);
+    const complete = coords.length === 3 && coords.every((v) => v !== undefined);
+    const step = complete ? Math.max(1, Math.ceil(Math.max(...coords.map(Math.abs)) / 4)) : 1;
+    // One tick along x, y or z projects to (20, 0), (11, −8) or (0, −20).
+    const [x, y, z] = complete ? coords.map((v) => v / step) : [0, 0, 0];
+    const px = 20 * x + 11 * y;
+    const py = -8 * y - 20 * z;
+    const label = complete
+      ? `M (${coords.join(", ").replaceAll("-", "−")})`
+      : "Enter all three coordinates to plot M.";
+    return (
+      <figure>
+        <svg
+          viewBox="-180 -130 360 260"
+          className="mx-auto w-full max-w-lg"
+          role="img"
+          aria-label={description + " " + label}
+          fill="currentColor"
+        >
+          <g stroke="currentColor" fill="none" opacity=".65">
+            <path d="M-145 0H145m-6 -4 6 4 -6 4 M-132 96L132 -96l-8 1m8 -1 -3 7 M0 115V-115m-4 6 4 -6 4 6" />
+            {[-4, -3, -2, -1, 1, 2, 3, 4].map((t) => (
+              <path
+                key={t}
+                d={`M${20 * t} -3v6 M${11 * t - 2} ${-8 * t - 3}l4 6 M-3 ${-20 * t}h6`}
+              />
+            ))}
+          </g>
+          <text x="153" y="5">
+            x
+          </text>
+          <text x="139" y="-97">
+            y
+          </text>
+          <text x="9" y="-110">
+            z
+          </text>
+          {complete && (
+            <g className="text-primary">
+              <path
+                d={`M0 0H${20 * x}L${px} ${-8 * y}V${py}`}
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeDasharray="5 3"
+                fill="none"
+              />
+              <circle cx={px} cy={py} r="5" fill="currentColor" />
+              <text x={px + 7} y={py + 5} fill="currentColor">
+                M
+              </text>
+            </g>
+          )}
+        </svg>
+        <figcaption className="text-center">
+          {label} {complete && `Each tick is ${step} ${step === 1 ? "unit" : "units"}.`}
+        </figcaption>
+      </figure>
+    );
+  }
   if (kind === "angle") {
     const sign = answers[0] === "Clockwise" ? -1 : 1;
     const degrees =

@@ -1,0 +1,182 @@
+// @vitest-environment node
+import { afterAll, expect, it, vi } from "vitest";
+import { studentResults, VERSION } from "@/convex/mastery";
+import { objectivesOf } from "@/lib/mastery/graph";
+import { isInLessons } from "@/lib/mastery/questions";
+import { question } from "@/lib/practice/skill-questions";
+import { at, world } from "./world";
+
+afterAll(() => void vi.useRealTimers());
+
+it(
+  "keeps the original work, skips its seeds and requires new work for the method",
+  { timeout: 60_000 },
+  async () => {
+    at(0);
+    const w = await world();
+    await w.lesson("im3", "2.4");
+    await w.ctx.db.patch(w.classes.im3, { startUnit: 2 });
+    const scope = { studentId: w.students.Ana, courseKey: "im3" };
+    const skillId = "math.us-hs.skill.divide-polynomials-by-using-long-division";
+    for (let form = 0; form < 12; form++) {
+      at(form);
+      const answers = question(skillId, form)!
+        .fields.slice(2)
+        .map(([, v]) => String(v));
+      await w.ctx.db.insert("skill_answers", {
+        ...scope,
+        skillId,
+        form,
+        version: 2,
+        reason: "class",
+        answers,
+        correct: answers.map(() => true),
+        submittedAt: Date.now(),
+      });
+    }
+    const history = structuredClone(w.rows.skill_answers);
+    at(12);
+    const report = async () =>
+      (await w.run("mastery:getObjectives", { ...scope, now: Date.now() })).find(
+        (row: { name: string }) => row.name.startsWith("2g."),
+      );
+    expect(await report()).toMatchObject({ results: 0, state: "not measured" });
+    expect(history[0].answers).toEqual(["1", "4", "5"]);
+    for (let i = 0; i < 20; i++) {
+      at(12, i);
+      const { question: item } = await w.run("dailyPractice:getNext", {
+        ...scope,
+        now: Date.now(),
+      });
+      if (!item) break;
+      const answers = question(item.skillId, item.form)!.fields.map(([, v]) => String(v));
+      const submission = { ...scope, skillId: item.skillId, form: item.form, answers };
+      expect((await w.run("dailyPractice:saveAnswer", submission)).correct.every(Boolean)).toBe(
+        true,
+      );
+      if (item.skillId === skillId) {
+        expect(item.form).toBeGreaterThanOrEqual(12);
+        expect(w.rows.skill_answers.at(-1)!.version).toBeGreaterThan(2);
+        await w.run("dailyPractice:saveAnswer", submission);
+        break;
+      }
+    }
+    expect(await report()).toMatchObject({ results: 1 });
+    expect(w.rows.skill_answers.slice(0, 12)).toEqual(history);
+  },
+);
+
+it("counts unchanged questions once across versions and keeps teacher evidence separate", async () => {
+  at(0);
+  const w = await world();
+  const studentId = w.students.Ana;
+  const add = async (skillId: string, version: number, form: number, fields: number) =>
+    w.ctx.db.insert("skill_answers", {
+      studentId,
+      courseKey: "im2",
+      reason: version === 0 ? "teacher" : "class",
+      skillId,
+      form,
+      version,
+      answers: version === 0 ? [] : Array(fields).fill("1"),
+      correct: Array(fields).fill(true),
+      submittedAt: Date.now(),
+    });
+  const results = () => studentResults(w.ctx as never, studentId as never);
+  const skill = (course: "precalc" | "im2" | "im3", name: string) =>
+    objectivesOf(course).find((o) => o.name.startsWith(name))!.skills[0].id;
+  const unchanged = skill("im2", "Add polynomials");
+  const graph = skill("im2", "Sketch and compare graphs");
+  const order = skill("im2", "Write polynomials in standard form");
+  const log = skill("im3", "6f.");
+  const tangent = skill("precalc", "3.8.A");
+  const first = Array.from({ length: 60 }, (_, form) => form).find(
+    (form) => !isInLessons(unchanged, form),
+  )!;
+  await add(unchanged, 1, first, 3);
+  await add(unchanged, 2, first, 3);
+  await add(graph, 0, 0, 1);
+  await add(graph, 2, 0, 5);
+  await add(
+    "math.us-hs.skill.find-the-midpoint-of-a-segment-in-three-dimensional-space-an",
+    2,
+    0,
+    4,
+  );
+  const sas = "math.us-hs.skill.prove-triangle-congruence-with-the-sas-postulate";
+  await add(sas, 2, 2, 2);
+  await add(sas, 2, 34, 2);
+  await add(tangent, 2, 0, 3);
+  await add(order, 2, 1, 4);
+  await add(log, 2, 2, 2);
+  await add(order, 2, 4, 5);
+  await add(log, 2, 5, 3);
+  await add(graph, VERSION, 1, 7);
+  expect((await results()).map((r) => r.skillId)).toEqual([
+    unchanged,
+    graph,
+    sas,
+    order,
+    log,
+    graph,
+  ]);
+});
+
+it("offers paper work after all previous questions have been seen", async () => {
+  at(0);
+  const w = await world();
+  await w.lesson("im2", "8.4");
+  await w.ctx.db.patch(w.classes.im2, { startUnit: 8 });
+  const scope = { studentId: w.students.Ana, courseKey: "im2" };
+  const skillId = objectivesOf("im2").find((o) => o.name.startsWith("Sketch and compare graphs"))!
+    .skills[0].id;
+  for (let form = 0; form < 60; form++) {
+    if (isInLessons(skillId, form)) continue;
+    await w.ctx.db.insert("skill_answers", {
+      ...scope,
+      skillId,
+      form,
+      version: 2,
+      reason: "class",
+      answers: Array(5).fill("1"),
+      correct: Array(5).fill(true),
+      submittedAt: Date.now(),
+    });
+  }
+  at(1);
+  const practice = await w.run("mastery:getPractice", { ...scope, now: Date.now() });
+  expect(practice.usedUp).toContainEqual(expect.objectContaining({ skillId, recorded: 0 }));
+});
+
+it("keeps previous synthetic rows and base 10 steps without inferring work from roots", async () => {
+  at(0);
+  const w = await world();
+  const studentId = w.students.Ana;
+  for (const objective of objectivesOf("im3").filter((o) => /^(2h|3b|3c|6e)\./.test(o.name))) {
+    for (const { id: skillId } of objective.skills) {
+      for (let form = 0; form < 3; form++) {
+        await w.ctx.db.insert("skill_answers", {
+          studentId,
+          courseKey: "im3",
+          skillId,
+          form,
+          version: 2,
+          reason: "class",
+          answers: ["1"],
+          correct: [true],
+          submittedAt: Date.now(),
+        });
+      }
+    }
+  }
+  const rows = await studentResults(w.ctx as never, studentId as never);
+  const counted = (end: string) =>
+    rows.filter((row) => row.skillId.endsWith(end)).map((row) => row.question);
+  expect(counted("by-using-synthetic-division")).toEqual(["daily.2"]);
+  expect(counted("by-using-common-logarithms")).toEqual(["daily.0", "daily.2"]);
+  expect(
+    rows.filter((row) =>
+      /with-a-common-factor|quadratic-form|zero-produ|leading-coefficient$/.test(row.skillId),
+    ),
+  ).toEqual([]);
+});

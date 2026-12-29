@@ -444,6 +444,7 @@ const checks: Record<number, Record<string, Recovery | undefined>> = {
   942: { slope, reflection, axes: tangentRecovery(919, "axes"), point },
   912: { x, y, radius, direction },
   913: { reference, sine: sinSign, cosine: cosSign, tangent: tangentRecovery(919, "slope") },
+  919: { x: cosSign, y: sinSign },
 };
 export function circleRecovery(row: number, part: string, attempt = 1): Recovery | undefined {
   // The reference angles increase in quadrants I and III and decrease in II and IV.
