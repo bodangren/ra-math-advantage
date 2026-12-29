@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { nextSkill } from "@/lib/mastery/next";
+import { objectivesOf } from "@/lib/mastery/graph";
+import { dueReviews, nextSkill } from "@/lib/mastery/next";
 import type { Reason } from "@/lib/mastery/next";
 import { objectiveState, skillState, type Result } from "@/lib/mastery/state";
 
@@ -204,13 +205,76 @@ describe("next question", () => {
     expect(s.answer(true)).toMatchObject({ skillId: "multiply", reason: "repair" });
   });
 
-  it("gives four questions of one skill on one day at most", () => {
-    const s = student(["rational", "other"]);
-    const asked = Array.from({ length: 8 }, () => s.answer(true).skillId);
-    expect(asked.filter((id) => id === "rational")).toHaveLength(4);
+  it("can prove the single IM1 14.7 objective in two days of six fresh answers", () => {
+    const objective = objectivesOf("im1").find((o) => o.name === "Write coordinate proofs")!;
+    expect(objective.lessons).toEqual(["14.7"]);
+    const skills = objective.skills.map((skill) => skill.id);
+    expect(skills).toHaveLength(1);
+    const s = student(skills);
+    for (const day of [0, 1]) {
+      s.day(day);
+      for (let question = 0; question < 6; question++) {
+        expect(s.next).toMatchObject({ skillId: skills[0], reason: "class" });
+        s.answer(true);
+      }
+      expect(s.next).toBeNull();
+      const report = objectiveState(
+        skills,
+        new Set(skills),
+        s.results,
+        0,
+        start + day * DAY + DAY / 4,
+      );
+      expect(report.results).toBe(6 * (day + 1));
+      expect(report.state).toBe(day ? "mastered" : "not enough evidence");
+    }
+  });
+
+  it("keeps the four-answer limit for a miss and its unfinished repair", () => {
+    const s = student(["a"]);
+    for (const correct of [true, true, false, true]) s.answer(correct);
     expect(s.next).toBeNull();
     expect(s.day(1).next).not.toBeNull();
   });
+
+  it("reviews the weakest skill first and then a due skill that finishes an objective", () => {
+    const s = student(["a", "new"]);
+    s.results.push(
+      ...answers("a", "1".repeat(11), (i) => -16 + Math.floor(i / 4)),
+      ...answers("b", "1".repeat(12), (i) => -23 + Math.floor(i / 4)),
+      ...answers("weakest", "1".repeat(12), (i) => -30 + Math.floor(i / 4)),
+    );
+    expect(s.answer(true)).toMatchObject({ skillId: "new", reason: "class" });
+    expect(s.answer(true)).toMatchObject({ skillId: "weakest", reason: "review" });
+    expect(s.answer(true)).toMatchObject({ skillId: "new", reason: "class" });
+    const due = () =>
+      dueReviews({
+        results: s.results,
+        hasNew: () => true,
+        canReview: () => true,
+        now: s.results.at(-1)!.at,
+      });
+    expect(due()).toEqual(["b", "a"]);
+    expect(s.answer(true)).toMatchObject({ skillId: "a", reason: "review" });
+    expect(state(s.results)).toBe("mastered");
+    expect(due()).toEqual(["b"]);
+  });
+
+  it.each([
+    [23, "class"],
+    [100, "review"],
+  ] as const)(
+    "after the first review, a skill started %i days ago leaves the next turn to %s",
+    (age, reason) => {
+      const s = student(["new"]);
+      for (const id of ["first", "second"])
+        s.results.push(...answers(id, "1".repeat(12), (i) => -age + Math.floor(i / 4)));
+      expect(s.answer(true).reason).toBe("class");
+      expect(s.answer(true).reason).toBe("review");
+      expect(s.answer(true).reason).toBe("class");
+      expect(s.next?.reason).toBe(reason);
+    },
+  );
 
   it("asks for a class skill before the class skill that needs it", () => {
     expect(student(["hard", "easy"], { hard: [{ id: "easy" }] }).next?.skillId).toBe("easy");

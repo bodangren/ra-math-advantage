@@ -1,6 +1,6 @@
 import { schoolDayStart } from "../srs/school-day";
 import type { Prerequisite } from "./graph";
-import { freshResults, skillMemory, skillState, type Result } from "./state";
+import { freshResults, REMEMBERED, skillMemory, skillState, type Result } from "./state";
 
 /** Why the student gets this question. The page shows it, and the server saves it. */
 export type Reason = "review" | "class" | "check" | "repair" | "return";
@@ -31,6 +31,8 @@ type Input = {
 };
 
 const ENOUGH_FOR_TODAY = 4;
+// A one-skill objective needs twelve results in two school days.
+const CLASS_LIMIT = 6;
 const NEW_SKILL_RESULTS = 2;
 const isEarlier = (reason: Reason | undefined) =>
   reason === "review" || reason === "check" || reason === "repair";
@@ -38,17 +40,14 @@ const isEarlier = (reason: Reason | undefined) =>
 /** A miss in the last two answers. The student must finish this repair. */
 const inRepair = (own: readonly Result[]) => own.slice(-2).some((result) => !result.correct);
 
+type ReviewInput = Pick<Input, "results" | "hasNew" | "canReview" | "now">;
+
 /**
  * The reviews that are due and that the student can do now, the weakest memory first. This includes
  * skills of earlier courses. A missed skill is not a review. It needs repair. The teacher report
  * counts the same reviews.
  */
-export function dueReviews({
-  results,
-  hasNew,
-  canReview,
-  now,
-}: Pick<Input, "results" | "hasNew" | "canReview" | "now">): string[] {
+function dueSkills({ results, hasNew, canReview, now }: ReviewInput) {
   const day = schoolDayStart(now);
   return [...Map.groupBy(freshResults(results), (result) => result.skillId)]
     .filter(
@@ -60,8 +59,11 @@ export function dueReviews({
     )
     .map(([id, own]) => ({ id, memory: skillMemory(own, now)! }))
     .filter(({ memory }) => memory.due <= now)
-    .sort((a, b) => a.memory.recall - b.memory.recall)
-    .map(({ id }) => id);
+    .sort((a, b) => a.memory.recall - b.memory.recall);
+}
+
+export function dueReviews(input: ReviewInput): string[] {
+  return dueSkills(input).map(({ id }) => id);
 }
 
 /**
@@ -84,8 +86,8 @@ export function nextSkill({
   const of = (id: string) => bySkill.get(id) ?? [];
   const state = (id: string) => skillState(of(id));
   const day = schoolDayStart(now);
-  const isOpen = (id: string) =>
-    hasNew(id) && of(id).filter((result) => result.at >= day).length < ENOUGH_FOR_TODAY;
+  const isOpen = (id: string, limit = ENOUGH_FOR_TODAY) =>
+    hasNew(id) && of(id).filter((result) => result.at >= day).length < limit;
   const isMissed = (id: string) => inRepair(of(id));
 
   /**
@@ -144,8 +146,10 @@ export function nextSkill({
     isNew(id)
       ? classPrerequisites(id).filter((item) => state(item.id) !== "met").length
       : needed.get(id)!;
+  const classLimit = (id: string) =>
+    Number.isFinite(needed.get(id)) && !isMissed(id) ? CLASS_LIMIT : ENOUGH_FOR_TODAY;
   const open = targets
-    .filter((id) => needed.has(id) && isOpen(id) && state(id) !== "not met")
+    .filter((id) => needed.has(id) && isOpen(id, classLimit(id)) && state(id) !== "not met")
     .map((id, order) => ({ id, order, blocked: isBlocked(id), fresh: isNew(id), left: effort(id) }))
     .sort(
       (a, b) =>
@@ -187,8 +191,13 @@ export function nextSkill({
     if (nearest) return { skillId: nearest, reason: "return", target: nearest };
   }
 
-  const [weakest] = dueReviews({ results, hasNew, canReview, now });
-  const review: NextSkill | null = weakest ? { skillId: weakest, reason: "review" } : null;
+  // The first review serves the weakest memory. While an assigned objective needs evidence,
+  // later reviews also supply it, unless recall is below the mastery threshold (§18.3).
+  const focusClass = classStep && reported.includes(classStep.skillId) && today.includes("review");
+  const due = dueSkills({ results, hasNew, canReview, now }).find(
+    ({ id, memory }) => !focusClass || memory.recall < REMEMBERED || reported.includes(id),
+  );
+  const review: NextSkill | null = due ? { skillId: due.id, reason: "review" } : null;
   // Reviews and repairs take turns. Without this rule, a student with many gaps gets no review.
   const lastEarlier = today.findLast(isEarlier);
   if (review && lastEarlier && lastEarlier !== "review") return review;
@@ -223,7 +232,7 @@ export function nextSkill({
   // The report shows an earlier objective that is not proven. Without this step, only a review from
   // time to time could prove it.
   const [rest] = unfinished
-    .filter(isOpen)
+    .filter((id) => isOpen(id))
     .sort((a, b) => of(a).length - of(b).length || of(a).at(-1)!.at - of(b).at(-1)!.at);
   return rest ? { skillId: rest, reason: "repair" } : null;
 }
