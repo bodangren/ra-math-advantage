@@ -146,10 +146,11 @@ test.describe("Teacher Flow — Phase 4 Red: gradebook drilldown + student detai
       page.locator(`[data-testid="${SEL_PHASE4_TEACHER.teacherStudentDetail}"]`),
     ).toBeVisible({ timeout: 15_000 });
 
-    const firstLessonCard = page
-      .locator(`[data-testid="${SEL_PHASE4_TEACHER.teacherStudentDetailLessonCard}"]`)
-      .first();
-    await expect(firstLessonCard).toBeVisible({ timeout: 15_000 });
+    // A class can start in a later module. Earlier modules stay collapsed.
+    const lessonCard = page
+      .getByTestId(SEL_PHASE4_TEACHER.teacherStudentDetailLessonCard)
+      .filter({ has: page.getByRole("region", { name: "Lesson responses" }) });
+    await expect(lessonCard).toBeVisible({ timeout: 15_000 });
   });
 
   test("student list (no id) renders one row per enrolled student (FR5 teacher dashboard)", async ({
