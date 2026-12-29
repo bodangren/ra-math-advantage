@@ -298,7 +298,7 @@ test("keep course evidence, standards and test windows separate", async (t) => {
       const bank = JSON.parse(
         readFileSync(
           new URL(
-            `../../../apps/${n === 3 ? "math/curriculum/im3" : "integrated-math-" + n + "/curriculum"}/standard-checks.json`,
+            `../../../apps/math/curriculum/im${n}/standard-checks.json`,
             import.meta.url,
           ),
           "utf8",
@@ -1354,7 +1354,7 @@ test("withhold IM3 mastery only for an exercise with a gap across that review cu
     const full = standard.getByRole("checkbox", { name: new RegExp("^" + period) });
     const decision = standard.getByLabel(period + " decision", { exact: true });
     await review(third, first);
-    assert.match(await standard.innerText(), /1\.5-8 · Attempt 1 · 7\/7/);
+    assert.match(await standard.innerText(), /1\.5-8 · Attempt 1 · Correct/);
     assert.equal(await full.count(), 0);
     assert.equal(await decision.inputValue(), "U");
     assert.match(await page.innerText("#im3-message"), new RegExp("1\\.5-8.*" + period, "i"));
@@ -1375,7 +1375,7 @@ test("withhold IM3 mastery only for an exercise with a gap across that review cu
   // A correction under a different standard must not disappear from the review.
   await review(partial("03"), row("02", 1));
   assert.equal(await current.count(), 0);
-  assert.match(await standard.innerText(), /2026-12-03.*IM3 1.5-8.*Attempt 2.*1\/7.*Missing standard row/s);
+  assert.match(await standard.innerText(), /2026-12-03.*IM3 1.5-8.*Attempt 2.*Partly correct.*Missing standard row/s);
   assert.match(await page.innerText("#im3-message"), /Copy.*missing standard rows/i);
   await page.click("#im3-prepare");
   assert.match(await page.inputValue("#im3-export"), /2026-12-15\tN-CN.C.7\tU/);
@@ -1478,6 +1478,68 @@ test("withhold IM3 mastery only for an exercise with a gap across that review cu
   }
 });
 
+test("review current IM3 skill links alongside earlier attempts", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  await page.click("#im3-review summary");
+  await page.getByLabel("Earlier cutoff (UTC)", { exact: true }).fill("2026-12-01");
+  await page.getByLabel("Current cutoff (UTC)", { exact: true }).fill("2026-12-15");
+  const list = page.locator("#im3-review-list");
+  const submit = async (...rows) => {
+    await page.fill("#im3-evidence", rows.join("\n"));
+    await page.click("#im3-review button[type=submit]");
+    return page.innerText("#im3-message");
+  };
+
+  const earlier = "2026-12-01T09:00:00.000Z\t6.3\t9\t1\t4\t5\tF-BF.B.5\tcomponent\t1";
+  const at = "2026-12-02T09:00:00.000Z";
+  const logs = "Evaluate logarithms with the Change of Base Formula";
+  const graph = "Solve a logarithmic model by graph intersection";
+  const miss = at + "\t6.3\t5\t1\t4\t5\tF-BF.B.5\tcomponent\t1\tindependent-26-change-base\t" + logs;
+  const plot = at + "\t6.3\t6\t1\t9\t9\tA-REI.D.11\tcomponent\t0\t\t" + graph;
+  const correction = at + "\t6.3\t9\t2\t5\t5\tF-BF.B.5\tcomponent\t1\t\t" + logs;
+  assert.match(await submit(miss, plot, earlier, correction), /3 tasks · 4 attempts/);
+  const attempts = list.locator("[data-im3-code] li");
+  assert.match(await attempts.filter({ hasText: "6.3-9 · Attempt 1" }).innerText(), /Skill 805/);
+  for (const [item, title] of [["5 · Attempt 1", logs], ["6 · Attempt 1", graph], ["9 · Attempt 2", logs]]) {
+    const line = await attempts.filter({ hasText: "6.3-" + item }).innerText();
+    assert.ok(line.includes(title), line);
+    assert.doesNotMatch(line, /Skill 805|\d+\/\d+/);
+    if (item.startsWith("9")) assert.match(line, /Correction/);
+  }
+  assert.match(await list.innerText(), /Which quotient equals log₇ 3\?/);
+  assert.equal(await list.locator('a[href="#im3-confirm-805"], option[value="M"]').count(), 0);
+  for (const invalid of [
+    [miss.replace("component", "direct")],
+    [miss.replace(logs, graph)],
+    [earlier, earlier + "\t\t" + logs],
+  ]) {
+    assert.match(await submit(...invalid), /row 1|row 2|conflict/i);
+    assert.equal(await list.innerText(), "");
+  }
+
+  // Build the expected imports from the app's curriculum, independently of the report's links.
+  const read = (name) => JSON.parse(readFileSync(new URL("../../../apps/math/curriculum/" + name + ".json", import.meta.url)));
+  const { assigned, standards } = read("im3/skill-graph/im3-independent-practice-credit");
+  const { skills, merged } = read("skill-links");
+  const changes = read("im3/exercise-skills");
+  const bank = JSON.parse(await page.textContent("#im3-checks"));
+  const titles = new Map(skills.map(({ id, title }) => [id, title]));
+  const lines = Object.entries(assigned).flatMap(([task, old]) => {
+    const id = merged[changes[task]] ?? changes[task];
+    if (!id || id === (merged[old] ?? old)) return [];
+    const [max] = bank[task];
+    return standards[id].map(({ code, scope, plus }) =>
+      [at, ...task.split("-"), 1, max, max, code, scope, plus ? 1 : 0, "", titles.get(id)].join("\t"),
+    );
+  });
+  const parsed = await page.evaluate((text) => readIm3Evidence(text).attempts.length, lines.join("\n"));
+  assert.equal(parsed, 124);
+});
+
 test("review IM3 evidence with distinct periods and preserve manual decisions", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
@@ -1540,11 +1602,11 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   assert.match(await message.innerText(), /2 duplicate rows/);
   assert.match(await message.innerText(), /1 attempt after the current cutoff/);
   assert.match(await standard("N-CN.C.7").innerText(), /1\.5-8.*Skill 755 · draft.*Direct skill and lesson/s);
-  assert.match(await standard("N-CN.C.7").innerText(), /Attempt 1.*7\/7.*Direct/s);
-  assert.match(await standard("N-CN.C.7").innerText(), /Attempt 2.*2\/7.*Direct/s);
+  assert.match(await standard("N-CN.C.7").innerText(), /Attempt 1 · Correct · .*Direct/);
+  assert.match(await standard("N-CN.C.7").innerText(), /Attempt 2 · Partly correct · .*Direct/);
   assert.doesNotMatch(await standard("N-CN.C.7").innerText(), /Attempt 3/);
   assert.match(await standard("A-REI.B.4b").innerText(), /Component/);
-  assert.match(await standard("A-REI.B.4b").innerText(), /0\/8.*Direct/s);
+  assert.match(await standard("A-REI.B.4b").innerText(), /Not correct yet.*Direct/s);
   assert.equal(await decide("S-ID.B.6", "Earlier").count(), 0);
   assert.match(await standard("S-ID.B.6").innerText(), /subpart/);
   assert.equal(await decide("S-ID.B.6a", "Earlier").count(), 1);
@@ -1568,7 +1630,7 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   assert.equal(await decide("N-CN.C.7", "Current").locator('option[value="M"]').count(), 0);
   assert.doesNotMatch(await standard("N-CN.C.7").innerText(), /Common Core checks/);
   assert.equal(await full("N-CN.C.7", "Current").count(), 0);
-  assert.match(await standard("N-CN.C.7").innerText(), /Attempt 2 · 2\/7 · Correction/);
+  assert.match(await standard("N-CN.C.7").innerText(), /Attempt 2 · Partly correct · Correction/);
   assert.equal(await decide("N-CN.C.7", "Current").locator('option[value="D"]').count(), 0);
   assert.equal(await full("N-CN.C.7", "Earlier").count(), 1);
   // A different exercise can supply independent work in the current period.
@@ -1930,7 +1992,7 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   await pull("Current cutoff (UTC)").fill("2026-12-15");
   await evidence.fill(taskRows("2.1-3", "2026-12-05T00:00:00.000Z").join("\n"));
   await inspect.click();
-  assert.match(await standard("A-SSE.A.1a").innerText(), /8\/8.*Component/);
+  assert.match(await standard("A-SSE.A.1a").innerText(), /Correct.*Component/);
   assert.equal(await decide("A-SSE.A.1a", "Current").locator('option[value="M"]').count(), 0);
   assert.equal(await decide("A-SSE.A.1a", "Current").inputValue(), "U");
   const exercise = (key) => taskRows(key, "2026-12-05T00:00:00.000Z");
@@ -2046,7 +2108,7 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   assert.match(await message.innerText(), /1 task · 2 attempts/);
   assert.equal(await full("S-IC.B.6", "Earlier").isChecked(), false);
   assert.equal(await full("S-IC.B.6", "Current").count(), 0);
-  assert.match(await standard("S-IC.B.6").innerText(), /Attempt 2 · 8\/8 · Correction/);
+  assert.match(await standard("S-IC.B.6").innerText(), /Attempt 2 · Correct · Correction/);
   await decide("S-IC.B.6", "Earlier").selectOption("D");
   await full("S-IC.B.6", "Earlier").check();
   assert.equal(await mastery("S-IC.B.6"), 0);
@@ -2516,7 +2578,7 @@ test("carry IM3 scored checks to their source lessons without changing standards
   assert.match(await message.innerText(), /missing attempt.*1\.5-8/i);
   assert.equal(await probes.count(), 1);
   assert.match(await probes.innerText(), /9\.3/);
-  assert.match(await page.innerText("#im3-review-list"), /1\.5-8 · Attempt 1 · 5\/7/);
+  assert.match(await page.innerText("#im3-review-list"), /1\.5-8 · Attempt 1 · Partly correct/);
   await submit(later, latest, row("1.5-8", 2, 7, 7, undefined, 0, 10));
   assert.equal(await probes.count(), 0);
   assert.doesNotMatch(await message.innerText(), /missing attempt/i);
@@ -3684,7 +3746,7 @@ test("review IM2 checkpoints by date without awarding standards or placement", a
   await end.fill("2026-12-15");
   await run([late, miss, first, miss]);
   assert.match(await message.innerText(), /2 attempts.*1 duplicate.*1 after/);
-  assert.match(await results.innerText(), /Rhombi and Squares.*Earlier.*Attempt 1.*1\/1.*Current.*Attempt 2.*0\/1/s);
+  assert.match(await results.innerText(), /Rhombi and Squares.*Earlier.*Attempt 1 · Correct.*Current.*Attempt 2 · Not correct yet/s);
   assert.doesNotMatch(await results.innerText(), /Attempt 3/);
   assert.equal((await results.innerText()).match(/G-CO.C.11/g)?.length, 1);
   assert.equal(await results.locator('a[href="#prerequisites-552"]').count(), 1);
@@ -4064,7 +4126,7 @@ test("review IM1 practice without backdating help or giving credit for correctio
   assert.match(await message.innerText(), /2 attempts.*1 duplicate.*1 after/);
   assert.match(
     await results.innerText(),
-    /Earlier.*Attempt 1.*Incorrect.*specific.*Earlier step.*Correct after a hint.*Retry problem.*solution.*Current.*Attempt 2.*Incorrect.*general.*Earlier step.*Correct before a hint.*Retry problem.*hint given/s,
+    /Earlier.*Attempt 1.*Not correct yet.*specific.*Earlier step.*Correct after a hint.*Retry problem.*solution.*Current.*Attempt 2.*Not correct yet.*general.*Earlier step.*Correct before a hint.*Retry problem.*hint given/s,
   );
   assert.doesNotMatch(await results.innerText(), /Attempt 3|\/1/);
   assert.match(await results.innerText(), /F-IF.B.6/);
@@ -4161,10 +4223,10 @@ test("review AP Precalculus grades only after the latest grade and the submissio
   assert.equal(await grades.count(), 3);
   assert.match(
     await grades.filter({ hasText: "Independent Practice" }).innerText(),
-    /Current.*Version 4.*1\.5\/2.*Submitted.*12-01T12.*Last graded.*12-02T00/s,
+    /Current.*Version 4.*Partly correct.*Submitted.*12-01T12.*Last graded.*12-02T00/s,
   );
-  assert.match(await grades.filter({ hasText: "Guided Practice" }).innerText(), /Earlier.*0\/2/);
-  assert.match(await grades.filter({ hasText: "Reflection" }).innerText(), /Earlier.*2\/2/);
+  assert.match(await grades.filter({ hasText: "Guided Practice" }).innerText(), /Earlier.*Not correct yet/);
+  assert.match(await grades.filter({ hasText: "Reflection" }).innerText(), /Earlier.*Correct/);
   assert.equal(await results.locator("select,input,button,textarea").count(), 0);
   assert.equal(await page.locator("#standard-summary").innerText(), "");
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -4281,7 +4343,7 @@ test("review AP Precalculus grades only after the latest grade and the submissio
   await current.fill("2026-12-16");
   assert.equal(await results.innerText(), "");
   await run(after);
-  assert.match(await results.innerText(), /1\.5\/2/);
+  assert.match(await results.innerText(), /Partly correct/);
   await panel.getByRole("button", { name: "Clear AP review" }).click();
   for (const field of [earlier, current, rows]) assert.equal(await field.inputValue(), "");
   assert.equal(await results.innerText(), "");
@@ -4923,7 +4985,7 @@ test("use the step and retry separately and retire guidance after a later correc
   assert.match(await note.innerText(), /Repeat the earlier step without a hint/);
   assert.match(await note.innerText(), /Confirm the target without help/);
   assert.equal(await note.locator("a").first().getAttribute("href"), "#skills-692");
-  assert.match(await list.innerText(), /0\/1.*Correct after a hint.*Correct before a hint/s);
+  assert.match(await list.innerText(), /Not correct yet.*Correct after a hint.*Correct before a hint/s);
   assert.match(await panel.innerText(), /Only the checkpoint has a date/);
   await run(miss + "\tspecific\tcorrect\thint");
   assert.match(await list.innerText(), /Follow-up dates unavailable.*Correct before a hint.*Incorrect, hint given/s);
@@ -5646,7 +5708,7 @@ test("connect current AP misses only when the same earlier operation needs a che
   assert.equal(await note(911).count(),0);
   assert.match(await length.innerText(), /Check parts 2, 3 first/);
   assert.equal(await length.locator("[data-step-check]").count(),1,"Keep optional help");
-  assert.match(await report.innerText(), /4\/7.*Missed parts in question order · 2, 3, 5/);
+  assert.match(await report.innerText(), /Partly correct.*Missed parts in question order · 2, 3, 5/);
   await run(speed,next,radius);
   assert.match(await note(967).innerText(), /attempt 1.*skill 911/);
   assert.match(await note(911).innerText(), /skill 967/);
@@ -5798,6 +5860,27 @@ test("AP practice history separates the latest missed operations from written wo
   }
   const opposite = "Locate a negative radius on the opposite ray";
   const positive = "Keep a positive radius on the input ray";
+  // Earlier tangent questions supplied the point. Earlier polar questions omitted three radii.
+  for (const [id, n, oldMiss, added, max, newMisses, oldPart, newParts] of [
+    [919,1,"slope","x",8,"x,slope",1,"1, 3"],
+    [925,8,"ray","r1",9,"r1,ray",3,"3, 6"],
+  ]) {
+    await run(row(earlier,id,n,5,6,added));
+    assert.match(await message.innerText(), /row 1/);
+    assert.equal(await list.innerText(), "");
+    await run(row(earlier,id,n,5,6,oldMiss), row(current,id,n+1,max-2,max,newMisses));
+    const attempts = await list.locator("[data-practice-row] > ul > li").allInnerTexts();
+    assert.equal(attempts.length, 2, id);
+    assert.ok(attempts[0].endsWith("Missed parts in question order · " + oldPart));
+    assert.ok(attempts[1].endsWith("Missed parts in question order · " + newParts));
+    assert.equal(await list.locator("[data-comparison], [data-repeat]").count(), 0);
+    assert.match(await list.innerText(), id === 919 ? /Check part 1 first.*part 3/ : /Part 6 · Keep a positive radius/);
+  }
+  await run(row(earlier,919,1,7,8,"axes"), row(current,919,2,6,8,"slope,axes"));
+  assert.match(await list.innerText(), /Newly missed · 3.*Missed both times · 4/s);
+  await run(row(earlier,925,8,7,9,"ray,pole"),row(current,925,9,6,9,"r1,ray,pole"));
+  assert.match(await list.innerText(), /Part 6.*different.*sign/);
+  assert.match(await list.innerText(), /Newly missed · 3.*Missed both times · 7/s);
   const ray = (time,n) => row(time,925,n,5,6,"ray");
   for (const n of [9,10,11,12,1,2,3,4,5,6,7,8,13,21]) {
     await run(ray(current,n));
@@ -5853,13 +5936,13 @@ test("AP practice history separates the latest missed operations from written wo
   await run(success,firstMiss);
   assert.match(await list.innerText(), /missing attempt.*date/i);
   assert.equal(await list.locator("[data-operation]").count(),0);
-  assert.match(await list.innerText(),/Attempt 1.*4\/5/);
+  assert.match(await list.innerText(),/Attempt 1.*Partly correct/);
   await run(firstMiss,success,row("2026-12-10T00:00:00.000Z",870,2,5,5,"-"));
   assert.equal(await list.locator("[data-operation]").count(),0);
   assert.doesNotMatch(await list.innerText(), /missing attempt/i);
   await run(success, miss, prior, miss);
   assert.match(await message.innerText(),/2 attempts.*1 duplicate.*1 after/);
-  assert.match(await list.innerText(),/Earlier.*Attempt 1.*4\/5.*Current.*Attempt 2.*3\/5/s);
+  assert.match(await list.innerText(),/Earlier.*Attempt 1.*Partly correct.*Current.*Attempt 2.*Partly correct/s);
   assert.equal(await list.locator("[data-operation]").count(),2);
   assert.match(await list.innerText(),/Least polynomial degree/);
   assert.match(await list.innerText(),/Count the degree contributed/);
@@ -5870,7 +5953,7 @@ test("AP practice history separates the latest missed operations from written wo
   assert.equal(await list.innerText(),"");
   await run(success, prior, miss);
   assert.equal(await list.locator("[data-operation]").count(),0);
-  assert.match(await list.innerText(),/Attempt 2.*3\/5.*Attempt 3.*5\/5/s);
+  assert.match(await list.innerText(),/Attempt 2.*Partly correct.*Attempt 3.*Correct/s);
   await run(prior);
   assert.equal(await list.locator("[data-operation]").count(),0);
   await run(prior,success);
@@ -5900,7 +5983,7 @@ test("AP practice history separates the latest missed operations from written wo
   });
   await run(...all);
   assert.equal(await list.locator("article").count(),112);
-  assert.equal(await list.locator("[data-operation]").count(),449);
+  assert.equal(await list.locator("[data-operation]").count(),451);
   assert.equal(await list.locator("[data-ap-written]").count(),112);
   assert.equal(await list.locator(".key:visible").count(),0);
   for(const [id,topic] of [[860,"1.2"],[843,"3.1"],[942,"3.2"],[912,"3.3"],[915,"3.5"],[850,"3.6"],[917,"3.7"]]) {
@@ -5939,7 +6022,7 @@ test("AP practice history separates the latest missed operations from written wo
     }
     return [links.length,matched];
   });
-  assert.equal(routes[0], 449);
+  assert.equal(routes[0], 451);
   assert.ok(routes[1] > 0);
   for (const [id, task] of Object.entries(tasks)) {
     const article = list.locator('[data-practice-row="'+id+'"]');
@@ -8182,18 +8265,17 @@ test("date each IM1 and IM2 follow-up at the cutoff without changing the checkpo
     assert.match(await note.innerText(), /Finish the retry problem after the hint/);
     assert.doesNotMatch(midway, /2026-12-04|showed the solution/);
     const full = await run("2026-12-04", row);
-    assert.match(full, im1 ? /Incorrect\./ : /0\/1/);
+    assert.match(full, /Not correct yet\./);
     assert.match(full, /showed the solution.*Current · 2026-12-04/s);
     assert.match(await note.innerText(), /Review the missed part/);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     const corrected = base.replace(first, third) + (im1 ? "\tcorrect\tnone\tnone" : "\t1");
     const direct = await run("2026-12-04", corrected, row);
-    const success = im1 ? "Correct." : "1/1.";
-    assert.ok(direct.includes("Attempt 1 · " + success + " First try."), direct);
+    assert.ok(direct.includes("Attempt 1 · Correct. First try."), direct);
     assert.equal(await note.count(), 0);
     const later = corrected.replace("\t1\t", "\t2\t").replace(third, fourth);
     const review = await run("2026-12-04", later, row);
-    assert.ok(review.includes("Attempt 2 · " + success + " Later attempt."), review);
+    assert.ok(review.includes("Attempt 2 · Correct. Later attempt."), review);
     assert.doesNotMatch(review, /First try/);
     assert.equal(await note.count(), 0);
     assert.match(await run("2026-12-04", later), /Later attempt\..*Missing attempt/s);
@@ -8897,7 +8979,7 @@ test("route entry to the course checks and separate the standard from the operat
       JSON.parse(
         readFileSync(
           new URL(
-            "../../../apps/integrated-math-" + course.at(-1) + "/curriculum/" + name + ".json",
+            `../../../apps/math/curriculum/${course.toLowerCase()}/${name}.json`,
             import.meta.url,
           ),
           "utf8",
@@ -10142,7 +10224,7 @@ test("compare IM1 and IM2 work with AP operations without requiring IM3", async 
   assert.equal(await one.locator("..").getAttribute("data-operation"),"Subtract the prediction from the observation");
   await consent("im2").check();
   assert.equal(await two.count(),1);
-  assert.match(await two.innerText(),/IM2 12.9.*Checkpoint.*f\(g\(3\)\).*1\/1/s);
+  assert.match(await two.innerText(),/IM2 12.9.*Checkpoint.*f\(g\(3\)\).*Correct/s);
   assert.equal(await two.locator("..").getAttribute("data-operation"),"Feed the inner result to the outer rule");
   const retryRow = ["IM2",begin,"module-12-lesson-9",1,0,"outer","correct","assisted",follow,stamp(7)+","+stamp(9)].join("\t");
   await review("im2",[retryRow]);
@@ -10233,7 +10315,7 @@ test("compare IM1 and IM2 work with AP operations without requiring IM3", async 
     await consent("im1").check();
     assert.equal(await one.count(),1,"Compare the rate once, even if both components are wrong");
     assert.equal(await one.locator("..").getAttribute("data-operation"),"Calculate a signed rate from two observations");
-    assert.match(await one.innerText(),/IM1 4\.2.*Checkpoint.*0\/1.*Follow-up.*decreases by 15.*Incorrect, hint given/s);
+    assert.match(await one.innerText(),/IM1 4\.2.*Checkpoint.*Not correct yet.*Follow-up.*decreases by 15.*Incorrect, hint given/s);
     assert.doesNotMatch(await one.innerText(),/10\.4|Correct after a hint/);
   }
   const speed = row(967,["speed"],2,11);
@@ -10417,7 +10499,7 @@ test("compare keyed IM3 work with current AP misses only for the same curriculum
   assert.equal(await confirm.isChecked(), false);
   await review("transfer", [miss]);
   await confirm.check();
-  assert.match(await matches.innerText(), /2\.4-2.*7\/8/);
+  assert.match(await matches.innerText(), /2\.4-2.*Partly correct/);
   assert.match(await matches.innerText(), /remainder.*both/is);
   assert.equal(await matches.locator("a").getAttribute("href"), "#im3-step-2.4-2.remainder");
   assert.equal(await matches.locator("li").count(), 1);
@@ -10591,7 +10673,7 @@ test("compare keyed IM3 work with current AP misses only for the same curriculum
   assert.deepEqual(bank["6.3-5"][1][base], bank["6.3-5"][1][common]);
   await review("im3", [many(im3("6.3-5", "02", 1, base), [base, common])]);
   await confirm.check();
-  assert.match(await matches.innerText(), /IM3 6\.3-5.*3\/5/);
+  assert.match(await matches.innerText(), /IM3 6\.3-5.*Partly correct/);
   assert.deepEqual(await matches.locator("a").evaluateAll(links => links.map(a => a.hash)), [
     "#im3-step-6.3-5." + base,
   ]);
@@ -10600,8 +10682,8 @@ test("compare keyed IM3 work with current AP misses only for the same curriculum
     const row = many(model, ["independent-28-" + input, quotient]);
     await review("im3", [row.replace("independent-28-unknown,", "")]);
     await confirm.check();
-    assert.match(await matches.innerText(), /IM3 6\.3-6.*7\/9/);
-    assert.match(await calculator.innerText(), /Attempt 1 · 4\/5/);
+    assert.match(await matches.innerText(), /IM3 6\.3-6.*Partly correct/);
+    assert.match(await calculator.innerText(), /Attempt 1 · Partly correct/);
     assert.equal(await calculator.locator("[data-step-check]").getAttribute("href"), "#entry-805");
     assert.equal(await calculator.locator('a[href="#return-805"]').count(), 1);
     if (input === "calendar-year") {
@@ -10693,7 +10775,7 @@ test("compare keyed IM3 work with current AP misses only for the same curriculum
   }
   await review("im3", [many(logPair, ["g-base", "g-rule", "g-left", "g-right"])]);
   await confirm.check();
-  assert.match(await matches.innerText(), /IM3 6\.1-7.*8\/12/);
+  assert.match(await matches.innerText(), /IM3 6\.1-7.*Partly correct/);
   assert.equal(await matches.locator("a").count(), 0);
   for (const task of ["2.4-2", "2.4-3", "2.4-6"]) {
     for (const [prior, field, part] of [
@@ -10706,7 +10788,7 @@ test("compare keyed IM3 work with current AP misses only for the same curriculum
       await review("im3", [many(im3(task, "02", 1, field), [prior, field])]);
       await review("transfer", [ap("767", "08", 1, part)]);
       await confirm.check();
-      assert.match(await matches.innerText(), /6\/8/);
+      assert.match(await matches.innerText(), /Partly correct/);
       assert.equal(await matches.locator("a").count(), 0, task + " " + prior + " affects " + field);
     }
     const linked = many(im3(task, "02", 1, "remainder"), ["second-product", "remainder"]);
@@ -10716,7 +10798,7 @@ test("compare keyed IM3 work with current AP misses only for the same curriculum
     const retry = many(im3(task, "04", 2, "remainder"), ["remainder", "restriction"]);
     await review("im3", [linked, retry]);
     await confirm.check();
-    assert.match(await matches.innerText(), /Correction 1.*6\/8/);
+    assert.match(await matches.innerText(), /Correction 1.*Partly correct/);
     assert.equal(await matches.locator("a").getAttribute("href"), "#im3-step-" + task + ".remainder");
   }
   await review("im3", [many(im3("6.1-5", "02", 1, "first-left"), ["first-left", "first-right", "second-left"])]);
@@ -10737,10 +10819,10 @@ test("compare keyed IM3 work with current AP misses only for the same curriculum
   await review("transfer", [miss]);
   await review("im3", [im3("2.4-2", "01"), im3("2.4-2", "16", 2), im3("2.4-2", "17", 3)]);
   await confirm.check();
-  assert.match(await matches.innerText(), /First attempt.*8\/8/);
+  assert.match(await matches.innerText(), /First attempt · Correct/);
   await review("im3", [first, im3("2.4-2", "05", 2)]);
   await confirm.check();
-  assert.match(await matches.innerText(), /Correction.*8\/8/);
+  assert.match(await matches.innerText(), /Correction 1 · Correct/);
   assert.doesNotMatch(await matches.innerText(), /remainder.*both/is);
   for (const lines of [[first, im3("2.4-2", "16", 3)], [im3("2.4-2", "08")], [im3("2.4-2", "10")],
     [first, im3("2.4-2", "11", 3)], [im3("2.4-2", "03", 2)]]) {
@@ -10914,13 +10996,18 @@ test("compare AP 919, 911, 913, 942 and 918 with matching IM3 unit circle and ta
     assert.equal(await matches.count(),0);
   }
   const slope = im3("9.2-3");
+  const changed = (errors) => ap(errors, 2, "09").with(5, 8 - errors.split(",").length).with(6, 8);
+  await compare([slope], [ap("slope"), changed("x,slope")]);
+  assert.equal(await matches.count(), 0, "Check the new coordinate before inferring a slope error.");
+  await compare([slope], [ap("slope"), changed("slope")]);
+  assert.equal(await matches.locator("a").getAttribute("href"), "#im3-step-9.2-3.tangent");
   const axis = im3("9.2-4");
   const circle = im3("9.3-2");
   const correct = matches.locator("[data-im3-correct]");
   const success = im3("9.2-9", "", 1, "05");
   await compare([success, slope], [ap("slope")]);
   assert.equal(await correct.count(), 1);
-  assert.match(await correct.innerText(), /IM3 9\.2-9.*2026-12-05.*First attempt.*8\/8.*signed ratio y\/x/is);
+  assert.match(await correct.innerText(), /IM3 9\.2-9.*2026-12-05.*First attempt · Correct.*signed ratio y\/x/is);
   assert.match(await matches.innerText(), /correct.*before the AP error.*without help.*no automatic credit/is);
   assert.doesNotMatch(await matches.innerText(), /Both answers need review/);
   assert.equal(await matches.locator("a").getAttribute("href"), "#im3-step-9.2-3.tangent");
@@ -10928,7 +11015,7 @@ test("compare AP 919, 911, 913, 942 and 918 with matching IM3 unit circle and ta
   await page.locator("#compare-accounts").uncheck();
   assert.equal(await correct.count(), 0);
   await compare([slope, im3("9.2-9", "tangent", 1, "03"), im3("9.2-9", "radius", 2, "05")], [ap("slope")]);
-  assert.match(await correct.innerText(), /Correction 1.*7\/8.*signed ratio y\/x/is, "The radius cancels");
+  assert.match(await correct.innerText(), /Correction 1.*Partly correct.*signed ratio y\/x/is, "The radius cancels");
   await compare([slope, im3("9.3-2", "sine", 1, "05")], [ap("slope")]);
   assert.equal(await correct.count(), 0, "The special-angle ratio requires both coordinates");
   await compare([slope, im3("9.3-2", "cosecant", 1, "05")], [ap("slope")]);
@@ -11055,7 +11142,7 @@ test("keep paper results on their checkpoint and withhold later recordings", asy
     const paper = row + "\tpaper.v1\t2026-12-15T23:59:59.999Z\tindependent";
     const result = await run(paper, paper);
     assert.match(result, /Earlier.*Attempt 1.*Paper result · Correct without help · Recorded in the current period · 2026-12-15T23:59:59.999Z/s);
-    assert.match(result, course === "im1" ? /Incorrect.*Correct before a hint/s : /1\/1/);
+    assert.match(result, course === "im1" ? /Not correct yet.*Correct before a hint/s : /Correct\. First try/);
     assert.match(await at("message").innerText(), /1 attempt.*1 duplicate/);
     assert.doesNotMatch(result, /latest checkpoint has an error/);
     const advice = at("list").locator("[data-paper-review]");
@@ -11068,7 +11155,7 @@ test("keep paper results on their checkpoint and withhold later recordings", asy
       (course === "im1" ? "\tspecific" : "\t0\tspecific") + "\tnone\tnone";
     const paperResult = miss + paper.slice(paper.indexOf("\tpaper.v1"));
     const review = await run(paperResult);
-    assert.match(review, course === "im1" ? /Incorrect/ : /0\/1/);
+    assert.match(review, /Not correct yet/);
     assert.equal(await advice.count(), 1);
     assert.doesNotMatch(review, /Ask for the earlier step before deciding what to teach/);
     assert.equal(await at("list").locator("[data-follow-up]").count(), 1);
@@ -11397,7 +11484,7 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
     for (const name of earlier) {
       const item = im1["module-" + name.replace(".", "-lesson-")];
       assert.ok((await block.innerText()).includes(item.checkpoint.prompt));
-      assert.match(await block.innerText(), /Checkpoint.*Attempt 1 · 1\/1/s);
+      assert.match(await block.innerText(), /Checkpoint.*Attempt 1 · Correct/s);
     }
   }
   assert.match(await page.locator('[data-im1-checkpoint="9.2"]').innerText(), /smaller.*larger/is);
@@ -11414,7 +11501,7 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
       const item = im1["module-" + name.replace(".", "-lesson-")];
       assert.ok((await block.innerText()).includes(item.review.retry.prompt));
     }
-    assert.match(await block.innerText(), /0\/1.*Retry problem.*Incorrect, hint given/s);
+    assert.match(await block.innerText(), /Not correct yet.*Retry problem.*Incorrect, hint given/s);
     assert.doesNotMatch(await block.innerText(), /Correct after a hint|2026-12-06/);
   }
   await run("im2", [im2Miss("9.3").replace(end, "2026-12-07T10:00:00.000Z")]);
@@ -12014,7 +12101,7 @@ test("compare IM1 operations with current IM3 misses without an IM2 account", as
   assert.equal(await matches.count(), 0);
   await check.check();
   assert.equal(await matches.count(), 1);
-  assert.match(await matches.innerText(), /IM1 4.2.*Checkpoint.*0\/1.*Follow-up.*Incorrect, hint given/s);
+  assert.match(await matches.innerText(), /IM1 4.2.*Checkpoint.*Not correct yet.*Follow-up.*Incorrect, hint given/s);
   assert.doesNotMatch(await matches.innerText(), /Correct after a hint|2026-12-04/);
   assert.equal(await page.locator("#im3-review-list option[value=M]").count(), 0);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -12419,7 +12506,7 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
     await consent.check();
     assert.equal(await matches.count(), 1);
     const text = await matches.innerText();
-    assert.match(text, /IM2 7\.2.*Checkpoint.*0\/1.*fraction for one draw/s);
+    assert.match(text, /IM2 7\.2.*Checkpoint.*Not correct yet.*fraction for one draw/s);
     assert.equal(text.includes(steps["module-7-lesson-2"].retry.prompt), time === hint);
     assert.doesNotMatch(text, /Follow-up/);
   }
@@ -12458,11 +12545,11 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   assert.equal(await matches.count(), 2);
   const match = (id) => page.locator('a[href="#im3-step-' + id + '"] + [data-im2-context]');
   const square = match("1.5-4.constant");
-  assert.match(await square.innerText(), /IM2 12.5.*0\/1.*Incorrect, hint given/s);
+  assert.match(await square.innerText(), /IM2 12.5.*Not correct yet.*Incorrect, hint given/s);
   assert.ok((await square.innerText()).includes(questions["module-12-lesson-5"].prompt));
   assert.ok((await square.innerText()).includes(steps["module-12-lesson-5"].specific.prompt));
   assert.doesNotMatch(await square.innerText(), /Correct after a hint|2026-12-04/);
-  assert.match(await match("1.6-2.discriminant").innerText(), /IM2 12.6.*1\/1/s);
+  assert.match(await match("1.6-2.discriminant").innerText(), /IM2 12.6.*Correct/s);
   assert.equal(await match("1.6-2.denominator").count(), 0);
   assert.equal(await page.locator("#im3-review-list option[value=M]").count(), 0);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -12502,12 +12589,12 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   await show("im2", [before + "\tgeneral\tcorrect\tnone\t" + hint + "\t-"]);
   await consent.check();
   assert.match(await matches.innerText(), /Correct before a hint/);
-  assert.doesNotMatch(await matches.innerText(), /0\/1/);
+  assert.doesNotMatch(await matches.innerText(), /Not correct yet/);
   await show("im3", [error]);
   assert.equal(await matches.count(), 0);
   await show("im2", [before + "\tspecific\tassisted\tnone\tpaper.v1\t" + hint + "\tindependent"]);
   await consent.check();
-  assert.match(await matches.innerText(), /0\/1/);
+  assert.match(await matches.innerText(), /Not correct yet/);
   assert.doesNotMatch(await matches.innerText(), /after a hint|without help/);
   for (const rows of [
     [attempt("1.5-4", ["constant"], at, 2)],
@@ -12551,7 +12638,7 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
     const text = await sine.innerText();
     assert.ok(text.includes(triangle.step.prompt));
     assert.ok(!text.includes(triangle.specific.prompt));
-    assert.match(text, /Checkpoint.*0\/1.*Follow-up.*Correct before a hint/s);
+    assert.match(text, /Checkpoint.*Not correct yet.*Follow-up.*Correct before a hint/s);
     assert.equal(text.includes(triangle.retry.prompt), !!outcome);
     if (outcome) assert.ok(text.includes("Retry problem") && text.includes(outcome));
     if (when !== after) assert.doesNotMatch(text.split("IM2 4.5 · Checkpoint")[1], /Correct after a hint|2026-12-04/);
@@ -12857,7 +12944,7 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   assert.equal(await matches.count(), 2);
   assert.match(await page.innerText("#bridge-message"), /Check the IM2 paper separately/);
   assert.match(await matches.first().innerText(), /IM2 12.2.*Paper result.*Correct with help.*does not identify the question/s);
-  assert.doesNotMatch(await matches.first().innerText(), /1\/1|0\/1/);
+  assert.doesNotMatch(await matches.first().innerText(), /Attempt \d+ · (?:Correct|Not correct yet) ·|1\/1|0\/1/);
   await consent.uncheck();
   assert.equal(await matches.count(), 0);
   for (const source of [graph, paper(at,"retry"), paper(later,"retry"), paper(hint,"withdrawn"),
