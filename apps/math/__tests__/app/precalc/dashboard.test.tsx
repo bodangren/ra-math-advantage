@@ -183,9 +183,11 @@ it("resumes the unfinished topic before a practice-only review or optional step"
     base + "1.6#" + end + "-guided_practice",
   );
   expect(screen.getByText(/Count copies/)).toHaveTextContent(
-    /1 of 3.*next question does not check/,
+    /needs 2 more.*next question does not check/,
   );
-  expect(screen.getByText(/Find the real part/)).toHaveTextContent(/2 of 3.*next question checks/);
+  expect(screen.getByText(/Find the real part/)).toHaveTextContent(
+    /needs 1 more.*next question checks/,
+  );
   expect(query).toHaveBeenCalledTimes(2);
 });
 

@@ -89,16 +89,21 @@ export function lessonResults(stableActivityId: string | undefined, row: Submiss
 }
 
 const checks = new Map(transferSkills.map((check) => [`${check.nodeId}.transfer.v1`, check]));
-/** The parts of an AP check that prove another skill than the check. A part with null proves none. */
+/**
+ * The parts of an AP check that prove another skill than the check. These parts must prove that skill
+ * also if all the other answers are wrong. A part with null proves none: one entry of a matrix does
+ * not prove the matrix, and a prediction depends on the fitted model.
+ */
 const partSkills: Record<string, Record<string, string | null>> = checkPartSkills;
+/** The check has 12 questions. Attempt 13 shows the first one again. */
+export const CHECK_QUESTIONS = 12;
 const TANGENT_INVERSE = "math.us-hs.skill.find-an-inverse-rule-on-a-restricted-tangent-domain";
 
 /** What one attempt of an AP skill check proves: one result for each skill of its parts. */
 export function checkResults(stableActivityId: string | undefined, row: Submission): Result[] {
   const check = checks.get(stableActivityId ?? "");
   if (!check || !row.attemptOrdinal || row.score === undefined || !row.maxScore) return [];
-  // The check has 12 questions. Attempt 13 shows the first one again.
-  const seed = (row.attemptOrdinal - 1) % 12;
+  const seed = (row.attemptOrdinal - 1) % CHECK_QUESTIONS;
   // Each third question of this check uses tangent.
   const own = check.row === 921 && seed % 3 === 2 ? TANGENT_INVERSE : check.nodeId;
   const groups = Map.groupBy(row.submissionData.parts, ({ partId }) => {

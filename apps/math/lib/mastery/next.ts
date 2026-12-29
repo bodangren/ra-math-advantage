@@ -33,6 +33,35 @@ const NEW_SKILL_RESULTS = 2;
 const isEarlier = (reason: Reason | undefined) =>
   reason === "review" || reason === "check" || reason === "repair";
 
+/** A miss in the last two answers. The student must finish this repair. */
+const inRepair = (own: readonly Result[]) => own.slice(-2).some((result) => !result.correct);
+
+/**
+ * The reviews that are due and that the student can do now, the weakest memory first. This includes
+ * skills of earlier courses. A missed skill is not a review. It needs repair. The teacher report
+ * counts the same reviews.
+ */
+export function dueReviews({
+  results,
+  hasNew,
+  canReview,
+  now,
+}: Pick<Input, "results" | "hasNew" | "canReview" | "now">): string[] {
+  const day = schoolDayStart(now);
+  return [...Map.groupBy(freshResults(results), (result) => result.skillId)]
+    .filter(
+      ([id, own]) =>
+        canReview(id) &&
+        hasNew(id) &&
+        !inRepair(own) &&
+        own.filter((result) => result.at >= day).length < ENOUGH_FOR_TODAY,
+    )
+    .map(([id, own]) => ({ id, memory: skillMemory(own, now)! }))
+    .filter(({ memory }) => memory.due <= now)
+    .sort((a, b) => a.memory.recall - b.memory.recall)
+    .map(({ id }) => id);
+}
+
 /**
  * Selects the next skill for one student. There is one rule for daily practice, for repair and for
  * a student who enters without history:
@@ -54,11 +83,7 @@ export function nextSkill({
   const day = schoolDayStart(now);
   const isOpen = (id: string) =>
     hasNew(id) && of(id).filter((result) => result.at >= day).length < ENOUGH_FOR_TODAY;
-  /** A miss in the last two answers. The student must finish this repair. */
-  const inRepair = (id: string) =>
-    of(id)
-      .slice(-2)
-      .some((result) => !result.correct);
+  const isMissed = (id: string) => inRepair(of(id));
 
   /**
    * The earliest skill to check or repair for a missed target. The result is null if each earlier
@@ -74,7 +99,7 @@ export function nextSkill({
     const known = (id: string) =>
       state(id) === "met" ||
       // One correct answer after the miss is enough for a skill that the student did not miss.
-      (!inRepair(id) && of(id).some((result) => result.at > missedAt && result.correct));
+      (!isMissed(id) && of(id).some((result) => result.at > missedAt && result.correct));
     const list = prerequisitesOf(target).filter(({ id }) => hasNew(id) || of(id).length);
     // The members of a group are methods for one step. One known method is sufficient.
     // Without one, stay with the method that the student started.
@@ -86,10 +111,10 @@ export function nextSkill({
     );
     let wait = false;
     // Repair a known gap before the check of another skill.
-    for (const id of [...steps.filter(inRepair), ...steps.filter((id) => !inRepair(id))]) {
+    for (const id of [...steps.filter(isMissed), ...steps.filter((id) => !isMissed(id))]) {
       const deeper = state(id) === "not met" ? gap(id, of(id).at(-1)!.at, seen) : null;
       if (deeper && deeper !== "wait") return deeper;
-      if (!deeper && isOpen(id)) return { skillId: id, reason: inRepair(id) ? "repair" : "check" };
+      if (!deeper && isOpen(id)) return { skillId: id, reason: isMissed(id) ? "repair" : "check" };
       // A skill with no new question needs the teacher. It must not stop the other work.
       if (deeper || hasNew(id)) wait = true;
     }
@@ -159,14 +184,8 @@ export function nextSkill({
     if (nearest) return { skillId: nearest, reason: "return", target: nearest };
   }
 
-  // Reviews that are due, the weakest memory first. This includes skills of earlier courses.
-  // A missed skill is not a review. It needs repair.
-  const due = [...bySkill.keys()]
-    .filter((id) => canReview(id) && isOpen(id) && !inRepair(id))
-    .map((id) => ({ id, memory: skillMemory(of(id), now)! }))
-    .filter(({ memory }) => memory.due <= now)
-    .sort((a, b) => a.memory.recall - b.memory.recall);
-  const review: NextSkill | null = due[0] ? { skillId: due[0].id, reason: "review" } : null;
+  const [weakest] = dueReviews({ results, hasNew, canReview, now });
+  const review: NextSkill | null = weakest ? { skillId: weakest, reason: "review" } : null;
   // Reviews and repairs take turns. Without this rule, a student with many gaps gets no review.
   const lastEarlier = today.findLast(isEarlier);
   if (review && lastEarlier && lastEarlier !== "review") return review;
@@ -179,7 +198,7 @@ export function nextSkill({
     .filter((id) =>
       targets.includes(id)
         ? state(id) === "not met"
-        : canReview(id) && inRepair(id) && wasMet(of(id)),
+        : canReview(id) && isMissed(id) && wasMet(of(id)),
     )
     .sort(
       (a, b) =>

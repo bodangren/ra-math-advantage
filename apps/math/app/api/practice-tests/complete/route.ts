@@ -12,8 +12,8 @@ const completeSchema = z.object({
 });
 
 /**
- * Records a student test from its answers. The backend calculates the score.
- * This score is for self-study only. The check route shows each key before this route
+ * Records a student test from its answers. The backend calculates and keeps the score.
+ * It is for self-study only, so the browser does not receive it. The check route shows each key before this route
  * receives the answers. Do not use the score for a grade.
  */
 export async function POST(request: Request) {
@@ -28,11 +28,11 @@ export async function POST(request: Request) {
   const parsed = completeSchema.safeParse(body);
   if (!parsed.success) return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
   try {
-    const result = await fetchInternalMutation(internal.study.completePracticeTest, {
+    await fetchInternalMutation(internal.study.completePracticeTest, {
       userId: claims.sub,
       ...parsed.data,
     });
-    return NextResponse.json({ success: true, ...result });
+    return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Failed to save practice test:", error);
     return NextResponse.json({ error: "The test result was not saved." }, { status: 500 });

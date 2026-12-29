@@ -132,6 +132,14 @@ function context(
       return {
         withIndex(_index: string, build: (q: unknown) => unknown) {
           const q = {
+            gte(key: string, value: number) {
+              rows = rows.filter((row) => Number(field(row, key)) >= value);
+              return q;
+            },
+            lte(key: string, value: number) {
+              rows = rows.filter((row) => Number(field(row, key)) <= value);
+              return q;
+            },
             gt(key: string, value: number) {
               rows = rows.filter((row) => Number(field(row, key)) > value);
               return q;

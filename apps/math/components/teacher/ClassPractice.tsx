@@ -8,6 +8,8 @@ export type StudentPractice = {
   reviews: number;
   /** Skills with several misses, or with evidence to give and no new question. */
   help: string[];
+  /** Skills without a new question, and the results of paper questions that the teacher recorded. */
+  usedUp: { skillId: string; title: string; recorded: number }[];
 };
 
 const day = new Intl.DateTimeFormat("en-GB", {

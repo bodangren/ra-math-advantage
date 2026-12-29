@@ -58,6 +58,8 @@ function memoryContext() {
               conditions.set(k, v);
               return q;
             },
+            gte: () => q,
+            lte: () => q,
           };
           configure(q);
           const selected = () =>

@@ -5,6 +5,8 @@ import { CurriculumReviewDownload } from "@/components/teacher/CurriculumReviewD
 import prerequisiteLessons from "@/curriculum/prerequisite-lessons.json";
 import { coursePath } from "@/lib/courses/paths";
 import type { CourseEntry } from "@/lib/courses/registry";
+import { PaperResults } from "@/components/teacher/PaperResults";
+import type { StudentPractice } from "@/components/teacher/ClassPractice";
 import { ObjectiveStates, type ObjectiveRow } from "@/components/courses/ObjectiveStates";
 import { links } from "@/curriculum/prerequisite-practice.json";
 import {
@@ -68,6 +70,7 @@ interface StudentDetailUnit {
 interface StudentDetail {
   practice?: SavedAttempt[];
   objectives?: ObjectiveRow[] | null;
+  usedUp?: StudentPractice["usedUp"];
   prerequisites?: {
     pair: string;
     stage: Stage;
@@ -483,6 +486,12 @@ function StudentDetailView({
           <ObjectiveStates rows={detail.objectives} />
         </section>
       )}
+      <PaperResults
+        key={`${student.id} ${courseKey}`}
+        studentId={student.id}
+        courseKey={courseKey}
+        skills={detail.usedUp ?? []}
+      />
       {!!detail.practice?.length && (
         <section aria-label="Recent practice" className="space-y-2">
           <h2 className="text-lg font-semibold">Recent practice</h2>

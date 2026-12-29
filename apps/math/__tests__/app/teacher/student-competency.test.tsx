@@ -411,7 +411,7 @@ it.each([
       }),
     );
     expect(query).toHaveBeenCalledWith("detail", { ...request, courseKey: course, classId: "g" });
-    expect(screen.getByText("Partly correct")).toBeVisible();
+    expect(screen.queryByText("Partly correct")).toBeNull();
     fireEvent.click(screen.getByText(/Standards without results/));
     expect(screen.getAllByRole("link", { name: /Check standard/ })).toHaveLength(2);
     for (const code of ["F-IF.B.4", own]) {
@@ -439,7 +439,7 @@ it("keeps Integrated Math checks out of AP student reports", async () => {
       params: Promise.resolve({ course: "precalc", studentId: "learner" }),
     }),
   );
-  expect(screen.getByText("Partly correct")).toBeVisible();
+  expect(screen.queryByText("Partly correct")).toBeNull();
   expect(screen.queryByRole("link", { name: /Check standard/ })).toBeNull();
 });
 

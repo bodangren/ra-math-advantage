@@ -1,4 +1,4 @@
-import { objectiveReports } from "./mastery";
+import { masteryReport } from "./mastery";
 import { recentIm3SkillAttempts, recentPrerequisites } from "./study";
 import { beforeClassStart, studentStartUnit } from "./lib/class_start";
 import { courseOf, courseRow, courseLessons, lessonByCourseAndSlug } from "./lib/courses";
@@ -766,6 +766,7 @@ export const getTeacherDashboardData = internalQuery({
               q.eq("studentId", student._id).eq("courseKey", courseOf(args)),
             )
             .order("desc")
+            .filter((q) => q.neq(q.field("reason"), "teacher"))
             .first());
         if (practice && practice.submittedAt <= now)
           lastActiveAt = Math.max(lastActiveAt, practice.submittedAt);
@@ -1343,7 +1344,7 @@ export const getTeacherStudentDetail = internalQuery({
       return { status: "not_found" as const };
     }
 
-    const [organizationName, curriculum, progressRows, practice, prerequisites, objectives] =
+    const [organizationName, curriculum, progressRows, practice, prerequisites, mastery] =
       await Promise.all([
         getOrganizationName(ctx, teacher.organizationId),
         loadProgressPhases(ctx, teacher._id, args.courseKey),
@@ -1353,7 +1354,7 @@ export const getTeacherStudentDetail = internalQuery({
           .collect(),
         courseOf(args) === "im3" ? recentIm3SkillAttempts(ctx, { userId: student._id }) : [],
         recentPrerequisites(ctx, student._id, courseOf(args)),
-        objectiveReports(ctx, student._id, courseOf(args), args.now ?? Date.now()),
+        masteryReport(ctx, student._id, courseOf(args), args.now ?? Date.now()),
       ]);
     const now = args.now ?? Date.now();
     const startUnit = await studentStartUnit(
@@ -1386,12 +1387,53 @@ export const getTeacherStudentDetail = internalQuery({
       snapshot,
       practice,
       prerequisites,
-      objectives,
+      objectives: mastery?.objectives ?? null,
+      usedUp: mastery?.practice.usedUp ?? [],
       units: units.map((unit) =>
         beforeClassStart(unit.unitNumber, startUnit) ? { ...unit, beforeStart: true } : unit,
       ),
       currentLessonId,
     };
+  },
+});
+
+/**
+ * Saves the result of a new question that the teacher gave on paper. The student used all the
+ * questions of the skill, so Daily Practice cannot supply new evidence.
+ */
+export const recordPaperResult = internalMutation({
+  args: {
+    teacherId: v.id("profiles"),
+    studentId: v.string(),
+    courseKey: v.string(),
+    skillId: v.string(),
+    /** The number of recorded results that the page showed. Thus a second click saves nothing. */
+    recorded: v.number(),
+    correct: v.boolean(),
+  },
+  returns: v.boolean(),
+  handler: async (ctx, { teacherId, courseKey, skillId, recorded, correct, ...args }) => {
+    const teacher = await getAuthorizedTeacher(ctx, teacherId);
+    const studentId = ctx.db.normalizeId("profiles", args.studentId);
+    if (!teacher || teacher.metadata?.isDeactivated || !studentId) return false;
+    if (!(await reportStudent(ctx, teacher, { userId: teacherId, courseKey, studentId })))
+      return false;
+    const now = Date.now();
+    const report = await masteryReport(ctx, studentId, courseKey, now);
+    const skill = report?.practice.usedUp.find((item) => item.skillId === skillId);
+    if (skill?.recorded !== recorded) return false;
+    await ctx.db.insert("skill_answers", {
+      studentId,
+      courseKey,
+      reason: "teacher",
+      skillId,
+      form: recorded,
+      version: 0,
+      answers: [],
+      correct: [correct],
+      submittedAt: now,
+    });
+    return true;
   },
 });
 

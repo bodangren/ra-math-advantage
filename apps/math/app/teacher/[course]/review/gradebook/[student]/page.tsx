@@ -1,4 +1,4 @@
-import { outcomeText } from "@/lib/practice/outcome";
+import { outcomeText, stepLeftText } from "@/lib/practice/outcome";
 import { formatSchoolTime } from "@math-platform/app-shell/components";
 import Link from "next/link";
 import type { FunctionReturnType } from "convex/server";
@@ -209,19 +209,17 @@ export default async function TeacherResponses({
                                 <p>{step.earlierLesson}</p>
                                 {step.title === vertexHeight.title ? (
                                   <p>
-                                    Missed on attempt {step.missedAt}. Later correct vertex heights
-                                    · {step.correct}. Only questions 3, 7 and 11 check this step.
-                                    Use a new parabola to check it again.
+                                    Missed on attempt {step.missedAt}. Only questions 3, 7 and 11
+                                    check this step. Use a new parabola to check it again.
                                   </p>
                                 ) : historyTitle ? (
                                   <p>
-                                    Missed on attempt {step.missedAt}. Correct answers ·{" "}
-                                    {step.correct} of 3
+                                    Missed on attempt {step.missedAt}. {stepLeftText(step.correct)}
                                   </p>
                                 ) : (
                                   <p>
-                                    Last miss on attempt {step.missedAt}. Correct since then ·{" "}
-                                    {step.correct} of 3
+                                    Last miss on attempt {step.missedAt}.{" "}
+                                    {stepLeftText(step.correct)}
                                   </p>
                                 )}
                                 <p>

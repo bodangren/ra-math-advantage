@@ -1,4 +1,4 @@
-import { outcomeText } from "@/lib/practice/outcome";
+import { outcomeText, stepLeftText } from "@/lib/practice/outcome";
 import { StudentDashboardLayout } from "@math-platform/app-shell/layout";
 import { practiceFeedback, uncountedPractice } from "@/lib/precalc/practice/submission-client";
 import { OptionalPracticeLink } from "@/components/precalc/student/OptionalPracticeLink";
@@ -246,7 +246,7 @@ export default async function PrecalcDashboard({ learnerId }: { learnerId: strin
                       "Ask your teacher for a new parabola."
                     ) : (
                       <>
-                        {step.correct} of 3 correct answers on this step.{" "}
+                        {stepLeftText(step.correct)}{" "}
                         {step.onNextQuestion && "The next question checks this step."}
                         {step.onNextQuestion === false &&
                           (item.row === 925

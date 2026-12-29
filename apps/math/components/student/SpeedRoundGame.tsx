@@ -52,7 +52,7 @@ function generateQuestions(terms: GlossaryTerm[], count: number): Question[] {
 }
 
 /**
- * Renders a timed speed-round quiz with lives, streaks, and 4-option multiple choice.
+ * Renders a timed speed-round quiz with lives and 4-option multiple choice.
  *
  * @param {SpeedRoundGameProps} props - Speed round game configuration.
  * @returns {JSX.Element} An interactive speed round game.
@@ -63,8 +63,6 @@ export function SpeedRoundGame({ terms, onComplete }: SpeedRoundGameProps) {
   const [timed, setTimed] = useState(true);
   const [missed, setMissed] = useState<Question[]>([]);
   const lives = INITIAL_LIVES - missed.length;
-  const [streak, setStreak] = useState(0);
-  const [bestStreak, setBestStreak] = useState(0);
   const [itemsSeen, setItemsSeen] = useState(0);
   const [itemsCorrect, setItemsCorrect] = useState(0);
   const [feedback, setFeedback] = useState<"correct" | "wrong" | null>(null);
@@ -139,15 +137,9 @@ export function SpeedRoundGame({ terms, onComplete }: SpeedRoundGameProps) {
 
       if (isCorrect) {
         setItemsCorrect((prev) => prev + 1);
-        setStreak((prev) => {
-          const next = prev + 1;
-          setBestStreak((bs) => Math.max(bs, next));
-          return next;
-        });
         setFeedback("correct");
       } else {
         setMissed((prev) => [...prev, question]);
-        setStreak(0);
         setFeedback("wrong");
       }
 
@@ -178,14 +170,11 @@ export function SpeedRoundGame({ terms, onComplete }: SpeedRoundGameProps) {
         <div className="text-5xl">{lives <= 0 ? "💔" : "⏱️"}</div>
         <div className="space-y-2">
           <p className="text-lg text-muted-foreground">
-            Final Score: <span className="font-semibold text-foreground">{itemsCorrect}</span>{" "}
-            correct
-          </p>
-          <p className="text-sm text-muted-foreground">
-            You saw {itemsSeen} question{itemsSeen === 1 ? "" : "s"} in {durationSeconds}s
-          </p>
-          <p className="text-sm text-muted-foreground">
-            Best streak: <span className="font-semibold text-foreground">{bestStreak}</span>
+            {missed.length > 0
+              ? "Study the terms that you missed. Then try again."
+              : itemsSeen > 0
+                ? "You knew each term in this round."
+                : "You did not answer a question in this round."}
           </p>
         </div>
         {missed.length > 0 && (
@@ -224,10 +213,6 @@ export function SpeedRoundGame({ terms, onComplete }: SpeedRoundGameProps) {
             {"❤️".repeat(lives)}
             {"🖤".repeat(INITIAL_LIVES - lives)}
           </span>
-        </div>
-        <div className="flex items-center gap-1">
-          <span className="text-muted-foreground">Streak:</span>
-          <span className="text-foreground font-mono-num">{streak}🔥</span>
         </div>
       </div>
 

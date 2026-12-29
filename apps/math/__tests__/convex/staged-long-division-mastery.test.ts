@@ -191,6 +191,8 @@ function fixture(linkedObjective?: string) {
           selected = selected.filter((row) => row[field] === value);
           return index;
         },
+        gte: () => index,
+        lte: () => index,
       };
       const query = {
         withIndex(_name: string, filter: (value: typeof index) => unknown) {

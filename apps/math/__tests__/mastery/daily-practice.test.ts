@@ -162,7 +162,8 @@ describe("saved answers", () => {
     const answers = fields.map(({ options }: any) => options?.[0] ?? "0");
     const save = (changes: object) =>
       w.run("dailyPractice:saveAnswer", { ...scope("Ana"), skillId, form, answers, ...changes });
-    expect(await save({ form: form + 1 })).toBeNull();
+    const other = question(skillId, form + 1)!.fields.map(([, key]) => String(key));
+    expect(await save({ form: form + 1, answers: other })).toBeNull();
     expect(await save({ skillId: "unknown" })).toBeNull();
     expect(await save({ courseKey: "none" })).toBeNull();
     expect(rows(w)).toHaveLength(0);
@@ -233,7 +234,7 @@ describe("saved answers", () => {
   it("shows the teacher the skills that need help and the reviews that are due", async () => {
     const { w, scope, answer } = await school("im3", "6.1");
     const practice = (now = Date.now()) => w.run("mastery:getPractice", { ...scope("Ana"), now });
-    expect(await practice()).toEqual({ today: 0, lastAt: null, reviews: 0, help: [] });
+    expect(await practice()).toEqual({ today: 0, lastAt: null, reviews: 0, help: [], usedUp: [] });
     for (let i = 0; i < 24; i++) {
       at(0, i);
       await answer(false).catch(() => null);
@@ -241,7 +242,14 @@ describe("saved answers", () => {
     const first = await practice();
     expect(first.today).toBe(rows(w).length);
     expect(first.help.length).toBeGreaterThan(0);
-    expect((await practice(Date.now() + 30 * 86_400_000)).reviews).toBeGreaterThan(0);
+    // A missed skill needs repair and not a review.
+    expect((await practice(Date.now() + 30 * 86_400_000)).reviews).toBe(0);
+    for (let day = 1; day < 8; day++)
+      for (let i = 0; i < 12; i++) {
+        at(day, i);
+        await answer(true).catch(() => null);
+      }
+    expect((await practice(Date.now() + 60 * 86_400_000)).reviews).toBeGreaterThan(0);
   });
 
   it("does not bring AP Precalculus reviews into Integrated Math 3", async () => {

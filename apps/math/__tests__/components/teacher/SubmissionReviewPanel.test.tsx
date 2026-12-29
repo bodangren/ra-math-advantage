@@ -447,7 +447,7 @@ describe("SubmissionReviewPanel", () => {
     fireEvent.click(first.getByRole("button", { name: "Review" }));
     const current = first.getByRole("region", progress);
     expect(current).toHaveTextContent("Lesson 1.5 · Example 4");
-    expect(current).toHaveTextContent("1 of 3");
+    expect(current).toHaveTextContent("needs 2 more correct answers");
     expect(current).toHaveTextContent("Try Example 8");
     expect(current).not.toHaveTextContent("Practice goal met");
     expect(first.getByText("Result · Partly correct")).toBeVisible();
