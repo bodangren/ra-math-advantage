@@ -192,7 +192,12 @@ it("checks signed coordinates and both axes before a fresh tangent graph retry",
   const { open } = await published(seedLesson3_8);
   render(await open());
   const { answer, click, status, question } = selfCheck("Tangent self-check");
-  answer("Signed coordinates", "(-4, 3)");
+  const region = screen.getByRole("region", { name: "Tangent self-check" });
+  const choices = within(region).getAllByRole("radio");
+  for (const choice of choices) expect(choice.closest("label")).toHaveClass("min-h-11");
+  const selected = within(question("Signed coordinates")).getByRole("radio", { name: "(-4, 3)" });
+  fireEvent.click(selected.closest("label")!);
+  expect(choices.filter((choice) => (choice as HTMLInputElement).checked)).toEqual([selected]);
   click();
   expect(status).toHaveTextContent("Select an answer for each question");
   answer("Terminal slope", "-3/4");
