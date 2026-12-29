@@ -5,7 +5,16 @@ type Question = ReturnType<typeof q>;
 /** The equation px + qy = c. */
 type Line = [p: number, q: number, c: number];
 
-const at = <T>(list: readonly T[], i: number): T => list[i % list.length];
+/** A list that is built at its first use. A server function has 64 MB, so only 240 rows stay. */
+type Later<T> = () => T[];
+const later = <T>(make: () => T[]): Later<T> => {
+  let rows: T[] | undefined;
+  return () => (rows ??= make().slice(0, 240));
+};
+const at = <T>(list: readonly T[] | Later<T>, i: number): T => {
+  const rows = typeof list === "function" ? list() : list;
+  return rows[i % rows.length];
+};
 /** Consecutive seeds go through the cases. Each case gets 0, 1, 2 and so on. */
 const rotate =
   (...cases: ((i: number) => Question)[]) =>
@@ -32,8 +41,10 @@ const combine = (...lists: (readonly number[])[]) =>
     (rows, list) => rows.flatMap((row) => list.map((v) => [...row, v])),
     [[]],
   );
-const chosen = (lists: (readonly number[])[], pass: (...values: number[]) => boolean) =>
+type Pass = (...values: number[]) => boolean;
+const allRows = (lists: (readonly number[])[], pass: Pass) =>
   mixed(combine(...lists).filter((row) => pass(...row)));
+const chosen = (lists: (readonly number[])[], pass: Pass) => later(() => allRows(lists, pass));
 /** Removes the binary error of a short decimal, and negative zero. */
 const tidy = (x: number) => round(x, 9) + 0;
 const isWhole = (x: number) => Math.abs(x - Math.round(x)) < 1e-9;
@@ -119,18 +130,20 @@ const screenList = (
   xs: number[],
   pass: (s: Screen, y: number) => boolean,
 ) =>
-  mixed(
-    combine(
-      slopes.map((_, i) => i),
-      gaps,
-      xs,
-      [-4, -3, -2, -1, 1, 2, 3, 4],
-    )
-      .map(([s, gap, x, b2]) => screen(slopes[s][0], slopes[s][1], gap, x, b2))
-      .filter((s) => {
-        const y = (s.top / s.bottom) * s.x + s.b2;
-        return isWhole(y) && isWhole(s.b1) && s.b1 !== 0 && Math.abs(s.b1) < 10 && pass(s, y);
-      }),
+  later(() =>
+    mixed(
+      combine(
+        slopes.map((_, i) => i),
+        gaps,
+        xs,
+        [-4, -3, -2, -1, 1, 2, 3, 4],
+      )
+        .map(([s, gap, x, b2]) => screen(slopes[s][0], slopes[s][1], gap, x, b2))
+        .filter((s) => {
+          const y = (s.top / s.bottom) * s.x + s.b2;
+          return isWhole(y) && isWhole(s.b1) && s.b1 !== 0 && Math.abs(s.b1) < 10 && pass(s, y);
+        }),
+    ),
   );
 const farBoth = screenList(
   STEEP,
@@ -177,7 +190,7 @@ const farX = screenList(
   (s, y) => Math.abs(y) < 9 && s.b1 !== s.b2 && s.m1 !== 0,
 );
 
-const windowClaim = (list: Screen[], verdict: number) => (i: number) => {
+const windowClaim = (list: Later<Screen> | Screen[], verdict: number) => (i: number) => {
   const s = at(list, i);
   const f = (x: number) => tidy(s.m1 * x + s.b1);
   const g = (x: number) => tidy((s.top / s.bottom) * x + s.b2);
@@ -214,15 +227,19 @@ const READINGS = [
   "No point, because the lines cross outside the window",
   "No point, because the lines are parallel",
 ];
-const crossings = combine([-4, -3, -2, -1, 1, 2, 3, 4], NONZERO, [-4, -3, -2, 1, 2, 3], NONZERO)
-  .filter(([m, b, n, c]) => Math.abs(m - n) > 1 && b !== c)
-  .map(([m, b, n, c]) => ({ m, b, n, c, x: (c - b) / (m - n), y: (m * c - n * b) / (m - n) }));
-type Crossing = (typeof crossings)[number];
+const crossings = () =>
+  combine([-4, -3, -2, -1, 1, 2, 3, 4], NONZERO, [-4, -3, -2, 1, 2, 3], NONZERO)
+    .filter(([m, b, n, c]) => Math.abs(m - n) > 1 && b !== c)
+    .map(([m, b, n, c]) => ({ m, b, n, c, x: (c - b) / (m - n), y: (m * c - n * b) / (m - n) }));
+type Crossing = ReturnType<typeof crossings>[number];
 const onGrid = (v: number, grid: number) => isWhole(v / grid);
 const readingList = (grids: number[], pass: (s: Crossing, grid: number) => boolean) =>
-  mixed(
-    grids.flatMap((grid) => crossings.filter((s) => pass(s, grid)).map((s) => ({ ...s, grid }))),
-  );
+  later(() => {
+    const all = crossings();
+    return mixed(
+      grids.flatMap((grid) => all.filter((s) => pass(s, grid)).map((s) => ({ ...s, grid }))),
+    );
+  });
 const inWindow = (s: Crossing) => Math.abs(s.x) < 7 && Math.abs(s.y) < 7;
 const readings = [
   readingList([0.5, 1, 2], (s, g) => inWindow(s) && onGrid(s.x, g) && onGrid(s.y, g)),
@@ -232,11 +249,13 @@ const readings = [
   ),
   readingList([0.5, 1, 2], (s) => Math.abs(s.y) > 9 && Math.abs(s.x) < 6),
 ];
-const readable = mixed(
-  crossings.filter(({ x, y }) => {
-    const near = (v: number) => Math.abs(v - Math.round(v)) < 0.35;
-    return Math.abs(x) < 4 && Math.abs(y) < 4 && !isWhole(x) && near(x) && near(y);
-  }),
+const readable = later(() =>
+  mixed(
+    crossings().filter(({ x, y }) => {
+      const near = (v: number) => Math.abs(v - Math.round(v)) < 0.35;
+      return Math.abs(x) < 4 && Math.abs(y) < 4 && !isWhole(x) && near(x) && near(y);
+    }),
+  ),
 );
 /** The part of y = mx + b between −5 and 5 on the two axes. */
 const segment = (m: number, b: number): [number, number][] => {
@@ -740,31 +759,33 @@ const REASONS = [
   "It is already alone on one side",
 ];
 const easy = (kind: number) =>
-  mixed(
-    combine(
-      kind === 1 ? [-1] : kind === 2 ? [2, 3, 4, -2, -3] : [1],
-      [-4, -3, -2, 2, 3, 4, 5],
-      [-3, -2, -1, 1, 2, 4],
-      [-2, -1, 1, 3, 5],
-      [3, 5, 7, -4, 2],
-      [3, 4, -3, 6, 5],
-    )
-      .map(([own, times, x, y, p, r]) => ({
-        own,
-        other: own * times,
-        c: own * x + own * times * y,
-        p,
-        r,
-        d: p * x + r * y,
-      }))
-      .filter(
-        ({ own, other, c, p, r, d }) =>
-          c !== 0 &&
-          !noFractions(other, own, c) &&
-          !noFractions(p, r, d) &&
-          !noFractions(r, p, d) &&
-          r - (p * other) / own !== 0,
-      ),
+  later(() =>
+    mixed(
+      combine(
+        kind === 1 ? [-1] : kind === 2 ? [2, 3, 4, -2, -3] : [1],
+        [-4, -3, -2, 2, 3, 4, 5],
+        [-3, -2, -1, 1, 2, 4],
+        [-2, -1, 1, 3, 5],
+        [3, 5, 7, -4, 2],
+        [3, 4, -3, 6, 5],
+      )
+        .map(([own, times, x, y, p, r]) => ({
+          own,
+          other: own * times,
+          c: own * x + own * times * y,
+          p,
+          r,
+          d: p * x + r * y,
+        }))
+        .filter(
+          ({ own, other, c, p, r, d }) =>
+            c !== 0 &&
+            !noFractions(other, own, c) &&
+            !noFractions(p, r, d) &&
+            !noFractions(r, p, d) &&
+            r - (p * other) / own !== 0,
+        ),
+    ),
   );
 const easyLists = [0, 1, 2, 3].map(easy);
 const efficientExpression = rotate(
@@ -1051,9 +1072,9 @@ const operations = (x: string, y: string) =>
   OPERATIONS.map((text) => text.replace(/x$/, x).replace(/y$/, y));
 /** The numbers p1, q1, p2, q2, x and y for each operation. */
 const COEFFICIENTS = [-7, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 7];
-const direct = [0, 1, 2, 3].map((kind) => {
+const allDirect = (kind: number) => {
   const sign = kind < 2 ? -1 : 1;
-  return chosen(
+  const rows = allRows(
     [
       COEFFICIENTS,
       [-9, -6, -5, -2, 2, 3, 4, 8],
@@ -1062,10 +1083,12 @@ const direct = [0, 1, 2, 3].map((kind) => {
       [-5, -2, 1, 2, 4, 6],
     ],
     (same, r1, r2) => Math.abs(r1) !== Math.abs(r2) && Math.abs(same) > 0 && same !== r1,
-  ).map(([same, r1, r2, u, v]) =>
+  );
+  return rows.map(([same, r1, r2, u, v]) =>
     kind % 2 === 0 ? [same, r1, sign * same, r2, u, v] : [r1, same, r2, sign * same, u, v],
   );
-});
+};
+const direct = [0, 1, 2, 3].map((kind) => later(() => allDirect(kind)));
 const unequal = chosen(
   [
     [2, 3, -4, 5],
@@ -1098,7 +1121,7 @@ const firstStep = (kind: number) => (i: number) => {
 const chooseOperation = rotate(...[2, 1, 4, 3, 0].map(firstStep));
 
 const factored = [0, 1, 2, 3].map((kind) =>
-  direct[kind].filter(([p, r]) => gcd(p, r) > 1 && p > 0),
+  later(() => allDirect(kind).filter(([p, r]) => gcd(p, r) > 1 && p > 0)),
 );
 const eliminate = (kind: number) => (i: number) => {
   const style = i % 3;
@@ -1172,6 +1195,7 @@ const large = (list: number[][]) =>
       reduced(s[0], s[1], s[4], s[5]) &&
       reduced(s[2], s[3], s[4], s[5]),
   );
+const largeDirect = [0, 1, 2, 3].map((kind) => later(() => large(allDirect(kind))));
 const bestMethod = (kind: number) => (i: number) => {
   let row: number[];
   let first: string;
@@ -1184,7 +1208,7 @@ const bestMethod = (kind: number) => (i: number) => {
     row =
       kind === 3
         ? at(notDirect, i)
-        : at(large(direct[(kind - 1) * 2 + (i % 2)]), Math.floor(i / 2) + 60 + 31 * kind);
+        : at(largeDirect[(kind - 1) * 2 + (i % 2)], Math.floor(i / 2) + 60 + 31 * kind);
     first = standard(through(row[0], row[1], row[4], row[5]));
   }
   const [, q1, p2, q2, x, y] = row;
@@ -1433,25 +1457,28 @@ const parameters = rotate(
 // ---------- 248: scale factors ----------
 
 const OUTCOMES = ["x is eliminated", "y is eliminated", "No variable is eliminated"];
-const scalable = chosen(
-  [
-    [2, 3, 4, 5, -2, -3, 6],
-    [3, -4, 5, 7, -2],
-    [3, 4, 6, -5, 8, 9],
-    [5, 2, -3, -6, 4],
-    [-2, 1, 3],
-    [-1, 2, 4],
-  ],
-  (p1, q1, p2, q2) =>
-    Math.abs(p1) !== Math.abs(p2) && Math.abs(q1) !== Math.abs(q2) && p1 * q2 !== p2 * q1,
-);
+const scalable = () =>
+  allRows(
+    [
+      [2, 3, 4, 5, -2, -3, 6],
+      [3, -4, 5, 7, -2],
+      [3, 4, 6, -5, 8, 9],
+      [5, 2, -3, -6, 4],
+      [-2, 1, 3],
+      [-1, 2, 4],
+    ],
+    (p1, q1, p2, q2) =>
+      Math.abs(p1) !== Math.abs(p2) && Math.abs(q1) !== Math.abs(q2) && p1 * q2 !== p2 * q1,
+  );
 /** The smallest positive factor of the first equation, and the factor that gives opposite terms. */
 const factorsFor = (a: number, b: number) => {
   const m = lcm(a, b);
   return [m / Math.abs(a), (-Math.sign(a) * m) / b];
 };
-const oneFactor = scalable.filter(([p1, , p2]) => p2 % p1 === 0);
-const twoFactors = scalable.filter(([p1, q1, p2, q2]) => p2 % p1 && p1 % p2 && q2 % q1 && q1 % q2);
+const oneFactor = later(() => scalable().filter(([p1, , p2]) => p2 % p1 === 0));
+const twoFactors = later(() =>
+  scalable().filter(([p1, q1, p2, q2]) => p2 % p1 && p1 % p2 && q2 % q1 && q1 % q2),
+);
 const equationsOf = ([p1, q1, p2, q2, x, y]: number[]) =>
   `${standard(through(p1, q1, x, y))} and ${standard(through(p2, q2, x, y))}`;
 const SMALLEST =
