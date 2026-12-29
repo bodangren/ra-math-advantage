@@ -247,7 +247,7 @@ export function GraphingCanvas({
   const handlePointKeyDown = useCallback(
     (point: Point, event: React.KeyboardEvent) => {
       if (readonly || !onPointRemove) return;
-      if ((event.key === "Delete" || event.key === "Backspace") && point.label) {
+      if (point.label && ["Enter", " ", "Delete", "Backspace"].includes(event.key)) {
         event.preventDefault();
         event.stopPropagation();
         onPointRemove(point.label);
@@ -564,7 +564,8 @@ export function GraphingCanvas({
       const isTest = point.type === "test";
       const openEndpoint = point.type === "openEndpoint";
       const closedEndpoint = point.type === "closedEndpoint";
-      const fixedPoint = isTest || openEndpoint || closedEndpoint;
+      const fixedPoint =
+        readonly || !onPointRemove || !point.label || isTest || openEndpoint || closedEndpoint;
       const coordinates = exactPointLabels
         ? `${Number(point.x.toPrecision(12))}, ${Number(point.y.toPrecision(12))}`
         : `${point.x.toFixed(1)}, ${point.y.toFixed(1)}`;
@@ -575,19 +576,19 @@ export function GraphingCanvas({
           key={`point-${index}`}
           onClick={fixedPoint ? undefined : (e) => handlePointClick(point, e)}
           onKeyDown={fixedPoint ? undefined : (e) => handlePointKeyDown(point, e)}
-          tabIndex={fixedPoint || readonly ? undefined : 0}
-          role={fixedPoint || readonly ? "img" : "button"}
+          tabIndex={fixedPoint ? undefined : 0}
+          role={fixedPoint ? "img" : "button"}
           aria-label={
             isTest
               ? `Test point at ${coordinates}`
               : openEndpoint || closedEndpoint
                 ? `${openEndpoint ? "Open" : "Closed"} endpoint at ${coordinates}`
-                : readonly
+                : fixedPoint
                   ? `Point at ${coordinates}`
                   : `Point at ${coordinates}. Press Delete to remove.`
           }
           style={{
-            cursor: readonly || fixedPoint ? "default" : "pointer",
+            cursor: fixedPoint ? "default" : "pointer",
             pointerEvents: fixedPoint ? "none" : undefined,
           }}
         >
@@ -620,6 +621,7 @@ export function GraphingCanvas({
               y={exactPointLabels ? Math.max(14, canvasY - 12) : canvasY - 12}
               textAnchor="middle"
               className="point-label"
+              pointerEvents="none"
               style={{ fontSize: "11px", fill: "#374151", fontWeight: "500" }}
             >
               {isTest ? `Test point (${coordinates})` : coordinates}
