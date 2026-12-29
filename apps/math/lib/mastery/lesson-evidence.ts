@@ -136,6 +136,14 @@ const typeSkills: Record<number, (seed: number) => string | null | false> = {
   // The function has its usual period, so the student does not use the step of the skill.
   916: (seed) => seed < 4 && null,
   918: (seed) => seed % 3 === 0 && null,
+  // No quadratic fits, so the student does not find its concavity.
+  865: (seed) => seed % 3 === 2 && null,
+  // Only these two questions have a common factor at each excluded input.
+  881: (seed) => seed !== 2 && seed !== 9 && null,
+  // The angle is already in the principal range.
+  920: (seed) => [1, 8, 11].includes(seed) && null,
+  // The two rays are symmetric, so the student does not need the sum formula.
+  923: (seed) => seed % 3 === 1 && null,
   921: (seed) => seed % 3 === 2 && `${SKILL}find-an-inverse-rule-on-a-restricted-tangent-domain`,
   925: (seed) => seed % 4 < 2 && `${SKILL}graph-limacons-cardioids-and-polar-circles`,
   933: (seed) => seed % 3 !== 0 && `${SKILL}parametrize-a-hyperbola-with-secant-and-tangent`,

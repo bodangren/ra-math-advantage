@@ -1231,7 +1231,7 @@ const imaginaryFactors = rotate(
     const [u, v] = [m / g, n / g];
     const t = i % 2 ? at([3, -5, 8], i) : 0;
     return q(
-      `Solve ${sum([u * u, "x²"], [t, ""])} = ${num(t - v * v)} by factoring over the complex numbers. Write the factored form as (ax + bi)(ax − bi) = 0 with a > 0 and b > 0. The roots are x = ±ki with k > 0. ${EXACT}`,
+      `Solve ${sum([u * u, "x²"], [t, ""])} = ${num(t - v * v)} by factoring over the complex numbers. First write ${sum([u * u, "x²"], [v * v, ""])} as (ax + bi)(ax − bi) with a > 0 and b > 0. The roots are x = ±ki with k > 0. ${EXACT}`,
       [
         ["a", u],
         ["b", v],

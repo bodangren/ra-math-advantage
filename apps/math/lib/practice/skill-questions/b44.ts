@@ -1735,11 +1735,15 @@ const field = (i: number) => {
 /** Slopes of the four sides. */
 const parallelogramSlopes = (i: number) => {
   const v = at(QUADS, i).split("");
-  const { a, b, c, d, u, w } = plane(i);
+  const base = plane(i);
   const pass = i % 2 === 0;
   // In the other cases, only one pair of sides is parallel.
-  const longer = i % 4 === 1 ? u : w;
-  const c2 = pass ? c : [c[0] + longer[0], c[1] + longer[1]];
+  const longer = i % 4 === 1 ? base.u : base.w;
+  // After 14 questions, the same figures come back. A mirror or a shear gives them other slopes.
+  const turn = Math.floor(i / 14);
+  const move = ([x, y]: number[]) => [turn % 2 ? -x : x, y + [0, 0, 1, 1, 2][turn] * x];
+  const [a, b, d] = [base.a, base.b, base.d].map(move);
+  const c2 = move(pass ? base.c : [base.c[0] + longer[0], base.c[1] + longer[1]]);
   const [ab, bc, cd, ad] = [seg(v[0], v[1]), seg(v[1], v[2]), seg(v[2], v[3]), seg(v[0], v[3])];
   const only = [`Only ${ab} and ${cd}`, `Only ${bc} and ${ad}`];
   return q(
@@ -1997,7 +2001,13 @@ const coordinateRectangles = (i: number) => {
 const rectangleSlopes = (i: number) => {
   const v = at(QUADS, i + 1).split("");
   const kind = i % 3;
-  const { a, b, c, d } = field(2 * Math.floor(i / 3) + (kind === 1 ? 1 : 0));
+  const base = field(2 * Math.floor(i / 3) + (kind === 1 ? 1 : 0));
+  // After 18 questions, the same figures come back. A mirror in an axis or in y = x gives them other slopes.
+  const turn = Math.floor(i / 18);
+  const [a, b, c, d] = [base.a, base.b, base.c, base.d].map(([x, y]) => {
+    const p = turn % 2 ? [-x, y] : [x, y];
+    return turn > 1 ? p.toReversed() : p;
+  });
   // In kind 0, the figure has a right angle, but only one pair of sides is parallel.
   const d2 = kind === 0 ? [2 * d[0] - a[0], 2 * d[1] - a[1]] : d;
   return q(

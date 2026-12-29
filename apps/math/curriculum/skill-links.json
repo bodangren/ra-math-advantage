@@ -422,10 +422,6 @@
     [
      "Test whether a relation is a function",
      "im1 3.2"
-    ],
-    [
-     "Test whether a relation is a function",
-     "im2 8.1"
     ]
    ]
   },
@@ -469,10 +465,6 @@
     [
      "Use function notation",
      "im1 3.2"
-    ],
-    [
-     "Use function notation",
-     "im2 8.3"
     ]
    ]
   },
@@ -8743,20 +8735,12 @@
    ],
    "objectives": [
     [
-     "Write expressions with rational exponents",
-     "im2 10.4"
-    ],
-    [
      "4e. Simplify expressions involving radicals and rational exponents",
      "im3 4.3"
     ],
     [
      "4f. Simplify expressions in exponential or radical form",
      "im3 4.3"
-    ],
-    [
-     "Write expressions with rational exponents",
-     "im2 10.5"
     ]
    ]
   },
@@ -13620,10 +13604,6 @@
     [
      "Test for line symmetry",
      "im1 3.5"
-    ],
-    [
-     "Test for line symmetry",
-     "im2 8.2"
     ]
    ]
   },
@@ -14461,12 +14441,7 @@
     "im3 4.3",
     "im3 4.5"
    ],
-   "objectives": [
-    [
-     "Perform operations with radical expressions",
-     "im2 10.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.subtract-polynomials",
@@ -23570,16 +23545,8 @@
    1194
   ],
   [
-   732,
-   1194
-  ],
-  [
    822,
    1196
-  ],
-  [
-   288,
-   1197
   ],
   [
    24,
@@ -24372,6 +24339,10 @@
   [
    1199,
    1188
+  ],
+  [
+   290,
+   1197
   ]
  ],
  "merged": {
