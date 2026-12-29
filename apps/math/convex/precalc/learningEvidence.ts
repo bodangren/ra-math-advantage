@@ -960,6 +960,7 @@ function buildPrecalculusStoredEvidence(
         intervalSigns: Array<"+" | "-">;
         solution: string;
       },
+      score,
     );
     const answerRecord = isRecord(answers) ? answers : null;
     const answerRoots = answerRecord?.roots;

@@ -7488,17 +7488,18 @@ export const createTopic15PolynomialInequalitySubmission = internalMutation({
       throw new Error("Topic 1.5 polynomial inequality activity has invalid grading configuration");
     }
 
-    const graded = gradeTopic15PolynomialInequalitySignChart(
-      practiceSeed(args.activityId, expectedConfig.variantSeed, args.alternate),
-      answers,
-    );
-    const feedback = `${graded.score}/${graded.maxScore} polynomial-inequality-sign-chart response matched the server rubric.`;
     const existing = await ctx.db
       .query("activity_submissions")
       .withIndex("by_user_and_create_idempotency_key", (query) =>
         query.eq("userId", args.userId).eq("createIdempotencyKey", args.idempotencyKey),
       )
       .unique();
+    const graded = gradeTopic15PolynomialInequalitySignChart(
+      practiceSeed(args.activityId, expectedConfig.variantSeed, args.alternate),
+      answers,
+      existing?.score,
+    );
+    const feedback = `${graded.score}/${graded.maxScore} polynomial-inequality-sign-chart response matched the server rubric.`;
     if (existing) {
       if (existing.alternate !== args.alternate) throw new Error("idempotency_conflict");
       const existingData = isRecord(existing.submissionData) ? existing.submissionData : null;
