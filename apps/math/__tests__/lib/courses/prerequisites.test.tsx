@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import Skills from "@/app/student/[course]/practice/skills/page";
 import { im3SkillSets, publicProblem } from "@/lib/practice/im3-skills";
@@ -576,7 +576,15 @@ it("dates each saved answer and starts a blank attempt only for the selected que
   const { container } = render(await openSelection("im2", { pair: "448-530" }));
   const forms = container.querySelectorAll("form");
   const retry = within(forms[2]);
-  expect(retry.getByText(/2026-12-22 23:56 UTC/)).toBeInTheDocument();
+  const expectTime = (form: Element, timestamp: number) => {
+    const time = form.querySelector("time");
+    const date = new Date(timestamp);
+    expect(time).toHaveAttribute("datetime", date.toISOString());
+    expect(time).toHaveTextContent(
+      date.toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }),
+    );
+  };
+  expectTime(forms[2], saved + 60000);
   for (let i = 0; i < 2; i++) {
     fireEvent.click(retry.getByRole("button", { name: "Try this question again" }));
     const fields = retry.getAllByRole("textbox");
@@ -584,14 +592,14 @@ it("dates each saved answer and starts a blank attempt only for the selected que
     expect(retry.queryByText(/of 4 correct/)).toBeNull();
     expect(retry.queryByText(/your unsaved answers/i)).toBeNull();
     expect(within(forms[0]).getByDisplayValue("78")).toBeInTheDocument();
-    expect(within(forms[0]).getByText(/2026-12-22 23:55 UTC/)).toBeInTheDocument();
+    expectTime(forms[0], saved);
     expect(send).toHaveBeenCalledTimes(i);
     fields.forEach((field, index) => {
       expect(field).toHaveValue("");
       fireEvent.change(field, { target: { value: ["12", "51", "51", "102"][index] } });
     });
     fireEvent.click(retry.getByRole("button", { name: "Check answers" }));
-    await retry.findByText(/2026-12-23 00:55 UTC/);
+    await waitFor(() => expectTime(forms[2], saved + 3600000));
     expect(retry.getByRole("link", { name: "Go to the checkpoint" })).toBeInTheDocument();
     expect(retry.getByText(/your unsaved answers/i)).toBeVisible();
   }

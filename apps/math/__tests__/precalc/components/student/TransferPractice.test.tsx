@@ -488,7 +488,17 @@ it.each([
     expect(panel.getByText(advice)).toBeVisible();
     for (const check of recoveryChecks(row, missed)) {
       fireEvent.click(panel.getByText(check.title));
-      expect(panel.getByText(check.step.prompt)).toBeVisible();
+      const prompt = check.step.prompt;
+      const power = prompt.match(/(\d+)\^([a-z])/);
+      if (!power) {
+        expect(panel.getByText(prompt)).toBeVisible();
+        continue;
+      }
+      const [start, end] = prompt.split(power[0]);
+      const question = panel.getByText(start.trim(), { selector: "legend", exact: false });
+      expect(question).toBeVisible();
+      expect(question).toHaveTextContent(end.trim());
+      expect(question.querySelector("annotation")).toHaveTextContent(`${power[1]}^{${power[2]}}`);
     }
   },
 );

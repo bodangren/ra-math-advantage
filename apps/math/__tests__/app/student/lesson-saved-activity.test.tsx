@@ -715,6 +715,7 @@ it.each([
   async (id, phaseType, stale, matched, unlock) => {
     const { fetchInternalQuery } = await import("@/lib/convex/server");
     const activityId = "activities:series";
+    vi.mocked(fetchInternalQuery).mockResolvedValue(null);
     vi.mocked(fetchInternalQuery).mockResolvedValueOnce({
       lessonTitle: "Geometric series",
       unitNumber: 5,
@@ -804,7 +805,10 @@ it.each([
       expect(target).toBe(screen.getByText("Result · Correct").closest("form"));
       expect(target).toHaveAttribute("tabindex", "-1");
       expect(summary.closest("details")).toHaveAttribute("open");
-      expect(screen.getByText(check.entry.prompt)).toBeVisible();
+      const prompt = screen.getByText(/for integers k = 3 through 6/, { selector: "legend" });
+      expect(prompt).toBeVisible();
+      expect(prompt).toHaveTextContent("Sum 3 ×");
+      expect(prompt.querySelector("annotation")).toHaveTextContent("2^{k − 1}");
       expect(screen.queryByText(/Teacher recommendation/)).toBeNull();
       expect(read).toHaveBeenCalledOnce();
       expect(screen.getByLabelText("Sum")).toHaveValue("36");
