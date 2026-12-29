@@ -1,6 +1,6 @@
 "use client";
 import { coursePath } from "@/lib/courses/paths";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { getCourse } from "@/lib/courses/registry";
 import { Button } from "@/components/ui/button";
@@ -46,7 +46,8 @@ export function ClassSetup({
     (failure.current ?? (control.isConnected ? control : status.current))?.focus();
   }, [pending, access, error]);
 
-  useEffect(() => {
+  // Focus the one-time details and protect them from navigation before the first paint.
+  useLayoutEffect(() => {
     if (!access) return;
     accessHeading.current?.focus();
     const warn = (event: BeforeUnloadEvent) => event.preventDefault();
