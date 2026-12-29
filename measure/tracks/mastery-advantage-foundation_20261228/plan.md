@@ -367,6 +367,21 @@ The first check counted all AP report rows as assigned work. The shared IM3 evid
 
 #### Classroom paths
 
+- [~] Task 3.4. Add a second operation to Daily Practice for AP 1.3.A, 2.6.A, 3.8.C, 3.13.A and 4.12.A. Keep earlier answers with their original question type. Use the existing version field. Preserve the set of 60 forms for each skill.
+
+- [~] Tasks 3.2 and 4.3. AP check 859 can prove 1.2.A through twelve copies of the same operation. Verify which AP objectives already test two different operations. Identify distinct tasks in the existing generators. Enforce the two-family rule in the shared calculation. Verify recovery and the queue.
+
+- [x] Task 3.4. `6972ed70b` When an AP check changed after attempt 24, the first new answer was missing from reports. Checks 776, 919, 925 and 938 now include the first results for each new question. A correct repeat cannot erase a miss. The history test compared five checks at five change points. The three suites passed 400 tests. Older records that a query skips can still use Convex reads.
+
+- [x] Task 3.2. `6972ed70b` IM1 1.5 question 3, its checkpoint and 4.7 question 3 require substitution and absolute value. They now count. The three IM2 items in 4.3 and 6.9 omit the distance or the application of density. They remain practice for part of a skill.
+
+- [x] Task 3.3. `47005c047` The server checks the displayed generator version. Signed-in Chrome rejected both a missing version and a changed version. It saved the current question. The first IM3 reply remains available after the same student saves IM1 work. A different course or changed answer cannot claim the reply. The repair message works without a target. All 75 selected tests passed.
+- [x] Task 3.4. `6972ed70b` AP 4.11.B now requires twelve different determinant calculations. Repeating the old alternating answers led to difficulty. Correct independent work on the determinant and the inverse proved both skills in the simulation. The first twelve original attempts supply only two determinant results and twelve inverse results. All 550 selected tests passed across runs.
+- [x] Task 3.2. `6972ed70b` Count the same line, inequality and distance only once. The lesson grades do not change. Of 945 fixed questions, 640 have skill links. Three pairs repeat. The 637 distinct results retain the first response in either course order. The selected suites passed 623 tests.
+- [x] Task 3.2. `6972ed70b` None of the three IM3 9.3 periodicity questions requires the reference angle. All three retain the saved score without credit for 9e. This was the only merged skill among the 105 earlier sets.
+
+- [x] Tasks 3.2 and 3.3. `6972ed70b` Checked the first answer, a retry and repeated work in each course. The independent check for A5-graph-01 and 02 also verified a miss, eleven later successes, a due review and recovery with a fresh answer. A5-graph-06 still needs approval of the proposed links.
+
 - [x] Task 2.5. `58b5b46b1` In AP 3.2, the objective reached mastery with 19 results after a student corrected a tangent error. The report had shown “not known” for that skill. Section 5 now applies in the report and queue. IM3 9.2 lists the same prerequisite as met. The IM3 target still has zero results. A fresh repair remains due. The IM2 11.1 test covers addition of polynomials. All 143 selected tests passed.
 
 - [x] Task 6.1. `36628414f` Chrome verified earlier and current AP 3.8 and 3.14 results. The teacher report keeps the original six-part questions. It checks the new coordinates and radii only on questions that requested them. A change of radius sign affects part 3 on the original question and part 6 now.
