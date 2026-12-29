@@ -72,21 +72,22 @@ Two correct results are a weak proof: a 70% student passes half of the time. Thi
 
 ## 6. Review schedule (changes section 12.1)
 
-Each skill has one review schedule. The question types change from one review to the next. Today each type has its own schedule.
+Give each skill one review schedule. Use a recall target of 0.90. A review can also supply evidence for an objective.
 
-The table assumes no errors, two minutes for each answer, a recall target of 0.90 and evenly spaced work. Some reviews also count as evidence, so the true load is lower. Errors increase it.
+The [school calendar trials](./plan.md#verification-on-the-school-calendars) used the [current graph](../../../apps/math/curriculum/skill-links.json). The table counts each skill once per course if a school objective requires it. Other skills can support practice. A skill can occur in more than one course.
 
-| Course | Objectives | Skills | Evidence answers | Later reviews | Total minutes | Minutes for each school day |
-| --- | --- | --- | --- | --- | --- | --- |
-| IM1 | 145 | 522 | 1,740 | 1,659 | 6,798 | 29 |
-| IM2 | 130 | 253 | 1,560 | 804 | 4,728 | 18 |
-| IM3 | 105 | 231 | 1,260 | 734 | 3,988 | 14 |
-| AP Precalculus | 90 | 112 | 1,080 | 356 | 2,872 | 16 |
+| Course | Objectives | Required skills | Practice days | Class questions | Reviews | Daily Practice answers | Mean minutes per day |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Integrated Math 1 (IM1) | 145 | 346 | 180 | 1,647 | 695 | 2,342 | 26.0 |
+| Integrated Math 2 (IM2) | 123 | 262 | 180 | 1,311 | 721 | 2,032 | 22.6 |
+| Integrated Math 3 (IM3) | 105 | 198 | 156 | 1,387 | 438 | 1,825 | 23.4 |
+| AP Precalculus | 90 | 141 | 174 | 1,103 | 328 | 1,431 | 16.4 |
 
-The last column removes 36 mastery periods for IM1, IM2 and IM3. AP Precalculus has none. It includes the independent questions in normal lessons.
-With three schedules for each skill, IM1 needs 66 minutes. The present default target of 0.95 increases the reviews by about half, so this plan uses 0.90.
+The simulation used correct answers and kept all assignments open. The time estimate allows two minutes for each Daily Practice answer. It includes reviews. It excludes instruction, Guided work, Independent work, checkpoints and tests. The IM1 and IM2 simulations also submitted the Independent work and checkpoints. IM3 and AP Precalculus used Daily Practice alone for three weekdays per lesson.
 
-IM1 has the least space. Task 2.2 must merge its duplicate and very small skills.
+- [IM1](../../../apps/math/curriculum/im1/calendar.md) allowed 22 minutes per day through Module 11 and 30 minutes per day after that. [IM2](../../../apps/math/curriculum/im2/calendar.json) allowed 24 minutes per day. In both courses, the 36 mastery days allowed 40 minutes each in total. The trials also allowed practice on test days.
+- IM3 and AP Precalculus allowed up to 24 minutes per day.
+- Allow time for errors, checks of earlier skills, repairs and written proofs. Measure the actual time in an ordinary class and a mastery period before you use these estimates. See Task 7.2 in the [plan](./plan.md#phase-7-acceptance).
 
 ## 7. Check of the rules
 

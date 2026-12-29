@@ -63,6 +63,7 @@ Thus the app checks each part and records it as evidence. It gives no exercise s
   - **Result on 28 December:** three checkers tried to disprove the text. They found that two questions with six skills each could give "mastered", that help could restore "mastered", and that older sections still applied to mathematics. All of these are corrected. A separate model then ran 200,000 random histories: no correct answer lowered a state. All worked numbers were calculated again. No engine code has changed.
   - **Added limit:** an objective has at most six required question types. This keeps the approved 12 results and the time table. Without it, 33 IM1 objectives with more than six skills could need more.
 - [x] Task 1.2: Calculate the time for each course. See [section 6 of the rules](./rules.md). Task 7.2 measures the real time.
+  - [x] The time estimates now use the current graph and the four calendar trials. They separate Daily Practice from lesson work. The estimates assume time for Daily Practice on test days.
   - **Result:** a table gives objectives × answers × minutes, plus reviews, against class and home time. If a course does not fit, change the rule here and not in a later phase. Test one review schedule for each skill, with changing question types, against one schedule for each type.
   - **Files:** the table goes in this track folder.
 - [x] Task 1.3: Write the 12 student scenarios as tests.
@@ -147,6 +148,7 @@ Task 3.1 can start after Phase 1. It does not wait for the link review.
   - **Result:** one curve gives the review date and present recall. "Due" has one meaning.
   - **Files:** `packages/srs-engine/src/srs/srs-proficiency.ts`, `scheduler-policy-contract.ts`.
 - [~] Task 4.3: Combine them into one state for each objective.
+  - [x] `f1534e71e` AP 1.5.A and 2.13.A. Two missed checks now give two objective results. The old count of four triggered a false warning. Each skill keeps its own evidence.
   - **Result:** the states are the seven states in [section 4 of the rules](./rules.md). No other code calculates a mastery state.
   - **Files:** `packages/knowledge-space-core/src/mastery-state.ts`, `convex/student/knowledge_state.ts`.
 - [ ] Task 4.4: Measure — User Manual Verification: Mastery.
@@ -154,6 +156,7 @@ Task 3.1 can start after Phase 1. It does not wait for the link review.
 ## Phase 5: Next question (RC9)
 
 - [~] Task 5.1: Use one queue for the four courses.
+  - [x] `5e68b1cb0` IM1 Lesson 5.2 and IM3 Lesson 1.7. One successful method is sufficient for the next class question. The student can still repair the other method.
   - Replace the fixed list in `convex/queue/queue.ts`. Order the work by due reviews, class objectives that are not proven, and repair.
   - **Result:** each question states its reason. A different result changes the next question. Scenario 5 passes.
 - [~] Task 5.2: Find and repair a gap.
@@ -168,6 +171,7 @@ Task 3.1 can start after Phase 1. It does not wait for the link review.
 ## Phase 6: Reports (RC10)
 
 - [~] Task 6.1: Report objectives to the teacher, student and parent.
+  - [x] `1888cad17` The private curriculum review separates IM2 textbook topic labels and lesson links from objectives in the current class.
   - Replace "Scores by standard", "My skills" and the class proficiency table with views of the Task 4.3 state. Standards become a summary of the objectives.
   - **Result:** scenarios 6, 7 and 10 pass on the pages. Each result shows the amount of evidence. No page shows a score, a percentage or a grade as the result of a student. The gradebook becomes a mastery report. Completion is separate.
   - **Files:** `convex/teacher.ts`, `convex/teacher/srs_queries.ts`, `convex/parent/visualization.ts`, `app/teacher/`, `app/student/[course]/knowledge-state/`, `components/parent/`.
@@ -343,6 +347,14 @@ Codex review 7 (29 December, `codex-review-7.md`): not approved for all four cou
 
 #### Verification and open decisions
 
+- [x] A5-graph-01/02. One simulated IM3 student missed Lesson 7.1 Example 1. The correction left one result for objective 7a. Eleven fresh correct answers over three days gave mastery. After 11 days away, mastery remained. After 80 days the report showed a review due. Form 13 restored mastery with result 13. The student, teacher and parent reports agreed throughout.
+- [x] `5e68b1cb0` A student who could use slope-intercept form in IM1 5.1 could start the two-point problem in 5.2 after a miss on point-slope form. In IM3 1.7 the server selected the context problem after the student demonstrated graphing and missed a sign chart. The old selector repeated graphing. A separate reviewer checked all 37 groups of alternative methods.
+- [x] `f1534e71e` The 24 forms of AP checks 870 and 906 count once per objective. A reviewer checked all 1,356 current AP forms. The first change combined different editions of check 938. The final change preserved 24 inverse results and 14 determinant results. All 292 focused mastery tests passed.
+- [x] `1888cad17` The private report separates 123 IM2 school objectives from seven textbook topic labels. The first local download returned an earlier version. After a refresh of the development server, a signed-in teacher received the current file. Chrome checked search and filtering at 390 pixels. An anonymous request failed.
+- [x] All four calendar simulations and both January cases ran again. The first IM2 test script omitted the generator version. The server rejected its first answer. The corrected script supplied the displayed version and completed all 180 days.
+
+- [x] At `1888cad17`, all 1,161 high school test files passed. The run passed 23,020 tests and skipped six. All 4,142 package tests passed in 20 workspaces. Signed-in local Chrome passed 45 tests and skipped three. The skipped cases are the same as in the earlier run below. Formatting, lint, type checks, Measure Doctor and both builds passed. No deployment ran.
+
 - [x] `71dd036de` AP 4.12. Check 939 now uses both basis vectors and a third vector. Each of the 12 matrices gives different images. Earlier five-part answers still open. They cannot prove both basis images. All 509 focused tests passed. Chrome checked both report versions. A separate reviewer accepted the change.
 - [x] Task 7.3. The [local rehearsal](../graph-node-practice-program_20260907/plan.md#change-of-28-december-2026) kept prior work and assignments. The second setup left 14,089 synthetic records unchanged. The school backup and release checks remain open.
 - [x] Task 7.1. In the local school simulation, all 289 IM3 Guided examples gave zero mastery evidence. Two students then submitted all 476 IM3 Independent exercises and all 112 AP checks. One answered correctly. The other made an error on each task. All results matched these expectations. IM3 8.2 used simulation seed 2026. AP 3.13 shared check 912 with 3.3. The test assigned both topics.
@@ -367,7 +379,7 @@ Codex review 7 (29 December, `codex-review-7.md`): not approved for all four cou
 
 - [x] Task 7.1. `bca144e20` The [IM1 pacing option](../../../apps/math/curriculum/im1/calendar.md) keeps the annual allowance below 2,448 answers. The adjusted limits allow 2,436. The student used 2,342. All 145 objectives reached mastery. Verify the time in class.
 
-These simulations use the local server functions in memory. They keep each assignment open. They check fresh questions and compare the full student, teacher and parent reports. All three reports agreed. A correct simulated student used the answer key. The runs measure time and coverage under the stated assumptions. They cannot establish the accuracy of the keys.
+These simulations use the local server functions in memory. They keep each assignment open. They check fresh questions and compare the full student, teacher and parent reports. All three reports agreed. A correct simulated student used the answer key. The runs count answers and objectives. The [time estimates](./rules.md#6-review-schedule-changes-section-121) assume two minutes per answer. They cannot establish the accuracy of the keys.
 
 | Course | Schedule | Daily Practice answers | Mastered objectives |
 | --- | --- | ---: | ---: |
@@ -375,12 +387,12 @@ These simulations use the local server functions in memory. They keep each assig
 | IM1 | Same calendar. Up to 11 daily in Modules 1 to 11 and 15 in Modules 12 to 14. Up to 20 total on mastery days | 2,342 | 145 of 145 |
 | IM1 | Same calendar. Up to 12 daily plus 20 more on each of 36 mastery days | 2,651 | 145 of 145 |
 | IM2 | 180 school days, 96 lessons. Up to 12 daily and up to 20 total on mastery days | 2,032 | 123 of 123 |
-| IM3 | 52 lessons. Three weekdays per lesson, up to 12 each day | 1,828 | 105 of 105 |
+| IM3 | 52 lessons. Three weekdays per lesson, up to 12 each day | 1,825 | 105 of 105 |
 | AP Precalculus | 58 lessons. Three weekdays per lesson, up to 12 each day | 1,431 | 90 of 90 |
 
 The IM1 and IM2 simulations submitted all 189 Independent sets and checkpoints. The student completed each set on the last instruction day of the lesson. IM3 and AP measured the queue alone. The uniform IM1 schedule left four triangle objectives incomplete. Construction had six answers. Angle-side-angle and angle-angle-side proofs each had three. Coordinate proofs had two.
 
-The adjusted IM1 schedule used 1,645 class questions and 697 reviews. The longer schedule used 1,711 class questions and 940 reviews. Both retained all lesson assignments and the same evidence rules. The adjusted schedule used nine more answers than the uniform schedule. It moved time to the last 40 days. At two minutes per answer, allow up to 22 minutes on 111 days, 30 minutes on 33 days and 40 minutes on the 36 mastery days. Errors and written proofs can take longer. Check this with students.
+The adjusted IM1 schedule used 1,647 class questions and 695 reviews after the change to method selection. The longer schedule used 1,711 class questions and 940 reviews. Both retained all lesson assignments and the same evidence rules. The adjusted schedule used nine more answers than the uniform schedule. It moved time to the last 40 days. At two minutes per answer, allow up to 22 minutes on 111 days, 30 minutes on 33 days and 40 minutes on the 36 mastery days. Errors and written proofs can take longer. Check this with students.
 
 #### January entry and return after a break
 
