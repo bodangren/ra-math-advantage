@@ -317,6 +317,16 @@ it("updates only the earlier IM1 teaching sections and preserves teacher edition
   expect(light).toContain("exterior angle measures $116^\\circ$");
   expect(light).toContain("8x + (7x - 4) = 116");
   expect(light).toContain("m\\angle 1 = 8(8) = 64^\\circ");
+  const triangles = updated(previous.im1["module-14-lesson-7"][6]);
+  expect(triangles).toContain("R(a,0),\\quad P(a,b),\\quad Q(0,b)");
+  expect(triangles).toContain("U=\\left(\\frac{-a+a}{2},0\\right)=(0,0)");
+  expect(triangles).toContain("m_{BM}=\\frac{a-0}{a-0}=1");
+  expect(triangles).toContain("BC=\\sqrt{4a^2+4b^2}=2AP");
+  expect(triangles).toContain("ST=(a+c)-c=a=\\frac{1}{2}AB");
+  const map = updated(previous.im1["module-14-lesson-7"][7]);
+  expect(map).toContain("52+13=65");
+  expect(map).toContain("scalene right triangle");
+  expect(map).toContain("right angle is at the school");
   const proof = updated(previous.im1["module-14-lesson-2"][7]);
   const bisector = "$\\overline{AC}$ bisects $\\overline{BD}$ at $E$";
   expect(proof).toContain(", " + bisector);
