@@ -357,6 +357,13 @@ it.each([
     }
     enter("Lower x-bound", bounds[0]);
     mark("Crossing marked on the graph.");
+    if (rule[1].startsWith("y=")) {
+      enter(rule[0], rule[1].slice(2) + "=y");
+      enter(other[0], other[1].slice(2) + "=y");
+      mark("Crossing marked on the graph.");
+      enter(rule[0], rule[1].slice(2) + "=f(x)");
+      mark("Crossing marked on the graph.");
+    }
     for (const [label, value] of [rule, other]) {
       expect(screen.getByText(/^1 .*points plotted$/)).toBeVisible();
       enter(label, "");

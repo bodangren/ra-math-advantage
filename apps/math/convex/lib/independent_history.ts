@@ -90,7 +90,7 @@ async function assignedExercise(ctx: QueryCtx, activity: Doc<"activities">) {
     example: Number(match[2]),
     skill: skill?.title ?? "Independent practice",
     standards: skill ? (standards[changedSkill ? skill.id : skillId] ?? []) : [],
-    // The earlier offline report checks each exercise against its original skill.
+    // Include the current title so the offline report can distinguish earlier skill links.
     ...(changedSkill && { changedSkill }),
   };
 }
@@ -413,6 +413,7 @@ export async function independentProgress(
         // shift such as "left 2 units". Verify one whole grading rule for the attempt.
         if (
           !agrees(current) &&
+          !agrees(gradeLesson11Practice(practice, data.answers, true, "equationSides")) &&
           // A step form can be correct today and have a saved miss from the previous rubric.
           !agrees(gradeLesson11Practice(practice, data.answers, true, "stepForms")) &&
           // The previous rubric recognized full-width input but required the original text form.

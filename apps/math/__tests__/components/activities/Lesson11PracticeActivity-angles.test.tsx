@@ -74,7 +74,7 @@ it("plots poles and x values with degree units only on the degree axis", () => {
   expect(plot).toBeEnabled();
 });
 
-it("plots a typed multiple of π at the corresponding radian tick", () => {
+it.each(["x=2×π", "2×π=x"])("plots %s at the corresponding radian tick", (value) => {
   render(
     <Lesson11PracticeActivity
       activityId="cosecant"
@@ -84,7 +84,7 @@ it("plots a typed multiple of π at the corresponding radian tick", () => {
   );
   expect(screen.getByTestId("ticks")).toHaveTextContent("0 π/2 π 2π");
   fireEvent.change(screen.getByLabelText(/Right pole x-value/), {
-    target: { value: "x=2×π" },
+    target: { value },
   });
   expect(JSON.parse(screen.getByTestId("functions").textContent!)).toContainEqual(
     expect.objectContaining({ expression: String(2 * Math.PI), dashed: true }),
@@ -95,6 +95,8 @@ it("checks the axes in a radian graph and rejects a degree value at a radian pol
   const p = lesson95Examples[2].independent;
   for (const [midline, pole, ok] of [
     ["y=0", "x=π", true],
+    ["0=y", "π=x", true],
+    ["0=y", "π=y", false],
     ["x=0", "π", false],
     ["0", "π°", false],
     ["0", "y=π", false],
@@ -142,7 +144,7 @@ it("compares partial landmarks with the student's period, midline and amplitude 
   const set = (label: string, value: string) =>
     fireEvent.change(screen.getByLabelText(label), { target: { value } });
   set("Period, degrees", "180°");
-  set("Midline y-value", "y=1");
+  set("Midline y-value", "1=y");
   set("Amplitude", "2");
   plot("360", "0");
   plot("90", "3");
