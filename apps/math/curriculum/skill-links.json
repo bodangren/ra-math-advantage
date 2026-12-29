@@ -968,12 +968,7 @@
    "lessons": [
     "im1 4.4"
    ],
-   "objectives": [
-    [
-     "Translate, dilate, and reflect linear functions.",
-     "im1 4.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.describe-translations-of-linear-functions-relative-to-the-parent-function",
@@ -996,12 +991,7 @@
    "lessons": [
     "im1 4.4"
    ],
-   "objectives": [
-    [
-     "Translate, dilate, and reflect linear functions.",
-     "im1 4.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.write-transformed-linear-functions-from-real-world-contexts",
@@ -1237,12 +1227,7 @@
    "lessons": [
     "im1 4.6"
    ],
-   "objectives": [
-    [
-     "Use piecewise, step, and absolute value functions as models.",
-     "im1 4.6"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.write-piecewise-functions-from-verbal-descriptions",
@@ -1274,12 +1259,7 @@
    "lessons": [
     "im1 4.6"
    ],
-   "objectives": [
-    [
-     "Use piecewise, step, and absolute value functions as models.",
-     "im1 4.6"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.write-step-functions-from-verbal-descriptions",
@@ -1420,10 +1400,6 @@
    "objectives": [
     [
      "Find slope-intercept form from a slope and point",
-     "im1 5.1"
-    ],
-    [
-     "Find slope-intercept form from two points",
      "im1 5.1"
     ]
    ]
@@ -1807,12 +1783,7 @@
    "lessons": [
     "im1 5.3"
    ],
-   "objectives": [
-    [
-     "Use fitted linear models to make and judge predictions",
-     "im1 5.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.estimate-explanatory-values-with-lines-of-fit",
@@ -1892,12 +1863,7 @@
    "lessons": [
     "im1 5.3"
    ],
-   "objectives": [
-    [
-     "Use fitted linear models to make and judge predictions",
-     "im1 5.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.write-line-of-fit-equations-from-specified-points",
@@ -2044,12 +2010,7 @@
    "lessons": [
     "im1 5.5"
    ],
-   "objectives": [
-    [
-     "Use fitted linear models to make and judge predictions",
-     "im1 5.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.construct-residual-plots",
@@ -2082,12 +2043,7 @@
    "lessons": [
     "im1 5.5"
    ],
-   "objectives": [
-    [
-     "Use fitted linear models to make and judge predictions",
-     "im1 5.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.interpret-correlation-direction-and-strength-in-context",
@@ -2128,12 +2084,7 @@
    "lessons": [
     "im1 5.6"
    ],
-   "objectives": [
-    [
-     "Find inverses of linear functions and relations",
-     "im1 5.6"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.distinguish-inverse-function-notation-from-reciprocal-notation",
@@ -2175,12 +2126,7 @@
    "lessons": [
     "im1 5.6"
    ],
-   "objectives": [
-    [
-     "Find inverses of linear functions and relations",
-     "im1 5.6"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.find-inverses-of-nonconstant-linear-functions-algebraically",
@@ -2250,12 +2196,7 @@
    "lessons": [
     "im1 5.6"
    ],
-   "objectives": [
-    [
-     "Find inverses of linear functions and relations",
-     "im1 5.6"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.relate-domain-and-range-under-inversion",
@@ -2264,12 +2205,7 @@
    "lessons": [
     "im1 5.6"
    ],
-   "objectives": [
-    [
-     "Find inverses of linear functions and relations",
-     "im1 5.6"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.relate-intercepts-of-linear-relations-and-their-inverses",
@@ -2278,12 +2214,7 @@
    "lessons": [
     "im1 5.6"
    ],
-   "objectives": [
-    [
-     "Find inverses of linear functions and relations",
-     "im1 5.6"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.relate-slopes-of-nonconstant-linear-functions-and-their-inverses",
@@ -2292,12 +2223,7 @@
    "lessons": [
     "im1 5.6"
    ],
-   "objectives": [
-    [
-     "Find inverses of linear functions and relations",
-     "im1 5.6"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.solve-unknown-parameters-from-inverse-function-conditions",
@@ -2343,12 +2269,7 @@
    "lessons": [
     "im1 5.6"
    ],
-   "objectives": [
-    [
-     "Find inverses of linear functions and relations",
-     "im1 5.6"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.write-inverse-functions-from-linear-equations-in-two-variables",
@@ -2382,16 +2303,7 @@
     "im1 6.2",
     "im1 6.3"
    ],
-   "objectives": [
-    [
-     "Solve inequalities in multiple steps",
-     "im1 6.1"
-    ],
-    [
-     "Solve inequalities in multiple steps",
-     "im1 6.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.diagnose-inequality-solving-errors",
@@ -2467,16 +2379,7 @@
     "im1 6.4",
     "im1 6.5"
    ],
-   "objectives": [
-    [
-     "Solve inequalities in multiple steps",
-     "im1 6.1"
-    ],
-    [
-     "Solve inequalities in multiple steps",
-     "im1 6.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.solve-contextual-inequalities",
@@ -2583,16 +2486,7 @@
     "im1 6.1",
     "im1 6.2"
    ],
-   "objectives": [
-    [
-     "Solve inequalities in multiple steps",
-     "im1 6.1"
-    ],
-    [
-     "Solve inequalities in multiple steps",
-     "im1 6.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.write-inequalities-from-contextual-statements",
@@ -2602,16 +2496,7 @@
     "im1 6.1",
     "im1 6.2"
    ],
-   "objectives": [
-    [
-     "Solve inequalities in multiple steps",
-     "im1 6.1"
-    ],
-    [
-     "Solve inequalities in multiple steps",
-     "im1 6.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.write-inequalities-from-number-line-graphs",
@@ -2631,16 +2516,7 @@
     "im1 6.2",
     "im1 6.3"
    ],
-   "objectives": [
-    [
-     "Solve inequalities in multiple steps",
-     "im1 6.2"
-    ],
-    [
-     "Solve compound linear inequalities",
-     "im1 6.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.apply-the-distributive-property-in-linear-inequalities",
@@ -2678,12 +2554,7 @@
     "im1 6.2",
     "im1 6.3"
    ],
-   "objectives": [
-    [
-     "Solve inequalities in multiple steps",
-     "im1 6.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.explain-and-justify-multi-step-inequality-transformations",
@@ -2692,12 +2563,7 @@
    "lessons": [
     "im1 6.2"
    ],
-   "objectives": [
-    [
-     "Solve inequalities in multiple steps",
-     "im1 6.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.generalize-contextual-inequality-models-with-parameterized-unit-intervals",
@@ -2706,12 +2572,7 @@
    "lessons": [
     "im1 6.2"
    ],
-   "objectives": [
-    [
-     "Solve inequalities in multiple steps",
-     "im1 6.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.solve-multi-step-linear-inequalities-by-simplifying-and-collecting-terms",
@@ -2748,12 +2609,7 @@
    "lessons": [
     "im1 6.3"
    ],
-   "objectives": [
-    [
-     "Solve compound linear inequalities",
-     "im1 6.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.compare-unions-and-intersections-of-graphed-solution-sets",
@@ -2814,12 +2670,7 @@
    "lessons": [
     "im1 6.3"
    ],
-   "objectives": [
-    [
-     "Solve compound linear inequalities",
-     "im1 6.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.solve-and-compound-inequalities-as-intersections",
@@ -2842,12 +2693,7 @@
    "lessons": [
     "im1 6.3"
    ],
-   "objectives": [
-    [
-     "Solve compound linear inequalities",
-     "im1 6.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.solve-or-compound-inequalities-as-unions",
@@ -2893,12 +2739,7 @@
    "lessons": [
     "im1 6.4"
    ],
-   "objectives": [
-    [
-     "Solve inequalities with absolute values of linear expressions",
-     "im1 6.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.classify-negative-bound-absolute-value-inequalities",
@@ -2921,12 +2762,7 @@
    "lessons": [
     "im1 6.4"
    ],
-   "objectives": [
-    [
-     "Solve inequalities with absolute values of linear expressions",
-     "im1 6.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.isolate-scaled-absolute-value-expressions-before-solving",
@@ -3008,10 +2844,6 @@
    ],
    "objectives": [
     [
-     "Solve inequalities with absolute values of linear expressions",
-     "im1 6.4"
-    ],
-    [
      "Solve absolute value equations and inequalities",
      "im2 9.2"
     ]
@@ -3024,12 +2856,7 @@
    "lessons": [
     "im1 6.4"
    ],
-   "objectives": [
-    [
-     "Solve inequalities with absolute values of linear expressions",
-     "im1 6.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.write-absolute-value-inequalities-from-symmetric-bounded-graphs",
@@ -3264,12 +3091,7 @@
    "lessons": [
     "im1 7.1"
    ],
-   "objectives": [
-    [
-     "Use graphs to solve equation systems",
-     "im1 7.1"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.explain-the-limits-of-graphing-as-a-system-solving-method",
@@ -3279,12 +3101,7 @@
     "im1 7.1",
     "im1 7.2"
    ],
-   "objectives": [
-    [
-     "Use graphs to solve equation systems",
-     "im1 7.1"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.graph-systems-of-linear-equations-and-determine-the-number-o",
@@ -3307,12 +3124,7 @@
    "lessons": [
     "im1 7.1"
    ],
-   "objectives": [
-    [
-     "Use graphs to solve equation systems",
-     "im1 7.1"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.report-an-approximate-system-solution-to-a-specified-precision",
@@ -3725,12 +3537,7 @@
     "im1 8.3",
     "im3 5.1"
    ],
-   "objectives": [
-    [
-     "Use exponential growth and decay to solve problems",
-     "im1 8.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.determine-a-context-relevant-domain-and-range-for-an-exponential-model",
@@ -3802,10 +3609,6 @@
     [
      "Graph exponential decay",
      "im1 8.1"
-    ],
-    [
-     "Use exponential growth and decay to solve problems",
-     "im1 8.3"
     ]
    ]
   },
@@ -3867,12 +3670,7 @@
     "im1 8.1",
     "im1 8.3"
    ],
-   "objectives": [
-    [
-     "Use exponential growth and decay to solve problems",
-     "im1 8.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.justify-why-a-nonzero-exponential-function-has-no-x-intercept",
@@ -4074,12 +3872,7 @@
    "lessons": [
     "im1 8.3"
    ],
-   "objectives": [
-    [
-     "Use exponential growth and decay to solve problems",
-     "im1 8.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.solve-an-exponential-model-for-time-with-technology",
@@ -4107,12 +3900,7 @@
    "lessons": [
     "im1 8.3"
    ],
-   "objectives": [
-    [
-     "Use exponential growth and decay to solve problems",
-     "im1 8.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.write-an-exponential-function-from-equally-spaced-table-data",
@@ -4223,12 +4011,7 @@
     "im1 8.5",
     "im3 5.4"
    ],
-   "objectives": [
-    [
-     "understand and use geometric sequences",
-     "im3 5.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.evaluate-a-specified-term-of-a-geometric-sequence-with-an-explicit-formula",
@@ -4261,10 +4044,6 @@
     [
      "Generate geometric sequence terms",
      "im1 8.5"
-    ],
-    [
-     "understand and use geometric sequences",
-     "im3 5.4"
     ]
    ]
   },
@@ -4445,10 +4224,6 @@
      "im1 9.1"
     ],
     [
-     "Analyze distributions",
-     "im1 9.5"
-    ],
-    [
      "describe and compare distributions by finding their mean and standard deviation",
      "im3 8.3"
     ]
@@ -4481,10 +4256,6 @@
     [
      "Find a data set’s measures of center",
      "im1 9.1"
-    ],
-    [
-     "Analyze distributions",
-     "im1 9.5"
     ]
    ]
   },
@@ -4524,12 +4295,7 @@
    "lessons": [
     "im1 9.2"
    ],
-   "objectives": [
-    [
-     "Display data in dot plots, bar graphs, and histograms",
-     "im1 9.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.classify-count-data-as-discrete",
@@ -4538,12 +4304,7 @@
    "lessons": [
     "im1 9.2"
    ],
-   "objectives": [
-    [
-     "Display data in dot plots, bar graphs, and histograms",
-     "im1 9.2"
-    ]
-   ],
+   "objectives": [],
    "root": "The student only decides if a value is a count, a measurement or a name. The question explains the terms with everyday data. Skill 34 is about functions, their graphs and equations, and these questions do not use them."
   },
   {
@@ -4553,12 +4314,7 @@
    "lessons": [
     "im1 9.2"
    ],
-   "objectives": [
-    [
-     "Display data in dot plots, bar graphs, and histograms",
-     "im1 9.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.construct-a-bar-graph-from-categorical-frequencies",
@@ -4582,12 +4338,7 @@
    "lessons": [
     "im1 9.2"
    ],
-   "objectives": [
-    [
-     "Display data in dot plots, bar graphs, and histograms",
-     "im1 9.2"
-    ]
-   ],
+   "objectives": [],
    "root": "The student counts names, or divides a small frequency by the value of one dot. This is arithmetic from before IM1, and no earlier skill in the list teaches it."
   },
   {
@@ -4649,12 +4400,7 @@
    "lessons": [
     "im1 9.2"
    ],
-   "objectives": [
-    [
-     "Display data in dot plots, bar graphs, and histograms",
-     "im1 9.2"
-    ]
-   ],
+   "objectives": [],
    "root": "The student compares whole numbers, decimals or negative numbers and counts. No skill in the list teaches this order of numbers, and no inequality is solved."
   },
   {
@@ -4673,12 +4419,7 @@
    "lessons": [
     "im1 9.2"
    ],
-   "objectives": [
-    [
-     "Display data in dot plots, bar graphs, and histograms",
-     "im1 9.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.explain-why-a-dot-plot-scale-may-be-needed",
@@ -4687,12 +4428,7 @@
    "lessons": [
     "im1 9.2"
    ],
-   "objectives": [
-    [
-     "Display data in dot plots, bar graphs, and histograms",
-     "im1 9.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.identify-the-category-with-the-greatest-frequency",
@@ -4701,12 +4437,7 @@
    "lessons": [
     "im1 9.2"
    ],
-   "objectives": [
-    [
-     "Display data in dot plots, bar graphs, and histograms",
-     "im1 9.2"
-    ]
-   ],
+   "objectives": [],
    "root": "The student compares a few frequencies. The question gives the scale. No earlier skill in the list is necessary."
   },
   {
@@ -4716,12 +4447,7 @@
    "lessons": [
     "im1 9.2"
    ],
-   "objectives": [
-    [
-     "Display data in dot plots, bar graphs, and histograms",
-     "im1 9.2"
-    ]
-   ],
+   "objectives": [],
    "root": "The student compares numbers. This is arithmetic from before IM1, and no earlier skill in the list teaches it."
   },
   {
@@ -4731,12 +4457,7 @@
    "lessons": [
     "im1 9.2"
    ],
-   "objectives": [
-    [
-     "Display data in dot plots, bar graphs, and histograms",
-     "im1 9.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.select-an-appropriate-data-display-and-justify-the-choice",
@@ -4773,12 +4494,7 @@
    "lessons": [
     "im1 9.3"
    ],
-   "objectives": [
-    [
-     "Gather data and evaluate bias",
-     "im1 9.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.create-a-scenario-with-sample-bias",
@@ -4787,12 +4503,7 @@
    "lessons": [
     "im1 9.3"
    ],
-   "objectives": [
-    [
-     "Gather data and evaluate bias",
-     "im1 9.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.describe-a-method-for-assessing-sample-bias",
@@ -4801,12 +4512,7 @@
    "lessons": [
     "im1 9.3"
    ],
-   "objectives": [
-    [
-     "Gather data and evaluate bias",
-     "im1 9.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.design-an-unbiased-sampling-method",
@@ -4866,12 +4572,7 @@
    "lessons": [
     "im1 9.3"
    ],
-   "objectives": [
-    [
-     "Gather data and evaluate bias",
-     "im1 9.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.explain-bias-from-selected-survey-information",
@@ -4880,12 +4581,7 @@
    "lessons": [
     "im1 9.3"
    ],
-   "objectives": [
-    [
-     "Gather data and evaluate bias",
-     "im1 9.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.explain-how-axis-scale-affects-a-data-display",
@@ -4895,12 +4591,7 @@
     "im1 9.3",
     "im3 8.4"
    ],
-   "objectives": [
-    [
-     "Gather data and evaluate bias",
-     "im1 9.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.identify-bias-in-survey-wording",
@@ -4929,12 +4620,7 @@
    "lessons": [
     "im1 9.3"
    ],
-   "objectives": [
-    [
-     "Gather data and evaluate bias",
-     "im1 9.3"
-    ]
-   ],
+   "objectives": [],
    "root": "The student reads what is near a question and decides which choice it helps. The question gives all the terms. No earlier skill in the list is necessary."
   },
   {
@@ -4966,10 +4652,6 @@
    ],
    "objectives": [
     [
-     "Gather data and evaluate bias",
-     "im1 9.3"
-    ],
-    [
      "classify sampling methods and identify bias in samples and survey questions",
      "im3 8.1"
     ]
@@ -4983,12 +4665,7 @@
    "lessons": [
     "im1 9.3"
    ],
-   "objectives": [
-    [
-     "Gather data and evaluate bias",
-     "im1 9.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.predict-how-an-outlier-affects-measure-selection",
@@ -5006,12 +4683,7 @@
    "lessons": [
     "im1 9.3"
    ],
-   "objectives": [
-    [
-     "Apply linear transformations to data",
-     "im1 9.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.predict-the-median-after-adding-a-constant-to-all-values",
@@ -5020,12 +4692,7 @@
    "lessons": [
     "im1 9.3"
    ],
-   "objectives": [
-    [
-     "Apply linear transformations to data",
-     "im1 9.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.recognize-biased-survey-questions-and-identify-whose-interes",
@@ -5034,12 +4701,7 @@
    "lessons": [
     "im1 9.3"
    ],
-   "objectives": [
-    [
-     "Gather data and evaluate bias",
-     "im1 9.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.select-a-measure-of-center-and-justify-the-selection",
@@ -5049,12 +4711,7 @@
     "im1 9.3",
     "im1 9.5"
    ],
-   "objectives": [
-    [
-     "Analyze distributions",
-     "im1 9.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.calculate-standard-deviation-under-a-stated-divisor-convention",
@@ -5129,10 +4786,6 @@
     [
      "Display data in box plots",
      "im1 9.4"
-    ],
-    [
-     "Analyze distributions",
-     "im1 9.5"
     ]
    ]
   },
@@ -5317,12 +4970,7 @@
    "lessons": [
     "im1 9.5"
    ],
-   "objectives": [
-    [
-     "Analyze distributions",
-     "im1 9.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.define-a-bimodal-distribution-using-researched-sources",
@@ -5331,12 +4979,7 @@
    "lessons": [
     "im1 9.5"
    ],
-   "objectives": [
-    [
-     "Analyze distributions",
-     "im1 9.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.describe-a-distribution-from-partial-frequency-and-extreme-value-information",
@@ -5345,12 +4988,7 @@
    "lessons": [
     "im1 9.5"
    ],
-   "objectives": [
-    [
-     "Analyze distributions",
-     "im1 9.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.describe-an-outliers-effect-on-a-named-center-statistic",
@@ -5359,12 +4997,7 @@
    "lessons": [
     "im1 9.5"
    ],
-   "objectives": [
-    [
-     "Analyze distributions",
-     "im1 9.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.describe-an-outliers-effect-on-a-named-spread-statistic",
@@ -5373,12 +5006,7 @@
    "lessons": [
     "im1 9.5"
    ],
-   "objectives": [
-    [
-     "Analyze distributions",
-     "im1 9.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.describe-bounded-shape-features-from-a-box-plot",
@@ -5387,12 +5015,7 @@
    "lessons": [
     "im1 9.5"
    ],
-   "objectives": [
-    [
-     "Analyze distributions",
-     "im1 9.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.describe-center-and-spread-for-a-bimodal-distribution",
@@ -5401,12 +5024,7 @@
    "lessons": [
     "im1 9.5"
    ],
-   "objectives": [
-    [
-     "Analyze distributions",
-     "im1 9.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.describe-distribution-center-from-a-box-plot",
@@ -5415,12 +5033,7 @@
    "lessons": [
     "im1 9.5"
    ],
-   "objectives": [
-    [
-     "Analyze distributions",
-     "im1 9.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.describe-distribution-shape-from-a-histogram",
@@ -5448,12 +5061,7 @@
    "lessons": [
     "im1 9.5"
    ],
-   "objectives": [
-    [
-     "Analyze distributions",
-     "im1 9.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.describe-the-effect-of-removing-extreme-values-on-a-distribution",
@@ -5462,12 +5070,7 @@
    "lessons": [
     "im1 9.5"
    ],
-   "objectives": [
-    [
-     "Analyze distributions",
-     "im1 9.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.explain-when-mean-and-standard-deviation-suit-a-symmetrical-distribution",
@@ -5476,12 +5079,7 @@
    "lessons": [
     "im1 9.5"
    ],
-   "objectives": [
-    [
-     "Analyze distributions",
-     "im1 9.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.explain-why-median-and-quartiles-help-describe-a-skewed-distribution",
@@ -5490,12 +5088,7 @@
    "lessons": [
     "im1 9.5"
    ],
-   "objectives": [
-    [
-     "Analyze distributions",
-     "im1 9.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.group-raw-values-into-stated-histogram-intervals",
@@ -5505,12 +5098,7 @@
     "im1 9.5",
     "im3 8.4"
    ],
-   "objectives": [
-    [
-     "Analyze distributions",
-     "im1 9.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.match-histograms-and-box-plots-by-distribution-features",
@@ -5519,12 +5107,7 @@
    "lessons": [
     "im1 9.5"
    ],
-   "objectives": [
-    [
-     "Analyze distributions",
-     "im1 9.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.select-a-measure-of-spread-and-justify-the-selection",
@@ -5533,12 +5116,7 @@
    "lessons": [
     "im1 9.5"
    ],
-   "objectives": [
-    [
-     "Analyze distributions",
-     "im1 9.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.compare-the-information-shown-by-histograms-and-box-plots",
@@ -5561,12 +5139,7 @@
    "lessons": [
     "im1 9.6"
    ],
-   "objectives": [
-    [
-     "Apply linear transformations to data",
-     "im1 9.6"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.construct-and-interpret-box-plots-and-histograms-to-compare",
@@ -5701,12 +5274,7 @@
    "lessons": [
     "im1 9.6"
    ],
-   "objectives": [
-    [
-     "Apply linear transformations to data",
-     "im1 9.6"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.assess-association-from-conditional-relative-frequencies",
@@ -5715,12 +5283,7 @@
    "lessons": [
     "im1 9.7"
    ],
-   "objectives": [
-    [
-     "Find frequencies, including marginal and conditional relative frequencies",
-     "im1 9.7"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.calculate-a-difference-between-named-frequencies",
@@ -5766,12 +5329,7 @@
    "lessons": [
     "im1 9.7"
    ],
-   "objectives": [
-    [
-     "Find frequencies, including marginal and conditional relative frequencies",
-     "im1 9.7"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.compare-overall-and-conditional-two-way-relative-frequency-tables",
@@ -5780,12 +5338,7 @@
    "lessons": [
     "im1 9.7"
    ],
-   "objectives": [
-    [
-     "Find frequencies, including marginal and conditional relative frequencies",
-     "im1 9.7"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.construct-a-conditional-relative-frequency-table-for-a-stated-conditioning-variable",
@@ -5837,12 +5390,7 @@
    "lessons": [
     "im1 9.7"
    ],
-   "objectives": [
-    [
-     "Find frequencies, including marginal and conditional relative frequencies",
-     "im1 9.7"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.distinguish-reversed-conditional-questions",
@@ -5851,12 +5399,7 @@
    "lessons": [
     "im1 9.7"
    ],
-   "objectives": [
-    [
-     "Find frequencies, including marginal and conditional relative frequencies",
-     "im1 9.7"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.estimate-joint-and-marginal-counts-from-rounded-relative-frequencies-and-a-grand-total",
@@ -5869,10 +5412,6 @@
     [
      "Display data in two-way tables",
      "im1 9.7"
-    ],
-    [
-     "Find frequencies, including marginal and conditional relative frequencies",
-     "im1 9.7"
     ]
    ]
   },
@@ -5883,12 +5422,7 @@
    "lessons": [
     "im1 9.7"
    ],
-   "objectives": [
-    [
-     "Find frequencies, including marginal and conditional relative frequencies",
-     "im1 9.7"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.interpret-a-conditional-relative-frequency-in-context",
@@ -5897,12 +5431,7 @@
    "lessons": [
     "im1 9.7"
    ],
-   "objectives": [
-    [
-     "Find frequencies, including marginal and conditional relative frequencies",
-     "im1 9.7"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.interpret-a-joint-or-marginal-relative-frequency-in-context",
@@ -5911,12 +5440,7 @@
    "lessons": [
     "im1 9.7"
    ],
-   "objectives": [
-    [
-     "Find frequencies, including marginal and conditional relative frequencies",
-     "im1 9.7"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.read-a-joint-frequency-from-a-two-way-frequency-table",
@@ -5983,12 +5507,7 @@
    "lessons": [
     "im1 10.1"
    ],
-   "objectives": [
-    [
-     "Analyze axiom systems and distinguish types of geometry",
-     "im1 10.1"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.construct-a-model-that-satisfies-stated-incidence-constraints",
@@ -5997,12 +5516,7 @@
    "lessons": [
     "im1 10.1"
    ],
-   "objectives": [
-    [
-     "Analyze axiom systems and distinguish types of geometry",
-     "im1 10.1"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.derive-a-supported-conclusion-from-stated-axioms-and-facts",
@@ -6156,12 +5670,7 @@
    "lessons": [
     "im1 10.3"
    ],
-   "objectives": [
-    [
-     "Measure line segments",
-     "im1 10.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.find-the-length-of-a-segment-by-reading-coordinates-from-a-n",
@@ -6185,12 +5694,7 @@
    "lessons": [
     "im1 10.3"
    ],
-   "objectives": [
-    [
-     "Measure line segments",
-     "im1 10.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.solve-a-segment-addition-equation-with-quadratic-expressions-and-reject-a-negative-length-root",
@@ -6199,12 +5703,7 @@
    "lessons": [
     "im1 10.3"
    ],
-   "objectives": [
-    [
-     "Measure line segments",
-     "im1 10.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.use-congruent-subsegments-equal-spacing-or-a-midpoint-to-determine-segment-measures",
@@ -9649,36 +9148,16 @@
    ],
    "objectives": [
     [
+     "Use the product of powers property",
+     "im2 10.1"
+    ],
+    [
      "Use the power of a power property",
      "im2 10.1"
     ],
     [
      "Use the power of a product property",
      "im2 10.1"
-    ],
-    [
-     "Use the product of powers property",
-     "im2 10.1"
-    ],
-    [
-     "understand the natural base e, and use it to solve problems",
-     "im2 10.1"
-    ],
-    [
-     "Use the power of a power property",
-     "im3 5.3"
-    ],
-    [
-     "Use the power of a product property",
-     "im3 5.3"
-    ],
-    [
-     "Use the product of powers property",
-     "im3 5.3"
-    ],
-    [
-     "understand the natural base e, and use it to solve problems",
-     "im3 5.3"
     ]
    ]
   },
@@ -9894,10 +9373,6 @@
    "objectives": [
     [
      "solve radical equations algebraically",
-     "im2 10.5"
-    ],
-    [
-     "solve radical equations algebraically",
      "im3 4.6"
     ]
    ]
@@ -10007,12 +9482,7 @@
    "lessons": [
     "im2 10.7"
    ],
-   "objectives": [
-    [
-     "Solve exponential equations",
-     "im2 10.7"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.source-objective-4-2",
@@ -10089,16 +9559,7 @@
     "im2 11.1",
     "im3 2.3"
    ],
-   "objectives": [
-    [
-     "Write polynomials in standard form",
-     "im2 11.1"
-    ],
-    [
-     "Write polynomials in standard form",
-     "im3 2.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.multiply-a-polynomial-by-a-monomial",
@@ -10279,12 +9740,7 @@
    "lessons": [
     "im2 11.7"
    ],
-   "objectives": [
-    [
-     "Factor quadratic trinomials by grouping",
-     "im2 11.7"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.source-objective-4-3",
@@ -10373,18 +9829,6 @@
     [
      "Solve quadratic functions by graphing",
      "im2 12.3"
-    ],
-    [
-     "estimate solutions of quadratic equations by graphing",
-     "im2 12.3"
-    ],
-    [
-     "Solve quadratic functions by graphing",
-     "im3 1.2"
-    ],
-    [
-     "estimate solutions of quadratic equations by graphing",
-     "im3 1.2"
     ]
    ]
   },
@@ -10455,16 +9899,7 @@
     "im2 12.4",
     "im3 3.5"
    ],
-   "objectives": [
-    [
-     "find zeros of polynomial functions",
-     "im2 12.4"
-    ],
-    [
-     "find zeros of polynomial functions",
-     "im3 3.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.apply-completing-the-square-to-real-world-problems-involving",
@@ -10529,14 +9964,6 @@
     ],
     [
      "solve quadratic equations by completing the square",
-     "im2 12.5"
-    ],
-    [
-     "Solve quadratic equations by completing the square",
-     "im3 1.5"
-    ],
-    [
-     "solve quadratic equations by completing the square",
      "im3 1.5"
     ]
    ]
@@ -10564,18 +9991,6 @@
     "im3 1.6"
    ],
    "objectives": [
-    [
-     "Solve quadratic equations using the qudratic formula",
-     "im2 12.6"
-    ],
-    [
-     "use the discriminant to determine the number and type of roots of a quadratic equation",
-     "im2 12.6"
-    ],
-    [
-     "Solve quadratic equations using the qudratic formula",
-     "im3 1.6"
-    ],
     [
      "use the discriminant to determine the number and type of roots of a quadratic equation",
      "im3 1.6"
@@ -10650,12 +10065,7 @@
    "lessons": [
     "im2 12.8"
    ],
-   "objectives": [
-    [
-     "Fit a quadratic function to data",
-     "im2 12.8"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.source-objective-2-6",
@@ -10849,14 +10259,6 @@
     ],
     [
      "Verify trigonometric identities by transforming equations",
-     "im2 13.1"
-    ],
-    [
-     "Simplify trigonometric expressions using trigonometric identities",
-     "im2 13.2"
-    ],
-    [
-     "Verify trigonometric identities by transforming equations",
      "im2 13.2"
     ]
    ]
@@ -11037,26 +10439,6 @@
     [
      "find and interpret average rate of change of a quadratic function",
      "im3 1.1"
-    ],
-    [
-     "understand the natural base e, and use it to solve problems",
-     "im3 1.1"
-    ],
-    [
-     "find and interpret average rate of change of a quadratic function",
-     "im3 2.2"
-    ],
-    [
-     "understand the natural base e, and use it to solve problems",
-     "im3 2.2"
-    ],
-    [
-     "find and interpret average rate of change of a quadratic function",
-     "im3 5.3"
-    ],
-    [
-     "understand the natural base e, and use it to solve problems",
-     "im3 5.3"
     ]
    ]
   },
@@ -11090,12 +10472,7 @@
    "lessons": [
     "im3 1.1"
    ],
-   "objectives": [
-    [
-     "find and interpret average rate of change of a quadratic function",
-     "im3 1.1"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.identify-a-quadratic-maximum-from-its-graph",
@@ -11282,12 +10659,7 @@
    "lessons": [
     "im3 1.6"
    ],
-   "objectives": [
-    [
-     "use the discriminant to determine the number and type of roots of a quadratic equation",
-     "im3 1.6"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.graph-quadratic-inequalities-in-two-variables",
@@ -11375,18 +10747,6 @@
    "objectives": [
     [
      "Describe end behaviors of polynomial functions.",
-     "im3 2.1"
-    ],
-    [
-     "graph power functions",
-     "im3 2.1"
-    ],
-    [
-     "Describe end behaviors of polynomial functions.",
-     "ap-precalc 1.4"
-    ],
-    [
-     "graph power functions",
      "ap-precalc 1.4"
     ]
    ]
@@ -11403,18 +10763,6 @@
     [
      "graph polynomial functions",
      "im3 2.1"
-    ],
-    [
-     "identify extrema of graphs of functions",
-     "im3 2.1"
-    ],
-    [
-     "graph polynomial functions",
-     "im3 2.2"
-    ],
-    [
-     "identify extrema of graphs of functions",
-     "im3 2.2"
     ]
    ]
   },
@@ -11542,12 +10890,7 @@
    "lessons": [
     "im3 2.5"
    ],
-   "objectives": [
-    [
-     "expand powers of binomials",
-     "im3 2.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.expand-powers-of-binomials-by-using-pascals-triangle-and-the",
@@ -11559,19 +10902,11 @@
    ],
    "objectives": [
     [
-     "Rewrite the repeated product of binomials using the binomial theorem.",
-     "im3 2.5"
-    ],
-    [
      "expand powers of binomials",
      "im3 2.5"
     ],
     [
      "Rewrite the repeated product of binomials using the binomial theorem.",
-     "ap-precalc 1.11"
-    ],
-    [
-     "expand powers of binomials",
      "ap-precalc 1.11"
     ]
    ]
@@ -11597,12 +10932,7 @@
    "lessons": [
     "im3 3.2"
    ],
-   "objectives": [
-    [
-     "solve polynomial equations by factoring",
-     "im3 3.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.solve-polynomial-equations-by-factoring-using-the-zero-produ",
@@ -11639,12 +10969,7 @@
    "lessons": [
     "im3 3.2"
    ],
-   "objectives": [
-    [
-     "solve polynomial equations in quadratic form",
-     "im3 3.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.prove-polynomial-identities-and-use-them-to-describe-numeric",
@@ -11698,19 +11023,11 @@
    ],
    "objectives": [
     [
-     "Identify key characteristics of a polynomial function related to its zeros when suitable factorizations are available or with technology.",
-     "im3 3.5"
-    ],
-    [
      "find zeros of polynomial functions",
      "im3 3.5"
     ],
     [
      "Identify key characteristics of a polynomial function related to its zeros when suitable factorizations are available or with technology.",
-     "ap-precalc 1.5"
-    ],
-    [
-     "find zeros of polynomial functions",
      "ap-precalc 1.5"
     ]
    ]
@@ -12033,12 +11350,7 @@
    "lessons": [
     "im3 5.4"
    ],
-   "objectives": [
-    [
-     "understand and use geometric sequences",
-     "im3 5.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.find-all-real-common-ratios-and-intermediate-geometric-terms",
@@ -12406,10 +11718,6 @@
     [
      "graph and analyze reciprocal functions",
      "im3 7.3"
-    ],
-    [
-     "graph and analyze rational functions",
-     "im3 7.4"
     ]
    ]
   },
@@ -12603,12 +11911,7 @@
    "lessons": [
     "im3 7.4"
    ],
-   "objectives": [
-    [
-     "graph and analyze rational functions",
-     "im3 7.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.identify-and-solve-combined-variation",
@@ -13265,12 +12568,7 @@
     "im3 9.3",
     "im3 9.4"
    ],
-   "objectives": [
-    [
-     "graph and analyze sine and cosine functions and their reciprocals",
-     "im3 9.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.read-a-period-from-consecutive-peaks-or-troughs",
@@ -13336,12 +12634,7 @@
    "lessons": [
     "im3 9.4"
    ],
-   "objectives": [
-    [
-     "graph and analyze sine and cosine functions and their reciprocals",
-     "im3 9.4"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.write-and-graph-sinusoidal-function-transformations",
@@ -13447,12 +12740,7 @@
    "lessons": [
     "im3 9.5"
    ],
-   "objectives": [
-    [
-     "graph and analyze sine and cosine functions and their reciprocals",
-     "im3 9.5"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.graph-horizontal-translations-of-trigonometric-functions",
@@ -14028,22 +13316,6 @@
     [
      "Construct a linear, quadratic, cubic, quartic, polynomial of degree n, or related piecewise-defined function model.",
      "ap-precalc 1.14"
-    ],
-    [
-     "Construct linear, quadratic, and exponential models based on a data set.",
-     "ap-precalc 1.14"
-    ],
-    [
-     "Apply a function model to answer questions about a data set or contextual scenario.",
-     "ap-precalc 2.6"
-    ],
-    [
-     "Construct a linear, quadratic, cubic, quartic, polynomial of degree n, or related piecewise-defined function model.",
-     "ap-precalc 2.6"
-    ],
-    [
-     "Construct linear, quadratic, and exponential models based on a data set.",
-     "ap-precalc 2.6"
     ]
    ]
   },
@@ -14818,2265 +14090,6 @@
   }
  ],
  "links": [
-  [
-   2,
-   640
-  ],
-  [
-   2,
-   656
-  ],
-  [
-   2,
-   674
-  ],
-  [
-   2,
-   687
-  ],
-  [
-   2,
-   693
-  ],
-  [
-   2,
-   711
-  ],
-  [
-   2,
-   717
-  ],
-  [
-   2,
-   781
-  ],
-  [
-   2,
-   803
-  ],
-  [
-   2,
-   815
-  ],
-  [
-   2,
-   953
-  ],
-  [
-   3,
-   693
-  ],
-  [
-   7,
-   664
-  ],
-  [
-   7,
-   810
-  ],
-  [
-   7,
-   928
-  ],
-  [
-   7,
-   955
-  ],
-  [
-   8,
-   953
-  ],
-  [
-   8,
-   954
-  ],
-  [
-   9,
-   651
-  ],
-  [
-   13,
-   656
-  ],
-  [
-   13,
-   712
-  ],
-  [
-   13,
-   716
-  ],
-  [
-   13,
-   727
-  ],
-  [
-   13,
-   754
-  ],
-  [
-   14,
-   640
-  ],
-  [
-   14,
-   650
-  ],
-  [
-   14,
-   685
-  ],
-  [
-   14,
-   711
-  ],
-  [
-   14,
-   723
-  ],
-  [
-   14,
-   814
-  ],
-  [
-   14,
-   816
-  ],
-  [
-   14,
-   817
-  ],
-  [
-   17,
-   676
-  ],
-  [
-   17,
-   717
-  ],
-  [
-   17,
-   756
-  ],
-  [
-   17,
-   789
-  ],
-  [
-   17,
-   820
-  ],
-  [
-   19,
-   647
-  ],
-  [
-   19,
-   650
-  ],
-  [
-   19,
-   692
-  ],
-  [
-   21,
-   650
-  ],
-  [
-   21,
-   651
-  ],
-  [
-   21,
-   662
-  ],
-  [
-   24,
-   812
-  ],
-  [
-   27,
-   813
-  ],
-  [
-   29,
-   791
-  ],
-  [
-   29,
-   928
-  ],
-  [
-   29,
-   955
-  ],
-  [
-   30,
-   639
-  ],
-  [
-   30,
-   723
-  ],
-  [
-   30,
-   727
-  ],
-  [
-   30,
-   771
-  ],
-  [
-   30,
-   772
-  ],
-  [
-   30,
-   774
-  ],
-  [
-   30,
-   775
-  ],
-  [
-   30,
-   776
-  ],
-  [
-   30,
-   789,
-   "evaluate"
-  ],
-  [
-   30,
-   799
-  ],
-  [
-   30,
-   800
-  ],
-  [
-   30,
-   938
-  ],
-  [
-   30,
-   944
-  ],
-  [
-   30,
-   945
-  ],
-  [
-   30,
-   954
-  ],
-  [
-   30,
-   955
-  ],
-  [
-   30,
-   962
-  ],
-  [
-   32,
-   721
-  ],
-  [
-   32,
-   727
-  ],
-  [
-   32,
-   728
-  ],
-  [
-   34,
-   776
-  ],
-  [
-   36,
-   711
-  ],
-  [
-   36,
-   771
-  ],
-  [
-   36,
-   774
-  ],
-  [
-   36,
-   776
-  ],
-  [
-   36,
-   800
-  ],
-  [
-   36,
-   916
-  ],
-  [
-   37,
-   804
-  ],
-  [
-   38,
-   806
-  ],
-  [
-   38,
-   807
-  ],
-  [
-   38,
-   932
-  ],
-  [
-   39,
-   804
-  ],
-  [
-   44,
-   707
-  ],
-  [
-   45,
-   639
-  ],
-  [
-   46,
-   640
-  ],
-  [
-   46,
-   746
-  ],
-  [
-   46,
-   919
-  ],
-  [
-   47,
-   639,
-   "rate of change"
-  ],
-  [
-   49,
-   639,
-   "rate of change"
-  ],
-  [
-   49,
-   920
-  ],
-  [
-   50,
-   722
-  ],
-  [
-   50,
-   925
-  ],
-  [
-   50,
-   948
-  ],
-  [
-   50,
-   963
-  ],
-  [
-   51,
-   924
-  ],
-  [
-   53,
-   639
-  ],
-  [
-   53,
-   794
-  ],
-  [
-   66,
-   947
-  ],
-  [
-   69,
-   946
-  ],
-  [
-   71,
-   946
-  ],
-  [
-   72,
-   946
-  ],
-  [
-   81,
-   943
-  ],
-  [
-   91,
-   660
-  ],
-  [
-   98,
-   728
-  ],
-  [
-   98,
-   924
-  ],
-  [
-   98,
-   944
-  ],
-  [
-   99,
-   945
-  ],
-  [
-   102,
-   723
-  ],
-  [
-   102,
-   925
-  ],
-  [
-   102,
-   948
-  ],
-  [
-   105,
-   953
-  ],
-  [
-   105,
-   964
-  ],
-  [
-   121,
-   746
-  ],
-  [
-   121,
-   819
-  ],
-  [
-   121,
-   820
-  ],
-  [
-   125,
-   945
-  ],
-  [
-   135,
-   954
-  ],
-  [
-   137,
-   945
-  ],
-  [
-   137,
-   952
-  ],
-  [
-   138,
-   943
-  ],
-  [
-   138,
-   945
-  ],
-  [
-   138,
-   953
-  ],
-  [
-   138,
-   954
-  ],
-  [
-   138,
-   962
-  ],
-  [
-   140,
-   954
-  ],
-  [
-   142,
-   954
-  ],
-  [
-   153,
-   958
-  ],
-  [
-   174,
-   662
-  ],
-  [
-   178,
-   648
-  ],
-  [
-   178,
-   651
-  ],
-  [
-   178,
-   765
-  ],
-  [
-   187,
-   648
-  ],
-  [
-   187,
-   653,
-   "find the limit value"
-  ],
-  [
-   190,
-   765
-  ],
-  [
-   194,
-   961
-  ],
-  [
-   198,
-   661
-  ],
-  [
-   206,
-   651
-  ],
-  [
-   209,
-   651
-  ],
-  [
-   222,
-   764
-  ],
-  [
-   222,
-   800
-  ],
-  [
-   225,
-   655,
-   "intersection"
-  ],
-  [
-   225,
-   719
-  ],
-  [
-   230,
-   652
-  ],
-  [
-   233,
-   660
-  ],
-  [
-   233,
-   740
-  ],
-  [
-   233,
-   782
-  ],
-  [
-   233,
-   803
-  ],
-  [
-   233,
-   804
-  ],
-  [
-   235,
-   652
-  ],
-  [
-   235,
-   658
-  ],
-  [
-   241,
-   652
-  ],
-  [
-   241,
-   655,
-   "intersection"
-  ],
-  [
-   241,
-   720,
-   "combine-equations"
-  ],
-  [
-   241,
-   768,
-   "system"
-  ],
-  [
-   241,
-   953,
-   "quadratic-coefficients"
-  ],
-  [
-   241,
-   962,
-   "system"
-  ],
-  [
-   243,
-   720,
-   "combine-equations"
-  ],
-  [
-   243,
-   768,
-   "system"
-  ],
-  [
-   243,
-   962,
-   "system"
-  ],
-  [
-   249,
-   652
-  ],
-  [
-   249,
-   655,
-   "intersection"
-  ],
-  [
-   249,
-   657
-  ],
-  [
-   249,
-   953,
-   "quadratic-coefficients"
-  ],
-  [
-   250,
-   653
-  ],
-  [
-   255,
-   653,
-   "find the limit value"
-  ],
-  [
-   255,
-   655
-  ],
-  [
-   256,
-   653
-  ],
-  [
-   256,
-   654
-  ],
-  [
-   259,
-   684
-  ],
-  [
-   259,
-   807
-  ],
-  [
-   259,
-   950
-  ],
-  [
-   259,
-   951
-  ],
-  [
-   261,
-   806
-  ],
-  [
-   261,
-   807
-  ],
-  [
-   261,
-   810
-  ],
-  [
-   261,
-   950
-  ],
-  [
-   262,
-   806
-  ],
-  [
-   262,
-   807
-  ],
-  [
-   262,
-   810
-  ],
-  [
-   262,
-   950
-  ],
-  [
-   263,
-   684
-  ],
-  [
-   263,
-   806
-  ],
-  [
-   263,
-   807
-  ],
-  [
-   264,
-   952
-  ],
-  [
-   265,
-   806
-  ],
-  [
-   265,
-   807
-  ],
-  [
-   265,
-   810
-  ],
-  [
-   265,
-   950
-  ],
-  [
-   265,
-   958
-  ],
-  [
-   266,
-   722
-  ],
-  [
-   266,
-   948
-  ],
-  [
-   266,
-   963
-  ],
-  [
-   270,
-   950
-  ],
-  [
-   271,
-   806
-  ],
-  [
-   271,
-   807
-  ],
-  [
-   271,
-   810
-  ],
-  [
-   280,
-   810
-  ],
-  [
-   280,
-   952,
-   "solve-for-time"
-  ],
-  [
-   282,
-   723
-  ],
-  [
-   282,
-   948
-  ],
-  [
-   282,
-   952
-  ],
-  [
-   282,
-   963
-  ],
-  [
-   283,
-   950
-  ],
-  [
-   283,
-   952
-  ],
-  [
-   283,
-   953
-  ],
-  [
-   284,
-   685
-  ],
-  [
-   284,
-   952
-  ],
-  [
-   287,
-   952
-  ],
-  [
-   289,
-   947
-  ],
-  [
-   290,
-   814
-  ],
-  [
-   290,
-   815
-  ],
-  [
-   290,
-   816
-  ],
-  [
-   290,
-   818
-  ],
-  [
-   290,
-   946
-  ],
-  [
-   291,
-   813
-  ],
-  [
-   291,
-   814
-  ],
-  [
-   291,
-   815
-  ],
-  [
-   292,
-   812
-  ],
-  [
-   292,
-   816
-  ],
-  [
-   292,
-   946
-  ],
-  [
-   393,
-   632
-  ],
-  [
-   398,
-   631
-  ],
-  [
-   408,
-   631,
-   "conditional probability"
-  ],
-  [
-   408,
-   632
-  ],
-  [
-   446,
-   674
-  ],
-  [
-   447,
-   919
-  ],
-  [
-   480,
-   749
-  ],
-  [
-   567,
-   736
-  ],
-  [
-   568,
-   736
-  ],
-  [
-   609,
-   782
-  ],
-  [
-   613,
-   780
-  ],
-  [
-   617,
-   631
-  ],
-  [
-   628,
-   631,
-   "conditional probability"
-  ],
-  [
-   629,
-   631,
-   "conditional probability"
-  ],
-  [
-   630,
-   632
-  ],
-  [
-   633,
-   707
-  ],
-  [
-   633,
-   727
-  ],
-  [
-   633,
-   745
-  ],
-  [
-   633,
-   765
-  ],
-  [
-   633,
-   771
-  ],
-  [
-   633,
-   772
-  ],
-  [
-   633,
-   924
-  ],
-  [
-   633,
-   944
-  ],
-  [
-   634,
-   729
-  ],
-  [
-   634,
-   771
-  ],
-  [
-   634,
-   772
-  ],
-  [
-   634,
-   799
-  ],
-  [
-   634,
-   800
-  ],
-  [
-   637,
-   928
-  ],
-  [
-   638,
-   771
-  ],
-  [
-   638,
-   775
-  ],
-  [
-   640,
-   719
-  ],
-  [
-   643,
-   646
-  ],
-  [
-   643,
-   800
-  ],
-  [
-   644,
-   646
-  ],
-  [
-   644,
-   800
-  ],
-  [
-   645,
-   646
-  ],
-  [
-   645,
-   799
-  ],
-  [
-   649,
-   693
-  ],
-  [
-   649,
-   729
-  ],
-  [
-   649,
-   745
-  ],
-  [
-   655,
-   654
-  ],
-  [
-   655,
-   656
-  ],
-  [
-   656,
-   654
-  ],
-  [
-   657,
-   658
-  ],
-  [
-   658,
-   659
-  ],
-  [
-   660,
-   661
-  ],
-  [
-   663,
-   797
-  ],
-  [
-   664,
-   810
-  ],
-  [
-   666,
-   664
-  ],
-  [
-   666,
-   665
-  ],
-  [
-   666,
-   812
-  ],
-  [
-   666,
-   933
-  ],
-  [
-   666,
-   951
-  ],
-  [
-   667,
-   664
-  ],
-  [
-   667,
-   674
-  ],
-  [
-   667,
-   786
-  ],
-  [
-   667,
-   950
-  ],
-  [
-   667,
-   951
-  ],
-  [
-   668,
-   664
-  ],
-  [
-   668,
-   781
-  ],
-  [
-   668,
-   783
-  ],
-  [
-   668,
-   928
-  ],
-  [
-   668,
-   933
-  ],
-  [
-   668,
-   951
-  ],
-  [
-   669,
-   664
-  ],
-  [
-   669,
-   777
-  ],
-  [
-   671,
-   777
-  ],
-  [
-   671,
-   797
-  ],
-  [
-   671,
-   950
-  ],
-  [
-   671,
-   951
-  ],
-  [
-   671,
-   961
-  ],
-  [
-   673,
-   674
-  ],
-  [
-   673,
-   797
-  ],
-  [
-   673,
-   805
-  ],
-  [
-   673,
-   949
-  ],
-  [
-   673,
-   951
-  ],
-  [
-   673,
-   958
-  ],
-  [
-   673,
-   964
-  ],
-  [
-   675,
-   738
-  ],
-  [
-   675,
-   757
-  ],
-  [
-   675,
-   797
-  ],
-  [
-   676,
-   803
-  ],
-  [
-   676,
-   805
-  ],
-  [
-   679,
-   677
-  ],
-  [
-   679,
-   681
-  ],
-  [
-   680,
-   677
-  ],
-  [
-   680,
-   681
-  ],
-  [
-   680,
-   757
-  ],
-  [
-   680,
-   805
-  ],
-  [
-   682,
-   685
-  ],
-  [
-   682,
-   951
-  ],
-  [
-   682,
-   952,
-   "solve-for-time"
-  ],
-  [
-   686,
-   687
-  ],
-  [
-   686,
-   726
-  ],
-  [
-   686,
-   756
-  ],
-  [
-   686,
-   787
-  ],
-  [
-   688,
-   689
-  ],
-  [
-   688,
-   779
-  ],
-  [
-   690,
-   692
-  ],
-  [
-   690,
-   716
-  ],
-  [
-   690,
-   733
-  ],
-  [
-   690,
-   754
-  ],
-  [
-   691,
-   676,
-   "square the binomial"
-  ],
-  [
-   691,
-   693
-  ],
-  [
-   691,
-   711
-  ],
-  [
-   691,
-   727
-  ],
-  [
-   691,
-   756
-  ],
-  [
-   691,
-   787
-  ],
-  [
-   691,
-   794
-  ],
-  [
-   691,
-   805
-  ],
-  [
-   691,
-   955
-  ],
-  [
-   693,
-   765
-  ],
-  [
-   693,
-   782
-  ],
-  [
-   694,
-   676,
-   "square the binomial"
-  ],
-  [
-   695,
-   759
-  ],
-  [
-   695,
-   783
-  ],
-  [
-   695,
-   812
-  ],
-  [
-   695,
-   956
-  ],
-  [
-   696,
-   784
-  ],
-  [
-   696,
-   793
-  ],
-  [
-   698,
-   701
-  ],
-  [
-   698,
-   759
-  ],
-  [
-   698,
-   789
-  ],
-  [
-   698,
-   794,
-   "quotient"
-  ],
-  [
-   699,
-   702
-  ],
-  [
-   699,
-   759
-  ],
-  [
-   699,
-   760
-  ],
-  [
-   699,
-   783
-  ],
-  [
-   699,
-   930
-  ],
-  [
-   700,
-   702
-  ],
-  [
-   700,
-   759
-  ],
-  [
-   700,
-   793,
-   "quartic"
-  ],
-  [
-   703,
-   719
-  ],
-  [
-   703,
-   764
-  ],
-  [
-   703,
-   772
-  ],
-  [
-   703,
-   923,
-   "vertex"
-  ],
-  [
-   703,
-   927,
-   "parabola shape"
-  ],
-  [
-   704,
-   749
-  ],
-  [
-   704,
-   750
-  ],
-  [
-   704,
-   819
-  ],
-  [
-   705,
-   744
-  ],
-  [
-   705,
-   927,
-   "parabola shape"
-  ],
-  [
-   707,
-   712
-  ],
-  [
-   707,
-   716
-  ],
-  [
-   708,
-   707
-  ],
-  [
-   708,
-   753
-  ],
-  [
-   708,
-   754
-  ],
-  [
-   708,
-   755
-  ],
-  [
-   709,
-   676,
-   "solve the quadratic"
-  ],
-  [
-   709,
-   720,
-   "solve-quadratic"
-  ],
-  [
-   709,
-   739
-  ],
-  [
-   709,
-   760
-  ],
-  [
-   709,
-   765
-  ],
-  [
-   709,
-   768,
-   "quadratic"
-  ],
-  [
-   709,
-   785
-  ],
-  [
-   709,
-   805,
-   "quadratic"
-  ],
-  [
-   710,
-   715
-  ],
-  [
-   710,
-   738
-  ],
-  [
-   710,
-   785
-  ],
-  [
-   710,
-   793,
-   "nonreal"
-  ],
-  [
-   710,
-   814
-  ],
-  [
-   711,
-   790
-  ],
-  [
-   711,
-   929
-  ],
-  [
-   711,
-   935
-  ],
-  [
-   711,
-   939
-  ],
-  [
-   713,
-   712
-  ],
-  [
-   713,
-   923,
-   "vertex"
-  ],
-  [
-   714,
-   715
-  ],
-  [
-   715,
-   712
-  ],
-  [
-   715,
-   720,
-   "solve-quadratic"
-  ],
-  [
-   715,
-   761
-  ],
-  [
-   715,
-   768,
-   "quadratic"
-  ],
-  [
-   715,
-   805,
-   "quadratic"
-  ],
-  [
-   717,
-   762
-  ],
-  [
-   718,
-   676,
-   "solve the quadratic"
-  ],
-  [
-   718,
-   716
-  ],
-  [
-   718,
-   720,
-   "solve-quadratic"
-  ],
-  [
-   718,
-   763
-  ],
-  [
-   718,
-   768,
-   "quadratic"
-  ],
-  [
-   718,
-   805,
-   "quadratic"
-  ],
-  [
-   719,
-   721,
-   "solve-system"
-  ],
-  [
-   719,
-   768
-  ],
-  [
-   720,
-   721,
-   "solve-system"
-  ],
-  [
-   722,
-   723
-  ],
-  [
-   722,
-   819
-  ],
-  [
-   722,
-   925
-  ],
-  [
-   723,
-   943
-  ],
-  [
-   723,
-   953,
-   "quadratic-coefficients"
-  ],
-  [
-   724,
-   820
-  ],
-  [
-   725,
-   729
-  ],
-  [
-   725,
-   955
-  ],
-  [
-   726,
-   728
-  ],
-  [
-   726,
-   729
-  ],
-  [
-   726,
-   794
-  ],
-  [
-   727,
-   729
-  ],
-  [
-   727,
-   794
-  ],
-  [
-   729,
-   794
-  ],
-  [
-   730,
-   733
-  ],
-  [
-   731,
-   733
-  ],
-  [
-   731,
-   739
-  ],
-  [
-   733,
-   736
-  ],
-  [
-   734,
-   736
-  ],
-  [
-   737,
-   738
-  ],
-  [
-   737,
-   739
-  ],
-  [
-   743,
-   810
-  ],
-  [
-   743,
-   920
-  ],
-  [
-   748,
-   745
-  ],
-  [
-   749,
-   744
-  ],
-  [
-   750,
-   744
-  ],
-  [
-   756,
-   790
-  ],
-  [
-   757,
-   756
-  ],
-  [
-   757,
-   760
-  ],
-  [
-   757,
-   761
-  ],
-  [
-   757,
-   763
-  ],
-  [
-   757,
-   785
-  ],
-  [
-   757,
-   793
-  ],
-  [
-   757,
-   797
-  ],
-  [
-   758,
-   771
-  ],
-  [
-   758,
-   784
-  ],
-  [
-   758,
-   793
-  ],
-  [
-   758,
-   930
-  ],
-  [
-   760,
-   793,
-   "nonreal"
-  ],
-  [
-   761,
-   784,
-   "quadratic-factor"
-  ],
-  [
-   761,
-   792,
-   "quadratic"
-  ],
-  [
-   763,
-   784,
-   "quadratic-factor"
-  ],
-  [
-   763,
-   792,
-   "quadratic"
-  ],
-  [
-   766,
-   765
-  ],
-  [
-   766,
-   931
-  ],
-  [
-   768,
-   769
-  ],
-  [
-   770,
-   771
-  ],
-  [
-   770,
-   772
-  ],
-  [
-   770,
-   792
-  ],
-  [
-   770,
-   932
-  ],
-  [
-   770,
-   933
-  ],
-  [
-   771,
-   774
-  ],
-  [
-   771,
-   775
-  ],
-  [
-   771,
-   776
-  ],
-  [
-   771,
-   792
-  ],
-  [
-   772,
-   803
-  ],
-  [
-   773,
-   770
-  ],
-  [
-   773,
-   793
-  ],
-  [
-   773,
-   933
-  ],
-  [
-   773,
-   937
-  ],
-  [
-   774,
-   782
-  ],
-  [
-   778,
-   794,
-   "quotient"
-  ],
-  [
-   778,
-   940
-  ],
-  [
-   779,
-   788
-  ],
-  [
-   779,
-   789,
-   "quotient"
-  ],
-  [
-   781,
-   780
-  ],
-  [
-   783,
-   784
-  ],
-  [
-   786,
-   785
-  ],
-  [
-   786,
-   793,
-   "quartic"
-  ],
-  [
-   788,
-   789,
-   "evaluate"
-  ],
-  [
-   788,
-   792
-  ],
-  [
-   789,
-   792
-  ],
-  [
-   790,
-   929
-  ],
-  [
-   793,
-   790
-  ],
-  [
-   793,
-   791
-  ],
-  [
-   793,
-   929
-  ],
-  [
-   798,
-   955
-  ],
-  [
-   798,
-   956
-  ],
-  [
-   799,
-   804
-  ],
-  [
-   800,
-   804
-  ],
-  [
-   808,
-   960,
-   "exponential"
-  ],
-  [
-   994,
-   961
-  ],
-  [
-   814,
-   946
-  ],
-  [
-   814,
-   947
-  ],
-  [
-   815,
-   817
-  ],
-  [
-   815,
-   818
-  ],
-  [
-   820,
-   819
-  ],
-  [
-   821,
-   945
-  ],
-  [
-   821,
-   962
-  ],
-  [
-   822,
-   961
-  ],
-  [
-   824,
-   958
-  ],
-  [
-   824,
-   964
-  ],
-  [
-   825,
-   962
-  ],
-  [
-   825,
-   964
-  ],
-  [
-   826,
-   960
-  ],
-  [
-   826,
-   962
-  ],
-  [
-   827,
-   959
-  ],
-  [
-   827,
-   961
-  ],
-  [
-   827,
-   962
-  ],
-  [
-   827,
-   963
-  ],
-  [
-   829,
-   960,
-   "exponential"
-  ],
-  [
-   830,
-   962
-  ],
-  [
-   832,
-   960
-  ],
-  [
-   837,
-   940
-  ],
-  [
-   837,
-   956
-  ],
-  [
-   841,
-   940
-  ],
-  [
-   844,
-   939
-  ],
-  [
-   844,
-   940
-  ],
-  [
-   845,
-   939
-  ],
-  [
-   845,
-   940
-  ],
-  [
-   846,
-   937
-  ],
-  [
-   848,
-   940
-  ],
-  [
-   849,
-   938
-  ],
-  [
-   859,
-   944
-  ],
-  [
-   891,
-   738
-  ],
-  [
-   891,
-   739
-  ],
-  [
-   892,
-   738
-  ],
-  [
-   892,
-   739
-  ],
-  [
-   892,
-   740
-  ],
-  [
-   898,
-   740
-  ],
-  [
-   915,
-   923
-  ],
-  [
-   915,
-   927
-  ],
-  [
-   917,
-   915
-  ],
-  [
-   917,
-   919
-  ],
-  [
-   918,
-   919
-  ],
-  [
-   918,
-   927
-  ],
-  [
-   922,
-   921
-  ],
-  [
-   922,
-   927
-  ],
-  [
-   922,
-   959
-  ],
-  [
-   925,
-   943
-  ],
-  [
-   930,
-   931
-  ],
-  [
-   931,
-   935
-  ],
-  [
-   932,
-   934
-  ],
-  [
-   932,
-   935
-  ],
-  [
-   933,
-   934
-  ],
-  [
-   933,
-   935
-  ],
-  [
-   933,
-   936
-  ],
-  [
-   936,
-   937
-  ],
-  [
-   936,
-   950
-  ],
-  [
-   937,
-   939
-  ],
-  [
-   937,
-   940
-  ],
-  [
-   938,
-   939
-  ],
-  [
-   939,
-   940
-  ],
-  [
-   943,
-   945
-  ],
-  [
-   946,
-   949
-  ],
-  [
-   948,
-   959
-  ],
-  [
-   950,
-   961
-  ],
-  [
-   955,
-   956
-  ],
-  [
-   958,
-   959
-  ],
   [
    26,
    121
@@ -25127,6 +22140,2218 @@
   [
    628,
    630
+  ],
+  [
+   617,
+   631
+  ],
+  [
+   398,
+   631
+  ],
+  [
+   628,
+   631,
+   "conditional probability"
+  ],
+  [
+   629,
+   631,
+   "conditional probability"
+  ],
+  [
+   408,
+   631,
+   "conditional probability"
+  ],
+  [
+   398,
+   632
+  ],
+  [
+   408,
+   632
+  ],
+  [
+   393,
+   632
+  ],
+  [
+   630,
+   632
+  ],
+  [
+   23,
+   632
+  ],
+  [
+   55,
+   639
+  ],
+  [
+   49,
+   639
+  ],
+  [
+   47,
+   639
+  ],
+  [
+   46,
+   639
+  ],
+  [
+   98,
+   639
+  ],
+  [
+   30,
+   639
+  ],
+  [
+   36,
+   639
+  ],
+  [
+   40,
+   639
+  ],
+  [
+   43,
+   640
+  ],
+  [
+   53,
+   640
+  ],
+  [
+   643,
+   646
+  ],
+  [
+   644,
+   646
+  ],
+  [
+   645,
+   646
+  ],
+  [
+   30,
+   646
+  ],
+  [
+   7,
+   647
+  ],
+  [
+   18,
+   647
+  ],
+  [
+   178,
+   648
+  ],
+  [
+   187,
+   648
+  ],
+  [
+   172,
+   648
+  ],
+  [
+   170,
+   648
+  ],
+  [
+   17,
+   650
+  ],
+  [
+   21,
+   650
+  ],
+  [
+   19,
+   650
+  ],
+  [
+   203,
+   651
+  ],
+  [
+   204,
+   651
+  ],
+  [
+   21,
+   651
+  ],
+  [
+   230,
+   652
+  ],
+  [
+   241,
+   652
+  ],
+  [
+   249,
+   652
+  ],
+  [
+   239,
+   652
+  ],
+  [
+   256,
+   653
+  ],
+  [
+   250,
+   653
+  ],
+  [
+   187,
+   653
+  ],
+  [
+   170,
+   653
+  ],
+  [
+   256,
+   654
+  ],
+  [
+   655,
+   654
+  ],
+  [
+   656,
+   654
+  ],
+  [
+   255,
+   655
+  ],
+  [
+   225,
+   655,
+   "intersection"
+  ],
+  [
+   241,
+   655,
+   "intersection"
+  ],
+  [
+   249,
+   655,
+   "intersection"
+  ],
+  [
+   655,
+   656
+  ],
+  [
+   2,
+   656
+  ],
+  [
+   249,
+   657
+  ],
+  [
+   241,
+   657
+  ],
+  [
+   235,
+   658
+  ],
+  [
+   657,
+   658
+  ],
+  [
+   658,
+   659
+  ],
+  [
+   25,
+   659
+  ],
+  [
+   91,
+   660
+  ],
+  [
+   233,
+   660
+  ],
+  [
+   660,
+   661
+  ],
+  [
+   198,
+   661
+  ],
+  [
+   202,
+   662
+  ],
+  [
+   21,
+   662
+  ],
+  [
+   91,
+   662
+  ],
+  [
+   666,
+   664
+  ],
+  [
+   667,
+   664
+  ],
+  [
+   668,
+   664
+  ],
+  [
+   666,
+   665
+  ],
+  [
+   673,
+   674
+  ],
+  [
+   667,
+   674
+  ],
+  [
+   446,
+   674
+  ],
+  [
+   17,
+   676
+  ],
+  [
+   679,
+   677
+  ],
+  [
+   680,
+   677
+  ],
+  [
+   679,
+   681
+  ],
+  [
+   680,
+   681
+  ],
+  [
+   443,
+   681
+  ],
+  [
+   263,
+   684
+  ],
+  [
+   264,
+   684
+  ],
+  [
+   259,
+   684
+  ],
+  [
+   279,
+   684
+  ],
+  [
+   284,
+   685
+  ],
+  [
+   14,
+   685
+  ],
+  [
+   682,
+   685
+  ],
+  [
+   686,
+   687
+  ],
+  [
+   2,
+   687
+  ],
+  [
+   688,
+   689
+  ],
+  [
+   14,
+   689
+  ],
+  [
+   690,
+   692
+  ],
+  [
+   19,
+   692
+  ],
+  [
+   691,
+   693
+  ],
+  [
+   3,
+   693
+  ],
+  [
+   443,
+   693
+  ],
+  [
+   698,
+   701
+  ],
+  [
+   699,
+   701
+  ],
+  [
+   695,
+   701
+  ],
+  [
+   699,
+   702
+  ],
+  [
+   700,
+   702
+  ],
+  [
+   708,
+   707
+  ],
+  [
+   633,
+   707
+  ],
+  [
+   36,
+   711
+  ],
+  [
+   14,
+   711
+  ],
+  [
+   691,
+   711
+  ],
+  [
+   715,
+   712
+  ],
+  [
+   713,
+   712
+  ],
+  [
+   707,
+   712
+  ],
+  [
+   714,
+   715
+  ],
+  [
+   710,
+   715
+  ],
+  [
+   718,
+   716
+  ],
+  [
+   13,
+   716
+  ],
+  [
+   690,
+   716
+  ],
+  [
+   707,
+   716
+  ],
+  [
+   2,
+   717
+  ],
+  [
+   17,
+   717
+  ],
+  [
+   703,
+   719
+  ],
+  [
+   640,
+   719
+  ],
+  [
+   225,
+   719
+  ],
+  [
+   241,
+   720,
+   "combine-equations"
+  ],
+  [
+   243,
+   720,
+   "combine-equations"
+  ],
+  [
+   709,
+   720,
+   "solve-quadratic"
+  ],
+  [
+   715,
+   720,
+   "solve-quadratic"
+  ],
+  [
+   718,
+   720,
+   "solve-quadratic"
+  ],
+  [
+   717,
+   720
+  ],
+  [
+   719,
+   721,
+   "solve-system"
+  ],
+  [
+   720,
+   721,
+   "solve-system"
+  ],
+  [
+   32,
+   721
+  ],
+  [
+   707,
+   721
+  ],
+  [
+   50,
+   722
+  ],
+  [
+   266,
+   722
+  ],
+  [
+   722,
+   723
+  ],
+  [
+   102,
+   723
+  ],
+  [
+   282,
+   723
+  ],
+  [
+   14,
+   723
+  ],
+  [
+   30,
+   723
+  ],
+  [
+   686,
+   726
+  ],
+  [
+   7,
+   726
+  ],
+  [
+   691,
+   727
+  ],
+  [
+   13,
+   727
+  ],
+  [
+   30,
+   727
+  ],
+  [
+   32,
+   727
+  ],
+  [
+   633,
+   727
+  ],
+  [
+   726,
+   728
+  ],
+  [
+   98,
+   728
+  ],
+  [
+   32,
+   728
+  ],
+  [
+   634,
+   729
+  ],
+  [
+   649,
+   729
+  ],
+  [
+   725,
+   729
+  ],
+  [
+   726,
+   729
+  ],
+  [
+   730,
+   733
+  ],
+  [
+   731,
+   733
+  ],
+  [
+   690,
+   733
+  ],
+  [
+   695,
+   733
+  ],
+  [
+   734,
+   736
+  ],
+  [
+   567,
+   736
+  ],
+  [
+   733,
+   736
+  ],
+  [
+   568,
+   736
+  ],
+  [
+   737,
+   738
+  ],
+  [
+   710,
+   738
+  ],
+  [
+   732,
+   738
+  ],
+  [
+   675,
+   738
+  ],
+  [
+   567,
+   738
+  ],
+  [
+   568,
+   738
+  ],
+  [
+   709,
+   739
+  ],
+  [
+   710,
+   739
+  ],
+  [
+   731,
+   739
+  ],
+  [
+   737,
+   739
+  ],
+  [
+   567,
+   739
+  ],
+  [
+   568,
+   739
+  ],
+  [
+   694,
+   739
+  ],
+  [
+   233,
+   740
+  ],
+  [
+   40,
+   740
+  ],
+  [
+   567,
+   740
+  ],
+  [
+   568,
+   740
+  ],
+  [
+   750,
+   744
+  ],
+  [
+   749,
+   744
+  ],
+  [
+   703,
+   744
+  ],
+  [
+   633,
+   745
+  ],
+  [
+   649,
+   745
+  ],
+  [
+   748,
+   745
+  ],
+  [
+   46,
+   746
+  ],
+  [
+   742,
+   746
+  ],
+  [
+   480,
+   749
+  ],
+  [
+   704,
+   749
+  ],
+  [
+   704,
+   750
+  ],
+  [
+   708,
+   753
+  ],
+  [
+   13,
+   754
+  ],
+  [
+   690,
+   754
+  ],
+  [
+   708,
+   754
+  ],
+  [
+   708,
+   755
+  ],
+  [
+   686,
+   755
+  ],
+  [
+   757,
+   756
+  ],
+  [
+   686,
+   756
+  ],
+  [
+   691,
+   756
+  ],
+  [
+   17,
+   756
+  ],
+  [
+   675,
+   757
+  ],
+  [
+   680,
+   757
+  ],
+  [
+   666,
+   757
+  ],
+  [
+   695,
+   759
+  ],
+  [
+   698,
+   759
+  ],
+  [
+   699,
+   759
+  ],
+  [
+   700,
+   759
+  ],
+  [
+   758,
+   759
+  ],
+  [
+   709,
+   760
+  ],
+  [
+   757,
+   760
+  ],
+  [
+   715,
+   761
+  ],
+  [
+   757,
+   761
+  ],
+  [
+   717,
+   762
+  ],
+  [
+   718,
+   763
+  ],
+  [
+   757,
+   763
+  ],
+  [
+   703,
+   764
+  ],
+  [
+   222,
+   764
+  ],
+  [
+   178,
+   765
+  ],
+  [
+   693,
+   765
+  ],
+  [
+   766,
+   765,
+   "inequality"
+  ],
+  [
+   767,
+   765,
+   "inequality"
+  ],
+  [
+   633,
+   765
+  ],
+  [
+   241,
+   768,
+   "system"
+  ],
+  [
+   243,
+   768,
+   "system"
+  ],
+  [
+   709,
+   768,
+   "quadratic"
+  ],
+  [
+   715,
+   768,
+   "quadratic"
+  ],
+  [
+   718,
+   768,
+   "quadratic"
+  ],
+  [
+   717,
+   768
+  ],
+  [
+   768,
+   769
+  ],
+  [
+   686,
+   769
+  ],
+  [
+   718,
+   769
+  ],
+  [
+   717,
+   769
+  ],
+  [
+   773,
+   770
+  ],
+  [
+   30,
+   771
+  ],
+  [
+   758,
+   771
+  ],
+  [
+   770,
+   771
+  ],
+  [
+   36,
+   771
+  ],
+  [
+   40,
+   771
+  ],
+  [
+   30,
+   772
+  ],
+  [
+   770,
+   772
+  ],
+  [
+   634,
+   772
+  ],
+  [
+   39,
+   772
+  ],
+  [
+   30,
+   774
+  ],
+  [
+   776,
+   774
+  ],
+  [
+   36,
+   774
+  ],
+  [
+   30,
+   775
+  ],
+  [
+   638,
+   775
+  ],
+  [
+   770,
+   775
+  ],
+  [
+   30,
+   776
+  ],
+  [
+   34,
+   776
+  ],
+  [
+   669,
+   777
+  ],
+  [
+   671,
+   777
+  ],
+  [
+   689,
+   777
+  ],
+  [
+   688,
+   779
+  ],
+  [
+   17,
+   779
+  ],
+  [
+   781,
+   780
+  ],
+  [
+   613,
+   780
+  ],
+  [
+   668,
+   781
+  ],
+  [
+   774,
+   782
+  ],
+  [
+   686,
+   782
+  ],
+  [
+   668,
+   783
+  ],
+  [
+   667,
+   783
+  ],
+  [
+   695,
+   783
+  ],
+  [
+   699,
+   783
+  ],
+  [
+   696,
+   784
+  ],
+  [
+   758,
+   784
+  ],
+  [
+   783,
+   784
+  ],
+  [
+   717,
+   784
+  ],
+  [
+   757,
+   784
+  ],
+  [
+   786,
+   785
+  ],
+  [
+   709,
+   785
+  ],
+  [
+   710,
+   785
+  ],
+  [
+   757,
+   785
+  ],
+  [
+   667,
+   786
+  ],
+  [
+   668,
+   786
+  ],
+  [
+   691,
+   787
+  ],
+  [
+   686,
+   787
+  ],
+  [
+   2,
+   787
+  ],
+  [
+   779,
+   788
+  ],
+  [
+   788,
+   789,
+   "evaluate"
+  ],
+  [
+   30,
+   789,
+   "evaluate"
+  ],
+  [
+   779,
+   789,
+   "quotient"
+  ],
+  [
+   778,
+   789,
+   "quotient"
+  ],
+  [
+   698,
+   789
+  ],
+  [
+   756,
+   790
+  ],
+  [
+   793,
+   790
+  ],
+  [
+   711,
+   790
+  ],
+  [
+   29,
+   791
+  ],
+  [
+   793,
+   791
+  ],
+  [
+   788,
+   792
+  ],
+  [
+   789,
+   792
+  ],
+  [
+   709,
+   792
+  ],
+  [
+   763,
+   792,
+   "quadratic"
+  ],
+  [
+   761,
+   792,
+   "quadratic"
+  ],
+  [
+   770,
+   792
+  ],
+  [
+   36,
+   792
+  ],
+  [
+   711,
+   792
+  ],
+  [
+   695,
+   793
+  ],
+  [
+   699,
+   793
+  ],
+  [
+   758,
+   793
+  ],
+  [
+   710,
+   793,
+   "nonreal"
+  ],
+  [
+   760,
+   793,
+   "nonreal"
+  ],
+  [
+   757,
+   793
+  ],
+  [
+   773,
+   793
+  ],
+  [
+   726,
+   794
+  ],
+  [
+   691,
+   794
+  ],
+  [
+   698,
+   794
+  ],
+  [
+   729,
+   794
+  ],
+  [
+   663,
+   797
+  ],
+  [
+   671,
+   797
+  ],
+  [
+   673,
+   797
+  ],
+  [
+   675,
+   797
+  ],
+  [
+   757,
+   797
+  ],
+  [
+   30,
+   799
+  ],
+  [
+   675,
+   799
+  ],
+  [
+   643,
+   799
+  ],
+  [
+   644,
+   799
+  ],
+  [
+   645,
+   799
+  ],
+  [
+   634,
+   799
+  ],
+  [
+   36,
+   799
+  ],
+  [
+   30,
+   800
+  ],
+  [
+   798,
+   800
+  ],
+  [
+   643,
+   800
+  ],
+  [
+   644,
+   800
+  ],
+  [
+   645,
+   800
+  ],
+  [
+   36,
+   800
+  ],
+  [
+   222,
+   800
+  ],
+  [
+   2,
+   803
+  ],
+  [
+   676,
+   803
+  ],
+  [
+   710,
+   803
+  ],
+  [
+   673,
+   803
+  ],
+  [
+   233,
+   804
+  ],
+  [
+   800,
+   804
+  ],
+  [
+   799,
+   804
+  ],
+  [
+   37,
+   804
+  ],
+  [
+   776,
+   804
+  ],
+  [
+   676,
+   805
+  ],
+  [
+   673,
+   805
+  ],
+  [
+   694,
+   805
+  ],
+  [
+   680,
+   805
+  ],
+  [
+   709,
+   805,
+   "quadratic"
+  ],
+  [
+   715,
+   805,
+   "quadratic"
+  ],
+  [
+   718,
+   805,
+   "quadratic"
+  ],
+  [
+   19,
+   805
+  ],
+  [
+   265,
+   806
+  ],
+  [
+   259,
+   806
+  ],
+  [
+   261,
+   806
+  ],
+  [
+   271,
+   806
+  ],
+  [
+   38,
+   806
+  ],
+  [
+   671,
+   806
+  ],
+  [
+   284,
+   806
+  ],
+  [
+   262,
+   806
+  ],
+  [
+   265,
+   807
+  ],
+  [
+   259,
+   807
+  ],
+  [
+   261,
+   807
+  ],
+  [
+   271,
+   807
+  ],
+  [
+   38,
+   807
+  ],
+  [
+   671,
+   807
+  ],
+  [
+   284,
+   807
+  ],
+  [
+   262,
+   807
+  ],
+  [
+   664,
+   810
+  ],
+  [
+   7,
+   810
+  ],
+  [
+   265,
+   810
+  ],
+  [
+   261,
+   810
+  ],
+  [
+   271,
+   810
+  ],
+  [
+   38,
+   810
+  ],
+  [
+   280,
+   810
+  ],
+  [
+   262,
+   810
+  ],
+  [
+   292,
+   812
+  ],
+  [
+   666,
+   812
+  ],
+  [
+   695,
+   812
+  ],
+  [
+   24,
+   812
+  ],
+  [
+   291,
+   813
+  ],
+  [
+   27,
+   813
+  ],
+  [
+   290,
+   814
+  ],
+  [
+   291,
+   814
+  ],
+  [
+   710,
+   814
+  ],
+  [
+   673,
+   814
+  ],
+  [
+   2,
+   815
+  ],
+  [
+   290,
+   815
+  ],
+  [
+   291,
+   815
+  ],
+  [
+   14,
+   816
+  ],
+  [
+   290,
+   816
+  ],
+  [
+   292,
+   816
+  ],
+  [
+   14,
+   817
+  ],
+  [
+   815,
+   817
+  ],
+  [
+   290,
+   818
+  ],
+  [
+   815,
+   818
+  ],
+  [
+   49,
+   819
+  ],
+  [
+   121,
+   819
+  ],
+  [
+   704,
+   819
+  ],
+  [
+   722,
+   819
+  ],
+  [
+   806,
+   819
+  ],
+  [
+   807,
+   819
+  ],
+  [
+   137,
+   820
+  ],
+  [
+   138,
+   820
+  ],
+  [
+   724,
+   820
+  ],
+  [
+   917,
+   915
+  ],
+  [
+   36,
+   916
+  ],
+  [
+   42,
+   919
+  ],
+  [
+   49,
+   919
+  ],
+  [
+   98,
+   919
+  ],
+  [
+   447,
+   919
+  ],
+  [
+   918,
+   919
+  ],
+  [
+   49,
+   920
+  ],
+  [
+   743,
+   920
+  ],
+  [
+   922,
+   921
+  ],
+  [
+   703,
+   923,
+   "vertex"
+  ],
+  [
+   713,
+   923,
+   "vertex"
+  ],
+  [
+   915,
+   923
+  ],
+  [
+   51,
+   924
+  ],
+  [
+   98,
+   924
+  ],
+  [
+   633,
+   924
+  ],
+  [
+   722,
+   925
+  ],
+  [
+   922,
+   925
+  ],
+  [
+   703,
+   927,
+   "parabola shape"
+  ],
+  [
+   705,
+   927,
+   "parabola shape"
+  ],
+  [
+   915,
+   927
+  ],
+  [
+   918,
+   927
+  ],
+  [
+   29,
+   928
+  ],
+  [
+   637,
+   928
+  ],
+  [
+   668,
+   928
+  ],
+  [
+   790,
+   929
+  ],
+  [
+   793,
+   929
+  ],
+  [
+   699,
+   930
+  ],
+  [
+   758,
+   930
+  ],
+  [
+   930,
+   931
+  ],
+  [
+   696,
+   931
+  ],
+  [
+   38,
+   932
+  ],
+  [
+   773,
+   933
+  ],
+  [
+   770,
+   933
+  ],
+  [
+   668,
+   933
+  ],
+  [
+   30,
+   934
+  ],
+  [
+   933,
+   934
+  ],
+  [
+   932,
+   935
+  ],
+  [
+   931,
+   935
+  ],
+  [
+   770,
+   935
+  ],
+  [
+   711,
+   935
+  ],
+  [
+   638,
+   935
+  ],
+  [
+   933,
+   936
+  ],
+  [
+   773,
+   937
+  ],
+  [
+   846,
+   937
+  ],
+  [
+   936,
+   937
+  ],
+  [
+   849,
+   938
+  ],
+  [
+   30,
+   938
+  ],
+  [
+   844,
+   939
+  ],
+  [
+   711,
+   939
+  ],
+  [
+   937,
+   939
+  ],
+  [
+   938,
+   939
+  ],
+  [
+   848,
+   940
+  ],
+  [
+   778,
+   940
+  ],
+  [
+   841,
+   940
+  ],
+  [
+   691,
+   940
+  ],
+  [
+   925,
+   943
+  ],
+  [
+   723,
+   943
+  ],
+  [
+   742,
+   943
+  ],
+  [
+   138,
+   943
+  ],
+  [
+   98,
+   944
+  ],
+  [
+   633,
+   944
+  ],
+  [
+   30,
+   944
+  ],
+  [
+   137,
+   945
+  ],
+  [
+   138,
+   945
+  ],
+  [
+   821,
+   945
+  ],
+  [
+   943,
+   945
+  ],
+  [
+   49,
+   946
+  ],
+  [
+   71,
+   946
+  ],
+  [
+   814,
+   946
+  ],
+  [
+   288,
+   946
+  ],
+  [
+   69,
+   946
+  ],
+  [
+   290,
+   946
+  ],
+  [
+   66,
+   947
+  ],
+  [
+   289,
+   947
+  ],
+  [
+   30,
+   947
+  ],
+  [
+   50,
+   948
+  ],
+  [
+   266,
+   948
+  ],
+  [
+   283,
+   948
+  ],
+  [
+   30,
+   948
+  ],
+  [
+   946,
+   949
+  ],
+  [
+   673,
+   949
+  ],
+  [
+   671,
+   949
+  ],
+  [
+   259,
+   950
+  ],
+  [
+   270,
+   950
+  ],
+  [
+   262,
+   950
+  ],
+  [
+   918,
+   950
+  ],
+  [
+   667,
+   950
+  ],
+  [
+   666,
+   950
+  ],
+  [
+   671,
+   950
+  ],
+  [
+   936,
+   950
+  ],
+  [
+   667,
+   951
+  ],
+  [
+   666,
+   951
+  ],
+  [
+   671,
+   951
+  ],
+  [
+   670,
+   951
+  ],
+  [
+   673,
+   951
+  ],
+  [
+   668,
+   951
+  ],
+  [
+   282,
+   952
+  ],
+  [
+   283,
+   952
+  ],
+  [
+   682,
+   952
+  ],
+  [
+   284,
+   952
+  ],
+  [
+   279,
+   952
+  ],
+  [
+   287,
+   952
+  ],
+  [
+   810,
+   952
+  ],
+  [
+   264,
+   952
+  ],
+  [
+   105,
+   953
+  ],
+  [
+   283,
+   953
+  ],
+  [
+   249,
+   953,
+   "quadratic coefficients"
+  ],
+  [
+   241,
+   953,
+   "quadratic coefficients"
+  ],
+  [
+   723,
+   953,
+   "quadratic coefficients"
+  ],
+  [
+   138,
+   954
+  ],
+  [
+   30,
+   954
+  ],
+  [
+   8,
+   954
+  ],
+  [
+   140,
+   954
+  ],
+  [
+   135,
+   954
+  ],
+  [
+   142,
+   954
+  ],
+  [
+   725,
+   955
+  ],
+  [
+   798,
+   955
+  ],
+  [
+   671,
+   955
+  ],
+  [
+   955,
+   956
+  ],
+  [
+   798,
+   956
+  ],
+  [
+   837,
+   956
+  ],
+  [
+   667,
+   956
+  ],
+  [
+   265,
+   958
+  ],
+  [
+   153,
+   958
+  ],
+  [
+   824,
+   958
+  ],
+  [
+   266,
+   959
+  ],
+  [
+   958,
+   959
+  ],
+  [
+   827,
+   959
+  ],
+  [
+   922,
+   959
+  ],
+  [
+   808,
+   960
+  ],
+  [
+   829,
+   960
+  ],
+  [
+   832,
+   960
+  ],
+  [
+   826,
+   960
+  ],
+  [
+   809,
+   961
+  ],
+  [
+   826,
+   961
+  ],
+  [
+   822,
+   961
+  ],
+  [
+   194,
+   961
+  ],
+  [
+   243,
+   962,
+   "system"
+  ],
+  [
+   241,
+   962,
+   "system"
+  ],
+  [
+   827,
+   962
+  ],
+  [
+   825,
+   962
+  ],
+  [
+   830,
+   962
+  ],
+  [
+   821,
+   962
+  ],
+  [
+   827,
+   963
+  ],
+  [
+   50,
+   963
+  ],
+  [
+   30,
+   963
+  ],
+  [
+   105,
+   964
+  ],
+  [
+   825,
+   964
+  ],
+  [
+   824,
+   964
   ]
  ],
  "merged": {

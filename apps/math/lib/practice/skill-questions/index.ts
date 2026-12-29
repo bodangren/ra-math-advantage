@@ -46,46 +46,20 @@ import { b45 } from "./b45";
 import { b46 } from "./b46";
 import { b47 } from "./b47";
 import { b48 } from "./b48";
-import { set01 } from "./set01";
-import { set02 } from "./set02";
-import { set03 } from "./set03";
-import { set04 } from "./set04";
-import { set05 } from "./set05";
-import { set06 } from "./set06";
-import { set07 } from "./set07";
-import { set08 } from "./set08";
-import { set09 } from "./set09";
-import { set10 } from "./set10";
-import { set11 } from "./set11";
-import { set12 } from "./set12";
-import { set13 } from "./set13";
-import { set14 } from "./set14";
-import { set15 } from "./set15";
-import { transferSkills, transferTask } from "../../precalc/practice/transfer-questions";
-import type { TransferQuestion } from "../../precalc/practice/transfer-question";
-import { currentSkillId } from "../../mastery/graph";
+import { b49 } from "./b49";
+import { b50 } from "./b50";
+import { b51 } from "./b51";
+import { b52 } from "./b52";
+import { b53 } from "./b53";
+import { b54 } from "./b54";
+import { b55 } from "./b55";
+import { b56 } from "./b56";
+import { b57 } from "./b57";
 import { checkFields, unreadable } from "../check-fields";
 import type { Chart, Field } from "../im3-questions";
 import { FORMS, type SkillQuestions } from "./types";
 
 const sets: SkillQuestions[] = [
-  ...set01,
-  ...set02,
-  ...set03,
-  ...set04,
-  ...set05,
-  ...set06,
-  ...set07,
-  ...set08,
-  ...set09,
-  ...set10,
-  ...set11,
-  ...set12,
-  ...set13,
-  ...set14,
-  ...set15,
-];
-const rebuilt: SkillQuestions[] = [
   ...b01,
   ...b02,
   ...b03,
@@ -134,53 +108,44 @@ const rebuilt: SkillQuestions[] = [
   ...b46,
   ...b47,
   ...b48,
+  ...b49,
+  ...b50,
+  ...b51,
+  ...b52,
+  ...b53,
+  ...b54,
+  ...b55,
+  ...b56,
+  ...b57,
 ];
-const bank = new Map([...sets, ...rebuilt].map((set) => [set.id, set.make]));
-const seeded = new Set(rebuilt.map((set) => set.id));
-/** The number of different questions of a skill. The first question sets have 12. */
-export const formsOf = (skillId: string) =>
-  seeded.has(skillId) ? FORMS : hasQuestions(skillId) ? 12 : 0;
-const transferRows = new Map(transferSkills.map((s) => [currentSkillId(s.nodeId), s.row]));
+const bank = new Map(sets.map((set) => [set.id, set.make]));
 
-export const skillsWithQuestions = () => [...new Set([...bank.keys(), ...transferRows.keys()])];
+export const skillsWithQuestions = () => [...bank.keys()];
+export const hasQuestions = (skillId: string) => bank.has(skillId);
+/** The number of different questions of a skill. */
+export const formsOf = (skillId: string) => (hasQuestions(skillId) ? FORMS : 0);
 
 type Question = {
   prompt: string;
   fields: Field[];
   /** The student sees it only after the answer is saved. */
-  hints: string[];
+  hint: string;
   chart?: Chart;
-  graph?: Pick<TransferQuestion, "points" | "semiLog" | "wave" | "curve">;
 };
-
-export const hasQuestions = (skillId: string) => bank.has(skillId) || transferRows.has(skillId);
 
 export function question(skillId: string, form: number): Question | null {
   if (!Number.isInteger(form) || form < 0 || form >= formsOf(skillId)) return null;
-  const make = bank.get(skillId);
-  if (make) {
-    const { prompt, fields, hint, chart } = make(form);
-    return { prompt, fields, hints: fields.map(() => hint), chart };
-  }
-  const row = transferRows.get(skillId);
-  if (row === undefined) return null;
-  const { prompt, parts, points, semiLog, wave, curve } = transferTask(row, form + 1);
-  return {
-    prompt,
-    fields: parts.map(({ label, answer, choices }) => [label, answer, choices]),
-    hints: parts.map((part) => part.feedback),
-    graph: { points, semiLog, wave, curve },
-  };
+  const { prompt, fields, hint, chart } = bank.get(skillId)!(form);
+  return { prompt, fields, hint, chart };
 }
 
 /** The part of a question that the browser can have before the answer is saved. */
 export function publicQuestion(skillId: string, form: number) {
   const item = question(skillId, form);
   if (!item) return null;
-  const { prompt, fields, chart, graph } = item;
+  const { prompt, fields, chart } = item;
   return {
     prompt,
-    graph,
     fields: fields.map(([label, , options]) => ({ label, options })),
     // A chart that draws the student's own points must not contain the answers.
     chart:
@@ -195,13 +160,10 @@ export type PublicQuestion = NonNullable<ReturnType<typeof publicQuestion>>;
 export function checkQuestion(skillId: string, form: number, answers: string[]) {
   const item = question(skillId, form);
   if (!item) return null;
-  if (!answers.length) return { correct: item.fields.map(() => false), hints: hintsOf(item) };
+  if (!answers.length) return { correct: item.fields.map(() => false), hints: [item.hint] };
   const correct = checkFields(item.fields, answers);
   if (!correct) return null;
   const invalid = unreadable(item.fields, answers);
   if (invalid.length) return { invalid };
-  return { correct, hints: hintsOf(item, correct) };
+  return { correct, hints: correct.every(Boolean) ? [] : [item.hint] };
 }
-const hintsOf = (item: Question, correct?: boolean[]) => [
-  ...new Set(item.hints.filter((_, i) => !correct?.[i])),
-];

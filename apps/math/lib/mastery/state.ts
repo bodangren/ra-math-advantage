@@ -29,7 +29,7 @@ export type ObjectiveState =
   | "review due";
 
 export const RESULTS_NEEDED = 12;
-const RESULTS_FOR_EACH_SKILL = 2;
+export const RESULTS_FOR_EACH_SKILL = 2;
 const PROFICIENT = 0.7;
 const REMEMBERED = 0.7;
 const DAY = 86_400_000;

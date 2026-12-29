@@ -117,14 +117,19 @@ describe("the required results of the scenarios", () => {
     at(80);
     const reviewed = new Set<string>();
     let last = "";
+    let classDone = false;
     for (let i = 0; i < 2 * known.size + 2; i++) {
       at(80, i);
       const item = await s.next();
       if (!item) break;
       if (item.reason === "review") {
-        expect(last).not.toBe("review");
+        // Reviews follow each other only when no class question is left for today.
+        if (last === "review") classDone = true;
         reviewed.add(item.skillId);
-      } else known.delete(item.skillId);
+      } else {
+        expect(classDone).toBe(false);
+        known.delete(item.skillId);
+      }
       last = item.reason;
       await s.answer(true);
     }

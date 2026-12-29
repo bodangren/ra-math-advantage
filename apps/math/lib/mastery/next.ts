@@ -13,8 +13,10 @@ export type NextSkill = {
 type Input = {
   /** Class skills in teaching order. */
   targets: readonly string[];
-  /** Class skills with an objective that still needs evidence. */
-  needed: ReadonlySet<string>;
+  /** Class skills that still need evidence, with the results that their nearest objective still
+   * needs. The number is infinite for a skill without an objective.
+   */
+  needed: ReadonlyMap<string, number>;
   prerequisitesOf: (id: string) => readonly Prerequisite[];
   /** The skill has a question that this student did not see. */
   hasNew: (id: string) => boolean;
@@ -27,6 +29,7 @@ type Input = {
 };
 
 const ENOUGH_FOR_TODAY = 4;
+const NEW_SKILL_RESULTS = 2;
 const isEarlier = (reason: Reason | undefined) =>
   reason === "review" || reason === "check" || reason === "repair";
 
@@ -95,6 +98,8 @@ export function nextSkill({
 
   // Class skills that still need evidence. A skill comes after the class skills that it needs.
   // A missed one goes through its repair first.
+  // Start each new skill. Then finish the objective that needs the fewest results. If practice gives
+  // each skill the same number of questions, a student starts all objectives and proves few.
   const rank = (id: string) =>
     Math.max(
       0,
@@ -102,10 +107,19 @@ export function nextSkill({
         .filter((item) => targets.includes(item.id) && hasNew(item.id))
         .map((item) => ["met", "not known", "not met"].indexOf(state(item.id))),
     );
+  const isNew = (id: string) =>
+    of(id).length < NEW_SKILL_RESULTS && Number.isFinite(needed.get(id)!);
   const open = targets
     .filter((id) => needed.has(id) && isOpen(id) && state(id) !== "not met")
     .map((id, order) => ({ id, order, rank: rank(id) }))
-    .sort((a, b) => a.rank - b.rank || of(a.id).length - of(b.id).length || a.order - b.order);
+    .sort(
+      (a, b) =>
+        a.rank - b.rank ||
+        Number(!isNew(a.id)) - Number(!isNew(b.id)) ||
+        needed.get(a.id)! - needed.get(b.id)! ||
+        of(a.id).length - of(b.id).length ||
+        a.order - b.order,
+    );
   const classStep: NextSkill | null = open[0]
     ? { skillId: open[0].id, reason: "class", target: open[0].id }
     : null;
