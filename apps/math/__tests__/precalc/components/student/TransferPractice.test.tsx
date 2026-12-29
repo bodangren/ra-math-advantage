@@ -1,3 +1,4 @@
+import { stepLeftText } from "@/lib/practice/outcome";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { firstStepAdvice, recoveryChecks } from "@/lib/precalc/practice/transfer-recovery";
@@ -923,7 +924,7 @@ it("keeps an earlier check private after a correct result and returns to the ski
     "A correct step counts toward the goal only if the answers it uses are correct.",
   );
   expect(panel).toHaveTextContent("Different questions can repeat the same step and answer.");
-  expect(panel).toHaveTextContent("1 of 3");
+  expect(panel).toHaveTextContent("needs 2 more correct answers");
   expect(panel).toHaveTextContent(check.earlierLesson);
   expect(panel).toHaveTextContent(/no mastery credit/i);
   expect(screen.queryByRole("region", { name: "Earlier steps to check" })).toBeNull();
@@ -944,7 +945,7 @@ it.each([0, 2, 3])(
     render(<TransferPractice task={{ ...task, attempt: 5, last }} />);
     expect(screen.getByText("Previous result · Correct")).toBeVisible();
     const panel = screen.getByRole("region", progressRegion);
-    expect(panel).toHaveTextContent(correct + " of 3");
+    expect(panel).toHaveTextContent(stepLeftText(correct));
     expect(panel).toHaveTextContent(check.title);
     expect(panel).toHaveTextContent(check.earlierLesson);
     expect(panel).toHaveTextContent(/no mastery credit/i);
@@ -1000,7 +1001,7 @@ it.each([
   const panel = screen.getByRole("region", progressRegion);
   expect(panel).toHaveTextContent(`Step history · attempts 1–${end}`);
   expect(panel).toHaveTextContent("Repeated questions do not change these counts.");
-  expect(panel).toHaveTextContent("3 of 3");
+  expect(panel).toHaveTextContent("step is complete");
   expect(panel).not.toHaveTextContent("Practice goal met");
 });
 
@@ -1125,9 +1126,8 @@ it("keeps the vertex height check after a different conic and asks for separate 
   render(<TransferPractice task={{ ...task, row: 932, attempt: 5, last }} />);
   const panel = screen.getByRole("region", progressRegion);
   expect(panel).toHaveTextContent(v.title);
-  expect(panel).toHaveTextContent("Later correct vertex heights · 0");
   expect(panel).toHaveTextContent("Ask your teacher");
-  expect(panel).not.toHaveTextContent("of 3");
+  expect(panel).not.toHaveTextContent("more correct answer");
   const current = screen.getByRole("region", { name: "Earlier steps to check" });
   expect(current).toHaveTextContent(center.title);
   expect(current).not.toHaveTextContent(v.title);
@@ -1150,7 +1150,7 @@ it("keeps the vertical ray exercise available after a correct horizontal answer"
   };
   render(<TransferPractice task={{ ...task, topic: "3.2", row: 942, attempt: 3, last }} />);
   const panel = screen.getByRole("region", progressRegion);
-  expect(panel).toHaveTextContent("0 of 3");
+  expect(panel).toHaveTextContent("needs 3 more correct answers");
   expect(panel.querySelector("summary")).toHaveTextContent(title);
   expect(panel).toHaveTextContent("A terminal ray passes through (0, −1)");
   expect(panel).not.toHaveTextContent("Practice goal met");
@@ -1188,6 +1188,6 @@ it.each([
   const last = { ...perfect, attempt: 4, stepProgress: [step] };
   render(<TransferPractice task={{ ...task, row, attempt: 5, last }} />);
   const progress = screen.getByRole("region", progressRegion);
-  expect(progress).toHaveTextContent("3 of 3");
+  expect(progress).toHaveTextContent("step is complete");
   expect(progress).toHaveTextContent(note);
 });

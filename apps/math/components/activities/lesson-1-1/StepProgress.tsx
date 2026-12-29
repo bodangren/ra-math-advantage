@@ -1,5 +1,6 @@
 "use client";
 
+import { stepLeftText } from "@/lib/practice/outcome";
 import { normalizeMathInput } from "@math-platform/practice-core";
 import { useEffect, useId, useRef, useState } from "react";
 import { normalizeFraction } from "@/lib/activities/lesson-1-1-practice";
@@ -85,7 +86,7 @@ function StepItem({ step, student, onChecking }: View & { step: Step }) {
         Missed in Lesson {lesson} · Example {example}
       </p>
       <div ref={feedback} tabIndex={-1} role="status" aria-atomic="true">
-        <p>Correct on {correct} of 3 new Independent exercises</p>
+        <p>{stepLeftText(correct)}</p>
         {lastCheck && (
           <div className="my-2 rounded-md bg-secondary p-3 text-secondary-foreground">
             <p className="font-semibold">Saved answer · Question {lastCheck.number}</p>

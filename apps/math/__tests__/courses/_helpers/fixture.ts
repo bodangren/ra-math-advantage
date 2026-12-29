@@ -55,6 +55,9 @@ export function fixture() {
           after = value;
           return query;
         },
+        // The ranges of the AP checks and the ordinals of one course select no row in these tests.
+        gte: () => query,
+        lte: () => query,
         withIndex(_name: string, apply: (q: unknown) => unknown) {
           apply(query);
           return query;

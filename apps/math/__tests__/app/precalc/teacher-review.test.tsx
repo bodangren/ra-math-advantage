@@ -316,7 +316,7 @@ it("keeps step history and shared answers out of the practice export", async () 
   const item = screen.getByText("Solve a polynomial inequality").closest("li");
   expect(item).toHaveTextContent("Missed on this attempt · " + title);
   expect(item).toHaveTextContent("Step history · attempts 1–12");
-  expect(item).toHaveTextContent("Correct answers · 3 of 3");
+  expect(item).toHaveTextContent("step is complete");
   fireEvent.click(screen.getByText("Shared steps · " + title));
   expect(screen.getByText(/Student answer · Negative · Correct/)).toBeVisible();
   const exported = screen.getByLabelText("AP Precalculus practice rows");

@@ -84,12 +84,12 @@ describe("SpeedRoundGame", () => {
     vi.useRealTimers();
   });
 
-  it("renders the game with timer, lives, and streak display", () => {
+  it("renders the game with timer and lives and without a score", () => {
     render(<SpeedRoundGame terms={mockTerms} onComplete={mockOnComplete} />);
 
     expect(screen.getByText(/Time:/)).toBeInTheDocument();
     expect(screen.getByText(/Lives:/)).toBeInTheDocument();
-    expect(screen.getByText(/Streak:/)).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/score|streak/i);
   });
 
   it("displays a term and 4 answer options", () => {
@@ -142,51 +142,7 @@ describe("SpeedRoundGame", () => {
     expect(mockOnComplete).not.toHaveBeenCalled();
   });
 
-  it("increments streak on correct answer", async () => {
-    render(<SpeedRoundGame terms={mockTerms} onComplete={mockOnComplete} />);
-
-    const termElement = screen.getByRole("heading", { level: 3 });
-    const termName = termElement.textContent ?? "";
-    const term = mockTerms.find((t) => t.term === termName);
-    const correctDef = term?.definition ?? "";
-
-    const correctButton = screen.getByRole("button", { name: correctDef });
-    fireEvent.click(correctButton);
-
-    act(() => {
-      vi.advanceTimersByTime(500);
-    });
-
-    await waitFor(() => {
-      expect(screen.getByText(/Streak:/)).toBeInTheDocument();
-    });
-  });
-
-  it("resets streak on wrong answer", async () => {
-    render(<SpeedRoundGame terms={mockTerms} onComplete={mockOnComplete} />);
-
-    const termElement = screen.getByRole("heading", { level: 3 });
-    const termName = termElement.textContent ?? "";
-    const term = mockTerms.find((t) => t.term === termName);
-    const correctDef = term?.definition ?? "";
-
-    const buttons = screen.getAllByRole("button");
-    const wrongButton = findWrongButton(buttons, correctDef);
-    expect(wrongButton).toBeTruthy();
-
-    fireEvent.click(wrongButton!);
-
-    act(() => {
-      vi.advanceTimersByTime(500);
-    });
-
-    await waitFor(() => {
-      const streakLabel = screen.getByText("Streak:");
-      expect(streakLabel).toBeInTheDocument();
-    });
-  });
-
-  it("ends after three misses, lists each term and definition, and reports the score once", () => {
+  it("ends after three misses, lists each term and definition, and reports the round once", () => {
     render(<SpeedRoundGame terms={mockTerms} onComplete={mockOnComplete} />);
     const missed = [];
     for (let i = 0; i < 3; i++) {
@@ -198,7 +154,7 @@ describe("SpeedRoundGame", () => {
       if (i < 2) fireEvent.click(screen.getByRole("button", { name: "Next" }));
     }
     expect(screen.getByText(/Game Over/i)).toBeVisible();
-    expect(screen.getByText(/Final Score/i)).toHaveTextContent("0 correct");
+    expect(document.body.textContent).not.toMatch(/score|streak|\d+ correct/i);
     expect(screen.getByRole("heading", { name: "Missed terms" })).toBeVisible();
     for (const { term, definition } of missed) {
       expect(screen.getByText(term)).toBeVisible();
@@ -245,7 +201,6 @@ describe("SpeedRoundGame", () => {
     });
 
     expect(screen.getByRole("heading", { name: "All questions answered" })).toBeVisible();
-    expect(screen.getByText(/in 89s/)).toBeVisible();
     expect(mockOnComplete).toHaveBeenCalledTimes(1);
     expect(mockOnComplete).toHaveBeenCalledWith({
       itemsSeen: 1,

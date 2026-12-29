@@ -107,7 +107,7 @@ describe("ParentPage — one linked student", () => {
     expect(JSON.stringify(jsx.props)).not.toMatch(/projection|canDoSummary|nodeId/);
     expect(screen.getByRole("heading", { level: 1, name: "Student Alpha" })).toBeVisible();
     expect(screen.getByText("Integrated Math 1")).toBeVisible();
-    expect(screen.getByText(/3 correct on the first try/)).toBeVisible();
+    expect(screen.getByText(/4 complete · 2 still in progress/)).toBeVisible();
     expectNoSkillStatements();
     expect(screen.getByTestId("parent-student-switcher-single")).toBeInTheDocument();
     expect(screen.queryByTestId("parent-empty-state-no-links")).not.toBeInTheDocument();
@@ -202,10 +202,10 @@ describe("ParentPage — multi-student switcher", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Student Alpha" })).toBeVisible();
     const course = screen.getByRole("combobox", { name: "Course" });
     expect(course).toHaveDisplayValue("Integrated Math 2");
-    expect(screen.getByText(/4 correct on the first try/)).toBeVisible();
+    expect(screen.getByText(/4 complete · 1 still in progress/)).toBeVisible();
     fireEvent.change(course, { target: { value: "precalc" } });
     expect(course).toHaveDisplayValue("AP Precalculus");
-    expect(screen.queryByText(/4 correct on the first try/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/4 complete · 1 still in progress/)).not.toBeInTheDocument();
     expectNoSkillStatements();
     fireEvent.click(screen.getAllByRole("button")[1]);
     expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
@@ -247,7 +247,7 @@ describe("ParentPage — student without skill nodes or courses", () => {
     render(await ParentPage());
     expect(document.body).not.toHaveTextContent(/no activity|started any lessons/i);
     if (projections.length) {
-      expect(screen.getByText(/1 correct on the first try/)).toBeVisible();
+      expect(screen.getByText(/1 complete · 0 still in progress/)).toBeVisible();
       expectNoSkillStatements();
     } else expect(screen.getByTestId("parent-empty-state-no-course")).toBeVisible();
   });

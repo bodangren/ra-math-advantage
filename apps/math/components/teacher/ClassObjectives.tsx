@@ -15,6 +15,12 @@ const order = [
   "mastered",
 ] as const;
 
+/** A short heading where the label for the student is a sentence. */
+const headings: Partial<Record<(typeof order)[number], string>> = {
+  proficient: "Proficient",
+  "review due": "Review due",
+};
+
 /** Each objective of the class with the students in each state. */
 export function ClassObjectives({
   students,
@@ -48,7 +54,7 @@ export function ClassObjectives({
                 return (
                   <div key={state} className="flex flex-wrap gap-x-3">
                     <dt className="font-semibold">
-                      {labels[state].split(". ")[0].replace(/\.$/, "")} ({members.length})
+                      {headings[state] ?? labels[state]} ({members.length})
                     </dt>
                     <dd className="flex flex-wrap gap-x-3">
                       {members.map((student) => (

@@ -1,6 +1,6 @@
 "use client";
 
-import { outcomeText } from "@/lib/practice/outcome";
+import { outcomeText, stepLeftText } from "@/lib/practice/outcome";
 import { SemiLogGraph, WaveGraph } from "@math-platform/app-shell/components";
 import Link from "next/link";
 import { SegmentGraph } from "../course/SegmentGraph";
@@ -459,11 +459,11 @@ export function TransferPractice({
                     </p>
                     {step.title === vertexHeight.title ? (
                       <p>
-                        Later correct vertex heights · {step.correct}. Only questions 3, 7 and 11
-                        check this step. Ask your teacher for a new parabola to check your work.
+                        Only questions 3, 7 and 11 check this step. Ask your teacher for a new
+                        parabola to check your work.
                       </p>
                     ) : (
-                      <p>{step.correct} of 3 correct answers on this step</p>
+                      <p>{stepLeftText(step.correct)}</p>
                     )}
                     {check ? (
                       <LessonCheckPanel

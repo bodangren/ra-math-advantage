@@ -258,7 +258,7 @@ it("shows the new binomial error beside the original practice goal after a corre
   await page([], true, [step], [review], [{ ...dashboardLesson, slug: "module-1-lesson-5" }]);
   const panel = within(screen.getByRole("region", { name: "Continue practice" }));
   expect(panel.getByText(step.title)).toBeVisible();
-  expect(panel.getByText(/0 of 3/)).toBeVisible();
+  expect(panel.getByText(/needs 3 more correct answers/)).toBeVisible();
   expect(panel.getByText("Check your latest answer · Expand a squared binomial")).toBeVisible();
   expect(panel.getByText(/Try Example 5/)).toBeVisible();
   expect(screen.getAllByRole("link", { name: "Review Lesson 1.5 · Example 4" })).toHaveLength(1);
@@ -367,7 +367,7 @@ it("opens the missed exercise even when there is no next question", async () => 
     "href",
     "/student/im3/lesson/module-1-lesson-2?review=4",
   );
-  expect(practice.getByText(/1 of 3/)).toBeVisible();
+  expect(practice.getByText(/needs 2 more correct answers/)).toBeVisible();
   expect(practice.getByText(/Try Example 5/)).toBeVisible();
   expect(practice.getAllByRole("link")).toHaveLength(1);
 });

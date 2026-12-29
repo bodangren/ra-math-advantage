@@ -70,7 +70,7 @@ it("saves a teacher rating through the AP course route and leaves the recorded r
     standardId: "std",
     rating: 4,
   });
-  expect(screen.getByRole("cell", { name: "Partly correct" })).toBeVisible();
+  expect(screen.queryByRole("cell", { name: "Partly correct" })).toBeNull();
   write.mockRejectedValueOnce(new Error("withdrawn"));
   fireEvent.change(screen.getByLabelText("Teacher rating"), { target: { value: "2" } });
   fireEvent.click(screen.getByRole("button", { name: "Save rating" }));

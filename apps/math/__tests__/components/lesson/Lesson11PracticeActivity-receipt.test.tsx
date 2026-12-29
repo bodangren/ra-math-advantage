@@ -72,7 +72,7 @@ describe("Independent step progress", () => {
       expect(progress.getByLabelText("Answer to question 3")).toHaveAccessibleDescription(
         question.nextCheck.prompt,
       );
-      expect(progress.getByText("Correct on 0 of 3 new Independent exercises")).toBeVisible();
+      expect(progress.getByText("This step needs 3 more correct answers.")).toBeVisible();
       view.rerender(<StepProgress student steps={[{ ...fresh, lesson: "1.6" }]} />);
       expect(progress.getByText("Extra practice · Question 1 of 24")).toBeVisible();
       expect(progress.queryByText(/We skip/)).toBeNull();
@@ -136,7 +136,7 @@ describe("Independent step progress", () => {
         expect(JSON.parse(String(request.mock.calls[0][1]?.body)).answer).toBe(answer);
         expect(await screen.findByText(exercise.explain)).toBeVisible();
         expect(screen.getByRole("region", region)).toHaveTextContent(
-          (correct ? "1" : "0") + " of 3",
+          `needs ${correct ? 2 : 3} more`,
         );
       } finally {
         request.mockRestore();
@@ -190,11 +190,11 @@ describe("Independent step progress", () => {
           body: JSON.stringify({ submissionId: nextCheck.submissionId, number: 1, answer: "16" }),
         }),
       );
-      expect(progress).toHaveTextContent("1 of 3");
+      expect(progress).toHaveTextContent("needs 2 more correct answers");
       pending.reject(new DOMException("Timed out", "TimeoutError"));
       const retry = await within(progress).findByRole("button", { name: "Retry answer" });
       expect(input).toHaveValue(" 16 ");
-      expect(progress).toHaveTextContent("1 of 3");
+      expect(progress).toHaveTextContent("needs 2 more correct answers");
       expect(screen.getByRole("button", { name: "Correct my answers" })).toBeEnabled();
       fireEvent.click(retry);
       expect(await within(progress).findByText(lastCheck.explain)).toBeVisible();
@@ -204,7 +204,7 @@ describe("Independent step progress", () => {
       expect(first[1]?.signal).toBe(timeout.mock.results.at(-2)?.value);
       expect(second[1]?.signal).toBe(timeout.mock.results.at(-1)?.value);
       expect(second[1]?.signal).not.toBe(first[1]?.signal);
-      expect(progress).toHaveTextContent("2 of 3");
+      expect(progress).toHaveTextContent("needs 1 more correct answer");
       expect(progress).toHaveTextContent("Correct.");
       expect(progress).toHaveTextContent("Answer · 16");
       expect(within(progress).getByLabelText("Answer to question 2")).toHaveValue("");
@@ -259,7 +259,7 @@ describe("Independent step progress", () => {
       });
       fireEvent.click(within(progress).getByRole("button", { name: "Check answer" }));
       expect(await within(progress).findByText("Practice goal met")).toBeVisible();
-      expect(progress).toHaveTextContent("3 of 3");
+      expect(progress).toHaveTextContent("step is complete");
       expect(within(progress).queryByRole("textbox")).toBeNull();
       expect(progress).not.toHaveTextContent(/ask your teacher/i);
     } finally {
@@ -284,7 +284,7 @@ describe("Independent step progress", () => {
         fireEvent.click(retry);
       }
       expect(await screen.findByText(/reload this page/i)).toBeVisible();
-      expect(screen.getByRole("region", region)).toHaveTextContent("1 of 3");
+      expect(screen.getByRole("region", region)).toHaveTextContent("needs 2 more correct answers");
       expect(input).toBeDisabled();
       fireEvent.keyDown(input, { key: "Enter" });
       expect(request).toHaveBeenCalledTimes(3);
@@ -365,7 +365,7 @@ describe("Independent step progress", () => {
       const progress = await screen.findByRole("region", region);
       expect(progress).toHaveTextContent(step.title);
       expect(progress).toHaveTextContent("Missed in Lesson 1.5 · Example 4");
-      expect(progress).toHaveTextContent("1 of 3 new Independent exercises");
+      expect(progress).toHaveTextContent("This step needs 2 more correct answers.");
       expect(progress).toHaveTextContent("Try Example 8 in Lesson 1.5");
       expect(progress).toHaveTextContent(/first attempts without help/i);
       expect(progress).toHaveTextContent(/corrections do not count/i);
@@ -377,7 +377,7 @@ describe("Independent step progress", () => {
       expect(await screen.findByText("Result · Correct")).toBeVisible();
       const corrected = screen.getByRole("region", region);
       expect(corrected).toBeVisible();
-      expect(corrected).toHaveTextContent("1 of 3");
+      expect(corrected).toHaveTextContent("needs 2 more correct answers");
       expect(corrected).not.toHaveTextContent("Practice goal met");
       expect(
         screen.getByText("Practice with a different problem").closest("details"),
@@ -407,9 +407,9 @@ describe("Independent step progress", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit" }));
     const progress = await screen.findByRole("region", region);
     const [resolved, active] = within(progress).getAllByRole("listitem");
-    expect(resolved).toHaveTextContent("3 of 3");
+    expect(resolved).toHaveTextContent("step is complete");
     expect(resolved).toHaveTextContent("Practice goal met");
-    expect(active).toHaveTextContent("0 of 3");
+    expect(active).toHaveTextContent("needs 3 more correct answers");
     expect(active).not.toHaveTextContent("Practice goal met");
     expect(progress).not.toHaveTextContent(/Try Example|mastered/i);
     expect(screen.getByText("Result · Partly correct")).toBeVisible();

@@ -1001,6 +1001,7 @@ export default defineSchema({
     ])
     .index("by_user", ["userId"])
     .index("by_user_and_course", ["userId", "courseKey"])
+    .index("by_user_course_attempt_ordinal", ["userId", "courseKey", "attemptOrdinal"])
     .index("by_activity", ["activityId"])
     .index("by_user_and_activity", ["userId", "activityId"])
     .index("by_user_and_create_idempotency_key", ["userId", "createIdempotencyKey"])
@@ -1351,8 +1352,11 @@ export default defineSchema({
       v.literal("check"),
       v.literal("repair"),
       v.literal("return"),
+      // The teacher gave a question on paper, because the student used all the questions.
+      v.literal("teacher"),
     ),
     skillId: v.string(),
+    // For a teacher question, "version" is 0 and "form" counts these questions for the skill.
     form: v.number(),
     version: v.number(),
     // No answers: the student selected "I do not know this yet".

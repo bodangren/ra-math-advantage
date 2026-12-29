@@ -77,18 +77,10 @@ describe("StudentCompetencyDetailGrid", () => {
       expect(screen.getByText("F-IF.7")).toBeInTheDocument();
     });
 
-    it("distinguishes recorded scores from evidence of full mastery", () => {
+    it("gives no verdict for a standard", () => {
       render(<StudentCompetencyDetailGrid detail={createMockDetail()} />);
-      expect(screen.getByRole("columnheader", { name: "Recorded result" })).toBeVisible();
       expect(screen.getByText(/Check independent work for the full standard/)).toBeVisible();
-    });
-
-    it("shows each recorded result in words", () => {
-      const detail = createMockDetail();
-      render(<StudentCompetencyDetailGrid detail={detail} />);
-
-      expect(screen.getAllByRole("cell", { name: "Partly correct" })).toHaveLength(2);
-      expect(screen.queryByText(/%/)).toBeNull();
+      expect(document.body.textContent).not.toMatch(/%|Partly correct|Not correct yet|Recorded/);
     });
 
     it("lists scored standards first and closes standards without scores", () => {
@@ -96,7 +88,6 @@ describe("StudentCompetencyDetailGrid", () => {
       detail.competencies.reverse();
       detail.competencies[1].masteryLevel = 0;
       render(<StudentCompetencyDetailGrid detail={detail} />);
-      expect(screen.getByText("Not correct yet")).toBeVisible();
       expect(screen.getByText("F-IF.7")).not.toBeVisible();
       expect(
         screen.getByText("A-APR.1").compareDocumentPosition(screen.getByText("F-IF.7")) &
@@ -472,7 +463,7 @@ it("shows dated evidence even without a whole-standard score and filters by stra
   rerender(<StudentCompetencyDetailGrid detail={{ ...detail, history: [detail.history[1]] }} />);
   expect(transfer).toHaveValue(expected[2]);
   const progress = screen.getByRole("region", { name: "Progress on earlier steps" });
-  expect(progress).toHaveTextContent("1 of 3");
+  expect(progress).toHaveTextContent("needs 2 more correct answers");
   expect(progress.closest('[aria-labelledby="independent-work"]')).toBeNull();
 });
 

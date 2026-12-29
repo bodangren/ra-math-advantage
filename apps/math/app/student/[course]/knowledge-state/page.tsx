@@ -1,3 +1,4 @@
+import { stepLeftText } from "@/lib/practice/outcome";
 import { savedPrerequisiteReview } from "@/components/courses/SavedPrerequisiteReview";
 import { coursePath } from "@/lib/courses/paths";
 import { studentDashboardPath, studentLessonPath } from "@/lib/student/navigation";
@@ -190,7 +191,7 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
               const lesson = accessible.find((row) => row.lessonNumber === step.lesson);
               return (
                 <li key={step.lesson} className="py-3 text-sm">
-                  <strong>{step.title}</strong> · {step.correct} of 3
+                  <strong>{step.title}</strong> · {stepLeftText(step.correct)}
                   {lesson ? (
                     <div>
                       {step === listedStep &&

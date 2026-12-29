@@ -29,7 +29,7 @@ interface StudentCompetencyDetailGridProps {
   detail: StudentCompetencyDetail & Partial<Awaited<ReturnType<typeof independentHistory>>>;
 }
 
-function Scores({
+function Standards({
   rows,
   core,
   reviewLinks,
@@ -50,11 +50,6 @@ function Scores({
           <th scope="col" className="p-2 text-left">
             Standard
           </th>
-          {scored && (
-            <th scope="col" className="w-24 p-2">
-              Recorded result
-            </th>
-          )}
         </tr>
       </thead>
       <tbody className="divide-y divide-border">
@@ -90,11 +85,6 @@ function Scores({
                   </a>
                 )}
               </th>
-              {scored && (
-                <td className="text-center font-medium">
-                  {comp.masteryLevel !== null && outcomeText(comp.masteryLevel, 100)}
-                </td>
-              )}
             </tr>
           );
         })}
@@ -125,7 +115,7 @@ export function StudentCompetencyDetailGrid({
           <p className="text-sm text-muted-foreground">
             Check independent work for the full standard before reporting mastery.
           </p>
-          <Scores rows={scored} core={core} reviewLinks={reviewLinks} scored />
+          <Standards rows={scored} core={core} reviewLinks={reviewLinks} scored />
         </>
       ) : (
         <p>
@@ -140,7 +130,7 @@ export function StudentCompetencyDetailGrid({
           <summary className="cursor-pointer font-medium">
             Standards without results ({remaining.length})
           </summary>
-          <Scores rows={remaining} core={core} reviewLinks={reviewLinks} scored={false} />
+          <Standards rows={remaining} core={core} reviewLinks={reviewLinks} scored={false} />
         </details>
       )}
       <StepProgress steps={detail.stepProgress} />

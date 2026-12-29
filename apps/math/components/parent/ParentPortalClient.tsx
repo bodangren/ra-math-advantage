@@ -104,8 +104,7 @@ export function ParentPortalClient({
         <section className="card-workbook p-5 space-y-3">
           <h2 className="text-xl font-semibold">Lesson checkpoints</h2>
           <p>
-            {checkpoint.first} correct on the first try · {checkpoint.recovered} correct after
-            review · {checkpoint.open} still in progress
+            {checkpoint.first + checkpoint.recovered} complete · {checkpoint.open} still in progress
           </p>
         </section>
       )}
