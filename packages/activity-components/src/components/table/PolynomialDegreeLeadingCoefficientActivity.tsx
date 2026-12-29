@@ -1,5 +1,6 @@
 "use client";
 
+import { MathText } from "../math-text";
 import { practiceInput, practicePrimary, practiceSecondary } from "../practice-controls";
 import { useId, useState } from "react";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
@@ -140,7 +141,9 @@ export function PolynomialDegreeLeadingCoefficientActivity({
       <h2 id={`${instanceId}-heading`} className="text-xl font-semibold">
         {title}
       </h2>
-      <p>{props.prompt}</p>
+      <p>
+        <MathText text={props.prompt} />
+      </p>
 
       <div className="grid gap-4">
         {props.items.map((item) => (
@@ -213,7 +216,9 @@ export function PolynomialDegreeLeadingCoefficientActivity({
         <>
           <ol className="list-decimal space-y-2 pl-5">
             {props.steps.map((step, index) => (
-              <li key={`${index}-${step}`}>{step}</li>
+              <li key={`${index}-${step}`}>
+                <MathText text={step} />
+              </li>
             ))}
           </ol>
           <p>
@@ -226,7 +231,9 @@ export function PolynomialDegreeLeadingCoefficientActivity({
             <>
               <ol className="list-decimal space-y-2 pl-5">
                 {props.guidedSteps.map((step, index) => (
-                  <li key={`${index}-${step}`}>{step}</li>
+                  <li key={`${index}-${step}`}>
+                    <MathText text={step} />
+                  </li>
                 ))}
               </ol>
               <p id={`${instanceId}-field-help`}>{props.fieldHelp}</p>

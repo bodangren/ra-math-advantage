@@ -6,6 +6,7 @@ import {
   type GraphingExplorerActivityProps as SharedGraphingExplorerActivityProps,
 } from "@math-platform/activity-components/graphing";
 import { evaluateFunction } from "@math-platform/graphing-core/canvas-utils";
+import { MathText } from "@math-platform/activity-components/algebraic";
 import { useState } from "react";
 import { IM3_MASTERY_ADVANTAGE_ACTIVITY_ID } from "../../../lib/practice/learning-evidence-pilot";
 
@@ -171,7 +172,7 @@ function LessonExplore({
         {labels.map((label, i) => (
           <p key={label} className="break-words">
             {labels.length > 1 && ["Blue curve · ", "Dashed curve · ", "Green curve · "][i]}
-            {label} ·{" "}
+            <MathText text={label} /> ·{" "}
             {Number.isFinite(values[i]) ? "y = " + Number(values[i].toFixed(4)) : "undefined"}
           </p>
         ))}

@@ -1,6 +1,7 @@
 "use client";
 
 import { ComprehensionQuiz } from "@math-platform/activity-components/quiz";
+import { MathText } from "@math-platform/activity-components/algebraic";
 import { MathInline } from "@math-platform/lesson-renderer/textbook";
 import { shuffleQuizOptions } from "@/lib/activities/quiz-order";
 import { parseMathSegments } from "@/lib/textbook/parse-math-segments";
@@ -8,7 +9,7 @@ import { parseMathSegments } from "@/lib/textbook/parse-math-segments";
 function renderQuizText(text: string) {
   return parseMathSegments(text).map((segment, index) =>
     segment.type === "markdown" ? (
-      segment.content
+      <MathText key={index} text={segment.content} />
     ) : (
       <MathInline key={index} math={segment.content} />
     ),

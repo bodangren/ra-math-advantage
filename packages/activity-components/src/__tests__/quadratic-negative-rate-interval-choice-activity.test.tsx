@@ -136,6 +136,8 @@ describe("QuadraticNegativeRateIntervalChoiceActivity", () => {
       screen.getByRole("heading", { name: "Worked Example: Identify Negative-Rate Intervals" }),
     ).toBeTruthy();
     expect(screen.getByText(variant.prompt)).toBeTruthy();
+    expect(document.querySelector("p sup")?.textContent).toBe("2");
+    expect(document.querySelector("p [aria-hidden]")?.textContent).toContain("-10 ≤ x ≤ 10");
     expect(screen.getByRole("group", { name: "Select the interval statement." })).toBeTruthy();
     expect(screen.getByText("k has a positive rate of change on -10 ≤ x ≤ 8.348.")).toBeTruthy();
     expect(screen.getByText("k has a positive rate of change on -0.663 ≤ x ≤ 5.605.")).toBeTruthy();

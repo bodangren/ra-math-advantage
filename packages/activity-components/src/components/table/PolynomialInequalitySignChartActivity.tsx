@@ -91,6 +91,7 @@ export function PolynomialInequalitySignChartActivity({
     onComplete?.();
   };
 
+  const inequality = `${props.expression} ${props.operator} 0`;
   return (
     <section aria-labelledby={`${instanceId}-heading`} className="space-y-4 p-4 text-foreground">
       <h2 id={`${instanceId}-heading`} className="text-xl font-semibold">
@@ -99,9 +100,11 @@ export function PolynomialInequalitySignChartActivity({
       <p>
         <MathText text={props.prompt} />
       </p>
-      <p>
-        <MathText text={`${props.expression} ${props.operator} 0`} />
-      </p>
+      {!props.prompt.includes(inequality) && (
+        <p>
+          <MathText text={inequality} />
+        </p>
+      )}
 
       {isWorked ? (
         <>

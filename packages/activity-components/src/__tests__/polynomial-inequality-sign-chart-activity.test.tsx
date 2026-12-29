@@ -161,8 +161,10 @@ describe("PolynomialInequalitySignChartActivity", () => {
     ).toBeTruthy();
     expect(screen.getByText(output.prompt)).toBeTruthy();
     expect(
-      screen.getByText(`${rendererProps.expression} ${rendererProps.operator} 0`, { exact: true }),
-    ).toBeTruthy();
+      screen.queryByText(`${rendererProps.expression} ${rendererProps.operator} 0`, {
+        exact: true,
+      }),
+    ).toBeNull();
     for (const step of output.solutionSteps.map((item) => item.description)) {
       expect(screen.getByText(step)).toBeTruthy();
     }
