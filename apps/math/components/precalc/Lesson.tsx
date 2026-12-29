@@ -79,11 +79,13 @@ function asksForWork(topic: string, phase: Phase) {
 export default async function PrecalcLesson({
   lessonSlug,
   learnerId,
+  completed,
   savedPracticeBase,
   exercise,
 }: {
   lessonSlug: string;
   learnerId: string;
+  completed?: boolean;
   savedPracticeBase?: string;
   exercise?: string | string[];
 }) {
@@ -156,7 +158,9 @@ export default async function PrecalcLesson({
       : undefined;
   const rationalPhase =
     id === "1.8" ? lesson.phases.find((p) => p.canReviewRationalZeros === true) : undefined;
-  const writtenWorkAnchor = rationalPhase ? `phase-${rationalPhase._id}-written-work` : undefined;
+  const writtenWorkAnchor = rationalPhase
+    ? `phase-${rationalPhase._id}${completed ? "" : "-written-work"}`
+    : undefined;
   const rationalAnswer = rationalPhase?.responses[0];
   const review = rationalAnswer?.rationalReview;
   const rationalRecommendation =
@@ -201,6 +205,7 @@ export default async function PrecalcLesson({
       <h1 className="mt-6">
         {topic} {lesson.title}
       </h1>
+      {completed && <p>You completed this course. You can review your submitted work.</p>}
       <div>
         {prerequisite && (
           <Link
@@ -238,6 +243,7 @@ export default async function PrecalcLesson({
           <section
             key={phase._id}
             id={`phase-${phase._id}`}
+            tabIndex={-1}
             className="rounded-panel border border-subtle p-6 my-6"
           >
             <h2>{phase.title}</h2>
@@ -281,7 +287,7 @@ export default async function PrecalcLesson({
                 ) : deliveryState === "ready_for_practice" ? null : (
                   <div key={section._id}>
                     <p>This worked example is not available.</p>
-                    {!selectedWorkedOnly && (
+                    {!completed && !selectedWorkedOnly && (
                       <p>
                         A written response goes to your teacher for review. It does not unlock
                         practice.
@@ -291,14 +297,15 @@ export default async function PrecalcLesson({
                 )
               ) : null,
             )}
-            {phase === rationalPhase ? (
-              <div id={writtenWorkAnchor} tabIndex={-1}>
-                <LessonResponse phaseId={phase._id} />
-              </div>
-            ) : (
-              !selectedWorkedOnly &&
-              asksForWork(id, phase) && <LessonResponse phaseId={phase._id} />
-            )}
+            {!completed &&
+              (phase === rationalPhase ? (
+                <div id={writtenWorkAnchor} tabIndex={-1}>
+                  <LessonResponse phaseId={phase._id} />
+                </div>
+              ) : (
+                !selectedWorkedOnly &&
+                asksForWork(id, phase) && <LessonResponse phaseId={phase._id} />
+              ))}
             {phase === examplePhase && <WorkedExampleLinks topic={id} />}
             {phase.responses.length > 0 && (
               <details className="mt-4">

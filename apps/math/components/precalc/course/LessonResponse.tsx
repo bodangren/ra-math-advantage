@@ -62,6 +62,7 @@ export function LessonResponse({ phaseId }: { phaseId: string }) {
       // The server cannot read the draft. Start again when the browser is ready.
       key={ready ? draftKey : "loading"}
       phaseId={phaseId}
+      learnerId={owner}
       ready={ready}
       draftKey={draftKey}
       draft={ready && draftKey ? readDraft(draftKey) : undefined}
@@ -71,11 +72,13 @@ export function LessonResponse({ phaseId }: { phaseId: string }) {
 
 function ResponseForm({
   phaseId,
+  learnerId,
   ready,
   draftKey,
   draft,
 }: {
   phaseId: string;
+  learnerId: string;
   ready: boolean;
   draftKey: string;
   draft?: Draft;
@@ -130,9 +133,25 @@ function ResponseForm({
           const result = await fetch("/api/precalc/course/response", {
             method: "POST",
             signal: AbortSignal.timeout(30_000),
-            headers: { "Content-Type": "application/json", "Idempotency-Key": attempt.current.key },
+            headers: {
+              "Content-Type": "application/json",
+              "Idempotency-Key": attempt.current.key,
+              "x-lesson-user": learnerId,
+            },
             body,
           });
+          if (result.status === 401) {
+            setStatus(
+              "Your response was not saved. Sign in with the same account in a new tab. Then try again here.",
+            );
+            return;
+          }
+          if (result.status === 403) {
+            setStatus(
+              "Your response was not saved. You need active AP Precalculus enrollment. Sign in with the same account in a new tab. If you still cannot submit, ask your teacher for help.",
+            );
+            return;
+          }
           if (result.status === 409) {
             if ((await result.json()).error === "idempotency_conflict") {
               attempt.current = null;

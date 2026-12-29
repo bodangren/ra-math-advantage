@@ -190,6 +190,7 @@ function classroom(course = "im3", failure = "") {
     }
     if (
       pathname === "/api/precalc/course/response" &&
+      headers.get("x-lesson-user") === "id" + name &&
       body.phaseId === "abc" &&
       body.response &&
       headers.has("Idempotency-Key")

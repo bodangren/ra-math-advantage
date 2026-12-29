@@ -276,7 +276,7 @@ export async function rehearse(env, send) {
         const saved = await student.request(
           "/api/precalc/course/response",
           { phaseId: student.phaseId, response: student.work },
-          { "Idempotency-Key": student.tag },
+          { "Idempotency-Key": student.tag, "x-lesson-user": student.id },
         );
         check(typeof saved.id === "string" && saved.id.length > 0);
       }

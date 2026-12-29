@@ -87,6 +87,7 @@ export default async function StudentLessonPage({ params, searchParams }: PagePr
         <PrecalcLesson
           lessonSlug={lessonSlug}
           learnerId={claims.sub}
+          completed={completed}
           exercise={exercise}
           savedPracticeBase={savedPracticeBase}
         />
