@@ -256,6 +256,25 @@ describe("RealZerosAndMultiplicitiesActivity", () => {
     expectNoAuthority(payload);
   });
 
+  it("directs the student to the missing value in a third row and updates when removed", () => {
+    const onSubmit = vi.fn();
+    renderActivity(publicProps(2), { onSubmit });
+    for (const name of ["f", "g"]) {
+      fireEvent.click(screen.getByRole("button", { name: "Add third row for " + name }));
+    }
+    const missing = screen.getByLabelText("Multiplicity for f pair 3");
+    for (const field of screen.getAllByRole("spinbutton")) {
+      if (field !== missing) fireEvent.change(field, { target: { value: "1" } });
+    }
+    expect(screen.getByText("11 of 12 parts complete.").getAttribute("aria-live")).toBe("polite");
+    fireEvent.click(screen.getByRole("button", { name: "Go to Multiplicity for f pair 3" }));
+    expect(document.activeElement).toBe(missing);
+    expect(onSubmit).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Remove third row for f" }));
+    expect(screen.queryByRole("button", { name: /Go to/ })).toBeNull();
+    expect(screen.getByText("10 of 10 parts complete.").getAttribute("aria-live")).toBe("polite");
+  });
+
   it("collects Independent pairs, removes only a third row, and omits guidance", () => {
     const onSubmit = vi.fn();
     const props = publicProps(2);

@@ -196,6 +196,20 @@ describe("PolynomialExtremaFromGraphActivity", () => {
     expectNoAuthority(payload);
   });
 
+  it("identifies the next empty x-value and moves focus there", () => {
+    const onSubmit = vi.fn();
+    renderActivity(guidedProps(), { onSubmit });
+    const maximum = screen.getByRole("textbox", { name: "Relative maximum x-value" });
+    fireEvent.change(screen.getByLabelText("Relative minimum x-value"), { target: { value: "0" } });
+    fireEvent.change(maximum, { target: { value: " " } });
+    expect(screen.getByText("1 of 3 parts complete.").getAttribute("aria-live")).toBe("polite");
+    fireEvent.click(screen.getByRole("button", { name: "Go to Relative maximum x-value" }));
+    expect(document.activeElement).toBe(maximum);
+    fireEvent.change(maximum, { target: { value: "-1" } });
+    expect(screen.getByRole("button", { name: "Go to Absolute minimum x-value" })).toBeTruthy();
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
   it("submits raw Independent values without Guided or Worked content", () => {
     const onSubmit = vi.fn();
     const props = publicProps(2);

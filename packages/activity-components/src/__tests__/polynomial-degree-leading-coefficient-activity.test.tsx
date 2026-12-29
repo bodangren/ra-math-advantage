@@ -219,6 +219,22 @@ describe("PolynomialDegreeLeadingCoefficientActivity", () => {
     expectNoAuthority(payload);
   });
 
+  it("takes the student to a missing coefficient without submitting a blank answer", () => {
+    const onSubmit = vi.fn();
+    renderActivity(propsFor(2, "independent_practice"), { mode: "practice", onSubmit });
+    const missing = screen.getByRole("textbox", { name: "b leading coefficient" });
+    for (const field of screen.getAllByRole("textbox")) {
+      fireEvent.change(field, { target: { value: field === missing ? "  " : "0" } });
+    }
+    expect(screen.getByText("5 of 6 parts complete.").getAttribute("aria-live")).toBe("polite");
+    fireEvent.click(screen.getByRole("button", { name: "Go to b leading coefficient" }));
+    expect(document.activeElement).toBe(missing);
+    expect(onSubmit).not.toHaveBeenCalled();
+    fireEvent.change(missing, { target: { value: "-4" } });
+    expect(screen.queryByRole("button", { name: /Go to/ })).toBeNull();
+    expect(screen.getByText("6 of 6 parts complete.").getAttribute("aria-live")).toBe("polite");
+  });
+
   it("submits exact raw Independent fields without Guided or Worked content", () => {
     const props = propsFor(2, "independent_practice");
     const onSubmit = vi.fn();

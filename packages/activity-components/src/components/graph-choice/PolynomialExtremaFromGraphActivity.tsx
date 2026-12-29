@@ -1,6 +1,6 @@
 "use client";
 
-import { practiceInput, practicePrimary } from "../practice-controls";
+import { practiceInput, practicePrimary, practiceSecondary } from "../practice-controls";
 import { useId, useState } from "react";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import type { PolynomialExtremaFromGraphProps } from "../../schemas";
@@ -63,7 +63,9 @@ export function PolynomialExtremaFromGraphActivity({
         ? "Guided Practice: Identify Extrema from a Graph"
         : "Independent Practice: Identify Extrema from a Graph");
   const isWorked = props.presentationMode === "worked_example";
-  const canSubmit = !isWorked && PART_IDS.every((partId) => answers[partId].trim().length > 0);
+  const missing = PART_IDS.filter((partId) => !answers[partId].trim());
+  const firstMissing = missing[0];
+  const canSubmit = !isWorked && !firstMissing;
   const [domainStart, domainEnd] = props.domain;
   const yValues = props.points.map((point) => point.y);
   const yMinimum = Math.min(...yValues);
@@ -268,6 +270,18 @@ export function PolynomialExtremaFromGraphActivity({
               <p id={fieldHelpId}>{props.fieldHelp}</p>
             </>
           ) : null}
+          <p aria-live="polite" aria-atomic="true">
+            {PART_IDS.length - missing.length} of {PART_IDS.length} parts complete.
+          </p>
+          {firstMissing && (
+            <button
+              type="button"
+              className={`block ${practiceSecondary}`}
+              onClick={() => document.getElementById(`${instanceId}-${firstMissing}`)?.focus()}
+            >
+              Go to {PART_LABELS[firstMissing]}
+            </button>
+          )}
           <button type="button" className={practicePrimary} onClick={submit} disabled={!canSubmit}>
             Submit answer
           </button>

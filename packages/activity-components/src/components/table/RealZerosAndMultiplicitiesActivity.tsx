@@ -66,11 +66,18 @@ export function RealZerosAndMultiplicitiesActivity({
         ? "Guided Practice: Real Zeros and Multiplicities"
         : "Independent Practice: Real Zeros and Multiplicities");
   const isWorked = props.presentationMode === "worked_example";
-  const canSubmit =
-    !isWorked &&
-    (["a", "b"] as const).every((id) =>
-      rows[id].every((pair) => pair.zero.trim().length > 0 && pair.multiplicity.trim().length > 0),
-    );
+  const fields = props.items.flatMap(({ id, functionName }) =>
+    rows[id].flatMap((pair, index) =>
+      (["zero", "multiplicity"] as const).map((key) => ({
+        id: `${instanceId}-${id}-${index}-${key}`,
+        label: `${key === "zero" ? "Zero" : "Multiplicity"} for ${functionName} pair ${index + 1}`,
+        value: pair[key],
+      })),
+    ),
+  );
+  const missing = fields.filter((field) => !field.value.trim());
+  const firstMissing = missing[0];
+  const canSubmit = !isWorked && !firstMissing;
 
   const submit = () => {
     if (!canSubmit || isWorked) return;
@@ -219,22 +226,34 @@ export function RealZerosAndMultiplicitiesActivity({
             <strong>Answer:</strong> {props.finalAnswer}
           </p>
         </>
-      ) : props.presentationMode === "guided_practice" ? (
+      ) : (
         <>
-          <ol className="list-decimal space-y-2 pl-5">
-            {props.guidedSteps.map((step, index) => (
-              <li key={`${index}-${step}`}>{step}</li>
-            ))}
-          </ol>
-          <p id={`${instanceId}-field-help`}>{props.fieldHelp}</p>
+          {props.presentationMode === "guided_practice" && (
+            <>
+              <ol className="list-decimal space-y-2 pl-5">
+                {props.guidedSteps.map((step, index) => (
+                  <li key={`${index}-${step}`}>{step}</li>
+                ))}
+              </ol>
+              <p id={`${instanceId}-field-help`}>{props.fieldHelp}</p>
+            </>
+          )}
+          <p aria-live="polite" aria-atomic="true">
+            {fields.length - missing.length} of {fields.length} parts complete.
+          </p>
+          {firstMissing && (
+            <button
+              type="button"
+              className={`block ${practiceSecondary}`}
+              onClick={() => document.getElementById(firstMissing.id)?.focus()}
+            >
+              Go to {firstMissing.label}
+            </button>
+          )}
           <button type="button" onClick={submit} disabled={!canSubmit} className={practicePrimary}>
             Submit answer
           </button>
         </>
-      ) : (
-        <button type="button" onClick={submit} disabled={!canSubmit} className={practicePrimary}>
-          Submit answer
-        </button>
       )}
     </section>
   );
