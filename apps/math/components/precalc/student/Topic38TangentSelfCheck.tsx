@@ -198,10 +198,9 @@ export function Topic38TangentSelfCheck({ lessonAnchor }: { lessonAnchor: string
               <legend className="px-2">{step.label}</legend>
               <p id={`tangent-prompt-${index}`}>{question.prompt}</p>
               {question.choices.map((choice) => (
-                <label key={choice} className="mt-2 flex items-start gap-2">
+                <label key={choice} className="flex min-h-11 items-center gap-2">
                   <input
                     type="radio"
-                    className="mt-1"
                     name={step.label}
                     value={choice}
                     disabled={checked}
