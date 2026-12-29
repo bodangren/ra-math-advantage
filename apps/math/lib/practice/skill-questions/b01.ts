@@ -711,6 +711,14 @@ const changeOfBase = rotate(
       q(
         `Let f(x) = ${c} log${lower(b)} x${plus(k)}. Find f(${n}). Do not round before the last step.`,
         [
+          turned(
+            `Quotient of common logarithms that is equal to log${lower(b)} ${n}`,
+            n + b,
+            `log ${n} / log ${b}`,
+            `log ${b} / log ${n}`,
+            `log(${n}/${b})`,
+            `log ${n} − log ${b}`,
+          ),
           [`log${lower(b)} ${n}, to four decimal places`, round(value, 4)],
           [`f(${n}), to three decimal places`, round(total, 3)],
         ],

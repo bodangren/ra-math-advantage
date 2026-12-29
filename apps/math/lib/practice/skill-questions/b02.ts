@@ -694,7 +694,7 @@ export const b02: SkillQuestions[] = [
     make: (seed) => {
       const t = Math.floor(seed / 2);
       const hint =
-        "The horizontal distance between two consecutive peaks is the period. Add or subtract whole periods until the input is between these two peaks.";
+        "The period is the length of one complete cycle. The distance between two peaks is the period only if the complete pattern starts again at the second peak. Add or subtract whole periods until the input is in the given cycle.";
       const first = at([2, 5, 1, 3, 4, 7, 6], t);
       const n = at([2, 4, 3, 5], t + Math.floor(t / 4));
       if (seed % 2 === 0) {
@@ -725,7 +725,7 @@ export const b02: SkillQuestions[] = [
         const peak = first + n * period;
         const valley = first + (at([3, 2, 5, 1], t) + 0.5) * period;
         return q(
-          `${story} in ${unit}. The time t is in ${time}. The function is periodic. One peak is at t = ${first} and the next peak is at t = ${first + period}. Each peak has a value of ${high} ${unit}. Between these two peaks, the function decreases until t = ${first + period / 2}. There it has its least value, ${low} ${unit}. Then it increases.`,
+          `${story} in ${unit}. The time t is in ${time}. The function is periodic. One complete cycle starts at the peak at t = ${first} and ends at the next peak, at t = ${first + period}. Each peak has a value of ${high} ${unit}. Between these two peaks, the function decreases until t = ${first + period / 2}. There it has its least value, ${low} ${unit}. Then it increases.`,
           [
             [`Period in ${time}`, period],
             [`f(${peak})`, high],
@@ -755,12 +755,14 @@ export const b02: SkillQuestions[] = [
         ],
         t,
       ).map((x, j) => (j < 3 ? x + first : x));
+      // A second peak of the same height shows that the distance between peaks is not always the period.
+      const second = first + at([4, 3, 6, 2, 6, 4, 2], t);
       const top = at([14, 9, 12, 10, 16, 11], t);
       const r = at([-3, 5, 2, -6, 4], t);
       const p = at([6, 7, 1, 8, 3, -1, 5, 2], t);
       const low = -8;
       return q(
-        `The function g is periodic. Its graph has two consecutive peaks, (${first}, ${top}) and (${first + period}, ${top}). Between these peaks, the graph goes through (${b}, ${m(p)}), (${c}, ${m(low)}) and (${d}, ${m(r)}).`,
+        `The function g is periodic. Its graph has peaks at (${first}, ${top}), (${second}, ${top}) and (${first + period}, ${top}). The pattern starts again only at the third peak, so one complete cycle goes from x = ${first} to x = ${first + period}. In this cycle, the graph also goes through (${b}, ${m(p)}), (${c}, ${m(low)}) and (${d}, ${m(r)}).`,
         [
           ["Period of g", period],
           [`g(${b + n * period})`, p],

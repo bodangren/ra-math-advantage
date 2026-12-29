@@ -1740,12 +1740,12 @@ const rhombusMeasures = (i: number): Question => {
   const t = Math.round((Math.atan(halfBD / halfAC) * 180) / Math.PI);
   const unit = at(UNITS, i);
   return q(
-    `${A}${B}${C}${D} is a rhombus. Its diagonals are ${A}${C} = ${2 * halfAC} ${unit} and ${B}${D} = ${2 * halfBD} ${unit}. They meet at V. Use ${t}° for ∠${B}${A}${C}. Find these measures.`,
+    `${A}${B}${C}${D} is a rhombus. Its diagonals are ${A}${C} = ${2 * halfAC} ${unit} and ${B}${D} = ${2 * halfBD} ${unit}. They meet at V. The measure of ∠${B}${A}${C} is approximately ${t}°. Find the lengths. Use ${t}° to estimate the angles.`,
     [
       [`Side length ${A}${B} (${unit})`, side],
       [`Perimeter of the rhombus (${unit})`, 4 * side],
-      [`Measure of ∠${B}${A}${D} (degrees)`, 2 * t],
-      [`Measure of ∠${A}${B}${C} (degrees)`, 180 - 2 * t],
+      [`Estimate of ∠${B}${A}${D} (degrees)`, 2 * t],
+      [`Estimate of ∠${A}${B}${C} (degrees)`, 180 - 2 * t],
     ],
     `The diagonals of a rhombus bisect each other at right angles, and they bisect the angles. Draw right triangle ${A}V${B}.`,
   );

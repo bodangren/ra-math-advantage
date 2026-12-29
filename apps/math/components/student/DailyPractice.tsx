@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { Reason } from "@/lib/mastery/next";
 import type { PublicQuestion } from "@/lib/practice/skill-questions";
+import { outcomeText } from "@/lib/practice/outcome";
 import { studentLessonPath } from "@/lib/student/navigation";
 import { AnswerFields, useFormReady } from "./AnswerFields";
 import { Diagram } from "./Im3SkillPractice";
@@ -86,7 +87,8 @@ export function DailyPractice({
       }}
     >
       <p className="text-muted-foreground">{why(question)}</p>
-      <h2 className="text-xl font-semibold">{question.title}</h2>
+      {/* The name of the skill can tell the student the method or an answer. */}
+      <h2 className="text-xl font-semibold">{result ? question.title : "Question"}</h2>
       <p className="text-lg leading-relaxed whitespace-pre-line">{question.prompt}</p>
       {chart && <Diagram chart={chart} answers={answers} />}
       <AnswerFields
@@ -117,9 +119,9 @@ export function DailyPractice({
       <div role="status" className="space-y-2">
         {result && (
           <p className="font-semibold">
-            {result.correct.every(Boolean)
-              ? "Correct."
-              : "Not correct yet. The next question helps you find the step that you need."}
+            {outcomeText(result.correct.filter(Boolean).length, result.correct.length)}.
+            {result.correct.includes(false) &&
+              " The next question helps you find the step that you need."}
           </p>
         )}
         {result?.hints.map((hint) => (
