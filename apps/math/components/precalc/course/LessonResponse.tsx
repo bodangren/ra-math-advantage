@@ -13,6 +13,29 @@ export function LessonDraftOwner({
   learnerId: string;
   children: ReactNode;
 }) {
+  useEffect(() => {
+    // Client navigation skips beforeunload. Ask once for all responses on this page.
+    const leave = (event: MouseEvent) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+      const link = event.target instanceof Element && event.target.closest("a[href]");
+      if (
+        !(link instanceof HTMLAnchorElement) ||
+        (link.target && link.target !== "_self") ||
+        link.hasAttribute("download") ||
+        link.origin !== window.location.origin ||
+        (link.pathname === window.location.pathname && link.search === window.location.search) ||
+        !document.querySelector("textarea[data-unsaved-response]")
+      )
+        return;
+      if (!window.confirm("Leave this lesson? You will lose your unsaved work.")) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    };
+    document.addEventListener("click", leave, true);
+    return () => document.removeEventListener("click", leave, true);
+  }, []);
   return <DraftOwner.Provider value={learnerId}>{children}</DraftOwner.Provider>;
 }
 
@@ -142,6 +165,7 @@ function ResponseForm({
       <label htmlFor={`response-${phaseId}`}>Your work and explanation</label>
       <textarea
         id={`response-${phaseId}`}
+        data-unsaved-response={response && !stored ? "" : undefined}
         className="input-field min-h-32"
         required
         readOnly={!ready || saving}
