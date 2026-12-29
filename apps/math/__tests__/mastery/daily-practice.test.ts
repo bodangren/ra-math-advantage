@@ -230,6 +230,33 @@ it.each([
   },
 );
 
+it.each([
+  ["im1", "3.5", "Describe end behavior", 0, "mastered"],
+  ["im2", "8.3", "Identify end behavior of graphs and functions", 0, "mastered"],
+  ["im1", "1.2", "Write algebraic expressions", 4, "not yet proficient"],
+] as const)(
+  "uses the chance of guessing each question in %s %s",
+  async (course, lesson, name, miss, state) => {
+    const { w, scope } = await school(course, lesson);
+    const skillId = graph.skills.find((s) => s.objectives.some(([title]) => title === name))!.id;
+    for (let form = 0; form < 12; form++) {
+      at(Math.floor(form / 4), form);
+      const fields = question(skillId, form)!.fields;
+      await w.ctx.db.insert("skill_answers", {
+        ...scope("Ana"),
+        skillId,
+        form,
+        reason: "class",
+        version: VERSION,
+        correct: fields.map(() => form !== miss),
+        answers: form === miss ? [] : fields.map(([, key]) => String(key)),
+        submittedAt: Date.now(),
+      });
+    }
+    expect(await sharedObjective(w, course, name)).toMatchObject({ results: 12, state });
+  },
+);
+
 it("keeps alternative prerequisite methods together in IM1 Lesson 8.5", async () => {
   const { w, scope } = await school("im1", "8.5");
   const report: ObjectiveRow[] = await w.run("mastery:getObjectives", {

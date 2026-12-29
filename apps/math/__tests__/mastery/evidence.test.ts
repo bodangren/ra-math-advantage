@@ -8,6 +8,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getTeacherClassProficiencyHandler } from "@/convex/objectiveProficiency";
 import { resolveDailyPracticeQueueResult } from "@/convex/queue/queue";
 import { getNextIndependent } from "@/convex/student/knowledge_state";
+import exerciseSkills from "@/curriculum/im3/exercise-skills.json";
+import credit from "@/curriculum/im3/skill-graph/im3-independent-practice-credit.json";
+import { authoredPractice } from "@/lib/activities/server-grading";
+import { INDEPENDENT_MODULES } from "@/lib/courses/independent";
+import { checkResults, lessonResults, practiceSetResult } from "@/lib/mastery/lesson-evidence";
+import { im3SkillSets, publicProblem } from "@/lib/practice/im3-skills";
+import { stepProgressLimit } from "@/lib/precalc/practice/transfer-question";
+import { transferSkills, transferTask } from "@/lib/precalc/practice/transfer-questions";
 import { at, world, type AnswerOptions, type Student } from "./world";
 
 // The full seed is slow under load.
@@ -23,6 +31,78 @@ const EXAMPLES = [1, 2, 4];
 
 beforeEach(() => void vi.useFakeTimers());
 afterEach(() => void vi.useRealTimers());
+
+describe("the chance of a correct guess on the question that supplied the result", () => {
+  const submission = (fields: { id: string }[], attemptOrdinal = 1) => ({
+    attemptOrdinal,
+    score: 0,
+    maxScore: fields.length,
+    submittedAt: 1,
+    submissionData: { parts: fields.map(({ id }) => ({ partId: id, isCorrect: false })) },
+  });
+  // A required open answer makes the chance of a correct guess negligible.
+  const chance = (counts: (number | undefined)[]) => {
+    const combinations = counts.reduce<number>((total, n) => total * (n ?? 0), 1);
+    return combinations ? 1 / combinations : undefined;
+  };
+
+  it.each(["im1", "im2"] as const)(
+    "uses the options of each credited %s Independent question",
+    (course) => {
+      for (const unit of INDEPENDENT_MODULES[course]) {
+        for (const [slug, { questions }] of Object.entries(unit)) {
+          const lesson = slug.replace("module-", "").replace("-lesson-", ".");
+          const activity = `math.${course}.lesson.${lesson}.independent`;
+          for (const q of questions) {
+            if (!q.skill) continue;
+            const [result] = lessonResults(activity, submission([q]));
+            expect(result.guessChance, result.question).toBe(chance([q.options?.length]));
+          }
+        }
+      }
+    },
+  );
+
+  it("uses all fields of each credited IM3 Independent exercise", () => {
+    for (const key of Object.keys({ ...credit.assigned, ...exerciseSkills })) {
+      const [lesson, example] = key.split("-");
+      const activity = `math.im3.lesson.${lesson}.example-${example}.independent`;
+      const { fields } = authoredPractice(lesson, Number(example), "independent")!;
+      for (const result of lessonResults(activity, submission(fields)))
+        expect(result.guessChance, key).toBe(chance(fields.map((field) => field.options?.length)));
+    }
+  });
+
+  it("uses each credited form of the earlier IM3 practice sets", () => {
+    for (const { id } of im3SkillSets) {
+      for (let form = 0; form < 3; form++) {
+        const { fields } = publicProblem(id, form)!;
+        const correct = fields.map(() => false);
+        for (const result of practiceSetResult({ id, form, correct, submittedAt: 1 }))
+          expect(result.guessChance, id).toBe(chance(fields.map((field) => field.options?.length)));
+      }
+    }
+  });
+
+  it("uses the parts that supply each AP skill result", () => {
+    for (const { row, nodeId } of transferSkills) {
+      const activity = `${nodeId}.transfer.v1`;
+      for (let attempt = 1; attempt <= stepProgressLimit(row); attempt++) {
+        const { parts } = transferTask(row, attempt);
+        for (const result of checkResults(activity, submission(parts, attempt))) {
+          const ids = result.question
+            .slice(activity.length + 1)
+            .split(".")
+            .slice(1);
+          const counts = parts
+            .filter(({ id }) => ids.includes(id))
+            .map((part) => part.choices?.length);
+          expect(result.guessChance, result.question).toBe(chance(counts));
+        }
+      }
+    }
+  });
+});
 
 /** The state of one lesson goal. The student, parent and teacher pages show it. */
 async function objective(w: World, student: Student, goal: string) {

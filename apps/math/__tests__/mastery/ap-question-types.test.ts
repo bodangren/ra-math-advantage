@@ -25,7 +25,7 @@ it.each(single)(
     const [id] = skills.map(({ id }) => id);
     const results = answers(id, VERSION);
     const report = (rows: Result[]) =>
-      objectiveState([id], new Set([id]), rows, 0, now, name.split(" ")[0]);
+      objectiveState([id], new Set([id]), rows, now, name.split(" ")[0]);
     // A student has enough new questions without using any from a lesson or skill check.
     expect(report(results).state).toBe("mastered");
     const oneType = results.map((item, i) => ({ ...item, question: `one-check.${i}` }));
@@ -38,7 +38,7 @@ it.each(["1.3.A", "2.6.A", "3.8.C", "3.13.A", "4.12.A"])(
   (code) => {
     const id = single.find(({ name }) => name.startsWith(code + " "))!.skills[0].id;
     const original = answers(id, 4).slice(0, 12);
-    expect(objectiveState([id], new Set([id]), original, 0, now, code)).toMatchObject({
+    expect(objectiveState([id], new Set([id]), original, now, code)).toMatchObject({
       results: 12,
       state: "not enough evidence",
     });
@@ -50,7 +50,7 @@ it("does not let easier slope comparisons erase a missed speed comparison", () =
   const attempts = answers(id, VERSION).slice(0, 18);
   const lastRate = attempts.findLastIndex((row) => Number(row.question.split(".")[1]) % 3 !== 0);
   attempts[lastRate].correct = false;
-  const report = () => objectiveState([id], new Set([id]), attempts, 0, now, "1.2.A");
+  const report = () => objectiveState([id], new Set([id]), attempts, now, "1.2.A");
   attempts.push({ ...attempts[0], question: "daily.54", at: now });
   expect(report().state).toBe("not yet proficient");
   attempts.push({ ...attempts[0], question: "daily.55", at: now });
@@ -62,7 +62,7 @@ it("requires two full binomial expansions for AP 1.11.C after work on selected t
   const daily = answers(id, VERSION);
   const terms = daily.filter(({ question }) => Number(question.slice(6)) % 3 !== 0);
   const attempts: Result[] = terms.slice(0, 11);
-  const report = () => objectiveState([id], new Set([id]), attempts, 0, now, "1.11.C");
+  const report = () => objectiveState([id], new Set([id]), attempts, now, "1.11.C");
   const { nodeId } = transferSkills.find(({ row }) => row === 884)!;
   const { parts } = transferTask(884, 1);
   attempts.push(
