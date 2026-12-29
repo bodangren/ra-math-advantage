@@ -103,6 +103,74 @@ it("seeds each course once, preserving shared standards and separating duplicate
   await seed();
   expect(JSON.stringify(tables) === snapshot).toBe(true);
 }, 15000);
+
+it("corrects the 16 original IM2 variant standards without replacing records or saved work", async () => {
+  const { ctx, rows, tables } = fixture();
+  await seedMetadata(ctx, "im2");
+  const variants = rows("practice_variants");
+  const multiply = variants.find(
+    (row) => row.variantKey === "step-by-step-solver:multiply-polynomials",
+  )!;
+  expect(multiply.objectiveIds).toEqual(["HSA-APR.A.1"]);
+  rows("srs_cards").push({
+    _id: "srs_cards:0",
+    studentId: "profiles:0",
+    variantKey: multiply.variantKey,
+    objectiveId: "HSF-BF.A.1",
+    reps: 2,
+  });
+  const current = structuredClone(tables);
+  // The 9a6dd4e02 seed stored canonical standard codes, including the HS prefix.
+  for (const [names, ...codes] of [
+    ["permutations combinations", "HSS-CP.A.1"],
+    ["solving-linear-equations", "HSF-IF.A.2"],
+    ["graphing-linear-equations systems-of-inequalities", "HSF-IF.C.7", "HSG-GPE.B.5"],
+    ["linear-inequalities", "HSF-IF.C.7", "HSF-IF.B.5"],
+    ["systems-of-equations", "HSF-IF.A.2", "HSF-BF.A.1"],
+    ["polynomial-vocabulary", "HSF-IF.B.4"],
+    [
+      "add-subtract-polynomials multiply-polynomials special-products factoring-polynomials",
+      "HSF-BF.A.1",
+    ],
+    ["solving-polynomial-equations", "HSF-IF.B.4", "HSF-BF.A.1"],
+    ["factoring-quadratics quadratic-formula", "HSF-IF.C.7"],
+    ["completing-the-square", "HSG-GPE.A.1", "HSF-IF.C.7"],
+  ]) {
+    for (const name of names.split(" ")) {
+      const variant = variants.find((row) => String(row.variantKey).endsWith(":" + name))!;
+      variant.objectiveIds = codes;
+    }
+  }
+  const patch = vi.spyOn(ctx.db, "patch");
+  await seedMetadata(ctx, "im2");
+  expect(patch).toHaveBeenCalledTimes(16);
+  expect(patch).toHaveBeenCalledWith(multiply._id, { objectiveIds: ["HSA-APR.A.1"] });
+  expect(tables).toEqual(current);
+  patch.mockClear();
+  await seedMetadata(ctx, "im2");
+  expect(patch).not.toHaveBeenCalled();
+  expect(tables).toEqual(current);
+});
+
+it("leaves teacher changes and another course's copy of an IM2 variant alone", async () => {
+  const { ctx, rows, tables } = fixture();
+  await seedMetadata(ctx, "im2");
+  const variants = rows("practice_variants");
+  const find = (name: string) =>
+    variants.find((row) => row.variantKey === "step-by-step-solver:" + name)!;
+  const edited = find("multiply-polynomials");
+  edited.objectiveIds = ["HSF-BF.A.1"];
+  variants.push({ ...edited, _id: "practice_variants:other", courseKey: "im1" });
+  edited.displayName = "Teacher example";
+  find("permutations").objectiveIds = ["HSS-CP.A.1", "HSS-CP.B.9"];
+  const custom = find("combinations");
+  custom.objectiveIds = ["HSS-CP.A.1"];
+  custom.metadata = { unit: 7, topic: "my combinations" };
+  const before = structuredClone(tables);
+  await seedMetadata(ctx, "im2");
+  expect(tables).toEqual(before);
+});
+
 const lessonSlug = "module-1-lesson-1";
 async function courseFixture(courseKey: "im1" | "im2") {
   const { ctx, rows } = fixture();
