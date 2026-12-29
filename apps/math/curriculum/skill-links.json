@@ -10635,10 +10635,6 @@
      "im2 8.3"
     ],
     [
-     "Identify key characteristics of polynomial functions related to rates of change.",
-     "im2 8.3"
-    ],
-    [
      "Identify extrema of graphs and functions",
      "ap-precalc 1.4"
     ],
@@ -11004,26 +11000,9 @@
    "title": "Apply the product rule, quotient rule, and power rule to simplify exponential expressions",
    "goal": "10a",
    "lessons": [
-    "im2 10.1",
     "im2 10.2"
    ],
    "objectives": [
-    [
-     "Use the power of a power property",
-     "im2 10.1"
-    ],
-    [
-     "Use the power of a product property",
-     "im2 10.1"
-    ],
-    [
-     "Use the power of a quotient property",
-     "im2 10.1"
-    ],
-    [
-     "Use the product of powers property",
-     "im2 10.1"
-    ],
     [
      "Use the power of a power property",
      "im2 10.2"
@@ -11108,15 +11087,7 @@
      "im2 10.1"
     ],
     [
-     "Use the quotient of powers property",
-     "im2 10.1"
-    ],
-    [
      "Use the product of powers property",
-     "im2 10.2"
-    ],
-    [
-     "Use the quotient of powers property",
      "im2 10.2"
     ]
    ]
@@ -11265,28 +11236,28 @@
      "im2 10.5"
     ],
     [
+     "Simplify radical expressions",
+     "im3 4.3"
+    ],
+    [
+     "perform operations with radical expressions",
+     "im3 4.3"
+    ],
+    [
+     "Simplify radical expressions",
+     "im3 4.5"
+    ],
+    [
+     "perform operations with radical expressions",
+     "im3 4.5"
+    ],
+    [
      "write expressions with rational exponents",
      "im2 10.5"
     ],
     [
-     "Simplify radical expressions",
-     "im3 4.3"
-    ],
-    [
-     "perform operations with radical expressions",
-     "im3 4.3"
-    ],
-    [
      "write expressions with rational exponents",
      "im3 4.3"
-    ],
-    [
-     "Simplify radical expressions",
-     "im3 4.5"
-    ],
-    [
-     "perform operations with radical expressions",
-     "im3 4.5"
     ],
     [
      "write expressions with rational exponents",
@@ -11459,43 +11430,7 @@
     ],
     [
      "add and subtract polynomials",
-     "im2 11.1"
-    ],
-    [
-     "perform operations on functions",
-     "im2 11.1"
-    ],
-    [
-     "Add polynomials",
      "im3 2.3"
-    ],
-    [
-     "Subtract polynomials",
-     "im3 2.3"
-    ],
-    [
-     "add and subtract polynomials",
-     "im3 2.3"
-    ],
-    [
-     "perform operations on functions",
-     "im3 2.3"
-    ],
-    [
-     "Add polynomials",
-     "im3 4.1"
-    ],
-    [
-     "Subtract polynomials",
-     "im3 4.1"
-    ],
-    [
-     "add and subtract polynomials",
-     "im3 4.1"
-    ],
-    [
-     "perform operations on functions",
-     "im3 4.1"
     ]
    ]
   },
@@ -11525,7 +11460,8 @@
      "Write polynomials in standard form",
      "im2 11.1"
     ]
-   ]
+   ],
+   "root": "The student reads the exponents and signs of the terms, puts whole numbers in order, counts the terms and adds small whole numbers. No skill of the graph is necessary for this."
   },
   {
    "id": "math.us-hs.skill.determine-whether-an-expression-is-a-polynomial-and-identify",
@@ -11572,47 +11508,11 @@
    "objectives": [
     [
      "Multiply binomials",
-     "im2 11.2"
-    ],
-    [
-     "Multiply polynomials",
-     "im2 11.2"
-    ],
-    [
-     "Multiply polynomials by a monomial",
-     "im2 11.2"
-    ],
-    [
-     "multiply polynomials",
-     "im2 11.2"
-    ],
-    [
-     "Multiply binomials",
      "im2 11.3"
     ],
     [
      "Multiply polynomials",
      "im2 11.3"
-    ],
-    [
-     "Multiply polynomials by a monomial",
-     "im2 11.3"
-    ],
-    [
-     "multiply polynomials",
-     "im2 11.3"
-    ],
-    [
-     "Multiply binomials",
-     "im3 2.3"
-    ],
-    [
-     "Multiply polynomials",
-     "im3 2.3"
-    ],
-    [
-     "Multiply polynomials by a monomial",
-     "im3 2.3"
     ],
     [
      "multiply polynomials",
@@ -11798,22 +11698,6 @@
     [
      "Graph quadratic equations using key features",
      "im2 12.1"
-    ],
-    [
-     "find and interpret average rate of change of a quadratic function",
-     "im2 12.1"
-    ],
-    [
-     "Graph quadratic equations using a table",
-     "im3 1.1"
-    ],
-    [
-     "Graph quadratic equations using key features",
-     "im3 1.1"
-    ],
-    [
-     "find and interpret average rate of change of a quadratic function",
-     "im3 1.1"
     ]
    ]
   },
@@ -11827,10 +11711,6 @@
    "objectives": [
     [
      "Find maximum and minimum values",
-     "im2 12.1"
-    ],
-    [
-     "Graph quadratic equations using key features",
      "im2 12.1"
     ]
    ]
@@ -11932,14 +11812,6 @@
     ],
     [
      "solve quadratic equations by factoring",
-     "im2 12.4"
-    ],
-    [
-     "Solve quadratic equations by factoring",
-     "im3 1.4"
-    ],
-    [
-     "solve quadratic equations by factoring",
      "im3 1.4"
     ]
    ]
@@ -11957,63 +11829,7 @@
    "objectives": [
     [
      "Solve quadratic equations by completing the square",
-     "im2 12.4"
-    ],
-    [
-     "Solve quadratic equations by factoring",
-     "im2 12.4"
-    ],
-    [
-     "perform operations with complex numbers",
-     "im2 12.4"
-    ],
-    [
-     "solve quadratic equations by completing the square",
-     "im2 12.4"
-    ],
-    [
-     "Solve quadratic equations by completing the square",
      "im2 12.5"
-    ],
-    [
-     "Solve quadratic equations by factoring",
-     "im2 12.5"
-    ],
-    [
-     "perform operations with complex numbers",
-     "im2 12.5"
-    ],
-    [
-     "solve quadratic equations by completing the square",
-     "im2 12.5"
-    ],
-    [
-     "Solve quadratic equations by completing the square",
-     "im3 1.3"
-    ],
-    [
-     "Solve quadratic equations by factoring",
-     "im3 1.3"
-    ],
-    [
-     "perform operations with complex numbers",
-     "im3 1.3"
-    ],
-    [
-     "solve quadratic equations by completing the square",
-     "im3 1.3"
-    ],
-    [
-     "Solve quadratic equations by completing the square",
-     "im3 1.5"
-    ],
-    [
-     "Solve quadratic equations by factoring",
-     "im3 1.5"
-    ],
-    [
-     "perform operations with complex numbers",
-     "im3 1.5"
     ],
     [
      "solve quadratic equations by completing the square",
@@ -12093,14 +11909,6 @@
     [
      "Solve quadratic equations by completing the square",
      "im2 12.5"
-    ],
-    [
-     "solve quadratic equations by completing the square",
-     "im2 12.5"
-    ],
-    [
-     "Solve quadratic equations by completing the square",
-     "im3 1.5"
     ],
     [
      "solve quadratic equations by completing the square",
@@ -12188,14 +11996,6 @@
     [
      "Solve quadratic equations using the qudratic formula",
      "im2 12.6"
-    ],
-    [
-     "use the discriminant to determine the number and type of roots of a quadratic equation",
-     "im2 12.6"
-    ],
-    [
-     "Solve quadratic equations using the qudratic formula",
-     "im3 1.6"
     ],
     [
      "use the discriminant to determine the number and type of roots of a quadratic equation",
@@ -12299,14 +12099,6 @@
     ],
     [
      "combine functions using a composition of functions",
-     "im2 12.9"
-    ],
-    [
-     "Combine functions",
-     "im3 4.1"
-    ],
-    [
-     "combine functions using a composition of functions",
      "im3 4.1"
     ]
    ]
@@ -12387,39 +12179,7 @@
     ],
     [
      "Verify trigonometric identities by transforming equations",
-     "im2 13.1"
-    ],
-    [
-     "find values of trigonometric functions using general and reference angles",
-     "im2 13.1"
-    ],
-    [
-     "Find trigonometric values using trigonometric identities",
      "im2 13.2"
-    ],
-    [
-     "Simplify trigonometric expressions using trigonometric identities",
-     "im2 13.2"
-    ],
-    [
-     "Verify trigonometric identities by transforming equations",
-     "im2 13.2"
-    ],
-    [
-     "find values of trigonometric functions using general and reference angles",
-     "im2 13.2"
-    ],
-    [
-     "Find trigonometric values using trigonometric identities",
-     "im3 9.2"
-    ],
-    [
-     "Simplify trigonometric expressions using trigonometric identities",
-     "im3 9.2"
-    ],
-    [
-     "Verify trigonometric identities by transforming equations",
-     "im3 9.2"
     ],
     [
      "find values of trigonometric functions using general and reference angles",
@@ -12443,60 +12203,8 @@
      "im2 13.1"
     ],
     [
-     "Find value of sine and cosine using double angle and half angle identities",
-     "im2 13.1"
-    ],
-    [
      "Simplify trigonometric expressions using trigonometric identities",
      "im2 13.1"
-    ],
-    [
-     "Solve equations and determine extraneus solutions using trigonometric identities",
-     "im2 13.1"
-    ],
-    [
-     "Find trigonometric values using trigonometric identities",
-     "im2 13.2"
-    ],
-    [
-     "Find value of sine and cosine using double angle and half angle identities",
-     "im2 13.2"
-    ],
-    [
-     "Simplify trigonometric expressions using trigonometric identities",
-     "im2 13.2"
-    ],
-    [
-     "Solve equations and determine extraneus solutions using trigonometric identities",
-     "im2 13.2"
-    ],
-    [
-     "Find trigonometric values using trigonometric identities",
-     "im2 13.4"
-    ],
-    [
-     "Find value of sine and cosine using double angle and half angle identities",
-     "im2 13.4"
-    ],
-    [
-     "Simplify trigonometric expressions using trigonometric identities",
-     "im2 13.4"
-    ],
-    [
-     "Solve equations and determine extraneus solutions using trigonometric identities",
-     "im2 13.4"
-    ],
-    [
-     "Find trigonometric values using trigonometric identities",
-     "im2 13.5"
-    ],
-    [
-     "Find value of sine and cosine using double angle and half angle identities",
-     "im2 13.5"
-    ],
-    [
-     "Simplify trigonometric expressions using trigonometric identities",
-     "im2 13.5"
     ],
     [
      "Solve equations and determine extraneus solutions using trigonometric identities",
@@ -12519,48 +12227,12 @@
      "im2 13.1"
     ],
     [
-     "Find value of sine and cosine using double angle and half angle identities",
-     "im2 13.1"
-    ],
-    [
      "Simplify trigonometric expressions using trigonometric identities",
      "im2 13.1"
     ],
     [
      "Verify trigonometric identities by transforming equations",
-     "im2 13.1"
-    ],
-    [
-     "Find trigonometric values using trigonometric identities",
      "im2 13.2"
-    ],
-    [
-     "Find value of sine and cosine using double angle and half angle identities",
-     "im2 13.2"
-    ],
-    [
-     "Simplify trigonometric expressions using trigonometric identities",
-     "im2 13.2"
-    ],
-    [
-     "Verify trigonometric identities by transforming equations",
-     "im2 13.2"
-    ],
-    [
-     "Find trigonometric values using trigonometric identities",
-     "im2 13.4"
-    ],
-    [
-     "Find value of sine and cosine using double angle and half angle identities",
-     "im2 13.4"
-    ],
-    [
-     "Simplify trigonometric expressions using trigonometric identities",
-     "im2 13.4"
-    ],
-    [
-     "Verify trigonometric identities by transforming equations",
-     "im2 13.4"
     ]
    ]
   },
@@ -12652,14 +12324,6 @@
     ],
     [
      "Solve equations and determine extraneus solutions using trigonometric identities",
-     "im2 13.4"
-    ],
-    [
-     "Find value of sine and cosine using double angle and half angle identities",
-     "im2 13.5"
-    ],
-    [
-     "Solve equations and determine extraneus solutions using trigonometric identities",
      "im2 13.5"
     ]
    ]
@@ -12727,10 +12391,6 @@
     [
      "find and interpret average rate of change of a quadratic function",
      "im3 1.1"
-    ],
-    [
-     "find and interpret average rate of change of a quadratic function",
-     "im3 2.2"
     ]
    ]
   },
@@ -12860,10 +12520,6 @@
     [
      "find and interpret average rate of change of a quadratic function",
      "im3 1.1"
-    ],
-    [
-     "find and interpret average rate of change of a quadratic function",
-     "im3 2.2"
     ]
    ]
   },
@@ -12956,19 +12612,11 @@
    ],
    "objectives": [
     [
-     "Identify key characteristics of a polynomial function related to its zeros when suitable factorizations are available or with technology.",
-     "im3 1.4"
-    ],
-    [
      "solve quadratic equations by factoring",
      "im3 1.4"
     ],
     [
      "Identify key characteristics of a polynomial function related to its zeros when suitable factorizations are available or with technology.",
-     "ap-precalc 1.5"
-    ],
-    [
-     "solve quadratic equations by factoring",
      "ap-precalc 1.5"
     ]
    ]
@@ -13075,10 +12723,6 @@
     "ap-precalc 1.5"
    ],
    "objectives": [
-    [
-     "Identify key characteristics of a polynomial function related to its zeros when suitable factorizations are available or with technology.",
-     "im3 1.7"
-    ],
     [
      "Identify key characteristics of a polynomial function related to its zeros when suitable factorizations are available or with technology.",
      "ap-precalc 1.5"
@@ -13205,19 +12849,11 @@
    ],
    "objectives": [
     [
-     "Identify key characteristics of polynomial functions related to rates of change.",
-     "im3 2.1"
-    ],
-    [
      "graph polynomial functions",
      "im3 2.1"
     ],
     [
      "Identify key characteristics of polynomial functions related to rates of change.",
-     "ap-precalc 1.4"
-    ],
-    [
-     "graph polynomial functions",
      "ap-precalc 1.4"
     ]
    ]
@@ -14175,18 +13811,6 @@
    ],
    "objectives": [
     [
-     "add and subtract rational expressions",
-     "im3 7.1"
-    ],
-    [
-     "graph and analyze rational functions",
-     "im3 7.1"
-    ],
-    [
-     "graph and analyze reciprocal functions",
-     "im3 7.1"
-    ],
-    [
      "multiply and divide rational expressions",
      "im3 7.1"
     ],
@@ -14195,64 +13819,12 @@
      "im3 7.2"
     ],
     [
-     "graph and analyze rational functions",
-     "im3 7.2"
-    ],
-    [
-     "graph and analyze reciprocal functions",
-     "im3 7.2"
-    ],
-    [
-     "multiply and divide rational expressions",
-     "im3 7.2"
-    ],
-    [
-     "add and subtract rational expressions",
-     "im3 7.3"
-    ],
-    [
-     "graph and analyze rational functions",
-     "im3 7.3"
-    ],
-    [
      "graph and analyze reciprocal functions",
      "im3 7.3"
     ],
     [
-     "multiply and divide rational expressions",
-     "im3 7.3"
-    ],
-    [
-     "add and subtract rational expressions",
-     "im3 7.4"
-    ],
-    [
      "graph and analyze rational functions",
      "im3 7.4"
-    ],
-    [
-     "graph and analyze reciprocal functions",
-     "im3 7.4"
-    ],
-    [
-     "multiply and divide rational expressions",
-     "im3 7.4"
-    ],
-    [
-     "add and subtract rational expressions",
-     "im3 7.6"
-    ],
-    [
-     "graph and analyze rational functions",
-     "im3 7.6"
-    ],
-    [
-     "graph and analyze reciprocal functions",
-     "im3 7.6"
-    ],
-    [
-     "multiply and divide rational expressions",
-     "im3 7.6"
     ]
    ]
   },
@@ -14261,24 +13833,11 @@
    "title": "Simplify complex fractions",
    "goal": "7d",
    "lessons": [
-    "im3 7.1",
     "im3 7.2"
    ],
    "objectives": [
     [
      "add and subtract rational expressions",
-     "im3 7.1"
-    ],
-    [
-     "multiply and divide rational expressions",
-     "im3 7.1"
-    ],
-    [
-     "add and subtract rational expressions",
-     "im3 7.2"
-    ],
-    [
-     "multiply and divide rational expressions",
      "im3 7.2"
     ]
    ]
@@ -14390,19 +13949,11 @@
    ],
    "objectives": [
     [
-     "Determine the zeros of rational functions.",
-     "im3 7.4"
-    ],
-    [
      "graph and analyze rational functions",
      "im3 7.4"
     ],
     [
      "Determine the zeros of rational functions.",
-     "ap-precalc 1.8"
-    ],
-    [
-     "graph and analyze rational functions",
      "ap-precalc 1.8"
     ]
    ]
@@ -14459,19 +14010,11 @@
    ],
    "objectives": [
     [
-     "Determine vertical asymptotes of graphs of rational functions.",
-     "im3 7.4"
-    ],
-    [
      "graph and analyze rational functions",
      "im3 7.4"
     ],
     [
      "Determine vertical asymptotes of graphs of rational functions.",
-     "ap-precalc 1.9"
-    ],
-    [
-     "graph and analyze rational functions",
      "ap-precalc 1.9"
     ]
    ]
@@ -15027,12 +14570,7 @@
    "lessons": [
     "im3 9.2"
    ],
-   "objectives": [
-    [
-     "find values of trigonometric functions using general and reference angles",
-     "im3 9.2"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.find-values-of-trigonometric-functions-by-using-reference-an",
@@ -15044,19 +14582,11 @@
    ],
    "objectives": [
     [
-     "find trigonometric values using the unit circle and properties of periodic functions",
-     "im3 9.2"
-    ],
-    [
      "find values of trigonometric functions using general and reference angles",
      "im3 9.2"
     ],
     [
      "find trigonometric values using the unit circle and properties of periodic functions",
-     "im3 9.3"
-    ],
-    [
-     "find values of trigonometric functions using general and reference angles",
      "im3 9.3"
     ]
    ]
@@ -15180,18 +14710,6 @@
    ],
    "objectives": [
     [
-     "find trigonometric values using the unit circle and properties of periodic functions",
-     "im3 9.3"
-    ],
-    [
-     "graph and analyze sine and cosine functions and their reciprocals",
-     "im3 9.3"
-    ],
-    [
-     "find trigonometric values using the unit circle and properties of periodic functions",
-     "im3 9.4"
-    ],
-    [
      "graph and analyze sine and cosine functions and their reciprocals",
      "im3 9.4"
     ]
@@ -15204,12 +14722,7 @@
    "lessons": [
     "im3 9.3"
    ],
-   "objectives": [
-    [
-     "find trigonometric values using the unit circle and properties of periodic functions",
-     "im3 9.3"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.find-amplitude-and-period-from-a-sinusoidal-rule",
@@ -16896,10 +16409,6 @@
   ],
   [
    2,
-   645
-  ],
-  [
-   2,
    656
   ],
   [
@@ -16925,10 +16434,6 @@
   [
    2,
    717
-  ],
-  [
-   2,
-   718
   ],
   [
    2,
@@ -17104,31 +16609,7 @@
   ],
   [
    7,
-   678
-  ],
-  [
-   7,
-   680
-  ],
-  [
-   7,
-   683
-  ],
-  [
-   7,
-   686
-  ],
-  [
-   7,
-   690
-  ],
-  [
-   7,
    810
-  ],
-  [
-   7,
-   841
   ],
   [
    7,
@@ -17157,10 +16638,6 @@
   [
    8,
    200
-  ],
-  [
-   8,
-   897
   ],
   [
    8,
@@ -17268,10 +16745,6 @@
   ],
   [
    13,
-   709
-  ],
-  [
-   13,
    712
   ],
   [
@@ -17370,19 +16843,7 @@
   ],
   [
    14,
-   709
-  ],
-  [
-   14,
-   710
-  ],
-  [
-   14,
    711
-  ],
-  [
-   14,
-   718
   ],
   [
    14,
@@ -17407,14 +16868,6 @@
   [
    14,
    853
-  ],
-  [
-   14,
-   904
-  ],
-  [
-   14,
-   905
   ],
   [
    16,
@@ -17519,27 +16972,11 @@
   ],
   [
    17,
-   641
-  ],
-  [
-   17,
-   645
-  ],
-  [
-   17,
-   672
-  ],
-  [
-   17,
    676
   ],
   [
    17,
    706
-  ],
-  [
-   17,
-   709
   ],
   [
    17,
@@ -17551,10 +16988,6 @@
   ],
   [
    17,
-   758
-  ],
-  [
-   17,
    789
   ],
   [
@@ -17563,20 +16996,11 @@
   ],
   [
    17,
-   842
-  ],
-  [
-   17,
    851
   ],
   [
    17,
    859
-  ],
-  [
-   17,
-   907,
-   "phase-start"
   ],
   [
    18,
@@ -17692,10 +17116,6 @@
   ],
   [
    19,
-   682
-  ],
-  [
-   19,
    692
   ],
   [
@@ -17762,10 +17182,6 @@
   ],
   [
    23,
-   843
-  ],
-  [
-   23,
    851
   ],
   [
@@ -17799,10 +17215,6 @@
   [
    24,
    974
-  ],
-  [
-   25,
-   880
   ],
   [
    26,
@@ -17855,14 +17267,6 @@
   [
    29,
    64
-  ],
-  [
-   29,
-   637
-  ],
-  [
-   29,
-   725
   ],
   [
    29,
@@ -17943,19 +17347,7 @@
   ],
   [
    30,
-   638
-  ],
-  [
-   30,
    639
-  ],
-  [
-   30,
-   641
-  ],
-  [
-   30,
-   703
   ],
   [
    30,
@@ -17963,23 +17355,11 @@
   ],
   [
    30,
-   725
-  ],
-  [
-   30,
    727
   ],
   [
    30,
-   743
-  ],
-  [
-   30,
    748
-  ],
-  [
-   30,
-   766
   ],
   [
    30,
@@ -18013,14 +17393,6 @@
   [
    30,
    800
-  ],
-  [
-   30,
-   843
-  ],
-  [
-   30,
-   850
   ],
   [
    30,
@@ -18059,20 +17431,12 @@
    974
   ],
   [
-   31,
-   894
-  ],
-  [
    32,
    142
   ],
   [
    32,
    154
-  ],
-  [
-   32,
-   703
   ],
   [
    32,
@@ -18198,14 +17562,6 @@
   ],
   [
    38,
-   638
-  ],
-  [
-   38,
-   704
-  ],
-  [
-   38,
    806
   ],
   [
@@ -18222,27 +17578,7 @@
   ],
   [
    39,
-   637
-  ],
-  [
-   39,
-   704
-  ],
-  [
-   39,
    804
-  ],
-  [
-   39,
-   917
-  ],
-  [
-   40,
-   638
-  ],
-  [
-   40,
-   896
   ],
   [
    42,
@@ -18351,10 +17687,6 @@
   ],
   [
    47,
-   742
-  ],
-  [
-   47,
    918
   ],
   [
@@ -18396,10 +17728,6 @@
   ],
   [
    49,
-   743
-  ],
-  [
-   49,
    920
   ],
   [
@@ -18437,10 +17765,6 @@
   [
    51,
    472
-  ],
-  [
-   51,
-   751
   ],
   [
    51,
@@ -18494,10 +17818,6 @@
   [
    53,
    847
-  ],
-  [
-   53,
-   850
   ],
   [
    54,
@@ -18623,14 +17943,6 @@
   [
    62,
    61
-  ],
-  [
-   62,
-   643
-  ],
-  [
-   62,
-   644
   ],
   [
    66,
@@ -19281,10 +18593,6 @@
    162
   ],
   [
-   149,
-   795
-  ],
-  [
    150,
    152
   ],
@@ -19327,10 +18635,6 @@
    163
   ],
   [
-   151,
-   795
-  ],
-  [
    153,
    152
   ],
@@ -19342,10 +18646,6 @@
   [
    153,
    161
-  ],
-  [
-   153,
-   795
   ],
   [
    153,
@@ -19366,10 +18666,6 @@
   [
    156,
    160
-  ],
-  [
-   156,
-   795
   ],
   [
    156,
@@ -19427,10 +18723,6 @@
   [
    168,
    195
-  ],
-  [
-   168,
-   649
   ],
   [
    170,
@@ -19631,10 +18923,6 @@
   [
    187,
    648
-  ],
-  [
-   187,
-   649
   ],
   [
    187,
@@ -21772,11 +21060,6 @@
   ],
   [
    433,
-   889,
-   "radius"
-  ],
-  [
-   433,
    983
   ],
   [
@@ -22302,10 +21585,6 @@
    493
   ],
   [
-   495,
-   637
-  ],
-  [
    497,
    498,
    "adjacent-interior-angle"
@@ -22698,11 +21977,6 @@
    888
   ],
   [
-   563,
-   889,
-   "radius"
-  ],
-  [
    565,
    564
   ],
@@ -22720,19 +21994,7 @@
   ],
   [
    567,
-   734
-  ],
-  [
-   567,
-   735
-  ],
-  [
-   567,
    736
-  ],
-  [
-   567,
-   887
   ],
   [
    568,
@@ -22740,27 +22002,11 @@
   ],
   [
    568,
-   734
-  ],
-  [
-   568,
-   735
-  ],
-  [
-   568,
    736
   ],
   [
    568,
-   887
-  ],
-  [
-   568,
    888
-  ],
-  [
-   568,
-   913
   ],
   [
    569,
@@ -22837,10 +22083,6 @@
   [
    577,
    605
-  ],
-  [
-   577,
-   883
   ],
   [
    580,
@@ -23060,10 +22302,6 @@
   ],
   [
    633,
-   709
-  ],
-  [
-   633,
    727
   ],
   [
@@ -23084,14 +22322,6 @@
   ],
   [
    633,
-   848
-  ],
-  [
-   633,
-   900
-  ],
-  [
-   633,
    906
   ],
   [
@@ -23104,15 +22334,7 @@
   ],
   [
    634,
-   725
-  ],
-  [
-   634,
    729
-  ],
-  [
-   634,
-   752
   ],
   [
    634,
@@ -23132,22 +22354,6 @@
   ],
   [
    634,
-   843
-  ],
-  [
-   634,
-   898
-  ],
-  [
-   634,
-   907
-  ],
-  [
-   634,
-   908
-  ],
-  [
-   634,
    942
   ],
   [
@@ -23164,10 +22370,6 @@
   ],
   [
    638,
-   704
-  ],
-  [
-   638,
    771
   ],
   [
@@ -23180,67 +22382,11 @@
   ],
   [
    641,
-   842
-  ],
-  [
-   641,
-   894
-  ],
-  [
-   641,
-   895
-  ],
-  [
-   641,
-   898
-  ],
-  [
-   641,
-   904
-  ],
-  [
-   641,
-   905
-  ],
-  [
-   641,
    941
   ],
   [
    642,
-   641
-  ],
-  [
-   642,
-   842
-  ],
-  [
-   642,
-   894
-  ],
-  [
-   642,
-   895
-  ],
-  [
-   642,
-   907
-  ],
-  [
-   642,
-   908
-  ],
-  [
-   642,
    941
-  ],
-  [
-   643,
-   642
-  ],
-  [
-   643,
-   645
   ],
   [
    643,
@@ -23253,14 +22399,6 @@
   [
    643,
    800
-  ],
-  [
-   644,
-   641
-  ],
-  [
-   644,
-   645
   ],
   [
    644,
@@ -23281,10 +22419,6 @@
   [
    645,
    799
-  ],
-  [
-   645,
-   842
   ],
   [
    649,
@@ -23344,16 +22478,8 @@
    797
   ],
   [
-   663,
-   840
-  ],
-  [
    664,
    810
-  ],
-  [
-   666,
-   663
   ],
   [
    666,
@@ -23362,18 +22488,6 @@
   [
    666,
    665
-  ],
-  [
-   666,
-   675
-  ],
-  [
-   666,
-   690
-  ],
-  [
-   666,
-   773
   ],
   [
    666,
@@ -23389,35 +22503,11 @@
   ],
   [
    667,
-   663
-  ],
-  [
-   667,
    664
   ],
   [
    667,
-   668
-  ],
-  [
-   667,
-   670
-  ],
-  [
-   667,
    674
-  ],
-  [
-   667,
-   675
-  ],
-  [
-   667,
-   683
-  ],
-  [
-   667,
-   699
   ],
   [
    667,
@@ -23437,23 +22527,7 @@
   ],
   [
    668,
-   663
-  ],
-  [
-   668,
    664
-  ],
-  [
-   668,
-   670
-  ],
-  [
-   668,
-   671
-  ],
-  [
-   668,
-   694
   ],
   [
    668,
@@ -23477,23 +22551,7 @@
   ],
   [
    669,
-   663
-  ],
-  [
-   669,
    664
-  ],
-  [
-   669,
-   670
-  ],
-  [
-   669,
-   671
-  ],
-  [
-   669,
-   695
   ],
   [
    669,
@@ -23502,10 +22560,6 @@
   [
    669,
    778
-  ],
-  [
-   670,
-   663
   ],
   [
    671,
@@ -23577,22 +22631,6 @@
   ],
   [
    675,
-   679
-  ],
-  [
-   675,
-   680
-  ],
-  [
-   675,
-   710
-  ],
-  [
-   675,
-   718
-  ],
-  [
-   675,
    738
   ],
   [
@@ -23601,15 +22639,7 @@
   ],
   [
    675,
-   796
-  ],
-  [
-   675,
    797
-  ],
-  [
-   675,
-   802
   ],
   [
    675,
@@ -23624,10 +22654,6 @@
    805
   ],
   [
-   678,
-   679
-  ],
-  [
    679,
    677
   ],
@@ -23636,36 +22662,16 @@
    681
   ],
   [
-   679,
-   801
-  ],
-  [
    680,
    677
   ],
   [
    680,
    681
-  ],
-  [
-   680,
-   734
-  ],
-  [
-   680,
-   735
   ],
   [
    680,
    757
-  ],
-  [
-   680,
-   801
-  ],
-  [
-   680,
-   802
   ],
   [
    680,
@@ -23685,20 +22691,8 @@
    "solve-for-time"
   ],
   [
-   683,
-   682
-  ],
-  [
    686,
    687
-  ],
-  [
-   686,
-   691
-  ],
-  [
-   686,
-   694
   ],
   [
    686,
@@ -23718,15 +22712,7 @@
   ],
   [
    688,
-   686
-  ],
-  [
-   688,
    689
-  ],
-  [
-   688,
-   773
   ],
   [
    688,
@@ -23734,19 +22720,7 @@
   ],
   [
    690,
-   691
-  ],
-  [
-   690,
    692
-  ],
-  [
-   690,
-   695
-  ],
-  [
-   690,
-   709
   ],
   [
    690,
@@ -23780,23 +22754,11 @@
   ],
   [
    691,
-   694
-  ],
-  [
-   691,
-   698
-  ],
-  [
-   691,
    706
   ],
   [
    691,
    711
-  ],
-  [
-   691,
-   725
   ],
   [
    691,
@@ -23812,19 +22774,11 @@
   ],
   [
    691,
-   773
-  ],
-  [
-   691,
    787
   ],
   [
    691,
    794
-  ],
-  [
-   691,
-   801
   ],
   [
    691,
@@ -23862,33 +22816,12 @@
   ],
   [
    694,
-   699
-  ],
-  [
-   694,
-   700
-  ],
-  [
-   694,
-   802,
-   "conjugate-product"
-  ],
-  [
-   694,
    847,
    "expand-square"
   ],
   [
    695,
-   696
-  ],
-  [
-   695,
    713
-  ],
-  [
-   695,
-   718
   ],
   [
    695,
@@ -23904,11 +22837,6 @@
   ],
   [
    695,
-   907,
-   "phase-start"
-  ],
-  [
-   695,
    956
   ],
   [
@@ -23921,14 +22849,6 @@
   ],
   [
    696,
-   697
-  ],
-  [
-   696,
-   699
-  ],
-  [
-   696,
    784
   ],
   [
@@ -23936,20 +22856,8 @@
    793
   ],
   [
-   696,
-   839
-  ],
-  [
-   697,
-   709
-  ],
-  [
    698,
    701
-  ],
-  [
-   698,
-   709
   ],
   [
    698,
@@ -23965,17 +22873,8 @@
    "quotient"
   ],
   [
-   698,
-   841
-  ],
-  [
    699,
    702
-  ],
-  [
-   699,
-   758,
-   "square-factor"
   ],
   [
    699,
@@ -23991,23 +22890,11 @@
   ],
   [
    699,
-   841
-  ],
-  [
-   699,
    930
   ],
   [
    700,
    702
-  ],
-  [
-   700,
-   710
-  ],
-  [
-   700,
-   714
   ],
   [
    700,
@@ -24040,10 +22927,6 @@
   ],
   [
    703,
-   795
-  ],
-  [
-   703,
    923,
    "vertex"
   ],
@@ -24051,10 +22934,6 @@
    703,
    927,
    "parabola shape"
-  ],
-  [
-   704,
-   703
   ],
   [
    704,
@@ -24169,14 +23048,6 @@
   ],
   [
    709,
-   837
-  ],
-  [
-   709,
-   845
-  ],
-  [
-   709,
    859,
    "quadratic"
   ],
@@ -24215,16 +23086,7 @@
   ],
   [
    710,
-   731
-  ],
-  [
-   710,
    738
-  ],
-  [
-   710,
-   758,
-   "square-factor"
   ],
   [
    710,
@@ -24234,10 +23096,6 @@
    710,
    793,
    "nonreal"
-  ],
-  [
-   710,
-   795
   ],
   [
    710,
@@ -24403,10 +23261,6 @@
   ],
   [
    725,
-   796
-  ],
-  [
-   725,
    955
   ],
   [
@@ -24435,14 +23289,6 @@
   ],
   [
    730,
-   731
-  ],
-  [
-   730,
-   732
-  ],
-  [
-   730,
    733
   ],
   [
@@ -24451,19 +23297,7 @@
   ],
   [
    730,
-   889
-  ],
-  [
-   730,
    893
-  ],
-  [
-   730,
-   904
-  ],
-  [
-   731,
-   732
   ],
   [
    731,
@@ -24482,20 +23316,12 @@
    981
   ],
   [
-   732,
-   737
-  ],
-  [
    733,
    736
   ],
   [
    734,
    736
-  ],
-  [
-   735,
-   734
   ],
   [
    737,
@@ -24511,19 +23337,7 @@
   ],
   [
    742,
-   743
-  ],
-  [
-   742,
-   747
-  ],
-  [
-   742,
    922
-  ],
-  [
-   743,
-   747
   ],
   [
    743,
@@ -24556,15 +23370,7 @@
   ],
   [
    751,
-   747
-  ],
-  [
-   751,
    922
-  ],
-  [
-   752,
-   703
   ],
   [
    756,
@@ -24597,10 +23403,6 @@
   [
    757,
    797
-  ],
-  [
-   758,
-   766
   ],
   [
    758,
@@ -24720,10 +23522,6 @@
   [
    773,
    846
-  ],
-  [
-   773,
-   848
   ],
   [
    773,
@@ -24937,38 +23735,6 @@
   ],
   [
    837,
-   838
-  ],
-  [
-   837,
-   839
-  ],
-  [
-   837,
-   840
-  ],
-  [
-   837,
-   841
-  ],
-  [
-   837,
-   843
-  ],
-  [
-   837,
-   845
-  ],
-  [
-   837,
-   849
-  ],
-  [
-   837,
-   850
-  ],
-  [
-   837,
    857
   ],
   [
@@ -24996,30 +23762,6 @@
    957
   ],
   [
-   839,
-   840
-  ],
-  [
-   839,
-   841
-  ],
-  [
-   839,
-   849
-  ],
-  [
-   839,
-   850
-  ],
-  [
-   840,
-   838
-  ],
-  [
-   841,
-   838
-  ],
-  [
    841,
    859
   ],
@@ -25042,15 +23784,7 @@
   ],
   [
    843,
-   842
-  ],
-  [
-   843,
    847
-  ],
-  [
-   843,
-   848
   ],
   [
    843,
@@ -25071,10 +23805,6 @@
   [
    845,
    847
-  ],
-  [
-   845,
-   848
   ],
   [
    845,
@@ -25118,19 +23848,11 @@
   ],
   [
    849,
-   848
-  ],
-  [
-   849,
    938
   ],
   [
    850,
    844
-  ],
-  [
-   850,
-   848
   ],
   [
    851,
@@ -25214,72 +23936,16 @@
    882
   ],
   [
-   880,
-   883
-  ],
-  [
-   880,
-   886
-  ],
-  [
-   880,
-   887
-  ],
-  [
-   880,
-   913
-  ],
-  [
    881,
    882
   ],
   [
-   881,
-   886
-  ],
-  [
    884,
    882
-  ],
-  [
-   884,
-   886
-  ],
-  [
-   884,
-   887
-  ],
-  [
-   884,
-   912
-  ],
-  [
-   885,
-   889
-  ],
-  [
-   886,
-   887
-  ],
-  [
-   887,
-   894
-  ],
-  [
-   887,
-   913
   ],
   [
    888,
    906
-  ],
-  [
-   889,
-   887
-  ],
-  [
-   891,
-   732
   ],
   [
    891,
@@ -25292,10 +23958,6 @@
   [
    891,
    893
-  ],
-  [
-   891,
-   905
   ],
   [
    891,
@@ -25307,10 +23969,6 @@
   ],
   [
    892,
-   735
-  ],
-  [
-   892,
    738
   ],
   [
@@ -25326,64 +23984,8 @@
    893
   ],
   [
-   892,
-   894
-  ],
-  [
-   892,
-   912
-  ],
-  [
-   892,
-   913
-  ],
-  [
-   897,
-   894
-  ],
-  [
-   897,
-   895
-  ],
-  [
-   897,
-   898
-  ],
-  [
-   897,
-   900
-  ],
-  [
    898,
    740
-  ],
-  [
-   898,
-   895
-  ],
-  [
-   898,
-   900
-  ],
-  [
-   898,
-   904
-  ],
-  [
-   898,
-   907
-  ],
-  [
-   898,
-   908
-  ],
-  [
-   899,
-   895
-  ],
-  [
-   900,
-   895
   ],
   [
    902,
@@ -25394,16 +23996,8 @@
    906
   ],
   [
-   905,
-   908
-  ],
-  [
    911,
    982
-  ],
-  [
-   913,
-   912
   ],
   [
    913,
@@ -26831,6 +25425,958 @@
   [
    30,
    636
+  ],
+  [
+   29,
+   637
+  ],
+  [
+   39,
+   637
+  ],
+  [
+   495,
+   637
+  ],
+  [
+   40,
+   638
+  ],
+  [
+   38,
+   638
+  ],
+  [
+   30,
+   638
+  ],
+  [
+   644,
+   641
+  ],
+  [
+   30,
+   641
+  ],
+  [
+   14,
+   641
+  ],
+  [
+   643,
+   642
+  ],
+  [
+   30,
+   642
+  ],
+  [
+   62,
+   643
+  ],
+  [
+   62,
+   644
+  ],
+  [
+   30,
+   644
+  ],
+  [
+   643,
+   645
+  ],
+  [
+   644,
+   645
+  ],
+  [
+   17,
+   645
+  ],
+  [
+   30,
+   645
+  ],
+  [
+   168,
+   649
+  ],
+  [
+   187,
+   649
+  ],
+  [
+   666,
+   663
+  ],
+  [
+   667,
+   663
+  ],
+  [
+   668,
+   663
+  ],
+  [
+   669,
+   663
+  ],
+  [
+   670,
+   663
+  ],
+  [
+   0,
+   666
+  ],
+  [
+   666,
+   667
+  ],
+  [
+   667,
+   668
+  ],
+  [
+   0,
+   669
+  ],
+  [
+   668,
+   670
+  ],
+  [
+   669,
+   671
+  ],
+  [
+   668,
+   671
+  ],
+  [
+   670,
+   671
+  ],
+  [
+   2,
+   672
+  ],
+  [
+   17,
+   672
+  ],
+  [
+   669,
+   672
+  ],
+  [
+   667,
+   673
+  ],
+  [
+   2,
+   673
+  ],
+  [
+   668,
+   673
+  ],
+  [
+   666,
+   675
+  ],
+  [
+   667,
+   675
+  ],
+  [
+   673,
+   675
+  ],
+  [
+   8,
+   675
+  ],
+  [
+   7,
+   678
+  ],
+  [
+   675,
+   679
+  ],
+  [
+   678,
+   679
+  ],
+  [
+   7,
+   680
+  ],
+  [
+   675,
+   680
+  ],
+  [
+   19,
+   682
+  ],
+  [
+   683,
+   682
+  ],
+  [
+   7,
+   683
+  ],
+  [
+   667,
+   683
+  ],
+  [
+   671,
+   683
+  ],
+  [
+   7,
+   686
+  ],
+  [
+   7,
+   690
+  ],
+  [
+   666,
+   690
+  ],
+  [
+   686,
+   691
+  ],
+  [
+   690,
+   691
+  ],
+  [
+   668,
+   694
+  ],
+  [
+   691,
+   694
+  ],
+  [
+   669,
+   695
+  ],
+  [
+   690,
+   695
+  ],
+  [
+   695,
+   696
+  ],
+  [
+   696,
+   697
+  ],
+  [
+   698,
+   697
+  ],
+  [
+   691,
+   698
+  ],
+  [
+   694,
+   699
+  ],
+  [
+   696,
+   699
+  ],
+  [
+   694,
+   700
+  ],
+  [
+   695,
+   700
+  ],
+  [
+   30,
+   703
+  ],
+  [
+   704,
+   703
+  ],
+  [
+   38,
+   704
+  ],
+  [
+   39,
+   704
+  ],
+  [
+   638,
+   704
+  ],
+  [
+   17,
+   709
+  ],
+  [
+   695,
+   709
+  ],
+  [
+   698,
+   709
+  ],
+  [
+   699,
+   709
+  ],
+  [
+   700,
+   709
+  ],
+  [
+   17,
+   710
+  ],
+  [
+   675,
+   710
+  ],
+  [
+   700,
+   710
+  ],
+  [
+   700,
+   714
+  ],
+  [
+   2,
+   718
+  ],
+  [
+   14,
+   718
+  ],
+  [
+   675,
+   718
+  ],
+  [
+   695,
+   718
+  ],
+  [
+   29,
+   725
+  ],
+  [
+   30,
+   725
+  ],
+  [
+   691,
+   725
+  ],
+  [
+   568,
+   730
+  ],
+  [
+   669,
+   730
+  ],
+  [
+   7,
+   731
+  ],
+  [
+   710,
+   731
+  ],
+  [
+   730,
+   731
+  ],
+  [
+   695,
+   732
+  ],
+  [
+   730,
+   732
+  ],
+  [
+   731,
+   732
+  ],
+  [
+   567,
+   734
+  ],
+  [
+   568,
+   734
+  ],
+  [
+   567,
+   735
+  ],
+  [
+   680,
+   735
+  ],
+  [
+   734,
+   735
+  ],
+  [
+   7,
+   737
+  ],
+  [
+   675,
+   737
+  ],
+  [
+   732,
+   737
+  ],
+  [
+   47,
+   742
+  ],
+  [
+   30,
+   743
+  ],
+  [
+   742,
+   743
+  ],
+  [
+   742,
+   747
+  ],
+  [
+   743,
+   747
+  ],
+  [
+   751,
+   747
+  ],
+  [
+   51,
+   751
+  ],
+  [
+   742,
+   751
+  ],
+  [
+   634,
+   752
+  ],
+  [
+   704,
+   752
+  ],
+  [
+   17,
+   758
+  ],
+  [
+   699,
+   758,
+   "square-factor"
+  ],
+  [
+   710,
+   758,
+   "square-factor"
+  ],
+  [
+   30,
+   766
+  ],
+  [
+   709,
+   766
+  ],
+  [
+   758,
+   766
+  ],
+  [
+   688,
+   773
+  ],
+  [
+   689,
+   773
+  ],
+  [
+   691,
+   773
+  ],
+  [
+   28,
+   795
+  ],
+  [
+   149,
+   795
+  ],
+  [
+   151,
+   795
+  ],
+  [
+   153,
+   795
+  ],
+  [
+   156,
+   795
+  ],
+  [
+   710,
+   795
+  ],
+  [
+   714,
+   795
+  ],
+  [
+   675,
+   796
+  ],
+  [
+   725,
+   796
+  ],
+  [
+   675,
+   801
+  ],
+  [
+   679,
+   801
+  ],
+  [
+   680,
+   801
+  ],
+  [
+   691,
+   801
+  ],
+  [
+   675,
+   802
+  ],
+  [
+   680,
+   802
+  ],
+  [
+   694,
+   802
+  ],
+  [
+   17,
+   837
+  ],
+  [
+   709,
+   837
+  ],
+  [
+   758,
+   837
+  ],
+  [
+   837,
+   838
+  ],
+  [
+   840,
+   838
+  ],
+  [
+   841,
+   838
+  ],
+  [
+   696,
+   839
+  ],
+  [
+   837,
+   839
+  ],
+  [
+   663,
+   840
+  ],
+  [
+   837,
+   840
+  ],
+  [
+   839,
+   840
+  ],
+  [
+   7,
+   841
+  ],
+  [
+   695,
+   841
+  ],
+  [
+   698,
+   841
+  ],
+  [
+   837,
+   841
+  ],
+  [
+   839,
+   841
+  ],
+  [
+   17,
+   842
+  ],
+  [
+   641,
+   842
+  ],
+  [
+   642,
+   842
+  ],
+  [
+   645,
+   842
+  ],
+  [
+   843,
+   842
+  ],
+  [
+   23,
+   843
+  ],
+  [
+   30,
+   843
+  ],
+  [
+   634,
+   843
+  ],
+  [
+   837,
+   843
+  ],
+  [
+   709,
+   845
+  ],
+  [
+   837,
+   845
+  ],
+  [
+   773,
+   848
+  ],
+  [
+   843,
+   848
+  ],
+  [
+   845,
+   848
+  ],
+  [
+   849,
+   848
+  ],
+  [
+   850,
+   848
+  ],
+  [
+   837,
+   849
+  ],
+  [
+   839,
+   849
+  ],
+  [
+   30,
+   850
+  ],
+  [
+   53,
+   850
+  ],
+  [
+   837,
+   850
+  ],
+  [
+   839,
+   850
+  ],
+  [
+   25,
+   880
+  ],
+  [
+   486,
+   881
+  ],
+  [
+   577,
+   883
+  ],
+  [
+   880,
+   883
+  ],
+  [
+   880,
+   884
+  ],
+  [
+   881,
+   884
+  ],
+  [
+   880,
+   886
+  ],
+  [
+   881,
+   886
+  ],
+  [
+   884,
+   886
+  ],
+  [
+   567,
+   887
+  ],
+  [
+   568,
+   887
+  ],
+  [
+   730,
+   887
+  ],
+  [
+   884,
+   887
+  ],
+  [
+   886,
+   887
+  ],
+  [
+   889,
+   887
+  ],
+  [
+   433,
+   889,
+   "radius"
+  ],
+  [
+   563,
+   889,
+   "radius"
+  ],
+  [
+   675,
+   889
+  ],
+  [
+   730,
+   889
+  ],
+  [
+   885,
+   889
+  ],
+  [
+   14,
+   894
+  ],
+  [
+   30,
+   894
+  ],
+  [
+   884,
+   894
+  ],
+  [
+   890,
+   894
+  ],
+  [
+   892,
+   894
+  ],
+  [
+   14,
+   895
+  ],
+  [
+   641,
+   895
+  ],
+  [
+   642,
+   895
+  ],
+  [
+   890,
+   895
+  ],
+  [
+   892,
+   895
+  ],
+  [
+   40,
+   896
+  ],
+  [
+   8,
+   897
+  ],
+  [
+   641,
+   898
+  ],
+  [
+   891,
+   898
+  ],
+  [
+   897,
+   898
+  ],
+  [
+   633,
+   900
+  ],
+  [
+   897,
+   900
+  ],
+  [
+   730,
+   904
+  ],
+  [
+   898,
+   904
+  ],
+  [
+   905,
+   904
+  ],
+  [
+   14,
+   905
+  ],
+  [
+   641,
+   905
+  ],
+  [
+   891,
+   905
+  ],
+  [
+   642,
+   907
+  ],
+  [
+   898,
+   907
+  ],
+  [
+   905,
+   907
+  ],
+  [
+   634,
+   908
+  ],
+  [
+   642,
+   908
+  ],
+  [
+   898,
+   908
+  ],
+  [
+   905,
+   908
+  ],
+  [
+   884,
+   912
+  ],
+  [
+   886,
+   912
+  ],
+  [
+   913,
+   912
+  ],
+  [
+   568,
+   913
+  ],
+  [
+   880,
+   913
+  ],
+  [
+   892,
+   913
+  ],
+  [
+   39,
+   917
   ]
  ],
  "merged": {
@@ -26895,6 +26441,7 @@
   "math.im2.skill.12.6.source-objective-1": "math.us-hs.skill.use-the-quadratic-formula-to-solve-equations",
   "math.im2.skill.12.6.source-objective-2": "math.us-hs.skill.use-the-discriminant-to-determine-the-number-and-type-of-sol",
   "math.im2.skill.12.9.source-objective-2": "math.us-hs.skill.find-compositions-of-functions",
-  "math.im2.skill.7.8.source-objective-1": "math.us-hs.skill.construct-and-complete-two-way-frequency-tables-from-verbal"
+  "math.im2.skill.7.8.source-objective-1": "math.us-hs.skill.construct-and-complete-two-way-frequency-tables-from-verbal",
+  "math.im2.skill.10.1.apply-the-product-rule-quotient-rule-and-power-rule-to-simpl": "math.us-hs.skill.combine-multiple-laws-of-exponents-in-complex-expressions"
  }
 }
