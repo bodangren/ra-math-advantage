@@ -36,7 +36,7 @@ describe("Scenario 11: a student returns after 80 days without practice", () => 
     }
     await w.lesson(course, lesson);
     const ask = (name: string) =>
-      w.run("mastery:" + name, {
+      w.run((name === "getNext" ? "dailyPractice:" : "mastery:") + name, {
         studentId: w.students.Ana,
         courseKey: course,
         now: Date.now(),
@@ -54,7 +54,7 @@ describe("Scenario 11: a student returns after 80 days without practice", () => 
     expect(await ask("getPractice")).toMatchObject({ reviews: 1, help: [] });
     // The day starts with class work.
     const save = (item: { skillId: string; form: number }) =>
-      w.run("mastery:saveAnswer", {
+      w.run("dailyPractice:saveAnswer", {
         studentId: w.students.Ana,
         courseKey: course,
         skillId: item.skillId,

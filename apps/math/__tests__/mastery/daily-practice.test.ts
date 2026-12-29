@@ -19,14 +19,14 @@ async function school(courseKey: Course, lesson: string) {
   await w.ctx.db.patch(w.classes[courseKey], { startUnit: Number(lesson.split(".")[0]) });
   const scope = (student: Student) => ({ studentId: w.students[student], courseKey });
   const next = async (student: Student = "Ana") =>
-    (await w.run("mastery:getNext", { ...scope(student), now: Date.now() })).question;
+    (await w.run("dailyPractice:getNext", { ...scope(student), now: Date.now() })).question;
   const answer = async (correct: boolean, student: Student = "Ana") => {
     const item = await next(student);
     // No answers mean "I do not know this yet".
     const answers = correct
       ? question(item.skillId, item.form)!.fields.map(([, key]) => String(key))
       : [];
-    const saved = await w.run("mastery:saveAnswer", {
+    const saved = await w.run("dailyPractice:saveAnswer", {
       ...scope(student),
       skillId: item.skillId,
       form: item.form,
@@ -161,7 +161,7 @@ describe("saved answers", () => {
     const { skillId, form, fields } = await next();
     const answers = fields.map(({ options }: any) => options?.[0] ?? "0");
     const save = (changes: object) =>
-      w.run("mastery:saveAnswer", { ...scope("Ana"), skillId, form, answers, ...changes });
+      w.run("dailyPractice:saveAnswer", { ...scope("Ana"), skillId, form, answers, ...changes });
     expect(await save({ form: form + 1 })).toBeNull();
     expect(await save({ skillId: "unknown" })).toBeNull();
     expect(await save({ courseKey: "none" })).toBeNull();
@@ -173,7 +173,7 @@ describe("saved answers", () => {
   it("does not save an entry that is not a number", async () => {
     const { w, scope, next } = await school("im3", "6.1");
     const { skillId, form, fields } = await next();
-    const saved = await w.run("mastery:saveAnswer", {
+    const saved = await w.run("dailyPractice:saveAnswer", {
       ...scope("Ana"),
       skillId,
       form,
@@ -250,11 +250,14 @@ describe("saved answers", () => {
     await w.ctx.db.patch(w.classes.im3, { startUnit: 6 });
     const step = async (courseKey: string, correct: boolean) => {
       const who = { studentId: scope("Ana").studentId, courseKey };
-      const { question: item, today } = await w.run("mastery:getNext", { ...who, now: Date.now() });
+      const { question: item, today } = await w.run("dailyPractice:getNext", {
+        ...who,
+        now: Date.now(),
+      });
       const answers = correct
         ? question(item.skillId, item.form)!.fields.map(([, key]) => String(key))
         : [];
-      await w.run("mastery:saveAnswer", {
+      await w.run("dailyPractice:saveAnswer", {
         ...who,
         skillId: item.skillId,
         form: item.form,

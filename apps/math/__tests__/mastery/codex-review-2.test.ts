@@ -12,7 +12,11 @@ async function start(course: "im1" | "im3" | "precalc", lesson: string) {
   await w.lesson(course, lesson);
   const studentId = w.students.Ana;
   const ask = (name: string, courseKey: string = course) =>
-    w.run("mastery:" + name, { studentId, courseKey, now: Date.now() });
+    w.run((name === "getNext" ? "dailyPractice:" : "mastery:") + name, {
+      studentId,
+      courseKey,
+      now: Date.now(),
+    });
   const reply = async (know: boolean) => {
     const { question: item } = await ask("getNext");
     if (!item) return null;
@@ -20,7 +24,7 @@ async function start(course: "im1" | "im3" | "precalc", lesson: string) {
       ? question(item.skillId, item.form)!.fields.map(([, key]) => String(key))
       : [];
     const args = { studentId, courseKey: course, skillId: item.skillId, form: item.form, answers };
-    if (!(await w.run("mastery:saveAnswer", args))) throw new Error("Not saved");
+    if (!(await w.run("dailyPractice:saveAnswer", args))) throw new Error("Not saved");
     return item as { skillId: string; form: number; reason: string };
   };
   /** An earlier answer, written directly. */

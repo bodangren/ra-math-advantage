@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     (course) => course.courseKey === parsed.data.courseKey && !course.completed,
   );
   if (!enrolled) return NextResponse.json({ error: "Select an enrolled course." }, { status: 403 });
-  const checked = await fetchInternalMutation(internal.mastery.saveAnswer, {
+  const checked = await fetchInternalMutation(internal.dailyPractice.saveAnswer, {
     ...parsed.data,
     studentId: claims.sub,
   });

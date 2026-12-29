@@ -1,11 +1,13 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import partSkills from "@/curriculum/precalc/check-part-skills.json";
+import skillLinks from "@/curriculum/skill-links.json";
 import exerciseSkills from "@/curriculum/im3/exercise-skills.json";
 import { getSkill, objectivesOf } from "@/lib/mastery/graph";
 import { checkResults } from "@/lib/mastery/lesson-evidence";
 import { transferSkills, transferTask } from "@/lib/precalc/practice/transfer-questions";
-import { formsOf, isInLessons, skillsWithQuestions } from "@/lib/practice/skill-questions";
+import { formsOf, guessChance, isInLessons } from "@/lib/mastery/questions";
+import * as bank from "@/lib/practice/skill-questions";
 
 const SKILL = "math.us-hs.skill.";
 const check = (row: number) => transferSkills.find((item) => item.row === row)!;
@@ -66,7 +68,7 @@ it("gives each IM3 exercise a skill of the graph", () => {
 });
 
 it("keeps enough questions for Daily Practice without the problems of the lessons", () => {
-  for (const id of skillsWithQuestions()) {
+  for (const id of bank.skillsWithQuestions()) {
     const left = Array.from({ length: formsOf(id) }, (_, form) => form).filter(
       (form) => !isInLessons(id, form),
     );
@@ -84,4 +86,17 @@ it("has one to six skills for each objective of the four courses", () => {
     return objectives.length;
   });
   expect(counts).toEqual([145, 128, 105, 90]);
+});
+
+it("states the facts about the questions correctly", () => {
+  const ids = bank.skillsWithQuestions();
+  for (const id of ids) {
+    expect(formsOf(id), id).toBe(bank.formsOf(id));
+    const chance = bank
+      .publicQuestion(id, 0)!
+      .fields.reduce((p, { options }) => p * (options ? 1 / options.length : 0), 1);
+    expect(guessChance(id), id).toBeCloseTo(chance, 4);
+  }
+  // Each skill of the graph has questions.
+  expect(new Set(skillLinks.skills.map((skill) => skill.id))).toEqual(new Set(ids));
 });
