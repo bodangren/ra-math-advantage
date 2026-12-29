@@ -254,21 +254,23 @@ describe("ParentPage — student without skill nodes or courses", () => {
 });
 
 describe("ParentPage — no linked students", () => {
-  it("renders ParentEmptyStates when the parent has no active links", async () => {
+  it.each([
+    ["no links", []],
+    ["only revoked links", [{ studentId: STUDENT_ALPHA_ID, status: "revoked" }]],
+  ])("shows no linked students when the parent has %s", async (_name, links) => {
     const { requireParentServerSessionClaims } = await import("@/lib/auth/parent-server-guards");
-    (requireParentServerSessionClaims as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(
-      parentClaims,
-    );
+    vi.mocked(requireParentServerSessionClaims).mockResolvedValue(parentClaims);
 
     const { fetchInternalQuery } = await import("@/lib/convex/server");
-    const mockedFetchInternalQuery = fetchInternalQuery as unknown as ReturnType<typeof vi.fn>;
-    mockedFetchInternalQuery.mockResolvedValue([]);
+    vi.mocked(fetchInternalQuery).mockClear().mockResolvedValue(links);
 
     const ParentPage = await loadParentPage();
     const jsx = await ParentPage();
     render(jsx);
 
+    expect(fetchInternalQuery).toHaveBeenCalledTimes(1);
     expect(screen.getByTestId("parent-empty-state-no-links")).toBeInTheDocument();
+    expect(screen.queryByTestId("parent-empty-state-pending-link")).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { level: 1 })).not.toBeInTheDocument();
     expect(screen.queryByTestId("parent-student-switcher")).not.toBeInTheDocument();
     expect(screen.queryByTestId("parent-student-switcher-single")).not.toBeInTheDocument();
@@ -276,7 +278,7 @@ describe("ParentPage — no linked students", () => {
 });
 
 describe("ParentPage — only pending links", () => {
-  it("renders the pending empty state when the parent has links but none are active", async () => {
+  it("shows pending approval when a link is pending", async () => {
     const { requireParentServerSessionClaims } = await import("@/lib/auth/parent-server-guards");
     (requireParentServerSessionClaims as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(
       parentClaims,
