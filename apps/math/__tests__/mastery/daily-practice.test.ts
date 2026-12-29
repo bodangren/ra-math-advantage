@@ -207,6 +207,23 @@ describe("saved answers", () => {
     expect(await proven()).toEqual(before);
   });
 
+  it("also asks the earlier skill that an objective of the lesson needs", async () => {
+    const { w, scope, next, answer } = await school("im3", "6.3");
+    const asked = new Set<string>();
+    for (let day = 0; day < 20; day++)
+      for (let i = 0; i < 12; i++) {
+        at(day, i);
+        const item = await next();
+        if (!item) break;
+        asked.add(item.skillId);
+        await answer(true);
+      }
+    // The inequalities with equal bases belong to Lesson 5.2.
+    expect(asked).toContain("math.us-hs.skill.solve-exponential-inequalities-in-one-variable");
+    const report = await w.run("mastery:getObjectives", { ...scope("Ana"), now: Date.now() });
+    expect(new Set(report.map((row: any) => row.state))).toEqual(new Set(["mastered"]));
+  });
+
   it("shows the teacher the skills that need help and the reviews that are due", async () => {
     const { w, scope, answer } = await school("im3", "6.1");
     const practice = (now = Date.now()) => w.run("mastery:getPractice", { ...scope("Ana"), now });
