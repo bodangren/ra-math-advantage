@@ -146,7 +146,25 @@ export function nextSkill({
   const lastEarlier = today.findLast(isEarlier);
   if (review && lastEarlier && lastEarlier !== "review") return review;
 
-  // Finish the repair of a missed skill, the latest miss first. Then return to it.
+  /** The number of earlier skills to prove before the return to a missed skill. */
+  const distances = new Map<string, number>();
+  const distance = (id: string): number => {
+    if (distances.has(id)) return distances.get(id)!;
+    distances.set(id, 0);
+    const list = prerequisitesOf(id).filter((item) => hasNew(item.id) || of(item.id).length);
+    let count = 0;
+    for (const methods of Map.groupBy(list, (item) => item.group ?? item.id).values())
+      if (!methods.some((item) => state(item.id) === "met"))
+        count += Math.min(
+          ...methods.map((item) => 1 + (state(item.id) === "not met" ? distance(item.id) : 0)),
+        );
+    distances.set(id, count);
+    return count;
+  };
+
+  // Finish the repair that needs the fewest earlier skills, then the latest miss. Then return to
+  // the missed skill. If the latest miss always came first, a student with large gaps would start
+  // many repairs and finish few.
   // A missed review is a gap too, also if it is not a class skill.
   const missed = [...bySkill.keys()]
     .filter((id) =>
@@ -157,6 +175,7 @@ export function nextSkill({
     .sort(
       (a, b) =>
         Number(targets.includes(b)) - Number(targets.includes(a)) ||
+        distance(a) - distance(b) ||
         of(b).at(-1)!.at - of(a).at(-1)!.at,
     );
   for (const target of missed) {

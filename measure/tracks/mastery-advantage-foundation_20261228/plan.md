@@ -241,9 +241,18 @@ Simulation of a complete course with 12 Daily Practice questions each day and no
 
 | Course | Days for each lesson | All correct | Starts with nothing |
 | --- | --- | --- | --- |
-| IM1 | 2 | 130 of 144 | 64 of 144 |
+| IM1 | 2 | 130 of 144 | 72 of 144 |
+| IM2 | 2 | 128 of 128 | 74 of 128 (before the last rule) |
+| IM3 | 3 | 103 of 105 | 41 of 105 (before the last rule) |
+| IM3 from Module 6 | 3 | 46 of 46 | 17 of 46 |
+| AP Precalculus | 3 | 90 of 90 | 63 of 90 |
+| AP Precalculus from Unit 3 | 3 | not simulated | 28 of 43 |
 
-The other courses follow after the last merge. The upstream list has one more IM1 item, "Write equations for parallel or perpendicular lines" (Module 7). Lesson 5.2 already reports it with another name.
+The last rule: a repair starts with the missed class skill that needs the fewest earlier skills. Before, the latest miss always came first. A student with large gaps started many repairs and finished few. The longest time without a class question was 69 questions. It is now 35, and only when the student missed every class skill.
+
+A student who starts with nothing cannot prove a complete course with 12 questions each day. This student needs more practice time or help in class.
+
+The upstream list has one more IM1 item, "Write equations for parallel or perpendicular lines" (Module 7). Lesson 5.2 already reports it with another name.
 
 - [ ] Merge each checked batch into `curriculum/skill-links.json` and `lib/practice/skill-questions/`. Remove the first question sets after the last batch.
 - [ ] Correct each skill whose questions need a later lesson than its first lesson. The merge script lists them. Known: exponential inequalities with unequal bases (Lesson 5.2 before Lesson 6.3).

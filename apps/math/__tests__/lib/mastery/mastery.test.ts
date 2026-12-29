@@ -149,6 +149,12 @@ describe("next question", () => {
     expect(s.next).toMatchObject({ skillId: "rational", reason: "return" });
   });
 
+  it("finishes the repair that needs the fewest earlier skills", () => {
+    const s = student(["rational", "factoring"]).add("factoring", false).add("rational", false);
+    // Factoring needs one earlier skill. Rational expressions, the latest miss, need three.
+    expect(s.next).toMatchObject({ skillId: "multiply", target: "factoring" });
+  });
+
   it("starts each class skill, then finishes one objective before the next", () => {
     const s = student(["a", "b", "c"], {});
     const asked = [1, 2, 3].flatMap((day) => {
