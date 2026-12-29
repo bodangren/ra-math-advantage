@@ -3,7 +3,7 @@ import { outcomeText } from "@/lib/practice/outcome";
 import { coursePath } from "@/lib/courses/paths";
 
 import { PracticeTestText } from "./PracticeTestText";
-import { useState, useRef } from "react";
+import { useCallback, useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -28,6 +28,7 @@ interface CheckedAnswer {
 
 interface PracticeTestEngineProps {
   moduleConfig: StudentPracticeTestConfig;
+  draftKey?: string;
   onComplete?: (result: {
     attemptId: string;
     answers: Array<{ questionId: string; answer: string }>;
@@ -45,7 +46,92 @@ interface PracticeTestEngineProps {
   }) => void;
 }
 
-type Phase = "introduction" | "assessment" | "closing";
+type Phase = "introduction" | "assessment" | "closing" | "restoring";
+type Questions = StudentPracticeTestConfig["questions"];
+type Draft = {
+  attemptId: string;
+  startedAt: number;
+  durationSeconds?: number;
+  questions: Questions;
+  index: number;
+  answers: number[];
+  choice?: number;
+};
+
+function readDraft(key: string | undefined, config: StudentPracticeTestConfig): Draft | undefined {
+  if (!key) return;
+  try {
+    const draft: Draft = JSON.parse(sessionStorage.getItem(key) ?? "null");
+    if (!draft) return;
+    const { attemptId, startedAt, questions, index, answers, choice, durationSeconds } = draft;
+    if (
+      typeof attemptId !== "string" ||
+      !attemptId ||
+      attemptId.length > 100 ||
+      !Number.isSafeInteger(startedAt) ||
+      startedAt > Date.now() ||
+      Date.now() - startedAt > 86_400_000 ||
+      !Array.isArray(questions) ||
+      questions.length > config.questions.length ||
+      !Number.isInteger(index) ||
+      !questions[index] ||
+      !Array.isArray(answers) ||
+      (answers.length !== index && answers.length !== index + 1) ||
+      (durationSeconds !== undefined &&
+        (answers.length !== questions.length ||
+          !Number.isInteger(durationSeconds) ||
+          durationSeconds < 0 ||
+          durationSeconds * 1000 > Date.now() - startedAt)) ||
+      new Set(questions.map((q) => q.id)).size !== questions.length
+    )
+      return;
+    for (const q of questions) {
+      const current = config.questions.find((item) => item.id === q.id);
+      if (
+        !current ||
+        current.lessonId !== q.lessonId ||
+        current.prompt !== q.prompt ||
+        !Array.isArray(q.choices) ||
+        q.choices.length !== current.choices.length ||
+        !current.choices.every((option) => q.choices.includes(option))
+      )
+        return;
+    }
+    if (answers.some((n, i) => !Number.isInteger(n) || questions[i].choices[n] === undefined))
+      return;
+    if (
+      choice !== undefined &&
+      (!Number.isInteger(choice) || questions[index].choices[choice] === undefined)
+    )
+      return;
+    return draft;
+  } catch {
+    // Ignore a damaged draft or blocked tab storage.
+    return;
+  }
+}
+
+async function checkAnswer(
+  moduleNumber: number,
+  question: Questions[number],
+  answer: string,
+): Promise<CheckedAnswer> {
+  const questionId = question.id;
+  const response = await fetch("/api/practice-tests/check", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ moduleNumber, questionId, answer }),
+  });
+  if (!response.ok) throw new Error("Answer check failed");
+  const { correct, correctAnswer, explanation, review } = await response.json();
+  if (
+    !question.choices.includes(correctAnswer) ||
+    correct !== (correctAnswer === answer) ||
+    typeof explanation !== "string"
+  )
+    throw new Error("Invalid practice feedback");
+  return { questionId, answer, correct, correctAnswer, explanation, review };
+}
 
 /**
  * Implements a three-phase practice test engine with lesson selection and scoring.
@@ -53,18 +139,29 @@ type Phase = "introduction" | "assessment" | "closing";
  * @param {PracticeTestEngineProps} props - Practice test engine configuration.
  * @returns {JSX.Element} A practice test with introduction, assessment, and closing phases.
  */
-export default function PracticeTestEngine({ moduleConfig, onComplete }: PracticeTestEngineProps) {
-  const [currentPhase, setCurrentPhase] = useState<Phase>("introduction");
+export default function PracticeTestEngine({
+  moduleConfig,
+  onComplete,
+  draftKey,
+}: PracticeTestEngineProps) {
+  const [draft] = useState(() => readDraft(draftKey, moduleConfig));
+  const [currentPhase, setCurrentPhase] = useState<Phase>(
+    draft ? (draft.answers.length ? "restoring" : "assessment") : "introduction",
+  );
   const [selectedLessonIds, setSelectedLessonIds] = useState<string[]>(
     moduleConfig.lessons.map((l) => l.lessonId),
   );
   const [questionCount, setQuestionCount] = useState<number>(
     Math.min(10, moduleConfig.questions.length),
   );
-  const [testQuestions, setTestQuestions] = useState<StudentPracticeTestConfig["questions"]>([]);
-  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [testQuestions, setTestQuestions] = useState<Questions>(draft?.questions ?? []);
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(draft?.index ?? 0);
   const [answers, setAnswers] = useState<CheckedAnswer[]>([]);
-  const [choice, setChoice] = useState<string>();
+  const [choice, setChoice] = useState<string | undefined>(
+    draft?.choice === undefined
+      ? undefined
+      : testQuestions[currentQuestionIndex].choices[draft.choice],
+  );
   const [checking, setChecking] = useState(false);
   const [checkFailed, setCheckFailed] = useState(false);
   const [retry, setRetry] = useState<"ready" | { answer: string } | null>(null);
@@ -102,13 +199,73 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
     setSelectedLessonIds([]);
   };
 
-  const attemptId = useRef("");
-  const startedAt = useRef(0);
+  const attemptId = useRef(draft?.attemptId ?? "");
+  const startedAt = useRef(draft?.startedAt ?? 0);
+  const durationSeconds = useRef(draft?.durationSeconds);
+  useEffect(() => {
+    if (!draft || currentPhase !== "restoring" || checkFailed) return;
+    // The check route returns feedback without recording an attempt.
+    let active = true;
+    Promise.all(
+      draft.answers.map((n, i) =>
+        checkAnswer(moduleConfig.moduleNumber, draft.questions[i], draft.questions[i].choices[n]),
+      ),
+    )
+      .then((checked) => {
+        if (!active) return;
+        setAnswers(checked);
+        setCurrentPhase("assessment");
+      })
+      .catch(() => {
+        if (active) setCheckFailed(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, [draft, currentPhase, checkFailed, moduleConfig.moduleNumber]);
+  const saveDraft = useCallback(() => {
+    if (!draftKey) return true;
+    const saved: Draft = {
+      attemptId: attemptId.current,
+      startedAt: startedAt.current,
+      durationSeconds: durationSeconds.current,
+      questions: testQuestions,
+      index: currentQuestionIndex,
+      answers: answers.map(({ answer }, i) => testQuestions[i].choices.indexOf(answer)),
+      choice: choice === undefined || feedback ? undefined : current.choices.indexOf(choice),
+    };
+    try {
+      sessionStorage.setItem(draftKey, JSON.stringify(saved));
+      return true;
+    } catch {
+      return false;
+    }
+  }, [draftKey, testQuestions, currentQuestionIndex, current, answers, choice, feedback]);
+  useEffect(() => {
+    if (currentPhase !== "assessment" || saveDraft()) return;
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [currentPhase, saveDraft]);
+  if (currentPhase === "restoring") {
+    return checkFailed ? (
+      <div role="alert">
+        We could not check your saved answers.{" "}
+        <Button onClick={() => setCheckFailed(false)}>Try again</Button>
+        <Button variant="secondary" onClick={() => setCurrentPhase("introduction")}>
+          Start over
+        </Button>
+      </div>
+    ) : (
+      <p role="status">Checking your saved answers…</p>
+    );
+  }
   const filteredQuestions = filterQuestionsByLessonIds(moduleConfig.questions, selectedLessonIds);
   const availableQuestions = filteredQuestions.length;
-  const handleStartTest = (event: React.MouseEvent<HTMLButtonElement>) => {
+  const handleStartTest = () => {
     attemptId.current = crypto.randomUUID();
-    startedAt.current = event.timeStamp;
+    startedAt.current = Date.now();
+    durationSeconds.current = undefined;
     hasCalledOnCompleteRef.current = false;
     const sample = drawRandomQuestions(filteredQuestions, questionCount);
     setTestQuestions(
@@ -129,23 +286,10 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
     if (!current || feedback || checking) return;
     setChecking(true);
     setCheckFailed(false);
-    const submitted = { questionId: current.id, answer };
     try {
-      const response = await fetch("/api/practice-tests/check", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ moduleNumber: moduleConfig.moduleNumber, ...submitted }),
-      });
-      if (!response.ok) throw new Error("Answer check failed");
-      const { correct, correctAnswer, explanation, review } = await response.json();
-      if (
-        !current.choices.includes(correctAnswer) ||
-        correct !== (correctAnswer === answer) ||
-        typeof explanation !== "string"
-      )
-        throw new Error("Invalid practice feedback");
+      const checked = await checkAnswer(moduleConfig.moduleNumber, current, answer);
       setChoice(undefined);
-      setAnswers([...answers, { ...submitted, correct, correctAnswer, explanation, review }]);
+      setAnswers([...answers, checked]);
     } catch {
       setCheckFailed(true);
     } finally {
@@ -153,7 +297,7 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
     }
   };
 
-  const handleContinueQuestion = (event: React.MouseEvent<HTMLButtonElement>) => {
+  const handleContinueQuestion = () => {
     if (!feedback) return;
     setRetry(null);
     if (currentQuestionIndex < testQuestions.length - 1) {
@@ -162,10 +306,16 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
       setCurrentPhase("closing");
       if (onComplete && !hasCalledOnCompleteRef.current) {
         hasCalledOnCompleteRef.current = true;
+        // Keep the first finish time when a failed save needs a retry after a reload.
+        durationSeconds.current ??= Math.min(
+          86400,
+          Math.max(0, Math.floor((Date.now() - startedAt.current) / 1000)),
+        );
+        saveDraft();
         onComplete({
           attemptId: attemptId.current,
           answers: answers.map(({ questionId, answer }) => ({ questionId, answer })),
-          durationSeconds: Math.floor((event.timeStamp - startedAt.current) / 1000),
+          durationSeconds: durationSeconds.current,
           moduleNumber: moduleConfig.moduleNumber,
           lessonsTested: perLessonBreakdown.map(({ lessonId }) => lessonId),
           questionCount: testQuestions.length,
