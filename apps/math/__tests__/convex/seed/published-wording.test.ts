@@ -1,5 +1,10 @@
 import { expect, it } from "vitest";
-import { currentPractice, currentText } from "@/convex/seed/discourseCorrections";
+import {
+  currentPractice,
+  currentSolver,
+  currentText,
+  withMath,
+} from "@/convex/seed/discourseCorrections";
 import { AUTHORED_LESSON_EXAMPLES } from "@/lib/activities/server-grading";
 import { studentMarkdown } from "@/lib/curriculum/student-language";
 
@@ -88,4 +93,29 @@ it.each(lessons)("closes each math span in the Lesson %s examples", (_key, examp
             span.replace(/\\(?:text|mathrm|operatorname|begin|end)\{[^}]*\}/g, ""),
           ).not.toMatch(/(?<!\\)\b[a-z]{3,} [a-z]{2,} [a-z]{2,}/);
     }
+});
+
+it("corrects the product in Lesson 7.1, Example 3", () => {
+  const step = (expression: string, explanation: string) => ({
+    steps: [{ expression, explanation }],
+  });
+  expect(
+    currentSolver(step("36x^3y / (72x y^3)", "(36/72 = 1/2, x^3/x = x^2, y/y^3 = 1/y^2)")),
+  ).toEqual(step("36x^3y / (72x y^4)", "(36/72 = 1/2, x^3/x = x^2, y/y^4 = 1/y^3)"));
+});
+
+it.each([
+  [
+    "`E = z * sqrt((p-hat * q-hat) / n)`",
+    "$E = z \\cdot  \\sqrt{(\\hat{p} \\cdot  \\hat{q}) / n}$",
+  ],
+  ["`Tan^-1(sqrt(3))`", "$\\operatorname{Tan}^{-1}(\\sqrt{3})$"],
+  ["`sin theta = y/r`", "$\\sin  \\theta  = y/r$"],
+  [
+    "Press `LOG`. Use `x^2` and\n```\n3 | 1 2\n```",
+    "Press `LOG`. Use $x^2$ and\n```\n3 | 1 2\n```",
+  ],
+])("shows the plain notation %s as math", (plain, math) => {
+  expect(withMath(plain)).toBe(math);
+  expect(withMath(math)).toBe(math);
 });

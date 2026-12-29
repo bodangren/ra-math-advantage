@@ -171,7 +171,7 @@ export const seedLesson5_4 = internalMutation({
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 2 — Graph Geometric Sequences\n\nFind and graph the first six terms of:\n\n$$-1, -2, -4, ...$$\n\n### Step 1: Find the common ratio\n\n$$(-2)/(-1) = 2$$\n\n### Step 2: Find the next terms\n\nContinue multiplying by $2$:\n\n$$-8, -16, -32$$\n\n### Step 3: Graph the sequence\n\n- domain: $\{1, 2, 3, 4, 5, 6\\}$\n- range: $\\{-1, -2, -4, -8, -16, -32\\}$",
+                "## Example 2 — Graph Geometric Sequences\n\nFind and graph the first six terms of:\n\n$$-1, -2, -4, ...$$\n\n### Step 1: Find the common ratio\n\n$$(-2)/(-1) = 2$$\n\n### Step 2: Find the next terms\n\nContinue multiplying by $2$:\n\n$$-8, -16, -32$$\n\n### Step 3: Graph the sequence\n\n- domain: $\\{1, 2, 3, 4, 5, 6\\}$\n- range: $\\{-1, -2, -4, -8, -16, -32\\}$",
             },
           },
           {
@@ -457,7 +457,7 @@ export const seedLesson5_4 = internalMutation({
                   },
                   {
                     expression: "21.3125 = 2*(a_1 - a_1/32)",
-                    explanation: "Multiply both sides by 2",
+                    explanation: "Dividing by 1/2 is the same as multiplying by 2",
                   },
                   { expression: "a_1 = 11", explanation: "Solve for a_1" },
                 ],

@@ -403,7 +403,7 @@ export const lessons = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 3 — Real-World Application: Toll Roads\n\nApply properties of equality to interpret a real-world toll table.\n\n\n### Step 1: Read the Table\n\nUse these tolls. The toll is the same in both directions.\n\n| Exits | Toll (dollars) |\n| --- | ---: |\n| 8 and 15 | 2.40 |\n| 15 and 20 | 1.35 |\n| 8 and 20 | 3.75 |\n\n### Step 2: Apply the Symmetric Property\n\nDetermine the toll for a reverse trip and justify which property guarantees the amount is unchanged.\n\nFor example, the trip from Exit 8 to Exit 15 costs 2.40 dollars. The return from Exit 15 to Exit 8 also costs 2.40 dollars by the **Symmetric Property of Equality**.",
+                "## Example 3 — Real-World Application: Toll Roads\n\nApply properties of equality to interpret a real-world toll table.\n\n\n### Step 1: Read the Table\n\nUse these tolls. The toll is the same in both directions.\n\n| Exits | Toll (dollars) |\n| --- | ---: |\n| 8 and 15 | 2.40 |\n| 15 and 20 | 1.35 |\n| 8 and 20 | 3.75 |\n\n### Step 2: Apply the Symmetric Property\n\nFind the toll for a reverse trip. Then use the property to write the equality in the other order.\n\nFor example, the trip from Exit 8 to Exit 15 costs 2.40 dollars. The return from Exit 15 to Exit 8 also costs 2.40 dollars because the toll is the same in both directions. The **Symmetric Property of Equality** lets you write this equality in either order: if toll 8 to 15 = toll 15 to 8, then toll 15 to 8 = toll 8 to 15.",
             },
           },
         ],
@@ -766,7 +766,7 @@ export const lessons = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Learn: Using Ratios as Metrics\n\nA metric is a ratio used to evaluate a situation. To apply a metric, set up the ratio, compare it to a given threshold, and solve for the unknown quantity.\n\n### Key Concept: Ratios as Metrics\n\n* A metric has the form $\\frac{\\text{part}}{\\text{whole}}$.\n* To test whether a quantity meets a standard, set up an inequality using the metric and the threshold value.\n* Solve the inequality for the unknown value.",
+                "## Learn: Using Ratios as Metrics\n\nA metric is a ratio used to evaluate a situation. To apply a metric, set up the ratio, compare it to a given threshold, and solve for the unknown quantity.\n\n### Key Concept: Ratios as Metrics\n\n* Many metrics have the form $\\frac{\\text{part}}{\\text{whole}}$. Other metrics compare a quantity with a benchmark.\n* To test whether a quantity meets a standard, set up an inequality using the metric and the threshold value.\n* Solve the inequality for the unknown value.",
             },
           },
         ],

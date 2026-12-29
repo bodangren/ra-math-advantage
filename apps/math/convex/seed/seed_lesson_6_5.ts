@@ -95,7 +95,7 @@ export const seedLesson6_5 = internalMutation({
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Key Terms\n\n- **Continuous exponential growth**: Growth modeled by `f(x) = ae^(kt)` where `k > 0`.\n- **Continuous exponential decay**: Decay modeled by `f(x) = ae^(-kt)` where `k > 0`.\n- **Continuously compounded interest**: Interest modeled by `A = Pe^(rt)`.\n- **Half-life**: The time required for a quantity to decrease to half its initial value.\n- **Decay constant**: The positive constant `k` in the exponential decay model.\n- **Radiocarbon dating**: A method of determining the age of objects containing carbon-14.",
+                "## Key Terms\n\n- **Continuous exponential growth**: Growth modeled by `f(t) = ae^(kt)` where `k > 0`.\n- **Continuous exponential decay**: Decay modeled by `f(t) = ae^(-kt)` where `k > 0`.\n- **Continuously compounded interest**: Interest modeled by `A = Pe^(rt)`.\n- **Half-life**: The time required for a quantity to decrease to half its initial value.\n- **Decay constant**: The positive constant `k` in the exponential decay model.\n- **Radiocarbon dating**: A method of determining the age of objects containing carbon-14.",
             },
           },
         ],
@@ -111,7 +111,7 @@ export const seedLesson6_5 = internalMutation({
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Continuous Exponential Growth\n\nExponential functions with base `e` are frequently used to represent situations involving continuous growth.\n\n### Key Concept: Continuous Exponential Growth\n\nExponential growth can be modeled by:\n\n`f(x) = ae^(kt)`\n\nwhere:\n\n* `a` is the initial value\n* `t` is time in years\n* `k` is the constant rate of continuous growth\n\nThis is the same form as the continuously compounded interest formula:\n\n`A = Pe^(rt)`\n\n### Think About It\n\nWrite an exponential growth equation to represent a population that grows at a rate of `6%` per year and has an initial population of `250`.",
+                "## Continuous Exponential Growth\n\nExponential functions with base `e` are frequently used to represent situations involving continuous growth.\n\n### Key Concept: Continuous Exponential Growth\n\nExponential growth can be modeled by:\n\n`f(t) = ae^(kt)`\n\nwhere:\n\n* `a` is the initial value\n* `t` is time in years\n* `k` is the constant rate of continuous growth\n\nThis is the same form as the continuously compounded interest formula:\n\n`A = Pe^(rt)`\n\n### Think About It\n\nWrite an exponential growth equation to represent a population that grows at a rate of `6%` per year and has an initial population of `250`.",
             },
           },
         ],
@@ -174,7 +174,7 @@ export const seedLesson6_5 = internalMutation({
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Continuous Exponential Decay\n\nExponential functions with base `e` are also used to represent continuous decay.\n\n### Key Concept: Continuous Exponential Decay\n\nExponential decay can be modeled by:\n\n`f(x) = ae^(-kt)`\n\nwhere:\n\n* `a` is the initial value\n* `t` is time\n* `k` is a positive constant representing the rate of continuous decay\n\n### Watch Out\n\nTime units must match the rate. If the half-life is measured in days, then the decay constant is per day, not per year.\n\n### Think About It\n\nGiven time in months and a rate per year, how would you find the value of `t` to substitute into the continuous exponential decay function?",
+                "## Continuous Exponential Decay\n\nExponential functions with base `e` are also used to represent continuous decay.\n\n### Key Concept: Continuous Exponential Decay\n\nExponential decay can be modeled by:\n\n`f(t) = ae^(-kt)`\n\nwhere:\n\n* `a` is the initial value\n* `t` is time\n* `k` is a positive constant representing the rate of continuous decay\n\n### Watch Out\n\nTime units must match the rate. If the half-life is measured in days, then the decay constant is per day, not per year.\n\n### Think About It\n\nGiven time in months and a rate per year, how would you find the value of `t` to substitute into the continuous exponential decay function?",
             },
           },
         ],

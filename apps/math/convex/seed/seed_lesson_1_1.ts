@@ -183,8 +183,8 @@ export const IM3_PHASE_FIVE_WORKED_PROPS = Object.freeze({
     },
     {
       id: "phase-5-point-distance",
-      description: "Compare distances from the vertex.",
-      expression: "Points are twice as far from vertex",
+      description: "Compare distances from the x-axis.",
+      expression: "Each point is twice as far from the x-axis",
       explanation: "f(1) = 1, g(1) = 2",
     },
     {
@@ -270,7 +270,7 @@ export const IM3_PHASE_EIGHT_WORKED_PROPS = Object.freeze({
     {
       id: "phase-8-interpret-rate",
       description: "Interpret the result.",
-      expression: "The function increases by 7 units per unit increase in x",
+      expression: "The function increases by an average of 7 units per unit increase in x",
       explanation: "Interpret the result",
     },
   ],
@@ -301,7 +301,7 @@ export const IM3_PHASE_NINE_WORKED_PROPS = Object.freeze({
     {
       id: "phase-9-interpret-result",
       description: "Interpret the average rate.",
-      expression: "The function increases by 7 units for each unit of x",
+      expression: "The function increases by an average of 7 units for each unit of x",
       explanation: "Interpretation",
     },
   ],

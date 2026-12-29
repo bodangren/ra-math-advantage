@@ -178,7 +178,7 @@ export const seedLesson3_2 = internalMutation({
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 2 — Factor by Grouping\n\nFactor:\n\n$$14ax^2 - 16by + 20cy + 28bx^2 - 35cx^2 - 8ay$$\n\nGroup terms:\n\n$$(14ax^2 + 28bx^2 - 35cx^2) + (-8ay - 16by + 20cy)$$\n\nFactor each group:\n\n$$= 7x^2(2a + 4b - 5c) - 4y(2a + 4b - 5c)$$\n\nFactor the common binomial:\n\n$$= (7x^2 - 4y)(2a + 4b - 5c)$$",
+                "## Example 2 — Factor by Grouping\n\nFactor:\n\n$$14ax^2 - 16by + 20cy + 28bx^2 - 35cx^2 - 8ay$$\n\nGroup terms:\n\n$$(14ax^2 + 28bx^2 - 35cx^2) + (-8ay - 16by + 20cy)$$\n\nFactor each group:\n\n$$= 7x^2(2a + 4b - 5c) - 4y(2a + 4b - 5c)$$\n\nFactor the common trinomial:\n\n$$= (7x^2 - 4y)(2a + 4b - 5c)$$",
             },
           },
           {
@@ -197,7 +197,7 @@ export const seedLesson3_2 = internalMutation({
                   { expression: "Factor 7x² from first group", explanation: "7x²(2a + 4b - 5c)" },
                   { expression: "Factor -4y from second group", explanation: "-4y(2a + 4b - 5c)" },
                   {
-                    expression: "Factor common binomial (2a + 4b - 5c)",
+                    expression: "Factor common trinomial (2a + 4b - 5c)",
                     explanation: "Group the factored terms",
                   },
                   { expression: "(7x² - 4y)(2a + 4b - 5c)", explanation: "Final factored form" },

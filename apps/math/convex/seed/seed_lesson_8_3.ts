@@ -100,7 +100,7 @@ export const seedLesson8_3 = internalMutation({
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Key Terms\n\n- **descriptive statistics**: measures of center and spread used to describe data\n- **distribution**: a graph or table showing the frequency of possible data values\n- **symmetric distribution**: a distribution where the mean and median are approximately equal\n- **outlier**: a data value that is much greater or less than most other values\n- **variance**: the average of the squared differences from the mean\n- **standard deviation**: the square root of the variance, measuring spread",
+                "## Key Terms\n\n- **descriptive statistics**: measures of center and spread used to describe data\n- **distribution**: a graph or table showing the frequency of possible data values\n- **symmetric distribution**: a distribution whose left and right sides are approximately mirror images. Its mean and median are approximately equal\n- **outlier**: a data value that is much greater or less than most other values\n- **variance**: the average of the squared differences from the mean\n- **standard deviation**: the square root of the variance, measuring spread",
             },
           },
         ],

@@ -285,7 +285,7 @@ export const seedLesson4_2 = internalMutation({
                   {
                     expression: "Converts Celsius to Fahrenheit",
                     explanation:
-                      "If T(x) is Fahrenheit from Celsius, T^{-1}(x) is Celsius from Fahrenheit",
+                      "T(x) gives Celsius from Fahrenheit, so T^{-1}(x) gives Fahrenheit from Celsius",
                   },
                 ],
               },

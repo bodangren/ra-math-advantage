@@ -242,7 +242,9 @@ export async function IntegratedLesson({
             className="border-t border-border py-5"
             id={`section-${phase.phaseNumber}`}
           >
-            <h2 className="font-display text-xl font-semibold">{phase.title}</h2>
+            <h2 className="font-display text-xl font-semibold">
+              {phase.title.replaceAll("^2", "²").replaceAll("theta", "θ")}
+            </h2>
             <LessonGlossary
               course={courseKey}
               topic={unit + "." + number}

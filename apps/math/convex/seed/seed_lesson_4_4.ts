@@ -269,7 +269,7 @@ export const seedLesson4_4 = internalMutation({
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 4 — Graph a Square Root Inequality\n\nGraph $y < \\sqrt{2x + 5}$.\n\n### Step 1: Graph the related function\n\nGraph the boundary $y = \\sqrt{2x + 5}$. Use a dashed line because the inequality is $<$.\n\n### Step 2: Shade\n\n- domain: $\\{x \\mid x > -2.5\\}$\n- shade below the boundary and within the domain\n- choose a test point within the shaded region to verify",
+                "## Example 4 — Graph a Square Root Inequality\n\nGraph $y < \\sqrt{2x + 5}$.\n\n### Step 1: Graph the related function\n\nGraph the boundary $y = \\sqrt{2x + 5}$. Use a dashed line because the inequality is $<$.\n\n### Step 2: Shade\n\n- domain: $\\{x \\mid x \\geq -2.5\\}$\n- shade below the boundary and within the domain\n- choose a test point within the shaded region to verify",
             },
           },
           {
@@ -289,7 +289,7 @@ export const seedLesson4_4 = internalMutation({
                     expression: "Use dashed line",
                     explanation: "Strict inequality (<) means boundary is not included",
                   },
-                  { expression: "Domain: x > -2.5", explanation: "2x + 5 > 0 gives x > -2.5" },
+                  { expression: "Domain: x >= -2.5", explanation: "2x + 5 >= 0 gives x >= -2.5" },
                   {
                     expression: "Shade below boundary",
                     explanation: "y is less than the square root value",

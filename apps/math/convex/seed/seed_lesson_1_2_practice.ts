@@ -3,6 +3,7 @@ import {
   currentPractice,
   currentSolver,
   currentText,
+  withMath,
   priorRationalExponents43,
   rationalExponents43,
   radicalQuiz,
@@ -1346,7 +1347,7 @@ async function seedLessonPracticeV2(
         if (markdown !== content.markdown) content = { markdown };
       }
       if (
-        lessonKey === "1.5" &&
+        ["1.1", "1.5", "7.1"].includes(lessonKey) &&
         "activityId" in content &&
         content.componentKey === "step-by-step-solver"
       ) {
@@ -1369,6 +1370,10 @@ async function seedLessonPracticeV2(
         ) {
           content = { markdown: reciprocals95 };
         }
+      }
+      if (section.sectionType === "text" && "markdown" in content) {
+        const markdown = withMath(content.markdown);
+        if (markdown !== content.markdown) content = { markdown };
       }
       if (
         (lessonKey === "4.6" || lessonKey === "5.2") &&

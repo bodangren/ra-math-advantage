@@ -167,7 +167,7 @@ export const seedLesson2_5 = internalMutation({
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 2: Use the Binomial Theorem\n\nA baseball team wins 6 games, winning 3 and losing 3. If equally likely to win or lose, find the probability of exactly 3 wins by expanding $(w + l)^6$.\n\n$(w + l)^6 = 6C0 w^6 + 6C1 w^5l + 6C2 w^4l^2 + 6C3 w^3l^3 + 6C4 w^2l^4 + 6C5 wl^5 + 6C6 l^6$\n\n$= w^6 + 6w^5l + 15w^4l^2 + 20w^3l^3 + 15w^2l^4 + 6wl^5 + l^6$\n\nThe term $20w^3l^3$ represents exactly 3 wins.\n\nTotal combinations: $1 + 6 + 15 + 20 + 15 + 6 + 1 = 64$\n\nProbability of 3 wins: $20/64 = 5/16 \\approx 31.25\\%$",
+                "## Example 2: Use the Binomial Theorem\n\nA baseball team plays 6 games, winning 3 and losing 3. If equally likely to win or lose, find the probability of exactly 3 wins by expanding $(w + l)^6$.\n\n$(w + l)^6 = 6C0 w^6 + 6C1 w^5l + 6C2 w^4l^2 + 6C3 w^3l^3 + 6C4 w^2l^4 + 6C5 wl^5 + 6C6 l^6$\n\n$= w^6 + 6w^5l + 15w^4l^2 + 20w^3l^3 + 15w^2l^4 + 6wl^5 + l^6$\n\nThe term $20w^3l^3$ represents exactly 3 wins.\n\nTotal combinations: $1 + 6 + 15 + 20 + 15 + 6 + 1 = 64$\n\nProbability of 3 wins: $20/64 = 5/16 \\approx 31.25\\%$",
             },
           },
           {

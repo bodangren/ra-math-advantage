@@ -734,7 +734,7 @@ export const lessons = [
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Learn: Finding Inverses of Functions Algebraically\n\nTo find the inverse of a function $f(x)$:\n\n1. Replace $f(x)$ with $y$.\n2. Switch $x$ and $y$.\n3. Solve for $y$.\n4. Replace $y$ with $f^{-1}(x)$.\n\n### Key Concept: Inverse of a Linear Function\n\n* The inverse of a linear function is also a linear function.\n* The graph of $f^{-1}(x)$ is the reflection of the graph of $f(x)$ across the line $y = x$.\n* The slopes of inverse linear functions are reciprocals of each other.\n* The $x$-intercept of $f(x)$ becomes the $y$-intercept of $f^{-1}(x)$, and vice versa.",
+                "## Learn: Finding Inverses of Functions Algebraically\n\nTo find the inverse of a function $f(x)$:\n\n1. Replace $f(x)$ with $y$.\n2. Switch $x$ and $y$.\n3. Solve for $y$.\n4. Replace $y$ with $f^{-1}(x)$.\n\n### Key Concept: Inverse of a Linear Function\n\n* The inverse of a linear function with a nonzero slope is also a linear function.\n* The graph of $f^{-1}(x)$ is the reflection of the graph of $f(x)$ across the line $y = x$.\n* If the slope is not zero, the slopes of a linear function and its inverse are reciprocals of each other.\n* The $x$-intercept of $f(x)$ becomes the $y$-intercept of $f^{-1}(x)$, and vice versa.",
             },
           },
         ],

@@ -388,8 +388,8 @@ export const seedLesson8_4 = internalMutation({
                   {
                     question: "A z-value of 1.316 means the value is...",
                     options: [
-                      "1.316 below the mean",
-                      "1.316 above the mean",
+                      "1.316 standard deviations below the mean",
+                      "1.316 standard deviations above the mean",
                       "Equal to the mean",
                       "Too far from the mean to calculate",
                     ],

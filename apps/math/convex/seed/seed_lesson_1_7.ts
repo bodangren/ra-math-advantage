@@ -230,7 +230,7 @@ export const seedLesson7 = internalMutation({
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 4: Real-World — Height Above a Threshold\n\nA football is kicked into the air. Its height $h$ (in feet) after $t$ seconds is:\n\n$$h(t) = -16t^2 + 64t$$\n\nThe height of the goal post crossbar is 10 feet. During which time intervals is the ball **above** the crossbar?\n\n**Step 1**: Set up the inequality\n$$-16t^2 + 64t > 10$$\n\n**Step 2**: Solve the related equation\n$$-16t^2 + 64t - 10 = 0$$\n\nUsing the quadratic formula:\n$$t \\approx 0.17 \\text{ or } t \\approx 3.83$$\n\n**Step 3**: Since the parabola opens downward ($a = -16 < 0$), the ball is above 10 feet between the two roots.\n\n**Solution**: $0.17 < t < 3.83$ seconds",
+                "## Example 4: Real-World — Height Above a Threshold\n\nA football is kicked into the air. Its height $h$ (in feet) after $t$ seconds is:\n\n$$h(t) = -16t^2 + 64t$$\n\nThe height of the goal post crossbar is 10 feet. During which time intervals is the ball **above** the crossbar?\n\n**Step 1**: Set up the inequality\n$$-16t^2 + 64t > 10$$\n\n**Step 2**: Solve the related equation\n$$-16t^2 + 64t - 10 = 0$$\n\nUsing the quadratic formula:\n$$t \\approx 0.16 \\text{ or } t \\approx 3.84$$\n\n**Step 3**: Since the parabola opens downward ($a = -16 < 0$), the ball is above 10 feet between the two roots.\n\n**Solution**: $0.16 < t < 3.84$ seconds",
             },
           },
           {
@@ -243,8 +243,8 @@ export const seedLesson7 = internalMutation({
                 equation: "-16t^2 + 64t > 10",
                 steps: [
                   { expression: "-16t^2 + 64t - 10 = 0", explanation: "Related equation" },
-                  { expression: "t ≈ 0.17 or t ≈ 3.83", explanation: "Solve for t" },
-                  { expression: "0.17 < t < 3.83", explanation: "Between roots (a < 0)" },
+                  { expression: "t ≈ 0.16 or t ≈ 3.84", explanation: "Solve for t" },
+                  { expression: "0.16 < t < 3.84", explanation: "Between roots (a < 0)" },
                 ],
               },
             },

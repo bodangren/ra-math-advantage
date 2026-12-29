@@ -1720,7 +1720,7 @@
     "title": "Exponential Functions",
     "paper": {
       "prompt": "At x = 0, 1, 2, 3 the values of model A are 48, 24, 12, 6. The values of model B are 48, 40, 32, 24. One model is linear. The other is exponential. Identify each model and write its rule. Give the domain, range and horizontal asymptote of the exponential model for real inputs.",
-      "solution": "Model A has a constant ratio of 0.5. Its rule is A(x) = 48(0.5)^x. It starts at 48 when x = 0. It decays toward zero and stays positive. Its domain is all real numbers. Its range is y > 0 and its horizontal asymptote is y = 0. Model B has a constant difference of −8, so B(x) = 48 − 8x.",
+      "solution": "Model A has a constant ratio of 0.5. Its rule is A(x) = 48(0.5)ˣ. It starts at 48 when x = 0. It decays toward zero and stays positive. Its domain is all real numbers. Its range is y > 0 and its horizontal asymptote is y = 0. Model B has a constant difference of −8, so B(x) = 48 − 8x.",
       "criteria": "Check for ratios in A and differences in B. If the range includes zero, ask whether a positive number times a power of 0.5 can equal zero."
     },
     "checkpoint": {
@@ -1759,14 +1759,14 @@
   "module-8-lesson-2": {
     "title": "Transformations of Exponential Functions",
     "paper": {
-      "prompt": "Let f(x) = 2^x. A graph has the form g(x) = a f(x − 1) + k. Its horizontal asymptote is y = 4. It passes through (1, 1). Find a and k. Describe the transformations. Sketch g and label a second point.",
-      "solution": "The asymptote gives k = 4. At x = 1, f(0) = 1, so a + 4 = 1 and a = −3. The rule is g(x) = −3 × 2^(x − 1) + 4. Shift right 1, reflect across the x-axis, stretch vertically by 3 and shift up 4. The curve approaches y = 4 from below on the left. It falls through (1, 1) and (2, −2).",
+      "prompt": "Let f(x) = 2ˣ. A graph has the form g(x) = a f(x − 1) + k. Its horizontal asymptote is y = 4. It passes through (1, 1). Find a and k. Describe the transformations. Sketch g and label a second point.",
+      "solution": "The asymptote gives k = 4. At x = 1, f(0) = 1, so a + 4 = 1 and a = −3. The rule is g(x) = −3 × 2ˣ⁻¹ + 4. Shift right 1, reflect across the x-axis, stretch vertically by 3 and shift up 4. The curve approaches y = 4 from below on the left. It falls through (1, 1) and (2, −2).",
       "criteria": "Check the reflection, shift directions and the labeled asymptote. If the graph rises, ask the student to compare g(1) and g(2)."
     },
     "checkpoint": {
-      "prompt": "Let f(x) = 3^x. Shift its graph right 2 units and up 5 units to get g. What is g(4)?",
+      "prompt": "Let f(x) = 3ˣ. Shift its graph right 2 units and up 5 units to get g. What is g(4)?",
       "answer": 14,
-      "explanation": "The new rule is g(x) = 3^(x − 2) + 5. At x = 4 the value is 3² + 5 = 14."
+      "explanation": "The new rule is g(x) = 3ˣ⁻² + 5. At x = 4 the value is 3² + 5 = 14."
     },
     "review": {
       "title": "Find the input before the shift",
@@ -1780,16 +1780,16 @@
         "explanation": "Move 4 units left from 10 to get 10 − 4 = 6."
       },
       "retry": {
-        "prompt": "Let f(x) = 2^x. Shift its graph left 2 units and down 3 units to get h. What is h(1)?",
+        "prompt": "Let f(x) = 2ˣ. Shift its graph left 2 units and down 3 units to get h. What is h(1)?",
         "answer": 5,
         "hint": "Find the input of f that moves to x = 1. Apply the vertical shift last.",
-        "explanation": "The rule is h(x) = 2^(x + 2) − 3. Thus h(1) = 2³ − 3 = 5."
+        "explanation": "The rule is h(x) = 2ˣ⁺² − 3. Thus h(1) = 2³ − 3 = 5."
       },
       "specific": {
         "wrong": 734,
         "title": "Undo a horizontal shift",
         "teacher": "Using 4 + 2 in the exponent gives 3⁶ + 5 = 734. Ask which original input moves to 4 after a shift to the right.",
-        "prompt": "Shift the graph of y = 2^x right 4 units. What is the new output at x = 9?",
+        "prompt": "Shift the graph of y = 2ˣ right 4 units. What is the new output at x = 9?",
         "answer": 32,
         "hint": "Find the original input that becomes 9 after the shift.",
         "explanation": "The original input was 9 − 4 = 5. The output is 2⁵ = 32."
@@ -1800,11 +1800,11 @@
     "title": "Writing Exponential Functions",
     "paper": {
       "prompt": "1. A camera has a resale value of 640 dollars after 1 year and 360 dollars after 3 years. Assume a constant positive yearly factor. Write the exponential model for its value t years after purchase. Find the yearly percent decrease and the value after 4 years.\n\n2. On days 0, 2 and 4, tank A holds 200, 180 and 162 liters. Tank B holds 200, 180 and 160 liters. For each tank, decide whether it loses a fixed amount or a fixed percent every two days. Give the loss and justify your choice.",
-      "solution": "Two years give a factor of 360 ÷ 640 = 0.5625. The positive square root gives the yearly factor 0.75. The decrease is 25% per year. Starting from year 1 gives V(t) = 640(0.75)^(t − 1). Then V(4) = 360 × 0.75 = 270 dollars. Tank A loses 20 then 18 liters. Its loss is 20/200 = 18/180 = 10% every two days. Tank B loses 20 liters every two days. Its loss changes from 20/200 = 10% to 20/180 ≈ 11.1%.",
+      "solution": "Two years give a factor of 360 ÷ 640 = 0.5625. The positive square root gives the yearly factor 0.75. The decrease is 25% per year. Starting from year 1 gives V(t) = 640(0.75)ᵗ⁻¹. Then V(4) = 360 × 0.75 = 270 dollars. Tank A loses 20 then 18 liters. Its loss is 20/200 = 18/180 = 10% every two days. Tank B loses 20 liters every two days. Its loss changes from 20/200 = 10% to 20/180 ≈ 11.1%.",
       "criteria": "Accept an equivalent rule that fits both years. If the student uses 0.5625 as the yearly factor, ask how many years separate the observations. Check both two-day intervals for each tank. Require the percent loss for A and the loss in liters for B."
     },
     "checkpoint": {
-      "prompt": "The graph of f(x) = a × b^x contains (1, 10) and (3, 40). The base b is positive. Find f(0).",
+      "prompt": "The graph of f(x) = a × bˣ contains (1, 10) and (3, 40). The base b is positive. Find f(0).",
       "answer": 5,
       "explanation": "Across two steps, b² = 40 ÷ 10 = 4. Thus b = 2. Move back one step from x = 1 to get f(0) = 10 ÷ 2 = 5."
     },
@@ -1819,7 +1819,7 @@
         "explanation": "The factor is 7 because 7 × 7 = 49."
       },
       "retry": {
-        "prompt": "The graph of g(x) = a × b^x contains (1, 36) and (3, 9). The base b is positive. Find g(0).",
+        "prompt": "The graph of g(x) = a × bˣ contains (1, 36) and (3, 9). The base b is positive. Find g(0).",
         "answer": 72,
         "hint": "Find the ratio over both steps. Use its positive square root to move back one step.",
         "explanation": "Here b² = 9 ÷ 36 = 0.25, so b = 0.5. Thus g(0) = 36 ÷ 0.5 = 72."
@@ -1841,7 +1841,7 @@
     "title": "Transforming Exponential Expressions",
     "paper": {
       "prompt": "Plan A pays 8% nominal annual interest compounded quarterly. Plan B pays 8.1% annual interest compounded once a year. Start each with 1000 units. Assume no other deposits or withdrawals. Write models for t whole years. Compare the values after one year. Explain the difference.",
-      "solution": "Plan A gives 8% ÷ 4 = 2% per quarter. Use A(t) = 1000(1.02)^(4t) and B(t) = 1000(1.081)^t. After one year A gives 1082.43216 units and B gives 1081 units. Plan A grows more because later quarters earn interest on earlier gains.",
+      "solution": "Plan A gives 8% ÷ 4 = 2% per quarter. Use A(t) = 1000(1.02)⁴ᵗ and B(t) = 1000(1.081)ᵗ. After one year A gives 1082.43216 units and B gives 1081 units. Plan A grows more because later quarters earn interest on earlier gains.",
       "criteria": "Require four quarterly periods per year and a comparison over one year. If the student selects B, check whether the quarterly factors were added instead of multiplied."
     },
     "checkpoint": {
@@ -1884,7 +1884,7 @@
     "title": "Geometric Sequences",
     "paper": {
       "prompt": "The first three lengths in a geometric pattern are 250, 100 and 40 centimeters. Check the common ratio twice. Write a formula for the length of piece n, starting at n = 1. Find the fifth length. Explain the exponent.",
-      "solution": "The ratios 100 ÷ 250 and 40 ÷ 100 both equal 0.4. The length is L(n) = 250(0.4)^(n − 1) centimeters. Piece 1 has no reductions. Piece n has n − 1 reductions. Piece 5 has length 250(0.4)⁴ = 6.4 centimeters.",
+      "solution": "The ratios 100 ÷ 250 and 40 ÷ 100 both equal 0.4. The length is L(n) = 250(0.4)ⁿ⁻¹ centimeters. Piece 1 has no reductions. Piece n has n − 1 reductions. Piece 5 has length 250(0.4)⁴ = 6.4 centimeters.",
       "criteria": "Require both ratios and the correct index. If the formula uses exponent n, ask the student to check the length at n = 1."
     },
     "checkpoint": {
@@ -1922,7 +1922,7 @@
   "module-8-lesson-6": {
     "title": "Recursive Formulas",
     "paper": {
-      "prompt": "An arithmetic sequence starts at 7 and adds 4 each step. A geometric sequence has the rule b(n) = 3 × 2^(n − 1). Write a recursive rule for each sequence, including the first term. Write an explicit rule for the arithmetic sequence. Compare the fourth terms.",
+      "prompt": "An arithmetic sequence starts at 7 and adds 4 each step. A geometric sequence has the rule b(n) = 3 × 2ⁿ⁻¹. Write a recursive rule for each sequence, including the first term. Write an explicit rule for the arithmetic sequence. Compare the fourth terms.",
       "solution": "For the arithmetic sequence, a(1) = 7 and a(n) = a(n − 1) + 4 for n ≥ 2. Thus a(n) = 7 + 4(n − 1). For the geometric sequence, b(1) = 3 and b(n) = 2b(n − 1) for n ≥ 2. The fourth terms are a(4) = 19 and b(4) = 24. The geometric term is 5 greater.",
       "criteria": "Check that each rule has a starting term and uses the previous term. If the student adds 2 in the geometric rule, compare b(1) and b(2)."
     },

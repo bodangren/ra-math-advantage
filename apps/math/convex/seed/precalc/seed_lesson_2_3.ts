@@ -146,7 +146,7 @@ export const seedLesson2_3 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Write limit statements for $m(x) = (3/6)^{-2x}$.\n\n**Problem 2:** Write limit statements for $n(x) = (7/4)^{-x} \\cdot \\pi$.\n\n**Problem 3:** Which of the following is an exponential decay function?\n\n(A) $k(x) = (4/3)^{2x}$ \\quad (B) $k(x) = 4^{-2x+3}$ \\quad (C) $k(x) = (1/2)^{4x-3}$ \\quad (D) Both B and C\n\n**Problem 4:** Sketch the graph of an exponential function where $\\lim_{x \\to \\infty} f(x) = -\\infty$ and $\\lim_{x \\to -\\infty} f(x) = 0$. Write a possible equation.",
+                "**Problem 1:** Write limit statements for $m(x) = (3/6)^{-2x}$.\n\n**Problem 2:** Write limit statements for $n(x) = (7/4)^{-x} \\cdot \\pi$.\n\n**Problem 3:** Which of the following is an exponential decay function?\n\n(A) $k(x) = (4/3)^{2x}$\n\n(B) $k(x) = 4^{-2x+3}$\n\n(C) $k(x) = (1/2)^{4x-3}$\n\n(D) Both B and C\n\n**Problem 4:** Sketch the graph of an exponential function where $\\lim_{x \\to \\infty} f(x) = -\\infty$ and $\\lim_{x \\to -\\infty} f(x) = 0$. Write a possible equation.",
             },
           },
         ],
