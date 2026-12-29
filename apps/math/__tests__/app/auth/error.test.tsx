@@ -16,6 +16,8 @@ describe("AuthErrorPage", () => {
   it("renders link back to login", async () => {
     const { default: AuthErrorPage } = await import("@/app/auth/error/page");
     render(React.createElement(AuthErrorPage));
-    expect(screen.getByRole("link", { name: /back to sign in/i })).toBeInTheDocument();
+    const link = screen.getByRole("link", { name: /back to sign in/i });
+    expect(link).toHaveClass("bg-primary", "text-primary-foreground");
+    expect(link.style.backgroundColor).toBe("");
   });
 });

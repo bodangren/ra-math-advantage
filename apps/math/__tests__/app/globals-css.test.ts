@@ -74,6 +74,12 @@ it("keeps muted text light enough to read on dark settings cards", () => {
   expect(Number(muted?.[1])).toBeGreaterThanOrEqual(0.65);
 });
 
+it("uses dark text on the bright red buttons in dark mode", () => {
+  const css = readFileSync(cssPath, "utf8");
+  const text = css.match(/\.dark\s*\{[^}]*--destructive-foreground:\s*([\d.]+)/);
+  expect(Number(text?.[1])).toBeLessThanOrEqual(0.15);
+});
+
 it("uses a darker teal for text on light surfaces than for chart marks", () => {
   const css = readFileSync(cssPath, "utf8");
   const accent = css.match(/--accent:\s*([\d.]+)/);

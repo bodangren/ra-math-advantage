@@ -20,8 +20,7 @@ export default function AuthErrorPage() {
       </p>
       <Link
         href="/auth/login"
-        className="inline-block rounded-md px-4 py-2 text-sm font-medium text-primary-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-ring"
-        style={{ backgroundColor: "oklch(0.46 0.18 264)" }}
+        className="inline-flex min-h-11 items-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-ring"
       >
         Back to Sign In
       </Link>
