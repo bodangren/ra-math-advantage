@@ -33,6 +33,7 @@ import {
   lessonZeroEstimate,
   practicePolynomial,
   lessonKeyboardInput,
+  lessonEquationInput,
   rationalAsymptoteInput,
   type Lesson11PublicProps,
 } from "@/lib/activities/lesson-1-1-practice";
@@ -461,7 +462,13 @@ export function Lesson11PracticeActivity({
   const exponentialFunctions = graph?.exponentialFunctions ?? [];
   const logarithmicFunctions = graph?.logarithmicFunctions ?? [];
   const rationalFunctions = graph?.rationalFunctions ?? [];
-  const rationalAsymptotes = graph?.rationalAsymptotes ?? [];
+  const rationalAsymptotes = (graph?.rationalAsymptotes ?? []).map((line) => ({
+    ...line,
+    input: lessonEquationInput(
+      answers[line.fieldId],
+      line.axis ?? (line.orientation === "vertical" ? "x" : "y"),
+    ),
+  }));
   const rationalHoles = graph?.rationalHoles ?? [];
   const rationalGraph =
     rationalFunctions.length > 0 || rationalAsymptotes.length > 0 || rationalHoles.length > 0;
@@ -568,7 +575,10 @@ export function Lesson11PracticeActivity({
   const graphX = plotCoordinate(coordinate.x, true);
   const graphY = plotCoordinate(coordinate.y);
   const midline = graph?.sinusoidMidlineFieldId
-    ? rationalAsymptoteInput(answers[graph.sinusoidMidlineFieldId], "horizontal")
+    ? rationalAsymptoteInput(
+        lessonEquationInput(answers[graph.sinusoidMidlineFieldId], "y"),
+        "horizontal",
+      )
     : NaN;
   const sinusoidPoints = graph?.sinusoidMidlineFieldId ? [...points].sort((a, b) => a.x - b.x) : [];
   const sinusoid = graph?.sinusoidMidlineFieldId
@@ -590,11 +600,17 @@ export function Lesson11PracticeActivity({
   const trigBranches = graph?.trigBranches;
   const trigPoles = trigBranches
     ? trigBranches.poleFieldIds.map((id) =>
-        plotCoordinate(answers[id]?.replace(/^\s*x\s*=\s*/i, "") ?? "", true),
+        plotCoordinate(
+          String(lessonEquationInput(answers[id], "x") ?? "").replace(/^\s*x\s*=\s*/i, ""),
+          true,
+        ),
       )
     : [];
   const trigBranchMidline = trigBranches
-    ? rationalAsymptoteInput(answers[trigBranches.midlineFieldId], "horizontal")
+    ? rationalAsymptoteInput(
+        lessonEquationInput(answers[trigBranches.midlineFieldId], "y"),
+        "horizontal",
+      )
     : NaN;
   const trigConstruction =
     graph && trigBranches && trigPoles.every(Number.isFinite)
@@ -618,7 +634,10 @@ export function Lesson11PracticeActivity({
     color: "#12665a",
   }));
   const target = graph?.horizontalTargetField
-    ? rationalAsymptoteInput(answers[graph.horizontalTargetField], "horizontal")
+    ? rationalAsymptoteInput(
+        lessonEquationInput(answers[graph.horizontalTargetField], "y"),
+        "horizontal",
+      )
     : NaN;
   const typedFunctions: FunctionPlot[] = (graph?.functionFields ?? []).flatMap((fieldId, index) => {
     const expression = rationalHoles.length
@@ -675,7 +694,7 @@ export function Lesson11PracticeActivity({
     },
   );
   const enteredExponentials = exponentialFunctions.map(({ fieldId, variable }) =>
-    parseExponentialFunction(answers[fieldId], variable),
+    parseExponentialFunction(lessonEquationInput(answers[fieldId]), variable),
   );
   const exponentialPlots = exponentialFunctions.flatMap(({ variable, domainFieldId }, index) => {
     const rule = enteredExponentials[index];
@@ -696,7 +715,7 @@ export function Lesson11PracticeActivity({
     return [{ curve, endpoint: ray && domainEndpoint(ray, rule.expression) }];
   });
   const enteredLogarithms = logarithmicFunctions.map(({ fieldId }) =>
-    parseLogarithmicFunction(lessonKeyboardInput(answers[fieldId])),
+    parseLogarithmicFunction(lessonEquationInput(lessonKeyboardInput(answers[fieldId]))),
   );
   const logarithmicCurves: FunctionPlot[] = enteredLogarithms.flatMap((rule, index) => {
     if (!rule || !graph || rule.asymptote >= graph.domain[1]) return [];
@@ -726,16 +745,14 @@ export function Lesson11PracticeActivity({
     },
   );
   const rationalLines: FunctionPlot[] = rationalAsymptotes.flatMap(
-    ({ fieldId, orientation, axis }) => {
+    ({ input, orientation, axis }) => {
       if (orientation === "slant") {
-        const coefficients = expandedPolynomialCoefficients(
-          rationalLineExpression(answers[fieldId]),
-        );
+        const coefficients = expandedPolynomialCoefficients(rationalLineExpression(input));
         return coefficients?.length === 2
           ? [{ expression: polynomialPlotExpression(coefficients), dashed: true, color: "#64748b" }]
           : [];
       }
-      const value = rationalAsymptoteInput(answers[fieldId], orientation, axis);
+      const value = rationalAsymptoteInput(input, orientation, axis);
       if (!Number.isFinite(value)) return [];
       return [
         {
@@ -1139,9 +1156,9 @@ export function Lesson11PracticeActivity({
       for (const { x, y } of points) {
         if (
           rationalAsymptotes.some(
-            ({ fieldId, orientation, axis }) =>
+            ({ input, orientation, axis }) =>
               orientation === "vertical" &&
-              Math.abs(x - rationalAsymptoteInput(answers[fieldId], orientation, axis)) <= 1e-8,
+              Math.abs(x - rationalAsymptoteInput(input, orientation, axis)) <= 1e-8,
           )
         )
           return `The point at x = ${x} is on your vertical asymptote. Check both entries.`;

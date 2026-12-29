@@ -88,6 +88,9 @@ describe("rational graph construction", () => {
       expect.objectContaining({ expression: "1", orientation: "horizontal", dashed: true }),
     );
     expect(plots).toContainEqual(expect.objectContaining({ expression: "2", dashed: true }));
+    fireEvent.change(screen.getByLabelText("Vertical asymptote"), { target: { value: "1=x" } });
+    fireEvent.change(screen.getByLabelText("Horizontal asymptote"), { target: { value: "2=y" } });
+    expect(JSON.parse(screen.getByTestId("graph-functions").textContent ?? "[]")).toEqual(plots);
   });
 
   it("keeps a discrete contextual graph free of a fitted curve", () => {
@@ -131,6 +134,8 @@ describe("rational graph construction", () => {
     fireEvent.change(screen.getByLabelText("Slant asymptote"), { target: { value: "y=2x+11" } });
     const curves = JSON.parse(screen.getByTestId("graph-functions").textContent ?? "[]");
     expect(curves).toEqual([expect.objectContaining({ expression: "(11)+(2)*x", dashed: true })]);
+    fireEvent.change(screen.getByLabelText("Slant asymptote"), { target: { value: "2x+11=y" } });
+    expect(JSON.parse(screen.getByTestId("graph-functions").textContent ?? "[]")).toEqual(curves);
   });
 
   it("marks both entered holes as fixed open points", () => {

@@ -396,6 +396,18 @@ export function degreeInput(value: unknown) {
   return lesson11NumericInput(value.trim().replace(/°$/, ""));
 }
 
+/** Read an equation with the named variable on either side. Keep the student's answer unchanged. */
+export function lessonEquationInput(value: unknown, name?: string) {
+  if (typeof value !== "string" || value.length > 240 || !value.includes("=")) return value;
+  const [expression, right, extra] = value.split("=");
+  if (extra !== undefined) return value;
+  const label = right.trim().toLowerCase();
+  // Preserve the function argument for the rule parser to check.
+  if (label === (name ?? "y").toLowerCase() || (!name && /^[a-z]\(\s*[a-z]\s*\)$/.test(label)))
+    return label + "=" + expression;
+  return value;
+}
+
 export function rationalAsymptoteInput(
   value: unknown,
   orientation: "vertical" | "horizontal",
@@ -786,12 +798,13 @@ export function gradeLesson11Practice(
     | "centerY"
     | "keyboard"
     | "textForms"
-    | "stepForms",
+    | "stepForms"
+    | "equationSides",
 ) {
   // stepForms compared the written steps, but not the forms that logNotation, withoutName
   // and matchesDomainForm read.
-  const currentRule = rule === undefined;
-  const earlierRule = rule === "stepForms" ? undefined : rule;
+  const currentRule = rule === undefined || rule === "equationSides";
+  const earlierRule = currentRule || rule === "stepForms" ? undefined : rule;
   const previous =
     earlierRule === "keyboard" || earlierRule === "textForms" ? undefined : earlierRule;
   const grade = (partId: string, isCorrect: boolean) => ({
@@ -876,6 +889,25 @@ export function gradeLesson11Practice(
     let raw = readField(field);
     const compareForms = !earlierRule && !field.options;
     const readForms = currentRule && !field.options;
+    // These equations name a variable or function. Zero form and volume steps specify a side.
+    if (!rule && typeof raw === "string" && raw.includes("=")) {
+      if (id === "swapped-equation" || graph?.trigBranches?.poleFieldIds.includes(id))
+        raw = lessonEquationInput(raw, "x");
+      else if (logarithmicFields.has(id) || exponentialFunctions.has(id))
+        raw = lessonEquationInput(raw);
+      else if (
+        answerFormat === "midline" ||
+        id === graph?.sinusoidMidlineFieldId ||
+        id === graph?.trigBranches?.midlineFieldId ||
+        id === graph?.horizontalTargetField
+      )
+        raw = lessonEquationInput(raw, "y");
+      else if (id.endsWith("asymptote") || trigonometricModel?.fieldId === id) {
+        const key = Array.isArray(answer) ? answer[0] : answer;
+        if (typeof key === "string" && key.includes("="))
+          raw = lessonEquationInput(raw, key.split("=")[0].trim());
+      }
+    }
     if (readForms && typeof raw === "string" && raw.length <= 240) raw = logNotation(raw);
     if (
       readForms &&

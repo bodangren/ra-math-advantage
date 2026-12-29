@@ -741,6 +741,21 @@ it.each([
   },
 );
 
+it("keeps a saved reversed asymptote miss alongside a valid interval", async () => {
+  const practice = authoredPractice("5.1", 2, "independent")!;
+  const answers = { "g-range": "(-5,inf)", "g-asymptote": "-5=y" };
+  const scores = (rule?: "stepForms" | "equationSides") =>
+    gradeLesson11Practice(practice, answers, true, rule)
+      .filter((part) => Object.hasOwn(answers, part.partId))
+      .map((part) => part.score);
+  expect(scores("stepForms")).toEqual([0, 0]);
+  expect(scores("equationSides")).toEqual([1, 0]);
+  expect(scores()).toEqual([1, 1]);
+  const submit = await seededLesson("5.1");
+  expect(await submit(2, ["g-asymptote"], answers)).toMatchObject([{ correct: 0, example: 2 }]);
+  expect(await submit(7, [], { asymptote: "9=y" })).toMatchObject([{ correct: 1, example: 2 }]);
+});
+
 it("keeps prior asymptote practice when saved shift grades used the original wording", async () => {
   const submit = await seededLesson("5.1");
   const h = "g-horizontal";
