@@ -63,6 +63,15 @@ export function studentDescription(key: string, description: string | null) {
 
 const oldDirection = (tool: string) => `Use ${tool} to complete the explore.`;
 
+// The five Module 2 opening phases contain the graph alone.
+export const polynomialExplore: Record<string, [equation: string, question: string]> = {
+  "module-2-lesson-1": ["y = x^3", "Set Input x to −2, 0 and 2. How do the outputs for opposite inputs compare?"],
+  "module-2-lesson-2": ["y = x^4 - 2x^3 - x^2 + 1", "Check the sign of the output at 0, 1, 2 and 3. In which two intervals must the graph cross the x-axis?"],
+  "module-2-lesson-3": ["y = (x+2)(x-1)(x+3)", "Set Input x to −3, −2 and 1. Which factor makes the product zero at each input?"],
+  "module-2-lesson-4": ["y = x^2 - 4", "Set Input x to 2. Divide the polynomial by x − 2. How does the remainder compare with the output?"],
+  "module-2-lesson-5": ["y = x^2", "Keep a at 1. Set b to 2 and c to 1. Expand the square of the binomial x + 1. Does your result match the equation on the graph?"],
+};
+
 const exploreDirections: Record<string, [string, string]> = {
   "3.1": [oldDirection("graphing technology"), "Find where the graph crosses the x-axis. Check each input by substitution."],
   "3.2": [oldDirection("algebraic techniques"), "Factor $x^3-4x$. Compare the zeros of the factors with the x-intercepts."],
@@ -82,13 +91,13 @@ const exploreDirections: Record<string, [string, string]> = {
   "5.5": [oldDirection("a concrete model"), "Keep the reciprocal base selected. Compare the outputs at inputs 0, 1, and 2."],
   "6.1": [oldDirection("graphing technology"), "Set the base to 2. Change the vertical shift and compare the graphs."],
   "6.2": [oldDirection("the interactive tool"), "Set the base to 2. Compare the outputs at 1, 2, and 4."],
-  "6.3": [oldDirection("the interactive tool"), "Use the graph of the common logarithm to estimate the solution of $10^x=5$."],
+  "6.3": [oldDirection("the interactive tool"), "Set Input x to 5. Use the common logarithm to estimate the solution of $10^x=5$."],
   "6.5": ["Use the interactive tool to explore exponential growth and decay models.", "Compare the outputs at 0, 2, and 4. Calculate the ratio for each consecutive pair."],
-  "7.1": ["Use the interactive tool to explore simplifying complex fractions.", "Simplify $\\frac{1/x}{1/2}$. Check your result at $x=2$ with the graph of $1/x$."],
+  "7.1": ["Use the interactive tool to explore simplifying complex fractions.", "Simplify $\\frac{1/x}{1/2}$. At $x=4$, divide the graph output by $1/2$. Does the result match your expression?"],
   "7.2": [oldDirection("the interactive tool"), "Multiply $1/x$ by itself and identify the excluded input."],
   "7.3": ["Use the interactive tool to explore the parent reciprocal function.", "Compare the outputs at $x=-0.25$ and $x=0.25$. Then try 0."],
   "7.4": [oldDirection("graphing technology"), "Move the input toward 0 from each side. Compare the signs of the outputs."],
-  "7.5": [oldDirection("the interactive tool"), "Hold the length at 2. Double the width and compare the areas."],
+  "7.5": [oldDirection("the interactive tool"), "Set Input x to 2. Change Width k from 2 to 4. Compare the areas."],
   "7.6": [oldDirection("a real-world situation"), "Find the input where the graph reaches $y=2$. Check your answer in $1/x=2$."],
   "8.2": [oldDirection("a real-world situation"), "Compare the chances of two customers winning the restaurant draw."],
   "8.3": ["Use the interactive tool to explore how data is spread around the mean.", "Find the mean of 2, 4, 6, 8, and 10. Find each value’s distance from the mean."],
@@ -108,6 +117,12 @@ const scatterQuestion = "How can you use a scatter plot to determine the type of
 // Adjust only the course's old directions. Never write back to the lesson or its attempts.
 export function studentMarkdown(key: string, type: "explore" | "worked_example", markdown: string) {
   if (type === "explore") {
+    if (key === "1.8") {
+      return markdown.replace(
+        "3. $y = x^2$ and $y = -x + 1$",
+        "3. $y = x^2$ and $y = x - 0.25$\n4. $y = x^2$ and $y = x - 1$\n\nSet Line intercept to 2, 0, −0.25 and −1. Count the intersections for each setting.",
+      );
+    }
     if (key === "6.4" && markdown ===
       "## Explore: Using a Scatter Plot to Analyze Data\n\nUse the video to complete the explore.\n\n**Inquiry Question:**\n" + scatterQuestion) {
       return "## Explore: Natural Logarithms\n\nSet the input to 1, 2, and 4. Record each value of $\\ln(x)$.\n\n**Inquiry Question:**\nHow much does the output change each time you double the input? Round each change to the nearest thousandth.";

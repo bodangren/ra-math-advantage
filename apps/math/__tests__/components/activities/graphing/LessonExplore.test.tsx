@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, describe, it, vi } from "vitest";
 import { GraphingExplorerActivity } from "@/components/activities/graphing/GraphingExplorerActivity";
 import { PhaseRenderer, type ActivitySection } from "@/components/lesson/PhaseRenderer";
+import { studentMarkdown } from "@/lib/curriculum/student-language";
 
 describe("Lesson 1.1 opening task", () => {
   const section: ActivitySection = {
@@ -20,6 +21,49 @@ describe("Lesson 1.1 opening task", () => {
     phaseNumber: 1,
     sections: [section],
   };
+
+  it.each([
+    [1, "y = x^3", /opposite inputs/, "Input x"],
+    [2, "y = x^4 - 2x^3 - x^2 + 1", /which two intervals/i, "Input x"],
+    [3, "y = (x+2)(x-1)(x+3)", /which factor/i, "Input x"],
+    [4, "y = x^2 - 4", /remainder/, "Input x"],
+    [5, "y = x^2", /square of the binomial/, "Coefficient b"],
+  ] as const)(
+    "asks a question before the controls in Lesson 2.%i",
+    async (n, equation, prompt, name) => {
+      render(
+        <PhaseRenderer
+          {...phase}
+          lessonId={"module-2-lesson-" + n}
+          sections={[{ ...section, content: { ...section.content, activityProps: { equation } } }]}
+        />,
+      );
+      const control = await screen.findByRole("slider", { name });
+      expect(
+        screen.getByText(prompt).compareDocumentPosition(control) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+      expect(screen.queryByRole("button", { name: /submit/i })).toBeNull();
+    },
+  );
+
+  it("uses lines that the Lesson 1.8 intercept slider can draw", () => {
+    const original = "3. $y = x^2$ and $y = -x + 1$";
+    const current = studentMarkdown("1.8", "explore", original);
+    expect(current).toContain("y = x - 0.25");
+    expect(current).toContain("y = x - 1");
+    expect(studentMarkdown("1.8", "explore", "Use a different line.")).toBe(
+      "Use a different line.",
+    );
+  });
+
+  it.each([
+    ["6.3", "Use the interactive tool to complete the explore.", "Input x to 5"],
+    ["7.1", "Use the interactive tool to explore simplifying complex fractions.", "$x=4$"],
+    ["7.5", "Use the interactive tool to complete the explore.", "Width k from 2 to 4"],
+  ])("connects the Lesson %s directions to the graph", (lesson, previous, instruction) => {
+    expect(studentMarkdown(lesson, "explore", "\n\n" + previous + "\n")).toContain(instruction);
+  });
 
   it("asks students to compare the parabola before they move a, without scoring the slider", async () => {
     const submit = vi.fn();
