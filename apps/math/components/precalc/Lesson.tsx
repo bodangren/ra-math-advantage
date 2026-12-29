@@ -270,21 +270,30 @@ export default async function PrecalcLesson({
                 workedSource &&
                 section.content.activityId === workedSource.activityId &&
                 section.content.componentKey === workedSource.componentKey ? (
-                  <PrecalculusTopic11DailyCurriculumPilot
-                    key={section._id}
-                    stableActivityId={workedSource.stableActivityId}
-                    activityProps={workedSource.props as IntervalClassificationProps}
-                  />
+                  <fieldset key={section._id} disabled={completed} className="min-w-0">
+                    <PrecalculusTopic11DailyCurriculumPilot
+                      stableActivityId={workedSource.stableActivityId}
+                      activityProps={workedSource.props as IntervalClassificationProps}
+                    />
+                  </fieldset>
                 ) : deliveryState === "awaiting_teacher_confirmation" ? (
                   <p key={section._id} role="status">
-                    Your acknowledgement is saved. Wait for your teacher to confirm the lesson
-                    before you start practice.
-                    {/* oxlint-disable-next-line next/no-html-link-for-pages -- Request current teacher state from the server on this same lesson URL. */}
-                    <a className="underline" href="/student/precalc/lesson/1.1">
-                      Check lesson status
-                    </a>
+                    Your acknowledgement is saved.{" "}
+                    {!completed && (
+                      <>
+                        Wait for your teacher to confirm the lesson before you start practice.{" "}
+                        {/* oxlint-disable-next-line next/no-html-link-for-pages -- Request current teacher state from the server on this same lesson URL. */}
+                        <a className="underline" href="/student/precalc/lesson/1.1">
+                          Check lesson status
+                        </a>
+                      </>
+                    )}
                   </p>
-                ) : deliveryState === "ready_for_practice" ? null : (
+                ) : deliveryState === "ready_for_practice" ||
+                  (phase === examplePhase &&
+                    phase.sections.some(
+                      (s) => s.sectionType === "text" && s.content.markdown?.trim(),
+                    )) ? null : (
                   <div key={section._id}>
                     <p>This worked example is not available.</p>
                     {!completed && !selectedWorkedOnly && (
@@ -326,39 +335,44 @@ export default async function PrecalcLesson({
           </section>
         );
       })}
-      {practice}
-      {deliveryState === "ready_for_practice" &&
-        approvedPilot.map((item) =>
-          item.mode === "worked_example" ? null : (
-            <PrecalculusMasteryAdvantagePilot
-              key={item.mode}
-              knowledgeState={selectedState}
-              mode={item.mode}
-              seed={item.mode === "guided_practice" ? 0 : 2}
-              stableActivityId={item.stableActivityId}
-              activityProps={item.props}
-              savedResult={
-                item.mode === "guided_practice"
-                  ? savedPractice?.guidedPractice
-                  : savedPractice?.independentPractice
-              }
-            />
-          ),
-        )}
-      {savedPractice &&
-        [savedPractice.guidedPractice, savedPractice.independentPractice]
-          .filter((item) => item !== null)
-          .filter(
-            (item) =>
-              deliveryState !== "ready_for_practice" ||
-              !approvedPilot.some((activity: { mode: string }) => activity.mode === item.mode),
-          )
-          .map((item) => (
-            <SavedPrecalculusPracticeResult
-              key={`${item.submissionId}:${item.deliveryState}`}
-              result={item}
-            />
-          ))}
+      {(practice || selectedTopic) && (
+        <fieldset disabled={completed} className="min-w-0">
+          {completed && <legend>Review only. You cannot submit new answers.</legend>}
+          {practice}
+          {deliveryState === "ready_for_practice" &&
+            approvedPilot.map((item) =>
+              item.mode === "worked_example" ? null : (
+                <PrecalculusMasteryAdvantagePilot
+                  key={item.mode}
+                  knowledgeState={selectedState}
+                  mode={item.mode}
+                  seed={item.mode === "guided_practice" ? 0 : 2}
+                  stableActivityId={item.stableActivityId}
+                  activityProps={item.props}
+                  savedResult={
+                    item.mode === "guided_practice"
+                      ? savedPractice?.guidedPractice
+                      : savedPractice?.independentPractice
+                  }
+                />
+              ),
+            )}
+          {savedPractice &&
+            [savedPractice.guidedPractice, savedPractice.independentPractice]
+              .filter((item) => item !== null)
+              .filter(
+                (item) =>
+                  deliveryState !== "ready_for_practice" ||
+                  !approvedPilot.some((activity: { mode: string }) => activity.mode === item.mode),
+              )
+              .map((item) => (
+                <SavedPrecalculusPracticeResult
+                  key={`${item.submissionId}:${item.deliveryState}`}
+                  result={item}
+                />
+              ))}
+        </fieldset>
+      )}
       {(lesson.previousTopic || lesson.nextTopic) && (
         <nav aria-label="Adjacent topics" className="my-6 flex flex-wrap justify-between gap-3">
           {lesson.previousTopic && (
@@ -389,10 +403,14 @@ export default async function PrecalcLesson({
       {!!lesson.transferChecks?.length && (
         <nav id="independent-checks" aria-label="Independent skill checks" className="my-6">
           <h2>Independent skill checks</h2>
-          <p>
-            Try a new problem without help. Your teacher can see the result. The result is evidence
-            for your objectives. Each check opens in a new tab.
-          </p>
+          {completed ? (
+            <p>Open a check in a new tab to review your saved answers.</p>
+          ) : (
+            <p>
+              Try a new problem without help. Your teacher can see the result. The result is
+              evidence for your objectives. Each check opens in a new tab.
+            </p>
+          )}
           <ul className="mt-3 space-y-2">
             {lesson.transferChecks.map(({ row, title, sourceTopic }) => (
               <li key={row}>
