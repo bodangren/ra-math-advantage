@@ -441,7 +441,13 @@ export async function world() {
         !wrong ? String(key) : (choices?.find((text) => text !== key) ?? String(Number(key) + 1)),
       ]),
     );
-    const saved = await run(submitTransferPractice, { learnerId, row, attempt, answers });
+    const saved = await run(submitTransferPractice, {
+      learnerId,
+      row,
+      attempt,
+      version: 1,
+      answers,
+    });
     if (!saved) throw new Error(`Skill check ${row} was not saved`);
     const { submissionId, score, maxScore } = saved;
     return { submissionId, score, maxScore, jobs: await runJobs() };

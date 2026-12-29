@@ -5,6 +5,7 @@ import { fetchInternalMutation, internal } from "@/lib/convex/server";
 const check = z.strictObject({
   row: z.int().positive(),
   attempt: z.int().positive(),
+  version: z.int().positive().optional(),
   answers: z
     .record(z.string().regex(/^[a-zA-Z][a-zA-Z0-9_-]{0,39}$/), z.string().max(240).regex(/\S/))
     .refine((a) => Object.keys(a).length > 0 && Object.keys(a).length <= 12),

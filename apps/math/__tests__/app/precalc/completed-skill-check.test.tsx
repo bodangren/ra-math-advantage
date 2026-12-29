@@ -48,6 +48,7 @@ async function setup(topic = 2) {
       learnerId: "student",
       row: 860,
       attempt: 1,
+      version: 1,
       answers: { displacement: "4", velocity: "99", speed: "2" },
     });
   return { open, submit, run, access, enrollment: rows.class_enrollments[0] };
@@ -103,7 +104,13 @@ it("returns to the saved inequality without asking for another submission", asyn
   const answers = Object.fromEntries(
     transferTask(760, 1).parts.map(({ id, answer }) => [id, id === "upper" ? "0" : String(answer)]),
   );
-  await run(submitTransferPractice, { learnerId: "student", row: 760, attempt: 1, answers });
+  await run(submitTransferPractice, {
+    learnerId: "student",
+    row: 760,
+    attempt: 1,
+    version: 1,
+    answers,
+  });
   enrollment.status = "completed";
   render(
     await TransferPage({

@@ -110,6 +110,7 @@ export type TransferTask = Pick<
   topic: string;
   title: string;
   attempt: number;
+  version: number;
   last: TransferResult | null;
   previousCurve?: TransferQuestion["curve"];
 };

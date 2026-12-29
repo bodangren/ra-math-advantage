@@ -1463,11 +1463,16 @@ export const getTransferPractice = internalQuery({
   },
 });
 export const submitTransferPractice = internalMutation({
-  args: { ...transferArgs, attempt: v.number(), answers: v.record(v.string(), v.string()) },
-  handler: async (ctx, { learnerId, row, attempt, answers }) => {
+  args: {
+    ...transferArgs,
+    attempt: v.number(),
+    version: v.optional(v.number()),
+    answers: v.record(v.string(), v.string()),
+  },
+  handler: async (ctx, { learnerId, row, attempt, version, answers }) => {
     const state = await currentTransfer(ctx, learnerId, row);
     if (!state) return null;
-    const saved = await saveTransfer(ctx, state, learnerId, attempt, answers);
+    const saved = await saveTransfer(ctx, state, learnerId, attempt, answers, version);
     if (saved)
       Object.assign(saved, await transferProgress(ctx, learnerId, state.item._id, row, attempt));
     return saved;

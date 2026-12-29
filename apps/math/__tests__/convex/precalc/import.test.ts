@@ -170,7 +170,13 @@ it("opens all topics and their real practice links without matching an IM3 unit"
     const question = transferTask(row, 1);
     const answers = Object.fromEntries(question.parts.map((p) => [p.id, String(p.answer)]));
     const submit = () =>
-      Reflect.get(submitTransferPractice, "_handler")(ctx, { learnerId, row, answers, attempt: 1 });
+      Reflect.get(submitTransferPractice, "_handler")(ctx, {
+        learnerId,
+        row,
+        answers,
+        attempt: 1,
+        version: 1,
+      });
     const score = await submit();
     expect(score).toMatchObject({
       attempt: 1,
