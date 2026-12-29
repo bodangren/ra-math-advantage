@@ -85,8 +85,9 @@ function sortIntervals(intervals: readonly ParsedInterval[]): ParsedInterval[] {
   return [...intervals].sort(
     (left, right) =>
       boundValue(left.left) - boundValue(right.left) ||
+      // At a shared start, include the endpoint before deciding if the previous interval ends in a gap.
+      Number(right.leftClosed) - Number(left.leftClosed) ||
       boundValue(left.right) - boundValue(right.right) ||
-      Number(left.leftClosed) - Number(right.leftClosed) ||
       Number(left.rightClosed) - Number(right.rightClosed),
   );
 }
