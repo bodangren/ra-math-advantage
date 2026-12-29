@@ -21,6 +21,11 @@ import { b20 } from "./b20";
 import { b21 } from "./b21";
 import { b22 } from "./b22";
 import { b23 } from "./b23";
+import { b24 } from "./b24";
+import { b25 } from "./b25";
+import { b26 } from "./b26";
+import { b27 } from "./b27";
+import { b28 } from "./b28";
 import { b29 } from "./b29";
 import { b30 } from "./b30";
 import { b31 } from "./b31";
@@ -89,6 +94,11 @@ const rebuilt: SkillQuestions[] = [
   ...b21,
   ...b22,
   ...b23,
+  ...b24,
+  ...b25,
+  ...b26,
+  ...b27,
+  ...b28,
   ...b29,
   ...b30,
   ...b31,
