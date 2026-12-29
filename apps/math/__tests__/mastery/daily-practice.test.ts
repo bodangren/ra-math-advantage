@@ -1,6 +1,10 @@
 // @vitest-environment node
 /** Daily Practice through the real server functions, for a class that starts in the middle of a course. */
 import { afterAll, describe, expect, it, vi } from "vitest";
+import checkpointSkills from "@/curriculum/checkpoint-skills.json";
+import { INDEPENDENT_MODULES } from "@/lib/courses/independent";
+import { currentSkillId, getSkill } from "@/lib/mastery/graph";
+import { lessonResults, lessonSkillId } from "@/lib/mastery/lesson-evidence";
 import { question } from "@/lib/practice/skill-questions";
 import { at, world, type Course, type Student } from "./world";
 
@@ -259,5 +263,61 @@ describe("saved answers", () => {
     expect(await inactive()).toBe(true);
     await answer(true);
     expect(await inactive()).toBe(false);
+  });
+});
+
+describe("the work of a lesson", () => {
+  const reported = async (w: World, courseKey: Course) =>
+    (
+      await w.run("mastery:getObjectives", {
+        studentId: w.students.Ana,
+        courseKey,
+        now: Date.now(),
+      })
+    ).map((row: any) => row.results);
+
+  it.each([
+    ["im1", "1.1", 0],
+    ["im2", "1.1", 0],
+    ["im3", "6.4", 4],
+  ] as const)(
+    "counts the first answers of %s Lesson %s one time",
+    async (courseKey, n, example) => {
+      const { w } = await school(courseKey, n);
+      expect(new Set(await reported(w, courseKey))).toEqual(new Set([0]));
+      await w.answer("Ana", courseKey, n, example, { wrong: true });
+      const first = await reported(w, courseKey);
+      expect(Math.max(...first)).toBeGreaterThan(0);
+      // A correction of the same question is not new evidence.
+      at(0, 5);
+      await w.answer("Ana", courseKey, n, example);
+      expect(await reported(w, courseKey)).toEqual(first);
+    },
+  );
+
+  it.each(["im1", "im2"] as const)("counts the first answer to a checkpoint of %s", async (key) => {
+    const skill = (checkpointSkills[key] as Record<string, string | null>)["module-1-lesson-1"]!;
+    const row = { attemptOrdinal: 1, score: 1, maxScore: 1, submittedAt: 5 };
+    const parts = [{ partId: "response", isCorrect: true, hintsUsed: 0 }];
+    const id = `math.${key}.lesson.1.1.checkpoint`;
+    expect(lessonResults(id, { ...row, submissionData: { parts } })).toEqual([
+      { skillId: currentSkillId(skill), question: `${id}.all`, correct: true, at: 5 },
+    ]);
+    expect(lessonResults(id, { ...row, attemptOrdinal: 2, submissionData: { parts } })).toEqual([]);
+    const helped = [{ ...parts[0], hintsUsed: 1 }];
+    expect(lessonResults(id, { ...row, submissionData: { parts: helped } })).toEqual([]);
+  });
+
+  it("gives each lesson question a skill that its own lesson teaches", () => {
+    for (const course of ["im1", "im2"] as const) {
+      for (const lessons of INDEPENDENT_MODULES[course])
+        for (const [slug, { questions }] of Object.entries(lessons))
+          for (const { skill } of questions)
+            expect(getSkill(lessonSkillId(skill))?.lessons, skill).toContain(
+              `${course} ${slug.replace("module-", "").replace("-lesson-", ".")}`,
+            );
+      for (const [slug, skill] of Object.entries(checkpointSkills[course]))
+        if (skill) expect(getSkill(skill), slug).toBeDefined();
+    }
   });
 });

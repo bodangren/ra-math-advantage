@@ -91,7 +91,7 @@ it.each([true, false])(
       expect(otherOption).not.toBeChecked();
       fireEvent.click(retry);
     }
-    expect(await screen.findByText("Score 1 of 2")).toBeVisible();
+    expect(await screen.findByText("1 of 2 correct")).toBeVisible();
     expect(screen.getByText("Not correct")).toBeVisible();
     expect(screen.getByText("Correct")).toBeVisible();
     expect(screen.getByText(/makes the parabola narrower/)).toBeVisible();
@@ -103,7 +103,7 @@ it.each([true, false])(
     fireEvent.click(screen.getByRole("radio", { name: "(3, 5)" }));
     fireEvent.click(screen.getByRole("button", { name: "Check answers" }));
     expect(screen.getAllByText("Correct")).toHaveLength(2);
-    expect(screen.getByText("Score 1 of 2")).toBeVisible();
+    expect(screen.getByText("1 of 2 correct")).toBeVisible();
     expect(screen.getByRole("button", { name: "Finish practice" })).toBeEnabled();
     expect(save).toHaveBeenCalledTimes(lost ? 2 : 1);
     expect(save.mock.calls[0][0].parts).toMatchObject([

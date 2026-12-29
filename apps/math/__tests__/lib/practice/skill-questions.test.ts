@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import {
   checkQuestion,
+  formsOf,
   publicQuestion,
   question,
   skillsWithQuestions,
@@ -8,10 +9,11 @@ import {
 import { checkFields } from "@/lib/practice/check-fields";
 import { getSkill } from "@/lib/mastery/graph";
 
-it.each(skillsWithQuestions())("%s has 12 different questions that accept their own key", (id) => {
+it.each(skillsWithQuestions())("%s has different questions that accept their own key", (id) => {
   expect(getSkill(id)?.id).toBe(id);
   const seen = new Set<string>();
-  for (let form = 0; form < 12; form++) {
+  const forms = formsOf(id);
+  for (let form = 0; form < forms; form++) {
     const { prompt, fields, chart, graph } = question(id, form)!;
     seen.add(JSON.stringify([prompt, chart?.points, graph, fields.map(([label]) => label)]));
     expect(prompt).not.toMatch(/(?<!an )undefined|NaN|\+ −|− −|\[object/);
@@ -28,7 +30,7 @@ it.each(skillsWithQuestions())("%s has 12 different questions that accept their 
     // The browser gets the question without the key.
     expect(publicQuestion(id, form)!.fields.every((field) => !("answer" in field))).toBe(true);
   }
-  expect(seen.size).toBe(12);
+  expect(seen.size).toBe(forms);
 });
 
 it("accepts a comma for thousands, but not another comma", () => {

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { coursePath } from "@/lib/courses/paths";
 
-/** The dashboard entry to Daily Practice. `today` is the number of answers of the last 12 hours. */
+/** The dashboard entry to Daily Practice. `today` is the number of answers on this school day. */
 export function DailyPracticeCard({
   courseKey,
   daily,

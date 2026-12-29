@@ -284,7 +284,7 @@ it("keeps old grades and pending work separate in the signed student's read-only
   expect(args).toEqual({ learnerId: "signed", paginationOpts: { cursor: "older", numItems: 10 } });
   const [old, current] = screen.getAllByRole("article");
   expect(old).toHaveTextContent(
-    /Version 3.*Earlier.*Old question.*My work.*Score 0\/2.*Check the left end/,
+    /Version 3.*Earlier.*Old question.*My work.*0 of 2 correct.*Check the left end/,
   );
   expect(current).toHaveTextContent(/Version 4.*Current.*Revised.*Awaiting teacher review/);
   expect(screen.queryByRole("textbox")).toBeNull();

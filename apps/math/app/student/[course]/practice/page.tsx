@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { CheckpointPractice } from "@/components/student/CheckpointPractice";
 import { DailyPractice } from "@/components/student/DailyPractice";
 import { requireCourse, type CourseParams } from "@/lib/courses/access";
 import { coursePath } from "@/lib/courses/paths";
@@ -18,8 +17,6 @@ export default async function StudentPracticePage({ params }: { params: CoursePa
     params,
     coursePath("student", isCourseKey(course) ? course : "im3", "practice"),
   );
-  if (courseKey === "im1" || courseKey === "im2")
-    return CheckpointPractice({ studentId: claims.sub, courseKey });
   // A completed course is open for review only.
   if (completed) redirect(studentDashboardPath(courseKey));
   const daily = await loadDailyPractice(claims.sub, courseKey);

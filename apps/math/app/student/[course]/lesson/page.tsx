@@ -91,7 +91,7 @@ export default async function LessonsPage({
                 ) : (
                   <>
                     <p>
-                      Score {row.score}/{row.maxScore}
+                      {row.score} of {row.maxScore} correct
                     </p>
                     {row.gradedAt !== undefined && <p>Last graded {time(row.gradedAt)}</p>}
                   </>

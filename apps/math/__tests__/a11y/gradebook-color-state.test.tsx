@@ -2,10 +2,6 @@ import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { GradebookGrid } from "@/components/teacher/gradebook/GradebookGrid";
 import type { GradebookRow, GradebookLesson } from "@math-platform/teacher-reporting-core";
-import type {
-  CompetencyHeatmapRow,
-  CompetencyStandard,
-} from "@math-platform/teacher-reporting-core";
 
 function makeGradebookFixture(): { rows: GradebookRow[]; lessons: GradebookLesson[] } {
   const lessons: GradebookLesson[] = [
@@ -24,36 +20,6 @@ function makeGradebookFixture(): { rows: GradebookRow[]; lessons: GradebookLesso
     },
   ];
   return { rows, lessons };
-}
-
-function makeHeatmapFixture(): { rows: CompetencyHeatmapRow[]; standards: CompetencyStandard[] } {
-  const standards: CompetencyStandard[] = [
-    {
-      id: "std1",
-      code: "A-REI.1",
-      category: "Algebra",
-      description: "Solve equations",
-      studentFriendlyDescription: "Solve equations",
-    },
-  ];
-  const rows: CompetencyHeatmapRow[] = [
-    {
-      studentId: "s1",
-      displayName: "Alice",
-      username: "alice",
-      cells: [
-        {
-          standardId: "std1",
-          standardCode: "A-REI.1",
-          standardDescription: "Solve equations",
-          category: "Algebra",
-          masteryLevel: 85,
-          color: "green",
-        },
-      ],
-    },
-  ];
-  return { rows, standards };
 }
 
 describe("GradebookGrid color-not-only (Task 12 Group A)", () => {
