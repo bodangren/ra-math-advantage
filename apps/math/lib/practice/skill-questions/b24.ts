@@ -91,71 +91,6 @@ const stepModels = rotate(
     );
   },
   (i) => {
-    const place = at(["museum", "skate park", "climbing hall", "swimming pool", "game room"], i);
-    const [b1, b2, b3] = at(
-      [
-        [2, 4, 7],
-        [1, 3, 6],
-        [2, 5, 8],
-        [3, 5, 9],
-      ],
-      i,
-    );
-    const p1 = at([5, 7, 4, 9, 6, 8, 10], i);
-    const p2 = p1 + at([3, 4, 2, 5, 6], i);
-    const p3 = p2 + at([4, 3, 5], i);
-    const upTo = i % 2 === 0;
-    const rule = upTo
-      ? `$${p1} for a visit of up to ${hours(b1)}, $${p2} for more than ${b1} and up to ${b2} hours, and $${p3} for more than ${b2} and up to ${b3} hours`
-      : `$${p1} for a visit of less than ${hours(b1)}, $${p2} for at least ${b1} but less than ${b2} hours, and $${p3} for at least ${b2} but less than ${b3} hours`;
-    return q(
-      `A ${place} charges ${rule}. Let C(x) be the price in dollars for x hours, with x > 0. Graph this step function. Then use the model.`,
-      [
-        [`Price for exactly ${hours(b1)}, in dollars`, upTo ? p1 : p2],
-        [`Height of the open point at x = ${b1}`, upTo ? p2 : p1],
-        [
-          `Total for one visit of ${hours(b1 / 2)} and one visit of exactly ${b2} hours, in dollars`,
-          p1 + (upTo ? p2 : p3),
-        ],
-        pick(
-          `Times x that cost $${p2}`,
-          upTo ? `${b1} < x ≤ ${b2}` : `${b1} ≤ x < ${b2}`,
-          `${b1} < x ≤ ${b2}`,
-          `${b1} ≤ x < ${b2}`,
-          `${b1} ≤ x ≤ ${b2}`,
-          `${b1} < x < ${b2}`,
-        ),
-      ],
-      "Draw one horizontal step for each price. At each boundary, read which price includes the exact time.",
-    );
-  },
-  (i) => {
-    const [thing, group, verb] = at(
-      [
-        ["boxes", "cases", "holds"],
-        ["students", "vans", "carries"],
-        ["eggs", "cartons", "holds"],
-        ["guests", "tables", "seats"],
-        ["books", "crates", "holds"],
-      ],
-      i,
-    );
-    const size = at([12, 8, 6, 10, 15, 9, 14], i);
-    const full = at([3, 5, 2, 4], i);
-    const n = size * full + 1 + (i % 5);
-    const k = at([6, 4, 7], i);
-    return q(
-      `Each of the ${group} ${verb} at most ${size} ${thing}. Let f(n) be the least number of ${group} for n ${thing}. The inputs are whole numbers, so the graph has separate points. Graph the model for n = 0, 1, 2 and so on.`,
-      [
-        [`Number of ${group} for ${n} ${thing}`, full + 1],
-        [`Number of ${group} for ${size * full} ${thing}`, full],
-        [`Least number of ${thing} with f(n) = ${k}`, size * (k - 1) + 1],
-        [`Greatest number of ${thing} with f(n) = ${k}`, size * k],
-      ],
-      `Think about the inputs that need one group, and then two groups. A small part of a group needs one more group.`,
-    );
-  },
-  (i) => {
     const [who, action, unit] = at(
       [
         ["A shop", "spend", "dollars"],
@@ -181,24 +116,6 @@ const stepModels = rotate(
       `Count the full groups of ${d} ${unit}. Then add the points for joining.`,
     );
   },
-  (i) => {
-    const first = at([6, 5, 8, 7, 9], i);
-    const more = at([3, 4, 2, 5], i);
-    const steps = at([6, 5, 7, 8], i + Math.floor(i / 4));
-    const top = first + more * steps;
-    const t = at([2, 3, 4], i);
-    const part = at([0.5, 0.25, 0.1, 0.75], i);
-    return q(
-      `A garage charges $${first} for the first hour and $${more} for each additional hour. A part of an hour costs the same as a full hour. The greatest price for one day is $${top}. Let f(x) be the price in dollars for x hours in one day. Graph this step function. Then use the model.`,
-      [
-        [`Price for ${num(t + part)} hours, in dollars`, first + more * t],
-        [`Price for exactly ${t} hours, in dollars`, first + more * (t - 1)],
-        [`Longest time that costs $${top - more}, in hours`, steps],
-        [`Price for ${steps + 4} hours, in dollars`, top],
-      ],
-      "Write the price for 1 hour, 2 hours and 3 hours. Count each part of an hour as a full hour. Compare each price with the greatest price.",
-    );
-  },
 );
 
 // ---------- 80: piecewise rules from graphs ----------
@@ -213,7 +130,7 @@ const readable: Pieces[] = [
   { c: 2, yL: 1, m1: -0.5, yR: 4, m2: -1 },
   { c: -1, yL: -3, m1: -2, yR: 2, m2: 1 },
   { c: 3, yL: 2, m1: 1, yR: 5, m2: -2 },
-  { c: 0, yL: -1, m1: 2, yR: 3, m2: -0.5 },
+  { c: 5, yL: -1, m1: 2, yR: 3, m2: -0.5 },
   { c: 4, yL: -2, m1: -0.5, yR: 1, m2: 2 },
   { c: 1, yL: 4, m1: 1, yR: -2, m2: -1 },
   { c: -2, yL: -1, m1: -2, yR: 1, m2: 0.5 },
@@ -286,7 +203,7 @@ const piecewiseFromGraphs = rotate(
     );
   },
   (i) => {
-    const p = at([-2, 0, 1, -1, -3], i);
+    const p = at([1, -5, 2, -6, 3], i);
     const wide = at([2, 4, 3], i);
     const r = p + wide;
     const m = at([2, -1, 3, -2, 1, -3, 4], i);
@@ -342,107 +259,30 @@ const piecewiseFromGraphs = rotate(
 
 // ---------- 81: piecewise rules from tables ----------
 
-const piecewiseFromTables = rotate(
-  (i) => {
-    const goods = at(["chocolate chips", "nuts", "coffee beans", "rice", "dried fruit"], i);
-    const c = at([3, 5, 4, 6], i);
-    const p1 = at([4, 6, 5, 8, 7], i);
-    const p2 = at([1.5, 2, 2.5, 3, 3.5, 1.25, 4], i);
-    const x = c + at([2, 5, 4], i);
-    return q(
-      `A store sells ${goods}. The price table has two rows. Row 1: up to ${c} pounds, ${money(p1)} per pound. Row 2: each pound over ${c} pounds, ${money(p2)} per pound. Row 2 applies only to the pounds after the first ${c}. Let f(x) be the cost in dollars of x pounds. Write each rule in the form mx + b.`,
-      [
-        [`Rule for 0 ≤ x ≤ ${c}: m`, p1],
-        [`Rule for x > ${c}: m`, p2],
-        [`Rule for x > ${c}: b`, p1 * c - p2 * c],
-        [`Cost of ${x} pounds, in dollars`, p1 * c + p2 * (x - c)],
-      ],
-      `Find the cost of the first ${c} pounds. Then add the cost of the other pounds, which are x − ${c}.`,
-    );
-  },
-  (i) => {
-    const m1 = at([3, -2, 1, 4, -1], i);
-    const m2 = at([-1, 2, 5, -3, 3, 1, -4], i);
-    const b1 = at([2, 7, -3, 10], i);
-    const turn = at([2, 3, 4], i);
-    const far = m1 === m2 ? m2 + 1 : m2;
-    const f = (x: number) => (x <= turn ? m1 * x + b1 : m1 * turn + b1 + far * (x - turn));
-    const rows = [0, 1, 2, 3, 4, 5, 6].map((x) => `f(${x}) = ${num(f(x))}`);
-    const b2 = m1 * turn + b1 - far * turn;
-    return q(
-      `The table of a function gives these values: ${rows.join(", ")}. The graph has two straight pieces. The two pieces meet at one point of the table, at x = c. Find c. Then write a rule y = mx + b for each piece.`,
-      [
-        ["Input c where the pieces meet", turn],
-        ["Rule for x ≤ c: m", m1],
-        ["Rule for x ≤ c: b", b1],
-        ["Rule for x > c: m", far],
-        ["Rule for x > c: b", b2],
-      ],
-      "Find the change in output for each increase of 1 in x. Look for the place where this change becomes different.",
-    );
-  },
-  (i) => {
-    const [what, unit, one] = at(
-      [
-        ["to ship a parcel", "kilograms", "kilogram"],
-        ["to rent a boat", "hours", "hour"],
-        ["for a taxi ride", "miles", "mile"],
-      ],
-      i,
-    );
-    const c = at([5, 2, 4, 3], i);
-    const flat = at([8, 12, 9, 15, 11], i);
-    const rate = at([2, 1.5, 3, 0.75, 2.5, 4], i);
-    const x = c + at([4, 6, 2, 8], i + Math.floor(i / 4));
-    return q(
-      `A table gives the price ${what}. Row 1: up to ${c} ${unit}, a fixed price of ${money(flat)}. Row 2: more than ${c} ${unit}, ${money(flat)} plus ${money(rate)} for each ${one} over ${c}. Let f(x) be the price in dollars for x ${unit}. Write the piecewise function. Write the second rule in the form mx + b.`,
-      [
-        [`Constant output for 0 < x ≤ ${c}`, flat],
-        [`Rule for x > ${c}: m`, rate],
-        [`Rule for x > ${c}: b`, flat - rate * c],
-        [`Price for ${x} ${unit}, in dollars`, flat + rate * (x - c)],
-      ],
-      `The extra price is for x − ${c} ${unit} only. Write the sum and simplify it.`,
-    );
-  },
-  (i) => {
-    const goods = at(["shirts", "mugs", "posters", "caps"], i);
-    const last = at([10, 20, 12, 15, 25], i);
-    const p1 = at([12, 9, 15, 8, 14, 11], i);
-    const p2 = p1 - at([2, 1.5, 3], i);
-    const fee = at([8, 10, 6, 12, 5, 9, 7], i);
-    const n = last + at([5, 10, 8], i);
-    return q(
-      `A company prints ${goods}. The table has two rows. Row 1: 1 to ${last} ${goods}, ${money(p1)} each, delivery $${fee}. Row 2: more than ${last} ${goods}, ${money(p2)} each, delivery $0. The price in a row applies to all the ${goods} in the order. Let C(n) be the total cost in dollars of n ${goods}. Write each rule in the form mn + b.`,
-      [
-        [`Rule for 1 ≤ n ≤ ${last}: m`, p1],
-        [`Rule for 1 ≤ n ≤ ${last}: b`, fee],
-        [`Rule for n > ${last}: m`, p2],
-        [`C(${last}), in dollars`, p1 * last + fee],
-        [`C(${n}), in dollars`, p2 * n],
-      ],
-      "Select one row for the full order. The price of one item is the rate. The delivery price is a fixed amount.",
-    );
-  },
-);
+const piecewiseFromTables = rotate((i) => {
+  const step = at([1, 2, 1, 3, 2], i);
+  const from = step * at([1, -6, 2, -7, 3, -8], i);
+  const m1 = at([3, -2, 1, 4, -1, 2, -3], i);
+  const other = at([-1, 2, 5, -3, 3, 1, -4, 4], i);
+  const m2 = m1 === other ? other + 1 : other;
+  const y1 = at([2, 7, -3, 10], i);
+  const turn = from + step * at([2, 3, 4], i);
+  const f = (x: number): number => (x <= turn ? y1 + m1 * (x - from) : f(turn) + m2 * (x - turn));
+  const rows = [0, 1, 2, 3, 4, 5, 6].map((n) => from + step * n);
+  return q(
+    `The table of a function gives these values: ${rows.map((x) => `f(${num(x)}) = ${num(f(x))}`).join(", ")}. The graph has two straight pieces. The two pieces meet at one point of the table, at x = c. Find c. Then write a rule y = mx + b for each piece.`,
+    [
+      ["Input c where the pieces meet", turn],
+      ["Rule for x ≤ c: m", m1],
+      ["Rule for x ≤ c: b", y1 - m1 * from],
+      ["Rule for x > c: m", m2],
+      ["Rule for x > c: b", f(turn) - m2 * turn],
+    ],
+    "Divide the change in output by the change in input for each pair of rows. Find the place where this rate becomes different. Then put one row of each piece into y = mx + b to find b.",
+  );
+});
 
 // ---------- 82: piecewise rules from words ----------
-
-const WORD_PAIRS: { text: string; m: number; b: number }[] = [
-  { text: "3 more than twice the input", m: 2, b: 3 },
-  { text: "5 less than the input", m: 1, b: -5 },
-  { text: "the difference of 8 and the input", m: -1, b: 8 },
-  { text: "1 less than four times the input", m: 4, b: -1 },
-  { text: "6 more than half the input", m: 0.5, b: 6 },
-  { text: "the difference of 10 and three times the input", m: -3, b: 10 },
-  { text: "7 more than the opposite of the input", m: -1, b: 7 },
-];
-const LIMITS = [
-  { words: (c: string) => `less than ${c}`, first: 0, other: 3 },
-  { words: (c: string) => `at most ${c}`, first: 1, other: 2 },
-  { words: (c: string) => `greater than ${c}`, first: 2, other: 1 },
-  { words: (c: string) => `at least ${c}`, first: 3, other: 0 },
-];
 
 const piecewiseFromWords = rotate(
   (i) => {
@@ -468,54 +308,6 @@ const piecewiseFromWords = rotate(
         [`f(${x}), in dollars`, r1 * c + r2 * (x - c)],
       ],
       `Find the cost of the first ${c} ${unit}. Then write the cost of the other x − ${c} ${unit}.`,
-    );
-  },
-  (i) => {
-    const one = at(WORD_PAIRS, i);
-    const two = at(WORD_PAIRS, i + 2 + (i % 3));
-    const c = at([4, -2, 6, 0, -4], i);
-    const limit = LIMITS[i % 4];
-    const askOther = i % 8 >= 4;
-    // The first rule includes the boundary for "at most" and "at least".
-    const included = i % 2 === 1 ? one : two;
-    return q(
-      `When the input is ${limit.words(num(c))}, the output is ${one.text}. For all other inputs, the output is ${two.text}. Write a piecewise function f. Write each rule in the form mx + b. ${FRACTION_NOTE}`,
-      [
-        ["First rule: m", one.m],
-        ["First rule: b", one.b],
-        ["Second rule: m", two.m],
-        pick(
-          `Condition for the ${askOther ? "second" : "first"} rule`,
-          conditions(c)[askOther ? limit.other : limit.first],
-          ...conditions(c),
-        ),
-        [`f(${num(c)})`, included.m * c + included.b],
-      ],
-      "Change each sentence into an expression with x. Then decide which rule includes the boundary.",
-    );
-  },
-  (i) => {
-    const [place, unit, one] = at(
-      [
-        ["A garage charges", "hours", "hour"],
-        ["A bike shop charges", "hours", "hour"],
-        ["A bus card costs", "rides", "ride"],
-        ["A tool shop charges", "days", "day"],
-      ],
-      i,
-    );
-    const rate = at([3, 4, 2.5, 5, 6], i);
-    const most = at([8, 6, 10], i);
-    const x = most - at([3, 2, 5], i + 1);
-    return q(
-      `${place} ${money(rate)} per ${one}, but never more than ${money(rate * most)}. Let f(x) be the price in dollars for x ${unit}. Write a piecewise function with two rules. The first rule is mx. The second rule is a constant. The rule changes at x = c.`,
-      [
-        ["Input c where the rule changes", most],
-        ["Rule for 0 ≤ x ≤ c: m", rate],
-        ["Constant output for x > c", rate * most],
-        [`f(${x}) + f(${most + 3}), in dollars`, rate * x + rate * most],
-      ],
-      `Find the number of ${unit} when the price first reaches the limit.`,
     );
   },
   (i) => {
@@ -618,37 +410,6 @@ const stepsFromGraphs = rotate(
     );
   },
   (i) => {
-    const site = at(["gaming site", "music site", "video site", "storage site"], i);
-    const p = at([5, 6, 4, 8, 7], i);
-    const d = at([2.5, 3, 1.5], i);
-    const [b1, b2, b3] = at(
-      [
-        [1, 2, 3],
-        [2, 4, 7],
-        [1, 3, 6],
-        [3, 6, 12],
-        [2, 5, 10],
-      ],
-      i + 2 * Math.floor(i / 5),
-    );
-    const right = i % 2 === 0;
-    const ys = [p, p + d, p + 2 * d];
-    const part = (from: number, to: number, y: number) =>
-      `from ${right ? "an open" : "a closed"} circle at (${from}, ${num(y)}) to ${right ? "a closed" : "an open"} circle at (${to}, ${num(y)})`;
-    const cond = (from: number, to: number) => middle(from, to, !right, right);
-    return q(
-      `A graph shows the monthly fee y, in dollars, of a ${site} for x hours of use. Step 1 goes ${part(0, b1, ys[0])}. Step 2 goes ${part(b1, b2, ys[1])}. Step 3 goes ${part(b2, b3, ys[2])}. Write the step function f with three rules.`,
-      [
-        [`Output of the rule for step 2, in dollars`, ys[1]],
-        pick("Condition for step 2", cond(b1, b2), ...middles(b1, b2)),
-        [`f(${b1}), in dollars`, right ? ys[0] : ys[1]],
-        [`f(${b2}), in dollars`, right ? ys[1] : ys[2]],
-        [`f(${num((b2 + b3) / 2)}), in dollars`, ys[2]],
-      ],
-      "The height of a step is the constant output of its rule. A closed circle includes the input and an open circle does not.",
-    );
-  },
-  (i) => {
     const w = at([5, 10, 4, 20, 2], i);
     const a = at([-3, 4, 6, -5, 2, 7], i);
     const k = at([30, 12, 8, 45], i);
@@ -696,53 +457,6 @@ const stepsFromTables = rotate(
     );
   },
   (i) => {
-    const a = at([2, -3, 5, 1.5, -2, 4, -0.5], i);
-    const k = at([3, 8, -1, 6, 10], i);
-    const s = at([0, -1, 1], i);
-    const f = (x: number) => floorAt(a, 1, k, x);
-    const xs = [s, s + 0.4, s + 0.9, s + 1, s + 1.7, s + 2, s + 2.5];
-    const x = at([5.8, -2.3, 7.5, -4.6], i);
-    return q(
-      `The table gives some values of a step function: ${xs.map((v) => `f(${num(v)}) = ${num(f(v))}`).join(", ")}. The output changes only when x is an integer. The same change occurs at each integer. Write the rule in the form f(x) = ${floorRule(1)}. ${FLOOR_NOTE}`,
-      [
-        ["a", a],
-        ["k", k],
-        [`f(${num(x)})`, f(x)],
-      ],
-      "Find the change in output from one integer to the next. Then find the output for x = 0.",
-    );
-  },
-  (i) => {
-    const place = at(["parking garage", "boat rental", "bike rental", "locker room"], i);
-    const [b1, b2, b3] = at(
-      [
-        [1, 2, 5],
-        [2, 4, 8],
-        [1, 3, 6],
-        [2, 5, 10],
-        [1, 4, 9],
-      ],
-      i,
-    );
-    const p1 = at([3, 5, 4, 6], i);
-    const p2 = p1 + at([2, 4, 3], i);
-    const p3 = p2 + at([4, 5, 7], i + 1);
-    const right = i % 2 === 0;
-    const text = right
-      ? `more than 0 and up to ${hours(b1)}, $${p1}; more than ${b1} and up to ${b2} hours, $${p2}; more than ${b2} and up to ${b3} hours, $${p3}`
-      : `less than ${hours(b1)}, $${p1}; at least ${b1} but less than ${b2} hours, $${p2}; at least ${b2} but less than ${b3} hours, $${p3}`;
-    return q(
-      `The price table of a ${place} has three rows: ${text}. Let f(x) be the price in dollars for x hours, with x > 0. Write the step function.`,
-      [
-        pick(`Condition for the output ${p2}`, middle(b1, b2, !right, right), ...middles(b1, b2)),
-        pick(`Condition for the output ${p3}`, middle(b2, b3, !right, right), ...middles(b2, b3)),
-        [`f(${b1})`, right ? p1 : p2],
-        [`f(${b2})`, right ? p2 : p3],
-      ],
-      "Each row gives one constant rule. The words in the row show if the boundary is included.",
-    );
-  },
-  (i) => {
     const goods = at(["tomatoes", "apples", "beans", "grapes", "peppers"], i);
     const p = at([3.5, 2.5, 4.25, 1.75, 5.5, 2.4, 3.2], i);
     const bag = at([0, 0.5, 1, 0.25], i);
@@ -766,33 +480,6 @@ const stepsFromTables = rotate(
 // ---------- 85: step rules from words ----------
 
 const stepsFromWords = rotate(
-  (i) => {
-    const [shop, one, unit] = at(
-      [
-        ["A repair shop", "hour", "hours"],
-        ["A tutor", "hour", "hours"],
-        ["A tool rental shop", "day", "days"],
-      ],
-      i,
-    );
-    const first = at([25, 40, 30, 55], i);
-    const more = at([50, 15, 35, 20, 45], i);
-    const full = at([2, 3, 4, 1], i + Math.floor(i / 4));
-    const part = at([0.25, 0.5, 0.1], i);
-    return q(
-      `${shop} charges $${first} for a time of up to one ${one} and $${more} for each additional ${one}. Any part of ${one === "hour" ? "an hour" : "a day"} counts as a full ${one}. Let n be the number of ${unit} after you round up. For n − 1 < x ≤ n, the cost in dollars for x ${unit} is an + b. Write this step function.`,
-      [
-        ["a", more],
-        ["b", first - more],
-        [`Cost for ${num(full + part)} ${unit}, in dollars`, first + more * full],
-        [
-          `Cost for exactly ${full} ${full === 1 ? one : unit}, in dollars`,
-          first + more * (full - 1),
-        ],
-      ],
-      `Write the cost for n = 1, n = 2 and n = 3. The first ${one} has a different price.`,
-    );
-  },
   (i) => {
     const [text, unit, width] = at(
       [
@@ -843,35 +530,78 @@ const stepsFromWords = rotate(
       "The value of ⌊x⌋ is the number of full time periods. A decrease needs a negative number.",
     );
   },
+);
+
+// ---------- Step functions with given intervals ----------
+
+const stepsWithIntervals = rotate(
   (i) => {
-    const [shop, thing] = at(
+    const place = at(["museum", "skate park", "climbing hall", "swimming pool", "game room"], i);
+    const [b1, b2, b3] = at(
       [
-        ["A printer", "pages"],
-        ["A photo shop", "photos"],
-        ["A translator", "words"],
+        [2, 4, 7],
+        [1, 3, 6],
+        [2, 5, 8],
+        [3, 5, 9],
       ],
       i,
     );
-    const size = at([10, 25, 100, 20], i);
-    const price = at([2, 3, 5, 4, 6], i);
-    const n = at([3, 2, 4], i + 1);
-    const right = `${size * (n - 1) + 1} ≤ x ≤ ${size * n}`;
-    const count = size * n + 1;
-    const options = [
-      right,
-      `${size * (n - 1)} ≤ x ≤ ${size * n - 1}`,
-      `${size * n + 1} ≤ x ≤ ${size * (n + 1)}`,
-      `${size * n} ≤ x ≤ ${size * (n + 1) - 1}`,
-    ];
+    const p1 = at([5, 7, 4, 9, 6, 8, 10], i);
+    const p2 = p1 + at([3, 4, 2, 5, 6], i);
+    const p3 = p2 + at([4, 3, 5], i);
+    const upTo = i % 2 === 0;
+    const rule = upTo
+      ? `$${p1} for a visit of up to ${hours(b1)}, $${p2} for more than ${b1} and up to ${b2} hours, and $${p3} for more than ${b2} and up to ${b3} hours`
+      : `$${p1} for a visit of less than ${hours(b1)}, $${p2} for at least ${b1} but less than ${b2} hours, and $${p3} for at least ${b2} but less than ${b3} hours`;
     return q(
-      `${shop} charges $${price} for each group of ${size} ${thing} that you start. For example, the price for 1 to ${size} ${thing} is $${price}. Let f(x) be the price in dollars for x ${thing}. The input is a whole number. Write the step function.`,
+      `A ${place} charges ${rule}. Let C(x) be the price in dollars for x hours, with x > 0. Write the step function. Then use it.`,
       [
-        pick(`Condition for the output ${price * n}`, right, ...options),
-        [`Output for ${size * 4 + 1} ≤ x ≤ ${size * 5}`, price * 5],
-        [`f(${count})`, price * (n + 1)],
-        [`f(${size * 6})`, price * 6],
+        [`Price for exactly ${hours(b1)}, in dollars`, upTo ? p1 : p2],
+        [`Price for exactly ${hours(b2)}, in dollars`, upTo ? p2 : p3],
+        [
+          `Total for one visit of ${hours(b1 / 2)} and one visit of exactly ${b2} hours, in dollars`,
+          p1 + (upTo ? p2 : p3),
+        ],
+        pick(
+          `Times x that cost $${p2}`,
+          upTo ? `${b1} < x ≤ ${b2}` : `${b1} ≤ x < ${b2}`,
+          `${b1} < x ≤ ${b2}`,
+          `${b1} ≤ x < ${b2}`,
+          `${b1} ≤ x ≤ ${b2}`,
+          `${b1} < x < ${b2}`,
+        ),
       ],
-      `Write the first and the last number of ${thing} in group 1, group 2 and group 3.`,
+      "Write one constant rule for each price. At each boundary, read which price includes the exact time.",
+    );
+  },
+  (i) => {
+    const place = at(["parking garage", "boat rental", "bike rental", "locker room"], i);
+    const [b1, b2, b3] = at(
+      [
+        [1, 2, 5],
+        [2, 4, 8],
+        [1, 3, 6],
+        [2, 5, 10],
+        [1, 4, 9],
+      ],
+      i,
+    );
+    const p1 = at([3, 5, 4, 6], i);
+    const p2 = p1 + at([2, 4, 3], i);
+    const p3 = p2 + at([4, 5, 7], i + 1);
+    const right = i % 2 === 0;
+    const text = right
+      ? `more than 0 and up to ${hours(b1)}, $${p1}; more than ${b1} and up to ${b2} hours, $${p2}; more than ${b2} and up to ${b3} hours, $${p3}`
+      : `less than ${hours(b1)}, $${p1}; at least ${b1} but less than ${b2} hours, $${p2}; at least ${b2} but less than ${b3} hours, $${p3}`;
+    return q(
+      `The price table of a ${place} has three rows: ${text}. Let f(x) be the price in dollars for x hours, with x > 0. Write the step function.`,
+      [
+        pick(`Condition for the output ${p2}`, middle(b1, b2, !right, right), ...middles(b1, b2)),
+        pick(`Condition for the output ${p3}`, middle(b2, b3, !right, right), ...middles(b2, b3)),
+        [`f(${b1})`, right ? p1 : p2],
+        [`f(${b2})`, right ? p2 : p3],
+      ],
+      "Each row gives one constant rule. The words in the row show if the boundary is included.",
     );
   },
   (i) => {
@@ -1059,8 +789,8 @@ const absDilations = rotate(
     const a = at(OUTSIDE, i);
     const p = fractionBottom(a) * at([-2, 3, -1, -4], i);
     return q(
-      `${PARENT} Describe the dilation in g(x) = ${times(a, "|x|", i % 2 ? frac : showSize)}. The point ${point(p, Math.abs(p))} is on the parent graph. Find its new height when x stays the same. ${FRACTION_NOTE}`,
-      [vertical(a), ["Factor of the dilation", a], ["Height of the new point", a * Math.abs(p)]],
+      `${PARENT} Describe the dilation in g(x) = ${times(a, "|x|", i % 2 ? frac : showSize)}. Then find one output of g. ${FRACTION_NOTE}`,
+      [vertical(a), ["Factor of the dilation", a], [`g(${num(p)})`, a * Math.abs(p)]],
       "The number is outside the bars, so it multiplies the outputs. Compare the number with 1.",
     );
   },
@@ -1068,11 +798,12 @@ const absDilations = rotate(
     const b = at(INSIDE, i);
     const p = fractionTop(b) * at([2, -1, 3, -2], i);
     return q(
-      `${PARENT} The new function is g(x) = |${times(b)}|. Describe the number that multiplies x as a horizontal dilation. The point ${point(p, Math.abs(p))} is on the parent graph. Find its new position when the height stays the same. ${FRACTION_NOTE}`,
+      `${PARENT} The new function is g(x) = |${times(b)}|. Describe the number that multiplies x as a horizontal dilation. The point ${point(p, Math.abs(p))} is on the parent graph. Find its new position when the height stays the same. Then find one output of g. ${FRACTION_NOTE}`,
       [
         horizontal(b),
         ["Factor of the horizontal dilation", 1 / b],
         ["x-coordinate of the new point", p / b],
+        [`g(${num(-2 * p)})`, 2 * b * Math.abs(p)],
       ],
       "The number is inside the bars, so it changes the horizontal distances. Find the x that makes the inside equal to the old x.",
     );
@@ -1099,12 +830,13 @@ const absDilations = rotate(
     if (inside) {
       const y = fractionTop(m) * at([2, 3, 4], i);
       return q(
-        `${PARENT} The new function is g(x) = |${times(m)}|. Describe the number as a horizontal dilation. The parent points ${point(-y, y)} and ${point(y, y)} move, and their height stays the same. Find the two new x-coordinates. ${FRACTION_NOTE}`,
+        `${PARENT} The new function is g(x) = |${times(m)}|. Describe the number as a horizontal dilation. The parent points ${point(-y, y)} and ${point(y, y)} move, and their height stays the same. Find the two new x-coordinates. Then find one output of g. ${FRACTION_NOTE}`,
         [
           horizontal(m),
           ["Factor of this dilation", 1 / m],
           ["Negative x-coordinate", -y / m],
           ["Positive x-coordinate", y / m],
+          [`g(${num(-3 * y)})`, 3 * y * m],
         ],
         "The number is inside the bars, so it changes the horizontal distances. The two new points have opposite x-coordinates.",
       );
@@ -1112,12 +844,12 @@ const absDilations = rotate(
     const near = -fractionBottom(m) * at([2, 3, 4], i);
     const far = fractionBottom(m) * at([5, 1, 6], i);
     return q(
-      `${PARENT} The new function is g(x) = ${times(m, "|x|")}. Describe the number as a vertical dilation. The parent points ${point(near, -near)} and ${point(far, far)} move, and their x-coordinates stay the same. Find the two new heights. ${FRACTION_NOTE}`,
+      `${PARENT} The new function is g(x) = ${times(m, "|x|")}. Describe the number as a vertical dilation. Then find two outputs of g. ${FRACTION_NOTE}`,
       [
         vertical(m),
         ["Factor of this dilation", m],
-        [`New height at x = ${num(near)}`, -near * m],
-        [`New height at x = ${num(far)}`, far * m],
+        [`g(${num(near)})`, -near * m],
+        [`g(${num(far)})`, far * m],
       ],
       "The number is outside the bars, so it multiplies the outputs. Compare the number with 1.",
     );
@@ -1177,7 +909,7 @@ const absReflections = rotate(
     const y = Math.abs(x - h);
     const rule = [`−|x${plus(-h)}|`, `|−x${plus(-h)}|`, `−|−x${plus(-h)}|`][kind];
     return q(
-      `The graph of r(x) = |x${plus(-h)}| contains the point ${point(x, y)}. The new function is g(x) = ${rule}. Find the reflection that changes the graph of r into the graph of g. Then find the new position of the point.`,
+      `The graph of r(x) = |x${plus(-h)}| contains the point ${point(x, y)}. The new function is g(x) = ${rule}. Find the reflection that changes the graph of r into the graph of g. Then find the new position of the point and one more output of g.`,
       [
         pick(
           "Change from r to g",
@@ -1190,6 +922,7 @@ const absReflections = rotate(
         ),
         ["x-coordinate of the new point", kind === 0 ? x : -x],
         ["y-coordinate of the new point", kind === 1 ? y : -y],
+        [`g(${num(2 * h)})`, (kind === 1 ? 1 : -1) * Math.abs((kind ? -2 * h : 2 * h) - h)],
       ],
       "A negative sign outside the bars changes the outputs. A negative sign in front of x changes the inputs.",
     );
@@ -1243,13 +976,14 @@ const describeAndGraph = rotate(
   (i) => {
     const { a, d, h, k } = crossing(i);
     return q(
-      `Describe how the graph of f(x) = ${absRule(a, h, k)} is related to the graph of y = |x|. Then graph f and find its x-intercepts.`,
+      `Describe how the graph of f(x) = ${absRule(a, h, k)} is related to the graph of y = |x|. Then graph f and find its x-intercepts and its range.`,
       [
         reflection(a),
         [RIGHT_SHIFT, h],
         [UP_SHIFT, k],
         ["Smaller x-intercept", h - d],
         ["Larger x-intercept", h + d],
+        range(a, h, k),
       ],
       "The shifts give the vertex. From the vertex, the height changes by the same amount for each unit to the left or right.",
     );
@@ -1257,34 +991,19 @@ const describeAndGraph = rotate(
   (i) => {
     const a = (i % 2 ? 1 : -1) * at([3 / 4, 1 / 2, 5 / 2, 2 / 3, 1 / 4], i);
     const h = at([8, -4, 1, -6, 3, 5, -2], i);
-    const k = at([1, -2, 6, -5], i);
-    const x = h + fractionBottom(a) * at([1, -2, 2], i);
+    const d = fractionBottom(a) * at([1, 3, 2, 4], i);
+    const k = -a * d;
     return q(
-      `Describe how the graph of f(x) = ${absRule(a, h, k)} is related to the graph of y = |x|. Then graph f. Plot the vertex and the point at x = ${num(x)}. ${FRACTION_NOTE}`,
+      `Describe how the graph of f(x) = ${absRule(a, h, k)} is related to the graph of y = |x|. Then graph f and find its x-intercepts and its range. ${FRACTION_NOTE}`,
       [
         vertical(a),
         ["Factor of the vertical dilation (a positive number)", Math.abs(a)],
         shiftChoice("Shift", h, k),
-        [`Height of the graph at x = ${num(x)}`, a * Math.abs(x - h) + k],
+        ["Smaller x-intercept", h - d],
+        ["Larger x-intercept", h + d],
         range(a, h, k),
       ],
-      "Compare the rule with a|x − h| + k. The size of a gives the dilation. Put the input into the rule to find the second point.",
-    );
-  },
-  (i) => {
-    const a = at([2, -1, -3, 1, 4, -2], i);
-    const h = at([1, -2, 3, 0, -1], i);
-    const k = at([-4, 5, 2, -1], i);
-    const xs = [h - 2, h, h + 1];
-    return q(
-      `Graph f(x) = ${absRule(a, h, k)}. Find the heights at x = ${xs.map(num).join(", ")}. The picture shows the points that you enter. Then compare the graph with y = |x|.`,
-      [
-        ...xs.map((x): Field => [`Height at x = ${num(x)}`, a * Math.abs(x - h) + k]),
-        reflection(a),
-        vertical(a),
-      ],
-      "Do the subtraction or addition inside the bars first. Then use the number in front of the bars.",
-      graphInputs(xs, [0, 0, 0], "The points that you enter, with the inputs of the question."),
+      "Compare the rule with a|x − h| + k. The size of a gives the dilation. For the x-intercepts, find the inputs with height 0.",
     );
   },
   (i) => {
@@ -1346,12 +1065,13 @@ const absTranslations = rotate(
     const k = (i % 2 ? 1 : -1) * at([5, 8, 2, 11, 7, 1 / 2, 4], i);
     const p = at([-6, 3, -2, 9], i);
     return q(
-      `${PARENT} How does the graph move to become the graph of g(x) = |x|${plus(k)}? The point ${point(p, Math.abs(p))} is on the parent graph. Find its new position. ${FRACTION_NOTE}`,
+      `${PARENT} How does the graph move to become the graph of g(x) = |x|${plus(k)}? The point ${point(p, Math.abs(p))} is on the parent graph. Find its new position. Then find one more output of g. ${FRACTION_NOTE}`,
       [
         pick("Direction of the move", k > 0 ? "Up" : "Down", ...MOVES),
         ["Number of units", Math.abs(k)],
         ["x-coordinate of the new point", p],
         ["y-coordinate of the new point", Math.abs(p) + k],
+        [`g(${num(-p - 1)})`, Math.abs(p + 1) + k],
       ],
       "The number is outside the bars. It changes each output by the same amount.",
     );
@@ -1375,12 +1095,13 @@ const absTranslations = rotate(
     const k = at([6, 2, 9, 5, 3], i);
     const p = at([-3, 5, -1, 4], i);
     return q(
-      `${PARENT} The new function is g(x) = ${turnedRule(1, h, k)}. The point ${point(p, Math.abs(p))} is on the parent graph. Describe the translation as two signed numbers. Then find the new position of the point.`,
+      `${PARENT} The new function is g(x) = ${turnedRule(1, h, k)}. The point ${point(p, Math.abs(p))} is on the parent graph. Describe the translation as two signed numbers. Then find the new position of the point and one more output of g.`,
       [
         [RIGHT_SHIFT, h],
         [UP_SHIFT, k],
         ["x-coordinate of the new point", p + h],
         ["y-coordinate of the new point", Math.abs(p) + k],
+        [`g(${num(h - 10)})`, 10 + k],
       ],
       "You can write the constant at the end of the rule. Then find the number that makes the inside of the bars equal to 0.",
     );
@@ -1390,11 +1111,12 @@ const absTranslations = rotate(
     const k = at([-2, 4, -8, 10, -5, 1], i);
     const p = at([3, -6, 2, -5], i);
     return q(
-      `The graph of g(x) = ${absRule(1, h, k)} is a translation of the graph of f(x) = |x|. The point ${point(p + h, Math.abs(p) + k)} is on the graph of g. Describe the translation from f to g. Then find the point on the graph of f that moved to this position.`,
+      `The graph of g(x) = ${absRule(1, h, k)} is a translation of the graph of f(x) = |x|. The point ${point(p + h, Math.abs(p) + k)} is on the graph of g. Describe the translation from f to g. Then find the point on the graph of f that moved to this position. Also find one more output of g.`,
       [
         shiftChoice("Translation from f to g", h, k),
         ["x-coordinate of the point on f", p],
         ["y-coordinate of the point on f", Math.abs(p)],
+        [`g(${num(h - 8)})`, 8 + k],
       ],
       "Find the translation from the rule. Then move the given point in the opposite directions.",
     );
@@ -1466,14 +1188,14 @@ const absGraphs = rotate(
     const k = at([-6, 8, 0, 3], i);
     const d = 2 * at([2, 1, 3], i);
     return q(
-      `The graph of f(x) = ${absRule(a, h, k)} has two rays that start at the vertex. It contains a point at x = ${num(h - d)}. Find the height of this point. Then find the other point with the same height and the slope of each ray. ${FRACTION_NOTE}`,
+      `The graph of f(x) = ${absRule(a, h, k)} has two rays that start at the vertex. It contains a point at x = ${num(h - d)}. Find the height of this point. Then find the other point with the same height, the vertex and one more point. ${FRACTION_NOTE}`,
       [
         [`Height at x = ${num(h - d)}`, a * d + k],
         ["x-coordinate of the other point with this height", h + d],
-        ["Slope of the left ray", -a],
-        ["Slope of the right ray", a],
+        ["y-coordinate of the vertex", k],
+        [`Height at x = ${num(h + d + 2)}`, a * (d + 2) + k],
       ],
-      "The left side is a mirror image of the right side. For the slopes, calculate the heights at two inputs on the same side of the vertex.",
+      "The left side is a mirror image of the right side. Put each input into the rule to find its height.",
     );
   },
   (i) => {
@@ -1625,7 +1347,6 @@ const absDomainRange = rotate(
     const up = i % 2 === 0;
     const h = at([4, -3, 0, 6, -5], i);
     const k = at([-2, 5, 3, -7], i);
-    const m = at([2, 1, 3, 1 / 2, 5], i + Math.floor(i / 5));
     const value = k + (up ? -1 : 1) * at([4, 1, 3], i);
     const other = k + (up ? 1 : -1) * 2 * at([1, 2, 3], i);
     const counts: [y: number, inputs: number][] = [
@@ -1643,84 +1364,55 @@ const absDomainRange = rotate(
     ];
     const turn = at(orders, i).map((n) => counts[n]);
     return q(
-      `The graph of an absolute value function has the vertex ${point(h, k)}. The slopes of its rays are ${frac(up ? -m : m)} on the left and ${frac(up ? m : -m)} on the right. The rays have no end. Find the range. Then decide how many inputs give each output.`,
+      `The graph of an absolute value function has the vertex ${point(h, k)}. The two rays go ${up ? "up" : "down"} from the vertex and have no end. Find the range. Then decide how many inputs give each output.`,
       [
         range(up ? 1 : -1, h, k),
         ...turn.map(([y, n]): Field => [`Number of inputs with output ${num(y)}`, n]),
       ],
-      "Make a sketch from the vertex and the slopes. Draw a horizontal line at each output.",
+      "Make a sketch from the vertex and the direction of the rays. Draw a horizontal line at each output.",
     );
   },
 );
 
 // ---------- 93: absolute value models ----------
 
-const MEANINGS = [
-  "The least distance",
-  "The greatest height",
-  "The least error",
-  "The least travel time",
-];
+const MEANINGS = ["The least distance", "The greatest height", "The least travel time"];
 const meaning = (k: number) => pick("The vertex shows", MEANINGS[k], ...MEANINGS);
 
 const absModels = rotate(
   (i) => {
     const h = -at([20, 12, 15, 8, 30], i);
     const a = at([1 / 10, 1 / 4, 1 / 5, 1 / 2, 1 / 3, 1 / 6], i);
-    const x = at([10, 20, 30], i) - (i % 2) * 40;
+    const d = at([10, 30, 60, 90], i);
     const floors = `${frac(-a * h)}`;
     return q(
-      `A graph shows the distance y of an escalator step from the second floor, in meters, x seconds after a clock starts. A negative x is a time before the clock starts. The graph is a V with vertex ${point(h, 0)}. It passes through (0, ${floors}). Write a model y = a|x − h|. ${FRACTION_NOTE}`,
+      `A graph shows the distance y of an escalator step from the second floor, in meters, x seconds after a clock starts. A negative x is a time before the clock starts. The graph is a V with vertex ${point(h, 0)}. It passes through (0, ${floors}). Write a model y = a|x − h|. Then find two times. ${FRACTION_NOTE}`,
       [
         ["a", a],
         ["h", h],
-        [`Distance at x = ${num(x)}, in meters`, a * Math.abs(x - h)],
+        [`Earlier time when y = ${frac(a * d)}, in seconds`, h - d],
+        [`Later time when y = ${frac(a * d)}, in seconds`, h + d],
         meaning(0),
       ],
-      "Read h from the vertex. Then put the other point into the model and solve for a.",
-    );
-  },
-  (i) => {
-    const [thing, unit] = at(
-      [
-        ["A bag of rice", "grams"],
-        ["A steel rod", "millimeters"],
-        ["A bottle of juice", "milliliters"],
-        ["A box of cereal", "grams"],
-      ],
-      i,
-    );
-    const target = at([75, 120, 500, 340, 250], i);
-    const limit = at([4, 2.5, 6, 3, 1.5, 5, 8], i);
-    const x = target - at([7, 9, 12], i);
-    return q(
-      `${thing} must measure ${target} ${unit}. A machine accepts an error of at most ${num(limit)} ${unit}. The error is the positive difference between the measure x and ${target}. Write the error as E(x) = |x − h|. Then use the model.`,
-      [
-        ["h", target],
-        [`Error for x = ${x}, in ${unit}`, target - x],
-        [`Least measure that is accepted, in ${unit}`, target - limit],
-        [`Greatest measure that is accepted, in ${unit}`, target + limit],
-        meaning(2),
-      ],
-      "The error is a distance on the number line. Find the two measures at the greatest accepted distance from the target.",
+      "Read h from the vertex. Then put the other point into the model and solve for a. The equation for the times has two cases.",
     );
   },
   (i) => {
     const who = at(["Garvey", "Nora", "Theo", "Aisha"], i);
     const h = at([200, 150, 320, 180, 260], i);
     const v = at([50, 60, 40], i);
-    const t = at([2, 1.5, 3, 0.5], i);
+    const t = at([4, 1.5, 3, 0.5], i);
     const x = h - v * at([1, 2, 0.5], i + Math.floor(i / 3));
     return q(
-      `${who} is at mile marker ${h} on a straight road. A car at mile marker x travels toward ${who} at ${v} miles per hour. Write T(x) = a|x − h|, the time in hours to reach ${who}. Then use the model. ${FRACTION_NOTE}`,
+      `${who} is at mile marker ${h} on a straight road. T(x) is the time in hours for a car at mile marker x to reach ${who}. The graph of T is a V with vertex ${point(h, 0)}. It passes through ${point(h + 2 * v, 2)}. Write T(x) = a|x − h|. Then use the model. ${FRACTION_NOTE}`,
       [
         ["a", 1 / v],
         ["h", h],
         [`T(${num(x)}), in hours`, (h - x) / v],
         [`Greater mile marker with a time of ${num(t)} hours`, h + v * t],
-        meaning(3),
+        meaning(2),
       ],
-      "The distance is the positive difference of the two mile markers. Divide the distance by the speed to get the time.",
+      "Read h from the vertex. Put the other point into the model and solve for a. An equation for a given time has two cases.",
     );
   },
   (i) => {
@@ -1736,14 +1428,14 @@ const absModels = rotate(
     const h = at([9, 15, 12, 20], i);
     const d = at([4, 6, 3, 5, 7], i + 1);
     return q(
-      `${who} is ${v * h} meters from a ${place} at t = 0. It moves toward the ${place} at ${v} meters per second, passes it and continues at the same speed. Write the distance to the ${place}, in meters, as d(t) = a|t − h|, with t in seconds.`,
+      `${who} is ${v * h} meters from a ${place} at t = 0. It moves at a constant speed, passes the ${place} at t = ${h} and continues at the same speed. Write the distance to the ${place}, in meters, as d(t) = a|t − h|, with t in seconds.`,
       [
         ["a", v],
         ["h", h],
         [`Earlier time when the distance is ${v * d} meters, in seconds`, h - d],
         [`Later time when the distance is ${v * d} meters, in seconds`, h + d],
       ],
-      `Find the time when the distance is 0. Then solve the equation for a distance of ${v * d} meters. It has two cases.`,
+      `The distance is 0 when it passes the ${place}. Put t = 0 into the model to find a. Then solve the equation for a distance of ${v * d} meters. It has two cases.`,
     );
   },
   (i) => {
@@ -1751,17 +1443,18 @@ const absModels = rotate(
     const rate = at([3 / 4, 1 / 2, 3 / 2, 1, 2], i);
     const wall = at([3, 4, 2.5], i);
     const top = wall + rate * h;
-    const x = h + h / 2;
+    const d = h / 2;
+    const y = num(top - rate * d);
     return q(
       `The front of a roof has the shape of an upside-down V. The wall on the left is at x = 0, where the roof is ${num(wall)} feet high. The highest point is at ${`(${h}, ${num(top)})`}. The roof has the same shape on the two sides. All distances are in feet. Write the height as y = a|x − ${h}| + k. ${FRACTION_NOTE}`,
       [
         ["a", -rate],
         ["k", top],
-        [`Height of the roof at x = ${num(x)}, in feet`, top - rate * (x - h)],
-        ["Greater x where the roof is at the height of the left wall", 2 * h],
+        [`Smaller x where the roof is ${y} feet high`, h - d],
+        [`Greater x where the roof is ${y} feet high`, h + d],
         meaning(1),
       ],
-      "The highest point gives k. Put the point at the left wall into the model to find a. Check the sign of a.",
+      "The highest point gives k. Put the point at the left wall into the model to find a. Check the sign of a. An equation for a given height has two cases.",
     );
   },
 );
@@ -1882,110 +1575,34 @@ const absFromGraphs = rotate(
 const lineChart = (m: number, b: number, from: number, to: number): Chart => ({
   kind: "curve",
   points: [
-    [from, m * from + b],
-    [to, m * to + b],
+    [from, round(m * from + b, 5)],
+    [to, round(m * to + b, 5)],
   ],
   description: `A straight line through ${point(from, m * from + b)} and ${point(to, m * to + b)}. It continues outside the window.`,
 });
-/** m, b and the two ends of the line in the picture. */
-const crossingLines: [number, number, number, number][] = [
-  [2, 1, -2, 2],
-  [-1, 3, -3, 4],
-  [1 / 2, -2, -4, 4],
-  [-3, 2, -1, 2],
-  [2 / 3, 1, -3, 6],
-  [-1 / 2, 4, -4, 6],
-  [3, -4, -1, 2],
-  [-2, -1, -3, 1],
-  [3 / 4, 2, -4, 4],
-  [1, -3, -2, 6],
-  [-3 / 2, 5, -2, 4],
-  [-1 / 3, -1, -6, 3],
-  [4, 1, -1, 1],
-  [-2 / 3, 3, -3, 6],
-  [3 / 2, -5, -2, 4],
-];
-const sideLines: [number, number, number, number][] = [
-  [2, -7, 2, 6],
-  [-1, 9, 2, 8],
-  [1 / 2, 3, -8, -2],
-  [-2, 11, 2, 6],
-  [3, -8, 1, 4],
-  [-1 / 2, -6, -10, -2],
-  [2 / 3, -5, 3, 9],
-  [-3, 14, 2, 5],
-  [1, 9, -8, -1],
-  [-3 / 2, 10, 2, 8],
-  [4, 9, -4, -2],
-  [-2 / 3, 8, 3, 9],
-  [2, 12, -7, -3],
-  [3 / 4, -4, 4, 8],
-  [-1 / 3, 7, 3, 9],
-];
 const M = "Slope m";
 const B = "Constant b";
 
-const linesFromGraphs = rotate(
-  (i) => {
-    const [m, b, from, to] = at(crossingLines, i);
-    const x = at([10, -9, 12, -15], i) * fractionBottom(m);
-    return q(
-      `Write an equation of the line in the picture. Use the form y = mx + b. Then use the equation for a point outside the picture. ${FRACTION_NOTE}`,
-      [
-        [M, m],
-        [B, b],
-        [`y for x = ${num(x)}`, m * x + b],
-      ],
-      "Read the point where the line crosses the y-axis. Read one more exact point. Divide the vertical change by the horizontal change.",
-      lineChart(m, b, from, to),
-    );
-  },
-  (i) => {
-    const m = at([-1, 2, -1 / 2, 3, 1 / 2, -3, 3 / 2], i);
-    const b = at([7, -4, 5, 1, -6], i);
-    const x1 = 2 * at([2, 1, 3, -2], i);
-    const end = x1 + 2 * at([3, 2, 4], i);
-    const x2 = end === 0 ? 2 : end;
-    return q(
-      `A graph shows a line with two labeled points: ${point(x1, m * x1 + b)} and ${point(x2, m * x2 + b)}. The line crosses the y-axis at y = ${num(b)}. Write an equation of the line in the form y = mx + b. Then find where the line has height ${frac(m * (x2 + 6) + b)}. ${FRACTION_NOTE}`,
-      [
-        [M, m],
-        [B, b],
-        [`x for y = ${frac(m * (x2 + 6) + b)}`, x2 + 6],
-      ],
-      "Use the two labeled points to find the slope. The crossing point gives the constant.",
-    );
-  },
-  (i) => {
-    const [m, b, from, to] = at(sideLines, i);
-    return q(
-      `The picture shows a part of a line. This part does not reach the y-axis. Find the equation of the line in the form y = mx + b. ${FRACTION_NOTE}`,
-      [
-        [M, m],
-        [B, b],
-      ],
-      "Read the two end points of the line. Find the slope. Then put one point into y = mx + b and solve for b.",
-      lineChart(m, b, from, to),
-    );
-  },
-  (i) => {
-    const m = at([-1, 2, -3 / 2, 4, -1 / 3, 3 / 4, -2, 5], i);
-    const k = fractionBottom(m);
-    const x1 = at([-2, 3, -4, 1, -5], i);
-    const y1 = at([5, -1, 2, 6, -3, 4, -2], i);
-    const x2 = x1 + k * at([7, 3, 2, 4], i);
-    const x3 = x1 === k ? -k : x1 - k;
-    return q(
-      `The line in a graph passes through ${point(x1, y1)} and ${point(x2, y1 + m * (x2 - x1))}. Write an equation of the line in the form y = mx + b. Then find the height of the line at x = ${num(x3)}. ${FRACTION_NOTE}`,
-      [
-        [M, m],
-        [B, y1 - m * x1],
-        [`y for x = ${num(x3)}`, y1 + m * (x3 - x1)],
-      ],
-      "Find the change in y and the change in x between the points. Then use one point to find b.",
-    );
-  },
-);
+const linesFromGraphs = rotate((i) => {
+  const m = at([2, -1, 1 / 2, -2, 3, -1 / 2, 2 / 3, -3, 1, -3 / 2, 4, -2 / 3, 3 / 4, -1 / 3], i);
+  const k = fractionBottom(m);
+  const wide = k * (Math.abs(m) * k > 2 ? 1 : 2);
+  const side = i % 4 < 2 ? 1 : -1;
+  const near = side * at([1, 2, 3], i);
+  const [from, to] = side > 0 ? [near, near + wide] : [near - wide, near];
+  const b = at([1, 4, -2, 5, -3], i) - m * from;
+  const x = to + k * at([5, 8, 10], i);
+  return q(
+    `The picture shows a part of a line. This part does not reach the y-axis. Find the equation of the line in the form y = mx + b. Then use the equation for a point outside the picture. ${FRACTION_NOTE}`,
+    [
+      [M, m],
+      [B, b],
+      [`y for x = ${num(x)}`, m * x + b],
+    ],
+    "Read the two end points of the line. Find the slope. Then put one point into y = mx + b and solve for b.",
+    lineChart(m, b, from, to),
+  );
+});
 
 // ---------- 102: linear equations from tables ----------
 
@@ -2075,11 +1692,11 @@ const linesFromTables = rotate(
     const xs = steps.map((n) => n * k);
     const y = (steps[2] + 3) * k * m + b;
     return q(
-      `The table shows three points of a linear function: ${xs.map((x) => row(x, m * x + b)).join("; ")}. The steps between the inputs are not equal. Write an equation in the form y = mx + b. Then find the input for the output ${num(y)}. ${FRACTION_NOTE}`,
+      `The table shows three points of a linear function: ${xs.map((x) => row(x, m * x + b)).join("; ")}. The steps between the inputs are not equal. Write an equation in the form y = mx + b. Then find one more output. ${FRACTION_NOTE}`,
       [
         [M, m],
         [B, b],
-        [`x for y = ${num(y)}`, (steps[2] + 3) * k],
+        [`y for x = ${num((steps[2] + 3) * k)}`, y],
       ],
       "Find the slope from two rows. Check it with the third row. Then find b.",
     );
@@ -2099,6 +1716,7 @@ export const b24: SkillQuestions[] = [
   entry("write-step-functions-from-graphs", stepsFromGraphs),
   entry("write-step-functions-from-tables", stepsFromTables),
   entry("write-step-functions-from-verbal-descriptions", stepsFromWords),
+  entry("write-and-use-step-functions-with-given-intervals", stepsWithIntervals),
   entry("describe-combined-transformations-of-absolute-value-functions", combined),
   entry("describe-dilations-of-absolute-value-functions-from-equations", absDilations),
   entry("describe-reflections-of-absolute-value-functions-from-equations", absReflections),

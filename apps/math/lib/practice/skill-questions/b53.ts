@@ -1,4 +1,4 @@
-import { graphInputs, q, round, type Chart, type Field } from "../im3-questions";
+import { graphInputs, q, round, type Field } from "../im3-questions";
 import type { SkillQuestions } from "./types";
 
 type Question = ReturnType<typeof q>;
@@ -105,6 +105,8 @@ const pick = (label: string, options: string[], correct: string): Field => [
 const FRACTION = "You can enter a fraction such as −3/4.";
 const list = (values: (number | string)[]) =>
   values.map((v) => (typeof v === "number" ? num(v) : v)).join(", ");
+/** The list that starts at another place. */
+const turn = <T>(list: T[], n: number) => list.map((_, i) => list[(i + n) % list.length]);
 const NONZERO = [-5, -4, -3, -2, -1, 1, 2, 3, 4, 5];
 const span = (from: number, to: number) =>
   Array.from({ length: to - from + 1 }, (_, i) => from + i);
@@ -143,13 +145,6 @@ const bothPoints = (first: number[], r: number, s: number): Field[] => [
   ["Point with the larger x: x-coordinate", s],
   ["Point with the larger x: y-coordinate", value(first, s)],
 ];
-/** x² + Bx + C with no, one or two real zeros. */
-const crossingCounts = [0, 1, 2].map((count) =>
-  chosen([[-6, -4, -3, -2, 1, 2, 4, 5, 6], span(-7, 12)], (B, C) => {
-    const D = B * B - 4 * C;
-    return C !== 0 && (count === 0 ? D < 0 && D > -25 : count === 1 ? D === 0 : D > 0 && D < 60);
-  }),
-);
 const surdRoots = chosen([[-5, -4, -3, -2, -1, 1, 2, 3, 4, 5], span(-6, 5)], (B, C) => {
   const D = B * B - 4 * C;
   const half = Math.sqrt(Math.max(D, 0)) / 2;
@@ -164,16 +159,6 @@ const firstCurves = [
   [1, -6, 2],
   [2, 1, -7],
 ];
-const sideways = chosen(
-  [
-    [0.25, 0.5, 1, 2],
-    [1, 2, 3, 4, 6, 8],
-    [1, 2, 3, 4, 5, 6],
-  ],
-  (k, b, n) => isWhole(n * n * (1 + b * k)) && n * n * (1 + b * k) < 90 && k * n > 0.6,
-);
-const factorText = (k: number) =>
-  k === 0.25 ? "(1/4)" : k === 0.5 ? "(1/2)" : k === 1 ? "" : num(k);
 /** The second curve so that first − second = d(x² + Bx + C). */
 const partner = (first: number[], d: number, B: number, C: number) => [
   first[0] - d,
@@ -193,15 +178,17 @@ const twoQuadratics = rotate(
     );
   },
   (i) => {
-    const [k, b, n] = at(sideways, i);
+    const row = at(twoParabolas, i + 180);
+    const { first, second } = parabolaPair(row);
     return q(
-      `Solve the system x = ${factorText(k)}y² and y² = ${sum([-b, "x"], [n * n * (1 + b * k), ""])}. The two graphs meet at two points. The points have the same x-coordinate. ${FRACTION}`,
+      `Solve the system x = ${poly(first, "y")} and x = ${poly(second, "y")}. The two graphs open to the side. Give both intersection points.`,
       [
-        ["x-coordinate of the two points", k * n * n],
-        ["Smaller y-coordinate", -n],
-        ["Larger y-coordinate", n],
+        ["Point with the smaller y: x-coordinate", value(first, row[4])],
+        ["Point with the smaller y: y-coordinate", row[4]],
+        ["Point with the larger y: x-coordinate", value(first, row[5])],
+        ["Point with the larger y: y-coordinate", row[5]],
       ],
-      "One equation gives an expression for y². Put this expression in the other equation in place of y².",
+      "Each expression equals x. Set the two expressions equal and solve the quadratic equation for y. Then find x for each value of y.",
     );
   },
   (i) => {
@@ -212,21 +199,6 @@ const twoQuadratics = rotate(
       `Solve the system ${left} = ${num(-first[2])} and y = ${poly(second)} algebraically. Give both solutions as ordered pairs.`,
       bothPoints(first, row[4], row[5]),
       "Put the expression for y from the second equation in the first equation. Use parentheses. Then collect the terms.",
-    );
-  },
-  (i) => {
-    const count = [2, 0, 1][i % 3];
-    const [B, C] = at(crossingCounts[count], Math.floor(i / 3));
-    const first = at(firstCurves, i);
-    const second = partner(first, gaps(i, first[0]), B, C);
-    return q(
-      `Two parabolas have the equations y = ${poly(first)} and y = ${poly(second)}. Eliminate y. Write the new equation as x² + bx + c = 0. Then find how many points the parabolas have in common.`,
-      [
-        ["Value of b", B],
-        ["Value of c", C],
-        ["Number of common points", count],
-      ],
-      "Set the two expressions equal. Divide by the coefficient of x². Then use the discriminant b² − 4ac.",
     );
   },
   (i) => {
@@ -379,70 +351,14 @@ const triples = chosen(
   ],
   (r, s, t, k) => Math.abs(k * r * s * t) < 90,
 );
-const tableCubics = chosen(
-  [
-    [1, -1, 2, -2],
-    [-4, -2, -1, 1, 3, 4],
-    [-7, -5, -3, 2, 4],
-    [-6, -1, 2, 5],
-  ],
-  (a, b, c, d) =>
-    [-2, -1, 1, 2].every((x) => {
-      const y = value([a, b, c, d], x);
-      return Math.abs(y) < 41 && y !== 0;
-    }),
-);
-/** Zeros of a curve, and a vertical shift as a part of its height. */
-const curveSpecs: [roots: number[], shift: number][] = [
-  [[-3, 0, 2], 0],
-  [[-2, 2], 0],
-  [[-3, -1, 1, 3], 0],
-  [[-2, -2, 2], 0],
-  [[-3, 0, 3], 1.4],
-  [[-3, -1, 2, 4], 0],
-  [[-2, -2, 2, 2], 0],
-  [[-1, 3, 3], 0],
-  [[-4, -2, 0, 1, 3], 0],
-  [[-3, 0, 0, 3], 0],
-  [[-1, 2, 4], 0],
-  [[-4, -1, 1, 4], 1.3],
-  [[-2, 1, 4], -1.4],
-  [[-4, 1], 0],
-  [[-3, -2, 0, 2, 3], 0],
-];
-const curveOf = ([roots, shift]: [number[], number], direction: number) => {
-  const p = fromRoots(1, ...roots);
-  const inner = Array.from({ length: 201 }, (_, k) => {
-    const x = roots[0] + ((roots[roots.length - 1] - roots[0]) * k) / 200;
-    return Math.abs(value(p, x));
-  });
-  const scale = (direction * 6) / Math.max(...inner) / (1 + Math.abs(shift) / 2);
-  const f = (x: number) => scale * value(p, x) + shift * 3 * direction;
-  const points = Array.from({ length: 281 }, (_, k): [number, number] => {
-    const x = round(-7 + k / 20, 2);
-    return [x, round(f(x), 3)];
-  }).filter(([, y]) => Math.abs(y) <= 10);
-  return { f, points };
-};
-const describeCurve = (points: [number, number][]) =>
-  `One smooth curve. It goes through ${points
-    .filter(([x]) => isWhole(x))
-    .map(([x, y]) => pt(x, round(y, 1)))
-    .join(", ")}. Each end continues in the same direction outside the window.`;
-const turns = (points: [number, number][]) => {
-  const steps = points.slice(1).map(([, y], k) => Math.sign(y - points[k][1]));
-  const moves = steps.filter((s) => s !== 0);
-  return moves.slice(1).filter((s, k) => s !== moves[k]).length;
-};
-const meets = (specs: [number[], number], points: [number, number][]) => {
-  if (specs[1] === 0) return new Set(specs[0]).size;
-  return points.slice(1).filter(([, y], k) => y * points[k][1] < 0).length;
-};
-
 const polynomialGraphs = rotate(
   (i) => {
     const [size, r, s] = at(touching, i);
     const a = signOf(i) * size;
+    const [S, R] = [num(s), num(r)];
+    // The graph touches the x-axis at r, so f(r) = 0 is not above the axis.
+    const right = r > s ? `${S} < x < ${R} and x > ${R}` : `x > ${S}`;
+    const left = r < s ? `x < ${R} and ${R} < x < ${S}` : `x < ${S}`;
     return q(
       `Sketch P(x) = ${lead(a)}${inside(r)}²${inside(s)}. Find the key features for your graph.`,
       [
@@ -450,21 +366,13 @@ const polynomialGraphs = rotate(
         ["x-coordinate where the graph touches the x-axis and turns back", r],
         ["x-coordinate where the graph crosses the x-axis", s],
         shape(a, 3),
+        pick(
+          "The graph is above the x-axis for",
+          turn([right, left, `x > ${R}`, `x < ${R}`], i),
+          a > 0 ? right : left,
+        ),
       ],
       "Find the zeros from the factors. Look at the exponent of each factor. Then use x = 0 and the leading term.",
-    );
-  },
-  (i) => {
-    const row = at(tableCubics, i);
-    const quartic = i % 2 === 1;
-    const p = quartic ? [signOf((i - 1) / 2), 0, row[1], row[2], row[3]] : row;
-    const xs = [-2, -1, 1, 2];
-    const ys = xs.map((x) => value(p, x));
-    return q(
-      `Make a table for the graph of f(x) = ${poly(p)}. The app plots each point that you calculate. Use the points and the leading term to sketch the full graph.`,
-      [...xs.map((x, k): Field => [`f(${num(x)})`, ys[k]]), shape(p[0], p.length - 1)],
-      "Put each x-value in parentheses. Calculate the powers first. Then look at the leading term for the ends.",
-      graphInputs(xs, ys, "The plane shows the points from your table."),
     );
   },
   (i) => {
@@ -480,6 +388,7 @@ const polynomialGraphs = rotate(
         ["Middle zero", s],
         ["Largest zero", t],
         [`f(${num(t + 1)})`, value(fromRoots(a, r, s, t), t + 1)],
+        shape(a, 3),
         pick(
           "The graph is above the x-axis for",
           [above, below, `x < ${R} and x > ${T}`, `${R} < x < ${T}`],
@@ -489,38 +398,10 @@ const polynomialGraphs = rotate(
       "Mark the zeros on the x-axis. They divide the axis into parts. Find the sign of f(x) in each part.",
     );
   },
-  (i) => {
-    const spec = at(curveSpecs, i);
-    const direction = signOf(Math.floor(i / 2) + 1);
-    const { points } = curveOf(spec, direction);
-    const count = turns(points);
-    return q(
-      "The graph shows all the turning points of a polynomial function f. Each end continues in the same direction. Read the features of the graph.",
-      [
-        ["Number of different real zeros", meets(spec, points)],
-        ["Number of turning points", count],
-        pick(
-          "Degree and leading coefficient of f",
-          [
-            "Even degree, positive leading coefficient",
-            "Even degree, negative leading coefficient",
-            "Odd degree, positive leading coefficient",
-            "Odd degree, negative leading coefficient",
-          ],
-          `${spec[0].length % 2 ? "Odd" : "Even"} degree, ${direction > 0 ? "positive" : "negative"} leading coefficient`,
-        ),
-      ],
-      "Count the points where the curve meets the x-axis. Then count the changes from up to down or from down to up. Compare the two ends.",
-      { kind: "curve", points, description: describeCurve(points) },
-    );
-  },
 );
 
 // ---------- 772: power functions ----------
 
-const RANGES = ["All real numbers", "y ≥ 0", "y ≤ 0"];
-const range = (a: number, n: number) =>
-  pick("Range", RANGES, n % 2 ? RANGES[0] : a > 0 ? RANGES[1] : RANGES[2]);
 /** The coefficient top/bottom as text. */
 const coefficient = (top: number, bottom: number) =>
   bottom === 1 ? lead(top) : `${top < 0 ? "−" : ""}(${Math.abs(top)}/${bottom})`;
@@ -539,20 +420,8 @@ const FALLS = [
   "For all real numbers",
   "The function never decreases",
 ];
-const SYMMETRIES = [
-  "Symmetric in the vertical axis",
-  "Symmetric about the origin",
-  "Symmetric in the horizontal axis",
-  "No symmetry",
-];
-const powerModels: [string, string, string, number, number[], string][] = [
-  ["The volume of a cone-shaped drill bit", "V", "r", 3, [0.6, 0.2, 1.1], "cubic centimeters"],
-  ["The stopping distance of a cart", "d", "v", 2, [0.4, 0.3, 0.7], "meters"],
-  ["The power from a small wind turbine", "P", "w", 3, [0.5, 1.2, 0.8], "watts"],
-  ["The load on a square beam", "L", "s", 4, [0.5, 0.2, 0.3], "newtons"],
-  ["The area of a mirror", "A", "w", 2, [1.5, 0.8, 2.5], "square centimeters"],
-];
-
+const falls = (a: number, n: number) =>
+  pick("Where f decreases", FALLS, n % 2 ? FALLS[a > 0 ? 3 : 2] : FALLS[a > 0 ? 0 : 1]);
 const powerFunctions = rotate(
   (i) => {
     const [top, bottom] = at(powerCoefficients, i);
@@ -563,9 +432,9 @@ const powerFunctions = rotate(
     const xs = [-2, -1, 1, 2];
     const ys = xs.map((x) => a * x ** n);
     return q(
-      `Make a table for the graph of y = ${coefficient(Math.sign(a) * top, bottom)}${pow("x", n)}. The app plots each point that you calculate. Then give the range. ${FRACTION}`,
-      [...xs.map((x, k): Field => [`y for x = ${num(x)}`, ys[k]]), range(a, n)],
-      "Calculate the power first. Then multiply by the coefficient. A negative number has a positive even power.",
+      `Make a table for the graph of y = ${coefficient(Math.sign(a) * top, bottom)}${pow("x", n)}. The app plots each point that you calculate. Then describe the graph of f(x) = y. ${FRACTION}`,
+      [...xs.map((x, k): Field => [`y for x = ${num(x)}`, ys[k]]), ends(a, n), falls(a, n)],
+      "Calculate the power first. Then multiply by the coefficient. Look at the two ends of the graph.",
       graphInputs(xs, ys, "The plane shows the points from your table."),
     );
   },
@@ -577,12 +446,7 @@ const powerFunctions = rotate(
     const c = 2 + (i % 3);
     return q(
       `Graph f(x) = ${coefficient(signOf(j) * top, bottom)}${pow("x", n)}. Use one point on each side of the y-axis and the two ends. ${FRACTION}`,
-      [
-        [`f(−${c})`, a * (-c) ** n],
-        [`f(${c})`, a * c ** n],
-        ends(a, n),
-        pick("Where f decreases", FALLS, n % 2 ? FALLS[a > 0 ? 3 : 2] : FALLS[a > 0 ? 0 : 1]),
-      ],
+      [[`f(−${c})`, a * (-c) ** n], [`f(${c})`, a * c ** n], ends(a, n), falls(a, n)],
       "Compare the heights of the two points and the origin. Then use the exponent and the sign of the coefficient.",
     );
   },
@@ -592,27 +456,8 @@ const powerFunctions = rotate(
     const a = signOf(j) * [3, 0.5, 1, 2, 5, 1.5, 4][i % 7];
     return q(
       `The graph of f(x) = axⁿ passes through ${pt(1, a)} and ${pt(2, a * 2 ** n)}. The exponent n is a positive integer. Find a and n. Then describe the graph.`,
-      [["Value of a", a], ["Value of n", n], [`f(−2)`, a * (-2) ** n], ends(a, n)],
+      [["Value of a", a], ["Value of n", n], [`f(−2)`, a * (-2) ** n], ends(a, n), falls(a, n)],
       "Put x = 1 in the rule. This gives a. Then use the second point to find the power of 2.",
-    );
-  },
-  (i) => {
-    const [thing, y, x, n, sizes, unit] = at(powerModels, i);
-    const a = sizes[Math.floor(i / 5) % 3];
-    const c = 3 + (i % 4);
-    const times = 2 + (i % 2);
-    const source = x === "r" ? "radius" : x === "v" ? "speed" : x === "w" ? "width" : "side";
-    const input = y === "P" ? "wind speed" : source;
-    const measure = input.endsWith("speed") ? "meters for each second" : "centimeters";
-    return q(
-      `${thing} is modeled by ${y} = ${num(a)}${pow(x, n)}, with ${y} in ${unit}. The variable ${x} is the ${input} in ${measure}. Find two points for the graph and compare them. Then think of the full graph of the same rule for all real numbers ${x}.`,
-      [
-        [`${y} for ${x} = ${c}`, tidy(a * c ** n)],
-        [`${y} for ${x} = ${c * times}`, tidy(a * (c * times) ** n)],
-        [`When ${x} is multiplied by ${times}, ${y} is multiplied by this number`, times ** n],
-        pick("Symmetry of the full graph", SYMMETRIES, SYMMETRIES[n % 2]),
-      ],
-      "Calculate the power before you multiply. Divide the second result by the first result. For the full graph, compare the outputs of 1 and −1.",
     );
   },
 );
@@ -651,17 +496,6 @@ const tenthQuartics = chosen(
     return z.length === 2 && z[0] < 0 && z[1] > 0 && Math.abs(z[0]) < 4 && nearTenth(p);
   },
 );
-const halfZeros = chosen(
-  [
-    [-7, -5, -4, -3],
-    [-1, 0, 1, 2],
-    [4, 5, 7, 8],
-    [-1, 1],
-  ],
-  (r, s, t) => (r + s + t) % 2 !== 0,
-);
-const jitters = [0.06, -0.08, 0.1, -0.05, 0.08, -0.1, 0.04];
-
 const approximateZeros = rotate(
   (i) => {
     const p = i % 2 ? at(tenthCubics, i) : at(tenthQuadratics, i);
@@ -677,21 +511,6 @@ const approximateZeros = rotate(
         ["Zero, to the nearest tenth", round(z, 1) + 0],
       ],
       "Calculate the heights of the two points. The graph crosses the x-axis between them. Decide which point is nearer to the crossing.",
-    );
-  },
-  (i) => {
-    const [r, s, t, d] = at(halfZeros, i);
-    const roots = [r, s, t].map((h, k) => h / 2 + jitters[(i + 3 * k) % 7]);
-    const { points } = curveOf([roots, 0], d);
-    return q(
-      "The graph shows a cubic function f and all its real zeros. Read the graph. Estimate each zero to the nearest half unit, for example −3.5 or 2.",
-      [
-        ["Smallest zero, to the nearest 0.5", r / 2],
-        ["Middle zero, to the nearest 0.5", s / 2],
-        ["Largest zero, to the nearest 0.5", t / 2],
-      ],
-      "Find each point where the curve crosses the x-axis. Compare the point with the two nearest grid lines.",
-      { kind: "curve", points, description: describeCurve(points) },
     );
   },
   (i) => {
@@ -1087,13 +906,6 @@ const quotientTerms = chosen([
 ]);
 const divide = (top: string, bottom: string, i: number) =>
   [`(${top}) ÷ (${bottom})`, `(${top})(${bottom})⁻¹`, `(${top})/(${bottom})`][i % 3];
-const strips = [
-  ["A garden bed", "m", "square meters"],
-  ["A poster", "cm", "square centimeters"],
-  ["A floor", "ft", "square feet"],
-  ["A solar panel", "in.", "square inches"],
-];
-
 const byMonomial = rotate(
   (i) => {
     const [a, b, c, k] = at(quotientTerms, i);
@@ -1113,7 +925,7 @@ const byMonomial = rotate(
     const divisor = other ? pow(y, r) : m(p, r);
     const lift = other ? p : 0;
     return q(
-      `Simplify ${divide(top, k + divisor, i)}. Divide each term by the monomial. Keep the order of the terms. Use the original divisor for the restriction.`,
+      `Simplify (${top})(${k + divisor})⁻¹. Divide each term by the monomial. Keep the order of the terms. Use the original divisor for the restriction.`,
       [
         ["First term of the quotient: coefficient", a],
         [`First term of the quotient: exponent of ${x}`, e1 + lift],
@@ -1121,7 +933,7 @@ const byMonomial = rotate(
         ["Last term of the quotient: coefficient", c],
         pick("Restriction on the variables", limits, limits[one ? 0 : other ? 1 : 2]),
       ],
-      "Divide the coefficients. Subtract the exponents of the same variable. The divisor cannot be zero.",
+      "Divide the coefficients. Subtract the exponents of the same variable. The exponent −1 shows a divisor. The divisor cannot be zero.",
     );
   },
   (i) => {
@@ -1144,14 +956,14 @@ const byMonomial = rotate(
       [d * divisor, pow(x, p)],
     );
     return q(
-      `Simplify ${divide(top, num(divisor) + pow(x, p), i + 1)} for ${x} ≠ 0. Write the quotient with the powers of ${x} in decreasing order.`,
+      `Simplify (${top})(${num(divisor) + pow(x, p)})⁻¹ for ${x} ≠ 0. Write the quotient with the powers of ${x} in decreasing order.`,
       [
         ["Exponent of the first term", e],
         ...terms
           .filter(([t]) => t !== 0)
           .map(([t], n): Field => [`Coefficient of term ${n + 1}`, t]),
       ],
-      "Write the division as separate fractions. Give each fraction the same divisor. Watch the signs.",
+      "The exponent −1 shows a divisor. Write the division as separate fractions. Give each fraction the same divisor. Watch the signs.",
     );
   },
   (i) => {
@@ -1170,22 +982,6 @@ const byMonomial = rotate(
         ["Last term: value of n", below],
       ],
       "Subtract the exponents for each term. A negative exponent moves the power to the denominator.",
-    );
-  },
-  (i) => {
-    const [a, b, c, k] = at(quotientTerms, i + 180);
-    const [thing, unit, area] = at(strips, i);
-    const size = [Math.abs(a), Math.abs(b), Math.abs(c)];
-    const p = 1 + (i % 2);
-    const top = poly([...size.map((s) => s * k), ...Array.from({ length: p }, () => 0)]);
-    return q(
-      `${thing} is a rectangle. Its area is ${top} ${area}. Its width is ${k}${pow("x", p)} ${unit}, with x > 0. Divide to find the length as ax² + bx + c.`,
-      [
-        ["Value of a", size[0]],
-        ["Value of b", size[1]],
-        ["Value of c", size[2]],
-      ],
-      "Length equals area divided by width. Divide each term of the area by the width.",
     );
   },
 );
@@ -1266,23 +1062,6 @@ const syntheticDivision = rotate(
     );
   },
   (i) => {
-    const [b, c, a, m, n, r] = at(unusual, i);
-    const p = product([a, m, n], [b, -c]);
-    p[3] += r;
-    const divisor = sum([b, "x"], [-c, ""]);
-    return q(
-      `Use synthetic division for (${poly(p)}) ÷ (${divisor}). Write the answer as Ax² + Bx + C + R/(${divisor}). ${FRACTION}`,
-      [
-        ["Number that you write in the synthetic division box", c / b],
-        ["Value of A", a],
-        ["Value of B", m],
-        ["Value of C", n],
-        ["Value of R", r],
-      ],
-      `Divide the dividend and the divisor by ${b} first. Then the divisor has the form x − a.`,
-    );
-  },
-  (i) => {
     const [a, b, c, r, s] = at(quotientRows, i + 100);
     const p = divided([a, b, c], s, r);
     const top: (number | string)[] = [...p];
@@ -1306,6 +1085,24 @@ const syntheticDivision = rotate(
     );
   },
 );
+
+const leadingDivisor = (i: number) => {
+  const [b, c, a, m, n, r] = at(unusual, i);
+  const p = product([a, m, n], [b, -c]);
+  p[3] += r;
+  const divisor = sum([b, "x"], [-c, ""]);
+  return q(
+    `Use synthetic division for (${poly(p)}) ÷ (${divisor}). Write the answer as Ax² + Bx + C + R/(${divisor}). ${FRACTION}`,
+    [
+      ["Number that you write in the synthetic division box", c / b],
+      ["Value of A", a],
+      ["Value of B", m],
+      ["Value of C", n],
+      ["Value of R", r],
+    ],
+    `Divide the dividend and the divisor by ${b} first. Then the divisor has the form x − a.`,
+  );
+};
 
 // ---------- 780: probability from a binomial expansion ----------
 
@@ -1429,7 +1226,6 @@ const binomialProbability = rotate(
 /** The coefficients of (ax + b)ⁿ. */
 const expand = (a: number, b: number, n: number) =>
   pascal(n).map((c, k) => tidy(c * a ** (n - k) * b ** k));
-const plainPowers = chosen([[3, 4, 5], NONZERO.concat(-6, 6)], (n, b) => n < 5 || Math.abs(b) < 4);
 const scaledPowers = chosen(
   [
     [3, 4],
@@ -1441,7 +1237,7 @@ const scaledPowers = chosen(
 const twoLetterPowers = chosen(
   [
     [5, 6, 7],
-    [1, 2, 3, 4],
+    [2, 3, 4, 5],
     [-3, -2, -1, 2, 3],
     [1, 2],
   ],
@@ -1451,15 +1247,10 @@ const twoLetterPowers = chosen(
     Math.max(...expand(a, b, n).map(Math.abs)) < 30000 &&
     k < n - 2,
 );
-const partPowers = chosen([
-  [3, 4],
-  [2, 3, 4, 5],
-  [1, -1],
-]);
 const rowTerms = chosen(
   [
     [5, 6, 7, 8],
-    [1, 2, 3],
+    [2, 3, 4],
     [2, 3, 5, 7],
     [3, 4, 5],
   ],
@@ -1473,15 +1264,6 @@ const inOrder = (coefficients: number[], x: string, from = 1): Field[] =>
   });
 
 const binomialPowers = rotate(
-  (i) => {
-    const [n, b] = at(plainPowers, i);
-    const x = ["x", "m", "d", "z"][i % 4];
-    return q(
-      `Use Pascal’s triangle to expand (${sum([1, x], [b, ""])})${sup(n)}. The first term is ${pow(x, n)}. Give all the other coefficients of the expansion.`,
-      inOrder(expand(1, b, n), x),
-      "Use the row of Pascal’s triangle for the exponent. The power of the second term increases by 1 in each term.",
-    );
-  },
   (i) => {
     const [n, a, b] = at(scaledPowers, i);
     return q(
@@ -1503,23 +1285,6 @@ const binomialPowers = rotate(
         [label(k + 2), all[k + 2]],
       ],
       `The two exponents in each term have the sum ${n}. Raise the coefficient and the variable to the power.`,
-    );
-  },
-  (i) => {
-    const [n, m, s] = at(partPowers, i);
-    const x = ["x", "p", "h"][i % 3];
-    return q(
-      `Expand (${x} ${s > 0 ? "+" : "−"} 1/${m})${sup(n)}. The first term is ${pow(x, n)}. Give each other coefficient as a fraction or an integer. ${FRACTION}`,
-      pascal(n)
-        .slice(1)
-        .map((c, k): Field => {
-          const power = n - 1 - k;
-          return [
-            power ? `Coefficient of ${pow(x, power)}` : "Constant term",
-            (c * s ** (k + 1)) / m ** (k + 1),
-          ];
-        }),
-      "Raise the fraction to a power for each term. Multiply by the Pascal number. Then simplify.",
     );
   },
   (i) => {
@@ -1564,23 +1329,6 @@ const twoTermCubics = chosen(
   ],
   (a, b, d) => clearZeros([a, b, 0, d], 3),
 );
-const crates = [1, 3].map((count) =>
-  chosen(
-    [
-      [1, 2, 3, 4, 5],
-      [4, 6, 7, 8, 9],
-      [6, 9, 14, 20, 30, 45, 120, 200, 350, 500],
-    ],
-    (a, b, v) => a < b && clearZeros([1, a + b, a * b, -v], count),
-  ),
-);
-const crateNames = [
-  "A shipping box",
-  "A water tank",
-  "A planter",
-  "An animal pool",
-  "A storage bin",
-];
 const quarticRows = [2, 4].map((count) =>
   chosen(
     [
@@ -1592,21 +1340,14 @@ const quarticRows = [2, 4].map((count) =>
     (b, c, d, e) => clearZeros([1, b, c, d, e], count) && (b !== 0 || d !== 0),
   ),
 );
-const lineCubics = chosen(
-  [
-    [-4, -3, -2, -1],
-    [0, 1, 2],
-    [2, 3, 4],
-    [-2, -1, 1, 2],
-    [-3, -1, 2, 4],
-  ],
-  (r, s, t, m, n) =>
-    s < t &&
-    t - r < 7 &&
-    -r * s * t + n !== 0 &&
-    r * s + r * t + s * t + m !== 0 &&
-    Math.max(...[r, r - 0.4, t, t + 0.4].map((x) => Math.abs(m * x + n))) < 12,
-);
+/** The right side of an equation. Each term has a like term on the left side. */
+const otherSide = (i: number) => [
+  at([2, 0, -1, 3, 0, -2, 1], i),
+  at([-3, 4, 2, 5, -2], i),
+  at([6, -5, 8, -7, 3, 10], i),
+];
+const plus = (p: number[], other: number[]) =>
+  p.map((c, k) => c + (other[k - (p.length - other.length)] ?? 0));
 
 const solveByGraphing = rotate(
   (i) => {
@@ -1614,23 +1355,11 @@ const solveByGraphing = rotate(
     const three = i % 3 !== 2;
     const [k, e, , g] = three ? [1, b, c, d] : (([u, v, w]) => [u, v, 0, w])(at(twoTermCubics, i));
     const p = three ? [1, b, c, d] : [k, e, 0, g];
-    const [left, right] = three
-      ? i % 3 === 0
-        ? [
-            [1, b, 0, d],
-            [-c, 0],
-          ]
-        : [
-            [1, 0, c, 0],
-            [-b, 0, -d],
-          ]
-      : [
-          [k, 0, 0, g],
-          [-e, 0, 0],
-        ];
+    const right = otherSide(i);
+    const left = plus(p, right);
     const z = zeros(p);
     return q(
-      `Solve ${poly(left)} = ${poly(right)} by graphing one polynomial function. Write the equation with 0 on the right side. Keep the x³ term positive. Then use a graphing calculator to find each x-intercept.`,
+      `Solve ${poly(left)} = ${poly(right)} by graphing one polynomial function. Write the equation with 0 on the right side and combine the like terms. Then use a graphing calculator to find each x-intercept.`,
       [
         ["Constant term of the related function", p[3]],
         ["Smallest solution, to the nearest hundredth", round(z[0]) + 0],
@@ -1641,67 +1370,28 @@ const solveByGraphing = rotate(
     );
   },
   (i) => {
-    const [r, s, t, m, n] = at(lineCubics, i);
-    const cubic = fromRoots(1, r, s, t).map((c, k) => (k === 2 ? c + m : k === 3 ? c + n : c));
-    const from = r - 0.4;
-    const to = t + 0.4;
-    const xs = Array.from({ length: 81 }, (_, k) => round(from + ((to - from) * k) / 80, 4));
-    const points = xs.map((x): [number, number] => [x, round(value(cubic, x), 4)]);
-    const chart: Chart = {
-      kind: "curve",
-      points,
-      comparison: [from, to].map((x): [number, number] => [round(x, 4), round(m * x + n, 4)]),
-      description: `The solid curve is the graph of y = ${poly(cubic)}. The dashed line is the graph of y = ${poly([m, n])}. All their common points are in the window.`,
-    };
-    return q(
-      `The solid curve is y = ${poly(cubic)}. The dashed line is y = ${poly([m, n])}. Use the graphs to solve ${poly(cubic)} = ${poly([m, n])}. All the solutions are integers.`,
-      [
-        ["Smallest solution", r],
-        ["Middle solution", s],
-        ["Largest solution", t],
-      ],
-      "Find the points where the curve and the line meet. Decide which coordinate solves the equation. Check it in the equation.",
-      chart,
-    );
-  },
-  (i) => {
     const four = i % 2 === 1;
     const p = [1, ...at(quarticRows[four ? 1 : 0], i)];
     const z = zeros(p);
-    const [left, right] =
-      p[1] !== 0
+    const right = otherSide(i + 4);
+    const left = plus(p, right);
+    return q(
+      `Solve ${poly(left)} = ${poly(right)} by graphing. Write the equation with 0 on the right side and combine the like terms. Use the x-intercepts of the related function. ${four ? "Give all four real solutions in increasing order." : "Give the number of real solutions, the smallest one and the largest one."}`,
+      four
         ? [
-            [1, 0, p[2], p[3], p[4]],
-            [-p[1], 0, 0, 0],
+            ["Constant term of the related function", p[4]],
+            ...z.map((r, k): Field => [
+              `Solution ${k + 1}, to the nearest hundredth`,
+              round(r) + 0,
+            ]),
           ]
         : [
-            [1, 0, p[2], 0, p[4]],
-            [-p[3], 0],
-          ];
-    return q(
-      `Solve ${poly(left)} = ${poly(right)} by graphing. Use a related function and its x-intercepts. ${four ? "Give all four real solutions in increasing order." : "Give the number of real solutions, the smallest one and the largest one."}`,
-      four
-        ? z.map((r, k): Field => [`Solution ${k + 1}, to the nearest hundredth`, round(r) + 0])
-        : [
+            ["Constant term of the related function", p[4]],
             ["Number of real solutions", z.length],
             ["Smallest solution, to the nearest hundredth", round(z[0]) + 0],
             ["Largest solution, to the nearest hundredth", round(z[1]) + 0],
           ],
       "Write the equation with 0 on one side. Use a window that shows all the turning points of the graph.",
-    );
-  },
-  (i) => {
-    const count = [1, 3, 3, 1][i % 4];
-    const [a, b, v] = at(crates[count === 1 ? 0 : 1], i);
-    const x = Math.max(...zeros([1, a + b, a * b, -v]));
-    return q(
-      `${at(crateNames, i)} is x feet wide, x + ${a} feet deep and x + ${b} feet long. Its volume is ${v} cubic feet. Graph both sides of x(x + ${a})(x + ${b}) = ${v} and find each intersection. Then use the value of x that is possible for a length.`,
-      [
-        ["Value of x, to the nearest hundredth", round(x)],
-        ["Length, to the nearest hundredth of a foot", round(round(x) + b)],
-        ["Number of real solutions of the equation", count],
-      ],
-      "Enter the left side and the right side as two functions. Use the intersect feature. Look at negative x-values too.",
     );
   },
 );
@@ -1716,20 +1406,8 @@ const CUBE_LETTERS = [
   ["p", "q"],
   ["r", "t"],
 ];
-const sixthBases = chosen([span(1, 5), span(1, 5)], (a, b) => gcd(a, b) === 1 && a + b > 2);
 const cubeText = (A: number, x: string, B: number, y: string) =>
   sum([A ** 3, `${x}³`], [B ** 3, `${y}³`]);
-const FACTORS = [
-  "Sum or difference of two cubes. No common factor",
-  "Common factor first. Then sum or difference of two cubes",
-  "Prime over the integers",
-];
-const primeCubics = chosen(
-  [span(1, 10), span(2, 12)],
-  (a, b) =>
-    gcd(a, b) === 1 && !(isWhole(round(Math.cbrt(a), 9)) && isWhole(round(Math.cbrt(b), 9))),
-);
-
 const cubes = rotate(
   (i) => {
     const [a, size] = at(cubeBases, i);
@@ -1745,49 +1423,6 @@ const cubes = rotate(
         ["Value of E", b * b],
       ],
       "Write each term as the cube of a monomial. Then use the pattern for a sum or a difference of cubes.",
-    );
-  },
-  (i) => {
-    const [a, size] = at(cubeBases, i + 8);
-    const b = signOf(i + 1) * size;
-    const k = 2 + (i % 4);
-    const [x, y] = at(CUBE_LETTERS, i + 2);
-    const [m, n] = [
-      [1, 0],
-      [2, 1],
-      [0, 2],
-      [1, 1],
-    ][i % 4];
-    const shared = pow(x, m) + pow(y, n);
-    const text = sum(
-      [k * a ** 3, pow(x, m + 3) + pow(y, n)],
-      [k * b ** 3, pow(x, m) + pow(y, n + 3)],
-    );
-    return q(
-      `Factor ${text} completely. Take out the greatest common factor first. Write the result as K${shared}(A${x} + B${y})(C${x}² + D${x}${y} + E${y}²) with A > 0.`,
-      [
-        ["Value of K", k],
-        ["Value of A", a],
-        ["Value of B", b],
-        ["Value of D", -a * b],
-        ["Value of E", b * b],
-      ],
-      "Divide both terms by the greatest common factor. Then find the cube bases of the terms in parentheses.",
-    );
-  },
-  (i) => {
-    const [a, b] = at(sixthBases, i);
-    const [x, y] = at(CUBE_LETTERS, i + 1);
-    return q(
-      `Factor ${sum([a ** 6, `${x}⁶`], [-(b ** 6), `${y}⁶`])} completely. Use the difference of squares first. Write the result as (A${x} + B${y})(C${x}² − D${x}${y} + E${y}²)(A${x} − B${y})(C${x}² + D${x}${y} + E${y}²). All five values are positive.`,
-      [
-        ["Value of A", a],
-        ["Value of B", b],
-        ["Value of C", a * a],
-        ["Value of D", a * b],
-        ["Value of E", b * b],
-      ],
-      "Write each term as the square of a cube. This gives a sum of cubes and a difference of cubes.",
     );
   },
   (i) => {
@@ -1807,28 +1442,36 @@ const cubes = rotate(
       `Find the monomial that has ${pow(y, 3 * p)} as its cube. Divide the exponent by 3.`,
     );
   },
-  (i) => {
-    const block = Math.floor(i / 3);
-    const types = [i % 3, (i + block + 1) % 3, (i + 2 * block + 2) % 3];
-    const text = types.map((type, k) => {
-      const s = signOf(i + k);
-      const x = ["x", "w", "c"][k];
-      const [a, b] = at(cubeBases, 3 * i + k);
-      if (type === 0) return sum([a ** 3, `${x}³`], [s * b ** 3, "y³"]);
-      if (type === 1) {
-        const m = 2 + ((i + k) % 5);
-        return sum([m * a ** 3, `${x}⁴`], [m * s * b ** 3, `${x}y³`]);
-      }
-      const [c, d] = at(primeCubics, 3 * i + k);
-      return sum([c, `${x}³`], [s * d, "y³"]);
-    });
-    return q(
-      `Decide how to factor each polynomial over the integers. Polynomial 1: ${text[0]}. Polynomial 2: ${text[1]}. Polynomial 3: ${text[2]}.`,
-      types.map((type, k) => pick(`Polynomial ${k + 1}`, FACTORS, FACTORS[type])),
-      "Look for a common factor first. Then test if each coefficient is the cube of an integer.",
-    );
-  },
 );
+
+const cubesWithFactor = (i: number) => {
+  const [a, size] = at(cubeBases, i + 8);
+  const b = signOf(i + 1) * size;
+  const k = 2 + (i % 5);
+  const [x, y] = at(CUBE_LETTERS, i + 2);
+  const [m, n] = [
+    [1, 0],
+    [2, 1],
+    [0, 2],
+    [1, 1],
+  ][i % 4];
+  const shared = pow(x, m) + pow(y, n);
+  const text = sum(
+    [k * a ** 3, pow(x, m + 3) + pow(y, n)],
+    [k * b ** 3, pow(x, m) + pow(y, n + 3)],
+  );
+  return q(
+    `Factor ${text} completely. Take out the greatest common factor first. Write the result as K${shared}(A${x} + B${y})(C${x}² + D${x}${y} + E${y}²) with A > 0.`,
+    [
+      ["Value of K", k],
+      ["Value of A", a],
+      ["Value of B", b],
+      ["Value of D", -a * b],
+      ["Value of E", b * b],
+    ],
+    "Divide both terms by the greatest common factor. Then find the cube bases of the terms in parentheses.",
+  );
+};
 
 // ---------- 784: equations by factoring ----------
 
@@ -1852,62 +1495,48 @@ const commonFactors = chosen(
 const largerSets = chosen([
   [1, 2, 4],
   [1, 2, 3, 4],
-  [5, 6, 7, 9],
+  [5, 6, 7, 9, 10],
 ]);
 const nested = chosen([
   [2, 3, 4, 5],
   [2, 3, 4, 5, 6, 7],
 ]);
-const realAndNot = chosen([[1, 2, 3], [-7, -5, -3, -2, 2, 4, 6], span(1, 6)]);
 const three = (values: number[]): Field[] => {
   const s = [...values].sort((a, b) => a - b);
   return ["Smallest", "Middle", "Largest"].map((n, k): Field => [`${n} solution`, s[k] + 0]);
 };
 
-const byFactoring = rotate(
-  (i) => {
-    const [p, r, m] = at(groupings, i);
-    return q(
-      `Solve ${poly(product([p * p, 0, -r * r], [1, m]))} = 0. Factor by grouping. Then factor completely and use the Zero Product Property. ${FRACTION}`,
-      three([-r / p, r / p, -m]),
-      "Put the first two terms in one group and the last two terms in the other group. Take a common factor from each group.",
-    );
-  },
-  (i) => {
-    const [k, r, s, e] = i % 3 === 1 ? [at(largerSets, i), 1].flat() : at(commonFactors, i);
-    const x = ["a", "t", "b", "n"][i % 4];
-    const [a, b, c] = fromRoots(k, r, s);
-    const zero = (n: number) => pow(x, n + e);
-    const moved = i % 2 === 1;
-    const left = moved
-      ? sum([a, zero(2)], [c, zero(0)])
-      : sum([a, zero(2)], [b, zero(1)], [c, zero(0)]);
-    return q(
-      `Solve ${left} = ${moved ? sum([-b, zero(1)]) : "0"} by factoring. The equation has three different real solutions.`,
-      three([0, r, s]),
-      "Write the equation with 0 on one side. Take out the greatest common factor. Do not divide by the variable.",
-    );
-  },
-  (i) => {
-    const [k, m, n] = at(realAndNot, i);
-    return q(
-      `Solve ${poly(product([k, k * m], [1, 0, n * n]))} = 0 over the complex numbers. Factor by grouping. One solution is real. The other two solutions are bi and −bi with b > 0.`,
-      [
-        ["Real solution", -m],
-        ["Value of b", n],
-      ],
-      "Take a common factor from each group. Then set each factor equal to 0. Use i² = −1 for the quadratic factor.",
-    );
-  },
-);
+const byGrouping = (i: number) => {
+  const [p, r, m] = at(groupings, i);
+  return q(
+    `Solve ${poly(product([p * p, 0, -r * r], [1, m]))} = 0. Factor by grouping. Then factor completely and use the Zero Product Property. ${FRACTION}`,
+    three([-r / p, r / p, -m]),
+    "Put the first two terms in one group and the last two terms in the other group. Take a common factor from each group.",
+  );
+};
+
+const byCommonFactor = (i: number) => {
+  const [k, r, s, e] = i % 3 === 1 ? [at(largerSets, i), 1].flat() : at(commonFactors, i);
+  const x = ["a", "t", "b", "n"][i % 4];
+  const [a, b, c] = fromRoots(k, r, s);
+  const zero = (n: number) => pow(x, n + e);
+  const moved = i % 2 === 1;
+  const left = moved
+    ? sum([a, zero(2)], [c, zero(0)])
+    : sum([a, zero(2)], [b, zero(1)], [c, zero(0)]);
+  return q(
+    `Solve ${left} = ${moved ? sum([-b, zero(1)]) : "0"} by factoring. The equation has three different real solutions.`,
+    three([0, r, s]),
+    "Write the equation with 0 on one side. Take out the greatest common factor. Do not divide by the variable.",
+  );
+};
 
 // ---------- equations with a sum or a difference of cubes ----------
 
-const cubeRoots = chosen([[-10, -9, -8, -7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7, 8, 9, 10]]);
 const byCubes = rotate(
   (i) => {
     const [a, size] = at(cubeBases, i + 5);
-    const b = signOf(i) * size;
+    const b = signOf(i + Math.floor(i / 22)) * size;
     return q(
       `Solve ${sum([a ** 3, "x³"], [b ** 3, ""])} = 0. Factor the left side as (${sum([a, "x"], [b, ""])})(Ax² + Bx + C). Then use the discriminant of the quadratic factor to find all the real solutions. ${FRACTION}`,
       [
@@ -1922,7 +1551,7 @@ const byCubes = rotate(
   },
   (i) => {
     const [m, x] = at(nested, i);
-    const cube = i % 2 === 0;
+    const cube = (i + Math.floor(i / 24)) % 2 === 0;
     const s = cube ? x : -x;
     const text = cube
       ? `A solid is a large cube without a small cube. The edge of the large cube is ${m}x inches. The edge of the small cube is x inches. The volume of the solid is ${(m ** 3 - 1) * x ** 3} cubic inches. This gives (${m}x)³ − x³ = ${(m ** 3 - 1) * x ** 3}.`
@@ -1938,101 +1567,63 @@ const byCubes = rotate(
       "Divide by the coefficient of x³. Then use a cube pattern. The discriminant shows if the quadratic factor has real zeros.",
     );
   },
-  (i) => {
-    const [c] = at(cubeRoots, i);
-    const k = 1 + (i % 4);
-    return q(
-      `Solve ${sum([k, "x³"], [-k * c ** 3, ""])} = 0 over the complex numbers. Use a pattern for cubes to factor the left side. One solution is real. The other two solutions are p ± qi√3 with q > 0. ${FRACTION}`,
-      [
-        ["Real solution", c],
-        ["Value of p", -c / 2],
-        ["Value of q", Math.abs(c) / 2],
-      ],
-      "Set each factor equal to 0. Use the Quadratic Formula for the quadratic factor. Write the square root of the negative number with i.",
-    );
-  },
 );
 
 // ---------- 785 and 786: quadratic form ----------
 
 const squarePairs = chosen([span(1, 6), span(2, 9)], (r, s) => r < s);
 const mixedRoots = chosen([[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], span(1, 6)], (u, n) => u !== n * n);
-const leadRows = chosen(
+/** Two values of x². They are not both squares, so one solution pair is a decimal or one value is negative. */
+const valueRows = chosen(
   [
-    [1, 2, 3, 4],
-    [-4, -3, -1, 1, 2, 3, 5, 7],
-    [1, 2, 3],
-    [1, 3, 5, 4, 9],
+    [-9, -7, -6, -4, -3, -2, 1, 2, 3, 4, 5, 6],
+    [2, 3, 5, 7, 8, 9, 10, 11, 12, 16],
   ],
-  (a, b, c, d) =>
-    gcd(a, b) === 1 &&
-    gcd(c, d) === 1 &&
-    a * c > 1 &&
-    b / a < d / c &&
-    clear(Math.sqrt(d / c), 2) &&
-    (b < 0 || clear(Math.sqrt(b / a), 2)),
+  (u, v) => u < v && u + v !== 0 && !(u > 0 && isWhole(Math.sqrt(u)) && isWhole(Math.sqrt(v))),
 );
-const cubePairs = chosen([[-4, -3, -2, -1, 1, 2, 3], span(1, 5)], (r, s) => r < s && r + s !== 0);
-
 const quadraticForm = rotate(
   (i) => {
     const [r, s] = at(squarePairs, i);
-    const k = i % 3 === 2 ? 2 : 1;
     return q(
-      `Solve ${poly([k, 0, -k * (r * r + s * s), 0, k * r * r * s * s])} = 0 over the real numbers. Use u = x² and factor. Give all four solutions in increasing order.`,
+      `Solve ${poly([1, 0, -(r * r + s * s), 0, r * r * s * s])} = 0 over the real numbers. Use u = x² and factor. Give all four solutions in increasing order.`,
       [-s, -r, r, s].map((x, n): Field => [`Solution ${n + 1}`, x]),
       "Write the equation as a quadratic equation in u. Solve it for u. Then solve x² = u for each value.",
     );
   },
   (i) => {
-    const [u, n] = at(mixedRoots, i);
-    const surd = !isWhole(Math.sqrt(u));
-    return q(
-      `Solve ${poly([1, 0, n * n - u, 0, -u * n * n])} = 0 over the complex numbers. Two solutions are real. The other two solutions are bi and −bi with b > 0.`,
-      [
-        ["Positive value of x²", u],
-        [
-          surd ? "Positive real solution, to the nearest hundredth" : "Positive real solution",
-          surd ? round(Math.sqrt(u)) : Math.sqrt(u),
-        ],
-        ["Value of b", n],
-      ],
-      "Let u = x² and factor the quadratic. One value of u is negative. Use the imaginary unit i for it.",
-    );
-  },
-  (i) => {
-    const [a, b, c, d] = at(leadRows, i);
-    const [low, high] = [b / a, d / c];
+    const [low, high] = at(valueRows, i);
     const roots = [low, high]
       .filter((u) => u > 0)
       .flatMap((u) => [-Math.sqrt(u), Math.sqrt(u)])
       .sort((x, y) => x - y);
     return q(
-      `Solve ${poly([a * c, 0, -(a * d + b * c), 0, b * d])} = 0. Write the equation in quadratic form and factor it. Find the two values of x². Then give ${roots.length === 4 ? "all four" : "the two"} real solutions in increasing order. ${FRACTION}`,
+      `Solve ${poly([1, 0, -(low + high), 0, low * high])} = 0 over the real numbers. Write the equation in quadratic form and factor it. Find the two values of x². Then give ${roots.length === 4 ? "all four" : "the two"} real solutions in increasing order.`,
       [
         ["Smaller value of x²", low],
         ["Larger value of x²", high],
         ...roots.map((x, k): Field => [`Solution ${k + 1}, to the nearest hundredth`, round(x)]),
       ],
-      "Let u = x². Factor the quadratic in u with its leading coefficient. A value of u can be a fraction or a negative number.",
-    );
-  },
-  (i) => {
-    const [r, s] = at(cubePairs, i);
-    const [u, v] = [r ** 3, s ** 3];
-    const x = ["x", "y", "w"][i % 3];
-    return q(
-      `Find the real solutions of ${poly([1, 0, 0, -(u + v), 0, 0, u * v], x)} = 0. Use a substitution that gives a quadratic equation.`,
-      [
-        [`Smaller value of ${x}³`, u],
-        [`Larger value of ${x}³`, v],
-        ["Smaller real solution", r],
-        ["Larger real solution", s],
-      ],
-      `Let u = ${x}³. Factor the quadratic in u. Then take the cube root of each value.`,
+      "Let u = x². Factor the quadratic in u. A negative value of u gives no real solution.",
     );
   },
 );
+
+const imaginaryQuadraticForm = (i: number) => {
+  const [u, n] = at(mixedRoots, i);
+  const surd = !isWhole(Math.sqrt(u));
+  return q(
+    `Solve ${poly([1, 0, n * n - u, 0, -u * n * n])} = 0 over the complex numbers. Two solutions are real. The other two solutions are bi and −bi with b > 0.`,
+    [
+      ["Positive value of x²", u],
+      [
+        surd ? "Positive real solution, to the nearest hundredth" : "Positive real solution",
+        surd ? round(Math.sqrt(u)) : Math.sqrt(u),
+      ],
+      ["Value of b", n],
+    ],
+    "Let u = x² and factor the quadratic. One value of u is negative. Use the imaginary unit i for it.",
+  );
+};
 
 const formRows = chosen([
   [2, 3, 4, 5],
@@ -2058,26 +1649,6 @@ const formText = (type: number, i: number) => {
 };
 
 const writeForm = rotate(
-  (i) => {
-    const [a, n, b, c] = at(formRows, i);
-    return q(
-      `Write ${scrambled(
-        [
-          [a * a, pow("x", 2 * n)],
-          [a * b, pow("x", n)],
-          [c, ""],
-        ],
-        i,
-      )} in the quadratic form u² + Bu + C. Let u be the positive square root of the term with the highest power. Write u = kxⁿ.`,
-      [
-        ["Value of k", a],
-        ["Value of n", n],
-        ["Value of B", b],
-        ["Value of C", c],
-      ],
-      "Put the terms in decreasing order. Find the monomial that has the first term as its square. Then write the middle term with u.",
-    );
-  },
   (i) => {
     const [a, n, b, c] = at(formRows, i + 60);
     const x = ["y", "t", "m", "z"][i % 4];
@@ -2105,24 +1676,10 @@ const writeForm = rotate(
       "Look at the two exponents of x. For quadratic form, one exponent must be two times the other exponent.",
     );
   },
-  (i) => {
-    const [a, n, b, c] = at(formRows, i + 120);
-    return q(
-      `A polynomial in quadratic form is ${sum([1, "u²"], [b, "u"], [c, ""])} with u = ${a}${pow("x", n)}. Write the original polynomial in standard form.`,
-      [
-        ["Degree of the polynomial", 2 * n],
-        ["Leading coefficient", a * a],
-        ["Coefficient of the middle term", a * b],
-        ["Constant term", c],
-      ],
-      "Put the expression for u in parentheses. Square the coefficient and the power.",
-    );
-  },
 );
 
 // ---------- 787: polynomial identities ----------
 
-const partials = chosen([span(1, 6), span(1, 6)], (a, b) => gcd(a, b) === 1 && a + b > 2);
 const mental = chosen([
   [20, 30, 40, 50, 60, 70, 80, 90],
   [2, 3, 4, 6, 7],
@@ -2135,35 +1692,27 @@ const VERDICTS = [
   "It is not an identity: the x coefficients differ",
   "It is not an identity: the constant terms differ",
 ];
-const shifted = chosen(
+const squareAndProduct = chosen(
   [
-    [-4, -3, -2, -1, 1, 2, 3, 5],
+    [1, 2, 3, 4],
     [-5, -3, -2, 1, 2, 4],
+    [1, 3, 4, 6, 7],
   ],
-  (p, r) => p !== r && 2 * p + r !== 0 && p * p + 2 * p * r !== 0,
+  (a, p, r) => p * p !== r * r && gcd(a, p) === 1,
 );
 
 const identities = rotate(
   (i) => {
-    const [a, size] = at(partials, i);
-    const b = signOf(i) * size;
-    const [x, y] = [
-      ["m", "n"],
-      ["x", "y"],
-      ["p", "q"],
-    ][i % 3];
-    const first = sum([a, x], [b, y]);
-    const second = sum([a * a, `${x}²`], [-a * b, x + y], [b * b, `${y}²`]);
-    const target = sum([a ** 3, `${x}³`], [b ** 3, `${y}³`]);
+    const [n, k] = at(mental, i * 3 + 1);
     return q(
-      `Prove the identity (${first})(${second}) = ${target}. Multiply each term of the first factor by each term of the second factor. Give the coefficient of each partial product.`,
+      `Prove that (n + ${k})² + (n − ${k})² = 2n² + c for every real n. Find the number c. Then use the identity to calculate ${n + k}² + ${n - k}².`,
       [
-        [`${sum([a, x])} times ${sum([-a * b, x + y])}: coefficient of ${x}²${y}`, -a * a * b],
-        [`${sum([b, y])} times ${sum([a * a, `${x}²`])}: coefficient of ${x}²${y}`, a * a * b],
-        [`${sum([a, x])} times ${sum([b * b, `${y}²`])}: coefficient of ${x}${y}²`, a * b * b],
-        [`${sum([b, y])} times ${sum([-a * b, x + y])}: coefficient of ${x}${y}²`, -a * b * b],
+        [`Coefficient of n in the expansion of (n + ${k})²`, 2 * k],
+        [`Coefficient of n in the expansion of (n − ${k})²`, -2 * k],
+        ["Value of c", 2 * k * k],
+        [`${n + k}² + ${n - k}²`, 2 * n * n + 2 * k * k],
       ],
-      "Multiply the coefficients with their signs. Then compare the two products that have the same variables.",
+      "Expand each square and collect like terms. For the numbers, first find the value of n.",
     );
   },
   (i) => {
@@ -2190,21 +1739,22 @@ const identities = rotate(
     );
   },
   (i) => {
-    const [p, r] = at(shifted, i);
+    const [a, p, r] = at(squareAndProduct, i);
     const verdict = [0, 2, 3, 1][i % 4];
-    const real = product([1, 2 * p, p * p], [1, r]);
+    const real = [a * a + 1, 2 * a * p, p * p - r * r];
     const change = [2, -3, 4, -1][Math.floor(i / 4) % 4];
-    const right = real.map((c, k) => (verdict && k === verdict ? c + change : c));
-    const factor = (n: number) => `(x ${n > 0 ? "+" : "−"} ${Math.abs(n)})`;
+    const right = real.map((c, k) => (verdict && k === verdict - 1 ? c + change : c));
+    const x = at([2, 1, -1, 3], i);
     return q(
-      `Decide if ${factor(p)}²${factor(r)} = ${poly(right)} is a polynomial identity. Expand the left side. Then compare the coefficients.`,
+      `Decide if (${sum([a, "x"], [p, ""])})² + (x − ${r})(x + ${r}) = ${poly(right)} is a polynomial identity. Expand the left side. Then compare the coefficients. Also calculate the value of the left side for x = ${num(x)}.`,
       [
-        ["Left side: coefficient of x²", real[1]],
-        ["Left side: coefficient of x", real[2]],
-        ["Left side: constant term", real[3]],
+        ["Left side: coefficient of x²", real[0]],
+        ["Left side: coefficient of x", real[1]],
+        ["Left side: constant term", real[2]],
+        [`Left side: value for x = ${num(x)}`, value(real, x)],
         pick("Conclusion", VERDICTS, VERDICTS[verdict]),
       ],
-      "Expand the square first. Then multiply by the other factor. An identity needs the same coefficient for each power.",
+      "Use the patterns for the square of a binomial and for the product of a sum and a difference. An identity needs the same coefficient for each power.",
     );
   },
   (i) => {
@@ -2212,12 +1762,13 @@ const identities = rotate(
     const [x, y] = at(LETTERS, i);
     const [A, B] = [sum([a, `${x}²`]), sum([b, `${y}²`])];
     return q(
-      `Find the number k that makes (${A} + ${B})² = (${A} − ${B})² + k${x}²${y}² an identity. Prove it: expand both squares and compare the terms.`,
+      `Find the number k that makes (${A} + ${B})² = (${A} − ${B})² + k${x}²${y}² an identity. Prove it: expand both squares and compare the terms. Then calculate the left side for ${x} = 1 and ${y} = 2.`,
       [
         [`(${A} + ${B})²: coefficient of ${x}²${y}²`, 2 * a * b],
         [`(${A} − ${B})²: coefficient of ${x}²${y}²`, -2 * a * b],
         [`Both squares: coefficient of ${x}⁴`, a * a],
         ["Value of k", 4 * a * b],
+        [`Left side for ${x} = 1 and ${y} = 2`, (a + 4 * b) ** 2],
       ],
       "Square each binomial. The middle terms are different. The other terms are equal.",
     );
@@ -2225,8 +1776,10 @@ const identities = rotate(
   (i) => {
     const [x, y] = at(legs, i);
     return q(
-      `The identity (x² − y²)² + (2xy)² = (x² + y²)² gives the sides of right triangles. Use x = ${x} and y = ${y} to find the three sides. Then check the identity: calculate the sum of the squares of the two shorter sides.`,
+      `The identity (x² − y²)² + (2xy)² = (x² + y²)² gives the sides of right triangles. To prove it, expand (x² − y²)² and (x² + y²)² and find the coefficient of x²y² in each result. Then use x = ${x} and y = ${y} to find the three sides. To check the identity, calculate the sum of the squares of the two shorter sides.`,
       [
+        ["(x² − y²)²: coefficient of x²y²", -2],
+        ["(x² + y²)²: coefficient of x²y²", 2],
         ["Side x² − y²", x * x - y * y],
         ["Side 2xy", 2 * x * y],
         ["Longest side x² + y²", x * x + y * y],
@@ -2362,10 +1915,14 @@ export const b53: SkillQuestions[] = [
   skill("expand-powers-of-binomials-by-using-pascals-triangle-and-the", binomialPowers),
   skill("solve-polynomial-equations-by-graphing", solveByGraphing),
   skill("factor-sums-and-differences-of-cubes", cubes),
-  skill("solve-polynomial-equations-by-factoring-using-the-zero-produ", byFactoring),
+  skill("solve-polynomial-equations-by-factoring-using-the-zero-produ", byGrouping),
   skill("solve-equations-with-a-sum-or-difference-of-cubes", byCubes),
   skill("solve-polynomial-equations-by-writing-them-in-quadratic-form", quadraticForm),
   skill("write-a-polynomial-in-quadratic-form", writeForm),
   skill("prove-polynomial-identities-and-use-them-to-describe-numeric", identities),
   skill("evaluate-functions-by-using-synthetic-substitution", syntheticSubstitution),
+  skill("divide-polynomials-when-the-divisor-has-a-leading-coefficient", leadingDivisor),
+  skill("factor-cubes-after-a-common-factor", cubesWithFactor),
+  skill("solve-a-polynomial-equation-with-a-common-factor-and-a-trinomial", byCommonFactor),
+  skill("solve-equations-in-quadratic-form-with-imaginary-solutions", imaginaryQuadraticForm),
 ];

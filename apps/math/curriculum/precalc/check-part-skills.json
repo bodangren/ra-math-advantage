@@ -1,11 +1,16 @@
 {
   "901": {
-    "vertex": "math.us-hs.skill.find-inverse-function-values-from-tables-and-graphs"
+    "vertex": null,
+    "branch": "math.us-hs.skill.find-inverses-of-relations",
+    "domain": "math.us-hs.skill.find-inverses-of-relations",
+    "value": "math.us-hs.skill.find-inverses-of-relations",
+    "verify": "math.us-hs.skill.find-inverses-of-relations"
   },
   "923": {
     "missing": "math.us-hs.skill.rewrite-trigonometric-expressions-with-the-pythagorean-identity",
     "square": "math.us-hs.skill.rewrite-trigonometric-expressions-with-the-pythagorean-identity",
-    "domain": "math.us-hs.skill.rewrite-trigonometric-expressions-with-the-pythagorean-identity"
+    "domain": "math.us-hs.skill.rewrite-trigonometric-expressions-with-the-pythagorean-identity",
+    "double": null
   },
   "930": {
     "vx": "math.us-hs.skill.parametrize-motion-along-a-line-segment",
@@ -16,7 +21,7 @@
     "slope": "math.us-hs.skill.describe-how-x-and-y-change-together-on-an-implicit-curve"
   },
   "933": {
-    "inverse": "math.us-hs.skill.parametrize-the-graph-of-a-function-and-its-inverse"
+    "inverse": null
   },
   "935": {
     "components": "math.us-hs.skill.find-the-components-length-and-direction-of-a-vector",
@@ -29,9 +34,12 @@
     "singular": "math.us-hs.skill.use-the-determinant-of-a-2-by-2-matrix"
   },
   "940": {
-    "column": "math.us-hs.skill.write-the-matrix-of-a-linear-transformation",
+    "column": null,
     "area": null,
-    "undo": "math.us-hs.skill.find-the-inverse-of-a-linear-transformation"
+    "undo": null,
+    "order": null,
+    "image": null,
+    "reversed": null
   },
   "941": {
     "steady": null
@@ -47,9 +55,9 @@
     "allowed": null
   },
   "890": {
-    "prediction": "math.us-hs.skill.apply-a-regression-model-to-answer-questions-about-data",
-    "residual": "math.us-hs.skill.apply-a-regression-model-to-answer-questions-about-data",
-    "reliability": "math.us-hs.skill.apply-a-regression-model-to-answer-questions-about-data"
+    "prediction": null,
+    "residual": null,
+    "reliability": null
   },
   "891": {
     "ratio": "math.us-hs.skill.write-a-geometric-sequence-as-a-function-of-whole-numbers",
@@ -57,19 +65,107 @@
   },
   "899": {
     "forward": "math.us-hs.skill.evaluate-compositions-of-functions-for-given-values",
-    "reverse": "math.us-hs.skill.evaluate-compositions-of-functions-for-given-values"
+    "reverse": "math.us-hs.skill.evaluate-compositions-of-functions-for-given-values",
+    "domain": "math.us-hs.skill.find-the-domain-of-a-composition-of-two-functions"
   },
   "905": {
-    "power": "math.us-hs.skill.solve-exponential-equations-by-rewriting-or-by-logarithms",
+    "power": "math.us-hs.skill.solve-exponential-equations-by-writing-equal-bases",
     "exact": "math.us-hs.skill.solve-exponential-equations-by-rewriting-or-by-logarithms"
   },
   "906": {
-    "threshold": "math.us-hs.skill.solve-exponential-inequalities-by-comparing-exponents-or-by-logarithms",
-    "exponential": "math.us-hs.skill.solve-exponential-inequalities-by-comparing-exponents-or-by-logarithms"
+    "threshold": "math.us-hs.skill.solve-exponential-inequalities-by-comparing-exponents",
+    "exponential": "math.us-hs.skill.solve-exponential-inequalities-by-comparing-exponents"
   },
-  "867": {
-    "coefficient": "math.us-hs.skill.determine-polynomial-end-behavior-from-equations",
-    "left": "math.us-hs.skill.determine-polynomial-end-behavior-from-equations",
-    "right": "math.us-hs.skill.determine-polynomial-end-behavior-from-equations"
+  "867": {},
+  "885": {
+    "remainder": null
+  },
+  "878": {},
+  "860": {
+    "speed": null
+  },
+  "861": {
+    "rate": null
+  },
+  "866": {
+    "speed": null
+  },
+  "872": {
+    "crossings": null
+  },
+  "870": {
+    "imaginary": "math.us-hs.skill.apply-complex-conjugate-zeros-theorem",
+    "multiplicity": "math.us-hs.skill.apply-complex-conjugate-zeros-theorem",
+    "linear": "math.us-hs.skill.apply-complex-conjugate-zeros-theorem",
+    "constant": "math.us-hs.skill.apply-complex-conjugate-zeros-theorem"
+  },
+  "884": {
+    "identity": null
+  },
+  "889": {
+    "residual": "math.us-hs.skill.calculate-residuals-from-observed-and-predicted-values"
+  },
+  "42": {
+    "symmetry": null
+  },
+  "873": {
+    "intercept": null
+  },
+  "271": {
+    "seconds": "math.us-hs.skill.find-an-equivalent-growth-factor-for-another-time-unit"
+  },
+  "897": {
+    "time": null
+  },
+  "900": {
+    "excluded": null
+  },
+  "805": {
+    "calculator": null
+  },
+  "803": {
+    "domain": null,
+    "base": null
+  },
+  "907": {
+    "input": null,
+    "fitA": null,
+    "fitB": null
+  },
+  "843": {
+    "rate": null
+  },
+  "911": {
+    "radians": null
+  },
+  "915": {
+    "direction": null,
+    "bend": null
+  },
+  "917": {
+    "residual": null
+  },
+  "922": {
+    "sec": "math.us-hs.skill.find-values-of-trigonometric-functions-of-general-angles",
+    "csc": "math.us-hs.skill.find-values-of-trigonometric-functions-of-general-angles",
+    "cot": "math.us-hs.skill.find-values-of-trigonometric-functions-of-general-angles"
+  },
+  "927": {
+    "rule": null
+  },
+  "932": {
+    "zero": null
+  },
+  "968": {
+    "first": "math.us-hs.skill.predict-future-states-with-a-transition-matrix",
+    "next": "math.us-hs.skill.predict-future-states-with-a-transition-matrix",
+    "total": null
+  },
+  "964": {
+    "square": "math.us-hs.skill.write-the-equation-of-a-parabola-from-its-vertex-and-a-point",
+    "offset": "math.us-hs.skill.write-the-equation-of-a-parabola-from-its-vertex-and-a-point",
+    "distance": "math.us-hs.skill.write-the-equation-of-a-parabola-from-its-vertex-and-a-point",
+    "factor": "math.us-hs.skill.write-the-equation-of-a-parabola-from-its-vertex-and-a-point",
+    "check": "math.us-hs.skill.write-the-equation-of-a-parabola-from-its-vertex-and-a-point"
   }
 }

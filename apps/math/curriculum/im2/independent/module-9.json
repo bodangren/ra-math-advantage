@@ -27,7 +27,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.9.3.solve-and-graph-one-variable-and-two-variable-linear-inequal",
+        "skill": "math.us-hs.skill.solve-multi-step-linear-inequalities-by-simplifying-and-collecting-terms",
         "question": "Solve 8 − 5x ≥ 23. Enter an inequality with x on the left side. You can type <= for ≤ and >= for ≥.",
         "answer": [
           "x<=-3",
@@ -64,7 +64,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.9.2.solve-absolute-value-inequalities-and-rewrite-them-as-compou",
+        "skill": "math.us-hs.skill.rewrite-and-solve-less-than-absolute-value-inequalities",
         "question": "Which compound inequality has the same solution as |x − 4| < 9?",
         "options": [
           "x < −5 or x > 13",
@@ -78,7 +78,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.9.2.solve-absolute-value-inequalities-and-rewrite-them-as-compou",
+        "skill": "math.us-hs.skill.rewrite-and-solve-less-than-absolute-value-inequalities",
         "question": "The solution of |2x + 6| ≤ 10 has the form a ≤ x ≤ b. Enter a and b. Separate the numbers with a comma.",
         "answer": "-8, 2",
         "answerFormat": "numberSet",
@@ -92,7 +92,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.9.2.solve-absolute-value-inequalities-and-rewrite-them-as-compou",
+        "skill": "math.us-hs.skill.rewrite-and-solve-greater-than-absolute-value-inequalities",
         "question": "Solve |3x − 6| > 12.",
         "options": [
           "−2 < x < 6",
@@ -122,7 +122,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.9.3.write-linear-equations-in-point-slope-form-given-a-point-and",
+        "skill": "math.us-hs.skill.write-slope-intercept-equations-from-a-point-and-slope",
         "question": "A line has slope 4 and passes through (3, 5). Write its equation in the form y = mx + b.",
         "answer": [
           "y=4x-7"
@@ -140,7 +140,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.9.3.write-linear-equations-in-point-slope-form-given-a-point-and",
+        "skill": "math.us-hs.skill.write-point-slope-equations-from-a-point-and-slope",
         "question": "A line has slope −2 and passes through (−6, 1). Which equation is the point-slope form of this line?",
         "options": [
           "y − 1 = −2(x − 6)",
@@ -154,7 +154,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.9.3.write-linear-equations-in-point-slope-form-given-a-point-and",
+        "skill": "math.us-hs.skill.convert-linear-equations-to-standard-form",
         "question": "The equation y − 4 = 3(x + 2) can have the standard form 3x − y = C. Find C.",
         "answer": -10,
         "wrong": [
@@ -167,7 +167,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.9.3.write-linear-equations-in-point-slope-form-given-a-point-and",
+        "skill": "math.us-hs.skill.model-contexts-from-two-data-points",
         "question": "A gym charges one joining fee and then the same amount each month. The total cost is $95 after 2 months and $195 after 6 months. Write an equation for the total cost y in dollars after x months. Use the form y = mx + b.",
         "answer": [
           "y=25x+45"
@@ -219,7 +219,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.9.4.determine-a-system-solution-from-a-graph",
+        "skill": "math.us-hs.skill.determine-the-number-of-solutions-from-a-graph",
         "question": "Use the graph. Line A and line B make a system of equations. What is the solution of this system? Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(-1,5)",
@@ -238,7 +238,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.9.4.determine-a-system-solution-from-a-graph",
+        "skill": "math.us-hs.skill.determine-the-number-of-solutions-from-a-graph",
         "question": "Use the graph. Line B and line C make a system of equations. What is the solution of this system? Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(4,0)",
@@ -257,7 +257,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.9.4.solve-systems-of-equations-by-graphing-substitution-and-elim",
+        "skill": "math.us-hs.skill.determine-the-number-of-solutions-from-equation-structure",
         "question": "Solve the system 2x + y = 5 and 4x + 2y = 6 by graphing. What is the solution?",
         "options": [
           "No solution",
@@ -271,7 +271,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.9.4.solve-systems-of-equations-by-graphing-substitution-and-elim",
+        "skill": "math.us-hs.skill.determine-a-system-solution-from-a-graph",
         "question": "Pool A costs $20 to join and $4 for each visit. Pool B costs $5 to join and $7 for each visit. You graph the total cost of each pool. The x-axis shows the number of visits. What is the x-coordinate of the point where the lines cross?",
         "answer": 5,
         "wrong": [

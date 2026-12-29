@@ -42,7 +42,6 @@ const near3 = (v: number, step: number, i: number) => {
   const first = v - step * (i % 3);
   return [first, first + step, first + 2 * step].map(num);
 };
-const count = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
 const table = (top: string, xs: (string | number)[], bottom: string, ys: (string | number)[]) =>
   `${top}: ${xs.map((x) => (typeof x === "number" ? num(x) : x)).join(", ")}\n${bottom}: ${ys
     .map((y) => (typeof y === "number" ? num(y) : y))
@@ -387,14 +386,15 @@ const algebraicInputs = rotate(
   (i) => {
     const [a, b, c] = [at([1, 2, -1, 3], i), at([-1, 5, -4, 2, 6], i), at([0, 7, -3], i)];
     const k = at([3, -2, 4, 5, -3], i + 1);
+    const r = at([2, 5, -3, 4], i);
     return q(
-      `Let g(x) = ${quadratic(a, b, c)}. Write g(${linear(k, 0, "b")}) in the form Ab² + Bb + C.`,
+      `Let g(x) = ${quadratic(a, b, c)}. Write ${num(r)} · g(${linear(k, 0, "b")}) in the form Ab² + Bb + C.`,
       [
-        ["A, the coefficient of b²", a * k * k],
-        ["B, the coefficient of b", b * k],
-        ["C, the constant", c],
+        ["A, the coefficient of b²", r * a * k * k],
+        ["B, the coefficient of b", r * b * k],
+        ["C, the constant", r * c],
       ],
-      `Replace each x with (${linear(k, 0, "b")}). The square of (${linear(k, 0, "b")}) is (${linear(k, 0, "b")})(${linear(k, 0, "b")}).`,
+      `Replace each x with (${linear(k, 0, "b")}). The square of (${linear(k, 0, "b")}) is (${linear(k, 0, "b")})(${linear(k, 0, "b")}). Then multiply each term of the output by ${num(r)}.`,
     );
   },
   (i) => {
@@ -803,55 +803,6 @@ const valuesInContext = rotate(
     );
   },
   (i) => {
-    const s = situation(i + 4);
-    const a = at(s.inputs, i);
-    const b = a + at([3, 4, 2], i);
-    const [u, v] = [s.of(a), s.of(b)];
-    return q(
-      `${s.told} You know that ${s.f}(${a}) = ${u} and ${s.f}(${b}) = ${v}.`,
-      [
-        choice(
-          `What does ${s.f}(${a}) = ${u} tell you?`,
-          s.says(a, u),
-          s.says(u, a),
-          s.adds(a, u),
-          s.says(b, u),
-        ),
-        [`Change in the output from input ${a} to input ${b}, with its sign`, v - u],
-        choice("Unit of this change", s.units[0], s.units[1], s.units[2]),
-      ],
-      "The number in parentheses is the input. The number after the equal sign is the output. For the change, subtract the first output from the second output.",
-    );
-  },
-  (i) => {
-    const s = situation(i + 2);
-    const a = at(s.inputs, i + 1);
-    const lower = at(["value", "input", "part"], i);
-    const b = a + 1 + (i % 4);
-    // The quantity has this value one step before the second fact.
-    const out = s.of(a - 1);
-    return q(
-      `${s.told} You know two facts. ${s.says(0, s.start)}. ${s.says(a, s.of(a))}. Write the second fact as ${s.f}(p) = r.`,
-      [
-        ["p", a],
-        ["r", s.of(a)],
-        [`${s.f}(0)`, s.start],
-        choice(
-          lower === "value"
-            ? `Which quantity is ${s.f}(${b})?`
-            : lower === "input"
-              ? `Which quantity is n, if ${s.f}(n) = ${out}?`
-              : `Which quantity is ${s.f}(${b}) − ${s.f}(${a})?`,
-          lower === "part" ? s.change(a, b) : lower === "input" ? s.input(out) : s.value(b),
-          ...(lower === "part"
-            ? [s.value(b - a), s.input(b)]
-            : [s.change(a, b), lower === "value" ? s.input(b) : s.value(out)]),
-        ),
-      ],
-      "The input goes in parentheses. The output goes after the equal sign.",
-    );
-  },
-  (i) => {
     const [f, rule, of, unit, what, shape] = at(shapes, i);
     const e = at([3.5, 6, 2.5], i) + Math.floor(i / 4);
     const side = shape === "cube" ? "edge" : "side";
@@ -899,36 +850,6 @@ const valuesInContext = rotate(
 // ---------- 34: discrete, continuous or neither ----------
 
 const TYPES = ["Discrete", "Continuous", "Neither discrete nor continuous"];
-const kinds = {
-  0: [
-    "the cost of n concert tickets at 12 dollars each",
-    "the number of chairs in n full rows of 14 chairs",
-    "the number of eggs in n full boxes of 10 eggs",
-    "the number of players in n teams of 5 players",
-    "the cost of n movie downloads at 3 dollars each",
-    "the number of wheels on n bicycles",
-    "the number of cards in n full packs of 52 cards",
-  ],
-  1: [
-    "the distance that a person walks in t hours at a constant speed",
-    "the volume of water in a tank t minutes after a pump starts",
-    "the temperature of a cup of tea t minutes after a person makes it",
-    "the cost of w kilograms of rice at 3 dollars per kilogram, for any mass w",
-    "the height of a candle after it burns for t hours",
-    "the area of a square with a side of s centimeters",
-    "the depth of a diver t seconds after the dive starts",
-  ],
-  2: [
-    "the parking fee for t hours, if each started hour costs 4 dollars",
-    "the cost to mail a package of w grams, if each started 100 grams costs 2 dollars",
-    "the bus fare at an age of t years, if it is 1 dollar below age 12 and 3 dollars from age 12",
-    "the money in a box at each moment t of a month, if 50 dollars go in at the end of each week",
-    "the bike rental cost for t hours, if each started hour costs 6 dollars",
-    "the speed limit at x kilometers on a road, if it changes from 50 to 80 at one sign",
-    "the number of full minutes on a clock after t seconds",
-  ],
-} as Record<number, string[]>;
-
 const continuity = rotate(
   (i) => {
     const type = at([2, 0, 1, 1, 2, 0, 2], i);
@@ -1005,28 +926,8 @@ const continuity = rotate(
     );
   },
   (i) => {
-    const order = at(
-      [
-        [0, 1, 2],
-        [2, 0, 1],
-        [1, 1, 0],
-        [0, 2, 2],
-        [1, 2, 0],
-        [2, 1, 1],
-        [0, 0, 2],
-      ],
-      i,
-    );
-    const texts = order.map((k, j) => at(kinds[k], i + 2 * j + Math.floor(i / 7)));
-    return q(
-      `Each function gives one quantity for each possible input.\nFunction A: ${texts[0]}.\nFunction B: ${texts[1]}.\nFunction C: ${texts[2]}.`,
-      order.map((k, j) => pick(`Type of function ${"ABC"[j]}`, TYPES[k], TYPES)),
-      "First ask if the input can be any number in an interval or only separate numbers. Then ask if a small change of the input can make the output jump.",
-    );
-  },
-  (i) => {
     const type = at([1, 2, 0, 2, 0, 1, 0], i);
-    const [m, b] = [at([4, 2, 6, -2], i), at([1, -3, 5], i)];
+    const [m, b] = [at([4, 2, 6, -2], i), at([1, -3, 5, 2, -4], i)];
     const x = type === 0 && i % 4 < 2 ? 3 : at([2.5, 1.5, 3, 3.5], i + 1);
     const c = Math.max(1, Math.floor(x) - (i % 2 ? 0 : 1));
     const rule = linear(m, b);
@@ -1180,7 +1081,7 @@ const linearity = rotate(
   },
   (i) => {
     const kind = at([0, 3, 1, 2, 1, 0, 3], i);
-    const [s, b] = [at([1, -1, 2, -2, 1], i), at([-1, 1, 0], i)];
+    const [s, b] = [at([1, -1, 2, -2, 1], i), at([-1, 1, 0, 2], i)];
     const [solidLine, dashedLine] = [kind === 0 || kind === 2, kind === 1 || kind === 2];
     const bend = at([1, 0, 2], i);
     // The window keeps each height on a line of the diagram.
@@ -1215,25 +1116,6 @@ const linearity = rotate(
         comparison: dashed,
         description: `The solid graph joins ${list(solid.map(pt))} with straight segments. The dashed graph goes through ${list([-1, 0, 2].map((x) => pt([x, dashedLine ? t * x + b + 1 : (Math.sign(-s) * x * x) / 4 + b + 1])))}.`,
       }),
-    );
-  },
-  (i) => {
-    const [a, b, c] = [at([1, 2, 3], i), at([4, -3, 5, -6, 2], i), at([7, -2, 9, -11], i)];
-    const straight = i % 2 === 0;
-    const d = straight ? -a : -a + at([1, -1, 2], i);
-    const e = at([3, -5, 1, 6, -4], i);
-    const A = a + d;
-    // The first term is only there to give the sign of the next term.
-    const rest = sum([1, ""], [d, "x²"], [e, "x"], [c, ""]).replace(/^1/, "");
-    return q(
-      `Simplify y = ${a === 1 ? "" : a}x(x ${b < 0 ? "−" : "+"} ${Math.abs(b)})${rest}. Write it in the form y = Ax² + Bx + C.`,
-      [
-        ["A", A],
-        ["B", a * b + e],
-        ["C", c],
-        pick("Type of function", A === 0 ? "Linear" : "Nonlinear", ["Linear", "Nonlinear"]),
-      ],
-      "Multiply the two terms in the parentheses. Combine like terms. Then look at the term with x².",
     );
   },
 );
@@ -1508,23 +1390,6 @@ const curves: [
   [(u) => -(u ** 3) / 6 - u / 2, -4, 4, "up", "down"],
 ];
 
-const cooling: [string, string, string, number][] = [
-  ["the temperature of a cup of tea, in °C, after t minutes", "T", "The temperature", 1],
-  ["the length of a young fish, in centimeters, after t years", "L", "The length", -1],
-  [
-    "the speed of a boat, in kilometers per hour, t seconds after the motor stops",
-    "S",
-    "The speed",
-    1,
-  ],
-  [
-    "the number of words that a student types each minute after t weeks",
-    "W",
-    "The number of words",
-    -1,
-  ],
-];
-
 const endBehavior = rotate(
   (i) => {
     const [g, a, b, left, right] = at(curves, i);
@@ -1579,59 +1444,6 @@ const endBehavior = rotate(
         window[1] + h,
         [window[0], window[0] + 1, -1, 0, 1, window[1] - 1, window[1]].map((u) => u + h),
       ),
-    );
-  },
-  (i) => {
-    const [left, right] = at(
-      [
-        ["up", "level"],
-        ["down", "up"],
-        ["level", "down"],
-        ["up", "up"],
-        ["down", "level"],
-        ["level", "up"],
-        ["up", "down"],
-        ["down", "down"],
-        ["level", "level"],
-      ] as const,
-      i,
-    );
-    const [k, w] = [at([4, -3, 7, 2, -6], i), at([3, 5, 2, 8], i)];
-    const heights = (end: string, side: number) =>
-      end === "level"
-        ? [w / 10, w / 100, w / 1000].map((d) => round(k + side * d, 4))
-        : [w * 4, w * 370, w * 36500].map((d) => (end === "up" ? d : -d));
-    const ys = [...heights(left, -1).reverse(), ...heights(right, 1)];
-    const options = [UP, DOWN, near(k), near(-k)];
-    const to = { up: UP, down: DOWN, level: near(k) };
-    return q(
-      `The graph of f goes through these points. The pattern continues at both ends.\n${table("x", [-1000, -100, -10, 10, 100, 1000], "f(x)", ys)}`,
-      [pick(LEFT, to[left], options), pick(RIGHT, to[right], options)],
-      "For the left end, read the table from x = −10 to x = −1000. For the right end, read it from x = 10 to x = 1000.",
-    );
-  },
-  (i) => {
-    const [about, f, what, s] = at(cooling, i);
-    const [k, d] = [at([20, 40, 0, 60, 25, 45, 6], i) + (s < 0 ? 30 : 0), at([1, 2, 4], i)];
-    const top = at([60, 60, 40], i);
-    const t1 = at([5, 3, 1], i) * d - d + (at([5, 3, 1], i) === 1 ? d : 0);
-    const value = k + (s * top) / (t1 + d);
-    const far = 100 * d - d;
-    const options = [
-      `${what} rises and gets close to one number`,
-      `${what} falls and gets close to one number`,
-      `${what} rises without a limit`,
-      `${what} falls without a limit`,
-    ];
-    return q(
-      `The function ${f}(t) = ${k === 0 ? "" : `${k} ${s < 0 ? "−" : "+"} `}${top}/(t + ${d}) gives ${about}. The graph continues to the right in the same way for all t ≥ 0.`,
-      [
-        [`${f}(${t1})`, round(value, 6)],
-        [`${f}(${far}), as an exact decimal`, round(k + (s * top) / (100 * d), 6)],
-        ["Number that the right end of the graph gets close to", k],
-        pick("End behavior as t → ∞", options[s < 0 ? 0 : 1], options),
-      ],
-      `The denominator t + ${d} gets very large. Decide what happens to the fraction. Then decide what happens to the complete rule.`,
     );
   },
 );
@@ -1836,35 +1648,6 @@ const lineSymmetry = rotate(
         ["Partner of B: y-value", second],
       ],
       "Partner points have the same height and the same distance from the line.",
-    );
-  },
-  (i) => {
-    const [h, k] = [at([2, -1, 3, -2, 1], i), at([1, 5, -4, 7], i)];
-    const kind = i % 3;
-    const m = 2 * h;
-    // x² − 2hx + k and k − (x − h)² have the line x = h. The third rule does not have it.
-    const [rule, f] = [
-      [quadratic(1, -m, k), (x: number) => x * x - m * x + k],
-      [`${num(k)} − (x ${h < 0 ? "+" : "−"} ${Math.abs(h)})²`, (x: number) => k - (x - h) ** 2],
-      [quadratic(1, m, k), (x: number) => x * x + m * x + k],
-    ][kind] as [string, (x: number) => number];
-    const a = at([3, 2, 4], Math.floor(i / 2));
-    const passes = kind < 2;
-    const YES = "Yes. The heights in each pair are equal";
-    const NO = "No. The heights in at least one pair are different";
-    return q(
-      `Let f(x) = ${rule}. Test the line x = ${num(h)} as a line of symmetry. Compare the heights at equal distances from this line.`,
-      [
-        [`f(${num(h - 1)})`, f(h - 1)],
-        [`f(${num(h + 1)})`, f(h + 1)],
-        [`f(${num(h - a)})`, f(h - a)],
-        [`f(${num(h + a)})`, f(h + a)],
-        pick(`Do these values agree with symmetry about x = ${num(h)}?`, passes ? YES : NO, [
-          YES,
-          NO,
-        ]),
-      ],
-      "Put each input into the rule. Then compare the first two heights and the last two heights.",
     );
   },
 );
@@ -2216,274 +1999,54 @@ const relativeExtrema = rotate(
 // ---------- 42: sketch from a description ----------
 
 const SKETCH = "Sketch the graph on paper.";
-const arcs: [string, boolean][] = [
-  [
-    "A person throws a ball. The height of the ball in meters depends on the time in seconds.",
-    true,
-  ],
-  [
-    "A rope hangs between two walls. Its height in meters depends on the distance from the left wall in meters.",
-    false,
-  ],
-  [
-    "Water comes from a pipe in an arc. Its height in meters depends on the distance from the pipe in meters.",
-    true,
-  ],
-  [
-    "A drone flies down to take a photo and goes up again. Its height in meters depends on the time in seconds.",
-    false,
-  ],
-];
-const ARC_SHAPES = [
-  "A curve that rises and then falls",
-  "A curve that falls and then rises",
-  "One straight segment that rises",
-  "One straight segment that falls",
-];
-const steady: [string, string, string, boolean][] = [
-  ["A pump removes water from a pool", "liters", "minutes", false],
-  ["A student adds money to a savings box", "dollars", "weeks", true],
-  ["A candle burns", "millimeters", "minutes", false],
-  ["A printer adds pages to a stack", "pages", "minutes", true],
-  ["A hiker walks back to the camp", "meters", "minutes", false],
-];
-const LINE_SHAPES = [
-  "A straight segment that rises",
-  "A straight segment that falls",
-  "A curve that rises, then falls",
-  "A horizontal segment",
-];
-/** Start, then [rate, time] for each of three stages. */
-const stages: [number, [number, number][]][] = [
-  [
-    2,
-    [
-      [2, 3],
-      [0, 2],
-      [-4, 2],
-    ],
-  ],
-  [
-    9,
-    [
-      [-1, 3],
-      [0, 1],
-      [2, 2],
-    ],
-  ],
-  [
-    0,
-    [
-      [5, 4],
-      [-2, 3],
-      [0, 5],
-    ],
-  ],
-  [
-    12,
-    [
-      [0, 4],
-      [-3, 2],
-      [1, 6],
-    ],
-  ],
-  [
-    5,
-    [
-      [4, 2],
-      [1, 5],
-      [-6, 3],
-    ],
-  ],
-  [
-    20,
-    [
-      [-5, 2],
-      [3, 4],
-      [0, 3],
-    ],
-  ],
-  [
-    6,
-    [
-      [0, 3],
-      [7, 2],
-      [-2, 4],
-    ],
-  ],
-];
-const SEGMENTS = ["First segment", "Second segment", "Third segment"];
 const trends: [string, string][] = [
   ["the number of people who answer yes in a poll", "days"],
   ["the number of visitors on a web page each day", "weeks"],
   ["the number of fish in a lake", "months"],
+  ["the number of books that a library lends each day", "weeks"],
+  ["the level of water in a reservoir in centimeters", "days"],
+  ["the price of a used phone in dollars", "months"],
+  ["the mass of a farm animal in kilograms", "weeks"],
+  ["the number of cars in a parking lot", "hours"],
+  ["the temperature of an oven in °C", "minutes"],
+  ["the number of members of a club", "years"],
 ];
-const TANK_SHAPES = {
-  slow: "Steep at first, then flatter, then steep again",
-  fast: "Flat at first, then steeper, then flat again",
-  more: "It gets steeper at each change",
-  less: "It gets flatter at each change",
-};
-
-const sketchFromWords = rotate(
-  (i) => {
-    const [text, up] = at(arcs, i);
-    const [h, a] = [at([3, 2, 4, 5], i), at([1, 2, 1], i)];
-    const s = up ? 1 : -1;
-    const edge = up ? at([0, 2, 1, 3, 5], i) : a * h * h + at([1, 3, 2], i);
-    const turn = edge + s * a * h * h;
-    const t = h - 1;
-    return q(
-      `${text} The graph is a smooth curve with a vertical line of symmetry. It starts at (0, ${edge}). Its ${up ? "highest" : "lowest"} point is (${h}, ${turn}). It also goes through (${t}, ${turn - s * a}). It ends at the height where it started. ${SKETCH} Then give its key features.`,
-      [
-        ["x-value of the line of symmetry", h],
-        ["x-value at the end of the graph", 2 * h],
-        [`Another x-value where the height is ${turn - s * a}`, h + 1],
-        pick("Shape of the graph", ARC_SHAPES[up ? 0 : 1], ARC_SHAPES),
-      ],
-      "Mark the start and the turn. Draw the line of symmetry through the turn. Each point has a partner at the same distance on the other side.",
-    );
-  },
-  (i) => {
-    const [text, unit, time, up] = at(steady, i);
-    const [r, n, t] = [at([20, 15, 4, 12], i), at([9, 12, 15, 8, 10, 20, 14], i), at([3, 5, 2], i)];
-    const start = up ? at([30, 45, 60], i) : r * n;
-    const stop = up ? start + r * n : 0;
-    return q(
-      `${text} at a constant rate of ${r} ${unit} each ${time.slice(0, -1)}. The quantity is ${start} ${unit} at the start. The graph stops when the quantity is ${stop} ${unit}. Put ${time} on the horizontal axis and ${unit} on the vertical axis. ${SKETCH} Then give its key features.`,
-      [
-        [`y-value of the y-intercept (${unit})`, start],
-        [`Height of the graph at x = ${t} (${unit})`, start + (up ? r : -r) * t],
-        [`x-value at the end of the graph (${time})`, n],
-        pick("Shape of the graph", LINE_SHAPES[up ? 0 : 1], LINE_SHAPES),
-      ],
-      "Mark the start on the vertical axis. A constant rate gives a straight graph. Find how many equal steps lead to the last value.",
-    );
-  },
-  (i) => {
-    const [base, parts] = at(stages, i);
-    const k = 1 + Math.floor(i / stages.length);
-    const start = base * k;
-    const ends = parts.reduce<Point[]>(
-      (all, [r, t]) => {
-        const [x, y] = all[all.length - 1];
-        return [...all, [x + t, y + r * k * t]];
-      },
-      [[0, start]],
-    );
-    const words = parts.map(([r, t], j) => {
-      const how =
-        r === 0
-          ? "the volume does not change"
-          : r > 0
-            ? `water goes in at ${count(r * k, "liter")} per minute`
-            : `water goes out at ${count(-r * k, "liter")} per minute`;
-      return `${["First", "Then", "At the end"][j]}, ${how} for ${count(t, "minute")}.`;
-    });
-    const steepest = parts.findIndex(
-      ([r]) => Math.abs(r) === Math.max(...parts.map(([x]) => Math.abs(x))),
-    );
-    return q(
-      `A tank holds ${start} liters of water at the start. ${words.join(" ")} Put time in minutes on the horizontal axis and volume in liters on the vertical axis. Then enter the volume at the start and at the end of each segment. The app draws your graph below.`,
-      [
-        ...ends.map(([x, y]): Field => [`Volume at ${count(x, "minute")} (liters)`, y]),
-        pick("Steepest segment", SEGMENTS[steepest], SEGMENTS),
-      ],
-      "Find the time and the volume at the end of each stage. The graph joins these points with straight segments. Compare the sizes of the rates.",
-      {
-        kind: "curve",
-        points: ends,
-        description:
-          "Your graph. The horizontal axis shows time in minutes. The vertical axis shows volume in liters. The app joins the points that you enter.",
-        inputStart: 0,
-      },
-    );
-  },
-  (i) => {
-    const [what, unit] = at(trends, i);
-    const s = i % 2 === 0 ? 1 : -1;
-    const [r1, t1] = [at([3, 2, 4, 5], i), at([6, 8, 5], i)];
-    const [t2, change] = [at([10, 7, 9, 12], i), at([9, 11, 13, 12, 10], i)];
-    const start = at([30, 40, 50, 60, 45], i) + (s < 0 ? 20 : 0);
-    const first = start + s * r1 * t1;
-    const second = first - s * change;
-    const kind = at([0, 1, 0, 2, 1], i);
-    const end = s < 0 && kind === 1 ? 2 : kind;
-    const limit = second + s * at([25, 20, 15], i);
-    const last = [
-      `it ${s > 0 ? "rises" : "falls"} again, more and more slowly. It gets close to ${limit}, but it does not go past ${limit}.`,
-      "it rises again and continues to rise without a limit.",
-      "it does not change.",
-    ][end];
-    const options = [
-      `It gets close to ${limit}`,
-      "It rises without a limit",
-      `It stays at ${second}`,
-      `It gets close to ${start}`,
-    ];
-    return q(
-      `A graph shows ${what} against time in ${unit}. The value is ${start} at the start. It ${s > 0 ? "rises" : "falls"} by ${r1} each ${unit.slice(0, -1)} for ${t1} ${unit}. In the next ${t2} ${unit}, it ${s > 0 ? "falls" : "rises"} by ${change} in total. After that, ${last} ${SKETCH} Then give its key features.`,
-      [
-        [`Relative ${s > 0 ? "maximum" : "minimum"}: x-value (${unit})`, t1],
-        [`Relative ${s > 0 ? "maximum" : "minimum"}: y-value`, first],
-        [`Point at the end of the next ${t2} ${unit}: x-value (${unit})`, t1 + t2],
-        [`Point at the end of the next ${t2} ${unit}: y-value`, second],
-        pick("What does the graph do at its right end?", options[end], options),
-      ],
-      "Start at the point on the vertical axis. Find the point where each part of the description ends. Then draw the last part to the right.",
-    );
-  },
-  (i) => {
-    const speeds = at(
-      [
-        [4, 1, 4],
-        [2, 6, 2],
-        [2, 3, 6],
-        [6, 2, 1],
-        [6, 3, 6],
-        [1, 4, 1],
-        [1, 2, 4],
-      ],
-      i,
-    );
-    const times = at(
-      [
-        [2, 6, 3],
-        [3, 2, 5],
-        [4, 3, 2],
-        [2, 5, 4],
-        [3, 4, 2],
-      ],
-      i,
-    );
-    const parts = speeds.map((v, k) => v * times[k]);
-    const names = [...new Set(speeds)].sort((a, b) => a - b);
-    const width = (v: number) =>
-      names.length === 2
-        ? v === names[0]
-          ? "wide"
-          : "narrow"
-        : ["wide", "medium", "narrow"][names.indexOf(v)];
-    const [a, b, c] = speeds;
-    const shape = a > b ? (c > b ? "slow" : "less") : c < b ? "fast" : "more";
-    const extra = at([1, 2, 1], i);
-    const spot = times[0] + extra;
-    return q(
-      `Water flows into an empty vase at a constant rate. The vase has three straight parts. The bottom part is ${width(a)} and ${parts[0]} cm high. The middle part is ${width(b)} and ${parts[1]} cm high. The top part is ${width(c)} and ${parts[2]} cm high. The water level rises ${names.map((v) => `${v} cm per minute in a ${width(v)} part`).join(" and ")}. Put time on the horizontal axis and the water level on the vertical axis. ${SKETCH} Then give its key features.`,
-      [
-        ["Time when the bottom part is full (minutes)", times[0]],
-        [`Water level at ${spot} minutes (cm)`, parts[0] + b * extra],
-        ["Time when the vase is full (minutes)", times[0] + times[1] + times[2]],
-        pick(
-          "Shape of the graph from left to right",
-          TANK_SHAPES[shape],
-          Object.values(TANK_SHAPES),
-        ),
-      ],
-      "Divide the height of each part by the speed of the water level in that part. The graph is steeper where the level rises faster.",
-    );
-  },
-);
+const sketchFromWords = rotate((i) => {
+  const [what, unit] = at(trends, i);
+  const s = i % 2 === 0 ? 1 : -1;
+  const [r1, t1] = [at([3, 2, 4, 5], i), at([6, 8, 5], i)];
+  const [t2, change] = [at([10, 7, 9, 12], i), at([9, 11, 13, 12, 10], i)];
+  const start = at([30, 40, 50, 60, 45], i) + (s < 0 ? 20 : 0);
+  const first = start + s * r1 * t1;
+  const second = first - s * change;
+  const kind = at([0, 1, 0, 2, 1], i);
+  const end = s < 0 && kind === 1 ? 2 : kind;
+  const limit = second + s * at([25, 20, 15], i);
+  const last = [
+    `it ${s > 0 ? "rises" : "falls"} again, more and more slowly. It gets close to ${limit}, but it does not go past ${limit}.`,
+    "it rises again and continues to rise without a limit.",
+    "it does not change.",
+  ][end];
+  const between = [`From 0 to ${t1}`, `From ${t1} to ${t1 + t2}`, `After ${t1 + t2}`];
+  const options = [
+    `It gets close to ${limit}`,
+    "It rises without a limit",
+    `It stays at ${second}`,
+    `It gets close to ${start}`,
+  ];
+  return q(
+    `A graph shows ${what} against time in ${unit}. The value is ${start} at the start. It ${s > 0 ? "rises" : "falls"} by ${r1} each ${unit.slice(0, -1)} for ${t1} ${unit}. In the next ${t2} ${unit}, it ${s > 0 ? "falls" : "rises"} by ${change} in total. After that, ${last} ${SKETCH} Then give its key features.`,
+    [
+      [`Relative ${s > 0 ? "maximum" : "minimum"}: x-value (${unit})`, t1],
+      [`Relative ${s > 0 ? "maximum" : "minimum"}: y-value`, first],
+      [`Point at the end of the next ${t2} ${unit}: x-value (${unit})`, t1 + t2],
+      [`Point at the end of the next ${t2} ${unit}: y-value`, second],
+      pick(`Part of the graph that ${s > 0 ? "falls" : "rises"} (${unit})`, between[1], between),
+      pick("What does the graph do at its right end?", options[end], options),
+    ],
+    "Start at the point on the vertical axis. Find the point where each part of the description ends. Then draw the last part to the right.",
+  );
+});
 
 // ---------- 43: graph a linear equation from a table or from its intercepts ----------
 
@@ -2520,16 +2083,14 @@ const graphFromTable = rotate(
     const [m, b] = [at([-1, 2, 3, -4], i), at([8, -5, 6], i)];
     const [x1, x2] = [at([-2, 1, -3, 4, -1], i), at([2, 5, 3], i)];
     const forms = [
-      `y ${b < 0 ? "+" : "−"} ${Math.abs(b)} = ${linear(m, 0)}`,
+      `y = ${linear(m, b)}`,
       `${linear(m, b)} = y`,
-      `${linear(-m, 0)} + y = ${num(b)}`,
-      `2y = ${linear(2 * m, 2 * b)}`,
-      `${num(b)} − y = ${linear(-m, 0)}`,
+      `y = ${num(b)} ${m < 0 ? "−" : "+"} ${Math.abs(m)}x`.replace(" 1x", " x"),
     ];
     return q(
       `You make a table of values to graph ${at(forms, i)}. Find y for each x-value. The app plots your points below. They must be on one line.`,
       [x1, 0, x2].map((x): Field => [`y when x = ${num(x)}`, m * x + b]),
-      "You can first get y alone on one side. Then put each x-value into the equation.",
+      "Put each x-value into the equation. Multiply before you add or subtract.",
       graphInputs(
         [x1, 0, x2],
         [x1, 0, x2].map((x) => m * x + b),
@@ -2553,7 +2114,7 @@ const graphFromTable = rotate(
       return list([-3, 0, 3].map((x) => pt([x, l[0][1] + s * (x + 4)])));
     };
     return q(
-      `Make a table of values for ${standard(-m, 1, b)}. Then compare your points with the two lines in the diagram.`,
+      `Make a table of values for y = ${linear(m, b)}. Then compare your points with the two lines in the diagram.`,
       [
         [`y when x = ${num(x1)}`, m * x1 + b],
         [`y when x = ${x2}`, m * x2 + b],
@@ -2568,65 +2129,41 @@ const graphFromTable = rotate(
   },
 );
 
+const interceptsOfStandard = (i: number) => {
+  const [p, r] = [at([4, -3, 6, 5, -2], i), at([-5, 2, -7, 3], i)];
+  const k = at([1, 2, 1], i);
+  const s = i % 3 === 0 ? -1 : 1;
+  // The line with intercepts p and r is rx + py = pr.
+  const g = gcd(p, r);
+  const [a, b, c] = [r, p, p * r].map((v) => (s * k * v) / g);
+  return q(
+    `You graph ${standard(a, b, c)} with its intercepts. Find the two points that you plot. Then draw the line through them.`,
+    [
+      ["x-value of the x-intercept", p],
+      ["y-value of the y-intercept", r],
+      pick("Direction of the line from left to right", -r / p > 0 ? "It rises" : "It falls", [
+        "It rises",
+        "It falls",
+      ]),
+    ],
+    "The x-intercept is on the x-axis, so its y-value is 0. The y-intercept is on the y-axis, so its x-value is 0.",
+  );
+};
 const graphFromIntercepts = rotate(
+  (i) => interceptsOfStandard(2 * i),
+  (i) => interceptsOfStandard(2 * i + 1),
   (i) => {
-    const [p, r] = [at([4, -3, 6, 5, -2], i), at([-5, 2, -7, 3], i)];
-    const k = at([1, 2, 1], i);
-    const s = i % 3 === 0 ? -1 : 1;
-    // The line with intercepts p and r is rx + py = pr.
-    const g = gcd(p, r);
-    const [a, b, c] = [r, p, p * r].map((v) => (s * k * v) / g);
+    const [x, y] = [at([-2, 5, 3, -6, 8, 1.5, -7], i), at([4, -3, 7, -1, 2], i)];
+    const [k, n] = [at([3, 2, 5, -4], i), at([-2, 6, 4], i)];
     return q(
-      `You graph ${standard(a, b, c)} with its intercepts. Find the two points that you plot. Then draw the line through them.`,
+      `You graph two lines with their intercepts. Line A is ${linear(k, 0)} = ${num(k * x)}. Line B is ${linear(n, 0, "y")} = ${num(n * y)}.`,
       [
-        ["x-value of the x-intercept", p],
-        ["y-value of the y-intercept", r],
-        pick("Direction of the line from left to right", -r / p > 0 ? "It rises" : "It falls", [
-          "It rises",
-          "It falls",
-        ]),
+        ["Line A: x-value of the x-intercept", x],
+        pick("Intercepts of line A", HAS[0], HAS),
+        ["Line B: y-value of the y-intercept", y],
+        pick("Intercepts of line B", HAS[1], HAS),
       ],
-      "The x-intercept is on the x-axis, so its y-value is 0. The y-intercept is on the y-axis, so its x-value is 0.",
-    );
-  },
-  (i) => {
-    const [m, p] = [at([2, -6, 3, -4, 5], i), at([-2, 3, 1.5, -5], i)];
-    const b = -m * p;
-    const byY = i % 3 === 2;
-    const text = byY
-      ? `x = ${linear(m, p * 2, "y")}`
-      : i % 3 === 0
-        ? `y = ${b < 0 ? num(b) : b} ${m < 0 ? "−" : "+"} ${Math.abs(m)}x`
-        : `y = ${linear(m, b)}`;
-    return q(
-      `You graph ${text} with its intercepts. Find the two points that you plot. Then draw the line through them. ${FRACTION}`,
-      [
-        ["x-value of the x-intercept", byY ? p * 2 : p],
-        ["y-value of the y-intercept", byY ? (-p * 2) / m : b],
-        pick("Direction of the line from left to right", m > 0 ? "It rises" : "It falls", [
-          "It rises",
-          "It falls",
-        ]),
-      ],
-      "Put y = 0 into the equation and solve for x. Then put x = 0 into the equation and find y.",
-    );
-  },
-  (i) => {
-    const [c, d] = [at([-2, 5, 3, -6], i), at([4, -3, 7, -1, 2], i)];
-    const [y, x] = [at([6, -8, 1], i), at([-5, 9, 2, 4], i)];
-    const kind = at([0, 2, 1, 1, 0, 2, 0], i);
-    const k = at([3, 2, 5], i);
-    const third = [`${k}x = ${k * (c + 1) || k * 4}`, `${k}y = ${k * d}`, `${k}x + y = ${k * d}`][
-      kind
-    ].replace(/-/g, "−");
-    return q(
-      `You graph three lines. Line A is x = ${num(c)}. Line B is y = ${num(d)}. Line C is ${third}.`,
-      [
-        [`Line A: x-value of the point with y = ${num(y)}`, c],
-        [`Line B: y-value of the point with x = ${num(x)}`, d],
-        pick("Intercepts of line C", HAS[kind], HAS),
-      ],
-      "The equation of line A fixes x for each point. The equation of line B fixes y for each point. For line C, put 0 in the place of each variable.",
+      "Solve each equation for its variable. The equation of line A fixes x for each point, so the line is vertical. The equation of line B fixes y, so the line is horizontal.",
     );
   },
 );

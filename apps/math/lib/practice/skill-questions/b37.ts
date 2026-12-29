@@ -423,19 +423,6 @@ const jointRelative = rotate(
     );
   },
   (i) => {
-    const t = data(i, 3, 2, 2, 12, 95);
-    const [r, c] = [i % 2, Math.floor(i / 2) % 2];
-    const [x, y] = [t.rows[r], t.cols[c]];
-    return q(
-      `${t.c.intro} There are ${t.N} ${t.c.unit} in all. Of these, ${t.R[r]} ${x.pl} and ${t.C[c]} ${y.pl}. Exactly ${t.m[r][c]} ${t.c.unit} are in both of these groups. Find the joint relative frequency of ${who(t, x, y)}. ${FRACTION_NOTE}`,
-      [
-        ["Joint relative frequency as a fraction", t.m[r][c] / t.N],
-        ["Joint relative frequency as a percent (to the nearest tenth)", percent(t.m[r][c], t.N)],
-      ],
-      "Decide which count belongs to both groups. Then decide which count includes everyone.",
-    );
-  },
-  (i) => {
     const t = data(i, 4, 3, 3, 8, 69, (d) => different(d.m.flat().map((x) => percent(x, d.N))));
     const [r, c] = [i % 3, (i + Math.floor(i / 3)) % 3];
     const [r2, c2] = [(r + 1) % 3, (c + 2) % 3];
@@ -491,21 +478,6 @@ const marginalRelative = rotate(
     );
   },
   (i) => {
-    const t = data(i, 7, 2, 2, 12, 95);
-    const r = i % 2;
-    const x = t.rows[r];
-    const parts = t.cols.map((y, c) => `${t.m[r][c]} ${t.c.unit} ${x.pl} and ${y.pl}`);
-    return q(
-      `${t.c.intro} There are only two groups for the ${t.colName}: ${listed(names(t.cols))}. The records show that ${parts.join(". Also, ")}. There are ${t.N} ${t.c.unit} in all. Find the marginal relative frequency of ${who(t, x)}. ${FRACTION_NOTE}`,
-      [
-        [numberOf(t, x), t.R[r]],
-        ["Marginal relative frequency as a fraction", t.R[r] / t.N],
-        ["Marginal relative frequency as a percent (to the nearest tenth)", percent(t.R[r], t.N)],
-      ],
-      "Add the two joint frequencies first. The sum is the marginal frequency.",
-    );
-  },
-  (i) => {
     const t = data(i, 8, 3, 3, 8, 69, (d) =>
       different([...d.R, ...d.C].map((x) => percent(x, d.N))),
     );
@@ -542,89 +514,29 @@ const scalingReason = (i: number, whole: string, group: string, forward: boolean
         ][k],
     ) as [string, string, string, string]),
   );
-const scaling = rotate(
-  (i) => {
-    const s = scene(i, 9, 3, 2);
-    const g = s.cols[i % 2];
-    const p = first(
-      (k) => [0, 1, 2].map((r) => draw(2, 24, i, 9, r, k)),
-      (v) =>
-        different(v) &&
-        total(v) >= 12 &&
-        total(v) <= 60 &&
-        total(v) !== 50 &&
-        clear(100 / total(v)) &&
-        v.every((x) => clear((100 * x) / total(v))),
-    );
-    const sum = total(p);
-    const N = 180 + 5 * draw(0, 60, i, 9);
-    const r = i % 3;
-    return q(
-      `${s.c.intro} There are ${N} ${s.c.unit}. The overall relative frequencies for the ${s.colName} "${g.name}" are:\n${s.rows.map((x, k) => `${cap(x.name)}: ${p[k]}%`).join("\n")}\nThese are all the values for the ${s.rowName}. You change them to conditional relative frequencies based on ${s.colName}. Use the given percentages as exact values.`,
+const scaling = (i: number): Question => {
+  const byRow = i % 2 === 0;
+  const turn = Math.floor(i / 2);
+  const t = data(i, 11, 3, 2, 8, 69, (d) => [...d.R, ...d.C].every((x) => clear(d.N / x, 2)));
+  const [r, c] = [turn % 3, Math.floor(i / 6) % 2];
+  const [group, sum] = byRow ? [t.rows[r], t.R[r]] : [t.cols[c], t.C[c]];
+  const other = byRow ? t.cols[c] : t.rows[r];
+  const n = t.m[r][c];
+  return q(
+    `${t.c.intro} The table shows the counts.\n${full(t)}\nUse the cell "${t.rows[r].name}, ${t.cols[c].name}". Compare its overall relative frequency with its conditional relative frequency based on ${byRow ? t.rowName : t.colName}. ${NUMBER_ONLY}`,
+    [
+      [share(everyone(t), t, [t.rows[r], t.cols[c]]), percent(n, t.N)],
+      [share(everyone(t), t, [group]), percent(sum, t.N)],
+      [share(who(t, group), t, [other]), percent(n, sum)],
       [
-        [share(everyone(s), s, [g], "percent of the whole table"), sum],
-        [`The overall value is multiplied by which number (${TENTH})?`, round(100 / sum, 1)],
-        [share(who(s, g), s, [s.rows[r]]), percent(p[r], sum)],
-        scalingReason(i, String(N), `the "${g.name}" total`, i % 2 === 0),
+        "The conditional value is how many times the overall value (to the nearest hundredth, from the counts)?",
+        round(t.N / sum, 2),
       ],
-      "Add the given percentages to find the part of the whole table that this group has. In a conditional table, this part becomes 100%.",
-    );
-  },
-  (i) => {
-    const s = scene(i, 10, 2, 2);
-    const [g, x] = [s.rows[i % 2], s.cols[Math.floor(i / 2) % 2]];
-    const f = at([4, 2.5, 5, 8, 2, 10, 1.6, 12.5], i);
-    const T = at([40, 80, 120, 200, 160], i);
-    const n = first(
-      (k) => draw(Math.ceil(T * 0.15), Math.floor(T * 0.85), i, 10, k),
-      (v) => clear((100 * v) / T) && clear((100 * v) / (T * f)) && v * 2 !== T,
-    );
-    return q(
-      `${s.c.intro} There are ${T * f} ${s.c.unit} in all. Of these, ${T} ${g.pl}. Of these ${T} ${s.c.unit}, ${n} ${x.pl}. Compare the overall and the conditional relative frequency of the same count. ${NUMBER_ONLY}`,
-      [
-        [share(everyone(s), s, [g, x]), percent(n, T * f)],
-        [share(who(s, g), s, [x]), percent(n, T)],
-        ["The exact conditional value is how many times the exact overall value?", f],
-        scalingReason(i, String(T * f), String(T), i % 2 === 1),
-      ],
-      "Divide the same count by the grand total and then by the group total. Compare the two denominators.",
-    );
-  },
-  (i) => {
-    const t = data(i, 11, 3, 2, 8, 69, (d) => d.R.every((x) => clear(d.N / x, 2)));
-    const big = t.R.indexOf(Math.min(...t.R));
-    const others = [0, 1, 2].filter((r) => r !== big);
-    const r = others[i % 2];
-    return q(
-      `${t.c.intro} The table shows the counts.\n${full(t)}\nYou change the overall relative frequencies to conditional relative frequencies based on ${t.rowName}. In each row, all the values are multiplied by one number.`,
-      [
-        [
-          `Row "${t.rows[r].name}": multiplied by which number (to the nearest hundredth)?`,
-          round(t.N / t.R[r], 2),
-        ],
-        [`Which row is multiplied by the greatest number?`, t.rows[big].name, names(t.rows)],
-        [`What is the greatest number (to the nearest hundredth)?`, round(t.N / t.R[big], 2)],
-      ],
-      "Write the overall and the conditional fraction for one cell. The numerators are equal. Compare the denominators.",
-    );
-  },
-  (i) => {
-    const s = scene(i, 12, 2, 2);
-    const [g, x] = [s.cols[i % 2], s.rows[Math.floor(i / 2) % 2]];
-    const f = at([5, 4, 2, 2.5, 8, 10, 20], i);
-    const overall = at([3, 6, 4, 7, 2, 4.5, 8, 5, 3.5, 9, 2.5], i) / (f >= 10 ? 2 : 1);
-    const N = at([400, 800, 1200, 2000], i);
-    return q(
-      `${s.c.intro} There are ${N} ${s.c.unit}. For the group "${x.name}, ${g.name}", the overall relative frequency is ${overall}%. The conditional relative frequency based on ${s.colName} is ${round(overall * f, 4)}%. The two percentages are exact.`,
-      [
-        ["The conditional value is how many times the overall value?", f],
-        [share(everyone(s), s, [g], "exact percent"), 100 / f],
-        [numberOf(s, g), N / f],
-      ],
-      `The multiplier is the grand total divided by the number of ${who(s, g).slice(4)}. Use this relation to find the group.`,
-    );
-  },
-);
+      scalingReason(i, String(t.N), String(sum), turn % 2 === 0),
+    ],
+    "The numerator is the same count in the two fractions. Compare the two denominators.",
+  );
+};
 
 // ---------- 395: overall and conditional tables ----------
 
@@ -751,26 +663,6 @@ const conditionalTable = rotate(
     );
   },
   (i) => {
-    // The facts are about the row groups. The table is based on the column variable.
-    const t = data(i, 18, 2, 2, 25, 99);
-    const flip = i % 2;
-    const [y0, y1] = flip ? [t.cols[1], t.cols[0]] : t.cols;
-    const [c0, c1] = flip ? [1, 0] : [0, 1];
-    return q(
-      `${t.c.intro} Each ${t.c.one} is in one of two groups for the ${t.colName}: ${listed(names(t.cols))}.\n${cap(t.rows[0].name)}: ${t.R[0]} ${t.c.unit}. Of these, ${t.m[0][c0]} ${y0.pl}.\n${cap(t.rows[1].name)}: ${t.R[1]} ${t.c.unit}. Of these, ${t.m[1][c1]} ${y1.pl}.\n${based(t, "col")} ${NUMBER_ONLY}`,
-      [
-        [numberOf(t, y0), t.C[c0]],
-        ...[c0, c1].flatMap((c) =>
-          t.rows.map((x, r): Field => [
-            `${cap(x.name)}, ${t.cols[c].name} (percent, ${TENTH})`,
-            percent(t.m[r][c], t.C[c]),
-          ]),
-        ),
-      ],
-      `First make the table of counts. Find the missing counts by subtraction. Then use the totals for the ${t.colName} as denominators.`,
-    );
-  },
-  (i) => {
     const t = data(i, 19, 3, 2);
     const c = i % 2;
     const r = Math.floor(i / 2) % 3;
@@ -842,44 +734,6 @@ const overallTable = rotate(
       "The grand total is the denominator for each cell and for each total.",
     );
   },
-  (i) => {
-    const t = data(i, 23, 2, 3);
-    const facts = t.rows
-      .flatMap((x, r) => t.cols.map((y, c) => `${t.m[r][c]} ${x.pl} and ${y.pl}`))
-      .map((f, k, all) => all[(k * 5 + i) % 6]);
-    const cells = [0, 1, 2].map((c) => [(c + i) % 2, c]);
-    return q(
-      `${t.c.intro} Of the ${t.c.unit}:\n${facts.join("\n")}\nMake a table. Then construct the overall relative frequency table in percents. ${NUMBER_ONLY}`,
-      [
-        ["Grand total of the counts", t.N],
-        ...cells.map(([r, c]) => overallCell(t, r, c)),
-        [
-          `Total for "${t.rows[i % 2].name}" (percent, ${TENTH}, from the counts)`,
-          percent(t.R[i % 2], t.N),
-        ],
-      ],
-      `Use one row for each ${t.rowName} and one column for each ${t.colName}. Then divide by the sum of all the counts.`,
-    );
-  },
-  (i) => {
-    const N = at([200, 500, 250, 125], i);
-    const t = roundTable(i, 24, 2, 2, N);
-    const p = (x: number) => round((100 * x) / N, 1);
-    const [r, c] = [i % 2, Math.floor(i / 2) % 2];
-    return q(
-      `${t.c.intro} There are ${N} ${t.c.unit} in the overall relative frequency table. Some values are known, and they are exact.\n${cap(t.rows[r].name)}, ${t.cols[c].name}: ${t.m[r][c]} ${t.c.unit}\nTotal for "${t.rows[r].name}": ${p(t.R[r])}%\nTotal for "${t.cols[c].name}": ${p(t.C[c])}%\nThe table has two groups for the ${t.rowName} (${listed(names(t.rows))}) and two for the ${t.colName} (${listed(names(t.cols))}). Complete the table in exact percents.`,
-      [
-        [r, c],
-        [r, 1 - c],
-        [1 - r, c],
-        [1 - r, 1 - c],
-      ].map(([a, b]): Field => [
-        `${cap(t.rows[a].name)}, ${t.cols[b].name} (percent)`,
-        p(t.m[a][b]),
-      ]),
-      "Change the given count to a percent of the grand total. Then use the totals. All the cells together make 100%.",
-    );
-  },
 );
 
 // ---------- 398: two-way frequency tables ----------
@@ -918,57 +772,6 @@ const frequencyTable = rotate(
       "Change each percentage to a count of the grand total. Write the known counts in the table. Then find a row or a column with only one empty cell.",
     );
   },
-  (i) => {
-    const t = data(i, 27, 3, 2);
-    // Three patterns of empty cells. Each one has a unique solution.
-    const cells: Cell[][] = t.m.map((row) => [...row]);
-    const R: Cell[] = [...t.R];
-    const fields: Field[] = [];
-    const hide = (r: number, c: number) => {
-      cells[r][c] = "?";
-      fields.push([numberOf(t, t.rows[r], t.cols[c]), t.m[r][c]]);
-    };
-    const [a, b, d] = [i % 3, (i + 1) % 3, (i + 2) % 3];
-    const c = Math.floor(i / 3) % 2;
-    hide(a, c);
-    hide(b, 1 - c);
-    R[d] = "?";
-    fields.push([numberOf(t, t.rows[d]), t.R[d]]);
-    fields.push([numberOf(t, t.cols[c]), t.C[c]]);
-    fields.push([`Number of ${t.c.unit} in the whole table`, t.N]);
-    return q(
-      `${t.c.intro} Some numbers of the two-way frequency table are missing. Each question mark is a missing number.\n${grid(t, cells, R, ["?", "?"], "?")}\nComplete the table.`,
-      fields,
-      "Start with a row that has only one missing number. The two counts in a row must add to the row total.",
-    );
-  },
-  (i) => {
-    const s = scene(i, 28, 2, 2);
-    const k = at([2, 3, 4], i);
-    const t = first(
-      (j) => {
-        const x = draw(6, 25, i, 28, j);
-        return withCounts(s, [
-          [x, k * x],
-          [draw(10, 60, i, 29, j), draw(10, 60, i, 30, j)],
-        ]);
-      },
-      (d) => different([...d.m.flat(), ...d.R, ...d.C, d.N]),
-    );
-    const [x, y] = s.rows;
-    const words = ["Two", "Three", "Four"][k - 2];
-    return q(
-      `${s.c.intro} There are ${t.N} ${s.c.unit}. The ${s.rowName} is "${x.name}" for ${t.R[0]} of them and "${y.name}" for the others. The ${s.colName} is "${s.cols[0].name}" for ${t.C[0]} of all the ${s.c.unit} and "${s.cols[1].name}" for the others. ${words} times as many ${s.c.unit} are in the cell "${x.name}, ${s.cols[1].name}" as in the cell "${x.name}, ${s.cols[0].name}". Make a two-way frequency table.`,
-      [
-        [numberOf(t, x, s.cols[0]), t.m[0][0]],
-        [numberOf(t, x, s.cols[1]), t.m[0][1]],
-        [numberOf(t, y, s.cols[0]), t.m[1][0]],
-        [numberOf(t, y, s.cols[1]), t.m[1][1]],
-        [numberOf(t, s.cols[1]), t.C[1]],
-      ],
-      `Look at the row for "${x.name}". Divide its total into equal parts. Decide how many parts are in each cell.`,
-    );
-  },
 );
 
 // ---------- 399: a related question and its solution ----------
@@ -982,69 +785,22 @@ const relatedQuestions = (s: Scene, x: Cat, y: Cat): Record<Base | "rowTotal", s
 const relatedQuestion = rotate(
   (i) => {
     const t = data(i, 31, 2, 3);
-    const base = KINDS[i % 3];
-    const [r, c] = [Math.floor(i / 3) % 2, (i * 2) % 3];
-    const { [base]: correct, ...others } = relatedQuestions(t, t.rows[r], t.cols[c]);
+    const base = KINDS[1 + (i % 2)];
+    const [r, c] = [Math.floor(i / 2) % 2, (i * 2) % 3];
+    const n = t.m[r][c];
+    const set = relatedQuestions(t, t.rows[r], t.cols[c]);
+    // The two solutions have the same numerator. The order changes.
+    const bases: Base[] = Math.floor(i / 4) % 2 ? ["all", base] : [base, "all"];
     return q(
-      `${t.c.intro} You make this two-way table.\n${full(t)}\nYou want to write a question about the table. Your solution starts with ${t.m[r][c]} ÷ ${under(t, base, r, c)}. Select the question that agrees with this solution. Then complete the solution. ${NUMBER_ONLY}`,
-      [
-        pick("Question that agrees with the solution", i, correct, ...Object.values(others)),
-        [`Answer to the question (percent, ${TENTH})`, percent(t.m[r][c], under(t, base, r, c))],
-      ],
-      "Find the denominator of the solution in the table. It gives the group that the question must name first.",
-    );
-  },
-  (i) => {
-    const t = data(i, 32, 3, 2);
-    const base = KINDS[(i + 1) % 3];
-    const [r, c] = [i % 3, Math.floor(i / 3) % 2];
-    const correct = relatedQuestions(t, t.rows[r], t.cols[c])[base];
-    return q(
-      `${t.c.intro} You make this two-way table.\n${full(t)}\nA classmate gives you four ideas for a question. The solution must use only the data in this table. Select the correct idea. Then write its solution. ${NUMBER_ONLY}`,
-      [
-        pick(
-          "Question that the table can answer",
-          i,
-          correct,
-          asks(who(t, i % 2 ? t.rows[r] : t.cols[c]), [cat("", t.c.extra[0], "")]),
-          asks(everyone(t), [i % 2 ? t.cols[c] : t.rows[r], cat("", t.c.extra[1], "")]),
-          t.c.extra[2],
-        ),
-        ["Numerator of the solution (a count from the table)", t.m[r][c]],
-        ["Denominator of the solution (a count from the table)", under(t, base, r, c)],
-        [`Answer (percent, ${TENTH})`, percent(t.m[r][c], under(t, base, r, c))],
-      ],
-      `The table has only two variables: ${t.rowName} and ${t.colName}. Look for the question that uses only these variables.`,
-    );
-  },
-  (i) => {
-    const s = scene(i, 33, 2, 2);
-    const p = at([40, 25, 60, 75, 20, 35, 80, 45, 55, 65, 30], i);
-    const byRow = i % 2 === 0;
-    const T = at([80, 60, 40, 120, 100], i);
-    const x = (T * p) / 100;
-    const [a, b] = first(
-      (k) => [draw(12, 70, i, 33, k), draw(12, 70, i, 34, k)],
-      (v) => different([...v, x, T - x, T, v[0] + v[1]]),
-    );
-    const [g, y] = byRow ? [s.rows[0], s.cols[0]] : [s.cols[0], s.rows[0]];
-    const m = byRow
-      ? [
-          [x, "?"],
-          [a, b],
-        ]
-      : [
-          [x, a],
-          ["?", b],
+      `${t.c.intro} You make this two-way table.\n${full(t)}\nYou want to write two questions about the table. Solution 1 starts with ${n} ÷ ${under(t, bases[0], r, c)}. Solution 2 starts with ${n} ÷ ${under(t, bases[1], r, c)}. Select the question that agrees with each solution. Then complete each solution. ${NUMBER_ONLY}`,
+      bases.flatMap((b, k): Field[] => {
+        const { [b]: correct, ...others } = set;
+        return [
+          pick(`Question for solution ${k + 1}`, i + 7 * k, correct, ...Object.values(others)),
+          [`Answer to question ${k + 1} (percent, ${TENTH})`, percent(n, under(t, b, r, c))],
         ];
-    return q(
-      `${s.c.intro} You make your own data for a two-way table. One count is not selected yet.\n${grid(s, m)}\nYour question is: "${asks(who(s, g), [y])}" You want the answer to be exactly ${p}%. Find the numbers that make the table and the solution agree.`,
-      [
-        [numberOf(s, g), T],
-        ["Missing count", T - x],
-        ["Grand total of the completed table", T + a + b],
-      ],
-      `The known count is ${p}% of one total. Find this total first.`,
+      }),
+      "Find the denominator of each solution in the table. It gives the group that the question must name first.",
     );
   },
   (i) => {
@@ -1052,9 +808,7 @@ const relatedQuestion = rotate(
     const [asked, used] = at(
       [
         ["row", "all"],
-        ["col", "row"],
         ["all", "col"],
-        ["row", "col"],
         ["col", "all"],
         ["all", "row"],
       ] as [Base, Base][],
@@ -1672,99 +1426,36 @@ const readMarginal = rotate(
 
 // ---------- 407: relative frequency tables by row, by column and overall ----------
 
-const allRelative = rotate(
-  (i) => {
-    const t = data(i, 61, 2, 3);
-    const [r, c] = [i % 2, (i + 1) % 3];
-    const base = KINDS[i % 3];
-    const hidden = t.m.map((row, a) => row.map((x, b) => (a === r && b === c ? "?" : x)));
-    const { joint, byRow, byCol, rowTotal } = meanings(t, "this percent", t.rows[r], t.cols[c]);
-    const text = { all: joint, row: byRow, col: byCol }[base];
-    return q(
-      `${t.c.intro} One count and some totals are missing.\n${grid(t, hidden, t.R)}\nComplete the table. Then use the cell "${t.rows[r].name}, ${t.cols[c].name}" in three relative frequency tables. ${NUMBER_ONLY}`,
+const allRelative = (i: number): Question => {
+  const t = data(i, 61, 2, 3);
+  const [r, c] = [i % 2, (i + 1) % 3];
+  const byRowTable = Math.floor(i / 2) % 2 === 0;
+  const { joint, byRow, byCol, rowTotal } = meanings(t, "this percent", t.rows[r], t.cols[c]);
+  const all = [joint, byRow, byCol, rowTotal];
+  const text = byRowTable ? byRow : byCol;
+  return q(
+    `${t.c.intro} The table shows the counts.\n${full(t)}\nConstruct three relative frequency tables: overall, based on ${t.rowName}, and based on ${t.colName}. Give the value of the cell "${t.rows[r].name}, ${t.cols[c].name}" in each table. Then interpret two of the values. ${NUMBER_ONLY}`,
+    [
+      [`Overall relative frequency (percent, ${TENTH})`, percent(t.m[r][c], t.N)],
       [
-        [numberOf(t, t.rows[r], t.cols[c]), t.m[r][c]],
-        [`Overall relative frequency (percent, ${TENTH})`, percent(t.m[r][c], t.N)],
-        [
-          `Conditional relative frequency based on ${t.rowName} (percent, ${TENTH})`,
-          percent(t.m[r][c], t.R[r]),
-        ],
-        [
-          `Conditional relative frequency based on ${t.colName} (percent, ${TENTH})`,
-          percent(t.m[r][c], t.C[c]),
-        ],
-        pick(
-          `Meaning of the ${base === "all" ? "overall value" : `value based on ${base === "row" ? t.rowName : t.colName}`}`,
-          i,
-          text,
-          ...[joint, byRow, byCol, rowTotal].filter((v) => v !== text),
-        ),
+        `Conditional relative frequency based on ${t.rowName} (percent, ${TENTH})`,
+        percent(t.m[r][c], t.R[r]),
       ],
-      "Use the row total to find the missing count. Then find the column total and the grand total. Each table uses a different one of these totals.",
-    );
-  },
-  (i) => {
-    const base = KINDS[(i + 1) % 3];
-    const t = data(i, 62, 3, 2);
-    const c = i % 2;
-    const r = Math.floor(i / 3) % 3;
-    const task =
-      base === "all"
-        ? "the overall relative frequency table"
-        : `the conditional relative frequency table based on ${base === "row" ? t.rowName : t.colName}`;
-    const { joint, byRow, byCol, colTotal } = meanings(t, "this percent", t.rows[r], t.cols[c]);
-    const text = { all: joint, row: byRow, col: byCol }[base];
-    return q(
-      `${t.c.intro} The table shows the counts. It has no totals.\n${body(t)}\nConstruct ${task}. Give the three values for "${t.cols[c].name}". Then interpret one value. ${NUMBER_ONLY}`,
       [
-        ...t.rows.map((x, k): Field => [
-          `${cap(x.name)}, ${t.cols[c].name} (percent, ${TENTH})`,
-          percent(t.m[k][c], under(t, base, k, c)),
-        ]),
-        pick(
-          `Meaning of the value for "${t.rows[r].name}, ${t.cols[c].name}"`,
-          i,
-          text,
-          ...[joint, byRow, byCol, colTotal].filter((v) => v !== text),
-        ),
+        `Conditional relative frequency based on ${t.colName} (percent, ${TENTH})`,
+        percent(t.m[r][c], t.C[c]),
       ],
-      "First find the totals that this table uses. The name of the table tells you which total is the whole.",
-    );
-  },
-  (i) => {
-    const N = at([200, 500, 250, 125, 1000], i);
-    const t = roundTable(i, 63, 2, 2, N);
-    const p = (x: number) => `${round((100 * x) / N, 1).toFixed(1)}%`;
-    const [r, c] = [i % 2, Math.floor(i / 2) % 2];
-    const [x, y] = [t.rows[r], t.cols[c]];
-    const kind = i % 3;
-    const { joint, byRow, byCol } = meanings(t, "this percent", x, y);
-    const values = [
-      `${p(t.m[r][c])} ÷ ${p(t.R[r])}`,
-      `${p(t.m[r][c])} ÷ ${p(t.C[c])}`,
-      `${p(t.m[r][c])} ÷ 100%`,
-    ];
-    const texts = [byRow, byCol, joint];
-    return q(
-      `${t.c.intro} The table shows overall relative frequencies. The values are exact.\n${grid(
-        t,
-        t.m.map((row) => row.map(p)),
-      )}\nUse these percentages to find the values for the other tables. ${NUMBER_ONLY}`,
-      [
-        [share(everyone(t), t, [x], "exact"), round((100 * t.R[r]) / N, 1)],
-        [share(who(t, x), t, [y]), percent(t.m[r][c], t.R[r])],
-        [share(who(t, y), t, [x]), percent(t.m[r][c], t.C[c])],
-        pick(
-          `Meaning of the result of ${values[kind]}`,
-          i,
-          texts[kind],
-          ...texts.filter((_, k) => k !== kind),
-        ),
-      ],
-      "Add the percentages in a row or a column to find its total. Then divide the cell by this total.",
-    );
-  },
-);
+      pick("Meaning of the overall value", i, joint, ...all.filter((v) => v !== joint)),
+      pick(
+        `Meaning of the value based on ${byRowTable ? t.rowName : t.colName}`,
+        i,
+        text,
+        ...all.filter((v) => v !== text),
+      ),
+    ],
+    "Each table uses a different denominator: the grand total, the row total or the column total. The denominator is the group that the meaning names first.",
+  );
+};
 
 // ---------- 408: conditional probability from a two-way table ----------
 

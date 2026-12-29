@@ -3,7 +3,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.14.1.apply-the-triangle-angle-sum-theorem-to-find-unknown-interio",
+        "skill": "math.us-hs.skill.apply-the-triangle-angle-sum-theorem-to-find-unknown-interio",
         "question": "Two angles of a triangle measure 38° and 67°. Find the measure of the third angle, in degrees.",
         "answer": 75,
         "answerFormat": "degrees",
@@ -17,7 +17,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.14.1.apply-the-triangle-angle-sum-theorem-to-find-unknown-interio",
+        "skill": "math.us-hs.skill.write-and-solve-equations-for-the-angles-of-a-triangle",
         "question": "The angles of a triangle measure (3x + 5)°, (2x − 10)° and (x + 17)°. Find the measure of the largest angle, in degrees.",
         "answer": 89,
         "answerFormat": "degrees",
@@ -45,7 +45,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.14.1.use-the-exterior-angle-theorem-to-relate-exterior-and-remote",
+        "skill": "math.us-hs.skill.solve-an-equation-with-the-exterior-angle-theorem",
         "question": "A roof frame has the shape of a triangle. An exterior angle of the triangle measures (5x + 8)°. Its two remote interior angles measure (2x + 20)° and 45°. Find the measure of the exterior angle, in degrees.",
         "answer": 103,
         "answerFormat": "degrees",
@@ -90,7 +90,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.14.2.write-two-column-proofs-and-paragraph-proofs-to-show-that-tw",
+        "skill": "math.us-hs.skill.complete-two-column-proofs-by-supplying-missing-statements-a",
         "question": "Triangles KLM and KNM share side KM. A proof has the statement \"KM ≅ KM\". Which reason is correct for this statement?",
         "options": [
           "Definition of midpoint",
@@ -104,7 +104,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.14.2.write-two-column-proofs-and-paragraph-proofs-to-show-that-tw",
+        "skill": "math.us-hs.skill.complete-two-column-proofs-by-supplying-missing-statements-a",
         "question": "A kite has the shape of quadrilateral PQRS. A stick goes from Q to S and makes triangles PQS and RQS. A proof already shows that angle P ≅ angle R and angle PQS ≅ angle RQS. Which statement follows from the sum of the angles in each triangle?",
         "options": [
           "Angle PSQ ≅ angle RSQ",
@@ -163,7 +163,7 @@
       },
       {
         "id": "q4",
-        "skill": "",
+        "skill": "math.us-hs.skill.use-the-distance-formula-to-find-the-distance-between-two-po",
         "question": "An artist draws two triangular tiles, ABC and DEF, on a grid. Each unit is 1 centimeter. BC = EF and AC = DF. Point D is at (−2, 3) and point E is at (6, −3). What length must side AB have to prove △ABC ≅ △DEF by SSS, in centimeters?",
         "answer": 10,
         "wrong": [
@@ -180,7 +180,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.14.4.write-two-column-paragraph-and-flow-proofs-to-prove-triangle-2",
+        "skill": "math.us-hs.skill.prove-triangle-congruence-with-the-aas-theorem",
         "question": "In triangles RST and XYZ, angle R ≅ angle X, angle S ≅ angle Y and side ST ≅ side YZ. Which reason proves △RST ≅ △XYZ?",
         "options": [
           "ASA",
@@ -265,7 +265,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.14.5.write-two-column-proofs-and-paragraph-proofs-for-right-trian",
+        "skill": "math.us-hs.skill.apply-the-leg-leg-ll-hypotenuse-angle-ha-leg-angle-la-and-hy",
         "question": "A tent has a vertical pole TP. The ground is flat. Ropes TA and TB have the same length. They go from the top T to points A and B on the ground. A proof shows that triangles APT and BPT have right angles at P, that TA ≅ TB and that TP ≅ TP. Which theorem completes the proof that the triangles are congruent?",
         "options": [
           "LL Congruence Theorem",
@@ -279,7 +279,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.14.5.write-two-column-proofs-and-paragraph-proofs-for-right-trian",
+        "skill": "math.us-hs.skill.apply-the-leg-leg-ll-hypotenuse-angle-ha-leg-angle-la-and-hy",
         "question": "Two straight ramps go from flat ground to the top of vertical walls. Each ramp, its wall and the ground make a right triangle. The two ramps have the same length. Ana wants to prove the triangles congruent by HL. What other fact does she need?",
         "options": [
           "The two ramps make the same angle with the ground.",

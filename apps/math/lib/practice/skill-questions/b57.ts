@@ -60,19 +60,28 @@ const LAST = "Do not round before the last step.";
 
 const [PRODUCTS, QUOTIENTS] = [
   // K, B, c, d, n for K·B^(cx + d) and an input increase of n
+  // d is negative, so the constant power is a fraction.
   [
     [5, 2, 3, -2, 2],
     [1, 3, 2, -1, 3],
-    [7, 2, 2, 3, 3],
+    [7, 2, 2, -3, 3],
     [4, 5, 1, -2, 3],
-    [2, 3, 2, 2, 2],
+    [2, 3, 2, -2, 2],
     [9, 2, 4, -3, 2],
     [6, 4, 1, -1, 3],
     [10, 3, 2, -2, 2],
-    [3, 2, 3, 1, 3],
-    [1, 5, 2, 1, 2],
-    [2, 3, 3, -2, 2],
+    [3, 2, 3, -1, 3],
+    [1, 5, 2, -1, 2],
+    [2, 3, 3, -3, 2],
     [1, 2, 5, -4, 2],
+    [12, 2, 1, -5, 4],
+    [8, 3, 1, -4, 3],
+    [15, 4, 2, -2, 2],
+    [20, 5, 1, -3, 2],
+    [11, 2, 3, -1, 2],
+    [18, 6, 1, -2, 2],
+    [14, 7, 1, -1, 2],
+    [25, 10, 1, -2, 3],
   ],
   // p, q, c, d, n for (p/q)^(cx + d) and an input increase of n
   [
@@ -81,59 +90,47 @@ const [PRODUCTS, QUOTIENTS] = [
     [3, 5, 2, -1, 2],
     [2, 1, -3, 2, 2],
     [1, 3, -2, 2, 2],
-    [3, 4, 2, 1, 2],
+    [3, 4, 2, -1, 2],
     [5, 2, -1, -2, 3],
     [1, 4, 2, -2, 2],
     [3, 2, -3, 1, 2],
     [4, 1, -2, -1, 2],
     [2, 5, 1, -2, 3],
     [5, 3, 2, -1, 2],
+    [1, 5, 1, -3, 2],
+    [4, 3, -1, 2, 3],
+    [3, 10, 1, -2, 2],
+    [5, 4, 2, -2, 2],
+    [2, 7, 1, -1, 2],
+    [6, 1, -1, 3, 2],
+    [7, 4, -2, 1, 2],
+    [1, 10, 2, -3, 2],
   ],
 ];
 // R, r, c, d, K for K·(R^r)^((cx + d)/r)
-const ROOTS = [
-  [2, 3, 1, 4, 1],
-  [3, 2, 1, 3, 1],
-  [2, 2, 3, -2, 5],
-  [5, 2, 1, -1, 1],
-  [3, 3, 2, 1, 2],
-  [2, 4, 3, 1, 1],
-  [2, 3, 2, -1, 6],
-  [10, 2, 1, 3, 4],
-  [3, 4, 1, 2, 1],
-  [2, 5, 3, 2, 3],
-  [7, 2, 1, -1, 2],
-  [4, 3, 1, 2, 1],
-];
 // B, m, h, A, T for B^h·(B^m)^x and A²·(T²)^x
-const REVERSED = [
-  [2, 3, 4, 5, 3],
-  [3, 2, -1, 4, 5],
-  [6, 2, 1, 7, 2],
-  [5, 2, -2, 3, 4],
-  [2, 5, -3, 6, 7],
-  [10, 3, 2, 2, 6],
-  [3, 4, 2, 8, 5],
-  [7, 2, -1, 9, 3],
-  [2, 4, 5, 10, 4],
-  [4, 3, -2, 5, 6],
-  [2, 6, -1, 11, 2],
-  [5, 3, 1, 12, 7],
-];
-// K, B, h, c for K·B^(x + h) and K·B^(cx)
+// K, B, h, c for K·B^(x + h) and K·B^(cx). One of h and c is negative.
 const MOVES = [
-  [3, 2, 4, 3],
+  [3, 2, 4, -3],
   [9, 3, -2, 2],
-  [2, 5, 2, 3],
+  [2, 5, 2, -1],
   [24, 2, -3, 5],
-  [7, 3, 3, 4],
+  [7, 3, 3, -2],
   [6, 4, -1, 2],
-  [5, 10, 2, 3],
+  [5, 10, 2, -3],
   [40, 2, -4, 6],
-  [2, 3, 1, 3],
+  [2, 3, 1, -4],
   [50, 5, -2, 2],
-  [3, 6, 2, 3],
+  [3, 6, 2, -1],
   [12, 4, -2, 4],
+  [8, 2, 5, -6],
+  [54, 3, -3, 3],
+  [4, 7, 1, -2],
+  [96, 2, -5, 3],
+  [11, 4, 2, -3],
+  [36, 6, -1, 3],
+  [13, 2, 3, -5],
+  [70, 10, -2, 4],
 ];
 const form = "in the form a · b^x";
 
@@ -163,36 +160,10 @@ const standardForm = rotate(
     );
   },
   (i) => {
-    const [R, r, c, d, K] = at(ROOTS, i);
-    return q(
-      `Write p(x) = ${scaled(K, power(show(R ** r), `(${linear(c, d)})/${r}`))} ${form}. First write the base ${R ** r} as a power with the exponent ${r}. ${EXACT}`,
-      [
-        [`Positive number N with N^${r} = ${R ** r}`, R],
-        ["Initial value a", K * R ** d],
-        ["Base b", R ** c],
-      ],
-      "Replace the base with the smaller number and its exponent. Multiply the exponents. Then separate the constant power.",
-    );
-  },
-  (i) => {
-    const [B, m, h, A, T] = at(REVERSED, i);
-    const first = h > 0 ? show(B ** h) : `(1/${show(B ** -h)})`;
-    return q(
-      `Use equivalent forms. 1. Write f(x) = ${first} · ${show(B ** m)}^x as one power ${B}^(kx + h). 2. Write g(x) = ${A * A} · ${T * T}^x as the square (A · B^x)², with A > 0 and B > 0.`,
-      [
-        ["Part 1: k", m],
-        ["Part 1: h", h],
-        ["Part 2: A", A],
-        ["Part 2: B", T],
-      ],
-      `In part 1, write each number as a power of ${B}. In part 2, use the power of a product. The exponent 2 applies to each factor.`,
-    );
-  },
-  (i) => {
     const [K, B, h, c] = at(MOVES, i);
     const g = scaled(K, `${B}^x`);
     return q(
-      `The graph of g(x) = ${g} moves ${Math.abs(h)} ${Math.abs(h) === 1 ? "unit" : "units"} to the ${h > 0 ? "left" : "right"}. The new rule is f(x) = ${scaled(K, power(show(B), linear(1, h)))}. A vertical dilation of g also gives the graph of f. A horizontal dilation of g gives the rule p(x) = ${scaled(K, power(show(B), `${c}x`))}. ${EXACT}`,
+      `The graph of g(x) = ${g} moves ${Math.abs(h)} ${Math.abs(h) === 1 ? "unit" : "units"} to the ${h > 0 ? "left" : "right"}. The new rule is f(x) = ${scaled(K, power(show(B), linear(1, h)))}. A vertical dilation of g also gives the graph of f. A horizontal dilation of g gives the rule p(x) = ${scaled(K, power(show(B), term(c, "x")))}. ${EXACT}`,
       [
         ["Factor k of the vertical dilation, if f(x) = k · g(x)", B ** h],
         [`Number a, if f(x) = a · ${B}^x`, K * B ** h],
@@ -219,21 +190,37 @@ const HIDDEN = [
   [160, 1, 2, -8],
   [625, 3, 5, 20],
   [32, 5, 2, -12],
+  [32, 1, 2, -4],
+  [7, 2, 1, -9],
+  [162, 1, 3, 6],
+  [2, 4, 1, 5],
+  [16, 5, 2, -3],
+  [64, 3, 4, 12],
+  [4, 3, 1, 15],
+  [250, 2, 5, -10],
 ];
-// room, first difference, p, r, first time, step, k. The difference changes by p/r in each step.
+// room, first difference, p, r, step. The difference changes by p/r in each step. The first time is one step.
 const ROOMS = [
-  [18, 36, 1, 2, 2, 2, 3],
-  [25, -32, 1, 2, 3, 3, 4],
-  [20, 54, 1, 3, 1, 1, 3],
-  [22, 81, 2, 3, 5, 5, 3],
-  [24, -16, 1, 2, 2, 2, 3],
-  [16, 48, 3, 4, 4, 4, 3],
-  [15, 45, 3, 5, 3, 3, 3],
-  [23, -27, 2, 3, 4, 4, 3],
-  [19, 32, 1, 2, 10, 10, 4],
-  [21, 60, 1, 2, 6, 6, 4],
-  [26, 81, 1, 3, 8, 8, 3],
-  [17, 50, 2, 5, 5, 5, 3],
+  [18, 36, 1, 2, 2],
+  [25, -32, 1, 2, 3],
+  [20, 54, 1, 3, 1],
+  [22, 81, 2, 3, 5],
+  [24, -16, 1, 2, 2],
+  [16, 48, 3, 4, 4],
+  [15, 45, 3, 5, 3],
+  [23, -27, 2, 3, 4],
+  [19, 32, 1, 2, 10],
+  [21, 60, 1, 2, 6],
+  [26, 81, 1, 3, 8],
+  [17, 50, 2, 5, 5],
+  [27, 56, 1, 2, 5],
+  [14, 90, 2, 3, 7],
+  [30, -36, 1, 3, 2],
+  [12, 64, 5, 8, 3],
+  [28, 75, 4, 5, 6],
+  [8, -40, 1, 2, 12],
+  [19, 98, 2, 7, 9],
+  [16, 50, 3, 5, 8],
 ];
 // a, p, r, first time, second time
 const TWO_TIMES = [
@@ -249,6 +236,14 @@ const TWO_TIMES = [
   [625, 3, 5, 1, 3],
   [5, 4, 1, 1, 3],
   [256, 3, 4, 1, 3],
+  [12, 3, 1, 1, 3],
+  [54, 2, 3, 1, 3],
+  [80, 3, 2, 1, 4],
+  [2000, 1, 2, 1, 4],
+  [375, 6, 5, 1, 3],
+  [900, 7, 10, 1, 3],
+  [11, 2, 1, 1, 5],
+  [1250, 3, 5, 1, 4],
 ];
 const UNITS: [
   start: number,
@@ -259,18 +254,18 @@ const UNITS: [
   parts: number,
   count: number,
 ][] = [
-  [39645, -17, "A car costs $39,645 and loses 17% of its value", "year", "months", 12, 30],
-  [50, 13, "A deer herd has 50 animals and grows 13%", "year", "months", 12, 42],
-  [1391, 7, "A video has 1,391 viewers and the number grows 7%", "minute", "seconds", 60, 150],
-  [8200, 6.5, "A town has 8,200 people and grows 6.5%", "year", "quarters", 4, 18],
-  [960, -12, "A pond holds 960 liters and loses 12% of its water", "week", "days", 7, 25],
-  [240, 45, "A culture has 240 cells and grows 45%", "day", "hours", 24, 60],
-  [15400, -9, "A boat costs $15,400 and loses 9% of its value", "year", "months", 12, 20],
-  [3100, 18, "A site has 3,100 users and the number grows 18%", "week", "days", 7, 24],
-  [720, -30, "A sample has 720 active atoms and loses 30% of them", "hour", "minutes", 60, 95],
-  [2600, 4.2, "An account holds $2,600 and grows 4.2%", "year", "quarters", 4, 27],
-  [5400, -22, "A lake has 5,400 fish and loses 22% of them", "year", "months", 12, 17],
-  [310, 60, "A plant patch covers 310 square meters and grows 60%", "month", "days", 30, 47],
+  [39645, -17, "A car costs $# and loses @% of its value", "year", "months", 12, 30],
+  [50, 13, "A deer herd has # animals and grows @%", "year", "months", 12, 42],
+  [1391, 7, "A video has # viewers and the number grows @%", "minute", "seconds", 60, 150],
+  [8200, 6.5, "A town has # people and grows @%", "year", "quarters", 4, 18],
+  [960, -12, "A pond holds # liters and loses @% of its water", "week", "days", 7, 25],
+  [240, 45, "A culture has # cells and grows @%", "day", "hours", 24, 60],
+  [15400, -9, "A boat costs $# and loses @% of its value", "year", "months", 12, 20],
+  [3100, 18, "A site has # users and the number grows @%", "week", "days", 7, 24],
+  [720, -30, "A sample has # active atoms and loses @% of them", "hour", "minutes", 60, 95],
+  [2600, 4.2, "An account holds $# and grows @%", "year", "quarters", 4, 27],
+  [5400, -22, "A lake has # fish and loses @% of them", "year", "months", 12, 17],
+  [310, 60, "A plant patch covers # square meters and grows @%", "month", "days", 30, 47],
 ];
 const FACTOR_TIMES: [
   text: string,
@@ -282,15 +277,23 @@ const FACTOR_TIMES: [
   time: number,
 ][] = [
   ["The number of bacteria in a culture", 170, 2, "doubles", 3, "hour", 7],
-  ["The milligrams of a medicine in the body", 480, 1 / 2, "falls to one half", 5, "hour", 8],
+  [
+    "The number of milligrams of a medicine in the body",
+    480,
+    1 / 2,
+    "falls to one half",
+    5,
+    "hour",
+    8,
+  ],
   ["The number of people in a town", 6200, 2, "doubles", 28, "year", 10],
-  ["The grams of a substance in a sample", 950, 1 / 3, "falls to one third", 9, "day", 4],
+  ["The number of grams of a substance in a sample", 950, 1 / 3, "falls to one third", 9, "day", 4],
   ["The number of insects in a field", 140, 3, "triples", 4, "week", 6],
   ["The number of fish in a lake", 3700, 1 / 2, "falls to one half", 11, "year", 6],
   ["The number of users of an app", 860, 4, "becomes 4 times as large", 7, "month", 5],
-  ["The liters of fuel in a tank", 1260, 1 / 4, "falls to one quarter", 6, "hour", 5],
+  ["The number of liters of fuel in a tank", 1260, 1 / 4, "falls to one quarter", 6, "hour", 5],
   ["The number of yeast cells in a dish", 750, 5, "becomes 5 times as large", 8, "hour", 3],
-  ["The millivolts across a part", 5400, 1 / 3, "falls to one third", 4, "second", 7],
+  ["The number of millivolts across a part", 5400, 1 / 3, "falls to one third", 4, "second", 7],
   ["The number of trees in a forest", 2300, 2, "doubles", 19, "year", 12],
   ["The number of active atoms in a sample", 8100, 1 / 2, "falls to one half", 13, "minute", 20],
 ];
@@ -311,20 +314,19 @@ const exponentialModels = rotate(
     );
   },
   (i) => {
-    const [room, d, p, r, start, step, k] = at(ROOMS, i);
+    const [room, d, p, r, step] = at(ROOMS, i);
     const f = (n: number) => room + (d * p ** n) / r ** n;
-    const target = f(k);
     const thing = d > 0 ? "A hot metal part cools" : "A cold bottle becomes warmer";
     return q(
-      `${thing} in a room at ${room} °C. Its temperature is ${show(f(0))} °C at minute ${start} and ${show(f(2))} °C at minute ${start + 2 * step}. Use the model T(t) = ${room} + a · b^t, with b > 0. The difference from the room temperature changes by the same factor in equal times. ${EXACT}`,
+      `${thing} in a room at ${room} °C. Its temperature is ${show(f(0))} °C at minute ${step} and ${show(f(2))} °C at minute ${3 * step}. Use the model T(t) = ${room} + a · b^t, with b > 0. The difference from the room temperature changes by the same factor in equal times. ${EXACT}`,
       [
         [
           `Factor for the temperature difference in ${step} ${step === 1 ? "minute" : "minutes"}`,
           p / r,
         ],
         ["Number a (it can be negative)", (d * r) / p],
-        [`Temperature at minute ${start + step}, in °C`, f(1)],
-        [`Time t when the temperature is ${show(target)} °C, in minutes`, start + k * step],
+        [`Temperature at minute ${2 * step}, in °C`, f(1)],
+        [`Temperature at minute ${4 * step}, in °C`, f(3)],
       ],
       "Subtract the room temperature from each temperature first. Find the factor between the two differences. Then divide the time into equal steps.",
     );
@@ -348,11 +350,19 @@ const exponentialModels = rotate(
       "Write one equation for each point. Divide the second equation by the first. This removes a and leaves a power of b.",
     );
   },
+);
+
+const otherTimeUnits = rotate(
   (i) => {
-    const [start, percent, text, unit, small, parts, count] = at(UNITS, i);
+    const [start0, percent0, text, unit, small, parts, count0] = at(UNITS, i);
+    // Each round through the list has new numbers.
+    const round2 = Math.floor(i / UNITS.length);
+    const start = start0 * (1 + 2 * round2) + 10 * round2;
+    const percent = percent0 + (percent0 < 0 ? -2 : 3) * round2;
+    const count = count0 + 7 * round2;
     const b = 1 + percent / 100;
     return q(
-      `${text} each ${unit}. Model the amount at first with time in ${unit}s. Then write the same model with time m in ${small}: A(m) = a · k^m. One ${unit} has ${parts} ${small}. ${LAST}`,
+      `${text.replace("#", show(start)).replace("@", show(Math.abs(percent)))} each ${unit}. Model the amount at first with time in ${unit}s. Then write the same model with time m in ${small}: A(m) = a · k^m. One ${unit} has ${parts} ${small}. ${LAST}`,
       [
         [`Factor for one ${unit}`, round(b, 4)],
         [
@@ -368,7 +378,9 @@ const exponentialModels = rotate(
     );
   },
   (i) => {
-    const [text, start, factor, change, every, unit, time] = at(FACTOR_TIMES, i);
+    const [text, start0, factor, change, every0, unit, time0] = at(FACTOR_TIMES, i);
+    const round2 = Math.floor(i / FACTOR_TIMES.length);
+    const [start, every, time] = [start0 + 130 * round2, every0 + 2 * round2, time0 + round2];
     const b = factor ** (1 / every);
     return q(
       `${text} is ${show(start)} at the start. It ${change} every ${every} ${unit}s. Write the model N(t) = a · b^t, with t in ${unit}s. ${LAST}`,
@@ -457,22 +469,22 @@ const WIDE = [
   [2, 30, 162],
   [1250, 850, 512],
 ];
-const LATER_START = [
-  [6, 54],
-  [12, 27],
-  [40, 10],
-  [20, 45],
-  [90, 40],
-  [8, 50],
-  [100, 64],
-  [18, 32],
-  [72, 50],
-  [10, 90],
-  [45, 20],
-  [75, 108],
-  [63, 28],
-  [50, 98],
-  [24, 96],
+const MIXED = [
+  [2, 9, 32],
+  [18, 26, 50],
+  [112, 70, 28],
+  [54, 40, 24],
+  [63, 30, 7],
+  [28, 41, 63],
+  [12, 31, 75],
+  [64, 50, 25],
+  [147, 90, 48],
+  [8, 33, 72],
+  [49, 60, 81],
+  [108, 70, 12],
+  [45, 30, 5],
+  [6, 17, 24],
+  [128, 90, 72],
 ];
 /** Factors that are fractions, so that 5/3 is an exact key. */
 const FACTORS = [1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap((r) =>
@@ -498,21 +510,7 @@ const dataModels = rotate(
   threeModels(GROWING, 1),
   threeModels(FALLING, 1),
   threeModels(WIDE, 2),
-  (i) => {
-    const [y1, y3] = at(LATER_START, i);
-    const [subject, unit, input] = at(y3 > y1 ? RISING_THINGS : FALLING_THINGS, i + 3);
-    const [m, k] = [(y3 - y1) / 2, exact(Math.sqrt(y3 / y1))];
-    return q(
-      `${subject} is ${y1} ${unit} at x = 1 and ${y3} ${unit} at x = 3 ${input}. There is no measurement at x = 0. Construct the line L(x) = mx + c and the exponential model E(x) = a · k^x through both points. Use k > 0. ${EXACT}`,
-      [
-        ["Slope m of the line", m],
-        ["Constant c of the line", y1 - m],
-        ["Factor k of the exponential model", k],
-        ["Number a of the exponential model", y1 / k],
-      ],
-      "The input increases by 2 from the first point to the second point. Find the rate and the factor for one unit. Then go back one unit from x = 1.",
-    );
-  },
+  threeModels(MIXED, 1),
 );
 
 // ---------- 954: residual analysis ----------
@@ -533,28 +531,6 @@ const ERRORS = [
   [0.4, 0.7, -0.3],
   [-0.2, -0.5, 0.8],
 ];
-const SCATTERED = [
-  [2, -3, 1, 3, -2, -1],
-  [-1, 2, 3, -2, 1, -3],
-  [3, -1, -2, 2, -3, 1],
-  [-2, 1, -1, 3, -3, 2],
-  [1, 3, -2, -1, 2, -3],
-];
-const BENT = [
-  [4, 1, -2, -3, 0, 5],
-  [-5, -1, 3, 2, 1, -4],
-  [6, 2, -1, -4, -2, 4],
-  [-3, 0, 2, 4, 1, -5],
-];
-const ONE_SIDE = [
-  [1, 2, 4, 7, 11, 16],
-  [-2, -3, -5, -8, -12, -17],
-  [1, 3, 5, 8, 13, 19],
-  [-1, -3, -6, -9, -13, -18],
-];
-const NO_PATTERN = "No clear pattern around 0";
-const CURVE = "Curved pattern around 0";
-const SAME_SIDE = "Same sign, and farther from 0 at larger inputs";
 // c, b, a for c + bx + ax², and the first of four inputs
 const ORDERS = [
   [16, 4.5, 0, 3],
@@ -567,6 +543,7 @@ const ORDER_ERRORS = [
   [0.4, 0, 0.6, -0.2],
   [-0.5, 0.2, 0, 0.7],
   [0, -0.6, 0.3, -0.8],
+  [0.8, -0.3, 0, 0.5],
 ];
 const RESULTS = [
   "Shortage: the job needs more than the order",
@@ -612,40 +589,6 @@ const residualAnalysis = rotate(
         ),
       ],
       "Evaluate each model at each minute. Subtract the prediction from the measured amount. For the error size, use the absolute value.",
-    );
-  },
-  (i) => {
-    const size = at([0.1, 0.2, 0.5, 0.3, 0.4], i);
-    const side = at(ONE_SIDE, i);
-    const lists = [at(SCATTERED, i), at(BENT, i), side].map((l) =>
-      l.map((v) => round(v * size, 1)),
-    );
-    const names = [NO_PATTERN, CURVE, SAME_SIDE];
-    // The order of the three patterns changes with i.
-    const order = at(
-      [
-        [0, 1, 2],
-        [1, 2, 0],
-        [2, 0, 1],
-        [0, 2, 1],
-        [2, 1, 0],
-        [1, 0, 2],
-      ],
-      i,
-    );
-    return q(
-      `Three models A, B and C predict the same data at x = 1, 2, 3, 4, 5 and 6. The residuals (measured minus predicted) are, in order: ${order.map((k, j) => `Model ${"ABC"[j]}: ${list(lists[k])}`).join(". ")}. Plot each set of residuals against x. Describe each plot. Then decide which model the plots support.`,
-      [
-        ...order.map((k, j): Field => [`Pattern for model ${"ABC"[j]}`, names[k], names]),
-        ["Largest absolute error of the supported model", Math.max(...lists[0].map(Math.abs))],
-        choice(
-          "Predictions of the model with residuals on one side of 0",
-          side[0] > 0 ? "Too low at each input" : "Too high at each input",
-          side[0] > 0 ? "Too high at each input" : "Too low at each input",
-          "Exact at each input",
-        ),
-      ],
-      "Follow the signs from left to right. A good model has small residuals on both sides of 0 without a clear shape.",
     );
   },
   (i) => {
@@ -714,6 +657,9 @@ const LINE_AND_SQUARE = [
   [-4, 2, 3, -2, -1],
   [2, -9, 6, 5, 1],
   [7, 1, -1, 3, 2],
+  [-5, 3, 2, 1, 2],
+  [8, -3, -2, 5, 1],
+  [-2, -7, 5, 4, 3],
 ];
 // c, s, d, sign for f(x) = x² − c with x ≥ s, and g(x) = d + sign·x
 const LIMITED = [
@@ -737,9 +683,19 @@ const LIMITED = [
   [9, 0, 4, -1],
   [-7, 4, -1, 1],
   [-9, 1, 8, -1],
+  [10, 1, -3, 1],
+  [-4, 5, 2, 1],
+  [11, -1, 6, -1],
+  [3, 2, -8, 1],
+  [-8, 3, 5, -1],
+  [12, 0, 9, -1],
+  [4, -4, 1, -1],
+  [-10, 6, -2, 1],
+  [2, 7, 3, 1],
+  [13, -2, 10, -1],
 ];
-// m, n, b, c for (√(mx + n))² + b√(mx + n) + c
-const WITH_ROOT = [
+// m, n of the inner rule mx + n, and k, c of the outer rule k√x + c
+const ROOT_OUTSIDE = [
   [3, 1, 4, 5],
   [2, 3, -5, 1],
   [-2, 7, 3, -4],
@@ -752,14 +708,57 @@ const WITH_ROOT = [
   [2, -9, -3, 4],
   [-4, 13, 1, -6],
   [7, 2, -6, 9],
-  [3, -1, -5, -6],
-  [-6, 12, -6, 2],
+  [3, -8, -5, -6],
+  [-6, 14, -1, 2],
   [7, -3, 3, -4],
   [2, -7, 2, -7],
   [4, -3, -4, 6],
   [4, 9, 1, 1],
-  [3, 6, 2, -2],
+  [3, 7, 2, -2],
   [-3, 7, 4, -6],
+  [8, 3, -2, 5],
+  [-7, 4, 3, 1],
+  [9, -4, 2, -5],
+  [-2, -5, 6, 3],
+  [5, 8, -3, -1],
+  [-4, -7, 5, 2],
+  [6, 11, 1, -8],
+  [-5, -3, -2, 4],
+  [10, -7, 3, 6],
+  [-8, 5, 4, -3],
+];
+// k, c for f(x) = kx + c; s for g(x) = x² + s; m, n for h(x) = mx + n
+const THREE_RULES = [
+  [2, 1, -3, 1, 4],
+  [3, -5, 2, 2, 1],
+  [-2, 7, 1, 1, -3],
+  [4, 3, -6, 3, -1],
+  [5, -2, 4, 1, 2],
+  [-3, 8, -5, 2, 3],
+  [2, -9, 7, 4, 1],
+  [6, 5, -1, 1, -2],
+  [-4, 1, 3, 3, 2],
+  [3, 10, -8, 1, 5],
+  [7, -4, 2, 2, -1],
+  [-1, 6, 9, 5, 2],
+  [2, 3, 5, 3, -4],
+  [-5, 12, -2, 1, 3],
+  [4, -7, 6, 2, -3],
+  [3, 2, -10, 4, -1],
+  [-2, -5, 4, 2, 5],
+  [8, 1, -3, 1, -1],
+  [5, 9, 1, 3, 1],
+  [-3, -4, 8, 1, -6],
+  [2, 11, -7, 5, -1],
+  [6, -8, 3, 2, 2],
+  [-4, 5, -6, 1, 4],
+  [3, -1, 11, 2, -5],
+  [10, 7, -4, 1, 2],
+  [-6, 3, 5, 2, 1],
+  [4, 9, -9, 1, -5],
+  [-1, -8, 2, 4, 3],
+  [9, -3, 1, 1, -3],
+  [5, 6, -12, 2, 4],
 ];
 const F_TABLES = ["35124", "42531", "25413", "51342", "23154", "54213"];
 const G_TABLES = ["41352", "53214", "31542", "24135", "45321", "12453", "52413"];
@@ -790,7 +789,7 @@ const GROWTH_CHAINS = [
 const compositions = rotate(
   (i) => {
     const [m, n, p, s] = at(LINE_AND_SQUARE, i);
-    const lineInside = (i + Math.floor(i / 12)) % 2 === 0;
+    const lineInside = i % 2 === 0;
     return q(
       `Let f(x) = ${linear(m, n)} and g(x) = ${sum([1, "x²"], [p, "x"], [s, ""])}. 1. Write ${lineInside ? "g(f(x))" : "f(g(x))"} as Ax² + Bx + C. 2. Write the composition in the other order. Give its x-coefficient and its constant term.`,
       [
@@ -804,6 +803,24 @@ const compositions = rotate(
     );
   },
   (i) => {
+    const [k, c, s, m, n] = at(THREE_RULES, i);
+    return q(
+      `Let f(x) = ${linear(k, c)}, g(x) = x²${plus(s)} and h(x) = ${linear(m, n)}. 1. Write g(h(x)) as x² and x terms and a constant. 2. Write f(g(h(x))) as Ax² + Bx + C.`,
+      [
+        ["Part 1: coefficient of x²", m * m],
+        ["Part 1: coefficient of x", 2 * m * n],
+        ["Part 1: constant term", n * n + s],
+        ["Part 2: A", k * m * m],
+        ["Part 2: B", 2 * k * m * n],
+        ["Part 2: C", k * (n * n + s) + c],
+      ],
+      "Start with the inner function h. Put its full expression in g. Then put the full result in f.",
+    );
+  },
+);
+
+const compositionDomains = rotate(
+  (i) => {
     const [c, s, d, sign] = at(LIMITED, i);
     const limit = (s - d) * sign;
     const rules = [`x ≥ ${show(limit)}`, `x ≤ ${show(limit)}`, `x ≥ ${show(s)}`, `x ≤ ${show(s)}`];
@@ -812,8 +829,7 @@ const compositions = rotate(
     return q(
       `Let f(x) = ${sum([1, "x²"], [-c, ""])}, but only for x ≥ ${show(s)}. Let g(x) = ${sign > 0 ? linear(1, d) : `${show(d)} − x`} for all real x. Find both compositions and their domains.`,
       [
-        ["Coefficient of x in f(g(x)) after you expand it", 2 * d * sign],
-        ["Constant term of f(g(x)) after you expand it", d * d - c],
+        [`f(g(${show(limit + 2 * sign)}))`, (s + 2) ** 2 - c],
         ["Domain of f(g(x))", sign > 0 ? rules[0] : rules[1], options],
         ["Constant term of g(f(x))", d - sign * c],
         ["Domain of g(f(x))", rules[2], options],
@@ -822,17 +838,26 @@ const compositions = rotate(
     );
   },
   (i) => {
-    const [m, n, b, c] = at(WITH_ROOT, i);
-    const inside = m > 0 ? linear(m, n) : `${n} − ${term(-m, "x")}`;
+    const [m, n, k, c] = at(ROOT_OUTSIDE, i);
+    const D = -n / m;
+    const inside = m > 0 ? linear(m, n) : `${show(n)} − ${term(-m, "x")}`;
+    const all = [
+      "Numbers greater than or equal to D",
+      "Numbers less than or equal to D",
+      "All real numbers",
+      "Numbers greater than or equal to 0",
+      "Numbers less than or equal to 0",
+    ];
     return q(
-      `Let k(x) = ${sum([1, "x²"], [b, "x"], [c, ""])} and p(x) = √(${inside}). Write k(p(x)) as Ax + B√(${inside}) + C. The domain is all x that are ${m > 0 ? "greater than or equal to" : "less than or equal to"} a number D. ${FRACTION}`,
+      `Let f(x) = ${sum([k, "√x"], [c, ""])}. The domain of f is x ≥ 0. Let g(x) = ${inside} for all real x. Write both compositions. Then find their domains. ${FRACTION}`,
       [
-        ["A", m],
-        ["B", b],
-        ["C", n + c],
-        ["D", -n / m],
+        ["Boundary number D of the domain of f(g(x))", D],
+        ["Domain of f(g(x))", all[m > 0 ? 0 : 1], all],
+        ["Number in front of √x in g(f(x))", m * k],
+        ["Constant term of g(f(x))", m * c + n],
+        ["Domain of g(f(x))", all[3], all],
       ],
-      "Replace each x in k with the square root. The square of the root removes the root. The expression below the root sign must not be negative.",
+      "The input of f is the full output of g. This output must be 0 or more. Write this condition as an inequality.",
     );
   },
 );
@@ -869,7 +894,9 @@ const compositionValues = rotate(
     );
   },
   (i) => {
-    const [K, B, a, b, r] = at(GROWTH_CHAINS, i);
+    const [K, B, a, b, input] = at(GROWTH_CHAINS, i);
+    // The output of k is not negative, so h has no negative exponent.
+    const r = Math.min(input, Math.floor(a / b));
     const h = (x: number) => K * B ** x;
     const k = (x: number) => a - b * x;
     const [m, n] = [at([4, 3, -2, 5], i), at([-5, 2, 7], i)];
@@ -908,23 +935,6 @@ const OUTER_POWERS = [
   [-4, 5, 12, 4, -7, -2],
 ];
 // K, n, m, s for K/√(n + mx) and the outer rule K/√(x + s)
-const ROOT_BELOW = [
-  [1, 5, -2, 0],
-  [3, -7, 4, 2],
-  [2, 9, -4, 3],
-  [1, 1, 3, -4],
-  [5, 8, -3, 1],
-  [4, -5, 2, 6],
-  [1, 11, -5, -2],
-  [7, 6, 5, 1],
-  [2, -3, -4, 5],
-  [6, 10, 7, -3],
-  [3, 13, -6, 4],
-  [1, -9, 8, -1],
-  [8, 4, -7, 9],
-  [5, 2, 9, 7],
-  [9, -1, -3, -6],
-];
 /** A, B, C of the outer rule, a number for the inner rule, and the input. */
 const HIDDEN_SQUARES = [
   [3, -5, 1, 2, 3],
@@ -944,33 +954,12 @@ const HIDDEN_SQUARES = [
   [5, -8, 3, 2, 2],
 ];
 // K, m, n, c, input for K/(mx + n) + c
-const RECIPROCALS = [
-  [5, 3, -6, 2, 3],
-  [4, 2, 7, -3, 1],
-  [9, 5, -2, 4, 1],
-  [2, 4, -10, 5, 3],
-  [7, 6, 9, -1, -1],
-  [3, 2, -5, 8, 4],
-  [8, 7, 4, -6, 0],
-  [6, 3, 8, 3, -2],
-  [10, 4, -3, -7, 2],
-  [2, 5, 15, 9, -1],
-  [12, 8, -4, -5, 2],
-  [5, 9, 6, 7, 0],
-  [3, 10, -7, -2, 1],
-  [4, 6, 15, 6, -2],
-  [11, 2, -9, -8, 1],
-];
-const SIDES = [
-  "Less than the boundary number",
-  "Less than or equal to the boundary number",
-  "Greater than the boundary number",
-  "Greater than or equal to the boundary number",
-];
-
 const decompositions = rotate(
   (i) => {
-    const [A, m, n, e, C, t] = at(OUTER_POWERS, i);
+    const [A, m, n0, e, C0, t0] = at(OUTER_POWERS, i);
+    // The second round has the opposite inner constant and input, and a new outer constant.
+    const second = i >= OUTER_POWERS.length;
+    const [n, t, C] = second ? [-n0, -t0, C0 + (C0 > 0 ? 5 : -5)] : [n0, t0, C0];
     const inner = linear(m, n);
     const H = (inside: string, exponent: string) =>
       `${term(A, `(${inside})^${exponent}`)}${plus(C)}`;
@@ -986,98 +975,25 @@ const decompositions = rotate(
     );
   },
   (i) => {
-    const [K, n, m, s] = at(ROOT_BELOW, i);
-    const inside = m > 0 ? linear(m, n) : `${show(n)} − ${term(-m, "x")}`;
-    // Each third question has the root in the numerator. Then the boundary is in the domain.
-    const above = i % 3 === 2;
-    const rule = (text: string) => {
-      const root = text === "x" ? "√x" : `√(${text})`;
-      return above ? term(K, root) : `${K}/${root}`;
-    };
-    return q(
-      `Write R(x) = ${rule(inside)} as f(g(x)). The outer function is f(x) = ${rule(linear(1, s))}. The inner function is g(x) = Mx + N. Find g. Then find the real domain of R. ${FRACTION}`,
-      [
-        ["M", m],
-        ["N", n - s],
-        ["Boundary number of the domain", -n / m],
-        [
-          "The domain contains the numbers that are",
-          SIDES[(m > 0 ? 2 : 0) + (above ? 1 : 0)],
-          SIDES,
-        ],
-      ],
-      "Put g(x) in the position of x in f. The expression below the root sign must become the same as in R. For the domain, look at the root and at each denominator.",
-    );
-  },
-  (i) => {
-    const [A, B, C, b, t] = at(HIDDEN_SQUARES, i);
-    const kind = i % 5;
+    const [A, B, C, b0] = at(HIDDEN_SQUARES, i);
+    const b = Math.abs(b0);
+    const powers = i % 2 === 1;
+    const t = powers ? at([2, -1, 1, -2], Math.floor(i / 2)) : at([1, 2, 0], Math.floor(i / 2));
     const f = (x: number) => A * x * x + B * x + C;
-    const [H, g, value]: [string, string, number] =
-      kind === 0
-        ? [
-            sum(
-              [A, `${A === 1 ? "" : " · "}${b * b}^x`],
-              [B, `${Math.abs(B) === 1 ? "" : " · "}${b}^x`],
-              [C, ""],
-            ),
-            `${b}^x`,
-            f(b ** t),
-          ]
-        : kind === 1
-          ? [sum([A, `x^${2 * b}`], [B, `x^${b}`], [C, ""]), `x^${b}`, f(t ** b)]
-          : kind === 2
-            ? [sum([A, "x"], [B, "√x"], [C, ""]), "√x", f(Math.sqrt(t))]
-            : kind === 3
-              ? [
-                  sum([A, "x²"], [2 * A * b + B, "x"], [A * b * b + B * b + C, ""]),
-                  linear(1, b),
-                  f(t + b),
-                ]
-              : [
-                  sum([A, `(${linear(b, 1)})²`], [B * b, "x"], [B + C, ""]),
-                  linear(b, 1),
-                  f(b * t + 1),
-                ];
-    const domain = kind === 2 ? " for x ≥ 0" : "";
+    const dot = (k: number, name: string) => `${Math.abs(k) === 1 ? "" : " · "}${name}`;
+    const g = powers ? `x^${b}` : `${b}^x`;
+    const H = powers
+      ? sum([A, `x^${2 * b}`], [B, g], [C, ""])
+      : sum([A, dot(A, `${b * b}^x`)], [B, dot(B, g)], [C, ""]);
     return q(
-      `Write H(x) = ${H}${domain} as a composition f(g(x)). The inner function is g(x) = ${g}. The outer function has the form f(x) = Ax² + Bx + C. Check your functions with H(${show(t)}).`,
+      `Write H(x) = ${H} as a composition f(g(x)). The inner function is g(x) = ${g}. The outer function has the form f(x) = Ax² + Bx + C. Check your functions with H(${show(t)}).`,
       [
         ["A", A],
         ["B", B],
         ["C", C],
-        [`H(${show(t)})`, value],
+        [`H(${show(t)})`, f(powers ? t ** b : b ** t)],
       ],
-      kind > 2
-        ? "Expand A(g(x))² + B · g(x) + C. Compare the coefficient of x² first. Then compare the coefficient of x and the constant."
-        : "Write one term of H as the square of the inner function. Then write H with only this inner function.",
-    );
-  },
-  (i) => {
-    const [K, m, n, c, t] = at(RECIPROCALS, i);
-    const line = linear(m, n);
-    const pair = (f: string, g: string) => `f(x) = ${f}, g(x) = ${g}`;
-    const early = pair(`${K}/x${plus(c)}`, line);
-    const late = pair(linear(K, c), `1/(${line})`);
-    const wrong = [
-      pair(line, `${K}/x${plus(c)}`),
-      pair(`${K}/x`, linear(m, n + c)),
-      pair(`1/x${plus(c)}`, `${K}(${line})`),
-      pair(linear(K, c), line),
-    ];
-    return q(
-      `Choose two functions with f(g(x)) = H(x), where H(x) = ${K}/(${line})${plus(c)}. Check your choice by substitution. Then find the number that is not in the domain and evaluate H. ${EXACT}`,
-      [
-        placed(
-          "Functions f and g",
-          i,
-          i % 2 === 0 ? early : late,
-          ...[0, 1, 2].map((k) => at(wrong, i + k)),
-        ),
-        ["Input that is not in the domain of H", -n / m],
-        [`H(${show(t)})`, K / (m * t + n) + c],
-      ],
-      "Replace x in f with the full expression for g. Compare the result with H. A denominator cannot be 0.",
+      "Write one term of H as the square of the inner function. Then write H with only this inner function.",
     );
   },
 );
@@ -1181,25 +1097,17 @@ const inverseGraphs = rotate(
   (i) => {
     const [code, u, w] = at(RULE_BASES, i);
     const size = Math.abs(code);
-    const [own, other] = code > 0 ? [size, 1 / size] : [1 / size, size];
-    const [mine, reverse] = code > 0 ? [show(size), `1/${size}`] : [`1/${size}`, show(size)];
+    const mine = code > 0 ? show(size) : `1/${size}`;
     const f = (x: number) => (code * x > 0 ? size ** Math.abs(x) : 1 / size ** Math.abs(x));
     return q(
-      `Let f(x) = ${power(mine, "x")}. Find the points on the graph of f at x = ${show(u)} and x = ${show(w)}. Reflect them across the line y = x to construct the inverse graph. Then choose the rule of the inverse. ${EXACT}`,
+      `Let f(x) = ${power(mine, "x")}. Find the points on the graph of f at x = ${show(u)} and x = ${show(w)}. Reflect them across the line y = x to construct the inverse graph. Then describe the inverse graph. ${EXACT}`,
       [
         [`First coordinate of the image of the point with x = ${show(u)}`, f(u)],
         [`First coordinate of the image of the point with x = ${show(w)}`, f(w)],
         [`Second coordinate of the image of the point with x = ${show(w)}`, w],
-        placed(
-          "Rule of the inverse graph",
-          i,
-          `y = ${log(own, "x")}`,
-          `y = ${log(other, "x")}`,
-          `y = ${power(reverse, "x")}`,
-          `y = x^${code > 0 ? mine : `(${mine})`}`,
-        ),
+        ["Shape of the inverse graph", code > 0 ? SHAPES[1] : SHAPES[2], SHAPES],
       ],
-      "Find the output of f for each input. Exchange the coordinates of each point. The rule of the inverse must give the new second coordinate.",
+      "Find the output of f for each input. Exchange the coordinates of each point. Then draw a smooth curve through the new points.",
     );
   },
   (i) => {
@@ -1327,7 +1235,7 @@ const identifyInverses = rotate(
       `x: ${list(xs)}. y: ${list(ys)}`;
     const outputs = inputs.map(value);
     return q(
-      `A table gives f(x) = b^x. ${row(inputs, outputs)}. Find the table of the inverse of f. Then use the inverse. ${EXACT}`,
+      `A table gives f(x) = b^x. ${row(inputs, outputs)}. The inverse of f is the logarithm function with base b. Find the table of the inverse. Then use the inverse. ${EXACT}`,
       [
         placed(
           "Table of the inverse of f",
@@ -1388,7 +1296,7 @@ const identifyInverses = rotate(
     const steps = [0, 1, 2, 3].map((k) => k + from);
     const input = (k: number) => (k < 0 ? ratio(1, R ** (-k * u)) : show(R ** (k * u)));
     return q(
-      `The function g is the inverse of f(x) = b^x. A table gives g at the inputs ${steps.map(input).join("; ")}. The outputs are ${steps.map((k) => ratio(k * u, w)).join("; ")}, in that order. Find the base b. Then use the inverse pairs. ${EXACT}`,
+      `The function g is the inverse of f(x) = b^x. This means that g(x) is the logarithm of x with base b. A table gives g at the inputs ${steps.map(input).join("; ")}. The outputs are ${steps.map((k) => ratio(k * u, w)).join("; ")}, in that order. Find the base b. Then use the inverse pairs. ${EXACT}`,
       [
         ["Factor from one input to the next input", R ** u],
         ["Base b", R ** w],
@@ -1447,76 +1355,34 @@ const ISOLATE = [
   [6, 3, 3, -4, 1, 88],
   [2, 0, 2, 1, 2, 85],
   [6, 5, 2, 5, -1, 63],
+  [3, 2, 1, 5, -4, 38],
+  [-5, 0, 2, 1, 30, 10],
+  [2, 3, 2, 1, 7, 29],
+  [8, 0, 1, -2, 6, 54],
+  [1, 5, 3, 2, -6, 41],
+  [-2, 4, 2, -5, 90, 16],
+  [5, 6, 1, -3, -10, 75],
+  [3, 0, 3, -1, 12, 45],
+  [4, 7, 2, 3, 5, 57],
+  [-6, 2, 1, 4, 100, 22],
 ];
 // A, base, m, c, D, n for A·log_b(mx + c) + D = A·n + D. The base 0 means e.
-const ONE_LOG = [
-  [2, 3, 1, 3, 4, 3],
-  [3, 4, 1, 0, 2, -3],
-  [5, 0, -1, 2, 1, 3],
-  [-2, 2, 3, -1, 7, 5],
-  [4, 10, 2, 6, -3, 2],
-  [2, 0, 3, -4, 5, 2],
-  [-3, 5, 1, 9, 2, 2],
-  [6, 3, 4, 1, -5, -1],
-  [3, 0, 2, 7, -8, 4],
-  [-5, 2, -3, 5, 4, 3],
-  [2, 6, 5, -3, 9, 2],
-  [4, 0, 1, -9, 10, 1.5],
-  [-2, 10, 2, 3, -1, 2],
-  [-4, 0, 1, -8, 5, 2],
-  [-5, 4, 1, -9, -5, 3],
-  [5, 2, 3, -9, -8, 2],
-  [-4, 3, 4, 7, -5, 1],
-  [-3, 0, 3, 4, -8, 3],
-  [6, 2, 2, -2, -8, 4],
-  [6, 5, 3, -1, 7, 3],
-];
-// base, p, r, one root, type. 0: x − p and x − r. 1: p − x and r − x. 2: x − p and r − x.
-const TWO_LOGS = [
-  [0, 1, 4, 6, 0],
-  [10, 3, 8, -2, 1],
-  [2, 0, 6, 2, 2],
-  [3, -2, 3, 5, 0],
-  [0, 5, 2, 1, 1],
-  [10, 1, 12, 4, 2],
-  [2, -3, 4, 5, 0],
-  [5, 6, 1, -3, 1],
-  [0, -4, 5, 2, 2],
-  [10, -5, 2, 4, 0],
-  [3, 9, 4, 3, 1],
-  [6, 2, 11, 5, 2],
-  [0, 1, -3, 7, 0],
-  [2, 1, 12, -5, 1],
-  [10, -1, 5, 3, 2],
-  [3, 6, -2, 8, 0],
-  [0, 4, 2, 0, 1],
-  [2, -6, 11, 5, 2],
-  [10, 3, -2, 10, 0],
-  [3, 2, 5, -3, 1],
-];
+/**
+ * Type 0: x − p and x − r. Type 1: p − x and r − x. Type 2: x − p and r − x.
+ * The base 0 means e.
+ */
+const twoLogs = (i: number) => {
+  const type = i % 3;
+  const low = at([-5, 3, -2, 6, 1, -7, 4], i);
+  const gap = at([3, 5, 4, 7, 9, 6, 8, 11], i + Math.floor(i / 8));
+  const step = 1 + ((i + Math.floor(i / 3)) % 4);
+  const near = Math.min(step, Math.ceil(gap / 2) - 1);
+  const [p, r] = i % 2 ? [low + gap, low] : [low, low + gap];
+  const b = at([0, 10, 2, 3, 5, 6, 4], i + Math.floor(i / 7));
+  if (type === 2) return { b, p: low, r: low + gap, root: low + near, type };
+  return { b, p, r, root: type === 0 ? low + gap + step : low - step, type };
+};
 // base, a, c, d, e, k for log(ax + c) − log(dx + e) = log(k)
-const DIFFERENCES = [
-  [0, 1, 1, 3, -5, 7],
-  [3, 2, -1, 1, 3, 4],
-  [2, 3, -2, 1, 1, 5],
-  [10, 5, 2, 1, 1, 3],
-  [0, 4, 3, 1, -2, 6],
-  [5, 1, -8, 1, 2, 3],
-  [2, 7, 1, 2, -3, 5],
-  [10, 2, -5, 1, 4, 6],
-  [3, 1, 9, 2, -4, 2],
-  [0, 3, 4, 1, 6, 5],
-  [2, 6, -1, 1, -4, 9],
-  [10, 1, -3, 2, 1, 2],
-  [0, 4, 4, 2, -6, 4],
-  [3, 4, -9, 1, -4, 5],
-  [10, 6, -2, 3, -7, 3],
-  [2, 6, 2, 1, -3, 3],
-  [0, 1, 7, 1, -7, 3],
-  [3, 1, -1, 1, 8, 2],
-  [10, 3, 7, 1, -8, 2],
-  [2, 6, 8, 1, 2, 7],
-];
 const real = (b: number) => b || Math.E;
 const ONLY = [
   "Only the smaller candidate",
@@ -1525,153 +1391,77 @@ const ONLY = [
   "No candidate",
 ];
 
-// p, m, c, B, k for p^(mx + c) = B^(kx)
-const TWO_BASES = [
-  [3, 1, 2, 5, 1],
-  [2, 3, -2, 7, 1],
-  [5, 2, 3, 3, 1],
-  [4, 1, -3, 9, 2],
-  [7, 1, 4, 2, 1],
-  [2, 1, 5, 3, 2],
-  [6, 2, -5, 5, 1],
-  [3, 4, 2, 10, 1],
-  [10, 1, -2, 7, 3],
-  [5, 3, 4, 6, 1],
-  [8, 1, 3, 3, 1],
-  [2, 5, -4, 11, 1],
-  [9, 1, 2, 4, 3],
-  [7, 2, -3, 12, 1],
-  [3, 2, 5, 2, 1],
-  [6, 1, -4, 13, 2],
-  [4, 3, 5, 7, 2],
-  [11, 1, 3, 2, 2],
-  [5, 1, -6, 8, 3],
-  [2, 2, 7, 15, 1],
-];
+const exponentialEquations = rotate((i) => {
+  const [A, b, m, c0, D, right0] = at(ISOLATE, i);
+  // The second round through the list has new numbers.
+  const second = Math.floor(i / ISOLATE.length);
+  const c = c0 + (c0 < 0 ? -1 : 1) * second;
+  const right = right0 + 6 * A * second;
+  const P = (right - D) / A;
+  const text = power(b ? show(b) : "e", linear(m, c));
+  const left = A < 0 ? `${show(D)} − ${scaled(-A, text)}` : `${scaled(A, text)}${plus(D)}`;
+  const L = log(real(b), fractionText(right - D, A));
+  const solve = (inside: string, shift: number) => {
+    const top = `${inside}${plus(shift)}`;
+    if (m === 1) return `x = ${top}`;
+    const end = Math.abs(m) === 1 ? "" : `/${Math.abs(m)}`;
+    return `x = ${m < 0 ? "−" : ""}${shift === 0 ? top : `(${top})`}${end}`;
+  };
+  return q(
+    `Solve ${left} = ${show(right)}. Isolate the power first. Then use a logarithm. ${LAST}`,
+    [
+      ["Value of the isolated power (exact)", P],
+      choice(
+        "Exact solution",
+        solve(L, -c),
+        solve(L, c || 1),
+        solve(fractionText(right - D, A), -c),
+        solve(log(real(b), show(Math.abs(right))), -c),
+      ),
+      ["Solution, to three decimal places", round((Math.log(P) / Math.log(real(b)) - c) / m, 3)],
+    ],
+    "Undo the operations outside the power first. Then change the equation to logarithmic form.",
+  );
+});
 
-const exponentialEquations = rotate(
-  (i) => {
-    const [B, p, m1, c1, r, m2, c2] = at(SAME_BASE, i);
-    const base = (e: number) => (e < 0 ? `1/${B ** -e}` : show(B ** e));
-    const right = m2 === 0 ? show((B ** r) ** c2) : power(base(r), linear(m2, c2));
-    return q(
-      `Solve ${power(base(p), linear(m1, c1))} = ${right}. Write both sides as powers of ${B}. Give exact solutions. You can enter a fraction such as −3/4.`,
+const commonBaseEquations = rotate((i) => {
+  const [B, p, first, c0, r, m2, d0] = at(SAME_BASE, i);
+  // Each round through the list has new exponents.
+  const round2 = Math.floor(i / SAME_BASE.length);
+  const m1 = first + round2 + (p * (first + round2) === r * m2 ? 2 : 0);
+  const [c1, c2] = [c0 - 2 * round2, d0 + round2];
+  const base = (e: number) => (e < 0 ? `1/${B ** -e}` : show(B ** e));
+  const right = m2 === 0 ? show((B ** r) ** c2) : power(base(r), linear(m2, c2));
+  return q(
+    `Solve ${power(base(p), linear(m1, c1))} = ${right}. Write both sides as powers of ${B}. Give exact solutions. You can enter a fraction such as −3/4.`,
+    [
+      [`Coefficient of x in the left exponent, with base ${B}`, p * m1],
+      ["Solution x", (r * c2 - p * c1) / (p * m1 - r * m2)],
+    ],
+    "Write each base as a power of the common base. Multiply the exponents. If the bases are equal, the exponents are equal.",
+  );
+});
+const logarithmicEquations = rotate((i) => {
+  const { b, p, r, root, type } = twoLogs(i);
+  const argument = (s: number, sign: number) => (sign > 0 ? linear(1, -s) : `${show(s)} − x`);
+  const [s1, s2] = type === 0 ? [1, 1] : type === 1 ? [-1, -1] : [1, -1];
+  const product = s1 * (root - p) * s2 * (root - r);
+  const other = p + r - root;
+  const [low, high] = [Math.min(root, other), Math.max(root, other)];
+  return q(
+    `Solve ${log(real(b), argument(p, s1))} + ${log(real(b), argument(r, s2))} = ${log(real(b), show(product))}. Condense the left side. Solve the quadratic equation. Then test each candidate in the original equation.`,
+    [
+      ["Smaller candidate", low],
+      ["Larger candidate", high],
       [
-        [`Coefficient of x in the left exponent, with base ${B}`, p * m1],
-        ["Solution x", (r * c2 - p * c1) / (p * m1 - r * m2)],
+        "Candidates that are solutions",
+        type === 0 ? ONLY[1] : type === 1 ? ONLY[0] : ONLY[2],
+        ONLY,
       ],
-      "Write each base as a power of the common base. Multiply the exponents. If the bases are equal, the exponents are equal.",
-    );
-  },
-  (i) => {
-    const [A, b, m, c, D, right] = at(ISOLATE, i);
-    const P = (right - D) / A;
-    const text = power(b ? show(b) : "e", linear(m, c));
-    const left = A < 0 ? `${show(D)} − ${scaled(-A, text)}` : `${scaled(A, text)}${plus(D)}`;
-    const L = log(real(b), fractionText(right - D, A));
-    const solve = (inside: string, shift: number) => {
-      const top = `${inside}${plus(shift)}`;
-      if (m === 1) return `x = ${top}`;
-      const end = Math.abs(m) === 1 ? "" : `/${Math.abs(m)}`;
-      return `x = ${m < 0 ? "−" : ""}${shift === 0 ? top : `(${top})`}${end}`;
-    };
-    return q(
-      `Solve ${left} = ${show(right)}. Isolate the power first. Then use a logarithm. ${LAST}`,
-      [
-        ["Value of the isolated power (exact)", P],
-        choice(
-          "Exact solution",
-          solve(L, -c),
-          solve(L, c || 1),
-          solve(fractionText(right - D, A), -c),
-          solve(log(real(b), show(Math.abs(right))), -c),
-        ),
-        ["Solution, to three decimal places", round((Math.log(P) / Math.log(real(b)) - c) / m, 3)],
-      ],
-      "Undo the operations outside the power first. Then change the equation to logarithmic form.",
-    );
-  },
-  (i) => {
-    const [p, m, c, B, k] = at(TWO_BASES, i);
-    const ln = (n: number, base: number) => `${n === 1 ? "" : `${show(n)} `}ln ${base}`;
-    return q(
-      `Solve ${power(show(p), linear(m, c))} = ${power(show(B), linear(k, 0))}. The two bases are not powers of one number. Take a logarithm of both sides. ${LAST}`,
-      [
-        placed(
-          "Exact solution",
-          i,
-          `x = (${ln(c, p)})/(${ln(k, B)} − ${ln(m, p)})`,
-          `x = (${ln(c, p)})/(${ln(k, B)} + ${ln(m, p)})`,
-          `x = (${ln(c, B)})/(${ln(k, B)} − ${ln(m, p)})`,
-          `x = (${ln(c, p)})/(${ln(k, p)} − ${ln(m, B)})`,
-        ),
-        [
-          "Solution, to three decimal places",
-          round((c * Math.log(p)) / (k * Math.log(B) - m * Math.log(p)), 3),
-        ],
-      ],
-      "Move each exponent in front of its logarithm. Collect the terms with x on one side. Then factor out x and divide.",
-    );
-  },
-);
-const logarithmicEquations = rotate(
-  (i) => {
-    const [A, b, m, c, D, n] = at(ONE_LOG, i);
-    const inside = m < 0 ? `${show(c)} − ${term(-m, "x")}` : linear(m, c);
-    const right = A * n + D;
-    const text = log(real(b), inside);
-    const left = A < 0 ? `${show(D)} − ${show(-A)} ${text}` : `${show(A)} ${text}${plus(D)}`;
-    const x = (real(b) ** n - c) / m;
-    return q(
-      `Solve ${left} = ${show(right)}. Isolate the logarithm first. Then change to exponential form. Check that the argument is positive. ${b ? FRACTION : LAST}`,
-      [
-        ["Value of the isolated logarithm", n],
-        b ? ["Exact solution x", x] : ["Solution x, to three decimal places", round(x, 3)],
-      ],
-      "Undo the operations outside the logarithm. The value of the logarithm is the exponent of the base.",
-    );
-  },
-  (i) => {
-    const [b, p, r, root, type] = at(TWO_LOGS, i);
-    const argument = (s: number, sign: number) => (sign > 0 ? linear(1, -s) : `${show(s)} − x`);
-    const [s1, s2] = type === 0 ? [1, 1] : type === 1 ? [-1, -1] : [1, -1];
-    const product = s1 * (root - p) * s2 * (root - r);
-    const other = p + r - root;
-    const [low, high] = [Math.min(root, other), Math.max(root, other)];
-    return q(
-      `Solve ${log(real(b), argument(p, s1))} + ${log(real(b), argument(r, s2))} = ${log(real(b), show(product))}. Condense the left side. Solve the quadratic equation. Then test each candidate in the original equation.`,
-      [
-        ["Smaller candidate", low],
-        ["Larger candidate", high],
-        [
-          "Candidates that are solutions",
-          type === 0 ? ONLY[1] : type === 1 ? ONLY[0] : ONLY[2],
-          ONLY,
-        ],
-      ],
-      "Write the sum of logarithms as one logarithm of a product. Set the arguments equal. Each original argument must be positive.",
-    );
-  },
-  (i) => {
-    const [b, a, c, d, e, k] = at(DIFFERENCES, i);
-    const x = (k * e - c) / (a - k * d);
-    const second = (d * (k * e - c) + e * (a - k * d)) / (a - k * d);
-    return q(
-      `Solve ${log(real(b), linear(a, c))} − ${log(real(b), linear(d, e))} = ${log(real(b), show(k))}. Find the candidate. Then substitute it into both arguments on the left side. ${EXACT}`,
-      [
-        ["Candidate x", x],
-        [`Value of ${linear(a, c)} at the candidate`, k * second],
-        [`Value of ${linear(d, e)} at the candidate`, second],
-        choice(
-          "Conclusion",
-          second > 0 ? "The candidate is a solution" : "The candidate is extraneous",
-          second > 0 ? "The candidate is extraneous" : "The candidate is a solution",
-        ),
-      ],
-      "Write the difference of logarithms as one logarithm of a quotient. Set the arguments equal. Multiply by the denominator.",
-    );
-  },
-);
+    ],
+    "Write the sum of logarithms as one logarithm of a product. Set the arguments equal. Each original argument must be positive.",
+  );
+});
 
 // ---------- 961: inequalities ----------
 
@@ -1766,29 +1556,6 @@ const LOG_BELOW = [
   [4, -1, 8, -1],
   [5, -2, 7, -1],
 ];
-// base (negative: 1/base), m1, c1, m2, c2 for log(m1·x + c1) and log(m2·x + c2), with m1 > m2 > 0
-const LOG_BOTH = [
-  [3, 2, -1, 1, 4],
-  [-2, 3, -7, 1, 5],
-  [10, 5, -4, 2, 8],
-  [-3, 4, -9, 3, 1],
-  [2, 3, -10, 1, -2],
-  [-5, 2, -3, 1, 6],
-  [4, 6, -5, 2, 3],
-  [-4, 5, -12, 1, 4],
-  [5, 4, -7, 1, 11],
-  [-10, 7, -6, 3, 10],
-  [6, 2, -9, 1, -1],
-  [-2, 6, -11, 1, 9],
-  [3, 4, 1, 3, 4],
-  [-4, 2, -9, 1, 4],
-  [5, 6, -5, 2, 5],
-  [-5, 4, 2, 3, 5],
-  [2, 5, 2, 4, 3],
-  [-3, 4, 3, 3, 4],
-  [10, 2, -9, 1, 10],
-  [-2, 4, -3, 1, 8],
-];
 /** The solution of a logarithmic inequality. x − E has the sign s. The domain is x > D or x < D. */
 const interval = (s: string, right: boolean): Field => {
   const more = s === ">" || s === "≥";
@@ -1799,63 +1566,58 @@ const interval = (s: string, right: boolean): Field => {
   return ["Solution set", set[closed ? 1 : 0], [...between, ...away, all]];
 };
 
-const exponentialInequalities = rotate(
-  (i) => {
-    const [p, r, m, c, n] = at(POWER_LIMITS, i);
-    const s = at(SIGNS, i + Math.floor(i / 4));
-    const right = n < 0 ? ratio(r ** -n, p ** -n) : ratio(p ** n, r ** n);
-    let out = p > r ? s : flip(s);
-    if (m < 0) out = flip(out);
-    return q(
-      `Solve ${power(ratio(p, r), linear(m, c))} ${s} ${right}. Write the right side as a power of ${ratio(p, r)}. Let E be the value of x at which both sides are equal. ${EXACT}`,
-      [
-        [`Exponent on the right side, with base ${ratio(p, r)}`, n],
-        ["E", (n - c) / m],
-        ["Solution", WORDS[out], DIRECTIONS],
-      ],
-      "Decide if the power increases or decreases when its exponent increases. Then compare the exponents. Check the sign of the coefficient of x.",
-    );
-  },
-  (i) => {
-    const [p, r, m, c, B, k] = at(UNEQUAL, i);
-    const s = at(SIGNS, i + 1 + Math.floor(i / 4));
-    const slope = m * Math.log(p / r) - k * Math.log(B);
-    const E = ((k ? 0 : Math.log(B)) - c * Math.log(p / r)) / slope;
-    const out = slope > 0 ? s : flip(s);
-    return q(
-      `Solve ${power(ratio(p, r), linear(m, c))} ${s} ${k ? power(show(B), linear(k, 0)) : B}. Take a logarithm of both sides. Let E be the value of x at which both sides are equal. ${LAST}`,
-      [
-        ["E, to three decimal places", round(E, 3)],
-        ["Solution", WORDS[out], DIRECTIONS],
-      ],
-      "Use the Power Property to move each exponent in front of its logarithm. Collect the terms with x. Check the sign of the number before you divide.",
-    );
-  },
-);
+const exponentialInequalities = rotate((i) => {
+  const [p, r, m0, c0, B0, k] = at(UNEQUAL, i);
+  // Each round through the list has new numbers.
+  const round2 = Math.floor(i / UNEQUAL.length);
+  const [m, c] = [m0 + Math.sign(m0) * round2, c0 - 2 * round2];
+  const B = k ? B0 : B0 + 11 * round2;
+  const s = at(SIGNS, i + 1 + Math.floor(i / 4));
+  const slope = m * Math.log(p / r) - k * Math.log(B);
+  const E = ((k ? 0 : Math.log(B)) - c * Math.log(p / r)) / slope;
+  const out = slope > 0 ? s : flip(s);
+  return q(
+    `Solve ${power(ratio(p, r), linear(m, c))} ${s} ${k ? power(show(B), linear(k, 0)) : B}. Take a logarithm of both sides. Let E be the value of x at which both sides are equal. ${LAST}`,
+    [
+      ["E, to three decimal places", round(E, 3)],
+      ["Solution", WORDS[out], DIRECTIONS],
+    ],
+    "Use the Power Property to move each exponent in front of its logarithm. Collect the terms with x. Check the sign of the number before you divide.",
+  );
+});
+
+const exponentInequalities = rotate((i) => {
+  const [p, r, m0, c0, n] = at(POWER_LIMITS, i);
+  // Each round through the list has new exponents.
+  const round2 = Math.floor(i / POWER_LIMITS.length);
+  const [m, c] = [m0 + Math.sign(m0) * round2, c0 + 3 * round2];
+  const s = at(SIGNS, i + Math.floor(i / 4));
+  const right = n < 0 ? ratio(r ** -n, p ** -n) : ratio(p ** n, r ** n);
+  let out = p > r ? s : flip(s);
+  if (m < 0) out = flip(out);
+  return q(
+    `Solve ${power(ratio(p, r), linear(m, c))} ${s} ${right}. Write the right side as a power of ${ratio(p, r)}. Let E be the value of x at which both sides are equal. ${EXACT}`,
+    [
+      [`Exponent on the right side, with base ${ratio(p, r)}`, n],
+      ["E", (n - c) / m],
+      ["Solution", WORDS[out], DIRECTIONS],
+    ],
+    "Decide if the power increases or decreases when its exponent increases. Then compare the exponents. Check the sign of the coefficient of x.",
+  );
+});
 const logarithmicInequalities = rotate(
   (i) => {
-    const [b, m, c, n] = at(LOG_ABOVE, i);
+    const [b, m, c0, n] = at(LOG_ABOVE, i);
+    // The second round through the list has new numbers.
+    const c = c0 + 3 * Math.floor(i / LOG_ABOVE.length);
     const s = at(SIGNS, i + Math.floor(i / 4));
     return logQuestion(b, m, c, n, s, m > 0 ? s : flip(s));
   },
   (i) => {
-    const [b, m, c, n] = at(LOG_BELOW, i);
+    const [b, m, c0, n] = at(LOG_BELOW, i);
+    const c = c0 + 3 * Math.floor(i / LOG_BELOW.length);
     const s = at(SIGNS, i + 2 + Math.floor(i / 4));
     return logQuestion(1 / b, m, c, n, s, m > 0 ? flip(s) : s);
-  },
-  (i) => {
-    const [code, m1, c1, m2, c2] = at(LOG_BOTH, i);
-    const b = code > 0 ? code : -1 / code;
-    const s = at(["<", "≥", ">", "≤", "≤", ">"], i);
-    return q(
-      `Solve ${log(b, linear(m1, c1))} ${s} ${log(b, linear(m2, c2))}. The two arguments must be positive. The domain is x > D. Let E be the value of x at which both sides are equal. ${EXACT}`,
-      [
-        ["D", Math.max(-c1 / m1, -c2 / m2)],
-        ["E", (c2 - c1) / (m1 - m2)],
-        interval(b > 1 ? s : flip(s), true),
-      ],
-      "Find the domain from both arguments. Then compare the arguments. The base tells you if the inequality sign must change.",
-    );
   },
 );
 function logQuestion(b: number, m: number, c: number, n: number, s: string, out: string) {
@@ -1899,20 +1661,6 @@ const TWO_POINTS = [
   [8, 120, 35, 88, 15],
 ];
 // x1, factor, y1, change for one factor. The second point is two factors later.
-const EQUAL_FACTORS = [
-  [6, 3, 30, -6],
-  [2, 5, 14, 4],
-  [4, 2, 50, -7],
-  [3, 4, 8, 5],
-  [10, 3, 65, -9],
-  [5, 2, 21, 3.5],
-  [7, 4, 48, -11],
-  [2, 6, 12, 8],
-  [8, 3, 90, -12.5],
-  [1.5, 2, 6, 2.5],
-  [4, 5, 77, -13],
-  [9, 2, 33, 6],
-];
 // reference, first power of 10, second power, a, b, third power
 const SCALES = [
   [2, 1, 2, 1, 3, 4],
@@ -1929,74 +1677,35 @@ const SCALES = [
   [20, -2, 2, 64, 9, 1],
 ];
 // a, x2, y2, x3
-const FROM_ONE = [
-  [2, 6, 10, 15],
-  [-2, 16, 3, 9],
-  [4, 9, 16, 20],
-  [35, 12, 14, 8],
-  [18, 25, 41, 60],
-  [60, 8, 47, 4],
-  [7, 30, 29, 11],
-  [82, 14, 55, 40],
-  [11, 5, 19, 3],
-  [44, 20, 23, 32],
-  [-5, 18, 12, 6],
-  [100, 11, 68, 25],
-];
 // a, b, errors, input of the prediction
-const NOTED: [a: number, b: number, errors: number[], x: number][] = [
-  [12, 7, [0.3, -0.4, 0.2, 0.5, -0.6], 40],
-  [80, -9, [-0.5, 0.6, 0.1, -0.4, 0.2], 7],
-  [25, 18, [0.7, -0.2, -0.8, 0.4, 0.3], 60],
-  [6, 3.5, [-0.1, 0.3, -0.3, 0.2, -0.2], 12],
-  [150, -21, [0.9, -0.6, 0.4, -1.1, 0.5], 45],
-  [40, 11, [-0.6, 0.2, 0.7, -0.5, 0.1], 6],
-];
-/** The least-squares line for y and ln x. A calculator gives the same result with LnReg. */
-const logFit = (xs: number[], ys: number[]) => {
-  const us = xs.map(Math.log);
-  const mean = (v: number[]) => v.reduce((s, x) => s + x, 0) / v.length;
-  const [u, y] = [mean(us), mean(ys)];
-  const b =
-    us.reduce((s, x, k) => s + (x - u) * (ys[k] - y), 0) / us.reduce((s, x) => s + (x - u) ** 2, 0);
-  return { a: y - b * u, b };
-};
-
 const logModels = rotate(
   (i) => {
-    const [x1, y1, x2, y2, x3] = at(TWO_POINTS, i);
+    const row = at(TWO_POINTS, i);
+    // Each round through the list has new numbers.
+    const round2 = Math.floor(i / TWO_POINTS.length);
+    const [x1, y1, x2, y2, x3] = row.map((v, k) => v + [1, 4, 3, 6, 9][k] * round2);
     const [text, input] = at(LEARNING, i);
     const what =
       y2 > y1
         ? `${text} is ${y1} after ${x1} ${input} and ${y2} after ${x2} ${input}.`
         : `The score of a sensor is ${y1} at a distance of ${x1} meters and ${y2} at ${x2} meters.`;
-    const b = (y2 - y1) / Math.log(x2 / x1);
-    const a = y1 - b * Math.log(x1);
+    const b = (y2 - y1) / Math.log10(x2 / x1);
+    const a = y1 - b * Math.log10(x1);
     return q(
-      `${what} Construct the model L(x) = a + b ln(x) through both points. Then predict L(${x3}). ${LAST}`,
+      `${what} Construct the model L(x) = a + b log(x) through both points. The logarithm has base 10. Then predict L(${x3}). ${LAST}`,
       [
         ["b, to three decimal places", round(b, 3)],
         ["a, to three decimal places", round(a, 3)],
-        [`L(${x3}), to two decimal places`, round(a + b * Math.log(x3), 2)],
+        [`L(${x3}), to two decimal places`, round(a + b * Math.log10(x3), 2)],
       ],
       "Write one equation for each point. Subtract one equation from the other to remove a. Keep the full calculator value of b.",
     );
   },
   (i) => {
-    const [x1, k, y1, d] = at(EQUAL_FACTORS, i);
-    return q(
-      `A sensor score is S(d) = a + b ln(d) at a distance of d meters. The score is ${y1} at ${x1} meters and ${show(y1 + 2 * d)} at ${show(x1 * k * k)} meters. Use the fact that equal factors of the distance give equal changes of the score. ${LAST}`,
-      [
-        [`Exact change of the score when the distance is multiplied by ${k}`, d],
-        [`Exact score at ${show(x1 * k)} meters`, y1 + d],
-        [`Exact score at ${show(x1 * k ** 3)} meters`, y1 + 3 * d],
-        ["b, to three decimal places", round(d / Math.log(k), 3)],
-      ],
-      `Find how many times you multiply the first distance by ${k} to get the second distance. For b, use the property for the difference of two logarithms.`,
-    );
-  },
-  (i) => {
-    const [ref, e1, e2, a, b, e3] = at(SCALES, i);
+    const [ref0, e1, e2, a0, b0, e3] = at(SCALES, i);
+    // Each round through the list has new numbers.
+    const round2 = Math.floor(i / SCALES.length);
+    const [ref, a, b] = [ref0 + round2, a0 + 5 * round2, round2 === 1 ? -b0 : b0 * (1 + round2)];
     const value = (e: number) => show(ref * 10 ** e);
     return q(
       `A sensor compares a signal A with the reference A₀ = ${ref} micrometers. The score is S(A) = a + b log(A/A₀), with base 10. A signal of ${value(e1)} micrometers gives the score ${show(a + b * e1)}. A signal of ${value(e2)} micrometers gives the score ${show(a + b * e2)}. Construct the model. ${EXACT}`,
@@ -2006,43 +1715,6 @@ const logModels = rotate(
         [`Score for a signal of ${value(e3)} micrometers`, a + b * e3],
       ],
       "Divide each signal by the reference first. Find the common logarithm of each quotient. Then write two equations for a and b.",
-    );
-  },
-  (i) => {
-    const [a, x2, y2, x3] = at(FROM_ONE, i);
-    const b = (y2 - a) / Math.log(x2);
-    return q(
-      `A model has the form f(x) = a + b ln(x). Its values are f(1) = ${show(a)} and f(${x2}) = ${y2}. Construct the model. Then predict f(${x3}) and decide how the prediction uses the interval from 1 to ${x2}. ${LAST}`,
-      [
-        ["a", a],
-        ["b, to three decimal places", round(b, 3)],
-        [`f(${x3}), to two decimal places`, round(a + b * Math.log(x3), 2)],
-        choice(
-          "Type of the prediction",
-          x3 < x2 ? "Interpolation" : "Extrapolation",
-          x3 < x2 ? "Extrapolation" : "Interpolation",
-        ),
-      ],
-      "Find ln(1) first. This gives a immediately. Then use the second point to find b.",
-    );
-  },
-  (i) => {
-    const [a, b, errors, x3] = at(NOTED, i);
-    const xs = i < 6 ? [2, 4, 9, 16, 25] : [1, 3, 8, 15, 30];
-    const ys = xs.map((x, k) => round(a + b * Math.log(x) + errors[k] * (i < 6 ? 1 : -1), 1));
-    const fit = logFit(xs, ys);
-    const x = i < 6 ? x3 : x3 + 5;
-    return q(
-      `A table has the inputs x = ${xs.join(", ")} and the outputs y = ${list(ys)}, in that order. Use a logarithmic regression (LnReg) on a calculator to construct the model y = a + b ln(x). ${LAST}`,
-      [
-        ["a, to two decimal places", round(fit.a, 2)],
-        ["b, to two decimal places", round(fit.b, 2)],
-        [
-          `Predicted output at x = ${x}, to one decimal place`,
-          round(fit.a + fit.b * Math.log(x), 1),
-        ],
-      ],
-      "Enter the inputs in one list and the outputs in a second list. Use the full calculator values of a and b for the prediction.",
     );
   },
 );
@@ -2125,24 +1797,6 @@ const FORMULAS: ((i: number) => [string, (t: number) => number])[] = [
   },
 ];
 // base of the logarithm, first height, heights change for 1 unit, input list, bend
-const HEIGHTS = [
-  [2, 1, 1, 0],
-  [10, 4, -1, 0],
-  [2, 3, 1, 1],
-  [3, 0, 1, 0],
-  [2, 9, -1, 2],
-  [10, 1, 0.5, 0],
-  [5, 5, -1, 0],
-  [2, 0, 2, 1],
-  [3, 12, -2, 0],
-  [2, 6, -1, 2],
-  [10, 0, 1, 1],
-  [2, 8, -0.5, 0],
-  [3, 1, 2, 2],
-  [2, 20, -2, 0],
-  [2, 5, 0.5, 0],
-];
-
 const semiLogFit = rotate(
   (i) => {
     const types = [...at(MIXES, i)].map(Number);
@@ -2209,31 +1863,6 @@ const semiLogFit = rotate(
       "Find log(y) at each input. The plot is a straight line only if log(y) changes by equal amounts in equal steps.",
     );
   },
-  (i) => {
-    const [n, start, m, bend] = at(HEIGHTS, i);
-    const xs = at(
-      [
-        [0, 1, 2, 3],
-        [0, 2, 4, 6],
-        [1, 2, 4, 5],
-      ],
-      i,
-    );
-    const zs = xs.map((x) => start + m * (x - xs[0]));
-    if (bend) zs[bend] += bend;
-    const slope = (k: number) => (zs[k + 1] - zs[k]) / (xs[k + 1] - xs[k]);
-    const type = bend ? 2 : m > 0 ? 0 : 1;
-    return q(
-      `A semi-log plot shows points at the heights ${log(n, "y")} = ${list(zs)} for x = ${xs.join(", ")}, in that order. The data values y are not on the plot. Read the plot. Then decide if an exponential model is appropriate. ${EXACT}`,
-      [
-        ["Slope of the first segment", slope(0)],
-        ["Slope of the second segment", slope(1)],
-        ["Factor from the first y value to the last y value", n ** (zs[3] - zs[0])],
-        choice("Conclusion", ...order3(type)),
-      ],
-      `Divide the change of the height by the change of x. One unit of height multiplies y by ${n}.`,
-    );
-  },
 );
 function order3(type: number): [string, ...string[]] {
   const all = [
@@ -2246,23 +1875,28 @@ function order3(type: number): [string, ...string[]] {
 
 // ---------- 964: linearization ----------
 
-// n, slope as p/r, a, first input, input step for the points of y = a·n^(px/r)
+// n, slope as p/r, exponent at the first point, first input, input step for the points of log_n(y) = c + (p/r)x
 const EXACT_LINES = [
   [2, 1, 1, 3, 1, 2],
-  [3, 1, 1, 5, 0, 2],
-  [2, -1, 1, 96, 1, 2],
-  [4, 1, 2, 7, 0, 2],
-  [5, 1, 1, 2, 1, 1],
-  [2, 2, 1, 5, 0, 2],
-  [3, -1, 1, 162, 1, 1],
-  [9, 1, 2, 4, 1, 1],
-  [10, 1, 1, 6, 0, 1],
-  [2, 3, 1, 3, 0, 1],
-  [2, -2, 1, 320, 0, 1],
-  [8, 1, 3, 9, 1, 2],
-  [3, 2, 1, 2, 0, 1],
-  [10, -1, 1, 7000, 0, 1],
-  [2, 1, 1, 11, 2, 1],
+  [3, 1, 1, 1, 0, 2],
+  [2, -1, 1, 6, 1, 2],
+  [4, 1, 2, 1, 0, 2],
+  [5, 1, 1, 0, 1, 1],
+  [2, 2, 1, 1, 0, 2],
+  [3, -1, 1, 5, 1, 1],
+  [9, 1, 2, 1, 1, 1],
+  [10, 1, 1, 2, 0, 1],
+  [2, 3, 1, 2, 0, 1],
+  [2, -2, 1, 7, 0, 1],
+  [8, 1, 3, 1, 1, 3],
+  [3, 2, 1, 0, 0, 1],
+  [10, -1, 1, 4, 0, 1],
+  [2, 1, 1, 5, 2, 1],
+  [5, -1, 1, 3, 0, 1],
+  [4, 1, 2, 2, 1, 2],
+  [2, 4, 1, 1, 0, 1],
+  [27, 1, 3, 1, 0, 3],
+  [10, 2, 1, 1, 0, 1],
 ];
 // x1, y1, x2, y2, x3
 const COMMON_LOG_LINES = [
@@ -2281,25 +1915,13 @@ const COMMON_LOG_LINES = [
   [4, 36, 9, 560, 6],
   [2, 480, 6, 23, 3],
   [1, 19, 3, 88, 6],
+  [1, 250, 6, 9, 3],
+  [0, 14, 6, 520, 9],
+  [3, 75, 7, 1100, 5],
+  [2, 5, 9, 340, 6],
+  [0, 2600, 5, 48, 3],
 ];
 // n, c, m, input for log_n(y) = c + mx
-const GIVEN_LINES = [
-  [10, 2, 0.5, 3],
-  [2, 3, -0.4, 5],
-  [10, 1.2, 0.08, 10],
-  [3, 2, 0.6, 4],
-  [10, 3.5, -0.25, 6],
-  [2, 5.5, 0.75, 3],
-  [10, 0.4, 0.31, 6],
-  [5, 1.5, 0.2, 8],
-  [10, 2.7, -0.12, 9],
-  [2, 6, -1.3, 2],
-  [10, 1, 0.45, 7],
-  [3, 4.2, -0.5, 6],
-  [10, 3, -0.6, 4],
-  [2, 1.8, 0.9, 6],
-  [5, 3, -0.35, 5],
-];
 // n, p, h, x0, first exponent: y = n^(first + p·k) at x = x0 + h·k
 const STEPPED = [
   [3, 2, 2, 1, 1],
@@ -2317,21 +1939,26 @@ const STEPPED = [
   [2, 1, 4, 6, 5],
   [3, 1, 6, 3, 1],
   [2, -3, 4, 0, 13],
+  [2, 3, 4, 3, 1],
+  [5, 1, 4, 2, 0],
+  [3, 2, 5, 0, 0],
+  [2, -1, 6, 1, 7],
+  [10, 1, 3, 4, 0],
 ];
 
 const linearization = rotate(
   (i) => {
-    const [n, p, r, a, x0, step] = at(EXACT_LINES, i);
-    const y = (x: number) => round(a * n ** ((p * x) / r), 9);
+    const [n, p, r, first, x0, step] = at(EXACT_LINES, i);
+    const y = (x: number) => round(n ** (first + (p * (x - x0)) / r), 9);
     return q(
-      `An exponential model y = a · b^x contains the points (${x0}, ${show(y(x0))}) and (${x0 + 2 * step}, ${show(y(x0 + 2 * step))}). Let z = ${log(n, "y")}. The points (x, z) are on the line z = mx + c. The constant is c = ${log(n, "K")}. ${EXACT}`,
+      `An exponential model y = a · b^x contains the points (${x0}, ${show(y(x0))}) and (${x0 + 2 * step}, ${show(y(x0 + 2 * step))}). Let z = ${log(n, "y")}. The points (x, z) are on the line z = mx + c. ${EXACT}`,
       [
         ["Slope m of the line", p / r],
-        ["Number K", a],
-        ["Base b of the exponential model", round(n ** (p / r), 9)],
+        ["Constant c", first - (p * x0) / r],
+        ["Base b of the exponential model", round(n ** (p / r), 12)],
         [`Output y of the model at x = ${x0 + step}`, y(x0 + step)],
       ],
-      `Subtract the two z values. The difference is a logarithm of a quotient with base ${n}. Divide it by the change of x. Then go back to y with a power of ${n}.`,
+      `Write each output as a power of ${n}. The exponent is z. Find the line through the two new points. Then go back to y with a power of ${n}.`,
     );
   },
   (i) => {
@@ -2348,18 +1975,6 @@ const linearization = rotate(
         [`y at x = ${x3}, to the nearest whole number`, Math.round(10 ** (c + m * x3))],
       ],
       "Take the common logarithm of each y value. Find the slope between the two new points. Then use powers of 10 to go back to y.",
-    );
-  },
-  (i) => {
-    const [n, c, m, x] = at(GIVEN_LINES, i);
-    return q(
-      `A line on a semi-log plot has the equation ${log(n, "y")} = ${sum([c, ""], [m, "x"])}. Write the model for the original data as y = a · b^x. ${LAST}`,
-      [
-        ["a, to three decimal places", round(n ** c, 3)],
-        ["b, to three decimal places", round(n ** m, 3)],
-        [`y at x = ${x}, to two decimal places`, round(n ** (c + m * x), 2)],
-      ],
-      `Write the equation in exponential form with base ${n}. Then make a product of two powers. One power contains x.`,
     );
   },
   (i) => {
@@ -2406,4 +2021,8 @@ export const b57: SkillQuestions[] = [
   { id: id("construct-logarithmic-models-from-data"), make: logModels },
   { id: id("assess-exponential-fit-from-a-semi-log-plot"), make: semiLogFit },
   { id: id("use-semi-log-plots-to-linearize-exponential-data"), make: linearization },
+  { id: id("find-an-equivalent-growth-factor-for-another-time-unit"), make: otherTimeUnits },
+  { id: id("find-the-domain-of-a-composition-of-two-functions"), make: compositionDomains },
+  { id: id("solve-exponential-equations-by-writing-equal-bases"), make: commonBaseEquations },
+  { id: id("solve-exponential-inequalities-by-comparing-exponents"), make: exponentInequalities },
 ];

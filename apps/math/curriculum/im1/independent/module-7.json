@@ -19,7 +19,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.7.1.graph-systems-of-linear-equations-and-determine-the-number-o",
+        "skill": "math.us-hs.skill.classify-a-linear-system-by-its-solution-set",
         "question": "Classify the system y = 5x + 1 and 10x − 2y = 6.",
         "options": [
           "Consistent and independent",
@@ -32,7 +32,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.7.1.graph-systems-of-linear-equations-and-determine-the-number-o",
+        "skill": "math.us-hs.skill.determine-the-number-of-solutions-from-equation-structure",
         "question": "How many solutions does the system 2x + 6y = 12 and y = −(1/3)x + 2 have?",
         "options": [
           "Infinitely many solutions",
@@ -95,7 +95,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.7.2.solve-systems-of-linear-equations-using-the-substitution-met",
+        "skill": "math.us-hs.skill.isolate-a-variable-and-then-substitute",
         "question": "Use substitution to solve 3x + y = 4 and 5x + 2y = 9. Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(-1,7)",
@@ -270,7 +270,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.7.5.graph-systems-of-linear-inequalities-and-identify-the-overla",
+        "skill": "math.us-hs.skill.classify-a-system-feasible-set-from-boundary-relationships",
         "question": "Graph y > 3x + 4 and y < 3x − 2 on the same axes. Which description matches the overlapping region?",
         "options": [
           "It is the strip between the two lines.",

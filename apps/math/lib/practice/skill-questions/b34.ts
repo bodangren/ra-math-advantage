@@ -320,32 +320,14 @@ const quantitativeDots = rotate(
     const others = s.mix(range(0, 6).filter((j) => j !== gap)).slice(0, 2);
     const asked = [...others, gap].sort((a, b) => a - b);
     return q(
-      `The data are ${name}: ${list(s.mix(spread(first, counts)))}. Make a dot plot. The number line has a mark for each whole number from ${show(first)} to ${show(first + 6)}. How many dots are above each of these numbers? Enter 0 if there is no dot.`,
+      `The data are ${name}: ${list(s.mix(spread(first, counts)))}. Make a dot plot. The number line starts at the least value and ends at the greatest value. It has a mark for each whole number. How many dots are above each of these numbers? Enter 0 if there is no dot.`,
       [
+        ["First number on the line", first],
+        ["Last number on the line", first + 6],
         ...asked.map((j): Field => [`Dots above ${show(first + j)}`, counts[j]]),
         ["Dots in the full plot", total(counts)],
       ],
-      "Go through the data one time. Draw one dot above the correct number for each value.",
-    );
-  },
-  (i) => {
-    const [name, , low] = at(COUNTS, i + 2);
-    const first = low + (i % 2);
-    const s = source(2200 + i);
-    const counts = stacks(2200 + i);
-    // One value has its dot above the wrong number.
-    const from = s.mix(range(0, 6).filter((j) => counts[j] > 0))[0];
-    const to = s.mix(range(0, 6).filter((j) => j !== from))[0];
-    const drawn = counts.map((n, j) => n + (j === to ? 1 : 0) - (j === from ? 1 : 0));
-    return q(
-      `The data are ${name}: ${list(s.mix(spread(first, counts)))}. A student makes the dot plot below. One dot is above the wrong number. Find this dot and move it.`,
-      [
-        ["Number that has one dot too many", first + to],
-        ["Number that has one dot too few", first + from],
-        [`Dots above ${show(first + from)} in the correct plot`, counts[from]],
-      ],
-      "Count how many times each value is in the data. Compare the count with the stack above that number.",
-      dots(first, drawn),
+      "Find the least and the greatest value for the ends of the line. Then go through the data one time. Draw one dot above the correct number for each value.",
     );
   },
   (i) => {
@@ -400,28 +382,6 @@ const quantitativeDots = rotate(
       "The least and the greatest value give the ends of the line. Then draw one dot for each value.",
     );
   },
-  (i) => {
-    const [name, , low] = at(COUNTS, i + 6);
-    const first = low + (i % 4);
-    const s = source(2500 + i);
-    const counts = stacks(2500 + i);
-    const { present, added } = until(
-      2550 + i,
-      (r) => {
-        const all = r.mix(spread(first, counts));
-        return { present: all.slice(5), added: all.slice(0, 5) };
-      },
-      ({ added: xs }) => new Set(xs).size === 3,
-    );
-    const seen = counts.map((_, j) => present.filter((x) => x === first + j).length);
-    const asked = [...new Set(added)].sort((a, b) => a - b);
-    return q(
-      `A student makes a dot plot. The data are ${name}. The plot below shows only the first ${present.length} values. The last five values are ${list(s.mix(added))}. Add these values to the plot. How many dots are then above each number?`,
-      asked.map((x): Field => [`Dots above ${show(x)}`, counts[x - first]]),
-      "Each new value adds one dot. Start with the dots that are in the plot now.",
-      dots(first, seen),
-    );
-  },
 );
 
 // ---------- 324, 319 and 315: selection of a display ----------
@@ -471,109 +431,31 @@ const SETS: [string[], string[], string[]] = [
     "The daily rain of 90 storms, from 0.3 to 58.6 millimeters",
   ],
 ];
-const CHECKS = [
-  "It is a good choice",
-  "It is wrong because the data are names or separate years",
-  "It is wrong because the plot cannot show many measured values clearly",
-  "It is wrong because the data are a few different whole numbers",
-];
 
-const selectDisplay = rotate(
-  (i) => {
-    const kind = (i * 2) % 3;
-    const text = at(SETS[kind], Math.floor(i / 3) + 2);
-    return q(
-      `Data set: ${text[0].toLowerCase()}${text.slice(1)}. Select the most appropriate display and the reason for your choice.`,
-      [pick("Display", DISPLAYS, DISPLAYS[kind]), pick("Reason", WHY, WHY[kind])],
-      "Is each data value a name, a count or a measurement? Is a number line useful for the groups?",
-    );
-  },
-  (i) => {
-    const kinds = at(
-      [
-        [0, 1, 2],
-        [2, 2, 0],
-        [1, 0, 1],
-        [2, 0, 1],
-        [0, 2, 2],
-        [1, 2, 0],
-        [1, 1, 2],
-        [0, 0, 1],
-        [2, 1, 0],
-        [0, 2, 1],
-      ],
-      i,
-    );
-    const names = kinds.map((k, j) => at(SETS[k], i * 2 + j * 3 + 1));
-    return q(
-      `Three students must each make a display. ${names.map((text, j) => `Set ${j + 1}: ${text[0].toLowerCase()}${text.slice(1)}.`).join(" ")} Select the most appropriate display for each set. A display can be correct for more than one set.`,
-      kinds.map((k, j) => pick(`Set ${j + 1}`, DISPLAYS, DISPLAYS[k])),
-      "First look for the sets with names. Then decide if the numbers are a few counts or many measurements.",
-    );
-  },
-  (i) => {
-    const kind = i % 3;
-    const verdict = [0, 1, 0, 1, 1][i % 5];
-    // For names and for measurements, the wrong choice is a dot plot or the other type of bars.
-    const chosen = verdict ? [2, 0, 1][kind] : kind;
-    const text = at(SETS[kind], i + 3);
-    return q(
-      `Data set: ${text[0].toLowerCase()}${text.slice(1)}. A student selects ${["a bar graph with one bar for each name or year", "a dot plot with one dot for each value", "a histogram with one bar for each interval"][chosen]}. Check the choice.`,
-      [
-        pick("Result of the check", CHECKS, CHECKS[verdict ? [1, 3, 2][kind] : 0]),
-        pick("Most appropriate display", DISPLAYS, DISPLAYS[kind]),
-      ],
-      "Decide which display you would make. Then compare it with the choice of the student.",
-    );
-  },
-  (i) => {
-    const kind = (i + 1) % 3;
-    const s = source(3100 + i);
-    if (kind === 0) {
-      const [title, , names] = at(TOPICS, i);
-      const n = 3 + (i % 4);
-      const used = s.mix(names).slice(0, n);
-      const raw = s.mix([...used, ...range(1, 12 - n).map(() => at(used, s.int(0, 9)))]);
-      return q(
-        `${title}: ${list(raw.map((x) => x.toLowerCase()))}. Select the most appropriate display for these ${raw.length} data values: a bar graph, a dot plot, or a histogram with intervals of width 10. Then plan it.`,
-        [
-          pick("Display", DISPLAYS, DISPLAYS[0]),
-          ["Number of bars, stacks or intervals that contain data", n],
-        ],
-        "Look at one data value. Can you put it on a number line?",
-      );
-    }
-    if (kind === 1) {
-      const [name, , low] = at(COUNTS, i);
-      const counts = stacks(3200 + i, 6);
-      return q(
-        `The data are ${name}: ${list(s.mix(spread(low, counts)))}. Select the most appropriate display: a bar graph, a dot plot, or a histogram with intervals of width 10. Then plan it.`,
-        [
-          pick("Display", DISPLAYS, DISPLAYS[1]),
-          [
-            "Number of bars, stacks or intervals that contain data",
-            counts.filter((n) => n > 0).length,
-          ],
-        ],
-        "Count how many different values there are. Is it easy to give each of them its own place?",
-      );
-    }
-    const data = until(
-      3300 + i,
-      (r) => range(1, 16).map(() => round(r.int(5, 595) / 10, 1)),
-      (xs) => differ(xs) && xs.every((x) => x % 10 !== 0),
-    );
-    const used = new Set(data.map((x) => Math.floor(x / 10))).size;
-    return q(
-      `The data are the ${at(["heights of plants in centimeters", "times of phone calls in minutes", "lengths of trips in kilometers"], i)}: ${list(data)}. Select the most appropriate display: a bar graph, a dot plot, or a histogram with intervals of width 10 that start at 0. Then plan it.`,
-      [
-        pick("Display", DISPLAYS, DISPLAYS[2]),
-        ["Number of bars, stacks or intervals that contain data", used],
-      ],
-      "Count how many different values there are. Is it easy to give each of them its own place?",
-    );
-  },
-);
+const selectDisplay = (i: number): Question => {
+  // Each question has one data set of each type.
+  const kinds = at(
+    [
+      [0, 1, 2],
+      [2, 0, 1],
+      [1, 2, 0],
+      [2, 1, 0],
+      [0, 2, 1],
+      [1, 0, 2],
+    ],
+    i,
+  );
+  const names = kinds.map((k, j) => at(SETS[k], i + Math.floor(i / 6) + j * 3));
+  const asked = Math.floor(i / 6) % 3;
+  return q(
+    `Three students must each make a display. ${names.map((text, j) => `Set ${j + 1}: ${text[0].toLowerCase()}${text.slice(1)}.`).join(" ")} Select the most appropriate display for each set. Then select the reason for your choice for set ${asked + 1}.`,
+    [
+      ...kinds.map((k, j) => pick(`Set ${j + 1}`, DISPLAYS, DISPLAYS[k])),
+      pick(`Reason for set ${asked + 1}`, WHY, WHY[kinds[asked]]),
+    ],
+    "First look for the sets with names. Then decide if the numbers are a few counts or many measurements.",
+  );
+};
 
 const FITS = [
   "Yes. Many numbers can go into intervals",
@@ -602,12 +484,6 @@ const grouped = (key: number, start: number, width: number, k: number, n: number
   );
 const inside = (xs: readonly number[], low: number, high: number) =>
   xs.filter((x) => x >= low && x < high).length;
-const STEPS = [
-  "Find the least and the greatest value",
-  "Select intervals with equal widths that include all the values",
-  "Count the values in each interval",
-  "Draw a bar for each interval, with bars that touch",
-];
 
 const TRUE_TEXT = [
   "The bars touch because one interval ends where the next interval starts",
@@ -629,111 +505,33 @@ const FALSE_TEXT = [
   "A histogram is good here because each value is a name",
 ];
 
-const explainHistogram = rotate(
-  (i) => {
-    const kinds = at(
-      [
-        [2, 0, 1],
-        [0, 2, 2],
-        [1, 1, 2],
-        [2, 1, 0],
-        [1, 2, 0],
-        [0, 0, 2],
-        [2, 2, 1],
-      ],
-      i,
-    );
-    const texts = kinds.map((k, j) => at(SETS[k], i * 3 + j));
-    return q(
-      `Is a histogram the best model for each data set? Select the answer and the reason. ${texts.map((t, j) => `Set ${j + 1}: ${t[0].toLowerCase()}${t.slice(1)}.`).join(" ")}`,
-      kinds.map((k, j) => pick(`Set ${j + 1}`, FITS, FITS[[1, 2, 0][k]])),
-      "A histogram shows how many values are in each interval of a number line. Can you make useful intervals for the data?",
-    );
-  },
-  (i) => {
-    const [name, start, width] = at(MEASURED, i);
-    const k = 4 + (i % 2);
-    const data = grouped(4100 + i, start, width, k, 11);
-    const wrong = i % 4;
-    const least = Math.min(...data);
-    const most = Math.max(...data);
-    const ends = range(0, k).map((j) => start + j * width);
-    if (wrong === 1) ends.pop();
-    const j = (i * 2 + 1) % (k - 1);
-    const count = inside(data, ends[j], ends[j + 1]);
-    const intervals = ends.slice(1).map((e, m) => `${ends[m]}–${e}`);
-    const text = [
-      `Step 1: The least value is ${wrong === 0 ? data.find((x) => x > least && x < most) : least} and the greatest value is ${most}.`,
-      `Step 2: The equal intervals ${list(intervals)} include all the values.`,
-      `Step 3: The interval ${intervals[j]} has a frequency of ${wrong === 2 ? count + 2 : count}.`,
-      `Step 4: ${wrong === 3 ? "I draw one bar for each interval and leave a space between the bars" : "I draw one bar for each interval, and the bars touch"}.`,
-    ];
-    return q(
-      `The data are the ${name}: ${list(data)}. A student explains how to make a histogram. ${text.join(" ")} One step has an error. Find it.`,
-      [
-        pick("Step with the error", ["Step 1", "Step 2", "Step 3", "Step 4"], `Step ${wrong + 1}`),
-        ["Correct least value", least],
-        [`Correct frequency of the interval ${intervals[j]}`, count],
-      ],
-      "Do each step yourself with the data. Then compare your result with the text of the student.",
-    );
-  },
-  (i) => {
-    const [name, start, width] = at(MEASURED, i + 2);
-    const k = 4 + (i % 4);
-    const data = grouped(4200 + i, start, width, k, 12);
-    const done = i % 4;
-    const least = Math.min(...data);
-    const most = Math.max(...data);
-    const notes = [
-      `The least value is ${least} and the greatest value is ${most}.`,
-      `The intervals start at ${start} and each interval is ${width} wide.`,
-      "Each interval has its frequency.",
-    ].slice(0, done);
-    const plan =
-      done < 2
-        ? ` Later, the student will use intervals of width ${width} that start at ${start}.`
-        : "";
-    return q(
-      `A student makes a histogram of the ${name}: ${list(data)}. ${done ? `The work so far is: ${notes.join(" ")}` : "The student has not started."}${plan} What must the student do next?`,
-      [
-        pick("Next step", STEPS, STEPS[done]),
-        ["Number of intervals that are necessary for all the values", k],
-        ["Upper end of the last interval", start + k * width],
-      ],
-      "The steps go from the data to the drawing. For the intervals, count by the width until you pass the greatest value.",
-    );
-  },
-  (i) => {
-    const [name, start, width] = at(MEASURED, i + 4);
-    const k = 4 + (i % 3);
-    const s = source(4300 + i);
-    const heights = range(1, k).map(() => s.int(2, 14));
-    const j = i % (k - 1);
-    const text = heights
-      .map((h, m) => `${start + m * width}–${start + (m + 1) * width}: ${h}`)
-      .join(", ");
-    const right = i % 3;
-    const wrongs = s.mix(FALSE_TEXT);
-    const texts = range(0, 2).map((m) => (m === right ? at(TRUE_TEXT, i) : wrongs[m]));
-    return q(
-      `A histogram shows the ${name}. The bars have these heights: ${text}. Three students explain the histogram. ${texts.map((x, m) => `Student ${m + 1}: "${x}."`).join(" ")} Only one explanation is correct.`,
-      [
-        pick(
-          "Student with the correct explanation",
-          ["Student 1", "Student 2", "Student 3"],
-          `Student ${right + 1}`,
-        ),
-        ["Number of values in the full data set", total(heights)],
-        [
-          `Height of the bar if you join ${start + j * width}–${start + (j + 1) * width} and ${start + (j + 1) * width}–${start + (j + 2) * width} into one interval`,
-          heights[j] + heights[j + 1],
-        ],
-      ],
-      "Each data value is in exactly one interval. Think about what you count for one bar.",
-    );
-  },
-);
+const explainHistogram = (i: number): Question => {
+  // The first two data sets are only descriptions. One of them is good for a histogram.
+  const yes = i % 2;
+  const others = at([0, 1], Math.floor(i / 2));
+  const kinds = yes ? [others, 2] : [2, others];
+  const texts = kinds.map((k, j) => at(SETS[k], i + j * 3 + Math.floor(i / 7)));
+  const [name, start, width] = at(MEASURED, i);
+  const k = 4 + (i % 3);
+  const data = grouped(4100 + i, start, width, k, 11);
+  const j = (i * 2 + 1) % k;
+  const [low, high] = [start + j * width, start + (j + 1) * width];
+  const right = at(TRUE_TEXT, i);
+  const wrong = source(4300 + i)
+    .mix(FALSE_TEXT)
+    .slice(0, 2);
+  return q(
+    `Set 1: ${texts[0][0].toLowerCase()}${texts[0].slice(1)}. Set 2: ${texts[1][0].toLowerCase()}${texts[1].slice(1)}. Set 3: the ${name} are ${list(data)}. First, decide if a histogram is the best model for set 1 and for set 2. Then make a histogram of set 3. Each interval has a width of ${width}. The first interval starts at the greatest multiple of ${width} that is not more than the least value.`,
+    [
+      ...kinds.map((kind, n) => pick(`Set ${n + 1}`, FITS, FITS[[1, 2, 0][kind]])),
+      ["Set 3: start of the first interval", start],
+      ["Set 3: number of intervals that include all the values", k],
+      [`Set 3: height of the bar for ${low}–${high}`, inside(data, low, high)],
+      pick("Correct explanation of the histogram", [right, ...wrong], right),
+    ],
+    "A histogram shows how many values are in each interval of a number line. For set 3, count by the width until you pass the greatest value.",
+  );
+};
 
 const allDisplays = rotate(
   (i) => {
@@ -763,53 +561,6 @@ const allDisplays = rotate(
         ],
       ],
       "Count equal values for the dots. For the bars, divide each frequency by the value of one grid space.",
-    );
-  },
-  (i) => {
-    const kind = i % 3;
-    const s = source(5200 + i);
-    const label = "Most appropriate display";
-    if (kind === 0) {
-      const [title, , names] = at(TOPICS, i + 4);
-      const four = s.mix(names).slice(0, 4);
-      const counts = s.mix([1, 2, 3, 4, 5, 6]).slice(0, 4);
-      return q(
-        `${title}: ${list(s.mix(four.flatMap((x, j) => Array<string>(counts[j]).fill(x.toLowerCase()))))}. Select the most appropriate display. Then make it on paper. The bars or the stacks have this order: ${list(four)}.`,
-        [
-          ...four.map((x, j): Field => [`Number of values for ${x}`, counts[j]]),
-          pick(label, DISPLAYS, DISPLAYS[0]),
-        ],
-        "Decide if the values are names, a few whole numbers or many measurements. Then count.",
-      );
-    }
-    if (kind === 1) {
-      const [name, , low] = at(COUNTS, i + 3);
-      const counts = stacks(5300 + i, 6);
-      const asked = s
-        .mix(range(0, 5))
-        .slice(0, 3)
-        .sort((a, b) => a - b);
-      return q(
-        `The data are ${name}: ${list(s.mix(spread(low, counts)))}. Select the most appropriate display. Then make it on paper.`,
-        [
-          ...asked.map((j): Field => [`Number of values at ${show(low + j)}`, counts[j]]),
-          pick(label, DISPLAYS, DISPLAYS[1]),
-        ],
-        "Decide if the values are names, a few whole numbers or many measurements. Then count.",
-      );
-    }
-    const [name, start, width] = at(MEASURED, i);
-    const data = grouped(5400 + i, start, width, 4, 16);
-    return q(
-      `The data are the ${name}: ${list(data)}. The values are measurements. Select the most appropriate display. Then make it on paper. Put the values in groups with the width ${width}. Each group includes its lower end but not its upper end.`,
-      [
-        ...range(0, 3).map((j): Field => [
-          `Number of values in the group ${start + j * width}–${start + (j + 1) * width}`,
-          inside(data, start + j * width, start + (j + 1) * width),
-        ]),
-        pick(label, DISPLAYS, DISPLAYS[2]),
-      ],
-      "Decide if the values are names, a few whole numbers or many measurements. Then count.",
     );
   },
   (i) => {
@@ -891,6 +642,7 @@ const conclusions = rotate(
       `The dot plot shows the ratings of a ${at(PRODUCTS, i)}, from 1 (bad) to 10 (excellent). Each dot is one customer. "Most" means more than half. Which conclusion about the product can you justify? Give the numbers for your justification.`,
       [
         ["Number of customers", n],
+        ["Most common rating", c.indexOf(Math.max(...c)) + 1],
         ["Number of ratings that are 7 or more", high],
         ["Number of ratings that are 4 or less", low],
         pick("Conclusion", options, options[high > n / 2 ? 0 : low > n / 2 ? 1 : 2]),
@@ -959,29 +711,32 @@ const conclusions = rotate(
       c[2] = n - high - c[0] - c[1];
       return c;
     };
+    const single = (c: number[]) => c.filter((x) => x === Math.max(...c)).length === 1;
     const base = 9 + (i % 5);
     const gap = 2 + (i % 3);
     const a = until(
       6310 + i,
       (r) => make(r, base + (kind === 0 ? gap : 0)),
-      (c) => c.every((x) => x >= 0),
+      (c) => c.every((x) => x >= 0) && single(c),
     );
     const b = until(
       6330 + i,
       (r) => make(r, base + (kind === 1 ? gap : 0)),
-      (c) => c.every((x) => x >= 0) && c.join() !== a.join(),
+      (c) => c.every((x) => x >= 0) && single(c) && c.join() !== a.join(),
     );
     const [p, o] = s.mix(PRODUCTS);
     const text = (c: number[]) => values.map((v, j) => `${v}: ${c[j]}`).join(", ");
     const options = [`The ${p}`, `The ${o}`, "Neither. The numbers are equal"];
     return q(
-      `Two dot plots show ratings. Each product has ${n} ratings. The numbers of dots above each rating are as follows. Ratings of the ${p}: ${text(a)}. Ratings of the ${o}: ${text(b)}. A store says that a rating of 7 or more is good. Which product has more good ratings? Justify the conclusion.`,
+      `Two dot plots show ratings. Each product has ${n} ratings. The numbers of dots above each rating are as follows. Ratings of the ${p}: ${text(a)}. Ratings of the ${o}: ${text(b)}. A store says that a rating of 7 or more is good. Find the most common rating of each product. Then decide which product has more good ratings. Justify the conclusion.`,
       [
+        [`Most common rating of the ${p}`, values[a.indexOf(Math.max(...a))]],
+        [`Most common rating of the ${o}`, values[b.indexOf(Math.max(...b))]],
         [`Number of good ratings of the ${p}`, a[3] + a[4]],
         [`Number of good ratings of the ${o}`, b[3] + b[4]],
         pick("Product with more good ratings", options, options[kind]),
       ],
-      "Use only the stacks at 7 and 8. Add their dots for each product.",
+      "The highest stack gives the most common rating. For the good ratings, use only the stacks at 7 and 8. Add their dots for each product.",
     );
   },
   (i) => {
@@ -1372,23 +1127,19 @@ const compareFrames = rotate(
     const [elective, required] = better ? [normal[0], special[1]] : [special[0], normal[1]];
     const far = p + at([35, 45, 50], i);
     const near = p + at([5, -5], i);
-    const nE = at([20, 40, 60], i);
-    const nR = at([100, 80, 120, 200], i);
     const [pE, pR] = better ? [near, far] : [far, near];
-    const size = at([600, 800, 1200, 1000], i);
     return q(
-      `A school wants to know ${goal}. It can ask only the students in one class. Last year, the school asked all ${show(size)} students, and ${(size * p) / 100} selected ${part}. In ${elective}, ${(nE * pE) / 100} of the ${nE} students selected ${part}. In ${required}, ${(nR * pR) / 100} of the ${nR} students selected ${part}. Compare each class with the full school. Enter each percent without the % sign.`,
+      `A school wants to know ${goal}. It can ask only the students in one class. Last year, the school asked all its students, and ${p}% selected ${part}. In ${elective}, ${pE}% of the students selected ${part}. In ${required}, ${pR}% of the students selected ${part}. Compare each class with the full school. Enter each difference as a positive number of percentage points.`,
       [
-        ["Percent of all the students", p],
-        ["Percent of the elective class", pE],
-        ["Percent of the required class", pR],
+        ["Difference between the elective class and the school", Math.abs(pE - p)],
+        ["Difference between the required class and the school", Math.abs(pR - p)],
         pick(
           "Class that represents the school better",
           ["The elective class", "The required class", "The two classes are equal"],
           better ? "The elective class" : "The required class",
         ),
       ],
-      "Divide the part by the total for each group. The class with less bias has a percent near the percent of the school.",
+      "The class with less bias has a percent near the percent of the full school. The words elective and required do not decide this.",
     );
   },
   (i) => {
@@ -1490,7 +1241,15 @@ const createBias = rotate(
     );
     const n = at([40, 60, 100, 80, 20], i);
     const p = at([25, 30, 40, 20], i);
-    const size = at([400, 800, 600, 1200], Math.floor(i / 2));
+    const [part, whole] = at(
+      [
+        [1, 4],
+        [3, 10],
+        [2, 5],
+        [1, 5],
+      ],
+      i,
+    );
     const fair = round((n * p) / 100, 4);
     const other = n - fair;
     const target = i % 3;
@@ -1499,9 +1258,8 @@ const createBias = rotate(
     const order = at(ORDERS, i + 1);
     const names = ["Sample 1", "Sample 2", "Sample 3"];
     return q(
-      `A population has ${show((size * p) / 100)} ${yes} and ${show((size * (100 - p)) / 100)} ${no}. A survey asks about ${topic}. You make a scenario with a sample of ${n} people. ${order.map((k, j) => `Sample ${j + 1} has ${mixes[k]} ${yes} and ${n - mixes[k]} ${no}.`).join(" ")} A sample represents the population if it has the same percent of each group.`,
+      `A population has two groups: ${yes} and ${no}. Of every ${whole} people, ${part} ${part === 1 ? "is" : "are"} in the first group and ${whole - part} are in the second group. A survey asks about ${topic}. You make a scenario with a sample of ${n} people. ${order.map((k, j) => `Sample ${j + 1} has ${mixes[k]} ${yes} and ${n - mixes[k]} ${no}.`).join(" ")} A sample represents the population if the first group is the same part of the sample and of the population.`,
       [
-        [`Percent of the population: ${yes}. Do not enter the % sign`, p],
         [`Number of ${yes} in a sample of ${n} that represents the population`, fair],
         [`Number of ${no} in a sample of ${n} that represents the population`, other],
         pick(
@@ -1514,7 +1272,7 @@ const createBias = rotate(
           names[order.indexOf(target)],
         ),
       ],
-      "Find the percent of each group in the population first. Then find the same percent of the sample.",
+      "Find how many groups of this size the sample contains. Then multiply the numbers for one group.",
     );
   },
 );
@@ -1742,27 +1500,21 @@ const validBias = rotate(
     );
     const kind = (i + Math.floor(i / 5)) % 4;
     const good = [kind === 1 || kind === 2, kind === 0 || kind === 2];
-    const size = at([500, 800, 1200, 2000], i);
-    const n = at([40, 50, 60, 80, 20], i);
     const p = [at([30, 20, 40], i), at([10, 25, 15, 20], i + 2)];
     const shift = [at([50, 40, 45], i), at([30, 35], i)];
     const sample = p.map((v, j) => (good[j] ? v : v + shift[j]));
-    // Each count must be a whole number.
-    const m = sample.every((v) => (v * n) % 100 === 0) ? n : 100;
     return q(
-      `A ${x[0]} has ${show(size)} ${x[1]}. A sample has ${m} random members of the ${x[2]} only, so the sample can be biased. In the sample, ${(sample[0] * m) / 100} ${x[3]} and ${(sample[1] * m) / 100} ${x[4]}. A full count of all the ${x[1]} then shows that ${show((p[0] * size) / 100)} ${x[3]} and ${show((p[1] * size) / 100)} ${x[4]}. Goal 1 is the percent of all the ${x[1]} who ${x[3]}. Goal 2 is the percent of all the ${x[1]} who ${x[4]}. Compare the sample with the full count. Enter each percent without the % sign.`,
+      `A ${x[0]} takes a sample of its ${x[1]}. The sample has random members of the ${x[2]} only, so it can be biased. In the sample, ${sample[0]}% ${x[3]} and ${sample[1]}% ${x[4]}. A full count of all the ${x[1]} then shows that ${p[0]}% ${x[3]} and ${p[1]}% ${x[4]}. Goal 1 is the percent of all the ${x[1]} who ${x[3]}. Goal 2 is the percent of all the ${x[1]} who ${x[4]}. Compare the sample with the full count. Enter each error in percentage points. Enter 0 if there is no error.`,
       [
-        ["Goal 1: percent in the sample", sample[0]],
-        ["Goal 1: percent in the full count", p[0]],
-        ["Goal 2: percent in the sample", sample[1]],
-        ["Goal 2: percent in the full count", p[1]],
+        ["Goal 1: error of the sample", sample[0] - p[0]],
+        ["Goal 2: error of the sample", sample[1] - p[1]],
         pick(
           "Goal for which this sample gives the correct percent",
           GOALS,
           GOALS[answerFor(good[0], good[1])],
         ),
       ],
-      "Divide each part by its total. A biased sample can still give the correct percent for one question.",
+      "Subtract the percent of the full count from the percent of the sample. A biased sample can still give the correct percent for one question.",
     );
   },
   (i) => {
@@ -1953,10 +1705,8 @@ const selectedFacts = rotate(
     const [name, pro, con] = at(PROPOSALS, i + 2);
     const kind = i % 3;
     const s = source(9200 + i);
-    const n = at([80, 50, 200, 40, 120], i);
     const p = at([45, 50, 40, 55, 35], Math.floor(i / 2) + i);
     const change = kind === 2 ? 0 : (kind === 0 ? 1 : -1) * at([20, 15, 25, 10], i);
-    const m = (n * (p + change)) % 100 || (n * p) % 100 ? 100 : n;
     const facts =
       kind === 2 ? s.mix([at(pro, i), at(con, i)]) : s.mix(kind ? con : pro).slice(0, 2);
     const verdict = [
@@ -1965,14 +1715,16 @@ const selectedFacts = rotate(
       "The facts did not change the support",
     ];
     return q(
-      `A city tests a survey about ${name}. Two random groups get the same neutral question. Group 1 has ${m} people and gets no facts. Group 2 has ${2 * m} people. Before the question, group 2 gets these true facts: ${facts.join(". ")}. In group 1, ${(m * p) / 100} people support the proposal. In group 2, ${(2 * m * (p + change)) / 100} people support it. Enter each percent without the % sign.`,
+      `A city tests a survey about ${name}. Two random groups get the same neutral question. Group 1 gets no facts. Before the question, group 2 gets these true facts: ${facts.join(". ")}. In group 1, ${p}% of the people support the proposal. In group 2, ${p + change}% of the people support it.`,
       [
-        ["Percent of group 1 that supports the proposal", p],
-        ["Percent of group 2 that supports the proposal", p + change],
+        [
+          "Change of the support from group 1 to group 2, in percentage points (negative for a decrease)",
+          change,
+        ],
         pick("Effect of the facts in this test", verdict, verdict[kind]),
         pick("Side that the selected facts favor", SIDES, SIDES[kind]),
       ],
-      "The groups have different sizes, so compare percents and not numbers of people.",
+      "Subtract the percent of group 1 from the percent of group 2. Then decide what each fact makes people want.",
     );
   },
   (i) => {
@@ -2266,14 +2018,13 @@ const roundedStatistic = rotate(
     const limit = round((median * p) / 100, 4);
     const off = round(Math.abs(report - median), 4);
     return q(
-      `The ${name} is ${show(median)} ${unit}. A report rounds it to the nearest ${UNIT_NAMES[step]}. The reader needs a number that differs from the original statistic by not more than ${p}% of the original statistic. Is the rounded number accurate enough?`,
+      `The ${name} is ${show(median)} ${unit}. A report rounds it to the nearest ${UNIT_NAMES[step]}. The reader needs a number that differs from the original statistic by not more than ${limit} ${unit}. Is the rounded number accurate enough?`,
       [
         [`Rounded number (${unit})`, report],
         [`Difference from the original statistic (${unit}). Enter a positive number`, off],
-        [`Largest difference that the reader permits (${unit})`, limit],
         ["Accurate enough for this reader?", off <= limit ? "Yes" : "No", ["No", "Yes"]],
       ],
-      "Round first. Then compare the difference with the given percent of the original statistic.",
+      "Round first. Then compare the difference with the largest difference that the reader permits.",
     );
   },
   (i) => {
@@ -2480,6 +2231,7 @@ const scaleMisuse = rotate(
       ],
       i,
     );
+    const percent = (from: number, to: number) => round((100 * (to - from)) / from, 6);
     const { starts, h, v } = until(
       10320 + i,
       (r) => {
@@ -2493,22 +2245,24 @@ const scaleMisuse = rotate(
       },
       ({ starts: st, h: p, v: w }) =>
         st[0] !== st[1] &&
-        [w[1] - w[0] > w[3] - w[2], w[1] - w[0] < w[3] - w[2], w[1] - w[0] === w[3] - w[2]][kind] &&
+        percent(w[0], w[1]) % 1 === 0 &&
+        percent(w[2], w[3]) % 1 === 0 &&
+        Math.sign(percent(w[0], w[1]) - percent(w[2], w[3])) === [1, -1, 0][kind] &&
         // The heights give a different impression, or the starts of the axes are different.
         (kind === 2 || p[1] / p[0] !== p[3] / p[2]),
     );
-    const options = [x, y, "Neither. The increases are equal"];
+    const options = [x, y, "Neither. The percents are equal"];
     const years = 2010 + s.int(0, 9);
     return q(
-      `Two bar graphs show the numbers of ${data} for two years. The axis for ${x} starts at ${show(starts[0])}, and 1 cm is ${u1}. Its bars are ${h[0]} cm tall for ${years} and ${h[1]} cm tall for ${years + 1}. The axis for ${y} starts at ${show(starts[1])}, and 1 cm is ${u2}. Its bars are ${h[2]} cm tall for ${years} and ${h[3]} cm tall for ${years + 1}. Read the data and compare the two.`,
+      `Two bar graphs show the numbers of ${data} for two years. The axis for ${x} starts at ${show(starts[0])}, and 1 cm is ${u1}. Its bars are ${h[0]} cm tall for ${years} and ${h[1]} cm tall for ${years + 1}. The axis for ${y} starts at ${show(starts[1])}, and 1 cm is ${u2}. Its bars are ${h[2]} cm tall for ${years} and ${h[3]} cm tall for ${years + 1}. Read the data. Then compare the percent increases. Enter each percent without the % sign.`,
       [
         [`${x}: number for ${years + 1}`, v[1]],
-        [`${x}: increase from ${years} to ${years + 1}`, v[1] - v[0]],
+        [`${x}: percent increase from ${years} to ${years + 1}`, percent(v[0], v[1])],
         [`${y}: number for ${years + 1}`, v[3]],
-        [`${y}: increase from ${years} to ${years + 1}`, v[3] - v[2]],
-        pick("Greater increase in the data", options, options[kind]),
+        [`${y}: percent increase from ${years} to ${years + 1}`, percent(v[2], v[3])],
+        pick("Greater percent increase in the data", options, options[kind]),
       ],
-      "Do not compare the bars directly. Change each height to a number with the start and the scale of its own axis.",
+      "Do not compare the bars directly. Change each height to a number with the start and the scale of its own axis. Compare each increase with the first number.",
     );
   },
   (i) => {
@@ -2637,14 +2391,15 @@ const pictures = rotate(
       "Town B, but the longer row is for Town A",
     ];
     return q(
-      `A pictograph shows the numbers of ${unit} in two towns. Each picture of a ${picture} stands for ${key} ${unit}. The row for ${names[0]} has ${na} pictures, and each picture is ${wa} cm wide. The row for ${names[1]} has ${nb} pictures, and each picture is ${wb} cm wide. There is no space between the pictures. Is the graph misleading?`,
+      `A pictograph shows the numbers of ${unit} in two towns. Each picture of a ${picture} stands for ${key} ${unit}. The row for ${names[0]} has ${na} pictures, and each picture is ${wa} cm wide. The row for ${names[1]} has ${nb} pictures, and each picture is ${wb} cm wide. There is no space between the pictures. Is the graph misleading? You can enter a fraction such as 7/3.`,
       [
         ["Length of the row for Town A (cm)", na * wa],
         ["Length of the row for Town B (cm)", nb * wb],
         [
-          "Difference between the two real numbers. Enter a positive number",
-          Math.abs(na - nb) * key,
+          "The row for Town A looks this many times as long as the row for Town B",
+          (na * wa) / (nb * wb),
         ],
+        ["The real number for Town A is this many times the number for Town B", na / nb],
         pick(
           "Town with the greater real number",
           options,

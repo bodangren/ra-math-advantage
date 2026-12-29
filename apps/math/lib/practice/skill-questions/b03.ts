@@ -1,5 +1,5 @@
-import { choice, q, round, type Field } from "../im3-questions";
-import { later, type SkillQuestions } from "./types";
+import { choice, q, type Field } from "../im3-questions";
+import type { SkillQuestions } from "./types";
 
 type Question = ReturnType<typeof q>;
 type Wave = "sin" | "cos";
@@ -36,7 +36,6 @@ const sum = (...terms: [coefficient: number, name: string][]) =>
       return i === 0 ? (c < 0 ? "−" : "") + size : (c < 0 ? " − " : " + ") + size;
     })
     .join("");
-const times = (k: number, name = "x") => (k === 1 ? name : `${k}${name}`);
 const wave = (f: string, k: number) => (k === 1 ? `${f} x` : `${f}(${k}x)`);
 const PI_NOTE =
   "Give each angle as a multiple of π. For example, enter 3/4 for 3π/4 and −1/2 for −π/2.";
@@ -74,9 +73,6 @@ const circlePoints = pairs(SIGNS, TRIPLES).map(([[sx, sy], [x, y, h]]) => ({
   y: sy * y,
   h,
 }));
-const pointText = (p: { x: number; y: number; h: number }) =>
-  `(${ratio(p.x, p.h)}, ${ratio(p.y, p.h)})`;
-
 // ---------- 967: sine and cosine graphs ----------
 
 const WAVES: Wave[] = ["sin", "cos"];
@@ -87,7 +83,12 @@ const outsideAngles = mixed(
 );
 const quarterIntervals = mixed(pairs([-4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7], WAVES), 7);
 const windows = mixed(pairs([-7, -5, -3, -1, 1, 3, 5, 7, 9, 11, 13], WAVES), 5);
-const mixedPoints = mixed(circlePoints, 9);
+/** The exact height of y = sin θ or y = cos θ at a special angle t·π/12. */
+const specialHeight = (f: Wave, t: number): Field => [
+  `Exact height at θ = ${angle(t, 12)}`,
+  root(Math[f]((t * Math.PI) / 12)),
+  HEIGHTS,
+];
 
 const STARTS = [
   "Rises from the midline",
@@ -102,9 +103,10 @@ const sineCosineGraphs = rotate(
     const y = quarter(f, h);
     const shape = STARTS[y === 1 ? 2 : y === -1 ? 3 : quarter(f, h + 1) > 0 ? 0 : 1];
     return q(
-      `Draw one cycle of y = ${f} θ from θ = ${angle(h, 2)} to θ = ${angle(h + 4, 2)}. Use the unit circle point at each quarter turn. Give the height of the graph at each angle. Then describe the start of the cycle.`,
+      `Draw one cycle of y = ${f} θ from θ = ${angle(h, 2)} to θ = ${angle(h + 4, 2)}. Use the unit circle point at each quarter turn. Then find one more point between two of these angles. Give the height of the graph at each angle. Last, describe the start of the cycle.`,
       [
         ...[0, 1, 2, 3].map((k): Field => [`Height at θ = ${angle(h + k, 2)}`, quarter(f, h + k)]),
+        specialHeight(f, 6 * (h + (i % 4)) + [2, 3, 4][i % 3]),
         ["Shape at the start of the cycle", shape, STARTS],
       ],
       "Find the unit circle point at each angle. One coordinate is the sine. The other coordinate is the cosine.",
@@ -113,12 +115,14 @@ const sineCosineGraphs = rotate(
   (i) => {
     const [t, base] = at(outsideAngles, i);
     const a = (base * Math.PI) / 12;
+    const [h, g] = at(cycleStarts, i + 3);
     return q(
-      `You mark the angle θ = ${angle(t, 12)} on the graphs of y = sin θ and y = cos θ. First find the angle from 0 to 2π that has the same unit circle point. Then give the exact height of each graph at θ = ${angle(t, 12)}. ${PI_NOTE}`,
+      `You mark the angle θ = ${angle(t, 12)} on the graphs of y = sin θ and y = cos θ. First find the angle from 0 to 2π that has the same unit circle point. Then give the exact height of each graph at θ = ${angle(t, 12)}. Last, mark the height of y = ${g} θ at θ = ${angle(h, 2)}. ${PI_NOTE}`,
       [
         ["Angle from 0 to 2π with the same circle point (multiple of π)", base / 12],
         ["Height of y = sin θ", root(Math.sin(a)), HEIGHTS],
         ["Height of y = cos θ", root(Math.cos(a)), HEIGHTS],
+        [`Height of y = ${g} θ at θ = ${angle(h, 2)}`, quarter(g, h)],
       ],
       "Both graphs repeat after one full turn. Add or subtract 2π first. Then use the reference angle and the quadrant.",
     );
@@ -129,9 +133,10 @@ const sineCosineGraphs = rotate(
     const right = quarter(f, h + 1);
     const correct = `${right > left ? "Increasing" : "Decreasing"} and concave ${left + right > 0 ? "down" : "up"}`;
     return q(
-      `Look at the part of y = ${f} θ between θ = ${angle(h, 2)} and θ = ${angle(h + 1, 2)}. Use the unit circle to find the height at each end. Then describe the graph between the two ends.`,
+      `Look at the part of y = ${f} θ between θ = ${angle(h, 2)} and θ = ${angle(h + 1, 2)}. Use the unit circle to find the height at each end and at one angle between the ends. Then describe the graph between the two ends.`,
       [
         [`Height at θ = ${angle(h, 2)}`, left],
+        specialHeight(f, 6 * h + [3, 2, 4][i % 3]),
         [`Height at θ = ${angle(h + 1, 2)}`, right],
         choice(
           "Behavior between the two ends",
@@ -155,27 +160,15 @@ const sineCosineGraphs = rotate(
     const top = inside.find((h) => quarter(f, h) === 1) ?? 0;
     const bottom = inside.find((h) => quarter(f, h) === -1) ?? 0;
     return q(
-      `Draw y = ${f} θ from θ = ${angle(s, 4)} to θ = ${angle(s + 8, 4)}. Find the angles of the key points in this window. ${PI_NOTE}`,
+      `Draw y = ${f} θ from θ = ${angle(s, 4)} to θ = ${angle(s + 8, 4)}. Find the angles of the key points in this window. Then find one more height. ${PI_NOTE}`,
       [
         ["Smaller zero (multiple of π)", zeros[0] / 2],
         ["Larger zero (multiple of π)", zeros[1] / 2],
         ["Angle of the maximum (multiple of π)", top / 2],
         ["Angle of the minimum (multiple of π)", bottom / 2],
+        specialHeight(f, 6 * inside[i % 4] + [4, 2, 3][i % 3]),
       ],
       "List the quarter-turn angles inside the window. Find the unit circle point at each one.",
-    );
-  },
-  (i) => {
-    const p = at(mixedPoints, i);
-    return q(
-      `The unit circle point at an angle θ is ${pointText(p)}. Use this point to find heights on the graphs of sine and cosine. ${FRACTION_NOTE}`,
-      [
-        ["Height of the sine graph at θ", p.y / p.h],
-        ["Height of the cosine graph at θ", p.x / p.h],
-        ["Height of the sine graph at −θ", -p.y / p.h],
-        ["Height of the cosine graph at −θ", p.x / p.h],
-      ],
-      "Decide which coordinate gives each height. For −θ, reflect the circle point across the horizontal axis.",
     );
   },
 );
@@ -207,19 +200,6 @@ const branchAngles = mixed(
   pairs([-3, -2, -1, 1, 2, 3, 4], [-4, -3, -2, 2, 3, 4]).map(([k, d]) => [k, 12 * k + d]),
   11,
 );
-const nearLines = mixed(
-  pairs(
-    [-5, -3, -1, 1, 3, 5],
-    [
-      [-1, 0.2, 0.02],
-      [1, 0.1, 0.01],
-      [-1, 0.25, 0.04],
-      [1, 0.2, 0.05],
-    ],
-  ),
-  7,
-);
-
 const tangentGraph = rotate(
   (i) => {
     const angles = [at(slanted, i), at(onAxis, i), at(slanted, i + 7)];
@@ -241,50 +221,15 @@ const tangentGraph = rotate(
       ],
     ][i % 3];
     return q(
-      `Draw the branch of y = tan θ that contains the angle ${angle(t, 12)}. Find the zero of this branch and the vertical asymptotes on its two sides. ${PI_NOTE}`,
+      `Draw the branch of y = tan θ that contains the angle ${angle(t, 12)}. Find the zero of this branch, the vertical asymptotes on its two sides and the height at ${angle(t, 12)}. ${PI_NOTE}`,
       [
         ["Left asymptote θ (multiple of π)", k - 0.5],
         ["Zero θ (multiple of π)", k],
         ["Right asymptote θ (multiple of π)", k + 0.5],
+        [`Height at θ = ${angle(t, 12)}`, slope(t), SLOPES],
         [place, behavior, [UP, DOWN, "It approaches one number"]],
       ],
       "At an asymptote, the circle point has horizontal coordinate 0. At a zero, it has vertical coordinate 0. Find the nearest of these angles on each side.",
-    );
-  },
-  (i) => {
-    const p = at(mixed(circlePoints, 11), i);
-    return q(
-      `The unit circle point at an angle θ is ${pointText(p)}. Find the height of the tangent graph at θ. Then make a half turn from θ to θ + π. Find the new circle point and the height there. ${FRACTION_NOTE}`,
-      [
-        ["Height of the tangent graph at θ", p.y / p.x],
-        ["Horizontal coordinate of the circle point at θ + π", -p.x / p.h],
-        ["Vertical coordinate of the circle point at θ + π", -p.y / p.h],
-        ["Height of the tangent graph at θ + π", p.y / p.x],
-      ],
-      "The height of the tangent graph is the slope of the ray through the circle point. A half turn moves the point to the opposite side of the circle.",
-    );
-  },
-  (i) => {
-    const [h, [side, far, near]] = at(nearLines, i);
-    const line = (h * Math.PI) / 2;
-    const point = (d: number) =>
-      [Math.cos(line + side * d), Math.sin(line + side * d)].map((v) => round(v, 4));
-    const [a, b] = [point(far), point(near)];
-    const text = (v: number) => v.toFixed(4).replace("-", "−");
-    const spot = (d: number) => `θ = ${angle(h, 2)} ${side < 0 ? "−" : "+"} ${d}`;
-    return q(
-      `At ${spot(far)}, the unit circle point is (${text(a[0])}, ${text(a[1])}). At ${spot(near)}, the point is (${text(b[0])}, ${text(b[1])}). The coordinates are rounded. Use them to find the slope of each ray. Then describe this branch of y = tan θ. ${PI_NOTE}`,
-      [
-        [`Slope at ${spot(far)}, to the nearest whole number`, Math.round(a[1] / a[0])],
-        [`Slope at ${spot(near)}, to the nearest whole number`, Math.round(b[1] / b[0])],
-        [
-          `As θ approaches ${angle(h, 2)} from this side, what happens to tan θ?`,
-          side < 0 ? UP : DOWN,
-          [UP, DOWN, "It approaches one number"],
-        ],
-        ["Asymptote at the other end of this branch (multiple of π)", h / 2 + side],
-      ],
-      "Divide the vertical coordinate by the horizontal coordinate. Compare the two slopes. Then use the period of tangent.",
     );
   },
 );
@@ -309,6 +254,20 @@ const shifts: [number, number, number][] = [
   [-3, -6, -4],
   [5, 12, -3],
   [7, 2, 4],
+  [-6, 3, 5],
+  [8, -4, 2],
+  [-7, 6, -2],
+  [9, 12, 1],
+  [6, -2, -5],
+  [-8, 4, 3],
+  [4, 2, -6],
+  [-5, -3, 8],
+  [3, -12, -7],
+  [-9, -6, 6],
+  [2, 6, 9],
+  [-4, -4, -1],
+  [10, 3, -8],
+  [-6, -2, 7],
 ];
 const shifted = (f: string, [A, C, D]: [number, number, number]) => {
   const branch = `${f}(x ${C > 0 ? "−" : "+"} ${angle(Math.abs(C), 12)})`;
@@ -327,105 +286,35 @@ const inverseRule = (f: string, [A, C, D]: [number, number, number]) => {
   const rule = (d: number, out: number) => `y = arc${f}(${inner(d)}) ${out > 0 ? "+" : "−"} ${c}`;
   return choice("Rule of the inverse function", rule(D, C), rule(D, -C), rule(-D, C), rule(-D, -C));
 };
-/** [function, given input, input on the chosen branch, output], inputs in twelfths of π. */
-const repeats: [Wave, number, number, string][] = [
-  ["sin", 10, 2, "1/2"],
-  ["cos", 14, 10, "−√3/2"],
-  ["sin", 16, -4, "−√3/2"],
-  ["cos", 21, 3, "√2/2"],
-  ["sin", 9, 3, "√2/2"],
-  ["cos", 16, 8, "−1/2"],
-  ["sin", 14, -2, "−1/2"],
-  ["cos", -2, 2, "√3/2"],
-  ["sin", 8, 4, "√3/2"],
-  ["cos", 20, 4, "1/2"],
-  ["sin", 15, -3, "−√2/2"],
-  ["cos", 15, 9, "−√2/2"],
-  ["sin", 22, -2, "−1/2"],
-  ["cos", 22, 2, "√3/2"],
-  ["sin", 21, -3, "−√2/2"],
-];
 const bounded = (f: Wave, i: number) => {
   const s = at(shifts, i);
   const [A, C, D] = s;
   const start = f === "sin" ? C - 6 : C;
+  // The standard inputs for the values 0, 1 and 1/2, in twelfths of π.
+  const [input, output] = [
+    [D + A, f === "sin" ? 6 : 0],
+    [D + A / 2, f === "sin" ? 2 : 4],
+    [D, f === "sin" ? 0 : 6],
+  ][i % 3];
   return q(
-    `Let f(x) = ${shifted(f, s)}. Use the standard one-to-one branch of ${f === "sin" ? "sine" : "cosine"} for the expression in parentheses. Find the restricted domain of f. Then find the inverse function and its domain. ${PI_NOTE}`,
+    `Let f(x) = ${shifted(f, s)}. Use the standard one-to-one branch of ${f === "sin" ? "sine" : "cosine"} for the expression in parentheses. Find the restricted domain of f. Then find the inverse function, its domain and one of its outputs. ${PI_NOTE}`,
     [
       ["Restricted domain of f: smallest x (multiple of π)", start / 12],
       ["Restricted domain of f: largest x (multiple of π)", (start + 12) / 12],
       ["Domain of the inverse: smallest x", D - Math.abs(A)],
       ["Domain of the inverse: largest x", D + Math.abs(A)],
       inverseRule(f, s),
+      [`Output of the inverse at x = ${num(input)} (multiple of π)`, (C + output) / 12],
     ],
     `Write the interval of the standard branch for the expression in parentheses. Solve it for x. For the rule, exchange x and y and undo each operation.`,
-  );
-};
-
-/** The input on the standard branch goes to the point on the inverse graph. */
-const branchPoint = (f: string, given: number, inside: number, out: string, ends: number[]) => {
-  const [a, b] = [angle(given, 12), angle(inside, 12)];
-  return q(
-    `The graph of y = ${f} x contains the point (${a}, ${out}). The input ${a} is not on the standard branch that we use for arc${f}. Find the ends of the standard branch. Find the input on this branch that has the same output. Then choose the point on the inverse graph. ${PI_NOTE}`,
-    [
-      ["Left end of the standard branch (multiple of π)", ends[0]],
-      ["Right end of the standard branch (multiple of π)", ends[1]],
-      [`Input on the branch with output ${out} (multiple of π)`, inside / 12],
-      choice(
-        `Point on the graph of y = arc${f} x`,
-        `(${out}, ${b})`,
-        `(${b}, ${out})`,
-        `(${out}, ${a})`,
-        `(${a}, ${out})`,
-      ),
-    ],
-    "The standard branch must contain each output only once. The inverse graph exchanges the two coordinates.",
   );
 };
 
 const restrictedInverse = rotate(
   (i) => bounded("sin", i),
   (i) => bounded("cos", i + 10),
-  (i) => {
-    const [f, given, inside, out] = at(repeats, i);
-    return branchPoint(f, given, inside, out, f === "cos" ? [0, 1] : [-0.5, 0.5]);
-  },
-  (i) => {
-    const s = at(shifts, i + 5);
-    const [A, C, D] = s;
-    const f = at(WAVES, i);
-    // The standard inputs for the values 0, 1 and 1/2, in twelfths of π.
-    const [zero, one, half] = f === "sin" ? [0, 6, 2] : [6, 0, 4];
-    return q(
-      `Let f(x) = ${shifted(f, s)}. Use the standard one-to-one branch of ${f === "sin" ? "sine" : "cosine"} for the expression in parentheses. Find the inverse function. Then find three points of its graph. ${PI_NOTE}`,
-      [
-        inverseRule(f, s),
-        [`Output of the inverse at x = ${num(D)} (multiple of π)`, (C + zero) / 12],
-        [`Output of the inverse at x = ${num(D + A)} (multiple of π)`, (C + one) / 12],
-        [`Output of the inverse at x = ${num(D + A / 2)} (multiple of π)`, (C + half) / 12],
-      ],
-      "Exchange x and y and undo each operation. Then put each input into the inverse rule. The output must be in the restricted domain of f.",
-    );
-  },
 );
 
-/** [input on the standard branch, full periods to the other input, output] */
-const tangentRepeats = later(() =>
-  mixed(
-    pairs(
-      [
-        [-4, "−√3"],
-        [-3, "−1"],
-        [-2, "−√3/3"],
-        [2, "√3/3"],
-        [3, "1"],
-        [4, "√3"],
-      ] as [number, string][],
-      [1, -1, 2, -2],
-    ),
-    7,
-  ),
-);
 /** [A, factor of x as text, factor] for y = A tan(kx). */
 const stretches: [number, string, number][] = [
   [2, "5x", 5],
@@ -443,6 +332,11 @@ const stretches: [number, string, number][] = [
   [9, "3x", 3],
   [-8, "x/2", 1 / 2],
   [8, "2x", 2],
+  [-9, "4x", 4],
+  [10, "x/3", 1 / 3],
+  [-10, "5x", 5],
+  [12, "x/4", 1 / 4],
+  [5, "x/2", 1 / 2],
 ];
 
 const tangentInverse = rotate(
@@ -466,7 +360,7 @@ const tangentInverse = rotate(
     const [A, C, D] = s;
     const [low, high] = [D - Math.abs(A), D + Math.abs(A)].map(num);
     return q(
-      `Let f(x) = ${shifted("tan", s)}. Use the standard one-to-one branch of tangent for the expression in parentheses. Its ends are not in the domain. Find the restricted domain of f. Then find the inverse function and its domain. ${PI_NOTE}`,
+      `Let f(x) = ${shifted("tan", s)}. Use the standard one-to-one branch of tangent for the expression in parentheses. Its ends are not in the domain. Find the restricted domain of f. Then find the inverse function, its domain and one of its outputs. ${PI_NOTE}`,
       [
         ["Restricted domain of f: left end (multiple of π)", (C - 6) / 12],
         ["Restricted domain of f: right end (multiple of π)", (C + 6) / 12],
@@ -478,13 +372,10 @@ const tangentInverse = rotate(
           `All real numbers except ${num(D)}`,
         ),
         inverseRule("tan", s),
+        [`Output of the inverse at x = ${num(D + A)} (multiple of π)`, (C + 3) / 12],
       ],
       "Write the interval of the standard branch for the expression in parentheses. Solve it for x. The domain of the inverse is the range of the branch.",
     );
-  },
-  (i) => {
-    const [[inside, out], turns] = at(tangentRepeats(), i);
-    return branchPoint("tan", inside + 12 * turns, inside, out, [-0.5, 0.5]);
   },
   (i) => {
     const [A, inner, k] = at(stretches, i);
@@ -513,21 +404,6 @@ const tangentInverse = rotate(
 
 // ---------- 970: identities ----------
 
-const SQUARES: [number, number][] = [
-  [5, 2],
-  [3, 8],
-  [7, 4],
-  [2, 9],
-  [6, -1],
-  [-3, 4],
-  [9, 5],
-  [1, 6],
-  [-2, 5],
-  [8, 3],
-  [4, -3],
-  [10, 7],
-  [-4, 1],
-];
 const MULTIPLES: [number, number][] = [
   [5, 2],
   [4, 1],
@@ -542,24 +418,25 @@ const MULTIPLES: [number, number][] = [
   [9, 2],
 ];
 const givenPairs = mixed(circlePoints, 13);
-const RESTRICTIONS = [
-  "cos θ ≠ 0",
-  "sin θ ≠ 0",
-  "Both sin θ ≠ 0 and cos θ ≠ 0",
-  "There is no restriction",
-];
-const FUNCTIONS = ["sin²x", "cos²x", "tan²x", "cot²x", "sec²x", "csc²x"];
-const EXACT = ["(√6 + √2)/4", "(√6 − √2)/4", "(√2 − √6)/4", "−(√6 + √2)/4"];
-const exactAngles = mixed(pairs([75, 15, 105, 165, 195, 255, 285, 345], WAVES), 3);
-const exactValue = (f: Wave, degrees: number) => {
-  const v = Math[f]((degrees * Math.PI) / 180);
-  const [r6, r2] = [Math.sqrt(6), Math.sqrt(2)];
-  return EXACT[[r6 + r2, r6 - r2, r2 - r6, -r6 - r2].findIndex((x) => Math.abs(x / 4 - v) < 1e-9)];
-};
+/** Angles in quadrants II and III. Skill 737 has the angles in quadrants I and IV. */
+const pointsForDouble = mixed(
+  pairs(
+    [1, -1],
+    [
+      ...TRIPLES,
+      [20, 21, 29],
+      [21, 20, 29],
+      [40, 9, 41],
+      [9, 40, 41],
+      [12, 35, 37],
+      [35, 12, 37],
+      [28, 45, 53],
+    ],
+  ).map(([sign, [x, y, h]]) => ({ x: -x, y: sign * y, h })),
+  7,
+);
 
-const pointsForDouble = mixed(circlePoints, 11);
-
-/** Only the sum, difference and double-angle identities. */
+/** Only the sum and difference identities. */
 const identities = rotate(
   (i) => {
     const [m, n] = at(MULTIPLES, i);
@@ -569,9 +446,14 @@ const identities = rotate(
       ? [`${wave("sin", m)} ${wave("cos", n)}`, `${wave("cos", m)} ${wave("sin", n)}`]
       : [`${wave("cos", m)} ${wave("cos", n)}`, `${wave("sin", m)} ${wave("sin", n)}`];
     const sign = plus === isSin ? "+" : "−";
-    const [degrees, f] = at(exactAngles, i);
+    // The angles of part 2, in degrees. The identity of part 2 is not the identity of part 1.
+    const [a, b] = [35 + ((i * 17) % 40), 8 + ((i * 11) % 23)];
+    const both = [`cos ${a}° cos ${b}°`, `sin ${a}° sin ${b}°`, `sin ${a}° cos ${b}°`];
+    const text = isSin
+      ? `${both[0]} ${plus ? "+" : "−"} ${both[1]}`
+      : `${both[2]} ${plus ? "+" : "−"} cos ${a}° sin ${b}°`;
     return q(
-      `Part 1: Write ${first} ${sign} ${second} as one function of kx, with k > 0. Part 2: Use a sum or difference identity to find the exact value of ${f} ${degrees}°.`,
+      `Part 1: Write ${first} ${sign} ${second} as one function of kx, with k > 0. Part 2: Write ${text} as sin N° or cos N°. N must be the sum or the difference of the two given angles, with N > 0.`,
       [
         [
           "Part 1: the function",
@@ -579,9 +461,10 @@ const identities = rotate(
           ["sin(kx)", "cos(kx)", "−sin(kx)", "−cos(kx)"],
         ],
         ["Part 1: k", plus ? m + n : m - n],
-        [`Part 2: ${f} ${degrees}°`, exactValue(f, degrees), EXACT],
+        ["Part 2: the function", isSin ? "cos" : "sin", ["sin", "cos"]],
+        ["Part 2: N", plus === isSin ? a - b : a + b],
       ],
-      "In part 1, compare the products with the sum and difference identities. In part 2, write the angle as a sum or difference of special angles.",
+      "Compare the products with the sum and difference identities for sine and cosine. Check the sign between the two products.",
     );
   },
   (i) => {
@@ -600,6 +483,10 @@ const identities = rotate(
       `Write the ${plus ? "sum" : "difference"} identity for sine and for cosine. Then put the four given values into each identity.`,
     );
   },
+);
+
+/** Only the double-angle identities. */
+const doubleAngles = rotate(
   (i) => {
     const a = 2 + ((i * 5) % 8);
     const d = [3, -1, 0, 5, -4, 2, -2][i % 7];
@@ -635,82 +522,56 @@ const identities = rotate(
   },
 );
 
-/** Only the Pythagorean identity and its forms with tangent, cotangent, secant and cosecant. */
-const pythagoreanRewrites = rotate(
-  (i) => {
-    const [a, b] = at(SQUARES, i);
-    const toCos = i % 2 === 0;
-    return q(
-      `Write ${sum([a, "sin²θ"], [b, "cos²θ"])} as A + B ${toCos ? "cos²θ" : "sin²θ"}.`,
-      [
-        ["A", toCos ? a : b],
-        ["B", toCos ? b - a : a - b],
-      ],
-      `Use the Pythagorean identity to replace ${toCos ? "sin²θ" : "cos²θ"}. Then multiply and combine the equal terms.`,
-    );
-  },
-  (i) => {
-    const k = 2 + ((i * 3) % 7);
-    const m = 2 + (i % 3);
-    const c = k * m;
-    const [text, f] = [
-      [`(${c} − ${c} cos²x)/(${m} cos²x)`, "tan²x"],
-      [`(${c} csc²x − ${c})/(${m} cos²x)`, "csc²x"],
-      [`${c} tan²x/(${m} + ${m} tan²x)`, "sin²x"],
-      [`(${c} − ${c} sin²x)/(${m} sin²x)`, "cot²x"],
-      [`(${c} sec²x − ${c})/(${m} sin²x)`, "sec²x"],
-      [`sin²x (${c} csc²x − ${c})/${m}`, "cos²x"],
-    ][i % 6];
-    return q(
-      `Write ${text} as N times the square of one function. Keep the original domain when you simplify.`,
-      [
-        ["N", k],
-        ["The square", f, FUNCTIONS],
-      ],
-      "Take out the common factor. Use a Pythagorean identity to get one term. Then write it with sine and cosine.",
-    );
-  },
-  (i) => {
-    const k = 2 + ((i * 4) % 9);
-    const m = [1, -3, 4, 2, -1, 5, -2][i % 7];
-    const [terms, value, limit] = [
-      [sum([k, "sec²θ"], [-k, "tan²θ"], [m, ""]), k + m, 0],
-      [`${k}(sin θ − cos θ)² + ${k}(sin θ + cos θ)²`, 2 * k, 3],
-      [sum([k, "cot²θ"], [-k, "csc²θ"], [m, ""]), m - k, 1],
-      [`${k} tan²θ csc²θ − ${k} tan²θ`, k, 2],
-    ][i % 4] as [string, number, number];
-    return q(
-      `The expression ${terms} is equal to one number on its domain. Find the number and the restriction on θ.`,
-      [
-        ["The number", value],
-        ["The restriction", RESTRICTIONS[limit], RESTRICTIONS],
-      ],
-      "Use a Pythagorean identity. Then check each function of the original expression for a zero denominator.",
-    );
-  },
-  (i) => {
-    const k = 2 + ((i * 3) % 8);
-    const m = 1 + (i % 4);
-    const pair = (one: string, two: string, sign: string) =>
-      `${k}/(${one} − ${two}) ${sign} ${k}/(${one} + ${two})`;
-    const [text, n, f] = [
-      [pair("1", "sin x", "+"), 2 * k, "sec²x"],
-      [`(${k} − ${k} sin x)(${m} + ${m === 1 ? "" : `${m} `}sin x)`, k * m, "cos²x"],
-      [pair("sec x", "1", "−"), 2 * k, "cot²x"],
-      [pair("1", "cos x", "+"), 2 * k, "csc²x"],
-      [`(${k} + ${k} cos x)(${m} − ${m === 1 ? "" : `${m} `}cos x)`, k * m, "sin²x"],
-      [pair("csc x", "1", "−"), 2 * k, "tan²x"],
-    ][i % 6] as [string, number, string];
-    return q(
-      `Write ${text} as N times the square of one function. Keep the original domain when you simplify.`,
-      [
-        ["N", n],
-        ["The square", f, FUNCTIONS],
-      ],
-      "Two factors such as 1 − u and 1 + u give the product 1 − u². Use this product as the common denominator, or multiply the factors. Then use a Pythagorean identity.",
-    );
-  },
-);
+/** Denominators 1 − f and 1 + f, or f − 1 and f + 1. The common denominator is one square. */
+const RESULTS = [
+  "sec²x",
+  "csc²x",
+  "tan²x",
+  "cot²x",
+  "sec x tan x",
+  "csc x cot x",
+  "sec x",
+  "csc x",
+  "tan x",
+  "cot x",
+];
+const SQUARES = ["sin²x", "cos²x", "tan²x", "cot²x"];
+// The function f, the numerator without its number, the sign, the common denominator and the result.
+const FRACTIONS: [string, string, "+" | "−", string, string][] = [
+  ["sin x", "", "+", "cos²x", "sec²x"],
+  ["cos x", "", "−", "sin²x", "csc x cot x"],
+  ["sin x", "cos x", "+", "cos²x", "sec x"],
+  ["cos x", "sin x", "−", "sin²x", "cot x"],
+  ["sin x", "sin x", "−", "cos²x", "tan²x"],
+  ["cos x", "cos x", "+", "sin²x", "csc x cot x"],
+  ["sec x", "", "−", "tan²x", "cot²x"],
+  ["csc x", "", "+", "cot²x", "sec x tan x"],
+  ["cos x", "", "+", "sin²x", "csc²x"],
+  ["sin x", "", "−", "cos²x", "sec x tan x"],
+  ["cos x", "sin x", "+", "sin²x", "csc x"],
+  ["sin x", "cos x", "−", "cos²x", "tan x"],
+  ["cos x", "cos x", "−", "sin²x", "cot²x"],
+  ["sin x", "sin x", "+", "cos²x", "sec x tan x"],
+  ["csc x", "", "−", "cot²x", "tan²x"],
+  ["sec x", "", "+", "tan²x", "csc x cot x"],
+];
+/** The sum or the difference of two trigonometric fractions. */
+const fractionSums = (i: number): Question => {
+  const [f, name, sign, square, result] = at(FRACTIONS, i);
+  const k = [3, 5, 2, 7, 4, 6, 9][(i + Math.floor(i / 16)) % 7];
+  const top = name ? `${k} ${name}` : `${k}`;
+  const [first, second] =
+    f === "sin x" || f === "cos x" ? [`1 − ${f}`, `1 + ${f}`] : [`${f} − 1`, `${f} + 1`];
+  return q(
+    `Write ${top}/(${first}) ${sign} ${top}/(${second}) as one fraction. Use a Pythagorean identity to write the common denominator as one square. Then write the result as N times one of the expressions in the list. Keep the original domain when you simplify.`,
+    [
+      ["Common denominator", square, SQUARES],
+      ["N", 2 * k],
+      ["The expression", result, RESULTS],
+    ],
+    "Multiply the two denominators to get the common denominator. Add or subtract the numerators. Then use the reciprocal and quotient identities.",
+  );
+};
 
 // ---------- 971: equations with identities ----------
 
@@ -725,135 +586,88 @@ const solutionFields = (xs: number[]) =>
     `Solution ${i + 1}${i === 0 ? ", the least one" : i === xs.length - 1 ? ", the greatest one" : ""} (multiple of π)`,
     t / 12,
   ]);
-const rootPairs: [number, number][] = [
-  [-1, 0.5],
-  [0, 0.5],
-  [-0.5, 2],
-  [-0.5, 1],
-  [-1, -0.5],
-  [0.5, 2],
-  [0, 1],
-  [-2, 0.5],
-  [0.5, 1],
-  [-0.5, 0],
-  [-2, -0.5],
-  [-1, 0],
-  [0, 2],
-  [-2, 1],
-];
-const quadraticEquation = (f: Wave, i: number, text: (p: number, r: number) => string) => {
-  const [r1, r2] = at(rootPairs, i);
-  const xs = [...solutions(f, r1), ...solutions(f, r2)].sort((a, b) => a - b);
-  return q(
-    `Solve ${text(r1 + r2, r1 * r2)} for 0 ≤ x < 2π. First use an identity to write a quadratic equation in u = ${f} x. Find the roots u. If ${f} x cannot be equal to a root, reject that root. ${ORDERED} ${PI_NOTE}`,
-    [
-      ["Smaller root u of the quadratic", r1],
-      ["Larger root u of the quadratic", r2],
-      ...solutionFields(xs),
-    ],
-    `Replace the part that does not contain ${f} x. Move all terms to one side and factor. Then find every angle for each possible value of ${f} x.`,
+/** The factors 2u + r and pu + s of a quadratic in u = sin x or u = cos x. */
+type Factors = [f: Wave, r: number, p: number, s: number];
+/** The second factor pu ± s gives no angle, because s > p. The order is mixed. */
+const oneFactor = (...factors: [p: number, s: number][]) =>
+  mixed(
+    factors.flatMap(([p, size]) =>
+      [1, -1].flatMap((r) => [size, -size].flatMap((s) => WAVES.map((f): Factors => [f, r, p, s]))),
+    ),
+    7,
   );
-};
-const productRoots: [string, number][] = [
-  ["√2", Math.SQRT1_2],
-  ["−", -0.5],
-  ["", 0.5],
-  ["−√3", -Math.sqrt(3) / 2],
-  ["√3", Math.sqrt(3) / 2],
-  ["−√2", -Math.SQRT1_2],
-  ["2", 1],
-  ["−2", -1],
+const TURNS: [from: number, text: string][] = [
+  [0, "0 ≤ x < 2π"],
+  [-12, "−π ≤ x < π"],
+  [-24, "−2π ≤ x < 0"],
+  [-6, "−π/2 ≤ x < 3π/2"],
+  [12, "π ≤ x < 3π"],
+  [24, "2π ≤ x < 4π"],
 ];
-const products = mixed(pairs(productRoots, WAVES), 7);
-/** [equation, restriction, function of the simplified equation, its values] */
-const S = "sin x ≠ 0";
-const C = "cos x ≠ 0";
-const SC = "Both sin x ≠ 0 and cos x ≠ 0";
-const quotients: [string, string, Wave, number[]][] = [
-  ["(cos(2x) − cos x)/sin x = 0", S, "cos", [-0.5, 1]],
-  ["tan x csc x = 2", SC, "cos", [0.5]],
-  ["(cos(2x) − sin x)/cos x = 0", C, "sin", [0.5, -1]],
-  ["sin(2x)/sin x = −√3", S, "cos", [-Math.sqrt(3) / 2]],
-  ["tan x csc x = 1", SC, "cos", [1]],
-  ["sin(2x)/cos x = √2", C, "sin", [Math.SQRT1_2]],
-  ["(1 − cos²x)/sin x = 1/2", S, "sin", [0.5]],
-  ["cot x sec x = −2", SC, "sin", [-0.5]],
-  ["(cos(2x) + sin x)/cos x = 0", C, "sin", [-0.5, 1]],
-  ["(cos(2x) + cos x)/sin x = 0", S, "cos", [0.5, -1]],
-  ["cot x sec x = −1", SC, "sin", [-1]],
-  ["(1 − sin²x)/cos x = −1/2", C, "cos", [-0.5]],
-  ["sin(2x)/sin x = 1", S, "cos", [0.5]],
-  ["tan x csc x = −√2", SC, "cos", [-Math.SQRT1_2]],
-  ["sin(2x)/cos x = −1", C, "sin", [-0.5]],
-];
-
-const identityEquations = rotate(
-  (i) =>
-    quadraticEquation(
-      "sin",
-      i,
-      (s, p) =>
-        // cos(2x) = 1 − 2u²
-        `${sum([1, "cos(2x)"], [2 * s, "sin x"], [-1 - 2 * p, ""])} = 0`,
-    ),
-  (i) => {
-    const [[factor, value], g] = at(products, i);
-    const other = g === "sin" ? "cos" : "sin";
-    const kept = solutions(other, value);
-    const zeros = solutions(g, 0);
-    const xs = [...new Set([...kept, ...zeros])].sort((a, b) => a - b);
-    const right = `${factor}${factor && factor !== "−" ? " " : ""}${g} x`;
+type Term = [coefficient: number, name: string];
+/**
+ * Both factors of every third equation give angles. The other equations have one factor that gives no angle.
+ * The skills with quadratic equations in sine or cosine do not have a common final equation.
+ */
+const quadraticForms =
+  (
+    both: Factors,
+    one: Factors[],
+    write: (f: Wave, a: number, b: number, c: number) => [Term, Term, Term],
+  ) =>
+  (seed: number): Question => {
+    const i = seed % 60;
+    const t = Math.floor(i / 3);
+    const n = i % 3 === 0 ? t : i - t - 1;
+    const [f, r, p, s] = i % 3 === 0 ? both : at(one, n);
+    const style = i % 3 === 0 ? Math.floor(t / 6) : n % 3;
+    const [from, interval] = at(TURNS, i % 3 === 0 ? t : n + Math.floor(n / 16));
+    const terms = write(f, 2 * p, 2 * s + r * p, r * s);
+    // Two arrangements for each multiple k.
+    const k = 1 + Math.floor(style / 2);
+    const [first, second, last] = terms.map(([c, name]): Term => [k * c, name]);
+    const back = ([c, name]: Term): Term => [-c, name];
+    const equation =
+      style % 2 === 0
+        ? `${sum(first, second, last)} = 0`
+        : `${sum(first)} = ${sum(back(second), back(last))}`;
+    const roots = [-r / 2, -s / p].sort((a, b) => a - b);
+    const xs = roots
+      .flatMap((value) => solutions(f, value))
+      .map((x) => from + ((x - from + 48) % 24))
+      .sort((a, b) => a - b);
     return q(
-      `Solve sin(2x) = ${right} for 0 ≤ x < 2π. ${ORDERED} A student divides both sides by ${g} x and solves the new equation. Find how many solutions the student loses. ${PI_NOTE}`,
+      `Solve ${equation} for ${interval}. First use an identity to write a quadratic equation in u = ${f} x. Find the roots u. If ${f} x cannot be equal to a root, reject that root. ${ORDERED} ${PI_NOTE}`,
       [
+        ["Smaller root u of the quadratic", roots[0]],
+        ["Larger root u of the quadratic", roots[1]],
         ...solutionFields(xs),
-        ["Number of solutions that the student loses", xs.length - kept.length],
       ],
-      "Use the double-angle identity for sine. Move all terms to one side and take out the common factor. Set each factor equal to 0.",
+      `Replace the part that does not contain ${f} x. Move all terms to one side and factor. Then find every angle for each possible value of ${f} x.`,
     );
-  },
-  (i) =>
-    quadraticEquation(
-      "cos",
-      i + 4,
-      (s, p) =>
-        // cos(2x) = 2u² − 1
-        `cos(2x) = ${sum([2 * s, "cos x"], [-1 - 2 * p, ""]) || "0"}`,
-    ),
-  (i) => {
-    const [equation, limit, f, values] = at(quotients, i);
-    const blocked = (t: number) => (limit !== C && t % 12 === 0) || (limit !== S && t % 12 === 6);
-    const found = values.flatMap((v) => solutions(f, v));
-    const xs = found.filter((t) => !blocked(t)).sort((a, b) => a - b);
-    const restriction: Field = [
-      "Restriction from the original equation",
-      limit,
-      [S, C, SC, "There is no restriction"],
+  };
+/** Only the double-angle identities. cos(2x) is 2u² − 1 or 1 − 2u². */
+const identityEquations = quadraticForms(
+  ["sin", 1, 1, -1],
+  oneFactor([1, 8], [2, 5]),
+  (f, a, b, c) => {
+    const o = f === "sin" ? -1 : 1;
+    return [
+      [a / 2, "cos(2x)"],
+      [o * b, `${f} x`],
+      [o * (c + a / 2), ""],
     ];
-    return q(
-      `Solve ${equation} for 0 ≤ x < 2π. First state the restriction from the original equation. Then rewrite the equation with an identity. Check each angle in the original equation. ${xs.length ? `${ORDERED} ` : ""}${PI_NOTE}`,
-      xs.length
-        ? [restriction, ...solutionFields(xs)]
-        : [
-            restriction,
-            ["Angle that the simplified equation gives (multiple of π)", found[0] / 12],
-            [
-              "Solutions of the original equation",
-              "There is no solution",
-              ["Only this angle", "There is no solution", "This angle and one more angle"],
-            ],
-          ],
-      "Write each function with sine and cosine. Each original denominator must not be 0. Keep this restriction after you simplify.",
-    );
   },
-  (i) => {
-    const f = at(WAVES, i);
-    // 2(1 − u²) + 2su + c = 0 has the roots u.
-    return quadraticEquation(f, i + 9, (s, p) => {
-      const other = f === "sin" ? "cos²x" : "sin²x";
-      return `${sum([2, other], [2 * s, `${f} x`])} = ${num(2 + 2 * p)}`;
-    });
-  },
+);
+/** Only the Pythagorean identity. The square is the square of the other function. */
+const pythagoreanEquations = quadraticForms(
+  ["cos", -1, 1, -1],
+  oneFactor([1, 9], [2, 7]),
+  (f, a, b, c) => [
+    [a, f === "sin" ? "cos²x" : "sin²x"],
+    [-b, `${f} x`],
+    [-a - c, ""],
+  ],
 );
 
 // ---------- 972: polar graphs ----------
@@ -876,6 +690,12 @@ const roses: [number, Wave, number][] = [
   [6, "sin", 6],
   [-2, "cos", 6],
   [3, "sin", 7],
+  [10, "cos", 9],
+  [8, "sin", 8],
+  [-7, "cos", 2],
+  [5, "sin", 9],
+  [-9, "cos", 4],
+  [-6, "sin", 3],
 ];
 const AXIS_TIPS = [
   "Only on the positive x-axis",
@@ -906,6 +726,12 @@ const limacons: [number, number, Wave][] = [
   [4, 2, "sin"],
   [2, -6, "cos"],
   [6, 6, "cos"],
+  [1, 6, "cos"],
+  [9, -5, "sin"],
+  [8, 8, "sin"],
+  [7, -2, "cos"],
+  [3, -7, "sin"],
+  [9, 7, "cos"],
 ];
 const AXES = ["Positive x-axis", "Positive y-axis", "Negative x-axis", "Negative y-axis"];
 const PARTS = [
@@ -939,13 +765,11 @@ const tracesByPart = [2, 1, 0, 3].map((part) => traces.filter((t) => t.part === 
 const CURVES = [
   "Circle with its center at the pole",
   "Circle that passes through the pole",
-  "Spiral",
-  "Rose curve",
   "Limaçon with an inner loop",
   "Limaçon without an inner loop",
 ];
 
-const polarGraphs = rotate(
+const polarRoses = rotate(
   (i) => {
     const [a, f, n] = at(roses, i);
     const tips = f === "sin" ? 3 : n % 2 === 0 ? 2 : a > 0 ? 0 : 1;
@@ -963,6 +787,61 @@ const polarGraphs = rotate(
       "Check if the number that multiplies θ is odd or even. Then find r at θ = 0 and at θ = π. Remember the direction of a negative radius.",
     );
   },
+  (i) => {
+    const { a, f, n, start, length, tip, part } = at(at(tracesByPart, i), i);
+    return q(
+      `The full graph of ${polar(a, f, n)} is a rose. Draw only the part for ${angle(start, 2 * n)} ≤ θ ≤ ${angle(start + length, 2 * n)}. One petal tip in this part has a negative radius. Find where you plot this tip. ${PI_NOTE}`,
+      [
+        [`r at θ = ${angle(start, 2 * n)}`, a * quarter(f, start)],
+        [`r at θ = ${angle(start + length, 2 * n)}`, a * quarter(f, start + length)],
+        ["Angle θ in this part where r is most negative (multiple of π)", tip / (2 * n)],
+        [
+          "Direction φ from the pole to the plotted tip, 0 ≤ φ < 2π (multiple of π)",
+          OPPOSITE(tip / (2 * n)),
+        ],
+        ["Part of the rose that you draw", PARTS[part], PARTS],
+      ],
+      "Find the angles in this part where r is 0 and where the size of r is greatest. A negative radius points opposite to the angle θ.",
+    );
+  },
+  (i) => {
+    const [a, f, n] = at(
+      [
+        [5, "cos", 4],
+        [4, "sin", 3],
+        [7, "cos", 5],
+        [3, "sin", 2],
+        [6, "cos", 3],
+        [8, "sin", 6],
+        [2, "sin", 5],
+        [9, "cos", 2],
+        [10, "sin", 4],
+        [3, "cos", 7],
+        [5, "sin", 7],
+        [4, "cos", 6],
+        [6, "sin", 8],
+        [2, "cos", 9],
+        [7, "sin", 2],
+        [8, "cos", 4],
+        [5, "sin", 9],
+        [11, "cos", 3],
+        [12, "sin", 3],
+        [3, "cos", 8],
+      ] as [number, Wave, number][],
+      i,
+    );
+    return q(
+      `A rose has ${n % 2 ? n : 2 * n} petals. Each petal has length ${a}. ${f === "cos" ? `One petal tip is at the rectangular point (${a}, 0).` : "The graph has no petal tip on the x-axis."} Write the equation as r = a sin(nθ) or r = a cos(nθ). Use a > 0 and a positive integer n.`,
+      [
+        ["a", a],
+        ["n", n],
+        ["Function in the equation", f, ["sin", "cos", "tan"]],
+      ],
+      "Use the number of petals to find n. Check if this number is odd or even. Then test θ = 0 in each equation.",
+    );
+  },
+);
+const polarLimacons = rotate(
   (i) => {
     const [a, b, f] = at(limacons, i);
     // The angle where the second term is most negative.
@@ -984,83 +863,36 @@ const polarGraphs = rotate(
     );
   },
   (i) => {
-    const { a, f, n, start, length, tip, part } = at(at(tracesByPart, i), i);
-    return q(
-      `The full graph of ${polar(a, f, n)} is a rose. Draw only the part for ${angle(start, 2 * n)} ≤ θ ≤ ${angle(start + length, 2 * n)}. One petal tip in this part has a negative radius. Find where you plot this tip. ${PI_NOTE}`,
-      [
-        [`r at θ = ${angle(start, 2 * n)}`, a * quarter(f, start)],
-        [`r at θ = ${angle(start + length, 2 * n)}`, a * quarter(f, start + length)],
-        ["Angle θ in this part where r is most negative (multiple of π)", tip / (2 * n)],
-        [
-          "Direction φ from the pole to the plotted tip, 0 ≤ φ < 2π (multiple of π)",
-          OPPOSITE(tip / (2 * n)),
-        ],
-        ["Part of the rose that you draw", PARTS[part], PARTS],
-      ],
-      "Find the angles in this part where r is 0 and where the size of r is greatest. A negative radius points opposite to the angle θ.",
-    );
-  },
-  (i) => {
-    const kind = i % 6;
-    const turn = Math.floor(i / 6);
+    const kind = [0, 1, 4, 5][i % 4];
+    const turn = Math.floor(i / 4);
     const k = 3 + ((i * 2) % 5);
     const f = at(WAVES, i + turn);
-    // The circle and the rose get an angle where the point is not at the pole.
+    // The circle through the pole gets an angle where the point is not at the pole.
     const h =
-      kind === 2
-        ? 1 + ((turn * 2 + i) % 4)
-        : kind === 1 || kind === 3
-          ? 2 * ((turn + (kind === 3 ? 1 : 0)) % 2) + (f === "sin" ? 1 : 0)
-          : ((i * 3 + turn) % 4) + (kind === 0 ? 1 : 0);
+      kind === 1
+        ? 2 * (turn % 2) + (f === "sin" ? 1 : 0)
+        : ((i * 3 + turn) % 4) + (kind === 0 ? 1 : 0);
     const v = quarter(f, h);
     const [rule, r] = (
       [
         [`r = ${turn % 2 ? num(-k) : k}`, turn % 2 ? -k : k],
         [polar(k, f, 1), k * v],
-        [`r = ${times(1 + (k % 3) + turn, "θ")}, θ ≥ 0`, ((1 + (k % 3) + turn) * h) / 2],
-        [polar(k, f, 3), k * quarter(f, 3 * h)],
         [`r = ${sum([k, ""], [k + 2, `${f} θ`])}`, k + (k + 2) * v],
         [`r = ${sum([k + 4, ""], [-k, `${f} θ`])}`, k + 4 - k * v],
       ] as [string, number][]
-    )[kind];
-    const unit = kind === 2 ? " (multiple of π)" : "";
+    )[i % 4];
     const clean = (x: number) => (x === 0 ? 0 : x);
     return q(
-      `A polar graph has the equation ${rule}. Name the type of curve. Then find the rectangular coordinates of its point at θ = ${angle(h, 2)}.${kind === 2 ? " Give each coordinate as a multiple of π. For example, enter 3/2 for 3π/2." : ""}`,
+      `A polar graph has the equation ${rule}. Name the type of curve. Then find the rectangular coordinates of its point at θ = ${angle(h, 2)}.`,
       [
-        ["Type of curve", CURVES[kind], CURVES],
-        [`x-coordinate at θ = ${angle(h, 2)}${unit}`, clean(r * quarter("cos", h))],
-        [`y-coordinate at θ = ${angle(h, 2)}${unit}`, clean(r * quarter("sin", h))],
+        ["Type of curve", CURVES[i % 4], CURVES],
+        [`x-coordinate at θ = ${angle(h, 2)}`, clean(r * quarter("cos", h))],
+        [`y-coordinate at θ = ${angle(h, 2)}`, clean(r * quarter("sin", h))],
       ],
       "Find how r changes when θ increases. For the point, find r first. Then go in the direction of θ, or in the opposite direction if r is negative.",
     );
   },
   (i) => {
-    const j = Math.floor(i / 2);
-    if (i % 2 === 0) {
-      const [a, f, n] = at(
-        [
-          [5, "cos", 4],
-          [4, "sin", 3],
-          [7, "cos", 5],
-          [3, "sin", 2],
-          [6, "cos", 3],
-          [8, "sin", 6],
-          [2, "sin", 5],
-          [9, "cos", 2],
-        ] as [number, Wave, number][],
-        j,
-      );
-      return q(
-        `A rose has ${n % 2 ? n : 2 * n} petals. Each petal has length ${a}. ${f === "cos" ? `One petal tip is at the rectangular point (${a}, 0).` : "The graph has no petal tip on the x-axis."} Write the equation as r = a sin(nθ) or r = a cos(nθ). Use a > 0 and a positive integer n.`,
-        [
-          ["a", a],
-          ["n", n],
-          ["Function in the equation", f, ["sin", "cos", "tan"]],
-        ],
-        "Use the number of petals to find n. Check if this number is odd or even. Then test θ = 0 in each equation.",
-      );
-    }
     const [a, b, f] = at(
       [
         [4, 3, "cos"],
@@ -1071,8 +903,20 @@ const polarGraphs = rotate(
         [5, 4, "sin"],
         [8, -8, "cos"],
         [9, 2, "sin"],
+        [1, 4, "cos"],
+        [5, -2, "sin"],
+        [7, 7, "cos"],
+        [3, 5, "sin"],
+        [10, -6, "cos"],
+        [4, -4, "sin"],
+        [6, -9, "cos"],
+        [8, 5, "sin"],
+        [10, 3, "cos"],
+        [2, 7, "sin"],
+        [9, -9, "cos"],
+        [6, -4, "sin"],
       ] as [number, number, Wave][],
-      j,
+      i,
     );
     const [point, first] =
       f === "cos"
@@ -1223,6 +1067,10 @@ const polarRates = rotate(
         [`Interval with the ${goal} average rate of change of r`, names[best], names],
         [`The ${goal} average rate of change of r`, rates[best]],
         [
+          `Estimate of r at θ = ${(ts[best] + ts[best + 1]) / 2}. Use the average rate on ${names[best]}`,
+          (rs[best] + rs[best + 1]) / 2,
+        ],
+        [
           `${DISTANCE}, ${names[other]}`,
           (Math.abs(rs[other + 1]) - Math.abs(rs[other])) / (ts[other + 1] - ts[other]),
         ],
@@ -1240,6 +1088,10 @@ const polarRates = rotate(
         ["Behavior of the distance from the pole", TRENDS[crosses ? 2 : d2 > d1 ? 0 : 1], TRENDS],
         ["Least distance from the pole", crosses ? 0 : Math.min(d1, d2)],
         ["Average rate of change of r", (r2 - r1) / (b - a)],
+        [
+          `Estimate of r at θ = ${a + 0.5}. Use this average rate`,
+          r1 + (0.5 * (r2 - r1)) / (b - a),
+        ],
         [DISTANCE, (d2 - d1) / (b - a)],
       ],
       "The distance from the pole is |r|. Check if r is 0 at an angle between the two ends.",
@@ -1263,13 +1115,22 @@ export const b03: SkillQuestions[] = [
     make: identities,
   },
   {
+    id: "math.us-hs.skill.use-double-angle-identities-to-rewrite-and-evaluate-expressions",
+    make: doubleAngles,
+  },
+  {
     id: "math.us-hs.skill.rewrite-trigonometric-expressions-with-the-pythagorean-identity",
-    make: pythagoreanRewrites,
+    make: fractionSums,
   },
   {
     id: "math.us-hs.skill.solve-trigonometric-equations-by-rewriting-with-identities",
     make: identityEquations,
   },
-  { id: "math.us-hs.skill.classify-and-graph-polar-functions", make: polarGraphs },
+  {
+    id: "math.us-hs.skill.solve-trigonometric-equations-with-the-pythagorean-identity",
+    make: pythagoreanEquations,
+  },
+  { id: "math.us-hs.skill.classify-and-graph-polar-functions", make: polarRoses },
+  { id: "math.us-hs.skill.graph-limacons-cardioids-and-polar-circles", make: polarLimacons },
   { id: "math.us-hs.skill.analyze-rates-of-change-in-polar-functions", make: polarRates },
 ];

@@ -24,7 +24,6 @@ const sum = (...terms: [coefficient: number, name: string][]) =>
 const point = (x: number, y: number) => `(${num(x)}, ${num(y)})`;
 const vector = (x: number, y: number) => `⟨${num(x)}, ${num(y)}⟩`;
 const shifted = (name: string, h: number) => sum([1, name], [-h, ""]);
-const over = (top: string, bottom: number) => (bottom === 1 ? top : `${top}/${bottom}`);
 const rad = (degrees: number) => (degrees * Math.PI) / 180;
 const deg = (radians: number) => (radians * 180) / Math.PI;
 /** The direction angle from 0° to 360°. */
@@ -105,10 +104,10 @@ const ELLIPSES: [number, number, number, number][] = [
   [9, 16, 4, 3],
 ];
 const CIRCLES: Pair[] = [
-  [1, 4],
-  [2, 3],
-  [1, 7],
-  [3, 2],
+  [2, 4],
+  [5, 3],
+  [3, 7],
+  [4, 2],
 ];
 /** [A, B, distance from the center to a vertex] */
 const HYPERBOLAS: [number, number, number][] = [
@@ -118,7 +117,7 @@ const HYPERBOLAS: [number, number, number][] = [
   [1, 9, 5],
   [4, 25, 3],
   [16, 1, 1],
-  [1, 1, 4],
+  [3, 2, 4],
   [4, 9, 5],
   [25, 1, 2],
   [1, 2, 6],
@@ -127,37 +126,13 @@ const HYPERBOLAS: [number, number, number][] = [
 ];
 const OPENINGS = ["Up", "Down", "Left", "Right"];
 const PARABOLA_FACTORS: Pair[] = [
-  [1, 4],
   [2, 1],
-  [1, 2],
   [3, 1],
-  [1, 8],
-  [1, 1],
+  [2, 3],
+  [4, 1],
+  [3, 2],
+  [5, 2],
 ];
-/** [A, B, C] of Ax² + By² = C. */
-const CENTRAL: [number, number, number][] = [
-  [9, 16, 144],
-  [-9, 1, 81],
-  [3, 3, 75],
-  [25, 4, 100],
-  [4, -25, 100],
-  [1, 1, 49],
-  [16, 9, 144],
-  [-4, 1, 64],
-  [2, 2, 72],
-  [4, 1, 36],
-  [9, -4, 36],
-  [5, 5, 45],
-];
-/** The points of a central conic on one axis, for the square of the coordinate on this axis. */
-const crossings = (square: number, horizontal: boolean): [string, ...string[]] => {
-  const size = Math.sqrt(Math.abs(square));
-  const pair = (n: number) =>
-    horizontal ? `${point(-n, 0)} and ${point(n, 0)}` : `${point(0, -n)} and ${point(0, n)}`;
-  const options = [pair(size), pair(size * size), "No points", "Only (0, 0)"];
-  const correct = square > 0 ? options[0] : options[2];
-  return [correct, ...options.filter((option) => option !== correct)];
-};
 const DEGENERATE: Pair[] = [
   [4, 9],
   [1, 4],
@@ -268,21 +243,37 @@ const classifyConics = rotate(
     );
   },
   (i) => {
-    const [A, B, C] = at(CENTRAL, i);
-    const type = A === B ? 0 : A * B > 0 ? 1 : 3;
-    const equation = A > 0 ? sum([A, "x²"], [B, "y²"]) : sum([B, "y²"], [A, "x²"]);
-    return q(
-      `Classify the graph of ${equation} = ${C}. Divide to get 1 on the right side. Then find the points where the graph meets the axes.`,
-      [
-        ["Type of the graph", TYPES[type], TYPES],
-        choice("Points on the x-axis", ...crossings(C / A, true)),
-        choice("Points on the y-axis", ...crossings(C / B, false)),
+    const center = at(CENTERS, 3 * i + 7);
+    const [h, k] = center;
+    if (i % 2 === 0) {
+      const [A, B, a, b] = at(ELLIPSES, i / 2 + 2);
+      return q(
+        `Complete the squares in ${general(A, B, center, A * a * a)}. Classify the graph. Then find its center, its greatest horizontal width and its greatest vertical height.`,
         [
-          "Distance from the origin to the nearest point of the graph",
-          Math.sqrt(Math.min(...[C / A, C / B].filter((v) => v > 0))),
+          ["Type of the graph", TYPES[1], TYPES],
+          ["x-coordinate of the center", h],
+          ["y-coordinate of the center", k],
+          ["Greatest horizontal width", 2 * a],
+          ["Greatest vertical height", 2 * b],
         ],
+        SQUARES_HINT,
+      );
+    }
+    const [A, B, p] = at(HYPERBOLAS, i + 6);
+    const sideways = i % 4 === 1;
+    const equation = sideways
+      ? general(A, -B, center, A * p * p)
+      : general(-B, A, center, A * p * p);
+    return q(
+      `Complete the squares in ${equation}. Classify the graph. Then find its center and the distance between its two vertices.`,
+      [
+        ["Type of the graph", TYPES[3], TYPES],
+        ["x-coordinate of the center", h],
+        ["y-coordinate of the center", k],
+        ["Distance between the two vertices", 2 * p],
+        yes("Do the two branches open to the left and to the right?", sideways),
       ],
-      "Compare the signs and the sizes of the two coefficients. Use y = 0 for the x-axis and x = 0 for the y-axis.",
+      SQUARES_HINT,
     );
   },
 );
@@ -318,37 +309,82 @@ const RADII: Pair[] = [
   [3, 8],
   [9, 1],
 ];
-const CIRCLE_STEPS: Pair[] = [
-  [3, 4],
-  [-2, 5],
-  [6, 1],
-  [-4, -3],
-  [2, -3],
-  [5, 2],
-  [-1, 4],
-  [7, -1],
-  [-3, 6],
-  [4, 2],
-  [-5, -4],
-];
-/** [center to vertex, step along the opening, step across it, other denominator] */
-const HYPERBOLA_DATA: [number, number, number, number][] = [
-  [3, 5, 4, 9],
-  [4, 5, 3, 16],
-  [3, 6, 3, 3],
-  [2, 4, 6, 12],
-  [1, 3, 4, 2],
-  [6, 10, 8, 36],
-  [5, 13, 12, 25],
-  [2, 6, 4, 2],
-  [4, 5, 6, 64],
-  [1, 2, 3, 3],
-  [6, 10, 4, 9],
-  [3, 6, 6, 12],
-];
-const PLACES = ["Inside the circle", "On the circle", "Outside the circle"];
+/** [half of the known axis, step along this axis, step across it, other denominator] */
+type AxisData = [number, number, number, number];
+const axisData = (curve: "ellipse" | "hyperbola") => {
+  const found: AxisData[] = [];
+  for (let a = 1; a <= 10; a++)
+    for (let along = 1; along <= 14; along++)
+      for (let across = 1; across <= 9; across++) {
+        const rest = (a * a - along * along) * (curve === "ellipse" ? 1 : -1);
+        const other = (across * across * a * a) / rest;
+        if (rest > 0 && other !== a * a && other <= 150 && Number.isInteger(other))
+          found.push([a, along, across, other]);
+      }
+  return found;
+};
+const ellipseData = later(() => axisData("ellipse"));
+const hyperbolaData = later(() => axisData("hyperbola"));
 
 const constructConics = rotate(
+  (i) => {
+    const [a, along, across, other] = at(ellipseData(), 17 * i + 3);
+    const [h, k] = at(CENTERS, i + 6);
+    const [dx, dy] = at(SIGNS, i);
+    return q(
+      `An ellipse has a horizontal axis and a vertical axis. Its horizontal axis has the endpoints ${point(h - a, k)} and ${point(h + a, k)}. It passes through ${point(h + dx * along, k + dy * across)}. Write its equation as (x − h)²/M + (y − k)²/N = 1.`,
+      [
+        ["h", h],
+        ["k", k],
+        ["M", a * a],
+        ["N", other],
+      ],
+      "The center is the midpoint of the axis. Half of the axis gives M. Substitute the given point to find the other number.",
+    );
+  },
+  (i) => {
+    const [a, along, across, other] = at(ellipseData(), 17 * i + 40);
+    const [h, k] = at(CENTERS, i + 2);
+    const [dx, dy] = at(SIGNS, i);
+    return q(
+      `An ellipse has a horizontal axis and a vertical axis. Its vertical axis has the endpoints ${point(h, k - a)} and ${point(h, k + a)}. It passes through ${point(h + dx * across, k + dy * along)}. Write its equation as (x − h)²/M + (y − k)²/N = 1.`,
+      [
+        ["h", h],
+        ["k", k],
+        ["M", other],
+        ["N", a * a],
+      ],
+      "The center is the midpoint of the axis. Half of the axis gives N. Substitute the given point to find the other number.",
+    );
+  },
+  (i) => {
+    const [a, along, across, other] = at(hyperbolaData(), 23 * i + 5);
+    const [h, k] = at(CENTERS, i + 8);
+    const sideways = i % 2 === 0;
+    const [v, w, p] = sideways
+      ? [point(h - a, k), point(h + a, k), point(h + along, k + across)]
+      : [point(h, k - a), point(h, k + a), point(h + across, k + along)];
+    return q(
+      `A hyperbola has the vertices ${v} and ${w}. It passes through ${p}. Its equation has the squares (x − h)²/M and (y − k)²/N. One square is subtracted from the other square, and the result is 1. Find the equation.`,
+      [
+        ["h", h],
+        ["k", k],
+        [
+          "Square with the positive sign",
+          sideways ? "(x − h)²/M" : "(y − k)²/N",
+          ["(x − h)²/M", "(y − k)²/N"],
+        ],
+        ["M", sideways ? a * a : other],
+        ["N", sideways ? other : a * a],
+      ],
+      "The center is the midpoint between the vertices. The line through the vertices shows which square is positive. Substitute the given point to find the last number.",
+    );
+  },
+);
+
+// ---------- new: equation of a parabola from its vertex and a point ----------
+
+const constructParabolas = rotate(
   (i) => {
     const [a, d] = at(PARABOLA_DATA, i);
     const [h, k] = at(CENTERS, i + 3);
@@ -382,71 +418,6 @@ const constructConics = rotate(
     );
   },
   (i) => {
-    const [a, b] = at(RADII, i);
-    const [h, k] = at(CENTERS, i + 6);
-    const data =
-      i % 2 === 0
-        ? `Its horizontal axis has the endpoints ${point(h - a, k)} and ${point(h + a, k)}. Its vertical axis has the endpoints ${point(h, k - b)} and ${point(h, k + b)}.`
-        : `Its center is ${point(h, k)}. Its rightmost point is ${point(h + a, k)}. Its lowest point is ${point(h, k - b)}.`;
-    return q(
-      `An ellipse has a horizontal axis and a vertical axis. ${data} Write its equation as (x − h)²/M + (y − k)²/N = 1.`,
-      [
-        ["h", h],
-        ["k", k],
-        ["M", a * a],
-        ["N", b * b],
-      ],
-      "Find the center first. Then find the horizontal distance and the vertical distance from the center to the ellipse.",
-    );
-  },
-  (i) => {
-    const [dx, dy] = at(CIRCLE_STEPS, i);
-    const [h, k] = at(CENTERS, i + 1);
-    const spot = i % 3;
-    // The turned step has the same length. The other steps are one unit shorter or longer.
-    const test =
-      spot === 1
-        ? [h + dy, k - dx]
-        : [h - dx + (spot === 0 ? Math.sign(dx) : -Math.sign(dx)), k + dy];
-    const data =
-      i % 2 === 0
-        ? `The endpoints of a diameter of a circle are ${point(h - dx, k - dy)} and ${point(h + dx, k + dy)}.`
-        : `A circle has the center ${point(h, k)} and passes through ${point(h + dx, k + dy)}.`;
-    return q(
-      `${data} Write its equation as (x − h)² + (y − k)² = R. Then use the equation to test the point T${point(test[0], test[1])}.`,
-      [
-        ["h", h],
-        ["k", k],
-        ["R", dx * dx + dy * dy],
-        ["Position of T", PLACES[spot], PLACES],
-      ],
-      "Find the center and the square of the radius. Then substitute the coordinates of T in the left side.",
-    );
-  },
-  (i) => {
-    const [a, along, across, other] = at(HYPERBOLA_DATA, i);
-    const [h, k] = at(CENTERS, i + 8);
-    const sideways = i % 2 === 0;
-    const [v, w, p] = sideways
-      ? [point(h - a, k), point(h + a, k), point(h + along, k + across)]
-      : [point(h, k - a), point(h, k + a), point(h + across, k + along)];
-    return q(
-      `A hyperbola has the vertices ${v} and ${w}. It passes through ${p}. Its equation has the squares (x − h)²/M and (y − k)²/N. One square is subtracted from the other square, and the result is 1. Find the equation.`,
-      [
-        ["h", h],
-        ["k", k],
-        [
-          "Square with the positive sign",
-          sideways ? "(x − h)²/M" : "(y − k)²/N",
-          ["(x − h)²/M", "(y − k)²/N"],
-        ],
-        ["M", sideways ? a * a : other],
-        ["N", sideways ? other : a * a],
-      ],
-      "The center is the midpoint between the vertices. The line through the vertices shows which square is positive. Substitute the given point to find the last number.",
-    );
-  },
-  (i) => {
     const [a, d] = at(PARABOLA_DATA, i + 4);
     const [h, k] = at(CENTERS, 2 * i + 1);
     const pass = i % 2 === 0;
@@ -466,11 +437,6 @@ const constructConics = rotate(
 
 // ---------- 981: parametrize conics ----------
 
-const conic = (s: 1 | -1, a: number, b: number, h: number, k: number) => {
-  const X = over(`(${shifted("x", h)})²`, a * a);
-  const Y = over(`(${shifted("y", k)})²`, b * b);
-  return s === 1 ? [X, Y] : [Y, X];
-};
 const CIRCULAR = ["sin t", "cos t", "tan t", "sec t"];
 const BRANCHES = ["right", "upper", "left", "lower"];
 const TURNS = ["Clockwise", "Counterclockwise"];
@@ -484,10 +450,11 @@ const parametrizeConics = rotate(
     const [h, k] = at(CENTERS, i + 2);
     const right = i % 2 === 0;
     const counter = i % 4 < 2;
-    const [X, Y] = conic(1, a, b, h, k);
     return q(
-      `Parametrize the ellipse ${X} + ${Y} = 1 for 0 ≤ t ≤ 2π. Start at the ${right ? "rightmost" : "leftmost"} point. Move ${counter ? "counterclockwise" : "clockwise"}. Use x = A + B cos t and y = C + D sin t.`,
+      `The horizontal axis of an ellipse has the endpoints ${point(h - a, k)} and ${point(h + a, k)}. Its vertical axis has the endpoints ${point(h, k - b)} and ${point(h, k + b)}. Write its equation as (x − h)²/M + (y − k)²/N = 1. Then parametrize it for 0 ≤ t ≤ 2π. Start at the ${right ? "rightmost" : "leftmost"} point. Move ${counter ? "counterclockwise" : "clockwise"}. Use x = A + B cos t and y = C + D sin t.`,
       [
+        ["M", a * a],
+        ["N", b * b],
         ["A", h],
         ["B", right ? a : -a],
         ["C", k],
@@ -497,40 +464,21 @@ const parametrizeConics = rotate(
     );
   },
   (i) => {
-    const round_ = i % 4 === 3;
-    const [A, B, a, b] = round_ ? [1, 1, at([3, 6, 4], i), at([3, 6, 4], i)] : at(ELLIPSES, i + 3);
-    const center = at(CENTERS, i + 4);
-    const [h, k] = center;
+    const [a, b] = at(RADII, i + 5);
+    const [h, k] = at(CENTERS, i + 9);
     const top = i % 2 === 0;
     const counter = i % 4 === 1 || i % 4 === 2;
     return q(
-      `Complete the squares in ${general(A, B, center, A * a * a)}. Then parametrize the curve for 0 ≤ t ≤ 2π. Start at the ${top ? "highest" : "lowest"} point. Move ${counter ? "counterclockwise" : "clockwise"}. Use x = A + B sin t and y = C + D cos t.`,
+      `An ellipse has a horizontal axis and a vertical axis. Its center is ${point(h, k)}. Its rightmost point is ${point(h + a, k)} and its highest point is ${point(h, k + b)}. Write its equation as (x − h)²/M + (y − k)²/N = 1. Then parametrize it for 0 ≤ t ≤ 2π. Start at the ${top ? "highest" : "lowest"} point. Move ${counter ? "counterclockwise" : "clockwise"}. Use x = A + B sin t and y = C + D cos t.`,
       [
+        ["M", a * a],
+        ["N", b * b],
         ["A", h],
         ["B", top === counter ? -a : a],
         ["C", k],
         ["D", top ? b : -b],
       ],
-      "The completed squares give the center and the two radii. Use t = 0 to check the start. Then decide if x must increase or decrease just after the start.",
-    );
-  },
-  (i) => {
-    const [a, b] = at(RADII, i + 4);
-    const [h, k] = at(CENTERS, i + 10);
-    const branch = i % 4;
-    const sideways = branch % 2 === 0;
-    const side = branch < 2 ? 1 : -1;
-    const [first, second] = conic(sideways ? 1 : -1, a, b, h, k);
-    return q(
-      `Parametrize the ${BRANCHES[branch]} branch of the hyperbola ${first} − ${second} = 1 for −π/2 < t < π/2. Use x = A + B f(t) and y = C + D g(t). One of the functions f and g is tan t. Use a positive number as the coefficient of tan t.`,
-      [
-        ["Function f(t) in the rule for x", sideways ? "sec t" : "tan t", CIRCULAR],
-        ["A", h],
-        ["B", sideways ? side * a : a],
-        ["C", k],
-        ["D", sideways ? b : side * b],
-      ],
-      "Compare the equation with sec²t − tan²t = 1. On this interval, sec t is always positive. Choose the sign that gives the correct branch.",
+      "Find the two distances from the center to the ellipse. Use t = 0 to check the start. Then decide if x must increase or decrease just after the start.",
     );
   },
   (i) => {
@@ -550,16 +498,81 @@ const parametrizeConics = rotate(
       [h, k - b],
     ].findIndex(([x, y]) => x === px(n) && y === py(n));
     const cross = (px(0) - h) * (py(1) - k) - (py(0) - k) * (px(1) - h);
-    const [X, Y] = conic(1, a, b, h, k);
     return q(
-      `The equations x = ${sum([h, ""], [sa, useSin ? " sin t" : " cos t"])} and y = ${sum([k, ""], [sb, useSin ? " cos t" : " sin t"])} parametrize the ellipse ${X} + ${Y} = 1 for 0 ≤ t ≤ 2π. Find the start and the direction. Then find when the path reaches the ${POSITIONS[target]} point. Give this t as a multiple of π. For example, enter 3/4 for 3π/4.`,
+      `The equations x = ${sum([h, ""], [sa, useSin ? " sin t" : " cos t"])} and y = ${sum([k, ""], [sb, useSin ? " cos t" : " sin t"])} parametrize an ellipse for 0 ≤ t ≤ 2π. Write the equation of the ellipse as (x − h)²/M + (y − k)²/N = 1. Find the direction of the motion. Then find when the path reaches the ${POSITIONS[target]} point. Give this t as a multiple of π. For example, enter 3/4 for 3π/4.`,
       [
-        ["x-coordinate of the start", px(0)],
-        ["y-coordinate of the start", py(0)],
+        ["M", a * a],
+        ["N", b * b],
         ["Direction of the motion", TURNS[cross > 0 ? 1 : 0], TURNS],
         [`Value of t at the ${POSITIONS[target]} point (multiple of π)`, n / 2],
       ],
-      "Make a table for t = 0, π/2, π and 3π/2. Mark the points in this order.",
+      "Make a table for t = 0, π/2, π and 3π/2. Mark the points in this order. Then find the center and the two distances from it.",
+    );
+  },
+);
+
+// ---------- new: parametrize a hyperbola ----------
+
+/** Triples (m, n, r) give a point with r/m along the axis and n/m across it. */
+const parametrizeHyperbolas = rotate(
+  (i) => {
+    const [m, n, r] = at(TRIPLES, i);
+    const [f, g] = at(
+      [
+        [1, 1],
+        [2, 1],
+        [1, 2],
+        [1, 3],
+        [2, 3],
+      ] as Pair[],
+      i + Math.floor(i / 9),
+    );
+    // The point is r·f along the axis and n·g across it, so b = m·g.
+    const small = m < 13;
+    const [a, b, along, across] = small ? [m * f, m * g, r * f, n * g] : [m, m, r, n];
+    const [h, k] = at(CENTERS, i + 10);
+    const branch = i % 4;
+    const sideways = branch % 2 === 0;
+    const side = branch < 2 ? 1 : -1;
+    const [v, w, p] = sideways
+      ? [point(h - a, k), point(h + a, k), point(h + along, k + across)]
+      : [point(h, k - a), point(h, k + a), point(h + across, k + along)];
+    return q(
+      `A hyperbola has the vertices ${v} and ${w}. It passes through ${p}. Find its equation. Then parametrize its ${BRANCHES[branch]} branch for −π/2 < t < π/2. Use x = A + B f(t) and y = C + D g(t). One of the functions f and g is tan t. Use a positive number as the coefficient of tan t.`,
+      [
+        ["Denominator of the square with the negative sign", b * b],
+        ["Function f(t) in the rule for x", sideways ? "sec t" : "tan t", CIRCULAR],
+        ["A", h],
+        ["B", sideways ? side * a : b],
+        ["C", k],
+        ["D", sideways ? b : side * a],
+      ],
+      "The center is the midpoint between the vertices. Compare the equation with sec²t − tan²t = 1. On this interval, sec t is always positive. Choose the sign that gives the correct branch.",
+    );
+  },
+  (i) => {
+    const [a, b] = at(RADII, i + 4);
+    const [h, k] = at(CENTERS, i + 6);
+    const branch = (i + Math.floor(i / 4)) % 4;
+    const sideways = branch % 2 === 0;
+    const side = branch < 2 ? 1 : -1;
+    const [A, B] = [sideways ? side * a : a, sideways ? b : side * b];
+    const names = BRANCHES.map((name) => `The ${name} branch`);
+    return q(
+      `A path has x = ${sum([h, ""], [A, sideways ? " sec t" : " tan t"])} and y = ${sum([k, ""], [B, sideways ? " tan t" : " sec t"])} for −π/2 < t < π/2. It is one branch of a hyperbola. The equation of the hyperbola has the squares (x − h)²/M and (y − k)²/N. One square is subtracted from the other square, and the result is 1. Find the equation and the branch.`,
+      [
+        [
+          "Square with the positive sign",
+          sideways ? "(x − h)²/M" : "(y − k)²/N",
+          ["(x − h)²/M", "(y − k)²/N"],
+        ],
+        ["h", h],
+        ["k", k],
+        ["M", a * a],
+        ["N", b * b],
+        choice("Branch", names[branch], ...names.filter((name) => name !== names[branch])),
+      ],
+      "Solve one rule for sec t and the other rule for tan t. Substitute them in sec²t − tan²t = 1. Then use t = 0 to find the branch.",
     );
   },
 );
@@ -590,7 +603,27 @@ const SUBSTITUTIONS: Pair[] = [
   [1, 4],
 ];
 
-const parametrizeFunctions = rotate(
+const parametrizeFunctions = (i: number) => {
+  const [a, b, c] = at(CURVE_RULES, i);
+  const [m, k] = at(SUBSTITUTIONS, i);
+  const t = at([2, -1, 3], i);
+  const y = [a * m * m, 2 * a * m * k + b * m, a * k * k + b * k + c];
+  return q(
+    `Represent the curve y = ${sum([a, "x²"], [b, "x"], [c, ""])} with a parameter t. Use x = ${sum([m, "t"], [k, ""])} for all real numbers t. Write y = At² + Bt + C. Then find the point of the curve for t = ${num(t)}.`,
+    [
+      ["A", y[0]],
+      ["B", y[1]],
+      ["C", y[2]],
+      [`x-coordinate for t = ${num(t)}`, m * t + k],
+      [`y-coordinate for t = ${num(t)}`, y[0] * t * t + y[1] * t + y[2]],
+    ],
+    "Substitute the expression for x in the equation of the curve. The equation must be true for each t.",
+  );
+};
+
+// ---------- new: parametrize the inverse relation ----------
+
+const parametrizeInverses = rotate(
   (i) => {
     const p = at([2, -3, 1, -1, 4, -2, 3], i);
     const c = at([1, -4, 3, -2, 5], i);
@@ -618,23 +651,6 @@ const parametrizeFunctions = rotate(
         [`Inverse: y when t = ${num(T)}`, vertical ? T : height],
       ],
       "Each point (a, b) of the curve gives the point (b, a) of the inverse. The values of t do not change.",
-    );
-  },
-  (i) => {
-    const [a, b, c] = at(CURVE_RULES, i);
-    const [m, k] = at(SUBSTITUTIONS, i);
-    const t = at([2, -1, 3], i);
-    const y = [a * m * m, 2 * a * m * k + b * m, a * k * k + b * k + c];
-    return q(
-      `Represent the curve y = ${sum([a, "x²"], [b, "x"], [c, ""])} with a parameter t. Use x = ${sum([m, "t"], [k, ""])} for all real numbers t. Write y = At² + Bt + C. Then find the point of the curve for t = ${num(t)}.`,
-      [
-        ["A", y[0]],
-        ["B", y[1]],
-        ["C", y[2]],
-        [`x-coordinate for t = ${num(t)}`, m * t + k],
-        [`y-coordinate for t = ${num(t)}`, y[0] * t * t + y[1] * t + y[2]],
-      ],
-      "Substitute the expression for x in the equation of the curve. The equation must be true for each t.",
     );
   },
   (i) => {
@@ -778,17 +794,18 @@ const vectorAngles = rotate(
   },
   (i) => {
     const [m, n, angle] = at(OPEN_ANGLES, i);
-    const u = parts(m, 0);
-    const v = parts(n, angle);
+    const turn = 10 + ((i * 25) % 160);
+    const [u, v] = [parts(m, turn), parts(n, turn + angle)];
+    const size = (s: number) => round(Math.hypot(u[0] + s * v[0], u[1] + s * v[1]), 1);
     return q(
-      `Two forces u and v act on one point. Their magnitudes are ${m} N and ${n} N. The angle between them is ${angle}°. Find the dot product and the magnitude of the resultant force u + v. Then turn v to the opposite direction. ${DIGITS}`,
+      `Two forces u and v act on one point. Force u has a magnitude of ${m} N and the direction angle ${turn}°. Force v has a magnitude of ${n} N and the direction angle ${turn + angle}°. Find the dot product and the magnitude of the resultant force u + v. Then turn v to the opposite direction. ${DIGITS}`,
       [
-        [`u · v, ${TENTH}`, round(u[0] * v[0], 1)],
-        [`Magnitude of u + v in newtons, ${TENTH}`, round(Math.hypot(u[0] + v[0], v[1]), 1)],
+        [`u · v, ${TENTH}`, round(u[0] * v[0] + u[1] * v[1], 1)],
+        [`Magnitude of u + v in newtons, ${TENTH}`, size(1)],
         ["Angle between u and −v (degrees)", 180 - angle],
-        [`Magnitude of u − v in newtons, ${TENTH}`, round(Math.hypot(u[0] - v[0], v[1]), 1)],
+        [`Magnitude of u − v in newtons, ${TENTH}`, size(-1)],
       ],
-      "Put u on the positive x-axis. Then write the components of v with the given angle and add the components.",
+      "Use the cosine and the sine of each direction angle to find the components. Then add or subtract the components.",
     );
   },
   (i) => {
@@ -837,24 +854,6 @@ const NAMES = [
   ["R", "P", "Q"],
   ["A", "B", "C"],
   ["T", "R", "S"],
-];
-/** [side, side, opposite side] */
-const SIDES: [number, number, number][] = [
-  [7, 5, 8],
-  [6, 9, 12],
-  [4, 8, 6],
-  [10, 7, 5],
-  [3, 5, 7],
-  [9, 11, 13],
-  [8, 7, 13],
-  [12, 5, 9],
-  [6, 6, 10],
-  [6, 8, 10],
-  [6, 11, 15],
-  [7, 10, 12],
-  [5, 12, 13],
-  [4, 10, 12],
-  [11, 12, 6],
 ];
 const PAIRS: [Pair, Pair][] = [
   [
@@ -962,17 +961,18 @@ const lawOfCosinesAngle = rotate(
     );
   },
   (i) => {
-    const [m, n, p] = at(SIDES, i);
-    const cos = (m * m + n * n - p * p) / (2 * m * n);
+    const [a, b] = at(PAIRS, i + 3);
+    const u: Pair = [a[0] + (i % 2), a[1] - 1];
+    const cos = u[0] * b[0] + u[1] * b[1];
     const type = cos > 0 ? 0 : cos < 0 ? 2 : 1;
     return q(
-      `Vector u has length ${m}, and vector v has length ${n}. ${TAILS} The distance between their tips is ${p}. Find the angle φ between the vectors with the Law of Cosines. ${FRACTION}`,
+      `${TAILS} Vector u = ${vector(...u)} and vector v = ${vector(...b)} start at the origin. Find the distance between their tips. Then find the angle φ between the vectors with the Law of Cosines. ${DIGITS}`,
       [
-        ["Exact value of cos φ", cos],
-        [`φ, ${TENTH} of a degree`, round(deg(Math.acos(cos)), 1)],
+        [`Distance between the tips, ${HUNDREDTH}`, round(Math.hypot(u[0] - b[0], u[1] - b[1]), 2)],
+        [`φ, ${TENTH} of a degree`, round(between(u, b), 1)],
         ["Type of the angle φ", ANGLE_TYPES[type], ANGLE_TYPES],
       ],
-      "The two vectors and the segment between their tips form a triangle. The segment is opposite φ.",
+      LAW_HINT,
     );
   },
   (i) => {
@@ -1143,15 +1143,17 @@ const vectorCharacteristics = rotate(
     const [m] = at(LENGTHS_AND_ANGLES, i);
     const a = at(LENGTHS_AND_ANGLES, 5 * i + 2 + Math.floor(i / 12))[1];
     const [x, y] = parts(m, a);
+    const [h, k] = at(CENTERS, i + 9);
     const thing = at(["Vector v", "A force", "The velocity of a boat", "A displacement"], i);
     return q(
-      `${thing} has length ${m} and direction angle ${a}°. Find its components. Then find the quadrant of its direction when the tail is at the origin.`,
+      `${thing} has length ${m} and direction angle ${a}°. Its tail is at P${point(h, k)}. Find its components. Then find its head Q. ${DIGITS}`,
       [
         [`Horizontal component, ${HUNDREDTH}`, round(x, 2)],
         [`Vertical component, ${HUNDREDTH}`, round(y, 2)],
-        ["Quadrant (1, 2, 3 or 4)", Math.floor(a / 90) + 1],
+        [`x-coordinate of Q, ${HUNDREDTH}`, round(h + x, 2)],
+        [`y-coordinate of Q, ${HUNDREDTH}`, round(k + y, 2)],
       ],
-      "The cosine of the direction angle gives the horizontal component. The sine gives the vertical component.",
+      "The cosine of the direction angle gives the horizontal component. The sine gives the vertical component. Add the components to the coordinates of the tail.",
     );
   },
   (i) => {
@@ -1187,27 +1189,31 @@ const vectorOperations = rotate(
       ] as Pair[],
       i,
     );
+    const [h, k] = at(CENTERS, i + 4);
     return q(
-      `Let u = ${vector(...u)} and v = ${vector(...v)}. Find ${sum([c, "u"], [d, "v"])}. Then find the dot product u · v.`,
+      `Vector u goes from P${point(h, k)} to Q${point(h + u[0], k + u[1])}. Let v = ${vector(...v)}. Find ${sum([c, "u"], [d, "v"])}. Then find the dot product u · v.`,
       [
         ["First component of the vector", c * u[0] + d * v[0]],
         ["Second component of the vector", c * u[1] + d * v[1]],
         ["u · v", u[0] * v[0] + u[1] * v[1]],
       ],
-      "Multiply each component by its scalar. Then combine matching components. A dot product is one number, not a vector.",
+      "Find the components of u first. Multiply each component by its scalar. Then combine matching components. A dot product is one number, not a vector.",
     );
   },
   (i) => {
-    const [m, a] = at(LENGTHS_AND_ANGLES, i);
-    const c = at(LENGTHS_AND_ANGLES, 7 * i + Math.floor(i / 12))[2];
-    const name = `${c === -1 ? "−" : num(c)}v`;
+    const [u, v] = [at(FIRST, i + 2), at(SECOND, 4 * i + 1)];
+    const [[h, k], [m, n]] = [at(CENTERS, i + 7), at(CENTERS, 3 * i + 2)];
+    const c = at([-2, 3, 2, -3, 4], i);
     return q(
-      `Vector v has length ${m} and direction angle ${a}°. Find the length and the direction angle of ${name}. Use 0° ≤ θ < 360°.`,
+      `Vector u goes from A${point(h, k)} to B${point(h + u[0], k + u[1])}. Vector v goes from C${point(m, n)} to D${point(m + v[0], n + v[1])}. Find the components of u + v and of ${num(c)}(u + v). Then find the dot product u · v.`,
       [
-        [`Length of ${name}`, Math.abs(c) * m],
-        [`Direction angle of ${name} (degrees)`, c > 0 ? a : (a + 180) % 360],
+        ["First component of u + v", u[0] + v[0] + 0],
+        ["Second component of u + v", u[1] + v[1] + 0],
+        [`First component of ${num(c)}(u + v)`, c * (u[0] + v[0]) + 0],
+        [`Second component of ${num(c)}(u + v)`, c * (u[1] + v[1]) + 0],
+        ["u · v", exact(u[0] * v[0] + u[1] * v[1])],
       ],
-      "The scalar multiplies the length by its absolute value. A negative scalar reverses the direction.",
+      "Subtract the start from the end to find each vector. Add matching components. Then multiply each component of the sum by the scalar.",
     );
   },
   (i) => {
@@ -1217,8 +1223,9 @@ const vectorOperations = rotate(
       `${Math.abs(x)} km ${x > 0 ? "east" : "west"} and ${Math.abs(y)} km ${y > 0 ? "north" : "south"}`;
     const [x, y] = [u[0] + v[0], u[1] + v[1]];
     const thing = at(["hiker", "ship", "drone", "truck"], i);
+    const [h, k] = at(CENTERS, i + 11);
     return q(
-      `A ${thing} moves ${words(u)}. Then the ${thing} moves ${words(v)}. Write each part as a vector. Put the tail of the second vector at the head of the first vector. East and north are the positive directions. Find the total displacement. Then find the vector that takes the ${thing} back to the start.`,
+      `The coordinates on a map are in kilometers. A ${thing} moves from ${point(h, k)} to ${point(h + u[0], k + u[1])}. Then the ${thing} moves ${words(v)}. Write each part as a vector. Put the tail of the second vector at the head of the first vector. East and north are the positive directions. Find the total displacement. Then find the vector that takes the ${thing} back to the start.`,
       [
         ["East component of the total displacement (km)", x],
         ["North component of the total displacement (km)", y],
@@ -1234,8 +1241,9 @@ const vectorOperations = rotate(
     const right = i % 2 === 0;
     const s = at([1, -2, 2, -1, 3], i);
     const v: Pair = right ? [-s * y, s * x] : [s * y, s * x];
+    const [h, k] = at(CENTERS, 2 * i + 3);
     return q(
-      `Let u = ${vector(x, y)} and v = ${vector(...v)}. Find the vector w = ${num(c)}u and compare its direction with u. Then use the dot product to compare u with v.`,
+      `Vector u goes from P${point(h, k)} to Q${point(h + x, k + y)}. Let v = ${vector(...v)}. Find the vector w = ${num(c)}u and compare its direction with u. Then use the dot product to compare u with v.`,
       [
         ["First component of w", c * x],
         ["Second component of w", c * y],
@@ -1243,7 +1251,7 @@ const vectorOperations = rotate(
         ["u · v", exact(x * v[0] + y * v[1])],
         yes("Is u perpendicular to v?", right),
       ],
-      "Multiply each component by the scalar. The sign of the scalar decides the direction. Two nonzero vectors are perpendicular only when their dot product is 0.",
+      "Find the components of u first. Multiply each component by the scalar. The sign of the scalar decides the direction. Two nonzero vectors are perpendicular only when their dot product is 0.",
     );
   },
 );
@@ -1265,7 +1273,6 @@ const INTERVALS: Pair[] = [
   [3, 5],
   [1, 4],
 ];
-const CURVES = ["Circle", "Ellipse that is not a circle", "Line segment", "Parabola"];
 const HEADINGS = ["Right and up", "Left and up", "Left and down", "Right and down"];
 
 const positionFunctions = rotate(
@@ -1275,10 +1282,11 @@ const positionFunctions = rotate(
     const y = [at([9, -2, 5, 1, 12, -6, 0], i), at([0, 1, -3], i), at([-1, 2, 1, -2], i)];
     const [dx, dy] = [value(x, t2) - value(x, t1), value(y, t2) - value(y, t1)];
     return q(
-      `The position of a robot in meters is p(t) = ${position(x, y)} for ${t1} ≤ t ≤ ${t2}, with t in seconds. Find its displacement vector and its average velocity vector on this interval. ${FRACTION}`,
+      `The position of a robot in meters is p(t) = ${position(x, y)} for ${t1} ≤ t ≤ ${t2}, with t in seconds. Find its displacement vector, the length of this vector and the average velocity vector on this interval. ${FRACTION}`,
       [
         ["Horizontal component of the displacement (m)", dx],
         ["Vertical component of the displacement (m)", dy],
+        [`Length of the displacement in meters, ${HUNDREDTH}`, round(Math.hypot(dx, dy), 2)],
         ["Horizontal component of the average velocity (m/s)", dx / (t2 - t1)],
         ["Vertical component of the average velocity (m/s)", dy / (t2 - t1)],
       ],
@@ -1311,22 +1319,26 @@ const positionFunctions = rotate(
     );
   },
   (i) => {
-    const circle = i % 2 === 0;
-    const a = at([3, 5, 2, 4, 6, 7], i);
-    const b = circle ? a : at([2, 8, 9], i);
-    const n1 = i % 3;
-    const n2 = n1 + 1 + (i % 2);
-    const angle = (n: number) => ["0", "π/2", "π", "3π/2", "2π"][n];
-    const swap = i % 4 >= 2;
-    const [f, g] = swap ? [quarterSin, quarterCos] : [quarterCos, quarterSin];
+    const time = 1 + (i % 4);
+    const p = [
+      [at([1, -2, 4, 0, 3], i), at([2, -1, 3], i)],
+      [at([5, 0, -3, 2], i), 0, at([1, -1, 2], i)],
+    ];
+    const r = [
+      [at([-4, 6, 2, 7], i), at([1, 4, -2, 3, -3], i)],
+      [at([2, -5, 1], i), at([-1, 5, -4, 2], i), 1],
+    ];
+    const [x, y] = [0, 1].map((k) => value(r[k], time) - value(p[k], time) + 0);
     return q(
-      `The position vector is r(t) = ⟨${a} ${swap ? "sin" : "cos"} t, ${b} ${swap ? "cos" : "sin"} t⟩ for 0 ≤ t ≤ 2π. Find the displacement from t = ${angle(n1)} to t = ${angle(n2)}. Then name the curve that the tip of r(t) traces on the full interval.`,
+      `Two drones start at the same time. Drone 1 has the position p(t) = ${position(p[0], p[1])}. Drone 2 has the position r(t) = ${position(r[0], r[1])}. The positions are in meters and t is in seconds. Find the vector from drone 1 to drone 2 at t = ${time}. Then find the distance between the drones at this time.`,
       [
-        ["First component of the displacement", a * (f(n2) - f(n1))],
-        ["Second component of the displacement", b * (g(n2) - g(n1))],
-        ["Curve that the tip traces", CURVES[circle ? 0 : 1], CURVES],
+        [`Horizontal coordinate of drone 1 at t = ${time}`, value(p[0], time)],
+        [`Vertical coordinate of drone 1 at t = ${time}`, value(p[1], time)],
+        ["Horizontal component of the vector from drone 1 to drone 2", x],
+        ["Vertical component of the vector from drone 1 to drone 2", y],
+        [`Distance between the drones in meters, ${HUNDREDTH}`, round(Math.hypot(x, y), 2)],
       ],
-      "Find the two position vectors and subtract. To name the curve, compare the largest horizontal and vertical distances from the origin.",
+      "Find both positions at the given time. Subtract the position of drone 1 from the position of drone 2. The distance is the length of this vector.",
     );
   },
   (i) => {
@@ -1357,19 +1369,20 @@ const positionFunctions = rotate(
     const [a, b] = at(CENTERS, i + 2);
     const T = 2 + (i % 5);
     return q(
-      `A cart has the position r(t) = ${position([a, u], [b, v])} meters for 0 ≤ t ≤ ${T}, with t in seconds. Describe its motion.`,
+      `A cart has the position r(t) = ${position([a, u], [b, v])} meters for 0 ≤ t ≤ ${T}, with t in seconds. Describe its motion and find its displacement.`,
       [
         [
           "Direction of the motion",
           HEADINGS[SIGNS.findIndex(([p, r]) => p * u > 0 && r * v > 0)],
           HEADINGS,
         ],
-        ["Speed in meters per second", h],
-        ["Distance that the cart travels in meters", h * T],
         ["Horizontal coordinate at the end", a + u * T],
         ["Vertical coordinate at the end", b + v * T],
+        ["Horizontal component of the displacement in meters", u * T],
+        ["Vertical component of the displacement in meters", v * T],
+        ["Length of the displacement in meters", h * T],
       ],
-      "The coefficients of t are the components of the velocity. The speed is the length of this vector.",
+      "Find the position at the start and at the end. Subtract the start from the end. The signs of the components give the direction.",
     );
   },
 );
@@ -1404,17 +1417,16 @@ const buildPosition = rotate(
     const [a, b] = at(CENTERS, i + 6);
     const u = at([3, -2, 4, -5, 1, -3, 2], i);
     const v = at([-1, 2, 5, -4, 3], i);
-    const t1 = 1 + (i % 3);
-    const t2 = t1 + 2 + (i % 4);
+    const t2 = 3 + (i % 5);
     return q(
-      `A ${at(MOVERS, i + 2)} moves at constant velocity. At t = ${t1} s, it is at ${point(a + u * t1, b + v * t1)} meters. At t = ${t2} s, it is at ${point(a + u * t2, b + v * t2)} meters. ${FORM}`,
+      `A ${at(MOVERS, i + 2)} moves at constant velocity. At t = 0 s, it is at ${point(a, b)} meters. At t = ${t2} s, it is at ${point(a + u * t2, b + v * t2)} meters. ${FORM}`,
       [
         ["A", a],
         ["B", u],
         ["C", b],
         ["D", v],
       ],
-      "Divide each change of position by the elapsed time. Then go back to t = 0 to find the constant terms.",
+      "The position at t = 0 gives the constant terms. Divide each change of position by the elapsed time to find the coefficients of t.",
     );
   },
   (i) => {
@@ -1438,17 +1450,16 @@ const buildPosition = rotate(
     const [a, b] = at(CENTERS, 2 * i + 3);
     const u = at([-3, 2, -4, 5, -1], i);
     const v = at([2, -5, 1, -2, 4, 3, -3], i);
-    const t0 = 2 + (i % 3);
-    const t1 = t0 + 1 + (i % 4);
+    const t1 = 3 + (i % 6);
     return q(
-      `A ${at(MOVERS, i + 1)} starts at t = 0 and moves at constant velocity. The velocity is ${vector(u, v)} meters per second. At t = ${t0} s, it is at ${point(a + u * t0, b + v * t0)} meters. ${FORM} Then find where it is at t = ${t1} s.`,
+      `A ${at(MOVERS, i + 1)} starts at ${point(a, b)} meters at t = 0. Its constant velocity is ${vector(u, v)} meters per second. ${FORM} Then find where it is at t = ${t1} s.`,
       [
         ["A", a],
-        ["C", b],
+        ["D", v],
         [`Horizontal coordinate at t = ${t1} s`, a + u * t1],
         [`Vertical coordinate at t = ${t1} s`, b + v * t1],
       ],
-      "The given position is not the start. Go back in time with the velocity to find A and C.",
+      "The start gives A and C. The components of the velocity give B and D. Then substitute the given time.",
     );
   },
   (i) => {
@@ -1819,9 +1830,15 @@ const useDeterminant = rotate(
 const findInverse = rotate(
   (i) => {
     const A = at(INVERTIBLE, i);
+    const N = inverse(A);
+    const column = apply(A, at(CENTERS, i + 7));
     return q(
-      `Matrix A has ${rows(A)}. Find its determinant and its inverse A⁻¹. ${ENTRY} ${FRACTION}`,
-      [["Determinant of A", det(A)], ...entries("A⁻¹", inverse(A))],
+      `Matrix A has ${rows(A)}. Find its determinant and its inverse A⁻¹. Then multiply A⁻¹ by the column ${point(...column)}. ${ENTRY} ${FRACTION}`,
+      [
+        ["Determinant of A", det(A)],
+        ...entries("A⁻¹", N),
+        ["First entry of the product", at(CENTERS, i + 7)[0]],
+      ],
       "Subtract the product of the other two entries from the product of the main diagonal. Use this number to find the inverse. Then check that AA⁻¹ is the identity matrix.",
     );
   },
@@ -1915,6 +1932,13 @@ const NAMED: [string, Matrix][] = [
       [-1, 0],
     ],
   ],
+  [
+    "Reflection across the line y = −x",
+    [
+      [0, -1],
+      [-1, 0],
+    ],
+  ],
 ];
 const apply = (m: Matrix, [x, y]: Pair): Pair => {
   const [[p], [r]] = times(m, [[x], [y]]);
@@ -1975,42 +1999,17 @@ const rulePair = (m: Matrix, x = "x", y = "y") =>
 
 const transformationMatrices = rotate(
   (i) => {
-    const [name, A] = at(NAMED, i);
-    const p = at(CENTERS, i + 7);
-    const [x, y] = apply(A, p);
-    const [other, B] = at(NAMED, i + 1 + (Math.floor(i / 6) % 5));
-    const names = NAMED.map(([n]) => n);
+    const A = at(INVERTIBLE, i + 3 + Math.floor(i / 12));
+    const u = at(CENTERS, i + 8);
+    const U = apply(A, u);
     return q(
-      `Matrix A has ${rows(A)}. Use the images of (1, 0) and (0, 1) to name the transformation with matrix A. Then find the image of ${point(...p)}. A second transformation is the ${other.toLowerCase()}. Write its matrix. ${ENTRY}`,
+      `The transformation T has the rule T(x, y) = ${rulePair(A)}. Write its matrix. Then multiply the matrix by a column to find the image of ${point(...u)}. ${ENTRY}`,
       [
-        ["Name of the transformation with matrix A", name, names],
-        ["x-coordinate of the image", x],
-        ["y-coordinate of the image", y],
-        ["Second matrix: entry (1, 1)", B[0][0]],
-        ["Second matrix: entry (1, 2)", B[0][1]],
-        ["Second matrix: entry (2, 1)", B[1][0]],
+        ...entries("the matrix of T", A),
+        ["x-coordinate of the image", U[0]],
+        ["y-coordinate of the image", U[1]],
       ],
-      "The columns of a matrix are the images of (1, 0) and (0, 1). Sketch these points and their images.",
-    );
-  },
-  (i) => {
-    const { x, y, h } = wholeVector(i + 6, 1);
-    const s = y / h;
-    const p: Pair = [
-      at([2, -1, 3, 4, -2], i) * (h % 5 === 0 ? 5 : 1),
-      at([1, 3, -2], i) * (h % 5 === 0 ? 5 : 1),
-    ];
-    const scale = (n: number) => `${num(n)}/${h}`;
-    return q(
-      `A rotation about the origin moves each point counterclockwise by the angle θ. Here cos θ = ${scale(x)} and sin θ = ${scale(y)}. Write the matrix of this rotation. Then find the image of ${point(...p)}. ${ENTRY} ${FRACTION}`,
-      [
-        ["Entry (1, 1) of the matrix", x / h],
-        ["Entry (1, 2) of the matrix", -s],
-        ["Entry (2, 1) of the matrix", s],
-        ["x-coordinate of the image", (x * p[0] - y * p[1]) / h],
-        ["y-coordinate of the image", (y * p[0] + x * p[1]) / h],
-      ],
-      "The first column is the image of (1, 0). The second column is the image of (0, 1). Find where the rotation moves these two points.",
+      "The coefficients of each output are one row of the matrix. Multiply each row by the column of the point.",
     );
   },
   (i) => {
@@ -2025,97 +2024,106 @@ const transformationMatrices = rotate(
       ] as Pair[],
       i,
     );
+    const u = at(CENTERS, i + 3);
+    const U = apply(A, u);
     return q(
-      `A linear transformation T sends (${num(p)}, 0) to ${point(p * A[0][0], p * A[1][0])} and (0, ${num(r)}) to ${point(r * A[0][1], r * A[1][1])}. Find the matrix of T. ${ENTRY}`,
-      entries("the matrix of T", A),
-      "Divide to find the images of (1, 0) and (0, 1). These images are the columns of the matrix.",
-    );
-  },
-  (i) => {
-    const A = at(INVERTIBLE, i + 3 + Math.floor(i / 12));
-    const area = at([4, 7, 2.5, 6, 10], i);
-    return q(
-      `The transformation T has the rule T(x, y) = ${rulePair(A)}. Write its matrix. T changes a figure with an area of ${area} square units. Use the absolute value of the determinant to find the area of the image. ${ENTRY}`,
+      `A linear transformation T sends (${num(p)}, 0) to ${point(p * A[0][0], p * A[1][0])} and (0, ${num(r)}) to ${point(r * A[0][1], r * A[1][1])}. Find the matrix of T. Then use it to find the image of ${point(...u)}. ${ENTRY}`,
       [
         ...entries("the matrix of T", A),
-        ["Area of the image in square units", Math.abs(det(A)) * area],
+        ["x-coordinate of the image", U[0]],
+        ["y-coordinate of the image", U[1]],
       ],
-      "The coefficients of each output are one row of the matrix. The absolute value of the determinant multiplies each area.",
+      "Divide to find the images of (1, 0) and (0, 1). These images are the columns of the matrix. Multiply the matrix by the column of the point.",
     );
   },
 );
+
+/** Reflections and quarter turns. */
+const nameTransformations = (i: number) => {
+  const [name, A] = at(NAMED, i);
+  const p = at(CENTERS, i + 7);
+  const [x, y] = apply(A, p);
+  const [other, B] = at(NAMED, i + 1 + (Math.floor(i / 7) % 6));
+  const names = NAMED.map(([n]) => n);
+  return q(
+    `Matrix A has ${rows(A)}. Use the images of (1, 0) and (0, 1) to name the transformation with matrix A. Then find the image of ${point(...p)}. A second transformation is the ${other.toLowerCase()}. Write its matrix. ${ENTRY}`,
+    [
+      ["Name of the transformation with matrix A", name, names],
+      ["x-coordinate of the image", x],
+      ["y-coordinate of the image", y],
+      ["Second matrix: entry (1, 1)", B[0][0]],
+      ["Second matrix: entry (1, 2)", B[0][1]],
+      ["Second matrix: entry (2, 1)", B[1][0]],
+    ],
+    "The columns of a matrix are the images of (1, 0) and (0, 1). Sketch these points and their images.",
+  );
+};
+
+const rotationMatrices = (i: number) => {
+  const { x, y, h } = wholeVector(i + 6, 1);
+  const s = y / h;
+  const p: Pair = [
+    at([2, -1, 3, 4, -2], i) * (h % 5 === 0 ? 5 : 1),
+    at([1, 3, -2], i) * (h % 5 === 0 ? 5 : 1),
+  ];
+  const scale = (n: number) => `${num(n)}/${h}`;
+  return q(
+    `A rotation about the origin moves each point counterclockwise by the angle θ. Here cos θ = ${scale(x)} and sin θ = ${scale(y)}. Write the matrix of this rotation. Then find the image of ${point(...p)}. ${ENTRY} ${FRACTION}`,
+    [
+      ["Entry (1, 1) of the matrix", x / h],
+      ["Entry (1, 2) of the matrix", -s],
+      ["Entry (2, 1) of the matrix", s],
+      ["x-coordinate of the image", (x * p[0] - y * p[1]) / h],
+      ["y-coordinate of the image", (y * p[0] + x * p[1]) / h],
+    ],
+    "The first column is the image of (1, 0). The second column is the image of (0, 1). Find where the rotation moves these two points.",
+  );
+};
 
 // ---------- 991: interpret and compose transformations ----------
 
-const scaled = (kx: number, ky: number): Matrix => [
-  [kx, 0],
-  [0, ky],
-];
-const STEPS: [string, Matrix][] = [
-  ["multiplies the x-coordinate by 2", scaled(2, 1)],
-  ["rotates the plane by 90° counterclockwise about the origin", NAMED[1][1]],
-  ["reflects the plane across the line y = x", NAMED[2][1]],
-  ["multiplies the y-coordinate by 3", scaled(1, 3)],
-  ["rotates the plane by 90° clockwise about the origin", NAMED[5][1]],
-  ["multiplies the x-coordinate by 4 and the y-coordinate by 5", scaled(4, 5)],
-];
-/** Each pair of steps that gives a different result when you change the order. */
-const compositions = later(() =>
-  STEPS.flatMap(([, f], a) =>
-    STEPS.map(([, g], b) => ({
-      pair: [a, b] as Pair,
-      differs: String(times(f, g)) !== String(times(g, f)),
-    })),
-  )
-    .filter(({ differs }) => differs)
-    .map(({ pair }) => pair),
-);
-
 const composeTransformations = rotate(
   (i) => {
-    const [f, g] = at(compositions(), 5 * i);
-    const M = times(STEPS[g][1], STEPS[f][1]);
+    const [S, R] = [at(INVERTIBLE, i + 10), at(INVERTIBLE, 5 * i + 3)];
     return q(
-      `First, the transformation S ${STEPS[f][0]}. Then the transformation R ${STEPS[g][0]}. Find the one matrix that does S first and R second. ${ENTRY}`,
-      entries("the matrix", M),
-      "Write one matrix for each transformation. The matrix of the first transformation is on the right side of the product.",
+      `Let S(x, y) = ${rulePair(S)} and R(x, y) = ${rulePair(R)}. Write the matrix of S and the matrix of R. A point goes through S first and then through R. Find the matrix of this composition. ${ENTRY}`,
+      entries("the matrix of the composition", times(R, S)),
+      "The coefficients of each output are one row of a matrix. The matrix of the first transformation is on the right side of the product.",
     );
   },
   (i) => {
     const [S, R] = [at(INVERTIBLE, i + 2), at(INVERTIBLE, i + 7)];
     const p = at(CENTERS, i + 4);
-    const [one, two] = [apply(times(R, S), p), apply(times(S, R), p)];
+    const M = times(R, S);
+    const image = apply(M, p);
     return q(
-      `Let S(x, y) = ${rulePair(S)} and R(x, y) = ${rulePair(R)}. Compare the two orders of composition for the point ${point(...p)}.`,
+      `Let S(x, y) = ${rulePair(S)} and R(x, y) = ${rulePair(R)}. Do S first and then R. Find the one matrix of this composition. Then use this matrix to find the final image of ${point(...p)}. ${ENTRY}`,
       [
-        ["S first, then R: x-coordinate", one[0]],
-        ["S first, then R: y-coordinate", one[1]],
-        ["R first, then S: x-coordinate", two[0]],
-        ["R first, then S: y-coordinate", two[1]],
+        ...entries("the matrix of the composition", M),
+        ["x-coordinate of the final image", image[0]],
+        ["y-coordinate of the final image", image[1]],
       ],
-      "Use the output of the first transformation as the input of the second transformation. You can also multiply the two matrices in the correct order.",
-    );
-  },
-  (i) => {
-    const [first, second] = [at(INVERTIBLE, i + 10), at(INVERTIBLE, 5 * i + 3)];
-    return q(
-      `The matrix of S has ${rows(first)}. The matrix of R has ${rows(second)}. A point goes through S first and then through R. Find the matrix of this composition. ${ENTRY}`,
-      entries("the matrix of the composition", times(second, first)),
-      "The matrix of the first transformation is on the right side of the product.",
+      "Write one matrix for each transformation. Put the matrix of the first transformation on the right side of the product.",
     );
   },
   (i) => {
     const [S, R] = [at(INVERTIBLE, i + 1), at(INVERTIBLE, i + 6)];
-    const M = times(S, R);
     return q(
-      `Let S(x, y) = ${rulePair(S)} and R(x, y) = ${rulePair(R)}. Do R first and then S. Write the composition as S(R(x, y)) = (Ax + By, Cx + Dy).`,
+      `The linear transformation S sends (1, 0) to ${point(S[0][0], S[1][0])} and (0, 1) to ${point(S[0][1], S[1][1])}. The transformation R has the rule R(x, y) = ${rulePair(R)}. Do R first and then S. Find the matrix of this composition. ${ENTRY}`,
+      entries("the matrix of the composition", times(S, R)),
+      "The images of (1, 0) and (0, 1) are the columns of the matrix of S. The matrix of the first transformation is on the right side of the product.",
+    );
+  },
+  (i) => {
+    const [S, R] = [at(INVERTIBLE, 3 * i + 4), at(INVERTIBLE, i + 9 + Math.floor(i / 5))];
+    const [one, two] = [times(R, S), times(S, R)];
+    return q(
+      `Let S(x, y) = ${rulePair(S)} and R(x, y) = ${rulePair(R)}. Write the two matrices. Then compare the two orders of composition. ${ENTRY}`,
       [
-        ["A", M[0][0]],
-        ["B", M[0][1]],
-        ["C", M[1][0]],
-        ["D", M[1][1]],
+        ...entries("the matrix for S first and then R", one, [0, 1]),
+        ...entries("the matrix for R first and then S", two, [0, 1]),
       ],
-      "Use the two outputs of R as the inputs of S. You can also multiply the two matrices in the correct order.",
+      "The matrix of the first transformation is always on the right side of the product. A change of the order can change the product.",
     );
   },
 );
@@ -2142,19 +2150,20 @@ const invertTransformations = rotate(
     const N = inverse(A);
     const input = at(CENTERS, i + 8);
     return q(
-      `The matrix of the linear transformation T has ${rows(A)}. T sends a point P to ${point(...apply(A, input))}. Find the matrix of the inverse transformation T⁻¹. Then use it to find P. ${ENTRY} ${FRACTION}`,
+      `The linear transformation T has the rule T(x, y) = ${rulePair(A)}. T sends a point P to ${point(...apply(A, input))}. Find the matrix of the inverse transformation T⁻¹. Then use it to find P. ${ENTRY} ${FRACTION}`,
       [
         ...entries("the matrix of T⁻¹", N),
         ["x-coordinate of P", input[0]],
         ["y-coordinate of P", input[1]],
       ],
-      "The inverse transformation has the inverse matrix. It sends the image back to the first point.",
+      "Write the matrix of T first. The inverse transformation has the inverse matrix. It sends the image back to the first point.",
     );
   },
   (i) => {
     const S = at(INVERTIBLE, i + 8);
     const D = det(S);
     const [[a, b], [c, d]] = S;
+    const N = inverse(S);
     const correct = i % 2 === 0;
     // A typical error: the signs of the other two entries do not change.
     const s = correct ? -1 : 1;
@@ -2162,34 +2171,35 @@ const invertTransformations = rotate(
       [d, s * b + 0],
       [s * c + 0, a],
     ];
-    const P = times(R, S);
     return q(
-      `The matrix of S has ${rows(S)}. The matrix of R is 1/k times the matrix with ${rows(R)}, where k = ${num(D)}. Do S first and then R. Find the matrix of this composition. Then decide if R is the inverse of S. ${ENTRY} ${FRACTION}`,
+      `The transformation S has the rule S(x, y) = ${rulePair(S)}. A student says that the matrix of S⁻¹ is 1/k times the matrix with ${rows(R)}. Find k and the inverse transformation. Write it as S⁻¹(u, v) = (Au + Bv, Cu + Dv). Then check the matrix of the student. ${FRACTION}`,
       [
-        ...entries(
-          "the matrix of the composition",
-          P.map((line) => line.map((n) => n / D + 0)),
-        ),
-        yes("Is R the inverse of S?", correct),
+        ["Correct value of k", D],
+        ["A", N[0][0]],
+        ["B", N[0][1]],
+        ["C", N[1][0]],
+        ["D", N[1][1]],
+        yes("Is the matrix of the student correct for this k?", correct),
       ],
-      "R is the inverse of S only if the composition returns each input. Then its matrix has the rows (1, 0) and (0, 1).",
+      "Write the matrix of S. The number k is its determinant. In the inverse, two entries change places and two entries change signs.",
     );
   },
   (i) => {
-    const { x, y, h } = wholeVector(i + 3, 2);
+    const { x, y } = wholeVector(i + 3, 2);
     const p = at(CENTERS, i + 6);
-    const scale = (n: number) => `${num(n)}/${h}`;
+    const A = [
+      [x, -y],
+      [y, x],
+    ];
+    const N = inverse(A);
     return q(
-      `The linear transformation T rotates the plane counterclockwise by the angle θ about the origin. Here cos θ = ${scale(x)} and sin θ = ${scale(y)}. Find the matrix of the inverse transformation T⁻¹. T sends a point P to ${point(...p)}. Find P. ${ENTRY} ${FRACTION}`,
+      `The linear transformation T has the rule T(x, y) = ${rulePair(A)}. It turns the plane about the origin and also stretches it. Find the matrix of the inverse transformation T⁻¹. T sends a point P to ${point(...apply(A, p))}. Find P. ${ENTRY} ${FRACTION}`,
       [
-        ...entries("the matrix of T⁻¹", [
-          [x / h, y / h],
-          [-y / h, x / h],
-        ]),
-        ["x-coordinate of P", (x * p[0] + y * p[1]) / h],
-        ["y-coordinate of P", (x * p[1] - y * p[0]) / h],
+        ...entries("the matrix of T⁻¹", N),
+        ["x-coordinate of P", p[0]],
+        ["y-coordinate of P", p[1]],
       ],
-      "The inverse rotation turns the plane by the same angle in the opposite direction. You can also find the inverse of the rotation matrix.",
+      "Write the matrix of T first. The inverse transformation has the inverse matrix. It sends the image back to the first point.",
     );
   },
 );
@@ -2239,15 +2249,16 @@ const transitionModels = rotate(
     const [unit, a, b, step] = at(GROUPS, i);
     const rates = at(RATES, i);
     const T = transition(...rates);
-    const start = [[20 * (2 + (i % 7))], [20 * (3 + ((3 * i) % 8))]];
+    const start = [[100 * (2 + (i % 7))], [100 * (3 + ((3 * i) % 8))]];
+    const next = times(T, start);
     return q(
-      `${a} and ${b} share ${start[0][0] + start[1][0]} ${unit}. ${moves([a, b], rates, step)} Now there are ${start[0][0]} in ${a} and ${start[1][0]} in ${b}. Write the state column and a transition matrix. ${orderText(a, b)} ${ENTRY}`,
+      `${a} and ${b} share ${start[0][0] + start[1][0]} ${unit}. ${moves([a, b], rates, step)} Now there are ${start[0][0]} in ${a} and ${start[1][0]} in ${b}. Write a transition matrix. Then find the amounts after one ${step}. ${orderText(a, b)} ${ENTRY}`,
       [
         ...entries("the matrix", T),
-        ["Entry (1, 1) of the state column now", start[0][0]],
-        ["Entry (2, 1) of the state column now", start[1][0]],
+        [`Number in ${a} after one ${step}`, next[0][0]],
+        [`Number in ${b} after one ${step}`, next[1][0]],
       ],
-      "Each column shows where one starting state goes. The first row collects everything that ends in the first state. Use decimals for the percents.",
+      "Each column shows where one starting state goes. The first row collects everything that ends in the first state. Use decimals for the percents. Then multiply the matrix by the state column.",
     );
   },
   (i) => {
@@ -2255,9 +2266,15 @@ const transitionModels = rotate(
     const [p, r] = at(RATES, i + 5);
     // The second state comes first in the column.
     const T = transition(r, p);
+    const now = [[20 * (3 + ((2 * i) % 9))], [20 * (5 + (i % 6))]];
+    const next = times(T, now);
     return q(
-      `${a} and ${b} share a fixed number of ${unit}. Each ${step}, ${100 - p}% of the amount in ${a} stays there, and the rest moves to ${b}. At the same time, ${r}% of the amount in ${b} moves to ${a}, and the rest stays. Write a transition matrix. ${orderText(b, a)} ${ENTRY} Use decimals.`,
-      entries("the matrix", T),
+      `${a} and ${b} share a fixed number of ${unit}. Each ${step}, ${100 - p}% of the amount in ${a} stays there, and the rest moves to ${b}. At the same time, ${r}% of the amount in ${b} moves to ${a}, and the rest stays. Now there are ${now[1][0]} ${unit} in ${a} and ${now[0][0]} in ${b}. Write a transition matrix. Then multiply to find the amounts after one ${step}. ${orderText(b, a)} ${ENTRY} Use decimals.`,
+      [
+        ...entries("the matrix", T),
+        [`Amount in ${b} after one ${step}`, next[0][0]],
+        [`Amount in ${a} after one ${step}`, next[1][0]],
+      ],
       "Read the order of the states again. The first column shows where the amount in the first state goes. The numbers in each column have the sum 1.",
     );
   },
@@ -2268,8 +2285,11 @@ const transitionModels = rotate(
     const [out, back] = [(start[0][0] * p) / 100, (start[1][0] * r) / 100];
     const T = transition(p, r);
     return q(
-      `A record starts with ${start[0][0]} ${unit} in ${a} and ${start[1][0]} in ${b}. In the first ${step}, ${out} ${unit} move from ${a} to ${b}, and ${back} ${unit} move from ${b} to ${a}. The same fractions move each ${step}. Write a transition matrix. ${orderText(a, b)} ${ENTRY}`,
-      entries("the matrix", T),
+      `A record starts with ${start[0][0]} ${unit} in ${a} and ${start[1][0]} in ${b}. In the first ${step}, ${out} ${unit} move from ${a} to ${b}, and ${back} ${unit} move from ${b} to ${a}. The same fractions move each ${step}. Write a transition matrix. Then multiply two times to find the amount in ${a} after two ${step}s. ${orderText(a, b)} ${ENTRY}`,
+      [
+        ...entries("the matrix", T),
+        [`Amount in ${a} after two ${step}s`, times(T, times(T, start))[0][0]],
+      ],
       "Divide each amount that moves by the starting amount of the same state. The numbers in each column have the sum 1.",
     );
   },
@@ -2277,21 +2297,23 @@ const transitionModels = rotate(
     const [unit, a, b, step] = i % 2 ? at(GROUPS, i) : at(FLOWS, i + 2);
     const [p, r] = at(RATES, i + 8);
     const T = transition(p, r);
+    const now = [[100 * (4 + ((2 * i) % 7))], [100 * (2 + (i % 5))]];
+    const next = times(T, now);
     return q(
-      `${a} and ${b} share a fixed number of ${unit}. ${moves([a, b], [p, r], step)} Let a be the amount in ${a} now. Let b be the amount in ${b} now. After one ${step}, the amount in ${a} is Ka + Lb, and the amount in ${b} is Ma + Nb. Find the model. Use decimals.`,
+      `${a} and ${b} share a fixed number of ${unit}. Now there are ${now[0][0]} in ${a} and ${now[1][0]} in ${b}. ${moves([a, b], [p, r], step)} Write a transition matrix. Then multiply to find the two amounts after one ${step}. ${orderText(a, b)} ${ENTRY} Use decimals.`,
       [
-        ["K", T[0][0]],
-        ["L", T[0][1]],
-        ["M", T[1][0]],
-        ["N", T[1][1]],
+        ...entries("the matrix", T),
+        [`Amount in ${a} after one ${step}`, next[0][0]],
+        [`Amount in ${b} after one ${step}`, next[1][0]],
       ],
-      "The first expression collects everything that is in the first place after the step. It has the part that stays and the part that arrives. K, L, M and N are the entries of the transition matrix.",
+      "The first row collects everything that is in the first place after the step. It has the part that stays and the part that arrives. Then multiply the matrix by the state column.",
     );
   },
   (i) => {
     const [unit, a, b, step] = i % 2 ? at(FLOWS, i + 3) : at(GROUPS, i + 1);
     const [p, r] = at(RATES, i + 3);
     const T = transition(p, r);
+    const now = [[100 * (3 + ((3 * i) % 7))], [100 * (5 + (i % 4))]];
     const cell = i % 4;
     const meanings = [
       `Fraction of ${a} that stays in ${a}`,
@@ -2308,7 +2330,7 @@ const transitionModels = rotate(
       [T[0][1], T[1][1]],
     ];
     return q(
-      `${moves([a, b], [p, r], step)} The two places share a fixed number of ${unit}. Choose the matrix that models one ${step}. ${orderText(a, b)} ${ENTRY}`,
+      `${moves([a, b], [p, r], step)} The two places share a fixed number of ${unit}. Now there are ${now[0][0]} in ${a} and ${now[1][0]} in ${b}. Choose the matrix that models one ${step}. Then multiply to find the amount in ${a} after one ${step}. ${orderText(a, b)} ${ENTRY}`,
       [
         choice(
           "Transition matrix",
@@ -2322,7 +2344,7 @@ const transitionModels = rotate(
           meanings[cell],
           meanings,
         ],
-        ["Entry (2, 1) of the correct matrix", T[1][0]],
+        [`Amount in ${a} after one ${step}`, times(T, now)[0][0]],
       ],
       "The column of an entry is the place at the start of the step. The row of an entry is the place at the end of the step.",
     );
@@ -2350,25 +2372,7 @@ const stateText = (names: string[], state: Matrix, unit: string) =>
 const model = (T: Matrix, a: string, b: string, step: string) =>
   `The transition matrix T for one ${step} has ${rows(T)}. The state column has ${a} first and ${b} second.`;
 
-const transitionStates = rotate(
-  (i) => {
-    const [unit, a, b, step] = at(GROUPS, i);
-    const T = transition(...at(STEP_RATES, i));
-    const v0 = [[1000 * (1 + (i % 4))], [1000 * (2 + ((3 * i) % 5))]];
-    const v1 = times(T, v0);
-    const v2 = times(T, v1);
-    const v3 = times(T, v2);
-    return q(
-      `${model(T, a, b, step)} Now there are ${stateText([a, b], v0, unit)}. Predict the next three states.`,
-      [
-        [`Number in ${a} after 1 ${step}`, v1[0][0]],
-        [`Number in ${a} after 2 ${step}s`, v2[0][0]],
-        [`Number in ${a} after 3 ${step}s`, v3[0][0]],
-        [`Number in ${b} after 3 ${step}s`, v3[1][0]],
-      ],
-      "Multiply T by the state column. Use each new state as the input for the next step. The total must stay the same.",
-    );
-  },
+const pastStates = rotate(
   (i) => {
     const [unit, a, b, step] = at(GROUPS, i + 2);
     const T = transition(...at(STEP_RATES, i + 3));
@@ -2424,6 +2428,27 @@ const transitionStates = rotate(
       "Multiply T⁻¹ by the present state. Then think about the meaning of each result.",
     );
   },
+);
+
+const futureStates = rotate(
+  (i) => {
+    const [unit, a, b, step] = at(GROUPS, i);
+    const T = transition(...at(STEP_RATES, i));
+    const v0 = [[1000 * (1 + (i % 4))], [1000 * (2 + ((3 * i) % 5))]];
+    const v1 = times(T, v0);
+    const v2 = times(T, v1);
+    const v3 = times(T, v2);
+    return q(
+      `${model(T, a, b, step)} Now there are ${stateText([a, b], v0, unit)}. Predict the next three states.`,
+      [
+        [`Number in ${a} after 1 ${step}`, v1[0][0]],
+        [`Number in ${a} after 2 ${step}s`, v2[0][0]],
+        [`Number in ${a} after 3 ${step}s`, v3[0][0]],
+        [`Number in ${b} after 3 ${step}s`, v3[1][0]],
+      ],
+      "Multiply T by the state column. Use each new state as the input for the next step. The total must stay the same.",
+    );
+  },
   (i) => {
     const [unit, a, b, step] = at(FLOWS, i + 2);
     const T = transition(...at(STEP_RATES, i + 8));
@@ -2471,8 +2496,11 @@ const skill = (name: string, make: SkillQuestions["make"]): SkillQuestions => ({
 export const b21: SkillQuestions[] = [
   skill("classify-and-analyze-conic-sections", classifyConics),
   skill("construct-a-conic-equation-from-geometric-data", constructConics),
+  skill("write-the-equation-of-a-parabola-from-its-vertex-and-a-point", constructParabolas),
   skill("parametrize-implicitly-defined-conics", parametrizeConics),
+  skill("parametrize-a-hyperbola-with-secant-and-tangent", parametrizeHyperbolas),
   skill("parametrize-the-graph-of-a-function-and-its-inverse", parametrizeFunctions),
+  skill("parametrize-the-inverse-relation-of-a-function", parametrizeInverses),
   skill("determine-vector-angle-and-resultant-length", vectorAngles),
   skill("find-the-angle-between-vectors-using-the-law-of-cosines", lawOfCosinesAngle),
   skill("normalize-a-nonzero-vector", unitVectors),
@@ -2485,8 +2513,11 @@ export const b21: SkillQuestions[] = [
   skill("compute-determinant-and-inverse-of-matrices", findInverse),
   skill("apply-linear-transformations-using-matrices", applyTransformations),
   skill("write-the-matrix-of-a-linear-transformation", transformationMatrices),
+  skill("match-a-matrix-with-a-reflection-or-a-quarter-turn", nameTransformations),
+  skill("write-the-matrix-of-a-rotation-by-any-angle", rotationMatrices),
   skill("interpret-matrices-as-functions", composeTransformations),
   skill("find-the-inverse-of-a-linear-transformation", invertTransformations),
   skill("model-contexts-with-matrices", transitionModels),
-  skill("predict-and-recover-transition-states", transitionStates),
+  skill("predict-and-recover-transition-states", pastStates),
+  skill("predict-future-states-with-a-transition-matrix", futureStates),
 ];

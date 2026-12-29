@@ -20,7 +20,7 @@ type Submission = {
  * The skill that the graded parts of an IM3 exercise prove. The second file corrects and completes
  * the credit file. An exercise that proves no single skill has no entry.
  */
-const exercises: Record<string, string> = { ...credit.assigned, ...exerciseSkills };
+const exercises: Record<string, string | null> = { ...credit.assigned, ...exerciseSkills };
 const checkpoints: Record<string, Record<string, string | null>> = checkpointSkills;
 const format =
   /^math\.(im[123])\.lesson\.(\d+)\.(\d+)\.(?:(checkpoint)|(?:example-(\d+)\.)?independent)$/;
@@ -97,15 +97,20 @@ const checks = new Map(transferSkills.map((check) => [`${check.nodeId}.transfer.
 const partSkills: Record<string, Record<string, string | null>> = checkPartSkills;
 /** The check has 12 questions. Attempt 13 shows the first one again. */
 export const CHECK_QUESTIONS = 12;
-const TANGENT_INVERSE = "math.us-hs.skill.find-an-inverse-rule-on-a-restricted-tangent-domain";
+const SKILL = "math.us-hs.skill.";
+/** These checks change the type of question with the attempt. Some attempts prove another skill. */
+const typeSkills: Record<number, (seed: number) => string | false> = {
+  921: (seed) => seed % 3 === 2 && `${SKILL}find-an-inverse-rule-on-a-restricted-tangent-domain`,
+  925: (seed) => seed % 4 < 2 && `${SKILL}graph-limacons-cardioids-and-polar-circles`,
+  933: (seed) => seed % 3 !== 0 && `${SKILL}parametrize-a-hyperbola-with-secant-and-tangent`,
+};
 
 /** What one attempt of an AP skill check proves: one result for each skill of its parts. */
 export function checkResults(stableActivityId: string | undefined, row: Submission): Result[] {
   const check = checks.get(stableActivityId ?? "");
   if (!check || !row.attemptOrdinal || row.score === undefined || !row.maxScore) return [];
   const seed = (row.attemptOrdinal - 1) % CHECK_QUESTIONS;
-  // Each third question of this check uses tangent.
-  const own = check.row === 921 && seed % 3 === 2 ? TANGENT_INVERSE : check.nodeId;
+  const own = typeSkills[check.row]?.(seed) || check.nodeId;
   const groups = Map.groupBy(row.submissionData.parts, ({ partId }) => {
     const skill = partSkills[check.row]?.[partId];
     return skill === undefined ? own : skill;

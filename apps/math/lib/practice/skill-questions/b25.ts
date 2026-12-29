@@ -174,104 +174,30 @@ const related = (m: Slope, relation: number, i: number): Slope =>
     : relation === 2
       ? at([[-m[0], m[1]], reduce(m[1], m[0]), [m[0] + m[1], m[1]]] as Slope[], i)
       : m;
-/** Ax + By = C for a line, multiplied by a factor. */
-const standardText = (m: Slope, b: number, factor: number) =>
-  standard(coefficients(m, [0, b]).map((x) => x * factor));
-const RELATION_HINT =
-  "Solve each equation for y to find its slope. Compare the slopes. If the slopes are equal, compare the y-intercepts too.";
 const relationFields = (m1: Slope, m2: Slope, relation: number): Field[] => [
   ["Slope of line p", value(m1)],
   ["Slope of line q", value(m2)],
   ["Relation of the two lines", RELATIONS[relation], RELATIONS],
 ];
-const classify = rotate(
-  (i) => {
-    const relation = at(RELATION_ORDER, i);
-    const m1 = at(steep, 4 * i);
-    const m2 = related(m1, relation, i);
-    const b1 = at([2, -3, 5, 1, -4, 6, -2], i);
-    const b2 = relation === 3 ? b1 : b1 + at([3, -5, 4, -2], i);
-    return q(
-      `Line p is ${standardText(m1, b1, 1)}. Line q is ${standardText(m2, b2, relation === 3 ? 3 : 1 + (i % 2))}. Find the two slopes. Then compare the lines. ${FRACTION}`,
-      relationFields(m1, m2, relation),
-      RELATION_HINT,
-    );
-  },
-  (i) => {
-    const relation = at(RELATION_ORDER, i + 7);
-    const m1 = at(steep, 5 * i + 3);
-    const m2 = related(m1, relation, i + 1);
-    const b1 = at([-5, 4, 1, -2, 7, 3], i);
-    const b2 = relation === 3 ? b1 : b1 + at([-4, 2, 6, -7, 5], i);
-    return q(
-      `Line p is y = ${linear(m1, b1)}. Line q is ${standardText(m2, b2, 1 + (i % 3))}. Find the two slopes. Then compare the lines. ${FRACTION}`,
-      relationFields(m1, m2, relation),
-      RELATION_HINT,
-    );
-  },
-  (i) => {
-    const relation = at([2, 1, 0, 1, 2, 0], i);
-    const m1 = at(steep, 2 * i + 1);
-    const m2 = related(m1, relation, i + 2);
-    const a = at(spots, i);
-    // For parallel lines, the second line starts above or below the first line.
-    const c: Point = relation === 0 ? [a[0], a[1] + at([5, -4, 7], i)] : at(spots, 4 * i + 7);
-    return q(
-      `Line p passes through ${pt(a)} and ${pt(move(a, m1, 1 + (i % 3)))}. Line q passes through ${pt(move(c, m2, -1))} and ${pt(move(c, m2, 1 + (i % 2)))}. The two lines are different. Find the two slopes. Then compare the lines. ${FRACTION}`,
-      relationFields(m1, m2, relation),
-      "Find each slope from its two points. Then decide if the slopes are equal or if their product is −1.",
-    );
-  },
-  (i) => {
-    // [kind of line p, kind of line q, relation]
-    const kinds = ["Vertical", "Horizontal", "It rises", "It falls"];
-    const [k1, k2, relation] = at(
-      [
-        [0, 1, 1],
-        [2, 1, 2],
-        [0, 0, 0],
-        [1, 3, 2],
-        [1, 0, 1],
-        [0, 0, 3],
-        [1, 1, 0],
-        [0, 3, 2],
-      ],
-      i,
-    );
-    const step = (
-      [
-        [0, 1],
-        [1, 0],
-        [2, 1],
-        [3, -2],
-      ] as Point[]
-    ).map(([x, y]): Point => [x, y]);
-    const a = at(spots, 3 * i + 1);
-    const go = ([x, y]: Point, kind: number, k: number): Point => [
-      x + step[kind][0] * k,
-      y + step[kind][1] * k,
-    ];
-    const c: Point =
-      relation === 3
-        ? go(a, k1, 8)
-        : relation === 0
-          ? [a[0] + (k1 === 0 ? 3 + (i % 4) : 1), a[1] + (k1 === 0 ? 2 : -5 - (i % 3))]
-          : at(spots, 3 * i + 6);
-    const [s1, s2] = [2 + (i % 5), at([3, -4, 5, -2], i)];
-    const [b, d] = [go(a, k1, s1), go(c, k2, s2)];
-    return q(
-      `Line p passes through A${pt(a)} and B${pt(b)}. Line q passes through C${pt(c)} and D${pt(d)}. Find the change in x on each line. Then describe the lines and compare them.`,
-      [
-        ["Change in x from A to B", b[0] - a[0]],
-        ["Change in x from C to D", d[0] - c[0]],
-        ["Direction of line p", kinds[k1], kinds],
-        ["Direction of line q", kinds[k2], kinds],
-        ["Relation of the two lines", RELATIONS[relation], RELATIONS],
-      ],
-      "Subtract the coordinates in the same order on each line. A slope is not defined if the change in x is 0. For two lines with the same direction, compare their positions.",
-    );
-  },
-);
+const classify = rotate((i) => {
+  const relation = at(RELATION_ORDER, i);
+  const m1 = at(steep, 4 * i + 1);
+  const m2 = related(m1, relation, i);
+  const a = at(spots, i);
+  // A parallel line passes above or below the first point of line p.
+  const c: Point =
+    relation === 3
+      ? a
+      : relation === 0
+        ? [a[0], a[1] + at([5, -4, 7, -6], i)]
+        : at(spots, 4 * i + 7);
+  const factor = 1 + (i % 3);
+  return q(
+    `Line p passes through ${pt(a)} and ${pt(move(a, m1, at([1, -1, 2], i)))}. Line q is ${standard(coefficients(m2, c).map((x) => x * factor))}. Find the two slopes. Then compare the lines. ${FRACTION}`,
+    relationFields(m1, m2, relation),
+    "Find the slope of line p from its two points. Solve the equation of line q for y to find its slope. If the slopes are equal, check if a point of line p is on line q.",
+  );
+});
 
 // ---------- 107: point-slope form to slope-intercept form ----------
 
@@ -510,12 +436,16 @@ const situations: ((k: number) => [string, number, number, number])[] = [
 ];
 const contextForm = (seed: number) => {
   const [text, x, y, m] = at(situations, seed)(Math.floor(seed / situations.length) % 5);
+  const bottom = Array.from({ length: 40 }, (_, n) => n + 1).find(
+    (n) => Math.abs(m * n - Math.round(m * n)) < 1e-9,
+  )!;
+  const slope = reduce(Math.round(m * bottom), bottom);
   return q(
-    `${text} Write an equation in the form y − y₁ = m(x − x₁). Use the pair of x and y values in the text. ${FRACTION}`,
+    `${text} Write an equation in the form y − y₁ = m(x − x₁). Use the pair of x and y values in the text. Then use the equation to find y for x = ${num(x + 2)}. ${FRACTION}`,
     [
-      ["y₁", y],
-      ["m", m],
-      ["x₁", x],
+      ["Slope m", m],
+      equationThrough("Equation for the situation", slope, [x, y], seed % 4),
+      [`y for x = ${num(x + 2)}`, round(y + 2 * m, 6)],
     ],
     "Decide which numbers are the values of x and y at one moment. Then find the change in y for an increase of 1 in x. Think about its sign.",
   );
@@ -543,83 +473,15 @@ const allFormsFields = (m: Slope, p: Point, k: number): Field[] => [
 const FORMS_NOTE = `Write its equation in point-slope form, in the form y = mx + b and in the form Ax + By = C. ${STANDARD}`;
 /** Points with different coordinate sizes, so that the wrong equations are different. */
 const formSpots = spots.filter(([x, y]) => Math.abs(x) !== Math.abs(y));
-const allForms = rotate(
-  (i) => {
-    const m = i % 2 ? at(PARTS, i + 2) : at(WHOLE, i + 1);
-    const p = at(formSpots, 3 * i + 1);
-    const r = move(p, m, at([2, -2, 3, -3, 1], i));
-    return q(
-      `A line passes through ${pt(p)} and ${pt(r)}. ${FORMS_NOTE} ${FRACTION}`,
-      allFormsFields(m, p, i % 4),
-      "Find the slope from the two points. Write the point-slope form. Then multiply out the parentheses and rearrange the terms.",
-    );
-  },
-  (i) => {
-    const m = i % 3 === 0 ? at(WHOLE, i + 4) : at(PARTS, 3 * i + 7);
-    const p = at(formSpots, 5 * i + 3);
-    return q(
-      `A line has slope ${ratio(...m)} and passes through ${pt(p)}. ${FORMS_NOTE} ${FRACTION}`,
-      allFormsFields(m, p, (3 * i + 2) % 4),
-      "Substitute the slope and the point into y − y₁ = m(x − x₁). Then multiply out the parentheses and rearrange the terms.",
-    );
-  },
-  (i) => {
-    const m = i % 4 === 1 ? at(WHOLE, i) : at(PARTS, 5 * i + 1);
-    const p = at(spots, 4 * i + 2);
-    return q(
-      `Write ${pointSlope(m, p)} in the form y = mx + b. Then write it in the form Ax + By = C. For the second form, use integers with A > 0 and no common factor. ${FRACTION}`,
-      [["m", value(m)], ["b", start(m, p)], ...standardFields(m, p)],
-      "Multiply out the parentheses. Get y alone for the first form. For the second form, remove fractions and put both variable terms on one side.",
-    );
-  },
-  (i) => {
-    const m = i % 3 === 2 ? at(WHOLE, i + 2) : at(PARTS, 7 * i + 5);
-    const b = at([4, -7, 9, 3, -5, 1, -2], i);
-    const p = onLine(m, b, at([2, -1, 3, -2, 1], i));
-    return q(
-      `A line has the equation y = ${linear(m, b)}. Write it in the form y − y₁ = m(x ${p[0] < 0 ? "+" : "−"} ${Math.abs(p[0])}). Then write it in the form Ax + By = C. ${STANDARD} ${FRACTION}`,
-      [["y₁", p[1]], ["m", value(m)], ...standardFields(m, p)],
-      `The point-slope form contains the point of the line with x = ${num(p[0])}. Find its y-coordinate. For the last form, remove fractions first.`,
-    );
-  },
-  (i) => {
-    // [A, B, C, the common denominator]
-    const [a, b, c, d] = at(
-      [
-        [9, -8, 2, 12],
-        [4, 3, 10, 6],
-        [5, -2, 15, 10],
-        [3, 10, -8, 12],
-        [8, -9, 6, 12],
-        [6, 5, 20, 15],
-        [2, -15, 6, 10],
-        [3, 8, 18, 24],
-        [10, -3, 9, 15],
-        [5, 6, -14, 8],
-        [4, -21, 14, 28],
-        [15, 4, 6, 20],
-      ],
-      i,
-    );
-    const part = (n: number, name = "") => term(reduce(n, d), name);
-    const constant = ratio(-c, d);
-    const text =
-      i % 2
-        ? `${part(a, "x")} = ${part(-b, "y")}${then(ratio(c, d))}`
-        : `${part(-b, "y")}${then(part(-a, "x"))}${then(constant.startsWith("−") ? constant.slice(1) : `−${constant}`)} = 0`;
-    return q(
-      `Write ${text} in the form y = mx + b. Then write it in the form Ax + By = C. ${STANDARD} ${FRACTION}`,
-      [
-        ["m", -a / b],
-        ["b", c / b],
-        ["A", a],
-        ["B", b],
-        ["C", c],
-      ],
-      "Multiply each term by the least common denominator. Then put the two variable terms on one side and the constant on the other side.",
-    );
-  },
-);
+const allForms = rotate((i) => {
+  const m = i % 3 === 0 ? at(WHOLE, i + 4) : at(PARTS, 3 * i + 7);
+  const p = at(formSpots, 5 * i + 3);
+  return q(
+    `A line has slope ${ratio(...m)} and passes through ${pt(p)}. ${FORMS_NOTE} ${FRACTION}`,
+    allFormsFields(m, p, (3 * i + 2) % 4),
+    "Substitute the slope and the point into y − y₁ = m(x − x₁). Then multiply out the parentheses and rearrange the terms.",
+  );
+});
 
 // ---------- 112 and 113: parallel and perpendicular lines through a point ----------
 
@@ -1185,14 +1047,13 @@ const classifyPlots = rotate(
     const d = at(DATA, 3 * i + 5);
     const points = dataPoints(d, i + 2);
     return q(
-      `The graph shows ${d.text}: ${list(points)}. Compare each point with the next point to the right. Count the increases and decreases in the vertical value. Then look at all the points and classify the correlation.`,
+      `The pairs give ${d.text}, in no special order: ${list([3, 0, 5, 2, 6, 1, 4].map((k) => points[k]))}. Make a scatter plot on paper. Compare each point with the next point to the right. Count the increases and decreases in the vertical value. Then look at all the points and classify the correlation.`,
       [
         ["Number of increases", changes(points, 1)],
         ["Number of decreases", changes(points, -1)],
         ["Type of correlation", TYPES[d.type], TYPES],
       ],
-      "Follow the points from left to right. Compare the points on the left side with the points on the right side. Some small exceptions are possible.",
-      scatter(points),
+      "Plot the pairs first. Then follow the points from left to right. Compare the points on the left side with the points on the right side. Some small exceptions are possible.",
     );
   },
   (i) => {
@@ -1217,7 +1078,7 @@ const classifyPlots = rotate(
     const top = points.reduce((a, b) => (b[1] > a[1] ? b : a));
     const single = points.filter((p) => p[1] === top[1]).length === 1;
     return q(
-      "Read the scatter plot. Give the heights of the first and last points. Then classify the correlation of all the points.",
+      `Make a scatter plot of these pairs on paper: ${list([4, 1, 6, 3, 0, 5, 2].map((k) => points[k]))}. The pairs are in no special order. Give the heights of the first and last points from left to right. Then classify the correlation of all the points.`,
       [
         ["Height of the point farthest to the left", first[1]],
         ["Height of the point farthest to the right", last[1]],
@@ -1226,8 +1087,7 @@ const classifyPlots = rotate(
           : ["Height of the highest point", top[1]],
         ["Type of correlation", TYPES[type], TYPES],
       ],
-      "Read the horizontal axis first and then the vertical axis. For the correlation, use all the points and not only the first and last points.",
-      scatter(points),
+      "Plot the pairs first. The first number is the horizontal value. For the correlation, use all the points and not only the first and last points.",
     );
   },
 );
@@ -1294,7 +1154,7 @@ const compareFits = rotate(
     const above = (c: number) => points.filter(([x, y]) => y > m * x + c).length;
     const below = (c: number) => points.filter(([x, y]) => y < m * x + c).length;
     return q(
-      `The scatter plot shows ${list(points)}. Two lines of fit are f: y = ${linear([m, 1], bf)} and g: y = ${linear([m, 1], bg)}. They have the same slope. Count the data points above and below each line. Do not count a point on the line. Then select the better line of fit.`,
+      `The scatter plot shows ${list(points)}. Two lines of fit are f: y = ${linear([m, 1], bf)} and g: y = ${linear([m, 1], bg)}. They have the same slope. Find the prediction of each line at each x-value. Count the data points above and below each line. Do not count a point on the line. Then select the better line of fit.`,
       [
         ["Data points above line f", above(bf)],
         ["Data points below line f", below(bf)],
@@ -1303,40 +1163,6 @@ const compareFits = rotate(
         ["Better line of fit", LINES[goodFirst ? 0 : 1], LINES],
       ],
       "Find the height of each line at each x-value. A good line of fit goes through the middle of the data. It does not have all the points on one side.",
-      scatter(points),
-    );
-  },
-  (i) => {
-    const m = at([2, -2, 1, 3, -1], i);
-    const last = 5 + (i % 3);
-    const low = (m < 0 ? 1 - m * last : 2) + (i % 4);
-    const e = at(SPREAD, 2 * i + 3);
-    const xs = [1, 2, 3, last - 1, last].map((x, k) =>
-      k < 3 && last > 5 ? x : k + 1 + (k > 2 ? last - 5 : 0),
-    );
-    const points = xs.map((x, k): Point => [x, low + m * (x - 1) + e[k]]);
-    const line = (left: number, right: number): Point[] => [
-      [1, low + left],
-      [last, low + m * (last - 1) + right],
-    ];
-    const good = line(at([0, 1, 0], i), at([0, 0, -1, 1], i));
-    // The other line has too little slope, too much slope or a wrong height.
-    const s = Math.sign(m);
-    const bad = at([line(3 * s, -4 * s), line(-4 * s, 3 * s), line(4, 4), line(5 * s, -3 * s)], i);
-    const goodFirst = i % 5 === 0 || i % 5 === 3 || i % 5 === 4;
-    const [f, g] = goodFirst ? [good, bad] : [bad, good];
-    const [p, r] = [points[0], points[4]];
-    const gap = (a: Point, b: Point) => Math.abs(a[1] - b[1]);
-    return q(
-      `A scatter plot shows ${list(points)}. Line f goes through ${pt(f[0])} and ${pt(f[1])}. Line g goes through ${pt(g[0])} and ${pt(g[1])}. Draw both lines on a plot. Find how far each line is from the first and last data points in the vertical direction. Then select the better fit for all the points.`,
-      [
-        [`Distance from line f to the data point at x = 1`, gap(f[0], p)],
-        [`Distance from line f to the data point at x = ${last}`, gap(f[1], r)],
-        [`Distance from line g to the data point at x = 1`, gap(g[0], p)],
-        [`Distance from line g to the data point at x = ${last}`, gap(g[1], r)],
-        ["Better line of fit", LINES[goodFirst ? 0 : 1], LINES],
-      ],
-      "Subtract the two heights at the same x-value. Then compare the direction of each line with the direction of all the data points.",
       scatter(points),
     );
   },
@@ -1491,130 +1317,52 @@ const createContexts = rotate(
 
 // ---------- 123: draw lines of fit ----------
 
-const ACTIONS = [
-  "Keep the line",
-  "Move the line up",
-  "Move the line down",
-  "Turn the line to a different direction",
-];
-/** Positions of six data points above a line with the correct direction. No point is on the line. */
-const BALANCED = [
-  [1, -1, -1, 1, 1, -1],
-  [-1, 1, 1, -1, -1, 1],
-  [1, -1, 1, -1, 1, -1],
-  [-1, -1, 1, 1, -1, 1],
-  [1, 1, -1, -1, 1, -1],
-];
-const drawLines = rotate(
-  (i) => {
-    const action = at([0, 3, 1, 2, 0, 1, 3, 2, 1], i);
-    const m = at([1, -1, 2, -2, 1, 2, -1], i);
-    const e = at(BALANCED, i);
-    const b = (m < 0 ? 5 - 7 * m : 5) + (i % 4);
-    // The line that the student sees is the good line, a moved line or a line with a wrong slope.
-    const shift = action === 1 ? -3 : action === 2 ? 3 : 0;
-    const wrong = action === 3 ? -m : m;
-    const c = action === 3 ? b + 4 * (m - wrong) : b + shift;
-    const xs = action === 3 ? [1, 2, 3, 5, 6, 7] : [1, 2, 3, 4, 5, 6];
-    const points = xs.map((x, k): Point => [
-      x,
-      m * x + b + e[k] * (action === 3 && i % 2 ? -1 : 1),
-    ]);
-    const extra = action === 1 || action === 2 ? (i % 2) * Math.sign(-shift) * -5 : 0;
-    // One exception is on the other side of a line that is too low or too high.
-    if (extra) points[2 + (i % 3)][1] += extra;
-    const ends: Point[] = [0, 8].map((x) => [x, wrong * x + c]);
-    const above = points.filter(([x, y]) => y > wrong * x + c).length;
-    return q(
-      `A student draws the dashed line through ${pt(ends[0])} and ${pt(ends[1])} as a line of fit for these data: ${list(points)}. Count the data points above and below the line. Then select the best change.`,
-      [
-        ["Data points above the line", above],
-        ["Data points below the line", points.length - above],
-        ["Best change", ACTIONS[action], ACTIONS],
-      ],
-      "First check that the line and the data have the same direction. Then check that the line goes through the middle of the points.",
-      scatter(points, ends),
-    );
-  },
-  (i) => {
-    const m = at([2, -1, 1, -2, 3], i);
-    const e = at(SPREAD, 3 * i + 1);
-    const b = (m < 0 ? 4 - 6 * m : 4) + (i % 4);
-    const xs = at(
-      [
-        [1, 2, 3, 4, 5],
-        [0, 2, 3, 4, 6],
-        [1, 2, 4, 5, 6],
-      ],
-      i,
-    );
-    const points = xs.map((x, k): Point => [x, m * x + b + e[k]]);
-    const [l, r] = at(
-      [
-        [0, 5],
-        [1, 6],
-        [0, 6],
-        [2, 5],
-      ],
-      i,
-    );
-    const pairOf = (left: number, right: number) =>
-      `${pt([l, m * l + b + left])} and ${pt([r, m * r + b + right])}`;
-    const flip = m * (r - l);
-    const k = 7 + (i % 3);
-    return q(
-      `Plot these data on paper: ${list(points)}. Four students each draw a line through two points. Select the best line of fit. Then use this line for the other answers.`,
-      [
-        pick(
-          "The best line goes through",
-          pairOf(0, 0),
-          [
-            pairOf(at([4, 5], i), at([4, 5], i)),
-            pairOf(at([-4, -5, -4], i), at([-4, -5, -4], i)),
-            pairOf(flip, -flip),
-          ],
-          (3 * i + 1) % 4,
-        ),
-        ["Data points above the best line", e.filter((v) => v > 0).length],
-        ["Data points below the best line", e.filter((v) => v < 0).length],
-        [`Prediction of the best line at x = ${k}`, m * k + b],
-      ],
-      "Draw each line on your plot. The best line follows the direction of the data and goes through the middle. Continue it with the same steps for the prediction.",
-    );
-  },
-  (i) => {
-    const m = at([1, 2, -1, 3, -2], i);
-    const b = (m < 0 ? 2 - 6 * m : 1) + (i % 3);
-    // Vertical positions of the data points above the first line. All are different.
-    const up = at(
-      [
-        [3, 1, 4, 2, 6],
-        [5, 2, 3, 1, 4],
-        [2, 5, 4, 7, 3],
-        [4, 6, 1, 5, 3],
-        [1, 3, 2, 6, 5],
-        [6, 4, 7, 2, 5],
-        [2, 4, 0, 3, 5],
-      ],
-      i,
-    ).map((u) => (i % 4 === 2 ? -u : u));
-    const base = i % 4 === 2 ? b + 7 : b;
-    const points = up.map((u, k): Point => [k + 1, m * (k + 1) + base + u]);
-    const middle = [...up].sort((p, r) => p - r)[2];
-    const ends: Point[] = [0, 6].map((x) => [x, m * x + base]);
-    const to = 6 + (i % 2);
-    return q(
-      `The data are ${list(points)}. The dashed line goes through ${pt(ends[0])} and ${pt(ends[1])}. Its direction is correct, but its position is wrong. Move the line straight up or down. Stop when one data point is on the line, two points are above it and two points are below it.`,
-      [
-        ["Units to move the line (negative for down)", middle],
-        ["x-coordinate of the data point on the moved line", up.indexOf(middle) + 1],
-        [`Prediction of the moved line at x = ${to}`, m * to + base + middle],
-      ],
-      "Find the vertical distance from the dashed line to each data point. Put the five distances in order. Think about the point that must be in the middle.",
-      scatter(points, ends),
-    );
-  },
-);
+const drawLines = rotate((i) => {
+  const m = at([2, -1, 1, -2, 3], i);
+  const e = at(SPREAD, 3 * i + 1);
+  const b = (m < 0 ? 4 - 6 * m : 4) + (i % 4);
+  const xs = at(
+    [
+      [1, 2, 3, 4, 5],
+      [0, 2, 3, 4, 6],
+      [1, 2, 4, 5, 6],
+    ],
+    i,
+  );
+  const points = xs.map((x, k): Point => [x, m * x + b + e[k]]);
+  const [l, r] = at(
+    [
+      [0, 5],
+      [1, 6],
+      [0, 6],
+      [2, 5],
+    ],
+    i,
+  );
+  const pairOf = (left: number, right: number) =>
+    `${pt([l, m * l + b + left])} and ${pt([r, m * r + b + right])}`;
+  const flip = m * (r - l);
+  const k = 7 + (i % 3);
+  return q(
+    `Plot these data on paper: ${list(points)}. Four students each draw a line through two points. Select the best line of fit. Then use this line for the other answers.`,
+    [
+      pick(
+        "The best line goes through",
+        pairOf(0, 0),
+        [
+          pairOf(at([4, 5], i), at([4, 5], i)),
+          pairOf(at([-4, -5, -4], i), at([-4, -5, -4], i)),
+          pairOf(flip, -flip),
+        ],
+        (3 * i + 1) % 4,
+      ),
+      ["Data points above the best line", e.filter((v) => v > 0).length],
+      ["Data points below the best line", e.filter((v) => v < 0).length],
+      [`Prediction of the best line at x = ${k}`, m * k + b],
+    ],
+    "Draw each line on your plot. The best line follows the direction of the data and goes through the middle. Continue it with the same steps for the prediction.",
+  );
+});
 
 // ---------- 124: estimate the input ----------
 

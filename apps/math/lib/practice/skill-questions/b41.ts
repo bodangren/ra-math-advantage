@@ -184,14 +184,6 @@ const SEGMENT_PROOFS: SegmentProof[] = [
   },
   ([a, b, c], i) => {
     const x = 3 + i;
-    const [m, k] = at(
-      [
-        [3, 1],
-        [2, 5],
-        [4, 3],
-      ] as const,
-      i,
-    );
     const half = 4 * x + 2 + (i % 5);
     return {
       setup: `Given: ${b} is the midpoint of ${segment(a + c)}. Prove: ${a}${b} + ${a}${b} = ${a}${c}.`,
@@ -224,20 +216,12 @@ const SEGMENT_PROOFS: SegmentProof[] = [
         },
         { statement: `${a}${b} + ${a}${b} = ${a}${c}`, reason: SUB },
       ],
-      extra: `In this figure, ${a}${b} = ${worth(half, m, x)} and ${b}${c} = ${worth(half, k, x)}, in centimeters. Find ${a}${c}.`,
+      extra: `In this figure, ${a}${b} = ${half} cm. Find ${a}${c}.`,
       result: [`Length ${a}${c} (centimeters)`, 2 * half],
     };
   },
   ([a, b, c, d, m, n], i) => {
     const x = 2 + (i % 9);
-    const [p, r] = at(
-      [
-        [5, 2],
-        [3, 1],
-        [4, 2],
-      ] as const,
-      i,
-    );
     const half = 5 * x + 1 + (i % 4);
     return {
       setup: `Given: ${a}${b} = ${c}${d}. Point ${m} is the midpoint of ${segment(a + b)}, and point ${n} is the midpoint of ${segment(c + d)}. Prove: ${a}${m} = ${c}${n}.`,
@@ -276,63 +260,54 @@ const SEGMENT_PROOFS: SegmentProof[] = [
         },
         { statement: `${a}${m} = ${c}${n}`, reason: DIVIDE },
       ],
-      extra: `In this figure, ${a}${m} = ${worth(half, p, x)} and ${c}${n} = ${worth(half, r, x)}, in centimeters. Find ${a}${b}.`,
+      extra: `In this figure, ${c}${n} = ${half} cm. Find ${a}${b}.`,
       result: [`Length ${a}${b} (centimeters)`, 2 * half],
     };
   },
-  ([a, b, c, d], i) => {
-    const x = 4 + (i % 7);
-    const [p, s] = at(
-      [
-        [5, 2],
-        [4, 1],
-        [7, 3],
-        [6, 2],
-      ] as const,
-      i,
-    );
-    const first = 1 + (i % 6);
-    const last = (p - s) * x + first;
-    const middle = 5 + ((i * 3) % 8);
-    const k = p - s;
+  ([a, b, c, d, e, f], i) => {
+    const part = 5 + i;
+    const rest = 4 + ((i * 7) % 12);
     return {
-      setup: `Points ${a}, ${b}, ${c} and ${d} are on a line in that order. In centimeters, ${a}${b} = ${lin(p, first)}, ${b}${c} = ${middle} and ${c}${d} = ${lin(s, last)}. Given: ${a}${b} = ${c}${d}. Prove: x = ${x}.`,
+      setup: `Point ${b} is between ${a} and ${c}. Point ${e} is between ${d} and ${f}. Given: ${congruent(a + c, d + f)} and ${congruent(a + b, d + e)}. Prove: ${congruent(b + c, e + f)}.`,
       rows: [
-        { statement: `${a}${b} = ${c}${d}`, reason: GIVEN },
+        { statement: `${congruent(a + c, d + f)} and ${congruent(a + b, d + e)}`, reason: GIVEN },
         {
-          statement: `${lin(p, first)} = ${lin(s, last)}`,
+          statement: `${a}${c} = ${d}${f} and ${a}${b} = ${d}${e}`,
+          reason: DCS,
+          wrong: [
+            `${a}${c} = ${d}${e} and ${a}${b} = ${d}${f}`,
+            `${a}${b} = ${b}${c} and ${d}${e} = ${e}${f}`,
+            `${a}${c} = 2${a}${b} and ${d}${f} = 2${d}${e}`,
+          ],
+        },
+        {
+          statement: `${a}${b} + ${b}${c} = ${a}${c} and ${d}${e} + ${e}${f} = ${d}${f}`,
+          reason: SAP,
+          wrong: [
+            `${a}${b} + ${a}${c} = ${b}${c} and ${d}${e} + ${d}${f} = ${e}${f}`,
+            `${a}${b} + ${d}${e} = ${a}${c} and ${b}${c} + ${e}${f} = ${d}${f}`,
+            `${a}${c} + ${b}${c} = ${a}${b} and ${d}${f} + ${e}${f} = ${d}${e}`,
+          ],
+        },
+        {
+          statement: `${a}${b} + ${b}${c} = ${a}${b} + ${e}${f}`,
           reason: SUB,
           also: [TRANSITIVE_C],
           wrong: [
-            `${lin(p, last)} = ${lin(s, first)}`,
-            `${lin(p, first + middle)} = ${lin(s, last)}`,
-            `${lin(p, first)} = ${middle}`,
+            `${a}${b} + ${b}${c} = ${a}${c} + ${e}${f}`,
+            `${a}${c} + ${b}${c} = ${a}${b} + ${e}${f}`,
+            `${a}${b} + ${d}${e} = ${b}${c} + ${e}${f}`,
           ],
         },
         {
-          statement: `${lin(k, first)} = ${last}`,
+          statement: `${b}${c} = ${e}${f}`,
           reason: SUBTRACT,
-          also: [ADD],
-          wrong: [
-            `${lin(p + s, first)} = ${last}`,
-            `${lin(k, last)} = ${first}`,
-            `${lin(k, -first)} = ${last}`,
-          ],
+          wrong: [`${b}${c} = ${d}${e}`, `${a}${b} = ${e}${f}`, `${b}${c} = ${d}${f}`],
         },
-        {
-          statement: `${times(k, "x")} = ${last - first}`,
-          reason: SUBTRACT,
-          also: [ADD],
-          wrong: [
-            `${times(k, "x")} = ${last + first}`,
-            `${times(k, "x")} = ${last}`,
-            `${times(k, "x")} = ${num(first - last)}`,
-          ],
-        },
-        { statement: `x = ${x}`, reason: DIVIDE },
+        { statement: congruent(b + c, e + f), reason: DCS },
       ],
-      extra: `Use the value of x to find ${a}${c}.`,
-      result: [`Length ${a}${c} (centimeters)`, p * x + first + middle],
+      extra: `In this figure, ${a}${c} = ${part + rest} cm and ${d}${e} = ${part} cm. Find ${e}${f}.`,
+      result: [`Length ${e}${f} (centimeters)`, rest],
     };
   },
   ([a, b, c, d], i) => {
@@ -368,14 +343,6 @@ const SEGMENT_PROOFS: SegmentProof[] = [
   },
   ([a, b, c, d, e, f], i) => {
     const x = 5 + i;
-    const [p, s] = at(
-      [
-        [3, 2],
-        [5, 3],
-        [4, 1],
-      ] as const,
-      i,
-    );
     const length = 5 * x + 3 + (i % 7);
     return {
       setup: `Three planks have the lengths ${a}${b}, ${c}${d} and ${e}${f}. Given: ${congruent(a + b, c + d)} and ${congruent(e + f, c + d)}. Prove: ${congruent(a + b, e + f)}.`,
@@ -407,14 +374,14 @@ const SEGMENT_PROOFS: SegmentProof[] = [
         },
         { statement: congruent(a + b, e + f), reason: DCS },
       ],
-      extra: `For these planks, ${a}${b} = ${worth(length, p, x)} and ${e}${f} = ${worth(length, s, x)}, in centimeters. Find ${c}${d}.`,
-      result: [`Length ${c}${d} (centimeters)`, length],
+      extra: `For these planks, ${a}${b} = ${length} cm. Find the total length of the planks ${c}${d} and ${e}${f}.`,
+      result: [`${c}${d} + ${e}${f} (centimeters)`, 2 * length],
     };
   },
   ([a, b, c], i) => {
     const x = 3 + i;
     const half = 2 * x + 5 + (i % 6);
-    const m = at([5, 7, 6], i);
+
     return {
       setup: `Point ${b} is on ${segment(a + c)}, between ${a} and ${c}. Given: ${a}${c} = 2${a}${b}. Prove: ${b} is the midpoint of ${segment(a + c)}.`,
       rows: [
@@ -446,7 +413,7 @@ const SEGMENT_PROOFS: SegmentProof[] = [
         { statement: congruent(a + b, b + c), reason: DCS, also: [MID] },
         { statement: `${b} is the midpoint of ${segment(a + c)}`, reason: MID, also: [DCS] },
       ],
-      extra: `In this figure, ${a}${c} = ${worth(2 * half, m, x)} and ${a}${b} = ${worth(half, 2, x)}, in centimeters. Find ${b}${c}.`,
+      extra: `In this figure, ${a}${c} = ${2 * half} cm. Find ${b}${c}.`,
       result: [`Length ${b}${c} (centimeters)`, half],
     };
   },
@@ -551,12 +518,12 @@ const segmentProof = (seed: number) => {
 const DSA = "Definition of supplementary angles";
 const DCOM = "Definition of complementary angles";
 const DCA = "Definition of congruent angles";
-const AAP = "Angle Addition Postulate";
+
 const DRA = "Definition of right angle";
-const DPL = "Definition of perpendicular lines";
+
 const LINEAR = "Angles in a linear pair are supplementary";
 const VERTICAL = "Vertical angles are congruent";
-const ANGLE_REASONS = [DSA, SUB, DCA, SUBTRACT, DCOM, AAP, DRA, LINEAR];
+const ANGLE_REASONS = [DSA, SUB, DCA, SUBTRACT, DCOM, VERTICAL, DRA, LINEAR];
 
 type AngleProof = (n: number[], i: number) => Proof;
 /** Two angles that make the total with the same angle. */
@@ -564,16 +531,7 @@ const sameAngle =
   (total: 90 | 180): AngleProof =>
   ([a, b, c], i) => {
     const [word, reason] = total === 180 ? ["supplementary", DSA] : ["complementary", DCOM];
-    const x = 5 + i;
     const measure = (total === 180 ? 61 : 23) + ((i * 7) % 40);
-    const [p, r] = at(
-      [
-        [4, 1],
-        [5, 2],
-        [3, 2],
-      ] as const,
-      i,
-    );
     const [A, B, C] = [a, b, c].map((n) => `m∠${n}`);
     return {
       setup: `Given: ∠${a} and ∠${b} are ${word}. ∠${c} and ∠${b} are ${word}. Prove: ∠${a} ≅ ∠${c}.`,
@@ -607,7 +565,7 @@ const sameAngle =
         },
         { statement: `∠${a} ≅ ∠${c}`, reason: DCA },
       ],
-      extra: `In this figure, ${A} = ${deg(worth(measure, p, x))} and ${C} = ${deg(worth(measure, r, x))}. Find ${B}.`,
+      extra: `In this figure, ${C} = ${measure}°. Find ${B}.`,
       result: [`${B} (degrees)`, total - measure],
     };
   };
@@ -751,119 +709,100 @@ const crossingLines: AngleProof = ([a, b, c], i) => {
     result: [`${C} (degrees)`, first],
   };
 };
-const perpendicularLines: AngleProof = ([a, b], i) => {
+const besideRight: AngleProof = ([a, b], i) => {
   const [A, B] = [`m∠${a}`, `m∠${b}`];
   const x = 9 + i;
   const p = at([4, 3, 5], i);
-  const [m, n] = at(["mn", "jk", "pq", "st"], i);
   return {
-    setup: `Lines ${m} and ${n} intersect and form the adjacent angles ∠${a} and ∠${b}. Given: ${m} ⊥ ${n}. Prove: ∠${a} ≅ ∠${b}.`,
+    setup: `Given: ∠${a} and ∠${b} form a linear pair, and ∠${a} is a right angle. Prove: ∠${b} is a right angle.`,
     rows: [
-      { statement: `${m} ⊥ ${n}`, reason: GIVEN },
       {
-        statement: `∠${a} and ∠${b} are right angles`,
-        reason: DPL,
-        also: [DRA],
+        statement: `∠${a} and ∠${b} form a linear pair, and ∠${a} is a right angle`,
+        reason: GIVEN,
+      },
+      {
+        statement: `${A} + ${B} = 180° and ${A} = 90°`,
+        reason: "Definitions of a linear pair and of a right angle",
         wrong: [
-          `∠${a} and ∠${b} are complementary`,
-          `∠${a} and ∠${b} are vertical angles`,
-          `∠${a} and ∠${b} are acute angles`,
+          `${A} + ${B} = 90° and ${A} = 90°`,
+          `${A} + ${B} = 180° and ${A} = 45°`,
+          `${A} = ${B} + 180° and ${A} = 90°`,
         ],
       },
       {
-        statement: `${A} = 90° and ${B} = 90°`,
-        reason: DRA,
-        wrong: [`${A} + ${B} = 90°`, `${A} = 45° and ${B} = 45°`, `${A} = 180° and ${B} = 180°`],
+        statement: `90° + ${B} = 180°`,
+        reason: SUB,
+        wrong: [`90° + ${B} = 90°`, `${A} + 90° = ${B}`, `180° + ${B} = 90°`],
       },
       {
-        statement: `${A} = ${B}`,
-        reason: SUB,
-        wrong: [`${A} = 2${B}`, `${A} + ${B} = 90°`, `${A} = ${B} + 90°`],
+        statement: `${B} = 90°`,
+        reason: SUBTRACT,
+        wrong: [`${B} = 180°`, `${B} = 45°`, `${B} = 270°`],
       },
-      { statement: `∠${a} ≅ ∠${b}`, reason: DCA },
+      { statement: `∠${b} is a right angle`, reason: DRA },
     ],
     extra: `In this figure, ${B} = ${deg(worth(90, p, x))}. Find x.`,
     result: ["x", x],
   };
 };
-const insideRight: AngleProof = (_, i) => {
-  const [a, b, c, d] = at(["ABCD", "KLMN", "RSTU", "PQRS"], i);
-  const [w, p, r] = [`m∠${a}${b}${c}`, `m∠${a}${b}${d}`, `m∠${d}${b}${c}`];
-  const x = 5 + i;
-  const last = 24 + ((i * 13) % 45);
-  const [s, t] = at(
-    [
-      [2, 3],
-      [1, 4],
-      [3, 2],
-    ] as const,
-    i,
-  );
+const verticalSupplement: AngleProof = ([a, b, c], i) => {
+  const [A, B, C] = [a, b, c].map((n) => `m∠${n}`);
+  const third = 38 + ((i * 13) % 97);
   return {
-    setup: `Point ${d} is in the interior of ∠${a}${b}${c}. Given: ∠${a}${b}${c} is a right angle. Prove: ∠${a}${b}${d} and ∠${d}${b}${c} are complementary.`,
+    setup: `Given: ∠${a} and ∠${b} are vertical angles. ∠${b} and ∠${c} are supplementary. Prove: ∠${a} and ∠${c} are supplementary.`,
     rows: [
-      { statement: `∠${a}${b}${c} is a right angle`, reason: GIVEN },
       {
-        statement: `${w} = 90°`,
-        reason: DRA,
-        wrong: [`${w} = 180°`, `${w} = 45°`, `${p} = 90°`],
+        statement: `∠${a} and ∠${b} are vertical angles, and ∠${b} and ∠${c} are supplementary`,
+        reason: GIVEN,
       },
       {
-        statement: `${p} + ${r} = ${w}`,
-        reason: AAP,
-        wrong: [`${p} + ${w} = ${r}`, `${w} + ${r} = ${p}`, `${p} = ${r}`],
+        statement: `∠${a} ≅ ∠${b}`,
+        reason: VERTICAL,
+        wrong: [`∠${b} ≅ ∠${c}`, `∠${a} ≅ ∠${c}`, `∠${a} and ∠${b} are supplementary`],
       },
       {
-        statement: `${p} + ${r} = 90°`,
+        statement: `${A} = ${B}`,
+        reason: DCA,
+        wrong: [`${B} = ${C}`, `${A} = ${C}`, `${A} + ${B} = 180°`],
+      },
+      {
+        statement: `${B} + ${C} = 180°`,
+        reason: DSA,
+        wrong: [`${B} + ${C} = 90°`, `${A} + ${B} = 180°`, `${B} = 180° and ${C} = 180°`],
+      },
+      {
+        statement: `${A} + ${C} = 180°`,
         reason: SUB,
-        wrong: [`${p} + ${r} = 180°`, `${p} − ${r} = 90°`, `${p} + ${w} = 90°`],
+        wrong: [`${A} + ${C} = 90°`, `${A} + ${B} = 180°`, `${A} − ${C} = 180°`],
       },
-      { statement: `∠${a}${b}${d} and ∠${d}${b}${c} are complementary`, reason: DCOM },
+      { statement: `∠${a} and ∠${c} are supplementary`, reason: DSA },
     ],
-    extra: `In this figure, ${p} = ${deg(worth(90 - last, s, x))} and ${r} = ${deg(worth(last, t, x))}. Find ${r}.`,
-    result: [`${r} (degrees)`, last],
+    extra: `In this figure, ${A} = ${third}°. Find ${C}.`,
+    result: [`${C} (degrees)`, 180 - third],
   };
 };
-const overlapping: AngleProof = (_, i) => {
-  const [a, b, c, d] = at(["ABCD", "KLMN", "RSTU", "WXYZ"], i);
-  const o = at([..."OPQV"], i);
-  const [ab, bc, cd, ac, bd] = [a + o + b, b + o + c, c + o + d, a + o + c, b + o + d].map(
-    (n) => `m∠${n}`,
-  );
-  const outer = 21 + ((i * 5) % 26);
-  const middle = 15 + ((i * 7) % 31);
+const equalComplements: AngleProof = ([a, b], i) => {
+  const [A, B] = [`m∠${a}`, `m∠${b}`];
+  const x = 4 + i;
+  const p = at([3, 2, 4], i);
   return {
-    setup: `The rays ${o}${a}, ${o}${b}, ${o}${c} and ${o}${d} start at ${o}, in that order, inside one half-plane. Given: ${ab} = ${cd}. Prove: ∠${a}${o}${c} ≅ ∠${b}${o}${d}.`,
+    setup: `Given: ∠${a} and ∠${b} are complementary, and ${A} = ${B}. Prove: ${A} = 45°.`,
     rows: [
-      { statement: `${ab} = ${cd}`, reason: GIVEN },
+      { statement: `∠${a} and ∠${b} are complementary, and ${A} = ${B}`, reason: GIVEN },
       {
-        statement: `${ab} + ${bc} = ${cd} + ${bc}`,
-        reason: ADD,
-        also: [SUB],
-        wrong: [
-          `${ab} + ${bc} = ${cd} + ${ab}`,
-          `${ab} + ${cd} = ${bc} + ${bc}`,
-          `${ab} − ${bc} = ${cd} + ${bc}`,
-        ],
+        statement: `${A} + ${B} = 90°`,
+        reason: DCOM,
+        wrong: [`${A} + ${B} = 180°`, `${A} = 90° and ${B} = 90°`, `${A} = ${B} + 90°`],
       },
       {
-        statement: `${ab} + ${bc} = ${ac} and ${cd} + ${bc} = ${bd}`,
-        reason: AAP,
-        wrong: [
-          `${ab} + ${ac} = ${bc} and ${cd} + ${bd} = ${bc}`,
-          `${ab} + ${cd} = ${ac} and ${cd} + ${ab} = ${bd}`,
-          `${ac} + ${bc} = ${ab} and ${bd} + ${bc} = ${cd}`,
-        ],
-      },
-      {
-        statement: `${ac} = ${bd}`,
+        statement: `2${A} = 90°`,
         reason: SUB,
-        wrong: [`${ac} = ${bc}`, `${ab} = ${bd}`, `${bc} = ${bd}`],
+        wrong: [`2${A} = 180°`, `${A} = 90°`, `2${A} = 2${B} + 90°`],
       },
-      { statement: `∠${a}${o}${c} ≅ ∠${b}${o}${d}`, reason: DCA },
+      { statement: `${A} = 45°`, reason: DIVIDE },
     ],
-    extra: `In this figure, ${ac} = ${outer + middle}° and ${bc} = ${middle}°. Find m∠${a}${o}${d}.`,
-    result: [`m∠${a}${o}${d} (degrees)`, 2 * outer + middle],
+    extra: `In this figure, ${B} = ${deg(worth(45, p, x))}. Find x.`,
+    result: ["x", x],
   };
 };
 const verticalComplement: AngleProof = ([a, b, c], i) => {
@@ -908,12 +847,12 @@ const verticalComplement: AngleProof = ([a, b, c], i) => {
 const ANGLE_PROOFS: AngleProof[] = [
   sameAngle(180),
   rightAngles,
-  insideRight,
+  verticalSupplement,
   equalAngles(90),
   crossingLines,
-  overlapping,
+  equalComplements,
   sameAngle(90),
-  perpendicularLines,
+  besideRight,
   verticalComplement,
   equalAngles(180),
 ];
@@ -924,7 +863,7 @@ const CHAINS: AngleProof[] = [
   equalAngles(90),
   rightAngles,
   sameAngle(90),
-  perpendicularLines,
+  besideRight,
   equalAngles(180),
 ];
 const ANGLE_NAMES = [
@@ -950,7 +889,7 @@ const fillAngles = (k: number) => {
   const variant = Math.floor(k / ANGLE_PROOFS.length);
   return fillProof(
     at(ANGLE_PROOFS, k)(at(ANGLE_NAMES, k + variant), variant * 5 + (k % 5)),
-    [...ANGLE_REASONS, ...(k % 2 ? [DPL] : [DIVIDE])],
+    [...ANGLE_REASONS, DIVIDE],
     variant + (k % ANGLE_PROOFS.length) * 3,
     "Write what each given word means as an equation. Then look at the rows next to each gap and ask what changed.",
   );
@@ -1158,18 +1097,18 @@ const parallelAngles = rotate(
   },
   (i) => {
     const x = 7 + i;
-    const [a, c] = at(LEADS, i + 2);
+    const [a] = at(LEADS, i + 2);
     const measure = 47 + ((i * 19) % 81);
     const y = 6 + ((i * 5) % 17);
     const k = at([4, 3, 5, 2], i);
     const [p, r] = at(["ab", "mn", "jk"], i);
     return q(
-      `Lines ${p} and ${r} are parallel. ${deg(worth(measure, a, x))} and ${deg(worth(measure, c, x))} are ${lower(at(congruentTypes, i))}. An angle of ${deg(worth(180 - measure, k, y, "y"))} forms a linear pair with the first angle. Find x and y.`,
+      `Lines ${p} and ${r} are parallel. An angle of ${measure}° and an angle of ${deg(worth(measure, a, x))} are ${lower(at(congruentTypes, i))}. An angle of ${deg(worth(180 - measure, k, y, "y"))} forms a linear pair with the first angle. Find x and y.`,
       [
         ["x", x],
         ["y", y],
       ],
-      "Use the parallel lines to write an equation with only x. Find the measure of the first angle before you look for y.",
+      "The lines are parallel. Decide if the first two angles are equal or have a fixed sum. Then use the linear pair for the equation with y.",
     );
   },
   (i) => {
@@ -1210,23 +1149,6 @@ const parallelAngles = rotate(
 
 // ---------- Slope and equations of lines ----------
 
-const SLOPES: [number, number][] = [
-  [-2, 1],
-  [3, 4],
-  [5, 1],
-  [-2, 3],
-  [1, 2],
-  [-5, 4],
-  [4, 1],
-  [-1, 5],
-  [7, 3],
-  [-3, 2],
-  [2, 5],
-  [-4, 1],
-  [-7, 2],
-  [3, 1],
-  [5, 6],
-];
 type Rate = {
   text: string;
   size: (r: number) => number;
@@ -1266,26 +1188,39 @@ const RATES: Rate[] = [
     start: (r) => `The train starts ${r} kilometers from the city`,
   },
 ];
+const TRAVELERS = [
+  ["Ana", "Ben", "from home", "home"],
+  ["Mia", "Leo", "from the school", "the school"],
+  ["Rosa", "Sam", "from the lake", "the lake"],
+  ["Tess", "Omar", "from the station", "the station"],
+];
 const DIRECTIONS = ["Rises", "Falls", "Is horizontal", "Is vertical"];
 const direction = (label: string, k: number) =>
   choice(label, DIRECTIONS[k], ...DIRECTIONS.filter((_, n) => n !== k));
 
 const slopeMeaning = rotate(
   (i) => {
-    const [p, r] = at(SLOPES, i);
-    const k = r === 1 ? 2 + (i % 4) : 1 + (i % 2);
-    const from: Point = [((i * 5) % 9) - 5, ((i * 7) % 11) - 4];
-    const to: Point = [from[0] + r * k, from[1] + p * k];
-    const [one, two] = i % 3 ? [from, to] : [to, from];
-    const run = r * (3 + (i % 5));
+    const [one, two, from, place] = at(TRAVELERS, i);
+    const [up, down] = [40 + 5 * ((i * 3) % 7), 45 + 5 * ((i * 4) % 9)];
+    const [x1, x2, x3, x4] = [2 + (i % 3), 6 + (i % 4), 1 + (i % 4), 7 + (i % 3)];
+    const [s, t] = [100 + 20 * i, 900 + 30 * i];
+    const rises = i % 2 === 0;
+    const line1 = rises ? (x: number) => s + up * x : (x: number) => t - down * x;
+    const line2 = rises ? (x: number) => t - down * x : (x: number) => s + up * x;
     return q(
-      `A line goes through ${pt(one)} and ${pt(two)}. Find its slope. Then say what the slope means for the line. ${FRACTION_NOTE}`,
+      `Two people walk. A graph shows the distance y ${from}, in meters, after x minutes. The line for ${one} goes through (${x1}, ${line1(x1)}) and (${x2}, ${line1(x2)}). The line for ${two} goes through (${x3}, ${line2(x3)}) and (${x4}, ${line2(x4)}). Find the slope of each line. Then use the slopes to compare the people.`,
       [
-        ["Slope", p / r],
-        direction("From left to right, the line", p > 0 ? 0 : 1),
-        [`Change in y when x increases by ${run}`, (p / r) * run],
+        [`Slope of the line for ${one}`, rises ? up : -down],
+        [`Slope of the line for ${two}`, rises ? -down : up],
+        choice(
+          `Who walks toward ${place}?`,
+          rises ? two : one,
+          rises ? one : two,
+          "Both",
+          "Nobody",
+        ),
       ],
-      "Subtract the y-coordinates and the x-coordinates in the same order. Then divide the change in y by the change in x.",
+      `The slope is the change in distance for one minute. Its sign tells you if the distance ${from} increases or decreases.`,
     );
   },
   (i) => {
@@ -1314,30 +1249,34 @@ const slopeMeaning = rotate(
     );
   },
   (i) => {
-    const a: Point = [((i * 3) % 11) - 5, ((i * 5) % 9) - 4];
-    const w = 2 + (i % 5);
-    const h = (3 + ((i * 2) % 7)) * (i % 2 ? -1 : 1);
-    const b: Point = [a[0], a[1] + h];
-    const c: Point = [a[0] + w, a[1] + h];
-    const kinds = ["Zero", "Undefined", "Positive", "Negative"];
-    const kind = (label: string, k: number) =>
-      choice(label, kinds[k], ...kinds.filter((_, n) => n !== k));
-    // The names A, B and C move, so that the vertical line has a different name.
-    const names = at(["ABC", "BAC", "CBA", "ACB"], i);
-    const point = (name: string) => [a, b, c][names.indexOf(name)];
-    const slope = (m: string, n: string) => {
-      const [dx, dy] = less(point(n), point(m));
-      return dx === 0 ? 1 : dy === 0 ? 0 : dx * dy > 0 ? 2 : 3;
-    };
-    const slanted = names[0] + names[2];
-    const value: Field = [`Slope of line ${[...slanted].sort().join("")}`, h / w];
-    const straight = [names[0] + names[1], names[1] + names[2]]
-      .map((s) => [...s].sort().join(""))
-      .sort();
+    const [first, last] = [3 + ((i * 4) % 9), 2 + ((i * 5) % 7)];
+    const [t1, t2, t3] = [2 + (i % 4), 5 + (i % 4), 9 + (i % 5)];
+    const start = 20 + 4 * i;
+    const high = start + first * t1;
+    const end = high - last * (t3 - t2);
+    const [thing, meaning] = at(
+      [
+        ["the water y in a pool, in centimeters", "The water level stays the same"],
+        ["the height y of a drone, in meters", "The drone stays at the same height"],
+        ["the temperature y of a room, in degrees", "The temperature stays the same"],
+      ],
+      i,
+    );
     return q(
-      `The points are A${pt(point("A"))}, B${pt(point("B"))} and C${pt(point("C"))}. Find the slope of line ${[...slanted].sort().join("")}. Then describe the slopes of the other two lines. ${FRACTION_NOTE}`,
-      [value, ...straight.map((s) => kind(`Slope of line ${s}`, slope(s[0], s[1])))],
-      "Write the change in y and the change in x for each line. You cannot divide by zero.",
+      `A graph shows ${thing}, after x minutes. It has three straight parts. The first part goes from (0, ${start}) to (${t1}, ${high}). The second part goes from (${t1}, ${high}) to (${t2}, ${high}). The third part goes from (${t2}, ${high}) to (${t3}, ${num(end)}). Find the slope of each part. Then find the meaning of the second slope.`,
+      [
+        ["Slope of the first part", first],
+        ["Slope of the second part", 0],
+        ["Slope of the third part", -last],
+        choice(
+          "Meaning of the second slope",
+          meaning,
+          "The value y starts at 0",
+          "The value y increases by 1 each minute",
+          "The time stops",
+        ),
+      ],
+      "Subtract the y-values and the x-values of the two ends of each part. A part with no change in y has a special slope.",
     );
   },
   (i) => {
@@ -1409,33 +1348,8 @@ const MAPS = [
   ["street", "driveway"],
   ["river", "trail"],
 ];
-const LINE_HINT_PARALLEL =
-  "Find the slope of the given line. Decide what a parallel line keeps. Then put the coordinates of the point into y = mx + b and solve for b.";
-const LINE_HINT_PERPENDICULAR =
-  "Find the slope of the given line. The product of the slopes of two perpendicular lines is −1. Then put the point into y = mx + b.";
 
 const lineThrough = rotate(
-  (i) => {
-    const [p, r] = at(STEEP, i);
-    const [x, y] = throughPoint(i);
-    const old = ((i * 4) % 13) - 6;
-    const b = y - (p / r) * x;
-    const given = Math.abs(old - b) < 1e-9 ? old + 1 : old;
-    return q(
-      `A line goes through ${pt([x, y])} and is parallel to the line ${line(p, r, given)}. Write its equation in the form y = mx + b. Give exact values. ${FRACTION_NOTE}`,
-      equationFields("parallel", p / r, b),
-      LINE_HINT_PARALLEL,
-    );
-  },
-  (i) => {
-    const [p, r] = at(STEEP, i + 4);
-    const [x, y] = throughPoint(i + 3);
-    return q(
-      `A line goes through ${pt([x, y])} and is perpendicular to the line ${line(p, r, ((i * 5) % 11) - 4)}. Write its equation in the form y = mx + b. Give exact values. ${FRACTION_NOTE}`,
-      equationFields("perpendicular", -r / p, y + (r / p) * x),
-      LINE_HINT_PERPENDICULAR,
-    );
-  },
   (i) => {
     const [p, r] = at(STEEP, i + 8);
     const [x, y] = throughPoint(i + 5);
@@ -1452,23 +1366,40 @@ const lineThrough = rotate(
     );
   },
   (i) => {
+    const [p, r] = at(STEEP, i);
+    const [x, y] = throughPoint(i);
+    const old = ((i * 4) % 13) - 6;
+    const b = y - (p / r) * x;
+    const given = Math.abs(old - b) < 1e-9 ? old + 1 : old;
+    const name = at(["ABCD", "PQRS", "JKLM", "WXYZ"], i);
+    const [s, t, u, v] = [...name];
+    return q(
+      `${name} is a rectangle. Side ${s}${t} is on the line ${line(p, r, given)}. The corner ${u} is at ${pt([x, y])}. Side ${t}${u} is perpendicular to side ${s}${t}. Side ${u}${v} is parallel to side ${s}${t}. Write the lines of the two sides that meet at ${u} in the form y = mx + b. Give exact values. ${FRACTION_NOTE}`,
+      [
+        [`m of the line ${t}${u}`, -r / p],
+        [`b of the line ${t}${u}`, y + (r / p) * x],
+        [`m of the line ${u}${v}`, p / r],
+        [`b of the line ${u}${v}`, b + 0],
+      ],
+      `Both lines go through ${u}. One slope is the slope of side ${s}${t}. The product of the slopes of two perpendicular lines is −1.`,
+    );
+  },
+  (i) => {
     const [p, r] = at(STEEP, i + 11);
     const [x, y] = throughPoint(i + 1);
     const [way, side] = at(MAPS, i);
-    const parallel = i % 3 === 0;
     const old = ((i * 7) % 12) - 5;
-    const m = parallel ? p / r : -r / p;
-    const b = y - m * x;
-    const given = parallel && Math.abs(old - b) < 1e-9 ? old + 1 : old;
-    const far = 4 * (parallel ? r : Math.abs(p));
+    const b = y - (p / r) * x;
+    const given = Math.abs(old - b) < 1e-9 ? old + 1 : old;
     return q(
-      `On a map, a ${way} is on the line ${line(p, r, given)}. A straight ${side} is ${parallel ? "parallel" : "perpendicular"} to the ${way} and goes through ${pt([x, y])}. Write the line of the ${side} in the form y = mx + b. Then find its y-coordinate at x = ${far}. Give exact values. ${FRACTION_NOTE}`,
+      `On a map, a ${way} is on the line ${line(p, r, given)}. A gate is at ${pt([x, y])}. A straight ${side} goes through the gate and is perpendicular to the ${way}. A straight fence goes through the gate and is parallel to the ${way}. Write each line in the form y = mx + b. Give exact values. ${FRACTION_NOTE}`,
       [
-        ["m", m],
-        ["b", b + 0],
-        [`y-coordinate at x = ${far}`, m * far + b + 0],
+        [`m of the ${side}`, -r / p],
+        [`b of the ${side}`, y + (r / p) * x],
+        ["m of the fence", p / r],
+        ["b of the fence", b + 0],
       ],
-      parallel ? LINE_HINT_PARALLEL : LINE_HINT_PERPENDICULAR,
+      `Find the slope of the ${way}. Decide what the parallel line keeps. The product of the slopes of two perpendicular lines is −1. Then put the gate into each equation.`,
     );
   },
 );
@@ -1481,8 +1412,6 @@ const CONVERSES = TYPES.map((t) =>
     .replace(" interior", " Interior")
     .replace(" exterior", " Exterior"),
 );
-const converse = (label: string, k: number) =>
-  choice(label, CONVERSES[k], ...CONVERSES.filter((_, n) => n !== k));
 /** Expressions for two angles that make two lines parallel at x. Type 3 has a sum of 180°. */
 const anglesFor = (type: number, measure: number, x: number, i: number) => {
   const [a, c] = at(LEADS, i);
@@ -1503,84 +1432,53 @@ const applyParallel = rotate(
     const right = 48 + ((i * 7) % 29);
     const x = 6 + i;
     const [p, r] = at(LEADS, i);
-    const setup = `A sign has the shape of triangle ${a}${b}${c}. A straight bar ${d}${e} joins point ${d} on side ${a}${b} to point ${e} on side ${a}${c}.`;
-    if (i % 2)
-      return q(
-        `${setup} m∠${a}${d}${e} = ${base}° and m∠${a}${b}${c} = ${base}°. m∠${a}${c}${b} = ${right}°. First prove that ${d}${e} is parallel to ${b}${c}. Then find the two angles at ${e}.`,
-        [
-          converse(`Reason why ${d}${e} ∥ ${b}${c}`, 0),
-          [`m∠${a}${e}${d} (degrees)`, right],
-          [`m∠${d}${e}${c} (degrees)`, 180 - right],
-        ],
-        `Side ${a}${b} is a transversal of ${d}${e} and ${b}${c}. Name the first angle pair. Then use side ${a}${c} as the transversal.`,
-      );
     return q(
-      `${setup} The bar ${d}${e} is parallel to side ${b}${c}. m∠${a}${d}${e} = ${deg(worth(base, p, x))} and m∠${a}${b}${c} = ${deg(worth(base, r, x))}. m∠${a}${e}${d} = ${right}°. Find m∠${a}${b}${c}, m∠${b}${c}${e} and m∠${d}${e}${c}.`,
+      `A sign has the shape of triangle ${a}${b}${c}. A straight bar ${d}${e} joins point ${d} on side ${a}${b} to point ${e} on side ${a}${c}. The bar ${d}${e} is parallel to side ${b}${c}. m∠${a}${d}${e} = ${deg(worth(base, p, x))} and m∠${a}${b}${c} = ${deg(worth(base, r, x))}. m∠${a}${e}${d} = ${right}°. Find m∠${a}${b}${c} and m∠${b}${c}${e}.`,
       [
         [`m∠${a}${b}${c} (degrees)`, base],
         [`m∠${b}${c}${e} (degrees)`, right],
-        [`m∠${d}${e}${c} (degrees)`, 180 - right],
       ],
       `Side ${a}${b} is a transversal of the parallel lines ${d}${e} and ${b}${c}. Side ${a}${c} is another one. Look for angles in the same position.`,
     );
   },
   (i) => {
-    const type = (i + 1) % 4;
+    const type = i % 3;
     const x = 11 + i;
     const measure = 53 + ((i * 17) % 72);
     const [one, two] = anglesFor(type, measure, x, i + 3);
     return q(
-      `${at(SCENES, i)}. Two ${lower(TYPES[type])} measure ${deg(one)} and ${deg(two)}. Find the measure of each of the two angles. Then find the angle that forms a linear pair with the first angle.`,
+      `${at(SCENES, i)}. Two ${lower(TYPES[type])} measure ${deg(one)} and ${deg(two)}. Find x and the measure of each of the two angles. Then find the angle that forms a linear pair with the first angle.`,
       [
-        ["First angle (degrees)", measure],
-        ["Second angle (degrees)", type === 3 ? 180 - measure : measure],
+        ["x", x],
+        ["Measure of each of the two angles (degrees)", measure],
         ["Angle that forms a linear pair with the first angle (degrees)", 180 - measure],
       ],
-      "The lines are parallel. Decide if this type of angle pair is congruent or supplementary. Solve for x, and then put x into both expressions.",
+      "The lines are parallel. Decide if this type of angle pair is congruent or supplementary. Solve for x, and then put x into one expression.",
     );
   },
   (i) => {
-    const target = 51 + ((i * 13) % 34);
-    const x = 9 + i;
-    const p = at([3, 2, 4, 5], i);
-    const brace = 67 + ((i * 19) % 48);
-    const [thing, base] = at(
+    const [road, first, second] = at(
       [
-        ["beams", "floor"],
-        ["launch tubes", "platform"],
-        ["books", "shelf"],
-        ["ladders", "ground"],
+        ["streets", "a railway line", "a canal"],
+        ["fences", "a path", "a stream"],
+        ["power lines", "a road", "a river"],
+        ["rows of trees", "a trail", "a wall"],
       ],
       i,
     );
-    const one = thing.replace(/s$/, "");
-    // Two right sides make corresponding angles. A right side and a left side are both between the lines.
-    const corresponding = i % 5 === 0;
-    const value = corresponding ? target : 180 - target;
+    const type = (i + 1) % 3;
+    const x = 5 + i;
+    const measure = 44 + ((i * 23) % 83);
+    const other = 51 + ((i * 11) % 73);
+    const [one, two] = anglesFor(type, measure, x, i + 5);
     return q(
-      `Two ${thing} stand on a horizontal ${base}. The left ${one} makes an angle of ${target}° with the ${base}, measured on its right side. The right ${one} makes an angle of ${deg(worth(value, p, x))}, measured on its ${corresponding ? "right" : "left"} side. Find the value of x that makes the ${thing} parallel. With this value, a straight rod crosses both ${thing}. An interior angle at the left ${one} is ${brace}°. Find the consecutive interior angle at the right ${one}. Then find the reason why the ${thing} are parallel.`,
+      `Two straight ${road} are parallel. Two straight lines cross them. The first line is ${first}. It makes two ${lower(TYPES[type])} of ${deg(one)} and ${deg(two)}. The second line is ${second}. It makes an interior angle of ${other}°. Find x, the measure of the two angles at the first line, and the consecutive interior angle at the second line.`,
       [
         ["x", x],
-        ["Consecutive interior angle (degrees)", 180 - brace],
-        converse(`Reason why the ${thing} are parallel`, corresponding ? 0 : 3),
+        ["Each of the two angles at the first line (degrees)", measure],
+        ["Consecutive interior angle at the second line (degrees)", 180 - other],
       ],
-      `The ${base} is a transversal of the two ${thing}. Compare the positions of the two angles. When the lines are parallel, you can use the rule for consecutive interior angles.`,
-    );
-  },
-  (i) => {
-    const [a, b, c, d] = at(["ABCD", "EFGH", "PQRS", "JKLM"], i);
-    const x = 7 + i;
-    const first = 49 + ((i * 23) % 79);
-    const [p, r] = at(LEADS, i + 5);
-    const shape = at(["A frame", "A garden", "A window", "A floor tile"], i);
-    return q(
-      `${shape} is the quadrilateral ${a}${b}${c}${d}. Side ${a}${b} is parallel to side ${d}${c}, and side ${a}${d} is parallel to side ${b}${c}. m∠${a} = ${deg(worth(first, p, x))} and m∠${b} = ${deg(worth(180 - first, r, x))}. Find x, m∠${c} and m∠${d}.`,
-      [
-        ["x", x],
-        [`m∠${c} (degrees)`, first],
-        [`m∠${d} (degrees)`, 180 - first],
-      ],
-      `Side ${a}${b} is a transversal of the parallel sides ${a}${d} and ${b}${c}. Angles ${a} and ${b} are between them, on the same side of ${a}${b}. Use this angle pair first.`,
+      "Each crossing line is a transversal of the parallel lines. One angle pair has equal measures. The other angle pair has a sum of 180°.",
     );
   },
 );
@@ -1590,18 +1488,31 @@ const proveParallel = rotate(
     const [one, two] = numberings(i + 1);
     const [a, b, t] = at(WAYS, i + 2);
     const type = i % 4;
+    const good = i % 5 !== 2;
     const x = 8 + i;
     const measure = 56 + ((i * 29) % 67);
-    const [first, second] = anglesFor(type, measure, x, i + 1);
+    const [first] = anglesFor(type, measure, x, i + 1);
+    const partnerMeasure = type === 3 ? 180 - measure : measure;
+    const second = good ? partnerMeasure : partnerMeasure + 4;
     const wanted = [0, 1, 2, 3].filter((k) =>
       type === 0 ? true : inside(place(one, 0, k)) === (type !== 2),
     );
     const m = at(wanted, Math.floor(i / 4));
     const n = partner(place(one, 0, m), TYPES[type], two);
+    const [c] = at(LEADS, i + 2);
+    const no = "The lines are not parallel";
     return q(
-      `${layout(one, two, a, b, t)} m∠${m + 1} = ${deg(first)} and m∠${n} = ${deg(second)}. Find the value of x that proves that ${a} ∥ ${b}. Then name the converse that you use.`,
-      [["x", x], converse("Reason why the lines are parallel", type)],
-      "Make a sketch and find the type of the angle pair. Decide if the pair must be congruent or supplementary. Then write an equation.",
+      `${layout(one, two, a, b, t)} m∠${m + 1} = ${deg(first)} and m∠${n} = ${deg(worth(second, c, x))}. Let x = ${x}. Find the two measures. Then decide if ${a} ∥ ${b}, and name the converse that you use.`,
+      [
+        [`m∠${m + 1} (degrees)`, measure],
+        [`m∠${n} (degrees)`, second],
+        choice(
+          "Reason why the lines are parallel",
+          good ? CONVERSES[type] : no,
+          ...[...CONVERSES, no].filter((s) => s !== (good ? CONVERSES[type] : no)),
+        ),
+      ],
+      "Make a sketch and find the type of the angle pair. Put x into both expressions. Decide if the pair must be congruent or supplementary.",
     );
   },
   (i) => {
@@ -1642,6 +1553,7 @@ const proveParallel = rotate(
       [180 - alpha + off, 180 - alpha - off],
     ][kind];
     const [p, r, s, t] = at(["pqrt", "abcm", "jkln"], i);
+    const [k, n] = [at([3, 2, 4, 5], i), 6 + i];
     const names = [
       `${p} ∥ ${r} only`,
       `${r} ∥ ${s} only`,
@@ -1649,10 +1561,11 @@ const proveParallel = rotate(
       "No two of the lines are parallel",
     ];
     return q(
-      `Line ${t} crosses lines ${p}, ${r} and ${s}, from top to bottom in that order. All angles here are right of line ${t}. The angle below line ${p} is ${alpha}°. The angle above line ${r} is ${beta}°. The angle above line ${s} is ${gamma}°. Which lines are parallel? Then find the angle above line ${s} that proves that ${p} ∥ ${s}.`,
+      `Line ${t} crosses lines ${p}, ${r} and ${s}, from top to bottom in that order. All angles here are right of line ${t}. The angle below line ${p} is ${alpha}°. The angle above line ${r} is ${deg(worth(beta, k, n))}. The angle above line ${s} is ${deg(worth(gamma, k + 1, n))}. Let x = ${n}. Find the two measures. Which lines are parallel?`,
       [
-        choice("Parallel lines", names[kind], ...names.filter((_, k) => k !== kind)),
-        [`Angle above line ${s} for ${p} ∥ ${s} (degrees)`, 180 - alpha],
+        [`Angle above line ${r} (degrees)`, beta],
+        [`Angle above line ${s} (degrees)`, gamma],
+        choice("Parallel lines", names[kind], ...names.filter((_, m) => m !== kind)),
       ],
       `Look at two lines at a time. For lines ${p} and ${r}, both angles are between the lines and on the same side of ${t}. For lines ${r} and ${s}, the angles are in the same position.`,
     );
@@ -1743,12 +1656,10 @@ const constructParallel = rotate(
     const wrong = i % 3 !== 0;
     const got = angle + 3 + (i % 4);
     return q(
-      `Point ${p} is above the horizontal line ${m}. A slanted line through ${p} meets ${m} at ${o}. The angle above ${m} and right of line ${o}${p} is ${angle}°. A student draws a line r through ${p}. The angle ${alternate ? `below r and left of line ${o}${p}` : `above r and right of line ${o}${p}`} is ${wrong ? got : angle}°. Name the type of this angle pair. Find the measure that this angle at ${p} must have to make line r parallel to ${m}. Find how many degrees line r must turn about ${p}. Enter 0 if it is already parallel. For the correct line r, find the angle below r and right of line ${o}${p}.`,
+      `Point ${p} is above the horizontal line ${m}. A slanted line through ${p} meets ${m} at ${o}. The angle above ${m} and right of line ${o}${p} is ${angle}°. A student draws a line r through ${p}. The angle ${alternate ? `below r and left of line ${o}${p}` : `above r and right of line ${o}${p}`} is ${wrong ? got : angle}°. Name the type of this angle pair. Find how many degrees line r must turn about ${p} to become parallel to ${m}. Enter 0 if it is already parallel.`,
       [
         typeField("Type of the angle pair", TYPES[alternate ? 1 : 0], TYPES),
-        [`Angle at ${p} that makes the lines parallel (degrees)`, angle],
         ["Turn of line r (degrees)", wrong ? got - angle : 0],
-        ["Angle below the correct line r and right of the slanted line (degrees)", 180 - angle],
       ],
       `The construction copies the angle at ${o}. Make a sketch, and mark the two angles. The region between the lines is above ${m} and below r.`,
     );
@@ -1781,25 +1692,22 @@ const constructParallel = rotate(
     const beta = 41 + ((i * 7) % 33);
     const gamma = 49 + ((i * 13) % 37);
     // The question uses the angle at b or the angle at c.
-    const [side, other, copied, rest] = i % 2 ? [c, b, gamma, beta] : [b, c, beta, gamma];
+    const [side, other, copied] = i % 2 ? [c, b, gamma] : [b, c, beta];
+    const miss = 3 + (i % 5);
     return q(
-      `In triangle ${a}${b}${c}, m∠${b} = ${beta}° and m∠${c} = ${gamma}°. You construct the line through ${a} that is parallel to side ${b}${c}. You copy ∠${side} at ${a}, on the side of ${a}${side} that does not contain ${other}. Find the copied angle. The new line also makes an angle with side ${a}${other}, outside the triangle. Find it. Then find the complete angle between the new line and side ${a}${other}, on the side that contains the triangle. Last, name the type of one angle pair.`,
+      `In triangle ${a}${b}${c}, m∠${b} = ${beta}° and m∠${c} = ${gamma}°. You construct the line through ${a} that is parallel to side ${b}${c}. You copy ∠${side} at ${a}, on the side of ${a}${side} that does not contain ${other}. A student draws an angle of ${copied + miss}° at this place. By how many degrees must the student turn the new line? Name the type of the angle pair. Then find the reason why the correct line is parallel to ${b}${c}.`,
       [
-        ["Copied angle (degrees)", copied],
-        [`Angle outside the triangle, between the new line and ${a}${other} (degrees)`, rest],
-        [
-          `Angle between the new line and ${a}${other} that contains the triangle (degrees)`,
-          180 - rest,
-        ],
-        i % 3
-          ? typeField(
-              `Type of ∠${other} and the angle at ${a} that contains the triangle`,
-              TYPES[3],
-              TYPES,
-            )
-          : typeField(`Type of ∠${side} and its copy at ${a}`, TYPES[1], TYPES),
+        ["Turn of the line of the student (degrees)", miss],
+        typeField(`Type of ∠${side} and its copy at ${a}`, TYPES[1], TYPES),
+        choice(
+          `Reason why the new line is parallel to ${b}${c}`,
+          CONVERSES[1],
+          CONVERSES[0],
+          CONVERSES[2],
+          CONVERSES[3],
+        ),
       ],
-      `Side ${a}${side} is a transversal of the new line and ${b}${c}. Side ${a}${other} is a second transversal. The two angles at ${a} on one side of the new line have a sum of 180°.`,
+      `Side ${a}${side} is a transversal of the new line and ${b}${c}. The angle at ${side} and its copy are between these two lines, on opposite sides of ${a}${side}.`,
     );
   },
 );
@@ -1929,23 +1837,6 @@ const NICE: [p: number, r: number, h: number][] = [
 
 const pointToLine = rotate(
   (i) => {
-    const flat = i % 2 === 0;
-    const k = ((i * 5) % 13) - 6;
-    const along = ((i * 7) % 15) - 7;
-    const away = (3 + (i % 8)) * (i % 4 < 2 ? -1 : 1);
-    const make = (u: number, v: number): Point => (flat ? [u, v] : [v, u]);
-    const start = -3 - (i % 4);
-    const given =
-      i % 3 === 0
-        ? `the line ${flat ? "y" : "x"} = ${num(k)}`
-        : `the line through ${pt(make(start, k))} and ${pt(make(start + 8, k))}`;
-    return q(
-      `Find the distance from the point ${pt(make(along, k + away))} to ${given}. Also find the point of the line that is closest to the given point.`,
-      [...xy("Closest point", make(along, k)), ["Distance (units)", Math.abs(away)]],
-      "Decide if the line is horizontal or vertical. The shortest path is perpendicular to the line. Which coordinate stays the same on this path?",
-    );
-  },
-  (i) => {
     const [p, r, h] = at(NICE, i);
     const t = at([1, -1, 0, 2, -2], i);
     const b = ((i * 3) % 8) - 3;
@@ -1965,31 +1856,6 @@ const pointToLine = rotate(
       `On a map, a ${way} follows the line ${line(p, r, b)}. A ${place} is at ${pt(from)}. Each unit is 1 kilometer. Find the point of the ${way} that is closest to the ${place}. Then find the shortest distance from the ${place} to the ${way}.`,
       [...xy("Closest point", foot), ["Shortest distance (kilometers)", h * Math.abs(k)]],
       "Write the equation of the perpendicular line through the given point. Find where the two lines meet. Then use the distance formula.",
-    );
-  },
-  (i) => {
-    const [u, v] = at(
-      [
-        [1, 1],
-        [2, 1],
-        [1, -3],
-        [3, 2],
-        [1, -1],
-        [1, 2],
-        [4, -1],
-        [3, -2],
-      ],
-      i,
-    );
-    const foot: Point = [((i * 5) % 9) - 4, ((i * 4) % 7) - 3];
-    const k = (1 + (i % 3)) * (i % 2 ? -1 : 1);
-    const from = add(foot, [-v * k, u * k]);
-    const one = add(foot, [-u * (2 + (i % 2)), -v * (2 + (i % 2))]);
-    const two = add(foot, [u * (1 + (i % 3)), v * (1 + (i % 3))]);
-    return q(
-      `A line contains ${pt(one)} and ${pt(two)}. Point P is at ${pt(from)}. Find the point F of the line that is closest to P. Then find the distance from P to the line. ${ROOT_NOTE}`,
-      [...xy("F", foot), ["n", k * k * (u * u + v * v)]],
-      "Find the equation of the given line. Write the perpendicular line through P. Point F is on both lines.",
     );
   },
   (i) => {
@@ -2039,32 +1905,10 @@ const STRIPS: [p: number, r: number, h: number, k: number][] = [
   [-12, 5, 13, 2],
 ];
 /** px − ry = −rb, with a positive first coefficient. */
-const standard = (p: number, r: number, b: number) => {
-  const s = p < 0 ? -1 : 1;
-  const y = -r * s;
-  return `${times(p * s, "x")} ${y < 0 ? "−" : "+"} ${times(Math.abs(y), "y")} = ${num(-r * b * s)}`;
-};
 const PERPENDICULAR_START =
   "Start at one point of the first line. Write the perpendicular line through this point. Find where it meets the second line. Then find the length of the segment.";
 
 const betweenLines = rotate(
-  (i) => {
-    const a = ((i * 7) % 15) - 9;
-    const b = a + 4 + ((i * 3) % 11);
-    const c = ((i * 4) % 13) - 8;
-    const d = c + 3 + ((i * 5) % 12);
-    const [one, two] = i % 2 ? [a, b] : [b, a];
-    const [three, four] = i % 3 ? [c, d] : [d, c];
-    return q(
-      `Two parallel paths follow y = ${num(one)} and y = ${num(two)}. Two other parallel paths follow x = ${num(three)} and x = ${num(four)}. Each unit is 1 meter. Find the distance between the lines of each pair. Then find the area of the rectangle between the four paths.`,
-      [
-        [`Distance between y = ${num(one)} and y = ${num(two)} (meters)`, b - a],
-        [`Distance between x = ${num(three)} and x = ${num(four)} (meters)`, d - c],
-        ["Area of the rectangle (square meters)", (b - a) * (d - c)],
-      ],
-      "A perpendicular segment between two horizontal lines is vertical. Its length is the difference of the y-values. Do the same for the vertical lines with the x-values.",
-    );
-  },
   (i) => {
     const [p, r, h, k] = at(STRIPS, i);
     const b = ((i * 4) % 9) - 3;
@@ -2078,37 +1922,11 @@ const betweenLines = rotate(
   (i) => {
     const m = at([3, -2, 1, -5, 2, 4, -1, -3], i);
     const k = at([1, 2, -3, 1, -1, 1, -2], i);
-    const b = ((i * 5) % 12) - 6;
+    const b = ((i * 5) % 17) - 6;
     return q(
       `Find the distance between the parallel lines ${line(m, 1, b)} and ${line(m, 1, b + k * (m * m + 1))}. Start at the point ${pt([0, b])}. First find the point F where the perpendicular line through this point meets the second line. ${ROOT_NOTE}`,
       [...xy("F", [-m * k, b + k]), ["n", k * k * (m * m + 1)]],
       PERPENDICULAR_START,
-    );
-  },
-  (i) => {
-    const [p, r] = at(
-      [
-        [1, 2],
-        [-2, 1],
-        [2, 3],
-        [-1, 4],
-        [3, 1],
-        [-3, 2],
-        [1, 3],
-      ],
-      i,
-    );
-    const k = r * (i % 2 ? -1 : 1);
-    const b = ((i * 3) % 8) - 2;
-    const other = b + (k * (p * p + r * r)) / r;
-    return q(
-      `Find the distance between the parallel lines ${standard(p, r, b)} and ${standard(p, r, other)}. First write each line in the form y = mx + b. Give b for each line. ${ROOT_NOTE}`,
-      [
-        ["b of the first line", b],
-        ["b of the second line", other],
-        ["n", k * k * (p * p + r * r)],
-      ],
-      `Solve each equation for y. Then start at the y-intercept of the first line. Write the perpendicular line through this point and find where it meets the second line.`,
     );
   },
 );
@@ -2208,9 +2026,18 @@ const SETS = ["ABCD", "JKLM", "PQRS", "DEFG", "WXYZ"];
 
 type Move = (p: Point) => Point;
 /** A figure and its image. The fields together give each vertex of the image. */
-const imageQuestion = (i: number, words: string, move: Move, mistakes: Move[], hint: string) => {
+const imageQuestion = (
+  i: number,
+  words: string,
+  move: Move,
+  mistakes: Move[],
+  hint: string,
+  shift: Point = [0, 0],
+) => {
   const four = i % 3 === 2;
-  const figure = four ? at(QUADRILATERALS, (i - 2) / 3) : at(TRIANGLES, i);
+  const figure = (four ? at(QUADRILATERALS, (i - 2) / 3) : at(TRIANGLES, i)).map((p) =>
+    add(p, shift),
+  );
   const letters = at(SETS, i + Math.floor(i / 5));
   const rest = figure.slice(2);
   const show = (m: Move) => rest.map((p, k) => `${letters[k + 2]}′${pt(m(p))}`).join(", ");
@@ -2239,7 +2066,7 @@ const mirrorY =
 const swap: Move = ([x, y]) => [y, x];
 const swapNegative: Move = ([x, y]) => [-y, -x];
 const reflections = (seed: number) => {
-  const i = Math.floor(seed / 6);
+  const i = Math.floor(seed / 4);
   const h = at([2, -1, 1, -3, 3, -2, 4], i + seed);
   const cases: [string, Move, Move[], string][] = [
     [
@@ -2254,12 +2081,7 @@ const reflections = (seed: number) => {
       [mirrorX(0), mirrorY(h), ([x, y]) => [h - x, y], mirrorX(h + 1)],
       "Count the units from each vertex to the line. The image is at the same distance on the other side.",
     ],
-    [
-      "the line y = x",
-      swap,
-      [swapNegative, mirrorX(0), mirrorY(0), ([x, y]) => [-x, -y]],
-      "Compare a point and its mirror image for a simple point such as (1, 0). See what happens to the two coordinates.",
-    ],
+
     [
       `the line y = ${num(h)}`,
       mirrorY(h),
@@ -2272,15 +2094,32 @@ const reflections = (seed: number) => {
       [mirrorY(0), swap, swapNegative, mirrorX(1)],
       "The y-axis is vertical. Each vertex moves straight left or straight right.",
     ],
-    [
-      "the line y = −x",
-      swapNegative,
-      [swap, mirrorX(0), mirrorY(0), ([x, y]) => [-x, -y]],
-      "Draw the line y = −x. Find the mirror image of a simple point such as (1, 0). Look at the order and the signs of the coordinates.",
-    ],
   ];
   const [name, move, mistakes, hint] = at(cases, seed);
   return imageQuestion(seed + i, `Reflect it across ${name}.`, move, mistakes, hint);
+};
+const diagonalReflections = (seed: number) => {
+  const plain = seed % 2 === 0;
+  const others: Move[] = [mirrorX(0), mirrorY(0), ([x, y]) => [-x, -y]];
+  return imageQuestion(
+    seed + 1,
+    `Reflect it across the line ${plain ? "y = x" : "y = −x"}.`,
+    plain ? swap : swapNegative,
+    [plain ? swapNegative : swap, ...others],
+    `Draw the line ${plain ? "y = x" : "y = −x"}. Find the mirror image of a simple point such as (1, 0). Look at the order and the signs of the coordinates.`,
+    at(
+      [
+        [1, 2],
+        [-2, 1],
+        [2, -1],
+        [-1, -2],
+        [1, -1],
+        [-1, 3],
+        [3, 1],
+      ] as Point[],
+      seed,
+    ),
+  );
 };
 
 const turn =
@@ -2621,7 +2460,8 @@ const rotationFacts = rotate(
   (i) => {
     const [x, y, z] = at(["XYZ", "ABC", "KLM", "PQR"], i);
     const kind = (i * 3) % 4;
-    const [side, other] = [7 + i, 5 + ((i * 5) % 13)];
+    const [offset, side] = at(OFFSETS, i + 3);
+    const start = spot(i + 4);
     const angleY = 38 + ((i * 9) % 41);
     const angleX = angleY + 7 + (i % 6);
     const angle = at([90, 60, 40, 72, 30], i);
@@ -2633,13 +2473,13 @@ const rotationFacts = rotate(
     ];
     const [claimSide, claimAngle] = claims[kind];
     return q(
-      `In triangle ${x}${y}${z}, ${x}${y} = ${side} cm, ${y}${z} = ${other} cm, m∠${x} = ${angleX}° and m∠${y} = ${angleY}°. The triangle rotates ${angle}° counterclockwise about the point ${pt(spot(i + 1))}. A student writes ${x}′${y}′ = ${claimSide} cm and m∠${y}′ = ${claimAngle}°. Find the correct measures. Then find the error, if there is one.`,
+      `Triangle ${x}${y}${z} has the vertices ${x}${pt(start)} and ${y}${pt(add(start, offset))}. m∠${x} = ${angleX}° and m∠${y} = ${angleY}°. The triangle rotates ${angle}° counterclockwise about the point ${pt(spot(i + 1))}. A student writes ${x}′${y}′ = ${claimSide} units and m∠${y}′ = ${claimAngle}°. Find the correct measures. Then find the error, if there is one.`,
       [
-        [`${x}′${y}′ (centimeters)`, side],
+        [`${x}′${y}′ (units)`, side],
         [`m∠${y}′ (degrees)`, angleY],
         choice("Error of the student", ERRORS[kind], ...ERRORS.filter((_, k) => k !== kind)),
       ],
-      "Ask what a rotation changes and what it keeps. The angle of rotation tells you how far the figure turns. Compare the numbers of the student with the numbers of the triangle.",
+      "Find the length of the side from its two endpoints. Ask what a rotation changes and what it keeps. Then compare the numbers of the student with your numbers.",
     );
   },
   (i) => {
@@ -2697,15 +2537,16 @@ const rotationFacts = rotate(
     const back = i % 3 === 1;
     const a = first + extra;
     const total = (((a + (back ? -second : second)) % 360) + 360) % 360;
-    const side = 8 + ((i * 5) % 14);
+    const [offset, side] = at(OFFSETS, i + 7);
+    const start = spot(i + 2);
     return q(
-      `A triangle has a side of ${side} cm. It rotates ${a}° counterclockwise about a point C. Then the image rotates ${second}° ${back ? "clockwise" : "counterclockwise"} about the same point C. Find one counterclockwise rotation and one clockwise rotation that each give the same final image. Use angles between 0° and 360°. Then find the length of the side in the final image.`,
+      `A segment has the endpoints P${pt(start)} and R${pt(add(start, offset))}. It rotates ${a}° counterclockwise about a point C. Then the image rotates ${second}° ${back ? "clockwise" : "counterclockwise"} about the same point C. Find one counterclockwise rotation and one clockwise rotation that each give the same final image. Use angles between 0° and 360°. Then find the length of the final image of the segment.`,
       [
         ["Counterclockwise rotation (degrees)", total],
         ["Clockwise rotation (degrees)", 360 - total],
-        ["Length of the side (centimeters)", side],
+        ["Length of the final image (units)", side],
       ],
-      "Opposite directions have opposite signs. A full turn of 360° brings the figure back to its position. Then ask if a rotation changes lengths.",
+      "Opposite directions have opposite signs. A full turn of 360° brings the figure back to its position. Use the endpoints to find the length. Then ask if a rotation changes it.",
     );
   },
 );
@@ -2725,6 +2566,10 @@ export const b41: SkillQuestions[] = [
   { id: `${ID}find-perpendicular-distance-between-parallel-lines`, make: betweenLines },
   { id: `${ID}find-the-distance-from-a-point-to-a-line-in-the-coordinate-p`, make: pointToLine },
   { id: `${ID}graph-the-image-of-a-figure-after-a-reflection-over-a-given`, make: reflections },
+  {
+    id: `${ID}reflect-a-figure-in-the-line-y-equals-x-or-y-equals-negative-x`,
+    make: diagonalReflections,
+  },
   { id: `${ID}determine-whether-a-given-transformation-between-two-figures`, make: isTranslation },
   {
     id: `${ID}use-a-translation-to-decide-that-two-figures-are-congruent`,

@@ -32,7 +32,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.10.3.convert-between-standard-form-and-scientific-notation",
+        "skill": "",
         "question": "Write 0.00047 in scientific notation as 4.7 × 10ⁿ. Find n.",
         "answer": -4,
         "wrong": [
@@ -170,7 +170,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.10.2.rewrite-expressions-with-negative-exponents-using-positive-e",
+        "skill": "math.us-hs.skill.divide-powers-with-the-same-base",
         "question": "A hill is 10³ meters high. A grain of dust is 10⁻⁵ meters wide. The height of the hill is 10ⁿ times the width of the dust. Find n.",
         "answer": 8,
         "wrong": [
@@ -244,7 +244,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.10.5.simplify-radical-expressions",
+        "skill": "math.us-hs.skill.simplify-square-roots-and-cube-roots-of-numbers",
         "question": "Write √180 in the simplest form a√5. Find a.",
         "answer": 6,
         "wrong": [
@@ -256,7 +256,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.10.5.simplify-radical-expressions",
+        "skill": "math.us-hs.skill.simplify-square-roots-and-cube-roots-of-numbers",
         "question": "Simplify √(45/16).",
         "options": [
           "9√5/4",
@@ -270,7 +270,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.10.5.simplify-radical-expressions",
+        "skill": "math.us-hs.skill.simplify-square-roots-and-cube-roots-of-numbers",
         "question": "The cube root of 250 can be written as a times the cube root of 2. Find a.",
         "answer": 5,
         "wrong": [
@@ -282,7 +282,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.10.5.simplify-radical-expressions",
+        "skill": "math.us-hs.skill.multiply-and-divide-radicals-of-numbers",
         "question": "A rectangle has a length of √21 meters and a width of √6 meters. Its area in square meters can be written in the simplest form a√14. Find a.",
         "answer": 3,
         "wrong": [

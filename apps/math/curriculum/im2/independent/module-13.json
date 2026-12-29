@@ -48,7 +48,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.us-hs.skill.rewrite-expressions-with-the-pythagorean-identities",
+        "skill": "math.us-hs.skill.simplify-expressions-with-several-trigonometric-identities",
         "question": "Simplify (1 − sin² θ) · tan² θ for angles where tan θ is defined.",
         "options": [
           "sin² θ",
@@ -144,7 +144,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.13.3.apply-sum-and-difference-identities-for-sine-cosine-and-tang",
+        "skill": "math.us-hs.skill.evaluate-angle-sums-and-differences",
         "question": "Use 105° = 60° + 45° to find the exact value of cos 105°.",
         "options": [
           "(√2 + √6)/4",
@@ -278,7 +278,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.us-hs.skill.solve-basic-and-quadratic-trigonometric-equations-on-a-restricted-domain",
+        "skill": "math.us-hs.skill.solve-trigonometric-equations-with-a-common-factor",
         "question": "Solve 2 sin² θ − sin θ = 0 for 0° ≤ θ < 360°. Enter only the numbers of degrees, without the ° sign. Separate the numbers with a comma.",
         "answer": "0, 30, 150, 180",
         "answerFormat": "numberSet",
@@ -293,7 +293,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.13.5.use-graphical-methods-to-verify-solutions-of-trigonometric-e",
+        "skill": "math.us-hs.skill.solve-basic-and-quadratic-trigonometric-equations-on-a-restricted-domain",
         "question": "The height of a seat on a wheel is h = 10 + 8 sin θ meters. A student graphs this curve and the line h = 6 for 0° ≤ θ < 360°. At which angles do the curve and the line meet? Enter only the numbers of degrees, without the ° sign. Separate the numbers with a comma.",
         "answer": "210, 330",
         "answerFormat": "numberSet",

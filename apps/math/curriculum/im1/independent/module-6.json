@@ -340,7 +340,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.us-hs.skill.graph-linear-inequalities-from-standard-form",
+        "skill": "",
         "question": "You want to graph 6x − 2y > 8. First solve the inequality for y. Enter an inequality with y alone on one side.",
         "answer": [
           "y<3x-4",

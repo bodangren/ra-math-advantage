@@ -1,5 +1,5 @@
-import { q, choice, round, graphInputs, type Chart, type Field } from "../im3-questions";
-import type { SkillQuestions } from "./types";
+import { q, choice, round, graphInputs, type Field } from "../im3-questions";
+import { later, type SkillQuestions } from "./types";
 
 type Question = ReturnType<typeof q>;
 /** Gives a varied whole number from 0 to n − 1. The sequence is the same in each run. */
@@ -8,10 +8,14 @@ type Vary = (n: number) => number;
 /** Gives each list of cases its own number sequence. The order of the lists in this file is fixed. */
 let lists = 0;
 /** Finds `count` different parameter sets. `build` returns undefined for values that it rejects. */
-function cases<T>(count: number, build: (vary: Vary, found: number) => T | undefined): T[] {
+function cases<T>(
+  count: number,
+  build: (vary: Vary, found: number) => T | undefined,
+  number = ++lists,
+): T[] {
   const list: T[] = [];
   const seen = new Set<string>();
-  const start = ++lists * 104729;
+  const start = number * 104729;
   for (let k = 1; list.length < count; k++) {
     if (k > 200000) throw new Error("Not enough different parameter sets.");
     let state = start + k * 7919;
@@ -45,6 +49,19 @@ function kind<T>(
 ) {
   const list = cases(count, build);
   return (index: number) => write(list[index % list.length]);
+}
+
+/** The numbers of the lists that are built at their first use. */
+let lateLists = 1000;
+/** The same as `kind`, but the list is built at its first use. */
+function lateKind<T>(
+  count: number,
+  build: (vary: Vary, found: number) => T | undefined,
+  write: (item: T) => Question,
+) {
+  const number = ++lateLists;
+  const list = later(() => cases(count, build, number));
+  return (index: number) => write(list()[index % count]);
 }
 
 const pick = <T>(vary: Vary, list: readonly T[]) => list[vary(list.length)];
@@ -117,6 +134,24 @@ type Pairs = {
   dy: number;
 };
 const pairStories: Pairs[] = [
+  {
+    text: "A farmer uses the number of rainy days in a month to predict the harvest.",
+    across: "Rainy days",
+    up: "Harvest (kilograms)",
+    x0: 2,
+    dx: 2,
+    y0: 210,
+    dy: 38,
+  },
+  {
+    text: "A swimmer uses the number of training weeks to predict the time for one race.",
+    across: "Training weeks",
+    up: "Race time (seconds)",
+    x0: 1,
+    dx: 2,
+    y0: 88,
+    dy: -4,
+  },
   {
     text: "A manager uses the number of workers on a job to predict the time for the job.",
     across: "Number of workers",
@@ -197,12 +232,11 @@ function pairData(vary: Vary, story: Pairs) {
 }
 const pairText = (points: [number, number][]) =>
   points.map(([x, y]) => `(${comma(x)}, ${comma(y)})`).join(", ");
-const byInput = (points: [number, number][]) => [...points].sort((a, b) => a[0] - b[0]);
 
 const scatter = rotate(
   "construct-scatter-plots-from-paired-data",
-  kind(
-    20,
+  lateKind(
+    60,
     (vary, found) => {
       const story = pairStories[found % pairStories.length];
       const points = pairData(vary, story);
@@ -234,87 +268,6 @@ const scatter = rotate(
         ],
         "Put the variable that makes the prediction on the horizontal axis. Then compare the greatest vertical value with 10 intervals.",
       ),
-  ),
-  kind(
-    20,
-    (vary, found) => {
-      const story = pairStories[(found * 2 + 1) % pairStories.length];
-      const points = pairData(vary, story).slice(0, 5);
-      return points.every(([, y]) => y > 0) ? { story, points } : undefined;
-    },
-    ({ story, points }) => {
-      const sorted = byInput(points);
-      return q(
-        `${story.text} The two lists have the same order. ${story.across}: ${points.map(([x]) => x).join(", ")}. ${story.up}: ${points.map(([, y]) => comma(y)).join(", ")}. Make the scatter plot. Type the height of each point to plot it.`,
-        sorted.map(([x, y]): Field => [`Height of the point at ${x} on the horizontal axis`, y]),
-        "The first number of one list goes with the first number of the other list. Find each horizontal value in its list first.",
-        graphInputs(
-          sorted.map(([x]) => x),
-          sorted.map(([, y]) => y),
-          `Horizontal axis: ${story.across}. Vertical axis: ${story.up}. A point appears when you type its height.`,
-        ),
-      );
-    },
-  ),
-  kind(
-    20,
-    (vary, found) => {
-      const stories = [
-        ["hours of practice", "goals"],
-        ["days of training", "push-ups"],
-        ["years of school", "books read"],
-        ["cups of water", "centimeters of growth"],
-        ["kilometers of the trip", "stops"],
-      ];
-      const xs = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter(() => vary(10) < 7).slice(0, 6);
-      if (xs.length < 6) return undefined;
-      const points = xs.map((x) => [x, between(vary, 1, 10)] as [number, number]);
-      const bad = vary(6);
-      const wrong = points[bad][1] + pick(vary, [-3, -2, 2, 3]);
-      if (wrong < 1 || wrong > 10 || Math.max(...points.map(([, y]) => y)) < 9) return undefined;
-      const turn = 1 + vary(5);
-      const table = points.map((_, j) => points[(j * 5 + turn) % 6]);
-      return {
-        names: stories[found % 5],
-        table,
-        points,
-        bad,
-        wrong,
-        missing: found % 2 === 1,
-      };
-    },
-    ({ names: [across, up], table, points, bad, wrong, missing }) => {
-      const drawn = missing
-        ? points.filter((_, j) => j !== bad)
-        : points.map(([x, y], j): [number, number] => [x, j === bad ? wrong : y]);
-      const [x, y] = points[bad];
-      const chart: Chart = {
-        kind: "scatter",
-        points: drawn,
-        description: `A scatter plot with ${drawn.length} points: ${pairText(drawn)}.`,
-      };
-      const data = `The data pairs are (${across}, ${up}): ${pairText(table)}.`;
-      return missing
-        ? q(
-            `${data} A student plots the data, but one point is missing from the scatter plot. Find the missing point.`,
-            [
-              ["Horizontal coordinate of the missing point", x],
-              ["Vertical coordinate of the missing point", y],
-            ],
-            "Find each data pair on the scatter plot. Read the horizontal axis first.",
-            chart,
-          )
-        : q(
-            `${data} A student plots the data, but one point has the wrong height. Find and correct this point.`,
-            [
-              ["Horizontal coordinate of the wrong point", x],
-              ["Height at which the student plotted the point", wrong],
-              ["Correct height of the point", y],
-            ],
-            "Compare each point on the scatter plot with its data pair. Read the horizontal axis first.",
-            chart,
-          );
-    },
   ),
 );
 
@@ -620,39 +573,8 @@ const exponentialInequalities = rotate(
 );
 const logInequalities = rotate(
   "solve-exponential-inequalities-by-using-common-logarithms",
-  kind(
-    30,
-    (vary, found) => {
-      const a = pick(vary, [2, 3, 5, 6, 7, 8, 11, 12, 0.6, 0.8, 0.3, 1.5]);
-      const m = pick(vary, [1, 2, 3, 4, -1, -2, 5]);
-      const c = between(vary, -6, 6);
-      const n = a < 1 ? pick(vary, [0.07, 0.2, 0.45, 3, 12]) : between(vary, 13, 190);
-      const slope = m * Math.log10(a);
-      const x = (Math.log10(n) - c * Math.log10(a)) / slope;
-      const direct = Math.log(n) / Math.log(a);
-      return (found % 3 === 0) === slope < 0 &&
-        Math.abs(direct - Math.round(direct)) > 0.05 &&
-        clear(slope, 4) &&
-        clear(x, 4)
-        ? { a, m, c, n, slope, x, sign: wanted(found + 1, slope) }
-        : undefined;
-    },
-    ({ a, m, c, n, slope, x, sign }) =>
-      q(
-        `Solve the inequality ${power(a, linear(m, c))} ${sign} ${n} by using common logarithms (base 10). Let c be the boundary value. Do not round before the last step.`,
-        [
-          [
-            "Coefficient of x after you take common logarithms and distribute, to four decimal places",
-            round(slope, 4),
-          ],
-          ["c, to four decimal places", round(x, 4)],
-          solution(slope > 0 ? sign : flip[sign]),
-        ],
-        "Take the common logarithm of both sides. Use the Power Property. Find the sign of the number that you divide by.",
-      ),
-  ),
-  kind(
-    30,
+  lateKind(
+    60,
     (vary, found) => {
       const [a, b] = [pick(vary, [2, 3, 5, 6, 7, 11]), pick(vary, [2, 3, 4, 5, 8, 9, 10, 12])];
       const [m, n] = [between(vary, 1, 4), between(vary, 1, 4)];
@@ -694,45 +616,10 @@ const unequalBase = (vary: Vary) => {
 };
 const baseHint =
   "Change of Base Formula: logₐ n = log n / log a. You can use any base for the two logarithms.";
-const changeOfBase = rotate(
-  "evaluate-logarithms-with-the-change-of-base-formula",
-  kind(15, unequalBase, ({ b, n, value }) =>
-    q(
-      `Write log${lower(b)} ${n} as a quotient of two common logarithms (base 10). Then find its value with a calculator. Do not round before the last step.`,
-      [
-        ["Numerator of the quotient, to four decimal places", round(Math.log10(n), 4)],
-        ["Denominator of the quotient, to four decimal places", round(Math.log10(b), 4)],
-        [`Value of log${lower(b)} ${n}, to four decimal places`, round(value, 4)],
-      ],
-      baseHint,
-    ),
-  ),
-  kind(
-    15,
-    (vary, found) => {
-      const item = unequalBase(vary);
-      return item && item.n > item.b ? { ...item, found } : undefined;
-    },
-    ({ b, n, value, found }) =>
-      q(
-        `Evaluate log${lower(b)} ${n}. First find the two whole numbers next to the value. Then use natural logarithms.`,
-        [
-          ["Greatest whole number that is less than the value", Math.floor(value)],
-          turned(
-            "Expression with the same value",
-            found,
-            `ln ${n} / ln ${b}`,
-            `ln ${b} / ln ${n}`,
-            `ln(${n}/${b})`,
-            `ln ${n} − ln ${b}`,
-          ),
-          ["Value, to four decimal places", round(value, 4)],
-        ],
-        baseHint,
-      ),
-  ),
-  kind(
-    15,
+const rewrittenBase = rotate(
+  "rewrite-logarithms-with-the-change-of-base-formula",
+  lateKind(
+    60,
     (vary) => {
       const [a, m] = pick(vary, [
         [2, 2],
@@ -744,24 +631,74 @@ const changeOfBase = rotate(
         [3, 4],
         [5, 2],
         [5, 3],
+        [6, 2],
+        [7, 2],
         [10, 2],
         [10, 3],
       ] as const);
-      const v = between(vary, -9, 14);
-      return v !== 0 && v !== m ? { a, m, v } : undefined;
+      const v = between(vary, 2, 20);
+      return v !== m ? { a, m, v } : undefined;
     },
-    ({ a, m, v }) =>
-      q(
-        `For x > 0, log${lower(a ** m)} x = k · log${lower(a)} x. Find k. Then find log${lower(a ** m)} x for the number x with log${lower(a)} x = ${show(v)}.`,
+    ({ a, m, v }) => {
+      const [big, x] = [a ** m, log(a, "x")];
+      return q(
+        `Write log${lower(big)} x with logarithms of base ${a}, for x > 0. Then write it in the form k · ${x}. Use this form to find log${lower(big)} x for the number x with ${x} = ${v}.`,
         [
+          turned(
+            `Expression that is equal to log${lower(big)} x`,
+            a + m + v,
+            `(${x}) / (${log(a, String(big))})`,
+            `(${log(a, String(big))}) / (${x})`,
+            `${x} − ${log(a, String(big))}`,
+            `(${x}) · (${log(a, String(big))})`,
+          ),
           ["k, as an integer or a fraction", 1 / m],
-          [`log${lower(a ** m)} x, as an integer or a fraction`, v / m],
+          [`log${lower(big)} x, as an integer or a fraction`, v / m],
         ],
-        `Write log${lower(a ** m)} x as a quotient of logarithms with base ${a}. Then evaluate the denominator.`,
+        `The Change of Base Formula divides the logarithm of the argument by the logarithm of the old base. Find the value of ${log(a, String(big))}.`,
+      );
+    },
+  ),
+);
+const changeOfBase = rotate(
+  "evaluate-logarithms-with-the-change-of-base-formula",
+  kind(20, unequalBase, ({ b, n, value }) =>
+    q(
+      `Write log${lower(b)} ${n} as a quotient of two common logarithms (base 10). Then find its value with a calculator. Do not round before the last step.`,
+      [
+        ["Numerator of the quotient, to four decimal places", round(Math.log10(n), 4)],
+        ["Denominator of the quotient, to four decimal places", round(Math.log10(b), 4)],
+        [`Value of log${lower(b)} ${n}, to four decimal places`, round(value, 4)],
+      ],
+      baseHint,
+    ),
+  ),
+  kind(
+    20,
+    (vary) => {
+      const item = unequalBase(vary);
+      return item && item.n > item.b ? item : undefined;
+    },
+    ({ b, n, value }) =>
+      q(
+        `Evaluate log${lower(b)} ${n}. First find the two whole numbers next to the value. Then use natural logarithms.`,
+        [
+          ["Greatest whole number that is less than the value", Math.floor(value)],
+          turned(
+            "Expression with the same value",
+            n + b,
+            `ln ${n} / ln ${b}`,
+            `ln ${b} / ln ${n}`,
+            `ln(${n}/${b})`,
+            `ln ${n} − ln ${b}`,
+          ),
+          ["Value, to four decimal places", round(value, 4)],
+        ],
+        baseHint,
       ),
   ),
   kind(
-    15,
+    20,
     (vary) => {
       const item = unequalBase(vary);
       if (!item) return undefined;
@@ -1200,13 +1137,13 @@ const direction = (up: boolean) =>
 const limit = (label: string, up: boolean) => oneOf(label, limits[up ? 0 : 1], limits);
 const logRule = (a: number, b: number, argument: string, k: number) =>
   `f(x) = ${a === 1 ? "" : a === -1 ? "−" : `${show(a)} `}${log(b, argument)}${plus(k)}`;
-const movedGraph = kind(
-  10,
+const movedGraph = lateKind(
+  30,
   (vary, found) => {
     const a = (found % 2 ? -1 : 1) * between(vary, 1, 4);
     const b = pick(vary, [2, 3, 4, 5, 10]);
     const [h, k] = [between(vary, -6, 6), between(vary, -5, 5)];
-    return h !== 0 && k !== 0 ? { a, b, h, k } : undefined;
+    return h !== 0 && k !== 0 && a !== 1 ? { a, b, h, k } : undefined;
   },
   ({ a, b, h, k }) => {
     const outputs = b === 3 ? [0, 1, 2] : [-1, 0, 1];
@@ -1228,79 +1165,62 @@ const movedGraph = kind(
     );
   },
 );
-const shiftsAndIntercept = kind(
-  10,
-  (vary, found) => {
-    const b = pick(vary, [2, 3, 4, 5, 6, 10]);
-    const a = (found % 2 ? 1 : -1) * between(vary, 1, 4);
-    const e = pick(vary, [-1, 1, 2, 1, 2]);
-    const h = between(vary, -7, 7);
-    return h !== 0 ? { a, b, e, h, k: -a * e } : undefined;
-  },
-  ({ a, b, e, h, k }) =>
-    q(
-      `Analyze the graph of ${logRule(a, b, linear(1, -h), k)}. Compare it with the parent graph y = ${log(b, "x")}.`,
-      [
-        ["Horizontal shift. Enter a negative number for a shift to the left", h],
-        ["Vertical shift. Enter a negative number for a shift down", k],
-        ["x-intercept: x =, as an integer or a fraction", h + b ** e],
-        limit("Behavior as x gets close to the vertical asymptote from the right", a < 0),
-      ],
-      "Compare the rule with a log(x − h) + k. For the x-intercept, set f(x) equal to 0 and isolate the logarithm.",
-    ),
-);
 const logGraphs = rotate(
   "analyze-logarithmic-function-properties",
-  kind(
-    20,
+  lateKind(
+    60,
     (vary, found) => {
-      const b = between(vary, 2, 12);
-      const high = pick(
-        vary,
-        [2, 3].filter((e) => b ** e <= 144),
-      );
-      return { b, high, fraction: found % 2 === 1 };
+      const [b, high] = [between(vary, 2, 12), between(vary, 2, 3)];
+      const outputs = vary(2) ? [-high, -1, 1] : [-1, 1, high];
+      return b ** high <= 1000 ? { b, outputs, fraction: found % 2 === 1 } : undefined;
     },
-    ({ b, high, fraction }) => {
-      const at = (y: number) => (fraction ? b ** -y : b ** y);
-      return q(
-        `Graph ${logRule(1, fraction ? 1 / b : b, "x", 0)}. Find the points on the graph that have the outputs ${show(-high)}, −1 and 1. Then describe the graph.`,
+    ({ b, outputs, fraction }) =>
+      q(
+        `Graph ${logRule(1, fraction ? 1 / b : b, "x", 0)}. Find the points on the graph that have the outputs ${outputs.map(show).join(", ")}. Then describe the graph.`,
         [
-          [`Input x for the output ${show(-high)}, as an integer or a fraction`, at(-high)],
-          ["Input x for the output −1, as an integer or a fraction", at(-1)],
-          ["Input x for the output 1, as an integer or a fraction", at(1)],
+          ...outputs.map((y): Field => [
+            `Input x for the output ${show(y)}, as an integer or a fraction`,
+            fraction ? b ** -y : b ** y,
+          ]),
           direction(!fraction),
           limit("Behavior as x → 0 from the right", fraction),
+          limit("Behavior as x → ∞", !fraction),
         ],
         "Write y = f(x) in exponential form. Then substitute each output for y.",
-      );
-    },
+      ),
   ),
-  (index) => (index % 2 ? shiftsAndIntercept : movedGraph)(Math.floor(index / 2)),
-  kind(
-    20,
+);
+const movedLogs = rotate(
+  "graph-transformations-of-logarithmic-functions",
+  movedGraph,
+  lateKind(
+    30,
     (vary, found) => {
-      const [right, up] = [found % 2 === 0, Math.floor(found / 2) % 2 === 0];
-      const m = (right ? 1 : -1) * between(vary, 1, 5);
-      const c = between(vary, -9, 9);
-      const [a, k] = [pick(vary, [1, 2, 3, 5, -1, -2, -4]), between(vary, -6, 6)];
-      const b = pick(vary, [2, 3, 4, 7, 10, 1 / 2, 1 / 5]);
-      const rises = a * m * Math.log(b) > 0;
-      return c !== 0 && k !== 0 && Math.abs(m) + Math.abs(c) > 3 && rises === up
-        ? { a, b, m, c, k, right, rises }
-        : undefined;
+      const up = found % 2 === 0;
+      const a = pick(vary, [2, 3, 4, 5, -1, -2, -3, -4]);
+      const [h, k] = [between(vary, -9, 9), between(vary, -7, 7)];
+      const b = pick(vary, [2, 3, 4, 5, 7, 10, 1 / 2, 1 / 3, 1 / 5]);
+      return h !== 0 && k !== 0 && a * Math.log(b) > 0 === up ? { a, b, h, k, up } : undefined;
     },
-    ({ a, b, m, c, k, right, rises }) => {
-      const forms = ["x > p", "x < p", "x ≥ p", "x ≤ p"];
+    ({ a, b, h, k, up }) => {
+      const forms = [
+        `x > ${show(h)}`,
+        `x < ${show(h)}`,
+        `x > ${show(-h)}`,
+        `x < ${show(-h)}`,
+        "All real numbers",
+      ];
+      const base = b < 1 ? Math.round(1 / b) : b;
       return q(
-        `Analyze the function ${logRule(a, b, linear(m, c), k)}. The vertical asymptote is x = p.`,
+        `Analyze ${logRule(a, b, linear(1, -h), k)} as a transformation of the parent function y = ${log(b, "x")}.`,
         [
-          ["p, as an integer or a fraction", -c / m],
-          oneOf("Domain", forms[right ? 0 : 1], forms),
-          direction(rises),
-          limit("Behavior as x gets close to p inside the domain", right !== rises),
+          oneOf("Domain", forms[0], forms),
+          direction(up),
+          limit(`Behavior as x → ${show(h)} from the right`, !up),
+          [`f(${show(h + 1)})`, k],
+          [`f(${show(h + base)})`, k + (b < 1 ? -a : a)],
         ],
-        "The argument of a logarithm must be positive. For the direction, check the base, the sign in front of the logarithm and the sign of x in the argument.",
+        "First describe the graph of the parent function. Then apply the stretch or the reflection. Last, apply the two shifts.",
       );
     },
   ),
@@ -1425,39 +1345,87 @@ const rootBases: [number, number][] = [
   [81, 4],
   [32, 5],
 ];
-type LogFact = { b: number; exponent: number; text: string; value: number; valueText: string };
-function logFact(vary: Vary, turn: number): LogFact {
-  if (turn % 3 === 2) {
-    const [b, bottom] = pick(vary, rootBases);
-    const top = pick(vary, bottom === 2 ? [1, 3] : bottom === 4 ? [1, 3] : [1, 2]);
-    const value = Math.round(b ** (1 / bottom)) ** top;
-    return { b, exponent: top / bottom, text: `${top}/${bottom}`, value, valueText: comma(value) };
-  }
+/** b^exponent = value for whole numbers. */
+function wholeFact(vary: Vary) {
   const b = between(vary, 2, 12);
-  const e = between(vary, 2, b < 4 ? 7 : b < 8 ? 4 : 3) * (turn % 3 ? -1 : 1);
-  return {
-    b,
-    exponent: e,
-    text: show(e),
-    value: b ** e,
-    valueText: e < 0 ? `1/${comma(b ** -e)}` : comma(b ** e),
-  };
+  const exponent = b === 2 ? between(vary, 3, 7) : between(vary, 2, b < 4 ? 6 : b < 8 ? 4 : 3);
+  return { b, exponent, value: b ** exponent };
 }
+const rootFact = (vary: Vary) => {
+  const [b, bottom] = pick(vary, rootBases);
+  const top = pick(vary, bottom === 2 ? [1, 3] : bottom === 3 ? [1, 2] : [1, 3]);
+  const value = Math.round(b ** (1 / bottom)) ** top;
+  return { b, top, bottom, value };
+};
+const oddLogs = rotate(
+  "logarithms-with-negative-and-fractional-exponents",
+  lateKind(
+    30,
+    (vary) => {
+      const [fact, c, e] = [rootFact(vary), between(vary, 2, 12), between(vary, 1, 4)];
+      return c !== fact.b && c ** e <= 1000 && (e > 1 || c > 6) ? { ...fact, c, e } : undefined;
+    },
+    ({ b, top, bottom, value, c, e }) =>
+      q(
+        `1. Write log${lower(b)} x = ${top}/${bottom} in exponential form. Then find x. 2. Write y = log${lower(c)}(1/${comma(c ** e)}) in exponential form. Then find y.`,
+        [
+          ["Part 1: x", value],
+          ["Part 2: y", -e],
+        ],
+        "The logarithm is the exponent. A fractional exponent gives a root and a power. A negative exponent gives a unit fraction.",
+      ),
+  ),
+  lateKind(
+    30,
+    (vary, found) => {
+      const [fact, c, e] = [rootFact(vary), between(vary, 2, 12), between(vary, 1, 4)];
+      return c !== fact.b && c ** e <= 1000 && fact.value !== fact.b
+        ? { ...fact, c, e, found }
+        : undefined;
+    },
+    ({ b, top, bottom, value, c, e, found }) => {
+      const exponent = `${top}/${bottom}`;
+      return q(
+        `1. Find N in ${b}^(${exponent}) = N. Then write the equation in logarithmic form. 2. Find x in ${log(c, "x")} = ${show(-e)}. You can enter a fraction.`,
+        [
+          ["Part 1: N", value],
+          turned(
+            "Part 1: logarithmic form",
+            found,
+            `log${lower(b)}(N) = ${exponent}`,
+            `log${lower(b)}(${exponent}) = N`,
+            `log_N(${b}) = ${exponent}`,
+            `log_N(${exponent}) = ${b}`,
+          ),
+          ["Part 2: x", 1 / c ** e],
+        ],
+        "The base of the power is the base of the logarithm. The exponent is the value of the logarithm.",
+      );
+    },
+  ),
+);
 const logForms = rotate(
   "write-logarithmic-expressions-in-exponential-form-and-write",
   kind(
     20,
-    (vary, found) => {
-      const [fact, b, n] = [logFact(vary, found), between(vary, 2, 9), between(vary, 2, 4)];
-      return b !== fact.b && b ** n < 2500 ? { fact, b, n } : undefined;
+    (vary, turn) => {
+      const [fact, b, n] = [wholeFact(vary), between(vary, 2, 9), between(vary, 2, 4)];
+      return b !== fact.b && fact.b !== fact.exponent && b ** n < 2500
+        ? { fact, b, n, turn }
+        : undefined;
     },
-    ({ fact, b, n }) =>
+    ({ fact, b, n, turn }) =>
       q(
-        `1. Write ${log(fact.b, "").replace("()", "")}(${fact.valueText}) = ${fact.text} in the exponential form B^E = N. 2. Use the exponential form to find x in ${log(b, "x")} = ${n}. You can enter fractions.`,
+        `1. Write ${log(fact.b, String(fact.value))} = ${fact.exponent} in exponential form. 2. Use the exponential form to find x in ${log(b, "x")} = ${n}.`,
         [
-          ["Part 1: base B", fact.b],
-          ["Part 1: exponent E", fact.exponent],
-          ["Part 1: result N", fact.value],
+          turned(
+            "Part 1: exponential form",
+            turn,
+            `${fact.b}^${fact.exponent} = ${fact.value}`,
+            `${fact.exponent}^${fact.b} = ${fact.value}`,
+            `${fact.value}^${fact.exponent} = ${fact.b}`,
+            `${fact.b}^${fact.value} = ${fact.exponent}`,
+          ),
           ["Part 2: x", b ** n],
         ],
         "A logarithm is an exponent. Find the base first. Then ask which number the power gives.",
@@ -1465,17 +1433,24 @@ const logForms = rotate(
   ),
   kind(
     20,
-    (vary, found) => {
-      const [fact, b, n] = [logFact(vary, found + 1), between(vary, 2, 10), between(vary, 2, 5)];
-      return b !== fact.b && b ** n < 2500 ? { fact, b, n } : undefined;
+    (vary, turn) => {
+      const [fact, b, n] = [wholeFact(vary), between(vary, 2, 10), between(vary, 2, 5)];
+      return b !== fact.b && fact.b !== fact.exponent && b ** n < 2500
+        ? { fact, b, n, turn }
+        : undefined;
     },
-    ({ fact, b, n }) =>
+    ({ fact, b, n, turn }) =>
       q(
-        `1. Write ${Number.isInteger(fact.exponent) ? `${fact.b}${raised(fact.exponent)}` : `${fact.b}^(${fact.text})`} = ${fact.valueText} in the logarithmic form log_B(N) = E. 2. Use the exponential form to find the value of ${log(b, String(b ** n))}. You can enter fractions.`,
+        `1. Write ${fact.b}${raised(fact.exponent)} = ${fact.value} in logarithmic form. 2. Use the exponential form to find the value of ${log(b, String(b ** n))}.`,
         [
-          ["Part 1: base B", fact.b],
-          ["Part 1: argument N", fact.value],
-          ["Part 1: value E of the logarithm", fact.exponent],
+          turned(
+            "Part 1: logarithmic form",
+            turn,
+            `${log(fact.b, String(fact.value))} = ${fact.exponent}`,
+            `${log(fact.exponent, String(fact.value))} = ${fact.b}`,
+            `${log(fact.b, String(fact.exponent))} = ${fact.value}`,
+            `${log(fact.value, String(fact.b))} = ${fact.exponent}`,
+          ),
           ["Part 2: value of the logarithm", n],
         ],
         "The base of the power is also the base of the logarithm. The value of a logarithm is an exponent.",
@@ -1587,10 +1562,10 @@ const logProperties = rotate(
             : comma(k ** n);
       const [whole, factor] = shape === 0 ? [m, n] : shape === 1 ? [m, -n] : [0, n];
       return q(
-        `Use log${lower(b)} ${k} ≈ ${value} to approximate log${lower(b)}(${target}). First write the argument as ${b}^m · ${k}^n. Use the properties of logarithms. Do not use the logarithm key of a calculator.`,
+        `Use log${lower(b)} ${k} ≈ ${value} to approximate log${lower(b)}(${target}). First write the logarithm as m + n · log${lower(b)} ${k}. Do not use the logarithm key of a calculator.`,
         [
-          ["Exponent m. It can be 0", whole],
-          ["Exponent n. It can be negative", factor],
+          ["m. It can be 0", whole],
+          ["n. It can be negative", factor],
           [
             `Approximate value of log${lower(b)}(${target}), to four decimal places`,
             round(whole + factor * value, 4),
@@ -1609,11 +1584,11 @@ const logProperties = rotate(
     },
     ({ b, m, r, t, minus }) =>
       q(
-        `Write ${minus ? `${r} ${log(b, "x")} − ${t === 1 ? "" : `${t} `}${log(b, "y")} − ${m}` : `${m} + ${r} ${log(b, "x")} + ${t === 1 ? "" : `${t} `}${log(b, "y")}`} as one logarithm, for x > 0 and y > 0. Write it as log${lower(b)}(N · x^R · y^T). N can be a fraction. An exponent can be negative.`,
+        `Write ${minus ? `${r} ${log(b, "x")} − ${t === 1 ? "" : `${t} `}${log(b, "y")} − ${m}` : `${m} + ${r} ${log(b, "x")} + ${t === 1 ? "" : `${t} `}${log(b, "y")}`} as one logarithm, for x > 0 and y > 0. Write it as ${minus ? `log${lower(b)}(x^R / (N · y^T))` : `log${lower(b)}(N · x^R · y^T)`}.`,
         [
-          ["N", minus ? 1 / b ** m : b ** m],
+          ["N", b ** m],
           ["R", r],
-          ["T", minus ? -t : t],
+          ["T", t],
         ],
         `Write the number ${m} as a logarithm with base ${b}. Then use the Power Property for each coefficient.`,
       ),
@@ -1621,21 +1596,20 @@ const logProperties = rotate(
 );
 
 // ---------- 826 Logarithmic equations ----------
-const isolatedLog = kind(
-  30,
-  (vary, found) => {
-    const fact = logFact(vary, found % 2 ? 2 : 0);
+const isolatedLog = lateKind(
+  60,
+  (vary) => {
+    const fact = wholeFact(vary);
     const [a, d] = [pick(vary, [1, 1, 2, 3, 4, 5]), pick(vary, [0, 0, 4, 7, -3, -6])];
-    const [m, c] = [between(vary, 1, 5), between(vary, -9, 9)];
+    const [m, c] = [between(vary, 2, 5), between(vary, -9, 9)];
     const x = (fact.value - c) / m;
-    const right = a * fact.exponent + d;
-    return fact.value <= 700 && Number.isInteger(2 * x) && x && Number.isInteger(2 * right)
-      ? { fact, a, d, m, c, x, right }
+    return fact.value <= 700 && c && x && Number.isInteger(2 * x)
+      ? { fact, a, d, m, c, x, right: a * fact.exponent + d }
       : undefined;
   },
   ({ fact, a, d, m, c, x, right }) =>
     q(
-      `Solve the equation ${a === 1 ? "" : `${a} `}${log(fact.b, linear(m, c))}${plus(d)} = ${Number.isInteger(right) ? show(right) : `${show(2 * right)}/2`}.`,
+      `Solve the equation ${a === 1 ? "" : `${a} `}${log(fact.b, linear(m, c))}${plus(d)} = ${show(right)}.`,
       [
         [`Value of the argument ${linear(m, c)}`, fact.value],
         ["x, as an integer or a fraction", x],
@@ -1643,8 +1617,8 @@ const isolatedLog = kind(
       "Isolate the logarithm. Then write the equation in exponential form.",
     ),
 );
-const equalLinear = kind(
-  15,
+const equalLinear = lateKind(
+  60,
   (vary, found) => {
     const b = between(vary, 2, 12);
     const [m, n] = [between(vary, 1, 7), between(vary, 1, 7)];
@@ -1669,15 +1643,16 @@ const equalLinear = kind(
       "The bases are the same. Set the arguments equal. A logarithm has a value only for a positive argument.",
     ),
 );
-const equalQuadratic = kind(
-  30,
+const equalQuadratic = lateKind(
+  60,
   (vary, found) => {
     const [b, lead] = [between(vary, 2, 12), between(vary, 1, 2)];
     const small = between(vary, -7, 5);
     const large = small + between(vary, 1, 9);
     const [m, n] = [pick(vary, [1, 2, 3, 4, 5, -1, -2]), between(vary, -9, 20)];
     const [low, high] = [m * small + n > 0, m * large + n > 0];
-    if (!m || m * small + n === 0 || m * large + n === 0) return undefined;
+    // Each root is not zero, so the student factors a full trinomial.
+    if (!m || !small || !large || m * small + n === 0 || m * large + n === 0) return undefined;
     const answer = [2, 0, 1, 2, 0, 1, 3][found % 7];
     if ((low && high ? 2 : low ? 0 : high ? 1 : 3) !== answer) return undefined;
     const [p, r] = [m - lead * (small + large), lead * small * large + n];
@@ -1700,17 +1675,16 @@ const equalQuadratic = kind(
       "The bases are the same. Set the arguments equal and solve the quadratic equation. Then find the value of an original argument at each candidate.",
     ),
 );
-const condensedProduct = kind(
-  30,
-  (vary, found) => {
-    const b = pick(vary, [2, 3, 4, 5, 6, 10]);
+const condensedProduct = lateKind(
+  60,
+  (vary) => {
+    const b = pick(vary, [2, 2, 2, 3, 3, 4, 5, 6, 10]);
     // log x + log(x + c) = log(x · (x + c)), with a positive solution
-    const [x, c] = [between(vary, 1, 12), between(vary, -9, 9)];
-    const product = x * (x + c);
-    const e = Math.round(Math.log(product) / Math.log(b));
-    const whole = b ** e === product;
-    return c && x + c > 0 && product > 5 && (found % 2 === 0) === whole
-      ? { b, c, x, right: whole ? show(e) : log(b, String(product)) }
+    const e = between(vary, 1, 8);
+    const [x, product] = [between(vary, 1, 40), b ** e];
+    const c = product / x - x;
+    return Number.isInteger(c) && c && Math.abs(c) <= 40 && product > 5
+      ? { b, c, x, right: e }
       : undefined;
   },
   (item) =>
@@ -1724,58 +1698,17 @@ const condensedProduct = kind(
       "Use the Product Property on the left side. Write the equation without logarithms. Each original argument must be positive.",
     ),
 );
-const logStories = kind(
-  15,
-  (vary, found) => {
-    if (found % 3 === 0) {
-      const [e, level] = [between(vary, 4, 7), between(vary, 62, 99)];
-      const x = 10 ** (level / 10 - e);
-      return x > 5 && x < 600 && clear(x, 0) ? { type: 0, given: level, e, x } : undefined;
-    }
-    const given =
-      found % 3 === 1 ? between(vary, 41, 89) / 10 : between(vary, 101, 149) + vary(2) / 2;
-    const exponent = found % 3 === 1 ? 11.8 + 1.5 * given : given / 10;
-    const e = Math.floor(exponent);
-    const x = 10 ** (exponent - e);
-    return exponent - e > 0.03 && exponent - e < 0.97 && clear(x, 2)
-      ? { type: found % 3, given, e, x }
-      : undefined;
-  },
-  ({ type, given, e, x }) =>
-    type === 0
-      ? q(
-          `The loudness L of a sound, in decibels, is L = 10 log₁₀ R. One singer has the relative intensity 10^${e}. A choir with x equal singers has R = x · 10^${e}. Find x for a loudness of ${given} decibels.`,
-          [
-            ["Value of log₁₀ R", given / 10],
-            ["x, to the nearest whole number", round(x, 0)],
-          ],
-          "Substitute the loudness for L. Isolate the logarithm. Then write the equation in exponential form.",
-        )
-      : q(
-          type === 1
-            ? `The energy E of an earthquake, in ergs, satisfies log₁₀ E = 11.8 + 1.5M. M is the magnitude. An earthquake has the magnitude ${given}. Find E in scientific notation, E = s × 10^n.`
-            : `The loudness L of a siren, in decibels, is L = 10 log₁₀ R. R is the relative intensity. A siren has a loudness of ${given} decibels. Find R in scientific notation, R = s × 10^n.`,
-          [
-            [
-              type === 1 ? "Value of log₁₀ E" : "Value of log₁₀ R",
-              round(type === 1 ? 11.8 + 1.5 * given : given / 10, 4),
-            ],
-            ["s, with 1 ≤ s < 10, to two decimal places", round(x, 2)],
-            ["n", e],
-          ],
-          "Substitute the given number. Isolate the logarithm. Then write the equation in exponential form.",
-        ),
-);
 const logEquations = rotate(
   "solve-logarithmic-equations-using-properties-of-equality",
-  (index) => isolatedLog(2 * index),
-  equalLinear,
-  (index) => isolatedLog(2 * index + 1),
-  logStories,
+  isolatedLog,
 );
+const equalLogs = rotate("solve-equations-with-two-equal-logarithms", equalLinear);
 const logQuadratics = rotate(
   "solve-logarithmic-equations-that-lead-to-a-quadratic-equation",
   condensedProduct,
+);
+const equalLogQuadratics = rotate(
+  "solve-equations-with-equal-logarithms-that-give-a-quadratic-equation",
   equalQuadratic,
 );
 
@@ -1805,34 +1738,9 @@ const noInteger = (item: CommonBase | undefined) =>
   item && Math.abs(item.p) > 1 && !Number.isInteger(item.r / item.p) ? item : undefined;
 const logValues = rotate(
   "evaluate-and-convert-logarithmic-expressions",
-  kind(15, (vary) => noInteger(commonBase(vary, [1, 1])), evaluateLog),
-  kind(15, (vary) => noInteger(commonBase(vary, [1, -1])), evaluateLog),
-  kind(15, (vary, found) => commonBase(vary, [-1, found % 3 ? 1 : -1]), evaluateLog),
-  kind(
-    15,
-    (vary, found) => {
-      const e = pick(vary, [-4, -3, -2, -1, 2, 3, 4, 5]);
-      const [b, n] = [between(vary, 2, 12), pick(vary, [-3, -2, 0, 1, 2, 3])];
-      const c = between(vary, 2, 9);
-      const m = pick(vary, [-3, -2, 2, 3]);
-      return b !== c && b !== 10 ? { e, b, n, c, m, tail: found % 3 } : undefined;
-    },
-    ({ e, b, n, c, m, tail }) => {
-      const ten = e < 0 ? `0.${"0".repeat(-e - 1)}1` : comma(10 ** e);
-      // Two exact logarithms and one equation in the opposite direction.
-      const last: Field =
-        tail === 0
-          ? [`x in ${log(c, "x")} = ${show(m)}, as an integer or a fraction`, c ** m]
-          : tail === 1
-            ? [`Base b in log_b(${powerText(c, m)}) = ${show(m)}, with b > 0`, c]
-            : [`Value of ${log(1 / c, powerText(c, m))}`, -m];
-      return q(
-        `Evaluate log(${ten}), ${log(b, powerText(b, n))} and the last item without a calculator. The notation log with no base means base 10. Use the exponential form of each equation.`,
-        [[`Value of log(${ten})`, e], [`Value of ${log(b, powerText(b, n))}`, n], last],
-        "For each logarithm, ask: to which exponent must I raise the base to get the argument?",
-      );
-    },
-  ),
+  kind(20, (vary) => noInteger(commonBase(vary, [1, 1])), evaluateLog),
+  kind(20, (vary) => noInteger(commonBase(vary, [1, -1])), evaluateLog),
+  kind(20, (vary, found) => commonBase(vary, [-1, found % 3 ? 1 : -1]), evaluateLog),
 );
 
 // ---------- 828 Logarithmic model by graph intersection ----------
@@ -2027,7 +1935,7 @@ const notExact = (a: number, n: number) => {
 const commonLogs = rotate(
   "solve-exponential-equations-by-using-common-logarithms",
   kind(
-    15,
+    20,
     (vary) => {
       const [a, n] = [between(vary, 2, 15), between(vary, 13, 480)];
       const [m, c] = [pick(vary, [1, 2, 3, 4, 5, -2]), between(vary, -7, 7)];
@@ -2047,7 +1955,7 @@ const commonLogs = rotate(
       ),
   ),
   kind(
-    15,
+    20,
     (vary) => {
       const [a, m] = [between(vary, 2, 13), between(vary, 1, 4)];
       const [front, extra] = [between(vary, 2, 9), pick(vary, [-19, -12, -7, 5, 8, 14, 30])];
@@ -2066,7 +1974,29 @@ const commonLogs = rotate(
       ),
   ),
   kind(
-    15,
+    20,
+    (vary, found) => {
+      const a = found % 2 ? between(vary, 12, 95) / 100 : 1 + between(vary, 11, 95) / 1000;
+      const n = found % 2 ? between(vary, 2, 60) / 100 : between(vary, 13, 90) / 10;
+      const c = between(vary, 1, 5);
+      const x = Math.log10(n) / Math.log10(a) - c;
+      return notExact(a, n) && clear(Math.log10(a), 4) && clear(x, 4) ? { a, n, c, x } : undefined;
+    },
+    ({ a, n, c, x }) =>
+      q(
+        `Solve ${power(a, linear(1, c))} = ${n} by using common logarithms (base 10). Do not round before the last step.`,
+        [
+          [`log ${a}, to four decimal places. It can be negative`, round(Math.log10(a), 4)],
+          ["x, to four decimal places", round(x, 4)],
+        ],
+        commonHint,
+      ),
+  ),
+);
+const twoBases = rotate(
+  "solve-exponential-equations-with-two-different-bases-by-using-logarithms",
+  lateKind(
+    60,
     (vary) => {
       const [a, b] = [between(vary, 2, 13), between(vary, 2, 13)];
       const [m, c] = [between(vary, 1, 4), between(vary, -6, 6)];
@@ -2090,25 +2020,6 @@ const commonLogs = rotate(
           ["x, to four decimal places", round(x, 4)],
         ],
         "Take the common logarithm of both sides. Use the Power Property and distribute. Then factor out x.",
-      ),
-  ),
-  kind(
-    15,
-    (vary, found) => {
-      const a = found % 2 ? between(vary, 12, 95) / 100 : 1 + between(vary, 11, 95) / 1000;
-      const n = found % 2 ? between(vary, 2, 60) / 100 : between(vary, 13, 90) / 10;
-      const c = between(vary, 1, 5);
-      const x = Math.log10(n) / Math.log10(a) - c;
-      return notExact(a, n) && clear(Math.log10(a), 4) && clear(x, 4) ? { a, n, c, x } : undefined;
-    },
-    ({ a, n, c, x }) =>
-      q(
-        `Solve ${power(a, linear(1, c))} = ${n} by using common logarithms (base 10). Do not round before the last step.`,
-        [
-          [`log ${a}, to four decimal places. It can be negative`, round(Math.log10(a), 4)],
-          ["x, to four decimal places", round(x, 4)],
-        ],
-        commonHint,
       ),
   ),
 );
@@ -2239,56 +2150,10 @@ const logRegression = rotate(
 // ---------- 831 Natural logarithm expressions ----------
 const naturalLogs = rotate(
   "simplify-expressions-with-natural-logarithms",
-  kind(
-    15,
+  lateKind(
+    60,
     (vary, found) => {
-      const [a, b] = [between(vary, 2, 10), between(vary, 2, 12)];
-      const [p, r] = [between(vary, 2, 5), between(vary, 1, 4)];
-      const minus = found % 3 > 0;
-      const n = minus ? a ** p / b ** r : a ** p * b ** r;
-      const shares = [2, 3, 5, 7].some((prime) => a % prime === 0 && b % prime === 0);
-      return a !== b && shares && n !== 1 && a ** p <= 3200 && b ** r <= 1300 && n < 5000
-        ? { a, b, p, r, minus, n }
-        : undefined;
-    },
-    ({ a, b, p, r, minus, n }) =>
-      q(
-        `Write ${p} ln ${a} ${minus ? "−" : "+"} ${r === 1 ? "" : `${r} `}ln ${b} as a single natural logarithm, ln N.`,
-        [
-          [`Use the Power Property: ${p} ln ${a} = ln P. Enter P`, a ** p],
-          ["N, as an integer or a fraction", n],
-        ],
-        "Move each coefficient to the exponent. A sum of logarithms gives a product. A difference gives a quotient.",
-      ),
-  ),
-  kind(
-    15,
-    (vary, found) => {
-      const root = pick(vary, [2, 3, 3, 4]);
-      const u = between(vary, 2, root === 4 ? 4 : 9);
-      const [d, e] = [between(vary, 2, 12), between(vary, 2, 12)];
-      const [s1, s2] = [
-        [-1, 1],
-        [1, -1],
-        [-1, -1],
-      ][found % 3];
-      const n = u * d ** s1 * e ** s2;
-      return d !== e && d !== u && u !== e && n !== 1 ? { root, u, d, e, s1, s2, n } : undefined;
-    },
-    ({ root, u, d, e, s1, s2, n }) =>
-      q(
-        `Write (1/${root}) ln ${u ** root} ${s1 > 0 ? "+" : "−"} ln ${d} ${s2 > 0 ? "+" : "−"} ln ${e} as a single natural logarithm, ln N.`,
-        [
-          [`Use the Power Property: (1/${root}) ln ${u ** root} = ln P. Enter P`, u],
-          ["N, as an integer or a fraction", n],
-        ],
-        "A coefficient of 1/n gives an nth root. Then use the Quotient Property and the Product Property from left to right.",
-      ),
-  ),
-  kind(
-    15,
-    (vary, found) => {
-      const b = pick(vary, [2, 2, 3, 3, 5]);
+      const b = pick(vary, [2, 2, 3, 3, 5, 6, 7, 10]);
       const [i, j] = [between(vary, 1, 3), between(vary, 1, 3)];
       const [p, r] = [between(vary, 2, 6), between(vary, 1, 5)];
       const minus = found % 4 < 3;
@@ -2305,24 +2170,6 @@ const naturalLogs = rotate(
           ["N, as an integer or a fraction", b ** e],
         ],
         "Write each fraction as a power with a negative exponent. Then use the Power Property and combine the exponents.",
-      ),
-  ),
-  kind(
-    15,
-    (vary, found) => {
-      const [a, p] = [between(vary, 2, 6), between(vary, 2, 4)];
-      const [d, s] = [between(vary, 2, 12), between(vary, 1, 3)];
-      const plusLast = found % 2 === 1;
-      return a ** p <= 700 ? { a, p, d, s, plusLast } : undefined;
-    },
-    ({ a, p, d, s, plusLast }) =>
-      q(
-        `For x > 0, write ${p} ln(${a}x) ${plusLast ? "+" : "−"} ln(${d}x${upper(s)}) as a single natural logarithm, ln(N · x^R). N can be a fraction. R can be negative or 0.`,
-        [
-          ["N", plusLast ? a ** p * d : a ** p / d],
-          ["R", plusLast ? p + s : p - s],
-        ],
-        "Raise the full argument of the first logarithm to the power. Then multiply or divide the arguments and combine the powers of x.",
       ),
   ),
 );
@@ -2526,15 +2373,21 @@ export const b01: SkillQuestions[] = [
   compounding,
   interpolation,
   logGraphs,
+  movedLogs,
   inverses,
   logForms,
+  oddLogs,
   logProperties,
   logEquations,
+  equalLogs,
   logQuadratics,
+  equalLogQuadratics,
   logValues,
+  rewrittenBase,
   changeOfBase,
   logIntersection,
   commonLogs,
+  twoBases,
   logRegression,
   naturalLogs,
   naturalEquations,

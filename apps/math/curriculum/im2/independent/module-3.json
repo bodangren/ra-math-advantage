@@ -34,7 +34,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.3.1.graph-dilated-images-and-find-perimeter-relationships",
+        "skill": "",
         "question": "Point J(−10, 15) is a vertex of a triangle. The triangle is dilated about the origin with scale factor 3/5. Find the image of J. Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(-6,9)",
@@ -54,7 +54,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.3.1.graph-dilated-images-and-find-perimeter-relationships",
+        "skill": "",
         "question": "A triangle has sides of 9 cm, 12 cm and 15 cm. It is dilated with scale factor 3. Then the image is dilated with scale factor 1/2. Find the perimeter of the final triangle in centimeters.",
         "answer": 54,
         "wrong": [
@@ -85,7 +85,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.3.2.identify-pairs-of-congruent-angles-and-write-proportions-for",
+        "skill": "",
         "question": "Quadrilateral ABCD is similar to quadrilateral EFGH, in this order. Angle A measures 85°, angle B measures 100° and angle G measures 70°. Find the measure of angle D in degrees.",
         "answer": 105,
         "answerFormat": "degrees",
@@ -158,7 +158,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.3.3.determine-whether-two-triangles-are-similar-using-the-aa-sim",
+        "skill": "math.us-hs.skill.determine-whether-two-triangles-are-similar-using-the-aa-sim",
         "question": "Segments AD and BC cross at point E. AB is parallel to CD. Which statement must be true?",
         "options": [
           "Triangle ABE is similar to triangle CDE.",
@@ -172,7 +172,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.3.3.determine-whether-two-triangles-are-similar-using-the-aa-sim",
+        "skill": "math.us-hs.skill.use-aa-similarity-and-parallel-lines-to-find-lengths",
         "question": "A boy is 1.5 m tall. His shadow on level ground is 2 m long. At the same time, a tree has a shadow 14 m long. The boy and the tree are vertical, so the two triangles are similar by AA. Find the height of the tree in meters.",
         "answer": 10.5,
         "wrong": [
@@ -189,7 +189,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.3.4.determine-whether-triangles-are-similar-using-sss-and-sas-si",
+        "skill": "math.us-hs.skill.decide-whether-triangles-are-similar-with-sss-similarity",
         "question": "A triangle has sides of 6 cm, 9 cm and 12 cm. Which side lengths make a triangle that is similar to it?",
         "options": [
           "8 cm, 11 cm, 14 cm",

@@ -81,7 +81,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.us-hs.skill.model-contexts-in-point-slope-form",
+        "skill": "math.us-hs.skill.write-point-slope-equations-from-two-points",
         "question": "A canoe moves away from a camp at a constant speed. It is 13 km from the camp after 2 hours. It is 25 km from the camp after 5 hours. Let x be the time in hours. Let y be the distance in km. Which equation models the distance?",
         "options": [
           "y − 13 = 4(x − 2)",

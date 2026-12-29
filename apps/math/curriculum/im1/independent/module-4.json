@@ -3,7 +3,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.4.1.graph-linear-equations-by-making-a-table-of-values-and-by-fi",
+        "skill": "math.us-hs.skill.evaluate-algebraic-expressions-by-substituting-given-values",
         "question": "You make a table of values to graph y = −3x + 4. What is y when x = −2? Enter only the number.",
         "answer": 10,
         "wrong": [
@@ -16,7 +16,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.us-hs.skill.graph-a-linear-equation-from-its-intercepts",
+        "skill": "",
         "question": "What is the x-intercept of 5x − 4y = 20? Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(4,0)",
@@ -166,7 +166,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.4.3.model-contexts-with-slope-intercept-equations-and-interpret-parameters",
+        "skill": "math.us-hs.skill.write-slope-intercept-equations-from-slope-and-y-intercept",
         "question": "A tank has 500 liters of water. It loses 20 liters each hour. Let y be the liters of water after x hours. Write an equation in the form y = mx + b.",
         "answer": [
           "y=-20x+500"
@@ -184,7 +184,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.4.3.model-contexts-with-slope-intercept-equations-and-interpret-parameters",
+        "skill": "math.us-hs.skill.interpret-slope-and-rate-of-change-in-real-world-contexts-in",
         "question": "The equation y = 0.5x + 12 gives the height of a plant, in centimeters, after x days. What does the 0.5 mean?",
         "options": [
           "The plant is 0.5 cm tall at the start.",
@@ -287,7 +287,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.4.5.determine-whether-a-given-sequence-is-arithmetic-and-justify",
+        "skill": "math.us-hs.skill.find-the-common-difference-of-an-arithmetic-sequence",
         "question": "Check that the sequence 7, 2.5, −2, −6.5, ... is arithmetic. What is the common difference? Enter only the number.",
         "answer": -4.5,
         "alsoCorrect": [
@@ -345,7 +345,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.us-hs.skill.graph-piecewise-defined-functions",
+        "skill": "math.us-hs.skill.evaluate-functions-at-numerical-inputs",
         "question": "A function has two rules. f(x) = 2x + 1 if x < 4. f(x) = 15 − x if x ≥ 4. Its graph has an open circle and a closed circle at x = 4. What is the y-coordinate of the closed circle? Enter only the number.",
         "answer": 11,
         "wrong": [
@@ -388,7 +388,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.4.6.model-real-world-situations-with-step-functions",
+        "skill": "math.us-hs.skill.write-and-use-step-functions-with-given-intervals",
         "question": "The cost to send one package depends on its weight. Up to 5 kg costs $6. More than 5 kg and up to 12 kg costs $10. More than 12 kg and up to 20 kg costs $15. You send one 5 kg package and one 12.5 kg package. What is the total cost, in dollars?",
         "answer": 21,
         "alsoCorrect": [
@@ -422,7 +422,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.4.7.describe-translations-dilations-and-reflections-of-absolute",
+        "skill": "math.us-hs.skill.solve-absolute-value-equations-of-the-form",
         "question": "Graph y = −2|x − 1| + 8. What are the x-coordinates of the two x-intercepts? Separate the numbers with a comma.",
         "answer": "-3, 5",
         "answerFormat": "numberSet",
@@ -440,7 +440,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.4.7.model-real-world-situations-with-absolute-value-functions",
+        "skill": "math.us-hs.skill.evaluate-absolute-value-expressions-by-substituting-given-va",
         "question": "A bag must weigh 75 grams. The function E(x) = |x − 75| gives the error, in grams, for a bag that weighs x grams. What is the error for a bag that weighs 71 grams?",
         "answer": 4,
         "wrong": [
@@ -453,7 +453,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.4.7.model-real-world-situations-with-absolute-value-functions",
+        "skill": "math.us-hs.skill.solve-absolute-value-equations-of-the-form",
         "question": "A cyclist rides to a bridge and past it. The function d(t) = 6|t − 9| gives the distance between the cyclist and the bridge, in meters, after t seconds. At which two times is this distance 24 meters? Enter only the numbers. Separate the numbers with a comma.",
         "answer": "5, 13",
         "answerFormat": "numberSet",

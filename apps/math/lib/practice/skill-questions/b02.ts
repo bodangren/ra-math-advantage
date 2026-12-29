@@ -1,5 +1,5 @@
 import { q, choice, round, samples, graphInputs, type Chart, type Field } from "../im3-questions";
-import { later, type SkillQuestions } from "./types";
+import { FORMS, later, type SkillQuestions } from "./types";
 
 const at = <T>(list: readonly T[], i: number): T =>
   list[((i % list.length) + list.length) % list.length];
@@ -92,18 +92,18 @@ function wave(max: number, min: number, period: number, peak: number): Chart {
 // Highest value, lowest value, period, first peak. Each peak and trough is on a grid point.
 const waves = [
   [5, 1, 4, 1],
-  [3, -3, 6, 2],
+  [3, -5, 6, 2],
   [4, -2, 8, 1],
   [7, 2, 4, 3],
   [2, -5, 6, 1],
   [6, 0, 8, 2],
   [1, -4, 4, 2],
   [8, 3, 6, 4],
-  [4, -4, 4, 1],
+  [4, -6, 4, 1],
   [3, -6, 8, 1],
   [6, -1, 6, 3],
   [9, 5, 4, 2],
-  [2, -2, 8, 2],
+  [2, -4, 8, 2],
   [5, -4, 6, 1],
   [7, -1, 4, 3],
 ] as const;
@@ -233,53 +233,64 @@ function linearTrig(seed: number) {
   }
 }
 
-/** Twice a value of sine or cosine. The numbers ±4 and ±6 have no angle. */
-const halves = [0, 1, -1, 2, -2, 4, -4, 6, -6];
-/** u − r as a factor with whole numbers. */
-const factorOf = (r: number, u: string) =>
-  r % 2 ? `(2 ${u}${plus(m(-r))})` : r === 0 ? u : `(${u}${plus(m(-r / 2))})`;
-/** The terms of (u − r/2)(u − s/2), multiplied by its denominators. */
-const expanded = (r: number, s: number, f: string) => {
-  const [p, k] = [r % 2 ? 2 : 1, s % 2 ? 2 : 1];
-  const [c, d] = [(-r * p) / 2, (-s * k) / 2];
-  const term = (n: number, name: string) =>
-    n === 0 ? "0" : `${n < 0 ? "−" : ""}${Math.abs(n) === 1 ? "" : `${Math.abs(n)} `}${name}`;
-  return [term(p * k, `${f}²θ`), term(p * d + k * c, `${f} θ`), m(c * d || 0)];
-};
-const whereHalf = (f: "sin" | "cos", r: number) =>
-  Array.from({ length: 24 }, (_, u) => u).filter(
-    (u) => Math.abs(2 * Math[f]((u * Math.PI) / 12) - r) < 1e-9,
-  );
-/** Two different roots. At least one of them has an angle. The order is mixed. */
-const quadraticCases = later(() => {
+/** The factors 2u + r and pu + s of a quadratic in u = sin θ or u = cos θ. */
+type Factors = { f: "sin" | "cos"; r: number; p: number; s: number };
+/** The second factor pu ± s gives no angle, because s > p. The order is mixed. */
+const factorCases = (...factors: [p: number, s: number][]): Factors[] => {
   const all = (["sin", "cos"] as const).flatMap((f) =>
-    halves.flatMap((r, i) =>
-      halves
-        .slice(i + 1)
-        .filter(() => Math.abs(r) <= 2)
-        .map((s) => ({ f, r: Math.min(r, s), s: Math.max(r, s) })),
+    factors.flatMap(([p, size]) =>
+      [1, -1].flatMap((r) => [size, -size].map((s) => ({ f, r, p, s }))),
     ),
   );
-  return all.map((_, i) => all[(i * 23) % all.length]);
-});
+  return all.map((_, i) => all[(i * 5) % all.length]);
+};
+/** The terms of (2u + r)(pu + s), multiplied by k. */
+const expanded = ({ f, r, p, s }: Factors, k = 1) => {
+  const term = (n: number, name: string) =>
+    `${n < 0 ? "−" : ""}${Math.abs(n) === 1 ? "" : `${Math.abs(n)} `}${name}`;
+  return [term(2 * p * k, `${f}²θ`), term((2 * s + r * p) * k, `${f} θ`), m(r * s * k)];
+};
+/** All angles from 0 to 2π that make one of the two factors zero. */
+const zerosOf = ({ f, r, p, s }: Factors) =>
+  Array.from({ length: 24 }, (_, u) => u).filter((u) => {
+    const x = Math[f]((u * Math.PI) / 12);
+    return Math.abs(2 * x + r) < 1e-9 || Math.abs(p * x + s) < 1e-9;
+  });
+const quadraticCases = later(() => factorCases([1, 7], [3, 4], [3, 5]));
+const TURNS: [from: number, text: string][] = [
+  [0, "0 ≤ θ < 2π"],
+  [-12, "−π ≤ θ < π"],
+  [-24, "−2π ≤ θ < 0"],
+  [-6, "−π/2 ≤ θ < 3π/2"],
+  [12, "π ≤ θ < 3π"],
+  [24, "2π ≤ θ < 4π"],
+];
 
 function quadraticTrig(seed: number) {
-  const { f, r, s } = at(quadraticCases(), seed);
-  const [square, middle, last] = expanded(r, s, f);
-  const minus = (text: string) =>
-    text === "0" ? "0" : text.startsWith("−") ? text.slice(1) : `−${text}`;
-  // Some equations have terms on the right side.
+  // Both factors of every third equation give angles. The other equations have one factor that gives no angle.
+  const form = seed % FORMS;
+  const [t, both] = [Math.floor(form / 3), form % 3 === 0];
+  const n = both ? t : form - t - 1;
+  const item: Factors = both ? { f: "sin", r: -1, p: 1, s: -1 } : at(quadraticCases(), n);
+  const style = both ? Math.floor(t / 6) : n % 4;
+  const [square, middle, last] = expanded(item);
+  const minus = (text: string) => (text.startsWith("−") ? text.slice(1) : `−${text}`);
   const equation = [
     `${square}${plus(middle)}${plus(last)} = 0`,
     `${square}${plus(middle)} = ${minus(last)}`,
     `${square}${plus(last)} = ${minus(middle)}`,
-  ][seed % 3];
-  const list = [...whereHalf(f, r), ...whereHalf(f, s)].sort((a, b) => a - b);
+    `${square} = ${minus(middle)}${plus(minus(last))}`,
+  ][style];
+  const [from, interval] = at(TURNS, both ? t : n + Math.floor(n / 24));
+  const list = zerosOf(item)
+    .map((u) => from + turn(u - from))
+    .sort((a, b) => a - b);
+  const roots = [-item.r / 2, -item.s / item.p].sort((a, b) => a - b);
   return q(
-    `Solve ${equation} for 0 ≤ θ < 2π. First let u = ${f} θ and solve the quadratic equation for u by factoring. Then find the angles. ${ORDERED}`,
+    `Solve ${equation} for ${interval}. First let u = ${item.f} θ and solve the quadratic equation for u by factoring. Then find the angles. ${ORDERED}`,
     [
-      ["Smaller root u of the quadratic equation", r / 2],
-      ["Larger root u of the quadratic equation", s / 2],
+      ["Smaller root u of the quadratic equation", roots[0]],
+      ["Larger root u of the quadratic equation", roots[1]],
       ...solutionFields(list),
     ],
     "Move all terms to one side and factor. Sine and cosine are never less than −1 or greater than 1, so a root u outside this range gives no angle. Find every angle for each other root.",
@@ -288,14 +299,14 @@ function quadraticTrig(seed: number) {
 
 /** Inequalities with a solution of one or two open or closed intervals. */
 const inequalityCases = later(() => {
-  const list = quadraticCases().flatMap(({ f, r, s }) =>
+  const find = (item: Factors, k: number) =>
     (["<", ">", "≤", "≥"] as const).flatMap((relation) => {
       const value = (u: number) => {
-        const x = 2 * Math[f]((u * Math.PI) / 12);
-        return Math.round((x - r) * (x - s) * 1e6);
+        const x = Math[item.f]((u * Math.PI) / 12);
+        return Math.round((2 * x + item.r) * (item.p * x + item.s) * 1e6);
       };
       const wants = relation === "<" || relation === "≤" ? -1 : 1;
-      const zeros = [...whereHalf(f, r), ...whereHalf(f, s)].sort((a, b) => a - b);
+      const zeros = zerosOf(item);
       const cuts = [...zeros.filter((u) => u > 0), 24];
       const intervals: [number, number][] = [];
       let from = 0;
@@ -305,31 +316,27 @@ const inequalityCases = later(() => {
       }
       // The ends 0 and 2π must not change the type of an interval, and no zero is alone.
       const ends = intervals.flat();
+      const strict = relation === "<" || relation === ">";
       const clean =
         ends.every((u) => value(u % 24) === 0) &&
-        new Set(ends).size ===
-          (relation === "<" || relation === ">" ? new Set(ends).size : ends.length) &&
-        (relation === "<" ||
-          relation === ">" ||
-          (ends.every((u) => u > 0 && u < 24) && zeros.every((u) => ends.includes(u))));
+        (strict ||
+          (new Set(ends).size === ends.length &&
+            ends.every((u) => u > 0 && u < 24) &&
+            zeros.every((u) => ends.includes(u))));
       return clean && (intervals.length === 1 || intervals.length === 2)
-        ? [{ f, r, s, relation, ends }]
+        ? [{ item, k, relation, ends }]
         : [];
-    }),
-  );
-  return list;
+    });
+  const one = factorCases([1, 10], [2, 9], [3, 7], [3, 8]).flatMap((item) => find(item, 1));
+  const both = [1, 2, 3].flatMap((k) => find({ f: "cos", r: 1, p: 1, s: -1 }, k));
+  // Every tenth form has an equation with two factors that give angles.
+  return [...both.slice(0, 6).flatMap((x, j) => [x, ...one.slice(9 * j, 9 * j + 9)])];
 });
 
 function quadraticTrigInequality(seed: number) {
-  const { f, r, s, relation, ends } = at(inequalityCases(), seed);
-  const [square, middle, last] = expanded(r, s, f);
-  const u = `${f} θ`;
-  const left =
-    seed % 4 === 3
-      ? r === 0 || s === 0
-        ? `${factorOf(0, u)} · ${factorOf(r || s, u)}`
-        : `${factorOf(r, u)}${factorOf(s, u)}`
-      : `${square}${plus(middle)}${plus(last)}`;
+  const { item, k, relation, ends } = at(inequalityCases(), seed);
+  const [square, middle, last] = expanded(item, k);
+  const left = `${square}${plus(middle)}${plus(last)}`;
   const mark = relation === "<" || relation === ">" ? "<" : "≤";
   const part = (a: string, b: string) => `${a} ${mark} θ ${mark} ${b}`;
   return q(
@@ -521,11 +528,11 @@ export const b02: SkillQuestions[] = [
           const percent = at([18.6, 64, 12, 34, 71, 8.5, 42, 5.4, 22, 81, 15, 29], t);
           const lost = t % 2 === 1;
           return q(
-            `Carbon-14 has a half-life of about 5,730 years. An old ${at(["bowl", "bone", "basket", "tool"], t)} ${lost ? `has lost ${m(round(100 - percent, 1))}%` : `contains ${percent}%`} of its original Carbon-14. Use the model N(t) = ae^(−0.00012t), with t in years. Find the age of the object. Do not round before the last step.`,
+            `Carbon-14 has a half-life of about 5,730 years. An old ${at(["bowl", "bone", "basket", "tool"], t)} ${lost ? `has lost ${m(round(100 - percent, 1))}%` : `contains ${percent}%`} of its original Carbon-14. Write N(t) = ae^(−kt), with t in years. Find the age of the object. ${end}`,
             [
               ["Part of the original amount that is left, as a decimal", round(percent / 100, 4)],
-              whole("The age", Math.log2(100 / percent)),
-              ["Age to the nearest year", round(Math.log(100 / percent) / 0.00012, 0)],
+              ["Value of 1,000 · k, to four decimal places", round((1000 * Math.LN2) / 5730, 4)],
+              ["Age to the nearest year", round((Math.log(100 / percent) * 5730) / Math.LN2, 0)],
             ],
             hint,
           );
@@ -570,7 +577,7 @@ export const b02: SkillQuestions[] = [
             `A patient takes ${a} mg of a medicine. Its half-life in the body is ${half} hours. Write N(t) = ae^(−kt), with t in hours. Find when the body has removed ${m(round(a * gone, 2))} mg of the medicine. ${end}`,
             [
               ["Amount left at that time, in mg", round(a - a * gone, 2)],
-              whole("The time", -Math.log2(1 - gone)),
+              kField,
               ["Time in hours, to two decimal places", round(-Math.log(1 - gone) / rate)],
             ],
             hint,
@@ -685,167 +692,87 @@ export const b02: SkillQuestions[] = [
   {
     id: "math.us-hs.skill.analyze-periodic-phenomena-and-periodic-functions",
     make: (seed) => {
-      const t = Math.floor(seed / 5);
-      const lap = "The least period is";
+      const t = Math.floor(seed / 2);
       const hint =
-        "Find the time or distance of one complete cycle. Add or subtract whole periods until the input is in the cycle that you know.";
-      switch (seed % 5) {
-        case 0: {
-          const radius = at([8, 25, 12, 30, 6, 15, 20], t);
-          const center = radius + at([4, 10, 3, 5, 22], t);
-          const turns = at([5, 3, 2, 4, 6], t);
-          const period = at([8, 12, 20, 40, 16, 4], t);
-          const top = t % 2 === 0;
-          const h = (quarter: number) =>
-            center + radius * at([1, 0, -1, 0], quarter + (top ? 0 : 2));
-          const n = at([9, 6, 11, 4, 13, 7, 10], t);
-          const start = at([4, 5, 7, 6], t);
-          const later = start + at([1, 2, 3, 6, 5], t);
-          const rises = at([1, 1, 0, 0], n + (top ? 2 : 0)) === 1;
-          const s = (quarter: number) => m((quarter * period) / 4);
-          return q(
-            `A wheel has a radius of ${radius} feet. Its center is ${center} feet above the ground. The wheel turns at constant speed and completes ${turns} rotations in ${turns * period} seconds. A mark on the rim is at the ${top ? "highest" : "lowest"} point at t = 0 seconds.`,
+        "The horizontal distance between two consecutive peaks is the period. Add or subtract whole periods until the input is between these two peaks.";
+      const first = at([2, 5, 1, 3, 4, 7, 6], t);
+      const n = at([2, 4, 3, 5], t + Math.floor(t / 4));
+      if (seed % 2 === 0) {
+        const period = at([12, 10, 24, 14, 8, 20, 16, 18, 30, 6, 28], t);
+        const [story, unit, time, high, low] = at(
+          [
             [
-              ["Period in seconds", period],
-              [`Height of the mark in feet at t = ${s(n)} seconds`, h(n)],
-              [
-                `Height at t = ${s(later)} seconds minus height at t = ${s(start)} seconds, in feet`,
-                h(later) - h(start),
-              ],
-              pick(
-                `Motion of the mark from t = ${s(n)} to t = ${s(n + 1)} seconds`,
-                ["Rises", "Falls", "Stays at the same height"],
-                rises ? "Rises" : "Falls",
-              ),
+              "The function f(t) gives the depth of the water at a dock",
+              "meters",
+              "hours",
+              4.2,
+              0.8,
             ],
-            hint,
-          );
-        }
-        case 1: {
-          const period = at([5, 7, 8, 6, 9, 10], t);
-          const xs = at(
+            ["The function f(t) gives the length of a spring", "centimeters", "seconds", 9, 3],
+            ["The function f(t) gives the temperature in a greenhouse", "°C", "minutes", 31, 12],
+            ["The function f(t) gives the height of a seat on a wheel", "feet", "seconds", 46, 6],
             [
-              [1, 3, 4],
-              [0, 2, 4],
-              [2, 3, 1],
-              [1, 2, 4],
-              [3, 0, 2],
+              "The function f(t) gives the distance from a carousel rider to a wall",
+              "feet",
+              "seconds",
+              65,
+              15,
             ],
-            t,
-          );
-          const v = at([-2, 9, 5, -7, 12, -4, 6], t);
-          const w = at([11, -3, 8, -6, 4], t);
-          const times = at([2, 3, 4], t);
-          const cells = [
-            [xs[0], v],
-            [xs[1], w],
-            [xs[2], xs[0] + period],
-          ].sort((a, b) => a[0] - b[0]);
-          return q(
-            `The function f is periodic. The graph completes one cycle from x = 0 to x = ${period} and then repeats this cycle in both directions. Some values of f are:\n${cells.map(([x, y]) => `f(${x}) = ${m(y)}`).join(", ")}.`,
+            ["The function f(t) gives the brightness of a lamp", "lumens", "seconds", 880, 240],
+          ] as const,
+          t,
+        );
+        const peak = first + n * period;
+        const valley = first + (at([3, 2, 5, 1], t) + 0.5) * period;
+        return q(
+          `${story} in ${unit}. The time t is in ${time}. The function is periodic. One peak is at t = ${first} and the next peak is at t = ${first + period}. Each peak has a value of ${high} ${unit}. Between these two peaks, the function decreases until t = ${first + period / 2}. There it has its least value, ${low} ${unit}. Then it increases.`,
+          [
+            [`Period in ${time}`, period],
+            [`f(${peak})`, high],
+            [`f(${valley})`, low],
+            pick(
+              `Behavior of f from t = ${valley + period / 2} to t = ${valley + period}`,
+              ["It increases", "It decreases", "It is constant"],
+              "It decreases",
+            ),
             [
-              [`f(${m(xs[1] + times * period)})`, w],
-              [`f(${m(xs[0] - (times + 1) * period)})`, v],
-              [`f(f(${m(xs[2] + period)})). Find the inner value first`, v],
-              [
-                `The input from 0 to ${period} (not ${period}) that is in the same position of the cycle as x = ${m(-(times * period) - xs[2])}`,
-                (period - xs[2]) % period,
-              ],
+              `f(${first + (n + 1.5) * period}) − f(${first + (n + 3) * period}). It can be negative`,
+              round(low - high, 2),
             ],
-            hint,
-          );
-        }
-        case 2: {
-          const near = at([20, 15, 6, 12, 30, 9, 18], t);
-          const width = at([50, 40, 24, 36, 60], t);
-          const period = at([6, 12, 5, 10, 4, 15], t);
-          const d = (quarter: number) => near + (width / 2) * at([0, 1, 2, 1], quarter);
-          const n = at([7, 6, 9, 11, 10], t);
-          const later = at([3, 4, 5], t);
-          return q(
-            `A carousel turns at constant speed. It completes ${m(60 / period)} rotations per minute. The path of a rider is a circle with a diameter of ${width} feet. At t = 0 seconds the rider is at the point closest to a wall, ${near} feet from the wall. Let d(t) be the distance from the rider to the wall.`,
-            [
-              ["Period of d in seconds", period],
-              ["Greatest value of d in feet", near + width],
-              [`d(${m((n * period) / 4)}) in feet`, d(n)],
-              [
-                `Time in seconds when the rider is farthest from the wall for the ${["third", "fourth", "fifth"][later - 3]} time after t = 0`,
-                (later - 1) * period + period / 2,
-              ],
-            ],
-            hint,
-          );
-        }
-        case 3: {
-          const [b, c, period] = at(
-            [
-              [3, 5, 10],
-              [2, 6, 8],
-              [4, 5, 9],
-              [1, 4, 7],
-              [5, 8, 12],
-            ],
-            t,
-          );
-          const low = at([0, -3, 2, 5], t);
-          const p = at([9, 7, 12, 10, 15, 8], t);
-          const r = at([12, -5, 4, 18, 3, -8, 6], t);
-          const n = at([2, 3, 4], t);
-          return q(
-            `One complete cycle of the periodic function g consists of line segments that join (0, ${m(low)}), (${b}, ${m(p)}), (${c}, ${m(r)}) and (${period}, ${m(low)}) in this order. The graph repeats this cycle in both directions.`,
-            [
-              ["Least period of g", period],
-              [`g(${m(b + n * period)})`, p],
-              [`g(${m(c - n * period)})`, r],
-              [
-                `Change in height from x = ${m(c + period)} to x = ${m((n + 2) * period)}: second value minus first value`,
-                low - r,
-              ],
-            ],
-            hint,
-          );
-        }
-        default: {
-          const first = at([2, 5, 1, 3, 4], t);
-          const period = at([12, 10, 24, 14, 8, 20], t);
-          const [high, low] = at(
-            [
-              [4.2, 0.8],
-              [9, 3],
-              [31, 12],
-              [6.5, 1.5],
-              [88, 70],
-              [15, 4],
-            ],
-            t,
-          );
-          const n = at([5, 4, 7, 6], t);
-          const [thing, unit, time] = at(
-            [
-              ["The depth of the water at a dock", "meters", "hours"],
-              ["The length of a spring", "centimeters", "seconds"],
-              ["The temperature in a greenhouse", "°C", "minutes"],
-            ],
-            t,
-          );
-          return q(
-            `${thing} repeats a regular pattern. One peak of ${high} ${unit} occurs at t = ${count(first, time.slice(0, -1))}. The next peak occurs at t = ${first + period} ${time}. Between these two peaks there is one lowest value of ${low} ${unit}, at t = ${first + period / 2} ${time}. The pattern continues.`,
-            [
-              [`${lap} this number of ${time}`, period],
-              [
-                `Time of peak number ${n}, in ${time}. The peak at t = ${first} is number 1`,
-                first + (n - 1) * period,
-              ],
-              [`Value at t = ${first + (n + 0.5) * period} ${time}, in ${unit}`, low],
-              [
-                `Change from t = ${first + (n - 0.5) * period} to t = ${first + (n + 2) * period} ${time}, in ${unit}: second value minus first value`,
-                round(high - low, 2),
-              ],
-            ],
-            hint,
-          );
-        }
+          ],
+          hint,
+        );
       }
+      const [b, c, d, period] = at(
+        [
+          [3, 5, 8, 10],
+          [2, 5, 7, 8],
+          [4, 5, 8, 9],
+          [1, 4, 6, 7],
+          [5, 8, 10, 12],
+          [2, 6, 8, 11],
+          [1, 3, 5, 6],
+        ],
+        t,
+      ).map((x, j) => (j < 3 ? x + first : x));
+      const top = at([14, 9, 12, 10, 16, 11], t);
+      const r = at([-3, 5, 2, -6, 4], t);
+      const p = at([6, 7, 1, 8, 3, -1, 5, 2], t);
+      const low = -8;
+      return q(
+        `The function g is periodic. Its graph has two consecutive peaks, (${first}, ${top}) and (${first + period}, ${top}). Between these peaks, the graph goes through (${b}, ${m(p)}), (${c}, ${m(low)}) and (${d}, ${m(r)}).`,
+        [
+          ["Period of g", period],
+          [`g(${b + n * period})`, p],
+          [`g(${m(c - (n + 1) * period)})`, low],
+          [`g(${m(d - n * period)})`, r],
+          [
+            `The input from ${first} to ${first + period} that is in the same position of the cycle as x = ${m(b - n * period)}`,
+            b,
+          ],
+        ],
+        hint,
+      );
     },
   },
   {
@@ -893,26 +820,9 @@ export const b02: SkillQuestions[] = [
           );
         }
         default: {
-          const [angle, ax, ay] = at(
-            [
-              ["π/2", 0, 1],
-              ["π", -1, 0],
-              ["3π/2", 0, -1],
-              ["2π", 1, 0],
-            ] as const,
-            t,
-          );
           return q(
-            `The terminal ray of the angle θ is in ${where} on the line y = (${frac(y, x)})x. Find the three ratios for θ. Then compare them with the ratios of the angle ${angle}.`,
-            [
-              ...ratios,
-              [`cos(${angle})`, ax],
-              pick(
-                `tan(${angle})`,
-                ["0", "1", "−1", "Undefined"],
-                ax === 0 ? "Undefined" : ay === 0 ? "0" : "1",
-              ),
-            ],
+            `The terminal ray of the angle θ is in ${where} on the line y = (${frac(y, x)})x. Choose a point on this ray. Find its distance from the origin. Then find the three ratios for θ.`,
+            ratios,
             hint,
           );
         }
@@ -922,31 +832,15 @@ export const b02: SkillQuestions[] = [
   {
     id: "math.us-hs.skill.find-exact-trigonometric-values-at-special-angles",
     make: (seed) => {
-      const t = Math.floor(seed / 5);
       const r = at([4, 6, 10, 8, 14, 12, 18], seed);
       const hint =
         "Move the angle to one turn from 0 to 2π. Find its reference angle. Use the 30°-60°-90° or the 45°-45°-90° triangle in the unit circle. The quadrant gives each sign. On a circle with radius r, x = r cos θ and y = r sin θ.";
       const intro = (u: number) =>
         `The terminal ray of the angle θ = ${pi(u, 12)} goes through the point P. P is on the circle with radius ${r} and its center at the origin.`;
-      if (seed % 5 === 4) {
-        const base = at([6, 12, 18, 0], t);
-        const u = base + at([24, -24, 48], t);
-        return q(
-          `${intro(u)} Do not use a calculator.`,
-          [
-            [asPi("The angle in the interval [0, 2π) that has the same terminal ray"), base / 12],
-            ["sin θ", sinSign(u)],
-            ["cos θ", cosSign(u)],
-            ["x-coordinate of P", r * cosSign(u)],
-            ["y-coordinate of P", r * sinSign(u)],
-          ],
-          "Add or subtract whole turns of 2π. This terminal ray is on an axis. Use the point where the axis intersects the unit circle.",
-        );
-      }
-      const i = 4 * t + (seed % 5);
-      const odd = (i + t) % 2 === 1;
-      const base = at([8, 21, 14, 3, 20, 10, 15, 22, 4, 9, 16, 2], 5 * i);
-      const moved = seed % 5 === 1 ? 24 : seed % 5 === 3 ? -24 : 0;
+      const turns = Math.floor(seed / 12);
+      const odd = (seed + Math.floor(seed / 4)) % 2 === 1;
+      const base = at([8, 21, 14, 3, 20, 10, 15, 22, 4, 9, 16, 2], 5 * seed);
+      const moved = at([0, 24, 0, -24], seed + turns);
       const u = base + moved;
       const half = r / 2;
       const coordinate = (name: "x" | "y") => {
@@ -977,6 +871,25 @@ export const b02: SkillQuestions[] = [
               coordinate(odd ? "y" : "x"),
             ],
         hint,
+      );
+    },
+  },
+  {
+    id: "math.us-hs.skill.sine-and-cosine-at-quadrantal-angles-on-a-circle",
+    make: (seed) => {
+      const base = at([6, 12, 18, 0], seed);
+      const u = base + at([24, -24, 48, -48, 72], Math.floor(seed / 4));
+      const r = at([7, 9, 11, 5, 16, 20, 3], seed);
+      return q(
+        `The terminal ray of the angle θ = ${pi(u, 12)} goes through the point P. P is on the circle with radius ${r} and its center at the origin. Do not use a calculator.`,
+        [
+          [asPi("The angle in the interval [0, 2π) that has the same terminal ray"), base / 12],
+          ["sin θ", sinSign(u)],
+          ["cos θ", cosSign(u)],
+          ["x-coordinate of P", r * cosSign(u)],
+          ["y-coordinate of P", r * sinSign(u)],
+        ],
+        "Add or subtract whole turns of 2π. This terminal ray is on an axis. Find the point where the axis intersects the unit circle. The cosine is its x-coordinate and the sine is its y-coordinate.",
       );
     },
   },
@@ -1154,7 +1067,7 @@ export const b02: SkillQuestions[] = [
         const [b, below] = at(factors, t);
         const [c, under] = at(factors, 2 * t + 1 + Math.floor(t / 7));
         const a = at([3, -2, 5, 4, -6], t);
-        const d = at([1, -4, 0, 2, -3, 6], t);
+        const d = at([1, -4, 5, 2, -3, 6], t);
         const g = at([-4, 2, 7, -3], t);
         return q(
           `Let f(x) = ${co(a)}${f}(${inside(b, below)})${plus(m(d))} and g(x) = ${co(g)}cot(${inside(c, under)}), with x in radians.`,
@@ -1171,55 +1084,40 @@ export const b02: SkillQuestions[] = [
           "Write each function with sine and cosine. A vertical asymptote occurs where the denominator is zero. Use the highest and lowest values of the sine or cosine function to find the range. A cotangent is zero where its cosine is zero.",
         );
       }
-      const [b, below] = at(
-        [
-          [1, 1],
-          [2, 1],
-          [1, 2],
-          [3, 1],
-          [1, 3],
-          [4, 1],
-          [1, 4],
-        ] as const,
-        t,
-      );
+      const graphs = [
+        [1, 1],
+        [2, 1],
+        [1, 2],
+        [3, 1],
+        [1, 3],
+        [4, 1],
+        [1, 4],
+      ] as const;
+      const [b, below] = at(graphs, t);
       const size = at([2, 5, 3, 7, 4], t);
       const a = Math.floor(t / 2) % 2 ? -size : size;
       const d = at([1, -2, 4, -5, 3, 6, -1], t + Math.floor(t / 7));
-      if (seed % 4 === 1) {
-        // One period has two branches. A quarter of the period is this multiple of π.
-        const quarter = below / (2 * b);
-        const h = Math.floor(seed / 4) % 2 ? "sec" : "csc";
-        const first = h === "sec" ? 0 : quarter;
-        const types = ["Relative minimum", "Relative maximum"];
-        return q(
-          `Graph h(x) = ${co(a)}${h}(${inside(b, below)})${plus(m(d))} for ${h === "sec" ? "0 ≤ x" : "0 < x"} < ${pi(2 * below, b)}. This is one period. Give the points where the two branches turn, in order from left to right, and the asymptote between them.`,
-          [
-            [asPi("First turning point: x-value"), first],
-            ["First turning point: y-value", d + a],
-            pick("Type of the first turning point", [...types, "Neither"], types[a > 0 ? 0 : 1]),
-            [asPi("Vertical asymptote between the two turning points: x-value"), first + quarter],
-            [asPi("Second turning point: x-value"), first + 2 * quarter],
-            ["Second turning point: y-value", d - a],
-          ],
-          `Start with the graph of the ${h === "sec" ? "cosine" : "sine"} function that has the same argument. The reciprocal function has an asymptote at each zero of this function. It turns at each highest and lowest point.`,
-        );
-      }
-      const period = below / b;
+      // One period has two branches. A quarter of the period is this multiple of π.
+      const quarter = below / (2 * b);
+      const first = secant ? 0 : quarter;
+      const [c, under] = at(graphs, 3 * t + 2 + Math.floor(t / 7));
+      const e = at([-3, 4, 2, -5, 6], t + 1);
+      const k = at([2, -1, 5, -4], t);
       const turns = at([1, 2, 1, 3], t);
       return q(
-        `Graph h(x) = ${co(a)}cot(${inside(b, below)})${plus(m(d))}. Look at the branch that starts at the vertical asymptote x = ${pi((turns - 1) * below, b)} and continues to the right to the next asymptote.`,
+        `Graph h(x) = ${co(a)}${f}(${inside(b, below)})${plus(m(d))} for ${secant ? "0 ≤ x" : "0 < x"} < ${pi(2 * below, b)}. This is one period with two turning points. Also graph k(x) = ${co(e)}cot(${inside(c, under)})${plus(m(k))}. Look at the branch of k that starts at the vertical asymptote x = ${pi((turns - 1) * under, c)} and continues to the right to the next asymptote.`,
         [
-          [asPi("Next vertical asymptote: x-value"), turns * period],
-          [asPi("Point on the midline y = " + m(d) + ": x-value"), (turns - 1 / 2) * period],
-          [`y-value where the argument is ${pi(4 * turns - 3, 4)}`, d + a],
-          pick(
-            "Direction of the branch from left to right",
-            ["It rises", "It falls", "It falls and then rises"],
-            a > 0 ? "It falls" : "It rises",
-          ),
+          [asPi("First turning point of h from the left: x-value"), first],
+          ["First turning point of h from the left: y-value", d + a],
+          [
+            asPi("Vertical asymptote of h between the two turning points: x-value"),
+            first + quarter,
+          ],
+          ["Second turning point of h: y-value", d - a],
+          [asPi("Next vertical asymptote of k: x-value"), (turns * under) / c],
+          [`y-value of k where the argument is ${pi(4 * turns - 3, 4)}`, k + e],
         ],
-        "Write the cotangent as cosine divided by sine. The asymptotes are at the zeros of the sine. The cotangent is 0 at the zeros of the cosine. A negative outer factor turns the branch over.",
+        `Start with the graph of the ${secant ? "cosine" : "sine"} function that has the same argument as h. The reciprocal function has an asymptote at each zero of this function. It turns at each highest and lowest point. For k, write the cotangent as cosine divided by sine. Its asymptotes are at the zeros of the sine.`,
       );
     },
   },
@@ -1281,6 +1179,76 @@ export const b02: SkillQuestions[] = [
     },
   },
   {
+    id: "math.us-hs.skill.describe-key-characteristics-of-the-tangent-function",
+    make: (seed) => {
+      const t = Math.floor(seed / 3);
+      const n = at([1, -2, 4, 3, -5, 2, -1, 6, -3, 5, 8, -4, 7, -6, 10, -7, 9, -8, 11, -9], t);
+      const limits = ["Increases without bound", "Decreases without bound", "Approaches 0"];
+      const hint =
+        "Write tan θ as sin θ divided by cos θ. The tangent is 0 where the sine is 0. It has a vertical asymptote where the cosine is 0. The pattern repeats after each half turn.";
+      if (seed % 3 === 0)
+        return q(
+          `Look at the branch of y = tan θ that goes through the point (${pi(n)}, 0). Describe this branch.`,
+          [
+            [asPi("Vertical asymptote on the left side of the branch: θ-value"), n - 0.5],
+            [asPi("Vertical asymptote on the right side of the branch: θ-value"), n + 0.5],
+            pick(
+              "Behavior of tan θ when θ gets close to the right asymptote inside this branch",
+              limits,
+              limits[0],
+            ),
+            pick(
+              `Shape of the graph from θ = ${pi(n)} to the right asymptote`,
+              ["Concave up", "Concave down", "Straight"],
+              "Concave up",
+            ),
+            pick(
+              `Shape of the graph from the left asymptote to θ = ${pi(n)}`,
+              ["Concave up", "Concave down", "Straight"],
+              "Concave down",
+            ),
+          ],
+          hint,
+        );
+      if (seed % 3 === 1)
+        return q(
+          `The graph of y = tan θ has a vertical asymptote at θ = ${pi(2 * n + 1, 2)}. Describe the graph near this asymptote.`,
+          [
+            [asPi("Next vertical asymptote to the right: θ-value"), n + 1.5],
+            [asPi("Zero between these two asymptotes: θ-value"), n + 1],
+            pick(
+              `Behavior of tan θ when θ gets close to ${pi(2 * n + 1, 2)} from the left`,
+              limits,
+              limits[0],
+            ),
+            pick(
+              `Behavior of tan θ when θ gets close to ${pi(2 * n + 1, 2)} from the right`,
+              limits,
+              limits[1],
+            ),
+          ],
+          hint,
+        );
+      const value = at([2.5, -0.4, 1.8, -3.2, 0.7, 4.1, -1.3], t);
+      const wide = at([3, 5, 4, 7, 6], t);
+      return q(
+        `The angle A is in radians, and tan A = ${m(value)}. Use the characteristics of the graph of y = tan θ.`,
+        [
+          [`tan(${pi(n)} − A)`, -value],
+          [asPi("Period of the tangent function"), 1],
+          [`Number of vertical asymptotes from θ = 0 to θ = ${pi(wide)}`, wide],
+          [`Number of zeros from θ = 0 to θ = ${pi(wide)}. Count the two ends`, wide + 1],
+          pick(
+            "Direction of the graph on each branch",
+            ["It rises", "It falls", "It rises and then falls"],
+            "It rises",
+          ),
+        ],
+        hint,
+      );
+    },
+  },
+  {
     id: "math.us-hs.skill.model-periodic-contexts-with-sinusoidal-functions",
     make: (seed) => {
       const t = Math.floor(seed / 5);
@@ -1326,15 +1294,16 @@ export const b02: SkillQuestions[] = [
           const center = a + at([5, 4, 9, 3], t);
           const turns = at([4, 5, 2, 3], t);
           const period = at([12, 6, 24, 36, 18], t);
+          const start = at([2, 1, 5, 7, 4], t);
           const [place, c] = at(
             [
-              ["highest", 0],
-              ["lowest", period / 2],
+              ["highest", start],
+              ["lowest", start + period / 2],
             ] as const,
             t,
           );
           return make(
-            `A blade of a fan has a length of ${a} feet. It turns at constant speed in a vertical plane and completes ${turns} rotations in ${turns * period} seconds. The center of the fan is ${center} feet above the ground. The tip of the blade is at its ${place} point at t = 0. Let y be the height of the tip above the ground.`,
+            `A blade of a fan has a length of ${a} feet. It turns at constant speed in a vertical plane and completes ${turns} rotations in ${turns * period} seconds. The center of the fan is ${center} feet above the ground. The tip of the blade is at its ${place} point at t = ${count(start, "second")}. Let y be the height of the tip above the ground.`,
             [a, center, period, c],
             "feet",
             "second",
@@ -1357,7 +1326,7 @@ export const b02: SkillQuestions[] = [
           const a = at([26, 14, 20, 8, 24, 18, 12], t);
           const c = at([7, 1, 8, 2, 6], t);
           return make(
-            `The average monthly temperature in a city is a sinusoidal function of the month number t. The temperature repeats every 12 months. The middle value for the year is ${mean} °F. The temperature goes ${a} °F above and ${a} °F below this value. The city is hottest at t = ${c}.`,
+            `The average monthly temperature in a city is a sinusoidal function of the month number t. The temperature repeats every 12 months. The greatest average is ${mean + a} °F at t = ${c}. The least average is ${mean - a} °F at t = ${c + (c > 6 ? -6 : 6)}.`,
             [a, mean, 12, c],
             "°F",
             "month",
@@ -1392,14 +1361,19 @@ export const b02: SkillQuestions[] = [
       const t = Math.floor(seed / 2);
       const hint =
         "Use the highest and lowest values to find a and k. Find the period P and use b = 2π/P. A cosine cycle starts at a highest point. A sine cycle starts on the midline, one quarter of a period before a highest point.";
-      const sine = seed % 4 > 1;
-      const form = (period: string) =>
+      // A shift of 0 gives no translation. Then the question uses the other function.
+      const wantsSine = seed % 4 > 1;
+      const form = (sine: boolean, period: string) =>
         `Write a rule y = a ${sine ? "sin" : "cos"}(b(x − h)) + k with a > 0, b > 0 and 0 ≤ h < ${period}.`;
       if (seed % 2 === 0) {
-        const { max, min, period, peak, chart } = sinusoidGraph(t);
+        const row = at(waves, t);
+        const [period, peak] = [row[2], row[3]];
+        const sine = wantsSine && peak !== period / 4;
+        const lift = wantsSine && !sine ? 2 : 0;
+        const [max, min] = [row[0] + lift, row[1] + lift];
         const h = sine ? (peak - period / 4 + period) % period : peak;
         return q(
-          `The graph shows a sinusoidal function. Each highest point and each lowest point is where two grid lines meet. ${form("P")} P is the period.`,
+          `The graph shows a sinusoidal function. Each highest point and each lowest point is where two grid lines meet. ${form(sine, "P")} P is the period.`,
           [
             ["a", (max - min) / 2],
             [asPi("b"), 2 / period],
@@ -1407,11 +1381,13 @@ export const b02: SkillQuestions[] = [
             ["k", (max + min) / 2],
           ],
           hint,
-          chart,
+          wave(max, min, period, peak),
         );
       }
-      const max = at([13, 7, 6, 10, 4, 16, 2], t);
-      const min = max - at([16, 8, 10, 4, 6, 14, 5, 12], t);
+      const high = at([13, 7, 6, 10, 4, 16, 2], t);
+      const drop = at([16, 8, 10, 4, 6, 14, 5, 12], t);
+      const max = 2 * high === drop ? high + 4 : high;
+      const min = max - drop;
       const mid = (max + min) / 2;
       // Positions are quarter periods in units of π/part.
       const [first, quarter, part] = at(
@@ -1431,9 +1407,10 @@ export const b02: SkillQuestions[] = [
       const lowFirst = Math.floor((t + 1) / 2) % 2 === 1;
       const heights = lowFirst ? [min, mid, max, mid, min] : [max, mid, min, mid, max];
       const peak = first + (lowFirst ? 2 * quarter : 0);
+      const sine = wantsSine && peak % (4 * quarter) !== quarter;
       const h = (sine ? peak - quarter + 4 * quarter : peak) % (4 * quarter);
       return q(
-        `The graph of a sinusoidal function goes through five points that are one quarter of a period apart: ${heights.map((y, n) => `(${x(n)}, ${m(y)})`).join(", ")}. The greatest and least heights in the list are the maximum and the minimum of the function. ${form(pi(4 * quarter, part))}`,
+        `The graph of a sinusoidal function goes through five points that are one quarter of a period apart: ${heights.map((y, n) => `(${x(n)}, ${m(y)})`).join(", ")}. The greatest and least heights in the list are the maximum and the minimum of the function. ${form(sine, pi(4 * quarter, part))}`,
         [
           ["a", (max - min) / 2],
           [`b${orFraction}`, part / (2 * quarter)],

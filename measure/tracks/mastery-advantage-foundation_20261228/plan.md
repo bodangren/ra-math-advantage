@@ -274,6 +274,18 @@ Codex review 2 (29 December, `codex-review-2.md`): not approved for all four cou
 - [ ] Send the result to Codex. Correct the findings. Repeat until Codex approves IM1, IM2, IM3 and AP Precalculus.
 - Open for Daniel: the approval of the links as a teacher, and the practice time with a real class.
 
+Codex review 3 (29 December, `codex-review-3.md`): not approved for all four courses. It has 12 findings. The corrections:
+
+- [x] Reports read the complete history of a student. No count limit stays.
+- [x] Only the objectives of the assigned lessons make class work.
+- [x] A teacher can record a paper result, but only for a skill that has no new question (`recordPaperResult`).
+- [x] The review count and the names of the states agree on each page.
+- [x] No page or API route shows a score to a student or a parent.
+- [x] Check all 1,069 skills again for each type of question. Mixed skills are now separate skills. The graph has about 1,190 skills.
+- [x] Check the links between the changed skills, and what each of 945 IM1 and IM2 questions, 473 IM3 exercises and 112 AP checks proves.
+- [ ] Remove the repeated questions of different skills from Daily Practice.
+- [ ] Repeat the simulations, all tests, the build and the browser tests. Send the result to Codex.
+
 Simulation with the graph and the rules after review 2. It uses 12 Daily Practice questions each day and no lesson work. "Proven" counts proficient, mastered and review due.
 
 | Course | All correct | Starts with nothing |

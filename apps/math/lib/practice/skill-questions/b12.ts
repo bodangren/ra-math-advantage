@@ -1,5 +1,5 @@
 import { choice, graphInputs, q, round, samples, type Chart, type Field } from "../im3-questions";
-import { FORMS, type SkillQuestions } from "./types";
+import { FORMS, later, type SkillQuestions } from "./types";
 
 type Question = ReturnType<typeof q>;
 
@@ -34,6 +34,10 @@ const TWO = tuples(nonzero(8), 2);
 const THREE = tuples(nonzero(7), 3);
 const FOUR = tuples(nonzero(6), 4);
 
+/** No two zeros are opposites, so each trinomial has a term with x. */
+const mixedZeros = (zeros: number[]) =>
+  zeros.every((a, j) => zeros.every((b, k) => j === k || a + b !== 0));
+
 const gcd = (...ns: number[]): number =>
   ns.reduce((a, b) => {
     while (b) [a, b] = [b, a % b];
@@ -46,10 +50,7 @@ const lowest = (...ns: number[]) => {
   return ns.map((n) => n / g);
 };
 const num = (x: number) => String(x).replace("-", "−");
-const ratio = (top: number, bottom: number) => {
-  const [a, b] = lowest(top, bottom);
-  return b === 1 ? num(a) : `${num(a)}/${b}`;
-};
+
 const power = (n: number) => (n === 1 ? "" : [...String(n)].map((d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+d]).join(""));
 /** A sum such as −3x² + x − 4. The function leaves out zero terms and a coefficient of 1. */
 const sum = (...terms: [coefficient: number, name: string][]) =>
@@ -238,7 +239,7 @@ const inverses = rotate(
     const side = left ? "≤" : "≥";
     const correct = (left ? "−" : "") + root(-c);
     return q(
-      `Let f(x) = ${poly([1, 0, c])}. Restrict f to its ${left ? "decreasing" : "increasing"} branch. Include the vertex. Find the inverse function and both domains.`,
+      `Let f(x) = ${poly([1, 0, c])}. The vertex of the graph is at x = 0. Restrict f to its ${left ? "decreasing" : "increasing"} branch. Include the vertex. Find the inverse function and both domains.`,
       [
         choice(
           "Rule for the inverse, f⁻¹(x)",
@@ -282,7 +283,7 @@ const inverses = rotate(
     const signs = ["Plus", "Minus", "Both plus and minus"];
     const limit = kind === 2 ? "all real numbers" : `x ${kind === 1 ? "≤" : "≥"} ${num(h)}`;
     return q(
-      `Let f(x) = ${expanded(1, h, h).replace(/ [+−] \d+$/, "")} ${h * h + k >= 0 ? "+" : "−"} ${Math.abs(h * h + k)}. The domain of f is ${limit}. Write the inverse relation in the form y = p ± √(x − r). Then select the sign or signs that match the domain of f.`,
+      `Let f(x) = ${factor(h)}² ${k > 0 ? "+" : "−"} ${Math.abs(k)}. The domain of f is ${limit}. Write the inverse relation in the form y = p ± √(x − r). Then select the sign or signs that match the domain of f.`,
       [
         ["p", h],
         ["r", k],
@@ -292,7 +293,7 @@ const inverses = rotate(
           ...(kind === 0 ? [] : [h - m]),
         ]),
       ],
-      "Exchange x and y. Complete the square for y. Then take the square root of each side.",
+      "Exchange x and y. Isolate the squared expression. Then take the square root of each side. The domain of f gives the possible outputs.",
     );
   },
 );
@@ -363,14 +364,14 @@ const verifyInverses = rotate(
       kind
     ];
     return q(
-      `Let h(x) = √(x + ${a}) for x ≥ −${a}. Let k(x) = ${k}. Write h(k(x)) as √(x² + Bx + C). Then check the other composition. Decide whether h and k are inverse functions.`,
+      `Let h(x) = √(x + ${a}) for x ≥ −${a}. Let k(x) = ${k}. Write h(k(x)) as √((x − B)² + C). Do not expand the square. Then check the other composition. Decide whether h and k are inverse functions.`,
       [
-        ["B", kind ? 0 : -2 * a],
-        ["C", kind ? 0 : a * a + a],
+        ["B", kind ? 0 : a],
+        ["C", kind ? 0 : a],
         [`k(h(${num(m * m - a)}))`, kind ? m * m - a : (m - a) ** 2],
         verdict([2, 0, 1][kind]),
       ],
-      "Put k(x) under the root in h. Simplify the radicand. Remember that √(x²) = |x|. Then use the domain of k.",
+      "Put k(x) under the root in h. Combine the numbers in the radicand. Remember that √(x²) = |x|. Then use the domain of k.",
     );
   },
   (i) => {
@@ -410,105 +411,24 @@ const PRIMES: [number, number][] = [
   [5, 6],
 ];
 const rad = (r: number) => `√${r}`;
-const CUBE_PRODUCTS = [
-  [4, 6, 2, 3],
-  [2, 20, 2, 5],
-  [9, 6, 3, 2],
-  [3, 45, 3, 5],
-  [4, 14, 2, 7],
-  [9, 12, 3, 4],
-  [25, 10, 5, 2],
-  [6, 12, 2, 9],
-  [18, 6, 3, 4],
-  [10, 12, 2, 15],
-  [15, 9, 3, 5],
-  [50, 5, 5, 2],
-];
 
-const radicalOperations = rotate(
-  (i) => {
-    const [r, s] = at(PRIMES, i);
-    const a = 2 + ((i * 2) % 5);
-    const b = 3 + (i % 3) + (a === 3 + (i % 3) ? 2 : 0);
-    const [p, t] = [1 + (i % 4), [-2, 3, -5, 2, -3, 4, -1][i % 7]];
-    const plus = i % 2 === 0;
-    return q(
-      `Let A = ${sum([1, rad(a * a * r)], [p, rad(s)])} and B = ${sum([1, rad(b * b * r)], [t, rad(s)])}. Write A ${plus ? "+" : "−"} B as m√${r} + n√${s}. Write AB as P + Q√${r * s}.`,
-      [
-        ["m", plus ? a + b : a - b],
-        ["n", plus ? p + t : p - t],
-        ["P", a * b * r + p * t * s],
-        ["Q", a * t + b * p],
-      ],
-      "First simplify each radical. Then combine the like radicals. For AB, multiply each term of A by each term of B.",
-    );
-  },
-  (i) => {
-    const [r, s] = at(PRIMES, i + 4);
-    const [a, b, c] = [2 + (i % 4), 2 + ((i * 3) % 5), 3 + ((i * 2) % 4)];
-    const l = 2 + ((i * 2) % 3);
-    const k = 3 + (i % 5) + ((3 + (i % 5)) * a === l * c ? 1 : 0);
-    const v = at(["x", "y", "t"], i);
-    return q(
-      `Simplify ${k}√(${a * a * r}${v}) + √${b * b * s} − ${l}√(${c * c * r}${v}) for ${v} ≥ 0. Write the result as m√(${r}${v}) + n√${s}.`,
-      [
-        ["m", k * a - l * c],
-        ["n", b],
-      ],
-      "Find the greatest square factor of each radicand. Then combine only the radicals that have the same radicand.",
-    );
-  },
-  (i) => {
-    const r = [2, 3, 5, 6, 7, 4][i % 6];
-    const [a, b] = [2 + (i % 3), 2 + ((i * 2 + 1) % 4)];
-    const [k, l] = [2 + (i % 4), 1 + ((i * 3) % 5)];
-    const plus = i % 2 === 1;
-    const [u, w, out, rest] = at(CUBE_PRODUCTS, i);
-    const [m, n] = [2 + (i % 3), i % 2 ? -3 : 5];
-    return q(
-      `Part 1: Write ${k}∛${a ** 3 * r} ${plus ? "+" : "−"} ${sum([l, `∛${b ** 3 * r}`])} as M∛${r}. Part 2: Write ${m}∛${u} · ${n < 0 ? `(${num(n)}∛${w})` : `${n}∛${w}`} in simplest form, N∛R.`,
-      [
-        ["Part 1: M", k * a + (plus ? l * b : -l * b)],
-        ["Part 2: N", m * n * out],
-        ["Part 2: R", rest],
-      ],
-      "Look for the factors 8, 27, 64 and 125 in each radicand. In part 2, multiply the radicands first.",
-    );
-  },
-  (i) => {
-    const [r, s] = at(PRIMES, i * 2 + 1);
-    const triangle = i % 2 === 0;
-    const w = triangle ? 2 : 1;
-    const [a, b] = [w * (1 + (i % 3)), w * (1 + ((i * 2) % 5))];
-    const [c, d] = [2 + ((i * 3) % 4), 1 + ((i * 5) % 6)];
-    const height = `${sum([c, rad(4 * r)], [d, rad(s)])}`;
-    return q(
-      `A ${triangle ? "triangular flag has a base" : "rectangular panel has a width"} of ${sum([a, rad(r)], [b, ""])} inches. Its height is ${height} inches. Write the area as P + Q√${r * s} + R√${r} + S√${s} square inches.`,
-      [
-        ["P", (a * 2 * c * r) / w],
-        ["Q", (a * d) / w],
-        ["R", (b * 2 * c) / w],
-        ["S", (b * d) / w],
-      ],
-      `Simplify the radicals. Multiply each term of one length by each term of the other length.${triangle ? " The area of a triangle includes a factor of 1/2." : ""}`,
-    );
-  },
-  (i) => {
-    const [r, s] = at(PRIMES, i);
-    const [a, b] = [1 + (i % 4), 2 + ((i * 2) % 3)];
-    const minus = i % 2 === 0;
-    const [A, B] = [sum([a, rad(r)]), sum([b, rad(s)])];
-    return q(
-      `Part 1: Write (${A} ${minus ? "−" : "+"} ${B})² as P + Q√${r * s}. Part 2: Find the exact value of (${A} + ${B})(${A} − ${B}).`,
-      [
-        ["Part 1: P", a * a * r + b * b * s],
-        ["Part 1: Q", (minus ? -2 : 2) * a * b],
-        ["Part 2: value", a * a * r - b * b * s],
-      ],
-      "Write the square as a product of two equal binomials. Multiply all four pairs of terms. Then combine the like terms.",
-    );
-  },
-);
+const radicalOperations = (i: number) => {
+  const [r, s] = at(PRIMES, i);
+  const a = 2 + ((i * 2) % 5);
+  const b = 3 + (i % 3) + (a === 3 + (i % 3) ? 2 : 0);
+  const [p, t] = [1 + (i % 4), [-2, 3, -5, 2, -3, 4, -1][i % 7]];
+  const plus = i % 2 === 0;
+  return q(
+    `Let A = ${sum([1, rad(a * a * r)], [p, rad(s)])} and B = ${sum([1, rad(b * b * r)], [t, rad(s)])}. Write A ${plus ? "+" : "−"} B as m√${r} + n√${s}. Write AB as P + Q√${r * s}.`,
+    [
+      ["m", plus ? a + b : a - b],
+      ["n", plus ? p + t : p - t],
+      ["P", a * b * r + p * t * s],
+      ["Q", a * t + b * p],
+    ],
+    "First simplify each radical. Then combine the like radicals. For AB, multiply each term of A by each term of B.",
+  );
+};
 
 // ---------- 802: rationalize the denominator ----------
 
@@ -539,7 +459,7 @@ const LOWEST =
 const rationalize = rotate(
   (i) => {
     const [a, b] = at(DIFFERENCES, i);
-    const minus = i % 2 === 0;
+    const minus = (i + Math.floor(i / 12)) % 2 === 0;
     const c = (a - b) * [2, 3, 1, 1, 4, 2, 1, 3, 1, 1, 1, 2][i % 12] || 1;
     const top = i % 3 === 2 ? Math.abs(c) + 1 : Math.abs(c);
     const k = top / (a - b);
@@ -561,10 +481,10 @@ const rationalize = rotate(
     );
   },
   (i) => {
-    const a = [7, 3, 5, 2, 6, 11, 3, 10, 7, 5, 2, 13][i];
-    const k = [2, 3, 2, 3, 1, 1, 2, 1, 1, 3, 5, 1][i];
-    const d = [5, 4, 3, 5, 2, 3, 5, 4, 3, 7, 6, 2][i];
-    const c = [4, 6, 11, 5, 3, 8, 13, 9, 4, 2, 7, 6][i];
+    const a = at([7, 3, 5, 2, 6, 11, 3, 10, 7, 5, 2, 13], i);
+    const k = at([2, 3, 2, 3, 1, 1, 2, 1, 1, 3, 5], i);
+    const d = at([5, 4, 3, 5, 2, 3, 5, 4, 3, 7], i);
+    const c = at([4, 6, 11, 5, 3, 8, 13, 9, 4, 2, 7, 6, 10], i);
     const minus = i % 3 !== 1;
     const [P, Q, R] = lowest(c * k, minus ? c * d : -c * d, k * k * a - d * d);
     return q(
@@ -578,85 +498,23 @@ const rationalize = rotate(
     );
   },
   (i) => {
-    const [n, d] = at(
+    const a = at([5, 3, 7, 2, 6, 11, 10, 5, 13, 3, 7, 2], i);
+    const [m, n] = at(
       [
-        [5, 12],
-        [6, 8],
-        [7, 18],
-        [3, 20],
-        [10, 27],
-        [5, 6],
-        [11, 8],
-        [9, 50],
-        [15, 7],
-        [2, 45],
-        [7, 24],
-        [14, 3],
+        [1, 2],
+        [4, 1],
+        [3, 2],
+        [5, 1],
+        [2, 1],
+        [-1, 3],
+        [2, 3],
+        [6, 1],
+        [-2, 3],
+        [2, 5],
+        [-4, 1],
       ],
       i,
     );
-    const root = i % 2 === 0;
-    const p = root ? 1 : 2 + (i % 5);
-    const [out, inside] = root ? extract(n * d, 2) : extract(d, 2);
-    const top = root ? 1 : n;
-    const [P, R] = root ? lowest(p * out, d) : lowest(top * out * p, d);
-    const text = root ? `√(${n}/${d})` : `${top * p}/√${d}`;
-    return q(
-      `Write ${text} in simplest form as P√N/R. The radicand N has no square factor greater than 1. P and R are positive integers with no common factor greater than 1.`,
-      [
-        ["P", P],
-        ["N", inside],
-        ["R", R],
-      ],
-      `${root ? "Write the root of the numerator over the root of the denominator. " : ""}Simplify the root in the denominator. Then multiply by a root that makes the denominator an integer.`,
-    );
-  },
-  (i) => {
-    const [n, d] = at(
-      [
-        [250, 7],
-        [24, 5],
-        [54, 5],
-        [5, 4],
-        [81, 2],
-        [16, 3],
-        [7, 9],
-        [40, 3],
-        [3, 25],
-        [128, 5],
-        [56, 3],
-        [135, 2],
-      ],
-      i,
-    );
-    const [out, inside] = extract(n * d * d, 3);
-    const [P, R] = lowest(out, d);
-    return q(
-      `Write ∛${n}/∛${d} in simplest form as P∛N/R. The radicand N has no cube factor greater than 1. P and R are positive integers with no common factor greater than 1.`,
-      [
-        ["P", P],
-        ["N", inside],
-        ["R", R],
-      ],
-      "Simplify the numerator first. Then multiply by a cube root that makes a perfect cube in the denominator.",
-    );
-  },
-  (i) => {
-    const a = [5, 3, 7, 2, 6, 11, 10, 5, 13, 3, 7, 2][i];
-    const [m, n] = [
-      [1, 2],
-      [4, 1],
-      [3, 2],
-      [5, 1],
-      [2, 1],
-      [-1, 3],
-      [2, 3],
-      [6, 1],
-      [-2, 3],
-      [2, 5],
-      [-4, 1],
-      [3, 2],
-    ][i];
     const minus = i % 2 === 0;
     const t = minus ? n : -n;
     const [P, Q, R] = lowest(m + t, a + m * t, a - n * n);
@@ -671,14 +529,60 @@ const rationalize = rotate(
     );
   },
 );
+/** Fractions in lowest terms, in a mixed order. */
+const fractionsOf = (tops: number[], bottoms: number[]) => {
+  const list = tops
+    .flatMap((n) => bottoms.map((d): [number, number] => [n, d]))
+    .filter(([n, d]) => gcd(n, d) === 1);
+  let step = Math.floor(list.length * 0.618);
+  while (gcd(step, list.length) !== 1) step += 1;
+  return list.map((_, i) => list[(i * step) % list.length]);
+};
+const rootFractions = later(() =>
+  fractionsOf([5, 6, 7, 3, 10, 11, 14, 15], [12, 8, 18, 20, 27, 6, 7, 45, 24]),
+);
+const cubeFractions = later(() =>
+  fractionsOf([250, 24, 54, 5, 81, 16, 7, 40, 128], [7, 5, 4, 2, 3, 9, 25]),
+);
+const rationalizeRoot = rotate(
+  (i) => {
+    const [n, d] = at(rootFractions(), i);
+    const root = i % 2 === 0;
+    const p = 2 + (i % 5);
+    const [out, inside] = root ? extract(n * d, 2) : extract(d, 2);
+    const [P, R] = root ? lowest(out, d) : lowest(p * n * out, d);
+    const text = root ? `√(${n}/${d})` : `${p * n}/√${d}`;
+    return q(
+      `Write ${text} in simplest form as P√N/R. The radicand N has no square factor greater than 1. P and R are positive integers with no common factor greater than 1.`,
+      [
+        ["P", P],
+        ["N", inside],
+        ["R", R],
+      ],
+      `${root ? "Write the root of the numerator over the root of the denominator. " : ""}Simplify the root in the denominator. Then multiply by a root that makes the denominator an integer.`,
+    );
+  },
+  (i) => {
+    const [n, d] = at(cubeFractions(), i);
+    const [out, inside] = extract(n * d * d, 3);
+    const [P, R] = lowest(out, d);
+    return q(
+      `Write ∛${n}/∛${d} in simplest form as P∛N/R. The radicand N has no cube factor greater than 1. P and R are positive integers with no common factor greater than 1.`,
+      [
+        ["P", P],
+        ["N", inside],
+        ["R", R],
+      ],
+      "Simplify the numerator first. Then multiply by a cube root that makes a perfect cube in the denominator.",
+    );
+  },
+);
 
 // ---------- 837: excluded inputs ----------
 
-const SQUARE_SUMS = [4, 9, 1, 16, 25, 5, 3, 7, 36, 2, 10, 49];
-
 const excludedInputs = rotate(
   (i) => {
-    const [p, r, s] = pick(THREE, i, 331);
+    const [p, r, s] = pick(THREE, i, 331, mixedZeros);
     const m = i % 3;
     const [k, l] = [3 + (i % 4), 5 + ((i * 3) % 7)];
     const values = m ? [0, p, r] : [p, r];
@@ -692,7 +596,7 @@ const excludedInputs = rotate(
     );
   },
   (i) => {
-    const [p, r, s] = pick(THREE, i, 577, ([a, b, c]) => a + b !== 0 || a + c !== 0);
+    const [p, r, s] = pick(THREE, i, 577, mixedZeros);
     const [a, b] = [2 + (i % 6), 3 + ((i * 5) % 7)];
     const [low, middle, high] = [p, r, s].sort((x, y) => x - y);
     return q(
@@ -706,7 +610,7 @@ const excludedInputs = rotate(
     );
   },
   (i) => {
-    const [p, r, s, t] = pick(FOUR, i, 1511);
+    const [p, r, s, t] = pick(FOUR, i, 1511, mixedZeros);
     const divisorZero = i % 3 === 1 ? p : s;
     const values = [p, r, divisorZero, t];
     return q(
@@ -718,138 +622,62 @@ const excludedInputs = rotate(
       "Check both denominators. Then check the numerator of the divisor, because you cannot divide by 0.",
     );
   },
-  (i) => {
-    const b = [3, 2, 5, 4, 7, 6, 3, 8, 5, 2, 9, 4][i];
-    const c = [4, -5, -7, 9, 3, -5, -8, 3, 12, 11, -2, -13][i];
-    const [a, k] = [[-5, 2, 6, -1, 8, 3, -4][i % 7], [2, -3, 1, 5, -2, 4][i % 6]];
-    const [d, e] = [2 + (i % 4), [9, 4, 7, 14, 5, 12, 1, 20, 15, 8, 3, 11][i]];
-    return q(
-      `Find the value of x that is not in the domain of each reciprocal function. Function f: f(x) = ${over(num(a), poly([b, c]))} ${k > 0 ? "+" : "−"} ${Math.abs(k)}. Function g: g(x) = ${3 + (i % 5)}/(${e} − ${d}x). ${FRACTION}`,
-      [
-        ["Excluded value for f", -c / b],
-        ["Excluded value for g", e / d],
-      ],
-      "Set only the denominator equal to 0. Solve this linear equation. The other numbers in the rule have no effect.",
-    );
-  },
-  (i) => {
-    const a = 2 + (i % 6);
-    const c = SQUARE_SUMS[i];
-    const kind = i % 3;
-    const r = [-5, 3, 6, -2, 8, -7][i % 6];
-    const bottomF = i % 2 ? poly([1, 0, -a * a, 0]) : poly([1, -a, 0, 0]);
-    const valuesF = i % 2 ? [-a, 0, a] : [0, a];
-    const bottomG = [poly([1, 0, c]), expanded(1, r, r), poly([1, 0, -(a + 1) * (a + 1)])][kind];
-    const valuesG = [[], [r], [-a - 1, a + 1]][kind];
-    return q(
-      `Find the real inputs that are not in the domain of each rational function. Function f: f(x) = ${over(poly([1, 0, -a * a]), bottomF)}. Function g: g(x) = ${over(poly([1, i + 2]), bottomG)}.`,
-      [
-        ...inOrder("excluded input for f", valuesF),
-        ["Number of different excluded inputs for g", valuesG.length],
-        ...inOrder("excluded input for g", valuesG),
-      ],
-      "Use the original denominator of each function. Factor it. Count each different real zero one time.",
-    );
-  },
 );
+const linearExcluded = (i: number) => {
+  const b = at([3, 2, 5, 4, 7, 6, 8, 9], i);
+  const c = at([4, -5, -7, 9, 3, -8, 11, -2, -13, 10, 1], i);
+  const [a, k] = [at([-5, 2, 6, -1, 8, 3, -4], i), at([2, -3, 1, 5, -2, 4], i)];
+  const [d, e] = [2 + (i % 4), at([9, 4, 7, 14, 5, 12, 1, 20, 15, 8, 3, 11, 10], i)];
+  return q(
+    `Find the value of x that is not in the domain of each reciprocal function. Function f: f(x) = ${over(num(a), poly([b, c]))} ${k > 0 ? "+" : "−"} ${Math.abs(k)}. Function g: g(x) = ${3 + (i % 5)}/(${e} − ${d}x). ${FRACTION}`,
+    [
+      ["Excluded value for f", -c / b],
+      ["Excluded value for g", e / d],
+    ],
+    "Set only the denominator equal to 0. Solve this linear equation. The other numbers in the rule have no effect.",
+  );
+};
 
 // ---------- 838: complex fractions ----------
 
 const bracket = (s: string) => `[${s}]`;
 
+/** A sum of two fractions that is equal to k/(x − r). The value p is excluded and does not stay. */
+const reducedSum = (i: number, k: number, p: number, r: number) => {
+  // The sum is (k + u)/(x − p) + (−ux + w)/[(x − p)(x − r)].
+  const u = at([0, 2, 1, 0, 3], i);
+  const [slope, constant] = [-u, (k + u) * r - k * p];
+  const minus = (slope || constant) < 0;
+  const second = sum([minus ? -slope : slope, "x"], [minus ? -constant : constant, ""]);
+  return `${over(num(k + u), poly([1, -p]))} ${minus ? "−" : "+"} ${over(second, expanded(1, p, r))}`;
+};
 const complexFractions = rotate(
   (i) => {
-    const k = 1 + (i % 4);
-    const [a, b, c] = [
-      [3, 6, 4],
-      [5, 2, 6],
-      [4, 3, 6],
-      [2, 5, 10],
-      [6, 4, 2],
-      [3, 2, 8],
-      [7, 14, 6],
-      [8, 6, 3],
-      [9, 3, 2],
-      [5, 10, 8],
-      [2, 3, 9],
-      [4, 8, 12],
-    ][i];
-    const N = (a * c) / b;
-    const t = 2 + (i % 3);
+    const [p, r, s, t] = pick(FOUR, i, 1319, mixedZeros);
+    const k = 2 + (i % 4);
     return q(
-      `Simplify the complex fraction ${bracket(over(`${a}x`, sum([1, "x"], [-k, "y"])))} / ${bracket(over(`${b}xy`, sum([c, "x²"], [-c * k * k, "y²"])))}. Write the result as N(x + My)/y. Then use the original fraction to find the excluded values of x when y = ${t}.`,
-      [["N", N], ["M", k], ...inOrder(`excluded value of x when y = ${t}`, [-k * t, 0, k * t])],
-      "Write the complex fraction as a division. Multiply by the reciprocal of the divisor. Factor the difference of squares. For the excluded values, also find where the divisor is 0.",
-    );
-  },
-  (i) => {
-    const a = [1, 3, -2, 5, -4, 2, 6, -3, 4, -5, 7, -1][i];
-    const b = [1, 2, 3, 1, 5, 4, 1, 2, 3, 7, 2, 4][i];
-    const c = [1, 5, 2, 3, 4, 7, 2, 9, 1, 3, 5, 1][i];
-    return q(
-      `Simplify the complex fraction ${bracket(`x/y ${a > 0 ? "+" : "−"} ${Math.abs(a)}`)} / ${bracket(`${sum([b, "y"])}/x − ${c}/y`)}. Write the result as (x² + Axy)/(By² + Cx). ${NEGATIVE}`,
+      `Simplify the complex fraction ${bracket(reducedSum(i, k, p, r))} / ${bracket(over(poly([1, -s]), expanded(1, r, t)))}. Write the result as N(x + A)/(x + B). ${NEGATIVE}`,
       [
-        ["A", a],
-        ["B", b],
-        ["C", -c],
+        ["N", k],
+        ["A", -t],
+        ["B", -s],
+        ["Value of x that makes the lower fraction equal to 0", s],
       ],
-      "Write the numerator as one fraction. Write the denominator as one fraction. Then multiply by the reciprocal.",
+      "Write the two upper fractions as one fraction in lowest terms. Then multiply by the reciprocal of the lower fraction. Factor and cancel.",
     );
   },
   (i) => {
-    const [a, b, c, d] = [
-      [1, 2, 2, 3],
-      [3, 5, 4, 1],
-      [2, 3, 5, 7],
-      [5, 1, 3, 2],
-      [4, 3, 1, 6],
-      [1, 6, 7, 2],
-      [7, 2, 3, 5],
-      [3, 4, 2, 9],
-      [6, 5, 1, 4],
-      [2, 7, 6, 1],
-      [8, 3, 5, 2],
-      [5, 4, 9, 3],
-    ][i];
-    const plus = i % 2 === 1;
+    const [p, r, s, t] = pick(FOUR, i, 2017, mixedZeros);
+    const k = 2 + (i % 4);
     return q(
-      `Simplify the complex fraction ${bracket(`${sum([a, "x"])}/(xy) ${plus ? "+" : "−"} ${b}`)} / ${bracket(`${sum([c, "xy"])} ${plus ? "−" : "+"} ${d}/y`)}. Write the result as (A + By)/(Cxy² + D) in lowest terms, with integers and C > 0. ${NEGATIVE}`,
+      `Simplify the complex fraction ${bracket(over(poly([1, -s]), expanded(1, r, t)))} / ${bracket(reducedSum(i + 2, k, p, r))}. Write the result as (x + A)/[K(x + B)]. ${NEGATIVE}`,
       [
-        ["A", a],
-        ["B", plus ? b : -b],
-        ["C", c],
-        ["D", plus ? -d : d],
+        ["A", -s],
+        ["K", k],
+        ["B", -t],
+        ["Excluded value of x that is not in the upper fraction", p],
       ],
-      "Simplify the first small fraction. Find the least common denominator of the small fractions. Multiply the numerator and the denominator by it.",
-    );
-  },
-  (i) => {
-    const p = [3, 2, 5, 4, 1, 6, 3, 7, 2, 5, 4, 8][i];
-    const up = i % 2 === 1;
-    const c = [3, 4, 2, 5, 6, 3, 5, 2, 7, 4, 3, 6][i];
-    const d = up ? c - 1 : c + 1;
-    const [a, b] = [2 + (i % 5), 1 + ((i * 3) % 6)];
-    const s = up ? 1 : -1;
-    const bx = sum([b, "x"]);
-    const square = `(${poly([1, 0, -p * p])})`;
-    return q(
-      `Simplify the complex fraction ${bracket(`${a}/(x − ${p}) + ${bx}/${square}`)} / ${bracket(`${c}/(x + ${p}) − ${sum([d, "x"])}/${square}`)}. Write the result as (Ax + B)/(x + C). ${NEGATIVE}`,
-      [
-        ["A", s * (a + b)],
-        ["B", s * a * p],
-        ["C", -s * c * p],
-        ...inOrder("excluded value of x", [p, -p, s * c * p]),
-      ],
-      "Write each small sum over one common denominator. Then divide. For the excluded values, also find where the full lower expression is 0.",
-    );
-  },
-  (i) => {
-    const [a, r] = pick(TWO, i, 41, ([x, y]) => x + y !== 0);
-    const [, m, n] = fromRoots(1, a, r);
-    return q(
-      `Simplify the complex fraction ${bracket(`1 − ${a * a}/x²`)} / ${bracket(`1${m ? ` ${m > 0 ? "+" : "−"} ${Math.abs(m)}/x` : ""} ${n > 0 ? "+" : "−"} ${Math.abs(n)}/x²`)}. Write the result in simplest form as (x + A)/(x + B). Then find the excluded values of x. ${NEGATIVE}`,
-      [["A", a], ["B", -r], ...inOrder("excluded value of x", [0, a, r])],
-      "Multiply the numerator and the denominator by x². Then factor both polynomials. Use the original fraction for the excluded values.",
+      "Write the two lower fractions as one fraction in lowest terms. Then multiply the upper fraction by its reciprocal. Factor and cancel.",
     );
   },
 );
@@ -858,122 +686,25 @@ const complexFractions = rotate(
 
 const simplify = rotate(
   (i) => {
-    const [p, s, c] = pick(
-      THREE,
-      i,
-      419,
-      ([a, b, e]) => Math.abs(a) !== Math.abs(e) && Math.abs(b) !== Math.abs(e),
-    );
-    const r = Math.abs(c);
-    const k = 1 + (i % 4);
+    const [p, s, r] = pick(THREE, i, 733, mixedZeros);
     return q(
-      `Simplify ${over(`${k > 1 ? k : ""}${factor(p)}(${expanded(1, s, r)})`, `(${r * r} − x²)(${expanded(1, s, p)})`)}. Write the result as N/(x + B). Then find the values that the original denominator excludes. ${NEGATIVE}`,
-      [["N", -k], ["B", r], ...inOrder("excluded value", [p, s, r, -r])],
-      "Factor each polynomial. Look for opposite factors, such as x − 5 and 5 − x. Their quotient is −1.",
+      `Simplify ${over(expanded(1, p, s), expanded(1, p, r))}. Write the result as (x + A)/(x + B). Then find the values that the original denominator excludes. ${NEGATIVE}`,
+      [["A", -s], ["B", -r], ...inOrder("excluded value", [p, r])],
+      "Factor the numerator and the denominator. Cancel the common factor. Use the original denominator for the excluded values.",
     );
   },
   (i) => {
-    const [p, s, r] = pick(THREE, i, 733, ([a, b, c]) => a + b !== 0 && a + c !== 0);
-    const k = 2 + (i % 5);
+    const [p, s, r] = pick(THREE, i, 911, mixedZeros);
+    const opposite = `(${p > 0 ? `${p} − x` : `−x − ${-p}`})`;
     return q(
-      `Simplify ${over(expanded(1, p, s), expanded(k, p, r, 0))}. Write the result as (x + A)/[Kx(x + B)]. Then find the values that the original denominator excludes. ${NEGATIVE}`,
-      [["A", -s], ["K", k], ["B", -r], ...inOrder("excluded value", [0, p, r])],
-      "First take the greatest common factor out of the denominator. Then factor both trinomials and cancel the common factor.",
-    );
-  },
-  (i) => {
-    const [p, s, r] = pick(THREE, i, 911, ([a, b, c]) => a + b !== 0 && a + c !== 0);
-    const k = 1 + (i % 5);
-    const [, m, n] = fromRoots(-1, p, r);
-    return q(
-      `Simplify ${over(expanded(k, p, s), sum([n, ""], [m, "x"], [-1, "x²"]))}. Write the result as N(x + A)/(x + B). Also find the excluded value that the simplified form does not show. ${NEGATIVE}`,
+      `Simplify ${over(expanded(1, p, s), `${opposite}${factor(r)}`)}. Write the result as N(x + A)/(x + B). Also find the excluded value that the simplified form does not show. ${NEGATIVE}`,
       [
-        ["N", -k],
+        ["N", -1],
         ["A", -s],
         ["B", -r],
         ["Excluded value that the simplified form does not show", p],
       ],
-      "Take −1 out of the denominator. Write its terms in standard form. Then factor and cancel.",
-    );
-  },
-  (i) => {
-    const [m, n] = [
-      [6, 5],
-      [3, 2],
-      [4, 7],
-      [5, 3],
-      [2, 9],
-      [7, 4],
-    ][i % 6];
-    const k = 1 + (i % 4);
-    const u = [2, -3, 5, -1, 4, 7, -2, 3, -4, 6, 1, -5][i];
-    const v = [1, 4, -2, 3, -5, 2, 6, -4, 5, -1, 8, 7][i];
-    return q(
-      `Simplify ${over(`(${sum([k * m, "x²"], [-k * n, "xy"])})(${sum([1, "x"], [u, "y"])})`, `(${sum([1, "x"], [v, "y"])})(${sum([n, "y"], [-m, "x"])})`)}. Assume that no denominator is 0. Write the result as Nx(x + Ay)/(x + By). ${NEGATIVE}`,
-      [
-        ["N", -k],
-        ["A", u],
-        ["B", v],
-      ],
-      "Take the greatest common factor out of the first binomial. Compare the binomial that remains with the factors of the denominator.",
-    );
-  },
-  (i) => {
-    const [e, f] = [
-      [2, -1],
-      [1, 3],
-      [3, 2],
-      [1, -4],
-      [2, 3],
-      [3, -1],
-      [1, 5],
-      [2, -5],
-      [3, 4],
-      [1, -2],
-      [2, 1],
-      [3, -5],
-    ][i];
-    const [a, b] = [
-      [1, 3],
-      [2, -5],
-      [1, -2],
-      [3, 1],
-      [1, 6],
-      [2, 7],
-      [3, -4],
-      [1, -3],
-      [2, -1],
-      [5, 2],
-      [1, 4],
-      [1, 7],
-    ][i];
-    const [c, d] = [
-      [2, 1],
-      [1, 4],
-      [3, -2],
-      [2, -3],
-      [3, 2],
-      [1, -1],
-      [2, 5],
-      [3, 1],
-      [1, 6],
-      [2, -7],
-      [3, -1],
-      [2, 3],
-    ][i];
-    return q(
-      `Simplify ${over(poly(times([a, b], [e, f])), poly(times([c, d], [e, f])))}. Write the result as (Ax + B)/(Cx + D) in lowest terms, with integers, A > 0 and C > 0.`,
-      [
-        ["A", a],
-        ["B", b],
-        ["C", c],
-        ["D", d],
-        [
-          "Excluded value that the simplified form does not show (you can enter a fraction)",
-          -f / e,
-        ],
-      ],
-      "Factor the numerator and the denominator. The leading coefficients are not always 1. Cancel the common binomial.",
+      "Factor the numerator. Look for opposite factors, such as x − 5 and 5 − x. Their quotient is −1.",
     );
   },
 );
@@ -991,21 +722,44 @@ const mono = (c: number, ...powers: [string, number][]) =>
 
 const multiplyDivide = rotate(
   (i) => {
-    const [a, b, c, d] = [
-      [3, 8, 12, 9],
-      [5, 6, 9, 10],
-      [4, 15, 5, 14],
-      [7, 12, 8, 21],
-      [6, 25, 10, 9],
-      [2, 9, 15, 4],
-      [9, 16, 4, 15],
-      [10, 21, 14, 25],
-      [8, 5, 15, 16],
-      [3, 20, 25, 18],
-      [14, 9, 6, 35],
-      [5, 18, 27, 20],
-    ][i];
-    const [e, f] = [1 + (i % 3), 1 + ((i * 2) % 3)];
+    const [p, a, r, b] = pick(FOUR, i, 1231, mixedZeros);
+    const u = [-9, 8, 9, -8, 7, -7][i % 6];
+    return q(
+      `Find the product ${over(expanded(1, p, a), expanded(1, r, b))} · ${over(expanded(1, r, u), expanded(1, p, u))}. Write the result as (x + A)/(x + B). Then find the excluded values. ${NEGATIVE}`,
+      [["A", -a], ["B", -b], ...inOrder("excluded value of x", [p, r, b, u])],
+      "Factor all four polynomials. Cancel a factor only when it is in a numerator and in a denominator. Use the original denominators for the excluded values.",
+    );
+  },
+  (i) => {
+    const [p, a, r, b] = pick(FOUR, i, 1597, mixedZeros);
+    const u = [8, -9, 7, -8, 9, -7, 10][i % 7];
+    return q(
+      `Find the quotient ${over(expanded(1, p, a), expanded(1, r, b))} ÷ ${over(expanded(1, p, u), expanded(1, r, u))}. Write the result as (x + A)/(x + B). Then find the excluded values. ${NEGATIVE}`,
+      [["A", -a], ["B", -b], ...inOrder("excluded value of x", [p, r, b, u])],
+      "Multiply by the reciprocal of the divisor. Factor all four polynomials and cancel. For the excluded values, use each original denominator and the numerator of the divisor.",
+    );
+  },
+);
+const multiplyDivideMonomials = rotate(
+  (i) => {
+    const [a, b, c, d] = at(
+      [
+        [3, 8, 12, 9],
+        [5, 6, 9, 10],
+        [4, 15, 5, 14],
+        [7, 12, 8, 21],
+        [6, 25, 10, 9],
+        [2, 9, 15, 4],
+        [9, 16, 4, 15],
+        [10, 21, 14, 25],
+        [8, 5, 15, 16],
+        [3, 20, 25, 18],
+        [14, 9, 6, 35],
+        [5, 18, 27, 20],
+      ],
+      i,
+    );
+    const [e, f] = [1 + ((i + Math.floor(i / 12)) % 3), 1 + ((i * 2) % 3)];
     const [j, k, l, m] = [2 + (i % 2), 1 + (i % 2), 1 + ((i + 1) % 2), 2 + (i % 3)];
     const [top, bottom] = lowest(a * c, b * d);
     return q(
@@ -1020,21 +774,24 @@ const multiplyDivide = rotate(
     );
   },
   (i) => {
-    const [a, b, c, d] = [
-      [10, 6, 30, 4],
-      [8, 9, 10, 21],
-      [15, 14, 9, 7],
-      [6, 35, 12, 25],
-      [9, 8, 15, 14],
-      [4, 27, 16, 45],
-      [21, 10, 14, 15],
-      [5, 12, 20, 9],
-      [12, 5, 18, 25],
-      [7, 6, 28, 15],
-      [16, 9, 20, 27],
-      [3, 22, 9, 11],
-    ][i];
-    const [e, f, g] = [4 + (i % 3), 1 + (i % 2), 1 + ((i * 2) % 3)];
+    const [a, b, c, d] = at(
+      [
+        [10, 6, 30, 4],
+        [8, 9, 10, 21],
+        [15, 14, 9, 7],
+        [6, 35, 12, 25],
+        [9, 8, 15, 14],
+        [4, 27, 16, 45],
+        [21, 10, 14, 15],
+        [5, 12, 20, 9],
+        [12, 5, 18, 25],
+        [7, 6, 28, 15],
+        [16, 9, 20, 27],
+        [3, 22, 9, 11],
+      ],
+      i,
+    );
+    const [e, f, g] = [4 + ((i + Math.floor(i / 12)) % 3), 1 + (i % 2), 1 + ((i * 2) % 3)];
     const h = 2 + (i % 3);
     const [top, bottom] = lowest(a * d, b * c);
     return q(
@@ -1048,79 +805,6 @@ const multiplyDivide = rotate(
       "Multiply by the reciprocal of the second fraction. Then subtract exponents for each variable.",
     );
   },
-  (i) => {
-    const [a, b] = [
-      [4, 5],
-      [3, 2],
-      [2, -3],
-      [5, 1],
-      [3, -4],
-      [2, 5],
-      [4, -1],
-      [5, -2],
-      [3, 1],
-      [2, 7],
-      [4, 3],
-      [5, 4],
-    ][i];
-    const r = [4, -3, 5, 2, -6, -1, 3, 7, -4, 1, -5, 6][i];
-    const [s, t] = [
-      [3, 2],
-      [2, -5],
-      [3, 1],
-      [4, -3],
-      [5, 2],
-      [3, -7],
-      [2, 9],
-      [3, 4],
-      [2, 1],
-      [5, -8],
-      [3, -1],
-      [2, -7],
-    ][i];
-    return q(
-      `Find the quotient ${over(poly(times([a, b], [a, b])), poly(times([s, t], [1, -r])))} ÷ ${over(poly([a, b]), expanded(1, r, r))}. Write the result as (${a}x + A)(x + B)/(${s}x + C), where A, B and C are integers. Then find the excluded values. ${FRACTION}`,
-      [["A", b], ["B", -r], ["C", t], ...inOrder("excluded value of x", [r, -b / a, -t / s])],
-      "Factor each polynomial. Multiply by the reciprocal of the divisor. For the excluded values, use each original denominator and the numerator of the divisor.",
-    );
-  },
-  (i) => {
-    const [p, a, r, b] = pick(FOUR, i, 1231, (t) => t[0] + t[1] !== 0);
-    const u = [-9, 8, 9, -8, 7, -7][i % 6];
-    return q(
-      `Find the product ${over(expanded(1, p, a), expanded(1, r, b))} · ${over(expanded(1, r, u), expanded(1, p, u))}. Write the result as (x + A)/(x + B). Then find the excluded values. ${NEGATIVE}`,
-      [["A", -a], ["B", -b], ...inOrder("excluded value of x", [p, r, b, u])],
-      "Factor all four polynomials. Cancel a factor only when it is in a numerator and in a denominator. Use the original denominators for the excluded values.",
-    );
-  },
-  (i) => {
-    const [p, a, b] = [
-      [10, 5, 20],
-      [3, 4, 9],
-      [6, 2, 5],
-      [8, 1, 12],
-      [4, 7, 3],
-      [5, 9, 2],
-      [2, 6, 11],
-      [7, 3, 10],
-      [9, 8, 4],
-      [1, 12, 6],
-      [12, 5, 8],
-      [11, 4, 7],
-    ][i];
-    const [w, k, x] = [2 + (i % 5) + (i % 5 > 2 ? 9 : 0), 2 + (i % 3), 1 + ((i * 3) % 7)];
-    const [, m, n] = fromRoots(k, -p, -b);
-    return q(
-      `The area of garden 1 is ${over(expanded(1, -p, -a), `x + ${w}`)} square meters. The area of garden 2 is ${over(poly([k, m, n]), `x + ${w}`)} square meters. In both formulas, x > 0. Write the ratio of area 1 to area 2 as (x + A)/[K(x + B)]. Then find the ratio when x = ${x}. ${FRACTION}`,
-      [
-        ["A", a],
-        ["K", k],
-        ["B", b],
-        [`Ratio when x = ${x}`, (x + a) / (k * (x + b))],
-      ],
-      "Divide area 1 by area 2. Multiply by the reciprocal. Then factor and cancel.",
-    );
-  },
 );
 
 // ---------- 841: add and subtract rational expressions ----------
@@ -1129,123 +813,28 @@ const signed = (x: number) => (x > 0 ? "+" : "−");
 
 const addSubtract = rotate(
   (i) => {
-    const [a, p, b, r] = [
-      [7, 4, 3, 10],
-      [5, 6, 1, 9],
-      [3, 8, 5, 6],
-      [2, 9, 7, 12],
-      [1, 6, 4, 15],
-      [5, 12, 3, 8],
-      [4, 9, 1, 6],
-      [7, 10, 2, 15],
-      [3, 14, 5, 4],
-      [8, 15, 1, 10],
-    ][i];
-    const s = i % 4 < 2 ? 1 : -1;
-    const L = lcm(p, r);
-    const two = i % 2 === 1;
-    const second = two ? `${r}y` : `${r}x²`;
+    // k/[(x − p)(x − a)] + m/[(x − p)(x − b)] has the numerator (k + m)(x − p).
+    const [p, a, b] = pick(THREE, i, 641, mixedZeros);
+    const [k0, m0] = lowest(p - a, b - p);
+    const flip = k0 < 0 ? -1 : 1;
+    const [k, m] = [k0 * flip, m0 * flip];
+    const [low, high] = ends([-a, -b]);
     return q(
-      `Simplify ${over(String(a), `${p}x`)} ${signed(s)} ${over(String(b), second)}. Use the least common denominator. Write the result as ${two ? "(Ax + By)/(Cxy)" : "(Ax + B)/(Cx²)"} with C > 0. ${NEGATIVE}`,
-      two
-        ? [
-            ["A", (s * b * L) / r],
-            ["B", (a * L) / p],
-            ["C", L],
-          ]
-        : [
-            ["A", (a * L) / p],
-            ["B", (s * b * L) / r],
-            ["C", L],
-          ],
-      "Find the least common multiple of the two numbers. Then find the greatest power of each variable. Rewrite each fraction before you combine.",
-    );
-  },
-  (i) => {
-    const [k, m] = [
-      [3, 2],
-      [5, 1],
-      [2, 7],
-      [4, 3],
-      [6, 5],
-      [1, 4],
-      [7, 3],
-      [2, 5],
-      [5, 4],
-      [3, 8],
-    ][i];
-    const minus = i % 3 !== 2;
-    const s = minus ? -m : m;
-    const [p, a, b] = pick(THREE, i, 641, ([x, y, z]) => {
-      const zero = (k * z + s * y) / (k + s);
-      if (x + y === 0 || x + z === 0) return false;
-      return ![x, y, z].some((v) => Math.abs(v - zero) < 1e-9);
-    });
-    return q(
-      `Simplify ${over(String(k), expanded(1, p, a))} ${minus ? "−" : "+"} ${over(String(m), expanded(1, p, b))}. The denominator of the result is the least common denominator, with a leading coefficient of 1. Write the numerator as Ax + B. Then find the excluded values. ${NEGATIVE}`,
-      [["A", k + s], ["B", -k * b - s * a], ...inOrder("excluded value", [p, a, b])],
-      "Factor both denominators. The least common denominator uses the shared factor one time. Put the full second numerator in parentheses before you subtract.",
-    );
-  },
-  (i) => {
-    const [p, r] = [
-      [3, -5],
-      [-2, 4],
-      [5, 1],
-      [-4, -1],
-      [2, 6],
-      [-3, 7],
-      [4, -6],
-      [1, -8],
-      [6, -2],
-      [-5, 3],
-    ][i];
-    const k = [5, 3, 2, 4, 3, 5, 2, 3, 4, 2][i];
-    let c = [7, 4, 3, 5, 2, 6, 5, 8, 7, 9][i];
-    const [a, b] = [1 + (i % 3) * 2, [1, -2, 3, 5, -4][i % 5]];
-    const top = () => [k * a - c, k * b + c * r];
-    const bad = () => {
-      const [x, y] = top();
-      return x === 0 || gcd(x, y, k) > 1 || x * p + y === 0 || x * r + y === 0;
-    };
-    while (bad()) c++;
-    const [A, B] = top();
-    return q(
-      `Simplify ${over(poly([a, b]), expanded(1, p, r))} − ${over(String(c), poly([k, -k * p]))}. Write the result as (Ax + B)/[K(x + C)(x + D)] in lowest terms, with C < D and K > 0. ${NEGATIVE}`,
+      `Simplify ${over(String(k), expanded(1, p, a))} ${m < 0 ? "−" : "+"} ${over(String(Math.abs(m)), expanded(1, p, b))}. Reduce the result to lowest terms. Write it as N/[(x + A)(x + B)] with A < B. ${NEGATIVE}`,
       [
-        ["A", A],
-        ["B", B],
-        ["K", k],
-        ["C", Math.min(-p, -r)],
-        ["D", Math.max(-p, -r)],
+        ["N", k + m],
+        ["A", low],
+        ["B", high],
+        ["Excluded value that the simplified form does not show", p],
       ],
-      "Factor both denominators. Take out the common factor of the second one. Then write both fractions with the least common denominator.",
+      "Factor both denominators. The least common denominator uses the shared factor one time. Combine the numerators. Then look for a common factor.",
     );
   },
   (i) => {
-    const p = [4, 7, -3, 5, -6, 2, 9, -8, 1, 6][i];
-    const [a, b] = [2 + (i % 5), [3, 5, 1, -4, 7, 2, -1, 9, 4, 8][i]];
-    const opposite = `(${p > 0 ? `${p} − x` : `−x − ${-p}`})`;
-    const whole = i % 2 === 1;
-    const text = whole
-      ? `${a} ${signed(b)} ${Math.abs(b)}/${opposite}`
-      : `${a}x/(${poly([1, -p])}) ${signed(b)} ${Math.abs(b)}/${opposite}`;
-    return q(
-      `Simplify ${text}. Write the result as (Ax + B)/(x + C). Then find the excluded value. ${NEGATIVE}`,
-      [
-        ["A", a],
-        ["B", whole ? -a * p - b : -b],
-        ["C", -p],
-        ["Excluded value", p],
-      ],
-      "Two denominators can be opposites. Multiply the numerator and the denominator of one fraction by −1. Then use the common denominator.",
-    );
-  },
-  (i) => {
-    const [p, r] = pick(TWO, i, 29, ([a, b]) => a + b !== 0);
+    const [p, r] = pick(TWO, i, 29, mixedZeros);
     const k = 1 + (i % 5);
     // first/(x − p) + (ux + v)/[(x − p)(x − r)] = k/(x − r). In half of the questions, u is not 0.
-    const first = i % 2 ? k + [2, -3, 1, 3, -6][(i - 1) / 2] : k;
+    const first = i % 2 ? k + at([2, 3, 1, 5, 4], (i - 1) / 2) : k;
     const [u, v] = [k - first, first * r - k * p];
     const minus = (u || v) < 0;
     const second = sum([minus ? -u : u, "x"], [minus ? -v : v, ""]);
@@ -1259,37 +848,58 @@ const addSubtract = rotate(
       "Write both fractions with the least common denominator. Combine the numerators. Then look for a common factor.",
     );
   },
-  (i) => {
-    const [a, b, c, d] = [
-      [20, 200, 3, 20],
-      [5, 12, 2, 7],
-      [6, 25, 1, 10],
-      [12, 40, 5, 3],
-      [8, 15, 3, 4],
-      [10, 9, 2, 15],
-      [4, 30, 7, 5],
-      [15, 50, 4, 9],
-      [3, 16, 5, 8],
-      [9, 20, 2, 5],
-    ][i];
-    return q(
-      `Two pumps have rates of ${a}/x and ${over(`${b}x`, poly([c, 0, d]))} liters per hour, with x > 0. Write the total rate as one fraction (Ax² + B)/(Cx³ + Dx), with C = ${c}.`,
-      [
-        ["A", a * c + b],
-        ["B", a * d],
-        ["D", d],
-        ["Total rate when x = 1, in liters per hour (you can enter a fraction)", a + b / (c + d)],
-      ],
-      "Multiply the two denominators to get the common denominator. Then rewrite and add the numerators.",
-    );
-  },
 );
+/** Fractions in lowest terms. */
+const FIRST_FRACTIONS = [
+  [7, 4],
+  [5, 6],
+  [3, 8],
+  [2, 9],
+  [1, 6],
+  [5, 12],
+  [4, 9],
+];
+const SECOND_FRACTIONS = [
+  [3, 10],
+  [1, 9],
+  [5, 6],
+  [7, 12],
+  [4, 15],
+  [3, 8],
+  [1, 14],
+  [2, 15],
+  [5, 4],
+  [9, 10],
+  [3, 5],
+];
+const addMonomials = (i: number) => {
+  const [a, p] = at(FIRST_FRACTIONS, i);
+  const [b, r] = at(SECOND_FRACTIONS, i);
+  const s = i % 4 < 2 ? 1 : -1;
+  const L = lcm(p, r);
+  const [A, B] = [(a * L) / p, (s * b * L) / r];
+  const kind = i % 3;
+  const [first, second, form] = [
+    [`${p}x`, `${r}x²`, "(Ax + B)/(Cx²)"],
+    [`${p}x`, `${r}y`, "(Ay + Bx)/(Cxy)"],
+    [`${p}x²`, `${r}xy`, "(Ay + Bx)/(Cx²y)"],
+  ][kind];
+  return q(
+    `Simplify ${over(String(a), first)} ${signed(s)} ${over(String(b), second)}. Use the least common denominator. Write the result as ${form} with C > 0. ${NEGATIVE}`,
+    [
+      ["A", A],
+      ["B", B],
+      ["C", L],
+    ],
+    "Find the least common multiple of the two numbers. Then find the greatest power of each variable. Rewrite each fraction before you combine.",
+  );
+};
 
 // ---------- 842: transformations of reciprocal functions ----------
 
 const reciprocal = (a: number, h: number, k: number) =>
   `${over(num(a), poly([1, -h]))}${k ? ` ${signed(k)} ${Math.abs(k)}` : ""}`;
-const units = (n: number) => `${Math.abs(n)} ${Math.abs(n) === 1 ? "unit" : "units"}`;
+
 const BRANCHES = [
   "Upper right and lower left",
   "Upper left and lower right",
@@ -1333,50 +943,39 @@ const SCALES: [number, number][] = [
 
 const transformations = rotate(
   (i) => {
-    const [a, d] = at(SCALES, i);
-    const [h, k] = pick(TWO, i, 61);
-    return q(
-      `Graph g(x) = ${reciprocal(a, h, k)}. Find the asymptotes and one point on each branch. Then describe the position of the branches.`,
-      [
-        ["Vertical asymptote: x =", h],
-        ["Horizontal asymptote: y =", k],
-        [`g(${num(h + d)})`, a / d + k],
-        [`g(${num(h - d)})`, -a / d + k],
-        [
-          "Position of the branches relative to the two asymptotes",
-          BRANCHES[a > 0 ? 0 : 1],
-          BRANCHES,
-        ],
-      ],
-      "Compare the rule with a/(x − h) + k. The sign of a tells you if the parent graph is reflected.",
-    );
-  },
-  (i) => {
     const [h, k] = pick(TWO, i, 43);
     const [d, y] = pick(TWO, i, 59, ([, v]) => v !== k);
     return q(
-      `A reciprocal graph has the asymptotes x = ${num(h)} and y = ${num(k)}. It passes through (${num(h + d)}, ${num(y)}). Write its function as g(x) = a/(x − h) + k.`,
+      `A reciprocal graph has the asymptotes x = ${num(h)} and y = ${num(k)}. It passes through (${num(h + d)}, ${num(y)}). Write its function as g(x) = a/(x − h) + k. Then describe the graph.`,
       [
         ["h", h],
         ["k", k],
         ["a", (y - k) * d],
+        [
+          "Position of the branches relative to the two asymptotes",
+          BRANCHES[(y - k) * d > 0 ? 0 : 1],
+          BRANCHES,
+        ],
       ],
-      "Get h and k from the asymptotes. Substitute the coordinates of the point for x and g(x). Then solve for a.",
+      "Get h and k from the asymptotes. Substitute the coordinates of the point for x and g(x). Then solve for a. The sign of a gives the position of the branches.",
     );
   },
   (i) => {
-    const [a, d] = at(SCALES, i * 5 + 2);
-    const h = [2, -3, 1, 4, -1, 3, -2, -4, 2, -3, 4, 1][i];
-    const k = [-2, 1, 3, -1, 2, -3, 4, -2, 1, 2, 3, -4][i];
+    const [a, step] = at(SCALES, i * 5 + 2);
+    const h = at([2, -3, 1, 4, -1, 3, -2, -4], i);
+    // The given point must not be the y-intercept, because the question asks for it.
+    const d = h + step === 0 ? -step : step;
+    const k = at([-2, 1, 3, -1, 2, -3, 4], i);
     const point = `(${num(h + d)}, ${num(a / d + k)})`;
     return q(
-      `The graph shows a reciprocal function and its dashed asymptotes. The graph passes through ${point}. Write the function as g(x) = a/(x − h) + k.`,
+      `The graph shows a reciprocal function and its dashed asymptotes. The graph passes through ${point}. Write the function as g(x) = a/(x − h) + k. Then find the y-intercept. ${FRACTION}`,
       [
         ["h", h],
         ["k", k],
         ["a", a],
+        ["y-intercept", k - a / h],
       ],
-      "Read the position of each dashed line. Then use the given point to find a.",
+      "Read the position of each dashed line. Then use the given point to find a. Substitute 0 for x to find the y-intercept.",
       hyperbola(
         a,
         h,
@@ -1386,38 +985,15 @@ const transformations = rotate(
     );
   },
   (i) => {
-    const flip = i % 2 === 0;
-    const s = 2 + (i % 5);
-    const [h, k] = pick(TWO, i, 71);
-    const a = flip ? -s : s;
-    const x = h + (i % 3 === 0 ? 1 : i % 3 === 1 ? -1 : s);
-    const good = reciprocal(a, h, k);
-    return q(
-      `Start with the graph of f(x) = 1/x. Stretch it vertically by a factor of ${s}. ${flip ? "Reflect it across the x-axis. " : ""}Then move it ${units(h)} ${h > 0 ? "right" : "left"} and ${units(k)} ${k > 0 ? "up" : "down"}. Write the new function g.`,
-      [
-        choice(
-          "Rule for g(x)",
-          good,
-          reciprocal(a, -h, k),
-          reciprocal(-a, h, k),
-          reciprocal(a, h, -k),
-        ),
-        ["Vertical asymptote: x =", h],
-        ["Horizontal asymptote: y =", k],
-        [`g(${num(x)})`, a / (x - h) + k],
-      ],
-      "A stretch and a reflection change a. A horizontal move changes h. A vertical move changes k.",
-    );
-  },
-  (i) => {
     const [h, k] = pick(TWO, i, 83);
-    const y = [5, -3, 2, 7, -6, 1, 4, -2, 9, -5, 3, 6][i];
+    const y = at([5, -3, 2, 7, -6, 1, 4, -2, 9, -5, 3, 6], i);
     const value = y === k ? y + 1 : y;
     const a = (value - k) * -h;
     return q(
-      `Let g(x) = a/(x − h) + k. The domain of g is all real numbers except ${num(h)}. The range is all real numbers except ${num(k)}. The y-intercept is ${num(value)}. Find a and the zero of g. ${FRACTION}`,
+      `Let g(x) = a/(x − h) + k. The domain of g is all real numbers except ${num(h)}. The range is all real numbers except ${num(k)}. The y-intercept is ${num(value)}. Write the function. Then find the zero of g. ${FRACTION}`,
       [
-        ["Horizontal asymptote: y =", k],
+        ["h", h],
+        ["k", k],
         ["a", a],
         ["Zero of g: x =", h - a / k],
       ],
@@ -1433,41 +1009,11 @@ const TRENDS = (k: number) => [
   "It decreases without bound",
   `It approaches ${num(k)}`,
 ];
-const RATES: [string, string, string, number, number, string, string][] = [
-  [
-    "The current in an iron is I = N/R amperes. R is the resistance in ohms.",
-    "R",
-    "I",
-    110,
-    5,
-    "R",
-    "I",
-  ],
-  [
-    "A trip of N miles takes t = N/v hours. v is the speed in miles per hour.",
-    "v",
-    "t",
-    240,
-    40,
-    "v",
-    "t",
-  ],
-  ["Each person pays p = N/n dollars. n is the number of people.", "n", "p", 180, 12, "n", "p"],
-  [
-    "A rectangle has an area of N cm². Its width is w = N/s cm. s is its length in cm.",
-    "s",
-    "w",
-    96,
-    8,
-    "s",
-    "w",
-  ],
-];
 
 const reciprocalTables = rotate(
   (i) => {
-    const n = [1, -6, 4, 12, -2, 6, -12, 8, -1, 3, -8, 2][i];
-    const h = [1, -2, 3, 0, 4, -1, 2, -3, 5, -4, -5, 6][i];
+    const n = at([1, -6, 4, 12, -2, 6, -12, 8, -1, 3, -8, 2], i);
+    const h = at([1, -2, 3, 7, 4, -1, 2, -3, 5, -4, -5], i);
     const xs = [h - 4, h - 1, h + 2, h + 3];
     const ys = xs.map((x) => n / (x - h));
     return q(
@@ -1478,28 +1024,11 @@ const reciprocalTables = rotate(
     );
   },
   (i) => {
-    const b = [2, 1, 3, 2, 4, 1, 5, 2, 3, 1, 2, 4][i];
-    const c = [-5, -3, 4, 7, -6, 5, 2, -9, -8, 6, 3, 10][i];
-    const n = [1, 6, -2, 3, 4, -10, 5, 2, -1, 9, -4, 8][i];
-    const k = [2, -3, 1, -2, 5, 4, -1, 3, -4, 2, -5, 1][i];
-    return q(
-      `Find the key features of the graph of g(x) = ${over(num(n), poly([b, c]))} ${signed(k)} ${Math.abs(k)}. ${FRACTION}`,
-      [
-        ["Vertical asymptote: x =", -c / b],
-        ["Horizontal asymptote: y =", k],
-        ["x-intercept", (-n / k - c) / b],
-        ["y-intercept", n / c + k],
-      ],
-      "Set the denominator equal to 0 for one asymptote. Set g(x) equal to 0 for the x-intercept. Use x = 0 for the y-intercept.",
-    );
-  },
-  (i) => {
-    const n = [1, -2, 3, -1, 4, -3, 2, -4, 5, -5, 6, -6][i];
+    const n = at([1, -2, 3, -1, 4, -3, 2, -4, 5, -5, 6, -6], i);
     const [h, k] = pick(TWO, i, 47);
     const kind = i % 3;
     const s = kind === 1 ? -1 : 1;
     const f = (x: number) => round(n / x + k, 4);
-    const side = s > 0 ? "right" : "left";
     const inputs = kind === 2 ? [10, 100] : [0.1 * s, 0.01 * s];
     const trends = TRENDS(k);
     return q(
@@ -1509,56 +1038,32 @@ const reciprocalTables = rotate(
         [
           kind === 2
             ? "What happens to f(x) when x increases without bound?"
-            : `What happens to f(x) when x approaches ${num(h)} from the ${side}?`,
+            : `What happens to f(x) when x approaches the vertical asymptote from the ${s > 0 ? "right" : "left"}?`,
           kind === 2 ? trends[2] : trends[n * s > 0 ? 0 : 1],
           trends,
         ],
-        ["Number that is not in the range of f", k],
+        ["Vertical asymptote: x =", h],
+        ["Horizontal asymptote: y =", k],
       ],
       "Subtract in the denominator first. Then compare the two outputs. Think about a third input that continues the pattern.",
     );
   },
   (i) => {
-    const [text, x, y, base, first] = at(RATES, i);
-    const N = base * (1 + Math.floor(i / 4));
-    const small = (i + Math.floor(i / 4)) % 2 === 0;
-    const target = [4, 5, 9, 3, 8, 5, 12, 6, 10, 3, 4, 9][i];
-    const trends = ["It increases without bound", "It approaches 0", `It approaches ${N}`];
-    return q(
-      `${text.replaceAll("N", String(N))} Use a table and a graph of the function for ${x} > 0. ${FRACTION}`,
-      [
-        [`${y} when ${x} = ${first}`, N / first],
-        [`${y} when ${x} = ${2 * first}`, N / (2 * first)],
-        [`${x} when ${y} = ${target}`, N / target],
-        [
-          small
-            ? `What happens to ${y} when ${x} approaches 0?`
-            : `What happens to ${y} when ${x} increases without bound?`,
-          trends[small ? 0 : 1],
-          trends,
-        ],
-      ],
-      "Divide the constant by each input. To find an input, write an equation with the given output. Then solve it.",
-    );
-  },
-  (i) => {
-    const b = [1, 2, 1, 3, 2, 1, 4, 1, 5, 2, 3, 1][i];
-    const c = [-4, 3, 5, -7, -1, 2, 9, -6, 8, -11, 4, 7][i];
-    const n = [-3, 5, 2, -1, 7, -8, 3, -5, 4, -6, 1, -10][i];
-    const v = ratio(-c, b);
+    const h = at([4, -3, -5, 7, 1, -2, 6, -8], i);
+    const n = at([-3, 5, 2, -1, 7, -8, 3, -5, 4, -6, 1, -10], i);
+    const v = num(h);
     const above = [`x > ${v}`, `x < ${v}`, "x > 0", "x < 0"];
-    const x = 1 + (i % 3) + (b + c === 0 ? 1 : 0);
-    const input = b * x + c === 0 ? x + 1 : x;
+    const [left, right] = [h - 1 - (i % 3), h + 2 + (i % 2)];
     return q(
-      `Analyze the graph of f(x) = ${over(num(n), poly([b, c]))}. ${FRACTION}`,
+      `Make a table with one input on each side of the vertical asymptote of f(x) = ${over(num(n), poly([1, -h]))}. Then describe the graph. ${FRACTION}`,
       [
-        ["Number that is not in the domain", -c / b],
-        ["Number that is not in the range", 0],
-        ["y-intercept", n / c],
-        [`f(${input})`, n / (b * input + c)],
+        [`f(${num(left)})`, n / (left - h)],
+        [`f(${num(right)})`, n / (right - h)],
+        ["Vertical asymptote: x =", h],
+        ["Horizontal asymptote: y =", 0],
         ["For which inputs are the outputs positive?", above[n > 0 ? 0 : 1], above],
       ],
-      "Find the input that makes the denominator 0. Then test one input on each side of it.",
+      "Find the input that makes the denominator 0. Then compare the signs of the outputs on its two sides.",
     );
   },
 );
@@ -1567,12 +1072,10 @@ const reciprocalTables = rotate(
 
 const rationalZeros = rotate(
   (i) => {
-    const [p, z, r] = pick(THREE, i, 487);
-    const zero = i % 5 === 4 ? 0 : z;
-    const k = 1 + (i % 3);
+    const [p, zero, r] = pick(THREE, i, 487, mixedZeros);
     const [low, high] = ends([p, r]);
     return q(
-      `Find the real zeros of f(x) = ${over(expanded(k, p, zero), expanded(1, p, r))}. Check each zero of the numerator in the original denominator.`,
+      `Find the real zeros of f(x) = ${over(expanded(1, p, zero), expanded(1, p, r))}. Check each zero of the numerator in the original denominator.`,
       [
         ["Least input that is not in the domain", low],
         ["Greatest input that is not in the domain", high],
@@ -1583,46 +1086,7 @@ const rationalZeros = rotate(
     );
   },
   (i) => {
-    const a = [3, 2, 5, 4, 3, 2, 5, 4, 3, 2, 5, 4, 3, 2, 5][i];
-    const b = [-2, 5, 3, -1, 7, -9, -8, 3, -4, 1, 6, -7, 1, -3, -2][i];
-    const z = [-1, 3, -4, 2, 5, -2, 1, -5, 4, -3, 6, -1, 2, 7, -6][i];
-    const [r, s] = pick(TWO, i, 31, (t) => !t.includes(z));
-    const [low, high] = ends([z, -b / a]);
-    return q(
-      `Find the real zeros of y = ${over(poly(times([a, b], [1, -z])), `${factor(r)}${factor(s)}`)}. ${FRACTION}`,
-      [
-        ["Smaller zero", low],
-        ["Greater zero", high],
-      ],
-      "Factor the numerator. Set each factor equal to 0. Then make sure that the denominator is not 0 at each result.",
-    );
-  },
-  (i) => {
-    const [p, r, z] = pick(THREE, i, 853);
-    const c = SQUARE_SUMS[i % 12];
-    const a = 2 + (i % 7);
-    // [rule, real zeros, inputs that are not in the domain]
-    const types: [string, number[], number[]][] = [
-      [over(poly([1, 0, c]), expanded(1, p, r)), [], [p, r]],
-      [over(expanded(1, p, p), expanded(1, p, r)), [], [p, r]],
-      [over(poly([1, 0, -a * a]), poly([1, 0, c])), [-a, a], []],
-      [over(expanded(1, z, z), expanded(1, p, r)), [z], [p, r]],
-      [over(poly([1, -a, 0]), poly([1, -a])), [0], [a]],
-    ];
-    const [text, zeros, excluded] = types[i % 5];
-    return q(
-      `Function f is f(x) = ${text}. Find all the real inputs that are not in the domain. Then find all the real zeros. Count each different number one time.`,
-      [
-        ["Number of excluded real inputs", excluded.length],
-        ...inOrder("excluded input", excluded),
-        ["Number of real zeros of f", zeros.length],
-        ...inOrder("zero of f", zeros),
-      ],
-      "Find the excluded inputs before you cancel. Then solve numerator = 0 and remove each solution that is excluded. A square of a real number is not negative.",
-    );
-  },
-  (i) => {
-    const [p, y, z, s] = pick(FOUR, i, 5701);
+    const [p, y, z, s] = pick(FOUR, i, 5701, mixedZeros);
     const [low, high] = ends([y, z]);
     return q(
       `Find the real zeros of f(x) = ${over(`${factor(p)}(${expanded(1, y, z)})`, expanded(1, p, s))}.`,
@@ -1638,153 +1102,28 @@ const rationalZeros = rotate(
 
 // ---------- 848: analyze rational functions ----------
 
-const analyzeRational = rotate(
-  (i) => {
-    const [a, b] = [
-      [1, -3],
-      [2, 5],
-      [3, -6],
-      [4, 1],
-      [-1, 4],
-      [5, -2],
-      [2, -7],
-      [-3, 6],
-      [1, 8],
-      [6, -5],
-      [-2, 9],
-      [3, 4],
-    ][i];
-    const [c, d] = [
-      [2, 7],
-      [1, -3],
-      [4, 5],
-      [3, -2],
-      [2, -5],
-      [1, 6],
-      [5, 3],
-      [4, -1],
-      [3, 7],
-      [2, 9],
-      [5, 4],
-      [1, -8],
-    ][i];
-    return q(
-      `Graph f(x) = ${over(poly([a, b]), poly([c, d]))}. Find the key features. ${FRACTION}`,
+const analyzeRational = (i: number) => {
+  const [p, z, r] = pick(THREE, i, 967, mixedZeros);
+  const [m, n] = lowest(at([2, 1, 5, 3, 4, 7], i), at([1, 3, 2, 4, 5], i));
+  const [top, bottom] = [`(${expanded(1, p, z)})`, `(${expanded(1, p, r)})`];
+  const rises = (r - z) * m * n > 0;
+  return q(
+    `Analyze f(x) = ${m === 1 ? top : `${m}${top}`}/${n === 1 ? bottom : `[${n}${bottom}]`} before you draw its graph. One common factor cancels. ${FRACTION}`,
+    [
+      ["x-coordinate of the hole", p],
+      ["Vertical asymptote: x =", r],
+      ["Horizontal asymptote: y =", m / n],
+      ["Zero of f: x =", z],
+      ["y-intercept", (m * z) / (n * r)],
       [
-        ["Zero of f: x =", -b / a],
-        ["y-intercept", b / d],
-        ["Vertical asymptote: x =", -d / c],
-        ["Horizontal asymptote: y =", a / c],
+        "What happens to f(x) when x approaches the vertical asymptote from the right?",
+        TRENDS(m)[rises ? 0 : 1],
+        TRENDS(m).slice(0, 2),
       ],
-      "The numerator gives the zero. The denominator gives the vertical asymptote. Compare the degrees and the leading coefficients for the horizontal asymptote.",
-    );
-  },
-  (i) => {
-    const same = i % 2 === 0;
-    // Equal degrees use x² − p². Then −p must not be a zero of the denominator.
-    const [p, r, t] = pick(THREE, i, 1423, (roots) => !same || !roots.includes(-roots[0]));
-    const [m, n] = [2 + (i % 4), 1 + ((i * 2) % 3) * 2];
-    const [low, high] = ends([r, t]);
-    const bottom = fromRoots(same ? n : 1, r, t);
-    const top = same ? fromRoots(m, p, -p) : fromRoots(m, p);
-    return q(
-      `Analyze f(x) = ${over(poly(top), poly(bottom))} before you draw its graph. ${FRACTION}`,
-      [
-        ...inOrder("zero of f", same ? [-p, p] : [p]),
-        ["Left vertical asymptote: x =", low],
-        ["Right vertical asymptote: x =", high],
-        ["Horizontal asymptote: y =", same ? m / n : 0],
-        ["y-intercept", top[top.length - 1] / bottom[2]],
-      ],
-      "Factor the denominator. Check that no factor cancels. Then compare the degree of the numerator with the degree of the denominator.",
-    );
-  },
-  (i) => {
-    const kind = i % 3;
-    const r = [2, -3, 4, -1, 5, -4, 1, -2, 6, -5, 3, -6][i];
-    const [m, n] = [1 + (i % 4), 2 + ((i * 3) % 4)];
-    const topDegree = [2 + (i % 2), 1, 0][kind];
-    const top = topDegree === 0 ? String(m) : sum([m, `x${power(topDegree)}`]);
-    const h = kind === 1 ? `y = ${ratio(m, n)}` : `y = ${ratio(n, m === n ? m + 1 : m)}`;
-    const options = ["y = 0", h, "There is no horizontal asymptote"];
-    const f = (x: number) => (m * x ** topDegree) / (n * (x - r));
-    return q(
-      `Analyze f(x) = ${over(top, poly([n, -n * r]))}. Then find one table point on each side of the vertical asymptote. ${FRACTION}`,
-      [
-        ["Vertical asymptote: x =", r],
-        ["Horizontal asymptote", [options[2], options[1], options[0]][kind], options],
-        [`f(${num(r - 1)})`, f(r - 1)],
-        [`f(${num(r + 1)})`, f(r + 1)],
-      ],
-      "Compare the degree of the numerator with the degree of the denominator. For the table, substitute the input in both parts of the fraction.",
-    );
-  },
-  (i) => {
-    const kind = i % 3;
-    const step = Math.floor(i / 3);
-    if (kind === 0) {
-      const A = [200, 300, 500, 150][step];
-      const age = [12, 8, 3, 4][step];
-      return q(
-        `A rule for the dose of a medicine is y = ${A}x/(x + 12). x is the age of a child in years. y is the dose in milligrams. Analyze the graph of the full rational function. Then use it.`,
-        [
-          ["Vertical asymptote: x =", -12],
-          ["Horizontal asymptote: y =", A],
-          [`Dose for a child of age ${age}, in milligrams`, (A * age) / (age + 12)],
-          ["Zero of the function: x =", 0],
-        ],
-        "Compare the leading coefficients of the numerator and the denominator. Then substitute the age for x.",
-      );
-    }
-    if (kind === 1) {
-      const F = [600, 450, 840, 1200][step];
-      const c = [7, 12, 5, 9][step];
-      const n = [50, 30, 60, 80][step];
-      return q(
-        `A company makes x shirts. The average cost in dollars for each shirt is A(x) = (${c}x + ${F})/x. Analyze the graph for x > 0.`,
-        [
-          ["Vertical asymptote: x =", 0],
-          ["Horizontal asymptote: y =", c],
-          [`Average cost in dollars for ${n} shirts`, (c * n + F) / n],
-          [`Average cost in dollars for ${10 * n} shirts`, (10 * c * n + F) / (10 * n)],
-        ],
-        "The numerator and the denominator have the same degree. Use their leading coefficients to find the behavior for very large x.",
-      );
-    }
-    const [w, s, a] = [
-      [20, 3, 2],
-      [30, 6, 4],
-      [15, 5, 3],
-      [40, 10, 8],
-    ][step];
-    const t = 5;
-    return q(
-      `A tank contains ${w} liters of water and ${s} grams of salt. Each minute, 1 liter of water with ${a} grams of salt goes in. After t minutes, the concentration is C(t) = (${a}t + ${s})/(t + ${w}) grams per liter. Analyze the full rational function. ${FRACTION}`,
-      [
-        ["Vertical asymptote: t =", -w],
-        ["Horizontal asymptote: C =", a],
-        ["C-intercept (concentration at t = 0)", s / w],
-        [`Concentration at t = ${t}, in grams per liter`, (a * t + s) / (t + w)],
-      ],
-      "Find the input that makes the denominator 0. Then compare the leading coefficients.",
-    );
-  },
-  (i) => {
-    const [p, z, r] = pick(THREE, i, 967);
-    const [m, n] = [1 + ((i * 2) % 5), 1 + ((i * 3 + 1) % 4)];
-    return q(
-      `Analyze f(x) = ${over(expanded(m, p, z), expanded(n, p, r))}. One common factor cancels. ${FRACTION}`,
-      [
-        ["x-coordinate of the hole", p],
-        ["Vertical asymptote: x =", r],
-        ["Horizontal asymptote: y =", m / n],
-        ["Zero of f: x =", z],
-        ["y-intercept", (m * z) / (n * r)],
-      ],
-      "Factor both polynomials. The factor that cancels gives the hole. The factor that remains in the denominator gives the vertical asymptote.",
-    );
-  },
-);
+    ],
+    "Factor both polynomials. The factor that cancels gives the hole. The factor that remains in the denominator gives the vertical asymptote. The two leading coefficients give the horizontal asymptote.",
+  );
+};
 
 // ---------- 849: vertical asymptotes ----------
 
@@ -1792,11 +1131,10 @@ const PLACES = ["Hole", "Vertical asymptote", "Zero", "None of these"];
 
 const verticalAsymptotes = rotate(
   (i) => {
-    const [p, z, r] = pick(THREE, i, 773);
+    const [p, z, r] = pick(THREE, i, 773, mixedZeros);
     const kind = i % 3;
-    const k = 1 + (i % 4);
     return q(
-      `Factor and cancel to analyze g(x) = ${over(expanded(k, p, z), expanded(1, p, r))}.`,
+      `Factor and cancel to analyze g(x) = ${over(expanded(1, p, z), expanded(1, p, r))}.`,
       [
         ["Vertical asymptote: x =", r],
         ["Excluded input that does not give a vertical asymptote", p],
@@ -1806,12 +1144,12 @@ const verticalAsymptotes = rotate(
     );
   },
   (i) => {
-    const [p, r, z] = pick(THREE, i, 541);
+    const [p, r, z] = pick(THREE, i, 541, mixedZeros);
     const kind = i % 3;
     const [text, inputs, lines] = [
       [over(expanded(1, p, r), `${factor(p)}²`), 1, [p]],
       [over(`${factor(p)}²`, expanded(1, p, r)), 2, [r]],
-      [over(`${factor(p)}${factor(z)}`, `${factor(p)}²${factor(r)}`), 2, [p, r]],
+      [over(expanded(1, p, z), `${factor(p)}²${factor(r)}`), 2, [p, r]],
     ][kind] as [string, number, number[]];
     return q(
       `Find the vertical asymptotes of p(x) = ${text}. Compare the number of equal factors in the numerator and in the denominator.`,
@@ -1824,44 +1162,17 @@ const verticalAsymptotes = rotate(
     );
   },
   (i) => {
-    const [p, r, z] = pick(THREE, i, 443);
-    const withZero = i % 2 === 0;
-    const third = withZero ? 0 : [8, -8, 9, -9][i % 4];
+    const [p, r, z] = pick(THREE, i, 443, mixedZeros);
+    const third = [8, -8, 9, -9][i % 4];
     const [low, high] = ends([r, third]);
-    const bottom = withZero ? expanded(1, 0, p, r) : `${factor(third)}(${expanded(1, p, r)})`;
     return q(
-      `Find the vertical asymptotes of f(x) = ${over(expanded(2 + (i % 3), p, z), bottom)}.`,
+      `Find the vertical asymptotes of f(x) = ${over(expanded(1, p, z), `${factor(third)}(${expanded(1, p, r)})`)}.`,
       [
         ["Left vertical asymptote: x =", low],
         ["Right vertical asymptote: x =", high],
         ["Excluded input that does not give a vertical asymptote", p],
       ],
-      "Factor the denominator completely. Take out the greatest common factor first if there is one. Then cancel.",
-    );
-  },
-  (i) => {
-    const c = SQUARE_SUMS[i % 12];
-    const r = [3, -2, 5, -4, 1, 6, -7, 2, -1, 4, -5, 7, -3, 8, -6][i];
-    const a = 2 + (i % 5);
-    const pool: [string, number[]][] = [
-      [over("1", poly([1, 0, c, 0])), [0]],
-      [over(poly([1, -r]), poly(times([1, -r], [1, 0, c]))), []],
-      [over(poly([1, r + 9]), poly(times([1, -r], [1, 0, c]))), [r]],
-      [over(poly([1, 0, c]), poly([1, 0, -a * a])), [-a, a]],
-    ];
-    const f = pool[[0, 2, 3][i % 3]];
-    const g = pool[[1, 3, 0, 2][i % 4]];
-    const same = f[0] === g[0];
-    const other = same ? pool[1] : g;
-    return q(
-      `Function f is f(x) = ${f[0]}. Function g is g(x) = ${other[0]}. Find the real vertical asymptotes of each graph. Then give all their x-values.`,
-      [
-        ["Number of vertical asymptotes of f", f[1].length],
-        ...inOrder("x-value of an asymptote of f", f[1]),
-        ["Number of vertical asymptotes of g", other[1].length],
-        ...inOrder("x-value of an asymptote of g", other[1]),
-      ],
-      "Factor each denominator. A factor such as x² + 9 has no real zero. Cancel each factor that is also in the numerator.",
+      "Factor the numerator and the denominator completely. Then cancel the common factor.",
     );
   },
 );
@@ -1870,72 +1181,54 @@ const verticalAsymptotes = rotate(
 
 const holes = rotate(
   (i) => {
-    const [p, r, z] = pick(THREE, i, 619);
-    const k = 1 + (i % 3);
+    const [p, r, z] = pick(THREE, i, 619, mixedZeros);
     const [low, high] = ends([p, r]);
-    const split = i % 2 === 0;
     return q(
-      `Find both holes in the graph of f(x) = ${over(`${k > 1 ? k : ""}${split ? factor(p) : factor(r)}(${expanded(1, split ? r : p, z)})`, expanded(1, p, r))}. Write the reduced function as y = mx + b, with two restrictions on x.`,
+      `Find both holes in the graph of f(x) = ${over(`${factor(p)}(${expanded(1, r, z)})`, expanded(1, p, r))}. Write the reduced function as y = x + b, with two restrictions on x.`,
       [
-        ["b in the reduced function", -k * z],
+        ["b in the reduced function", -z],
         ["Left hole: x-coordinate", low],
-        ["Left hole: y-coordinate", k * (low - z)],
+        ["Left hole: y-coordinate", low - z],
         ["Right hole: x-coordinate", high],
-        ["Right hole: y-coordinate", k * (high - z)],
+        ["Right hole: y-coordinate", high - z],
       ],
       "Factor both parts of the fraction. Each factor that cancels gives a hole. Substitute each excluded input in the reduced function.",
     );
   },
   (i) => {
-    const p = [-2, 3, 4, -5, 1, -1, 6, -3, 2, 5, -4, 7, -6, 8, -7][i];
-    const a = [1, 2, 3, 2, 5, 4, 1, 3, 5, 2, 3, 1, 2, 1, 4][i];
-    const b = [-2, 1, -5, 7, 3, -3, 6, 4, -8, -9, 2, 5, 3, -1, 9][i];
-    const c = 1 + (i % 3);
+    const [p, z] = pick(TWO, i, 31, mixedZeros);
     return q(
-      `Graph f(x) = ${over(poly(times([a, b], [1, -p]).map((v) => v * c)), poly([c, -c * p]))}. The graph is a line with one hole. Find the line y = mx + b and the hole.`,
+      `Graph f(x) = ${over(expanded(1, p, z), poly([1, -p]))}. The graph is a line with one hole. Find the line y = x + b and the hole.`,
       [
-        ["Slope m", a],
-        ["y-intercept b of the line", b],
+        ["y-intercept b of the line", -z],
         ["Hole: x-coordinate", p],
-        ["Hole: y-coordinate", a * p + b],
+        ["Hole: y-coordinate", p - z],
       ],
       "Factor the numerator and cancel the common factor. The original denominator still excludes one input. The line passes through the position of the hole.",
     );
   },
   (i) => {
-    const [p, z, r] = pick(THREE, i, 839);
-    const k = 1 + (i % 4);
+    const [p, z, r] = pick(THREE, i, 839, mixedZeros);
     return q(
-      `Find the hole in the graph of f(x) = ${over(expanded(k, p, z), expanded(1, p, r))}. First write the reduced function as ${k > 1 ? k : ""}(x + A)/(x + B). ${FRACTION}`,
+      `Find the hole in the graph of f(x) = ${over(expanded(1, p, z), expanded(1, p, r))}. First write the reduced function as (x + A)/(x + B). ${FRACTION}`,
       [
         ["A", -z],
         ["B", -r],
         ["Hole: x-coordinate", p],
-        ["Hole: y-coordinate", (k * (p - z)) / (p - r)],
+        ["Hole: y-coordinate", (p - z) / (p - r)],
       ],
       "Cancel the common factor. Use the zero of that factor as the x-coordinate. Then evaluate the reduced function, not the original function.",
     );
   },
   (i) => {
-    const [p, r, z] = pick(THREE, i, 709);
-    const k = 2 + (i % 5);
-    const kind = i % 3;
-    const [text, x, y, second] = [
-      [over(poly([k, -k * p]), expanded(1, p, r)), p, k / (p - r), r],
-      [over(`${factor(p)}²`, expanded(1, p, r)), p, 0, r],
-      [
-        over(expanded(1, p, z), poly(times([1, -p], [1, 0, k]))),
-        p,
-        (p - z) / (p * p + k),
-        undefined,
-      ],
-    ][kind] as [string, number, number, number | undefined];
+    const [p, r] = pick(THREE, i, 709, mixedZeros);
+    const square = i % 2 === 1;
     return q(
-      `Find the hole in the graph of f(x) = ${text}. Then find how many different real inputs the original denominator excludes. ${FRACTION}`,
+      `Find the hole in the graph of f(x) = ${over(square ? `${factor(p)}²` : poly([1, -p]), expanded(1, p, r))}. Then find the excluded input that does not give a hole. ${FRACTION}`,
       [
-        ["Hole: x-coordinate", x],
-        ["Hole: y-coordinate", y],
-        ["Number of excluded real inputs", second === undefined ? 1 : 2],
+        ["Hole: x-coordinate", p],
+        ["Hole: y-coordinate", square ? 0 : 1 / (p - r)],
+        ["Excluded input that does not give a hole", r],
       ],
       "Find the factor that cancels completely from the denominator. Substitute its zero in the reduced function.",
     );
@@ -2169,11 +1462,15 @@ export const b12: SkillQuestions[] = [
   skill("verify-that-two-relations-are-inverses-by-using-compositions", verifyInverses),
   skill("add-subtract-and-multiply-radicals", radicalOperations),
   skill("divide-and-simplify-radical-expressions-by-rationalizing-the", rationalize),
+  skill("rationalize-a-root-in-the-denominator", rationalizeRoot),
   skill("find-excluded-inputs-from-original-denominators", excludedInputs),
+  skill("find-the-excluded-value-of-a-linear-denominator", linearExcluded),
   skill("simplify-complex-fractions", complexFractions),
   skill("simplify-rational-expressions", simplify),
   skill("simplify-rational-expressions-by-multiplying-and-dividing", multiplyDivide),
+  skill("multiply-and-divide-fractions-with-monomials", multiplyDivideMonomials),
   skill("simplify-rational-expressions-by-adding-and-subtracting", addSubtract),
+  skill("add-and-subtract-fractions-with-monomial-denominators", addMonomials),
   skill("graph-and-write-reciprocal-functions-by-using-transformation", transformations),
   skill("graph-reciprocal-functions-by-making-tables-of-values", reciprocalTables),
   skill("find-rational-function-zeros-with-domain-restrictions", rationalZeros),

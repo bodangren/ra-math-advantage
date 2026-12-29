@@ -3,7 +3,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.11.1.classify-polynomials-by-degree-number-of-terms-and-write-in",
+        "skill": "",
         "question": "Write 6x − 2x⁴ + 9 + x² in standard form. Enter only the leading coefficient.",
         "answer": -2,
         "wrong": [
@@ -49,7 +49,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.11.2.add-and-subtract-polynomials-by-combining-like-terms",
+        "skill": "math.us-hs.skill.subtract-polynomials",
         "question": "A shop sells x bags. Its income is 9x² + 4x dollars. Its cost is 5x² − 3x + 20 dollars. Profit is income minus cost. Write the profit as a polynomial in standard form.",
         "answer": {
           "polynomial": "4x^2+7x-20"
@@ -150,7 +150,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.11.3.multiply-polynomials-using-the-distributive-property-and-foi",
+        "skill": "math.us-hs.skill.multiply-polynomials-with-three-or-more-terms-or-factors",
         "question": "Expand (x + 4)(x² − 3x + 2).",
         "answer": {
           "polynomial": "x^3+x^2-10x+8"
@@ -284,7 +284,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.11.5.factor-by-reversing-distribution",
+        "skill": "",
         "question": "Find the greatest common factor of the terms in 18a³b² − 12a²b⁴. Use a positive factor.",
         "answer": {
           "polynomial": "6a^2b^2"
@@ -373,7 +373,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.11.6.factor-quadratic-trinomials-by-grouping",
+        "skill": "",
         "question": "You want to factor 2x² + 11x + 12 by grouping. You must split 11x into two x terms. Find the two coefficients. Separate the numbers with a comma.",
         "answer": "3, 8",
         "answerFormat": "numberSet",

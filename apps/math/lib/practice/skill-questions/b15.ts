@@ -39,7 +39,7 @@ const oneOf = (label: string, correct: string, all: readonly string[]): Field =>
   choice(label, correct, ...all.filter((c) => c !== correct));
 const FRACTION = "Give exact values. You can enter a fraction such as −3/4.";
 
-// ---------- 18: number of solutions and geometry ----------
+// ---------- 18: number of solutions ----------
 
 const COUNTS = [
   "No solution",
@@ -114,52 +114,69 @@ const areas = spread(
     },
   ),
 );
-const geometry = (i: number): [string, Field] =>
-  [
-    (j: number): [string, Field] => {
-      const [k, d] = at(supplements, j);
-      const compare = d === 0 ? "" : `${Math.abs(d)}° ${d > 0 ? "more" : "less"} than `;
-      return [
-        `The supplement of an angle is ${compare}${k === 2 ? "twice" : `${k} times`} its complement.`,
-        ["Measure of the angle (degrees)", (90 * k + d - 180) / (k - 1)],
-      ];
-    },
-    (j: number): [string, Field] => {
-      const { one, other, p, r, s, x } = at(perimeters, j);
-      return [
-        `The sides of ${one[0]} are (${lin(p, "x", r)}) cm long. The sides of ${other[0]} are (${lin(1, "x", s)}) cm long. The two perimeters are equal.`,
-        ["Value of x in the geometry problem", x],
-      ];
-    },
-    (j: number): [string, Field] => {
-      const { a, b, c, d, angle } = at(equalAngles, j);
-      return [
-        `Two angles of a triangle have equal measures. The measures are (${lin(a, "x", b)})° and (${lin(c, "x", d)})°.`,
-        ["Measure of one of the two equal angles (degrees)", angle],
-      ];
-    },
-    (j: number): [string, Field] => {
-      const { w, a, h, b, x } = at(areas, j);
-      return [
-        `A rectangle has a width of ${w} cm and a length of (x + ${a}) cm. A triangle has a height of ${h} cm and a base of (x + ${b}) cm. The two areas are equal.`,
-        ["Value of x in the geometry problem", x],
-      ];
-    },
-  ][i % 4](Math.floor(i / 4));
 const solutionCounts = (seed: number) => {
   const first = seed % 3;
   const second = (seed + Math.floor(seed / 3)) % 3;
-  const [text, field] = geometry(seed);
   return q(
-    `Find the number of solutions of each equation. Equation A: ${equation(first, seed, at(VARIABLES, seed))}. Equation B: ${equation(second, seed + 31, at(VARIABLES, seed + 2))}. Then write and solve an equation for this geometry problem. ${text}`,
+    `Find the number of solutions of each equation. Equation A: ${equation(first, seed, at(VARIABLES, seed))}. Equation B: ${equation(second, seed + 31, at(VARIABLES, seed + 2))}.`,
     [
       oneOf("Solutions of equation A", COUNTS[first], COUNTS),
       oneOf("Solutions of equation B", COUNTS[second], COUNTS),
-      field,
     ],
-    "Simplify each side of an equation. If the variable terms cancel, decide if the statement that is left is true or false. For an angle of x°, the complement is (90 − x)° and the supplement is (180 − x)°.",
+    "Simplify each side of an equation. If the variable terms cancel, decide if the statement that is left is true or false.",
   );
 };
+
+// ---------- Geometry problems with the variable on both sides ----------
+
+const geometryEquations = rotate(
+  (i) => {
+    const [k, d] = at(supplements, i);
+    const compare = d === 0 ? "" : `${Math.abs(d)}° ${d > 0 ? "more" : "less"} than `;
+    const x = (90 * k + d - 180) / (k - 1);
+    return q(
+      `The sum of an angle and its complement is 90°. The sum of an angle and its supplement is 180°. The supplement of an angle is ${compare}${k === 2 ? "twice" : `${k} times`} its complement. Write and solve an equation.`,
+      [
+        ["Measure of the angle (degrees)", x],
+        ["Measure of its supplement (degrees)", 180 - x],
+      ],
+      "For an angle of x°, the complement is (90 − x)° and the supplement is (180 − x)°. Write the sentence as an equation with x on both sides.",
+    );
+  },
+  (i) => {
+    const { one, other, p, r, s, x } = at(perimeters, i);
+    return q(
+      `The sides of ${one[0]} are (${lin(p, "x", r)}) cm long. The sides of ${other[0]} are (${lin(1, "x", s)}) cm long. The two perimeters are equal. Write and solve an equation.`,
+      [
+        ["Value of x", x],
+        ["Perimeter of each figure (cm)", other[1] * (x + s)],
+      ],
+      "Multiply the side length by the number of sides for each figure. Set the two perimeters equal.",
+    );
+  },
+  (i) => {
+    const { a, b, c, d, angle } = at(equalAngles, i);
+    return q(
+      `Two angles of a triangle have equal measures. The measures are (${lin(a, "x", b)})° and (${lin(c, "x", d)})°. Write and solve an equation.`,
+      [
+        ["Value of x", (d - b) / (a - c)],
+        ["Measure of one of the two equal angles (degrees)", angle],
+      ],
+      "Set the two expressions equal and solve for x. Then put x in one of the expressions.",
+    );
+  },
+  (i) => {
+    const { w, a, h, b, x } = at(areas, i);
+    return q(
+      `A rectangle has a width of ${w} cm and a length of (x + ${a}) cm. A triangle has a height of ${h} cm and a base of (x + ${b}) cm. The area of a triangle is one half of the base times the height. The two areas are equal. Write and solve an equation.`,
+      [
+        ["Value of x", x],
+        ["Area of each figure (square cm)", w * (x + a)],
+      ],
+      "Write an expression with x for each area. Set the two expressions equal. Then use the Distributive Property.",
+    );
+  },
+);
 
 // ---------- 44: intercepts in context ----------
 
@@ -626,15 +643,15 @@ const story = (
 const modelText = (m: number, b: number, i: number) =>
   i % 2 ? `y = ${back(b, m, "x")}` : `y = ${lin(m, "x", b)}`;
 const givenModels = spread(
-  [0, 1, 2].flatMap((k) => [
+  [0, 1, 2, 3, 4, 5].flatMap((k) => [
     story(
       "The model gives the weight of a young pig, in pounds, at an age of x months (x ≥ 0).",
       "weight",
       "pounds",
       "month",
       "at birth",
-      [5, 7.5, 6][k],
-      [3, 2, 2.5][k],
+      [5, 7.5, 6, 4, 8, 5.5][k],
+      [3, 2, 2.5, 1.5, 4, 3.5][k],
     ),
     story(
       "The model gives the height of a candle, in centimeters, x hours after a person lights it (x ≥ 0).",
@@ -642,8 +659,8 @@ const givenModels = spread(
       "centimeters",
       "hour",
       "when the person lights the candle",
-      [-2.5, -1.5, -3][k],
-      [30, 21, 27][k],
+      [-2.5, -1.5, -3, -2, -1.25, -4][k],
+      [30, 21, 27, 24, 18, 32][k],
     ),
     story(
       "The model gives the cost of a taxi ride, in dollars, for x kilometers (x ≥ 0).",
@@ -651,8 +668,8 @@ const givenModels = spread(
       "dollars",
       "kilometer",
       "before the taxi moves",
-      [1.75, 2.5, 3][k],
-      [4, 6, 5.5][k],
+      [1.75, 2.5, 3, 2, 1.5, 2.25][k],
+      [4, 6, 5.5, 3, 7, 5][k],
     ),
     story(
       "The model gives the water in a tank, in liters, x minutes after a valve opens (x ≥ 0).",
@@ -660,8 +677,8 @@ const givenModels = spread(
       "liters",
       "minute",
       "when the valve opens",
-      [-7, -12, -4.5][k],
-      [140, 300, 90][k],
+      [-7, -12, -4.5, -9, -6, -15][k],
+      [140, 300, 90, 180, 120, 250][k],
     ),
     story(
       "The model gives the temperature in °C, x hours after 6 p.m. (x ≥ 0).",
@@ -669,89 +686,22 @@ const givenModels = spread(
       "degrees",
       "hour",
       "at 6 p.m.",
-      [-2, -1.5, -3][k],
-      [9, 4, -4][k],
+      [-2, -1.5, -3, -2.5, -1.2, -4][k],
+      [9, 4, -4, 6, -3, 11][k],
     ),
   ]),
 );
-/** Text with the given fact, x and y of the fact, m, b, meaning of b, three other meanings. */
-type Fact = [string, number, number, string, string[]];
-const facts = spread(
-  [0, 1, 2].flatMap((k): Fact[] => {
-    const grow = [15, 24, 18][k];
-    const pay = [45, 60, 38][k];
-    const melt = [-0.75, -1.25, -0.5][k];
-    const climb = [8, 12, 9][k];
-    const debt = [35, 50, 20][k];
-    return [
-      [
-        `A pump adds ${grow} liters of water to a pool each minute. After ${[8, 5, 10][k]} minutes, the pool has ${grow * [8, 5, 10][k] + [80, 200, 145][k]} liters. Let y be the water in the pool, in liters, after x minutes.`,
-        grow,
-        [80, 200, 145][k],
-        "The water in the pool when the pump starts",
-        [
-          "The water that the pump adds each minute",
-          "The minutes until the pool is full",
-          "The water that the pump adds in total",
-        ],
-      ],
-      [
-        `A plumber charges ${money(pay)} for each hour and one fixed fee for the visit. A visit of ${[3, 2, 4][k]} hours costs ${money(pay * [3, 2, 4][k] + [40, 55, 72][k])}. Let y be the cost in dollars for x hours.`,
-        pay,
-        [40, 55, 72][k],
-        "The fixed fee for the visit",
-        [
-          "The cost of each hour of work",
-          "The cost of a visit of one hour",
-          "The hours that the plumber works",
-        ],
-      ],
-      [
-        `Snow melts at a constant rate of ${-melt} centimeters each hour. At ${[8, 4, 6][k]} a.m., the snow is ${[14, 11, 9][k] + melt * [8, 4, 6][k]} centimeters deep. Let y be the depth in centimeters, x hours after midnight.`,
-        melt,
-        [14, 11, 9][k],
-        "The depth of the snow at midnight",
-        [
-          "The change in depth each hour",
-          "The number of hours until the snow is gone",
-          "The depth of the snow at 1 a.m.",
-        ],
-      ],
-      [
-        `A submarine rises ${climb} meters each minute. After ${[4, 3, 5][k]} minutes, its position is −${[90, 100, 73][k] - climb * [4, 3, 5][k]} meters. Sea level is 0. Let y be the position in meters after x minutes.`,
-        climb,
-        -[90, 100, 73][k],
-        "The position when the submarine starts to rise",
-        [
-          "The change in position each minute",
-          "The number of minutes until it is at the surface",
-          "The position after one minute",
-        ],
-      ],
-      [
-        `A student pays back ${money(debt)} of a debt each week. After ${[6, 3, 7][k]} weeks, the balance is −${money([330, 420, 215][k] - debt * [6, 3, 7][k])}. A debt is a negative balance. Let y be the balance in dollars after x weeks.`,
-        debt,
-        -[330, 420, 215][k],
-        "The balance before the first payment",
-        [
-          "The payment each week",
-          "The number of weeks until the debt is paid",
-          "The total of all the payments",
-        ],
-      ],
-    ];
-  }),
-);
+
 const outsideModels = spread(
-  [0, 1, 2].flatMap((k) => [
+  [0, 1, 2, 3, 4, 5].flatMap((k) => [
     story(
       "The model estimates the price of a house, in thousands of dollars. The floor area x is from 80 to 200 square meters.",
       "price",
       "thousand dollars",
       "square meter",
       "for the smallest house",
-      [1.5, 2, 1.25][k],
-      [40, 35, 60][k],
+      [1.5, 2, 1.25, 1.75, 2.25, 1.4][k],
+      [40, 35, 60, 50, 25, 45][k],
     ),
     story(
       "The model estimates the height of an adult, in centimeters. The foot length x is from 22 to 30 centimeters.",
@@ -759,8 +709,8 @@ const outsideModels = spread(
       "centimeters",
       "centimeter of foot length",
       "for the shortest adult",
-      [4, 5, 3.5][k],
-      [70, 45, 82][k],
+      [4, 5, 3.5, 4.5, 3.8, 4.2][k],
+      [70, 45, 82, 58, 74, 64][k],
     ),
     story(
       "The model estimates the mass of an adult dog, in kilograms. The height x of the dog is from 30 to 70 centimeters.",
@@ -768,8 +718,8 @@ const outsideModels = spread(
       "kilograms",
       "centimeter of height",
       "for the smallest dog",
-      [0.8, 0.75, 1.2][k],
-      [-14, -11, -26][k],
+      [0.8, 0.75, 1.2, 0.9, 1.1, 0.85][k],
+      [-14, -11, -26, -17, -20, -15][k],
     ),
     story(
       "The model estimates the time to fall asleep, in minutes. The age x of the adult is from 20 to 80 years.",
@@ -777,8 +727,8 @@ const outsideModels = spread(
       "minutes",
       "year of age",
       "for the youngest adult",
-      [0.2, 0.25, 0.3][k],
-      [8, 6, 5][k],
+      [0.2, 0.25, 0.3, 0.15, 0.1, 0.35][k],
+      [8, 6, 5, 9, 10, 4][k],
     ),
     story(
       "The model estimates the fuel that a loaded truck uses for a trip, in liters. The mass x of the truck is from 8 to 30 tons.",
@@ -786,19 +736,13 @@ const outsideModels = spread(
       "liters",
       "ton",
       "for the lightest truck",
-      [2.5, 3, 1.5][k],
-      [12, 9, 20][k],
+      [2.5, 3, 1.5, 2, 3.5, 1.8][k],
+      [12, 9, 20, 15, 7, 18][k],
     ),
   ]),
 );
 const NO_ZERO = "No meaning, because x = 0 is not possible in this situation";
-const twoStories: [string, string, string, string, string][] = [
-  ["the water in tank", "in liters, after x minutes", "liters", "Tank", "minute"],
-  ["the money in account", "in dollars, after x weeks", "dollars", "Account", "week"],
-  ["the height of plant", "in centimeters, after x weeks", "centimeters", "Plant", "week"],
-  ["the cost of plan", "in dollars, for x months", "dollars", "Plan", "month"],
-  ["the number of members in club", "after x months", "members", "Club", "month"],
-];
+
 const slopeInContext = rotate(
   (i) => {
     const s = at(givenModels, i);
@@ -824,18 +768,6 @@ const slopeInContext = rotate(
     );
   },
   (i) => {
-    const [text, m, b, meaning, others] = at(facts, i);
-    return q(
-      `${text} The model is y = mx + b. Find the slope m and the y-intercept b. Then interpret b.`,
-      [
-        ["Slope m", m],
-        ["y-intercept b", b],
-        choice("Meaning of b in this situation", meaning, ...others),
-      ],
-      "The rate of change is the slope. Check its sign. Put m and the known pair of values in y = mx + b. Then find b.",
-    );
-  },
-  (i) => {
     const s = at(outsideModels, i);
     const step = [10, 6, 8, 4, 2][i % 5];
     return q(
@@ -852,43 +784,6 @@ const slopeInContext = rotate(
         [`Change in the ${s.quantity} if x increases by ${step} (${s.unit})`, s.m * step],
       ],
       "The slope tells you how y changes when x increases by 1. The y-intercept is the value of y when x = 0. Check if x can be 0.",
-    );
-  },
-  (i) => {
-    const [what, when, unit, name, per] = at(twoStories, i);
-    const [m1, b1, m2, b2] = [
-      [12, 85, 18, 40],
-      [25, 60, 15, 130],
-      [3, 14, 5, 20],
-      [30, 75, 22, 75],
-      [9, 48, 14, 31],
-      [16, 90, 11, 145],
-      [40, 35, 55, 110],
-      [6, 25, 4, 9],
-      [28, 50, 35, 20],
-      [13, 64, 8, 64],
-      [21, 32, 17, 51],
-      [7, 18, 10, 26],
-      [45, 20, 38, 95],
-      [32, 100, 26, 70],
-      [19, 55, 24, 38],
-    ][i % 15];
-    const names = [`${name} A`, `${name} B`, "They are equal"];
-    const known = [4, 6, 3, 5, 10, 8, 7][i % 7];
-    return q(
-      `Two linear models give ${what} A and ${what} B, ${when} (x ≥ 0). ${name} A: ${modelText(m1, b1, i)}. ${name} B: y increases by ${amount(m2, unit)} each ${per}, and y is ${amount(m2 * known + b2, unit)} when x = ${known}. Find the y-intercept of the model for ${name} B. Then compare the slopes and the y-intercepts.`,
-      [
-        [`y-intercept of the model for ${name} B`, b2],
-        oneOf(
-          "Which one has the larger value at x = 0?",
-          names[b1 > b2 ? 0 : b1 < b2 ? 1 : 2],
-          names,
-        ),
-        [`Difference between the two values at x = 0 (${unit})`, Math.abs(b1 - b2)],
-        oneOf("Which one increases faster?", names[m1 > m2 ? 0 : 1], names),
-        [`Difference between the increases when x increases by 1 (${unit})`, Math.abs(m1 - m2)],
-      ],
-      "The rate of change is the slope. For B, put the slope and the known pair of values in y = mx + b. Then find b. Compare the two values of b and the two slopes.",
     );
   },
 );
@@ -1293,28 +1188,7 @@ const pointSlope = (x: number, y: number, rise: number, run: number) => {
   const inside = lin(1, "x", -x);
   return `${lin(1, "y", -y)} = ${rise < 0 ? "−" : ""}${size}${size || rise < 0 ? `(${inside})` : inside}`;
 };
-/** The part of a line in the window from −8 to 8 on both axes. */
-const inWindow = (l: Line): [number, number][] => {
-  const ends = [-8, 8].map((y) => l.x + ((y - l.y) * l.run) / l.rise).sort((a, b) => a - b);
-  return [Math.max(-8, ends[0]), Math.min(8, ends[1])].map((x) => [
-    round(x, 5),
-    round(heightAt(l, x), 5),
-  ]);
-};
-const onLine = (l: Line) => `${pt(l.x, l.y)} and ${pt(l.x + l.run, l.y + l.rise)}`;
-/** The correct line (0) and lines with common errors. */
-const drawn = (l: Line, error: number): Line =>
-  [
-    l,
-    { ...l, rise: -l.rise },
-    { ...l, x: -l.x, y: -l.y },
-    { ...l, rise: l.rise < 0 ? -l.run : l.run, run: Math.abs(l.rise) },
-  ][error];
-const STYLES = ["The solid line", "The dashed line", "Neither line"];
-/** Lines for which each wrong graph is a different line. */
-const graphLines = lines.filter(
-  (l) => Math.abs(l.rise) !== l.run && Math.abs(l.x) + Math.abs(l.y) < 8,
-);
+
 const graphFromPoint = rotate(
   (i) => {
     const l = at(lines, i);
@@ -1347,31 +1221,6 @@ const graphFromPoint = rotate(
         [`y-coordinate of the point on the line with x = ${num(left)}`, heightAt(l, left)],
       ],
       "Compare the equation with y − y₁ = m(x − x₁). Check the sign of each coordinate. Then move from this point with the vertical change and the horizontal change.",
-    );
-  },
-  (i) => {
-    const l = at(graphLines, i + 9);
-    const wrong = 1 + (Math.floor(i / 3) % 3);
-    const [solid, dashed] = [
-      [0, wrong],
-      [wrong, 0],
-      [wrong, 1 + (wrong % 3)],
-    ][i % 3].map((error) => drawn(l, error));
-    const far = l.x + 2 * l.run * (l.x > 0 ? -1 : 1);
-    return q(
-      `A line ${i % 2 ? `has the equation ${pointSlope(l.x, l.y, l.rise, l.run)}` : `passes through ${pt(l.x, l.y)} with slope ${slopeText(l)}`}. Draw this line on paper. Then compare your graph with the two lines in the figure.`,
-      [
-        [`y-coordinate of the point on your line with x = ${num(l.x + l.run)}`, l.y + l.rise],
-        [`y-coordinate of the point on your line with x = ${num(far)}`, heightAt(l, far)],
-        oneOf("Which line in the figure is your line?", STYLES[i % 3], STYLES),
-      ],
-      "Start at the known point. Use the slope to find the next point. A line in the figure is correct only if it passes through both points.",
-      {
-        kind: "curve",
-        points: inWindow(solid),
-        comparison: inWindow(dashed),
-        description: `Coordinate plane with two lines. The solid line passes through ${onLine(solid)}. The dashed line passes through ${onLine(dashed)}.`,
-      },
     );
   },
 );
@@ -2454,11 +2303,20 @@ const inequality = (v: string, sign: Sign, k: number, i: number): Simple => {
     () => `${lin(a, v, b)} ${sign} ${num(a * k + b)}`,
     () => `${back(b, -a, v)} ${FLIP[sign]} ${num(b - a * k)}`,
     () => `${v}/${a} ${b < 0 ? "−" : "+"} ${Math.abs(b)} ${sign} ${num(k / a + b)}`,
-    () => `${lin(a + 2, v, b)} ${sign} ${lin(a, v, 2 * k + b)}`,
     () => `${lin(1, v, b)} ${sign} ${num(k + b)}`,
   ];
-  const style = i % 5 === 2 && !Number.isInteger(k / a) ? 0 : i % 5;
+  const style = i % 4 === 2 && !Number.isInteger(k / a) ? 0 : i % 4;
   return { text: texts[style](), sign, k };
+};
+/** The same solution, but the variable is on both sides. */
+const bothSides = (v: string, sign: Sign, k: number, i: number): Simple => {
+  const [a, g] = [[2, 3, 5, 4, 7, 6][i % 6], [2, 4, 3, 5][i % 4]];
+  const b = [4, -7, 11, -3, 8, -5, 1][i % 7];
+  const text =
+    i % 2
+      ? `${lin(a, v, b)} ${FLIP[sign]} ${lin(a + g, v, b - g * k)}`
+      : `${lin(a + g, v, b)} ${sign} ${lin(a, v, g * k + b)}`;
+  return { text, sign, k };
 };
 type Pair = [Simple, Simple];
 const LETTERS = ["x", "h", "n", "y", "w", "c", "t", "m"];
@@ -2473,7 +2331,7 @@ const compoundPair = (i: number, lowSign: "<" | ">", highSign: "<" | ">"): Pair 
   const close = (s: "<" | ">", closed: boolean): Sign => (closed ? (s === "<" ? "≤" : "≥") : s);
   const pair: Pair = [
     inequality(v, close(lowSign, closedLow), low, i),
-    inequality(v, close(highSign, closedHigh), high, i * 3 + 1),
+    bothSides(v, close(highSign, closedHigh), high, i * 3 + 1),
   ];
   return Math.floor(i / 3) % 2 ? [pair[1], pair[0]] : pair;
 };
@@ -2548,42 +2406,24 @@ const mark = (pair: Pair, word: Word, x: number) => {
   if (left === right) return MARKS[left ? 2 : 3];
   return MARKS[member(pair, word, x) ? 1 : 0];
 };
-const graphCompound = (pair: Pair, word: Word) =>
+const graphCompound = (pair: Pair) =>
   q(
-    `Solve ${pair[0].text} ${word} ${pair[1].text}. Draw the graph of the solution set of the compound inequality on a number line. Describe your final graph.`,
+    `Inequality A is ${pair[0].text}. Inequality B is ${pair[1].text}. Solve each inequality. Draw the graph of “A and B” on one number line. Draw the graph of “A or B” on a second number line. Describe the two graphs.`,
     [
-      ["Boundary number of the first inequality", pair[0].k],
-      ["Boundary number of the second inequality", pair[1].k],
-      oneOf("Shaded part of the final graph", SHADED[setNumber(pair, word)], SHADED),
-      oneOf(
-        "Final graph at the boundary of the first inequality",
-        mark(pair, word, pair[0].k),
-        MARKS,
-      ),
-      oneOf(
-        "Final graph at the boundary of the second inequality",
-        mark(pair, word, pair[1].k),
-        MARKS,
-      ),
+      ["Boundary number of inequality A", pair[0].k],
+      ["Boundary number of inequality B", pair[1].k],
+      oneOf("Shaded part of the graph of “A and B”", SHADED[setNumber(pair, "and")], SHADED),
+      oneOf("Shaded part of the graph of “A or B”", SHADED[setNumber(pair, "or")], SHADED),
+      oneOf("“A and B” at the boundary of inequality A", mark(pair, "and", pair[0].k), MARKS),
+      oneOf("“A or B” at the boundary of inequality B", mark(pair, "or", pair[1].k), MARKS),
     ],
-    `Draw each inequality above the same number line. For “${word}”, keep the numbers that are in ${word === "and" ? "both graphs" : "at least one of the graphs"}. Draw a circle only where the shaded part ends.`,
+    "Draw each inequality above the same number line. For “and”, keep the numbers that are in both graphs. For “or”, keep the numbers that are in at least one of the graphs. Draw a circle only where the shaded part ends.",
   );
 const compoundGraphs = rotate(
-  (i) => graphCompound(compoundPair(i + 17, ">", "<"), "and"),
-  (i) => graphCompound(compoundPair(i + 6, "<", ">"), "or"),
-  (i) =>
-    i % 2
-      ? graphCompound(compoundPair(i + 30, "<", "<"), "and")
-      : graphCompound(compoundPair(i + 30, ">", ">"), "or"),
-  (i) => graphCompound(compoundPair(i + 29, ">", "<"), "and"),
-  (i) => graphCompound(compoundPair(i + 18, "<", ">"), "or"),
-  (i) =>
-    [
-      () => graphCompound(compoundPair(i + 9, ">", ">"), "and"),
-      () => graphCompound(compoundPair(i + 9, "<", "<"), "or"),
-      () => graphCompound(compoundPair(i + 9, "<", ">"), "and"),
-      () => graphCompound(compoundPair(i + 9, ">", "<"), "or"),
-    ][i % 4](),
+  (i) => graphCompound(compoundPair(i + 17, ">", "<")),
+  (i) => graphCompound(compoundPair(i + 6, "<", ">")),
+  (i) => graphCompound(compoundPair(i + 30, "<", "<")),
+  (i) => graphCompound(compoundPair(i + 9, ">", ">")),
 );
 
 // ---------- 235: systems from contexts ----------
@@ -2947,6 +2787,48 @@ const bySubstitution = rotate(
     );
   },
   (i) => {
+    const [x, y] = at(solutionPoints, i + 9);
+    const [a, c, d] = at(coefficients, i + 4);
+    const b = x - a * y;
+    return substitution(
+      `x = ${i % 2 ? lin(a, "y", b) : back(b, a, "y")}`,
+      `${two(c, "x", d, "y")} = ${num(c * x + d * y)}`,
+      "y",
+      "x",
+      d + c * a,
+      c * b,
+      x,
+      y,
+    );
+  },
+  (i) => {
+    // The isolated expression has a fraction.
+    const [p, r] = [
+      [1, 2],
+      [2, 3],
+      [-3, 4],
+      [-1, 3],
+      [3, 2],
+      [-5, 2],
+    ][i % 6];
+    const [b] = at(solutionPoints, i + 3);
+    const y = r * [2, -1, 1, -3, 3, -2, 4][i % 7];
+    const [, c, d] = at(coefficients, i + 9);
+    const x = (p * y) / r + b;
+    return substitution(
+      `x = ${part(p, r, "y")}${signed(b)}`,
+      `${two(c * r, "x", d, "y")} = ${num(c * r * x + d * y)}`,
+      "y",
+      "x",
+      c * p + d,
+      c * r * b,
+      x,
+      y,
+    );
+  },
+);
+const isolateThenSubstitute = rotate(
+  (i) => {
     const [x, y] = at(solutionPoints, i + 4);
     const [a, c, d] = at(coefficients, i + 5);
     const b = x + a * y;
@@ -2992,31 +2874,6 @@ const bySubstitution = rotate(
       "y",
       c - 2 * m * d,
       d * b,
-      x,
-      y,
-    );
-  },
-  (i) => {
-    // The isolated expression has a fraction.
-    const [p, r] = [
-      [1, 2],
-      [2, 3],
-      [-3, 4],
-      [-1, 3],
-      [3, 2],
-      [-5, 2],
-    ][i % 6];
-    const [b] = at(solutionPoints, i + 3);
-    const y = r * [2, -1, 1, -3, 3, -2, 4][i % 7];
-    const [, c, d] = at(coefficients, i + 9);
-    const x = (p * y) / r + b;
-    return substitution(
-      `x = ${part(p, r, "y")}${signed(b)}`,
-      `${two(c * r, "x", d, "y")} = ${num(c * r * x + d * y)}`,
-      "y",
-      "x",
-      c * p + d,
-      c * r * b,
       x,
       y,
     );
@@ -3261,33 +3118,7 @@ const histograms: [string, string, string, number, number, string][] = [
   ["the masses of packages, in kilograms", "packages", "weigh", 0, 4, " kilograms"],
   ["the heights of plants, in centimeters", "plants", "measure", 20, 5, " centimeters"],
 ];
-const barGraphs: [string, string, string[]][] = [
-  [
-    "the votes for a class trip. Each student voted one time",
-    "votes",
-    ["zoo", "museum", "lake", "theater", "farm"],
-  ],
-  [
-    "the favorite type of movie of students. Each student chose one type",
-    "students",
-    ["action", "comedy", "horror", "drama", "sci-fi"],
-  ],
-  ["the pets that students own", "pets", ["dogs", "cats", "fish", "birds", "rabbits"]],
-  [
-    "the drinks that a café sold in one hour",
-    "drinks",
-    ["coffee", "tea", "juice", "water", "milk"],
-  ],
-];
-const twoYears: [string, string, string[]][] = [
-  [
-    "the sales of peanut butter, in thousands of dollars",
-    "thousand dollars",
-    ["creamy", "crunchy", "natural", "sugar-free"],
-  ],
-  ["the number of students in school clubs", "students", ["chess", "drama", "robotics", "art"]],
-  ["the number of trees that a city planted", "trees", ["oak", "maple", "pine", "birch"]],
-];
+
 const displays = rotate(
   (i) => {
     const [name, who, verb, start, width, unit] = at(histograms, i);
@@ -3320,7 +3151,7 @@ const displays = rotate(
     return q(
       `The histogram shows ${name}. The bars are, in order: ${counts.map((_, k) => interval(k)).join(", ")}. Each interval includes its left end but not its right end. ${PERCENT}`,
       [
-        [`Number of ${who} in the data set`, sum],
+        [`Number of ${who} that ${verb} less than ${edge(cut)}${unit}`, below(cut)],
         [
           `Percent of the ${who} that ${verb} ${edge(cut)}${unit} or more`,
           round((100 * (sum - below(cut))) / sum, 6),
@@ -3335,7 +3166,7 @@ const displays = rotate(
     );
   },
   (i) => {
-    const [name, who, unit, first] = at(dotSets, i + 1);
+    const [name, who, , first] = at(dotSets, i + 1);
     const sum = [25, 20, 25, 20, 25][i % 5];
     const counts = countsFor(i + 260, 5, sum);
     const value = (k: number) => first + k;
@@ -3352,14 +3183,10 @@ const displays = rotate(
         counts[k] > counts[k - 1],
       ]),
     ];
-    const most = counts.indexOf(Math.max(...counts));
-    const unique = counts.filter((c) => c === counts[most]).length === 1;
     return q(
       `The dot plot shows ${name}. Each dot is one ${who}. ${PERCENT}`,
       [
-        unique
-          ? [`Most common value (${unit})`, value(most)]
-          : [`Number of values that are less than ${value(2)}`, counts[0] + counts[1]],
+        [`Number of values that are less than ${value(from)}`, total(counts.slice(0, from))],
         [
           `Percent of the values that are ${value(from)} or more`,
           round((100 * above(from)) / sum, 6),
@@ -3370,86 +3197,15 @@ const displays = rotate(
       dotPlot(first, counts, name),
     );
   },
-  (i) => {
-    const [name, unit, all] = at(barGraphs, i);
-    const names = all.map((_, k) => all[(k + i) % 5]);
-    const sum = [25, 20, 40, 50][(i + Math.floor(i / 4)) % 4];
-    const counts = countsFor(i + 290, 5, sum);
-    const ranked = [0, 1, 2, 3, 4].sort((a, b) => counts[b] - counts[a] || a - b);
-    const [a, b] = [ranked[0], ranked[3 + (i % 2)]];
-    const claims: Claim[] = [
-      [
-        `The bars for ${names[ranked[0]]} and ${names[ranked[2]]} together are higher than for ${names[ranked[3]]} and ${names[ranked[4]]}`,
-        counts[ranked[0]] + counts[ranked[2]] > counts[ranked[3]] + counts[ranked[4]],
-      ],
-      ...names.map((n, k): Claim => [
-        `More than one-third of the ${unit} are for ${n}`,
-        counts[k] > sum / 3,
-      ]),
-      ...names.map((n, k): Claim => [
-        `The bars for ${n} and ${names[(k + 1) % 5]} together have more than half of the ${unit}`,
-        counts[k] + counts[(k + 1) % 5] > sum / 2,
-      ]),
-      ...names.map((n, k): Claim => [
-        `The bar for ${n} is at least twice as high as the bar for ${names[(k + 2) % 5]}`,
-        counts[k] >= 2 * counts[(k + 2) % 5],
-      ]),
-    ];
-    return q(
-      `The bar graph shows ${name}. The bars are, in order: ${names.join(", ")}. ${PERCENT}`,
-      [
-        [`Difference between ${names[a]} and ${names[b]} (${unit})`, counts[a] - counts[b]],
-        [
-          `Percent of all the ${unit} in the bar for ${names[a]}`,
-          round((100 * counts[a]) / sum, 6),
-        ],
-        conclusion(claims, i),
-      ],
-      "Read the height of each bar. Add the heights to find the total. Then divide the part by the total. Test each conclusion with the numbers.",
-      bars(counts, names),
-    );
-  },
-  (i) => {
-    const [name, unit, names] = at(twoYears, i);
-    const before = numbers(i + 320, 4, 8, 40).map((v) => 5 * v);
-    const jumps = spread([-35, -10, 20, 45, 60, 85, -20, 30]);
-    const change = [0, 1, 2, 3].map((k) => at(jumps, i + k * 3) % Math.max(before[k], 1));
-    const after = before.map((v, k) => v + change[k]);
-    const year = 2016 + (i % 4);
-    const largest = change.indexOf(Math.max(...change));
-    const [sum1, sum2] = [total(before), total(after)];
-    const claims: Claim[] = [
-      ...names.map((n, k): Claim => [
-        `The bar for ${n} is higher in ${year + 1} than in ${year}`,
-        after[k] > before[k],
-      ]),
-      ...names.map((n, k): Claim => [
-        `In ${year + 1}, the bar for ${n} is higher than the bar for ${names[(k + 1) % 4]}`,
-        after[k] > after[(k + 1) % 4],
-      ]),
-      [`The total for all bars is lower in ${year + 1} than in ${year}`, sum2 < sum1],
-      [`Each bar is higher in ${year + 1} than in ${year}`, change.every((c) => c > 0)],
-    ];
-    return q(
-      `A double bar graph shows ${name}, for ${year} and ${year + 1}. The bar heights are: ${names.map((n, k) => `${n} ${before[k]} and ${after[k]}`).join("; ")}. The first number is for ${year}.`,
-      [
-        oneOf(
-          `Largest increase from ${year} to ${year + 1}`,
-          capital(names[largest]),
-          names.map(capital),
-        ),
-        [`Size of the largest increase (${unit})`, change[largest]],
-        [`Change in the total of all bars (${unit}, negative for a decrease)`, sum2 - sum1],
-        conclusion(claims, i),
-      ],
-      "Subtract the first height from the second height for each group. Add the heights for each year. Then test each conclusion with these numbers.",
-    );
-  },
 );
 
 const id = (name: string) => `math.us-hs.skill.${name}`;
 export const b15: SkillQuestions[] = [
   { id: id("determine-whether-an-equation-has-one-solution-no-solution-o"), make: solutionCounts },
+  {
+    id: id("solve-geometry-problems-with-the-variable-on-both-sides"),
+    make: geometryEquations,
+  },
   {
     id: id("interpret-intercepts-in-the-context-of-real-world-situations"),
     make: interceptsInContext,
@@ -3470,6 +3226,7 @@ export const b15: SkillQuestions[] = [
   { id: id("solve-or-compound-inequalities-as-unions"), make: orInequalities },
   { id: id("write-a-two-equation-system-from-a-context"), make: systemsFromContexts },
   { id: id("solve-systems-of-linear-equations-using-the-substitution-met"), make: bySubstitution },
+  { id: id("isolate-a-variable-and-then-substitute"), make: isolateThenSubstitute },
   { id: id("calculate-the-arithmetic-mean-of-a-data-set"), make: arithmeticMean },
   { id: id("determine-the-median-of-a-data-set"), make: medians },
   { id: id("analyze-data-displays-to-draw-conclusions-and-answer-questio"), make: displays },

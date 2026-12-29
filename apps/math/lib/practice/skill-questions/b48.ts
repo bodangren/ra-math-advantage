@@ -46,13 +46,6 @@ const SOLIDS = [
   "Cylinder with a cone on one end",
 ];
 const solid = (name: string) => oneOf("Solid", name, SOLIDS);
-const FLAT = [
-  "Square pyramid",
-  "Rectangular prism",
-  "Hexagonal pyramid",
-  "Cube",
-  "Triangular prism",
-];
 const TURN_HINT =
   "Points on the axis do not move. Each other point makes a circle around the axis. Find the farthest point from the axis.";
 
@@ -160,26 +153,6 @@ const revolution = rotate(
         : `A region is bounded by the lines x = 0, x = ${a}, y = 0 and y = ${b}. It rotates one full turn about the ${axis}-axis. Identify the solid and its dimensions.`,
       [solid(i % 2 ? "Cone" : "Cylinder"), ["Radius (units)", r], ["Height (units)", h]],
       "Draw the region. Find which side is on the axis and which side is perpendicular to the axis.",
-    );
-  },
-  (i) => {
-    const n = at([4, 6, 3, 8, 5, 9, 12, 10], i);
-    const base = `regular polygon with ${n} sides`;
-    const round3 = at(["Cone", "Cylinder", "Sphere", "Hemisphere"], i);
-    return q(
-      i % 2
-        ? `A right pyramid has a base that is a ${base}. The axis goes through the vertex and the center of the base. Turn the pyramid about the axis until it looks unchanged. Then compare it with a solid of revolution.`
-        : `A right prism has bases that are each a ${base}. The axis goes through the centers of the two bases. Turn the prism about the axis until it looks unchanged. Then compare it with a solid of revolution.`,
-      [
-        ["Smallest turn that leaves the solid unchanged (degrees)", 360 / n],
-        ["Number of such positions in one full turn. Count the start one time", n],
-        choice(
-          "Solid that looks unchanged after every turn about its axis",
-          round3,
-          ...[0, 1, 2].map((k) => at(FLAT, i * 2 + k)),
-        ),
-      ],
-      "The corners of the base must go to positions of other corners. The turns between corners are equal.",
     );
   },
 );
@@ -404,125 +377,6 @@ const compositePrisms = rotate(
 
 // ---------- 609: cylinders, cones and spheres ----------
 
-const roundSolids = rotate(
-  (i) => {
-    const r = pick(i, 3, 8, 3);
-    const h = pick(i, 4, 11, 5);
-    const u = at(UNITS, i);
-    return q(
-      `A cylinder has a diameter of ${2 * r} ${u} and a height of ${h} ${u}. Find its volume. ${IN_PI}`,
-      [[`Volume (multiple of π, ${u}³)`, r * r * h]],
-      "The formula uses the radius, not the diameter. Find the area of one circular base first.",
-    );
-  },
-  (i) => {
-    const r = pick(i, 2, 7, 3);
-    const h = 3 * pick(i, 2, 7, 4);
-    const u = at(UNITS, i + 1);
-    const size = i % 2 ? `diameter of ${2 * r}` : `radius of ${r}`;
-    return q(
-      `A cone has a ${size} ${u} and a perpendicular height of ${h} ${u}. Find its volume. ${IN_PI}`,
-      [[`Volume (multiple of π, ${u}³)`, (r * r * h) / 3]],
-      "Compare the cone with a cylinder that has the same radius and height.",
-    );
-  },
-  (i) => {
-    const r = pick(i, 2, 11, 4);
-    const u = at(UNITS, i + 2);
-    const size = i % 2 ? `radius of ${r}` : `diameter of ${2 * r}`;
-    return q(
-      `A sphere has a ${size} ${u}. Find the volume of the sphere and of one hemisphere of it. ${IN_PI} You can enter a fraction such as 7/3.`,
-      [
-        [`Volume of the sphere (multiple of π, ${u}³)`, (4 * r ** 3) / 3],
-        [`Volume of the hemisphere (multiple of π, ${u}³)`, (2 * r ** 3) / 3],
-      ],
-      "Find the radius. Multiply the radius by itself three times. Then use the formula for a sphere.",
-    );
-  },
-  (i) => {
-    const r = pick(i, 3, 7, 2);
-    const h = pick(i, 5, 11, 6);
-    const cone = i % 2 === 1;
-    return q(
-      cone
-        ? `A paper cup is a cone. The top has a diameter of ${2 * r} cm. The perpendicular height is ${h} cm. Find the volume of the cup. ${TENTH}`
-        : `A can is a cylinder. Its inside diameter is ${2 * r} in. Its inside height is ${h} in. Find the volume of the can. ${TENTH}`,
-      [
-        [
-          `Volume to the nearest tenth (${cone ? "cm³" : "in³"})`,
-          round((Math.PI * r * r * h) / (cone ? 3 : 1), 1),
-        ],
-      ],
-      "Find the radius first. Do not round before the last step.",
-    );
-  },
-  (i) => {
-    const r = pick(i, 2, 7, 3);
-    const h = pick(i, 5, 11, 4);
-    return i % 2
-      ? q(
-          `A cone has a volume of ${r * r * h}π cm³. Its radius is ${r} cm. Find its perpendicular height.`,
-          [["Height (cm)", 3 * h]],
-          "Write the cone formula with the given numbers. Divide both sides by π. Then solve for the height.",
-        )
-      : q(
-          `A cylinder has a volume of ${r * r * h}π cm³. Its diameter is ${2 * r} cm. Find its height.`,
-          [["Height (cm)", h]],
-          "Find the radius. Write the cylinder formula with the given numbers. Then solve for the height.",
-        );
-  },
-  (i) => {
-    const [r, a] = at(
-      [
-        [3, 2],
-        [6, 4],
-        [6, 3],
-        [3, 6],
-        [9, 6],
-        [6, 12],
-        [3, 3],
-        [12, 8],
-      ],
-      i,
-    );
-    return q(
-      `A solid clay sphere has a radius of ${r} cm. An artist changes all the clay into a solid cylinder with a radius of ${a} cm. The volume does not change. Find the volume of the sphere and the height of the cylinder. For the volume, enter only the number that multiplies π.`,
-      [
-        ["Volume of the sphere (multiple of π, cm³)", (4 * r ** 3) / 3],
-        ["Height of the cylinder (cm)", (4 * r ** 3) / 3 / (a * a)],
-      ],
-      "Find the volume of the sphere first. The cylinder has the same volume. Use the cylinder formula to find its height.",
-    );
-  },
-  (i) => {
-    const x = pick(i, 3, 6, 5);
-    const c = pick(i, 1, 4, 3);
-    return i % 2
-      ? q(
-          `A cylinder has a radius of 2x mm and a height of (x − ${c}) mm. Here x > ${c}. Find its volume when x = ${x + c}. ${IN_PI}`,
-          [["Volume (multiple of π, mm³)", 4 * (x + c) ** 2 * x]],
-          "Put the value of x in each expression. Find the radius and the height. Then use the formula.",
-        )
-      : q(
-          `A cone has a radius of ${3 * c}x cm and a perpendicular height of (x + ${c}) cm. Here x > 0. Find its volume when x = ${x}. ${IN_PI}`,
-          [["Volume (multiple of π, cm³)", 3 * c * c * x * x * (x + c)]],
-          "Put the value of x in each expression. Find the radius and the height. Then use the formula.",
-        );
-  },
-  (i) => {
-    const r = pick(i, 2, 8, 3);
-    return q(
-      `A cylinder, a cone and a sphere each have a radius of ${r} in. The cylinder and the cone are each ${2 * r} in high. Find the three volumes. For each volume, enter only the number that multiplies π. You can enter a fraction such as 7/3.`,
-      [
-        ["Cylinder (multiple of π, in³)", 2 * r ** 3],
-        ["Cone (multiple of π, in³)", (2 * r ** 3) / 3],
-        ["Sphere (multiple of π, in³)", (4 * r ** 3) / 3],
-      ],
-      "Write the three formulas. Use the same radius in each one.",
-    );
-  },
-);
-
 // ---------- 608: composites with cylinders, cones and spheres ----------
 
 const roundComposites = rotate(
@@ -533,16 +387,6 @@ const roundComposites = rotate(
       `An ice cream treat is a full cone with a hemisphere on top. Both have a radius of ${r} cm. The cone is ${h} cm high. Find the total volume. ${IN_PI}`,
       [["Total volume (multiple of π, cm³)", (r * r * h + 2 * r ** 3) / 3]],
       "Find the volume of the cone. A hemisphere is half of a sphere. Then add the two volumes.",
-    );
-  },
-  (i) => {
-    const r = pick(i, 2, 6, 5);
-    const H = pick(i, 7, 5, 3);
-    const h = 3 * pick(i, 1, 3);
-    return q(
-      `A cylinder has a radius of ${r} m and a height of ${H} m. A cone sits on one end. It has the same radius, and it is ${h} m high. Find the total volume. ${IN_PI}`,
-      [["Total volume (multiple of π, m³)", r * r * H + (r * r * h) / 3]],
-      "Find the volume of each part. Only one of the two formulas has the factor 1/3.",
     );
   },
   (i) => {
@@ -570,16 +414,6 @@ const roundComposites = rotate(
     );
   },
   (i) => {
-    const r = pick(i, 2, 6, 5);
-    const H = pick(i, 10, 5, 3);
-    const d = 3 * pick(i, 1, 3, 2);
-    return q(
-      `A metal cylinder has a radius of ${r} cm and a height of ${H} cm. A machine cuts a cone-shaped hole into one end. The hole has the same radius as the cylinder. It is ${d} cm deep. Find the volume of the metal that remains. ${IN_PI}`,
-      [["Volume that remains (multiple of π, cm³)", r * r * H - (r * r * d) / 3]],
-      "Find the volume of the full cylinder. Then think about the volume that the machine removes.",
-    );
-  },
-  (i) => {
     const n = pick(i, 2, 4);
     const r = at([3, 6, 9], i);
     return q(
@@ -589,22 +423,6 @@ const roundComposites = rotate(
         ["Volume of the empty space (multiple of π, cm³)", (2 * n * r ** 3) / 3],
       ],
       "The radius of the box is the radius of a ball. The height of the box is the sum of the ball diameters.",
-    );
-  },
-  (i) => {
-    const a = pick(i, 2, 3);
-    const b = a + pick(i, 1, 2);
-    const c = b + pick(i, 1, 3, 2);
-    const h = pick(i, 3, 4, 3);
-    return q(
-      `A cake has three tiers. Each tier is a cylinder that is ${h} in high. The diameters are ${2 * a} in, ${2 * b} in and ${2 * c} in. Find the total volume of the cake. ${TENTH}`,
-      [
-        [
-          "Total volume to the nearest tenth (in³)",
-          round(Math.PI * h * (a * a + b * b + c * c), 1),
-        ],
-      ],
-      "Find the radius of each tier. Add the three volumes. Round only the final answer.",
     );
   },
   (i) => {
@@ -742,17 +560,6 @@ const THINGS = ["candles", "soaps", "boxes", "bottles", "statues"];
 
 const similarSolids = rotate(
   (i) => {
-    const [p, s] = at(SCALES, i);
-    const t = pick(i, 2, 4, 3);
-    const m = pick(i, 2, 5, 2);
-    const up = i % 3 !== 1;
-    return q(
-      `Two ${at(["prisms", "cylinders", "cones", "pyramids"], i)} are similar. Their heights are ${s * t} ft and ${p * t} ft. The volume of the ${up ? "smaller" : "larger"} solid is ${big((up ? s : p) ** 3 * m)} ft³. Find the volume of the ${up ? "larger" : "smaller"} solid.`,
-      [[`Volume of the ${up ? "larger" : "smaller"} solid (ft³)`, (up ? p : s) ** 3 * m]],
-      "Find the scale factor of the heights. A volume has three dimensions. Use the scale factor three times.",
-    );
-  },
-  (i) => {
     const [p, s] = at(SCALES, i + 2);
     // The volume must be possible for a solid with this surface area.
     const a = 10 * pick(i, 3, 5, 3);
@@ -805,19 +612,6 @@ const similarSolids = rotate(
       "Paint covers an area. Clay fills a volume. The scale factor has a different effect on each.",
     );
   },
-  (i) => {
-    const [p, s] = at(SCALES, i + 7);
-    const m = pick(i, 2, 5, 2);
-    const h = pick(i, 2, 6, 5);
-    return q(
-      `Two similar water tanks have volumes of ${big(p ** 3 * m)} m³ and ${big(s ** 3 * m)} m³. The larger tank is ${p * h} m high. Find the scale factor from the larger tank to the smaller tank. Then find the height of the smaller tank. ${FRACTION}`,
-      [
-        ["Scale factor from larger to smaller", s / p],
-        ["Height of the smaller tank (m)", s * h],
-      ],
-      "Write the ratio of the volumes, smaller to larger, in lowest terms. The scale factor of the lengths is its cube root.",
-    );
-  },
 );
 
 // ---------- 612: density ----------
@@ -830,7 +624,7 @@ const MATERIALS: [string, number][] = [
   ["Silver", 10.5],
 ];
 
-const density = rotate(
+const densityProblems = rotate(
   (i) => {
     const a = pick(i, 4, 7, 3);
     const b = a + pick(i, 2, 5, 2);
@@ -842,19 +636,6 @@ const density = rotate(
         ["Population density (people per km²)", d],
       ],
       "Find the area first. Then find the number of people for one square kilometer.",
-    );
-  },
-  (i) => {
-    const cap = 50 * pick(i, 1, 4, 3);
-    const area = pick(i, 6, 9, 4);
-    const k = pick(i, 2, 4);
-    return q(
-      `A nature plan needs ${cap * k} bats for each square mile. The area is ${area} square miles. One bat box holds ${cap} bats. Find the number of bats in the plan. Then find the number of boxes that can hold them.`,
-      [
-        ["Number of bats", cap * k * area],
-        ["Number of boxes", k * area],
-      ],
-      "Use the density and the area to find the number of bats. Then use the number of bats for one box.",
     );
   },
   (i) => {
@@ -893,21 +674,6 @@ const density = rotate(
         ["Length (mi)", l],
       ],
       "How many square miles contain this number of deer? Then use the area of a rectangle.",
-    );
-  },
-  (i) => {
-    const total = 10 * pick(i, 2, 5, 3);
-    const east = at([25, 20, 40, 75, 60], i);
-    const d1 = 20 + 4 * pick(i, 1, 9, 4);
-    const d2 = d1 - 4 * pick(i, 1, 4, 3);
-    const all = (total * (east * d1 + (100 - east) * d2)) / 100;
-    return q(
-      `A region has an area of ${total} km². The east part has an area of ${(total * east) / 100} km². It has ${d1} people per km². The west part is the rest of the region. It has ${d2} people per km². Find the total population. Then find the population density of the full region.`,
-      [
-        ["Total population", all],
-        ["Population density of the region (people per km²)", all / total],
-      ],
-      "Find the area and the population of each part. The density of the region is the total population for the total area.",
     );
   },
   (i) => {
@@ -1055,9 +821,7 @@ const counting = rotate(
 
 // ---------- 618: geometric probability ----------
 
-const COLORS = ["Red", "Blue", "Green", "Yellow"];
-
-const geometric = rotate(
+const geometricProblems = rotate(
   (i) => {
     const a = pick(i, 3, 6, 5);
     const b = pick(i, 5, 7, 3);
@@ -1069,36 +833,6 @@ const geometric = rotate(
         ["P(M is on RP)", (total - a - b) / total],
       ],
       "Find the length of RP. Then compare the length of each part with the full length.",
-    );
-  },
-  (i) => {
-    const s = -pick(i, 2, 8, 3);
-    const c = s + pick(i, 3, 5, 2);
-    const d = c + pick(i, 4, 6, 5);
-    const e = d + pick(i, 2, 5, 3);
-    const num = (n: number) => String(n).replace("-", "−");
-    return q(
-      `A number line shows a segment from ${num(s)} to ${num(e)}. Choose a point on the segment at random. Find the probability that the point is between ${num(c)} and ${num(d)}. ${FRACTION}`,
-      [
-        ["Length of the full segment (units)", e - s],
-        [`P(the point is between ${num(c)} and ${num(d)})`, (d - c) / (e - s)],
-      ],
-      "Subtract the coordinates of the endpoints to find each length. Then write a ratio.",
-    );
-  },
-  (i) => {
-    const y = pick(i, 4, 4, 3);
-    const g = 60 + pick(i, 5, 43, 11);
-    const cycle = at([150, 180, 240, 200], i);
-    const red = cycle - g - y;
-    return q(
-      `A traffic light repeats a cycle. It is green for 1 minute ${g - 60} seconds. Then it is yellow for ${y} seconds. Then it is red for ${red} seconds. You look at the light at a random time. Find the probabilities. ${FRACTION}`,
-      [
-        ["Length of the cycle (seconds)", cycle],
-        ["P(green)", g / cycle],
-        ["P(not green)", (y + red) / cycle],
-      ],
-      "Change all the times to seconds. Find the time for one full cycle. Then compare the times.",
     );
   },
   (i) => {
@@ -1143,43 +877,6 @@ const geometric = rotate(
           [["P(not the window)", (l * w - b * h) / (l * w)]],
           "Find the area of the full rectangle. Then find the area that is outside the window.",
         );
-  },
-  (i) => {
-    const n = at([20, 15, 30, 12, 24, 18, 40, 25], i);
-    const m = Math.floor(n / 3) - pick(i, 0, 3);
-    const k = n - pick(i, 3, 4, 3);
-    return q(
-      `A bus leaves a stop every ${n} minutes. You arrive at the stop at a random time. Your wait is from 0 to ${n} minutes. Find the probabilities. ${FRACTION}`,
-      [
-        [`P(you wait less than ${m} minutes)`, m / n],
-        [`P(you wait more than ${k} minutes)`, (n - k) / n],
-      ],
-      "Draw a segment for the possible waiting times. Mark the part that agrees with each event.",
-    );
-  },
-  (i) => {
-    const a = 10 * pick(i, 4, 7, 3);
-    const b = 10 * pick(i, 6, 6, 5);
-    const c = 10 * pick(i, 3, 5, 2);
-    const [p, r] = at(
-      [
-        [1, 8],
-        [3, 10],
-        [2, 5],
-        [5, 12],
-      ],
-      i,
-    );
-    const rest = 360 - a - b - c;
-    return q(
-      `A spinner has four sectors. The central angles are ${a}° for red, ${b}° for blue and ${c}° for green. The other sector is yellow. Find P(yellow) and P(${COLORS[i % 2].toLowerCase()} or green). A second spinner must have a black sector with a probability of ${p}/${r}. Find the central angle of the black sector. ${FRACTION}`,
-      [
-        ["P(yellow)", rest / 360],
-        [`P(${COLORS[i % 2].toLowerCase()} or green)`, ((i % 2 ? b : a) + c) / 360],
-        ["Central angle of the black sector (degrees)", (360 * p) / r],
-      ],
-      "The full turn is 360°. The area of a sector is proportional to its central angle.",
-    );
   },
 );
 
@@ -1599,19 +1296,6 @@ const overlapRule = rotate(
     );
   },
   ticketUnion(SHARED_TICKETS),
-  (i) => {
-    const c = pick(i, 6, 11, 4);
-    const a = c + pick(i, 14, 17, 5);
-    const b = c + pick(i, 11, 13, 6);
-    return q(
-      `At a school, ${a}% of the students take art. ${b}% take music. ${a + b - c}% take art or music. Choose one student at random. Find the percent probability that the student takes both. Then find the percent probability that the student takes only art.`,
-      [
-        ["P(art and music), in percent", c],
-        ["P(art, but not music), in percent", a - c],
-      ],
-      "Write the Addition Rule with the three known numbers. The unknown number is the overlap.",
-    );
-  },
   cardUnion(SHARED_CARDS),
   (i) => {
     const [fo, fs, mo, ms] = [pick(i, 2, 4, 3), pick(i, 3, 3), pick(i, 1, 3, 2), pick(i, 2, 5, 2)];
@@ -1657,27 +1341,6 @@ const exclusiveRule = rotate(
     );
   },
   ticketUnion(SEPARATE_TICKETS),
-  (i) => {
-    const a = 5 * pick(i, 3, 5, 2);
-    const b = 5 * pick(i, 4, 6, 5);
-    return i % 2
-      ? q(
-          `A bowler gets a strike with probability ${a / 100}. The bowler gets a spare with probability ${b / 100}. A strike and a spare cannot both occur in one frame. Find the probabilities for one frame.`,
-          [
-            ["P(strike and spare)", 0],
-            ["P(strike or spare)", (a + b) / 100],
-          ],
-          "The two events have no outcomes in common. Decide if you need to subtract an overlap.",
-        )
-      : q(
-          `Events A and B are mutually exclusive. P(A) = ${a / 100} and P(A or B) = ${(a + b) / 100}. Find the other probabilities.`,
-          [
-            ["P(A and B)", 0],
-            ["P(B)", b / 100],
-          ],
-          "Mutually exclusive events have no outcomes in common. Write the Addition Rule with the known numbers.",
-        );
-  },
   cardUnion(SEPARATE_CARDS),
 );
 
@@ -1686,40 +1349,7 @@ const exclusiveRule = rotate(
 const cents = (x: number) => round(x, 4);
 const NET =
   "The net saving is the reduction minus the plan fee. It is negative if the fee is larger.";
-/** A plan: situation, unit, two causes. */
-const PLANS = [
-  ["A library", "service call", "a new part", "an extra visit"],
-  ["A school", "print job", "a color correction", "a reprint"],
-  ["A shop", "delivery", "a second trip", "a special truck"],
-  ["A clinic", "computer repair", "a new screen", "a new battery"],
-];
-
-const decisions = rotate(
-  (i) => {
-    const [who, unit, c1, c2] = at(PLANS, i);
-    const ab = 5 * pick(i, 1, 3);
-    const a = ab + 5 * pick(i, 3, 5, 2);
-    const b = ab + 5 * pick(i, 2, 4, 3);
-    const p = a + b - ab;
-    const save = 20 * pick(i, 3, 4, 3);
-    const fee = cents(Math.round((save * p) / 100 / 2) + pick(i, 1, 5, 2));
-    const net = cents((save * p) / 100 - fee);
-    const other = Math.max(1, Math.floor(net) + (i % 2 ? 3 : -2));
-    const plan = net > other;
-    return q(
-      `${who} can pay a plan fee of $${fee} for each ${unit}. The plan reduces the bill by $${save} if the ${unit} needs ${c1} or ${c2}. It gives only one reduction if both are necessary. The probabilities are ${a / 100} for ${c1}, ${b / 100} for ${c2} and ${ab / 100} for both. Another option has a net saving of $${other} each time. ${NET}`,
-      [
-        ["P(the plan gives a reduction)", p / 100],
-        ["Expected net saving of the plan (dollars)", net],
-        [
-          "Option with the greater expected net saving",
-          plan ? "Plan" : "Other option",
-          ["Other option", "Plan"],
-        ],
-      ],
-      "Use the overlap to find the probability of a reduction. The fee is paid with and without a reduction.",
-    );
-  },
+const expectedDecisions = rotate(
   (i) => {
     const n = at([200, 500, 400, 1000], i);
     const top = 50 * pick(i, 4, 7, 3);
@@ -1757,25 +1387,6 @@ const decisions = rotate(
         ],
       ],
       "For each option, find the cost if the phone breaks and the cost if it does not break. Use the probability of each case.",
-    );
-  },
-  (i) => {
-    const [who, unit, c1, c2] = at(PLANS, i + 2);
-    const ab = 5 * pick(i, 1, 2);
-    const a = ab + 5 * pick(i, 2, 5, 3);
-    const b = ab + 5 * pick(i, 1, 4, 3);
-    const p = a + b - ab;
-    const save = 20 * pick(i, 2, 7, 3);
-    const even = (save * p) / 100;
-    const fee = Math.floor(even) - pick(i, 2, 4, 3);
-    return q(
-      `${who} thinks about a plan for each ${unit}. The plan reduces the bill by $${save} if the ${unit} needs ${c1} or ${c2}, or both. The probabilities are ${a / 100} for ${c1}, ${b / 100} for ${c2} and ${ab / 100} for both. The plan fee is $${fee}. ${NET}`,
-      [
-        ["P(the plan gives a reduction)", p / 100],
-        ["Expected net saving with this fee (dollars)", cents(even - fee)],
-        ["Fee that makes the expected net saving equal to 0 (dollars)", cents(even)],
-      ],
-      "Use the Addition Rule for the probability. Then find the expected reduction. Compare it with the fee.",
     );
   },
   (i) => {
@@ -2160,10 +1771,43 @@ const independence = rotate(
   },
 );
 
+// ---------- 609: cylinders, cones and spheres ----------
+
+const sphereVolumes = rotate(
+  (i) => {
+    const [r, h] = [2 + ((i * 5) % 11), 3 + ((i * 7) % 16)];
+    const [c, k] = [3 * (1 + ((i * 3) % 4)), 4 + ((i * 5) % 13)];
+    const s = 3 * (1 + ((i * 2) % 5));
+    const u = at(UNITS, i);
+    return q(
+      `A factory makes three solid metal parts. Part A is a cylinder with a radius of ${r} ${u} and a height of ${h} ${u}. Part B is a cone with a radius of ${c} ${u} and a height of ${k} ${u}. Part C is a sphere with a radius of ${s} ${u}. Find the three volumes. For each volume, enter only the number that multiplies π.`,
+      [
+        [`Volume of part A (multiple of π, ${u}³)`, r * r * h],
+        [`Volume of part B (multiple of π, ${u}³)`, (c * c * k) / 3],
+        [`Volume of part C (multiple of π, ${u}³)`, (4 * s ** 3) / 3],
+      ],
+      "A cone has one third of the volume of a cylinder with the same base and height. The volume of a sphere uses the cube of the radius.",
+    );
+  },
+  (i) => {
+    const [r, h] = [2 + ((i * 5) % 11), 3 + ((i * 7) % 18)];
+    const u = at(UNITS, i + 1);
+    return q(
+      `A cylinder, a cone and a sphere each have a radius of ${r} ${u}. The cylinder and the cone are each ${h} ${u} high. Find the three volumes. For each volume, enter only the number that multiplies π. ${FRACTION}`,
+      [
+        [`Cylinder (multiple of π, ${u}³)`, r * r * h],
+        [`Cone (multiple of π, ${u}³)`, (r * r * h) / 3],
+        [`Sphere (multiple of π, ${u}³)`, (4 * r ** 3) / 3],
+      ],
+      "The cone has one third of the volume of the cylinder. The volume of the sphere uses the cube of the radius.",
+    );
+  },
+);
+
 export const b48: SkillQuestions[] = [
   {
     id: "math.us-hs.skill.identify-solids-formed-by-rotating-two-dimensional-shapes-ab",
-    make: rotate(...only(revolution, 8, 0, 1, 2, 3, 4, 5, 6)),
+    make: revolution,
   },
   {
     id: "math.us-hs.skill.find-volumes-of-composite-solids-and-solve-real-world-volume",
@@ -2172,9 +1816,9 @@ export const b48: SkillQuestions[] = [
   { id: "math.us-hs.skill.find-volumes-of-prisms-and-pyramids", make: prismPyramid },
   {
     id: "math.us-hs.skill.find-volumes-of-composite-solids-involving-cylinders-cones-a",
-    make: roundComposites,
+    make: rotate(...only(roundComposites, 5, 1, 2, 4, 0, 3)),
   },
-  { id: "math.us-hs.skill.find-volumes-of-cylinders-cones-and-spheres", make: roundSolids },
+  { id: "math.us-hs.skill.find-volumes-of-cylinders-cones-and-spheres", make: sphereVolumes },
   {
     id: "math.us-hs.skill.find-missing-areas-given-similar-figures-find-scale-factors",
     make: similarAreas,
@@ -2185,11 +1829,11 @@ export const b48: SkillQuestions[] = [
   },
   {
     id: "math.us-hs.skill.find-population-density-and-mass-density-solve-real-world-de",
-    make: rotate(...only(density, 8, 2, 3, 6, 7)),
+    make: rotate(...only(densityProblems, 6, 1, 2, 4, 5)),
   },
   {
     id: "math.us-hs.skill.find-and-use-population-density",
-    make: rotate(...only(density, 8, 0, 1, 4, 5)),
+    make: rotate(...only(densityProblems, 6, 0, 3)),
   },
   {
     id: "math.us-hs.skill.apply-the-fundamental-counting-principle-to-determine-the-nu",
@@ -2197,11 +1841,11 @@ export const b48: SkillQuestions[] = [
   },
   {
     id: "math.us-hs.skill.find-geometric-probability-from-lengths-and-areas",
-    make: rotate(...only(geometric, 8, 0, 1, 2, 6)),
+    make: rotate(...only(geometricProblems, 4, 0)),
   },
   {
     id: "math.us-hs.skill.find-geometric-probability-from-areas-and-sectors",
-    make: rotate(...only(geometric, 8, 3, 4, 5, 7)),
+    make: rotate(...only(geometricProblems, 4, 1, 2, 3)),
   },
   { id: "math.us-hs.skill.compute-combinations-and-interpret-ncr-in-context", make: combinations },
   { id: "math.us-hs.skill.compute-permutations-and-interpret-npr-in-context", make: permutations },
@@ -2211,15 +1855,15 @@ export const b48: SkillQuestions[] = [
   },
   {
     id: "math.us-hs.skill.apply-expected-value-to-real-world-decisions-such-as-insuran",
-    make: decisions,
+    make: expectedDecisions,
   },
   {
     id: "math.us-hs.skill.find-probability-of-a-union-using-the-addition-rule",
-    make: overlapRule,
+    make: rotate(...only(overlapRule, 5, 0, 3, 4), rotate(...only(overlapRule, 5, 1, 2))),
   },
   {
     id: "math.us-hs.skill.find-the-probability-of-a-union-of-mutually-exclusive-events",
-    make: exclusiveRule,
+    make: rotate(...only(exclusiveRule, 3, 0), rotate(...only(exclusiveRule, 3, 1, 2))),
   },
   { id: "math.us-hs.skill.source-objective-1-8", make: conditional },
   { id: "math.us-hs.skill.source-objective-2-8", make: restricted },

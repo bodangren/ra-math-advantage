@@ -546,19 +546,13 @@ const words = (a: number, h: number, k: number) =>
     .filter(Boolean)
     .join(", ")
     .replace(/^./, (c) => c.toUpperCase());
-const FIRST = [
-  "Reflect across the x-axis",
-  "Reflect across the y-axis",
-  "Stretch vertically by a factor of 2",
-  "Compress horizontally by a factor of 1/2",
-];
 const notation = (a: number, h: number, k: number) => {
   const size = Math.abs(a);
   return `g(x) = ${a < 0 ? "−" : ""}${size === 1 ? "" : Number.isInteger(size) ? size : `(${frac(size)})`}f(${input(h)})${plus(k)}`;
 };
 const combined = rotate(
   (i) => {
-    const a = at([5, -3, 1 / 2, -6, 4, -1 / 4, 2, -2, 1 / 3, -5, 3, -2 / 3], i);
+    const a = at([-5, -3, -1 / 2, -6, -4, -1 / 4, -2, -3 / 2, -1 / 3, -7, -8, -2 / 3], i);
     const h = at([-2, 4, 3, -1, -5, 2, 6, -3, 1, 5, -4, 7], i);
     const k = at([-4, 1, 3, 6, -2, 5, -7, 2, -1, 8, 4, -3], i);
     const base = at(["3", "2", "4", "5", "1/2"], i);
@@ -574,25 +568,7 @@ const combined = rotate(
     );
   },
   (i) => {
-    const a = at([-3, 2, -1, 4, 1 / 2, -2, 5, -1 / 3, 6, -4, 3, -5], i);
-    const c = at([-1, -1, 2, 1 / 2, -1, 3, 4, -1, -1, 1 / 3, 1 / 4, -1], i);
-    const k = at([1, -5, 3, -2, 6, -1, 4, 2, -3, 7, -6, 5], i);
-    const base = at(["2", "3", "5", "4", "6"], i);
-    const text = c === -1 ? "−x" : c > 1 ? `${c}x` : `x/${Math.round(1 / c)}`;
-    const kind = a < 0 ? (c < 0 ? 2 : 0) : c < 0 ? 1 : 3;
-    return q(
-      `Describe the graph of g(x) = ${rule(a, base, text, k)} as a transformation of f(x) = ${rule(1, base)}. Do the reflections and the dilations first. For a factor, enter the positive number that multiplies each coordinate. Enter 1 if there is no dilation. ${PLACE} ${FRACTION}`,
-      [
-        ["Reflection", AXES[kind], AXES],
-        ["Factor of the vertical dilation", Math.abs(a)],
-        ["Factor of the horizontal dilation", c === -1 ? 1 : 1 / c],
-        ["Vertical translation, in units", k],
-      ],
-      "A number in front of the power changes heights. A number in the exponent changes x-coordinates in the opposite way. A minus sign in each place gives a different reflection.",
-    );
-  },
-  (i) => {
-    const a = at([5, -2, 3, 1 / 2, -6, 4, -3, 2, -4, 1 / 4, 6, -5], i);
+    const a = at([-5, -2, -3, -1 / 2, -6, -4, -7, -1 / 5, -8, -1 / 4, -9, -1 / 3], i);
     const h = at([-2, 3, 1, -4, 2, 5, -1, -3, 4, 6, -5, 7], i);
     const k = at([-4, 6, 2, -1, 5, -3, 7, 1, -2, 3, -6, 4], i);
     const b = at([3, 2, 5, 4, 10, 2, 3], i);
@@ -600,17 +576,18 @@ const combined = rotate(
     const right = notation(a, h, k);
     const other = [notation(a, -h, k), notation(a, h, -k), notation(a, -h, -k)];
     return q(
-      `Let f(x) = ${b}^x. Write g(x) = ${rule(a, String(b), input(h), k)} with function notation. Then use the transformations. The point ${point(p, b ** p)} is on f. Find its matching point on g.`,
+      `Let f(x) = ${b}^x. Write g(x) = ${rule(a, String(b), input(h), k)} with function notation. Then use the transformations. The point ${point(p, b ** p)} is on f. Find its matching point on g. ${FRACTION}`,
       [
         choice("g in function notation", right, ...other),
         ["x-coordinate of the matching point", p + h],
         ["y-coordinate of the matching point", a * b ** p + k],
+        ["Factor of the vertical dilation (positive number)", Math.abs(a)],
       ],
       "Replace the complete power by f with the same input. Then move the point: change the x-coordinate for the input, and change the y-coordinate for the output.",
     );
   },
   (i) => {
-    const a = at([2, -5, 1 / 2, -3, 3, -2, 1 / 3, 4, -1 / 2, 5, -4, -6], i);
+    const a = at([-2, -5, -1 / 2, -3, -7, -8, -1 / 3, -4, -3 / 2, -9, -10, -6], i);
     const h = at([3, -2, -5, 1, -4, 6, 2, -1, 4, -3, 5, -6], i);
     const k = at([-5, 4, 1, -2, 7, 3, -6, 2, 9, -8, 6, -1], i);
     const x = at([4, 1, 6, 3, 2], i);
@@ -631,22 +608,6 @@ const combined = rotate(
       "The change in parentheses acts on the x-coordinate. The number in front multiplies the y-coordinate. Then add the last number.",
     );
   },
-  (i) => {
-    const kind = at([2, 3, 3, 2, 2, 3, 2, 3, 3, 2, 2, 3], i);
-    const m = at([2, -1, 1, 3, 4, -2, -3, 5, -4, 6, 1, 7], i);
-    const move = at([4, 5, -3, 2, -6, 3, 7, -5, 1, -2, -4, -8], i);
-    const base = at(["5", "1.4", "3", "2", "6"], i);
-    const g = kind === 2 ? rule(2, base, "x", 2 * m + move) : rule(1, base, "2x", m + move);
-    return q(
-      `Two steps change the graph of f(x) = ${rule(1, base, "x", m)} to the graph of g(x) = ${g}. The first step changes the complete graph of f. The second step is a vertical translation. Find the two steps.`,
-      [
-        ["First step", FIRST[kind], FIRST],
-        ["Number added to the power, after the first step only", kind === 2 ? 2 * m : m],
-        ["Second step: vertical translation, in units (negative for down)", move],
-      ],
-      "First compare the two exponential parts. Then do this step for the complete rule of f, with its added number. Compare the result with g.",
-    );
-  },
 );
 
 // ---------- 274: common point ----------
@@ -656,7 +617,7 @@ const commonPoint = rotate(
   (i) => {
     const [b, c] = at(twoBases, i);
     const a = at([1, 1, 4, 1, -1, 3, 1, 5, -2, 1, 6, 1], i);
-    const k = at([3, -4, 2, 6, 5, -7, -1, 1, 8, -9, -2, 10], i);
+    const k = at([3, -4, 2, 6, 5, -7, -1, 1, 8, -9, -2, 10], i + Math.floor(i / 12));
     return q(
       `The graphs of g(x) = ${rule(a, b, "x", k)} and h(x) = ${rule(a, c, "x", k)} meet at one point. Find the value of each power at that point. Then give the coordinates of the point.`,
       [
@@ -668,38 +629,10 @@ const commonPoint = rotate(
     );
   },
   (i) => {
-    const [b, c] = at(twoBases, i + 5);
-    const h = at([2, -3, 5, -1, 4, -6, 1, -2, 3, -5, 7, -4], i);
-    const a = at([1, 3, 1, 1, -1, 2, 1, 1, 4, 1, -3, 1], i);
-    const k = at([4, -2, 7, 1, 3, -5, -6, 9, -1, 2, 8, -8], i);
-    return q(
-      `The graphs of g(x) = ${rule(a, b, input(h), k)} and h(x) = ${rule(a, c, input(h), k)} meet at one point. Each function has the same exponent. Give the coordinates of the common point.`,
-      [
-        ["x-coordinate", h],
-        ["y-coordinate", a + k],
-      ],
-      "Different positive bases have the same power for one exponent only. Find the x-value that gives this exponent.",
-    );
-  },
-  (i) => {
-    const [b, c] = at(twoBases, i + 9);
-    const a = at([1, 2, 1, -1, 5, 1, 3, 1, -4, 1, 2, 6], i);
-    const a2 = at([4, 1, -2, 3, 2, 5, 1, 7, 1, -1, 6, 3], i);
-    const k = at([3, 5, -2, 8, -6, 1, 4, -3, 9, 2, -7, -1], i);
-    return q(
-      `The graph of g(x) = ${rule(a, b, "x", k)} and the graph of h(x) = ${rule(a2, c)} + n meet on the y-axis. Find the common point and the number n.`,
-      [
-        ["y-coordinate of the common point", a + k],
-        ["n", a + k - a2],
-      ],
-      "Each point on the y-axis has the x-coordinate 0. Find the height of g there. The height of h must be the same.",
-    );
-  },
-  (i) => {
     const [small, large] = at(mixed(pairs([2, 3, 4], [5, 6, 7, 8]), 5), i);
     const swap = i % 2 === 1;
     const [b, c] = swap ? [large, small] : [small, large];
-    const k = at([3, -2, 5, 1, -4, 6, 4, -1, 2, -3, 7, 8], i);
+    const k = at([3, -2, 5, 1, -4, 6, 4, -1, 2, -3, 7, 8], i + Math.floor(i / 12));
     const down = i % 3 === 2;
     const a = down ? -1 : 1;
     const side = i % 4 < 2 ? 1 : -1;
@@ -739,7 +672,9 @@ const commonPoint = rotate(
 // ---------- 275: equivalent transformations ----------
 
 const STATEMENTS = ["Only Jennifer", "Only James", "Both students", "Neither student"];
-const equivalents = rotate(
+const PRODUCT_PROPERTY =
+  "Property of exponents: when you multiply powers with the same base, you add the exponents. For example, 2^(x + 3) = 2^x × 2^3.";
+const equivalentForms = rotate(
   (i) => {
     const [b, n] = at(
       [
@@ -855,15 +790,16 @@ const equivalents = rotate(
       ],
       i,
     );
-    const k = at([1, -6, 4, 10, -3, 5, 7, -8, 2, -5, 12, -2], i);
+    const parent = rule(a, String(b));
     return q(
-      `The functions f(x) = ${rule(a, String(b), `x + ${n}`, k)} and g(x) = A(${b})^x${plus(k)} have the same graph. Use a property of exponents to find A. Then find the horizontal move that gives this graph from the graph of y = ${rule(a, String(b), "x", k)}.`,
+      `The functions f(x) = ${rule(a, String(b), `x + ${n}`)} and g(x) = A(${b})^x have the same graph. Use a property of exponents to find A. Then describe this graph in two ways as a transformation of y = ${parent}.`,
       [
         ["A", a * b ** n],
+        [`Factor of the vertical dilation of y = ${parent}`, b ** n],
         ["Direction of the horizontal move", sideways(-n), MOVES],
         ["Number of units", n],
       ],
-      `Write ${b}^(x + ${n}) as ${b}^x times one number. Then multiply this number by the number in front.`,
+      `Write ${b}^(x + ${n}) as ${b}^x times one number. This number multiplies each height of y = ${parent}.`,
     );
   },
   (i) => {
@@ -893,17 +829,23 @@ const equivalents = rotate(
       "The graph of g is higher at each x",
     ];
     return q(
-      `Compare the graphs of f(x) = ${rule(1, String(b), `x + ${n}`)} and g(x) = ${C}(${b})^x. Write f(x) as a number times ${b}^x. Compare the graphs. Then describe f as a translation of y = ${b}^x.`,
+      `Compare the graphs of f(x) = ${rule(1, String(b), `x + ${n}`)} and g(x) = ${C}(${b})^x. Write f(x) as a number times ${b}^x. Compare the graphs. Then describe f as a dilation and as a translation of y = ${b}^x.`,
       [
         [`Exponent p in ${b}^(x + ${n}) = ${b}^x × ${b}^p`, n],
         [`Number that multiplies ${b}^x in f`, A],
         ["Comparison", NAMES[kind], NAMES],
+        [`Type of the dilation from y = ${b}^x to f`, scale(A), SCALES],
         [`Direction of the translation from y = ${b}^x to f`, sideways(-n), MOVES],
       ],
       "When you multiply powers with the same base, you add the exponents. Use this rule from right to left.",
     );
   },
 );
+/** The prompt gives the property, because its own lesson is later. */
+const equivalents = (seed: number): Question => {
+  const question = equivalentForms(seed);
+  return { ...question, prompt: `${question.prompt} ${PRODUCT_PROPERTY}` };
+};
 
 // ---------- 276: equation from a description ----------
 
@@ -914,14 +856,13 @@ const stretchWords = (s: number) =>
 const writeRule = rotate(
   (i) => {
     const s = at([4, 1 / 2, 3, 5, 1 / 3, 2, 6, 1 / 4, 7, 3 / 2, 2 / 3, 8], i);
-    const sign = i % 2 ? 1 : -1;
     const h = at([2, -3, -1, 4, 5, -2, 1, 3, -4, 6, -5, -6], i);
     const k = at([7, -5, 2, -1, -3, 6, 4, -8, 1, -2, 9, 3], i);
     const base = at(["3", "2", "5", "8", "4"], i);
     return q(
-      `Start with the graph of f(x) = ${rule(1, base)}. ${stretchWords(s)} ${sign < 0 ? "Reflect it across the x-axis. " : ""}Then move it ${units(h)} ${h > 0 ? "right" : "left"} and ${units(k)} ${k > 0 ? "up" : "down"}. ${FORM(base, "x − h")} ${FRACTION}`,
+      `Start with the graph of f(x) = ${rule(1, base)}. ${stretchWords(s)} Reflect it across the x-axis. Then move it ${units(h)} ${h > 0 ? "right" : "left"} and ${units(k)} ${k > 0 ? "up" : "down"}. ${FORM(base, "x − h")} ${FRACTION}`,
       [
-        ["a", sign * s],
+        ["a", -s],
         ["h", h],
         ["k", k],
       ],
@@ -929,41 +870,33 @@ const writeRule = rotate(
     );
   },
   (i) => {
-    const c = at([3, 1 / 4, 2, 1 / 2, 5, 1 / 3, 4, 1 / 5, 6, 1 / 6, 10, 1 / 8], i);
-    const k = at([6, -3, -5, 3, 1, -2, 7, 4, -1, -6, 2, 5], i);
-    const base = at(["2", "5", "3", "6", "7"], i);
-    return q(
-      `${c > 1 ? "Compress" : "Stretch"} the graph of f(x) = ${rule(1, base)} horizontally by a factor of ${frac(1 / c)}. Then move it ${units(k)} ${k > 0 ? "up" : "down"}. Write the new rule as g(x) = (${base})^(cx) + k. ${FRACTION}`,
-      [
-        ["c", c],
-        ["k", k],
-      ],
-      "The factor multiplies each x-coordinate. Think about the point with x = 1. Find its new x-coordinate. The exponent at the new x-coordinate must still be 1.",
-    );
-  },
-  (i) => {
     const m = at([7, 3, 1, -2, 4, -6, 5, 2, -4, 6, -1, 8], i);
-    const base = at(["6", "2", "3", "5", "4", "1/2"], i);
+    const base = at(["6", "2", "3", "5", "4", "1/2"], i + Math.floor(i / 12));
     const n = at([2, 5, 3, 4, 6], i);
     const [text, a, h, k] = [
       [
-        `Stretch it vertically by a factor of ${n}. Then move it ${n} units down and ${n + 1} units left.`,
-        n,
-        -(n + 1),
-        n * m - n,
-      ],
-      [`Stretch it vertically by a factor of ${n}. Then move it ${n} units right.`, n, n, n * m],
-      [
-        `Compress it vertically by a factor of 1/2. Then move it ${n} units right.`,
-        1 / 2,
-        n,
-        m / 2,
-      ],
-      [
-        `Move it ${n} units left and ${n} units up. Then stretch it vertically by a factor of 2.`,
-        2,
+        `Stretch it vertically by a factor of ${n} and reflect it across the x-axis. Then move it ${n} units down and ${n + 1} units left.`,
         -n,
-        2 * (m + n),
+        -(n + 1),
+        -n * m - n,
+      ],
+      [
+        `Reflect it across the x-axis. Compress it vertically by a factor of 1/2. Then move it ${n} units right and ${n + 1} units up.`,
+        -1 / 2,
+        n,
+        -m / 2 + n + 1,
+      ],
+      [
+        `Move it ${n} units left and ${n} units up. Then stretch it vertically by a factor of 2 and reflect it across the x-axis.`,
+        -2,
+        -n,
+        -2 * (m + n),
+      ],
+      [
+        `Move it ${n} units right and ${n + 1} units down. Then reflect it across the x-axis and stretch it vertically by a factor of 3.`,
+        -3,
+        n,
+        -3 * (m - n - 1),
       ],
     ][i % 4] as [string, number, number, number];
     return q(
@@ -973,62 +906,7 @@ const writeRule = rotate(
         ["h", h],
         ["k", k],
       ],
-      "Do the steps in the given order. A vertical dilation changes each term of the rule at that time.",
-    );
-  },
-  (i) => {
-    const base = at(["2", "4", "5", "3", "7", "6", "9"], i);
-    const n = 2 + ((i * 3) % 7);
-    const base2 = at(["3", "8", "2", "10", "5"], i);
-    const n2 = 2 + ((i * 5) % 6);
-    const all = (b: string, v: number) =>
-      [
-        [`moved ${v} units left`, rule(1, b, `x + ${v}`)],
-        [`moved ${v} units right`, rule(1, b, `x − ${v}`)],
-        [`moved ${v} units up`, rule(1, b, "x", v)],
-        [`moved ${v} units down`, rule(1, b, "x", -v)],
-        [`stretched vertically by a factor of ${v}`, rule(v, b)],
-        [`compressed vertically by a factor of 1/${v}`, rule(1 / v, b)],
-        [`stretched horizontally by a factor of ${v}`, rule(1, b, `x/${v}`)],
-        [`compressed horizontally by a factor of 1/${v}`, rule(1, b, `${v}x`)],
-      ] as const;
-    // The wrong rules use the same number in a different position.
-    const wrong = [
-      [1, 2, 3],
-      [0, 3, 2],
-      [0, 3, 4],
-      [1, 2, 5],
-      [7, 2, 5],
-      [6, 3, 4],
-      [7, 5, 4],
-      [6, 4, 5],
-    ];
-    const pick = (label: string, b: string, v: number, kind: number) => {
-      const rules = all(b, v);
-      return choice(label, rules[kind][1], ...wrong[kind].map((w) => rules[w][1]));
-    };
-    // Part 1 is a translation. Part 2 is a dilation.
-    const [one, two] = [i % 4, 4 + ((i + Math.floor(i / 4)) % 4)];
-    return q(
-      `Part 1: The graph of f(x) = ${rule(1, base)} is ${all(base, n)[one][0]}. Choose the new rule. Part 2: The graph of p(x) = ${rule(1, base2)} is ${all(base2, n2)[two][0]}. Choose the new rule.`,
-      [pick("Part 1: new rule", base, n, one), pick("Part 2: new rule", base2, n2, two)],
-      "First decide if the change acts on the output or on the input. A change of the input is in the exponent and has the opposite effect.",
-    );
-  },
-  (i) => {
-    const mirror = at([1, 2, 0], i);
-    const s = at([2, 3 / 2, 5, 1 / 2, 3, 4, 8, 1 / 4, 6, 1 / 3, 7, 3], i);
-    const k = at([-3, 4, 1, 6, -2, -5, 8, 3, -1, 2, -7, 5], i);
-    const base = at(["3", "2", "6", "4", "5"], i);
-    const [a, c] = [mirror === 1 ? s : -s, mirror === 0 ? 1 : -1];
-    return q(
-      `Start with the graph of f(x) = ${rule(1, base)}. Reflect it across ${["the x-axis", "the y-axis", "the x-axis and across the y-axis"][mirror]}. ${stretchWords(s)} Then move it ${units(k)} ${k > 0 ? "up" : "down"}. ${FORM(base, "cx")} ${FRACTION}`,
-      [
-        ["a", a],
-        ["c", c],
-        ["k", k],
-      ],
-      "One reflection changes the sign of each output. The other reflection changes the sign of the input. Decide where each minus sign goes.",
+      "Do the steps in the given order. A reflection or a vertical dilation changes each term of the rule at that time.",
     );
   },
 );
@@ -1054,26 +932,6 @@ const curve = (
 });
 /** Keeps the rows with a graph that is not too high to read. */
 const fits = (heights: number[]) => Math.max(0, 1, ...heights) - Math.min(0, ...heights) <= TOP;
-const scaled = mixed(
-  pairs(
-    [
-      [1, 2],
-      [-1, 2],
-      [2, 2],
-      [3, 2],
-      [-2, 2],
-      [-3, 2],
-      [1, 3],
-      [-1, 3],
-      [2, 3],
-      [-2, 3],
-      [1, 5],
-      [-1, 5],
-    ],
-    [-3, 2, -1, 4, 1, 3, -4, 5, -2],
-  ).filter(([[a, b], k]) => fits([k, a * b ** 1.1 + k])),
-  17,
-);
 const moved = mixed(
   pairs(
     [
@@ -1095,73 +953,55 @@ const moved = mixed(
   19,
 );
 const LINE = "The dashed line is the horizontal asymptote.";
-const graphRule = rotate(
-  (i) => {
-    const [[a, b], k] = at(scaled, i);
-    return q(
-      `The graph is a transformation of y = ${b}^x. ${LINE} There is no horizontal translation. Write the rule as g(x) = a(${b})^x + k.`,
-      [
-        ["a", a],
-        ["k", k],
-      ],
-      "The asymptote of the parent function is y = 0. Its graph is 1 unit above the asymptote at x = 0. Measure the same distance on the new graph.",
-      curve((x) => a * b ** x + k, -4, 1.1, k, [0, 1]),
-    );
-  },
-  (i) => {
-    const [[b, h], k] = at(moved, i);
-    const end = h + (b === 2 ? 2.1 : 1.1);
-    return q(
-      `The graph is a translation of y = ${b}^x. ${LINE} There is no reflection and no dilation. Write the rule as g(x) = (${b})^(x − h) + k.`,
-      [
-        ["h", h],
-        ["k", k],
-      ],
-      "Find the point of the parent function that is 1 unit above its asymptote. Find the point of the new graph with the same distance from the dashed line.",
-      curve((x) => b ** (x - h) + k, h - 4, end, k, [h, h + 1]),
-    );
-  },
-  (i) => {
-    const [[a, b], k] = at(scaled, i * 3 + 20);
-    const c = i % 2 ? 1 : -1;
-    const f = (x: number) => a * b ** (c * x) + k;
-    return q(
-      `The graph is a transformation of y = ${b}^x. ${LINE} There is no horizontal translation. The rule is g(x) = a(${b})^E + k. The exponent E is x or −x. Find the three parts of the rule.`,
-      [
-        ["a", a],
-        ["E", c > 0 ? "x" : "−x", ["x", "−x"]],
-        ["k", k],
-      ],
-      "See on which side the curve comes near to the dashed line. The parent function does this on the left. Then measure the distance from the dashed line at x = 0.",
-      c > 0 ? curve(f, -4, 1.1, k, [0, 1]) : curve(f, -1.1, 4, k, [0, -1]),
-    );
-  },
-  (i) => {
-    const [[b, h], up] = at(moved, i * 2 + 25);
-    if (i % 2) {
-      const from = h - (b === 2 ? 2.1 : 1.1);
-      return q(
-        `The graph is a transformation of y = ${b}^x. ${LINE} There is no dilation. Write the rule as g(x) = (${b})^(n − x) + k.`,
-        [
-          ["n", h],
-          ["k", up],
-        ],
-        "The exponent is 0 at the point that is 1 unit from the dashed line. Find the x-coordinate of this point. Then find n.",
-        curve((x) => b ** (h - x) + up, round(from, 1), h + 4, up, [h, h - 1]),
-      );
-    }
-    const k = -up;
-    return q(
-      `The graph is a transformation of y = ${b}^x. ${LINE} The graph has a reflection and no dilation. Write the rule as g(x) = −(${b})^(x − h) + k.`,
-      [
-        ["h", h],
-        ["k", k],
-      ],
-      "The exponent is 0 at the point that is 1 unit from the dashed line. Find the x-coordinate of this point. Then find h.",
-      curve((x) => -(b ** (x - h)) + k, h - 4, round(h + (b === 2 ? 2.1 : 1.1), 1), k, [h, h + 1]),
-    );
-  },
+const translatedRule = (i: number): Question => {
+  const [[b, h], k] = at(moved, i);
+  const end = h + (b === 2 ? 2.1 : 1.1);
+  return q(
+    `The graph is a translation of y = ${b}^x. ${LINE} There is no reflection and no dilation. Write the rule as g(x) = (${b})^(x − h) + k.`,
+    [
+      ["h", h],
+      ["k", k],
+    ],
+    "Find the point of the parent function that is 1 unit above its asymptote. Find the point of the new graph with the same distance from the dashed line.",
+    curve((x) => b ** (x - h) + k, h - 4, end, k, [h, h + 1]),
+  );
+};
+/** Each row has a vertical dilation and at least one reflection. c = −1 reflects across the y-axis. */
+const reflected = mixed(
+  pairs(
+    [
+      [2, 2],
+      [-2, 2],
+      [3, 2],
+      [-3, 2],
+      [4, 2],
+      [-4, 2],
+      [2, 3],
+      [-2, 3],
+      [-3, 3],
+      [-2, 4],
+    ],
+    [-3, 2, -1, 4, 1, 3, -4, 5, -2, -5, 6, -6],
+  )
+    .filter(([[a, b], k]) => fits([k, a * b ** 1.1 + k]))
+    .flatMap(([[a, b], k]) => (a < 0 ? [1, -1] : [-1]).map((c) => ({ a, b, k, c }))),
+  11,
 );
+/** The rule of a graph with a vertical dilation and a reflection. */
+const scaledRule = (i: number): Question => {
+  const { a, b, k, c } = at(reflected, i);
+  const f = (x: number) => a * b ** (c * x) + k;
+  return q(
+    `The graph is a transformation of y = ${b}^x. ${LINE} There is no horizontal translation. The rule is g(x) = a(${b})^E + k. The exponent E is x or −x. Find the three parts of the rule.`,
+    [
+      ["a", a],
+      ["E", c > 0 ? "x" : "−x", ["x", "−x"]],
+      ["k", k],
+    ],
+    "See on which side the curve comes near to the dashed line. The parent function does this on the left. Then measure the distance from the dashed line at x = 0.",
+    c > 0 ? curve(f, -4, 1.1, k, [0, 1]) : curve(f, -1.1, 4, k, [0, -1]),
+  );
+};
 
 // ---------- compound interest ----------
 
@@ -1172,7 +1012,6 @@ const QUARTERLY: Frequency = ["quarterly", 4, "quarter"];
 const MONTHLY: Frequency = ["monthly", 12, "month"];
 const WEEKLY: Frequency = ["weekly", 52, "week"];
 const DAILY: Frequency = ["daily", 365, "day"];
-const PERIODS = [YEARLY, HALF, QUARTERLY, MONTHLY, WEEKLY, DAILY];
 /** The number of compounding periods in a year, as text. */
 const inYear = ([, n]: Frequency) =>
   n === 52 ? " Use 52 weeks in a year." : n === 365 ? " Use 365 days in a year." : "";
@@ -1364,19 +1203,18 @@ const compoundModel = rotate(
     );
   },
   (i) => {
-    const when = at([MONTHLY, QUARTERLY, YEARLY, DAILY, HALF, WEEKLY, QUARTERLY], i);
-    const r = at([6, 3.2, 0.9, 11, 4.75, 7.5, 1.4, 0.5, 9.1], i);
+    const when = at([MONTHLY, QUARTERLY, YEARLY, HALF, QUARTERLY], i);
+    const r = at([6, 3.2, 0.9, 11, 4.8, 7.5, 1.2, 9.6, 2.4], i);
     const P = 250 * (3 + ((i * 5) % 12));
-    const names = PERIODS.map(([word]) => word.replace(/^./, (c) => c.toUpperCase()));
-    const [word, n] = when;
     return q(
-      `The model A = ${num(P)}(1 + ${round(r / 100, 6)}${n === 1 ? "" : `/${n}`})^${n === 1 ? "t" : `(${n}t)`} gives a bank balance after t years, in dollars. Find the financial terms in the model.`,
+      `${at(savers, i + 3)} borrows $${num(P)}. The loan has ${r}% annual interest, compounded ${when[0]}. There are no payments. Write the debt after t years as A = P(B)^(kt). Then find the debt after one compounding period.`,
       [
-        ["First deposit, in dollars", P],
-        ["Annual interest rate, as a percent", r],
-        ["Compounding", names[PERIODS.findIndex((p) => p[0] === word)], names],
+        ["P", P],
+        ["B, to the nearest millionth", round(1 + r / 100 / when[1], 6)],
+        ["k", when[1]],
+        [`Debt after one ${when[2]}, in dollars, ${CENT}`, round(P * (1 + r / 100 / when[1]))],
       ],
-      "The number in front is the amount at t = 0. Compare the parentheses with 1 + r/n. Change r from a decimal to a percent.",
+      "The debt grows as a bank balance grows. Divide the annual rate by the number of periods in one year. Then add 1.",
     );
   },
   (i) => {
@@ -1521,16 +1359,16 @@ const percentRate = rotate(
     );
   },
   (i) => {
-    const k = at([4, 2, 3, 5, 1.5, 8, 2.5, 6, 1.2, 10, 1.75, 7, 3.5, 1.1, 9], i);
-    const N = at([50, 300, 80, 120, 400, 25, 60, 200, 900, 35], i);
+    const k = at([4, 0.8, 3, 0.35, 1.5, 0.05, 2.5, 0.92, 1.2, 10, 0.75, 7, 0.45, 1.1, 0.6], i);
+    const N = at([50, 300, 80, 120, 400, 200, 60, 500, 900, 35], i);
     return q(
-      `A quantity becomes ${k} times as large every year. A student says that the growth rate is ${num(round(100 * k, 6))}% per year. Check this statement with a quantity of ${N}.`,
+      `Each year, a quantity is ${k} times the quantity of the year before. A student says that the percent rate of change is ${num(round(100 * k, 6))}% per year. Check this statement with a quantity of ${N}. ${SIGNED}`,
       [
         ["Quantity after one year", round(k * N, 6)],
-        ["Increase in the first year", round(k * N - N, 6)],
-        ["Correct growth rate, as a percent per year", round(100 * k - 100, 6)],
+        ["Change in the first year (negative for a decrease)", round(k * N - N, 6)],
+        ["Correct percent rate of change per year", round(100 * k - 100, 6)],
       ],
-      "The growth rate compares the increase with the old quantity. It does not compare the complete new quantity with the old quantity.",
+      "The percent rate compares the change with the old quantity. It does not compare the complete new quantity with the old quantity.",
     );
   },
 );
@@ -1726,23 +1564,6 @@ const twoPoints = (rows: [a: number, b: number, x1: number, x2: number][]) => (i
     `Substitute each point in y = a(b)^x. Divide the two equations to remove a. The quotient is a power of b with the exponent ${x1 < 0 ? `${x2} − (${num(x1)})` : `${x2} − ${x1}`}.`,
   );
 };
-const graphPoints: [number, number, number][] = [
-  [3, 2, 1],
-  [1, 3, 2],
-  [4, 0.5, -1],
-  [1, 4, 1],
-  [2, 2, 2],
-  [1, 0.25, -1],
-  [2, 5, 1],
-  [2, 3, 1],
-  [3, 1 / 3, -1],
-  [1, 2, 3],
-  [1, 0.5, -3],
-  [2, 0.5, -2],
-  [4, 1.5, 2],
-  [4, 2, 1],
-  [2, 0.2, -1],
-];
 const fromPoints = rotate(
   twoPoints([
     [10, 3, 2, 4],
@@ -1809,30 +1630,29 @@ const fromPoints = rotate(
       "Write the data as two points. Divide the outputs to remove a. Decide how many times the factor acts between the two points.",
     );
   },
-  (i) => {
-    const [a, b, x] = at(graphPoints, i);
-    const f = (v: number) => a * b ** v;
-    const up = b > 1;
-    const edge = up ? x + 0.05 : x - 0.05;
-    return q(
-      `${situation(b, i, true)} The graph shows y. The x-axis is its asymptote. The curve passes through grid points at x = 0 and at x = ${num(x)}. Write the model y = a(b)^x with b > 0. ${FRACTION}`,
-      [
-        ["a", a],
-        ["b", b],
-      ],
-      "Read the two grid points on the curve. The point at x = 0 gives one of the numbers directly. Substitute the other point to find b.",
-      {
-        kind: "curve",
-        points: up ? samples(-4, edge, 81, f) : samples(edge, 4, 81, f),
-        description: `An exponential curve through ${point(0, f(0))} and ${point(x, round(f(x), 6))}. It gets nearer and nearer to the x-axis on the ${up ? "left" : "right"}.`,
-      },
-    );
-  },
+  twoPoints([
+    [6, 3, 1, 4],
+    [5, 4, 2, 4],
+    [64, 0.5, 2, 5],
+    [12, 5, 1, 3],
+    [7, 2, -2, 3],
+    [54, 1 / 3, 1, 3],
+    [2, 7, 1, 3],
+    [16, 2.5, 1, 3],
+    [11, 2, 2, 6],
+    [25, 0.4, -1, 1],
+    [1, 6, 2, 4],
+    [81, 2 / 3, 2, 4],
+    [0.5, 4, 1, 3],
+    [15, 2, 2, 5],
+    [20, 1.5, 1, 4],
+  ]),
 );
 
 // ---------- 287: equivalent factor for a time unit ----------
 
 const TEN_THOUSANDTH = "to the nearest ten-thousandth";
+const POWER_RULE = "Use the property (b^m)^n = b^(mn).";
 /** The time units. Each larger unit contains the given number of smaller units. */
 const unitPairs: [large: string, small: string, count: number][] = [
   ["year", "quarter", 4],
@@ -1865,7 +1685,7 @@ const rewriteFactor = rotate(
     const a = 100 + ((i * 5 + 6) % 12) * 50;
     const thing = at(["a population", "the value of a coin in dollars", "the number of cells"], i);
     return q(
-      `P(t) = ${num(a)}(${b})^(${n}t) gives ${thing} after t years. Write the rule as P(t) = a(c)^t. Then c is the factor for one year.`,
+      `P(t) = ${num(a)}(${b})^(${n}t) gives ${thing} after t years. Write the rule as P(t) = a(c)^t. Then c is the factor for one year. ${POWER_RULE}`,
       [
         ["a", a],
         ["c, as an exact decimal", round(b ** n, 9)],
@@ -1902,7 +1722,7 @@ const rewriteFactor = rotate(
       i,
     );
     return q(
-      `The ${thing} after t ${unit}s is y = ${num(a)}(${num(c ** n)})^(t/${n}). Write the rule as y = ${num(a)}(c)^t, with c > 0. Then find y at t = 1.`,
+      `The ${thing} after t ${unit}s is y = ${num(a)}(${num(c ** n)})^(t/${n}). Write the rule as y = ${num(a)}(c)^t, with c > 0. Then find y at t = 1. ${POWER_RULE}`,
       [
         ["c, as an exact decimal", c],
         ["y at t = 1", round(a * c, 6)],
@@ -1916,7 +1736,7 @@ const rewriteFactor = rotate(
     const a = 200 + ((i * 5) % 12) * 75;
     const t = 2 + (i % 4);
     return q(
-      `A(t) = ${num(a)}(${b})^t gives an amount after t ${large}s. One ${large} has ${n} ${small}${small === "half year" ? "s (2 × 6 months)" : "s"}. Write the rule as A(t) = ${num(a)}(c)^(kt), where c is the factor for one ${small}. Use a calculator.`,
+      `A(t) = ${num(a)}(${b})^t gives an amount after t ${large}s. One ${large} has ${n} ${small}${small === "half year" ? "s (2 × 6 months)" : "s"}. Write the rule as A(t) = ${num(a)}(c)^(kt), where c is the factor for one ${small}. ${POWER_RULE} The positive number with c^n = b is c = b^(1/n). Use a calculator.`,
       [
         ["k", n],
         [`c, ${TEN_THOUSANDTH}`, round(b ** (1 / n), 4)],
@@ -1931,7 +1751,7 @@ const rewriteFactor = rotate(
     const rate = at([0.4, 0.3, 0.05, 0.12, 0.25, 0.08, 0.5, 0.15, 0.35, 0.2, 0.6, 0.1], i);
     const unit = s > 60 ? "°F" : "°C";
     return q(
-      `The temperature of water after t minutes is T(t) = ${s} + ${d}(2.72)^(−${rate}t), in ${unit}. Rewrite the function so that the coefficient of t in the exponent is 1. The new form is T(t) = m + n(c)^t. Use a calculator.`,
+      `The temperature of water after t minutes is T(t) = ${s} + ${d}(2.72)^(−${rate}t), in ${unit}. Rewrite the function so that the coefficient of t in the exponent is 1. The new form is T(t) = m + n(c)^t. ${POWER_RULE} Use a calculator.`,
       [
         ["m", s],
         ["n", d],
@@ -1956,7 +1776,7 @@ const rewriteFactor = rotate(
           `${num(a)}(${b}^(1/${n}))^(t/${n})`,
         ];
     return q(
-      `The model A(t) = ${num(a)}(${b})^${toLarge ? `(${n}t)` : "t"} gives an amount after t ${large}s. Choose the equal expression that has the factor for one ${toLarge ? large : small} in parentheses. Then calculate this factor. One ${large} has ${n} ${small}s.`,
+      `The model A(t) = ${num(a)}(${b})^${toLarge ? `(${n}t)` : "t"} gives an amount after t ${large}s. Choose the equal expression that has the factor for one ${toLarge ? large : small} in parentheses. Then calculate this factor. One ${large} has ${n} ${small}s. ${POWER_RULE}`,
       [
         turned(choice("Equal expression", correct, ...others), i + (i >> 2)),
         [
@@ -2066,31 +1886,34 @@ const effectiveRate = rotate(
     );
   },
   (i) => {
-    const [b, n, small] = at(
+    const [thing, change, small, n] = at(
       [
-        [1.02, 4, "quarter"],
-        [0.97, 12, "month"],
-        [1.004, 12, "month"],
-        [0.9, 4, "quarter"],
-        [1.06, 2, "half year"],
-        [0.995, 12, "month"],
-        [1.0115, 4, "quarter"],
-        [1.0011, 52, "week"],
-        [0.94, 2, "half year"],
-        [1.03, 4, "quarter"],
-        [0.998, 52, "week"],
-        [1.0075, 12, "month"],
-      ] as [number, number, string][],
+        ["The population of a village", 2, "quarter", 4],
+        ["The value of a tractor", -3, "month", 12],
+        ["The balance of a loan", 0.4, "month", 12],
+        ["The number of salmon in a river", -10, "quarter", 4],
+        ["The number of streams of a song", 6, "half year", 2],
+        ["The value of a boat", -0.5, "month", 12],
+        ["The amount of trash in a landfill", 1.15, "quarter", 4],
+        ["The balance of a savings plan", 0.11, "week", 52],
+        ["The number of landline phones", -6, "half year", 2],
+        ["The price of a flight", 3, "quarter", 4],
+        ["The area of a glacier", -0.2, "week", 52],
+        ["The number of electric cars", 0.75, "month", 12],
+      ] as [string, number, string, number][],
       i,
     );
     const a = 300 + ((i * 7) % 12) * 125;
+    const f = 1 + change / 100;
     return q(
-      `The model A(t) = ${num(a)}(${b})^(${n}t) gives an amount after t years. Find the percent change for one ${small}. Then find the effective percent change for one year. ${SIGNED} ${AFTER}`,
+      `${thing} ${change > 0 ? "increases" : "decreases"} by ${Math.abs(change)}% every ${small}. One year has ${n} ${small}s. The amount now is ${num(a)}. Write the amount after t years as A(t) = P(B)^(kt). B is the factor for one ${small}. Then find the effective percent change for one year. ${SIGNED} ${AFTER}`,
       [
-        [`Percent change for one ${small}, as an exact decimal`, round(100 * (b - 1), 6)],
-        [`Effective percent change for one year, ${HUNDREDTH}`, round(100 * (b ** n - 1), 2)],
+        ["P", a],
+        ["B, as an exact decimal", round(f, 6)],
+        ["k", n],
+        [`Effective percent change for one year, ${HUNDREDTH}`, round(100 * (f ** n - 1), 2)],
       ],
-      `The number in parentheses is the factor for one ${small}. Find the factor for a complete year. Compare each factor with 1.`,
+      `Write the percent change as a factor for one ${small}. This factor acts ${n} times in one year. Compare the result with 1.`,
     );
   },
 );
@@ -2419,7 +2242,8 @@ const skills: [string, (seed: number) => Question][] = [
   ["determine-and-justify-the-common-point-of-two-exponential-functions", commonPoint],
   ["justify-equivalent-exponential-transformations-using-properties-of-exponents", equivalents],
   ["write-a-transformed-exponential-equation-from-a-verbal-description", writeRule],
-  ["write-equations-for-transformed-exponential-functions-given", graphRule],
+  ["write-equations-for-transformed-exponential-functions-given", translatedRule],
+  ["write-equations-for-dilated-and-reflected-exponential-functions-from-graphs", scaledRule],
   ["apply-the-compound-interest-formula-to-investment-and-deprec", compoundBalance],
   ["determine-the-percent-growth-rate-from-an-exponential-growth-factor", percentRate],
   ["write-a-compound-interest-model-from-financial-terms", compoundModel],

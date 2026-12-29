@@ -3,7 +3,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.6.1.find-areas-of-parallelograms-and-rhombuses-using-appropriate",
+        "skill": "",
         "question": "A rhombus has diagonals of 18 cm and 11 cm. Find its area in square centimeters.",
         "answer": 99,
         "wrong": [
@@ -16,7 +16,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.6.1.find-areas-of-parallelograms-and-rhombuses-using-appropriate",
+        "skill": "",
         "question": "A parallelogram has an area of 132 square centimeters. Its base is 12 cm. The side next to the base is 13 cm. Find the height for the 12 cm base, in centimeters.",
         "answer": 11,
         "wrong": [
@@ -29,7 +29,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.6.1.find-areas-of-trapezoids-and-kites-solve-real-world-area-pro",
+        "skill": "",
         "question": "A kite has an area of 152 square inches. One diagonal is 16 inches long. Find the length of the other diagonal in inches.",
         "answer": 19,
         "wrong": [
@@ -42,7 +42,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.6.1.find-areas-of-trapezoids-and-kites-solve-real-world-area-pro",
+        "skill": "",
         "question": "A garden has the shape of a trapezoid. Its parallel sides are 9 m and 15 m long. The perpendicular height is 8 m. Grass costs $6 for each square meter. Find the cost in dollars to cover the garden with grass.",
         "answer": 576,
         "wrong": [
@@ -59,7 +59,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.6.2.identify-the-center-radius-apothem-and-central-angle-of-a-re",
+        "skill": "",
         "question": "A regular polygon has 10 sides. Find the measure of one central angle in degrees.",
         "answer": 36,
         "answerFormat": "degrees",
@@ -73,7 +73,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.6.2.identify-the-center-radius-apothem-and-central-angle-of-a-re",
+        "skill": "",
         "question": "A regular pentagon has a side length of 8 cm. Use 5.5 cm for its apothem. Find its area in square centimeters.",
         "answer": 110,
         "wrong": [
@@ -202,7 +202,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.6.4.find-lateral-areas-and-surface-areas-of-pyramids-and-cones",
+        "skill": "math.us-hs.skill.find-a-slant-height-and-the-surface-area-of-a-pyramid-or-cone",
         "question": "A paper hat is a cone with no base. The radius is 9 cm. The perpendicular height is 12 cm. Find the area of the paper in square centimeters. Give the answer in terms of π.",
         "answer": "135π",
         "answerFormat": "piMultiple",
@@ -247,7 +247,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.us-hs.skill.identify-cross-sections-of-solids",
+        "skill": "math.us-hs.skill.find-the-size-of-a-cross-section-with-similar-triangles",
         "question": "A right cone has a base radius of 15 cm and a height of 20 cm. A plane parallel to the base cuts the cone 8 cm from the vertex. The cross section is a circle. Find its radius in centimeters.",
         "answer": 6,
         "wrong": [
@@ -347,7 +347,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.6.7.find-volumes-of-cylinders-cones-and-spheres",
+        "skill": "",
         "question": "A cylinder has a diameter of 10 cm and a height of 6 cm. Find its volume in cubic centimeters. Give the answer in terms of π.",
         "answer": "150π",
         "answerFormat": "piMultiple",
@@ -361,7 +361,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.6.7.find-volumes-of-cylinders-cones-and-spheres",
+        "skill": "",
         "question": "A sphere has a radius of 6 m. Find its volume in cubic meters. Give the answer in terms of π.",
         "answer": "288π",
         "answerFormat": "piMultiple",

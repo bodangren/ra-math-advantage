@@ -312,7 +312,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.4.6.solve-problems-involving-angles-of-elevation-and-depression",
+        "skill": "math.us-hs.skill.use-an-angle-of-elevation-to-find-a-height-or-a-distance",
         "question": "You stand on level ground 40 m from the base of a building. From ground level, the angle of elevation to the top is 52°. Find the height of the building in meters. Round to the nearest tenth.",
         "answer": {
           "value": 51.2,
@@ -360,7 +360,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.us-hs.skill.solve-problems-involving-angles-of-elevation-and-depression",
+        "skill": "math.us-hs.skill.find-a-height-from-two-angles-of-elevation",
         "question": "From point A on level ground, the angle of elevation to the top of a tower is 45°. You move 20 m directly away from the tower to point B. The angle is now 30°. Find the height of the tower in meters. Round to the nearest tenth.",
         "answer": {
           "value": 27.3,

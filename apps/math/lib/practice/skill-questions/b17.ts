@@ -204,7 +204,7 @@ const middleHalf = rotate(
     const low = r(11, 40);
     const width = r(6, 29);
     const [given, value, label, key] =
-      i % 2 ? ["third", low + width, "Left", low] : ["first", low, "Right", low + width];
+      i % 2 ? ["third", low + width, "First", low] : ["first", low, "Third", low + width];
     const parts: [string, number][] = [
       [`Number of the ${n} values that are less than ${low} ${unit}`, n / 4],
       [`Number of the ${n} values that are greater than ${low} ${unit}`, (3 * n) / 4],
@@ -214,13 +214,13 @@ const middleHalf = rotate(
     // The label must not give the quartile that the student calculates.
     const outer = i % 2 ? (i % 4 === 1 ? 2 : 3) : i % 4 === 0 ? 0 : 1;
     return q(
-      `The ${measure} of ${n} ${things} have an interquartile range of ${width} ${unit}. The ${given} quartile is ${value} ${unit}. ${NO_TIES} Draw the box of the box plot on paper. Then describe the middle half of the ${measure}.`,
+      `The ${measure} of ${n} ${things} have an interquartile range of ${width} ${unit}. The ${given} quartile is ${value} ${unit}. ${NO_TIES} Find the other quartile. Then describe the middle half of the ${measure}.`,
       [
-        [`Position of the ${label.toLowerCase()} side of the box (${unit})`, key],
-        [`Number of the ${n} values that the box shows`, n / 2],
+        [`${label} quartile (${unit})`, key],
+        [`Number of the ${n} values in the middle half`, n / 2],
         parts[outer],
       ],
-      "The interquartile range is the width of the box. Each quarter of the ordered data has the same number of values.",
+      "The interquartile range is the distance between the two quartiles. Each quarter of the ordered data has the same number of values.",
     );
   },
   (i) => {
@@ -370,11 +370,6 @@ const deviationInContext = rotate(
 // ---------- 359: comparison of centers ----------
 
 const CENTER = ["A", "B", "The centers are equal"];
-const BOTH = [
-  "The center of A is greater by both measures",
-  "The center of B is greater by both measures",
-  "The two measures do not agree",
-];
 const compareCenters = rotate(
   (i) => {
     const [measure, things, unit] = at(CONTEXTS, i);
@@ -404,47 +399,24 @@ const compareCenters = rotate(
   (i) => {
     const [measure, things, unit] = at(CONTEXTS, i + 2);
     const kind = (i + 1) % 3;
-    const [ma, mb, da, db, sa, sb] = search(1030 + i, (r) => {
-      const [x, y, u, v] = [r(300, 700) / 10, r(300, 700) / 10, r(30, 70), r(30, 70)];
-      const [g, h] = [x - y, u - v];
-      if (Math.abs(g) < 2 || Math.abs(h) < 2 || Math.abs(g) > 15 || Math.abs(h) > 15) return;
-      if (Math.abs(x - u) > 8 || Math.abs(y - v) > 8) return;
-      const fits = [g > 0 && h > 0, g < 0 && h < 0, g * h < 0][kind];
-      return fits ? [x, y, u, v, r(21, 98) / 10, r(21, 98) / 10] : undefined;
-    });
-    return q(
-      `These are statistics for the ${measure} of ${things} in groups A and B, in ${unit}. Group A: mean ${ma}, median ${da}, standard deviation ${sa}. Group B: mean ${mb}, median ${db}, standard deviation ${sb}. Compare the centers. Give each difference as a positive number.`,
-      [
-        [`Difference between the two means (${unit})`, round(Math.abs(ma - mb), 1)],
-        [`Difference between the two medians (${unit})`, Math.abs(da - db)],
-        pick("Conclusion about the centers", BOTH, BOTH[kind]),
-      ],
-      "First select the statistics that measure the center. One of the three statistics measures the spread.",
-    );
-  },
-  (i) => {
-    const [measure, things, unit] = at(CONTEXTS, i + 5);
-    const kind = (i + 2) % 3;
-    const n = i % 2 ? 6 : 5;
-    const [a, b] = search(1060 + i, (r) => {
-      const one = range(n).map(() => r(3, 40));
-      const two = range(n).map(() => r(3, 40));
-      if (total(one) % n || total(two) % n) return undefined;
-      const g = total(one) - total(two);
-      const h = summary(one)[2] - summary(two)[2];
-      const fits = [g > 0 && h > 0, g < 0 && h < 0, g * h < 0][kind];
+    const [a, b] = search(1030 + i, (r) => {
+      const draw = () => fromParts(r(3, 30), [r(3, 21), r(3, 13), r(3, 13), r(3, 21)]);
+      const [one, two] = [draw(), draw()];
+      const gap = one[2] - two[2];
+      const ends = one[4] - two[4];
+      // The end of the right whisker must not lead to the same answer.
+      const fits = [gap > 1 && ends < 0, gap < -1 && ends > 0, !gap && ends][kind];
       return fits ? [one, two] : undefined;
     });
     return q(
-      `The ${measure} of ${things}, in ${unit}, are ${list(a)} in group A and ${list(b)} in group B. Compare the centers of the two groups with the mean and with the median.`,
+      `Two box plots show the ${measure} of ${things} in groups A and B. Plot A: ${marks(a, unit)} Plot B: ${marks(b, unit)} Compare the centers of the two groups. Give the difference as a positive number or 0.`,
       [
-        [`Mean of A (${unit})`, total(a) / n],
-        [`Mean of B (${unit})`, total(b) / n],
-        [`Median of A (${unit})`, summary(a)[2]],
-        [`Median of B (${unit})`, summary(b)[2]],
-        pick("Conclusion about the centers", BOTH, BOTH[kind]),
+        [`Median of A (${unit})`, a[2]],
+        [`Median of B (${unit})`, b[2]],
+        [`Difference between the two centers (${unit})`, Math.abs(a[2] - b[2])],
+        pick("Group with the greater center", CENTER, CENTER[kind]),
       ],
-      "Put the values of each group in order before you find the median. Then compare the two means and the two medians.",
+      "The middle one of the three vertical lines of a box shows the median. Compare these two lines only.",
     );
   },
   (i) => {
@@ -507,70 +479,24 @@ const compareSpreads = rotate(
   },
   (i) => {
     const [measure, things, unit] = at(CONTEXTS, i + 6);
-    const names = ["A", "B", "C"];
-    const { means, spreads } = search(1230 + i, (r) => {
-      const m = names.map(() => r(300, 900) / 10);
-      const s = names.map(() => r(15, 99) / 10);
-      const most = s.indexOf(Math.max(...s));
-      const least = s.indexOf(Math.min(...s));
-      const gaps = [s[0] - s[1], s[1] - s[2], s[0] - s[2]].map(Math.abs);
+    const kind = (i + 2) % 4;
+    const [a, b] = search(1230 + i, (r) => {
+      const draw = () => fromParts(r(3, 30), [r(3, 21), r(3, 13), r(3, 13), r(3, 21)]);
+      const [one, two] = [draw(), draw()];
       const fits =
-        most === i % 3 &&
-        least === (i + 1 + (Math.floor(i / 3) % 2)) % 3 &&
-        Math.min(...gaps) > 0.5 &&
-        m.indexOf(Math.max(...m)) !== most;
-      return fits ? { means: m, spreads: s } : undefined;
-    });
-    const groups = names
-      .map((g, j) => `Group ${g}: mean ${means[j]}, standard deviation ${spreads[j]}.`)
-      .join(" ");
-    return q(
-      `Three groups of ${things} have these statistics for their ${measure}, in ${unit}. ${groups} Compare the spreads of the three groups.`,
-      [
-        pick("Group with the most spread", names, names[spreads.indexOf(Math.max(...spreads))]),
-        pick(
-          "Group with values closest to their own mean",
-          names,
-          names[spreads.indexOf(Math.min(...spreads))],
-        ),
-        [
-          `Difference between the greatest and the least spread (${unit})`,
-          round(Math.max(...spreads) - Math.min(...spreads), 1),
-        ],
-      ],
-      "Decide which statistic measures a typical distance from the mean. Use only this statistic.",
-    );
-  },
-  (i) => {
-    const [measure, things, unit] = at(CONTEXTS, i + 9);
-    const kind = i % 3;
-    const answers = ["A has more spread", "B has more spread", "The spreads are equal"];
-    const { a, b, sa, sb } = search(1260 + i, (r) => {
-      const n = 5 + (i % 2);
-      const one = exactDeviations(r(1, 1e6), n, 2, 7);
-      const two = kind === 2 ? one : exactDeviations(r(1, 1e6), n, 2, 7);
-      const gap = one.deviation - two.deviation;
-      if (kind === 0 ? gap <= 0 : kind === 1 && gap >= 0) return undefined;
-      const [m, k] = [r(15, 30), r(15, 30)];
-      // Equal spreads: the same distances from another mean, in another order.
-      const others = kind === 2 ? mixUp(two.d, r).map((x) => -x) : two.d;
-      return m === k
-        ? undefined
-        : {
-            a: one.d.map((x) => m + x),
-            b: others.map((x) => k + x),
-            sa: one.deviation,
-            sb: two.deviation,
-          };
+        spreadKind(one[3] - one[1] - two[3] + two[1], one[4] - one[0] - two[4] + two[0]) === kind;
+      return fits ? [one, two] : undefined;
     });
     return q(
-      `The ${measure} of ${things}, in ${unit}, are ${list(a)} in group A and ${list(b)} in group B. ${ALL} Compare the spreads with the standard deviation.`,
+      `Two box plots show the ${measure} of ${things} in groups A and B. Plot A: ${marks(a, unit)} Plot B: ${marks(b, unit)} Compare the spreads of the two groups.`,
       [
-        [`Standard deviation of A (${unit})`, sa],
-        [`Standard deviation of B (${unit})`, sb],
-        pick("Conclusion about the spreads", answers, answers[kind]),
+        [`Interquartile range of A (${unit})`, a[3] - a[1]],
+        [`Interquartile range of B (${unit})`, b[3] - b[1]],
+        [`Range of A (${unit})`, a[4] - a[0]],
+        [`Range of B (${unit})`, b[4] - b[0]],
+        pick("Conclusion about the spreads", SPREAD, SPREAD[kind]),
       ],
-      "Find the mean of each group first. Then find the mean of the squared distances from it. Take the square root.",
+      "Subtract the two sides of each box. Subtract the two ends of the whiskers of each plot. Then compare the results.",
     );
   },
   (i) => {
@@ -598,6 +524,43 @@ const compareSpreads = rotate(
     );
   },
 );
+
+// ---------- comparison with the mean and the standard deviation ----------
+
+const MEANS = ["A has the greater mean", "B has the greater mean", "The means are equal"];
+const DEVIATIONS = ["A has more spread", "B has more spread", "The spreads are equal"];
+const compareMeans = (i: number) => {
+  const [measure, things, unit] = at(CONTEXTS, i + 9);
+  const kind = i % 3;
+  const middleKind = Math.floor(i / 3) % 3;
+  const { a, b, means, spreads } = search(1260 + i, (r) => {
+    const n = 5 + (i % 2);
+    const one = exactDeviations(r(1, 1e6), n, 2, 7);
+    const two = kind === 2 ? one : exactDeviations(r(1, 1e6), n, 2, 7);
+    const gap = one.deviation - two.deviation;
+    if (kind === 0 ? gap <= 0 : kind === 1 && gap >= 0) return undefined;
+    const [m, k] = [r(15, 34), r(15, 34)];
+    if (![m > k, m < k, m === k][middleKind]) return undefined;
+    // Equal spreads: the same distances on the other side of the mean, in another order.
+    const others = kind === 2 ? mixUp(two.d, r).map((x) => -x) : two.d;
+    const [left, right] = [one.d.map((x) => m + x), others.map((x) => k + x)];
+    return [...left].sort().join() === [...right].sort().join()
+      ? undefined
+      : { a: left, b: right, means: [m, k], spreads: [one.deviation, two.deviation] };
+  });
+  return q(
+    `The ${measure} of ${things}, in ${unit}, are ${list(a)} in group A and ${list(b)} in group B. ${ALL} Compare the two groups with the mean and the standard deviation.`,
+    [
+      [`Mean of A (${unit})`, means[0]],
+      [`Mean of B (${unit})`, means[1]],
+      [`Standard deviation of A (${unit})`, spreads[0]],
+      [`Standard deviation of B (${unit})`, spreads[1]],
+      pick("Conclusion about the centers", MEANS, MEANS[middleKind]),
+      pick("Conclusion about the spreads", DEVIATIONS, DEVIATIONS[kind]),
+    ],
+    "Find the mean of each group first. Then find the mean of the squared distances from it. Take the square root.",
+  );
+};
 
 // ---------- 361: histogram and box plot from raw data ----------
 
@@ -716,6 +679,13 @@ const PARTS = [
   "Median to third quartile",
   "Third quartile to maximum",
 ];
+/** Names of the four parts as a student sees them in the plot. */
+const PLOT_PARTS = [
+  "Left whisker",
+  "Left part of the box",
+  "Right part of the box",
+  "Right whisker",
+];
 const partFields = (five: Five, unit: string): Field[] => {
   const [w, x, y, z] = partsOf(five);
   return [
@@ -775,24 +745,12 @@ const boxShape = rotate(
         ? f
         : undefined;
     });
-    const spans: [number, number, number][] = [
-      [1, 4, 75],
-      [0, 2, 50],
-      [0, 3, 75],
-      [2, 3, 25],
-      [2, 4, 50],
-      [0, 1, 25],
-    ];
-    const [from, to, percent] = at(spans, i);
     const lengths = partsOf(five);
     return q(
       `A box plot shows the ${measure} of many ${things}. ${marks(five, unit)} The four parts are the two whiskers and the two parts of the box. Describe where the data are close together.`,
       [
-        [
-          `Approximate percent of the ${measure} from ${five[from]} to ${five[to]} ${unit}`,
-          percent,
-        ],
-        pick("Part where the data are closest together", PARTS, PARTS[kind]),
+        pick("Part where the data are closest together", PLOT_PARTS, PLOT_PARTS[kind]),
+        [`Length of the shortest part (${unit})`, Math.min(...lengths)],
         [`Length of the longest part (${unit})`, Math.max(...lengths)],
       ],
       "Each of the four parts contains about the same number of values. Think about the values in a short part and in a long part.",
@@ -809,13 +767,13 @@ const boxShape = rotate(
       `The box plot of the ${measure} of ${things} is symmetric about its median. The ${right ? "right whisker ends" : "left whisker starts"} at ${right ? e : a}. The ${right ? "right" : "left"} side of the box is at ${right ? d : b}. The line inside the box is at ${c}. The unit is ${unit}. Find the marks on the other side.`,
       right
         ? [
-            [`First quartile (${unit})`, b],
-            [`Minimum (${unit})`, a],
+            [`Left side of the box (${unit})`, b],
+            [`Start of the left whisker (${unit})`, a],
             [`Length of the left whisker (${unit})`, w],
           ]
         : [
-            [`Third quartile (${unit})`, d],
-            [`Maximum (${unit})`, e],
+            [`Right side of the box (${unit})`, d],
+            [`End of the right whisker (${unit})`, e],
             [`Length of the right whisker (${unit})`, w],
           ],
       "In a symmetric box plot, the matching parts on the two sides have the same length. Start at the median.",
@@ -830,7 +788,7 @@ const MISTAKES = [
   "It is the median",
   "It is halfway between the two sides of the box",
   "It is halfway between the ends of the whiskers",
-  "It is a quartile",
+  "It is one side of the box",
 ];
 const boxCenter = rotate(
   (i) => {
@@ -884,15 +842,11 @@ const boxCenter = rotate(
     const n = 4 * (5 + ((i * 3) % 13));
     const left = i % 2 === 0;
     return q(
-      `A box plot shows the ${measure} of ${n} ${things}, in ${unit}. The ${left ? "left whisker starts" : "right whisker ends"} at ${left ? a : e} and is ${left ? b - a : e - d} ${unit} long. The line inside the box is ${left ? c - b : d - c} ${unit} from the ${left ? "left" : "right"} side of the box. No value is equal to the median or to a quartile. Find the center and explain it.`,
+      `A box plot shows the ${measure} of ${n} ${things}, in ${unit}. The ${left ? "left whisker starts" : "right whisker ends"} at ${left ? a : e} and is ${left ? b - a : e - d} ${unit} long. The line inside the box is ${left ? c - b : d - c} ${unit} from the ${left ? "left" : "right"} side of the box. No value is equal to the median. Find the center and explain it.`,
       [
-        [`${left ? "First" : "Third"} quartile (${unit})`, left ? b : d],
+        [`${left ? "Left" : "Right"} side of the box (${unit})`, left ? b : d],
         [`Median (${unit})`, c],
         [`Number of the ${n} values that are ${left ? "less" : "greater"} than the median`, n / 2],
-        [
-          `Number of the ${n} values between the median and the ${left ? "first" : "third"} quartile`,
-          n / 4,
-        ],
       ],
       `Start at the end of the ${left ? "left" : "right"} whisker. Move to the side of the box. Then move to the line inside the box.`,
     );
@@ -1015,10 +969,10 @@ const boxSpread = rotate(
       `The box plot shows the ${measure} of ${things}, in ${unit}. ${SCALE} Describe the spread of the distribution.`,
       [
         [`Range (${unit})`, five[4] - five[0]],
-        [`Interquartile range (${unit})`, five[3] - five[1]],
+        [`Width of the middle half of the data (${unit})`, five[3] - five[1]],
         pick("Quarter of the data with the most spread", PARTS, PARTS[kind]),
       ],
-      "One statistic uses the ends of the whiskers. The other statistic uses the two sides of the box.",
+      "The range goes from one end of the whiskers to the other. The box shows the middle half of the data.",
       boxChart(five, step, unit),
     );
   },
@@ -1051,7 +1005,7 @@ const boxSpread = rotate(
     const [a, b, , d, e] = five;
     const left = i % 2 === 0;
     return q(
-      `A box plot shows the ${measure} of ${things}, in ${unit}. The range is ${e - a} and the interquartile range is ${d - b}. ${left ? `The left whisker starts at ${a}. The left side of the box is at ${b}.` : `The right whisker ends at ${e}. The right side of the box is at ${d}.`} Find the missing marks and the length of the other whisker.`,
+      `A box plot shows the ${measure} of ${things}, in ${unit}. The range is ${e - a} ${unit}. The middle half of the data has a width of ${d - b} ${unit}. ${left ? `The left whisker starts at ${a}. The left side of the box is at ${b}.` : `The right whisker ends at ${e}. The right side of the box is at ${d}.`} Find the missing marks and the length of the other whisker.`,
       left
         ? [
             [`Right side of the box (${unit})`, d],
@@ -1063,7 +1017,7 @@ const boxSpread = rotate(
             [`Start of the left whisker (${unit})`, a],
             [`Length of the left whisker (${unit})`, b - a],
           ],
-      "Use the range for the full width of the plot. Use the interquartile range for the width of the box.",
+      "Use the range for the full width of the plot. The box shows the middle half of the data.",
     );
   },
 );
@@ -1210,6 +1164,36 @@ const angleSum = rotate(
     );
   },
   (i) => {
+    const names = at(ANGLES, i + 1);
+    const r = numbers(2820 + i);
+    const larger = i % 2 === 0;
+    const [a, gap] = [larger ? r(24, 58) : r(52, 81), r(7, 29)];
+    const b = larger ? a + gap : a - gap;
+    return q(
+      `In triangle ${names.join("")}, angle ${names[1]} measures ${a}°. Angle ${names[2]} is ${gap}° ${larger ? "larger" : "smaller"} than angle ${names[1]}. Find the other two angles.`,
+      [
+        [`Angle ${names[2]} (degrees)`, b],
+        [`Angle ${names[0]} (degrees)`, 180 - a - b],
+      ],
+      `Find angle ${names[2]} first. The interior angles of a triangle add to 180°. Subtract the two known angles from this sum.`,
+    );
+  },
+  (i) => {
+    const names = at(ANGLES, i + 3);
+    const r = numbers(2850 + i);
+    const [a, b] = [r(23, 84), r(23, 84)];
+    return q(
+      `In triangle ${names.join("")}, angles ${names[0]} and ${names[1]} together measure ${a + b}°. Angle ${names[0]} measures ${a}°. Find the other two angles.`,
+      [
+        [`Angle ${names[1]} (degrees)`, b],
+        [`Angle ${names[2]} (degrees)`, 180 - a - b],
+      ],
+      `All three interior angles add to 180°. Subtract the sum of angles ${names[0]} and ${names[1]} to find angle ${names[2]}.`,
+    );
+  },
+);
+const angleEquations = rotate(
+  (i) => {
     const { x, a, rule, sizes } = algebraicAngles(2830 + i);
     const large = i % 2 === 0;
     return q(
@@ -1274,6 +1258,7 @@ const rad = (angle: number) => (angle * Math.PI) / 180;
 const deg = (angle: number) => (angle * 180) / Math.PI;
 const tenth = (x: number) => round(x, 1);
 const TENTH = "Round lengths and angles to the nearest tenth. Do not round before the last step.";
+const LENGTHS = "Round each length to the nearest tenth. Do not round before the last step.";
 /** [unit, letters] for a right triangle with the right angle at the last letter. */
 const RIGHT = [
   ["cm", "A", "B", "C"],
@@ -1366,9 +1351,8 @@ const rightTriangles = rotate(
       return { given: [h, a], keys: [h * Math.sin(rad(a)), h * Math.cos(rad(a))] };
     });
     return q(
-      `Right triangle ${A}${B}${C} has ${C} = 90° and ${A} = ${given[1]}°. The hypotenuse ${A}${B} is ${given[0]} ${unit} long. Solve the triangle. ${TENTH}`,
+      `Right triangle ${A}${B}${C} has ${C} = 90° and ${A} = ${given[1]}°. The hypotenuse ${A}${B} is ${given[0]} ${unit} long. Find the two missing side lengths. ${LENGTHS}`,
       [
-        [`Angle ${B} (degrees)`, 90 - given[1]],
         [`Length of ${B}${C} (${unit})`, tenth(keys[0])],
         [`Length of ${A}${C} (${unit})`, tenth(keys[1])],
       ],
@@ -1389,9 +1373,8 @@ const rightTriangles = rotate(
     });
     const [known, other] = opposite ? [B + C, A + C] : [A + C, B + C];
     return q(
-      `Right triangle ${A}${B}${C} has ${C} = 90° and ${A} = ${given[1]}°. The leg ${known} is ${given[0]} ${unit} long. Solve the triangle. ${TENTH}`,
+      `Right triangle ${A}${B}${C} has ${C} = 90° and ${A} = ${given[1]}°. The leg ${known} is ${given[0]} ${unit} long. Find the two missing side lengths. ${LENGTHS}`,
       [
-        [`Angle ${B} (degrees)`, 90 - given[1]],
         [`Length of the hypotenuse ${A}${B} (${unit})`, tenth(keys[0])],
         [`Length of ${other} (${unit})`, tenth(keys[1])],
       ],
@@ -1455,21 +1438,28 @@ const sides = (seed: number) =>
     const angles = [facing(a, b, c), facing(b, a, c), facing(c, a, b)];
     return angles.every((x) => clear(x, 1) && Math.abs(x - 90) > 1) ? { s, angles } : undefined;
   });
-const TRIPS: [text: (a: number, b: number, c: number) => string, label: string][] = [
+const TRIPS: [
+  text: (a: number, b: number, c: number) => string,
+  label: string,
+  corner: (b: number) => string,
+][] = [
   [
     (a, b, c) =>
       `Two boats leave the same harbor on straight routes. The angle between the routes is ${c}°. One boat travels ${a} km. The other boat travels ${b} km. Find the distance between the boats.`,
     "Distance between the boats (km)",
+    () => "at the second boat",
   ],
   [
     (a, b, c) =>
       `A person stands ${a} m from one end of a lake and ${b} m from the other end. The angle between the two lines of sight is ${c}°. Find the length of the lake.`,
     "Length of the lake (m)",
+    (b) => `at the end of the lake that is ${b} m from the person`,
   ],
   [
     (a, b, c) =>
       `Two straight fences meet at a corner of a field. The angle between them is ${c}°. The fences are ${a} yd and ${b} yd long. A third fence connects their other ends. Find its length.`,
     "Length of the third fence (yd)",
+    (b) => `between the third fence and the ${b} yd fence`,
   ],
 ];
 const lawOfCosines = rotate(
@@ -1503,18 +1493,22 @@ const lawOfCosines = rotate(
     );
   },
   (i) => {
-    const [text, label] = at(TRIPS, i);
-    const { a, b, C, c } = search(3360 + i, (r) => {
+    const [text, label, corner] = at(TRIPS, i);
+    const { a, b, C, c, A } = search(3360 + i, (r) => {
       const [p, s, angle] = [r(12, 90), r(12, 90), r(28, 140)];
       const third = across(angle, p, s);
-      return p !== s && clear(third, 1) && Math.abs(angle - 90) > 4
-        ? { a: p, b: s, C: angle, c: third }
+      const other = facing(p, s, third);
+      return p !== s && clear(third, 1) && clear(other, 1) && Math.abs(angle - 90) > 4
+        ? { a: p, b: s, C: angle, c: third, A: other }
         : undefined;
     });
     return q(
-      `${text(a, b, C)} Round to the nearest tenth. Do not round before the last step.`,
-      [[label, tenth(c)]],
-      "Draw the triangle. The known angle is between the two known sides. The unknown side is opposite this angle.",
+      `${text(a, b, C)} Then find the angle of the triangle ${corner(b)}. ${TENTH}`,
+      [
+        [label, tenth(c)],
+        [`Angle ${corner(b)} (degrees)`, tenth(A)],
+      ],
+      "Draw the triangle. The known angle is between the two known sides. The unknown side is opposite this angle. Then use the three sides to find the second angle.",
     );
   },
   (i) => {
@@ -1549,27 +1543,22 @@ const PI_NOTE =
   "Give each answer as the number that multiplies π. For example, enter 7/9 for 7π/9.";
 const ARC_HINT =
   "A half turn is 180° or π radians. For the arc length, multiply the radius by the angle in radians.";
-const DEGREES = [
-  -100, 75, 210, -45, 330, 84, 405, -150, 126, 255, -240, 18, 315, 110, -36, 480, 225, 20, -300,
-  165, 132, -75, 285, 54,
-];
 const arcs = rotate(
   (i) => {
-    const [a, b, c, d] = [
-      DEGREES[(2 * i) % 24],
-      DEGREES[(2 * i + 1) % 24],
-      DEGREES[(2 * i + 9) % 24],
-      DEGREES[(2 * i + 14) % 24],
+    const [a, b] = [
+      at([75, 210, 84, 126, 255, 18, 110, 225, 20, 132, 54, 285], i),
+      at([140, 48, 315, 270, 114, 195, 36, 160, 345, 25, 204, 65], i),
     ];
+    const r = at([12, 20, 15, 9, 10, 30, 18, 24], i);
     return q(
-      `Change ${num(a)}° and ${num(b)}° to radians. Change ${piText(c)} radians and ${piText(d)} radians to degrees. Give each radian measure as the number that multiplies π. For example, enter 7/9 for 7π/9.`,
+      `Two central angles of a circle cut off two arcs. The radius is ${r} cm. The first angle measures ${a}°. The second angle measures ${piText(b)} radians. Change each angle to the other unit. Then find the length of each arc. Give the first angle and the two lengths as numbers that multiply π. For example, enter 7/9 for 7π/9.`,
       [
-        [`${num(a)}° in radians (multiple of π)`, a / 180],
-        [`${num(b)}° in radians (multiple of π)`, b / 180],
-        [`${piText(c)} radians in degrees`, c],
-        [`${piText(d)} radians in degrees`, d],
+        ["First angle in radians (multiple of π)", a / 180],
+        ["Length of the first arc in centimeters (multiple of π)", (r * a) / 180],
+        ["Second angle in degrees", b],
+        ["Length of the second arc in centimeters (multiple of π)", (r * b) / 180],
       ],
-      "A half turn is 180° or π radians. Multiply by the ratio of these two measures that removes the old unit.",
+      ARC_HINT,
     );
   },
   (i) => {
@@ -2035,12 +2024,6 @@ const sampleSpace = rotate(
 const SIDES = ["less than", "at most", "greater than", "at least"];
 /** The outcomes of a comparison with k. */
 const satisfies = (side: number, k: number) => (x: number) => [x < k, x <= k, x > k, x >= k][side];
-const NEITHER = [
-  ["students", "play piano", "play guitar"],
-  ["club members", "swim", "run"],
-  ["workers", "speak Spanish", "speak French"],
-  ["families", "have a dog", "have a cat"],
-];
 const complements = rotate(
   (i) => {
     const all = at([200, 250, 120, 300, 80, 150], i);
@@ -2078,41 +2061,41 @@ const complements = rotate(
     );
   },
   (i) => {
-    const { red, blue, green } = search(3800 + i, (r) => {
-      const [a, b, c] = [r(2, 9), r(2, 9), r(2, 9)].map((x) => 5 * x);
-      return a + b + c <= 90 && new Set([a, b, c]).size === 3
-        ? { red: a, blue: b, green: c }
-        : undefined;
-    });
-    const show = (p: number) => (i % 2 ? `${p}%` : String(p / 100));
-    return q(
-      `A spinner has red, blue, green and yellow sectors. The probabilities are ${show(red)} for red, ${show(blue)} for blue and ${show(green)} for green. Use complements to find the other probabilities. Give each probability as a decimal or a fraction.`,
+    const colors = at(
       [
-        ["P(not red)", (100 - red) / 100],
-        ["P(not blue)", (100 - blue) / 100],
-        ["P(yellow)", (100 - red - blue - green) / 100],
+        ["red", "blue", "green"],
+        ["black", "white", "yellow"],
+        ["orange", "purple", "gray"],
       ],
-      "The probabilities of an event and its complement add to 1. Yellow is the complement of “red or blue or green”.",
+      i,
+    );
+    const counts = search(3821 + i, (r) => {
+      const c = [r(3, 14), r(3, 14), r(3, 14)];
+      return new Set(c).size === 3 ? c : undefined;
+    });
+    const n = total(counts);
+    return q(
+      `A box has ${counts[0]} ${colors[0]}, ${counts[1]} ${colors[1]} and ${counts[2]} ${colors[2]} counters. Take one counter at random. Event A is “the counter is ${colors[i % 3]}”. Find the probabilities of A and of its complement. ${FRACTION}`,
+      [
+        ["Number of counters in the complement of A", n - counts[i % 3]],
+        ["P(A)", counts[i % 3] / n],
+        ["P(not A)", 1 - counts[i % 3] / n],
+      ],
+      "The complement contains each counter of a different color. The two probabilities add to 1.",
     );
   },
   (i) => {
-    const [people, first, second] = at(NEITHER, i);
-    const { n, a, b, both } = search(3870 + i, (r) => {
-      const all = [24, 30, 40, 36, 50, 25, 60][r(0, 6)];
-      const [x, y, z] = [r(7, 24), r(6, 20), r(2, 6)];
-      return z < Math.min(x, y) - 1 && x + y - z < all - 2 && x !== y
-        ? { n: all, a: x, b: y, both: z }
-        : undefined;
-    });
+    const [size, [text, test]] = at(SINGLE, i + 7);
+    const n = size + 5 + (i % 3);
+    const inside = members(n, test).length;
     return q(
-      `A group has ${n} ${people}. In the group, ${a} ${first}, ${b} ${second}, and ${both} of these do both. Choose one of the ${n} at random. ${FRACTION}`,
+      `A box has ${n} cards with the numbers 1 to ${n}. Take one card at random. Event A is “the number is ${text}”. Find the probability that A does not happen. ${FRACTION}`,
       [
-        [`Number that ${first} or ${second}, or do both`, a + b - both],
-        ["Number that do neither", n - a - b + both],
-        ["P(neither)", (n - a - b + both) / n],
-        [`P(does not ${first})`, (n - a) / n],
+        ["Number of cards in A", inside],
+        ["Number of cards in the complement of A", n - inside],
+        ["P(not A)", (n - inside) / n],
       ],
-      "Draw two circles that overlap. Write the number for both in the overlap first. “Neither” is the complement of the union.",
+      `List the cards in A. Each other card is in the complement. The two sets have ${n} cards together.`,
     );
   },
   (i) => {
@@ -2310,6 +2293,10 @@ export const b17: SkillQuestions[] = [
     make: compareSpreads,
   },
   {
+    id: "math.us-hs.skill.compare-two-data-sets-with-the-mean-and-the-standard-deviation",
+    make: compareMeans,
+  },
+  {
     id: "math.us-hs.skill.construct-and-interpret-histograms-and-box-plots-to-visualiz",
     make: histogramAndBox,
   },
@@ -2324,6 +2311,10 @@ export const b17: SkillQuestions[] = [
   {
     id: "math.us-hs.skill.apply-the-triangle-angle-sum-theorem-to-find-unknown-interio",
     make: angleSum,
+  },
+  {
+    id: "math.us-hs.skill.write-and-solve-equations-for-the-angles-of-a-triangle",
+    make: angleEquations,
   },
   {
     id: "math.us-hs.skill.use-trigonometric-ratios-to-find-missing-side-lengths-and-an",

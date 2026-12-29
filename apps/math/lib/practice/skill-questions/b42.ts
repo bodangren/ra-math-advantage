@@ -1,5 +1,5 @@
 import { choice, q, type Field } from "../im3-questions";
-import type { SkillQuestions } from "./types";
+import { unrepeated, type SkillQuestions } from "./types";
 
 type Question = ReturnType<typeof q>;
 type Point = [x: number, y: number];
@@ -110,7 +110,7 @@ const RIGHT = "Congruent";
 const congruence = rotate(
   (i) => {
     const d = dice(i, 1);
-    const kinds = [LINEAR.x, LINEAR.r90, LINEAR.y, LINEAR.r270, LINEAR.r180, LINEAR.up];
+    const kinds = [LINEAR.x, LINEAR.r90, LINEAR.y, LINEAR.r270, LINEAR.r180];
     const first = at(kinds, i);
     const v: Point = [d.signed(6), d.signed(6)];
     const [s, t] = twoNames(d);
@@ -128,6 +128,27 @@ const congruence = rotate(
       "Compare the direction of each side of the first triangle with the matching side of the second triangle. A translation does not change a direction.",
     );
   },
+  (i) => {
+    const d = dice(i, 4);
+    const first = at([LINEAR.r90, LINEAR.y, LINEAR.r180, LINEAR.x, LINEAR.c90], i);
+    const v: Point = [d.signed(7), d.signed(7)];
+    const [s, t] = twoNames(d);
+    const pre = triangle(d, 5);
+    const image = pre.map((p) => run([first, slide(v)], p));
+    return q(
+      `△${s} ≅ △${t}. △${s} has vertices ${list(s, pre)}. Two rigid motions map △${s} onto △${t}: first ${first.text}, then translate. The image of ${s[0]} is ${t[0]}${pt(image[0])}. Find the translation vector. Then find vertices ${t[1]} and ${t[2]}. Give ${t[1]} as x and y, and only the x-coordinate of ${t[2]}.`,
+      [
+        ["Horizontal component of the vector", v[0]],
+        ["Vertical component of the vector", v[1]],
+        ...xy(t[1], image[1]),
+        [`${t[2]}: x-coordinate`, image[2][0]],
+      ],
+      `Do the first motion on ${s[0]}. Then find the change from this point to ${t[0]}.`,
+    );
+  },
+);
+
+const rigidDecision = rotate(
   (i) => {
     const d = dice(i, 2);
     const [s, t] = twoNames(d);
@@ -209,24 +230,6 @@ const congruence = rotate(
       "Find the steps that are rigid motions. Follow the length of one side through each other step.",
     );
   },
-  (i) => {
-    const d = dice(i, 4);
-    const first = at([LINEAR.r90, LINEAR.y, LINEAR.r180, LINEAR.x, LINEAR.c90, LINEAR.down], i);
-    const v: Point = [d.signed(7), d.signed(7)];
-    const [s, t] = twoNames(d);
-    const pre = triangle(d, 5);
-    const image = pre.map((p) => run([first, slide(v)], p));
-    return q(
-      `△${s} ≅ △${t}. △${s} has vertices ${list(s, pre)}. Two rigid motions map △${s} onto △${t}: first ${first.text}, then translate. The image of ${s[0]} is ${t[0]}${pt(image[0])}. Find the translation vector. Then find vertices ${t[1]} and ${t[2]}. Give ${t[1]} as x and y, and only the x-coordinate of ${t[2]}.`,
-      [
-        ["Horizontal component of the vector", v[0]],
-        ["Vertical component of the vector", v[1]],
-        ...xy(t[1], image[1]),
-        [`${t[2]}: x-coordinate`, image[2][0]],
-      ],
-      `Do the first motion on ${s[0]}. Then find the change from this point to ${t[0]}.`,
-    );
-  },
 );
 
 // ---------- 488: order of two motions ----------
@@ -235,29 +238,19 @@ const YES = "Yes, the two final points are different";
 const NO = "No, the two final points are the same";
 const ORDER_PAIRS: ((d: Dice) => [Motion, Motion])[] = [
   (d) => [slide([0, d.signed(7)]), LINEAR.x],
-  () => [LINEAR.x, LINEAR.y],
-  () => [LINEAR.up, LINEAR.x],
   (d) => [slide([d.signed(7), 0]), LINEAR.x],
-  (d) => [LINEAR.r90, slide([d.signed(6), d.signed(6)])],
-  () => [LINEAR.y, LINEAR.r180],
   (d) => [LINEAR.y, slide([d.signed(6), d.signed(6)])],
-  (d) => [slide([d.signed(5), d.signed(5)]), slide([d.signed(8), d.signed(8)])],
-  () => [LINEAR.y, LINEAR.c90],
   (d) => [slide([0, d.signed(8)]), LINEAR.y],
-  (d) => [flipX(d.signed(3)), LINEAR.r180],
-  () => [LINEAR.r270, LINEAR.r180],
-  (d) => [flipX(d.signed(4)), flipY(d.signed(4))],
-  (d) => [flipX(d.int(1, 3)), flipX(d.int(-4, -1))],
-  () => [LINEAR.down, LINEAR.up],
+  (d) => [flipX(d.signed(4)), slide([d.signed(6), 0])],
+  (d) => [flipY(d.signed(4)), slide([d.signed(6), 0])],
+  (d) => [slide([d.signed(5), d.signed(5)]), flipY(d.signed(3))],
+  (d) => [flipX(d.signed(3)), slide([0, d.signed(8)])],
 ];
 /** An image rule such as (−x + 3, y − 2). */
 const ruleText = (parts: [string, string]) => `(${parts[0]} + p, ${parts[1]} + q)`;
 const RULES: [Motion, [string, string]][] = [
   [LINEAR.x, ["x", "−y"]],
   [LINEAR.y, ["−x", "y"]],
-  [LINEAR.r180, ["−x", "−y"]],
-  [LINEAR.up, ["y", "x"]],
-  [LINEAR.r90, ["−y", "x"]],
 ];
 const orderMatters = rotate(
   (i) => {
@@ -290,7 +283,7 @@ const orderMatters = rotate(
     const [turn, parts] = at(RULES, i);
     const size = d.signed(8);
     // A translation along the mirror line gives the same image in each order.
-    const along = i % 2 === 1 && ([[size, 0], [0, size], null, [size, size], null][i % 5] as Point);
+    const along = i % 3 === 1 && ((i % 2 ? [0, size] : [size, 0]) as Point);
     const w: Point = along || [size, d.signed(8)];
     const moved = turn.go(w);
     const always = same(moved, w);
@@ -312,10 +305,8 @@ const orderMatters = rotate(
   },
   (i) => {
     const d = dice(i, 7);
-    const turn = at([LINEAR.y, LINEAR.r90, LINEAR.x, LINEAR.r180, LINEAR.up, LINEAR.c90], i);
-    let v: Point;
-    do v = [d.signed(6), d.signed(6)];
-    while (same(turn.go(v), v));
+    const turn = at([LINEAR.y, flipX(d.signed(4)), LINEAR.x, flipY(d.signed(4))], i);
+    const v: Point = [d.signed(6), d.signed(6)];
     const p: Point = [d.signed(6), d.signed(6)];
     const one = run([turn, slide(v)], p);
     const two = run([slide(v), turn], p);
@@ -362,7 +353,7 @@ const orderMatters = rotate(
 
 const GLIDE = "They agree with the definition";
 const CROSS = "They do not agree: the vector is not parallel to the line";
-const TURN = "They do not agree: the second motion is a rotation";
+const NONE_MIRROR = "They do not agree: no motion is a reflection";
 const composition = rotate(
   (i) => {
     const d = dice(i, 9);
@@ -372,10 +363,8 @@ const composition = rotate(
       [
         [[s, 0], flipY(k)],
         [[0, s], LINEAR.y],
-        [[s, s], LINEAR.up],
         [[s, 0], LINEAR.x],
         [[0, s], flipX(k)],
-        [[s, -s], LINEAR.down],
       ],
       i,
     );
@@ -390,10 +379,9 @@ const composition = rotate(
   (i) => {
     const d = dice(i, 10);
     const all = [
-      at([LINEAR.x, LINEAR.y, LINEAR.up, flipX(d.signed(3)), flipY(d.signed(3))], i),
-      at([LINEAR.r90, LINEAR.r180, LINEAR.r270, LINEAR.c90], i),
+      at([LINEAR.x, flipX(d.signed(3)), LINEAR.y, flipY(d.signed(3))], i),
+      slide([d.signed(7), d.signed(7)]),
     ];
-    if (i % 3 === 2) all.reverse();
     const [a, b] = triangle(d);
     return q(
       `Segment FG has endpoints F${pt(a)} and G${pt(b)}. ${steps(all)} Do the motions in this order. Graph the segment and its final image. Give the endpoints of the image.`,
@@ -404,27 +392,22 @@ const composition = rotate(
   (i) => {
     const d = dice(i, 11);
     const s = d.signed(6, 2);
-    const kind = i % 3;
-    // [not parallel, parallel, rotation]. Each kind uses horizontal and vertical lines.
-    const cases: [Point, Motion][][] = [
-      [
-        [[d.signed(6), d.signed(6)], LINEAR.x],
-        [[s, 0], flipX(d.signed(4))],
-        [[d.signed(6), d.signed(6)], LINEAR.y],
-      ],
-      [
-        [[s, 0], flipY(d.signed(4))],
-        [[0, s], LINEAR.y],
-        [[s, 0], LINEAR.x],
-        [[0, s], flipX(d.signed(4))],
-      ],
-      [
-        [[s, 0], LINEAR.r90],
-        [[0, s], LINEAR.r180],
-        [[s, 0], LINEAR.r270],
-      ],
-    ];
-    const [v, second] = at(cases[kind], Math.floor(i / 3));
+    const parallel = i % 2 === 1;
+    // Each kind uses horizontal and vertical lines.
+    const cases: [Point, Motion][] = parallel
+      ? [
+          [[s, 0], flipY(d.signed(4))],
+          [[0, s], LINEAR.y],
+          [[s, 0], LINEAR.x],
+          [[0, s], flipX(d.signed(4))],
+        ]
+      : [
+          [[d.signed(6), d.signed(6)], LINEAR.x],
+          [[s, 0], flipX(d.signed(4))],
+          [[d.signed(6), d.signed(6)], LINEAR.y],
+          [[0, s], flipY(d.signed(4))],
+        ];
+    const [v, second] = at(cases, Math.floor(i / 2));
     const [a, b] = triangle(d);
     const all = [slide(v), second];
     return q(
@@ -434,8 +417,8 @@ const composition = rotate(
         ...xy("T″", run(all, b)),
         [
           "Definition of a glide reflection",
-          [CROSS, GLIDE, TURN][kind],
-          [CROSS, GLIDE, TURN].sort(),
+          parallel ? GLIDE : CROSS,
+          [CROSS, GLIDE, NONE_MIRROR].sort(),
         ],
       ],
       "Do the translation first. A glide reflection has a mirror line that is parallel to the vector.",
@@ -446,7 +429,7 @@ const composition = rotate(
     const all = [
       slide([d.signed(6), d.signed(6)]),
       at([flipY(d.signed(3)), flipX(d.signed(3)), LINEAR.x, LINEAR.y], i),
-      at([LINEAR.r90, LINEAR.r270, LINEAR.r180], i),
+      at([flipX(d.signed(5)), flipX(d.signed(5)), flipY(d.signed(5)), LINEAR.x, LINEAR.y], i),
     ];
     if (i % 2) [all[0], all[2]] = [all[2], all[0]];
     const [a, b, c] = triangle(d);
@@ -454,6 +437,51 @@ const composition = rotate(
       `△PQR has vertices P${pt(a)}, Q${pt(b)} and R${pt(c)}. ${steps(all)} Do the three motions in this order. Give the final images of P and Q.`,
       [...xy("Final image of P", run(all, a)), ...xy("Final image of Q", run(all, b))],
       "Make a table with one row for each motion. Use the last row to start the next motion.",
+    );
+  },
+);
+/** Each composition has a translation, a reflection and a rotation. */
+const rotationParts = (d: Dice, i: number) => {
+  const all = [
+    slide([d.signed(6), d.signed(6)]),
+    at([flipY(d.signed(3)), flipX(d.signed(3)), LINEAR.x, LINEAR.y], i),
+    at([LINEAR.r90, LINEAR.r270, LINEAR.r180, LINEAR.c90, LINEAR.r90], i),
+  ];
+  return at(
+    [
+      [0, 1, 2],
+      [2, 0, 1],
+      [1, 2, 0],
+      [2, 1, 0],
+      [0, 2, 1],
+      [1, 0, 2],
+    ],
+    i,
+  ).map((k) => all[k]);
+};
+const rotationComposition = rotate(
+  (i) => {
+    const d = dice(i, 70);
+    const all = rotationParts(d, i);
+    const [a, b, c] = triangle(d);
+    return q(
+      `△PQR has vertices P${pt(a)}, Q${pt(b)} and R${pt(c)}. ${steps(all)} Do the three motions in this order. Give the final images of P and Q.`,
+      [...xy("Final image of P", run(all, a)), ...xy("Final image of Q", run(all, b))],
+      "Make a table with one row for each motion. Use the last row to start the next motion.",
+    );
+  },
+  (i) => {
+    const d = dice(i, 71);
+    const all = rotationParts(d, i + 2);
+    const [a, b] = triangle(d);
+    return q(
+      `Segment FG has endpoints F${pt(a)} and G${pt(b)}. ${steps(all)} Graph the segment and its image after each motion. Give the final image of F. Then give the image of G after motion 2 and after motion 3.`,
+      [
+        ...xy("Final image of F", run(all, a)),
+        ...xy("Image of G after motion 2", run(all.slice(0, 2), b)),
+        ...xy("Image of G after motion 3", run(all, b)),
+      ],
+      "Write the image of each endpoint after motion 1. Then use these images for motion 2.",
     );
   },
 );
@@ -486,31 +514,31 @@ const twoReflections = rotate(
   (i) => {
     const d = dice(i, 14);
     const [h, k] = [d.signed(5), d.signed(5)];
-    const [first, second, center, angle] = at<[Motion, Motion, Point, number]>(
+    const [first, second, center] = at<[Motion, Motion, Point]>(
       [
-        [flipX(h), flipY(k), [h, k], 180],
-        [LINEAR.x, LINEAR.up, [0, 0], 90],
-        [LINEAR.up, LINEAR.x, [0, 0], 270],
-        [flipY(k), LINEAR.y, [0, k], 180],
-        [LINEAR.y, LINEAR.up, [0, 0], 270],
-        [LINEAR.up, LINEAR.y, [0, 0], 90],
-        [LINEAR.x, flipX(h), [h, 0], 180],
-        [LINEAR.y, LINEAR.down, [0, 0], 90],
+        [flipX(h), flipY(k), [h, k]],
+        [flipY(k), LINEAR.y, [0, k]],
+        [flipY(k), flipX(h), [h, k]],
+        [LINEAR.x, flipX(h), [h, 0]],
       ],
       i,
     );
     const [p, s] = triangle(d, 6);
     return q(
-      `Segment JK has endpoints J${pt(p)} and K${pt(s)}. ${cap(first.text)}, then ${second.text}. Identify the single motion that gives the same final image for each point.`,
+      `Segment JK has endpoints J${pt(p)} and K${pt(s)}. ${cap(first.text)}, then ${second.text}. Find the final image of J. Then identify the single motion that gives the same final image for each point.`,
       [
+        ...xy("Final image of J", run([first, second], p)),
         ["Kind of single motion", "Rotation", KINDS],
         ["Center: x-coordinate", center[0]],
         ["Center: y-coordinate", center[1]],
-        ["Counterclockwise angle, from 0° to 360° (degrees)", angle],
+        ["Angle of the turn (degrees)", 180],
       ],
       "Find the point that is on both mirror lines. This point does not move. Then follow J to see the turn.",
     );
   },
+);
+
+const reflectionTheorems = rotate(
   (i) => {
     const d = dice(i, 15);
     const vertical = d.pick([true, false]);
@@ -555,15 +583,12 @@ const undoSlide = (v: Point): Undo => ({
   motion: slide(v),
   back: slide([-v[0], -v[1]]),
 });
-const undoTurns: Undo[] = [
-  { motion: LINEAR.r90, back: LINEAR.c90 },
-  { motion: LINEAR.c90, back: LINEAR.r90 },
-];
+
 const preimage = rotate(
   (i) => {
     const d = dice(i, 17);
     const all = [
-      at([LINEAR.y, flipY(d.signed(4)), LINEAR.x, LINEAR.up, flipX(d.signed(4))], i),
+      at([LINEAR.y, flipY(d.signed(4)), LINEAR.x, flipX(d.signed(4))], i),
       slide([d.signed(7), d.signed(7)]),
     ];
     if (i % 3 === 1) all.reverse();
@@ -576,8 +601,8 @@ const preimage = rotate(
   },
   (i) => {
     const d = dice(i, 18);
-    const turn = at([LINEAR.r90, LINEAR.r270, LINEAR.c90, LINEAR.r180], i);
-    const all = [turn, slide([d.signed(6), d.signed(6)])];
+    const mirror = at([flipX(d.signed(5)), LINEAR.x, flipY(d.signed(5)), LINEAR.y], i);
+    const all = [mirror, slide([d.signed(6), d.signed(6)])];
     if (i % 3 === 2) all.reverse();
     const pre = triangle(d);
     const [one, two] = [pre[0], pre[2]];
@@ -586,25 +611,28 @@ const preimage = rotate(
         .map((p, k) => `${"DEF"[k]}″${pt(run(all, p))}`)
         .join(", ")}. Find vertices D and F of the first triangle.`,
       [...xy("D", one), ...xy("F", two)],
-      "Undo the last motion first. To undo a rotation, turn by the same angle in the opposite direction.",
+      "Undo the last motion first. To undo a reflection, reflect in the same line again.",
     );
   },
   (i) => {
     const d = dice(i, 19);
-    const undo = [undoSlide([d.signed(7), d.signed(7)]), at(undoTurns, i)];
-    if (i % 4 > 1) undo.reverse();
-    const [a, b] = undo;
+    const undo = undoSlide([d.signed(7), d.signed(7)]);
+    const mirror = at([LINEAR.x, flipX(d.signed(4)), LINEAR.y, flipY(d.signed(4))], i);
+    const slideLast = i % 3 !== 1;
+    const all = slideLast ? [mirror, undo.motion] : [undo.motion, mirror];
     const p: Point = [d.signed(7), d.signed(7)];
     const both = (x: Motion, y: Motion) => `${cap(x.text)}, then ${y.text}`;
+    const order = (move: Motion, first: boolean) =>
+      first ? both(move, mirror) : both(mirror, move);
     return q(
-      `Point K moves in two motions. ${steps([a.motion, b.motion])} The final image is K″${pt(run([a.motion, b.motion], p))}. Choose the sequence that maps each final image back to its preimage. Then find K.`,
+      `Point K moves in two motions. ${steps(all)} The final image is K″${pt(run(all, p))}. Choose the sequence that maps each final image back to its preimage. Then find K.`,
       [
         choice(
           "Sequence that maps K″ back to K",
-          both(b.back, a.back),
-          both(a.back, b.back),
-          both(b.motion, a.motion),
-          both(b.back, a.motion),
+          order(undo.back, slideLast),
+          order(undo.back, !slideLast),
+          order(undo.motion, slideLast),
+          order(undo.motion, !slideLast),
         ),
         ...xy("K", p),
       ],
@@ -614,9 +642,9 @@ const preimage = rotate(
   (i) => {
     const d = dice(i, 20);
     const all = [
-      at([LINEAR.x, LINEAR.r90, LINEAR.y, LINEAR.r270], i),
+      at([LINEAR.x, flipX(d.signed(4)), LINEAR.y, flipY(d.signed(4))], i),
       slide([d.signed(6), d.signed(6)]),
-      at([LINEAR.r180, LINEAR.up, flipX(d.signed(3)), flipY(d.signed(3)), LINEAR.down], i),
+      at([LINEAR.y, flipY(d.signed(3)), flipX(d.signed(3)), LINEAR.x, flipX(d.signed(3))], i),
     ];
     const p: Point = [d.signed(7), d.signed(7)];
     return q(
@@ -783,8 +811,6 @@ const RESULTS = [
   "No tessellation is possible",
 ];
 const RESULT = (figure: string) => `Can copies of ${figure} tessellate the plane?`;
-const withArticle = (n: number) => `${n === 3 ? "an" : "a"} ${polygon(n)}`;
-const regularResult = (n: number) => RESULTS[n === 3 ? 1 : n === 4 || n === 6 ? 0 : 2];
 const figureTiles = rotate(
   (i) => {
     const d = dice(i, 21);
@@ -803,14 +829,14 @@ const figureTiles = rotate(
       "Parallelogram that is not a rectangle and not a rhombus",
     ];
     return q(
-      `Triangle ABC is a tile with ∠B = ${b}° and ∠C = ${c}°. ${kind === 1 ? "Sides AB and AC are equal" : "The three sides have different lengths"}. You rotate a copy 180° about the midpoint of side BC. The tile and the copy make one larger figure. Copies of this larger figure then continue the pattern.`,
+      `The angles of a triangle have a sum of 180°. Triangle ABC is a tile with ∠B = ${b}° and ∠C = ${c}°. ${kind === 1 ? "Sides AB and AC are equal" : "The three sides have different lengths"}. You rotate a copy 180° about the midpoint of side BC. The tile and the copy make one larger figure. Copies of this larger figure then continue the pattern.`,
       [
         ["Measure of ∠A (degrees)", a],
         ["Angle of the larger figure at B (degrees)", b + c],
         ["Kind of larger figure", shapes[a === 90 ? 0 : kind === 1 ? 1 : 2], shapes],
         [RESULT("triangle ABC"), RESULTS[1], RESULTS],
       ],
-      "The angles of a triangle have the sum (3 − 2) × 180°. At B, the copy puts its angle next to ∠B. Find which angle of the triangle moves to B.",
+      "Subtract the two known angles from 180°. At B, the copy puts its angle next to ∠B. Find which angle of the triangle moves to B.",
     );
   },
   (i) => {
@@ -832,22 +858,6 @@ const figureTiles = rotate(
     );
   },
   (i) => {
-    const n = at([5, 6, 8, 3, 9, 4, 12], i);
-    const a = inside(n);
-    return q(
-      `A puzzle maker has only one kind of piece: ${withArticle(n)}. The pieces must fit edge to edge. The maker can translate, reflect and rotate the pieces.`,
-      [
-        ["Interior angle of the piece (degrees)", a],
-        [
-          `Open angle after ${Math.floor(360 / a)} pieces meet at one point (degrees)`,
-          360 - Math.floor(360 / a) * a,
-        ],
-        [RESULT(`the ${polygon(n)}`), regularResult(n), RESULTS],
-      ],
-      "Find one interior angle of the regular polygon. Then subtract the angles at the point from 360°.",
-    );
-  },
-  (i) => {
     const d = dice(i, 23);
     let angles: number[];
     do {
@@ -862,7 +872,7 @@ const figureTiles = rotate(
     const corners = ["A", "B", "C", "D"];
     const placed = corners.filter((_, k) => k !== gap);
     return q(
-      `Quadrilateral ABCD is a tile. Its angles are ${corners
+      `The angles of a quadrilateral have a sum of 360°. Quadrilateral ABCD is a tile. Its angles are ${corners
         .map((c, k) => (k === (gap + 2) % 4 ? "" : `∠${c} = ${angles[k]}°`))
         .filter(Boolean)
         .join(
@@ -874,7 +884,7 @@ const figureTiles = rotate(
         ["Corner of the fourth copy at the point", corners[gap], corners],
         [RESULT("quadrilateral ABCD"), RESULTS[1], RESULTS],
       ],
-      "The interior angles of a four-sided polygon have the sum (4 − 2) × 180°. Compare this sum with the angle around a point.",
+      "Compare the angle sum of the quadrilateral with the angle around a point. The four different corners together make a full turn.",
     );
   },
   (i) => {
@@ -883,28 +893,12 @@ const figureTiles = rotate(
     const b = d.int(100, 135);
     const c = 360 - a - b;
     return q(
-      `A hexagon tile ABCDEF has three pairs of opposite sides. The sides of each pair are parallel and equal. Opposite angles are equal: ∠A = ∠D, ∠B = ∠E and ∠C = ∠F. ∠A = ${a}° and ∠B = ${b}°. A corner A, a corner B and a corner C of three copies meet at each vertex of the pattern.`,
+      `A hexagon tile ABCDEF has three pairs of opposite sides. The sides of each pair are parallel and equal. Opposite angles are equal: ∠A = ∠D, ∠B = ∠E and ∠C = ∠F. ∠A = ${a}° and ∠B = ${b}°. A corner A, a corner B and a corner C of three copies meet at each vertex of the pattern. They fill the full turn of 360°.`,
       [
         ["Measure of ∠C (degrees)", c],
         [RESULT("hexagon ABCDEF"), RESULTS[0], RESULTS],
       ],
-      "Use (6 − 2) × 180° for the interior angles. Half of this sum is ∠A + ∠B + ∠C. Then see which side of a copy fits on each opposite side.",
-    );
-  },
-  (i) => {
-    const n = at([24, 3, 5, 6, 8, 4, 10], i);
-    const k = at([2, 5, 4, 3, 2, 5, 3], i);
-    const a = inside(n);
-    const options = ["A gap", "An overlap", "An exact fit"];
-    return q(
-      `An artist cuts many copies of ${withArticle(n)}. The copies must cover a wall edge to edge. The artist puts ${k} corners at one point and looks at the space around the point.`,
-      [
-        ["Interior angle of the figure (degrees)", a],
-        [`Sum of ${k} corners (degrees)`, k * a],
-        ["Result at the point", options[k * a < 360 ? 0 : k * a > 360 ? 1 : 2], options],
-        [RESULT(`the ${polygon(n)}`), regularResult(n), RESULTS],
-      ],
-      "Find one interior angle first. Then ask if any whole number of these angles has the sum 360°.",
+      "Subtract ∠A and ∠B from the full turn. Then see which side of a copy fits on each opposite side.",
     );
   },
   (i) => {
@@ -912,51 +906,13 @@ const figureTiles = rotate(
     const base = d.int(50, 80);
     const [short, long] = [d.int(3, 8), d.int(10, 18)];
     return q(
-      `An isosceles trapezoid tile has parallel sides of ${short} cm and ${long} cm. Each angle at the ${long} cm side is ${base}°. You rotate a copy 180° about the midpoint of one leg. The tile and the copy make a parallelogram. Copies of this parallelogram continue the pattern.`,
+      `An isosceles trapezoid tile has parallel sides of ${short} cm and ${long} cm. The two angles at the ${long} cm side are ${base}° each. The two angles at the ${short} cm side are equal. The four angles have a sum of 360°. You rotate a copy 180° about the midpoint of one leg. The tile and the copy make a parallelogram. Copies of this parallelogram continue the pattern.`,
       [
         [`Each angle at the ${short} cm side of the tile (degrees)`, 180 - base],
         ["Length of the long side of the parallelogram (cm)", short + long],
         [RESULT("the trapezoid tile"), RESULTS[1], RESULTS],
       ],
       `Draw the tile and the turned copy. The ${short} cm side of one figure is in line with the ${long} cm side of the other figure.`,
-    );
-  },
-  (i) => {
-    const d = dice(i, 26);
-    const n = at([6, 3, 4], i);
-    const other = at([5, 8, 10, 9, 12, 15, 18], i);
-    return q(
-      `A company makes ${withArticle(n)} tile with sides of ${d.int(3, 20)} cm. It also makes a ${polygon(other)} tile. The wall must have only copies of the first tile, edge to edge. Find the angles of the two tiles. Then examine the first tile.`,
-      [
-        ["Interior angle of the first tile (degrees)", inside(n)],
-        [`Interior angle of the ${polygon(other)} (degrees)`, inside(other)],
-        ["Number of copies of the first tile that meet at each vertex", 360 / inside(n)],
-        [RESULT("the first tile"), regularResult(n), RESULTS],
-      ],
-      "Test 360° first. Then see if each side of the first tile has an opposite side that is parallel and equal.",
-    );
-  },
-  (i) => {
-    const [m, n] = at(
-      [
-        [5, 15],
-        [8, 3],
-        [9, 6],
-        [10, 24],
-        [12, 5],
-        [15, 4],
-        [20, 9],
-      ],
-      i,
-    );
-    return q(
-      `A designer has many copies of two figures. Figure 1 is ${withArticle(m)}. Figure 2 is ${withArticle(n)}. Each pattern can use only one kind of figure. Find the angle of each figure. Then decide what the designer can do with figure 2.`,
-      [
-        ["Interior angle of figure 1 (degrees)", inside(m)],
-        ["Interior angle of figure 2 (degrees)", inside(n)],
-        [RESULT("figure 2"), regularResult(n), RESULTS],
-      ],
-      "Find one interior angle of each regular polygon. Compare 360° with whole-number multiples of the angle.",
     );
   },
 );
@@ -1135,43 +1091,18 @@ const classify = rotate(
     );
   },
   (i) => {
-    const d = dice(i, 27);
-    const kind = i % 3;
-    if (kind === 0) {
-      const a = 49 + 3 * i;
-      return q(
-        `Copies of one parallelogram cover a plane without gaps or overlaps. The parallelogram has two angles of ${a}° and two other equal angles. At each vertex, two of the smaller angles and two of the larger angles meet in the same order.`,
-        [
-          ["Larger angle of the parallelogram (degrees)", 180 - a],
-          ["Angle sum at each vertex (degrees)", 360],
-          ["Classification", PLAIN, CLASSES],
-        ],
-        "The four corners at a vertex fill a full turn. Then compare the tile with the definition of a regular polygon.",
-      );
-    }
-    if (kind === 1) {
-      const [w, h] = [3 + i, d.int(16, 25)];
-      return q(
-        `Rectangular tiles of ${w} cm by ${h} cm cover a plane in straight rows and columns. There are no gaps and no overlaps. The full sides of adjacent tiles match.`,
-        [
-          ["Number of tiles that meet at each vertex", 4],
-          ["Distance around one tile (cm)", 2 * (w + h)],
-          ["Classification", PLAIN, CLASSES],
-        ],
-        "A regular polygon has equal angles and also equal sides. Check both for the tile. Then compare the vertices.",
-      );
-    }
-    const a = d.int(60, 80);
-    const b = d.int(85, 98);
-    const c = d.int(100, 105);
+    const [one, two] = [at(PLANS, i), at(PLANS, i + 5)];
+    const kind = (shape: number[]) =>
+      angleSum(shape) !== 360 ? NONE : shape.every((n) => n === shape[0]) ? REGULAR : SEMI;
     return q(
-      `Copies of one quadrilateral cover a plane without gaps or overlaps. At each vertex, the four different corners of the quadrilateral meet in the same order. Three of the angles are ${a}°, ${b}° and ${c}°.`,
+      `A designer compares two plans for a floor. All tiles are regular polygons with equal sides, edge to edge. Each plan has the same tiles in the same order at each vertex. Plan 1 puts ${corners(one)} around each vertex. Plan 2 puts ${corners(two)} around each vertex. Test both plans.`,
       [
-        ["Fourth angle of the quadrilateral (degrees)", 360 - a - b - c],
-        ["Number of tiles that meet at each vertex", 4],
-        ["Classification", PLAIN, CLASSES],
+        ["Plan 1: angle sum at a vertex (degrees)", angleSum(one)],
+        ["Plan 1: classification", kind(one), CLASSES],
+        ["Plan 2: angle sum at a vertex (degrees)", angleSum(two)],
+        ["Plan 2: classification", kind(two), CLASSES],
       ],
-      "The four corners at a vertex fill a full turn. Then compare the tile with the definition of a regular polygon.",
+      CLASS_HINT,
     );
   },
   (i) => {
@@ -1357,25 +1288,6 @@ const exteriorAngle = rotate(
     );
   },
   (i) => {
-    const d = dice(i, 33);
-    for (;;) {
-      const x = d.int(6, 20);
-      const [m, k] = [d.int(4, 7), d.int(1, 3)];
-      const [b, c] = [d.signed(12), d.int(3, 20)];
-      const fixed = m * x + b - (k * x + c);
-      if (fixed >= 25 && fixed <= 80 && m * x + b <= 155 && k * x + c >= 15)
-        return q(
-          `An exterior angle of a triangle measures (${line(m, b)})°. Its two remote interior angles measure (${line(k, c)})° and ${fixed}°. Find x. Then find the exterior angle and the first remote interior angle.`,
-          [
-            ["x", x],
-            ["Exterior angle (degrees)", m * x + b],
-            [`Remote interior angle (${line(k, c)})° (degrees)`, k * x + c],
-          ],
-          "Write an equation. One side is the exterior angle. The other side uses the two remote interior angles.",
-        );
-    }
-  },
-  (i) => {
     const d = dice(i, 34);
     const [one, two] = [d.int(24, 70), d.int(30, 80)];
     const interior = 180 - one - two;
@@ -1397,35 +1309,60 @@ const exteriorAngle = rotate(
     );
   },
   (i) => {
-    const d = dice(i, 35);
+    const d = dice(i, 36);
+    const [b, bad, dac] = [d.int(25, 50), d.int(20, 45), d.int(20, 50)];
+    return q(
+      `Point D is on side BC of △ABC. Side BC is extended through C to point E. ∠B = ${b}°, ∠BAD = ${bad}° and ∠DAC = ${dac}°. ∠ADC is an exterior angle of △ABD. ∠ACE is an exterior angle of △ADC. Find both angles. Then find ∠ACD.`,
+      [
+        ["Measure of ∠ADC (degrees)", b + bad],
+        ["Measure of ∠ACE (degrees)", b + bad + dac],
+        ["Measure of ∠ACD (degrees)", 180 - b - bad - dac],
+      ],
+      "Use △ABD first. Its remote interior angles for ∠ADC are at A and B. Then use your answer in △ADC. ∠ACD and ∠ACE make a straight line.",
+    );
+  },
+);
+
+const exteriorEquation = rotate(
+  (i) => {
+    const d = dice(i, 33);
     for (;;) {
-      const x = d.int(7, 25);
-      const [m, k] = [d.int(2, 4), d.int(1, 3)];
-      const [b, c] = [d.signed(10), d.signed(15)];
-      const [one, two] = [m * x + b, k * x + c];
-      if (one >= 20 && two >= 20 && one + two <= 160)
+      const x = d.int(6, 20);
+      const [m, k] = [d.int(4, 7), d.int(1, 3)];
+      const [b, c] = [d.signed(12), d.int(3, 20)];
+      const fixed = m * x + b - (k * x + c);
+      if (fixed >= 25 && fixed <= 80 && m * x + b <= 155 && k * x + c >= 15)
         return q(
-          `A brace makes an exterior angle of ${one + two}° with a triangular frame. The two remote interior angles measure (${line(m, b)})° and (${line(k, c)})°. Find x and the two remote interior angles.`,
+          `An exterior angle of a triangle measures (${line(m, b)})°. Its two remote interior angles measure (${line(k, c)})° and ${fixed}°. Find x. Then find the exterior angle and the first remote interior angle.`,
           [
             ["x", x],
-            [`Angle (${line(m, b)})° (degrees)`, one],
-            [`Angle (${line(k, c)})° (degrees)`, two],
+            ["Exterior angle (degrees)", m * x + b],
+            [`Remote interior angle (${line(k, c)})° (degrees)`, k * x + c],
           ],
-          "The sum of the two remote interior angles is equal to the exterior angle. Combine like terms.",
+          "Write an equation. One side is the exterior angle. The other side uses the two remote interior angles.",
         );
     }
   },
   (i) => {
-    const d = dice(i, 36);
-    const [b, bad, dac] = [d.int(25, 50), d.int(20, 45), d.int(20, 50)];
-    return q(
-      `Point D is on side BC of △ABC. Side BC is extended through C to point E. ∠B = ${b}°, ∠BAD = ${bad}° and ∠DAC = ${dac}°. ∠ADC is an exterior angle of △ABD. ∠ACE is an exterior angle of △ADC. Find both angles.`,
-      [
-        ["Measure of ∠ADC (degrees)", b + bad],
-        ["Measure of ∠ACE (degrees)", b + bad + dac],
-      ],
-      "Use △ABD first. Its remote interior angles for ∠ADC are at A and B. Then use your answer in △ADC.",
-    );
+    const d = dice(i, 72);
+    for (;;) {
+      const x = d.int(6, 20);
+      const [m, k, j] = [d.int(5, 8), d.int(1, 3), d.int(1, 2)];
+      if (m === k + j) continue;
+      const [one, two] = [d.int(25, 80), d.int(25, 75)];
+      const [b, c, e] = [one + two - m * x, one - k * x, two - j * x];
+      if (b !== 0 && c !== 0 && e !== 0 && Math.abs(b) < 60)
+        return q(
+          `A brace makes an exterior angle of (${line(m, b)})° with a triangular frame. The two remote interior angles measure (${line(k, c)})° and (${line(j, e)})°. Find x and the three angles.`,
+          [
+            ["x", x],
+            ["Exterior angle (degrees)", one + two],
+            [`Angle (${line(k, c)})° (degrees)`, one],
+            [`Angle (${line(j, e)})° (degrees)`, two],
+          ],
+          "The sum of the two remote interior angles is equal to the exterior angle. Combine like terms. Then bring x to one side.",
+        );
+    }
   },
 );
 
@@ -1481,40 +1418,33 @@ const missingMeasures = rotate(
   (i) => {
     const d = dice(i, 38);
     const [s, t] = mixLetters(d);
-    const [x, m, k] = [d.int(4, 16), d.int(4, 8), d.int(1, 3)];
+    const [x, m] = [d.int(4, 16), d.int(4, 8)];
     const b = d.signed(9);
-    const c = (m - k) * x + b;
     const j = d.int(0, 2);
     const extra = d.int(5, 30);
     return q(
-      `△${s} ≅ △${t}. ${sidesOf(s)[j]} = ${line(m, b)} mm, ${sidesOf(t)[j]} = ${line(k, c)} mm and ${sidesOf(s)[(j + 1) % 3]} = ${line(1, extra)} mm. Find x. Then find the lengths of two sides of △${t}.`,
+      `△${s} ≅ △${t}. ${sidesOf(s)[j]} = ${line(m, b)} mm, ${sidesOf(t)[j]} = ${m * x + b} mm and ${sidesOf(s)[(j + 1) % 3]} = ${line(1, extra)} mm. Find x. Then find the length of ${sidesOf(t)[(j + 1) % 3]}.`,
       [
         ["x", x],
-        [`${sidesOf(t)[j]} (mm)`, m * x + b],
         [`${sidesOf(t)[(j + 1) % 3]} (mm)`, x + extra],
       ],
-      "Match the letters in the congruence statement. Set the two expressions for matching sides equal.",
+      "Match the letters in the congruence statement. Matching sides have equal lengths. Write an equation for x first.",
     );
   },
   (i) => {
     const d = dice(i, 39);
     const [s, t] = mixLetters(d);
     const [a, b] = [d.int(28, 78), d.int(30, 85)];
-    const c = 180 - a - b;
     const o = d.shuffle([0, 1, 2]);
-    const angles = [0, 0, 0];
-    [angles[o[0]], angles[o[1]], angles[o[2]]] = [a, b, c];
-    const m = d.pick([2, 3, 4]);
-    const x = d.int(5, 20);
-    const shift = c - m * x;
+    const [y, k] = [d.int(6, 15), d.pick([2, 3, 4])];
+    const [z, m] = [d.int(5, 20), d.pick([2, 3, 5])];
     return q(
-      `△${s} ≅ △${t}. ∠${s[o[0]]} = ${a}° and ∠${t[o[1]]} = ${b}°. ∠${t[o[2]]} measures (${line(m, shift, "z")})°. Find the two angles and z.`,
+      `△${s} ≅ △${t}. ∠${s[o[0]]} = ${a}° and ∠${t[o[0]]} = (${line(k, a - k * y, "y")})°. ∠${t[o[1]]} = ${b}° and ∠${s[o[1]]} = (${line(m, b - m * z, "z")})°. Find y and z.`,
       [
-        [`Measure of ∠${s[o[1]]} (degrees)`, angles[o[1]]],
-        [`Measure of ∠${s[o[2]]} (degrees)`, angles[o[2]]],
-        ["z", x],
+        ["y", y],
+        ["z", z],
       ],
-      "Matching angles have equal measures. Then use the sum of the three angles of one triangle.",
+      "Letters in the same position show matching angles. Matching angles have equal measures. Write one equation for each pair.",
     );
   },
   (i) => {
@@ -1526,17 +1456,16 @@ const missingMeasures = rotate(
       t,
       [0, 1, 2, 3].map((k) => (k + o) % 4),
     );
-    const [x, m, k] = [d.int(4, 12), d.int(3, 6), d.int(1, 2)];
+    const [x, m] = [d.int(4, 12), d.int(3, 6)];
     const b = d.int(1, 9);
     const [y, u, w] = [d.int(8, 20), d.int(3, 5), d.int(1, 9)];
     const j = d.int(0, 3);
     const side = (name: string) => name[j] + name[(j + 1) % 4];
     const g = d.int(0, 3);
     return q(
-      `Polygon ${s} ≅ polygon ${second}. ${side(s)} = ${line(m, -b)} ft and ${side(second)} = ${line(k, (m - k) * x - b)} ft. ∠${s[g]} = (${line(u, w, "y")})° and ∠${second[g]} = ${u * y + w}°. Find x, the length of ${side(second)}, and y.`,
+      `Polygon ${s} ≅ polygon ${second}. ${side(s)} = ${line(m, -b)} ft and ${side(second)} = ${m * x - b} ft. ∠${s[g]} = (${line(u, w, "y")})° and ∠${second[g]} = ${u * y + w}°. Find x and y.`,
       [
         ["x", x],
-        [`${side(second)} (ft)`, m * x - b],
         ["y", y],
       ],
       "Write the two names one above the other. Letters in the same position are matching vertices.",
@@ -1553,9 +1482,8 @@ const missingMeasures = rotate(
     const n = d.int(2, 6);
     const shift = lengths[h] - scale * n;
     return q(
-      `Two congruent supports have the shape of △${s} and △${t}, with △${s} ≅ △${t}. ${sidesOf(s)[j]} = ${lengths[j]} in. and ${reversed(sidesOf(t)[g])} = ${lengths[g]} in. The perimeter of △${s} is ${total} in. ${sidesOf(t)[h]} = ${line(scale, shift, "w")} in. Find the two lengths and w.`,
+      `Two congruent supports have the shape of △${s} and △${t}, with △${s} ≅ △${t}. ${sidesOf(s)[j]} = ${lengths[j]} in. and ${reversed(sidesOf(t)[g])} = ${lengths[g]} in. The perimeter of △${s} is ${total} in. ${sidesOf(t)[h]} = ${line(scale, shift, "w")} in. Find ${sidesOf(s)[h]} and w.`,
       [
-        [`${sidesOf(s)[g]} (in.)`, lengths[g]],
         [`${sidesOf(s)[h]} (in.)`, lengths[h]],
         ["w", n],
       ],
@@ -1737,13 +1665,18 @@ const allRows = (p: Proof, last: Reason): Row[] => [
 ];
 const heading = (p: Proof) =>
   `${p.figure}\nGiven: ${p.given.join("; ")}.\nProve: △${p.prove[0]} ≅ △${p.prove[1]}.`;
-type Kit = { pool: Reason[]; finals: Reason[] };
+type Kit = { pool: Reason[]; finals: Reason[]; keepLast?: boolean };
+/** The rows that a question can ask for. */
+const openRows = (rows: Row[], kit: Kit) =>
+  rows
+    .map((_, k) => k)
+    .filter((k) => rows[k][1] !== "given" && !(kit.keepLast && k === rows.length - 1));
 
 /** Complete a proof. The blanks go through the rows that are not given. */
 const blanks = (p: Proof, last: Reason, turn: number, salt: number, i: number, kit: Kit) => {
   const d = dice(i, salt);
   const rows = allRows(p, last);
-  const open = rows.map((_, k) => k).filter((k) => rows[k][1] !== "given");
+  const open = openRows(rows, kit);
   const chosen = open
     .map((_, k) => open[(k + turn) % open.length])
     .slice(0, 3)
@@ -1779,7 +1712,7 @@ const blanks = (p: Proof, last: Reason, turn: number, salt: number, i: number, k
 const mistake = (p: Proof, last: Reason, turn: number, salt: number, i: number, kit: Kit) => {
   const d = dice(i, salt);
   const rows = allRows(p, last);
-  const open = rows.map((_, k) => k).filter((k) => rows[k][1] !== "given");
+  const open = openRows(rows, kit);
   const bad = open[(i + turn) % open.length];
   const reason = rows[bad][1];
   const wrong = wrongReasons(d, reason, kit.pool, kit.finals);
@@ -1838,9 +1771,9 @@ const matches = (statement: string, [first, second]: [string, string]) => {
 
 type Draw = (l: string) => Proof;
 const LETTERS = ["ABCDEF", "PQRSTU", "JKLMNP", "FGHJKL", "RSTUVW", "UVWXYZ", "KLMNPR"];
-const draw = (list: [Draw, Reason][], i: number): [Proof, Reason] => {
+const draw = (list: [Draw, Reason][], i: number, letters = i * 3): [Proof, Reason] => {
   const [make, last] = at(list, i);
-  return [make(at(LETTERS, i * 3)), last];
+  return [make(at(LETTERS, letters)), last];
 };
 
 const shared = ([A, B, C, D]: string) =>
@@ -1874,38 +1807,6 @@ const PARTS: Draw[] = [
         `${B}${D} ≅ ${B}${D}`,
         "reflexive",
         [`${A}${B} ≅ ${B}${D}`, `${A}${B} ≅ ${C}${D}`, `${B}${D} ≅ ${A}${C}`],
-      ],
-    ],
-  }),
-  ([A, B, C, D, E]) => ({
-    figure: `Segments ${A}${C} and ${B}${D} intersect at ${E}. They make triangles ${A}${E}${D} and ${C}${E}${B}.`,
-    given: [
-      `∠${A} ≅ ∠${C}`,
-      `∠${D} ≅ ∠${B}`,
-      `${A}${D} ≅ ${C}${B}`,
-      `${A}${E} ≅ ${C}${E}`,
-      `${A}${C} bisects ${B}${D}`,
-    ],
-    prove: [A + E + D, C + E + B],
-    rows: [
-      [`∠${A} ≅ ∠${C}`, "given"],
-      [`∠${D} ≅ ∠${B}`, "given"],
-      [`${A}${D} ≅ ${C}${B}`, "given"],
-      [`${A}${E} ≅ ${C}${E}`, "given"],
-      [`${A}${C} bisects ${B}${D}`, "given"],
-      [
-        `${E}${D} ≅ ${E}${B}`,
-        "segment",
-        [`${A}${B} ≅ ${C}${D}`, `${E}${D} ≅ ${E}${A}`, `${A}${C} ≅ ${B}${D}`],
-      ],
-      [
-        `∠${A}${E}${D} ≅ ∠${C}${E}${B}`,
-        "vertical",
-        [
-          `∠${A}${E}${D} ≅ ∠${A}${E}${B}`,
-          `∠${A}${E}${D} ≅ ∠${D}${E}${C}`,
-          `∠${A}${D}${E} ≅ ∠${C}${E}${B}`,
-        ],
       ],
     ],
   }),
@@ -1957,45 +1858,6 @@ const PARTS: Draw[] = [
       [`∠${A}${D}${B} ≅ ∠${C}${D}${B}`, "right", angleWrong(A + B + C + D)],
       [`∠${A}${B}${D} ≅ ∠${C}${B}${D}`, "third", angleWrong(A + B + C + D)],
       [`${B}${D} ≅ ${B}${D}`, "reflexive"],
-    ],
-  }),
-  ([A, B, C, D]) => ({
-    figure: `Quadrilateral ${A}${B}${C}${D} has diagonal ${A}${C}.`,
-    given: [
-      `${A}${B} ∥ ${C}${D}`,
-      `${B}${C} ∥ ${D}${A}`,
-      `${A}${B} ≅ ${C}${D}`,
-      `${B}${C} ≅ ${D}${A}`,
-    ],
-    prove: [A + B + C, C + D + A],
-    rows: [
-      [`${A}${B} ∥ ${C}${D} and ${B}${C} ∥ ${D}${A}`, "given"],
-      [`${A}${B} ≅ ${C}${D}`, "given"],
-      [`${B}${C} ≅ ${D}${A}`, "given"],
-      [
-        `∠${B}${A}${C} ≅ ∠${D}${C}${A}`,
-        "alternate",
-        [
-          `∠${B}${A}${C} ≅ ∠${D}${A}${C}`,
-          `∠${B}${A}${C} ≅ ∠${B}${C}${A}`,
-          `∠${A}${B}${C} ≅ ∠${D}${C}${A}`,
-        ],
-      ],
-      [
-        `∠${B}${C}${A} ≅ ∠${D}${A}${C}`,
-        "alternate",
-        [
-          `∠${B}${C}${A} ≅ ∠${D}${C}${A}`,
-          `∠${B}${C}${A} ≅ ∠${B}${A}${C}`,
-          `∠${B}${C}${A} ≅ ∠${A}${D}${C}`,
-        ],
-      ],
-      [
-        `∠${B} ≅ ∠${D}`,
-        "third",
-        [`∠${B} ≅ ∠${B}${A}${C}`, `∠${D} ≅ ∠${D}${A}${C}`, `∠${B} ≅ ∠${D}${C}${A}`],
-      ],
-      [`${A}${C} ≅ ${C}${A}`, "reflexive"],
     ],
   }),
   ([A, B, C, D, E, F]) => ({
@@ -2068,41 +1930,6 @@ const PARTS: Draw[] = [
       [`∠${B} ≅ ∠${E}`, "third", [`∠${B} ≅ ∠${D}`, `∠${B} ≅ ∠${F}`, `∠${C} ≅ ∠${E}`]],
     ],
   }),
-  ([A, B, C, D, E]) => ({
-    figure: `Segments ${A}${C} and ${B}${D} intersect at ${E}. They make triangles ${A}${E}${B} and ${C}${E}${D}.`,
-    given: [
-      `${E} is the midpoint of ${A}${C}`,
-      `${E} is the midpoint of ${B}${D}`,
-      `${A}${B} ≅ ${C}${D}`,
-      `∠${A} ≅ ∠${C}`,
-    ],
-    prove: [A + E + B, C + E + D],
-    rows: [
-      [`${E} is the midpoint of ${A}${C} and of ${B}${D}`, "given"],
-      [`${A}${B} ≅ ${C}${D}`, "given"],
-      [`∠${A} ≅ ∠${C}`, "given"],
-      [
-        `${A}${E} ≅ ${C}${E}`,
-        "midpoint",
-        [`${A}${E} ≅ ${B}${E}`, `${A}${C} ≅ ${B}${D}`, `${A}${E} ≅ ${C}${D}`],
-      ],
-      [
-        `${E}${B} ≅ ${E}${D}`,
-        "midpoint",
-        [`${E}${B} ≅ ${E}${C}`, `${A}${C} ≅ ${B}${D}`, `${E}${B} ≅ ${A}${B}`],
-      ],
-      [
-        `∠${A}${E}${B} ≅ ∠${C}${E}${D}`,
-        "vertical",
-        [
-          `∠${A}${E}${B} ≅ ∠${B}${E}${C}`,
-          `∠${A}${E}${B} ≅ ∠${A}${E}${D}`,
-          `∠${E}${A}${B} ≅ ∠${C}${E}${D}`,
-        ],
-      ],
-      [`∠${B} ≅ ∠${D}`, "third", [`∠${B} ≅ ∠${C}`, `∠${B} ≅ ∠${A}${E}${B}`, `∠${A} ≅ ∠${D}`]],
-    ],
-  }),
   ([A, B, C, D]) => ({
     figure: `Point ${D} is on segment ${A}${C}. Segment ${B}${D} makes triangles ${A}${B}${D} and ${C}${B}${D}.`,
     given: [
@@ -2151,7 +1978,7 @@ const definitionProofs = rotate(
   (i) => plan(...draw(ALL_PARTS, i + 6), 48, i, PARTS_KIT),
   (i) => mistake(...draw(ALL_PARTS, i + 3), 0, 49, i, PARTS_KIT),
   (i) => blanks(...draw(ALL_PARTS, i + 9), 1, 50, i, PARTS_KIT),
-  (i) => mistake(...draw(ALL_PARTS, i + 8), 0, 51, i + 6, PARTS_KIT),
+  (i) => mistake(...draw(ALL_PARTS, i + 12, i * 3 + 4), 0, 51, i + 6, PARTS_KIT),
   (i) => blanks(...draw(ALL_PARTS, i + 5), 2, 52, i, PARTS_KIT),
 );
 
@@ -2181,36 +2008,6 @@ const SSS_SAS: [Draw, Reason][] = [
       ],
     }),
     "sss",
-  ],
-  [
-    ([A, B, C, D, E]) => ({
-      figure: `Segments ${A}${C} and ${B}${D} intersect at ${E}. They make triangles ${A}${E}${B} and ${C}${E}${D}.`,
-      given: [`${E} is the midpoint of ${A}${C}`, `${E} is the midpoint of ${B}${D}`],
-      prove: [A + E + B, C + E + D],
-      rows: [
-        [`${E} is the midpoint of ${A}${C} and of ${B}${D}`, "given"],
-        [
-          `${A}${E} ≅ ${C}${E}`,
-          "midpoint",
-          [`${A}${E} ≅ ${B}${E}`, `${A}${C} ≅ ${B}${D}`, `${A}${B} ≅ ${C}${D}`],
-        ],
-        [
-          `∠${A}${E}${B} ≅ ∠${C}${E}${D}`,
-          "vertical",
-          [
-            `∠${A}${E}${B} ≅ ∠${B}${E}${C}`,
-            `∠${A}${E}${B} ≅ ∠${A}${E}${D}`,
-            `∠${E}${A}${B} ≅ ∠${E}${D}${C}`,
-          ],
-        ],
-        [
-          `${E}${B} ≅ ${E}${D}`,
-          "midpoint",
-          [`${E}${B} ≅ ${E}${C}`, `${A}${C} ≅ ${B}${D}`, `${A}${B} ≅ ${C}${D}`],
-        ],
-      ],
-    }),
-    "sas",
   ],
   [
     ([A, B, C, D]) => ({
@@ -2265,32 +2062,6 @@ const SSS_SAS: [Draw, Reason][] = [
       ],
     }),
     "sss",
-  ],
-  [
-    ([A, B, C, D]) => ({
-      figure: `Quadrilateral ${A}${B}${C}${D} has diagonal ${A}${C}.`,
-      given: [`${A}${B} ∥ ${C}${D}`, `${A}${B} ≅ ${C}${D}`],
-      prove: [A + B + C, C + D + A],
-      rows: [
-        [`${A}${B} ≅ ${C}${D}`, "given"],
-        [`${A}${B} ∥ ${C}${D}`, "given"],
-        [
-          `∠${B}${A}${C} ≅ ∠${D}${C}${A}`,
-          "alternate",
-          [
-            `∠${B}${A}${C} ≅ ∠${D}${A}${C}`,
-            `∠${B}${A}${C} ≅ ∠${B}${C}${A}`,
-            `∠${A}${B}${C} ≅ ∠${D}${C}${A}`,
-          ],
-        ],
-        [
-          `${A}${C} ≅ ${C}${A}`,
-          "reflexive",
-          [`${A}${C} ≅ ${B}${D}`, `${A}${D} ≅ ${A}${B}`, `${A}${C} ≅ ${C}${D}`],
-        ],
-      ],
-    }),
-    "sas",
   ],
   [
     ([A, B, C, D, E, F]) => ({
@@ -2407,11 +2178,9 @@ const SSS = SSS_SAS.filter(([, last]) => last === "sss");
 const SAS = SSS_SAS.filter(([, last]) => last === "sas");
 const sidesProofs = rotate(
   (i) => blanks(...draw(SSS, i), 0, 53, i, SIDES_KIT),
-  (i) => coordinateSss(i, 54),
   (i) => mistake(...draw(SSS, i + 4), 1, 55, i, SIDES_KIT),
   (i) => plan(...draw(SSS, i + 2), 56, i, SIDES_KIT, criterionField("sss", SIDES_KIT.finals)),
   (i) => blanks(...draw(SSS, i + 1), 1, 57, i, SIDES_KIT),
-  (i) => coordinateSss(i, 58),
 );
 const includedAngleProofs = rotate(
   (i) => blanks(...draw(SAS, i), 0, 53, i, SIDES_KIT),
@@ -2455,24 +2224,6 @@ const ASA_AAS: [Draw, Reason][] = [
       ],
     }),
     "asa",
-  ],
-  [
-    ([A, B, C, D]) => ({
-      figure: shared(A + B + C + D),
-      given: [`∠${A} ≅ ∠${C}`, `${B}${D} bisects ∠${A}${B}${C}`],
-      prove: [A + B + D, C + B + D],
-      rows: [
-        [`∠${A} ≅ ∠${C}`, "given"],
-        [`${B}${D} bisects ∠${A}${B}${C}`, "given"],
-        [`∠${A}${B}${D} ≅ ∠${C}${B}${D}`, "bisector", angleWrong(A + B + C + D)],
-        [
-          `${B}${D} ≅ ${B}${D}`,
-          "reflexive",
-          [`${A}${B} ≅ ${B}${D}`, `${A}${B} ≅ ${A}${D}`, `${B}${D} ≅ ${A}${C}`],
-        ],
-      ],
-    }),
-    "aas",
   ],
   [
     ([A, B, C, D]) => ({
@@ -2536,24 +2287,6 @@ const ASA_AAS: [Draw, Reason][] = [
   ],
   [
     ([A, B, C, D]) => ({
-      figure: shared(A + B + C + D),
-      given: [`${B}${D} bisects ∠${A}${B}${C}`, `${B}${D} bisects ∠${A}${D}${C}`],
-      prove: [A + B + D, C + B + D],
-      rows: [
-        [`${B}${D} bisects ∠${A}${B}${C} and ∠${A}${D}${C}`, "given"],
-        [`∠${A}${B}${D} ≅ ∠${C}${B}${D}`, "bisector", angleWrong(A + B + C + D)],
-        [
-          `${B}${D} ≅ ${B}${D}`,
-          "reflexive",
-          [`${A}${B} ≅ ${B}${D}`, `${A}${B} ≅ ${A}${D}`, `${B}${D} ≅ ${A}${C}`],
-        ],
-        [`∠${A}${D}${B} ≅ ∠${C}${D}${B}`, "bisector", angleWrong(A + B + C + D)],
-      ],
-    }),
-    "asa",
-  ],
-  [
-    ([A, B, C, D]) => ({
       figure: `Quadrilateral ${A}${B}${C}${D} has diagonal ${A}${C}.`,
       given: [`${A}${B} ∥ ${C}${D}`, `∠${B} ≅ ∠${D}`],
       prove: [A + B + C, C + D + A],
@@ -2613,152 +2346,17 @@ const ASA_AAS: [Draw, Reason][] = [
     }),
     "asa",
   ],
-  [
-    ([A, B, C, D, E]) => ({
-      figure: crossing(A + B + C + D + E),
-      given: [`∠${B} ≅ ∠${C}`, `${E} is the midpoint of ${A}${D}`],
-      prove: [A + E + B, D + E + C],
-      rows: [
-        [`∠${B} ≅ ∠${C}`, "given"],
-        [`${E} is the midpoint of ${A}${D}`, "given"],
-        [`∠${A}${E}${B} ≅ ∠${D}${E}${C}`, "vertical", verticalWrong(A + B + C + D + E)],
-        [
-          `${A}${E} ≅ ${D}${E}`,
-          "midpoint",
-          [`${A}${E} ≅ ${B}${E}`, `${A}${D} ≅ ${B}${C}`, `${A}${B} ≅ ${C}${D}`],
-        ],
-      ],
-    }),
-    "aas",
-  ],
-  [
-    ([A, B, C, D]) => ({
-      figure: `Point ${D} is on segment ${A}${C}. Segment ${B}${D} makes triangles ${A}${B}${D} and ${C}${B}${D}.`,
-      given: [`${B}${D} ⟂ ${A}${C}`, `${B}${D} bisects ∠${A}${B}${C}`],
-      prove: [A + B + D, C + B + D],
-      rows: [
-        [`${B}${D} ⟂ ${A}${C}, and ${B}${D} bisects ∠${A}${B}${C}`, "given"],
-        [`∠${A}${D}${B} ≅ ∠${C}${D}${B}`, "right", angleWrong(A + B + C + D)],
-        [
-          `${B}${D} ≅ ${B}${D}`,
-          "reflexive",
-          [`${A}${B} ≅ ${B}${D}`, `${A}${B} ≅ ${A}${D}`, `${B}${D} ≅ ${A}${C}`],
-        ],
-        [`∠${A}${B}${D} ≅ ∠${C}${B}${D}`, "bisector", angleWrong(A + B + C + D)],
-      ],
-    }),
-    "asa",
-  ],
-  [
-    ([A, B, C, D]) => ({
-      figure: `Point ${D} is on segment ${A}${C}. Segment ${B}${D} makes triangles ${A}${B}${D} and ${C}${B}${D}.`,
-      given: [`${B}${D} ⟂ ${A}${C}`, `∠${A} ≅ ∠${C}`],
-      prove: [A + B + D, C + B + D],
-      rows: [
-        [`${B}${D} ⟂ ${A}${C}`, "given"],
-        [`∠${A} ≅ ∠${C}`, "given"],
-        [`∠${A}${D}${B} ≅ ∠${C}${D}${B}`, "right", angleWrong(A + B + C + D)],
-        [
-          `${B}${D} ≅ ${B}${D}`,
-          "reflexive",
-          [`${A}${B} ≅ ${B}${D}`, `${A}${B} ≅ ${A}${D}`, `${B}${D} ≅ ${A}${C}`],
-        ],
-      ],
-    }),
-    "aas",
-  ],
 ];
-const ANGLES_KIT: Kit = {
+const PARALLEL_KIT: Kit = {
+  keepLast: true,
   pool: ["given", "reflexive", "midpoint", "bisector", "vertical", "alternate", "right"],
   finals: ["asa", "aas", "sas", "sss"],
 };
-const CRITERION = "Congruence criterion for these three pairs";
-const SHORT = ["AAS", "ASA", "SAS", "SSS"];
 const neededParts = rotate(
-  (i) => {
-    const d = dice(i, 59);
-    const [P, Q, S, T, X] = at(["PQSRT", "ABDCE", "JKMLN", "FGJHK", "UVXWY"], i);
-    const [a, b] = [d.int(11, 18), d.int(12, 19)];
-    const long = d.int(Math.max(a, b) + 1, a + b - 3);
-    const asa = i % 2 === 0;
-    const pair = asa ? `∠${P} ≅ ∠${S}` : `∠${Q} ≅ ∠${T}`;
-    const ends = [`∠${S}`, `∠${T}`, `∠${S}${X}${T}`];
-    return q(
-      `Beams ${P}${Q} and ${T}${S} are parallel. Cables ${P}${S} and ${Q}${T} intersect at ${X}. ${X} is the midpoint of ${P}${S}. ${P}${Q} = ${long} m, ${P}${X} = ${a} m and ${Q}${X} = ${b} m. Prove △${P}${Q}${X} ≅ △${S}${T}${X} with ${pair}, ∠${P}${X}${Q} ≅ ∠${S}${X}${T} and ${P}${X} ≅ ${S}${X}. Then find the measures.`,
-      [
-        choice(
-          `Angle congruent to ∠${asa ? Q : P} because the beams are parallel`,
-          asa ? ends[1] : ends[0],
-          ...(asa ? [ends[0], ends[2]] : [ends[1], ends[2]]),
-        ),
-        [CRITERION, asa ? "ASA" : "AAS", SHORT],
-        [`${S}${X} (m)`, a],
-        [`Perimeter of △${S}${T}${X} (m)`, long + a + b],
-      ],
-      "Each cable is a transversal of the parallel beams. Find the alternate interior angles. For the criterion, ask if the side is between the two angles.",
-    );
-  },
-  (i) => blanks(...draw(ASA_AAS, i), 0, 60, i, ANGLES_KIT),
-  (i) => {
-    const d = dice(i, 61);
-    const [A, B, C, D] = at(["ABCD", "KLMN", "PQRS", "WXYZ", "EFGH"], i);
-    const half = d.int(24, 42);
-    const angle = d.int(95 - half + 3, 112);
-    const asa = i % 2 === 1;
-    const [x, m, b] = [d.int(3, 12), d.int(2, 5), d.signed(5)];
-    const length = m * x + b + 6;
-    return q(
-      `Quadrilateral ${A}${B}${C}${D} has diagonal ${B}${D}. ${B}${D} bisects ∠${A}${B}${C}. ∠${A}${B}${C} = ${2 * half}°. ${
-        asa
-          ? `${B}${D} also bisects ∠${A}${D}${C}, and ∠${A}${D}${C} = ${2 * (180 - half - angle)}°.`
-          : `∠${A} ≅ ∠${C}, and ∠${A} = ${angle}°.`
-      } ${A}${D} = ${line(m, b + 6)} cm and ${C}${D} = ${length} cm. Use the ${asa ? "two pairs of angles from the bisector" : "given pair of angles, the pair of angles from the bisector"} and the shared side.`,
-      [
-        [`Measure of ∠${C}${B}${D} (degrees)`, half],
-        [CRITERION, asa ? "ASA" : "AAS", SHORT],
-        asa
-          ? [`Measure of ∠${C}${D}${B} (degrees)`, 180 - half - angle]
-          : [`Measure of ∠${C} (degrees)`, angle],
-        ["x", x],
-      ],
-      `The bisector divides an angle into two equal angles. Find if ${B}${D} is between the two angles that you use.`,
-    );
-  },
-  (i) => {
-    const [p, last] = draw(ASA_AAS, i + 6);
-    return plan(p, last, 62, i, ANGLES_KIT, criterionField(last, ANGLES_KIT.finals));
-  },
-  (i) => {
-    const d = dice(i, 63);
-    const [A, B, M, C, K] = at(["ABMCK", "PQRST", "DEFGH", "JKLMN", "UVWXY"], i);
-    const [half, one, two] = [d.int(10, 20), d.int(12, 19), d.int(10, 18)];
-    const angles = [`∠${K}${B}${M}`, `∠${B}${K}${M}`, `∠${K}${M}${B}`];
-    if (i % 2) {
-      const [left, right] = [d.int(35, 80), d.int(40, 85)];
-      const [x, m, c] = [d.int(3, 9), d.int(2, 5), d.signed(5)];
-      return q(
-        `Points ${A}, ${B} and ${M} are on a horizontal beam, in this order. ${C} and ${K} are above the beam. ${A}${C} ∥ ${B}${K}, ${B}${C} ∥ ${M}${K}, and ${B} is the midpoint of ${A}${M}. ∠${C}${A}${B} = ${left}° and ∠${A}${B}${C} = ${right}°. ${A}${B} = ${line(m, c + 6)} ft and ${B}${M} = ${m * x + c + 6} ft. Find the parts of △${B}${M}${K} that you need to prove △${A}${B}${C} ≅ △${B}${M}${K}. Also find x and the third angle.`,
-        [
-          [`Measure of ∠${K}${B}${M} (degrees)`, left],
-          [`Measure of ∠${K}${M}${B} (degrees)`, right],
-          ["x", x],
-          [`Measure of ∠${B}${K}${M} (degrees)`, 180 - left - right],
-        ],
-        `Line ${A}${M} is a transversal of each pair of parallel segments. Find the corresponding angles. Then use the midpoint.`,
-      );
-    }
-    return q(
-      `A bridge has points ${A}, ${B} and ${M} on a horizontal beam, in this order. ${C} and ${K} are above the beam. ${A}${C} ∥ ${B}${K}, ${B}${C} ∥ ${M}${K}, and ${B} is the midpoint of ${A}${M}. ${A}${M} = ${2 * half} ft, ${A}${C} = ${one} ft and ${B}${C} = ${two} ft. Find the parts that you need for △${A}${B}${C} ≅ △${B}${M}${K}. Then find the perimeter of △${B}${M}${K}.`,
-      [
-        choice(`Angle congruent to ∠${C}${A}${B}`, angles[0], angles[1], angles[2]),
-        choice(`Angle congruent to ∠${A}${B}${C}`, angles[2], angles[0], angles[1]),
-        [`${B}${M} (ft)`, half],
-        [`Perimeter of △${B}${M}${K} (ft)`, half + one + two],
-      ],
-      `Line ${A}${M} is a transversal of each pair of parallel segments. Find the corresponding angles. Then use the midpoint.`,
-    );
-  },
-  (i) => blanks(...draw(ASA_AAS, i + 3), 1, 64, i, ANGLES_KIT),
+  (i) => blanks(...draw(ASA_AAS, i), 0, 60, i, PARALLEL_KIT),
+  (i) => mistake(...draw(ASA_AAS, i + 2), 0, 61, i, PARALLEL_KIT),
+  (i) => blanks(...draw(ASA_AAS, i + 3), 1, 64, i, PARALLEL_KIT),
+  (i) => mistake(...draw(ASA_AAS, i + 4), 1, 62, i, PARALLEL_KIT),
 );
 
 // ---------- 502: constructions ----------
@@ -2806,17 +2404,23 @@ const construction = rotate(
   },
   (i) => {
     const d = dice(i, 67);
-    const [a, b] = [d.int(-6, 0), d.int(-5, 3)];
-    const [p, w, h] = [d.pick([-3, -2, -1, 1, 2]), d.int(4, 8), d.int(2, 6)];
-    const [dx, dy] = [d.int(2, 9), d.signed(6)];
+    const [s, t] = mixLetters(d);
+    const sides = sidesFor(d);
+    const g = 1 + (i % 2);
+    const [from, to, last] = [g, (g + 1) % 3, (g + 2) % 3];
     return q(
-      `△ABC has vertices A${pt([a, b])}, B${pt([a + w, b])} and C${pt([a + p, b + h])}. You copy side AB as segment DE with D${pt([a + dx, b + dy])} and E${pt([a + dx + w, b + dy])}. An arc from D with radius AC and an arc from E with radius BC intersect at two points. F can be at each point. Find both possible positions of F.`,
+      `△${s} has ${sidesOf(s)
+        .map((n, k) => `${n} = ${sides[k]} cm`)
+        .join(
+          ", ",
+        )}. You construct △${t} ≅ △${s} with a compass and a straightedge. You start with segment ${t[from]}${t[to]}. Then you draw one arc from ${t[from]} and one arc from ${t[to]}. Find the length of the first segment and the radius of each arc. Then name the point where the arcs intersect.`,
       [
-        ["x-coordinate of both points", a + dx + p],
-        ["y-coordinate of the point above DE", b + dy + h],
-        ["y-coordinate of the point below DE", b + dy - h],
+        [`Length of ${t[from]}${t[to]} (cm)`, sides[g]],
+        [`Radius of the arc with center ${t[from]} (cm)`, sides[last]],
+        [`Radius of the arc with center ${t[to]} (cm)`, sides[to]],
+        ["Point where the arcs intersect", t[last], [...t].sort()],
       ],
-      "Find how to go from A to C. Do the same movement from D. Then reflect this point in line DE.",
+      `Write the names △${s} and △${t} one above the other. Find the matching side for the first segment and for each radius.`,
     );
   },
   (i) => {
@@ -3125,20 +2729,25 @@ export const b42: SkillQuestions[] = [
   ["decide-congruence-by-a-sequence-of-rigid-motions", congruence],
   ["determine-how-the-order-of-two-rigid-motions-affects-the-image", orderMatters],
   ["graph-the-image-of-a-figure-after-a-glide-reflection-or-othe", composition],
+  ["graph-a-figure-after-a-composition-that-includes-a-rotation", rotationComposition],
   ["identify-a-single-transformation-that-is-equivalent-to-a-com", twoReflections],
+  ["use-the-theorems-for-reflections-in-parallel-or-intersecting-lines", reflectionTheorems],
+  ["decide-if-rigid-motions-can-map-a-figure-from-lengths-and-angles", rigidDecision],
   ["recover-a-preimage-by-reversing-a-composition-of-rigid-motions", preimage],
   ["determine-whether-a-regular-polygon-will-tessellate-the-plan", regularTiles],
   ["determine-whether-a-tessellation-can-be-created-from-a-given", figureTiles],
   ["recognize-and-classify-a-tessellation", classify],
   ["identify-and-draw-lines-of-symmetry-for-two-dimensional-figu", lineSymmetry],
   ["use-the-exterior-angle-theorem-to-relate-exterior-and-remote", exteriorAngle],
+  ["solve-an-equation-with-the-exterior-angle-theorem", exteriorEquation],
   ["find-missing-measures-from-congruent-corresponding-parts", missingMeasures],
   ["identify-all-congruent-corresponding-parts-of-polygons-and-w", correspondingParts],
-  ["write-two-column-proofs-and-paragraph-proofs-to-show-that-tw", definitionProofs],
+  ["write-two-column-proofs-and-paragraph-proofs-to-show-that-tw", unrepeated(definitionProofs)],
   ["construct-a-congruent-triangle-from-specified-parts", construction],
   ["identify-the-included-angle-and-apply-the-sas-congruence-pos", includedAngle],
   ["reject-insufficient-data-for-triangle-congruence", insufficient],
   ["write-two-column-paragraph-and-flow-proofs-to-prove-triangle", sidesProofs],
+  ["compare-side-lengths-from-coordinates-to-use-sss", (i: number) => coordinateSss(i, 54)],
   ["prove-triangle-congruence-with-the-sas-postulate", includedAngleProofs],
   ["use-properties-of-parallel-lines-midpoints-and-angle-bisecto", neededParts],
 ].map(([name, make]) => ({

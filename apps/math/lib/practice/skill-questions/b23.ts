@@ -88,32 +88,36 @@ const allTransformations = rotate(
     const [top, bottom] = at(FACTORS, i);
     const a = top / bottom;
     const p = bottom * at([4, -3, 2, 5, -2], i + Math.floor(i / 5));
+    const k = at([3, -5, 7, -2], i);
     return q(
-      `The parent function is f(x) = x. The new function is g(x) = ${times(a, "(x)")}. ${PLACE_NOTE} Describe how the graph of f changes to the graph of g. The point (${num(p)}, ${num(p)}) is on the graph of f. Find its new position. ${FRACTION_NOTE}`,
+      `The parent function is f(x) = x. The new function is g(x) = ${times(a, "(x)")}${plus(k)}. ${PLACE_NOTE} Describe how the graph of f changes to the graph of g. The point (${num(p)}, ${num(p)}) is on the graph of f. Find its new position. ${FRACTION_NOTE}`,
       [
         reflection("Reflection", a, "x"),
         pick("Dilation", Math.abs(a) > 1 ? DILATIONS[0] : DILATIONS[1], ...DILATIONS),
         ["Factor of the dilation (a positive number)", Math.abs(a)],
+        ["Vertical shift (up is positive, down is negative)", k],
         ["x-coordinate of the new point", p],
-        ["y-coordinate of the new point", a * p],
+        ["y-coordinate of the new point", a * p + k],
       ],
-      "Find the number that multiplies (x). First look at its sign. Then compare its size with 1.",
+      "Find the number that multiplies (x). First look at its sign. Then compare its size with 1. The last number moves the graph up or down.",
     );
   },
   (i) => {
     const [top, bottom] = at(FACTORS, i * 2 + 1);
     const b = top / bottom;
     const p = Math.abs(top) * at([2, -3, 4, -2, 3], i);
+    const k = at([-4, 6, -1, 9], i);
     return q(
-      `The parent function is f(x) = x. The new function is g(x) = (${times(b)}). ${PLACE_NOTE} Describe how the graph of f changes to the graph of g. The point (${num(p)}, ${num(p)}) is on the graph of f. Find its new position. ${FRACTION_NOTE}`,
+      `The parent function is f(x) = x. The new function is g(x) = (${times(b)})${plus(k)}. ${PLACE_NOTE} Describe how the graph of f changes to the graph of g. The point (${num(p)}, ${num(p)}) is on the graph of f. Find its new position. ${FRACTION_NOTE}`,
       [
         reflection("Reflection", b, "y"),
         pick("Dilation", Math.abs(b) > 1 ? DILATIONS[3] : DILATIONS[2], ...DILATIONS),
         ["Factor of the dilation (a positive number)", Math.abs(1 / b)],
+        ["Vertical shift (up is positive, down is negative)", k],
         ["x-coordinate of the new point", p / b],
-        ["y-coordinate of the new point", p],
+        ["y-coordinate of the new point", p + k],
       ],
-      "The number is inside the parentheses with x. Think about the input that gives the same output as before.",
+      "The number is inside the parentheses with x. Think about the input that gives the same output as before. The last number moves the graph up or down.",
     );
   },
   (i) => {
@@ -243,102 +247,108 @@ const PRICES = [
   ["to clean x rooms", "cleaning company", 25, 18, "rooms"],
   ["to learn to drive for x lessons", "driving school", 40, 35, "lessons"],
 ] as const;
+/** The words for a change of every price, and its factor. */
+const rateWords = (i: number, what: string) =>
+  at<[string, number]>(
+    [
+      [`doubles ${what}`, 2],
+      [`triples ${what}`, 3],
+      [`reduces ${what} to one half`, 1 / 2],
+      [`makes ${what} 4 times as large`, 4],
+    ],
+    i,
+  );
+const dilationWords = (a: number) =>
+  `${a > 1 ? "a vertical stretch" : "a vertical compression"} by the factor ${frac(a)}`;
 const oldRule = (thing: string, m: number, b: number) =>
   `The price ${thing} is f(x) = ${line(m, b)} dollars.`;
 const FORM_NOTE = "Write the new rule in the form g(x) = mx + b.";
 
 const rulesFromContexts = rotate(
   (i) => {
-    const [thing, owner, m, b] = at(PRICES, i);
-    const add = i % 2 === 0;
-    const c = add ? at([5, 8, 12, 3, 20], i) : at([2, 1, 3, 4], i);
-    const k = add ? c : -c;
+    const [thing, owner, m, b] = at(PRICES, i * 7 + 2);
+    const [words, a] = rateWords(i, "every price");
+    const less = a > 1 && i % 3 === 1;
+    const c = less ? at([2, 1, 3], i) : at([5, 8, 4, 6, 3, 10], i);
+    const k = less ? -c : c;
     return q(
-      `${oldRule(thing, m, b)} The ${owner} now ${add ? `adds a fee of $${c} to` : `takes $${c} off`} each bill. ${FORM_NOTE} How does the graph of f change?`,
+      `${oldRule(thing, m, b)} The ${owner} makes two changes. First, it ${words}. Then it ${less ? `takes $${c} off` : `adds a fee of $${c} to`} each new price. Choose the new rule in terms of f. ${FORM_NOTE} How does the graph of f change? ${FRACTION_NOTE}`,
       [
-        ["m", m],
-        ["b", b + k],
         pick(
-          "Change of the graph",
-          `It moves ${upright(k)}`,
-          `It moves ${upright(-k)}`,
-          `It moves ${sideways(k)}`,
-          `It moves ${sideways(-k)}`,
+          "New rule in terms of f",
+          `g(x) = ${times(a, "f(x)")}${plus(k)}`,
+          `g(x) = ${times(a, `(f(x)${plus(k)})`)}`,
+          `g(x) = f(${times(a)})${plus(k)}`,
+          `g(x) = ${times(a, `f(x${plus(k)})`)}`,
         ),
-      ],
-      "Decide if the change is the same for each number x. Then change the old output.",
-    );
-  },
-  (i) => {
-    const [thing, owner, m, b] = at(PRICES, i * 2 + 3);
-    const [words, a] = at(
-      [
-        ["doubles every price", 2],
-        ["reduces every price to one half of the old price", 1 / 2],
-        ["triples every price", 3],
-        ["reduces every price to one fourth of the old price", 1 / 4],
-        ["makes every price four times the old price", 4],
-      ] as const,
-      i,
-    );
-    const size = (n: number) => `Vertical ${n > 1 ? "stretch" : "compression"}, factor ${frac(n)}`;
-    return q(
-      `${oldRule(thing, m, b)} The ${owner} ${words}. ${FORM_NOTE} How does the graph of f change? ${FRACTION_NOTE}`,
-      [
         ["m", a * m],
-        ["b", a * b],
+        ["b", a * b + k],
         pick(
-          "Change of the graph",
-          size(a),
-          size(1 / a),
-          `It moves ${upright(a > 1 ? a : 1 / a)}`,
-          `It moves ${sideways(a > 1 ? a : 1 / a)}`,
+          "Changes of the graph, in order",
+          `First ${dilationWords(a)}. Then a move ${upright(k)}`,
+          `First ${dilationWords(a)}. Then a move ${sideways(k)}`,
+          `First a move ${upright(k)}. Then ${dilationWords(a)}`,
+          `First ${dilationWords(1 / a)}. Then a move ${upright(k)}`,
         ),
       ],
-      "The change applies to the full price. Multiply the whole old rule.",
+      "Do the changes in the given order. Multiply the whole old rule first. Then change the result by the same amount for each x.",
     );
   },
   (i) => {
-    const [thing, owner, m, b, items] = at(PRICES, i * 4 + 1);
-    const n = at([2, 3, 5, 4], i);
+    const [thing, owner, m, b] = at(PRICES, i * 4 + 1);
+    const [words, a] = rateWords(i + 1, "each result");
+    const c = at([5, 4, 2, 6, 3], i);
+    return q(
+      `${oldRule(thing, m, b)} The ${owner} makes two changes. First, it adds a fee of $${c} to each price. Then it ${words}. Choose the new rule in terms of f. ${FORM_NOTE} How does the graph of f change? ${FRACTION_NOTE}`,
+      [
+        pick(
+          "New rule in terms of f",
+          `g(x) = ${times(a, `(f(x) + ${c})`)}`,
+          `g(x) = ${times(a, "f(x)")} + ${c}`,
+          `g(x) = f(${times(a)}) + ${c}`,
+          `g(x) = ${times(a, `f(x + ${c})`)}`,
+        ),
+        ["m", a * m],
+        ["b", a * (b + c)],
+        pick(
+          "Changes of the graph, in order",
+          `First a move ${upright(c)}. Then ${dilationWords(a)}`,
+          `First a move ${sideways(-c)}. Then ${dilationWords(a)}`,
+          `First ${dilationWords(a)}. Then a move ${upright(c)}`,
+          `First a move ${upright(c)}. Then ${dilationWords(1 / a)}`,
+        ),
+      ],
+      "Write the result of the first change in parentheses. Then multiply the whole expression in the parentheses.",
+    );
+  },
+  (i) => {
+    const [thing, owner, m, b, items] = at(PRICES, i * 2 + 3);
+    const [words, a] = rateWords(i + 2, "the result");
+    const n = at([2, 3, 5, 4], i + Math.floor(i / 4));
     const free = i % 2 === 0;
     const h = free ? n : -n;
     const count = `x ${free ? "−" : "+"} ${n}`;
     return q(
-      `${oldRule(thing, m, b)} The ${owner} now ${free ? `gives the first ${n} ${items} free` : `counts ${n} extra ${items} on each bill`}. This means that ${free ? `for x ≥ ${n}, ` : ""}the new price for x ${items} is the old price for ${count} ${items}. ${FORM_NOTE} How does the graph of f move?`,
+      `${oldRule(thing, m, b)} The ${owner} makes two changes. First, it ${free ? `gives the first ${n} ${items} free` : `counts ${n} extra ${items} on each bill`}. So it uses the old price for ${count} ${items}${free ? ` when x ≥ ${n}` : ""}. Then it ${words}. Choose the new rule in terms of f. ${FORM_NOTE} How does the graph of f change? ${FRACTION_NOTE}`,
       [
-        ["m", m],
-        ["b", b - m * h],
         pick(
-          "Change of the graph",
-          `It moves ${sideways(h)}`,
-          `It moves ${sideways(-h)}`,
-          `It moves ${upright(h)}`,
-          `It moves ${upright(-h)}`,
+          "New rule in terms of f",
+          `g(x) = ${times(a, `f(${count})`)}`,
+          `g(x) = ${times(a, "f(x)")} ${free ? "−" : "+"} ${n}`,
+          `g(x) = ${times(a, `(f(x) ${free ? "−" : "+"} ${n})`)}`,
+          `g(x) = ${times(a, `f(x ${free ? "+" : "−"} ${n})`)}`,
+        ),
+        ["m", a * m],
+        ["b", a * (b - m * h)],
+        pick(
+          "Changes of the graph, in order",
+          `First a move ${sideways(h)}. Then ${dilationWords(a)}`,
+          `First a move ${sideways(-h)}. Then ${dilationWords(a)}`,
+          `First a move ${upright(-h)}. Then ${dilationWords(a)}`,
+          `First a move ${sideways(h)}. Then ${dilationWords(1 / a)}`,
         ),
       ],
-      `Put ${count} in the place of x in the old rule. Then simplify.`,
-    );
-  },
-  (i) => {
-    const [thing, owner, m, b] = at(PRICES, i * 7 + 2);
-    const [word, a] = at([["doubles", 2] as const, ["triples", 3] as const], Math.floor(i / 2));
-    const c = at([5, 4, 2, 6, 3], i);
-    const first = i % 2 === 0;
-    const rules = [
-      `g(x) = ${a}f(x) + ${c}`,
-      `g(x) = ${a}(f(x) + ${c})`,
-      `g(x) = f(${a}x) + ${c}`,
-      `g(x) = ${a}f(x + ${c})`,
-    ];
-    return q(
-      `${oldRule(thing, m, b)} The ${owner} makes two changes. ${first ? `First, it ${word} every price. Then it adds a fee of $${c} to each new price.` : `First, it adds a fee of $${c} to each price. Then it ${word} each result.`} Choose the new rule in terms of f. ${FORM_NOTE}`,
-      [
-        pick("New rule in terms of f", first ? rules[0] : rules[1], ...rules),
-        ["m", a * m],
-        ["b", first ? a * b + c : a * (b + c)],
-      ],
-      "Do the changes in the given order. Write the result of the first change in parentheses before you do the second change.",
+      `Put ${count} in the place of x in the old rule and simplify. Then multiply the whole new rule.`,
     );
   },
 );
@@ -359,20 +369,6 @@ const rulesFromWords = rotate(
     );
   },
   (i) => {
-    const m = at([3, -2, 5, 4, -6, 1, -3], i);
-    const b = at([-2, 7, 4, -5, 1, -8], i);
-    const k = at([4, -3, 6, -1, 9], i);
-    return q(
-      `Start with f(x) = ${line(m, b)}. First, reflect the graph across the x-axis. Then move the new graph ${upright(k)}. Write the last rule in the form y = mx + b.`,
-      [
-        ["y-intercept after the first change", -b],
-        ["m in the last rule", -m],
-        ["b in the last rule", -b + k],
-      ],
-      "A reflection across the x-axis changes the sign of each output. Change the sign of the whole rule first.",
-    );
-  },
-  (i) => {
     const a = at([3, 1 / 2, 4, 2, 1 / 3, 5, 3 / 2], i);
     const k = at([-5, 3, 8, -1, -7, 6], i);
     const scaleFirst = i % 2 === 0;
@@ -386,20 +382,6 @@ const rulesFromWords = rotate(
         ["b in the last rule", scaleFirst ? k : a * k],
       ],
       "Write the rule after each change. The second change applies to the whole rule from the first change.",
-    );
-  },
-  (i) => {
-    const m = at([2, -3, 4, -5, 6, -1], i);
-    const b = at([5, -4, 3, -7, 2], i);
-    const h = at([4, -1, 3, -2, 6, -5, 2], i);
-    return q(
-      `Start with f(x) = ${line(m, b)}. First, reflect the graph across the y-axis. Then move the new graph ${sideways(h)}. Write the last rule in the form y = mx + b.`,
-      [
-        ["Slope after the first change", -m],
-        ["m in the last rule", -m],
-        ["b in the last rule", b + m * h],
-      ],
-      "For a reflection across the y-axis, put −x in the place of x. For the move, change the input again.",
     );
   },
   (i) => {
@@ -780,30 +762,25 @@ const findTerm = rotate(
     );
   },
   (i) => {
-    const d = at([-5, 4, 7, -3, 9, -8, 6], i);
-    const c = at([2, -9, 30, 15, -4, 50], i);
-    const n = at([7, 25, 14, 40, 18], i);
-    const rule =
-      i % 2 ? line(d, c, "n") : `${num(c)} ${d < 0 ? "−" : "+"} ${times(Math.abs(d), "n")}`;
+    const [first, d] = [at(INT_FIRST, i * 7 + 2), at(INT_STEP, i + 4)];
+    const n = at([25, 14, 40, 18, 11], i);
     return q(
-      `The equation of an arithmetic sequence is aₙ = ${rule}. The number n is the position of a term. Find the terms a₁ and a${sub(n)}.`,
-      [
-        ["a₁", d + c],
-        [`a${sub(n)}`, d * n + c],
-      ],
-      "Put the position in the place of n. Multiply first. Then add or subtract.",
+      `The table gives the first terms of an arithmetic sequence. The number n is the position of a term: ${table([1, 2, 3, 4], terms(first, d))}. Write an equation for term n. ${SIMPLE_FORM} Then use the equation to find a${sub(n)}.`,
+      [...formula(d, first - d), [`a${sub(n)}`, first + (n - 1) * d]],
+      "The first term belongs to n = 1. Write the equation. Then put the position in the place of n. Multiply first.",
     );
   },
   (i) => {
     const [first, d] = [at(DEC_FIRST, i * 2), at(DEC_STEP, i * 4 + 1)];
     const n = at([11, 21, 9, 16], i);
     return q(
-      `An arithmetic sequence has the equation aₙ = ${num(first)} + (n − 1)(${num(d)}). Find a${sub(n)} and a${sub(n + 10)}. Do not round.`,
+      `Use the arithmetic sequence ${listed(terms(first, d))}, … Write an equation for term n. ${SIMPLE_FORM} Then use the equation to find a${sub(n)} and a${sub(n + 10)}. Do not round.`,
       [
+        ...formula(d, exact(first - d)),
         [`a${sub(n)}`, exact(first + (n - 1) * d)],
         [`a${sub(n + 10)}`, exact(first + (n + 9) * d)],
       ],
-      "Calculate the number in the first parentheses. Multiply it by the common difference. Then add the first term.",
+      "Use the first term and the common difference to write the equation. Then put each position in the place of n.",
     );
   },
   (i) => {
@@ -1575,32 +1552,31 @@ const stepRange = rotate(
   (i) => {
     const rate = at([5, 4, 8, 6, 3], i);
     const n = at([4, 6, 5, 3], i);
-    const fee = at([0, 2, 7], i);
-    const block = at([1, 2], i);
-    const max = n * block;
-    const cost = (k: number) => rate * k + fee;
-    const prices = Array.from({ length: n }, (_, k) => cost(k + 1));
+    const fee = at([9, 2, 7], i);
+    const thing = at(["garage", "boat rental", "skate park"], Math.floor(i / 2));
+    const f: Step = { a: rate, h: 0, k: fee };
+    const prices = Array.from({ length: n }, (_, k) => step(f, k));
     return q(
-      `A garage charges $${cost(1)} for a time of more than 0 hours and up to ${block} hour${block === 1 ? "" : "s"}. The price increases by $${rate} for each additional period of ${block} hour${block === 1 ? "" : "s"} that starts. A car can stay for at most ${max} hours. The price is a step function of the time x in hours. State its domain and range.`,
+      `The price of a ${thing} for x hours is f(x) = ${stepRule(f)} dollars. ${FLOOR_NOTE} A visit is shorter than ${n} hours. So the rule is used for 0 ≤ x < ${n}. Graph the function. State its domain and range.`,
       [
         ["Number of different prices", n],
-        ["Greatest price, in dollars", cost(n)],
+        ["Greatest price, in dollars", step(f, n - 1)],
         pick(
           "Domain",
-          `0 < x ≤ ${max}`,
-          `0 ≤ x < ${max}`,
-          `Whole numbers from 1 to ${max}`,
-          `${cost(1)} ≤ x ≤ ${cost(n)}`,
+          `0 ≤ x < ${n}`,
+          `0 ≤ x ≤ ${n}`,
+          `Whole numbers from 0 to ${n - 1}`,
+          `${fee} ≤ x ≤ ${step(f, n - 1)}`,
         ),
         pick(
           "Range",
           setText(prices),
-          setText([cost(0), ...prices.slice(0, -1)]),
-          setText([...prices, cost(n + 1)]),
-          `All numbers from ${cost(1)} to ${cost(n)}`,
+          setText([...prices.slice(1), step(f, n)]),
+          setText([...prices, step(f, n)]),
+          `All numbers from ${fee} to ${step(f, n - 1)}`,
         ),
       ],
-      "List the time periods and the price of each period. The price stays the same in one period.",
+      "Find the price at each whole number of hours. The price stays the same until the next full hour.",
     );
   },
 );
@@ -1689,40 +1665,34 @@ const bothGraphs = rotate(
       "For shop A, find the correct rule for the time. For shop B, count only the full hours. The time can be less than 1 hour.",
     );
   },
-  (i) => {
-    const m = at([1, -2, 3, 1 / 2, -1, 2, -3], i);
-    const h = at([2, -1, 0, 4, -3], i);
-    const k = at([-3, 5, 1, -4, 2, 6], i);
-    const w = at([2, 4], i);
-    const up = m > 0;
-    const [weak, strict, other] = up ? ["≥", ">", "≤"] : ["≤", "<", "≥"];
-    const away = (n: number) => m * Math.abs(n) + k;
-    return q(
-      `Graph the absolute value function f(x) = ${times(m, `|x${plus(-h)}|`)}${plus(k)}. The graph has two rays that meet at x = ${num(h)}. Find the heights of three points. Then describe the graph. ${FRACTION_NOTE}`,
-      [
-        [`Height at x = ${num(h - w)}`, away(w)],
-        [`Height at x = ${num(h)}`, k],
-        [`Height at x = ${num(h + w + 2)}`, away(w + 2)],
-        pick(
-          "Shape of the graph",
-          up ? "A V that opens up" : "A V that opens down",
-          "A V that opens up",
-          "A V that opens down",
-          "One line",
-          "Horizontal steps",
-        ),
-        pick(
-          "Range of f",
-          `y ${weak} ${num(k)}`,
-          `y ${strict} ${num(k)}`,
-          `y ${other} ${num(k)}`,
-          "All real numbers",
-        ),
-      ],
-      "Calculate the number between the bars first. Make it positive or zero. Then multiply, and add or subtract the last number.",
-    );
-  },
 );
+
+const absoluteAsRays = rotate((i) => {
+  const m = at([2, -1, 3, 1 / 2, -2, 1, -4], i);
+  const h = at([3, -2, 1, 5, -4], i);
+  const k = at([4, -5, 2, -1, 6, -3], i);
+  const w = at([2, 4, 6], i);
+  const up = m > 0;
+  const [weak, strict, other] = up ? ["≥", ">", "≤"] : ["≤", "<", "≥"];
+  return q(
+    `Graph the absolute value function f(x) = ${times(m, `|x${plus(-h)}|`)}${plus(k)}. The graph has two rays that meet at x = ${num(h)}. Write the rule for each ray in the form y = ax + b. Then find one more height and the range. ${FRACTION_NOTE}`,
+    [
+      [`Rule for x ≥ ${num(h)}: a`, m],
+      [`Rule for x ≥ ${num(h)}: b`, k - m * h],
+      [`Rule for x < ${num(h)}: a`, -m],
+      [`Rule for x < ${num(h)}: b`, k + m * h],
+      [`Height at x = ${num(h - w)}`, m * w + k],
+      pick(
+        "Range of f",
+        `y ${weak} ${num(k)}`,
+        `y ${strict} ${num(k)}`,
+        `y ${other} ${num(k)}`,
+        "All real numbers",
+      ),
+    ],
+    "On the right side, the number between the bars is positive, so remove the bars. On the left side, use the opposite of the number between the bars. Then simplify each rule.",
+  );
+});
 
 const paidWork = [
   ["Kelly", 8, 8, 11.5],
@@ -1877,6 +1847,10 @@ export const b23: SkillQuestions[] = [
   {
     id: "math.us-hs.skill.graph-piecewise-defined-functions-and-step-functions-greates",
     make: bothGraphs,
+  },
+  {
+    id: "math.us-hs.skill.graph-an-absolute-value-function-as-two-rays",
+    make: absoluteAsRays,
   },
   {
     id: "math.us-hs.skill.identify-the-domain-and-range-of-piecewise-defined-functions",

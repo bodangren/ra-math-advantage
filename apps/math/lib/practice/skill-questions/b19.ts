@@ -1,5 +1,5 @@
 import { choice, q, round, samples, type Chart, type Field } from "../im3-questions";
-import type { SkillQuestions } from "./types";
+import { later, type SkillQuestions } from "./types";
 
 type Question = ReturnType<typeof q>;
 
@@ -238,17 +238,18 @@ const inverseContextValues = [
   [9, 14, 12, 21],
   [45, 2, 36, 1.5],
 ];
-const inverseFactors = [
-  [3, 1, 18],
-  [1, 2, 7],
-  [4, 1, 30],
-  [2, 3, 12],
-  [5, 1, -20],
-  [3, 4, -9],
-  [6, 1, 15],
-  [5, 2, 10],
-  [3, 2, -24],
-  [1, 5, 8],
+/** [output, input, new input, new output] */
+const inverseBoth = [
+  [12, 5, 20, -15],
+  [9, 8, -6, 4],
+  [-14, 3, 7, 6],
+  [2.5, 16, -8, 10],
+  [22, 4, 11, -2],
+  [-6, -13, 39, 3],
+  [7, 15, -21, 30],
+  [-11, 12, 33, -44],
+  [0.5, 64, -4, 16],
+  [18, -7, 9, 42],
 ];
 
 const inverseVariation = rotate(
@@ -357,16 +358,17 @@ const inverseVariation = rotate(
     );
   },
   (i) => {
-    const [top, bottom, y1] = inverseFactors[i];
-    const times = ratio(top, bottom);
     const [o, v] = at(LETTERS, i + 1);
+    const [y1, x1, x2, y2] = inverseBoth[i];
+    const k = y1 * x1;
     return q(
-      `${o} varies inversely as ${v}. For one value of ${v}, ${o} = ${num(y1)}. Then ${v} is multiplied by ${times}. Find the number that multiplies ${o}. Then find the new value of ${o}. ${FRACTION}`,
+      `${o} varies inversely as ${v}. When ${v} = ${num(x1)}, ${o} = ${num(y1)}. Write the equation of this variation. Then find ${o} when ${v} = ${num(x2)}, and find ${v} when ${o} = ${num(y2)}. ${FRACTION}`,
       [
-        [`Number that multiplies ${o}`, bottom / top],
-        [`New value of ${o}`, (y1 * bottom) / top],
+        ["Constant of variation k", k],
+        [`${o} when ${v} = ${num(x2)}`, k / x2],
+        [`${v} when ${o} = ${num(y2)}`, k / y2],
       ],
-      `The product of ${o} and ${v} stays the same. Decide what must happen to ${o} when ${v} changes.`,
+      `The product of ${o} and ${v} is constant. Find it from the known pair. Then use the equation two times.`,
     );
   },
 );
@@ -1037,139 +1039,127 @@ const inverseThenCombined = [
     [2.5, 10, 2, 3, 24],
   ],
 ];
-/** [situation, output, output unit, input, input unit, power of the input, constant, two inputs] */
-const modelContexts: [string, string, string, string, string, number, number, number, number][] = [
+/** [law, direct input, its unit, inverse input, its unit, output, its unit, numbers]. The numbers are k, two known inputs, two new inputs, a direct input and an output. */
+const combinedModels: [string, string, string, string, string, string, string, number[]][] = [
   [
-    "The intensity of light varies inversely as the square of the distance from the lamp.",
-    "intensity",
-    "units",
-    "distance",
-    "meters",
-    2,
-    720,
-    3,
-    6,
+    "The number of days that a food supply lasts varies directly as its mass and inversely as the number of animals.",
+    "mass",
+    "kg",
+    "number of animals",
+    "",
+    "number of days",
+    "",
+    [2, 60, 8, 90, 12, 120, 16],
   ],
   [
-    "A group shares the fixed cost of a bus. The cost for each person varies inversely as the number of people.",
+    "The pressure of a box on the floor varies directly as its weight and inversely as the area of its base.",
+    "weight",
+    "newtons",
+    "area",
+    "cm²",
+    "pressure",
+    "kilopascals",
+    [10, 240, 300, 350, 500, 180, 4],
+  ],
+  [
+    "The time to download a file varies directly as the size of the file and inversely as the speed of the connection.",
+    "file size",
+    "megabytes",
+    "speed",
+    "megabits per second",
+    "time",
+    "seconds",
+    [8, 150, 60, 420, 80, 900, 75],
+  ],
+  [
+    "The number of turns of a wheel varies directly as the number of turns of the motor and inversely as the number of teeth on the wheel.",
+    "number of motor turns",
+    "",
+    "number of teeth",
+    "",
+    "number of wheel turns",
+    "",
+    [24, 50, 40, 75, 60, 45, 18],
+  ],
+  [
+    "The height of the water in a tank varies directly as the volume of the water and inversely as the area of the base.",
+    "volume",
+    "liters",
+    "area",
+    "m²",
+    "height",
+    "cm",
+    [0.1, 300, 2, 840, 3, 600, 15],
+  ],
+  [
+    "The time to print an order varies directly as the number of pages and inversely as the number of printers.",
+    "number of pages",
+    "",
+    "number of printers",
+    "",
+    "time",
+    "minutes",
+    [0.05, 960, 4, 1500, 5, 1800, 15],
+  ],
+  [
+    "The cost of a cabin for each person varies directly as the number of nights and inversely as the number of people.",
+    "number of nights",
+    "",
+    "number of people",
+    "",
     "cost",
     "dollars",
-    "number of people",
-    "people",
-    1,
-    840,
-    20,
-    35,
+    [180, 3, 9, 4, 6, 5, 75],
   ],
   [
-    "The gravitational force on a satellite varies inversely as the square of its distance from the center of the planet.",
-    "force",
-    "newtons",
-    "distance",
-    "thousand kilometers",
-    2,
-    45000,
-    10,
-    15,
-  ],
-  [
-    "The current in a circuit with a fixed voltage varies inversely as the resistance.",
-    "current",
-    "amperes",
-    "resistance",
-    "ohms",
-    1,
-    120,
-    8,
-    30,
-  ],
-  [
-    "The force between two electric charges varies inversely as the square of the distance between them.",
-    "force",
-    "newtons",
-    "distance",
-    "centimeters",
-    2,
-    900,
-    5,
-    10,
-  ],
-  [
-    "The time to fill a pool varies inversely as the flow rate of the water.",
+    "The number of laps that a runner completes varies directly as the time and inversely as the length of the track.",
     "time",
     "minutes",
-    "flow rate",
-    "liters per minute",
-    1,
-    48000,
-    120,
-    160,
-  ],
-  [
-    "The intensity of the signal from an antenna varies inversely as the square of the distance.",
-    "intensity",
-    "units",
-    "distance",
-    "kilometers",
-    2,
-    288,
-    2,
-    12,
-  ],
-  [
-    "The pressure of a fixed weight varies inversely as the area under it.",
-    "pressure",
-    "newtons per square meter",
-    "area",
-    "square meters",
-    1,
-    600,
-    1.5,
-    4,
-  ],
-  [
-    "The loudness of a horn, on one scale, varies inversely as the square of the distance.",
-    "loudness",
-    "units",
-    "distance",
-    "meters",
-    2,
-    3600,
-    10,
-    20,
-  ],
-  [
-    "The frequency of a string varies inversely as its length.",
-    "frequency",
-    "hertz",
     "length",
-    "centimeters",
-    1,
-    19800,
-    60,
-    45,
+    "meters",
+    "number of laps",
+    "",
+    [240, 10, 400, 35, 300, 25, 24],
   ],
   [
-    "The brightness of a star, on one scale, varies inversely as the square of its distance.",
-    "brightness",
-    "units",
-    "distance",
-    "light-years",
-    2,
-    2000,
-    8,
-    20,
+    "The number of tiles for a floor varies directly as the area of the floor and inversely as the area of one tile.",
+    "floor area",
+    "m²",
+    "tile area",
+    "cm²",
+    "number of tiles",
+    "",
+    [10000, 9, 900, 14, 400, 12, 75],
   ],
   [
-    "The time to sort the mail varies inversely as the number of machines.",
-    "time",
-    "minutes",
-    "number of machines",
-    "machines",
-    1,
-    270,
-    6,
-    4,
+    "The number of servings varies directly as the mass of the rice and inversely as the size of one serving.",
+    "mass",
+    "kg",
+    "serving size",
+    "grams",
+    "number of servings",
+    "",
+    [1000, 6, 75, 9, 60, 14, 175],
+  ],
+  [
+    "The acceleration of a toy car varies directly as the force and inversely as its mass.",
+    "force",
+    "newtons",
+    "mass",
+    "grams",
+    "acceleration",
+    "m/s²",
+    [1000, 3, 750, 2, 400, 4.5, 6],
+  ],
+  [
+    "The number of weeks that a box of candles lasts varies directly as the number of candles and inversely as the number of rooms.",
+    "number of candles",
+    "",
+    "number of rooms",
+    "",
+    "number of weeks",
+    "",
+    [0.5, 64, 4, 99, 9, 150, 25],
   ],
 ];
 /** [situation, first case, output, unit, constant, new case, new output, text of both formulas] */
@@ -1319,25 +1309,24 @@ const inverseAndCombined = rotate(
     );
   },
   (i) => {
-    const [text, output, unit, input, inUnit, power, k, x1, x2] = modelContexts[i];
-    const f = (x: number) => round(k / x ** power, 6);
-    const times = [2, 3, 4, 5, 10][Math.floor(i / 2) % 5];
-    const rules = ["y = kx", "y = k/x", "y = kx²", "y = k/x²"];
-    const count = input.startsWith("number");
-    const known = count
-      ? `For ${x1} ${inUnit}`
-      : `At ${/^[aeiou]/.test(input) ? "an" : "a"} ${input} of ${x1} ${inUnit}`;
+    const [law, direct, unit1, inverse, unit2, output, unit3, numbers] = combinedModels[i];
+    const [k, d1, v1, d2, v2, d3, y3] = numbers;
+    const of = (x: number, unit: string) => `${big(x)}${unit ? ` ${unit}` : ""}`;
+    const y = (d: number, v: number) => round((k * d) / v, 6);
     return q(
-      `${text} ${known}, the ${output} is ${big(f(x1))} ${unit}. Let x be the ${input}${count ? "" : ` in ${inUnit}`}. Let y be the ${output} in ${unit}. Construct a rational function that models y. ${FRACTION}`,
+      `${law} The ${output} is ${of(y(d1, v1), unit3)} when the ${direct} is ${of(d1, unit1)} and the ${inverse} is ${of(v1, unit2)}. Write one equation for this law. ${FRACTION}`,
       [
-        pick("Form of the model", rules, rules[2 * power - 1]),
-        ["Value of k in the model", k],
-        [`${upper(output)} at x = ${x2}, in ${unit}`, f(x2)],
-        power === 1
-          ? [`Value of x for which y = ${big(f(x1 / 2))}`, x1 / 2]
-          : [`Number that multiplies y when x is multiplied by ${times}`, 1 / times ** 2],
+        ["Constant of variation k", k],
+        [
+          `${upper(output)} when the ${direct} is ${of(d2, unit1)} and the ${inverse} is ${of(v2, unit2)}`,
+          y(d2, v2),
+        ],
+        [
+          `${upper(inverse)} when the ${direct} is ${of(d3, unit1)} and the ${output} is ${of(y3, unit3)}`,
+          round((k * d3) / y3, 6),
+        ],
       ],
-      "Decide if the denominator contains x or x². Put the known pair in the model to find k.",
+      `Write the ${direct} in the numerator and the ${inverse} in the denominator. Use the known values to find k.`,
     );
   },
   (i) => {
@@ -1579,36 +1568,6 @@ const graphInequality = rotate(
   },
 );
 
-/** [numerator, second excluded input, solution] for a/(x² − px) = b/(x − p) */
-const sharedPoles = [
-  [6, 1, 3],
-  [-6, 2, 3],
-  [8, -2, 4],
-  [4, 3, 2],
-  [10, 4, 5],
-  [-8, -1, 2],
-  [12, 5, 3],
-  [6, -3, -2],
-  [-9, 2, -3],
-  [12, -4, 6],
-  [-10, 3, -5],
-  [14, 6, 7],
-];
-/** [solution, first pole, second pole, height] for a/(x − p) = b/(x − r) */
-const twoCurves = [
-  [4, 1, -2, 1],
-  [-3, -1, 1, 1],
-  [2, -1, 3, 2],
-  [5, 3, 1, -1],
-  [-1, 2, -4, 2],
-  [3, 0, 5, -2],
-  [-4, -2, -5, 3],
-  [1, 4, -1, -2],
-  [6, 2, 3, 1],
-  [-2, -5, 1, -1],
-  [0, 3, -2, 2],
-  [-5, 1, -3, -1],
-];
 /** [c, h, k, slope, intercept] with no solution, one solution or two solutions */
 const solutionCounts = [
   [2, 1, 1, 0, 1],
@@ -1640,7 +1599,7 @@ const graphEquation = rotate(
     const h = [1, -1, 0, -2, 2][i % 5];
     const { c, m, b, low, high } = meeting(at(chartMeets, i * 7 + 1), h);
     return q(
-      `The solid graph is f(x) = ${curveText(c, h)}. The dashed graph is g(x) = ${poly([m, b])}. Use the graphs to solve f(x) = g(x). Check each solution in the equation.`,
+      `Graph f(x) = ${curveText(c, h)} and g(x) = ${poly([m, b])} on the same axes on paper. Use your graphs to solve f(x) = g(x). Check each solution in the equation.`,
       [
         ["Input x for which f has no value", h],
         ["Smaller solution", low],
@@ -1652,23 +1611,22 @@ const graphEquation = rotate(
           m * (i % 2 ? low : high) + b,
         ],
       ],
-      "A solution is the x-coordinate of a point that is on both graphs. Read each intersection. Then put its x-coordinate in both rules.",
-      graphs(c, h, 0, m, b),
+      "A solution is the x-coordinate of a point that is on both graphs. Make a table for each graph and mark each intersection. Then put its x-coordinate in both rules.",
     );
   },
   (i) => {
-    const [a, p, x] = sharedPoles[i];
-    const b = a / x;
-    const [low, high] = [Math.min(0, p), Math.max(0, p)];
+    const h = [-1, 2, -3, 1, 4, -2][i % 6];
+    const k = [2, -1, 3, -4, 1][i % 5];
+    const { c, m, b, low, high } = meeting(paperMeets[i], h);
     return q(
-      `Graph f(x) = ${over(num(a), `x² ${p > 0 ? "−" : "+"} ${Math.abs(p) === 1 ? "" : Math.abs(p)}x`)} and g(x) = ${curveText(b, p)} on the same axes on paper. Find the vertical asymptotes. Then use the graphs to solve f(x) = g(x). ${FRACTION}`,
+      `Graph f(x) = ${curveText(c, h, k)} and g(x) = ${poly([m, b + k])} on the same axes on paper. Find the asymptotes of f. Then use your graphs to solve f(x) = g(x). Check each solution in the equation.`,
       [
-        ["Smaller input for which f has no value", low],
-        ["Larger input for which f has no value", high],
-        ["Solution of f(x) = g(x)", x],
-        ["Height y of the graphs at the solution", b / (x - p)],
+        ["Input x of the vertical asymptote of f", h],
+        ["Height y of the horizontal asymptote of f", k],
+        ["Smaller solution", low],
+        ["Larger solution", high],
       ],
-      "Factor the denominator of f to find its asymptotes. Make a table of values for each interval. Look for the point that is on both graphs.",
+      "Draw the two asymptotes first. Make a table of integer inputs on both sides of the vertical asymptote. Look for the points that are on both graphs.",
     );
   },
   (i) => {
@@ -1684,7 +1642,7 @@ const graphEquation = rotate(
       `x = ${num(s)} and x = ${num(t)}`,
     ];
     return q(
-      `The solid graph is f(x) = ${curveText(c, h, k)}. The dashed graph is g(x) = ${poly([m, b])}. Use the graphs to solve f(x) = g(x). Check each solution in the equation.`,
+      `Graph f(x) = ${curveText(c, h, k)} and g(x) = ${poly([m, b])} on the same axes on paper. Use your graphs to solve f(x) = g(x). Check each solution in the equation.`,
       [
         ["Input x for which f has no value", h],
         pick(
@@ -1694,7 +1652,6 @@ const graphEquation = rotate(
         ),
       ],
       "Find each point that is on both graphs. A line can touch a branch at one point. A line can also be an asymptote.",
-      graphs(c, h, k, m, b),
     );
   },
   (i) => {
@@ -1712,16 +1669,18 @@ const graphEquation = rotate(
     );
   },
   (i) => {
-    const [x, p, r, y] = twoCurves[i];
+    const h = [2, 0, -2, 1, -1][i % 5];
+    const k = [-2, 1, 3, -1, 2][(i + Math.floor(i / 5)) % 5];
+    const { c, m, b, low, high } = meeting(at(chartMeets, i * 5 + 2), h);
     return q(
-      `Graph f(x) = ${curveText(y * (x - p), p)} and g(x) = ${curveText(y * (x - r), r)} on the same axes on paper. Use your graphs to solve f(x) = g(x).`,
+      `Graph f(x) = ${curveText(c, h, k)} and g(x) = ${poly([m, b + k])} on the same axes on paper. Use your graphs to solve f(x) = g(x). Check each solution in the equation.`,
       [
-        ["Input x of the vertical asymptote of f", p],
-        ["Input x of the vertical asymptote of g", r],
-        ["Solution of f(x) = g(x)", x],
-        ["Height y of the graphs at the solution", y],
+        ["Input x of the vertical asymptote of f", h],
+        ["Smaller solution", low],
+        ["Larger solution", high],
+        ["Height y of the graphs at the larger solution", m * high + b + k],
       ],
-      "Draw the two vertical asymptotes first. Use a table of values for each curve. The two curves have one point in common.",
+      "Draw the two asymptotes of f first. Use a table of values for the two branches. Then draw the line and find the points that are on both graphs.",
     );
   },
 );
@@ -1744,7 +1703,129 @@ const linearEquations = [
   [5, 6, -6, -1, 4],
   [7, 3, 8, 5, 2],
   [9, -2, -3, 4, 1],
+  [7, 4, 8, 1, 4],
+  [9, -1, -7, 4, 6],
+  [4, -3, -4, 6, 9],
 ];
+/** [a, b, p, r, solution] for a/(x − p) + b/(x − r) = c/((x − p)(x − r)) */
+const clearedEquations = [
+  [9, 8, 5, 6, 4],
+  [5, 1, -7, -5, 3],
+  [5, -3, -1, -4, -6],
+  [9, 4, 4, -6, -2],
+  [5, 2, 3, 7, 8],
+  [2, -8, 1, -7, -4],
+  [4, -1, 1, 6, -2],
+  [2, 1, 6, 8, -7],
+  [2, -6, -3, -7, 5],
+  [3, 4, -1, 5, -2],
+  [9, -5, 2, 1, -2],
+  [7, -4, 3, -5, -6],
+  [2, 3, 8, -2, 6],
+  [8, 9, -2, 7, -1],
+  [2, -5, 5, 7, 9],
+];
+/** The same form. The candidate can be an excluded value. */
+const possiblyNone = [
+  [7, 8, -7, -4, -7],
+  [7, -1, 3, 6, 4],
+  [5, -3, -1, 2, 2],
+  [5, -8, -6, -7, -5],
+  [4, -2, -6, -7, -6],
+  [5, -8, -3, 2, 2],
+  [3, -4, 5, 4, 3],
+  [2, 4, -4, 1, 1],
+  [3, 6, 8, 4, 9],
+  [4, -2, 5, -2, -2],
+  [8, 8, 3, 6, 6],
+  [9, 4, 8, 2, 4],
+  [6, 6, 6, 4, 4],
+  [2, -4, 7, -4, 4],
+  [2, 3, 2, 4, 4],
+];
+/** [a, b, p, r, s, solution] for a/((x − p)(x − r)) + b/((x − p)(x − s)) = 0 */
+const threeFactors = [
+  [7, -8, -5, 4, 3, 11],
+  [4, -1, -2, -5, 1, 3],
+  [3, -4, 2, 3, 1, 9],
+  [5, -6, -2, -3, -4, 2],
+  [8, 8, -4, 7, -3, 2],
+  [6, 3, 4, -1, 5, 3],
+  [4, -5, 6, -4, -5, 0],
+  [9, 3, -2, -5, 3, 1],
+  [5, -6, 4, 6, 5, 11],
+  [3, -6, 7, -3, 3, -9],
+  [9, -5, 2, 1, 5, 10],
+  [3, 2, -4, -2, 3, 1],
+  [9, -5, -6, -3, 1, 6],
+  [9, 9, -4, -5, 7, 1],
+  [7, 7, -6, 7, -3, 2],
+];
+const OUTCOMES = [
+  "The candidate is the only solution",
+  "The equation has no solution",
+  "Each number except the excluded value is a solution",
+];
+/** Text of a/(x − p) + b/(x − r) = c/((x − p)(x − r)) with the solution x */
+const oneRootText = (a: number, b: number, p: number, r: number, x: number) =>
+  `${sum(part(a, p), part(b, r))} = ${over(num(a * (x - r) + b * (x - p)), square(p, r))}`;
+
+const rationalEquation = rotate(
+  (i) => {
+    const [a, b, p, r, x] = linearEquations[i];
+    return q(
+      `Solve ${oneRootText(a, -b, p, r, x)}. State the excluded values. Multiply by the least common denominator. Check your solution.`,
+      [
+        ["Smaller excluded value", Math.min(p, r)],
+        ["Larger excluded value", Math.max(p, r)],
+        ["Solution x", x],
+      ],
+      "Factor the quadratic denominator first. Multiply each term by the least common denominator, and then distribute.",
+    );
+  },
+  (i) => {
+    const [a, b, p, r, x] = clearedEquations[i];
+    return q(
+      `Solve ${oneRootText(a, b, p, r, x)}. Multiply each term by the least common denominator. Simplify the left side to Px + Q. Then solve the equation and check the solution.`,
+      [
+        ["P", a + b],
+        ["Q", -a * r - b * p],
+        ["Solution x", x],
+      ],
+      "Factor the quadratic denominator to find the least common denominator. In each term, divide out the common factor. Then distribute and combine like terms.",
+    );
+  },
+  (i) => {
+    const [a, b, p, r, x] = possiblyNone[i];
+    return q(
+      `Solve ${oneRootText(a, b, p, r, x)}. Clear the fractions to find the candidate. Then check the candidate in the original equation.`,
+      [
+        ["Smaller excluded value", Math.min(p, r)],
+        ["Larger excluded value", Math.max(p, r)],
+        ["Candidate x after you clear the fractions", x],
+        pick("Result of the check", OUTCOMES, OUTCOMES[x === p || x === r ? 1 : 0]),
+      ],
+      "Factor the quadratic denominator. A candidate that makes a denominator zero is not a solution.",
+    );
+  },
+  (i) => {
+    const [a, b, p, r, s, x] = threeFactors[i];
+    const [low, middle, high] = [p, r, s].sort((m, n) => m - n);
+    return q(
+      `Solve ${sum(over(num(a), square(p, r)), over(num(b), square(p, s)))} = 0. Factor the denominators and find all excluded values. Then multiply by the least common denominator.`,
+      [
+        ["Least excluded value", low],
+        ["Middle excluded value", middle],
+        ["Greatest excluded value", high],
+        ["Solution x", x],
+      ],
+      "The two denominators have one common factor. The least common denominator has three different factors.",
+    );
+  },
+);
+
+// ---------- rational equations that give a quadratic equation ----------
+
 /** [p, r, two candidates] for x/(x − p) − b/(x − r) = c/((x − p)(x − r)) */
 const quadraticEquations = [
   [3, -2, 3, -4],
@@ -1759,56 +1840,69 @@ const quadraticEquations = [
   [-3, -1, -3, 6],
   [-4, 2, -2, 5],
   [4, -1, -1, 7],
+  [-6, 1, -6, 2],
+  [7, -3, 2, 8],
+  [2, 5, 5, -4],
 ];
-/** [a, b, c, p, solution] for a/b + c/(x − p) = one number */
-const numberDenominators = [
-  [5, 6, 4, 3, 9],
-  [3, 10, 6, -5, 10],
-  [2, 3, -5, 1, 11],
-  [5, 8, 7, -2, 12],
-  [4, 9, 10, 6, 21],
-  [1, 6, -8, -4, 8],
-  [7, 15, 12, 5, 25],
-  [3, 4, -6, 7, 31],
-  [5, 12, 14, -3, 21],
-  [9, 14, 8, 2, 18],
-  [11, 20, -9, 6, 36],
-  [2, 7, 15, -1, 20],
+/** [a, b, p, r, two solutions] for a/(x − p) + b/(x − r) = 1 */
+const equalToOne = [
+  [-3, 2, 7, -5, -2, 3],
+  [10, -7, 1, -1, -3, 6],
+  [-2, -2, -4, -1, -7, -2],
+  [3, -10, 4, 6, 1, 2],
+  [6, -15, 3, 5, -1, 0],
+  [4, -14, 2, 5, -2, -1],
+  [-9, 8, 2, 3, -1, 5],
+  [6, 3, -4, 2, -1, 8],
+  [12, -9, 2, -1, -4, 8],
+  [-6, 10, 1, 2, 0, 7],
+  [4, -12, 5, 7, 1, 3],
+  [4, -4, -2, -4, -6, 0],
+  [3, 5, 2, -2, 0, 8],
+  [-7, 15, -5, -1, -7, 9],
+  [1, -6, -6, -4, -8, -7],
 ];
-const mixtures = [
-  [300, 20, 60, 30, "salt"],
-  [120, 45, 85, 60, "acid"],
-  [50, 90, 15, 40, "alcohol"],
-  [90, 10, 50, 35, "fruit juice"],
-] as const;
-/** [distance of one direction, speed in still water, speed of the current] */
+/** [distance of one direction, speed in still water, speed of the current, total time] */
 const boats = [
-  [24, 10, 2],
-  [32, 12, 4],
-  [36, 9, 3],
-  [48, 14, 2],
+  [6, 4, 2, 4],
+  [24, 9, 3, 6],
+  [12, 8, 4, 4],
+  [30, 16, 4, 4],
+  [18, 12, 6, 4],
+  [9, 4, 2, 6],
+  [36, 9, 3, 9],
+  [60, 16, 4, 8],
+  [24, 8, 4, 8],
+  [60, 25, 5, 5],
+  [15, 9, 6, 6],
+  [36, 12, 6, 8],
+  [24, 18, 6, 3],
+  [12, 4, 2, 8],
+  [18, 8, 4, 6],
 ];
-/** [time of the first worker, time together, time of the second worker] */
+/** [time of the fast machine, time together, time of the slow machine] */
 const jobs = [
-  [12, 4, 6, "fills a tank", "pump"],
-  [20, 12, 30, "prints a book order", "printer"],
-  [15, 6, 10, "cuts a large lawn", "mower"],
-  [9, 6, 18, "cleans the solar panels", "machine"],
-] as const;
-/** [m, k, p, candidate] for mx/(x − p) = k + n/(x − p). The candidate can be the excluded input p. */
-const possiblyNone = [
-  [3, 1, 2, 2],
-  [4, 1, -3, 5],
-  [5, 2, 1, -3],
-  [2, 5, -4, -4],
-  [1, 3, 6, 6],
-  [6, 4, -2, 3],
-  [2, -1, 3, -5],
-  [3, 5, 4, 4],
-  [7, 3, -1, -1],
-  [1, 4, 5, 2],
-  [5, 6, -6, -6],
-  [4, -2, 2, -1],
+  [3, 2, 6],
+  [6, 4, 12],
+  [5, 4, 20],
+  [9, 6, 18],
+  [4, 3, 12],
+  [10, 6, 15],
+  [12, 8, 24],
+  [8, 6, 24],
+  [15, 10, 30],
+  [6, 5, 30],
+  [14, 10, 35],
+  [12, 9, 36],
+  [20, 12, 30],
+  [18, 12, 36],
+  [21, 12, 28],
+];
+const MACHINES = [
+  ["pump", "fill a tank"],
+  ["printer", "print a book order"],
+  ["mower", "cut a large lawn"],
+  ["machine", "clean the solar panels"],
 ];
 const VALID = [
   "Only the smaller candidate",
@@ -1816,31 +1910,13 @@ const VALID = [
   "Both candidates",
   "No solution",
 ];
-const OUTCOMES = [
-  "The candidate is the only solution",
-  "The equation has no solution",
-  "Each number except the excluded value is a solution",
-];
 
-const rationalEquation = rotate(
-  (i) => {
-    const [a, b, p, r, x] = linearEquations[i];
-    const c = a * (x - r) - b * (x - p);
-    return q(
-      `Solve ${sum(part(a, p), part(-b, r))} = ${over(num(c), square(p, r))}. State the excluded values. Multiply by the least common denominator. Check your solution.`,
-      [
-        ["Smaller excluded value", Math.min(p, r)],
-        ["Larger excluded value", Math.max(p, r)],
-        ["Solution x", x],
-      ],
-      "Factor the quadratic denominator first. Multiply each term by the least common denominator, and then distribute.",
-    );
-  },
+const quadraticRational = rotate(
   (i) => {
     const [p, r, s, t] = quadraticEquations[i];
     const b = s + t - r;
     const c = b * p - s * t;
-    const valid = [s, t].filter((x) => x !== p && x !== r);
+    const good = [s, t].filter((x) => x !== p && x !== r);
     return q(
       `Solve ${sum(over("x", factor(p)), part(-b, r))} = ${over(num(c), square(p, r))}. Multiply by the least common denominator. The result is a quadratic equation with two candidates. Check each candidate.`,
       [
@@ -1849,75 +1925,49 @@ const rationalEquation = rotate(
         pick(
           "Solutions of the original equation",
           VALID,
-          VALID[
-            valid.length === 2 ? 2 : valid.length === 0 ? 3 : valid[0] === Math.min(s, t) ? 0 : 1
-          ],
+          VALID[good.length === 2 ? 2 : good.length === 0 ? 3 : good[0] === Math.min(s, t) ? 0 : 1],
         ),
       ],
       "After you clear the fractions, write the quadratic equation in standard form. A candidate that makes a denominator zero is not a solution.",
     );
   },
   (i) => {
-    const [a, b, c, p, x] = numberDenominators[i];
-    const right = ratio(a * (x - p) + c * b, b * (x - p));
-    const d = Number(right.split("/")[1] ?? 1);
+    const [a, b, p, r, low, high] = equalToOne[i];
+    const good = [low, high].filter((x) => x !== p && x !== r);
     return q(
-      `Solve ${sum(`${a}/${b}`, part(c, p))} = ${right}. The least common denominator is N(x ${p > 0 ? "−" : "+"} ${Math.abs(p)}), where N is a whole number. Find N. Then solve the equation and check the solution.`,
+      `Solve ${sum(part(a, p), part(b, r))} = 1. Find the excluded values. Clear the fractions and solve the quadratic equation. Check the two solutions.`,
       [
-        ["Excluded value of x", p],
-        ["Whole number N in the least common denominator", (b * d) / gcd(b, d)],
-        ["Solution x", x],
+        ["Smaller excluded value", Math.min(p, r)],
+        ["Larger excluded value", Math.max(p, r)],
+        ["Smaller solution", good[0]],
+        ["Larger solution", good[1]],
       ],
-      "Find the least common multiple of the number denominators. Multiply each term on both sides by the full denominator.",
+      "Multiply all three terms by the least common denominator. On the right side, you get the product of the two denominators.",
     );
   },
   (i) => {
-    const j = Math.floor(i / 3);
-    if (i % 3 === 0) {
-      const [volume, start, added, target, name] = mixtures[j];
-      return q(
-        `A container has ${volume} mL of a solution that is ${start}% ${name}. You add x mL of a solution that is ${added}% ${name}. The mixture must be ${target}% ${name}. Write a rational equation for the concentration of the mixture, and solve it.`,
-        [
-          [`Amount of ${name} in the container at the start, in mL`, (volume * start) / 100],
-          ["Volume x that you add, in mL", (volume * (start - target)) / (target - added)],
-        ],
-        `The concentration is the amount of ${name} divided by the total volume. Write both amounts with x.`,
-      );
-    }
-    if (i % 3 === 1) {
-      const [d, v, w] = boats[j];
-      const total = d / (v + w) + d / (v - w);
-      return q(
-        `The speed of a boat in still water is ${v} miles per hour. The boat goes ${d} miles with the current and ${d} miles back against the current. The two parts take ${total} hours in total. Write a rational equation for the speed w of the current, and solve it.`,
-        [
-          ["Speed w of the current, in miles per hour", w],
-          ["Time for the part with the current, in hours", d / (v + w)],
-        ],
-        "Time is distance divided by speed. The current increases the speed in one direction and decreases it in the other direction.",
-      );
-    }
-    const [one, both, two, job, tool] = jobs[j];
+    const [d, v, w, total] = boats[i];
     return q(
-      `An old ${tool} ${job} in ${one} hours. When the old ${tool} and a new ${tool} work together, the job takes ${both} hours. Let t be the time in hours that the new ${tool} needs alone. Write a rational equation with t, and solve it. ${FRACTION}`,
+      `The speed of a current is ${w} miles per hour. A boat goes ${d} miles with the current and ${d} miles back against the current. The two parts take ${total} hours in total. Let b be the speed of the boat in still water, in miles per hour. Write a rational equation for b, and solve it. ${FRACTION}`,
       [
-        [`Time t for the new ${tool} alone, in hours`, two],
-        ["Fraction of the job that both do together in 1 hour", 1 / both],
+        ["Speed b of the boat in still water, in miles per hour", v],
+        ["Candidate that you must reject", (-w * w) / v],
+        ["Time for the part with the current, in hours", d / (v + w)],
       ],
-      `In 1 hour, the old ${tool} does 1/${one} of the job. Write the parts of the job for 1 hour and add them.`,
+      "Time is distance divided by speed. The current increases the speed in one direction and decreases it in the other direction.",
     );
   },
   (i) => {
-    const [m, k, p, x] = possiblyNone[i];
-    const n = m * x - k * (x - p);
-    const right = sum(over(num(2 * n), `2x ${p > 0 ? "−" : "+"} ${2 * Math.abs(p)}`), num(k));
+    const [fast, both, slow] = jobs[i];
+    const [tool, job] = at(MACHINES, i);
     return q(
-      `Solve ${over(m === 1 ? "x" : `${m}x`, factor(p))} = ${right}. Find the excluded value. Clear the fractions to find the candidate. Then check the candidate in the original equation.`,
+      `A new ${tool} can ${job} in t hours. An old ${tool} needs ${slow - fast} hours more than the new ${tool} for the same job. When they work together, the job takes ${both} hours. Write a rational equation with t, and solve it.`,
       [
-        ["Excluded value of x", p],
-        ["Candidate x after you clear the fractions", x],
-        pick("Result of the check", OUTCOMES, OUTCOMES[x === p ? 1 : 0]),
+        [`Time t for the new ${tool} alone, in hours`, fast],
+        ["Candidate that you must reject", (-(slow - fast) * both) / fast],
+        [`Time for the old ${tool} alone, in hours`, slow],
       ],
-      "Factor the number 2 from one denominator. Multiply each term by the least common denominator, and do not forget the term that has no fraction.",
+      "In 1 hour, the new one does 1/t of the job. Write the parts of the job for 1 hour and add them.",
     );
   },
 );
@@ -1926,20 +1976,20 @@ const rationalEquation = rotate(
 
 /** Text of (ax + b) from its coefficients. */
 const line = (a: number, b: number) => poly([a, b]);
-/** [a, b, c, d] for (ax + b)/(cx + d) */
-const linearQuotients = [
-  [1, -5, 1, 2],
-  [2, -5, 1, 3],
-  [-1, 4, 1, 1],
-  [3, 6, 1, -4],
-  [1, 7, 2, 5],
-  [-2, -6, 1, -1],
-  [4, -8, 2, 9],
-  [5, 15, -1, 2],
-  [-3, 12, 1, 6],
-  [1, 1, 2, -7],
-  [2, 3, 1, -6],
-  [-4, 10, 1, 8],
+/** [two zeros, pole] */
+const twoZeros = [
+  [-4, -2, 3],
+  [-7, 8, -1],
+  [-3, -1, 2],
+  [-8, 5, -6],
+  [-7, 4, -2],
+  [-2, 7, 4],
+  [5, 7, 4],
+  [-6, -2, 8],
+  [-7, 3, 6],
+  [-8, -3, -5],
+  [-1, 3, -6],
+  [-8, -1, 4],
 ];
 /** [zero, two poles, number in front] */
 const oneZeroTwoPoles = [
@@ -2004,17 +2054,17 @@ const holeQuotients = [
 
 const signChart = rotate(
   (i) => {
-    const [a, b, c, d] = linearQuotients[i];
-    const [zero, pole] = [-b / a, -d / c];
+    const [low, high, pole] = twoZeros[i];
     const relation = at(RELATIONS, i + 3);
     return q(
-      `Solve ${over(line(a, b), line(c, d))} ${relation} 0 with a sign chart. ${FRACTION}`,
+      `Solve ${over(square(low, high), factor(pole))} ${relation} 0 with a sign chart.`,
       [
-        ["Zero of the expression", zero],
+        ["Smaller zero of the expression", low],
+        ["Larger zero of the expression", high],
         ["Excluded value", pole],
-        rational(a / c, [zero], [pole], relation).field,
+        rational(1, [low, high], [pole], relation).field,
       ],
-      "Find the input that makes the numerator zero and the input that makes the denominator zero. Test one value in each interval.",
+      "Factor the numerator. Mark the two zeros and the excluded value on a number line. Test one value in each interval.",
     );
   },
   (i) => {
@@ -2049,14 +2099,14 @@ const signChart = rotate(
     const [a, b, p] = doubleZeros[i];
     const relation = (["≥", "≤", "<", "≥", "≤", ">"] as const)[i % 6];
     return q(
-      `Solve ${factor(a)}${factor(b)}²/${factor(p)} ${relation} 0 with a sign chart.`,
+      `Solve ${factor(a)}(${square(b, b)})/${factor(p)} ${relation} 0 with a sign chart.`,
       [
         ["Smaller zero of the expression", Math.min(a, b)],
         ["Larger zero of the expression", Math.max(a, b)],
         ["Excluded value", p],
         rational(1, [a, b, b], [p], relation).field,
       ],
-      "Mark all three inputs on the number line. A squared factor does not change the sign. Then decide which end points to include.",
+      "Factor the trinomial. Mark all three inputs on the number line. A squared factor does not change the sign. Then decide which end points to include.",
     );
   },
   (i) => {
@@ -2077,35 +2127,35 @@ const signChart = rotate(
 
 // ---------- 861: rational inequalities ----------
 
-/** [k, p, r, b, two zeros] for x/(x − p) + b/(x − r) compared with k */
-const twoFractions: [string, number, number, number, number, number][] = [
-  ["3/2", -4, 1, 3, -9, 4],
-  ["2", -3, 1, 3, -5, 3],
-  ["1/2", 2, 3, -3, 1, 6],
-  ["−1", -3, 3, -5, -2, 6],
-  ["3", 3, 1, 5, 2, 6],
-  ["5/2", 2, -1, 7, 1, 6],
-  ["2", -2, 4, -5, -6, 1],
-  ["3/2", 1, -4, 3, -1, 6],
-  ["4", 3, -1, 9, 1, 5],
-  ["1/2", -1, 5, 8, -7, -3],
-  ["−1", 5, -3, 3, -5, 3],
-  ["3", -4, -1, 8, -5, 2],
+/** [p, r, b, zero] for x/(x − p) + b/(x − r) compared with 1 */
+const twoFractions = [
+  [6, -2, -2, -6],
+  [-2, 3, 1, 8],
+  [-3, -2, 6, -4],
+  [-5, 1, -5, -2],
+  [-6, 8, -6, 1],
+  [4, -2, 4, 1],
+  [-5, -1, 3, 5],
+  [6, 5, -3, 4],
+  [-5, 3, -5, -1],
+  [3, -5, -7, 9],
+  [-2, 8, 7, -6],
+  [-6, -7, 9, -4],
 ];
-/** [m, n, p, c, d, two zeros] for x/m − c/(x − p) compared with (x − d)/n */
+/** [m, p, c, d, zero] for x/m − c/(x − p) compared with (x − d)/m */
 const mixedParts = [
-  [2, 3, -3, -1, -2, -2, 3],
-  [3, 2, -1, 2, -3, -7, -3],
-  [2, 4, -4, 1, 4, -6, -2],
-  [3, 4, -1, 2, 1, -7, 3],
-  [2, 3, 3, 1, 1, -3, 4],
-  [4, 3, -2, -2, 2, -4, 10],
-  [2, 4, 4, 6, 1, -4, 7],
-  [3, 2, 2, -5, 1, -3, 8],
-  [2, 5, -3, 6, 3, -7, 2],
-  [2, 4, -1, 4, 1, -5, 3],
-  [3, 4, 3, 3, 2, -9, 6],
-  [2, 3, 1, 5, -4, -2, 11],
+  [5, -5, 4, 5, -1],
+  [6, 1, 3, 2, 10],
+  [2, 1, -5, -5, 3],
+  [6, -2, 4, 3, 6],
+  [4, 5, 2, -1, -3],
+  [5, 4, -6, 2, -11],
+  [3, -3, 5, 1, 12],
+  [2, -3, 2, -2, -5],
+  [6, -6, 2, -3, -10],
+  [2, -4, -5, -1, 6],
+  [5, -1, 6, 2, 14],
+  [5, 6, 2, 5, 8],
 ];
 /** [a, k, p, zero] for (ax + b)/(x − p) compared with k */
 const oneFraction = [
@@ -2176,19 +2226,17 @@ const averageCosts: [string, string, number, number, number, boolean][] = [
 
 const rationalInequality = rotate(
   (i) => {
-    const [k, p, r, b, low, high] = twoFractions[i];
-    const [top, bottom = 1] = k.replace("−", "-").split("/").map(Number);
+    const [p, r, b, zero] = twoFractions[i];
     const relation = at(RELATIONS, i + Math.floor(i / 4));
     return q(
-      `Solve ${sum(over("x", factor(p)), part(b, r))} ${relation} ${k}. Find the excluded values and the zeros of the related equation. Then test each interval.`,
+      `Solve ${sum(over("x", factor(p)), part(b, r))} ${relation} 1. Find the excluded values and the solution of the related equation. Then test each interval.`,
       [
         ["Smaller excluded value", Math.min(p, r)],
         ["Larger excluded value", Math.max(p, r)],
-        ["Smaller solution of the related equation", low],
-        ["Larger solution of the related equation", high],
-        rational(1 - top / bottom, [low, high], [p, r], relation).field,
+        ["Solution of the related equation", zero],
+        rational(p + b, [zero], [p, r], relation).field,
       ],
-      "Replace the inequality sign with = and solve the equation. Mark its solutions and the excluded values on a number line. Then test the intervals.",
+      "Replace the inequality sign with = and solve the equation. The terms with x² cancel. Mark the solution and the excluded values on a number line. Then test the intervals.",
     );
   },
   (i) => {
@@ -2231,17 +2279,16 @@ const rationalInequality = rotate(
     );
   },
   (i) => {
-    const [m, n, p, c, d, low, high] = mixedParts[i];
+    const [m, p, c, d, zero] = mixedParts[i];
     const relation = at(RELATIONS, i + 2 * Math.floor(i / 4) + 1);
     return q(
-      `Solve ${sum(`x/${m}`, part(-c, p))} ${relation} ${over(poly([1, -d]), String(n))}. Find the excluded value and the solutions of the related equation. Then test each interval.`,
+      `Solve ${sum(`x/${m}`, part(-c, p))} ${relation} ${over(poly([1, -d]), String(m))}. Find the excluded value and the solution of the related equation. Then test each interval.`,
       [
         ["Excluded value", p],
-        ["Smaller solution of the related equation", low],
-        ["Larger solution of the related equation", high],
-        rational(n - m, [low, high], [p], relation).field,
+        ["Solution of the related equation", zero],
+        rational(d, [zero], [p], relation).field,
       ],
-      `Multiply the related equation by ${(m * n) / gcd(m, n)}${factor(p)}. Solve the quadratic equation. Do not forget the excluded value on the number line.`,
+      `Multiply the related equation by ${m}${factor(p)}. The terms with x² cancel. Do not forget the excluded value on the number line.`,
     );
   },
   (i) => {
@@ -2257,6 +2304,142 @@ const rationalInequality = rotate(
         rational(a - b, [zero], [p, r], relation).field,
       ],
       "Move both fractions to one side. Use the common denominator to write one fraction. Its numerator is a linear expression.",
+    );
+  },
+);
+
+// ---------- Rational inequalities that give a quadratic equation ----------
+
+/** The numbers in a mixed order that is always the same. */
+const shuffled = <T>(rows: T[], step: number) => {
+  let by = step;
+  while (gcd(by, rows.length) > 1) by++;
+  return rows.slice(0, 60).map((_, i) => rows[(i * by) % rows.length]);
+};
+/** The two integer zeros of ax² + bx + c in increasing order, or nothing. */
+const integerZeros = (a: number, b: number, c: number) => {
+  const root = Math.sqrt(b * b - 4 * a * c);
+  const zeros = [(-b - root) / (2 * a), (-b + root) / (2 * a)].sort((x, y) => x - y);
+  return root > 0 && zeros.every((z) => Number.isInteger(z) && Math.abs(z) <= 12) ? zeros : null;
+};
+const POLES = [-5, -4, -3, -2, -1, 1, 2, 3, 4, 5];
+const SIZES = [-8, -6, -5, -4, -3, -2, 1, 2, 3, 4, 5, 6, 8];
+const NUMBER_TEXT: Record<number, string> = { 0.5: "1/2", 1.5: "3/2" };
+type Zeros = { p: number; r: number; a: number; b: number; k: number; zeros: number[] };
+/** All rows with two integer zeros. The function gives the coefficients of the numerator. */
+const withZeros = (
+  as: number[],
+  bs: number[],
+  ks: number[],
+  numerator: (row: Omit<Zeros, "zeros">) => number[],
+) =>
+  later(() => {
+    const rows: Zeros[] = [];
+    for (const p of POLES)
+      for (const r of POLES)
+        for (const a of as)
+          for (const b of bs)
+            for (const k of ks) {
+              if (p === r) continue;
+              const [A, B, C] = numerator({ p, r, a, b, k });
+              const zeros = integerZeros(A, B, C);
+              if (zeros && !zeros.includes(p) && !zeros.includes(r))
+                rows.push({ p, r, a, b, k, zeros });
+            }
+    return shuffled(rows, 97);
+  });
+/** x/(x − p) + b/(x − r) compared with k */
+const withFraction = withZeros([1], SIZES, [2, 3, -1, 0.5, 1.5], ({ p, r, b, k }) => [
+  1 - k,
+  b - r + k * (p + r),
+  -b * p - k * p * r,
+]);
+/** a/(x − p) + b/(x − r) compared with k */
+const withNumber = withZeros(SIZES, SIZES, [1, 2, -1], ({ p, r, a, b, k }) => [
+  -k,
+  a + b + k * (p + r),
+  -a * r - b * p - k * p * r,
+]);
+/** x/(x − p) compared with b/(x − r) */
+const withReciprocal = withZeros([1], SIZES, [0], ({ p, r, b }) => [1, -r - b, b * p]);
+/** [pole p, zeros u and v] for x + b compared with c/(x − p) */
+const withLine = [
+  [1, -4, 3],
+  [-2, -5, 2],
+  [3, 1, 6],
+  [2, -3, 4],
+  [-1, -6, 1],
+  [4, 2, 7],
+  [-3, -7, -1],
+  [5, 3, 9],
+  [1, -2, 5],
+  [-4, -6, 3],
+  [2, 1, 8],
+  [-2, -8, -1],
+  [3, -1, 5],
+  [-5, -9, -4],
+  [4, -2, 6],
+];
+
+const quadraticInequality = rotate(
+  (i) => {
+    const { p, r, b, k, zeros } = at(withFraction(), i);
+    const relation = at(RELATIONS, i + Math.floor(i / 4));
+    return q(
+      `Solve ${sum(over("x", factor(p)), part(b, r))} ${relation} ${NUMBER_TEXT[k] ?? num(k)}. Find the excluded values and the solutions of the related equation. Then test each interval.`,
+      [
+        ["Smaller excluded value", Math.min(p, r)],
+        ["Larger excluded value", Math.max(p, r)],
+        ["Smaller solution of the related equation", zeros[0]],
+        ["Larger solution of the related equation", zeros[1]],
+        rational(1 - k, zeros, [p, r], relation).field,
+      ],
+      "Replace the inequality sign with = and clear the fractions. Solve the quadratic equation. Mark the two solutions and the two excluded values on a number line. Then test the intervals.",
+    );
+  },
+  (i) => {
+    const [p, u, v] = withLine[i];
+    const [b, c] = [p - u - v, p * (u + v) - p * p - u * v];
+    const relation = at(RELATIONS, i + Math.floor(i / 4) + 2);
+    return q(
+      `Solve ${poly([1, b])} ${relation} ${part(c, p)}. Do not multiply both sides by the denominator, because its sign can change.`,
+      [
+        ["Excluded value", p],
+        ["Smaller solution of the related equation", u],
+        ["Larger solution of the related equation", v],
+        rational(1, [u, v], [p], relation).field,
+      ],
+      "Replace the inequality sign with = and solve the quadratic equation. Mark the two solutions and the excluded value on a number line. Then test one value in each interval.",
+    );
+  },
+  (i) => {
+    const { p, r, a, b, k, zeros } = at(withNumber(), i);
+    const relation = at(RELATIONS, i + Math.floor(i / 4) + 3);
+    return q(
+      `Solve ${sum(part(a, p), part(b, r))} ${relation} ${num(k)}. Find the critical values. Then test each interval.`,
+      [
+        ["Smaller excluded value", Math.min(p, r)],
+        ["Larger excluded value", Math.max(p, r)],
+        ["Smaller solution of the related equation", zeros[0]],
+        ["Larger solution of the related equation", zeros[1]],
+        rational(-k, zeros, [p, r], relation).field,
+      ],
+      "Multiply the related equation by the common denominator. Solve the quadratic equation. The solutions and the excluded values are the critical values.",
+    );
+  },
+  (i) => {
+    const { p, r, b, zeros } = at(withReciprocal(), i);
+    const relation = at(RELATIONS, i + Math.floor(i / 4) + 1);
+    return q(
+      `Solve ${over("x", factor(p))} ${relation} ${part(b, r)}. Find the excluded values and the solutions of the related equation. Then test each interval.`,
+      [
+        ["Smaller excluded value", Math.min(p, r)],
+        ["Larger excluded value", Math.max(p, r)],
+        ["Smaller solution of the related equation", zeros[0]],
+        ["Larger solution of the related equation", zeros[1]],
+        rational(1, zeros, [p, r], relation).field,
+      ],
+      "Move all terms to one side and write one fraction. Its numerator is a quadratic expression. Factor it. Then make a sign chart.",
     );
   },
 );
@@ -3277,7 +3460,7 @@ const ordinal = (n: number) => {
 
 const systematicSample = rotate(
   (i) => {
-    const [text, item, items, total, [k], group, easy, all] = stocks[i];
+    const [text, item, items, total, [k], group, easy] = stocks[i];
     const start = 2 + ((i * 5) % (k - 2));
     const place = 4 + (i % 5);
     const plans = lettered(
@@ -3295,7 +3478,6 @@ const systematicSample = rotate(
       `${text} The ${items} have numbers from 1 to ${total}. ${plans.text} One plan gives a systematic sample. Use it for the numbers.`,
       [
         ["Plan that gives a systematic sample", plans.correct, plans.names],
-        first("Population", [all, `Only the ${items} that are selected`, stocks[i][8]]),
         [`Number of ${items} in the systematic sample`, total / k],
         [
           `Number of the ${item} in position ${place} of the systematic sample`,
@@ -3306,7 +3488,7 @@ const systematicSample = rotate(
     );
   },
   (i) => {
-    const [text, item, items, total, [, k], group, easy, all, wide] = at(stocks, i + 4);
+    const [text, item, items, total, [, k], group, easy] = at(stocks, i + 4);
     const size = total / k;
     const method = [1, 0, 1, 4, 1, 3, 1, 0, 4, 1, 3, 1, 4, 0, 1][i];
     const plan = [
@@ -3317,10 +3499,9 @@ const systematicSample = rotate(
       `The team puts the ${items} in groups by ${group}. Then a computer selects some ${items} at random from each group. The total is ${size}.`,
     ][method];
     return q(
-      `${text} ${plan} Classify the sample. Identify the population. Then find the size of the sample. Some methods have a fixed interval between the selected items. Find the interval, if there is one.`,
+      `${text} ${plan} Decide if the sample is systematic. Then find the size of the sample. A systematic sample has a fixed interval between the selected items. Find the interval, if there is one.`,
       [
-        pick("Sampling method", METHODS, METHODS[method]),
-        first("Population", [all, `Only the ${items} that are selected`, wide]),
+        pick("Is the sample systematic?", ["Yes", "No"], method === 1 ? "Yes" : "No"),
         [`Number of ${items} in the sample`, size],
         ["Fixed interval of the selection (enter 0 if there is none)", method === 1 ? k : 0],
       ],
@@ -3387,12 +3568,6 @@ const PROBLEMS = {
   leading: "The words push people to one answer",
   double: "One question asks about two things",
 };
-const DRAFTS = [
-  "Neutral, and it measures the objective",
-  "Leading: the words push people to one answer",
-  "Double-barreled: it asks about two things",
-  "Neutral, but it does not measure the objective",
-];
 const mean = (list: number[]) => list.reduce((s, x) => s + x, 0) / list.length;
 
 /** Second neutral questions, in the order of the settings. */
@@ -3413,23 +3588,24 @@ const secondQuestions = [
 
 const surveyPlan = rotate(
   (i) => {
-    const s = settings[i];
+    const s = at(settings, i);
+    const size = 60 + 15 * Math.floor(i / 12);
     return q(
-      `${s.who} wants to ${s.goal}. Plan the survey. Select the population, a fair sample of 60 people and a neutral question that measures the objective.`,
+      `${s.who} wants to ${s.goal}. Plan the survey. Select the population, a fair sample of ${size} people and a neutral question that measures the objective.`,
       [
         first("Population", [s.all, s.wide, `Only ${s.near}`]),
         first("Fair way to select the sample", [
-          i % 2
-            ? `Select 60 names at random from ${s.list}`
+          (i + Math.floor(i / 12)) % 2
+            ? `Select ${size} names at random from ${s.list}`
             : `Use a random start and a fixed interval on ${s.list}`,
-          `Select 60 names at random from ${s.shortList}`,
-          `Use the 60 newest names on ${s.list}`,
-          `Use the first 60 answers from ${s.people} who want to take part`,
+          `Select ${size} names at random from ${s.shortList}`,
+          `Use the ${size} newest names on ${s.list}`,
+          `Use the first ${size} answers from ${s.people} who want to take part`,
         ]),
         first("Question for the survey", [
           s.neutral,
-          at(s.leading, i),
-          at(s.double, i + 1),
+          at(s.leading, i + Math.floor(i / 12)),
+          at(s.double, i + 1 + Math.floor(i / 12)),
           s.other,
         ]),
       ],
@@ -3462,78 +3638,24 @@ const surveyPlan = rotate(
     );
   },
   (i) => {
-    const s = settings[(i + 8) % 12];
-    const kinds = [
-      [0, 1, 3],
-      [2, 0, 1],
-      [3, 2, 0],
-      [1, 0, 2],
-      [0, 3, 2],
-      [1, 3, 0],
-      [2, 1, 3],
-      [3, 0, 1],
-      [0, 2, 1],
-      [2, 3, 0],
-      [1, 2, 3],
-      [3, 1, 2],
-    ][i];
-    const texts = [s.neutral, at(s.leading, i + 1), at(s.double, i), s.other];
-    return q(
-      `${s.who} wants to ${s.goal}. The survey must have neutral questions that measure this objective. Examine three drafts. ${kinds.map((kind, j) => `Question ${j + 1}: “${texts[kind]}”`).join(" ")}`,
-      kinds.map((kind, j) => pick(`Question ${j + 1}`, DRAFTS, DRAFTS[kind])),
-      "Look for words that praise or attack. Look for the word “and” between two topics. Then ask if the question gives information about the objective.",
-    );
-  },
-  (i) => {
-    const s = settings[(i + 2) % 12];
-    const top = [7, 14, 10, 30][i % 4];
-    const [a, b] = [Math.floor(top / 4) + (i % 2), Math.floor((top * 2) / 3)];
-    const good = `0 to ${a}; ${a + 1} to ${b}; ${b + 1} to ${top}`;
-    const sets = [
-      good,
-      `0 to ${a}; ${a} to ${b}; ${b} to ${top}`,
-      `1 to ${a}; ${a + 1} to ${b}; ${b + 1} to ${top}`,
-      `0 to ${a}; ${a + 2} to ${b}; ${b + 1} to ${top}`,
-    ];
-    const bad = 1 + (i % 3);
-    const values = [
-      [a, a + 1],
-      [0, b],
-      [a + 1, a + 2],
-    ][bad - 1];
-    const count = (v: number) =>
-      sets[bad]
-        .split("; ")
-        .map((r) => r.split(" to ").map(Number))
-        .filter(([low, high]) => v >= low && v <= high).length;
-    return q(
-      `A survey of ${s.people} has this neutral question: “On how many of the last ${top} days did you ${s.habit}?” The draft has these answer choices, in days: ${sets[bad]}. Each person must have exactly one correct choice. Test the draft. Then select the choices that work for each person.`,
-      [
-        [`Number of correct choices for a person who answers ${values[0]}`, count(values[0])],
-        [`Number of correct choices for a person who answers ${values[1]}`, count(values[1])],
-        first("Answer choices that work for each person", sets),
-      ],
-      "Test each possible number of days from 0. Look for a number that fits two choices, and for a number that fits no choice.",
-    );
-  },
-  (i) => {
     const s = settings[(i + 10) % 12];
+    const size = 50 + 40 * Math.floor(i / 12);
     const goals = [s.goal, ...s.otherGoals].map((g) => upper(g));
     return q(
-      `${s.who} makes a survey with this question: “${s.neutral}” The answers must describe ${s.all[0].toLowerCase()}${s.all.slice(1)}. Complete the plan. Select 50 people.`,
+      `${s.who} makes a survey with this question: “${s.neutral}” The answers must describe ${s.all[0].toLowerCase()}${s.all.slice(1)}. Complete the plan. Select ${size} people.`,
       [
         first("Objective that the question measures", goals),
         first("Fair way to select the sample", [
-          i % 2
+          (i + Math.floor(i / 12)) % 2
             ? `Use ${s.list}. Sample at random from each ${s.strata}`
-            : `Let a computer select 50 names at random from ${s.list}`,
-          `Use the 50 newest names on ${s.list}`,
-          `Select 50 names at random from ${s.shortList}`,
+            : `Let a computer select ${size} names at random from ${s.list}`,
+          `Use the ${size} newest names on ${s.list}`,
+          `Select ${size} names at random from ${s.shortList}`,
         ]),
         first("Neutral second question about the same objective", [
           secondQuestions[(i + 10) % 12],
-          at(s.leading, i),
-          at(s.double, i),
+          at(s.leading, i + Math.floor(i / 12)),
+          at(s.double, i + Math.floor(i / 12)),
           s.other,
         ]),
       ],
@@ -4135,13 +4257,16 @@ const simulationCheck = rotate(
     const runs = 400;
     const zero = simulate(p, 1, runs, 40 + i).find(([hits]) => hits === 1)?.[1] ?? 0;
     return q(
-      `${text} Use the model to calculate the probability of no success in ${n} independent trials. A simulation of ${runs} groups of ${n} trials has ${zero} groups with no success. Compare the two values. Use this rule: a model probability of 0.05 or less is evidence against the model.`,
+      `${text} A computer uses the model to simulate ${runs} groups of ${n} trials. There is no success in ${zero} of these groups. Compare the simulation with the real result. Use this rule: a relative frequency of 0.05 or less is evidence against the model.`,
       [
-        ["Model probability of no success, to the nearest thousandth", round(p, 3)],
+        [
+          `Expected number of successes in ${n} trials, from the model, as a decimal (nearest hundredth)`,
+          round(n / one, 2),
+        ],
         ["Relative frequency of no success in the simulation, as a decimal", zero / runs],
-        pick("Conclusion about the real result", VERDICTS, VERDICTS[p <= 0.05 ? 1 : 0]),
+        pick("Conclusion about the real result", VERDICTS, VERDICTS[zero / runs <= 0.05 ? 1 : 0]),
       ],
-      `Find the probability that one trial is not a success. Multiply it by itself for ${n} trials.`,
+      "Multiply the number of trials by the model probability of a success. Then divide the number of groups with no success by the number of all groups.",
     );
   },
   (i) => {
@@ -4168,20 +4293,17 @@ const simulationCheck = rotate(
     const runs = 500;
     const all = simulate(p, 1, runs, 70 + i).find(([hits]) => hits === 1)?.[1] ?? 0;
     return q(
-      `A ${event} has ${people} people, and ${group} of them are ${name}. The ${winners} different winners are all ${name}. Is the draw fair? Calculate the probability of this result in a fair draw without replacement. A computer simulates ${runs} fair draws, and ${all} of them have this result. Use this rule: a probability of 0.05 or less is evidence against the model of a fair draw. ${FRACTION}`,
+      `A ${event} has ${people} people, and ${group} of them are ${name}. The ${winners} different winners are all ${name}. Is the draw fair? A computer simulates ${runs} fair draws, and ${all} of them have this result. Use this rule: a relative frequency of 0.05 or less is evidence against the model of a fair draw. Round the percent and the expected number to the nearest hundredth when necessary. Give the exact relative frequency.`,
       [
+        ["Percent of all the people who are in this group", round((100 * group) / people, 2)],
         [
-          "Probability that the last winner is in this group, if all the earlier winners are in it",
-          steps[winners - 1],
-        ],
-        [
-          "Probability that all the winners are in this group, to the nearest thousandth",
-          round(p, 3),
+          "Expected number of winners from this group in a fair draw",
+          round((winners * group) / people, 2),
         ],
         ["Relative frequency of this result in the simulation, as a decimal", all / runs],
-        pick("Conclusion about the draw", VERDICTS, VERDICTS[p <= 0.05 ? 1 : 0]),
+        pick("Conclusion about the draw", VERDICTS, VERDICTS[all / runs <= 0.05 ? 1 : 0]),
       ],
-      "After each winner, one person fewer is in the draw and one person fewer is in the group. Multiply the probabilities of the draws.",
+      "In a fair draw, the group gets its part of the winners on average. Then divide the number of simulated draws with this result by the number of all the simulated draws.",
     );
   },
   (i) => {
@@ -4225,7 +4347,7 @@ const differences = [
   [-1, 6, -2, 0, -1, -2],
   [7, -5, 1, -4, 3, -2],
   [3, -9, 2, 4, 0],
-  [1, -2, 6, -3, 0, -2],
+  [2, -2, 6, -3, -1, -2],
   [5, -6, 2, 4, -5],
 ];
 /** [text about the whole population, unit, mean] */
@@ -4396,6 +4518,8 @@ const twoPopulations: [number[], number[], string, string, string][] = [
   ],
 ];
 /** Two lists of differences for one longer list. No value is near a limit of the interval. */
+const near = (list: number[]) =>
+  list.filter((x) => Math.abs(x - mean(list)) < deviation(list)).length;
 const pairs = [
   [0, 4],
   [1, 5],
@@ -4418,7 +4542,7 @@ const describeDistribution = rotate(
     const [text, unit, m] = populations[i];
     const list = differences[i].map((d) => m + d);
     return q(
-      `${text}: ${list.join(", ")}. This is the whole population. Find the population mean, the sum of the squared deviations from the mean, and the population standard deviation.`,
+      `${text}: ${list.join(", ")}. This is the whole population. Find the population mean, the sum of the squared deviations from the mean, and the population standard deviation. Then count the values that are within one standard deviation of the mean.`,
       [
         [`Population mean, in ${unit}`, m],
         ["Sum of the squared deviations", squares(list)],
@@ -4426,6 +4550,7 @@ const describeDistribution = rotate(
           `Population standard deviation, in ${unit} (nearest hundredth)`,
           round(deviation(list), 2),
         ],
+        ["Number of values within one standard deviation of the mean", near(list)],
       ],
       meanHint,
     );
@@ -4442,12 +4567,13 @@ const describeDistribution = rotate(
       ),
     );
     return q(
-      `The lists give ${text}. ${nameA}: ${a.join(", ")}. ${nameB}: ${b.join(", ")}. Each list is a whole population. Find each mean and each population standard deviation. Then compare the two distributions. Round to the nearest tenth.`,
+      `The lists give ${text}. ${nameA}: ${a.join(", ")}. ${nameB}: ${b.join(", ")}. Each list is a whole population. Find each mean and each population standard deviation. Compare the two distributions. Then count the values of ${nameA} that are within one standard deviation of its mean. Round to the nearest tenth.`,
       [
         [`Mean of ${nameA}`, round(mean(a), 1)],
         [`Standard deviation of ${nameA}`, round(deviation(a), 1)],
         [`Mean of ${nameB}`, round(mean(b), 1)],
         [`Standard deviation of ${nameB}`, round(deviation(b), 1)],
+        [`Number of values of ${nameA} within one standard deviation of its mean`, near(a)],
         pick(
           "Comparison",
           options,
@@ -4482,11 +4608,11 @@ const describeDistribution = rotate(
     const [values, counts] = frequencyTables[i];
     const list = values.flatMap((v, j) => new Array<number>(counts[j]).fill(v));
     return q(
-      `The table gives the ${tableSubjects[i]}. Each value has its frequency in parentheses: ${values.map((v, j) => `${v} (${counts[j]})`).join(", ")}. This is the whole population. Describe the distribution. Round to the nearest hundredth.`,
+      `The table gives the ${tableSubjects[i]}. Each value has its frequency in parentheses: ${values.map((v, j) => `${v} (${counts[j]})`).join(", ")}. This is the whole population. Describe the distribution. Count each value as many times as it occurs. Round to the nearest hundredth.`,
       [
-        ["Number of values in the population", list.length],
         ["Population mean", round(mean(list), 2)],
         ["Population standard deviation", round(deviation(list), 2)],
+        ["Number of values within one standard deviation of the mean", near(list)],
       ],
       "A frequency tells how many times a value occurs. Multiply each value and each squared deviation by its frequency.",
     );
@@ -4671,8 +4797,10 @@ export const b19: SkillQuestions[] = [
   skill("solve-a-rational-inequality-by-graph-comparison", graphInequality),
   skill("solve-rational-equations-by-graphing", graphEquation),
   skill("solve-rational-equations-in-one-variable", rationalEquation),
+  skill("solve-rational-equations-that-give-a-quadratic-equation", quadraticRational),
   skill("solve-rational-inequalities-by-sign-chart", signChart),
   skill("solve-rational-inequalities-in-one-variable", rationalInequality),
+  skill("solve-rational-inequalities-that-give-a-quadratic-equation", quadraticInequality),
   skill("classify-sampling-methods-and-identify-bias-in-samples-and-s", classifySample),
   skill("distinguish-among-sample-surveys-experiments-and-observation", studyType),
   skill("evaluate-conclusions-from-a-study", evaluateStudy),

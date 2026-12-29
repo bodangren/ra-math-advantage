@@ -1,4 +1,4 @@
-import { choice, q, round, samples, type Chart, type Field } from "../im3-questions";
+import { choice, q, round, type Chart, type Field } from "../im3-questions";
 import type { SkillQuestions } from "./types";
 
 type Question = ReturnType<typeof q>;
@@ -136,12 +136,26 @@ const rayRules: Line[] = mixed(
   pairs([1, -2, 3, -1, 2, -4], [5, -6]).map(([m, b]): Line => [m, b]),
   5,
 );
-const relations = Array.from({ length: 12 }, (_, i) => {
-  const xs = [i - 8, i - 5, i, i + 2];
-  const ys = [i + 3, 2 * i - 9, 10 - i, 2 * i + 14];
-  return xs.map((x, k): Point => [x, ys[k]]);
-});
 
+const listedInputs = (i: number) => {
+  const m = at([2, -1, 3, -2, 1, -3], i);
+  const b = ((i * 5) % 13) - 6 || 8;
+  const start = ((i * 3) % 7) - 5;
+  const xs = [0, 1, 4, 6 + (i % 3)].map((step) => start + step);
+  const f = (x: number) => m * x + b;
+  const ys = xs.map(f);
+  const minus = (list: number[]) => list.map((v) => -v || 0);
+  const x = xs[i % 4];
+  return q(
+    `The function f(x) = ${line([m, b])} has only the inputs ${listOf(xs).slice(1, -1)}. Find the domain and the range of f⁻¹.`,
+    [
+      choice("Domain of f⁻¹", listOf(ys), listOf(xs), listOf(minus(ys)), listOf(minus(xs))),
+      choice("Range of f⁻¹", listOf(xs), listOf(ys), listOf(minus(ys)), listOf(minus(xs))),
+      [`Input of f⁻¹ that gives the output ${num(x)}`, f(x)],
+    ],
+    INVERSE_HINT,
+  );
+};
 const inverseDomain = rotate(
   (i) => {
     const c = at(inverseContexts, i);
@@ -177,42 +191,8 @@ const inverseDomain = rotate(
       INVERSE_HINT,
     );
   },
-  (i) => {
-    const r = at(relations, i);
-    const xs = r.map(([x]) => x);
-    const ys = r.map(([, y]) => y);
-    const minus = (list: number[]) => list.map((v) => -v || 0);
-    return q(
-      `A relation contains the points ${r.map(point).join(", ")}. Find the domain and the range of its inverse.`,
-      [
-        choice(
-          "Domain of the inverse",
-          listOf(ys),
-          listOf(xs),
-          listOf(minus(ys)),
-          listOf(minus(xs)),
-        ),
-        choice(
-          "Range of the inverse",
-          listOf(xs),
-          listOf(ys),
-          listOf(minus(ys)),
-          listOf(minus(xs)),
-        ),
-        ["Input of the inverse that gives the output " + num(xs[i % 4]), ys[i % 4]],
-      ],
-      INVERSE_HINT,
-    );
-  },
-  (i) => {
-    const [x1, x2] = [((i * 3) % 7) - 6, ((i * 5) % 8) + 2];
-    const [y1, y2] = i % 2 ? [i + 4, -i - 2] : [-i - 5, 2 * i + 3];
-    return q(
-      `The graph of a function is a straight segment from ${point([x1, y1])} to ${point([x2, y2])}. The two endpoints belong to the graph. Find the domain and the range of the inverse.`,
-      interval(ordered(y1, y2), [x1, x2]),
-      INVERSE_HINT,
-    );
-  },
+  (i) => listedInputs(2 * i),
+  (i) => listedInputs(2 * i + 1),
   (i) => {
     const m = at([2, -3, 4, -2, 3, -1], i);
     const b = ((i * 7) % 13) - 5;
@@ -1201,80 +1181,91 @@ const contexts = rotate(
 
 // ---------- 181: Distributive Property ----------
 
-const products = (inside: string, x: number, constant: number, v: string): Field[] => [
-  [`Coefficient of ${v} when you write ${inside} without parentheses`, x],
-  [`Constant when you write ${inside} without parentheses`, constant],
-];
 const DISTRIBUTE_HINT =
-  "Multiply each term in the parentheses by the factor. Use the sign of the factor for each product. Then solve the inequality.";
+  "Multiply each term in the parentheses by the factor. Use the sign of the factor for each product. Then combine like terms and collect the variable terms on one side.";
+/** Solve d + factor(b·v + c) and e·v + h. The factor is top/bottom. */
+const distributed = (i: number, d: number, factor: Point, b: number, c: number, e: number) => {
+  const [v, s, x] = [at(LETTERS, i + 1), at(MIXED_SIGNS, i), integerBoundary(i + 3)];
+  const [top, bottom] = factor;
+  const [coefficient, constant] = [(top * b) / bottom, (top * c) / bottom];
+  const size =
+    top === -1 && bottom === 1
+      ? ""
+      : bottom === 1
+        ? String(Math.abs(top))
+        : `(${Math.abs(top)}/${bottom})`;
+  const inside = `${size}(${sum([b, v], [c, ""])})`;
+  const left = d ? `${num(d)} ${top < 0 ? "−" : "+"} ${inside}` : `${top < 0 ? "−" : ""}${inside}`;
+  const slope = coefficient - e;
+  const part = `${top < 0 ? "−" : ""}${inside}`;
+  return q(
+    solve(left, s, sum([e, v], [d + constant + slope * x, ""]), v),
+    [
+      [`Coefficient of ${v} when you write ${part} without parentheses`, coefficient],
+      [`Constant when you write ${part} without parentheses`, constant],
+      ...solution(v, direction(s, slope), x),
+    ],
+    DISTRIBUTE_HINT,
+  );
+};
 const distribute = rotate(
+  (i) =>
+    distributed(
+      i,
+      0,
+      [-(i % 4) - 2, 1],
+      ((i * 3) % 5) + 2,
+      at([4, -3, 5, 1, -2, 6, -5], i),
+      (i % 5) + 1,
+    ),
+  (i) =>
+    distributed(
+      i + 4,
+      (i % 7) + 3,
+      [-(i % 5) - 2, 1],
+      1,
+      at([3, -4, 6, -1, 5], i),
+      ((i * 3) % 4) + 2,
+    ),
+  (i) =>
+    distributed(
+      i + 9,
+      -((i * 5) % 9) - 2,
+      [(i % 4) + 3, 1],
+      (i % 3) + 2,
+      at([-5, 2, 7, -1, 4], i),
+      (i % 4) + 1,
+    ),
   (i) => {
-    const [v, s] = [at(LETTERS, i + 1), at(MIXED_SIGNS, i)];
-    const [a, b, c] = [(i % 4) + 2, ((i * 3) % 5) + 2, ((i * 5) % 11) - 5 || 6];
-    const e = ((i * 7) % 5) + 1;
-    const inside = `−${a}(${sum([b, v], [c, ""])})`;
-    return q(
-      solve(inside, s, sum([e, v]), v),
-      [...products(inside, -a * b, -a * c, v), ...solution(v, REVERSED[s], (-a * c) / (e + a * b))],
-      DISTRIBUTE_HINT,
-    );
-  },
-  (i) => {
-    const [v, s] = [at(LETTERS, i), at(MIXED_SIGNS, i + 4)];
-    const [a, c, d, x] = [(i % 5) + 2, ((i * 4) % 9) - 4 || 5, (i % 7) + 3, integerBoundary(i + 3)];
-    const inside = `−${a}(${sum([1, v], [c, ""])})`;
-    return q(
-      solve(`${d} − ${a}(${sum([1, v], [c, ""])})`, s, num(d - a * (x + c)), v),
-      [...products(inside, -a, -a * c, v), ...solution(v, REVERSED[s], x)],
-      DISTRIBUTE_HINT,
-    );
-  },
-  (i) => {
-    const [v, s] = [at(LETTERS, i + 6), at(MIXED_SIGNS, i + 9)];
-    const [a, b, c, d] = [(i % 4) + 3, (i % 3) + 2, ((i * 7) % 13) - 6 || 8, ((i * 5) % 9) + 2];
-    const x = integerBoundary(i + 11);
-    const inside = `${a}(${sum([b, v], [c, ""])})`;
-    return q(
-      solve(`${inside} − ${d}`, s, num(a * (b * x + c) - d), v),
-      [...products(inside, a * b, a * c, v), ...solution(v, s, x)],
-      DISTRIBUTE_HINT,
-    );
-  },
-  (i) => {
-    const [v, s] = [at(LETTERS, i + 3), at(MIXED_SIGNS, i + 7)];
-    const [p, r] = at(
+    const [top, bottom] = at(
       [
         [2, 3],
         [1, 2],
         [3, 4],
         [4, 5],
         [3, 2],
-      ],
+      ] as Point[],
       i,
     );
-    const [k, c, x] = [(i % 3) + 1, ((i * 5) % 7) - 3 || 4, integerBoundary(i + 6)];
-    const inside = `−(${p}/${r})(${sum([k * r, v], [c * r, ""])})`;
-    return q(
-      solve(inside, s, num(-p * (k * x + c)), v),
-      [...products(inside, -p * k, -p * c, v), ...solution(v, REVERSED[s], x)],
-      DISTRIBUTE_HINT,
+    const k = (i % 3) + 1;
+    return distributed(
+      i + 7,
+      0,
+      [-top, bottom],
+      k * bottom,
+      bottom * at([4, -1, 3, -2], i),
+      at([2, 5, 1, 3], i),
     );
   },
-  (i) => {
-    const [v, s] = [at(LETTERS, i + 5), at(MIXED_SIGNS, i + 2)];
-    const [b, c, d, x] = [
-      (i % 5) + 2,
-      ((i * 3) % 11) + 2,
+  (i) =>
+    distributed(
+      i + 2,
       ((i * 7) % 10) + 3,
-      integerBoundary(i + 14),
-    ];
-    const inside = `−(${sum([c, ""], [-b, v])})`;
-    return q(
-      solve(`${d} − (${sum([c, ""], [-b, v])})`, s, num(d - c + b * x), v),
-      [...products(inside, b, -c, v), ...solution(v, s, x)],
-      DISTRIBUTE_HINT,
-    );
-  },
+      [-1, 1],
+      -(i % 5) - 3,
+      ((i * 3) % 11) + 2,
+      at([1, -2, 2, -4], i),
+    ),
 );
 
 // ---------- 182: no solution or all real numbers ----------
@@ -1386,90 +1377,26 @@ const classify = rotate(
 
 const SIMPLIFY_HINT =
   "Combine like terms on each side. Then put the variable terms on one side and the numbers on the other side. Check the sign of the number that you divide by.";
-const collect = rotate(
-  (i) => {
-    const [v, s] = [at(LETTERS, i), at(MIXED_SIGNS, i)];
-    const [m, gap, b, x] = [
-      (i % 6) + 2,
-      (i % 4) + 2,
-      ((i * 5) % 17) - 8 || 9,
-      integerBoundary(i + 1),
-    ];
-    return q(
-      solve(sum([m, v], [b, ""]), s, sum([m + gap, v], [b - gap * x, ""]), v),
-      solution(v, REVERSED[s], x),
-      SIMPLIFY_HINT,
-    );
-  },
-  (i) => {
-    const [v, s] = [at(LETTERS, i + 2), at(MIXED_SIGNS, i + 5)];
-    const [m, k, b, x] = [
-      (i % 5) + 2,
-      (i % 4) + 4 + (i % 5) + 2,
-      ((i * 3) % 13) + 1,
-      integerBoundary(i + 8),
-    ];
-    return q(
-      solve(sum([m, v], [b, ""], [-k, v]), s, num((m - k) * x + b), v),
-      solution(v, REVERSED[s], x),
-      SIMPLIFY_HINT,
-    );
-  },
-  (i) => {
-    const [v, s] = [at(LETTERS, i + 4), at(MIXED_SIGNS, i + 9)];
-    const [m, k] = [5.6 + (i % 4) * 0.7, 2.5 - (i % 3) * 0.4];
-    const [b, x] = [1.5 + ((i * 3) % 7), ((i * 5) % 11) - 5 || 6];
-    return q(
-      solve(
-        sum([round(m, 1), v], [b, ""]),
-        s,
-        sum([round(k, 1), v], [round((m - k) * x + b, 1), ""]),
-        v,
-      ),
-      solution(v, s, x),
-      SIMPLIFY_HINT,
-    );
-  },
-  (i) => {
-    const [v, s] = [at(LETTERS, i + 6), at(MIXED_SIGNS, i + 2)];
-    const [a, b, c] = [(i % 4) + 2, (i % 3) + 1, ((i * 5) % 4) + 1];
-    const [d, e, x] = [((i * 7) % 12) + 2, ((i * 5) % 9) + 1, integerBoundary(i + 15)];
-    const k = a + b + c;
-    return q(
-      solve(sum([a, v], [d, ""], [b, v]), s, sum([k * x + d + e, ""], [-c, v], [-e, ""]), v),
-      solution(v, s, x),
-      SIMPLIFY_HINT,
-    );
-  },
-  (i) => {
-    const [v, s] = [at(LETTERS, i + 1), at(MIXED_SIGNS, i + 7)];
-    const [m, r] = at(
-      [
-        [-1, 2],
-        [2, 3],
-        [-3, 4],
-        [1, 5],
-        [-5, 2],
-        [3, 5],
-      ],
-      i,
-    );
-    const [b, x] = [((i * 3) % 14) - 6 || 8, r * (((i * 5) % 9) - 4 || 5)];
-    // Seeds alternate between a positive and a negative variable term on the right side.
-    const k = ((i % 3) + 1) * (i % 2 ? -1 : 1);
-    const slope = m / r - k;
-    return q(
-      solve(
-        sum([Math.sign(m), `(${Math.abs(m)}/${r})${v}`], [b, ""]),
-        s,
-        sum([k, v], [Math.round((m * x) / r - k * x + b), ""]),
-        v,
-      ),
-      solution(v, direction(s, slope), x),
-      SIMPLIFY_HINT,
-    );
-  },
-);
+const collect = (i: number) => {
+  // Part A has a negative coefficient. In part B, the variable terms are on both sides.
+  const [s, r] = [at(MIXED_SIGNS, i), at(MIXED_SIGNS, i + 5)];
+  const [m, less] = [(i % 5) + 2, ((i * 3) % 7) + 2];
+  const [b, x] = [((i * 3) % 13) - 6 || 7, integerBoundary(i + 8)];
+  const [p, more, tenths] = [(i % 4) + 1, ((i * 5) % 7) + 2, i % 3 === 0 ? 0.5 : 0];
+  const [c, y] = [((i * 5) % 17) - 8 || 9, 2 * (((i * 7) % 11) - 5) || 4];
+  const [big, small] = [p + more + tenths, p];
+  const like = i % 3 === 1 ? 2 : 0;
+  return q(
+    `Solve each inequality.\nA: ${sum([m, "x"], [b, ""], [-m - less, "x"])} ${s} ${num(b - less * x)}\nB: ${sum([big - like, "y"], [c, ""], [like, "y"])} ${r} ${sum([small, "y"], [round((big - small) * y + c, 1), ""])}\nWrite each solution with the variable on the left side.`,
+    [
+      symbol("Symbol in the solution of A (x ? number)", REVERSED[s]),
+      ["Number in the solution of A", x],
+      symbol("Symbol in the solution of B (y ? number)", r),
+      ["Number in the solution of B", y],
+    ],
+    SIMPLIFY_HINT,
+  );
+};
 
 // ---------- 187: all steps ----------
 
@@ -1640,27 +1567,6 @@ const GRAPH_HINT =
   "Draw each line on the same coordinate plane. The solution is the point that belongs to both lines.";
 const systemGraph = rotate(
   (i) => {
-    const meet = at(meetings, i);
-    const [solid, dashed] = at(steps, i);
-    const kind = (i * 2) % 3;
-    const move = (d: Point, k: number): Point => [meet[0] + k * d[0], meet[1] + k * d[1]];
-    const test = kind === 2 ? move(solid, 1) : kind === 1 ? [meet[0], meet[1] + 1] : meet;
-    return q(
-      `The graph shows a system of two linear equations. The solid line is the graph of one equation. The dashed line is the graph of the other equation. Find the solution of the system. Then test the point ${kind ? point(test) : "that you found"}.`,
-      [
-        ["Solution, x-coordinate", meet[0]],
-        ["Solution, y-coordinate", meet[1]],
-        [
-          "Number of equations that the test point makes true",
-          ["2", "0", "1"][kind],
-          ["0", "1", "2"],
-        ],
-      ],
-      "A point on a line makes the equation of that line true. A solution must make both equations true.",
-      twoLines(meet, solid, dashed),
-    );
-  },
-  (i) => {
     const meet = at(meetings, i + 4);
     const [m, k] = at(
       [
@@ -1683,30 +1589,6 @@ const systemGraph = rotate(
         ["Solution, y-coordinate", y],
       ],
       GRAPH_HINT,
-    );
-  },
-  (i) => {
-    const [x, y] = at(meetings, i + 9);
-    const [a, b] = at(
-      [
-        [1, 1],
-        [2, 1],
-        [1, -1],
-        [3, 1],
-        [1, 2],
-        [2, -1],
-        [1, -2],
-      ],
-      i,
-    );
-    const m = a * b > 0 ? 1 : -2;
-    return q(
-      `Graph ${sum([a, "x"], [b, "y"])} = ${num(a * x + b * y)} and ${plane([m, y - m * x])} on paper. Find the solution of the system.`,
-      [
-        ["Solution, x-coordinate", x],
-        ["Solution, y-coordinate", y],
-      ],
-      "For the first line, find its two intercepts or solve the equation for y. Draw the two lines. Then read their common point.",
     );
   },
   (i) => {
@@ -1864,20 +1746,24 @@ const solutionCount = rotate(
     );
   },
   (i) => {
+    const meet = at(meetings, i);
+    const [solid, dashed] = at(steps, i);
     const kind = (i * 2) % 3;
-    const m = at([2, -1, 3, 1, -2], i);
-    const b = ((i * 3) % 7) - 3;
-    const n = kind === 1 ? m + (i % 2 ? 1 : -1) || 3 : m;
-    const c = kind === 2 ? b : b + (i % 2 ? 4 : -3) || 5;
-    const k = (i % 3) + 1;
+    const move = (d: Point, k: number): Point => [meet[0] + k * d[0], meet[1] + k * d[1]];
+    const test = kind === 2 ? move(solid, 1) : kind === 1 ? [meet[0], meet[1] + 1] : meet;
     return q(
-      `Graph ${plane([m, b])} and ${sum([k * n, "x"], [-k, "y"])} = ${num(-k * c)} on paper. Use your graph to find the number of solutions of the system.`,
+      `The graph shows a system of two linear equations. The solid line is the graph of one equation. The dashed line is the graph of the other equation. Find the solution of the system. Then test the point ${kind ? point(test) : "that you found"}.`,
       [
-        ["y-coordinate where the second line crosses the y-axis", c],
-        ["y-coordinate of the second line at x = 1", n + c],
-        count("Number of solutions", kind),
+        ["Solution, x-coordinate", meet[0]],
+        ["Solution, y-coordinate", meet[1]],
+        [
+          "Number of equations that the test point makes true",
+          ["2", "0", "1"][kind],
+          ["0", "1", "2"],
+        ],
       ],
-      "Find two points of the second line and draw it. Then decide if the lines meet at one point, never meet or are the same line.",
+      "A point on a line makes the equation of that line true. A solution must make both equations true.",
+      twoLines(meet, solid, dashed),
     );
   },
   (i) => {
@@ -2016,9 +1902,9 @@ const models: Model[] = [
     "V",
     "year",
     [
-      [800, "0.75", 0.75, 0],
-      [960, "0.6", 0.6, 0],
-      [640, "0.8", 0.8, 0],
+      [800, "0.75", 0.75, 60],
+      [500, "0.6", 0.6, 45],
+      [640, "0.8", 0.8, 30],
     ],
   ],
   [
@@ -2026,9 +1912,9 @@ const models: Model[] = [
     "B",
     "hour",
     [
-      [150, "3", 3, 0],
-      [240, "2.5", 2.5, 0],
-      [500, "1.4", 1.4, 0],
+      [150, "3", 3, 90],
+      [240, "2.5", 2.5, 60],
+      [500, "1.4", 1.4, 120],
     ],
   ],
   [
@@ -2046,9 +1932,9 @@ const models: Model[] = [
     "P",
     "year",
     [
-      [4000, "1.05", 1.05, 0],
-      [2500, "1.2", 1.2, 0],
-      [9000, "0.9", 0.9, 0],
+      [4000, "1.05", 1.05, 700],
+      [2500, "1.2", 1.2, 300],
+      [9000, "0.9", 0.9, 400],
     ],
   ],
   [
@@ -2071,65 +1957,40 @@ const meanings = (unit: string) => [
   `The value after 1 ${unit}`,
   `The size of the change during the first ${unit}`,
 ];
-/** Rules y = a(2)^x + k with a graph that is at most 10 units high. */
-const graphRules = mixed(
-  pairs([3, -2, 1, 4, -3, 2, -4, -1], [0, 1, -1, 3, -2, 2]).filter(([a, k]) => {
-    const heights = [0, 1, k, Math.ceil(a * 2.2 + k), Math.floor(a * 2.2 + k)];
-    return Math.max(...heights) - Math.min(...heights) <= 10;
-  }),
-  5,
-);
+const twoIntercepts = (i: number) => {
+  const [a, k] = [at([1, -3, 2, 5, -1, 6, -4], i), at([3, 0, -7, 2, 5, 0, -1, 4], i)];
+  const [c, d] = [at([2, 7, -4, 3, 8, -6], i), at([-5, 1, 0, 6, -2], i)];
+  const grow = { rule: power(a, at(growBases, i), k), start: a + k };
+  const decay = { rule: power(c, at(decayBases, i), d), start: c + d };
+  const [f, g] = i % 4 === 1 || i % 4 === 2 ? [decay, grow] : [grow, decay];
+  return q(
+    `Find the y-intercept of the graph of f(x) = ${f.rule} and of the graph of g(x) = ${g.rule}.`,
+    [
+      ["y-coordinate of the y-intercept of f", f.start],
+      ["y-coordinate of the y-intercept of g", g.start],
+    ],
+    START_HINT,
+  );
+};
 const initialValue = rotate(
-  (i) => {
-    const [a, k] = [at([1, -3, 2, 5, -1, 6, -4], i), at([3, 0, -7, 2, 5, 0, -1, 4], i)];
-    const [c, d] = [at([2, 7, -4, 3, 8, -6], i), at([-5, 1, 0, 6, -2], i)];
-    const grow = { rule: power(a, at(growBases, i), k), start: a + k };
-    const decay = { rule: power(c, at(decayBases, i), d), start: c + d };
-    const [f, g] = i % 4 === 1 || i % 4 === 2 ? [decay, grow] : [grow, decay];
-    return q(
-      `Find the y-intercept of the graph of f(x) = ${f.rule} and of the graph of g(x) = ${g.rule}.`,
-      [
-        ["y-coordinate of the y-intercept of f", f.start],
-        ["y-coordinate of the y-intercept of g", g.start],
-      ],
-      START_HINT,
-    );
-  },
+  (i) => twoIntercepts(2 * i),
   (i) => {
     const [text, f, unit, numbers] = at(models, i);
-    const [a, base, factor, k] = at(numbers, Math.floor(i / models.length));
-    const kind = at([0, 1, 2, 0, 1, 2, 1, 2], i);
+    const [a, base, factor, constant] = at(numbers, Math.floor(i / models.length));
+    const k = constant + (i < 3 * models.length ? 0 : 5);
     const values = [a + k, a * factor + k, Math.abs(a * factor - a)].map((v) => round(v, 6));
     const names = meanings(unit);
     return q(
-      `${text} The model is ${f}(t) = ${power(a, base, k, "t")}. Find the initial value. Then interpret the number ${num(values[kind])} in this situation.`,
+      `${text} The model is ${f}(t) = ${power(a, base, k, "t")}. Find the initial value and the value after 1 ${unit}. Then interpret the initial value in this situation.`,
       [
-        ["Initial value", values[0]],
+        ["Initial value (y-coordinate of the y-intercept of the graph)", values[0]],
         [`${f}(1)`, values[1]],
-        [`Meaning of ${num(values[kind])}`, names[kind], names],
+        ["Meaning of the initial value", names[0], names],
       ],
       "The initial value is the output for t = 0. Calculate the output for t = 1 too. Then compare the number with your results.",
     );
   },
-  (i) => {
-    const grow = i % 2 === 0;
-    const [a, k] = at(graphRules, i);
-    const f = (x: number) => a * 2 ** (grow ? x : -x) + k;
-    const side = grow ? 1 : -1;
-    return q(
-      "Use the graph of this exponential function. Find its y-intercept. Then read one more point.",
-      [
-        ["y-coordinate of the y-intercept", a + k],
-        [`y-coordinate at x = ${num(side)}`, f(side)],
-      ],
-      "The y-intercept is the point of the curve where x = 0. Follow the grid line to the vertical scale.",
-      {
-        kind: "curve",
-        points: grow ? samples(-4, 1.1, 51, f) : samples(-1.1, 4, 51, f),
-        description: `An exponential curve through ${point([-side, f(-side)])}, ${point([-2 * side, f(-2 * side)])} and ${point([1.1 * side, round(f(1.1 * side))])}. It approaches y = ${num(k)} on the ${grow ? "left" : "right"}.`,
-      },
-    );
-  },
+  (i) => twoIntercepts(2 * i + 1),
 );
 
 const skills: [string, (seed: number) => Question][] = [

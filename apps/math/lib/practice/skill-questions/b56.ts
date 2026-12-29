@@ -1,4 +1,4 @@
-import { q, round, samples, yes, type Chart, type Field } from "../im3-questions";
+import { q, round, samples, type Chart, type Field } from "../im3-questions";
 import type { SkillQuestions } from "./types";
 
 type Question = ReturnType<typeof q>;
@@ -183,47 +183,6 @@ const zerosAndBehavior = rotate(
     );
   },
   (i, d) => {
-    const k = at([2, 1, 3], i);
-    const [r, s] = i % 2 ? Array(2).fill(d.nonzero(-7, 7)) : d.different(2, -7, 7);
-    const a = d.pick([1, -1, 2, -2, 3, -3]);
-    const cs = times([...Array(k).fill(0), a], times([-r, 1], [-s, 1]));
-    const all = [...Array(k).fill(0), r, s];
-    const different = [...new Set(all)].sort(up);
-    const names =
-      different.length === 3 ? ["Smallest", "Middle", "Largest"] : ["Smaller", "Larger"];
-    const count = (z: number) => all.filter((v) => v === z).length;
-    return q(
-      `Factor f(x) = ${standard(cs)} completely. Find the ${different.length === 3 ? "three" : "two"} different zeros. Then give the multiplicity of ${different.length === 3 ? "the zero x = 0" : "each zero"} and describe the graph at x = 0.`,
-      [
-        ...different.map((z, n): Field => [`${names[n]} zero`, z]),
-        ...different
-          .filter((z) => z === 0 || different.length === 2)
-          .map((z): Field => [`Multiplicity of the zero x = ${num(z)}`, count(z)]),
-        graphAt("Graph at x = 0", count(0)),
-      ],
-      "Take out the greatest common factor first. Then factor the trinomial or the binomial that stays. Count equal factors together.",
-    );
-  },
-  (i, d) => {
-    const p = d.int(1, 9);
-    const m = at([1, 2, 3, 4], i);
-    const s = d.pick([1, -1]);
-    const [low, high] = s > 0 ? [1, m + 1] : [m + 1, 1];
-    const parts = [`(x² − ${p * p})`, factor([s * p, m])];
-    const a = d.pick([2, -2, 3, -3, 4, -4, 5, -5]);
-    return q(
-      `Let f(x) = ${num(a)}${(d.int(0, 1) ? parts : parts.reverse()).join("")}. Find the multiplicity of each real zero. Then describe the graph at each zero.`,
-      [
-        ["Smallest zero", -p],
-        ["Multiplicity of the smallest zero", low],
-        graphAt("Graph at the smallest zero", low),
-        ["Multiplicity of the largest zero", high],
-        graphAt("Graph at the largest zero", high),
-      ],
-      "Factor the difference of squares. Then put equal factors together and add their exponents.",
-    );
-  },
-  (i, d) => {
     const m = [at([3, 1, 2], i), d.int(1, 3), d.int(1, 3)];
     const r = d.shuffle(d.different(3, -8, 8));
     const story = [
@@ -241,6 +200,28 @@ const zerosAndBehavior = rotate(
     );
   },
 );
+
+const factorFirst = rotate(931, (i, d) => {
+  const k = at([2, 1, 3], i);
+  const [r, s] = i % 2 ? Array(2).fill(d.nonzero(-7, 7)) : d.different(2, -7, 7);
+  const a = d.pick([1, -1, 2, -2, 3, -3]);
+  const cs = times([...Array(k).fill(0), a], times([-r, 1], [-s, 1]));
+  const all = [...Array(k).fill(0), r, s];
+  const different = [...new Set(all)].sort(up);
+  const names = different.length === 3 ? ["Smallest", "Middle", "Largest"] : ["Smaller", "Larger"];
+  const count = (z: number) => all.filter((v) => v === z).length;
+  return q(
+    `Factor f(x) = ${standard(cs)} completely. Find the ${different.length === 3 ? "three" : "two"} different zeros. Then give the multiplicity of ${different.length === 3 ? "the zero x = 0" : "each zero"} and describe the graph at x = 0.`,
+    [
+      ...different.map((z, n): Field => [`${names[n]} zero`, z]),
+      ...different
+        .filter((z) => z === 0 || different.length === 2)
+        .map((z): Field => [`Multiplicity of the zero x = ${num(z)}`, count(z)]),
+      graphAt("Graph at x = 0", count(0)),
+    ],
+    "Take out the greatest common factor first. Then factor the trinomial or the binomial that stays. Count equal factors together.",
+  );
+});
 
 // ---------- 932: end behavior from graphs ----------
 
@@ -370,14 +351,6 @@ const linear = (m: number, b: number) =>
 
 const endsFromEquations = rotate(
   933,
-  (i, d) => {
-    const { c, n, order } = hiddenLead(d, at(ENDS, i));
-    return q(
-      `Let k(x) = ${poly(order)}. Find the leading term. Then determine the end behavior of the graph.`,
-      leadFields(c, n),
-      "Find the term with the greatest exponent. It is not always the first term. Use the sign of its coefficient and its exponent.",
-    );
-  },
   (i, d) => {
     const [a, m, b, n] = seek(
       () => [
@@ -559,77 +532,11 @@ const sketches = rotate(
       "Use the limit as x → ∞ to choose the sign. Write one factor for each zero. Then put each input in the rule.",
     );
   },
-  (i, d) => {
-    const pattern = at(ENDS, i + 2);
-    const opposite = pattern[0] !== pattern[1];
-    const leads = ENDS.map((e) =>
-      term(
-        seek(
-          (): Term => [d.nonzero(-9, 9), d.int(6, 9)],
-          ([a, n]) => sameEnds(ends(a, n), e),
-        ),
-      ),
-    );
-    const mixed = d.shuffle(leads);
-    const counts = d.different(2, 1, 5).sort(up);
-    return q(
-      `Sketch a polynomial f with these ends. ${limitsText(pattern)} One of these terms can be the leading term: ${mixed.join(", ")}. Try sketches with different numbers of turning points. Then answer.`,
-      [
-        ["Leading term that f can have", leads[ENDS.indexOf(pattern)], mixed],
-        ...counts.map((n) =>
-          yes(
-            `Can f have exactly ${n} turning point${n > 1 ? "s" : ""}?`,
-            opposite === (n % 2 === 0),
-          ),
-        ),
-        ["Least possible number of x-intercepts", opposite ? 1 : 0],
-      ],
-      "Draw the two ends first. Then connect them with a smooth curve. Each turning point changes the direction of the curve.",
-    );
-  },
-  (i, d) => {
-    const pattern = at(ENDS, i + 3);
-    const l = pattern[0];
-    const count = l === pattern[1] ? d.pick([1, 3]) : d.pick([2, 4]);
-    const xs = d.different(count, -9, 9).sort(up);
-    // Heights go down after a high point and up after a low point.
-    const heights = seek(
-      () => xs.map(() => d.nonzero(-8, 8)),
-      (h) =>
-        h.every((y, k) => k === 0 || Math.sign(y - h[k - 1]) === (k % 2 ? l : -l)) &&
-        (count > 1 || i % 3 === 0 || h[0] * l < 0),
-    );
-    const signs = [l, ...heights.map(Math.sign), pattern[1]];
-    const crossings = signs.slice(1).map((s, k) => Number(s !== signs[k]));
-    const total = crossings.reduce((a, b) => a + b, 0);
-    const list = xs.map((x, k) => `(${num(x)}, ${num(heights[k])})`);
-    return q(
-      `Sketch a polynomial f. ${limitsText(pattern)} Its only turning point${count > 1 ? "s are" : " is"} ${list.join(", ").replace(/, (\([^(]*)$/, " and $1")}. Use your sketch to count the x-intercepts.`,
-      [
-        ["Total number of x-intercepts", total],
-        [`Number of x-intercepts to the left of x = ${num(xs[0])}`, crossings[0]],
-        [`Number of x-intercepts to the right of x = ${num(xs[count - 1])}`, crossings[count]],
-        [
-          `Type of the turning point at x = ${num(xs[0])}`,
-          l < 0 ? "Relative maximum" : "Relative minimum",
-          ["Relative maximum", "Relative minimum", "Neither"],
-        ],
-      ],
-      "Plot the turning points. Draw each end in the direction of its limit. The curve crosses the axis when it goes from one side to the other.",
-    );
-  },
 );
 
 // ---------- 936: limit notation ----------
 
 const NAMES = ["f", "g", "h", "k"];
-const STATEMENTS = [
-  "lim x→−∞ p(x) = −∞",
-  "lim x→−∞ p(x) = ∞",
-  "lim x→∞ p(x) = −∞",
-  "lim x→∞ p(x) = ∞",
-];
-
 const limitNotation = rotate(
   936,
   (i, d) => {
@@ -658,46 +565,6 @@ const limitNotation = rotate(
         NAMES,
       ]),
       "Find the leading term of each function. Write its two limits. Then compare the pairs.",
-    );
-  },
-  (i, d) => {
-    const [a, s, t, u] = seek(
-      () => [d.nonzero(-7, 7), d.int(1, 4), d.int(1, 3), d.pick([1, 1, -1])],
-      ([a, s, t, u]) => Math.abs(a) > 1 && sameEnds(ends(a * u ** t, s + t), at(ENDS, i + 2)),
-    );
-    const [p, r] = [d.nonzero(-9, 9), d.int(1, 9)];
-    const lead = a * u ** t;
-    const [l, e] = ends(lead, s + t);
-    return q(
-      `Let p(x) = ${num(a)}${factor([p, s])}(${linear(u, r)})${sup(t)}. Give the degree and the leading coefficient of p. Then write the two limits of p(x).`,
-      [
-        ["Degree", s + t],
-        ["Leading coefficient", lead],
-        limit(LEFT, side(l), num(p)),
-        limit(RIGHT, side(e), num(p)),
-      ],
-      "Multiply the x-terms of the factors. Include each power and each sign. Then use the leading term for the limits.",
-    );
-  },
-  (i, d) => {
-    const pattern = at(ENDS, i + 3);
-    const [a, n] = seek(
-      () => [d.nonzero(-6, 6), d.int(2, 4)],
-      ([a, n]) => sameEnds(ends(a, n), pattern),
-    );
-    const cs: number[] = Array(n + 1).fill(0);
-    cs[n] = a;
-    cs[n - 1] = d.nonzero(-12, 12);
-    cs[0] += d.nonzero(-30, 30);
-    const row = (x: number) => `p(${commas(x)}) = ${commas(value(cs, x))}`;
-    return q(
-      `A calculator table for a polynomial p gives ${[-1000, -100, -10].map(row).join(", ")}. It also gives ${[10, 100, 1000].map(row).join(", ")}. The signs do not change for inputs that are farther from 0 than 1,000. Choose the correct limit statement for each end. Also decide if the degree of p is odd or even.`,
-      [
-        ["Statement for the left end", STATEMENTS[pattern[0] < 0 ? 0 : 1], STATEMENTS],
-        ["Statement for the right end", STATEMENTS[pattern[1] < 0 ? 2 : 3], STATEMENTS],
-        ["Degree of p", pattern[0] === pattern[1] ? "Even" : "Odd", ["Odd", "Even"]],
-      ],
-      "The arrow under the limit shows the input direction. The symbol after the equals sign shows what the outputs do.",
     );
   },
 );
@@ -747,86 +614,39 @@ const rational = (d: Dice, kind: Case) => {
 };
 const lineOf = (kind: Case) => (kind === "slant" ? SLANT : kind === "more" ? NO_LINE : HORIZONTAL);
 const KINDS: Case[] = ["equal", "slant", "more", "less", "slant", "equal", "more", "slant"];
-const OTHER_KINDS: Case[][] = [
-  ["slant", "more"],
-  ["less", "slant"],
-  ["more", "slant"],
-  ["more", "more"],
-  ["slant", "slant"],
-];
+const rationalEnds = rotate(937, (i, d) => {
+  const kind = at(KINDS, i);
+  const { rule, limits, extra } = rational(d, kind);
+  return q(
+    `Compare the degrees in q(x) = ${rule}. Decide which line the graph approaches at its ends. Then give the two limits of q(x).`,
+    [
+      ["Line at the ends of the graph", lineOf(kind), LINES],
+      limit(LEFT, limits[0], ...extra),
+      limit(RIGHT, limits[1], ...extra),
+    ],
+    "Find the term with the greatest power in the numerator and in the denominator. Compare the two exponents. Then compare the two coefficients.",
+  );
+});
 
-const rationalEnds = rotate(
-  937,
-  (i, d) => {
-    const kind = at(KINDS, i);
-    const { rule, limits, extra } = rational(d, kind);
-    return q(
-      `Compare the degrees in q(x) = ${rule}. Decide which line the graph approaches at its ends. Then give the two limits of q(x).`,
-      [
-        ["Line at the ends of the graph", lineOf(kind), LINES],
-        limit(LEFT, limits[0], ...extra),
-        limit(RIGHT, limits[1], ...extra),
-      ],
-      "Find the term with the greatest power in the numerator and in the denominator. Compare the two exponents. Then compare the two coefficients.",
-    );
-  },
-  (i, d) => {
-    const kinds: Case[] = [...at(OTHER_KINDS, i)];
-    kinds.splice(i % 3, 0, "equal");
-    const rules = kinds.map((kind) => rational(d, kind));
-    const same = rules[kinds.indexOf("equal")];
-    return q(
-      `Compare A(x) = ${rules[0].rule}, B(x) = ${rules[1].rule} and C(x) = ${rules[2].rule}. Classify the end behavior of each function. One of the functions approaches a number that is not 0 at both ends. Give this number. ${FRACTION_NOTE}`,
-      [
-        ...kinds.map((kind, k): Field => [`Function ${"ABC"[k]}`, lineOf(kind), LINES]),
-        ["Limit that is not 0", same.a / same.b],
-      ],
-      "Write the degree of the numerator and the degree of the denominator for each function. Equal degrees give the quotient of the leading coefficients.",
-    );
-  },
-  (i, d) => {
-    const m = (i % 2 ? -1 : 1) * d.int(1, 5);
-    const b = d.nonzero(-7, 7);
-    const linearBottom = i % 3 !== 0;
-    const bottom = linearBottom ? [d.nonzero(-6, 6), 1] : [d.int(1, 6), 0, 1];
-    const top = times([b, m], bottom);
-    top[0] += d.nonzero(-9, 9);
-    if (!linearBottom) top[1] += d.nonzero(-5, 5);
-    return q(
-      `The function r(x) = (${standard(top)})/(${standard(bottom)}) has a slant asymptote y = mx + b. Divide to find the asymptote. Then give the two limits of r(x).`,
-      [
-        ["Slope m", m],
-        ["y-intercept b", b],
-        limit(LEFT, side(-m), num(m)),
-        limit(RIGHT, side(m), num(m)),
-      ],
-      "Use polynomial long division. The quotient without the remainder is the slant asymptote. Use its slope for the limits.",
-    );
-  },
-  (i, d) => {
-    const n = d.int(1, 4);
-    const b = d.int(2, 6);
-    const [y, s] = seek(
-      () => d.different(2, -6, 6),
-      (v) => v.every((k) => k !== 0),
-    );
-    const bottom = poly([
-      [b, n],
-      [d.int(1, 9), 0],
-    ]);
-    const plus = d.int(1, 9);
-    return q(
-      `Let f(x) = (axⁿ + ${plus})/(${bottom}). First, choose a and n so that the graph has the horizontal asymptote y = ${num(y)}. Second, choose new values of a and n so that the graph has a slant asymptote with slope ${num(s)}.`,
-      [
-        [`n for the asymptote y = ${num(y)}`, n],
-        [`a for the asymptote y = ${num(y)}`, y * b],
-        [`n for the slant asymptote with slope ${num(s)}`, n + 1],
-        [`a for the slant asymptote with slope ${num(s)}`, s * b],
-      ],
-      "Decide which degree the numerator needs in each case. Then the quotient of the leading coefficients gives the height or the slope.",
-    );
-  },
-);
+const slantAsymptotes = rotate(937, (i, d) => {
+  const m = (i % 2 ? -1 : 1) * d.int(1, 5);
+  const b = d.nonzero(-7, 7);
+  const linearBottom = i % 3 !== 0;
+  const bottom = linearBottom ? [d.nonzero(-6, 6), 1] : [d.int(1, 6), 0, 1];
+  const top = times([b, m], bottom);
+  top[0] += d.nonzero(-9, 9);
+  if (!linearBottom) top[1] += d.nonzero(-5, 5);
+  return q(
+    `The function r(x) = (${standard(top)})/(${standard(bottom)}) has a slant asymptote y = mx + b. Divide to find the asymptote. Then give the two limits of r(x).`,
+    [
+      ["Slope m", m],
+      ["y-intercept b", b],
+      limit(LEFT, side(-m), num(m)),
+      limit(RIGHT, side(m), num(m)),
+    ],
+    "Use polynomial long division. The quotient without the remainder is the slant asymptote. Use its slope for the limits.",
+  );
+});
 
 // ---------- 938: one-sided limits ----------
 
@@ -837,12 +657,14 @@ const sidesAt = (c: number, a: number, top: Zero[], bottom: Zero[]) => {
   const right = Math.sign(productValue(a, rest(top), c) * productValue(1, rest(bottom), c));
   return [right * (-1) ** (order(top) + order(bottom)), right];
 };
-const fromLeft = (c: number) => `Limit as x → ${num(c)}⁻ (from the left)`;
 const fromRight = (c: number) => `Limit as x → ${num(c)}⁺ (from the right)`;
 const LEFT_SIDE = "Limit from the left of the asymptote";
 const RIGHT_SIDE = "Limit from the right of the asymptote";
 const SIDE_HINT =
   "Factor and cancel first. The denominator factor that stays gives the asymptote. Find the sign of each factor for an input a little smaller, and then a little larger.";
+
+/** The product (x − r)(x − s) has three terms. */
+const trinomial = (r: number, s: number) => r * s !== 0 && r + s !== 0;
 
 const oneSidedLimits = rotate(
   938,
@@ -874,8 +696,8 @@ const oneSidedLimits = rotate(
   (i, d) => {
     const goal = i % 2 ? -1 : 1;
     const [z, h, c, a] = seek(
-      () => [...d.different(3, -7, 7), d.pick([1, 1, 2, -1])],
-      ([z, , c, a]) => a * (c - z) * goal > 0,
+      () => [...d.different(3, -8, 8), 1],
+      ([z, h, c, a]) => a * (c - z) * goal > 0 && trinomial(z, h) && trinomial(h, c),
     );
     const top = times([a], times([-z, 1], [-h, 1]));
     const bottom = times([-h, 1], [-c, 1]);
@@ -915,7 +737,10 @@ const oneSidedLimits = rotate(
     const [z, c, e, a] = seek(
       () => [...d.different(3, -7, 7), d.pick([1, 2, 3, -1, -2, -3])],
       ([z, c, e, a]) =>
-        c < e && a * (c - z) * (c - e) * goals[0] > 0 && a * (e - z) * (e - c) * goals[1] > 0,
+        c < e &&
+        trinomial(c, e) &&
+        a * (c - z) * (c - e) * goals[0] > 0 &&
+        a * (e - z) * (e - c) * goals[1] > 0,
     );
     const top: Zero[] = [[z, 1]];
     const bottom: Zero[] = [
@@ -934,25 +759,6 @@ const oneSidedLimits = rotate(
         limit("From the right of the larger asymptote", side(second[1])),
       ],
       "Write each denominator factor. Work at one asymptote at a time. Use one test input on each side, and stay between the asymptotes and the zero.",
-    );
-  },
-  (i, d) => {
-    const goal = i % 2 ? -1 : 1;
-    const [m, p, c] = seek(
-      () => [d.nonzero(-4, 4), ...d.different(2, -9, 9)],
-      ([m, p, c]) => m * (c - p) * goal > 0,
-    );
-    const f = (x: number) => round((m * (x - p)) / (x - c), 6);
-    const [x1, x2] = [round(c - 0.1, 1), round(c + 0.1, 1)];
-    return q(
-      `Let f(x) = ${Math.abs(m) === 1 || p === 0 ? `(${standard([-m * p, m])})` : product(m, [[p, 1]])}/${c === 0 ? "x" : factor([c, 1])}. Test one input on each side of the vertical asymptote x = ${num(c)}. Then find the two one-sided limits.`,
-      [
-        [`f(${num(x1)})`, f(x1)],
-        [`f(${num(x2)})`, f(x2)],
-        limit(fromLeft(c), side(-goal), num(m)),
-        limit(fromRight(c), side(goal), num(m)),
-      ],
-      "Calculate the numerator and the denominator for each test input. A denominator close to 0 gives a large quotient. Use the sign of the quotient.",
     );
   },
 );
@@ -1060,151 +866,92 @@ const constructions = rotate(
 
 // ---------- 940: equivalent representations ----------
 
-const representations = rotate(
-  940,
-  (i, d) => {
-    const a = d.pick([1, 1, 2, 3, -1, -2]);
-    if (i % 2) {
-      const r = d.different(4, -7, 7);
-      const [z, v] = [r.slice(0, 2).sort(up), r.slice(2).sort(up)];
-      const top = times([a], times([-z[0], 1], [-z[1], 1]));
-      return q(
-        `Rewrite f(x) = (${standard(top)})/(${standard(times([-v[0], 1], [-v[1], 1]))}) in factored form. Use this form to find the features of the graph.`,
-        [
-          ["Smaller zero", z[0]],
-          ["Larger zero", z[1]],
-          ["Smaller vertical asymptote x =", v[0]],
-          ["Larger vertical asymptote x =", v[1]],
-          ["Horizontal asymptote y =", a],
-        ],
-        "Factor the numerator and the denominator. Look for a common factor. Use the expanded form for the horizontal asymptote.",
-      );
-    }
-    const [h, z, v] = d.different(3, -7, 7);
-    const top = times([a], times([-z, 1], [-h, 1]));
+const representations = rotate(940, (i, d) => {
+  const a = d.pick([2, 3, 4, 5, -2, -3]);
+  if (i % 2) {
+    const r = seek(
+      () => d.different(4, -7, 7),
+      ([p, s, t, u]) => trinomial(p, s) && trinomial(t, u),
+    );
+    const [z, v] = [r.slice(0, 2).sort(up), r.slice(2).sort(up)];
+    const top = times([a], times([-z[0], 1], [-z[1], 1]));
     return q(
-      `Rewrite f(x) = (${standard(top)})/(${standard(times([-h, 1], [-v, 1]))}) in factored form. Use this form to find the features of the graph. ${FRACTION_NOTE}`,
+      `Rewrite f(x) = (${standard(top)})/(${standard(times([-v[0], 1], [-v[1], 1]))}) in factored form. Use this form to find the features of the graph.`,
       [
-        ["Zero", z],
-        ["Hole at x =", h],
-        ["Height of the hole", (a * (h - z)) / (h - v)],
-        ["Vertical asymptote x =", v],
+        ["Smaller zero", z[0]],
+        ["Larger zero", z[1]],
+        ["Smaller vertical asymptote x =", v[0]],
+        ["Larger vertical asymptote x =", v[1]],
         ["Horizontal asymptote y =", a],
       ],
-      "Factor the numerator and the denominator. A common factor gives a hole. Use the simplified form for the height of the hole.",
+      "Take out the common number first. Factor the numerator and the denominator. Use the expanded form for the horizontal asymptote.",
     );
-  },
-  (i, d) => {
-    const [m, k, r] = [d.nonzero(-5, 5), d.nonzero(-9, 9), d.nonzero(-12, 12)];
-    const [c, e] = [d.nonzero(-7, 7), i % 3 === 2 ? 2 : 1];
-    const bottom = [e === 2 ? 2 * c + 1 : c, e];
-    const top = times([k, m], bottom);
-    top[0] += r;
+  }
+  const [h, z, v] = seek(
+    () => d.different(3, -7, 7),
+    ([h, z, v]) => trinomial(h, z) && trinomial(h, v),
+  );
+  const top = times([a], times([-z, 1], [-h, 1]));
+  return q(
+    `Rewrite f(x) = (${standard(top)})/(${standard(times([-h, 1], [-v, 1]))}) in factored form. Use this form to find the features of the graph.`,
+    [
+      ["Zero", z],
+      ["Hole at x =", h],
+      ["Vertical asymptote x =", v],
+      ["Horizontal asymptote y =", a],
+    ],
+    "Take out the common number first. Factor the numerator and the denominator. A common factor gives a hole.",
+  );
+});
+
+const quotientForm = rotate(940, (i, d) => {
+  const [m, k, r] = [d.nonzero(-5, 5), d.nonzero(-9, 9), d.nonzero(-12, 12)];
+  const [c, e] = [d.nonzero(-7, 7), i % 3 === 2 ? 2 : 1];
+  const bottom = [e === 2 ? 2 * c + 1 : c, e];
+  const top = times([k, m], bottom);
+  top[0] += r;
+  return q(
+    `Use long division to rewrite r(x) = (${standard(top)})/(${standard(bottom)}) as mx + k + R/(${standard(bottom)}). Then find the vertical asymptote. ${FRACTION_NOTE}`,
+    [
+      ["m", m],
+      ["k", k],
+      ["R", r],
+      ["Vertical asymptote x =", -bottom[0] / e],
+    ],
+    "Divide the first terms. Multiply, subtract and repeat. The last remainder is R. The new form shows the slant asymptote.",
+  );
+});
+
+const oneFraction = rotate(940, (i, d) => {
+  if (i % 2) {
+    const [m, r, c] = [d.nonzero(-6, 6), d.nonzero(-12, 12), d.nonzero(-8, 8)];
     return q(
-      `Use long division to rewrite r(x) = (${standard(top)})/(${standard(bottom)}) as mx + k + R/(${standard(bottom)}). Then find the vertical asymptote. ${FRACTION_NOTE}`,
+      `Rewrite h(x) = ${num(m)} ${r > 0 ? "+" : "−"} ${Math.abs(r)}/${factor([c, 1])} as one fraction (Ax + B)/${factor([c, 1])}. Then find the zero. ${FRACTION_NOTE}`,
       [
-        ["m", m],
-        ["k", k],
-        ["R", r],
-        ["Vertical asymptote x =", -bottom[0] / e],
+        ["A", m],
+        ["B", r - m * c],
+        ["Zero", c - r / m],
       ],
-      "Divide the first terms. Multiply, subtract and repeat. The last remainder is R. The new form shows the slant asymptote.",
+      "Write the number in front as a fraction with the same denominator. Then add the numerators. The zero makes the new numerator 0.",
     );
-  },
-  (i, d) => {
-    const [p, r, s, t] = seek(
-      () => d.different(4, -8, 8),
-      ([p, r, s, t]) => p + r !== 0 && s + t !== 0 && s * t !== 0,
-    );
-    const a = d.pick([2, 3, 4, -2, -3, 5]);
-    const zeros = (...list: number[]) => list.map((x): Zero => [x, 1]);
-    const top = times([a], times([-p, 1], [-r, 1]));
-    const bottom = times([-s, 1], [-t, 1]);
-    return q(
-      `Expand g(x) = ${over(product(a, zeros(p, r)), product(1, zeros(s, t)), false)} to the form (Ax² + Bx + C)/(x² + Dx + E). Find the coefficients.`,
-      [
-        ["A", top[2]],
-        ["B", top[1]],
-        ["C", top[0]],
-        ["D", bottom[1]],
-        ["E", bottom[0]],
-      ],
-      "Multiply the two factors of the numerator. Then multiply each term by the number in front. Expand the denominator in the same way.",
-    );
-  },
-  (i, d) => {
-    const [a, z, v] = seek(
-      () => [d.nonzero(-3, 3), d.int(-7, 7), d.nonzero(-3, 3)],
-      ([a, z, v]) => {
-        const size = Math.abs(a * (v - z));
-        return z !== 0 && Math.abs(z - v) <= 4 && size >= 2 && size <= 4;
-      },
-    );
-    const f = (x: number) => a + (a * (v - z)) / (x - v);
-    // Each branch starts and stops where it leaves the window.
-    const gap = Math.abs(a * (v - z)) / 4.4;
-    const left = samples(v - 4 - gap, v - gap, 40, f);
-    const right = samples(v + gap, v + 4 + gap, 40, f);
-    const near = (list: number[]) =>
-      list
-        .map((k) => [v + k, round(f(v + k), 2)])
-        .filter(([, y]) => y !== 0)
-        .map(([x, y]) => `(${num(x)}, ${num(y)})`)
-        .join(", ");
-    return q(
-      "The solid graph is a rational function f. It has two branches and no holes. The dashed line is its horizontal asymptote. Read the horizontal asymptote, the vertical asymptote between the branches and the zero. All three are whole numbers. Then write f(x) = (Ax + B)/(x + C).",
-      [
-        ["Zero", z],
-        ["Vertical asymptote x =", v],
-        ["A", a],
-        ["B", -a * z],
-        ["C", -v],
-      ],
-      "The zero gives a factor in the numerator. The vertical asymptote gives the denominator. The horizontal asymptote gives the leading coefficient of the numerator. Then expand.",
-      {
-        kind: "curve",
-        points: [...left, ...right],
-        split: 41,
-        comparison: [
-          [left[0][0], a],
-          [right[40][0], a],
-        ],
-        description: `Two branches of a rational function and a dashed horizontal line. The left branch goes through ${near([-4, -2, -1])}. The right branch goes through ${near([1, 2, 4])}. Each branch gets close to the dashed line far from the center.`,
-      },
-    );
-  },
-  (i, d) => {
-    if (i % 2) {
-      const [m, r, c] = [d.nonzero(-6, 6), d.nonzero(-12, 12), d.nonzero(-8, 8)];
-      return q(
-        `Rewrite h(x) = ${num(m)} ${r > 0 ? "+" : "−"} ${Math.abs(r)}/${factor([c, 1])} as one fraction (Ax + B)/${factor([c, 1])}. Then find the horizontal asymptote and the zero. ${FRACTION_NOTE}`,
-        [
-          ["A", m],
-          ["B", r - m * c],
-          ["Horizontal asymptote y =", m],
-          ["Zero", c - r / m],
-        ],
-        "Write the number in front as a fraction with the same denominator. Then add the numerators. The zero makes the new numerator 0.",
-      );
-    }
-    const [p, r] = d.different(2, -7, 7);
-    const [a, b] = seek(
-      () => [d.nonzero(-6, 6), d.nonzero(-6, 6)],
-      ([a, b]) => a + b !== 0 && b !== -1 && b !== 1,
-    );
-    return q(
-      `Rewrite h(x) = ${num(a)}/${factor([p, 1])} ${b > 0 ? "+" : "−"} ${Math.abs(b)}/${factor([r, 1])} as one fraction (Ax + B)/(x² + Cx + D). Then find the zero. ${FRACTION_NOTE}`,
-      [
-        ["A", a + b],
-        ["B", -a * r - b * p],
-        ["C", -p - r],
-        ["D", p * r],
-        ["Zero", (a * r + b * p) / (a + b)],
-      ],
-      "Multiply each numerator by the other denominator. Add the numerators. Then expand the common denominator.",
-    );
-  },
-);
+  }
+  const [p, r] = d.different(2, -7, 7);
+  const [a, b] = seek(
+    () => [d.nonzero(-6, 6), d.nonzero(-6, 6)],
+    ([a, b]) => a + b !== 0 && b !== -1 && b !== 1,
+  );
+  return q(
+    `Rewrite h(x) = ${num(a)}/${factor([p, 1])} ${b > 0 ? "+" : "−"} ${Math.abs(b)}/${factor([r, 1])} as one fraction (Ax + B)/(x² + Cx + D). Then find the zero. ${FRACTION_NOTE}`,
+    [
+      ["A", a + b],
+      ["B", -a * r - b * p],
+      ["C", -p - r],
+      ["D", p * r],
+      ["Zero", (a * r + b * p) / (a + b)],
+    ],
+    "Multiply each numerator by the other denominator. Add the numerators. Then expand the common denominator.",
+  );
+});
 
 // ---------- 943: successive differences ----------
 
@@ -1247,25 +994,6 @@ const modelChoice = rotate(
         [`Output at the input ${start + 6}`, value(cs, start + 6)],
       ],
       "Subtract each output from the next output. If the differences are not equal, subtract again. Count the steps.",
-    );
-  },
-  (i, d) => {
-    const h = at([2, 3, 2, 5, 4], i);
-    const line = i % 4 === 3;
-    const cs = seek(
-      () => [d.int(1, 20), d.nonzero(-4, 6), line ? 0 : d.nonzero(-2, 4)],
-      (cs) => [0, 1, 2, 3, 4].every((k) => value(cs, k * h) > 0),
-    );
-    const xs = [0, 1, 2, 3, 4].map((k) => k * h);
-    const ys = xs.map((x) => value(cs, x));
-    return q(
-      `The pairs give the time t in seconds and the position of a cart in meters: ${rows(xs, ys)}. Use successive differences to choose the polynomial of least degree that fits. Write it as p(t) = at² + bt + c. Enter 0 for a if the model is linear.`,
-      [
-        ["a", cs[2]],
-        ["b", cs[1]],
-        ["c", cs[0]],
-      ],
-      `The time step is ${h} s, not 1 s. Compare the first differences and then the second differences.`,
     );
   },
   (i, d) => {
@@ -1418,31 +1146,6 @@ const rationalModels = rotate(
       "The fixed cost and the cost of all n items count. Only some of the items are sold. Divide the total cost by the number that is sold.",
     );
   },
-  (i, d) => {
-    const [played, left] = [d.int(8, 30), d.int(5, 20)];
-    const won = d.int(3, played - 3);
-    const next = d.int(2, left);
-    const [who, act, result] = at(
-      [
-        ["The team", "plays", "wins"],
-        ["The goalkeeper", "faces", "saves"],
-        ["The archer", "shoots", "hits"],
-      ],
-      i,
-    );
-    const thing = at(["games", "shots", "arrows"], i);
-    return q(
-      `${who} ${act} ${played} ${thing} and ${result} ${won} of them. There are ${left} more ${thing}. Assume that ${who.toLowerCase()} ${result} each of the next x ${thing}. Write the success rate after these x ${thing} as W(x) = (A + x)/(B + x). ${FRACTION_NOTE}`,
-      [
-        ["A", won],
-        ["B", played],
-        ["Largest x in the domain", left],
-        ["W(0)", won / played],
-        [`W(${next})`, (won + next) / (played + next)],
-      ],
-      `Write the number of successes after x more ${thing}. Write the total number of ${thing}. Then divide.`,
-    );
-  },
 );
 
 // ---------- 945: regression models ----------
@@ -1558,28 +1261,6 @@ const regressions = rotate(
       "Enter the data in two lists. Run cubic regression. Keep the sign of each coefficient.",
     );
   },
-  (i, d) => {
-    const n = i % 2 ? 2 : 1;
-    const goal = at([IMPOSSIBLE, POSSIBLE, INSIDE, INSIDE, IMPOSSIBLE, POSSIBLE], i);
-    const step = d.pick([2, 4]);
-    const { xs, ys, cs } = seek(
-      () => percentData(d, n, goal, () => [0, 1, 2, 3, 4, 5].map((k) => k * step)),
-      ({ ys }) => {
-        const first = differences(ys);
-        const flat = [first, differences(first)].map((list) => spread(list) <= 3);
-        return n === 1 ? flat[0] : !flat[0] && flat[1] && spread(first) > 6;
-      },
-    );
-    return q(
-      `The pairs give the day and ${at(PERCENTS, i + 3)}: ${rows(xs, ys)}. Call a list of differences nearly constant if its values differ by 3 or less. Choose a linear model if the first differences are nearly constant. Choose a quadratic model if only the second differences are nearly constant. Fit your model with a calculator. ${PLACES3}`,
-      [
-        ["Model to fit", MODELS[n - 1], [...MODELS.slice(0, 2), "Neither"]],
-        [`Coefficient of the highest power of x, to 3 decimal places`, round(cs[n], 3)],
-        ["Constant term, to 3 decimal places", round(cs[0], 3)],
-      ],
-      "Subtract each percentage from the next percentage. Compare these differences first. Then run the correct regression.",
-    );
-  },
 );
 
 // ---------- a given model answers questions about its data ----------
@@ -1642,26 +1323,6 @@ const modelAnswers = rotate(
         ["Judgment of the prediction", judge(x, y, xs), JUDGMENTS],
       ],
       "Change each calendar year to years after 2015. Then put the input in the model. Compare the new input with the data range.",
-    );
-  },
-  (i, d) => {
-    const step = d.pick([2, 3, 5]);
-    const { xs, cs, x, y, goal, when } = seek(
-      () => {
-        const data = givenModel(d, 1, at(GOALS, i + 1), () => [0, 1, 2, 3, 4].map((n) => n * step));
-        const goal = d.int(2, 19) * 5;
-        return { ...data, goal, when: (goal - data.cs[0]) / data.cs[1] };
-      },
-      ({ xs, when }) => when > 0.5 && when < xs[4] * 2 && clear(when, 1),
-    );
-    return q(
-      `The line y = ${standard(cs)} is a model of ${at(PERCENTS, i)} at day x. The data were measured from day 0 to day ${xs[4]}. ${KEEP} Find when the model gives ${goal}%. Then predict the percentage at day ${x} and judge the prediction.`,
-      [
-        [`Value of x that gives ${goal}%, to 1 decimal place`, round(when, 1)],
-        [`Prediction for day ${x}, to 2 decimal places`, round(y)],
-        ["Judgment of the prediction", judge(x, y, xs), JUDGMENTS],
-      ],
-      "For the first answer, put the percentage in the place of y and solve for x. For the second answer, put the day in the place of x.",
     );
   },
 );
@@ -2024,36 +1685,14 @@ const equalIntervals = rotate(
     const xs = [0, 1, 2].map((k) => x0 + step * k);
     const list = (h: (k: number) => number) => [0, 1, 2].map((k) => num(h(k))).join(", ");
     return q(
-      `At x = ${xs.join(", ")}, a linear function f has the outputs ${list(f)}. At the same inputs, an exponential function g has the outputs ${list(g)}. Compare the change on each interval of length ${step}. Then find the change of f and the factor of g for each interval of length 1.`,
+      `At x = ${xs.join(", ")}, a linear function f has the outputs ${list(f)}. At the same inputs, an exponential function g has the outputs ${list(g)}. Compare the change on each interval of length ${step}. The patterns continue. Then find both outputs at x = ${x0 + 3 * step}.`,
       [
         [`Change of f on each interval of length ${step}`, m * step],
         [`Factor of g on each interval of length ${step}`, unit ** step],
-        ["Change of f for one unit of x", m],
-        ["Factor of g for one unit of x", unit],
+        [`f(${x0 + 3 * step})`, f(3)],
+        [`g(${x0 + 3 * step})`, g(3)],
       ],
-      `Subtract outputs for f. Divide outputs for g. One interval contains ${step} equal unit steps. The unit factor acts ${step} times.`,
-    );
-  },
-  (i, d) => {
-    const [m, b, a, k, h] = seek(
-      () => [d.nonzero(-9, 9), d.int(-9, 20), d.int(2, 9), d.pick([2, 3, 4, 5]), d.int(2, 4)],
-      ([, , , k, h]) => k ** h < 100,
-    );
-    const x = d.int(1, 3);
-    const f = poly([
-      [m, 1],
-      [b, 0],
-    ]);
-    const change = (from: number) => a * k ** (from + h) - a * k ** from;
-    return q(
-      `Compare f(x) = ${f} and g(x) = ${a} · ${k}ˣ on two intervals of length ${h}. The first interval goes from x = 0 to x = ${h}. The second interval goes from x = ${x} to x = ${x + h}. The change is the last output minus the first output. The factor is the last output divided by the first output.`,
-      [
-        ["Change of f on the second interval", m * h],
-        ["Change of g on the first interval", change(0)],
-        ["Change of g on the second interval", change(x)],
-        ["Factor of g on the second interval", k ** h],
-      ],
-      "Find the output of each function at the ends of each interval. Then see which quantity is the same on both intervals.",
+      "Subtract outputs for f. Divide outputs for g. The next interval has the same length. Use the same change and the same factor again.",
     );
   },
   (i, d) => {
@@ -2142,31 +1781,6 @@ const realInputs = rotate(
       "Division by a number is multiplication by its reciprocal. Write the fractional exponent as a root. Then evaluate both rules.",
     );
   },
-  (i, d) => {
-    const root = d.pick([2, 3, 4, 5]);
-    const other = d.pick([2, 3, 4]);
-    const [a, b] = [d.int(1, 6), d.int(1, 6)];
-    const good = (n: number) => a * root ** (2 * n);
-    const bad = (n: number) => b * (-other) ** n;
-    const first = i % 2 === 0;
-    const text = (f: (n: number) => number) => [0, 1, 2, 3].map((n) => num(f(n))).join(", ");
-    const k = d.pick([-0.5, 0.5, 1.5, 2.5, -1.5]);
-    const real = (n: string) => `Only sequence ${n}`;
-    return q(
-      `Both geometric sequences start at index 0. Sequence P is ${text(first ? good : bad)}. Sequence Q is ${text(first ? bad : good)}. An exponential function a·cˣ needs a positive base c. Decide which sequence can extend to an exponential function on all real inputs. Find a and c for this function. Then evaluate it at x = ${num(k)}. ${FRACTION_NOTE}`,
-      [
-        [
-          "Sequence that can extend",
-          real(first ? "P" : "Q"),
-          [real("P"), real("Q"), "Both sequences", "Neither sequence"],
-        ],
-        ["a", a],
-        ["c", root * root],
-        [`Output at x = ${num(k)}`, a * root ** (2 * k)],
-      ],
-      "Find the common ratio of each sequence. Check its sign. Then write the exponent as a power of a square root.",
-    );
-  },
 );
 
 // ---------- 950: exponential growth, decay and end behavior ----------
@@ -2205,46 +1819,28 @@ const FOUR = [
 const exponentialEnds = rotate(
   950,
   (i, d) => {
+    // The two functions have different signs, so one graph is above the x-axis and one is below it.
     const [s, grows] = at(FOUR, i);
-    const [top, bottom] = seek(
-      () => d.pick(BASES),
-      ([t, b]) => Number(t > b) === grows,
-    );
-    const a = s * d.int(2, 12);
-    const b = top / bottom;
-    const base = d.int(0, 1) && Number.isInteger(b * 100) ? String(b) : `(${top}/${bottom})`;
-    const [l, r] = trendEnds(a, b);
+    const made = [s, -s].map((sign, k) => {
+      const [top, bottom] = seek(
+        () => d.pick(BASES),
+        ([t, b]) => Number(t > b) === (k ? d.int(0, 1) : grows),
+      );
+      const a = sign * d.int(2, 12);
+      return { a, b: top / bottom, rule: `${num(a)}(${top}/${bottom})ˣ` };
+    });
     return q(
-      `Analyze g(x) = ${num(a)}${base.startsWith("(") ? base : `(${base})`}ˣ. Describe the graph. Then give the y-intercept and the two limits.`,
-      [
-        ["Behavior of the graph", trend(a, b), TRENDS],
-        ["y-intercept", a],
-        limit(LEFT, l, num(a)),
-        limit(RIGHT, r, num(a)),
-      ],
+      `Analyze g(x) = ${made[0].rule} and h(x) = ${made[1].rule}. Describe each graph. Then give the limits of each function.`,
+      made.flatMap(({ a, b }, k): Field[] => {
+        const name = "gh"[k];
+        const [l, r] = trendEnds(a, b);
+        return [
+          [`Graph of ${name}`, trend(a, b), TRENDS],
+          limit(`Limit of ${name}(x) as x → −∞`, l, num(a)),
+          limit(`Limit of ${name}(x) as x → ∞`, r, num(a)),
+        ];
+      }),
       "Decide first if the positive curve with this base rises or falls. Then use the sign of the number in front. Think about the outputs at the two ends.",
-    );
-  },
-  (i, d) => {
-    const [s, grows] = at(FOUR, i + 1);
-    const [top, bottom, k] = seek(
-      () => [...d.pick([...BASES, [2, 1], [3, 1], [3, 6], [4, 1]]), d.pick([-3, -2, -1, 2, 3])],
-      ([t, b, k]) => Number(t > b === k > 0) === grows && Math.max(t, b) ** Math.abs(k) <= 64,
-    );
-    const a = s * d.pick([1, 1, 2, 5, 7]);
-    const b = (top / bottom) ** k;
-    const front = a === 1 ? "" : a === -1 ? "−" : `${num(a)} · `;
-    const power = k === -1 ? "⁻ˣ" : `^(${num(k)}x)`;
-    const [l, r] = trendEnds(a, b);
-    return q(
-      `Rewrite m(x) = ${front}${bottom === 1 ? top : `(${top}/${bottom})`}${power} as a·bˣ with one positive base b. Then describe the graph and give the two limits. ${FRACTION_NOTE}`,
-      [
-        ["Base b", b],
-        ["Behavior of the graph", trend(a, b), TRENDS],
-        limit(LEFT, l, num(a)),
-        limit(RIGHT, r, num(a)),
-      ],
-      "Raise the base to the number that multiplies x. A negative exponent gives the reciprocal. Then compare the new base with 1.",
     );
   },
   (i, d) => {
@@ -2272,30 +1868,6 @@ const exponentialEnds = rotate(
         ],
       ],
       "Find the end where the graph gets close to the x-axis. The other limit gives the sign of the outputs. Compare the base of each rule with 1.",
-    );
-  },
-  (i, d) => {
-    const [s, grows] = at(FOUR, i + 3);
-    const [k, m] = seek(
-      () => [d.pick([2, 3, 4, 5]), d.int(1, 2)],
-      ([k, m]) => k ** m <= 16,
-    );
-    const shift = d.int(1, 3);
-    const e = (grows ? 1 : -1) * m;
-    const plus = d.pick([1, -1]) * shift;
-    const [a, b] = [s * k ** plus, k ** e];
-    const exponent = `${e === 1 ? "" : e === -1 ? "−" : num(e)}x ${plus > 0 ? "+" : "−"} ${shift}`;
-    const [l, r] = trendEnds(a, b);
-    return q(
-      `Rewrite k(x) = ${s < 0 ? "−" : ""}${k}^(${exponent}) as a·bˣ. Then describe the graph and give the two limits. ${FRACTION_NOTE}`,
-      [
-        ["a", a],
-        ["b", b],
-        ["Behavior of the graph", trend(a, b), TRENDS],
-        limit(LEFT, l, ratio(s, 1)),
-        limit(RIGHT, r, ratio(s, 1)),
-      ],
-      "Write the power as a product of two powers. The constant exponent gives a. The exponent with x gives b.",
     );
   },
 );
@@ -2335,4 +1907,8 @@ export const b56: SkillQuestions[] = [
   },
   { id: `${ID}extend-a-sequence-to-a-real-domain-function`, make: realInputs },
   { id: `${ID}analyze-exponential-function-growth-and-decay`, make: exponentialEnds },
+  { id: `${ID}factor-a-polynomial-and-describe-its-zeros`, make: factorFirst },
+  { id: `${ID}find-slant-asymptotes-and-limits-of-rational-functions`, make: slantAsymptotes },
+  { id: `${ID}rewrite-a-rational-function-as-a-quotient-and-a-remainder`, make: quotientForm },
+  { id: `${ID}rewrite-a-sum-as-one-rational-function`, make: oneFraction },
 ];

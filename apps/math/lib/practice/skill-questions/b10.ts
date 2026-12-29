@@ -245,19 +245,6 @@ const sameOutside = (m: number, not: number) =>
   factorPairs.filter(([a, b]) => a === m && simplest(1, a * b)[1] !== not).map(([, b]) => b);
 const multiplyRadicals = rotate(
   (i) => {
-    const [m, n] = at(factorPairs, i);
-    const [a, b] = [2 + (i % 5), at([-3, 2, 5, -4], i)];
-    const [c, r] = simplest(a * b, m * n);
-    return q(
-      `Multiply and simplify: (${a}√${m})(${num(b)}√${n}). Write the answer as c√r in simplest form.`,
-      [
-        ["c", c],
-        ["r", r],
-      ],
-      TIMES_HINT,
-    );
-  },
-  (i) => {
     const m = at([6, 2, 3, 10, 5], i);
     const n = at(sameOutside(m, 0), i);
     const p = at(sameOutside(m, simplest(1, m * n)[1]), i + 1);
@@ -346,37 +333,7 @@ const bothSides = (sign: number) =>
   );
 const plain = bothSides(1);
 const inverted = bothSides(-1);
-const asOneNumber = (sign: number) =>
-  mixed(
-    pairs(powersOf, pairs([1, 2, 3, 4], pairs([1, 2, 3, 4, 5, -1], [-4, -2, 0, 1, 3, 5]))).flatMap(
-      ([[b, ps], [p, [a, c]]]) =>
-        ps.includes(p) && b ** p <= 81
-          ? [2, 3, 4, 6]
-              .map((k) => ({ b, side: [p, a, c], k: sign * k, x: (sign * k - p * c) / (p * a) }))
-              .filter(
-                (s) =>
-                  isNice(s.x) &&
-                  s.x !== 0 &&
-                  (p === 1 || c) &&
-                  b ** Math.abs(s.k) <= 1296 &&
-                  p !== s.k,
-              )
-          : [],
-    ),
-  );
-const numbers = asOneNumber(1);
-const reciprocals = asOneNumber(-1);
-/** B^x = N where the answer is a fraction. */
-const fractionPowers = mixed(
-  powersOf.concat([[10, [1, 2, 3, 4]]]).flatMap(([b, ps]) =>
-    pairs(ps, ps)
-      .filter(([p, k]) => k % p !== 0 && p > 1)
-      .flatMap(([p, k]) => [
-        { b, p, k },
-        { b, p, k: -k },
-      ]),
-  ),
-);
+
 const solveExponential = rotate(
   (i) => {
     const { b, left, right, x } = at(plain, i);
@@ -387,35 +344,11 @@ const solveExponential = rotate(
     );
   },
   (i) => {
-    const { b, side, k, x } = at(numbers, i);
-    return q(
-      `Solve ${power(b, side)} = ${value(b, k)}. Give the exact value. ${FRACTION}`,
-      [["x", x]],
-      EXP_HINT,
-    );
-  },
-  (i) => {
     const { b, left, right, x } = at(inverted, i);
     return q(
       `Solve ${power(b, left)} = ${power(b, right)}. Give the exact value. ${FRACTION}`,
       [["x", x]],
       `${EXP_HINT} A unit fraction is a power with a negative exponent.`,
-    );
-  },
-  (i) => {
-    const { b, side, k, x } = at(reciprocals, i);
-    return q(
-      `Solve ${power(b, side)} = ${value(b, k)}. Give the exact value. ${FRACTION}`,
-      [["x", x]],
-      `${EXP_HINT} A unit fraction is a power with a negative exponent.`,
-    );
-  },
-  (i) => {
-    const { b, p, k } = at(fractionPowers, i);
-    return q(
-      `Solve ${b ** p}^x = ${value(b, k)}. Give the exact value. ${FRACTION}`,
-      [["x", k / p]],
-      EXP_HINT,
     );
   },
 );
@@ -443,12 +376,12 @@ const rewritePowers = rotate(
     const [b, p, r] = at(BASES, i);
     const [one, two] = [
       [p, ...at(lines, i)],
-      [r, ...at(lines, i + 9)],
+      [-r, ...at(lines, i + 9)],
     ];
     return q(
       `Write each expression as a power of ${b}. Expression A is ${power(b, one)}. Expression B is ${power(b, two)}. Write each exponent as mx + k.`,
       [...exponentFields("Expression A", one), ...exponentFields("Expression B", two)],
-      REWRITE_HINT,
+      `Write 1/a as a⁻¹. ${REWRITE_HINT}`,
     );
   },
   (i) => {
@@ -463,7 +396,7 @@ const rewritePowers = rotate(
   (i) => {
     const [b, p, r] = at(BASES, i + 5);
     const [left, right] = [
-      [p, ...at(lines, i + 27)],
+      [-p, ...at(lines, i + 27)],
       [r, ...at(lines, i + 40)],
     ];
     return q(
@@ -473,7 +406,7 @@ const rewritePowers = rotate(
         ...exponentFields("Left side", left),
         ...exponentFields("Right side", right),
       ],
-      REWRITE_HINT,
+      `Write 1/a as a⁻¹. ${REWRITE_HINT}`,
     );
   },
   (i) => {
@@ -523,8 +456,9 @@ const others = [
   [7, -3, -1, -9],
   [0, 5, -10, 3],
 ];
+const ADD_HINT = "Remove the parentheses. Then add the coefficients of the like terms.";
 const POLY_HINT =
-  "Remove the parentheses. Change the sign of each term that you subtract. Then add the coefficients of the like terms.";
+  "Write the opposite of the polynomial that you subtract: change the sign of each of its terms. Then add the two polynomials.";
 const coefficientFields = (cs: number[], v: string, name = ""): Field[] =>
   cs.map((c, i) => {
     const e = cs.length - 1 - i;
@@ -534,57 +468,59 @@ const coefficientFields = (cs: number[], v: string, name = ""): Field[] =>
     ];
   });
 const ZERO = "Enter 0 for a term that is not in the answer.";
+const TWO_VARIABLES = ["xy", "ab", "mn"];
+/** The names u²w, uw² and w², and two polynomials with these terms. */
+const mixedTerms = (i: number) => {
+  const [a, b] = at(TWO_VARIABLES, i);
+  const names = [mono(a + b, 2, 1), mono(a + b, 1, 2), mono(a + b, 0, 2)];
+  const [p, r] = [at(cubics, i + 4), at(others, i + 1)].map((cs) => cs.slice(1).map((c) => c || 4));
+  const show = (cs: number[], shift: number) =>
+    sum(...[0, 1, 2].map((k): [number, string] => [cs[(k + shift) % 3], names[(k + shift) % 3]]));
+  return { names, p, r, first: show(p, 0), second: show(r, 1) };
+};
 const addPolynomials = rotate(
   (i) => {
     const [p, r, s] = [at(cubics, i), at(others, i + 3), at(others, i + 4 + (i % 5))];
     const v = at(VARS, i);
-    const minusFirst = i % 2 === 0;
-    const answer = add(add(p, r, minusFirst ? -1 : 1), s, minusFirst ? 1 : -1);
     return q(
-      `Simplify (${poly(p, v)}) ${minusFirst ? "−" : "+"} (${poly(r, v)}) ${minusFirst ? "+" : "−"} (${poly(s, v)}). ${ZERO}`,
-      coefficientFields(answer, v),
+      `Simplify (${poly(p, v)}) + (${poly(r, v)}) + (${poly(s, v)}). ${ZERO}`,
+      coefficientFields(add(add(p, r), s), v),
+      ADD_HINT,
+    );
+  },
+  (i) => {
+    const { names, p, r, first, second } = mixedTerms(i);
+    return q(
+      `Simplify (${first}) + (${second}). ${ZERO}`,
+      names.map((name, k): Field => [`Coefficient of ${name}`, p[k] + r[k]]),
+      `Like terms have the same variables with the same exponents. ${ADD_HINT}`,
+    );
+  },
+);
+const subtractPolynomials = rotate(
+  (i) => {
+    const [p, r] = [at(others, i + 2), at(cubics, i + 1)];
+    const v = at(VARS, i + 1);
+    return q(
+      `Simplify (${poly(p, v)}) − (${poly(r, v)}). ${ZERO}`,
+      coefficientFields(add(p, r, -1), v),
       POLY_HINT,
     );
   },
   (i) => {
-    const f = at(cubics, i + 2).slice(1);
-    const g = at(others, i)
-      .slice(1)
-      .map((c, k) => (k ? c : c || 2));
-    const [plus, minus] = [add(f, g), add(f, g, -1)];
+    const { names, p, r, first, second } = mixedTerms(i + 3);
     return q(
-      `Let f(x) = ${poly(f)} and g(x) = ${poly(g)}. The function (f + g)(x) is f(x) + g(x). The function (f − g)(x) is f(x) − g(x). Find both functions in simplest form. ${ZERO}`,
-      [
-        ["(f + g)(x): coefficient of x²", plus[0]],
-        ["(f + g)(x): coefficient of x", plus[1]],
-        ["(f − g)(x): coefficient of x²", minus[0]],
-        ["(f − g)(x): coefficient of x", minus[1]],
-        ["(f − g)(x): constant term", minus[2]],
-      ],
-      POLY_HINT,
-    );
-  },
-  (i) => {
-    const [a, b] = at(["xy", "ab", "mn"], i);
-    const names = [mono(a + b, 2, 1), mono(a + b, 1, 2), mono(a + b, 0, 2)];
-    const [p, r, s] = [at(cubics, i + 4), at(others, i + 1), at(others, i + 2 + (i % 5))].map(
-      (cs) => cs.slice(1).map((c) => c || 4),
-    );
-    const show = (cs: number[], shift: number) =>
-      sum(...[0, 1, 2].map((k): [number, string] => [cs[(k + shift) % 3], names[(k + shift) % 3]]));
-    const answer = add(add(p, r), s, -1);
-    return q(
-      `Simplify (${show(p, 0)}) + (${show(r, 1)}) − (${show(s, 2)}). ${ZERO}`,
-      names.map((name, k): Field => [`Coefficient of ${name}`, answer[k]]),
+      `Simplify (${second}) − (${first}). ${ZERO}`,
+      names.map((name, k): Field => [`Coefficient of ${name}`, r[k] - p[k]]),
       `Like terms have the same variables with the same exponents. ${POLY_HINT}`,
     );
   },
   (i) => {
-    const [p, r, s] = [at(cubics, i + 5), at(others, i + 6), at(others, i + 7 + (i % 5))];
+    const [p, r] = [at(cubics, i + 5), at(others, i + 6)];
     const v = at(VARS, i + 2);
     return q(
-      `Subtract ${poly(r, v)} from ${poly(p, v)}. Then add ${poly(s, v)} to the result. ${ZERO}`,
-      coefficientFields(add(add(p, r, -1), s), v),
+      `Subtract ${poly(r, v)} from ${poly(p, v)}. ${ZERO}`,
+      coefficientFields(add(p, r, -1), v),
       `To subtract A from B, write B − A. ${POLY_HINT}`,
     );
   },
@@ -811,32 +747,45 @@ const binomials = mixed(
 const cubes = mixed(
   pairs([1, 2, 3, 4], [-3, 2, 1, -5, 3, -1, 4, -2]).filter(([a, b]) => gcd(a, b) === 1),
 );
-const multiplyPolynomials = rotate(
+const multiplyBinomials = rotate(
   (i) => {
-    const [one, two, three] = [at(binomials, i), at(binomials, i + 8), at(binomials, 2 * i + 3)];
+    const [one, two] = [at(binomials, i), at(binomials, i + 8)];
     const v = at(VARS, i);
-    const first = multiply(one, two);
-    const all = multiply(first, three);
     return q(
-      `Part 1: Expand (${poly(one, v)})(${poly(two, v)}). Part 2: Multiply the result of part 1 by (${poly(three, v)}). Combine like terms. ${ZERO}`,
-      [
-        [`Part 1: coefficient of ${v}`, first[1]],
-        ["Part 1: constant term", first[2]],
-        [`Part 2: coefficient of ${v}³`, all[0]],
-        [`Part 2: coefficient of ${v}²`, all[1]],
-        [`Part 2: coefficient of ${v}`, all[2]],
-      ],
+      `Expand (${poly(one, v)})(${poly(two, v)}). Combine like terms.`,
+      coefficientFields(multiply(one, two), v),
       FOIL_HINT,
     );
   },
   (i) => {
-    const [one, two, three] = [
-      at(binomials, i + 5),
-      at(binomials, i + 14),
-      at(binomials, 2 * i + 1),
-    ];
+    const [one, two] = [at(binomials, i + 5), at(binomials, i + 14)];
     const [u, w] = at(["wx", "ab", "mn"], i);
-    const [a, b, c] = at(
+    const [c2, c1, c0] = multiply(one, two);
+    const show = ([s, t]: number[]) => `(${sum([s, u], [t, w])})`;
+    return q(
+      `Expand ${show(one)}${show(two)}. Combine like terms.`,
+      [
+        [`Coefficient of ${u}²`, c2],
+        [`Coefficient of ${u}${w}`, c1],
+        [`Coefficient of ${w}²`, c0],
+      ],
+      FOIL_HINT,
+    );
+  },
+);
+const multiplyPolynomials = rotate(
+  (i) => {
+    const [one, two, three] = [at(binomials, i), at(binomials, i + 8), at(binomials, 2 * i + 3)];
+    const v = at(VARS, i);
+    return q(
+      `Expand (${poly(one, v)})(${poly(two, v)})(${poly(three, v)}). Combine like terms.`,
+      coefficientFields(multiply(multiply(one, two), three), v),
+      `Multiply two of the binomials first. ${FOIL_HINT}`,
+    );
+  },
+  (i) => {
+    const two = at(binomials, 2 * i + 1);
+    const three = at(
       [
         [1, -3, 2],
         [2, 5, -4],
@@ -848,18 +797,9 @@ const multiplyPolynomials = rotate(
       i,
     );
     const v = at(VARS, i + 3);
-    const cubic = multiply(three, [a, b, c]);
-    const two2 = multiply(one, two);
-    const pair = ([s, t]: number[]) => `(${sum([s, u], [t, w])})`;
     return q(
-      `Part 1: Expand ${pair(one)}${pair(two)}. Part 2: Expand (${poly(three, v)})(${poly([a, b, c], v)}). Combine like terms. ${ZERO}`,
-      [
-        [`Part 1: coefficient of ${u}${w}`, two2[1]],
-        [`Part 1: coefficient of ${w}²`, two2[2]],
-        [`Part 2: coefficient of ${v}²`, cubic[1]],
-        [`Part 2: coefficient of ${v}`, cubic[2]],
-        ["Part 2: constant term", cubic[3]],
-      ],
+      `Expand (${poly(two, v)})(${poly(three, v)}). Combine like terms. ${ZERO}`,
+      coefficientFields(multiply(two, three), v),
       FOIL_HINT,
     );
   },
@@ -891,9 +831,11 @@ const PATTERN_HINT =
 const roots = mixed(
   pairs([2, 3, 4, 5, 7, 1], [3, 7, 4, 9, 5, 2, 8, 1]).filter(([a, b]) => gcd(a, b) === 1),
 );
+/** The first coefficient is not 1, so the square of the first term needs a power of a product. */
+const patternRoots = roots.filter(([a]) => a > 1);
 const specialProducts = rotate(
   (i) => {
-    const [a, b] = at(roots, i);
+    const [a, b] = at(patternRoots, i);
     const v = at(VARS, i);
     const s = i % 2 ? 1 : -1;
     const one = poly([a, s * b], v);
@@ -910,18 +852,7 @@ const specialProducts = rotate(
     );
   },
   (i) => {
-    const [a, b] = at(roots, i + 11);
-    const c = at([4, 1, 3, 6, 5], i);
-    const v = at(VARS, i + 1);
-    const answer = multiply([a * a, 0, -b * b], [1, c]);
-    return q(
-      `Use a special product first. Then expand (${poly([a, b], v)})(${poly([a, -b], v)})(${poly([1, c], v)}) completely.`,
-      coefficientFields(answer, v),
-      `${PATTERN_HINT} Then multiply each term of the result by the third binomial.`,
-    );
-  },
-  (i) => {
-    const [a, b] = at(roots, i + 20);
+    const [a, b] = at(patternRoots, i + 20);
     const kind = (i * 3 + Math.floor(i / 4)) % 4;
     const v = at(VARS, i + 2);
     const [one, two] = [
@@ -950,8 +881,8 @@ const specialProducts = rotate(
     );
   },
   (i) => {
-    const [a, b] = at(roots, i + 6);
-    const [c, d] = at(roots, i + 29);
+    const [a, b] = at(patternRoots, i + 6);
+    const [c, d] = at(patternRoots, i + 29);
     const [u, w] = at(["ab", "hn", "xy"], i);
     const s = i % 2 ? 1 : -1;
     return q(
@@ -966,14 +897,27 @@ const specialProducts = rotate(
       PATTERN_HINT,
     );
   },
+);
+const squareTimesBinomial = rotate(
   (i) => {
-    const [a, b] = at(cubes, i + 9);
-    const v = at(VARS, i + 3);
-    const square = multiply([a, b], [a, b]);
-    const last = i % 2 ? [a, b] : [a, -b];
+    const [a, b] = at(patternRoots, i + 11);
+    const c = at([4, -1, 3, -6, 5], i);
+    const v = at(VARS, i + 1);
+    const one = [a, i % 2 ? -b : b];
     return q(
-      `Expand ${i % 2 ? `(${poly([a, b], v)})³` : `(${poly([a, b], v)})²(${poly(last, v)})`} completely. Start with a special product.`,
-      coefficientFields(multiply(square, last), v),
+      `Use a special product first. Then expand (${poly(one, v)})²(${poly([1, c], v)}) completely.`,
+      coefficientFields(multiply(multiply(one, one), [1, c]), v),
+      `${PATTERN_HINT} Then multiply each term of the result by the last binomial.`,
+    );
+  },
+  (i) => {
+    const [a, b] = at(patternRoots, i + 4);
+    const v = at(VARS, i + 3);
+    const one = [a, i % 3 ? b : -b];
+    const last = i % 2 ? one : [a, -one[1]];
+    return q(
+      `Expand ${i % 2 ? `(${poly(one, v)})³` : `(${poly(one, v)})²(${poly(last, v)})`} completely. Start with the square of a binomial.`,
+      coefficientFields(multiply(multiply(one, one), last), v),
       `${PATTERN_HINT} Then multiply the result by the last binomial.`,
     );
   },
@@ -1331,16 +1275,14 @@ const factorMonic = rotate(
 );
 
 const SQUARE_HINT =
-  "First take out a common factor if there is one. Then write the two terms as squares and use a² − b² = (a + b)(a − b). Check each factor again.";
+  "Write the two terms as squares. Then use a² − b² = (a + b)(a − b). Check each factor again.";
 const factorSquares = rotate(
   (i) => {
     const [a, b] = at(roots, i + 3);
-    const k = at([2, 3, 5, 7], i);
     const v = at(["y", "x", "n"], i);
     return q(
-      `Factor ${sum([k * a * a, `${v}³`], [-k * b * b, v])} completely over the integers. Write the answer as k${v}(a${v} + b)(a${v} − b) with positive numbers k, a and b.`,
+      `Factor ${sum([a * a, `${v}²`], [-b * b, ""])} over the integers. Write the answer as (a${v} + b)(a${v} − b) with positive numbers a and b.`,
       [
-        ["k", k],
         ["a", a],
         ["b", b],
       ],
@@ -1365,34 +1307,47 @@ const factorSquares = rotate(
     );
   },
   (i) => {
-    const [a, b] = at(firstFactors, i + 3);
-    const c = at([9, 5, 2, 7, 4, 10, 3, 6], i);
-    const v = at(VARS, i);
+    const [a, b] = at(roots, i + 15);
+    const [u, w] = at(["xy", "rs", "mn"], i);
     return q(
-      `Factor ${poly([a, b, -a * c * c, -b * c * c], v)} completely over the integers. Start with grouping. Write the answer as (a${v} + b)(${v} + c)(${v} − c) with a > 0 and c > 0. ${SIGN_NOTE}`,
+      `Factor ${sum([a * a, `${u}²`], [-b * b, `${w}²`])} over the integers. Write the answer as (a${u} + b${w})(a${u} − b${w}) with positive numbers a and b.`,
       [
         ["a", a],
         ["b", b],
-        ["c", c],
       ],
-      "Make two groups of two terms and take out the common binomial. Then look for a difference of squares in the other factor.",
+      SQUARE_HINT,
     );
   },
+);
+const COMMON_FIRST =
+  "First take out the greatest common factor. Then use a² − b² = (a + b)(a − b). Check each factor again.";
+const commonThenSquares = rotate(
   (i) => {
-    const [a, b] = at(
-      roots.filter((r) => r[0] !== 1 || r[1] !== 1),
-      i + 15,
-    );
-    const [u, w] = at(["xy", "rs", "mn"], i);
-    const k = at([1, 4, 1, 3, 1, 6], i);
+    const [a, b] = at(roots, i + 3);
+    const k = at([2, 3, 5, 7], i);
+    const v = at(["y", "x", "n"], i);
     return q(
-      `Factor ${sum([k * a * a, `${u}²`], [-k * b * b, `${w}²`])} completely over the integers. Write the answer as k(a${u} + b${w})(a${u} − b${w}) with positive numbers k, a and b. If the terms have no common factor, enter 1 for k.`,
+      `Factor ${sum([k * a * a, `${v}³`], [-k * b * b, v])} completely over the integers. Write the answer as k${v}(a${v} + b)(a${v} − b) with positive numbers k, a and b.`,
       [
         ["k", k],
         ["a", a],
         ["b", b],
       ],
-      SQUARE_HINT,
+      COMMON_FIRST,
+    );
+  },
+  (i) => {
+    const [a, b] = at(roots, i + 15);
+    const [u, w] = at(["xy", "rs", "mn"], i);
+    const k = at([6, 4, 5, 3, 2, 7], i);
+    return q(
+      `Factor ${sum([k * a * a, `${u}²`], [-k * b * b, `${w}²`])} completely over the integers. Write the answer as k(a${u} + b${w})(a${u} − b${w}) with positive numbers k, a and b.`,
+      [
+        ["k", k],
+        ["a", a],
+        ["b", b],
+      ],
+      COMMON_FIRST,
     );
   },
   (i) => {
@@ -1406,10 +1361,24 @@ const factorSquares = rotate(
         ["n", b * b],
         ["b", b],
       ],
-      `${SQUARE_HINT} You can use the pattern two times.`,
+      `${COMMON_FIRST} You can use the pattern two times.`,
     );
   },
 );
+const groupThenSquares = (i: number) => {
+  const [a, b] = at(firstFactors, i + 3);
+  const c = at([9, 5, 2, 7, 4, 10, 3, 6], i);
+  const v = at(VARS, i);
+  return q(
+    `Factor ${poly([a, b, -a * c * c, -b * c * c], v)} completely over the integers. Start with grouping. Write the answer as (a${v} + b)(${v} + c)(${v} − c) with a > 0 and c > 0. ${SIGN_NOTE}`,
+    [
+      ["a", a],
+      ["b", b],
+      ["c", c],
+    ],
+    "Make two groups of two terms and take out the common binomial. Then look for a difference of squares in the other factor.",
+  );
+};
 
 const TRINOMIAL_HINT =
   "Write the first term as A² and the last term as B². Calculate 2AB. Compare it with the middle term. A negative middle term gives a difference.";
@@ -1476,11 +1445,9 @@ const perfectSquares = rotate(
     const [a, b] = at(squareRoots, i + 23);
     const [u, w] = at(["xy", "np", "rs"], i);
     const s = i % 2 ? 1 : -1;
-    const k = at([2, 3, 5], i);
     return q(
-      `Factor ${sum([k * a * a, `${u}²`], [2 * s * k * a * b, u + w], [k * b * b, `${w}²`])} completely. First take out the greatest common factor k. Then write the answer as k(a${u} + b${w})² with a > 0. ${SIGN_NOTE}`,
+      `Factor ${sum([a * a, `${u}²`], [2 * s * a * b, u + w], [b * b, `${w}²`])}. Write the answer as (a${u} + b${w})² with a > 0. ${SIGN_NOTE}`,
       [
-        ["k", k],
         ["a", a],
         ["b", s * b],
       ],
@@ -1504,47 +1471,21 @@ const standard = ({ a, h, k }: { a: number; h: number; k: number }) => [
   a * h * h + k,
 ];
 const GRID = "A grid for the points of your table.";
-const GRAPH_HINT =
-  "Substitute each x value to find the points. For y = ax² + bx + c, the axis is x = −b/(2a). Substitute this x value to find the vertex. Points at equal distances from the axis have the same height.";
-const graphQuadratics = rotate(
+const TABLE_HINT =
+  "Substitute each x value to find the points. Two points at the same height are at equal distances from the axis of symmetry.";
+const KEY_HINT =
+  "For y = ax² + bx + c, the axis is x = −b/(2a). Substitute this x value to find the vertex. Substitute 0 to find the y-intercept. Points at equal distances from the axis have the same height.";
+const OPENS = ["Up", "Down"];
+const graphFromTable = rotate(
   (i) => {
     const p = at(parabolas, i);
     const f = (x: number) => p.a * (x - p.h) ** 2 + p.k;
-    const xs = at(
-      [
-        [-2, -1, 1],
-        [-1, 1, 2],
-        [-3, -1, 2],
-        [-2, 1, 3],
-      ],
-      i,
-    ).map((d) => p.h + d);
+    const first = p.h - at([1, 3, 2], i);
+    const xs = [0, 1, 2, 3, 4].map((d) => first + d);
     return q(
-      `Prepare the graph of y = ${poly(standard(p))}. Complete the table for these values of x: ${xs.map(num).join(", ")}. The grid shows each point that you enter. Then find the axis of symmetry and the vertex.`,
-      [
-        ...xs.map((x): Field => [`y when x = ${num(x)}`, f(x)]),
-        ["Axis of symmetry, x =", p.h],
-        ["y-coordinate of the vertex", p.k],
-      ],
-      GRAPH_HINT,
-      graphInputs(xs, xs.map(f), GRID),
-    );
-  },
-  (i) => {
-    const p = at(parabolas, i + 100);
-    const f = (x: number) => p.a * (x - p.h) ** 2 + p.k;
-    const xs = [0, p.h - Math.sign(p.h)];
-    if (xs[1] === 0) xs[1] = p.h - 2 * Math.sign(p.h);
-    return q(
-      `Use key features to prepare the graph of y = ${poly(standard(p))}. Find the y-intercept and one more point for the table. Find the axis and the vertex. Then reflect the y-intercept across the axis. The grid shows the first two points that you enter.`,
-      [
-        ["y-intercept", f(0)],
-        [`y when x = ${num(xs[1])}`, f(xs[1])],
-        ["Axis of symmetry, x =", p.h],
-        ["y-coordinate of the vertex", p.k],
-        ["x-coordinate of the reflected y-intercept", 2 * p.h],
-      ],
-      GRAPH_HINT,
+      `Graph y = ${poly(standard(p))} from a table. Complete the table for these values of x: ${xs.map(num).join(", ")}. The grid shows each point that you enter. Then use two points at the same height to find the axis of symmetry.`,
+      [...xs.map((x): Field => [`y when x = ${num(x)}`, f(x)]), ["Axis of symmetry, x =", p.h]],
+      TABLE_HINT,
       graphInputs(xs, xs.map(f), GRID),
     );
   },
@@ -1557,41 +1498,49 @@ const graphQuadratics = rotate(
     ];
     const f = (x: number) => a * x * x + b * a * x + c;
     const h = -b / 2;
-    const xs = [h - 0.5, h + 1.5];
+    const xs = [-1.5, -0.5, 0.5, 1.5].map((d) => h + d);
     return q(
-      `Prepare the graph of y = ${poly([a, a * b, c])}. Complete the table for x = ${num(xs[0])} and x = ${num(xs[1])}. The grid shows each point that you enter. Then find the axis of symmetry and the vertex. Give exact values.`,
-      [
-        ...xs.map((x): Field => [`y when x = ${num(x)}`, f(x)]),
-        ["Axis of symmetry, x =", h],
-        ["y-coordinate of the vertex", f(h)],
-        [`x-coordinate of the other point at the same height as x = ${num(xs[1])}`, h - 1.5],
-      ],
-      GRAPH_HINT,
+      `Graph y = ${poly([a, a * b, c])} from a table. Complete the table for these values of x: ${xs.map(num).join(", ")}. The grid shows each point that you enter. Then use two points at the same height to find the axis of symmetry. Give an exact value.`,
+      [...xs.map((x): Field => [`y when x = ${num(x)}`, f(x)]), ["Axis of symmetry, x =", h]],
+      TABLE_HINT,
       graphInputs(xs, xs.map(f), GRID),
+    );
+  },
+);
+const graphQuadratics = rotate(
+  (i) => {
+    const p = at(parabolas, i + 100);
+    return q(
+      `Find the key features that you need to graph y = ${poly(standard(p))}.`,
+      [
+        ["Axis of symmetry, x =", p.h],
+        ["y-coordinate of the vertex", p.k],
+        ["y-intercept", p.a * p.h ** 2 + p.k],
+        ["x-coordinate of the point that is the reflection of the y-intercept", 2 * p.h],
+        pick("The parabola opens", OPENS, OPENS[p.a > 0 ? 0 : 1]),
+      ],
+      KEY_HINT,
     );
   },
   (i) => {
     const feet = i % 2 === 0;
+    const j = Math.floor(i / 2);
     const a = feet ? -16 : -5;
-    const h = at([1, 2, 3, 1.5, 2.5], i);
-    const c = feet ? at([48, 6, 32, 20], i) : at([10, 25, 2], i);
-    const f = (t: number) => a * t * t - 2 * a * h * t + c;
-    const early = h - 1 > 0 ? h - 1 : h - 0.5;
+    const h = at([1, 2, 3, 1.5, 2.5], j);
+    const c = feet ? at([48, 6, 32, 20], j) : at([10, 25, 2], j);
     const unit = feet ? "ft" : "m";
-    const xs = [0, early];
     return q(
-      `A ball has a height of y = ${sum([a, "t²"], [-2 * a * h, "t"], [c, ""])} ${feet ? "feet" : "meters"} after t seconds. Prepare the graph. Complete the table for t = 0 and t = ${early}. The grid shows each point that you enter. Then find the key features.`,
+      `A ball has a height of y = ${sum([a, "t²"], [-2 * a * h, "t"], [c, ""])} ${feet ? "feet" : "meters"} after t seconds. Find the key features that you need to graph this function.`,
       [
-        [`y when t = 0 (${unit})`, c],
-        [`y when t = ${early} (${unit})`, f(early)],
         ["Axis of symmetry (seconds), t =", h],
-        [`y-coordinate of the vertex (${unit})`, f(h)],
-        [`Other time when the ball has the same height as at t = ${early} (s)`, 2 * h - early],
+        [`y-coordinate of the vertex (${unit})`, a * h * h - 2 * a * h * h + c],
+        [`y-intercept (${unit})`, c],
+        ["Time after t = 0 when the ball is again at its height of t = 0 (s)", 2 * h],
+        pick("The parabola opens", OPENS, "Down"),
       ],
-      GRAPH_HINT.replaceAll("x value", "t value")
+      KEY_HINT.replaceAll("x value", "t value")
         .replace("ax² + bx + c", "at² + bt + c")
         .replace("x = −b/(2a)", "t = −b/(2a)"),
-      graphInputs(xs, xs.map(f), GRID),
     );
   },
 );
@@ -1719,6 +1668,7 @@ export const b10: SkillQuestions[] = [
   { id: id("source-objective-1-2"), make: solveExponential },
   { id: id("source-objective-2-2"), make: rewritePowers },
   { id: id("add-and-subtract-polynomials-by-combining-like-terms"), make: addPolynomials },
+  { id: id("subtract-polynomials"), make: subtractPolynomials },
   {
     id: id("classify-polynomials-by-degree-number-of-terms-and-write-in"),
     make: classifyPolynomials,
@@ -1726,12 +1676,14 @@ export const b10: SkillQuestions[] = [
   { id: id("multiply-a-polynomial-by-a-monomial"), make: expandMonomial },
   {
     id: id("multiply-polynomials-using-the-distributive-property-and-foi"),
-    make: multiplyPolynomials,
+    make: multiplyBinomials,
   },
+  { id: id("multiply-polynomials-with-three-or-more-terms-or-factors"), make: multiplyPolynomials },
   {
     id: id("recognize-and-apply-special-product-patterns-ab-ab-abab"),
     make: specialProducts,
   },
+  { id: id("multiply-the-square-of-a-binomial-by-a-binomial"), make: squareTimesBinomial },
   { id: id("factor-by-reversing-distribution"), make: factorCommon },
   {
     id: id("factor-polynomials-using-gcf-grouping-trinomials-and-differe"),
@@ -1740,11 +1692,14 @@ export const b10: SkillQuestions[] = [
   { id: id("factor-quadratic-trinomials-by-grouping"), make: factorTrinomialByGrouping },
   { id: id("factor-quadratic-trinomials-over-the-integers"), make: factorMonic },
   { id: id("source-objective-1-3"), make: factorSquares },
+  { id: id("factor-a-common-factor-then-a-difference-of-squares"), make: commonThenSquares },
+  { id: id("factor-by-grouping-then-a-difference-of-squares"), make: groupThenSquares },
   { id: id("source-objective-2-3"), make: perfectSquares },
   {
     id: id("graph-quadratic-functions-using-key-features-or-a-table-of-v"),
     make: graphQuadratics,
   },
+  { id: id("graph-quadratic-functions-from-a-table"), make: graphFromTable },
   {
     id: id("identify-the-axis-of-symmetry-vertex-and-end-behavior-of-a-q"),
     make: readParabola,

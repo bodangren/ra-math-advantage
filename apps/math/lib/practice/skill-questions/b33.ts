@@ -380,16 +380,16 @@ const specifiedTerm = rotate(
   },
   (i) => {
     const [a, r] = at(GROW, 3 * i + 5);
-    const n = 4 + (i % 2);
     const m = Math.abs(r[0]) > 5 ? 6 : 7 + (i % 2);
+    const t = geometric(a, r, 4);
     return q(
-      `The explicit formula of a geometric sequence is aₙ = ${exponential(a, r)}. The number n is the position of the term. Find a₁, a${sub(n)} and a${sub(m)}. Do not round.`,
+      `In a geometric sequence, a₂ = ${frac(t[1])}, a₃ = ${frac(t[2])} and a₄ = ${frac(t[3])}. Write an explicit formula for aₙ. Then use it to find a${sub(m)}. Do not round.`,
       [
-        ["a₁", a[0]],
-        [`a${sub(n)}`, value(power(a, r, n - 1))],
-        [`a${sub(m)}`, value(power(a, r, m - 1))],
+        ["First term a₁", a[0]],
+        ["Common ratio r", r[0]],
+        [`Term a${sub(m)}`, value(power(a, r, m - 1))],
       ],
-      "Substitute the position for n. Subtract 1 to get the exponent. Calculate the power before you multiply.",
+      "Divide a₃ by a₂ to find the ratio. Go back one step to find a₁. Then use the exponent n − 1 in the formula.",
     );
   },
   (i) => {
@@ -404,9 +404,9 @@ const specifiedTerm = rotate(
       `${num(a)}${base}${sup(n - 1)} = ${num(a)}(${num(p)}) = ${num(a * p)}`,
     ][kind];
     return q(
-      `A geometric sequence has first term ${num(a)} and common ratio ${num(r)}. A student uses the explicit formula to find a${sub(n)}. The work is a${sub(n)} = ${work}. Find the term yourself. Then check the work of the student.`,
+      `A geometric sequence is ${listed(geometric(int(a), int(r), 3), frac)}, … A student writes an explicit formula and uses it to find a${sub(n)}. The work is a${sub(n)} = ${work}. Write the correct formula and find the term yourself. Then check the work of the student.`,
       [
-        ["Correct value of the power of r", p],
+        ["Common ratio r", r],
         [`Correct value of a${sub(n)}`, a * p],
         pick("Result of the check", TERM_ERRORS[kind], ...TERM_ERRORS),
       ],
@@ -600,16 +600,6 @@ const LOSSES: [string, number, string, R, number][] = [
   ["motorcycle", 8400, "two-fifths", [2, 5], 3],
   ["copy machine", 6200, "three-tenths", [3, 10], 5],
 ];
-/** [situation, name of n, unit, first value, factor, term to find, places] */
-const TABLE_MODELS: [string, string, string, number, number, number, number][] = [
-  ["annual museum visitors, in millions", "Year", "millions", 4, 1.5, 8, 1],
-  ["height of a melting snowman, in feet", "Hour", "feet", 6, 0.9, 10, 1],
-  ["number of video views", "Day", "views", 500, 1.4, 9, 0],
-  ["mass of a medicine in the body, in milligrams", "Hour", "mg", 80, 0.75, 9, 1],
-  ["height of a bounce, in centimeters", "Bounce", "cm", 250, 0.6, 7, 1],
-  ["number of cells", "Hour", "cells", 625, 1.8, 8, 0],
-  ["depth of water in a leaking tank, in centimeters", "Hour", "cm", 125, 0.8, 11, 1],
-];
 /** [situation, first amount in dollars, change in percent, period, number of the period] */
 const PAY_MODELS: [string, number, number, string, number][] = [
   ["A job pays $0.05 in month 1. The pay doubles each month", 0.05, 100, "month", 18],
@@ -624,52 +614,38 @@ const percentFactor = (p: number) => tidy(1 + p / 100);
 
 const growthModels = rotate(
   (i) => {
-    const [text, unit, a, p, from, to, places] = at(PERCENT_MODELS, i);
-    const b = percentFactor(p);
+    const [text, unit, a, p, from, last, places] = at(PERCENT_MODELS, i);
+    const to = last - 3 * Math.floor(i / PERCENT_MODELS.length);
+    const r = percentFactor(p);
     return q(
-      `${text} in ${from}. This quantity ${p > 0 ? "increases" : "decreases"} ${Math.abs(p)}% each year. Write an equation y = a · bⁿ for the quantity n years after ${from}. Then use the equation to estimate the quantity in ${to}. Do not round b.`,
+      `${text} in ${from}. This quantity ${p > 0 ? "increases" : "decreases"} ${Math.abs(p)}% each year. The year ${from} is year 1. Write an equation aₙ = a₁ · rⁿ⁻¹ for the quantity in year n. Then use the equation to estimate the quantity in ${to}. Do not round r.`,
       [
-        [`a (${unit})`, a],
-        ["b", b],
-        [`Estimate for ${to} (${unit}), ${PLACES[places]}`, round(a * b ** (to - from), places)],
+        [`a₁ (${unit})`, a],
+        ["r", r],
+        [`Term number n for ${to}`, to - from + 1],
+        [`Estimate for ${to} (${unit}), ${PLACES[places]}`, round(a * r ** (to - from), places)],
       ],
-      "Write 100% plus or minus the percent as a decimal. For the exponent, count the years after the first year.",
+      "Write 100% plus or minus the percent as a decimal. Count the years to find n. The exponent is 1 less than n.",
     );
   },
   (i) => {
     const [item, price, words, part, n] = at(LOSSES, i);
-    const start = i < LOSSES.length ? price : price * 1.5;
-    const years = i < LOSSES.length ? n : n + 2;
-    const b = minus(int(1), part);
+    const turn = Math.floor(i / LOSSES.length);
+    const start = price * (1 + turn / 2);
+    const N = n + 2 * turn;
+    const r = minus(int(1), part);
     return q(
-      `A ${item} costs $${start}. Each year it loses ${words} of the value that it has at the start of the year. Write an equation y = a · bⁿ for its value in dollars after n years. Then find its value after ${years} years. For b, you can enter a fraction such as 3/7.`,
+      `A ${item} costs $${start} at the start of year 1. Each year it loses ${words} of the value that it has at the start of the year. Write an equation aₙ = a₁ · rⁿ⁻¹ for its value in dollars at the start of year n. Then find its value at the start of year ${N}. For r, you can enter a fraction such as 3/7.`,
       [
-        ["a (dollars)", start],
-        ["b", value(b)],
+        ["a₁ (dollars)", start],
+        ["r", value(r)],
+        [`Exponent of r for year ${N}`, N - 1],
         [
-          `Value after ${years} years, to the nearest dollar`,
-          Math.round((start * b[0] ** years) / b[1] ** years),
+          `Value at the start of year ${N}, to the nearest dollar`,
+          Math.round((start * r[0] ** (N - 1)) / r[1] ** (N - 1)),
         ],
       ],
-      "Find the part of the value that remains after one year. This part is the factor.",
-    );
-  },
-  (i) => {
-    const [text, name, unit, first, r, n, places] = at(TABLE_MODELS, i);
-    const a = first * (1 + Math.floor(i / 7));
-    const N = n + Math.floor(i / 7);
-    const shown = geometric(int(a), decimal(r), 4);
-    return q(
-      `The table gives the ${text}. ${shown.map((t, k) => `${name} ${k + 1}: ${num(value(t))}`).join("; ")}. The same pattern continues. Write an equation aₙ = a₁ · rⁿ⁻¹ for ${name.toLowerCase()} n. Then use it to find the value for ${name.toLowerCase()} ${N}.`,
-      [
-        [`a₁ (${unit})`, a],
-        ["r", r],
-        [
-          `Value for ${name.toLowerCase()} ${N} (${unit}), ${PLACES[places]}`,
-          round(a * r ** (N - 1), places),
-        ],
-      ],
-      "Divide each value by the value before it to find r. The table starts with n = 1, so look at the exponent.",
+      "Find the part of the value that remains after one year. This part is the ratio of the sequence.",
     );
   },
   (i) => {
@@ -1051,94 +1027,28 @@ const matchField = (part: number, toExplicit: boolean, options: string[]) =>
     options[0],
     ...options.slice(1),
   );
-const bothKinds = (i: number) => ({
-  step: at(STEPS, 3 * i + 5),
-  factor: at(i % 3 === 1 ? SHRINK : GROW, 5 * i + 6),
-});
 
-const bothFormulas = rotate(
-  (i) => {
-    const {
-      step: [a, d],
-      factor: [b, r],
-    } = bothKinds(i);
-    return q(
-      `Change each formula to the other form. Part 1: ${adds(a, d)}${LATER}. Write aₙ = pn + c. Part 2: aₙ = ${exponential(b, r)}. Write a₁ and aₙ = r · aₙ₋₁ for n ≥ 2. ${FRACTION_NOTE}`,
-      [
-        ["Part 1: p", value(d)],
-        ["Part 1: c", value(minus(a, d))],
-        ["Part 2: a₁", value(b)],
-        ["Part 2: r", value(r)],
-      ],
-      "First decide if each sequence adds or multiplies. For part 1, use a₁ + (n − 1)d. For part 2, substitute n = 1.",
-    );
-  },
-  (i) => {
-    const {
-      step: [a, d],
-      factor: [b, r],
-    } = bothKinds(i + 7);
-    return q(
-      `Change each formula to the other form. Part 1: ${multiplies(b, r)}${LATER}. Write aₙ = a · rⁿ⁻¹. Part 2: aₙ = ${linear(d, minus(a, d))}. Write a₁ and aₙ = aₙ₋₁ + d for n ≥ 2. ${FRACTION_NOTE}`,
-      [
-        ["Part 1: a", value(b)],
-        ["Part 1: r", value(r)],
-        ["Part 2: a₁", value(a)],
-        ["Part 2: d", value(d)],
-      ],
-      "In part 1, use the first term and the common ratio. In part 2, find the term for n = 1 and the change from term to term.",
-    );
-  },
-  (i) => {
-    const [a, d] = at(STEPS, i);
-    const [first, ratio] = at(INDEXED, i + 5);
-    const [b, r] = [int(first), int(ratio)];
-    const step = { given: [adds(a, d) + LATER, `aₙ = ${linear(d, minus(a, d))}`], a, k: d };
-    const factor = { given: [multiplies(b, r) + LATER, `aₙ = ${exponential(b, r)}`], a: b, k: r };
-    const parts = i % 2 ? [step, factor] : [factor, step];
-    const directions = [i % 4 < 2, i % 4 === 1 || i % 4 === 2];
-    return q(
-      `Match each formula with the other form of the same sequence. Part 1: ${parts[0].given[directions[0] ? 0 : 1]}. Part 2: ${parts[1].given[directions[1] ? 0 : 1]}. In each recursive option, the rule is for n ≥ 2.`,
-      parts.map((p, k) =>
-        matchField(
-          k + 1,
-          directions[k],
-          (directions[k] ? explicitOptions : recursiveOptions)(p === factor, p.a, p.k),
-        ),
-      ),
-      "Calculate the first two or three terms from the given formula. The correct option gives the same terms.",
-    );
-  },
-  (i) => {
-    const [name, unit, first, change] = at(STEP_STORIES, i);
-    const [story, measure, start, r] = at(FACTOR_STORIES, i + 1 + Math.floor(i / 5));
-    const turn = Math.floor(i / 5);
-    const [a, d] = [first + 9 * turn, change + turn];
-    const toExplicit = i % 2 === 0;
-    const b = start * (1 + turn);
-    return toExplicit
-      ? q(
-          `Part 1: ${name} is aₙ${unit}. The rule is ${adds(int(a), int(d))}${LATER}. Write an explicit formula aₙ = pn + c. Part 2: ${story} is aₙ = ${num(b)}(${num(r)})ⁿ⁻¹${measure}. Write a recursive formula aₙ = r · aₙ₋₁ for n ≥ 2.`,
-          [
-            ["Part 1: p", d],
-            ["Part 1: c", a - d],
-            ["Part 2: a₁", b],
-            ["Part 2: r", r],
-          ],
-          "One situation adds the same number each time. The other situation multiplies by the same number each time.",
-        )
-      : q(
-          `Part 1: ${name} is aₙ = ${linear(int(d), int(a - d))}${unit}. Write a recursive formula aₙ = aₙ₋₁ + d for n ≥ 2. Part 2: ${story} is aₙ${measure}. The rule is a₁ = ${num(b)}, aₙ = ${num(r)}aₙ₋₁${LATER}. Write an explicit formula aₙ = a · rⁿ⁻¹.`,
-          [
-            ["Part 1: a₁", a],
-            ["Part 1: d", d],
-            ["Part 2: a", b],
-            ["Part 2: r", r],
-          ],
-          "In part 1, calculate the value for n = 1. In part 2, look at the number that multiplies the previous term.",
-        );
-  },
-);
+/** Each question has four parts: both directions for both types of sequence. */
+const bothFormulas = (i: number): Question => {
+  const block = Math.floor(i / 16);
+  const whole = ([a, r]: [number, number]): [R, R] => [int(a), int(r)];
+  const [a, d] = at(STEPS, i);
+  const [a2, d2] = at(STEPS, i + 7 + block);
+  const [b, r] = whole(at(INDEXED, i + 5 + 3 * block));
+  const [b2, r2] = whole(at(INDEXED, i + 10 + 5 * block));
+  const parts: [text: string, toExplicit: boolean, options: string[]][] = [
+    [adds(a, d), true, explicitOptions(false, a, d)],
+    [`aₙ = ${exponential(b, r)}`, false, recursiveOptions(true, b, r)],
+    [multiplies(b2, r2), true, explicitOptions(true, b2, r2)],
+    [`aₙ = ${linear(d2, minus(a2, d2))}`, false, recursiveOptions(false, a2, d2)],
+  ];
+  const order = [0, 1, 2, 3].map((k) => parts[(k + i) % 4]);
+  return q(
+    `Change each formula to the other form of the same sequence. Each recursive rule is for n ≥ 2. ${order.map(([text], k) => `Part ${k + 1}: ${text}.`).join(" ")}`,
+    order.map(([, toExplicit, options], k) => matchField(k + 1, toExplicit, options)),
+    "First decide if the sequence adds or multiplies. Calculate its first two or three terms from the given formula. The correct option gives the same terms.",
+  );
+};
 
 // ---------- 299: terms from a recursive rule ----------
 

@@ -17,3 +17,17 @@ export const later = <T>(make: () => T) => {
   let value: T | undefined;
   return () => (value ??= make());
 };
+
+/** Takes the first forms with different text from a generator that shows the same text in two forms. */
+export const unrepeated = (make: SkillQuestions["make"]): SkillQuestions["make"] => {
+  const seeds = later(() => {
+    const seen = new Map<string, number>();
+    for (let seed = 0; seen.size < FORMS; seed++) {
+      const { prompt, chart, fields } = make(seed);
+      const text = JSON.stringify([prompt, chart, fields.map(([label]) => label)]);
+      if (!seen.has(text)) seen.set(text, seed);
+    }
+    return [...seen.values()];
+  });
+  return (form) => make(seeds()[form]);
+};

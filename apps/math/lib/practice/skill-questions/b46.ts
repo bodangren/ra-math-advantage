@@ -220,66 +220,9 @@ const shuffle = (list: number[], i: number) => {
 
 const classifyTriangles = rotate(
   (i) => {
-    const [a, b, c] = sidesOf((i * 2) % 3, i, 11);
-    const u = at(UNITS, i);
-    const order = shuffle([a, b, c], i);
-    const object = at(
-      ["A triangle", "A triangular frame", "A triangular sign", "A triangular plot of land"],
-      i,
-    );
-    return q(
-      `${object} has sides of ${order[0]} ${u}, ${order[1]} ${u} and ${order[2]} ${u}. Compare the squares of the sides. Then classify the triangle by its angles.`,
-      [
-        ["Square of the longest side", c * c],
-        ["Sum of the squares of the other two sides", a * a + b * b],
-        ["Type of triangle", KINDS[kind(a, b, c)], KINDS],
-      ],
-      "Find the longest side first. Compare its square with the sum of the other two squares.",
-    );
-  },
-  (i) => {
-    const type = (i + 1) % 3;
-    const [x, y, ux, uy, vx, vy] = draw(
-      i,
-      12,
-      (r) => [r(-5, 4), r(-5, 4), r(1, 7), r(-4, 6), r(-4, 6), r(1, 7)],
-      ([, , ux, uy, vx, vy]) => {
-        const s = [ux * ux + uy * uy, vx * vx + vy * vy, (ux - vx) ** 2 + (uy - vy) ** 2].sort(
-          (a, b) => a - b,
-        );
-        const gap = s[0] + s[1] - s[2];
-        return (
-          ux * vy !== uy * vx &&
-          s[1] < s[2] &&
-          (uy !== 0 || vx !== 0) &&
-          Math.abs(gap) < 0.45 * s[2] &&
-          (type === 1 ? gap === 0 : type === 0 ? gap > 0 : gap < 0)
-        );
-      },
-    );
-    const s = [ux * ux + uy * uy, vx * vx + vy * vy, (ux - vx) ** 2 + (uy - vy) ** 2].sort(
-      (a, b) => a - b,
-    );
-    const corners = [
-      [x, y],
-      [x + ux, y + uy],
-      [x + vx, y + vy],
-    ];
-    const [X, Y, Z] = [0, 1, 2].map((k) => corners[(k + i) % 3]);
-    return q(
-      `A triangle has vertices X${point(X)}, Y${point(Y)} and Z${point(Z)}. Find the square of the length of each side. Then classify the triangle by its angles.`,
-      [
-        ["Largest squared side length", s[2]],
-        ["Sum of the other two squared side lengths", s[0] + s[1]],
-        ["Type of triangle", KINDS[type], KINDS],
-      ],
-      "For each side, square the change in x and the change in y. Add the two squares. You do not need the square roots.",
-    );
-  },
-  (i) => {
     const [a, b] = draw(
       i,
-      13,
+      213,
       (r) => [r(4, 24), r(5, 30)],
       ([a, b]) => {
         const edge = Math.sqrt(a * a + b * b);
@@ -485,28 +428,6 @@ const spaceDistance = rotate(
         [`FG, in units, ${TENTH}`, round(Math.sqrt(s), 1)],
       ],
       "Subtract the coordinates on each axis. Square each change and add the three squares.",
-    );
-  },
-  (i) => {
-    const { start, end } = spaceMove(i, 33, -7, 7);
-    const axis = i % 3;
-    const C = start.map((v, j) => (j === axis ? end[j] : v));
-    const corner = (mask: number) => start.map((v, j) => ((mask >> j) & 1 ? end[j] : v));
-    const first = at([1, 2, 5, 3, 6, 4], i);
-    const mask = first === 1 << axis ? 7 - first : first;
-    // Each wrong point has one coordinate that is not on a face of the solid.
-    const wrong = [1, 3, 6].map((step, j) =>
-      corner(mask ^ step).map((v, k) =>
-        k === j ? ([v + 1, v - 1, v + 2].find((w) => w !== start[k] && w !== end[k]) ?? v) : v,
-      ),
-    );
-    return q(
-      `You graph a rectangular solid with edges parallel to the axes. A${point(start)} and B${point(end)} are opposite vertices. One edge starts at A and is parallel to the ${AXES[axis]}-axis. It ends at vertex C. Find C. Then choose the point that is also a vertex of the solid.`,
-      [
-        ...AXES.map((n, j): Field => [`${n}-coordinate of C`, C[j]]),
-        choice("Also a vertex", point(corner(mask)), ...wrong.map(point)),
-      ],
-      "Each vertex uses the x-coordinate of A or B, the y-coordinate of A or B, and the z-coordinate of A or B.",
     );
   },
   (i) => {
@@ -955,22 +876,31 @@ const trigArea = rotate(
     );
   },
   (i) => {
-    const [X, Y, Z] = at(NAMES, i + 2);
-    const [A, c] = draw(
+    const [object, part, u] = at(
+      [
+        ["A tent has", "equal triangular sides", "ft"],
+        ["A glass roof has", "equal triangular panels", "m"],
+        ["A park has", "equal triangular flower beds", "m"],
+        ["A quilt has", "equal triangular pieces", "inches"],
+      ],
+      i,
+    );
+    const n = 3 + (i % 5);
+    const [b, c, A] = draw(
       i,
       64,
-      (r) => [i % 3 === 0 ? at([30, 60], r(0, 1)) : r(18, 72), r(6, 40)],
-      ([A, c]) => A !== 45 && clear(1, c * sin(A), (c * c * sin(A) * cos(A)) / 2),
+      (r) => [r(5, 24), r(5, 24), r(25, 82)],
+      ([b, c, A]) =>
+        b !== c && clear(1, c * sin(A), (b * c * sin(A)) / 2, (n * b * c * sin(A)) / 2),
     );
-    const u = at(["cm", "m", "inches"], i);
     return q(
-      `In triangle ${X}${Y}${Z}, angle ${X} = ${A}°, angle ${Y} = ${90 - A}° and ${X}${Y} = ${c} ${u}. Find angle ${Z}. Then find side ${Y}${Z} and the area. ${DEGREE_MODE}`,
+      `${object} ${n} ${part}. In each triangle, two sides are ${b} ${u} and ${c} ${u} long. The angle between these sides is ${A}°. Use the ${b} ${u} side as the base. Find the height and the area of one triangle. Then find the total area of the ${n} triangles. ${DEGREE_MODE}`,
       [
-        [`Angle ${Z}, in degrees`, 90],
-        [`${Y}${Z} in ${u}, ${TENTH}`, round(c * sin(A), 1)],
-        [`Area in square ${u}, ${TENTH}`, round((c * c * sin(A) * cos(A)) / 2, 1)],
+        [`Height in ${u}, ${TENTH}`, round(c * sin(A), 1)],
+        [`Area of one triangle in square ${u}, ${TENTH}`, round((b * c * sin(A)) / 2, 1)],
+        [`Total area in square ${u}, ${TENTH}`, round((n * b * c * sin(A)) / 2, 1)],
       ],
-      "Find the third angle first. It shows the type of triangle. Then find the two sides next to the third angle.",
+      "The height is opposite the given angle in a right triangle. The other given side is the hypotenuse. Use the area before you round it to find the total.",
     );
   },
   (i) => {
@@ -1156,32 +1086,6 @@ const ambiguous = rotate(
         ["Number of different triangles (0, 1 or 2)", count],
       ],
       "The distance h is a leg of a right triangle with hypotenuse b and angle A. Then compare side a with h and with side b.",
-    );
-  },
-  (i) => {
-    const [A, a, b] = draw(
-      i,
-      82,
-      (r) => [r(24, 60), r(5, 24), r(7, 30)],
-      ([A, a, b]) => {
-        if (!(a > b * sin(A) + 0.4 && a < b - 0.5)) return false;
-        const B = asin((b * sin(A)) / a);
-        const [c1, c2] = [180 - A - B, B - A].map((C) => (a * sin(C)) / sin(A));
-        return c2 > 1.5 && clear(1, B, c1, c2);
-      },
-    );
-    const B = asin((b * sin(A)) / a);
-    const u = at(UNITS, i + 1);
-    const side = (C: number) => round((a * sin(C)) / sin(A), 1);
-    return q(
-      `${SSA} A = ${A}°, a = ${a} ${u} and b = ${b} ${u}. Two triangles are possible. Solve the two triangles. ${DEGREE_MODE}`,
-      [
-        [`Acute angle B in degrees, ${TENTH}`, round(B, 1)],
-        [`Obtuse angle B in degrees, ${TENTH}`, round(180 - B, 1)],
-        [`c in ${u} for the acute angle B, ${TENTH}`, side(180 - A - B)],
-        [`c in ${u} for the obtuse angle B, ${TENTH}`, side(B - A)],
-      ],
-      "Use the Law of Sines to find sin B. Two angles between 0° and 180° have this sine. Find angle C for each one.",
     );
   },
   (i) => {
@@ -1422,28 +1326,6 @@ const selectLaw = rotate(
       "Mark the known parts. Then find which side is opposite the largest angle.",
     );
   },
-  (i) => {
-    const [A, a, b] = draw(
-      i,
-      96,
-      (r) => [r(35, 118), r(60, 240), r(40, 200)],
-      ([A, a, b]) => {
-        const B = asin((b * sin(A)) / a);
-        return a > b + 5 && A !== 90 && B > 15 && 180 - A - B > 12 && clear(1, B, 180 - A - B);
-      },
-    );
-    const B = asin((b * sin(A)) / a);
-    const move = at(["A trail", "A road", "A boat route"], i);
-    return q(
-      `${move} goes straight from A to C, then straight from C to B, then straight back to A. AC = ${b} m and CB = ${a} m. The angle at A between the routes AC and AB is ${A}°. Select a law for the first step. Find the angles at B and C. ${DEGREE_MODE}`,
-      [
-        ...lawFields(2, 0),
-        [`Angle B in degrees, ${TENTH}`, round(B, 1)],
-        [`Angle C in degrees, ${TENTH}`, round(180 - A - B, 1)],
-      ],
-      "Draw triangle ABC and mark the known parts. Check which side is opposite the known angle.",
-    );
-  },
 );
 
 // ---------- 576: radius, diameter, circumference ----------
@@ -1560,7 +1442,6 @@ const circumference = rotate(
 // ---------- 578: all circles are similar ----------
 
 const CENTERS = ["PQ", "AB", "MN", "KL", "CD", "FG"];
-const LETTERS = ["rs", "ab", "mn", "tu", "cd"];
 const ratioText = (top: number, bottom: number) => {
   const g = gcd(top, bottom);
   return bottom === g ? `${top / g}` : `${top / g}/${bottom / g}`;
@@ -1585,87 +1466,6 @@ const similarCircles = rotate(
         ["Final y-coordinate of the image of X", y + b],
       ],
       "The translation moves one center to the other center. The scale factor compares the new radius with the old radius.",
-    );
-  },
-  (i) => {
-    const [P, Q] = at(CENTERS, i + 1);
-    const [u, v] = at(LETTERS, i);
-    const [m, n] = draw(
-      i,
-      112,
-      (r) => [r(1, 9), r(1, 9)],
-      ([m, n]) => m !== n && gcd(m, n) === 1,
-    );
-    const R = `${m === 1 ? "" : m}${u}`;
-    const S = `${n === 1 ? "" : n}${v}`;
-    const over = (a: string, b: string) => `${a}/${b.length > 1 ? `(${b})` : b}`;
-    const reverse = i % 2 === 1;
-    const [from, to, one, two] = reverse ? [Q, P, S, R] : [P, Q, R, S];
-    return q(
-      `Circle ${P} has radius ${R}. Circle ${Q} has radius ${S}. The letters ${u} and ${v} are any positive numbers. Complete the proof that the circles are similar. Translate ${from} to ${to}. Let X be the image of a point on circle ${from}. Then dilate with center ${to} so that circle ${from} maps onto circle ${to}.`,
-      [
-        choice(
-          `Step 1: after the translation, the distance from ${to} to X is`,
-          one,
-          two,
-          `${R} + ${S}`,
-          over(two, one),
-        ),
-        choice(
-          "Step 2: the scale factor of the dilation is",
-          over(two, one),
-          over(one, two),
-          `${two} − ${one}`,
-          `(${two})(${one})`,
-        ),
-        choice(
-          `Step 3: after the dilation, the distance from ${to} to the image of X is`,
-          two,
-          one,
-          over(two, one),
-          `${R} + ${S}`,
-        ),
-      ],
-      "A translation keeps every distance. A dilation multiplies every distance from its center by the scale factor.",
-    );
-  },
-  (i) => {
-    const [P, Q] = at(CENTERS, i + 2);
-    const [r, s] = draw(
-      i,
-      113,
-      (r) => [r(2, 15), r(2, 15)],
-      ([r, s]) => Math.abs(r - s) > 1 && Math.abs(s - r) * r !== s,
-    );
-    const u = at(UNITS, i);
-    const sizes = ["Too large", "Too small", "The correct size with the wrong center"];
-    if (i % 3 === 2) {
-      const gap = r * (1 + (i % 4));
-      return q(
-        `Circle ${P} has a radius of ${r} ${u}. Circle ${Q} has a radius of ${s} ${u}. The centers are ${gap} ${u} apart. A student wants to prove that the circles are similar. The student translates ${P} to ${Q}. Then the student dilates with center ${P} and scale factor ${ratioText(s, r)}. The final image is not circle ${Q}. Find the mistake. ${FRACTION}`,
-        [
-          [`Radius of the student's final image, in ${u}`, s],
-          [`Distance from ${P} to the center of the final image, in ${u}`, (gap * s) / r],
-          [`Compared with circle ${Q}, the student's final image is`, sizes[2], sizes],
-        ],
-        `The dilation multiplies each distance from ${P} by the scale factor. This includes the distance from ${P} to ${Q}.`,
-      );
-    }
-    // Two common mistakes: the reverse factor, and the difference as a factor.
-    const factor = i % 3 === 0 ? ratioText(r, s) : `${Math.abs(s - r)}`;
-    const image = i % 3 === 0 ? (r * r) / s : Math.abs(s - r) * r;
-    return q(
-      `Circle ${P} has a radius of ${r} ${u}. Circle ${Q} has a radius of ${s} ${u}. A student wants to prove that they are similar. The student translates ${P} to ${Q}. Then the student dilates with center ${Q} and scale factor ${factor}. The image is not circle ${Q}. Find and correct the mistake. ${FRACTION}`,
-      [
-        [`Radius of the student's image, in ${u}`, image],
-        ["Correct scale factor", s / r],
-        [
-          `Compared with circle ${Q}, the student's image is`,
-          image > s ? "Too large" : "Too small",
-          sizes,
-        ],
-      ],
-      "Multiply the first radius by the student's scale factor. Compare the result with the second radius.",
     );
   },
   (i) => {
@@ -1799,7 +1599,7 @@ const arcMeasures = rotate(
     const type = (i + 1) % 3;
     const [n, k] = draw(
       i,
-      124,
+      224,
       (r) => [at([5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36], r(0, 11)), r(2, 30)],
       ([n, k]) => k < n - 1 && (type === 0 ? 2 * k < n : type === 1 ? 2 * k === n : 2 * k > n),
     );
@@ -1848,17 +1648,10 @@ const arcMeasures = rotate(
 // ---------- 581: arcs, chords and the center ----------
 
 /** Half of the chord, distance from the center and radius. */
-const chordParts = (i: number, salt: number) =>
-  draw(
-    i,
-    salt,
-    (r) => {
-      const [a, b, c] = at(TRIPLES, r(0, TRIPLES.length - 1));
-      const k = at([1, 1, 2, 0.5, 0.1], r(0, 4));
-      return (r(0, 1) ? [a, b, c] : [b, a, c]).map((v) => round(v * k, 1));
-    },
-    ([, , c]) => c > 1.5 && c < 75,
-  );
+const chordParts = (i: number, shift: number) => {
+  const [a, b, c] = at(TRIPLES, i + shift);
+  return Math.floor(i / TRIPLES.length) % 2 ? [a, b, c] : [b, a, c];
+};
 const linearPair = (
   i: number,
   salt: number,
@@ -1878,7 +1671,7 @@ const linearPair = (
 
 const chordsAndArcs = rotate(
   (i) => {
-    const [half, d, r] = chordParts(i, 131);
+    const [half, d, r] = chordParts(i, 0);
     const u = at(UNITS, i);
     return q(
       `A circle has a radius of ${r} ${u}. The perpendicular distance from the center to a chord is ${d} ${u}. Find half of the chord. Then find the length of the chord.`,
@@ -1887,21 +1680,6 @@ const chordsAndArcs = rotate(
         [`Length of the chord, in ${u}`, round(2 * half, 1)],
       ],
       "Draw the radius to one end of the chord. The perpendicular from the center divides the chord into two equal parts.",
-    );
-  },
-  (i) => {
-    const [half, d, r] = chordParts(i, 132);
-    const arc = Math.round(2 * asin(half / r));
-    const u = at(UNITS, i + 1);
-    return q(
-      `In circle P, radius PQ is perpendicular to chord RS at T. T is between P and Q. PQ = ${r} ${u} and RS = ${round(2 * half, 1)} ${u}. Minor arc RS measures about ${arc}°. Find RT, PT and TQ. Then use ${arc}° to find the measure of minor arc RQ.`,
-      [
-        [`RT, in ${u}`, half],
-        [`PT, in ${u}`, d],
-        [`TQ, in ${u}`, round(r - d, 1)],
-        ["Minor arc RQ, in degrees", arc / 2],
-      ],
-      "A radius that is perpendicular to a chord divides the chord and its arc into two equal parts. PR is also a radius.",
     );
   },
   (i) => {
@@ -1919,36 +1697,9 @@ const chordsAndArcs = rotate(
     );
   },
   (i) => {
-    const u = at(UNITS, i + 2);
-    if (i % 2) {
-      const [a, b, c, d, x] = linearPair(i, 134, (v) => v > 4 && v < 60);
-      const half = 5 + ((i * 7) % 23);
-      return q(
-        `In circle K, chords AB and CD are each ${2 * half} ${u} long. M is the point of AB nearest to K. N is the point of CD nearest to K. KM = (${lin(a, b)}) ${u} and KN = (${lin(c, d)}) ${u}. Find x, KM and AM.`,
-        [
-          ["x", x],
-          [`KM, in ${u}`, a * x + b],
-          [`AM, in ${u}`, half],
-        ],
-        "Equal chords in one circle are the same distance from the center. KM is perpendicular to AB.",
-      );
-    }
-    const [a, b, c, d, x] = linearPair(i, 135, (v) => v > 4 && v < 60, 2);
-    return q(
-      `In circle K, two chords AB and CD are the same distance from the center. KM is perpendicular to AB at M. AM = (${lin(a, b)}) ${u} and CD = (${lin(c, d)}) ${u}. Find x, AM and CD.`,
-      [
-        ["x", x],
-        [`AM, in ${u}`, a * x + b],
-        [`CD, in ${u}`, 2 * (a * x + b)],
-      ],
-      "Chords at the same distance from the center are equal. M divides AB into two equal parts.",
-    );
-  },
-  (i) => {
-    const [p, s, r] = chordParts(i, 136);
-    const above = i % 3 !== 1;
+    const [half, d, r] = chordParts(i, 6);
     // A floor above the center must be wide, or the space has almost no height.
-    const [half, d] = above || p > s ? [p, s] : [s, p];
+    const above = half < d || i % 3 !== 1;
     const thing = at(["tunnel", "greenhouse", "pipe with a flat floor"], i);
     return q(
       `The end of a ${thing} has the shape of part of a circle. The radius of the circle is ${r} ft. The flat floor is a chord, and it is ${round(2 * half, 1)} ft wide. The center of the circle is ${above ? "above" : "below"} the floor. Find the distance from the center to the floor. Then find the height from the middle of the floor to the highest point.`,
@@ -1992,18 +1743,6 @@ const inscribedAngles = rotate(
     );
   },
   (i) => {
-    const [a, b, c, d, x] = linearPair(i, 142, (v) => v > 15 && v < 120);
-    return q(
-      `A, B, C and D are on one circle. C and D are on the same side of line AB. Angles ACB and ADB intercept the same arc AB. Angle ACB measures ${deg(a, b)}. Angle ADB measures ${deg(c, d)}. Find x, angle ACB and the intercepted arc AB.`,
-      [
-        ["x", x],
-        ["Angle ACB, in degrees", a * x + b],
-        ["Intercepted arc AB, in degrees", 2 * (a * x + b)],
-      ],
-      "Compare two inscribed angles that intercept the same arc. Find the angle before the arc.",
-    );
-  },
-  (i) => {
     const t = draw(
       i,
       143,
@@ -2037,129 +1776,28 @@ const inscribedAngles = rotate(
       "The three arcs make the full circle. Each angle intercepts the arc opposite it.",
     );
   },
-  (i) => {
-    const [a, b, c, d, x] = linearPair(i, 145, (v) => v > 15 && v < 140, 2);
-    return q(
-      `Inscribed angle PQR measures ${deg(a, b)}. Its intercepted arc PR measures ${deg(c, d)}. Find x, the angle and the arc.`,
-      [
-        ["x", x],
-        ["Angle PQR, in degrees", a * x + b],
-        ["Arc PR, in degrees", 2 * (a * x + b)],
-      ],
-      "Write an equation that shows how the arc compares with the inscribed angle.",
-    );
-  },
 );
 
 // ---------- 583: inscribed angle theorems ----------
 
-const SEMI_REASONS = [
-  "Two sides are radii, so the triangle is isosceles",
-  "The angles of a triangle add to 180°",
-  "The angle intercepts a semicircle of 180°",
-  "The two triangles have the same area",
-];
-const QUAD_REASONS = [
-  "The two arcs together make the full circle",
-  "An inscribed angle is half of its intercepted arc",
-  "Half of 360° is 180°",
-  "Opposite sides of the quadrilateral are parallel",
-];
-
 const inscribedTheorems = rotate(
   (i) => {
-    const a = draw(
-      i,
-      151,
-      (r) => r(14, 76),
-      (v) => v !== 45,
-    );
-    const asks = [
-      "Why is angle OCA equal to angle OAC?",
-      "Why is angle OAC + angle ACB + angle OBC = 180°?",
-      "Use the inscribed angle theorem. Why is angle ACB equal to 90°?",
-    ];
+    const a = 10 + ((i * 13) % 71);
     return q(
-      `AB is a diameter of a circle with center O. C is a different point on the circle. Radius OC is drawn. Angle OAC measures ${a}°. Complete the proof that angle ACB is a right angle.`,
-      [
-        ["Angle OCA, in degrees", a],
-        ["Angle OCB, in degrees", 90 - a],
-        ["Angle OBC, in degrees", 90 - a],
-        [asks[i % 3], SEMI_REASONS[i % 3], SEMI_REASONS],
-      ],
-      "Compare the lengths OA, OB and OC. Look at triangles AOC and BOC first. Then look at triangle ABC.",
-    );
-  },
-  (i) => {
-    const [a, b, c, d, x] = draw(
-      i,
-      152,
-      (r) => {
-        const [a, b, c, x] = [r(1, 8), r(-15, 25), r(1, 8), r(4, 22)];
-        return [a, b, c, 90 - a * x - b - c * x, x];
-      },
-      ([a, b, c, d, x]) => Math.abs(d) <= 30 && a * x + b > 9 && c * x + d > 9 && a * x + b !== 45,
-    );
-    return q(
-      `AB is a diameter of a circle. C is another point on the circle. In triangle ABC, angle A measures ${deg(a, b)} and angle B measures ${deg(c, d)}. Find angle C, x and angle B.`,
+      `AB is a diameter of a circle. C is another point on the circle. In triangle ABC, angle A measures ${a}°. Find angle C, angle B and the arc AC that does not contain B.`,
       [
         ["Angle C, in degrees", 90],
-        ["x", x],
-        ["Angle B, in degrees", c * x + d],
+        ["Angle B, in degrees", 90 - a],
+        ["Arc AC that does not contain B, in degrees", 180 - 2 * a],
       ],
-      "Find the arc that angle C intercepts. Then use the sum of the angles of the triangle.",
-    );
-  },
-  (i) => {
-    const [a, b, c, d, x, B] = draw(
-      i,
-      153,
-      (r) => {
-        const [a, b, c, x] = [r(1, 9), r(-15, 30), r(1, 9), r(6, 25)];
-        return [a, b, c, 180 - a * x - b - c * x, x, r(52, 128)];
-      },
-      ([a, b, c, d, x, B]) =>
-        Math.abs(d) <= 40 && a * x + b > 40 && c * x + d > 40 && a * x + b !== 90 && B !== 90,
-    );
-    return q(
-      `A, B, C and D are in this order on a circle. They are the vertices of quadrilateral ABCD. Angle A measures ${deg(a, b)}. Angle C measures ${deg(c, d)}. Angle B measures ${B}°. Find x, angle A and angle D.`,
-      [
-        ["x", x],
-        ["Angle A, in degrees", a * x + b],
-        ["Angle D, in degrees", 180 - B],
-      ],
-      "Find the pairs of opposite angles. The arcs of two opposite angles together make the full circle.",
-    );
-  },
-  (i) => {
-    const arc = draw(
-      i,
-      154,
-      (r) => r(110, 250),
-      (v) => v !== 180,
-    );
-    const asks = [
-      "Why is arc BCD + arc BAD = 360°?",
-      "Why is angle A equal to one half of arc BCD?",
-      "Why do the two half arcs add to 180°?",
-    ];
-    const k = (i + 1) % 3;
-    return q(
-      `Quadrilateral ABCD is inscribed in a circle. Arc BCD goes from B through C to D and measures ${arc}°. Complete the proof that angles A and C are supplementary.`,
-      [
-        ["Angle A, in degrees", arc / 2],
-        ["Arc BAD (from B through A to D), in degrees", 360 - arc],
-        ["Angle C, in degrees", 180 - arc / 2],
-        [asks[k], QUAD_REASONS[k], QUAD_REASONS],
-      ],
-      "Vertex A is not on arc BCD, so angle A intercepts this arc. Find the arc that angle C intercepts.",
+      "Find the arc that angle C intercepts. Then use the sum of the angles of the triangle. Angle B intercepts arc AC.",
     );
   },
   (i) => {
     const pass = i % 2 === 0;
     const [J, L] = draw(
       i,
-      155,
+      255,
       (r) => {
         const J = r(18, 72);
         return [J, pass ? 90 - J : 90 - J + at([-4, -2, -1, 1, 2, 3], r(0, 5))];
@@ -2191,22 +1829,9 @@ const tangentProblems = rotate(
         ["Angle OAP, in degrees", 90],
         direct ? ["Angle APB, in degrees", 180 - t] : ["Angle AOB, in degrees", t],
         ["Angle APO, in degrees", (180 - t) / 2],
+        ["Minor arc AB, in degrees", t],
       ],
-      "A radius to a point of tangency is perpendicular to the tangent. Use the angle sum of quadrilateral PAOB.",
-    );
-  },
-  (i) => {
-    const [a, b, c, d, x] = linearPair(i, 162, (v) => v > 7 && v < 60);
-    const r = 3 + ((i * 5) % 17);
-    const u = at(UNITS, i);
-    return q(
-      `PA and PB are tangent segments from point P to a circle with center O. A and B are on the circle. PA = (${lin(a, b)}) ${u}, PB = (${lin(c, d)}) ${u} and OA = ${r} ${u}. Find x, PA and the perimeter of quadrilateral PAOB.`,
-      [
-        ["x", x],
-        [`PA, in ${u}`, a * x + b],
-        [`Perimeter of PAOB, in ${u}`, 2 * (a * x + b + r)],
-      ],
-      "Tangent segments from the same point outside the circle are equal. OA and OB are both radii.",
+      "A radius to a point of tangency is perpendicular to the tangent. Line PO divides the figure into two equal right triangles.",
     );
   },
   (i) => {
@@ -2247,30 +1872,24 @@ const tangentProblems = rotate(
     );
   },
   (i) => {
-    if (i % 2) {
-      const f = 12 + ((i * 23) % 67);
-      return q(
-        `PT is tangent to circle O at T. Line PO crosses the circle first at Q. Angle TPO measures ${f}°. Find angle OTP, angle TOP and the measure of minor arc TQ.`,
-        [
-          ["Angle OTP, in degrees", 90],
-          ["Angle TOP, in degrees", 90 - f],
-          ["Minor arc TQ, in degrees", 90 - f],
-        ],
-        "Find the angle between the tangent and radius OT. Then use the angle sum of triangle OTP.",
-      );
-    }
-    const [r, t, h] = draw(
-      i,
-      166,
-      (r) => {
-        const [a, b, c] = at(TRIPLES, i / 2);
-        return r(0, 1) ? [a, b, c] : [b, a, c];
-      },
-      () => true,
-    );
-    const u = at(UNITS, i / 2);
+    const f = 12 + ((i * 23) % 67);
     return q(
-      `PT is tangent to circle O at T. The radius is ${r} ${u}. Segment PO crosses the circle at Q, and PQ = ${h - r} ${u}. Find PO. Then find the length of the tangent segment PT.`,
+      `PT is tangent to circle O at T. Line PO crosses the circle first at Q. Angle TPO measures ${f}°. Find angle OTP, angle TOP and the measure of minor arc TQ.`,
+      [
+        ["Angle OTP, in degrees", 90],
+        ["Angle TOP, in degrees", 90 - f],
+        ["Minor arc TQ, in degrees", 90 - f],
+      ],
+      "Find the angle between the tangent and radius OT. Then use the angle sum of triangle OTP.",
+    );
+  },
+  (i) => {
+    const block = Math.floor(i / TRIPLES.length);
+    const [a, b, h] = at(TRIPLES, i).map((n) => round(n * (block < 2 ? 1 : 1.1), 1));
+    const [r, t] = block % 2 ? [a, b] : [b, a];
+    const u = at(UNITS, i);
+    return q(
+      `PT is tangent to circle O at T. The radius is ${r} ${u}. Segment PO crosses the circle at Q, and PQ = ${round(h - r, 1)} ${u}. Find PO. Then find the length of the tangent segment PT.`,
       [
         [`PO, in ${u}`, h],
         [`PT, in ${u}`, t],
@@ -2397,32 +2016,55 @@ export const b46: SkillQuestions[] = [
   skill("find-the-midpoint-of-a-segment-in-three-dimensional-space-an", spaceMidpoint),
   skill("graph-a-rectangular-solid-and-find-the-distance-between-two", spaceDistance),
   skill("apply-special-right-triangle-ratios-to-solve-real-world-prob", specialContext),
-  skill("solve-problems-involving-angles-of-elevation-and-depression", elevation),
+  skill(
+    "solve-problems-involving-angles-of-elevation-and-depression",
+    rotate(...only(elevation, 5, 1)),
+  ),
   skill(
     "use-trigonometry-to-find-areas-of-triangles-and-solve-indire",
     rotate(...only(trigArea, 5, 0, 1, 3, 4)),
   ),
   skill("find-a-height-from-two-angles-of-elevation", rotate(...only(trigArea, 5, 2))),
-  skill("apply-the-law-of-sines-to-find-missing-sides-and-angles-in-o", lawOfSines),
+  skill(
+    "apply-the-law-of-sines-to-find-missing-sides-and-angles-in-o",
+    rotate(...only(lawOfSines, 4, 0, 1, 3)),
+  ),
   skill("determine-whether-a-triangle-has-no-solution-one-solution-or", ambiguous),
   skill("determine-whether-to-use-law-of-sines-or-law-of-cosines-and", selectLaw),
   skill("find-radius-diameter-and-circumference-given-any-one-of-thes", circumference),
   skill("prove-that-all-circles-are-similar", similarCircles),
-  skill("find-central-angle-measures-and-arc-measures-in-degrees-clas", arcMeasures),
-  skill("use-relationships-among-arcs-chords-and-central-angles-apply", chordsAndArcs),
+  skill(
+    "find-central-angle-measures-and-arc-measures-in-degrees-clas",
+    rotate(...only(arcMeasures, 5, 0, 3)),
+  ),
+  skill(
+    "use-relationships-among-arcs-chords-and-central-angles-apply",
+    rotate(...only(chordsAndArcs, 3, 0, 2)),
+  ),
   skill("find-the-measure-of-inscribed-angles-and-their-intercepted-a", inscribedAngles),
   skill("prove-theorems-about-inscribed-angles-and-apply-properties-o", inscribedTheorems),
   skill(
     "find-angle-measures-involving-tangents-find-perimeters-of-po",
-    rotate(...only(tangentProblems, 5, 1, 2, 3)),
+    rotate(...only(tangentProblems, 5, 1, 2)),
   ),
   skill(
     "use-the-right-angle-between-a-tangent-and-a-radius",
-    rotate(...only(tangentProblems, 5, 0, 4)),
+    rotate(...only(tangentProblems, 5, 0, 3)),
   ),
   skill(
     "identify-the-number-of-common-tangents-to-pairs-of-circles-d",
     rotate(...only(commonTangents, 5, 0, 2, 4)),
   ),
   skill("test-if-a-segment-is-tangent-to-a-circle", rotate(...only(commonTangents, 5, 1, 3))),
+  skill(
+    "use-an-angle-of-elevation-to-find-a-height-or-a-distance",
+    rotate(...only(elevation, 5, 0, 3)),
+  ),
+  skill("find-an-angle-with-the-law-of-sines", rotate(...only(lawOfSines, 4, 2))),
+  skill("write-and-solve-equations-for-arc-measures", rotate(...only(arcMeasures, 5, 1, 2, 4))),
+  skill(
+    "use-equal-chords-and-equal-arcs-to-find-arc-measures",
+    rotate(...only(chordsAndArcs, 3, 1)),
+  ),
+  skill("find-lengths-with-a-tangent-and-a-radius", rotate(...only(tangentProblems, 5, 4))),
 ];

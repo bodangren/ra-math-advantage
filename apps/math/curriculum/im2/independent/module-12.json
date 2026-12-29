@@ -23,7 +23,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.12.1.identify-the-axis-of-symmetry-vertex-and-end-behavior-of-a-q",
+        "skill": "",
         "question": "Use the graph. Find the vertex of the parabola. Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(-1,4)",
@@ -42,7 +42,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.12.1.identify-the-axis-of-symmetry-vertex-and-end-behavior-of-a-q",
+        "skill": "math.us-hs.skill.describe-left-and-right-end-behavior-from-a-function-graph",
         "question": "Use the graph. What happens to y when x goes far to the left and when x goes far to the right?",
         "options": [
           "y goes up on the left and up on the right",
@@ -56,7 +56,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.12.1.graph-quadratic-functions-using-key-features-or-a-table-of-v",
+        "skill": "",
         "question": "Find the vertex of y = 2x² − 16x + 25. Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(4,-7)",
@@ -76,7 +76,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.12.1.graph-quadratic-functions-using-key-features-or-a-table-of-v",
+        "skill": "",
         "question": "The height of a ball after t seconds is h = −5t² + 20t + 3 meters. Find the greatest height in meters.",
         "answer": 23,
         "wrong": [
@@ -199,7 +199,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.12.3.solve-quadratic-equations-by-finding-x-intercepts-of-the-rel",
+        "skill": "",
         "question": "The graph of y = f(x) is a parabola. It opens down. Its vertex is (3, −2). How many real solutions does f(x) = 0 have?",
         "answer": 0,
         "wrong": [
@@ -620,7 +620,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.12.9.source-objective-2",
+        "skill": "math.us-hs.skill.find-compositions-with-a-quadratic-outside-function",
         "question": "Let f(x) = x² + 1 and g(x) = x − 4. Find f(g(x)). Expand your answer.",
         "answer": {
           "polynomial": "x^2-8x+17"

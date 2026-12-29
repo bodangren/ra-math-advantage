@@ -19,7 +19,7 @@ const pick = (label: string, correct: string, options: string[]): Field => [
 const num = (x: number) => String(x).replace("-", "−");
 const pt = ([x, y]: Point) => `(${num(x)}, ${num(y)})`;
 const FRACTION_NOTE = "You can enter a fraction such as 3/4.";
-const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : Math.abs(a));
+
 /** The number as an integer or a fraction, for example −1/2. */
 const ratio = (x: number) => {
   const d = [1, 2, 3, 4, 5, 6].find((k) => Math.abs(x * k - Math.round(x * k)) < 1e-9) ?? 1;
@@ -38,14 +38,7 @@ const mono = (c: number, ...powers: Power[]) => {
 };
 /** The text after a term: " + 3", " − 3" or nothing. */
 const plus = (k: number) => (k === 0 ? "" : k > 0 ? ` + ${k}` : ` − ${-k}`);
-/** A sum such as 2x³ − x. */
-const sum = (...terms: [coefficient: number, power: number][]) =>
-  terms
-    .map(([c, n], i) => {
-      const text = mono(Math.abs(c), ["x", n]);
-      return i === 0 ? (c < 0 ? "−" : "") + text : (c < 0 ? " − " : " + ") + text;
-    })
-    .join("");
+
 /** A graph from straight parts. The description gives the same corners as the picture. */
 const joined = (points: Point[], comparison?: Point[]): Chart => ({
   kind: "curve",
@@ -114,157 +107,7 @@ const shapes: [number, number, number, number][] = [
   [2, 5, 3, -1],
   [1, 3, -1, 4],
 ];
-const AXES = [
-  "Symmetric about the y-axis, not about the origin",
-  "Symmetric about the origin, not about the y-axis",
-  "Not symmetric about the y-axis or the origin",
-];
-/** [terms of the polynomial, input to test, kind] */
-const evenOdd: [[number, number][], number, number][] = [
-  [
-    [
-      [1, 4],
-      [-3, 2],
-    ],
-    2,
-    0,
-  ],
-  [
-    [
-      [1, 3],
-      [-5, 1],
-    ],
-    2,
-    1,
-  ],
-  [
-    [
-      [1, 2],
-      [-4, 1],
-    ],
-    3,
-    2,
-  ],
-  [
-    [
-      [-1, 2],
-      [7, 0],
-    ],
-    3,
-    0,
-  ],
-  [
-    [
-      [2, 3],
-      [1, 1],
-    ],
-    2,
-    1,
-  ],
-  [
-    [
-      [1, 3],
-      [1, 2],
-      [-4, 1],
-    ],
-    2,
-    2,
-  ],
-  [
-    [
-      [2, 4],
-      [-5, 2],
-      [1, 0],
-    ],
-    2,
-    0,
-  ],
-  [
-    [
-      [-1, 3],
-      [6, 1],
-    ],
-    3,
-    1,
-  ],
-  [
-    [
-      [1, 3],
-      [4, 0],
-    ],
-    2,
-    2,
-  ],
-  [
-    [
-      [3, 2],
-      [-8, 0],
-    ],
-    2,
-    0,
-  ],
-  [
-    [
-      [1, 5],
-      [-9, 1],
-    ],
-    2,
-    1,
-  ],
-  [
-    [
-      [1, 4],
-      [2, 1],
-    ],
-    2,
-    2,
-  ],
-  [
-    [
-      [-1, 4],
-      [6, 2],
-    ],
-    3,
-    0,
-  ],
-  [
-    [
-      [4, 3],
-      [-7, 1],
-    ],
-    2,
-    1,
-  ],
-  [
-    [
-      [-2, 2],
-      [5, 1],
-      [3, 0],
-    ],
-    3,
-    2,
-  ],
-];
-const NONE = "None of these three";
-const THREE = ["The y-axis only", "The x-axis only", "The origin only", "All three", NONE];
-/** [equation, point on the graph, test of a point, symmetry] */
-const relations: [string, Point, (x: number, y: number) => boolean, string][] = [
-  ["x² + y² = 25", [3, 4], (x, y) => x * x + y * y === 25, "All three"],
-  ["x = y² − 3", [6, 3], (x, y) => x === y * y - 3, "The x-axis only"],
-  ["xy = 12", [2, 6], (x, y) => x * y === 12, "The origin only"],
-  ["x²y = 18", [3, 2], (x, y) => x * x * y === 18, "The y-axis only"],
-  ["x + y = 7", [2, 5], (x, y) => x + y === 7, NONE],
-  ["|x| + |y| = 8", [2, 6], (x, y) => Math.abs(x) + Math.abs(y) === 8, "All three"],
-  ["xy² = 20", [5, 2], (x, y) => x * y * y === 20, "The x-axis only"],
-  ["xy³ = 24", [3, 2], (x, y) => x * y ** 3 === 24, "The origin only"],
-  ["y = 2|x| − 7", [5, 3], (x, y) => y === 2 * Math.abs(x) - 7, "The y-axis only"],
-  ["x²y + x = 10", [2, 2], (x, y) => x * x * y + x === 10, NONE],
-  ["x² + 4y² = 40", [6, 1], (x, y) => x * x + 4 * y * y === 40, "All three"],
-  ["x = 3|y| + 1", [7, 2], (x, y) => x === 3 * Math.abs(y) + 1, "The x-axis only"],
-  ["x³ = 4y", [2, 2], (x, y) => x ** 3 === 4 * y, "The origin only"],
-  ["x² + y = 11", [3, 2], (x, y) => x * x + y === 11, "The y-axis only"],
-  ["xy + y = 15", [4, 3], (x, y) => x * y + y === 15, NONE],
-];
+
 const curves: [(u: number) => number, half: number, partner: number, isLine: boolean][] = [
   [(u) => u * u, 3, 5, true],
   [(u) => u ** 3 - 3 * u, 2.2, 3, false],
@@ -300,38 +143,6 @@ const symmetry = rotate(
     );
   },
   (i) => {
-    const [terms, x, kind] = at(evenOdd, i);
-    const f = (v: number) => terms.reduce((total, [c, n]) => total + c * v ** n, 0);
-    return q(
-      `Let f(x) = ${sum(...terms)}. Find two outputs. Then write f(−x) and decide which symmetry the full graph has.`,
-      [
-        [`f(${x})`, f(x)],
-        [`f(−${x})`, f(-x)],
-        pick("Symmetry of the full graph", AXES[kind], AXES),
-      ],
-      "Two outputs are not a proof. Replace x with −x in the whole rule. Compare the result with f(x) and with −f(x).",
-    );
-  },
-  (i) => {
-    const [equation, [a, b], test, kind] = at(relations, i);
-    const images: Point[] = [
-      [-a, b],
-      [a, -b],
-      [-a, -b],
-    ];
-    return q(
-      `The point ${pt([a, b])} is on the graph of ${equation}. Test the full graph for symmetry about the y-axis, the x-axis and the origin.`,
-      [
-        [
-          `How many of the points ${images.map(pt).join(", ")} are on the graph?`,
-          images.filter(([x, y]) => test(x, y)).length,
-        ],
-        pick("The graph is symmetric about", kind, THREE),
-      ],
-      "Replace x with −x, then y with −y, then both. The graph has the symmetry if the new equation is equivalent to the original equation.",
-    );
-  },
-  (i) => {
     const [g, half, u, isLine] = at(curves, i);
     const [h, k] = [at([2, -1, 1, 3, -2], i), at([-2, 1, 3], i)];
     const f = (x: number) => k + g(x - h);
@@ -357,117 +168,6 @@ const symmetry = rotate(
 
 // ---------- 638: relative and absolute extrema ----------
 
-/** A smooth curve through the left end, the turns and the right end. */
-const smooth = (points: Point[]): Chart => {
-  const last = points.length - 2;
-  const curve = points.slice(0, -1).flatMap(([x0, y0], j) => {
-    const [x1, y1] = points[j + 1];
-    return samples(x0, x1, 20, (x) => {
-      const t = (x - x0) / (x1 - x0);
-      if (j === 0) return y1 + (y0 - y1) * (1 - t) ** 2;
-      if (j === last) return y0 + (y1 - y0) * t ** 2;
-      return y0 + ((y1 - y0) * (1 - Math.cos(Math.PI * t))) / 2;
-    });
-  });
-  return {
-    kind: "curve",
-    points: curve,
-    description: `A smooth curve. From left to right it goes through ${points.map(pt).join(", ")}. It changes direction only at the points between the two ends.`,
-  };
-};
-/** The left end, two turns and the right end. */
-const closed: Point[][] = [
-  [
-    [0, 0],
-    [1, -5],
-    [4, 7],
-    [5, 3],
-  ],
-  [
-    [-3, 6],
-    [-1, 2],
-    [2, 5],
-    [4, -2],
-  ],
-  [
-    [-4, -3],
-    [-2, 4],
-    [1, -1],
-    [3, 8],
-  ],
-  [
-    [0, 4],
-    [2, 9],
-    [5, 1],
-    [6, 3],
-  ],
-  [
-    [-2, 7],
-    [0, -4],
-    [3, 2],
-    [5, -1],
-  ],
-  [
-    [-5, 1],
-    [-3, 6],
-    [0, -2],
-    [2, 4],
-  ],
-  [
-    [1, 3],
-    [3, 8],
-    [6, -3],
-    [8, 5],
-  ],
-  [
-    [-3, -6],
-    [0, 3],
-    [2, -2],
-    [4, 5],
-  ],
-  [
-    [-1, 9],
-    [1, 1],
-    [4, 4],
-    [6, 2],
-  ],
-  [
-    [-6, -1],
-    [-4, -5],
-    [-1, 6],
-    [1, 0],
-  ],
-  [
-    [0, 8],
-    [3, -1],
-    [5, 5],
-    [7, -4],
-  ],
-  [
-    [-2, 0],
-    [1, 7],
-    [3, 2],
-    [5, 9],
-  ],
-  [
-    [-4, 5],
-    [-1, 8],
-    [2, -4],
-    [3, -2],
-  ],
-  [
-    [-5, -7],
-    [-2, 1],
-    [0, -3],
-    [4, 6],
-  ],
-  [
-    [2, 6],
-    [4, 3],
-    [6, 7],
-    [8, 1],
-  ],
-];
 const MISSING = "Absolute extremum that does not exist";
 const missing = [
   "Only the absolute maximum does not exist",
@@ -554,6 +254,8 @@ const extremaOf = (turns: Point[]) => {
   const gap = turns.length === 2 ? 2 : firstIsMax ? 1 : 0;
   return { firstIsMax, maxima, minima, gap };
 };
+/** The second round turns the case upside down and moves it. */
+const second = (i: number, [x, y]: Point): Point => (i < 15 ? [x, y] : [x + 1, 2 - y]);
 const highest = (points: Point[]) => Math.max(...points.map(([, y]) => y));
 const lowest = (points: Point[]) => Math.min(...points.map(([, y]) => y));
 /** [turns, input where f stops but does not turn] */
@@ -674,53 +376,13 @@ const signLists: [Point[], number][] = [
     -4,
   ],
 ];
-/** [a, h, k, left end, right end] for f(x) = a(x − h)² + k */
-const intervals: [number, number, number, number, number][] = [
-  [1, 2, 1, 0, 5],
-  [-1, 1, 9, -1, 4],
-  [2, -1, -3, -2, 2],
-  [1, 6, 2, 0, 4],
-  [-2, 3, 10, 1, 4],
-  [1, -2, -5, -6, 1],
-  [-1, -4, 7, -3, 1],
-  [3, 1, -4, -1, 2],
-  [-1, 4, 12, 2, 7],
-  [1, -5, 3, -4, 0],
-  [2, 3, -8, 0, 4],
-  [-3, -1, 6, -3, 0],
-  [1, 0, -7, -2, 5],
-  [-2, 7, 5, 3, 6],
-  [-1, 2, -1, -3, 4],
-];
 
 const TURN_KINDS = ["Relative maximum", "Relative minimum", "No relative extremum"];
 const kindAt = (x: number, kind: number) =>
   pick(`Point of the graph at x = ${num(x)}`, TURN_KINDS[kind], TURN_KINDS);
 const extrema = rotate(
   (i) => {
-    const points = at(closed, i);
-    const [y1, y2] = [points[1][1], points[2][1]];
-    const values = points.map(([, y]) => y);
-    const findMin = i % 2 === 0;
-    const goal = findMin ? Math.min(...values) : Math.max(...values);
-    return q(
-      `The diagram shows the complete graph of f from x = ${num(points[0][0])} to x = ${num(points[3][0])}. The two end points are part of the graph. Do not count an end point as a relative extremum. An absolute extremum can be at an end point.`,
-      [
-        ["Value of the relative maximum", Math.max(y1, y2)],
-        ["Value of the relative minimum", Math.min(y1, y2)],
-        ["Value of the absolute maximum", Math.max(...values)],
-        ["Value of the absolute minimum", Math.min(...values)],
-        [
-          `x-value of the absolute ${findMin ? "minimum" : "maximum"}`,
-          points[values.indexOf(goal)][0],
-        ],
-      ],
-      "Find the two points where the curve changes direction. Then compare their heights with the heights of the two ends.",
-      smooth(points),
-    );
-  },
-  (i) => {
-    const turns = at(turnLists, i);
+    const turns = at(turnLists, i).map((p) => second(i, p));
     const { firstIsMax, maxima, minima, gap } = extremaOf(turns);
     const word = (up: boolean) => (up ? "rises" : "falls");
     const path = turns
@@ -739,7 +401,9 @@ const extrema = rotate(
     );
   },
   (i) => {
-    const [turns, flat] = at(signLists, i);
+    const [list0, flat0] = at(signLists, i);
+    const turns = list0.map((p) => second(i, p));
+    const flat = second(i, [flat0, 0])[0];
     const { firstIsMax, maxima, minima, gap } = extremaOf(turns);
     const bounds = [...turns.map(([x]) => x), flat].sort((a, b) => a - b);
     const positive = (x: number) => (turns.filter(([t]) => t < x).length % 2 === 0) === firstIsMax;
@@ -768,23 +432,6 @@ const extrema = rotate(
         pick(MISSING, missing[gap], missing),
       ],
       "A relative extremum occurs only where the rate of change has different signs on the two sides. Then find how each end of the graph continues.",
-    );
-  },
-  (i) => {
-    const [a, h, k, left, right] = at(intervals, i);
-    const f = (x: number) => a * (x - h) ** 2 + k;
-    const inputs = [left, right, ...(h > left && h < right ? [h] : [])];
-    const byValue = [...inputs].sort((x, y) => f(x) - f(y));
-    const [low, high] = [byValue[0], byValue[byValue.length - 1]];
-    return q(
-      `Sketch the graph of f(x) = ${rule(SQUARE, a, h, k)} on the closed interval from x = ${num(left)} to x = ${num(right)}. Find the absolute extrema on this interval.`,
-      [
-        ["Value of the absolute maximum", f(high)],
-        ["x-value of the absolute maximum", high],
-        ["Value of the absolute minimum", f(low)],
-        ["x-value of the absolute minimum", low],
-      ],
-      "Check if the vertex is in the interval. Find the height at each end. Then compare the heights.",
     );
   },
 );
@@ -1333,7 +980,7 @@ const twoSides: [number, number, number, number, number][] = [
   [7, 2, 3, 4, -5],
   [2, 6, -5, 3, 8],
 ];
-/** [top, bottom, solution, constant] for (top/bottom)x + constant */
+/** [top, bottom, solution, constant] for (top/bottom)(x + number) + constant */
 const fractions: [number, number, number, number][] = [
   [-1, 3, 9, 5],
   [2, 3, -6, 1],
@@ -1359,10 +1006,11 @@ const linearInequalities = rotate(
   (i) => {
     const [m, x, c] = at(falling, i);
     const s = (i + Math.floor(i / 4)) % 4;
+    const d = at([2, 1, 3], i);
     return q(
-      `Solve ${num(c)} − ${m}x ${SYMBOLS[s]} ${num(c - m * x)}. ${SOLVE}`,
+      `Solve ${m + d}(${num(c)} − x) + ${mono(d, ["x", 1])} ${SYMBOLS[s]} ${num((m + d) * c - m * x)}. ${SOLVE}`,
       solution(reversed(s), x),
-      "Remove the constant from the side with x. Then divide by the coefficient of x. Think about the direction of the symbol.",
+      "Multiply each term in the parentheses. Combine the terms with x. Then divide by the coefficient of x. Think about the direction of the symbol.",
     );
   },
   (i) => {
@@ -1380,12 +1028,11 @@ const linearInequalities = rotate(
   (i) => {
     const [top, bottom, x, c] = at(fractions, i);
     const s = (i + 2 + Math.floor(i / 4)) % 4;
-    const size = Math.abs(top);
-    const term = `${top < 0 ? "−" : ""}${size === 1 ? `x/${bottom}` : `(${size}/${bottom})x`}`;
+    const b = bottom * at([2, -1, 3], i);
     return q(
-      `Solve ${term}${plus(c)} ${SYMBOLS[s]} ${num((top * x) / bottom + c)}. ${SOLVE}`,
+      `Solve ${top < 0 ? "−" : ""}(${Math.abs(top)}/${bottom})(x${plus(b)})${plus(c)} ${SYMBOLS[s]} ${num((top * (x + b)) / bottom + c)}. ${SOLVE}`,
       solution(top > 0 ? s : reversed(s), x),
-      "Remove the constant first. Then multiply by the reciprocal of the coefficient of x. Check the sign of this number.",
+      "Multiply each term in the parentheses by the fraction. Combine the constants. Then multiply by the reciprocal of the coefficient of x. Check the sign of this number.",
     );
   },
   (i) => {
@@ -2271,33 +1918,34 @@ const negativeExponents = rotate(
       ],
       i,
     );
-    const [c, d, m] = at(
+    const [p, low, high] = at(
       [
-        [2, 3, 3],
-        [5, 4, 2],
-        [1, 6, 2],
-        [3, 10, 3],
-        [2, 7, 2],
+        [2, 3, 7],
+        [5, 4, 6],
+        [3, 6, 9],
+        [10, 2, 5],
+        [4, 5, 8],
       ],
       i,
     );
     const [k, e, r] = at(
       [
         [5, 2, 3],
-        [6, 3, 2],
-        [12, 2, 4],
+        [7, 3, 2],
+        [11, 2, 4],
         [3, 5, 2],
       ],
       i,
     );
     return q(
-      `Write each number without an exponent. Enter an integer or a fraction. Part 1: ${b}${sup(-n)}. Part 2: (${c}/${d})${sup(-m)}. Part 3: ${k} · ${e}${sup(-r)}.`,
+      `Write each number without an exponent. Enter an integer or a fraction. Part 1: ${b}${sup(-n)}. Part 2: ${p}${sup(low)}/${p}${sup(high)}. Part 3: ${k} · ${e}${sup(-r)}.`,
       [
         ["Part 1", 1 / b ** n],
-        ["Part 2", (d / c) ** m],
+        ["Part 2: exponent of the quotient, written as one power", low - high],
+        ["Part 2: value", 1 / p ** (high - low)],
         ["Part 3", k / e ** r],
       ],
-      "A negative exponent tells you to use the reciprocal of the base. In part 3, the exponent applies only to the number that it follows.",
+      "A negative exponent tells you to use the reciprocal of the power. In part 2, subtract the exponents first. In part 3, the exponent applies only to the number directly before it.",
     );
   },
   (i) => {
@@ -2332,31 +1980,6 @@ const negativeExponents = rotate(
         ...placed(y, b - f),
       ],
       "Simplify the number. Subtract the exponents for each base. Take care when you subtract a negative number.",
-    );
-  },
-  (i) => {
-    const [x, y] = letters(i + 2);
-    const c = at([2, 3, 5, 4, 10], i);
-    const [a, b, p] = at(
-      [
-        [-3, 2, 2],
-        [4, -1, 3],
-        [-2, 5, 1],
-        [1, -6, 2],
-        [-5, 3, 3],
-        [2, -4, 1],
-        [-1, -2, 2],
-      ],
-      i,
-    );
-    return q(
-      `Simplify (${mono(c, [x, a], [y, b])})${sup(-p)}. ${POSITIVE} ${NONZERO} ${FRACTION_NOTE}`,
-      [
-        ["Number in front (an integer or a fraction)", 1 / c ** p],
-        ...placed(x, -a * p),
-        ...placed(y, -b * p),
-      ],
-      "Raise each factor in the parentheses to the outside power. Multiply the exponents. Then remove the negative exponents.",
     );
   },
   (i) => {
@@ -2399,12 +2022,42 @@ const negativeExponents = rotate(
   },
 );
 
+// ---------- powers of expressions with negative exponents ----------
+
+const powersOfNegative = (i: number) => {
+  const [x, y] = letters(i + 2);
+  const c = at([2, 3, 5, 4, 10], i);
+  const [a, b] = at(
+    [
+      [-3, 2],
+      [4, -1],
+      [-2, 5],
+      [1, -6],
+      [-5, 3],
+      [2, -4],
+      [-1, -2],
+    ],
+    i,
+  );
+  const p = (2 + (i % 2)) * (i % 3 === 2 ? 1 : -1);
+  return q(
+    `Simplify (${mono(c, [x, a], [y, b])})${sup(p)}. ${POSITIVE} ${NONZERO} ${FRACTION_NOTE}`,
+    [
+      ["Number in front (an integer or a fraction)", c ** p],
+      ...placed(x, a * p),
+      ...placed(y, b * p),
+    ],
+    "Raise each factor in the parentheses to the outside power. Multiply the exponents. Then remove the negative exponents.",
+  );
+};
+
 // ---------- 672: zero exponents ----------
 
 const zeroExponents = rotate(
   (i) => {
     const b = at([5, 3, 8, 12, 7, 4, 9], i);
     const c = at([6, 2, 10, 4, 11], i);
+    const v = at(["a", "n", "t"], i);
     const [m, k] = at(
       [
         [3, 4],
@@ -2414,57 +2067,24 @@ const zeroExponents = rotate(
       ],
       i,
     );
-    const variant = i % 3;
     const swap = i % 4 > 1;
-    const [text, value] = [
-      [`${c} − ${b}⁰`, c - 1],
-      [`${c} · ${b}⁰ + ${k}`, c + k],
-      [`${c} − (−${b})⁰`, c - 1],
-    ][variant] as [string, number];
+    const [text, value] = at(
+      [
+        [`${c} − ${v}⁰`, c - 1],
+        [`${c}${v}⁰ + ${k}`, c + k],
+        [`${v} − (−${v})⁰`, b - 1],
+      ] as [string, number][],
+      i,
+    );
     return q(
-      `Find the value of each expression. The position of the parentheses is important. Part 1: ${swap ? `−${b}⁰` : `(−${b})⁰`}. Part 2: ${swap ? `(−${b})⁰` : `−${b}⁰`}. Part 3: ${text}. Part 4: ${m} · (${k}/${b + 1})⁰ + 2⁰.`,
+      `Let ${v} = ${b}. Find the value of each expression. The position of the parentheses is important. Part 1: ${swap ? `−${v}⁰` : `(−${v})⁰`}. Part 2: ${swap ? `(−${v})⁰` : `−${v}⁰`}. Part 3: ${text}. Part 4: ${m}${v}(${k}/${v})⁰.`,
       [
         ["Part 1", swap ? -1 : 1],
         ["Part 2", swap ? 1 : -1],
         ["Part 3", value],
-        ["Part 4", m + 1],
+        ["Part 4", m * b],
       ],
       "Find the base of each zero exponent first. A negative sign belongs to the base only if it is inside the parentheses. Then follow the order of operations.",
-    );
-  },
-  (i) => {
-    const [a, x] = at(
-      [
-        [2, -4],
-        [3, 2],
-        [5, -3],
-        [4, 6],
-        [-2, 5],
-        [7, -1],
-        [6, 1 / 2],
-        [-3, -8],
-      ],
-      i,
-    );
-    const [k, c] = at(
-      [
-        [1, 0],
-        [4, 3],
-        [-2, 5],
-        [6, -1],
-        [3, -7],
-      ],
-      i,
-    );
-    const t = at(["t", "x", "n"], i);
-    const base = `(${mono(a, [t, 1])}${plus(-a * x)})⁰`;
-    return q(
-      `Simplify ${k === 1 ? "" : num(k)}${base}${plus(c)}. One value of ${t} is not allowed. Find this value. Then give the value of the expression for all other inputs. ${FRACTION_NOTE}`,
-      [
-        [`Value of ${t} that is not allowed`, x],
-        ["Value of the expression for each allowed input", k + c],
-      ],
-      "The base of a zero exponent cannot be 0. Write an equation for the input that makes the base 0. For the value, replace only the power.",
     );
   },
   (i) => {
@@ -2502,42 +2122,6 @@ const zeroExponents = rotate(
         pick("Variables that cannot be 0", options[bad], options),
       ],
       "Find the base of the zero exponent. If there are no parentheses, the exponent applies only to the symbol directly before it. Then see which values make this base or a denominator 0.",
-    );
-  },
-  (i) => {
-    const [x, y] = letters(i + 1);
-    const [k, d] = at(
-      [
-        [3, 4],
-        [-5, 2],
-        [7, 3],
-        [2, 9],
-        [-4, 6],
-        [8, 5],
-        [6, -7],
-      ],
-      i,
-    );
-    const [a, b, e] = at(
-      [
-        [5, 3, 1],
-        [2, 6, 4],
-        [4, 5, 2],
-        [7, 4, 3],
-        [3, 8, 1],
-      ],
-      i,
-    );
-    const v = at([2, 3, -2], i);
-    return q(
-      `Simplify ${mono(k * d, [x, a], [y, b])}/(${mono(d, [x, a], [y, e])}). ${NONZERO} Use the rule for division of powers for each variable. Then find the value when ${x} = 10 and ${y} = ${num(v)}.`,
-      [
-        [`Exponent of ${x} after you subtract`, 0],
-        [`Value of the power of ${x}`, 1],
-        [`Exponent of ${y} after you subtract`, b - e],
-        [`Value of the expression`, k * v ** (b - e)],
-      ],
-      "Subtract the exponents for each variable. A nonzero number divided by itself tells you the value of the zero power.",
     );
   },
 );
@@ -2592,13 +2176,13 @@ const rationalExponents = rotate(
       i,
     );
     return q(
-      `The variables are positive. Part 1: Write ${c} · ${rootSign(s)}(${pow(x, p)}) as ${c}${x}ᵏ. Part 2: Write ${rootSign(t)}(${x}${pow(y, e)}) as ${x}ᵖ${y}ʳ. Part 3: Write ${r ** n}^(${m}/${n}) with a radical and find its value. ${FRACTION_NOTE}`,
+      `The variables are positive. Part 1: Write ${c} · ${rootSign(s)}(${pow(x, p)}) as ${c}${x}ᵏ. Part 2: Write ${rootSign(t)}(${x}${pow(y, e)}) as ${x}ᵖ${y}ʳ. Part 3: Write the power in ${c}w^(${m}/${n}) with a radical. Then find the value of ${c}w^(${m}/${n}) for w = ${r ** n}. ${FRACTION_NOTE}`,
       [
         ["Part 1: k", p / s],
         ["Part 2: p", 1 / t],
         ["Part 2: r", e / t],
         ["Part 3: index of the radical", n],
-        ["Part 3: value", r ** m],
+        ["Part 3: value", c * r ** m],
       ],
       "The index of the radical becomes one part of the fraction. The power becomes the other part. In part 3, take the root before you use the power.",
     );
@@ -2629,37 +2213,15 @@ const rationalExponents = rotate(
     return q(
       `Part 1: Select the radical form of ${text}. The variable ${x} is positive. Part 2: ${
         faces
-          ? `A cube has a volume of V = ${s ** 3} cubic centimeters. Its surface area is 6Vʳ square centimeters. Find r and the surface area.`
-          : `A square has an area of A = ${s ** 2} square centimeters. A cube has the same side length. The volume of the cube is Aʳ cubic centimeters. Find r and the volume.`
+          ? `A cube with the side length s has the volume V = s³ and the surface area S = 6s². Write S as 6Vʳ and find r. Then find S for V = ${s ** 3}.`
+          : `A square with the side length s has the area A = s². A cube with the same side length has the volume V = s³. Write V as Aʳ and find r. Then find V for A = ${s ** 2}.`
       } ${FRACTION_NOTE}`,
       [
         pick("Part 1: radical form", all[kind], all),
         ["Part 2: r", faces ? 2 / 3 : 3 / 2],
-        [
-          faces
-            ? "Part 2: surface area in square centimeters"
-            : "Part 2: volume in cubic centimeters",
-          faces ? 6 * s * s : s ** 3,
-        ],
+        [faces ? "Part 2: S" : "Part 2: V", faces ? 6 * s * s : s ** 3],
       ],
       "In part 1, see which base the exponent applies to. In part 2, write the side length as a power first. Then square or cube it.",
-    );
-  },
-  (i) => {
-    const months = at([3, 4, 6, 8, 9, 2, 10], i);
-    const g = gcd(months, 12);
-    const [m, n] = [months / g, 12 / g];
-    const rate = at([1.047, 1.06, 1.035, 1.08, 1.025], i);
-    const price = at([200, 350, 80, 1250], i);
-    return q(
-      `A price of ${price} dollars is multiplied by ${rate} each year. After t years the price is ${price}(${rate})ᵗ dollars. Find the price after ${months} months. First write the power as a radical in this form: the nth root of ${rate}ᵐ. Use t in lowest terms. ${FRACTION_NOTE}`,
-      [
-        ["t in years", months / 12],
-        ["n, the index of the radical", n],
-        ["m, the power inside the radical", m],
-        ["Price in dollars, to the nearest cent", round(price * rate ** (months / 12), 2)],
-      ],
-      "Change the months to a fraction of a year. Write the fraction in lowest terms. Use its two numbers in the radical. Round only at the end.",
     );
   },
   (i) => {
@@ -2689,7 +2251,7 @@ const rationalExponents = rotate(
   },
 );
 
-// ---------- 675: simplify radical expressions ----------
+// ---------- 675 and its parts: radical expressions ----------
 
 /** Writes the square root of n as [number in front, number under the radical]. */
 const squareRoot = (n: number, k = 2): [number, number] => {
@@ -2700,129 +2262,194 @@ const squareRoot = (n: number, k = 2): [number, number] => {
 const SIMPLE = "Use simplest form: the number under the radical is as small as possible.";
 const STAYS = (x: string, y: string) => [`${x} only`, `${y} only`, `${x} and ${y}`, "No variable"];
 
-const simplifyRadicals = rotate(
+/** Numbers of the form b · k² and b · k³. */
+const squareCases = [
+  52, 72, 180, 98, 75, 128, 63, 162, 80, 245, 108, 150, 44, 192, 275, 288, 135, 338, 242, 175, 153,
+  300, 68, 252, 363, 405, 500, 279, 432,
+];
+const cubeCases: [number, number][] = [
+  [2, 5],
+  [3, 2],
+  [5, 3],
+  [7, 2],
+  [4, 3],
+  [6, 2],
+  [2, 10],
+  [3, 4],
+  [9, 2],
+  [5, 4],
+  [10, 3],
+  [11, 2],
+  [2, 7],
+];
+const numberRadicals = rotate(
   (i) => {
-    const n = at([52, 72, 180, 98, 75, 128, 63, 162, 80, 245, 108, 150], i);
-    const [p, s] = at(
-      [
-        [8, 12],
-        [21, 6],
-        [10, 15],
-        [6, 18],
-        [14, 35],
-        [20, 15],
-        [27, 6],
-        [12, 15],
-        [22, 6],
-        [24, 10],
-        [18, 10],
-      ],
-      i,
-    );
+    const n = at(squareCases, i);
+    const [d, c] = at(cubeCases, i);
     const [a, b] = squareRoot(n);
-    const [c, d] = squareRoot(p * s);
     return q(
-      `Simplify each expression. ${SIMPLE} Part 1: Write √${n} as a√b. Part 2: Write √${p} · √${s} as c√d.`,
+      `Simplify each expression. ${SIMPLE} Part 1: Write √${n} as a√b. Part 2: Write ∛${d * c ** 3} as c∛d.`,
       [
         ["Part 1: a", a],
         ["Part 1: b", b],
         ["Part 2: c", c],
         ["Part 2: d", d],
       ],
-      "Find the greatest perfect square that is a factor. In part 2, multiply the numbers under the radicals first.",
+      "In part 1, find the greatest perfect square that is a factor. In part 2, find the greatest perfect cube that is a factor.",
     );
   },
   (i) => {
-    const [n, m] = at(
-      [
-        [75, 7],
-        [8, 9],
-        [45, 4],
-        [98, 5],
-        [12, 11],
-        [200, 3],
-        [54, 5],
-        [28, 3],
-        [72, 7],
-        [147, 10],
-        [80, 9],
-        [99, 8],
-      ],
-      i,
-    );
-    const [d, r, s] = at(
-      [
-        [2, 5, 3],
-        [3, 2, 5],
-        [5, 4, 2],
-        [7, 3, 2],
-        [2, 6, 7],
-        [3, 4, 2],
-        [6, 2, 5],
-      ],
-      i,
-    );
+    const n = at(squareCases, i + 11);
+    const m = at([13, 17, 19, 23, 29, 7, 11], i);
+    const bottom = n % m === 0 ? 31 : m;
     const [a, b] = squareRoot(n);
+    const [d, c] = at(cubeCases, i + 5);
     return q(
-      `Simplify each expression. ${SIMPLE} Part 1: Write √(${n}/${m * m}) as a√b/c. Part 2: Write √${r * r * s * d}/√${d} as p√q.`,
+      `Simplify each expression. ${SIMPLE} Part 1: Write √(${n}/${bottom ** 2}) as a√b/c. Part 2: Write −∛${d * c ** 3} as p∛q.`,
       [
         ["Part 1: a", a],
         ["Part 1: b", b],
-        ["Part 1: c", m],
-        ["Part 2: p", r],
-        ["Part 2: q", s],
+        ["Part 1: c", bottom],
+        ["Part 2: p", -c],
+        ["Part 2: q", d],
       ],
-      "The root of a quotient is the quotient of the roots. In part 2, divide the numbers under the radicals first.",
+      "The root of a quotient is the quotient of the roots. Then find the greatest perfect square or perfect cube that is a factor.",
+    );
+  },
+);
+
+/** [number, number] with a product that has a perfect square as a factor */
+const squareProducts: [number, number][] = [
+  [8, 12],
+  [21, 6],
+  [10, 15],
+  [6, 18],
+  [14, 35],
+  [20, 15],
+  [27, 6],
+  [12, 15],
+  [22, 6],
+  [24, 10],
+  [18, 10],
+  [33, 15],
+  [26, 6],
+];
+/** [divisor, number in front of the result, number under the radical of the result] */
+const quotientResults: [number, number, number][] = [
+  [2, 5, 3],
+  [3, 2, 5],
+  [5, 4, 2],
+  [7, 3, 2],
+  [2, 6, 7],
+  [3, 4, 2],
+  [6, 2, 5],
+];
+const operateRadicals = rotate(
+  (i) => {
+    const [p, s] = at(squareProducts, i);
+    const [d, r, u] = at(quotientResults, i);
+    const [a, b] = squareRoot(p * s);
+    return q(
+      `Do each operation and simplify. ${SIMPLE} Part 1: Write √${p} · √${s} as a√b. Part 2: Write √${r * r * u * d}/√${d} as p√q.`,
+      [
+        ["Part 1: a", a],
+        ["Part 1: b", b],
+        ["Part 2: p", r],
+        ["Part 2: q", u],
+      ],
+      "Multiply or divide the numbers under the radicals first. Then find the greatest perfect square that is a factor.",
     );
   },
   (i) => {
-    const [x, y] = letters(i);
     const [p, s] = at(
       [
-        [6, 10],
-        [3, 15],
-        [2, 14],
-        [5, 10],
-        [6, 3],
-        [7, 21],
-        [15, 10],
+        [4, 6],
+        [9, 6],
+        [12, 10],
+        [25, 10],
+        [18, 15],
+        [20, 14],
+        [16, 5],
+        [6, 45],
+        [49, 14],
+        [36, 12],
+        [10, 28],
       ],
       i,
     );
-    const [a, b, c] = at(
+    const [d, r, u] = at(
       [
-        [3, 1, 4],
-        [5, 2, 1],
-        [1, 3, 6],
-        [4, 3, 3],
-        [7, 4, 2],
-        [2, 6, 5],
-        [3, 6, 3],
-        [6, 2, 7],
-        [5, 4, 8],
-        [1, 8, 1],
-        [2, 2, 9],
+        [2, 3, 2],
+        [5, 2, 3],
+        [3, 4, 2],
+        [4, 3, 5],
+        [7, 2, 5],
+        [6, 5, 2],
+        [2, 2, 7],
       ],
       i,
     );
-    const total = a + b;
-    const [k, r] = squareRoot(p * s);
-    const left = (total % 2 ? 1 : 0) + (c % 2 ? 2 : 0);
+    const [a, b] = squareRoot(p * s, 3);
+    return q(
+      `Do each operation and simplify. ${SIMPLE} Part 1: Write ∛${p} · ∛${s} as a∛b. Part 2: Write ∛${r ** 3 * u * d}/∛${d} as p∛q.`,
+      [
+        ["Part 1: a", a],
+        ["Part 1: b", b],
+        ["Part 2: p", r],
+        ["Part 2: q", u],
+      ],
+      "Multiply or divide the numbers under the radicals first. Then find the greatest perfect cube that is a factor.",
+    );
+  },
+);
+
+const simplifyRadicals = rotate(
+  (i) => {
+    const [x, y] = letters(i);
+    const [k, r] = at(
+      [
+        [2, 15],
+        [3, 5],
+        [2, 7],
+        [5, 2],
+        [3, 2],
+        [7, 3],
+        [5, 6],
+      ],
+      i,
+    );
+    const [a, c] = at(
+      [
+        [4, 4],
+        [7, 1],
+        [4, 6],
+        [7, 3],
+        [11, 2],
+        [8, 5],
+        [9, 3],
+        [6, 7],
+        [9, 8],
+        [2, 9],
+        [5, 5],
+      ],
+      i,
+    );
+    const left = (a % 2 ? 1 : 0) + (c % 2 ? 2 : 0);
     const options = STAYS(x, y);
     return q(
-      `Simplify √(${mono(p, [x, a])}) · √(${mono(s, [x, b], [y, c])}) for ${x} ≥ 0 and ${y} ≥ 0. Use simplest form.`,
+      `Simplify √(${mono(r * k * k, [x, a], [y, c])}) for ${x} ≥ 0 and ${y} ≥ 0. Use simplest form.`,
       [
         ["Number in front of the radical", k],
-        [`Exponent of ${x} in front of the radical`, Math.floor(total / 2)],
+        [`Exponent of ${x} in front of the radical`, Math.floor(a / 2)],
         [`Exponent of ${y} in front of the radical (0 if ${y} is not there)`, Math.floor(c / 2)],
         ["Number under the radical", r],
         pick("Variables under the radical", options[[3, 0, 1, 2][left]], options),
       ],
-      "Multiply the expressions under the radicals. Then separate each power into a perfect square and the factor that stays.",
+      "Separate the number and each power into a perfect square and the factor that stays.",
     );
   },
   (i) => {
-    const [x, y] = plainLetters(i);
+    const [x] = plainLetters(i);
     const [k, r] = at(
       [
         [3, 2],
@@ -2846,83 +2473,41 @@ const simplifyRadicals = rotate(
       ],
       i,
     );
-    const [s, t] = at(
-      [
-        [2, 5],
-        [1, 4],
-        [4, 4],
-        [2, 3],
-        [7, 1],
-        [5, 5],
-        [2, 9],
-      ],
-      i,
-    );
-    const under = r * k ** 3;
     return q(
-      `Simplify each expression. The variable ${x} is a real number. Part 1: Write ∛(${mono(under, [x, 3 * e + rest])}) as c${x}ᵐ · ∛(d${x}ⁿ). The number d is positive and as small as possible, and n is 1 or 2. Part 2: Write ∛(${pow(y, s)}) · ∛(${pow(y, t)}) as ${y}ʲ · ∛(${y}ᵏ), where k is 1 or 2. The variable ${y} is also a real number.`,
+      `The variable ${x} is a real number. Write ∛(${mono(r * k ** 3, [x, 3 * e + rest])}) as c${x}ᵐ · ∛(d${x}ⁿ). The number d is positive and as small as possible, and n is 1 or 2.`,
       [
-        ["Part 1: c", k],
-        ["Part 1: m", e],
-        ["Part 1: d", r],
-        ["Part 1: n", rest],
-        ["Part 2: j", Math.floor((s + t) / 3)],
-        ["Part 2: k", (s + t) % 3],
+        ["c", k],
+        ["m", e],
+        ["d", r],
+        ["n", rest],
       ],
-      "Find the greatest perfect cube that is a factor of the number. Separate the power of the variable into groups of three factors. In part 2, multiply the expressions under the radicals first.",
+      "Find the greatest perfect cube that is a factor of the number. Separate the power of the variable into groups of three factors.",
     );
   },
   (i) => {
     const [x] = letters(i + 2);
-    // [number under the radical, index, exponent under the radical, number in front]
-    const [n, index, e, c] = at(
+    const [k, r] = at(
       [
-        [16, 2, 2, 4],
-        [25, 2, 4, 5],
-        [-27, 3, 3, -3],
-        [81, 4, 4, 3],
-        [343, 3, 6, 7],
-        [36, 2, 6, 6],
-        [16, 4, 8, 2],
-        [-8, 3, 9, -2],
-        [49, 2, 2, 7],
-        [32, 5, 5, 2],
-        [100, 2, 10, 10],
-        [9, 2, 8, 3],
+        [2, 3],
+        [3, 2],
+        [2, 11],
+        [5, 3],
+        [3, 7],
+        [4, 2],
+        [7, 2],
       ],
       i,
     );
-    const out = e / index;
-    const size = Math.abs(c);
-    const options = [
-      mono(size, [x, out]),
-      mono(-size, [x, out]),
-      `${size}|${pow(x, out)}|`,
-      `−${size}|${pow(x, out)}|`,
-    ];
-    const absolute = index % 2 === 0 && out % 2 === 1;
-    const v = at([-2, -3, -1], i);
-    const [top, bottom, root, result] = at(
-      [
-        [54, 2, 3, 3],
-        [50, 2, 2, 5],
-        [48, 3, 4, 2],
-        [40, 5, 3, 2],
-        [98, 2, 2, 7],
-        [405, 5, 4, 3],
-        [108, 3, 2, 6],
-      ],
-      i,
-    );
-    const inner = mono(n, [x, e]);
+    const out = at([1, 2, 3, 5, 4], i);
+    const options = [pow(x, out), `|${pow(x, out)}|`, `−${pow(x, out)}`];
     return q(
-      `Part 1: Simplify ${rootSign(index)}(${inner}). The variable ${x} can be any real number, also a negative number. Use an absolute value only if it is necessary. Part 2: Find ${rootSign(root)}${top}/${rootSign(root)}${bottom}.`,
+      `Simplify √(${mono(r * k * k, [x, 2 * out])}). The variable ${x} can be any real number, also a negative number. Use an absolute value only if it is necessary.`,
       [
-        pick("Part 1: simplest form", options[absolute ? 2 : c < 0 ? 1 : 0], options),
-        [`Part 1: value when ${x} = ${num(v)}`, absolute ? c * Math.abs(v ** out) : c * v ** out],
-        ["Part 2: value", result],
+        ["Number in front of the radical", k],
+        ["Number under the radical", r],
+        pick("Variable part in front of the radical", options[out % 2], options),
       ],
-      "An even root is never negative. An odd root has the same sign as the number under the radical. Test your form with a negative number.",
+      "A square root is never negative. Test your variable part with a negative number.",
     );
   },
 );
@@ -2948,7 +2533,10 @@ export const b09: SkillQuestions[] = [
   skill("divide-powers-with-the-same-base", dividePowers),
   skill("raise-a-quotient-to-a-power", powerOfQuotient),
   skill("rewrite-expressions-with-negative-exponents-using-positive-e", negativeExponents),
+  skill("raise-expressions-with-negative-exponents-to-a-power", powersOfNegative),
   skill("simplify-expressions-with-zero-exponents", zeroExponents),
   skill("simplify-expressions-in-exponential-or-radical-form", rationalExponents),
+  skill("simplify-square-roots-and-cube-roots-of-numbers", numberRadicals),
+  skill("multiply-and-divide-radicals-of-numbers", operateRadicals),
   skill("simplify-radical-expressions", simplifyRadicals),
 ];

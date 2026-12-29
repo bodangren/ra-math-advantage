@@ -68,12 +68,6 @@ const TOWNS = [
   ["School", "Park", "Library"],
   ["Farm", "Mill", "Bridge"],
 ];
-const COURSES = [
-  ["Tree 1", "Tree 2", "Tree 3"],
-  ["Flag 1", "Flag 2", "Flag 3"],
-  ["Buoy 1", "Buoy 2", "Buoy 3"],
-  ["Cone 1", "Cone 2", "Cone 3"],
-];
 
 const inequalitiesInContext = rotate(
   (i) => {
@@ -96,47 +90,8 @@ const inequalitiesInContext = rotate(
     );
   },
   (i) => {
-    const spots = at(COURSES, i);
-    const base = 24 + ((i * 7) % 20);
-    const [x, y, z] = permute([base, base + 3 + (i % 5), base + 11 + ((i * 3) % 7)], i + 1);
-    return q(
-      `${listText(spots)} are the corners of a triangular course. The full course is ${x + y + z} meters long. ${spots[1]} and ${spots[2]} are ${x} meters apart. ${spots[0]} and ${spots[2]} are ${y} meters apart. A runner turns at each corner. Find the corner with the largest interior angle and the corner with the smallest interior angle.`,
-      [
-        [`Distance between ${spots[0]} and ${spots[1]}, in meters`, z],
-        pick("Corner with the largest interior angle", nameOfMax(spots, [x, y, z]), spots),
-        pick("Corner with the smallest interior angle", nameOfMin(spots, [x, y, z]), spots),
-      ],
-      "Find the missing distance from the full length. Then find the corner that is opposite each side.",
-    );
-  },
-  (i) => {
-    const [z, w, x, y] = at(["ZWXY", "ABCD", "PQRS", "EFGH", "JKLM", "RSTU"], i).split("");
-    const e = 98 + ((i * 7) % 51);
-    const REASONS = [
-      "The larger angle is opposite the longer side",
-      "An exterior angle is greater than each remote interior angle",
-      "The two angles of a linear pair add to 180°",
-    ];
-    const step = i % 2;
-    const small = `∠${y}${w}${x}`;
-    return q(
-      `Point ${w} is between ${z} and ${x} on a line. Point ${y} is not on the line. In triangle ${w}${x}${y}, side ${w}${y} is longer than side ${x}${y}. Here is a proof that m∠${z}${w}${y} > m${small}. Step 1: the measure of ∠${x} is greater than the measure of one other angle of the triangle. Step 2: m∠${z}${w}${y} > m∠${x}. Step 3: use steps 1 and 2. Complete the proof. Then use m∠${z}${w}${y} = ${e}° to find limits for the other angles.`,
-      [
-        pick(
-          `Step 1: the angle that is smaller than ∠${x}`,
-          small,
-          permute([small, `∠${w}${y}${x}`, `∠${z}${w}${y}`], i),
-        ),
-        pick(`Reason for step ${step + 1}`, REASONS[step], REASONS),
-        [`m∠${x} must be greater than this number of degrees`, 180 - e],
-        [`m∠${w}${y}${x} must be less than this number of degrees`, 2 * e - 180],
-      ],
-      `Find the angles that are opposite ${w}${y} and ${x}${y}. Angle ${z}${w}${y} is outside the triangle. It is equal to the sum of two angles of the triangle.`,
-    );
-  },
-  (i) => {
     const [p, a, b] = at(["PAB", "SQR", "KLM", "TUV", "CDE", "WXY"], i).split("");
-    const angle = [37, 52, 28, 61, 33, 56, 41, 67, 24, 49, 39, 58][i % 12];
+    const angle = [23, 46][i % 2] + ((i * 17) % 22);
     const what = at(["swimmer", "boat", "hiker", "drone"], i);
     const line = at(["straight shore", "straight pier", "straight road", "straight fence"], i);
     return q(
@@ -188,80 +143,69 @@ const inequalitiesInContext = rotate(
 
 // ---------- 526: order of angles and sides ----------
 
-const COEFFICIENTS = [
-  [1, 2, 1],
-  [2, 3, 1],
-  [3, 1, 2],
-  [2, 1, 1],
-  [1, 3, 2],
-  [3, 2, 2],
-  [2, 1, 2],
-];
+const mixedSides = (i: number) => {
+  const n = 9 + ((i * 5) % 11);
+  return permute([n, n + 1 + (i % 2), n + 3 + (i % 4)], i + 1);
+};
+const mixedAngles = (i: number) => {
+  const small = 27 + ((i * 7) % 24);
+  const next = small + 5 + ((i * 3) % 11);
+  return permute([small, next, 180 - small - next], i + 2);
+};
 const orderBoth = rotate(
   (i) => {
-    const v = at(TRIANGLES, i).split("");
-    const c = at(COEFFICIENTS, i);
-    const total = c[0] + c[1] + c[2];
-    const d = [at([-1, 4, -7, 9, 2], i), at([3, -5, 8, -2], i)];
-    const x = Math.floor((180 - d[0] - d[1]) / total) - 1 - (i % 2);
-    const all = [d[0], d[1], 180 - d[0] - d[1] - total * x];
-    const m = c.map((k, j) => k * x + all[j]);
-    return q(
-      `Triangle ${v.join("")} has m∠${v[0]} = ${deg(c[0], all[0])}, m∠${v[1]} = ${deg(c[1], all[1])} and m∠${v[2]} = ${deg(c[2], all[2])}. Find x. Then put the angles and the sides in order.`,
-      [
-        ["x", x],
-        orderField("Angles from smallest to largest", angles(v), m),
-        orderField("Sides from shortest to longest", opposite(v), m),
-      ],
-      "The three angles add to 180°. Solve for x and find each angle. Then use the side opposite each angle.",
-    );
-  },
-  (i) => {
-    const v = at(TRIANGLES, i + 1).split("");
-    const small = 27 + ((i * 7) % 24);
-    const next = small + 5 + ((i * 3) % 11);
-    const m = permute([small, next, 180 - small - next], i + 2);
-    return q(
-      `In triangle ${v.join("")}, m∠${v[0]} = ${m[0]}° and m∠${v[1]} = ${m[1]}°. Put the angles and the sides in order.`,
-      [
-        [`m∠${v[2]}, in degrees`, m[2]],
-        orderField("Angles from smallest to largest", angles(v), m),
-        orderField("Sides from shortest to longest", opposite(v), m),
-      ],
-      "Find the third angle first. The shortest side is opposite the smallest angle.",
-    );
-  },
-  (i) => {
-    const v = at(TRIANGLES, i + 3).split("");
-    const base = 4 + ((i * 7) % 12);
-    const s = permute([base + 0.8, base + 1.3 + (i % 3) / 5, base + 2.6 + (i % 4) / 2], i + 3).map(
-      (x) => Number(x.toFixed(1)),
-    );
+    const [v, w] = [at(TRIANGLES, i).split(""), at(TRIANGLES, i + 3).split("")];
+    const [s, m] = [mixedSides(i), mixedAngles(i)];
     const names = opposite(v);
     return q(
-      `Triangle ${v.join("")} has ${names[0]} = ${s[0]} cm, ${names[1]} = ${s[1]} cm and ${names[2]} = ${s[2]} cm. Put the sides and the angles in order.`,
+      `Triangle ${v.join("")} has ${names[0]} = ${s[0]} cm, ${names[1]} = ${s[1]} cm and ${names[2]} = ${s[2]} cm. Put its angles in order. Triangle ${w.join("")} has m∠${w[0]} = ${m[0]}° and m∠${w[1]} = ${m[1]}°. Put its sides in order.`,
       [
-        orderField("Sides from shortest to longest", names, s),
-        orderField("Angles from smallest to largest", angles(v), s),
+        orderField(`Triangle ${v.join("")}: angles from smallest to largest`, angles(v), s),
+        [`m∠${w[2]}, in degrees`, m[2]],
+        orderField(`Triangle ${w.join("")}: sides from shortest to longest`, opposite(w), m),
       ],
-      "Compare the side lengths first. Then find the angle that is opposite each side.",
+      "The smallest angle is opposite the shortest side. In the second triangle, find the third angle first.",
     );
   },
   (i) => {
-    const v = at(TRIANGLES, i + 5).split("");
-    const names = opposite(v);
-    const n = 9 + ((i * 5) % 11);
-    const s = permute([n, n + 1 + (i % 2), n + 3 + (i % 4)], i + 1);
-    const x = 3 + ((i * 3) % 5);
-    const text = at(COEFFICIENTS, i + 2).map((c, k) => lin(c, s[k] - c * x));
+    const [a, b, c, d] = at(QUADS, i).split("");
+    const [s, m] = [mixedSides(i + 7), mixedAngles(i + 7)];
+    const [one, two] = [
+      [a, b, d],
+      [b, c, d],
+    ];
+    const names = opposite(one);
+    const first = [`∠${b}${a}${d}`, `∠${a}${b}${d}`, `∠${a}${d}${b}`];
     return q(
-      `Triangle ${v.join("")} has a perimeter of ${s[0] + s[1] + s[2]} cm. The side lengths in centimeters are ${names[0]} = ${text[0]}, ${names[1]} = ${text[1]} and ${names[2]} = ${text[2]}. Find x. Then put the sides and the angles in order.`,
+      `Segment ${seg(b, d)} divides quadrilateral ${a}${b}${c}${d} into two triangles. In triangle ${one.join("")}, ${names[0]} = ${s[0]} m, ${names[1]} = ${s[1]} m and ${names[2]} = ${s[2]} m. In triangle ${two.join("")}, m∠${d}${b}${c} = ${m[0]}° and m∠${c} = ${m[1]}°. Put the angles of triangle ${one.join("")} in order. Then put the sides of triangle ${two.join("")} in order.`,
       [
-        ["x", x],
-        orderField("Sides from shortest to longest", names, s),
-        orderField("Angles from smallest to largest", angles(v), s),
+        orderField(`Triangle ${one.join("")}: angles from smallest to largest`, first, s),
+        [`m∠${b}${d}${c}, in degrees`, m[2]],
+        orderField(`Triangle ${two.join("")}: sides from shortest to longest`, opposite(two), m),
       ],
-      "The three sides add to the perimeter. Solve for x and find each side. Then use the angle opposite each side.",
+      "Work with one triangle at a time. Each angle is opposite the side that does not touch its vertex.",
+    );
+  },
+  (i) => {
+    const [v, w] = [at(TRIANGLES, i + 5).split(""), at(TRIANGLES, i + 1).split("")];
+    const s = mixedSides(i + 13);
+    const names = opposite(v);
+    const right = i % 3;
+    const known = (right + 1 + (i % 2)) % 3;
+    const last = 3 - right - known;
+    const angle = 19 + ((i * 11) % 26) + 27 * (i % 2);
+    const m = [0, 0, 0];
+    m[right] = 90;
+    m[known] = angle;
+    m[last] = 90 - angle;
+    return q(
+      `Triangle ${v.join("")} has a perimeter of ${s[0] + s[1] + s[2]} cm. Two sides are ${names[0]} = ${s[0]} cm and ${names[1]} = ${s[1]} cm. Put its angles in order. Triangle ${w.join("")} has a right angle at ${w[right]}, and m∠${w[known]} = ${angle}°. Put its sides in order.`,
+      [
+        orderField(`Triangle ${v.join("")}: angles from smallest to largest`, angles(v), s),
+        [`m∠${w[last]}, in degrees`, m[last]],
+        orderField(`Triangle ${w.join("")}: sides from shortest to longest`, opposite(w), m),
+      ],
+      "Find the third side of the first triangle. In the second triangle, the three angles add to 180°. Find the third angle.",
     );
   },
 );
@@ -315,10 +259,8 @@ const exteriorInequality = rotate(
     const base = 28 + ((i * 7) % 27);
     const top = 17 + ((i * 5) % 19);
     const exterior = base + top;
-    let last = 36 + ((i * 13) % 31);
-    while (new Set([exterior, last, 180 - exterior - last]).size < 3) last += 1;
     return q(
-      `Point ${d} is on side ${seg(b, c)} of triangle ${a}${b}${c}. In triangle ${[a, near, d].join("")}, m∠${near} = ${base}° and m∠${near}${a}${d} = ${top}°. Also, m∠${far} = ${last}°. Compare the angles in the figure.`,
+      `Point ${d} is on side ${seg(b, c)} of triangle ${a}${b}${c}. In triangle ${[a, near, d].join("")}, m∠${near} = ${base}° and m∠${near}${a}${d} = ${top}°. Compare the angles in the figure.`,
       [
         [`m∠${a}${d}${far}, in degrees`, exterior],
         pick(
@@ -328,9 +270,8 @@ const exteriorInequality = rotate(
             ? [`∠${b}`, `∠${c}`, `∠${d}${a}${far}`]
             : [`∠${b}${a}${d}`, `∠${c}${a}${d}`, `∠${far}`],
         ),
-        [`m∠${d}${a}${far}, in degrees`, 180 - exterior - last],
       ],
-      `Angle ${a}${d}${far} is an exterior angle of triangle ${[a, near, d].join("")}. Find it first. Then find the last angle of triangle ${a}${d}${far}.`,
+      `Angle ${a}${d}${far} is an exterior angle of triangle ${[a, near, d].join("")}. It is the sum of the two angles that do not touch it.`,
     );
   },
   (i) => {
@@ -538,12 +479,6 @@ const sidesFromAngles = rotate(
 
 // ---------- 529: indirect reasoning with integers and geometry ----------
 
-const SALES = [
-  ["soft drinks", "small drinks", "large drinks"],
-  ["tickets", "child tickets", "adult tickets"],
-  ["boxes", "small boxes", "large boxes"],
-  ["plants", "small plants", "large plants"],
-];
 const parity = (even: boolean) => (even ? "even" : "odd");
 const parityField = (label: string, even: boolean): Field => [
   label,
@@ -553,7 +488,7 @@ const parityField = (label: string, even: boolean): Field => [
 
 const indirectIntegers = rotate(
   (i) => {
-    const p = [3, 5, 7, 1, 9, 11][(i * 5) % 6];
+    const p = [3, 5, 7, 1, 9, 11][(i * 5 + Math.floor(i / 12)) % 6];
     const r = 1 + ((i * 4) % 9);
     const square = i % 4 === 3;
     // The claim is that n is even or odd. The assumption is the other one.
@@ -584,18 +519,17 @@ const indirectIntegers = rotate(
   (i) => {
     const j = Math.floor(i / 2);
     const p = [3, 5, 1, 7, 9, 11][j % 6];
-    const other = j % 2 === 1;
+    const other = i % 2 === 0 || j % 2 === 1;
     const first = p === 1 ? "" : p;
     if (i % 2 === 0) {
       const r = (i * 3) % 10;
       const e = `${first}xy${plus(r)}`;
-      // Other: the claim is that one number is even. The opposite is that both are odd.
       const y = 3 + 2 * (j % 3);
-      const [a, b] = other ? [2 * p * y, p * y + r] : [2 * p, r];
+      const [a, b] = [2 * p * y, p * y + r];
       return q(
-        `Let x and y be integers. Prove indirectly: if ${e} is ${parity((r % 2 === 0) === other)}, then ${other ? "at least one of x and y is even" : "x and y are both odd"}. Find the assumption. Then examine one case of it: ${other ? `x = 2k + 1 and y = ${y}` : "x = 2k"}, where k is an integer. In this case, ${e} = ${other ? "ak + b" : "a(ky) + b"}.`,
+        `Let x and y be integers. Prove indirectly: if ${e} is ${parity(r % 2 === 0)}, then at least one of x and y is even. Find the assumption. Then examine one case of it: x = 2k + 1 and y = ${y}, where k is an integer. In this case, ${e} = ak + b.`,
         [
-          pick("Assumption", other ? "Both x and y are odd" : "At least one of x and y is even", [
+          pick("Assumption", "Both x and y are odd", [
             "At least one of x and y is even",
             "At least one of x and y is odd",
             "Both x and y are even",
@@ -605,17 +539,17 @@ const indirectIntegers = rotate(
           ["Value of b", b],
           parityField(`In this case, ${e} is`, b % 2 === 0),
         ],
-        "Assume that the conclusion is false. The opposite of “both” is “not both”. The opposite of “at least one” is “none”. Then replace x and multiply.",
+        "Assume that the conclusion is false. The opposite of “at least one” is “none”. Then replace x and multiply.",
       );
     }
     const c = [5, 1, 3, 7, 9, 13][j % 6];
-    const t = 2 + ((i * 3) % 9);
+    const t = 2 + ((i * 7) % 17);
     const e = `${first}x + ${c === 1 ? "" : c}y + ${t}`;
-    const constant = other ? c + t : t;
+    const constant = other ? c + t : p + c + t;
     const mixed = "One of x and y is even and the other is odd";
     const same = "x and y are both even or both odd";
     return q(
-      `Let x and y be integers. Prove indirectly: if ${e} is ${parity(constant % 2 === 1)}, then ${other ? same : "one of x and y is even and the other is odd"}. Find the assumption. Then examine the case x = 2m and y = ${other ? "2k + 1" : "2k"}, where m and k are integers. In this case, ${e} = am + bk + c.`,
+      `Let x and y be integers. Prove indirectly: if ${e} is ${parity(constant % 2 === 1)}, then ${other ? same : "one of x and y is even and the other is odd"}. Find the assumption. Then examine the case x = ${other ? "2m" : "2m + 1"} and y = 2k + 1, where m and k are integers. In this case, ${e} = am + bk + c.`,
       [
         pick("Assumption", other ? mixed : same, [
           mixed,
@@ -631,100 +565,12 @@ const indirectIntegers = rotate(
       "Assume that the conclusion is false. List the possible types for x and y. Then replace x and y, and combine the numbers.",
     );
   },
-  (i) => {
-    const d = [3, 4, 5, 6, 7, 2, 8, 9, 10, 11, 12, 13][i % 12];
-    if (i % 2) {
-      const extra = 2 + ((i * 3) % 5);
-      return q(
-        `Let n be an integer. Prove indirectly: if ${extra === 1 ? "" : extra}n² is not a multiple of ${d * d}, then n is not a multiple of ${d}. Find the assumption. The assumption means that n = ak for an integer k. Then find ${extra}n².`,
-        [
-          pick("Assumption", `n is a multiple of ${d}`, [
-            `n is a multiple of ${d}`,
-            `n is not a multiple of ${d}`,
-            `${extra}n² is not a multiple of ${d * d}`,
-            `n is a multiple of ${d * d}`,
-          ]),
-          ["Value of a in n = ak", d],
-          [`${extra}n² = ck². Value of c`, extra * d * d],
-          [`${extra}n² = ${d * d}(mk²). Value of m`, extra],
-        ],
-        "Assume that the conclusion is false. Multiply n by n. Then find the multiple that contradicts the given fact.",
-      );
-    }
-    const m = 2 + ((i * 5) % 7);
-    return q(
-      `Let n be an integer. Prove indirectly: if n is not a multiple of ${d}, then n is not a multiple of ${d * m}. Find the assumption. The assumption means that n = ak for an integer k. Then write n as a multiple of ${d}.`,
-      [
-        pick("Assumption", `n is a multiple of ${d * m}`, [
-          `n is a multiple of ${d}`,
-          `n is a multiple of ${d * m}`,
-          `n is not a multiple of ${d}`,
-          `n is not a multiple of ${d * m}`,
-        ]),
-        ["Value of a in n = ak", d * m],
-        [`n = ${d}(ck). Value of c`, m],
-      ],
-      `Assume that the conclusion is false. Then divide the multiplier of k by ${d}.`,
-    );
-  },
-  (i) => {
-    const [all, small, large] = at(SALES, i);
-    const [low, high] = [2 + (i % 3), 4 + ((i * 2) % 5) + (i % 3)];
-    const total = 60 + ((i * 25) % 90);
-    const least = 21 + ((i * 7) % 30);
-    const income = high * (least - 1) + low * (total - least + 1);
-    return q(
-      `A shop sells ${total} ${all}. It sells only ${small} at ${low} dollars each and ${large} at ${high} dollars each. The income is more than ${income} dollars. Prove indirectly that the shop sells at least ${least} ${large}. Find the numbers for the proof.`,
-      [
-        [`Assumption: the shop sells at most this number of ${large}`, least - 1],
-        [`At this limit, the number of ${small}`, total - least + 1],
-        ["Greatest possible income from the assumption, in dollars", income],
-      ],
-      "The number of items is a whole number. Find the opposite of “at least”. Then find the income at the limit.",
-    );
-  },
-  (i) => {
-    const [a, b, c] = at(TRIANGLES, i + 2).split("");
-    if (i % 2) {
-      const t = 90 + ((i * 7) % 31);
-      return q(
-        `Triangle ${a}${b}${c} has ${seg(a, b)} = ${seg(a, c)}, so m∠${b} = m∠${c}. Prove indirectly that angle ${b} cannot measure ${t}°. Find the assumption and the numbers for the contradiction.`,
-        [
-          pick("Assumption", `m∠${b} = ${t}°`, [
-            `m∠${b} = ${t}°`,
-            `m∠${b} ≠ ${t}°`,
-            `m∠${a} = ${t}°`,
-            `m∠${b} < ${t}°`,
-          ]),
-          [`From the assumption, m∠${b} + m∠${c}, in degrees`, 2 * t],
-          [`From the angle sum, m∠${a} would be this number of degrees`, 180 - 2 * t],
-        ],
-        "Assume that the angle has this measure. The other equal angle has the same measure. Then use the angle sum of a triangle.",
-      );
-    }
-    const known = 96 + ((i * 7) % 47);
-    const t = 180 - known + ((i * 5) % 23);
-    return q(
-      `In triangle ${a}${b}${c}, m∠${c} = ${known}°. Prove indirectly that m∠${a} < ${t}°. Find the assumption and the numbers for the contradiction.`,
-      [
-        pick("Assumption", `m∠${a} ≥ ${t}°`, [
-          `m∠${a} < ${t}°`,
-          `m∠${a} ≤ ${t}°`,
-          `m∠${a} > ${t}°`,
-          `m∠${a} ≥ ${t}°`,
-        ]),
-        [`Least value of m∠${a} + m∠${c} from the assumption, in degrees`, known + t],
-        [`Greatest value of m∠${b} from the assumption, in degrees`, 180 - known - t],
-      ],
-      "The opposite of “less than” includes the limit. Use the limit and the angle sum of a triangle.",
-    );
-  },
 );
 
 // ---------- 530: indirect proofs of algebraic and geometric statements ----------
 
 const SYMBOLS = ["<", "≤", ">", "≥"];
-const FLIP: Record<string, string> = { "<": ">", ">": "<", "≤": "≥", "≥": "≤" };
+
 const NOT: Record<string, string> = { "<": "≥", "≥": "<", ">": "≤", "≤": ">" };
 const relations = (left: string, right: string) => SYMBOLS.map((s) => `${left} ${s} ${right}`);
 const PRICES = [
@@ -738,10 +584,10 @@ const PRICES = [
 const indirectProofs = rotate(
   (i) => {
     const n = ((i * 5) % 13) - 6 || 8;
-    const c = [-4, 5, -3, 2, -6, 7, -2, 3][i % 8];
+    const c = [4, 5, 3, 2, 6, 7, 8, 9][i % 8];
     const d = ((i * 7) % 17) - 8 || 9;
     const given = at(SYMBOLS, i * 3 + Math.floor(i / 4));
-    const conclusion = c < 0 ? FLIP[given] : given;
+    const conclusion = given;
     const assumed = NOT[conclusion];
     const e = c * n + d;
     return q(
@@ -756,7 +602,7 @@ const indirectProofs = rotate(
           relations(lin(c, d), num(e)),
         ),
       ],
-      "Assume that the conclusion is false. Examine the case of equality with care. If you multiply by a negative number, change the direction of the symbol.",
+      "Assume that the conclusion is false. Examine the case of equality with care. Multiplication by a positive number does not change the direction of the symbol.",
     );
   },
   (i) => {
@@ -827,7 +673,7 @@ const indirectProofs = rotate(
       (s) => `The angle sum is ${s} 180°`,
     );
     return q(
-      `In triangle ${[a, b, c].sort().join("")}, m∠${a} = ${known}°. Write an indirect proof that ${low ? `at least one of the angles ${b} and ${c} measures ${t}° or more` : `the angles ${b} and ${c} do not both measure more than ${t}°`}.`,
+      `The angles of a triangle have a sum of 180°. In triangle ${[a, b, c].sort().join("")}, m∠${a} = ${known}°. Write an indirect proof that ${low ? `at least one of the angles ${b} and ${c} measures ${t}° or more` : `the angles ${b} and ${c} do not both measure more than ${t}°`}.`,
       [
         pick("Assumption", options[low ? 0 : 1], options),
         [
@@ -997,14 +843,14 @@ const thirdSide = rotate(
     const a = 5 + ((i * 5) % 9);
     const b = a + 2 + ((i * 3) % 8);
     const [lo, hi] = [b - a, a + b];
-    const text = [`${lo} < s < ${hi}`, `${lo} ≤ s ≤ ${hi}`, `${a} < s < ${b}`, `0 < s < ${hi}`];
     const test = [lo, hi - 1, hi, lo + 1, hi + 2, a + 1][i % 6];
     return q(
-      `Two sides of a triangle measure ${a} cm and ${b} cm. The third side measures s cm. Select the inequality that gives all possible values of s. Then test the length s = ${test}.`,
+      `Two sides of a triangle measure ${a} cm and ${b} cm. The third side measures a whole number of centimeters. Find its possible lengths. Then test the length ${test} cm.`,
       [
-        pick("Inequality for s", text[0], [...text.slice(i % 4), ...text.slice(0, i % 4)]),
-        yesNo(`Is s = ${test} possible?`, test > lo && test < hi),
-        ["Number of possible whole-number values of s", hi - lo - 1],
+        ["Smallest possible third side, in cm", lo + 1],
+        ["Greatest possible third side, in cm", hi - 1],
+        yesNo(`Is ${test} cm possible?`, test > lo && test < hi),
+        ["Number of possible whole-number lengths", hi - lo - 1],
       ],
       "Find the difference and the sum of the two known sides. Decide if the triangle can have a third side equal to one of these numbers.",
     );
@@ -1101,26 +947,30 @@ const hinge = rotate(
     );
   },
   (i) => {
-    const [x, y] = at(
+    const [x, y, z, w] = at(
       [
-        ["Ana", "Ben"],
-        ["Mia", "Leo"],
-        ["Zoe", "Sam"],
+        ["Ana", "Ben", "Kai", "Eva"],
+        ["Mia", "Leo", "Tom", "Ida"],
+        ["Zoe", "Sam", "Lia", "Max"],
       ],
       i,
     );
     const [p, r] = [3 + ((i * 5) % 7), 2 + ((i * 3) % 5)];
-    const one = 25 + ((i * 17) % 70);
-    const two = i % 4 === 3 ? one : 25 + ((i * 29 + 40) % 77);
-    const far = one === two ? "The distances are equal" : one < two ? x : y;
+    const low = 58 + ((i * 17) % 41);
+    const sizes = permute([low, low + 9 + (i % 8), low + 26 + ((i * 7) % 31)], i);
+    const people = [x, y, z];
+    const [one, two, three] = [...sizes].sort((s, t) => s - t);
+    const upper = i % 2 === 0;
+    const [near, far] = upper ? [two, three] : [one, two];
+    const who = (size: number) => people[sizes.indexOf(size)];
     return q(
-      `${x} and ${y} start at the same camp. ${x} walks ${p} km in a straight line, turns ${one}° to the left and walks ${r} km. ${y} walks ${p} km in a different direction, turns ${two}° to the right and walks ${r} km. The camp, the turning point and the end point form a triangle for each person. Who is farther from the camp?`,
+      `${x}, ${y} and ${z} start at the same camp. Each person walks ${p} km in a straight line, turns and walks ${r} km in a straight line. The camp, the turning point and the end point form a triangle. The angle of the triangle at the turning point is ${sizes[0]}° for ${x}, ${sizes[1]}° for ${y} and ${sizes[2]}° for ${z}. Compare the distances from the camp to the end points. ${w} also walks ${p} km and then ${r} km. The end point of ${w} is farther from the camp than the end point of ${who(near)}. It is nearer to the camp than the end point of ${who(far)}.`,
       [
-        [`Angle at the turning point in the triangle of ${x}, in degrees`, 180 - one],
-        [`Angle at the turning point in the triangle of ${y}, in degrees`, 180 - two],
-        pick("Person who is farther from the camp", far, [x, y, "The distances are equal"]),
+        orderField("People from the nearest to the farthest from the camp", people, sizes),
+        [`The angle for ${w} is greater than this number of degrees`, near],
+        [`The angle for ${w} is less than this number of degrees`, far],
       ],
-      "A turn is measured from the straight path ahead. The angle of the triangle and the turn form a straight line.",
+      "The two walked lengths are the same for each person. The larger angle between these lengths has the longer third side. The converse compares the angles.",
     );
   },
   (i) => {
@@ -1157,41 +1007,6 @@ const hinge = rotate(
       "At each full hour, the minute hand points to 12. The lengths of the hands do not change, so compare the angles between them.",
     );
   },
-  (i) => {
-    const [a, b, c, d] = at(["ABCD", "PQRS", "JKLM", "EFGH", "XYZW", "RSTV"], i).split("");
-    const intro = `Point ${d} is the midpoint of side ${seg(a, c)} of triangle ${a}${b}${c}. Segment ${seg(b, d)} divides the triangle into triangles ${a}${b}${d} and ${b}${c}${d}.`;
-    const kind = [2, 0, 0, 2, 1, 1, 2, 0, 0, 2, 0, 1][i % 12];
-    if (i % 2 === 0) {
-      const angle = [97 + ((i * 5) % 31), 90, 81 - ((i * 7) % 37)][2 - kind];
-      return q(
-        `${intro} Angle ${a}${d}${b} measures ${angle}°. The two small triangles have two equal pairs of sides. Compare ${seg(a, b)} and ${seg(b, c)}.`,
-        [
-          [`m∠${b}${d}${c}, in degrees`, 180 - angle],
-          pick(
-            "Comparison of the sides",
-            compareText(seg(a, b), seg(b, c))[kind],
-            compareText(seg(a, b), seg(b, c)),
-          ),
-        ],
-        `The angles at ${d} form a straight line. The equal pairs are ${seg(a, d)} with ${seg(c, d)}, and ${seg(b, d)} with itself.`,
-      );
-    }
-    const x = 9 + ((i * 3) % 8);
-    const y = x + [3 + (i % 3), 0, -2 - (i % 4)][kind];
-    const types = ["Acute", "Right", "Obtuse"];
-    return q(
-      `${intro} The lengths are ${seg(a, b)} = ${x} cm and ${seg(b, c)} = ${y} cm. The two small triangles have two equal pairs of sides. Compare the two angles at ${d}.`,
-      [
-        pick(
-          `Comparison of the angles at ${d}`,
-          compareText(`m∠${a}${d}${b}`, `m∠${b}${d}${c}`)[kind],
-          compareText(`m∠${a}${d}${b}`, `m∠${b}${d}${c}`),
-        ),
-        pick(`Type of ∠${b}${d}${c}`, types[2 - kind], types),
-      ],
-      `Use the converse of the Hinge Theorem. Then use the fact that the two angles at ${d} form a straight line.`,
-    );
-  },
 );
 
 // ---------- 534: ranges from the Hinge Theorem ----------
@@ -1214,36 +1029,6 @@ const hingeRanges = rotate(
         ["x is less than this number", larger ? (180 - d) / k : x],
       ],
       `Use the third sides to decide which angle is larger. Write one inequality with ${known}° and one inequality with the limit for an angle of a triangle.`,
-    );
-  },
-  (i) => {
-    const [one, two] = at(TWO_TRIANGLES, i + 2);
-    const v = i % 3;
-    const [w, u] = [(v + 1) % 3, (v + 2) % 3];
-    const x = 4 + ((i * 5) % 11);
-    const [p, r] = [4 + (i % 3), 1 + ((i * 2) % 3)];
-    const b = 3 - ((i * 4) % 9);
-    const c = (p - r) * x + b;
-    const larger = i % 4 < 2;
-    const big = 58 + ((i * 7) % 60);
-    const small = big - 8 - (i % 9);
-    const third = (s: string) => seg(s[w], s[u]);
-    const pair = (t: number) => `${seg(one[v], one[t])} = ${seg(two[v], two[t])}`;
-    return q(
-      `Triangles ${one} and ${two} have ${pair(w)} and ${pair(u)}. Also, m∠${one[v]} = ${larger ? big : small}° and m∠${two[v]} = ${larger ? small : big}°. The third sides are ${third(one)} = ${lin(p, b)} cm and ${third(two)} = ${lin(r, c)} cm. Use the Hinge Theorem to find a limit for x.`,
-      [
-        pick(
-          "Comparison of the third sides",
-          compareText(third(one), third(two))[larger ? 2 : 0],
-          compareText(third(one), third(two)),
-        ),
-        [`x is ${larger ? "greater" : "less"} than this number`, x],
-        [
-          `${larger ? "Smallest" : "Greatest"} whole number x that agrees with the Hinge Theorem`,
-          larger ? x + 1 : x - 1,
-        ],
-      ],
-      "Find the triangle with the larger angle between the equal sides. Its third side is longer. Write an inequality with the two expressions.",
     );
   },
   (i) => {
@@ -1310,14 +1095,11 @@ const FIGURES: Record<number, string> = {
 const exteriorAngles = rotate(
   (i) => {
     const n = [5, 9, 16, 24, 10, 25, 40, 12, 32, 72, 15, 50][i % 12];
-    const extra = i % 2;
     return q(
-      `A regular polygon has ${n} sides. Each vertex has one exterior angle. Find the measure of each exterior angle.${extra ? " Then find the sum of three of these exterior angles." : " Then find the interior angle at the same vertex."}`,
+      `A regular polygon has ${n} sides. Each vertex has one exterior angle. Find the measure of each exterior angle. Then find the interior angle at the same vertex.`,
       [
         ["Each exterior angle, in degrees", 360 / n],
-        extra
-          ? ["Sum of three exterior angles, in degrees", 1080 / n]
-          : ["Each interior angle, in degrees", 180 - 360 / n],
+        ["Each interior angle, in degrees", 180 - 360 / n],
       ],
       "The exterior angles of a convex polygon have a fixed sum. In a regular polygon, all of them are equal.",
     );
@@ -1342,12 +1124,13 @@ const exteriorAngles = rotate(
     const c = values.map((v) => Math.max(1, Math.round(v / x)));
     const last = 360 - values.reduce((p, k) => p + k, 0);
     return q(
-      `The exterior angles of a convex ${FIGURES[n]}, one at each vertex, measure ${listText([...c.map((k, j) => deg(k, values[j] - k * x)), `${last}°`])}. Find x and the largest exterior angle.`,
+      `The exterior angles of a convex ${FIGURES[n]}, one at each vertex, measure ${listText([...c.map((k, j) => deg(k, values[j] - k * x)), `${last}°`])}. Find x and the largest exterior angle. Then find the interior angle at the same vertex as the largest exterior angle.`,
       [
         ["x", x],
         ["Largest exterior angle, in degrees", Math.max(...values, last)],
+        ["Interior angle at this vertex, in degrees", 180 - Math.max(...values, last)],
       ],
-      "Write the sum of the exterior angles. It does not depend on the number of sides. Set the sum equal to the correct number of degrees.",
+      "Write the sum of the exterior angles. It does not depend on the number of sides. Set the sum equal to the correct number of degrees. An interior angle and its exterior angle form a straight line.",
     );
   },
   (i) => {
@@ -1373,21 +1156,26 @@ const exteriorAngles = rotate(
     const k = Math.max(1, Math.floor((180 - e) / e) - (i % 2));
     const c = 180 - e - k * e;
     return q(
-      `In a regular polygon, each interior angle is ${c === 0 ? "" : `${c}° more than `}${k === 1 ? "each exterior angle" : `${k} times each exterior angle`}. Find the exterior angle and the number of sides.`,
+      `In a regular polygon, each exterior angle measures x° and each interior angle measures ${deg(k, c)}. Find the exterior angle and the number of sides.`,
       [
         ["Each exterior angle, in degrees", e],
         ["Number of sides", n],
       ],
-      "Let e be the exterior angle. Write the interior angle with e. The interior angle and the exterior angle add to 180°.",
+      "An interior angle and its exterior angle add to 180°. Solve for x. Then use the sum of all exterior angles.",
     );
   },
 );
 
 // ---------- 536: interior angles ----------
 
+/** Numbers of sides that give an angle without a repeating decimal. */
+const REGULAR_SIDES = [
+  10, 8, 15, 6, 20, 9, 12, 16, 5, 24, 18, 25, 30, 32, 36, 40, 45, 48, 50, 60, 64, 72, 75, 80, 90,
+  96, 100, 120, 144, 150,
+];
 const interiorAngles = rotate(
   (i) => {
-    const n = [10, 8, 15, 6, 20, 9, 12, 16, 5, 24, 18, 25][i % 12];
+    const n = at(REGULAR_SIDES, i);
     const what = at(["room", "table top", "sign", "pool", "garden", "stage"], i);
     return q(
       `A ${what} has the shape of a regular polygon with ${n} sides. Find the sum of its interior angles. Then find each interior angle.`,
@@ -1396,35 +1184,6 @@ const interiorAngles = rotate(
         ["Each interior angle, in degrees", ((n - 2) * 180) / n],
       ],
       "Draw all diagonals from one vertex. Count the triangles. Each triangle has an angle sum of 180°.",
-    );
-  },
-  (i) => {
-    const n = 4 + (i % 5);
-    const x = 24 + ((i * 7) % 19);
-    const average = ((n - 2) * 180) / n;
-    const values = Array.from({ length: n - 1 }, (_, j) =>
-      Math.round(average + [12, -15, 20, -6, 9, -18, 4][(j + i) % 7]),
-    );
-    const c = values.map((v) => Math.max(1, Math.round(v / x)));
-    const last = (n - 2) * 180 - values.reduce((p, r) => p + r, 0);
-    return q(
-      `The interior angles of a convex ${FIGURES[n]} measure ${listText([...c.map((k, j) => deg(k, values[j] - k * x)), `${last}°`])}. Find x. Then find the largest interior angle.`,
-      [
-        ["x", x],
-        ["Largest interior angle, in degrees", Math.max(...values, last)],
-      ],
-      `Find the angle sum for a ${FIGURES[n]} first. Then add the expressions and set the sum equal to this number.`,
-    );
-  },
-  (i) => {
-    const n = [11, 13, 7, 17, 14, 22, 19, 27, 16, 32, 23, 42][i % 12];
-    return q(
-      `The interior angles of a convex polygon have a sum of ${(n - 2) * 180}°. Find the number of sides. Then find the angle sum of a polygon with ${2 + (i % 4)} more sides.`,
-      [
-        ["Number of sides", n],
-        ["Angle sum of the second polygon, in degrees", (n + (i % 4)) * 180],
-      ],
-      "Write an equation with the formula for the angle sum. Let n be the number of sides. Divide by 180 first.",
     );
   },
   (i) => {
@@ -1443,6 +1202,26 @@ const interiorAngles = rotate(
         ["Last interior angle, in degrees", missing],
       ],
       "Find the angle sum from the number of sides. Then subtract the known angles.",
+    );
+  },
+);
+const interiorEquations = rotate(
+  (i) => {
+    const n = 4 + (i % 5);
+    const x = 24 + ((i * 7) % 19);
+    const average = ((n - 2) * 180) / n;
+    const values = Array.from({ length: n - 1 }, (_, j) =>
+      Math.round(average + [12, -15, 20, -6, 9, -18, 4][(j + i) % 7]),
+    );
+    const c = values.map((v) => Math.max(1, Math.round(v / x)));
+    const last = (n - 2) * 180 - values.reduce((p, r) => p + r, 0);
+    return q(
+      `The interior angles of a convex ${FIGURES[n]} measure ${listText([...c.map((k, j) => deg(k, values[j] - k * x)), `${last}°`])}. Find x. Then find the largest interior angle.`,
+      [
+        ["x", x],
+        ["Largest interior angle, in degrees", Math.max(...values, last)],
+      ],
+      `Find the angle sum for a ${FIGURES[n]} first. Then add the expressions and set the sum equal to this number.`,
     );
   },
   (i) => {
@@ -1494,12 +1273,12 @@ const areaPerimeter = rotate(
     const times = i % 3 === 2;
     const more = times ? short * (1 + (i % 2)) : 2 + ((i * 3) % 9);
     return q(
-      `A ${what} has the shape of a parallelogram. Its perimeter is ${2 * (2 * short + more)} m. ${times ? `One side is ${2 + (i % 2)} times as long as` : `One side is ${more} m longer than`} the side next to it. Find the two side lengths.`,
+      `A ${what} has the shape of a parallelogram. Its perimeter is ${2 * (2 * short + more)} m. One side is x m long. The side next to it is ${times ? `${2 + (i % 2)}x` : `(x + ${more})`} m long. Find the two side lengths.`,
       [
         ["Shorter side, in meters", short],
         ["Longer side, in meters", short + more],
       ],
-      "Let the shorter side be x. Write the longer side with x. A parallelogram has two sides of each length.",
+      "A parallelogram has two sides of each length. Add the four sides and set the sum equal to the perimeter.",
     );
   },
   (i) => {
@@ -1577,16 +1356,17 @@ const parallelogramProperties = rotate(
     const v = at(QUADS, i + 1).split("");
     const x = 11 + ((i * 5) % 14);
     const angle = 47 + ((i * 13) % 37);
-    const [p, r] = [2 + (i % 2), 3 + (i % 4)];
+    const y = 5 + ((i * 7) % 12);
+    const [p, r, s] = [2 + (i % 2), 4 + (i % 4), 3 + (i % 3)];
     const k = i % 4;
-    const [one, two, ask] = [v[k], v[(k + 1) % 4], v[(k + 2) % 4]];
+    const [one, next, two] = [v[k], v[(k + 1) % 4], v[(k + 2) % 4]];
     return q(
-      `${v.join("")} is a parallelogram. Angle ${one} measures ${deg(p, angle - p * x)} and angle ${two} measures ${deg(r, 180 - angle - r * x)}. Find x and the measure of angle ${ask}.`,
+      `${v.join("")} is a parallelogram. Angle ${one} measures ${deg(p, angle - p * x)} and angle ${two} measures ${deg(r, angle - r * x)}. Angle ${next} measures ${deg(s, 180 - angle - s * y, "y")}. Find x and y.`,
       [
         ["x", x],
-        [`m∠${ask}, in degrees`, angle],
+        ["y", y],
       ],
-      `Angles ${one} and ${two} share a side. Use the relation between consecutive angles to write an equation.`,
+      `Angles ${one} and ${two} are opposite angles. Use them to find x. Then use the relation between the consecutive angles ${one} and ${next}.`,
     );
   },
   (i) => {
@@ -1630,17 +1410,18 @@ const parallelogramProperties = rotate(
   (i) => {
     const v = at(QUADS, i + 2).split("");
     const [a, b] = [8 + ((i * 5) % 11), 5 + ((i * 3) % 8)];
+    const x = 3 + ((i * 7) % 8);
+    const [one, two] = equalPair(x, a, 1 + (i % 2), 3 + (i % 3));
     const angle = 41 + ((i * 17) % 94);
     const k = i % 4;
     return q(
-      `${v.join("")} is a parallelogram. ${seg(v[0], v[1])} = ${a} in., ${seg(v[1], v[2])} = ${b} in. and m∠${v[k]} = ${angle}°. Find the other measures.`,
+      `${v.join("")} is a parallelogram. ${seg(v[0], v[1])} = ${one} in., ${seg(v[1], v[2])} = ${b} in. and ${seg(v[2], v[3])} = ${two} in. Also, m∠${v[k]} = ${angle}°. Find x, the perimeter and the next angle.`,
       [
-        [`Length of ${seg(v[2], v[3])}, in inches`, a],
-        [`Length of ${seg(v[0], v[3])}, in inches`, b],
+        ["x", x],
+        ["Perimeter, in inches", 2 * (a + b)],
         [`m∠${v[(k + 1) % 4]}, in degrees`, 180 - angle],
-        [`m∠${v[(k + 2) % 4]}, in degrees`, angle],
       ],
-      "Opposite sides and opposite angles have equal measures. Two angles that share a side have a fixed sum.",
+      "Opposite sides have equal lengths. Use them to write an equation. Two angles that share a side have a fixed sum.",
     );
   },
 );
@@ -1891,25 +1672,10 @@ const LETTERS = [
   [4, 8, 6],
 ];
 
+const letterTerm = (p: number, s: string) => `${p === 1 ? "" : p}${s}`;
+const letterSum = (p: number, r: number) => `${letterTerm(p, "a")} + ${letterTerm(r, "b")}`;
+/** Diagonals and their midpoints. */
 const coordinateParallelograms = rotate(
-  (i) => {
-    const v = at(QUADS, i).split("");
-    const { a, b, c, d, u } = plane(i);
-    const pass = i % 2 === 0;
-    // In the other case, one pair of sides is still parallel.
-    const c2 = pass ? c : [c[0] + u[0], c[1] + u[1]];
-    return q(
-      `A quadrilateral has the vertices ${named(v, [a, b, c2, d])}, in this order. Find the slope of each side. Then decide if ${v.join("")} is a parallelogram. ${FRACTION_NOTE}`,
-      [
-        [`Slope of ${seg(v[0], v[1])}`, slope(a, b)],
-        [`Slope of ${seg(v[2], v[3])}`, slope(c2, d)],
-        [`Slope of ${seg(v[1], v[2])}`, slope(b, c2)],
-        [`Slope of ${seg(v[0], v[3])}`, slope(a, d)],
-        yesNo("Is it a parallelogram?", pass),
-      ],
-      "Divide the change in y by the change in x. Compare the slopes of the opposite sides. Examine the two pairs.",
-    );
-  },
   (i) => {
     const v = at(QUADS, i + 3).split("");
     const { a, b, c, d } = plane(i + 3);
@@ -1928,52 +1694,119 @@ const coordinateParallelograms = rotate(
     );
   },
   (i) => {
+    const [m, n, k] = at(LETTERS, i).map((p) => p * (i < LETTERS.length ? 1 : 3));
+    const v = at(QUADS, i).split("");
+    const pass = i % 3 !== 1;
+    const n2 = pass ? n : n + 2;
+    return q(
+      `A coordinate proof uses quadrilateral ${v.join("")} with ${v[0]}(0, 0), ${v[1]}(${letterTerm(m, "a")}, 0), ${v[2]}(${letterSum(m, n)}, ${letterTerm(k, "c")}) and ${v[3]}(${letterTerm(n2, "b")}, ${letterTerm(k, "c")}). The numbers a, b and c are positive. Find the midpoint of each diagonal. Then decide if ${v.join("")} is always a parallelogram.`,
+      [
+        [`Midpoint of ${seg(v[0], v[2])}: the number in front of a`, m / 2],
+        [`Midpoint of ${seg(v[0], v[2])}: the number in front of b`, n / 2],
+        [`Midpoint of ${seg(v[1], v[3])}: the number in front of b`, n2 / 2],
+        [`Midpoint of ${seg(v[1], v[3])}: the number in front of c`, k / 2],
+        yesNo("Is it always a parallelogram?", pass),
+      ],
+      "For a midpoint, add the two x-coordinates and divide by 2. Do the same with the y-coordinates. Then compare the two midpoints.",
+    );
+  },
+);
+/** Sides u and w. The first four pairs are perpendicular. */
+const CORNERS: [number[], number[], boolean][] = [
+  [[6, 2], [-1, 3], true],
+  [[6, 2], [1, 4], false],
+  [[4, 2], [-3, 6], true],
+  [[4, -2], [3, 5], false],
+  [[6, 3], [-2, 4], true],
+  [[8, 4], [-1, 3], false],
+  [[4, -6], [3, 2], true],
+  [[5, 5], [-2, 3], false],
+  [[8, -4], [2, 4], true],
+  [[6, -3], [1, 3], false],
+  [[9, 3], [-2, 6], true],
+  [[3, 6], [-5, 2], false],
+];
+const field = (i: number) => {
+  const [u, w, right] = at(CORNERS, i);
+  const a = [((i * 5) % 8) - 4, ((i * 3) % 7) - 3];
+  const b = [a[0] + u[0], a[1] + u[1]];
+  return { a, b, c: [b[0] + w[0], b[1] + w[1]], d: [a[0] + w[0], a[1] + w[1]], right };
+};
+/** Slopes of the four sides. */
+const parallelogramSlopes = (i: number) => {
+  const v = at(QUADS, i).split("");
+  const { a, b, c, d, u, w } = plane(i);
+  const pass = i % 2 === 0;
+  // In the other cases, only one pair of sides is parallel.
+  const longer = i % 4 === 1 ? u : w;
+  const c2 = pass ? c : [c[0] + longer[0], c[1] + longer[1]];
+  const [ab, bc, cd, ad] = [seg(v[0], v[1]), seg(v[1], v[2]), seg(v[2], v[3]), seg(v[0], v[3])];
+  const only = [`Only ${ab} and ${cd}`, `Only ${bc} and ${ad}`];
+  return q(
+    `A quadrilateral has the vertices ${named(v, [a, b, c2, d])}, in this order. Find the slope of each side. Find which opposite sides are parallel. Then decide if ${v.join("")} is a parallelogram. ${FRACTION_NOTE}`,
+    [
+      [`Slope of ${ab}`, slope(a, b)],
+      [`Slope of ${cd}`, slope(c2, d)],
+      [`Slope of ${bc}`, slope(b, c2)],
+      [`Slope of ${ad}`, slope(a, d)],
+      pick("Opposite sides that are parallel", pass ? "Both pairs" : only[i % 4 === 1 ? 0 : 1], [
+        "Both pairs",
+        ...only,
+        "No pair",
+      ]),
+      yesNo("Is it a parallelogram?", pass),
+    ],
+    "Divide the change in y by the change in x. Compare the slopes of the opposite sides. Examine the two pairs.",
+  );
+};
+const FOURTH_HINT =
+  "One way: the move along one side is the same as the move along the opposite side. Another way: the two diagonals have the same midpoint.";
+const fourthVertex = rotate(
+  (i) => {
     const v = at(QUADS, i + 5).split("");
     const all = plane(i * 2 + 1);
     const points = [all.a, all.b, all.c, all.d];
     const hidden = 3 - (i % 4);
     const shown = [0, 1, 2, 3].filter((k) => k !== hidden);
     return q(
-      `${v.join("")} is a parallelogram. Three of its vertices are ${listText(shown.map((k) => `${v[k]}${point(points[k][0], points[k][1])}`))}. Find vertex ${v[hidden]}. Then find the point where the diagonals meet.`,
+      `${v.join("")} is a parallelogram. Three of its vertices are ${listText(shown.map((k) => `${v[k]}${point(points[k][0], points[k][1])}`))}. Find vertex ${v[hidden]}.`,
       [
         [`x-coordinate of ${v[hidden]}`, points[hidden][0]],
         [`y-coordinate of ${v[hidden]}`, points[hidden][1]],
-        ["x-coordinate of the point where the diagonals meet", (all.a[0] + all.c[0]) / 2],
-        ["y-coordinate of the point where the diagonals meet", (all.a[1] + all.c[1]) / 2],
       ],
-      `Use the order of the letters to find the opposite sides. The move along one side is the same as the move along the opposite side.`,
+      `Use the order of the letters to find the opposite sides. ${FOURTH_HINT}`,
     );
   },
   (i) => {
-    const [m, n, k] = at(LETTERS, i);
+    const v = at(QUADS, i + 1).split("");
+    const { a, b, c, d, right } = field(i * 7 + 2 + Math.floor(i / 12));
+    const what = at(["field", "building", "court", "pool"], i);
+    return q(
+      `A map shows a ${what} with the shape of a ${right ? "rectangle" : "parallelogram"} ${v.join("")}. Three corners, in order, are ${named(v, [a, b, c])}. Find corner ${v[3]}.`,
+      [
+        [`x-coordinate of ${v[3]}`, d[0]],
+        [`y-coordinate of ${v[3]}`, d[1]],
+      ],
+      `The opposite sides are parallel and have equal lengths. ${FOURTH_HINT}`,
+    );
+  },
+  (i) => {
+    const [m, n, k] = at(LETTERS, i + 6).map((p) => p + 1 + (i >= LETTERS.length ? 4 : 0));
     const v = at(QUADS, i).split("");
     const known = i % 2 === 0;
-    const term = (p: number, s: string) => `${p === 1 ? "" : p}${s}`;
-    const both = (p: number, r: number) => `${term(p, "a")} + ${term(r, "b")}`;
-    const [c, d] = [point(both(m, n), term(k, "c")), point(term(n, "b"), term(k, "c"))];
-    const missing = known ? d : c;
-    const wrong = [
-      point(term(m, "a"), term(k, "c")),
-      point(both(m, n), term(2 * k, "c")),
-      known ? c : d,
+    const [c, d] = [
+      point(letterSum(m, n), letterTerm(k, "c")),
+      point(letterTerm(n, "b"), letterTerm(k, "c")),
     ];
-    const mid = point(both(m / 2, n / 2), term(k / 2, "c"));
+    const ask = known ? v[3] : v[2];
     return q(
-      `A coordinate proof uses quadrilateral ${v.join("")} with ${v[0]}(0, 0), ${v[1]}(${term(m, "a")}, 0) and ${known ? `${v[2]}${c}` : `${v[3]}${d}`}. The numbers a, b and c are positive. The proof must show that ${v.join("")} is a parallelogram. Find the coordinates of ${known ? v[3] : v[2]}. Then find the midpoint of each diagonal for the proof.`,
+      `A coordinate proof uses parallelogram ${v.join("")} with ${v[0]}(0, 0), ${v[1]}(${letterTerm(m, "a")}, 0) and ${known ? `${v[2]}${c}` : `${v[3]}${d}`}. The numbers a, b and c are positive. Find the coordinates of ${ask}. ${known ? "Its x-coordinate has the form □b." : "Its x-coordinate has the form □a + □b."} Its y-coordinate has the form □c.`,
       [
-        pick(`Coordinates of ${known ? v[3] : v[2]}`, missing, [missing, ...wrong].sort()),
-        pick(
-          `Midpoint of ${seg(v[0], v[2])} and of ${seg(v[1], v[3])}`,
-          mid,
-          [
-            mid,
-            point(both(m, n), term(k / 2, "c")),
-            point(term(m / 2, "a"), term(k / 2, "c")),
-            point(both(m / 2, n / 2), term(k, "c")),
-          ].sort(),
-        ),
+        ...((known ? [] : [[`x-coordinate of ${ask}: the number in front of a`, m]]) as Field[]),
+        [`x-coordinate of ${ask}: the number in front of b`, n],
+        [`y-coordinate of ${ask}: the number in front of c`, k],
       ],
-      `Side ${seg(v[2], v[3])} must be parallel to side ${seg(v[0], v[1])} and have the same length. For a midpoint, divide each sum of coordinates by 2.`,
+      `Side ${seg(v[2], v[3])} must be parallel to side ${seg(v[0], v[1])} and have the same length. ${FOURTH_HINT}`,
     );
   },
 );
@@ -1995,7 +1828,10 @@ const TRIPLES = [
   [12, 35, 37],
 ];
 const RECTANGLES = ["ABCD", "PQRS", "JKLM", "WXYZ", "FGHK"];
-const rectangleProperties = rotate(
+/** The triples, and then the same triples times 3. */
+const triple = (i: number) =>
+  at(TRIPLES, i).map((n) => n * (i < TRIPLES.length ? 1 : i < 24 ? 3 : 7));
+const rectangleDiagonals = rotate(
   (i) => {
     const v = at(RECTANGLES, i).split("");
     const [a, b, c, d] = v;
@@ -2034,10 +1870,28 @@ const rectangleProperties = rotate(
     );
   },
   (i) => {
+    const v = at(RECTANGLES, i + 3).split("");
+    const [a, b, c, d] = v;
+    const x = 3 + ((i * 7) % 11);
+    const half = 12 + ((i * 5) % 17);
+    const [one, two] = equalPair(x, half, 1 + (i % 3), 4 + (i % 4));
+    return q(
+      `${v.join("")} is a rectangle. Its diagonals meet at E. ${a}E = ${one} cm and E${c} = ${two} cm. Find x. Then find the length of ${b}E and the length of diagonal ${seg(b, d)}.`,
+      [
+        ["x", x],
+        [`Length of ${b}E, in centimeters`, half],
+        [`Length of ${seg(b, d)}, in centimeters`, 2 * half],
+      ],
+      "Each diagonal cuts the other diagonal into two equal parts. Find x with this fact. Then use the fact that the two diagonals of a rectangle are equal.",
+    );
+  },
+);
+const rectangleAngles = rotate(
+  (i) => {
     const v = at(RECTANGLES, i + 2).split("");
     const [a, b, c, d] = v;
     const x = 6 + ((i * 5) % 11);
-    const angle = [50, 34, 61, 27, 56, 38, 64, 41, 23, 52, 36, 67][i % 12];
+    const angle = 24 + ((i * 13) % 43);
     const [p, r] = [2 + (i % 3), 1 + ((i * 2) % 5)];
     return q(
       `${v.join("")} is a rectangle with diagonal ${seg(a, c)}. Angle ${b}${a}${c} measures ${deg(p, angle - p * x)} and angle ${d}${a}${c} measures ${deg(r, 90 - angle - r * x)}. Find x and the angles.`,
@@ -2050,177 +1904,114 @@ const rectangleProperties = rotate(
     );
   },
   (i) => {
-    const v = at(RECTANGLES, i + 1).split("");
-    const [a, b, c, d] = v;
-    const angle = [32, 27, 58, 36, 63, 24, 51, 39, 66, 29, 54, 41][i % 12];
-    if (i % 2) {
-      return q(
-        `The diagonals of rectangle ${v.join("")} meet at E. Angle ${a}E${b} measures ${180 - 2 * angle}°. Find the angles.`,
-        [
-          [`m∠${b}${a}${c}, in degrees`, angle],
-          [`m∠${d}${b}${c}, in degrees`, 90 - angle],
-        ],
-        `The segments ${a}E and ${b}E are equal, so triangle ${a}E${b} is isosceles. Each corner of the rectangle measures 90°.`,
-      );
-    }
+    const [a, b, c, d] = at(RECTANGLES, i).split("");
+    const x = 5 + ((i * 7) % 12);
+    const angle = 22 + ((i * 11) % 47);
+    const [p, r] = [1 + (i % 4), 3 + ((i * 2) % 3)];
     return q(
-      `The diagonals of rectangle ${v.join("")} meet at E. Angle ${b}${a}${c} measures ${angle}°. Find the angles.`,
+      `Diagonal ${seg(a, c)} divides rectangle ${a}${b}${c}${d} into two triangles. In triangle ${a}${b}${c}, angle ${b}${a}${c} measures ${deg(p, angle - p * x)} and angle ${a}${c}${b} measures ${deg(r, 90 - angle - r * x)}. Find x. Then find angle ${b}${a}${c} and angle ${d}${a}${c}.`,
       [
-        [`m∠${a}${b}${d}, in degrees`, angle],
-        [`m∠${a}E${b}, in degrees`, 180 - 2 * angle],
-        [`m∠${d}${b}${c}, in degrees`, 90 - angle],
+        ["x", x],
+        [`m∠${b}${a}${c}, in degrees`, angle],
+        [`m∠${d}${a}${c}, in degrees`, 90 - angle],
       ],
-      `The segments ${a}E and ${b}E are equal. Find the type of triangle ${a}E${b}. Each corner of the rectangle measures 90°.`,
+      `Angle ${b} of the triangle is a corner of the rectangle. Use the angle sum of the triangle. The two angles at ${a} also make a corner of the rectangle.`,
     );
   },
+);
+const rectangleSides = rotate(
   (i) => {
     const v = at(RECTANGLES, i + 3).split("");
     const [a, b, c, d] = v;
-    const [x, y, z] = at(TRIPLES, i);
+    const [x, y, z] = triple(i);
     const [w, l] = i % 2 ? [x, y] : [y, x];
     return q(
-      `Rectangle ${v.join("")} has ${seg(a, b)} = ${w} ft and ${seg(b, c)} = ${l} ft. Its diagonals meet at E. For a rectangle with length l, width w and diagonal d, use d² = l² + w².`,
+      `Rectangle ${v.join("")} has ${seg(a, b)} = ${w} ft and ${seg(b, c)} = ${l} ft. Its diagonals meet at E. For a rectangle with length l, width w and diagonal d, d² = l² + w². Find the lengths.`,
       [
         [`Length of ${seg(a, c)}, in feet`, z],
         [`Length of ${d}E, in feet`, z / 2],
         [`Perimeter of triangle ${a}${b}E, in feet`, w + z],
       ],
-      "Find one diagonal with the given relation. Then use the two facts about the diagonals of a rectangle.",
+      "Two sides and a diagonal make a right triangle. Use the Pythagorean Theorem to find the diagonal. Then use the two facts about the diagonals of a rectangle.",
     );
   },
   (i) => {
-    const v = at(RECTANGLES, i + 4).split("");
-    const [a, b, c, d] = v;
-    const w = 6 + ((i * 5) % 11);
-    const l = w + [3, -2, 5, -4, 7][i % 5];
-    // In each case, AB, BC and the right angle at B match the parts of the second triangle.
-    const other = [
-      [c, d, a],
-      [d, c, b],
-      [b, a, d],
-    ][i % 3];
-    const orders = [
-      other,
-      [other[2], other[1], other[0]],
-      [other[1], other[0], other[2]],
-      [other[0], other[2], other[1]],
-    ].map((t) => `△${t.join("")}`);
+    const v = at(RECTANGLES, i + 1).split("");
+    const [x, y, z] = triple(i + 5);
+    const [w, l] = i % 2 ? [y, x] : [x, y];
+    const what = at(["screen", "door", "flag", "table top", "window"], i);
     return q(
-      `Rectangle ${v.join("")} has ${seg(a, b)} = ${w} cm and ${seg(b, c)} = ${l} cm. Prove that triangle ${a}${b}${c} is congruent to the triangle with vertices ${listText([...other].sort())}. Match each vertex. Then find parts of the second triangle.`,
+      `A ${what} is a rectangle ${v.join("")}. Side ${seg(v[0], v[1])} measures ${w} in. and diagonal ${seg(v[0], v[2])} measures ${z} in. The diagonals meet at E. For a rectangle with length l, width w and diagonal d, d² = l² + w². Find the length of side ${seg(v[1], v[2])}, the perimeter of the ${what} and the length of ${v[1]}E.`,
       [
-        pick(`△${a}${b}${c} ≅`, orders[0], [...orders].sort()),
-        [`Length of ${seg(other[0], other[1])}, in centimeters`, w],
-        [`Length of ${seg(other[1], other[2])}, in centimeters`, l],
+        [`Length of ${seg(v[1], v[2])}, in inches`, l],
+        ["Perimeter of the rectangle, in inches", 2 * (w + l)],
+        [`Length of ${v[1]}E, in inches`, z / 2],
       ],
-      `Angle ${b} is a right angle of triangle ${a}${b}${c}. Find the right angle of the second triangle first. Then match the sides with equal lengths.`,
+      "Two sides and a diagonal make a right triangle. The diagonal is the longest side of this triangle. The two diagonals are equal, and each one cuts the other into two equal parts.",
     );
   },
 );
 
 // ---------- 542: rectangles in the coordinate plane ----------
 
-/** Sides u and w. The first four pairs are perpendicular. */
-const CORNERS: [number[], number[], boolean][] = [
-  [[6, 2], [-1, 3], true],
-  [[6, 2], [1, 4], false],
-  [[4, 2], [-3, 6], true],
-  [[4, -2], [3, 5], false],
-  [[6, 3], [-2, 4], true],
-  [[8, 4], [-1, 3], false],
-  [[4, -6], [3, 2], true],
-  [[5, 5], [-2, 3], false],
-  [[8, -4], [2, 4], true],
-  [[6, -3], [1, 3], false],
-  [[9, 3], [-2, 6], true],
-  [[3, 6], [-5, 2], false],
-];
-const field = (i: number) => {
-  const [u, w, right] = at(CORNERS, i);
-  const a = [((i * 5) % 8) - 4, ((i * 3) % 7) - 3];
-  const b = [a[0] + u[0], a[1] + u[1]];
-  return { a, b, c: [b[0] + w[0], b[1] + w[1]], d: [a[0] + w[0], a[1] + w[1]], right };
-};
 const squared = (p: number[], r: number[]) => (p[0] - r[0]) ** 2 + (p[1] - r[1]) ** 2;
 const TYPES = ["Not a parallelogram", "Parallelogram but not a rectangle", "Rectangle"];
 
-const coordinateRectangles = rotate(
-  (i) => {
-    const v = at(QUADS, i).split("");
-    const { a, b, c, d, right } = field(i);
-    return q(
-      `${v.join("")} is a parallelogram with vertices ${named(v, [a, b, c, d])}. Find the slopes of two adjacent sides. Then decide if ${v.join("")} is a rectangle. ${FRACTION_NOTE}`,
-      [
-        [`Slope of ${seg(v[0], v[1])}`, slope(a, b)],
-        [`Slope of ${seg(v[1], v[2])}`, slope(b, c)],
-        yesNo("Is it a rectangle?", right),
-      ],
-      "A parallelogram with one right angle is a rectangle. Multiply the two slopes and examine the product.",
-    );
-  },
-  (i) => {
-    const v = at(QUADS, i + 2).split("");
-    const { a, b, c, d, right } = field(i * 5 + 1);
-    return q(
-      `${v.join("")} is a parallelogram with vertices ${named(v, [a, b, c, d])}. Use the lengths of the diagonals to decide if ${v.join("")} is a rectangle. Give the square of each length, so that you do not round.`,
-      [
-        [`(${seg(v[0], v[2])})²`, squared(a, c)],
-        [`(${seg(v[1], v[3])})²`, squared(b, d)],
-        yesNo("Is it a rectangle?", right),
-      ],
-      "Add the square of the change in x and the square of the change in y. A parallelogram with equal diagonals is a rectangle.",
-    );
-  },
-  (i) => {
-    const v = at(QUADS, i + 4).split("");
-    const kind = i % 3;
-    const box = field(kind === 2 ? 2 * i : 2 * i + 1);
-    let points = [box.a, box.b, box.c, box.d];
-    if (kind === 0) {
-      // A trapezoid. The diagonals can be equal, but it is not a parallelogram.
-      const [x, y, long, cut, h] = [
-        (i % 5) - 4,
-        ((i * 2) % 5) - 2,
-        8 + (i % 4),
-        1 + (i % 3),
-        3 + (i % 4),
-      ];
-      points = [
-        [x, y],
-        [x + long, y],
-        [x + long - cut, y + h],
-        // In two of four questions, the diagonals are also not equal.
-        [x + cut + (i % 4 > 1 ? 1 : 0), y + h],
-      ];
-      if (i % 2) points = points.map(([p, r]) => [r, p]);
-    }
-    const [a, b, c, d] = points;
-    return q(
-      `Quadrilateral ${v.join("")} has vertices ${named(v, points)}, in this order. Find the midpoint of each diagonal. Then find the square of the length of each diagonal. Use these facts to select the type of ${v.join("")}.`,
-      [
-        [`x-coordinate of the midpoint of ${seg(v[1], v[3])}`, (b[0] + d[0]) / 2],
-        [`y-coordinate of the midpoint of ${seg(v[1], v[3])}`, (b[1] + d[1]) / 2],
-        [`(${seg(v[0], v[2])})²`, squared(a, c)],
-        [`(${seg(v[1], v[3])})²`, squared(b, d)],
-        pick(`Type of ${v.join("")}`, TYPES[kind], TYPES),
-      ],
-      "The diagonals of a parallelogram have the same midpoint. Compare the two coordinates of each midpoint. The diagonals of a rectangle also have equal lengths.",
-    );
-  },
-  (i) => {
-    const v = at(QUADS, i + 1).split("");
-    const { a, b, c, d, right } = field(i * 7 + 2 + Math.floor(i / 12));
-    const what = at(["field", "building", "court", "pool"], i);
-    return q(
-      `A map shows a ${what} with the shape of a parallelogram ${v.join("")}. Three corners, in order, are ${named(v, [a, b, c])}. Find corner ${v[3]}. Then decide if the ${what} is a rectangle.`,
-      [
-        [`x-coordinate of ${v[3]}`, d[0]],
-        [`y-coordinate of ${v[3]}`, d[1]],
-        yesNo("Is it a rectangle?", right),
-      ],
-      `The move from ${v[1]} to ${v[2]} is the same as the move from ${v[0]} to ${v[3]}. Then examine the angle at ${v[1]}.`,
-    );
-  },
-);
+const coordinateRectangles = (i: number) => {
+  const v = at(QUADS, i + 4).split("");
+  const kind = i % 3;
+  const box = field(2 * Math.floor(i / 3) + (kind === 2 ? 0 : 1));
+  let points = [box.a, box.b, box.c, box.d];
+  if (kind === 0) {
+    // A trapezoid. The diagonals can be equal, but it is not a parallelogram.
+    const [x, y, long, cut, h] = [
+      (i % 5) - 4,
+      ((i * 2) % 5) - 2,
+      8 + (i % 4),
+      1 + (i % 3),
+      3 + (i % 4),
+    ];
+    points = [
+      [x, y],
+      [x + long, y],
+      [x + long - cut, y + h],
+      // In two of four questions, the diagonals are also not equal.
+      [x + cut + (i % 4 > 1 ? 1 : 0), y + h],
+    ];
+    if (i % 2) points = points.map(([p, r]) => [r, p]);
+  }
+  const [a, b, c, d] = points;
+  return q(
+    `Quadrilateral ${v.join("")} has vertices ${named(v, points)}, in this order. Find the midpoint of each diagonal. Then find the square of the length of each diagonal. Use these facts to select the type of ${v.join("")}.`,
+    [
+      [`x-coordinate of the midpoint of ${seg(v[1], v[3])}`, (b[0] + d[0]) / 2],
+      [`y-coordinate of the midpoint of ${seg(v[1], v[3])}`, (b[1] + d[1]) / 2],
+      [`(${seg(v[0], v[2])})²`, squared(a, c)],
+      [`(${seg(v[1], v[3])})²`, squared(b, d)],
+      pick(`Type of ${v.join("")}`, TYPES[kind], TYPES),
+    ],
+    "The diagonals of a parallelogram have the same midpoint. Compare the two coordinates of each midpoint. The diagonals of a rectangle also have equal lengths.",
+  );
+};
+/** Slopes of the four sides. */
+const rectangleSlopes = (i: number) => {
+  const v = at(QUADS, i + 1).split("");
+  const kind = i % 3;
+  const { a, b, c, d } = field(2 * Math.floor(i / 3) + (kind === 1 ? 1 : 0));
+  // In kind 0, the figure has a right angle, but only one pair of sides is parallel.
+  const d2 = kind === 0 ? [2 * d[0] - a[0], 2 * d[1] - a[1]] : d;
+  return q(
+    `Quadrilateral ${v.join("")} has vertices ${named(v, [a, b, c, d2])}, in this order. Find the slope of each side. Use only the slopes to select the type of ${v.join("")}. ${FRACTION_NOTE}`,
+    [
+      [`Slope of ${seg(v[0], v[1])}`, slope(a, b)],
+      [`Slope of ${seg(v[1], v[2])}`, slope(b, c)],
+      [`Slope of ${seg(v[2], v[3])}`, slope(c, d2)],
+      [`Slope of ${seg(v[0], v[3])}`, slope(a, d2)],
+      pick(`Type of ${v.join("")}`, TYPES[kind], TYPES),
+    ],
+    "First compare the slopes of the opposite sides. If the figure is a parallelogram, multiply the slopes of two sides that meet. The product −1 shows a right angle.",
+  );
+};
 
 const skill = (id: string, make: SkillQuestions["make"]): SkillQuestions => ({
   id: `math.us-hs.skill.${id}`,
@@ -2244,11 +2035,17 @@ export const b44: SkillQuestions[] = [
   skill("use-the-hinge-theorem-and-its-converse-to-find-ranges-of-val", hingeRanges),
   skill("find-the-sum-of-exterior-angles-and-apply-exterior-angle-rel", exteriorAngles),
   skill("find-the-sum-of-interior-angles-and-the-measure-of-each-inte", interiorAngles),
+  skill("solve-an-equation-with-the-interior-angles-of-a-polygon", interiorEquations),
   skill("find-the-area-and-perimeter-of-parallelograms-and-solve-for", areaPerimeter),
   skill("use-properties-of-parallelograms-to-find-angle-measures-and", parallelogramProperties),
   skill("determine-whether-a-quadrilateral-is-a-parallelogram-using-s", parallelogramTests),
   skill("use-the-diagonals-to-prove-or-complete-a-parallelogram", diagonalTest),
   skill("use-coordinate-geometry-to-verify-parallelograms-and-write-c", coordinateParallelograms),
-  skill("apply-properties-of-rectangles-to-find-angle-measures-diagon", rectangleProperties),
+  skill("use-slopes-to-decide-if-a-quadrilateral-is-a-parallelogram", parallelogramSlopes),
+  skill("find-the-fourth-vertex-of-a-parallelogram-from-coordinates", fourthVertex),
+  skill("apply-properties-of-rectangles-to-find-angle-measures-diagon", rectangleDiagonals),
+  skill("find-angles-that-a-diagonal-makes-in-a-rectangle", rectangleAngles),
+  skill("find-a-side-or-a-diagonal-of-a-rectangle-with-a-right-triangle", rectangleSides),
   skill("use-coordinate-geometry-to-determine-whether-a-quadrilateral", coordinateRectangles),
+  skill("use-slopes-to-decide-if-a-quadrilateral-is-a-rectangle", rectangleSlopes),
 ];
