@@ -1,9 +1,18 @@
 "use client";
 
+import { LessonStudent } from "@/components/auth/AuthProvider";
 import { outcomeText } from "@/lib/practice/outcome";
 import { phaseAllowsHelp } from "@/lib/progress/published-curriculum";
 import { studentSkillsPath } from "@/lib/student/navigation";
-import { useState, useEffect, useLayoutEffect, useCallback, useMemo, useRef } from "react";
+import {
+  useState,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useCallback,
+  useMemo,
+  useRef,
+} from "react";
 import { LessonPageLayout, type PhaseNavItem } from "@/components/textbook/LessonPageLayout";
 import { Button } from "@/components/ui/button";
 import {
@@ -84,7 +93,6 @@ function unfinished(phase: LessonPhase) {
 
 export interface LessonRendererProps {
   courseKey?: string;
-  studentId?: string;
   lessonId: string;
   lessonTitle: string;
   moduleLabel: string;
@@ -111,7 +119,6 @@ export interface LessonRendererProps {
  */
 export function LessonRenderer({
   courseKey,
-  studentId,
   lessonId,
   lessonTitle,
   moduleLabel,
@@ -129,6 +136,7 @@ export function LessonRenderer({
   prerequisite,
   lessonHelpAvailable = false,
 }: LessonRendererProps) {
+  const studentId = useContext(LessonStudent);
   const ready = useFormReady();
   const [savedPhases, setSavedPhases] = useState(() => new Map<string, "completed" | "skipped">());
   // A save can close a gap before phases the student already completed.
@@ -694,7 +702,7 @@ export function LessonRenderer({
       if (lessonPractice) setSavingPractice((requests) => [...requests, request]);
       let result;
       try {
-        result = await submitActivity(request, studentId);
+        result = await submitActivity(request, request.lessonUser ?? studentId);
       } finally {
         if (lessonPractice)
           setSavingPractice((requests) => requests.filter((item) => item !== request));

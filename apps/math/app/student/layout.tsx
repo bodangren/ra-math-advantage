@@ -1,3 +1,4 @@
+import { StudentSession } from "@/components/auth/AuthProvider";
 import { requireStudentSessionClaims } from "@/lib/auth/server";
 
 /**
@@ -7,6 +8,10 @@ import { requireStudentSessionClaims } from "@/lib/auth/server";
  * @returns {JSX.Element} The rendered StudentLayout JSX.
  */
 export default async function StudentLayout({ children }: { children: React.ReactNode }) {
-  await requireStudentSessionClaims("/student/dashboard");
-  return <>{children}</>;
+  const { sub } = await requireStudentSessionClaims("/student/dashboard");
+  return (
+    <StudentSession key={sub} id={sub}>
+      {children}
+    </StudentSession>
+  );
 }

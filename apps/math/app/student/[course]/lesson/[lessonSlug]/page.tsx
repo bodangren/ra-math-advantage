@@ -243,8 +243,7 @@ export default async function StudentLessonPage({ params, searchParams }: PagePr
 
   return (
     <LessonRenderer
-      key={claims.sub + ":" + lessonSlug + ":" + (review ?? "")}
-      studentId={claims.sub}
+      key={review ? lessonSlug + ":" + review : lessonSlug}
       courseKey={courseKey}
       reviewPhaseId={reviewPhaseId}
       nextLesson={nextLesson}
