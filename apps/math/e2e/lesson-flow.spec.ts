@@ -49,18 +49,20 @@ test.describe("Lesson progress", () => {
     await page.goto("/student/dashboard");
     await expect(page.getByTestId("student-dashboard-heading")).toBeVisible();
 
-    // Both browser projects share the demo student. Start a fresh multi-phase lesson.
-    const lesson = page
+    // Both browser projects share the demo student. Find a fresh multi-phase lesson
+    // with a first phase that the student can complete without an activity.
+    const lessons = await page
       .locator('a[data-testid="student-dashboard-lesson-link"][aria-disabled="false"]')
       .filter({ has: page.getByText(/^0 of (?:[2-9]|\d{2,}) phases$/) })
-      .first();
-    // The lesson can be in a closed module.
-    const closed = page.locator("details").filter({ has: lesson });
-    if ((await closed.count()) && !(await lesson.isVisible()))
-      await closed.first().locator("summary").click();
-    await lesson.click();
-    await page.waitForURL(/\/student\/im3\/lesson\/.+/);
-    await expect(page.getByTestId(SEL_PHASE2_LESSON.lessonRenderer)).toBeVisible();
+      .evaluateAll((links) => links.map((link) => link.getAttribute("href")!));
+    for (const lesson of lessons) {
+      await page.goto(lesson);
+      await expect(page.getByTestId(SEL_PHASE2_LESSON.lessonRenderer)).toBeVisible();
+      const button = page.getByTestId(SEL_PHASE2_LESSON.phaseCompleteButton);
+      // The button is ready when it is enabled or when it names the missing activity.
+      await expect(button.and(page.locator(":enabled, [aria-describedby]"))).toBeVisible();
+      if (await button.isEnabled()) break;
+    }
     await expect(page.getByTestId(SEL_PHASE2_LESSON.lessonTitle)).toBeVisible();
 
     const phases = page.getByRole("navigation", { name: "Lesson outline" }).getByRole("button");

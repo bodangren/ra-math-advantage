@@ -433,7 +433,7 @@ describe("seed main entry point", () => {
         ).toBeNull();
         for (const item of view.container.querySelectorAll("annotation")) {
           expect(item.textContent.replace(/\\text\{[^}]*\}|\\[a-z]+/gi, " ")).not.toMatch(
-            /\b[a-zA-Z]{2,}\b/,
+            /\b(?:or|at|is|to|of|(?=[a-z]*[aeiou])[a-z]{3,})\b/i,
           );
         }
         view.unmount();

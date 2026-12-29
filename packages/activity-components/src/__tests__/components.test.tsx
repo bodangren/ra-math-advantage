@@ -55,6 +55,24 @@ describe("RateOfChangeCalculator", () => {
 });
 
 describe("StepByStepper", () => {
+  it("shows plain notation as math and keeps the words as text", () => {
+    const { container } = render(
+      <StepByStepper
+        mode="teaching"
+        steps={[
+          { expression: "sqrt(-9)", explanation: "" },
+          { expression: "Domain: x^(2/3) >= cuberoot(8(x - 1))", explanation: "" },
+          { expression: "log2 1296 = 4 log2 6", explanation: "" },
+        ]}
+      />,
+    );
+    const tex = [...container.querySelectorAll("annotation")].map((node) => node.textContent);
+    expect(tex[0]).toBe("\\sqrt{-9}");
+    expect(tex[1]).toMatch(/^x\^\{2\/3\} \\ge +\\sqrt\[3\]\{8\(x - 1\)\}$/);
+    expect(tex[2]).toMatch(/^\\log_\{2\} +1296 = 4 \\log_\{2\} +6$/);
+    expect(container.textContent).toContain("Domain:");
+  });
+
   it("renders teaching mode with steps", () => {
     const steps = [
       { expression: "x^2 + 5x + 6 = 0", explanation: "Start" },

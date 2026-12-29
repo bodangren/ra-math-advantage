@@ -266,7 +266,10 @@ it("uses a distinct starting equation and authored choices for each built-in gui
   ];
   for (const [i, expected] of choices.entries()) {
     const buttons = screen.getAllByRole("button");
-    const values = buttons.map((b) => b.querySelector("annotation")?.textContent);
+    // The words are text between the formulas.
+    const values = buttons.map((b) =>
+      [...b.querySelectorAll("annotation")].map((node) => node.textContent).join(" or "),
+    );
     expect(values).toHaveLength(3);
     expect(values).toEqual(expect.arrayContaining(expected));
     fireEvent.click(buttons[values.indexOf(expected[0])]);

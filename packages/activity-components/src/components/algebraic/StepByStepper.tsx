@@ -67,17 +67,87 @@ export function WorkedSteps({ steps }: { steps: React.ReactNode[] }) {
   );
 }
 
-function TeachingExpression({ expression }: { expression: string }) {
-  if (!expression.includes("\\") && /[√%]|\b[a-z]{2,}\b/i.test(expression)) {
-    return <span>{expression}</span>;
+const ROOTS: Record<string, string> = {
+  sqrt: "",
+  "√": "",
+  cuberoot: "3",
+  fourthroot: "4",
+  fifthroot: "5",
+};
+
+/** Give the index after the bracket that closes the one at `open`, or -1. */
+function closing(text: string, open: number) {
+  let depth = 0;
+  for (let i = open; i < text.length; i++) {
+    if (text[i] === "(") depth++;
+    else if (text[i] === ")" && --depth === 0) return i + 1;
   }
-  // Some expressions combine TeX with labels such as "domain of" or "growth".
-  const math = expression
-    .replace(/([:=] )\{([^{}]+)\}/g, "$1\\{$2\\}")
-    .replace(/\\[a-z]+(?:\{[^{}]*\})?|\b[a-z]{2,}\b(?: +[a-z]{2,}\b)*/gi, (word) =>
-      word.startsWith("\\") ? word : "\\text{ " + word + " }",
-    );
-  return <InlineMath math={math} renderError={() => <span>{expression}</span>} />;
+  return -1;
+}
+
+/** Change plain notation such as "sqrt(x)", "x^(2/3)" and "log_2 8" to TeX. */
+export function plainTex(text: string): string {
+  const root = /(√|sqrt|cuberoot|fourthroot|fifthroot)(?:\[(\d+)\])?\(|([\^_])\(/.exec(text);
+  if (root) {
+    const open = root.index + root[0].length - 1;
+    const end = closing(text, open);
+    if (end > 0) {
+      const body = plainTex(text.slice(open + 1, end - 1));
+      const index = root[2] ?? ROOTS[root[1] ?? ""];
+      const tex = root[3]
+        ? root[3] + "{" + body + "}"
+        : "\\sqrt" + (index ? "[" + index + "]" : "") + "{" + body + "}";
+      return plainTex(text.slice(0, root.index)) + tex + plainTex(text.slice(end));
+    }
+  }
+  return text
+    .replace(/([\^_])([-−]\d+|\d+\.\d+|\d{2,})/g, "$1{$2}")
+    .replace(
+      /(?<![a-z])(log|ln|sin|cos|tan|csc|sec|cot)(\d+)?(?![a-z])/gi,
+      (_, name, base) => "\\" + name.toLowerCase() + (base ? "_{" + base + "}" : "") + " ",
+    )
+    .replace(/(?<![a-z])(pi|theta)(?![a-z])/g, "\\$1 ")
+    .replace(/√(\d+|[a-z])/g, "\\sqrt{$1}")
+    .replace(/\+\/-/g, "\\pm ")
+    .replace(/<=/g, "\\le ")
+    .replace(/>=/g, "\\ge ")
+    .replace(/!=/g, "\\ne ")
+    .replace(/\*/g, "\\cdot ")
+    .replace(/[%$]/g, "\\$&");
+}
+
+// Words stay text. A run of variables such as "xy", "16by" or "kpf" is not a word.
+const WORDS =
+  /((?<![a-z\d\\_^])(?!(?:sqrt|cuberoot|fourthroot|fifthroot|log|ln|sin|cos|tan|csc|sec|cot|pi|theta)(?![a-z]))(?:LCD|LHS|RHS|(?=[a-z]{3})[a-z]*[aeiou][a-z]*|or|at|is|to|as|of|in|on|no|if|up|ft|cm|au|gs|by|so|nth)(?![a-z\d^(_]|\s*\^)[.:,;]?)/i;
+
+/** Show the math of a step as math and its words as text. */
+function StepExpression({ expression }: { expression: string }) {
+  if (expression.includes("\\")) {
+    // Some expressions combine TeX with labels such as "domain of" or "growth".
+    const math = expression
+      .replace(/([:=] )\{([^{}]+)\}/g, "$1\\{$2\\}")
+      .replace(/\\[a-z]+(?:\{[^{}]*\})?|\b[a-z]{2,}\b(?: +[a-z]{2,}\b)*/gi, (word) =>
+        word.startsWith("\\") ? word : "\\text{ " + word + " }",
+      );
+    return <InlineMath math={math} renderError={() => <span>{expression}</span>} />;
+  }
+  return (
+    <span>
+      {expression.split(WORDS).map((part, index) => {
+        const text = part.trim();
+        if (!text) return part;
+        if (index % 2 || !/[a-z\d]/i.test(text)) return <span key={index}>{part}</span>;
+        const math = plainTex(text.replace(/(?<!\^)\{([^{}]*)\}/g, "\\{$1\\}"));
+        return (
+          <React.Fragment key={index}>
+            {part.startsWith(" ") && " "}
+            <InlineMath math={math} renderError={() => <span>{text}</span>} />
+            {part.endsWith(" ") && " "}
+          </React.Fragment>
+        );
+      })}
+    </span>
+  );
 }
 
 /**
@@ -109,7 +179,7 @@ export function StepByStepper({
               </div>
               <div className="prose prose-sm min-w-0 flex-1 max-w-none space-y-2 pt-1">
                 <div className="text-lg font-medium overflow-x-auto">
-                  <TeachingExpression expression={step.expression} />
+                  <StepExpression expression={step.expression} />
                 </div>
                 <div className="text-sm text-muted-foreground">{step.explanation}</div>
               </div>
@@ -241,7 +311,7 @@ function GuidedMode({
                   {currentStepIndex === 0 ? "Problem:" : "Previous step:"}
                 </div>
                 <div className="text-lg">
-                  <InlineMath math={previousLine} />
+                  <StepExpression expression={previousLine} />
                 </div>
               </div>
             )}
@@ -249,7 +319,7 @@ function GuidedMode({
             {isActive && showExplanation && (
               <div className="p-4 bg-green-50 text-green-900 border border-green-200 rounded-md">
                 <div className="text-lg font-medium mb-2">
-                  <InlineMath math={currentStep.expression} />
+                  <StepExpression expression={currentStep.expression} />
                 </div>
                 <div className="text-sm text-green-700">{currentStep.explanation}</div>
               </div>
@@ -268,7 +338,7 @@ function GuidedMode({
                     onClick={() => handleOptionClick(option)}
                     className="w-full p-3 text-left border rounded-md hover:bg-secondary transition-colors"
                   >
-                    <InlineMath math={option} />
+                    <StepExpression expression={option} />
                   </button>
                 ))}
               </div>
@@ -385,7 +455,7 @@ function PracticeMode({
       <div className="p-4 bg-muted/30 rounded-lg">
         <div className="text-sm font-medium text-muted-foreground mb-2">Problem:</div>
         <div className="text-lg">
-          <InlineMath math={equation} />
+          <StepExpression expression={equation} />
         </div>
       </div>
 
@@ -393,7 +463,7 @@ function PracticeMode({
         <div className="p-3 bg-blue-50 border border-blue-200 rounded-md">
           <div className="text-sm font-medium text-blue-800 mb-1">Hint:</div>
           <div className="text-sm text-blue-700">
-            <InlineMath math={steps[scaffoldLevel - 1].expression} />
+            <StepExpression expression={steps[scaffoldLevel - 1].expression} />
           </div>
         </div>
       )}
@@ -426,7 +496,7 @@ function PracticeMode({
           <div className="p-3 bg-green-50 border border-green-200 rounded-md">
             <div className="text-sm font-medium text-green-800 mb-1">Correct solution:</div>
             <div className="text-lg">
-              <InlineMath math={currentStep.expression} />
+              <StepExpression expression={currentStep.expression} />
             </div>
             <div className="text-sm text-green-700 mt-2">{currentStep.explanation}</div>
           </div>
@@ -442,7 +512,7 @@ function PracticeMode({
             >
               <div className="text-sm font-medium mb-1">Your answer:</div>
               <div className="text-lg">
-                <InlineMath math={userAnswers[currentStepIndex]} />
+                <StepExpression expression={userAnswers[currentStepIndex]} />
               </div>
               <div
                 className={`text-sm mt-1 ${

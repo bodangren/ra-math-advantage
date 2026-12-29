@@ -61,11 +61,12 @@ describe("StepByStepper", () => {
           ]}
         />,
       );
-      expect(screen.getByText("Vertex at (0, 0)")).toBeVisible();
+      const tex = () => [...container.querySelectorAll("annotation")].map((n) => n.textContent);
+      expect(screen.getByText("Vertex")).toBeVisible();
       fireEvent.click(screen.getByRole("button", { name: "Show next step" }));
-      expect(screen.getByText("Solutions confirmed: x = -1, 3")).toBeVisible();
-      expect(container.querySelectorAll(".katex")).toHaveLength(1);
-      expect(container.querySelector(".katex")).not.toBeVisible();
+      expect(screen.getByText("confirmed:")).toBeVisible();
+      expect(tex()).toEqual(["(0, 0)", "x = -1, 3", "x^2-2x-3=0"]);
+      expect(container.querySelectorAll(".katex")[2]).not.toBeVisible();
     });
 
     it("preserves percentages, radicals and set braces when a step mixes symbols and labels", () => {
@@ -79,11 +80,12 @@ describe("StepByStepper", () => {
           ]}
         />,
       );
-      expect(screen.getByText("x = 0.6 (60%)")).toBeVisible();
+      const math = container.querySelectorAll(".katex-html");
+      expect(math[0]).toHaveTextContent("x=0.6(60%)");
       fireEvent.click(screen.getByRole("button", { name: "Show next step" }));
-      expect(screen.getByText("x = -4 ± √11")).toBeVisible();
+      expect(container.querySelectorAll("annotation")[1]).toHaveTextContent("x = -4 ± \\sqrt{11}");
       fireEvent.click(screen.getByRole("button", { name: "Show next step" }));
-      const set = container.querySelector(".katex-html");
+      const set = math[2];
       expect(set).toHaveTextContent("domain of");
       expect(set).toHaveTextContent("{0,1}");
     });
