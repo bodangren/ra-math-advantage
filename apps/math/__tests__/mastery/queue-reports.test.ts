@@ -35,7 +35,96 @@ async function views(w: World, courseKey: Course, name: Student) {
   return JSON.parse(JSON.stringify(result).replaceAll(studentId, "student")) as typeof result;
 }
 
-type Objective = { lessons: string[]; state: string; results: number };
+type Objective = { name: string; lessons: string[]; state: string; results: number };
+
+it("keeps the assigned IM3 objectives and partial evidence after the class closes", async () => {
+  at(0);
+  const w = await world();
+  const studentId = w.students.Ana;
+  const classId = w.classes.im3;
+  await w.lesson("im3", "1.1");
+  await w.ctx.db.patch(classId, { startUnit: 6 });
+  await w.answer("Ana", "im3", "6.4", 9);
+  const scope = { studentId, courseKey: "im3", now: Date.now() };
+  const student = () => w.run("mastery:getObjectives", scope);
+  const parent = async () =>
+    (
+      await w.run("parent/visualization:projectParentVisualizationQuery", {
+        studentId,
+        parentProfileId: w.parent,
+      })
+    ).find((row: { courseKey: string }) => row.courseKey === "im3")?.objectives;
+  const before = await student();
+  expect(before.map((o: Objective) => o.name.split(".")[0])).toEqual(["6c", "6g", "6h"]);
+  expect(before[1]).toMatchObject({ results: 1, state: "not enough evidence" });
+  expect(await parent()).toEqual(before);
+  expect(await w.run("auth:closeClass", { teacherProfileId: w.teacher, classId })).toEqual({
+    ok: true,
+  });
+  expect(await student()).toEqual(before);
+  expect(await parent()).toEqual(before);
+  // A new class in the same course controls current work.
+  const nextClass = await w.ctx.db.insert("classes", {
+    teacherId: w.teacher,
+    courseKey: "im3",
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    archived: false,
+    startUnit: 1,
+    name: "New class",
+  });
+  await w.ctx.db.insert("class_enrollments", {
+    studentId,
+    classId: nextClass,
+    status: "active",
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    enrolledAt: Date.now(),
+  });
+  const current = await student();
+  expect(current.map((o: Objective) => o.name.split(".")[0])).toEqual(["1a", "1b"]);
+  expect(await parent()).toEqual(current);
+  expect(
+    await w.run("auth:closeClass", { teacherProfileId: w.teacher, classId: nextClass }),
+  ).toEqual({ ok: true });
+  expect(await student()).toEqual(before);
+  expect(await parent()).toEqual(before);
+});
+
+it("reads one learning history when a parent opens four school years", async () => {
+  at(0);
+  const w = await world();
+  const studentId = w.students.Ana;
+  await w.answer("Ana", "im1", "1.1");
+  at(365);
+  await w.answer("Ana", "im2", "1.1");
+  at(730);
+  await w.answer("Ana", "im3", "1.1", 1);
+  at(1095);
+  await w.skillCheck("Ana", "3.1", 843);
+  for (const row of w.rows.class_enrollments)
+    if (row.studentId === studentId && row.classId !== w.classes.precalc)
+      await w.ctx.db.patch(row._id, { status: "completed" });
+
+  const read = vi.spyOn(w.ctx.db, "query");
+  const parent = await w.run("parent/visualization:projectParentVisualizationQuery", {
+    studentId,
+    parentProfileId: w.parent,
+  });
+  const histories = read.mock.calls.filter(([name]) => name === "skill_answers").length;
+  read.mockRestore();
+  expect(parent).toHaveLength(4);
+  expect(parent[0].courseKey).toBe("precalc");
+  for (const { courseKey, objectives } of parent) {
+    const student = await w.run("mastery:getObjectives", { studentId, courseKey, now: Date.now() });
+    expect(objectives, courseKey).toEqual(student);
+    expect(
+      student.some((o: Objective) => o.results > 0),
+      courseKey,
+    ).toBe(true);
+  }
+  expect(histories).toBe(1);
+});
 
 it(
   "shows the standards for the assigned lesson in each course without awarding standard mastery",

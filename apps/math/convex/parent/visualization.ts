@@ -7,7 +7,7 @@
 import { activeParentLinks } from "./links";
 import { internal } from "../_generated/api";
 import { isCourseKey } from "../../lib/courses/registry";
-import { objectiveReports } from "../mastery";
+import { objectiveReports, studentResults } from "../mastery";
 import type { ObjectiveRow } from "../../components/courses/ObjectiveStates";
 import { internalQuery } from "../_generated/server";
 import { v } from "convex/values";
@@ -53,10 +53,14 @@ export async function projectParentVisualizationHandler(
         isCourseKey(courseKey) && (status === "active" || status === "completed"),
     )
     .sort((a, b) => Number(a.status === "completed") - Number(b.status === "completed"));
+  if (!courses.length) return [];
+  // Reading four years of answers for each course exceeds the query limit.
+  const history = await studentResults(ctx, args.studentId);
+  const now = Date.now();
   return Promise.all(
     courses.map(async ({ courseKey }) => ({
       courseKey,
-      objectives: await objectiveReports(ctx, args.studentId, courseKey, Date.now()),
+      objectives: await objectiveReports(ctx, args.studentId, courseKey, now, history),
     })),
   );
 }
