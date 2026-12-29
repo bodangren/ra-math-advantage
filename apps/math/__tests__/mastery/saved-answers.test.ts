@@ -129,6 +129,10 @@ it("counts unchanged questions once across versions and keeps teacher evidence s
   );
   await add(graph, 3, 2, 7);
   const conversion = "math.us-hs.skill.logarithms-with-negative-and-fractional-exponents";
+  const cycles = "math.us-hs.skill.analyze-periodic-phenomena-and-periodic-functions";
+  await add(cycles, 1, 0, 5);
+  await add(cycles, 2, 1, 5);
+  await add(cycles, 3, 2, 5);
   await add(conversion, 3, 0, 2);
   await add(conversion, 3, 1, 2);
   await add(graph, VERSION, 1, 7);
@@ -139,6 +143,7 @@ it("counts unchanged questions once across versions and keeps teacher evidence s
     order,
     log,
     graph,
+    cycles,
     conversion,
     graph,
   ]);
