@@ -30,6 +30,7 @@
    *Link: [./tracks/mastery-advantage-foundation_20261228/](./tracks/mastery-advantage-foundation_20261228/)*
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   Local Chrome opened all 299 assigned lessons and 113 AP skill checks at 390 pixels. AP practice now checks the original account. [Lesson setup and review](./tracks/graph-node-practice-program_20260907/plan.md#change-of-28-december-2026) preserve earlier work. The school release remains open.
    Local Chrome checked saved answers in all four courses at 390 pixels. All 52 IM3 lessons now have the second edition locally. The [Lesson 1.1 upgrade](./tracks/graph-node-practice-program_20260907/plan.md#change-of-28-december-2026) kept the earlier records. The physical iPhone and school checks remain open.
    The [teacher guide](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#check-progress-before-the-last-unit-test) shows how to use Class mastery to plan the last practice sessions. It separates the old worksheet list from current evidence.
    All 88 test and retake forms and 88 teacher keys passed the local print checks. The [written assessments](./tracks/graph-node-practice-program_20260907/plan.md#change-of-28-december-2026) now specify the required work. The update test covered 571 original sections. All 1,910 affected tests passed.
