@@ -17,8 +17,7 @@ async function lessonStudent(request: Request) {
   const claims = await requireStudentRequestClaims(request);
   if (claims instanceof Response) return claims;
   // A graph can stay open while another tab changes accounts.
-  const lessonUser = request.headers.get("x-lesson-user");
-  if (lessonUser !== null && lessonUser !== claims.sub)
+  if (request.headers.get("x-lesson-user") !== claims.sub)
     return NextResponse.json({ error: "Sign in with the same account." }, { status: 401 });
   return claims;
 }

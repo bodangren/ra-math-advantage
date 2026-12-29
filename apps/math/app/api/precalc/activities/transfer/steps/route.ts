@@ -20,8 +20,7 @@ export async function POST(request: Request) {
   try {
     const claims = await requireStudentRequestClaims(request);
     if (claims instanceof Response) return claims;
-    const lessonUser = request.headers.get("x-lesson-user");
-    if (lessonUser !== null && lessonUser !== claims.sub)
+    if (request.headers.get("x-lesson-user") !== claims.sub)
       return Response.json(null, { status: 401 });
     const type = request.headers.get("content-type")?.split(";", 1)[0]?.trim().toLowerCase();
     if (type !== "application/json") return Response.json(null, { status: 400 });

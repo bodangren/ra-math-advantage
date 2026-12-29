@@ -7,13 +7,14 @@ vi.mock("@/lib/convex/server", () => ({
   fetchInternalMutation: save,
 }));
 it("uses the signed-in account and rejects browser scores, bad answers and changed attempts", async () => {
-  const send = (body: object) =>
-    POST(new Request("http://localhost", { method: "POST", body: JSON.stringify(body) }));
+  const send = (body: object, headers: HeadersInit = { "x-lesson-user": "learner" }) =>
+    POST(new Request("http://localhost", { method: "POST", headers, body: JSON.stringify(body) }));
   const valid = { row: 856, attempt: 1, answers: { rate: "-3" } };
   claims
     .mockResolvedValueOnce(new Response(null, { status: 403 }))
     .mockResolvedValue({ sub: "learner" });
   expect((await send(valid)).status).toBe(403);
+  expect((await send(valid, {})).status).toBe(401);
   for (const wrong of [
     { learnerId: "other" },
     { attempt: 0 },

@@ -63,9 +63,8 @@ export default async function PracticeSkillsPage({
       </h1>
       <p>
         {topics
-          ? "Choose a topic. If you miss a step, check an earlier step and try the question again."
-          : "Choose a skill and try three questions. Check each step before you move on."}{" "}
-        This practice does not change your mastery.
+          ? "Choose a topic. If you miss a step, check an earlier step and try the question again. Topic practice does not change your mastery."
+          : "Choose a skill and try three questions. Your first answer to each question can count toward mastery. Corrections do not change that result."}
       </p>
       <Im3SkillPractice
         key={claims.sub + ":" + suffix}

@@ -153,6 +153,10 @@ describe("reload with a saved activity", () => {
     fireEvent.click(submit);
     expect(await screen.findByText(/All your answers are right/)).toBeVisible();
     expect(save).toHaveBeenCalledTimes(2);
+    expect(save.mock.calls.map(([, student]) => student)).toEqual([
+      "profiles:learner",
+      "profiles:learner",
+    ]);
     expect(save.mock.calls[1][0].idempotencyKey).toBe(save.mock.calls[0][0].idempotencyKey);
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     expect(screen.queryByText(/Saved result · Partly correct/)).not.toBeInTheDocument();

@@ -440,7 +440,10 @@ export async function getLessonPracticeReceipt(
 }
 
 /** Submits a practice activity through the generic practice.v1 route. */
-export async function submitActivity(input: SubmitActivityInput): Promise<SubmitActivityResult> {
+export async function submitActivity(
+  input: SubmitActivityInput,
+  studentId = input.lessonUser,
+): Promise<SubmitActivityResult> {
   const idempotencyKey = input.idempotencyKey?.trim() || undefined;
 
   try {
@@ -465,13 +468,13 @@ export async function submitActivity(input: SubmitActivityInput): Promise<Submit
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        ...(input.lessonUser ? { "x-lesson-user": input.lessonUser } : {}),
+        ...(studentId ? { "x-lesson-user": studentId } : {}),
         ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
       },
       body: JSON.stringify(envelope),
     });
 
-    if (input.lessonUser && response.status === 401) {
+    if (studentId && response.status === 401) {
       return { success: false, error: LESSON_SIGN_IN_REQUIRED, idempotencyKey };
     }
     const data = await response.json();

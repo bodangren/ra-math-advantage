@@ -15,6 +15,7 @@ function post() {
   return POST(
     new Request("http://localhost/api/precalc/activities/transfer/submissions", {
       method: "POST",
+      headers: { "x-lesson-user": "student" },
       body: JSON.stringify({ row: 912, attempt: 1, answers: { x: "2" } }),
     }),
   );

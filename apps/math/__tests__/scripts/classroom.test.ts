@@ -200,6 +200,7 @@ function classroom(course = "im3", failure = "") {
     }
     if (
       pathname === "/api/practice/im3-skills" &&
+      headers.get("x-lesson-user") === "id" + name &&
       body.id === "math.us-hs.skill.build-and-simplify-a-quadratic-profit-model-from-context" &&
       body.form === 0 &&
       body.attemptId &&

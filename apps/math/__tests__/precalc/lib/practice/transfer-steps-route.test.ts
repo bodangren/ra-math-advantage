@@ -21,7 +21,11 @@ const valid = {
   responses: [step, target],
 };
 
-function send(body: object | string, type = "application/json; charset=utf-8", headers = {}) {
+function send(
+  body: object | string,
+  type = "application/json; charset=utf-8",
+  headers: Record<string, string> = { "x-lesson-user": "learner" },
+) {
   return POST(
     new Request("http://localhost/api/precalc/activities/transfer/steps", {
       method: "POST",
@@ -41,6 +45,7 @@ it("checks student access before reading the answers", async () => {
     claims.mockResolvedValueOnce(new Response(null, { status }));
     expect((await send("{")).status).toBe(status);
   }
+  expect((await send(valid, "application/json", {})).status).toBe(401);
   expect(share).not.toHaveBeenCalled();
 });
 

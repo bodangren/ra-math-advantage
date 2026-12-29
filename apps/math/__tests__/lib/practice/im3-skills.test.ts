@@ -76,15 +76,19 @@ it("checks exact rates, polynomial products, exclusions, signed standard scores 
     );
 });
 it("validates identities and attempts at the server boundary", async () => {
-  const request = (body: unknown) =>
+  const request = (body: unknown, headers: HeadersInit = { "x-lesson-user": "learner" }) =>
     POST(
       new Request("http://localhost/api/practice/im3-skills", {
         method: "POST",
+        headers,
         body: JSON.stringify(body),
       }),
     );
   const id = im3SkillSets[0].id;
   const body = { id, attemptId: "request-1", form: 0, answers: ["-1", "10", "200"] };
+  expect((await request(body, {})).status).toBe(401);
+  expect((await request(body, { "x-lesson-user": "other" })).status).toBe(401);
+  expect(fetchInternalMutation).not.toHaveBeenCalled();
   for (const invalid of [
     { ...body, id: "foreign" },
     { ...body, userId: "other" },

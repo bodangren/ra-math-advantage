@@ -557,8 +557,8 @@ function StudentDetailView({
         <section aria-label="Recent practice" className="space-y-2">
           <h2 className="text-lg font-semibold">Recent practice</h2>
           <p>
-            Review up to 24 answers. Each correction has its own result. This practice does not
-            change mastery.
+            Review up to 24 answers. Each correction has its own result. The first answer to a skill
+            question can count toward mastery. Corrections and topic practice do not count.
           </p>
           {detail.practice.map((attempt) => {
             const { id, form } = attempt;

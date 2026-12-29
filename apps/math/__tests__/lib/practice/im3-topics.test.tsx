@@ -63,6 +63,16 @@ it("delivers three graded tasks and prerequisite checks for each exact topic, in
   }
 });
 
+it("explains which skill answers can count toward mastery", async () => {
+  render(await Skills({ params: Promise.resolve({ course: "im3" }) }));
+  expect(screen.getByRole("main")).toHaveTextContent(
+    "Your first answer to each question can count toward mastery. Corrections do not change that result.",
+  );
+  expect(screen.getByRole("main")).not.toHaveTextContent(
+    "This practice does not change your mastery.",
+  );
+});
+
 it("keeps the student's answers while checking an earlier step and returning to the same form", async () => {
   const send = vi.fn(async (_path: string, init: RequestInit) => {
     const { id, answers } = JSON.parse(String(init.body));
@@ -76,6 +86,9 @@ it("keeps the student's answers while checking an earlier step and returning to 
   const params = Promise.resolve({ course: "im3" });
   const query = { topics: "1" };
   render(await Skills({ params, searchParams: Promise.resolve(query) }));
+  expect(screen.getByRole("main")).toHaveTextContent(
+    "Topic practice does not change your mastery.",
+  );
   const menu = screen.getByRole("combobox", { name: "Topic" });
   expect(within(menu).getAllByRole("option")).toHaveLength(87);
   fireEvent.click(screen.getByRole("button", { name: "Question 3" }));
@@ -101,6 +114,8 @@ it("keeps the student's answers while checking an earlier step and returning to 
     "true",
   );
   expect(screen.getAllByRole("textbox")[0]).toHaveValue("712");
+  for (const [, init] of send.mock.calls)
+    expect(new Headers(init.headers).get("x-lesson-user")).toBe("student");
   const [a, b] = send.mock.calls.map(([, init]) => JSON.parse(String(init.body)));
   expect(a).toMatchObject({ id: IM3_PROBLEM_FAMILIES[0].variantKey, form: 2 });
   expect(b).toMatchObject({ id: "earlier:" + a.id, form: 2 });
@@ -115,6 +130,7 @@ it("accepts a one-field prerequisite check only when it matches the server task"
     POST(
       new Request("http://localhost/api/practice/im3-skills", {
         method: "POST",
+        headers: { "x-lesson-user": "student" },
         body: JSON.stringify({ id: key, answers: ["12"], form: 0, attemptId: "one" }),
       }),
     );
