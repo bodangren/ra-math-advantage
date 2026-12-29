@@ -241,6 +241,41 @@ it("updates only the earlier IM1 teaching sections and preserves teacher edition
   expect(tables).toEqual(result);
 });
 
+it("restores only the missing secondary standard on an existing IM2 13.1 lesson", async () => {
+  const { ctx, rows, tables } = fixture();
+  const courseKey = "im2";
+  const lessonSlug = "module-13-lesson-1";
+  await seedMetadata(ctx, courseKey);
+  await seedModule(ctx, courseKey, 13);
+  const lesson = rows("lessons").find((l) => l.slug === lessonSlug)!;
+  const version = rows("lesson_versions").find((v) => v.lessonId === lesson._id)!;
+  const profileId = "profiles:0";
+  rows("profiles").push({ _id: profileId, role: "student" });
+  assigned.mockResolvedValue(new Map([[lesson._id, new Set(["teacher"])]]));
+  await queryHandler(submit)(
+    { ...ctx, runQuery: async () => [{ courseKey, status: "active" }] },
+    { profileId, courseKey, lessonSlug, ordinal: 0, answer: "-35/37" },
+  );
+  expect(rows("activity_submissions")).toHaveLength(1);
+
+  // The earlier lesson has a teacher link in place of the new catalog link.
+  const standard = (code: string) => rows("competency_standards").find((s) => s.code === code)!._id;
+  const standardId = standard("HSF-TF.A.2");
+  const links = rows("lesson_standards");
+  const link = links.find((l) => l.lessonVersionId === version._id && l.standardId === standardId)!;
+  link.standardId = standard("HSF-TF.C.9");
+  rows("phase_sections")[0].content = { markdown: "Teacher notes" };
+  const expected = structuredClone(tables);
+  expected.lesson_standards.push(
+    expect.objectContaining({ lessonVersionId: version._id, standardId, isPrimary: false }),
+  );
+  await seedModule(ctx, courseKey, 13);
+  expect(tables).toEqual(expected);
+  const repaired = structuredClone(tables);
+  await seedModule(ctx, courseKey, 13);
+  expect(tables).toEqual(repaired);
+});
+
 it("requires a fraction for new IM2 7.2 responses", () => {
   expect(im2[probabilitySlug].prompt).toBe(earlierQuestion + " Enter a fraction.");
   const grade = (value: string) => gradeCheckpoint("im2", probabilitySlug, "checkpoint", value);
