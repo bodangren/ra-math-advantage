@@ -233,6 +233,7 @@
         "./discriminant",
         "./roc",
         "./algebraic",
+        "./plain-tex",
         "./graphing",
         "./renderer"
       ],
