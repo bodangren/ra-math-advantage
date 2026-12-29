@@ -88,9 +88,7 @@ it("shows each objective with its evidence", async () => {
     courseKey: "im3",
     now: expect.any(Number),
   });
-  expect(
-    screen.getByText(/^The app reports an objective after at least 12 independent answers/),
-  ).toBeVisible();
+  expect(screen.getByText(/Mastery requires at least 12 independent answers/)).toBeVisible();
   const region = screen.getByRole("region", { name: "Objectives" });
   expect(region).toHaveTextContent(objective.name);
   expect(region).toHaveTextContent("Lesson 1.2 · 3 independent answers of at least 12");

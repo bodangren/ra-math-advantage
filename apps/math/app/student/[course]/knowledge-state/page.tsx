@@ -60,8 +60,12 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
   const studentSkillsPath = isCourseKey(course)
     ? coursePath("student", course, "knowledge-state")
     : "/student/dashboard";
-  const { claims, courseKey } = await requireCourse("student", params, studentSkillsPath);
-  const im3 = courseKey === "im3";
+  const { claims, courseKey, completed } = await requireCourse(
+    "student",
+    params,
+    studentSkillsPath,
+  );
+  const im3 = courseKey === "im3" && !completed;
   const student = { studentId: claims.sub, ...(!im3 && { courseKey }) };
   type Step = Pick<
     NonNullable<LessonPracticeReceipt["stepProgress"]>[number],
@@ -87,7 +91,7 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
     im3
       ? fetchInternalQuery("student/knowledge_state:getNextIndependent", student).catch(() => null)
       : [],
-    savedPrerequisiteReview(courseKey, claims.sub),
+    completed ? null : savedPrerequisiteReview(courseKey, claims.sub),
     im3 ? recentSkillReview(claims.sub) : null,
     loadObjectives(claims.sub, courseKey).catch(() => undefined),
   ]);
@@ -150,26 +154,30 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
         {back}
         <h1 className="text-3xl font-display font-bold text-foreground">My skills</h1>
         <p>
-          The app reports an objective after at least 12 independent answers. Mastery also needs
-          correct answers on two or more days. Answers with help do not count.
+          Mastery requires at least 12 independent answers. You must answer correctly on two or more
+          days. Answers with help do not count.
         </p>
       </div>
-      <nav aria-label="Practice" className="flex flex-wrap gap-x-6">
-        <Link
-          className="inline-flex min-h-11 items-center text-primary underline"
-          href={coursePath("student", courseKey, "practice")}
-        >
-          Daily Practice
-        </Link>
-        {im3 && (
+      {completed ? (
+        <p>This course is complete. You can review your saved work.</p>
+      ) : (
+        <nav aria-label="Practice" className="flex flex-wrap gap-x-6">
           <Link
             className="inline-flex min-h-11 items-center text-primary underline"
-            href={coursePath("student", courseKey, "practice/skills")}
+            href={coursePath("student", courseKey, "practice")}
           >
-            Practice a specific skill
+            Daily Practice
           </Link>
-        )}
-      </nav>
+          {im3 && (
+            <Link
+              className="inline-flex min-h-11 items-center text-primary underline"
+              href={coursePath("student", courseKey, "practice/skills")}
+            >
+              Practice a specific skill
+            </Link>
+          )}
+        </nav>
+      )}
       {savedSteps}
       {skillReview}
       {steps === null ? (
@@ -275,7 +283,7 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
           <ObjectiveStates rows={objectives} />
         )}
       </section>
-      {nothingToShow && <p>Go back to the dashboard to continue your lessons.</p>}
+      {!completed && nothingToShow && <p>Go back to the dashboard to continue your lessons.</p>}
       {loadFailed && (
         <p role="status">We could not load your next work. Reload this page to try again.</p>
       )}
