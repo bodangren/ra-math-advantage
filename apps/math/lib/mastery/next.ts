@@ -110,12 +110,18 @@ export function nextSkill({
       (!isMissed(id) && of(id).some((result) => result.at > missedAt && result.correct));
     const list = prerequisitesOf(target).filter(({ id }) => hasNew(id) || of(id).length);
     // The members of a group are methods for one step. One known method is sufficient.
-    // Without one, stay with the method that the student started.
+    // Check a recent success or an untried method before repairing a failed method.
     const steps = [...Map.groupBy(list, ({ id, group }) => group ?? id).values()].flatMap(
-      (methods) =>
-        methods.some(({ id }) => known(id))
-          ? []
-          : [(methods.find(({ id }) => of(id).length) ?? methods[0]).id],
+      (methods) => {
+        if (methods.some(({ id }) => known(id))) return [];
+        const available = methods.filter(({ id }) => isOpen(id));
+        const best =
+          available.find(({ id }) => of(id).at(-1)?.correct) ??
+          available.find(({ id }) => !of(id).length) ??
+          available[0] ??
+          methods[0];
+        return [best.id];
+      },
     );
     let wait = false;
     // Repair a known gap before the check of another skill.

@@ -236,7 +236,7 @@ describe("next question", () => {
     expect(s.next?.skillId).toBe("graphing");
   });
 
-  it("checks one method of a group, not each of them", () => {
+  it("repairs one method only when the student missed both choices", () => {
     const known = student(["graphing"])
       .add("table", true)
       .add("table", true)
@@ -244,7 +244,8 @@ describe("next question", () => {
     expect(known.next).toMatchObject({ skillId: "graphing", reason: "return" });
     const s = student(["graphing"]);
     s.answer(false);
-    expect(s.answer(false).skillId).toBe("table");
+    expect(s.answer(false)).toMatchObject({ skillId: "table", reason: "check" });
+    expect(s.answer(false)).toMatchObject({ skillId: "intercepts", reason: "check" });
     expect(s.answer(true)).toMatchObject({ skillId: "table", reason: "repair" });
     expect(s.answer(true)).toMatchObject({ skillId: "table", reason: "repair" });
     expect(s.next).toMatchObject({ skillId: "graphing", reason: "return" });

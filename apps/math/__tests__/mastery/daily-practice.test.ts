@@ -230,6 +230,40 @@ it.each([
   },
 );
 
+it.each([0, 1])(
+  "checks substitution after an AP 2.14.A miss with %i prior successes",
+  async (prior) => {
+    const { w, scope, answer, next } = await school("precalc", "2.14");
+    const target = "math.us-hs.skill.construct-logarithmic-models-from-data";
+    const [log, subtract, substitute] = prerequisitesOf(target).map(({ id }) => id);
+    expect(substitute).toContain("substitute");
+    const history = prior ? [log, log, subtract, substitute] : [log, log, subtract];
+    for (const [i, skillId] of history.entries()) {
+      at(0, i);
+      const form = i === 1 ? 1 : 0;
+      const fields = question(skillId, form)!.fields;
+      await w.ctx.db.insert("skill_answers", {
+        ...scope("Ana"),
+        courseKey: skillId === log ? "im3" : "im1",
+        skillId,
+        form,
+        reason: "class",
+        version: VERSION,
+        correct: fields.map(() => skillId !== subtract),
+        answers: skillId === subtract ? [] : fields.map(([, key]) => String(key)),
+        submittedAt: Date.now(),
+      });
+    }
+    at(0, 4);
+    const { item } = await answer(false);
+    expect(item.skillId).toBe(target);
+    at(0, 5);
+    expect(await next()).toMatchObject({ skillId: substitute, reason: "check" });
+    await answer(true);
+    expect(await next()).toMatchObject({ skillId: target, reason: "return" });
+  },
+);
+
 it.each([
   ["im1", "3.5", "Describe end behavior", 0, "mastered"],
   ["im2", "8.3", "Identify end behavior of graphs and functions", 0, "mastered"],
