@@ -19,7 +19,7 @@ import { getPhaseDisplayInfo, type PhaseType } from "@math-platform/activity-run
 import type { PhaseSection } from "@/components/lesson/PhaseRenderer";
 import { quizOrderSeed } from "@/lib/activities/quiz-order";
 import { lessonChecks } from "@/lib/lesson-checks";
-import exerciseChecks from "@/curriculum/im3/exercise-checks.json";
+import { im3ExerciseSkill } from "@/lib/mastery/lesson-evidence";
 
 interface PhaseProgressWithSections {
   title?: string;
@@ -187,7 +187,7 @@ export default async function StudentLessonPage({ params, searchParams }: PagePr
           ? checks.findIndex((check) => check.savedPracticePath === "prerequisites?pair=750-755")
           : -1;
       const angle = lesson === "9.2" && referenceAngleReview(referenceAnglePair, match[2]);
-      const practiceOnly = !extension && Object.hasOwn(exerciseChecks, key);
+      const practiceOnly = !im3ExerciseSkill(key);
       if (!extension && index < 0 && !practiceOnly && !angle) return section;
       return {
         ...section,

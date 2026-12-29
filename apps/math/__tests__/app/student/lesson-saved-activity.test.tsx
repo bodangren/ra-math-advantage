@@ -598,11 +598,12 @@ it("keeps unsent corrections when a phase completes and discards only the select
 });
 
 it.each([
-  [1, 3, 5, "independent", true],
+  [1, 3, 5, "independent", false],
+  [1, 8, 5, "independent", true],
   [4, 4, 1, "independent", true],
-  [6, 4, 7, "independent", true],
-  [7, 4, 5, "independent", true],
-  [8, 2, 1, "independent", true],
+  [6, 4, 7, "independent", false],
+  [7, 4, 5, "independent", false],
+  [8, 2, 1, "independent", false],
   [1, 3, 1, "independent", false],
   [8, 2, 1, "guided", false],
 ] as const)(
@@ -612,6 +613,7 @@ it.each([
     const lessonSlug = `module-${unitNumber}-lesson-${lessonNumber}`;
     const lesson = `${unitNumber}.${lessonNumber}`;
     const fields = [{ id: "sum", label: "Sum" }];
+    vi.mocked(fetchInternalQuery).mockResolvedValue(null);
     vi.mocked(fetchInternalQuery).mockResolvedValueOnce({
       lessonTitle: "Practice",
       unitNumber,
@@ -936,6 +938,9 @@ it.each([
         return;
       }
       expect(score).toBeVisible();
+      // Example 10 has an optional check, but its answers do not prove a single skill.
+      if (lesson === "8.1" && example === 10)
+        expect(score).toHaveTextContent(/no automatic mastery credit/i);
       expect(button).toHaveTextContent(lessonChecks[lesson][checkNumber - 1].title);
       fireEvent.click(button!);
       expect(document.getElementById("optional-practice-" + checkNumber)).toHaveFocus();

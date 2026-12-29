@@ -639,6 +639,24 @@ describe("lesson practice receipt", () => {
     },
   };
 
+  it("keeps the paper problem for a first correct answer without a mastery skill", async () => {
+    render(
+      <Lesson11PracticeActivity
+        activityId="one"
+        mode="practice"
+        practiceOnly
+        fields={fields}
+        onSubmit={vi.fn().mockResolvedValue(fullScore)}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText("First answer"), { target: { value: "7" } });
+    fireEvent.change(screen.getByLabelText("Second answer"), { target: { value: "4" } });
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
+    expect(await screen.findByText(/no automatic mastery credit/i)).toBeVisible();
+    fireEvent.click(screen.getByText("Practice with a different problem"));
+    expect(screen.getByText(fullScore.extraPractice.problem)).toBeVisible();
+  });
+
   it("offers a closed paper problem after a perfect first answer and again on reload", async () => {
     const fetchReceipt = vi
       .spyOn(globalThis, "fetch")
