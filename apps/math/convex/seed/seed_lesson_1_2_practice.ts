@@ -268,23 +268,36 @@ async function upsertActivity(
       }
     }
   }
-  if (lessonKey === "7.4" && example.number === 2 && mode === "independent") {
-    const fields = publicLesson11Practice(example.independent).fields;
-    if (
-      fields?.some(
-        (f) =>
-          f.id === "independent-7-at-6" && f.label === "Model cost at 6 parts (cents per part)",
-      )
-    ) {
-      previousProps = {
+  if (mode !== "worked") {
+    const beforeLabelChange = (id: string, current: string, previous: string) => {
+      const fields = publicLesson11Practice(example[mode]).fields;
+      if (!fields?.some((f) => f.id === id && f.label === current)) return;
+      return {
         ...props,
-        fields: fields.map((f) =>
-          f.id === "independent-7-at-6"
-            ? { ...f, label: "Cost for the sixth part (cents per part)" }
-            : f,
-        ),
+        fields: fields.map((f) => (f.id === id ? { ...f, label: previous } : f)),
       };
+    };
+    if (lessonKey === "6.2" && example.number === 2) {
+      const id = mode === "guided" ? "guided-7-quadratic" : "independent-12-quadratic";
+      const current =
+        mode === "guided"
+          ? "Quadratic equation with zero on one side. Divide both sides by 2."
+          : "Quadratic equation with zero on one side";
+      earliestProps = beforeLabelChange(id, current, "Quadratic equation in standard form");
+      previousProps = beforeLabelChange(id, current, current.replace("one side", "the right"));
     }
+    if (lessonKey === "6.4" && example.number === 5 && mode === "independent")
+      previousProps = beforeLabelChange(
+        "independent-37-candidates",
+        "Both algebraic candidates in exact form",
+        "Algebraic candidates",
+      );
+    if (lessonKey === "7.4" && example.number === 2 && mode === "independent")
+      previousProps = beforeLabelChange(
+        "independent-7-at-6",
+        "Model cost at 6 parts (cents per part)",
+        "Cost for the sixth part (cents per part)",
+      );
   }
   const { _id, _creationTime, createdAt: _createdAt, updatedAt: _updatedAt, ...stored } = existing;
   // An earlier copy differs only in the wording that currentPractice corrects.

@@ -64,6 +64,24 @@ describe("Lesson 6.4 server grading", () => {
     }
   });
 
+  it.each([
+    [4, "guided", "guided-28-natural-log", "ln(e^x)=ln(6)", true],
+    [4, "independent", "independent-30-natural-log", "ln(e^(3x))=ln(30)", true],
+    [4, "independent", "independent-30-natural-log", "ln(e^(3x))=30", false],
+    [4, "independent", "independent-30-natural-log", "ln(e^x)=ln(30)", false],
+    [4, "independent", "independent-30-natural-log", "log(e^(3x))=log(30)", false],
+    [4, "independent", "independent-30-isolate", "ln(e^(3x))=ln(30)", false],
+    [5, "independent", "independent-37-candidates", "±sqrt(e^9/6)", true],
+    [5, "independent", "independent-37-candidates", "sqrt(e^9/6)", false],
+    [5, "independent", "independent-37-candidates", "±sqrt(e^9)/6", false],
+  ] as const)("checks the log steps in %s %s %s with %s", (n, mode, id, input, correct) => {
+    const result = grade(n, mode, { ...responses(n, mode), [id]: input });
+    expect(result.submissionData.parts.find((p) => p.partId === id)).toMatchObject({
+      rawAnswer: input,
+      isCorrect: correct,
+    });
+  });
+
   it("requires the rejected candidate, time and principal cutoffs, and fitted estimates", () => {
     const context = responses(6, "guided");
     for (const [number, mode, part, answer] of [

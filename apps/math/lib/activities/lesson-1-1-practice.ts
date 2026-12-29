@@ -1072,6 +1072,7 @@ export function gradeLesson11Practice(
       const input = raw
         .toLowerCase()
         .replace(/\s+/g, "")
+        .replace(/log_10(?=\()/g, "log")
         .replace(/[\d.]+/g, (token) => {
           if (!/^\d*\.\d+$/.test(token)) return token;
           return (token.startsWith(".") ? "0" + token : token).replace(/\.?0+$/, "");
@@ -1324,7 +1325,7 @@ export function gradeLesson11Practice(
       raw.length <= 240 &&
       (typeof answer === "string" || Array.isArray(answer))
     ) {
-      const input = normalize(raw);
+      const input = normalize(rule ? raw : raw.replace(/[·⋅]/g, "*").replaceAll("÷", "/"));
       if (readForms && unfinishedLog(raw, field.label)) return grade(id, false);
       return grade(
         id,
