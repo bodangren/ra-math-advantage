@@ -7267,6 +7267,7 @@ test("find every IM3 exercise check by lesson without restoring credit or showin
     assert.equal(await guides.count(),1,code);
     await guides.locator("xpath=ancestor::details/summary").click();
     assert.match(await guides.innerText(),/Go to exercise checks.*no automatic mastery credit/s);
+    assert.match(await guides.innerText(),/earlier skill links.*Students.*current evidence.*Independent work/s);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   }
   await page.selectOption("#course","IM2");
