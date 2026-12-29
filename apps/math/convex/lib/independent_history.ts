@@ -145,8 +145,8 @@ export async function recentIndependentReview(
   }
 }
 
-// Only a known practice-only question can be passed over. A miss on the latest
-// assigned exercise or an unverified result stops the search.
+// A separate written check has no practice variant. Skip it when looking for a variant.
+// A miss on the latest assigned exercise or an unverified result stops the search.
 async function latestSuccessfulExercise(ctx: QueryCtx, rows: Doc<"activity_submissions">[]) {
   for (const row of rows) {
     if (!validIndependentScore(row)) return;
@@ -157,10 +157,10 @@ async function latestSuccessfulExercise(ctx: QueryCtx, rows: Doc<"activity_submi
     const match = independentId.exec(activity.stableActivityId ?? "");
     if (!match || !(await uniqueActivity(ctx, activity))) return;
     const key = match[1] + "-" + match[2];
-    const practiceOnly = Object.hasOwn(exerciseChecks, key);
-    if (!practiceOnly && row.score !== row.maxScore) return;
-    const source = practiceOnly ? undefined : await assignedExercise(ctx, activity);
-    const practice = practiceOnly ? currentLessonPractice(activity) : source?.practice;
+    const separateCheck = Object.hasOwn(exerciseChecks, key);
+    if (!separateCheck && row.score !== row.maxScore) return;
+    const source = separateCheck ? undefined : await assignedExercise(ctx, activity);
+    const practice = separateCheck ? currentLessonPractice(activity) : source?.practice;
     if (!practice) return;
     const rubric = gradeLesson11Practice(practice, {}, true);
     if (
@@ -209,6 +209,35 @@ export async function unusedIndependentExercises(
   return tasks.filter((task) => task !== undefined);
 }
 
+// Some lesson exercises provide skill evidence without a registered practice variant.
+// Show the saved attempts, but only a validated variant can supply standard links.
+async function historyExercise(ctx: QueryCtx, activity: Doc<"activities">) {
+  if (!(await uniqueActivity(ctx, activity))) return;
+  const stable = activity.stableActivityId;
+  const match = stable && independentId.exec(stable);
+  if (!match) return;
+  const key = match[1] + "-" + match[2];
+  if (Object.hasOwn(assignments, key)) return assignedExercise(ctx, activity);
+  if (
+    !Object.hasOwn(exerciseChecks, key) ||
+    activity.componentKey !== LESSON11_COMPONENT ||
+    activity.srsEligible !== false ||
+    activity.learningEvidenceMode !== undefined
+  )
+    return;
+  const skill = im3ExerciseSkill(key);
+  const practice = currentLessonPractice(activity);
+  if (!skill || !practice) return;
+  return {
+    practice,
+    stable,
+    lesson: match[1],
+    example: Number(match[2]),
+    skill: skill.title,
+    standards: [],
+  };
+}
+
 export async function independentHistory(
   ctx: QueryCtx,
   studentId: Id<"profiles">,
@@ -225,7 +254,7 @@ export async function independentHistory(
     await Promise.all(
       ids.map(async (id) => {
         const activity = await ctx.db.get(id);
-        const exercise = activity && (await currentAssignedExercise(ctx, activity));
+        const exercise = activity && (await historyExercise(ctx, activity));
         if (!exercise) return [id, null] as const;
         const { practice, ...detail } = exercise;
         return [
