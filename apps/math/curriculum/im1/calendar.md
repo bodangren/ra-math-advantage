@@ -11,6 +11,18 @@ Use one cell per class, from left to right. Continue at the next cell after a ho
 
 On the last instruction day for each lesson, give the independent **paper task** after guided work. Check the reasoning with the teacher criteria. Give the separate **checkpoint** before reflection. Use errors to choose the next practice. A correction with help does not establish independent mastery.
 
+## Daily Practice timing for a class trial
+
+Keep time for the triangle proofs near the end of the year. Try these limits on the number of Daily Practice questions. Stop earlier when the app has no question due.
+
+| Class day | Limit |
+|---|---:|
+| Mastery practice (M) in any module | 20 |
+| Other days in Modules 1 to 11 | 11 |
+| Other days in Modules 12 to 14 | 15 |
+
+The simulation reached all 145 objectives with this schedule. It assumed correct answers and kept earlier assignments open. With a limit of 12 on all days except M, four triangle objectives still needed work. Check the time students need for corrections and reviews before you use this schedule for the year.
+
 ## Pacing table
 
 | Class days | First | Second | Third | Fourth | Fifth |
