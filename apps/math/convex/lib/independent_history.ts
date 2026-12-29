@@ -2,7 +2,8 @@ import { im3Variant } from "./im3_practice";
 import { independentExtensions } from "../../curriculum/im3/independent-extensions";
 import exerciseChecks from "../../curriculum/im3/exercise-checks.json";
 import credit from "../../curriculum/im3/skill-graph/im3-independent-practice-credit.json";
-import titles from "../../curriculum/im3/skill-graph/prerelease-skill-titles.json";
+import { im3ExerciseSkill } from "../../lib/mastery/lesson-evidence";
+import { currentSkillId } from "../../lib/mastery/graph";
 import {
   gradeLesson11Practice,
   type Lesson11Practice,
@@ -32,11 +33,10 @@ import {
 } from "./lesson_review";
 
 // Read a page of submitted work. A practice score never changes standard mastery.
-// The standards are the reviewed skill links from the shared graph at 9d4950d.
+// Use the original assignment to validate the stored activity and its variant.
 const assignments: Readonly<Record<string, string>> = credit.assigned;
 const standards: Readonly<Record<string, { code: string; scope: string; plus?: boolean }[]>> =
   credit.standards;
-const skillTitles: Readonly<Record<string, string>> = titles;
 const independentId = /^math\.im3\.lesson\.(\d+\.\d+)\.example-([1-9]\d*)\.independent$/;
 
 async function assignedExercise(ctx: QueryCtx, activity: Doc<"activities">) {
@@ -59,14 +59,9 @@ async function assignedExercise(ctx: QueryCtx, activity: Doc<"activities">) {
     (item.legacyProblemFamilyId ?? stable) !== stable
   )
     return;
-  const skillId = assignments[match[1] + "-" + match[2]];
-  if (
-    !skillId ||
-    !skillTitles[skillId] ||
-    !standards[skillId] ||
-    (activity.masteryNodeId ?? skillId) !== skillId
-  )
-    return;
+  const key = match[1] + "-" + match[2];
+  const skillId = assignments[key];
+  if (!skillId || !standards[skillId] || (activity.masteryNodeId ?? skillId) !== skillId) return;
   const practice = currentLessonPractice(activity);
   if (!practice) return;
   const [variant, linkedItems] = await Promise.all([
@@ -86,13 +81,17 @@ async function assignedExercise(ctx: QueryCtx, activity: Doc<"activities">) {
     variant.objectiveIds[0] !== skillId
   )
     return;
+  const skill = im3ExerciseSkill(key);
+  const changedSkill = skill?.id !== currentSkillId(skillId);
   return {
     practice,
     stable,
     lesson: match[1],
     example: Number(match[2]),
-    skill: skillTitles[skillId],
-    standards: standards[skillId],
+    skill: skill?.title ?? "Independent practice",
+    standards: skill ? (standards[changedSkill ? skill.id : skillId] ?? []) : [],
+    // The earlier offline report checks each exercise against its original skill.
+    ...(changedSkill && { changedSkill }),
   };
 }
 
@@ -182,11 +181,12 @@ export async function unusedIndependentExercises(
   const source = await latestSuccessfulExercise(ctx, rows);
   if (!source) return [];
   const key = source.lesson + "-" + source.example;
-  const skillId = assignments[key];
+  const skill = im3ExerciseSkill(key);
+  if (!skill) return [];
   const alternatives = Object.keys(assignments).filter(
-    (k) => k !== key && assignments[k] === skillId,
+    (k) => k !== key && im3ExerciseSkill(k)?.id === skill.id,
   );
-  // There are at most four other fixed exercises for a skill. Check the full
+  // There are at most five other fixed exercises for a skill. Check the full
   // attempt history by activity even when the first answer was months ago.
   const tasks = await Promise.all(
     alternatives.map(async (k) => {

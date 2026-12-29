@@ -115,7 +115,7 @@ describe("StudentCompetencyDetailGrid", () => {
       const detail = createMockDetail({ competencies: [] });
       render(<StudentCompetencyDetailGrid detail={detail} />);
 
-      expect(screen.getByText("No results yet.")).toBeVisible();
+      expect(screen.getByText("No separate standard results yet.")).toBeVisible();
       expect(screen.getByRole("link", { name: "Lesson progress" })).toHaveAttribute(
         "href",
         "/teacher/gradebook",
@@ -131,7 +131,7 @@ describe("StudentCompetencyDetailGrid", () => {
           filter={{ classId: "one", q: "Lee" }}
         />,
       );
-      expect(screen.getByText("No results yet.")).toBeVisible();
+      expect(screen.getByText("No separate standard results yet.")).toBeVisible();
       expect(screen.getByRole("link", { name: "Lesson progress" })).toHaveAttribute(
         "href",
         "/teacher/gradebook?classId=one&q=Lee",
@@ -347,7 +347,7 @@ it("shows step progress without history or scores and clears it for another stud
     stepProgress: [{ title: "Check the constant", lesson: "1.5", example: 4, correct: 3 }],
   };
   const { rerender } = render(<StudentCompetencyDetailGrid detail={detail} />);
-  expect(screen.getByText("No results yet.")).toBeVisible();
+  expect(screen.getByText("No separate standard results yet.")).toBeVisible();
   const progress = screen.getByRole("region", { name: "Progress on earlier steps" });
   expect(progress).toHaveTextContent("Lesson 1.5 · Example 4");
   expect(progress).toHaveTextContent("Practice goal met");
@@ -421,7 +421,7 @@ it("shows dated evidence even without a whole-standard score and filters by stra
     screen.getByText("19 Dec 2026, 08:00:00 Beijing time", { selector: "time" }),
   ).toBeVisible();
   expect(screen.getByText("Result · Partly correct")).toBeVisible();
-  expect(screen.getByText("No results yet.")).toBeVisible();
+  expect(screen.getByText("No separate standard results yet.")).toBeVisible();
   expect(screen.getByText(/IM2 Lesson 12.5/)).toBeVisible();
   expect(screen.getByText(/Find c so that x² − 10x \+ c/)).toBeVisible();
   expect(screen.getByText(/A-REI.B.4b · Component/)).toBeVisible();

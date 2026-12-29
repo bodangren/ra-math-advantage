@@ -605,6 +605,73 @@ it("connects the objective to lesson standards and keeps standard decisions sepa
   );
 });
 
+it("groups each objective once per linked standard and keeps the objective state", async () => {
+  enrolledCourses.mockResolvedValueOnce([getCourse("im3"), getCourse("im1")]);
+  const query = await renderStudent(
+    {
+      ...mockStudentDetail,
+      objectives: [
+        {
+          name: "Graph a line",
+          lessons: ["4.5", "4.6"],
+          state: "mastered",
+          results: 12,
+          needed: 12,
+        },
+        {
+          name: "Write an equation",
+          lessons: ["4.6"],
+          state: "review due",
+          results: 14,
+          needed: 12,
+        },
+        { name: "Find a length", lessons: ["4.7"], state: "not measured", results: 0, needed: 12 },
+      ],
+      lessonStandards: {
+        "4.5": ["HSF-IF.C.7"],
+        "4.6": ["HSF-IF.C.7", "HSA-CED.A.2"],
+        "2.1": ["HSA-APR.A.1"],
+      },
+    },
+    { course: "im1", classId: "one", q: "Doe" },
+  );
+  expect(query).toHaveBeenCalledTimes(2);
+  const section = screen.getByRole("region", { name: "Objectives" });
+  expect(section).toHaveAttribute("id", "objectives");
+  expect(within(section).getByRole("link", { name: /Review standards/ })).toHaveAttribute(
+    "href",
+    "/teacher/im1/students/student-1/competency?classId=one&q=Doe",
+  );
+  fireEvent.click(within(section).getByText("Objectives by strand and standard"));
+  for (const [name, code] of [
+    ["Functions", "HSF-IF.C.7"],
+    ["Algebra", "HSA-CED.A.2"],
+  ]) {
+    const group = within(screen.getByRole("region", { name }));
+    expect(group.getByRole("heading", { name: code })).toBeVisible();
+    const rows = group.getAllByRole("listitem");
+    expect(rows).toHaveLength(2);
+    expect(rows[0]).toHaveTextContent("Graph a line");
+    expect(rows[0]).toHaveTextContent("Mastered");
+    expect(rows[1]).toHaveTextContent("Write an equation");
+    expect(rows[1]).toHaveTextContent("Proficient. A review is due.");
+  }
+  expect(within(section).getByText("Find a length")).toBeVisible();
+  expect(within(section).queryByText(/HSA-APR.A.1/)).toBeNull();
+});
+
+it("keeps the objective evidence visible if the lesson has no linked standard", async () => {
+  await renderStudent({
+    ...mockStudentDetail,
+    objectives: [
+      { name: "Find a length", lessons: ["4.7"], state: "not measured", results: 0, needed: 12 },
+    ],
+    lessonStandards: {},
+  });
+  expect(screen.getByText("Find a length")).toBeVisible();
+  expect(screen.queryByText("Objectives by strand and standard")).toBeNull();
+});
+
 it("puts current and started work ahead of nine closed modules with one card per lesson", async () => {
   const unit = mockStudentDetail.units[0];
   const units = [

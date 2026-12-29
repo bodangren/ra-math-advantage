@@ -23,6 +23,8 @@ type Submission = {
  * the credit file. An exercise that proves no single skill has no entry.
  */
 const exercises: Record<string, string | null> = { ...credit.assigned, ...exerciseSkills };
+export const im3ExerciseSkill = (key: string) => getSkill(exercises[key] ?? "");
+
 const checkpoints: Record<string, Record<string, string | null>> = checkpointSkills;
 const format =
   /^math\.(im[123])\.lesson\.(\d+)\.(\d+)\.(?:(checkpoint)|(?:example-(\d+)\.)?independent)$/;
@@ -53,7 +55,7 @@ export function lessonResults(stableActivityId: string | undefined, row: Submiss
           {
             skill: checkpoint
               ? checkpoints[course]?.[slug]
-              : exercises[`${unit}.${lesson}-${example}`],
+              : im3ExerciseSkill(`${unit}.${lesson}-${example}`)?.id,
             id: "all",
             correct: row.score === row.maxScore,
             parts,

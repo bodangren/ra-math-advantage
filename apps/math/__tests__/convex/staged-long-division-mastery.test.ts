@@ -11,6 +11,8 @@ import { lesson71Examples } from "@/curriculum/im3/lesson-7-1-revised";
 import { lesson74Examples } from "@/curriculum/im3/lesson-7-4-revised";
 import { lesson75Examples } from "@/curriculum/im3/lesson-7-5-revised";
 import { lesson91Examples } from "@/curriculum/im3/lesson-9-1-revised";
+import exerciseSkills from "@/curriculum/im3/exercise-skills.json";
+import { getSkill } from "@/lib/mastery/graph";
 import credit from "@/curriculum/im3/skill-graph/im3-independent-practice-credit.json";
 import { reviewChecks } from "@/lib/activities/lesson-review";
 import { getFunctionName, type FunctionReference } from "convex/server";
@@ -482,12 +484,18 @@ describe("isolated staged long-division evidence", () => {
   it("keeps review and fresh questions on the exact assigned skill for all 388 scored examples", async () => {
     const ready = vi.spyOn(lessons, "independentPhaseReady").mockResolvedValue(true);
     const entries = Object.entries(credit.assigned);
+    const current: Record<string, string | null> = { ...credit.assigned, ...exerciseSkills };
+    const forExample = (key: string) => getSkill(current[key] ?? "");
     const linked = new Set<string>();
-    for (const [key, skill] of entries) {
+    for (const [key, original] of entries) {
+      const skill = forExample(key);
       const { rows, next } = fixture();
-      const group = entries.filter(([, value]) => value === skill);
+      // Include old matches so an unrelated task under the old assignment cannot pass.
+      const group = entries.filter(
+        ([k, value]) => value === original || (skill && forExample(k) === skill),
+      );
       const [template] = rows("activities").splice(0);
-      for (const [k] of group) {
+      for (const [k, variantSkill] of group) {
         const [lesson, number] = k.split("-");
         const stable = `math.im3.lesson.${lesson}.example-${number}.independent`;
         const practice = authoredPractice(lesson, Number(number), "independent")!;
@@ -507,7 +515,7 @@ describe("isolated staged long-division evidence", () => {
         rows("practice_variants").push({
           variantKey: stable,
           componentKey: template.componentKey,
-          objectiveIds: [skill],
+          objectiveIds: [variantSkill],
         });
         if (k !== key) continue;
         // Isolate the choice of activity from the grading tests.
@@ -544,16 +552,15 @@ describe("isolated staged long-division evidence", () => {
           },
         });
       }
-      const others = group.filter(([id]) => id !== key);
-      expect(others.length).toBeGreaterThanOrEqual(2);
-      expect(others.length).toBeLessThanOrEqual(4);
-      linked.add(skill);
-      ready.mockResolvedValueOnce(false);
+      const others = group.filter(([id]) => id !== key && skill && forExample(id) === skill);
+      expect(others.length).toBeLessThanOrEqual(5);
+      if (skill) linked.add(skill.id);
+      if (others.length) ready.mockResolvedValueOnce(false);
       const expected = others.map(([id], index) => {
         const [lesson, number] = id.split("-");
-        return { skill: expect.any(String), lesson, example: Number(number), ready: index !== 0 };
+        return { skill: skill!.title, lesson, example: Number(number), ready: index !== 0 };
       });
-      expect(await next(), key).toEqual([...expected.slice(1), expected[0]]);
+      expect(await next(), key).toEqual(expected.length ? [...expected.slice(1), expected[0]] : []);
       const [attempt] = rows("activity_submissions");
       const data = attempt.submissionData as PracticeSubmissionEnvelope;
       Object.assign(data.parts[0], { isCorrect: false, score: 0 });
@@ -569,7 +576,7 @@ describe("isolated staged long-division evidence", () => {
         },
       ]);
     }
-    expect([entries.length, linked.size]).toEqual([388, 126]);
+    expect([entries.length, linked.size]).toEqual([388, 162]);
   });
 
   it("keeps only the latest unanswered error alongside a fresh question until correction", async () => {
