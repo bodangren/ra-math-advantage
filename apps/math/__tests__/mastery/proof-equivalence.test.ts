@@ -15,7 +15,12 @@ it("checks the definitions used by each proof without requiring an angle equatio
   const bisector = "math.us-hs.skill.identify-the-congruent-angles-of-an-angle-bisector";
   const equation = "math.us-hs.skill.use-an-angle-bisector-to-find-angle-measures-with-an-equation";
   const proof = "math.us-hs.skill.write-two-column-proofs-and-paragraph-proofs-to-show-that-tw";
+  const right = "math.us-hs.skill.write-two-column-proofs-and-paragraph-proofs-for-right-trian";
   const needs = (id: string) => prerequisitesOf(id).map((p) => p.id);
+  expect(question(right, 11)!.fields[0][1]).toBe("Definition of perpendicular lines");
+  expect(needs(right)).toContain(
+    "math.us-hs.skill.use-the-fact-that-perpendicular-lines-form-right-angles-to-w",
+  );
   expect(needs(proof)).toContain(
     "math.us-hs.skill.apply-the-triangle-angle-sum-theorem-to-find-unknown-interio",
   );
@@ -28,7 +33,7 @@ it("checks the definitions used by each proof without requiring an angle equatio
     proof,
     parts,
     sas,
-    "math.us-hs.skill.write-two-column-proofs-and-paragraph-proofs-for-right-trian",
+    right,
     "math.us-hs.skill.write-two-column-proofs-using-the-isosceles-triangle-theorem",
   ]) {
     expect(needs(id), id).toContain(bisector);
