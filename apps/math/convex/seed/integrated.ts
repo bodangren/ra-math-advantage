@@ -147,6 +147,32 @@ async function seedIndependent(
   });
 }
 
+/** Add missing catalog links without changing the teacher's links or primary choices. */
+async function seedLessonStandards(
+  ctx: MutationCtx,
+  courseKey: IntegratedKey,
+  slug: string,
+  lessonVersionId: Id<"lesson_versions">,
+) {
+  for (const link of catalogs[courseKey].links.filter((l) => l.lessonSlug === slug)) {
+    const target = await standard(ctx, link.standardCode);
+    if (!target) throw new Error("Missing standard " + link.standardCode);
+    const existing = await ctx.db
+      .query("lesson_standards")
+      .withIndex("by_lesson_version_and_standard", (q) =>
+        q.eq("lessonVersionId", lessonVersionId).eq("standardId", target._id),
+      )
+      .first();
+    if (!existing)
+      await ctx.db.insert("lesson_standards", {
+        lessonVersionId,
+        standardId: target._id,
+        isPrimary: link.isPrimary,
+        createdAt: Date.now(),
+      });
+  }
+}
+
 /** Updates an existing lesson. Keeps all IDs, attempts and text that the course did not publish. */
 async function updateLesson(
   ctx: MutationCtx,
@@ -203,6 +229,7 @@ async function updateLesson(
     else kept.push(`Kept the stored text of ${name}, section ${index + 1}. It has other changes.`);
   }
   await seedIndependent(ctx, courseKey, row, version._id, checkpointPhase._id);
+  await seedLessonStandards(ctx, courseKey, row.slug, version._id);
   return kept;
 }
 
@@ -212,7 +239,7 @@ export async function seedModule(
   courseKey: IntegratedKey,
   unitNumber: number,
 ): Promise<string[]> {
-  const { lessons, links } = catalogs[courseKey];
+  const { lessons } = catalogs[courseKey];
   const batch = lessons.filter((row) => row.unitNumber === unitNumber);
   if (!batch.length) throw new Error("Unknown course module.");
   const createdAt = Date.now();
@@ -292,16 +319,7 @@ export async function seedModule(
       content: { activityId, componentKey: "course-checkpoint" },
       createdAt,
     });
-    for (const link of links.filter((l) => l.lessonSlug === slug)) {
-      const target = await standard(ctx, link.standardCode);
-      if (!target) throw new Error("Missing standard " + link.standardCode);
-      await ctx.db.insert("lesson_standards", {
-        lessonVersionId,
-        standardId: target._id,
-        isPrimary: link.isPrimary,
-        createdAt,
-      });
-    }
+    await seedLessonStandards(ctx, courseKey, slug, lessonVersionId);
   }
   return messages;
 }
