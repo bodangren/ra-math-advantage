@@ -1828,7 +1828,6 @@ export function Lesson11PracticeActivity({
   const extraPractice =
     mode === "practice" &&
     saved &&
-    !practiceOnly &&
     receipt?.attemptNumber === 1 &&
     !receipt.readOnly &&
     !receipt.superseded &&
