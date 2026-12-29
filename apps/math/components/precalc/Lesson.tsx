@@ -1,6 +1,7 @@
 import { outcomeText } from "@/lib/practice/outcome";
 import type { FunctionReturnType } from "convex/server";
 import { studentPrerequisitePath } from "@/lib/courses/prerequisites";
+import { studentDashboardPath } from "@/lib/student/navigation";
 import { loadTopicPractice } from "@/components/precalc/student/TopicPractice";
 import { WorkedExampleLinks } from "@/components/precalc/student/WorkedExampleLinks";
 import Link from "next/link";
@@ -171,15 +172,32 @@ export default async function PrecalcLesson({
       : undefined;
   return (
     <div key={learnerId} className="max-w-4xl mx-auto p-6">
-      <Link href="/student/precalc/lesson" className="underline">
-        All lessons
-      </Link>
-      <Link href="/student/precalc/assessments" className="ml-4 underline">
-        All practice and skill checks
-      </Link>
-      <Link href="/student/precalc/lesson?view=history" className="ml-4 underline">
-        My written work
-      </Link>
+      <nav aria-label="Course" className="flex flex-wrap gap-x-4">
+        <Link
+          href={studentDashboardPath("precalc")}
+          className="inline-flex min-h-11 items-center underline"
+        >
+          Dashboard
+        </Link>
+        <Link
+          href="/student/precalc/lesson"
+          className="inline-flex min-h-11 items-center underline"
+        >
+          All lessons
+        </Link>
+        <Link
+          href="/student/precalc/assessments"
+          className="inline-flex min-h-11 items-center underline"
+        >
+          All practice and skill checks
+        </Link>
+        <Link
+          href="/student/precalc/lesson?view=history"
+          className="inline-flex min-h-11 items-center underline"
+        >
+          My written work
+        </Link>
+      </nav>
       <h1 className="mt-6">
         {topic} {lesson.title}
       </h1>
