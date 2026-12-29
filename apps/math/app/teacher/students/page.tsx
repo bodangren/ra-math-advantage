@@ -8,7 +8,8 @@ import { coursePath } from "@/lib/courses/paths";
 import type { CourseEntry } from "@/lib/courses/registry";
 import { PaperResults } from "@/components/teacher/PaperResults";
 import type { StudentPractice } from "@/components/teacher/ClassPractice";
-import { labels, ObjectiveStates, type ObjectiveRow } from "@/components/courses/ObjectiveStates";
+import { ObjectiveStates, type ObjectiveRow } from "@/components/courses/ObjectiveStates";
+import im1Practice from "@/curriculum/im1/lesson-practice.json";
 import { strand } from "@/lib/courses/ccss";
 import { links } from "@/curriculum/prerequisite-practice.json";
 import {
@@ -275,17 +276,34 @@ function StudentDetailView({
   const snapshot = row ?? detail.snapshot;
   const { courseKey, unitLabel } = course;
   const objectives = detail.objectives ?? [];
-  const objectiveLessons = new Set(objectives.flatMap((objective) => objective.lessons));
+  // The standards link to a lesson. Its individual objectives can test different skills.
+  const byLesson = Map.groupBy(
+    objectives.flatMap(({ name, lessons }, index) =>
+      lessons.map((lesson) => ({ lesson, name, index })),
+    ),
+    ({ lesson }) => lesson,
+  );
   const practiceLessons = Object.entries(detail.lessonStandards ?? {}).filter(
-    ([lesson]) => !objectiveLessons.has(lesson),
+    ([lesson]) => !byLesson.has(lesson),
+  );
+  const linkedLessons = [...byLesson].filter(
+    ([lesson]) => detail.lessonStandards?.[lesson]?.length,
   );
   const byStandard = Map.groupBy(
-    objectives.flatMap((objective) => {
-      const codes = objective.lessons.flatMap((lesson) => detail.lessonStandards?.[lesson] ?? []);
-      return [...new Set(codes)].map((code) => ({ code, objective }));
-    }),
+    linkedLessons.flatMap(([lesson]) =>
+      (detail.lessonStandards?.[lesson] ?? []).map((code) => ({ code, lesson })),
+    ),
     ({ code }) => code,
   );
+  const lessonPractices: Record<string, string> = {};
+  if (courseKey === "im1") {
+    for (const lesson of byLesson.keys()) {
+      const slug = `module-${lesson.replace(".", "-lesson-")}`;
+      const item = im1Practice[slug as keyof typeof im1Practice];
+      if (item && "mathematicalPractice" in item)
+        lessonPractices[lesson] = item.mathematicalPractice;
+    }
+  }
   const byStrand = Map.groupBy([...byStandard.keys()].sort(), strand);
   const checks = (detail.prerequisites ?? []).flatMap((attempt) => {
     const link = links.find((item) => item.from + ">" + item.to === attempt.pair);
@@ -502,35 +520,61 @@ function StudentDetailView({
             <>
               <p>
                 {objectives.length > 0 &&
-                  "Open Skills to see the Common Core standards for each objective. Each result applies to an objective. "}
+                  "Open Skills to see the Common Core links for the lesson. Each result applies to an objective. "}
                 Review each standard separately before you record mastery.
               </p>
               {byStrand.size > 0 && (
                 <details className="space-y-3 rounded-xl border px-3">
                   <summary className="min-h-11 cursor-pointer py-3 font-medium">
-                    Objectives by strand and standard
+                    Lessons by strand and standard
                   </summary>
+                  <p>
+                    Choose a lesson to find its objectives. A lesson can cover several standards.
+                  </p>
                   {Array.from(byStrand, ([name, codes]) => (
                     <section key={name} aria-label={name} className="space-y-2 pb-3">
                       <h3 className="font-semibold">{name}</h3>
                       {codes.map((code) => (
                         <div key={code}>
                           <h4 className="font-medium">{code}</h4>
-                          <ul className="divide-y text-sm">
-                            {byStandard.get(code)?.map(({ objective }) => (
-                              <li
-                                key={objective.name}
-                                className="flex flex-wrap justify-between gap-x-4 py-1"
-                              >
-                                <span className="min-w-0 flex-1 basis-64">{objective.name}</span>
-                                <span className="basis-56 font-medium">
-                                  {labels[objective.state]}
-                                </span>
+                          <ul className="flex flex-wrap gap-x-4 text-sm">
+                            {byStandard.get(code)?.map(({ lesson }) => (
+                              <li key={lesson}>
+                                <a
+                                  className="inline-flex min-h-11 items-center underline"
+                                  href={`#lesson-objectives-${lesson}`}
+                                >
+                                  Lesson {lesson}
+                                </a>
                               </li>
                             ))}
                           </ul>
                         </div>
                       ))}
+                    </section>
+                  ))}
+                  <h3 className="font-semibold">Objectives by lesson</h3>
+                  <p>Choose an objective to see the result and the skills that count toward it.</p>
+                  {linkedLessons.map(([lesson, rows]) => (
+                    <section
+                      key={lesson}
+                      id={`lesson-objectives-${lesson}`}
+                      aria-label={`Lesson ${lesson}`}
+                      className="scroll-mt-20 pb-3"
+                    >
+                      <h4 className="font-medium">Lesson {lesson}</h4>
+                      <ul className="divide-y text-sm">
+                        {rows.map(({ name, index }) => (
+                          <li key={name}>
+                            <a
+                              className="inline-flex min-h-11 items-center underline"
+                              href={`#objective-${index}`}
+                            >
+                              {name}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
                     </section>
                   ))}
                 </details>
@@ -551,7 +595,11 @@ function StudentDetailView({
             </>
           )}
           {(objectives.length > 0 || !practiceLessons.length) && (
-            <ObjectiveStates rows={objectives} lessonStandards={detail.lessonStandards} />
+            <ObjectiveStates
+              rows={objectives}
+              lessonStandards={detail.lessonStandards}
+              lessonPractices={lessonPractices}
+            />
           )}
           {practiceLessons.length > 0 && (
             <section aria-labelledby="practice-lessons" className="space-y-2">
