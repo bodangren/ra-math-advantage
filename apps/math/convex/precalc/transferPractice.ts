@@ -13,6 +13,7 @@ import type { Doc, Id } from "../_generated/dataModel";
 import type { QueryCtx, MutationCtx } from "../_generated/server";
 import { sameActivityJson } from "./activities";
 import {
+  transferSeed,
   transferSkills as skills,
   transferTask,
   type TransferSkill as Skill,
@@ -26,6 +27,8 @@ import type {
   TransferReview,
 } from "../../lib/precalc/practice/transfer-question";
 export { transferTask };
+// Earlier checks have no version. Their stored part names identify the question.
+const TRANSFER_VERSION = 1;
 const stableId = (skill: Skill) => skill.nodeId + ".transfer.v1";
 const componentKey = "precalculus-transfer";
 function expected(skill: Skill) {
@@ -208,6 +211,7 @@ export function studentTask({ skill, attempt, last }: State): TransferTask {
   return {
     ...skill,
     attempt,
+    version: TRANSFER_VERSION,
     prompt,
     ...(points ? { points } : {}),
     ...(wave ? { wave } : {}),
@@ -275,6 +279,9 @@ function gradeTransfer(
       mode: "independent_practice" as const,
       status,
       attemptNumber: attempt,
+      ...((!saved || saved.submissionData.artifact !== undefined) && {
+        artifact: { generatorVersion: TRANSFER_VERSION, seed: transferSeed(attempt) },
+      }),
       submittedAt: new Date(now).toISOString(),
       answers,
       parts,
@@ -518,15 +525,18 @@ export async function saveTransfer(
   learnerId: Id<"profiles">,
   attempt: number,
   answers: Record<string, string>,
+  version: number | undefined,
 ) {
   const { skill, item, last } = state;
   if (attempt !== state.attempt) {
     return last &&
       attempt === last.attemptOrdinal &&
+      version === last.submissionData.artifact?.generatorVersion &&
       sameActivityJson(answers, last.submissionData.answers)
       ? result(last, transferTask(skill.row, attempt, last))
       : null;
   }
+  if (version !== TRANSFER_VERSION) return null;
   const now = Date.now();
   const grade = gradeTransfer(skill, attempt, answers, now);
   if (!grade) return null;

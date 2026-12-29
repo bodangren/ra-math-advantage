@@ -16,7 +16,7 @@ const task: TransferTask = {
   topic: "1.1",
   nodeId: "math.precalc.skill.1.1.test",
   row: 856,
-
+  version: 7,
   attempt: 1,
   last: null,
   prompt: "Compare two rates.",
@@ -226,6 +226,7 @@ it("keeps the work after an error, submits the exact answers, and offers help af
   await waitFor(() => expect(document.activeElement).toBe(screen.getByRole("status")));
   expect(JSON.parse(post.mock.calls[1][1].body)).toEqual({
     row: 856,
+    version: 7,
     attempt: 1,
     answers: { rise: "-2", increasing: "Down" },
   });
@@ -808,6 +809,7 @@ it.each(["Check answers", "Share these steps"])(
     } else {
       expect(JSON.parse(request.body)).toEqual({
         row: task.row,
+        version: task.version,
         attempt: 2,
         answers: { rise: "-2/3", increasing: "Down" },
       });

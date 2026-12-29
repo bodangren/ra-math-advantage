@@ -96,12 +96,14 @@ export const transferSkills = Object.entries({
 }));
 export type TransferSkill = (typeof transferSkills)[number];
 
+export const transferSeed = (attempt: number) => (attempt - 1) % 12;
+
 export function transferTask(
   row: number,
   attempt: number,
   saved?: { submissionData?: { parts?: { partId?: unknown }[] } },
 ): TransferQuestion {
-  const seed = (attempt - 1) % 12;
+  const seed = transferSeed(attempt);
   // Use each seed once per question type. Older 776 attempts always started with "real".
   // Only a stored attempt can select the old question. Never infer it from incoming answers.
   if (row === 776 && saved?.submissionData?.parts?.[0]?.partId !== "real") {

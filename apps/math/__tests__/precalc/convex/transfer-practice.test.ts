@@ -62,7 +62,7 @@ function setup() {
   const seed = () => run(seedTransferPractice);
   const read = (row: number, learnerId = "student") => run(getTransferPractice, { row, learnerId });
   const submit = (row: number, attempt: number, answers: Record<string, string>) =>
-    run(submitTransferPractice, { row, learnerId: "student", attempt, answers });
+    run(submitTransferPractice, { row, learnerId: "student", attempt, version: 1, answers });
   const history = (cursor: string | null = null, numItems = 10) =>
     run(getTeacherPractice, {
       teacherId: "teacher",
@@ -71,6 +71,30 @@ function setup() {
     });
   return { rows, run, seed, read, submit, history };
 }
+
+it("grades only the displayed version and keeps checks saved before version tracking", async () => {
+  const { rows, run, seed, read } = setup();
+  await seed();
+  const row = 856;
+  const answers = Object.fromEntries(
+    transferTask(row, 1).parts.map((p) => [p.id, String(p.answer)]),
+  );
+  const send = (version?: number) =>
+    run(submitTransferPractice, { learnerId: "student", row, attempt: 1, answers, version });
+  expect(await send(0)).toBeNull();
+  expect(await send()).toBeNull();
+  const task = await read(row);
+  expect(task).toMatchObject({ attempt: 1, version: 1 });
+  const saved = await send(task.version);
+  expect(saved.score).toBe(saved.maxScore);
+  const entry = rows.activity_submissions![0];
+  expect(entry.submissionData.artifact).toEqual({ generatorVersion: 1, seed: 0 });
+  expect(await send(task.version)).toEqual(saved);
+  expect(rows.activity_submissions).toHaveLength(1);
+  delete entry.submissionData.artifact;
+  expect((await read(row)).last).toMatchObject({ attempt: 1, score: saved.score });
+  expect(await send()).toEqual(saved);
+});
 
 it("keeps exact teacher decisions separate from practice and broader standards", async () => {
   const { rows, run, seed, submit } = setup();
@@ -172,6 +196,10 @@ it("provisions a separate family per exact dashboard skill and grades all forms 
           true,
         );
         expect(stored.attemptOrdinal).toBe(attempt);
+        expect(stored.submissionData.artifact).toEqual({
+          generatorVersion: task.version,
+          seed: attempt - 1,
+        });
         covered.add(task.nodeId);
         ids.add(stored.stableActivityId);
       }
@@ -607,6 +635,7 @@ it("preserves the original conjugate question on old attempts and rejects stale 
   expect(await submit(776, 2, answers(2))).toBeNull();
   const old = structuredClone(rows.activity_submissions![0]!);
   old._id = "old-second";
+  delete old.submissionData.artifact;
   old.attemptOrdinal = old.submissionData.attemptNumber = 2;
   old.submissionData.answers = answers(2);
   for (const part of old.submissionData.parts) part.rawAnswer = answers(2)[part.partId];
@@ -614,7 +643,14 @@ it("preserves the original conjugate question on old attempts and rejects stale 
   const original = zerosTransfer(776, 1)!;
   const last = (await read(776)).last;
   expect(last.review.prompt).toBe(original.prompt);
-  expect(await submit(776, 2, answers(2))).toEqual(last);
+  expect(
+    await run(submitTransferPractice, {
+      learnerId: "student",
+      row: 776,
+      attempt: 2,
+      answers: answers(2),
+    }),
+  ).toEqual(last);
   const teacher = await run(getTeacherData, {
     teacherId: "teacher",
     view: "review",

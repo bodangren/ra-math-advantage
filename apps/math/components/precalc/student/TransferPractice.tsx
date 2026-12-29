@@ -318,7 +318,12 @@ export function TransferPractice({
         method: "POST",
         signal: AbortSignal.timeout(TRANSFER_REQUEST_TIMEOUT_MS),
         headers: { "Content-Type": "application/json", "x-lesson-user": lessonUser },
-        body: JSON.stringify({ row: task.row, attempt: task.attempt, answers }),
+        body: JSON.stringify({
+          row: task.row,
+          attempt: task.attempt,
+          version: task.version,
+          answers,
+        }),
       });
       if (res.status === 401) {
         setError(<SignInAgain action="Check answers" />);

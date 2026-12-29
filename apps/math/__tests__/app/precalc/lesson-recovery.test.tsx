@@ -335,7 +335,7 @@ it.each([
           id === "upper" ? "0" : String(answer),
         ]),
       );
-      await submit({ row: 760, attempt: 1, answers });
+      await submit({ row: 760, attempt: 1, version: 1, answers });
     }
     const post = vi.fn(async (_url: string, init: RequestInit) =>
       Response.json(await submit(JSON.parse(String(init.body)))),
