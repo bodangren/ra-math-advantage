@@ -48,6 +48,22 @@ const examples = [
   },
 ] as const;
 
+const explore83 = {
+  lessonSlug: "module-8-lesson-3",
+  phaseType: "explore",
+  componentKey: "comprehension-quiz",
+  props: {
+    questions: [
+      {
+        question: "A population has values {2, 4, 6, 8, 10}. What is the mean of this population?",
+        options: ["5", "6", "7", "8"],
+        correctIndex: 1,
+      },
+    ],
+  },
+  answers: { q1: { answer: "6" } },
+} as const;
+
 type Row = Record<string, unknown>;
 type LessonProgress = {
   phases: Array<{
@@ -64,7 +80,7 @@ const loadProgress = (
   }
 )._handler;
 
-function setup(example: (typeof examples)[number]) {
+function setup(example: (typeof examples)[number] | typeof explore83) {
   const activity = {
     _id: activityId,
     componentKey: example.componentKey,
@@ -229,6 +245,61 @@ describe("dashboard lesson assignments", () => {
 });
 
 describe("saved work before an optional lesson phase is finished", () => {
+  it("restores the latest server grade for Lesson 8.3 Explore, including zero", async () => {
+    const { load, attempt, row, rows } = setup(explore83);
+    expect(row).toMatchObject({ score: 1, maxScore: 1, submissionData: { status: "graded" } });
+    expect((await load()).phases[0].savedActivity).toEqual({ activityId, score: 1, maxScore: 1 });
+    const wrong = attempt({ q1: { answer: "5", isCorrect: true } }, 2);
+    expect(wrong.score).toBe(0);
+    rows.activity_submissions.push(wrong);
+    expect((await load()).phases[0].savedActivity).toEqual({ activityId, score: 0, maxScore: 1 });
+    expect(rows.student_progress).toEqual([]);
+  });
+
+  it("requires the current student's complete grade for the published quiz questions", async () => {
+    const { activity, load, attempt, row, rows, reads } = setup(explore83);
+    for (const invalid of [
+      { ...row, userId: "profiles:other" },
+      { ...row, gradedAt: activity.updatedAt - 1 },
+      attempt({}, 2),
+      { ...row, submissionData: { ...row.submissionData, parts: [] } },
+    ]) {
+      rows.activity_submissions = [invalid];
+      expect((await load()).phases[0].savedActivity).toBeUndefined();
+    }
+    rows.activity_submissions = [row];
+    const question = (activity.props.questions as Record<string, unknown>[])[0];
+    activity.props.questions = [{ ...question, id: "mean" }];
+    expect((await load()).phases[0].savedActivity).toBeUndefined();
+    rows.activity_submissions.push(attempt({ mean: { answer: "6" } }, 2));
+    expect((await load()).phases[0].savedActivity).toEqual({ activityId, score: 1, maxScore: 1 });
+    reads.mockClear();
+    for (const questions of [[question, question], [{ ...question, id: " " }], []]) {
+      activity.props.questions = questions;
+      expect((await load()).phases[0].savedActivity).toBeUndefined();
+    }
+    activity.props.questions = [{ ...question, id: "mean" }];
+    activity.gradingConfig.autoGrade = false;
+    expect((await load()).phases[0].savedActivity).toBeUndefined();
+    expect(reads.mock.calls.some(([table]) => table === "activity_submissions")).toBe(false);
+  });
+
+  it("does not look for a grade in a worked example or locked quiz", async () => {
+    const { rows, reads, load } = setup(explore83);
+    rows.phase_versions[0].phaseType = "worked_example";
+    rows.phase_versions.push({
+      _id: "later",
+      lessonVersionId: versionId,
+      phaseType: "discourse",
+      phaseNumber: 2,
+    });
+    rows.phase_sections.push({ ...rows.phase_sections[0], phaseVersionId: "later" });
+    const { phases } = await load();
+    expect(phases[0].savedActivity).toBeUndefined();
+    expect(phases[1].status).toBe("locked");
+    expect(reads.mock.calls.some(([table]) => table === "activity_submissions")).toBe(false);
+  });
+
   it("keeps Lesson 1.4 open after a skip only if the student saved a solver answer", async () => {
     const { dashboard, rows, row, reads } = setup(examples[0]);
     Object.assign(rows.lessons[0], { unitNumber: 1, orderIndex: 4 });

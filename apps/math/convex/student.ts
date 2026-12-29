@@ -5,6 +5,7 @@ import { studentMarkdown } from "../lib/curriculum/student-language";
 import { withQuizFeedback } from "../curriculum/im3/quiz-feedback";
 import { independentExtensions } from "../curriculum/im3/independent-extensions";
 import { normalizeSeedProps } from "../lib/activities/seed-props";
+import { comprehensionQuizSchema } from "@math-platform/activity-components/schemas";
 import { LESSON11_COMPONENT } from "../lib/activities/lesson-1-1-practice";
 import { internalMutation, internalQuery, type QueryCtx } from "./_generated/server";
 import { v, ConvexError, convexToJson } from "convex/values";
@@ -436,7 +437,7 @@ export const getDashboardData = internalQuery({
 
 type SavedLessonActivity = { activityId: Id<"activities">; score: number; maxScore: number };
 
-// Restore only the known solver and quiz in their published phases.
+// Use the published quiz questions. Lesson 1.6 has its own receipt.
 async function readSavedLessonActivity(
   ctx: QueryCtx,
   userId: Id<"profiles">,
@@ -444,18 +445,24 @@ async function readSavedLessonActivity(
   phaseType: string,
   activity: Doc<"activities">,
 ): Promise<SavedLessonActivity | undefined> {
-  const partIds =
+  let partIds: string[];
+  if (
     lessonSlug === "module-1-lesson-4" &&
     phaseType === "explore" &&
     activity.componentKey === "step-by-step-solver"
-      ? ["step_0", "step_1"]
-      : lessonSlug === "module-7-lesson-3" &&
-          phaseType === "discourse" &&
-          activity.componentKey === "comprehension-quiz"
-        ? ["q1", "q2"]
-        : null;
+  ) {
+    partIds = ["step_0", "step_1"];
+  } else if (
+    lessonSlug !== LESSON_1_6_QUIZ_SLUG &&
+    (phaseType === "explore" || phaseType === "discourse") &&
+    activity.componentKey === "comprehension-quiz"
+  ) {
+    const quiz = comprehensionQuizSchema.safeParse(activity.props);
+    if (!quiz.success) return;
+    partIds = quiz.data.questions.map(({ id }) => id);
+    if (new Set(partIds).size !== partIds.length || partIds.some((id) => !id.trim())) return;
+  } else return;
   if (
-    !partIds ||
     activity.approval !== undefined ||
     activity.stableActivityId !== undefined ||
     activity.masteryNodeId !== undefined ||
@@ -648,6 +655,7 @@ export const getLessonProgress = internalQuery({
 
           if (
             restoreSavedActivity &&
+            courseOf(lesson) === "im3" &&
             section.sequenceOrder === 2 &&
             sectionContent?.componentKey === activity.componentKey
           ) {
