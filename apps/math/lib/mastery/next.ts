@@ -193,25 +193,25 @@ export function nextSkill({
   // Finish the repair that needs the fewest earlier skills, then the latest miss. Then return to
   // the missed skill. If the latest miss always came first, a student with large gaps would start
   // many repairs and finish few.
-  // A missed review is a gap too, also if it is not a class skill.
+  // A missed review is a gap too, also if it is not a class skill. After the correct answer, class
+  // practice gives the second one. If the class practice of the skill is complete, the repair must
+  // give it, because a skill in repair gets no review.
+  const isClass = (id: string) => targets.includes(id) && needed.has(id);
+  const rank = (id: string) => (isClass(id) ? 0 : targets.includes(id) || wasMet(of(id)) ? 1 : 2);
   const missed = [...bySkill.keys()]
-    .filter((id) =>
-      targets.includes(id)
-        ? state(id) === "not met"
-        : canReview(id) && isMissed(id) && wasMet(of(id)),
-    )
+    .filter((id) => (isClass(id) ? state(id) === "not met" : canReview(id) && isMissed(id)))
     .sort(
       (a, b) =>
-        Number(targets.includes(b)) - Number(targets.includes(a)) ||
-        distance(a) - distance(b) ||
-        of(b).at(-1)!.at - of(a).at(-1)!.at,
+        rank(a) - rank(b) || distance(a) - distance(b) || of(b).at(-1)!.at - of(a).at(-1)!.at,
     );
   for (const target of missed) {
-    const step = gap(target, of(target).at(-1)!.at);
+    // The student never met this skill, and no class work needs it now. It comes last.
+    if (rank(target) === 2 && (review ?? classStep)) return review ?? classStep;
+    const step = state(target) === "not met" ? gap(target, of(target).at(-1)!.at) : null;
     if (step === "wait") continue;
     if (step) return { ...step, target };
     if (isOpen(target))
-      return targets.includes(target)
+      return isClass(target)
         ? { skillId: target, reason: "return", target }
         : { skillId: target, reason: "repair", target };
   }

@@ -11,7 +11,7 @@ import {
   skillsOfLesson,
   type CourseKey,
 } from "../lib/mastery/graph";
-import { CHECK_QUESTIONS, checkResults, lessonResults } from "../lib/mastery/lesson-evidence";
+import { CHECK_ATTEMPTS, checkResults, lessonResults } from "../lib/mastery/lesson-evidence";
 import { dueReviews, nextSkill } from "../lib/mastery/next";
 import {
   isDifficult,
@@ -38,7 +38,7 @@ const seedOf = (form: number) => `daily.${VERSION}.${form}`;
  *
  * There is no limit on the number of rows, because a limit would remove evidence from the reports.
  * The questions set the limit: 60 for each skill, one first attempt for each activity of a lesson
- * and 12 for each AP check. Later attempts repeat a question, so the indexes skip them.
+ * and at most 24 for each AP check. Later attempts repeat a question, so the indexes skip them.
  */
 export async function studentResults(ctx: QueryCtx, studentId: Id<"profiles">) {
   const [answers, checks, attempts, firstWork] = await Promise.all([
@@ -53,7 +53,7 @@ export async function studentResults(ctx: QueryCtx, studentId: Id<"profiles">) {
           .eq("userId", studentId)
           .eq("courseKey", "precalc")
           .gte("attemptOrdinal", 1)
-          .lte("attemptOrdinal", CHECK_QUESTIONS),
+          .lte("attemptOrdinal", CHECK_ATTEMPTS),
       )
       .collect(),
     ctx.db
@@ -188,7 +188,8 @@ export async function nextFor(
     needed,
     prerequisitesOf,
     hasNew: (id) => newForm(id) !== undefined,
-    canReview: (id) => isTaughtBy(courseKey, lessons, id),
+    // A reported objective can have skills of a lesson that is not assigned now.
+    canReview: (id) => measured.has(id) || isTaughtBy(courseKey, lessons, id),
     results,
     today,
     now,
@@ -320,12 +321,14 @@ export async function masteryReport(
     .order("desc")
     .filter((q) => q.neq(q.field("reason"), "teacher"))
     .first();
+  const reports = reportsFor(courseKey, lessons, results, now);
+  const measured = new Set(reports.flatMap((o) => o.skillIds));
+  const canReview = (id: string) => measured.has(id) || isTaughtBy(courseKey, lessons, id);
   const skills = [...Map.groupBy(results, (result) => result.skillId)].filter(([id]) =>
-    isTaughtBy(courseKey, lessons, id),
+    canReview(id),
   );
   const newForm = newForms(results);
   const ids = skills.map(([id]) => id);
-  const reports = reportsFor(courseKey, lessons, results, now);
   const empty = new Set(usedUp(reports, ids, results));
   const practice = {
     today: today.length,
@@ -333,7 +336,7 @@ export async function masteryReport(
     reviews: dueReviews({
       results,
       hasNew: (id) => newForm(id) !== undefined,
-      canReview: (id) => isTaughtBy(courseKey, lessons, id),
+      canReview,
       now,
     }).length,
     // The student had several misses on different questions, or used all the questions.
