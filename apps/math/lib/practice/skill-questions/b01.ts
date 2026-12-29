@@ -47,8 +47,9 @@ function kind<T>(
   build: (vary: Vary, found: number) => T | undefined,
   write: (item: T) => Question,
 ) {
-  const list = cases(count, build);
-  return (index: number) => write(list[index % list.length]);
+  const number = ++lists;
+  const list = later(() => cases(count, build, number));
+  return (index: number) => write(list()[index % count]);
 }
 
 /** The numbers of the lists that are built at their first use. */
