@@ -63,7 +63,7 @@ export const A11Y_ROUTES: readonly A11yRoute[] = [
   },
   {
     path: "/teacher/gradebook",
-    name: "Teacher Gradebook",
+    name: "Teacher Lesson Progress",
     surface: "teacher",
     riskCategories: ["color-state"],
   },

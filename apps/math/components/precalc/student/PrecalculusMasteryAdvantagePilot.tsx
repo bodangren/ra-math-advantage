@@ -1,4 +1,5 @@
 "use client";
+import { outcomeText } from "@/lib/practice/outcome";
 import { PracticeProgress, PracticeRetry } from "./PracticeFeedback";
 import { formBLabel, practiceSeed } from "@/lib/precalc/practice/independent-form";
 import {
@@ -206,9 +207,6 @@ export function SavedPrecalculusPracticeResult({
       <h2>Saved {result.mode === "guided_practice" ? "guided" : "independent"} attempt</h2>
       <p>Attempt {result.attemptOrdinal}</p>
       {result.alternate && <p>{formBLabel}</p>}
-      <p>
-        Score: {result.score} of {result.maxScore}
-      </p>
       <p>{practiceFeedback(result.feedback, result)}</p>
       {deliveryState === "needs_delivery" && !message && (
         <p>Your work is saved. Update your progress.</p>
@@ -413,8 +411,8 @@ export function PrecalculusMasteryAdvantagePilot({
           onSubmit={submit}
         />
       )}
-      {serverScore && (
-        <p className="mt-4">{`Score: ${serverScore.score} of ${serverScore.maxScore}`}</p>
+      {status === "error" && serverScore && (
+        <p className="mt-4">{outcomeText(serverScore.score, serverScore.maxScore)}</p>
       )}
       {status !== "error" && (serverFeedback || feedback) && (
         <p className="mt-2" role="status">

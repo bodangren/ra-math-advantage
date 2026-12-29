@@ -3,7 +3,7 @@ import Link from "next/link";
 import { requireCourse, type CourseParams } from "@/lib/courses/access";
 
 const modes = [
-  ["practice-tests", "Practice Tests", "Try ungraded questions from a module."],
+  ["practice-tests", "Practice Tests", "Try practice questions from a module."],
   ["flashcards", "Flashcards", "Review terms and definitions."],
   ["matching", "Matching Game", "Match each term to its definition."],
   ["review", "Review", "Practice the terms due for review."],

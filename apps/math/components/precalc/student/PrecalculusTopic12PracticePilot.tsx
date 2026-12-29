@@ -1,4 +1,5 @@
 "use client";
+import { outcomeText } from "@/lib/practice/outcome";
 import { PracticeProgress, PracticeRetry } from "./PracticeFeedback";
 import { formBLabel, practiceSeed } from "@/lib/precalc/practice/independent-form";
 import {
@@ -204,8 +205,8 @@ export function PrecalculusTopic12PracticePilot({
         mode={mode === "guided_practice" ? "guided" : "practice"}
         onSubmit={submit}
       />
-      {serverScore && (
-        <p className="mt-4">{`Score: ${serverScore.score} of ${serverScore.maxScore}`}</p>
+      {status === "error" && serverScore && (
+        <p className="mt-4">{outcomeText(serverScore.score, serverScore.maxScore)}</p>
       )}
       {status !== "error" && (serverFeedback || feedback) && (
         <p className="mt-2" role="status">

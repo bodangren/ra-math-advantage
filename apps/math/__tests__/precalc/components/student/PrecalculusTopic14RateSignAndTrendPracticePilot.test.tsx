@@ -195,7 +195,7 @@ describe("PrecalculusTopic14RateSignAndTrendPracticePilot", () => {
     expect(submit).toBeEnabled();
     fireEvent.click(submit);
 
-    await waitFor(() => expect(screen.getByText("Score: 2 of 2")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/^Correct\./)).toBeTruthy());
     await waitFor(() =>
       expect(screen.getAllByRole("status")[1]).toHaveTextContent(
         "Saved. We updated your progress.",
@@ -257,7 +257,7 @@ describe("PrecalculusTopic14RateSignAndTrendPracticePilot", () => {
     chooseAnswers(expectedAnswers(independentOutput));
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
-    await waitFor(() => expect(screen.getByText("Score: 2 of 2")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/^Correct\./)).toBeTruthy());
     await waitFor(() =>
       expect(screen.getAllByRole("status")[1]).toHaveTextContent(
         "Saved. Complete this skill with your teacher before it can count toward mastery.",
@@ -309,7 +309,7 @@ describe("PrecalculusTopic14RateSignAndTrendPracticePilot", () => {
     const firstKey = new Headers((firstCall[1] as RequestInit).headers).get("Idempotency-Key");
 
     fireEvent.click(screen.getByRole("button", { name: "Retry save" }));
-    await waitFor(() => expect(screen.getByText("Score: 2 of 2")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/^Correct\./)).toBeTruthy());
     const secondCall = fetchMock.mock.calls[1] as unknown[];
     expect((secondCall[1] as RequestInit).body).toBe(firstBody);
     expect(new Headers((secondCall[1] as RequestInit).headers).get("Idempotency-Key")).toBe(
@@ -336,7 +336,7 @@ describe("PrecalculusTopic14RateSignAndTrendPracticePilot", () => {
     fireEvent.click(submit);
     expect(fetchMock).toHaveBeenCalledOnce();
     resolveCreate(response(SERVER_RESULT));
-    await waitFor(() => expect(screen.getByText("Score: 2 of 2")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/^Correct\./)).toBeTruthy());
     await waitFor(() =>
       expect(screen.getAllByRole("status")[1]).toHaveTextContent(
         "Saved. We updated your progress.",
@@ -356,7 +356,7 @@ describe("PrecalculusTopic14RateSignAndTrendPracticePilot", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "Your work is saved. We could not confirm your progress.",
     );
-    expect(screen.getByText("Score: 2 of 2")).toBeTruthy();
+    expect(screen.getByText(/^Correct\./)).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
     await waitFor(() =>

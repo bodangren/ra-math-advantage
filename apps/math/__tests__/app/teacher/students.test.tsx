@@ -711,8 +711,8 @@ it("shows earlier checks separately from the original miss and correction withou
   expect(panel).toHaveTextContent("Graph Quadratics from Equation");
   expect(panel).toHaveTextContent("Earlier step");
   expect(panel).toHaveTextContent("Axis of symmetry, x =");
-  expect(panel).toHaveTextContent("5 of 6 correct");
-  expect(panel).toHaveTextContent("6 of 6 correct");
+  expect(panel).toHaveTextContent("Partly correct");
+  expect(panel).toHaveTextContent("Correct");
   expect(panel).toHaveTextContent("This practice does not change mastery.");
 });
 
@@ -880,7 +880,7 @@ it("lists only fields still missed on the latest attempt for each pair and stage
     "/teacher/im3/assessments?prerequisites=module-1-lesson-1#prerequisite-745-735-practice",
   );
   expect(panel).toHaveTextContent(/24.*course/);
-  expect(panel).toHaveTextContent("3 of 3 correct");
+  expect(panel).toHaveTextContent("Correct");
   expect(panel).toHaveTextContent("Increase · Incorrect");
   expect(panel).not.toHaveTextContent(/The volume decreased by|mastered/i);
   expect(panel.querySelectorAll("details")).toHaveLength(3);
@@ -918,17 +918,17 @@ it("keeps older misses actionable and shows the latest answer for each older ste
     "href",
     "/teacher/im3/assessments?prerequisites=module-1-lesson-1#prerequisite-745-735-check",
   );
-  expect(panel.getAllByText(/Return to the lesson skill · 3 of 3 correct/)).toHaveLength(24);
+  expect(panel.getAllByText(/Return to the lesson skill · Correct/)).toHaveLength(24);
   const summary = panel.getByText(/Older results/);
   const older = within(summary.closest("details")!);
-  const miss = panel.getByText(/Check this step · 1 of 3 correct/);
+  const miss = panel.getByText(/Check this step · Partly correct/);
   expect(miss).not.toBeVisible();
   fireEvent.click(summary);
   expect(miss).toBeVisible();
   fireEvent.click(miss);
   expect(older.getByText(/2026-12-01 10:00 UTC/)).toBeVisible();
   expect(older.getByText(/Rate units · Degrees Celsius per minute · Incorrect/)).toBeVisible();
-  fireEvent.click(panel.getByText(/Try it · 3 of 3 correct/));
+  fireEvent.click(panel.getByText(/Try it · Correct/));
   expect(older.getByText(/2026-12-01 09:59 UTC/)).toBeVisible();
   expect(older.getByText(/Average rate \(L\/min\) · -5 · Correct/)).toBeVisible();
   fireEvent.click(screen.getByText("Export prerequisite results"));

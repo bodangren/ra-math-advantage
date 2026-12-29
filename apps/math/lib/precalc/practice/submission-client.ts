@@ -1,3 +1,4 @@
+import { outcomeText } from "@/lib/practice/outcome";
 import { z } from "zod";
 
 const delivery = z.enum(["new", "replay"]);
@@ -40,11 +41,12 @@ export function practiceReadiness(
 export const unconfirmedProgress = "Your work is saved. We could not confirm your progress.";
 export const uncountedPractice = "Your work is saved but not counted. Tell your teacher.";
 
-// Earlier and current attempts store a rubric summary. Keep any specific feedback.
+// Earlier and current attempts store a rubric summary. Show the outcome and any specific feedback.
 export function practiceFeedback(feedback: string, grade: { score: number; maxScore: number }) {
-  if (!/^\d+\/\d+ [a-z -]+ matched the server rubric\.$/i.test(feedback)) return feedback;
-  if (grade.score === grade.maxScore) return "Correct.";
-  return grade.score === 0 ? "Not correct." : "Partly correct.";
+  const outcome = outcomeText(grade.score, grade.maxScore) + ".";
+  return /^\d+\/\d+ [a-z -]+ matched the server rubric\.$/i.test(feedback)
+    ? outcome
+    : `${outcome} ${feedback}`;
 }
 
 export function practiceSavedMessage(
@@ -56,11 +58,11 @@ export function practiceSavedMessage(
     decision.exposureState === "awaiting_teacher_exposure"
   ) {
     return practiceOnly
-      ? "Practice only. This score does not count toward mastery."
+      ? "Practice only. This work does not count toward mastery."
       : "Saved. Complete this skill with your teacher before it can count toward mastery.";
   }
   if (decision.reason === "node_not_enabled")
-    return "Saved. This score does not count toward mastery.";
+    return "Saved. This work does not count toward mastery.";
   return masteryApplied ? "Saved. We updated your progress." : "Saved.";
 }
 

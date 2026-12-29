@@ -59,7 +59,7 @@ it("keeps saved AP work and private help available after completion, without off
   enrollment.status = "completed";
   const view = render(await open());
   expect(access).toHaveBeenCalledExactlyOnceWith({ profileId: "student" });
-  expect(screen.getByText("Previous result · 2/3")).toBeVisible();
+  expect(screen.getByText("Previous result · Partly correct")).toBeVisible();
   expect(screen.getByText("Your answer is 99")).toBeVisible();
   expect(screen.queryByRole("button", { name: "Check my work" })).toBeNull();
   expect(screen.queryByRole("textbox")).toBeNull();
@@ -83,7 +83,7 @@ it("keeps saved AP work and private help available after completion, without off
   expect(screen.getByRole("button", { name: "Check my work" })).toBeEnabled();
   // A private rehearsal during completion must stay private after reactivation.
   expect(screen.queryByText("Share these steps")).toBeNull();
-  expect(screen.getByText("Previous result · 2/3")).toBeVisible();
+  expect(screen.getByText("Previous result · Partly correct")).toBeVisible();
 });
 
 it("does not offer a first attempt for a completed AP course even with active IM3 access", async () => {

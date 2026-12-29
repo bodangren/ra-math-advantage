@@ -171,7 +171,7 @@ describe("PrecalculusTopic12NegativeRateContextPracticePilot", () => {
     expect(screen.getByRole("button", { name: "Submit answer" })).toBeDisabled();
 
     selectFirstOption();
-    await waitFor(() => expect(screen.getByText("Score: 1 of 1")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/^Correct\./)).toBeTruthy());
     expect(screen.getByRole("status")).toHaveTextContent("Correct.");
     expect(screen.getByRole("status")).toHaveTextContent("Saved. We updated your progress.");
     expect(fetchMock).toHaveBeenCalledTimes(2);
@@ -228,8 +228,8 @@ describe("PrecalculusTopic12NegativeRateContextPracticePilot", () => {
     render(<PrecalculusTopic12NegativeRateContextPracticePilot />);
     selectFirstOption();
 
-    await waitFor(() => expect(screen.getByText("Score: 0 of 1")).toBeTruthy());
-    expect(screen.getByRole("status")).toHaveTextContent("Not correct.");
+    await waitFor(() => expect(screen.getByText(/^Not correct yet\./)).toBeTruthy());
+    expect(screen.getByRole("status")).toHaveTextContent("Not correct yet.");
     expect(screen.getByRole("status")).toHaveTextContent(
       "Saved. Complete this skill with your teacher before it can count toward mastery.",
     );
@@ -271,7 +271,7 @@ describe("PrecalculusTopic12NegativeRateContextPracticePilot", () => {
 
     fireEvent.click(screen.getByRole("radio", { name: /^B/ }));
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
-    await waitFor(() => expect(screen.getByText("Score: 1 of 1")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/^Correct\./)).toBeTruthy());
     expect(screen.getByRole("status")).toHaveTextContent("Correct.");
     expect(screen.getByRole("status")).toHaveTextContent("Saved. We updated your progress.");
     expect(fetchMock).toHaveBeenCalledTimes(2);
@@ -329,7 +329,7 @@ describe("PrecalculusTopic12NegativeRateContextPracticePilot", () => {
 
     await waitFor(() =>
       expect(screen.getByRole("status")).toHaveTextContent(
-        "Saved. This score does not count toward mastery.",
+        "Saved. This work does not count toward mastery.",
       ),
     );
     expect(fetchMock).toHaveBeenCalledTimes(3);
@@ -361,7 +361,7 @@ describe("PrecalculusTopic12NegativeRateContextPracticePilot", () => {
 
     await waitFor(() =>
       expect(screen.getByRole("status")).toHaveTextContent(
-        "Saved. This score does not count toward mastery.",
+        "Saved. This work does not count toward mastery.",
       ),
     );
     expect(fetchMock).toHaveBeenCalledTimes(3);
@@ -447,7 +447,7 @@ describe("PrecalculusTopic12NegativeRateContextPracticePilot", () => {
 
       await waitFor(() =>
         expect(screen.getByRole("status")).toHaveTextContent(
-          "Saved. This score does not count toward mastery.",
+          "Saved. This work does not count toward mastery.",
         ),
       );
       expect(fetchMock).toHaveBeenCalledTimes(3);

@@ -214,11 +214,8 @@ export function PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot({
         mode={mode === "guided_practice" ? "guided" : "practice"}
         onSubmit={submit}
       />
-      {serverScore && (
-        <p className="mt-4">{`Score: ${serverScore.score} of ${serverScore.maxScore}`}</p>
-      )}
       {serverScore && serverFeedback && (
-        <p className="mt-2" role="status">
+        <p className="mt-4" role="status">
           {practiceFeedback(serverFeedback, serverScore)}
         </p>
       )}

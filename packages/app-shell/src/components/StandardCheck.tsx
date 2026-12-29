@@ -334,7 +334,7 @@ export function renderStandardReview(
           <p>
             Use an extra check if a student has seen only a worked example or still needs to show
             part of the standard. Check independent work and any help before you record a decision
-            in Student progress. These checks do not change grades or placement.
+            in Student progress. These checks do not change placement.
           </p>
         </details>
         {Object.entries(areas).map(([prefix, area]) => (
@@ -399,9 +399,9 @@ export function renderStandardReview(
         {source === "paper" ? "Independent work" : source === "initial" ? "Initial test" : "Retake"}
       </h2>
       <p className="whitespace-pre-line">{task.prompt}</p>
-      <h2 className="font-semibold">Solution and scoring</h2>
+      <h2 className="font-semibold">Solution and checks</h2>
       <p>{task.solution}</p>
-      <p>{task.criteria}</p>
+      <p>{task.criteria.replace(/\b(?:\d+|one|two) points? for /gi, "Check for ")}</p>
       <h2 className="font-semibold">What to check before recording mastery</h2>
       <p>{note}</p>
       {Object.prototype.hasOwnProperty.call(checks, standard) && (

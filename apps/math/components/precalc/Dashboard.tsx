@@ -1,3 +1,4 @@
+import { outcomeText } from "@/lib/practice/outcome";
 import { StudentDashboardLayout } from "@math-platform/app-shell/layout";
 import { practiceFeedback, uncountedPractice } from "@/lib/precalc/practice/submission-client";
 import { OptionalPracticeLink } from "@/components/precalc/student/OptionalPracticeLink";
@@ -214,7 +215,7 @@ export default async function PrecalcDashboard({ learnerId }: { learnerId: strin
                   Topic {item.topic} · {item.title}
                 </Link>
                 <p>
-                  Attempt {item.attempt} · {item.score} of {item.maxScore}
+                  Attempt {item.attempt} · {outcomeText(item.score, item.maxScore)}
                 </p>
               </li>
             ))}
@@ -264,8 +265,8 @@ export default async function PrecalcDashboard({ learnerId }: { learnerId: strin
         <section aria-labelledby="independent-review">
           <h2 id="independent-review">Independent practice to review</h2>
           <p>
-            Review recent mistakes. Optional practice does not change your score. If you see your
-            previous answer, select Start new attempt.
+            Review recent mistakes. Optional practice does not change your saved result. If you see
+            your previous answer, select Start new attempt.
           </p>
           <div className="max-h-96 overflow-auto p-1">
             {misses.map((miss) => {
@@ -278,9 +279,7 @@ export default async function PrecalcDashboard({ learnerId }: { learnerId: strin
                   className="mt-3 rounded-panel border border-strong bg-panel p-4"
                 >
                   <h3>{nodes.nodes.find((n) => n.id === nodeId)?.title}</h3>
-                  <p>
-                    Attempt {miss.attempt} · Score: {miss.score} of {miss.maxScore}
-                  </p>
+                  <p>Attempt {miss.attempt}</p>
                   {miss.alternate && <p>{formBLabel}</p>}
                   <p>{practiceFeedback(miss.feedback, miss)}</p>
                   <OptionalPracticeLink
@@ -322,9 +321,6 @@ export default async function PrecalcDashboard({ learnerId }: { learnerId: strin
                   {item.mode === "guided_practice" ? "Guided practice" : "Independent practice"}
                 </h3>
                 <p>Attempt {item.attemptOrdinal}</p>
-                <p>
-                  Score: {item.score} of {item.maxScore}
-                </p>
                 <p>{practiceFeedback(item.feedback, item)}</p>
                 {item.deliveryState !== "delivered" &&
                   (item.deliveryState === "needs_delivery" && savedLesson ? (

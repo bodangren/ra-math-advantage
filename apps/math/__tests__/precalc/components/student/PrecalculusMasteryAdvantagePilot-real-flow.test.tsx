@@ -133,7 +133,7 @@ it.each([GUIDED, INDEPENDENT])(
         constant: answer(second.constantIntervals),
       });
       await screen.findByText("Start new attempt");
-      expect(screen.getByText("Score: 3 of 3")).toBeVisible();
+      expect(screen.getByText(/^Correct\./)).toBeVisible();
       expect(h.rows.activity_submissions).toHaveLength(3);
       expect(h.rows.activity_submissions[2]).toMatchObject({
         alternate: true,

@@ -26,8 +26,8 @@ function grading(canReviewRationalZeros?: boolean, rationalReview?: "cancellatio
   );
   const form = within(screen.getByRole("article"));
   const send = async () => {
-    fireEvent.click(form.getByRole("button", { name: "Save grade" }));
-    await waitFor(() => expect(form.getByRole("status")).toHaveTextContent("Grade saved."));
+    fireEvent.click(form.getByRole("button", { name: "Save review" }));
+    await waitFor(() => expect(form.getByRole("status")).toHaveTextContent("Review saved."));
     return JSON.parse(fetchMock.mock.lastCall![1].body);
   };
   return { form, send };
@@ -36,8 +36,8 @@ function grading(canReviewRationalZeros?: boolean, rationalReview?: "cancellatio
 const grade = {
   action: "gradeResponse",
   responseId: "response",
-  score: 2,
-  maxScore: 4,
+  score: 1,
+  maxScore: 2,
   feedback: "Check your factors.",
 };
 
@@ -54,7 +54,7 @@ it("shows the Problem 2 key and its matching IM3 examples to the teacher", () =>
 });
 
 it.each(["restrictions", "cancellation", "zeros"])(
-  "sends the teacher's selected %s step with the grade",
+  "sends the teacher's selected %s step with the review",
   async (step) => {
     const { form, send } = grading(true);
     const select = form.getByRole("combobox", { name: /Problem 2/i });
@@ -68,14 +68,14 @@ it.each([false, undefined])(
   "omits the field for an ineligible response with the same title",
   async (flag) => {
     const { form, send } = grading(flag);
-    expect(form.queryByRole("combobox")).not.toBeInTheDocument();
+    expect(form.queryByRole("combobox", { name: /Problem 2/i })).not.toBeInTheDocument();
     expect(form.queryByText(/only zero is x = 3/i)).not.toBeInTheDocument();
     expect(form.queryByText(/IM3 Lesson 7\./i)).not.toBeInTheDocument();
     expect(await send()).toEqual(grade);
   },
 );
 
-it("omits a cleared review on a partial regrade and preserves feedback", async () => {
+it("omits a cleared review on a new review of partly correct work and preserves feedback", async () => {
   const { form, send } = grading(true, "cancellation");
   const select = form.getByRole("combobox", { name: /Problem 2/i });
   expect(select).toHaveValue("cancellation");
@@ -83,7 +83,7 @@ it("omits a cleared review on a partial regrade and preserves feedback", async (
   expect(await send()).toEqual(grade);
 });
 
-it("accepts written feedback alone when a partial grade has no selected step", async () => {
+it("accepts written feedback alone when partly correct work has no selected step", async () => {
   const { form, send } = grading(true);
   fireEvent.change(form.getByLabelText("Feedback"), {
     target: { value: "Show your work for Problem 1." },
@@ -91,22 +91,16 @@ it("accepts written feedback alone when a partial grade has no selected step", a
   expect(await send()).toEqual({ ...grade, feedback: "Show your work for Problem 1." });
 });
 
-it.each([
-  ["Score", "4", 4, 4],
-  ["Maximum score", "2", 2, 2],
-] as const)(
-  "clears the selection when editing %s produces a full grade",
-  async (label, value, score, maxScore) => {
-    const { form, send } = grading(true, "cancellation");
-    expect(form.getByRole("combobox", { name: /Problem 2/i })).toHaveValue("cancellation");
-    fireEvent.change(form.getByLabelText(label), { target: { value } });
-    expect(form.getByRole("combobox", { name: /Problem 2/i })).toHaveValue("");
-    expect(form.getByRole("combobox", { name: /Problem 2/i })).toBeDisabled();
-    expect(await send()).toEqual({ ...grade, score, maxScore });
-  },
-);
+it("clears the selection when the result is correct", async () => {
+  const { form, send } = grading(true, "cancellation");
+  expect(form.getByRole("combobox", { name: /Problem 2/i })).toHaveValue("cancellation");
+  fireEvent.change(form.getByLabelText("Result"), { target: { value: "2" } });
+  expect(form.getByRole("combobox", { name: /Problem 2/i })).toHaveValue("");
+  expect(form.getByRole("combobox", { name: /Problem 2/i })).toBeDisabled();
+  expect(await send()).toEqual({ ...grade, score: 2 });
+});
 
-it("requires an explicit choice and clears it at full credit", async () => {
+it("requires an explicit choice and clears it for correct work", async () => {
   const send = vi.fn().mockResolvedValue(Response.json({ ok: true }));
   vi.stubGlobal("fetch", send);
   const view = render(
@@ -118,10 +112,10 @@ it("requires an explicit choice and clears it at full credit", async () => {
   const box = within(view.container).getByRole("checkbox", { name: /exit ticket/ });
   expect(box).not.toBeChecked();
   fireEvent.click(box);
-  fireEvent.click(within(view.container).getByRole("button", { name: "Save grade" }));
+  fireEvent.click(within(view.container).getByRole("button", { name: "Save review" }));
   await waitFor(() => expect(send).toHaveBeenCalled());
   expect(JSON.parse(send.mock.lastCall![1].body).writtenReview).toEqual("4.1");
-  fireEvent.change(within(view.container).getByLabelText("Score"), { target: { value: "4" } });
+  fireEvent.change(within(view.container).getByLabelText("Result"), { target: { value: "2" } });
   expect(box).toBeDisabled();
   expect(box).not.toBeChecked();
 });

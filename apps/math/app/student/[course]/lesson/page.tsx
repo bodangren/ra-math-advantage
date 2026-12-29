@@ -1,3 +1,4 @@
+import { outcomeText } from "@/lib/practice/outcome";
 import { readStudentLessons } from "@/components/precalc/read";
 import { studentLessonText } from "@/lib/precalc/lesson-source";
 import Link from "next/link";
@@ -42,7 +43,7 @@ export default async function LessonsPage({
         </Link>
         <h1 className="mt-6">My written work</h1>
         <p>
-          These submissions include earlier lesson versions. An earlier score does not give credit
+          These submissions include earlier lesson versions. An earlier result does not give credit
           for a new version.
         </p>
         <p>Times use Coordinated Universal Time (UTC).</p>
@@ -90,10 +91,8 @@ export default async function LessonsPage({
                   <p>Awaiting teacher review</p>
                 ) : (
                   <>
-                    <p>
-                      {row.score} of {row.maxScore} correct
-                    </p>
-                    {row.gradedAt !== undefined && <p>Last graded {time(row.gradedAt)}</p>}
+                    <p>{outcomeText(row.score, row.maxScore)}</p>
+                    {row.gradedAt !== undefined && <p>Last reviewed {time(row.gradedAt)}</p>}
                   </>
                 )}
                 {row.feedback && (

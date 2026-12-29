@@ -194,7 +194,7 @@ describe("PrecalculusTopic12QuadraticNegativeRateIntervalPracticePilot", () => {
     chooseOption(guidedAnswer);
     clickSubmit();
 
-    await waitFor(() => expect(screen.getByText("Score: 1 of 1")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/^Correct\./)).toBeTruthy());
     expect(screen.getByRole("status")).toHaveTextContent("Correct.");
     expect(screen.getByRole("status")).toHaveTextContent("Saved. We updated your progress.");
 
@@ -260,8 +260,8 @@ describe("PrecalculusTopic12QuadraticNegativeRateIntervalPracticePilot", () => {
     chooseOption("A");
     clickSubmit();
 
-    await waitFor(() => expect(screen.getByText("Score: 0 of 1")).toBeTruthy());
-    expect(screen.getByRole("status")).toHaveTextContent("Not correct.");
+    await waitFor(() => expect(screen.getByText(/^Not correct yet\./)).toBeTruthy());
+    expect(screen.getByRole("status")).toHaveTextContent("Not correct yet.");
     expect(screen.getByRole("status")).toHaveTextContent(
       "Saved. Complete this skill with your teacher before it can count toward mastery.",
     );
@@ -308,7 +308,7 @@ describe("PrecalculusTopic12QuadraticNegativeRateIntervalPracticePilot", () => {
 
     chooseOption(independentAnswer);
     clickSubmit();
-    await waitFor(() => expect(screen.getByText("Score: 1 of 1")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/^Correct\./)).toBeTruthy());
     expect(screen.getByRole("status")).toHaveTextContent("Saved. We updated your progress.");
     expect(fetchMock).toHaveBeenCalledTimes(2);
 

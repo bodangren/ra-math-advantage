@@ -1,4 +1,5 @@
 "use client";
+import { outcomeText } from "@/lib/practice/outcome";
 import { createContext, useContext, useRef, useState, type ReactNode } from "react";
 import { AnswerFields, useFormReady } from "@/components/student/AnswerFields";
 import type { Stage, publicFields } from "@/lib/practice/prerequisite-fields";
@@ -128,7 +129,7 @@ export function PrerequisiteCheck({
       <p role="status">
         {correct && (
           <>
-            {correct.filter(Boolean).length} of {correct.length} correct.
+            {outcomeText(correct.filter(Boolean).length, correct.length)}.
             {submittedAt !== undefined && (
               <span className="block text-sm text-muted-foreground">
                 Saved {new Date(submittedAt).toISOString().slice(0, 16).replace("T", " ")} UTC

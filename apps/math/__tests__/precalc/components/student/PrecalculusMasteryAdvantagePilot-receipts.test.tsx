@@ -78,7 +78,7 @@ it.each([
       "We could not confirm the save. Try again.",
     );
     expect(screen.getByRole("button", { name: "Retry save" })).toBeEnabled();
-    expect(screen.queryByText(/^Score: /)).toBeNull();
+    expect(screen.queryByText(/^(Correct|Partly correct|Not correct yet)\./)).toBeNull();
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(screen.queryByText("Start new attempt")).not.toBeInTheDocument();
   },

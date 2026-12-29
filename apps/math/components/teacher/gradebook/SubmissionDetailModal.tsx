@@ -1,5 +1,6 @@
 "use client";
 
+import { outcomeText } from "@/lib/practice/outcome";
 import { formatSchoolDate } from "@math-platform/app-shell/components";
 import { useState } from "react";
 import { WrittenPracticeResponses } from "@/components/teacher/WrittenPracticeResponses";
@@ -206,11 +207,9 @@ export function SubmissionDetailModal({ open, onOpenChange, data }: SubmissionDe
                                 </span>
                                 <span className="text-sm text-muted-foreground ml-2">
                                   {evidence.kind === "practice" &&
-                                    evidence.score !== null &&
-                                    evidence.maxScore !== null && (
-                                      <span className="font-mono-num">
-                                        Score: {evidence.score}/{evidence.maxScore}
-                                      </span>
+                                    evidence.score != null &&
+                                    evidence.maxScore != null && (
+                                      <span>{outcomeText(evidence.score, evidence.maxScore)}</span>
                                     )}
                                 </span>
                               </div>
@@ -250,12 +249,6 @@ export function SubmissionDetailModal({ open, onOpenChange, data }: SubmissionDe
             {data.studentErrorSummary && (
               <div className="mt-4 p-4 bg-muted/50 rounded-lg border border-border">
                 <h4 className="text-sm font-semibold text-foreground mb-2">Error Analysis</h4>
-                <div className="text-sm">
-                  <span className="text-muted-foreground">Class Average: </span>
-                  <span className="font-mono-num font-medium">
-                    {Math.round(data.studentErrorSummary.averageAccuracy * 100)}% accuracy
-                  </span>
-                </div>
                 {data.studentErrorSummary.topMisconceptions.length > 0 && (
                   <div className="mt-2">
                     <span className="text-sm text-muted-foreground">Top Misconceptions: </span>

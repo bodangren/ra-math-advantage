@@ -1,3 +1,4 @@
+import { outcomeText } from "@/lib/practice/outcome";
 import { afterEach, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import Page from "@/app/student/[course]/prerequisites/page";
@@ -112,7 +113,7 @@ it("shows optional help only after a miss and removes the suggestion on correcti
   expect(help.querySelector("a")).toBeNull();
   enter(1, "4");
   check();
-  await form.findByText("3 of 3 correct.");
+  await form.findByText("Correct.");
   expect(form.queryByText(/More help/)).toBeNull();
   expect(send).toHaveBeenCalledTimes(2);
   for (const [, request] of send.mock.calls)
@@ -147,7 +148,7 @@ it.each([
     const notice = screen.getByRole("complementary", { name: "Practice in another course" });
     expect(notice).toHaveTextContent(title);
     expect(notice).toHaveTextContent("2026-12-15 09:20 UTC");
-    expect(notice).toHaveTextContent(correct.length - 1 + " of " + correct.length + " correct");
+    expect(notice).toHaveTextContent("Result · " + outcomeText(correct.length - 1, correct.length));
     const link = within(notice).getByRole("link", { name: /in a new tab/ });
     const id = otherPair.replace(">", "-");
     expect(link).toHaveAttribute(

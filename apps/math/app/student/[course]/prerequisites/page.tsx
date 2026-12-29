@@ -1,3 +1,4 @@
+import { outcomeText } from "@/lib/practice/outcome";
 import { savedPrerequisiteReview } from "@/components/courses/SavedPrerequisiteReview";
 import { PrerequisiteCheck, PrerequisiteSet } from "@/components/courses/PrerequisiteCheck";
 import { publicFields, type Stage } from "@/lib/practice/prerequisite-fields";
@@ -139,8 +140,8 @@ export default async function Prerequisites({
     return (
       <aside aria-label="Practice in another course" className="rounded-lg border p-3">
         <p>
-          You practiced this step in {getCourse(match.courseKey).title}. You got{" "}
-          {match.correct.filter(Boolean).length} of {match.correct.length} correct.
+          You practiced this step in {getCourse(match.courseKey).title}. Result ·{" "}
+          {outcomeText(match.correct.filter(Boolean).length, match.correct.length)}.
         </p>
         <p className="text-sm text-muted-foreground">
           Saved <time dateTime={time}>{time.slice(0, 16).replace("T", " ")} UTC</time>

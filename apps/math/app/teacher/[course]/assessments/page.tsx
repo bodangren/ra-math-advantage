@@ -189,7 +189,7 @@ export default async function AssessmentForms({
             Check one step · {byRow[row].title}
           </Link>
           <p>
-            Return to the missed step. Ask for a new example without help. Keep the original score.
+            Return to the missed step. Ask for a new example without help. Keep the original work.
           </p>
           <details>
             <summary className="cursor-pointer py-2.5 font-medium underline">
@@ -242,7 +242,7 @@ export default async function AssessmentForms({
         <h2 id="written-checks" className="font-display text-3xl">
           Written skill checks
         </h2>
-        <p>Start with Direct entry. These checks do not change grades or placement.</p>
+        <p>Start with Direct entry. These checks do not change placement.</p>
         <details>
           <summary className="cursor-pointer py-2.5 font-semibold underline">
             When to use each check

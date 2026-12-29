@@ -111,10 +111,12 @@ it("shows the nine module tests without the questions or keys", async () => {
   expect(screen.getByRole("heading", { level: 1, name: "Tests and retakes" })).toBeVisible();
   expect(screen.getAllByRole("link", { name: /Retake for/ })).toHaveLength(9);
   expect(screen.getByText(/Review each draft before use/)).toBeVisible();
-  const guidance = screen.getByText("Timing and scoring").closest("details")!;
+  const guidance = screen.getByText("Timing and checking").closest("details")!;
   expect(guidance.open).toBe(false);
-  expect(guidance).toHaveTextContent("85%");
-  expect(guidance).toHaveTextContent("Record the two scores separately");
+  expect(guidance).toHaveTextContent("The test gives no grade");
+  expect(guidance).toHaveTextContent(
+    "Record each item as correct, partly correct or not correct yet",
+  );
   expect(guidance).toHaveTextContent("Check individual skills before you report mastery");
   const first = screen.getByRole("heading", { name: /^Block 1 ·/ }).closest("section")!;
   expect(first.closest("details")).toBeNull();
@@ -206,7 +208,7 @@ it.each(days.map((d, i) => [i + 1, d]))(
         );
         const article = container.querySelector("article")!;
         expect(article).toHaveTextContent("Module " + n + " · Day " + d);
-        expect(article).toHaveTextContent(pairs.length * 2 + " points");
+        expect(article).toHaveTextContent(pairs.length + " questions");
         expect([...article.querySelectorAll("h2")].map((h) => h.textContent)).toEqual(sections);
         expect(article.querySelectorAll("li")).toHaveLength(pairs.length);
         let next = 1;
@@ -263,7 +265,9 @@ it.each(days.map((d, i) => [i + 1, d]))(
                 li.querySelector('a[href="/teacher/im3/lesson/' + reference + '"]'),
               ).toHaveTextContent("Preview Lesson");
             expect(link.closest(".print\\:hidden")).not.toBeNull();
-            expect(li.textContent).toContain(problem.criteria);
+            expect(li.textContent).toContain(
+              problem.criteria.replace(/1 point for /gi, "Check for "),
+            );
             expect(li.textContent).toContain(problem.solution);
           }
           expect(article.textContent).not.toContain(
@@ -347,11 +351,22 @@ it("provides a private earlier check and three new questions for each uncovered 
       expect(solution.length, objective).toBeGreaterThan(14);
       const copy = render(await page({ standard: objective, form }));
       expect(copy.container.textContent).toContain(prompt);
-      for (const secret of [solution, method.check, method.help, method.criteria])
+      for (const secret of [
+        solution,
+        method.check,
+        method.help,
+        method.criteria.replace(/1 point for /gi, "Check for "),
+      ])
         expect(copy.container.textContent, objective).not.toContain(secret);
       copy.unmount();
       const key = render(await page({ standard: objective, form, view: "key" }));
-      for (const text of [prompt, solution, method.criteria, method.check, method.help])
+      for (const text of [
+        prompt,
+        solution,
+        method.criteria.replace(/1 point for /gi, "Check for "),
+        method.check,
+        method.help,
+      ])
         expect(key.container.textContent, objective).toContain(text);
       expect(key.container.textContent).not.toMatch(/withdrawal|on hold/i);
       if (form === "confirmation")

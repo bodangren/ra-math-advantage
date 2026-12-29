@@ -1,3 +1,4 @@
+import { outcomeText } from "@/lib/practice/outcome";
 import { formatSchoolTime } from "@math-platform/app-shell/components";
 import Link from "next/link";
 import type { FunctionReturnType } from "convex/server";
@@ -13,7 +14,6 @@ import { vertexHeight } from "@/lib/precalc/practice/conics-recovery";
 import { rayPracticeNote } from "@/lib/precalc/practice/polar-recovery";
 import { firstStepAdvice, recoveryChecks } from "@/lib/precalc/practice/transfer-recovery";
 import { writtenChecks } from "@/lib/precalc/written-checks";
-import { GradeExport } from "./GradeExport";
 import { teacherKey } from "./teacherKey";
 
 function utcTime(value: number) {
@@ -55,12 +55,12 @@ export default async function TeacherResponses({
     return (
       <main className="max-w-4xl mx-auto space-y-4 p-6">
         <Link href="/teacher/precalc/review/gradebook" className="underline">
-          Gradebook
+          Student responses
         </Link>
         <h1>AP Precalculus topic progress</h1>
         {!data ? (
           <p role="alert">
-            Could not open topic progress. Return to the gradebook and select a student.
+            Could not open topic progress. Return to student responses and select a student.
           </p>
         ) : (
           <>
@@ -127,7 +127,7 @@ export default async function TeacherResponses({
     return (
       <main className="max-w-4xl mx-auto space-y-4 p-6">
         <Link href="/teacher/precalc/review/gradebook" className="underline">
-          Gradebook
+          Student responses
         </Link>
         <Link href={path + "?progress=1"} className="ml-4 underline">
           Topic progress
@@ -135,17 +135,14 @@ export default async function TeacherResponses({
         <h1>AP Precalculus skill checks</h1>
         {!history ? (
           <p role="alert">
-            Could not open these skill checks. Return to the gradebook and select a student.
+            Could not open these skill checks. Return to student responses and select a student.
           </p>
         ) : (
           <>
             <p>
               {history.name} ({history.username})
             </p>
-            <p>
-              These scores are not grades. This history can include several classes. Check the
-              student and the dates.
-            </p>
+            <p>This history can include several classes. Check the student and the dates.</p>
             {pageCursor && (
               <Link href={newest} className="block underline">
                 Newest practice
@@ -172,7 +169,7 @@ export default async function TeacherResponses({
                       >
                         <strong>{item.title}</strong>
                         <p>
-                          Attempt {item.attempt} · {item.score}/{item.maxScore} ·{" "}
+                          Attempt {item.attempt} · {outcomeText(item.score, item.maxScore)} ·{" "}
                           {formatSchoolTime(item.submittedAt)}
                         </p>
                         {item.exportBlocked && (
@@ -293,11 +290,10 @@ export default async function TeacherResponses({
       ...(response !== undefined && { responseId: response }),
       paginationOpts: { cursor: typeof cursor === "string" ? cursor : null, numItems: 10 },
     }).catch(() => null);
-  const grades: { id: string; label: string; value: string }[] = [];
   return (
     <main className="max-w-4xl mx-auto p-6">
       <Link href="/teacher/precalc/review/gradebook" className="underline">
-        Gradebook
+        Student responses
       </Link>
       <Link href="/teacher/precalc/review" className="ml-4 underline">
         Teacher dashboard
@@ -308,7 +304,7 @@ export default async function TeacherResponses({
       <h1>Written responses</h1>
       {!result ? (
         <p role="alert">
-          Could not open these responses. Return to the gradebook and select a student.
+          Could not open these responses. Return to student responses and select a student.
         </p>
       ) : (
         <>
@@ -329,58 +325,21 @@ export default async function TeacherResponses({
           {result.page.length === 0 && <p>No written responses on this page.</p>}
           {result.page.length > 0 && (
             <p className="my-4">
-              A regrade replaces the previous score and grading time. Use a score only if both times
-              are available and on or before the decision cutoff. Check independent work against the
-              full standard before you record mastery.
+              A new review replaces the previous review. Check independent work against the full
+              standard before you record mastery.
             </p>
           )}
-          {result.page.map((row, index) => {
+          {result.page.map((row) => {
             const key = teacherKey(row);
             const check =
               row.topic && row.canReviewWritten && key?.includes("### Prerequisite check")
                 ? writtenChecks[row.topic]
                 : undefined;
-            const recommendation =
-              check && row.writtenReview === check.title
-                ? check.title
-                : row.topic === "1.8" &&
-                    row.phaseTitle === "Independent Practice" &&
-                    row.canReviewRationalZeros
-                  ? row.rationalReview
-                  : undefined;
             const submitted = utcTime(row.createdAt);
-            const graded =
+            const reviewed =
               submitted && row.gradedAt !== undefined && row.gradedAt >= row.createdAt
                 ? utcTime(row.gradedAt)
                 : null;
-            if (
-              key &&
-              submitted &&
-              graded &&
-              row.score !== undefined &&
-              row.maxScore !== undefined &&
-              Number.isFinite(row.score) &&
-              Number.isFinite(row.maxScore) &&
-              row.maxScore > 0 &&
-              row.score >= 0 &&
-              row.score <= row.maxScore
-            ) {
-              grades.push({
-                id: row._id,
-                label: `${index + 1}. Topic ${row.topic} · ${row.phaseTitle} · ${formatSchoolTime(submitted)} · ${row.score}/${row.maxScore}`,
-                value: [
-                  "APPC",
-                  row.topic,
-                  row.version,
-                  row.phaseTitle,
-                  submitted,
-                  graded,
-                  row.score,
-                  row.maxScore,
-                  ...(recommendation && row.score < row.maxScore ? [recommendation] : []),
-                ].join("\t"),
-              });
-            }
             return (
               <article key={row._id} className="rounded-panel border border-subtle p-4 my-6">
                 <h2>
@@ -406,15 +365,15 @@ export default async function TeacherResponses({
                   </details>
                 )}
                 <p>
-                  {row.score === undefined
+                  {row.score === undefined || row.maxScore === undefined
                     ? "Awaiting review"
-                    : `${row.score} of ${row.maxScore} correct`}
+                    : outcomeText(row.score, row.maxScore)}
                 </p>
                 {row.score !== undefined && (
                   <p>
-                    {graded
-                      ? `Last graded ${formatSchoolTime(graded)}`
-                      : "Grading time unavailable"}
+                    {reviewed
+                      ? `Last reviewed ${formatSchoolTime(reviewed)}`
+                      : "Review time unavailable"}
                   </p>
                 )}
                 <ResponseGradeForm
@@ -436,10 +395,6 @@ export default async function TeacherResponses({
               Older responses
             </Link>
           )}
-          <GradeExport
-            key={`${student}:${cursor ?? ""}:${grades.map((grade) => grade.id).join(",")}`}
-            grades={grades}
-          />
         </>
       )}
     </main>

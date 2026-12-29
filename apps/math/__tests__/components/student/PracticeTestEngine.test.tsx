@@ -39,7 +39,6 @@ const MOCK_CONFIG: StudentPracticeTestConfig = {
     },
     closing: {
       heading: "Test Complete!",
-      scoreLabel: "Your Score",
       perLessonBreakdownLabel: "Breakdown by Lesson",
       retryButton: "Retry Test",
       backToModulesButton: "Back to Modules",
@@ -194,7 +193,8 @@ describe("PracticeTestEngine", () => {
     await userEvent.click(screen.getByRole("button", { name: "6" }));
     await userEvent.click(screen.getByRole("button", { name: "Check answer" }));
     await userEvent.click(screen.getByRole("button", { name: "Continue" }));
-    expect(screen.getAllByText("1/1")).toHaveLength(2);
+    expect(screen.getAllByText("Correct")).toHaveLength(2);
+    expect(screen.getAllByText(/^Question \d · Correct$/)).toHaveLength(2);
     expect(onComplete.mock.calls[0][0].perLessonBreakdown).toMatchObject([
       { correct: 1, total: 1 },
       { correct: 1, total: 1 },
@@ -270,8 +270,9 @@ describe("PracticeTestEngine", () => {
       expect(screen.getByText("Test Complete!")).toBeInTheDocument();
     });
 
-    expect(screen.getByText("2/2")).toBeInTheDocument();
-    expect(screen.getByText("100%")).toBeInTheDocument();
+    expect(screen.getByText("Question 1 · Correct")).toBeVisible();
+    expect(screen.getByText("Question 2 · Correct")).toBeVisible();
+    expect(screen.queryByText(/%|\d\/\d/)).toBeNull();
     expect(screen.queryByText("Review missed questions")).toBeNull();
     expect(screen.getByRole("link", { name: "Back to Study Hub" })).toHaveAttribute(
       "href",
@@ -344,8 +345,9 @@ describe("PracticeTestEngine", () => {
     await userEvent.click(screen.getByRole("button", { name: /Continue/i }));
 
     await waitFor(() => {
-      expect(screen.getByText("1/2")).toBeInTheDocument();
-      expect(screen.getByText("50%")).toBeInTheDocument();
+      expect(screen.getByText("Question 1 · Not correct yet")).toBeInTheDocument();
+      expect(screen.getByText("Question 2 · Correct")).toBeInTheDocument();
+      expect(screen.queryByText(/%|\d\/\d/)).toBeNull();
     });
 
     const result = onComplete.mock.calls[0][0];

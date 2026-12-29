@@ -1,4 +1,5 @@
 "use client";
+import { outcomeText } from "@/lib/practice/outcome";
 import { coursePath } from "@/lib/courses/paths";
 
 import { formatSchoolDate, formatSchoolTime } from "@math-platform/app-shell/components";
@@ -13,11 +14,7 @@ import { OtherReviewSteps } from "./OtherReviewSteps";
 import { teacherReview } from "@/lib/activities/lesson-review";
 import type { independentHistory } from "@/convex/lib/independent_history";
 
-import {
-  computeCompetencyColor,
-  type StudentCompetencyDetail,
-  cellBgClass,
-} from "@math-platform/teacher-reporting-core";
+import type { StudentCompetencyDetail } from "@math-platform/teacher-reporting-core";
 
 function checkPath(code: string, form = "entry") {
   return "/teacher/assessments?standard=" + encodeURIComponent(code) + "&form=" + form;
@@ -46,7 +43,7 @@ function Scores({
   return (
     <table
       className="w-full text-sm [overflow-wrap:anywhere]"
-      aria-label={scored ? "Student competency detail" : "Standards without scores"}
+      aria-label={scored ? "Student competency detail" : "Standards without results"}
     >
       <thead>
         <tr>
@@ -55,7 +52,7 @@ function Scores({
           </th>
           {scored && (
             <th scope="col" className="w-24 p-2">
-              Recorded score
+              Recorded result
             </th>
           )}
         </tr>
@@ -94,10 +91,8 @@ function Scores({
                 )}
               </th>
               {scored && (
-                <td
-                  className={`text-center font-medium tabular-nums ${cellBgClass(computeCompetencyColor(comp.masteryLevel))}`}
-                >
-                  {comp.masteryLevel}%
+                <td className="text-center font-medium">
+                  {comp.masteryLevel !== null && outcomeText(comp.masteryLevel, 100)}
                 </td>
               )}
             </tr>
@@ -134,7 +129,7 @@ export function StudentCompetencyDetailGrid({
         </>
       ) : (
         <p>
-          No scores yet.{" "}
+          No results yet.{" "}
           <Link className="underline" href={rosterHref("/teacher/gradebook", filter)}>
             Lesson progress
           </Link>
@@ -143,7 +138,7 @@ export function StudentCompetencyDetailGrid({
       {remaining.length > 0 && (
         <details className="rounded-xl border border-border p-3">
           <summary className="cursor-pointer font-medium">
-            Standards without scores ({remaining.length})
+            Standards without results ({remaining.length})
           </summary>
           <Scores rows={remaining} core={core} reviewLinks={reviewLinks} scored={false} />
         </details>
@@ -432,8 +427,8 @@ function IndependentWork({
                   </div>
                 )}
               </div>
-              <div className="font-semibold tabular-nums">
-                {entry.score}/{entry.maxScore}
+              <div className="font-semibold">
+                Result · {outcomeText(entry.score, entry.maxScore)}
               </div>
             </li>
           ))}

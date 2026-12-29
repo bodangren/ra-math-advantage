@@ -49,84 +49,11 @@
 
 import { describe, it, expect, beforeAll } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { GradebookGrid } from "@/components/teacher/gradebook/GradebookGrid";
 import { SubmissionDetailModal } from "@/components/teacher/gradebook/SubmissionDetailModal";
-import type { GradebookRow, GradebookLesson } from "@math-platform/teacher-reporting-core";
-import type {} from "@math-platform/teacher-reporting-core";
 import type {
   SubmissionEvidence,
   DeterministicErrorSummary,
 } from "@math-platform/practice-core/error-analysis";
-
-function makeGradebookRows(): GradebookRow[] {
-  return [
-    {
-      studentId: "s1",
-      displayName: "Alice Johnson",
-      username: "alice",
-      cells: [
-        {
-          lesson: {
-            lessonId: "l1",
-            lessonTitle: "Intro to Quadratics",
-            orderIndex: 1,
-            isUnitTest: false,
-          },
-          completionStatus: "completed",
-          masteryLevel: 95,
-          color: "green",
-        },
-        {
-          lesson: {
-            lessonId: "l2",
-            lessonTitle: "Graphing Quadratics",
-            orderIndex: 2,
-            isUnitTest: false,
-          },
-          completionStatus: "in_progress",
-          masteryLevel: 70,
-          color: "yellow",
-        },
-      ],
-    },
-    {
-      studentId: "s2",
-      displayName: "Bob Smith",
-      username: "bob",
-      cells: [
-        {
-          lesson: {
-            lessonId: "l1",
-            lessonTitle: "Intro to Quadratics",
-            orderIndex: 1,
-            isUnitTest: false,
-          },
-          completionStatus: "completed",
-          masteryLevel: 80,
-          color: "green",
-        },
-        {
-          lesson: {
-            lessonId: "l2",
-            lessonTitle: "Graphing Quadratics",
-            orderIndex: 2,
-            isUnitTest: false,
-          },
-          completionStatus: "not_started",
-          masteryLevel: 20,
-          color: "red",
-        },
-      ],
-    },
-  ];
-}
-
-function makeGradebookLessons(): GradebookLesson[] {
-  return [
-    { lessonId: "l1", lessonTitle: "Intro to Quadratics", orderIndex: 1, isUnitTest: false },
-    { lessonId: "l2", lessonTitle: "Graphing Quadratics", orderIndex: 2, isUnitTest: false },
-  ];
-}
 
 function makeSubmissionDetailData(): {
   studentName: string;
@@ -183,95 +110,6 @@ describe("Phase 3 — teacher views degrade gracefully on tablet (FR4 / AC4, aud
   });
 
   describe("tablet", () => {
-    it("GradebookGrid column headers do not aggressively truncate lesson titles (audit #2)", () => {
-      // Audit finding #2: "GradebookGrid column headers use `truncate
-      // max-w-20` — lesson titles aggressively truncated, making it
-      // impossible to identify columns without tooltips." Current
-      // rendering: <span className="block truncate max-w-20 mx-auto">.
-      // The Green role must remove the truncation so titles remain
-      // legible on tablet 768px (acceptable forms: remove `truncate`,
-      // remove `max-w-20`, or replace with `max-w-32` / `whitespace-normal`
-      // / explicit min-w that fits the title).
-      render(
-        <GradebookGrid
-          rows={makeGradebookRows()}
-          lessons={makeGradebookLessons()}
-          onCellClick={() => {}}
-        />,
-      );
-
-      const headerSpans = screen.getAllByText(/Intro to Quadratics|Graphing Quadratics/);
-      expect(headerSpans.length).toBeGreaterThan(0);
-
-      for (const span of headerSpans) {
-        const className = span.getAttribute("class") ?? "";
-        // The original `truncate` class is the offender; both `truncate`
-        // and the original `max-w-20` form must be gone for the test to
-        // pass. The Green role may keep `truncate` if the max-w is widened
-        // enough to fit a typical lesson title, but the original `max-w-20`
-        // (5rem = 80px) is too narrow for ANY non-trivial title.
-        const hasOriginalTruncate =
-          /\btruncate\b/.test(className) && /\bmax-w-20\b/.test(className);
-        expect(
-          hasOriginalTruncate,
-          "GradebookGrid column header must not combine `truncate` with `max-w-20` " +
-            "(audit #2 — lesson titles aggressively truncated on tablet). " +
-            "Acceptable forms: drop `truncate`, drop `max-w-20`, or widen the max-w to fit " +
-            "a typical lesson title (e.g. max-w-32 / max-w-40). " +
-            'Current className: "' +
-            className +
-            '".',
-        ).toBe(false);
-      }
-    });
-
-    it("GradebookGrid container declares a horizontal-scroll affordance (audit #1)", () => {
-      // Audit finding #1 (critical): "GradebookGrid relies on
-      // `overflow-x-auto` with no visual indicator (gradient fade, scroll
-      // hint) that additional columns exist." Current rendering: the
-      // container has `overflow-x-auto` but no gradient fade, no scroll
-      // hint, no `<span aria-label="more columns to the right">`, no
-      // `data-scroll-hint` attribute. The Green role must add at least
-      // one user-visible affordance (gradient fade, scroll-hint text,
-      // accessible label) so teachers on phone/tablet know additional
-      // columns exist beyond the visible viewport.
-      const { container } = render(
-        <GradebookGrid
-          rows={makeGradebookRows()}
-          lessons={makeGradebookLessons()}
-          onCellClick={() => {}}
-        />,
-      );
-
-      // The container is the outer wrapper around the <table> that holds
-      // the `overflow-x-auto` class. We probe the rendered HTML for
-      // EITHER a gradient-fade utility (e.g. `bg-gradient-*` /
-      // `[mask-image:linear-gradient...]`) OR a scroll-hint element
-      // (e.g. `data-scroll-hint`, `aria-label="more columns"`, or text
-      // like "scroll →").
-      const html = container.innerHTML;
-      const hasGradientFade =
-        /\bbg-gradient-(?:to-r|to-l)\b/.test(html) ||
-        /mask-image\s*:\s*linear-gradient/i.test(html) ||
-        /\[-webkit-mask-image\s*:\s*linear-gradient/i.test(html);
-      const hasScrollHint =
-        /data-scroll-hint/i.test(html) ||
-        /aria-label\s*=\s*"[^"]*more columns?/i.test(html) ||
-        /aria-label\s*=\s*"[^"]*scroll[^"]*right/i.test(html) ||
-        /scroll\s*(?:→|&#x2192;|for|&rarr;)/i.test(html);
-
-      expect(
-        hasGradientFade || hasScrollHint,
-        "GradebookGrid container must declare a horizontal-scroll affordance so teachers " +
-          "on phone/tablet can discover additional columns (audit #1 — critical). " +
-          "Acceptable forms: bg-gradient-(to-r|to-l) / [mask-image:linear-gradient] for a " +
-          "gradient fade, OR data-scroll-hint / aria-label mentioning more columns / scroll " +
-          'hint text. Current HTML snippet: "' +
-          html.slice(0, 400) +
-          '..."',
-      ).toBe(true);
-    });
-
     it("SubmissionDetailModal dialog content max-width respects phone viewport (audit #14 generalised)", () => {
       // Audit finding #14: "SubmissionDetailModal has no responsive
       // width cap; may stretch to full viewport on narrow desktop

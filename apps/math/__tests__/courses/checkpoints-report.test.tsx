@@ -55,10 +55,10 @@ it("shows lesson context separately from checkpoint scores and keeps the class s
   expect(screen.getByText(/MP3. Explain/)).toBeVisible();
   expect(screen.getByText(/HSA-REI.B.3/)).toBeVisible();
   expect(screen.getByRole("cell", { name: /^Correct after review/ })).toHaveTextContent(
-    "Independent work · First 2/4 · Latest 4/4",
+    "Independent work · First try Partly correct · Latest try Correct",
   );
   expect(screen.getByRole("cell", { name: /^Needs review/ })).toHaveTextContent(
-    "Independent work · No score",
+    "Independent work · No answers",
   );
   expect(screen.getByRole("link", { name: "14" })).toHaveAttribute(
     "href",
@@ -91,7 +91,7 @@ it.each([
       route + "A-CED.A.2&form=review&view=key",
     );
     expect(screen.getByText(/Standard mastery requires separate evidence/)).toBeVisible();
-    expect(screen.queryByText("Solution and scoring")).toBeNull();
+    expect(screen.queryByText("Solution and checks")).toBeNull();
     const url = new URL(link.getAttribute("href")!, "https://example.org");
     report.unmount();
     render(

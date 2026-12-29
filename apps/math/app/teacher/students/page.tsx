@@ -1,3 +1,4 @@
+import { outcomeText } from "@/lib/practice/outcome";
 import { PrerequisitePrompt } from "@/components/courses/PrerequisitePrompt";
 import { EvidenceRows } from "@math-platform/lesson-renderer/components";
 import { CurriculumReviewDownload } from "@/components/teacher/CurriculumReviewDownload";
@@ -285,7 +286,7 @@ function StudentDetailView({
     ({ link: row, label, fields, stage, attemptId, submittedAt, answers, correct }) => (
       <details className="rounded-lg border p-3" key={attemptId}>
         <summary className="cursor-pointer py-2">
-          {row.title} · {label} · {correct.filter(Boolean).length} of {correct.length} correct
+          {row.title} · {label} · {outcomeText(correct.filter(Boolean).length, correct.length)}
         </summary>
         <p>
           {row.source} → {row.target} ·{" "}

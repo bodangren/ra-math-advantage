@@ -1,5 +1,6 @@
 "use client";
 
+import { outcomeText } from "@/lib/practice/outcome";
 import type { PracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 
 export interface SubmissionFeedbackProps {
@@ -53,13 +54,12 @@ export function SubmissionFeedback({
       aria-live="polite"
     >
       <p className="text-lg font-medium">
-        {isCorrect === null ? "Answer saved." : isCorrect ? "Correct!" : "Not correct."}
+        {isCorrect === null
+          ? "Answer saved."
+          : score !== undefined && maxScore !== undefined
+            ? outcomeText(score, maxScore)
+            : outcomeText(Number(isCorrect), 1)}
       </p>
-      {score !== undefined && maxScore !== undefined && (
-        <p>
-          {score} of {maxScore} correct
-        </p>
-      )}
       {answers.some(Boolean) && <ul className="mt-3 space-y-1">{answers}</ul>}
       {isCorrect === false && typeof explanation === "string" && explanation.trim() && (
         <p className="mt-2">{explanation}</p>

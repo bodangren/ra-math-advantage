@@ -65,7 +65,7 @@ for (const [course, items, checks, confirmations] of [
     await expect(page({ skill: "unknown", view: "key" })).rejects.toThrow("Not found");
   });
   it(
-    "keeps all nine " + course + " assessments and retakes separate from their scoring guides",
+    "keeps all nine " + course + " assessments and retakes separate from their teacher keys",
     async () => {
       allow();
       const schedule = await page();
@@ -95,7 +95,7 @@ for (const [course, items, checks, confirmations] of [
           expect(questions).toContain(html(task.prompt));
           expect(questions).not.toContain("<p>" + html(task.solution) + "</p>");
           expect(keys).toContain(html(task.solution));
-          expect(keys).toContain(html(task.criteria));
+          expect(keys).toContain(html(task.criteria.replace(/1 point for /gi, "Check for ")));
         }
       }
     },

@@ -73,7 +73,7 @@ export default async function Checkpoints({
           Each result shows one checkpoint. Guided steps do not count as correct checkpoint answers.
           Lesson standards describe the material. Standard mastery requires separate evidence.
           Select a linked standard to open the private teacher review. Independent work shows the
-          number of correct answers on the first try and on the latest try.
+          result of the first try and of the latest try.
         </p>
       </header>
       <nav className="flex flex-wrap gap-1" aria-label="Module">

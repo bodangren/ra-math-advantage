@@ -108,7 +108,7 @@ it("lists each skill once and keeps the questions out of the schedule", async ()
     ...Array.from({ length: 14 }, (_, i) => "Topic 4." + (i + 1)),
   ]);
   expect(screen.getAllByRole("link", { name: /Retake for Block/ })).toHaveLength(17);
-  expect(list.getByText(/do not change grades or placement/)).toBeVisible();
+  expect(list.getByText(/do not change placement/)).toBeVisible();
   for (const row of [
     ...rows,
     878,

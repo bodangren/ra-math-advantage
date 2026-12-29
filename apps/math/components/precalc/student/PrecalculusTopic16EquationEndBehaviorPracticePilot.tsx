@@ -227,12 +227,9 @@ export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
         onSubmit={submit}
       />
       {serverResult && (
-        <>
-          <p className="mt-4">{`Score: ${serverResult.score} of ${serverResult.maxScore}`}</p>
-          <p className="mt-2" role="status">
-            {practiceFeedback(serverResult.feedback, serverResult)}
-          </p>
-        </>
+        <p className="mt-4" role="status">
+          {practiceFeedback(serverResult.feedback, serverResult)}
+        </p>
       )}
       {status === "saved" && (
         <p className="mt-2" role="status">

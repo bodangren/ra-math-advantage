@@ -130,7 +130,7 @@ describe("PhaseRenderer", () => {
           phaseNumber={2}
         />,
       );
-      const panel = screen.getByText("Optional scored question · Example 12").closest("details")!;
+      const panel = screen.getByText("Optional question · Example 12").closest("details")!;
       expect(panel.open).toBe(open);
       expect(panel.id).toBe("optional-task");
       expect(panel.querySelector('[data-activity-id="task"]')).toBeTruthy();

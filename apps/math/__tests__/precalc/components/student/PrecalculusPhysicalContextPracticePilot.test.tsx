@@ -141,7 +141,7 @@ describe("PrecalculusPhysicalContextPracticePilot", () => {
       clickCorrectOption(variant);
       fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
-      await waitFor(() => expect(screen.getByText("Score: 1 of 1")).toBeTruthy());
+      await waitFor(() => expect(screen.getByText(/^Correct\./)).toBeTruthy());
       expect(screen.getByRole("status")).toHaveTextContent("Correct.");
       expect(screen.getByRole("status")).toHaveTextContent(
         historical ? /updated your progress/i : /\bSaved\.$/i,
@@ -233,13 +233,13 @@ describe("PrecalculusPhysicalContextPracticePilot", () => {
       );
       expect(secondKey).toBe(firstKey);
       expect(screen.getByRole("button", { name: "Retry progress update" })).toBeEnabled();
-      expect(screen.getByText("Score: 1 of 1")).toBeTruthy();
+      expect(screen.getByText("Correct")).toBeTruthy();
       expect(screen.queryByRole("button", { name: "Start new attempt" })).toBeNull();
       expect(screen.queryByText(/\bSaved\.$|updated your progress/i)).toBeNull();
 
       fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
       await screen.findByRole("button", { name: "Start new attempt" });
-      expect(screen.getByText("Score: 1 of 1")).toBeTruthy();
+      expect(screen.getByText(/^Correct\./)).toBeTruthy();
       expect(fetchMock).toHaveBeenCalledTimes(4);
       expect(screen.getByRole("status")).toHaveTextContent(
         /complete this skill with your teacher/i,

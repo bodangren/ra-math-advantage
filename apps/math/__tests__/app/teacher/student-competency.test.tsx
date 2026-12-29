@@ -141,7 +141,7 @@ it("preserves the authorized scope through a cursor retry and both history links
   expect(screen.getByText("@lee")).toBeVisible();
   const path = "/teacher/im3/students/learner/competency";
   for (const [name, href] of [
-    ["Scores by standard", "/teacher/im3/competency?"],
+    ["Class mastery", "/teacher/im3/competency?"],
     ["Lesson progress", "/teacher/gradebook?"],
     ["Older work", path + "?cursor=new%2Bpage%2F&"],
     ["Most recent work", path + "?"],
@@ -261,7 +261,7 @@ it("offers all 41 standard checks without a prior score or any teacher answers",
     competencies: [],
   });
   render(await page("private+cursor"));
-  expect(screen.getByText("No scores yet.")).toBeVisible();
+  expect(screen.getByText("No results yet.")).toBeVisible();
   expect(screen.getByRole("link", { name: "Most recent work" })).toBeVisible();
   fireEvent.click(screen.getByText("Check a standard"));
   const select = screen.getByLabelText("Common Core standard");
@@ -411,8 +411,8 @@ it.each([
       }),
     );
     expect(query).toHaveBeenCalledWith("detail", { ...request, courseKey: course, classId: "g" });
-    expect(screen.getByText("70%")).toBeVisible();
-    fireEvent.click(screen.getByText(/Standards without scores/));
+    expect(screen.getByText("Partly correct")).toBeVisible();
+    fireEvent.click(screen.getByText(/Standards without results/));
     expect(screen.getAllByRole("link", { name: /Check standard/ })).toHaveLength(2);
     for (const code of ["F-IF.B.4", own]) {
       const link = screen.getByRole("link", { name: "Check standard " + code + " in a new tab" });
@@ -439,7 +439,7 @@ it("keeps Integrated Math checks out of AP student reports", async () => {
       params: Promise.resolve({ course: "precalc", studentId: "learner" }),
     }),
   );
-  expect(screen.getByText("70%")).toBeVisible();
+  expect(screen.getByText("Partly correct")).toBeVisible();
   expect(screen.queryByRole("link", { name: /Check standard/ })).toBeNull();
 });
 

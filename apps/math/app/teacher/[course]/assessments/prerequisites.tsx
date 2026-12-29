@@ -30,7 +30,7 @@ export default function prerequisiteKeys(course: string, slug: string, path: str
         <h1 className="font-display text-3xl font-bold">Prerequisite practice keys</h1>
         <p>
           Check the earlier step before you give help. A missed answer alone does not identify a
-          missing skill. Keep the original grade.
+          missing skill. Keep the original work.
         </p>
       </header>
       {lesson ? (

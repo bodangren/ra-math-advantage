@@ -165,7 +165,7 @@ describe("PrecalculusTopic12PointwiseOrderingPracticePilot", () => {
       expect(screen.getByRole("button", { name: "Submit answer" })).toBeEnabled();
       fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
-      await waitFor(() => expect(screen.getByText("Score: 1 of 1")).toBeTruthy());
+      await waitFor(() => expect(screen.getByText(/^Correct\./)).toBeTruthy());
       expect(screen.getByRole("status")).toHaveTextContent(
         historical ? /updated your progress/i : /\bSaved\.$/i,
       );
@@ -224,7 +224,7 @@ describe("PrecalculusTopic12PointwiseOrderingPracticePilot", () => {
         expect(screen.getByText(generateTopic12PointwiseRateOrdering(4).prompt)).toBeVisible();
         expect(screen.queryByRole("list", { name: "Tangent directions" })).toBeNull();
         expect(screen.getByRole("button", { name: "Submit answer" })).toBeDisabled();
-        expect(screen.queryByText("Score: 1 of 1")).not.toBeInTheDocument();
+        expect(screen.queryByText("Correct")).not.toBeInTheDocument();
       }
     },
   );
@@ -302,13 +302,13 @@ describe("PrecalculusTopic12PointwiseOrderingPracticePilot", () => {
         firstKey,
       );
       expect(screen.getByRole("button", { name: "Retry progress update" })).toBeEnabled();
-      expect(screen.getByText("Score: 1 of 1")).toBeTruthy();
+      expect(screen.getByText("Correct")).toBeTruthy();
       expect(screen.queryByRole("button", { name: "Start new attempt" })).toBeNull();
       expect(screen.queryByText(/\bSaved\.$|updated your progress/i)).toBeNull();
 
       fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
       await screen.findByRole("button", { name: "Start new attempt" });
-      expect(screen.getByText("Score: 1 of 1")).toBeTruthy();
+      expect(screen.getByText(/^Correct\./)).toBeTruthy();
       expect(fetchMock).toHaveBeenCalledTimes(4);
       for (const call of fetchMock.mock.calls.slice(2)) {
         expect(call[0]).toBe("/api/precalc/learning-evidence/precalculus-pilot");
@@ -350,7 +350,7 @@ describe("PrecalculusTopic12PointwiseOrderingPracticePilot", () => {
     chooseOrder(expectedOrder(1));
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
-    await waitFor(() => expect(screen.getByText("Score: 0 of 1")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/^Not correct yet\./)).toBeTruthy());
     expect(screen.getByRole("status")).toHaveTextContent(
       "Saved. Complete this skill with your teacher before it can count toward mastery.",
     );

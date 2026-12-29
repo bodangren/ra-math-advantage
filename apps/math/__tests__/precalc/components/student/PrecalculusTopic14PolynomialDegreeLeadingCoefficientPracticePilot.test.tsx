@@ -183,7 +183,7 @@ describe("PrecalculusTopic14PolynomialDegreeLeadingCoefficientPracticePilot", ()
     expect(submit).toBeEnabled();
     fireEvent.click(submit);
 
-    await waitFor(() => expect(screen.getByText("Score: 6 of 6")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/^Correct\./)).toBeTruthy());
     expect(screen.getByRole("status")).toHaveTextContent("Correct.");
     expect(screen.getByRole("status")).toHaveTextContent("Saved. We updated your progress.");
     expect(fetchMock).toHaveBeenCalledTimes(2);
@@ -251,7 +251,7 @@ describe("PrecalculusTopic14PolynomialDegreeLeadingCoefficientPracticePilot", ()
 
     fillAnswers();
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
-    await waitFor(() => expect(screen.getByText("Score: 0 of 6")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/^Not correct yet\./)).toBeTruthy());
     expect(screen.getByRole("status")).toHaveTextContent(
       "Saved. Complete this skill with your teacher before it can count toward mastery.",
     );
@@ -344,7 +344,7 @@ describe("PrecalculusTopic14PolynomialDegreeLeadingCoefficientPracticePilot", ()
     expect(fetchMock).toHaveBeenCalledOnce();
 
     resolveCreate(response(createResult(6)));
-    await waitFor(() => expect(screen.getByText("Score: 6 of 6")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/^Correct\./)).toBeTruthy());
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
   });
 

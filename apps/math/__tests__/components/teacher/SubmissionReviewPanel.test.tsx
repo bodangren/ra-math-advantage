@@ -144,7 +144,7 @@ describe("SubmissionReviewPanel", () => {
         isOpen
       />,
     );
-    expect(screen.getByText("Score: 2/2")).toBeVisible();
+    expect(screen.getByText("Result · Correct")).toBeVisible();
     expect(screen.getByText(/Only the five most recent shared attempts/)).toBeVisible();
     const latest = screen.getByText("Shared checks · Attempt 7").closest("details")!;
     expect(latest).toHaveTextContent("IM2 Lesson 12.5");
@@ -183,7 +183,7 @@ describe("SubmissionReviewPanel", () => {
     const { rerender } = render(
       <SubmissionReviewPanel evidence={evidence} errorSummary={null} isOpen />,
     );
-    expect(screen.getByText("Score: 5/8")).toBeVisible();
+    expect(screen.getByText("Result · Partly correct")).toBeVisible();
     expect(screen.getAllByText("No credit. Check the table inputs first.")).toHaveLength(2);
     expect(screen.getAllByText("Incorrect")).toHaveLength(1);
     rerender(
@@ -246,7 +246,7 @@ describe("SubmissionReviewPanel", () => {
     const view = render(panel("checkpoint", 1));
     expect(screen.getByText("Checkpoint question")).toBeVisible();
     expect(screen.getByText(/A 10 m ladder/)).toBeVisible();
-    expect(screen.getByText("Score: 0/1")).toBeVisible();
+    expect(screen.getByText("Result · Not correct yet")).toBeVisible();
 
     view.rerender(panel("step", 2));
     expect(screen.getByText("Guided step")).toBeVisible();
@@ -254,7 +254,7 @@ describe("SubmissionReviewPanel", () => {
     expect(screen.queryByText(/A 10 m ladder/)).toBeNull();
     expect(screen.getByText("12")).toBeVisible();
     expect(screen.getByText("Correct")).toBeVisible();
-    expect(screen.queryByText(/Score:/)).toBeNull();
+    expect(screen.queryByText(/^Result ·/)).toBeNull();
 
     view.rerender(panel("retry", 3));
     expect(screen.getByText("Guided retry")).toBeVisible();
@@ -262,8 +262,8 @@ describe("SubmissionReviewPanel", () => {
     expect(screen.queryByText(/A ramp has length 28 m/)).toBeNull();
     expect(screen.getByText("12")).toBeVisible();
     expect(screen.getByText("Incorrect")).toBeVisible();
-    expect(screen.getByText(/does not change the checkpoint score/)).toBeVisible();
-    expect(screen.queryByText(/Score:/)).toBeNull();
+    expect(screen.getByText(/does not change the checkpoint result/)).toBeVisible();
+    expect(screen.queryByText(/^Result ·/)).toBeNull();
   });
 
   it.each([
@@ -280,9 +280,11 @@ describe("SubmissionReviewPanel", () => {
     };
     render(<SubmissionReviewPanel evidence={evidence} errorSummary={null} isOpen />);
     expect(screen.getByText("2x + 1")).toBeVisible();
-    expect(screen.getByText(/does not change the checkpoint score/)).toBeVisible();
+    expect(screen.getByText(/does not change the checkpoint result/)).toBeVisible();
     expect(
-      screen.queryByText(/Unverified question|Guided step|Guided retry|Checkpoint question|Score:/),
+      screen.queryByText(
+        /Unverified question|Guided step|Guided retry|Checkpoint question|Result ·/,
+      ),
     ).toBeNull();
   });
 
@@ -315,12 +317,14 @@ describe("SubmissionReviewPanel", () => {
       expect(screen.getByText("Equations checkpoint")).toBeVisible();
       expect(screen.getByText("12")).toBeVisible();
       expect(screen.getByText(score ? "Correct" : "Incorrect")).toBeVisible();
-      const note = screen.queryByText(/Guided practice.*does not change the checkpoint score/);
+      const note = screen.queryByText(/Guided practice.*does not change the checkpoint result/);
       if (stage === "checkpoint") {
         expect(note).toBeNull();
-        expect(screen.getByText("Score: " + score + "/1")).toBeVisible();
+        expect(
+          screen.getByText(score ? "Result · Correct" : "Result · Not correct yet"),
+        ).toBeVisible();
       } else {
-        expect(screen.queryByText(/Score:/)).toBeNull();
+        expect(screen.queryByText(/^Result ·/)).toBeNull();
         expect(note).toBeVisible();
       }
     },
@@ -403,7 +407,7 @@ describe("SubmissionReviewPanel", () => {
       />,
     );
     expect(screen.getByText(/IM2 Lesson 12.5/)).toHaveTextContent(/square half/i);
-    expect(screen.getByText("Ungraded")).toBeInTheDocument();
+    expect(screen.getByText("Not checked")).toBeInTheDocument();
     expect(screen.queryByText("Incorrect")).not.toBeInTheDocument();
   });
 
@@ -446,7 +450,7 @@ describe("SubmissionReviewPanel", () => {
     expect(current).toHaveTextContent("1 of 3");
     expect(current).toHaveTextContent("Try Example 8");
     expect(current).not.toHaveTextContent("Practice goal met");
-    expect(first.getByText("Score: 1/2")).toBeVisible();
+    expect(first.getByText("Result · Partly correct")).toBeVisible();
     expect(second.getByRole("region", progress)).toHaveTextContent("Lesson 1.6 · Example 2");
   });
 
@@ -620,7 +624,7 @@ describe("SubmissionReviewPanel", () => {
     expect(writing).toHaveTextContent("Response choices");
     expect(writing).toHaveTextContent("Yes, no or unsure");
     expect(writing).not.toHaveTextContent(/Exercise 10|Leading|Correct/i);
-    expect(screen.getByText(/Score: 2\/2/)).toBeVisible();
+    expect(screen.getByText("Result · Correct")).toBeVisible();
   });
 
   describe("Review button", () => {
@@ -698,7 +702,7 @@ describe("SubmissionReviewPanel", () => {
         />,
       );
 
-      expect(screen.getByText(/Score: 1\/2/i)).toBeInTheDocument();
+      expect(screen.getByText("Result · Partly correct")).toBeInTheDocument();
       expect(screen.getByText(/Attempt 1/i)).toBeInTheDocument();
     });
 
@@ -729,7 +733,8 @@ describe("SubmissionReviewPanel", () => {
         />,
       );
 
-      expect(screen.getByText(/% accuracy/i)).toBeInTheDocument();
+      expect(screen.getByText("Error Analysis")).toBeInTheDocument();
+      expect(screen.queryByText(/%|average/i)).toBeNull();
     });
 
     it("shows misconception tags per part", () => {
@@ -859,7 +864,7 @@ describe("SubmissionReviewPanel", () => {
     expect(
       screen.queryByText(/object Object|hidden|Score:|Invalid Date|Attempt 1|undefined/),
     ).toBeNull();
-    expect(screen.getAllByText("Ungraded")).toHaveLength(4);
+    expect(screen.getAllByText("Not checked")).toHaveLength(4);
   });
 
   it("shows only active time without system labels, reasons or idle time", () => {
@@ -934,7 +939,7 @@ it("links to a separate exercise check only from teacher evidence, even after a 
   );
   const link = screen.getByRole("link", { name: /exercise check 8.2-1/i });
   expect(link).toHaveAttribute("href", "/teacher/assessments?standard=8.2-1");
-  expect(screen.getByText(/Score: 2\/2/)).toBeVisible();
+  expect(screen.getByText("Result · Correct")).toBeVisible();
   expect(screen.getByText(/no automatic mastery credit/i)).toBeVisible();
 });
 

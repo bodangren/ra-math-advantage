@@ -25,7 +25,7 @@ export default async function TeacherDashboard({
           Classes
         </Link>
         <Link href="/teacher/precalc/review/gradebook" className="underline">
-          Gradebook
+          Student responses
         </Link>
         <Link className="underline" href="/teacher/precalc/assessments">
           Tests and retakes

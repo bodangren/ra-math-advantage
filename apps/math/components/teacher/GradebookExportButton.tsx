@@ -28,7 +28,7 @@ export function GradebookExportButton({ rows, lessons }: GradebookExportButtonPr
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.setAttribute("href", url);
-    link.setAttribute("download", "gradebook.csv");
+    link.setAttribute("download", "lesson-progress.csv");
     link.style.visibility = "hidden";
     document.body.appendChild(link);
     link.click();

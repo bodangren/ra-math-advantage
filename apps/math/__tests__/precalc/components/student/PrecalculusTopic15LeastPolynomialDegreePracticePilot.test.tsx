@@ -272,9 +272,9 @@ describe("PrecalculusTopic15LeastPolynomialDegreePracticePilot", () => {
     expect(submit).toBeEnabled();
     fireEvent.click(submit);
 
-    await waitFor(() => expect(screen.getByText("Score: 0 of 1")).toBeTruthy());
-    expect(screen.getByText("Not correct.")).toBeTruthy();
-    expect(screen.getByText("Saved. This score does not count toward mastery.")).toBeTruthy();
+    await waitFor(() => expect(screen.getByText(/^Not correct yet\./)).toBeTruthy());
+    expect(screen.getByText("Not correct yet.")).toBeTruthy();
+    expect(screen.getByText("Saved. This work does not count toward mastery.")).toBeTruthy();
     expect(fetchMock).toHaveBeenCalledTimes(2);
     const call = fetchMock.mock.calls[0] as unknown[];
     expect(call[0]).toBe(CREATE_URL);
@@ -320,7 +320,7 @@ describe("PrecalculusTopic15LeastPolynomialDegreePracticePilot", () => {
     expect(submit).toBeEnabled();
     fireEvent.click(submit);
 
-    await waitFor(() => expect(screen.getByText("Score: 1 of 1")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/^Correct\./)).toBeTruthy());
     expect(screen.getByText("Correct.")).toBeTruthy();
     expect(screen.getByText("Saved. We updated your progress.")).toBeTruthy();
     expect(fetchMock).toHaveBeenCalledTimes(2);
@@ -353,7 +353,7 @@ describe("PrecalculusTopic15LeastPolynomialDegreePracticePilot", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Retry save" }));
     await waitFor(() =>
-      expect(screen.getByText("Saved. This score does not count toward mastery.")).toBeTruthy(),
+      expect(screen.getByText("Saved. This work does not count toward mastery.")).toBeTruthy(),
     );
     const secondCall = fetchMock.mock.calls[1] as unknown[];
     expect((secondCall[1] as RequestInit).body).toBe(firstBody);
@@ -386,7 +386,7 @@ describe("PrecalculusTopic15LeastPolynomialDegreePracticePilot", () => {
 
     resolveCreate(response(WRONG_RESULT));
     await waitFor(() =>
-      expect(screen.getByText("Saved. This score does not count toward mastery.")).toBeTruthy(),
+      expect(screen.getByText("Saved. This work does not count toward mastery.")).toBeTruthy(),
     );
     fireEvent.click(submit);
     expect(fetchMock).toHaveBeenCalledTimes(2);
@@ -411,7 +411,7 @@ describe("PrecalculusTopic15LeastPolynomialDegreePracticePilot", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
     resolveEvidence(response(EVIDENCE_SAVED));
     await waitFor(() =>
-      expect(screen.getByText("Saved. This score does not count toward mastery.")).toBeTruthy(),
+      expect(screen.getByText("Saved. This work does not count toward mastery.")).toBeTruthy(),
     );
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expectEvidenceCall(fetchMock.mock.calls[1] as unknown[], WRONG_RESULT.submissionId);
@@ -433,8 +433,8 @@ describe("PrecalculusTopic15LeastPolynomialDegreePracticePilot", () => {
         ),
       ).toBeTruthy(),
     );
-    expect(screen.getByText("Score: 0 of 1")).toBeTruthy();
-    expect(screen.getByText("Not correct.")).toBeTruthy();
+    expect(screen.getByText(/^Not correct yet\./)).toBeTruthy();
+    expect(screen.getByText("Not correct yet.")).toBeTruthy();
     expectEvidenceCall(fetchMock.mock.calls[1] as unknown[], WRONG_RESULT.submissionId);
   });
 
@@ -468,15 +468,15 @@ describe("PrecalculusTopic15LeastPolynomialDegreePracticePilot", () => {
     const alert = await screen.findByRole("alert");
     expect(alert).toHaveTextContent("Your work is saved. We could not confirm your progress.");
     expect(alert.textContent).not.toContain("private evidence detail");
-    expect(screen.getByText("Score: 0 of 1")).toBeTruthy();
-    expect(screen.getByText("Not correct.")).toBeTruthy();
+    expect(screen.getByText(/^Not correct yet\./)).toBeTruthy();
+    expect(screen.getByText("Not correct yet.")).toBeTruthy();
     const firstEvidenceCall = fetchMock.mock.calls[1] as unknown[];
     const firstEvidenceBody = (firstEvidenceCall[1] as RequestInit).body;
     expectEvidenceCall(firstEvidenceCall, WRONG_RESULT.submissionId);
 
     fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
     await waitFor(() =>
-      expect(screen.getByText("Saved. This score does not count toward mastery.")).toBeTruthy(),
+      expect(screen.getByText("Saved. This work does not count toward mastery.")).toBeTruthy(),
     );
     expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(fetchMock.mock.calls[0]?.[0]).toBe(CREATE_URL);
@@ -569,13 +569,13 @@ describe("PrecalculusTopic15LeastPolynomialDegreePracticePilot", () => {
       const alert = await screen.findByRole("alert");
       expect(alert).toHaveTextContent("Your work is saved. We could not confirm your progress.");
       expect(alert.textContent).not.toContain("private");
-      expect(screen.getByText("Score: 0 of 1")).toBeTruthy();
-      expect(screen.getByText("Not correct.")).toBeTruthy();
+      expect(screen.getByText(/^Not correct yet\./)).toBeTruthy();
+      expect(screen.getByText("Not correct yet.")).toBeTruthy();
       const firstEvidenceCall = fetchMock.mock.calls[1] as unknown[];
       const firstEvidenceBody = (firstEvidenceCall[1] as RequestInit).body;
       fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
       await waitFor(() =>
-        expect(screen.getByText("Saved. This score does not count toward mastery.")).toBeTruthy(),
+        expect(screen.getByText("Saved. This work does not count toward mastery.")).toBeTruthy(),
       );
 
       expect(fetchMock.mock.calls.map((entry) => entry[0])).toEqual([

@@ -1,5 +1,6 @@
 "use client";
 
+import { outcomeText } from "@/lib/practice/outcome";
 import { studentSkillsPath } from "@/lib/student/navigation";
 import { useState, useEffect, useLayoutEffect, useCallback, useMemo, useRef } from "react";
 import { LessonPageLayout, type PhaseNavItem } from "@/components/textbook/LessonPageLayout";
@@ -937,14 +938,14 @@ export function LessonRenderer({
                 }
 
                 const allCorrect = savedActivity.score === savedActivity.maxScore;
-                const score = `Saved score ${savedActivity.score} of ${savedActivity.maxScore}.`;
+                const result = `Saved result · ${outcomeText(savedActivity.score, savedActivity.maxScore)}.`;
                 const notice = {
                   id: section.id + "-saved",
                   sequenceOrder: section.sequenceOrder,
                   sectionType: "callout" as const,
                   content: {
                     variant: "remember" as const,
-                    text: allCorrect ? score : score + " Try again or mark this phase complete.",
+                    text: allCorrect ? result : result + " Try again or mark this phase complete.",
                   },
                 };
                 return allCorrect ? [notice] : [notice, section];

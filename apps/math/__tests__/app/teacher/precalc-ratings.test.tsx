@@ -52,17 +52,17 @@ const post = (body: string) =>
       body,
     }),
   );
-it("saves a teacher rating through the AP course route and leaves the recorded percentage alone", async () => {
+it("saves a teacher rating through the AP course route and leaves the recorded result alone", async () => {
   vi.stubGlobal("fetch", async (url: string, init: RequestInit) => {
     expect(url).toBe("/api/precalc/teacher/course");
     return post(String(init.body));
   });
   render(await page("precalc"));
   fireEvent.change(screen.getByLabelText("AP standard"), { target: { value: "std" } });
-  expect(screen.getByText(/0 out of 4/)).toBeVisible();
+  expect(screen.getByText(/^Saved · Not correct yet/)).toBeVisible();
   fireEvent.change(screen.getByLabelText("Teacher rating"), { target: { value: "4" } });
   fireEvent.click(screen.getByRole("button", { name: "Save rating" }));
-  expect(await screen.findByText(/4 out of 4/)).toBeVisible();
+  expect(await screen.findByText(/^Saved · Correct/)).toBeVisible();
   expect(write).toHaveBeenCalledWith("save", {
     userId: "teacher",
     classId: "class",
@@ -70,12 +70,12 @@ it("saves a teacher rating through the AP course route and leaves the recorded p
     standardId: "std",
     rating: 4,
   });
-  expect(screen.getByText("72%")).toBeVisible();
+  expect(screen.getByRole("cell", { name: "Partly correct" })).toBeVisible();
   write.mockRejectedValueOnce(new Error("withdrawn"));
-  fireEvent.change(screen.getByLabelText("Teacher rating"), { target: { value: "1" } });
+  fireEvent.change(screen.getByLabelText("Teacher rating"), { target: { value: "2" } });
   fireEvent.click(screen.getByRole("button", { name: "Save rating" }));
   expect(await screen.findByRole("alert")).toBeVisible();
-  expect(screen.getByText(/4 out of 4/)).toBeVisible();
+  expect(screen.getByText(/^Saved · Correct/)).toBeVisible();
 });
 it("keeps AP ratings off the Integrated Math screen", async () => {
   render(await page("im3"));

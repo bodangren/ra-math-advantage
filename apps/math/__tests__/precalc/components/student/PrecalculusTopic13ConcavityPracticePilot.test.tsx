@@ -169,7 +169,7 @@ describe("PrecalculusTopic13ConcavityPracticePilot", () => {
     expect(submit).toBeEnabled();
     fireEvent.click(submit);
 
-    await waitFor(() => expect(screen.getByText("Score: 1 of 1")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/^Correct\./)).toBeTruthy());
     expect(screen.getByRole("status")).toHaveTextContent("Correct.");
     expect(screen.getByRole("status")).toHaveTextContent("Saved. We updated your progress.");
 
@@ -246,7 +246,7 @@ describe("PrecalculusTopic13ConcavityPracticePilot", () => {
     choose("Neither");
     fireEvent.click(submit);
 
-    await waitFor(() => expect(screen.getByText("Score: 0 of 1")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/^Not correct yet\./)).toBeTruthy());
     expect(screen.getByRole("status")).toHaveTextContent(
       "Saved. Complete this skill with your teacher before it can count toward mastery.",
     );

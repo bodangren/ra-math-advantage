@@ -19,7 +19,7 @@ export default async function GradebookPage({ params }: { params: Promise<{ cour
   ]);
   return (
     <main className="max-w-4xl mx-auto p-6">
-      <h1 className="mb-2 font-display text-3xl font-bold">Gradebook</h1>
+      <h1 className="mb-2 font-display text-3xl font-bold">Student responses</h1>
       <Link href="/teacher/precalc/review" className="underline">
         Review AP Precalculus work
       </Link>

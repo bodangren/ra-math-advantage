@@ -165,7 +165,6 @@ describe("question-banks", () => {
         },
         closing: {
           heading: "Test Complete!",
-          scoreLabel: "Your Score",
           perLessonBreakdownLabel: "Breakdown",
           retryButton: "Retry",
           backToModulesButton: "Back",

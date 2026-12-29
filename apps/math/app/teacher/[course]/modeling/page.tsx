@@ -32,11 +32,11 @@ export default async function ModelingPractice({
         <h1 className="font-display text-3xl">Free-response practice</h1>
         <p>
           These are local classroom tasks. Check the questions and available time. Print the
-          questions for students. Keep the scoring guides private.
+          questions for students. Keep the teacher keys private.
         </p>
         <p>
-          Collect written answers in class. Use the guide to plan feedback. A practice score does
-          not establish mastery or count as a test grade.
+          Collect written answers in class. Use the key to plan feedback. One practice task does not
+          establish mastery.
         </p>
         {days.map((d) => (
           <section key={d.unit} className="card-surface p-5 space-y-3">
@@ -46,7 +46,7 @@ export default async function ModelingPractice({
                 Unit {d.unit} questions
               </Link>
               <Link className="underline" href={root + "?unit=" + d.unit + "&view=key"}>
-                Unit {d.unit} scoring guide
+                Unit {d.unit} teacher key
               </Link>
             </div>
           </section>
@@ -62,7 +62,7 @@ export default async function ModelingPractice({
       <nav className="flex flex-wrap gap-5 underline" aria-label="Practice copies">
         <Link href={root}>All practice sheets</Link>
         <Link href={root + "?unit=" + unit + (key ? "" : "&view=key")}>
-          {key ? "Open questions" : "Open scoring guide"}
+          {key ? "Open questions" : "Open teacher key"}
         </Link>
       </nav>
       <h1 className="font-display text-2xl">AP Precalculus · Free-response practice</h1>
@@ -71,8 +71,8 @@ export default async function ModelingPractice({
       </p>
       {key ? (
         <p>
-          Use this local guide for feedback. Give up to six points per task. Accept equivalent work.
-          Check each error before you assign more practice.
+          Use this local key for feedback. Accept equivalent work. Check each error before you
+          assign more practice.
         </p>
       ) : (
         <>
@@ -100,7 +100,7 @@ export default async function ModelingPractice({
                   {key && (
                     <>
                       <p>{p.solution}</p>
-                      <p>{p.criteria}</p>
+                      <p>{p.criteria.replace(/\b\d+ points? for /g, "Check for ")}</p>
                     </>
                   )}
                 </li>

@@ -182,7 +182,7 @@ describe("PrecalculusTopic14PolynomialEndBehaviorPracticePilot", () => {
     expect(submit).toBeEnabled();
     fireEvent.click(submit);
 
-    await waitFor(() => expect(screen.getByText("Score: 2 of 2")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/^Correct\./)).toBeTruthy());
     expect(screen.getByText("Correct.")).toBeTruthy();
     expect(screen.getByText("Saved. We updated your progress.")).toBeTruthy();
     expect(fetchMock).toHaveBeenCalledTimes(2);
@@ -242,7 +242,7 @@ describe("PrecalculusTopic14PolynomialEndBehaviorPracticePilot", () => {
     const answers = expectedAnswers(independentOutput);
     chooseAnswers(answers);
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
-    await waitFor(() => expect(screen.getByText("Score: 2 of 2")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/^Correct\./)).toBeTruthy());
 
     const call = fetchMock.mock.calls[0] as unknown[];
     const envelope = requestBody(call);
@@ -302,7 +302,7 @@ describe("PrecalculusTopic14PolynomialEndBehaviorPracticePilot", () => {
     const firstKey = new Headers((firstCall[1] as RequestInit).headers).get("Idempotency-Key");
 
     fireEvent.click(screen.getByRole("button", { name: "Retry save" }));
-    await waitFor(() => expect(screen.getByText("Score: 2 of 2")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/^Correct\./)).toBeTruthy());
     const secondCall = fetchMock.mock.calls[1] as unknown[];
     expect((secondCall[1] as RequestInit).body).toBe(firstBody);
     expect(new Headers((secondCall[1] as RequestInit).headers).get("Idempotency-Key")).toBe(
@@ -351,7 +351,7 @@ describe("PrecalculusTopic14PolynomialEndBehaviorPracticePilot", () => {
         ),
       ).toBeTruthy(),
     );
-    expect(screen.getByText("Score: 2 of 2")).toBeTruthy();
+    expect(screen.getByText(/^Correct\./)).toBeTruthy();
     expect(screen.getByText("Correct.")).toBeTruthy();
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
@@ -384,7 +384,7 @@ describe("PrecalculusTopic14PolynomialEndBehaviorPracticePilot", () => {
 
     const alert = await screen.findByRole("alert");
     expect(alert).toHaveTextContent("Your work is saved. We could not confirm your progress.");
-    expect(screen.getByText("Score: 2 of 2")).toBeTruthy();
+    expect(screen.getByText(/^Correct\./)).toBeTruthy();
     expect(screen.getByText("Correct.")).toBeTruthy();
     expect(alert.textContent).not.toContain("private evidence detail");
     const firstEvidenceBody = (fetchMock.mock.calls[1]?.[1] as RequestInit).body;
@@ -454,7 +454,7 @@ describe("PrecalculusTopic14PolynomialEndBehaviorPracticePilot", () => {
 
       const alert = await screen.findByRole("alert");
       expect(alert).toHaveTextContent("Your work is saved. We could not confirm your progress.");
-      expect(screen.getByText("Score: 2 of 2")).toBeTruthy();
+      expect(screen.getByText(/^Correct\./)).toBeTruthy();
       expect(screen.getByText("Correct.")).toBeTruthy();
       expect(screen.getByRole("button", { name: "Retry progress update" })).toBeTruthy();
       fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));

@@ -123,7 +123,7 @@ it.each([
     fireEvent.change(screen.getByLabelText("Rise"), { target: { value: "2" } });
     fireEvent.click(screen.getByLabelText("Up"));
     fireEvent.click(screen.getByRole("button", { name: "Check my work" }));
-    await screen.findByText("Result · 2/2");
+    await screen.findByText("Result · Correct");
     verify();
     expect(screen.getByRole("link", { name: "Try another question" })).toHaveAttribute(
       "href",
@@ -239,7 +239,7 @@ it.each([
     expect(screen.getByLabelText("Down")).toBeChecked();
     expect(submit).toBeEnabled();
     fireEvent.click(submit);
-    expect(await screen.findByText("Result · 1/2")).toBeVisible();
+    expect(await screen.findByText("Result · Partly correct")).toBeVisible();
     expectExactRetry(post);
   },
 );
@@ -253,7 +253,7 @@ it("pairs the confirmed mark, answer and explanation with each part, including a
   fireEvent.click(screen.getByLabelText("Down"));
   expect(screen.queryByText("Read from left to right.")).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "Check my work" }));
-  await screen.findByText("Result · 1/2");
+  await screen.findByText("Result · Partly correct");
   function checkParts() {
     const review = within(screen.getByRole("region", { name: "Answers for attempt 1" }));
     expect(review.getByText(task.prompt)).toBeVisible();
@@ -284,7 +284,7 @@ it("pairs the confirmed mark, answer and explanation with each part, including a
     />,
   );
   checkParts();
-  expect(screen.getByText("Previous result · 1/2")).toBeVisible();
+  expect(screen.getByText("Previous result · Partly correct")).toBeVisible();
   expect(screen.getByText("Compare different rates.")).toBeVisible();
   expect(screen.getByLabelText("Rise")).toHaveValue("");
   expect(screen.getByRole("radio", { name: "Down" })).not.toBeChecked();
@@ -308,7 +308,7 @@ it("shows the previous result and labels a repeated question", () => {
       }}
     />,
   );
-  expect(screen.getByText(/Previous result.*2\/2/)).toBeTruthy();
+  expect(screen.getByText(/Previous result · Correct/)).toBeTruthy();
   expect(screen.getByText(/repeat/i)).toBeTruthy();
   expect(screen.queryByRole("link", { name: /Review the earlier step/ })).toBeNull();
 });
@@ -694,7 +694,7 @@ it.each([
   expect(button).toBeDisabled();
   await act(async () => deadline.abort(new DOMException("Timed out", "TimeoutError")));
   expect(screen.getByRole("alert")).toHaveTextContent(
-    sharing ? /did not confirm sharing/ : /did not confirm your score/,
+    sharing ? /did not confirm sharing/ : /did not confirm your result/,
   );
   expect(screen.getByLabelText("Rise")).toHaveValue("-2/3");
   expect(screen.getByLabelText("Down")).toBeChecked();
@@ -704,7 +704,7 @@ it.each([
   post.mockResolvedValueOnce(Response.json(shared ?? receipt("-2/3", "Down", 2)));
   fireEvent.click(button);
   expect(
-    await screen.findByText(sharing ? "You shared these steps." : "Result · 1/2"),
+    await screen.findByText(sharing ? "You shared these steps." : "Result · Partly correct"),
   ).toBeVisible();
   expectExactRetry(post);
   expect(screen.queryByRole("alert")).toBeNull();
@@ -751,7 +751,7 @@ it.each(["Check my work", "Share these steps"])(
     post.mockResolvedValueOnce(Response.json(shared ?? receipt("-2/3", "Down", 2)));
     fireEvent.click(button);
     expect(
-      await screen.findByText(sharing ? "You shared these steps." : "Result · 1/2"),
+      await screen.findByText(sharing ? "You shared these steps." : "Result · Partly correct"),
     ).toBeVisible();
     expect(link).not.toBeInTheDocument();
     expectExactRetry(post);
@@ -784,7 +784,7 @@ it("shares only the completed check by keyboard and keeps the first choice, retr
     title: check.title,
     responses: shared.responses.map(({ prompt, choice }) => ({ prompt, choice })),
   });
-  expect(screen.getByText(/Previous result.*1\/2/)).toBeVisible();
+  expect(screen.getByText(/Previous result · Partly correct/)).toBeVisible();
   expect(screen.queryByRole("button", shareButton)).toBeNull();
 });
 
@@ -915,7 +915,7 @@ it("keeps an earlier check private after a correct result and returns to the ski
   fireEvent.change(screen.getByLabelText("Rise"), { target: { value: "2" } });
   fireEvent.click(screen.getByLabelText("Up"));
   fireEvent.click(screen.getByRole("button", { name: "Check my work" }));
-  expect(await screen.findByText("Result · 2/2")).toBeVisible();
+  expect(await screen.findByText("Result · Correct")).toBeVisible();
   const panel = screen.getByRole("region", progressRegion);
   expect(panel).toHaveTextContent("Missed on attempt 1");
   expect(panel).toHaveTextContent("Each full question counts once.");
@@ -942,7 +942,7 @@ it.each([0, 2, 3])(
   (correct) => {
     const last = { ...perfect, attempt: 4, stepProgress: [stepProgress(correct)] };
     render(<TransferPractice task={{ ...task, attempt: 5, last }} />);
-    expect(screen.getByText("Previous result · 2/2")).toBeVisible();
+    expect(screen.getByText("Previous result · Correct")).toBeVisible();
     const panel = screen.getByRole("region", progressRegion);
     expect(panel).toHaveTextContent(correct + " of 3");
     expect(panel).toHaveTextContent(check.title);

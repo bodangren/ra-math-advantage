@@ -220,7 +220,7 @@ describe("PracticeSessionProvider retry acceptance", () => {
     });
 
     await waitFor(() => {
-      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Not correct.");
+      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Not correct yet");
     });
   });
 
@@ -297,7 +297,7 @@ describe("PracticeSessionProvider retry acceptance", () => {
 
     await waitFor(() => {
       // The retry must keep the authoritative grade returned by the first request.
-      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Not correct.");
+      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Not correct yet");
     });
   });
 

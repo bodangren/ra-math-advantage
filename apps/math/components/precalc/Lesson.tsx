@@ -1,3 +1,4 @@
+import { outcomeText } from "@/lib/practice/outcome";
 import type { FunctionReturnType } from "convex/server";
 import { studentPrerequisitePath } from "@/lib/courses/prerequisites";
 import { loadTopicPractice } from "@/components/precalc/student/TopicPractice";
@@ -287,9 +288,9 @@ export default async function PrecalcLesson({
                   <article className="border-t border-subtle mt-3 pt-3" key={response._id}>
                     <p className="whitespace-pre-wrap">{response.response}</p>
                     <p>
-                      {response.score === undefined
+                      {response.score === undefined || response.maxScore === undefined
                         ? "Awaiting teacher review"
-                        : `Score: ${response.score}/${response.maxScore}`}
+                        : outcomeText(response.score, response.maxScore)}
                     </p>
                     <p>{response.feedback}</p>
                   </article>

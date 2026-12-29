@@ -218,7 +218,7 @@ export function WrittenReview({
         {teacher
           ? "Ask the student to explain this answer. Check the work before you assign more practice."
           : "Explain how you found this answer. Solve both problems on paper. Ask your teacher to check your work."}{" "}
-        This review does not change the score.
+        This review does not change the saved result.
       </p>
       {task.check && (
         <ShortCheck

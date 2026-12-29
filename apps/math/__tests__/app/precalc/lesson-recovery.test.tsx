@@ -153,7 +153,7 @@ it("practices the recommended restriction and returns to rational zeros without 
   const { answer, click, status, question } = selfCheck("Rational zeros self-check");
   answer("Original restrictions", "2 only");
   click();
-  expect(status).toHaveTextContent("0 of 1 correct");
+  expect(status).toHaveTextContent("Not correct yet");
   expect(question("Original restrictions")).toHaveTextContent(/Not correct.*original denominator/i);
   expect(question("Original restrictions")).toHaveFocus();
   click("Try a new question");
@@ -164,7 +164,7 @@ it("practices the recommended restriction and returns to rational zeros without 
   answer("Cancel common factors", "(x + 4)/(x + 3)");
   answer("Find valid zeros", "4");
   click();
-  expect(status).toHaveTextContent("2 of 3 correct");
+  expect(status).toHaveTextContent("Partly correct");
   expect(question("Original restrictions")).not.toHaveTextContent("Not correct");
   expect(question("Find valid zeros")).toHaveTextContent(
     /Not correct.*a zero must be in the original domain/i,
@@ -200,7 +200,7 @@ it("checks signed coordinates and both axes before a fresh tangent graph retry",
   answer("Horizontal ray", "Undefined");
   answer("Vertical ray", "0");
   click();
-  expect(status).toHaveTextContent("3 of 5 correct");
+  expect(status).toHaveTextContent("Partly correct");
   expect(question("Vertical ray")).toHaveTextContent(/Not correct.*division by zero is undefined/i);
   expect(question("Horizontal ray")).toHaveFocus();
   click("Try new questions");
@@ -284,7 +284,7 @@ it("keeps old grades and pending work separate in the signed student's read-only
   expect(args).toEqual({ learnerId: "signed", paginationOpts: { cursor: "older", numItems: 10 } });
   const [old, current] = screen.getAllByRole("article");
   expect(old).toHaveTextContent(
-    /Version 3.*Earlier.*Old question.*My work.*0 of 2 correct.*Check the left end/,
+    /Version 3.*Earlier.*Old question.*My work.*Not correct yet.*Check the left end/,
   );
   expect(current).toHaveTextContent(/Version 4.*Current.*Revised.*Awaiting teacher review/);
   expect(screen.queryByRole("textbox")).toBeNull();
@@ -348,7 +348,7 @@ it.each([
       const view = render(await checkPage(topic, row, from));
       expect(access).toHaveBeenLastCalledWith("student", expect.anything(), path);
       back();
-      if (attempt === 2) expect(screen.getByText(/Previous result · 3\/4/)).toBeVisible();
+      if (attempt === 2) expect(screen.getByText(/Previous result · Partly correct/)).toBeVisible();
       const submitButton = screen.getByRole("button", { name: "Check my work" });
       const form = within(submitButton.closest("form")!);
       for (const { id, label, answer, choices } of transferTask(row, attempt).parts) {

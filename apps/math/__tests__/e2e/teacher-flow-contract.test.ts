@@ -18,7 +18,6 @@ const EXPECTED_LOCKED_IN_SELS: ReadonlyArray<string> = [
   "teacher-class-selector",
   "teacher-assign-toggle",
   "teacher-submission-review",
-  "teacher-competency-heatmap",
   "teacher-student-list",
   "teacher-student-list-row",
 ];

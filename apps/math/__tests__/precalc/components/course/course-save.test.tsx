@@ -58,31 +58,33 @@ it("retains the written response and original submission key after the wait expi
   expect(screen.getByRole("status")).toBeEmptyDOMElement();
 });
 
-it("retains the grade and teacher feedback after a timeout and clears confirmation on edit", async () => {
+it("retains the result and teacher feedback after a timeout and clears confirmation on edit", async () => {
   render(
-    <ResponseGradeForm response={{ _id: "written", score: 2, feedback: "Check the signs." }} />,
+    <ResponseGradeForm
+      response={{ _id: "written", score: 2, maxScore: 4, feedback: "Check the signs." }}
+    />,
   );
-  const retry = await delayedSave("Save grade", { ok: true });
+  const retry = await delayedSave("Save review", { ok: true });
   expect(screen.getByRole("status")).toHaveTextContent(/check.*before.*try again/i);
-  expect(screen.getByLabelText("Score")).toHaveValue(2);
+  expect(screen.getByLabelText("Result")).toHaveValue("1");
   expect(screen.getByLabelText("Feedback")).toHaveValue("Check the signs.");
   await retry();
-  expect(screen.getByRole("status")).toHaveTextContent("Grade saved.");
-  fireEvent.change(screen.getByLabelText("Score"), { target: { value: "3" } });
+  expect(screen.getByRole("status")).toHaveTextContent("Review saved.");
+  fireEvent.change(screen.getByLabelText("Result"), { target: { value: "0" } });
   expect(screen.getByRole("status")).toBeEmptyDOMElement();
 });
 
 it.each([{}, { ok: false }])(
-  "keeps the teacher's work if the course does not confirm the grade with %j",
+  "keeps the teacher's work if the course does not confirm the review with %j",
   async (result) => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValueOnce(Response.json(result)));
-    render(<ResponseGradeForm response={{ _id: "written", score: 2 }} />);
-    const score = screen.getByLabelText("Score");
-    fireEvent.click(screen.getByRole("button", { name: "Save grade" }));
+    render(<ResponseGradeForm response={{ _id: "written", score: 2, maxScore: 4 }} />);
+    const score = screen.getByLabelText("Result");
+    fireEvent.click(screen.getByRole("button", { name: "Save review" }));
     expect(score).toBeDisabled();
     await waitFor(() => expect(score).toBeEnabled());
     expect(screen.getByRole("status")).toHaveTextContent(/could not confirm/i);
-    expect(score).toHaveValue(2);
+    expect(score).toHaveValue("1");
     expect(refresh).not.toHaveBeenCalled();
   },
 );

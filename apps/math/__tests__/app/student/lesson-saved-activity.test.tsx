@@ -1,3 +1,4 @@
+import { outcomeText } from "@/lib/practice/outcome";
 import type { ReactNode } from "react";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
@@ -146,15 +147,15 @@ describe("reload with a saved activity", () => {
     fireEvent.click(submit);
     expect(submit).toBeDisabled();
     expect(await screen.findByRole("alert")).toHaveTextContent("Try again");
-    expect(screen.getByText(/Saved score 1 of 2/)).toBeInTheDocument();
+    expect(screen.getByText(/Saved result · Partly correct/)).toBeInTheDocument();
     expect(screen.queryByText(/100%/)).not.toBeInTheDocument();
     expect(screen.getByRole("radio", { name: "Hyperbola" })).toBeChecked();
     fireEvent.click(submit);
-    expect(await screen.findByText(/All 2 answers are right/)).toBeVisible();
+    expect(await screen.findByText(/All your answers are right/)).toBeVisible();
     expect(save).toHaveBeenCalledTimes(2);
     expect(save.mock.calls[1][0].idempotencyKey).toBe(save.mock.calls[0][0].idempotencyKey);
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-    expect(screen.queryByText(/Saved score 1 of 2/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Saved result · Partly correct/)).not.toBeInTheDocument();
   });
   it.each(["step-by-step-solver", "comprehension-quiz"] as const)(
     "enables phase completion and prevents resubmitting the restored %s",
@@ -163,7 +164,7 @@ describe("reload with a saved activity", () => {
       vi.mocked(completePhaseRequest).mockResolvedValue({ success: true, nextPhaseUnlocked: true });
       const { lessonSlug } = await renderReload(componentKey);
       expect(screen.getByText("Read the lesson example.")).toBeInTheDocument();
-      expect(screen.getByText("Saved score 2 of 2.")).toBeInTheDocument();
+      expect(screen.getByText("Saved result · Correct.")).toBeInTheDocument();
       expect(screen.queryByTestId(componentKey)).not.toBeInTheDocument();
       const complete = screen.getByRole("button", { name: "Mark Complete" });
       expect(complete).toBeEnabled();
@@ -175,7 +176,7 @@ describe("reload with a saved activity", () => {
         await screen.findByTestId(componentKey, undefined, { timeout: 5_000 }),
       ).toBeInTheDocument();
       expect(screen.getByRole("button", { name: "Mark Complete" })).toBeDisabled();
-      expect(screen.queryByText("Saved score 2 of 2.")).not.toBeInTheDocument();
+      expect(screen.queryByText("Saved result · Correct.")).not.toBeInTheDocument();
     },
   );
   it.each(["step-by-step-solver", "comprehension-quiz"] as const)(
@@ -184,7 +185,11 @@ describe("reload with a saved activity", () => {
       vi.mocked(submitActivity).mockReset();
       const score = componentKey === "step-by-step-solver" ? 1 : 0;
       await renderReload(componentKey, score);
-      expect(screen.getByText(new RegExp("Saved score " + score + " of 2"))).toBeInTheDocument();
+      expect(
+        screen.getByText(
+          new RegExp("Saved result · " + (score ? "Partly correct" : "Not correct yet")),
+        ),
+      ).toBeInTheDocument();
       expect(
         await screen.findByTestId(componentKey, undefined, { timeout: 5_000 }),
       ).toBeInTheDocument();
@@ -417,7 +422,7 @@ it("keeps graph work through sign-in, server errors and incomplete replies", asy
       expect(screen.getByLabelText("Vertex")).toHaveValue(answers.vertex);
     }
     fireEvent.click(screen.getByRole("button", { name: "Retry submission" }));
-    expect(await screen.findByText("2 of 2 correct")).toBeVisible();
+    expect(await screen.findByText("Result · Correct")).toBeVisible();
     expect(calls).toHaveBeenCalledTimes(9);
     expect(canLeave()).toBe(true);
     earlier();
@@ -479,13 +484,13 @@ it("can finish with optional first drafts but warns before leaving either answer
       }),
     );
     for (const example of [7, 8]) {
-      fireEvent.click(screen.getByText("Optional scored question · Example " + example));
+      fireEvent.click(screen.getByText("Optional question · Example " + example));
       const field = screen.getByLabelText("Answer " + example);
       await waitFor(() => expect(field).toBeEnabled());
       fireEvent.change(field, { target: { value: "0" } });
     }
     fireEvent.change(screen.getByLabelText("Answer 7"), { target: { value: "" } });
-    fireEvent.click(screen.getByText("Optional scored question · Example 8"));
+    fireEvent.click(screen.getByText("Optional question · Example 8"));
     expect(canLeave()).toBe(false);
     const complete = screen.getByRole("button", { name: "Mark Complete" });
     expect(complete).toBeEnabled();
@@ -569,7 +574,7 @@ it("keeps unsent corrections when a phase completes and discards only the select
     expect(canLeave()).toBe(false);
     fireEvent.click(screen.getAllByRole("button", { name: "Discard correction" })[1]);
     expect(screen.getByLabelText("Domain")).toHaveValue("old");
-    expect(screen.getByText("0 of 1 correct")).toHaveFocus();
+    expect(screen.getByText("Result · Not correct yet")).toHaveFocus();
     expect(canLeave()).toBe(false);
     const next = screen.getByRole("button", { name: "Next" });
     fireEvent.click(next);
@@ -651,7 +656,9 @@ it.each([
       .mockResolvedValueOnce({ success: false, error: "offline" })
       .mockResolvedValueOnce({ success: true, submissionId: "second", receipt: receipt(1) });
     const checkScore = async (score: number) => {
-      const panel = await screen.findByText(`${score} of 1 correct`);
+      const panel = await screen.findByText(
+        score ? "Result · Correct" : "Result · Not correct yet",
+      );
       expect(panel).toBeVisible();
       if (practiceOnly) {
         expect(panel).toHaveTextContent(/no automatic mastery credit/i);
@@ -783,7 +790,7 @@ it.each([
         });
         fireEvent.click(screen.getByRole("button", { name: "Mark Complete" }));
       }
-      await screen.findByText("1 of 1 correct", {}, { timeout: 10000 });
+      await screen.findByText("Result · Correct", {}, { timeout: 10000 });
       const button = screen.queryByRole("button", { name: /Practice this step/ });
       expect(Boolean(button)).toBe(matched);
       if (!matched) return;
@@ -794,7 +801,7 @@ it.each([
       expect(summary).toHaveFocus();
       const link = screen.getByRole("link", { name: "Return to the exercise" });
       const target = document.getElementById(link.getAttribute("href")!.slice(1));
-      expect(target).toBe(screen.getByText("1 of 1 correct").closest("form"));
+      expect(target).toBe(screen.getByText("Result · Correct").closest("form"));
       expect(target).toHaveAttribute("tabindex", "-1");
       expect(summary.closest("details")).toHaveAttribute("open");
       expect(screen.getByText(check.entry.prompt)).toBeVisible();
@@ -906,7 +913,7 @@ it.each([
         }),
       );
       const score = await screen.findByText(
-        `${points} of ${ids.length} correct`,
+        `Result · ${outcomeText(points, ids.length)}`,
         {},
         { timeout: 10000 },
       );
