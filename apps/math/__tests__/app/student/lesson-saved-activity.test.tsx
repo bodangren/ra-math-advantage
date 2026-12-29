@@ -2,6 +2,7 @@ import { outcomeText } from "@/lib/practice/outcome";
 import type { ReactNode } from "react";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import StudentLayout from "@/app/student/layout";
 import StudentLessonPage from "@/app/student/[course]/lesson/[lessonSlug]/page";
 import { lessonChecks } from "@/lib/lesson-checks";
 import { submitActivity } from "@/lib/activities/submission";
@@ -99,7 +100,10 @@ async function renderReload(componentKey: "step-by-step-solver" | "comprehension
       { phaseId: "second", phaseNumber: 2, phaseType, status: "locked", sections },
     ],
   });
-  render(await StudentLessonPage({ params: Promise.resolve({ course: "im3", lessonSlug }) }));
+  const lesson = await StudentLessonPage({
+    params: Promise.resolve({ course: "im3", lessonSlug }),
+  });
+  render(await StudentLayout({ children: lesson }));
   return { lessonSlug, componentKey };
 }
 
