@@ -2,6 +2,8 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { reviewChecks } from "@/lib/activities/lesson-review";
+import { im3ExerciseSkill } from "@/lib/mastery/lesson-evidence";
+import { currentSkillId } from "@/lib/mastery/graph";
 import { expect, it } from "vitest";
 import { currentLessonPractice, lessonReview } from "@/convex/lib/lesson_review";
 import { AUTHORED_LESSON_EXAMPLES, authoredPractice } from "@/lib/activities/server-grading";
@@ -81,7 +83,11 @@ it.each(["7.6-6", "7.6-8"])(
 
 it("matches the offline IM3 teacher questions to each assigned single error", () => {
   type Question = [source: string, prompt: string, fieldsOrChoices: string[], key: string];
-  const expected: Record<string, [number, Record<string, Question>]> = {};
+  const expected: Record<
+    string,
+    [number, Record<string, Question>, { skill: string; scopes: Record<string, string> }?]
+  > = {};
+  let changed = 0;
   for (const key of Object.keys(credit.assigned)) {
     const { stable, rubric, cases } = singleMisses(key);
     const prompts: Record<string, Question> = {};
@@ -116,7 +122,22 @@ it("matches the offline IM3 teacher questions to each assigned single error", ()
       }
     }
     expected[key] = [rubric.length, prompts];
+    const skill = im3ExerciseSkill(key);
+    if (
+      skill &&
+      skill.id !== currentSkillId(credit.assigned[key as keyof typeof credit.assigned])
+    ) {
+      const links = credit.standards[skill.id as keyof typeof credit.standards];
+      expect(links.length).toBeGreaterThan(0);
+      expect(skill.title).not.toMatch(/[\t\r\n]/);
+      expected[key][2] = {
+        skill: skill.title,
+        scopes: Object.fromEntries(links.map(({ code, scope }) => [code, scope])),
+      };
+      changed++;
+    }
   }
+  expect(changed).toBe(124);
   expect(Object.keys(expected)).toHaveLength(388);
   const report = readFileSync(
     resolve(__dirname, "../../../../outputs/hs-curriculum-review.html"),
