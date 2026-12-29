@@ -274,8 +274,13 @@ function StudentDetailView({
   const { student, units } = detail;
   const snapshot = row ?? detail.snapshot;
   const { courseKey, unitLabel } = course;
+  const objectives = detail.objectives ?? [];
+  const objectiveLessons = new Set(objectives.flatMap((objective) => objective.lessons));
+  const practiceLessons = Object.entries(detail.lessonStandards ?? {}).filter(
+    ([lesson]) => !objectiveLessons.has(lesson),
+  );
   const byStandard = Map.groupBy(
-    (detail.objectives ?? []).flatMap((objective) => {
+    objectives.flatMap((objective) => {
       const codes = objective.lessons.flatMap((lesson) => detail.lessonStandards?.[lesson] ?? []);
       return [...new Set(codes)].map((code) => ({ code, objective }));
     }),
@@ -490,14 +495,15 @@ function StudentDetailView({
           />
         </details>
       )}
-      {detail.objectives && (
+      {(detail.objectives || practiceLessons.length > 0) && (
         <section id="objectives" aria-label="Objectives" className="card-workbook p-5 space-y-2">
           <h2 className="text-lg font-semibold">Objectives</h2>
           {detail.lessonStandards && (
             <>
               <p>
-                Open Skills to see the Common Core standards for each lesson. Each result applies to
-                an objective. Review each standard separately before you record mastery.
+                {objectives.length > 0 &&
+                  "Open Skills to see the Common Core standards for each objective. Each result applies to an objective. "}
+                Review each standard separately before you record mastery.
               </p>
               {byStrand.size > 0 && (
                 <details className="space-y-3 rounded-xl border px-3">
@@ -544,7 +550,31 @@ function StudentDetailView({
               </Link>
             </>
           )}
-          <ObjectiveStates rows={detail.objectives} lessonStandards={detail.lessonStandards} />
+          {(objectives.length > 0 || !practiceLessons.length) && (
+            <ObjectiveStates rows={objectives} lessonStandards={detail.lessonStandards} />
+          )}
+          {practiceLessons.length > 0 && (
+            <section aria-labelledby="practice-lessons" className="space-y-2">
+              <h3 id="practice-lessons" className="font-semibold">
+                Assigned lesson practice only
+              </h3>
+              <p>
+                These lessons have no approved objective. These links do not show standard mastery.
+              </p>
+              <ul className="divide-y text-sm">
+                {practiceLessons.map(([lesson, codes]) => (
+                  <li key={lesson} className="py-2">
+                    <p className="font-medium">Lesson {lesson}</p>
+                    {codes.map((code) => (
+                      <p key={code}>
+                        {strand(code)} · {code}
+                      </p>
+                    ))}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </section>
       )}
       <PaperResults
