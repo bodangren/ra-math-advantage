@@ -143,7 +143,7 @@ it("keeps a valid return after a new scored miss and on reload", async () => {
   const view = render(await page(860, null, "929"));
   for (const part of saved.review.parts)
     fireEvent.change(screen.getByLabelText(part.label), { target: { value: part.rawAnswer } });
-  fireEvent.click(screen.getByRole("button", { name: "Check my work" }));
+  fireEvent.click(screen.getByRole("button", { name: "Check answers" }));
   await screen.findByText("Result · Partly correct");
   const check = () =>
     expect(

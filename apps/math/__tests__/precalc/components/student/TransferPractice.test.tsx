@@ -171,7 +171,7 @@ it.each([
     };
     fireEvent.change(screen.getByLabelText("Rise"), { target: { value: "2" } });
     fireEvent.click(screen.getByLabelText("Up"));
-    fireEvent.click(screen.getByRole("button", { name: "Check my work" }));
+    fireEvent.click(screen.getByRole("button", { name: "Check answers" }));
     await screen.findByText("Result · Correct");
     verify();
     expect(screen.getByRole("link", { name: "Try another question" })).toHaveAttribute(
@@ -195,7 +195,7 @@ it.each([
     );
     verify();
     expect(screen.getByRole("region", { name: "Earlier steps to check" })).toBeVisible();
-    expect(screen.getByRole("button", { name: "Check my work" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Check answers" })).toBeEnabled();
   },
 );
 
@@ -215,9 +215,11 @@ it("keeps the work after an error, submits the exact answers, and offers help af
   expect(screen.getByRole("img")).toBeTruthy();
   fireEvent.change(screen.getByLabelText("Rise"), { target: { value: "-2" } });
   fireEvent.click(screen.getByLabelText("Down"));
-  const submit = screen.getByRole("button", { name: "Check my work" });
+  const submit = screen.getByRole("button", { name: "Check answers" });
+  const help = "Select Check answers to save this skill check.";
+  expect(screen.getByText(help)).toBeVisible();
   fireEvent.click(submit);
-  expect(await screen.findByRole("alert")).toBeTruthy();
+  expect(await screen.findByRole("alert")).toHaveTextContent("Select Check answers again.");
   expect(screen.getByDisplayValue("-2")).toBeTruthy();
   fireEvent.click(submit);
   expect(await screen.findByText("Read from left to right.")).toBeTruthy();
@@ -230,7 +232,8 @@ it("keeps the work after an error, submits the exact answers, and offers help af
   expect(
     screen.getByRole("region", { name: "Earlier steps to check" }).querySelectorAll("details"),
   ).toHaveLength(1);
-  expect(screen.queryByRole("button", { name: "Check my work" })).toBeNull();
+  expect(screen.queryByRole("button", { name: "Check answers" })).toBeNull();
+  expect(screen.queryByText(help)).toBeNull();
   expect(screen.getByText(/Only you can see these step answers/)).toBeTruthy();
   expect(screen.queryByRole("navigation", { name: "Independent practice links" })).toBeNull();
   expect(post).toHaveBeenCalledTimes(2);
@@ -278,11 +281,13 @@ it.each([
     render(<TransferPractice task={task} />);
     fireEvent.change(screen.getByLabelText("Rise"), { target: { value: "6/2" } });
     fireEvent.click(screen.getByLabelText("Down"));
-    const submit = screen.getByRole("button", { name: "Check my work" });
+    const submit = screen.getByRole("button", { name: "Check answers" });
     await act(async () => {
       fireEvent.click(submit);
     });
-    expect(screen.getByRole("alert")).toHaveTextContent("Submit the same answers again.");
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Keep the same answers. Select Check answers again.",
+    );
     expect(screen.queryByRole("status")).toBeNull();
     expect(screen.getByLabelText("Rise")).toHaveValue("6/2");
     expect(screen.getByLabelText("Down")).toBeChecked();
@@ -301,7 +306,7 @@ it("pairs the confirmed mark, answer and explanation with each part, including a
   fireEvent.change(screen.getByLabelText("Rise"), { target: { value: "6/2" } });
   fireEvent.click(screen.getByLabelText("Down"));
   expect(screen.queryByText("Read from left to right.")).toBeNull();
-  fireEvent.click(screen.getByRole("button", { name: "Check my work" }));
+  fireEvent.click(screen.getByRole("button", { name: "Check answers" }));
   await screen.findByText("Result · Partly correct");
   function checkParts() {
     const review = within(screen.getByRole("region", { name: "Answers for attempt 1" }));
@@ -337,7 +342,7 @@ it("pairs the confirmed mark, answer and explanation with each part, including a
   expect(screen.getByText("Compare different rates.")).toBeVisible();
   expect(screen.getByLabelText("Rise")).toHaveValue("");
   expect(screen.getByRole("radio", { name: "Down" })).not.toBeChecked();
-  expect(screen.getByRole("button", { name: "Check my work" })).toBeEnabled();
+  expect(screen.getByRole("button", { name: "Check answers" })).toBeEnabled();
   expect(post).toHaveBeenCalledTimes(1);
 });
 
@@ -367,7 +372,7 @@ it("keeps malformed numeric responses available for correction without submittin
   render(<TransferPractice task={task} />);
   fireEvent.change(screen.getByLabelText("Rise"), { target: { value: "3/0" } });
   fireEvent.click(screen.getByLabelText("Down"));
-  fireEvent.click(screen.getByRole("button", { name: "Check my work" }));
+  fireEvent.click(screen.getByRole("button", { name: "Check answers" }));
   expect((await screen.findByRole("alert")).textContent).toMatch(/Rise.*fraction/);
   expect(post).not.toHaveBeenCalled();
 });
@@ -726,8 +731,8 @@ function finishCheck(retry: boolean, region?: HTMLElement) {
 }
 
 it.each([
-  ["Check my work", "request"],
-  ["Check my work", "response body"],
+  ["Check answers", "request"],
+  ["Check answers", "response body"],
   ["Share these steps", "request"],
   ["Share these steps", "response body"],
 ])("allows an exact manual retry of %s when the %s stalls", async (action, stage) => {
@@ -769,7 +774,7 @@ it.each([
   expect(screen.queryByRole("alert")).toBeNull();
 });
 
-it.each(["Check my work", "Share these steps"])(
+it.each(["Check answers", "Share these steps"])(
   "keeps answers and waits for a manual retry of %s after sign-in expires",
   async (action) => {
     const post = vi
@@ -856,7 +861,7 @@ it("allows retry after a network failure and stops after a changed attempt", asy
   render(<TransferPractice task={{ ...task, attempt: 2, last: previous }} />);
   finishCheck(false);
   fireEvent.click(screen.getByRole("button", shareButton));
-  expect(await screen.findByRole("alert")).toHaveTextContent(/Try again/);
+  expect(await screen.findByRole("alert")).toHaveTextContent("Select Share these steps again.");
   fireEvent.click(screen.getByRole("button", shareButton));
   expect(await screen.findByRole("alert")).toHaveTextContent(/Reload/);
   expect(post).toHaveBeenCalledTimes(2);
@@ -918,7 +923,7 @@ it.each(["share", "submit"])(
     fireEvent.change(rise, { target: { value: "1" } });
     fireEvent.click(screen.getByLabelText("Up"));
     const share = screen.getByRole("button", shareButton);
-    const submit = screen.getByRole("button", { name: "Check my work" });
+    const submit = screen.getByRole("button", { name: "Check answers" });
     const form = submit.closest("form")!;
     const shareFirst = first === "share";
     act(() => {
@@ -973,7 +978,7 @@ it("keeps an earlier check private after a correct result and returns to the ski
   render(<TransferPractice task={{ ...task, attempt: 2, last: previous }} />);
   fireEvent.change(screen.getByLabelText("Rise"), { target: { value: "2" } });
   fireEvent.click(screen.getByLabelText("Up"));
-  fireEvent.click(screen.getByRole("button", { name: "Check my work" }));
+  fireEvent.click(screen.getByRole("button", { name: "Check answers" }));
   expect(await screen.findByText("Result · Correct")).toBeVisible();
   const panel = screen.getByRole("region", progressRegion);
   expect(panel).toHaveTextContent("Missed on attempt 1");
@@ -1016,7 +1021,7 @@ it.each([0, 2, 3])(
       expect(panel).not.toHaveTextContent("Practice goal met");
       expect(panel.querySelector("summary")).toHaveTextContent(check.title);
     }
-    expect(screen.getByRole("button", { name: "Check my work" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Check answers" })).toBeEnabled();
   },
 );
 

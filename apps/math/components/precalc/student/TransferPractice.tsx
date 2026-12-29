@@ -28,10 +28,10 @@ import {
 
 const TRANSFER_REQUEST_TIMEOUT_MS = 30_000;
 
-function SignInAgain({ action }: { action: "Check my work" | "Share these steps" }) {
+function SignInAgain({ action }: { action: "Check answers" | "Share these steps" }) {
   return (
     <>
-      {action === "Check my work" ? "Your answers were not saved." : "Your steps were not shared."}{" "}
+      {action === "Check answers" ? "Your answers were not saved." : "Your steps were not shared."}{" "}
       Keep this page open.{" "}
       <a className="font-semibold underline" href="/auth/login" target="_blank" rel="noreferrer">
         Sign in again
@@ -115,7 +115,9 @@ function ShareSteps({
           <SignInAgain action="Share these steps" />
         </p>
       )}
-      {state === "error" && <p role="alert">The server did not confirm sharing. Try again.</p>}
+      {state === "error" && (
+        <p role="alert">The server did not confirm sharing. Select Share these steps again.</p>
+      )}
     </div>
   );
 }
@@ -319,7 +321,7 @@ export function TransferPractice({
         body: JSON.stringify({ row: task.row, attempt: task.attempt, answers }),
       });
       if (res.status === 401) {
-        setError(<SignInAgain action="Check my work" />);
+        setError(<SignInAgain action="Check answers" />);
       } else if (res.status === 409) {
         setError(
           "This question has changed or is no longer available. Reload the page to check your last result.",
@@ -333,7 +335,9 @@ export function TransferPractice({
         setResult(saved);
       }
     } catch {
-      setError("The server did not confirm your result. Submit the same answers again.");
+      setError(
+        "The server did not confirm your result. Keep the same answers. Select Check answers again.",
+      );
     } finally {
       finish();
     }
@@ -660,8 +664,9 @@ export function TransferPractice({
                   </label>
                 ),
               )}
+              <p>Select Check answers to save this skill check.</p>
               <button className="btn-primary" type="submit" disabled={!!pending}>
-                {pending === "submit" ? "Checking…" : "Check my work"}
+                {pending === "submit" ? "Checking…" : "Check answers"}
               </button>
             </fieldset>
             {error && <p role="alert">{error}</p>}

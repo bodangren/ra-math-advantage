@@ -260,7 +260,7 @@ For negative powers, use the earlier check for [IM3](../../../outputs/hs-curricu
 - In IM1, select **Check answer** again. The assigned checkpoint keeps the answer for the retry.
 - In IM2, use the button named in the message. You can retry the checkpoint, practice answer or phase completion.
 - In IM3, follow the [graph recovery steps](#recover-a-saved-im3-graph-on-26-december).
-- In AP Precalculus, select **Check my work** again to confirm the score. Use **Share these steps** to retry sharing. These actions save different records.
+- In AP Precalculus, select **Check answers** again to confirm the result. Use **Share these steps** to retry sharing. These actions save different records.
 
 **IM3 probability.** In the [teacher report](../../../outputs/hs-curriculum-review.html), compare only earlier work from the same student. Check the date of the retry separately. If the student has no earlier work, ask a fresh question.
 
@@ -1529,7 +1529,7 @@ For example, suppose the earlier review has one developing standard and one gap.
 
 For example, let x = 6t − 12 and y = 16t(4 − t). The ball crosses the vertical axis at 2 seconds. The height is 64 feet. The ball lands at 4 seconds. Its horizontal position at landing is 12 feet. A correct height with an incorrect crossing time earns the height point. It does not advance the count for that step.
 
-If AP practice cannot confirm a score, submit the same answers again. Check the saved result before starting a new question. A retry of the same submission gives no extra practice credit.
+If AP practice cannot confirm a result, keep the same answers. Select **Check answers** again. Check the saved result before you start a new question. A retry gives no additional mastery evidence.
 
 ### Check the first incorrect operation on 27 December
 
@@ -2148,7 +2148,7 @@ For logarithms, check the population target and the isolated logarithm in IM3 Le
 
 ### Resume AP practice after sign-in on 27 December
 
-Keep the practice tab open. Select **Sign in again**. Use the original account in the new tab. Return to the practice tab. Select **Check my work** to submit your answers. Select **Share these steps** only if you want your teacher to see the optional work.
+Keep the practice tab open. Select **Sign in again**. Use the original account in the new tab. Return to the practice tab. Select **Check answers**. Select **Share these steps** only if you want your teacher to see the optional work.
 
 Signing in sends no answers. Reloading can discard unsaved work. If a question changed while the page was open, reload and check the saved result before you repeat the practice.
 
@@ -4351,7 +4351,7 @@ The isolated suite passed 7,605 AP tests. One inventory check skipped the missin
 **Student procedure**
 
 1. Open an Advanced Placement (AP) Precalculus lesson in Topics 1.1 through 1.6. Under **Independent skill checks**, select the skill. The question opens in a new tab. Try it without help.
-2. Answer every part. Enter an exact number or fraction for a quantity. Omit units. Select **Check my work**. The result identifies each missed step.
+2. Answer every part. Enter an exact number or fraction for a quantity. Omit units. Select **Check answers**. The result identifies each missed step.
 3. After a miss, open [Earlier steps to check](#ap-checks-after-an-error-on-22-december). Select **Return to the skill check**. Then select **Try another question**. The first result stays in the gradebook.
 
 **Teacher procedure**
