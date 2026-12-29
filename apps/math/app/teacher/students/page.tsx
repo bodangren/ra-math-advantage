@@ -70,6 +70,7 @@ interface StudentDetailUnit {
 interface StudentDetail {
   practice?: SavedAttempt[];
   objectives?: ObjectiveRow[] | null;
+  lessonStandards?: Record<string, string[]>;
   usedUp?: StudentPractice["usedUp"];
   prerequisites?: {
     pair: string;
@@ -483,7 +484,28 @@ function StudentDetailView({
       {detail.objectives && (
         <section aria-label="Objectives" className="card-workbook p-5 space-y-2">
           <h2 className="text-lg font-semibold">Objectives</h2>
-          <ObjectiveStates rows={detail.objectives} />
+          {detail.lessonStandards && (
+            <>
+              <p>
+                Open Skills to see the Common Core standards for each lesson. Review each standard
+                separately before you record mastery.
+              </p>
+              <Link
+                className="inline-flex min-h-11 items-center font-medium underline"
+                href={rosterHref(
+                  coursePath(
+                    "teacher",
+                    courseKey,
+                    `students/${encodeURIComponent(student.id)}/competency`,
+                  ),
+                  filter,
+                )}
+              >
+                Review standards for this student
+              </Link>
+            </>
+          )}
+          <ObjectiveStates rows={detail.objectives} lessonStandards={detail.lessonStandards} />
         </section>
       )}
       <PaperResults

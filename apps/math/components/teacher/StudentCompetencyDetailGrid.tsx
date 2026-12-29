@@ -1,6 +1,7 @@
 "use client";
 import { outcomeText } from "@/lib/practice/outcome";
 import { coursePath } from "@/lib/courses/paths";
+import { strand, strands } from "@/lib/courses/ccss";
 
 import { formatSchoolDate, formatSchoolTime } from "@math-platform/app-shell/components";
 import { useState } from "react";
@@ -151,20 +152,6 @@ export function StudentCompetencyDetailGrid({
       />
     </div>
   );
-}
-
-const strands: Record<string, string> = {
-  F: "Functions",
-  A: "Algebra",
-  N: "Number and Quantity",
-  S: "Statistics and Probability",
-  G: "Geometry",
-  other: "Prior grades",
-};
-
-function strand(code: string) {
-  const prefix = code.split("-")[0];
-  return Object.hasOwn(strands, prefix) ? strands[prefix] : strands.other;
 }
 
 function IndependentWork({

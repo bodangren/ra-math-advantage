@@ -37,6 +37,43 @@ async function views(w: World, courseKey: Course, name: Student) {
 
 type Objective = { lessons: string[]; state: string; results: number };
 
+it(
+  "shows the standards for the assigned lesson in each course without awarding standard mastery",
+  { timeout: 60000 },
+  async () => {
+    at(0);
+    const w = await world();
+    await w.run("seed:seedAll");
+    for (const [courseKey, number, codes] of [
+      ["im1", "4.6", ["HSF-IF.C.7", "HSA-CED.A.2"]],
+      ["im2", "8.6", ["HSF-IF.C.7b", "HSF-IF.A.2"]],
+      ["im3", "6.3", ["HSF-LE.A.4", "HSF-BF.B.5"]],
+      ["precalc", "3.14", ["HSF-IF.B.5", "HSF-IF.A.2"]],
+    ] as const) {
+      const [unit, order] = number.split(".").map(Number);
+      const lesson = w.rows.lessons.find(
+        (l) => l.courseKey === courseKey && l.unitNumber === unit && l.orderIndex === order,
+      )!;
+      const scope = { userId: w.teacher, classId: w.classes[courseKey], courseKey };
+      await w.run("teacher/lessonAssignment:assignLessonToClass", {
+        ...scope,
+        lessonId: lesson._id,
+      });
+      const detail = await w.run("teacher:getTeacherStudentDetail", {
+        ...scope,
+        studentId: w.students.Ana,
+        now: Date.now(),
+      });
+      expect(detail.lessonStandards?.[number], courseKey).toEqual(
+        expect.arrayContaining([...codes]),
+      );
+      expect(detail.objectives.some((o: Objective) => o.lessons.includes(number))).toBe(true);
+      expect(detail.objectives.every((o: Objective) => o.state === "not measured")).toBe(true);
+      expect(w.rows.student_competency ?? []).toHaveLength(0);
+    }
+  },
+);
+
 it("shows the missing midpoint skill to the student, teacher and parent in IM2 Lesson 4.3", async () => {
   at(0);
   const w = await world();
