@@ -243,7 +243,7 @@ export function CourseCheckpoint({
               required
               autoComplete="off"
               maxLength={128}
-              aria-describedby="checkpoint-prompt"
+              aria-describedby="checkpoint-prompt checkpoint-format"
               className="mt-2 block min-h-11 w-full rounded-md border border-input bg-background px-3"
               value={answer}
               onChange={(event) => setAnswer(event.target.value)}
@@ -251,6 +251,9 @@ export function CourseCheckpoint({
               readOnly={busy}
             />
           </label>
+          <p id="checkpoint-format" className="text-sm text-muted-foreground">
+            Enter the value without units. Use / for fractions.
+          </p>
           <button className={button} disabled={!ready || !answer.trim()} aria-disabled={busy}>
             {busy ? "Saving…" : "Check answer"}
           </button>
