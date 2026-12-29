@@ -9,6 +9,7 @@ export type Chart = {
     | "space"
     | "polygon"
     | "steps"
+    | "rays"
     | "pieces"
     | "polar";
   points: [number, number][];

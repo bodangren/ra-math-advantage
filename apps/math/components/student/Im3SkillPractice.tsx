@@ -29,6 +29,16 @@ export function Diagram({
 }) {
   const { points, kind, description } = chart;
   if (kind === "polar") return <PolarPlot chart={chart} answers={answers} />;
+  if (kind === "rays") {
+    // The form asks for the right rule first. Plot each ray only when both coefficients exist.
+    const heights = points.map(([x], i) => {
+      const j = i % 2 === 0 ? 2 : 0;
+      const a = numericAnswer(answers[j] ?? "");
+      const b = numericAnswer(answers[j + 1] ?? "");
+      return a === undefined || b === undefined ? "" : String(a * x + b);
+    });
+    return <Diagram chart={{ ...chart, kind: "pieces" }} answers={[...heights, "Right"]} />;
+  }
   if (kind === "steps" && chart.pieces) {
     const { middle, end } = chart.pieces;
     return (
