@@ -11,6 +11,12 @@ const rotate =
     cases[seed % cases.length](Math.floor((seed % FORMS) / cases.length));
 /** Puts a list in a mixed order. The step must have no common factor with the length. */
 const mixed = <T>(list: T[], step: number) => list.map((_, i) => list[(i * step) % list.length]);
+/** The same mixed order for a list of any length. */
+const shuffled = <T>(list: T[]) => {
+  let step = Math.floor(list.length * 0.618);
+  while (gcd(step, list.length) !== 1) step += 1;
+  return mixed(list, step);
+};
 const pairs = <A, B>(as: readonly A[], bs: readonly B[]) =>
   as.flatMap((a) => bs.map((b): [A, B] => [a, b]));
 const num = (x: number) => String(x).replace("-", "−");
@@ -65,130 +71,107 @@ const arrange = (a: number, b: number, c: number, style: number) =>
 
 // ---------- 709: quadratic equations by factoring ----------
 
-const monicRoots = [
-  [-3, 9],
-  [4, 7],
-  [-8, 2],
-  [-6, -5],
-  [-4, 11],
-  [3, 8],
-  [-12, 3],
-  [-9, -2],
-  [-7, 6],
-  [2, 13],
-  [-10, 4],
-  [-11, -3],
-  [-5, 12],
-  [5, 9],
-  [-15, 2],
-];
-/** [p, r, m, s] for (px − r)(mx − s) = 0. */
-const wideFactors = [
-  [2, 1, 1, -3],
-  [3, 2, 1, 4],
-  [2, -3, 3, 1],
-  [5, -2, 1, 3],
-  [2, 7, 2, -1],
-  [3, -4, 1, -2],
-  [4, 3, 1, -1],
-  [2, 5, 3, 2],
-  [5, 4, 1, -2],
-  [3, -1, 2, 3],
-  [7, 2, 1, 1],
-  [2, -5, 1, 4],
-  [4, -1, 2, 5],
-  [3, 5, 1, -3],
-  [5, 3, 2, -1],
-];
-/** [k, p, r] for kx(px − r) = 0. */
-const commonFactors = [
-  [3, 2, 5],
-  [1, 1, 9],
-  [4, 3, -2],
-  [2, 5, 7],
-  [5, 1, -6],
-  [6, 2, 3],
-  [2, 7, -4],
-  [7, 1, 3],
-  [3, 4, -5],
-  [8, 3, 1],
-  [5, 2, 9],
-  [1, 4, -7],
-  [9, 1, 4],
-  [4, 5, 3],
-  [2, 3, -8],
-];
-
-const byFactoring = rotate(
-  (i) => {
-    const [r, s] = at(monicRoots, i);
-    const f = (a: number, b: number) => factor(1, a) + factor(1, b);
-    return q(
-      `Solve ${arrange(1, -r - s, r * s, i)} by factoring. First write the equation with 0 on one side. Choose the factored form. Then give the two solutions.`,
-      [
-        oneOf("Factored form of the side that is not 0", f(r, s), f(-r, -s), f(r, -s), f(-r, s)),
-        ["Smaller solution", r],
-        ["Larger solution", s],
-      ],
-      "Find two numbers. Their product is the constant term. Their sum is the coefficient of x.",
-    );
-  },
-  (i) => {
-    const [p, r, m, s] = at(wideFactors, i);
-    const f = (a: number, b: number) => factor(p, a) + factor(m, b);
-    const [x, y] = [r / p, s / m].sort((a, b) => a - b);
-    return q(
-      `Solve ${arrange(p * m, -p * s - m * r, r * s, i + 1)} by factoring. First write the equation with 0 on one side. Choose the factored form. Then give the two exact solutions. ${FRACTION_NOTE}`,
-      [
-        oneOf("Factored form of the side that is not 0", f(r, s), f(-r, -s), f(r, -s), f(-r, s)),
-        ["Smaller solution", x],
-        ["Larger solution", y],
-      ],
-      "Find two numbers. Their product is a · c and their sum is b. Use them to split the x term. Then factor by grouping.",
-    );
-  },
-  (i) => {
-    const [k, p, r] = at(commonFactors, i);
-    const [a, b] = [k * p, -k * r];
-    return q(
-      `Solve ${arrange(a, b, 0, i % 2 ? 0 : 1)} by factoring. Take out the greatest common factor Kx, with K > 0. Then give the two exact solutions. ${FRACTION_NOTE}`,
-      [
-        ["K", k * gcd(p, r)],
-        ["Smaller solution", Math.min(0, r / p)],
-        ["Larger solution", Math.max(0, r / p)],
-      ],
-      "Do not divide the two sides by x. Put all the terms on one side. Then take out each factor that the terms share.",
-    );
-  },
-  (i) => {
-    const p = [2, 3, 1, 5, 4, 1, 3, 7, 2, 1, 5, 6, 1, 4, 3][i];
-    const r = [5, 4, -6, 2, 3, 8, -7, 5, -9, 11, 3, -5, 12, -7, 10][i];
-    const square = i % 2 === 1;
-    const size = Math.abs(r);
-    const text = square
-      ? arrange(p * p, -2 * p * r, r * r, i % 4 === 1 ? 3 : 2)
-      : i % 4 === 0
-        ? `${quadratic(p * p, 0, 0)} = ${r * r}`
-        : `${sum([r * r, ""], [-p * p, "x²"])} = 0`;
-    const f = (a: number, b: number) =>
-      a === b ? `${factor(p, a)}²` : factor(p, size) + factor(p, -size);
-    return q(
-      `Solve ${text} by factoring. Look for a special pattern. Choose the factored equation. Give the exact solutions. If there is only one solution, enter it in both fields. ${FRACTION_NOTE}`,
-      [
-        oneOf(
-          "Equivalent factored equation",
-          `${square ? f(r, r) : f(size, -size)} = 0`,
-          `${f(size, size)} = 0`,
-          `${f(-size, -size)} = 0`,
-          `${f(size, -size)} = 0`,
-        ),
-        ["Smaller solution", square ? r / p : -size / p],
-        ["Larger solution", square ? r / p : size / p],
-      ],
-      "Check if the first and last terms are perfect squares. Then look for a middle term.",
-    );
-  },
+/** The two solutions of a quadratic equation with leading coefficient 1. */
+const monicRoots = shuffled(
+  pairs([-12, -9, -7, -5, -4, -3, 2, 3, 4], [3, 5, 7, 8, 11, 13, 14, 15])
+    .map(([r, d]) => [r, r + d])
+    .filter(([r, s]) => s !== 0 && r + s !== 0 && Math.abs(r * s) <= 90),
 );
+const byFactoring = (i: number) => {
+  const [r, s] = at(monicRoots, i);
+  const f = (a: number, b: number) => factor(1, a) + factor(1, b);
+  return q(
+    `Solve ${arrange(1, -r - s, r * s, i)} by factoring. First write the equation with 0 on one side. Choose the factored form. Then give the two solutions.`,
+    [
+      oneOf("Factored form of the side that is not 0", f(r, s), f(-r, -s), f(r, -s), f(-r, s)),
+      ["Smaller solution", r],
+      ["Larger solution", s],
+    ],
+    "Find two numbers. Their product is the constant term. Their sum is the coefficient of x.",
+  );
+};
+
+/** [p, r, m, s] for (px − r)(mx − s) = 0. */
+const wideFactors = shuffled(
+  pairs(
+    [
+      [2, 1],
+      [3, 1],
+      [5, 1],
+      [3, 2],
+      [4, 1],
+      [2, 3],
+      [7, 1],
+    ],
+    pairs([1, -2, 3, -4, 5, -7], [-3, 4, 1, -2, 2, -5]),
+  )
+    .map(([[p, m], [r, s]]) => [p, r, m, s])
+    .filter(
+      ([p, r, m, s]) =>
+        gcd(p, r) * gcd(m, s) === 1 &&
+        p * s + m * r !== 0 &&
+        p * s !== m * r &&
+        Math.abs(p * m * r * s) <= 90,
+    ),
+);
+const byGroupingFirst = (i: number) => {
+  const [p, r, m, s] = at(wideFactors, i);
+  const f = (a: number, b: number) => factor(p, a) + factor(m, b);
+  const [x, y] = [r / p, s / m].sort((a, b) => a - b);
+  return q(
+    `Solve ${arrange(p * m, -p * s - m * r, r * s, i + 1)} by factoring. First write the equation with 0 on one side. Choose the factored form. Then give the two exact solutions. ${FRACTION_NOTE}`,
+    [
+      oneOf("Factored form of the side that is not 0", f(r, s), f(-r, -s), f(r, -s), f(-r, s)),
+      ["Smaller solution", x],
+      ["Larger solution", y],
+    ],
+    "Find two numbers. Their product is a · c and their sum is b. Use them to split the x term. Then factor by grouping.",
+  );
+};
+
+/** [k, p, r] for kx(px − r) = 0. */
+const commonFactors = shuffled(
+  pairs([2, 3, 4, 5, 6, 7, 9], pairs([2, 3, 4, 5, 7], [-7, -5, -3, 3, 5, 8, 9]))
+    .map(([k, [p, r]]) => [k, p, r])
+    .filter(([, p, r]) => gcd(p, r) === 1),
+);
+const byCommonFactor = (i: number) => {
+  const [k, p, r] = at(commonFactors, i);
+  return q(
+    `Solve ${arrange(k * p, -k * r, 0, i % 2)} by factoring. Take out the greatest common factor Kx, with K > 0. Then give the two exact solutions. ${FRACTION_NOTE}`,
+    [
+      ["K", k],
+      ["Smaller solution", Math.min(0, r / p)],
+      ["Larger solution", Math.max(0, r / p)],
+    ],
+    "Do not divide the two sides by x. Put all the terms on one side. Then take out each factor that the terms share.",
+  );
+};
+
+/** [p, r] for (px)² = r² and for (px ± r)² = 0. */
+const squareParts = shuffled(
+  pairs([1, 2, 3, 4, 5, 7], [2, 3, 5, 6, 7, 8, 9, 11]).filter(([p, r]) => gcd(p, r) === 1),
+);
+const byPattern = (i: number) => {
+  const [p, r] = at(squareParts, i);
+  const [m, size] = at(squareParts, i + 9 + Math.floor(i / squareParts.length));
+  const s = i % 2 ? -size : size;
+  const first =
+    i % 3 === 0
+      ? `${quadratic(p * p, 0, 0)} = ${r * r}`
+      : i % 3 === 1
+        ? `${sum([r * r, ""], [-p * p, "x²"])} = 0`
+        : `${r * r} = ${quadratic(p * p, 0, 0)}`;
+  return q(
+    `Solve each equation by factoring. Look for a special pattern. Equation A: ${first}. Equation B: ${arrange(m * m, -2 * m * s, s * s, i % 4)}. ${FRACTION_NOTE}`,
+    [
+      ["Equation A: smaller solution", -r / p],
+      ["Equation A: larger solution", r / p],
+      ["Equation B: the only solution", s / m],
+    ],
+    "Write each equation with 0 on one side. Equation A has a difference of two squares. Equation B has a perfect square trinomial.",
+  );
+};
 
 // ---------- 710: Square Root Property ----------
 
@@ -235,7 +218,9 @@ const scaled = (a: number, h: number, d: number) =>
 
 const bySquareRoots = rotate(
   (i) => {
-    const [a, h, d, top, bottom] = at(rationalSquares, i);
+    const [a, h0, d, top, bottom] = at(rationalSquares, i);
+    // The second round has a different number in the parentheses.
+    const h = i < 15 ? h0 : h0 > 0 ? h0 - 9 : h0 + 8;
     const n = (top * top) / (bottom * bottom);
     return q(
       `Solve ${scaled(a, h, d)} = ${num(a * n + d)} with the Square Root Property. First find the value of ${squared(h)}. Then give the two exact solutions. ${FRACTION_NOTE}`,
@@ -248,65 +233,73 @@ const bySquareRoots = rotate(
     );
   },
   (i) => {
-    const [h, B, C] = at(surds, i);
-    const n = B * B * C;
-    return q(
-      `Solve ${quadratic(1, -2 * h, h * h)} = ${n} with the Square Root Property. Write the left side as (x + p)². Write the solutions as x = A ± B√C. Use B > 0 and the smallest possible whole number C.`,
-      [
-        ["p", -h],
-        ["A", h],
-        ["B", B],
-        ["C", C],
-      ],
-      "The left side is a perfect square trinomial. Factor it. Then take the two square roots of the right side and simplify.",
-    );
-  },
-  (i) => {
-    const [h0, B, C] = at(surds, i + 5);
-    const a = [3, 2, -1, 5, -2, 4, 6][i % 7];
-    const d = [7, -5, 90, 4, 200, -9, 1][i % 7];
-    const h = i % 5 === 2 ? 0 : -h0;
-    const n = B * B * C;
-    return q(
-      `Solve ${scaled(a, h, d)} = ${num(a * n + d)} with the Square Root Property. First find the value of ${squared(h)}. Then write the solutions as x = A ± B√C. Use B > 0 and the smallest possible whole number C.${h ? "" : " If no number comes before the ± sign, enter 0 for A."}`,
-      [
-        [`Value of ${squared(h)}`, n],
-        ["A", h],
-        ["B", B],
-        ["C", C],
-      ],
-      "Undo the addition or subtraction first. Then undo the multiplication. Take the two square roots last.",
-    );
-  },
-  (i) => {
     // The two squares are equal to n and m. The sign gives the number of real solutions.
-    const h = [3, -5, 8, -1, 6, -4, 7, -9, 2, -10, 5, -2, 9, -6, 1][i];
-    const a = [2, 3, -2, 4, 5, -3][i % 6];
-    const signs = [
-      [-1, 0],
-      [0, 1],
-      [1, -1],
-      [1, 0],
-      [-1, 1],
-      [0, -1],
-    ][i % 6];
+    const h = at([3, -5, 8, -1, 6, -4, 7, -9, 2, -10, 5, -2, 9, -6, 1], i);
+    const [a, b] = [at([2, 3, -2, 4, 5, -3], i), at([5, -4, 3, 2, 7], i)];
+    const signs = at(
+      [
+        [-1, 0],
+        [0, 1],
+        [1, -1],
+        [1, 0],
+        [-1, 1],
+        [0, -1],
+      ],
+      i,
+    );
     const k = 2 + (i % 5);
-    const d = 3 + ((i * 7) % 11);
+    const [d, e] = [3 + ((i * 7) % 11), 4 + ((i * 5) % 9)];
     const n = signs[0] * k * k;
-    const m = signs[1] * (k + 3);
+    const m = signs[1] * (k + 1) ** 2;
     const n3 = k + 4;
     return q(
-      `How many different real solutions does each equation have? Equation A: ${scaled(a, h, d)} = ${num(a * n + d)}. Equation B: ${quadratic(1, 2 * h, h * h)} = ${num(m)}. Then use the Square Root Property to solve ${squared(-h)} = ${n3 * n3}.`,
+      `How many different real solutions does each equation have? Equation A: ${scaled(a, h, d)} = ${num(a * n + d)}. Equation B: ${scaled(b, -h, e)} = ${num(b * m + e)}. Then use the Square Root Property to solve ${squared(-h)} = ${n3 * n3}.`,
       [
         pick("Real solutions of equation A", COUNTS[1 + signs[0]], COUNTS),
         pick("Real solutions of equation B", COUNTS[1 + signs[1]], COUNTS),
         [`Smaller solution of ${squared(-h)} = ${n3 * n3}`, -h - n3],
         [`Larger solution of ${squared(-h)} = ${n3 * n3}`, -h + n3],
       ],
-      "Write each equation as a square that is equal to a number. Then look at the sign of the number.",
+      "Get the squared expression alone on one side. Then look at the sign of the number on the other side.",
     );
   },
 );
+
+/** Square roots that you must simplify. */
+const byRadicals = (i: number) => {
+  const [h0, B, C] = at(surds, i + 5);
+  const j = i % 7;
+  const a = [3, 2, -1, 5, -2, 4, 6][j];
+  const d = [7, -5, 90, 4, 200, -9, 1][j];
+  const h = i % 5 === 2 ? 0 : -h0;
+  const n = B * B * C;
+  return q(
+    `Solve ${scaled(a, h, d)} = ${num(a * n + d)} with the Square Root Property. First find the value of ${squared(h)}. Then write the solutions as x = A ± B√C. Use B > 0 and the smallest possible whole number C.${h ? "" : " If no number comes before the ± sign, enter 0 for A."}`,
+    [
+      [`Value of ${squared(h)}`, n],
+      ["A", h],
+      ["B", B],
+      ["C", C],
+    ],
+    "Undo the addition or subtraction first. Then undo the multiplication. Take the two square roots and simplify them last.",
+  );
+};
+/** The left side is a perfect square trinomial. */
+const byPerfectSquare = (i: number) => {
+  const [p, r] = at(squareParts, i + 3);
+  const h = i % 2 ? -r : r;
+  const n = at([4, 7, 1, 5, 10, 3, 6, 9, 11], i);
+  return q(
+    `Solve ${quadratic(p * p, -2 * p * h, h * h)} = ${n * n} with the Square Root Property. First write the left side as (ax + b)² with a > 0. Then give the two exact solutions. ${FRACTION_NOTE}`,
+    [
+      ["a", p],
+      ["b", -h],
+      ["Smaller solution", (h - n) / p],
+      ["Larger solution", (h + n) / p],
+    ],
+    "The left side is a perfect square trinomial. Factor it. Then take the two square roots of the right side and solve two linear equations.",
+  );
+};
 
 // ---------- 714: the value c that completes the square ----------
 
@@ -414,23 +407,22 @@ const plainEquations = [
   [4, -9, 3],
   [5, 7, -3],
 ];
-const simplifiedEquations = [
-  [5, -8, -6],
-  [2, -4, -3],
-  [1, -8, -4],
-  [3, 2, -7],
-  [4, 12, 7],
-  [7, 6, -2],
-  [1, 6, -9],
-  [3, -9, 3],
-  [2, 8, -19],
-  [5, -10, -4],
-  [1, -10, 13],
-  [6, 4, -3],
-  [9, -12, 2],
-  [2, 6, -9],
-  [3, 12, -8],
-];
+/** The radical of each equation has a square factor. */
+const simplifiedEquations = shuffled(
+  pairs([1, 2, 3, 5], pairs([2, -4, 6, -8, 10, -6, 4, -10, 8], [-7, -5, -3, -1, 1, 2, 3]))
+    .map(([a, [b, c]]) => [a, b, c])
+    .filter((e) => {
+      const D = discriminant(e);
+      return D > 0 && gcd(gcd(e[0], e[1]), e[2]) === 1 && root(D)[0] > 1 && root(D)[1] > 1;
+    }),
+);
+/** The second round has the opposite x term, so the solutions are the opposite numbers. */
+const secondRound = (list: number[][], i: number) => {
+  const [a, b, c] = at(list, i);
+  return [a, i < list.length ? b : -b, c];
+};
+/** Each equation needs a step to get 0 on the right side. */
+const unordered = ([a, b, c]: number[], i: number) => arrange(a, b, c, [0, 1, 3][i % 3]);
 /** Equations with no real solution. */
 const noReal = [
   [2, 3, 5],
@@ -462,11 +454,11 @@ const someReal = [
 
 const byFormula = rotate(
   (i) => {
-    const e = rationalEquations[i];
-    const [a, b, c] = e;
+    const e = secondRound(rationalEquations, i);
+    const [a, b] = e;
     const s = Math.sqrt(discriminant(e));
     return q(
-      `Use the Quadratic Formula to solve ${arrange(a, b, c, i)}. Write the equation with 0 on the right side and a positive coefficient of x². Give exact values. ${FRACTION_NOTE}`,
+      `Use the Quadratic Formula to solve ${unordered(e, i)}. Write the equation with 0 on the right side and a positive coefficient of x². Give exact values. ${FRACTION_NOTE}`,
       [
         ["Value of b² − 4ac", s * s],
         ["Smaller solution", (-b - s) / (2 * a)],
@@ -476,10 +468,10 @@ const byFormula = rotate(
     );
   },
   (i) => {
-    const e = plainEquations[i];
-    const [a, b, c] = e;
+    const e = secondRound(plainEquations, i);
+    const [a, b] = e;
     return q(
-      `Use the Quadratic Formula to solve ${arrange(a, b, c, i + 1)}. Write the solutions as x = (P ± √Q)/R. Use whole numbers or their opposites. Make R positive and as small as possible.`,
+      `Use the Quadratic Formula to solve ${unordered(e, i + 1)}. Write the solutions as x = (P ± √Q)/R. Use whole numbers or their opposites. Make R positive and as small as possible.`,
       [
         ["P", -b],
         ["Q", discriminant(e)],
@@ -489,33 +481,15 @@ const byFormula = rotate(
     );
   },
   (i) => {
-    const e = simplifiedEquations[i];
-    const [a, b, c] = e;
-    const D = discriminant(e);
-    const [out, inside] = root(D);
-    const g = gcd(gcd(b, out), 2 * a);
-    return q(
-      `Use the Quadratic Formula to solve ${arrange(a, b, c, i)}. Write the solutions as x = (P ± S√Q)/R. Make S and R positive. Make Q and R as small as possible.`,
-      [
-        ["Value of b² − 4ac", D],
-        ["P", -b / g],
-        ["S", out / g],
-        ["Q", inside],
-        ["R", (2 * a) / g],
-      ],
-      "Simplify the radical first. Then divide each term of the numerator and the denominator by their common factor.",
-    );
-  },
-  (i) => {
     const bad = at(noReal, i);
-    const good = someReal[i];
+    const good = secondRound(someReal, i);
     const first = i % 4 < 2;
     const [A, B] = first ? [good, bad] : [bad, good];
     const D = discriminant(good);
     const s = Math.sqrt(D);
     const [a, b] = good;
     return q(
-      `Equation A is ${quadratic(A[0], A[1], A[2])} = 0. Equation B is ${quadratic(B[0], B[1], B[2])} = 0. Only one of them has real solutions. Find b² − 4ac for each equation. Then use the Quadratic Formula to solve the equation that has real solutions. ${FRACTION_NOTE}`,
+      `Equation A is ${unordered(A, i)}. Equation B is ${unordered(B, i + 1)}. Only one of them has real solutions. Find b² − 4ac for each equation. Then use the Quadratic Formula to solve the equation that has real solutions. ${FRACTION_NOTE}`,
       [
         ["b² − 4ac for equation A", discriminant(A)],
         ["b² − 4ac for equation B", discriminant(B)],
@@ -530,10 +504,29 @@ const byFormula = rotate(
           (-b + s) / (2 * a),
         ],
       ],
-      "The formula contains the square root of b² − 4ac. Find out when this square root is a real number.",
+      "Write each equation as ax² + bx + c = 0. The formula contains the square root of b² − 4ac. Find out when this square root is a real number.",
     );
   },
 );
+
+const simplifyFormula = (i: number) => {
+  const e = at(simplifiedEquations, i);
+  const [a, b] = e;
+  const D = discriminant(e);
+  const [out, inside] = root(D);
+  const g = gcd(gcd(b, out), 2 * a);
+  return q(
+    `Use the Quadratic Formula to solve ${unordered(e, i)}. Write the solutions as x = (P ± S√Q)/R. Make S and R positive. Make Q and R as small as possible.`,
+    [
+      ["Value of b² − 4ac", D],
+      ["P", -b / g],
+      ["S", out / g],
+      ["Q", inside],
+      ["R", (2 * a) / g],
+    ],
+    "Simplify the radical first. Then divide each term of the numerator and the denominator by their common factor.",
+  );
+};
 
 // ---------- 725: composition ----------
 
@@ -546,6 +539,7 @@ const outerQuadratics = [
   [-1, 4, 0],
   [2, 1, -6],
   [1, 6, -3],
+  [2, -5, 3],
 ];
 const innerLines = [
   [1, 3],
@@ -569,148 +563,31 @@ const line = ([m, b]: number[]) => sum([m, "x"], [b, ""]);
 const valueAt = (cs: number[], x: number) => cs.reduce((total, c) => total * x + c, 0);
 const named = (outside: string, inside: string, x: string, i: number) =>
   i % 2 ? `(${outside} ∘ ${inside})(${x})` : `${outside}(${inside}(${x}))`;
-/** Functions as short tables. Each output list goes with inputs of the other function. */
-const TABLES = [
-  {
-    f: [
-      [1, 12],
-      [10, 11],
-      [0, 13],
-      [9, 7],
-    ],
-    g: [
-      [4, 1],
-      [5, 0],
-      [13, 9],
-      [12, 10],
-    ],
-  },
-  {
-    f: [
-      [-1, 4],
-      [2, 0],
-      [3, -2],
-      [5, 1],
-    ],
-    g: [
-      [0, 3],
-      [1, 5],
-      [4, -1],
-      [6, 7],
-    ],
-  },
-  {
-    f: [
-      [-3, 6],
-      [0, 2],
-      [1, -4],
-      [7, 0],
-    ],
-    g: [
-      [-4, 1],
-      [2, 7],
-      [5, -2],
-      [6, 0],
-    ],
-  },
-  {
-    f: [
-      [2, 5],
-      [4, 8],
-      [6, 3],
-      [8, 1],
-    ],
-    g: [
-      [1, 6],
-      [3, 4],
-      [5, 9],
-      [7, 2],
-    ],
-  },
-  {
-    f: [
-      [-2, 1],
-      [0, -5],
-      [3, 4],
-      [6, -2],
-    ],
-    g: [
-      [1, 3],
-      [2, 6],
-      [4, 0],
-      [8, 5],
-    ],
-  },
-];
 
 const composition = rotate(
-  (i) => {
-    const f = at(outerQuadratics, i);
-    const g = at(innerLines, i);
-    const [a, b, c] = f;
-    const [m, k] = g;
-    const x = [2, -1, 3, -2, 4, 1][i % 6];
-    const name = named("f", "g", "x", i);
-    return q(
-      `Let f(x) = ${quadratic(a, b, c)} and g(x) = ${line(g)}. Find ${name}. Expand it and give each coefficient. Enter 0 for a term that is not there. Then find ${named("g", "f", num(x), i)}.`,
-      [
-        [`Coefficient of x² in ${name}`, a * m * m],
-        [`Coefficient of x in ${name}`, 2 * a * m * k + b * m],
-        [`Constant term of ${name}`, a * k * k + b * k + c],
-        [named("g", "f", num(x), i), m * valueAt(f, x) + k],
-      ],
-      "Find the inside function. Put its complete expression in parentheses in place of each x in the outside function.",
-    );
-  },
-  (i) => {
-    const { f, g } = at(TABLES, i);
-    const swap = i % 10 > 4;
-    const [outer, inner] = swap ? [g, f] : [f, g];
-    const [o, n] = swap ? ["g", "f"] : ["f", "g"];
-    const list = (t: number[][]) => t.map(([x, y]) => `(${num(x)}, ${num(y)})`).join(", ");
-    const find = (t: number[][], x: number) => t.find(([a]) => a === x)?.[1];
-    const good = inner.filter(([, y]) => find(outer, y) !== undefined);
-    const other = outer.filter(([, y]) => find(inner, y) !== undefined);
-    const shift = Math.floor(i / 10);
-    const last = at(good, 1 + shift);
-    const fields: Field[] = [
-      [named(o, n, num(good[shift][0]), i), find(outer, good[shift][1])!],
-      [`Number of inputs x for which ${named(o, n, "x", i)} has a value`, good.length],
-      [`Input x for which ${named(o, n, "x", i)} = ${num(find(outer, last[1])!)}`, last[0]],
-    ];
-    if (other.length) fields.push([named(n, o, num(other[0][0]), i), find(inner, other[0][1])!]);
-    return q(
-      `Function f has only these pairs (x, f(x)): ${list(f)}. Function g has only these pairs (x, g(x)): ${list(g)}. Find each number.`,
-      fields,
-      "Start with the inside function. Use its output as an input of the outside function. Check that the outside function has this input.",
-    );
-  },
   (i) => {
     const f = at(lines, i);
     const g = at(outerQuadratics, i + 3);
     const [m, k] = f;
-    const x = [-2, 3, 1, -1, 2, 4, -3][(i * 3) % 7];
     const name = named("f", "g", "x", i + 1);
     return q(
-      `Let f(x) = ${line(f)} and g(x) = ${quadratic(g[0], g[1], g[2])}. Find ${name}. Give each coefficient of the simplified rule. Enter 0 for a term that is not there. Then find ${named("g", "f", num(x), i + 1)}.`,
+      `Let f(x) = ${line(f)} and g(x) = ${quadratic(g[0], g[1], g[2])}. Find ${name}. Give each coefficient of the simplified rule. Enter 0 for a term that is not there.`,
       [
         [`Coefficient of x² in ${name}`, m * g[0]],
         [`Coefficient of x in ${name}`, m * g[1]],
         [`Constant term of ${name}`, m * g[2] + k],
-        [named("g", "f", num(x), i + 1), valueAt(g, valueAt(f, x))],
       ],
-      "The order is important. Use the inside function first. Its output replaces x in the outside function.",
+      "The order is important. The complete rule of the inside function replaces x in the outside function.",
     );
   },
   (i) => {
-    const percent = [50, 80, 75, 90, 60, 70, 85, 40][i % 8];
-    const off = [15, 10, 12, 20, 25, 8, 30][i % 7];
-    const price = [80, 120, 200, 60, 140][i % 5];
+    const percent = at([50, 80, 75, 90, 60, 70, 85, 40], i);
+    const off = at([15, 10, 12, 20, 25, 8, 30], i);
     const r = percent / 100;
     const couponLast = i % 2 === 0;
     const [k1, k2] = couponLast ? [off, round(r * off, 4)] : [round(r * off, 4), off];
     return q(
-      `A store sells a jacket for x dollars. The sale rule is s(x) = ${r}x. The coupon rule is c(x) = x − ${off}. The store uses the ${couponLast ? "sale rule first and the coupon rule second" : "coupon rule first and the sale rule second"}. Write the final price as Ax − B dollars. Then find the final price of a jacket that costs $${price}.`,
+      `A store sells a jacket for x dollars. The sale rule is s(x) = ${r}x. The coupon rule is c(x) = x − ${off}. The store uses the ${couponLast ? "sale rule first and the coupon rule second" : "coupon rule first and the sale rule second"}. Write the final price as Ax − B dollars. Then write the final price as Ax − C dollars if the store changes the order of the rules.`,
       [
         pick("Composition for the final price", couponLast ? "c(s(x))" : "s(c(x))", [
           "c(s(x))",
@@ -720,16 +597,28 @@ const composition = rotate(
         ]),
         ["A", r],
         ["B", k1],
-        ["Final price (dollars)", round(r * price - k1, 4)],
-        [
-          "Final price if the store changes the order of the rules (dollars)",
-          round(r * price - k2, 4),
-        ],
+        ["C", k2],
       ],
-      "The first rule is the inside function. Its output is the input of the second rule.",
+      "The first rule is the inside function. Its complete rule is the input of the second rule. Use the Distributive Property when the sale rule is second.",
     );
   },
 );
+
+const quadraticComposition = (i: number) => {
+  const [a, b, c] = at(outerQuadratics, i);
+  const g = at(innerLines, i);
+  const [m, k] = g;
+  const name = named("f", "g", "x", i);
+  return q(
+    `Let f(x) = ${quadratic(a, b, c)} and g(x) = ${line(g)}. Find ${name}. Expand it and give each coefficient. Enter 0 for a term that is not there.`,
+    [
+      [`Coefficient of x² in ${name}`, a * m * m],
+      [`Coefficient of x in ${name}`, 2 * a * m * k + b * m],
+      [`Constant term of ${name}`, a * k * k + b * k + c],
+    ],
+    "Put the complete expression of the inside function in parentheses in place of each x in the outside function. Then multiply the binomials.",
+  );
+};
 
 // ---------- trigonometry: shared values ----------
 
@@ -845,36 +734,24 @@ const sineCosine = (a: number, b: number) => {
   return `${top}/${bottom.length > 1 ? `(${bottom.join(" · ")})` : bottom[0]}`;
 };
 
-const reciprocal = rotate(
-  (i) => {
-    const [x, y, r] = at(mixed(TRIPLES, 5), i);
-    const k = 1 + ((i + Math.floor(i / 12)) % 4);
-    return q(
-      `In a right triangle, the side opposite acute angle θ is ${k * y} cm long. The side adjacent to θ is ${k * x} cm long. The hypotenuse is ${k * r} cm long. Find the exact values. ${FRACTION_NOTE}`,
-      [
-        ["csc θ", r / y],
-        ["sec θ", r / x],
-        ["cot θ", x / y],
-      ],
-      "Find sin θ, cos θ and tan θ from the sides. Then use the reciprocal identities.",
-    );
-  },
-  (i) => {
-    const p = signedPoints[i + 15];
-    const [first, second, a, b, c] = [
+const reciprocal = (i: number) => {
+  const p = at(signedPoints, i + 15);
+  const [first, second, a, b, c] = at(
+    [
       [5, 3, 0, 1, 2],
       [4, 2, 1, 0, 5],
       [2, 1, 0, 4, 3],
       [3, 0, 1, 5, 2],
       [0, 1, 2, 5, 4],
-    ][i % 5];
-    return q(
-      `For an angle θ, ${given(p, first)} and ${given(p, second)}. Use reciprocal and quotient identities to find the exact values. ${FRACTION_NOTE}`,
-      [a, b, c].map((k): Field => [TRIG[k], trigValue(p, k)]),
-      "First use a reciprocal identity or a quotient identity that contains only one unknown function.",
-    );
-  },
-);
+    ],
+    i,
+  );
+  return q(
+    `For an angle θ, ${given(p, first)} and ${given(p, second)}. Use reciprocal and quotient identities to find the exact values. ${FRACTION_NOTE}`,
+    [a, b, c].map((k): Field => [TRIG[k], trigValue(p, k)]),
+    "First use a reciprocal identity or a quotient identity that contains only one unknown function. Substitute the given values in it.",
+  );
+};
 
 // ---------- simplification with reciprocal and quotient identities (split from 730) ----------
 
@@ -946,12 +823,13 @@ const pythagorean = rotate(
     const [k, w] = at(PARTNERS, i + Math.floor(i / 6));
     const v = trigValue(p, w);
     return q(
-      `Angle θ is between 0° and 90°, and ${given(p, k)}. Use one Pythagorean identity to find ${TRIG[w]}. Enter fractions.`,
+      `Angle θ is between 0° and 90°, and ${given(p, k)}. Use one Pythagorean identity to find ${TRIG[w]}. Then use a reciprocal identity to find ${TRIG[5 - w]}. Enter integers or fractions.`,
       [
         [SQUARES[w], parts(p)[w][0] ** 2 / parts(p)[w][1] ** 2],
         [TRIG[w], v],
+        [TRIG[5 - w], 1 / v],
       ],
-      "Choose the Pythagorean identity that contains the two functions. Find the square first.",
+      "Choose the Pythagorean identity that contains the two functions. Find the square first. Then use a reciprocal identity.",
     );
   },
   (i) => {
@@ -998,7 +876,6 @@ const EXPAND: [string, number, "+" | "−", number, number][] = [
   ["tan θ(tan θ + cot θ)", 2, "+", 6, 4],
   ["sin θ(csc θ − sin θ)", 6, "−", 0, 1],
   ["sec θ(sec θ − cos θ)", 4, "−", 6, 2],
-  ["cos θ(cos θ + sin θ tan θ)", 1, "+", 0, 6],
   ["cot θ(tan θ + cot θ)", 6, "+", 3, 5],
   ["csc θ(csc θ − sin θ)", 5, "−", 6, 3],
   ["sec θ(cos θ + sin θ tan θ)", 6, "+", 2, 4],
@@ -1097,20 +974,10 @@ const rewritePythagorean = rotate(
     );
   },
   (i) => {
-    const [text, result] = at(SIMPLIFY, i);
-    const k = [2, 3, 5, 4, 6, 7, 2, 9, 3][i % 9];
-    const m = [3, 2, 4, 5, 2][i % 5];
-    return q(
-      `Simplify ${text(k * m, m)} for each angle where it is defined. Write the result as N times the square of one trigonometric function.`,
-      [["N", k], pick("Square of one function", SQUARES[result], SQUARES)],
-      "Take out the common number. Use a Pythagorean identity to replace the sum or difference with one square. Then use sine and cosine.",
-    );
-  },
-  (i) => {
     // p sin²θ + r cos θ = s becomes an equation in cos θ, or the same with the functions exchanged.
-    const p = [2, 4, 3, 5, 6, 2, 8, 1, 3, 7, 2, 4, 9, 5, 6][i];
-    const r = [3, -1, 5, 2, -7, -5, 6, 4, -2, 3, 1, 9, -4, -8, 5][i];
-    const s = [3, 5, 1, 4, 3, -1, 9, 2, 3, 5, 1, -3, 4, 2, 7][i];
+    const p = at([2, 4, 3, 5, 6, 2, 8, 1, 3, 7, 2, 4, 9, 5, 6], i);
+    const r = at([3, -1, 5, 2, -7, -5, 6, 4, -2, 3, 1, 9, -4, -8], i);
+    const s = at([3, 5, 1, 4, 3, -1, 9, 2, 3, 5, 1, -3, 4], i);
     const toCos = i % 2 === 0;
     const [square, other] = toCos ? ["sin²θ", "cos θ"] : ["cos²θ", "sin θ"];
     const left = trigSum([p, square], [r, other]);
@@ -1124,20 +991,29 @@ const rewritePythagorean = rotate(
       `Replace ${square} with an expression that contains the square of the other function. Then put all the terms on one side.`,
     );
   },
+);
+const simplifyPythagorean = rotate(
+  (i) => {
+    const [text, result] = at(SIMPLIFY, i);
+    const k = [2, 3, 5, 4, 6, 7, 2, 9, 3][i % 9];
+    const m = [3, 2, 4, 5, 2][i % 5];
+    return q(
+      `Simplify ${text(k * m, m)} for each angle where it is defined. Write the result as N times the square of one trigonometric function.`,
+      [["N", k], pick("Square of one function", SQUARES[result], SQUARES)],
+      "Take out the common number. Use a Pythagorean identity to replace the sum or difference with one square. Then use sine and cosine.",
+    );
+  },
   (i) => {
     const [left, first, op, second, result] = at(EXPAND, i);
-    const p = signedPoints[i + 30];
-    const known = [1, 0, 1, 0, 0, 1][result] ?? 0;
-    const [top, bottom] = parts(p)[result] ?? [1, 1];
+    const p = at(signedPoints, i + 30);
+    const known = [1, 0, 1, 0, 0, 1][result];
+    const [top, bottom] = parts(p)[result];
     return q(
-      `Verify that ${left} = ${PIECES[result]}. Multiply to write the left side as P ${op} Q. Choose P and Q. Then use a Pythagorean identity.${result === 6 ? "" : ` Last, use ${given(p, known)} to find the value of the left side. Enter a fraction.`}`,
+      `Verify that ${left} = ${PIECES[result]}. Multiply to write the left side as P ${op} Q. Choose P and Q. Then use a Pythagorean identity. Last, use ${given(p, known)} to find the value of the left side. Enter a fraction.`,
       [
         pick("P", PIECES[first], PIECES),
         pick("Q", PIECES[second], PIECES),
-        // The value 1 is already in the prompt, so that question has no value field.
-        ...(result === 6
-          ? []
-          : [["Value of the left side", (top * top) / (bottom * bottom)] satisfies Field]),
+        ["Value of the left side", (top * top) / (bottom * bottom)],
       ],
       "Multiply the outside function by each term. Write each product with sine and cosine and simplify it.",
     );
@@ -1162,10 +1038,7 @@ const supplied = (...angles: number[]) => {
     .map((d) => `sin ${d}° = ${exact(sinOf(d))} and cos ${d}° = ${exact(cosOf(d))}`);
   return list.length ? ` Use ${list.join(", and ")}.` : "";
 };
-const expansions = mixed(
-  pairs(pairs([30, 60, 120, 150], ["sin", "cos"] as const), ["+", "−"] as const),
-  7,
-);
+
 const secondPoints = mixed(circlePoints, 17);
 const tangents = [
   [1, 2, 1, 3],
@@ -1183,6 +1056,11 @@ const tangents = [
   [4, 5, 1, 3],
   [7, 2, 2, 5],
   [3, 1, -2, 3],
+  [1, 8, 2, 3],
+  [5, 3, 1, 4],
+  [-2, 5, 1, 2],
+  [3, 7, 4, 1],
+  [6, 5, -1, 3],
 ];
 
 const sumIdentities = rotate(
@@ -1203,10 +1081,10 @@ const sumIdentities = rotate(
     );
   },
   (i) => {
-    const a = [47, 19, 80, 25, 110, 73, 52, 33, 95, 64, 28, 140, 58, 41, 87][i];
-    const b = [17, 11, 20, 17, 35, 28, 7, 57, 50, 34, 24, 20, 20, 14, 42][i];
+    const a = at([47, 19, 80, 25, 110, 73, 52, 33, 95, 64, 28, 140, 58, 41, 87], i);
+    const b = at([17, 11, 20, 17, 35, 28, 7, 57, 50, 34, 24, 20, 20, 14, 42], i);
     const plus = i % 4 > 1;
-    const f = ["sin", "cos", "tan"][i % 3];
+    const f = at(["sin", "cos", "tan"], i + Math.floor(i / 15));
     const op = plus ? "+" : "−";
     const other = plus ? "−" : "+";
     const text = {
@@ -1215,20 +1093,13 @@ const sumIdentities = rotate(
       tan: `(tan ${a}° ${op} tan ${b}°)/(1 ${other} tan ${a}° tan ${b}°)`,
     }[f]!;
     return q(
-      `Write ${text} as one trigonometric function. The new angle must be the sum or the difference of the two given angles. Then use a calculator in degree mode to find the value.`,
-      [
-        pick("Function", f, ["sin", "cos", "tan"]),
-        ["Angle (degrees)", plus ? a + b : a - b],
-        [
-          "Value to the nearest thousandth",
-          round(Math[f as "sin"](((plus ? a + b : a - b) * Math.PI) / 180), 3),
-        ],
-      ],
+      `Write ${text} as one trigonometric function of one angle. The angle must be the sum or the difference of the two given angles.`,
+      [pick("Function", f, ["sin", "cos", "tan"]), ["Angle (degrees)", plus ? a + b : a - b]],
       "Compare the order of the functions and the sign with each sum and difference identity.",
     );
   },
   (i) => {
-    const [a, b, c, d] = tangents[i];
+    const [a, b, c, d] = at(tangents, i);
     return q(
       `For angles A and B, tan A = ${ratio(a, b)} and tan B = ${ratio(c, d)}. Use the sum and difference identities for tangent to find the exact values. ${FRACTION_NOTE}`,
       [
@@ -1238,32 +1109,12 @@ const sumIdentities = rotate(
       "Find the numerator and the denominator separately. Then divide the two fractions.",
     );
   },
-  (i) => {
-    const [[d, f], op] = expansions[i];
-    const p = signedPoints[i + 20];
-    const o = op === "+" ? 1 : -1;
-    // f(d ± θ) = [first · f(d) ± second · g(d)] / r. One of f(d) and g(d) is ±1/2 and the other is ±√3/2.
-    const [first, second] = f === "sin" ? [p.x, o * p.y] : [p.x, -o * p.y];
-    const [one, two] = f === "sin" ? [sinOf(d), cosOf(d)] : [cosOf(d), sinOf(d)];
-    const plain = Math.abs(Math.abs(one) - 0.5) < 1e-9;
-    const [P, Q] = plain
-      ? [first * Math.sign(one), second * Math.sign(two)]
-      : [second * Math.sign(two), first * Math.sign(one)];
-    return q(
-      `For an angle θ, sin θ = ${ratio(p.y, p.r)} and cos θ = ${ratio(p.x, p.r)}. Use a sum or difference identity to find the exact value of ${f}(${d}° ${op} θ).${supplied(d)} Write the value as (P + Q√3)/${2 * p.r}, where P and Q are integers. P or Q can be negative.`,
-      [
-        ["P", P],
-        ["Q", Q],
-      ],
-      `Write the identity first. Replace sin ${d}° and cos ${d}° with exact values. Then write the two products over the denominator ${2 * p.r}.`,
-    );
-  },
 );
 
 // ---------- 735: exact values of angle sums and differences ----------
 
 const QUARTERS = ["−(√6 + √2)/4", "(√2 − √6)/4", "(√6 − √2)/4", "(√6 + √2)/4"];
-const [ROOT2, ROOT3, ROOT6] = [Math.SQRT2, Math.sqrt(3), Math.sqrt(6)];
+const [ROOT2, ROOT6] = [Math.SQRT2, Math.sqrt(6)];
 const quarterValue = (v: number) =>
   QUARTERS[
     [-(ROOT6 + ROOT2) / 4, (ROOT2 - ROOT6) / 4, (ROOT6 - ROOT2) / 4, (ROOT6 + ROOT2) / 4].findIndex(
@@ -1324,70 +1175,16 @@ const exactSplit = (f: "sin" | "cos", [a, b, o]: number[]) => {
     `Write the identity for ${f}(A ${op} B). Use special right triangles for the exact values at 30°, 45° and 60°.`,
   );
 };
-const TAN_TOPS = ["√3 + 1", "√3 − 1", "1 − √3", "−√3 − 1"];
-const TAN_BOTTOMS = ["1 + √3", "1 − √3", "√3", "2"];
-const tangentSplits = mixed(
-  pairs(
-    pairs(
-      [
-        [60, 1],
-        [120, -1],
-        [240, 1],
-        [300, -1],
-      ],
-      [
-        [45, 1],
-        [135, -1],
-        [225, 1],
-        [315, -1],
-      ],
-    ),
-    [1, -1],
-  ).filter(([[[a], [b]], o]) => a + o * b > 0 && a + o * b < 360),
-  5,
-);
 
 const angleSums = rotate(
-  (i) => exactSplit("sin", splits[i]),
   (i) => {
-    const [[[a, sa], [b, sb]], o] = tangentSplits[i];
-    const target = a + o * b;
-    const known = [
-      [a, sa > 0 ? "√3" : "−√3"],
-      [b, sb > 0 ? "1" : "−1"],
-    ]
-      .filter(([d]) => (d as number) > 90)
-      .map(([d, v]) => `tan ${d}° = ${v}`);
-    const top = `${sa}${o * sb}`;
-    return q(
-      `Use ${target}° = ${a}° ${o > 0 ? "+" : "−"} ${b}° to find tan ${target}° with an identity.${known.length ? ` Use ${known.join(" and ")}.` : ""} Write tan ${target}° as N/D. Do not rationalize the denominator. Then find the decimal value.`,
-      [
-        pick(
-          "Numerator N of the identity",
-          (
-            {
-              "11": TAN_TOPS[0],
-              "1-1": TAN_TOPS[1],
-              "-11": TAN_TOPS[2],
-              "-1-1": TAN_TOPS[3],
-            } as Record<string, string>
-          )[top],
-          TAN_TOPS,
-        ),
-        pick("Denominator D of the identity", TAN_BOTTOMS[o * sa * sb > 0 ? 1 : 0], TAN_BOTTOMS),
-        [
-          `tan ${target}° to the nearest hundredth`,
-          round((sa * ROOT3 + o * sb) / (1 - o * sa * sb * ROOT3), 2),
-        ],
-      ],
-      "Write the identity for the tangent of a sum or difference. Substitute the two exact tangent values.",
-    );
+    const j = Math.floor(i / 2);
+    return i % 2 ? exactSplit("cos", at(splits, j * 4 + 2)) : exactSplit("sin", splits[j]);
   },
-  (i) => exactSplit("cos", splits[(i * 4 + 2) % 15]),
   (i) => {
-    const a = [5, 6, 10, 4, 12, 7, 9, 14, 16, 3, 20, 11, 18, 13, 15][i];
-    const b = [8, 12, 4, 14, 10, 8, 16, 6, 5, 20, 7, 10, 8, 4, 24][i];
-    const [first, second, o] = tileSplits[i % 7];
+    const a = at([5, 6, 10, 4, 12, 7, 9, 14, 16, 3, 20, 11, 18, 13, 15], i);
+    const b = at([8, 12, 4, 14, 10, 8, 16, 6, 5, 20, 7, 10, 24], i);
+    const [first, second, o] = at(tileSplits, i);
     const target = first + o * second;
     const v = sinOf(target);
     return q(
@@ -1404,58 +1201,55 @@ const angleSums = rotate(
 
 // ---------- 737: double-angle identities ----------
 
-const doublePoints = mixed(circlePoints, 11);
+/** Angles in quadrants I and IV. The AP skill 1077 has the angles in quadrants II and III. */
+const doublePoints = mixed(
+  pairs([1, -1], [...TRIPLES, [12, 35, 37], [35, 12, 37], [28, 45, 53], [45, 28, 53]]).map(
+    ([sign, [x, y, r]]) => ({
+      x,
+      y: sign * y,
+      r,
+      quadrant: sign > 0 ? "I" : "IV",
+      range: sign > 0 ? "0° < θ < 90°" : "270° < θ < 360°",
+    }),
+  ),
+  11,
+);
 
 const doubleAngles = rotate(
   (i) => {
     const p = doublePoints[i];
-    const k = i % 2;
     const h = p.r * p.r;
     return q(
-      `Given ${given(p, k)} and ${p.range}, use double-angle identities to find the exact values. ${FRACTION_NOTE}`,
+      `Given ${given(p, 0)} and ${given(p, 1)}, use double-angle identities to find the exact values. ${FRACTION_NOTE}`,
       [
         ["sin 2θ", (2 * p.x * p.y) / h],
         ["cos 2θ", (p.x * p.x - p.y * p.y) / h],
         ["tan 2θ", (2 * p.x * p.y) / (p.x * p.x - p.y * p.y)],
       ],
-      "Find the missing sine or cosine first. The interval gives its sign. Then use the double-angle identities.",
+      "Write each double-angle identity first. Then substitute the two given values.",
     );
   },
   (i) => {
-    const [a, c] = smallSines[(i + 4) % 15];
-    const giveSin = i % 2 === 0;
-    const [, sx, sy, range] = QUADRANTS[(i + Math.floor(i / 4)) % 4];
-    const [s1, other] = giveSin ? [sy, sx] : [sx, sy];
-    const [out, inside] = root(c * c - a * a);
-    const square = giveSin ? c * c - 2 * a * a : 2 * a * a - c * c;
-    return q(
-      `Given ${giveSin ? "sin" : "cos"} θ = ${ratio(s1 * a, c)} and ${range}, find cos 2θ and sin 2θ exactly. Write sin 2θ as A√B. Use the smallest possible whole number B. ${FRACTION_NOTE}`,
+    const [a, b] = at(
       [
-        ["cos 2θ", square / (c * c)],
-        ["A", (2 * s1 * other * a * out) / (c * c)],
-        ["B", inside],
+        [1, 3],
+        [2, 1],
+        [-3, 4],
+        [1, 5],
+        [-1, 2],
+        [3, 2],
+        [2, 5],
+        [-4, 1],
+        [2, 3],
+        [5, 4],
+        [-1, 7],
+        [3, 1],
+        [-5, 3],
+        [1, 4],
+        [7, 2],
       ],
-      `For cos 2θ, use the form that contains only ${giveSin ? "sin θ" : "cos θ"}. For sin 2θ, find the missing value with its sign.`,
+      i,
     );
-  },
-  (i) => {
-    const [a, b] = [
-      [1, 3],
-      [2, 1],
-      [-3, 4],
-      [1, 5],
-      [-1, 2],
-      [3, 2],
-      [2, 5],
-      [-4, 1],
-      [2, 3],
-      [5, 4],
-      [-1, 7],
-      [3, 1],
-      [-5, 3],
-      [1, 4],
-      [7, 2],
-    ][i];
     const [c, d] = [
       [1, 4],
       [2, 7],
@@ -1481,7 +1275,7 @@ const doubleAngles = rotate(
     const m = [1, 3, 2, 5, 4][i % 5];
     const x = m === 1 ? "θ" : `(${m}θ)`;
     const space = m === 1 ? " θ" : x;
-    const p = doublePoints[i + 30];
+    const p = at(doublePoints, i + 20);
     const double = [(2 * p.x * p.y) / p.r ** 2, (p.x ** 2 - p.y ** 2) / p.r ** 2];
     const [text, f, factorOut] = (
       [
@@ -1508,8 +1302,40 @@ const doubleAngles = rotate(
       "Take out a common number so that the other factor is one side of a double-angle identity. The new angle is two times the old angle.",
     );
   },
+);
+const doubleWithQuadrant = rotate(
   (i) => {
-    const p = doublePoints[i + 15];
+    const p = missingPoints[i + 7];
+    const k = i % 2;
+    const h = p.r * p.r;
+    return q(
+      `Given ${given(p, k)} and ${p.range}, use double-angle identities to find the exact values. ${FRACTION_NOTE}`,
+      [
+        ["sin 2θ", (2 * p.x * p.y) / h],
+        ["cos 2θ", (p.x * p.x - p.y * p.y) / h],
+        ["tan 2θ", (2 * p.x * p.y) / (p.x * p.x - p.y * p.y)],
+      ],
+      "Find the missing sine or cosine first. The interval gives its sign. Then use the double-angle identities.",
+    );
+  },
+  (i) => {
+    const [a, c] = at(smallSines, i + 4);
+    const giveSin = i % 2 === 0;
+    const [, sx, sy, range] = QUADRANTS[1 + ((i + Math.floor(i / 4)) % 3)];
+    const [s1, other] = giveSin ? [sy, sx] : [sx, sy];
+    const n = c * c - a * a;
+    const square = giveSin ? c * c - 2 * a * a : 2 * a * a - c * c;
+    return q(
+      `Given ${giveSin ? "sin" : "cos"} θ = ${ratio(s1 * a, c)} and ${range}, find cos 2θ and sin 2θ exactly. Write sin 2θ as A√${n}. Do not simplify √${n}. ${FRACTION_NOTE}`,
+      [
+        ["cos 2θ", square / (c * c)],
+        ["A", (2 * s1 * other * a) / (c * c)],
+      ],
+      `For cos 2θ, use the form that contains only ${giveSin ? "sin θ" : "cos θ"}. For sin 2θ, find the missing value with its sign.`,
+    );
+  },
+  (i) => {
+    const p = at(missingPoints, i + 21);
     return q(
       `Given ${given(p, 2 + (i % 2))} and ${p.range}, find sin θ and cos θ. Then use double-angle identities to find the other values. Give exact values. ${FRACTION_NOTE}`,
       [
@@ -1968,10 +1794,10 @@ const interpretRate = rotate(
     const from = d.a;
     const to = d.a + years;
     return q(
-      `From ${from} to ${to}, the average rate of change of the ${d.name} was ${num(rate)} ${d.unit} per year. In ${from}, the value was ${d.y[0]} ${d.unit}. A student makes this claim: ${claim(k, d.name, rate, d.unit, "year", `from ${from} to ${to}`)} Find the total change and the value in ${to}. Then judge the claim.`,
+      `In ${from}, the ${d.name} was ${d.y[0]} ${d.unit}. In ${to}, it was ${round(d.y[0] + rate * years, 6)} ${d.unit}. A student makes this claim: ${claim(k, d.name, rate, d.unit, "year", `from ${from} to ${to}`)} Find the total change and the average rate of change. Then judge the claim.`,
       [
         [`Total change from ${from} to ${to} (${d.unit})`, round(rate * years, 6)],
-        [`Value in ${to} (${d.unit})`, round(d.y[0] + rate * years, 6)],
+        [`Average rate of change (${d.unit} per year)`, rate],
         pick("Judge the claim", JUDGEMENTS[k], JUDGEMENTS),
       ],
       "An average rate tells you the mean change for each year. It does not tell you what occurred at each moment.",
@@ -2049,32 +1875,29 @@ const findAndInterpret = rotate(
     );
   },
   (i) => {
-    const s = at(STORIES, i * 5 + 1);
-    const times5 = [0, 2, 3, 5, 6];
-    // Measured values are near the rule, but they do not follow it exactly.
-    const bump = [0, 3, -1, 2, 1].map((b) => b + (i % 4));
-    const y = times5.map((t, j) => round(valueAt(s.rule, t) + bump[j], 6));
-    const [a, b] = [
-      [0, 3],
-      [1, 4],
-      [0, 4],
-      [2, 4],
-      [1, 3],
-    ][i % 5];
-    const rate = (y[b] - y[a]) / (times5[b] - times5[a]);
+    const s = at(STORIES, i + 2);
+    const [a, b] = s.span[(Math.floor(i / 6) + 2) % 5];
+    // The second problem for a story has another value at the start.
+    const rule = [s.rule[0], s.rule[1], s.rule[2] + 7];
+    const f = (x: number) => valueAt(rule, x);
+    const change = round(f(b) - f(a), 6);
+    const formula =
+      rule[0] < 0 && rule[1] === 0
+        ? sum([rule[2], ""], [rule[0], "t²"])
+        : quadratic(rule[0], rule[1], rule[2], "t");
     return q(
-      `${s.start} The table gives the ${s.name} after different times. Each time is in ${s.input}. Each value is in ${s.unit}. Time → value: ${times5.map((t, j) => `${t} → ${num(y[j])}`).join(", ")}. Find the average rate of change from t = ${times5[a]} to t = ${times5[b]}. Then interpret it. ${FRACTION_NOTE}`,
+      `After t ${s.input}, the ${s.name} is ${s.letter}(t) = ${formula} ${s.unit}. Find the average rate of change of ${s.letter} from t = ${a} to t = ${b}. Then interpret it. ${FRACTION_NOTE}`,
       [
-        [`Change in the value (${s.unit})`, round(y[b] - y[a], 6)],
-        ["Average rate of change", rate],
+        [`${s.letter}(${b}) − ${s.letter}(${a})`, change],
+        ["Average rate of change", change / (b - a)],
         unitField(s.unit, s.one, s.input),
-        pick("Meaning of the sign: on average, the value", rate > 0 ? "Increased" : "Decreased", [
-          "Increased",
-          "Decreased",
-          "Did not change",
-        ]),
+        pick(
+          "Meaning of the sign: on average, the value",
+          change > 0 ? "Increased" : change < 0 ? "Decreased" : "Did not change",
+          ["Increased", "Decreased", "Did not change"],
+        ),
       ],
-      "Use only the values at the two ends of the interval. The average rate is the change in value divided by the change in time.",
+      "Find the output at each end of the interval. The average rate is the change in value divided by the change in time.",
     );
   },
 );
@@ -2217,12 +2040,12 @@ const domainRange = rotate(
 const FACTORS = [
   [3, -2],
   [2, 5],
-  [1, -7],
+  [3, -7],
   [4, -3],
   [5, 6],
   [2, -1],
   [3, 8],
-  [1, 6],
+  [5, -6],
   [4, 9],
   [5, -4],
   [2, 7],
@@ -2240,42 +2063,39 @@ const realZeros = rotate(
   (i) => {
     const [p, r] = at(FACTORS, i);
     const s = at(WHOLE, i);
-    const c = [9, 4, 5, 16, 1, 7, 25][i % 7];
-    const [m, n] = [
-      [2, 1],
-      [1, 3],
-      [3, 2],
-      [1, 2],
-    ][i % 4];
-    const real = i % 3 === 0;
-    const k = [2, 7, 3, 10, 5][((i / 3) % 5) | 0];
-    const last = real ? `x² − ${k * k}` : `x² + ${c}`;
-    const zeros = [...new Set([r / p, s, ...(i % 2 ? [0] : []), ...(real ? [k, -k] : [])])].sort(
-      (a, b) => a - b,
-    );
-    return q(
-      `Find all the different real zeros of f(x) = ${i % 2 ? "x" : ""}${factor(p, r)}${sup(m)}${factor(1, s)}${sup(n)}(${last}). Check each factor. ${FRACTION_NOTE}`,
+    const t = at([9, -4, 2, -7, 5, -1, 8], i);
+    const [m, n] = at(
       [
-        [`Number of real zeros of the factor ${last}`, real ? 2 : 0],
+        [2, 1],
+        [1, 3],
+        [3, 2],
+        [1, 2],
+      ],
+      i,
+    );
+    const zeros = [...new Set([r / p, s, t, ...(i % 2 ? [0] : [])])].sort((a, b) => a - b);
+    return q(
+      `Find all the different real zeros of f(x) = ${i % 2 ? "x" : ""}${factor(p, r)}${sup(m)}${factor(1, s)}${sup(n)}${factor(1, t)}. ${FRACTION_NOTE}`,
+      [
+        ["Number of different real zeros", zeros.length],
         ...zeros.map((z, j): Field => [`${ZERO_ORDER[zeros.length][j]} real zero of f`, z]),
       ],
-      "A product is 0 only when one of its factors is 0. Set each factor equal to 0. A real square cannot be negative.",
+      "A product is 0 only when one of its factors is 0. Set each factor equal to 0. An exponent does not make a new zero.",
     );
   },
   (i) => {
     const [p, r] = at(FACTORS, i * 2 + 1);
-    const k = [3, 2, 5, 4, 1, 6, 8][i % 7];
-    const lead = ["", "−2", "3", "−", "5"][i % 5];
-    const m = 1 + (i % 3);
-    const [low, mid, high] = [r / p, -k, k].sort((a, b) => a - b);
+    const [k, l] = [at([3, 2, 5, 4, 1, 6, 8], i), at([-6, -1, -9, -2, -5], i)];
+    const lead = at(["", "−2", "3", "−", "5"], i);
+    const [low, mid, high] = [r / p, l, k].sort((a, b) => a - b);
     return q(
-      `Find all the different real zeros of g(x) = ${lead}(x² − ${k * k})${factor(p, r)}${sup(m)}. ${FRACTION_NOTE}`,
+      `Find all the different real zeros of g(x) = ${lead}${factor(1, k)}${factor(p, r)}${sup(1 + (i % 3))}${factor(1, l)}. ${FRACTION_NOTE}`,
       [
         ["Smallest real zero", low],
         ["Middle real zero", mid],
         ["Largest real zero", high],
       ],
-      `Set each factor that contains x equal to 0. The factor x² − ${k * k} gives two of the zeros.`,
+      "Set each factor that contains x equal to 0. Then solve each linear equation.",
     );
   },
   (i) => {
@@ -2366,167 +2186,52 @@ const countIntegers = (f: (x: number) => number, op: Op, limit: number) =>
 const OPS: Op[] = [">", "≤", "<", "≥"];
 const SIGN_HINT =
   "Find the zeros of the left side. Put them on a number line. Then test one value in each interval.";
+/** Three different zeros. No zero is 0, and no two zeros are opposites. */
 const threeRoots = [
   [-4, -1, 3],
   [-3, 1, 2],
-  [-2, 0, 5],
+  [-2, 1, 5],
   [-5, 2, 4],
   [-1, 3, 6],
   [-6, -3, 1],
-  [0, 2, 6],
-  [-5, -2, 2],
+  [1, 2, 6],
+  [-5, -2, 3],
   [1, 4, 6],
-  [-6, 0, 3],
+  [-6, 1, 3],
   [-3, -1, 5],
-  [-4, 1, 4],
+  [-4, 1, 5],
   [-2, 3, 5],
   [-6, -4, -1],
   [-1, 2, 5],
 ];
 
-const signCharts = rotate(
-  (i) => {
-    const roots = threeRoots[i];
-    const op = OPS[(i + Math.floor(i / 4)) % 4];
-    const sign = i % 3 === 2 ? -1 : 1;
-    const order = [roots[(i + 2) % 3], roots[i % 3], roots[(i + 1) % 3]];
-    const f = (x: number) => sign * roots.reduce((v, r) => v * (x - r), 1);
-    const test = [roots[0] + 1, roots[1] + 1].find((x) => !roots.includes(x)) ?? 0;
-    return q(
-      `Use a sign chart to solve ${sign < 0 ? "−" : ""}${order.map((r) => factor(1, r)).join("")} ${op} 0.`,
-      [
-        [`Value of the left side at x = ${num(test)}`, f(test)],
-        solutionField(
-          roots.map((r): Bound => [num(r), r, 1]),
-          sign,
-          op,
-        ),
-        ["Number of integers from −8 to 8 that are solutions", countIntegers(f, op, 8)],
-      ],
-      SIGN_HINT,
-    );
-  },
-  (i) => {
-    const [a, b] = [
-      [-2, 5],
-      [3, -1],
-      [1, 4],
-      [-3, -6],
-      [4, 0],
-      [-1, 3],
-      [2, -4],
-      [5, 2],
-      [-4, 1],
-      [6, -2],
-      [-5, -2],
-      [3, 6],
-      [-1, -5],
-      [2, 5],
-      [4, 1],
-    ][i];
-    const op = OPS[(i * 3 + 1 + Math.floor(i / 4)) % 4];
-    const sign = i % 4 === 3 ? -1 : 1;
-    const f = (x: number) => sign * (x - a) ** 2 * (x - b);
-    const bounds = (
-      [
-        [num(a), a, 2],
-        [num(b), b, 1],
-      ] as Bound[]
-    ).sort((p, r) => p[1] - r[1]);
-    const test = (a + b) / 2;
-    return q(
-      `Use a sign chart to solve ${sign < 0 ? "−" : ""}${a === 0 ? "x" : factor(1, a)}²${factor(1, b)} ${op} 0. Look carefully at what occurs at each zero.`,
-      [
-        [`Value of the left side at x = ${num(test)}`, f(test)],
-        solutionField(bounds, sign, op),
-        ["Number of integers from −8 to 8 that are solutions", countIntegers(f, op, 8)],
-      ],
-      `${SIGN_HINT} A squared factor is never negative.`,
-    );
-  },
-  (i) => {
-    const [p, r, s] = [
-      [1, 2, 3],
-      [2, -3, 1],
-      [1, -4, 5],
-      [3, 2, -2],
-      [1, -6, -1],
-      [2, 1, 4],
-      [1, -2, 6],
-      [2, 5, -1],
-      [4, -3, 2],
-      [1, 1, 7],
-      [2, -7, 0],
-      [3, -1, 3],
-      [1, -5, 3],
-      [2, 9, 1],
-      [5, -2, 2],
-    ][i];
-    const op = OPS[(i + Math.floor(i / 4) * 3 + 2) % 4];
-    const sign = i % 5 === 3 ? -1 : 1;
-    const [a, b, c] = [sign * p, -sign * (p * s + r), sign * r * s];
-    const f = (x: number) => a * x * x + b * x + c;
-    const bounds = (
-      [
-        [ratio(r, p), r / p, 1],
-        [num(s), s, 1],
-      ] as Bound[]
-    ).sort((u, v) => u[1] - v[1]);
-    return q(
-      `Use a sign chart to solve ${quadratic(a, b, c)} ${op} 0. First find the two boundary values. ${FRACTION_NOTE}`,
-      [
-        ["Smaller boundary value", bounds[0][1]],
-        ["Larger boundary value", bounds[1][1]],
-        solutionField(bounds, sign, op),
-        ["Number of integers from −8 to 8 that are solutions", countIntegers(f, op, 8)],
-      ],
-      "Set the quadratic expression equal to 0 and factor it. Then test one value in each of the three intervals.",
-    );
-  },
-  (i) => {
-    const op = OPS[(i + Math.floor(i / 4) * 2) % 4];
-    const difference = i % 2 === 0;
-    const [k, r, t] = [
-      [3, 1, 0],
-      [4, -2, 5],
-      [2, 4, 0],
-      [1, -5, 2],
-      [4, -1, 0],
-      [9, 0, 3],
-      [5, 2, 0],
-      [2, -3, 1],
-      [3, -5, 0],
-      [5, 1, 6],
-      [2, 0, 0],
-      [7, -6, -2],
-      [4, 6, 0],
-      [3, -4, 3],
-      [5, -3, 0],
-    ][i];
-    const sign = i % 6 > 3 ? -1 : 1;
-    const f = (x: number) =>
-      sign * (difference ? (x * x - k * k) * (x - r) : (x * x + k) * (x - r) * (x - t));
-    const roots = (difference ? [-k, k, r] : [r, t]).sort((a, b) => a - b);
-    const text = difference
-      ? `${factor(1, r)}(x² − ${k * k})`
-      : `(x² + ${k})${factor(1, r)}${factor(1, t)}`;
-    const test = [0, 1, -1].find((x) => !roots.includes(x)) ?? 0;
-    return q(
-      `Use a sign chart to solve ${sign < 0 ? "−" : ""}${text} ${op} 0.`,
-      [
-        ["Number of boundary values on the sign chart", roots.length],
-        [`Value of the left side at x = ${num(test)}`, f(test)],
-        solutionField(
-          roots.map((x): Bound => [num(x), x, 1]),
-          sign,
-          op,
-        ),
-        ["Number of integers from −8 to 8 that are solutions", countIntegers(f, op, 8)],
-      ],
-      `${SIGN_HINT} First decide how many real zeros the factor with x² has.`,
-    );
-  },
-);
+const signCharts = (i: number) => {
+  const roots = at(threeRoots, i);
+  const alone = (i + Math.floor(i / 15)) % 3;
+  const [u, v] = roots.filter((_, j) => j !== alone);
+  // In each fourth question, the linear factor is squared.
+  const m = i % 4 === 3 ? 2 : 1;
+  const op = OPS[(i + Math.floor(i / 4) + 2 * Math.floor(i / 45)) % 4];
+  const sign = i % 3 === 2 ? -1 : 1;
+  const f = (x: number) => sign * (x - roots[alone]) ** m * (x - u) * (x - v);
+  const test = [0, 1, -1].find((x) => !roots.includes(x)) ?? 0;
+  return q(
+    `Use a sign chart to solve ${sign < 0 ? "−" : ""}${factor(1, roots[alone])}${sup(m)}(${quadratic(1, -u - v, u * v)}) ${op} 0. First factor the trinomial.${m > 1 ? " Look carefully at what occurs at each zero." : ""}`,
+    [
+      ["Smallest boundary value", roots[0]],
+      ["Middle boundary value", roots[1]],
+      ["Largest boundary value", roots[2]],
+      [`Value of the left side at x = ${num(test)}`, f(test)],
+      solutionField(
+        roots.map((r, j): Bound => [num(r), r, j === alone ? m : 1]),
+        sign,
+        op,
+      ),
+      ["Number of integers from −8 to 8 that are solutions", countIntegers(f, op, 8)],
+    ],
+    `${SIGN_HINT}${m > 1 ? " A squared factor is never negative." : ""}`,
+  );
+};
 
 const entry = (id: string, make: SkillQuestions["make"]): SkillQuestions => ({
   id: `math.us-hs.skill.${id}`,
@@ -2535,18 +2240,27 @@ const entry = (id: string, make: SkillQuestions["make"]): SkillQuestions => ({
 
 export const b11: SkillQuestions[] = [
   entry("solve-quadratic-equations-by-factoring", byFactoring),
+  entry("solve-quadratic-equations-by-factoring-a-leading-coefficient", byGroupingFirst),
+  entry("solve-quadratic-equations-with-a-common-factor", byCommonFactor),
+  entry("solve-quadratic-equations-with-special-factoring-patterns", byPattern),
   entry("solve-quadratic-equations-using-the-square-root-property", bySquareRoots),
+  entry("simplify-square-root-property-solutions-with-radicals", byRadicals),
+  entry("use-the-square-root-property-with-a-perfect-square-trinomial", byPerfectSquare),
   entry("find-the-value-of-c-that-completes-the-square-for-a-trinomia", completeSquare),
   entry("use-the-quadratic-formula-to-solve-equations", byFormula),
+  entry("simplify-exact-solutions-of-the-quadratic-formula", simplifyFormula),
   entry("find-compositions-of-functions", composition),
+  entry("find-compositions-with-a-quadratic-outside-function", quadraticComposition),
   entry("apply-reciprocal-and-quotient-identities-to-simplify-and-eva", reciprocal),
   entry("simplify-expressions-with-reciprocal-and-quotient-identities", simplifyByIdentity),
   entry("apply-sin-cos-1-and-its-pythagorean-variants", pythagorean),
   entry("use-pythagorean-identities-to-find-missing-trig-values-and-s", missingValues),
   entry("rewrite-expressions-with-the-pythagorean-identities", rewritePythagorean),
+  entry("simplify-expressions-with-several-trigonometric-identities", simplifyPythagorean),
   entry("apply-sum-and-difference-identities-for-sine-cosine-and-tang", sumIdentities),
   entry("evaluate-angle-sums-and-differences", angleSums),
   entry("apply-double-angle-identities-for-sine-cosine-all-three-form", doubleAngles),
+  entry("apply-double-angle-identities-with-a-missing-value", doubleWithQuadrant),
   entry("calculate-average-rate-of-change-from-a-table", fromTable),
   entry("calculate-average-rate-of-change-from-an-equation", fromEquation),
   entry("find-and-interpret-the-average-rate-of-change", findAndInterpret),

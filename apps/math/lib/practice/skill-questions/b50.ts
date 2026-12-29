@@ -18,6 +18,9 @@ const rotate =
   (...cases: ((i: number) => Question)[]) =>
   (seed: number) =>
     cases[seed % cases.length](Math.floor(seed / cases.length));
+/** Some cases of a question set that has n cases. They keep the order 0, 1, 2 for i. */
+const only = (make: (seed: number) => Question, n: number, ...cases: number[]) =>
+  cases.map((c) => (i: number) => make(n * i + c));
 /** Puts a list in a mixed order that is always the same. */
 const mixed = <T>(list: T[]) => {
   const result = [...list];
@@ -255,26 +258,6 @@ const specialAbsoluteSets = rotate(
         pick("Solution set of statement 2", SETS, setOf(two, N)),
       ],
       SET_HINT,
-    );
-  },
-  (i) => {
-    const [a, b, n, c] = at(isolateRows, i + 80);
-    const down = i % 2 === 1;
-    // The line is above, below, above ... the extreme value in a mixed order.
-    const above = [true, false, false, true, true, false][i % 6];
-    const k = c + (above ? n : -n);
-    const op = at(["=", ">", "<", "≥", "≤", ">"], i);
-    const inside = `|${sum([1, "x"], [b, ""])}|`;
-    const f = down ? `${num(c)} − ${a}${inside}` : isolated(a, b, c);
-    const verdict = setOf(down ? FLIP[op] : op, (k - c) / (down ? -a : a));
-    return q(
-      `Think about the graph of y = ${f}. Find the vertex. Then compare the graph with the line y = ${num(k)} and describe the solution set of ${f} ${op} ${num(k)}.`,
-      [
-        ["x-value of the vertex", -b],
-        [`${down ? "Greatest" : "Least"} value of y on the graph`, c],
-        pick("Solution set", SETS, verdict),
-      ],
-      "Find the x-value that makes the absolute value 0. Decide if the V opens up or down. Then compare each y-value of the graph with the line.",
     );
   },
   (i) => {
@@ -642,18 +625,6 @@ const rationalExponentProblems = rotate(
     );
   },
   (i) => {
-    const length = at([22, 30, 47, 55, 68, 75, 90, 110, 130, 150], i);
-    const mass = at([20, 35, 50, 12, 60, 45, 28, 75, 90, 15], i);
-    return q(
-      `Use a calculator. A pendulum with a length of p centimeters has a period of t = 0.2 · p^(1/2) seconds. An animal with a mass of w kilograms needs E = 70 · w^(3/4) Calories each day. Find t for p = ${length} and E for w = ${mass}.`,
-      [
-        ["t (seconds, to the nearest hundredth)", round(0.2 * Math.sqrt(length), 2)],
-        ["E (Calories, to the nearest whole number)", Math.round(70 * mass ** 0.75)],
-      ],
-      "Put parentheses around the fraction in the exponent. Do not round before the last step.",
-    );
-  },
-  (i) => {
     const w = at([1, 16, 81], i);
     const times = at([16, 81, 256, 625], i);
     const k = at([70, 60], Math.floor(i / 3));
@@ -954,30 +925,6 @@ const radicalMeasures = rotate(
       "Simplify the base and the height. The perimeter is the sum of the three sides. The area of a triangle is half of the base times the height.",
     );
   },
-  (i) => {
-    const [m, n, r] = at(sameRadicand, i + 35);
-    const third = at([1, 2, 3, 4], i);
-    const total = m + n + third;
-    return q(
-      `A ${at(["hiking trail", "bicycle route", "boat race"], i)} has three straight sections. The full length is ${rad(total * total * r)} km. The first section is ${rad(m * m * r)} km long. The second section is ${rad(n * n * r)} km long. Find the exact length of the first two sections together and of the third section. Write each length as a multiple of ${rad(r)}.`,
-      [
-        [`First two sections: coefficient of ${rad(r)} (km)`, m + n],
-        [`Third section: coefficient of ${rad(r)} (km)`, third],
-      ],
-      "Write each length as a multiple of the same radical. Then add the known sections. Subtract their sum from the full length.",
-    );
-  },
-  (i) => {
-    const [m, n, r] = at(sameRadicand, i + 50);
-    return q(
-      `Two square floors touch along one side. They start at the same straight wall, one after the other. The areas are ${m * m * r} m² and ${n * n * r} m². The side of a square floor is the square root of its area. Find the total length of wall behind the two floors. Then find the perimeter of the larger floor. Write each answer as a multiple of ${rad(r)}.`,
-      [
-        [`Length of wall: coefficient of ${rad(r)} (m)`, m + n],
-        [`Perimeter of the larger floor: coefficient of ${rad(r)} (m)`, 4 * m],
-      ],
-      "Write the side of each square as a radical and simplify it. Then add the two sides.",
-    );
-  },
 );
 
 // ---------- 684, 685: exponential models and equations ----------
@@ -987,26 +934,30 @@ const direction = (grows: boolean) => pick("Type of change", DIRECTION, DIRECTIO
 const interpretExponentialModels = rotate(
   (i) => {
     const p = at([5, 3, 8, 12, 4, 6], i);
-    const steps = at([2, 3, 4], i);
-    const start = at([640, 480, 320, 960, 1600], i);
-    const third = i % 4 === 3;
-    const a = third ? (start / 160) * 162 : start;
-    const down = third ? 3 : 2;
+    const [top, bottom] = at(
+      [
+        [1, 2],
+        [3, 4],
+        [4, 5],
+        [1, 4],
+        [2, 5],
+      ],
+      i,
+    );
+    const a = at([800, 400, 1200, 2000], i);
+    const time = at(["years", "hours", "days"], i);
     return q(
-      `A sample of a chemical has a mass of M = ${big(a)}(1/${down})^(t/${p}) grams after t ${at(["years", "hours", "days"], i)}. Explain the parts of the model.`,
+      `A sample of a chemical has a mass of M = ${big(a)}(${top}/${bottom})^(t/${p}) grams after t ${time}. Explain the parts of the model.`,
       [
         ["Mass at the start (grams)", a],
         [
-          `Time in which the mass changes to 1/${down} of its value (${at(["years", "hours", "days"], i)})`,
-          p,
+          `Percent of change in each period of ${p} ${time} (enter a positive number)`,
+          tidy(100 - (100 * top) / bottom),
         ],
-        [
-          `Mass after ${p * steps} ${at(["years", "hours", "days"], i)} (grams)`,
-          tidy(a / down ** steps),
-        ],
+        [`Mass after ${2 * p} ${time} (grams)`, tidy(a * (top / bottom) ** 2)],
         direction(false),
       ],
-      "At the start, t = 0. The power changes by one factor each time the exponent t/n increases by 1.",
+      "At the start, t = 0. The mass is multiplied by the fraction each time the exponent increases by 1. Write the fraction as a percent and compare it with 100%.",
     );
   },
   (i) => {
@@ -1033,48 +984,27 @@ const interpretExponentialModels = rotate(
     );
   },
   (i) => {
-    const a = at([6250, 4000, 35000, 1200, 80000, 270, 5400], i);
-    const tenth = at([1, 2, 5], i);
-    const period = 10 / tenth;
     const grows = i % 2 === 1;
-    const [thing, unit] = grows
-      ? ["The number of bacteria in a dish is", "bacteria"]
-      : ["The area of undeveloped land in a region is", "hectares"];
-    const time = grows ? "hours" : "months";
-    const n = grows ? 2 : 1;
+    const a = at([6000, 4000, 35000, 1200, 80000, 2400, 5400], i);
+    const factor = grows
+      ? at([1.25, 1.4, 1.05, 1.5], i >> 1)
+      : at([0.8, 0.95, 0.7, 0.6, 0.85], i >> 1);
+    const p = at([3, 10, 4, 5, 6, 12, 8], i + (i >> 2));
+    const [thing, unit, time] = grows
+      ? ["The number of bacteria in a dish is", "bacteria", "hours"]
+      : ["The area of undeveloped land in a region is", "hectares", "months"];
     return q(
-      `${thing} A = ${big(a)} · 10^(${grows ? "" : "−"}0.${tenth}t)${grows ? "" : " hectares"} after t ${time}. Explain the model.`,
+      `${thing} A = ${big(a)}(${num(factor)})^(t/${p}) ${unit} after t ${time}. Explain the model.`,
       [
         [`Amount at the start (${unit})`, a],
-        [`A(${n * period}), the amount after ${n * period} ${time}`, grows ? a * 100 : a / 10],
-        [`Number of ${time} in which the amount changes by a factor of 10`, period],
+        [
+          `Percent of change in each period of ${p} ${time} (enter a positive number)`,
+          tidy(Math.abs(factor - 1) * 100),
+        ],
+        [`Amount after ${p} ${time} (${unit})`, tidy(a * factor)],
         direction(grows),
       ],
-      "Put t = 0 in the model. Then find the value of t that makes the exponent equal to 1 or −1.",
-    );
-  },
-  (i) => {
-    const b = at([2, 3, 4, 5], i);
-    const p = at([6, 8, 7, 10, 12], i);
-    const a = at([40, 120, 25, 60, 15, 8], i);
-    const steps = at([3, 2, 2], i);
-    const meanings = [
-      `The amount is ${b} times as large after each ${p} hours`,
-      `The amount is ${p} times as large after each ${b} hours`,
-      `The amount increases by ${b} after each ${p} hours`,
-      `The amount is ${b} times as large after each hour`,
-    ];
-    const plain = i % 3 === 1;
-    return q(
-      plain
-        ? `A cell culture has N = ${a} · ${b}ᵗ cells after t hours. A student says: “The number is ${b} times as large after each ${p} hours.” Find the correct meaning of ${b} and t. Then find N after 2 hours.`
-        : `A cell culture has N = ${a} · ${b}^(t/${p}) cells after t hours. Find the meaning of ${b} and t/${p}. Then find N after ${p * steps} hours.`,
-      [
-        ["Number of cells at the start", a],
-        [`Number of cells after ${plain ? 2 : p * steps} hours`, a * b ** (plain ? 2 : steps)],
-        pick("Meaning of the power", meanings, meanings[plain ? 3 : 0]),
-      ],
-      "Find how many times the factor is used after a given number of hours. It is used one time when the exponent is 1.",
+      "Put t = 0 in the model. Then find the value of t that makes the exponent equal to 1. Compare the number in the parentheses with 1.",
     );
   },
   (i) => {
@@ -1131,11 +1061,10 @@ const appliedExponentialEquations = rotate(
     const a = at([120, 40, 96, 15, 200], i);
     const [start, unit, subject] = at(GROWERS, i);
     return q(
-      `${start} ${a} ${unit}. ${subject} ${MULTIPLY[b]} every ${p} hours. The model is N = a · b^(t/p), where t is the time in hours. Write the model. Then find when there are ${big(a * b ** k)} ${unit}.`,
+      `${start} ${a} ${unit}. ${subject} ${MULTIPLY[b]} every ${p} hours. The model is N = ${a} · ${b}^(t/${p}), where t is the time in hours. Find when there are ${big(a * b ** k)} ${unit}.`,
       [
-        ["a", a],
-        ["b", b],
-        ["p", p],
+        [`${big(a * b ** k)} ÷ ${a}`, b ** k],
+        [`Exponent of the power of ${b}`, k],
         ["Time t (hours)", k * p],
       ],
       COMMON_HINT,
@@ -1146,10 +1075,10 @@ const appliedExponentialEquations = rotate(
     const k = at([3, 4, 5, 6], i);
     const last = at([10, 25, 7, 40, 15], i);
     return q(
-      `A sample of a radioactive material has a mass of ${big(last * 2 ** k)} grams. Half of the mass decays every ${p} days. Write an equation with the base 1/2. Then find when ${last} grams are left.`,
+      `A sample of a radioactive material has a mass of ${big(last * 2 ** k)} grams. Half of the mass decays every ${p} days. The mass after t days is M = ${big(last * 2 ** k)}(1/2)^(t/${p}) grams. Find when ${last} grams are left.`,
       [
         ["Mass that is left ÷ mass at the start (enter a fraction)", 1 / 2 ** k],
-        ["Number of half-lives", k],
+        ["Exponent of the power of 1/2", k],
         ["Time (days)", k * p],
       ],
       COMMON_HINT,
@@ -1240,34 +1169,18 @@ const totals = chosen(
 const ADD_HINT = "Write a sum of the areas. Combine the terms that have the same variable part.";
 const addAreas = rotate(
   (i) => {
-    const n = at([2, 3, 4, 5, 6], i);
-    const [h, r] = at(
-      [
-        [2, 0.5],
-        [3, 1],
-        [1.6, 0.5],
-        [4, 2],
-        [2.5, 1.5],
-        [1.4, 0.3],
-      ],
-      i,
-    );
+    const [n, m] = [at([2, 3, 4, 5], i), at([3, 5, 1, 2, 4, 6], i + Math.floor(i / 12))];
     return q(
-      `A company paints ${n} identical closed cylindrical drums. Each drum has a surface area of S = 2πrh + 2πr². Write the total surface area as Aπrh + Bπr². Then find the total for h = ${h} m and r = ${r} m.`,
+      `A closed drum has a surface area of 2πrh + 2πr². An open drum of the same size has no top. Its surface area is 2πrh + πr². A worker paints ${n} closed drums and ${m} open ${m === 1 ? "drum" : "drums"}. Write the total painted area as Aπrh + Bπr².`,
       [
-        ["A", 2 * n],
-        ["B", 2 * n],
-        [
-          "Total surface area (square meters, to the nearest tenth)",
-          round(2 * n * Math.PI * r * (h + r), 1),
-        ],
+        ["A", 2 * n + 2 * m],
+        ["B", 2 * n + m],
       ],
-      "Add the surface area of each drum. Then substitute h and r in the total. Use the π key and round only the last result.",
+      ADD_HINT,
     );
   },
   (i) => {
     const [a, b, c, d, e, f] = at(totals, i);
-    const x = at([3, 4, 5, 10], i);
     const [one, two] = at(
       [
         ["living room", "kitchen"],
@@ -1277,12 +1190,11 @@ const addAreas = rotate(
       i,
     );
     return q(
-      `The area of a ${one} is ${poly([a, b, c])} square feet. The area of a ${two} is ${poly([d, e, f])} square feet. Write the total area in standard form. Then find the total area when x = ${x}.`,
+      `The area of a ${one} is ${poly([a, b, c])} square feet. The area of a ${two} is ${poly([d, e, f])} square feet. Write the total area in standard form.`,
       [
         ["Coefficient of x²", a + d],
         ["Coefficient of x", b + e],
         ["Constant term", c + f],
-        [`Total area when x = ${x} (square feet)`, (a + d) * x * x + (b + e) * x + c + f],
       ],
       ADD_HINT,
     );
@@ -1317,17 +1229,12 @@ const addAreas = rotate(
   (i) => {
     const [a, b, c, d, e, f] = at(totals, i + 120);
     const [g, h, k] = [at([1, 2, 3], i), at([-4, 5, -5, 2], i), at([12, 20, 15], i + 1)];
-    const x = at([4, 6, 5, 8], i);
     return q(
-      `A floor plan has three rooms. Their areas in square meters are ${poly([a, b, c])}, ${poly([d, e, f])} and ${poly([g, h, k])}. Write the total area in standard form. Then find the total area when x = ${x}. Enter 0 for a term that is not in the answer.`,
+      `A floor plan has three rooms. Their areas in square meters are ${poly([a, b, c])}, ${poly([d, e, f])} and ${poly([g, h, k])}. Write the total area in standard form. Enter 0 for a term that is not in the answer.`,
       [
         ["Coefficient of x²", a + d + g],
         ["Coefficient of x", b + e + h],
         ["Constant term", c + f + k],
-        [
-          `Total area when x = ${x} (square meters)`,
-          (a + d + g) * x * x + (b + e + h) * x + c + f + k,
-        ],
       ],
       ADD_HINT,
     );
@@ -1399,23 +1306,6 @@ const identifyPolynomials = rotate(
     );
   },
   (i) => {
-    const h = at([5, -3, 2, 7, -4, -8, 9], i);
-    const k = at([7, 4, -2, 11, -6], i);
-    const c = at([4, 6, 3, 9], i);
-    const rational = `${c}/(x${h < 0 ? " + " : " − "}${Math.abs(h)})`;
-    const root = `√(m${k < 0 ? " + " : " − "}${Math.abs(k)})`;
-    const swap = i % 2 === 1;
-    const fields: Field[][] = [
-      [expressionField(swap ? "B" : "A", 1), ["Value of x that is not permitted", h]],
-      [expressionField(swap ? "A" : "B", 2), ["Least value of m that is permitted", k]],
-    ];
-    return q(
-      `Decide if each expression is a polynomial. A: ${swap ? root : rational}. B: ${swap ? rational : root}. A polynomial permits all real numbers. These expressions have restrictions. Find the restriction on x and the restriction on m for real numbers.`,
-      (swap ? fields.toReversed() : fields).flat(),
-      "A denominator cannot be 0. The number in a square root cannot be negative. Use these two facts to find the restrictions.",
-    );
-  },
-  (i) => {
     const kinds = [0, 0];
     kinds.splice(i % 3, 0, 1 + (Math.floor(i / 3) % 3));
     const three = kinds.map((k, j) => sample(k, 3 * i + 2 * j + 1));
@@ -1426,20 +1316,6 @@ const identifyPolynomials = rotate(
         ["Greatest degree", Math.max(...three.map(([, d]) => d))],
       ],
       POLY_HINT,
-    );
-  },
-  (i) => {
-    const s = at([4, 3, 6, 5, 2, 7], i);
-    const c = at([5, 2, 7, 3, 8], i);
-    const n = at([s + 3, s - 1, s, s - 2], i);
-    return q(
-      `The number n is an integer. The expression is E = ${c}xⁿ · x${sup(-s)} + ${c + 1}x. This is E = ${c}x^(n − ${s}) + ${c + 1}x. Find the least integer n that makes E a polynomial. Then test n = ${n}.`,
-      [
-        ["Least integer n", s],
-        [`Exponent of the first term when n = ${n}`, n - s],
-        pick("E for the tested number", KINDS.slice(0, 3), KINDS[n >= s ? 0 : 1]),
-      ],
-      "The exponent of x in each term of a polynomial is 0 or a positive integer. Use this fact for the exponent of the first term.",
     );
   },
 );
@@ -1644,22 +1520,6 @@ const primeRows = later(() =>
   ),
 );
 const pairedRows = (prime: number) => primeRows().filter((r) => r[2] === prime);
-const leadRows = later(() =>
-  mixed(
-    [2, 3, 5, 4, 6].flatMap((a) =>
-      [-3, 2, 5, -4, 7].flatMap((c) =>
-        [1, 3, 5, 7, 9, 11, 13]
-          .filter((b) => ![2, 3, 5].some((d) => a % d === 0 && b % d === 0 && c % d === 0))
-          .map((b) => [a, b, c, split(a * c, b) ? 0 : 1]),
-      ),
-    ),
-  ),
-);
-const BINOMIALS = [
-  "Prime",
-  "It factors: the terms have a common factor",
-  "It factors: it is a difference of squares",
-];
 const primePolynomials = rotate(
   (i) => {
     const [c, b, prime] = at(() => pairedRows(i % 2), Math.floor(i / 2));
@@ -1696,47 +1556,23 @@ const primePolynomials = rotate(
   },
   (i) => {
     const prime = [1, 0, 0, 1][i % 4];
-    const rows = leadRows().filter((r) => r[3] === prime);
-    const other = leadRows().filter((r) => r[3] !== prime);
-    const [a, b, c] = at(rows, i);
-    const [d, e, f] = at(other, i + 3);
-    const [good, first] = prime ? [[d, e, f], true] : [[a, b, c], false];
-    const [m, n] = split(good[0] * good[2], good[1])!;
+    const [c, b] = at(() => pairedRows(prime), i);
+    const [f, e] = at(() => pairedRows(1 - prime), i + 3);
+    const [s, u] = [i % 3 === 1 ? -1 : 1, i % 5 === 2 ? -1 : 1];
+    const [constant, middle] = prime ? [f, u * e] : [c, s * b];
+    const [m, n] = split(constant, middle)!;
     return q(
-      `One of these trinomials is prime over the integers. Trinomial 1: ${poly([a, b, c])}. Trinomial 2: ${poly([d, e, f])}. For each one, look for two integers m and n. Their product is the first coefficient times the constant term. Their sum is the middle coefficient. Give m and n for the trinomial that factors, with m < n.`,
+      `One of these trinomials is prime over the integers. Trinomial 1: ${poly([1, s * b, c])}. Trinomial 2: ${poly([1, u * e, f])}. For each one, look for two integers m and n. Their product is the constant term. Their sum is the middle coefficient. Give m and n for the trinomial that factors, with m < n.`,
       [
         pick(
           "Prime trinomial",
           ["Trinomial 1", "Trinomial 2"],
-          first ? "Trinomial 1" : "Trinomial 2",
+          prime ? "Trinomial 1" : "Trinomial 2",
         ),
         ["m", m],
         ["n", n],
       ],
       PRIME_HINT,
-    );
-  },
-  (i) => {
-    const [k, s, n] = [at([3, 5, 2, 7], i), at([5, 7, 4, 9, 6], i), at([7, 3, 10, 13, 11, 6], i)];
-    const v = at(["x", "y", "m"], i);
-    const lists: string[][] = [
-      [`${v}² + ${s * s}`, `${v}² − ${n}`, `4${v}² + ${n % 2 ? n * n : 49}`],
-      [`${k}${v}² + ${k * n}`, `${k}${v}² − ${k * (n + 1)}${v}`, `${k}${v}² + ${k * s * s}`],
-      [`${v}² − ${s * s}`, `9${v}² − ${n % 3 === 0 ? 25 : n * n}`, `${v}⁴ − ${s * s}`],
-    ];
-    const order = [
-      [0, 1, 2],
-      [2, 0, 1],
-      [1, 2, 0],
-      [0, 2, 0],
-      [2, 0, 0],
-      [0, 0, 1],
-    ][i % 6];
-    const three = order.map((t, j) => lists[t][(i + j) % 3]);
-    return q(
-      `Classify each binomial over the integers. A: ${three[0]}. B: ${three[1]}. C: ${three[2]}.`,
-      order.map((t, j) => pick(`Binomial ${"ABC"[j]}`, BINOMIALS, BINOMIALS[t])),
-      "Look for a common factor first. Then check if the binomial has the form a² − b². Remember that both terms must be perfect squares.",
     );
   },
   (i) => {
@@ -1789,59 +1625,29 @@ const specialAreas = rotate(
     );
   },
   (i) => {
-    const [a, b] = at(squares, i + 5);
-    const s = i % 2 ? 1 : -1;
-    return q(
-      `A square ${at(["tile", "window", "mirror"], i)} has an area of ${poly([a * a, 2 * a * b * s, b * b])} cm², where x > ${b}. The side is (ax + b) cm long with a > 0. Find a and b with their signs. Then write the perimeter as mx + n.`,
-      [
-        ["a", a],
-        ["b", b * s],
-        ["Perimeter: m", 4 * a],
-        ["Perimeter: n", 4 * b * s],
-      ],
-      "Take the square roots of the first term and the last term. The sign of the middle term shows the sign between them.",
-    );
-  },
-  (i) => {
     const [a, b] = at(squares, i + 10);
-    const k = at([2, 3, 5, 4], i);
-    return q(
-      `A box has a volume of ${poly([k * a * a, 0, -k * b * b, 0])} cubic inches, where x > ${b}. The height is the greatest common factor of the two terms, and it is kx. The length and the width are (ax + b) and (ax − b) with positive numbers a and b. Factor the volume completely.`,
+    const x = at([10, 11, 20, 12], i);
+    const [outer, hole] = at(
       [
-        ["k", k],
+        ["lawn", "pond"],
+        ["courtyard", "fountain"],
+        ["floor", "rug"],
+      ],
+      i,
+    );
+    return q(
+      `A square ${outer} has sides of ${poly([a, 0])} feet. A square ${hole} with sides of ${b} feet covers a part of it. The area that remains is ${poly([a * a, 0, -b * b])} square feet. Factor this area as (ax + b)(ax − b) with positive numbers a and b. Then use the factors to find the area when x = ${x}.`,
+      [
         ["a", a],
         ["b", b],
+        [`Area when x = ${x} (square feet)`, a * a * x * x - b * b],
       ],
-      "Take out the greatest common factor first. Then look at the form of the binomial that stays in the parentheses.",
+      "Write each term as a square. Then use the pattern for a difference of squares. Put the value of x in each factor before you multiply.",
     );
   },
   (i) => {
-    const [a, b] = at(squares, i + 15);
-    const k = at([3, 2, 5], i);
-    const s = i % 2 ? -1 : 1;
-    return q(
-      `A box with a square base has a volume of ${poly([k * a * a, 2 * k * a * b * s, k * b * b, 0])} cubic centimeters, where x > ${b}. The height is kx, the greatest common factor of the terms. Each side of the base is (ax + b) cm long with a > 0. Find k, a and b. Give b with its sign.`,
-      [
-        ["k", k],
-        ["a", a],
-        ["b", b * s],
-      ],
-      "Take out the greatest common factor first. Then check if the trinomial in the parentheses is a perfect square.",
-    );
-  },
-  (i) => {
-    const [a, b] = at(squares, i + 20);
-    if (i % 2)
-      return q(
-        `A designer wants a square sign. Its area must be ${a === 1 ? "" : a * a}x² + kx + ${b * b} square feet, where k is positive. Find k so that the area is a perfect square trinomial. Then write the side as (ax + b) feet with positive a and b.`,
-        [
-          ["k", 2 * a * b],
-          ["a", a],
-          ["b", b],
-        ],
-        "Take the square roots of the first term and the last term. Then use the pattern for the middle term of the square of a sum.",
-      );
-    const side = b + at([11, 14, 8, 20, 13], i / 2);
+    const b = 2 + ((i * 5) % 11);
+    const side = b + at([11, 14, 8, 20, 13], i);
     return q(
       `A square metal sheet has sides of y inches. A worker cuts a square with sides of ${b} inches out of one corner. The area that remains is y² − ${b * b} square inches. The worker cuts and moves one part to make a rectangle with the same area. Factor the area to find the rectangle. Then find its sides when y = ${side}.`,
       [
@@ -2139,7 +1945,13 @@ export const b50: SkillQuestions[] = [
     id: `${ID}multiply-polynomials-in-real-world-area-and-geometric-contex`,
     make: multiplyAreas,
   },
-  { id: `${ID}source-objective-3-3`, make: primePolynomials },
+  {
+    id: `${ID}source-objective-3-3`,
+    make: rotate(
+      ...only(primePolynomials, 4, 0, 1, 3),
+      ...only(primePolynomials, 4, 2, 2).map((make, k) => (i: number) => make(2 * i + k)),
+    ),
+  },
   { id: `${ID}source-objective-4-3`, make: specialAreas },
   {
     id: `${ID}interpret-zeros-of-a-quadratic-function-in-real-world-contex`,

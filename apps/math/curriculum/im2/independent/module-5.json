@@ -31,7 +31,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.5.1.identify-and-name-circles-radii-chords-and-diameters-use-the",
+        "skill": "math.us-hs.skill.solve-linear-equations-that-have-the-variable-on-both-sides",
         "question": "A circle has center M. Point T is on the circle. MT = 2x + 3 feet. A diameter of the circle is 5x − 1 feet long. Find the radius in feet.",
         "answer": 17,
         "wrong": [
@@ -72,7 +72,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.5.2.find-central-angle-measures-and-arc-measures-in-degrees-clas",
+        "skill": "math.us-hs.skill.write-and-solve-equations-for-arc-measures",
         "question": "Three radii divide a circle into three central angles. The angles measure (2x)°, (3x)° and (4x)°. Find the measure of the largest central angle in degrees.",
         "answer": 160,
         "answerFormat": "degrees",
@@ -86,7 +86,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.5.2.convert-between-degree-measure-and-radian-measure-find-arc-l",
+        "skill": "math.us-hs.skill.convert-between-degrees-and-radians",
         "question": "Convert 150° to radians. Give the answer in terms of π.",
         "answer": "5π/6",
         "answerFormat": "piMultiple",
@@ -100,7 +100,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.5.2.convert-between-degree-measure-and-radian-measure-find-arc-l",
+        "skill": "",
         "question": "The minute hand of a clock is 18 cm long. It moves for 20 minutes. Find the distance that the tip of the hand moves, in centimeters. Give the answer in terms of π.",
         "answer": "12π",
         "answerFormat": "piMultiple",
@@ -131,7 +131,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.5.3.use-relationships-among-arcs-chords-and-central-angles-apply",
+        "skill": "math.us-hs.skill.use-equal-chords-and-equal-arcs-to-find-arc-measures",
         "question": "In one circle, chords AB and CD have the same length. Minor arc AB measures (4x + 10)°. Minor arc CD measures (6x − 24)°. Find the measure of minor arc AB in degrees.",
         "answer": 78,
         "answerFormat": "degrees",
@@ -422,7 +422,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.5.8.write-the-equation-of-a-parabola-given-the-focus-and-directr",
+        "skill": "math.us-hs.skill.find-the-focus-and-directrix-from-the-equation-of-a-parabola",
         "question": "A parabola has the equation (x − 3)² = −12(y − 4). Find its focus. Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(3,1)",
@@ -455,7 +455,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.5.8.apply-parabolic-equations-to-real-world-contexts-highways-tu",
+        "skill": "",
         "question": "The roof of a tunnel has the shape of the parabola x² = −16y. The units are feet. The top of the roof is at (0, 0). The road is on the line y = −9. Find the width of the tunnel at the road in feet.",
         "answer": 24,
         "wrong": [

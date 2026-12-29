@@ -51,8 +51,6 @@ const sum = (...terms: [coefficient: number, name: string][]) =>
 const poly = (a: number, b: number, c: number, x = "x") => sum([a, `${x}²`], [b, x], [c, ""]);
 /** The rule a(x − h)² + k in expanded form. */
 const expanded = (a: number, h: number, k: number) => poly(a, -2 * a * h, a * h * h + k);
-const vertexForm = (a: number, h: number, k: number) =>
-  sum([a, h ? `(x ${h > 0 ? "−" : "+"} ${Math.abs(h)})²` : "x²"], [k, ""]);
 /** The options stay in one order, so the position of the correct one gives no information. */
 const pick = (label: string, options: string[], correct: string): Field => [
   label,
@@ -99,16 +97,15 @@ const compareMaximums = rotate(
     const a = at([-1, -2, -1], i);
     const h2 = at([2, -1, 3, -2, 1, 4, -3], i * 2);
     const k2 = k + at(GAPS, i);
-    const c = k2 - at([1, 2], i) * h2 * h2;
     return q(
-      `The graph shows the function r. The quadratic function s has vertex ${pt(h2, k2)} and y-intercept ${pt(0, c)}. Sketch s. Then compare the maximum values of r and s.`,
+      `The graph shows the function r. The rule of the function s is s(x) = ${expanded(at([-1, -2], i), h2, k2)}. Find the vertex of the graph of s. Then compare the maximum values of r and s.`,
       [
         ["Maximum value of r", k],
-        ["x-coordinate of the reflection of the y-intercept of s", 2 * h2],
+        ["x-coordinate of the vertex of s", h2],
         ["Maximum value of s", k2],
         compare(WHICH, "r", "s", k, k2),
       ],
-      "Find the highest point of each graph. The maximum value is a height, so use the y-coordinate.",
+      "Read the highest point of the graph. For the rule, find the axis of symmetry and the height at the axis.",
       arc(a, h, k, ARC_DOWN),
     );
   },
@@ -133,14 +130,14 @@ const compareMaximums = rotate(
     const h2 = at([-2, 4, 1, 3, -5, 2, -4], i);
     const k2 = k + at(GAPS, i + 5);
     return q(
-      `Compare the functions p(x) = ${vertexForm(at([-2, -1, -3, -0.5], i), h, k)} and s(x) = ${expanded(at([-1, -2, -1], i), h2, k2)}. Find both maximum values. Then subtract the smaller maximum from the greater maximum. If they are equal, enter 0 for the difference.`,
+      `Compare the functions p(x) = ${expanded(at([-2, -1, -3, -1], i), h, k)} and s(x) = ${expanded(at([-1, -2, -1], i), h2, k2)}. Find both maximum values. Then subtract the smaller maximum from the greater maximum. If they are equal, enter 0 for the difference.`,
       [
         ["Maximum value of p", k],
         ["Maximum value of s", k2],
         compare(WHICH, "p", "s", k, k2),
         ["Difference of the two maximum values", Math.abs(k - k2)],
       ],
-      "One rule shows its vertex. For the other rule, find the axis of symmetry and the height at the axis.",
+      "For each rule, find the axis of symmetry. Then calculate the height at the axis.",
     );
   },
   (i) => {
@@ -154,7 +151,7 @@ const compareMaximums = rotate(
       (f: string) => `${f}(x) = ${expanded(-1, h, best)}`,
       (f: string) =>
         `${f} is quadratic with vertex ${pt(d, low)} and y-intercept ${pt(0, low + 2 * d * d)}`,
-      (f: string) => `${f}(x) = ${vertexForm(-2, h3, k2)}`,
+      (f: string) => `${f}(x) = ${expanded(-2, h3, k2)}`,
     ];
     const names = ["f", "g", "h"];
     // The function in place j has the description (j + i) mod 3.
@@ -245,32 +242,24 @@ const contextDomainRange = rotate(
     const [who, items] = at(GOODS, i);
     const best = (n / d - p / s) / 2;
     return q(
-      `${who} sells ${n} ${items} at $${p} each. For each $${s} increase in the price, it sells ${d} fewer ${items}. Let x be the number of $${s} increases. The revenue is the price times the number sold. The price does not go below $${p}, and the number sold cannot be negative. ${MODEL} Give the domain and the range of the revenue function in this context.`,
+      `${who} sells ${items}. After x price increases of $${s}, the price of one item is ${p} + ${s}x dollars and the number sold is ${n} − ${d}x. The revenue in dollars is R(x) = (${p} + ${s}x)(${n} − ${d}x). The number x and the number sold cannot be negative. ${MODEL} Give the domain and the range of R in this context.`,
       domainRangeFields(n / d, (p + s * best) * (n - d * best)),
-      "Write the number sold as an expression with x. It must be 0 or more. For the range, find the maximum revenue.",
+      "Write an inequality for the number sold and solve it. For the range, expand the rule and find the vertex.",
     );
   },
   (i) => {
-    const L = at([40, 60, 72, 100, 28, 84, 120, 52, 96, 36, 64, 88], i);
-    const wall = i % 2 === 0;
-    // Some gardens have a minimum length for the side x.
-    const least = Math.floor(i / 2) % 2 ? at([3, 2, 4, 5], i) : 0;
-    const last = L / 2;
-    const rule = wall ? `A(x) = x(${L} − 2x)` : `A(x) = x(${last} − x)`;
-    const place = wall
-      ? `You use ${L} feet of fence for three sides of a rectangular garden. A wall is the fourth side. The two sides that touch the wall are x feet long.`
-      : `You use ${L} feet of fence for all four sides of a rectangular garden. One side is x feet long.`;
-    const domains = least
-      ? [`${least} ≤ x < ${last}`, `0 < x < ${last}`, `${least} ≤ x < ${L}`, `x ≥ ${least}`]
-      : [`0 < x < ${last}`, `0 < x < ${L}`, `0 ≤ x ≤ ${L / 4}`, "x > 0"];
+    const a = at([10, 6, 14, 8, 20, 12, 5, 16, 9, 24, 7, 18], i);
+    const add = at([4, 3, 5, 7, 6, 8, 2], i);
+    const b = a + 2 * add;
+    const domains = [`0 ≤ x < ${b}`, `0 ≤ x < ${a}`, `0 ≤ x ≤ ${add}`, "x ≥ 0"];
     return q(
-      `${place} The area in square feet is ${rule}. Each side must be longer than 0 feet.${least ? ` The side x must be at least ${least} feet long.` : ""} Find the domain of A in this context. Then find the upper end of the range.`,
+      `A rectangular garden is ${a} feet wide and ${b} feet long. You add x feet to the width and take x feet from the length. The new area in square feet is A(x) = (${a} + x)(${b} − x). The number x cannot be negative, and each side must be longer than 0 feet. Find the domain of A in this context. Then find the upper end of the range.`,
       [
         pick("Domain", turn(domains, i * 3 + Math.floor(i / 4)), domains[0]),
-        ["Value of x that gives the greatest area", L / 4],
-        ["Range: largest area (ft²)", (L * L) / (wall ? 8 : 16)],
+        ["Value of x that gives the greatest area", add],
+        ["Range: largest area (ft²)", (a + add) ** 2],
       ],
-      "Write an inequality for each side length. Then find the highest point of the area function.",
+      "Write an inequality for each side length. Then expand the rule and find the vertex.",
     );
   },
   (i) => {
@@ -278,27 +267,27 @@ const contextDomainRange = rotate(
     const [who, items] = at(GOODS, i + 2);
     const best = (p / s - n / d) / 2;
     return q(
-      `${who} sells ${n} ${items} at $${p} each. For each $${s} decrease in the price, it sells ${d} more ${items}. Let x be the number of $${s} decreases. The revenue is the price times the number sold. The price does not go above $${p}, and the price cannot be negative. ${MODEL} Give the domain and the range of the revenue function in this context.`,
+      `${who} sells ${items}. After x price decreases of $${s}, the price of one item is ${p} − ${s}x dollars and the number sold is ${n} + ${d}x. The revenue in dollars is R(x) = (${p} − ${s}x)(${n} + ${d}x). The number x and the price cannot be negative. ${MODEL} Give the domain and the range of R in this context.`,
       domainRangeFields(p / s, (p - s * best) * (n + d * best)),
-      "Write the price as an expression with x. It must be 0 or more. For the range, find the maximum revenue.",
+      "Write an inequality for the price and solve it. For the range, expand the rule and find the vertex.",
     );
   },
   (i) => {
-    const T = at([5, 4, 6, 7, 3, 8], i);
-    const s = Math.min(at([1, 2, 1, 3, 1, 2, 1], i), T - 1);
-    const a = at([16, 5, 16, 5, 4], i);
-    const unit = a === 16 ? "feet" : "meters";
-    const top = (T - s) / 2;
+    const cost = at([4, 6, 10, 3, 8, 12, 5], i);
+    const half = at([5, 8, 6, 10, 4], i);
+    const d = at([2, 5, 3, 10, 4, 6], i);
+    const last = cost + 2 * half;
+    const items = at(["lamps", "shirts", "books", "mugs", "bags"], i);
     return q(
-      `You throw a ball from a platform. After t seconds, its height is h(t) = ${a}(t + ${s})(${T} − t) ${unit}. The function is in use from the throw at t = 0 until the ball is on the ground. Find the domain and the range of h in this context.`,
+      `A shop buys ${items} at $${cost} each and sells them at x dollars each. The number sold is ${d * last} − ${d}x. The profit in dollars is P(x) = (x − ${cost})(${d * last} − ${d}x). The price must not be less than the cost, and the number sold cannot be negative. ${MODEL} Give the domain and the range of P in this context.`,
       [
-        ["Domain: smallest t (seconds)", 0],
-        ["Domain: largest t (seconds)", T],
-        ["Time of the greatest height (seconds)", top],
-        [`Range: smallest height (${unit})`, 0],
-        [`Range: largest height (${unit})`, a * (top + s) * (T - top)],
+        ["Domain: smallest x", cost],
+        ["Domain: largest x", last],
+        ["Price x that gives the greatest profit", cost + half],
+        ["Range: smallest profit ($)", 0],
+        ["Range: largest profit ($)", d * half * half],
       ],
-      "Time and height cannot be negative. The axis of symmetry is halfway between the two zeros of the rule.",
+      "Write one inequality for the price and one for the number sold. For the range, expand the rule and find the vertex.",
     );
   },
   (i) => {
@@ -311,13 +300,14 @@ const contextDomainRange = rotate(
     const R = (x: number) => (p + s * x) * (n - d * x);
     const top = Math.min(best, limit);
     return q(
-      `${who} sells ${items}. After x price increases of $${s}, the revenue in dollars is R(x) = (${p} + ${s}x)(${n} − ${d}x). The owner permits from 0 to ${limit} price increases. ${MODEL} Find the range of R for this domain.`,
+      `${who} sells ${items}. After x price increases of $${s}, the revenue in dollars is R(x) = (${p} + ${s}x)(${n} − ${d}x). The price must not go above $${p + s * limit}, and x cannot be negative. ${MODEL} Find the domain and the range of R in this context.`,
       [
+        ["Domain: largest x", limit],
         ["Value of x that gives the greatest revenue", top],
         ["Range: smallest revenue ($)", Math.min(R(0), R(limit))],
         ["Range: largest revenue ($)", R(top)],
       ],
-      "Find the vertex. Check if it is in the domain. Then calculate the revenue at both ends of the domain.",
+      "Write an inequality for the price. Find the vertex. Check if it is in the domain. Then calculate the revenue at both ends of the domain.",
     );
   },
 );
@@ -698,12 +688,12 @@ const estimateRoots = rotate(
     const from = Math.floor(p) - 1;
     const xs = Array.from({ length: Math.ceil(r) + 2 - from }, (_, j) => (from + j) * step);
     return q(
-      `The table shows values of a quadratic function f: ${xs.map((x) => `f(${num(x)}) = ${num(f(x))}`).join(", ")}. Between which two consecutive x-values of the table is each zero of f?`,
+      `You want to solve a quadratic equation by graphing. The equation has zero on one side. The related function is f. The table gives points on its graph: ${xs.map((x) => `f(${num(x)}) = ${num(f(x))}`).join(", ")}. Between which two consecutive x-values of the table is each root of the equation?`,
       [
-        ["Smaller zero: the x-value before it", Math.floor(p) * step],
-        ["Smaller zero: the x-value after it", Math.ceil(p) * step + 0],
-        ["Greater zero: the x-value before it", Math.floor(r) * step],
-        ["Greater zero: the x-value after it", Math.ceil(r) * step + 0],
+        ["Smaller root: the x-value before it", Math.floor(p) * step],
+        ["Smaller root: the x-value after it", Math.ceil(p) * step + 0],
+        ["Greater root: the x-value before it", Math.floor(r) * step],
+        ["Greater root: the x-value after it", Math.ceil(r) * step + 0],
       ],
       "The graph crosses the x-axis where the value changes from positive to negative, or from negative to positive.",
     );
@@ -873,7 +863,7 @@ const oneSolution = rotate(
     ).map((d) => h + d);
     const f = (x: number) => a * (x - h) ** 2;
     return q(
-      `Solve ${expanded(a, h, 0)} = 0 by graphing. Let f(x) be the left side. Complete the table. The grid shows each point that you enter. Then find the root.`,
+      `Solve ${spread(a, -2 * a * h, a * h * h, at([4, -5, 9, -2, 6, 11, -7], i))} by graphing. Put zero on one side. Write the related function as f(x) = ax² + bx + c with a = ${num(a)}. Complete the table. The grid shows each point that you enter. Then find the root.`,
       [...xs.map((x): Field => [`f(${num(x)})`, f(x)]), ["Root of the equation", h]],
       "Calculate each value. Then use the axis of symmetry to find the vertex of the graph.",
       graphInputs(xs, xs.map(f), "The points of the table that you enter."),
@@ -910,14 +900,17 @@ const oneSolution = rotate(
     const names = ["Equation I", "Equation II", "Equation III"];
     const other = place === 0 ? 1 : 0;
     const [a2, , k2] = rules[other];
+    const texts = rules.map(([a, h, k], j) =>
+      spread(a, -2 * a * h, a * h * h + k, at([3, -6, 8, 5, -4, 10], i + j * 2)),
+    );
     return q(
-      `Three quadratic equations are given. I: ${expanded(rules[0][0], rules[0][1], rules[0][2])} = 0. II: ${expanded(rules[1][0], rules[1][1], rules[1][2])} = 0. III: ${expanded(rules[2][0], rules[2][1], rules[2][2])} = 0. Graph the related functions. Only one equation has exactly one real solution. Find it.`,
+      `Three quadratic equations are given. I: ${texts[0]}. II: ${texts[1]}. III: ${texts[2]}. Put zero on one side of each equation. Then graph the related functions. Only one equation has exactly one real solution. Find it.`,
       [
         pick("Equation with exactly one real solution", names, names[place]),
         ["The solution of this equation", h],
         [`Number of real solutions of ${names[other]}`, crossings(a2, k2)],
       ],
-      "Find the vertex of each parabola. Its height and the direction of the parabola show the number of x-intercepts.",
+      "Combine the like terms first. Then find the vertex of each parabola. Its height and the direction of the parabola show the number of x-intercepts.",
     );
   },
 );
@@ -944,16 +937,6 @@ const complexOperations = rotate(
         ...result(a * c - b * d, a * d + b * c),
       ],
       "Multiply each term of the first number by each term of the second number. Then replace i² with its value.",
-    );
-  },
-  (i) => {
-    const [a, b, c, d] = [at(REALS, i * 3), at(IMAGS, i * 2), at(REALS, i + 5), at(IMAGS, i + 4)];
-    const s = i % 3 === 0 ? 1 : -1;
-    const [e, f] = i % 3 === 2 ? [at(REALS, i + 1), at(IMAGS, i + 6)] : [0, 0];
-    return q(
-      `Simplify (${cx(a, b)}) ${s > 0 ? "+" : "−"} (${cx(c, d)})${e ? ` + (${cx(e, f)})` : ""}. ${PARTS}`,
-      result(a + s * c + e, b + s * d + f),
-      "Combine the real parts. Combine the imaginary parts. A minus sign before parentheses changes both signs.",
     );
   },
   (i) => {
@@ -994,19 +977,6 @@ const complexOperations = rotate(
     );
   },
   (i) => {
-    const [m, n] = [at([5, 3, -2, 4, 2], i), at([2, 1, 3, -4, 5, -1], i)];
-    const [x, y] = [at([4, -3, 2, 6, -5, 1, 7], i), at([7, 4, -2, 3, -6], i * 2)];
-    const [p, r] = [at([-7, 13, 4, -9, 6], i), at([4, -7, 5, -3], i)];
-    return q(
-      `Find the real numbers x and y that make this equation true: ${sum([m, "x"], [p, ""])} + (${sum([n, "y"], [r, ""])})i = ${cx(m * x + p, n * y + r)}.`,
-      [
-        ["x", x],
-        ["y", y],
-      ],
-      "Two complex numbers are equal when their real parts are equal and their imaginary parts are equal. Write two equations.",
-    );
-  },
-  (i) => {
     const [a, b] = [at([2, -3, 4, 1, 5, -6], i), at([3, 1, -5, 2, -4, 7, -1], i)];
     if (i % 2)
       return q(
@@ -1019,12 +989,38 @@ const complexOperations = rotate(
       );
     const [c, d] = [at([7, 3, -1, 4, 2], i), at([-5, 2, -1, 3], i / 2)];
     return q(
-      `The voltage in one part of a circuit is the product of the current and the impedance. The current is ${cx(a, b)} amperes. The impedance is ${cx(c, d)} ohms. A second part of the circuit has a voltage of ${cx(3, -d)} volts. Find the sum of the two voltages. ${PARTS}`,
-      result(a * c - b * d + 3, a * d + b * c - d),
-      "Multiply first. Replace i² with its value. Then add the second voltage.",
+      `The voltage in one part of a circuit is the product of the current and the impedance. The current is ${cx(a, b)} amperes. The impedance is ${cx(c, d)} ohms. Find the voltage in volts. ${PARTS}`,
+      result(a * c - b * d, a * d + b * c),
+      "Multiply each term of the current by each term of the impedance. Then replace i² with its value.",
     );
   },
 );
+
+/** The real parts and the imaginary parts combine like like terms. */
+const complexSums = (i: number) => {
+  const [a, b, c, d] = [at(REALS, i * 3), at(IMAGS, i * 2), at(REALS, i + 5), at(IMAGS, i + 4)];
+  const s = i % 3 === 0 ? 1 : -1;
+  const [e, f] = i % 3 === 2 ? [at(REALS, i + 1), at(IMAGS, i + 6)] : [0, 0];
+  return q(
+    `Simplify (${cx(a, b)}) ${s > 0 ? "+" : "−"} (${cx(c, d)})${e ? ` + (${cx(e, f)})` : ""}. ${PARTS}`,
+    result(a + s * c + e, b + s * d + f),
+    "Combine the real parts. Combine the imaginary parts. A minus sign before parentheses changes both signs.",
+  );
+};
+
+const equalComplex = (i: number) => {
+  const [m, n] = [at([5, 3, -2, 4, 2], i), at([2, 1, 3, -4, 5, -1], i)];
+  const [x, y] = [at([4, -3, 2, 6, -5, 1, 7], i), at([7, 4, -2, 3, -6], i * 2)];
+  const [p, r] = [at([-7, 13, 4, -9, 6], i), at([4, -7, 5, -3], i)];
+  return q(
+    `Find the real numbers x and y that make this equation true: ${sum([m, "x"], [p, ""])} + (${sum([n, "y"], [r, ""])})i = ${cx(m * x + p, n * y + r)}.`,
+    [
+      ["x", x],
+      ["y", y],
+    ],
+    "Two complex numbers are equal when their real parts are equal and their imaginary parts are equal. Write two equations.",
+  );
+};
 
 // ---------- 757: the imaginary unit ----------
 
@@ -1032,20 +1028,21 @@ const FREE = [2, 3, 5, 6, 7, 10, 11, 13];
 const POWERS = ["1", "i", "−1", "−i"];
 const SIMPLE = "The number under the radical sign must have no square factor except 1.";
 
-const imaginaryUnit = rotate(
-  (i) => {
-    const [k, r, j, s] = [at([2, 4, 3, 5, 6], i), at(FREE, i), at([3, 5, 2], i), at(FREE, i + 3)];
-    return q(
-      `Write each number with i. √(−${k * k * r}) = ki√r and √(−${j * j * s}) = mi√n. The numbers k, r, m and n are positive integers. ${SIMPLE}`,
-      [
-        ["k", k],
-        ["r", r],
-        ["m", j],
-        ["n", s],
-      ],
-      "Take −1 out of the radical as i. Then find the greatest square factor of the positive number.",
-    );
-  },
+const negativeRoots = (i: number) => {
+  const [k, r, j, s] = [at([2, 4, 3, 5, 6], i), at(FREE, i), at([3, 5, 2], i), at(FREE, i + 3)];
+  return q(
+    `Write each number with i. √(−${k * k * r}) = ki√r and √(−${j * j * s}) = mi√n. The numbers k, r, m and n are positive integers. ${SIMPLE}`,
+    [
+      ["k", k],
+      ["r", r],
+      ["m", j],
+      ["n", s],
+    ],
+    "Take −1 out of the radical as i. Then find the greatest square factor of the positive number.",
+  );
+};
+
+const negativeRootProducts = rotate(
   (i) => {
     const [k, r, j, s] = [
       at([2, 1, 3, 2, 1, 4], i),
@@ -1073,6 +1070,22 @@ const imaginaryUnit = rotate(
     );
   },
   (i) => {
+    const [r, k, s] = [at([3, 2, 5, 7], i), at([2, 3, 4], i), at([6, 15, 10, 2, 21], i)];
+    const [A, B] = [k * k * r, s];
+    const [c, t] = radical(A * B);
+    return q(
+      `Compare two products. P = √(−${A}) · √${B} and Q = √(−${A}) · √(−${B}). ${t === 1 ? "Write P = ci and Q = d." : `Write P = ci√${t} and Q = d√${t}.`} The numbers c and d are integers. They can be negative.`,
+      [
+        ["c", c],
+        ["d", -c],
+      ],
+      "Write each square root of a negative number with i. Count the factors i in each product.",
+    );
+  },
+);
+
+const powersOfI = rotate(
+  (i) => {
     const ns = [i * 4 + 5 + (i % 4), i * 3 + 10, i * 5 + 11];
     const m = at([3, 5, -2, 4, -7], i);
     const e = at([7, 6, 9, 11, 13, 10], i);
@@ -1099,14 +1112,17 @@ const imaginaryUnit = rotate(
         ],
         "Multiply the numbers. Then multiply the factors i. Use the value of i².",
       );
+    const p = at([3, 5, 4, 7], i);
+    // The sum of the exponents is odd, so the product has the factor i.
+    const r = at([2, 6, 4, 8, 10], i) + (p % 2 ? 0 : 1);
     if (i % 3 === 1)
       return q(
-        `Simplify ${sum([c, "i"])}(${num(b)}i)². First simplify the square.`,
+        `Simplify (${num(a)}i${sup(p)})(${num(b)}i${sup(r)}). First multiply the powers of i. Then write the result as ki. The number k can be negative.`,
         [
-          [`Value of (${num(b)}i)²`, -b * b],
-          ["Coefficient of i in the result", -b * b * c],
+          ["Exponent of i after you multiply the powers", p + r],
+          ["k", a * b * ((p + r) % 4 === 1 ? 1 : -1)],
         ],
-        "The exponent 2 applies to the number and to i.",
+        "Add the exponents of i. Then use the pattern of the powers of i.",
       );
     const [m, n] = [at([6, 10, 14, 7, 18], i), at([9, 5, 11, 13], i)];
     const sign = (e: number) => (e % 4 < 2 ? 1 : -1);
@@ -1117,19 +1133,6 @@ const imaginaryUnit = rotate(
         ["b (coefficient of i)", (m % 2 ? a * sign(m) : 0) + (n % 2 ? b * sign(n) : 0) + 0],
       ],
       "Simplify each power of i first. Then combine the real terms and the terms with i.",
-    );
-  },
-  (i) => {
-    const [r, k, s] = [at([3, 2, 5, 7], i), at([2, 3, 1, 4], i), at([6, 15, 10, 2, 21], i)];
-    const [A, B] = [k * k * r, s];
-    const [c, t] = radical(A * B);
-    return q(
-      `Compare two products. P = √(−${A}) · √${B} and Q = √(−${A}) · √(−${B}). ${t === 1 ? "Write P = ci and Q = d." : `Write P = ci√${t} and Q = d√${t}.`} The numbers c and d are integers. They can be negative.`,
-      [
-        ["c", c],
-        ["d", -c],
-      ],
-      "Write each square root of a negative number with i. Count the factors i in each product.",
     );
   },
 );
@@ -1158,7 +1161,7 @@ const factors = (type: number, i: number): number[] => {
   }
   if (type === 1) return [m / g, n / g, m / g, -n / g];
   if (type === 2) return [m / g, (s * n) / g, m / g, (s * n) / g];
-  return [at([1, 1, 2, 1, 3], i), at([3, -4, 1, -2, 2], i), 1, at([-9, 7, -5, 6, -8, 11], i)];
+  return [1, at([3, -4, 1, -2, 2], i), 1, at([-9, 7, -5, 6, -8, 11], i)];
 };
 const product = ([a, b, c, d]: number[]) => [a * c, a * d + b * c, b * d];
 const PATTERN_NOTE = "“Other trinomial” means a trinomial that is not a perfect square.";
@@ -1183,108 +1186,34 @@ const factorField = (label: string, f: number[], x: string): Field => {
   return [label, good, [good, ...[...new Set(wrong)].slice(0, 3)].sort()];
 };
 
-const factorPatterns = rotate(
-  (i) => {
-    // Three expressions with three different patterns.
-    const types = turn(
-      [0, 1, 2, 3].filter((t) => t !== i % 4),
-      i + Math.floor(i / 4),
-    );
-    const x = at(LETTERS, i);
-    const fs = types.map((t, j) => factors(t, i * 2 + j * 3));
-    const [e1, e2, e3] = fs.map((f) => {
-      const [a, b, c] = product(f);
-      return poly(a, b, c, x);
-    });
-    return q(
-      `Factor each expression completely and name its pattern. I: ${e1}. II: ${e2}. III: ${e3}. ${PATTERN_NOTE}`,
-      [
-        ...[e1, e2, e3].map((_, j) =>
-          pick(`Pattern of ${["I", "II", "III"][j]}`, PATTERNS, PATTERNS[types[j]]),
-        ),
-        factorField(`One factor of ${["I", "II", "III"][i % 3]}`, fs[i % 3], x),
-      ],
-      "Look for a common factor first. Count the terms. Then check if the first and last terms are squares.",
-    );
-  },
-  (i) => {
-    const type = (i + 2) % 4;
-    const x = at(LETTERS, i + 1);
-    const f = factors(type, i * 3 + 1 + Math.floor(i / 4));
+const factorPatterns = (i: number) => {
+  // The first three expressions have the three patterns. The last one has only a common factor.
+  const types = [...turn([1, 2, 3], i + Math.floor(i / 3)), 0];
+  const x = at(LETTERS, i);
+  const fs = types.map((t, j) => factors(t, i * 2 + j * 3));
+  const [e1, e2, e3, e4] = fs.map((f) => {
     const [a, b, c] = product(f);
-    const move = at([6, -13, 5, 18, -7], i);
-    const m = type === 1 || type === 0 ? 0 : at([2, -3, 0, 5], i);
-    return q(
-      `Write ${poly(a, b + m, c + move, x)} = ${sum([m, x], [move, ""])} with zero on the right side. Do not solve the equation. Name the pattern of the left side. Then factor the left side completely. ${PATTERN_NOTE}`,
-      [
-        pick("Pattern", PATTERNS, PATTERNS[type]),
-        factorField("One factor of the left side", f, x),
-        [`Coefficient of ${x}² on the left side`, a],
-        ["Constant term on the left side", c + 0],
-      ],
-      "Move all the terms to the left side. Count the terms. Then check for a common factor and for squares.",
-    );
-  },
-  (i) => {
-    const m = at([1, 2, 3, 1, 5, 4], i);
-    const n0 = at([5, 3, 4, 7, 2, 9, 7, 8, 1, 11, 4, 5, 10, 9, 8], i);
-    // Without a common factor, the trinomial is factored completely.
-    const n = gcd(m, n0) > 1 ? n0 + 1 : n0;
-    const [u, v] = [m * m, n * n];
-    if (i % 2) {
-      const s = i % 4 === 1 ? 1 : -1;
-      const good = poly(u, 2 * s * m * n, v);
-      const options = [
-        good,
-        poly(u, 2 * s * m * n, -v),
-        poly(u, s * m * n, v),
-        poly(u, s * (u + v + 1), v),
-      ];
-      return q(
-        `Look at these expressions: ${turn([...new Set(options)], i).join("; ")}. Which one is a perfect square trinomial? Write it as (ax + b)² with a > 0. Give b with its sign.`,
-        [
-          ["Perfect square trinomial", good, [...new Set(options)].sort()],
-          ["a", m],
-          ["b", s * n],
-        ],
-        "The first and last terms must be positive squares. Then check the middle term.",
-      );
-    }
-    const good = poly(u, 0, -v);
-    const options = [good, poly(u, 0, v), poly(u, -n, 0), poly(u, -2 * m * n, v)];
-    return q(
-      `Look at these expressions: ${turn(options, i / 2).join("; ")}. Which one is a difference of squares? Write it as (ax + b)(ax − b) with a > 0 and b > 0.`,
-      [
-        ["Difference of squares", good, [...options].sort()],
-        ["a", m],
-        ["b", n],
-      ],
-      "This pattern has two terms with a minus sign between them. Each term is a square.",
-    );
-  },
-  (i) => {
-    const type = 1 + (i % 3);
-    const f = factors(type, i * 7 + 2);
-    const k = at([2, 3, 5, 4, 6, 10], i);
-    const [a, b, c] = product(f).map((v) => v * k);
-    return q(
-      `Factor ${poly(a, b, c)} completely. First take out the greatest common factor. Then name the pattern of the expression in the parentheses. ${PATTERN_NOTE}`,
-      [
-        ["Greatest common factor", k],
-        pick("Pattern in the parentheses", PATTERNS.slice(1), PATTERNS[type]),
-        factorField("One factor in the completely factored form", f, "x"),
-      ],
-      "Find the greatest integer that divides every term. Then look at the first and last terms in the parentheses.",
-    );
-  },
-);
+    return poly(a, b, c, x);
+  });
+  return q(
+    `Factor each expression completely. I: ${e1}. II: ${e2}. III: ${e3}. IV: ${e4}. Name the pattern of I, II and III. For IV, take out the greatest common factor. ${PATTERN_NOTE}`,
+    [
+      ...[e1, e2, e3].map((_, j) =>
+        pick(`Pattern of ${["I", "II", "III"][j]}`, PATTERNS.slice(1), PATTERNS[types[j]]),
+      ),
+      factorField(`One factor of ${["I", "II", "III"][i % 3]}`, fs[i % 3], x),
+      ["Number in the greatest common factor of IV", fs[3][0]],
+    ],
+    "Look for a common factor first. Count the terms. Then check if the first and last terms are squares.",
+  );
+};
 
 // ---------- 760: nonreal roots by factoring ----------
 
 const imaginaryFactors = rotate(
   (i) => {
-    const n = at([10, 14, 7, 12, 3, 15, 9, 20, 11, 6, 13, 8], i);
-    const m = i % 3 === 1 ? at([5, -4, 12], i) : 0;
+    const n = at([10, 14, 7, 12, 3, 15, 9, 20, 11, 6, 13, 8, 16], i);
+    const m = i % 3 === 1 || i > 11 ? at([5, -4, 12], i) : 0;
     return q(
       `Solve ${sum([1, "x²"], [m, ""])} = ${num(m - n * n)} by factoring over the complex numbers. The zero form is x² + c = 0. The factored form is (x + ki)(x − ki) = 0 with k > 0.`,
       [
@@ -1342,20 +1271,6 @@ const imaginaryFactors = rotate(
         ["Product of the two roots of the equation with nonreal roots", n * n],
       ],
       "Write each equation with zero on one side. Compare the sign before the constant. Use i² = −1 for a sum of squares.",
-    );
-  },
-  (i) => {
-    const m = at([1, 3, 2, 5, 1, 4], i);
-    const n = at([7, 4, 5, 2, 11, 9, 8], i);
-    const root = m === 1 ? `${n}i` : `(${n}/${m})i`;
-    return q(
-      `A quadratic equation has the roots ${root} and −${root}. Its factored form is (${sum([m, "x"])} + bi)(${sum([m, "x"])} − bi) = 0 with b > 0. Its expanded form is ax² + c = 0. Find the numbers.`,
-      [
-        ["b", n],
-        ["a", m * m],
-        ["c", n * n],
-      ],
-      "A root makes one factor equal to zero. Multiply the factors and replace i² with its value.",
     );
   },
 );
@@ -1451,16 +1366,15 @@ const rootTypes = rotate(
   (i) => {
     const [a, b, c] = byType[at(ORDER_OF_TYPES, i + 3)](i + 30);
     const D = b * b - 4 * a * c;
-    const m = at([3, -2, 7, -5, 4], i);
     return q(
-      `Do not solve ${sum([a, "x²"], [m, ""])} = ${sum([-b, "x"], [m - c, ""])}. Write it as ${sum([a, "x²"])} + bx + c = 0. Then use the discriminant to describe the roots.`,
+      `Do not solve ${poly(a, b, c)} = 0. Compare the equation with ax² + bx + c = 0. Give b and c with their signs. Then use the discriminant to describe the roots.`,
       [
         ["b", b],
         ["c", c],
         ["Discriminant", D],
         pick("Number and type of the roots", TYPES, TYPES[typeOf(D)]),
       ],
-      "Move all the terms to the left side before you read b and c. Keep the signs.",
+      "The sign in front of a term belongs to its number. Calculate b² − 4ac.",
     );
   },
   (i) => {
@@ -1493,16 +1407,15 @@ const rootTypes = rotate(
           : t === 0
             ? line - a * w * w
             : line - (a === 1 ? 2 : 1);
-    const D = 4 * line * a - 4 * a * c;
+    const other = t === 1 ? line + 2 : t === 3 ? line - a * w * w : line + (i % 2);
+    const disc = (v: number) => 4 * a * (line - v);
     return q(
-      `The equation is ${sum([a, "x²"], [2 * a * h, "x"])} + c = 0. The number c is an integer. Use the discriminant to find the values of c in the questions. Then describe the roots for c = ${num(c)}.`,
-      [
-        ["Value of c that gives one rational root", line],
-        ["Smallest integer c that gives two nonreal roots", line + 1],
-        [`Discriminant for c = ${num(c)}`, D],
-        pick(`Roots for c = ${num(c)}`, TYPES, TYPES[typeOf(D)]),
-      ],
-      "Write the discriminant with the letter c. It is zero for one root and negative for nonreal roots.",
+      `The equation is ${sum([a, "x²"], [2 * a * h, "x"])} + c = 0. Do not solve it. Use the discriminant to describe the roots for c = ${num(c)}. Then do the same for c = ${num(other)}.`,
+      [c, other].flatMap((v): Field[] => [
+        [`Discriminant for c = ${num(v)}`, disc(v)],
+        pick(`Roots for c = ${num(v)}`, TYPES, TYPES[typeOf(disc(v))]),
+      ]),
+      "Put each value of c in b² − 4ac. The result is zero for one root and negative for nonreal roots.",
     );
   },
 );
@@ -1587,7 +1500,7 @@ const nonrealFormula = rotate(
     list.splice(place, 0, good);
     const names = ["Equation I", "Equation II", "Equation III"];
     return q(
-      `Only one of these equations has nonreal roots. I: ${list[0]}. II: ${list[1]}. III: ${list[2]}. Find it with the discriminant. Then solve it by using the Quadratic Formula. ${formulaText(a, b, c)}`,
+      `Only one of these equations has nonreal roots. I: ${list[0]}. II: ${list[1]}. III: ${list[2]}. Find it. Then solve it by using the Quadratic Formula. ${formulaText(a, b, c)}`,
       [
         pick("Equation with nonreal roots", names, names[place]),
         ...formulaFields(a, b, c).slice(1),
@@ -1628,8 +1541,13 @@ const twoVariableInequality = rotate(
     ).map((d) => h + d);
     const f = (x: number) => a * (x - h) ** 2 + k;
     return q(
-      `Graph y ${SIGNS[s]} ${expanded(a, h, k)}. Find the points of the boundary at x = ${xs.map(num).join(", x = ")}. The grid shows each point that you enter. Then use a test point. Choose the boundary style and the region.`,
-      [...xs.map((x): Field => [`Boundary: y at x = ${num(x)}`, f(x)]), shadeField(s)],
+      `Graph y ${SIGNS[s]} ${expanded(a, h, k)}. Find the points of the boundary at x = ${xs.map(num).join(", x = ")}. Also find its vertex. The grid shows each point that you enter. Then use a test point. Choose the boundary style and the region.`,
+      [
+        ...xs.map((x): Field => [`Boundary: y at x = ${num(x)}`, f(x)]),
+        ["x-coordinate of the vertex", h],
+        ["y-coordinate of the vertex", k],
+        shadeField(s),
+      ],
       "First graph the related function. Check if the points on the parabola are solutions. Then test one point that is not on it.",
       graphInputs(xs, xs.map(f), "The boundary points that you enter."),
     );
@@ -1688,24 +1606,6 @@ const twoVariableInequality = rotate(
       "Compare the y-coordinate of each point with the height of the parabola at the same x-value.",
     );
   },
-  (i) => {
-    const s = (i * 3 + Math.floor(i / 4)) % 4;
-    const [a, h, k] = [at(OPENS, i + 3), at(V_X, i * 3 + 2), at(V_Y, i + 6)];
-    const f = (x: number) => a * (x - h) ** 2 + k;
-    const above = s === 0 || s === 3;
-    const m = h + at([1, 2, -1, -2, 0], i);
-    // The test point is in the region or outside it.
-    const inside = i % 3 !== 0;
-    const n = f(m) + (above === inside ? 1 : -1) * at([2, 3, 1, 4], i);
-    return q(
-      `The graph of a quadratic inequality has the boundary y = ${expanded(a, h, k)}. The boundary is a ${s % 2 ? "dashed" : "solid"} parabola. The region that contains ${pt(m, n)} is ${inside ? "shaded" : "not shaded"}. The other region is ${inside ? "not shaded" : "shaded"}. Find the inequality.`,
-      [
-        [`Height of the boundary at x = ${num(m)}`, f(m)],
-        pick(`Symbol in y ? ${expanded(a, h, k)}`, ["<", "≤", ">", "≥"], SIGNS[s]),
-      ],
-      "Compare the height of the point with the height of the boundary at the same x-value. Then use the boundary style.",
-    );
-  },
 );
 
 // ---------- 765: quadratic inequality in context ----------
@@ -1746,56 +1646,6 @@ const inequalityModel = rotate(
         endsField(false, !strict),
       ],
       "Write each new dimension with x. Their product is the new area. Compare it with the limit.",
-    );
-  },
-  (i) => {
-    const p = at([10, 6, 15, 8, 20, 12, 5], i);
-    const r = p + at([20, 8, 5, 14, 30, 3], i);
-    const strict = i % 2 === 1;
-    return q(
-      `You have ${2 * (p + r)} feet of fence for all four sides of a rectangular play area. The width is x feet. The area must be ${strict ? `more than ${p * r}` : `at least ${p * r}`} square feet. Write an inequality and find the possible widths.`,
-      [
-        [`Length of the play area when x = ${p + 1} (feet)`, r - 1],
-        ["Smaller end of the interval for x (feet)", p],
-        ["Greater end of the interval for x (feet)", r],
-        endsField(!strict, !strict),
-      ],
-      "The length and the width together are half of the fence. Write the area with x. Then put zero on one side.",
-    );
-  },
-  (i) => {
-    const [a, unit] = i % 2 ? [5, "meters"] : [16, "feet"];
-    const p = at([1, 2, 1, 0.5, 1.5], i);
-    const r = p + at([2, 1, 3, 4, 1.5, 2.5], i);
-    const start = at([0, 5, 2, 6, 3], i);
-    const strict = i % 3 !== 0;
-    const height = tidy(start + a * p * r);
-    return q(
-      `You launch a ball. After t seconds, its height is h(t) = ${poly(-a, a * (p + r), start, "t")} ${unit}. Find the time interval in which the height is ${strict ? "more than" : "at least"} ${num(height)} ${unit}. ${EXACT}`,
-      [
-        ["Smaller end of the time interval (seconds)", p],
-        ["Greater end of the time interval (seconds)", r],
-        ["Length of this time interval (seconds)", r - p],
-        endsField(!strict, !strict),
-      ],
-      "Write an inequality with the height rule. Put zero on one side. Divide by the common factor before you factor.",
-    );
-  },
-  (i) => {
-    const r = at([9, 6, 12, 8, 15, 10, 7], i);
-    const m = i % 2 ? -at([2, 3, 4, 1], i) : at([2, 1, 3, 4, 5], i);
-    const a = at([10, 5, 20, 50], i);
-    const C = -a * m * r;
-    // The revenue at x = 0 is the target plus C.
-    const target = at([4000, 6000, 9000, 5000, 7500, 20000], i) + (C < 0 ? -C : 0);
-    return q(
-      `A shop increases the price of a lamp x times. The revenue in dollars is R(x) = ${poly(-a, a * (m + r), C + target)}. The number of increases is 0 or more. The shop needs a revenue of at least $${target}. Write an inequality and test each interval. Find the possible values of x.`,
-      [
-        ["Smallest possible number of increases", Math.max(0, m)],
-        ["Greatest possible number of increases", r],
-        ["Number of possible whole numbers of increases", r - Math.max(0, m) + 1],
-      ],
-      "Subtract the necessary revenue from both sides. Divide by the common factor. A negative divisor turns the inequality sign.",
     );
   },
   (i) => {
@@ -1869,21 +1719,6 @@ const lineAndParabola = rotate(
     );
   },
   (i) => {
-    const count = [2, 0, 1][(i + Math.floor(i / 3)) % 3];
-    const h = at([2, -1, 3, -2, 1, 4], i);
-    const k = count === 1 ? 0 : count === 0 ? at([3, 1, 5], i) : -at([2, 5, 3], i);
-    const [, , m, n] = lineAndRoots(i + 2);
-    return q(
-      `Find how many real solutions the system y = ${poly(1, -2 * h + m, h * h + k + n)} and y = ${sum([m, "x"], [n, ""])} has. Set the two expressions equal. Write the result as x² + bx + c = 0.`,
-      [
-        ["b", -2 * h],
-        ["c", h * h + k],
-        ["Number of ordered pairs that solve the system", count],
-      ],
-      "Each real root of the equation in x gives one ordered pair. Use the discriminant to count the real roots.",
-    );
-  },
-  (i) => {
     const h = at([3, -2, 1, -4, 5, 2, -1], i);
     const [, , m, n] = lineAndRoots(i);
     const a = at([1, -1, 2], i);
@@ -1929,7 +1764,7 @@ export const b52: SkillQuestions[] = [
   skill("find-two-numbers-with-given-sum-and-product-by-graphing", sumProduct),
   skill("solve-a-quadratic-equation-with-one-real-solution-by-graphing", oneSolution),
   skill("perform-operations-with-complex-numbers", complexOperations),
-  skill("understand-and-use-the-imaginary-unit-i", imaginaryUnit),
+  skill("understand-and-use-the-imaginary-unit-i", negativeRoots),
   skill("recognize-special-factor-patterns-gcf-trinomials-difference", factorPatterns),
   skill("solve-quadratic-equations-with-nonreal-roots-by-factoring", imaginaryFactors),
   skill("solve-quadratic-equations-with-nonreal-roots-by-completing-the-square", nonrealSquare),
@@ -1938,4 +1773,8 @@ export const b52: SkillQuestions[] = [
   skill("graph-quadratic-inequalities-in-two-variables", twoVariableInequality),
   skill("model-and-solve-a-quadratic-inequality-in-context", inequalityModel),
   skill("solve-systems-involving-a-linear-and-a-quadratic-equation", lineAndParabola),
+  skill("add-and-subtract-complex-numbers", complexSums),
+  skill("find-unknown-numbers-in-equal-complex-numbers", equalComplex),
+  skill("simplify-products-with-powers-of-i", powersOfI),
+  skill("multiply-square-roots-of-negative-numbers", negativeRootProducts),
 ];

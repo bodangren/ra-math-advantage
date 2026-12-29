@@ -31,7 +31,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.8.1.identify-domain-and-range-from-various-representations",
+        "skill": "",
         "question": "A function has exactly the pairs (−3, 8), (0, 1), (2, 8) and (5, 6). Enter all the numbers in its range. Separate the numbers with a comma.",
         "answer": "1, 6, 8",
         "answerFormat": "numberSet",
@@ -102,7 +102,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.8.4.distinguish-linear-from-nonlinear-functions-using-rate-of-ch",
+        "skill": "",
         "question": "Water flows out of a tank. The tank has 90 liters at 0 minutes, 78 liters at 2 minutes and 60 liters at 5 minutes. The volume is a linear function of time. After how many minutes is the tank empty?",
         "answer": 15,
         "wrong": [
@@ -139,7 +139,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.8.3.identify-relative-and-absolute-extrema-from-graphs",
+        "skill": "math.us-hs.skill.locate-relative-maxima-and-minima-on-a-graph-and-describe-th",
         "question": "Use the graph. What is the relative maximum value of the function? Enter the y-coordinate.",
         "answer": 3,
         "wrong": [
@@ -151,7 +151,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.8.3.identify-relative-and-absolute-extrema-from-graphs",
+        "skill": "math.us-hs.skill.locate-relative-maxima-and-minima-on-a-graph-and-describe-th",
         "question": "Use the graph. At which x-value does the function have a relative minimum?",
         "answer": 2,
         "wrong": [
@@ -177,7 +177,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.8.3.describe-left-and-right-end-behavior-from-a-function-graph",
+        "skill": "",
         "question": "A young fish grows. Its length in centimeters after t years is L(t) = 40 − 60/(t + 2) for t ≥ 0. The graph rises as t increases. Which length does the right end of the graph approach? Enter the number of centimeters.",
         "answer": 40,
         "wrong": [
@@ -232,7 +232,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.8.6.compare-two-or-more-functions-represented-as-graphs-tables-e",
+        "skill": "",
         "question": "Two drones fly at the same time. The height of drone A in meters is A(t) = 12 + 3t after t seconds. Drone B moves at a constant rate. Its height is 44 meters at 0 seconds, 34 meters at 2 seconds and 29 meters at 3 seconds. After how many seconds do the drones have the same height?",
         "answer": 4,
         "wrong": [
@@ -248,7 +248,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.9.2.graph-linear-equations-using-slope-intercept-standard-and-po",
+        "skill": "",
         "question": "You graph the line 4x + 5y = 40 with its intercepts. Find the x-intercept. Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(10,0)",
@@ -267,7 +267,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.9.2.graph-linear-equations-using-slope-intercept-standard-and-po",
+        "skill": "math.us-hs.skill.graph-linear-functions-from-slope-intercept-or-standard-form",
         "question": "You graph the line y = −3/4 x + 5. You start at the y-intercept and move 4 units to the right. Which point on the line do you reach? Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(4,2)",
@@ -286,7 +286,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.8.5.graph-linear-inequalities-in-slope-intercept-form",
+        "skill": "",
         "question": "You want to graph 3x − y ≤ 5. First, solve the inequality for y. Enter your answer in the form y ≤ mx + b or y ≥ mx + b. You can type <= for ≤ and >= for ≥.",
         "answer": [
           "y>=3x-5",
@@ -307,7 +307,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.8.5.graph-linear-inequalities-in-slope-intercept-form",
+        "skill": "math.us-hs.skill.graph-linear-inequalities-in-slope-intercept-form",
         "question": "A truck can carry at most 600 kilograms. Small boxes have a mass of 20 kilograms, and large boxes have a mass of 30 kilograms. For x small boxes and y large boxes, 20x + 30y ≤ 600. This is the same as y ≤ −2/3 x + 20. Which description fits the graph of this inequality?",
         "options": [
           "Dashed line through (30, 0) and (0, 20), shaded below",
@@ -325,7 +325,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.8.6.graph-piecewise-defined-functions-and-step-functions-greates",
+        "skill": "math.us-hs.skill.evaluate-functions-at-numerical-inputs",
         "question": "A function has two rules. For x < 2, f(x) = x + 4. For x ≥ 2, f(x) = 3x − 1. Find f(2).",
         "answer": 5,
         "wrong": [
@@ -337,7 +337,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.8.6.graph-piecewise-defined-functions-and-step-functions-greates",
+        "skill": "math.us-hs.skill.evaluate-functions-at-numerical-inputs",
         "question": "The floor function gives the greatest integer less than or equal to its input. Let g(x) = 2 × floor(x). Find g(−1.5).",
         "answer": -4,
         "wrong": [
@@ -349,7 +349,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.8.6.graph-piecewise-defined-functions-and-step-functions-greates",
+        "skill": "math.us-hs.skill.identify-the-domain-and-range-of-piecewise-defined-functions",
         "question": "A function has two rules. For 0 ≤ x ≤ 3, f(x) = x + 1. For x > 3, f(x) = 7. What is the range of f?",
         "options": [
           "1 ≤ y ≤ 7",

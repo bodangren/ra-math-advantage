@@ -221,22 +221,6 @@ const easySums: Point[] = [
   [56, 24],
   [1.9, 8.1],
 ];
-const identityFacts = (v: number): [string, number, string] => {
-  const [m, n] = [3 + (v % 6), 7 + ((v * 2) % 5)];
-  return at<[string, number, string]>(
-    [
-      [`x + 0 = ${m + n}`, m + n, OPERATIONS[4]],
-      [`(${m}/${n}) × x = 1`, n / m, OPERATIONS[7]],
-      [`−${n} + x = 0`, n, OPERATIONS[5]],
-      [`${n} × x = ${n}`, 1, OPERATIONS[6]],
-      [`${n + m} = ${n + m} + x`, 0, OPERATIONS[4]],
-      [`x × (1/${n}) = 1`, n, OPERATIONS[7]],
-      [`x + (−${m + n}) = 0`, m + n, OPERATIONS[5]],
-      [`1 × x = ${m * n}`, m * n, OPERATIONS[6]],
-    ],
-    v,
-  );
-};
 const numberProperties = rotate(
   (i) => {
     const [u, v, easy] = at(easyProducts, i);
@@ -308,14 +292,52 @@ const numberProperties = rotate(
 
 const identityAndInverse = rotate(
   (i) => {
-    const facts = [identityFacts(i), identityFacts(i * 3 + 5)];
+    const [m, n] = [3 + (i % 8), 5 + ((i * 3) % 7)];
+    const [c, d] = [12 + ((i * 5) % 17), 4 + ((i * 7) % 9)];
+    const top = m === n ? m + 1 : m;
+    const [expression, value, facts] = at<[string, number, [string, number][]]>(
+      [
+        [
+          `(${top}/${n}) × (${n}/${top}) + ${c} + (−${c}) + ${d} × ${m}`,
+          1 + d * m,
+          [
+            [`(${top}/${n}) × (${n}/${top}) = 1`, 7],
+            [`${c} + (−${c}) = 0`, 5],
+          ],
+        ],
+        [
+          `${c} × ((${n} + (−${n})) + 1) − ${d}`,
+          c - d,
+          [
+            [`${n} + (−${n}) = 0`, 5],
+            ["0 + 1 = 1", 4],
+            [`${c} × 1 = ${c}`, 6],
+          ],
+        ],
+        [
+          `${d} + (${m} × (1/${m})) × ${c} + 0`,
+          d + c,
+          [
+            [`${m} × (1/${m}) = 1`, 7],
+            [`1 × ${c} = ${c}`, 6],
+            ["n + 0 = n", 4],
+          ],
+        ],
+      ],
+      i,
+    );
+    const shown = facts.length === 2 ? facts : facts.filter((_, k) => k !== Math.floor(i / 3) % 3);
     return q(
-      `Find x in each equation. Name the property that gives x. ${FRACTION}\nEquation 1: ${facts[0][0]}\nEquation 2: ${facts[1][0]}`,
-      facts.flatMap(([, x, property], j): Field[] => [
-        [`Equation ${j + 1}: x`, x],
-        pick(`Equation ${j + 1}: property`, property, OPERATIONS),
-      ]),
-      "Ask what number gives 0, gives 1 or changes nothing.",
+      `Evaluate the expression ${expression}. Use the correct order of operations. The two statements are parts of the work. Name the property in each statement.\n${shown
+        .map(([text], j) => `Statement ${j + 1}: ${text}`)
+        .join("\n")}`,
+      [
+        ["Value of the expression", value],
+        ...shown.map(([, k], j) =>
+          pick(`Property in statement ${j + 1}`, OPERATIONS[k], OPERATIONS),
+        ),
+      ],
+      "Do the operations in the parentheses first. Then multiply. Add and subtract at the end. For each statement, look for a 0, a 1 or an opposite.",
     );
   },
   (i) => {
@@ -685,7 +707,7 @@ const accuracy = rotate(
     const [area, extra, carton] = at(tiles, i);
     const total = round((area * (100 + extra)) / 100, 4);
     return q(
-      `A floor has an area of exactly ${area} m². A worker buys ${extra}% more tile, because some tiles break. One carton covers ${carton} m². The store sells only full cartons.`,
+      `A floor has an area of exactly ${area} m². A worker needs ${round((area * extra) / 100, 4)} m² of tile more than this area, because some tiles break. One carton covers ${carton} m². The store sells only full cartons.`,
       [
         ["Area of tile that the worker needs, in m² (exact)", total],
         ["Least number of cartons", Math.ceil(total / carton)],
@@ -718,7 +740,7 @@ const accuracy = rotate(
           : step === 1
             ? "The tool shows only whole numbers."
             : `The tool shows ${step === 0.1 ? "one decimal place" : "two decimal places"}.`
-      } Find the mean of the readings. Report it with the accuracy of the tool.`,
+      } The mean is the sum of the readings divided by 3. Find the mean. Report it with the accuracy of the tool.`,
       [
         pick(
           "Reasonable accuracy for the report",
@@ -757,7 +779,7 @@ const accuracy = rotate(
       );
       const total = (n * price * (100 + tax)) / 100;
       return q(
-        `A store sells shirts for ${usd(price)} each. The sales tax is ${tax}%. A customer buys ${n} shirts. The store prints the exact amount to pay on the receipt. Find the amount with tax. Decide the accuracy for the receipt.`,
+        `A store sells shirts for ${usd(price)} each. The cost with tax is ${round((100 + tax) / 100, 4)} times the cost before tax. A customer buys ${n} shirts. The store prints the exact amount to pay on the receipt. Find the amount with tax. Decide the accuracy for the receipt.`,
         [
           ["Cost before tax, in dollars", round(n * price)],
           pick("Reasonable accuracy", MONEY[0], MONEY),
@@ -1008,17 +1030,23 @@ const equationsInWords = rotate(
       squares(m, b - 7, 144 + 9 * i),
     ];
     const chosen = [i % 4, (i + 1 + Math.floor(i / 4)) % 4, (3 * i + 2) % 4];
+    const n = 3 + ((i * 2) % 5);
+    const c = b - 7;
+    const left = [n * n - c, (n - c) ** 2, m * n * n, (m * n) ** 2][chosen[2]];
     return q(
       `Which sentence means the same as each equation? The letter x is “a number”.\n${chosen
         .map((c, j) => `Equation ${j + 1}: ${lists[j][c][0]}`)
-        .join("\n")}`,
-      chosen.map((c, j) =>
-        pick(
-          `Equation ${j + 1}`,
-          lists[j][c][1],
-          lists[j].map(([, sentence]) => sentence),
+        .join("\n")}\nThen find the value of the left side of equation 3 for x = ${n}.`,
+      [
+        ...chosen.map((k, j) =>
+          pick(
+            `Equation ${j + 1}`,
+            lists[j][k][1],
+            lists[j].map(([, sentence]) => sentence),
+          ),
         ),
-      ),
+        [`Left side of equation 3 for x = ${n}`, left],
+      ],
       "Find the last operation on the side with x. Parentheses show a sum or a difference that you must name as one quantity.",
     );
   },
@@ -1093,9 +1121,14 @@ const equationsInWords = rotate(
       ],
       i,
     );
+    const n = m * (1 + (i % 2));
+    const left = [m * (n + b), m * n - b, m * (b - n), n / m + b, d - m * n][i % 5];
     return q(
-      `The sentence has the same meaning as the equation. Find the number for each capital letter.\nEquation: ${equation}\nSentence: ${sentence}`,
-      ["P", "Q", "R", "S"].map((letter, j): Field => [letter, numbers[j]]),
+      `The sentence has the same meaning as the equation. Find the number for each capital letter. Then find the value of the left side of the equation for x = ${n}.\nEquation: ${equation}\nSentence: ${sentence}`,
+      [
+        ...["P", "Q", "R", "S"].map((letter, j): Field => [letter, numbers[j]]),
+        [`Left side of the equation for x = ${n}`, left],
+      ],
       "The words “more than” and “less than” change the order of the numbers. The equation and the sentence can use different orders.",
     );
   },
@@ -1723,12 +1756,12 @@ const proportions = rotate(
       );
       const acid = (percent * water) / (100 - percent);
       return q(
-        `A chemist has ${water} milliliters of water. The chemist adds x milliliters of pure acid. The mixture must be ${percent}% acid. The mixture then has x + ${water} milliliters.`,
+        `A chemist mixes pure acid and ${water} milliliters of water. The mixture must be ${percent}% acid and ${100 - percent}% water.`,
         [
-          ["Acid to add, in milliliters", acid],
           ["Volume of the mixture, in milliliters", acid + water],
+          ["Acid in the mixture, in milliliters", acid],
         ],
-        "Compare the acid with the full mixture, not with the water. The unknown x is in the numerator and in the denominator.",
+        "Compare the water with the full mixture. This ratio is equal to the percent of water divided by 100.",
       );
     }
     if (i % 3 === 1) {
@@ -1921,6 +1954,14 @@ const roots: [number, number, "line" | "flat"][] = [
   [-2, 3, "line"],
   [-4, -1, "flat"],
   [1, 2, "line"],
+  [-4, 1, "line"],
+  [-2, 0, "flat"],
+  [0, 2, "line"],
+  [-1, 2, "flat"],
+  [1, 4, "line"],
+  [2, 3, "flat"],
+  [-3, 0, "line"],
+  [0, 4, "flat"],
 ];
 const graphPair = (
   left: (x: number) => number,
@@ -1941,6 +1982,8 @@ const linearModels: {
   one: string;
   m: number;
   zero: number;
+  step: number;
+  gap: number;
   meaning: string[];
 }[] = [
   {
@@ -1950,6 +1993,8 @@ const linearModels: {
     one: "hour",
     m: -6,
     zero: 14,
+    step: 0,
+    gap: 0,
     meaning: ["The battery is empty", "The battery is full", "The battery starts to lose power"],
   },
   {
@@ -1959,6 +2004,8 @@ const linearModels: {
     one: "hour",
     m: 20,
     zero: 3,
+    step: 5,
+    gap: 1,
     meaning: [
       "The class has no debt and no money",
       "The sale starts",
@@ -1972,6 +2019,8 @@ const linearModels: {
     one: "minute",
     m: -2.5,
     zero: 36,
+    step: 0.5,
+    gap: 2,
     meaning: [
       "The climber is on the ground",
       "The climber starts to move",
@@ -1985,6 +2034,8 @@ const linearModels: {
     one: "minute",
     m: 8,
     zero: 15,
+    step: 1,
+    gap: 2,
     meaning: [
       "The hiker is at sea level",
       "The hiker is at the lowest point",
@@ -1998,6 +2049,8 @@ const linearModels: {
     one: "gift bag",
     m: -0.75,
     zero: 32,
+    step: 0.25,
+    gap: 4,
     meaning: [
       "No ribbon is left",
       "The ribbon has its full length",
@@ -2005,6 +2058,50 @@ const linearModels: {
     ],
   },
 ];
+
+/** [percent for each hour, zero]. The battery level is at most 100 percent. */
+const batteries: Point[] = [
+  [6, 14],
+  [5, 16],
+  [4, 22],
+  [8, 11],
+  [10, 9],
+  [5, 20],
+  [4, 18],
+  [8, 12],
+  [6, 15],
+  [10, 8],
+  [5, 12],
+  [4, 25],
+];
+const zeroFromGraph = (i: number) => {
+  const f = at(linearModels, i);
+  const v = Math.floor(i / linearModels.length);
+  const falls = f.m < 0;
+  const [size, zero] = f.step
+    ? [Math.abs(f.m) + f.step * Math.floor(v / 4), f.zero + f.gap * (v % 4)]
+    : at(batteries, v);
+  const m = falls ? -size : size;
+  const b = -m * zero;
+  const name = f.rule(m, b).slice(0, 1);
+  const times = [`Before ${f.one} z`, `After ${f.one} z`, `Only at ${f.one} z`, "Never"];
+  const end = falls ? zero : zero + 3;
+  return q(
+    `${f.rule(m, b)} ${f.text}. The line is the graph of the function. Find its zero z. Then use the graph and the rule to explain the function.`,
+    [
+      [`Zero z, in ${f.input}`, zero],
+      [`Value of the function ${link(f.input)} 2 ${f.input}`, 2 * m + b],
+      pick("What happens at the zero?", f.meaning[0], turn(f.meaning, v)),
+      pick(`When is ${name} positive in this model?`, times[falls ? 0 : 1], times),
+    ],
+    "The zero is the input for which the output is 0. On the graph, look at the horizontal axis. For another input, put the number in the rule.",
+    {
+      kind: "curve",
+      points: samples(0, end, 1, (x) => m * x + b),
+      description: `A line from (0, ${num(b)}) to (${end}, ${num(m * end + b)}).`,
+    },
+  );
+};
 
 const solveByGraphing = rotate(
   (i) => {
@@ -2044,27 +2141,6 @@ const solveByGraphing = rotate(
       ],
       "The two graphs have two common points. Read the x-coordinate of each one.",
       graphPair(left, right, r1 - 1 - v, r2 + 1, 60),
-    );
-  },
-  (i) => {
-    const f = at(linearModels, i);
-    const v = Math.floor(i / linearModels.length);
-    const zero = f.zero + 2 * v;
-    const b = -f.m * zero;
-    const falls = f.m < 0;
-    const kind = i % 2;
-    const name = f.rule(f.m, b).slice(0, 1);
-    const times = [`Before ${f.one} z`, `After ${f.one} z`, `Only at ${f.one} z`, "Never"];
-    return q(
-      `${f.rule(f.m, b)} ${f.text}. Graph the function. Find its zero z. Then explain the zero.`,
-      [
-        [`Zero z, in ${f.input}`, zero],
-        ["Value of the function at the start", b],
-        kind
-          ? pick(`When is ${name} positive in this model?`, times[falls ? 0 : 1], times)
-          : pick("What happens at the zero?", f.meaning[0], turn(f.meaning, i >> 1)),
-      ],
-      "The zero is the input for which the output is 0. On the graph, look at the horizontal axis.",
     );
   },
   (i) => {
@@ -2151,21 +2227,21 @@ const sales: [number, number, number][] = [
 
 /** [profit for one item, fixed cost] of shop A, then of shop B. The graph shows 0 to 10 items. */
 const profits: [number, number, number, number][] = [
-  [8, 40, 10, 30],
-  [10, 60, 8, 32],
-  [25, 100, 20, 120],
-  [5, 30, 6, 48],
-  [16, 80, 12, 36],
-  [30, 150, 40, 280],
-  [5, 20, 8, 56],
-  [10, 40, 15, 105],
-  [25, 200, 20, 100],
-  [5, 40, 4, 12],
-  [20, 100, 15, 45],
-  [25, 150, 35, 280],
-  [6, 30, 9, 27],
-  [12, 60, 10, 70],
-  [50, 100, 40, 200],
+  [30, 210, 25, 170],
+  [5, 30, 15, 110],
+  [10, 30, 5, 5],
+  [8, 40, 12, 52],
+  [25, 125, 10, 5],
+  [8, 32, 10, 48],
+  [12, 84, 10, 74],
+  [12, 36, 25, 101],
+  [12, 72, 5, 44],
+  [8, 16, 12, 40],
+  [25, 150, 12, 98],
+  [5, 35, 8, 44],
+  [10, 40, 5, 10],
+  [10, 50, 25, 110],
+  [30, 60, 25, 20],
 ];
 
 const compareFunctions = rotate(
@@ -2173,21 +2249,22 @@ const compareFunctions = rotate(
     const thing = at(["bicycles", "lamps", "chairs", "shirts"], i);
     const [m, fixed, margin, start] = at(profits, i);
     const n = 9 + (i % 2);
+    const same = (fixed - start) / (m - margin);
     const [a, b] = [m * n - fixed, margin * n - start];
     return q(
       `The graph shows the profit of shop A, in dollars, for x ${thing}. The profit of shop B for x ${thing} is P(x) = ${linear(margin, -start)}, in dollars. A negative profit is a loss. Compare the two functions.`,
       [
         ["Profit of shop A for 0 items, in dollars", -fixed],
         ["Break-even point of shop A, in items", fixed / m],
-        ["Break-even point of shop B, in items", start / margin],
-        ["Profit of shop B for 0 items, in dollars", -start],
+        ["Number of items for which the two profits are equal", same],
+        ["Profit of each shop for this number of items, in dollars", m * same - fixed],
         pick(
           `Shop with more profit for ${n} items`,
           a > b ? "Shop A" : a < b ? "Shop B" : "The profits are equal",
           ["Shop A", "Shop B", "The profits are equal"],
         ),
       ],
-      "At the break-even point, the profit is 0 and the graph crosses the horizontal axis. For shop B, find the input that makes P(x) equal to 0.",
+      "At the break-even point, the profit is 0 and the graph crosses the horizontal axis. For equal profits, draw the graph for shop B on the same axes and find the common point.",
       {
         kind: "curve",
         points: samples(0, 10, 10, (x) => m * x - fixed),
@@ -2238,7 +2315,7 @@ const compareFunctions = rotate(
     return q(
       `The graph shows the number of ${thing}, in thousands, in year x for city A. In city B, the number is ${s} thousand in year 0. ${m === 0 ? "It does not change." : `It increases by ${m} thousand each year.`} Compare the two functions from year 0 to year ${last}.`,
       [
-        ["Year of the lowest number in city A", tLow],
+        ["Number in city A in year 0, in thousands", top],
         ["First year when the two cities have the same number", meet],
         [`Number in city B in year ${last}, in thousands`, line],
         pick(
@@ -2603,11 +2680,9 @@ const MEANINGS = (s: Model) => [
   `Value of the ${s.noun} ${link(s.x)} 1 ${s.one}`,
   `Number of ${s.x} until this value is 0`,
 ];
-const meaningOf = (s: Model, i: number) =>
-  pick(
-    `Meaning of ${i % 2 ? "b" : "m"} in this situation`,
-    MEANINGS(s)[i % 2],
-    turn(MEANINGS(s), i >> 1),
+const meaningsOf = (s: Model, i: number) =>
+  ["m", "b"].map((letter, k) =>
+    pick(`Meaning of ${letter} in this situation`, MEANINGS(s)[k], turn(MEANINGS(s), i)),
   );
 
 const slopeInterceptModels = rotate(
@@ -2618,7 +2693,7 @@ const slopeInterceptModels = rotate(
     const x = 6 + (i % 5);
     return q(
       `${lines[i % 2]} ${lines[1 - (i % 2)]} Let y be the ${s.noun}, in ${s.unit}, ${link(s.x)} x ${s.x}. Write the equation y = mx + b.`,
-      [["m", s.m], ["b", s.b], meaningOf(s, i), [`y for x = ${x}`, s.m * x + s.b]],
+      [["m", s.m], ["b", s.b], ...meaningsOf(s, i), [`y for x = ${x}`, s.m * x + s.b]],
       "One number tells how much y changes for each unit of x. The other number is the value of y before any change.",
     );
   },
@@ -2629,7 +2704,7 @@ const slopeInterceptModels = rotate(
     const x = 9 + (i % 3);
     return q(
       `The table shows the ${s.noun}, in ${s.unit}, ${link(s.x)} x ${s.x}. The relationship is linear. Write the equation y = mx + b.\nx: ${xs.join(", ")}\ny: ${xs.map((v) => num(s.m * v + s.b)).join(", ")}`,
-      [["m", s.m], ["b", s.b], meaningOf(s, i), [`y for x = ${x}`, s.m * x + s.b]],
+      [["m", s.m], ["b", s.b], ...meaningsOf(s, i), [`y for x = ${x}`, s.m * x + s.b]],
       `Divide a change in y by the change in x. Then find the value of y for 0 ${s.x}.`,
     );
   },
@@ -2638,7 +2713,7 @@ const slopeInterceptModels = rotate(
     const [x1, x2] = [4 + (i % 4), 9 + (i % 3)];
     return q(
       `The ${s.noun} is a linear function of the number of ${s.x}. ${upper(link(s.x))} 0 ${s.x}, the value is ${s.b} ${s.unit}. ${upper(link(s.x))} ${x1} ${s.x}, the value is ${s.m * x1 + s.b} ${s.unit}. Write the equation y = mx + b for x ${s.x}.`,
-      [["m", s.m], ["b", s.b], meaningOf(s, i + 1), [`y for x = ${x2}`, s.m * x2 + s.b]],
+      [["m", s.m], ["b", s.b], ...meaningsOf(s, i), [`y for x = ${x2}`, s.m * x2 + s.b]],
       `Find the total change. Then divide it by the number of ${s.x}. A decrease gives a negative slope.`,
     );
   },
@@ -2648,7 +2723,7 @@ const slopeInterceptModels = rotate(
     const y = s.m * x1 + s.b;
     return q(
       `${s.change(String(Math.abs(s.m)))} ${upper(link(s.x))} ${x1} ${s.x}, the ${s.noun} is ${y} ${s.unit}. Write the equation y = mx + b. Here y is the ${s.noun}, in ${s.unit}, ${link(s.x)} x ${s.x}.`,
-      [["m", s.m], ["b", s.b], meaningOf(s, Math.floor(i / 2))],
+      [["m", s.m], ["b", s.b], ...meaningsOf(s, i)],
       `Write the sign of m first. Then go back from ${x1} ${s.x} to 0 ${s.x} to find b.`,
     );
   },
@@ -2816,25 +2891,27 @@ const describeReflections = rotate(
     );
   },
   (i) => {
-    const s = at(scales, i * 7 + 6);
+    const [s, u] = [at(scales, i * 7 + 6), at(scales, i * 3 + 9)];
     const c = 2 + (i % 9);
-    const list: [string, number][] = [
-      [scaled(s, false, true), 0],
-      [`(x) − ${c}`, 2],
-      [`(−x)`, 1],
-      [`−(x)`, 0],
-      [scaled(s, true, true), 1],
-      [`(x − ${c})`, 2],
-    ];
-    const order = [i % 6, (i + 1 + (i % 2)) % 6, (i + 4) % 6].map((k) => list[k]);
-    const p = 3 + ((i * 5) % 11);
-    const last = i % 2;
-    return q(
-      `The parent function is f(x) = x. Which reflection changes the graph of f into each graph? ${POSITION}\nRule 1: g(x) = ${order[0][0]}\nRule 2: h(x) = ${order[1][0]}\nRule 3: k(x) = ${order[2][0]}\nAlso reflect the point (${p}, ${p}) of the graph of f across the ${last ? "y-axis" : "x-axis"}.`,
+    const inside = [i % 2 === 1, i % 4 > 1];
+    const negative = [i % 5 !== 4, i % 3 !== 0];
+    const [last, axis] = at<[string, number]>(
       [
-        ...order.map(([, axis], j) => pick(`Rule ${j + 1}: reflection`, AXES[axis], AXES)),
-        ["x-coordinate of the reflected point", last ? -p : p],
-        ["y-coordinate of the reflected point", last ? p : -p],
+        [`(x) − ${c}`, 2],
+        [`(−x)`, 1],
+        [`−(x)`, 0],
+        [`(x − ${c})`, 2],
+        [`(−x) + ${c}`, 1],
+      ],
+      i,
+    );
+    const axes = [...[0, 1].map((j) => (negative[j] ? (inside[j] ? 1 : 0) : 2)), axis];
+    return q(
+      `The parent function is f(x) = x. Which reflection does each new graph have? Also find the factor of the dilation in rule 1 and in rule 2. ${POSITION}\nRule 1: g(x) = ${scaled(s, inside[0], negative[0])}\nRule 2: h(x) = ${scaled(u, inside[1], negative[1])}\nRule 3: k(x) = ${last}\n${FACTOR_NOTE}`,
+      [
+        ...axes.map((k, j) => pick(`Rule ${j + 1}: reflection`, AXES[k], AXES)),
+        ["Rule 1: factor of the dilation", dilationFactor(s, inside[0])],
+        ["Rule 2: factor of the dilation", dilationFactor(u, inside[1])],
       ],
       "A minus sign that multiplies the output changes the y-coordinates. A minus sign that multiplies the input changes the x-coordinates. A subtraction is not a reflection.",
     );
@@ -2874,6 +2951,10 @@ export const b22: SkillQuestions[] = [
   { id: id("apply-proportions-to-percent-situations-scaling-problems-and"), make: proportions },
   { id: id("convert-linear-equations-to-standard-form"), make: standardForm },
   { id: id("solve-linear-and-quadratic-equations-by-graphing-and-find-th"), make: solveByGraphing },
+  {
+    id: id("find-the-zero-of-a-linear-function-from-its-graph-and-explain-it"),
+    make: zeroFromGraph,
+  },
   {
     id: id("compare-two-functions-by-interpreting-their-key-features-fro"),
     make: compareFunctions,

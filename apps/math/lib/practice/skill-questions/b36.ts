@@ -179,7 +179,6 @@ const twoBoxes = (a: Five, b: Five, step: number, unit: string): Chart => ({
   split: 18,
   description: `Two box plots on one scale. ${spacing(step, unit)} Upper plot, A: ${gridText(a, step)} Lower plot, B: ${gridText(b, step)}`,
 });
-const STEPS = [2, 5, 4, 10, 3, 6, 8];
 /** Five different grid lines from 0. The last one is given. */
 const gridFive = (r: Draw, last = 10): Five => {
   const inner = mixUp(range(last), r)
@@ -191,109 +190,38 @@ const scaled = (five: Five, k: number) => five.map((x) => x * k) as Five;
 
 // ---------- 373: mean and standard deviation for symmetric data ----------
 
-const SUIT = [
-  "Yes: the two sides match, so the mean is in the middle of the data",
-  "No: the left tail pulls the mean down, away from most of the values",
-  "No: the right tail pulls the mean up, away from most of the values",
-];
-const REASONS: [question: string, reason: string][] = [
-  [
-    "Why does the mean describe the center of these data well?",
-    "The values below the mean balance the values above the mean",
-  ],
-  [
-    "Why can one standard deviation describe the spread on each side of the mean?",
-    "The typical distance from the mean is the same below the mean and above it",
-  ],
-  [
-    "The greatest value then changes to a much greater value. Why does the mean no longer describe a typical value well?",
-    "A long tail on one side pulls the mean away from most of the values",
-  ],
-  [
-    "A student uses the range and not the standard deviation. What does the range not show?",
-    "The distances of the values between the two ends from the mean",
-  ],
-];
 const WHICH = ["Only P", "Only Q", "Both P and Q", "Neither P nor Q"];
 
-const symmetricMeasures = rotate(
-  (i) => {
-    const [measure, things, unit] = at(CONTEXTS, i);
-    const kind = i % 3;
-    const data = search(3000 + i, (r) => {
-      const start = r(2, 40);
-      const d = shaped(r, kind, 7 + (i % 3)).map((x) => start + x);
-      const m = mean(d);
-      const gap = Math.abs(m - summary(d)[2]);
-      return exact(m, 1) && (kind ? gap >= 2 : new Set(d).size > 5) ? mixUp(d, r) : undefined;
-    });
-    const m = mean(data);
-    return q(
-      `The ${measure} of ${data.length} ${things}, in ${unit}, are ${list(data)}. Find the mean and the median. Compare the two sides of the ordered data. Then decide if the mean and the standard deviation are suitable to describe the center and the spread.`,
+const symmetricMeasures = (i: number): Question => {
+  const [measure, things, unit] = at(CONTEXTS, i + 7);
+  const kind = (i * 3 + 1) % 4;
+  const { width, start } = barStart(i);
+  const r = numbers(3080 + i);
+  const skew = () => r(1, 2);
+  const p = barsFor(r, kind === 0 || kind === 2 ? 0 : skew(), 16);
+  const s = barsFor(r, kind === 1 || kind === 2 ? 0 : skew(), 16);
+  const n = total(p);
+  const center = round(total(p.map((c, j) => c * (start + (j + 0.5) * width))) / n, 1);
+  // One added value beyond the last interval. The new mean has at most one decimal place.
+  const move = Math.ceil((start + 6 * width - center) / (n + 1));
+  const added = round(center + move * (n + 1), 1);
+  return q(
+    `Histograms P and Q show the ${measure} of two groups of ${things}, in ${unit}. Each histogram has five intervals of width ${width} that start at ${start}. From low to high, the frequencies of P are ${list(p)}. The frequencies of Q are ${list(s)}. For which groups are the mean and the standard deviation a suitable description of the center and the spread? Then see the effect of one extreme value. The mean of the ${n} values of P is ${center}. The value ${added} is added to P.`,
+    [
       [
-        [`Mean (${unit})`, round(m, 1)],
-        [`Median (${unit})`, summary(data)[2]],
-        [
-          "Number of values that are greater than the mean",
-          data.filter((x) => x > m + 1e-9).length,
-        ],
-        pick("Are the mean and the standard deviation suitable?", SUIT, SUIT[kind]),
+        "P: values in the two lowest intervals minus values in the two highest intervals",
+        p[0] + p[1] - p[3] - p[4],
       ],
-      "Put the values in order. Look at the distances from the median on each side. Then see where the mean is.",
-    );
-  },
-  (i) => {
-    const [measure, things, unit] = at(CONTEXTS, i + 4);
-    const r = numbers(3040 + i);
-    const [question, reason] = at(REASONS, i);
-    const far = r(12, 30);
-    const center = far + r(4, 45);
-    const near = r(3, far - 3);
-    const s = round(far / 2 + r(-20, 20) / 10, 1);
-    return q(
-      `The ${measure} of a group of ${things} have a symmetric distribution. The least value is ${center - far} ${unit} and the greatest value is ${center + far} ${unit}. The standard deviation is ${s} ${unit}. One value is ${center - near} ${unit}. Use the symmetry to find the numbers. Then answer this question: ${question}`,
       [
-        [`Mean (${unit})`, center],
-        [
-          `Value at the same distance on the other side of the mean from ${center - near} (${unit})`,
-          center + near,
-        ],
-        [`Value that is 1 standard deviation above the mean (${unit})`, round(center + s, 1)],
-        pick(
-          "Answer to the question",
-          REASONS.map((x) => x[1]),
-          reason,
-        ),
+        "Q: values in the two lowest intervals minus values in the two highest intervals",
+        s[0] + s[1] - s[3] - s[4],
       ],
-      "In a symmetric distribution, the center is halfway between two matching values. Start with the least and the greatest value.",
-    );
-  },
-  (i) => {
-    const [measure, things, unit] = at(CONTEXTS, i + 7);
-    const kind = (i * 3 + 1) % 4;
-    const { width, start } = barStart(i);
-    const r = numbers(3080 + i);
-    const skew = () => r(1, 2);
-    const p = barsFor(r, kind === 0 || kind === 2 ? 0 : skew(), 16);
-    const s = barsFor(r, kind === 1 || kind === 2 ? 0 : skew(), 16);
-    return q(
-      `Histograms P and Q show the ${measure} of two groups of ${things}, in ${unit}. Each histogram has five intervals of width ${width} that start at ${start}. From low to high, the frequencies of P are ${list(p)}. The frequencies of Q are ${list(s)}. For which groups are the mean and the standard deviation a suitable description of the center and the spread?`,
-      [
-        [
-          "P: values in the two lowest intervals minus values in the two highest intervals",
-          p[0] + p[1] - p[3] - p[4],
-        ],
-        [
-          "Q: values in the two lowest intervals minus values in the two highest intervals",
-          s[0] + s[1] - s[3] - s[4],
-        ],
-        ["Total number of values in P", total(p)],
-        pick("Groups with a suitable mean and standard deviation", WHICH, WHICH[kind]),
-      ],
-      "Sketch the bars of each histogram. Compare the two sides of the middle interval. A difference can be 0 or negative.",
-    );
-  },
-);
+      pick("Groups with a suitable mean and standard deviation", WHICH, WHICH[kind]),
+      [`Mean of the ${n + 1} values of P with the added value (${unit})`, round(center + move, 1)],
+    ],
+    "Compare the two sides of the middle interval of each histogram. A difference can be 0 or negative. For the new mean, find the sum of the values first.",
+  );
+};
 
 // ---------- 374: median and quartiles for skewed data ----------
 
@@ -301,11 +229,6 @@ const CENTERS = [
   "The mean or the median: they are equal because the sides match",
   "The median: the left tail pulls the mean down",
   "The median: the right tail pulls the mean up",
-];
-const SIDES = [
-  "The two sides of the median extend equally far",
-  "The left side of the median extends farther than the right side",
-  "The right side of the median extends farther than the left side",
 ];
 const MOVES = ["The mean", "The median", "The two changes are equal"];
 
@@ -365,35 +288,6 @@ const skewedMeasures = rotate(
         pick("Center with the greater change", MOVES, MOVES[kind]),
       ],
       "Put the corrected values in order. The mean uses the sum of all the values. The five-number summary uses the positions of the values.",
-    );
-  },
-  (i) => {
-    const [measure, things, unit] = at(CONTEXTS, i + 9);
-    const kind = i % 3;
-    const { five, m, s } = search(3280 + i, (r) => {
-      const start = r(8, 40);
-      const d = shaped(r, kind, 9 + (i % 4)).map((x) => start + x);
-      const f = summary(d);
-      const [a, b] = [round(mean(d), 1), round(deviation(d), 1)];
-      // The interval of 2 standard deviations goes past the end on the side without a tail.
-      const past = kind === 2 ? a - 2 * b < f[0] - 1 : kind === 1 ? a + 2 * b > f[4] + 1 : true;
-      const [left, right] = [f[2] - f[0], f[4] - f[2]];
-      const clearSides =
-        kind === 2 ? right > 2 * left : kind === 1 ? left > 2 * right : left === right;
-      return past && clearSides && f[1] < f[2] && f[2] < f[3] && a - 2 * b > 0
-        ? { five: f, m: a, s: b }
-        : undefined;
-    });
-    return q(
-      `The ${measure} of some ${things}, in ${unit}, have this five-number summary: ${marks(five)}. The mean is ${m} and the standard deviation is ${s}. Compare the two descriptions of the spread. The standard deviation gives the same distance on both sides of the mean. What does the five-number summary show?`,
-      [
-        [`Value that is 2 standard deviations below the mean (${unit})`, round(m - 2 * s, 1)],
-        [`Value that is 2 standard deviations above the mean (${unit})`, round(m + 2 * s, 1)],
-        [`Distance from the minimum to the median (${unit})`, five[2] - five[0]],
-        [`Distance from the median to the maximum (${unit})`, five[4] - five[2]],
-        pick("Fact that the five-number summary shows", SIDES, SIDES[kind]),
-      ],
-      "Go 2 equal steps below and above the mean. Compare the results with the minimum and the maximum. Then find the two distances from the median.",
     );
   },
 );
@@ -570,106 +464,38 @@ const SPREADS = [
   "Interquartile range: the data have a tail on the left",
   "Interquartile range: the data have a tail on the right",
 ];
-const SPREAD_NAMES = ["Range", "Interquartile range", "Standard deviation"];
-const PURPOSES = [
-  [
-    "You must know the full distance that the values cover.",
-    "You make a scale that must show each value. You want its smallest possible length.",
-    "You want the greatest difference between two of the values.",
-    "A rule limits the difference between the least and the greatest value.",
-  ],
-  [
-    "The least and the greatest value are possibly wrong. You want a measure that does not use them.",
-    "You want the width of the middle 50% of the values.",
-    "A few values are very far from the others. You want a measure that resists their effect.",
-    "The maximum will change to a much greater value. You want a measure that stays the same.",
-  ],
-  [
-    "The data are symmetric and have no extreme value. You want a measure that uses each value.",
-    "The data are symmetric. You want the typical distance of the values from their mean.",
-    "The data are symmetric, and you use the mean for the center. You want the spread that goes with it.",
-    "The data have the shape of a bell. You want a typical distance from the mean.",
-  ],
-];
-const selectSpread = rotate(
-  (i) => {
-    const [measure, things, unit] = at(CONTEXTS, i + 1);
-    const kind = (i + 1) % 3;
-    const data = search(3600 + i, (r) => {
-      const start = r(2, 40);
-      const d = shaped(r, kind, 7 + (i % 3)).map((x) => start + x);
-      const s = deviation(d);
-      return clear(s, 1) && Math.abs(s - iqr(summary(d))) > 0.5 && new Set(d).size > 4
-        ? mixUp(d, r)
-        : undefined;
-    });
-    const five = summary(data);
-    return q(
-      `The ${measure} of ${data.length} ${things}, in ${unit}, are ${list(data)}. Select the standard deviation or the interquartile range to describe the spread. Give the reason. Then calculate the measure that you select. ${DIVIDE} ${halves(data.length)}`,
-      [
-        pick("Measure and reason", SPREADS, SPREADS[kind]),
-        [
-          `Value of the selected measure, to the nearest tenth (${unit})`,
-          kind ? iqr(five) : round(deviation(data), 1),
-        ],
-        [`Median (${unit})`, five[2]],
-      ],
-      "Put the values in order. Look at the distances from the median to each end. A value that is far from the others has a strong effect on one of the two measures.",
-    );
-  },
-  (i) => {
-    const [measure, things, unit] = at(CONTEXTS, i + 5);
-    const kind = i % 3;
-    const { width, start } = barStart(i + 2);
-    const { counts, data } = search(3640 + i, (r) => {
-      const c = barsFor(r, kind, 10);
-      const d = fill(r, c, start, width);
-      return new Set([iqr(summary(d)), round(deviation(d), 1), summary(d)[4] - summary(d)[0]])
-        .size === 3
-        ? { counts: c, data: d }
-        : undefined;
-    });
-    const five = summary(data);
-    return q(
-      `The histogram shows the ${measure} of some ${things}, in ${unit}. Bar 1 is for ${interval(start, start + width)}. The other bars continue with the same width. The height of each bar is its frequency. The statistics of the data are: range ${five[4] - five[0]}, interquartile range ${iqr(five)}, standard deviation ${round(deviation(data), 1)}. Select the standard deviation or the interquartile range to describe the spread. Give the reason.`,
-      [
-        ["Number of values in the two lowest intervals", counts[0] + counts[1]],
-        ["Number of values in the two highest intervals", counts[3] + counts[4]],
-        pick("Measure and reason", SPREADS, SPREADS[kind]),
-        [`Value of the selected measure (${unit})`, kind ? iqr(five) : round(deviation(data), 1)],
-      ],
-      "Compare the bars on the two sides. Find out if extreme values are on one side. Then think about which measure uses each value.",
-      {
-        kind: "histogram",
-        points: counts.map((c, j) => [j + 1, c]),
-        description: `A histogram with bars 1 to 5. The heights of the bars, from left to right, are ${list(counts)}.`,
-      },
-    );
-  },
-  (i) => {
-    const [measure, things, unit] = at(CONTEXTS, i + 8);
-    const kind = (i + 2) % 3;
-    const step = at(STEPS, i);
-    const { five, s } = search(3680 + i, (r) => {
-      const b = r(1, 4);
-      const f = kind === 2 ? ([0, b, 5, 10 - b, 10] as Five) : gridFive(r);
-      const uneven = Math.abs(f[4] - 2 * f[2] + f[0]) > 1;
-      return kind === 2 || uneven
-        ? { five: scaled(f, step), s: round((step * r(21, 34)) / 10, 1) }
-        : undefined;
-    });
-    return q(
-      `The box plot shows the ${measure} of some ${things}, in ${unit}. ${SCALE} The standard deviation is ${s} ${unit}. ${at(PURPOSES[kind], Math.floor(i / 3))} Select one measure of spread for this purpose.`,
-      [
-        [`Range (${unit})`, five[4] - five[0]],
-        [`Interquartile range (${unit})`, iqr(five)],
-        pick("Measure for this purpose", SPREAD_NAMES, SPREAD_NAMES[kind]),
-      ],
-      "Read the ends of the whiskers and the sides of the box. Then think about which values each measure uses.",
-      boxChart(five, step, unit),
-    );
-  },
-);
+const selectSpread = (i: number): Question => {
+  const [measure, things, unit] = at(CONTEXTS, i + 5);
+  const kind = i % 3;
+  const { width, start } = barStart(i + 2);
+  const { counts, data } = search(3640 + i, (r) => {
+    const c = barsFor(r, kind, 10);
+    const d = fill(r, c, start, width);
+    return new Set([iqr(summary(d)), round(deviation(d), 1), summary(d)[4] - summary(d)[0]])
+      .size === 3
+      ? { counts: c, data: d }
+      : undefined;
+  });
+  const five = summary(data);
+  const more = 10 + ((i * 7) % 31);
+  return q(
+    `The histogram shows the ${measure} of some ${things}, in ${unit}. Bar 1 is for ${interval(start, start + width)}. The other bars continue with the same width. The height of each bar is its frequency. The statistics of the data are: range ${five[4] - five[0]}, interquartile range ${iqr(five)}, standard deviation ${round(deviation(data), 1)}. Select the standard deviation or the interquartile range to describe the spread. Give the reason. Then the greatest value increases by ${more}. Find the new range and the new interquartile range.`,
+    [
+      ["Number of values in the two lowest intervals", counts[0] + counts[1]],
+      ["Number of values in the two highest intervals", counts[3] + counts[4]],
+      pick("Measure and reason", SPREADS, SPREADS[kind]),
+      [`Value of the selected measure (${unit})`, kind ? iqr(five) : round(deviation(data), 1)],
+      [`New range (${unit})`, five[4] - five[0] + more],
+      [`New interquartile range (${unit})`, iqr(five)],
+    ],
+    "Compare the bars on the two sides. Find out if extreme values are on one side. Then think about which measures use the greatest value.",
+    {
+      kind: "histogram",
+      points: counts.map((c, j) => [j + 1, c]),
+      description: `A histogram with bars 1 to 5. The heights of the bars, from left to right, are ${list(counts)}.`,
+    },
+  );
+};
 
 // ---------- 378: information in histograms and box plots ----------
 
@@ -680,7 +506,7 @@ const FACTS = [
     "The number of peaks",
     "The total number of values",
     "The interval with the greatest frequency",
-    "An interval that has no values",
+    "Whether an interval has no values",
   ],
   [
     "The exact median",
@@ -690,7 +516,7 @@ const FACTS = [
     "The exact range",
   ],
   [
-    "The side that has the longer tail",
+    "Whether one side has a longer tail",
     "The approximate position of the center",
     "The approximate width of all the data",
   ],
@@ -702,110 +528,33 @@ const FACTS = [
   ],
 ];
 const FREQUENCY = "The vertical axis of the histogram shows the frequency.";
-const MEDIANS = [
-  "P has the greater median",
-  "Q has the greater median",
-  "The two displays do not give enough information",
-];
-const compareDisplays = rotate(
-  (i) => {
-    const [measure, things, unit] = at(CONTEXTS, i + 2);
-    const kind = i % 4;
-    const other = (i * 2 + 1 + Math.floor(i / 4)) % 4;
-    const second = other === kind ? (other + 1) % 4 : other;
-    const { width, start } = barStart(i + 3);
-    const r = numbers(3800 + i);
-    const counts = barsFor(r, i % 3, 12);
-    const five = summary(fill(r, counts, start, width));
-    const from = i % 4;
-    return q(
-      `Two displays show the ${measure} of the same ${things}, in ${unit}. The histogram has these frequencies. ${histogramText(counts, start, width)}. The box plot has these marks: ${marks(five)}. ${FREQUENCY} The box plot shows no other numbers. Find each number from the suitable display. Then decide which displays give each fact.`,
+const HISTOGRAM_SHAPES = ["Symmetric", "Skewed left", "Skewed right"];
+const compareDisplays = (i: number): Question => {
+  const [measure, things, unit] = at(CONTEXTS, i + 2);
+  const kind = i % 4;
+  const other = (i * 2 + 1 + Math.floor(i / 4)) % 4;
+  const second = other === kind ? (other + 1) % 4 : other;
+  const { width, start } = barStart(i + 3);
+  const r = numbers(3800 + i);
+  const counts = barsFor(r, i % 3, 12);
+  const five = summary(fill(r, counts, start, width));
+  const from = i % 4;
+  return q(
+    `Two displays show the ${measure} of the same ${things}, in ${unit}. The histogram has these frequencies. ${histogramText(counts, start, width)}. The box plot has these marks: ${marks(five)}. ${FREQUENCY} The box plot shows no other numbers. Find each number and the shape from the suitable display. Then decide which displays give each fact.`,
+    [
       [
-        [
-          `Number of values from ${start + from * width} to less than ${start + (from + 2) * width} ${unit}`,
-          counts[from] + counts[from + 1],
-        ],
-        i % 2
-          ? [`Width of the middle half of the data (${unit})`, iqr(five)]
-          : [
-              `Distance from the median to the ${i % 4 ? "minimum" : "maximum"} (${unit})`,
-              i % 4 ? five[2] - five[0] : five[4] - five[2],
-            ],
-        pick(at(FACTS[kind], Math.floor(i / 4) + kind), DISPLAYS, DISPLAYS[kind]),
-        pick(at(FACTS[second], Math.floor(i / 4) + i + 2), DISPLAYS, DISPLAYS[second]),
+        `Number of values from ${start + from * width} to less than ${start + (from + 2) * width} ${unit}`,
+        counts[from] + counts[from + 1],
       ],
-      "One display groups the values into intervals and counts them. The other display shows five exact positions in the ordered data.",
-    );
-  },
-  (i) => {
-    const [measure, things, unit] = at(CONTEXTS, i + 6);
-    const { width, start: first } = barStart(i);
-    const start = first + 3 * width;
-    const kind = (i + Math.floor(i / 3)) % 3;
-    const { counts, low, five } = search(3840 + i, (r) => {
-      const c = barsFor(r, (i + 1) % 3, 14);
-      if (medianBar(c) < 0) return undefined;
-      const l = start + medianBar(c) * width;
-      const parts = range(4).map(() => r(3, 18));
-      const f = parts.reduce<number[]>(
-        (out, x) => [...out, out[out.length - 1] + x],
-        [r(1, l + 2 * width)],
-      ) as Five;
-      const fits = [f[2] < l, f[2] > l + width - 1, f[2] > l && f[2] < l + width - 1][kind];
-      return fits && Math.abs(f[2] - l) < 3 * width ? { counts: c, low: l, five: f } : undefined;
-    });
-    return q(
-      `The displays show the ${measure} of two groups of ${things}, in ${unit}. The values are whole numbers. For group P there is only a histogram with these frequencies. ${histogramText(counts, start, width)}. For group Q there is only a box plot with these marks: ${marks(five)}. Compare the medians of the two groups. Then a student also makes a box plot of group P. Which new fact about group P does this box plot give?`,
-      [
-        [`Least possible median of P (${unit})`, low],
-        [`Greatest possible median of P (${unit})`, low + width - 1],
-        pick("Comparison of the medians", MEDIANS, MEDIANS[kind]),
-        choice(
-          "New fact from the box plot of P",
-          at(FACTS[1], i),
-          at(FACTS[0], i),
-          at(FACTS[3], i),
-          at(FACTS[3], i + 1 + (i % 3)),
-        ),
-      ],
-      "Count from the left to find the interval with the middle value of P. The histogram does not show where the values are in this interval.",
-    );
-  },
-  (i) => {
-    const [measure, things, unit] = at(CONTEXTS, i + 9);
-    const step = at(STEPS, i + 1);
-    const n = 4 * (6 + ((i * 5) % 17));
-    const five = scaled(gridFive(numbers(3880 + i)), step);
-    const [from, to, quarters] = at(
-      [
-        [0, 1, 1],
-        [1, 3, 2],
-        [1, 4, 3],
-        [2, 4, 2],
-        [0, 3, 3],
-        [2, 3, 1],
-      ],
-      i,
-    );
-    const part = ["minimum", "first quartile", "median", "third quartile", "maximum"];
-    return q(
-      `A student has only this box plot of the ${measure} of ${n} ${things}, in ${unit}. ${SCALE} All the values are different, and no value is equal to a quartile or to the median. Find the information in the box plot. Then the student also makes a histogram of the data. Which new fact does the histogram give?`,
-      [
-        [`Number of the ${n} values from the ${part[from]} to the ${part[to]}`, (n * quarters) / 4],
-        [`Distance from the ${part[from]} to the ${part[to]} (${unit})`, five[to] - five[from]],
-        choice(
-          "New fact from the histogram",
-          at([FACTS[0][0], FACTS[0][1], FACTS[0][3], FACTS[0][4]], i),
-          at(FACTS[1], i),
-          at(FACTS[3], i),
-          at(FACTS[3], i + 1 + (i % 3)),
-        ),
-      ],
-      "Each of the four parts of the box plot has the same number of values. The box plot does not show how the values are arranged inside a part.",
-      boxChart(five, step, unit),
-    );
-  },
-);
+      [`Center of the data: the exact median (${unit})`, five[2]],
+      [`Spread of the data: the width of the middle half (${unit})`, iqr(five)],
+      pick("Shape of the histogram", HISTOGRAM_SHAPES, HISTOGRAM_SHAPES[i % 3]),
+      pick(at(FACTS[kind], Math.floor(i / 4) + kind), DISPLAYS, DISPLAYS[kind]),
+      pick(at(FACTS[second], Math.floor(i / 4) + i + 2), DISPLAYS, DISPLAYS[second]),
+    ],
+    "One display groups the values into intervals and counts them. The other display shows five exact positions in the ordered data.",
+  );
+};
 
 // ---------- 379: table with a specified mean ----------
 
@@ -918,156 +667,73 @@ const COMPARED = [
   "B has the greater center, but A has the greater spread",
   "B has the greater center and the greater spread",
 ];
-const SUITABLE = [
-  "Mean and standard deviation: both distributions are symmetric",
-  "Five-number summary: only A is skewed",
-  "Five-number summary: only B is skewed",
-  "Five-number summary: both distributions are skewed",
-];
 const PAIR_SHAPES = ["symmetric", "skewed left", "skewed right"];
-const compareSets = rotate(
-  (i) => {
-    const [measure, things, unit] = at(CONTEXTS, i);
-    const kind = i % 4;
-    const n = 9 + (i % 3);
-    const [a, b] = search(4200 + i, (r) => {
-      const one = range(n).map(() => r(10, 60));
-      const two = range(n).map(() => r(10, 60));
-      const g = summary(one)[2] - summary(two)[2];
-      const h = iqr(summary(one)) - iqr(summary(two));
-      return Math.abs(g) >= 3 &&
-        Math.abs(h) >= 3 &&
-        (g > 0 ? (h > 0 ? 0 : 1) : h > 0 ? 2 : 3) === kind
-        ? [one, two]
-        : undefined;
-    });
-    const [f, g] = [summary(a), summary(b)];
-    return q(
-      `The ${measure} of ${things} in two groups, in ${unit}, are as follows. Group A: ${list(a)}. Group B: ${list(b)}. Draw the two box plots on one scale. ${halves(n)} Use the median and the interquartile range to compare the groups.`,
+const compareSets = (i: number): Question => {
+  const [measure, things, unit] = at(CONTEXTS, i);
+  const kind = i % 4;
+  const n = 9 + (i % 2) * 2;
+  const both = [
+    [2, 0],
+    [0, 1],
+    [1, 2],
+    [0, 0],
+    [2, 1],
+    [1, 0],
+    [2, 2],
+    [0, 2],
+    [1, 1],
+  ];
+  const [one, two] = both[(i * 4) % 9];
+  const [a, b] = search(4280 + i, (r) => {
+    const make = (shape: number) => {
+      const start = r(5, 30);
+      const d = shaped(r, shape, n).map((x) => start + x);
+      const [p, u, v, w, z] = summary(d);
+      const [outer, inner] = [z - w - (u - p), w - v - (v - u)];
+      const fits =
+        shape === 2
+          ? outer > 3 && inner > 0
+          : shape === 1
+            ? outer < -3 && inner < 0
+            : u > p && v > u;
+      return fits ? d : undefined;
+    };
+    const [x, y] = [make(one), make(two)];
+    if (!x || !y) return undefined;
+    const g = summary(x)[2] - summary(y)[2];
+    const h = iqr(summary(x)) - iqr(summary(y));
+    return Math.abs(g) >= 3 &&
+      Math.abs(h) >= 3 &&
+      (g > 0 ? (h > 0 ? 0 : 1) : h > 0 ? 2 : 3) === kind
+      ? [mixUp(x, r), mixUp(y, r)]
+      : undefined;
+  });
+  const [f, g] = [summary(a), summary(b)];
+  const say = (x: number, y: number) => `A is ${PAIR_SHAPES[x]}, and B is ${PAIR_SHAPES[y]}`;
+  const others = both
+    .filter(([x, y]) => (x === one) !== (y === two) || (x === two && y === one && x !== y))
+    .slice(0, 3);
+  // The interval with the most values of A. The first one counts if there is a tie.
+  const count = (data: number[], low: number) =>
+    data.filter((x) => x >= low && x < low + 10).length;
+  const lows = range(10, 0).map((j) => j * 10);
+  const low = lows.reduce((best, x) => (count(a, x) > count(a, best) ? x : best));
+  return q(
+    `The ${measure} of ${things} in two groups, in ${unit}, are as follows. Group A: ${list(a)}. Group B: ${list(b)}. Draw a histogram for each group, with intervals of width 10 that start at 0. Draw the two box plots on one scale. ${halves(n)} Compare the shape, the center and the spread.`,
+    [
+      [`Histogram of A: frequency of ${interval(low, low + 10)}`, count(a, low)],
+      [`Histogram of B: frequency of ${interval(low, low + 10)}`, count(b, low)],
+      choice("Shapes", say(one, two), ...others.map(([x, y]) => say(x, y))),
+      [`Median of A minus median of B (${unit})`, f[2] - g[2]],
       [
-        [`Median of A (${unit})`, f[2]],
-        [`Median of B (${unit})`, g[2]],
-        [`Width of the box for A (${unit})`, iqr(f)],
-        [`Width of the box for B (${unit})`, iqr(g)],
-        pick("Comparison", COMPARED, COMPARED[kind]),
+        `Interquartile range of A minus interquartile range of B (${unit})`,
+        round(iqr(f) - iqr(g), 6),
       ],
-      "Put the values of each group in order. Find the five-number summary of each group before you draw the box plots.",
-    );
-  },
-  (i) => {
-    const [measure, things, unit] = at(CONTEXTS, i + 4);
-    const kind = (i + 1) % 4;
-    const width = [5, 10, 4, 6][i % 4];
-    const { a, b, ca, cb, start } = search(4240 + i, (r) => {
-      const low = width * r(0, 5);
-      const make = (skewed: boolean) => {
-        const shape = skewed ? r(1, 2) : 0;
-        const c = at(
-          [
-            [
-              [1, 2, 4, 2, 1],
-              [1, 3, 4, 3, 1],
-              [1, 2, 5, 2, 1],
-            ],
-            [
-              [1, 1, 2, 3, 5],
-              [1, 1, 2, 4, 4],
-              [1, 1, 2, 3, 4],
-            ],
-            [
-              [5, 3, 2, 1, 1],
-              [4, 4, 2, 1, 1],
-              [4, 3, 2, 1, 1],
-            ],
-          ][shape],
-          r(0, 2),
-        );
-        let d = fill(r, c, low, width);
-        if (!shape) {
-          const end = 2 * low + 5 * width;
-          const half = Math.floor(d.length / 2);
-          const lower = d.slice(0, half);
-          d = [...lower, ...(d.length % 2 ? [end / 2] : []), ...lower.map((x) => end - x)];
-        }
-        const inside = c.map(
-          (_, j) => d.filter((x) => x >= low + j * width && x < low + (j + 1) * width).length,
-        );
-        const gap = mean(d) - summary(d)[2];
-        const fits = shape ? (shape === 2 ? gap : -gap) > width / 5 : true;
-        return String(inside) === String(c) && d.every(Number.isInteger) && fits
-          ? { c, d }
-          : undefined;
-      };
-      const one = make(kind === 1 || kind === 3);
-      const two = make(kind === 2 || kind === 3);
-      return one && two && String(one.d) !== String(two.d)
-        ? { a: mixUp(one.d, r), b: mixUp(two.d, r), ca: one.c, cb: two.c, start: low }
-        : undefined;
-    });
-    const bar = i % 5;
-    const text = interval(start + bar * width, start + (bar + 1) * width);
-    return q(
-      `The ${measure} of ${things} in two groups, in ${unit}, are as follows. Group A: ${list(a)}. Group B: ${list(b)}. Draw a histogram for each group. Use five intervals of width ${width}. The first interval is ${interval(start, start + width)}. Describe each shape. Then select statistics that are suitable to compare the two groups.`,
-      [
-        [`Frequency of ${text} in A`, ca[bar]],
-        [`Frequency of ${text} in B`, cb[bar]],
-        [`Median of A (${unit})`, summary(a)[2]],
-        [`Median of B (${unit})`, summary(b)[2]],
-        pick("Statistics for the comparison", SUITABLE, SUITABLE[kind]),
-      ],
-      "Count the values in each interval. Compare the left bars with the right bars of each histogram. The mean and the standard deviation are suitable only for symmetric shapes.",
-    );
-  },
-  (i) => {
-    const [measure, things, unit] = at(CONTEXTS, i + 8);
-    const n = 9 + (i % 2) * 2;
-    const both = [
-      [2, 0],
-      [0, 1],
-      [1, 2],
-      [0, 0],
-      [2, 1],
-      [1, 0],
-      [2, 2],
-      [0, 2],
-      [1, 1],
-    ];
-    const [one, two] = both[(i * 4) % 9];
-    const [a, b] = search(4280 + i, (r) => {
-      const make = (shape: number) => {
-        const start = r(5, 30);
-        const d = shaped(r, shape, n).map((x) => start + x);
-        const [p, u, v, w, z] = summary(d);
-        const [outer, inner] = [z - w - (u - p), w - v - (v - u)];
-        const fits =
-          shape === 2
-            ? outer > 3 && inner > 0
-            : shape === 1
-              ? outer < -3 && inner < 0
-              : u > p && v > u;
-        return fits ? d : undefined;
-      };
-      const [x, y] = [make(one), make(two)];
-      return x && y ? [mixUp(x, r), mixUp(y, r)] : undefined;
-    });
-    const [f, g] = [summary(a), summary(b)];
-    const say = (x: number, y: number) => `A is ${PAIR_SHAPES[x]}, and B is ${PAIR_SHAPES[y]}`;
-    const others = both
-      .filter(([x, y]) => (x === one) !== (y === two) || (x === two && y === one && x !== y))
-      .slice(0, 3);
-    return q(
-      `The ${measure} of ${things} in two groups, in ${unit}, are as follows. Group A: ${list(a)}. Group B: ${list(b)}. Draw a box plot for each group. ${halves(n)} The whiskers go to the least and the greatest value. Compare the shapes of the two distributions.`,
-      [
-        [`Length of the left whisker of A (${unit})`, f[1] - f[0]],
-        [`Length of the right whisker of A (${unit})`, f[4] - f[3]],
-        [`Length of the left whisker of B (${unit})`, g[1] - g[0]],
-        [`Length of the right whisker of B (${unit})`, g[4] - g[3]],
-        choice("Shapes", say(one, two), ...others.map(([x, y]) => say(x, y))),
-      ],
-      "Find the five-number summary of each group. Compare the two whiskers of each box plot. The skew has the name of the side with the longer tail.",
-    );
-  },
-);
+      pick("Center and spread", COMPARED, COMPARED[kind]),
+    ],
+    "Put the values of each group in order. Find the five-number summaries. The skew has the name of the side with the longer tail. A difference can be negative.",
+  );
+};
 
 // ---------- 381: effect of a change on five statistics ----------
 
@@ -1099,11 +765,6 @@ const statsFor = (r: Draw): Stats => {
 };
 const statsText = (s: Stats) =>
   `mean ${round(s.mean, 1)}, median ${s.median}, mode ${s.mode}, range ${s.range}, standard deviation ${s.deviation}`;
-const RULES = [
-  "A number was added or subtracted",
-  "Each value was multiplied",
-  "Each value was multiplied, and then a number was added",
-];
 const CHANGED = [
   "Only the mean, the median and the mode",
   "Only the range and the standard deviation",
@@ -1117,13 +778,7 @@ const describeChange = rotate(
     const r = numbers(4400 + i);
     const s = statsFor(r);
     const add = (i % 8 < 4 ? 1 : -1) * r(3, 15);
-    const times = i % 8 === 5 ? -2 : at(SCALES, i * 3 + 1);
-    const change = [
-      { times: 1, add },
-      { times, add: 0 },
-      { times: Math.abs(times), add, first: true },
-      { times: Math.abs(times), add },
-    ][i % 4];
+    const change = { times: at(SCALES, i * 3 + 1), add, first: i % 2 === 0 };
     return q(
       `The ${measure} of a set of ${things}, in ${unit}, have these statistics: ${statsText(s)}. ${changeText(change)} Find the statistics of the new values.`,
       [
@@ -1137,70 +792,40 @@ const describeChange = rotate(
     );
   },
   (i) => {
-    const kind = (i + 1) % 3;
     const r = numbers(4440 + i);
     const s = statsFor(r);
     const add = (r(0, 1) ? 1 : -1) * r(3, 15);
     const times = at([2, 3, 4, 5, 1.5, 0.5, 10], i);
-    const change = [
-      { times: 1, add },
-      { times, add: 0 },
-      { times, add: Math.abs(add) },
-    ][kind];
+    const change = { times, add };
     return q(
-      `Each value in a data set changed by the same rule. Before the change, the mean was ${round(s.mean, 1)}, the median was ${s.median}, the range was ${s.range} and the mode was ${s.mode}. After the change, the mean is ${num(moved(change, s.mean))}, the median is ${num(moved(change, s.median))} and the range is ${stretched(change, s.range)}. Find the rule.`,
+      `Each value in a data set changed by the same rule. Before the change, the mean was ${round(s.mean, 1)}, the median was ${s.median}, the range was ${s.range} and the mode was ${s.mode}. After the change, the mean is ${num(moved(change, s.mean))}, the median is ${num(moved(change, s.median))} and the range is ${stretched(change, s.range)}. First, each value was multiplied by one number. Then one number was added to each result or subtracted from it. Find the rule.`,
       [
-        pick("Type of rule", RULES, RULES[kind]),
-        ["Number that multiplies each value (enter 1 for no multiplication)", change.times],
-        [
-          "Number that is added at the end (negative for a subtraction, 0 for no addition)",
-          change.add,
-        ],
+        ["Number that multiplies each value", change.times],
+        ["Number that is added at the end (negative for a subtraction)", change.add],
         ["New mode", moved(change, s.mode)],
       ],
-      "Compare the two ranges first. Only one type of change affects the range. Then use the means.",
+      "Compare the two ranges first. Addition does not affect the range. Then use the means to find the number that is added.",
     );
   },
   (i) => {
     const [measure, things, unit] = at(CONTEXTS, i + 6);
-    const kind = (i * 3 + 2) % 4;
+    const kind = 1 + ((i + Math.floor(i / 3)) % 2);
     const r = numbers(4480 + i);
     const c = r(12, 40);
     const wide = r(10, 24);
     const s = round((wide * r(24, 33)) / 100, 1);
     const k = r(2, 5);
     const add = r(4, 19);
-    const plain = i % 8 < 4;
-    const [text, center, times] = (
-      [
-        [
-          plain
-            ? `The number ${add} is added to each value.`
-            : `The number ${add} is subtracted from each value.`,
-          plain ? c + add : c - add,
-          1,
-        ],
-        [
-          `Each value is multiplied by ${k}. Then ${c * (k - 1)} is subtracted from each result.`,
-          c,
-          k,
-        ],
-        [`Each value is multiplied by ${k}. Then ${add} is added to each result.`, k * c + add, k],
-        [
-          plain
-            ? `Each value is multiplied by ${k}. Then each result is divided by ${k}.`
-            : `The number ${add} is subtracted from each value. Then ${add} is added to each result.`,
-          c,
-          1,
-        ],
-      ] as [string, number, number][]
-    )[kind];
+    const [text, center] =
+      kind === 1
+        ? [`Then ${c * (k - 1)} is subtracted from each result.`, c]
+        : [`Then ${add} is added to each result.`, k * c + add];
     return q(
-      `The ${measure} of some ${things}, in ${unit}, have a mean, a median and a mode of ${c}. The range is ${wide} and the standard deviation is ${s}. ${text} Which of the five statistics change?`,
+      `The ${measure} of some ${things}, in ${unit}, have a mean, a median and a mode of ${c}. The range is ${wide} and the standard deviation is ${s}. Each value is multiplied by ${k}. ${text} Which of the five statistics change?`,
       [
         ["New mean", center],
-        ["New range", times * wide],
-        ["New standard deviation", round(times * s, 6)],
+        ["New range", k * wide],
+        ["New standard deviation", round(k * s, 6)],
         pick("Statistics that change", CHANGED, CHANGED[kind]),
       ],
       "Apply the change to the value at the center. Then find what happens to the distance between two values.",
@@ -1379,58 +1004,34 @@ const spreadData = (seed: number, n: number, low: number, high: number, scale = 
     const s = deviation(d) * Math.abs(scale);
     return clear(s, 1) && s > 0.5 && new Set(d).size > n - 3 && iqr(summary(d)) > 1 ? d : undefined;
   });
+const spreadFields = (data: number[], change: Change): Field[] => {
+  const five = summary(data);
+  return [
+    ["New range", stretched(change, five[4] - five[0])],
+    ["New interquartile range", stretched(change, iqr(five))],
+    ["New standard deviation, to the nearest tenth", round(stretched(change, deviation(data)), 1)],
+  ];
+};
 const spreadCases = (seed: number, changeFor: (form: number, i: number) => Change, hint: string) =>
   rotate(
     (i) => {
       const [measure, things, unit] = at(CONTEXTS, i);
       const change = changeFor(0, i);
       const data = spreadData(seed + i, 6 + (i % 3), 3, 30, change.times);
-      const five = summary(data);
       return q(
-        `The ${measure} of ${data.length} ${things}, in ${unit}, are ${list(data)}. ${changeText(change)} Find the range and the standard deviation of the new values. ${DIVIDE}`,
-        [
-          ["New range", stretched(change, five[4] - five[0])],
-          [
-            "New standard deviation, to the nearest tenth",
-            round(stretched(change, deviation(data)), 1),
-          ],
-        ],
+        `The ${measure} of ${data.length} ${things}, in ${unit}, are ${list(data)}. ${changeText(change)} Find the three measures of spread of the new values. ${halves(data.length)} ${DIVIDE}`,
+        spreadFields(data, change),
         hint,
       );
     },
     (i) => {
       const change = changeFor(1, i);
-      const data = spreadData(seed + 40 + i, 8 + (i % 4), 5, 48);
-      const five = summary(data);
+      const data = spreadData(seed + 40 + i, 8 + (i % 4), 5, 48, change.times);
       return q(
-        `The values in a data set are ${list(data)}. ${changeText(change)} ${halves(data.length)} Find the greatest new value, the range and the interquartile range of the new values.`,
+        `The values in a data set are ${list(data)}. ${changeText(change)} Find the greatest new value. Then find the range, the interquartile range and the standard deviation of the new values. ${halves(data.length)} ${DIVIDE}`,
         [
           ["Greatest new value", Math.max(...data.map((x) => moved(change, x)))],
-          ["New range", stretched(change, five[4] - five[0])],
-          ["New interquartile range", stretched(change, iqr(five))],
-        ],
-        hint,
-      );
-    },
-    (i) => {
-      const [measure, things, unit] = at(CONTEXTS, i + 7);
-      const change = changeFor(2, i);
-      const { five, s } = search(seed + 80 + i, (r) => {
-        const parts = range(4).map(() => r(2, 14));
-        const f = parts.reduce<number[]>(
-          (out, p) => [...out, out[out.length - 1] + p],
-          [r(16, 30)],
-        ) as Five;
-        return { five: f, s: round((total(parts) * r(24, 33)) / 100, 1) };
-      });
-      return q(
-        `The five-number summary of the ${measure} of some ${things}, in ${unit}, is ${list(five)}. The standard deviation is ${s}. ${changeText(change)} Find the quartiles and the spread of the new values.`,
-        [
-          ["New first quartile", moved(change, five[1])],
-          ["New third quartile", moved(change, five[3])],
-          ["New interquartile range", stretched(change, iqr(five))],
-          ["New range", stretched(change, five[4] - five[0])],
-          ["New standard deviation", stretched(change, s)],
+          ...spreadFields(data, change),
         ],
         hint,
       );
@@ -1445,13 +1046,12 @@ const spreadAfterMultiplying = spreadCases(
   5400,
   (form, i) => ({
     times:
-      form < 2 && i % 4 === 3
+      i % 4 === 3
         ? -(2 + (Math.floor(i / 4) % 4))
         : at(
             [
               [4, 6.5, 3, 0, 2, 0.5, 5, 0],
               [0.5, 3, 1.5, 0, 0.2, 2, 4, 0],
-              [2, 1.5, 3, 0.5, 10, 4, 2.5],
             ][form],
             i,
           ),
@@ -1531,36 +1131,6 @@ const representative = rotate(
       "A representative sample has about the same center and spread as the full population. Find these statistics for each sample.",
     );
   },
-  (i) => {
-    const [measure, things, unit] = at(SAMPLES, i + 5);
-    const kind = (i + Math.floor(i / 5)) % 2;
-    const n = 10 + 2 * (i % 3);
-    const { a, b, low, high, ca, cb } = search(5680 + i, (r) => {
-      const l = r(22, 38);
-      const h = l + r(6, 13);
-      const mid = Math.round((l + h) / 2);
-      const x = range(n).map(() => mid + r(-14, 14));
-      const y = range(n).map(() => mid + r(-14, 14));
-      const inside = (d: number[]) => d.filter((v) => v >= l && v <= h).length;
-      const [p, s] = [inside(x), inside(y)];
-      const [good, poor] = (kind ? [s, p] : [p, s]).map((c) => Math.abs(c - n / 2));
-      // Too many values in the middle are also not representative.
-      const side = i % 3 === 0 ? (kind ? p : s) > n / 2 : true;
-      return good <= 1 && poor >= 3 && side
-        ? { a: x, b: y, low: l, high: h, ca: p, cb: s }
-        : undefined;
-    });
-    return q(
-      `A large study of the ${measure} of ${things} found that the middle half of all the values is from ${low} to ${high} ${unit}. Two students each take a sample of ${n}. Sample A: ${list(a)}. Sample B: ${list(b)}. Count the values from ${low} to ${high}. Include the two ends. Which sample appears more representative?`,
-      [
-        ["Number of values that you expect in this interval for a representative sample", n / 2],
-        ["Number of values of A in this interval", ca],
-        ["Number of values of B in this interval", cb],
-        pick("Sample that appears more representative", AB, AB[kind]),
-      ],
-      "Think about the part of all the values that is in the middle half. Compare each count with the count that you expect.",
-    );
-  },
 );
 
 // ---------- 388: choice from two distributions ----------
@@ -1638,102 +1208,29 @@ const decide = (name: string, low: boolean, a: Five, b: Five, steady: boolean) =
 /** The unit is not written if the name of the values already gives it. */
 const inUnit = (unit: string) =>
   ["days", "points", "defects"].includes(unit) ? "" : `, in ${unit}`;
-const contextChoice = rotate(
-  (i) => {
-    const [name, values, unit, low, typical, steadyGoal] = at(DECISIONS, i);
-    const kind = (i * 3 + Math.floor(i / 4)) % 4;
-    const steady = kind > 1;
-    const n = 8 + 2 * (i % 2);
-    const top = [14, 45, 30, 40, 28, 45, 20][i % 7];
-    const [a, b] = search(5800 + i, (r) => {
-      const [x, y] = [0, 1].map(() => {
-        const [p, s] = [r(0, Math.floor(top / 2)), r(Math.floor(top / 3), top)];
-        return range(n).map(() => r(p, Math.min(top, p + s)));
-      });
-      const [f, g] = [summary(x), summary(y)];
-      if (f[2] === g[2] || Math.abs(iqr(f) - iqr(g)) < 1.5) return undefined;
-      const best = steady ? (iqr(f) < iqr(g) ? 2 : 3) : f[2] < g[2] === low ? 0 : 1;
-      return best === kind ? [x, y] : undefined;
-    });
-    const [f, g] = [summary(a), summary(b)];
-    return q(
-      `These are the ${values}${inUnit(unit)}. ${name} A: ${list(a)}. ${name} B: ${list(b)}. ${steady ? steadyGoal : typical} ${halves(n)} Compare the two distributions with the median and the interquartile range. Then make the choice for this goal.`,
-      [
-        [`Median of A (${unit})`, f[2]],
-        [`Median of B (${unit})`, g[2]],
-        [`Interquartile range of A (${unit})`, iqr(f)],
-        [`Interquartile range of B (${unit})`, iqr(g)],
-        decide(name, low, f, g, steady),
-      ],
-      "First decide if the goal is about the center or about the spread. Then compare this statistic for A and B.",
-    );
-  },
-  (i) => {
-    const [name, values, unit, low, typical, steadyGoal] = at(DECISIONS, i + 3);
-    const kind = (i + 1 + Math.floor(i / 4)) % 4;
-    const steady = kind > 1;
-    const step = unit === "days" ? 1 : at([2, 4, 3, 5], i);
-    const [a, b] = search(5840 + i, (r) => {
-      const [f, g] = [gridFive(r), gridFive(r, r(7, 10))];
-      if (f[2] === g[2] || iqr(f) === iqr(g)) return undefined;
-      const best = steady ? (iqr(f) < iqr(g) ? 2 : 3) : f[2] < g[2] === low ? 0 : 1;
-      return best === kind ? [scaled(f, step), scaled(g, step)] : undefined;
-    });
-    return q(
-      `Two box plots show the ${values} for ${name.toLowerCase()} A and ${name.toLowerCase()} B${inUnit(unit)}. Plot A is above plot B. ${SCALE} ${steady ? steadyGoal : typical} Compare the two distributions. Then make the choice for this goal.`,
-      [
-        [`Positive difference between the medians (${unit})`, Math.abs(a[2] - b[2])],
-        [`Interquartile range of A (${unit})`, iqr(a)],
-        [`Interquartile range of B (${unit})`, iqr(b)],
-        decide(name, low, a, b, steady),
-      ],
-      "The line inside each box shows the median. The width of each box shows the interquartile range. Decide which one agrees with the goal.",
-      twoBoxes(a, b, step, unit),
-    );
-  },
-  (i) => {
-    const [name, thing, unit, low] = at(
-      [
-        ["Route", "travel times to the airport", "minutes", true],
-        ["Battery", "operating times", "hours", false],
-        ["Clinic", "wait times", "minutes", true],
-        ["Rope", "breaking loads", "kilograms", false],
-        ["Shop", "delivery times", "hours", true],
-      ] as const,
-      i,
-    );
-    const kind = (i + Math.floor(i / 5)) % 2;
-    // In half of the questions, the better median does not give the better count.
-    const conflict = i % 4 < 2;
-    const n = 9 + (i % 3);
-    const { a, b, limit } = search(5880 + i, (r) => {
-      const [x, y] = [0, 1].map(() => {
-        const p = r(15, 40);
-        const s = r(6, 34);
-        return range(n).map(() => r(p, p + s));
-      });
-      const t = r(28, 55);
-      const good = (d: number[]) => d.filter((v) => (low ? v <= t : v >= t)).length;
-      const gap = good(x) - good(y);
-      const [f, g] = [summary(x)[2], summary(y)[2]];
-      if (Math.abs(gap) < 2 || gap > 0 !== (kind === 0) || f === g) return undefined;
-      return ((f < g === low) !== (kind === 0)) === conflict ? { a: x, b: y, limit: t } : undefined;
-    });
-    const good = (d: number[]) => d.filter((v) => (low ? v <= limit : v >= limit)).length;
-    const names = [`${name} A`, `${name} B`];
-    return q(
-      `These are ${thing}, in ${unit}. ${name} A: ${list(a)}. ${name} B: ${list(b)}. You need a value of ${limit} ${unit} or ${low ? "less" : "more"}. You want the choice that agreed with this limit most often. Compare the medians. Then use the data to make the choice.`,
-      [
-        [`Median of A (${unit})`, summary(a)[2]],
-        [`Median of B (${unit})`, summary(b)[2]],
-        ["Number of values of A that agree with the limit", good(a)],
-        ["Number of values of B that agree with the limit", good(b)],
-        pick("Best choice for this goal", names, names[kind]),
-      ],
-      "The goal is about one limit, not about a typical value. Count the values on the correct side of the limit. Include the limit.",
-    );
-  },
-);
+const contextChoice = (i: number) => {
+  const [name, values, unit, low, typical, steadyGoal] = at(DECISIONS, i + 3);
+  const kind = (i + 1 + Math.floor(i / 4)) % 4;
+  const steady = kind > 1;
+  const step = unit === "days" ? 1 : at([2, 4, 3, 5], i);
+  const [a, b] = search(5840 + i, (r) => {
+    const [f, g] = [gridFive(r), gridFive(r, r(7, 10))];
+    if (f[2] === g[2] || iqr(f) === iqr(g)) return undefined;
+    const best = steady ? (iqr(f) < iqr(g) ? 2 : 3) : f[2] < g[2] === low ? 0 : 1;
+    return best === kind ? [scaled(f, step), scaled(g, step)] : undefined;
+  });
+  return q(
+    `Two box plots show the ${values} for ${name.toLowerCase()} A and ${name.toLowerCase()} B${inUnit(unit)}. Plot A is above plot B. ${SCALE} ${steady ? steadyGoal : typical} Compare the two distributions. Then make the choice for this goal.`,
+    [
+      [`Positive difference between the medians (${unit})`, Math.abs(a[2] - b[2])],
+      [`Interquartile range of A (${unit})`, iqr(a)],
+      [`Interquartile range of B (${unit})`, iqr(b)],
+      decide(name, low, a, b, steady),
+    ],
+    "The line inside each box shows the median. The width of each box shows the interquartile range. Decide which one agrees with the goal.",
+    twoBoxes(a, b, step, unit),
+  );
+};
 
 // ---------- 389: overall mean after a change to a subgroup ----------
 
@@ -2057,62 +1554,35 @@ const difference = (
     hint,
   );
 };
-const PAIRS = [
-  [0, 1],
-  [1, 2],
-  [0, 2],
-];
-const frequencyDifference = rotate(
-  (i) => {
-    const t = tableFor(6600 + i, i);
-    const byRow = i % 4 < 2;
-    const [a, b] = byRow ? at(PAIRS, i) : [0, 1 + (i % 2 ? Math.floor(i / 4) % 2 : 0)];
-    const sums = t.cols.map((_, c) => columnTotal(t, c));
-    const [names, values] = byRow ? [t.rows, t.cells.map(total)] : [t.cols, sums];
-    return difference(
-      `A two-way table shows the numbers of ${t.thing}. ${rowText(t, true)} Total: ${t.cols.map(([c], m) => `${c} ${sums[m]}`).join(", ")}, total ${total(sums)}.`,
-      t.thing,
-      [names[a][1], values[a]],
-      [names[b][1], values[b]],
-      i % 3 === 2,
-      "Decide if the question is about one cell or about a full row or column. Find the two numbers in the table. Then subtract.",
-    );
-  },
-  (i) => {
-    const t = tableFor(6640 + i, i + 1);
-    const wide = t.cols.length;
-    const [a, b] = at(PAIRS, i + 1);
-    const [c, d] = [i % wide, (i + (i % 3 ? 1 : 0)) % wide];
-    const cell = (row: number, col: number): [string, number] => [
-      `${t.rows[row][1]} ${t.cols[col][1].startsWith("that") && t.rows[row][1].startsWith("that") ? `and ${t.cols[col][1]}` : t.cols[col][1]}`,
-      t.cells[row][col],
-    ];
-    return difference(
-      `A two-way table shows the numbers of ${t.thing}. ${rowText(t, true)}`,
-      t.thing,
-      cell(a, c),
-      cell(b, d),
-      i % 3 === 1,
-      "Each number is in one row and one column at the same time. Find the two cells. Then subtract.",
-    );
-  },
-  (i) => {
-    const t = tableFor(6680 + i, i + 3);
-    const byRow = i % 4 > 1;
-    const [a, b] = byRow ? at(PAIRS, i + 2) : [0, 1];
-    const [names, values] = byRow
-      ? [t.rows, t.cells.map(total)]
-      : [t.cols, t.cols.map((_, c) => columnTotal(t, c))];
-    return difference(
-      `A two-way table shows the numbers of ${t.thing}. The totals are missing. ${rowText(t, false)}`,
-      t.thing,
-      [names[a][1], values[a]],
-      [names[b][1], values[b]],
-      i % 3 === 0,
-      "The question is about full rows or full columns. Add the cells to find each total. Then subtract the totals.",
-    );
-  },
-);
+/** Each question compares a total (marginal frequency) with one cell (joint frequency). */
+const frequencyDifference = (i: number): Question => {
+  const turn = Math.floor(i / 5);
+  const t = tableFor(6600 + i, i);
+  const byRow = turn % 2 === 0;
+  const shown = turn % 4 < 2;
+  const wide = t.cols.length;
+  const sums = t.cols.map((_, c) => columnTotal(t, c));
+  // The cell is not in the row or the column of the total.
+  const line = byRow ? i % 3 : i % wide;
+  const row = byRow ? (line + 1 + (turn % 2)) % 3 : (i + turn) % 3;
+  const column = byRow ? (i + turn) % wide : (line + 1) % wide;
+  const [rowName, columnName] = [t.rows[row][1], t.cols[column][1]];
+  const join = rowName.startsWith("that") && columnName.startsWith("that") ? " and " : " ";
+  const full: [string, number] = byRow
+    ? [t.rows[line][1], total(t.cells[line])]
+    : [t.cols[line][1], sums[line]];
+  const totals = shown
+    ? ` Total: ${t.cols.map(([c], m) => `${c} ${sums[m]}`).join(", ")}, total ${total(sums)}.`
+    : " The totals are missing.";
+  return difference(
+    `A two-way table shows the numbers of ${t.thing}. ${rowText(t, shown)}${totals}`,
+    t.thing,
+    full,
+    [`${rowName}${join}${columnName}`, t.cells[row][column]],
+    i % 3 === 2,
+    "One number is for a full row or a full column. The other number is in one cell. Find the two numbers. Then subtract.",
+  );
+};
 
 export const b36: SkillQuestions[] = [
   {

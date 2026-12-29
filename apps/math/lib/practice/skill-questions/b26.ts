@@ -1255,95 +1255,22 @@ const residualChart = (list: Point[]) => ({
   description:
     "A residual plot. The horizontal axis shows x. The vertical axis shows the residual. The question gives the points.",
 });
-const appropriateness = rotate(
-  (i) => {
-    const kind = [0, 2, 1, 2][i % 4];
-    const { xs, ys, e, m, b } = residualData(i, kind);
-    const gap = 1 + (i % (xs.length - 2));
-    const shown = zip(xs, e).filter((_, k) => k !== gap);
-    return q(
-      `The least-squares line for a data set is y = ${line(m, b)}. The residual plot already has these points: ${points(shown)}. The residual for the data point (${xs[gap]}, ${num(ys[gap])}) is missing. Calculate it and complete the residual plot. Then decide if a line is a good model.`,
-      [
-        [`Residual at x = ${xs[gap]}`, e[gap]],
-        oneOf("Pattern of the residuals from left to right", SHAPES[kind], SHAPES),
-        oneOf("Conclusion", verdictOf(kind), SUITABLE),
-      ],
-      "Subtract the predicted value from the observed value. Then follow the residuals from left to right and look at their signs.",
-      residualChart(shown),
-    );
-  },
-  (i) => {
-    const kind = [2, 0, 2, 1][i % 4];
-    const { xs, ys, e } = residualData(i + 4, kind, i + 1);
-    const middle = Math.floor(xs.length / 2);
-    return q(
-      `Fit a least-squares line to these data: ${points(zip(xs, ys))}. ${TOOL} Calculate the residual of each point. Plot the residuals against x. Then decide if a line is a good model.`,
-      [
-        [`Residual at x = ${xs[0]}`, e[0]],
-        [`Residual at x = ${xs[middle]}`, e[middle]],
-        oneOf("Pattern of the residuals from left to right", SHAPES[kind], SHAPES),
-        oneOf("Conclusion", verdictOf(kind), SUITABLE),
-      ],
-      "Find the equation first. A residual is the observed value minus the predicted value. Look at the signs of the residuals from left to right.",
-    );
-  },
-  (i) => {
-    const kind = [1, 2, 0, 2][i % 4];
-    // The value of r must be far from 0, so that the claim of the student is not absurd.
-    const { xs, ys, e } =
-      [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
-        .map((k) => residualData(2 * i + k, kind, i + 2 + (i >> 2)))
-        .find((d) => Math.abs(fit(d.xs, d.ys).r) > 0.9) ?? residualData(i, kind, i + 2);
-    const r = fit(xs, ys).r;
-    const list = zip(xs, e);
-    const curve = `Not correct. The value of r is far from 0, but the residuals follow a curve`;
-    const support = `A line is reasonable, but the reason is the residual plot together with r`;
-    return q(
-      `A data set has r = ${num(round(r, 3))} for its least-squares line. The residual plot has these points: ${points(list)}. A student says: “The value of r is enough to show that a line is a good model.” Use the residual plot to check this statement.`,
-      [
-        ["Number of points below the horizontal axis", e.filter((v) => v < 0).length],
-        ["Greatest distance of a point from the horizontal axis", Math.max(...e.map(Math.abs))],
-        oneOf("Pattern of the residuals from left to right", SHAPES[kind], SHAPES),
-        pick(
-          "Best answer to the student",
-          kind === 2 ? support : curve,
-          [
-            kind === 2 ? curve : support,
-            "Correct. A value of r near 1 or −1 is enough",
-            "Not correct. A good model must have all residuals equal to 0",
-          ],
-          i,
-        ),
-      ],
-      "The value of r describes the strength of the linear relationship. It does not show the shape that remains. Look at the residuals from left to right.",
-      residualChart(list),
-    );
-  },
-  (i) => {
-    const kinds = [
-      [0, 2],
-      [2, 1],
-      [2, 2],
-      [1, 0],
-      [2, 0],
-      [1, 2],
-    ][i % 6];
-    const [a, b] = kinds.map((k, j) => residualData(i + 2 + 5 * j, k, i + 3 * j));
-    const suits = kinds.map((k) => k === 2);
-    const key = suits[0] ? (suits[1] ? 2 : 0) : suits[1] ? 1 : 3;
-    const options = ["Only data set A", "Only data set B", "Both data sets", "Neither data set"];
-    return q(
-      `Two data sets each have a least-squares line. Residual plot A has the points ${points(zip(a.xs, a.e))}. Residual plot B has the points ${points(zip(b.xs, b.e))}. Draw both plots. Then compare them.`,
-      [
-        oneOf("Pattern in plot A from left to right", SHAPES[kinds[0]], SHAPES),
-        oneOf("Pattern in plot B from left to right", SHAPES[kinds[1]], SHAPES),
-        oneOf("Data set for which a line is a reasonable model", options[key], options),
-        [`Sum of the squares of the residuals in plot A`, sumOf(a.e.map((v) => v * v))],
-      ],
-      "Follow each set of residuals from left to right. Points with no clear pattern on both sides of the axis support a line.",
-    );
-  },
-);
+const appropriateness = rotate((i) => {
+  const kind = [0, 2, 1, 2][i % 4];
+  const { xs, ys, e, m, b } = residualData(i, kind);
+  const gap = 1 + (i % (xs.length - 2));
+  const shown = zip(xs, e).filter((_, k) => k !== gap);
+  return q(
+    `The least-squares line for a data set is y = ${line(m, b)}. The residual plot already has these points: ${points(shown)}. The residual for the data point (${xs[gap]}, ${num(ys[gap])}) is missing. Calculate it and complete the residual plot. Then decide if a line is a good model.`,
+    [
+      [`Residual at x = ${xs[gap]}`, e[gap]],
+      oneOf("Pattern of the residuals from left to right", SHAPES[kind], SHAPES),
+      oneOf("Conclusion", verdictOf(kind), SUITABLE),
+    ],
+    "Subtract the predicted value from the observed value. Then follow the residuals from left to right and look at their signs.",
+    residualChart(shown),
+  );
+});
 
 const EXACT_RESIDUALS = [
   [1, 1, -2, -3, 3],
@@ -1354,60 +1281,6 @@ const EXACT_RESIDUALS = [
   [1, -3, 2, 1, -1],
   [-1, -1, 2, 3, -3],
 ];
-const decimalSets: [number[], number[]][] = [
-  [
-    [0, 3, 4, 6, 8, 11],
-    [2, 5, 7, 7, 12, 13],
-  ],
-  [
-    [1, 2, 4, 7, 9, 12],
-    [30, 27, 26, 19, 17, 8],
-  ],
-  [
-    [2, 3, 5, 8, 9, 10],
-    [6, 11, 12, 19, 18, 24],
-  ],
-  [
-    [0, 1, 4, 5, 8, 10],
-    [41, 40, 33, 35, 26, 19],
-  ],
-  [
-    [1, 3, 6, 7, 10, 12],
-    [9, 8, 15, 14, 21, 20],
-  ],
-  [
-    [0, 2, 3, 7, 8, 11],
-    [52, 45, 46, 35, 30, 27],
-  ],
-  [
-    [2, 4, 5, 6, 9, 13],
-    [14, 21, 20, 27, 31, 46],
-  ],
-  [
-    [1, 4, 5, 8, 11, 12],
-    [38, 33, 28, 27, 16, 17],
-  ],
-  [
-    [0, 1, 3, 6, 7, 11],
-    [5, 11, 14, 25, 26, 43],
-  ],
-  [
-    [2, 3, 7, 8, 9, 13],
-    [47, 48, 36, 37, 30, 21],
-  ],
-  [
-    [0, 4, 5, 9, 10, 12],
-    [16, 18, 24, 27, 33, 32],
-  ],
-  [
-    [1, 2, 6, 7, 11, 13],
-    [60, 53, 44, 38, 21, 15],
-  ],
-  [
-    [3, 4, 6, 9, 10, 14],
-    [8, 13, 14, 25, 23, 38],
-  ],
-];
 const residualPlots = rotate(
   (i) => {
     const e = at(EXACT_RESIDUALS, i).map((v) => v * (1 + (i % 2)));
@@ -1416,13 +1289,12 @@ const residualPlots = rotate(
     const ys = xs.map((x, k) => m * x + b + e[k]);
     const three = [0, 1, 2, 3, 4].filter((k) => k !== i % 5 && k !== (i + 2) % 5);
     return q(
-      `Fit a least-squares line y = ax + b to these data: ${points(zip(xs, ys))}. ${TOOL} Then make the residual plot. Give the line and the heights of three points on the plot.`,
+      `The least-squares line for the data ${points(zip(xs, ys))} is y = ${line(m, b)}. Make the residual plot. Give the heights of three points on the plot. Then count the points below the horizontal axis.`,
       [
-        ["a", m],
-        ["b", b],
         ...three.map((k): Field => [`Height on the residual plot at x = ${xs[k]}`, e[k]]),
+        ["Number of points below the horizontal axis", e.filter((v) => v < 0).length],
       ],
-      "Find the equation with the tool. Each point on the residual plot has the original x. Its height is the observed y minus the predicted y.",
+      "Each point on the residual plot has the original x. Its height is the observed y minus the predicted y.",
     );
   },
   (i) => {
@@ -1437,25 +1309,6 @@ const residualPlots = rotate(
       `A best-fit line for the ${xName} (x) and the ${yName} (y) is y = ${line(m, b)}. Five of the data points are ${points(zip(xs, ys))}. Make the part of the residual plot for these points. Give the height of each point.`,
       xs.map((x, k): Field => [`Height on the residual plot at x = ${x}`, e[k]]),
       "Use the equation to predict y for each x. Subtract the predicted value from the observed value. Keep the sign.",
-    );
-  },
-  (i) => {
-    const [xs, ys] = at(decimalSets, i);
-    const { a, b } = fit(xs, ys);
-    const e = xs.map((x, k) => ys[k] - (a * x + b));
-    const shown = [i % 3, 3 + (i % 3)].map((k) => (clear(e[k]) ? k : k === 5 ? 4 : k + 1));
-    const [xName, yName] = context(a, i + 2);
-    return q(
-      `The data give the ${xName} (x) and the ${yName} (y). Values of x: ${listed(xs)}. Values of y in the same order: ${listed(ys)}. ${TOOL} Find the best-fit line y = ax + b. Then make a residual plot. Do not round a and b before you calculate the residuals.`,
-      [
-        ["a, to the nearest hundredth", round(a)],
-        ["b, to the nearest hundredth", round(b)],
-        ...shown.map((k): Field => [
-          `Height on the residual plot at x = ${xs[k]}, to the nearest hundredth`,
-          round(e[k]),
-        ]),
-      ],
-      "Let the tool store the full equation. Subtract each predicted value from the observed value. Then plot the results against the original x.",
     );
   },
   (i) => {
@@ -1600,7 +1453,7 @@ const studentLine = (i: number) => {
 };
 const whole = (x: number) => Math.abs(x * 2 - Math.round(x * 2)) < 1e-9;
 const studentLines = later(() =>
-  Array.from({ length: 200 }, (_, i) => studentLine(i)).filter(
+  Array.from({ length: 770 }, (_, i) => studentLine(i)).filter(
     (d, i, all) =>
       whole(d.slope) &&
       whole(d.start) &&
@@ -1610,108 +1463,28 @@ const studentLines = later(() =>
         i,
   ),
 );
-/** Description of a method and the lines that it fits: 0 both, 1 only a drawn line, 2 only regression. */
-const METHODS: [string, number][] = [
-  ["It gives an equation that can predict values of y", 0],
-  ["Two people can get different equations from the same data", 1],
-  ["Each data point has an influence on the calculation of the equation", 2],
-  ["It describes the linear trend of paired data", 0],
-  ["A person selects two points that seem to follow the trend", 1],
-  ["It has the smallest possible sum of squared residuals", 2],
-  ["Its predictions far outside the data range can be wrong", 0],
-  ["A person draws it by eye", 1],
-  ["Correct use of a tool always gives the same equation for the same data", 2],
-  ["Data points can be above it and below it", 0],
-  ["It can depend on the choice of the person who draws it", 1],
-];
-const LINES = [
-  "Both lines",
-  "Only a line of fit through two selected points",
-  "Only the regression line",
-];
-const compareLines = rotate(
-  (i) => {
-    const d = at(studentLines(), i);
-    const next = Math.max(...d.xs) + 1 + (i % 3);
-    return q(
-      `The data are ${points(zip(d.xs, d.ys))}. Omar draws a line of fit through (${d.xs[d.s]}, ${num(d.ys[d.s])}) and (${d.xs[d.t]}, ${num(d.ys[d.t])}). Find his equation in the form y = mx + b. Then find the least-squares line y = ax + b. ${TOOL} Compare their predictions for x = ${next}.`,
-      [
-        ["Slope of Omar's line", d.slope],
-        ["Slope a of the regression line", d.m],
-        [`Prediction of Omar's line for x = ${next}`, d.slope * next + d.start],
-        [`Prediction of the regression line for x = ${next}`, d.m * next + d.b],
-      ],
-      "Use Omar's two points to find his slope. Use all five points for the regression line. Then substitute the same x in both equations.",
-    );
-  },
-  (i) => {
-    const d = at(studentLines(), 2 * i + 1);
-    const next = Math.max(...d.xs) + 1 + (i % 4);
-    const [mine, tool] = [d.slope * next + d.start, d.m * next + d.b];
-    const gap = Math.abs(mine - tool);
-    const toward = tool > mine ? 1 : -1;
-    const near = Math.max(0.5, Math.floor(gap / 3));
-    const actual = i % 2 ? tool + toward * near : mine - toward * near;
-    const [x, y] = context(d.m, i);
-    return q(
-      `The data give the ${x} (x) and the ${y} (y). A student selects two data points and gets the line of fit y = ${line(d.slope, d.start)}. A calculator gives the regression line y = ${line(d.m, d.b)}. A new observation is (${next}, ${num(actual)}). Use both models to predict y at x = ${next}. Compare the predictions with the new observation.`,
-      [
-        ["Prediction of the student line", mine],
-        ["Prediction of the regression line", tool],
-        oneOf(
-          "Model with the prediction closer to the new observation",
-          i % 2 ? "Regression line" : "Student line",
-          ["Student line", "Regression line", "Both are equally close"],
-        ),
-        ["Distance from the closer prediction to the observed value", near],
-      ],
-      "Substitute the new x in both equations. Find the distance between each prediction and the observed value.",
-    );
-  },
-  (i) => {
-    const d = at(studentLines(), 3 * i + 2);
-    const lines: [number, number][] =
-      i % 2
-        ? [
-            [d.m, d.b],
-            [d.slope, d.start],
-          ]
-        : [
-            [d.slope, d.start],
-            [d.m, d.b],
-          ];
-    const squares = lines.map(([m, b]) => sumOf(d.xs.map((x, k) => (d.ys[k] - (m * x + b)) ** 2)));
-    return q(
-      `The data are ${points(zip(d.xs, d.ys))}. Line P is y = ${line(...lines[0])}. Line Q is y = ${line(...lines[1])}. One line is the regression line. The other line goes through two points that a student selected. Calculate the sum of the squared residuals for each line. Then identify the regression line.`,
-      [
-        ["Sum of the squared residuals for line P", squares[0]],
-        ["Sum of the squared residuals for line Q", squares[1]],
-        oneOf("Regression line", i % 2 ? "Line P" : "Line Q", [
-          "Line P",
-          "Line Q",
-          "The sums do not show it",
-        ]),
-      ],
-      "For each point, find observed value minus predicted value. Square each result and add the squares. Regression makes this sum as small as possible.",
-    );
-  },
-  (i) => {
-    const d = at(studentLines(), 5 * i + 3);
-    const next = Math.max(...d.xs) + 2 + (i % 3);
-    const rows = [0, 4, 9].map((k) => at(METHODS, i + k));
-    return q(
-      `A student selects two points and gets the line of fit y = ${line(d.slope, d.start)}. Technology gives the regression line y = ${line(d.m, d.b)} for the same data. Compare the predictions of the two lines. Then decide which lines each statement describes.`,
-      [
-        [
-          `Prediction of the student line minus prediction of the regression line at x = ${next}`,
-          d.slope * next + d.start - (d.m * next + d.b),
-        ],
-        ...rows.map(([text, k]): Field => oneOf(text, LINES[k], LINES)),
-      ],
-      "Both methods give a linear model. Think about who selects the points and which points the method uses.",
-    );
-  },
-);
+const compareLines = rotate((i) => {
+  const d = at(studentLines(), i);
+  const squares = [
+    [d.slope, d.start],
+    [d.m, d.b],
+  ].map(([m, b]) => round(sumOf(d.xs.map((x, k) => (d.ys[k] - (m * x + b)) ** 2)), 4));
+  return q(
+    `The data are ${points(zip(d.xs, d.ys))}. A student draws the line of fit y = ${line(d.slope, d.start)} through two of the points. Find the least-squares line y = ax + b. ${TOOL} Then calculate the sum of the squared residuals for each line. Compare the sums.`,
+    [
+      ["Slope a of the regression line", d.m],
+      ["y-intercept b of the regression line", d.b],
+      ["Sum of the squared residuals for the student line", squares[0]],
+      ["Sum of the squared residuals for the regression line", squares[1]],
+      oneOf("Line with the smaller sum", "Regression line", [
+        "Student line",
+        "Regression line",
+        "The two sums are equal",
+      ]),
+    ],
+    "Enter all the points in the tool. For each line and each point, find the observed value minus the predicted value. Square each result and add the squares.",
+  );
+});
 
 const STRENGTH_RULE =
   "Use these labels: strong if r is 0.8 or more away from 0, moderate if it is from 0.5 to 0.79 away from 0, and weak if it is less than 0.5 away from 0.";
@@ -1877,43 +1650,6 @@ const FIT_WORDS = [
   "The points are far from the line on both sides. The line explains almost none of the change in y.",
 ];
 const relateFit = rotate(
-  (i) => {
-    const row = at(modelRows, i);
-    const loose = i % 3 === 2;
-    const s = Math.sign(row[0]);
-    const size = 0.93 + 0.01 * (i % 6);
-    const low = 0.06 + 0.02 * (i % 5);
-    const key = round(s * (loose ? low : size), 2);
-    const others = [round(-key, 2), round(s * (loose ? size : low), 2), round(s * (size + 0.4), 2)];
-    return q(
-      `The regression equation y = ${modelText(row)} models a data set. ${FIT_WORDS[loose ? 1 : 0]} Find the slope of the line. Then choose the value that can be the correlation coefficient r.`,
-      [["Slope", row[0]], pick("Possible value of r", num(key), others.map(num), i)],
-      "The sign of r is the same as the sign of the slope. The distance of r from 0 depends on the fit. The size of the slope does not give r.",
-    );
-  },
-  (i) => {
-    const m = [2, -3, 0.5, -1, 4, -2.5, 1.5, -6][i % 8];
-    const b = m > 0 ? 5 + (i % 6) : 50 + (i % 6);
-    const xs = at(inputSets, i + 1);
-    const exact = xs.map((x) => m * x + b);
-    const moved = exact.map((y, k) =>
-      k === 1 ? y + (xs.length > 5 && xs[xs.length - 1] > 8 ? 2 : 1) * Math.abs(m) : y,
-    );
-    const r = round(fit(xs, moved).r);
-    return q(
-      `Data set A is ${points(zip(xs, exact))}. All its points are exactly on one line. Data set B is ${points(zip(xs, moved))}. It is the same, but one point is moved a little. Find r for data set A without a calculator. Then choose the value of r for data set B.`,
-      [
-        ["r for data set A", Math.sign(m)],
-        pick(
-          "r for data set B",
-          num(r),
-          [num(-r), num(round(Math.sign(m) * 0.14)), num(Math.sign(m))],
-          i + 1,
-        ),
-      ],
-      "Look at the direction of the points to find the sign. The value 1 or −1 is possible only when all points are on one line.",
-    );
-  },
   (i) => {
     const sizes = [0.98, 0.71, 0.15];
     const order = [
@@ -2213,18 +1949,6 @@ const constraints = rotate(
     );
   },
   (i) => {
-    const s = model(i + 4);
-    return q(
-      `${s.text} Let x be the number of ${s.xName}. The regression model is y = ${line(s.m, s.b)}. The model cannot stay true for all values of x. Find the last whole number x for which its prediction is possible${s.kind === 1 ? " (before you round it)" : ""}.`,
-      [
-        ["Last whole number x with a possible prediction", s.last],
-        [`Prediction for the next whole number x (${s.unit})`, round(s.m * (s.last + 1) + s.b, 4)],
-        oneOf("Values that y can have in this situation", VALUE_KINDS[s.kind], VALUE_KINDS),
-      ],
-      "Find the limit for y: the largest or the smallest possible value. Find the x where the model reaches this limit. Then check the whole numbers next to it.",
-    );
-  },
-  (i) => {
     const [text, xName, low, high, m, b, yName, range] = at(inputLimits, i);
     const step = Math.floor(i / inputLimits.length);
     const start = b + step;
@@ -2301,7 +2025,9 @@ const inverseFields = (top: number, bottom: number, p: number, out: number): Fie
 ];
 const conditionOf = (i: number, shift: number): [number, number, number, number] => {
   const [top, bottom, p, out] = at(conditions, i + shift);
-  return [top, bottom, p + (shift % 4), out + (shift % 3)];
+  // The input of f and the input of the inverse are not 0, so that the point does not show an intercept.
+  const [input, output] = [p + (shift % 4), out + (shift % 3)];
+  return [top, bottom, input || top, output || 4];
 };
 const FORM = `Write the inverse in the form f⁻¹(x) = mx + b. Give exact values. ${FRACTION_NOTE}`;
 const inverseFromConditions = rotate(
@@ -2385,27 +2111,6 @@ const inverseNotation = rotate(
         ),
       ],
       "For the inverse, find the x that makes f(x) equal to the given number. For the reciprocal, find the output first and then divide 1 by it.",
-    );
-  },
-  (i) => {
-    const xs = [2, 4, 5, 8, 10];
-    const c = i % 5;
-    const ys = [
-      [4, 5, 8, 10, 2],
-      [5, 10, 4, 2, 8],
-      [8, 2, 10, 5, 4],
-      [10, 8, 4, 2, 5],
-    ][i % 4];
-    const x = xs[c];
-    const name = "fgh"[i % 3];
-    return q(
-      `The table gives all values of a function ${name}. ${xs.map((v, k) => `${name}(${v}) = ${ys[k]}`).join(", ")}. Find each value for the number ${x}. ${FRACTION_NOTE}`,
-      [
-        [`${name}(${x})`, ys[c]],
-        [`${name}⁻¹(${x})`, xs[ys.indexOf(x)]],
-        [`1/${name}(${x})`, 1 / ys[c]],
-      ],
-      "The notation with −1 exchanges inputs and outputs. The fraction uses the normal output of the function in its denominator.",
     );
   },
   (i) => {
@@ -2751,46 +2456,6 @@ const inverseWide = rotate(
         ...inverseRule(r, "g").map(([l, key]): Field => [`b. ${l}`, key]),
       ],
       "In part a, exchange the two rows of the table. In part b, exchange x and y in the equation and solve for y.",
-    );
-  },
-  (i) => {
-    const r = at(linearRules, i + 6);
-    const [top, bottom, b] = r;
-    const k = 1 + (i % 2);
-    const p: Point = [0, b];
-    const end: Point = [bottom * k * 2, b + top * k * 2];
-    return q(
-      `The graph of a linear function f contains the points ${point(p)} and ${point(end)}. Reflect these points across the line y = x. Draw the graph of the inverse. Then write the inverse in the form f⁻¹(x) = mx + b. ${FRACTION_NOTE}`,
-      [
-        [`x-coordinate of the reflection of ${point(p)}`, b],
-        [`y-coordinate of the reflection of ${point(end)}`, end[0]],
-        ...inverseRule(r),
-      ],
-      "A reflection across y = x exchanges the two coordinates. Use the two reflected points to find the slope of the inverse.",
-    );
-  },
-  (i) => {
-    const [top, bottom, b] = at(linearRules, i + 8);
-    const set = at(relationSets, i + 2);
-    const s = set[(i + 2) % set.length];
-    const m = 2 + (i % 5);
-    const c = [3, -4, 7, -1, 5, -6][i % 6];
-    const kind = i % 2;
-    // Part b is c(x + d) or (mx + c)/n.
-    const text = kind ? `${m}(x${signed(c)})` : `(${m}x${signed(c)})/${m + 1}`;
-    const keys: [number, number] = kind ? [1 / m, -c] : [(m + 1) / m, -c / m];
-    const x0 = bottom * (i % 2 ? 2 : -2);
-    const y0 = b + (top * x0) / bottom;
-    return q(
-      `a. A relation contains the pair ${point(s)}. b. Find the inverse of f(x) = ${text} in the form f⁻¹(x) = mx + b. c. The graph of a function h contains the point (${num(x0)}, ${num(y0)}). ${FRACTION_NOTE}`,
-      [
-        [`a. Second coordinate of the inverse pair (${num(s[1])}, ?)`, s[0]],
-        ["b. Slope m of f⁻¹", keys[0]],
-        ["b. y-intercept b of f⁻¹", keys[1]],
-        ["c. x-coordinate of the matching point on the graph of h⁻¹", y0],
-        ["c. y-coordinate of the matching point on the graph of h⁻¹", x0],
-      ],
-      "An inverse exchanges the coordinates of each pair and each point. In part b, exchange x and y. Then undo the operations one after the other.",
     );
   },
 );

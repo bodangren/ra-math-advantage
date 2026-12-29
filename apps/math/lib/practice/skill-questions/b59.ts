@@ -262,115 +262,8 @@ const shape = (key: number): Field => [
 
 const rootModel = rotate(
   (i) => {
-    const [what, output, input, n, s, t, m] = at(
-      [
-        [
-          "A ruler falls d inches before a student catches it. The catch time",
-          "seconds",
-          "inches",
-          4,
-          2,
-          6,
-          9,
-        ],
-        ["A ball falls d feet. The fall time", "seconds", "feet", 4, 4, 12, 4],
-        [
-          "A test wave travels in water that is d meters deep. The travel time",
-          "seconds",
-          "meters",
-          2,
-          3,
-          5,
-          16,
-        ],
-        [
-          "A ruler falls d centimeters before a student catches it. The catch time",
-          "tenths of a second",
-          "centimeters",
-          2,
-          4,
-          7,
-          4,
-        ],
-        ["A coin falls d meters in a slow tank. The fall time", "seconds", "meters", 5, 5, 10, 9],
-        [
-          "A pendulum has a length of d centimeters. Its swing time",
-          "seconds",
-          "centimeters",
-          5,
-          4,
-          15,
-          25,
-        ],
-        ["A stone slides d meters on ice. The slide time", "seconds", "meters", 3, 6, 9, 4],
-        ["A drone drops d meters. The drop time", "seconds", "meters", 2, 6, 10, 9],
-        ["A sled moves d feet down a hill. The travel time", "seconds", "feet", 3, 3, 12, 16],
-        ["An elevator moves d feet from rest. The travel time", "seconds", "feet", 2, 5, 8, 25],
-        [
-          "A seed falls d inches in still air. The fall time",
-          "tenths of a second",
-          "inches",
-          8,
-          4,
-          12,
-          4,
-        ],
-        ["A rope of d inches swings. Its swing time", "seconds", "inches", 3, 9, 15, 9],
-      ] as [string, string, string, number, number, number, number][],
-      i,
-    );
-    const right = `t(d) = (1/${n})√d`;
-    return q(
-      `${what} t is 1/${n} of the square root of d. The time is in ${output}. Write the model and find values for its graph. ${FRACTION}`,
-      [
-        [
-          "Rule of the model",
-          right,
-          place(i, right, [`t(d) = ${n}√d`, `t(d) = √(d/${n})`, `t(d) = √d + 1/${n}`]),
-        ],
-        [`t(${s * s}), in ${output}`, s / n],
-        [`t(${t * t}), in ${output}`, t / n],
-        [
-          `The input changes from ${s * s} to ${s * s * m} ${input}. The output becomes how many times as large?`,
-          Math.sqrt(m),
-        ],
-      ],
-      "The word “of” tells you to multiply. Take the square root of the input before you multiply.",
-    );
-  },
-  (i) => {
-    const [c, g, k] = at(
-      [
-        [104.23, 400, 4],
-        [94.6, 900, 9],
-        [81.4, 1600, 4],
-        [120.7, 100, 16],
-        [77.3, 2500, 4],
-        [99.4, 225, 9],
-        [110.6, 625, 4],
-        [68.2, 1225, 4],
-        [88.3, 144, 25],
-        [115.4, 49, 9],
-        [72.8, 256, 16],
-        [102.9, 324, 4],
-      ],
-      i,
-    );
-    const root = Math.sqrt(g);
-    return q(
-      `A centrifuge spins samples. Its speed in RPM (rotations per minute) is the product of ${c} and the square root of the g-force. Let g be the g-force and r(g) the speed. Write the rule. Then analyze the graph for g ≥ 0.`,
-      [
-        [`r(${comma(g)}), in RPM, to the nearest whole number`, Math.round(tidy(c * root))],
-        ["Smallest value in the range, in RPM", 0],
-        [`The g-force that gives ${Math.sqrt(k)} times the speed of g = ${comma(g)}`, g * k],
-        shape(1),
-      ],
-      "Write the product as a rule first. Compare the speeds at g = 0, 100, 200 and 300 to see the shape.",
-    );
-  },
-  (i) => {
     // The legs of a right triangle: road distance and side distance
-    const [side, speed, top, bottom, d] = at(
+    const [side0, speed0, top, bottom, d0] = at(
       [
         [3, 6, 2, 3, 5],
         [5, 6, 2, 1, 13],
@@ -387,6 +280,9 @@ const rootModel = rotate(
       ],
       i,
     );
+    // Each round through the list has larger distances.
+    const size = 1 + 2 * Math.floor(i / 12);
+    const [side, speed, d] = [side0 * size, speed0 * size, d0 * size];
     const right = `d(t) = √(${side * side} + ${speed * speed}t²)`;
     const who = at(["cyclist", "runner", "skater", "horse"], i);
     return q(
@@ -410,7 +306,7 @@ const rootModel = rotate(
     );
   },
   (i) => {
-    const [who, unit, h, k, a, s] = at(
+    const [who, unit, h0, k0, a0, s] = at(
       [
         ["A plant", "cm", 4, 6, 3, 5],
         ["A mold spot", "mm", 2, 0, 4, 3],
@@ -427,6 +323,9 @@ const rootModel = rotate(
       ] as [string, string, number, number, number, number][],
       i,
     );
+    // Each round through the list has new numbers.
+    const round2 = Math.floor(i / 12);
+    const [h, k, a] = [h0 + 3 * round2, k0 && k0 + 5 * round2, a0 + round2];
     const rule = (x: number, y: number) =>
       `y = ${sum([a, `√(x ${x < 0 ? "+" : "−"} ${Math.abs(x)})`], [y, ""])}`;
     const right = rule(h, k);
@@ -443,35 +342,6 @@ const rootModel = rotate(
         ["Number of points where the graph meets the horizontal axis", k ? 0 : 1],
       ],
       "The square root uses the days after the start, not the day number. Find the end point of the graph first.",
-    );
-  },
-  (i) => {
-    const [L, a, s] = at(
-      [
-        [9, 2, 2],
-        [16, 1.5, 3],
-        [25, 1, 4],
-        [36, 0.5, 5],
-        [16, 0.5, 2],
-        [25, 0.6, 3],
-        [9, 1.2, 1],
-        [49, 0.4, 5],
-        [36, 1.5, 4],
-        [64, 0.5, 6],
-        [4, 3, 1],
-        [49, 1.1, 2],
-      ],
-      i,
-    );
-    return q(
-      `The deck of a boat is ${L} m long. At x meters from the back, the half-width of the deck is w(x) = ${sum([a, `√(${L} − x)`])} meters. At the front of the boat, the half-width is zero. Analyze this model on its physical domain. You can enter a decimal.`,
-      [
-        ["Greatest x in the domain, in meters", L],
-        ["Greatest half-width in the range, in meters", tidy(a * Math.sqrt(L))],
-        [`Half-width at x = ${L - s * s}, in meters`, tidy(a * s)],
-        shape(2),
-      ],
-      "The number under the square root cannot be negative. Calculate the half-width at the back, near the middle and at the front.",
     );
   },
 );
@@ -496,6 +366,20 @@ const ends = (place: string, p: number, r: number): Field => [
   ENDS,
 ];
 const FAR = "x → ∞";
+/** An increasing cube root function has two ends. An increasing square root function has one end. */
+const farField = (i: number): Field => {
+  const [name, side, result] = at(
+    [
+      ["p", "−∞", 1],
+      ["q", "−∞", 2],
+      ["q", "∞", 0],
+      ["p", "∞", 0],
+    ] as const,
+    i,
+  );
+  const options = ["→ ∞", "→ −∞", "is not defined"].map((end) => `${name}(x) ${end}`);
+  return [`Behavior of ${name} as x → ${side}`, options[result], options];
+};
 type Root = [a: number, h: number, k: number];
 const rootRule = (kind: "√" | "∛", [a, h, k]: Root) =>
   sum([a, (kind === "√" ? sqrt : cbrt)(inside(h))], [k, ""]);
@@ -798,7 +682,7 @@ const twoRadicals = rotate(
         ["q is positive for x > m. Enter m", zeroQ],
         [`p(${num(x)})`, cube(p, x)],
         greater("Which function has the smaller x-intercept?", "p", "q", -zeroP, -zeroQ),
-        allInputs(0),
+        farField(i),
       ],
       "A function can change its sign at an x-intercept. Solve p(x) = 0. For q, look for an output of 0.",
     );
@@ -1271,6 +1155,38 @@ const twoLogs = rotate(
           [1, 5, 2, 0],
           [2, 2, 3, 0],
         ],
+        [
+          [2, 3, -5, 0],
+          [-1, 2, 2, 0],
+        ],
+        [
+          [-1, 4, 4, 0],
+          [1, 3, -2, 0],
+        ],
+        [
+          [1, 6, -1, 0],
+          [3, 2, -1, 0],
+        ],
+        [
+          [-3, 5, 2, 0],
+          [2, 4, 5, 0],
+        ],
+        [
+          [4, 2, -6, 0],
+          [1, 3, 1, 0],
+        ],
+        [
+          [-2, 10, 0, 0],
+          [-1, 6, -3, 0],
+        ],
+        [
+          [1, 7, 3, 0],
+          [-2, 5, 4, 0],
+        ],
+        [
+          [-1, 3, -4, 0],
+          [2, 2, -2, 0],
+        ],
       ] as [Log, Log][],
       i,
     );
@@ -1289,43 +1205,6 @@ const twoLogs = rotate(
     );
   },
   (i) => {
-    // The input x gives a simple value for both functions.
-    const [f, c, x] = at(
-      [
-        [[1, 10, -7, 0], 3, 3],
-        [[1, 2, 1, 3], 5, 5],
-        [[1, 3, -5, 1], 2, 4],
-        [[2, 5, 3, -1], 2, 8],
-        [[1, 2, -7, -2], 3, 9],
-        [[3, 4, 2, 0], 6, 6],
-        [[1, 6, 0, 2], 36, 6],
-        [[2, 3, 4, 1], 13, 13],
-        [[1, 4, -12, 3], 2, 4],
-        [[2, 2, 0, -4], 16, 4],
-        [[1, 5, -9, 0], 4, 16],
-        [[2, 10, 6, 5], 2, 16],
-      ] as [Log, number, number][],
-      i,
-    );
-    const shown = c > 10 ? [-1, 0, 1] : [-1, 0, 1, 3];
-    const cells = shown.map((v) => `(${v < 0 ? `1/${c}` : comma(c ** v)}, ${num(v)})`);
-    return q(
-      `Compare two logarithmic functions. The rule of f is f(x) = ${logRule(f)}. The table of g(x) = log_b(x) gives the points ${list(cells)}. Find the base b and compare the functions.`,
-      [
-        ["Base b of g", c],
-        ["Vertical asymptote of f: x =", f[2]],
-        [`f(${num(x)})`, logValue(f, x)],
-        [`g(${num(x)})`, tidy(logAt(c, x))],
-        [
-          "Which function has an output for more inputs?",
-          f[2] < 0 ? "f" : f[2] > 0 ? "g" : "The domains are equal",
-          ["f", "g", "The domains are equal"],
-        ],
-      ],
-      "In the table, find the input that has the output 1. For f, solve the inequality argument > 0.",
-    );
-  },
-  (i) => {
     const [b, k, s, g] = at(
       [
         [3, -2, 1, [1, 2, 0, -2]],
@@ -1340,6 +1219,14 @@ const twoLogs = rotate(
         [7, -1, 1, [1, 7, 0, -1]],
         [5, -2, -1, [-2, 2, 0, -4]],
         [2, 3, -1, [-1, 8, 0, 1]],
+        [2, -2, 1, [1, 5, 0, -1]],
+        [3, -2, 1, [-1, 2, 0, 3]],
+        [4, -1, -1, [1, 3, 0, 1]],
+        [5, 1, 1, [-1, 4, 0, 1]],
+        [2, 4, -1, [1, 2, 0, -3]],
+        [8, -1, 1, [1, 9, 0, -1]],
+        [6, 1, -1, [-2, 3, 0, 2]],
+        [10, 1, 1, [1, 4, 0, 1]],
       ] as [number, number, number, Log][],
       i,
     );
@@ -1362,40 +1249,6 @@ const twoLogs = rotate(
     );
   },
   (i) => {
-    // f is a rule. g is described by its features.
-    const [f, e, h, p] = at(
-      [
-        [[2, 3, 1, -1], 2, -2, 4],
-        [[-1, 2, -3, 5], 3, 1, 1],
-        [[3, 2, 4, 2], 2, 0, 8],
-        [[-2, 5, 0, 6], 1, -4, 4],
-        [[1, 4, -6, -3], 2, -8, 2],
-        [[-3, 3, 2, 1], 1, 4, -6],
-        [[4, 10, -5, -7], 1, -5, -1],
-        [[-1, 6, 3, 0], 2, 1, -2],
-        [[2, 7, -1, 4], 1, 2, 9],
-        [[-2, 4, 5, 3], 2, 3, -1],
-        [[5, 2, 6, -9], 3, 4, 6],
-        [[-4, 3, -2, 8], 2, -7, -3],
-      ] as [Log, number, number, number][],
-      i,
-    );
-    const x = f[2] + f[1] ** e;
-    const value = logValue(f, x);
-    // Two of three functions g do not change like f.
-    const up = i % 3 === 2 ? f[0] > 0 : f[0] < 0;
-    return q(
-      `Compare two logarithmic functions. The rule of f is f(x) = ${logRule(f)}. The function g has the domain x > ${num(h)}. It ${up ? "increases" : "decreases"} on its full domain, and g(${num(x)}) = ${num(p)}.`,
-      [
-        [`f(${num(x)})`, value],
-        [`f(${num(x)}) − g(${num(x)})`, value - p],
-        ["Distance between the two vertical asymptotes, in units", Math.abs(f[2] - h)],
-        moves(TOWARD, -f[0], up ? -1 : 1),
-      ],
-      "Put the input in the argument first. Then write the argument as a power of the base. The domain tells you the asymptote of g.",
-    );
-  },
-  (i) => {
     const [b, m, k, s, g] = at(
       [
         [2, 2, 1, 1, [1, 3, -9, 0]],
@@ -1410,6 +1263,14 @@ const twoLogs = rotate(
         [7, 1, 5, 1, [1, 7, -7, 4]],
         [4, 1, -1, 1, [-1, 5, -5, 1]],
         [3, 3, 2, -1, [3, 3, -3, -5]],
+        [2, 1, 3, 1, [1, 5, -25, -1]],
+        [3, 2, -4, -1, [2, 2, -4, -6]],
+        [5, 2, -1, 1, [-1, 3, -3, 2]],
+        [6, 2, 2, 1, [1, 2, -2, 3]],
+        [4, 3, 1, -1, [-1, 4, -16, 1]],
+        [2, 5, -3, 1, [1, 6, -6, 2]],
+        [8, 1, 0, 1, [-2, 5, -5, 3]],
+        [9, 1, 2, -1, [1, 3, -9, -2]],
       ] as [number, number, number, number, Log][],
       i,
     );
@@ -1468,7 +1329,7 @@ const convert = rotate(
     );
     const forms = [`x = ln ${a}`, `${a} = ln x`, `x = e^${a}`, `x = ln(${a}e)`];
     return q(
-      `Convert each equation. First write eˣ = ${a} in logarithmic form. Then solve ln x = ${n} by a change to exponential form. Last, use the same relationship to simplify ln(${e(num(k))}).`,
+      `Convert each equation. First write eˣ = ${a} in logarithmic form. Then solve ln x = ${n} by a change to exponential form. Last, use the same relationship to find ln(${e(num(k))}).`,
       [
         [`Logarithmic form of eˣ = ${a}`, forms[0], place(i, forms[0], forms.slice(1))],
         [`x for ln x = ${n}, ${FOUR}`, round(Math.exp(n), 4)],
@@ -1478,49 +1339,47 @@ const convert = rotate(
     );
   },
   (i) => {
-    const [c, k, m, r, n, s] = at(
+    const [a, n] = at(
       [
-        [5, 8, 3, 6, 1, 7],
-        [4, 9, 2, 5, 1, 12],
-        [2, 15, 5, 15, -1, 4],
-        [6, 7, 4, 2, 1, 30],
-        [3, 14, 2, -3, 1, 9],
-        [7, 5, 10, 4, -1, 25],
-        [8, 12, 4, 7, 1, 16],
-        [9, 4, 2, -7, 1, 40],
-        [10, 2.5, 5, 9, -1, 18],
-        [12, 6, 3, -6, 1, 11],
-        [15, 3, 8, 6, 1, 45],
-        [11, 13, 5, -8, -1, 60],
+        [8, 2],
+        [9, 2.5],
+        [15, 3],
+        [7, 0.5],
+        [14, -1],
+        [5, 0.4],
+        [12, 1.75],
+        [0.4, -3.5],
+        [2.5, 1.8],
+        [6, -2],
+        [0.3, 0.75],
+        [13, -1.6],
       ],
       i,
     );
     return q(
-      `Convert each equation. First write ${c}eˣ = ${tidy(c * k)} as x = ln M. Then write ${m} ln x = ${num(r)} as x = eᴺ. Last, simplify ${e(`${n < 0 ? "−" : ""}ln ${s}`)}. ${FRACTION}`,
+      `Solve eˣ = ${a}. Then solve ln x = ${num(n)}. First change each equation to the other form. Then use a calculator.`,
       [
-        ["Number M", k],
-        ["Exponent N", r / m],
-        [`Value of x for ${m} ln x = ${num(r)}, ${FOUR}`, round(Math.exp(r / m), 4)],
-        [`${e(`${n < 0 ? "−" : ""}ln ${s}`)} =`, s ** n],
+        [`x for eˣ = ${a}, ${FOUR}`, round(Math.log(a), 4)],
+        [`x for ln x = ${num(n)}, ${FOUR}`, round(Math.exp(n), 4)],
       ],
-      "Divide by the coefficient first. The power or the logarithm must be alone before you change the form.",
+      "The value of a natural logarithm is the exponent of e. An unknown exponent is a natural logarithm.",
     );
   },
   (i) => {
-    const [n, a, b, k, turn] = at(
+    const [n, a, b, turn] = at(
       [
-        [4, 1, 3, 6, 0],
-        [7, 2, -5, -8, 1],
-        [2, 4, 9, 10, 0],
-        [-3, 3, 4, 5, 1],
-        [5, 5, -2, -7, 0],
-        [9, 1, -6, 13, 1],
-        [-2, 6, 7, -5, 0],
-        [3, 8, -1, 17, 1],
-        [6, 2, 11, -10, 0],
-        [-4, 7, -3, 4, 1],
-        [8, 4, 1, 21, 0],
-        [-5, 10, 3, -14, 1],
+        [4, 1, 3, 0],
+        [7, 2, -5, 1],
+        [2, 4, 9, 0],
+        [-3, 3, 4, 1],
+        [5, 5, -2, 0],
+        [9, 1, -6, 1],
+        [-2, 6, 7, 0],
+        [3, 8, -1, 1],
+        [6, 2, 11, 0],
+        [-4, 7, -3, 1],
+        [8, 4, 1, 0],
+        [-5, 10, 3, 1],
       ],
       i,
     );
@@ -1533,75 +1392,71 @@ const convert = rotate(
       `ln(${body}) = e${sup(num(n))}`,
     ];
     return q(
-      `Write ${turn ? `${body} = ${e(num(n))}` : `${e(num(n))} = ${body}`} in logarithmic form. Then find the numbers that are possible for x in the logarithm. Last, simplify ln(1/${e(String(Math.abs(k)))}) ${k > 0 ? "+" : "−"} ln(${e("2")}). ${FRACTION}`,
+      `Write ${turn ? `${body} = ${e(num(n))}` : `${e(num(n))} = ${body}`} in logarithmic form. Then use a calculator to find the value of the argument.`,
       [
         ["Logarithmic form", forms[0], place(i, forms[0], forms.slice(1))],
-        ["The logarithm is defined for x > c. Enter c", b / a],
-        ["Value of the last expression", -Math.abs(k) + (k > 0 ? 2 : -2)],
+        [`Value of ${body}, ${FOUR}`, round(Math.exp(n), 4)],
       ],
-      "The full result of the power becomes the argument of the logarithm. Then make this argument greater than 0. A fraction 1/eⁿ is a power with a negative exponent.",
+      "The full result of the power becomes the argument of the logarithm. The value of the argument is the value of the power.",
     );
   },
   (i) => {
-    const [a, b, c, k] = at(
+    const [a, b, c] = at(
       [
-        [2, 1, 9, 3],
-        [3, -4, 20, 5],
-        [5, 2, 0.4, 2],
-        [4, -7, 60, 7],
-        [-1, 6, 12, 4],
-        [2, -9, 0.3, 6],
-        [6, 5, 35, 8],
-        [-3, 8, 2, 9],
-        [7, -1, 90, 11],
-        [-2, 3, 0.6, 10],
-        [8, 9, 150, 12],
-        [-5, 4, 75, 13],
+        [2, 1, 9],
+        [3, -4, 20],
+        [5, 2, 0.4],
+        [4, -7, 60],
+        [-1, 6, 12],
+        [2, -9, 0.3],
+        [6, 5, 35],
+        [-3, 8, 2],
+        [7, -1, 90],
+        [-2, 3, 0.6],
+        [8, 9, 150],
+        [-5, 4, 75],
       ],
       i,
     );
     const body = line(a, b);
-    const s = i % 2 ? 1 / 2 : 1 / 3;
     return q(
-      `Write ${e(body)} = ${c} in logarithmic form as ln M = Ax + B. Do not solve for x. Then simplify ln(${i % 2 ? "√" : "∛"}e) and ${e(`ln ${k}`)}. ${FRACTION}`,
+      `Write ${e(body)} = ${c} in logarithmic form as ln M = Ax + B. Do not solve for x. Then use a calculator to find the value of the exponent.`,
       [
         ["Number M", c],
         ["Coefficient A", a],
         ["Constant B", b],
-        [`ln(${i % 2 ? "√" : "∛"}e) =`, s],
-        [`${e(`ln ${k}`)} =`, k],
+        [`Value of ${body}, ${FOUR}`, round(Math.log(c), 4)],
       ],
-      "The full exponent is the value of the logarithm. A root of e is e with a fraction exponent.",
+      "The full exponent is the value of the logarithm. The number on the right side is the argument.",
     );
   },
   (i) => {
-    const [a, b, c, k, r] = at(
+    const [a, b, c, r] = at(
       [
-        [3, 0, 2, 4, 8],
-        [1, 5, 1.5, 3, -6],
-        [2, 0, -1, 5, 10],
-        [1, -4, 2.2, 2, 14],
-        [5, 0, 3, 6, -12],
-        [1, 7, 0.6, 7, 21],
-        [4, 0, 1.8, 3, -15],
-        [1, -9, 2.7, 4, 20],
-        [8, 0, -0.5, 9, 27],
-        [1, 2, 3.1, 2, -18],
-        [10, 0, 4, 5, 35],
-        [1, -6, 1.2, 8, 16],
+        [3, 0, 2, 8],
+        [1, 5, 1.5, -6],
+        [2, 0, -1, 10],
+        [1, -4, 2.2, 14],
+        [5, 0, 3, -12],
+        [1, 7, 0.6, 21],
+        [4, 0, 1.8, -15],
+        [1, -9, 2.7, 20],
+        [8, 0, -0.5, 27],
+        [1, 2, 3.1, -18],
+        [10, 0, 4, 35],
+        [1, -6, 1.2, 16],
       ],
       i,
     );
     const body = line(a, b);
     const right = `${body} = e^${num(c)}`;
     const others = [`${body} = ${num(c)}e`, `e^(${body}) = ${num(c)}`, `${body} = ln(${num(c)})`];
-    const x = (Math.exp(c) - b) / a;
     return q(
-      `Write ln(${body}) = ${num(c)} in exponential form. Then find x with a calculator. Last, simplify (ln(e${sup(num(r))}))/${k}. ${FRACTION}`,
+      `Write ln(${body}) = ${num(c)} in exponential form. Then use a calculator to find the value of ${body}. Last, find ln(e${sup(num(r))}).`,
       [
         ["Exponential form", right, place(i, right, others)],
-        [`Value of x, ${FOUR}`, round(x, 4)],
-        ["Value of the last expression", r / k],
+        [`Value of ${body}, ${FOUR}`, round(Math.exp(c), 4)],
+        [`ln(e${sup(num(r))}) =`, r],
       ],
       "The value of the logarithm is the exponent of e. The full argument is the result of the power.",
     );
@@ -1619,7 +1474,7 @@ const VALID = [
 const ln = (body: string) => (body === "x" ? "ln x" : `ln(${body})`);
 const lnEquation = rotate(
   (i) => {
-    const [n, a, c] = at(
+    const [n, a0, c0] = at(
       [
         [6, 7, 2],
         [2, 3, 4],
@@ -1634,34 +1489,42 @@ const lnEquation = rotate(
       ],
       i,
     );
-    const front = i % 2 ? `${n} ln(${a}x) = ${num(c * n * n)}` : `(1/${n}) ln(${a}x) = ${num(c)}`;
+    // Each round through the list has new numbers.
+    const round2 = Math.floor(i / 10);
+    const [a, c] = [a0 + 2 * round2, tidy(c0 + 0.1 * round2)];
+    const add = at([3, -5, 8, -2, 6, -9, 4, -7, 10, 1], i);
+    const front = i % 2 ? `${n} ln(${a}x)` : `(1/${n}) ln(${a}x)`;
+    const right = add + (i % 2 ? c * n * n : c);
     const value = c * n;
     return q(
-      `Solve ${front}. Isolate the logarithm before you change the equation to exponential form.`,
+      `Solve ${front} ${add > 0 ? "+" : "−"} ${Math.abs(add)} = ${num(right)}. Isolate the logarithm before you change the equation to exponential form.`,
       [
         [`ln(${a}x) =`, tidy(value)],
         [`x, ${FOUR}`, round(Math.exp(value) / a, 4)],
         [`Argument ${a}x at the solution, ${FOUR}`, round(Math.exp(value), 4)],
       ],
-      "Remove the number in front of the logarithm with the inverse operation. Keep all digits in the calculator until the end.",
+      "First remove the number that is added or subtracted. Then remove the number in front of the logarithm. Keep all digits in the calculator until the end.",
     );
   },
   (i) => {
-    const [a, b, k, m, c] = at(
+    const [a, b0, k, m, c0] = at(
       [
-        [1, -5, 1, 0, 3],
+        [1, -5, 1, 2, 5],
         [2, 5, 3, 4, 10],
         [3, -4, 2, -1, 5],
         [1, 9, 4, 3, 7],
         [5, 2, 1, 6, 8.5],
         [4, -7, 5, -2, 3],
         [2, -1, 2, 9, 4],
-        [6, 11, 3, 0, 9],
+        [6, 11, 3, -3, 6],
         [1, -12, 2, 5, 8],
         [7, 3, 4, -6, 6],
       ],
       i,
     );
+    // Each round through the list has new numbers.
+    const round2 = Math.floor(i / 10);
+    const [b, c] = [b0 + Math.sign(b0) * 2 * round2, c0 + (k / 2) * round2];
     const v = (c - m) / k;
     return q(
       `Solve ${sum([k, `${k === 1 ? "" : " "}ln(${line(a, b)})`], [m, ""])} = ${num(c)}. Find the domain of the logarithm and check your solution. ${FRACTION}`,
@@ -1673,139 +1536,28 @@ const lnEquation = rotate(
       "Isolate the logarithm. Then use the value of the logarithm as an exponent of e. The argument must be greater than 0.",
     );
   },
-  (i) => {
-    const [a, b, c, left] = at(
-      [
-        [2, 11, 9, 0],
-        [5, 1, 4, 0],
-        [2, 7, 6, 1],
-        [4, 3, 5, 0],
-        [6, 5, 3, 1],
-        [8, 1, 7, 0],
-        [2, 9, 2, 1],
-        [3, 5, 8, 0],
-        [7, 4, 1, 1],
-        [1, 10, 3, 1],
-      ],
-      i,
-    );
-    const x = Math.exp(c / 2) / Math.sqrt(a * b);
-    const s = left ? -1 : 1;
-    const arg = (n: number) => sum([s * n, "x"]);
-    return q(
-      `Solve ${ln(arg(a))} + ${ln(arg(b))} = ${c}. Combine the logarithms and find both algebraic candidates. Then test each candidate in the original equation.`,
-      [
-        ["The combined equation is ln(Kx²) = C. Enter K", a * b],
-        [`Larger candidate, ${FOUR}`, round(x, 4)],
-        ["Which candidates are solutions?", VALID[left ? 0 : 1], VALID],
-        [`Solution, ${FOUR}`, round(s * x, 4)],
-      ],
-      "Multiply the arguments to combine the logarithms. After you take square roots, check the sign of each original argument.",
-    );
-  },
-  (i) => {
-    // kind 0: ln x + ln(x + p). kind 1: ln(−x) + ln(p − x). kind 2: ln x + ln(p − x).
-    const [kind, u, p] = at(
-      [
-        [0, 6, -4],
-        [1, 2, 5],
-        [2, 3, 10],
-        [0, 3, 7],
-        [1, 4, 6],
-        [2, 5, 12],
-        [0, 8, -3],
-        [1, 1, 8],
-        [2, 4, 11],
-        [1, 5, 9],
-      ],
-      i,
-    );
-    const m = u * (kind === 2 ? p - u : u + p);
-    const first = kind === 1 ? "−x" : "x";
-    const second = kind ? `${p} − x` : line(1, p);
-    const [low, high] = [
-      [-(u + p), u],
-      [-u, u + p],
-      [u, p - u],
-    ][kind];
-    return q(
-      `Solve ${ln(first)} + ln(${second}) = ln ${m}. Write one logarithm on each side. Solve the quadratic equation. Then test both candidates in the original equation.`,
-      [
-        ["Smaller candidate", low],
-        ["Larger candidate", high],
-        ["Which candidates are solutions?", VALID[[1, 0, 2][kind]], VALID],
-      ],
-      "Equal natural logarithms have equal arguments. Each argument in the original equation must be greater than 0.",
-    );
-  },
-  (i) => {
-    // ln(ax + b) = ln(cx + d) with one candidate
-    const [a, b, c, d] = at(
-      [
-        [5, -3, 2, 9],
-        [2, -9, 4, -5],
-        [7, 4, 3, 24],
-        [3, -10, 5, -4],
-        [1, 8, 4, -7],
-        [2, 1, 6, 13],
-        [9, -2, 4, 13],
-        [4, 3, 1, -6],
-        [6, -11, 2, 9],
-        [2, -7, 3, -5],
-      ],
-      i,
-    );
-    const x = (d - b) / (a - c);
-    const arg = a * x + b;
-    return q(
-      `Solve ln(${line(a, b)}) − ln(${line(c, d)}) = 0. Find the algebraic candidate. Then test it in the original equation. ${FRACTION}`,
-      [
-        ["Algebraic candidate for x", x],
-        [`Value of ${line(a, b)} at the candidate`, arg],
-        [
-          "Conclusion",
-          arg > 0 ? "The candidate is the only solution" : "The equation has no solution",
-          [
-            "The candidate is the only solution",
-            "The equation has no solution",
-            "Each real number is a solution",
-          ],
-        ],
-      ],
-      "Move one logarithm to the other side. Equal logarithms have equal arguments. Then calculate the arguments at the candidate.",
-    );
-  },
-  (i) => {
-    // ln(ax) − ln b = c, or n ln x − ln b = c
-    const [a, b, c, n] = at(
-      [
-        [6, 2, 3, 0],
-        [1, 5, 3.5, 2],
-        [10, 4, 1, 0],
-        [1, 3, 5, 3],
-        [9, 12, 2, 0],
-        [1, 8, 3, 2],
-        [4, 14, -1, 0],
-        [1, 2, 7, 4],
-        [15, 6, 0.5, 0],
-        [1, 11, 6, 3],
-      ],
-      i,
-    );
-    const x = n ? (b * Math.exp(c)) ** (1 / n) : (b * Math.exp(c)) / a;
-    return q(
-      `Solve ${n ? `${n} ln x` : `ln(${a}x)`} − ln ${b} = ${num(c)}. Write the left side as one logarithm. Then change the equation to exponential form. ${FRACTION}`,
-      [
-        [`The combined equation is ln(Kx${n ? sup(String(n)) : ""}) = ${num(c)}. Enter K`, a / b],
-        [`x, ${FOUR}`, round(x, 4)],
-        [`Argument of the combined logarithm at the solution, ${FOUR}`, round(Math.exp(c), 4)],
-      ],
-      n
-        ? "Move the coefficient to the exponent first. A difference of logarithms becomes the logarithm of a quotient."
-        : "A difference of logarithms becomes the logarithm of a quotient. Simplify this quotient.",
-    );
-  },
 );
+
+const lnSquare = (i: number) => {
+  const a = at([2, 5, 4, 1, 6, 8, 3], i);
+  const b = at([11, 7, 9, 3, 5], i + Math.floor(i / 35)) + (i % 2 ? 0 : 4);
+  const c = at([9, 4, 6, 5, 3, 7, 2, 8, 1], i);
+  // In the second type, the two arguments have negative coefficients.
+  const left = i % 2;
+  const x = Math.exp(c / 2) / Math.sqrt(a * b);
+  const s = left ? -1 : 1;
+  const arg = (n: number) => sum([s * n, "x"]);
+  return q(
+    `Solve ${ln(arg(a))} + ${ln(arg(b))} = ${c}. Combine the logarithms and find both algebraic candidates. Then test each candidate in the original equation.`,
+    [
+      ["The combined equation is ln(Kx²) = C. Enter K", a * b],
+      [`Larger candidate, ${FOUR}`, round(x, 4)],
+      ["Which candidates are solutions?", VALID[left ? 0 : 1], VALID],
+      [`Solution, ${FOUR}`, round(s * x, 4)],
+    ],
+    "Multiply the arguments to combine the logarithms. After you take square roots, check the sign of each original argument.",
+  );
+};
 
 // ---------- 1017: continuous compounding ----------
 
@@ -2000,10 +1752,18 @@ const excluded = (i: number, ...xs: number[]): Field => {
   return ["All excluded values of x", right, place(i, right, others)];
 };
 
+/** Each round through a list has other numbers with the same relations. */
+const roundOf = (i: number, c: number, d: number) =>
+  [
+    [c, d],
+    [d, c],
+    [-c, -d],
+  ][Math.floor(i / 12)];
+
 const complexFraction = rotate(
   (i) => {
     // ((x − a)(x + a)/(m(x − p))) / ((x + a)(x + s)/((x − p)(x + u)))
-    const [a, m, p, s, u] = at(
+    const [a, m0, p0, s0, u0] = at(
       [
         [3, 6, 2, 7, 1],
         [5, 2, 4, 1, 3],
@@ -2020,6 +1780,9 @@ const complexFraction = rotate(
       ],
       i,
     );
+    const [s, u] = roundOf(i, s0, u0);
+    const p = i < 24 ? p0 : -p0;
+    const m = m0 + Math.floor(i / 12);
     return q(
       `Simplify the complex fraction ${over(`x² − ${a * a}`, line(m, -m * p), quad(a, s), quad(-p, u))}. Write the result as (x + A)(x + B)/[${m}(x + C)], where A < B. Then use the original fraction to find the excluded values. ${NEG}`,
       [["A", Math.min(-a, u)], ["B", Math.max(-a, u)], ["C", s], excluded(i, p, -u, -a, -s)],
@@ -2027,95 +1790,8 @@ const complexFraction = rotate(
     );
   },
   (i) => {
-    // (αx/(x − ny)) / (βxy/(γ(x² − n²y²)))
-    const [a, n, b, c, y] = at(
-      [
-        [4, 1, 6, 3, 5],
-        [2, 3, 8, 2, 4],
-        [5, 1, 10, 6, 7],
-        [3, 2, 9, 5, 3],
-        [7, 4, 14, 3, 2],
-        [6, 1, 4, 5, 8],
-        [8, 3, 12, 2, 2],
-        [2, 5, 6, 4, 3],
-        [9, 2, 6, 7, 5],
-        [10, 1, 15, 8, 6],
-        [4, 6, 10, 3, 1],
-        [3, 4, 12, 2, 5],
-      ],
-      i,
-    );
-    const ny = sum([n, "y"]);
-    return q(
-      `Simplify the complex fraction ${over(`${a}x`, `x − ${ny}`, `${b}xy`, `${c === 1 ? "" : c}x² − ${c * n * n}y²`)}. Write the result as N(x + My)/y. Then find the excluded values of x when y = ${y}. ${FRACTION}`,
-      [["N", (a * c) / b], ["M", n], excluded(i, n * y, 0, -n * y)],
-      "Factor the common number and the difference of squares. The three original denominators cannot be zero. The numerator of the lower fraction is one of them.",
-    );
-  },
-  (i) => {
-    // (a·xᵖ/(b·yʳ)) / (c·xˢ/(d·yᵗ))
-    const [a, b, c, d, p, r, s, t] = at(
-      [
-        [6, 5, 9, 10, 4, 2, 1, 5],
-        [8, 3, 4, 9, 5, 1, 2, 4],
-        [10, 7, 15, 14, 3, 3, 1, 4],
-        [12, 5, 8, 15, 6, 2, 4, 3],
-        [9, 4, 6, 8, 7, 1, 3, 6],
-        [14, 9, 21, 12, 5, 4, 4, 6],
-        [4, 11, 6, 22, 8, 2, 5, 3],
-        [15, 8, 20, 6, 3, 5, 2, 7],
-        [16, 3, 24, 5, 9, 1, 7, 5],
-        [18, 7, 27, 4, 4, 3, 2, 8],
-        [20, 9, 8, 15, 6, 6, 1, 7],
-        [25, 6, 10, 9, 7, 3, 6, 8],
-      ],
-      i,
-    );
-    const v = (name: string, n: number) => (n === 1 ? name : name + sup(String(n)));
-    return q(
-      `Simplify the complex fraction [${a}${v("x", p)}/(${b}${v("y", r)})] / [${c}${v("x", s)}/(${d}${v("y", t)})]. Assume that x ≠ 0 and y ≠ 0. Write the result as N · xᵐ · yⁿ. ${FRACTION}`,
-      [
-        ["Number N", (a * d) / (b * c)],
-        ["Exponent m of x", p - s],
-        ["Exponent n of y", t - r],
-      ],
-      "Write the fraction as a division. Multiply by the reciprocal of the lower fraction. Then subtract the exponents of equal variables.",
-    );
-  },
-  (i) => {
-    // ((x + a)(x + b)/((x + c)(x + d))) / ((x + b)(x + f)/((x + c)(x + d)))
-    const [a, b, c, d, f] = at(
-      [
-        [2, 5, -3, 4, -1],
-        [-4, 3, 6, -2, 1],
-        [7, -1, 2, -5, 3],
-        [-6, 4, -3, 8, 2],
-        [5, -7, 1, 3, -2],
-        [-3, 6, 5, -8, -4],
-        [8, 2, -6, 7, 1],
-        [-5, 9, -1, 4, 3],
-        [1, -8, 6, -3, 5],
-        [-7, 3, 9, 2, -4],
-        [4, -6, -9, 1, 7],
-        [-2, 7, 3, -4, 8],
-      ],
-      i,
-    );
-    // An odd form has only x + c as its last denominator.
-    const short = i % 2 === 1;
-    return q(
-      short
-        ? `Simplify the complex fraction ${over(quad(a, b), quad(c, d), quad(b, f), line(1, c))}. Write the result as (x + A)/[(x + B)(x + C)], where B < C. Then use the original fraction to find the excluded values. ${NEG}`
-        : `Simplify the complex fraction ${over(quad(a, b), quad(c, d), quad(b, f), quad(c, d))}. Write the result as (x + A)/(x + B). Then use the original fraction to find the excluded values. ${NEG}`,
-      short
-        ? [["A", a], ["B", Math.min(d, f)], ["C", Math.max(d, f)], excluded(i, -c, -d, -b, -f)]
-        : [["A", a], ["B", f], excluded(i, -c, -d, -b, -f)],
-      "Factor each trinomial first. Multiply by the reciprocal of the lower fraction. For the excluded values, use the factors before you cancel them.",
-    );
-  },
-  (i) => {
     // ((x − a)/(m(x + c))) / ((a² − x²)/((x + c)(x + d))) = −(x + d)/(m(x + a))
-    const [a, m, c, d] = at(
+    const [a, m0, c0, d0] = at(
       [
         [4, 3, 2, 7],
         [6, 5, -1, 3],
@@ -2132,6 +1808,8 @@ const complexFraction = rotate(
       ],
       i,
     );
+    const [c, d] = roundOf(i, c0, d0);
+    const m = m0 + Math.floor(i / 12);
     return q(
       `Simplify the complex fraction ${over(`x − ${a}`, line(m, m * c), `${a * a} − x²`, quad(c, d))}. Write the result as K(x + A)/(x + B). Then use the original fraction to find the excluded values. ${FRACTION}`,
       [["K", -1 / m], ["A", d], ["B", a], excluded(i, -c, -d, a, -a)],
@@ -2358,4 +2036,5 @@ export const b59: SkillQuestions[] = [
   { id: id("solve-a-continuous-compounding-model-for-time-or-principal"), make: compounding },
   { id: id("simplify-a-complex-fraction-with-two-rational-expressions"), make: complexFraction },
   { id: id("compare-two-rational-functions-in-different-forms"), make: twoRationals },
+  { id: id("solve-natural-logarithmic-equations-with-the-square-of-the-unknown"), make: lnSquare },
 ];

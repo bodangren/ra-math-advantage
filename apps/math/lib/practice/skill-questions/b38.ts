@@ -1346,22 +1346,7 @@ const SCENES: [string, ...[string, string, number][]][] = [
   ],
 ];
 const outsideSets = mixed(pairs([3, 4, 5, 6, 7, 8, 9, 10], [1, 2]), 5);
-const betweenClues = (a: string, b: string, c: string, i: number, j: number, k: number): Clue[] => [
-  {
-    text: `${b} is between ${a} and ${c}.`,
-    test: (p) => (p[i] - p[j]) * (p[j] - p[k]) > 0,
-  },
-  {
-    text: `${b} is between ${a} and ${c}.`,
-    test: (p) => (p[i] - p[j]) * (p[j] - p[k]) > 0,
-  },
-  {
-    text: `No labeled point is between ${a} and ${b}.`,
-    test: (p) => Math.abs(p[i] - p[j]) === 1,
-  },
-  { text: `${a} is to the left of ${b}.`, test: (p) => p[i] < p[j] },
-];
-const POINT_SETS = ["ABCDE", "PQRST", "JKLMN", "VWXYZ"].map((s) => [...s]);
+
 const point = (x: number, y: number) => `(${num(x)}, ${num(y)})`;
 
 const drawFigures = rotate(
@@ -1414,12 +1399,23 @@ const drawFigures = rotate(
     );
   },
   (i) => {
-    const names = at(POINT_SETS, i);
-    const { place, clues } = orderPuzzle(source(4180 + i), names, betweenClues);
+    const h = [-1, 4, 2, -5, 3, 0, -3][i % 7];
+    const v = [4, -3, 1, 6, -2, 3, -5, 2][i % 8];
+    const up = i % 2 === 0;
+    const pc = 2 + ((i * 3) % 7);
+    const pd = 3 + ((i * 2) % 5);
+    const c = h + (up ? pc : -pc);
+    const [left, right] = [v - 3 - (i % 3), v + 2 + (i % 4)];
     return q(
-      `Draw a horizontal line. Label the points ${list(names)} on the line so that all these statements are true. ${clues.join(" ")} Position 1 is the point farthest to the left. Position 5 is the point farthest to the right.`,
-      names.map((name, k): Field => [`Position of ${name}`, place[k]]),
-      "Start with a statement about three points or about left and right. Then put the other points. Check all statements at the end.",
+      `Draw and label this figure on a coordinate plane. Line m goes through A${point(left, h)} and B${point(right, h)}. Point C${point(v, c)} is not on line m. Line n goes through C and is vertical. Lines m and n intersect at point P. Point D is on line n, ${pd} units from P. Point P is between C and D.`,
+      [
+        ["x-coordinate of P", v],
+        ["y-coordinate of P", h],
+        ["y-coordinate of D", h + (up ? -pd : pd)],
+        choice("Three collinear points", "A, P and B", "A, P and C", "B, P and D", "A, C and D"),
+        choice("Common points of ray PC and ray PD", "Only P", "P and C", "All points of line n"),
+      ],
+      "Mark A, B and C. Draw line m through A and B. Draw line n up and down through C. Then label P and find the other side of P.",
     );
   },
 );
@@ -1714,16 +1710,16 @@ const segmentAddition = rotate(
     const v = at(VARS, i + 1);
     const x = [4, 2.5, 6, 3, 7, 1.5, 5, 8][i % 8];
     const [p, r] = [3 + (i % 5), 2 + (i % 4)];
-    const s = p + r - 2 - (i % 3);
-    const t = i % 2 ? 2 * (1 + (i % 4)) : 0;
-    const total = (p + r - s) * x + t;
+    const [t, s] = [2 * (1 + (i % 4)), [-3, 5, -1, 6, 3][i % 5]];
+    const [ab, bc] = [p * x + t, r * x + s];
     return q(
-      `Point ${b} is between ${a} and ${c}. ${a}${b} = ${line(p, v, t)}, ${b}${c} = ${line(r, v, 0)} and ${a}${c} = ${line(s, v, total)}. Find ${v} and the length of ${a}${c}.`,
+      `Point ${b} is between ${a} and ${c}. ${a}${b} = ${line(p, v, t)}, ${b}${c} = ${line(r, v, s)} and ${a}${c} = ${num(ab + bc)}. Find ${v} and the length of each part.`,
       [
         [`Value of ${v}`, x],
-        [`Length of ${a}${c}`, s * x + total],
+        [`Length of ${a}${b}`, ab],
+        [`Length of ${b}${c}`, bc],
       ],
-      `Set the sum of the two parts equal to the expression for ${a}${c}. Then bring the variable to one side.`,
+      `Set the sum of the two parts equal to the length of ${a}${c}. Combine the like terms. Then solve the equation.`,
     );
   },
   (i) => {
@@ -1734,12 +1730,12 @@ const segmentAddition = rotate(
     const more = i % 2 === 0;
     const other = k * x + (more ? d : -d);
     return q(
-      `On a straight road, ${b} is between ${a} and ${c}. The distance from ${a} to ${b} is ${d} ${unit} ${more ? "more" : "less"} than ${k} times the distance from ${b} to ${c}. The distance from ${a} to ${c} is ${num(other + x)} ${unit}.`,
+      `On a straight road, ${b} is between ${a} and ${c}. The distance from ${b} to ${c} is d ${unit}. The distance from ${a} to ${b} is (${line(k, "d", more ? d : -d)}) ${unit}. The distance from ${a} to ${c} is ${num(other + x)} ${unit}. Find the two distances.`,
       [
         [`Distance from ${b} to ${c}, in ${unit}`, x],
         [`Distance from ${a} to ${b}, in ${unit}`, other],
       ],
-      `Use a variable for the distance from ${b} to ${c}. Write the other distance with the same variable. Their sum is the full distance.`,
+      `The two distances together are the full distance from ${a} to ${c}. Write an equation with d. Combine the like terms first.`,
     );
   },
   (i) => {
@@ -2002,7 +1998,7 @@ const segmentSystem = rotate(
     const [left, right] = [a * x + b * y, c * x - d * y];
     const cmp = left - right;
     return q(
-      `Point ${m} is between ${p} and ${s}. ${p}${m} = ${sum([a, "x"], [b, "y"])}, ${m}${s} = ${sum([c, "x"], [-d, "y"])} and ${p}${s} = ${left + right}. ${cmp === 0 ? `${p}${m} and ${m}${s} have the same length` : `${p}${m} is ${Math.abs(cmp)} units ${cmp > 0 ? "longer" : "shorter"} than ${m}${s}`}. Find x and y.`,
+      `Point ${m} is between ${p} and ${s}. ${p}${m} = ${sum([a, "x"], [b, "y"])}, ${m}${s} = ${sum([c, "x"], [-d, "y"])} and ${p}${s} = ${left + right}. Also, ${p}${m} = ${m}${s}${cmp === 0 ? "" : cmp > 0 ? ` + ${cmp}` : ` − ${-cmp}`}. Find x and y. Then find the length of ${m}${s}.`,
       [
         ["Value of x", x],
         ["Value of y", y],
@@ -2099,7 +2095,7 @@ const QUEUE = [
   ["You are at the back of a straight parade.", "of the parade", "yards"],
 ];
 
-const equalParts = rotate(
+const equationParts = rotate(
   (i) => {
     const [a, m, b] = at(TRIOS, i + 1);
     const v = at(VARS, i);
@@ -2137,6 +2133,71 @@ const equalParts = rotate(
     );
   },
   (i) => {
+    const v = at(VARS, i + 2);
+    const x = 2 + ((i * 3) % 8);
+    const [p, r] = [1 + (i % 3), 3 + (i % 3) + (i % 2)];
+    const s = 2 + (i % 5) + (r - p) * x;
+    const ab = p * x + s;
+    const bc = 3 + ((i * 5) % 13);
+    return q(
+      `Points A, B, C and D are on one line in this order. Segments AB and CD are congruent. AB = ${line(p, v, s)}, BC = ${bc} and CD = ${line(r, v, ab - r * x)}. Find ${v} and the lengths.`,
+      [
+        [`Value of ${v}`, x],
+        ["Length of CD", ab],
+        ["Length of AD", 2 * ab + bc],
+      ],
+      "Congruent segments have equal lengths. Set the two expressions equal. AD is the sum of three parts.",
+    );
+  },
+  (i) => {
+    const v = at(VARS, i + 2);
+    const x = 2 + ((i * 3) % 8);
+    const p = 2 + (i % 3);
+    const s = 1 + (i % 4);
+    const ab = p * x + s;
+    const r = 2 * p - 1;
+    return q(
+      `Points A, B, C and D are on one line in this order. B is the midpoint of segment AC. C is the midpoint of segment AD. AB = ${line(p, v, s)} and CD = ${line(r, v, 2 * ab - r * x)}. Find ${v} and the lengths.`,
+      [
+        [`Value of ${v}`, x],
+        ["Length of AC", 2 * ab],
+        ["Length of AD", 4 * ab],
+      ],
+      "AC is two times AB. CD has the same length as AC. Use these two facts to write one equation.",
+    );
+  },
+);
+
+const equalParts = rotate(
+  (i) => {
+    const [a, m, b] = at(TRIOS, i + 1);
+    const n = at(["N", "T", "H", "G", "W"], i);
+    const whole = 4 * [7, 5, 9, 6.5, 11, 4, 13, 8, 5.5, 12, 3, 10, 15, 7.5, 14][i % 15];
+    return q(
+      `Point ${m} is the midpoint of segment ${a}${b}. Point ${n} is the midpoint of segment ${a}${m}. The length of ${a}${b} is ${whole}. Find the lengths.`,
+      [
+        [`Length of ${m}${b}`, whole / 2],
+        [`Length of ${n}${m}`, whole / 4],
+        [`Length of ${n}${b}`, (3 * whole) / 4],
+      ],
+      `Make a sketch. A midpoint makes two equal parts. ${n}${b} is the sum of ${n}${m} and ${m}${b}.`,
+    );
+  },
+  (i) => {
+    const [start, name, unit] = at(QUEUE, i);
+    const [first, second] = [at(NAMES, i), at(NAMES, i + 3)];
+    const d = 2 * (6 + ((i * 4) % 15));
+    return q(
+      `${start} ${first} is ${d} ${unit} in front of you. ${first} is exactly in the middle between you and the front ${name}. ${second} is exactly in the middle between ${first} and the front.`,
+      [
+        [`Distance from you to the front, in ${unit}`, 2 * d],
+        [`Distance from ${second} to the front, in ${unit}`, d / 2],
+        [`Distance from you to ${second}, in ${unit}`, 1.5 * d],
+      ],
+      `Make a sketch. ${first} makes two equal parts. ${second} makes two equal parts of the part that is in front of ${first}.`,
+    );
+  },
+  (i) => {
     const [things, one, unit] = at(ROWS, i);
     const gap = [6, 8, 7.5, 12, 9, 4.5, 15][i % 7];
     const k = 3 + (i % 4);
@@ -2152,35 +2213,16 @@ const equalParts = rotate(
     );
   },
   (i) => {
-    const v = at(VARS, i + 2);
-    const x = 2 + ((i * 3) % 8);
-    if (i % 2 === 0) {
-      const p = 1 + (i % 3);
-      const s = 2 + (i % 5);
-      const ab = p * x + s;
-      const bc = 3 + ((i * 5) % 13);
-      return q(
-        `Points A, B, C and D are on one line in this order. Segments AB and CD are congruent. AB = ${line(p, v, s)}, BC = ${bc} and AD = ${2 * ab + bc}. Find ${v} and the lengths.`,
-        [
-          [`Value of ${v}`, x],
-          ["Length of CD", ab],
-          ["Length of AC", ab + bc],
-        ],
-        "CD has the same length as AB. Write AD as the sum of three parts. Two of the parts are equal.",
-      );
-    }
-    const p = 2 + (i % 3);
-    const s = 1 + (i % 4);
-    const ab = p * x + s;
-    const r = 2 * p - 1;
+    const ab = 4 + ((i * 7) % 15) + (i % 3 === 2 ? 0.5 : 0);
+    const bc = 3 + ((i * 5) % 13);
     return q(
-      `Points A, B, C and D are on one line in this order. B is the midpoint of segment AC. C is the midpoint of segment AD. AB = ${line(p, v, s)} and CD = ${line(r, v, 2 * ab - r * x)}. Find ${v} and the lengths.`,
+      `Points A, B, C and D are on one line in this order. Segments AB and CD are congruent. BC = ${bc} and AD = ${2 * ab + bc}. Find the lengths.`,
       [
-        [`Value of ${v}`, x],
-        ["Length of AC", 2 * ab],
-        ["Length of AD", 4 * ab],
+        ["Length of CD", ab],
+        ["Length of AC", ab + bc],
+        ["Length of BD", ab + bc],
       ],
-      "AC is two times AB. CD has the same length as AC. Use these two facts to write one equation.",
+      "AD is the sum of three parts. Subtract BC first. The other two parts are equal.",
     );
   },
 );
@@ -2418,6 +2460,7 @@ export const b38: SkillQuestions[] = [
     "use-congruent-subsegments-equal-spacing-or-a-midpoint-to-determine-segment-measures",
     equalParts,
   ),
+  skill("solve-an-equation-from-a-midpoint-or-congruent-segments", equationParts),
   skill("write-a-segment-addition-equation-or-statement-from-betweenness", writeStatement),
   skill("apply-the-distance-formula-to-solve-real-world-problems", distanceProblems),
 ];

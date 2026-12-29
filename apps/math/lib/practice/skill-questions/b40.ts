@@ -487,23 +487,6 @@ const TARGETS: [string, string, number][] = [
   ["The true temperature of a bath is", "°C", 37],
   ["The true length of a beam is", "cm", 120],
 ];
-const singles: [number, string, string][] = [
-  [12, "12.4", "11.87"],
-  [25, "24.82", "25.0"],
-  [40, "40.3", "40.52"],
-  [8, "7.94", "8.1"],
-  [30, "29.7", "30.16"],
-  [15, "15.38", "14.9"],
-  [64, "64.2", "63.55"],
-  [9, "9.07", "8.8"],
-  [18, "18.6", "17.72"],
-  [75, "74.61", "75.2"],
-  [33, "33.1", "33.48"],
-  [6, "6.05", "5.7"],
-  [90, "90.8", "90.25"],
-  [21, "20.35", "21.4"],
-  [48, "47.8", "48.63"],
-];
 const CLASSES = [
   "Accurate and precise",
   "Accurate, but not precise",
@@ -534,21 +517,27 @@ const accuracyPrecision = rotate(
     );
   },
   (i) => {
-    const [actual, a, b] = at(singles, i);
-    const [ea, eb] = [a, b].map((s) => tidy(Math.abs(Number(s) - actual)));
-    const [text, unit] = at(TARGETS, i * 2 + 1);
+    const [text, unit, target] = at(TARGETS, i * 2 + 1);
+    const places = i % 2 ? 2 : 1;
+    const unitSize = places === 2 ? 0.01 : 0.1;
+    const accurate = i % 4 < 2;
+    const precise = i % 3 !== 1;
+    const off = (accurate ? 2 : 9 + (i % 3)) * unitSize * (i % 2 ? 1 : -1);
+    const spreadSize = precise ? 1 + (i % 2) : 5 + (i % 3);
+    const mean = tidy(target + off);
+    const list = [-1, 1, 1, -1, 0].map((d) => tidy(mean + d * spreadSize * unitSize));
+    const values = list.map((_, k) => list[(k * 2 + i) % 5]);
+    const errorLimit = tidy(5 * unitSize);
+    const spreadLimit = tidy(6 * unitSize);
     return q(
-      `${text} ${actual} ${unit}. Tool A shows ${a} ${unit}. Tool B shows ${b} ${unit}. Compare the accuracy of the tools. Use the number of decimal places to compare the precision of the measurements.`,
+      `${text} ${target} ${unit}. A tool measures it five times: ${shown(values, places)} ${unit}. The tool is accurate if the absolute error of the mean is at most ${errorLimit} ${unit}. The tool is precise if the greatest and the least value differ by at most ${spreadLimit} ${unit}. Test the tool.`,
       [
-        [`Absolute error of tool A, in ${unit}`, ea],
-        [`Absolute error of tool B, in ${unit}`, eb],
-        compare(
-          ea < eb ? "Tool A" : "Tool B",
-          a.split(".")[1].length > b.split(".")[1].length ? "Tool A" : "Tool B",
-          ["Tool A", "Tool B"],
-        ),
+        [`Mean, in ${unit}`, mean],
+        [`Absolute error of the mean, in ${unit}`, tidy(Math.abs(off))],
+        [`Greatest value minus least value, in ${unit}`, extent(values)],
+        pick("Result", CLASSES[accurate ? (precise ? 0 : 1) : precise ? 2 : 3], CLASSES),
       ],
-      "Accuracy is the distance from the true value. A measurement with more decimal places is more precise.",
+      "Find the mean of the five values. Its distance from the true value is the absolute error. Then compare the greatest and the least value.",
     );
   },
   (i) => {
@@ -965,33 +954,28 @@ const quotients = good(
   ),
   (a, b) => a / b,
 );
-const differences: [string, string, string, string][] = [
-  ["A bottle holds 8.341 mL of saline. A nurse removes 1.1 mL.", "8.341", "-1.1", "mL"],
-  ["Two pieces of fruit have masses of 152.47 g and 98.3 g.", "152.47", "98.3", "g"],
-  ["A trip has two parts of 12.8 km and 7.465 km.", "12.8", "7.465", "km"],
-  ["A wire is 45.62 cm long. You cut off 13.872 cm.", "45.62", "-13.872", "cm"],
-  ["A sample of 20.5 g loses 3.268 g of water.", "20.5", "-3.268", "g"],
-  ["Two boards measure 1.27 m and 2.384 m.", "1.27", "2.384", "m"],
-  ["A tank holds 63.18 L. Then 25.4 L flow out.", "63.18", "-25.4", "L"],
-  ["Two runners need 11.92 s and 12.483 s.", "11.92", "12.483", "s"],
-  ["A block of 7.036 kg loses a part of 2.6 kg.", "7.036", "-2.6", "kg"],
-  ["Two chemicals have masses of 0.482 g and 1.55 g.", "0.482", "1.55", "g"],
-  ["A hose measures 18.4 m. You remove 5.27 m.", "18.4", "-5.27", "m"],
-  ["Two cans hold 3.783 L and 0.94 L.", "3.783", "0.94", "L"],
-];
 const KEEP = "Use the full calculator value. Round only the final result.";
+const boxVolumes = mixed(
+  ["4.52", "11.3", "6.25", "9.480"].flatMap((a) =>
+    ["3.14", "2.6", "7.35"].flatMap((b) => ["1.9", "2.45", "0.75"].map((c) => [a, b, c])),
+  ),
+  45,
+).filter((p) => {
+  const [x, y, z] = p.map(Number);
+  return reportable(x * y * z, Math.min(...p.map(significant)));
+});
+
 const roundedCalculations = rotate(
   (i) => {
-    const [story, a, b, unit] = at(differences, i);
-    const minus = b.startsWith("-");
-    const places = Math.min(a.split(".")[1].length, b.split(".")[1].length);
+    const [a, b, c] = at(boxVolumes, i);
+    const n = Math.min(...[a, b, c].map(significant));
     return q(
-      `${story} Find the ${minus ? "amount that is left" : "total"}. Round to the precision that the measurements support.`,
+      `A box is ${a} cm long, ${b} cm wide and ${c} cm high. Volume is length multiplied by width and by height. Find the volume. Round to the number of significant digits that the measurements support. ${KEEP}`,
       [
-        ["Decimal places in the reported result", places],
-        [`Reported result, in ${unit}`, round(Number(a) + Number(b), places)],
+        ["Number of significant digits in the reported volume", n],
+        ["Reported volume, in cm³", roundTo(Number(a) * Number(b) * Number(c), n)],
       ],
-      "For a sum or a difference, compare the decimal places. The measurement with the fewest decimal places sets the precision.",
+      "Count the significant digits in each of the three measurements. The smallest number sets the precision of the product.",
     );
   },
   (i) => {
@@ -1085,21 +1069,17 @@ const primeRules = [
 const rule = ([a, b, c]: number[], n = "n") => sum([a, `${n}²`], [b, n], [c, ""]);
 const valueOf = ([a, b, c]: number[], n: number) => a * n * n + b * n + c;
 const first = (fails: (n: number) => boolean) => range(1, 200).find(fails) ?? 0;
-const multiples = [
-  [3, 6],
-  [8, 4],
-  [4, 12],
-  [15, 5],
-  [6, 9],
-  [12, 6],
-  [10, 4],
-  [9, 27],
-  [18, 9],
-  [14, 7],
-  [6, 4],
-  [20, 8],
-];
 /** The number of consecutive integers, the divisor. */
+/** n² + p > kn is false for the first time at a number from 3 to 6. */
+const inequalities = [
+  [7, 11],
+  [9, 19],
+  [8, 13],
+  [11, 29],
+  [10, 23],
+  [13, 41],
+];
+
 const runs = [
   [3, 3],
   [3, 6],
@@ -1211,27 +1191,32 @@ const conjectures = rotate(
       const [k, d] = at(runs, (i - 1) / 2);
       const total = (n: number) => k * n + (k * (k - 1)) / 2;
       const n = first((m) => total(m) % d !== 0);
+      const text =
+        k < 6
+          ? range(0, k - 1)
+              .map((j) => (j ? `(n + ${j})` : "n"))
+              .join(" + ")
+          : `n + (n + 1) + (n + 2) + … + (n + ${k - 1})`;
       return q(
-        `Conjecture: the sum of ${k} consecutive positive integers is always divisible by ${d}. Is the conjecture true? If it is false, find the counterexample with the smallest first integer.`,
+        `Conjecture: for each positive integer n, the sum of ${k} consecutive integers ${text} is divisible by ${d}. Is the conjecture true? If it is false, find the smallest positive integer n that is a counterexample.`,
         [
           pick("Conjecture", n ? "False" : "True", TRUTH),
-          [`First integer of the counterexample. ${ZERO_RULE}`, n],
-          [`Sum of ${k} consecutive integers that starts with 2`, total(2)],
+          [`Smallest counterexample n. ${ZERO_RULE}`, n],
+          ["Value of the sum for n = 2", total(2)],
         ],
-        "Write the sums that start with 1, 2 and 3. For a conjecture that seems true, write the integers as n, n + 1, n + 2 and so on.",
+        "Find the sums for n = 1, 2 and 3. Divide each sum by the number in the conjecture. For a conjecture that seems true, add all the terms with n and all the numbers.",
       );
     }
-    const [a, b] = at(multiples, i / 2);
-    const [c, d] = at(multiples, i / 2 + 5);
-    const one = first((m) => m % a === 0 && m % b !== 0);
-    const two = first((m) => m % c === 0 && m % d !== 0);
+    const [k, p] = at(inequalities, i / 2);
+    const n = first((m) => m * m + p <= k * m);
     return q(
-      `Conjecture 1: if a number is divisible by ${a}, then it is divisible by ${b}.\nConjecture 2: if a number is divisible by ${c}, then it is divisible by ${d}.\nFor each false conjecture, find the smallest positive integer that is a counterexample.`,
+      `Conjecture: for each positive integer n, n² + ${p} > ${k}n. The conjecture is false. Test n = 1, 2, 3 and so on. Find the smallest positive integer n that is a counterexample.`,
       [
-        [`Counterexample to conjecture 1. ${ZERO_RULE}`, one],
-        [`Counterexample to conjecture 2. ${ZERO_RULE}`, two],
+        ["Smallest counterexample n", n],
+        [`Value of n² + ${p} for this n`, n * n + p],
+        [`Value of ${k}n for this n`, k * n],
       ],
-      "A counterexample agrees with the “if” part and does not agree with the “then” part. Test the multiples in order.",
+      "Find the values of the two sides for each n. A counterexample makes the inequality false.",
     );
   },
   (i) => {
@@ -1240,7 +1225,7 @@ const conjectures = rotate(
     const agrees = i % 2 === 1;
     const claimed = agrees ? perimeter(w2) : perimeter(w1);
     return q(
-      `Conjecture: if the area of a rectangle is ${area} m², then its perimeter is ${claimed} m. A student tests a rectangle with an area of ${area} m² and a width of ${w2} m. Find its length and its perimeter. Then decide what this rectangle shows.`,
+      `Conjecture: if the area of a rectangle is ${area} m², then its perimeter is ${claimed} m. A student tests a rectangle with an area of ${area} m² and a width of w = ${w2} m. The length is l = ${area}/w. The perimeter is P = 2l + 2w. Find the length and the perimeter. Then decide what this rectangle shows.`,
       [
         ["Length of the rectangle, in m", area / w2],
         ["Perimeter of the rectangle, in m", perimeter(w2)],
@@ -1250,7 +1235,7 @@ const conjectures = rotate(
           DISPROVES,
         ]),
       ],
-      "Divide the area by the width. Compare the perimeter with the conjecture. One example cannot test all rectangles.",
+      "Put the width into the first formula. Put the length and the width into the second formula. Compare the perimeter with the conjecture. One example cannot test all rectangles.",
     );
   },
   (i) => {
@@ -1427,19 +1412,16 @@ const patterns = rotate(
   },
   (i) => {
     const [text, noun, a, b] = at(tiles, i);
-    const far = 15 + ((i * 7) % 20);
     return q(
       `${text} The numbers of ${noun} for n = 1, 2, 3 and 4 are ${range(1, 4)
         .map((n) => a * n + b)
-        .join(
-          ", ",
-        )}. Write a conjecture: the number of ${noun} is a·n + b. Find a and b. Then use your conjecture for n = ${far}.`,
+        .join(", ")}. Make a conjecture for the pattern. Then use it to predict the next numbers.`,
       [
-        ["a", a],
-        ["b", b],
-        [`Number of ${noun} for n = ${far}`, a * far + b],
+        [`How many more ${noun} does each step add?`, a],
+        [`Number of ${noun} for n = 5`, 5 * a + b],
+        [`Number of ${noun} for n = 8`, 8 * a + b],
       ],
-      "Find how many the figure gets in each step. Then use n = 1 to find the other number.",
+      "Find how many the figure gets in each step. Add this number again for each new step.",
     );
   },
   (i) => {
@@ -2636,8 +2618,8 @@ const ADDP = "Addition Property of Equality";
 const SUBP = "Subtraction Property of Equality";
 const DIVP = "Division Property of Equality";
 const LINEAR = "linear pairs are supplementary";
-const COMP = "definition of complementary angles";
 const CONGA = "definition of congruent angles";
+
 const POINTS = [
   ["A", "B", "C", "D"],
   ["P", "Q", "R", "S"],
@@ -2722,97 +2704,87 @@ const paragraphProof = rotate(
     );
   },
   (i) => {
-    const linear = i % 2 === 0;
-    const total = linear ? 180 : 90;
-    const word = linear ? "supplementary" : "complementary";
-    const reason = linear ? LINEAR : COMP;
-    const m = linear ? 35 + ((i * 11) % 97) : 12 + ((i * 7) % 61);
+    const [A, B, C, D] = at(POINTS, i + 4);
+    const n = 6 + ((i * 7) % 25);
+    const [s, t] = [`${A}${B}`, `${C}${D}`];
     const p = proof(
-      `${linear ? "Each linear pair" : "Each pair of complementary angles"} gives one equation. The equations are m∠1 + m∠2 = ${total}° and {0}. The reason is this: {1}. By substitution, m∠1 + m∠2 = m∠2 + m∠3. Subtract {2} from both sides. The reason for this step is the {3}. The result is m∠1 = m∠3. Thus ∠1 ≅ ∠3 by the {4}.`,
+      `Segment ${s} is congruent to segment ${t}, so {0}. Segment ${t} is congruent to segment TV, so {1}. Both steps use the {2}. The two equations contain the same length ${t}. Thus ${s} = TV by the {3}. Equal lengths belong to congruent segments. Thus {4}.`,
       [
         [
           "statement",
-          `m∠2 + m∠3 = ${total}°`,
-          `m∠1 + m∠3 = ${total}°`,
-          "m∠2 = m∠3",
-          `m∠2 + m∠3 = ${270 - total}°`,
+          `${s} = ${t}`,
+          `${s} + ${t} = TV`,
+          `${s} = 2·${t}`,
+          `${B} is the midpoint of ${A}${C}`,
         ],
-        ["reason", reason, CONGA, "definition of angle bisector", "vertical angles are congruent"],
-        ["statement", "m∠2", "m∠1", "m∠3", `${total}°`],
-        ["reason", SUBP, ADDP, DIVP, SYM],
-        ["reason", CONGA, linear ? LINEAR : COMP, SUBP, "definition of angle bisector"],
+        [
+          "statement",
+          `${t} = TV`,
+          `${t} + TV = ${s}`,
+          `TV = 2·${t}`,
+          `${D} is the midpoint of ${C}V`,
+        ],
+        ["reason", CONG, SAP, MID, SYM],
+        ["reason", TRANS, SYM, SAP, MID],
+        [
+          "statement",
+          `segment ${s} ≅ segment TV`,
+          `segment ${s} ≅ segment ${A}${C}`,
+          `segment ${B}${C} ≅ segment ${D}T`,
+          `${B} is the midpoint of ${A}${C}`,
+        ],
       ],
       asks(
         [
-          [0, 1, 2],
-          [1, 3, 4],
-          [0, 3],
-          [1, 2, 4],
+          [0, 3, 4],
+          [1, 2],
+          [0, 2, 3],
+          [2, 4],
+          [1, 3],
           [0, 4],
-          [2, 3],
         ],
         i,
       ),
     );
     return q(
-      `Given: ${
-        linear
-          ? "∠1 and ∠2 are a linear pair. ∠2 and ∠3 are a linear pair."
-          : "∠1 and ∠2 are complementary. ∠2 and ∠3 are complementary."
-      } Prove: ∠1 ≅ ∠3.\nProof: ${p.text}\nComplete the paragraph proof. Then use the result: if m∠1 = ${m}°, find m∠2 and m∠3.`,
-      [...p.fields, ["m∠2, in degrees", total - m], ["m∠3, in degrees", m]],
-      `Two ${word} angles have measures with a fixed sum. Both equations have the same sum and the same angle ∠2.`,
+      `Given: segment ${s} ≅ segment ${t}, and segment ${t} ≅ segment TV. Prove: segment ${s} ≅ segment TV.\nProof: ${p.text}\nComplete the paragraph proof. Then use the result: if ${s} = ${n} cm, find the sum of the lengths TV and ${t}.`,
+      [...p.fields, [`TV + ${t}, in cm`, 2 * n]],
+      "Change each congruence to an equation of lengths. Then find the length that is in both equations.",
     );
   },
   (i) => {
     const [P, M, R] = at(POINTS, i + 1);
-    const [a, k, x] = [2 + (i % 4), 1 + (i % 3), 5 + ((i * 5) % 8)];
-    const b = 1 + (i % 5);
-    const length = a * (x - k) + b;
-    const plus = length - x;
-    const midpoint = i % 2 === 1;
-    const right = sum([1, "x"], [plus, ""]);
+    const n = 5 + ((i * 8) % 27);
     const p = proof(
-      midpoint
-        ? `Put x = ${x} into the two expressions. The two lengths are equal, so ${P}${M} = ${M}${R}. It is also given that {0}. Thus ${M} is the midpoint of ${P}${R} by the {1}.`
-        : `Put x = ${x} into the two expressions. This step uses the {0}. The two lengths are equal. Thus {1} by the {2}.`,
-      midpoint
-        ? [
-            [
-              "statement",
-              `${M} is between ${P} and ${R}`,
-              `${P} is between ${M} and ${R}`,
-              `${P}${M} is longer than ${M}${R}`,
-              `${P}${R} = ${P}${M}`,
-            ],
-            ["reason", MID, CONG, SAP, SYM],
-          ]
-        : [
-            ["reason", SUBST, SAP, SYM, MID],
-            [
-              "statement",
-              `segment ${P}${M} ≅ segment ${M}${R}`,
-              `${M} is the midpoint of ${P}${R}`,
-              `segment ${P}${R} ≅ segment ${P}${M}`,
-              `${P}${M} + ${M}${R} = ${M}${R}`,
-            ],
-            ["reason", CONG, MID, SAP, TRANS],
-          ],
-      midpoint
-        ? [0, 1]
-        : asks(
-            [
-              [0, 1],
-              [1, 2],
-              [0, 2],
-            ],
-            i / 2,
-          ),
+      `Point ${M} is between ${P} and ${R}. By the {0}, ${P}${M} + ${M}${R} = ${P}${R}. Put the given lengths into this equation: {1}. Subtract ${n} from both sides. The reason is the {2}. The result is ${M}${R} = ${n}. Thus ${P}${M} = ${M}${R}. It follows that ${M} is the midpoint of ${P}${R} by the {3}.`,
+      [
+        ["reason", SAP, SYM, MID, TRANS],
+        [
+          "statement",
+          `${n} + ${M}${R} = ${2 * n}`,
+          `${n} + ${2 * n} = ${M}${R}`,
+          `${2 * n} + ${M}${R} = ${n}`,
+          `2·${M}${R} = ${n}`,
+        ],
+        ["reason", SUBP, ADDP, SYM, MID],
+        ["reason", MID, SAP, CONG, SYM],
+      ],
+      asks(
+        [
+          [0, 1, 3],
+          [1, 2],
+          [0, 3],
+          [1, 3],
+          [2, 3],
+          [0, 1],
+        ],
+        i,
+      ),
     );
     return q(
-      `Given: ${P}${M} = ${a}(x − ${k}) + ${b}, ${M}${R} = ${right} and x = ${x}.${midpoint ? ` Point ${M} is between ${P} and ${R}.` : ` Points ${P}, ${M} and ${R} are not on one line.`} Prove: ${midpoint ? `${M} is the midpoint of ${P}${R}` : `segment ${P}${M} ≅ segment ${M}${R}`}.\nProof: ${p.text}\nFind the length that the two expressions have. Then complete the paragraph proof.`,
-      [[`Length of ${P}${M} and of ${M}${R}`, length], ...p.fields],
-      "Find the value inside the parentheses first. Then ask what equal lengths prove and which other fact the claim needs.",
+      `Given: ${M} is between ${P} and ${R}, ${P}${M} = ${n} cm and ${P}${R} = ${2 * n} cm. Prove: ${M} is the midpoint of ${P}${R}.\nProof: ${p.text}\nComplete the paragraph proof. Then use the result: T is the midpoint of ${M}${R}. Find ${P}T.`,
+      [...p.fields, [`${P}T, in cm`, 1.5 * n]],
+      "Write the full segment as a sum of its two parts. A midpoint needs two equal parts and a point between the endpoints.",
     );
   },
   (i) => {
@@ -2821,7 +2793,7 @@ const paragraphProof = rotate(
     const forward = i % 2 === 0;
     const p = forward
       ? proof(
-          `It is given that ${A}${B} = ${C}${D}. Add {0} to both sides: ${A}${B} + ${B}${C} = ${C}${D} + ${B}${C}. The reason is the {1}. By the {2}, ${A}${B} + ${B}${C} = ${A}${C} and {3}. Substitute these lengths. The result is ${A}${C} = ${B}${D}.`,
+          `The given segments are congruent, so ${A}${B} = ${C}${D}. Add {0} to both sides: ${A}${B} + ${B}${C} = ${C}${D} + ${B}${C}. The reason is the {1}. By the {2}, ${A}${B} + ${B}${C} = ${A}${C} and {3}. Substitute these lengths. The result is ${A}${C} = ${B}${D}, so the two segments are congruent.`,
           [
             ["statement", `${B}${C}`, `${A}${C}`, `${C}${D}`, `${B}${D}`],
             ["reason", ADDP, SUBP, SYM, MID],
@@ -2847,7 +2819,7 @@ const paragraphProof = rotate(
           ),
         )
       : proof(
-          `By the {0}, ${A}${C} = ${A}${B} + ${B}${C} and ${B}${D} = ${B}${C} + ${C}${D}. It is given that ${A}${C} = ${B}${D}. By substitution, {1}. Subtract {2} from both sides. The reason is the {3}. The result is ${A}${B} = ${C}${D}.`,
+          `By the {0}, ${A}${C} = ${A}${B} + ${B}${C} and ${B}${D} = ${B}${C} + ${C}${D}. The given segments are congruent, so ${A}${C} = ${B}${D}. By substitution, {1}. Subtract {2} from both sides. The reason is the {3}. The result is ${A}${B} = ${C}${D}, so the two segments are congruent.`,
           [
             ["reason", SAP, MID, TRANS, SYM],
             [
@@ -2873,7 +2845,7 @@ const paragraphProof = rotate(
           ),
         );
     return q(
-      `Points ${A}, ${B}, ${C} and ${D} are on a line in this order. Given: ${forward ? `${A}${B} = ${C}${D}` : `${A}${C} = ${B}${D}`}. Prove: ${forward ? `${A}${C} = ${B}${D}` : `${A}${B} = ${C}${D}`}.\nProof: ${p.text}\nComplete the paragraph proof. Then use the result: if ${
+      `Points ${A}, ${B}, ${C} and ${D} are on a line in this order. Given: ${forward ? `segment ${A}${B} ≅ segment ${C}${D}` : `segment ${A}${C} ≅ segment ${B}${D}`}. Prove: ${forward ? `segment ${A}${C} ≅ segment ${B}${D}` : `segment ${A}${B} ≅ segment ${C}${D}`}.\nProof: ${p.text}\nComplete the paragraph proof. Then use the result: if ${
         forward
           ? `${A}${B} = ${s} cm and ${B}${C} = ${t} cm, find ${B}${D}`
           : `${A}${C} = ${s + t} cm and ${B}${C} = ${t} cm, find ${C}${D}`
@@ -2962,7 +2934,7 @@ const flowProof = rotate(
     const [s, t] = [`${M}${N}`, `${P}${Q}`];
     const [left, right] = [sum([a, "x"], [b, ""]), sum([c, "x"], [d, ""])];
     const p = proof(
-      `Box 1: segment ${s} ≅ segment ${t} (given)\n→ Box 2: {0} ({1})\n→ Box 3: {2} (substitution)\n→ Box 4: x = ? (solve the equation)\n→ Box 5: ${s} = ? (put x into the expression for ${s})`,
+      `Box 1: segment ${s} ≅ segment ${t} (given)\n→ Box 2: {0} ({1})\n→ Box 3: {2} (substitution)\n→ Box 4: x = ${x} (solve the equation)\n→ Box 5: ${s} = ? (put x into the expression for ${s})`,
       [
         [
           "statement",
@@ -2991,8 +2963,8 @@ const flowProof = rotate(
     );
     return q(
       `Given: segment ${s} ≅ segment ${t}, ${s} = ${left} and ${t} = ${right}. Find the length ${s} with a flow proof. ${NODE}\n${p.text}\nComplete the flow proof.`,
-      [...p.fields, ["Box 4: x", x], [`Box 5: ${s}`, a * x + b]],
-      "Change the congruence to an equation of lengths. Then put the two expressions into this equation.",
+      [...p.fields, [`Box 5: ${s}`, a * x + b]],
+      "Change the congruence to an equation of lengths. Then put the two expressions into this equation. Use the value of x for the length.",
     );
   },
   (i) => {
@@ -3018,7 +2990,8 @@ const flowProof = rotate(
         `segment ${L}${K} ≅ segment ${M}${K} (${CONG}). An arrow comes from box ${join + 1}.`,
       ],
     ];
-    if (layout === 2) boxes.push([1, `${J}${K} = ${2 * n} cm (given)`]);
+    const full = `${J}${K} = 2t + 6 and t = ${n - 3}`;
+    if (layout === 2) boxes.push([1, `${full} (given)`]);
     const p = proof(
       boxes
         .sort((a, b) => a[0] - b[0])
@@ -3048,7 +3021,7 @@ const flowProof = rotate(
       ),
     );
     return q(
-      `Given: ${L} is the midpoint of ${J}${K}, and segment ${M}${K} ≅ segment ${J}${L}.${layout === 2 ? ` Also given: ${J}${K} = ${2 * n} cm.` : ""} Prove: segment ${L}${K} ≅ segment ${M}${K}. ${NODE}\n${p.text}\nComplete the flow proof. Find the two boxes that need an arrow to box ${join}. Then find ${M}${K} if ${J}${K} = ${2 * n} cm.`,
+      `Given: ${L} is the midpoint of ${J}${K}, and segment ${M}${K} ≅ segment ${J}${L}.${layout === 2 ? ` Also given: ${full}.` : ""} Prove: segment ${L}${K} ≅ segment ${M}${K}. ${NODE}\n${p.text}\nComplete the flow proof. Find the two boxes that need an arrow to box ${join}. Then find ${M}${K}${layout === 2 ? "" : ` if ${full}`}.`,
       [
         ...p.fields,
         pick(`Boxes with an arrow to box ${join}`, `Boxes ${d1} and ${d2}`, [
@@ -3058,7 +3031,7 @@ const flowProof = rotate(
           "Boxes 3 and 4",
           "Boxes 4 and 5",
         ]),
-        [`${M}${K}, in cm`, n],
+        [`Length of ${M}${K}`, n],
       ],
       "Each given fact starts one branch. Find the box that needs the results of the two branches.",
     );
@@ -3121,7 +3094,7 @@ const flowProof = rotate(
     ][i % 3];
     const [left, right] = [sum([a, "x"], [b, ""]), sum([c, "x"], [d, ""])];
     const p = proof(
-      `Box 1: ${H} is the midpoint of ${F}${G} (given)\n→ Box 2: {0} ({1})\n→ Box 3: ${left} = ${right} (substitution)\n→ Box 4: x = ? (solve the equation)\n→ Box 5: ${F}${H} = ${H}${G} = ? (put x into the expressions)\n→ Box 6: ${F}${G} = ? ({2})`,
+      `Box 1: ${H} is the midpoint of ${F}${G} (given)\n→ Box 2: {0} ({1})\n→ Box 3: ${left} = ${right} (substitution)\n→ Box 4: x = ${x} (solve the equation)\n→ Box 5: ${F}${H} = ${H}${G} = ? (put x into the expressions)\n→ Box 6: ${F}${G} = ? ({2})`,
       [
         [
           "statement",
@@ -3144,7 +3117,7 @@ const flowProof = rotate(
     );
     return q(
       `Given: ${H} is the midpoint of ${F}${G}, ${F}${H} = ${left} and ${H}${G} = ${right}. Find the length ${F}${G} with a flow proof. ${NODE}\n${p.text}\nComplete the flow proof.`,
-      [...p.fields, ["Box 4: x", x], [`Box 6: ${F}${G}`, 2 * (a * x + b)]],
+      [...p.fields, [`Box 5: ${F}${H}`, a * x + b], [`Box 6: ${F}${G}`, 2 * (a * x + b)]],
       "The midpoint gives an equation. The last box is about the full segment, not about one half.",
     );
   },
@@ -3225,60 +3198,6 @@ const twoColumn = rotate(
     );
   },
   (i) => {
-    const [a, c, b, w] = at(algebraRows, i);
-    const k = tidy((c - a) * w - b);
-    const [J, K, L, M] = at(TWO_POINTS, i + 4);
-    const left = sum([a, "w"], [b, ""]);
-    const right = sum([c, "w"], [-k, ""]);
-    const p = proof(
-      rowsText([
-        `Segment ${J}${K} ≅ segment ${L}${M} | Given`,
-        `${J}${K} = ${L}${M} | {0}`,
-        `${left} = ${right} | ${SUBST}`,
-        `{1} | {2}`,
-        `{3} | {4}`,
-        `w = ? | {5}`,
-      ]),
-      [
-        ["reason", CONG, SAP, MID, SYM],
-        [
-          "statement",
-          `${b} = ${sum([c - a, "w"], [-k, ""])}`,
-          `${b} = ${sum([c + a, "w"], [-k, ""])}`,
-          `${sum([a, "w"], [b + k, ""])} = ${c - a}w`,
-          `${b} = ${sum([a - c, "w"], [-k, ""])}`,
-        ],
-        ["reason", SUBP, ADDP, DIVP, SYM],
-        [
-          "statement",
-          `${num(b + k)} = ${c - a}w`,
-          `${num(b - k || b + 1)} = ${c - a}w`,
-          `${num(b + k)} = ${c + a}w`,
-          `${num(b + k)} = ${num(a - c)}w`,
-        ],
-        ["reason", ADDP, SUBP, DIVP, SYM],
-        ["reason", DIVP, ADDP, SUBP, SAP],
-      ],
-      asks(
-        [
-          [0, 1],
-          [2, 3],
-          [1, 4],
-          [3, 5],
-          [0, 3],
-          [1, 5],
-          [2, 4],
-        ],
-        i,
-      ),
-    );
-    return q(
-      `Given: segment ${J}${K} ≅ segment ${L}${M}, ${J}${K} = ${left} and ${L}${M} = ${right}. Find w with a two-column proof. ${TABLE} Row 4 has no term with w on the left side. Row 5 has only the term with w on the right side.\n${p.text}\nComplete the proof.`,
-      [...p.fields, ["w", w], [`${J}${K}`, tidy(a * w + b)]],
-      "Congruent segments have equal lengths. Compare each equation with the equation above it to find the operation.",
-    );
-  },
-  (i) => {
     const [X, Y, Z, W] = at(POINTS, i + 3);
     const n = 6 + ((i * 7) % 25);
     const p = proof(
@@ -3333,6 +3252,62 @@ const twoColumn = rotate(
       `Points ${X}, ${Y}, ${Z} and ${W} are on a line in this order. Given: ${Y} is the midpoint of ${X}${Z}, and ${Z} is the midpoint of ${Y}${W}. Prove: segment ${X}${Y} ≅ segment ${Z}${W}. ${TABLE}\n${p.text}\nComplete the proof. Then use the result: if ${X}${Y} = ${n} cm, find ${X}${W}.`,
       [...p.fields, [`${X}${W}, in cm`, 3 * n]],
       "Each midpoint gives one equation. Find the length that is in both equations.",
+    );
+  },
+);
+const proofEquations = rotate(
+  (i) => {
+    const [a, c, b, w] = at(algebraRows, i);
+    const k = tidy((c - a) * w - b);
+    const [J, K, L, M] = at(TWO_POINTS, i + 4);
+    const left = sum([a, "w"], [b, ""]);
+    const right = sum([c, "w"], [-k, ""]);
+    const p = proof(
+      rowsText([
+        `Segment ${J}${K} ≅ segment ${L}${M} | Given`,
+        `${J}${K} = ${L}${M} | {0}`,
+        `${left} = ${right} | ${SUBST}`,
+        `{1} | {2}`,
+        `{3} | {4}`,
+        `w = ? | {5}`,
+      ]),
+      [
+        ["reason", CONG, SAP, MID, SYM],
+        [
+          "statement",
+          `${b} = ${sum([c - a, "w"], [-k, ""])}`,
+          `${b} = ${sum([c + a, "w"], [-k, ""])}`,
+          `${sum([a, "w"], [b + k, ""])} = ${c - a}w`,
+          `${b} = ${sum([a - c, "w"], [-k, ""])}`,
+        ],
+        ["reason", SUBP, ADDP, DIVP, SYM],
+        [
+          "statement",
+          `${num(b + k)} = ${c - a}w`,
+          `${num(b - k || b + 1)} = ${c - a}w`,
+          `${num(b + k)} = ${c + a}w`,
+          `${num(b + k)} = ${num(a - c)}w`,
+        ],
+        ["reason", ADDP, SUBP, DIVP, SYM],
+        ["reason", DIVP, ADDP, SUBP, SAP],
+      ],
+      asks(
+        [
+          [0, 1],
+          [2, 3],
+          [1, 4],
+          [3, 5],
+          [0, 3],
+          [1, 5],
+          [2, 4],
+        ],
+        i,
+      ),
+    );
+    return q(
+      `Given: segment ${J}${K} ≅ segment ${L}${M}, ${J}${K} = ${left} and ${L}${M} = ${right}. Find w with a two-column proof. ${TABLE} Row 4 has no term with w on the left side. Row 5 has only the term with w on the right side.\n${p.text}\nComplete the proof.`,
+      [...p.fields, ["w", w], [`${J}${K}`, tidy(a * w + b)]],
+      "Congruent segments have equal lengths. Compare each equation with the equation above it to find the operation.",
     );
   },
   (i) => {
@@ -3425,5 +3400,9 @@ export const b40: SkillQuestions[] = [
   {
     id: id("write-two-column-proofs-using-given-information-definitions"),
     make: twoColumn,
+  },
+  {
+    id: id("write-a-two-column-proof-that-solves-an-equation-from-a-congruence"),
+    make: proofEquations,
   },
 ];

@@ -101,47 +101,6 @@ const slopeGraphs: [Slope, number, number][] = [
   [[0, 1], 4, 6],
   [[-4, 3], -5, -3],
 ];
-const standardGraphs: [Slope, number, number, number][] = [
-  [[-5, 2], 4, 1, 2],
-  [[2, 3], -2, 2, -2],
-  [[-3, 1], 6, 2, -1],
-  [[3, 4], 1, -1, 2],
-  [[-1, 2], -5, 3, 3],
-  [[4, 1], -3, -1, 2],
-  [[-2, 5], 3, 1, -2],
-  [[5, 3], 2, -1, -1],
-  [[-3, 4], -1, 2, 2],
-  [[1, 3], 5, -2, -3],
-  [[-6, 1], -2, 1, -1],
-  [[7, 2], -4, -1, 2],
-  [[-4, 3], 6, 1, 1],
-  [[1, 4], -3, -3, 3],
-  [[-5, 1], 7, 3, 2],
-];
-/** [slope, y-intercept, half of the window] */
-const drawn: [Slope, number, number][] = [
-  [[1, 2], 3, 4],
-  [[-2, 1], 1, 2],
-  [[2, 3], -4, 3],
-  [[-3, 2], 2, 2],
-  [[1, 3], -2, 3],
-  [[2, 1], -3, 2],
-  [[-3, 4], -1, 4],
-  [[3, 2], 4, 2],
-  [[-1, 2], 4, 4],
-  [[-4, 3], 1, 3],
-  [[1, 1], 2, 3],
-  [[-1, 3], 3, 3],
-  [[3, 4], -2, 4],
-  [[-2, 3], -3, 3],
-  [[-1, 1], -4, 3],
-];
-const CHECKS = [
-  "Only the y-intercept is correct",
-  "Only the slope is correct",
-  "Both are correct",
-  "Neither is correct",
-];
 const segments: [Slope, number, number, number][] = [
   [[5, 1], 8, -2, 1],
   [[-2, 3], 1, -3, 6],
@@ -162,7 +121,8 @@ const segments: [Slope, number, number, number][] = [
 
 const graphLines = rotate(
   (i) => {
-    const [m, b, k] = at(slopeGraphs, i);
+    const [m, start, k] = at(slopeGraphs, i);
+    const b = i < slopeGraphs.length ? start : 2 - start;
     const run = m[1] * (2 + (i % 2));
     const x = m[1] * k;
     return q(
@@ -177,40 +137,8 @@ const graphLines = rotate(
     );
   },
   (i) => {
-    const [m, b, s, k] = at(standardGraphs, i);
-    const B = m[1] * s;
-    const x = m[1] * k;
-    return q(
-      `Draw the graph of ${standard(-m[0] * s, B, b * B)}. Give the key features of your graph. ${FRACTION}`,
-      [
-        ["y-coordinate of the point on the y-axis", b],
-        ["Slope of the graph", m[0] / m[1]],
-        [`y-coordinate of the graph at x = ${num(x)}`, height(m, b, x)],
-      ],
-      "Write the equation in slope-intercept form. You can also find the two intercepts first. Then count the change in y and the change in x between two points.",
-    );
-  },
-  (i) => {
-    const [m, b, w] = at(drawn, i);
-    const check = at([1, 3, 0, 2], i);
-    const shown: Slope = [check === 0 || check === 3 ? -m[0] : m[0], m[1]];
-    const start = check === 1 || check === 3 ? -b : b;
-    const s = m[1] === 1 ? 2 + (i % 3) : 1 + (i % 2);
-    const B = m[1] * s;
-    const rule = i % 2 ? `y = ${linear(m, b)}` : standard(-m[0] * s, B, b * B);
-    return q(
-      `A student draws this line as the graph of ${rule}. Find the correct y-intercept and slope from the equation. Then check the y-intercept and the slope of the drawn line. ${FRACTION}`,
-      [
-        ["Correct y-intercept (y-coordinate)", b],
-        ["Correct slope", m[0] / m[1]],
-        ["Check of the drawn line", CHECKS[check], CHECKS],
-      ],
-      "Write the equation as y = mx + b. On the drawn line, find the point on the y-axis. Then count from this point to one end of the line.",
-      lineChart([-w, w].map((x) => [x, height(shown, start, x)])),
-    );
-  },
-  (i) => {
-    const [m, b, left, right] = at(segments, i);
+    const [m, start, left, right] = at(segments, i);
+    const b = i < segments.length ? start : 3 - start;
     return q(
       `Draw the line with slope ${ratio(...m)} and y-intercept ${num(b)}. Draw it from x = ${num(left)} to x = ${right}. Find the two ends of your drawing.`,
       [
@@ -754,15 +682,19 @@ const flatLines = rotate(
       [l, t - h],
     ];
     const named = turn(corners, at([0, 1, 3, 2, 1], i));
-    const field = (a: number, b: number, k: number) => {
+    const fields = (a: number, b: number, k: number): Field[] => {
       const [p, r] = [named[a], named[b]];
       const axis = p[0] === r[0] ? "x" : "y";
       const [same, other] = axis === "x" ? [p[0], p[1]] : [p[1], p[0]];
-      return levelField(`Equation of line ${"ABCD"[a]}${"ABCD"[b]}`, axis, same, other, k);
+      const name = "ABCD"[a] + "ABCD"[b];
+      return [
+        [`Slope of line ${name}`, LEVELS[axis === "y" ? 0 : 1], LEVELS],
+        levelField(`Equation of line ${name}`, axis, same, other, k),
+      ];
     };
     return q(
-      `A rectangle has the corners ${named.map((p, j) => "ABCD"[j] + pt(p)).join(", ")}. Write an equation of the line through each pair of points.`,
-      [field(0, 1, i % 4), field(1, 2, (3 * i + 1) % 4), field(3, 0, (i + 3) % 4)],
+      `A rectangle has the corners ${named.map((p, j) => "ABCD"[j] + pt(p)).join(", ")}. Find the slope and an equation of line AB and of line BC.`,
+      [...fields(0, 1, i % 4), ...fields(1, 2, (3 * i + 1) % 4)],
       "Compare the coordinates of the two points. The equation tells which coordinate stays the same.",
     );
   },
@@ -771,11 +703,13 @@ const flatLines = rotate(
     const [a, c] = [at([3, -2, 6, -7], i), at([-1, 4, 0], i)];
     const [d, e] = [at([9, -5, 1], i), at([-3, 8, 2, 12], i)];
     return q(
-      `A horizontal line passes through (${num(a)}, ${num(h)}) and (${num(a + c + 8)}, A). A vertical line passes through (${num(v)}, ${num(d)}) and (B, ${num(e - 20)}). Find A and B. Then write an equation of each line.`,
+      `A horizontal line passes through (${num(a)}, ${num(h)}) and (${num(a + c + 8)}, A). A vertical line passes through (${num(v)}, ${num(d)}) and (B, ${num(e - 20)}). Find A and B. Then find the slope and an equation of each line.`,
       [
         ["A", h],
         ["B", v],
+        ["Slope of the horizontal line", LEVELS[0], LEVELS],
         levelField("Equation of the horizontal line", "y", h, a, (3 * i + 2) % 4),
+        ["Slope of the vertical line", LEVELS[1], LEVELS],
         levelField("Equation of the vertical line", "x", v, d, i % 4),
       ],
       "All points on a horizontal line have the same height. Think about the coordinate that is the same on a vertical line.",
@@ -1937,8 +1871,8 @@ const reflections = rotate(
     return q(
       "The graph shows a linear function. Reflect the line across y = x to draw the inverse. Find these points on the graph of the inverse.",
       [
-        ["y-intercept of the inverse (y-coordinate)", a],
-        ["x-intercept of the inverse (x-coordinate)", b],
+        ["y-coordinate of the inverse at x = 0", a],
+        ["x-coordinate of the inverse at y = 0", b],
         [`y-coordinate of the inverse at x = ${num(ends[far][1])}`, ends[far][0]],
       ],
       SWAP,
@@ -1952,14 +1886,16 @@ const reflections = rotate(
     const [a, b] = [-m[1] * k, m[0] * k];
     const step = at([2, -2, 3], i);
     const n = step === -k ? step + 1 : step;
+    const ends = [Math.min(0, -k, n), Math.max(0, -k, n)];
     return q(
-      `Draw the graph of f(x) = ${linear(m, b)}. Reflect it across the line y = x to draw the graph of f⁻¹. Find these points on the graph of f⁻¹.`,
+      `The graph shows a linear function f. Reflect it across the line y = x to draw the graph of f⁻¹. Find these points on the graph of f⁻¹.`,
       [
-        ["y-intercept of f⁻¹ (y-coordinate)", a],
-        ["x-intercept of f⁻¹ (x-coordinate)", b],
+        ["y-coordinate of f⁻¹ at x = 0", a],
+        ["x-coordinate of f⁻¹ at y = 0", b],
         [`y-coordinate of f⁻¹ at x = ${num(b + m[0] * n)}`, m[1] * n],
       ],
       SWAP,
+      lineChart(ends.map((s): Point => [m[1] * s, b + m[0] * s])),
     );
   },
   (i) => {

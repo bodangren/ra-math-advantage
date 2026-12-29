@@ -415,7 +415,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.7.8.source-objective-1",
+        "skill": "math.us-hs.skill.read-a-joint-frequency-from-a-two-way-frequency-table",
         "question": "How many grade 9 students walk to school?",
         "answer": 15,
         "wrong": [
@@ -428,7 +428,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.7.8.source-objective-1",
+        "skill": "math.us-hs.skill.identify-unions-and-intersections",
         "question": "How many students are in grade 10 or walk to school? Count each student only one time.",
         "answer": 70,
         "wrong": [

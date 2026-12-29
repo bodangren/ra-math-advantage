@@ -165,27 +165,7 @@ const LETTERS = [
   ["P", "Q", "R", "S", "T"],
   ["W", "X", "Y", "Z", "V"],
 ];
-const angleSideProofs: ((l: string[]) => Proof)[] = [
-  ([a, b, c, d, e]) => ({
-    figure: `Segments ${c}${e} and ${a}${d} meet at ${b}. ${b} is the midpoint of ${c}${e}. ∠${c} ≅ ∠${e}.`,
-    t1: [a, b, c],
-    t2: [d, b, e],
-    steps: [
-      { part: 2, reason: "given" },
-      { part: 1, reason: "vertical" },
-      { part: [1, 2], reason: "midpoint" },
-    ],
-  }),
-  ([a, b, c, d]) => ({
-    figure: `Quadrilateral ${a}${b}${c}${d} has the diagonal ${b}${d}. ${a}${b} ∥ ${c}${d} and ∠${a} ≅ ∠${c}.`,
-    t1: [a, b, d],
-    t2: [c, d, b],
-    steps: [
-      { part: 1, reason: "alternate", because: `${a}${b} ∥ ${c}${d}` },
-      { part: 0, reason: "given" },
-      { part: [1, 2], reason: "reflexive" },
-    ],
-  }),
+const includedSideProofs: ((l: string[]) => Proof)[] = [
   ([a, b, c, d]) => ({
     figure: `Quadrilateral ${a}${b}${c}${d} has the diagonal ${b}${d}. ${a}${b} ∥ ${c}${d} and ${a}${d} ∥ ${b}${c}.`,
     t1: [a, b, d],
@@ -194,36 +174,6 @@ const angleSideProofs: ((l: string[]) => Proof)[] = [
       { part: 1, reason: "alternate", because: `${a}${b} ∥ ${c}${d}` },
       { part: [1, 2], reason: "reflexive" },
       { part: 2, reason: "alternate", because: `${a}${d} ∥ ${b}${c}` },
-    ],
-  }),
-  ([a, b, c, d]) => ({
-    figure: `Quadrilateral ${a}${b}${c}${d} has the diagonal ${b}${d}. ${b}${d} bisects ∠${a}${b}${c}, and ∠${a} ≅ ∠${c}.`,
-    t1: [a, b, d],
-    t2: [c, b, d],
-    steps: [
-      { part: 0, reason: "given" },
-      { part: 1, reason: "bisector" },
-      { part: [1, 2], reason: "reflexive" },
-    ],
-  }),
-  ([a, b, c, d]) => ({
-    figure: `Quadrilateral ${a}${b}${c}${d} has the diagonal ${b}${d}. ${b}${d} bisects ∠${a}${b}${c} and ∠${a}${d}${c}.`,
-    t1: [a, b, d],
-    t2: [c, b, d],
-    steps: [
-      { part: 1, reason: "bisector", because: `${b}${d} bisects ∠${a}${b}${c}` },
-      { part: 2, reason: "bisector", because: `${b}${d} bisects ∠${a}${d}${c}` },
-      { part: [1, 2], reason: "reflexive" },
-    ],
-  }),
-  ([a, k, n, m, l]) => ({
-    figure: `Segments ${a}${m} and ${l}${n} meet at ${k}. ${a}${k} ≅ ${m}${k} and ∠${n} ≅ ∠${l}.`,
-    t1: [a, k, n],
-    t2: [m, k, l],
-    steps: [
-      { part: [0, 1], reason: "given" },
-      { part: 2, reason: "given" },
-      { part: 1, reason: "vertical" },
     ],
   }),
   ([u, y, v, x, w]) => ({
@@ -236,16 +186,6 @@ const angleSideProofs: ((l: string[]) => Proof)[] = [
       { part: 2, reason: "vertical" },
     ],
   }),
-  ([m, s, p, r, n]) => ({
-    figure: `Segments ${m}${r} and ${s}${n} meet at ${p}. ${m}${s} ≅ ${r}${n} and ${m}${s} ∥ ${r}${n}.`,
-    t1: [m, s, p],
-    t2: [r, n, p],
-    steps: [
-      { part: 1, reason: "alternate", because: `${m}${s} ∥ ${r}${n}` },
-      { part: 2, reason: "vertical" },
-      { part: [0, 1], reason: "given" },
-    ],
-  }),
   ([a, b, m, c, k]) => ({
     figure: `Points ${a}, ${b} and ${m} are on one line, in this order. ${b} is the midpoint of ${a}${m}. Points ${c} and ${k} are above the line. ${a}${c} ∥ ${b}${k} and ${c}${b} ∥ ${k}${m}.`,
     t1: [a, b, c],
@@ -256,35 +196,56 @@ const angleSideProofs: ((l: string[]) => Proof)[] = [
       { part: 1, reason: "corresponding", because: `${c}${b} ∥ ${k}${m}` },
     ],
   }),
-  ([a, b, c, d, e]) => ({
-    figure: `In △${a}${b}${c}, point ${d} is on ${a}${b} and point ${e} is on ${a}${c}. ∠${a}${b}${e} ≅ ∠${a}${c}${d} and ${a}${e} ≅ ${a}${d}.`,
-    t1: [a, b, e],
-    t2: [a, c, d],
-    steps: [
-      { part: 1, reason: "given" },
-      { part: 0, reason: "reflexive" },
-      { part: [0, 2], reason: "given" },
-    ],
-  }),
   ([a, b, c, d]) => ({
-    figure: `Points ${a} and ${d} are above segment ${b}${c}. ∠${a}${b}${c} ≅ ∠${d}${c}${b} and ∠${a}${c}${b} ≅ ∠${d}${b}${c}.`,
-    t1: [a, b, c],
-    t2: [d, c, b],
-    steps: [
-      { part: 1, reason: "given" },
-      { part: 2, reason: "given" },
-      { part: [1, 2], reason: "reflexive" },
-    ],
-  }),
-  ([a, b, c, d]) => ({
-    figure: `In △${a}${b}${c}, point ${d} is on ${a}${c}. ${b}${d} ⊥ ${a}${c} and ∠${a} ≅ ∠${c}.`,
+    figure: `Quadrilateral ${a}${b}${c}${d} has the diagonal ${b}${d}. ${a}${b} ∥ ${c}${d}, ${a}${b} ≅ ${c}${d} and ∠${a} ≅ ∠${c}.`,
     t1: [a, b, d],
-    t2: [c, b, d],
-    right: 2,
+    t2: [c, d, b],
     steps: [
       { part: 0, reason: "given" },
-      { part: 2, reason: "perpendicular", because: `${b}${d} ⊥ ${a}${c}` },
+      { part: [0, 1], reason: "given" },
+      { part: 1, reason: "alternate", because: `${a}${b} ∥ ${c}${d}` },
+    ],
+  }),
+];
+const otherSideProofs: ((l: string[]) => Proof)[] = [
+  ([a, b, c, d]) => ({
+    figure: `Quadrilateral ${a}${b}${c}${d} has the diagonal ${b}${d}. ${a}${b} ∥ ${c}${d} and ∠${a} ≅ ∠${c}.`,
+    t1: [a, b, d],
+    t2: [c, d, b],
+    steps: [
+      { part: 1, reason: "alternate", because: `${a}${b} ∥ ${c}${d}` },
+      { part: 0, reason: "given" },
       { part: [1, 2], reason: "reflexive" },
+    ],
+  }),
+  ([m, s, p, r, n]) => ({
+    figure: `Segments ${m}${r} and ${s}${n} meet at ${p}. ${m}${s} ≅ ${r}${n} and ${m}${s} ∥ ${r}${n}.`,
+    t1: [m, s, p],
+    t2: [r, n, p],
+    steps: [
+      { part: 1, reason: "alternate", because: `${m}${s} ∥ ${r}${n}` },
+      { part: 2, reason: "vertical" },
+      { part: [0, 1], reason: "given" },
+    ],
+  }),
+  ([m, s, p, r, n]) => ({
+    figure: `Segments ${m}${r} and ${s}${n} meet at ${p}. ${p} is the midpoint of ${m}${r}, and ${m}${s} ∥ ${r}${n}.`,
+    t1: [m, s, p],
+    t2: [r, n, p],
+    steps: [
+      { part: 1, reason: "alternate", because: `${m}${s} ∥ ${r}${n}` },
+      { part: 2, reason: "vertical" },
+      { part: [0, 2], reason: "midpoint" },
+    ],
+  }),
+  ([a, b, m, c, k]) => ({
+    figure: `Points ${a}, ${b} and ${m} are on one line, in this order. ${b} is the midpoint of ${a}${m}. Points ${c} and ${k} are above the line. ${a}${c} ∥ ${b}${k} and ∠${c} ≅ ∠${k}.`,
+    t1: [a, b, c],
+    t2: [b, m, k],
+    steps: [
+      { part: 2, reason: "given" },
+      { part: 0, reason: "corresponding", because: `${a}${c} ∥ ${b}${k}` },
+      { part: [0, 1], reason: "midpoint" },
     ],
   }),
 ];
@@ -326,44 +287,39 @@ const rightSizes = (right: number, i: number): Triple<number> => {
 };
 const UNITS = ["cm", "m", "in", "ft"];
 
-const PROOF_ORDER = [0, 1, 3, 2, 4, 6, 5, 7, 9, 8, 10, 11];
-const angleSide = (seed: number) => {
-  const i = Math.floor(seed / angleSideProofs.length);
-  const p = angleSideProofs[at(PROOF_ORDER, seed)](at(LETTERS, i));
-  const format = at(FORMATS, seed + i);
-  const { lines, fields } = blanks(p, p.steps, i + 1);
-  const angles = p.steps.flatMap((s) => (typeof s.part === "number" ? [s.part] : []));
-  const side = p.steps.flatMap((s) => (typeof s.part === "number" ? [] : [s.part]))[0];
-  const third = 3 - angles[0] - angles[1];
-  const included = sameSide(side, angles);
-  const between = [angles[0], angles[1]] as const;
-  const outside = [angles[i % 2], third] as const;
-  const swapped = [angles[1 - (i % 2)], third] as const;
-  const target = included ? "AAS" : "ASA";
-  // In the figure with a shared angle, the side [0, 1] is longer than the side [0, 2].
-  const sizes = p.right === undefined ? at(SCALENE, seed + 3 * i) : rightSizes(p.right, seed + i);
-  const unit = at(UNITS, seed + i);
-  const asked = askedSide(
-    p,
-    p.steps.map((s) => s.part),
-    i,
-  );
-  return q(
-    `Complete this ${format}. ${p.figure} Prove: ${triangleName(p.t1)} ≅ ${triangleName(p.t2)}. ${proofText(format, lines, `${triangleName(p.t1)} ≅ ${triangleName(p.t2)}`)} You use ASA or AAS. Another student uses the same two angle pairs with a different side pair. This student uses the other one of the two theorems. After the proof, you measure ${sideList(p.t1, sizes, unit)}.`,
-    [
-      ...fields,
-      choice("[theorem] in your proof", included ? "ASA" : "AAS", target, "SAS", "SSS"),
-      choice(
-        "Side pair that the other student needs",
-        congruent(p, included ? outside : between),
-        congruent(p, included ? between : outside),
-        congruent(p, outside, swapped),
-      ),
-      [`Length of ${sideName(p.t2, SIDES[asked])} (${unit})`, sizes[asked]],
-    ],
-    "Mark the two angle pairs and the side pair on a sketch. Look at the position of the side. Is it between the two angles? Use the order of the letters to find the parts that correspond.",
-  );
-};
+const angleSide =
+  (proofs: ((l: string[]) => Proof)[], theorem: "ASA" | "AAS") => (seed: number) => {
+    const i = Math.floor(seed / proofs.length);
+    const p = at(proofs, seed)(at(LETTERS, i));
+    const format = at(FORMATS, seed + i);
+    const { lines, fields } = blanks(p, p.steps, i + 1);
+    const angles = p.steps.flatMap((s) => (typeof s.part === "number" ? [s.part] : []));
+    const between = SIDES.find((s) => sameSide(s, angles)) ?? SIDES[0];
+    const sizes = at(SCALENE, seed + 3 * i);
+    const unit = at(UNITS, seed + i);
+    const asked = askedSide(
+      p,
+      p.steps.map((s) => s.part),
+      i,
+    );
+    const end = `${triangleName(p.t1)} ≅ ${triangleName(p.t2)}`;
+    return q(
+      `Complete this ${format}. ${p.figure} Prove: ${end}. ${proofText(format, lines, end)} After the proof, you measure ${sideList(p.t1, sizes, unit)}.`,
+      [
+        ...fields,
+        choice(
+          `Side of ${triangleName(p.t1)} that is between the two angles of the proof`,
+          sideName(p.t1, between),
+          ...SIDES.filter((s) => s !== between).map((s) => sideName(p.t1, s)),
+        ),
+        choice("[theorem]", theorem, ...["ASA", "AAS", "SAS", "SSS"].filter((t) => t !== theorem)),
+        [`Length of ${sideName(p.t2, SIDES[asked])} (${unit})`, sizes[asked]],
+      ],
+      "Mark the two angle pairs and the side pair on a sketch. Look at the position of the side. Is it between the two angles? Use the order of the letters to find the parts that correspond.",
+    );
+  };
+const includedSide = angleSide(includedSideProofs, "ASA");
+const otherSide = angleSide(otherSideProofs, "AAS");
 
 // ---------- 508: right triangle theorems ----------
 
@@ -373,10 +329,10 @@ const THEOREMS = {
   LA: "LA (Leg-Angle)",
   HL: "HL (Hypotenuse-Leg)",
 };
-const NOT_ENOUGH = "No theorem applies";
+
 type Theorem = keyof typeof THEOREMS;
-const theoremField = (label: string, answer: string, more: string[] = []) =>
-  choice(label, answer, ...[...Object.values(THEOREMS), ...more].filter((t) => t !== answer));
+const theoremField = (label: string, answer: string) =>
+  choice(label, answer, ...Object.values(THEOREMS).filter((t) => t !== answer));
 
 const RIGHT_NAMES: [Triple<string>, Triple<string>][] = [
   // The right angle is at the second letter.
@@ -536,45 +492,65 @@ const rightTriangles = rotate(
     );
   },
   (i) => {
-    // Measurements: decide if a theorem applies.
+    // One set of facts proves the triangles congruent. The other set does not.
     const [m, n, h] = at(RIGHT, i);
     const [t1, t2] = at(RIGHT_NAMES, i);
     const s1 = (p: readonly [number, number]) => sideName(t1, p);
     const s2 = (p: readonly [number, number]) => sideName(t2, p);
     const acute = 23 + 4 * i;
-    const facts: [string, string][] = [
+    // [facts, theorem, part that the proof gives, its measure, unit]
+    const good: [string, Theorem, Part, number, string][] = [
       [
-        `${s1(LEG1)} = ${m} cm, ${s1(HYP)} = ${h} cm, ${s2(LEG1)} = ${m} cm and ${s2(HYP)} = ${h} cm`,
-        THEOREMS.HL,
+        `${s1(LEG1)} = ${s2(LEG1)} = ${m} cm and ${s1(HYP)} = ${s2(HYP)} = ${h} cm`,
+        "HL",
+        LEG2,
+        n,
+        " cm",
       ],
       [
-        // A leg of the first triangle is equal to the hypotenuse of the second triangle.
-        `${s1(LEG1)} = ${m} cm, ${s1(LEG2)} = ${n} cm, ${s2(n > m ? LEG1 : LEG2)} = ${Math.min(m, n)} cm and ${s2(HYP)} = ${Math.max(m, n)} cm`,
-        NOT_ENOUGH,
+        `${s1(LEG1)} = ${s2(LEG1)} = ${m} cm and ${s1(LEG2)} = ${s2(LEG2)} = ${n} cm`,
+        "LL",
+        HYP,
+        h,
+        " cm",
       ],
       [
-        `${s1(LEG1)} = ${m} cm, ${s1(LEG2)} = ${n} cm, ${s2(LEG1)} = ${m} cm and ${s2(LEG2)} = ${n} cm`,
-        THEOREMS.LL,
+        `${angleName(t1, 0)} = ${angleName(t2, 0)} = ${acute}° and ${s1(HYP)} = ${s2(HYP)}`,
+        "HA",
+        2,
+        90 - acute,
+        "°",
       ],
       [
-        `${angleName(t1, 0)} = ${acute}°, ${angleName(t2, 0)} = ${acute}°, ${s1(HYP)} = ${h} cm and ${s2(HYP)} = ${h} cm`,
-        THEOREMS.HA,
-      ],
-      [
-        `${angleName(t1, 0)} = ${acute}° and ${angleName(t2, 0)} = ${acute}°. No side lengths are known`,
-        NOT_ENOUGH,
-      ],
-      [
-        `${angleName(t1, 2)} = ${acute}°, ${angleName(t2, 2)} = ${acute}°, ${s1(LEG2)} = ${n} cm and ${s2(LEG2)} = ${n} cm`,
-        THEOREMS.LA,
+        `${angleName(t1, 2)} = ${angleName(t2, 2)} = ${acute}° and ${s1(LEG2)} = ${s2(LEG2)}`,
+        "LA",
+        0,
+        90 - acute,
+        "°",
       ],
     ];
-    const [fact, answer] = at(facts, i);
-    const [fact2, answer2] = at(facts, i + 1 + Math.floor(i / 6));
+    const bad = [
+      `${angleName(t1, 0)} = ${angleName(t2, 0)} = ${acute + 5}°. No side lengths are known`,
+      `${s1(LEG1)} = ${m} cm, and ${s2(HYP)} = ${m} cm. No other measures are known`,
+    ];
+    const [fact, theorem, part, value, unit] = at(good, i);
+    const first = i % 3 !== 1;
+    const [a, x] = [2 + (i % 4), 3 + ((i * 2) % 7)];
+    const name = (t: Triple<string>) =>
+      typeof part === "number" ? angleName(t, part) : sideName(t, part);
+    const wrong = at(bad, Math.floor(i / 4));
     return q(
-      `${triangleName(t1)} has a right angle at ${t1[1]}, and ${triangleName(t2)} has a right angle at ${t2[1]}. Case 1: ${fact}. Case 2: ${fact2}. Use only the facts of each case. Decide which right triangle congruence theorem proves ${triangleName(t1)} ≅ ${triangleName(t2)}.`,
-      [theoremField("Case 1", answer, [NOT_ENOUGH]), theoremField("Case 2", answer2, [NOT_ENOUGH])],
-      "Find the hypotenuse of each triangle. Then name each given measure as a leg, a hypotenuse or an acute angle. A theorem needs two pairs of equal parts, and one pair must be sides.",
+      `${triangleName(t1)} has a right angle at ${t1[1]}, and ${triangleName(t2)} has a right angle at ${t2[1]}. Facts 1: ${first ? fact : wrong}. Facts 2: ${first ? wrong : fact}. Only one set of facts proves ${triangleName(t1)} ≅ ${triangleName(t2)}. Find this set and the theorem that uses it. Then use the congruent triangles: ${name(t1)} = (${linear(a, value - a * x)})${unit} and ${name(t2)} = ${value}${unit}. Find x.`,
+      [
+        choice(
+          "Set that proves the triangles congruent",
+          first ? "Facts 1" : "Facts 2",
+          first ? "Facts 2" : "Facts 1",
+        ),
+        theoremField("Theorem that proves the triangles congruent", THEOREMS[theorem]),
+        ["x", x],
+      ],
+      "Find the hypotenuse of each triangle. A theorem needs two pairs of equal parts, and one pair must be sides. Then compare the parts that correspond.",
     );
   },
 );
@@ -607,13 +583,13 @@ const rightProofs: ((l: string[]) => RightProof)[] = [
     ],
   }),
   ([g, h, j, k]) => ({
-    figure: `A gate ${g}${h}${j}${k} has a brace ${g}${j}. ∠${h} and ∠${k} are right angles, and ${g}${h} ∥ ${k}${j}.`,
+    figure: `A gate ${g}${h}${j}${k} has a brace ${g}${j}. ∠${h} and ∠${k} are right angles, and ∠${h}${g}${j} ≅ ∠${k}${j}${g}.`,
     t1: [g, h, j],
     t2: [j, k, g],
     right: 1,
     rightReason: "Given",
     steps: [
-      { part: 0, reason: "alternate", because: `${g}${h} ∥ ${k}${j}` },
+      { part: 0, reason: "given" },
       { part: [0, 2], reason: "reflexive" },
     ],
   }),
@@ -639,15 +615,15 @@ const rightProofs: ((l: string[]) => RightProof)[] = [
       { part: [0, 2], reason: "reflexive" },
     ],
   }),
-  ([a, b, c, e, d]) => ({
-    figure: `Two beams cross in a roof frame. Beam ${a}${e} meets beam ${b}${d} at ${c}, and ${c} is the midpoint of ${a}${e}. The posts satisfy ${a}${b} ⊥ ${b}${d} and ${e}${d} ⊥ ${b}${d}.`,
+  ([a, b, c, d, e]) => ({
+    figure: `A roof has two frames, △${a}${b}${c} and △${d}${e}F. Post ${b}${c} meets the floor beam ${a}${c}, and post ${e}F meets the floor beam ${d}F. ${b}${c} ⊥ ${a}${c} and ${e}F ⊥ ${d}F. The slanted beams ${a}${b} and ${d}${e} have the same length. ∠${a} ≅ ∠${d}.`,
     t1: [a, b, c],
-    t2: [e, d, c],
-    right: 1,
+    t2: [d, e, "F"],
+    right: 2,
     rightReason: PERPENDICULAR,
     steps: [
-      { part: 2, reason: "vertical" },
-      { part: [0, 2], reason: "midpoint" },
+      { part: [0, 1], reason: "given" },
+      { part: 0, reason: "given" },
     ],
   }),
   ([a, t, p, b]) => ({
@@ -683,15 +659,15 @@ const rightProofs: ((l: string[]) => RightProof)[] = [
       { part: 2, reason: "bisector" },
     ],
   }),
-  ([a, b, c, e, d]) => ({
-    figure: `To measure a river, Ana makes two triangles. ${b}${d} is a straight path along the river bank, and ${c} is the midpoint of ${b}${d}. The line ${a}${e} goes through ${c}. ${a}${b} ⊥ ${b}${d} and ${e}${d} ⊥ ${b}${d}.`,
+  ([a, b, c, d]) => ({
+    figure: `To measure a river, Ana makes two triangles with the common side ${b}${c}. ${c} is on the straight path ${a}${d}, and ${b}${c} ⊥ ${a}${d}. Ray ${b}${c} bisects ∠${a}${b}${d}.`,
     t1: [a, b, c],
-    t2: [e, d, c],
-    right: 1,
+    t2: [d, b, c],
+    right: 2,
     rightReason: PERPENDICULAR,
     steps: [
-      { part: [1, 2], reason: "midpoint" },
-      { part: 2, reason: "vertical" },
+      { part: 1, reason: "bisector" },
+      { part: [1, 2], reason: "reflexive" },
     ],
   }),
   ([a, b, c, d]) => ({
@@ -773,54 +749,6 @@ const rightProof = (seed: number) => {
 // ---------- 510: isosceles and equilateral triangles ----------
 
 const TRIANGLES = ["ABC", "DEF", "PQR", "JKL", "XYZ", "RST"];
-const byBase = [
-  // [a, b, vertex angle, x]: the base angle is ax + b.
-  [3, 5, 40, 0],
-  [2, 9, 52, 0],
-  [4, -6, 64, 0],
-  [5, 4, 32, 0],
-  [2, -7, 74, 0],
-  [3, -4, 80, 0],
-  [6, 3, 48, 0],
-  [4, 5, 86, 0],
-  [2, 15, 38, 0],
-  [5, -8, 56, 0],
-].map(([a, b, v]) => {
-  // Change the vertex angle by the smallest amount that gives a whole x.
-  let vertex = v;
-  while (((180 - vertex) / 2 - b) % a !== 0) vertex += 2;
-  return { a, b, vertex, x: ((180 - vertex) / 2 - b) / a };
-});
-/** The vertex angle is ax + b and each base angle is cx + d. */
-const byVertex = [
-  [2, 4, 3, 8],
-  [4, 0, 3, 5],
-  [3, 10, 2, 1],
-  [5, -10, 2, 5],
-  [1, 12, 4, -6],
-  [6, 2, 2, -1],
-  [2, -8, 5, 4],
-  [4, 11, 3, -8],
-  [3, -9, 4, 6],
-  [5, 7, 3, -2],
-].map(([a, b, c, d]) => {
-  const total = a + 2 * c;
-  let start = b;
-  while ((180 - start - 2 * d) % total !== 0) start++;
-  return { a, b: start, c, d, x: (180 - start - 2 * d) / total };
-});
-const equiangular = [
-  [4, -8],
-  [5, 10],
-  [3, 6],
-  [6, -12],
-  [2, 14],
-  [7, 4],
-  [4, 12],
-  [5, -15],
-  [3, -9],
-  [8, 4],
-].map(([a, b]) => ({ a, b, x: (60 - b) / a }));
 
 const isosceles = rotate(
   (i) => {
@@ -837,42 +765,18 @@ const isosceles = rotate(
     );
   },
   (i) => {
-    const { a, b, vertex, x } = at(byBase, i);
-    const [A, B, C] = at(TRIANGLES, i + 1);
-    return q(
-      `△${A}${B}${C} is isosceles, with ${B}${A} = ${B}${C}. The vertex angle ∠${B} measures ${vertex}°. ∠${A} measures ${angleOf(a, b)}. Find x and the measure of ∠${C}.`,
-      [
-        ["x", x],
-        [`Measure of ∠${C} (degrees)`, (180 - vertex) / 2],
-      ],
-      "Find the two angles opposite the equal sides. The three angles have a sum of 180°.",
-    );
-  },
-  (i) => {
     const { a, b, c, d, x, value } = lengths(i);
     const [A, B, C] = at(TRIANGLES, i + 2);
     const unit = at(UNITS, i);
+    const base = 38 + ((i * 7) % 41);
     return q(
-      `In △${A}${B}${C}, ∠${A} ≅ ∠${C}. The sides are ${A}${B} = ${linear(a, b)} ${unit}, ${B}${C} = ${linear(c, d)} ${unit} and ${A}${C} = ${linear(1, 2 + (i % 4))} ${unit}. Find x and the lengths of the sides.`,
+      `In △${A}${B}${C}, ∠${A} ≅ ∠${C}. The sides are ${A}${B} = ${linear(a, b)} ${unit} and ${B}${C} = ${linear(c, d)} ${unit}. ∠${A} measures ${base}°. Find x, the length of ${B}${C} and the measure of ∠${B}.`,
       [
         ["x", x],
         [`Length of ${B}${C} (${unit})`, value],
-        [`Length of ${A}${C} (${unit})`, x + 2 + (i % 4)],
+        [`Measure of ∠${B} (degrees)`, 180 - 2 * base],
       ],
-      "Two angles are equal. Find the sides that are opposite these angles. Write an equation for these two sides.",
-    );
-  },
-  (i) => {
-    const { a, b, x } = at(equiangular, i);
-    const [A, B, C] = at(TRIANGLES, i + 3);
-    const [m, n] = [2 + (i % 3), 3 + i];
-    return q(
-      `△${A}${B}${C} is equilateral. ∠${A} measures ${angleOf(a, b)}. Side ${A}${B} is ${linear(m, n)} cm long. Find x and the length of side ${B}${C}.`,
-      [
-        ["x", x],
-        [`Length of ${B}${C} (cm)`, m * x + n],
-      ],
-      "The three angles of an equilateral triangle are equal, and their sum is 180°.",
+      "Two angles are equal. Find the sides that are opposite these angles. Write an equation for these two sides. For the last angle, use the sum of the three angles.",
     );
   },
   (i) => {
@@ -888,19 +792,6 @@ const isosceles = rotate(
       "A triangle with three equal angles also has a special property of its sides. Use it to write an equation.",
     );
   },
-  (i) => {
-    const { a, b, c, d, x } = at(byVertex, i);
-    const [A, B, C] = at(TRIANGLES, i + 4);
-    return q(
-      `In △${A}${B}${C}, ${A}${B} = ${A}${C}. The vertex angle ∠${A} measures ${angleOf(a, b)}. The base angle ∠${B} measures ${angleOf(c, d)}. Find x and the angles.`,
-      [
-        ["x", x],
-        [`Measure of ∠${A} (degrees)`, a * x + b],
-        [`Measure of ∠${C} (degrees)`, c * x + d],
-      ],
-      "Name the angle that is equal to the given base angle. Then use the sum of the three angles.",
-    );
-  },
 );
 
 // ---------- 511: proofs with the Isosceles Triangle Theorem ----------
@@ -912,8 +803,16 @@ const SAS = "SAS Congruence Postulate";
 const AAS = "AAS Congruence Theorem";
 const TRANSITIVE = "Transitive Property";
 const ADDITION = "Segment Addition Postulate";
-const ANGLE_ADDITION = "Angle Addition Postulate";
-const ISOSCELES_REASONS = [ITT, CONVERSE, CPCTC, SAS, AAS, TRANSITIVE, ADDITION, ANGLE_ADDITION];
+const ISOSCELES_REASONS = [
+  ITT,
+  CONVERSE,
+  CPCTC,
+  SAS,
+  AAS,
+  TRANSITIVE,
+  ADDITION,
+  "Definition of midpoint",
+];
 
 type IsoscelesProof = {
   given: string;
@@ -929,29 +828,20 @@ type IsoscelesProof = {
 };
 const isoscelesProofs: ((l: string[], i: number) => IsoscelesProof)[] = [
   ([a, b, c, d, e], i) => {
-    const [vertex, part] = [64 + 8 * i, 13 + 2 * i];
+    const vertex = 34 + 8 * i;
     return {
-      given: `In △${a}${b}${c}, ${a}${b} ≅ ${a}${c}. Points ${d} and ${e} are on ${b}${c}, in the order ${b}, ${d}, ${e}, ${c}. ${b}${d} ≅ ${c}${e}.`,
-      prove: `△${a}${b}${d} ≅ △${a}${c}${e}`,
+      given: `In △${a}${b}${c}, ${a}${b} ≅ ${a}${c}. Point ${d} is on ${a}${b} and point ${e} is on ${a}${c}. ∠${a}${d}${e} ≅ ∠${b} and ∠${a}${e}${d} ≅ ∠${c}.`,
+      prove: `${a}${d} ≅ ${a}${e}`,
       lines: [
-        [`${a}${b} ≅ ${a}${c}`, "Given"],
-        [`∠${b} ≅ ∠${c}`, ITT],
-        [`${b}${d} ≅ ${c}${e}`, "Given"],
-        [`△${a}${b}${d} ≅ △${a}${c}${e}`, SAS],
+        [`∠${b} ≅ ∠${c}`, `${ITT}, because ${a}${b} ≅ ${a}${c}`],
+        [`∠${a}${d}${e} ≅ ∠${b} and ∠${a}${e}${d} ≅ ∠${c}`, "Given"],
+        [`∠${a}${d}${e} ≅ ∠${a}${e}${d}`, TRANSITIVE],
+        [`${a}${d} ≅ ${a}${e}`, CONVERSE],
       ],
-      key: 1,
-      other: 3,
-      statement: [
-        1,
-        `∠${b}${a}${d} ≅ ∠${d}${a}${e}`,
-        `∠${a}${d}${b} ≅ ∠${a}${b}${d}`,
-        `${a}${d} ≅ ${d}${e}`,
-      ],
-      measure: [
-        `∠${b}${a}${c} = ${vertex}° and ∠${b}${a}${d} = ${part}°.`,
-        `Measure of ∠${a}${e}${c} (degrees)`,
-        180 - (180 - vertex) / 2 - part,
-      ],
+      key: 3,
+      other: 2,
+      statement: [2, `∠${a}${d}${e} ≅ ∠${a}`, `∠${d}${e}${c} ≅ ∠${c}`, `∠${a} ≅ ∠${a}${e}${d}`],
+      measure: [`∠${a} = ${vertex}°.`, `Measure of ∠${a}${e}${d} (degrees)`, (180 - vertex) / 2],
     };
   },
   ([c, d, e, g, f], i) => {
@@ -975,76 +865,8 @@ const isoscelesProofs: ((l: string[], i: number) => IsoscelesProof)[] = [
       ],
     };
   },
-  ([c, d, g, e, f], i) => {
-    const [obtuse, part] = [104 + 3 * i, 17 + 2 * i];
-    return {
-      given: `In △${c}${d}${g}, ${c}${d} ≅ ${c}${g}. Points ${e} and ${f} are on ${d}${g}, in the order ${d}, ${e}, ${f}, ${g}. ${d}${e} ≅ ${g}${f}.`,
-      prove: `${c}${e} ≅ ${c}${f}`,
-      lines: [
-        [`${c}${d} ≅ ${c}${g} and ${d}${e} ≅ ${g}${f}`, "Given"],
-        [`∠${d} ≅ ∠${g}`, ITT],
-        [`△${c}${d}${e} ≅ △${c}${g}${f}`, SAS],
-        [`${c}${e} ≅ ${c}${f}`, CPCTC],
-      ],
-      key: 1,
-      other: i % 2 ? 2 : 3,
-      statement: [
-        2,
-        `△${c}${d}${e} ≅ △${c}${f}${g}`,
-        `△${c}${d}${f} ≅ △${c}${f}${e}`,
-        `△${c}${e}${f} ≅ △${c}${d}${g}`,
-      ],
-      measure: [
-        `∠${c}${e}${d} = ${obtuse}° and ∠${d}${c}${e} = ${part}°.`,
-        `Measure of ∠${g} (degrees)`,
-        180 - obtuse - part,
-      ],
-    };
-  },
-  ([a, b, c, d, e], i) => {
-    const vertex = 34 + 8 * i;
-    return {
-      given: `In △${a}${b}${c}, ${a}${b} ≅ ${a}${c}. Point ${d} is on ${a}${b} and point ${e} is on ${a}${c}. ${d}${e} ∥ ${b}${c}.`,
-      prove: `${a}${d} ≅ ${a}${e}`,
-      lines: [
-        [`∠${b} ≅ ∠${c}`, `${ITT}, because ${a}${b} ≅ ${a}${c}`],
-        [
-          `∠${a}${d}${e} ≅ ∠${b} and ∠${a}${e}${d} ≅ ∠${c}`,
-          "Corresponding angles, because the lines are parallel",
-        ],
-        [`∠${a}${d}${e} ≅ ∠${a}${e}${d}`, TRANSITIVE],
-        [`${a}${d} ≅ ${a}${e}`, CONVERSE],
-      ],
-      key: 3,
-      other: 2,
-      statement: [2, `∠${a}${d}${e} ≅ ∠${a}`, `∠${d}${e}${c} ≅ ∠${c}`, `∠${a} ≅ ∠${a}${e}${d}`],
-      measure: [`∠${a} = ${vertex}°.`, `Measure of ∠${a}${e}${d} (degrees)`, (180 - vertex) / 2],
-    };
-  },
-  ([a, b, c, d], i) => {
-    const base = 37 + 7 * i;
-    return {
-      given: `In △${a}${b}${c}, ${a}${b} ≅ ${a}${c}. Point ${d} is on ${b}${c}, and ${a}${d} ⊥ ${b}${c}.`,
-      prove: `${a}${d} bisects ∠${b}${a}${c}`,
-      lines: [
-        [`∠${b} ≅ ∠${c}`, `${ITT}`],
-        [`∠${a}${d}${b} ≅ ∠${a}${d}${c}`, "Perpendicular lines form congruent right angles"],
-        [`△${a}${b}${d} ≅ △${a}${c}${d}`, `${AAS}`],
-        [`∠${b}${a}${d} ≅ ∠${c}${a}${d}`, CPCTC],
-      ],
-      key: 0,
-      other: i % 2 ? 3 : 2,
-      statement: [
-        0,
-        `∠${b} ≅ ∠${b}${a}${d}`,
-        `∠${a}${d}${b} ≅ ∠${a}${b}${d}`,
-        `∠${c} ≅ ∠${c}${a}${d}`,
-      ],
-      measure: [`∠${b} = ${base}°.`, `Measure of ∠${c}${a}${d} (degrees)`, 90 - base],
-    };
-  },
   ([o, b, c, a], i) => {
-    const vertex = 36 + 12 * i;
+    const half = 18 + 4 * i;
     return {
       given: `In △${a}${b}${c}, ∠${a}${b}${c} ≅ ∠${a}${c}${b}. Point ${o} is inside the triangle. ${b}${o} bisects ∠${a}${b}${c}, and ${c}${o} bisects ∠${a}${c}${b}.`,
       prove: `${o}${b} ≅ ${o}${c}`,
@@ -1061,34 +883,7 @@ const isoscelesProofs: ((l: string[], i: number) => IsoscelesProof)[] = [
         `∠${a}${b}${o} ≅ ∠${a}${b}${c}`,
         `∠${b}${o}${c} ≅ ∠${b}${a}${c}`,
       ],
-      measure: [
-        `∠${b}${a}${c} = ${vertex}°.`,
-        `Measure of ∠${b}${o}${c} (degrees)`,
-        90 + vertex / 2,
-      ],
-    };
-  },
-  ([a, b, c, m, e], i) => {
-    const base = 41 + 6 * i;
-    return {
-      given: `In △${a}${b}${c}, ${a}${b} ≅ ${a}${c}, and ${m} is the midpoint of ${b}${c}. Segment ${m}${e} meets ${a}${b} at ${e}, and segment ${m}F meets ${a}${c} at F. ${m}${e} ⊥ ${a}${b} and ${m}F ⊥ ${a}${c}.`,
-      prove: `${m}${e} ≅ ${m}F`,
-      lines: [
-        [`${b}${m} ≅ ${c}${m}`, "Definition of midpoint"],
-        [`∠${b} ≅ ∠${c}`, ITT],
-        [`∠${m}${e}${b} ≅ ∠${m}F${c}`, "Perpendicular lines form congruent right angles"],
-        [`△${b}${m}${e} ≅ △${c}${m}F`, AAS],
-        [`${m}${e} ≅ ${m}F`, CPCTC],
-      ],
-      key: 1,
-      other: i % 2 ? 4 : 3,
-      statement: [
-        3,
-        `△${b}${m}${e} ≅ △F${m}${c}`,
-        `△${b}${m}${e} ≅ △${m}${c}F`,
-        `△${a}${m}${e} ≅ △${c}${m}F`,
-      ],
-      measure: [`∠${b} = ${base}°.`, `Measure of ∠F${m}${c} (degrees)`, 90 - base],
+      measure: [`∠${o}${b}${c} = ${half}°.`, `Measure of ∠${b}${o}${c} (degrees)`, 180 - 2 * half],
     };
   },
   ([a, b, c], i) => {
@@ -1113,90 +908,13 @@ const isoscelesProofs: ((l: string[], i: number) => IsoscelesProof)[] = [
     };
   },
   ([a, b, c, d, e], i) => {
-    const vertex = 28 + 14 * i;
+    const half = 24 + 5 * i;
     return {
-      given: `In △${a}${b}${c}, ${a}${b} ≅ ${a}${c}. Points ${d}, ${b}, ${c} and ${e} are on one line, in this order. ${d}${b} ≅ ${e}${c}.`,
-      prove: `${a}${d} ≅ ${a}${e}`,
-      lines: [
-        [`∠${a}${b}${c} ≅ ∠${a}${c}${b}`, ITT],
-        [`∠${a}${b}${d} ≅ ∠${a}${c}${e}`, "Supplements of congruent angles are congruent"],
-        [`△${a}${b}${d} ≅ △${a}${c}${e}`, SAS],
-        [`${a}${d} ≅ ${a}${e}`, CPCTC],
-      ],
-      key: 0,
-      other: i % 2 ? 2 : 3,
-      statement: [
-        1,
-        `∠${a}${b}${d} ≅ ∠${a}${b}${c}`,
-        `∠${d}${a}${b} ≅ ∠${b}${a}${c}`,
-        `∠${a}${d}${b} ≅ ∠${a}${c}${b}`,
-      ],
-      measure: [
-        `∠${b}${a}${c} = ${vertex}°.`,
-        `Measure of ∠${a}${c}${e} (degrees)`,
-        90 + vertex / 2,
-      ],
-    };
-  },
-  ([a, b, c, d, e], i) => {
-    const exterior = 82 + 14 * i;
-    return {
-      given: `In △${a}${b}${c}, side ${b}${a} continues past ${a} to point ${d}. Ray ${a}${e} bisects ∠${d}${a}${c}, and ${a}${e} ∥ ${b}${c}.`,
-      prove: `${a}${b} ≅ ${a}${c}`,
-      lines: [
-        [`∠${d}${a}${e} ≅ ∠${b}`, "Corresponding angles, because the lines are parallel"],
-        [`∠${e}${a}${c} ≅ ∠${c}`, "Alternate interior angles, because the lines are parallel"],
-        [`∠${d}${a}${e} ≅ ∠${e}${a}${c}`, "Definition of angle bisector"],
-        [`∠${b} ≅ ∠${c}`, TRANSITIVE],
-        [`${a}${b} ≅ ${a}${c}`, CONVERSE],
-      ],
-      key: 4,
-      other: 3,
-      statement: [
-        3,
-        `∠${b} ≅ ∠${b}${a}${c}`,
-        `∠${c} ≅ ∠${d}${a}${c}`,
-        `∠${b}${a}${c} ≅ ∠${d}${a}${c}`,
-      ],
-      measure: [`∠${d}${a}${c} = ${exterior}°.`, `Measure of ∠${c} (degrees)`, exterior / 2],
-    };
-  },
-  ([a, b, c, d], i) => {
-    const [vertex, part] = [46 + 10 * i, 21 + 4 * i];
-    return {
-      given: `△${a}${b}${c} and △${d}${b}${c} are on opposite sides of ${b}${c}. ${a}${b} ≅ ${a}${c} and ${d}${b} ≅ ${d}${c}.`,
-      prove: `∠${a}${b}${d} ≅ ∠${a}${c}${d}`,
-      lines: [
-        [`${a}${b} ≅ ${a}${c} and ${d}${b} ≅ ${d}${c}`, "Given"],
-        [`∠${a}${b}${c} ≅ ∠${a}${c}${b} and ∠${d}${b}${c} ≅ ∠${d}${c}${b}`, ITT],
-        [`∠${a}${b}${d} ≅ ∠${a}${c}${d}`, ANGLE_ADDITION],
-      ],
-      key: 1,
-      other: 2,
-      statement: [
-        1,
-        `∠${a}${b}${c} ≅ ∠${d}${b}${c} and ∠${a}${c}${b} ≅ ∠${d}${c}${b}`,
-        `∠${b}${a}${c} ≅ ∠${a}${b}${c} and ∠${b}${d}${c} ≅ ∠${d}${b}${c}`,
-        `∠${a}${b}${c} ≅ ∠${d}${c}${b} and ∠${a}${c}${b} ≅ ∠${b}${d}${c}`,
-      ],
-      measure: [
-        `∠${b}${a}${c} = ${vertex}° and ∠${d}${b}${c} = ${part}°.`,
-        `Measure of ∠${a}${c}${d} (degrees)`,
-        (180 - vertex) / 2 + part,
-      ],
-    };
-  },
-  ([a, b, c, d, e], i) => {
-    const whole = 48 + 12 * i;
-    return {
-      given: `In △${a}${b}${c}, ${b}${d} bisects ∠${a}${b}${c}, and ${d} is on ${a}${c}. Point ${e} is on ${a}${b}, and ${e}${d} ∥ ${b}${c}.`,
+      given: `In △${a}${b}${c}, ${b}${d} bisects ∠${a}${b}${c}, and ${d} is on ${a}${c}. Point ${e} is on ${a}${b}, and ∠${e}${d}${b} ≅ ∠${d}${b}${c}.`,
       prove: `${e}${b} ≅ ${e}${d}`,
       lines: [
         [`∠${e}${b}${d} ≅ ∠${d}${b}${c}`, "Definition of angle bisector"],
-        [
-          `∠${e}${d}${b} ≅ ∠${d}${b}${c}`,
-          "Alternate interior angles, because the lines are parallel",
-        ],
+        [`∠${e}${d}${b} ≅ ∠${d}${b}${c}`, "Given"],
         [`∠${e}${b}${d} ≅ ∠${e}${d}${b}`, TRANSITIVE],
         [`${e}${b} ≅ ${e}${d}`, CONVERSE],
       ],
@@ -1208,7 +926,33 @@ const isoscelesProofs: ((l: string[], i: number) => IsoscelesProof)[] = [
         `∠${e}${d}${b} ≅ ∠${a}${d}${e}`,
         `∠${d}${b}${c} ≅ ∠${b}${c}${d}`,
       ],
-      measure: [`∠${a}${b}${c} = ${whole}°.`, `Measure of ∠${b}${e}${d} (degrees)`, 180 - whole],
+      measure: [`∠${e}${b}${d} = ${half}°.`, `Measure of ∠${b}${e}${d} (degrees)`, 180 - 2 * half],
+    };
+  },
+  ([a, b, c, d], i) => {
+    const angle = 34 + 4 * i;
+    return {
+      given: `△${a}${b}${c} and △${d}${b}${c} are on opposite sides of ${b}${c}. ∠${a}${b}${c} ≅ ∠${a}${c}${b}, ∠${d}${b}${c} ≅ ∠${d}${c}${b} and ${a}${b} ≅ ${d}${b}.`,
+      prove: `${a}${c} ≅ ${d}${c}`,
+      lines: [
+        [`∠${a}${b}${c} ≅ ∠${a}${c}${b} and ∠${d}${b}${c} ≅ ∠${d}${c}${b}`, "Given"],
+        [`${a}${b} ≅ ${a}${c} and ${d}${b} ≅ ${d}${c}`, CONVERSE],
+        [`${a}${b} ≅ ${d}${b}`, "Given"],
+        [`${a}${c} ≅ ${d}${c}`, TRANSITIVE],
+      ],
+      key: 1,
+      other: 3,
+      statement: [
+        1,
+        `${a}${b} ≅ ${b}${c} and ${d}${b} ≅ ${b}${c}`,
+        `${a}${c} ≅ ${b}${c} and ${d}${c} ≅ ${b}${c}`,
+        `${a}${b} ≅ ${a}${d} and ${d}${c} ≅ ${a}${d}`,
+      ],
+      measure: [
+        `∠${a}${b}${c} = ${angle}°.`,
+        `Measure of ∠${b}${a}${c} (degrees)`,
+        180 - 2 * angle,
+      ],
     };
   },
 ];
@@ -1286,14 +1030,15 @@ const positions = rotate(
   },
   (i) => {
     const [p, n] = [at([2, 3, 5, 4, 6], i), at([3, 2, 4, 5], i)];
+    const down = i % 2 ? -1 : 1;
     return q(
-      `Right triangle ABC has its right angle at B. A is at (0, 0), and leg AB is on the positive x-axis. AB is ${term(p, "a")} units long. Leg BC goes ${i % 2 ? "down" : "up"} and is ${n} times as long as AB. The letter a is a positive number. Find the coordinates of B and C.`,
+      `Right triangle ABC has its right angle at B. A is at (0, 0), and leg AB is on the positive x-axis. AB is ${term(p, "a")} units long. Leg BC goes ${i % 2 ? "down" : "up"} and is ${n} times as long as AB. M is the midpoint of the hypotenuse. The letter a is a positive number. Find the y-coordinate of C and the coordinates of M.`,
       [
-        ["x-coordinate of B: the number in front of a", p],
-        ["x-coordinate of C: the number in front of a", p],
-        ["y-coordinate of C: the number in front of a", (i % 2 ? -1 : 1) * p * n],
+        ["y-coordinate of C: the number in front of a", down * p * n],
+        ["x-coordinate of M: the number in front of a (a fraction is allowed)", p / 2],
+        ["y-coordinate of M: the number in front of a (a fraction is allowed)", (down * p * n) / 2],
       ],
-      "Put B on the x-axis first. A right angle at B makes leg BC vertical.",
+      "Put B on the x-axis first. A right angle at B makes leg BC vertical. The hypotenuse goes from A to C.",
     );
   },
   (i) => {
@@ -1313,20 +1058,22 @@ const positions = rotate(
         ["x-coordinate of S: the number in front of a", sx * k],
         ["y-coordinate of T: the number in front of a", sy * k],
         ["x-coordinate of M: the number in front of a (a fraction is allowed)", (sx * k) / 2],
+        ["y-coordinate of M: the number in front of a (a fraction is allowed)", (sy * k) / 2],
       ],
       "Draw the quadrant first. Decide the sign of the x-coordinates and of the y-coordinates there.",
     );
   },
   (i) => {
-    const [p, h] = [at([10, 6, 14, 8, 18, 12, 22, 16, 4, 20], i), at([4, 3, 9, 5, 7, 2, 6], i)];
+    const [s, h] = [2 + (i % 5), at([4, 3, 9, 5, 7, 2, 6], i)];
+    const t = s + at([4, 2, 8, 6, 10, 12, 14], i);
     return q(
-      `An isosceles triangle has a base of ${term(p, "a")} units on the x-axis. The midpoint of the base is the origin. P is the left end of the base and Q is the right end. The third vertex R is ${term(h, "b")} units ${i % 2 ? "above" : "below"} the base. ${COEFFICIENT} Find the coordinates.`,
+      `An isosceles triangle has its base on the x-axis from P(${term(-s, "a")}, 0) to Q(${term(t, "a")}, 0). The third vertex R is ${term(h, "b")} units ${i % 2 ? "above" : "below"} the base. ${COEFFICIENT} Find the coordinates of R and the length of PQ.`,
       [
-        ["x-coordinate of P: the number in front of a", -p / 2],
-        ["x-coordinate of Q: the number in front of a", p / 2],
+        ["x-coordinate of R: the number in front of a", (t - s) / 2],
         ["y-coordinate of R: the number in front of b", i % 2 ? h : -h],
+        ["Length of PQ: the number in front of a", s + t],
       ],
-      "The origin divides the base into two equal parts. R is on the vertical line through the midpoint of the base.",
+      "R is on the vertical line through the midpoint of the base. P has a negative x-coordinate.",
     );
   },
   (i) => {
@@ -1363,34 +1110,12 @@ const COPRIME = [
   [7, 4],
   [5, 6],
 ];
-const TYPES = [
-  "Isosceles and right",
-  "Scalene and right",
-  "Isosceles and not right",
-  "Scalene and not right",
-];
-const typeOf = (sq: number[]) => {
-  const [s, m, l] = [...sq].sort((x, y) => x - y);
-  return TYPES[(s === m || m === l ? 0 : 1) + (s + m === l ? 0 : 2)];
-};
-/** Two vectors from vertex A, and the position of A. */
-const mapTriangles = [
-  [4, 2, -2, 4, 1, 1],
-  [3, 1, -2, 6, 2, -1],
-  [1, 5, 5, 1, -1, 0],
-  [6, 2, 1, 5, 0, 1],
-  [6, 3, 1, -2, -2, 1],
-  [3, -1, 1, 3, 0, 2],
-  [7, 2, -2, 7, -1, -3],
-  [4, 7, 1, -8, 3, 2],
-  [2, 3, 7, -1, -3, 1],
-  [8, 0, 4, 9, -4, -2],
-];
-const sq = (x: number, y: number) => x * x + y * y;
+/** The pairs of COPRIME, and then the same pairs times 2. */
+const vertexSteps = (i: number) => at(COPRIME, i).map((n) => n * (1 + (Math.floor(i / 10) % 2)));
 
 const coordinateProofs = rotate(
   (i) => {
-    const [p, r] = at(COPRIME, i);
+    const [p, r] = vertexSteps(i);
     const midpoint = i % 2 === 0;
     return q(
       `Write a coordinate proof. Right △ABC has its right angle at A(0, 0). B is (0, ${term(2 * p, "b")}) and C is (${term(2 * r, "c")}, 0). P is the midpoint of BC. Prove: AP = (1/2)BC. Line 1: Find the coordinates of P. Reason: ${midpoint ? "[reason]" : "Midpoint Formula"}. Line 2: Find AP² and BC² in the form □b² + □c². Reason: ${midpoint ? "Distance Formula" : "[reason]"}. Line 3: Compare AP² and BC².`,
@@ -1405,7 +1130,7 @@ const coordinateProofs = rotate(
     );
   },
   (i) => {
-    const [p, h] = at(COPRIME, i + 3);
+    const [p, h] = vertexSteps(i + 3);
     const upright = i % 2 === 0;
     const [R, T, S] = upright
       ? ["(0, 0)", `(${term(2 * p, "a")}, 0)`, `(${term(p, "a")}, ${term(h, "b")})`]
@@ -1433,36 +1158,12 @@ const coordinateProofs = rotate(
     );
   },
   (i) => {
-    const p = 2 + i;
-    const [sx, sy] = at(
-      [
-        [1, 1],
-        [-1, 1],
-        [-1, -1],
-        [1, -1],
-      ],
-      i,
-    );
-    const slope = i % 3 !== 0;
-    return q(
-      `Write a coordinate proof. Isosceles right △ABC has its right angle at B(0, 0). The other vertices are A(0, ${term(2 * p * sy, "a")}) and C(${term(2 * p * sx, "a")}, 0). M is the midpoint of AC. Prove: BM ⊥ AC. Line 1: Find M. Reason: ${slope ? "Midpoint Formula" : "[reason]"}. Line 2: Find the slopes of BM and AC. Reason: ${slope ? "[reason]" : "Slope formula"}. Line 3: The product of the slopes proves that the segments are perpendicular.`,
-      [
-        ["x-coordinate of M: the number in front of a", p * sx],
-        ["y-coordinate of M: the number in front of a", p * sy],
-        ["Slope of BM", sx * sy],
-        ["Slope of AC", -sx * sy],
-        formula(REASON, slope ? 2 : 0),
-      ],
-      "Find the mean of the coordinates of A and C. Then divide the change in y by the change in x. The letter a divides out.",
-    );
-  },
-  (i) => {
     const [p, r] = at(COPRIME, i + 5);
     const h = 1 + (i % 4);
-    const reason = i % 3;
+    const reason = i % 2;
     const shown = (k: number) => (k === reason ? "[reason]" : FORMULAS[k]);
     return q(
-      `Write a coordinate proof. △ABC has vertices A(0, 0), B(${term(2 * p, "a")}, 0) and C(${term(2 * r, "a")}, ${term(2 * h, "b")}). The letters a and b are positive numbers. S is the midpoint of AC, and T is the midpoint of BC. Prove: ST = (1/2)AB and ST ∥ AB. Line 1: Find S and T. Reason: ${shown(0)}. Line 2: Find ST. Reason: ${shown(1)}. Line 3: Show that ST and AB have the same steepness. Reason: ${shown(2)}.`,
+      `Write a coordinate proof. △ABC has vertices A(0, 0), B(${term(2 * p, "a")}, 0) and C(${term(2 * r, "a")}, ${term(2 * h, "b")}). The letters a and b are positive numbers. S is the midpoint of AC, and T is the midpoint of BC. Prove: ST = (1/2)AB and ST ∥ AB. Line 1: Find S and T. Reason: ${shown(0)}. Line 2: Find ST. Reason: ${shown(1)}. Line 3: ST ∥ AB. Reason: S and T have the same y-coordinate, and AB is on the x-axis.`,
       [
         ["x-coordinate of S: the number in front of a", r],
         ["x-coordinate of T: the number in front of a", p + r],
@@ -1471,50 +1172,6 @@ const coordinateProofs = rotate(
         formula(REASON, reason),
       ],
       "Find the mean of the coordinates of the ends of each side. S and T have the same y-coordinate.",
-    );
-  },
-  (i) => {
-    const [p, r] = at(COPRIME, i + 7);
-    const names = at(
-      [
-        ["P", "Q", "R"],
-        ["R", "P", "Q"],
-        ["Q", "R", "P"],
-      ],
-      i,
-    );
-    const [mid, bottom, side] = names;
-    return q(
-      `Write a coordinate proof. Right △ABC has vertices A(0, 0), B(0, ${term(2 * p, "b")}) and C(${term(2 * r, "c")}, 0). ${side} is the midpoint of AB. ${bottom} is the midpoint of AC. ${mid} is the midpoint of BC. Prove that △PQR is a right triangle. Line 1: Find the three midpoints. Line 2: Find a horizontal side and a vertical side of △PQR. Line 3: These two sides make the right angle.`,
-      [
-        [`x-coordinate of ${mid}: the number in front of c`, r],
-        [`y-coordinate of ${mid}: the number in front of b`, p],
-        [`y-coordinate of ${side}: the number in front of b`, p],
-        choice("Vertex of the right angle in △PQR", mid, bottom, side),
-      ],
-      "Find each midpoint with the mean of the coordinates. Two points with the same y-coordinate make a horizontal side.",
-    );
-  },
-  (i) => {
-    const [ux, uy, vx, vy, x, y] = at(mapTriangles, i);
-    const sides = [sq(ux, uy), sq(vx - ux, vy - uy), sq(vx, vy)];
-    const place = at(
-      [
-        ["a school", "a library", "a park"],
-        ["a pier", "a buoy", "a lighthouse"],
-        ["a gate", "a well", "a barn"],
-      ],
-      i,
-    );
-    return q(
-      `On a map, ${place[0]} is at A${point(x, y)}, ${place[1]} is at B${point(x + ux, y + uy)} and ${place[2]} is at C${point(x + vx, y + vy)}. Use coordinates to prove the type of △ABC. Find the square of each side length. Then compare the sides, and test for a right angle.`,
-      [
-        ["AB²", sides[0]],
-        ["BC²", sides[1]],
-        ["AC²", sides[2]],
-        choice("Type of △ABC", typeOf(sides), ...TYPES.filter((t) => t !== typeOf(sides))),
-      ],
-      "Use the change in x and the change in y for each side. For the right angle, compare the slopes of the two shorter sides.",
     );
   },
 );
@@ -1607,31 +1264,6 @@ const circumcenterUse = rotate(
         ["Total cost of the three pipes (dollars)", 3 * r * cost],
       ],
       "Find the point where the perpendicular bisectors of two sides meet. Then find its distance from one tank.",
-    );
-  },
-  (i) => {
-    const [m, n] = at(HALF_LEGS, i + 4);
-    const [x, y] = at(OFFSETS, i + 2);
-    const along = i % 2 === 0;
-    const [A, B, S] = along
-      ? [
-          [x, y],
-          [x + 2 * m, y],
-          [x + m, y + n],
-        ]
-      : [
-          [x, y],
-          [x, y + 2 * m],
-          [x + n, y + m],
-        ];
-    return q(
-      `Two towns are at A${spot(A)} and B${spot(B)}. The coordinates are in kilometers. A straight road is on the line ${along ? `y = ${num(y + n)}` : `x = ${num(x + n)}`}. A new hospital must be on this road, at the same distance from the two towns. Find its location. Then find its distance from town A, to the nearest hundredth.`,
-      [
-        ["x-coordinate of the hospital", S[0]],
-        ["y-coordinate of the hospital", S[1]],
-        ["Distance from town A (km, nearest hundredth)", round(Math.hypot(m, n))],
-      ],
-      "All points at equal distances from A and B are on one line. Find where this line meets the road.",
     );
   },
   (i) => {
@@ -1754,15 +1386,14 @@ const bisectorMeasures = rotate(
   (i) => {
     const p = lengths(i + 90);
     const h = halfAngles(i + 90);
-    const known = p.value + 3 + (i % 7);
     return q(
-      `Line ℓ is the perpendicular bisector of PQ and meets PQ at M. Point T is on ℓ, and TP = ${known} m. PM = ${linear(p.a, p.b)} m and MQ = ${linear(p.c, p.d)} m. Ray QV bisects ∠PQR. ∠PQV = ${angleOf(h.a, h.b, "y")} and ∠VQR = ${angleOf(h.c, h.d, "y")}. Find the measures.`,
+      `Line ℓ is the perpendicular bisector of PQ and meets PQ at M. PM = ${linear(p.a, p.b)} m and MQ = ${linear(p.c, p.d)} m. Ray QV bisects ∠PQR. ∠PQV = ${angleOf(h.a, h.b, "y")} and ∠VQR = ${angleOf(h.c, h.d, "y")}. Find the measures.`,
       [
-        ["Length of TQ (m)", known],
+        ["x", p.x],
         ["Length of PQ (m)", 2 * p.value],
         ["Measure of ∠VQR (degrees)", h.value],
       ],
-      "A perpendicular bisector goes through the midpoint. Each point on it has equal distances to the ends. An angle bisector makes two equal angles.",
+      "A perpendicular bisector goes through the midpoint. An angle bisector makes two equal angles.",
     );
   },
   (i) => {
@@ -1950,19 +1581,6 @@ const wholeAngle = rotate(
     );
   },
   (i) => {
-    const { a, b, c, d, x, value } = halfAngles(i + 35);
-    const part = 5 + ((i * 5) % 12);
-    return q(
-      `Point T is inside ∠RSV, and ray ST bisects ∠RSV. ∠RST = ${angleOf(a, b)} and ∠TSV = ${angleOf(c, d)}. Ray SW divides ∠TSV into two parts, and ∠TSW = ${part}°. Find x, the measure of ∠RSV and the measure of ∠WSV.`,
-      [
-        ["x", x],
-        ["Measure of ∠RSV (degrees)", 2 * value],
-        ["Measure of ∠WSV (degrees)", value - part],
-      ],
-      "Use the bisector ST first. Then use the parts of ∠TSV.",
-    );
-  },
-  (i) => {
     const { a, b, c, d, x, value } = halfAngles(i + 80);
     const thing = at(
       ["A crease in paper", "A brace in a frame", "A laser line", "A path in a park"],
@@ -1982,54 +1600,28 @@ const wholeAngle = rotate(
 
 // ---------- 520 and 521: incenter ----------
 
-/** Two even angles of a triangle. */
-const ANGLE_PAIRS = [
-  [60, 50],
-  [44, 72],
-  [38, 86],
-  [70, 58],
-  [96, 34],
-  [52, 64],
-  [80, 46],
-  [28, 104],
-  [66, 78],
-  [110, 26],
-  [54, 48],
-  [36, 62],
-  [88, 40],
-  [74, 32],
-  [42, 100],
-  [56, 90],
-  [30, 68],
-  [82, 54],
-  [48, 76],
-  [64, 84],
-];
-const incenterUse = rotate(
+/** The half angle at A, and an even angle at B, so that each angle of the figure is a whole number. */
+const incenterParts = (i: number) => {
+  const half = halfAngles(i);
+  const B = 2 * (12 + ((i * 7) % Math.min(37, 72 - half.value)));
+  return { ...half, B, C: 180 - 2 * half.value - B };
+};
+const incenterAngles = rotate(
   (i) => {
-    const { a, b, c, d, x, value } = distances(i + 100);
-    const [place, edge, object] = at(
-      [
-        ["park", "path", "lamp"],
-        ["field", "fence", "water tap"],
-        ["courtyard", "wall", "fountain"],
-        ["garden", "hedge", "statue"],
-      ],
-      i,
-    );
+    const { a, b, c, d, x, value, B, C } = incenterParts(i + 240);
+    const [P, Q, R] = at(TRIANGLES, i).split("");
     return q(
-      `A ${place} is a triangle. A ${object} is at the incenter. Its shortest distances to the first ${edge} and the second ${edge} are (${linear(a, b)}) m and (${linear(c, d)}) m. A straight cable goes from the ${object} to each of the three sides, along the shortest line. Find x, the distance to the third ${edge} and the total length of the three cables.`,
+      `I is the incenter of triangle ${P}${Q}${R}. ∠${Q}${P}I = ${angleOf(a, b)}, ∠I${P}${R} = ${angleOf(c, d)} and ∠${P}${Q}${R} = ${B}°. Find x, ∠${P}${R}${Q} and ∠${P}I${Q}.`,
       [
         ["x", x],
-        [`Distance to the third ${edge} (m)`, value],
-        ["Total length of the three cables (m)", 3 * value],
+        [`Measure of ∠${P}${R}${Q} (degrees)`, C],
+        [`Measure of ∠${P}I${Q} (degrees)`, 180 - value - B / 2],
       ],
-      "The shortest line to a side is perpendicular to it. Use the property of the incenter.",
+      `The lines from I to the vertices bisect the angles of the triangle. Find x first. Then use the angle sum of △${P}${Q}${R} and of △${P}I${Q}.`,
     );
   },
   (i) => {
-    const [A, B] = at(ANGLE_PAIRS, i);
-    const C = 180 - A - B;
+    const { a, b, c, d, x, B, C } = incenterParts(i + 290);
     const [camera, view] = at(
       [
         ["A camera", "turns from corner B to corner C"],
@@ -2039,88 +1631,64 @@ const incenterUse = rotate(
       i,
     );
     return q(
-      `Three streets make triangle ABC. The angle at corner A is ${A}°, and the angle at corner B is ${B}°. ${camera} is at the incenter I. It ${view}. Find the angle at corner C, the angle ICB and the angle BIC.`,
+      `Three streets make triangle ABC. ${camera} is at the incenter I. It ${view}. The line AI makes the angles ${angleOf(a, b, "n")} and ${angleOf(c, d, "n")} with the streets at corner A. The angle at corner B is ${B}°. Find n, the angle ICB and the angle BIC.`,
       [
-        ["Angle at corner C (degrees)", C],
+        ["n", x],
         ["Angle ICB (degrees)", C / 2],
         ["Angle BIC (degrees)", 180 - (B + C) / 2],
       ],
-      "Lines from the incenter to the corners bisect the angles of the triangle. Then use triangle BIC.",
-    );
-  },
-  (i) => {
-    const [h, k] = at(
-      [
-        [0, 0],
-        [3, 2],
-        [-4, 1],
-        [5, -2],
-        [-1, -6],
-      ],
-      i,
-    );
-    const [sx, sy, words] = at(
-      [
-        [1, 1, "to the right of the vertical edge and above the horizontal edge"],
-        [-1, 1, "to the left of the vertical edge and above the horizontal edge"],
-        [-1, -1, "to the left of the vertical edge and below the horizontal edge"],
-        [1, -1, "to the right of the vertical edge and below the horizontal edge"],
-      ] as const,
-      i,
-    );
-    const r = 3 + ((i * 5) % 11);
-    return q(
-      `Three straight roads make a triangle. One road is on the line x = ${num(h)}, and one road is on the line y = ${num(k)}. The units are meters. Inside the triangle, a marker is at the same distance from the three roads. It is ${r} m from the third road, which is slanted. The marker is ${words}. Find its location.`,
-      [
-        ["x-coordinate of the marker", h + sx * r],
-        ["y-coordinate of the marker", k + sy * r],
-      ],
-      "The distances to the three roads are equal. Move this distance away from the vertical road, and then away from the horizontal road.",
+      "Lines from the incenter to the corners bisect the angles of the triangle. Find the angle at corner C first. Then use triangle BIC.",
     );
   },
 );
+const incenterUse = rotate((i) => {
+  const { a, b, c, d, x, value } = distances(i + 100);
+  const [place, edge, object] = at(
+    [
+      ["park", "path", "lamp"],
+      ["field", "fence", "water tap"],
+      ["courtyard", "wall", "fountain"],
+      ["garden", "hedge", "statue"],
+    ],
+    i,
+  );
+  return q(
+    `A ${place} is a triangle. A ${object} is at the incenter. Its shortest distances to the first ${edge} and the second ${edge} are (${linear(a, b)}) m and (${linear(c, d)}) m. A straight cable goes from the ${object} to each of the three sides, along the shortest line. Find x, the distance to the third ${edge} and the total length of the three cables.`,
+    [
+      ["x", x],
+      [`Distance to the third ${edge} (m)`, value],
+      ["Total length of the three cables (m)", 3 * value],
+    ],
+    "The shortest line to a side is perpendicular to it. Use the property of the incenter.",
+  );
+});
 
 const angleBisectorUse = rotate(
   (i) => {
     const { a, b, c, d, x, value } = halfAngles(i + 160);
-    const r = 4 + ((i * 7) % 13);
+    const r = distances(i + 170);
     return q(
-      `I is the incenter of triangle ABC. ∠BAI measures ${angleOf(a, b)} and ∠IAC measures ${angleOf(c, d)}. The perpendicular distance from I to AB is ${r} cm. Find x, ∠BAC and the perpendicular distance from I to AC.`,
+      `I is the incenter of triangle ABC. ∠BAI measures ${angleOf(a, b)} and ∠IAC measures ${angleOf(c, d)}. The perpendicular distances from I to AB and AC are ${linear(r.a, r.b, "y")} cm and ${linear(r.c, r.d, "y")} cm. Find x, ∠BAC, y and the perpendicular distance from I to AC.`,
       [
         ["x", x],
         ["Measure of ∠BAC (degrees)", 2 * value],
-        ["Perpendicular distance from I to AC (cm)", r],
+        ["y", r.x],
+        ["Perpendicular distance from I to AC (cm)", r.value],
       ],
       "AI bisects ∠BAC. A point on an angle bisector has equal perpendicular distances to the two sides.",
     );
   },
   (i) => {
-    const [A, B] = at(ANGLE_PAIRS, i + 7);
-    const r = 5 + (i % 8);
-    const C = 180 - A - B;
-    return q(
-      `I is the incenter of triangle PQR. ∠P = ${A}° and ∠Q = ${B}°. The perpendicular distance from I to PQ is ${r} cm. Find ∠IPQ, ∠PIQ, ∠IRP and the perpendicular distance from I to QR.`,
-      [
-        ["Measure of ∠IPQ (degrees)", A / 2],
-        ["Measure of ∠PIQ (degrees)", 180 - (A + B) / 2],
-        ["Measure of ∠IRP (degrees)", C / 2],
-        ["Perpendicular distance from I to QR (cm)", r],
-      ],
-      "The lines from I to the vertices bisect the angles of the triangle. Each triangle has an angle sum of 180°.",
-    );
-  },
-  (i) => {
     const { a, b, c, d, x, value } = distances(i + 140);
-    const half = 21 + 2 * i;
+    const h = halfAngles(i + 190);
     return q(
-      `Point D is on the bisector of ∠KLM. DE ⊥ LK at E, and DF ⊥ LM at F. DE = ${linear(a, b)} m and DF = ${linear(c, d)} m. ∠KLD = ${half}°. Find x, DF and ∠KLM. Then find ∠LDF.`,
+      `Point D is on the bisector of ∠KLM. DE ⊥ LK at E, and DF ⊥ LM at F. DE = ${linear(a, b)} m and DF = ${linear(c, d)} m. ∠KLD = ${angleOf(h.a, h.b, "y")} and ∠DLM = ${angleOf(h.c, h.d, "y")}. Find x, DF and ∠KLM.`,
       [
         ["x", x],
         ["Length of DF (m)", value],
-        ["Measure of ∠KLM (degrees)", 2 * half],
-        ["Measure of ∠LDF (degrees)", 90 - half],
+        ["Measure of ∠KLM (degrees)", 2 * h.value],
       ],
-      "The Angle Bisector Theorem compares DE and DF. Triangle LDF has a right angle at F.",
+      "The Angle Bisector Theorem compares DE and DF. The bisector also makes two equal angles.",
     );
   },
   (i) => {
@@ -2365,8 +1933,9 @@ const orthocenter = rotate(
     const H = [x + c, y + m * c];
     const place = c === 0 ? 2 : c > 0 && c < b && m * c < h ? 0 : 1;
     return q(
-      `Triangle ABC has vertices A${spot([x, y])}, B${spot([x + b, y])} and C${spot([x + c, y + h])}. The altitude from A is on the line y = ${linear(m, y - m * x)}. Find the altitude from C. Then find the orthocenter and decide its position.`,
+      `Triangle ABC has vertices A${spot([x, y])}, B${spot([x + b, y])} and C${spot([x + c, y + h])}. The altitude from A is on the line y = ${linear(m, y - m * x)}. Find the perpendicular bisector of AB and the altitude from C. Then find the orthocenter and decide its position.`,
       [
+        ["Perpendicular bisector of AB: x =", x + b / 2],
         ["Altitude from C: x =", H[0]],
         ["y-coordinate of the orthocenter", H[1]],
         choice(
@@ -2375,7 +1944,7 @@ const orthocenter = rotate(
           ...PLACES.filter((_, k) => k !== place),
         ),
       ],
-      "AB is horizontal, so the altitude from C is vertical. The orthocenter is on the two altitudes. Make a sketch to see its position.",
+      "AB is horizontal, so the perpendicular bisector and the altitude from C are vertical. The orthocenter is on the two altitudes. Make a sketch to see its position.",
     );
   },
   (i) => {
@@ -2410,7 +1979,11 @@ const orthocenter = rotate(
 
 const ID = "math.us-hs.skill.";
 export const b43: SkillQuestions[] = [
-  { id: `${ID}write-two-column-paragraph-and-flow-proofs-to-prove-triangle-2`, make: angleSide },
+  { id: `${ID}write-two-column-paragraph-and-flow-proofs-to-prove-triangle-2`, make: includedSide },
+  {
+    id: `${ID}prove-triangle-congruence-with-the-aas-theorem`,
+    make: otherSide,
+  },
   { id: `${ID}apply-the-leg-leg-ll-hypotenuse-angle-ha-leg-angle-la-and-hy`, make: rightTriangles },
   { id: `${ID}write-two-column-proofs-and-paragraph-proofs-for-right-trian`, make: rightProof },
   { id: `${ID}solve-for-unknown-variables-using-properties-of-isosceles-an`, make: isosceles },
@@ -2437,6 +2010,7 @@ export const b43: SkillQuestions[] = [
     id: `${ID}use-the-angle-bisector-theorem-to-find-angle-and-segment-mea`,
     make: angleBisectorUse,
   },
+  { id: `${ID}find-angles-at-the-incenter-of-a-triangle`, make: incenterAngles },
   { id: `${ID}find-coordinates-of-the-centroid`, make: centroid },
   { id: `${ID}find-lengths-of-medians-using-the-centroid-theorem`, make: medians },
   { id: `${ID}find-the-coordinates-of-the-orthocenter-and-compare-medians`, make: orthocenter },

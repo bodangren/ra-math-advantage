@@ -946,25 +946,6 @@ const dotPlotScale = rotate(
     );
   },
   (i) => {
-    const step = at([2, 5, 4, 10, 2.5, 0.5], i);
-    const first = step * (4 + (i % 5));
-    const spaces = 8 + (i % 3);
-    const s = source(6400 + i);
-    const positions = Array.from({ length: 9 }, () => s.int(1, 2 * spaces - 1) / 2);
-    const p = positions[4] % 1 ? positions[4] : positions[4] + 0.5;
-    const all = s.mix([...positions, p, ...Array<number>(i % 3).fill(p)]);
-    const v = first + p * step;
-    return q(
-      `A number line for a dot plot starts at ${show(first)} and ends at ${show(first + spaces * step)}. It has ${spaces} equal spaces. The data are ${list(all.map((x) => first + x * step))}. Find where the dots for the value ${show(v)} go.`,
-      [
-        ["Value of one space", step],
-        [`Number of spaces from the left end to ${show(v)} (for example 3.5)`, p],
-        [`Number of dots above ${show(v)}`, all.filter((x) => x === p).length],
-      ],
-      "Find the length of the full line in units. Share it equally between the spaces.",
-    );
-  },
-  (i) => {
     const [name, unit, low, high] = at(MEASURES, i + 2);
     const step = high - low > 50 ? 10 : 5;
     const data = until(
@@ -1704,34 +1685,6 @@ const unbiasedMethod = rotate(
     );
   },
   (i) => {
-    const s = at(PEOPLE, i * 2 + 3);
-    const n = 200 + 10 * ((i * 7) % 45);
-    const { members, numbers, skips } = until(
-      9200 + i,
-      (t) => {
-        const chosen = Array.from({ length: 5 }, () => t.int(1, n));
-        const out = Array.from({ length: 1 + (i % 3) }, () => t.int(n + 1, 999));
-        const again = Array.from({ length: 1 + (Math.floor(i / 2) % 2) }, (_, j) => chosen[j]);
-        const drawn = [...chosen];
-        // A number that is too large can be anywhere before the last member.
-        for (const x of out) drawn.splice(t.int(0, drawn.length - 1), 0, x);
-        // A repeated number comes after its first use and before the last member.
-        for (const x of again) drawn.splice(t.int(drawn.indexOf(x) + 1, drawn.length - 1), 0, x);
-        return { members: chosen, numbers: drawn, skips: out.length + again.length };
-      },
-      (made) => differ(made.members),
-    );
-    return q(
-      `${s.who} makes a random sample of 5 from ${n} ${s.members}. Each member of the population gets one number from 1 to ${n}. A computer gives these random numbers in this order: ${numbers.join(", ")}. Skip a number that no member has. Skip a number that you already used. Which members are in the sample?`,
-      [
-        ["Third member of the sample (number)", members[2]],
-        ["Fifth member of the sample (number)", members[4]],
-        ["Quantity of random numbers that you skip", skips],
-      ],
-      `Go through the list from left to right. Test if each number is from 1 to ${n} and if it is new.`,
-    );
-  },
-  (i) => {
     const s = at(PEOPLE, i * 4 + 1);
     const kind = i % 3;
     const n = sampleSize(i + 3);
@@ -1827,10 +1780,10 @@ const axisScale = rotate(
     ][kind];
     const gap = ([low, high]: [number, number]) => ((b - a) * cm) / (high - low);
     return q(
-      `${title}: ${show(a)} ${unit}, then ${show(b)} ${unit}. Two line graphs show these data. Each vertical axis is ${cm} cm long. The axis of graph 1 goes from ${show(one[0])} to ${show(one[1])}. The axis of graph 2 goes from ${show(two[0])} to ${show(two[1])}. How far apart, in the vertical direction, are the two points on each graph?`,
+      `${title}: ${show(a)} ${unit}, then ${show(b)} ${unit}. Two bar graphs show these data. Each graph has bar A for the first value and bar B for the second value. Each vertical axis is ${cm} cm long. The axis of graph 1 goes from ${show(one[0])} to ${show(one[1])}. The axis of graph 2 goes from ${show(two[0])} to ${show(two[1])}. How much taller is bar B than bar A on each graph?`,
       [
-        ["Vertical distance on graph 1 (cm)", gap(one)],
-        ["Vertical distance on graph 2 (cm)", gap(two)],
+        ["Difference of the bar heights on graph 1 (cm)", gap(one)],
+        ["Difference of the bar heights on graph 2 (cm)", gap(two)],
         pick("The increase on graph 2, compared with graph 1, looks", LOOKS, LOOKS[kind]),
       ],
       `Find how many ${unit} there are for each centimeter of an axis. Then change the difference of the data to centimeters.`,
@@ -1909,11 +1862,11 @@ const axisScale = rotate(
     const values = [low + h1 * per, low + h2 * per];
     const other = per * cm * 10;
     return q(
-      `${title}. The vertical axis is ${cm} cm long. It goes from ${show(low)} to ${show(low + per * cm)} ${unit}. The points on the graph are ${h1} cm and ${h2} cm above the bottom of the axis. Read the data. Then plan a new axis of ${cm} cm from 0 to ${show(other)}.`,
+      `${title}. A bar graph shows the two values. The vertical axis is ${cm} cm long. It goes from ${show(low)} to ${show(low + per * cm)} ${unit}. The two bars have heights of ${h1} cm and ${h2} cm on paper. Read the data. Then plan a new bar graph with an axis of ${cm} cm from 0 to ${show(other)}.`,
       [
         [`First value (${unit})`, values[0]],
         [`Second value (${unit})`, values[1]],
-        ["Vertical distance between the two points on the new graph (cm)", (h2 - h1) / 10],
+        ["Difference of the two bar heights on the new graph (cm)", (h2 - h1) / 10],
       ],
       "Find the value of 1 cm on the present axis. Remember the number at the bottom of the axis. Do the same for the new axis.",
     );
@@ -1968,45 +1921,6 @@ const axisScale = rotate(
         ),
       ],
       "Subtract the start of the axis from each part. Then use the scale. Compare how many times as tall one bar is with the data.",
-    );
-  },
-  (i) => {
-    // Unequal intervals on the horizontal axis. The last interval is wider than the others.
-    const [title, unit, start, width] = at(
-      [
-        ["earnings of one worker", "thousand dollars", 20, 10],
-        ["waiting time of one patient", "minutes", 0, 5],
-        ["age of one member", "years", 10, 10],
-        ["mass of one package", "kilograms", 0, 2],
-      ] as [string, string, number, number][],
-      i,
-    );
-    const times = 2 + (i % 2);
-    const s = source(10600 + i);
-    const each = s.int(8, 11);
-    const last = each * times;
-    const narrow = until(
-      10650 + i,
-      (r) => {
-        const first = [r.int(9, 30), r.int(9, 30), r.int(9, 30)];
-        return [...first, 100 - last - total(first)];
-      },
-      (v) =>
-        differ(v) && v.every((x) => x >= 5 && x <= 35 && x !== each) && v[i % 4] === Math.max(...v),
-    );
-    const names = [
-      ...intervalNames(start, width, 4),
-      `${start + 4 * width}–${start + (4 + times) * width}`,
-    ];
-    const parts = [...narrow, last].map((x) => round(x / 100, 2));
-    return q(
-      `A graph shows the probability distribution of the ${title} (${unit}): ${names.map((name, j) => `${name}: ${parts[j].toFixed(2)}`).join(", ")}. All five bars have the same width on paper. The last interval is wider than the others, so the horizontal scale is not equal. Compare the intervals fairly.`,
-      [
-        [`Number of ${width}-unit intervals that fit in the last interval`, times],
-        [`Mean probability for each ${width} units in the last interval`, round(each / 100, 2)],
-        pick(`Interval with the greatest probability for each ${width} units`, names, names[i % 4]),
-      ],
-      "Find the width of each interval. Share the probability of the last interval equally between parts that are as wide as the other intervals.",
     );
   },
 );
@@ -2422,28 +2336,6 @@ const standardDeviation = rotate(
       `${SD_HINT} Do this for each group.`,
     );
   },
-  (i) => {
-    const [name, unit] = at(MEASURES, i + 9);
-    const { n, ss } = until(
-      12400 + i,
-      (s) => ({ n: s.int(8, 20), ss: s.int(60, 900) }),
-      (v) => clearRound(Math.sqrt(v.ss / v.n)) && clearRound(Math.sqrt(v.ss / (v.n - 1))),
-    );
-    return q(
-      `A table of ${n} values shows ${name} (${unit}). The sum of the squared deviations from the mean is ${ss}. Find the population standard deviation with the divisor n. Then find the sample standard deviation with the divisor n − 1.`,
-      [
-        [
-          `Population standard deviation (${unit}), to the nearest hundredth`,
-          round(Math.sqrt(ss / n), 2),
-        ],
-        [
-          `Sample standard deviation (${unit}), to the nearest hundredth`,
-          round(Math.sqrt(ss / (n - 1)), 2),
-        ],
-      ],
-      "The sum of the squares is ready. Divide it by the stated divisor. Then take the square root.",
-    );
-  },
 );
 
 // ---------- 347, 349, 350, 351 and 352: box plots ----------
@@ -2659,12 +2551,7 @@ const PARTS = [
   "Right side of the box",
   "End of the right whisker",
 ];
-const QUARTERS = [
-  "Least value to Q1",
-  "Q1 to the median",
-  "Median to Q3",
-  "Q3 to the greatest value",
-];
+
 /** Five ordered values. All values are inside the line, which starts at a multiple of the scale. */
 const summaryFor = (key: number, low: number, high: number, good: (v: number[]) => boolean) =>
   until(
@@ -2674,7 +2561,6 @@ const summaryFor = (key: number, low: number, high: number, good: (v: number[]) 
   );
 const summaryText = (v: readonly number[]) => list(v);
 const gaps = (v: readonly number[]) => v.slice(1).map((x, j) => x - v[j]);
-const onlyOne = (xs: readonly number[]) => xs.filter((x) => x === Math.max(...xs)).length === 1;
 
 const boxPlot = rotate(
   (i) => {
@@ -2692,26 +2578,6 @@ const boxPlot = rotate(
         ["End of the right whisker (cm)", place(v[4])],
       ],
       `The numbers are the least value, Q1, the median, Q3 and the greatest value. Subtract ${start} first. Then use the scale.`,
-    );
-  },
-  (i) => {
-    const [name, unit, low, high] = at(MEASURES, i + 3);
-    const wide = i % 4;
-    const v = summaryFor(
-      15200 + i,
-      low,
-      high,
-      (x) => onlyOne(gaps(x)) && gaps(x)[wide] === Math.max(...gaps(x)),
-    );
-    return q(
-      `The five-number summary of the ${name} is ${summaryText(v)} (${unit}). You draw a box plot. ${PLOT_NOTE} Find the lengths of the parts. Then analyze the distribution. Each of the four parts has about one quarter of the data.`,
-      [
-        [`Length of the left whisker (${unit})`, v[1] - v[0]],
-        [`Length of the box (${unit})`, v[3] - v[1]],
-        [`Length of the right whisker (${unit})`, v[4] - v[3]],
-        pick("Quarter of the data with the most spread", QUARTERS, QUARTERS[wide]),
-      ],
-      "Write the name of each number: least value, Q1, median, Q3 and greatest value. Subtract the numbers at the two ends of each part.",
     );
   },
   (i) => {

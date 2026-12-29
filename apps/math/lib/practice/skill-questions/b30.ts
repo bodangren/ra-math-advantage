@@ -447,30 +447,11 @@ const threeLines =
       "Find the common point of lines 1 and 2 first. A solution of the system must be on all three lines.",
     );
   };
-const equalSlopes = mixed(
-  combine([-3, -2, -1, 1, 2, 3], [-4, -3, -2, 1, 2, 3, 5]).map(([m, b]) => ({ m, b })),
-);
-const threeLinesWithOneSlope = (i: number) => {
-  const { m, b } = at(equalSlopes, i);
-  const same = i % 3 !== 1;
-  const c = same ? b : b + at([2, -3, 4], i);
-  return q(
-    `A system has three equations: ${standard([-m, 1, b])}, ${standard([-2 * m, 2, 2 * b])} and ${standard([3 * m, -3, -3 * c])}. Find the y-intercept of each line. Then find how many solutions all three equations have in common.`,
-    [
-      ["y-intercept of the first line", b],
-      ["y-intercept of the second line", b],
-      ["y-intercept of the third line", c],
-      pick("Solutions of the system", SOLUTION_COUNTS, SOLUTION_COUNTS[same ? 3 : 0]),
-    ],
-    "Solve each equation for y. Then compare the slopes and the y-intercepts of the three lines.",
-  );
-};
 const threeEquations = rotate(
   threeLines("one point"),
   threeLines("parallel"),
   threeLines("same line"),
   threeLines("triangle"),
-  threeLinesWithOneSlope,
 );
 
 // ---------- 232: approximate solutions ----------
@@ -486,17 +467,14 @@ const meet = ([p, r, c]: Line, [s, t, d]: Line): [number, number] => [
 ];
 const visible = (p: [number, number], places: number, low: number, high: number) =>
   p.every((v) => Math.abs(v) > low && Math.abs(v) < high && roundsWell(v, places));
-const decimalPairs = chosen(
+const finePairs = chosen(
   [
-    [2.2, 1.5, -3.4, 0.8],
-    [1.8, -2.6, 3.75],
-    [-3.6, 10.5, 7.2, 4.9],
-    [-4.8, 1.25, 2.7],
-    [12.4, -8.5, 5.3],
-    [10.6, -5.25, 6.4],
+    [2.2, 1.45, -3.4, 0.85],
+    [1.8, -2.65, 3.75],
+    [-3.6, -1.25, 0.72, 4.9],
+    [-4.85, 1.25, 2.7],
   ],
-  (p, r, c, s, t, d) =>
-    Math.abs(p * t - r * s) > 2 && visible(meet([p, r, c], [s, t, d]), 2, 0.2, 9),
+  (m, b, n, c) => Math.abs(m - n) > 0.6 && visible(meet([-m, 1, b], [-n, 1, c]), 2, 0.2, 9),
 );
 const solvedPairs = chosen(
   [
@@ -536,15 +514,15 @@ const scenes = SCENES.map((scene, k) =>
 const KEEP = "Do not round before the last step.";
 const approximate = rotate(
   (i) => {
-    const [p, r, c, s, t, d] = at(decimalPairs, i);
-    const [x, y] = meet([p, r, c], [s, t, d]);
+    const [m, b, n, c] = at(finePairs, i);
+    const [x, y] = meet([-m, 1, b], [-n, 1, c]);
     return q(
-      `Use a graphing calculator to solve the system ${standard([p, r, c])} and ${standard([s, t, d])}. Give each coordinate to the nearest hundredth. ${KEEP}`,
+      `Use a graphing calculator to solve the system ${solved(m, b)} and ${solved(n, c)}. Give each coordinate to the nearest hundredth. ${KEEP}`,
       [
         ["x to the nearest hundredth", round(x)],
         ["y to the nearest hundredth", round(y)],
       ],
-      "Solve each equation for y, so that you can enter it in the calculator. Then use the intersection tool.",
+      "Enter the two equations. Set a window that shows the crossing. Then use the intersection tool and look at the digit after the hundredths.",
     );
   },
   (i) => {
@@ -576,16 +554,7 @@ const approximate = rotate(
 // ---------- 234: contextual systems ----------
 
 const METHOD =
-  "Write a system of two equations. Graph the system and find the common point. Check the point in the two equations.";
-const flights = chosen(
-  [
-    [200, 300, 400, 500],
-    [100, 250, 300, 350],
-    [600, 1000, 1500],
-    [4, 5, 7, 8, 9, 11],
-  ],
-  (up, down) => up !== down,
-);
+  "Write a system of two equations. Solve the system with any method. Check the point in the two equations.";
 const bills = chosen(
   [
     [0, 1, 2, 3, 4],
@@ -631,42 +600,14 @@ const mixtures = chosen(
     return goal < high && goal > low && isWhole(a * 2) && a > 2 && a < total - 1;
   },
 );
-const plans = chosen(
-  [
-    [10, 20, 25, 40],
-    [6, 8, 9],
-    [3, 4, 5],
-    [4, 5, 6, 8, 10],
-  ],
-  () => true,
-);
 const contextual = rotate(
-  (i) => {
-    const [up, down, start, x] = at(flights, i);
-    const top = start + (up + down) * x;
-    const late = x + (i % 2 ? 2 : -2);
-    return q(
-      `Plane A is at ${start} meters and climbs ${up} meters each minute. Plane B is at ${top} meters and goes down ${down} meters each minute. Let x be the time in minutes and y the height in meters. ${METHOD}`,
-      [
-        ["y on the graph of plane A when x = 2", start + 2 * up],
-        ["Time when the planes have the same height, in minutes", x],
-        ["Height at this time, in meters", start + up * x],
-        pick(
-          `Higher plane after ${late} minutes`,
-          ["Plane A", "Plane B", "The heights are equal"],
-          late > x ? "Plane A" : "Plane B",
-        ),
-      ],
-      "Each equation has the form height = start height ± rate × time. The solution is the point that the two lines have in common.",
-    );
-  },
   (i) => {
     const [k, x, y] = at(bills, i);
     const [low, high] = BILLS[k];
     return q(
       `${at(NAMES, i)} has some $${low} bills and some $${high} bills. There are ${x + y} bills in total. They have a value of $${low * x + high * y}. Let x be the number of $${low} bills and y the number of $${high} bills. ${METHOD}`,
       [
-        ["y on the graph of the equation for the number of bills when x = 1", x + y - 1],
+        ["y in the equation for the number of bills when x = 1", x + y - 1],
         [`Number of $${low} bills`, x],
         [`Number of $${high} bills`, y],
         [`Value of all the $${high} bills, in dollars`, high * y],
@@ -680,7 +621,7 @@ const contextual = rotate(
     return q(
       `A round table has ${round8} seats. A long table has ${long} seats. A caterer needs ${round8 * r + long * t} seats. The caterer uses ${more} more round tables than long tables. Let t be the number of long tables and r the number of round tables. ${METHOD}`,
       [
-        ["r on the graph of the equation for the difference when t = 1", more + 1],
+        ["r in the equation for the difference when t = 1", more + 1],
         ["Number of long tables", t],
         ["Number of round tables", r],
         ["Number of people at the round tables", round8 * r],
@@ -694,7 +635,7 @@ const contextual = rotate(
     return q(
       `${a} bags of popcorn and 2 plates of nachos cost ${usd(first)}. ${b} bags of popcorn and 2 plates of nachos cost ${usd(second)}. Let p be the price of a bag and n the price of a plate, in dollars. ${METHOD}`,
       [
-        ["n on the graph of the first equation when p = 2", (first - 2 * a) / 2],
+        ["n in the first equation when p = 2", (first - 2 * a) / 2],
         ["Price of one bag of popcorn, in dollars", p],
         ["Price of one plate of nachos, in dollars", n],
         ["Cost of 3 bags and 4 plates, in dollars", 3 * p + 4 * n],
@@ -708,32 +649,12 @@ const contextual = rotate(
     return q(
       `Drink A is ${high}% juice. Drink B is ${low}% juice. You mix them to make ${total} liters of a drink that is ${goal}% juice. Let a and b be the liters of drinks A and B. ${METHOD}`,
       [
-        ["b on the graph of the equation for the total amount when a = 2", total - 2],
+        ["b in the equation for the total amount when a = 2", total - 2],
         ["Liters of drink A", tidy(a)],
         ["Liters of drink B", tidy(total - a)],
         ["Liters of juice that come from drink A", tidy((a * high) / 100)],
       ],
       "Write one equation for the total liters. Write a second equation for the liters of juice. Change each percent to a decimal.",
-    );
-  },
-  (i) => {
-    const [fee, rate, less, x] = at(plans, i);
-    const other = fee + less * x;
-    const rateB = rate - less;
-    const visits = x + (i % 2 ? 3 : -2);
-    return q(
-      `Gym A has a fee of $${fee} and a price of $${rate} for each visit. Gym B has a fee of $${other} and a price of $${rateB} for each visit. Let x be the number of visits and y the total cost in dollars. ${METHOD}`,
-      [
-        ["y on the graph of gym A when x = 1", fee + rate],
-        ["Number of visits with equal total costs", x],
-        ["Total cost at this number of visits, in dollars", fee + rate * x],
-        pick(
-          `Lower total cost for ${visits} visits`,
-          ["Gym A", "Gym B", "The costs are equal"],
-          visits > x ? "Gym B" : "Gym A",
-        ),
-      ],
-      "Each equation has the form cost = fee + price × visits. The solution is the point that the two lines have in common.",
     );
   },
 );
@@ -1307,28 +1228,6 @@ const buildSystem = rotate(
         [`Coefficient of ${stays} after you add the equations`, a * r + b * s],
       ],
       `Multiply the coefficient of ${gone} in the first equation. Then find the coefficient that gives the opposite product in the second equation.`,
-    );
-  },
-  (i) => {
-    const [k, p, r, s, u, v] = at(plansFor, i + 90);
-    const isX = i % 2 === 1;
-    const [gone, stays] = isX ? ["x", "y"] : ["y", "x"];
-    const right = (own: number, other: number) => own * u + other * v;
-    const second = (own: number, other: number) => oriented(isX, own, other, right(own, other));
-    return q(
-      `The first equation of a system is ${second(p, r)}. You want to multiply this equation by ${num(k)} and then add the equations to eliminate ${gone}. Find the second equation that permits this. Then do these two steps.`,
-      [
-        sorted(
-          "Second equation",
-          second(-k * p, s),
-          second(k * p, s),
-          second(-2 * k * p, s),
-          second(k * p, -s),
-        ),
-        [`Coefficient of ${stays} after the two steps`, k * r + s],
-        ["Number on the right side after the two steps", k * right(p, r) + right(-k * p, s)],
-      ],
-      `Multiply the first equation by ${num(k)}. Then look for a second equation with the opposite coefficient of ${gone}.`,
     );
   },
 );

@@ -1,5 +1,5 @@
 import { choice, q, round, type Chart, type Field } from "../im3-questions";
-import type { SkillQuestions } from "./types";
+import { later, type SkillQuestions } from "./types";
 
 type Question = ReturnType<typeof q>;
 type Point = [x: number, y: number];
@@ -175,7 +175,7 @@ const AMOUNTS: [string, string, string, number, number][] = [
 const contextRates = (i: number) => {
   const [what, unit, per, begin, step] = at(AMOUNTS, i);
   const trend = i % 4;
-  const small = at([2, 1, 3, 4, 2, 5, 1, 3, 2, 4, 1, 6, 3, 2, 5], i);
+  const small = at([2, 1, 3, 6, 2, 5, 1, 3, 7, 4, 1, 6, 3, 8, 5, 7], i);
   const steady = i % 5 === 4;
   const next = small + at([2, 3, 1], i);
   const sizes = steady ? [small, small, small] : [small, next, next + at([3, 1, 2, 4], i)];
@@ -226,201 +226,169 @@ const rateDescription = (i: number) => {
 
 // ---------- 922: average rate of change ----------
 
-const NET = [
-  "The output increases on average",
-  "The output decreases on average",
-  "The output has no net change",
-];
-type Rule = [text: string, f: (x: number) => number, a: number, b: number];
-const RULES_LINEAR: Rule[] = [
-  ["f(x) = 5x − 8", (x) => 5 * x - 8, 2, 5],
-  ["f(x) = 9 − 4x", (x) => 9 - 4 * x, -1, 4],
-  ["f(x) = −2x + 5", (x) => -2 * x + 5, -3, 2],
-];
-const RULES_QUADRATIC: Rule[] = [
-  ["f(x) = x² + 2x", (x) => x * x + 2 * x, 1, 4],
-  ["f(x) = x² − 6x + 1", (x) => x * x - 6 * x + 1, 1, 5],
-  ["f(x) = −2x² + 5x", (x) => -2 * x * x + 5 * x, 0, 3],
-];
-const RULES_SEQUENCE: Rule[] = [
-  ["aₙ = 3(2)ⁿ", (n) => 3 * 2 ** n, 1, 4],
-  ["aₙ = 81(1/3)ⁿ", (n) => clean(81 / 3 ** n), 1, 3],
-  ["aₙ = 5(2)ⁿ", (n) => 5 * 2 ** n, 0, 4],
-];
-const RULES_OTHER: Rule[] = [
-  ["f(x) = x³ − 4x", (x) => x ** 3 - 4 * x, -2, 2],
-  ["f(x) = 12/x", (x) => 12 / x, 2, 6],
-  ["f(x) = −x³ + 3x", (x) => -(x ** 3) + 3 * x, -1, 2],
-];
-const FAMILIES = [RULES_QUADRATIC, RULES_SEQUENCE, RULES_OTHER, RULES_LINEAR];
-const ruleRate = (i: number) => {
-  const family = FAMILIES[i % 4];
-  const [text, f, a, b] = at(family, Math.floor(i / 4));
-  const isSequence = family === RULES_SEQUENCE;
+const ONE: Record<string, string> = {
+  feet: "foot",
+  seconds: "second",
+  liters: "liter",
+  minutes: "minute",
+  points: "point",
+  weeks: "week",
+  hours: "hour",
+  people: "person",
+  "cubic inches": "cubic inch",
+  inches: "inch",
+};
+
+/** One rule in a context, with the interval from a to b. */
+type Situation = {
+  text: string;
+  name: (x: number) => string;
+  f: (x: number) => number;
+  noun: string;
+  unit: string;
+  per: string;
+  a: number;
+  b: number;
+};
+const quadraticRule = (i: number): Situation => {
+  const [top, c] = [at([4, 7, 5, 8, 6, 9, 3], i), at([12, 30, 8, 25, 15], i)];
+  const falls = i % 2 === 0;
+  const s = falls ? -1 : 1;
+  const [a, b] = at<Point>(
+    [
+      [1, 4],
+      [0, 3],
+      [2, 6],
+      [1, 6],
+      [0, 5],
+      [3, 5],
+    ],
+    i,
+  );
+  const thing = at(["drone", "kite", "camera crane"], i);
+  const base = c + (falls ? 60 : top * top);
+  return {
+    text: `The height of a ${thing} is h(t) = ${falls ? "−" : ""}t² ${falls ? "+" : "−"} ${2 * top}t${plus(base)} feet after t seconds.`,
+    name: (x) => `h(${x})`,
+    f: (t) => s * t * t - 2 * s * top * t + base,
+    noun: "height",
+    unit: "feet",
+    per: "seconds",
+    a,
+    b,
+  };
+};
+const linearRule = (i: number): Situation => {
+  const m = at([6, -4, 9, -7, 12, -3, 5, -11], i);
+  const start = at([140, 95, 210, 180, 60, 125, 75], i);
+  const a = at([2, 1, 4, 3, 0], i);
+  const b = a + at([5, 3, 4], i);
+  return {
+    text: `The volume of water in a tank is V(t) = ${start} ${m > 0 ? "+" : "−"} ${Math.abs(m)}t liters after t minutes.`,
+    name: (x) => `V(${x})`,
+    f: (t) => start + m * t,
+    noun: "volume",
+    unit: "liters",
+    per: "minutes",
+    a,
+    b,
+  };
+};
+const sequenceRule = (i: number): Situation => {
+  const [start, ratio, last] = at(
+    [
+      [3, "2", 4],
+      [81, "1/3", 3],
+      [5, "2", 5],
+      [64, "1/2", 4],
+      [2, "3", 3],
+      [160, "1/2", 3],
+      [4, "3", 4],
+      [162, "1/3", 4],
+      [7, "2", 3],
+      [96, "1/2", 5],
+      [10, "3", 2],
+      [250, "1/5", 3],
+    ] as const,
+    i,
+  );
+  const [top, bottom] = ratio.split("/").map(Number);
+  return {
+    text: `The number of points in week n of a game follows the sequence aₙ = ${start}(${ratio})ⁿ.`,
+    name: (n) => `Term of the sequence at n = ${n}`,
+    f: (n) => clean(start * (top / (bottom || 1)) ** n),
+    noun: "number of points",
+    unit: "points",
+    per: "weeks",
+    a: i % 2,
+    b: last,
+  };
+};
+const quotientRule = (i: number): Situation => {
+  const total = at([24, 60, 36, 48, 120, 72, 90], i);
+  const [a, b] = at<Point>(
+    [
+      [2, 6],
+      [1, 4],
+      [3, 6],
+      [2, 3],
+      [1, 6],
+    ],
+    i,
+  );
+  return {
+    text: `When n people do a job together, the time for the job is T(n) = ${total}/n hours.`,
+    name: (x) => `T(${x})`,
+    f: (n) => total / n,
+    noun: "time",
+    unit: "hours",
+    per: "people",
+    a,
+    b,
+  };
+};
+const cubicRule = (i: number): Situation => {
+  const k = at([1, 2, 3, 0.5], i);
+  const [a, b] = at<Point>(
+    [
+      [2, 4],
+      [0, 2],
+      [2, 6],
+    ],
+    i,
+  );
+  return {
+    text: `A box has a width of x inches. Its volume is V(x) = ${k === 1 ? "" : k}x³ cubic inches.`,
+    name: (x) => `V(${x})`,
+    f: (x) => k * x ** 3,
+    noun: "volume",
+    unit: "cubic inches",
+    per: "inches",
+    a,
+    b,
+  };
+};
+const averageRate = (make: (i: number) => Situation) => (i: number) => {
+  const { text, name, f, noun, unit, per, a, b } = make(i);
   const [ya, yb] = [f(a), f(b)];
-  const name = (x: number) => (isSequence ? `Term of the sequence at n = ${x}` : `f(${num(x)})`);
+  const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+  const meanings = [
+    `On average, the ${noun} increases on this interval`,
+    `On average, the ${noun} decreases on this interval`,
+    `The ${noun} has no net change on this interval`,
+  ];
+  const units = [`${cap(unit)} per ${ONE[per]}`, `${cap(per)} per ${ONE[unit]}`, cap(unit)];
+  const variable = /\(([a-z])\)/.exec(text)?.[1] ?? "n";
   return q(
-    isSequence
-      ? `A sequence has the rule ${text}. Find its average rate of change from n = ${a} to n = ${b}. Interpret the result.`
-      : `Find the average rate of change of ${text} on the interval [${num(a)}, ${num(b)}]. Interpret the result.`,
+    `${text} Find the average rate of change from ${variable} = ${a} to ${variable} = ${b}. Then explain what it means. You can enter a fraction such as −3/4.`,
     [
       [name(a), ya],
       [name(b), yb],
       ["Average rate of change", clean((yb - ya) / (b - a))],
-      ["Meaning of the result", NET[yb > ya ? 0 : yb < ya ? 1 : 2], NET],
-    ],
-    "Calculate the output at each end of the interval. Divide the change in output by the change in input.",
-  );
-};
-
-/** [sentence, function name, noun, output unit, input unit, first input, output, last input, output] */
-type Story = [string, string, string, string, string, number, number, number, number];
-const STORIES: Story[] = [
-  ["The distance of a car from home", "d", "distance", "miles", "hours", 2, 85, 5, 250],
-  ["The temperature outside", "T", "temperature", "degrees Fahrenheit", "hours", 2, 64, 8, 49],
-  ["The volume of water in a tank", "V", "volume", "liters", "minutes", 2, 95, 12, 60],
-  ["The height of a plant", "H", "height", "centimeters", "weeks", 2, 11, 6, 21],
-  ["The value of a computer", "C", "value", "dollars", "years", 1, 900, 5, 380],
-  ["The number of members of a club", "N", "number", "members", "months", 4, 36, 10, 81],
-  ["The depth of a lake", "D", "depth", "meters", "months", 3, 18, 8, 14],
-  ["The mass of a block of ice", "M", "mass", "grams", "minutes", 5, 640, 25, 490],
-  ["The distance of a cyclist from school", "d", "distance", "meters", "seconds", 20, 260, 60, 80],
-  ["The balance of a savings account", "B", "balance", "dollars", "months", 2, 145, 14, 385],
-  ["The height of a balloon", "h", "height", "feet", "seconds", 10, 45, 30, 175],
-  ["The number of visitors in a museum", "N", "number", "visitors", "hours", 1, 64, 5, 210],
-];
-const contextRate = (i: number) => {
-  const [what, name, noun, unit, per, a, ya, b, yb] = at(STORIES, i);
-  const one = per.slice(0, -1);
-  const unitOne = unit === "feet" ? "foot" : unit.replace("degrees", "degree").replace(/s$/, "");
-  const meanings = [
-    `From ${a} to ${b} ${per}, the ${noun} increases on average`,
-    `From ${a} to ${b} ${per}, the ${noun} decreases on average`,
-    `The ${noun} must increase at every moment from ${a} to ${b} ${per}`,
-    `The ${noun} must decrease at every moment from ${a} to ${b} ${per}`,
-  ];
-  const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
-  const units = [`${cap(unit)} per ${one}`, `${cap(per)} per ${unitOne}`, cap(unit)];
-  return q(
-    `${what} is ${name}(t) ${unit} after t ${per}. ${name}(${a}) = ${ya} and ${name}(${b}) = ${yb}. Find the average rate of change on this interval. Explain what it means.`,
-    [
-      ["Change in output", yb - ya],
-      ["Average rate of change", clean((yb - ya) / (b - a))],
       ["Unit of the average rate", units[0], [0, 1, 2].map((j) => units[(i + j) % 3])],
-      ["Meaning of the average rate", meanings[yb > ya ? 0 : 1], meanings],
+      ["Meaning of the average rate", meanings[yb > ya ? 0 : yb < ya ? 1 : 2], meanings],
     ],
-    "Subtract the first output from the last output. Divide by the change in time. Keep the sign. Two end values do not show what happens at each moment.",
-  );
-};
-
-const LOT = ["the number of cars in a parking lot", "hours", "cars", 200] as const;
-const LIQUID = ["the temperature of a liquid", "minutes", "degrees Celsius", 90] as const;
-const TOWN = ["the population of a town", "years", "people", 7400] as const;
-const FUEL = ["the volume of fuel in a tank", "hours", "liters", 130] as const;
-/** Rates and widths of three intervals. The largest change does not always have the largest rate. */
-const TABLES = [
-  [LOT, [6, 9, 4], [5, 2, 4]],
-  [LIQUID, [-3, -7, -2], [2, 1, 5]],
-  [TOWN, [12, 5, 8], [1, 4, 3]],
-  [FUEL, [2.5, 4, 7], [4, 5, 2]],
-  [LOT, [-4, 3, 1], [3, 2, 9]],
-  [LIQUID, [-2, -5, -8], [6, 2, 1]],
-  [TOWN, [15, 20, 25], [6, 5, 2]],
-  [FUEL, [3, -6, 5], [8, 1, 3]],
-  [LIQUID, [-9, -4.5, -6], [1, 6, 2]],
-  [LOT, [10, -2, 4], [2, 5, 7]],
-  [TOWN, [-1, 0, 6], [7, 3, 2]],
-  [FUEL, [1.5, 11, 2], [10, 2, 12]],
-] as const;
-const compareIntervals = (i: number) => {
-  const [[what, time, unit, start], rates, widths] = at(TABLES, i);
-  const table: Point[] = [[at([0, 1, 2], i), start]];
-  rates.forEach((r, j) => table.push([table[j][0] + widths[j], table[j][1] + r * widths[j]]));
-  const names = [0, 1, 2].map((j) => `From t = ${table[j][0]} to t = ${table[j + 1][0]}`);
-  return q(
-    `The table gives ${what} at the time t in ${time}.\n${table.map(([x, y]) => `t = ${x}: ${y} ${unit}`).join("\n")}\nFind the average rate of change on each interval. Then compare the rates.`,
-    [
-      ...rates.map((r, j): Field => [`${names[j]}: rate (${unit} per ${time.slice(0, -1)})`, r]),
-      [
-        "Interval with the greatest average rate of change",
-        names[(rates as readonly number[]).indexOf(Math.max(...rates))],
-        names,
-      ],
-    ],
-    "The time intervals have different lengths. Divide each change in output by its own change in time. A negative number is less than a positive number.",
-  );
-};
-
-/** [a, width 1, width 2, rate 1, rate 2, known value at a] */
-const GAPS = [
-  [2, 3, 3, -5, 1, 14],
-  [1, 2, 4, 5, -1, -3],
-  [-3, 5, 5, -2, 6, 4],
-  [0, 4, 1, 3, 8, -7],
-  [-1, 2, 2, -7, -3, 12],
-  [4, 6, 3, 1, -8, 5],
-  [-5, 1, 4, 9, -1, -2],
-  [3, 5, 1, -3, 9, 20],
-  [-2, 4, 4, 6, -5, 1],
-  [1, 6, 2, -2, 10, 8],
-  [-4, 3, 2, 7, 2, -15],
-  [5, 2, 8, -6, 4, 9],
-];
-const missingOutput = (i: number) => {
-  const [a, w1, w2, r1, r2, ya] = at(GAPS, i);
-  const [b, c] = [a + w1, a + w1 + w2];
-  const [yb, yc] = [ya + r1 * w1, ya + r1 * w1 + r2 * w2];
-  const back = i % 2 === 1;
-  const [known, other, x] = back ? [yc, ya, a] : [ya, yc, c];
-  return q(
-    `The average rate of change of a function k is ${num(r1)} on [${num(a)}, ${num(b)}] and ${num(r2)} on [${num(b)}, ${num(c)}]. You also know that k(${num(back ? c : a)}) = ${num(known)}. Find the missing outputs. Then find the average rate of change on the full interval [${num(a)}, ${num(c)}].`,
-    [
-      [`k(${num(b)})`, yb],
-      [`k(${num(x)})`, other],
-      [`Average rate of change on [${num(a)}, ${num(c)}]`, clean((yc - ya) / (c - a))],
-    ],
-    "Multiply an average rate by the length of its interval. This gives the change in output. Start at the known output. The average rate on the full interval uses only its two ends.",
-  );
-};
-
-const MOVES = [
-  "It is higher than at the first time and it moves up",
-  "It is higher than at the first time and it moves down",
-  "It is lower than at the first time and it moves up",
-  "It is lower than at the first time and it moves down",
-];
-/** Height = top + s(t − c)² with the two times. */
-const FLIGHTS = [
-  [25, -1, 4, 2, 5],
-  [3, 1, 4, 1, 5],
-  [40, -1, 5, 2, 4],
-  [30, -1, 3, 2, 5],
-  [2, 1, 4, 3, 6],
-  [35, -2, 4, 2, 5],
-  [5, 1, 5, 2, 4],
-  [6, 2, 4, 1, 6],
-  [52, -2, 4, 3, 7],
-  [60, -2, 5, 1, 3],
-  [8, 2, 3, 2, 5],
-  [1, 2, 5, 2, 4],
-];
-const nearPoints = (i: number) => {
-  const [top, s, c, t1, t2] = at(FLIGHTS, i);
-  const h = (t: number) => top + s * (t - c) ** 2;
-  const rate = (t: number) => clean((h(t + 0.1) - h(t - 0.1)) / 0.2);
-  const thing = at(["drone", "platform", "kite", "camera crane"], i);
-  const rule = s < 0 ? `${top} − ${lead(-s, "")}(t − ${c})²` : `${lead(s, "")}(t − ${c})² + ${top}`;
-  const near = (t: number) => `[${clean(t - 0.1)}, ${clean(t + 0.1)}]`;
-  return q(
-    `A ${thing} has the height h(t) = ${rule} meters after t seconds, for 0 ≤ t ≤ ${2 * c}. Compare its height and its motion near t = ${t1} and near t = ${t2}. For the motion, use the average rates on ${near(t1)} and ${near(t2)}.`,
-    [
-      [`Height at t = ${t1} (meters)`, h(t1)],
-      [`Height at t = ${t2} (meters)`, h(t2)],
-      [`Average rate on ${near(t1)} (meters per second)`, rate(t1)],
-      [`Average rate on ${near(t2)} (meters per second)`, rate(t2)],
-      [`The ${thing} at t = ${t2}`, MOVES[(h(t2) > h(t1) ? 0 : 2) + (rate(t2) > 0 ? 0 : 1)], MOVES],
-    ],
-    "Calculate the height at the two ends of each short interval. Divide the change in height by 0.2. The height gives the position. The sign of the rate gives the direction of the motion.",
+    "Use the rule to calculate the output at each end of the interval. Divide the change in output by the change in input. The sign shows the direction of the change.",
   );
 };
 
@@ -571,7 +539,7 @@ const tableValues = (i: number) => {
       [-4, 2, 4, 0],
       [3, -1, 2, 0],
       [-5, 0.5, 2, 0],
-      [2, 3, 0, 0],
+      [2, 3, 3, 0],
       [-2, -2, 2, 0],
       [6, 1, -1, 0],
     ],
@@ -612,10 +580,10 @@ const tableValues = (i: number) => {
 
 /** [lead, double zero r, other zero s, e, u, h] for g(x) = e f(u(x − h)). */
 const CUBICS = [
-  [-2, -5, 2, 1, -1, 0],
+  [-2, -5, 2, 1, -1, 3],
   [1, 2, -1, -1, 1, 3],
   [3, 1, 4, 1, 1, -2],
-  [-1, 4, -2, 1, -1, 0],
+  [-1, 4, -2, 1, -1, -1],
   [2, -1, 3, -1, 1, -4],
   [-4, 5, 2, 1, 1, 1],
 ];
@@ -653,9 +621,9 @@ const knownFeatures = (i: number) => {
   if (i % 2 === 0) {
     const [a, r, s, e, u, h] = at(CUBICS, j);
     const [r1, s1] = [h + u * r, h + u * s];
-    const [r2, s2] = u < 0 ? [r, s] : [r - h, s - h];
+    const [r2, s2] = u < 0 ? [r + h, s + h] : [r - h, s - h];
     const top = e * a * u;
-    const g = `g(x) = ${lead(e, "f")}(${u < 0 ? "−x" : `x${plus(-h)}`})`;
+    const g = `g(x) = ${lead(e, "f")}(${u < 0 ? `−x${plus(h)}` : `x${plus(-h)}`})`;
     return q(
       `The graph of f(x) = ${cubicText(a, r, s)} touches the x-axis at x = ${num(r)} and crosses it at x = ${num(s)}. Let ${g}. Find the zeros of g. Then select the rule of g in factored form.`,
       [
@@ -1052,36 +1020,28 @@ const repeatedOutput = (j: number) => {
 };
 
 /** f(x) = (ax + b)/(cx + d) */
-const FRACTIONS = [
-  [1, -5, 1, 3],
-  [2, 1, 1, -3],
-  [4, -1, 2, 3],
-  [1, 4, 1, -5],
-  [3, 2, 1, 4],
-  [2, 5, 3, 1],
-  [-1, 6, 1, 3],
-  [5, -2, 1, -1],
-  [1, -4, 2, -3],
-  [-3, 1, 1, 2],
-  [6, 5, 1, 1],
-  [2, -7, 3, -4],
-  [3, -1, 1, 2],
-  [1, 7, 1, -2],
-  [2, -5, 1, 4],
-  [4, 3, 1, -1],
-  [5, 1, 2, -5],
-  [-2, 9, 1, 1],
-  [3, 8, 1, -4],
-  [1, -9, 3, 1],
-];
+const FRACTIONS = later(() => {
+  const list: number[][] = [];
+  for (const c of [1, 2, 3])
+    for (const d of [3, -3, 4, 1, -5, -1, 2, -2, -4])
+      for (const a of [1, 2, -1, 4, 3, 5, -3, -2, 6])
+        for (const b of [-5, 1, 4, 2, 5, 6, -2, -4, 7, -7, 3, 9]) {
+          const common = [2, 3, 4, 5].some((n) => [a, b, c, d].every((x) => x % n === 0));
+          if (a * d === b * c || common || checkInput([a, b, c, d]) === undefined) continue;
+          list.push([a, b, c, d]);
+        }
+  return list;
+});
+/** An input of f with a whole output that is not 0. */
+const checkInput = ([a, b, c, d]: number[]) =>
+  [1, 2, -1, 3, -2, 4, -4, 5, -5, 6, -6].find((x) => {
+    const [top, bottom] = [a * x + b, c * x + d];
+    return bottom !== 0 && top !== 0 && top % bottom === 0;
+  });
 const rationalInverse = (i: number) => {
-  const [a, b, c, d] = at(FRACTIONS, i);
+  const [a, b, c, d] = at(FRACTIONS(), i * 97 + 41);
   const f = (x: number) => (a * x + b) / (c * x + d);
-  // An input of f with a whole output that is not 0 makes a check value.
-  const x0 =
-    [1, 2, -1, 3, -2, 4, -4, 5, -5, 6, -6, 7, 8, -8, 0].find(
-      (x) => c * x + d !== 0 && f(x) % 1 === 0 && f(x) !== 0,
-    ) ?? 0;
+  const x0 = checkInput([a, b, c, d]) ?? 0;
   const top = `${lead(a, "x")}${plus(b)}`;
   return q(
     `Let f(x) = (${top})/(${lead(c, "x")}${plus(d)}). Find the inverse function. Write it in the form f⁻¹(x) = (px + q)/(${lead(c, "x")} − r). Then use the pairs of f and f⁻¹ to check your rule.`,
@@ -1095,33 +1055,16 @@ const rationalInverse = (i: number) => {
   );
 };
 
-/** [a, h, k, side of the domain, square root part of the check value] for f(x) = a(x − h)² + k. */
-const BRANCHES = [
-  [1, 3, -5, 1, 3],
-  [1, 4, 5, -1, 2],
-  [1, -1, 6, -1, 4],
-  [1, -3, -4, 1, 5],
-  [2, 1, 3, 1, 3],
-  [1, 5, -2, -1, 6],
-  [3, -2, 1, -1, 2],
-  [1, 3, 7, 1, 4],
-  [2, -4, -5, -1, 3],
-  [1, -6, 2, 1, 1],
-  [1, 7, -8, -1, 5],
-  [4, 3, -1, 1, 2],
-  [1, -2, 9, 1, 3],
-  [1, 6, -1, 1, 4],
-  [2, 5, -7, -1, 2],
-  [1, 8, 3, 1, 5],
-  [3, 1, -4, 1, 3],
-  [1, -5, -6, -1, 4],
-  [1, 2, -9, 1, 6],
-  [2, -3, 4, 1, 1],
-];
 const quadraticInverse = (i: number) => {
-  const [a, h, k, side, t] = at(BRANCHES, i);
+  // f(x) = a(x − h)² + k with a ≠ 1. The domain is on one side of h. The check point is t away from h.
+  const a = at([2, 3, 4, 5, 6], i);
+  const h = at([3, -4, 1, 5, -1, -6, 7, -2, 4, -3, 2, 6, -5], i);
+  const k0 = at([-5, 8, 3, -2, 1, -7, 4, 9, -4, 6, -1], i);
+  const k = k0 === h ? k0 + 10 : k0;
+  const side = i % 4 < 2 ? 1 : -1;
+  const t = 1 + ((i * 2) % 5);
   const rule = (s: number, inner: number) =>
-    `f⁻¹(x) = ${num(h)} ${s > 0 ? "+" : "−"} √${a === 1 ? `(x${plus(-inner)})` : `((x${plus(-inner)})/${a})`}`;
+    `f⁻¹(x) = ${num(h)} ${s > 0 ? "+" : "−"} √((x${plus(-inner)})/${a})`;
   const sets = ["y ≥", "y ≤"].flatMap((s) => [`${s} ${num(h)}`, `${s} ${num(k)}`]);
   const n = a * t * t + k;
   return q(
@@ -1133,70 +1076,6 @@ const quadraticInverse = (i: number) => {
       [`f⁻¹(${num(n)})`, h + side * t],
     ],
     "Exchange x and y and solve for y. The square root gives two branches. Keep the branch with outputs in the domain of f.",
-  );
-};
-
-const VERDICTS = [
-  "Yes. Both compositions equal x",
-  "No. Neither composition equals x",
-  "No. Only one composition equals x",
-];
-/** f(x) = mx + b and g(x) = (x + e)/n */
-const LINES = [
-  [2, -9, 9, 2],
-  [3, 6, 6, 3],
-  [-4, 11, -11, -4],
-  [5, -10, 5, 5],
-  [-2, 9, -9, -2],
-  [3, -6, 6, -3],
-  [4, -12, 12, 4],
-  [6, 5, 5, 6],
-  [-5, 8, -8, -5],
-  [2, 7, 7, 2],
-];
-/** n(x) = A/(x − B) and p(x) = A/x + C, with an input t. */
-const QUOTIENTS = [
-  [14, 6, 6, 2],
-  [8, 3, -3, 1],
-  [12, 5, 5, 4],
-  [10, -2, 2, 5],
-  [9, -1, -1, 3],
-  [15, 2, 4, 5],
-  [6, 4, 4, 2],
-  [18, 7, -7, 3],
-  [20, -3, -3, 5],
-  [16, 1, 3, 4],
-];
-const checkCompositions = (i: number) => {
-  const j = Math.floor(i / 2);
-  if (i % 2 === 0) {
-    const [m, b, e, n] = at(LINES, j);
-    const inverse = m === n && e === -b;
-    const size = Math.abs(n);
-    const inner = n > 0 ? `x${plus(e)}` : `${e === 0 ? "" : num(-e)}${e === 0 ? "−" : " − "}x`;
-    return q(
-      `Let f(x) = ${lead(m, "x")}${plus(b)} and g(x) = (${inner})/${size}. Simplify f(g(x)) and g(f(x)). Decide if f and g are inverse functions. Enter 0 for a constant term that is not there.`,
-      [
-        ["f(g(x)): number in front of x", m / n],
-        ["f(g(x)): constant term", (m * e) / n + b + 0],
-        ["g(f(x)): number in front of x", m / n],
-        ["g(f(x)): constant term", (b + e) / n + 0],
-        ["Are f and g inverse functions?", VERDICTS[inverse ? 0 : 1], VERDICTS],
-      ],
-      "To find f(g(x)), put the full rule of g into f in place of x. Then do the same for g(f(x)). Use the Distributive Property and combine like terms.",
-    );
-  }
-  const [A, B, C, t] = at(QUOTIENTS, j);
-  return q(
-    `Let n(x) = ${A}/(x${plus(-B)}) and p(x) = ${A}/x${plus(C)}. Simplify p(n(x)). It has the form x + c. Use n(p(${t})) as a check of the other order. Decide if n and p are inverse functions.`,
-    [
-      ["Value of c in p(n(x)) = x + c. Enter 0 if p(n(x)) = x", C - B],
-      ["Number that is not in the domain of p(n(x))", B],
-      [`p(${t})`, A / t + C],
-      [`n(p(${t})). You can enter a fraction such as 2/3`, A / (A / t + C - B)],
-      ["Are n and p inverse functions?", VERDICTS[C === B ? 0 : 1], VERDICTS],
-    ],
-    "Put the full rule of n into p in place of x. To divide by a fraction, multiply by its reciprocal. Then combine the constant terms.",
   );
 };
 
@@ -1304,11 +1183,21 @@ const reflectGraph = (i: number) => {
 export const b14: SkillQuestions[] = [
   {
     id: "math.us-hs.skill.identify-rate-change-and-concavity-on-intervals",
-    make: rotate(parabolaPart, curveIntervals, contextRates, rateDescription),
+    make: rotate(curveIntervals, rateDescription),
+  },
+  {
+    id: "math.us-hs.skill.compare-successive-rates-of-change-from-values",
+    make: rotate(parabolaPart, contextRates),
   },
   {
     id: "math.us-hs.skill.compute-and-interpret-average-rate-of-change",
-    make: rotate(ruleRate, contextRate, compareIntervals, missingOutput, nearPoints),
+    make: rotate(
+      averageRate(quadraticRule),
+      averageRate(sequenceRule),
+      averageRate(linearRule),
+      averageRate(quotientRule),
+      averageRate(cubicRule),
+    ),
   },
   {
     id: "math.us-hs.skill.apply-function-transformations-to-polynomial-functions",
@@ -1326,7 +1215,11 @@ export const b14: SkillQuestions[] = [
   },
   {
     id: "math.us-hs.skill.find-and-verify-inverse-functions",
-    make: rotate(rationalInverse, quadraticInverse, checkCompositions),
+    make: quadraticInverse,
+  },
+  {
+    id: "math.us-hs.skill.find-the-inverse-of-a-rational-function",
+    make: rationalInverse,
   },
   {
     id: "math.us-hs.skill.find-inverse-function-values-from-tables-and-graphs",

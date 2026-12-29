@@ -1,4 +1,4 @@
-import { q, type Chart, type Field } from "../im3-questions";
+import { q, type Field } from "../im3-questions";
 import { FORMS, type SkillQuestions } from "./types";
 
 type Question = ReturnType<typeof q>;
@@ -105,7 +105,7 @@ const matchInverseGraphs = rotate(
   (i) => {
     const [a, b] = at(crossings, i);
     return q(
-      "The graph shows the inverse of a linear function f. Select the function f. Then find the x-intercept of f.",
+      `The graph shows the inverse of a linear function f. Select the function f. Then calculate f(${num(-a)}).`,
       [
         select(
           i,
@@ -115,9 +115,9 @@ const matchInverseGraphs = rotate(
           `f(x) = ${line([b, a], b)}`,
           `f(x) = ${line([-b, a], -b)}`,
         ),
-        ["x-intercept of f (x-coordinate)", a],
+        [`f(${num(-a)})`, 2 * b],
       ],
-      "Read two points on the line. Exchange the coordinates of each point. The new points are on the graph of f.",
+      "Read two points on the line. Exchange the coordinates of each point. The new points are on the graph of f. Then substitute the input in the rule of f.",
       {
         kind: "curve",
         points: [
@@ -236,8 +236,9 @@ const interceptsOfInverses = rotate(
   },
   (i) => {
     const [[p, r], b] = at(slopeLines, i);
+    const s = p < 0 ? -1 : 1;
     return q(
-      `The function f(x) = ${line([p, r], b)} has an inverse. Find the intercepts of f⁻¹ without its rule.`,
+      `The graph of a linear function f has the equation ${standard([s * p, -s * r, -s * r * b])}. Find the intercepts of f⁻¹ without its rule.`,
       [
         [`x-intercept of f⁻¹ (x-coordinate)`, b],
         [`y-intercept of f⁻¹ (y-coordinate) ${FRACTION}`, (-b * r) / p],
@@ -374,7 +375,7 @@ const slopesOfInverses = rotate(
     const [[p, r], k] = at(slopeRates, i);
     const step = k * Math.abs(p) * r;
     return q(
-      `Let f(x) = ${line([p, r], at(CONSTANTS, i))}. The input of f increases by ${step}. Then the input of f⁻¹ also increases by ${step}. Use the slope of each function to find the changes of the outputs. A negative number shows a decrease.`,
+      `The equation ${standard([Math.abs(p), p < 0 ? r : -r, at(CONSTANTS, i) * r])} describes a linear function f. The input of f increases by ${step}. Then the input of f⁻¹ also increases by ${step}. Use the slope of each function to find the changes of the outputs. A negative number shows a decrease.`,
       [
         ["Change of the output of f", (p / r) * step],
         [`Slope of the graph of f⁻¹ ${FRACTION}`, r / p],
@@ -396,12 +397,14 @@ const inverseHint =
 const unknownParameters = rotate(
   (i) => {
     const [m, d] = at(conditions, i);
-    const c = at([10, 4, -6, 15, -9, 21, 1, -14], i);
+    const a = at([10, 4, -6, 15, -9, 21, 1, -14], i);
+    const k = 2 + (i % 4);
+    const c = m * d + k * a;
     return q(
-      `Let f(x) = ${term(m)} + a. The inverse function has the value f⁻¹(${num(c)}) = ${num(d)}. Find a.`,
+      `Let f(x) = ${term(m)} + ${k}a. The inverse function has the value f⁻¹(${num(c)}) = ${num(d)}. Find a.`,
       [
         [`Value of f(${num(d)})`, c],
-        ["a", c - m * d],
+        ["a", a],
       ],
       inverseHint,
     );
@@ -421,7 +424,7 @@ const unknownParameters = rotate(
   (i) => {
     const [n, d] = at(conditions, i + 38);
     const k = Math.abs(n);
-    const c = at([3, -2, 5, 1, -4, 6, -1], i);
+    const c = at([3, -2, 5, 1, -4, 6, -1, 7, -3, 4, 2], i);
     return q(
       `Let f(x) = (x + a)/${k}. The inverse function has the value f⁻¹(${num(c)}) = ${num(d)}. Find a. Then find f⁻¹(0).`,
       [
@@ -429,18 +432,6 @@ const unknownParameters = rotate(
         ["f⁻¹(0)", d - k * c],
       ],
       inverseHint,
-    );
-  },
-  (i) => {
-    const [a, d] = at(conditions, i + 51);
-    const b = at([14, -3, 8, -10, 5, 2, -6, 17], i);
-    return q(
-      `Let f(x) = ax + b. The inverse function has the values f⁻¹(${num(b)}) = 0 and f⁻¹(${num(a * d + b)}) = ${num(d)}. Find a and b.`,
-      [
-        ["a", a],
-        ["b", b],
-      ],
-      "Write each value of f⁻¹ as a value of f. The input 0 gives b immediately. Use b in the second equation.",
     );
   },
 );
@@ -652,113 +643,21 @@ const MIRROR = [
   "The graphs cross the line y = x at different points",
   "They cross y = x at one common point, but they are not mirror images",
 ];
-const MIRROR_LINES = [
-  "The line y = x, so g is the inverse of f",
-  "The x-axis, so g is not the inverse of f",
-  "The y-axis, so g is not the inverse of f",
-];
-/** The two ends of the graph of f and one grid point between them. */
-const segments: [Point, Point, Point][] = [
-  [
-    [-1, -3],
-    [3, 5],
-    [2, 3],
-  ],
-  [
-    [-4, 1],
-    [2, 4],
-    [-2, 2],
-  ],
-  [
-    [-2, 5],
-    [1, -1],
-    [-1, 3],
-  ],
-  [
-    [-3, 3],
-    [5, -1],
-    [-1, 2],
-  ],
-  [
-    [0, -4],
-    [3, 5],
-    [1, -1],
-  ],
-  [
-    [-5, -2],
-    [4, 1],
-    [-2, -1],
-  ],
-  [
-    [-1, 4],
-    [2, -5],
-    [1, -2],
-  ],
-  [
-    [1, -2],
-    [4, 4],
-    [3, 2],
-  ],
-  [
-    [-4, -4],
-    [4, 0],
-    [-2, -3],
-  ],
-  [
-    [-5, 3],
-    [1, 1],
-    [-2, 2],
-  ],
-];
-const reflections: ((p: Point) => Point)[] = [
-  ([x, y]) => [y, x],
-  ([x, y]) => [x, 0 - y],
-  ([x, y]) => [0 - x, y],
-];
-
-const verifyWithMirrorLine = rotate(
-  (i) => {
-    const kind = i % 3;
-    const { f, g, b, zero, c, meet } = at(graphPairs[kind], Math.floor(i / 3));
-    return q(
-      `Draw the graphs of f(x) = ${f}, g(x) = ${g} and y = x on one coordinate plane. Use the graphs to decide if f and g are inverse functions.`,
-      [
-        ["y-intercept of f (y-coordinate)", b],
-        ["x-intercept of g (x-coordinate)", zero],
-        ["x-coordinate of the point where f crosses y = x", c],
-        ["x-coordinate of the point where g crosses y = x", meet],
-        ["Conclusion", MIRROR[kind], MIRROR],
-      ],
-      "Draw each line from its y-intercept and its slope. A point on the line y = x is its own mirror image. The mirror image of (0, b) is (b, 0).",
-    );
-  },
-  (i) => {
-    // The third round uses the mirror images of the segments, so that each picture is new.
-    const [P, Q, R] = at(segments, i).map(([x, y]): Point => [
-      x,
-      i < 2 * segments.length ? y : 0 - y,
-    ]);
-    const kind = i % 3;
-    const image = reflections[kind];
-    const [P2, Q2, R2] = [image(P), image(Q), image(R)];
-    const show: Chart = {
-      kind: "curve",
-      points: [P, Q],
-      comparison: [P2, Q2],
-      description: `The solid straight line goes from ${pt(P)} to ${pt(Q)}. The dashed straight line goes from ${pt(P2)} to ${pt(Q2)}.`,
-    };
-    return q(
-      `The solid line is the graph of f. The dashed line is the graph of g. Both functions are linear. Read the graph. Find the mirror line between the two graphs. Use it to decide if g is the inverse of f.`,
-      [
-        [`y-coordinate on the solid line at x = ${num(R[0])}`, R[1]],
-        [`y-coordinate on the dashed line at x = ${num(R2[0])}`, R2[1]],
-        ["Mirror line and conclusion", MIRROR_LINES[kind], MIRROR_LINES],
-      ],
-      "Compare the end points of the two lines. For the mirror line y = x, the two coordinates of each point change places.",
-      show,
-    );
-  },
-);
+const verifyWithMirrorLine = rotate((i) => {
+  const kind = i % 3;
+  const { f, g, b, zero, c, meet } = at(graphPairs[kind], Math.floor(i / 3));
+  return q(
+    `Draw the graphs of f(x) = ${f}, g(x) = ${g} and y = x on one coordinate plane. Use the graphs to decide if f and g are inverse functions.`,
+    [
+      ["y-intercept of f (y-coordinate)", b],
+      ["x-intercept of g (x-coordinate)", zero],
+      ["x-coordinate of the point where f crosses y = x", c],
+      ["x-coordinate of the point where g crosses y = x", meet],
+      ["Conclusion", MIRROR[kind], MIRROR],
+    ],
+    "Draw each line from its y-intercept and its slope. A point on the line y = x is its own mirror image. The mirror image of (0, b) is (b, 0).",
+  );
+});
 
 // ---------- 162: verify an inverse with reversed ordered pairs ----------
 
@@ -778,38 +677,6 @@ const REVERSED = [
   "g reverses both pairs, so g is the inverse of f",
   "g reverses only one pair, so g is not the inverse of f",
   "g reverses neither pair, so g is not the inverse of f",
-];
-const relations: Point[][] = [
-  [
-    [-3, 2],
-    [-1, 8],
-    [1, 14],
-    [3, 20],
-  ],
-  [
-    [5, -3],
-    [2, -9],
-    [-1, -15],
-    [-4, -21],
-  ],
-  [
-    [4, 6],
-    [3, 1],
-    [2, -4],
-    [1, -9],
-  ],
-  [
-    [-5, 13],
-    [6, 10],
-    [3, 11],
-    [-10, 14],
-  ],
-  [
-    [-4, -49],
-    [8, 35],
-    [-1, -28],
-    [4, 7],
-  ],
 ];
 const strips: [string, number][] = [
   ["A machine cuts # cm from each strip of paper", 6],
@@ -838,27 +705,6 @@ const verifyWithPairs = rotate(
         ["Result of the check", REVERSED[kind], REVERSED],
       ],
       "Find the output of f for the first input. Use this output as the input of g. Compare the result with the first input. Then do the same for the second input.",
-    );
-  },
-  (i) => {
-    const points = at(relations, i);
-    const bad = (i * 3 + Math.floor(i / 5)) % 4;
-    const [x, y] = points[bad];
-    const wrong: Point = [
-      [y, 0 - x],
-      [x, y],
-      [0 - y, x],
-    ][i % 3] as Point;
-    const inverse = points.map(([a, b], j): Point => (j === bad ? wrong : [b, a]));
-    const shown = turn(inverse, 1 + (i % 3)).map(pt);
-    return q(
-      `Relation R is {${points.map(pt).join(", ")}}. A student writes {${shown.join(", ")}} for the inverse of R. One pair is not correct. Find this pair and correct it.`,
-      [
-        ["Pair that is not correct", pt(wrong), shown],
-        ["First coordinate of the correct pair", y],
-        ["Second coordinate of the correct pair", x],
-      ],
-      "For each pair (a, b) of R, look for the pair (b, a) in the answer of the student.",
     );
   },
   (i) => {
@@ -1110,8 +956,7 @@ const reciprocalOrder = rotate(
 
 /** An inequality with one multiplication or division and an integer solution: [text, operation, reverse the symbol?, wrong number]. */
 type Step = { text: string; s: string; answer: number; reverses: boolean; wrong: number };
-const oneStep = (i: number, name: string): Step => {
-  const kind = i % 4;
+const oneStep = (i: number, kind: number, name: string): Step => {
   const m = [3, 4, 2, 5, 6, 7][Math.floor(i / 4) % 6];
   const n = [-7, 5, -4, 8, -9, 6, -3][i % 7];
   const s = SYMBOLS[(i + Math.floor(i / 4)) % 4];
@@ -1135,59 +980,30 @@ const FOUND = [
   "The student used the wrong operation to find the number",
   "There is no error",
 ];
-const NAMES = [
-  ["Marty", "Heath"],
-  ["Ana", "Luis"],
-  ["Priya", "Tom"],
-  ["Omar", "Jade"],
-  ["Nina", "Carl"],
-];
 
-const diagnoseErrors = rotate(
-  (i) => {
-    const v = at(["m", "x", "t", "n", "w"], i);
-    const { text, s, answer, reverses, wrong } = oneStep(i, v);
-    const kind =
-      [0, 2, 3, 0, 2, 3, 3][i % 7] === 0 ? (reverses ? 1 : 0) : [0, 2, 3, 0, 2, 3, 3][i % 7];
-    const written = `${v} ${kind < 2 ? reversed(s) : s} ${num(kind === 2 ? wrong : answer)}`;
-    return q(
-      `A student solves ${text} and writes ${written}. Check the work. Describe the error, if there is one. Then give the correct solution with ${v} on the left side.`,
-      [
-        ["Result of your check", FOUND[kind], FOUND],
-        symbolField(`Symbol in the correct solution (${v} ? number)`, s),
-        ["Number in the correct solution", answer],
-      ],
-      "Solve the inequality yourself. The symbol reverses only when you multiply or divide both sides by a negative number. Test one number.",
-    );
-  },
-  (i) => {
-    const v = at(["y", "a", "p", "c", "k"], i);
-    const { text, s, answer, wrong } = oneStep(i * 5 + 3 + Math.floor(i / 6), v);
-    const [first, second] = at(NAMES, i);
-    const ok = `${v} ${s} ${num(answer)}`;
-    const errors = [`${v} ${reversed(s)} ${num(answer)}`, `${v} ${s} ${num(wrong)}`];
-    const kind = [0, 1, 2, 1, 0, 2][i % 6];
-    const said =
-      kind === 0
-        ? [ok, errors[i % 2]]
-        : kind === 1
-          ? [errors[(i + 1) % 2], ok]
-          : [errors[0], errors[1]];
-    return q(
-      `${first} and ${second} solve ${text} in different ways. ${first} gets ${said[0]}. ${second} gets ${said[1]}. Decide who is correct. Then give the correct solution with ${v} on the left side.`,
-      [
-        [
-          "Correct student",
-          [`Only ${first}`, `Only ${second}`, "Neither student"][kind],
-          [`Only ${first}`, `Only ${second}`, "Neither student"],
-        ],
-        symbolField(`Symbol in the correct solution (${v} ? number)`, s),
-        ["Number in the correct solution", answer],
-      ],
-      "Solve the inequality yourself first. Then test a number from the solution of each student in the original inequality.",
-    );
-  },
-);
+const diagnoseErrors = rotate((i) => {
+  const v = at(["m", "x", "t", "n", "w"], i);
+  // One inequality has a positive factor and the other one has a negative factor.
+  const first = oneStep(i, i % 2 ? 2 : 0, v);
+  const second = oneStep(3 * i + 5, i % 4 < 2 ? 1 : 3, v);
+  const steps = i % 3 === 1 ? [second, first] : [first, second];
+  const kinds = [at([3, 0, 2, 0, 2], i), at([0, 2, 0, 3, 0, 3, 2], i)].map((kind, j) =>
+    kind === 0 && steps[j].reverses ? 1 : kind,
+  );
+  const written = steps.map(
+    ({ s, answer, wrong }, j) =>
+      `${v} ${kinds[j] < 2 ? reversed(s) : s} ${num(kinds[j] === 2 ? wrong : answer)}`,
+  );
+  return q(
+    `A student solves two inequalities. A: The student solves ${steps[0].text} and writes ${written[0]}. B: The student solves ${steps[1].text} and writes ${written[1]}. Check each solution. Describe the error, if there is one. Then give the correct solutions with ${v} on the left side.`,
+    steps.flatMap(({ s, answer }, j): Field[] => [
+      [`${"AB"[j]}: result of your check`, FOUND[kinds[j]], FOUND],
+      symbolField(`${"AB"[j]}: symbol in the correct solution (${v} ? number)`, s),
+      [`${"AB"[j]}: number in the correct solution`, answer],
+    ]),
+    "Solve each inequality yourself. The symbol reverses only when you multiply or divide both sides by a negative number. Test one number.",
+  );
+});
 
 // ---------- 167: solve and graph one-step inequalities ----------
 
@@ -1197,19 +1013,17 @@ const toGraph = (i: number, v: string): [string, string, Ratio] => {
   const s = SYMBOLS[(i + Math.floor(i / 5)) % 4];
   const n = [-5, 4, -8, 7, 3, -2, 9, -6][i % 8];
   const m = [2, 5, 3, 4, 6][Math.floor(i / 2) % 5];
-  const back = reversed(s);
   const d = at(DECIMALS, i + Math.floor(i / 6));
   const tenths = Math.round(10 * d);
   return (
     [
       [`${v} + ${d} ${s} ${num((10 * n + tenths) / 10)}`, s, [n, 1]],
-      [`${term(m, 1, v)} ${s} ${num(m * n)}`, s, [n, 1]],
-      [`${num(-m * n)} ${s} ${term(-m, 1, v)}`, s, [n, 1]],
       [`${v} − ${m} ${s} ${num(n + 0.5)}`, s, [2 * (n + m) + 1, 2]],
-      [`${v}/(−${m}) ${s} ${num(n)}`, back, [-m * n, 1]],
-      [`${term(2 * m, 1, v)} ${s} ${num(m * (2 * n + 1))}`, s, [2 * n + 1, 2]],
+      [`${num(n - m)} ${s} ${v} − ${m}`, reversed(s), [n, 1]],
+      [`${v} + 1/${m} ${s} ${fr(n + 1, m)}`, s, [n, m]],
+      [`${num(n + m)} ${s} ${v} + ${m}`, reversed(s), [n, 1]],
     ] as [string, string, Ratio][]
-  )[i % 6];
+  )[i % 5];
 };
 const integerField = (s: string, [p, r]: Ratio): Field => {
   const b = p / r;
@@ -1229,7 +1043,7 @@ const solveAndGraph = (i: number) => {
       ["Shaded side of the circle", side(s) === "left" ? "Left" : "Right", ["Left", "Right"]],
       integerField(s, boundary),
     ],
-    "Isolate the variable first. Decide if the symbol must reverse. Then decide if the boundary number is a solution.",
+    "Isolate the variable first. If the variable is on the right side, write the solution again with the variable on the left side. Then decide if the boundary number is a solution.",
   );
 };
 
@@ -1621,20 +1435,6 @@ const literalInequalities = rotate(
       literalHint,
     );
   },
-  (i) => {
-    const a = [-3, 4, -6, 2, 5, -2, 8, -5, 3, -4, 6, 10, -8, 7, -7][i % 15];
-    const t = [-4, 5, 2, -9, -6, 7, 3][i % 7];
-    const s = SYMBOLS[(3 * i + Math.floor(i / 4)) % 4];
-    return q(
-      `The inequality ax ${s} ${num(a * t)} has the solution x ${a < 0 ? reversed(s) : s} ${num(t)}. Find the sign of a from the two symbols. Find the value of a. Then solve the inequality again with the opposite of this value in place of a.`,
-      [
-        ["Value of a", a],
-        symbolField("New symbol (x ? number)", a < 0 ? s : reversed(s)),
-        ["New number", -t],
-      ],
-      "Compare the two symbols first. The boundary number makes the two sides of the inequality equal.",
-    );
-  },
 );
 
 // ---------- 180: dependent lengths in triangles and rectangles ----------
@@ -1714,61 +1514,22 @@ const builders: [number, number, number][] = [
   [-5, 4, -9],
   [-6, -1, 2],
 ];
-const FOUR = ["Inequality 1", "Inequality 2", "Inequality 3", "Inequality 4"];
 
-const constructInequalities = rotate(
-  (i) => {
-    const [t, s] = at(targets, i);
-    const [k, h, c] = at(builders, i);
-    return q(
-      `A graph on a number line has ${circle(s) === "open" ? "an" : "a"} ${graphText(s, num(t))}. Construct an inequality with this solution set. The left side must be ${join(bracket([k, h]), num(c))}. Then the solution needs the Distributive Property, the Addition or Subtraction Property and the Division Property. Complete the inequality.`,
-      [
-        symbolField(`Symbol after ${join(bracket([k, h]), num(c))}`, k < 0 ? reversed(s) : s),
-        ["Number on the right side", k * (t + h) + c],
-      ],
-      "The boundary number must make the two sides equal. The sign of the factor before the parentheses decides the direction of the symbol.",
-    );
-  },
-  (i) => {
-    const [t, s] = at(targets, i + 13);
-    const [k, h0, c] = at(builders, i + 4);
-    const h = t + h0 === 0 ? h0 + 1 : h0;
-    return q(
-      `Construct an inequality with the solution x ${s} ${num(t)}. Use the form k(x ${h < 0 ? "−" : "+"} ${Math.abs(h)}) ${c < 0 ? "−" : "+"} ${Math.abs(c)} ${k < 0 ? reversed(s) : s} ${num(k * (t + h) + c)}. Find the number k. Then find the constant term on the left side after you use the Distributive Property and combine like terms.`,
-      [
-        ["k", k],
-        ["Constant term on the left side", k * h + c],
-      ],
-      "The boundary number makes the two sides equal. Substitute it for x and find k. Then check the direction of the symbol.",
-    );
-  },
-  (i) => {
-    const [t, s] = at(targets, i + 5);
-    const [k, h, c] = at(builders, i + 2);
-    const sk = k < 0 ? reversed(s) : s;
-    const right = k * (t + h);
-    const p = Math.abs(k) + 1;
-    const shift = [2, -1, 3, -2, 1, -3, 4][i % 7];
-    const wrongRight = right + shift * k;
-    const list = [
-      `${join(bracket([k, h]), num(c))} ${sk} ${num(right + c)}`,
-      `${join(term(p), num(c))} ${s} ${num(p * t + c)}`,
-      `${join(bracket([k, h]), num(c))} ${reversed(sk)} ${num(right + c)}`,
-      `${join(bracket([k, h]), num(c))} ${sk} ${num(wrongRight + c)}`,
-    ];
-    const order = at(ORDERS, i + 1);
-    const place = (n: number) => FOUR[order.indexOf(n)];
-    return q(
-      `A graph on a number line has ${circle(s) === "open" ? "an" : "a"} ${graphText(s, num(t))}. Compare these inequalities with the graph.\n${order.map((n, j) => `${FOUR[j]}: ${list[n]}`).join("\n")}`,
-      [
-        ["Correct solution set, and the solution uses the Distributive Property", place(0), FOUR],
-        ["Correct solution set, but there are no parentheses to remove", place(1), FOUR],
-        [`Boundary number in the solution of ${place(3).toLowerCase()}`, t + shift],
-      ],
-      "Test the boundary number of the graph in each inequality. Then test one shaded number.",
-    );
-  },
-);
+const constructInequalities = rotate((i) => {
+  const [t, s] = at(targets, i);
+  const [k, h0, c] = at(builders, i + 4 * Math.floor(i / 24));
+  const h = t + h0 === 0 ? h0 + 1 : h0;
+  const left = `k(x ${h < 0 ? "−" : "+"} ${Math.abs(h)}) ${c < 0 ? "−" : "+"} ${Math.abs(c)}`;
+  return q(
+    `A graph on a number line has ${circle(s) === "open" ? "an" : "a"} ${graphText(s, num(t))}. Construct an inequality with this solution set. The left side must be ${left}. The right side must be ${num(k * (t + h) + c)}. Find the number k and the symbol. Then use the Distributive Property on the left side and combine like terms. Find the constant term.`,
+    [
+      ["k", k],
+      symbolField("Symbol between the left side and the right side", k < 0 ? reversed(s) : s),
+      ["Constant term on the left side", k * h + c],
+    ],
+    "The boundary number makes the two sides equal. Substitute it for x and find k. The sign of k decides the direction of the symbol.",
+  );
+});
 
 // ---------- 184: explain each step of a solution ----------
 

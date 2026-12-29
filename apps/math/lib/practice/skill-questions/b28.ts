@@ -116,6 +116,7 @@ const outside4 = (v: string) => [
   `${v} < p or ${v} ≥ q`,
   `${v} ≤ p or ${v} ≥ q`,
 ];
+const small = (s: string) => s[0].toLowerCase() + s.slice(1);
 const FORM = "Solution set (p is the smaller endpoint, q is the larger endpoint)";
 const form = (out: boolean, pc: boolean, qc: boolean, v = "x", options?: string[]): Field => {
   const k = (pc ? 1 : 0) + (qc ? 2 : 0);
@@ -274,35 +275,6 @@ const unitIntervals = rotate(
         boundField(p.inverse, sym, N),
       ],
       "Find the possible number of intervals first. This number does not depend on a. Then change the number of intervals into x.",
-    );
-  },
-  (i) => {
-    const { s, F, r, N, p, sym, L } = intervalSetup(i, 2);
-    const a = at([2, 4, 5, 3, 8], i);
-    const x = p.inverse ? N / a : N * a;
-    const word = p.least ? "least" : "greatest";
-    return q(
-      `${p.text} ${p.limit(money(L))} The ${word} possible value of x is ${frac(x)} ${p.unit}. Find the ${word} possible number of intervals. Then find a.`,
-      [
-        [`${extreme(p)} number of intervals in x`, N],
-        ["Value of a", a],
-        modelField(s, F, r, sym, L),
-      ],
-      "Use the money limit to find the number of intervals. Then compare this number with the given value of x.",
-    );
-  },
-  (i) => {
-    const { s, F, r, N, p, sym, L } = intervalSetup(i, 3);
-    const extra = at([2, 4, 3, 5], i);
-    const later = round(L + extra * r);
-    return q(
-      `${p.text} There is a money limit L. The solution of the inequality is ${bound(p.inverse, sym, N)}. Find L. Then the limit changes to ${money(later)}. Find the new solution.`,
-      [
-        [p.least ? "First least payment, in dollars" : "First greatest cost, in dollars", L],
-        modelField(s, F, r, sym, "L"),
-        [`New solution, x ${sym} ${p.inverse ? "N/a" : "N × a"}. Value of N`, N + extra],
-      ],
-      "The number in the solution is the number of intervals. Find the money for this number of intervals.",
     );
   },
 );
@@ -606,13 +578,6 @@ const boundedModel = (
     three(l, !s1, wrong, !s2, u),
   );
 };
-const packs: [string, string, string, string, number, number][] = [
-  ["An empty box has a mass of", "Each book has a mass of", "kg", "books", 2, 3],
-  ["An empty crate has a mass of", "Each melon has a mass of", "kg", "melons", 5, 4],
-  ["A cart has a mass of", "Each bag of sand has a mass of", "kg", "bags of sand", 18, 7],
-  ["An empty tray has a mass of", "Each cup has a mass of", "g", "cups", 250, 90],
-  ["A base has a height of", "Each block has a height of", "cm", "blocks", 14, 6],
-];
 const flows: [string, string, string, number, number][] = [
   [
     "A tank contains C liters of water. Water enters at R liters per minute. Let x be the time in minutes.",
@@ -643,58 +608,10 @@ const flows: [string, string, string, number, number][] = [
     5,
   ],
 ];
-const drains: [string, string, string, number, number][] = [
-  [
-    "A tank contains C liters of water. Water leaves at R liters per minute. Let x be the time in minutes.",
-    "The volume",
-    "liters",
-    500,
-    12,
-  ],
-  [
-    "A candle is C millimeters high. It becomes R millimeters shorter each hour. Let x be the time in hours.",
-    "The height",
-    "millimeters",
-    240,
-    16,
-  ],
-  [
-    "A battery has C units of charge. It loses R units each hour. Let x be the time in hours.",
-    "The charge",
-    "units",
-    100,
-    6,
-  ],
-];
 const fill = (text: string, c: number, r: number) =>
   text.replace(" C ", ` ${c} `).replace(" R ", ` ${r} `);
 
 const boundedModels = rotate(
-  (i) => {
-    const [first, each, unit, items, c0, r] = at(packs, i);
-    const c = c0 + Math.floor(i / 5) * (c0 > 100 ? 20 : 1);
-    const lo = 3 + (i % 4);
-    const hi = lo + 3 + ((i * 2) % 5);
-    const strict = [i % 3 === 0, i % 4 === 1];
-    const L = c + r * lo - ((i * 2) % r);
-    const U = c + r * hi + ((i * 3) % r);
-    const ok = (n: number) => {
-      const t = c + r * n;
-      return (strict[0] ? t > L : t >= L) && (strict[1] ? t < U : t <= U);
-    };
-    const good = Array.from({ length: 40 }, (_, n) => n).filter(ok);
-    const total = unit === "cm" ? "height" : "mass";
-    return q(
-      `${first} ${c} ${unit}. ${each} ${r} ${unit}. The total ${total} must be ${lowPhrase(strict[0])} ${L} ${unit} and ${highPhrase(strict[1])} ${U} ${unit}. Let x be the number of ${items}. Write a compound inequality and solve it. Use only whole numbers of ${items}.`,
-      [
-        boundedModel([L, U], strict, lin(r, c), lin(c, r)),
-        [`Least possible number of ${items}`, good[0]],
-        [`Greatest possible number of ${items}`, good[good.length - 1]],
-        [`Number of different possible values of x`, good.length],
-      ],
-      "Write an expression for the total. Put it between the two limits. After you solve, keep only the whole numbers in the solution set.",
-    );
-  },
   (i) => {
     const [text, what, unit, c0, r0] = at(flows, i);
     const c = c0 + 2 * Math.floor(i / 4);
@@ -731,24 +648,6 @@ const boundedModels = rotate(
         form(false, !strict[0], !strict[1], "x", inside4("x")),
       ],
       "The mean is the sum of the scores divided by the number of scores. First multiply all three parts to remove the fraction.",
-    );
-  },
-  (i) => {
-    const [text, what, unit, c0, r0] = at(drains, i);
-    const c = c0 + 10 * Math.floor(i / 3);
-    const r = r0 + (i % 2);
-    const lo = at([2, 3.5, 4, 1.5, 5], i);
-    const hi = lo + at([4, 5, 3.5, 6], i);
-    const strict = [i % 2 === 1, i % 4 < 2];
-    const [L, U] = [c - r * hi, c - r * lo];
-    return q(
-      `${fill(text, c, r)} ${what} must be ${lowPhrase(strict[0])} ${num(L)} ${unit} and ${highPhrase(strict[1])} ${num(U)} ${unit}. Write a compound inequality and solve it for x.`,
-      [
-        boundedModel([L, U], strict, lin(-r, c), lin(r, c)),
-        ...ends(lo, hi),
-        form(false, !strict[1], !strict[0], "x", inside4("x")),
-      ],
-      "The quantity decreases, so the rate is negative. Remember what division by a negative number does to an inequality symbol.",
     );
   },
 );
@@ -843,28 +742,6 @@ const exteriorModels = rotate(
       "Write an expression for the total. Solve the two inequalities separately. Then keep only the whole numbers.",
     );
   },
-  (i) => {
-    const down = i % 2 === 1;
-    const [text, what, unit, c0, r0] = down
-      ? at(drains, Math.floor(i / 2))
-      : at(flows, Math.floor(i / 2));
-    const c = c0 + (i % 3) * 2;
-    const r = r0 + Math.floor(i / 6);
-    const lo = at([3, 2.5, 4, 5.5, 2], i);
-    const hi = lo + at([4, 3, 5.5, 2.5], i);
-    const [A, B] = down ? [c - r * hi, c - r * lo] : [c + r * lo, c + r * hi];
-    const inclusive = i % 4 < 2;
-    const rule = lin(down ? -r : r, c);
-    return q(
-      `${fill(text, c, r)} Here x is 0 or more. ${what} is safe from ${num(A)} to ${num(B)} ${unit}, ${inclusive ? "and the two limits are safe" : "but the two limits are not safe"}. An alarm sounds when ${what.toLowerCase()} is not safe. Write and solve a compound inequality for the times when the alarm sounds. You do not need to write x ≥ 0 in the solution set.`,
-      [
-        outerModel([A, B], [inclusive, inclusive], rule, lin(down ? r : -r, c)),
-        ...ends(lo, hi),
-        form(true, !inclusive, !inclusive, "x", evenForms("x")),
-      ],
-      "The alarm sounds outside the safe range. Decide if a limit starts the alarm. Then solve the two inequalities.",
-    );
-  },
 );
 
 // ---------- 193: overlap, absorption and special sets ----------
@@ -879,44 +756,43 @@ const COEFFICIENTS = [
   [2, 9],
 ];
 const VARIABLES = ["x", "m", "n", "t", "y"];
+/** Each form has the intersection and the union, so that both words are necessary. */
 const specialSets = (position: number) => (i: number) => {
-  const joinFor: Join[][] = [
-    ["and", "or"],
-    ["or", "or", "and"],
-    ["and", "and", "or"],
-    ["or", "and"],
-    ["or", "and"],
-  ];
-  const join = at(joinFor[position], i);
   let [a, b] = rays(position, i * 2 + 1);
   if (position === 4) {
     const e = a[1];
-    [a, b] =
-      join === "or"
-        ? [
-            ["<", e],
-            [">", e],
-          ]
-        : [
-            ["≤", e],
-            [i % 4 === 1 ? "≥" : ">", e],
-          ];
+    [a, b] = at(
+      [
+        [
+          ["<", e],
+          [">", e],
+        ],
+        [
+          ["≤", e],
+          ["≥", e],
+        ],
+        [
+          ["≤", e],
+          [">", e],
+        ],
+      ] as [Ray, Ray][],
+      i,
+    );
   }
   const v = at(VARIABLES, i);
   const [k1, b1] = at(COEFFICIENTS, i * 2 + position);
   const [k2, b2] = at(COEFFICIENTS, i * 3 + position + 3);
-  const correct = combine(join, a, b);
-  const others = [combine(join === "and" ? "or" : "and", a, b), [ray(a)], [ray(b)]].map((s) =>
-    show(s, v),
-  );
+  const [both, any] = [combine("and", a, b), combine("or", a, b)].map((s) => show(s, v));
+  const sets = [both, any, ALL, NONE, show([ray(a)], v), show([ray(b)], v)];
   return q(
-    `Solve ${half(a, k1, b1, v, i % 3 === 0)} ${join} ${half(b, k2, b2, v, i % 4 === 3)}. Write the solution set in the simplest form.`,
+    `Inequality A is ${half(a, k1, b1, v, i % 3 === 0)}. Inequality B is ${half(b, k2, b2, v, i % 4 === 3)}. Solve A and B. Then write the solution set of “A and B” and the solution set of “A or B” in the simplest form.`,
     [
-      ["Endpoint of the solution of the first inequality", a[1]],
-      ["Endpoint of the solution of the second inequality", b[1]],
-      pick("Simplest solution set", show(correct, v), ALL, NONE, ...others),
+      ["Endpoint of the solution of A", a[1]],
+      ["Endpoint of the solution of B", b[1]],
+      pick("Simplest solution set of “A and B”", both, ...sets),
+      pick("Simplest solution set of “A or B”", any, ...sets),
     ],
-    `Solve each inequality separately. Draw the two rays on one number line. The word “${join}” tells you which numbers to keep.`,
+    "Solve each inequality separately. Draw the two rays on one number line. For “and”, keep the numbers in both rays. For “or”, keep the numbers in one or both rays.",
   );
 };
 const simplifySets = rotate(
@@ -985,10 +861,10 @@ const solveThree = (kind: number) => (i: number) => {
     "Do the same operation on the left part, the middle part and the right part. Check if an operation changes the direction of the symbols.",
   );
 };
-const threeParts = rotate(solveThree(0), solveThree(1), solveThree(2), solveThree(3));
+const threeParts = rotate(solveThree(0), solveThree(1), solveThree(3));
 
-/** Two inequalities with the interval p to q, or the two outer rays, as their solution. */
-const joined = (join: Join, negative: boolean) => (i: number) => {
+/** Two inequalities with the two outer rays as their solution. */
+const outerRays = (negative: boolean, i: number) => {
   const v = at(VARIABLES, i * 2 + (negative ? 1 : 0));
   const [k1, b1] = at(
     [
@@ -1005,38 +881,38 @@ const joined = (join: Join, negative: boolean) => (i: number) => {
       [6, -5],
       [2, 1],
     ],
-    i + (join === "or" ? 1 : 0),
+    i + 1,
   );
-  const offset = join === "or" ? 3 : 0;
-  const p = -7 + ((i * 4 + offset) % 9) + (negative && i % 2 === 0 ? 1 / k1 : 0);
-  const end = Math.floor(p) + 3 + ((i * 3 + offset) % 6) + (!negative && i % 3 === 1 ? 1 / k2 : 0);
+  const p = -7 + ((i * 4 + 3) % 9) + (negative && i % 2 === 0 ? 1 / k1 : 0);
+  const end = Math.floor(p) + 3 + ((i * 3 + 3) % 6) + (!negative && i % 3 === 1 ? 1 / k2 : 0);
   const [c1, c2] = [i % 2 === 0, Math.floor(i / 2) % 2 === 1];
-  const first: Ray = [join === "and" ? more(!c1) : less(!c1), p];
-  const second: Ray = [join === "and" ? less(!c2) : more(!c2), end];
+  const first: Ray = [less(!c1), p];
+  const second: Ray = [more(!c2), end];
   const one = half(first, negative ? -k1 : k1, b1, v, i % 5 === 2);
   const two = half(second, negative && i % 3 === 0 ? -k2 : k2, b2, v, i % 4 === 3);
+  return {
+    text: i % 3 === 2 ? `${two} or ${one}` : `${one} or ${two}`,
+    p,
+    end,
+    fields: [...ends(p, end, v), form(true, c1, c2, v)],
+  };
+};
+const solveCompound = (i: number) => {
+  const v = at(VARIABLES, i + 2);
+  const t = threePart(i % 4, i + 5, v);
+  const o = outerRays(i % 2 === 1, i);
+  const first = [...ends(t.p, t.q, v), form(false, t.closed[0], t.closed[1], v)];
   return q(
-    `Solve ${i % 3 === 2 ? `${two} ${join} ${one}` : `${one} ${join} ${two}`}.${fractionNote(p, end)}`,
-    [...ends(p, end, v), form(join === "or", c1, c2, v)],
-    `Solve each inequality separately. Then use the word “${join}” to combine the two solution sets.`,
+    `Part 1: Solve ${t.text}. Part 2: Solve ${o.text}. In each part, p is the smaller endpoint and q is the larger endpoint.${fractionNote(t.p, t.q, o.p, o.end)}`,
+    [first, o.fields].flatMap((fields, k) =>
+      fields.map(([label, ...rest]): Field => [
+        `Part ${k + 1}: ${label === FORM ? "solution set" : small(label)}`,
+        ...rest,
+      ]),
+    ),
+    "In part 1, do the same operation on all three parts until the variable is alone in the middle. In part 2, solve each inequality separately. The word “or” joins the two solution sets.",
   );
 };
-const solveCompound = rotate(
-  joined("and", false),
-  joined("or", false),
-  (i) => {
-    const v = at(VARIABLES, i + 2);
-    const t = threePart(i % 2 === 0 ? 0 : 3, i + 5, v);
-    return q(
-      `Solve ${t.text}.${fractionNote(t.p, t.q)}`,
-      [...ends(t.p, t.q, v), form(false, t.closed[0], t.closed[1], v)],
-      "Do the same operation on all three parts until the variable is alone in the middle.",
-    );
-  },
-  joined("or", true),
-  joined("and", true),
-  (i) => joined("or", false)(i + 13),
-);
 
 // ---------- 198: inequalities from number-line graphs ----------
 
@@ -1187,65 +1063,61 @@ const rewriteAbs = (out: boolean) => {
         : "The expression inside the bars is near 0. Find the two numbers that limit it. Then do each operation on all parts.",
     );
   };
-  return rotate(one(0, false), one(1, false), one(2, false), one(3, false), one(1, true));
+  return out
+    ? rotate(one(0, false), one(1, false), one(2, false), one(3, false), one(1, true))
+    : rotate(one(0, false), one(1, false), one(3, false), one(1, true));
 };
 
 // ---------- 199: equivalence of absolute value and compound inequalities ----------
 
+const turnTo = <T>(list: T[], n: number): T[] => [...list.slice(n), ...list.slice(0, n)];
 const RELATIONS = [
   "The two solution sets are equal",
   "B contains all solutions of A and also other numbers",
   "A contains all solutions of B and also other numbers",
   "Each set contains a number that is not in the other set",
 ];
-const equivalence = (out: boolean) => (i: number) => {
-  const s = out ? more(i % 2 === 0) : less(i % 2 === 0);
+const equivalence = (i: number) => {
+  const strict = i % 2 === 0;
   const k = at([1, 2, 1, 3], i);
   const p = -6 + ((i * 5) % 7);
   const r = p + 2 * (2 + ((i * 3) % 4));
-  const a: Abs = { k, b: (-k * (p + r)) / 2, d: 1, s, c: (k * (r - p)) / 2, v: "x" };
-  const c = closed(s);
-  // The two rays of an equivalent compound inequality.
-  const [left, right]: [Ray, Ray] = out
-    ? [
-        [less(!c), p],
-        [more(!c), r],
-      ]
-    : [
-        [more(!c), p],
-        [less(!c), r],
-      ];
-  const variant = (i + (out ? 0 : 2)) % 5;
-  const wider = out === (variant === 3);
-  const [one, join]: [Ray, Join] = (
-    [
-      [left, out ? "or" : "and"],
-      [[FLIP[left[0]], p], out ? "or" : "and"],
-      [[left[0], p], out ? "or" : "and"],
-      [[left[0], p + (wider ? 1 : -1)], out ? "or" : "and"],
-      [[left[0], p + (wider ? 1 : -1)], out ? "or" : "and"],
-    ] as [Ray, Join][]
-  )[variant];
-  // Variant 2 changes only whether the right endpoint is included.
-  const two: Ray = variant === 2 ? [TOGGLE[right[0]], r] : right;
+  const a: Abs = { k, b: (-k * (p + r)) / 2, d: 1, s: less(strict), c: (k * (r - p)) / 2, v: "x" };
+  // Variant 0 is equivalent to A. Variant 1 has the wrong direction, variant 2 has the wrong
+  // symbol at one endpoint, and variants 3 and 4 have a different endpoint.
+  const variant = (i + Math.floor(i / 5)) % 5;
+  const low: Ray =
+    variant === 1
+      ? [less(strict), p]
+      : [more(strict), p + (variant === 3 ? 1 : variant === 4 ? -1 : 0)];
+  const high: Ray = [variant === 2 ? less(!strict) : less(strict), r];
+  const extra: Ray = [at(["<", "≤"] as Sym[], Math.floor(i / 3)), r + 1 + (i % 4)];
+  const all = (...list: Ray[]) =>
+    list
+      .map(ray)
+      .reduce(
+        (sets, x) => sets.flatMap((y) => meet(y, x)),
+        [{ lo: -Infinity, hi: Infinity, lc: false, hc: false }],
+      );
   const m = at([2, 3, 4, 5], i);
-  const [A, B] = [absSet(a), combine(join, one, two)];
+  const [A, B] = [absSet(a), all(low, high, extra)];
   const tests: number[] = [];
   for (let x = -40; x <= 40; x += 0.5) tests.push(x);
   const onlyA = tests.some((x) => has(A, x) && !has(B, x));
   const onlyB = tests.some((x) => has(B, x) && !has(A, x));
+  const parts = [half(low, -m, 0), half(high, 1, 0), half(extra, 1, 0)];
   return q(
-    `Inequality A is ${absText(a)}. Inequality B is ${half(one, -m, 0)} ${join} ${half(two, 1, 0)}. Solve both inequalities. Then compare the two solution sets.`,
+    `Inequality A is ${absText(a)}. Compound inequality B is ${turnTo(parts, i % 3).join(" and ")}. Solve A and B. Write the solution set of B in the simplest form. Then compare the two solution sets.`,
     [
       ["Smaller endpoint in the solution set of A", p],
       ["Larger endpoint in the solution set of A", r],
       pick(
-        "Solution set of B",
+        "Simplest solution set of B",
         show(B),
         show(A),
-        show(combine(join, [FLIP[one[0]], one[1]], two)),
-        show([ray([one[0], -one[1]])]),
-        show([ray(two)]),
+        show(all([FLIP[low[0]], low[1]], high, extra)),
+        show(all(low, extra)),
+        show([ray(high)]),
       ),
       [
         "Relation of the two solution sets",
@@ -1253,92 +1125,9 @@ const equivalence = (out: boolean) => (i: number) => {
         RELATIONS,
       ],
     ],
-    "Write inequality A without absolute value bars. In inequality B, look at the division by a negative number. Draw the two graphs one below the other.",
+    "Write inequality A without absolute value bars. In B, look at the division by a negative number. The word “and” keeps only the numbers that make all three inequalities true.",
   );
 };
-const USE = [
-  "True for each solution",
-  "True for some solutions, but not for all",
-  "True for no solution",
-];
-const consequences = (i: number) => {
-  const center = -5 + ((i * 4) % 11);
-  const radius = 2 + ((i * 3) % 6);
-  const strict = i % 2 === 0;
-  const a: Abs = { k: 1, b: -center, d: 1, s: less(strict), c: radius, v: "x" };
-  const [p, r] = [center - radius, center + radius];
-  const pool: [string, number][] = [
-    [`x + ${Math.abs(p) + 2} > ${p + Math.abs(p) + 2}`, strict ? 0 : 1],
-    [`x > ${num(center)}`, 1],
-    [`x > ${num(r + 1)}`, 2],
-    [`x ≤ ${num(r)}`, 0],
-    [`x < ${num(p)}`, 2],
-    [`x ≠ ${num(center + 1)}`, 1],
-  ];
-  const [one, two] = [at(pool, i), at(pool, i * 2 + 3 + (i % 2))];
-  const other = one[0] === two[0] ? at(pool, i + 1) : two;
-  return q(
-    `Solve ${absText(a)}. Then look at two statements about the solutions. Statement 1: ${one[0]}. Statement 2: ${other[0]}. Decide if each statement is true for each solution, for some solutions, or for no solution.`,
-    [...ends(p, r), ["Statement 1", USE[one[1]], USE], ["Statement 2", USE[other[1]], USE]],
-    "Solve the absolute value inequality first. Then compare the graph of each statement with the graph of the solution set.",
-  );
-};
-const parameterBound = (i: number) => {
-  const s = SYMS[i % 4];
-  const h = -4 + ((i * 3) % 10);
-  const d = at([3, -2, 5, 1, -6, 4, 7], i);
-  const m = 2 + ((i * 5) % 7);
-  const pools: Record<Sym, Claim[]> = {
-    "<": [
-      ["The inequality has no solution.", 1],
-      [EVERY, 2],
-      [`If n is greater than ${num(d)}, then ${num(h)} is a solution.`, 0],
-    ],
-    "≤": [
-      [contains(h), 1],
-      [EVERY, 2],
-      ["The inequality has no solution.", 1],
-      [`If n is greater than ${num(d)}, then the graph has two endpoints.`, 0],
-    ],
-    ">": [
-      ["The inequality has no solution.", 2],
-      [EVERY, 1],
-      ["The solution set contains a number greater than 1000.", 0],
-    ],
-    "≥": [
-      ["The solution set contains a number less than −1000.", 0],
-      [contains(h), 1],
-      ["The inequality has no solution.", 2],
-      [EVERY, 1],
-    ],
-  };
-  const two = twoClaims(pools[s], Math.floor(i / 4) + i, i);
-  const set = (n: number) =>
-    integers(h - 60, h + 60, (x) => {
-      const y = Math.abs(x - h) + d;
-      return s === "<" ? y < n : s === "≤" ? y <= n : s === ">" ? !(y > n) : !(y >= n);
-    });
-  const label = {
-    "<": "Greatest value of n that gives no solution",
-    "≤": "Value of n that gives exactly one solution",
-    ">": "Value of n for which all real numbers except one are solutions",
-    "≥": "Greatest value of n for which all real numbers are solutions",
-  }[s];
-  const left = `|${lin(1, -h)}| ${d < 0 ? "−" : "+"} ${Math.abs(d)}`;
-  return q(
-    `Let n be any real number. Look at the inequality ${left} ${s} n. ${claimText(two)} For the different values of n, is each claim always, sometimes or never true? Then find the numbers.`,
-    [
-      ...claimFields(two),
-      [label, d],
-      [
-        `Number of integers that are ${isMore(s) ? "not " : ""}solutions when n = ${num(d + m)}`,
-        set(d + m),
-      ],
-    ],
-    "First isolate the absolute value. An absolute value is 0 or positive. Compare it with a negative bound, with 0 and with a positive bound.",
-  );
-};
-const absClaims = rotate(equivalence(true), equivalence(false), parameterBound, consequences);
 
 // ---------- 200: negative bounds ----------
 
@@ -1473,7 +1262,7 @@ const builds: [number, number, number][] = [
 const constructAbs = rotate(
   (i) => {
     const [k, b, c] = at(builds, i);
-    const s = at(["≤", ">", "<", "≥"] as Sym[], i);
+    const s = less(i % 2 === 1);
     const a: Abs = { k, b, d: 1, s, c, v: "x" };
     const sorted = [k, b, c].sort((m, n) => m - n).map(num);
     return q(
@@ -1488,58 +1277,11 @@ const constructAbs = rotate(
     );
   },
   (i) => {
-    const [k, m, c] = at(builds, i * 2 + 1);
-    const n = -Math.abs(m === 0 ? 1 : m);
-    const wantAll = i % 2 === 0;
-    const big = Math.max(k, c);
-    const small = Math.min(k, c);
-    const s = i % 4 < 2 ? "≤" : "≥";
-    const second: Abs = { k: small, b: n, d: 1, s, c: big, v: "x" };
-    const [p, r] = absEnds(second);
-    return q(
-      `Use the numbers ${num(n)}, ${small} and ${big} one time in each inequality. Part 1: Complete |${small}x + b| ▢ c with < or >. The inequality must have ${wantAll ? "all real numbers as solutions" : "no solution"}. Part 2: Complete |${small}x + b| ${s} c so that some real numbers are solutions and some are not. Then solve the inequality of part 2. ${FRACTION_NOTE}`,
-      [
-        ["Part 1: value of c", n],
-        ["Part 1: symbol", wantAll ? ">" : "<", ["<", ">"]],
-        ["Part 2: value of c", big],
-        ["Part 2: smaller endpoint for x", p],
-        ["Part 2: larger endpoint for x", r],
-      ],
-      "Think about the sign of the bound c. One sign gives a special solution set. The other sign gives two endpoints.",
-    );
-  },
-  (i) => {
-    const s = at(["<", "≥", "≤", ">"] as Sym[], i);
-    const k = at([2, 3, 4, 5, 2, 6], i);
-    const target = at([7, -5, 3, -8, 1, 10, -3], i);
-    const c = at([3, 11, 6, 9, 5], i);
-    const phrase = { "<": "less than", "≤": "at most", ">": "more than", "≥": "at least" }[s];
-    const a: Abs = { k, b: -target, d: 1, s, c, v: "x" };
-    const [p, r] = absEnds(a);
-    return q(
-      `Think of a number x. Multiply it by ${k}. The distance between this product and ${num(target)} on the number line is ${phrase} ${c} units. Write an inequality of the form |ax + b| ▢ c with a > 0. Then solve it. ${FRACTION_NOTE}`,
-      [
-        ["Value of b", -target],
-        ["Inequality symbol", s, SYMS],
-        ["Smaller endpoint for x", p],
-        ["Larger endpoint for x", r],
-      ],
-      "The distance between two numbers is the absolute value of their difference. Write the difference first.",
-    );
-  },
-  (i) => {
     const h = -6 + ((i * 5) % 13);
     const c = 3 + ((i * 3) % 8);
     const strict = i % 2 === 0;
-    const count = strict ? 2 * c - 1 : 2 * c + 1;
-    const far = i % 4 > 1;
-    const s = far ? more(!strict) : less(strict);
-    // The complement of a strict set is not strict.
-    const text = far
-      ? `Exactly ${strict ? 2 * c - 1 : 2 * c + 1} integers are not solutions.`
-      : `Exactly ${count} integers are solutions.`;
     return q(
-      `Find a whole number c for the inequality |${lin(1, -h)}| ${s} c. ${text} Then find the endpoints of the solution set.`,
+      `Find a whole number c for the inequality |${lin(1, -h)}| ${less(strict)} c. Exactly ${strict ? 2 * c - 1 : 2 * c + 1} integers are solutions. Then find the endpoints of the solution set.`,
       [
         ["Value of c", c],
         ["Smaller endpoint for x", h - c],
@@ -1552,16 +1294,17 @@ const constructAbs = rotate(
 
 // ---------- 202: isolate the absolute value ----------
 
-const isolateFields = (a: Abs, special: boolean): Field[] => {
-  const plain = { ...a, d: 1, c: a.c * a.d };
+const isolateFields = (a: Abs): Field[] => {
   const name = `|${lin(a.k, a.b, a.v)}|`;
   const [p, r] = absEnds(a);
+  const [, key, options] = absForm(a, evenForms(a.v));
+  const [, other] = absForm({ ...a, s: TOGGLE[FLIP[a.s]] }, evenForms(a.v));
   return [
-    [`Number on the right side when only ${name} is on the left side`, plain.c],
+    [`Number on the right side when only ${name} is on the left side`, a.c * a.d],
     [`Symbol after ${name}`, a.s, SYMS],
-    ...(special
-      ? [["Solution", absClass(a), CLASSES] as Field]
-      : [...ends(p, r, a.v), absForm(a, evenForms(a.v))]),
+    ...ends(p, r, a.v),
+    ["Solution set of the inequality", key, options],
+    ["Solution set of the opposite inequality", other, options],
   ];
 };
 /** m·|X| + n ⋄ right side, with the isolated inequality a. */
@@ -1576,10 +1319,10 @@ const scaled = (a: Abs, m: number, n: number) => {
 };
 const isolateHint =
   "Undo the operations outside the bars first. Keep the bars in each step. Check if you divide by a negative number.";
-const isolated = (text: string, a: Abs, special = false) =>
+const isolated = (text: string, a: Abs) =>
   q(
-    `Solve ${text}. First isolate the absolute value. Then find the solution set.${special ? "" : fractionNote(...absEnds(a))}`,
-    isolateFields(a, special),
+    `Solve ${text}. First isolate the absolute value. The numbers p and q are the endpoints, and p < q. The opposite inequality has the symbol ${at(["≥", ">", "≤", "<"], SYMS.indexOf(text.match(/ [<≤>≥] /)![0].trim() as Sym))} in place of ${text.match(/ [<≤>≥] /)![0].trim()}. Give its solution set also.${fractionNote(...absEnds(a))}`,
+    isolateFields(a),
     isolateHint,
   );
 const isolateAbs = rotate(
@@ -1600,13 +1343,6 @@ const isolateAbs = rotate(
   (i) => {
     const a = absOf(i % 2, i + 7, SYMS[(i + 2) % 4]);
     return isolated(scaled(a, at([-2, -3, -1, -4], i), at([10, 0, 7, 15, 3], i)), a);
-  },
-  (i) => {
-    const s = SYMS[(i * 3) % 4];
-    const negative = i % 3 !== 2;
-    const base = absOf(1, i * 2 + 3, s);
-    const a = { ...base, c: negative ? -(1 + ((i * 2) % 5)) : base.c };
-    return isolated(scaled(a, at([-2, 3, -5, 2, 4], i), at([0, 9, 4, 11, -3], i)), a, true);
   },
 );
 
@@ -1630,6 +1366,15 @@ const NAMES: Record<string, string> = {
   temperature: "T",
 };
 const tolerance = (out: boolean) => {
+  const ruleField = (v: string, a: number, b: number, s: Sym): Field =>
+    pick(
+      `Rule for ${v}`,
+      `|${v} − ${num(a)}| ${s} ${b}`.replace("− −", "+ "),
+      `|${v} − ${num(a)}| ${TOGGLE[s]} ${b}`.replace("− −", "+ "),
+      `|${v} − ${num(a)}| ${FLIP[s]} ${b}`.replace("− −", "+ "),
+      `|${v} + ${num(a)}| ${s} ${b}`.replace("+ −", "− "),
+      `|${v} − ${b}| ${s} ${num(a)}`,
+    );
   const sign = (strict: boolean) => (out ? more(strict) : less(strict));
   const strictWords = out ? "more than" : "less than";
   const looseWords = out ? "at least" : "at most";
@@ -1647,35 +1392,9 @@ const tolerance = (out: boolean) => {
       const strict = i % 2 === 0;
       const v = NAMES[what];
       return q(
-        `The target ${what} for the ${thing} is ${num(c)} ${unit}. The ${thing} ${action} the test if its ${what} ${v} differs from the target by ${strict ? strictWords : looseWords} ${t} ${unit}. Write the rule in the form |${v} − A| ▢ B. Then solve it.`,
-        [
-          ["Value of A", c],
-          ["Value of B", t],
-          symbolField(strict),
-          ...ends(round(c - t), round(c + t), v),
-        ],
+        `The target ${what} for the ${thing} is ${num(c)} ${unit}. The ${thing} ${action} the test if its ${what} ${v} differs from the target by ${strict ? strictWords : looseWords} ${t} ${unit}. Write the rule as an absolute value inequality. Then solve it.`,
+        [ruleField(v, c, t, sign(strict)), ...ends(round(c - t), round(c + t), v)],
         "The difference from the target is an absolute value. Compare this difference with the tolerance.",
-      );
-    },
-    (i) => {
-      const [thing, what, unit, c0, t0] = at(parts, i * 3 + 1);
-      const [c, t] = [c0 + (i % 5) * 2, round(t0 + (i % 3))];
-      const strict = Math.floor(i / 2) % 2 === 0;
-      const v = NAMES[what];
-      const included = out ? strict : !strict;
-      const far = at([2.5, -3, 1.5, -0.5, 4], i) * t;
-      return q(
-        `The ${thing} is good if its ${what} ${v} is from ${num(round(c - t))} ${unit} to ${num(round(c + t))} ${unit}. The two limits are ${included ? "good" : "not good"}. ${out ? `Write a rule for the values of ${v} that are not good` : `Write a rule for the values of ${v} that are good`}. Use the form |${v} − A| ▢ B.`,
-        [
-          ["Value of A", c],
-          ["Value of B", t],
-          symbolField(strict),
-          [
-            `Distance of ${num(round(c + far, 3))} ${unit} from A, in ${unit}`,
-            round(Math.abs(far), 3),
-          ],
-        ],
-        "The number A is in the middle of the range. The number B is the distance from the middle to each limit.",
       );
     },
     (i) => {
@@ -1765,87 +1484,24 @@ const tolerance = (out: boolean) => {
 
 // ---------- 207: absolute value inequalities, all types ----------
 
-const TYPES = [NONE, ALL, "The numbers between two endpoints", "The numbers outside two endpoints"];
-const absType = (a: Abs) => (a.c < 0 ? (isMore(a.s) ? ALL : NONE) : TYPES[isMore(a.s) ? 3 : 2]);
-const JOINS = [
-  "A uses “and”; B uses “or”",
-  "A uses “or”; B uses “and”",
-  "Both use “and”",
-  "Both use “or”",
-];
-const solveAbs = rotate(
-  (i) => {
-    const a = absOf([1, 0, 3, 2][i % 4], i + 2, SYMS[(i * 3 + Math.floor(i / 4)) % 4]);
-    const [p, r] = absEnds(a);
-    return q(
-      `Solve ${absText(a, i % 5 === 4)}. Write the solution as a compound inequality.${fractionNote(p, r)}`,
-      [...ends(p, r, a.v), form(isMore(a.s), closed(a.s), closed(a.s), a.v)],
-      "Look at the inequality symbol. Decide if the expression inside the bars is between two numbers or outside two numbers.",
-    );
-  },
-  (i) => {
-    const a = absOf([0, 1, 2][i % 3], i + 9, SYMS[(i + 1) % 4]);
-    const [p, r] = absEnds(a);
-    const m = at([2, -3, 1, -1, 4], i);
-    return q(
-      `Solve ${scaled(a, m, at([-7, 5, 2, 12, -1, 9, -4], i))}. Write the solution as a compound inequality.${fractionNote(p, r)}`,
-      [...ends(p, r, a.v), form(isMore(a.s), closed(a.s), closed(a.s), a.v)],
-      "Isolate the absolute value first. Then write a compound inequality without the bars.",
-    );
-  },
-  (i) => {
-    const [s1, s2] = at(
-      [
-        ["<", "≥"],
-        [">", "≤"],
-        ["≤", "<"],
-        ["≥", ">"],
-        [">", "<"],
-        ["≤", ">"],
-      ] as Sym[][],
-      i,
-    );
-    const a = { ...absOf(0, i + 1, s1), v: "x" };
-    const b = { ...absOf(1, i * 2 + 6, s2), v: "x" };
-    const [p1, r1] = absEnds(a);
-    const [p2, r2] = absEnds(b);
-    return q(
-      `Solve each inequality separately. A: ${absText(a)}. B: ${absText(b)}. Write each solution as a compound inequality. Decide if you need the word “and” or the word “or”.${fractionNote(p1, r1, p2, r2)}`,
-      [
-        ["Smaller endpoint for A", p1],
-        ["Larger endpoint for A", r1],
-        ["Smaller endpoint for B", p2],
-        ["Larger endpoint for B", r2],
-        [
-          "Words in the compound inequalities",
-          JOINS[isMore(s1) ? (isMore(s2) ? 3 : 1) : isMore(s2) ? 0 : 2],
-          JOINS,
-        ],
-      ],
-      "Read each inequality as a distance from 0. A small distance and a large distance give different types of solution sets.",
-    );
-  },
-  (i) => {
-    const s1 = SYMS[i % 4];
-    const s2 = SYMS[(i * 3 + 2) % 4];
-    const a = { ...absOf(1, i + 5, s1), c: -(1 + ((i * 4) % 7)), v: "x" };
-    const base = absOf(i % 2, i + 8, s2);
-    const b = { ...base, c: i % 3 === 2 ? -base.c : base.c, v: "x" };
-    const [first, second] = i % 2 === 0 ? [a, b] : [b, a];
-    const [m1, m2] = [at([3, 2, -2, 5], i), at([-1, 4, 2], i)];
-    const [n1, n2] = [at([8, 10, 1, 6, 13], i), at([9, -5, 3, 7], i)];
-    return q(
-      `Isolate the absolute value in each inequality. Then describe the solution set. A: ${scaled(first, m1, n1)}. B: ${scaled(second, m2, n2)}.`,
-      [
-        ["A: number on the right side after you isolate the absolute value", first.c],
-        ["A: solution set", absType(first), TYPES],
-        ["B: number on the right side after you isolate the absolute value", second.c],
-        ["B: solution set", absType(second), TYPES],
-      ],
-      "After you isolate the absolute value, look at the sign of the bound. An absolute value is never negative.",
-    );
-  },
-);
+const solveAbs = rotate((i) => {
+  const a = { ...absOf(0, i + 1, less(i % 2 === 0)), v: "x" };
+  const b = { ...absOf(1, i * 2 + 6, more(Math.floor(i / 2) % 2 === 0)), v: "x" };
+  const pair = (i + Math.floor(i / 4)) % 2 === 0 ? [a, b] : [b, a];
+  return q(
+    `Solve each inequality. A: ${absText(pair[0])}. B: ${absText(pair[1])}. Write each solution as a compound inequality. In each solution set, p is the smaller endpoint and q is the larger endpoint.${fractionNote(...absEnds(a), ...absEnds(b))}`,
+    pair.flatMap((c, k): Field[] => {
+      const [p, r] = absEnds(c);
+      const [, key, options] = absForm(c, evenForms("x"));
+      return [
+        [`${"AB"[k]}: smaller endpoint p`, p],
+        [`${"AB"[k]}: larger endpoint q`, r],
+        [`${"AB"[k]}: solution set`, key, options],
+      ];
+    }),
+    "Read each inequality as a distance from 0. A small distance and a large distance give different types of solution sets.",
+  );
+});
 
 export const b28: SkillQuestions[] = [
   {
@@ -1883,7 +1539,7 @@ export const b28: SkillQuestions[] = [
   },
   {
     id: "math.us-hs.skill.analyze-equivalence-and-structural-claims-about-absolute-value-inequalities",
-    make: absClaims,
+    make: equivalence,
   },
   {
     id: "math.us-hs.skill.classify-negative-bound-absolute-value-inequalities",

@@ -172,14 +172,14 @@ const arcLength = rotate(
   (i) => {
     const [r, minutes] = at(CLOCKS, i);
     return q(
-      `The minute hand of a clock is ${r} cm long. It moves for ${minutes} minutes. Find the size of its rotation in degrees and in radians. Then find the distance that its tip moves. ${ARC_NOTE}`,
+      `The tip of the minute hand of a clock moves on a circle with a diameter of ${2 * r} cm. The hand moves for ${minutes} minutes. Find the size of its rotation in degrees and in radians. Then find the distance that its tip moves. ${ARC_NOTE}`,
       [
         ["Rotation (degrees)", 6 * minutes],
         [`Rotation in radians ${PI}`, minutes / 30],
         [`Exact distance in cm ${PI}`, (r * minutes) / 30],
         ["Distance, to the nearest hundredth of a cm", round((Math.PI * r * minutes) / 30)],
       ],
-      "The minute hand makes one full turn in 60 minutes. Find the part of a turn. Change the angle to radians before you use the radius.",
+      "The minute hand makes one full turn in 60 minutes. Find the part of a turn. Change the angle to radians. The arc length formula uses the radius, not the diameter.",
     );
   },
   (i) => {
@@ -198,13 +198,13 @@ const arcLength = rotate(
   (i) => {
     const [thing, r, unit, d] = at(SWINGS, i);
     return q(
-      `${thing} is ${r} ${unit} from the turning point. It turns through ${d}°. Change the angle to radians. Then find the length of the arc that it makes. ${ARC_NOTE}`,
+      `${thing} moves on part of a circle. The diameter of this circle is ${2 * r} ${unit}. The turn is ${d}°. Change the angle to radians. Then find the length of the arc that it makes. ${ARC_NOTE}`,
       [
         [`Angle in radians ${PI}`, d / 180],
         [`Exact arc length in ${unit} ${PI}`, (r * d) / 180],
         [`Arc length in ${unit}, to the nearest tenth`, round((Math.PI * r * d) / 180, 1)],
       ],
-      "Multiply the degrees by π/180. Then use the radius and the radian measure.",
+      "Multiply the degrees by π/180. Find the radius from the diameter. Then use the radius and the radian measure.",
     );
   },
   (i) => {
@@ -227,21 +227,8 @@ const arcLength = rotate(
 
 // ---------- 884: coterminal angles ----------
 
-const COTERMINAL = [-125, 65, 200, -310, 415, -48, 137, 512, -230, 290, -395, 18];
-const COTERMINAL_RADIANS: Pair[] = [
-  [-5, 4],
-  [7, 6],
-  [-2, 3],
-  [17, 8],
-  [3, 5],
-  [-11, 6],
-  [13, 4],
-  [-7, 9],
-  [5, 12],
-  [-9, 4],
-  [8, 3],
-  [-3, 10],
-];
+const COTERMINAL = [-125, 65, 200, -310, 415, -48, 137, 512, -230, 290, -395, 18, 74, -162, 333];
+
 const SPINS: [thing: string, degrees: number][] = [
   ["A drill", 1130],
   ["A wheel", -850],
@@ -255,6 +242,9 @@ const SPINS: [thing: string, degrees: number][] = [
   ["A skater", -1085],
   ["A drill", 800],
   ["A wheel", -1690],
+  ["A fan", 1250],
+  ["A game spinner", -935],
+  ["A skater", 1375],
 ];
 const TURNS = [2, -1, 1, -3, 3, -2, 4, -4, 2, -3, 1, -2];
 const WINDOWS: Pair[] = [
@@ -280,21 +270,6 @@ const coterminal = rotate(
         quadrantField(a),
       ],
       "Coterminal angles differ by full turns of 360°. Add or subtract full turns until you get the first positive angle and the first negative angle.",
-    );
-  },
-  (i) => {
-    const [a, b] = at(COTERMINAL_RADIANS, i);
-    const least = mod(a, 2 * b);
-    const up = least === a ? a + 2 * b : least;
-    const down = least - 2 * b === a ? a - 2 * b : least - 2 * b;
-    return q(
-      `An angle in standard position measures ${angle(a, b)} radians. Give coterminal angles that are different from ${angle(a, b)}. Then name the quadrant of the terminal side. ${PI_NOTE}`,
-      [
-        [`Smallest positive coterminal angle that is not the given angle ${PI}`, up / b],
-        [`Negative coterminal angle nearest to 0 that is not the given angle ${PI}`, down / b],
-        quadrantField((180 * a) / b),
-      ],
-      "One full turn is 2π radians. Write 2π with the same denominator as the given angle. Then add or subtract full turns.",
     );
   },
   (i) => {
@@ -350,208 +325,66 @@ const coterminal = rotate(
 
 // ---------- 886: reference angles ----------
 
-const TURN_ANGLES = [155, 230, 318, 107, 254, 281, 166, 199, 342, 123, 212, 305, 94, 267, 333];
+/** Angles outside the first turn, in degrees. */
 const FAR_ANGLES = [
-  -245, 490, -130, 675, -310, 580, -25, 795, -497, 1000, -198, 1115, -680, 437, -92,
+  -245, 490, -130, 675, -310, 580, -25, 795, -497, 1000, -198, 1115, -680, 437, -92, 524, -344, 612,
+  -161, 748, -406, 859, -53, 395, -276, 1262, -570, 921, -218, 704,
 ];
-const TURN_RADIANS: Pair[] = [
-  [5, 6],
-  [13, 8],
-  [31, 36],
-  [6, 5],
-  [7, 4],
-  [4, 7],
-  [11, 9],
-  [5, 3],
-  [17, 12],
-  [9, 5],
-  [7, 10],
-  [23, 18],
-  [15, 8],
-  [5, 8],
-  [10, 7],
-];
+
+/** Angles outside the first turn, as factors of π. */
 const FAR_RADIANS: Pair[] = [
   [-8, 3],
   [23, 6],
   [-7, 4],
   [19, 5],
-  [-13, 8],
+  [-13, 9],
   [25, 9],
   [-5, 12],
-  [16, 7],
+  [43, 18],
   [-12, 5],
-  [29, 8],
+  [49, 20],
   [-10, 9],
   [33, 10],
   [-17, 6],
   [27, 4],
-  [-20, 7],
+  [-31, 15],
+  [29, 12],
+  [-7, 10],
+  [38, 15],
+  [-23, 18],
+  [47, 12],
+  [-3, 5],
+  [61, 20],
+  [-29, 9],
+  [55, 18],
+  [-49, 15],
+  [21, 5],
+  [-37, 20],
+  [31, 12],
+  [-41, 10],
+  [26, 9],
 ];
-const referenceAngle = rotate(
-  (i) => {
-    const a = at(TURN_ANGLES, i);
-    return q(
-      `Draw ${deg(a)} in standard position. Name the quadrant. Then find the reference angle.`,
-      [quadrantField(a), ["Reference angle (degrees)", reference(a, 360)]],
-      "Find the part of the x-axis that is nearest to the terminal side. The reference angle is the acute angle between them.",
-    );
-  },
-  (i) => {
-    const a = at(FAR_ANGLES, i);
-    return q(
-      `Draw ${deg(a)} in standard position. Find the positive coterminal angle below 360°. Then name the quadrant and find the reference angle.`,
-      [
-        ["Coterminal angle from 0° to 360° (degrees)", mod(a, 360)],
-        quadrantField(a),
-        ["Reference angle (degrees)", reference(a, 360)],
-      ],
-      "Add or subtract full turns first. Then find the acute angle between the terminal side and the x-axis.",
-    );
-  },
-  (i) => {
-    const [a, b] = at(TURN_RADIANS, i);
-    return q(
-      `Draw ${angle(a, b)} radians in standard position. Name the quadrant. Then find the reference angle in radians. ${PI_NOTE}`,
-      [quadrantField((180 * a) / b), [`Reference angle ${PI}`, reference(a, 2 * b) / b]],
-      "Compare the angle with π/2, π, 3π/2 and 2π. Then find the acute angle to the nearest part of the x-axis.",
-    );
-  },
-  (i) => {
-    const [a, b] = at(FAR_RADIANS, i);
-    return q(
-      `Draw ${angle(a, b)} radians in standard position. Find the coterminal angle from 0 to 2π. Then name the quadrant and find the reference angle in radians. ${PI_NOTE}`,
-      [
-        [`Coterminal angle from 0 to 2π ${PI}`, mod(a, 2 * b) / b],
-        quadrantField((180 * a) / b),
-        [`Reference angle ${PI}`, reference(a, 2 * b) / b],
-      ],
-      "Add or subtract 2π until the angle is in the first turn. Then compare it with π and 2π.",
-    );
-  },
-);
+const referenceAngle = (seed: number) => {
+  const i = Math.floor(seed / 2);
+  const [n, m] = at(FAR_RADIANS, i);
+  const radians = seed % 2 === 1;
+  const a = radians ? (180 * n) / m : at(FAR_ANGLES, i);
+  return q(
+    `Draw ${radians ? `${angle(n, m)} radians` : deg(a)} in standard position. Find the coterminal angle from 0° to 360°. Name the quadrant. Then find the reference angle in degrees and in radians. ${ARC_NOTE}`,
+    [
+      ["Coterminal angle from 0° to 360° (degrees)", mod(a, 360)],
+      quadrantField(a),
+      ["Reference angle (degrees)", reference(a, 360)],
+      [`Reference angle in radians ${PI}`, reference(a, 360) / 180],
+    ],
+    `${radians ? "Change the angle to degrees. " : ""}Add or subtract full turns first. Then find the acute angle between the terminal side and the x-axis. Multiply this angle by π/180 to change it to radians.`,
+  );
+};
 
 // ---------- 887: values with reference angles ----------
 
-const LAPS = [-1, 1, -2, 2, 1, -1, 3];
-const ARMS: [
-  text: string,
-  line: string,
-  end: string,
-  arm: number,
-  axis: number,
-  degrees: number,
-  unit: string,
-][] = [
-  [
-    "A pitcher swings an arm that is 28 inches long. The shoulder is 57 inches",
-    "arm",
-    "hand",
-    28,
-    57,
-    138,
-    "inches",
-  ],
-  [
-    "A ride swings on an arm that is 62 feet long. The axis is 64 feet",
-    "arm",
-    "end of the arm",
-    62,
-    64,
-    240,
-    "feet",
-  ],
-  [
-    "A Ferris wheel has a radius of 60 m. Its axle is 65 m",
-    "line to one seat",
-    "seat",
-    60,
-    65,
-    300,
-    "meters",
-  ],
-  [
-    "A wind turbine blade is 42 m long. Its axle is 80 m",
-    "blade",
-    "blade tip",
-    42,
-    80,
-    207,
-    "meters",
-  ],
-  [
-    "A robot arm is 90 cm long. Its joint is 120 cm",
-    "arm",
-    "end of the arm",
-    90,
-    120,
-    156,
-    "centimeters",
-  ],
-  [
-    "A Ferris wheel has a radius of 25 m. Its axle is 28 m",
-    "line to one seat",
-    "seat",
-    25,
-    28,
-    337,
-    "meters",
-  ],
-  [
-    "A wind turbine blade is 35 m long. Its axle is 70 m",
-    "blade",
-    "blade tip",
-    35,
-    70,
-    112,
-    "meters",
-  ],
-  [
-    "A clock hand is 3 feet long. The clock center is 79 feet",
-    "hand",
-    "tip of the hand",
-    3,
-    79,
-    254,
-    "feet",
-  ],
-  [
-    "A ride swings on an arm that is 45 feet long. The axis is 52 feet",
-    "arm",
-    "end of the arm",
-    45,
-    52,
-    318,
-    "feet",
-  ],
-  [
-    "A robot arm is 75 cm long. Its joint is 110 cm",
-    "arm",
-    "end of the arm",
-    75,
-    110,
-    219,
-    "centimeters",
-  ],
-  [
-    "A Ferris wheel has a radius of 40 m. Its axle is 44 m",
-    "line to one seat",
-    "seat",
-    40,
-    44,
-    167,
-    "meters",
-  ],
-  [
-    "A pitcher swings an arm that is 26 inches long. The shoulder is 54 inches",
-    "arm",
-    "hand",
-    26,
-    54,
-    285,
-    "inches",
-  ],
-];
+const LAPS = [-1, 1, -2, 2, 3, -3, 4];
+
 const valueByReference = (f: Trig, t: number, radians: boolean) => {
   const name = radians ? angle(t, 12) : deg(15 * t);
   return q(
@@ -580,19 +413,6 @@ const referenceValues = rotate(
       at(SPECIAL, 5 * i + 7) + 24 * at(LAPS, i + 3),
       i % 2 === 1,
     ),
-  (i) => {
-    const [text, line, end, arm, axis, d, unit] = at(ARMS, i);
-    const y = round(arm * Math.sin((d * Math.PI) / 180), 1);
-    return q(
-      `${text} above the ground. The center of rotation is the origin. The ${line} makes an angle of ${d}° in standard position. Use the reference angle to find the height of the ${end}.`,
-      [
-        ["Reference angle (degrees)", reference(d, 360)],
-        [`Signed height compared with the center of rotation, to the nearest tenth (${unit})`, y],
-        [`Height above the ground, to the nearest tenth (${unit})`, round(axis + y, 1)],
-      ],
-      "Use the sine of the reference angle to find the vertical distance from the center. Use the quadrant to choose its sign.",
-    );
-  },
 );
 
 // ---------- 889: values from a point ----------
@@ -614,55 +434,14 @@ const TRIPLES: [number, number, number][] = [
   [-21, -20, 29],
   [-28, 45, 53],
 ];
-/** x, y and the whole number under the radical sign of r, before the common factor. */
-const SURDS: [x: number, y: number, inner: number, times: number][] = [
-  [-3, 2, 13, 2],
-  [2, 1, 5, 4],
-  [1, -3, 10, 3],
-  [-1, -4, 17, 2],
-  [-2, 3, 13, 4],
-  [5, -2, 29, 2],
-  [-1, 2, 5, 3],
-  [-3, -1, 10, 2],
-  [4, 5, 41, 2],
-  [-5, 1, 26, 2],
-  [3, -5, 34, 2],
-  [-2, -1, 5, 5],
-  [1, 4, 17, 3],
-  [2, -3, 13, 3],
-  [-5, -3, 34, 3],
-];
-const AXIS_POINTS: Pair[] = [
-  [0, -7],
-  [3, 0],
-  [0, 4],
-  [-5, 0],
-  [-8, 6],
-  [-2, 0],
-  [0, 9],
-  [6, 0],
-  [0, -3],
-  [5, 12],
-  [0, 11],
-  [-10, 0],
-  [0, -12],
-  [8, 0],
-  [15, -8],
-];
-const UNDEFINED = [
-  "tan θ and sec θ",
-  "cot θ and csc θ",
-  "sin θ and csc θ",
-  "None of the six functions",
-];
-const surd = (top: number, n: number, bottom: number) => {
-  const size = Math.abs(bottom);
-  return `${top * bottom < 0 ? "−" : ""}√${n}${size === 1 ? "" : `/${size}`}`;
-};
-const overSurd = (top: number, n: number) => `${num(top)}/√${n}`;
+
+const UNDEFINED = ["tan θ and sec θ", "cot θ and csc θ", "sin θ and csc θ", "tan θ and cot θ"];
+
 const pointValues = rotate(
   (i) => {
-    const [x, y, r] = at(TRIPLES, i);
+    const [first, second, r] = at(TRIPLES, i);
+    // The second time through the list, the two coordinates change places.
+    const [x, y] = i < TRIPLES.length ? [first, second] : [second, first];
     const extra = (
       [
         ["csc θ", r / y],
@@ -677,46 +456,10 @@ const pointValues = rotate(
     );
   },
   (i) => {
-    const [x, y, n, k] = at(SURDS, i);
-    const useSec = i % 2 === 0;
-    const all = (list: string[]) => [...new Set(list)];
-    const values = [x, -x, y, -y].map((v) => overSurd(v, n));
-    const upside = [surd(1, n, x), surd(-1, n, x), surd(1, n, y), surd(-1, n, y)];
-    return q(
-      `The terminal side of θ in standard position goes through ${point(k * x, k * y)}. The simplified distance from the origin is r = N√${n}. Find N. Then find exact trigonometric values. ${FRACTION_NOTE}`,
-      [
-        ["Whole number N", k],
-        ["sin θ", overSurd(y, n), all(values).sort()],
-        ["cos θ", overSurd(x, n), all(values).sort()],
-        ["tan θ", y / x],
-        [useSec ? "sec θ" : "csc θ", surd(1, n, useSec ? x : y), all(upside).sort()],
-      ],
-      "Find r² first and take out the largest square factor. Then write each ratio with x, y and r, and remove the common factor.",
-    );
-  },
-  (i) => {
-    const [x, y] = at(AXIS_POINTS, i);
-    const r = Math.hypot(x, y);
-    return q(
-      `The terminal side of θ in standard position goes through ${point(x, y)}. Find r, sin θ and cos θ. Then find which of the six trigonometric functions have no value at θ. ${FRACTION_NOTE}`,
-      [
-        ["Distance r", r],
-        ["sin θ", y / r],
-        ["cos θ", x / r],
-        [
-          "Functions that have no value at θ",
-          x === 0 ? UNDEFINED[0] : y === 0 ? UNDEFINED[1] : UNDEFINED[3],
-          UNDEFINED,
-        ],
-        x === 0 || (y !== 0 && i % 2) ? ["csc θ", r / y] : ["sec θ", r / x],
-      ],
-      "Write each function as a ratio of x, y and r. A ratio has no value when its denominator is 0.",
-    );
-  },
-  (i) => {
     const [x0, y0, r0] = at(TRIPLES, i + 4);
     const k = 2 + (i % 2);
-    const [x, y, r] = [-k * x0, k * y0, k * r0];
+    const r = k * r0;
+    const [x, y] = i < TRIPLES.length ? [-k * x0, k * y0] : [k * y0, -k * x0];
     return q(
       `A ray from the origin goes through ${point(x, y)}. The angle θ in standard position has this ray as its terminal side. Find r and the three reciprocal functions of θ. ${FRACTION_NOTE}`,
       [
@@ -729,11 +472,37 @@ const pointValues = rotate(
     );
   },
 );
+/** The terminal side is on an axis. */
+const axisValues = (i: number) => {
+  const r = 1 + ((i * 7 + 3) % 15);
+  const [ux, uy] = at(
+    [
+      [0, -1],
+      [1, 0],
+      [0, 1],
+      [-1, 0],
+    ],
+    i,
+  );
+  const [x, y] = [r * ux || 0, r * uy || 0];
+  return q(
+    `The terminal side of θ in standard position goes through ${point(x, y)}. Find r, sin θ and cos θ. Then find which trigonometric functions have no value at θ.`,
+    [
+      ["Distance r", r],
+      ["sin θ", uy || 0],
+      ["cos θ", ux || 0],
+      ["Functions that have no value at θ", UNDEFINED[x === 0 ? 0 : 1], UNDEFINED],
+      ["Value of the function sec θ or csc θ that has a value at θ", ux + uy],
+    ],
+    "Write each function as a ratio of x, y and r. A ratio has no value when its denominator is 0.",
+  );
+};
 
 // ---------- 894: values of periodic models ----------
 
-const VALUE_ANGLES = [4, 8, 14, 3, 20, 10, 6, 16, 9, 22, 2, 15, 18, 21, 12];
-const RATES = [12, 6, 24, 3, 12, 6, 48, 24, 4, 12, 6, 3, 24, 4, 12];
+/** Special angles between the axes, in twelfths of π. */
+const VALUE_ANGLES = [4, 8, 14, 3, 20, 10, 16, 9, 22, 2, 15, 21];
+const RATES = [12, 6, 24, 3, 12, 6, 48, 4, 24, 12, 4, 3, 24, 6, 12];
 const MODELS: [middle: number, a: number][] = [
   [80, 12],
   [50, -20],
@@ -756,41 +525,30 @@ const WAVES: [text: string, unit: string][] = [
   ["The depth of the water at one point in a wave pool", "seconds"],
   ["The depth of the water at the edge of a pier", "seconds"],
 ];
-/** The rate m is in the angle πt/m. The times always give special angles or angles on the axes. */
+/** The rate m is in the angle πt/m. The times always give special angles between the axes. */
 const TIDES: [middle: number, a: number, rate: number, first: number, second: number][] = [
-  [6, 2, 6, 4, 21],
+  [6, 2, 6, 4, 20],
   [10, 3, 4, 3, 17],
   [8, -2, 3, 5, 13],
   [12, 5, 6, 1, 16],
-  [7, 3, 4, 6, 13],
+  [7, 3, 4, 7, 13],
   [9, -4, 3, 7, 20],
-  [15, 6, 6, 10, 27],
-  [11, 4, 4, 1, 22],
+  [15, 6, 6, 10, 26],
+  [11, 4, 4, 1, 21],
   [5, -2, 3, 2, 16],
   [14, 7, 6, 13, 32],
   [16, -6, 4, 9, 23],
   [13, 5, 3, 10, 23],
   [18, 8, 6, 19, 28],
-  [20, -9, 4, 5, 18],
+  [20, -9, 4, 5, 19],
   [17, 6, 3, 14, 25],
+  [22, 10, 6, 11, 29],
+  [19, 7, 4, 7, 25],
+  [4, 1, 3, 8, 22],
+  [24, -9, 6, 17, 34],
+  [21, -8, 4, 3, 15],
 ];
-const RIDES: [diameter: number, low: number, rate: number, laps: number, turn: number][] = [
-  [16, 2, 5, 3, 120],
-  [24, 1, 2, 1, 60],
-  [30, 3, 4, 2, 180],
-  [20, 2, 2, 4, 300],
-  [40, 4, 6, 2, 90],
-  [12, 1, 10, 7, 240],
-  [36, 2, 2, 2, 120],
-  [28, 3, 5, 4, 60],
-  [50, 5, 4, 1, 270],
-  [44, 4, 4, 2, 240],
-  [18, 1, 5, 5, 300],
-  [60, 6, 2, 3, 60],
-  [32, 2, 10, 9, 180],
-  [48, 3, 5, 2, 240],
-  [26, 2, 4, 3, 120],
-];
+
 const periodicValues = rotate(
   (i) => {
     const m = at(RATES, i);
@@ -815,10 +573,7 @@ const periodicValues = rotate(
     const base = at(VALUE_ANGLES, 4 * i + 1) * 15;
     const [middle, a] = at(MODELS, i + 6);
     // The time must be a decimal that ends.
-    const usable =
-      step === 45 || step === 90 || step === 60
-        ? Math.round(base / 45) * 45
-        : Math.round(base / 30) * 30;
+    const usable = step === 45 || step === 90 ? 45 + 90 * (Math.floor(i / 7) % 4) : base;
     const angleNow = mod(usable, 360) + 360 * (1 + (i % 3));
     const t = angleNow / step;
     return q(
@@ -832,23 +587,6 @@ const periodicValues = rotate(
         ],
       ],
       "One cycle is complete when the angle gets to 360°. Substitute t. Then take away full turns from the angle.",
-    );
-  },
-  (i) => {
-    const [d, low, rate, laps, turn] = at(RIDES, i);
-    const t = (60 / rate) * (laps + turn / 360);
-    return q(
-      `A wheel with a diameter of ${d} m turns ${rate} times each minute. A seat starts at its lowest point, ${low} m above the ground. Find the period and the greatest height. Find the angle that the seat turns after its last complete turn when t = ${num(t)} seconds. Then find its height.`,
-      [
-        ["Period (seconds)", 60 / rate],
-        ["Greatest height (meters)", low + d],
-        [`Angle after the last complete turn at t = ${num(t)} (degrees)`, turn],
-        [
-          `Height at t = ${num(t)} (meters)`,
-          round(low + (d / 2) * (1 - Math.cos((turn * Math.PI) / 180)), 6),
-        ],
-      ],
-      "Take away the complete turns from the time. Change the part that remains to an angle. The cosine of this angle gives the vertical distance from the center.",
     );
   },
   (i) => {
@@ -892,9 +630,9 @@ const SIGNALS: [text: string, size: number, unit: string, frequency: number][] =
 ];
 const periodicModels = rotate(
   (i) => {
-    const d = [24, 65, 30, 18, 50, 42, 80, 26, 36, 15, 70, 54][i];
-    const rate = [2, 4, 3, 5, 1, 6, 2, 10, 4, 12, 3, 5][i];
-    const minutes = [3, 2, 5, 4, 7, 2, 6, 3, 5, 2, 4, 8][i];
+    const d = at([24, 65, 30, 18, 50, 42, 80, 26, 36, 15, 70, 54], i);
+    const rate = at([2, 4, 3, 5, 1, 6, 8, 10, 15, 12, 20], i);
+    const minutes = at([3, 2, 5, 4, 7, 2, 6, 3, 5, 2, 4, 8], i);
     const low = i % 3 !== 1;
     return q(
       `A wheel has a diameter of ${d} m and turns ${rate} time${rate === 1 ? "" : "s"} each minute. At t = 0 a mark is at the ${low ? "bottom" : "top"}. Let y be the signed height of the mark above the axle in meters after t seconds. Write the model y = a cos(bt) with b > 0. ${B_NOTE}`,
@@ -921,63 +659,9 @@ const periodicModels = rotate(
     );
   },
   (i) => {
-    const low = [1.5, 2, 4, 10, 3, 6, 0.5, 12, 5, 8, 1, 20][i];
-    const high = [3, 9, 7, 26, 8, 20, 2.5, 30, 16, 15, 6, 58][i];
-    const s = [3, 4, 2, 6, 5, 8, 1.5, 10, 2.5, 12, 0.5, 15][i];
-    const fromLow = i % 2 === 0;
-    return q(
-      `The height of a moving weight is a sinusoidal function of time. At t = 0 it is at its ${fromLow ? "least height of " + low : "greatest height of " + high} feet. ${s} seconds later it is at its next ${fromLow ? "greatest height of " + high : "least height of " + low} feet. Write the model y = a cos(bt) + d with b > 0. ${B_NOTE}`,
-      [
-        ["Period (seconds)", 2 * s],
-        ["d, the midline value (feet)", (low + high) / 2],
-        ["a (include the sign)", ((fromLow ? -1 : 1) * (high - low)) / 2],
-        [`b ${PI}`, 1 / s],
-      ],
-      "From a least height to the next greatest height is half of a cycle. The midline is halfway between the two heights.",
-    );
-  },
-  (i) => {
-    const d = [24, 50, 16, 30, 40, 12, 36, 20, 28, 60, 18, 44][i];
-    const near = [10, 20, 5, 12, 8, 3, 15, 9, 6, 25, 7, 11][i];
-    // Turns each minute, complete turns and the part of a turn. The time is always a short decimal.
-    const [rate, n, part] = (
-      [
-        [10, 1, 3],
-        [20, 0, 6],
-        [6, 2, 4],
-        [5, 1, 6],
-        [12, 3, 2],
-        [4, 2, 3],
-        [30, 2, 4],
-        [2, 1, 6],
-        [10, 2, 6],
-        [3, 1, 4],
-        [20, 3, 3],
-        [5, 2, 3],
-      ] as const
-    )[i];
-    const close = i % 2 === 0;
-    const T = 60 / rate;
-    const t = round(T * (n + 1 / part), 6);
-    const a = ((close ? -1 : 1) * d) / 2;
-    return q(
-      `A gear has a diameter of ${d} inches and turns ${rate} times each minute. A point on its rim has a distance from the wall. The least distance is ${near} inches. At t = 0 the point is ${close ? "closest to" : "farthest from"} the wall. Write the model D(t) = a cos(bt) + d, with t in seconds and b > 0. Then use the model. ${B_NOTE}`,
-      [
-        ["a (include the sign)", a],
-        [`b ${PI}`, rate / 30],
-        ["d (inches)", near + d / 2],
-        [
-          `Distance from the wall at t = ${num(t)} (inches)`,
-          round(near + d / 2 + a * Math.cos((2 * Math.PI) / part), 6),
-        ],
-      ],
-      "Find the least and greatest distances first. The midline is halfway between them. The start tells you the sign of a.",
-    );
-  },
-  (i) => {
-    const cycles = [6, 4, 10, 3, 5, 8, 2, 12, 9, 15, 4, 20][i];
-    const time = [30, 32, 25, 24, 40, 20, 18, 30, 27, 60, 12, 50][i];
-    const total = [3, 8, 5, 12, 7, 2, 9, 4, 11, 6, 14, 10][i];
+    const cycles = at([6, 4, 10, 3, 5, 8, 2, 12, 9, 15, 4, 20], i);
+    const time = at([30, 32, 25, 24, 40, 20, 18, 30, 27, 60, 12, 50], i);
+    const total = at([3, 8, 5, 12, 7, 2, 9, 4, 11, 6, 14], i);
     const top = i % 2 === 0;
     const T = time / cycles;
     const [k, value] = at(
@@ -1048,34 +732,10 @@ const fromLandmarks = (i: number, peaks: boolean) => {
     chart,
   );
 };
-const EVENTS: [thing: string, unit: string][] = [
-  ["The water level in a harbor", "hours"],
-  ["The height of a buoy", "seconds"],
-  ["The temperature in a greenhouse", "hours"],
-  ["The brightness of a star", "days"],
-  ["The height of a piston", "seconds"],
-];
+
 const readPeriod = rotate(
   (i) => fromLandmarks(i, true),
   (i) => fromLandmarks(i + 17, false),
-  (i) => {
-    const [thing, unit] = at(EVENTS, i);
-    const peaks = i % 2 === 0;
-    const T = [12.4, 5, 24, 9.5, 1.6, 12.6, 7, 23.5, 11.2, 2.4, 13, 4.5, 26, 8.8, 3.2][i];
-    const first = [2.1, 1.5, 14, 3.25, 0.4, 1.7, 2.75, 5, 4.6, 0.9, 6, 1.2, 3, 2.3, 0.7][i];
-    const count = 3 + (i % 4);
-    const later = count + 2 + (i % 3);
-    const word = peaks ? "peak" : "trough";
-    return q(
-      `${thing} repeats a wave pattern. An observer records the first ${word} at t = ${num(first)} and ${word} number ${count} at t = ${num(first + T * (count - 1))}. The time t is in ${unit}. Find the number of full cycles between these two times. Then find the period.`,
-      [
-        ["Number of full cycles between the two times", count - 1],
-        [`Period (${unit})`, round(T, 6)],
-        [`Time of ${word} number ${later} (${unit})`, round(first + T * (later - 1), 6)],
-      ],
-      `One cycle goes from one ${word} to the next ${word}. Count the spaces between the recorded ${word}s, not the ${word}s.`,
-    );
-  },
   (i) => {
     const step = [3, 4, 2, 6, 8, 5, 9, 1][i % 8];
     const start = [0, 2, -3, 4, -6, 3, 6][i % 7];
@@ -1104,19 +764,8 @@ const readPeriod = rotate(
 
 // ---------- 897: amplitude and period ----------
 
-const AMPLITUDES = [-5, 3, 0.5, -2, 4, -1.5, 7, -8, 2.5, 6, -0.25, 9, -3, 12, -10];
-const degreePeriod = (i: number, b: Pair) => {
-  const a = at(AMPLITUDES, i);
-  const f = i % 2 ? "sin" : "cos";
-  return q(
-    `Find the amplitude and the period of y = ${rule(a, f, b, "θ")}. The angle θ is in degrees.`,
-    [
-      ["Amplitude", Math.abs(a)],
-      ["Period (degrees)", (360 * b[1]) / b[0]],
-    ],
-    "The factor in front of the function changes the height of the wave. The factor of θ changes the length of one cycle.",
-  );
-};
+const NEGATIVES = [-5, -3, -0.5, -2, -4, -1.5, -7, -8, -2.5, -6, -0.25, -9, -12];
+
 const PARTS: Pair[] = [
   [1, 2],
   [2, 3],
@@ -1134,68 +783,23 @@ const PARTS: Pair[] = [
   [5, 4],
   [9, 2],
 ];
-const RADIAN_PARTS: Pair[] = [
-  [5, 1],
-  [1, 3],
-  [4, 1],
-  [3, 2],
-  [6, 1],
-  [2, 5],
-  [3, 1],
-  [1, 4],
-  [8, 1],
-  [4, 3],
-  [7, 1],
-  [1, 2],
-  [5, 3],
-  [10, 1],
-  [2, 7],
-];
-const amplitudePeriod = rotate(
-  (i) => degreePeriod(i, [[3, 5, 4, 2, 6, 8, 1, 9, 10, 12, 15, 18, 20, 24, 30][i], 1]),
-  (i) => {
-    const a = at(AMPLITUDES, i + 4);
-    return q(
-      `Find the amplitude and the period of f(x) = ${rule(a, i % 2 ? "cos" : "sin", at(RADIAN_PARTS, i), "x")}. The angle is in radians. Enter the period as a multiple of π. For example, enter 2/3 for 2π/3.`,
-      [
-        ["Amplitude", Math.abs(a)],
-        [`Period ${PI}`, (2 * RADIAN_PARTS[i][1]) / RADIAN_PARTS[i][0]],
-      ],
-      "One cycle of the parent function is 2π. Divide this length by the factor of x.",
-    );
-  },
-  (i) => degreePeriod(i + 7, PARTS[i]),
-  (i) => {
-    const a = at(AMPLITUDES, i + 10);
-    const [p, d] = (
-      [
-        [1, 1],
-        [2, 1],
-        [1, 6],
-        [4, 1],
-        [1, 12],
-        [100, 1],
-        [1, 4],
-        [3, 2],
-        [1, 10],
-        [8, 1],
-        [2, 5],
-        [5, 1],
-        [1, 15],
-        [2, 3],
-        [40, 1],
-      ] as Pair[]
-    )[i];
-    return q(
-      `Find the amplitude and the period of y = ${factor(a)}${i % 2 ? "sin" : "cos"}(${p === 1 ? "" : p}πt${d === 1 ? "" : `/${d}`}). The angle is in radians and the time t is in seconds. ${FRACTION_NOTE}`,
-      [
-        ["Amplitude", Math.abs(a)],
-        ["Period (seconds)", (2 * d) / p],
-      ],
-      "Find the time that the angle needs to increase by 2π. The factor π is in the numerator and in the denominator.",
-    );
-  },
-);
+
+const WHOLES = [3, 5, 4, 2, 6, 8, 1, 9, 10, 12, 15, 18, 20, 24, 30];
+const amplitudePeriod = (i: number) => {
+  const k = Math.floor(i / 2);
+  const b: Pair = i % 2 ? at(PARTS, k) : [at(WHOLES, k), 1];
+  const a = at(NEGATIVES, i);
+  const name = k % 2 ? "x" : "θ";
+  return q(
+    `Find the amplitude of y = ${rule(a, i % 3 === 1 ? "sin" : "cos", b, name)}. Then find the period in degrees and in radians. ${ARC_NOTE}`,
+    [
+      ["Amplitude", Math.abs(a)],
+      ["Period (degrees)", (360 * b[1]) / b[0]],
+      [`Period in radians ${PI}`, (2 * b[1]) / b[0]],
+    ],
+    `The amplitude is the absolute value of the factor in front of the function. For the period, divide 360° by the factor of ${name}. Then multiply by π/180 to change it to radians.`,
+  );
+};
 
 // ---------- 898: sine and cosine graphs ----------
 
@@ -1361,10 +965,10 @@ const motionTime = (end: number | null) =>
 const frequencies = rotate(
   (i) => {
     const [thing, unit] = at(MOTIONS, i);
-    const a = [40, 25, 3, 12, 8, 30, 6, 5, 18, 14, 22, 9, 2, 35, 50][i];
-    const c = [1, 4, 0.5, 8, 5, 0.4, 6, 10, 0.2, 2.5, 16, 0.8, 20, 3, 1.6][i];
+    const a = at([40, 25, 3, 12, 8, 30, 6, 5, 18, 14, 22, 9, 2, 35, 50], i);
+    const c = at([1, 4, 0.5, 8, 5, 0.4, 6, 10, 0.2, 2.5, 16, 0.8, 20, 3, 1.6], i);
     const T = 2 / c;
-    const cycles = [6, 10, 4, 24, 15, 3, 9, 20, 2, 5, 40, 8, 30, 12, 16][i];
+    const cycles = at([6, 10, 4, 24, 15, 3, 9, 20, 2, 5, 40, 8, 30, 12, 16], i);
     const end = i % 2 ? null : round(T * cycles, 6);
     return q(
       `${thing} has the displacement y = ${a} cos(${c === 1 ? "" : num(c)}πt) ${unit} from its middle position. The time t is in seconds. ${motionTime(end)} Find the period, the frequency, the domain and the range. ${FRACTION_NOTE}`,
@@ -1380,9 +984,9 @@ const frequencies = rotate(
   },
   (i) => {
     const [thing, unit] = at(MOTIONS, i + 1);
-    const a = [15, 7, 2, 24, 10, 32, 5, 4, 20, 6, 45, 11, 3, 28, 9][i];
-    const b = [5, 2, 4, 3, 8, 6, 7, 1, 10, 9, 12, 0.5, 15, 20, 0.8][i];
-    const end = i % 2 ? [40, 60, 90, 25, 30, 45, 120][(i - 1) / 2] : null;
+    const a = at([15, 7, 2, 24, 10, 32, 5, 4, 20, 6, 45, 11, 3, 28, 9], i);
+    const b = at([5, 2, 4, 3, 8, 6, 7, 1, 10, 9, 12, 0.5, 15, 20, 0.8], i);
+    const end = i % 2 ? at([40, 60, 90, 25, 30, 45, 120], (i - 1) / 2) : null;
     return q(
       `${thing} has the displacement y = ${a} cos(${b === 1 ? "" : num(b)}t) ${unit} from its middle position. The time t is in seconds. ${motionTime(end)} Find how the angle changes and how often the motion repeats. For the exact period, enter only the factor of π. For example, enter 3/4 for 3π/4.`,
       [
@@ -1395,34 +999,15 @@ const frequencies = rotate(
     );
   },
   (i) => {
-    const f = [50, 0.25, 4, 1.5, 20, 0.4, 8, 60, 2.5, 0.2, 12, 5, 0.8, 100, 0.5][i];
-    const time = [3, 60, 15, 40, 2, 30, 5, 10, 12, 90, 20, 45, 25, 4, 150][i];
-    const text = [
-      "The voltage in a circuit",
-      "The height of a float on water",
-      "The displacement of a spring",
-      "The position of a pendulum",
-      "The position of a machine arm",
-    ][i % 5];
-    return q(
-      `${text} makes ${num(f)} complete cycles each second. A model is y = A sin(bt) with b > 0. The time t is in seconds. Find the period and b. Then find the number of cycles in ${time} seconds. You can enter the period as a fraction such as 3/4. ${B_NOTE}`,
-      [
-        ["Period (seconds)", 1 / f],
-        [`b ${PI}`, 2 * f],
-        [`Number of cycles in ${time} seconds`, round(f * time, 6)],
-      ],
-      "The period is the reciprocal of the frequency. The angle bt must increase by 2π in one period.",
-    );
-  },
-  (i) => {
     const [thing, unit] = at(MOTIONS, i + 3);
-    const c = [4, 5, 10, 1, 8, 2.5, 20, 0.5, 16, 0.4, 6.25, 12.5, 0.8, 5, 3.2][i];
-    const a = [6, 9, 14, 30, 11, 21, 7, 16, 24, 8, 13, 27, 18, 33, 12][i];
+    const c = at([4, 5, 10, 1, 8, 2.5, 20, 0.5, 16, 0.4, 6.25, 12.5, 0.8, 5, 3.2], i);
+    const a = at([6, 9, 14, 30, 11, 21, 7, 16, 24, 8, 13, 27, 18, 33, 12], i);
     const shown = [num(2 / c), num(c / 2), num(a), `${c === 1 ? "" : num(c)}π`];
     const k = (i * 3 + 1) % 4;
-    const minutes = [1, 2, 3][i % 3];
+    const minutes = 1 + (i % 3);
+    const end = i % 2 ? null : 60 * minutes;
     return q(
-      `${thing} has the displacement y = ${a} sin(${c === 1 ? "" : num(c)}πt) ${unit} from its middle position. The time t is in seconds. Find how much time there is between two consecutive maximum points and how many cycles occur in ${minutes} minute${minutes === 1 ? "" : "s"}. Then explain the value ${shown[k]}.`,
+      `${thing} has the displacement y = ${a} sin(${c === 1 ? "" : num(c)}πt) ${unit} from its middle position. The time t is in seconds. ${motionTime(end)} Find how much time there is between two consecutive maximum points and how many cycles occur in ${minutes} minute${minutes === 1 ? "" : "s"}. Then explain the value ${shown[k]}.`,
       [
         ["Time between two consecutive maximum points (seconds)", round(2 / c, 6)],
         [
@@ -1430,8 +1015,9 @@ const frequencies = rotate(
           round(30 * c * minutes, 6),
         ],
         [`Meaning of the value ${shown[k]}`, MEANINGS[k], MEANINGS],
+        domainField(end, a, 60 * minutes),
       ],
-      "Find the period and the frequency first. Then compare the given value with the amplitude, the period, the frequency and the factor of t.",
+      "Find the period and the frequency first. Then compare the given value with the amplitude, the period, the frequency and the factor of t. The start and the end of the motion limit t.",
     );
   },
 );
@@ -1466,7 +1052,7 @@ const RATIOS: Pair[] = [
 ];
 const reciprocalGraphs = rotate(
   (i) => {
-    const a = FACTORS[i];
+    const a = at(FACTORS, i + Math.floor(i / 15));
     const [p, d] = at(RADIAN_FACTORS, i * 4);
     const T = (2 * d) / p;
     return q(
@@ -1482,7 +1068,7 @@ const reciprocalGraphs = rotate(
     );
   },
   (i) => {
-    const a = at(FACTORS, i + 6);
+    const a = at(FACTORS, i + 6 + Math.floor(i / 15));
     const [p, d] = at(DEGREE_FACTORS, i * 2);
     const T = (360 * d) / p;
     return q(
@@ -1498,25 +1084,8 @@ const reciprocalGraphs = rotate(
     );
   },
   (i) => {
-    const a = at(TANGENT_FACTORS, 5 * i + Math.floor(i / 2));
-    const degrees = i % 2 === 0;
-    const [p, d] = at(degrees ? DEGREE_FACTORS : RADIAN_FACTORS, i + 1);
-    const T = ((degrees ? 180 : 1) * d) / p;
-    const [name, unit] = degrees ? ["θ", "(degrees)"] : ["x", PI];
-    return q(
-      `Draw one cycle of y = ${rule(a, "cot", [p, d], name)}. Start at the vertical asymptote ${name} = 0. The angle is in ${degrees ? "degrees" : `radians. ${PI_NOTE}`}${degrees ? "." : ""}`,
-      [
-        [`Next vertical asymptote ${name} after 0 ${unit}`, T],
-        [`x-intercept between these asymptotes ${unit}`, T / 2],
-        ["y at the point halfway between the first asymptote and the x-intercept", a],
-        verticalChange(a, `cot ${name}`),
-      ],
-      "Write cotangent as cosine divided by sine. The asymptotes are at the zeros of sine. The x-intercepts are at the zeros of cosine.",
-    );
-  },
-  (i) => {
     const a = at(FACTORS, i + 11);
-    const b = [2, 1, 3, 4, 2, 5, 3, 1, 6, 4, 2, 9, 5, 3, 6][i];
+    const b = at([2, 1, 3, 4, 2, 5, 3, 1, 6, 4, 2, 9, 5, 3, 6], i);
     const [f, base]: [Trig, Wave] = i % 2 ? ["csc", "sin"] : ["sec", "cos"];
     const [n, m] = at(RATIOS, i);
     const last = f === "csc" ? 360 - 180 / b : 360 - 90 / b;
@@ -1532,6 +1101,23 @@ const reciprocalGraphs = rotate(
     );
   },
 );
+const cotangentGraphs = (i: number) => {
+  const a = at(TANGENT_FACTORS, 5 * i + Math.floor(i / 2));
+  const degrees = i % 2 === 0;
+  const [p, d] = at(degrees ? DEGREE_FACTORS : RADIAN_FACTORS, i + 1);
+  const T = ((degrees ? 180 : 1) * d) / p;
+  const [name, unit] = degrees ? ["θ", "(degrees)"] : ["x", PI];
+  return q(
+    `Draw one cycle of y = ${rule(a, "cot", [p, d], name)}. Start at the vertical asymptote ${name} = 0. The angle is in ${degrees ? "degrees" : `radians. ${PI_NOTE}`}${degrees ? "." : ""}`,
+    [
+      [`Next vertical asymptote ${name} after 0 ${unit}`, T],
+      [`x-intercept between these asymptotes ${unit}`, T / 2],
+      ["y at the point halfway between the first asymptote and the x-intercept", a],
+      verticalChange(a, `cot ${name}`),
+    ],
+    "Write cotangent as cosine divided by sine. The asymptotes are at the zeros of sine. The x-intercepts are at the zeros of cosine.",
+  );
+};
 
 // ---------- 905: tangent graphs ----------
 
@@ -1577,6 +1163,7 @@ const tangentGraphs = rotate(
         ["Factor of the horizontal stretch or compression", d / p],
         [`x-intercept of the next branch to the right ${unit}`, T],
         [`Right asymptote of the next branch ${unit}`, (3 * T) / 2],
+        ["y at the point halfway between this x-intercept and this asymptote", a],
       ],
       "The number in front of tan multiplies the outputs. The factor of the variable has the reciprocal effect on horizontal distances. The branches repeat after one period.",
     );
@@ -1633,9 +1220,9 @@ const shiftedWave = (a: number, f: Wave, b: Pair, h: number, degrees: boolean, t
 };
 const horizontalShifts = rotate(
   (i) => {
-    const h = DEGREE_SHIFTS[i];
+    const h = at(DEGREE_SHIFTS, i);
     const f: Wave = i % 2 ? "sin" : "cos";
-    const a = [2, 3, 1, -4, 5, 1.5, -2, 6, 4, -3, 7, 2.5, 8, -1, 0.5][i];
+    const a = at([2, 3, 1, -4, 5, 1.5, -2, 6, 4, -3, 7, 2.5, 8, -1, 0.5], i + Math.floor(i / 15));
     return shiftedWave(
       a,
       f,
@@ -1646,9 +1233,9 @@ const horizontalShifts = rotate(
     );
   },
   (i) => {
-    const [n, m] = RADIAN_SHIFTS[i];
+    const [n, m] = at(RADIAN_SHIFTS, i);
     const f: Wave = i % 2 ? "cos" : "sin";
-    const a = [3, -2, 4, 1, 6, -5, 0.5, 2, -3, 8, 1.5, -1, 5, 7, -4][i];
+    const a = at([3, -2, 4, 1, 6, -5, 0.5, 2, -3, 8, 1.5, -1, 5, 7, -4], i + Math.floor(i / 15));
     return shiftedWave(
       a,
       f,
@@ -1660,10 +1247,10 @@ const horizontalShifts = rotate(
   },
   (i) => {
     const f: Wave = i % 2 ? "sin" : "cos";
-    const a = [3, 2, -4, 5, 1, -2, 6, 4, -3, 2.5, 7, -1, 1.5, 8, -5][i];
+    const a = at([3, 2, -4, 5, 1, -2, 6, 4, -3, 2.5, 7, -1, 1.5, 8, -5], i + Math.floor(i / 15));
     if (i % 3 === 2) {
       const [n, m] = at(RADIAN_SHIFTS, i + 3);
-      const b: Pair = [[2, 4, 3, 5, 6][(i - 2) / 3], 1];
+      const b: Pair = [at([2, 4, 3, 5, 6], (i - 2) / 3), 1];
       return shiftedWave(
         a,
         f,
@@ -1688,48 +1275,26 @@ const horizontalShifts = rotate(
     ) as Pair;
     return shiftedWave(a, f, b, h, true, shiftedRule(a, f, b, "θ", h < 0, `${Math.abs(h)}°`));
   },
-  (i) => {
-    const a = [2, -1, 3, 0.5, -4, 1, 5, -2, 6, -3, 1.5, 4, -5, 2.5, -6][i];
-    const degrees = i % 2 === 0;
-    const b: Pair = [[1, 2, 1, 1, 3, 1, 2, 4, 1, 1, 6, 2, 1, 1, 5][i], 1];
-    const [n, m] = RADIAN_SHIFTS[i];
-    const h = degrees ? at(DEGREE_SHIFTS, i + 3) : n / m;
-    const T = (degrees ? 180 : 1) / b[0];
-    const [name, unit] = degrees ? ["θ", "(degrees)"] : ["x", PI];
-    const text = shiftedRule(
-      a,
-      "tan",
-      b,
-      name,
-      h < 0,
-      degrees ? `${Math.abs(h)}°` : angle(Math.abs(n), m),
-    );
-    return q(
-      `Draw one branch of y = ${text}. The parent branch goes through the origin. Find the position of this branch after the shift. The angle is in ${degrees ? "degrees." : `radians. ${PI_NOTE}`} A shift to the left is negative.`,
-      [
-        [`Phase shift ${unit}`, h],
-        [`Left asymptote ${name} of the shifted branch ${unit}`, h - T / 2],
-        [`Right asymptote ${name} of the shifted branch ${unit}`, h + T / 2],
-        ["y at the point halfway between the x-intercept and the right asymptote", a],
-      ],
-      "Find the branch without the shift first. Then move its x-intercept and its two asymptotes by the same distance.",
-    );
-  },
 );
 
 // ---------- 908: vertical translations ----------
 
 const LIFTS = [-2, 3, 5, -4, 1, -6, 7, 2, -3, 8, -1, 4, -5, 6, 10];
-const EXCEPT = "All real numbers except the asymptotes";
-const domainChoice = (hasGaps: boolean, low: number, high: number): Field => [
+
+const domainChoice = (low: number, high: number): Field => [
   "Domain of the complete function",
-  hasGaps ? EXCEPT : "All real numbers",
-  ["All real numbers", EXCEPT, "0° ≤ θ ≤ 360° only", `${num(low)} ≤ θ ≤ ${num(high)}`],
+  "All real numbers",
+  [
+    "All real numbers",
+    "All real numbers except the asymptotes",
+    "0° ≤ θ ≤ 360° only",
+    `${num(low)} ≤ θ ≤ ${num(high)}`,
+  ],
 ];
 const verticalShifts = rotate(
   (i) => {
-    const a = [5, 3, -2, 4, 2, 6, -3, 1, 7, -4, 1.5, -5, 8, 2.5, -6][i];
-    const k = LIFTS[i];
+    const a = at([5, 3, -2, 4, 2, 6, -3, 1, 7, -4, 1.5, -5, 8, 2.5, -6], i + Math.floor(i / 15));
+    const k = at(LIFTS, i);
     const f: Wave = i % 3 === 1 ? "cos" : "sin";
     const bottom = topQuarter(f, -a);
     const top = topQuarter(f, a);
@@ -1751,7 +1316,7 @@ const verticalShifts = rotate(
     );
   },
   (i) => {
-    const a = [2, -4, 3, 6, -1, 5, 0.5, -3, 4, 8, -2, 1, 7, -5, 2.5][i];
+    const a = at([2, -4, 3, 6, -1, 5, 0.5, -3, 4, 8, -2, 1, 7, -5, 2.5], i + Math.floor(i / 15));
     const k = at(LIFTS, i + 4);
     const b = at(RADIAN_FACTORS, i * 2 + 3);
     const f: Wave = i % 3 === 1 ? "sin" : "cos";
@@ -1769,35 +1334,17 @@ const verticalShifts = rotate(
     );
   },
   (i) => {
-    const a = [1, 2, -1, 3, -2, 0.5, 4, -3, 5, 1.5, -4, 6, -5, 2.5, 1][i];
-    const k = at(LIFTS, i + 10);
-    const b = at(PARTS, i * 2);
-    const T = (180 * b[1]) / b[0];
-    const right = i % 3 !== 0;
-    const x = ((right ? 1 : -1) * T) / 4;
-    return q(
-      `Draw the central branch of y = ${rule(a, "tan", b, "θ")} ${plus(k)}. The center of this branch is at θ = 0°. The angle θ is in degrees.`,
-      [
-        ["Midline: y =", k],
-        ["Right asymptote θ of this branch (degrees)", T / 2],
-        [`y at θ = ${deg(x)}`, k + (right ? a : -a)],
-        domainChoice(true, k - Math.abs(a), k + Math.abs(a)),
-      ],
-      "Find the asymptotes and the quarter points of the branch without the last number. A vertical shift changes only the y values.",
-    );
-  },
-  (i) => {
-    const a = [3, 5, 2, 4, 6, 1.5, 7, 8, 2.5, 9, 3.5, 10, 12, 4.5, 11][i];
+    const a = at([3, 5, 2, 4, 6, 1.5, 7, 8, 2.5, 9, 3.5, 10, 12, 4.5, 11], i + Math.floor(i / 15));
     const k = at(LIFTS, i + 7);
     const f: Wave = i % 2 ? "sin" : "cos";
-    const b: Pair = [[1, 2, 3, 1, 4, 2, 1, 5, 3, 2, 1, 6, 4, 1, 2][i], 1];
+    const b: Pair = [at([1, 2, 3, 1, 4, 2, 1, 5, 3, 2, 1, 6, 4, 1, 2], i), 1];
     const known = i % 4 < 2;
     return q(
       `The graph of y = ${rule(a, f, b, "θ")} moves ${k > 0 ? "up" : "down"}. After the move, its ${known ? "greatest" : "least"} value is ${num(k + (known ? a : -a))}. Find the vertical shift. Then find the features of the new graph.`,
       [
         ["Vertical shift (negative for down)", k],
         [`Range: ${known ? "least" : "greatest"} value of y`, k + (known ? -a : a)],
-        domainChoice(false, k - a, k + a),
+        domainChoice(k - a, k + a),
       ],
       "Find the greatest and least values before the move. Compare one of them with the given new value.",
     );
@@ -1965,202 +1512,101 @@ const MISTAKES: [0 | 1 | 2, number, number, number][] = [
   [0, 6, 135, 0],
   [1, 6, 300, 1],
   [2, 2, 60, 2],
+  [0, 3, -270, 0],
+  [1, 3, 270, 1],
+  [2, 3, 120, 0],
+  [0, 4, 150, 0],
+  [1, 5, -180, 1],
+  [2, 4, 225, 0],
+  [0, 7, 270, 0],
+  [1, 0, 60, 2],
+  [2, 0, 30, 2],
+  [0, 1, 30, 2],
+  [1, 6, 30, 2],
+  [2, 3, -30, 2],
+  [0, 3, 0, 2],
+  [1, 7, 45, 2],
+  [2, 5, -60, 2],
 ];
-const DECIMALS: [Wave | "tan", number][] = [
-  ["sin", -0.17],
-  ["cos", -0.95],
-  ["tan", 5],
-  ["sin", 0.8],
-  ["cos", 0.36],
-  ["tan", -1.6],
-  ["sin", -0.62],
-  ["cos", 0.72],
-  ["tan", 0.45],
-  ["sin", 0.35],
-  ["cos", -0.28],
-  ["tan", -3.2],
-  ["sin", -0.91],
-  ["cos", 0.15],
-  ["tan", 2.4],
+
+const AXIS_VALUES: [(typeof ARCS)[number], string, number][] = [
+  ["arcsin", "1", 90],
+  ["arccos", "0", 90],
+  ["arctan", "0", 0],
+  ["arcsin", "−1", -90],
+  ["arccos", "−1", 180],
+  ["arcsin", "0", 0],
+  ["arccos", "1", 0],
 ];
-const SLOPES: [text: string, f: Wave | "tan", top: number, bottom: number, name: string][] = [
-  [
-    "A plane is 15,000 feet above the ground. It must land at a point that is 158,400 feet away along the ground",
-    "tan",
-    15000,
-    158400,
-    "angle of descent",
-  ],
-  [
-    "A ladder with a length of 20 feet touches a wall at a height of 17 feet",
-    "sin",
-    17,
-    20,
-    "angle between the ladder and the ground",
-  ],
-  [
-    "A door is 3 feet wide. It opens until its edge is 1.8 feet from the hinge, measured along the wall",
-    "cos",
-    1.8,
-    3,
-    "angle between the door and the wall",
-  ],
-  [
-    "A ramp rises 2 feet over a horizontal distance of 24 feet",
-    "tan",
-    2,
-    24,
-    "angle between the ramp and the ground",
-  ],
-  [
-    "A kite string is 80 m long and straight. The kite is 62 m above the hand that holds the string",
-    "sin",
-    62,
-    80,
-    "angle of elevation of the string",
-  ],
-  [
-    "A cable with a length of 50 m goes from the top of a tower to the ground. Its lower end is 21 m from the tower",
-    "cos",
-    21,
-    50,
-    "angle between the cable and the ground",
-  ],
-  [
-    "A tree that is 14 m tall has a shadow with a length of 9 m",
-    "tan",
-    14,
-    9,
-    "angle of elevation of the sun",
-  ],
-  [
-    "A slide is 5 m long. Its top is 2.3 m above the ground",
-    "sin",
-    2.3,
-    5,
-    "angle between the slide and the ground",
-  ],
-  [
-    "A board with a length of 12 feet leans on a wall. Its lower end is 7 feet from the wall",
-    "cos",
-    7,
-    12,
-    "angle between the board and the ground",
-  ],
-  [
-    "A road rises 45 m over a horizontal distance of 600 m",
-    "tan",
-    45,
-    600,
-    "angle between the road and the horizontal",
-  ],
-  [
-    "A wire with a length of 32 feet goes from the ground to a point that is 27 feet up a pole",
-    "sin",
-    27,
-    32,
-    "angle between the wire and the ground",
-  ],
-  [
-    "A crane arm is 40 m long. Its end is 33 m from the tower, measured horizontally",
-    "cos",
-    33,
-    40,
-    "angle between the arm and the horizontal",
-  ],
-  [
-    "A lighthouse is 38 m above the sea. A boat is 210 m away along the water",
-    "tan",
-    38,
-    210,
-    "angle of depression from the light to the boat",
-  ],
-  [
-    "A stair rail is 16 feet long. It rises 9 feet",
-    "sin",
-    9,
-    16,
-    "angle between the rail and the floor",
-  ],
-  [
-    "A solar panel is 2 m long. Its shadow at noon, with the sun directly above, is 1.7 m long",
-    "cos",
-    1.7,
-    2,
-    "angle between the panel and the ground",
-  ],
+const SPECIAL_VALUES: typeof AXIS_VALUES = [
+  ["arcsin", "√3/2", 60],
+  ["arctan", "−1", -45],
+  ["arccos", "−1/2", 120],
+  ["arctan", "√3", 60],
 ];
 const inverseTrig = rotate(
   (i) => {
-    const one = ARCS[i % 3];
-    const two = ARCS[(i + 1 + (Math.floor(i / 3) % 2)) % 3];
-    const [v, a] = at(PRINCIPAL[one], Math.floor(i / 3) + i);
-    const [w, b] = at(PRINCIPAL[two], i + 3);
+    // One point on an axis and one special angle.
+    const [axis, v, a] = at(AXIS_VALUES, i);
+    const other = ARCS[(ARCS.indexOf(axis) + 1 + (i % 2)) % 3];
+    const list = PRINCIPAL[other].filter(([, x]) => x % 90 !== 0);
+    const [w, b] = at(list, i + Math.floor(i / 7));
+    const both: [string, string, number][] = [
+      [axis, v, a],
+      [other, w, b],
+    ];
+    if (i % 4 > 1) both.reverse();
+    const [one, two] = both.map(([f, x]) => `${f}(${x})`);
     return q(
-      `Find the principal values of ${one}(${v}) and ${two}(${w}) without a calculator. Give each angle in degrees and in radians. ${PI_NOTE.replace("each angle", "each radian measure")}`,
-      [
-        [`${one}(${v}) in degrees`, a],
-        [`${one}(${v}) in radians ${PI}`, a / 180],
-        [`${two}(${w}) in degrees`, b],
-        [`${two}(${w}) in radians ${PI}`, b / 180],
-      ],
+      `Find the principal values of ${one} and ${two} without a calculator. Give each angle in degrees and in radians. ${PI_NOTE.replace("each angle", "each radian measure")}`,
+      both.flatMap(([f, x, y]): Field[] => [
+        [`${f}(${x}) in degrees`, y],
+        [`${f}(${x}) in radians ${PI}`, y / 180],
+      ]),
       "Find an angle with this trigonometric value on the unit circle. Then make sure that the angle is in the range of the inverse function.",
-    );
-  },
-  (i) => {
-    const [f, v] = DECIMALS[i];
-    const a = f === "sin" ? Math.asin(v) : f === "cos" ? Math.acos(v) : Math.atan(v);
-    const other = f === "cos" ? "sin" : "cos";
-    return q(
-      `The equation ${f} θ = ${num(v)} has one principal solution. Use a calculator to find it in degrees. Then find ${other}(arc${f}(${num(v)})).`,
-      [
-        ["Principal solution θ, to the nearest hundredth of a degree", round((a * 180) / Math.PI)],
-        [`${other}(arc${f}(${num(v)})), to the nearest hundredth`, round(Math[other](a))],
-        [
-          "Interval of the principal values",
-          f === "sin" ? "−90° ≤ θ ≤ 90°" : f === "cos" ? "0° ≤ θ ≤ 180°" : "−90° < θ < 90°",
-          ["−90° ≤ θ ≤ 90°", "0° ≤ θ ≤ 180°", "−90° < θ < 90°", "0° ≤ θ < 360°"],
-        ],
-      ],
-      "Use the inverse function in degree mode. Do not round the angle before you use it in the second part.",
-    );
-  },
-  (i) => {
-    const [text, f, top, bottom, name] = SLOPES[i];
-    const ratio = top / bottom;
-    const a = f === "sin" ? Math.asin(ratio) : f === "cos" ? Math.acos(ratio) : Math.atan(ratio);
-    const sides = {
-      sin: "opposite/hypotenuse",
-      cos: "adjacent/hypotenuse",
-      tan: "opposite/adjacent",
-    };
-    return q(
-      `${text}. Draw the right triangle. Find the ${name}. Call this angle θ. Use an inverse trigonometric function and a calculator.`,
-      [
-        [
-          "Equation that uses the two known sides",
-          `${f} θ = ${sides[f]}`,
-          (["sin", "cos", "tan"] as const).map((g) => `${g} θ = ${sides[g]}`),
-        ],
-        ["Angle, to the nearest tenth of a degree", round((a * 180) / Math.PI, 1)],
-      ],
-      "Label the two known sides as opposite, adjacent or hypotenuse. Write the ratio that uses these sides.",
     );
   },
   (i) => {
     const [k, index, wrong, reason] = MISTAKES[i];
     const [v, a] = PRINCIPAL[ARCS[k]][index];
+    // The second value is on an axis if the first one is not, and the opposite.
+    const others = a % 90 ? AXIS_VALUES : SPECIAL_VALUES;
+    const [f, w, b] = at(
+      others.filter(([name]) => name !== ARCS[k]),
+      i,
+    );
     return q(
-      `A student writes ${ARCS[k]}(${v}) = ${deg(wrong)}. This is not correct. Find the correct angle and the reason. ${PI_NOTE.replace("each angle", "the radian measure")}`,
+      `A student writes ${ARCS[k]}(${v}) = ${deg(wrong)}. This is not correct. Find the correct angle and the reason. Then find ${f}(${w}) in degrees. ${PI_NOTE.replace("each angle", "the radian measure")}`,
       [
         ["Correct angle in degrees", a],
         [`Correct angle in radians ${PI}`, a / 180],
         [`Why is ${deg(wrong)} not correct?`, REASONS[reason], REASONS],
+        [`${f}(${w}) in degrees`, b],
       ],
       "Check two things. The angle must have the given trigonometric value. It must also be in the range of the inverse function.",
     );
   },
 );
+const principalDecimals = (i: number) => {
+  const f = (["sin", "cos", "tan"] as const)[i % 3];
+  const size = f === "tan" ? (3 + ((i * 7) % 50)) / 10 : (4 + ((i * 37) % 93)) / 100;
+  const v = i % 4 === 3 ? size : -size;
+  const a = f === "sin" ? Math.asin(v) : f === "cos" ? Math.acos(v) : Math.atan(v);
+  const other = f === "cos" ? "sin" : "cos";
+  return q(
+    `The equation ${f} θ = ${num(v)} has one principal solution. Use a calculator to find it in degrees. Then find ${other}(arc${f}(${num(v)})).`,
+    [
+      ["Principal solution θ, to the nearest hundredth of a degree", round((a * 180) / Math.PI)],
+      [`${other}(arc${f}(${num(v)})), to the nearest hundredth`, round(Math[other](a))],
+      [
+        "Interval of the principal values",
+        f === "sin" ? "−90° ≤ θ ≤ 90°" : f === "cos" ? "0° ≤ θ ≤ 180°" : "−90° < θ < 90°",
+        ["−90° ≤ θ ≤ 90°", "0° ≤ θ ≤ 180°", "−90° < θ < 90°", "0° ≤ θ < 360°"],
+      ],
+    ],
+    "Use the inverse function in degree mode. Do not round the angle before you use it in the second part.",
+  );
+};
 
 // ---------- 917: increase, decrease and constant ----------
 
@@ -2431,6 +1877,7 @@ export const b13: SkillQuestions[] = [
   skill("find-a-reference-angle", referenceAngle),
   skill("find-values-of-trigonometric-functions-by-using-reference-an", referenceValues),
   skill("find-values-of-trigonometric-functions-of-general-angles", pointValues),
+  skill("find-trigonometric-values-of-an-angle-on-an-axis", axisValues),
   skill("find-values-of-trigonometric-functions-that-model-periodic-e", periodicValues),
   skill("model-periodic-real-world-situations-with-sine-and-cosine-fu", periodicModels),
   skill("read-a-period-from-consecutive-peaks-or-troughs", readPeriod),
@@ -2438,10 +1885,12 @@ export const b13: SkillQuestions[] = [
   skill("graph-and-analyze-sine-and-cosine-functions", waveGraphs),
   skill("interpret-sinusoidal-frequency-period-and-domain", frequencies),
   skill("graph-and-analyze-reciprocal-trigonometric-functions", reciprocalGraphs),
+  skill("graph-cotangent-functions", cotangentGraphs),
   skill("graph-and-analyze-tangent-functions", tangentGraphs),
   skill("graph-horizontal-translations-of-trigonometric-functions", horizontalShifts),
   skill("graph-vertical-translations-of-trigonometric-functions", verticalShifts),
   skill("find-all-solutions-of-a-basic-trigonometric-equation-on-an-interval", everySolution),
   skill("find-values-of-angle-measures-by-using-inverse-trigonometric", inverseTrig),
+  skill("find-a-principal-angle-with-a-calculator", principalDecimals),
   skill("identify-intervals-of-increase-decrease-from-graphs", intervalsFromGraph),
 ];

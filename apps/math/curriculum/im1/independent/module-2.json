@@ -236,7 +236,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.2.4.determine-whether-an-equation-has-one-solution-no-solution-o",
+        "skill": "math.us-hs.skill.solve-geometry-problems-with-the-variable-on-both-sides",
         "question": "The supplement of an angle is 4 times the complement of the same angle. What is the measure of the angle, in degrees?",
         "answer": 60,
         "answerFormat": "degrees",
@@ -270,7 +270,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.2.5.solve-absolute-value-equations-of-the-form",
+        "skill": "",
         "question": "Which equation has no solution?",
         "options": [
           "|x| − 8 = −3",
@@ -298,7 +298,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.2.5.graph-the-solution-set-of-an-absolute-value-equation-on-a-nu",
+        "skill": "math.us-hs.skill.solve-absolute-value-equations-of-the-form",
         "question": "A machine fills bags with 250 grams of rice. The weight can differ from 250 grams by up to 4 grams. The equation |x − 250| = 4 gives the least and the greatest weights. Which two numbers do you mark on the number line? Separate the numbers with a comma.",
         "answer": "246, 254",
         "answerFormat": "numberSet",
@@ -316,7 +316,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.2.6.solve-proportions-algebraically-including-those-with-variabl",
+        "skill": "math.us-hs.skill.solve-proportions-with-one-variable-term",
         "question": "Solve 9/x = 6/14.",
         "answer": 21,
         "alsoCorrect": [

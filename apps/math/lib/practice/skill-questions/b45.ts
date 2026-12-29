@@ -1,5 +1,5 @@
 import { q, round, type Field } from "../im3-questions";
-import type { SkillQuestions } from "./types";
+import { later, type SkillQuestions, unrepeated } from "./types";
 
 type Question = ReturnType<typeof q>;
 type Point = [x: number, y: number];
@@ -126,96 +126,32 @@ const proof = (
 };
 const SIDES_RATIO = "Corresponding sides of similar triangles are proportional";
 const SAME_ANGLES = "Corresponding angles of similar triangles are congruent";
-const PARTS = "Corresponding parts of congruent triangles are congruent";
 const REFLEXIVE = "Reflexive Property of Congruence";
-const ALTERNATE = "Alternate interior angles are congruent when lines are parallel";
-const BISECTOR = "Definition of angle bisector";
 const AA = "AA similarity";
 const SAS = "SAS similarity";
 const SSS = "SSS similarity";
 
 // ---------- 543: rhombi and squares ----------
 
-const halfAngles = [29, 34, 57, 23, 61, 38, 52, 19, 66, 41, 27, 72];
 const squareSides = [7, 5, 12, 9, 11, 6, 15, 8, 14, 13, 18, 20];
 
-const rhombiAndSquares = rotate(
-  (i) => {
-    const [A, B, C, D] = at(QUADS, i);
-    const t = at(halfAngles, i) + Math.floor(i / 12);
-    const angles: Field[] = [
-      [`Measure of ∠${B}${A}${C} (degrees)`, t],
-      [`Measure of ∠${B}${A}${D} (degrees)`, 2 * t],
-      [`Measure of ∠${A}${B}${C} (degrees)`, 180 - 2 * t],
-      [`Measure of ∠${A}${B}${D} (degrees)`, 90 - t],
-    ];
-    const known = [0, 2, 3, 1][i % 4];
-    return q(
-      `${A}${B}${C}${D} is a rhombus. Diagonals ${A}${C} and ${B}${D} are drawn. ${angles[known][0].replace("Measure of ", "").replace(" (degrees)", "")} measures ${angles[known][1]}°. Find the other three angle measures.`,
-      angles.filter((_, k) => k !== known),
-      "Each diagonal of a rhombus bisects two opposite angles. Consecutive angles of a parallelogram add to 180°.",
-    );
-  },
-  (i) => {
-    const [A, B, C, D] = at(QUADS, i + 1);
-    const s = at(squareSides, i) + 15 * Math.floor(i / 12);
-    const unit = at(UNITS, i);
-    return q(
-      `The perimeter of square ${A}${B}${C}${D} is ${4 * s} ${unit}. Diagonal ${A}${C} divides the square into two right triangles. Find these measures.`,
-      [
-        [`Side length ${A}${B} (${unit})`, s],
-        [`Measure of ∠${B}${A}${C} (degrees)`, 45],
-        [`Diagonal length ${A}${C} (${unit}, ${HUNDREDTH})`, round(s * Math.SQRT2)],
-      ],
-      "All four sides of a square are congruent. The diagonal is the hypotenuse of a right triangle with two sides of the square.",
-    );
-  },
-  (i) => {
-    const [A, B, C, D] = at(QUADS, i + 2);
-    const [a, b, c] = at(RIGHT, i).map((n) => n * (1 + Math.floor(i / 12)));
-    const unit = at(UNITS, i + 1);
-    return q(
-      `The diagonals of rhombus ${A}${B}${C}${D} are ${A}${C} = ${2 * b} ${unit} and ${B}${D} = ${2 * a} ${unit}. They meet at V. Find these measures.`,
-      [
-        [`Measure of ∠${A}V${B} (degrees)`, 90],
-        [`Side length ${A}${B} (${unit})`, c],
-        [`Perimeter of the rhombus (${unit})`, 4 * c],
-      ],
-      "The diagonals of a rhombus bisect each other at right angles. Draw one of the four right triangles.",
-    );
-  },
-  (i) => {
-    const [A, B, C, D] = at(QUADS, i + 3);
-    const h = at(squareSides, i + 5) + 2 + 15 * Math.floor(i / 12);
-    const unit = at(UNITS, i + 2);
-    return q(
-      `The diagonals of square ${A}${B}${C}${D} meet at V. ${A}V = ${h} ${unit}. Find these measures.`,
-      [
-        [`Length of ${B}${D} (${unit})`, 2 * h],
-        [`Measure of ∠V${A}${B} (degrees)`, 45],
-        [`Side length ${A}${B} (${unit}, ${HUNDREDTH})`, round(h * Math.SQRT2)],
-      ],
-      "The diagonals of a square are congruent and perpendicular. They bisect each other. Use right triangle A-V-B with the letters of your square.".replace(
-        "A-V-B",
-        `${A}V${B}`,
-      ),
-    );
-  },
-  (i) => {
-    const [A, B, C, D] = at(QUADS, i + 4);
-    const [a, b, c] = at(RIGHT, i + 3).map((n) => n * (1 + Math.floor(i / 12)));
-    const [known, other] = i % 2 ? [b, a] : [a, b];
-    const unit = at(UNITS, i + 3);
-    return q(
-      `The perimeter of rhombus ${A}${B}${C}${D} is ${4 * c} ${unit}. Diagonal ${A}${C} is ${2 * known} ${unit} long. Find these lengths.`,
-      [
-        [`Side length ${A}${B} (${unit})`, c],
-        [`Length of the other diagonal ${B}${D} (${unit})`, 2 * other],
-      ],
-      "Find the side first. Then use a right triangle. Its hypotenuse is a side and its legs are half of each diagonal.",
-    );
-  },
-);
+const rhombiAndSquares = rotate((i) => {
+  const [A, B, C, D] = at(QUADS, i + 3);
+  const h = at(squareSides, i + 5) + 2 + 15 * Math.floor(i / 12);
+  const unit = at(UNITS, i + 2);
+  return q(
+    `The diagonals of square ${A}${B}${C}${D} meet at V. ${A}V = ${h} ${unit}. Find these measures.`,
+    [
+      [`Length of ${B}${D} (${unit})`, 2 * h],
+      [`Measure of ∠V${A}${B} (degrees)`, 45],
+      [`Side length ${A}${B} (${unit}, ${HUNDREDTH})`, round(h * Math.SQRT2)],
+    ],
+    "The diagonals of a square are congruent and perpendicular. They bisect each other. Use right triangle A-V-B with the letters of your square.".replace(
+      "A-V-B",
+      `${A}V${B}`,
+    ),
+  );
+});
 
 // ---------- 544: classify and prove ----------
 
@@ -242,24 +178,6 @@ const sideVectors: Point[] = [
   [2, 5],
   [4, 1],
 ];
-/** [a, c, x, value]: the expressions ax + b and cx + d are both equal to the value. */
-const equalPairs: [number, number, number, number][] = [
-  [5, 2, 6, 24],
-  [4, 0, 17, 90],
-  [6, 4, 7, 38],
-  [3, 7, 5, 32],
-  [2, 5, 9, 41],
-  [7, 0, 12, 90],
-  [3, 5, 8, 34],
-  [8, 3, 4, 27],
-  [4, 9, 3, 19],
-  [5, 0, 14, 90],
-  [2, 7, 6, 53],
-  [4, 6, 11, 58],
-  [7, 3, 5, 31],
-  [3, 0, 26, 90],
-  [9, 5, 4, 29],
-];
 const RHOMBUS_FACTS = [
   "Congruent adjacent sides",
   "Perpendicular diagonals",
@@ -267,211 +185,6 @@ const RHOMBUS_FACTS = [
   "Congruent diagonals",
 ];
 const PROVES = ["Rectangle", "Rhombus", "No more than a parallelogram"];
-/** Pairs of facts. Facts 0 and 1 prove a rectangle, 2 to 4 a rhombus and 5 to 7 nothing more. */
-const factPairs = [
-  [0, 2],
-  [5, 1],
-  [3, 6],
-  [4, 1],
-  [7, 0],
-  [2, 5],
-  [1, 3],
-  [6, 7],
-  [1, 0],
-  [2, 4],
-  [0, 4],
-  [6, 0],
-  [7, 4],
-  [2, 1],
-  [5, 6],
-];
-const quadProof = (i: number) => {
-  const [A, B, C, D] = at(QUADS, i + 2);
-  const whole = `${A}${B}${C}${D}`;
-  const set = Math.floor(i / 5) % 3;
-  const adjacent = "A parallelogram with congruent adjacent sides is a rhombus";
-  const extra = ["Definition of midpoint", "Opposite angles of a parallelogram are congruent"];
-  const cases: (() => ReturnType<typeof proof>)[] = [
-    () =>
-      proof(
-        `${whole} is a parallelogram, ${A}${C} ⊥ ${B}${D}, and the diagonals meet at V`,
-        `${whole} is a rhombus`,
-        [
-          [`${whole} is a parallelogram and ${A}${C} ⊥ ${B}${D}`, "Given"],
-          [
-            `${A}V ≅ ${C}V`,
-            "The diagonals of a parallelogram bisect each other",
-            `${A}V ≅ ${B}V`,
-            `${A}${C} ≅ ${B}${D}`,
-            `${A}${B} ≅ ${A}${D}`,
-          ],
-          [`∠${A}V${B} ≅ ∠${C}V${B}`, "Perpendicular lines form congruent right angles"],
-          [`${B}V ≅ ${B}V`, REFLEXIVE, `${B}V ≅ ${D}V`, `${A}V ≅ ${B}V`, `${A}${B} ≅ ${C}${D}`],
-          [
-            `△${A}V${B} ≅ △${C}V${B}`,
-            "SAS congruence",
-            `△${A}V${B} ≅ △${C}V${D}`,
-            `△${A}V${B} ≅ △${B}V${C}`,
-            `△${A}${B}${C} ≅ △${C}${D}${A}`,
-          ],
-          [`${A}${B} ≅ ${C}${B}`, PARTS],
-          [`${whole} is a rhombus`, adjacent],
-        ],
-        (
-          [
-            ["r2", "s4", "r5"],
-            ["s2", "r3", "r7"],
-            ["r4", "s5", "r6"],
-          ] as Blank[][]
-        )[set],
-        i,
-        ["SSS congruence"],
-      ),
-    () =>
-      proof(
-        `${whole} is a rhombus with diagonal ${A}${C}`,
-        `${A}${C} bisects ∠${B}${A}${D}`,
-        [
-          [`${whole} is a rhombus`, "Given"],
-          [
-            `${A}${B} ≅ ${A}${D} and ${C}${B} ≅ ${C}${D}`,
-            "All sides of a rhombus are congruent",
-            `${A}${B} ≅ ${A}${C} and ${C}${B} ≅ ${C}${A}`,
-            `${A}${C} ≅ ${B}${D} and ${A}${B} ≅ ${A}${D}`,
-          ],
-          [`${A}${C} ≅ ${A}${C}`, REFLEXIVE, `${A}${C} ≅ ${B}${D}`, `${A}${B} ≅ ${A}${C}`],
-          [
-            `△${A}${B}${C} ≅ △${A}${D}${C}`,
-            "SSS congruence",
-            `△${A}${B}${C} ≅ △${D}${A}${C}`,
-            `△${A}${B}${C} ≅ △${D}${C}${A}`,
-          ],
-          [`∠${B}${A}${C} ≅ ∠${D}${A}${C}`, PARTS],
-          [`${A}${C} bisects ∠${B}${A}${D}`, BISECTOR],
-        ],
-        (
-          [
-            ["r2", "s3", "r4"],
-            ["s4", "r5", "r6"],
-            ["s2", "r3", "r5"],
-          ] as Blank[][]
-        )[set],
-        i,
-        ["SAS congruence", ALTERNATE],
-      ),
-    () =>
-      proof(
-        `${whole} is a parallelogram, ${A}${C} ≅ ${B}${D} and ${A}${C} ⊥ ${B}${D}`,
-        `${whole} is a square`,
-        [
-          [`${A}${C} ≅ ${B}${D} and ${A}${C} ⊥ ${B}${D}`, "Given"],
-          [
-            `${whole} is a rectangle`,
-            "A parallelogram with congruent diagonals is a rectangle",
-            `${whole} is a rhombus`,
-            `${whole} is a square`,
-          ],
-          [
-            `${whole} is a rhombus`,
-            "A parallelogram with perpendicular diagonals is a rhombus",
-            `${whole} is a rectangle`,
-            `${whole} is a square`,
-          ],
-          [`∠${A}${B}${C} is a right angle`, "All angles of a rectangle are right angles"],
-          [
-            `${A}${B} ≅ ${B}${C}`,
-            "All sides of a rhombus are congruent",
-            `${A}${B} ≅ ${A}${C}`,
-            `${B}${C} ≅ ${B}${D}`,
-          ],
-          [`${whole} is a square`, "Definition of a square"],
-        ],
-        (
-          [
-            ["r2", "s3", "r5"],
-            ["s2", "r3", "r4"],
-            ["r2", "s5", "r6"],
-          ] as Blank[][]
-        )[set],
-        i,
-        extra,
-      ),
-    () =>
-      proof(
-        `${whole} is a parallelogram and ${A}${C} bisects ∠${B}${A}${D}`,
-        `${whole} is a rhombus`,
-        [
-          [`${whole} is a parallelogram and ${A}${C} bisects ∠${B}${A}${D}`, "Given"],
-          [
-            `∠${B}${A}${C} ≅ ∠${D}${A}${C}`,
-            BISECTOR,
-            `∠${A}${B}${C} ≅ ∠${B}${A}${D}`,
-            `∠${B}${A}${C} ≅ ∠${A}${B}${C}`,
-          ],
-          [
-            `∠${D}${A}${C} ≅ ∠${B}${C}${A}`,
-            ALTERNATE,
-            `∠${D}${A}${C} ≅ ∠${A}${B}${C}`,
-            `∠${D}${A}${C} ≅ ∠${B}${A}${D}`,
-          ],
-          [
-            `∠${B}${A}${C} ≅ ∠${B}${C}${A}`,
-            "Transitive Property of Congruence",
-            `∠${B}${A}${C} ≅ ∠${A}${B}${C}`,
-            `∠${A}${B}${C} ≅ ∠${B}${C}${A}`,
-          ],
-          [`${A}${B} ≅ ${C}${B}`, "Converse of the Isosceles Triangle Theorem"],
-          [`${whole} is a rhombus`, adjacent],
-        ],
-        (
-          [
-            ["r2", "r3", "s4"],
-            ["s3", "r4", "r5"],
-            ["s2", "r5", "r6"],
-          ] as Blank[][]
-        )[set],
-        i,
-        ["SAS congruence"],
-      ),
-    () =>
-      proof(
-        `${whole} is a parallelogram with ${A}${B} ≅ ${B}${C} and ∠${A}${B}${C} is a right angle`,
-        `${whole} is a square`,
-        [
-          [`${A}${B} ≅ ${B}${C} and ∠${A}${B}${C} is a right angle`, "Given"],
-          [
-            `${A}${B} ≅ ${C}${D} and ${B}${C} ≅ ${D}${A}`,
-            "Opposite sides of a parallelogram are congruent",
-            `${A}${B} ≅ ${A}${C} and ${B}${C} ≅ ${B}${D}`,
-            `${A}${B} ≅ ${B}${D} and ${C}${D} ≅ ${A}${C}`,
-          ],
-          [`${A}${B} ≅ ${B}${C} ≅ ${C}${D} ≅ ${D}${A}`, "Transitive Property of Congruence"],
-          [
-            `${whole} is a rectangle`,
-            "A parallelogram with one right angle is a rectangle",
-            `${whole} is a rhombus`,
-            `${whole} is a square`,
-          ],
-          [
-            `All four angles of ${whole} are right angles`,
-            "All angles of a rectangle are right angles",
-          ],
-          [`${whole} is a square`, "Definition of a square"],
-        ],
-        (
-          [
-            ["r2", "s4", "r6"],
-            ["s2", "r3", "r5"],
-            ["r2", "r3", "r4"],
-          ] as Blank[][]
-        )[set],
-        i,
-        extra,
-      ),
-  ];
-  return cases[i % 5]();
-};
-
 const classifyAndProve = rotate(
   (i) => {
     const [A, B, C, D] = at(QUADS, i);
@@ -502,41 +215,7 @@ const classifyAndProve = rotate(
     );
   },
   (i) => {
-    const [A, B, C, D] = at(QUADS, i + 1);
-    const [a, c, x, value] = at(equalPairs, i);
-    const kind = i % 4;
-    const [first, second] = [linear(a, value - a * x), linear(c, value - c * x)];
-    const whole = `${A}${B}${C}${D}`;
-    const [text, label] = [
-      [
-        `${whole} is a parallelogram. ${A}${B} = (${first}) cm and ${B}${C} = (${second}) cm. Find x so that ${whole} is a rhombus.`,
-        `Length of ${A}${B} (cm)`,
-      ],
-      [
-        `${whole} is a parallelogram. Its diagonals meet at V, and ∠${A}V${B} measures (${first})°. Find x so that ${whole} is a rhombus.`,
-        `Measure of ∠${B}V${C} (degrees)`,
-      ],
-      [
-        `${whole} is a parallelogram. ∠${B}${A}${C} measures (${first})° and ∠${D}${A}${C} measures (${second})°. Find x so that ${whole} is a rhombus.`,
-        `Measure of ∠${B}${A}${D} (degrees)`,
-      ],
-      [
-        `${whole} is a rhombus. ${A}${C} = (${first}) cm and ${B}${D} = (${second}) cm. Find x so that ${whole} is a square.`,
-        `Length of ${A}${C} (cm)`,
-      ],
-    ][kind];
-    return q(
-      text,
-      [
-        pick("Fact that proves the new name", RHOMBUS_FACTS, RHOMBUS_FACTS[kind]),
-        ["Value of x", x],
-        [label, kind === 2 ? 2 * value : value],
-      ],
-      "Decide what the shape must have in addition to its present name. Write this fact as an equation.",
-    );
-  },
-  (i) => {
-    const [A, B, C, D] = at(QUADS, i + 3);
+    const [A, B, C, D] = at(QUADS, i + 3 + Math.floor(i / 36));
     const whole = `${A}${B}${C}${D}`;
     const facts = [
       `${A}${C} ≅ ${B}${D}`,
@@ -548,7 +227,7 @@ const classifyAndProve = rotate(
       `${A}${C} and ${B}${D} bisect each other`,
       `∠${A}${B}${C} ≅ ∠${C}${D}${A}`,
     ];
-    const pair = at(factPairs, i);
+    const pair = at(rhombusPairs(), i * 7);
     const [r, s] = pair.map((f) => (f < 2 ? 0 : f < 5 ? 1 : 2));
     const both = [r, s];
     const name = both.includes(0) ? (both.includes(1) ? 0 : 2) : both.includes(1) ? 1 : 3;
@@ -564,14 +243,6 @@ const classifyAndProve = rotate(
         ),
       ],
       "Some facts are true for each parallelogram. These facts prove nothing new. A square is a rectangle and a rhombus.",
-    );
-  },
-  (i) => {
-    const { text, fields } = quadProof(i);
-    return q(
-      `Complete the two-column proof.\n${text}`,
-      fields,
-      "Read the steps before and after each blank. Use only facts that the earlier steps give.",
     );
   },
 );
@@ -598,98 +269,6 @@ const kiteData: [half: number, near: number, side: number, far: number, longSide
   [12, 9, 15, 35, 37],
   [24, 10, 26, 18, 30],
 ];
-const kiteAngles: [number, number][] = [
-  [50, 86],
-  [70, 114],
-  [104, 62],
-  [38, 92],
-  [126, 48],
-  [84, 40],
-  [58, 130],
-  [96, 72],
-  [44, 118],
-  [110, 66],
-  [76, 52],
-  [32, 88],
-  [120, 54],
-  [64, 98],
-  [46, 74],
-];
-const kites = rotate(
-  (i) => {
-    const [A, B, C, D] = at(QUADS, i);
-    const [a, c] = at(kiteAngles, i);
-    const b = (360 - a - c) / 2;
-    const turned = i % 2 === 1;
-    // The equal angles are at B and D, or at A and C.
-    const [P, Q, R, S] = turned ? [B, C, D, A] : [A, B, C, D];
-    const facts = `${P}${Q} = ${P}${S} and ${R}${Q} = ${R}${S}`;
-    const known = i % 3 === 2 ? [P, a, Q, b] : [P, a, R, c];
-    const other: Field =
-      i % 3 === 2 ? [`Measure of ∠${R} (degrees)`, c] : [`Measure of ∠${Q} (degrees)`, b];
-    return q(
-      `${A}${B}${C}${D} is a kite with ${facts}. ${P}${Q} and ${R}${Q} have different lengths. ∠${known[0]} measures ${known[1]}° and ∠${known[2]} measures ${known[3]}°. Find the other two angles.`,
-      [other, [`Measure of ∠${S} (degrees)`, b]],
-      "Two opposite angles of a kite are congruent. They are the angles between two sides of different length. All four angles add to 360°.",
-    );
-  },
-  (i) => {
-    const [A, B, C, D] = at(QUADS, i + 1);
-    const [h, near, side, far, long] = at(kiteData, i);
-    const unit = at(UNITS, i);
-    return q(
-      `${A}${B}${C}${D} is a kite with ${A}${B} = ${A}${D} and ${C}${B} = ${C}${D}. Its diagonals meet at V. ${B}${D} = ${2 * h} ${unit}, ${A}V = ${near} ${unit} and ${C}V = ${far} ${unit}. Find these lengths.`,
-      [
-        [`Length of ${A}${B} (${unit})`, side],
-        [`Length of ${C}${B} (${unit})`, long],
-        [`Perimeter of the kite (${unit})`, 2 * (side + long)],
-      ],
-      `The diagonals of a kite are perpendicular, and ${A}${C} bisects ${B}${D}. Find the legs of each right triangle.`,
-    );
-  },
-  (i) => {
-    const [A, B, C, D] = at(QUADS, i + 2);
-    const x = 4 + (i % 7);
-    const [a, c] = at(
-      [
-        [3, 1],
-        [2, 5],
-        [4, 2],
-        [5, 3],
-      ],
-      i,
-    );
-    const short = 13 + ((i * 3) % 8) + Math.max(a, c) * 3;
-    const e = 1 + (i % 3);
-    const extra = 2 + (i % 5);
-    const long = e * x + short + extra;
-    return q(
-      `${A}${B}${C}${D} is a kite with ${A}${B} = ${A}${D} and ${C}${B} = ${C}${D}. ${A}${B} = (${linear(a, short - a * x)}) cm, ${A}${D} = (${linear(c, short - c * x)}) cm and ${C}${B} = (${linear(e, short + extra)}) cm. Find x and the lengths.`,
-      [
-        ["Value of x", x],
-        [`Length of ${A}${B} (cm)`, short],
-        [`Length of ${C}${D} (cm)`, long],
-        ["Perimeter of the kite (cm)", 2 * (short + long)],
-      ],
-      "Two adjacent sides with a common end are congruent. Make their expressions equal and solve for x.",
-    );
-  },
-  (i) => {
-    const [A, B, C, D] = at(QUADS, i + 3);
-    const [h, near, side, far, long] = at(kiteData, i + 6);
-    const unit = at(UNITS, i + 2);
-    return q(
-      `The perimeter of kite ${A}${B}${C}${D} is ${2 * (side + long)} ${unit}. ${A}${B} = ${A}${D} = ${side} ${unit} and ${C}${B} = ${C}${D}. Diagonal ${B}${D} is ${2 * h} ${unit} long. The diagonals meet at V. Find these lengths.`,
-      [
-        [`Length of ${C}${B} (${unit})`, long],
-        [`Length of ${A}V (${unit})`, near],
-        [`Length of diagonal ${A}${C} (${unit})`, near + far],
-      ],
-      `Use the perimeter to find ${C}${B}. The diagonals are perpendicular, and ${A}${C} bisects ${B}${D}. Use two right triangles.`,
-    );
-  },
-);
-
 // ---------- 546: trapezoids ----------
 
 const TRAPEZOID_PLACES = [
@@ -850,224 +429,9 @@ const PROPERTIES: [string, string][] = [
   ["at least one right angle", "SASASNS"],
   ["two pairs of congruent opposite angles", "AAAANNN"],
 ];
-/** A property and three shape names. */
-const comparisons: [number, number, number, number][] = [
-  [4, 6, 5, 4],
-  [0, 5, 6, 0],
-  [5, 6, 1, 0],
-  [3, 1, 4, 3],
-  [8, 4, 1, 5],
-  [1, 5, 1, 6],
-  [7, 4, 2, 5],
-  [2, 1, 5, 3],
-  [9, 3, 1, 4],
-  [5, 1, 5, 6],
-  [6, 0, 2, 4],
-  [1, 6, 0, 4],
-  [4, 3, 2, 5],
-  [9, 6, 1, 5],
-  [10, 4, 2, 0],
-];
-/** "A first is a second." The numbers are positions in the list of names. */
-const hierarchy: [number, number][][] = [
-  [
-    [2, 0],
-    [0, 1],
-    [5, 0],
-  ],
-  [
-    [1, 2],
-    [4, 0],
-    [3, 1],
-  ],
-  [
-    [6, 4],
-    [5, 4],
-    [0, 3],
-  ],
-  [
-    [4, 5],
-    [3, 2],
-    [2, 6],
-  ],
-  [
-    [3, 0],
-    [5, 1],
-    [2, 3],
-  ],
-  [
-    [6, 5],
-    [1, 3],
-    [1, 0],
-  ],
-  [
-    [2, 1],
-    [0, 4],
-    [3, 2],
-  ],
-  [
-    [0, 2],
-    [2, 0],
-    [5, 6],
-  ],
-  [
-    [1, 4],
-    [4, 5],
-    [3, 1],
-  ],
-  [
-    [5, 4],
-    [6, 2],
-    [1, 2],
-  ],
-  [
-    [0, 1],
-    [3, 0],
-    [4, 6],
-  ],
-  [
-    [2, 5],
-    [1, 0],
-    [2, 1],
-  ],
-  [
-    [2, 0],
-    [2, 3],
-    [4, 3],
-  ],
-  [
-    [3, 5],
-    [0, 3],
-    [5, 4],
-  ],
-  [
-    [0, 2],
-    [1, 4],
-    [3, 2],
-  ],
-];
-const INCLUDES: Record<number, number[]> = { 0: [1, 2, 3], 1: [3], 2: [3], 4: [5] };
-/** A square is in both families, so two shapes that include it can have one common example. */
-const overlap = (s: number, t: number) =>
-  INCLUDES[s]?.includes(t) || (INCLUDES[s]?.includes(3) && INCLUDES[t]?.includes(3));
 const article = (name: string) => `${/^[aeiou]/.test(name) ? "an" : "a"} ${name}`;
 const KITE_RULE =
   "In this course, a trapezoid has exactly one pair of parallel sides. A kite has two pairs of congruent adjacent sides, and the two pairs have different lengths.";
-const NAMED = [
-  "Parallelogram",
-  "Rectangle",
-  "Rhombus",
-  "Trapezoid, but not isosceles",
-  "Isosceles trapezoid",
-  "Kite",
-];
-/** [name, ∠A, ∠B, ∠C]. The fourth angle follows from the sum. */
-const angleSets: [number, number, number, number][] = [
-  [4, 70, 70, 110],
-  [3, 60, 75, 105],
-  [0, 64, 116, 64],
-  [5, 118, 85, 72],
-  [2, 48, 132, 48],
-  [3, 82, 55, 125],
-  [1, 90, 90, 90],
-  [4, 112, 112, 68],
-  [5, 96, 102, 60],
-  [0, 125, 55, 125],
-  [3, 90, 68, 112],
-  [4, 57, 57, 123],
-  [2, 74, 106, 74],
-  [5, 132, 76, 76],
-  [0, 81, 99, 81],
-];
-/** [name, A, B, C, D]. The slopes and the lengths decide the name. */
-const cornerSets: [number, Point, Point, Point, Point][] = [
-  [4, [0, 0], [8, 0], [6, 4], [2, 4]],
-  [5, [0, 6], [4, 0], [0, -3], [-4, 0]],
-  [3, [0, 0], [9, 0], [6, 3], [1, 3]],
-  [0, [-3, -1], [2, 0], [4, 4], [-1, 3]],
-  [4, [-1, -2], [-1, 8], [2, 6], [2, 0]],
-  [2, [-1, 0], [2, 4], [7, 4], [4, 0]],
-  [1, [0, 0], [4, 2], [1, 8], [-3, 6]],
-  [3, [-4, 1], [4, 5], [3, 7], [-1, 5]],
-  [5, [-5, 1], [0, 4], [2, 1], [0, -2]],
-  [4, [0, 0], [6, 6], [6, 3], [3, 0]],
-  [0, [1, 1], [5, 3], [7, 8], [3, 6]],
-  [3, [2, -3], [2, 5], [6, 3], [6, -2]],
-  [2, [-2, 1], [3, 1], [6, 5], [1, 5]],
-  [5, [1, 1], [5, 1], [8, 8], [1, 5]],
-  [1, [-2, -1], [1, 5], [5, 3], [2, -3]],
-];
-const compareQuadrilaterals = rotate(
-  (i) => {
-    const [p, ...shapes] = at(comparisons, i);
-    const [property, truth] = PROPERTIES[p];
-    return q(
-      `${KITE_RULE} Compare ${article(SHAPE_NAMES[shapes[0]])}, ${article(SHAPE_NAMES[shapes[1]])} and ${article(SHAPE_NAMES[shapes[2]])}. Decide how often each shape has ${property}.`,
-      shapes.map((s) =>
-        pick(
-          `How often does ${article(SHAPE_NAMES[s])} have this property?`,
-          TRUTH,
-          TRUTH["ASN".indexOf(truth[s])],
-        ),
-      ),
-      "Try to draw an example of the shape with the property. Then try to draw one without the property.",
-    );
-  },
-  (i) => {
-    const [A, B, C, D] = at(QUADS, i);
-    const [name, a, b, c] = at(angleSets, i);
-    const sides =
-      name === 5
-        ? `${A}${B} = ${A}${D} and ${C}${B} = ${C}${D}, but ${A}${B} is not equal to ${C}${B}.`
-        : name === 2
-          ? `Sides ${A}${B} and ${B}${C} have the same length.`
-          : `Sides ${A}${B} and ${B}${C} have different lengths.`;
-    return q(
-      `In quadrilateral ${A}${B}${C}${D}, ∠${A} measures ${a}°, ∠${B} measures ${b}° and ∠${C} measures ${c}°. ${sides} Find ∠${D}. Then find the parallel sides and classify the shape.`,
-      [
-        [`Measure of ∠${D} (degrees)`, 360 - a - b - c],
-        ["Number of pairs of parallel sides", name === 5 ? 0 : name === 3 || name === 4 ? 1 : 2],
-        pick("Most exact name", NAMED, NAMED[name]),
-      ],
-      "Two sides are parallel when the two angles on a side between them add to 180°. Test two consecutive angles, then the next two.",
-    );
-  },
-  (i) => {
-    const [A, B, C, D] = at(QUADS, i + 2);
-    const [name, a, b, c, d] = at(cornerSets, i);
-    const square = (p: Point, r: Point) => (p[0] - r[0]) ** 2 + (p[1] - r[1]) ** 2;
-    return q(
-      `Quadrilateral ${A}${B}${C}${D} has the vertices ${A}${point(a)}, ${B}${point(b)}, ${C}${point(c)} and ${D}${point(d)}. Use slopes and lengths to classify it.`,
-      [
-        ["Number of pairs of parallel sides", name === 5 ? 0 : name === 3 || name === 4 ? 1 : 2],
-        [`(${A}${B})², the square of the length`, square(a, b)],
-        [`(${B}${C})², the square of the length`, square(b, c)],
-        [`(${D}${A})², the square of the length`, square(d, a)],
-        pick("Most exact name", NAMED, NAMED[name]),
-      ],
-      "Find the four slopes first. Equal slopes show parallel sides. Then compare the lengths of the legs or of adjacent sides.",
-    );
-  },
-  (i) => {
-    const statements = at(hierarchy, i);
-    const texts = statements.map(([s, t]) => {
-      const text = `${article(SHAPE_NAMES[s])} is ${article(SHAPE_NAMES[t])}.`;
-      return text[0].toUpperCase() + text.slice(1);
-    });
-    return q(
-      `${KITE_RULE} Decide if each statement is always, sometimes or never true.\n${texts.map((text, k) => `Statement ${k + 1}: ${text}`).join("\n")}`,
-      statements.map(([s, t], k) =>
-        pick(
-          `Statement ${k + 1} is true`,
-          TRUTH,
-          TRUTH[INCLUDES[t]?.includes(s) ? 0 : overlap(s, t) ? 1 : 2],
-        ),
-      ),
-      "List the properties of the second shape. Decide if the first shape must have them, can have them or cannot have them.",
-    );
-  },
-);
-
 // ---------- 548: scale factors ----------
 
 const TYPES = ["Enlargement", "Reduction", "Congruent copy"];
@@ -1122,36 +486,6 @@ const dilationScale = rotate(
       "For each dilation, divide the length after the dilation by the length before it.",
     );
   },
-  (i) => {
-    const [p, r] = at(SCALES, i + 2);
-    const m = 5 + ((i * 4) % 9);
-    const unit = at(UNITS, i + 2);
-    return q(
-      `A dilation has the scale factor ${ratio(r, p)}. One side of the image is ${r * m} ${unit} long. A different side of the original figure is ${p * (m + 2)} ${unit} long. Find the two matching lengths and the type of dilation.`,
-      [
-        [`Original side that matches the ${r * m} ${unit} side (${unit})`, p * m],
-        [`Image side that matches the ${p * (m + 2)} ${unit} side (${unit})`, r * (m + 2)],
-        typeField(r / p),
-      ],
-      "An image length is the scale factor times the original length. Decide which length is missing.",
-    );
-  },
-  (i) => {
-    const [p, r] = at(SCALES, i);
-    const [s, t]: [number, number] = i % 5 === 3 ? [r, p] : at(SCALES, i * 3 + 4);
-    const k = (r * t) / (p * s);
-    const m = 1 + (i % 3);
-    return q(
-      `A segment is ${p * s * m} cm long. A first dilation has the scale factor ${ratio(r, p)}. A second dilation of the image has the scale factor ${ratio(t, s)}. Replace the two dilations with a single dilation. ${FRACTION_NOTE}`,
-      [
-        ["Length after the first dilation (cm)", r * s * m],
-        ["Length after the second dilation (cm)", r * t * m],
-        ["Scale factor of the single dilation", k],
-        pick("Type of the single dilation", TYPES, typeOf(k)),
-      ],
-      "Multiply the length by the first scale factor. Then multiply the result by the second one. Compare the last length with the first length.",
-    );
-  },
 );
 
 // ---------- 549: dilated images and perimeters ----------
@@ -1177,14 +511,13 @@ const FIGURES: [name: string, vertices: Point[], perimeter: number][] = [
     32,
   ],
   [
-    "Rectangle",
+    "Triangle",
     [
       [-3, -2],
       [5, -2],
       [5, 4],
-      [-3, 4],
     ],
-    28,
+    24,
   ],
   [
     "Triangle",
@@ -1325,55 +658,6 @@ const dilatedFigures = rotate(
         ["Perimeter of the image (units)", (perimeter * top) / bottom],
       ],
       "Compare one coordinate of the vertex with the same coordinate of its image. Use this scale factor for all lengths and coordinates.",
-    );
-  },
-  (i) => {
-    const [a, b, c] = at(RIGHT, i);
-    const [t1, b1] = at(DILATIONS, i + 6);
-    const [t2, b2] = at(DILATIONS, i * 3 + 1);
-    const [x, y] = [((i * 5) % 9) - 10, 3 + ((i * 4) % 11)];
-    const k = (t1 * t2) / (b1 * b2);
-    return q(
-      `A triangle has sides of ${a} cm, ${b} cm and ${c} cm. One vertex is J${point([x, y])}. The triangle is dilated about the origin with scale factor ${ratio(t1, b1)}. Then the image is dilated about the origin with scale factor ${ratio(t2, b2)}. Find these values for the final triangle. ${FRACTION_NOTE}`,
-      [
-        ["Final x-coordinate of J", (x * t1 * t2) / (b1 * b2)],
-        ["Final y-coordinate of J", (y * t1 * t2) / (b1 * b2)],
-        ["Perimeter of the final triangle (cm)", (a + b + c) * k],
-        ["Final perimeter divided by original perimeter", k],
-      ],
-      "Do the first dilation on the coordinates and the perimeter. Use these results for the second dilation.",
-    );
-  },
-  (i) => {
-    const [, points] = at(
-      FIGURES.filter(([name]) => name === "Triangle"),
-      i,
-    );
-    const letters = at(LETTERS, i + 2);
-    const d = at(DILATIONS, i + 1);
-    const [top, bottom] = d;
-    const wrong = (i * 2 + 1) % 3;
-    const drawn = points.map((p, k) => {
-      if (k !== wrong) return fractionPoint(p, d);
-      // The student changes only one coordinate, or changes a sign.
-      const [x, y] = p;
-      const change = x !== 0 && y !== 0 ? i % 2 : 1;
-      return change
-        ? fractionPoint([x === 0 ? x : -x, x === 0 ? -y : y], d)
-        : `(${ratio(x * top, bottom)}, ${num(y)})`;
-    });
-    return q(
-      `Triangle ${letters.slice(0, 3)} has the vertices ${listOf(letters, points)}. A student draws its image after a dilation about the origin with scale factor ${ratio(top, bottom)}. The student plots ${letters[0]}′${drawn[0]}, ${letters[1]}′${drawn[1]} and ${letters[2]}′${drawn[2]}. One point is wrong. Find it and correct it. ${FRACTION_NOTE}`,
-      [
-        pick(
-          "Point that is wrong",
-          [0, 1, 2].map((k) => `${letters[k]}′`),
-          `${letters[wrong]}′`,
-        ),
-        ["Correct x-coordinate", (points[wrong][0] * top) / bottom],
-        ["Correct y-coordinate", (points[wrong][1] * top) / bottom],
-      ],
-      "Multiply both coordinates of each vertex by the scale factor. Keep the signs. Compare your points with the points of the student.",
     );
   },
   (i) => {
@@ -1518,22 +802,6 @@ const similarLengths = rotate(
     );
   },
   (i) => {
-    const [one, two] = at(TRIANGLES, i + 2);
-    const [p, r] = at(SCALES, i + 1);
-    const [a, b] = at(SHAPES, i + 4);
-    const x = 2 + (i % 6);
-    const c = i % 2 ? 2 : 1;
-    const side = r * b * 2;
-    return q(
-      `Triangle ${one} is similar to triangle ${two}, in this order. ${one[0]}${one[1]} = ${2 * p * a} cm, ${two[0]}${two[1]} = ${2 * r * a} cm, ${one[1]}${one[2]} = ${2 * p * b} cm and ${two[1]}${two[2]} = (${linear(c, side - c * x)}) cm. Write a proportion and solve it.`,
-      [
-        ["Value of x", x],
-        [`Length of ${two[1]}${two[2]} (cm)`, side],
-      ],
-      "Match the sides by the order of the letters. Write two equal ratios. Use the full expression in one of them.",
-    );
-  },
-  (i) => {
     const [one, two] = at(
       [
         ["ABCD", "EFGH"],
@@ -1575,15 +843,6 @@ const QUAD_PAIRS = [
   ["RSTU", "ZWXY"],
   ["DEFG", "QPSR"],
   ["WXYZ", "HGFE"],
-];
-const quadAngles = [
-  [85, 100, 70, 105],
-  [76, 112, 95, 77],
-  [120, 64, 98, 78],
-  [92, 83, 117, 68],
-  [59, 131, 88, 82],
-  [108, 74, 96, 82],
-  [67, 125, 79, 89],
 ];
 const ORDERS = [
   [0, 1, 2],
@@ -1636,21 +895,6 @@ const correspondingParts = rotate(
         ),
       ],
       "Write the two names one above the other. Letters in the same position match. A correct ratio keeps the same quadrilateral on top.",
-    );
-  },
-  (i) => {
-    const [one, two] = at(QUAD_PAIRS, i + 3);
-    const angles = at(quadAngles, i);
-    const s = i % 4;
-    const [a, b, c, d] = [s, s + 1, s + 2, s + 3].map((k) => k % 4);
-    return q(
-      `Quadrilateral ${one} is similar to quadrilateral ${two}, in this order. ∠${one[a]} measures ${angles[a]}°, ∠${one[b]} measures ${angles[b]}° and ∠${two[c]} measures ${angles[c]}°. Find these angles.`,
-      [
-        [`Measure of ∠${two[b]} (degrees)`, angles[b]],
-        [`Measure of ∠${one[c]} (degrees)`, angles[c]],
-        [`Measure of ∠${one[d]} (degrees)`, angles[d]],
-      ],
-      "Matching angles are congruent. Use the order of the letters. The angles of a quadrilateral add to 360°.",
     );
   },
   (i) => {
@@ -1740,16 +984,15 @@ const aaSimilarity = rotate(
   (i) => {
     const [one, two] = at(TRIANGLES, i + 1);
     const [a, b, c] = at(triangleAngles, i + 2);
-    const k = 2 + (i % 4);
-    const x = Math.floor(c / k) - 2 - (i % 3);
+    const swap = i % 2 === 1;
     return q(
-      `In triangle ${one}, ∠${one[0]} = ${a}° and ∠${one[1]} = ${b}°. In triangle ${two}, ∠${two[0]} = ${a}° and ∠${two[2]} = (${linear(k, c - k * x)})°. Find x so that triangle ${one} is similar to triangle ${two}, in this order.`,
+      `In triangle ${one}, ∠${one[0]} = ${a}° and ∠${one[swap ? 2 : 1]} = ${swap ? c : b}°. In triangle ${two}, ∠${two[0]} = ${a}°. Find the other angles of triangle ${two} so that triangle ${one} is similar to triangle ${two}, in this order.`,
       [
-        [`Measure of ∠${one[2]} (degrees)`, c],
+        [`Measure of ∠${one[swap ? 1 : 2]} (degrees)`, swap ? b : c],
         [`Measure of ∠${two[1]} (degrees)`, b],
-        ["Value of x", x],
+        [`Measure of ∠${two[2]} (degrees)`, c],
       ],
-      `Find the angle of ${one} that matches ∠${two[2]}. The two angles must have the same measure.`,
+      `Find the third angle of triangle ${one}. Then match the angles in the order of the letters.`,
     );
   },
   (i) => {
@@ -1775,50 +1018,6 @@ const aaSimilarity = rotate(
       "Parallel lines make congruent alternate interior angles. Match the vertices with congruent angles before you match the sides.",
     );
   },
-  (i) => {
-    const [person, thing] = at(
-      [
-        ["A boy", "tree"],
-        ["A post", "tower"],
-        ["A sign", "building"],
-        ["A teacher", "flagpole"],
-      ],
-      i,
-    );
-    const h = at([1.5, 1.2, 1.8, 1.6, 1.4], i);
-    const s = at([2, 3, 2.4, 1.5], i);
-    const k = 5 + ((i * 3) % 8);
-    return q(
-      `${person} is ${h} m tall and has a shadow of ${s} m on level ground. At the same time, a ${thing} has a shadow of ${round(s * k, 1)} m. Both are vertical, and the rays of the sun are parallel. Use similar triangles.`,
-      [
-        [`Length of the longer shadow divided by the shorter shadow`, k],
-        [`Height of the ${thing} (m)`, round(h * k, 1)],
-      ],
-      "Each triangle has a right angle at the ground. The sun makes the same angle with the ground in both triangles.",
-    );
-  },
-  (i) => {
-    const [A, B, C, D, E] = at(["ABCDE", "RSTUV", "KLMNP"], i);
-    const [a, b, c] = at(triangleAngles, i * 2 + 1);
-    const parallel = i % 2 === 0;
-    const fact = parallel ? `${D}${E} is parallel to ${B}${C}.` : `∠${A}${E}${D} = ${b}°.`;
-    const right = parallel ? `${A}${D}${E}` : `${A}${E}${D}`;
-    return q(
-      `In triangle ${A}${B}${C}, ${D} is on ${A}${B} and ${E} is on ${A}${C}. ${fact} ∠${A} = ${a}° and ∠${B} = ${b}°. Find the angles and match the two triangles.`,
-      [
-        [`Measure of ∠${C} (degrees)`, c],
-        [`Measure of ∠${parallel ? `${A}${E}${D}` : `${A}${D}${E}`} (degrees)`, c],
-        pick(
-          "Correct similarity statement",
-          [`${A}${D}${E}`, `${A}${E}${D}`, `${D}${A}${E}`, `${E}${D}${A}`].map(
-            (t) => `△${A}${B}${C} ~ △${t}`,
-          ),
-          `△${A}${B}${C} ~ △${right}`,
-        ),
-      ],
-      `Both triangles contain ∠${A}. Find a second pair of congruent angles. Match equal angles, not the order of the alphabet.`,
-    );
-  },
 );
 
 // ---------- 553: apply SSS and SAS similarity ----------
@@ -1828,31 +1027,11 @@ const WHY_EQUAL = [
   "The two triangles share this angle",
   "They are corresponding angles of parallel lines",
 ];
-const RULES = [SAS, SSS, AA];
 /** The angle between the first two sides, to the nearest degree. */
 const angleBetween = ([a, b, c]: [number, number, number]) =>
   Math.round((Math.acos((a * a + b * b - c * c) / (2 * a * b)) * 180) / Math.PI);
 const FRAMES = ["sail", "roof frame", "bridge frame", "shelf support", "tent wall"];
 const similarityProblems = rotate(
-  (i) => {
-    const [P, Q, R, S, C] = at(["PQRSC", "ABDEC", "JKMNL", "WXYZV"], i);
-    const [p, r] = at(
-      SCALES.filter(([a, b]) => a > b),
-      i,
-    );
-    const [a, b, c] = at(SHAPES, i);
-    const m = i % 2 ? 5 : 4;
-    const place = at(["a lake", "a canyon", "a marsh"], i);
-    return q(
-      `You want the distance ${P}${Q} across ${place}. Straight lines ${P}${R} and ${Q}${S} cross at ${C}. ${C}${P} = ${p * a * m} m, ${C}${R} = ${r * a * m} m, ${C}${Q} = ${p * c * m} m, ${C}${S} = ${r * c * m} m and ${R}${S} = ${r * b * m} m. Show that the triangles are similar. Then find ${P}${Q}.`,
-      [
-        pick(`Reason why the two angles at ${C} are congruent`, WHY_EQUAL, WHY_EQUAL[0]),
-        pick("Rule that proves the triangles similar", RULES, SAS),
-        [`Distance ${P}${Q} (m)`, p * b * m],
-      ],
-      `Compare ${C}${P} with ${C}${R}. Compare ${C}${Q} with ${C}${S}. Then look at the angle between these sides.`,
-    );
-  },
   (i) => {
     const [p, r] = at(SCALES, i);
     const [a, b, c] = at(SHAPES, i + 1);
@@ -1865,22 +1044,6 @@ const similarityProblems = rotate(
         [`Third side of piece 2 (ft)`, 2 * r * c],
       ],
       "The two sides next to the equal angles must have the same ratio. Then all matching sides have this ratio.",
-    );
-  },
-  (i) => {
-    const [p, r] = at(SCALES, i + 5);
-    const shape = at(SHAPES, i + 3);
-    const [a, b, c] = shape;
-    const t = angleBetween(shape);
-    return q(
-      `A model of a triangular ${at(FRAMES, i + 2)} has sides of ${p * a} in, ${p * b} in and ${p * c} in. Its largest angle is about ${t}°. The shortest side of the real frame is ${r * a} ft. Each real side must have the same ratio to its matching model side. Find the measures of the real frame.`,
-      [
-        ["Middle side of the real frame (ft)", r * b],
-        ["Longest side of the real frame (ft)", r * c],
-        pick("Rule that proves the triangles similar", RULES, SSS),
-        ["Largest angle of the real frame (nearest degree)", t],
-      ],
-      "Find how many feet of the frame match one inch of the model. Similar triangles have congruent matching angles.",
     );
   },
   (i) => {
@@ -1982,9 +1145,9 @@ const triangleTests = rotate(
           [...two].map((n) => `∠${n} ≅ ∠${A}`),
           `∠${D} ≅ ∠${A}`,
         ),
-        [`If ${B}${C} = ${3 * p * c} cm, length of ${E}${F} for a proof by SSS (cm)`, 3 * r * c],
+        [`If ${B}${C} = ${3 * p * c} cm, length of ${E}${F} after the proof (cm)`, 3 * r * c],
       ],
-      "SAS similarity uses the angle between the two sides. SSS similarity needs three equal ratios.",
+      "SAS similarity uses the angle between the two sides. After the proof, all three sides have the same scale factor.",
     );
   },
   (i) => {
@@ -2088,161 +1251,72 @@ const proportionality = rotate(
   (i) => {
     const [A, B, C, D, E] = at(CROSSED, i + 4);
     const [s, t, m, n] = at(parts, i + 1);
-    const x = Math.min(s * m, s * n) - 1 - (i % 2);
     return q(
-      `In triangle ${A}${B}${C}, ${D} is on ${A}${B} and ${E} is on ${A}${C}. ${A}${D} = (${linear(1, s * m - x)}) cm, ${D}${B} = ${t * m} cm, ${A}${E} = (${linear(1, s * n - x)}) cm and ${E}${C} = ${t * n} cm. Find x so that ${D}${E} must be parallel to ${B}${C}.`,
+      `In triangle ${A}${B}${C}, ${D} is on ${A}${B} and ${E} is on ${A}${C}. ${A}${B} = ${(s + t) * m} cm, ${D}${B} = ${t * m} cm and ${E}${C} = ${t * n} cm. Find the lengths that make ${D}${E} parallel to ${B}${C}.`,
       [
-        ["Value of x", x],
         [`Length of ${A}${D} (cm)`, s * m],
         [`Length of ${A}${E} (cm)`, s * n],
+        [`Length of ${A}${C} (cm)`, (s + t) * n],
       ],
-      `${D}${E} is parallel to ${B}${C} when the sides are divided in the same ratio. Write a proportion with the two expressions.`,
+      `${D}${E} is parallel to ${B}${C} when the two sides are divided in the same ratio. Find ${A}${D} first. Then write a proportion.`,
     );
   },
 );
 
 // ---------- 556: midsegments and parallel lines ----------
 
+/** The proof that a midsegment is parallel to the third side and half as long. */
 const midsegmentProof = (i: number) => {
   const [A, B, C, D, E] = at(CROSSED, i);
-  const F = "Z";
-  const set = Math.floor(i / 3) % 4;
   const start = `In △${A}${B}${C}`;
-  const [a, b, c] = at(SHAPES, i + 2).map((n) => 2 * n + 2 * (i % 3));
-  const kinds: (() => { made: ReturnType<typeof proof>; last: Field; use: string })[] = [
-    () => ({
-      made: proof(
-        `${start}, ${D} is the midpoint of ${A}${B} and ${E} is the midpoint of ${A}${C}`,
-        `${D}${E} ∥ ${B}${C} and ${D}${E} = ½ ${B}${C}`,
+  const c = 14 + 2 * ((i * 7) % 29);
+  return {
+    made: proof(
+      `${start}, ${D} is the midpoint of ${A}${B} and ${E} is the midpoint of ${A}${C}`,
+      `${D}${E} ∥ ${B}${C} and ${D}${E} = ½ ${B}${C}`,
+      [
+        [`${D} and ${E} are midpoints`, "Given"],
         [
-          [`${D} and ${E} are midpoints`, "Given"],
-          [
-            `${A}${D}/${A}${B} = 1/2 and ${A}${E}/${A}${C} = 1/2`,
-            "Definition of midpoint",
-            `${A}${D}/${D}${B} = 1/2 and ${A}${E}/${E}${C} = 1/2`,
-            `${A}${D}/${A}${E} = 1/2 and ${A}${B}/${A}${C} = 1/2`,
-          ],
-          [`∠${A} ≅ ∠${A}`, REFLEXIVE],
-          [
-            `△${A}${D}${E} ~ △${A}${B}${C}`,
-            SAS,
-            `△${A}${D}${E} ≅ △${A}${B}${C}`,
-            `△${A}${D}${E} ~ △${B}${C}${A}`,
-          ],
-          [
-            `${D}${E}/${B}${C} = 1/2`,
-            SIDES_RATIO,
-            `${D}${E}/${A}${B} = 1/2`,
-            `${B}${C}/${D}${E} = 1/2`,
-          ],
-          [
-            `∠${A}${D}${E} ≅ ∠${A}${B}${C}`,
-            SAME_ANGLES,
-            `∠${A}${D}${E} ≅ ∠${A}${C}${B}`,
-            `∠${A}${D}${E} ≅ ∠${B}${A}${C}`,
-          ],
-          [`${D}${E} ∥ ${B}${C}`, "Congruent corresponding angles show that lines are parallel"],
+          `${A}${D}/${A}${B} = 1/2 and ${A}${E}/${A}${C} = 1/2`,
+          "Definition of midpoint",
+          `${A}${D}/${D}${B} = 1/2 and ${A}${E}/${E}${C} = 1/2`,
+          `${A}${D}/${A}${E} = 1/2 and ${A}${B}/${A}${C} = 1/2`,
         ],
-        (
-          [
-            ["r2", "s4", "r7"],
-            ["s2", "r4", "r5"],
-            ["r3", "s5", "r6"],
-            ["r4", "s6", "r7"],
-          ] as Blank[][]
-        )[set],
-        i,
-        ["SSS congruence"],
-      ),
-      last: [`Length of ${D}${E} (cm)`, c / 2],
-      use: `${B}${C} = ${c} cm`,
-    }),
-    () => ({
-      made: proof(
-        `${start}, ${D} is the midpoint of ${A}${B}. The line through ${D} parallel to ${B}${C} meets ${A}${C} at ${E}`,
-        `${E} is the midpoint of ${A}${C}`,
+        [`∠${A} ≅ ∠${A}`, REFLEXIVE],
         [
-          [`${D} is the midpoint of ${A}${B} and ${D}${E} ∥ ${B}${C}`, "Given"],
-          [
-            `${A}${D}/${D}${B} = ${A}${E}/${E}${C}`,
-            "Triangle Proportionality Theorem",
-            `${A}${D}/${D}${B} = ${E}${C}/${A}${E}`,
-            `${A}${D}/${D}${B} = ${D}${E}/${B}${C}`,
-          ],
-          [
-            `${A}${D} = ${D}${B}`,
-            "Definition of midpoint",
-            `${A}${D} = ${A}${E}`,
-            `${A}${B} = ${D}${B}`,
-          ],
-          [
-            `${A}${E}/${E}${C} = 1`,
-            "Substitution Property of Equality",
-            `${A}${E}/${E}${C} = 1/2`,
-            `${A}${E}/${A}${C} = 1`,
-          ],
-          [`${A}${E} = ${E}${C}`, "Multiplication Property of Equality"],
-          [`${E} is the midpoint of ${A}${C}`, "Definition of midpoint"],
+          `△${A}${D}${E} ~ △${A}${B}${C}`,
+          SAS,
+          `△${A}${D}${E} ≅ △${A}${B}${C}`,
+          `△${A}${D}${E} ~ △${B}${C}${A}`,
         ],
-        (
-          [
-            ["r2", "s3", "r4"],
-            ["s2", "r3", "r5"],
-            ["r2", "s4", "r6"],
-            ["s3", "r4", "r5"],
-          ] as Blank[][]
-        )[set],
-        i,
-        [SAME_ANGLES, "Triangle Angle-Sum Theorem"],
-      ),
-      last: [`Length of ${A}${E} (cm)`, b / 2],
-      use: `${A}${C} = ${b} cm`,
-    }),
-    () => ({
-      made: proof(
-        `${start}, ${D}, ${E} and ${F} are the midpoints of ${A}${B}, ${A}${C} and ${B}${C}`,
-        `The perimeter of △${D}${E}${F} is half of the perimeter of △${A}${B}${C}`,
         [
-          [`${D}, ${E} and ${F} are midpoints`, "Given"],
-          [
-            `${D}${E}, ${E}${F} and ${D}${F} are midsegments of △${A}${B}${C}`,
-            "Definition of midsegment",
-            `${D}${E}, ${E}${F} and ${D}${F} are medians of △${A}${B}${C}`,
-            `${D}${E}, ${E}${F} and ${D}${F} are altitudes of △${A}${B}${C}`,
-          ],
-          [
-            `${D}${E} = ½ ${B}${C}, ${E}${F} = ½ ${A}${B} and ${D}${F} = ½ ${A}${C}`,
-            "Triangle Midsegment Theorem",
-            `${D}${E} = ½ ${A}${B}, ${E}${F} = ½ ${A}${C} and ${D}${F} = ½ ${B}${C}`,
-            `${D}${E} = 2 ${B}${C}, ${E}${F} = 2 ${A}${B} and ${D}${F} = 2 ${A}${C}`,
-          ],
-          [
-            `${D}${E} + ${E}${F} + ${D}${F} = ½ ${B}${C} + ½ ${A}${B} + ½ ${A}${C}`,
-            "Addition Property of Equality",
-          ],
-          [
-            `${D}${E} + ${E}${F} + ${D}${F} = ½(${B}${C} + ${A}${B} + ${A}${C})`,
-            "Distributive Property",
-            `${D}${E} + ${E}${F} + ${D}${F} = 2(${B}${C} + ${A}${B} + ${A}${C})`,
-            `${D}${E} + ${E}${F} + ${D}${F} = ${B}${C} + ${A}${B} + ${A}${C}`,
-          ],
+          `${D}${E}/${B}${C} = 1/2`,
+          SIDES_RATIO,
+          `${D}${E}/${A}${B} = 1/2`,
+          `${B}${C}/${D}${E} = 1/2`,
         ],
-        (
-          [
-            ["r3", "r4", "s5"],
-            ["r2", "s3", "r5"],
-            ["s2", "r3", "r4"],
-            ["s3", "r4", "r5"],
-          ] as Blank[][]
-        )[set],
-        i,
-        ["Triangle Angle-Sum Theorem", "Definition of midpoint"],
-      ),
-      last: [`Perimeter of △${D}${E}${F} (cm)`, (a + b + c) / 2],
-      use: `${A}${B} = ${a} cm, ${A}${C} = ${b} cm and ${B}${C} = ${c} cm`,
-    }),
-  ];
-  return kinds[i % 3]();
+        [
+          `∠${A}${D}${E} ≅ ∠${A}${B}${C}`,
+          SAME_ANGLES,
+          `∠${A}${D}${E} ≅ ∠${A}${C}${B}`,
+          `∠${A}${D}${E} ≅ ∠${B}${A}${C}`,
+        ],
+        [`${D}${E} ∥ ${B}${C}`, "Congruent corresponding angles show that lines are parallel"],
+      ],
+      (
+        [
+          ["r2", "s4", "r7"],
+          ["s2", "r4", "r5"],
+          ["r3", "s5", "r6"],
+          ["r4", "s6", "r7"],
+        ] as Blank[][]
+      )[i % 4],
+      i,
+      ["SSS congruence"],
+    ),
+    last: [`Length of ${D}${E} (cm)`, c / 2] as Field,
+    use: `${B}${C} = ${c} cm`,
+  };
 };
 const midsegments = rotate(
   (i) => {
@@ -2360,7 +1434,6 @@ const bisected = (i: number) => {
   const m = 3 + ((i * 3) % 5);
   return { s, t, m, n: m - 1 };
 };
-const SEGMENTS = ["median", "angle bisector", "altitude"];
 const angleBisectors = rotate(
   (i) => {
     const [A, B, C, D] = at(BISECTED, i);
@@ -2375,32 +1448,13 @@ const angleBisectors = rotate(
     );
   },
   (i) => {
-    const [one, two] = at(TRIANGLES, i);
-    const segment = at(SEGMENTS, i);
-    const [p, r] = at(SCALES, i);
-    const m = 4 + (i % 5);
-    const x = 3 + ((i * 2) % 7);
-    const [a, c] = i % 2 ? [1, 2] : [2, 1];
-    const [first, second] = [2 * p * m, 2 * r * m];
-    // A ratio of coefficients equal to the scale would give no single solution.
-    const [u, v] = [a, r * a === p * c ? c + 1 : c];
-    const k = m + 1 + (i % 4);
-    return q(
-      `Triangle ${one} is similar to triangle ${two}, in this order. ${one[0]}${one[1]} = ${2 * p * k} cm and ${two[0]}${two[1]} = ${2 * r * k} cm. The ${segment} from ${one[0]} is (${linear(u, first - u * x)}) cm long. The ${segment} from ${two[0]} is (${linear(v, second - v * x)}) cm long. Find these values.`,
-      [
-        ["Value of x", x],
-        [`Length of the ${segment} from ${two[0]} (cm)`, second],
-      ],
-      `Two matching ${segment}s have the same ratio as two matching sides. Write a proportion with the two expressions.`,
-    );
-  },
-  (i) => {
     const [A, B, C, D] = at(BISECTED, i + 1);
     const { s, t, m, n } = bisected(i + 4);
+    const x = Math.min(s, t) * n - 1 - (i % 2);
     return q(
-      `In triangle ${A}${B}${C}, ${A}${D} bisects ∠${A}, and ${D} is on ${B}${C}. ${A}${B} = ${s * m} m, ${A}${C} = ${t * m} m and ${B}${D} = ${s * n} m. Find these lengths.`,
+      `In triangle ${A}${B}${C}, ${A}${D} bisects ∠${A}, and ${D} is on ${B}${C}. ${A}${B} = ${s * m} m, ${A}${C} = ${t * m} m, ${B}${D} = (${linear(1, s * n - x)}) m and ${D}${C} = (${linear(1, t * n - x)}) m. Find these values.`,
       [
-        [`Length of ${D}${C} (m)`, t * n],
+        ["Value of x", x],
         [`Length of ${B}${C} (m)`, (s + t) * n],
       ],
       `Write ${B}${D}/${D}${C} equal to the ratio of the two sides that meet at ${A}. Keep the same order.`,
@@ -2410,12 +1464,12 @@ const angleBisectors = rotate(
     const [A, B, C, D] = at(BISECTED, i + 2);
     const { s, t, m, n } = bisected(i + 7);
     return q(
-      `In triangle ${A}${B}${C}, the bisector of ∠${A} meets ${B}${C} at ${D}. ${B}${D} = ${s * n} in, ${D}${C} = ${t * n} in and ${A}${C} = ${t * m} in. Find these lengths.`,
+      `In triangle ${A}${B}${C}, the bisector of ∠${A} meets ${B}${C} at ${D}. ${B}${D} = ${s * n} in, ${D}${C} = ${t * n} in, ${A}${B} = x in and ${A}${C} = (${linear(1, (t - s) * m)}) in. Find these values.`,
       [
-        [`Length of ${A}${B} (in)`, s * m],
+        ["Value of x", s * m],
         [`Perimeter of triangle ${A}${B}${C} (in)`, (s + t) * (m + n)],
       ],
-      `The side ${A}${B} is unknown. Its matching part is ${B}${D}. Write a proportion with ${A}${C} and ${D}${C}.`,
+      `Use ${A}${B}/${A}${C} = ${B}${D}/${D}${C}. Put the expressions into the proportion and solve it. Then add the three sides.`,
     );
   },
   (i) => {
@@ -2479,37 +1533,6 @@ const similarParts = rotate(
       `The ratio of matching ${segment} equals the ratio of matching sides and the ratio of the perimeters.`,
     );
   },
-  (i) => {
-    const base = at([50, 60, 45, 80, 72, 54, 64, 90, 70, 48, 66, 75], i);
-    const small = at([35, 36, 27, 55, 48, 42, 40, 65, 45, 27, 42, 52], i);
-    const h = at([5, 7, 4, 9, 11, 8, 13, 10, 6, 5, 9, 7], i);
-    const place = at(["garden", "patio", "stage", "park"], i);
-    return q(
-      `Two triangular ${place} plans are similar. Their matching bases are ${base} yd and ${small} yd. The altitude to the base of the smaller plan is ${h} yd. Find these values. Use the exact scale factor for the altitude. ${FRACTION_NOTE}`,
-      [
-        ["Scale factor from the smaller plan to the larger plan", base / small],
-        ["Altitude of the larger plan (yd, to the nearest hundredth)", round((h * base) / small)],
-      ],
-      "Find the scale factor from the smaller plan to the larger plan. Do not round before the last step.",
-    );
-  },
-  (i) => {
-    const [one, two] = at(TRIANGLES, i + 3);
-    const [p, r] = at(SCALES, i + 6);
-    const h = 4 + (i % 5);
-    const side = 6 + ((i * 5) % 7);
-    const foot = 1 + (i % 3);
-    const [X, Y] = ["B", "C", "Q", "K", "M"].includes(one[0]) ? ["G", "O"] : ["O", "I"];
-    return q(
-      `Triangle ${one} is similar to triangle ${two}, in this order. ${one[0]}${X} is the altitude to ${one[1]}${one[2]}, and ${two[0]}${Y} is the altitude to ${two[1]}${two[2]}. ${one[0]}${X} = ${p * h} cm, ${two[0]}${Y} = ${r * h} cm, ${one[1]}${X} = ${p * foot} cm and ${two[1]}${two[2]} = ${r * side} cm. Find these lengths.`,
-      [
-        [`Length of ${two[1]}${Y} (cm)`, r * foot],
-        [`Length of ${one[1]}${one[2]} (cm)`, p * side],
-        [`Length of ${X}${one[2]} (cm)`, p * (side - foot)],
-      ],
-      "The altitudes divide the triangles into matching parts. All matching lengths have the same ratio as the altitudes.",
-    );
-  },
 );
 
 // ---------- 559: proofs with similar triangles ----------
@@ -2560,225 +1583,6 @@ const similarityProofs = rotate(
       `AB = ${p * (m + n)} cm, DE = ${r * (m + n)} cm and BH = ${p * m} cm.`,
       ["Length of ET (cm)", r * m],
       "Each altitude makes a right triangle. Find two pairs of congruent angles in triangles AHB and DTE.",
-    );
-  },
-  (i) => {
-    const { p, r, m, n } = NUMBERS(i, 3);
-    return proofQuestion(
-      proof(
-        "△ABC ~ △PQR. AM is the median to BC, and PN is the median to QR",
-        "AM/PN = AB/PQ",
-        [
-          ["△ABC ~ △PQR, AM and PN are medians", "Given"],
-          ["AB/PQ = BC/QR", SIDES_RATIO, "AB/PQ = QR/BC", "AB/QR = BC/PQ"],
-          [
-            "BC = 2 BM and QR = 2 QN",
-            "Definition of median",
-            "BC = 2 AM and QR = 2 PN",
-            "BC = ½ BM and QR = ½ QN",
-          ],
-          ["AB/PQ = BM/QN", "Substitution Property of Equality"],
-          ["∠B ≅ ∠Q", SAME_ANGLES, "∠B ≅ ∠R", "∠BAM ≅ ∠B"],
-          ["△ABM ~ △PQN", SAS, "△ABM ~ △PNQ", "△ABM ≅ △PQN"],
-          ["AM/PN = AB/PQ", SIDES_RATIO],
-        ],
-        PROOF_SETS(
-          [
-            ["r3", "s5", "r6"],
-            ["r2", "s3", "r5"],
-            ["r5", "s6", "r7"],
-            ["s2", "r4", "r6"],
-          ],
-          i,
-        ),
-        i,
-        [REFLEXIVE],
-      ),
-      `AB = ${p * (m + n)} cm, PQ = ${r * (m + n)} cm and PN = ${r * m} cm.`,
-      ["Length of AM (cm)", p * m],
-      "A median ends at the midpoint of a side. Compare half of BC with half of QR.",
-    );
-  },
-  (i) => {
-    const { p, r, m, n } = NUMBERS(i, 6);
-    return proofQuestion(
-      proof(
-        "△ABC ~ △DEF. AX bisects ∠BAC, and DY bisects ∠EDF. X is on BC and Y is on EF",
-        "AX/DY = AB/DE",
-        [
-          ["△ABC ~ △DEF, AX and DY are angle bisectors", "Given"],
-          [
-            "∠B ≅ ∠E and ∠BAC ≅ ∠EDF",
-            SAME_ANGLES,
-            "∠B ≅ ∠F and ∠BAC ≅ ∠E",
-            "∠B ≅ ∠BAC and ∠E ≅ ∠EDF",
-          ],
-          [
-            "m∠BAX = ½ m∠BAC and m∠EDY = ½ m∠EDF",
-            BISECTOR,
-            "m∠BAX = ½ m∠B and m∠EDY = ½ m∠E",
-            "m∠BAX = 2 m∠BAC and m∠EDY = 2 m∠EDF",
-          ],
-          ["∠BAX ≅ ∠EDY", "Halves of congruent angles are congruent"],
-          ["△ABX ~ △DEY", AA, "△ABX ~ △DYE", "△ABX ≅ △DEY"],
-          ["AX/DY = AB/DE", SIDES_RATIO],
-        ],
-        PROOF_SETS(
-          [
-            ["r2", "s3", "r5"],
-            ["r3", "r4", "s5"],
-            ["s2", "r4", "r6"],
-            ["r2", "r3", "s5"],
-          ],
-          i,
-        ),
-        i,
-        [SAS, REFLEXIVE],
-      ),
-      `AX = ${p * m} cm, DY = ${r * m} cm and AB = ${p * (m + n)} cm.`,
-      ["Length of DE (cm)", r * (m + n)],
-      "The bisectors make two equal halves in each matching angle. Use one of these halves and one full angle.",
-    );
-  },
-  (i) => {
-    const { s, t, m, n } = bisected(i + 1);
-    return proofQuestion(
-      proof(
-        "In △ABC, AD bisects ∠BAC and D is on BC. The line through C parallel to AD meets line BA at F",
-        "BD/DC = AB/AC",
-        [
-          ["AD bisects ∠BAC and AD ∥ CF", "Given"],
-          ["BD/DC = AB/AF", "Triangle Proportionality Theorem", "BD/DC = AF/AB", "BD/DC = AD/CF"],
-          ["∠BAD ≅ ∠DAC", BISECTOR, "∠BAD ≅ ∠B", "∠DAC ≅ ∠ACB"],
-          ["∠BAD ≅ ∠AFC", "Corresponding angles are congruent when lines are parallel"],
-          ["∠DAC ≅ ∠ACF", ALTERNATE, "∠DAC ≅ ∠ACD", "∠DAC ≅ ∠B"],
-          ["∠AFC ≅ ∠ACF", "Transitive Property of Congruence"],
-          ["AF = AC", "Converse of the Isosceles Triangle Theorem", "AF = AB", "AF = CF"],
-          ["BD/DC = AB/AC", "Substitution Property of Equality"],
-        ],
-        PROOF_SETS(
-          [
-            ["r2", "s5", "r7"],
-            ["r4", "s7", "r8"],
-            ["s2", "r5", "r6"],
-            ["s3", "r4", "r7"],
-          ],
-          i,
-        ),
-        i,
-      ),
-      `AB = ${s * m} cm, AC = ${t * m} cm and BD = ${s * n} cm.`,
-      ["Length of DC (cm)", t * n],
-      "The parallel lines give two pairs of congruent angles. They show that triangle ACF is isosceles.",
-    );
-  },
-  (i) => {
-    const { p, r, m, n } = NUMBERS(i, 9);
-    return proofQuestion(
-      proof(
-        "Segments AD and BC cross at E, and AB ∥ CD",
-        "AE · CE = BE · DE",
-        [
-          ["AB ∥ CD", "Given"],
-          ["∠A ≅ ∠D", ALTERNATE, "∠A ≅ ∠B", "∠A ≅ ∠C"],
-          ["∠AEB ≅ ∠DEC", "Vertical angles are congruent", "∠AEB ≅ ∠AEC", "∠AEB ≅ ∠EDC"],
-          ["△AEB ~ △DEC", AA, "△AEB ~ △CED", "△AEB ≅ △DEC"],
-          ["AE/DE = BE/CE", SIDES_RATIO, "AE/CE = BE/DE", "AE/BE = CE/DE"],
-          ["AE · CE = BE · DE", "Cross products of a proportion are equal"],
-        ],
-        PROOF_SETS(
-          [
-            ["r2", "s4", "r5"],
-            ["s2", "r3", "r6"],
-            ["r3", "r4", "s5"],
-            ["r2", "s3", "r4"],
-          ],
-          i,
-        ),
-        i,
-        [SSS],
-      ),
-      `AE = ${p * m} cm, BE = ${p * (m + n)} cm and DE = ${r * m} cm.`,
-      ["Length of CE (cm)", r * (m + n)],
-      "Find the congruent angles that the parallel lines make. Match A with D and B with C.",
-    );
-  },
-  (i) => {
-    const { p, r, m, n } = NUMBERS(i, 2);
-    const [low, high] = p < r ? [p, r] : [r, p];
-    return proofQuestion(
-      proof(
-        "In △ABC, D is on AB and E is on AC. AD/AB = AE/AC",
-        "DE ∥ BC",
-        [
-          ["AD/AB = AE/AC", "Given"],
-          ["∠A ≅ ∠A", REFLEXIVE, "∠A ≅ ∠B", "∠A ≅ ∠ADE"],
-          ["△ADE ~ △ABC", SAS, "△ADE ~ △ACB", "△ADE ≅ △ABC"],
-          ["∠ADE ≅ ∠ABC", SAME_ANGLES, "∠ADE ≅ ∠ACB", "∠ADE ≅ ∠AED"],
-          ["DE ∥ BC", "Congruent corresponding angles show that lines are parallel"],
-        ],
-        PROOF_SETS(
-          [
-            ["r2", "r3", "s4"],
-            ["s3", "r4", "r5"],
-            ["s2", "r3", "r5"],
-            ["r2", "s3", "r4"],
-          ],
-          i,
-        ),
-        i,
-        [SSS, "Definition of midpoint"],
-      ),
-      `AD = ${low * m} cm, AB = ${high * m} cm and DE = ${low * n} cm.`,
-      ["Length of BC (cm)", high * n],
-      "The two triangles share an angle. The given ratios use the two sides next to this angle.",
-    );
-  },
-  (i) => {
-    const { p, r } = NUMBERS(i, 5);
-    const [a, b, c] = at(SHAPES, i);
-    return proofQuestion(
-      proof(
-        "△ABC ~ △DEF, and AB/DE = k",
-        "The perimeter of △ABC divided by the perimeter of △DEF equals k",
-        [
-          ["△ABC ~ △DEF and AB/DE = k", "Given"],
-          [
-            "AB/DE = BC/EF = CA/FD = k",
-            SIDES_RATIO,
-            "AB/DE = EF/BC = FD/CA = k",
-            "AB/BC = DE/EF = k",
-          ],
-          [
-            "AB = k · DE, BC = k · EF and CA = k · FD",
-            "Multiplication Property of Equality",
-            "AB = DE/k, BC = EF/k and CA = FD/k",
-            "AB = k + DE, BC = k + EF and CA = k + FD",
-          ],
-          ["AB + BC + CA = k · DE + k · EF + k · FD", "Addition Property of Equality"],
-          [
-            "AB + BC + CA = k(DE + EF + FD)",
-            "Distributive Property",
-            "AB + BC + CA = 3k(DE + EF + FD)",
-            "AB + BC + CA = k + DE + EF + FD",
-          ],
-          ["(AB + BC + CA)/(DE + EF + FD) = k", "Division Property of Equality"],
-        ],
-        PROOF_SETS(
-          [
-            ["r2", "s3", "r5"],
-            ["s2", "r3", "r6"],
-            ["r2", "r4", "s5"],
-            ["r3", "s5", "r6"],
-          ],
-          i,
-        ),
-        i,
-        [SAME_ANGLES],
-      ),
-      `AB = ${p * a} cm, DE = ${r * a} cm and the perimeter of △DEF is ${r * (a + b + c)} cm.`,
-      ["Perimeter of △ABC (cm)", p * (a + b + c)],
-      "All three side ratios are equal to k. Write each side of ABC with k and a side of DEF.",
     );
   },
   (i) => {
@@ -2857,7 +1661,7 @@ const geometricMean = rotate(
   },
   (i) => {
     const [P, Q, R, S] = at(altitudeNames, i);
-    const t = at([34, 28, 61, 52, 37, 23, 66, 41, 57, 32, 71, 48], i) + Math.floor(i / 12);
+    const t = at([34, 28, 61, 52, 37, 23, 66, 41, 57, 32, 71, 48], i) + 2 * Math.floor(i / 12);
     const first = [`${P}${R}${S}`, `${P}${S}${R}`, `${S}${P}${R}`, `${R}${P}${S}`];
     const second = [`${R}${Q}${S}`, `${Q}${R}${S}`, `${S}${Q}${R}`, `${R}${S}${Q}`];
     const say = (u: string) => `△${P}${Q}${R} ~ △${u}`;
@@ -2911,36 +1715,6 @@ const geometricMean = rotate(
     );
   },
   (i) => {
-    const [A, B, C, D] = at(altitudeNames, i + 2);
-    const [k0, m, n] = at(meanData, i + 5);
-    const k = k0 + 3 * Math.floor(i / 12);
-    const [near, far] = i % 2 ? [n, m] : [m, n];
-    const [ad, db] = [k * near * near, k * far * far];
-    return q(
-      `Triangle ${A}${B}${C} has a right angle at ${C}. ${C}${D} is the altitude to hypotenuse ${A}${B}. ${A}${D} = ${ad} cm and ${D}${B} = ${db} cm. Triangle ${A}${C}${D} is similar to triangle ${C}${B}${D}, in this order.`,
-      [
-        spread(
-          `Angle congruent to ∠${A}`,
-          i,
-          `∠${B}${C}${D}`,
-          `∠${A}${C}${D}`,
-          `∠${C}${B}${D}`,
-          `∠${A}${D}${C}`,
-        ),
-        spread(
-          `Missing length in ${A}${D}/${C}${D} = ${C}${D}/[?]`,
-          i + 1,
-          `${D}${B}`,
-          `${A}${B}`,
-          `${A}${C}`,
-          `${B}${C}`,
-        ),
-        [`Length of altitude ${C}${D} (cm)`, k * m * n],
-      ],
-      "Use the order of the letters to match the sides of the two small triangles. The altitude is a side of both triangles.",
-    );
-  },
-  (i) => {
     const times = [4, 9, 16, 25][i % 4];
     const x = 5 + ((i * 4) % 9);
     const [k, m, n] = at(meanData, i + 3);
@@ -2956,31 +1730,148 @@ const geometricMean = rotate(
   },
 );
 
+// ---------- 543: sides and angles of a rhombus from its diagonals ----------
+
+const rhombusMeasures = (i: number): Question => {
+  const [A, B, C, D] = at(QUADS, i);
+  const [short, long, side] = at(RIGHT, i).map((n) => n * (1 + Math.floor(i / 12)));
+  // The angle at A between diagonal AC and side AB.
+  const [halfAC, halfBD] = i % 2 ? [long, short] : [short, long];
+  const t = Math.round((Math.atan(halfBD / halfAC) * 180) / Math.PI);
+  const unit = at(UNITS, i);
+  return q(
+    `${A}${B}${C}${D} is a rhombus. Its diagonals are ${A}${C} = ${2 * halfAC} ${unit} and ${B}${D} = ${2 * halfBD} ${unit}. They meet at V. Use ${t}° for ∠${B}${A}${C}. Find these measures.`,
+    [
+      [`Side length ${A}${B} (${unit})`, side],
+      [`Perimeter of the rhombus (${unit})`, 4 * side],
+      [`Measure of ∠${B}${A}${D} (degrees)`, 2 * t],
+      [`Measure of ∠${A}${B}${C} (degrees)`, 180 - 2 * t],
+    ],
+    `The diagonals of a rhombus bisect each other at right angles, and they bisect the angles. Draw right triangle ${A}V${B}.`,
+  );
+};
+
+// ---------- 544: make a parallelogram a rhombus ----------
+
+const rhombusEquations = (i: number): Question => {
+  const [A, B, C, D] = at(QUADS, i + 1);
+  const whole = `${A}${B}${C}${D}`;
+  const [a, c] = at(
+    [
+      [5, 2],
+      [3, 7],
+      [6, 4],
+      [2, 5],
+      [8, 3],
+      [4, 9],
+      [7, 3],
+    ],
+    i,
+  );
+  const x = 3 + ((i * 4) % 9);
+  const value = 13 + ((i * 7) % 29);
+  const [first, second] = [linear(a, value - a * x), linear(c, value - c * x)];
+  const sides = i % 2 === 0;
+  return q(
+    sides
+      ? `${whole} is a parallelogram. ${A}${B} = (${first}) cm and ${B}${C} = (${second}) cm. Find x so that ${whole} is a rhombus.`
+      : `${whole} is a parallelogram. ∠${B}${A}${C} measures (${first})° and ∠${D}${A}${C} measures (${second})°. Find x so that ${whole} is a rhombus.`,
+    [
+      pick("Fact that makes it a rhombus", RHOMBUS_FACTS, RHOMBUS_FACTS[sides ? 0 : 2]),
+      ["Value of x", x],
+      sides
+        ? [`Length of ${A}${B} (cm)`, value]
+        : [`Measure of ∠${B}${A}${D} (degrees)`, 2 * value],
+    ],
+    "Decide what a rhombus has that another parallelogram does not have. Write this fact as an equation.",
+  );
+};
+
+/** The 36 ordered pairs of different facts. At least one fact of each pair proves a rhombus. */
+const rhombusPairs = later(() =>
+  [0, 1, 2, 3, 4, 5, 6, 7].flatMap((r) =>
+    [0, 1, 2, 3, 4, 5, 6, 7].flatMap((s) =>
+      r !== s && [r, s].some((n) => n > 1 && n < 5) ? [[r, s]] : [],
+    ),
+  ),
+);
+
+// ---------- 545: sides and angles of a kite ----------
+
+/** Kites from the list above. The rounded angles at the two ends have an even sum. */
+const kiteRows = later(() =>
+  kiteData
+    .map(([h, near, side, far, long]) => {
+      const [a, c] = [near, far].map((n) => Math.round((2 * Math.atan(h / n) * 180) / Math.PI));
+      return { h, near, side, far, long, a, c, b: (360 - a - c) / 2 };
+    })
+    .filter(({ b }) => Number.isInteger(b)),
+);
+const kiteMeasures = (i: number): Question => {
+  const [A, B, C, D] = at(QUADS, i);
+  const rows = kiteRows();
+  const { h, near, side, far, long, a, c, b } = at(rows, i);
+  const k = 1 + Math.floor(i / rows.length);
+  const unit = at(UNITS, i);
+  return q(
+    `${A}${B}${C}${D} is a kite with ${A}${B} = ${A}${D} and ${C}${B} = ${C}${D}. Its diagonals meet at V. ${B}${D} = ${2 * h * k} ${unit}, ${A}V = ${near * k} ${unit} and ${C}V = ${far * k} ${unit}. Use ${a}° for ∠${A} and ${c}° for ∠${C}. Find these measures.`,
+    [
+      [`Length of ${A}${B} (${unit})`, side * k],
+      [`Length of ${C}${B} (${unit})`, long * k],
+      [`Perimeter of the kite (${unit})`, 2 * k * (side + long)],
+      [`Measure of ∠${B} (degrees)`, b],
+    ],
+    `The diagonals of a kite are perpendicular, and ${A}${C} bisects ${B}${D}. The angles at ${B} and ${D} are congruent. All four angles add to 360°.`,
+  );
+};
+
+// ---------- 547: one property in three families of quadrilaterals ----------
+
+const familyProperties = (i: number): Question => {
+  const [property, truth] = at(PROPERTIES, i);
+  const shapes = [[1, 2, 3][i % 3], 4 + (i % 2), 6];
+  const order = [0, 1, 2].map((k) => shapes[(k + Math.floor(i / 2)) % 3]);
+  return q(
+    `${KITE_RULE} Compare ${article(SHAPE_NAMES[order[0]])}, ${article(SHAPE_NAMES[order[1]])} and ${article(SHAPE_NAMES[order[2]])}. Decide how often each shape has ${property}.`,
+    order.map((s) =>
+      pick(
+        `How often does ${article(SHAPE_NAMES[s])} have this property?`,
+        TRUTH,
+        TRUTH["ASN".indexOf(truth[s])],
+      ),
+    ),
+    "Draw two different examples of each shape. A special case can have a property that other examples do not have.",
+  );
+};
+
 export const b45: SkillQuestions[] = [
   {
     id: "math.us-hs.skill.apply-properties-of-rhombi-and-squares-to-find-angle-measure",
-    make: rotate(...only(rhombiAndSquares, 5, 0, 2, 4)),
+    make: rhombusMeasures,
   },
   {
     id: "math.us-hs.skill.use-square-properties-to-find-side-lengths-diagonals-and-angles",
-    make: rotate(...only(rhombiAndSquares, 5, 1, 3)),
+    make: rhombiAndSquares,
   },
   {
     id: "math.us-hs.skill.classify-quadrilaterals-and-prove-that-a-quadrilateral-is-a",
-    make: rotate(...only(classifyAndProve, 4, 1, 2, 3)),
+    make: rhombusEquations,
   },
   {
     id: "math.us-hs.skill.classify-a-parallelogram-from-coordinates-as-a-rectangle-rhombus-or-square",
-    make: rotate(...only(classifyAndProve, 4, 0)),
+    make: rotate(...only(classifyAndProve, 2, 0)),
   },
-  { id: "math.us-hs.skill.apply-kite-properties-and-solve-perimeterarea-problems", make: kites },
+  {
+    id: "math.us-hs.skill.apply-kite-properties-and-solve-perimeterarea-problems",
+    make: kiteMeasures,
+  },
   {
     id: "math.us-hs.skill.apply-properties-of-trapezoids-and-isosceles-trapezoids-find",
-    make: trapezoids,
+    make: rotate(...only(trapezoids, 6, 3)),
   },
   {
     id: "math.us-hs.skill.compare-and-classify-quadrilaterals-based-on-their-propertie",
-    make: compareQuadrilaterals,
+    make: familyProperties,
   },
   {
     id: "math.us-hs.skill.determine-whether-a-dilation-is-an-enlargement-or-reduction",
@@ -2992,19 +1883,19 @@ export const b45: SkillQuestions[] = [
   },
   {
     id: "math.us-hs.skill.find-unknown-side-lengths-in-similar-polygons-using-proporti",
-    make: rotate(...only(similarLengths, 6, 0, 2, 4, 5)),
+    make: rotate(...only(similarLengths, 5, 0, 2, 4)),
   },
   {
     id: "math.us-hs.skill.decide-whether-two-polygons-are-similar",
-    make: rotate(...only(similarLengths, 6, 1, 3)),
+    make: rotate(...only(similarLengths, 5, 1, 3)),
   },
   {
     id: "math.us-hs.skill.identify-pairs-of-congruent-angles-and-write-proportions-for",
-    make: correspondingParts,
+    make: unrepeated(correspondingParts),
   },
   {
     id: "math.us-hs.skill.determine-whether-two-triangles-are-similar-using-the-aa-sim",
-    make: aaSimilarity,
+    make: rotate(...only(aaSimilarity, 3, 0, 1)),
   },
   {
     id: "math.us-hs.skill.apply-sss-and-sas-similarity-to-real-world-proportional-reas",
@@ -3012,7 +1903,7 @@ export const b45: SkillQuestions[] = [
   },
   {
     id: "math.us-hs.skill.determine-whether-triangles-are-similar-using-sss-and-sas-si",
-    make: triangleTests,
+    make: rotate(...only(triangleTests, 4, 1, 2)),
   },
   {
     id: "math.us-hs.skill.apply-the-triangle-proportionality-theorem-to-find-unknown-l",
@@ -3024,7 +1915,7 @@ export const b45: SkillQuestions[] = [
   },
   {
     id: "math.us-hs.skill.find-lengths-using-midsegments-and-apply-triangle-proportion",
-    make: rotate(...only(midsegments, 5, 0, 2, 3)),
+    make: rotate(...only(midsegments, 5, 0)),
   },
   {
     id: "math.us-hs.skill.prove-the-triangle-midsegment-theorem-and-its-results",
@@ -3032,22 +1923,34 @@ export const b45: SkillQuestions[] = [
   },
   {
     id: "math.us-hs.skill.apply-the-triangle-angle-bisector-theorem-and-relate-special",
-    make: rotate(...only(angleBisectors, 5, 0, 2, 3, 4)),
+    make: angleBisectors,
   },
   {
     id: "math.us-hs.skill.find-unknown-side-lengths-and-altitudes-in-similar-triangles",
-    make: rotate(...only(similarParts, 5, 0, 1, 2, 3, 4), ...only(angleBisectors, 5, 1)),
+    make: similarParts,
   },
   {
     id: "math.us-hs.skill.write-proofs-involving-similar-triangle-theorems-and-special",
-    make: similarityProofs,
+    make: unrepeated(similarityProofs),
   },
   {
     id: "math.us-hs.skill.find-the-geometric-mean-between-two-numbers-and-write-simila",
-    make: rotate(...only(geometricMean, 5, 0, 2, 4)),
+    make: rotate(...only(geometricMean, 4, 0, 2, 3)),
   },
   {
     id: "math.us-hs.skill.write-similarity-statements-for-the-altitude-to-the-hypotenuse",
-    make: rotate(...only(geometricMean, 5, 1, 3)),
+    make: unrepeated(rotate(...only(geometricMean, 4, 1))),
+  },
+  {
+    id: "math.us-hs.skill.name-a-parallelogram-from-facts-about-its-sides-angles-and-diagonals",
+    make: rotate(...only(classifyAndProve, 2, 1)),
+  },
+  {
+    id: "math.us-hs.skill.use-aa-similarity-and-parallel-lines-to-find-lengths",
+    make: rotate(...only(aaSimilarity, 3, 2)),
+  },
+  {
+    id: "math.us-hs.skill.decide-whether-triangles-are-similar-with-sss-similarity",
+    make: rotate(...only(triangleTests, 4, 0, 3)),
   },
 ];

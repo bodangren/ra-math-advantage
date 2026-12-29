@@ -31,7 +31,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.11.1.apply-the-angle-addition-postulate-and-the-definition-of-an",
+        "skill": "math.us-hs.skill.use-an-angle-bisector-to-find-angle-measures-with-an-equation",
         "question": "Ray BD bisects ∠ABC. The measure of ∠ABD is (4x + 3)°. The measure of ∠DBC is (6x − 11)°. Find the measure of ∠ABC in degrees.",
         "answer": 62,
         "answerFormat": "degrees",
@@ -61,7 +61,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.11.2.solve-problems-involving-complementary-supplementary-and-ver",
+        "skill": "math.us-hs.skill.find-complementary-or-supplementary-angles-from-a-description-in-words",
         "question": "Two angles are supplementary. One angle measures 40° more than the other angle. Find the measure of the smaller angle in degrees.",
         "answer": 70,
         "answerFormat": "degrees",
@@ -75,7 +75,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.11.2.solve-problems-involving-complementary-supplementary-and-ver",
+        "skill": "math.us-hs.skill.find-angle-measures-with-vertical-angles-and-an-equation",
         "question": "Two lines intersect. A pair of vertical angles measures (3x + 14)° and (5x − 22)°. Find the measure of one of these angles in degrees.",
         "answer": 68,
         "answerFormat": "degrees",
@@ -119,7 +119,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.11.3.calculate-the-perimeter-circumference-and-area-of-two-dimens",
+        "skill": "",
         "question": "A circle has a diameter of 14 centimeters. Find its circumference in centimeters. Give the answer in terms of π.",
         "answer": "14π",
         "answerFormat": "piMultiple",
@@ -133,7 +133,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.11.3.calculate-the-perimeter-circumference-and-area-of-two-dimens",
+        "skill": "",
         "question": "A garden has the shape of a trapezoid. The parallel sides are 6 meters and 10 meters long. The height is 5 meters. Find the area of the garden in square meters.",
         "answer": 40,
         "wrong": [
@@ -160,7 +160,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.11.3.apply-coordinate-geometry-to-identify-figures-from-vertices",
+        "skill": "math.us-hs.skill.apply-the-distance-formula-to-solve-real-world-problems",
         "question": "A triangular field has corners at (−2, 1), (7, 1) and (7, 13). One grid unit is 1 meter. A fence goes around the field. Find the length of the fence in meters.",
         "answer": 36,
         "wrong": [
@@ -193,7 +193,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.11.4.apply-reflections-translations-and-rotations-to-figures-on-t",
+        "skill": "math.us-hs.skill.rotate-figures-about-the-origin-on-the-coordinate-plane",
         "question": "Triangle ABC has a vertex A(4, −6). Rotate the triangle 90° counterclockwise about the origin. What are the coordinates of the image of A? Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(6,4)",
@@ -269,7 +269,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.11.5.calculate-the-surface-area-and-volume-of-prisms-cylinders-py",
+        "skill": "",
         "question": "A cone has a radius of 6 centimeters and a height of 7 centimeters. Find its volume in cubic centimeters. Give the answer in terms of π.",
         "answer": "84π",
         "answerFormat": "piMultiple",
@@ -283,7 +283,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.11.5.calculate-the-surface-area-and-volume-of-prisms-cylinders-py",
+        "skill": "",
         "question": "A fish tank is a rectangular prism. It is 10 decimeters long, 4 decimeters wide and 5 decimeters high. The tank has no top. Find the total area of the bottom and the four sides in square decimeters.",
         "answer": 180,
         "wrong": [
@@ -328,7 +328,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.11.6.use-nets-to-identify-solids-find-surface-area-and-construct",
+        "skill": "",
         "question": "A net has 1 pentagon and 5 triangles. Each triangle shares one side with the pentagon. Which solid does the net make?",
         "options": [
           "Pentagonal prism",
@@ -342,7 +342,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.11.6.use-nets-to-identify-solids-find-surface-area-and-construct",
+        "skill": "",
         "question": "A gift box has the shape of a square pyramid. Its net has one square with sides of 6 centimeters. It also has four congruent triangles. Each triangle has a base of 6 centimeters and a height of 5 centimeters. How much paper covers the box, in square centimeters?",
         "answer": 96,
         "wrong": [

@@ -216,7 +216,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.12.4.write-two-column-proofs-using-given-information-definitions",
+        "skill": "",
         "question": "A proof has these rows. Row 1: S is the midpoint of segment RT. Reason: Given. Row 2: RS = ST. What is the reason for row 2?",
         "options": [
           "Segment Addition Postulate",
@@ -230,7 +230,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.12.4.write-two-column-proofs-using-given-information-definitions",
+        "skill": "math.us-hs.skill.solve-an-equation-from-a-midpoint-or-congruent-segments",
         "question": "A proof has these rows. Row 1: Segments WX and YZ are congruent (Given). Row 2: WX = YZ (Definition of congruent segments). Row 3: 3x + 8 = 7x − 12 (Substitution). The last row gives the value of x. What value of x completes the proof?",
         "answer": 5,
         "wrong": [
@@ -290,7 +290,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.12.5.complete-two-column-proofs-by-supplying-missing-statements-a",
+        "skill": "math.us-hs.skill.solve-an-equation-from-a-midpoint-or-congruent-segments",
         "question": "Points A, B, C and D are on a line in that order. AB = 3x + 1, BC = 5 and CD = x + 9. A proof has these rows. Row 1: AB = CD (Given). Row 2: 3x + 1 = x + 9 (Substitution). Row 3 gives x. Row 4 gives AB. Row 5: AC = ? (Segment Addition Postulate). Which number completes row 5?",
         "answer": 18,
         "wrong": [
@@ -308,7 +308,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.12.6.write-two-column-proofs-to-justify-angle-relationships-inclu",
+        "skill": "math.us-hs.skill.complete-two-column-proofs-by-supplying-missing-statements-a",
         "question": "A proof has these rows. Row 1: ∠1 and ∠2 are complementary (Given). Row 2: ∠3 and ∠2 are complementary (Given). Row 3: ∠1 ≅ ∠3. What is the reason for row 3?",
         "options": [
           "Congruent Supplements Theorem",
@@ -322,7 +322,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.12.6.write-two-column-proofs-to-justify-angle-relationships-inclu",
+        "skill": "math.us-hs.skill.complete-two-column-proofs-by-supplying-missing-statements-a",
         "question": "A proof has these rows. Row 1: m∠4 + m∠5 = 180° (Supplementary angles). Row 2: m∠6 + m∠5 = 180° (Supplementary angles). Row 3: m∠4 + m∠5 = m∠6 + m∠5 (Substitution). Row 4: m∠4 = m∠6. What is the reason for row 4?",
         "options": [
           "Angle Addition Postulate",
@@ -336,7 +336,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.12.6.write-two-column-proofs-to-justify-angle-relationships-inclu",
+        "skill": "math.us-hs.skill.solve-problems-involving-complementary-supplementary-and-ver",
         "question": "∠7 and ∠8 are congruent, and they form a linear pair. A proof shows that each angle is a right angle. ∠7 measures (6x − 12)°. Find x.",
         "answer": 17,
         "wrong": [
@@ -350,7 +350,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.12.6.write-two-column-proofs-to-justify-angle-relationships-inclu",
+        "skill": "math.us-hs.skill.solve-problems-involving-complementary-supplementary-and-ver",
         "question": "A worker checks a metal frame. ∠A and ∠B are supplementary. ∠C and ∠B are also supplementary. ∠A measures (3x + 10)° and ∠C measures (5x − 30)°. Find the measure of ∠B in degrees.",
         "answer": 110,
         "answerFormat": "degrees",
@@ -427,7 +427,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.12.8.calculate-the-slope-of-a-line-through-two-given-points-and-i",
+        "skill": "math.us-hs.skill.compute-the-slope-of-a-line-passing-through-two-given-points",
         "question": "Find the slope of the line through (−2, 7) and (4, −5).",
         "answer": -2,
         "wrong": [
@@ -454,7 +454,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.12.8.write-equations-of-lines-in-slope-intercept-form-that-are-pa",
+        "skill": "math.us-hs.skill.write-parallel-line-equations-through-a-point",
         "question": "A line is parallel to y = 3x + 1 and goes through the point (2, −4). Write the equation of the line in the form y = mx + b.",
         "answer": [
           "y=3x-10"
@@ -470,7 +470,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.12.8.write-equations-of-lines-in-slope-intercept-form-that-are-pa",
+        "skill": "math.us-hs.skill.write-perpendicular-line-equations-through-a-point",
         "question": "A map has a road on the line y = −(1/4)x + 6. A new path is perpendicular to the road and goes through the point (−1, 3). Write the equation of the path in the form y = mx + b.",
         "answer": [
           "y=4x+7"
@@ -549,7 +549,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.12.10.find-the-distance-from-a-point-to-a-line-in-the-coordinate-p",
+        "skill": "",
         "question": "Find the distance from the point (3, −2) to the line y = 5, in units.",
         "answer": 7,
         "wrong": [

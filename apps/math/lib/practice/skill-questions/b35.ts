@@ -1,5 +1,5 @@
 import { q, round, type Field } from "../im3-questions";
-import type { SkillQuestions } from "./types";
+import { unrepeated, type SkillQuestions } from "./types";
 
 type Question = ReturnType<typeof q>;
 
@@ -319,22 +319,6 @@ const ANSWERS = ["Yes", "No", "Neither answer"];
 const pushed = (side: number, oppose: boolean) =>
   ANSWERS[side === 2 ? 2 : (side === 1) === oppose ? 0 : 1];
 
-const OFFICES = [
-  "mayor",
-  "class president",
-  "member of the city council",
-  "head of the club",
-  "governor",
-];
-const CANDIDATES = [
-  ["Rivera", "Chen", "Adams"],
-  ["Okafor", "Silva", "Brown"],
-  ["Haddad", "Novak", "Price"],
-  ["Tran", "Walker", "Gomez"],
-];
-const GOOD_WORK = ["kept every promise", "works hard for everybody", "listens to all people"];
-const BAD_WORK = ["broke every promise", "wastes our money", "never listens to people"];
-
 const whoBenefits = rotate(
   (i) => {
     const t = at(TOPICS, i);
@@ -351,38 +335,6 @@ const whoBenefits = rotate(
         groupField("Group whose interests the survey may serve", t, side, i),
       ],
       "Look for words that praise or blame the subject. Ask what each group wants people to think.",
-    );
-  },
-  (i) => {
-    const names = at(CANDIDATES, i);
-    const named = i % 3;
-    const against = Math.floor(i / 2) % 2 === 1;
-    const { plain, shown } = until(
-      34000 + i,
-      (s) => {
-        const a = s.int(45, 85);
-        const b = s.int(45, 85);
-        const start = [a, b, 200 - a - b];
-        const [large, small] = [s.int(9, 24), s.int(2, 8)];
-        const change = [0, 0, 0];
-        const others = s.mix([0, 1, 2].filter((k) => k !== named));
-        // The piece moves readers to the named person or away from this person.
-        change[named] = against ? -(large + small) : large + small;
-        change[others[0]] = against ? large : -large;
-        change[others[1]] = against ? small : -small;
-        return { plain: start, shown: start.map((x, k) => x + change[k]) };
-      },
-      (v) => new Set([...v.plain, ...v.shown]).size === 6 && Math.min(...v.shown) > 20,
-    );
-    const gains = shown.map((x, k) => x - plain[k]);
-    const best = gains.indexOf(Math.max(...gains));
-    return q(
-      `A newspaper asks its readers: "Who should be the next ${at(OFFICES, i)}?" It shows the poll to 200 readers on an empty page. The votes are ${names.map((n, k) => `${n} ${plain[k]}`).join(", ")}. It shows the same poll to 200 other readers next to an opinion piece. The piece says that ${names[named]} ${at(against ? BAD_WORK : GOOD_WORK, i)}. The votes are ${names.map((n, k) => `${n} ${shown[k]}`).join(", ")}. Find whose interests the page with the opinion piece serves most.`,
-      [
-        pick("Candidate who gains the most votes from the opinion piece", names, names[best]),
-        ["Number of votes that this candidate gains", gains[best]],
-      ],
-      "Compare the two results for each candidate. A piece against one person can help another person.",
     );
   },
   (i) => {
@@ -448,67 +400,6 @@ const biasAndInterests = rotate(
         groupField("Group whose interests the survey may serve", t, side, i),
       ],
       "Examine three parts: the material near the survey, the first sentence, and the words in the question. A neutral part does not praise or blame.",
-    );
-  },
-  (i) => {
-    const t = at(TOPICS, i * 7 + 4);
-    const side = i % 2;
-    const oppose = Math.floor(i / 2) % 2 === 1;
-    const verb = oppose ? "oppose" : "support";
-    const asked =
-      i % 3
-        ? `Do you ${verb} ${t.loaded[side]}?`
-        : `${side ? t.blame : t.praise} Do you ${verb} ${t.thing}?`;
-    const neutral = `Do you support or oppose ${t.thing}?`;
-    return q(
-      `A survey asks: "${asked}" Examine the bias and find a better question.`,
-      [
-        pick("Answer that the survey favors", ANSWERS, pushed(side, oppose)),
-        groupField("Group whose interests the survey may serve", t, side, i + 1),
-        pick(
-          "Question without bias",
-          [
-            neutral,
-            `Do you support or oppose ${t.loaded[1 - side]}?`,
-            `Why do you ${side ? "oppose" : "support"} ${t.thing}?`,
-          ],
-          neutral,
-        ),
-      ],
-      "Find the words that praise or blame. A better question names the subject only, and it does not assume an opinion.",
-    );
-  },
-  (i) => {
-    const s = source(34400 + i);
-    const topics = [0, 1, 2, 3].map((k) => at(TOPICS, i + k * 5 + 2));
-    const biased = 1 + ((i * 2) % 4);
-    // -1 is a neutral question. The other numbers show the side that the question favors.
-    const sides = s.mix([0, 1, 2, 3].map((k) => (k < biased ? s.int(0, 1) : -1)));
-    const asked = sides.findIndex(
-      (x, k) => x >= 0 && (k >= i % 4 || sides.slice(k + 1).every((y) => y < 0)),
-    );
-    const t = topics[asked];
-    return q(
-      `A survey has four questions. ${topics
-        .map((x, k) => {
-          const text =
-            sides[k] < 0
-              ? `Do you support or oppose ${x.thing}?`
-              : (i + k) % 2
-                ? `Do you support or oppose ${x.loaded[sides[k]]}?`
-                : `${sides[k] ? x.blame : x.praise} Do you support or oppose ${x.thing}?`;
-          return `(${k + 1}) "${text}"`;
-        })
-        .join(" ")} Examine the wording of each question.`,
-      [
-        ["Number of questions with biased wording", biased],
-        pick(
-          `Group whose interests question ${asked + 1} may serve`,
-          [...t.groups, at(ONLOOKERS, i), NOBODY],
-          t.groups[sides[asked]],
-        ),
-      ],
-      "Read one question at a time. Look for a claim or for a word that gives a good or bad feeling. Neutral wording allows the two opinions equally.",
     );
   },
   (i) => {
@@ -675,10 +566,11 @@ const selectCenter = rotate(
     const kind = i % 3;
     const data = centerData(34500 + i, 5 + (i % 4), kind, i % 4 > 1 ? 2 : 1);
     return q(
-      `The ${name} (${unit}) are ${list(data)}. Select the measure of center that best describes a typical value. Give the reason and calculate this measure.`,
+      `The ${name} (${unit}) are ${list(data)}. Calculate the mean and the median. Then select the measure that best describes a typical value and give the reason.`,
       [
+        [`Mean (${unit})`, mean(data)],
+        [`Median (${unit})`, median(data)],
         pick("Better measure and reason", REASONS, REASONS[kind]),
-        [`Value of the better measure (${unit})`, kind ? median(data) : mean(data)],
       ],
       "Put the values in order. Look for values that are far from the others. The mean uses all values, but extreme values pull it.",
     );
@@ -704,12 +596,14 @@ const selectCenter = rotate(
     const first = centerData(34600 + i, 5 + (i % 3), a);
     const second = centerData(34640 + i, 6 + (i % 2), b);
     return q(
-      `Two groups have these ${name} (${unit}). Group A: ${list(first)}. Group B: ${list(second)}. Select the better measure of center for each group. A typical value must be near most of the values. Then calculate the selected measure for each group.`,
+      `Two groups have these ${name} (${unit}). Group A: ${list(first)}. Group B: ${list(second)}. Calculate the mean and the median of each group. Then select the better measure of center for each group. A typical value must be near most of the values.`,
       [
+        [`Group A: mean (${unit})`, mean(first)],
+        [`Group A: median (${unit})`, median(first)],
         pick("Group A: better measure and reason", REASONS, REASONS[a]),
-        [`Group A: value of the better measure (${unit})`, a ? median(first) : mean(first)],
+        [`Group B: mean (${unit})`, mean(second)],
+        [`Group B: median (${unit})`, median(second)],
         pick("Group B: better measure and reason", REASONS, REASONS[b]),
-        [`Group B: value of the better measure (${unit})`, b ? median(second) : mean(second)],
       ],
       "The two groups can need different measures. Look for very high and very low values in each group.",
     );
@@ -761,146 +655,65 @@ const shiftData = (key: number, i: number, n: number) =>
     (v) =>
       shortMean(v.data) && new Set(v.data).size === n && sorted(v.data).join() !== v.data.join(),
   );
-/** Questions that go backward or have two changes. They are for the mean or for the median. */
-const shiftBack = (key: number, name: "mean" | "median") => (i: number) => {
-  const j = i + (name === "mean" ? 2 : 4);
-  const [things, unit] = at(SHIFTS, j);
-  const s = source(key + i);
-  const first = s.int(220, 760) / 10;
-  const c = constant(s, i);
-  const after = round(first + c, 1);
-  if (i % 3 === 0)
-    return q(
-      `${shift(j, c, unit)} After this change, the ${name} of the ${things} is ${show(after)} ${unit}. Find the ${name} before the change.`,
-      [
-        [`${name === "mean" ? "Mean" : "Median"} before the change (${unit})`, first],
-        [`Change in the ${name} (${unit}). ${CHANGE_NOTE}`, c],
-      ],
-      `First decide how the same change to all values affects the ${name}. Then go backward.`,
-    );
-  if (i % 3 === 1)
-    return q(
-      `Each of the ${s.int(8, 40)} ${things} changes by the same amount. The ${name} changes from ${show(first)} ${unit} to ${show(after)} ${unit}. One of the values was ${show(round(first + 6, 1))} ${unit} before the change. Find the change in each value and the new value.`,
-      [
-        [`Change in each value (${unit}). ${CHANGE_NOTE}`, c],
-        [`New value (${unit})`, round(first + 6 + c, 1)],
-      ],
-      `Compare the two ${name === "mean" ? "means" : "medians"}. The same change happens to each value.`,
-    );
-  const d = -Math.sign(c) * s.int(2, 9);
-  const step = (x: number) =>
-    `${show(Math.abs(x))} is ${x > 0 ? "added to" : "subtracted from"} each value`;
-  return q(
-    `The ${name} of the ${things} is ${show(first)} ${unit}. First, ${step(c)}. Then ${step(d)}. Predict the ${name} after each step.`,
-    [
-      [`${name === "mean" ? "Mean" : "Median"} after the first step (${unit})`, after],
-      [
-        `${name === "mean" ? "Mean" : "Median"} after the second step (${unit})`,
-        round(after + d, 1),
-      ],
-    ],
-    `Decide how the same change to all values affects the ${name}. Do the two steps in order.`,
+/** The student calculates the mean or the median from data. Then the same change happens to each value. */
+const shiftCenter = (key: number, name: "mean" | "median") => {
+  const center = name === "mean" ? mean : median;
+  const label = name === "mean" ? "Mean" : "Median";
+  const hint =
+    name === "mean"
+      ? "Calculate the first mean. Then think: if each value moves by the same amount, how does the balance point move?"
+      : "Put the values in order first. The same change to each value does not change the order.";
+  return rotate(
+    (i) => {
+      const j = i + (name === "mean" ? 0 : 1);
+      const [things, unit] = at(SHIFTS, j);
+      const { data, c } = shiftData(key + i, j, 5 + (i % 4));
+      return q(
+        `The ${things} (${unit}) are ${list(data)}. ${shift(j, c, unit)} Find the ${name} before the change. Then predict the ${name} after the change.`,
+        [
+          [`${label} before the change (${unit})`, center(data)],
+          [`${label} after the change (${unit})`, round(center(data) + c, 2)],
+        ],
+        hint,
+      );
+    },
+    (i) => {
+      const j = i + (name === "mean" ? 2 : 4);
+      const [things, unit] = at(SHIFTS, j);
+      const { data, c } = shiftData(key + 20 + i, j + 1, 5 + (i % 3));
+      const d = -Math.sign(c) * (2 + ((i * 3) % 8));
+      const step = (x: number) =>
+        `${show(Math.abs(x))} is ${x > 0 ? "added to" : "subtracted from"} each value`;
+      return q(
+        `The ${things} (${unit}) are ${list(data)}. First, ${step(c)}. Then ${step(d)}. Find the first ${name}. Predict the ${name} after each step.`,
+        [
+          [`${label} before the changes (${unit})`, center(data)],
+          [`${label} after the first step (${unit})`, round(center(data) + c, 2)],
+          [`${label} after the second step (${unit})`, round(center(data) + c + d, 2)],
+        ],
+        `${hint} Do the two steps in order.`,
+      );
+    },
+    (i) => {
+      const j = i + (name === "mean" ? 3 : 6);
+      const [things, unit] = at(SHIFTS, j);
+      const { data, c } = shiftData(key + 40 + i, j + 2, 5 + (i % 4));
+      const wanted = round(center(data) + c, 2);
+      return q(
+        `The ${things} (${unit}) are ${list(data)}. Each value changes by the same amount. The ${name} after the change is ${show(wanted)} ${unit}. Find the ${name} before the change. Then find the change in each value and the new value of ${data[0]}.`,
+        [
+          [`${label} before the change (${unit})`, center(data)],
+          [`Change in each value (${unit}). ${CHANGE_NOTE}`, c],
+          [`New value of ${data[0]} (${unit})`, round(data[0] + c, 1)],
+        ],
+        `Calculate the first ${name}. Compare it with the new ${name}. The ${name} moves by the same amount as each value.`,
+      );
+    },
   );
 };
+const shiftMean = shiftCenter(34700, "mean");
 
-const shiftMean = rotate(
-  (i) => {
-    const [name, unit] = at(SHIFTS, i);
-    const { data, c } = shiftData(34700 + i, i, 5 + (i % 4));
-    return q(
-      `The ${name} (${unit}) are ${list(data)}. ${shift(i, c, unit)} Find the mean before the change. Then predict the mean after the change.`,
-      [
-        [`Mean before the change (${unit})`, mean(data)],
-        [`Mean after the change (${unit})`, round(mean(data) + c, 2)],
-      ],
-      "Calculate the first mean. Then think: if each value moves by the same amount, how does the balance point move?",
-    );
-  },
-  (i) => {
-    const [name, unit] = at(SHIFTS, i + 3);
-    const s = source(34720 + i);
-    const n = s.int(4, 24);
-    const c = constant(s, i + 1);
-    const m = s.int(180, 850) / 10;
-    return q(
-      `The mean of the ${name} is ${show(m)} ${unit}. There are ${n} values. ${shift(i + 3, c, unit)} The separate values are not known. Predict the effect on the sum and on the mean.`,
-      [
-        [`Change in the sum of the values (${unit}). ${CHANGE_NOTE}`, round(n * c, 1)],
-        [`Mean after the change (${unit})`, round(m + c, 1)],
-      ],
-      "The change happens one time for each value. To get the mean, divide the sum by the number of values.",
-    );
-  },
-  shiftBack(34740, "mean"),
-  (i) => {
-    const [name, unit] = at(SHIFTS, i + 5);
-    const s = source(34760 + i);
-    const c = constant(s, i + 2);
-    const m = s.int(250, 600) / 10;
-    const above = s.int(41, 190) / 10;
-    const greatest = i % 2 === 0;
-    const end = round(greatest ? m + above : m - above, 1);
-    return q(
-      `The mean of the ${name} is ${show(m)} ${unit}. The ${greatest ? "greatest" : "least"} value is ${show(end)} ${unit}. ${shift(i + 5, c, unit)} Predict the new mean. Then find the distance between the new mean and the new ${greatest ? "greatest" : "least"} value.`,
-      [
-        [`Mean after the change (${unit})`, round(m + c, 1)],
-        [
-          `Distance between the new mean and the new ${greatest ? "greatest" : "least"} value (${unit})`,
-          above,
-        ],
-      ],
-      "Imagine all the values on a number line. Each point moves by the same distance and in the same direction.",
-    );
-  },
-);
-
-const shiftMedian = rotate(
-  (i) => {
-    const [name, unit] = at(SHIFTS, i + 1);
-    const { data, c } = shiftData(34800 + i, i + 1, 5 + (i % 4));
-    return q(
-      `The ${name} (${unit}) are ${list(data)}. ${shift(i + 1, c, unit)} Find the median before the change. Then predict the median after the change.`,
-      [
-        [`Median before the change (${unit})`, median(data)],
-        [`Median after the change (${unit})`, round(median(data) + c, 2)],
-      ],
-      "Put the values in order first. The same change to each value does not change the order.",
-    );
-  },
-  (i) => {
-    const [name, unit] = at(SHIFTS, i + 2);
-    const s = source(34820 + i);
-    const n = 2 * s.int(3, 12);
-    const c = constant(s, i + 1);
-    const a = s.int(24, 60);
-    const b = a + s.int(1, 9);
-    return q(
-      `There are ${n} ${name}. In order from least to greatest, value number ${n / 2} is ${a} ${unit} and value number ${n / 2 + 1} is ${b} ${unit}. ${shift(i + 2, c, unit)} Find the two middle values and the median after the change.`,
-      [
-        [`Smaller middle value after the change (${unit})`, round(a + c, 1)],
-        [`Larger middle value after the change (${unit})`, round(b + c, 1)],
-        [`Median after the change (${unit})`, round((a + b) / 2 + c, 2)],
-      ],
-      "The order of the values stays the same. For an even number of values, the median is halfway between the two middle values.",
-    );
-  },
-  shiftBack(34840, "median"),
-  (i) => {
-    const [name, unit] = at(SHIFTS, i + 6);
-    const s = source(34860 + i);
-    const n = 2 * s.int(4, 20) + 1;
-    const c = constant(s, i + 2);
-    const m = s.int(250, 700) / 10;
-    return q(
-      `The ${n} ${name} are all different. The median is ${show(m)} ${unit}. ${shift(i + 6, c, unit)} Predict the new median and find how many of the new values are less than the new median.`,
-      [
-        [`Median after the change (${unit})`, round(m + c, 1)],
-        ["Number of new values that are less than the new median", (n - 1) / 2],
-      ],
-      "Imagine the ordered list. Each value moves by the same amount, so think about the position of the middle value.",
-    );
-  },
-);
+const shiftMedian = shiftCenter(34800, "median");
 
 // ---------- 348: range, interquartile range and standard deviation ----------
 
@@ -1223,16 +1036,6 @@ const removeOutlier = rotate(
   },
 );
 
-/** All samples of the given size. A person cannot be in a sample two times. */
-const samplesOf = (xs: readonly number[], size: number): number[][] =>
-  size === 0
-    ? [[]]
-    : xs.flatMap((x, j) => samplesOf(xs.slice(j + 1), size - 1).map((rest) => [x, ...rest]));
-const OFTEN = ["Always true", "Sometimes true", "Never true"];
-const judge = (results: boolean[]) =>
-  OFTEN[results.every(Boolean) ? 0 : results.some(Boolean) ? 1 : 2];
-const allPairs = <T>(xs: readonly T[], test: (a: T, b: T) => boolean) =>
-  xs.flatMap((a) => xs.map((b) => test(a, b)));
 const PAIRS = [
   "The means are equal and the standard deviations are equal",
   "The means are equal and the standard deviations are different",
@@ -1240,15 +1043,6 @@ const PAIRS = [
   "The means are different and the standard deviations are different",
 ];
 
-/** Correct answers of the three statements, as indexes of OFTEN. */
-const FREQUENCIES = [
-  [1, 0, 1],
-  [2, 2, 1],
-  [0, 1, 2],
-  [1, 2, 0],
-  [2, 1, 0],
-  [0, 1, 1],
-];
 const sampleVariation = rotate(
   (i) => {
     const [name, unit] = at(CONTEXTS, i);
@@ -1283,83 +1077,6 @@ const sampleVariation = rotate(
         pick("Result for these two samples", PAIRS, PAIRS[kind]),
       ],
       `${SD_HINT} Do this for each sample.`,
-    );
-  },
-  (i) => {
-    const [name, unit] = at(CONTEXTS, i + 5);
-    const { data, chosen } = until(
-      35240 + i,
-      (s) => {
-        const base = s.int(2, 20) * 2;
-        const xs =
-          i % 5 === 4
-            ? Array<number>(5).fill(base)
-            : sorted(Array.from({ length: 5 }, () => base + 2 * s.int(0, 8)));
-        const groups = samplesOf(xs, 2);
-        const m = mean(xs);
-        const low = (xs[0] + xs[1]) / 2;
-        const high = (xs[3] + xs[4]) / 2;
-        const middle = xs[2];
-        const claims: [string, string][] = [
-          [
-            "The two samples have the same mean.",
-            judge(allPairs(groups, (a, b) => mean(a) === mean(b))),
-          ],
-          [
-            "The two samples have the same standard deviation.",
-            judge(allPairs(groups, (a, b) => range(a) === range(b))),
-          ],
-          [
-            "The two samples have different means.",
-            judge(allPairs(groups, (a, b) => mean(a) !== mean(b))),
-          ],
-          [
-            `The mean of sample 1 is equal to the population mean, ${show(m)}.`,
-            judge(groups.map((a) => Math.abs(mean(a) - m) < 1e-9)),
-          ],
-          [
-            `The mean of sample 1 is greater than ${show(high)}.`,
-            judge(groups.map((a) => mean(a) > high)),
-          ],
-          [
-            `The mean of sample 1 is at least ${show(low)}.`,
-            judge(groups.map((a) => mean(a) >= low)),
-          ],
-          [
-            `The mean of sample 1 is at most ${show(high)}.`,
-            judge(groups.map((a) => mean(a) <= high)),
-          ],
-          [
-            `The mean of sample 1 is less than ${show(low)}.`,
-            judge(groups.map((a) => mean(a) < low)),
-          ],
-          [
-            `The mean of sample 1 is at least ${show(middle)}.`,
-            judge(groups.map((a) => mean(a) >= middle)),
-          ],
-          [
-            `The mean of sample 1 is at most ${show(middle)}.`,
-            judge(groups.map((a) => mean(a) <= middle)),
-          ],
-          [
-            `The mean of sample 1 is less than ${show(middle)}.`,
-            judge(groups.map((a) => mean(a) < middle)),
-          ],
-          ["The standard deviation of sample 1 is 0.", judge(groups.map((a) => range(a) === 0))],
-        ];
-        return { data: xs, chosen: s.mix(claims).slice(0, 3) };
-      },
-      (v) =>
-        (i % 5 === 4 || new Set(v.data).size > 3) &&
-        (i % 5 === 4
-          ? new Set(v.chosen.map(([, key]) => key)).size > 1
-          : v.chosen.every(([, key], k) => key === OFTEN[at(FREQUENCIES, i)[k]])) &&
-        v.chosen.some(([text]) => text.startsWith("The two samples")),
-    );
-    return q(
-      `A small population has five ${name} (${unit}): ${list(data)}. A computer takes a random sample of two of the five values. It puts them back and takes a second random sample of two. Decide how often each statement is true. ${chosen.map(([text], k) => `(${k + 1}) ${text}`).join(" ")}`,
-      chosen.map(([, key], k) => pick(`Statement ${k + 1}`, OFTEN, key)),
-      "List some of the possible samples of two values and find their means. Find one sample that makes the statement true. Then try to find one that makes it false.",
     );
   },
   (i) => {
@@ -1609,33 +1326,6 @@ const createExample = rotate(
     );
   },
   (i) => {
-    const { m, d } = until(
-      35440 + i,
-      (s) => ({
-        m: (i + 2) % 5 === 4 ? 50 : s.int(40, 80),
-        d: s.mix([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]).slice(0, 3),
-      }),
-      (v) => Math.max(...v.d) > 7,
-    );
-    const g = sorted(d);
-    const middle = i % 2 === 0;
-    const fromEnds = i % 3 === 0;
-    const known = fromEnds
-      ? [m - g[2], m - g[1], m - g[0], m + g[2]]
-      : [m - g[2], m - g[1], m - g[0]];
-    return q(
-      `You make an example of symmetric data: ${at(SYMMETRIC_CONTEXTS, i + 2)}. The set has ${middle ? 7 : 6} different values. ${fromEnds ? `Four of the values are ${list(known)}. The least value is ${known[0]} and the greatest value is ${known[3]}.` : `The three least values are ${list(known)}. The center of symmetry is ${m}.`}${middle ? " One value is exactly at the center." : ""} Find ${fromEnds ? "the center and " : ""}the missing values that make the set exactly symmetric.`,
-      [
-        ...(fromEnds
-          ? [["Center of symmetry", m] as Field]
-          : [["Greatest value", m + g[2]] as Field]),
-        ["Value that matches " + (m - g[1]), m + g[1]],
-        ["Value that matches " + (m - g[0]), m + g[0]],
-      ],
-      "Each value below the center has a partner at the same distance above the center.",
-    );
-  },
-  (i) => {
     const [name, unit] = at(CONTEXTS, i + 3);
     const kind = (i * 2 + 1) % 3;
     const s = source(35460 + i);
@@ -1810,12 +1500,6 @@ const GROUPS: [string, string, string, string][] = [
   ["lengths of the short films and the long films", "minutes", "short films", "long films"],
   ["heights of the flowers and the bushes", "centimeters", "flowers", "bushes"],
 ];
-const DESCRIBE = [
-  "One center and one spread for all the values",
-  "A center and a spread for each of the two groups",
-  "A center and a spread for each of the three groups",
-  "The mean of all the values and no measure of spread",
-];
 const POSITIONS = [
   "Inside the interval of the low group",
   "Inside the interval of the high group",
@@ -1859,35 +1543,6 @@ const bimodalMeasures = rotate(
         [`Mean of all the values (${unit})`, mean(all)],
       ],
       "Put the values in order. Find the large space between the two groups. Then work with each group alone.",
-    );
-  },
-  (i) => {
-    const [name, unit] = at(CONTEXTS, i + 2);
-    const count = 1 + ((i * 2 + 1) % 3);
-    const s = source(35730 + i);
-    // Each group has three or two intervals. An empty interval separates two groups.
-    const groups = Array.from({ length: count }, (_, k) => {
-      const top = s.int(7, 14);
-      const [left, right] = [s.int(1, top - 3), s.int(1, top - 3)];
-      return count === 3 && k % 2
-        ? [left, top]
-        : count === 1
-          ? [left, top, right, 1]
-          : [left, top, right];
-    });
-    if (count === 1) groups[0][2] = Math.max(groups[0][2], 2);
-    const f = groups.flatMap((x, k) => (k ? [0, ...x] : x));
-    return q(
-      `A histogram of the ${name} (${unit}) has intervals of equal width. From low to high, the frequencies are ${list(f)}. If there is an empty interval, it separates two groups. Decide how to describe the center and the spread.`,
-      [
-        ["Number of separate groups", count],
-        [
-          "Number of values in the group with the greatest values. If there is one group, count all values",
-          total(groups[count - 1]),
-        ],
-        pick("Best description of center and spread", DESCRIBE, DESCRIBE[count - 1]),
-      ],
-      "Sketch the bars. A measure of center must be near many values. Think about where the mean of all the values is when there is more than one group.",
     );
   },
   (i) => {
@@ -1961,7 +1616,7 @@ const COUNT = ["zero", "one", "two", "three"];
 const partText = (p: Part, i: number, kind: number, halves = true) => {
   const [measure, things, unit] = at(EVENTS, i);
   const k = p.ends.length;
-  return `You know only a part of the information about the ${measure} of ${p.n} ${things}, in ${unit}. Most of the values are from ${p.low} to ${p.high}${halves ? ", with equal numbers in the low half and the high half of this interval" : ""}. Only ${COUNT[k]} values are not in this interval. ${kind ? `Each of them is ${p.ends[0]}.` : `One is ${p.ends[0]} and one is ${p.ends[1]}.`}`;
+  return `You know only a part of the information about the ${measure} of ${p.n} ${things}, in ${unit}. Most of the values are from ${p.low} to ${p.high}${halves ? ", with about equal numbers in the low half and the high half of this interval" : ""}. Only ${COUNT[k]} values are not in this interval. ${kind ? `Each of them is ${p.ends[0]}.` : `One is ${p.ends[0]} and one is ${p.ends[1]}.`}`;
 };
 
 const partialInformation = rotate(
@@ -2036,78 +1691,22 @@ const partialInformation = rotate(
 );
 
 const DIRECTIONS = ["It increases", "It decreases", "It stays about the same"];
-const removeExtremes = rotate(
-  (i) => {
-    const [name, unit] = at(CONTEXTS, i + 1);
-    const high = i % 2 === 0;
-    const k = 1 + (i % 2) + (i % 3 === 0 ? 1 : 0);
-    const { data, core, ends } = until(
-      35900 + i,
-      (s) => {
-        const xs = usual(s, 5 + (i % 4));
-        const e = Array.from({ length: Math.min(k, 2) }, () => far(s, high));
-        return { data: s.mix([...xs, ...e]), core: xs, ends: e };
-      },
-      (v) =>
-        fits(v.core) &&
-        shortMean(v.core) &&
-        shortMean(v.data) &&
-        new Set(v.ends).size === v.ends.length,
-    );
-    return q(
-      `The ${name} (${unit}) are ${list(data)}. ${ends.length === 1 ? `The extreme value ${ends[0]} is` : `The extreme values ${list(sorted(ends)).replace(", ", " and ")} are`} removed. Find how the center and the spread of the distribution change.`,
-      [
-        [`Mean before the change (${unit})`, mean(data)],
-        [`Mean after the change (${unit})`, mean(core)],
-        [`Median before the change (${unit})`, median(data)],
-        [`Median after the change (${unit})`, median(core)],
-        [`Range after the change (${unit})`, range(core)],
-      ],
-      "Make a new ordered list without the extreme values. Then calculate each statistic again.",
-    );
-  },
-  (i) => {
-    const [name, unit] = at(CONTEXTS, i + 5);
-    const high = Math.floor(i / 2) % 2 === 0;
-    const after = i % 2 ? (high ? 2 : 1) : 0;
-    const s = source(35930 + i);
-    const main = bars(s, after);
-    const empty = Array<number>(s.int(3, 5)).fill(0);
-    const lost = s.int(1, 2);
-    const f = high ? [...main, ...empty, lost] : [lost, ...empty, ...main];
-    const w = at([5, 10, 2], i);
-    const start = w * s.int(1, 4);
-    return q(
-      `A histogram of the ${name} (${unit}) has ${f.length} intervals of width ${w}. The first interval is ${interval(start, start + w)}. From low to high, the frequencies are ${list(f)}. The ${high ? "greatest" : "least"} values, in the ${high ? "last" : "first"} interval, are then removed. Describe the distribution before and after this change.`,
-      [
-        ["Number of values after the change", total(main)],
-        [
-          `Width of the part of the axis with values, after the change (${unit}). Use the ends of the intervals`,
-          5 * w,
-        ],
-        pick("Shape before the change", SHAPES, SHAPES[high ? 2 : 1]),
-        pick("Shape after the change", SHAPES, SHAPES[after]),
-      ],
-      "Sketch the bars with the extreme values. Then cover these values and look at the shape again.",
-    );
-  },
-  (i) => {
-    const kind = i % 3;
-    const p = partial(35960 + i, kind);
-    const [, things] = at(EVENTS, i + 2);
-    const all = [...p.ends, p.low, p.high];
-    return q(
-      `${partText(p, i + 2, kind)} Then the ${COUNT[p.ends.length]} ${things} with extreme values are removed. Describe how the distribution changes.`,
-      [
-        ["Number of values after the change", p.n - p.ends.length],
-        ["Greatest possible range before the change", range(all)],
-        ["Greatest possible range after the change", p.high - p.low],
-        pick("Effect on the mean", DIRECTIONS, DIRECTIONS[[2, 0, 1][kind]]),
-      ],
-      "Think about the direction in which the extreme values pull the mean. When they are gone, the mean moves in the other direction.",
-    );
-  },
-);
+const removeExtremes = (i: number): Question => {
+  const kind = i % 3;
+  const p = partial(35960 + i, kind);
+  const [, things] = at(EVENTS, i + 2);
+  const all = [...p.ends, p.low, p.high];
+  return q(
+    `${partText(p, i + 2, kind)} Then the ${COUNT[p.ends.length]} ${things} with extreme values are removed. Describe how the distribution changes.`,
+    [
+      ["Number of values after the change", p.n - p.ends.length],
+      ["Greatest possible range before the change", range(all)],
+      ["Greatest possible range after the change", p.high - p.low],
+      pick("Effect on the mean", DIRECTIONS, DIRECTIONS[[2, 0, 1][kind]]),
+    ],
+    "Think about the direction in which the extreme values pull the mean. When they are gone, the mean moves in the other direction.",
+  );
+};
 
 // ---------- 365 and 366: effect of an outlier on center and spread ----------
 
@@ -2139,34 +1738,6 @@ const outlierCenter = rotate(
         [`Median without the outlier (${unit})`, median(without)],
       ],
       "Put the values in order for the median. Without the outlier, there is one value less. Use the new number of values.",
-    );
-  },
-  (i) => {
-    const [name, unit] = at(CONTEXTS, i + 8);
-    const { n, m, x, rest } = until(
-      36030 + i,
-      (s) => {
-        const count = s.int(5, 12);
-        const average = s.int(300, 700) / 10;
-        const end = i % 2 ? s.int(5, 15) : s.int(105, 130);
-        return { n: count, m: average, x: end, rest: (count * average - end) / (count - 1) };
-      },
-      (v) =>
-        Math.abs(v.rest * 10 - Math.round(v.rest * 10)) < 1e-9 &&
-        Number.isInteger(round(v.n * v.m, 6)) &&
-        Math.abs(v.x - v.rest) > 30,
-    );
-    return q(
-      `The mean of ${n} ${name} is ${show(m)} ${unit}. One of the ${n} values is an outlier: ${x} ${unit}. The other separate values are not known. Describe the effect of the outlier on the mean.`,
-      [
-        [`Sum of all ${n} values (${unit})`, round(n * m, 1)],
-        [`Mean without the outlier (${unit})`, round(rest, 1)],
-        [
-          `How much does the outlier change the mean (${unit})? Subtract: mean with the outlier minus mean without the outlier`,
-          round(m - rest, 1),
-        ],
-      ],
-      "Multiply the mean by the number of values to get the sum. Then subtract the outlier and divide by the new number of values.",
     );
   },
   (i) => {
@@ -2225,38 +1796,22 @@ const outlierSpread = rotate(
       36100 + i,
       7 + (i % 4),
       i % 2 === 0,
-      (xs, x) => iqr(xs) !== iqr(remove(xs, x)),
+      (xs, x) =>
+        iqr(xs) !== iqr(remove(xs, x)) &&
+        [xs, remove(xs, x)].every((values) => safeSd(values) && shortMean(values)),
     );
     const without = remove(data, end);
     return q(
-      `The ${name} (${unit}) are ${list(data)}. The value ${end} is an outlier. Find its effect on the range and on the interquartile range. ${HALVES}`,
+      `The ${name} (${unit}) are ${list(data)}. The value ${end} is an outlier. Find its effect on the three measures of spread. ${HALVES} For each standard deviation, divide by the number of values in the list.`,
       [
         [`Range with the outlier (${unit})`, range(data)],
         [`Range without the outlier (${unit})`, range(without)],
         [`Interquartile range with the outlier (${unit})`, iqr(data)],
         [`Interquartile range without the outlier (${unit})`, iqr(without)],
-      ],
-      "Make two ordered lists, one with the outlier and one without it. Find the quartiles of each list.",
-    );
-  },
-  (i) => {
-    const [name, unit] = at(CONTEXTS, i + 11);
-    const { data, end } = withOutlier(
-      36130 + i,
-      5 + (i % 4),
-      i % 2 === 1,
-      (xs, x) => safeSd(xs) && safeSd(remove(xs, x)) && shortMean(xs) && shortMean(remove(xs, x)),
-    );
-    const without = remove(data, end);
-    return q(
-      `The ${name} (${unit}) are ${list(data)}. The value ${end} is an outlier. Find its effect on the standard deviation and on the range. In each step, the values are the entire population. Divide by the number of values.`,
-      [
         [`Standard deviation with the outlier, ${HUNDREDTH}`, sd(data)],
         [`Standard deviation without the outlier, ${HUNDREDTH}`, sd(without)],
-        [`Range with the outlier (${unit})`, range(data)],
-        [`Range without the outlier (${unit})`, range(without)],
       ],
-      `${SD_HINT} Calculate a new mean when the outlier is gone.`,
+      "Make two ordered lists, one with the outlier and one without it. Find each measure for the two lists. Calculate a new mean when the outlier is gone.",
     );
   },
   (i) => {
@@ -2308,7 +1863,7 @@ export const b35: SkillQuestions[] = [
   { id: id("predict-the-median-after-adding-a-constant-to-all-values"), make: shiftMedian },
   {
     id: id("recognize-biased-survey-questions-and-identify-whose-interes"),
-    make: biasAndInterests,
+    make: unrepeated(biasAndInterests),
   },
   { id: id("select-a-measure-of-center-and-justify-the-selection"), make: selectCenter },
   { id: id("calculate-the-range-interquartile-range-and-standard-deviati"), make: allSpread },

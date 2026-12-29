@@ -71,6 +71,7 @@ function fixture(startUnit?: number) {
           gt: () => q,
           gte: () => q,
           lt: () => q,
+          lte: () => q,
         };
         build?.(q);
         return chain(

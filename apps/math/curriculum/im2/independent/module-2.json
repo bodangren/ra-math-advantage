@@ -19,7 +19,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.2.1.find-the-sum-of-interior-angles-and-the-measure-of-each-inte",
+        "skill": "math.us-hs.skill.solve-an-equation-with-the-interior-angles-of-a-polygon",
         "question": "The interior angles of a convex pentagon measure 2x°, (2x + 10)°, 3x°, (3x − 10)° and 110°. Find x.",
         "answer": 43,
         "wrong": [
@@ -91,7 +91,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.2.2.find-the-area-and-perimeter-of-parallelograms-and-solve-for",
+        "skill": "",
         "question": "A parallelogram has adjacent sides of 14 cm and 9 cm. The perpendicular height to the 14 cm side is 6 cm. Find the area in square centimeters.",
         "answer": 84,
         "wrong": [
@@ -145,7 +145,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.2.3.use-coordinate-geometry-to-verify-parallelograms-and-write-c",
+        "skill": "math.us-hs.skill.find-the-fourth-vertex-of-a-parallelogram-from-coordinates",
         "question": "ABCD is a parallelogram. Its vertices, in order, include A(1, 2), B(6, 3) and C(8, 7). Find vertex D. Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(3,6)",
@@ -196,7 +196,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.2.4.apply-properties-of-rectangles-to-find-angle-measures-diagon",
+        "skill": "math.us-hs.skill.find-angles-that-a-diagonal-makes-in-a-rectangle",
         "question": "ABCD is a rectangle with diagonal AC. Angle BAC measures (3x + 5)° and angle DAC measures (2x + 10)°. Find the measure of angle BAC in degrees.",
         "answer": 50,
         "answerFormat": "degrees",
@@ -213,7 +213,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.2.4.use-coordinate-geometry-to-determine-whether-a-quadrilateral",
+        "skill": "math.us-hs.skill.find-the-fourth-vertex-of-a-parallelogram-from-coordinates",
         "question": "A map shows a rectangular field PQRS. Three corners, in order, are P(1, 1), Q(5, 3) and R(4, 5). Find corner S. Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(0,3)",
@@ -233,7 +233,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.2.4.use-coordinate-geometry-to-determine-whether-a-quadrilateral",
+        "skill": "math.us-hs.skill.use-slopes-to-decide-if-a-quadrilateral-is-a-rectangle",
         "question": "ABCD is a parallelogram with vertices A(−1, 0), B(5, 2), C(6, 6) and D(0, 4). Is ABCD a rectangle? Choose the correct decision with a correct reason.",
         "options": [
           "Yes. Opposite sides are parallel.",
@@ -274,7 +274,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.2.5.classify-quadrilaterals-and-prove-that-a-quadrilateral-is-a",
+        "skill": "math.us-hs.skill.name-a-parallelogram-from-facts-about-its-sides-angles-and-diagonals",
         "question": "A parallelogram has congruent diagonals. Two of its adjacent sides are also congruent. What is the most exact name for this shape?",
         "options": [
           "Rhombus",
@@ -304,7 +304,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im2.skill.2.6.apply-properties-of-trapezoids-and-isosceles-trapezoids-find",
+        "skill": "",
         "question": "WXYZ is an isosceles trapezoid. Bases WX and ZY are parallel. Angle W measures 124°. Find the measure of angle Y in degrees.",
         "answer": 56,
         "answerFormat": "degrees",
@@ -320,7 +320,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im2.skill.2.6.apply-properties-of-trapezoids-and-isosceles-trapezoids-find",
+        "skill": "",
         "question": "A table top has the shape of a trapezoid. One base is 11 dm long. The midsegment is 17 dm long. Find the length of the other base in decimeters.",
         "answer": 23,
         "wrong": [
@@ -333,7 +333,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im2.skill.2.6.apply-kite-properties-and-solve-perimeterarea-problems",
+        "skill": "",
         "question": "ABCD is a kite with AB = AD and CB = CD. Angle A measures 50° and angle C measures 86°. Find the measure of angle B in degrees.",
         "answer": 112,
         "answerFormat": "degrees",
@@ -349,7 +349,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im2.skill.2.6.apply-kite-properties-and-solve-perimeterarea-problems",
+        "skill": "",
         "question": "ABCD is a kite with AB = AD and CB = CD. Its diagonals meet at E. BD = 24 cm, AE = 5 cm and CE = 9 cm. Find the perimeter of the kite in centimeters.",
         "answer": 56,
         "wrong": [

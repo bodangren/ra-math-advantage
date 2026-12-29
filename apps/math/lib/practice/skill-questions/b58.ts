@@ -72,24 +72,6 @@ const FRACTION = "You can enter a fraction such as −3/4.";
 
 // ---------- 997: intersection points in context ----------
 
-const TARGET = [
-  "No price gives exactly this revenue",
-  "Exactly one price gives this revenue",
-  "Two different prices give this revenue",
-];
-/** [a, price at the maximum] for R = −ax² + 2a·h·x. */
-const revenues: [number, number][] = [
-  [0.1, 20],
-  [1, 6],
-  [0.2, 15],
-  [0.5, 10],
-  [0.4, 10],
-  [0.25, 12],
-  [1, 8],
-  [0.5, 12],
-  [0.2, 20],
-  [2, 5],
-];
 /** [first time, second time, slope of the drone, start height of the drone] */
 const flights: [number, number, number, number][] = [
   [1, 4, 2, 22],
@@ -104,19 +86,6 @@ const flights: [number, number, number, number][] = [
   [1, 5, -2, 40],
 ];
 const HIGHER = ["The ball", "The drone", "Neither. They are at the same height"];
-/** [a, h, k, first line, second line] for y = a(x − h)² + k. */
-const levels: [number, number, number, number, number][] = [
-  [1, 2, 3, 7, 1],
-  [-1, 3, 4, 6, 0],
-  [2, 1, -5, -8, 3],
-  [-2, 2, 6, 4, 9],
-  [1, -3, -4, 0, -4],
-  [-1, -2, 7, 7, 8],
-  [3, 1, 2, 1, 14],
-  [-3, -1, 5, 2, 6],
-  [1, 4, -6, -6, -9],
-  [2, -2, 1, 9, 0],
-];
 /** [a, smaller number, larger number, cost for each item] */
 const breakEven: [number, number, number, number][] = [
   [1, 10, 40, 12],
@@ -142,39 +111,20 @@ const windows: [number, number, number, number, number][] = [
   [3, 8, 6, 1, 125],
   [1, 5, 6, 4, 30],
   [-2, 6, 8, 2, 90],
-];
-/** [h, lowest value of the left side, highest value of the right side, a, b] */
-const facing: [number, number, number, number, number][] = [
-  [2, 1, 5, 1, 1],
-  [3, 4, 4, 1, 1],
-  [-1, 6, 2, 1, 2],
-  [1, -3, 1, 2, 1],
-  [-2, 5, 3, 1, 1],
-  [4, -2, -2, 1, 1],
-  [-3, 2, 8, 1, 1],
-  [2, 7, 4, 2, 1],
-  [-1, 3, 3, 2, 3],
-  [3, -6, -1, 1, 1],
+  [-3, 2, 5, 3, 110],
+  [2, 6, 5, -2, 66],
+  [1, 3, 5, 5, 22],
+  [-1, 4, 6, 1, 72],
+  [3, 7, 6, -4, 114],
+  [3, 4, 7, 4, 70],
+  [-4, 5, 7, 2, 107],
+  [4, 6, 9, -1, 132],
+  [2, 3, 6, 6, 43],
+  [-2, 5, 8, -3, 188],
 ];
 const quadratic = (a: number, h: number, k: number): Poly => [a, -2 * a * h, a * h * h + k];
 
 const intersectionMeaning = rotate(
-  (i) => {
-    const [a, h] = at(revenues, i);
-    const top = tidy(a * h * h);
-    const kind = i % 3;
-    const target = kind === 0 ? top + 2 + (i % 4) : kind === 1 ? top : top - 4 - (i % 5);
-    return q(
-      `A company sells one product. R(x) = ${poly([-a, 2 * a * h, 0])} gives the revenue in thousands of dollars for a price of x dollars. The company wants a revenue of exactly $${big(target * 1000)}. You graph y = R(x) and the horizontal line for the target. Compare the two graphs. Then state what they show about the target.`,
-      [
-        ["Price that gives the greatest revenue, in dollars", h],
-        ["Greatest revenue, in thousands of dollars", top],
-        ["Number of intersection points of the two graphs", kind],
-        pick("Meaning for the company", TARGET, TARGET[kind]),
-      ],
-      "Write the target in thousands of dollars. Find the vertex of the revenue graph. Compare its height with the line.",
-    );
-  },
   (i) => {
     const [t1, t2, m, c] = at(flights, i);
     const drone = (t: number) => m * t + c;
@@ -202,20 +152,6 @@ const intersectionMeaning = rotate(
         pick(`Which object is higher at t = ${other} s?`, HIGHER, answer),
       ],
       "At an intersection, the two heights are equal at the same time. Compare the two height lists. Then sketch the two graphs.",
-    );
-  },
-  (i) => {
-    const [a, h, k, first, second] = at(levels, i);
-    const f = quadratic(a, h, k);
-    const count = (c: number) => (c === k ? 1 : (c - k) * a > 0 ? 2 : 0);
-    return q(
-      `You graph y = ${poly(f)} and a horizontal line y = c. The intersection points show the real solutions of ${poly(f)} = c. Give the number of real solutions for each value of c. Then find the value of c that gives exactly one real solution.`,
-      [
-        [`Number of real solutions for c = ${num(first)}`, count(first)],
-        [`Number of real solutions for c = ${num(second)}`, count(second)],
-        ["Value of c with exactly one real solution", k],
-      ],
-      "Find the vertex and the direction of opening. Then decide where each line is relative to the vertex.",
     );
   },
   (i) => {
@@ -252,19 +188,6 @@ const intersectionMeaning = rotate(
         ["Height of the rocket and the balloon at this time, in meters", value(line, time)],
       ],
       "Compare each value of t with the first and last valid times. Then substitute a valid time in one of the rules.",
-    );
-  },
-  (i) => {
-    const [h, low, high, a, b] = at(facing, i);
-    const [left, right] = [quadratic(a, h, low), quadratic(-b, h, high)];
-    return q(
-      `You graph both sides of ${poly(left)} = ${poly(right)} as two parabolas. They have the same axis of symmetry, x = ${num(h)}. Use the vertices to find how many real solutions the equation has.`,
-      [
-        [`Lowest value of y = ${poly(left)}`, low],
-        [`Highest value of y = ${poly(right)}`, high],
-        ["Number of real solutions of the equation", high > low ? 2 : high === low ? 1 : 0],
-      ],
-      "One parabola opens up and the other opens down. Substitute the axis value in each side. Then compare the two heights.",
     );
   },
 );
@@ -834,37 +757,7 @@ const vertexModel = rotate(
 
 // ---------- 1001: model with a quadratic equation and factor ----------
 
-/** [initial speed in miles per hour, acceleration, time] */
-const cars: [number, number, number][] = [
-  [30, 2, 5],
-  [15, 2, 8],
-  [45, 2, 4],
-  [15, 4, 6],
-  [60, 2, 7],
-  [30, 4, 3],
-  [15, 2, 12],
-  [45, 4, 8],
-  [30, 2, 9],
-  [60, 4, 5],
-  [15, 4, 10],
-  [45, 2, 10],
-];
 const PLACES = ["garden", "room", "stage", "field", "patio", "mural"];
-/** [positive root, size of the negative root or the second positive root, target height] */
-const throws: [number, number, number][] = [
-  [5, 1, 0],
-  [3, 1, 40],
-  [4, 2, 0],
-  [5, 2, 30],
-  [6, 1, 0],
-  [4, 1, 20],
-  [7, 2, 0],
-  [6, 2, 15],
-  [5, 3, 0],
-  [7, 1, 50],
-  [8, 3, 0],
-  [6, 3, 25],
-];
 /** [picture width, picture length, frame width] */
 const frames: [number, number, number][] = [
   [8, 10, 2],
@@ -879,26 +772,18 @@ const frames: [number, number, number][] = [
   [14, 18, 1],
   [20, 30, 6],
   [13, 15, 3],
+  [4, 6, 2],
+  [15, 21, 2],
+  [18, 24, 4],
+  [9, 11, 5],
+  [24, 36, 3],
+  [10, 12, 1],
+  [22, 28, 5],
+  [17, 19, 6],
 ];
 const zeroForm = (x: string) => `Write the equation as ${x}² + B${x} + C = 0.`;
 
 const factorModel = rotate(
-  (i) => {
-    const [mph, a, t] = at(cars, i);
-    const v = (mph * 22) / 15;
-    const [b, c] = [v / (a / 2), -(v * t + (a / 2) * t * t) / (a / 2)];
-    return q(
-      `A car travels at ${mph} miles per hour. Then it accelerates at ${a} feet per second squared. It travels ${big(v * t + (a / 2) * t * t)} feet while it accelerates. Use d = vt + ½at², where d is in feet and t is in seconds. Find the time. 1 mile is 5,280 feet. ${zeroForm("t")} Then factor.`,
-      [
-        ["Initial speed, in feet per second", v],
-        ["B", b],
-        ["C", c],
-        ["Solution that is not possible", -(b + t)],
-        ["Time, in seconds", t],
-      ],
-      "Convert the speed to feet per second first. Substitute in the formula. Move all terms to one side and make the coefficient of t² equal to 1.",
-    );
-  },
   (i) => {
     const w = at([7, 9, 6, 12, 8, 11, 5, 13, 10, 14, 4, 15], i);
     const k = at([3, 5, 8, 4, 7, 2, 9], i);
@@ -917,30 +802,8 @@ const factorModel = rotate(
     );
   },
   (i) => {
-    const [p, r, target] = at(throws, i);
-    const down = i % 2 === 1;
-    const other = down ? r : -r;
-    const [b, c] = [-(p + other), p * other];
-    const start = down ? target - 16 * c : -16 * c;
-    // The ball starts at a height of 0 or more.
-    const lift = Math.max(0, -start) + (down ? 6 : 0);
-    const h: Poly = [-16, -16 * b, start + lift];
-    return q(
-      down
-        ? `The height of a ball is h(t) = ${poly(h, "t")} feet, t seconds after the throw. The ball passes a window that is ${big(target + lift)} feet above the ground on the way up and again on the way down. Find the time on the way down. ${zeroForm("t")} Then factor.`
-        : `A stone leaves a cliff top. Its height above the sea is h(t) = ${poly(h, "t")} feet, t seconds after the throw. Find the time when it reaches the sea. ${zeroForm("t")} Then factor.`,
-      [
-        ["B", b],
-        ["C", c],
-        ["Solution that does not answer the question", other],
-        ["Time that answers the question, in seconds", p],
-      ],
-      "Set the height function equal to the height in the question. Move all terms to one side. Divide each term by −16.",
-    );
-  },
-  (i) => {
     const n = at([7, 12, 9, 14, 6, 11, 16, 8, 13, 10, 15, 18], i);
-    const k = at([1, 2, 3, 2, 5], i);
+    const k = at([1, 2, 3, 4, 5], i);
     const negative = i % 2 === 1;
     // The smaller number is x, and the larger one is x + k.
     const x = negative ? -n - k : n;
@@ -1000,6 +863,9 @@ const drops: [number, number][] = [
   [7.3, 27],
   [16.8, 33],
   [10.1, 50],
+  [13.5, 18],
+  [9.1, 70],
+  [18.2, 24],
 ];
 /** [start speed in ft/s, start height, target height] */
 const targets: [number, number, number][] = [
@@ -1015,21 +881,9 @@ const targets: [number, number, number][] = [
   [70, 5, 66],
   [24, 90, 50],
   [100, 6, 140],
-];
-/** [length minus width, area] */
-const plots: [number, number][] = [
-  [5, 90],
-  [3, 50],
-  [8, 120],
-  [4, 75],
-  [7, 200],
-  [2, 60],
-  [10, 150],
-  [6, 100],
-  [9, 85],
-  [1, 45],
-  [12, 260],
-  [11, 140],
+  [60, 8, 40],
+  [45, 80, 25],
+  [84, 5, 100],
 ];
 /** [a, b, c, target profit, limit of the machine]. The input is in hundreds of items. */
 const outputs: [number, number, number, number, number, boolean][] = [
@@ -1045,6 +899,9 @@ const outputs: [number, number, number, number, number, boolean][] = [
   [-5, 70, 45, 120, 9, false],
   [-2, 33, 15, 80, 10, true],
   [-4, 55, 35, 95, 8, false],
+  [-2, 36, 30, 70, 9, true],
+  [-3, 45, 25, 90, 7, false],
+  [-1, 26, 35, 75, 12, true],
 ];
 /** [coefficient of v², coefficient of v, distance in feet] */
 const stops: [number, number, number][] = [
@@ -1060,6 +917,9 @@ const stops: [number, number, number][] = [
   [0.07, 1.3, 210],
   [0.05, 1.8, 65],
   [0.06, 2, 275],
+  [0.05, 1.3, 110],
+  [0.07, 1.9, 190],
+  [0.06, 1.7, 130],
 ];
 
 const formulaModel = rotate(
@@ -1088,20 +948,6 @@ const formulaModel = rotate(
         ["Number of solutions that are possible times", first >= 0 ? 2 : 1],
       ],
       "Subtract the target height from both sides. Then use the formula with a = −16. The model starts at t = 0.",
-    );
-  },
-  (i) => {
-    const [k, area] = at(plots, i);
-    const [first, second] = roots(1, k, -area);
-    return q(
-      `A rectangular ${at(PLACES, i)} is ${k} m longer than it is wide. Its area is ${area} m². Let x be the width in meters. Write a quadratic equation with 0 on one side and 1 as the coefficient of x². Use the Quadratic Formula to solve it.`,
-      [
-        ["Value of b² − 4ac", k * k + 4 * area],
-        ["Solution that is not possible, to the nearest hundredth", round(first)],
-        ["Width, to the nearest hundredth of a meter", round(second)],
-        ["Length, to the nearest hundredth of a meter", round(second + k)],
-      ],
-      "Write the length with x. Multiply the two sides. Move the area to the other side before you find a, b and c.",
     );
   },
   (i) => {
@@ -1175,6 +1021,11 @@ const example = (kind: number, i: number) => {
   ];
   return at(forms[kind], i);
 };
+/** Each list has a square root of a negative number. The first number changes if the list has none. */
+const withRoot = (texts: string[], kinds: number[], i: number) =>
+  texts.some((text) => text.includes("√(−"))
+    ? texts
+    : [example(kinds[0], 35 * Math.floor(i / 5) + 7 * (i % 5)), ...texts.slice(1)];
 const kindOrders = [
   [0, 1, 2],
   [2, 0, 0],
@@ -1188,21 +1039,6 @@ const kindOrders = [
   [0, 0, 1],
   [1, 2, 2],
   [2, 1, 0],
-];
-/** [value of k that removes the real part, m, value of k that removes the imaginary part] */
-const parameters: [number, number, number][] = [
-  [3, 2, -4],
-  [-5, 3, 2],
-  [6, -1, 4],
-  [-2, 4, 3],
-  [7, 5, -1],
-  [-4, -2, 6],
-  [1, 3, -5],
-  [8, 2, 3],
-  [-6, -3, -2],
-  [4, 6, 1],
-  [-1, -4, 5],
-  [9, 2, -7],
 ];
 const shares: [number, number, number][] = [
   [3, 2, 1],
@@ -1236,7 +1072,11 @@ const numberTypes = rotate(
   (i) => {
     const order = at(kindOrders, i);
     const names = ["A", "B", "C"];
-    const shown = order.map((kind, j) => example(kind, 3 * i + 2 * j + Math.floor(i / 7)));
+    const shown = withRoot(
+      order.map((kind, j) => example(kind, 3 * i + 2 * j + Math.floor(i / 7))),
+      order,
+      i,
+    );
     return q(
       `Simplify each number. Then classify it. ${shown.map((text, j) => `${names[j]}: ${text}`).join(". ")}.`,
       names.map((name, j) => pick(`Type of number ${name}`, KINDS, KINDS[order[j]])),
@@ -1244,25 +1084,14 @@ const numberTypes = rotate(
     );
   },
   (i) => {
-    const [r, m, s] = at(parameters, i);
-    return q(
-      `Let z = (${sum([1, "k"], [-r, ""])}) + (${sum([m, "k"], [-m * s, ""])})i, where k is a real number. Find the values of k that make z a real number and a pure imaginary number.`,
-      [
-        ["Value of k that makes z a real number", s],
-        ["Value of this real number z", s - r],
-        ["Value of k that makes z a pure imaginary number", r],
-        ["Coefficient of i in this pure imaginary number", tidy(m * (r - s))],
-      ],
-      "A real number has no term with i. A pure imaginary number has a real part of 0. Write one equation for each condition.",
-    );
-  },
-  (i) => {
     const share = at(shares, i);
     const kinds = share.flatMap((n, kind) => Array.from({ length: n }, () => kind));
-    const list = kinds.map((_, j) => {
-      const place = (j * 5 + i) % 6;
-      return example(kinds[place], i + 2 * place);
-    });
+    const order = kinds.map((_, j) => (j * 5 + i) % 6);
+    const list = withRoot(
+      order.map((place) => example(kinds[place], i + 2 * place)),
+      order.map((place) => kinds[place]),
+      i,
+    );
     return q(
       `Simplify and classify these six numbers: ${list.join("; ")}. Count the numbers of each type.`,
       [
@@ -1271,25 +1100,6 @@ const numberTypes = rotate(
         ["Number of nonreal numbers with a nonzero real part", share[2]],
       ],
       "Simplify one number at a time to the form a + bi. A number with b = 0 is real. Check a only when b is not 0.",
-    );
-  },
-  (i) => {
-    const [u, v, w] = [at([2, 3, 5, 4], i), at([3, 2, 4], i), at([1, 2, 3, 5, 2], i)];
-    const d = at([4, -7, 5, -3, 8], i);
-    const [text, a, b] = (
-      [
-        [`(${u}i)(${v}i) ${signed(d, "i")}`, -u * v, d],
-        [`(${u}i)(${v}i)(${w === 1 ? "" : w}i)`, 0, -u * v * w],
-        [`(${u}i)²(${v}i)² ${signed(d)}`, u * u * v * v + d, 0],
-        [`${num(d)} + (${u}i)(${v}i)(${w === 1 ? "" : w}i)`, d, -u * v * w],
-        [`(${u}i)(${v}i) + ${u * v} ${signed(d, "i")}`, 0, d],
-        [`(${u}i)³ + ${u * u * u}i ${signed(d)}`, d, 0],
-      ] as [string, number, number][]
-    )[i % 6];
-    return q(
-      `Simplify ${text}. Write the result as a + bi, where a and b are real numbers. Then classify the number.`,
-      [["a", a], ["b", b], pick(KIND, KINDS, classify(a, b))],
-      "Multiply the coefficients. Use i² = −1 for each pair of factors i. Then combine like terms.",
     );
   },
 );
@@ -1764,155 +1574,7 @@ const polynomialFit = rotate(oneFit(3), oneFit(2), oneFit(4), (i) => {
 
 // ---------- 1006: products with trinomials and volume ----------
 
-/** [coefficient, power] of the monomial, then [coefficient, power] of each term. */
-const monomials: [number, number, [number, number][]][] = [
-  [
-    -3,
-    2,
-    [
-      [2, 3],
-      [-5, 1],
-      [4, 0],
-    ],
-  ],
-  [
-    4,
-    1,
-    [
-      [3, 4],
-      [2, 2],
-      [-7, 0],
-    ],
-  ],
-  [
-    5,
-    3,
-    [
-      [-2, 2],
-      [3, 1],
-      [-1, 0],
-    ],
-  ],
-  [
-    -2,
-    1,
-    [
-      [6, 3],
-      [-1, 2],
-      [5, 0],
-    ],
-  ],
-  [
-    7,
-    2,
-    [
-      [1, 4],
-      [-3, 1],
-      [2, 0],
-    ],
-  ],
-  [
-    -6,
-    3,
-    [
-      [2, 1],
-      [4, 0],
-      [-3, 2],
-    ],
-  ],
-  [
-    3,
-    4,
-    [
-      [5, 1],
-      [-2, 0],
-      [8, 3],
-    ],
-  ],
-  [
-    -1,
-    2,
-    [
-      [7, 3],
-      [-4, 2],
-      [-9, 0],
-    ],
-  ],
-  [
-    8,
-    1,
-    [
-      [-1, 5],
-      [2, 3],
-      [-3, 0],
-    ],
-  ],
-  [
-    -5,
-    2,
-    [
-      [3, 2],
-      [6, 1],
-      [-2, 0],
-    ],
-  ],
-];
 const SUPERSCRIPT = ["", "", "²", "³", "⁴", "⁵", "⁶", "⁷"];
-const trinomials: [Poly, Poly][] = [
-  [
-    [2, -1, 3],
-    [1, 2, -1],
-  ],
-  [
-    [1, -3, 0, 1],
-    [2, -1, 2],
-  ],
-  [
-    [3, 2, -4],
-    [1, -5, 2],
-  ],
-  [
-    [1, 2, 0, -3],
-    [1, -1, 4],
-  ],
-  [
-    [1, -4, 5],
-    [2, 3, -1],
-  ],
-  [
-    [2, 0, -1, 3],
-    [1, 4, -2],
-  ],
-  [
-    [4, 1, -2],
-    [3, -2, 5],
-  ],
-  [
-    [1, 0, 3, -2],
-    [3, -1, 1],
-  ],
-  [
-    [-1, 3, 2],
-    [2, -5, 4],
-  ],
-  [
-    [2, -3, 0, 5],
-    [1, 2, -3],
-  ],
-];
-/** [p, s, r, t] for (x + py + s)(x² + rxy + ty²). */
-const twoLetters: [number, number, number, number][] = [
-  [2, -1, 1, 3],
-  [-3, 2, 2, -1],
-  [4, -5, -2, 1],
-  [-1, 3, 5, 2],
-  [3, 4, -1, -2],
-  [-2, -3, 3, 4],
-  [5, 1, 2, -3],
-  [-4, -2, -3, 2],
-  [2, 6, 4, -5],
-  [-5, 3, 1, 6],
-];
 const solids: [text: string, length: Poly, width: Poly, height: Poly, x: number][] = [
   ["A storage box", [1, 2], [2, -1], [1, 0], 3],
   ["An aquarium", [2, 5], [1, -2], [1, 0], 4],
@@ -1962,48 +1624,10 @@ const form = (degree: number, last: number) =>
 
 const trinomialProducts = rotate(
   (i) => {
-    const [c, n, terms] = at(monomials, i);
-    const ordered = [...terms].sort((u, v) => v[1] - u[1]);
-    const name = (p: number) => (p ? `x${SUPERSCRIPT[p]}` : "");
-    return q(
-      `Find ${sum([c, name(n)])}(${sum(...terms.map(([k, p]): [number, string] => [k, name(p)]))}). Write the terms in order of decreasing exponents. The first term is Axᵐ. The second term is Bxⁿ. The last term is C${name(n + ordered[2][1])}.`,
-      [
-        ["A", c * ordered[0][0]],
-        ["Exponent m", n + ordered[0][1]],
-        ["B", c * ordered[1][0]],
-        ["Exponent n", n + ordered[1][1]],
-        ["C", c * ordered[2][0]],
-      ],
-      "Multiply each term in the parentheses by the monomial. Keep the sign of each term. Add the exponents of x.",
-    );
-  },
-  (i) => {
-    const [a, b] = at(trinomials, i);
-    const product = mul(a, b);
-    const degree = product.length - 1;
-    const coefficients = product.map((c, j): Field => [LETTERS[j], c]);
-    return q(
-      `Multiply (${poly(a)})(${poly(b)}). Combine like terms. Write the product as ${form(degree, 0)}. Then give the coefficients with their signs.${degree === 5 ? " You do not enter A." : ""}`,
-      degree === 5 ? coefficients.slice(1) : coefficients,
-      "Multiply each term of the first trinomial by the full second trinomial. Put like terms in columns before you add.",
-    );
-  },
-  (i) => {
-    const [p, s, r, t] = at(twoLetters, i);
-    return q(
-      `Multiply (${sum([1, "x"], [p, "y"], [s, ""])})(${sum([1, "x²"], [r, "xy"], [t, "y²"])}). Combine like terms. Give the coefficients of these terms in the simplified product.`,
-      [
-        ["Coefficient of x²y", r + p],
-        ["Coefficient of xy²", t + p * r],
-        ["Coefficient of y³", p * t],
-        ["Coefficient of xy", s * r],
-        ["Coefficient of y²", s * t],
-      ],
-      "Find the nine term products. Terms are like terms only when both variables have the same exponents.",
-    );
-  },
-  (i) => {
-    const [text, length, width, height, x] = at(solids, i);
+    const [text, long, wide, height, x] = at(solids, i);
+    // The second round through the list has new numbers.
+    const second = i >= solids.length ? 1 : 0;
+    const [length, width] = [plus(long, [4 * second]), plus(wide, [6 * second])];
     const volume = mul(mul(length, width), height);
     return q(
       `${text} is a rectangular prism. Its length is ${poly(length)}, its width is ${poly(width)} and its height is ${poly(height)}, all in feet. Write the volume as V(x) = ${form(3, 1)}. Then use the model for x = ${x}.`,
@@ -2017,7 +1641,8 @@ const trinomialProducts = rotate(
     );
   },
   (i) => {
-    const [length, width, part, word, x] = at(towers, i);
+    const [long, width, part, word, x] = at(towers, i);
+    const length = plus(long, [i >= towers.length ? 9 : 0]);
     const bottom = mul(mul(length, width), [1, 0]);
     const total = bottom.map((c) => c * (1 + 1 / part + 1 / part ** 2));
     return q(
@@ -2035,7 +1660,8 @@ const trinomialProducts = rotate(
     );
   },
   (i) => {
-    const [l, w, x] = at(sheets, i);
+    const [long, wide, x] = at(sheets, i);
+    const [l, w] = i >= sheets.length ? [long + 7, wide + 4] : [long, wide];
     const volume = mul(mul([-2, l], [-2, w]), [1, 0]);
     return q(
       `You cut a square with side x from each corner of a sheet of card. The sheet is ${l} cm long and ${w} cm wide. Then you fold up the sides to make an open box with height x. Write the volume as V(x) = ${form(3, 1)}. Then find the volume for x = ${x}.`,
@@ -2080,32 +1706,6 @@ const orders: [string, number, number, string, number, number, number][] = [
   ["seed packs", 2.8, 12, "flower pots", 7, 38, 25],
   ["ski rentals", 28, 90, "lift tickets", 41.5, 65, 16],
 ];
-/** [price, price step, number sold, number step, input] */
-const sales: [number, number, number, number, number][] = [
-  [12, 1, 200, 10, 3],
-  [20, 2, 150, 25, 2],
-  [15, 1, 80, 8, 4],
-  [30, 3, 60, 12, 5],
-  [9, 0.5, 400, 40, 6],
-  [25, 1, 120, 6, 10],
-  [18, 2, 90, 15, 4],
-  [40, 5, 50, 10, 3],
-  [14, 1, 160, 20, 5],
-  [10, 0.5, 300, 30, 4],
-];
-/** [fixed cost, cost for each new member, members now, input] */
-const clubs: [number, number, number, number][] = [
-  [600, 20, 20, 10],
-  [200, 26, 20, 10],
-  [960, 24, 30, 10],
-  [90, 21, 9, 15],
-  [300, 15, 20, 10],
-  [320, 6, 8, 12],
-  [640, 30, 40, 24],
-  [432, 18, 24, 12],
-  [390, 13, 15, 5],
-  [525, 27, 35, 25],
-];
 /** [a, price, fixed cost, cost for each item, input] */
 const shops: [number, number, number, number, number][] = [
   [0.5, 60, 400, 20, 30],
@@ -2135,7 +1735,10 @@ const groups: [string, string, number, number, number, number, number][] = [
 
 const combineContexts = rotate(
   (i) => {
-    const [start, income, bills, n] = at(accounts, i);
+    const row = at(accounts, i);
+    // The second round through the list has new numbers.
+    const more2 = i >= accounts.length ? 1 : 0;
+    const [start, income, bills, n] = row.map((v, k) => v + [150, 35, 20, 1][k] * more2);
     const swap = i % 2 === 1;
     const balance = `${swap ? "g" : "f"}(x) = ${start} + ${income}x`;
     const paid = `${swap ? "f" : "g"}(x) = ${bills}x`;
@@ -2151,7 +1754,11 @@ const combineContexts = rotate(
     );
   },
   (i) => {
-    const [one, a, b, two, c, d, n] = at(orders, i);
+    const row = at(orders, i);
+    // The second round through the list has new numbers.
+    const more2 = i >= orders.length ? 1 : 0;
+    const [one, a0, b0, two, c0, d0, n0] = row;
+    const [a, b, c, d, n] = [a0, b0, c0, d0, n0].map((v, k) => v + [2.5, 5, 1.5, 10, 3][k] * more2);
     return q(
       `A group buys ${one} and ${two} for x people. The cost of the ${one} is f(x) = ${poly([a, b])} dollars. The cost of the ${two} is g(x) = ${poly([c, d])} dollars. The function T(x) = Ax + B gives the total cost. Combine f and g to find T(x).`,
       [
@@ -2164,41 +1771,10 @@ const combineContexts = rotate(
     );
   },
   (i) => {
-    const [p, down, n, up, x] = at(sales, i);
-    const product = mul([-down, p], [up, n]);
-    return q(
-      `A shop changes a price in x equal steps. The price of one item is f(x) = ${sum([p, ""], [-down, "x"])} dollars. The number of items sold is g(x) = ${sum([n, ""], [up, "x"])}. The function R(x) = Ax² + Bx + C gives the revenue in dollars. Combine f and g to find R(x).`,
-      [
-        combination(3),
-        ["A", product[0]],
-        ["B", product[1]],
-        ["C", product[2]],
-        [`Revenue at x = ${x}, in dollars`, value(product, x)],
-      ],
-      "Revenue comes from the price of one item and the number of items. Combine the two rules in the same way.",
-    );
-  },
-  (i) => {
-    const [fixed, each, members, x] = at(clubs, i);
-    const average = (fixed + each * x) / (members + x);
-    const start = fixed / members;
-    return q(
-      `A club has ${members} members. When x new members join, its total monthly cost is f(x) = ${each}x + ${fixed} dollars. The number of members is g(x) = x + ${members}. Combine f and g to find the average cost for one member. ${FRACTION}`,
-      [
-        combination(4),
-        ["Average cost for one member at x = 0, in dollars", start],
-        [`Average cost for one member at x = ${x}, in dollars`, average],
-        pick(
-          `Change in the average cost from x = 0 to x = ${x}`,
-          ["It increases", "It decreases", "It stays the same"],
-          average > start ? "It increases" : average < start ? "It decreases" : "It stays the same",
-        ),
-      ],
-      "An average shares a total equally. Decide which function gives the total and which one gives the number of members.",
-    );
-  },
-  (i) => {
-    const [a, price, fixed, each, n] = at(shops, i);
+    const row = at(shops, i);
+    // The second round through the list has new numbers.
+    const more2 = i >= shops.length ? 1 : 0;
+    const [a, price, fixed, each, n] = row.map((v, k) => v + [0, 6, 50, 3, 5][k] * more2);
     const swap = i % 3 === 1;
     const income: Poly = [-a, price, 0];
     const cost: Poly = [each, fixed];
@@ -2221,7 +1797,11 @@ const combineContexts = rotate(
     );
   },
   (i) => {
-    const [one, two, a, m, b, k, x] = at(groups, i);
+    const row = at(groups, i);
+    // The second round through the list has new numbers.
+    const more2 = i >= groups.length ? 1 : 0;
+    const [one, two, ...numbers] = row;
+    const [a, m, b, k, x] = numbers.map((v, j) => v + [110, 7, 240, 4, 2][j] * more2);
     const total = i % 2 === 0;
     const more = !total && b + k * x > a + m * x;
     const [slope, start] = total ? [m + k, a + b] : more ? [k - m, b - a] : [m - k, a - b];
@@ -2387,77 +1967,87 @@ const parabolas: [number, number, number, number, number][] = [
   [-1, 4, 3, -3, -2],
   [2, 3, -8, 2, -5],
 ];
-/** Linear f = mx + b and g with the power 2 or 3, or f with the power 3 and a quadratic g. */
-const mixes: [number, number, 2 | 3, number, number, number][] = [
-  [2, -5, 2, 1, 0, 3],
-  [-3, 4, 2, 1, 1, -2],
-  [-1, 1, 3, 2, 0, 0],
-  [3, 2, 2, -1, -2, 5],
-  [-2, 7, 2, 2, 3, -1],
-  [4, -1, 3, 1, 0, 6],
-  [-1, 6, 2, -2, 1, 4],
-  [5, 3, 2, 1, -4, -6],
-  [2, 9, 3, -1, 0, -4],
-  [-4, 2, 2, 3, 2, 1],
-  [3, -8, 2, -1, 0, 7],
-  [-2, 5, 3, 1, 0, -3],
-  [1, 10, 2, 2, -1, -9],
-  [-5, 1, 2, -3, 0, -2],
-  [6, -7, 3, -2, 0, 5],
+/** [m, b, a, h, k] for f = mx + b and g = a(x − h)² + k. */
+const mixes: [number, number, number, number, number][] = [
+  [2, -5, 1, 0, 3],
+  [-3, 4, 1, 1, -2],
+  [-1, 1, 2, 1, -4],
+  [3, 2, -1, -2, 5],
+  [-2, 7, 2, 3, -1],
+  [4, -1, 1, 3, 6],
+  [-1, 6, -2, 1, 4],
+  [5, 3, 1, -4, -6],
+  [2, 9, -1, 2, -4],
+  [-4, 2, 3, 2, 1],
+  [3, -8, -1, 0, 7],
+  [-2, 5, 1, -4, -3],
+  [1, 10, 2, -1, -9],
+  [-5, 1, -3, 0, -2],
+  [6, -7, -2, 1, 5],
 ];
 const REALS = "All real numbers";
 
+/** The same chain with other numbers. The outputs of the first function still agree with the second one. */
+const moved = ([xs, us, vs, ys]: Chain, first: number, round2: number): Chain => {
+  const move = (list: number[], d: number) => list.map((v) => v + d);
+  const [d, e, g] = [first + 4 * round2, 2 * first + 7 * round2, -first - 5 * round2];
+  return [move(xs, d), move(us, e), move(vs, e), move(ys, g)];
+};
+
 const compositionDomain = rotate(
-  (i) => chainQuestion("f", "g", at(chains, i), i),
   (i) => {
-    const [a, h, k, m, n] = at(parabolas, i);
+    const [a, h, k0, m, n0] = at(parabolas, i);
+    // The second round through the list has new numbers.
+    const second = Math.floor(i / 15);
+    const [k, n] = [k0 - 5 * second, n0 + 2 * m * second];
     const f = quadratic(a, h, k);
-    const first = i % 2 === 0;
-    const name = first ? "f∘g" : "g∘f";
-    // The vertex of f(mx + n), or of m·f(x) + n.
-    const [lead, x, y] = first ? [a * m * m, (h - n) / m, k] : [a * m, h, m * k + n];
+    const name = "g∘f";
+    // The vertex of m·f(x) + n.
+    const [lead, x, y] = [a * m, h, m * k + n];
     const ray = (up: boolean, edge: number) => `y ${up ? "≥" : "≤"} ${num(edge)}`;
     const wrong = [ray(lead < 0, y), ray(lead > 0, x === y ? y + 1 : x), REALS];
     return q(
-      `f(x) = ${poly(f)} and g(x) = ${poly([m, n])}. Find (${name})(x) and simplify it. Then use the vertex of the new parabola to find the range of ${name}. ${FRACTION}`,
+      `f(x) = ${poly(f)} and g(x) = ${poly([m, n])}. Find (${name})(x) and simplify it. Then use the vertex of the new parabola to find the range of ${name}.`,
       [
         [`Coefficient of x² in (${name})(x)`, lead],
         ["x-coordinate of the vertex", x],
         ["y-coordinate of the vertex", y],
         sorted(`Range of ${name}`, ray(lead > 0, y), ...wrong),
       ],
-      `Put the full ${first ? "rule of g" : "rule of f"} in place of x in the other function. Expand and combine like terms. Then find the vertex.`,
+      "Put the full rule of f in place of x in the rule of g. Multiply and combine like terms. Then find the vertex.",
     );
   },
   (i) => {
-    // The same type of data as in the first case, but f is the inner function here.
-    const [xs, us, vs, ys] = at(chains, i + 7);
-    const move = (list: number[], d: number) => list.map((v) => v + d);
-    return chainQuestion("g", "f", [move(xs, 1), move(us, 2), move(vs, 2), move(ys, -1)], i + 1);
-  },
-  (i) => {
-    const [m, b, power, a, h, k] = at(mixes, i);
-    const g = power === 2 ? quadratic(a, h, k) : [a, 0, 0, k];
+    const [m, b0, a, h, k0] = at(mixes, i);
+    // The second round through the list has new numbers.
+    const second = Math.floor(i / 15);
+    const [b, k] = [b0 + 3 * second, k0 - 6 * second];
+    const g = quadratic(a, h, k);
     const f: Poly = [m, b];
     const s = at([2, -1, 3, -2, 1], i);
     const ray = (up: boolean, edge: number) => `y ${up ? "≥" : "≤"} ${num(edge)}`;
     const range = (name: string, up: boolean, edge: number, other: number) => {
       const options = [ray(up, edge), ray(!up, edge), ray(up, other), REALS];
-      const correct = power === 3 ? REALS : options[0];
-      return sorted(`Range of ${name}`, correct, ...options.filter((o) => o !== correct));
+      return sorted(`Range of ${name}`, options[0], ...options.slice(1));
     };
     const edge = m * k + b;
     return q(
-      `f(x) = ${poly(f)} and g(x) = ${poly(g)}. Find (f∘g)(x) and (g∘f)(x). Use the type of each new function to find its range.`,
+      `f(x) = ${poly(f)} and g(x) = ${poly(g)}. Calculate the two values. Then find the range of each composition.`,
       [
         [`(f∘g)(${num(s)})`, value(f, value(g, s))],
         [`(g∘f)(${num(s)})`, value(g, value(f, s))],
         range("f∘g", a * m > 0, edge, edge === k ? k + 2 : k),
         range("g∘f", a > 0, k, edge === k ? k + 2 : edge),
       ],
-      "Apply the inner function first. A linear or cubic result has other outputs than a quadratic result. For a quadratic result, find the vertex.",
+      "Apply the inner function first. Find the vertex and the range of g. The outputs of f are all real numbers, so g∘f has the range of g. For f∘g, put the end of the range of g in f.",
     );
   },
+);
+
+const composedPairs = rotate(
+  (i) => chainQuestion("f", "g", moved(at(chains, i), 0, Math.floor(i / 15)), i),
+  // The same type of data, but f is the inner function here.
+  (i) => chainQuestion("g", "f", moved(at(chains, i + 7), 1, Math.floor(i / 15)), i + 1),
 );
 
 const makers: [string, (seed: number) => Question][] = [
@@ -2473,6 +2063,7 @@ const makers: [string, (seed: number) => Question][] = [
   ["multiply-polynomials-with-trinomial-factors-and-model-a-vo", trinomialProducts],
   ["combine-two-functions-from-a-context-and-interpret-the-res", combineContexts],
   ["find-the-domain-and-range-of-a-composition-of-functions", compositionDomain],
+  ["compose-functions-given-as-ordered-pairs-and-state-the-domain", composedPairs],
 ];
 export const b58: SkillQuestions[] = makers.map(([name, make]) => ({
   id: `math.us-hs.skill.${name}`,

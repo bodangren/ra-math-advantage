@@ -38,6 +38,16 @@ describe("the parts of an AP check", () => {
     expect(getSkill(check(935).nodeId)!.objectives[0][0]).toMatch(/^4\.8\.B/);
   });
 
+  it("count for the type of curve that the attempt shows", () => {
+    const skillOf = (row: number, n: number) => attempt(row, n)[0].skillId === check(row).nodeId;
+    for (let n = 1; n <= 12; n++) {
+      // The checks name a rose curve and an ellipse.
+      const families = transferTask(925, n).parts.find(({ id }) => id === "family")!;
+      expect(skillOf(925, n), String(n)).toBe(String(families.answer).includes("rose"));
+      expect(skillOf(933, n), String(n)).toBe(transferTask(933, n).prompt.includes("ellipse"));
+    }
+  });
+
   it("do not count if they prove no skill", () => {
     const [result, ...rest] = attempt(941, 1, ["steady"]);
     expect(rest).toEqual([]);

@@ -1,4 +1,4 @@
-import { choice, q, round, yes, type Chart, type Field } from "../im3-questions";
+import { choice, q, round, yes, type Field } from "../im3-questions";
 import type { SkillQuestions } from "./types";
 
 type Question = ReturnType<typeof q>;
@@ -680,23 +680,6 @@ const constructInequality = rotate(
   214,
   (r, kind) => {
     const s = SIGNS[kind(4)];
-    const bottom = r.pick([1, 1, 1, 2, 3]);
-    const top = r.pick([-5, -4, -2, -1, 1, 2, 4, 5]);
-    const b = r.int(-6, 6);
-    const on = (n: number): Point => [n * bottom, n * top + b];
-    const n = r.int(-2, 0);
-    const [p1, p2, p3] = [on(n), on(n + 1), on(n + 2 + r.int(0, 1))];
-    const base = on(r.int(-1, 2));
-    // On a solid boundary the extra point is not a solution. On a dashed boundary it is a solution.
-    const off: Point = [base[0], base[1] + (greater(s) !== solid(s) ? 1 : -1) * r.int(1, 3)];
-    return q(
-      `The boundary of a linear inequality goes through ${point(p1)}, ${point(p2)} and ${point(p3)}. These three points are ${solid(s) ? "" : "not "}solutions. The point ${point(off)} is ${solid(s) ? "not " : ""}a solution. Write the inequality in the form y ? mx + b. ${FRACTION}`,
-      [["Slope m", top / bottom], ["y-intercept b", b], symbol("Symbol after y", s)],
-      "Write the equation of the boundary line first. Then test the last point to select the direction of the symbol.",
-    );
-  },
-  (r, kind) => {
-    const s = SIGNS[kind(4)];
     const a = r.except(-5, 6, 0);
     const b = r.except(-5, 6, 0);
     const value = ([x, y]: Point) => a * x + b * y;
@@ -810,7 +793,8 @@ const dollars = (cents: number) => cents / 100;
 /** The name of n items, for example "1 app" or "2.5 sandwiches". */
 const items = (n: number, name: string) =>
   `${num(n)} ${n === 1 ? name.replace(/(ch)es$|s$/, "$1") : name}`;
-const combination = (shop: Shop, [x, y]: Point) => `${items(x, shop.x)} and ${items(y, shop.y)}`;
+const combination = (shop: Pick<Shop, "x" | "y">, [x, y]: Point) =>
+  `${items(x, shop.x)} and ${items(y, shop.y)}`;
 /** Changes of a number of items, in a mixed order. */
 const changes = (r: Numbers) => {
   const turn = r.int(0, 3);
@@ -897,44 +881,29 @@ const integerSolutions = rotate(
     const people = p * x + s * r.int(3, 8) + r.int(0, s - 1);
     const exact = (people - p * x) / s;
     const y = strict ? Math.floor(exact) + 1 : Math.ceil(exact);
-    const alone = strict ? Math.floor(people / p) + 1 : Math.ceil(people / p);
+    const least = (a: number) => {
+      const places = (people - p * a) / s;
+      return strict ? Math.floor(places) + 1 : Math.ceil(places);
+    };
+    const shop = { x: large, y: small };
+    const [d1, d2, d3] = [1, -1, 2].map((d) => (x + d < 1 ? 3 : d));
+    const inside: Point = [x + d1, Math.max(0, least(x + d1)) + r.int(0, 1)];
+    const under1: Point = [x + d2, least(x + d2) - 1];
+    const under2: Point = [x + d3, least(x + d3) - 1];
     return q(
       `A group has ${people} people. They ${text}. There is space for ${p} people in each of the ${large} and for ${s} people in each of the ${small}. The number of places must be ${strict ? "more than" : "at least"} the number of people. Write an inequality for x and y.`,
       [
         [`Least number of ${small} with ${x} ${large}`, y],
         ["Number of empty places for that combination", p * x + s * y - people],
-        [`Least number of ${large} with 0 ${small}`, alone],
+        choice(
+          "Combination that has enough places",
+          combination(shop, inside),
+          ...[under1, under2, [x, y - 1] as Point]
+            .filter(([, n]) => n >= 0)
+            .map((c) => combination(shop, c)),
+        ),
       ],
       "Put the known number in the inequality and solve for the other number. The result must be a whole number.",
-    );
-  },
-  (r, kind) => {
-    const shop = r.pick(purchases);
-    const p = 25 * r.int(9, 22);
-    const s = 25 * r.int(3, 8);
-    const budget = 500 * r.int(8, 14);
-    const count = 1 + kind(4);
-    const list: Point[] = [];
-    while (list.length < 4) {
-      const x = r.int(1, Math.floor(budget / p) - 1);
-      const y = Math.floor((budget - p * x) / s) + r.int(-2, 2);
-      const total = p * x + s * y;
-      const wanted = (list.length * 3 + count) % 4 < count;
-      if (y > 0 && total <= budget === wanted && !list.some((o) => o[0] === x)) list.push([x, y]);
-    }
-    const possible = list.filter(([x, y]) => p * x + s * y <= budget);
-    const best = Math.max(...possible.map(([x, y]) => p * x + s * y));
-    return q(
-      `${shop.text(money(p), money(s))} A gift card has ${money(budget)}. Test these combinations: ${list
-        .slice(0, 3)
-        .map((c) => combination(shop, c))
-        .join("; ")}; ${combination(shop, list[3])}.`,
-      [
-        ["Number of these combinations that the card can pay for", possible.length],
-        ["Greatest cost of a combination that the card can pay for (dollars)", dollars(best)],
-        ["Money that stays on the card after that purchase (dollars)", dollars(budget - best)],
-      ],
-      "Find the total cost of each combination. Then compare each total with the gift card.",
     );
   },
 );
@@ -1064,64 +1033,20 @@ const intercepts =
     const x = r.int(1, Math.max(1, c / p - 1));
     const y = Math.max(1, Math.round((c - p * x) / t) + r.int(-1, 1));
     return q(
-      `${text(p, t)} ${limitText(total, r.pick(PHRASES[s]), s)} ${c}. Write an inequality and graph it for x ≥ 0 and y ≥ 0. Then test the pair ${point([x, y])}.`,
+      `${text(p, t)} ${limitText(total, r.pick(PHRASES[s]), s)} ${c}. Write an inequality. Get y alone and graph the inequality for x ≥ 0 and y ≥ 0. Then test the pair ${point([x, y])}. ${FRACTION}`,
       [
-        ["x-value of the boundary line on the x-axis", c / p],
-        ["y-value of the boundary line on the y-axis", c / t],
+        ["Slope of the boundary line", -p / t],
+        ["y-intercept of the boundary line", c / t],
         sideField(solid(s), !greater(s), "(0, 0)"),
         yes(`Is ${point([x, y])} in the solution set?`, holds(p * x + t * y, s, c)),
       ],
-      "Write the total as a sum of two products. Use the intercepts to draw the boundary line, and test (0, 0).",
+      "Write the total as a sum of two products. Then get y alone to find the slope and the y-intercept of the boundary line. Test (0, 0).",
     );
   };
 const constraints = rotate(
   217,
   intercepts((kind) => (kind ? "≤" : "<")),
-  (r, kind) => {
-    const s = SIGNS[kind(4)];
-    const k = r.int(2, 8);
-    const m = r.except(-6, 6, 0);
-    const b = r.except(-6, 7, 0);
-    const x = r.except(-2, 3, 0);
-    return q(
-      `Graph ${standard(-m * k, k)} ${s} ${num(k * b)} on paper. Give two points of the boundary line. Then describe the graph.`,
-      [
-        ["y-value of the boundary line at x = 0", b],
-        [`y-value of the boundary line at x = ${num(x)}`, m * x + b],
-        graphField(s),
-      ],
-      "Get y alone, or put each x-value in the related equation. Then select the shaded side with a test point.",
-    );
-  },
   intercepts((kind) => (kind ? "≥" : ">")),
-  (r, kind) => {
-    const s = SIGNS[kind(4)];
-    const up = r.int(0, 1) === 1;
-    const x = r.int(3, 9);
-    const rate = r.int(2, 15);
-    const start = up ? 5 * r.int(4, 30) : rate * x + 5 * r.int(2, 20);
-    const words = greater(s)
-      ? solid(s)
-        ? "equal to or above"
-        : "above"
-      : solid(s)
-        ? "equal to or below"
-        : "below";
-    const [thing, unit, time] = r.pick([
-      ["The safe level of a tank", "cm", "minute"],
-      ["The planned height of a drone", "m", "minute"],
-      ["The planned value of a savings account", "dollars", "week"],
-    ]);
-    return q(
-      `${thing} is ${start} ${unit} at x = 0 ${time}s. It ${up ? "increases" : "decreases"} by ${rate} ${unit} each ${time}. The measured value y must be ${words} this level. Write an inequality and graph it for x ≥ 0.`,
-      [
-        [`Boundary value at x = 0 (${unit})`, start],
-        [`Boundary value at x = ${x} (${unit})`, start + (up ? rate : -rate) * x],
-        graphField(s),
-      ],
-      "The value at x = 0 is the y-intercept of the boundary line. The change for each unit of time is the slope.",
-    );
-  },
 );
 
 // ---------- 218: horizontal and vertical boundaries ----------
@@ -1178,11 +1103,10 @@ const oneVariable = rotate(
     const top = r.pick(bottom === 4 ? [3, 5] : bottom === 3 ? [2, 4, 5] : [2, 3, 4]);
     const edge = r.int(-6, 7);
     // The constant makes the right side an integer.
-    const right = Math.floor((top * edge) / bottom) + r.int(-3, 3);
+    const whole = Math.floor((top * edge) / bottom) + r.int(-3, 3);
+    const right = whole * bottom === top * edge ? whole + 1 : whole;
     const constant = right * bottom - top * edge;
-    const tail = constant
-      ? ` ${constant < 0 ? "−" : "+"} ${ratio(Math.abs(constant), bottom)}`
-      : "";
+    const tail = ` ${constant < 0 ? "−" : "+"} ${ratio(Math.abs(constant), bottom)}`;
     return q(
       `Graph (${top}/${bottom})${v}${tail} ${s} ${num(right)} in the coordinate plane. Describe the graph.`,
       halfPlane(vertical, s, edge),
@@ -1286,15 +1210,24 @@ const modelCase =
     const s = SIGNS[kind(4)];
     const model = models[kind(models.length, 1)];
     const p = 25 * r.int(5, 40);
-    const t = 25 * r.int(5, 40);
+    const t = 25 * r.except(5, 40, p / 25);
     const limit = 5 * r.int(8, 60);
+    const form = (a: number, b: number, sign: Sign) =>
+      `${dollars(a)}x + ${dollars(b)}y ${sign} ${limit}`;
     return q(
-      `${model.text(money(p), money(t))} ${limitText(model.total, r.pick(PHRASES[s]), s)} $${limit}. Write an inequality of the form ax + by ? c with a and b in dollars. Then state the values that x and y can have.`,
+      `${model.text(money(p), money(t))} ${limitText(model.total, r.pick(PHRASES[s]), s)} $${limit}. Write an inequality for this condition. Then state the values that x and y can have.`,
       [
-        ["Coefficient a of x", dollars(p)],
-        ["Coefficient b of y", dollars(t)],
-        symbol("Symbol in the inequality", s),
-        ["Number c on the right side (dollars)", limit],
+        select(
+          "Inequality for the condition",
+          form(p, t, s),
+          [
+            form(p, t, s),
+            form(t, p, s),
+            form(p, t, REVERSED[s]),
+            form(p, t, OTHER_BOUNDARY[s]),
+            form(t, p, REVERSED[s]),
+          ].sort(),
+        ),
         select("Possible values of x and y", DOMAINS[model.domain], DOMAINS),
       ],
       "Write one product for each type of item. Then ask if a part of each item is possible.",
@@ -1305,39 +1238,6 @@ const modelConstraint = rotate(
   modelCase(wholeModels),
   modelCase(mixedModels),
   modelCase(anyModels),
-  (r, kind) => {
-    const s = SIGNS[kind(4)];
-    const up = kind(2, 1) === 1;
-    const story = kind(3, 2);
-    const words = {
-      "<": "less than",
-      "≤": "less than or equal to",
-      ">": "more than",
-      "≥": "more than or equal to",
-    }[s];
-    const count = kind(2, 3) === 1;
-    const rate = [10 * r.int(40, 160), r.int(3, 25), r.int(2, 18)][story];
-    const start = [100 * r.int(320, 560), 10 * r.int(40, 90), 10 * r.int(20, 60)][story];
-    const show = (n: number) => n.toLocaleString("en-US");
-    const change = up ? "increases" : "decreases";
-    const text = [
-      `The median family income in a town was $${show(start)} in 2006. It ${change} by $${show(rate)} each year. Let x be the number of years after 2006. Let y be the income of a family in dollars. This income is ${words} the median income.`,
-      `The normal volume of a tank is ${start} liters at the start of a test. It ${change} by ${rate} liters each minute. Let x be the time in minutes after the start. Let y be the measured volume in liters. The measured volume is ${words} the normal volume.`,
-      `A plan gives ${start} pages for a book club at the start of the year. The planned number ${change} by ${rate} pages each week. Let x be the time in weeks after the start. Let y be the number of pages that the club reads. This number is ${words} the planned number.`,
-    ][story];
-    const time = ["year", "minute", "week"][story];
-    const domains = ["Any number ≥ 0", "Any real number", "Whole numbers only"];
-    return q(
-      `${text} ${count ? `The data give one value for the end of each full ${time} only.` : `The model includes each part of a ${time}.`} Write an inequality of the form y ? mx + b. Then state the values that x can have.`,
-      [
-        ["Coefficient m of x", up ? rate : -rate],
-        ["Constant b", start],
-        symbol("Symbol after y", s),
-        select("Possible values of x", domains[count ? 2 : 0], domains),
-      ],
-      "The value at the start is the constant. The change for each unit of time is the coefficient of x.",
-    );
-  },
 );
 
 // ---------- 220: optimize a whole number ----------
@@ -1361,24 +1261,6 @@ const optimize = rotate(
     );
   },
   (r) => {
-    const shop = r.pick(sales);
-    const strict = r.int(0, 1) === 1;
-    const p = 25 * r.int(8, 30);
-    const s = 25 * r.int(5, 14);
-    const x = r.int(6, 20);
-    const goal = Math.ceil((p * x + s * r.int(9, 24)) / 500) * 500;
-    const exact = (goal - p * x) / s;
-    const y = strict ? Math.floor(exact) + 1 : Math.ceil(exact);
-    return q(
-      `${shop.text(money(p), money(s))} The total must be ${strict ? "more than" : "at least"} ${money(goal)}. The number of ${shop.x} is ${x}. Find the least possible number of ${shop.y}.`,
-      [
-        [`Least number of ${shop.y}`, y],
-        ["Total for this number (dollars)", dollars(p * x + s * y)],
-      ],
-      "Subtract the known part from the total first. Then examine the whole numbers on each side of the endpoint.",
-    );
-  },
-  (r) => {
     const shop = r.pick(purchases);
     const name = r.pick(NAMES);
     const k = r.int(2, 5);
@@ -1394,41 +1276,6 @@ const optimize = rotate(
         ["Money left (dollars)", dollars(budget - n * (p + k * s))],
       ],
       "Write the two numbers of items with one variable. Then combine the two terms.",
-    );
-  },
-  (r, kind) => {
-    if (kind(2)) {
-      const shop = r.pick(purchases);
-      const p = 25 * r.int(9, 20);
-      const s = 25 * r.int(3, 8);
-      const budget = 500 * r.int(4, 10);
-      const n = Math.floor(budget / s);
-      return q(
-        `${shop.text(money(p), money(s))} A class has ${money(budget)}. It can buy any mix of the two items, and it can buy items of one type only. Find the greatest possible total number of items.`,
-        [
-          ["Greatest total number of items", n],
-          ["Money left (dollars)", dollars(budget - n * s)],
-          ["Least cost of a mix with one more item (dollars)", dollars((n + 1) * s)],
-        ],
-        "Decide which item uses less money. A mix with only this item gives the greatest number.",
-      );
-    }
-    const shop = r.pick(sales);
-    const strict = r.int(0, 1) === 1;
-    const s = 25 * r.int(5, 12);
-    const p = s + 25 * r.int(1, 6);
-    const goal = strict && r.int(0, 1) ? p * r.int(12, 40) : 500 * r.int(10, 30);
-    const n = strict ? Math.floor(goal / p) + 1 : Math.ceil(goal / p);
-    return q(
-      `${shop.text(money(p), money(s))} The total must be ${strict ? "more than" : "at least"} ${money(goal)}. Any mix of the two items is possible. Find the least possible total number of items.`,
-      [
-        ["Least total number of items", n],
-        [
-          `Greatest possible total with ${n - 1 > 0 ? "one item fewer" : "no items"} (dollars)`,
-          dollars((n - 1) * p),
-        ],
-      ],
-      "Decide which item gives more money. Then examine the whole numbers on each side of the endpoint.",
     );
   },
 );
@@ -1513,27 +1360,8 @@ const offLine = (r: Numbers, value: (p: Point) => number, c: number): Point => {
   const p: Point = [r.int(-5, 6), r.int(-5, 6)];
   return value(p) === c || (!p[0] && !p[1]) ? offLine(r, value, c) : p;
 };
-const TEST_HINT =
-  "Examine the symbol to find the type of line. Then put the test point in the inequality. A true result tells you the side.";
 const testPoint = rotate(
   222,
-  (r, kind) => {
-    const type = kind(4);
-    const s = SIGNS[type];
-    const a = r.except(-6, 6, 0);
-    const b = r.except(-6, 6, 0);
-    const value = ([x, y]: Point) => a * x + b * y;
-    const c = r.except(-18, 24, 0);
-    const p = r.int(0, 3) ? offLine(r, value, c) : ([0, 0] as Point);
-    return q(
-      `The line ${standard(a, b)} = ${num(c)} is the boundary of ${standard(a, b)} ${s} ${num(c)}. Use the test point ${point(p)} to complete the graph.`,
-      [
-        [`Value of ${standard(a, b)} at the test point`, value(p)],
-        sideField(solid(s), holds(value(p), s, c), "the test point"),
-      ],
-      TEST_HINT,
-    );
-  },
   (r, kind) => {
     const s = SIGNS[kind(4)];
     const a = r.pick([1, 2, 3, -1, -2, -3]);
@@ -1555,23 +1383,6 @@ const testPoint = rotate(
         sideField(solid(s), holds(value(off), s, c), "the test point"),
       ],
       "A point on the boundary line makes the two sides equal. It cannot select a side.",
-    );
-  },
-  (r, kind) => {
-    const s = SIGNS[kind(4)];
-    const bottom = r.pick([1, 1, 2, 3]);
-    const top = r.pick([-5, -4, -2, -1, 1, 2, 4, 5]);
-    const b = r.except(-7, 7, 0);
-    const x = bottom * r.int(-2, 3);
-    const right = (top * x) / bottom + b;
-    const y = x === 0 ? 0 : right + r.except(-5, 5, 0);
-    return q(
-      `The line y = ${rule(top, bottom, b)} is the boundary of y ${s} ${rule(top, bottom, b)}. Use the test point ${point([x, y])} to complete the graph.`,
-      [
-        ["Value of the right side at the test point", right],
-        sideField(solid(s), holds(y, s, right), "the test point"),
-      ],
-      TEST_HINT,
     );
   },
   (r, kind) => {
@@ -1700,67 +1511,6 @@ const countSolutions = rotate(
 );
 
 /** The part of the line through p that is inside the square from −5 to 5. */
-const segment = ([px, py]: Point, [dx, dy]: Point): Point[] => {
-  const limits = [
-    dx ? [(-5 - px) / dx, (5 - px) / dx] : [],
-    dy ? [(-5 - py) / dy, (5 - py) / dy] : [],
-  ].filter((pair) => pair.length);
-  const start = Math.max(...limits.map((pair) => Math.min(...pair)));
-  const stop = Math.min(...limits.map((pair) => Math.max(...pair)));
-  return [start, stop].map((t): Point => [round(px + t * dx, 5), round(py + t * dy, 5)]);
-};
-const DIRECTIONS: Point[] = [
-  [1, 1],
-  [1, -1],
-  [1, 2],
-  [1, -2],
-  [2, 1],
-  [2, -1],
-  [1, 3],
-  [1, 0],
-];
-/** Two integer points of the line that are not at the x-values of the answers. */
-const namedPoints = ([px, py]: Point, [dx, dy]: Point, answers: number[]) =>
-  [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5]
-    .map((k): Point => [px + k * dx, py + k * dy])
-    .filter(([x, y]) => Math.abs(x) <= 5 && Math.abs(y) <= 5 && !answers.includes(x))
-    .slice(0, 2);
-const systemGraph = (
-  solidLine: [Point, Point],
-  dashedLine: [Point, Point],
-  answers: number[],
-): Chart => {
-  const through = (l: [Point, Point]) =>
-    namedPoints(...l, answers)
-      .map(point)
-      .join(" and ");
-  return {
-    kind: "curve",
-    points: segment(...solidLine),
-    comparison: segment(...dashedLine),
-    description: `A solid line through ${through(solidLine)}. A dashed line through ${through(dashedLine)}.`,
-  };
-};
-/** Two lines with integer points inside the graph, and the step to the x-value for the student. */
-const drawnLines = (r: Numbers, type: number): [Point, Point, Point, Point, number, number] => {
-  const d = r.pick(DIRECTIONS);
-  const e = type === 1 ? r.pick(DIRECTIONS.filter((o) => o !== d)) : d;
-  const meet: Point = [r.int(-3, 3), r.int(-3, 3)];
-  const shift = type === 0 ? r.except(-4, 4, 0) : 0;
-  const back = type === 1 ? 0 : 1;
-  const other: Point = [meet[0] - back * e[0], meet[1] + shift - back * e[1]];
-  const step = r.pick([1, 2, 3, -1, -2, -3]);
-  const y1 = meet[1] + (step * d[1]) / d[0];
-  const y2 = meet[1] + shift + (step * e[1]) / e[0];
-  const shown = [...meet, ...other, meet[0] + d[0], meet[1] + d[1], meet[0] + step, y1, y2];
-  shown.push(other[0] + e[0], other[1] + e[1]);
-  const clear = [d, e].every(
-    (v, i) => namedPoints(i ? other : meet, v, [meet[0], meet[0] + step]).length === 2,
-  );
-  return clear && shown.every((v) => Number.isInteger(v) && Math.abs(v) <= 5)
-    ? [meet, d, other, e, step, y2]
-    : drawnLines(r, type);
-};
 const classify = rotate(
   223,
   (r, kind) => {
@@ -1775,22 +1525,6 @@ const classify = rotate(
         classField(type),
       ],
       "A consistent system has at least one solution. It is dependent if the two equations have the same graph.",
-    );
-  },
-  (r, kind) => {
-    const type = kind(3);
-    const [meet, d, other, e, step, y2] = drawnLines(r, type);
-    const x = num(meet[0] + step);
-    return q(
-      "The solid line and the dashed line are the graphs of the two equations of a system. If you see only one line, the two graphs have the same position. Read the graph and classify the system.",
-      [
-        [`y-value of the solid line at x = ${x}`, meet[1] + (step * d[1]) / d[0]],
-        [`y-value of the dashed line at x = ${x}`, y2],
-        countField(type),
-        classField(type),
-      ],
-      "Look for the points that belong to the two lines. The lines continue outside the graph.",
-      systemGraph([meet, d], [other, e], [meet[0], meet[0] + step]),
     );
   },
   (r, kind) => {
@@ -1952,7 +1686,7 @@ const constructSystem = rotate(
 );
 
 /** The questions in the order of the skills. */
-// ---------- IM2 8.5: standard form with each sign of the y coefficient ----------
+// ---------- IM2 8.5: standard form with a negative y coefficient ----------
 
 const REVERSE_HINT =
   "Move the x-term first. Then divide by the coefficient of y. If you divide by a negative number, reverse the symbol.";
@@ -1975,46 +1709,23 @@ const negativeY =
       REVERSE_HINT,
     );
   };
-const anyStandardForm = rotate(
-  2851,
-  negativeY(false),
-  negativeY(true),
-  (r, kind) => {
-    const s = SIGNS[kind(4)];
-    const a = r.except(-7, 7, 0);
-    const b = -partner(r, a, 2, 6);
-    const x = r.except(-4, 5, 0);
-    const edge = r.int(-6, 8);
-    const c = a * x + b * edge;
-    return q(
-      `Graph ${standard(a, b)} ${s} ${num(c)} on paper. Look at the vertical line x = ${num(x)}.`,
-      [
-        ["Height of the boundary line at this x-value", edge],
-        symbol("Symbol after you get y alone (y ? mx + b)", REVERSED[s]),
-        graphField(REVERSED[s]),
-      ],
-      REVERSE_HINT,
-    );
-  },
-  (r, kind) => {
-    // Two inequalities with the same line. Only the sign of the y coefficient is different.
-    const s = SIGNS[kind(4)];
-    const positive = kind(2, 1) === 1;
-    const k = r.int(2, 6);
-    const m = r.except(-5, 5, 0);
-    const b = r.except(-8, 8, 0);
-    const sign = positive ? 1 : -1;
-    const after = positive ? s : REVERSED[s];
-    return q(
-      `Graph ${standard(-m * k * sign, k * sign)} ${s} ${num(k * b * sign)} on paper. Decide if you must reverse the symbol when you get y alone. Then describe the graph.`,
-      [
-        select("Reverse the symbol?", positive ? "No" : "Yes", ["Yes", "No"]),
-        ...slopeForm(m, 1, b, after),
-      ],
-      REVERSE_HINT,
-    );
-  },
-);
+const anyStandardForm = rotate(2851, negativeY(false), negativeY(true), (r, kind) => {
+  const s = SIGNS[kind(4)];
+  const a = r.except(-7, 7, 0);
+  const b = -partner(r, a, 2, 6);
+  const x = r.except(-4, 5, 0);
+  const edge = r.int(-6, 8);
+  const c = a * x + b * edge;
+  return q(
+    `Graph ${standard(a, b)} ${s} ${num(c)} on paper. Look at the vertical line x = ${num(x)}.`,
+    [
+      ["Height of the boundary line at this x-value", edge],
+      symbol("Symbol after you get y alone (y ? mx + b)", REVERSED[s]),
+      graphField(REVERSED[s]),
+    ],
+    REVERSE_HINT,
+  );
+});
 
 export const b29: SkillQuestions[] = [
   {

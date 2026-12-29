@@ -1,5 +1,5 @@
 import { choice, q, samples, type Chart, type Field } from "../im3-questions";
-import type { SkillQuestions } from "./types";
+import { unrepeated, type SkillQuestions } from "./types";
 
 type Question = ReturnType<typeof q>;
 type Point = [x: number, y: number];
@@ -212,52 +212,18 @@ const RULE_RATIOS: Ratio[] = [
   whole(5),
   ["1/3", 1, 3],
 ];
-/** [text, first term from the given number, ratio] for a start number s. */
-const GROWTH: ((s: number, n: number) => { text: string; a: number; r: number; name: string })[] = [
-  (s, n) => ({
-    text: `A chocolate bar has a mass of ${s * 32} grams. Each day a student eats half of the part that remains. Let aₙ be the mass that the student eats on day n.`,
-    a: s * 16,
-    r: 0.5,
-    name: `Mass that the student eats on day ${n}, in grams`,
-  }),
-  (s, n) => ({
-    text: `${s} students each send a message to 3 new people in round 1. Each person who gets a message sends it to 3 new people in the next round. Let aₙ be the number of people who get the message in round n.`,
-    a: 3 * s,
-    r: 3,
-    name: `Number of people who get the message in round ${n}`,
-  }),
-  (s, n) => ({
-    text: `A ball falls from a height of ${s * 64} centimeters. After each bounce, it rises to 1/2 of its earlier height. Let aₙ be the height after bounce n.`,
-    a: s * 32,
-    r: 0.5,
-    name: `Height after bounce ${n}, in centimeters`,
-  }),
-  (s, n) => ({
-    text: `A culture has ${s * 50} cells at the start. The number of cells doubles each hour. Let aₙ be the number of cells after n hours.`,
-    a: s * 100,
-    r: 2,
-    name: `Number of cells after ${n} hours`,
-  }),
-  (s, n) => ({
-    text: `A theater company sells ${s * 10} tickets in week 1. Each week it sells twice as many tickets as in the week before. Let aₙ be the number of tickets in week n.`,
-    a: s * 10,
-    r: 2,
-    name: `Number of tickets in week ${n}`,
-  }),
-];
-
 const geometricRules = rotate(
   (i) => {
     const roll = dice(5, i);
     const ratio = at(RULE_RATIOS, i);
-    const [, top, bottom] = ratio;
+    const [text, top, bottom] = ratio;
     const a = firstTerm(roll, bottom, 4);
-    const n = roll(5, 7);
+    const [given, n] = [2 + (i % 2), roll(5, 7)];
     const term = (k: number) => (a * top ** (k - 1)) / bottom ** (k - 1);
     return q(
-      `A geometric sequence starts with ${[1, 2, 3].map((k) => num(term(k))).join(", ")}, …. The first index is 1. Find the common ratio and the explicit rule. Then find a${lowered(n)}.${ifFraction(bottom)}`,
-      [["Common ratio", top / bottom], ruleChoice(i, a, ratio), [`Term a${lowered(n)}`, term(n)]],
-      "Divide the second term by the first term. In the rule, the exponent is 0 for the first term.",
+      `In a geometric sequence, the term a${lowered(given)} is ${num(term(given))} and the common ratio is ${text}. The first index is 1. Find the first term and the explicit rule. Then find a${lowered(n)}.${ifFraction(bottom)}`,
+      [["First term a₁", a], ruleChoice(i, a, ratio), [`Term a${lowered(n)}`, term(n)]],
+      "Put the known term, its index and the ratio in aₙ = a₁rⁿ⁻¹. Then solve for a₁.",
     );
   },
   (i) => {
@@ -292,20 +258,6 @@ const geometricRules = rotate(
       `Three terms of a geometric sequence are ${shown}. The first index is 1. Find the common ratio, the first term and the explicit rule.${ifFraction(bottom)}`,
       [["Common ratio", top / bottom], ["First term a₁", a], ruleChoice(i, a, ratio)],
       `Find the ratio from two consecutive terms. Then go back from a${lowered(from)} to a₁. Look at the index of each term.`,
-    );
-  },
-  (i) => {
-    const roll = dice(8, i);
-    const n = roll(4, 6);
-    const { text, a, r, name } = at(GROWTH, i)(roll(2, 9), n);
-    return q(
-      `${text} The numbers aₙ form a geometric sequence. Find a₁, the common ratio and a${lowered(n)}.`,
-      [
-        ["First term a₁", a],
-        ["Common ratio", r],
-        [name, a * r ** (n - 1)],
-      ],
-      "Find the amount for n = 1 first. Read what aₙ counts. Then decide what you multiply by at each step.",
     );
   },
 );
@@ -558,86 +510,26 @@ const FIT = ["Linear", "Exponential"];
 const SQUARES =
   "The error is the observed output minus the output of the model. Square each error. Then add the squares.";
 const BETTER = "Model with the better fit on the original scale";
-/** Least squares for a line, with the coefficient of determination. */
-const lineFit = (data: Point[]) => {
-  const n = data.length;
-  const [mx, my] = [0, 1].map((k) => data.reduce((t, p) => t + p[k], 0) / n);
-  const m =
-    data.reduce((t, [x, y]) => t + (x - mx) * (y - my), 0) /
-    data.reduce((t, [x]) => t + (x - mx) ** 2, 0);
-  return { m, b: my - m * mx };
-};
-const determination = (data: Point[], f: (x: number) => number) => {
-  const mean = data.reduce((t, p) => t + p[1], 0) / data.length;
-  return (
-    1 -
-    data.reduce((t, [x, y]) => t + (y - f(x)) ** 2, 0) /
-      data.reduce((t, p) => t + (p[1] - mean) ** 2, 0)
+const compareFits = (i: number) => {
+  const roll = dice(20, i);
+  const c = roll(4, 15);
+  // The line goes through the first and third outputs of the exponential model, with a small shift.
+  const [m, b] = [Math.floor((c * 7) / 3) + roll(0, 1), c - roll(0, 3)];
+  const best = i % 2;
+  const f = [(x: number) => m * x + b, (x: number) => c * 2 ** x];
+  const data = [0, 1, 2, 3].map((x, j): Point => [x, f[best](x) + at([1, 0, -1, 2, -2], j + i)]);
+  const records = i % 3 === 2 ? [...data, data[2]] : data;
+  const errors = f.map((g) => records.reduce((t, [x, y]) => t + (y - g(x)) ** 2, 0));
+  return q(
+    `The data are ${points(records)}.${i % 3 === 2 ? " Two observations are equal. Use both of them." : ""} A linear fit is y = ${sum([m, "x"], [b, ""])}. An exponential fit is y = ${c}(2)^x. Compare the fits on the original scale of y. ${SQUARES}`,
+    [
+      ["Sum of the squared errors for the linear fit", errors[0]],
+      ["Sum of the squared errors for the exponential fit", errors[1]],
+      pick(BETTER, FIT[errors[0] < errors[1] ? 0 : 1], FIT),
+    ],
+    "Put each input in both equations. The fit with the smaller sum has the greater R² on the original scale.",
   );
 };
-
-const compareFits = rotate(
-  (i) => {
-    const roll = dice(20, i);
-    const c = roll(3, 9);
-    // The line goes through the first and third outputs of the exponential model, with a small shift.
-    const [m, b] = [Math.floor((c * 7) / 3) + roll(0, 1), c - roll(0, 3)];
-    const best = i % 2;
-    const f = [(x: number) => m * x + b, (x: number) => c * 2 ** x];
-    const data = [0, 1, 2, 3].map((x, j): Point => [x, f[best](x) + at([1, 0, -1, 2, -2], j + i)]);
-    const records = i % 3 === 2 ? [...data, data[2]] : data;
-    const errors = f.map((g) => records.reduce((t, [x, y]) => t + (y - g(x)) ** 2, 0));
-    return q(
-      `The data are ${points(records)}.${i % 3 === 2 ? " Two observations are equal. Use both of them." : ""} A linear fit is y = ${sum([m, "x"], [b, ""])}. An exponential fit is y = ${c}(2)^x. Compare the fits on the original scale of y. ${SQUARES}`,
-      [
-        ["Sum of the squared errors for the linear fit", errors[0]],
-        ["Sum of the squared errors for the exponential fit", errors[1]],
-        pick(BETTER, FIT[errors[0] < errors[1] ? 0 : 1], FIT),
-      ],
-      "Put each input in both equations. The fit with the smaller sum has the greater R² on the original scale.",
-    );
-  },
-  (i) => {
-    const roll = dice(21, i);
-    const spread = at([200, 400, 500, 800, 1000, 2000], i);
-    const [small, large] = [roll(2, 9), roll(12, 24)];
-    const [first, second] = i % 2 ? [large, small] : [small, large];
-    const other = at(["Linear", "Quadratic"], Math.floor(i / 2));
-    const logs = (at([985, 991, 978, 996, 989], i) + roll(0, 3)) / 1000;
-    return q(
-      `Two regressions use the same data. The total sum of squares of the outputs is ${num(spread)}.\n${other} fit: the sum of the squared errors in the original units is ${num((first * spread) / 100)}.\nExponential fit: the sum of the squared errors in the original units is ${num((second * spread) / 100)}. A calculator also shows R² = ${logs} for the logarithms of the outputs.\nUse R² = 1 − (sum of squared errors)/(total sum of squares) to compare both fits on the original scale.`,
-      [
-        [`R² for the ${other.toLowerCase()} fit on the original scale`, tidy(1 - first / 100)],
-        ["R² for the exponential fit on the original scale", tidy(1 - second / 100)],
-        pick(BETTER, first < second ? other : "Exponential", [other, "Exponential"]),
-      ],
-      "Use the errors in the original units for both fits. A value for logarithms is on a different scale.",
-    );
-  },
-  (i) => {
-    const roll = dice(22, i);
-    const curved = i % 2;
-    const [m, b] = [roll(8, 13), roll(3, 12)];
-    const data = [1, 2, 3, 4, 5, 6].map((x, j): Point => {
-      const y = curved ? (b + 1) * at([1.6, 1.8, 1.5], Math.floor(i / 2)) ** x : m * x + b;
-      return [x, Math.round(y) + at([1, -1, 2, -2, 0, 1, -1], j + i)];
-    });
-    const logs = lineFit(data.map(([x, y]) => [x, Math.log(y)]));
-    const [a, r] = [places(Math.exp(logs.b), 2), places(Math.exp(logs.m), 3)];
-    const line = lineFit(data);
-    const straight = determination(data, (x) => line.m * x + line.b);
-    const exponential = determination(data, (x) => a * r ** x);
-    return q(
-      `Six students give their study time x in hours and their score y in a game: ${points(data)}. An exponential regression gives y = ${a.toFixed(2)}(${r.toFixed(3)})^x. On the original score scale, it has R² = ${exponential.toFixed(4)}. Use technology to run a linear regression. Then compare the two fits.`,
-      [
-        ["Slope of the linear regression, to the nearest hundredth", places(line.m, 2)],
-        ["R² of the linear regression, to the nearest thousandth", places(straight, 3)],
-        pick(BETTER, straight > exponential ? "Linear" : "Exponential", FIT),
-      ],
-      "Enter the x-values and the y-values in two lists. Run the linear regression. Read R², not r. A value nearer to 1 shows a better fit.",
-    );
-  },
-);
 
 // ---------- 1.1 Change in tandem ----------
 
@@ -841,8 +733,6 @@ const functionSigns = rotate(
   },
 );
 
-const WIDTHS = [10, 20, 30, 60];
-const STEEP = ["Gentle", "Medium", "Steep"];
 const ORDERS = [
   [0, 1, 2],
   [2, 0, 1],
@@ -851,8 +741,6 @@ const ORDERS = [
   [1, 0, 2],
   [2, 1, 0],
 ];
-const steepText = (order: number[]) =>
-  order.map((s, j) => (j ? STEEP[s].toLowerCase() : STEEP[s])).join(", then ");
 const WALLS = [
   "stays equally wide",
   "gets wider from its bottom to its top",
@@ -865,12 +753,6 @@ const LINES = [
   "Falls along a straight line",
   "Falls and gets steeper",
   "Falls and gets flatter",
-];
-const TRIPS = [
-  "Rises, stays level, then falls more steeply than it rises",
-  "Rises, stays level, then falls less steeply than it rises",
-  "Rises, stays level, then rises more steeply",
-  "Rises, stays level, then rises less steeply",
 ];
 /** [situation, input, output] for each of the four shapes. */
 const CHANGES: [string, string, string][][] = [
@@ -916,103 +798,49 @@ const CHANGES: [string, string, string][][] = [
   ],
 ];
 
-const contextGraphs = rotate(
-  (i) => {
-    const roll = dice(29, i);
-    const flow = i % 2 ? 60 : 120;
-    const skip = roll(0, 3);
-    const areas = WIDTHS.filter((_, j) => j !== skip);
-    const order = at(ORDERS, i);
-    // Rank 2 is the steepest graph, which belongs to the smallest area.
-    const parts = order.map((rank) => areas[2 - rank]);
-    const times = parts.map(() => roll(2, 7));
-    const heights = parts.map((a, j) => (flow / a) * times[j]);
-    const opposite = order.map((rank) => 2 - rank);
-    const others = ORDERS.map(steepText).filter(
-      (t) => t !== steepText(order) && t !== steepText(opposite),
-    );
-    return q(
-      `A vessel has three sections with vertical walls. From the bottom to the top, the base areas are ${parts.join(" cm², ")} cm². The heights of the sections are ${heights.map(num).join(" cm, ")} cm. Water enters at ${flow} cm³ each second until the vessel is full. Sketch the graph of the water height against time.`,
-      [
-        ["Rate of the water height in the second section, in cm per second", flow / parts[1]],
-        ["Time when the second section is full, in seconds", times[0] + times[1]],
-        ["Time when the vessel is full, in seconds", times[0] + times[1] + times[2]],
-        choice(
-          "Steepness of the three parts of the graph",
-          steepText(order),
-          steepText(opposite),
-          at(others, i),
-          at(others, i + 1),
-        ),
-      ],
-      "Divide the volume that enters each second by the base area. The result is the rate of the height. Do this for each section.",
-    );
-  },
-  (i) => {
-    // The two parts are never both equally wide.
-    const [low, high] = [((i * 5) % 8) + 1].map((c) => [Math.floor(c / 3), c % 3])[0];
-    const fill = i < 8 ? i % 2 === 0 : i % 2 === 1;
-    // While the vessel fills, a wider part makes the graph flatter.
-    const rises = (wall: number) => LINES[[0, 2, 1][wall]];
-    const falls = (wall: number) => LINES[[3, 4, 5][wall]];
-    return q(
-      `A vessel has a lower part and an upper part. The lower part ${WALLS[low]}. The upper part ${WALLS[high]}. A pump ${fill ? "adds a constant volume of water each second to the empty vessel" : "removes a constant volume of water each second from the full vessel"}. Sketch the graph of the water height against time. Describe the two parts of your graph from left to right.`,
-      [
-        pick("First part of the graph", fill ? rises(low) : falls(high), LINES),
-        pick("Second part of the graph", fill ? rises(high) : falls(low), LINES),
-      ],
-      `Decide which part of the vessel ${fill ? "fills" : "empties"} first. A wide layer of water changes the height slowly. A narrow layer changes the height quickly.`,
-    );
-  },
-  (i) => {
-    const roll = dice(30, i);
-    const type = at([1, 2, 0, 3], i);
-    const faster = type % 2 === 0;
-    const back = type < 2;
-    const v1 = roll(3, 6);
-    const v2 = faster ? v1 + roll(1, 3) : v1 - roll(1, 2);
-    const t1 = 4 * roll(4, 8);
-    const stop = roll(3, 9);
-    const t3 = roll(5, Math.floor((v1 * t1) / v2) - 1);
-    const far = v1 * t1;
-    const end = far + (back ? -1 : 1) * v2 * t3;
-    return q(
-      `A cyclist leaves home on a straight road. She rides away from home at ${v1} meters per second for ${t1} seconds. She stops for ${stop} seconds. She then rides ${back ? "toward home" : "farther away from home"} at ${v2} meters per second for ${t3} seconds. Sketch the graph of her distance from home against time. Find its key points and its shape.`,
-      [
-        ["Distance from home during the stop, in meters", far],
-        ["Time at the end of the stop, in seconds", t1 + stop],
-        ["Distance from home at the last point, in meters", end],
-        pick("Shape of the graph", TRIPS[type], TRIPS),
-      ],
-      "Find the time and the distance at the end of each part. The speed gives the steepness. The direction of the ride tells you if the distance increases.",
-    );
-  },
-  (i) => {
-    const roll = dice(31, i);
-    const type = at([3, 0, 2, 1], i);
-    const [story, input, output] = at(CHANGES[type], Math.floor(i / 4));
-    const step = at([2, 5, 10], i);
-    const small = roll(1, 4);
-    const changes = [small, small + roll(2, 4), small + roll(5, 9)];
-    const start = changes[0] + changes[1] + changes[2] + roll(4, 20);
-    const graph = (kind: number): Point[] => {
-      const list = kind % 2 ? [...changes].reverse() : changes;
-      let y = start;
-      return [[0, y], ...list.map((d, j): Point => [(j + 1) * step, (y += kind < 2 ? d : -d)])];
-    };
-    const text = (kind: number) => graph(kind).map(pt).join(", ");
-    const [a, b, c, d] = graph(type);
-    return q(
-      `${story}. The input is the ${input}. The output is the ${output}. The output at the input 0 is ${start}. Each option gives four points on a graph. Select the graph that can model this situation. Then use the points of your graph.`,
-      [
-        pick("Graph that can model the situation", text(type), [0, 1, 2, 3].map(text).sort()),
-        [`Change in the output from the input 0 to the input ${step}`, b[1] - a[1]],
-        [`Average rate from the input ${2 * step} to the input ${3 * step}`, (d[1] - c[1]) / step],
-      ],
-      `First decide if the output goes up or down. Then compare the sizes of the three changes in each option. ${FRACTION}`,
-    );
-  },
-);
+const fourGraphs = (j: number) => (n: number) => {
+  const i = 3 * n + j;
+  const roll = dice(31, i);
+  const type = at([3, 0, 2, 1], i);
+  const [story, input, output] = at(CHANGES[type], Math.floor(i / 4));
+  const step = at([2, 5, 10], i);
+  const small = roll(1, 4);
+  const changes = [small, small + roll(2, 4), small + roll(5, 9)];
+  const start = changes[0] + changes[1] + changes[2] + roll(4, 20);
+  const graph = (kind: number): Point[] => {
+    const list = kind % 2 ? [...changes].reverse() : changes;
+    let y = start;
+    return [[0, y], ...list.map((d, j): Point => [(j + 1) * step, (y += kind < 2 ? d : -d)])];
+  };
+  const text = (kind: number) => graph(kind).map(pt).join(", ");
+  const [a, b, c, d] = graph(type);
+  return q(
+    `${story}. The input is the ${input}. The output is the ${output}. The output at the input 0 is ${start}. Each option gives four points on a graph. Select the graph that can model this situation. Then use the points of your graph.`,
+    [
+      pick("Graph that can model the situation", text(type), [0, 1, 2, 3].map(text).sort()),
+      [`Change in the output from the input 0 to the input ${step}`, b[1] - a[1]],
+      [`Average rate from the input ${2 * step} to the input ${3 * step}`, (d[1] - c[1]) / step],
+    ],
+    `First decide if the output goes up or down. Then compare the sizes of the three changes in each option. ${FRACTION}`,
+  );
+};
+const vesselGraphs = (i: number) => {
+  // The two parts are never both equally wide.
+  const [low, high] = [((i * 5) % 8) + 1].map((c) => [Math.floor(c / 3), c % 3])[0];
+  const fill = i < 8 ? i % 2 === 0 : i % 2 === 1;
+  // While the vessel fills, a wider part makes the graph flatter.
+  const rises = (wall: number) => LINES[[0, 2, 1][wall]];
+  const falls = (wall: number) => LINES[[3, 4, 5][wall]];
+  return q(
+    `A vessel has a lower part and an upper part. The lower part ${WALLS[low]}. The upper part ${WALLS[high]}. A pump ${fill ? "adds a constant volume of water each second to the empty vessel" : "removes a constant volume of water each second from the full vessel"}. Sketch the graph of the water height against time. Describe the two parts of your graph from left to right.`,
+    [
+      pick("First part of the graph", fill ? rises(low) : falls(high), LINES),
+      pick("Second part of the graph", fill ? rises(high) : falls(low), LINES),
+    ],
+    `Decide which part of the vessel ${fill ? "fills" : "empties"} first. A wide layer of water changes the height slowly. A narrow layer changes the height quickly.`,
+  );
+};
+const contextGraphs = rotate(fourGraphs(0), fourGraphs(1), fourGraphs(2), vesselGraphs);
 
 // ---------- 1.2 Rates of change ----------
 
@@ -1382,32 +1210,6 @@ const DESCENTS: [(start: string, end: string, r: number) => string, string, sign
     1,
   ],
 ];
-const RATE_KINDS = ["Always negative", "Always positive", "Sometimes positive, sometimes negative"];
-/** Pairs of quantities. Each list has one kind of rate. */
-const PAIRS: string[][] = [
-  [
-    "x = pages that you read, y = pages that you still have to read in one book",
-    "x = constant speed for a trip of 120 km, y = time for the trip",
-    "x = width of a rectangle with area 60 cm², y = its length",
-    "x = distance from the start of a 10 km race, y = distance to the finish",
-    "x = number of people who share one bill equally, y = amount for each person",
-  ],
-  [
-    "x = radius of a circle, y = area of the circle",
-    "x = hours of work at a fixed hourly pay, y = total pay",
-    "x = side length of a square, y = perimeter of the square",
-    "x = temperature in °C, y = the same temperature in °F",
-    "x = edge length of a cube, y = volume of the cube",
-  ],
-  [
-    "x = time from the throw of a ball straight up to its landing, y = height of the ball",
-    "x = time during one full turn of a Ferris wheel, y = height of one seat",
-    "x = width of a rectangle with perimeter 40 cm, y = area of the rectangle",
-    "x = time from one high tide to the next high tide, y = depth of the water",
-    "x = time from noon to noon on the next day, y = height of the sun above the horizon",
-  ],
-];
-
 const negativeContexts = rotate(
   (i) => {
     const roll = dice(42, i);
@@ -1459,16 +1261,6 @@ const negativeContexts = rotate(
         [`${name} at x = ${x}`, start - r * x],
       ],
       "Find how much y changes in one minute. Give the rate the correct sign. The domain ends when the motion or the pump stops.",
-    );
-  },
-  (i) => {
-    const code = (i * 7 + 5) % 27;
-    const kinds = [code % 3, Math.floor(code / 3) % 3, Math.floor(code / 9)];
-    const lines = kinds.map((k, j) => PAIRS[k][(i + 2 * j) % 5]);
-    return q(
-      `Find the sign of the rate of change of y with respect to x for each pair of quantities.\n${lines.map((l, j) => `Pair ${j + 1}: ${l}.`).join("\n")}`,
-      kinds.map((k, j) => pick(`Rate for pair ${j + 1}`, RATE_KINDS[k], RATE_KINDS)),
-      "Let x increase from its least value to its greatest value. Follow y during this whole change.",
     );
   },
 );
@@ -1596,7 +1388,7 @@ const rateBehavior = rotate(
     const right = Math.floor(i / 2) % 2 === 1;
     const wanted = behavior(right ? a : -a, a).toLowerCase();
     return q(
-      `Use h(x) = ${vertexForm(a, h, roll(1, 9) * (i % 3 ? 1 : -1))} on ${closed(low, high)}. Find the open interval where the rate of change is ${wanted}. Then describe the rate on the other side of the vertex.`,
+      `The graph of a quadratic function is a parabola with the vertex ${pt([h, roll(1, 9) * (i % 3 ? 1 : -1)])}. It opens ${a > 0 ? "up" : "down"}. Use the interval ${closed(low, high)}. Find the open interval where the rate of change is ${wanted}. Then describe the rate on the other side of the vertex.`,
       [
         ["Left end of the interval", right ? h : low],
         ["Right end of the interval", right ? high : h],
@@ -1644,9 +1436,8 @@ const rateBehavior = rotate(
     const swap = Math.floor(i / 2) % 2 === 1;
     const parts = (swap ? [right, left] : [left, right]) as [number, number][];
     return q(
-      `Let f(x) = ${vertexForm(a, h, k)}. Describe the rate of change on ${open(...parts[0])} and on ${open(...parts[1])}. Give the sign of the rate and tell if the rate increases or decreases.`,
+      `The graph of a quadratic function is a parabola with the vertex ${pt([h, k])}. It opens ${a > 0 ? "up" : "down"}. Describe the rate of change on ${open(...parts[0])} and on ${open(...parts[1])}. Give the sign of the rate and tell if the rate increases or decreases.`,
       [
-        ["Input where the rate of change is 0", h],
         ...parts.map((part, j) =>
           pick(
             `Rate on the ${j ? "second" : "first"} interval, ${open(...part)}`,
@@ -1732,30 +1523,6 @@ const evenOdd = rotate(
         pick("Type of function p", PARITY[kind], PARITY),
       ],
       "Write the negative input in parentheses before you calculate a power. Two outputs can suggest a type. The rule for p(−x) proves it.",
-    );
-  },
-  (i) => {
-    const roll = dice(54, i);
-    const odd = i % 2 === 1;
-    const [x1, x2] = [roll(1, 3), roll(4, 7)];
-    const [y1, y2] = [roll(2, 15) * (roll(0, 1) ? 1 : -1), -roll(2, 15)];
-    const s = odd ? -1 : 1;
-    // The interval is outside the two points, so that they never contradict each other.
-    const start = x2 + roll(1, 3);
-    const end = start + roll(1, 4);
-    const rises = Math.floor(i / 2) % 2 === 0;
-    return q(
-      `A polynomial function p is ${odd ? "odd" : "even"}. Its graph goes through ${pt([x1, y1])} and ${pt([-x2, y2])}. The function ${rises ? "increases" : "decreases"} on the interval ${closed(start, end)}. Use the symmetry of the graph.`,
-      [
-        [`p(−${x1})`, s * y1],
-        [`p(${x2})`, s * y2],
-        pick(
-          `Behavior of p on ${closed(-end, -start)}`,
-          odd === rises ? "Increasing" : "Decreasing",
-          ["Increasing", "Decreasing", "Constant"],
-        ),
-      ],
-      "An even function has symmetry across the y-axis. An odd function has symmetry about the origin. Sketch the point or the part of the graph on the other side.",
     );
   },
 );
@@ -1882,26 +1649,6 @@ const zerosWithMultiplicity = rotate(
     );
   },
   (i) => {
-    const roll = dice(59, i);
-    const k = roll(2, 9);
-    const outer = i % 3 === 0 ? 2 : 1;
-    const m = roll(1, 4);
-    const side = i % 2 ? 1 : -1;
-    const c = roll(2, 6) * (roll(0, 1) ? 1 : -1);
-    const square = `(x² − ${k * k})${outer === 2 ? "²" : ""}`;
-    const single = factor(1, side * k, m);
-    return q(
-      `Find all real zeros of g(x) = ${lead(c)}${i % 4 < 2 ? square + single : single + square}. Factor completely first. Then give the multiplicity of each zero.`,
-      [
-        ["Smaller zero", -k],
-        ["Multiplicity of the smaller zero", outer + (side < 0 ? m : 0)],
-        ["Larger zero", k],
-        ["Multiplicity of the larger zero", outer + (side > 0 ? m : 0)],
-      ],
-      "Write the difference of squares as a product of two linear factors. Then collect the equal factors.",
-    );
-  },
-  (i) => {
     const roll = dice(60, i);
     const z = [-roll(1, 7), 0, roll(1, 7)];
     const m = [roll(1, 5), roll(1, 3), roll(1, 5)];
@@ -1953,7 +1700,10 @@ export const b55: SkillQuestions[] = [
   },
   { id: "math.us-hs.skill.determine-rate-of-change-sign-from-graphs", make: rateSigns },
   { id: "math.us-hs.skill.identify-function-sign-on-intervals-from-graphs", make: functionSigns },
-  { id: "math.us-hs.skill.select-a-graph-that-models-a-physical-context", make: contextGraphs },
+  {
+    id: "math.us-hs.skill.select-a-graph-that-models-a-physical-context",
+    make: unrepeated(contextGraphs),
+  },
   { id: "math.us-hs.skill.compare-pointwise-rates-of-change-from-graphs", make: pointRates },
   { id: "math.us-hs.skill.compare-rates-of-change-across-intervals", make: intervalRates },
   {

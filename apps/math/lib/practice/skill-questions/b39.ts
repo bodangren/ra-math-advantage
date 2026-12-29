@@ -414,19 +414,21 @@ const pythagoreanDistance = rotate(
     ];
     const kind = i % 4;
     const work = [
-      `${x} + ${y} = ${x + y}`,
-      `${x}² + ${y}² = ${x * x + y * y}`,
-      `√(${Math.max(x, y)}² − ${Math.min(x, y)}²) ≈ ${tenth(Math.sqrt(Math.abs(x * x - y * y)))}`,
-      `√(2·${x} + 2·${y}) ≈ ${tenth(Math.sqrt(2 * (x + y)))}`,
+      x + y,
+      x * x + y * y,
+      tenth(Math.sqrt(Math.abs(x * x - y * y))),
+      tenth(Math.sqrt(2 * (x + y))),
     ][kind];
     return q(
-      `A student finds the distance from A${point(a)} to B${point(move(a, [dx, dy]))}. The student writes ${work}. Compare this work with the Pythagorean Theorem. Find the error and the correct distance.`,
+      `A student finds the distance from A${point(a)} to B${point(move(a, [dx, dy]))}. The student gets ${work}${kind > 1 ? ", rounded to the nearest tenth" : ""}. This answer is wrong. Find the legs of the right triangle and the correct distance. Then find the error.`,
       [
+        ["Length of the horizontal leg", x],
+        ["Length of the vertical leg", y],
         ["Error", errors[kind], errors],
         ["Square of the correct distance", x * x + y * y],
         ["Correct distance", size([x, y])],
       ],
-      "Draw a right triangle with a horizontal leg and a vertical leg. The distance AB is its hypotenuse.",
+      "Draw a right triangle with a horizontal leg and a vertical leg. AB is its hypotenuse. Do each wrong calculation in the list and compare the result with the answer of the student.",
     );
   },
   (i) => {
@@ -949,7 +951,7 @@ const straightParts = later(() =>
   ).slice(0, 240),
 );
 
-const angleAddition = rotate(
+const angleBisectors = rotate(
   (i) => {
     const [x, h, a, c] = at(bisected, i);
     const [p, v, r, d] = at(ANGLES, i);
@@ -974,6 +976,9 @@ const angleAddition = rotate(
       "Compare the whole angle with one of its two equal parts. How many parts make the whole angle?",
     );
   },
+);
+
+const angleAddition = rotate(
   (i) => {
     const [x, m1, m2, a, c] = at(twoParts, i);
     const [p, v, r, d] = at(ANGLES, i + 2);
@@ -1001,16 +1006,17 @@ const angleAddition = rotate(
     );
   },
   (i) => {
-    const whole = 68 + 6 * ((i * 5) % 14);
-    const [p, v, r, d] = at(ANGLES, i + 4);
-    const known = 11 + ((i * 7) % 16);
+    const [x, m1, m2, a, c] = at(twoParts, i + 100);
+    const [p, v, r, d] = at(ANGLES, i);
+    const middle = 15 + ((i * 7) % 20);
     return q(
-      `Ray ${v}${d} bisects ∠${p}${v}${r}, and m∠${p}${v}${r} = ${whole}°. Ray ${v}O is in the interior of ∠${p}${v}${d}, and m∠${p}${v}O = ${known}°. Find m∠O${v}${d} and m∠O${v}${r}.`,
+      `Rays ${v}${d} and ${v}O divide ∠${p}${v}${r} into three angles. m∠${p}${v}${r} = ${m1 + middle + m2}°, m∠${p}${v}${d} = (${linear(a, x, m1)})°, m∠${d}${v}O = ${middle}° and m∠O${v}${r} = (${linear(c, x, m2)})°. Find x and the two unknown measures.`,
       [
-        [`m∠O${v}${d} in degrees`, whole / 2 - known],
-        [`m∠O${v}${r} in degrees`, whole - known],
+        ["x", x],
+        [`m∠${p}${v}${d} in degrees`, m1],
+        [`m∠O${v}${r} in degrees`, m2],
       ],
-      "Make a sketch with the four rays in order. First find the measure of each half of the whole angle.",
+      "The three parts together make the whole angle. Write one equation with a sum of three terms.",
     );
   },
 );
@@ -1277,14 +1283,6 @@ const pairSums = later(() =>
     ),
   ).slice(0, 240),
 );
-const supplementOfComplement = later(() =>
-  spread(
-    grid(range(15, 80), [2, 3, 4, 5, 6]).filter(([a, k]) => {
-      const r = 180 - a - k * (90 - a);
-      return r % 2 === 0 && Math.abs(r) <= 40;
-    }),
-  ).slice(0, 240),
-);
 const multiplePairs = later(() =>
   spread(
     grid(range(8, 60), [2, 3, 4, 5], [-24, -18, -15, -12, -9, -6, 6, 9, 10, 12, 15, 18, 20]).filter(
@@ -1292,10 +1290,47 @@ const multiplePairs = later(() =>
     ),
   ).slice(0, 240),
 );
-const WORDS = ["", "", "2", "3", "4", "5", "6"];
 const moreOrLess = (r: number) => `${Math.abs(r)}° ${r < 0 ? "less" : "more"} than`;
 
 const angleRelationships = rotate(
+  (i) => {
+    const [x, m, a, c, total] = at(pairSums, i);
+    return q(
+      `∠P and ∠Q are ${total === 90 ? "complementary" : "supplementary"}. m∠P = (${linear(a, x, m)})° and m∠Q = (${linear(c, x, total - m)})°. Find x and the two measures.`,
+      [
+        ["x", x],
+        ["m∠P in degrees", m],
+        ["m∠Q in degrees", total - m],
+      ],
+      "First decide which sum the angle pair must have. Then add the two expressions.",
+    );
+  },
+  (i) => {
+    const [x, m, a, c] = at(straightParts, i + 120);
+    return q(
+      `Lines KM and LN cross at R. ∠KRL and ∠LRM form a linear pair. m∠KRL = (${linear(a, x, m)})° and m∠LRM = (${linear(c, x, 180 - m)})°. Find x and the two measures.`,
+      [
+        ["x", x],
+        ["m∠KRL in degrees", m],
+        ["m∠LRM in degrees", 180 - m],
+      ],
+      "The two angles of a linear pair are on one straight line. What is the sum of their measures?",
+    );
+  },
+);
+const verticalAngles = (i: number) => {
+  const [x, m, a, c] = at(verticalPairs, i);
+  return q(
+    `Lines AB and CD cross at E. m∠AEC = (${linear(a, x, m)})° and m∠BED = (${linear(c, x, m)})°. Find x, m∠AEC and m∠CEB.`,
+    [
+      ["x", x],
+      ["m∠AEC in degrees", m],
+      ["m∠CEB in degrees", 180 - m],
+    ],
+    "Make a sketch. Find the pair of angles that are opposite each other. ∠AEC and ∠CEB are on one straight line.",
+  );
+};
+const anglePairsInWords = rotate(
   (i) => {
     const total = i % 2 ? 180 : 90;
     const d = total === 90 ? 10 + ((i * 11) % 67) : 21 + ((i * 17) % 121);
@@ -1310,53 +1345,10 @@ const angleRelationships = rotate(
     );
   },
   (i) => {
-    const [x, m, a, c] = at(verticalPairs, i);
-    return q(
-      `Lines AB and CD cross at E. m∠AEC = (${linear(a, x, m)})° and m∠BED = (${linear(c, x, m)})°. Find x, m∠AEC and m∠CEB.`,
-      [
-        ["x", x],
-        ["m∠AEC in degrees", m],
-        ["m∠CEB in degrees", 180 - m],
-      ],
-      "Make a sketch. Find the pair of angles that are opposite each other. ∠AEC and ∠CEB are on one straight line.",
-    );
-  },
-  (i) => {
-    const [x, m, a, c, total] = at(pairSums, i);
-    const [text, one, two] =
-      total === 90
-        ? ["∠P and ∠Q are complementary.", "P", "Q"]
-        : i % 2
-          ? ["∠P and ∠Q are supplementary.", "P", "Q"]
-          : ["Lines KM and LN cross at R. ∠KRL and ∠LRM form a linear pair.", "KRL", "LRM"];
-    return q(
-      `${text} m∠${one} = (${linear(a, x, m)})° and m∠${two} = (${linear(c, x, total - m)})°. Find x and the two measures.`,
-      [
-        ["x", x],
-        [`m∠${one} in degrees`, m],
-        [`m∠${two} in degrees`, total - m],
-      ],
-      "First decide which sum the angle pair must have. Then add the two expressions.",
-    );
-  },
-  (i) => {
-    const [a, k] = at(supplementOfComplement, i);
-    const r = 180 - a - k * (90 - a);
-    return q(
-      `The measure of the supplement of ∠A is ${r === 0 ? "" : `${moreOrLess(r)} `}${WORDS[k]} times the measure of the complement of ∠A. Find the measures.`,
-      [
-        ["m∠A in degrees", a],
-        ["Measure of the complement in degrees", 90 - a],
-        ["Measure of the supplement in degrees", 180 - a],
-      ],
-      "Let x be the measure of ∠A. Write the complement and the supplement with x.",
-    );
-  },
-  (i) => {
     const [b, k, r] = at(multiplePairs, i);
     const total = b * (k + 1) + r;
     return q(
-      `${total === 90 ? "Two angles are complementary" : i % 2 ? "Two angles form a linear pair" : "Two angles are supplementary"}. The measure of the first angle is ${moreOrLess(r)} ${WORDS[k]} times the measure of the second angle. Find the two measures.`,
+      `${total === 90 ? "Two angles are complementary" : i % 2 ? "Two angles form a linear pair" : "Two angles are supplementary"}. The measure of the first angle is ${moreOrLess(r)} ${k} times the measure of the second angle. Find the two measures.`,
       [
         ["First angle in degrees", k * b + r],
         ["Second angle in degrees", b],
@@ -1377,19 +1369,6 @@ const rightParts = later(() =>
         90 - m - c * x !== 0 &&
         Math.abs(m - a * x) < 32 &&
         Math.abs(90 - m - c * x) < 32,
-    ),
-  ).slice(0, 240),
-);
-const rightAngles = later(() =>
-  spread(
-    grid(range(6, 30), [2, 3, 4, 5, 6, 7], range(5, 40), [2, 3, 5, 8, 9]).filter(
-      ([a, k, b, l]) =>
-        k !== l &&
-        a !== b &&
-        90 - a * k !== 0 &&
-        90 - l * b !== 0 &&
-        Math.abs(90 - a * k) < 60 &&
-        Math.abs(90 - l * b) < 60,
     ),
   ).slice(0, 240),
 );
@@ -1430,14 +1409,15 @@ const perpendicularLines = rotate(
     );
   },
   (i) => {
-    const [a, k, b, l] = at(rightAngles, i);
+    const [x, m, a, c] = at(rightParts, i + 100);
     return q(
-      `Lines WX and YZ intersect at V. m∠WVY = (${linear(k, a, 90, "a")})° and m∠XVY = (${linear(l, b, 90, "b")})°. Find the values of a and b that make the lines perpendicular.`,
+      `Lines WX and YZ intersect at V. Point T is in the interior of ∠WVY. m∠WVT = (${linear(a, x, m, "a")})° and m∠TVY = (${linear(c, x, 90 - m, "a")})°. Find the value of a that makes the lines perpendicular. Then find the measures of the two angles for this value.`,
       [
-        ["a", a],
-        ["b", b],
+        ["a", x],
+        ["m∠WVT in degrees", m],
+        ["m∠TVY in degrees", 90 - m],
       ],
-      "If two lines are perpendicular, what is the measure of each of the four angles? Write one equation for each angle.",
+      "If two lines are perpendicular, what is the measure of ∠WVY? The two parts together must have this measure.",
     );
   },
   (i) => {
@@ -1491,20 +1471,6 @@ const QUADS = [
   "Rhombus, not a square",
   "Parallelogram, not a rectangle or a rhombus",
   "Trapezoid with only one pair of parallel sides",
-];
-const rightLegs = [
-  [4, 3],
-  [5, 5],
-  [6, 8],
-  [12, 5],
-  [7, 7],
-  [4, 9],
-  [3, 3],
-  [8, 6],
-  [2, 7],
-  [6, 6],
-  [5, 3],
-  [9, 12],
 ];
 /** Distances from the foot of the height to the two ends of the base, then the height. */
 const slantTriangles = [
@@ -1585,24 +1551,30 @@ const figure = (kind: string, points: Point[], name: string, options: string[], 
       ["Area in cm²", area],
     ],
     kind === "triangle"
-      ? "Find the three side lengths. Use slopes to look for a right angle. A horizontal or vertical side is a good base."
+      ? "Find the three side lengths. Use the slopes of the sides to look for a right angle. For a right triangle, use the two legs for the area. For another triangle, use a horizontal or vertical side as the base."
       : "Use slopes to find parallel and perpendicular sides. Then compare the side lengths.",
   );
 
-const figuresFromVertices = rotate(
-  (i) => {
-    const [a, b] = at(rightLegs, i);
-    const points = place(
+/** A right triangle whose legs are not horizontal or vertical. */
+const rightTriangle = ([a, b, k]: number[], i: number, start: Point) =>
+  figure(
+    "triangle",
+    place(
       [
-        [0, b],
+        [a, b],
         [0, 0],
-        [a, 0],
+        [-k * b, k * a],
       ],
       i,
-      at(SHIFTS, i + 2),
-    );
-    return figure("triangle", points, TRIANGLES[a === b ? 1 : 0], TRIANGLES, (a * b) / 2);
-  },
+      start,
+    ),
+    TRIANGLES[k === 1 ? 1 : 0],
+    TRIANGLES,
+    (k * (a * a + b * b)) / 2,
+  );
+
+const figuresFromVertices = rotate(
+  (i) => rightTriangle(at(tilted, i), i, at(SHIFTS, i + 2)),
   (i) => {
     const [a, b, k] = at(tilted, i);
     const points = place(
@@ -1658,24 +1630,7 @@ const figuresFromVertices = rotate(
     );
     return figure("quadrilateral", points, QUADS[4], QUADS, ((long + short) * h) / 2);
   },
-  (i) => {
-    const center = at(SHIFTS, i + 27);
-    const change: Point = i % 3 === 0 ? signed(i + 1) : i % 3 === 1 ? [2 + i, 0] : [0, 3 + i];
-    const r = size(change);
-    const diameter = i % 2 === 1;
-    const start = diameter ? move(center, [-change[0], -change[1]]) : center;
-    return q(
-      diameter
-        ? `A circle on a grid has a diameter with endpoints ${point(start)} and ${point(move(center, change))}. Each unit is 1 m. Find the circumference and the area of the circle. Give each answer to the nearest tenth. Use the π key, not 3.14.`
-        : `A circle on a grid has center ${point(center)} and goes through the point ${point(move(center, change))}. Each unit is 1 m. Find the circumference and the area of the circle. Give each answer to the nearest tenth. Use the π key, not 3.14.`,
-      [
-        ["Radius in m", r],
-        ["Circumference in m, to the nearest tenth", tenth(2 * Math.PI * r)],
-        ["Area in m², to the nearest tenth", tenth(Math.PI * r * r)],
-      ],
-      "Find the radius from the two points first. Do not mix the radius and the diameter.",
-    );
-  },
+  (i) => rightTriangle(at(tilted, i * 5 + 3), i + 1, at(SHIFTS, i + 27)),
 );
 
 // ---------- 443: perimeter, circumference and area ----------
@@ -1922,8 +1877,6 @@ const baseSearch = parts(10, [6, 9, 5, 12, 7, 10, 8.4], [27, 33, 18, 45, 15, 60,
 const radiusSearch = parts(10, [4, 6.5, 3.2, 8, 5.4, 2.7, 7.1], [9, 12, 7, 15, 10, 8, 14, 20]);
 const heightSearch = parts(10, [3, 5, 4, 7, 6, 2, 9], [8, 11, 5, 14, 9, 12, 6, 10]);
 const boxSearch = parts(10, [6, 9, 4, 10, 7, 12], [5, 3, 8, 2, 11], [7, 4.5, 6, 12, 8.5, 10, 3]);
-const cubeSides = [4, 7, 2.5, 10, 6, 3.5, 9, 12, 5, 8];
-
 const missingMeasure = rotate(
   (i) => {
     const [s, l] = at(slantSearch, i);
@@ -1954,44 +1907,35 @@ const missingMeasure = rotate(
   },
   (i) => {
     const [r, h] = at(heightSearch, i);
-    const surface = i % 2 === 0;
+    const open = i % 2 === 1;
     return q(
-      surface
-        ? `A closed cylinder has a radius of ${r} m. Its surface area is ${2 * r * (r + h)}π m². Find the height.`
-        : `A cylinder has a base diameter of ${2 * r} m. Its volume is ${r * r * h}π m³. Find the height.`,
+      `A ${open ? "cylinder is open at the top. It has one circular base with" : "closed cylinder has"} a radius of ${r} m. Its surface area is ${(open ? r * r : 2 * r * r) + 2 * r * h}π m². Find the height.`,
       [["Height in meters", h]],
-      surface
-        ? "Subtract the areas of the two circles from the surface area. The rest is the curved part."
-        : "Find the radius and the base area first. Keep π as a factor.",
+      open
+        ? "Subtract the area of the one circle from the surface area. The rest is the curved part."
+        : "Subtract the areas of the two circles from the surface area. The rest is the curved part.",
     );
   },
   (i) => {
     const [l, w, h] = at(boxSearch, i);
-    const surface = i % 2 === 1;
     return q(
-      surface
-        ? `A closed rectangular prism has a base of ${l} ft by ${w} ft. Its surface area is ${2 * (l * w + l * h + w * h)} ft². Find its height and its volume.`
-        : `A closed rectangular prism has a base of ${l} ft by ${w} ft. Its volume is ${l * w * h} ft³. Find its height and its surface area.`,
+      `A closed rectangular prism has a base of ${l} ft by ${w} ft. Its surface area is ${2 * (l * w + l * h + w * h)} ft². Find its height and its volume.`,
       [
         ["Height in feet", h],
-        surface
-          ? ["Volume in ft³", l * w * h]
-          : ["Surface area in ft²", 2 * (l * w + l * h + w * h)],
+        ["Volume in ft³", l * w * h],
       ],
-      surface
-        ? "The top and the bottom use a part of the surface area. The four other faces have the unknown height."
-        : "Divide the volume by the area of the base to get the unknown dimension.",
+      "The top and the bottom use a part of the surface area. The four other faces have the unknown height.",
     );
   },
   (i) => {
-    const s = at(cubeSides, i);
+    const [l, w, h] = at(boxSearch, i * 3 + 2);
     return q(
-      `The surface area of a cube is ${6 * s * s} cm². Find the length of one edge and the volume of the cube.`,
+      `A box is a rectangular prism with no top. Its base is ${l + 1} cm by ${w} cm. The area of the bottom and the four sides together is ${(l + 1) * w + 2 * (l + 1) * h + 2 * w * h} cm². Find the height and the volume of the box.`,
       [
-        ["Length of one edge in cm", s],
-        ["Volume in cm³", s ** 3],
+        ["Height in cm", h],
+        ["Volume in cm³", (l + 1) * w * h],
       ],
-      "All six faces of a cube are equal squares. Find the area of one face first.",
+      "Subtract the area of the bottom first. The rest is the area of the four sides. Each side has the unknown height.",
     );
   },
 );
@@ -2361,8 +2305,14 @@ export const b39: SkillQuestions[] = [
   skill("locate-a-point-that-divides-a-segment-on-a-number-line-in-a", numberLineRatio),
   skill("find-the-coordinates-of-a-missing-endpoint-when-the-midpoint", missingEndpoint),
   skill("apply-the-angle-addition-postulate-and-the-definition-of-an", angleAddition),
+  skill("use-an-angle-bisector-to-find-angle-measures-with-an-equation", angleBisectors),
   skill("identify-and-name-the-parts-of-an-angle-including-the-vertex", angleParts),
   skill("solve-problems-involving-complementary-supplementary-and-ver", angleRelationships),
+  skill("find-angle-measures-with-vertical-angles-and-an-equation", verticalAngles),
+  skill(
+    "find-complementary-or-supplementary-angles-from-a-description-in-words",
+    anglePairsInWords,
+  ),
   skill("use-the-fact-that-perpendicular-lines-form-right-angles-to-w", perpendicularLines),
   skill("apply-coordinate-geometry-to-identify-figures-from-vertices", figuresFromVertices),
   skill("calculate-the-perimeter-circumference-and-area-of-two-dimens", twoDimensional),

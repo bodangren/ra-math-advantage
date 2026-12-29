@@ -814,15 +814,15 @@ const simplifyAlgebra = rotate(
     const v = at(LETTERS, i + 2);
     const [a, b, c, d] = [pick(i, 5, 7, 3), pick(i, 3, 8, 2), pick(i, 7, 9, 2), pick(i, 5, 6, 3)];
     const high = i % 2 ? "³" : "²";
-    const B = b - d || 4;
+    const B = a * b - d || 4;
     const [none, ...some] = at(SIMPLIFIED, i);
     return q(
-      `Part 1: Simplify ${lin([a, v + high], [B + d, v], [c, v + high], [-d, v])}. Write the answer as A${v}${high} + B${v}. Part 2: Find the expression that has no like terms.`,
+      `Part 1: Simplify ${a}(${lin([1, v + high], [b, v])}) + ${lin([c, v + high], [B - a * b, v])}. Write the answer as A${v}${high} + B${v}. Part 2: Find the expression that has no like terms.`,
       [
         ...parts(["Part 1: A", "Part 1: B"], [a + c, B]),
         choice("Part 2: already simplified", none, ...some),
       ],
-      "Like terms have the same letter with the same exponent. Add the coefficients of like terms. Do not change the exponents.",
+      "Multiply each term in the parentheses first. Like terms have the same letter with the same exponent. Add the coefficients of like terms. Do not change the exponents.",
     );
   },
 );
@@ -1781,6 +1781,34 @@ const bothSides = rotate(
 
 // ---------- 23: proportions ----------
 
+/** One variable term and no variable expression. */
+const simpleProportions = (i: number) => {
+  const [p, r] = at(
+    [
+      [3, 7],
+      [5, 2],
+      [4, 9],
+      [2, 11],
+      [7, 5],
+      [8, 3],
+      [5, 6],
+    ],
+    i,
+  );
+  const j = pick(i, 1, 3, 3);
+  const l = i % 2 ? j + 1 : j - 1;
+  const [high, low] = [pick(i, 7, 9, 3) + 0.5, round(pick(i, 5, 7, 5) + 0.8, 1)];
+  const k = pick(i, 1, 4, 2);
+  const one = i % 4 < 2 ? `${p * j}/x = ${p * l}/${r * l}` : `${r * l}/${p * l} = x/${p * j}`;
+  return q(
+    `Solve each proportion. Part 1: ${one}. Part 2: w/${k} = ${high}/${low}. Round the answer of part 2 to the nearest hundredth.`,
+    [
+      ["x", r * j],
+      ["w, to the nearest hundredth", round((k * high) / low)],
+    ],
+    "Multiply the numerator of each ratio by the denominator of the other ratio. Then divide by the coefficient of the variable.",
+  );
+};
 const proportions = rotate(
   (i) => {
     const [b, d] = at(
@@ -1806,32 +1834,6 @@ const proportions = rotate(
         ["Value of each ratio", t],
       ],
       "Set the cross products equal. Each numerator is one group. Multiply all its terms.",
-    );
-  },
-  (i) => {
-    const [p, r] = at(
-      [
-        [3, 7],
-        [5, 2],
-        [4, 9],
-        [2, 11],
-        [7, 5],
-        [8, 3],
-        [5, 6],
-      ],
-      i,
-    );
-    const j = pick(i, 1, 3, 3);
-    const l = i % 2 ? j + 1 : j - 1;
-    const [top, bottom] = [pick(i, 7, 9, 3) + 0.5, round(pick(i, 5, 7, 5) + 0.8, 1)];
-    const k = pick(i, 1, 4, 2);
-    return q(
-      `Solve each proportion. Part 1: ${p * j}/x = ${p * l}/${r * l}. Part 2: w/${k} = ${top}/${bottom}. Round the answer of part 2 to the nearest hundredth.`,
-      [
-        ["x", r * j],
-        ["w, to the nearest hundredth", round((k * top) / bottom)],
-      ],
-      "Multiply the numerator of each ratio by the denominator of the other ratio. Then solve the equation.",
     );
   },
   (i) => {
@@ -1959,13 +1961,6 @@ const letterForms: ((b: number) => Phrase)[] = [
 ];
 const realFormulas: Phrase[] = [
   [
-    "P = 2l + 2w for l (rectangle)",
-    "l = (P − 2w)/2",
-    "l = P − w",
-    "l = (P + 2w)/2",
-    "l = P/2 − 2w",
-  ],
-  [
     "A = (1/2)h(a + b) for h (trapezoid)",
     "h = 2A/(a + b)",
     "h = A/(2(a + b))",
@@ -1974,35 +1969,28 @@ const realFormulas: Phrase[] = [
   ],
   ["V = lwh for h (box)", "h = V/(lw)", "h = V − lw", "h = Vlw", "h = lw/V"],
   ["a = h/b for b (batting average)", "b = h/a", "b = ah", "b = a/h", "b = h − a"],
-  ["C = 2πr for r (circle)", "r = C/(2π)", "r = 2πC", "r = C − 2π", "r = 2C/π"],
-  [
-    "F = (9/5)C + 32 for C (temperature)",
-    "C = (5/9)(F − 32)",
-    "C = (5/9)F − 32",
-    "C = (9/5)(F − 32)",
-    "C = (5/9)(F + 32)",
-  ],
   ["I = Prt for r (interest)", "r = I/(Pt)", "r = I − Pt", "r = IPt", "r = Pt/I"],
   ["d = rt for t (motion)", "t = d/r", "t = dr", "t = r/d", "t = d − r"],
   ["A = (1/2)bh for b (triangle)", "b = 2A/h", "b = A/(2h)", "b = 2Ah", "b = 2A − h"],
   ["y = mx + b for m (line)", "m = (y − b)/x", "m = y/x − b", "m = (y + b)/x", "m = x(y − b)"],
   ["S = 2πrh for h (cylinder side)", "h = S/(2πr)", "h = S − 2πr", "h = 2πr/S", "h = 2πrS"],
+  ["D = m/V for V (density)", "V = m/D", "V = mD", "V = D/m", "V = m − D"],
   ["V = (1/3)Bh for B (pyramid)", "B = 3V/h", "B = V/(3h)", "B = 3Vh", "B = 3V − h"],
 ];
 
+/** Each question has a letter as the coefficient or the divisor of the given variable. */
 const literalEquations = rotate(
   (i) => {
-    const b = (i % 2 ? 1 : -1) * at([2, 4, 5, 3, 8], i);
+    const b = at([2, 4, 5, 3, 8], i);
     const start = pick(i, 5, 7, 2);
-    const a = start === Math.abs(b) ? start + 1 : start;
+    const a = start === b ? start + 1 : start;
     const c = pick(i, 7, 11, 1);
+    const s = i % 2 ? 1 : -1;
+    const [two, correct, ...wrong] = at(letterForms, [0, 3, 1, 5, 4][i % 5])(c + 2);
     return q(
-      `Solve ${lin([a, "x"], [b, "y"])} = ${c} for y. Write the answer as y = Ax + B. ${FRACTION_NOTE}`,
-      [
-        ["A", -a / b],
-        ["B", c / b],
-      ],
-      "Move the term with x to the other side. Then divide every term by the coefficient of y.",
+      `Part 1: Solve ${lin([a, "x"], [s * b, "y"])} = ${c} for y. Write the answer as y = (Ax + B)/${b}. Part 2: Solve ${two}. No divisor is 0.`,
+      [["Part 1: A", -s * a], ["Part 1: B", s * c], choice("Part 2", correct, ...wrong)],
+      "Move all terms without the given variable to the other side. Then divide the full side by the coefficient of this variable.",
     );
   },
   (i) => {
@@ -2016,42 +2004,18 @@ const literalEquations = rotate(
     );
   },
   (i) => {
-    const [m, k] = [pick(i, 5, 7, 2), pick(i, 3, 5, 3)];
-    const minus = i % 2 === 0;
-    const [x, y] = at(
-      [
-        ["a", "b"],
-        ["c", "d"],
-        ["m", "t"],
-        ["r", "q"],
-      ],
-      i,
-    );
-    const right = m + (minus ? k : -k) * (i % 3 ? 1 : 2) || 1;
-    // m·x ± y = right·x
-    const [j, n] = [pick(i, 5, 6, 3), pick(i, 7, 5, 1)];
-    return q(
-      `Solve each equation for ${x}. Write the answers as ${x} = N${y}. Part 1: ${lin([m, x], [minus ? -1 : 1, y])} = ${lin([right, x])}. Part 2: ${lin([j, y], [-n, x])} = ${lin([2, x])}. ${FRACTION_NOTE}`,
-      [
-        ["Part 1: N", (minus ? 1 : -1) / (m - right)],
-        ["Part 2: N", j / (n + 2)],
-      ],
-      `The variable ${x} is in two terms. Collect these terms on one side and combine them. Then divide by the coefficient.`,
-    );
-  },
-  (i) => {
     const [k, b] = [pick(i, 5, 7, 3), (i % 2 ? -1 : 1) * pick(i, 7, 12, 4)];
     const [top, bottom] = at(FACTORS, i + 1);
     const s = i % 3 ? 1 : -1;
     return q(
-      `Part 1: Solve (${lin([1, "df"], [b, ""])})/${k} = g for f. Write the answer as f = (Ag + B)/d, with d ≠ 0. Part 2: Solve r = (${top}/${bottom})t ${s > 0 ? "+" : "−"} v for t. Write the answer as t = Mr + Nv. ${FRACTION_NOTE}`,
+      `Part 1: Solve (${lin([1, "df"], [b, ""])})/${k} = g for f. Write the answer as f = (Ag + B)/d, with d ≠ 0. Part 2: Solve r = (${top}/${bottom})t ${s > 0 ? "+" : "−"} v for t. Write the answer as t = M(r + Nv). ${FRACTION_NOTE}`,
       [
         ["Part 1: A", k],
         ["Part 1: B", -b],
         ["Part 2: M", bottom / top],
-        ["Part 2: N", (-s * bottom) / top],
+        ["Part 2: N", -s],
       ],
-      "In part 1, undo the division first. In part 2, isolate the term with t. Then multiply each term by the reciprocal of the fraction.",
+      "In part 1, undo the division first. In part 2, isolate the term with t. Then multiply the full side by the reciprocal of the fraction.",
     );
   },
   (i) => {
@@ -2066,8 +2030,8 @@ const literalEquations = rotate(
       i,
     );
     return q(
-      `Part 1: Solve the formula ${formula}. Part 2: The total cost of x ${item} and y ${second} is T = ${a}x + ${b}y dollars. Solve for y. Write the answer as y = MT + Nx. ${FRACTION_NOTE}`,
-      [choice("Part 1", right, ...others), ["Part 2: M", 1 / b], ["Part 2: N", -a / b]],
+      `Part 1: Solve the formula ${formula}. Part 2: The total cost of x ${item} and y ${second} is T = ${a}x + ${b}y dollars. Solve for y. Write the answer as y = (T + Nx)/D.`,
+      [choice("Part 1", right, ...others), ["Part 2: N", -a], ["Part 2: D", b]],
       "Treat all other letters as numbers. Undo additions first. Then undo multiplications. A fraction factor needs its reciprocal.",
     );
   },
@@ -2424,45 +2388,10 @@ const BEHAVIOR = ["It increases", "It decreases", "It stays constant"];
 
 const variablesAndAxes = rotate(
   (i) => {
-    const s = at(situations, i);
-    const [lines, scale] = [pick(i, 5, 8, 3), at(s.yScales, i + Math.floor(i / 3))];
-    const [across, wide] = [pick(i, 7, 9, 2), at(s.xScales, i + Math.floor(i / 2))];
-    return q(
-      `${s.story}. You put the data on a graph. On the horizontal axis, each grid line adds ${amount(wide, s.units[0])}. On the vertical axis, each grid line adds ${scale} ${s.units[1]}. Both axes start at 0. A point is ${across} grid lines to the right of the origin and ${lines} grid lines above it. Find the variable and the two values that the point shows.`,
-      [
-        variableField(s, i % 2 === 0),
-        [`Value on the horizontal axis (${s.units[0]})`, across * wide],
-        [`Value on the vertical axis (${s.units[1]})`, lines * scale],
-      ],
-      "The dependent variable changes because the other variable changes. For the values, count the grid lines and use the scale of each axis.",
-    );
-  },
-  (i) => {
-    const s = at(wideRange, i + 5);
-    const scale = at(s.yScales, i + Math.floor(i / 10));
-    const j = SCALES.indexOf(scale);
-    const from = Math.max(0, j - 1 - (i % 2));
-    const lines = 8 + (i % 3) * 2;
-    const top = Math.ceil(scale * lines * at([0.9, 0.86, 0.95, 0.88], i));
-    const value = scale * pick(i, 5, 6, 2);
-    return q(
-      `${s.story}. The greatest value of the dependent variable is ${top} ${s.units[1]}. The vertical axis starts at 0 and has ${lines} grid lines above 0. Choose the smallest scale in the list that shows all the data. Then find the position of the value ${value} on this axis.`,
-      [
-        variableField(s, i % 2 === 1),
-        [
-          `Smallest scale that fits (${s.units[1]} for each grid line)`,
-          String(scale),
-          SCALES.slice(from, from + 4).map(String),
-        ],
-        [`Number of grid lines from 0 to ${value}`, value / scale],
-      ],
-      "Multiply each scale by the number of grid lines. The product must not be less than the greatest value.",
-    );
-  },
-  (i) => {
     const [story, quantity, unit, time] = at(graphs, i);
-    const [a, b, c] = [pick(i, 1, 3, 2), pick(i, 3, 4, 2), pick(i, 2, 3, 1)];
-    const top = pick(i, 5, 6, 4);
+    const lap = Math.floor(i / 12);
+    const [a, b, c] = [pick(i, 1, 3, 2), pick(i + lap, 3, 4, 2), pick(i, 2, 3, 1)];
+    const top = pick(i + lap, 5, 6, 4);
     const start = i % 3 === 1 ? 1 : 0;
     const order = Math.floor(i / 2) % 3;
     // The order of the three parts changes: up–flat–down, flat–up–down or up–down–flat.
@@ -2481,7 +2410,7 @@ const variablesAndAxes = rotate(
     const change = heights[part + 1] - heights[part];
     const flat = [1, 0, 2][order];
     return q(
-      `${story}. The horizontal axis shows the time in ${time}. Read the scales and describe the graph.`,
+      `${story}. The horizontal axis shows the time in ${time}. Read the two axes and describe the graph.`,
       [
         [
           `Behavior of the ${quantity} from ${times[part]} to ${times[part + 1]} ${time}`,
@@ -2506,9 +2435,6 @@ const variablesAndAxes = rotate(
     const wide = s.xScales[0];
     const n = pick(i, 1, 4, 2) - (i >= pointSituations.length ? 1 : 0);
     const [x, y] = [n * wide, start + change * n];
-    // The point is on a line or halfway between two lines.
-    const fits = [2, ...s.yScales].filter((n) => (2 * y) % n === 0 && y / n <= 20);
-    const scale = at(fits, i);
     const points = [0, n, n + 1].map((k) => `(${k * wide}, ${start + change * k})`);
     const meaning = (a: number, b: number) =>
       `The horizontal value is ${a} ${xUnit} and the vertical value is ${b} ${yUnit}`;
@@ -2516,7 +2442,7 @@ const variablesAndAxes = rotate(
       `${on ? "On" : "Not on"} the graph. At 0 ${xUnit}, the vertical value is ${value} ${yUnit}`;
     const other = start || Math.abs(change);
     return q(
-      `${s.story}. The graph has the independent variable on the horizontal axis. It contains the points ${points.join(", ")}. On the vertical axis, each grid line adds ${amount(scale, yUnit)}. Find the meaning and the position of the point (${x}, ${y}). A position can be between two lines, for example 3.5. Then decide if the graph contains the origin.`,
+      `${s.story}. The graph has the independent variable on the horizontal axis. It contains the points ${points.join(", ")}. Find the meaning of the point (${x}, ${y}). Then decide if the graph contains the origin.`,
       [
         choice(
           `Meaning of the point (${x}, ${y})`,
@@ -2525,7 +2451,6 @@ const variablesAndAxes = rotate(
           `The vertical value increases by ${y} ${yUnit} for each of ${x} ${xUnit}`,
           `The vertical value is ${x} times ${y} ${yUnit}`,
         ),
-        [`Number of grid lines from 0 up to the point (${x}, ${y})`, y / scale],
         choice(
           "Origin",
           origin(start === 0, start),
@@ -2535,7 +2460,44 @@ const variablesAndAxes = rotate(
         ),
         variableField(s, i % 2 === 1),
       ],
-      "The first coordinate belongs to the horizontal axis. The second coordinate belongs to the vertical axis. At the origin, both coordinates are 0. For the position, use the scale.",
+      "The first coordinate belongs to the horizontal axis. The second coordinate belongs to the vertical axis. At the origin, both coordinates are 0.",
+    );
+  },
+);
+/** Select a scale and use it. The questions do not ask for the variables. */
+const graphScales = rotate(
+  (i) => {
+    const s = at(situations, i);
+    const [lines, scale] = [pick(i, 5, 8, 3), at(s.yScales, i + Math.floor(i / 3))];
+    const [across, wide] = [pick(i, 7, 9, 2), at(s.xScales, i + Math.floor(i / 2))];
+    return q(
+      `${s.story}. You put the data on a graph. On the horizontal axis, each grid line adds ${amount(wide, s.units[0])}. On the vertical axis, each grid line adds ${scale} ${s.units[1]}. Both axes start at 0. A point is ${across} grid lines to the right of the origin and ${lines} grid lines above it. Find the two values that the point shows.`,
+      [
+        [`Value on the horizontal axis (${s.units[0]})`, across * wide],
+        [`Value on the vertical axis (${s.units[1]})`, lines * scale],
+      ],
+      "Count the grid lines for each axis. Multiply this number by the value that one grid line adds.",
+    );
+  },
+  (i) => {
+    const s = at(wideRange, i + 5);
+    const scale = at(s.yScales, i + Math.floor(i / 10));
+    const j = SCALES.indexOf(scale);
+    const from = Math.max(0, j - 1 - (i % 2));
+    const lines = 8 + (i % 3) * 2;
+    const top = Math.ceil(scale * lines * at([0.9, 0.86, 0.95, 0.88], i));
+    const value = scale * pick(i, 5, 6, 2);
+    return q(
+      `${s.story}. The vertical axis shows the values in ${s.units[1]}. The greatest value is ${top} ${s.units[1]}. The vertical axis starts at 0 and has ${lines} grid lines above 0. Choose the smallest scale in the list that shows all the data. Then find the position of the value ${value} on this axis.`,
+      [
+        [
+          `Smallest scale that fits (${s.units[1]} for each grid line)`,
+          String(scale),
+          SCALES.slice(from, from + 4).map(String),
+        ],
+        [`Number of grid lines from 0 to ${value}`, value / scale],
+      ],
+      "Multiply each scale by the number of grid lines. The product must not be less than the greatest value.",
     );
   },
   (i) => {
@@ -2544,13 +2506,12 @@ const variablesAndAxes = rotate(
     const [x, y] = [xScale * pick(i, 5, 7, 2), yScale * pick(i, 3, 5, 3)];
     const half = i % 3 === 0;
     return q(
-      `${s.story}. On your graph, each grid line of the horizontal axis adds ${amount(xScale, s.units[0])}, and each grid line of the vertical axis adds ${yScale} ${s.units[1]}. Both axes start at 0. Decide which variable belongs on the vertical axis. Then find where to plot the point (${x}, ${half ? y + yScale / 2 : y}). A position can be between two lines, for example 3.5.`,
+      `${s.story}. On your graph, each grid line of the horizontal axis adds ${amount(xScale, s.units[0])}, and each grid line of the vertical axis adds ${yScale} ${s.units[1]}. Both axes start at 0. The horizontal axis shows the ${s.units[0]}. Find where to plot the point (${x}, ${half ? y + yScale / 2 : y}). A position can be between two lines, for example 3.5.`,
       [
-        ["Variable on the vertical axis", s.names[1], [...s.names].sort()],
         ["Grid lines to the right of the origin", x / xScale],
         ["Grid lines above the origin", y / yScale + (half ? 0.5 : 0)],
       ],
-      "The vertical axis shows the quantity that responds. Divide each coordinate by the scale of its axis.",
+      "Divide each coordinate by the scale of its axis.",
     );
   },
 );
@@ -2732,10 +2693,12 @@ export const b04: SkillQuestions[] = (
     ["solve-multi-step-equations-with-the-distributive-property", distributiveEquation],
     ["solve-multi-step-linear-equations-using-properties-of-equali", multiStep],
     ["solve-linear-equations-that-have-the-variable-on-both-sides", bothSides],
+    ["solve-proportions-with-one-variable-term", simpleProportions],
     ["solve-proportions-algebraically-including-those-with-variabl", proportions],
     ["solve-literal-equations-and-formulas-for-a-specified-variabl", moved(literalEquations)],
     ["use-dimensional-analysis-to-convert-between-units-of-measure", moved(conversions)],
     ["distinguish-independent-and-dependent-variables-in-real-worl", variablesAndAxes],
+    ["select-and-interpret-graph-scales", graphScales],
     ["express-a-relation-as-a-table-a-graph-a-mapping-and-a-set-of", moved(relations)],
   ] as [string, SkillQuestions["make"]][]
 ).map(([name, make]) => ({ id: `math.us-hs.skill.${name}`, make }));

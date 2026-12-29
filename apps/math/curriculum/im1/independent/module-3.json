@@ -3,7 +3,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.3.1.express-a-relation-as-a-table-a-graph-a-mapping-and-a-set-of",
+        "skill": "",
         "question": "A relation is {(4, 1), (−2, 3), (0, 1), (4, 7)}. What is the domain? Write each number one time. Separate the numbers with a comma.",
         "answer": "-2, 0, 4",
         "answerFormat": "numberSet",
@@ -20,7 +20,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.3.1.express-a-relation-as-a-table-a-graph-a-mapping-and-a-set-of",
+        "skill": "",
         "question": "A mapping has these arrows: 5 → 2, 6 → 2 and 7 → 9. Which set of ordered pairs shows the same relation?",
         "options": [
           "{(2, 5), (2, 6), (9, 7)}",
@@ -47,7 +47,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.3.1.distinguish-independent-and-dependent-variables-in-real-worl",
+        "skill": "math.us-hs.skill.select-and-interpret-graph-scales",
         "question": "The vertical axis of a graph shows money in dollars. It starts at 0. Each grid line shows $25 more than the line below it. A point is 6 grid lines above the horizontal axis. What amount of money does the point show, in dollars?",
         "answer": 150,
         "alsoCorrect": [
@@ -211,7 +211,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.3.4.estimate-and-interpret-the-x-and-y-intercepts-of-a-function",
+        "skill": "",
         "question": "Use the graph. What is the y-coordinate of the y-intercept? Enter only the number.",
         "answer": -3,
         "wrong": [
@@ -238,7 +238,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.3.4.solve-linear-and-quadratic-equations-by-graphing-and-find-th",
+        "skill": "",
         "question": "Solve 2x − 5 = −x + 7 by graphing y = 2x − 5 and y = −x + 7. What is the x-coordinate of the point where the lines cross?",
         "answer": 4,
         "alsoCorrect": [
@@ -254,7 +254,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.3.4.solve-linear-and-quadratic-equations-by-graphing-and-find-th",
+        "skill": "math.us-hs.skill.solve-multi-step-linear-equations-using-properties-of-equali",
         "question": "The function B(t) = 84 − 6t gives the battery level of a phone, in percent, after t hours. What is the zero of the function? Enter only the number.",
         "answer": 14,
         "wrong": [
@@ -367,7 +367,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.3.6.sketch-graphs-of-real-world-functions-from-verbal-descriptio",
+        "skill": "math.us-hs.skill.test-a-graph-for-line-symmetry",
         "question": "A ball starts on the ground at 0 seconds. The graph of its height has line symmetry. The highest point is (3, 45). The first number is time in seconds. The second is height in meters. After how many seconds does the ball hit the ground?",
         "answer": 6,
         "wrong": [
@@ -399,7 +399,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.3.6.compare-two-functions-by-interpreting-their-key-features-fro",
+        "skill": "",
         "question": "Ada has $50 and saves $10 each week. The graph of Ben's money is a line through (0, 20), (2, 50) and (4, 80). The first number is weeks. The second is dollars. After how many weeks do they have the same amount?",
         "answer": 6,
         "wrong": [

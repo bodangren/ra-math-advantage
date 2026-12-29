@@ -9,9 +9,6 @@ const rotate =
   (...cases: ((i: number) => Question)[]) =>
   (seed: number) =>
     cases[seed % cases.length](Math.floor(seed / cases.length));
-/** Some cases of a question set that has n cases. They keep the order 0, 1, 2 for i. */
-const only = (make: (seed: number) => Question, n: number, ...cases: number[]) =>
-  cases.map((c) => (i: number) => make(n * i + c));
 /** One option of the list is correct. The others are wrong. */
 const oneOf = (label: string, correct: string, options: readonly string[]): Field => [
   label,
@@ -66,29 +63,11 @@ const FRACTION = "You can enter a fraction such as −11/3.";
 
 const squareInContext = rotate(
   (i) => {
-    const a = at([16, 5, 4, 2, 3, 8], i);
-    const t = 1 + ((i * 3) % 5);
-    const gap = 2 * (1 + ((i + Math.floor(i / 6)) % 4));
-    const thing = at(["A cart rolls down a ramp", "A sled slides down a hill"], i);
-    return q(
-      `${thing}. After t seconds it is d(t) = ${sum([a, "t²"], [a * gap, "t"])} feet from the start, for t ≥ 0. Complete the square to find when the distance is ${a * t * (t + gap)} feet.`,
-      [
-        [
-          "Number that you add to each side after you divide by the coefficient of t²",
-          gap ** 2 / 4,
-        ],
-        ["Solution that the time domain rejects", -t - gap],
-        ["Time (seconds)", t],
-      ],
-      "Set d(t) equal to the given distance. Divide each side by the coefficient of t². Then find half of the coefficient of t.",
-    );
-  },
-  (i) => {
     const feet = i % 2 === 0;
     const a = feet ? 16 : 5;
     const p = at([2, 3, 4, 5, 2.5, 6, 1.5, 4, 3, 2, 3.5, 5], i);
     const m = at([1, 2, 3, 1, 0.5, 3, 0.5, 1, 1, 1, 1.5, 4], i);
-    const s = at([5, 4, 8, 2, 20, 10, 6, 3, 12, 7, 4, 1], i);
+    const s = at([5, 4, 8, 2, 20, 10, 6, 3, 12, 7, 4], i);
     const k = a * p * p + s;
     const u = feet ? "feet" : "meters";
     return q(
@@ -257,37 +236,6 @@ const quadraticModels = rotate(
     );
   },
   (i) => {
-    const feet = i % 2 === 0;
-    const a = feet ? 16 : 5;
-    const v = feet ? 48 + 8 * ((i * 3) % 7) : 20 + ((i * 3) % 11);
-    const s = 3 + ((i * 2) % 5);
-    const H = clear(Math.floor((v * v) / (8 * a)) + i, 1, 2, (x) => solve(a, -v, x - s));
-    const [t1, t2] = solve(a, -v, H - s);
-    const u = feet ? "feet" : "meters";
-    return q(
-      `A player kicks a ball. Its height after t seconds is h(t) = ${poly(-a, v, s, "t")} ${u}. Use the Quadratic Formula to find when the ball is ${H} ${u} high.`,
-      [
-        ["Earlier time, to the nearest hundredth of a second", round(t1)],
-        ["Later time, to the nearest hundredth of a second", round(t2)],
-      ],
-      "Set h(t) equal to the given height. Move all terms to one side before you find a, b and c.",
-    );
-  },
-  (i) => {
-    const a = i % 3 === 2 ? 2 : 1;
-    const b = 2 + ((i * 5) % 9);
-    const zero = (c: number) => solve(a, b, -c)[1];
-    const c = clear(40 + ((i * 37) % 150), 1, 1, (v) => [zero(v)]);
-    return q(
-      `A shop models its profit from n items as P(n) = ${poly(a, b, -c, "n")} dollars. Here n is a whole number. Use the Quadratic Formula to find when the model gives zero profit. Then find the smallest number of items that gives a positive profit.`,
-      [
-        ["Positive solution of P(n) = 0, to the nearest tenth", round(zero(c), 1)],
-        ["Smallest number of items with a positive profit", Math.floor(zero(c)) + 1],
-      ],
-      "Find the positive solution first. Then test the whole numbers on each side of it.",
-    );
-  },
-  (i) => {
     const d = 3 + ((i * 2) % 9);
     const height = (A: number) => solve(1, d, -2 * A)[1];
     const area = clear(20 + ((i * 13) % 70), 1, 1, (v) => [height(v)]);
@@ -316,16 +264,6 @@ const quadraticModels = rotate(
       "Multiply the price by the number of items. Set the product equal to the revenue. Then write the equation in standard form.",
     );
   },
-  (i) => {
-    const b = at([1, 1.1, 1.5, 0.8, 1.2], i);
-    const speed = (d: number) => solve(0.05, b, -d)[1];
-    const d = clear(60 + ((i * 31) % 140), 1, 1, (v) => [speed(v)]);
-    return q(
-      `On one road, a car that travels at s miles per hour needs D = 0.05s² + ${b === 1 ? "" : b}s feet to stop. A driver stopped in ${d} feet. Use the Quadratic Formula to find the speed.`,
-      [["Speed, to the nearest tenth (miles per hour)", round(speed(d), 1)]],
-      "Set D equal to the stopping distance. Write the equation in standard form. A speed cannot be negative.",
-    );
-  },
 );
 
 // ---------- 717: discriminant ----------
@@ -336,7 +274,8 @@ const ROOTS = "Number of different real solutions (0, 1 or 2)";
 const threeSigns = (i: number, shift: number) => {
   const j = i + shift;
   if (i % 3 === 1) {
-    const [m, n] = [1 + (j % 3), at([5, -3, 4, -1, 7, -2, 1], j)];
+    const turn = Math.floor(i / 3);
+    const [m, n] = [1 + (turn % 3), at([5, -3, 4, -1, 7, -2, 1], turn + shift)];
     return [m * m, 2 * m * n, n * n];
   }
   const a = 1 + ((j * 2) % 5);
@@ -345,7 +284,7 @@ const threeSigns = (i: number, shift: number) => {
   return i % 3 === 0 ? [a, b, limit + 1 + (j % 4)] : [a, b, limit - 1 - ((j * 3) % 7)];
 };
 
-const discriminant = rotate(
+const rootCounts = rotate(
   (i) => {
     const [a, b, c] = threeSigns(i, 0).map((v) => (i % 4 === 3 ? -v : v));
     return q(
@@ -358,24 +297,6 @@ const discriminant = rotate(
     );
   },
   (i) => {
-    const [a, b, c] = threeSigns(i, 4);
-    const text = [
-      `${sum([a, "x²"], [b, "x"])} = ${num(-c)}`,
-      `${sum([a, "x²"])} = ${line(-b, -c)}`,
-      `${sum([a, "x²"], [c, ""])} = ${sum([-b, "x"])}`,
-      `${line(b, c)} = ${sum([-a, "x²"])}`,
-    ][Math.floor(i / 3)];
-    return q(
-      `Write ${text} in standard form ax² + bx + c = 0 with a = ${a}. Find the discriminant. How many different real solutions does the equation have?`,
-      [
-        ["c in standard form", c],
-        [DISCRIMINANT, b * b - 4 * a * c],
-        [ROOTS, Math.sign(b * b - 4 * a * c) + 1],
-      ],
-      "Move all terms to one side first. A term changes its sign when it moves to the other side.",
-    );
-  },
-  (i) => {
     const [a, b, c] = threeSigns(i, 8).map((v) => (i % 4 === 1 ? -v : v));
     return q(
       `Do not draw the graph of y = ${poly(a, b, c)}. Use the discriminant of the related equation to find how many x-intercepts the graph has.`,
@@ -384,41 +305,6 @@ const discriminant = rotate(
         ["Number of x-intercepts (0, 1 or 2)", Math.sign(b * b - 4 * a * c) + 1],
       ],
       "At an x-intercept, y = 0. Each different real solution gives one x-intercept.",
-    );
-  },
-  (i) => {
-    const a = at([1, 2, 1, 4, 3, 1], i);
-    const n = at([3, 2, -5, 3, -2, 4, -4, 3, 6, -1, 4, -7], i);
-    const b = 2 * a * n;
-    const k = a * n * n + at([2, -1, -3, 1], i);
-    const D = b * b - 4 * a * k;
-    return q(
-      `The equation ${sum([a, "x²"], [b, "x"])} + k = 0 has a constant term k. Find the value of k that gives exactly one real solution. Then use the discriminant for k = ${num(k)}.`,
-      [
-        ["Value of k for exactly one real solution", a * n * n],
-        [`Discriminant for k = ${num(k)}`, D],
-        [`Number of different real solutions for k = ${num(k)} (0, 1 or 2)`, Math.sign(D) + 1],
-      ],
-      "Write the discriminant with k. For exactly one real solution, set it equal to 0.",
-    );
-  },
-  (i) => {
-    const feet = i % 2 === 0;
-    const a = feet ? 16 : 5;
-    const p = 1 + (i % 4);
-    const v = 2 * a * p;
-    const s = 2 + ((i * 3) % 7);
-    const H = a * p * p + s + at([6, 0, -4], i);
-    const D = v * v - 4 * a * (H - s);
-    const u = feet ? "feet" : "meters";
-    return q(
-      `The height of a baton after t seconds is h(t) = ${poly(-a, v, s, "t")} ${u}. To find when the height is ${H} ${u}, write ${a}t² − ${v}t + c = 0. Use the discriminant to find how many times the model gives this height.`,
-      [
-        ["c", H - s],
-        ["Discriminant", D],
-        ["Number of times (0, 1 or 2)", Math.sign(D) + 1],
-      ],
-      "Set h(t) equal to the given height. Move all terms to the side that makes the coefficient of t² positive.",
     );
   },
 );
@@ -434,18 +320,12 @@ const crossings = (r: number, s: number, m: number, n: number): Field[] => [
   ["x-coordinate of the right intersection", s],
   ["y-coordinate of the right intersection", m * s + n],
 ];
-const crossingChart = (a: number, r: number, s: number, m: number, n: number): Chart => ({
-  kind: "curve",
-  points: samples(r - 1, s + 1, 60, (x) => a * (x - r) * (x - s) + m * x + n),
-  comparison: samples(r - 1, s + 1, 2, (x) => m * x + n),
-  description: `A solid parabola that opens ${a > 0 ? "upward" : "downward"} and a dashed line. They meet at two points. The question gives their equations.`,
-});
 const TABLE = "Make a table of values for each equation. Use the same x-values in the two tables.";
 
 const systemGraphs = rotate(
   (i) => {
     const h = at([0, 1, -2, 3, 0, -1, 2, -3, 4, 0, 1, -4], i);
-    const v = at([-4, -3, 1, -5, 2, -9, 0, -2, -1, -7, 3, -6], i);
+    const v = at([-4, -3, 1, -5, 2, -9, 0, -2, -1, -7, 3], i);
     const m = at([1, 2, 3, 2, 1, 3, 2, 1, 3, 3, 1, 2], i);
     const a = i % 4 === 3 ? -1 : 1;
     return q(
@@ -457,18 +337,6 @@ const systemGraphs = rotate(
         ["Larger x-coordinate of a solution", h + m],
       ],
       "Find the axis of symmetry first. The second equation is a horizontal line.",
-    );
-  },
-  (i) => {
-    const r = at([-1, 0, -2, 1, -3, -2], i);
-    const s = r + at([3, 2, 4, 3, 2, 3, 4], i);
-    const m = at([1, -1, 2, -2, 1], i);
-    const n = at([1, 3, -1, 2, 0, -2, 4], i);
-    return q(
-      `The graph shows y = ${through(1, r, s, m, n)} as a solid curve and y = ${line(m, n)} as a dashed line. Read the two intersection points. Check each point in the two equations.`,
-      crossings(r, s, m, n),
-      "Find the points that are on the curve and on the line. A solution has two coordinates.",
-      crossingChart(1, r, s, m, n),
     );
   },
   (i) => {
@@ -484,7 +352,7 @@ const systemGraphs = rotate(
   },
   (i) => {
     const h = at([2, -1, 3, -2, 1, -3, 4, 0, 5, -4, 6, -5], i);
-    const v = at([1, 4, -2, 3, -5, 2, -1, 6, -3, 5, 0, -6], i);
+    const v = at([1, 4, -2, 3, -5, 2, -1, 6, -3, 5, 0], i);
     const a = i % 2 ? -1 : 1;
     const shifts = at(
       [
@@ -506,18 +374,6 @@ const systemGraphs = rotate(
       "Find the vertex first. Then decide if the parabola opens upward or downward.",
     );
   },
-  (i) => {
-    const r = at([-2, -1, 0, -3, 1], i);
-    const s = r + at([2, 3, 4, 3], i);
-    const m = at([1, -1, 2, 0, -2, 1, 0], i);
-    const n = at([2, 5, 1, 3, 4, -1], i);
-    return q(
-      `The graph shows y = ${through(-1, r, s, m, n)} as a solid curve and y = ${line(m, n)} as a dashed line. Read the two solutions of the system. Check each solution in the two equations.`,
-      crossings(r, s, m, n),
-      "Each solution is a point on the curve and on the line. Put its x-coordinate in the two equations.",
-      crossingChart(-1, r, s, m, n),
-    );
-  },
 );
 
 // ---------- 720: line and parabola by algebra ----------
@@ -529,21 +385,27 @@ const pairFields = (r: number, s: number, m: number, n: number): Field[] => [
   ["y-value for the larger x-value", m * s + n],
 ];
 
+/** The first number from start that gives an x² + bx + c with no zero coefficient. */
+const secondRoot = (r: number, start: number) => {
+  let s = start;
+  while (s === 0 || s === -r || s === r) s += 1;
+  return s;
+};
 const systemAlgebra = rotate(
   (i) => {
-    const r = at([-1, 2, -4, 1, -3, 0, -6, 3], i);
-    const s = r + at([6, 1, 9, 4, 7], i);
+    const r = at([-1, 2, -4, 1, -3, 5, -6, 3], i);
+    const s = secondRoot(r, r + at([6, 1, 9, 4, 7], i));
     const m = at([1, -1, 3, -2, 2, -4, 5], i);
     const n = at([5, -1, 2, 7, -3, -6], i);
     return q(
-      `Solve the system by substitution: y = ${through(1, r, s, m, n)} and y = ${line(m, n)}.`,
+      `Solve the system algebraically: y = ${through(1, r, s, m, n)} and y = ${line(m, n)}.`,
       pairFields(r, s, m, n),
-      "The two expressions are equal to y. Set them equal to each other. Then get 0 on one side.",
+      "Use substitution or elimination to get an equation that contains only x. Then get 0 on one side.",
     );
   },
   (i) => {
-    const r = at([2, -3, -1, 1, -5, 0], i);
-    const s = r + at([1, 5, 3, 6, 2, 8, 4], i);
+    const r = at([2, -3, -1, 1, -5, 4], i);
+    const s = secondRoot(r, r + at([1, 5, 3, 6, 2, 8, 4], i));
     const m = at([-1, 2, -3, 1, -2, 4], i);
     const n = at([-1, 4, 6, -2, 3], i);
     const text =
@@ -553,47 +415,31 @@ const systemAlgebra = rotate(
     return q(
       `Solve the system algebraically: y = ${through(1, r, s, m, n)} and ${text}.`,
       pairFields(r, s, m, n),
-      "Solve the linear equation for y. Then substitute the result in the quadratic equation.",
+      "Solve the linear equation for y. Then use substitution or elimination to get an equation that contains only x.",
     );
   },
   (i) => {
-    // x² + Bx + C = 0 has 0, 1 or 2 real solutions.
-    const h = at([1, -2, 3, 2, 4, -1, -3, 5, 0], i);
-    const [B, C] = [-2 * h + 0, h * h + at([3, 0, -5, 2, 0, -7], i)];
-    const m = at([2, -1, 3, -4, 1], i);
-    const n = at([-3, 5, 1, -2, 6, 4, -7], i);
-    return q(
-      `Use algebra to find how many solutions this system has: y = ${poly(1, B + m, C + n)} and y = ${line(m, n)}. First write one equation in the form x² + Bx + C = 0.`,
-      [
-        ["B", B],
-        ["C", C],
-        ["Number of solutions of the system (0, 1 or 2)", 1 - Math.sign(C - h * h)],
-      ],
-      "Substitute for y and move all terms to one side. Then use the discriminant.",
-    );
-  },
-  (i) => {
-    const r = at([-2, 1, -5, 3, -1, 0, -4], i);
-    const s = r + at([5, 3, 8, 2, 7, 10], i);
+    const r = at([-2, 1, -5, 3, -1, 2, -4], i);
+    const s = secondRoot(r, r + at([5, 3, 8, 2, 7, 10], i));
     const m = at([1, 4, -2, 3, -1], i);
     const n = at([3, -4, 6, 1, -5, 8, 2], i);
     const b = m - r - s;
     return q(
-      `Solve the system by elimination: ${sum([1, "x²"], [b, "x"], [-1, "y"])} = ${num(-r * s - n)} and ${sum([m, "x"], [-1, "y"])} = ${num(-n)}.`,
+      `Solve the system algebraically: ${sum([1, "x²"], [b, "x"], [-1, "y"])} = ${num(-r * s - n)} and ${sum([m, "x"], [-1, "y"])} = ${num(-n)}.`,
       pairFields(r, s, m, n),
-      "The two equations have the same y-term. Subtract the second equation from the first equation.",
+      "The two equations have the same y-term. You can subtract the equations, or you can solve one equation for y and substitute.",
     );
   },
   (i) => {
     const a = at([2, -1, 3, -2], i);
-    const r = at([-1, 2, 0, -3, 1], i);
-    const s = r + at([2, 4, 1, 5, 3, 6], i);
+    const r = at([-1, 2, 4, -3, 1], i);
+    const s = secondRoot(r, r + at([2, 4, 1, 5, 3, 6], i));
     const m = at([1, -2, 4, 3, -1, 2, -3], i);
     const n = at([4, 1, -3, 6, -2], i);
     return q(
       `Solve the system algebraically: y = ${through(a, r, s, m, n)} and y = ${line(m, n)}.`,
       pairFields(r, s, m, n),
-      `Set the two expressions for y equal. Get 0 on one side. Then divide each term by ${num(a)}.`,
+      `Get an equation that contains only x, with 0 on one side. Then divide each term by ${num(a)}.`,
     );
   },
 );
@@ -610,12 +456,6 @@ const COMPARE = [
   "The cost is greater than the revenue",
   "The revenue is equal to the cost",
 ];
-const CEILING = [
-  "The ball does not reach this height",
-  "The ball only touches this height, at its highest point",
-  "The ball passes this height on the way up and on the way down",
-];
-
 const systemContexts = rotate(
   (i) => {
     const a = at([1, 0.5, 2, 1], i);
@@ -672,25 +512,6 @@ const systemContexts = rotate(
         oneOf(`Meaning of the model at n = ${N}`, COMPARE[i % 3], COMPARE),
       ],
       "Set R(n) equal to C(n). After you solve, find which graph is higher at the given number of lamps.",
-    );
-  },
-  (i) => {
-    const feet = i % 2 === 0;
-    const a = feet ? 16 : 5;
-    const p = at([1, 0.5, 2, 1.5], i);
-    const s = 3 + ((i * 2) % 5);
-    // Height of the line minus the greatest height: above, equal and below.
-    const H = tidy(a * p * p + s + at([5, 0, feet ? -4 : -1.25], i));
-    const u = feet ? "feet" : "meters";
-    const place = at(["A wire", "A balloon", "The top of a tree"], i + Math.floor(i / 3));
-    return q(
-      `The height of a ball after t seconds is h(t) = ${poly(-a, 2 * a * p, s, "t")} ${u}. ${place} is at y = ${num(H)} ${u}. Write the system as one equation ${a}t² − ${num(2 * a * p)}t + c = 0. Use it to decide what the ball does.`,
-      [
-        ["c", H - s],
-        ["Number of real solutions (0, 1 or 2)", i % 3],
-        oneOf("Meaning in this model", CEILING[i % 3], CEILING),
-      ],
-      "Set h(t) equal to the height of the line. Then find how many real solutions the equation has.",
     );
   },
   (i) => {
@@ -868,33 +689,6 @@ const modelEquation = rotate(
     );
   },
   (i) => {
-    const type = MODELS[(i + 1) % 3];
-    const j = Math.floor(i / 3);
-    const f = {
-      Linear: (x: number) => at([7, -3, 12, 5, -8], j) * x + at([4, 60, -5, 21, 90], j),
-      Quadratic: (x: number) =>
-        at([2, -1, 3, 5, -2], j) * x * x + at([1, 10, -4, 2, 20], j) * x + at([3, 5, 8, -6, 1], j),
-      Exponential: (x: number) => at([4, 320, 2, 5, 64], j) * at([2, 0.5, 3, 2, 1.5], j) ** x,
-    }[type];
-    const [a, b] = {
-      Linear: [f(1) - f(0), f(0)],
-      Quadratic: [(f(2) - 2 * f(1) + f(0)) / 2, (4 * f(1) - f(2) - 3 * f(0)) / 2],
-      Exponential: [f(0), f(1) / f(0)],
-    }[type];
-    const goal = at([6, 8, 7], j);
-    const last = type === "Exponential" ? at([7, 5, 6, 8, 4], j) : goal;
-    return q(
-      `A table gives the points ${table([0, 1, 2, 3], [0, 1, 2, 3].map(f))}. Use differences and ratios to select a model. Write its equation in the form y = ax + b, y = a · bˣ or y = ax² + bx + c. Then use the equation to predict y at x = ${last}.`,
-      [
-        oneOf(TYPE, type, MODELS),
-        ["a in your equation", a],
-        ["b in your equation", b],
-        [`Predicted y at x = ${last}`, f(last)],
-      ],
-      "Select the model first. A linear or exponential equation uses the y-value at x = 0 and the constant number. A quadratic equation needs a, b and c.",
-    );
-  },
-  (i) => {
     const feet = i % 2 === 0;
     const a = feet ? -16 : -5;
     const b = feet ? 80 + 8 * ((i * 3) % 8) : 25 + ((i * 3) % 14);
@@ -926,68 +720,49 @@ const modelEquation = rotate(
 
 // ---------- 726: sums and differences of functions ----------
 
-const X2 = "Coefficient of x²";
-const X1 = "Coefficient of x";
-const X0 = "Constant term";
-const three = ([a, b, c]: number[]): Field[] => [
-  [X2, a],
-  [X1, b],
-  [X0, c],
-];
-
+const COEFFICIENTS = ["x³", "x²", "x"];
+const cubic = ([a, b, c, d]: number[]) => sum([a, "x³"], [b, "x²"], [c, "x"], [d, ""]);
+/** The coefficients of f + g and f − g for the powers that occur in f or g. */
+const sumAndDifference = (f: number[], g: number[]): Field[] =>
+  ([1, -1] as const).flatMap((sign) =>
+    f.flatMap((a, k): Field[] =>
+      a === 0 && g[k] === 0
+        ? []
+        : [
+            [
+              `(f ${sign > 0 ? "+" : "−"} g)(x): ${k < 3 ? `coefficient of ${COEFFICIENTS[k]}` : "constant term"}`,
+              a + sign * g[k],
+            ],
+          ],
+    ),
+  );
+/** Each form needs one sum and one difference of polynomials. */
 const addFunctions = rotate(
   (i) => {
-    const f = [at([4, 2, 7, 3], i), at([-3, 5, -8, 1, -6], i), at([2, -9, 4, -1, 6, -5], i)];
-    const g = [at([1, 5, 3, 2], i + 1), at([5, -7, 2, 9], i), at([-6, 3, 8, -2, 10], i)];
+    const f = [0, at([4, 2, 7, 3], i), at([-3, 5, -8, 1, -6], i), at([2, -9, 4, -1, 6, -5], i)];
+    const g = [0, at([1, 5, 3, 2], i + 1), at([5, -7, 2, 9], i), at([-6, 3, 8, -2, 10], i)];
     return q(
-      `Let f(x) = ${poly(f[0], f[1], f[2])} and g(x) = ${poly(g[0], g[1], g[2])}. Find (f + g)(x).`,
-      three(f.map((v, k) => v + g[k])),
-      "Write f(x) + g(x). Then combine the like terms.",
+      `Let f(x) = ${cubic(f)} and g(x) = ${cubic(g)}. Find (f + g)(x) and (f − g)(x).`,
+      sumAndDifference(f, g),
+      "Combine the like terms. For f − g, put g(x) in parentheses. The subtraction changes the sign of each term of g(x).",
     );
   },
   (i) => {
-    const f = [at([1, 3, 6, 2], i), at([4, -5, 7, -2, 3], i), at([-8, 1, -3, 5, 9, -4], i)];
-    const g = [at([5, 2, -4, 9], i + 1), at([-6, 2, -1, 8], i), at([7, -10, 3, -5, 6], i)];
+    const f = [at([2, -1, 4, 3, -5], i), 0, at([-7, 1, 6, 2], i), i - 5 || 6];
+    const g = [at([3, 5, -2, 1], i), 0, at([-2, 9, -5, 6, 3], i), at([8, -4, 1, -9], i)];
     return q(
-      `Let f(x) = ${poly(f[0], f[1], f[2])} and g(x) = ${poly(g[0], g[1], g[2])}. Find (f − g)(x).`,
-      three(f.map((v, k) => v - g[k])),
-      "Put g(x) in parentheses. The subtraction changes the sign of each term of g(x).",
+      `Let f(x) = ${cubic(f)} and g(x) = ${sum([g[3], ""], [g[0], "x³"], [g[2], "x"])}. Find (f + g)(x) and (f − g)(x).`,
+      sumAndDifference(f, g),
+      "The terms of g(x) are not in standard order. Line up the like terms. For f − g, change the sign of each term of g(x).",
     );
   },
   (i) => {
-    const f = [0, at([1, -2, 5, 3], i), at([-9, 4, 6, -7, 2], i)];
-    const g = [at([3, -2, 1, 4, -5], i), at([-2, 6, -7, 3], i), at([5, -1, -8, 10, 7, 12], i)];
-    const h = [0, at([-6, 3, -4, 7, 2], i), 0];
-    const sumFirst = i % 2 === 0;
+    const f = [0, at([3, 1, -2, 5], i), 0, at([4, -6, 9, 1, -3], i)];
+    const g = [0, at([-1, 4, 6], i), at([7, -5, 2, 8], i), at([-2, 3, 5, -8, 11], i)];
     return q(
-      `Let f(x) = ${poly(f[0], f[1], f[2])}, g(x) = ${poly(g[0], g[1], g[2])} and h(x) = ${sum([h[1], "x"])}. Find ${sumFirst ? "(g − h)(x) + f(x)" : "(f + h)(x) − g(x)"}.`,
-      three(f.map((v, k) => (sumFirst ? g[k] - h[k] + v : v + h[k] - g[k]))),
-      "Do the operation in the parentheses first. Watch the sign of each term that you subtract.",
-    );
-  },
-  (i) => {
-    const f = [at([2, -1, 4, 3, -5], i), at([0, 3, -6, 5], i), at([-7, 1, 0, 2], i), i - 5 || 6];
-    const g = [0, at([4, -8, 5, -3], i + 1), at([-2, 9, -5, 6, 3], i), at([8, -4, 1, -9], i)];
-    const cubic = ([a, b, c, d]: number[]) => sum([a, "x³"], [b, "x²"], [c, "x"], [d, ""]);
-    const minus = i % 3 > 0;
-    return q(
-      `Let f(x) = ${cubic(f)} and g(x) = ${cubic(g)}. Find (${minus ? "g − f" : "f + g"})(x).`,
-      [
-        ["Coefficient of x³", minus ? -f[0] : f[0]],
-        ...three([1, 2, 3].map((k) => (minus ? g[k] - f[k] : f[k] + g[k]))),
-      ],
-      "Write 0 for the coefficient of a term that is missing. Then line up the like terms.",
-    );
-  },
-  (i) => {
-    const f = [at([3, 1, -2, 5], i), 0, at([4, -6, 9, 1, -3], i)];
-    const g = [at([-1, 4, 6], i), at([7, -5, 2, 8], i), at([-2, 3, 5, -8, 11], i)];
-    const m = at([2, 3, 4, 5, 2, 3], i);
-    const minus = i % 2 === 1;
-    return q(
-      `Let f(x) = ${sum([f[2], ""], [f[0], "x²"])} and g(x) = ${sum([g[1], "x"], [g[2], ""], [g[0], "x²"])}. Let h(x) = ${m}f(x) ${minus ? "−" : "+"} g(x). Find h(x).`,
-      three(f.map((v, k) => m * v + (minus ? -g[k] : g[k]))),
-      `Multiply each term of f(x) by ${m} first. The terms are not in standard order.`,
+      `Let f(x) = ${cubic(f)} and g(x) = ${cubic(g)}. Find (f + g)(x) and (f − g)(x).`,
+      sumAndDifference(f, g),
+      "Write 0 for the coefficient of a term that is missing. For f − g, change the sign of each term of g(x).",
     );
   },
 );
@@ -1105,24 +880,6 @@ const OPERATIONS = ["f(t) + g(t)", "f(t) − g(t)", "g(t) − f(t)"];
 
 const sumModels = rotate(
   (i) => {
-    const price = at([10, 12, 8, 15, 9], i);
-    const each = at([4, 5, 3, 6], i);
-    const [room, setup] = [at([20, 35, 50, 45, 60, 80], i), at([10, 25, 14, 30], i)];
-    const n = at([12, 20, 15, 30, 25, 5, 18], i);
-    const item = at(["tickets", "shirts", "calendars"], i);
-    return q(
-      `A club sells n ${item} at $${price} each. The room costs $${room}. Printing costs $${setup} plus $${each} for each item. Add the expense functions to get the total cost C(n). Then subtract C(n) from the revenue to get the profit P(n).`,
-      [
-        ["Coefficient of n in C(n)", each],
-        ["Constant term of C(n)", room + setup],
-        ["Coefficient of n in P(n)", price - each],
-        ["Constant term of P(n)", -room - setup],
-        [`P(${n}) (dollars; use a negative number for a loss)`, (price - each) * n - room - setup],
-      ],
-      "Write one function for each expense and one for the revenue. Subtract the complete cost.",
-    );
-  },
-  (i) => {
     const [c, d] = [at([3, 1, 2, 1], i), at([1, 2, 4, 3, 0.5], i)];
     const [a, b] = [c + at([1, 2, 3, 4, 2], i), d + at([2, 3, 1, 5, 4, 6], i)];
     const t = 2 + (i % 5);
@@ -1140,26 +897,6 @@ const sumModels = rotate(
         ],
       ],
       "Add the two functions for the same direction. For the opposite direction, subtract g(t) from f(t).",
-    );
-  },
-  (i) => {
-    const kind = i % 3;
-    const t = at([4, 5, 6, 3, 8], i);
-    const [ra, rb] = [at([5, 2, 9, 4], i), at([3, 7, 6, 8, 10], i)];
-    const b0 = at([80, 120, 95, 140], i);
-    // A − B at time t is positive, zero or negative.
-    const target = [6 + i, 0, -4 - i][kind];
-    const a0 = b0 + (rb - ra) * t + target;
-    const who = ["Tank A has more water", "The tanks have equal amounts", "Tank B has more water"];
-    return q(
-      `Tank A has ${a0} liters of water and gets ${ra} liters each minute. Tank B has ${b0} liters and gets ${rb} liters each minute. Write a function for each tank. Then write D(t) = A(t) − B(t).`,
-      [
-        ["Coefficient of t in D(t)", ra - rb],
-        ["Constant term of D(t)", a0 - b0],
-        [`D(${t}) (liters)`, target],
-        oneOf(`Meaning of D(${t})`, who[kind], who),
-      ],
-      "Write each function with its rate and its initial amount. Subtract all of B(t). Then use the sign of the result.",
     );
   },
   (i) => {
@@ -1212,7 +949,7 @@ const OPEN = "Some combinations do not accept all real numbers.";
 
 const combinedDomains = rotate(
   (i) => {
-    const a = at([0, 1, -2, 3, 0, 4, -5, 2, 0, 6], i);
+    const a = at([0, 1, -2, 3, 0, 4, -5, 2, 0, 6], i + Math.floor(i / 10));
     const m = at([2, 3, 4, 2, 5], i);
     const least = at([4, 2, -3, 1, 3, 5, 0, -1, 6, 7], i);
     const n = a - m * least;
@@ -1229,7 +966,7 @@ const combinedDomains = rotate(
     );
   },
   (i) => {
-    const a = at([0, 2, -1, 1, 0, -3, 4, 0, -2, 3], i);
+    const a = at([0, 2, -1, 1, 0, -3, 4, 0, -2, 3], i + Math.floor(i / 10));
     const m = at([2, 1, 3, 4, 5], i);
     const top = at([5, 7, 2, 3, 1, 6, 8, 4, 10, 9], i);
     const n = a + m * top;
@@ -1241,64 +978,6 @@ const combinedDomains = rotate(
         [`f(g(${num(top - m)}))`, m],
       ],
       "For f(g(x)), write an inequality with g(x) under the square root. Watch the inequality sign when you divide by a negative number.",
-    );
-  },
-  (i) => {
-    const [r, s] = at(
-      [
-        [1, 2],
-        [2, 1],
-        [3, 1],
-        [1, 3],
-        [2, 3],
-        [3, 2],
-        [4, 1],
-        [1, 4],
-        [2, 4],
-        [4, 3],
-      ],
-      i,
-    );
-    const x = at([3, 1, 5, 0, -2, 4], i);
-    const [low, high] = [x - r * r, x + s * s];
-    const op = at(["+", "−", "·"], i);
-    const value = op === "+" ? r + s : op === "−" ? r - s : r * s;
-    return q(
-      `Let f(x) = ${root(line(1, -low))} and g(x) = ${root(sum([high, ""], [-1, "x"]))}. Let h(x) = f(x) ${op} g(x). Find the domain of h. Then find h(${num(x)}).`,
-      [
-        ["Least x in the domain of h", low],
-        ["Greatest x in the domain of h", high],
-        [`h(${num(x)})`, value],
-      ],
-      "An input must be in the domain of f and in the domain of g. Write one inequality for each square root.",
-    );
-  },
-  (i) => {
-    const a = at([2, -4, 5, 1, -1, 7, 0, 3, -6, 4], i);
-    const b = at([6, -1, 2, 4, 3, -5, 8, -2, 0, 9], i);
-    const m = at([2, 3, 1, 4], i);
-    return q(
-      `Let f(x) = ${root(line(1, -a))} and g(x) = ${root(line(m, -m * b))}. Find the least x-value in the domain of f, of g and of ${i % 2 ? "f − g" : "f + g"}.`,
-      [
-        ["Least x for f", a],
-        ["Least x for g", b],
-        [`Least x for ${i % 2 ? "f − g" : "f + g"}`, Math.max(a, b)],
-      ],
-      "Write an inequality for each square root. The new function needs an output from f and an output from g.",
-    );
-  },
-  (i) => {
-    const a = at([3, -2, 5, 1, -4, 7, 2, -1, 6, 4], i);
-    const c = at([1, 5, -3, 4, 8, -6], i);
-    const s = at([2, 3, 1, 4, 5], i);
-    return q(
-      `Let f(x) = ${root(line(1, -a))} and g(x) = ${sum([1, "x²"], [c, ""])}. Write g(f(x)) in the form x + k. Then find the domain and one value of g(f(x)).`,
-      [
-        ["k", c - a],
-        ["Least x in the domain of g(f(x))", a],
-        [`g(f(${num(a + s * s)}))`, s * s + c],
-      ],
-      "The rule gets simpler, but the input must still go through f first.",
     );
   },
   (i) => {
@@ -1476,12 +1155,12 @@ const PROOFS: Proof[] = [
     ],
   },
   {
-    lines: ["csc θ · tan θ · cos θ", "csc θ · (sin θ/cos θ) · cos θ", "csc θ · sin θ", "1"],
-    reasons: [Q, C],
-    excluded: 2,
+    lines: ["sec θ · (sec θ − cos θ)", "sec²θ − sec θ · cos θ", "sec²θ − 1", "tan²θ"],
+    reasons: [D, R],
+    excluded: 0,
     wrong: [
-      ["csc θ · (cos θ/sin θ) · cos θ", "csc θ · (1/cos θ) · cos θ", "csc θ · (1/sin θ) · cos θ"],
-      ["csc θ · cos θ", "csc θ", "csc θ · sin²θ"],
+      ["sec²θ − cos θ", "sec θ − sec θ · cos θ", "sec²θ + sec θ · cos θ"],
+      ["sec²θ + 1", "1 − sec²θ", "sec²θ − sec θ"],
     ],
   },
 ];
@@ -1526,7 +1205,7 @@ type Sides = (s: number, c: number) => number;
  */
 const CLAIMS: [string, Sides, Sides][] = [
   ["sin²θ/(1 − sin²θ) = tan²θ", (s) => (s * s) / (1 - s * s), (s, c) => (s / c) ** 2],
-  ["1 + tan θ = sec θ", (s, c) => 1 + s / c, (_, c) => 1 / c],
+  ["1 + tan θ = sec²θ", (s, c) => 1 + s / c, (_, c) => 1 / (c * c)],
   ["sec θ − cos θ = sin θ · tan θ", (_, c) => 1 / c - c, (s, c) => (s * s) / c],
   ["(sin θ + cos θ)² = 1", (s, c) => (s + c) ** 2, () => 1],
   ["cot θ + tan θ = sec θ · csc θ", (s, c) => c / s + s / c, (s, c) => 1 / (s * c)],
@@ -1603,7 +1282,7 @@ const sumIdentities = rotate(
     const [left, right] = [expand(f, d, o), expand(g, 90 - d, o2)];
     const op = (v: number) => (v > 0 ? "+" : "−");
     return q(
-      `Decide if ${f}(${d}° ${op(o)} θ) = ${g}(${90 - d}° ${op(o2)} θ) is an identity. Expand each side. Write each result as A cos θ + B sin θ.`,
+      `Decide if ${f}(${d}° ${op(o)} θ) = ${g}(${90 - d}° ${op(o2)} θ) is an identity. Use ${d === 45 ? "sin 45° = cos 45° = √2/2" : "sin 30° = cos 60° = 1/2 and sin 60° = cos 30° = √3/2"}. Expand each side. Write each result as A cos θ + B sin θ.`,
       [
         oneOf("Left side: A", exact(left[0]), VALUES),
         oneOf("Left side: B", exact(left[1]), VALUES),
@@ -1611,7 +1290,7 @@ const sumIdentities = rotate(
         oneOf("Right side: B", exact(right[1]), VALUES),
         yes("Is the equation an identity?", good),
       ],
-      "Use a sum or difference identity on each side. Replace the values at 30°, 45° and 60°. Then compare the coefficients.",
+      "Use a sum or difference identity on each side. Replace the given values. Then compare the coefficients.",
     );
   },
   (i) => {
@@ -1660,7 +1339,7 @@ const sumIdentities = rotate(
       [`tan(θ − ${a}°)`, -t, 1, t],
     ][kind] as [string, number, number, number];
     return q(
-      `Verify an identity of the form ${text} = (P + Q tan θ)/(1 + R tan θ).${a > 90 ? ` Use tan ${a}° = ${num(t)}.` : ""} Find P, Q and R.`,
+      `Verify an identity of the form ${text} = (P + Q tan θ)/(1 + R tan θ). Use tan ${a}° = ${num(t)}. Find P, Q and R.`,
       [
         ["P", p],
         ["Q", k],
@@ -1683,7 +1362,7 @@ const sumIdentities = rotate(
     const op = i < 8 ? o : -o;
     const minus = f === "sin" ? op < 0 : op > 0;
     return q(
-      `Verify an identity for ${f}(A ${op > 0 ? "+" : "−"} B)/(${den[0]}). Expand the numerator. Divide each of its two products by the denominator, in the same order as in the standard identity. Simplify each quotient.`,
+      `Verify an identity for ${f}(A ${op > 0 ? "+" : "−"} B)/(${den[0]}). Expand the numerator. Divide each of its two products by the denominator, in the same order as in the standard identity. Simplify each quotient. Use sin/cos = tan and cos/sin = cot for the same angle.`,
       [
         oneOf("First quotient", first, PARTS),
         oneOf("Second quotient", second, PARTS),
@@ -1696,6 +1375,7 @@ const sumIdentities = rotate(
 
 // ---------- 738: half-angle identities ----------
 
+/** Two legs and the hypotenuse. */
 const TRIPLES = [
   [3, 4, 5],
   [12, 5, 13],
@@ -1705,123 +1385,56 @@ const TRIPLES = [
   [5, 12, 13],
   [15, 8, 17],
   [7, 24, 25],
-  [20, 21, 29],
 ];
-const QUADRANTS = ["Quadrant I", "Quadrant II", "Quadrant III", "Quadrant IV"];
-const FORMS_2A = ["cos²A − sin²A", "2 cos²A − 1", "1 − 2 sin²A"];
-const NESTED = ["√(2 + √3)/2", "√(2 − √3)/2", "√(2 + √2)/2", "√(2 − √2)/2"];
-const NESTED_VALUES = [
-  Math.sqrt(2 + Math.sqrt(3)) / 2,
-  Math.sqrt(2 - Math.sqrt(3)) / 2,
-  Math.sqrt(2 + Math.SQRT2) / 2,
-  Math.sqrt(2 - Math.SQRT2) / 2,
+const SURD_TRIPLES = [...TRIPLES.filter(([, , h]) => h !== 25), [20, 21, 29], [21, 20, 29]];
+const HALF_SQUARES = ["(1 − cos θ)/2", "(1 + cos θ)/2", "(cos θ − 1)/2", "1 − cos θ"];
+const HALF_SIGNS = [
+  "sin(θ/2) > 0 and cos(θ/2) > 0",
+  "sin(θ/2) > 0 and cos(θ/2) < 0",
+  "sin(θ/2) < 0 and cos(θ/2) < 0",
+  "sin(θ/2) < 0 and cos(θ/2) > 0",
 ];
-const HALF_FRACTION = "You can enter a fraction such as −3/19.";
-
-const halfAngles = rotate(
-  (i) => {
-    const sine = i % 2 === 0;
-    const [top, bottom] = at(
-      [
-        [1, 9],
-        [-1, 3],
-        [2, 5],
-        [-3, 7],
-        [1, 4],
-        [-5, 8],
-        [3, 11],
-        [-7, 9],
-        [5, 6],
-        [-2, 7],
-        [4, 13],
-        [-9, 10],
-        [7, 12],
-        [-1, 6],
-        [8, 15],
-      ],
-      i,
-    );
-    const f = sine ? "sin" : "cos";
-    if (i === 14)
-      return q(
-        `Let cos²(θ/2) = ${ratio(top, bottom)}. Find sin²(θ/2). Then put A = θ/2 in the form of cos 2A that contains sin A and cos A. Use it to find cos θ. ${HALF_FRACTION}`,
-        [
-          oneOf("Form of cos 2A that you use", FORMS_2A[0], FORMS_2A),
-          ["sin²(θ/2)", 1 - top / bottom],
-          ["cos θ", (2 * top) / bottom - 1],
-        ],
-        "The sum of sin²(θ/2) and cos²(θ/2) is 1. When A = θ/2, 2A = θ.",
-      );
-    const isolated = ["(1 − cos θ)/2", "(1 + cos θ)/2", "(cos θ − 1)/2", "1 − cos θ"];
+/** Each form gives sin θ. The student finds cos θ, derives the identity and applies it. */
+const halfAngles = (i: number): Question => {
+  const sine = i % 2 === 0;
+  const start = (value: string, block: number) =>
+    `Let sin θ = ${value} and ${90 * block}° < θ < ${90 * (block + 1)}°. First find cos θ. Then solve cos 2A = ${sine ? "1 − 2 sin²A for sin²A" : "2 cos²A − 1 for cos²A"} and put A = θ/2 to derive a half-angle identity.`;
+  const derived = oneOf(
+    `${sine ? "sin" : "cos"}²(θ/2), in terms of cos θ`,
+    HALF_SQUARES[sine ? 0 : 1],
+    HALF_SQUARES,
+  );
+  const note = "You can enter a fraction such as −3/19.";
+  const hint =
+    "Use sin²θ + cos²θ = 1 and the quadrant of θ to find cos θ. Divide each part of the inequality for θ by 2. The result gives the signs of sin(θ/2) and cos(θ/2).";
+  if (i < 32) {
+    // θ/2 is in the quadrant turn, with the circle point (±x/h, ±y/h).
+    const [x, y, h] = TRIPLES[i % 8];
+    const turn = (i + Math.floor(i / 8)) % 4;
+    const [cx, cy] = [turn === 0 || turn === 3 ? x : -x, turn < 2 ? y : -y];
+    const second = turn % 2 === 0 ? x < y : x > y;
     return q(
-      `Derive the half-angle identity for ${sine ? "sine" : "cosine"}. Start with a form of cos 2A that contains only ${f} A. Put A = θ/2. Then find ${f}²(θ/2) when cos θ = ${ratio(top, bottom)}. ${HALF_FRACTION}`,
-      [
-        oneOf("Form of cos 2A that you use", FORMS_2A[sine ? 2 : 1], FORMS_2A),
-        oneOf("The square that you find, in terms of cos θ", isolated[sine ? 0 : 1], isolated),
-        [`${f}²(θ/2) for the given value`, (1 + (sine ? -top : top) / bottom) / 2],
-      ],
-      `When A = θ/2, 2A = θ. Solve the equation for ${f}²(θ/2). Then put in the value of cos θ.`,
+      `${start(ratio(2 * cx * cy, h * h), 2 * turn + (second ? 1 : 0))} Last, find the exact values of sin(θ/2) and cos(θ/2). ${note}`,
+      [["cos θ", (x * x - y * y) / (h * h)], derived, ["sin(θ/2)", cy / h], ["cos(θ/2)", cx / h]],
+      hint,
     );
-  },
-  (i) => {
-    // θ/2 has a circle point (±x/h, ±y/h).
-    const [x, y, h] = TRIPLES[(i * 2) % 9];
-    const turn = i % 4;
-    const [from, to] = [180 * turn, 180 * (turn + 1)];
-    const top = x * x - y * y;
-    return q(
-      `Let cos θ = ${ratio(top, h * h)} and ${from}° < θ < ${to}°. Find sin(θ/2) and cos(θ/2) with the half-angle identities. ${HALF_FRACTION}`,
-      [
-        oneOf("Quadrant of θ/2", QUADRANTS[turn], QUADRANTS),
-        ["sin(θ/2)", (turn < 2 ? y : -y) / h],
-        ["cos(θ/2)", (turn === 0 || turn === 3 ? x : -x) / h],
-      ],
-      "Divide each part of the inequality for θ by 2. The quadrant of θ/2 gives the two signs.",
-    );
-  },
-  (i) => {
-    const half = at([75, 22.5, 165, 67.5, 105, 157.5, 15, 112.5], i);
-    const f: Wave = (i + (i > 7 ? 1 : 0)) % 2 ? "cos" : "sin";
-    const v = f === "sin" ? sinOf(half) : cosOf(half);
-    const size = NESTED[NESTED_VALUES.findIndex((n) => Math.abs(n - Math.abs(v)) < 1e-9)];
-    const full = 2 * half;
-    const signs = ["Positive", "Negative"];
-    return q(
-      `Find the exact value of ${f} ${half}° with a half-angle identity.${full > 90 ? ` Use cos ${full}° = ${exact(cosOf(full))}.` : ""}`,
-      [
-        ["Angle θ for which θ/2 is the given angle (degrees)", full],
-        oneOf(`Sign of ${f} ${half}°`, signs[v > 0 ? 0 : 1], signs),
-        oneOf(`${f} ${half}° without its sign`, size, NESTED),
-      ],
-      "Multiply the given angle by 2. Put the cosine of the result in the identity. Then write one fraction under the square root.",
-    );
-  },
-  (i) => {
-    const [x, y, h] = TRIPLES[[0, 1, 2, 3, 8][i % 5]];
-    const wide = i % 2 === 1;
-    // cos θ = (a² − b²)/h² and sin θ = 2ab/h², with a and b in the order that gives the quadrant.
-    const [big, small] = [Math.max(x, y), Math.min(x, y)];
-    const [a, b] = wide ? [small, big] : [big, small];
-    const cosine = (a * a - b * b) / (h * h);
-    const below = i % 4 > 1;
-    const quadrant = below
-      ? wide
-        ? "180° < θ < 270°"
-        : "270° < θ < 360°"
-      : wide
-        ? "90° < θ < 180°"
-        : "0° < θ < 90°";
-    return q(
-      `Let sin θ = ${ratio((below ? -2 : 2) * a * b, h * h)} and ${quadrant}. First find cos θ. Then find sin(θ/2) and cos(θ/2). ${HALF_FRACTION}`,
-      [
-        ["cos θ", cosine],
-        ["sin(θ/2)", b / h],
-        ["cos(θ/2)", (below ? -a : a) / h],
-      ],
-      "Use sin²θ + cos²θ = 1 and the quadrant of θ to find cos θ. Then find the quadrant of θ/2.",
-    );
-  },
-);
+  }
+  const k = i - 32;
+  const [a, b, h] = SURD_TRIPLES[k % 8];
+  const block = (3 * k + Math.floor(k / 8)) % 8;
+  const cosine = (block % 4 === 0 || block % 4 === 3 ? b : -b) / h;
+  return q(
+    `${start(ratio(block % 4 < 2 ? a : -a, h), block)} Last, write sin(θ/2) as √M or −√M, and write cos(θ/2) as √N or −√N. ${note}`,
+    [
+      ["cos θ", cosine],
+      derived,
+      ["M", (1 - cosine) / 2],
+      ["N", (1 + cosine) / 2],
+      oneOf("Signs of the two values", HALF_SIGNS[Math.floor(block / 2)], HALF_SIGNS),
+    ],
+    hint,
+  );
+};
 
 // ---------- 739: trigonometric equations on a restricted domain ----------
 
@@ -1833,26 +1446,34 @@ const S2 = Math.SQRT2;
 /** All solutions of these equations are multiples of 7.5°. */
 const solutions = (f: (d: number) => number, from: number) =>
   Array.from({ length: 48 }, (_, k) => from + 7.5 * k).filter((d) => Math.abs(f(d)) < 1e-9);
-const DOMAINS: [from: number, text: string, radians: boolean][] = [
-  [0, "0° ≤ θ < 360°", false],
-  [0, "0 ≤ θ < 2π", true],
-  [-180, "−180° ≤ θ < 180°", false],
+const DOMAINS: [from: number, text: string][] = [
+  [0, "0° ≤ θ < 360°"],
+  [-180, "−180° ≤ θ < 180°"],
+  [-360, "−360° ≤ θ < 0°"],
 ];
-const MULTIPLE = "Give each angle as a multiple of π. For example, enter 3/11 for 3π/11.";
+const MORE_DOMAINS: typeof DOMAINS = [
+  ...DOMAINS,
+  [-90, "−90° ≤ θ < 270°"],
+  [180, "180° ≤ θ < 540°"],
+];
+const ALL_DOMAINS: typeof DOMAINS = [
+  ...MORE_DOMAINS,
+  [-270, "−270° ≤ θ < 90°"],
+  [90, "90° ≤ θ < 450°"],
+  [360, "360° ≤ θ < 720°"],
+];
 const PLACE = ["First", "Second", "Third", "Fourth"];
 const onDomain =
-  (equations: () => Equation[], shift: number, hint: string) =>
+  (equations: () => Equation[], shift: number, hint: string, domains = DOMAINS) =>
   (i: number): Question => {
     const [text, f] = at(equations(), i);
-    const [from, domain, radians] = at(DOMAINS, i + shift);
+    const [from, domain] = at(domains, i + shift);
     const found = solutions(f, from);
-    const unit = radians ? "multiple of π" : "degrees";
-    const value = (d: number) => (radians ? tidy(d) / 180 : d);
     return q(
-      `Solve ${text} for ${domain}. Find all the solutions in this interval. Enter them from the smallest to the largest.${radians ? ` ${MULTIPLE}` : ""}`,
+      `Solve ${text} for ${domain}. Find all the solutions in this interval. Enter them from the smallest to the largest.`,
       found.map((d, k): Field => [
-        found.length === 1 ? `Solution (${unit})` : `${PLACE[k]} solution (${unit})`,
-        value(d),
+        found.length === 1 ? "Solution (degrees)" : `${PLACE[k]} solution (degrees)`,
+        d,
       ]),
       hint,
     );
@@ -1866,126 +1487,159 @@ const LINEAR = (): Equation[] => [
   ["2 cos θ − √3 = 0", (d) => 2 * cosOf(d) - S3],
   ["4 sin θ + 3 = 1", (d) => 4 * sinOf(d) + 2],
   ["√3 tan θ − 1 = 0", (d) => S3 * tanOf(d) - 1],
-  ["5 cos θ + √2 = 3 cos θ", (d) => 2 * cosOf(d) + S2],
+  ["2 cos θ + √2 = 0", (d) => 2 * cosOf(d) + S2],
   ["√3 tan θ + 3 = 0", (d) => S3 * tanOf(d) + 3],
-  ["3 sin θ = sin θ + √2", (d) => 2 * sinOf(d) - S2],
+  ["2 sin θ − √2 = 0", (d) => 2 * sinOf(d) - S2],
+  ["2 sin θ + √3 = 0", (d) => 2 * sinOf(d) + S3],
+  ["2 cos θ − 1 = 0", (d) => 2 * cosOf(d) - 1],
+  ["4 tan θ − 1 = 3", (d) => 4 * tanOf(d) - 4],
+  ["√2 cos θ − 1 = 0", (d) => S2 * cosOf(d) - 1],
+  ["2 cos θ + √3 = 0", (d) => 2 * cosOf(d) + S3],
+  ["6 sin θ − 1 = 2", (d) => 6 * sinOf(d) - 3],
+  ["√3 tan θ + 1 = 0", (d) => S3 * tanOf(d) + 1],
+  ["√3 tan θ − 3 = 0", (d) => S3 * tanOf(d) - 3],
+  ["√2 cos θ + 1 = 0", (d) => S2 * cosOf(d) + 1],
+  ["6 cos θ + 5 = 2", (d) => 6 * cosOf(d) + 3],
 ];
-const QUADRATIC = (): Equation[] => [
-  ["2 cos²θ − cos θ − 1 = 0", (d) => 2 * cosOf(d) ** 2 - cosOf(d) - 1],
-  ["2 sin²θ + sin θ − 1 = 0", (d) => 2 * sinOf(d) ** 2 + sinOf(d) - 1],
-  ["tan²θ − tan θ = 0", (d) => tanOf(d) ** 2 - tanOf(d)],
-  ["2 cos²θ + 3 cos θ + 1 = 0", (d) => 2 * cosOf(d) ** 2 + 3 * cosOf(d) + 1],
-  ["2 sin²θ − 5 sin θ + 2 = 0", (d) => 2 * sinOf(d) ** 2 - 5 * sinOf(d) + 2],
-  ["2 cos²θ = cos θ", (d) => 2 * cosOf(d) ** 2 - cosOf(d)],
-  ["2 sin²θ − 3 sin θ + 1 = 0", (d) => 2 * sinOf(d) ** 2 - 3 * sinOf(d) + 1],
-  ["2 cos²θ + 7 cos θ + 3 = 0", (d) => 2 * cosOf(d) ** 2 + 7 * cosOf(d) + 3],
-  ["2 sin²θ + sin θ = 0", (d) => 2 * sinOf(d) ** 2 + sinOf(d)],
-  ["2 cos²θ + cos θ − 1 = 0", (d) => 2 * cosOf(d) ** 2 + cosOf(d) - 1],
-];
-const DOUBLE = (): Equation[] => [
-  ["cos 2θ + 3 cos θ = 1", (d) => cosOf(2 * d) + 3 * cosOf(d) - 1],
-  ["cos 2θ = sin θ", (d) => cosOf(2 * d) - sinOf(d)],
-  ["sin 2θ = sin θ", (d) => sinOf(2 * d) - sinOf(d)],
-  ["cos 2θ + sin θ = 0", (d) => cosOf(2 * d) + sinOf(d)],
-  ["sin 2θ = √2 cos θ", (d) => sinOf(2 * d) - S2 * cosOf(d)],
-  ["cos 2θ + 3 sin θ = 2", (d) => cosOf(2 * d) + 3 * sinOf(d) - 2],
-  ["sin 2θ + cos θ = 0", (d) => sinOf(2 * d) + cosOf(d)],
-  ["cos 2θ = cos θ", (d) => cosOf(2 * d) - cosOf(d)],
-  ["sin 2θ = √3 sin θ", (d) => sinOf(2 * d) - S3 * sinOf(d)],
-  ["cos 2θ + 5 cos θ + 3 = 0", (d) => cosOf(2 * d) + 5 * cosOf(d) + 3],
-];
-const PYTHAGOREAN = (): Equation[] => [
-  ["2 cos²θ + 3 sin θ = 3", (d) => 2 * cosOf(d) ** 2 + 3 * sinOf(d) - 3],
-  ["2 sin²θ + cos θ = 1", (d) => 2 * sinOf(d) ** 2 + cosOf(d) - 1],
-  ["sec²θ = tan θ + 1", (d) => tanOf(d) ** 2 - tanOf(d)],
-  ["2 cos²θ − sin θ = 1", (d) => 2 * cosOf(d) ** 2 - sinOf(d) - 1],
-  ["2 sin²θ + 3 cos θ = 3", (d) => 2 * sinOf(d) ** 2 + 3 * cosOf(d) - 3],
-  ["2 cos²θ + sin θ = 2", (d) => 2 * cosOf(d) ** 2 + sinOf(d) - 2],
-  ["4 sin²θ + 4 cos θ = 5", (d) => 4 * sinOf(d) ** 2 + 4 * cosOf(d) - 5],
-  ["2 cos²θ = 1 − sin θ", (d) => 2 * cosOf(d) ** 2 - 1 + sinOf(d)],
-  ["2 sin²θ − 3 cos θ = 3", (d) => 2 * sinOf(d) ** 2 - 3 * cosOf(d) - 3],
-  ["4 cos²θ + 4 sin θ = 5", (d) => 4 * cosOf(d) ** 2 + 4 * sinOf(d) - 5],
-];
-const MANY = (): Equation[] => [
-  ["tan²θ = 3", (d) => tanOf(d) ** 2 - 3],
-  ["2 cos 2θ = 1", (d) => 2 * cosOf(2 * d) - 1],
-  ["4 cos²θ = 1", (d) => 4 * cosOf(d) ** 2 - 1],
-  ["tan 2θ = 1", (d) => tanOf(2 * d) - 1],
-  ["4 sin²θ = 3", (d) => 4 * sinOf(d) ** 2 - 3],
-  ["2 sin θ · cos θ = cos θ", (d) => 2 * sinOf(d) * cosOf(d) - cosOf(d)],
-  ["2 sin 2θ + √3 = 0", (d) => 2 * sinOf(2 * d) + S3],
-  ["tan θ · sin θ = sin θ", (d) => tanOf(d) * sinOf(d) - sinOf(d)],
-  ["2 cos²θ = 1", (d) => 2 * cosOf(d) ** 2 - 1],
-  ["sin 2θ = 1", (d) => sinOf(2 * d) - 1],
-];
-
-/** Case 0, 1 and 5 use no identity. */
-const trigEquations = rotate(
+/** The factors 2u + r and pu + s of a quadratic in u, where u is sin θ or cos θ. */
+type Factors = [f: Wave, r: number, p: number, s: number];
+/** The second factor pu ± s gives no angle, because s > p. */
+const oneFactor = (...factors: [p: number, s: number][]) =>
+  factors.flatMap(([p, s]) =>
+    [1, -1].flatMap((r) =>
+      [s, -s].flatMap((c) => (["cos", "sin"] as const).map((f): Factors => [f, r, p, c])),
+    ),
+  );
+/** All arrangements of terms with the sum 0, for the multiples 1, 2 and 3. */
+const arrangements = (...terms: [coefficient: number, name: string][]) => {
+  const [first, second, last] = terms;
+  const back = ([c, name]: [number, string]): [number, string] => [-c, name];
+  return [1, 2, 3].flatMap((k) => {
+    const by = (list: [number, string][]) =>
+      spaced(...list.map(([c, name]): [number, string] => [k * c, name]));
+    return [
+      ...new Set([
+        `${by([first, second, last])} = 0`,
+        `${by([first, second])} = ${by([back(last)])}`,
+        `${by([first])} = ${by([back(second), back(last)])}`,
+        `${by([first, last])} = ${by([back(second)])}`,
+      ]),
+    ];
+  });
+};
+/**
+ * Every third form uses an equation of both. Its two factors give angles.
+ * The other forms use an equation of one. The skills do not have a common final equation.
+ */
+const quadraticForms =
+  (
+    both: Factors[],
+    one: Factors[],
+    write: (f: Wave, a: number, b: number, c: number) => string[],
+    hint: string,
+  ) =>
+  (i: number): Question => {
+    const j = Math.floor(i / 3);
+    const n = i - j - 1;
+    const round2 = Math.floor(n / one.length);
+    const [f, r, p, s] = i % 3 === 0 ? at(both, j) : one[(n * 7) % one.length];
+    const turn = i % 3 === 0 ? j + Math.floor(j / 8) : n + round2;
+    const texts = write(f, 2 * p, 2 * s + r * p, r * s);
+    const style = i % 3 === 0 ? Math.floor(j / (8 * both.length)) : n % 4;
+    const u = f === "sin" ? sinOf : cosOf;
+    return onDomain(
+      () => [[at(texts, style), (d) => (2 * u(d) + r) * (p * u(d) + s)]],
+      turn - i,
+      hint,
+      ALL_DOMAINS,
+    )(i);
+  };
+const plainQuadratic = (f: Wave, a: number, b: number, c: number) =>
+  arrangements([a, `${f}²θ`], [b, `${f} θ`], [c, ""]);
+/** cos 2θ is 2cos²θ − 1 or 1 − 2sin²θ. */
+const withDoubleAngle = (f: Wave, a: number, b: number, c: number) => {
+  const o = f === "sin" ? -1 : 1;
+  return arrangements([a / 2, "cos 2θ"], [o * b, `${f} θ`], [o * (c + a / 2), ""]);
+};
+/** The square is the square of the other function. */
+const withPythagorean = (f: Wave, a: number, b: number, c: number) =>
+  arrangements([a, `${f === "sin" ? "cos" : "sin"}²θ`], [-b, `${f} θ`], [-a - c, ""]);
+/** Equations with a common factor sin θ, cos θ or tan θ. */
+const COMMON = (): Equation[] =>
+  (
+    [
+      ["sin", sinOf],
+      ["cos", cosOf],
+      ["tan", tanOf],
+    ] as const
+  ).flatMap(([f, u]) => {
+    const [square, one] = [`${f}²θ`, `${f} θ`];
+    if (f === "tan")
+      return [
+        [`${square} − ${one} = 0`, (d) => u(d) ** 2 - u(d)],
+        [`${square} = −${one}`, (d) => u(d) ** 2 + u(d)],
+        [`${square} = √3 ${one}`, (d) => u(d) ** 2 - S3 * u(d)],
+        [`${square} + √3 ${one} = 0`, (d) => u(d) ** 2 + S3 * u(d)],
+        [`√3 ${square} − ${one} = 0`, (d) => S3 * u(d) ** 2 - u(d)],
+        [`√3 ${square} = −${one}`, (d) => S3 * u(d) ** 2 + u(d)],
+      ] satisfies Equation[];
+    return [
+      [`2 ${square} − ${one} = 0`, (d) => 2 * u(d) ** 2 - u(d)],
+      [`2 ${square} = −${one}`, (d) => 2 * u(d) ** 2 + u(d)],
+      [`2 ${square} = √2 ${one}`, (d) => 2 * u(d) ** 2 - S2 * u(d)],
+      [`2 ${square} + √2 ${one} = 0`, (d) => 2 * u(d) ** 2 + S2 * u(d)],
+      [`2 ${square} − √3 ${one} = 0`, (d) => 2 * u(d) ** 2 - S3 * u(d)],
+      [`2 ${square} = −√3 ${one}`, (d) => 2 * u(d) ** 2 + S3 * u(d)],
+    ] satisfies Equation[];
+  });
+const commonFactorEquations = (i: number): Question =>
   onDomain(
-    LINEAR,
-    0,
-    "Get the trigonometric function alone. Find the reference angle. Then use the sign to find the quadrants.",
-  ),
-  onDomain(
-    QUADRATIC,
-    1,
-    "Get 0 on one side. Factor the expression as a quadratic in the trigonometric function. Sine and cosine cannot be greater than 1 or less than −1.",
-  ),
-  onDomain(
-    DOUBLE,
-    2,
-    "Replace the double angle with an identity. Get 0 on one side and factor. Do not divide by an expression that can be 0.",
-  ),
-  onDomain(
-    PYTHAGOREAN,
-    0,
-    "Use a Pythagorean identity to write the equation with only one trigonometric function. Then factor.",
-  ),
-  (i) => {
-    // c·g(θ) = e + o·h(θ). Squaring gives a quadratic in h.
-    const j = i % 10;
-    const g: Wave = j % 2 ? "cos" : "sin";
-    const h: Wave = j % 2 ? "sin" : "cos";
-    const strong = j % 4 > 1;
-    const c = strong ? S3 : 1;
-    const e = j < 4 || j === 9 ? 1 : -1;
-    const o = j < 8 ? 1 : -1;
-    const of = (f: Wave, d: number) => (f === "sin" ? sinOf(d) : cosOf(d));
-    const right = o > 0 ? `${h} θ ${e > 0 ? "+" : "−"} 1` : `${num(e)} − ${h} θ`;
-    // The same equation comes back after ten forms with the other unit.
-    const [, domain, radians] = DOMAINS[((i % 10) % 3 === 1) === i < 10 ? 1 : 0];
-    const difference = (d: number) => c * of(g, d) - e - o * of(h, d);
-    const good = solutions(difference, 0);
-    const candidates = solutions((d) => (c * of(g, d)) ** 2 - (e + o * of(h, d)) ** 2, 0);
-    const rejected = candidates.filter((d) => !good.includes(d));
-    const unit = radians ? "multiple of π" : "degrees";
-    const value = (d: number) => (radians ? d / 180 : d);
-    return q(
-      `Solve ${strong ? "√3 " : ""}${g} θ = ${right} for ${domain}. Square each side of the equation as it is written. Use an identity to get an equation in ${h} θ only. Check each candidate in the original equation.${radians ? ` ${MULTIPLE}` : ""}`,
+    COMMON,
+    Math.floor(i / 18),
+    "Get 0 on one side. Take out the common factor. Then make each factor equal to 0. Do not divide by a function that can be 0.",
+    MORE_DOMAINS,
+  )(i);
+const SINE_DOUBLE = (): Equation[] =>
+  (["sin", "cos"] as const).flatMap((f) =>
+    (
       [
-        [`Smaller solution (${unit})`, value(good[0])],
-        [`Larger solution (${unit})`, value(good[1])],
-        [`Candidate that you reject (${unit})`, value(rejected[0])],
-      ],
-      "Squaring can add an angle for which the two sides have opposite signs. Compare the two sides of the original equation.",
-    );
-  },
-  onDomain(
-    MANY,
-    1,
-    "A square root has a positive and a negative value. For an angle of 2θ, find all values of 2θ in two full turns.",
-  ),
-);
+        [1, ""],
+        [S2, "√2 "],
+        [S3, "√3 "],
+      ] as const
+    ).flatMap(([size, name]): Equation[] => {
+      const u = f === "sin" ? sinOf : cosOf;
+      return [
+        [`sin 2θ = ${name}${f} θ`, (d) => sinOf(2 * d) - size * u(d)],
+        [`sin 2θ + ${name}${f} θ = 0`, (d) => sinOf(2 * d) + size * u(d)],
+      ];
+    }),
+  );
+const squaredEquations = (i: number): Question => {
+  // g(θ) = e + o·h(θ). Squaring gives h²θ + e·o·h θ = 0.
+  const g: Wave = i % 2 ? "cos" : "sin";
+  const h: Wave = i % 2 ? "sin" : "cos";
+  const e = i % 4 < 2 ? 1 : -1;
+  const o = i % 8 < 4 ? 1 : -1;
+  const of = (f: Wave, d: number) => (f === "sin" ? sinOf(d) : cosOf(d));
+  const right = o > 0 ? `${h} θ ${e > 0 ? "+" : "−"} 1` : `${num(e)} − ${h} θ`;
+  const [from, domain] = at(ALL_DOMAINS, i + Math.floor(i / 8));
+  const good = solutions((d) => of(g, d) - e - o * of(h, d), from);
+  const candidates = solutions((d) => of(g, d) ** 2 - (e + o * of(h, d)) ** 2, from);
+  const rejected = candidates.filter((d) => !good.includes(d));
+  return q(
+    `Solve ${g} θ = ${right} for ${domain}. Square each side of the equation as it is written. Use an identity to get an equation in ${h} θ only. Check each candidate in the original equation.`,
+    [
+      ["Smaller solution (degrees)", good[0]],
+      ["Larger solution (degrees)", good[1]],
+      ["Candidate that you reject (degrees)", rejected[0]],
+    ],
+    "Squaring can add an angle for which the two sides have opposite signs. Compare the two sides of the original equation.",
+  );
+};
 
 // ---------- 740: check solutions with a graph ----------
 
-/** The angle in units of 1/12 of π, as text in radians. */
-const piText = (t: number) => {
-  if (t === 0) return "0";
-  const g = gcd(t, 12);
-  return `${t / g === 1 ? "" : t / g}π${g === 12 ? "" : `/${12 / g}`}`;
-};
-const list = (items: string[]) => `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 /** Two curves over one full turn. One horizontal unit is step degrees. */
 const turnChart = (
   step: number,
@@ -1999,92 +1653,29 @@ const turnChart = (
   description: `A solid curve and a dashed ${dashed} from 0° to 360°. The question gives their equations. One unit on the horizontal axis is ${step}°.`,
 });
 
-const graphChecks = rotate(
-  (i) => {
-    const f: Wave = i % 2 ? "sin" : "cos";
-    const k = VALUES[at([3, 1, 5, 4, 0, 2, 1, 3, 4, 5, 2, 0], i)];
-    // Reference angle in units of 15°.
-    const ref = k.includes("√3")
-      ? f === "sin"
-        ? 4
-        : 2
-      : k.includes("√2")
-        ? 3
-        : f === "sin"
-          ? 2
-          : 4;
-    const positive = !k.startsWith("−");
-    const all = [ref, 12 - ref, 12 + ref, 24 - ref];
-    const of = (t: number) => (f === "sin" ? sinOf(15 * t) : cosOf(15 * t));
-    const good = all.filter((t) => of(t) > 0 === positive);
-    // The rejected angle has the opposite height, or a different reference angle in a good quadrant.
-    const near = [2, 3, 4].filter((r) => r !== ref)[Math.floor(i / 4) % 2];
-    const bad =
-      i % 4 < 2
-        ? all.filter((t) => of(t) > 0 !== positive)[Math.floor(i / 4) % 2]
-        : [near, 12 - near, 12 + near, 24 - near].filter((t) => of(t) > 0 === positive)[
-            Math.floor(i / 4) % 2
-          ];
-    const named = [...good, bad].sort((a, b) => a - b).map(piText);
-    return q(
-      `Graph y = ${f} θ and y = ${k} for 0 ≤ θ < 2π. A student lists ${list(named)} as solutions of ${f} θ = ${k}. Use the graph to find the angle that you must reject.`,
-      [
-        ["Angle that you reject, as a multiple of π (for example, enter 2/11 for 2π/11)", bad / 12],
-        oneOf("Height of the curve at this angle", exact(of(bad)), VALUES),
-        oneOf(
-          "At this angle, the curve is",
-          of(bad) < of(good[0]) ? "Below the line" : "Above the line",
-          ["Above the line", "Below the line", "On the line"],
-        ),
-      ],
-      "Mark the three angles on the graph. A solution is at a point where the curve meets the line.",
-    );
-  },
-  (i) => {
-    const a = 1 + (i % 3) + 3 * Math.floor(i / 12);
-    const [g, h]: Wave[] = i % 2 ? ["cos", "sin"] : ["sin", "cos"];
-    const e = i % 12 < 6 ? 1 : -1;
-    const of = (f: Wave, d: number) => (f === "sin" ? sinOf(d) : cosOf(d));
-    const left = (d: number) => a * of(g, d);
-    const right = (d: number) => a * (of(h, d) + e);
-    const steps = [0, 90, 180, 270];
-    const good = steps.filter((d) => Math.abs(left(d) - right(d)) < 1e-9);
-    const bad = steps.filter((d) => !good.includes(d));
-    const k = a === 1 ? "" : `${a} `;
-    return q(
-      `The graph shows y = ${k}${g} θ as a solid curve and y = ${k}${h} θ ${e > 0 ? "+" : "−"} ${a} as a dashed curve. One unit on the horizontal axis is 45°. Algebra gives the candidates 0°, 90°, 180° and 270° for ${k}${g} θ = ${k}${h} θ ${e > 0 ? "+" : "−"} ${a}. Use the graph to check them for 0° ≤ θ < 360°.`,
-      [
-        ["Smaller solution (degrees)", good[0]],
-        ["Larger solution (degrees)", good[1]],
-        [`Height of the solid curve at ${bad[0]}°`, Math.round(left(bad[0])) + 0],
-        [`Height of the dashed curve at ${bad[0]}°`, Math.round(right(bad[0])) + 0],
-      ],
-      "Find each candidate on the horizontal axis. Compare the heights of the two curves there.",
-      turnChart(45, left, right, "curve"),
-    );
-  },
-  (i) => {
-    const a = at([2, 4, -2, 6], i);
-    const mid = at([1, 0, 3, -1, 2], i);
-    const half = i % 2 ? -1 : 1;
-    const k = mid + (half * a) / 2;
-    const good = half > 0 ? [60, 300] : [120, 240];
-    const bad = at(half > 0 ? [120, 240] : [60, 300], Math.floor(i / 2));
-    const y = (d: number) => a * cosOf(d) + mid;
-    const rule = spaced([a, "cos θ"], [mid, ""]);
-    return q(
-      `The graph shows y = ${rule} as a solid curve and y = ${num(k)} as a dashed line. One unit on the horizontal axis is 30°. A student lists ${list([...good, bad].sort((x, z) => x - z).map((d) => `${d}°`))} as solutions of ${rule} = ${num(k)}. Use the graph to check the list.`,
-      [
-        ["Smaller correct solution (degrees)", good[0]],
-        ["Larger correct solution (degrees)", good[1]],
-        ["Angle that you reject (degrees)", bad],
-        ["Height of the curve at the angle that you reject", mid - (half * a) / 2],
-      ],
-      "Find where the solid curve meets the dashed line. Multiply the horizontal reading by 30°.",
-      turnChart(30, y, () => k, "line"),
-    );
-  },
-);
+const graphChecks = rotate((i) => {
+  const a = 1 + (i % 3) + 3 * Math.floor(i / 12);
+  const [g, h]: Wave[] = i % 2 ? ["cos", "sin"] : ["sin", "cos"];
+  const e = i % 12 < 6 ? 1 : -1;
+  const of = (f: Wave, d: number) => (f === "sin" ? sinOf(d) : cosOf(d));
+  const left = (d: number) => a * of(g, d);
+  const right = (d: number) => a * (of(h, d) + e);
+  const steps = [0, 90, 180, 270];
+  const good = steps.filter((d) => Math.abs(left(d) - right(d)) < 1e-9);
+  const bad = steps.filter((d) => !good.includes(d));
+  const k = a === 1 ? "" : `${a} `;
+  return q(
+    `The graph shows y = ${k}${g} θ as a solid curve and y = ${k}${h} θ ${e > 0 ? "+" : "−"} ${a} as a dashed curve. One unit on the horizontal axis is 45°. Algebra gives the candidates 0°, 90°, 180° and 270° for ${k}${g} θ = ${k}${h} θ ${e > 0 ? "+" : "−"} ${a}. Use the graph to check them for 0° ≤ θ < 360°.`,
+    [
+      ["Smaller solution (degrees)", good[0]],
+      ["Larger solution (degrees)", good[1]],
+      [`Height of the solid curve at ${bad[0]}°`, Math.round(left(bad[0])) + 0],
+      [`Height of the dashed curve at ${bad[0]}°`, Math.round(right(bad[0])) + 0],
+    ],
+    "Find each candidate on the horizontal axis. Compare the heights of the two curves there.",
+    turnChart(45, left, right, "curve"),
+  );
+});
 
 /** Seed 60 is seed 0 again. */
 const entry = (name: string, make: SkillQuestions["make"]): SkillQuestions => ({
@@ -2096,12 +1687,12 @@ export const b51: SkillQuestions[] = [
   entry("apply-completing-the-square-to-real-world-problems-involving", squareInContext),
   entry("solve-quadratic-equations-by-completing-the-square", completeSquare),
   entry("source-objective-3-4", quadraticModels),
-  entry("use-the-discriminant-to-determine-the-number-and-type-of-sol", discriminant),
+  entry("use-the-discriminant-to-determine-the-number-and-type-of-sol", rootCounts),
   entry("source-objective-1-5", systemGraphs),
   entry("source-objective-2-5", systemAlgebra),
   entry("source-objective-3-5", systemContexts),
   entry("source-objective-1-6", modelType),
-  entry("source-objective-2-6", rotate(...only(modelEquation, 4, 0, 2, 3))),
+  entry("source-objective-2-6", modelEquation),
   entry("source-objective-1-7", addFunctions),
   entry("source-objective-2-7", multiplyFunctions),
   entry("source-objective-3-7", sumModels),
@@ -2111,11 +1702,52 @@ export const b51: SkillQuestions[] = [
   entry("derive-and-apply-half-angle-identities", halfAngles),
   entry(
     "solve-trigonometric-equations-on-a-restricted-domain-using-a",
-    rotate(...only(trigEquations, 6, 2, 3, 4)),
+    quadraticForms(
+      [["sin", 1, 1, 1]],
+      oneFactor([1, 4], [2, 3]),
+      withPythagorean,
+      "Use a Pythagorean identity to write the equation with only one trigonometric function. Get 0 on one side and factor. Sine and cosine cannot be greater than 1 or less than −1.",
+    ),
   ),
   entry(
     "solve-basic-and-quadratic-trigonometric-equations-on-a-restricted-domain",
-    rotate(...only(trigEquations, 6, 0, 1, 5)),
+    onDomain(
+      LINEAR,
+      0,
+      "Get the trigonometric function alone. Find the reference angle. Then use the sign to find the quadrants.",
+    ),
   ),
   entry("use-graphical-methods-to-verify-solutions-of-trigonometric-e", graphChecks),
+  entry(
+    "solve-quadratic-trigonometric-equations-on-a-restricted-domain",
+    quadraticForms(
+      [
+        ["cos", -1, 1, 1],
+        ["sin", -1, 1, 1],
+      ],
+      oneFactor([1, 2], [1, 5]),
+      plainQuadratic,
+      "Get 0 on one side. Factor the expression as a quadratic in the trigonometric function. Sine and cosine cannot be greater than 1 or less than −1.",
+    ),
+  ),
+  entry("solve-trigonometric-equations-with-a-common-factor", commonFactorEquations),
+  entry("solve-trigonometric-equations-by-squaring-each-side", squaredEquations),
+  entry(
+    "solve-trigonometric-equations-with-double-angle-identities",
+    quadraticForms(
+      [["cos", 1, 1, 1]],
+      oneFactor([1, 3], [1, 6]),
+      withDoubleAngle,
+      "Replace cos 2θ with the identity that has only the other function of the equation. Get 0 on one side and factor.",
+    ),
+  ),
+  entry(
+    "solve-trigonometric-equations-with-the-sine-double-angle-identity",
+    onDomain(
+      SINE_DOUBLE,
+      0,
+      "Replace sin 2θ with 2 sin θ cos θ. Get 0 on one side. Take out the common factor. Do not divide by an expression that can be 0.",
+      MORE_DOMAINS,
+    ),
+  ),
 ];

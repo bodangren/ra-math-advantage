@@ -3,7 +3,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.13.1.graph-the-image-of-a-figure-after-a-reflection-over-a-given",
+        "skill": "math.us-hs.skill.determine-the-coordinates-of-the-image-of-a-point-after-a-re",
         "question": "Reflect the point (−6, 5) across the x-axis. What are the coordinates of the image? Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(-6,-5)",
@@ -35,7 +35,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.13.1.graph-the-image-of-a-figure-after-a-reflection-over-a-given",
+        "skill": "math.us-hs.skill.reflect-a-figure-in-the-line-y-equals-x-or-y-equals-negative-x",
         "question": "Triangle ABC has vertices A(2, 7), B(−3, 4) and C(5, −1). You reflect it across the line y = x. Which list gives the vertices of the image?",
         "options": [
           "A′(−7, −2), B′(−4, 3), C′(1, −5)",
@@ -213,7 +213,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.13.4.graph-the-image-of-a-figure-after-a-glide-reflection-or-othe",
+        "skill": "math.us-hs.skill.graph-a-figure-after-a-composition-that-includes-a-rotation",
         "question": "Reflect the point (4, −1) across the y-axis. Then rotate the result 90° counterclockwise about the origin. What are the coordinates of the final image? Enter an ordered pair, such as (1, 2).",
         "answer": [
           "(1,-4)",
@@ -229,7 +229,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.13.4.identify-a-single-transformation-that-is-equivalent-to-a-com",
+        "skill": "math.us-hs.skill.use-the-theorems-for-reflections-in-parallel-or-intersecting-lines",
         "question": "Lines m and n intersect at point P. The angle between them is 35°. A figure is reflected across line m and then across line n. Which single transformation gives the same final image?",
         "options": [
           "A rotation of 35° about P",
@@ -243,7 +243,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.13.4.identify-a-single-transformation-that-is-equivalent-to-a-com",
+        "skill": "math.us-hs.skill.use-the-theorems-for-reflections-in-parallel-or-intersecting-lines",
         "question": "A machine prints a leaf pattern. It reflects the leaf across a line. Then it reflects the image across a second line that is parallel to the first line. The two lines are 9 centimeters apart. How far is each point of the leaf from its final image, in centimeters?",
         "answer": 18,
         "wrong": [
@@ -260,7 +260,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.13.5.determine-whether-a-regular-polygon-will-tessellate-the-plan",
+        "skill": "",
         "question": "Find the measure of each interior angle of a regular 10-sided polygon, in degrees.",
         "answer": 144,
         "answerFormat": "degrees",

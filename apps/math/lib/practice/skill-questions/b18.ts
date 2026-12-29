@@ -79,14 +79,23 @@ const ORDERS = [
 
 // ---------- 622: conditional product rule ----------
 
-const CHAINS = [
-  ["it rains on a school day", "the bus is late on that day"],
-  ["a visitor buys a ticket", "the visitor also buys a program"],
-  ["a part has a scratch", "the inspector rejects the part"],
-  ["a student studies for a test", "the student studies in a group"],
-  ["a seed grows", "the plant makes a flower"],
+const WORDS = [
+  "ALGEBRA",
+  "FRACTION",
+  "EQUATION",
+  "TRIANGLE",
+  "PARABOLA",
+  "DECIMAL",
+  "INTEGER",
+  "VARIABLE",
+  "DIAMETER",
+  "FUNCTION",
+  "EXPONENT",
+  "RECTANGLE",
+  "NUMERATOR",
+  "SEQUENCE",
+  "PERIMETER",
 ];
-const chainValues = mixed(pairs([0.2, 0.3, 0.4, 0.6, 0.8], [0.1, 0.25, 0.35, 0.7]), 7);
 const cardSets = mixed(pairs([10, 11, 13, 14, 15, 17, 19], [2, 3, 4]), 5);
 
 const conditionalProduct = rotate(
@@ -110,15 +119,21 @@ const conditionalProduct = rotate(
     );
   },
   (i) => {
-    const [p, r] = at(chainValues, i);
-    const [a, b] = at(CHAINS, i);
+    const word = at(WORDS, i);
+    const vowels = word.replace(/[^AEIOU]/g, "").length;
+    const counts = [vowels, word.length - vowels];
+    const names = ["a vowel", "a consonant"];
+    const [x, y] = at(ORDERS, i + 1);
+    const [first, second] = [counts[x], counts[y] - (x === y ? 1 : 0)];
+    const n = word.length;
     return q(
-      `Event A is “${a}”. Event B is “${b}”. The probability of A is ${p}. If A occurs, the probability of B is ${r}. Find the probability of each combined result.`,
+      `Each letter of the word ${word} is on its own tile. The vowels are A, E, I, O and U. You take one tile at random and keep it. Then you take another tile at random. Find the probability that the first letter is ${names[x]} and the second letter is ${names[y]}. ${EXACT}`,
       [
-        ["P(A and B)", round(p * r, 6)],
-        ["P(A occurs and B does not occur)", round(p * (1 - r), 6)],
+        [`P(first is ${names[x]})`, first / n],
+        [`P(second is ${names[y]}, given that the first is ${names[x]})`, second / (n - 1)],
+        ["P(both events occur)", (first * second) / (n * (n - 1))],
       ],
-      "The second probability is only for the cases in which A occurs. For the last answer, find the probability that B does not occur when A occurs.",
+      "Count the vowels and the consonants. Remove one tile before you count for the second draw.",
     );
   },
   (i) => {
@@ -398,7 +413,10 @@ const expectedValue = rotate(
     return q(
       `A box has ${total} tickets. ${tags.map((n, k) => `${n} ${n === 1 ? "ticket pays" : "tickets pay"} $${prizes[k].toLocaleString("en-US")}`).join(". ")}. You take one ticket at random. Let X be the prize in dollars. Find the expected value of X. ${EXACT}`,
       [
-        [`P(X = ${prizes[shown]})`, tags[shown] / total],
+        [
+          `P(the ticket does not pay $${prizes[shown].toLocaleString("en-US")})`,
+          (total - tags[shown]) / total,
+        ],
         [
           "Expected value E(X), in dollars",
           round(tags.reduce((s, n, k) => s + n * prizes[k], 0) / total, 6),
@@ -620,7 +638,7 @@ const drawn: [Ratio, number, number][] = [
   [[-1, 2], 4, 2],
   [[1, 1], 3, 1],
 ];
-const drawnCases = mixed(pairs(drawn, [-4, 3, -2, 5]), 9);
+const drawnCases = mixed(pairs(drawn, [-4, 3, -2, 5, -6, 1, 4, -3]), 9);
 /** [a, horizontal distance from the vertex to the second point] */
 const reach: [Ratio, number][] = [
   [[2, 1], 2],
@@ -668,21 +686,41 @@ const writeEquation = rotate(
     );
   },
   (i) => {
-    const [a, d] = at(reach, i);
-    const [h, k] = at(vertices, i + 4);
+    const [[a, half, k], h] = at(drawnCases, i + 15);
+    const f = (x: number) => value(a) * (x - h) ** 2 + k;
+    const ends = [h - half, h + half];
     return q(
-      `A parabola has its vertex at ${point(h, k)}. It passes through ${point(h + d, (a[0] * d * d) / a[1] + k)}. Write its equation as a transformation of y = x². ${FRACTION}`,
+      `The graph shows a parabola. Write its equation as a transformation of y = x². ${FRACTION}`,
       [["a in y = a(x − h)² + k", value(a)], equationField(a, h, k, i)],
-      "Put h and k into the vertex form first. Then use the second point to find a.",
+      "Read the vertex and put its coordinates into the vertex form. Then use a second point of the graph to find a.",
+      curve(
+        f,
+        h,
+        half,
+        a[0] > 0,
+        `It passes through ${ends.map((x) => point(x, f(x))).join(" and ")}, and through ${point(h + half / 2, f(h + half / 2))}.`,
+      ),
     );
   },
   (i) => {
-    const [a, d] = at(reach, i + 6);
-    const [h, k] = at(vertices, i + 21);
+    const [[a, half, k], h] = at(drawnCases, i + 30);
+    const f = (x: number) => value(a) * (x - h) ** 2 + k;
+    const ends = [h - half, h + half];
     return q(
-      `The axis of symmetry of a parabola is x = ${num(h)}. The ${a[0] > 0 ? "minimum" : "maximum"} value of y is ${num(k)}. The graph also passes through ${point(h + d, (a[0] * d * d) / a[1] + k)}. Write the equation of the graph. ${FRACTION}`,
-      [["a in y = a(x − h)² + k", value(a)], equationField(a, h, k, i)],
-      "The axis of symmetry and the extreme value give the vertex. Use the other point to find a.",
+      `Use the graph of the parabola. Find its axis of symmetry and its ${a[0] > 0 ? "least" : "greatest"} value. Then write its equation as y = a(x − h)² + k. ${FRACTION}`,
+      [
+        ["The axis of symmetry is x =", h],
+        [`${a[0] > 0 ? "Least" : "Greatest"} value of y`, k],
+        ["a", value(a)],
+      ],
+      "The axis of symmetry goes through the turning point. Use one more point with whole-number coordinates to find a.",
+      curve(
+        f,
+        h,
+        half,
+        a[0] > 0,
+        `It passes through ${ends.map((x) => point(x, f(x))).join(" and ")}, and through ${point(h + half / 2, f(h + half / 2))}.`,
+      ),
     );
   },
   (i) => {
@@ -768,37 +806,32 @@ const solveByGraphing = rotate(
   },
   (i) => {
     const [h, n] = at(estimates, i);
-    const cs = [1, -2 * h, h * h - n];
+    const a = i % 2 ? -1 : 1;
+    const cs = [a, -2 * a * h, a * (h * h - n)];
+    const root = Math.floor(Math.sqrt(n));
     return q(
-      `Use a graph on a graphing calculator to estimate the real solutions of ${poly(cs)} = 0. Zoom in on each x-intercept. Round to the nearest hundredth. ${ORDER}`,
+      `Make a table for y = ${poly(cs)} with whole-number x-values. Draw the graph. Use it to estimate the two solutions of ${poly(cs)} = 0. Each solution is between two consecutive integers.`,
       [
-        ["Smaller solution, to the nearest hundredth", round(h - Math.sqrt(n))],
-        ["Larger solution, to the nearest hundredth", round(h + Math.sqrt(n))],
+        ["y-coordinate of the vertex", -a * n],
+        ["The smaller solution is between this integer and the next greater integer", h - root - 1],
+        ["The larger solution is between this integer and the next greater integer", h + root],
       ],
-      "Graph y equal to the left side. Find the two places where y changes its sign. Then make the window smaller around each place.",
+      "Look for two consecutive x-values with y-values of different signs. The graph crosses the x-axis between them.",
     );
   },
   (i) => {
     const [p, r] = at(wideZeros, i);
-    const a = i % 2 ? -1 : 1;
+    const a = i % 2 ? -2 : 2;
     const cs = quadratic(a, p, r);
-    const m = (p + r) / 2;
-    const f = (x: number) => evaluate(cs, x);
     return q(
-      `The graph shows y = ${poly(cs)}. Use the graph to solve ${moved(cs, false)}. ${ORDER}`,
+      `Solve ${moved(cs, false)} by graphing. Write the equation with 0 on the right side. Then graph y equal to the left side. ${ORDER}`,
       [
+        ["y-intercept of the graph", cs[2]],
+        ["y-coordinate of the vertex", evaluate(cs, (p + r) / 2)],
         ["Smaller solution", p],
         ["Larger solution", r],
-        ["x-coordinate of the vertex", m],
       ],
-      "Write the equation with 0 on one side. Compare it with the rule of the graph. Then read the points with y = 0.",
-      curve(
-        f,
-        m,
-        (r - p) / 2 + 1,
-        a > 0,
-        `It passes through ${point(m - 1, f(m - 1))} and ${point(m + 1, f(m + 1))}. It crosses the x-axis at two whole numbers.`,
-      ),
+      "Make a table of points for the graph. The solutions are the x-intercepts of the graph.",
     );
   },
 );
@@ -808,19 +841,20 @@ const solveByGraphing = rotate(
 const EXTREMES = ["Maximum", "Minimum"];
 const evenSquares = mixed(pairs([-9, -8, -6, -5, -3, 2, 4, 7], [-11, -4, 3, 6, 13]), 11);
 const scaledSquares = mixed(pairs([2, -2, 3, -3, -1, 4, -4], [-5, -3, -2, 1, 3, 4]), 11);
-const oddSquares = mixed(pairs([-11, -9, -7, -5, -3, -1, 1, 3, 5, 7, 9], [1, -1]), 5);
+const oddSquares = mixed(pairs([-9, -7, -5, -3, -1, 1, 3, 5, 7], [-1, 2, -2, 4]), 7);
 
 const vertexBySquare = rotate(
   (i) => {
     const [h, k] = at(evenSquares, i);
+    const a = at([2, -1, 3, -2, 5, -3, 4], i);
     return q(
-      `Complete the square to write y = ${poly([1, -2 * h, h * h + k])} in the form y = (x − h)² + k. Then find the vertex and the axis of symmetry.`,
+      `Complete the square to write y = ${poly([a, -2 * a * h, a * h * h + k])} in the form y = a(x − h)² + k. Then find the axis of symmetry and the ${a > 0 ? "minimum" : "maximum"} value of y.`,
       [
-        ["Number that completes the square", h * h],
+        ["Number that completes the square inside the parentheses", h * h],
         ["The axis of symmetry is x =", h],
-        ["y-coordinate of the vertex", k],
+        [`${a > 0 ? "Minimum" : "Maximum"} value of y`, k],
       ],
-      "Take half of the coefficient of x and square it. Add this number and subtract it, so that the rule stays equal.",
+      `Factor ${num(a)} out of the first two terms. Take half of the coefficient of x inside the parentheses and square it. Keep the rule equal.`,
     );
   },
   (i) => {
@@ -840,13 +874,13 @@ const vertexBySquare = rotate(
     const [b, a] = at(oddSquares, i);
     const c = [2, 5, -3, 7, -6, 4, -1, 8][i % 8];
     return q(
-      `Write f(x) = ${poly([a, b, c])} in vertex form. Complete the square. Then find the axis of symmetry and the ${a > 0 ? "minimum" : "maximum"} value. Enter exact values. ${FRACTION}`,
+      `Write f(x) = ${poly([a, a * b, c])} in vertex form. Complete the square. Then find the axis of symmetry and the ${a > 0 ? "minimum" : "maximum"} value. Enter exact values. ${FRACTION}`,
       [
-        [`Number that completes the square for ${poly([1, a * b, 0])}`, (b * b) / 4],
-        ["The axis of symmetry is x =", (-a * b) / 2],
+        ["Number that completes the square inside the parentheses", (b * b) / 4],
+        ["The axis of symmetry is x =", -b / 2],
         [`${a > 0 ? "Minimum" : "Maximum"} value of f`, c - (a * b * b) / 4],
       ],
-      "Half of an odd number is a fraction. Square this fraction. Keep exact fractions in each step.",
+      `Factor ${num(a)} out of the first two terms. Half of an odd number is a fraction. Square this fraction. Keep exact fractions in each step.`,
     );
   },
   (i) => {
@@ -856,8 +890,8 @@ const vertexBySquare = rotate(
       `Find the ${a < 0 ? "highest" : "lowest"} point of the graph of f(x) = ${poly([a, -2 * a * h, c])}. Factor out the first coefficient. Complete the square.`,
       [
         ["Number that completes the square inside the parentheses", h * h],
-        ["x-coordinate of the point", h],
-        ["y-coordinate of the point", c - a * h * h],
+        ["x-coordinate of this point", h],
+        [`${a > 0 ? "Minimum" : "Maximum"} value of f`, c - a * h * h],
       ],
       "Factor the first coefficient out of the two terms with x only. After you complete the square, move the extra number out of the parentheses with its factor.",
     );
@@ -1010,21 +1044,21 @@ const bestPrice = rotate(
     );
   },
   (i) => {
-    const [a, b] = at(peaks, i + 13);
+    const [b, a] = at(peaks, i + 13);
     const [m, n] = at(steps, i + 3);
     const goods = at(GOODS, i + 1);
-    const cs = product([m, a * m], [-n, b * n]);
-    const x = (b - a) / 2;
-    const top = m * n * (a + x) * (b - x);
+    const cost = [6, 11, 3, 15][i % 4];
+    const x = (a - b) / 2;
+    const top = m * n * (a - x) * (b + x);
     return q(
-      `${goods[0]} sells ${goods[1]}. The price is ${a * m} + ${m}x dollars after x price increases. The daily profit in dollars is P(x) = ${poly(cs)}. The present price is the price at x = 0. Find the maximum of P and give its meaning.`,
+      `${lower(goods, [a * m + cost, m, b * n, n])} Each ${goods[2]} costs the seller ${dollars(cost)}. The profit is the number sold times the difference between the price and the cost. The present price is the price at x = 0. Find the maximum profit and compare it with the present profit.`,
       [
-        ["Number of price increases for the maximum profit", x],
-        ["Price at the maximum, in dollars", m * (a + x)],
-        ["Maximum daily profit, in dollars", top],
-        ["Increase of the daily profit from x = 0 to the maximum, in dollars", top - cs[2]],
+        ["Value of x that gives the maximum profit", x],
+        [`Best price for one ${goods[2]}, in dollars`, m * (a - x) + cost],
+        ["Maximum profit, in dollars", top],
+        ["Increase of the profit from x = 0 to the maximum, in dollars", top - m * n * a * b],
       ],
-      "Find the x-coordinate of the vertex first. Put it into the price rule and into P. Compare the result with P(0).",
+      "Subtract the cost of one item from the price rule. Multiply by the rule for the number sold. Find the vertex. Then compare with the profit at x = 0.",
     );
   },
 );
@@ -1114,24 +1148,17 @@ const inequalityByGraph = rotate(
   (i) => {
     const [p, r] = at(wideZeros, i + 3);
     const up = Math.floor(i / 2) % 2 === 1;
+    const cs = quadratic(up ? 1 : -1, p, r);
     const sign = SIGNS[(i + 2) % 4];
     const f = (x: number) => (up ? 1 : -1) * (x - p) * (x - r);
-    const m = (p + r) / 2;
     const [low, high] = [p - 3, r + 2 + (i % 3)];
     const test = (x: number) =>
       ({ "<": f(x) < 0, "≤": f(x) <= 0, ">": f(x) > 0, "≥": f(x) >= 0 })[sign];
     const hits = Array.from({ length: high - low + 1 }, (_, j) => low + j).filter(test).length;
     return q(
-      `The graph shows a quadratic function f. Use the graph to solve f(x) ${sign} 0. Then count the integers in the solution set from x = ${num(low)} to x = ${num(high)}. Include the two ends if they are solutions.`,
+      `Draw the graph of f(x) = ${poly(cs)}. Use it to solve f(x) ${sign} 0. Then count the integers in the solution set from x = ${num(low)} to x = ${num(high)}. Include the two ends if they are solutions.`,
       [solutionField(p, r, up, sign), ["Number of integer solutions in this range", hits]],
       "Find the x-intercepts. Mark the part of the graph above or below the x-axis. Check if the intercepts are solutions.",
-      curve(
-        f,
-        m,
-        (r - p) / 2 + 1,
-        up,
-        `It passes through ${point(m - 1, f(m - 1))}, ${point(m, f(m))} and ${point(m + 1, f(m + 1))}. It crosses the x-axis at two whole numbers.`,
-      ),
     );
   },
   (i) => {
@@ -1252,37 +1279,39 @@ const longDivision = rotate(
 // ---------- 798: domain and range of a square root function ----------
 
 const COMPARE = ["≥", "≤", ">", "<"];
-const ARMS = ["Right and up", "Right and down", "Left and up", "Left and down"];
-const roots = mixed(pairs([1, 2, 3, 4, 5], [-7, 6, 10]), 7);
-
-const rootDomain = (seed: number) => {
-  const right = seed % 2 === 0;
-  const up = seed % 4 < 2;
-  const i = Math.floor(seed / 4);
-  const [size, c0] = at(roots, i + (seed % 4));
-  // The form 5 − 2x needs a positive first number. A negative number stays in front.
-  const c = c0 + (i % 2);
-  const b = right ? size : -size;
-  const a = [1, 2, 3, 5][(i + seed) % 4];
-  const d = [4, -3, 7, -6, 2, -1][(i + (seed % 4)) % 6];
-  const radicand = right
-    ? poly([b, c])
-    : c > 0
-      ? `${c} ${poly([b, 0]).replace("−", "− ")}`
-      : poly([b, c]);
+const roots = mixed(pairs([2, 3, 4, 5], [-7, 6, 10, -4, 3, -9, 8]), 5);
+/** The rule of a square root function. The coefficient of x is b. */
+const rootRule = (b: number, c: number, a: number, d: number, up: boolean) => {
+  const radicand = b < 0 && c > 0 ? `${c} − ${-b}x` : poly([b, c]);
   const root = `${a === 1 ? "" : a}√(${radicand})`;
-  const rule = up ? `${root}${tail(d)}` : i % 2 ? `${num(d)} − ${root}` : `−${root}${tail(d)}`;
-  const f = at(["f", "g", "h"], i);
+  return `${up ? "" : "−"}${root}${tail(d)}`;
+};
+const rootRange = (label: string, d: number, up: boolean): Field => [
+  label,
+  `y ${up ? "≥" : "≤"} ${num(d)}`,
+  [`y ≥ ${num(d)}`, `y ≤ ${num(d)}`, `y ≥ ${num(-d)}`, `y ≤ ${num(-d)}`],
+];
+
+/** One radicand has a positive coefficient of x. The other has a negative coefficient. */
+const rootDomain = (seed: number) => {
+  const [m, c] = at(roots, seed);
+  const [n, e] = at(roots, seed + 9 + Math.floor(seed / 28));
+  const up = [seed % 2 === 0, seed % 4 < 2];
+  const d = [at([4, -3, 7, -6, 2, -1, 5], seed), at([3, 8, -5, 1, -2, 6], seed)];
+  const a = [at([1, 2, 3], seed), at([2, 1, 5, 1], seed)];
+  // The function with the negative coefficient is not always the second one.
+  const names = Math.floor(seed / 2) % 2 ? ["g", "f"] : ["f", "g"];
+  const rules = [rootRule(m, c, a[0], d[0], up[0]), rootRule(-n, e, a[1], d[1], up[1])];
+  const fields = [-c / m, e / n].map((end, j): Field[] => [
+    [`Domain of ${names[j]}: the end value of x`, end],
+    [`Domain of ${names[j]}: the symbol between x and its end value`, j ? "≤" : "≥", COMPARE],
+    rootRange(`Range of ${names[j]}`, d[j], up[j]),
+  ]);
+  const first = names.indexOf("f");
   return q(
-    `Find the domain and range of ${f}(x) = ${rule} without a graph. Write and solve an inequality for the expression under the root sign. Then find the extreme output. Use the results to describe the graph. ${FRACTION}`,
-    [
-      ["Domain: the end value of x", -c / b],
-      ["Domain: the symbol between x and its end value", right ? "≥" : "≤", COMPARE],
-      ["Range: the end value of y", d],
-      ["Range: the symbol between y and its end value", up ? "≥" : "≤", COMPARE],
-      ["From its end point, the graph goes", ARMS[(right ? 0 : 2) + (up ? 0 : 1)], ARMS],
-    ],
-    "The expression under the root sign must be 0 or more. The square root itself is never negative. Look at the sign of the number in front of the root.",
+    `Find the domain and range of f(x) = ${rules[first]} and g(x) = ${rules[1 - first]} without a graph. Write and solve an inequality for each expression under a root sign. ${FRACTION}`,
+    [...fields[first], ...fields[1 - first]],
+    "The expression under the root sign must be 0 or more. If you divide by a negative number, reverse the inequality symbol. The square root itself is never negative.",
   );
 };
 
@@ -1479,6 +1508,42 @@ const slantGraphs = mixed(
   ],
   4,
 );
+/** [zero, zero, vertical asymptote] for the questions with one point of the graph */
+const slantPoints = [
+  [-1, 1, -4],
+  [-6, -4, 6],
+  [-4, 3, -6],
+  [4, 7, 1],
+  [-2, 1, -1],
+  [-6, 6, 2],
+  [-7, 6, 1],
+  [-2, 8, 3],
+  [3, 5, -2],
+  [-7, 8, 6],
+  [-1, 3, 2],
+  [-1, 5, -6],
+  [-8, -2, -7],
+  [-3, 7, 4],
+  [-4, 4, 3],
+];
+/** [given zero, other zero, vertical asymptote] */
+const slantSides = [
+  [-7, 3, 7],
+  [5, -6, 8],
+  [-8, -5, -6],
+  [8, -2, 2],
+  [4, 8, -2],
+  [4, -4, 7],
+  [-3, 5, -4],
+  [8, 1, -3],
+  [1, 4, -3],
+  [1, -7, 3],
+  [-6, 4, 2],
+  [-2, -7, 4],
+  [-3, 4, 7],
+  [7, 2, 3],
+  [-5, 2, 6],
+];
 const SIDES = [
   "Right branch above it, left branch below it",
   "Right branch below it, left branch above it",
@@ -1489,17 +1554,17 @@ const side = (rest: number) => SIDES[rest > 0 ? 0 : 1];
 
 const slantAnalysis = rotate(
   (i) => {
-    const [p, r, v] = at(slantGraphs, i);
-    const a = [1, 2, -1, 3][i % 4];
-    const cs = quadratic(a, p, r);
+    const [p, r, v] = at(slantPoints, i);
+    const cs = quadratic(1, p, r);
+    const x = v + [1, -1, 2, -2][i % 4];
     return q(
-      `Analyze f(x) = (${poly(cs)})/(${poly([1, -v])}) before you draw its graph. Find the zeros, the vertical asymptote and the oblique asymptote y = mx + b. ${ORDER}`,
+      `Analyze f(x) = (${poly(cs)})/(${poly([1, -v])}) before you draw its graph. Find the zeros, the vertical asymptote and the oblique asymptote y = x + b. Then find one point of the graph. ${ORDER} ${FRACTION}`,
       [
         ["Smaller zero", p],
         ["Larger zero", r],
         ["The vertical asymptote is x =", v],
-        ["m", a],
-        ["b", a * v + cs[1]],
+        ["b", v + cs[1]],
+        [`f(${num(x)})`, evaluate(cs, x) / (x - v) + 0],
       ],
       "Factor the numerator to find the zeros. Set the denominator equal to 0. Then divide to find the line.",
     );
@@ -1534,22 +1599,23 @@ const slantAnalysis = rotate(
     );
   },
   (i) => {
-    const a = [2, 3, 1, 4, 5][i % 5];
-    const v = [2, -1, 3, -2, 4, 1][i % 6];
-    // The sign of b gives a positive or a negative remainder.
-    const extra = [7, 4, 5, 6, 3, 9, 8][i % 7];
-    const b =
-      i % 4 === 0 || i % 4 === 3 ? Math.sign(v) * extra : -Math.sign(v) * (a * Math.abs(v) + extra);
-    const rest = a * v * v + b * v;
+    const [p, r, v] = at(slantSides, i);
+    const cs = quadratic(1, p, r);
+    const x = v + [-1, 1, -2, 2][i % 4];
     return q(
-      `Analyze f(x) = (${poly([a, b, 0])})/(${poly([1, -v])}). One zero is x = 0. Find the other zero and the oblique asymptote y = mx + b. Then find on which side of this line each branch lies. ${FRACTION}`,
+      `Analyze f(x) = (${poly(cs)})/(${poly([1, -v])}). One zero is x = ${num(p)}. Find the other zero, the vertical asymptote and the oblique asymptote y = x + b. Then find on which side of this line each branch lies. ${FRACTION}`,
       [
-        ["The other zero", -b / a],
-        ["m", a],
-        ["b", a * v + b],
-        ["Position of the graph compared with the oblique asymptote", side(rest), SIDES],
+        ["The other zero", r],
+        ["The vertical asymptote is x =", v],
+        ["b", v + cs[1]],
+        [`f(${num(x)})`, evaluate(cs, x) / (x - v) + 0],
+        [
+          "Position of the graph compared with the oblique asymptote",
+          side((v - p) * (v - r)),
+          SIDES,
+        ],
       ],
-      "Take the common factor out of the numerator. For the last answer, use the sign of the remainder divided by the denominator on each side.",
+      "Factor the numerator. For the last answer, use the sign of the remainder divided by the denominator on each side.",
     );
   },
   (i) => {
@@ -1559,10 +1625,12 @@ const slantAnalysis = rotate(
     const f = (x: number) => evaluate(cs, x) / (x - v) + 0;
     const [left, right] = [v - 1 - (i % 3), v + 1 + (i % 2)];
     return q(
-      `You draw the graph of f(x) = (${poly(cs)})/(${poly([1, -v])}). Plot one point on each branch. Draw the oblique asymptote. Then compare each point with this line. ${FRACTION}`,
+      `You draw the graph of f(x) = (${poly(cs)})/(${poly([1, -v])}). Find the zeros and the two asymptotes. Plot the point at x = ${num(i % 2 ? left : right)}. Then compare the graph with the oblique asymptote. ${ORDER} ${FRACTION}`,
       [
-        [`f(${num(left)})`, f(left)],
-        [`f(${num(right)})`, f(right)],
+        ["Smaller zero", p],
+        ["Larger zero", r],
+        ["The vertical asymptote is x =", v],
+        [`f(${num(i % 2 ? left : right)})`, f(i % 2 ? left : right)],
         ["y-intercept of the oblique asymptote", v - p - r],
         [
           "Position of the graph compared with the oblique asymptote",

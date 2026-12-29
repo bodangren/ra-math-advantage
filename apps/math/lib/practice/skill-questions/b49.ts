@@ -1,4 +1,4 @@
-import { graphInputs, q, round, samples, type Chart, type Field } from "../im3-questions";
+import { graphInputs, q, round, type Field } from "../im3-questions";
 import type { SkillQuestions } from "./types";
 
 type Question = ReturnType<typeof q>;
@@ -12,10 +12,6 @@ const rotate =
   (...cases: ((i: number) => Question)[]) =>
   (seed: number) =>
     cases[seed % cases.length](Math.floor(seed / cases.length));
-/** Some cases of a question set that has n cases. They keep the order 0, 1, 2 for i. */
-const only = (make: (seed: number) => Question, n: number, ...cases: number[]) =>
-  cases.map((c) => (i: number) => make(n * i + c));
-
 type Roll = {
   int: (low: number, high: number) => number;
   of: <T>(list: readonly T[]) => T;
@@ -69,20 +65,11 @@ const sum = (...terms: [coefficient: number, name: string][]) =>
     })
     .join("") || "0";
 const standard = ([p, r, c]: Line, x = "x", y = "y") => `${sum([p, x], [r, y])} = ${num(c)}`;
-/** (top/bottom)x + b */
-const slopeForm = (top: number, bottom: number, b: number) =>
-  bottom === 1
-    ? sum([top, "x"], [b, ""])
-    : `${top < 0 ? "−" : ""}(${Math.abs(top)}/${bottom})x${b ? (b < 0 ? " − " : " + ") + Math.abs(b) : ""}`;
 /** a|x − h| + k or a(x − h)² + k */
 const moved = (a: number, h: number, k: number, square = false, x = "x") => {
   const inside = sum([1, x], [-h, ""]);
   const parent = square ? (h ? `(${inside})²` : `${x}²`) : `|${inside}|`;
   return sum([a, parent], [k, ""]);
-};
-const meet = ([p, r, c]: Line, [s, t, d]: Line): Point | undefined => {
-  const det = p * t - r * s;
-  return det ? [tidy((c * t - r * d) / det), tidy((p * d - c * s) / det)] : undefined;
 };
 /** The options stay in one order, so the position gives no information. */
 const pick = (label: string, options: string[], correct: string): Field => [
@@ -158,37 +145,6 @@ const conditional = rotate(
         [`P(not ${h[4]} | not ${h[3]})`, none / (total - A)],
       ],
       "The two groups overlap. First find how many are in one group or the other group. Then find the overlap.",
-    );
-  },
-  (i) => {
-    const [row, columns, thing] = at(
-      [
-        [["Adult", "Student"], ["animated film", "documentary", "comedy"], "ticket"],
-        [["Morning", "Evening"], ["tea", "coffee", "juice"], "order"],
-        [["New", "Used"], ["car", "truck", "van"], "sale"],
-        [["Large", "Small"], ["red", "blue", "green"], "shirt"],
-      ] as [string[], string[], string][],
-      i,
-    );
-    const v = search(6313, i, (r) => {
-      const n = Array.from({ length: 6 }, () => r.int(12, 190));
-      const share = (100 * n[2]) / (n[0] + n[1] + n[2]);
-      return clear(share, 1) && !isWhole(share) && n;
-    });
-    const line = (k: number) =>
-      `${row[k]}: ${columns.map((c, j) => `${v[3 * k + j]} (${c})`).join(", ")}.`;
-    return q(
-      `A two-way table shows each ${thing} of one week in two rows and three columns. ${line(0)} ${line(1)} Select one ${thing} at random. ${PART}`,
-      [
-        [`P(${row[0].toLowerCase()} | ${columns[1]})`, v[1] / (v[1] + v[4])],
-        [`P(${columns[1]} | ${row[0].toLowerCase()})`, v[1] / (v[0] + v[1] + v[2])],
-        [`P(not ${columns[0]} | ${row[1].toLowerCase()})`, (v[4] + v[5]) / (v[3] + v[4] + v[5])],
-        [
-          `Percent of the “${row[0].toLowerCase()}” row that is “${columns[2]}”, to the nearest tenth of a percent`,
-          round((100 * v[2]) / (v[0] + v[1] + v[2]), 1),
-        ],
-      ],
-      "Find the total of each row and of each column. Use only the row or the column that agrees with the given information.",
     );
   },
   (i) => {
@@ -393,148 +349,48 @@ const which = (label: string, f: number, g: number): Field => [
 ];
 /** 0 when f is greater, 1 when g is greater, 2 when they are equal. */
 const order = (f: number, g: number) => (Math.abs(f - g) < 1e-9 ? 2 : f > g ? 0 : 1);
-const STORIES = [
-  ["Tank", "liters of water", "minute", "L"],
-  ["Account", "dollars", "week", "dollars"],
-  ["Candle", "millimeters of height", "hour", "mm"],
-  ["Shelf", "books", "day", "books"],
-  ["Truck", "kilograms of sand", "trip", "kg"],
-];
-const compareFunctions = rotate(
-  (i) => {
-    const up = i % 2 === 0 ? 1 : -1;
-    const [speed, start] = [at(THREE, i), at(THREE, i + 4)];
-    const [m, n, b, c, k, x] = search(6391, i, (r) => {
-      const v = [r.int(1, 6), r.int(1, 6), r.int(-8, 9), r.int(-8, 9), r.int(2, 4), r.int(2, 5)];
-      if (r.int(0, 1)) [v[0], v[1]] = [v[0] / 2, v[1] / 2];
-      if (!isWhole(v[0] * v[4]) || !isWhole(v[1] * v[5]) || !v[2] || !v[3]) return false;
-      return order(v[0], v[1]) === speed && order(v[2], v[3]) === start && v;
-    });
-    // −kmx + ky = kb, with a positive first coefficient.
-    const s = -up;
-    const line: Line = s > 0 ? [k * m, k, k * b] : [k * m, -k, -k * b];
-    return q(
-      `The equation ${standard(line)} gives the linear function y = f(x). The graph of the linear function g goes through ${pt(0, c)} and ${pt(x, c + up * n * x)}. Compare the two functions. ${FRACTION}`,
-      [
-        ["Slope of f", up * m],
-        ["y-intercept of f", b],
-        ["Slope of g", up * n],
-        which(`Which function ${up > 0 ? "increases" : "decreases"} faster?`, m, n),
-        which("Which function has the greater y-intercept?", b, c),
-      ],
-      "Solve the equation of f for y. Use the two points of g to find its slope. Then compare the two rates.",
-    );
-  },
-  (i) => {
-    const [name, unit, time, short] = at(STORIES, i);
-    const falls = name === "Candle" || i % 4 === 1;
-    const later = at(THREE, i + 2);
-    const [f0, m, g0, n, step, t] = search(6392, i, (r) => {
-      const v = [r.int(4, 60), r.int(2, 9), r.int(4, 60), r.int(2, 9), r.int(2, 4), r.int(5, 11)];
-      if (falls) [v[0], v[1], v[2], v[3]] = [v[0] + 90, -v[1], v[2] + 90, -v[3]];
-      const last = v[5];
-      if (v[1] === v[3] || v[0] === v[2] || last % v[4] === 0) return false;
-      const ends = [v[0] + v[1] * last, v[2] + v[3] * last];
-      return Math.min(...ends) > 0 && order(ends[0], ends[1]) === later && v;
-    });
-    const f = f0 + m * t;
-    const g = g0 + n * t;
-    const names = [`${name} A`, `${name} B`, "They are equal"];
-    const rows = [0, 1, 2, 3].map((k) => `${k * step} → ${g0 + n * k * step}`).join(", ");
-    return q(
-      `${name} A starts with ${f0} ${unit}. It ${m < 0 ? "loses" : "gets"} ${Math.abs(m)} ${short} each ${time}. For ${name} B, a table shows the number of ${time}s → the number of ${unit}: ${rows}. The function for B is linear. Compare the two functions.`,
-      [
-        [`Rate of change for B, in ${short} per ${time}`, n],
-        [`Value for A after ${t} ${time}s, in ${short}`, f],
-        [`Value for B after ${t} ${time}s, in ${short}`, g],
-        pick(`Which has the greater value after ${t} ${time}s?`, names, names[later]),
-        pick("Which has the greater value at the start?", names, names[order(f0, g0)]),
-      ],
-      `Divide the change in the output by the change in the input of the table. Then use the start value and the rate for each ${name.toLowerCase()}.`,
-    );
-  },
-  (i) => {
-    const kind = at(THREE, i + 7);
-    const slopes = at(THREE, i);
-    const [top, bottom, b, m, c, k] = search(6393, i, (r) => {
-      const v = [r.int(-4, 4), r.int(1, 3), r.int(-4, 5), r.int(-8, 8) / 2, r.int(-9, 9), 0];
-      v[5] = v[1] * r.int(3, 6);
-      const n = v[0] / v[1];
-      if (!v[0] || !v[3] || gcd(v[0], v[1]) > 1 || !isWhole(v[3] * v[5]) || !v[4]) return false;
-      if (v[2] === v[4]) return false;
-      const ends = [-1, 1].map((e) => n * e * v[1] + v[2]);
-      if (Math.max(...ends.map(Math.abs)) > 6 || order(v[3], n) !== slopes) return false;
-      return order(v[3] * v[5] + v[4], n * v[5] + v[2]) === kind && v;
-    });
-    const n = top / bottom;
-    const g = (x: number) => tidy(n * x + b);
-    const reach = bottom === 1 ? 2 : bottom;
-    const ends = [-reach, reach];
-    const table = i % 2 === 0;
-    const f = (x: number) => tidy(m * x + c);
-    const given = table
-      ? `The linear function f has the values f(0) = ${num(f(0))}, f(2) = ${num(f(2))} and f(4) = ${num(f(4))}.`
-      : `The function f is f(x) = ${sum([m, "x"], [c, ""])}.`;
-    return q(
-      `${given} The graph shows the linear function g. Compare the two functions. ${FRACTION}`,
-      [
-        ["Slope of g", n],
-        [`f(${k})`, f(k)],
-        [`g(${k})`, g(k)],
-        which(`Which function has the greater value at x = ${k}?`, f(k), g(k)),
-        which("Which function has the greater slope?", m, n),
-      ],
-      "Find two grid points on the graph of g. Count the rise and the run between them. Then continue the line with the same rate.",
-      {
-        kind: "curve",
-        points: ends.map((x): Point => [x, g(x)]),
-        description: `The graph of g is a straight line through ${pt(ends[0], g(ends[0]))}, ${pt(0, b)} and ${pt(ends[1], g(ends[1]))}. The line continues beyond the window.`,
-      },
-    );
-  },
-  (i) => {
-    const s = i % 2 === 0 ? 1 : -1;
-    const [extreme, start] = [at(THREE, i + 1), at(THREE, i + 6)];
-    const [h, w, top, M, Y] = search(6394, i, (r) => {
-      const v = [r.int(-2, 2), r.int(1, 4), r.int(2, 8), r.int(1, 12), r.int(-9, 9)];
-      const y0 = (v[2] * (v[1] ** 2 - v[0] ** 2)) / v[1] ** 2;
-      if (!isWhole(y0) || v[0] === 0 || y0 === 0 || Math.abs(y0) > 6 || v[4] >= v[3]) return false;
-      // Without this rule, the greater x-intercept is 3 in most of the questions.
-      if ((v[0] + v[1] === 3) !== (i % 3 === 0)) return false;
-      const found = [order(s * v[2], s * v[3]), order(s * y0, s * v[4])];
-      return found[0] === extreme && found[1] === start && v;
-    });
-    const f = (x: number) => tidy(s * top * (1 - ((x - h) / w) ** 2));
-    const word = s > 0 ? "maximum" : "minimum";
-    const marks = [...new Set([h - w, 0, h, h + w])].sort((a, b) => a - b);
-    const edge = Math.min(w * 1.25, w + 0.6);
-    return q(
-      `The graph shows the function f. The function g is given in words: The graph of g ${s > 0 ? "rises" : "falls"} until x = ${num(h === -1 ? 1 : h + 1)}. There it has its ${word}, ${num(s * M)}. Then it ${s > 0 ? "falls" : "rises"}. It crosses the y-axis at y = ${num(s * Y)}. Compare the key features of the two functions.`,
-      [
-        [`${s > 0 ? "Maximum" : "Minimum"} value of f`, s * top],
-        ["y-intercept of f", f(0)],
-        ["Greater x-intercept of f", h + w],
-        which(`Which function has the greater ${word}?`, s * top, s * M),
-        which("Which function has the greater y-intercept?", f(0), s * Y),
-      ],
-      "Find where the graph of f turns and where it crosses each axis. Compare each height with the height in the words for g.",
-      {
-        kind: "curve",
-        points: samples(h - edge, h + edge, 60, f),
-        description: `The graph of f is a curve that opens ${s > 0 ? "down" : "up"}. It goes through ${marks.map((x) => pt(x, f(x))).join(", ")}. The two arms continue beyond the window.`,
-      },
-    );
-  },
-);
+const compareFunctions = rotate((i) => {
+  const kind = at(THREE, i + 7);
+  const slopes = at(THREE, i);
+  const [top, bottom, b, m, c, k] = search(6393, i, (r) => {
+    const v = [r.int(-4, 4), r.int(1, 3), r.int(-4, 5), r.int(-8, 8) / 2, r.int(-9, 9), 0];
+    v[5] = v[1] * r.int(3, 6);
+    const n = v[0] / v[1];
+    if (!v[0] || !v[3] || gcd(v[0], v[1]) > 1 || !isWhole(v[3] * v[5]) || !v[4]) return false;
+    if (v[2] === v[4]) return false;
+    const ends = [-1, 1].map((e) => n * e * v[1] + v[2]);
+    if (Math.max(...ends.map(Math.abs)) > 6 || order(v[3], n) !== slopes) return false;
+    return order(v[3] * v[5] + v[4], n * v[5] + v[2]) === kind && v;
+  });
+  const n = top / bottom;
+  const g = (x: number) => tidy(n * x + b);
+  const reach = bottom === 1 ? 2 : bottom;
+  const ends = [-reach, reach];
+  const table = i % 2 === 0;
+  const f = (x: number) => tidy(m * x + c);
+  const given = table
+    ? `The linear function f has the values f(0) = ${num(f(0))}, f(2) = ${num(f(2))} and f(4) = ${num(f(4))}.`
+    : `The function f is f(x) = ${sum([m, "x"], [c, ""])}.`;
+  return q(
+    `${given} The graph shows the linear function g. Compare the two functions. ${FRACTION}`,
+    [
+      ["Slope of g", n],
+      [`f(${k})`, f(k)],
+      [`g(${k})`, g(k)],
+      which(`Which function has the greater value at x = ${k}?`, f(k), g(k)),
+      which("Which function has the greater slope?", m, n),
+    ],
+    "Find two grid points on the graph of g. Count the rise and the run between them. Then continue the line with the same rate.",
+    {
+      kind: "curve",
+      points: ends.map((x): Point => [x, g(x)]),
+      description: `The graph of g is a straight line through ${pt(ends[0], g(ends[0]))}, ${pt(0, b)} and ${pt(ends[1], g(ends[1]))}. The line continues beyond the window.`,
+    },
+  );
+});
 
-// ---------- 640: graph a line in three ways ----------
+// ---------- 640: graph a line from standard form ----------
 
-const LINE_CHECK = [
-  "The drawn line is correct",
-  "Only the slope of the drawn line is wrong",
-  "Only the y-intercept of the drawn line is wrong",
-  "The slope and the y-intercept of the drawn line are wrong",
-];
 const oneSlope = (r: Roll): [number, number] | false => {
   const v: [number, number] = [r.int(-5, 5), r.int(1, 4)];
   return v[0] !== 0 && gcd(v[0], v[1]) === 1 && v;
@@ -544,56 +400,52 @@ const toStandard = (top: number, bottom: number, b: number, k = 1): Line =>
   top > 0 ? [k * top, -k * bottom, -k * bottom * b] : [-k * top, k * bottom, k * bottom * b];
 const lineGraphs = rotate(
   (i) => {
-    const [top, bottom, b] = search(6401, i, (r) => {
+    const [top, bottom, b, k] = search(6401, i, (r) => {
       const s = oneSlope(r);
       const v = r.int(-7, 7);
-      return s && v !== 0 && Math.abs(s[0]) + Math.abs(v) < 11 && [...s, v];
+      return s && v !== 0 && Math.abs(s[0]) + Math.abs(v) < 11 && [...s, v, r.int(1, 2)];
     });
-    const xs = [-1, 0, 1, 2].map((k) => k * bottom);
+    const xs = [-bottom, 0, bottom];
     const f = (x: number) => tidy((top / bottom) * x + b);
     return q(
-      `Graph y = ${slopeForm(top, bottom, b)} with a table. Find y for each x-value. The diagram shows the points that you enter. Check that they are on one straight line. Then find where the line crosses the x-axis. ${FRACTION}`,
+      `Graph ${standard(toStandard(top, bottom, b, k))}. First write the equation in the form y = mx + b. Mark the point on the y-axis. Then use the slope to find one point on each side. The diagram shows the points that you enter. ${FRACTION}`,
       [
-        ...xs.map((x): Field => [`y for x = ${num(x)}`, f(x)]),
-        ["x-intercept of the line", tidy((-b * bottom) / top)],
+        ...xs.map((x): Field => [`y-value of the point at x = ${num(x)}`, f(x)]),
+        ["Slope m", top / bottom],
       ],
-      "Put each x-value in the equation. The y-value is 0 at the point on the x-axis.",
-      graphInputs(xs, xs.map(f), "The points of your table."),
+      "Move the x-term to the other side. Divide each term by the coefficient of y. Start at the point on the y-axis and use the slope as rise over run.",
+      graphInputs(xs, xs.map(f), "The points that you enter."),
     );
   },
   (i) => {
-    const [p, r2, c, x] = search(6402, i, (r) => {
-      const v = [r.int(1, 9), r.int(-9, 9), r.int(-45, 45), 0];
-      if (!v[1] || !v[2] || Math.abs(v[1]) === v[0] || gcd(v[0], v[1]) > 1) return false;
-      if (!isWhole((2 * v[2]) / v[0]) || !isWhole((2 * v[2]) / v[1])) return false;
-      v[3] = r.of([-6, -4, -3, -2, 2, 3, 4, 6]);
-      const y = (v[2] - v[0] * v[3]) / v[1];
-      return isWhole(y) && y !== 0 && Math.abs(y) < 15 && Math.abs(v[2] / v[0]) < 16 && v;
+    const [top, bottom, b, k, m] = search(6402, i, (r) => {
+      const s = oneSlope(r);
+      return s && [...s, r.int(-8, 8), r.int(1, 3), r.int(2, 4)];
     });
     return q(
-      `Graph ${standard([p, r2, c])} with the intercepts. Mark the two intercepts and draw the line. Then use a third point to check your graph. ${FRACTION}`,
+      `Write ${standard(toStandard(top, bottom, b, k))} in slope-intercept form. Then graph the line. Start at the point on the y-axis. Use the slope to find a point to the right. ${FRACTION}`,
       [
-        ["x-intercept", c / p],
-        ["y-intercept", c / r2],
-        [`y-value of the point on the line with x = ${num(x)}`, tidy((c - p * x) / r2)],
+        ["Slope", top / bottom],
+        ["y-value of the start point on the y-axis", b],
+        [`y-value of the point at x = ${m * bottom}`, b + m * top],
       ],
-      "On each axis, one of the two coordinates is 0. Put 0 in the equation for that variable.",
+      "Get y alone on one side. Divide each term by the coefficient of y. Then use the slope as rise over run.",
     );
   },
   (i) => {
     const [top, bottom, b, k] = search(6403, i, (r) => {
       const s = oneSlope(r);
-      return s && [...s, r.int(-8, 8), r.int(2, 3)];
+      return s && [...s, r.int(-8, 8), r.int(1, 3)];
     });
     return q(
-      `Graph y = ${slopeForm(top, bottom, b)} with its slope and its y-intercept. Start at the point on the y-axis. Use the slope to find points to the right and to the left.`,
+      `Graph ${standard(toStandard(top, bottom, b, k))} with its slope and its y-intercept. Start at the point on the y-axis. Use the slope to find points to the right and to the left.`,
       [
         ["y-value of the start point on the y-axis", b],
         [`y-value of the point at x = ${bottom}`, b + top],
         [`y-value of the point at x = ${num(-bottom)}`, b - top],
-        [`y-value of the point at x = ${k * bottom}`, b + k * top],
+        [`y-value of the point at x = ${2 * bottom}`, b + 2 * top],
       ],
-      "Read the y-intercept from the equation. The sign of the slope tells you if the line rises or falls when you move to the right.",
+      "First write the equation in the form y = mx + b. The sign of the slope tells you if the line rises or falls when you move to the right.",
     );
   },
   (i) => {
@@ -613,33 +465,18 @@ const lineGraphs = rotate(
     );
   },
   (i) => {
-    const kind = at(FOUR, i);
-    const [top, bottom, b, wrong, c] = search(6405, i, (r) => {
+    const [top, bottom, b, k, m] = search(6406, i, (r) => {
       const s = oneSlope(r);
-      const v = [r.int(-4, 4), r.of([-1, 1, 2, -2]), r.int(-4, 4)];
-      if (!s || Math.abs(s[0]) > 3 || !v[0]) return false;
-      const drawn = kind === 1 || kind === 3 ? (v[1] === -1 ? -s[0] : s[0] + v[1]) : s[0];
-      const start = kind > 1 ? v[2] : v[0];
-      if (!drawn || (kind % 2 && drawn === s[0]) || (kind > 1 && start === v[0])) return false;
-      const reach = s[1] === 1 ? 2 : s[1];
-      if (Math.abs((drawn / s[1]) * reach) + Math.abs(start) > 8) return false;
-      return [...s, v[0], drawn, start];
+      return s && [...s, r.int(-8, 8), r.int(1, 3), r.int(2, 5)];
     });
-    const reach = bottom === 1 ? 2 : bottom;
-    const g = (x: number) => tidy((wrong / bottom) * x + c);
     return q(
-      `A student graphs ${i % 2 ? `y = ${slopeForm(top, bottom, b)}` : standard(toStandard(top, bottom, b, 1 + (i % 3)))}. The diagram shows the line of the student. Find the correct intercepts. Then check the drawn line. ${FRACTION}`,
+      `Graph ${standard(toStandard(top, bottom, b, k))} from its slope and its y-intercept. Start at the point on the y-axis. Then move ${m * bottom} units to the right on the line.`,
       [
-        ["Correct y-intercept", b],
-        ["Correct x-intercept", tidy((-b * bottom) / top)],
-        pick("Result of the check", LINE_CHECK, LINE_CHECK[kind]),
+        ["y-value of the start point on the y-axis", b],
+        [`Change in y when you move ${m * bottom} units to the right`, m * top],
+        [`y-value of the point at x = ${m * bottom}`, b + m * top],
       ],
-      "Find the slope and the y-intercept from the equation. Then read the slope and the y-intercept of the drawn line.",
-      {
-        kind: "curve",
-        points: [-reach, reach].map((x): Point => [x, g(x)]),
-        description: `A straight line through ${pt(-reach, g(-reach))}, ${pt(0, c)} and ${pt(reach, g(reach))}. The line continues beyond the window.`,
-      },
+      "Write the equation in the form y = mx + b. The slope is the change in y divided by the change in x. A negative slope gives a negative change in y.",
     );
   },
 );
@@ -687,28 +524,7 @@ const ARCHES = [
   ["The height of an arch is", "meters", "meters from the left wall"],
   ["The height of a hanging chain is", "meters", "meters to the right of a post"],
 ];
-const WIDTHS = ["Narrower", "Wider", "Equally wide"];
-const RATES = [0.25, 0.4, 0.5, 0.6, 0.75, 0.8, 1, 1.2, 1.25, 1.5, 2, 2.5, 3];
 const transformations = rotate(
-  (i) => {
-    const [who, where] = at(PLACES, i);
-    const kind = at(THREE, i);
-    const [a, k, x] = search(6461, i, (r) => {
-      const v = [r.of(RATES), r.int(4, 40), -r.int(3, 24)];
-      const found = v[0] === 1 ? 2 : v[0] < 1 ? 1 : 0;
-      return found === kind && isWhole(v[0] * v[2] * 2) && v;
-    });
-    return q(
-      `${who} C(x) = ${moved(a, 0, k)} dollars. The customer is x miles from ${where}. A positive x is east and a negative x is west. The parent function is y = |x|. Compare the graph of C with the parent graph. Then use the model.`,
-      [
-        pick("V-shape of C, compared with the parent graph", WIDTHS, WIDTHS[kind]),
-        ["Charge that does not depend on the distance, in dollars", k],
-        ["Charge for each mile, in dollars", a],
-        [`Cost for x = ${num(x)}, in dollars`, tidy(a * Math.abs(x) + k)],
-      ],
-      "Compare C(x) with a|x| + k. The factor changes each distance from the x-axis. The added number moves the graph.",
-    );
-  },
   (i) => {
     const [who, unit, time] = at(DIPS, i);
     const [a, h, k, t] = search(6462, i, (r) => {
@@ -926,19 +742,6 @@ const EARNERS = [
   ["Priya", "drawing", "month"],
   ["Ben", "delivery", "week"],
 ];
-const PLANS = [
-  ["gym", "visit"],
-  ["phone service", "gigabyte"],
-  ["bicycle rental", "hour"],
-  ["music service", "download"],
-  ["tool rental", "day"],
-];
-const DRAINS = [
-  ["A tank contains", "liters of water", "It loses", "liters each minute", "minutes"],
-  ["A phone battery has", "percent of its charge", "It loses", "percent each hour", "hours"],
-  ["A candle is", "millimeters high", "It loses", "millimeters each hour", "hours"],
-  ["A store has", "kilograms of rice", "It sells", "kilograms each day", "days"],
-];
 /** The four combinations of the fixed number, the rate and the symbol. */
 const inequalityChoice = (fixed: number, rate: number, limit: number, n: string, sign: string) => {
   const text = (a: number, b: number, s: string) => `${num(a)} + ${num(b)}${n} ${s} ${num(limit)}`;
@@ -955,12 +758,6 @@ const inequalityChoice = (fixed: number, rate: number, limit: number, n: string,
     text(fixed, rate, sign),
   );
 };
-const RANGES = [
-  "The end value and all smaller times",
-  "Only times smaller than the end value",
-  "The end value and all greater times",
-  "Only times greater than the end value",
-];
 const ineqContext = rotate(
   (i) => {
     const [who, item] = at(BUDGETS, i);
@@ -1006,71 +803,10 @@ const ineqContext = rotate(
       `First find the money from all the ${period}s. Then write the total earnings and compare them with the limit.`,
     );
   },
-  (i) => {
-    const [place, item] = at(PLANS, i);
-    const less = at(TWO, i) === 0;
-    const [f1, r1, f2, r2] = search(6483, i, (r) => {
-      const v = [r.int(5, 60), r.int(2, 14), r.int(5, 60), r.int(2, 14)];
-      const n = (v[2] - v[0]) / (v[1] - v[3]);
-      if (!Number.isFinite(n) || n < 3 || n > 30 || !isWhole(4 * n)) return false;
-      return v[1] < v[3] === less && (i % 2 === 0 ? isWhole(n) : !isWhole(n)) && v;
-    });
-    const end = tidy((f2 - f1) / (r1 - r2));
-    const first = less ? Math.floor(end) + 1 : Math.ceil(end) - 1;
-    return q(
-      `A ${place} has two plans. Plan A costs $${f1} plus $${r1} for each ${item}. Plan B costs $${f2} plus $${r2} for each ${item}. Write and solve an inequality to find when plan A costs less than plan B. Only whole numbers of ${item}s are possible.`,
-      [
-        [`Number of ${item}s at which the two costs are equal (fraction or decimal)`, end],
-        pick(
-          "Plan A costs less when the number is",
-          ["greater than this value", "less than this value", "equal to this value"],
-          less ? "greater than this value" : "less than this value",
-        ),
-        [
-          `${less ? "Least" : "Greatest"} whole number of ${item}s for which plan A costs less`,
-          first,
-        ],
-        [
-          "Money that plan A saves at this whole number, in dollars",
-          f2 + r2 * first - f1 - r1 * first,
-        ],
-      ],
-      "Write the cost of plan A < the cost of plan B. Collect the variable terms on one side. Think about the sign when you divide.",
-    );
-  },
-  (i) => {
-    const [start, unit, change, rate, time] = at(DRAINS, i);
-    const kind = at(FOUR, i);
-    const [full, loss, limit] = search(6484, i, (r) => {
-      const v = [r.int(60, 100), r.int(2, 9), r.int(12, 45)];
-      return isWhole((2 * (v[0] - v[2])) / v[1]) && v;
-    });
-    const words = ["at least", "more than", "at most", "less than"][kind];
-    const symbols = ["≥", ">", "≤", "<"];
-    return q(
-      `${start} ${full} ${unit}. ${change} ${loss} ${rate}. For which times t is the quantity ${words} ${limit}? Write and solve an inequality. Then interpret the solution.`,
-      [
-        pick(
-          `Inequality: ${full} − ${loss}t ▢ ${limit}. Symbol in the box`,
-          symbols,
-          symbols[kind],
-        ),
-        [`End value of t, in ${time} (fraction or decimal)`, (full - limit) / loss],
-        pick("Times t that are correct", RANGES, RANGES[kind]),
-      ],
-      "Change the words into a symbol. When you divide by a negative number, check the direction of the symbol.",
-    );
-  },
 );
 
 // ---------- 650: absolute value equations with algebra ----------
 
-const VALID = [
-  "The two candidates",
-  "Only the candidate from case 1",
-  "Only the candidate from case 2",
-  "No candidate",
-];
 /** a|bx + c| + d, or d + a|bx + c| with the negative factor written as a difference. */
 const barSide = (a: number, inside: string, d: number, first: boolean) =>
   first && d ? sum([d, ""], [a, `|${inside}|`]) : sum([a, `|${inside}|`], [d, ""]);
@@ -1111,29 +847,6 @@ const barEquations = rotate(
     );
   },
   (i) => {
-    const kind = at(FOUR, i);
-    const [a, b, c, d, x1, x2] = search(6503, i, (r) => {
-      const v = [r.int(1, 6), r.int(-12, 12), r.int(-5, 5), r.int(-12, 12)];
-      if (!v[1] || !v[2] || !v[3] || v[0] === Math.abs(v[2])) return false;
-      const one = tidy((v[3] - v[1]) / (v[0] - v[2]));
-      const two = tidy((-v[3] - v[1]) / (v[0] + v[2]));
-      const [ok1, ok2] = [one, two].map((x) => tidy(v[2] * x + v[3]) > 0);
-      if ([one, two].some((x) => !isWhole(6 * x) || v[2] * x + v[3] === 0)) return false;
-      const found = ok1 ? (ok2 ? 0 : 1) : ok2 ? 2 : 3;
-      return found === kind && one !== two && [...v, one, two];
-    });
-    const [inside, right] = [sum([a, "x"], [b, ""]), sum([c, "x"], [d, ""])];
-    return q(
-      `Solve |${inside}| = ${right} with algebra. Case 1 is ${inside} = ${right}. Case 2 is ${inside} = −(${right}). Find the candidate from each case. Then check each candidate in the original equation. ${FRACTION}`,
-      [
-        ["Candidate x from case 1", x1],
-        ["Candidate x from case 2", x2],
-        pick("Candidates that are solutions", VALID, VALID[kind]),
-      ],
-      "Solve the two linear equations. An absolute value cannot be negative, so look at the right side for each candidate.",
-    );
-  },
-  (i) => {
     const kind = at(THREE, i);
     const [a, b, c, d, k] = search(6504, i, (r) => {
       const v = [r.of([-4, -3, -2, 2, 3, 4, 5]), r.int(1, 5), r.int(-12, 12), r.int(-12, 14)];
@@ -1157,27 +870,6 @@ const barEquations = rotate(
         pick("Solution set", options, options[kind]),
       ],
       "Compare the number on the other side with 0. An absolute value is a distance.",
-    );
-  },
-  (i) => {
-    const [a, b, c, d, x1, x2] = search(6505, i, (r) => {
-      const v = [r.int(1, 6), r.int(-12, 12), r.int(-5, 6), r.int(-12, 12)];
-      if (!v[1] || !v[2] || !v[3] || v[0] === Math.abs(v[2])) return false;
-      const one = tidy((v[3] - v[1]) / (v[0] - v[2]));
-      const two = tidy((-v[3] - v[1]) / (v[0] + v[2]));
-      if (one === two || ![one, two].every((x) => isWhole(6 * x))) return false;
-      // The value of the two sides at the smaller solution must be a whole number.
-      return isWhole(v[0] * Math.min(one, two) + v[1]) && [...v, one, two];
-    });
-    const small = Math.min(x1, x2);
-    return q(
-      `Solve |${sum([a, "x"], [b, ""])}| = |${sum([c, "x"], [d, ""])}| with algebra. Write one equation for each case and solve it. Then check the results in the original equation. ${FRACTION}`,
-      [
-        ["Smaller solution x", small],
-        ["Larger solution x", Math.max(x1, x2)],
-        ["Value of the two sides at the smaller solution", tidy(Math.abs(a * small + b))],
-      ],
-      "Two numbers have the same absolute value when they are equal or when they are opposites. Use this for the expressions between the bars.",
     );
   },
 );
@@ -1207,16 +899,17 @@ const PLACE = [
   "The end values and all values outside them",
   "Only the values outside the end values",
 ];
-const FIVE = [1, 4, 0, 2, 3, 0, 3, 1, 4, 2];
-const part = (salt: number, i: number) => {
+/** Each group of six forms has six other quantities, targets and differences. */
+const part = (shift: number, i: number) => {
   const p = at(PARTS, i);
-  const [n, t] = search(salt, i, (r) => [r.of(p[3]), r.of(p[4])]);
+  const turn = Math.floor(i / PARTS.length);
+  const [n, t] = [at(p[3], turn + shift), at(p[4], 3 * turn + i + shift)];
   return { what: p[0], v: p[1], unit: p[2], n, t };
 };
 const tolerance = rotate(
   (i) => {
-    const kind = at(FIVE, i);
-    const { what, v, unit, n, t } = part(6511, i);
+    const kind = 1 + (i % 2);
+    const { what, v, unit, n, t } = part(0, i);
     return q(
       `Let ${v} be ${what}. The target is ${num(n)} ${unit}. ${PHRASES[kind](v, `${num(t)} ${unit}`)}. Write a model of the form |${v} − A| ▢ B. Then solve it.`,
       [
@@ -1230,8 +923,8 @@ const tolerance = rotate(
     );
   },
   (i) => {
-    const kind = at([1, 2, 4, 3, 2, 1, 3, 4], i);
-    const { what, v, unit, n, t } = part(6512, i + 1);
+    const kind = 1 + ((i >> 1) % 2);
+    const { what, v, unit, n, t } = part(1, i + 1);
     const good = kind < 3;
     const closed = kind === 1 || kind === 4;
     const x = tidy(n + (i % 2 ? 3 : -3) * t);
@@ -1247,28 +940,8 @@ const tolerance = rotate(
     );
   },
   (i) => {
-    const { what, v, unit, t } = part(6513, i + 2);
-    const upper = i % 2 === 0;
-    const limit = search(6514, i, (r) => r.of(at(PARTS, i + 2)[3]) + r.int(0, 6));
-    const n = tidy(upper ? limit - t : limit + t);
-    const form = (a: number, b: number) => `|${v} − ${num(a)}| = ${num(b)}`;
-    return q(
-      `Let ${v} be ${what}. This quantity can change by up to ${num(t)} ${unit} from its target in the two directions. It must never be ${upper ? "greater" : "less"} than ${num(limit)} ${unit}. Find the ${upper ? "greatest" : "least"} safe target. Then write an equation for the two end values and solve it.`,
-      [
-        [`${upper ? "Greatest" : "Least"} safe target, in ${unit}`, n],
-        sorted(
-          "Equation for the two end values",
-          [form(n, t), form(limit, t), form(n, 2 * t), form(limit, 2 * t)],
-          form(n, t),
-        ),
-        [`End value that is not ${num(limit)}, in ${unit}`, tidy(upper ? n - t : n + t)],
-      ],
-      "At the safe target, one end value is exactly the limit. The other end value has the same distance from the target.",
-    );
-  },
-  (i) => {
-    const kind = at([4, 1, 3, 2, 1, 4, 2, 3], i);
-    const { what, v, unit, n, t } = part(6515, i + 4);
+    const kind = 1 + ((i >> 1) % 2);
+    const { what, v, unit, n, t } = part(2, i + 4);
     const steps = search(6516, i, (r) => {
       const s = Array.from({ length: 6 }, () =>
         r.of([-2.5, -1.6, -1, -0.6, -0.2, 0.4, 0.8, 1, 1.4, 2]),
@@ -1295,7 +968,6 @@ const tolerance = rotate(
 // ---------- 652: systems with three methods ----------
 
 const NONE = "No solution";
-const MANY = "Infinitely many solutions";
 const NAMES = [
   ["x", "y"],
   ["r", "t"],
@@ -1303,152 +975,28 @@ const NAMES = [
   ["m", "p"],
   ["g", "k"],
 ];
-/** Two lines with whole coefficients that cross at a whole point. */
-const crossing = (salt: number, i: number, pass: (a: Line, b: Line, p: Point) => boolean) =>
-  search(salt, i, (r) => {
-    const p: Point = [r.int(-7, 8), r.int(-7, 8)];
-    const [a, b] = [0, 1].map((): Line => {
-      const [u, v] = [r.int(-6, 6), r.int(-6, 6)];
-      return [u, v, u * p[0] + v * p[1]];
-    });
-    if (a[0] <= 0 || b[0] <= 0 || !a[1] || !b[1] || !a[2] || !b[2]) return false;
-    if (a[0] * b[1] === a[1] * b[0]) return false;
-    return pass(a, b, p) && { a, b, p };
+const systemMethods = rotate((i) => {
+  const [x, y] = at(NAMES, i + 3);
+  const s = search(6525, i, (r) => {
+    const den = r.of([2, 3, 4]);
+    const p: Point = [r.int(-9, 14) / den, r.int(-9, 14) / den];
+    const a: Line = [r.int(1, 6), r.int(-6, 6), 0];
+    const b: Line = [r.int(1, 6), r.int(-6, 6), 0];
+    a[2] = tidy(a[0] * p[0] + a[1] * p[1]);
+    b[2] = tidy(b[0] * p[0] + b[1] * p[1]);
+    if (![a[2], b[2]].every((v) => isWhole(v) && v !== 0) || !a[1] || !b[1]) return false;
+    if (a[0] * b[1] === a[1] * b[0] || p.every(isWhole)) return false;
+    return { a, b, p };
   });
-const systems = rotate(
-  (i) => {
-    const kind = at(THREE, i);
-    const [top, bottom, b, n, c, x, k] = search(6521, i, (r) => {
-      const s = oneSlope(r);
-      if (!s || s[1] > 2) return false;
-      const v = [r.int(-6, 6), r.int(-4, 4), r.int(-6, 6), r.int(-5, 5), r.int(1, 3)];
-      if (kind) v[2] = kind === 1 ? v[0] : v[2];
-      else v[2] = v[0] + (s[0] / s[1] - v[1]) * v[3];
-      const y = (s[0] / s[1]) * v[3] + v[0];
-      if (!isWhole(y) || Math.abs(y) > 7 || !isWhole(v[2]) || Math.abs(v[2]) > 7) return false;
-      if (kind === 0 && s[0] / s[1] === v[1]) return false;
-      return !(kind === 2 && v[2] === v[0]) && v[3] !== 0 && [...s, ...v];
-    });
-    const y = (top / bottom) * x + b;
-    const only = (u: number, v: number) => `Only ${pt(u, v)}`;
-    const points = [only(x, y), kind ? only(0, c) : only(-x, y)];
-    const options = [...(i % 2 ? points : points.reverse()), NONE, MANY];
-    const second = kind
-      ? standard(toStandard(top, bottom, c, k + 1))
-      : `y = ${sum([n, "x"], [c, ""])}`;
-    return q(
-      `Solve the system by graphing on paper: ${standard(toStandard(top, bottom, b))} and ${second}. Find the slope and the y-intercept of each line for your graph. ${FRACTION}`,
-      [
-        ["Slope of the first line", top / bottom],
-        ["y-intercept of the first line", b],
-        ["Slope of the second line", kind ? top / bottom : n],
-        ["y-intercept of the second line", c],
-        pick("Solution set", options, [only(x, y), MANY, NONE][kind]),
-      ],
-      "Write each equation in the form y = mx + b. Draw the two lines. Look for the points that are on the two lines.",
-    );
-  },
-  (i) => {
-    const [x, y] = at(NAMES, i);
-    const s = crossing(
-      6522,
-      i,
-      (a, b) => (a[0] === 1 || Math.abs(a[1]) === 1) && b[0] > 1 && Math.abs(b[1]) > 1,
-    );
-    const isFirst = s.a[0] === 1;
-    // The first equation gives one variable. The second equation then has only one variable.
-    const [u, v, c] = isFirst ? [s.b[0], s.b[1], s.a] : [s.b[1], s.b[0], [s.a[1], s.a[0], s.a[2]]];
-    const [solvedFor, stays] = isFirst ? [x, y] : [y, x];
-    return q(
-      `Solve the system by substitution: ${standard(s.a, x, y)} and ${standard(s.b, x, y)}. Solve the first equation for ${solvedFor}. The result is ${solvedFor} = A${stays} + B. Put this expression in the second equation.`,
-      [
-        ["A", tidy(-c[1] / c[0])],
-        ["B", tidy(c[2] / c[0])],
-        [
-          `Coefficient of ${stays} in the second equation after you combine like terms`,
-          tidy(v + (u * -c[1]) / c[0]),
-        ],
-        [x, s.p[0]],
-        [y, s.p[1]],
-      ],
-      `Get ${solvedFor} alone in the first equation. Use parentheses when you put the expression in the second equation.`,
-    );
-  },
-  (i) => {
-    const [x, y] = at(NAMES, i + 1);
-    const s = crossing(
-      6523,
-      i,
-      (a, b) =>
-        [0, 1].every((k) => a[k] % b[k] !== 0 && b[k] % a[k] !== 0) && gcd(a[1], b[1]) === 1,
-    );
-    const [m, n] = [Math.abs(s.b[1]), Math.abs(s.a[1])];
-    const opposite = s.a[1] * s.b[1] < 0 ? 1 : -1;
-    return q(
-      `Solve the system by elimination: ${standard(s.a, x, y)} and ${standard(s.b, x, y)}. To eliminate ${y}, multiply the first equation by ${m}. Multiply the second equation by a number so that the coefficients of ${y} are opposites. Then add the equations.`,
-      [
-        ["Number for the second equation", opposite * n],
-        [`Coefficient of ${x} after you add the equations`, m * s.a[0] + opposite * n * s.b[0]],
-        [x, s.p[0]],
-        [y, s.p[1]],
-      ],
-      `Opposite coefficients have the sum 0. Multiply all the terms of each equation, also the number on the right side.`,
-    );
-  },
-  (i) => {
-    const kind = at(THREE, i + 2);
-    const [first, shown, point] = search(6524, i, (r): [Line, Line, Point | undefined] | false => {
-      const [p, u, c] = [r.int(1, 7), r.int(-7, 7), r.int(-12, 14)];
-      const k = r.of([-4, -3, -2, 2, 3, 4]);
-      if (!u || !c || gcd(p, u) > 1) return false;
-      const a: Line = [p, u, c];
-      const right = c * k + (kind === 1 ? 0 : r.of([-6, -5, -3, 2, 4, 5]));
-      const b: Line = [p * k, u * k + (kind ? 0 : r.of([-2, -1, 1, 2])), right];
-      const cross = meet(a, b);
-      if (!right || !b[1]) return false;
-      if (cross && cross.some((z) => !z || !isWhole(6 * z) || Math.abs(z) > 20)) return false;
-      return [a, b[0] < 0 ? [-b[0], -b[1], -b[2]] : b, cross];
-    });
-    const [p, r2, c] = first;
-    const factor = -shown[0] / p;
-    const sets = ["One solution (x, y)", "Each point of the line is a solution", "No solution"];
-    return q(
-      `Use elimination for the system ${standard(first)} and ${standard(shown)}. Multiply the first equation by a number so that the coefficients of x are opposites. Then add the equations. The result has the form 0x + My = N. ${FRACTION}`,
-      [
-        ["Number for the first equation", factor],
-        ["M", tidy(factor * r2 + shown[1])],
-        ["N", tidy(factor * c + shown[2])],
-        pick("Solution set of the system", sets, sets[kind]),
-        point
-          ? ["y-value of the solution", point[1]]
-          : ["y-intercept of the graph of the first equation", c / r2],
-      ],
-      "Look at the values of M and N. If M is 0, decide if the statement 0 = N is true.",
-    );
-  },
-  (i) => {
-    const [x, y] = at(NAMES, i + 3);
-    const s = search(6525, i, (r) => {
-      const den = r.of([2, 3, 4]);
-      const p: Point = [r.int(-9, 14) / den, r.int(-9, 14) / den];
-      const a: Line = [r.int(1, 6), r.int(-6, 6), 0];
-      const b: Line = [r.int(1, 6), r.int(-6, 6), 0];
-      a[2] = tidy(a[0] * p[0] + a[1] * p[1]);
-      b[2] = tidy(b[0] * p[0] + b[1] * p[1]);
-      if (![a[2], b[2]].every((v) => isWhole(v) && v !== 0) || !a[1] || !b[1]) return false;
-      if (a[0] * b[1] === a[1] * b[0] || p.every(isWhole)) return false;
-      return { a, b, p };
-    });
-    return q(
-      `Solve the system with substitution or elimination: ${standard(s.a, x, y)} and ${standard(s.b, x, y)}. Give exact values. Check the pair in the two equations. ${FRACTION}`,
-      [
-        [x, s.p[0]],
-        [y, s.p[1]],
-      ],
-      "Look at the coefficients. Decide which variable is easier to remove. Keep fractions, and do not round.",
-    );
-  },
-);
+  return q(
+    `Solve the system with substitution or elimination: ${standard(s.a, x, y)} and ${standard(s.b, x, y)}. Give exact values. Check the pair in the two equations. ${FRACTION}`,
+    [
+      [x, s.p[0]],
+      [y, s.p[1]],
+    ],
+    "Look at the coefficients. Decide which variable is easier to remove. Keep fractions, and do not round.",
+  );
+});
 
 // ---------- 653: systems of inequalities with capacity, revenue and time ----------
 
@@ -1458,95 +1006,24 @@ const VENUES = [
   ["boat", "places", "full-price", "child"],
   ["fair", "places", "front-row", "standard"],
 ];
-const JOBS = [
-  ["Ana", "mowing lawns", "teaching swimming"],
-  ["Luis", "washing cars", "painting fences"],
-  ["Mei", "tutoring", "working in a store"],
-  ["Omar", "delivering food", "repairing bicycles"],
-];
-const MEETS = [
-  "The two limits are satisfied",
-  "Only the capacity limit is satisfied",
-  "Only the revenue limit is satisfied",
-  "The two limits are not satisfied",
-];
-const limits = rotate(
-  (i) => {
-    const [place, seats, first, second] = at(VENUES, i);
-    const [cap, high, low, goal, n] = search(6531, i, (r) => {
-      const v = [10 * r.int(12, 60), r.int(8, 18), r.int(3, 7), 50 * r.int(16, 90), r.int(20, 260)];
-      const need = (v[3] - v[1] * v[4]) / v[2];
-      return need > 8 && need < v[0] - v[4] - 5 && !isWhole(need) && v;
-    });
-    return q(
-      `A ${place} has ${cap} ${seats}. ${first === "adult" ? "An" : "A"} ${first} ticket costs $${high}. A ${second} ticket costs $${low}. The revenue must be at least $${goal}. The ${place} sells ${n} ${first} tickets. Write a system of inequalities for the capacity and the revenue. Find the possible numbers of ${second} tickets.`,
-      [
-        [`Revenue from the ${first} tickets, in dollars`, high * n],
-        [`Least number of ${second} tickets`, Math.ceil((goal - high * n) / low)],
-        [`Greatest number of ${second} tickets`, cap - n],
-      ],
-      "Write one inequality for the number of tickets and one inequality for the money. Put the known number in each inequality.",
-    );
-  },
-  (i) => {
-    const kind = at(FOUR, i);
-    const [place, seats, first, second] = at(VENUES, i + 1);
-    const [cap, high, low, goal, m, n] = search(6532, i, (r) => {
-      const v = [50 * r.int(4, 18), r.int(7, 16), r.int(3, 6), 100 * r.int(10, 80)];
-      const w = [5 * r.int(8, 110), 5 * r.int(8, 110)];
-      const [people, money] = [w[0] + w[1], v[1] * w[0] + v[2] * w[1]];
-      const found = people <= v[0] ? (money >= v[3] ? 0 : 1) : money >= v[3] ? 2 : 3;
-      if (Math.abs(people - v[0]) > 80 || Math.abs(money - v[3]) > 700) return false;
-      return found === kind && [...v, ...w];
-    });
-    return q(
-      `A ${place} has ${cap} ${seats}. ${first === "adult" ? "An" : "A"} ${first} ticket costs $${high} and a ${second} ticket costs $${low}. The goal is a revenue of at least $${goal}. The plan is to sell ${m} ${first} tickets and ${n} ${second} tickets. Write a system of inequalities. Test the plan in each inequality.`,
-      [
-        ["Total number of tickets in the plan", m + n],
-        ["Revenue of the plan, in dollars", high * m + low * n],
-        pick("Result of the test", MEETS, MEETS[kind]),
-      ],
-      "One inequality compares the total number of tickets with the capacity. The other inequality compares the revenue with the goal.",
-    );
-  },
-  (i) => {
-    const [who, one, two] = at(JOBS, i);
-    const [hours, a, b, goal, fixed] = search(6533, i, (r) => {
-      const v = [r.int(12, 40), r.int(9, 18), r.int(12, 28), 10 * r.int(14, 60), r.int(3, 16)];
-      const need = (v[3] - v[1] * v[4]) / v[2];
-      if (v[1] === v[2] || !isWhole(4 * need)) return false;
-      return need > 2 && need <= v[0] - v[4] - 1 && v;
-    });
-    const money = goal - a * fixed;
-    return q(
-      `${who} earns $${a} per hour for ${one} and $${b} per hour for ${two}. ${who} can work at most ${hours} hours in a week. The goal is to earn at least $${goal} in the week. This week, ${who} spends ${fixed} hours on ${one}. Write a system of inequalities for the time and the money. Parts of an hour are possible.`,
-      [
-        [`Money that must come from ${two}, in dollars`, money],
-        [`Least number of hours for ${two}`, money / b],
-        [`Greatest number of hours for ${two}`, hours - fixed],
-      ],
-      "Write one inequality for the hours and one inequality for the money. Then put the known number of hours in the two inequalities.",
-    );
-  },
-  (i) => {
-    const [place, seats, first, second] = at(VENUES, i + 2);
-    const [cap, high, low, goal] = search(6534, i, (r) => {
-      const v = [10 * r.int(15, 90), r.int(7, 18), r.int(3, 6), 100 * r.int(9, 90)];
-      const need = (v[3] - v[2] * v[0]) / (v[1] - v[2]);
-      return need > 10 && need < v[0] - 10 && !isWhole(need) && v;
-    });
-    const least = Math.ceil((goal - low * cap) / (high - low));
-    return q(
-      `A ${place} has ${cap} ${seats}. ${first === "adult" ? "An" : "A"} ${first} ticket costs $${high} and a ${second} ticket costs $${low}. The revenue must be at least $${goal}. The manager expects to sell all the ${seats}. Write a system of inequalities. Find the least number of ${first} tickets that reaches the goal.`,
-      [
-        [`Revenue if all the tickets are ${second} tickets, in dollars`, low * cap],
-        [`Least number of ${first} tickets`, least],
-        [`Number of ${second} tickets in this case`, cap - least],
-      ],
-      `When all the ${seats} are sold, the number of ${second} tickets is the capacity minus the number of ${first} tickets. Use this in the inequality for the revenue.`,
-    );
-  },
-);
+const limits = rotate((i) => {
+  const [place, seats, first, second] = at(VENUES, i + 2);
+  const [cap, high, low, goal] = search(6534, i, (r) => {
+    const v = [10 * r.int(15, 90), r.int(7, 18), r.int(3, 6), 100 * r.int(9, 90)];
+    const need = (v[3] - v[2] * v[0]) / (v[1] - v[2]);
+    return need > 10 && need < v[0] - 10 && !isWhole(need) && v;
+  });
+  const least = Math.ceil((goal - low * cap) / (high - low));
+  return q(
+    `A ${place} has ${cap} ${seats}. ${first === "adult" ? "An" : "A"} ${first} ticket costs $${high} and a ${second} ticket costs $${low}. The revenue must be at least $${goal}. The manager expects to sell all the ${seats}. Write a system of inequalities. Find the least number of ${first} tickets that reaches the goal.`,
+    [
+      [`Revenue if all the tickets are ${second} tickets, in dollars`, low * cap],
+      [`Least number of ${first} tickets`, least],
+      [`Number of ${second} tickets in this case`, cap - least],
+    ],
+    `When all the ${seats} are sold, the number of ${second} tickets is the capacity minus the number of ${first} tickets. Use this in the inequality for the revenue.`,
+  );
+});
 
 // ---------- 654, 655 and 656: linear programming ----------
 
@@ -1811,44 +1288,7 @@ const EXTREMES = [
   "It is the minimum. There is no maximum",
   "It is not a maximum and not a minimum",
 ];
-const WHERE = [
-  "At exactly one vertex",
-  "At two vertices and all points between them",
-  "Not at a vertex",
-];
 const objectives = rotate(
-  (i) => {
-    const s = search(6561, i, (r) => {
-      const [x1, x2, y1, y2] = [r.int(4, 12), r.int(1, 9), r.int(2, 9), r.int(4, 13)];
-      const [a, b] = [r.of([-5, -4, -3, -2, 2, 3, 4, 5, 6]), r.of([-5, -4, -3, -1, 1, 2, 3, 5])];
-      const [left, low] = [r.int(-4, 0), r.int(-4, 0)];
-      // The polygon is convex when each corner turns to the left.
-      const points: Point[] = [
-        [left, low],
-        [x1, low],
-        [x2, y1],
-        [left, y2],
-      ];
-      const turns = points.every((p, k) => {
-        const [u, v] = [at(points, k + 1), at(points, k + 2)];
-        return (u[0] - p[0]) * (v[1] - u[1]) - (u[1] - p[1]) * (v[0] - u[0]) > 3;
-      });
-      const f = ([x, y]: Point) => a * x + b * y;
-      const [top, bottom] = [best(points, f), best(points, f, -1)];
-      return turns && top && bottom && { points, a, b, top, bottom };
-    });
-    const points = s.points.map((_, k) => at(s.points, k + i));
-    return q(
-      `A closed feasible region has the vertices ${points.map((p) => pt(...p)).join(", ")}. The objective function is f(x, y) = ${sum([s.a, "x"], [s.b, "y"])}. Find the maximum and the minimum of f in this region.`,
-      [
-        ["Maximum value of f", s.top[1]],
-        ["x-coordinate where f has its maximum", s.top[0][0]],
-        ["y-coordinate where f has its maximum", s.top[0][1]],
-        ["Minimum value of f", s.bottom[1]],
-      ],
-      "Put the coordinates of each vertex in the function. Make a table of the values. Then compare them.",
-    );
-  },
   (i) => {
     const s = search(6562, i, (r) => {
       const v = strip(6563, 1000 * i + r.int(0, 999));
@@ -1899,39 +1339,6 @@ const objectives = rotate(
         pick("What is the value of f at the vertex?", EXTREMES, EXTREMES[kind]),
       ],
       "Test one more point on each boundary line of the region. Decide if f increases or decreases when the point moves away from the vertex.",
-    );
-  },
-  (i) => {
-    const kind = at(TWO, i + 1);
-    const s = search(6565, i, (r) => {
-      const v = twoLimits(r);
-      if (!v) return false;
-      const k = r.int(1, 3);
-      const line = r.int(0, 1) ? v.a : v.b;
-      const [a, b] = kind ? [k * line[0], k * line[1]] : [r.int(1, 9), r.int(1, 9)];
-      const c = r.int(5, 40);
-      const points: Point[] = [
-        [0, 0],
-        [v.xs, 0],
-        [v.X, v.Y],
-        [0, v.ys],
-      ];
-      const values = points.map(([x, y]) => a * x + b * y + c);
-      const max = Math.max(...values);
-      if (values.filter((z) => z === max).length !== kind + 1) return false;
-      return { points, a, b, c, max };
-    });
-    const points = s.points.map((_, k) => at(s.points, k + i));
-    const [, , [X, Y]] = s.points;
-    return q(
-      `A map shows a park as a closed polygon with the vertices ${points.map((p) => pt(...p)).join(", ")}. The elevation at the point (x, y) is f(x, y) = ${sum([s.a, "x"], [s.b, "y"], [s.c, ""])} meters. Find the greatest elevation in the park. Then tell where it occurs.`,
-      [
-        ["Greatest elevation, in meters", s.max],
-        [`Elevation at ${pt(X, Y)}, in meters`, s.a * X + s.b * Y + s.c],
-        ["Least elevation, in meters", s.c],
-        pick("Where does the greatest elevation occur?", WHERE, WHERE[kind]),
-      ],
-      "Calculate the elevation at each vertex. If two vertices of one side have the same value, think about the points between them.",
     );
   },
 );
@@ -2010,35 +1417,6 @@ const threeVariables = rotate(
     (r) =>
       Array.from({ length: 3 }, () => [nonzero(r, 1, 5), nonzero(r, -5, 5), nonzero(r, -5, 5)]),
   ),
-  (i) => {
-    const n = at(LETTERS, i + 1);
-    const s = search(6574, i, (r) => {
-      const t: Triple = [r.int(-7, 8), r.int(-7, 8), r.int(-9, 12)];
-      const [u, v] = [r.int(-3, 4), r.int(-3, 3)];
-      const w = t[2] - u * t[0] - v * t[1];
-      const rows = [0, 1].map(() => [nonzero(r, 1, 5), nonzero(r, -4, 4), nonzero(r, -3, 3)]);
-      if (!u || !w || Math.abs(w) > 12 || !t[2]) return false;
-      if (det3([-u, -v, 1], rows[0], rows[1]) === 0) return false;
-      return { t, u, v, w, planes: rows.map((row) => plane(row, t)) };
-    });
-    const rows = s.planes.map((p): Plane => [
-      p[0] + p[2] * s.u,
-      p[1] + p[2] * s.v,
-      0,
-      p[3] - p[2] * s.w,
-    ]);
-    return q(
-      `Solve the system by substitution. Equation 1: ${n[2]} = ${sum([s.u, n[0]], [s.v, n[1]], [s.w, ""])}. Equation 2: ${planeText(s.planes[0], n)}. Equation 3: ${planeText(s.planes[1], n)}. Put the expression for ${n[2]} in equation 2. Write the result in the form P${n[0]} + Q${n[1]} = R, and do not divide it. Then solve the system.`,
-      [
-        ["P in the new equation 2", rows[0][0]],
-        ["Q in the new equation 2", rows[0][1]],
-        [n[0], s.t[0]],
-        [n[1], s.t[1]],
-        [n[2], s.t[2]],
-      ],
-      `Put the expression for ${n[2]} in parentheses in equations 2 and 3. Then you have two equations with two variables.`,
-    );
-  },
 );
 
 const SHOWS = [
@@ -2137,34 +1515,6 @@ const setUp = rotate(
         ["Value of n", s.n[2]],
       ],
       "Write one equation for the number of coins and one equation for their value. You can write all the values in cents.",
-    );
-  },
-  (i) => {
-    const s = search(6584, i, (r) => {
-      const t: Triple = [r.of([-4, -3, -2, -1, 1, 2, 3]), r.int(-9, 16), r.int(-9, 20)];
-      const xs = [r.int(-3, 0), r.int(1, 2), r.int(3, 5)];
-      const ys = xs.map((x) => t[0] * x * x + t[1] * x + t[2]);
-      return (
-        t[1] !== 0 &&
-        t[2] !== 0 &&
-        xs[0] !== 0 &&
-        Math.max(...ys.map(Math.abs)) < 60 && { t, xs, ys }
-      );
-    });
-    return q(
-      `A designer wants a curve with the equation y = ax² + bx + c. The curve must go through ${s.xs
-        .map((x, k) => pt(x, s.ys[k]))
-        .join(", ")
-        .replace(
-          /, (\([^(]*)$/,
-          " and $1",
-        )}. Each point gives one equation with a, b and c. Write the system and solve it.`,
-      [
-        ["a", s.t[0]],
-        ["b", s.t[1]],
-        ["c", s.t[2]],
-      ],
-      "Put the x-value and the y-value of each point in y = ax² + bx + c. The variable c has the coefficient 1 in each equation, so eliminate it first.",
     );
   },
 );
@@ -2295,15 +1645,6 @@ const interpretTriple = rotate(
 // ---------- 660: absolute value equations with graphs ----------
 
 const COUNTS = ["No common point", "Exactly one common point", "Two common points"];
-/** The chart of y = a|x − h| + k in a small window. */
-const vee = (a: number, h: number, k: number, reach: number): Chart => {
-  const f = (x: number) => a * Math.abs(x - h) + k;
-  return {
-    kind: "curve",
-    points: [h - reach, h, h + reach].map((x): Point => [x, tidy(f(x))]),
-    description: `A V-shaped graph with its corner at ${pt(h, k)}. It goes through ${pt(h - reach, f(h - reach))} and ${pt(h + reach, f(h + reach))}. The two arms continue beyond the window.`,
-  };
-};
 const barGraphs = rotate(
   (i) => {
     const [h, k] = search(6601, i, (r) => {
@@ -2385,27 +1726,6 @@ const barGraphs = rotate(
       "Find the vertex and the direction in which the V-shaped graph opens. Then compare the height of the vertex with the horizontal line.",
     );
   },
-  (i) => {
-    const [a, h, k, one, two] = search(6605, i, (r) => {
-      const v = [r.of([-2, -1, 1, 2]), r.int(-4, 4), r.int(-5, 5), r.int(1, 4), r.int(1, 4)];
-      const [low, high] = [v[1] - 5, v[1] + 5];
-      const end = v[2] + 5 * v[0];
-      return v[3] < v[4] && low * high < 0 && Math.abs(end) <= 8 && v[1] !== 0 && v;
-    });
-    const at1 = k + a * one;
-    const at2 = k + a * two;
-    return q(
-      `The graph shows the absolute value function y = f(x). Imagine or draw horizontal lines to solve f(x) = ${num(at1)} and f(x) = ${num(at2)}. Read the solutions from the graph.`,
-      [
-        [`f(x) = ${num(at1)}: smaller solution`, h - one],
-        [`f(x) = ${num(at1)}: larger solution`, h + one],
-        [`f(x) = ${num(at2)}: smaller solution`, h - two],
-        [`f(x) = ${num(at2)}: larger solution`, h + two],
-      ],
-      "Find the height of the horizontal line on the y-axis. Move left and right at this height until you meet the graph. Read the x-values there.",
-      vee(a, h, k, 5),
-    );
-  },
 );
 
 export const b49: SkillQuestions[] = [
@@ -2429,10 +1749,10 @@ export const b49: SkillQuestions[] = [
     make: ineqContext,
   },
   { id: "math.us-hs.skill.source-objective-2-14", make: barEquations },
-  { id: "math.us-hs.skill.source-objective-4-10", make: rotate(...only(tolerance, 4, 0, 2, 3)) },
+  { id: "math.us-hs.skill.source-objective-4-10", make: tolerance },
   {
     id: "math.us-hs.skill.solve-systems-of-equations-by-graphing-substitution-and-elim",
-    make: rotate(...only(systems, 5, 1, 2, 3, 4)),
+    make: systemMethods,
   },
   { id: "math.us-hs.skill.source-objective-4-8", make: limits },
   {

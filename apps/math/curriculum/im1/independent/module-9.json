@@ -16,7 +16,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.9.1.calculate-the-mean-median-and-mode-of-a-data-set",
+        "skill": "",
         "question": "A data set is 5, 7, 7, 9, 12. The value 12 changes to 62. Which measures of center change?",
         "options": [
           "Only the median changes",
@@ -45,7 +45,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.9.1.calculate-a-percentile-rank-under-a-stated-counting-convention",
+        "skill": "math.us-hs.skill.apply-proportions-to-percent-situations-scaling-problems-and",
         "question": "In a contest, 25 teams each get a score. The score of the Lions has a percentile rank of 72. The percentile rank is the percent of the scores that are less than the selected score. How many teams have a score less than the Lions?",
         "answer": 18,
         "wrong": [
@@ -184,7 +184,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.9.4.determine-the-five-number-summary-of-a-data-set",
+        "skill": "",
         "question": "The ordered data are 3, 5, 8, 10, 12, 15, 19 and 20. The first quartile is the median of the lower half of the data. What is the first quartile?",
         "answer": 6.5,
         "wrong": [
@@ -243,7 +243,7 @@
     "questions": [
       {
         "id": "q1",
-        "skill": "math.im1.skill.9.5.construct-and-interpret-histograms-and-box-plots-to-visualiz",
+        "skill": "math.us-hs.skill.describe-bounded-shape-features-from-a-box-plot",
         "question": "A box plot has minimum 10, first quartile 30, median 36, third quartile 40 and maximum 44. What is the shape of the distribution?",
         "options": [
           "Skewed left",
@@ -256,7 +256,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.9.5.construct-and-interpret-histograms-and-box-plots-to-visualiz",
+        "skill": "math.us-hs.skill.explain-interquartile-range-as-middle-half-spread",
         "question": "A box plot shows the ages of many visitors. The minimum is 12, the first quartile is 20, the median is 26, the third quartile is 34 and the maximum is 60. About what percent of the visitors are from 20 to 60 years old?",
         "answer": 75,
         "answerFormat": "percent",
@@ -285,7 +285,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.9.5.choose-appropriate-measures-of-center-and-spread-based-on-wh",
+        "skill": "math.us-hs.skill.select-a-measure-of-center-and-justify-the-selection",
         "question": "Five repairs cost $40, $45, $50, $55 and $310. One cost is an outlier. Choose the mean or the median to describe a typical cost. What is the value of the better measure, in dollars?",
         "answer": 50,
         "wrong": [
@@ -315,7 +315,7 @@
       },
       {
         "id": "q2",
-        "skill": "math.im1.skill.9.6.describe-how-adding-or-multiplying-every-value-in-a-data-set",
+        "skill": "math.us-hs.skill.determine-a-named-spread-statistic-after-multiplying-by-a-constant",
         "question": "A scientist records temperatures in degrees Celsius. The standard deviation is 4. To change each value to degrees Fahrenheit, multiply it by 1.8 and then add 32. What is the new standard deviation?",
         "answer": 7.2,
         "wrong": [
@@ -328,7 +328,7 @@
       },
       {
         "id": "q3",
-        "skill": "math.im1.skill.9.6.construct-and-interpret-box-plots-and-histograms-to-compare",
+        "skill": "math.us-hs.skill.compare-distribution-spreads-using-given-evidence",
         "question": "Two box plots show test scores. Class A has first quartile 70, median 78 and third quartile 86. Class B has first quartile 66, median 82 and third quartile 92. How much greater is the interquartile range of Class B than the interquartile range of Class A?",
         "answer": 10,
         "wrong": [
@@ -341,7 +341,7 @@
       },
       {
         "id": "q4",
-        "skill": "math.im1.skill.9.6.construct-and-interpret-box-plots-and-histograms-to-compare",
+        "skill": "math.us-hs.skill.interpret-standard-deviation-in-context",
         "question": "Two histograms show delivery times in minutes. Both distributions are symmetric. Service P has mean 40 and standard deviation 3. Service Q has mean 40 and standard deviation 9. Which statement is true?",
         "options": [
           "The centers are equal, and P has more spread",

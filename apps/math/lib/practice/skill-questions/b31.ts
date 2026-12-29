@@ -863,35 +863,36 @@ const REGIONS = [
 const region = (s1: Sym, s2: Sym) =>
   REGIONS[isAbove(s1) ? (isAbove(s2) ? 0 : 2) : isAbove(s2) ? 3 : 1];
 const signPairs = mixed(pairs(SYMBOLS, SYMBOLS), 5);
-const EMPTY_REGION = "The shaded regions have no common point";
+
+const crossingLines = (i: number) => {
+  const [m1, m2] = at(
+    [
+      [1, -1],
+      [2, -1],
+      [-3, 1],
+      [1, 3],
+      [-2, 2],
+      [-1, 1],
+      [4, 1],
+    ],
+    i,
+  );
+  const p = at(answers, i * 3 + 4);
+  const [s1, s2] = at(signPairs, i);
+  return q(
+    `Graph the system ${slopeForm(m1, s1, p[1] - m1 * p[0])} and ${slopeForm(m2, s2, p[1] - m2 * p[0])} on paper. Shade the common region.`,
+    [
+      ["x-coordinate of the point where the lines cross", p[0]],
+      ["y-coordinate of the point where the lines cross", p[1]],
+      styles(s1, s2),
+      ["Position of the common region", region(s1, s2), REGIONS],
+    ],
+    "Start at each y-intercept and use the slope. Then find the side of each line that satisfies its inequality.",
+  );
+};
 
 const graphSystem = rotate(
-  (i) => {
-    const [m1, m2] = at(
-      [
-        [1, -1],
-        [2, -1],
-        [-3, 1],
-        [1, 3],
-        [-2, 2],
-        [-1, 1],
-        [4, 1],
-      ],
-      i,
-    );
-    const p = at(answers, i * 3 + 4);
-    const [s1, s2] = at(signPairs, i);
-    return q(
-      `Graph the system ${slopeForm(m1, s1, p[1] - m1 * p[0])} and ${slopeForm(m2, s2, p[1] - m2 * p[0])} on paper. Shade the common region.`,
-      [
-        ["x-coordinate of the point where the lines cross", p[0]],
-        ["y-coordinate of the point where the lines cross", p[1]],
-        styles(s1, s2),
-        ["Position of the common region", region(s1, s2), REGIONS],
-      ],
-      "Start at each y-intercept and use the slope. Then find the side of each line that satisfies its inequality.",
-    );
-  },
+  crossingLines,
   (i) => {
     const vertical = i % 2 === 0;
     const m = at([1, 2, -1, -2, 3], i);
@@ -919,96 +920,44 @@ const graphSystem = rotate(
       "One inequality has only one variable. Its boundary is horizontal or vertical. Write the other inequality with y alone on the left side.",
     );
   },
+  (i) => crossingLines(i + 12),
   (i) => {
-    const m = at([5, -1, 3, 2, -4], i);
-    const b = at([-5, 4, 1, -2, 6, 0, 3], i);
-    const gap = 3 + ((i * 3) % 8);
-    const [s1, s2] = at(signPairs, i + 3);
-    const high = i % 2 === 0 ? b + gap : b - gap;
-    const result =
-      isAbove(s1) === isAbove(s2)
-        ? isAbove(s1)
-          ? "Above both lines"
-          : "Below both lines"
-        : isAbove(s1) === high > b
-          ? "The strip between the two lines"
-          : EMPTY_REGION;
-    return q(
-      `Graph the system ${slopeForm(m, s1, b)} and ${slopeForm(m, s2, high)} on paper. Find the common region.`,
+    const p = at(answers, i * 2 + 1);
+    const [a, b] = at(
       [
-        ["Height of the first line at x = 2", 2 * m + b],
-        ["Height of the second line at x = 2", 2 * m + high],
-        styles(s1, s2),
-        [
-          "Common region",
-          result,
-          ["Above both lines", "Below both lines", "The strip between the two lines", EMPTY_REGION],
-        ],
-      ],
-      "Compare the slopes of the two lines. Decide which line is higher. Then shade the correct side of each line.",
-    );
-  },
-  (i) => {
-    // Lines ax + by = c with both intercepts at integers.
-    const [a, b, c] = at(
-      [
-        [1, 2, 4],
-        [2, 3, 12],
-        [1, 1, -3],
-        [3, 2, 6],
-        [1, 4, -8],
-        [2, 5, 10],
-        [4, 3, 24],
+        [1, 2],
+        [2, 3],
+        [1, 1],
+        [3, 2],
+        [1, 4],
+        [2, 5],
+        [4, 3],
       ],
       i,
     );
-    const [d, e, f] = at(
+    const [d, e] = at(
       [
-        [1, -1, 2],
-        [2, -1, 4],
-        [3, -2, -6],
-        [1, -3, 3],
-        [2, -5, 10],
+        [1, -1],
+        [2, -1],
+        [3, -2],
+        [1, -3],
+        [2, -5],
       ],
       i,
     );
     const [s1, s2] = at(signPairs, i + 9);
-    const above2: Sym = flip(s2);
     return q(
-      `Graph the system ${lin([a, "x"], [b, "y"])} ${s1} ${num(c)} and ${lin([d, "x"], [e, "y"])} ${s2} ${num(f)} on paper. Shade the common region.`,
+      `Graph the system ${lin([a, "x"], [b, "y"])} ${s1} ${num(a * p[0] + b * p[1])} and ${lin([d, "x"], [e, "y"])} ${s2} ${num(d * p[0] + e * p[1])} on paper. Shade the common region.`,
       [
-        ["y-intercept of the first line", c / b],
-        ["y-intercept of the second line", f / e],
+        ["x-coordinate of the point where the lines cross", p[0]],
+        ["y-coordinate of the point where the lines cross", p[1]],
         styles(s1, s2),
-        ["Position of the common region", region(s1, above2), REGIONS],
+        ["Position of the common region", region(s1, flip(s2)), REGIONS],
       ],
-      "Put x = 0 to find each y-intercept. Use a test point, or solve for y. Remember the rule for division by a negative number.",
+      "Draw each boundary line. Read the point where the lines cross. Then use a test point for each inequality.",
     );
   },
-  (i) => {
-    const m = at([1, 2, 3], i);
-    const w = 1 + ((i * 2) % 5);
-    const [x, y] = at(answers, i * 5 + 3);
-    const [right, up] = [i % 4 < 2, i % 2 === 0];
-    // The right angle is at (x, y). The other corners are (cx, y) and (x, cy).
-    const cx = x + (right ? w : -w);
-    const cy = y + (up ? m * w : -m * w);
-    const slope = right === up ? -m : m;
-    const open = i % 3;
-    const strictX = open === 1;
-    const strictLine = open === 2;
-    const corners = [3, 1, 1][open];
-    const s3: Sym = up ? (strictLine ? "<" : "≤") : strictLine ? ">" : "≥";
-    return q(
-      `Graph the system x ${right ? (strictX ? ">" : "≥") : strictX ? "<" : "≤"} ${num(x)}, y ${up ? "≥" : "≤"} ${num(y)} and ${slopeForm(slope, s3, cy - slope * x)} on paper. The common region is a triangle.`,
-      [
-        [`x-coordinate of the corner on the line y = ${num(y)} but not on x = ${num(x)}`, cx],
-        [`y-coordinate of the corner on the line x = ${num(x)} but not on y = ${num(y)}`, cy],
-        ["Number of the 3 corner points that are solutions of the system", corners],
-      ],
-      "Find each corner from two boundary lines. A corner is a solution only if it satisfies all three inequalities.",
-    );
-  },
+  (i) => crossingLines(i + 24),
 );
 
 // ---------- 256: model constraints ----------
@@ -1315,14 +1264,17 @@ const writeSystem = rotate(
     const down = (open: boolean): Sym => (open ? "<" : "≤");
     const sLow = between || above ? up(t1) : down(t1);
     const sHigh = between || !above ? down(t2) : up(t2);
+    const c = at([4, -3, 6, -5, 2, 7, -1], i);
+    const s3 = at(SYMBOLS, i * 3 + 1);
     return q(
-      `A graph has two parallel lines. The upper line is ${kind(sHigh)} and goes through ${through(m, low + gap, 1)}. The lower line is ${kind(sLow)} and goes through ${through(m, low, -1)}. ${between ? "The strip between the lines is" : `The region ${above ? "above" : "below"} both lines is`} shaded. Write one inequality for each line. ${FRACTION}`,
+      `A graph has two parallel lines. The upper line is ${kind(sHigh)} and goes through ${through(m, low + gap, 1)}. The lower line is ${kind(sLow)} and goes through ${through(m, low, -1)}. A third line is vertical and ${kind(s3)}. It goes through ${point([c, 0])}. The shaded region is ${between ? "between the parallel lines" : `${above ? "above" : "below"} the two parallel lines`} and to the ${isAbove(s3) ? "right" : "left"} of the vertical line. Write one inequality for each line. ${FRACTION}`,
       [
         mField("Slope m of both lines", m),
         ["Upper line: y-intercept", low + gap],
         symbol("Upper line: start of the inequality with mx + b", sHigh),
         ["Lower line: y-intercept", low],
         symbol("Lower line: start of the inequality with mx + b", sLow),
+        ["Vertical line", `x ${s3} ${num(c)}`, SYMBOLS.map((t) => `x ${t} ${num(c)}`)],
       ],
       "The y-intercept is the point with x = 0. For each line, decide if the shaded points have greater or smaller y-values.",
     );
@@ -1341,10 +1293,12 @@ const writeSystem = rotate(
         holds(y, isAbove(s1) ? ">" : "<", slopeValue(m1) * x + b1) &&
         holds(y, isAbove(s2) ? ">" : "<", slopeValue(m2) * x + b2),
     ) as Point;
+    const s3 = at(SYMBOLS, i * 3 + 2);
+    const c = inside[1] + (isAbove(s3) ? -2 : 2);
     const text = (a: Sym, b: Sym) => `First line: y ${a}. Second line: y ${b}`;
     const swap = (s: Sym): Sym => ({ "<": "≤", "≤": "<", ">": "≥", "≥": ">" })[s] as Sym;
     return q(
-      `Two lines cross on a graph. The first line is ${kind(s1)} and goes through ${through(m1, b1, 1)}. The second line is ${kind(s2)} and goes through ${through(m2, b2, -1)}. The region that contains ${point(inside)} is shaded. Write each inequality as y, a symbol and mx + b. ${FRACTION}`,
+      `Two lines cross on a graph. The first line is ${kind(s1)} and goes through ${through(m1, b1, 1)}. The second line is ${kind(s2)} and goes through ${through(m2, b2, -1)}. A third line is horizontal and ${kind(s3)}. It goes through ${point([0, c])}. The region that contains ${point(inside)} is shaded. Write each inequality of the first two lines as y, a symbol and mx + b. ${FRACTION}`,
       [
         mField("First line: slope", m1),
         ["First line: y-intercept", b1],
@@ -1357,6 +1311,7 @@ const writeSystem = rotate(
           text(flip(swap(s1)), swap(s2)),
           text(flip(s1), flip(swap(s2))),
         ),
+        ["Horizontal line", `y ${s3} ${num(c)}`, SYMBOLS.map((t) => `y ${t} ${num(c)}`)],
       ],
       "Write the equation of each line first. Then put the shaded point into each equation and compare the two sides.",
     );
@@ -1568,8 +1523,9 @@ const growthOrDecay = rotate(
     const downs = order.filter(([, b]) => b < 1);
     const fastest = downs.reduce((p, r) => (r[1] < p[1] ? r : p));
     const texts = order.map(([t]) => t);
+    const [tested, base] = at(order, i);
     return q(
-      `Look at the functions y = ${texts.join(", y = ")}. Decide if each function is exponential growth or exponential decay. Then compare the factors.`,
+      `Look at the functions y = ${texts.join(", y = ")}. Decide if each function is exponential growth or exponential decay. Then compare the factors. You can enter a fraction such as 3/4.`,
       [
         ["Number of growth functions", count],
         ["Growth function that increases by the greatest factor", largest[0], texts],
@@ -1578,6 +1534,7 @@ const growthOrDecay = rotate(
           fastest[0],
           texts,
         ],
+        [`Exact value of y = ${tested} for x = 2`, base * base],
       ],
       "Compare each base with 1. For decay, find the base that leaves the smallest part after each step.",
     );
@@ -1891,17 +1848,16 @@ const rangeOf = rotate(
   },
   (i) => {
     const [b] = at(BASES, i * 2 + 1);
-    const a = at(STARTS, i * 3 + 1) * (i % 5 === 4 ? 2 : 1);
+    const a = at(STARTS, i * 3 + 1);
     const k = at(SHIFTS, i * 2 + 2);
-    const base = b.replace(/[()]/g, "");
     return q(
-      `The function y = a(${base})^x + k has the range y ${a > 0 ? ">" : "<"} ${num(k)}. Its graph goes through (0, ${num(a + k)}). Find a and k. Then find the integer in the range that is closest to ${num(k)}.`,
+      `The range of the function y = a(${b.replace(/[()]/g, "")})^x + k is y ${a > 0 ? ">" : "<"} ${num(k)}. Use the range to find k and the sign of a. Then find the integer in the range that is closest to ${num(k)}.`,
       [
         ["k", k],
-        ["a", a],
+        choice("Sign of a", a > 0 ? "Positive" : "Negative", a > 0 ? "Negative" : "Positive"),
         [`Integer in the range that is closest to ${num(k)}`, a > 0 ? k + 1 : k - 1],
       ],
-      "The range shows the height that the graph never reaches. At x = 0, the power is equal to 1.",
+      "The graph gets close to its asymptote but does not reach it. The sign of a shows if the graph is above or below the asymptote.",
     );
   },
   (i) => {
@@ -1963,6 +1919,7 @@ const asymptotes = rotate(
         ["Asymptote of g: y =", k2],
         ["Graphs that are above their asymptote", which(a1 > 0, a2 > 0), ways],
         ["Graphs that approach their asymptote on the right", which(v1 < 1, v2 < 1), ways],
+        ["Vertical distance from the y-intercept of f to the asymptote of f", Math.abs(a1)],
       ],
       "The power gets close to 0 on one side of the graph. See what is left there. Then use the sign of the coefficient.",
     );
@@ -1983,7 +1940,7 @@ const asymptotes = rotate(
     );
   },
   (i) => {
-    const [b] = at(BASES, i * 4 + 2);
+    const [b, value] = at(BASES, i * 4 + 2);
     const a = at(STARTS, i + 1);
     const k = at(SHIFTS, i * 5 + 6);
     const move = at([4, -3, 2, -6, 5], i);
@@ -1993,6 +1950,7 @@ const asymptotes = rotate(
         ["y-coordinate of the first y-intercept", a + k],
         ["New asymptote: y =", k + move],
         ["y-coordinate of the new y-intercept", a + k + move],
+        ["Side where the graph approaches the asymptote", SIDES[value > 1 ? 0 : 1], SIDES],
       ],
       "The power gets close to 0, so only the constant is left at the flat end. At x = 0, the power is 1.",
     );
@@ -2046,77 +2004,39 @@ const keyPoints = (
     "Put each x into the exponent and calculate the power first. A negative exponent gives a power of the reciprocal of the base. Then use the sequence of the heights to find the shape.",
   );
 
-const graphExponential = rotate(
-  (i) => {
-    const [b, value] = at(GROW, i);
-    const a = at([1, 2, 3, 6, 5], i);
-    const k = at([3, 0, -2, 0, 4, -5, 1], i);
-    return keyPoints(
-      rule(a, b, k),
-      (x) => (x === -1 ? a / value : a * value ** x) + k,
-      [at([-1, 0], i), 1, 2],
-      k,
-      shape(a, value),
-    );
-  },
-  (i) => {
-    const [b, top, bottom] = at(DROP, i);
-    const a = at([2, 1, 4, 3, 5, 6, 10], i);
-    const k = at([0, 1, 0, -3, 2, -1], i);
-    return keyPoints(
-      rule(a, b, k),
-      (x) => (x < 0 ? (a * bottom ** -x) / top ** -x : (a * top ** x) / bottom ** x) + k,
-      [at([-2, -1], i), 0, 1],
-      k,
-      shape(a, 0.5),
-    );
-  },
-  (i) => {
-    const grow = i % 2 === 0;
-    const a = -at([3, 1, 4, 2, 5, 6, 8], i);
-    const k = at([0, 5, 2, -1, 0, 7], i);
-    const [b, value] = at(GROW, i + 1);
-    const [d, top, bottom] = at(DROP, i);
-    return grow
-      ? keyPoints(
-          rule(a, b, k),
-          (x) => (x === -1 ? a / value : a * value ** x) + k,
-          [0, 1, 2],
-          k,
-          shape(a, value),
-        )
-      : keyPoints(
-          rule(a, d, k),
-          (x) => (x < 0 ? (a * bottom ** -x) / top ** -x : (a * top ** x) / bottom ** x) + k,
-          [-1, 0, 1],
-          k,
-          shape(a, 0.5),
-        );
-  },
-  (i) => {
-    const grow = i % 2 === 1;
-    const n = at([4, 3, 2, 5], i >> 1);
+/** Heights, asymptote and shape for growth (up) or for decay. */
+const graphExponential =
+  (up: boolean) =>
+  (seed: number): Question => {
+    const i = seed >> 1;
+    if (seed % 2 === 0) {
+      const [b, top, bottom] = up
+        ? ([at(GROW, i)[0], at(GROW, i)[1], 1] as const)
+        : ([at(DROP, i)[0], at(DROP, i)[1], at(DROP, i)[2]] as const);
+      const a = up ? at([1, 2, 3, 6, 5], i) : at([2, 1, 4, 3, 5, 6, 10], i);
+      const k = up ? at([3, 0, -2, 0, 4, -5, 1], i) : at([0, 1, 0, -3, 2, -1], i);
+      return keyPoints(
+        rule(a, b, k),
+        (x) => (x < 0 ? (a * bottom ** -x) / top ** -x : (a * top ** x) / bottom ** x) + k,
+        up ? [at([-1, 0], i), 1, 2] : [at([-2, -1], i), 0, 1],
+        k,
+        shape(a, up ? 2 : 0.5),
+      );
+    }
+    const n = at([4, 3, 2, 5], i);
     const h = at([4, -3, 2, -1, 3, -4, 1], i);
-    const a = at([-2, 3, 5, -1, 4, -6, 1, 2], i);
+    const a = at(up ? [3, 5, 1, 4, 2, 6] : [2, 4, 1, 6, 3, 5], i);
     const k = at([3, -2, 1, 6, -4], i);
-    const f = (x: number) => (grow ? a * n ** (x - h) : a * n ** (h - x)) + k;
     const inside = `(x ${h > 0 ? "−" : "+"} ${Math.abs(h)})`;
-    const front = a === 1 ? "" : a === -1 ? "−" : num(a);
-    const power = grow
-      ? Math.abs(a) === 1
-        ? `${n}^${inside}`
-        : `(${n})^${inside}`
-      : `(1/${n})^${inside}`;
-    const text = `${front}${power} ${k < 0 ? "−" : "+"} ${Math.abs(k)}`;
+    const base = up ? (a === 1 ? `${n}` : `(${n})`) : `(1/${n})`;
     return keyPoints(
-      text,
-      f,
-      grow ? [h, h + 1, h + 2] : [h - 2, h - 1, h],
+      `${a === 1 ? "" : a}${base}^${inside} ${k < 0 ? "−" : "+"} ${Math.abs(k)}`,
+      (x) => a * n ** (up ? x - h : h - x) + k,
+      up ? [h, h + 1, h + 2] : [h - 2, h - 1, h],
       k,
-      shape(a, grow ? 2 : 0.5),
+      shape(a, up ? 2 : 0.5),
     );
-  },
-);
+  };
 
 // ---------- 266: common ratios ----------
 
@@ -2234,14 +2154,18 @@ const commonRatio = rotate(
     const gap = 1 + (i % 2);
     const shown = ys.map((y, n) => (n === gap ? "?" : num(y)));
     const step = xs[1] - xs[0];
+    const lines = outputs(i, 1);
+    const first = i % 3 === 1;
+    const [A, B] = first ? [shown, lines.map(num)] : [lines.map(num), shown];
     return q(
-      `These data are exponential. x: ${xs.map(num).join(", ")}. y: ${shown.join(", ")}. The positive ratio of the outputs is the same for each step in x. Find the ratio, the missing output and the next output.`,
+      `Two tables have the same inputs. x: ${xs.map(num).join(", ")}. Table A: ${A.join(", ")}. Table B: ${B.join(", ")}. One table is linear and the other table is exponential with a positive ratio. One output is missing. Find the exponential table. Then find its ratio, the missing output and the next output.`,
       [
+        ["Exponential table", first ? "Table A" : "Table B", ["Table A", "Table B"]],
         ["Ratio of each output to the output before it", r],
         ["Missing output", ys[gap]],
-        [`y for x = ${num(xs[3] + step)}`, round(a * r ** 4, 6)],
+        [`Exponential table: y for x = ${num(xs[3] + step)}`, round(a * r ** 4, 6)],
       ],
-      "Find two outputs that are next to each other in the table. Divide the second output by the first output.",
+      "Subtract neighboring outputs to find the linear table. In the other table, divide an output by the output before it.",
     );
   },
   (i) => {
@@ -2291,15 +2215,32 @@ const commonRatio = rotate(
     const change = at([2, 3, -1, 4, 5], i);
     const shown = ys.map((y, n) => (n === wrong ? round(y + change, 6) : y));
     const xs = [0, 1, 2, 3, 4].map((n) => n * at([1, 2, 5, 10], i));
-    const names = ["second", "third", "fourth", "fifth"].map((w) => `The ${w} output`);
-    return q(
-      `A student copied a table of an exponential function. Exactly one output is wrong. ${table(xs, shown)} The first output is correct. Use ratios to find the error.`,
+    const [start, d] = at(
       [
-        ["Correct common ratio", r],
-        ["Wrong output", names[wrong - 1], names],
-        ["Correct value of this output", ys[wrong]],
+        [7, 4],
+        [30, -5],
+        [2, 9],
+        [50, 12],
+        [18, -3],
+        [6, 15],
+        [40, 8],
+        [90, -11],
+        [13, 6],
       ],
-      "Find all the ratios of neighboring outputs. One wrong output changes the ratios on its two sides.",
+      i,
+    );
+    const lines = [0, 1, 2, 3, 4].map((n) => start + d * n);
+    const slip = 1 + ((i * 3) % 4);
+    const copied = lines.map((y, n) => (n === slip ? y + at([1, -2, 3], i) : y));
+    return q(
+      `A student copied two tables with the same inputs. x: ${xs.map(num).join(", ")}. Table A is linear: ${copied.map(num).join(", ")}. Table B is exponential: ${shown.map(num).join(", ")}. Exactly one output in each table is wrong. The first output of each table is correct. Find the errors.`,
+      [
+        ["Table A: correct difference between neighboring outputs", d],
+        ["Table A: correct value of the wrong output", lines[slip]],
+        ["Table B: correct ratio of neighboring outputs", r],
+        ["Table B: correct value of the wrong output", ys[wrong]],
+      ],
+      "A linear table has equal differences. An exponential table has equal ratios. One wrong output changes the differences or the ratios on its two sides.",
     );
   },
 );
@@ -2536,7 +2477,8 @@ const skills: [string, (seed: number) => Question][] = [
   ["determine-a-context-relevant-domain-and-range-for-an-exponential-model", contextDomain],
   ["determine-the-domain-and-range-of-an-exponential-function", rangeOf],
   ["determine-the-horizontal-asymptote-of-an-exponential-function", asymptotes],
-  ["graph-an-exponential-function-from-its-equation", graphExponential],
+  ["graph-an-exponential-function-from-its-equation", graphExponential(true)],
+  ["graph-an-exponential-decay-function-from-its-equation", graphExponential(false)],
   ["identify-exponential-behavior-from-data-using-common-ratios", commonRatio],
   ["justify-why-a-nonzero-exponential-function-has-no-x-intercept", noIntercept],
   ["describe-horizontal-dilations-of-exponential-functions-from-equations", horizontalDilation],

@@ -283,16 +283,14 @@ const evaluateModel = rotate(
       ],
       i,
     );
-    const xs = i % 2 ? [0, 1, 3] : [0, 2, 3];
+    const xs = i % 2 ? [1, 3] : [1, 2, 3];
     return q(
       `${text} After x hours, f(x) = ${a}(${top}/${bottom})^x ${unit} are left. Find the exact values. You can enter a fraction such as 5/4.`,
       xs.map((x): Field => [
-        x === 0
-          ? `Number of ${unit} at the start`
-          : `Number of ${unit} that are left after ${x} ${x === 1 ? "hour" : "hours"}`,
+        `Number of ${unit} that are left after ${x} ${x === 1 ? "hour" : "hours"}`,
         (a * top ** x) / bottom ** x,
       ]),
-      "At the start, x is 0. A power with exponent 0 is equal to 1. Calculate the power before you multiply.",
+      "The input x is the time in hours. Calculate the power before you multiply.",
     );
   },
   (i) => {
@@ -312,10 +310,16 @@ const evaluateModel = rotate(
     const [text, noun, first, ratio, r, n] = at(sequences, i);
     const term = (k: number) => round(first * r ** (k - 1), 9);
     return q(
-      `${text} The model a(n) = ${big(first)}(${ratio})^(n − 1) gives the ${noun}. Find the exact values. You can enter a decimal or a fraction.`,
+      `${text} The model a(n) = ${big(first)}(${ratio})^(n − 1) gives the ${noun}. Find the exact values. Then choose the meaning of a(${n}). You can enter a decimal or a fraction.`,
       [
-        ["a(1)", first],
         [`a(${n})`, term(n)],
+        choice(
+          `Meaning of a(${n})`,
+          `The ${noun.replace(/ n\b/, ` ${n}`)}`,
+          `The sum of the first ${n} values`,
+          `The change from value ${n - 1} to value ${n}`,
+          `The value of n when the output is ${n}`,
+        ),
         [`Change from a(${n - 1}) to a(${n}), with its sign`, round(term(n) - term(n - 1), 9)],
       ],
       "Substitute the number of the term for n. Subtract 1 in the exponent before you calculate the power.",
@@ -546,103 +550,50 @@ const graphModels: [string, string, number, number, 1 | -1][] = [
   ["The price of a stock", "dollars", 48, 25, 1],
   ["The number of trees with a disease", "trees", 1500, 6, -1],
 ];
-/** [sentence, initial value, factor for one period, period, x unit, periods in one x unit] */
-const periodModels: [string, number, number, string, number][] = [
-  ["A culture starts with 50 cells. The number doubles every 30 minutes.", 50, 2, "hours", 2],
-  [
-    "A sample has 80 grams. One half of the mass is left after every 5 days.",
-    80,
-    1 / 2,
-    "days",
-    1 / 5,
-  ],
-  ["A page has 12 followers. The number triples every 4 weeks.", 12, 3, "weeks", 1 / 4],
-  ["A dish has 300 bacteria. The number doubles every 20 minutes.", 300, 2, "hours", 3],
-  [
-    "A patient gets 240 milligrams. One half is left after every 6 hours.",
-    240,
-    1 / 2,
-    "hours",
-    1 / 6,
-  ],
-  ["A field has 45 insects. The number triples every 6 months.", 45, 3, "years", 2],
-  ["A tank has 900 liters. One third is left after every 8 minutes.", 900, 1 / 3, "minutes", 1 / 8],
-  ["A town has 4,000 people. The number doubles every 25 years.", 4000, 2, "years", 1 / 25],
-  ["A gas has a mass of 64 grams. One half is left after every 15 minutes.", 64, 1 / 2, "hours", 4],
-  ["A colony has 7 ants. The number quadruples every 3 months.", 7, 4, "years", 4],
-  [
-    "A light has 500 units. One fourth is left after every 10 meters of water.",
-    500,
-    1 / 4,
-    "meters",
-    1 / 10,
-  ],
-  ["A rumor starts with 5 people. The number triples every 12 hours.", 5, 3, "days", 2],
+/** [sentence, initial value, percent, growth or decay, period] */
+const periodModels: [string, number, number, 1 | -1, string][] = [
+  ["A culture starts with 50 cells. The number increases by 100%", 50, 100, 1, "30 minutes"],
+  ["A sample has 80 grams. The mass decreases by 50%", 80, 50, -1, "5 days"],
+  ["A page has 12 followers. The number increases by 200%", 12, 200, 1, "4 weeks"],
+  ["A dish has 300 bacteria. The number increases by 40%", 300, 40, 1, "20 minutes"],
+  ["A patient gets 240 milligrams. The amount decreases by 25%", 240, 25, -1, "6 hours"],
+  ["A field has 450 insects. The number increases by 60%", 450, 60, 1, "6 months"],
+  ["A tank has 900 liters. The volume decreases by 30%", 900, 30, -1, "8 minutes"],
+  ["A town has 4,000 people. The number increases by 10%", 4000, 10, 1, "25 years"],
+  ["A gas has a mass of 64 grams. The mass decreases by 75%", 64, 75, -1, "15 minutes"],
+  ["A colony has 700 ants. The number increases by 300%", 700, 300, 1, "3 months"],
+  ["A light has 500 units. The brightness decreases by 20%", 500, 20, -1, "10 meters of water"],
+  ["A rumor starts with 5 people. The number increases by 400%", 5, 400, 1, "12 hours"],
 ];
-/** [sentence, first term, ratio] The exact third term is easy to calculate. */
-const yearModels: [string, string, number, number][] = [
+/** [sentence, initial value, percent, growth or decay] The model counts the years after year 1. */
+const yearModels: [string, number, number, 1 | -1][] = [
+  ["A museum had 40,000 visitors in year 1. Each year, the number increases by 50%.", 40000, 50, 1],
   [
-    "A museum had 4 million visitors in year 1. Each year, the number increases by one half.",
-    "millions of visitors",
-    4,
-    1.5,
-  ],
-  [
-    "A computer system is worth $5,000 in year 1. Each year, it loses one-fifth of its value.",
-    "dollars",
+    "A computer system is worth $5,000 in year 1. Each year, it loses 20% of its value.",
     5000,
-    0.8,
+    20,
+    -1,
   ],
+  ["A lake covers 180 hectares in year 1. Each year, the area decreases by 10%.", 180, 10, -1],
+  ["A worker earns $40,000 in year 1. The pay increases by 5% each year.", 40000, 5, 1],
+  ["A mine has 320 workers in year 1. The number decreases by 25% each year.", 320, 25, -1],
+  ["A shop sells 900 bikes in year 1. The number increases by 30% each year.", 900, 30, 1],
+  ["A mine produces 2,000 tons in year 1. The amount decreases by 30% each year.", 2000, 30, -1],
+  ["A choir has 50 singers in year 1. The number increases by 20% each year.", 50, 20, 1],
   [
-    "A ball rises to 180 centimeters on bounce 1. Each bounce is two-thirds as high as the one before.",
-    "centimeters",
-    180,
-    2 / 3,
-  ],
-  ["A worker earns $40,000 in year 1. The pay increases by 5% each year.", "dollars", 40000, 1.05],
-  [
-    "A swing moves 320 centimeters on swing 1. Each swing is 25% shorter than the one before.",
-    "centimeters",
-    320,
-    0.75,
-  ],
-  [
-    "A shop sells 90 bikes in month 1. The number increases by one third each month.",
-    "bikes",
-    90,
-    4 / 3,
-  ],
-  [
-    "A mine produces 2,000 tons in year 1. The amount decreases by 30% each year.",
-    "tons",
-    2000,
-    0.7,
-  ],
-  ["A choir has 50 singers in year 1. The number increases by 20% each year.", "singers", 50, 1.2],
-  [
-    "A printer makes 6,400 pages in week 1. The number decreases by one-eighth each week.",
-    "pages",
+    "A printer makes 6,400 books in year 1. The number decreases by 12.5% each year.",
     6400,
-    0.875,
+    12.5,
+    -1,
   ],
+  ["A game has 500 players in year 1. The number increases by 40% each year.", 500, 40, 1],
   [
-    "A game has 500 players in month 1. The number is 140% of the last number each month.",
-    "players",
-    500,
-    1.4,
-  ],
-  [
-    "A pump moves 625 liters in minute 1. Each minute, it moves 60% of the last amount.",
-    "liters",
+    "A well gives 625 liters each day in year 1. The amount decreases by 40% each year.",
     625,
-    0.6,
+    40,
+    -1,
   ],
-  [
-    "A tree grows 160 millimeters in year 1. Each year, it grows one-fourth more than the year before.",
-    "millimeters",
-    160,
-    1.25,
-  ],
+  ["A forest has 1,600 birds in year 1. The number increases by 25% each year.", 1600, 25, 1],
 ];
 /** [thing, initial value, percent, growth or decay] */
 const chooseModels: [string, number, number, 1 | -1][] = [
@@ -662,8 +613,8 @@ const chooseModels: [string, number, number, 1 | -1][] = [
 const second: [string, number][] = [
   ["The amount after each hour is 85% of the amount before.", 0.85],
   ["The number after each day is 108% of the number before.", 1.08],
-  ["The value goes up by one-fourth each year.", 1.25],
-  ["The mass goes down by three-eighths each week.", 0.625],
+  ["The value goes up by 25% each year.", 1.25],
+  ["The mass goes down by 37.5% each week.", 0.625],
   ["Each month, 2.4% of the water evaporates.", 0.976],
   ["The price goes up by 100% every ten years.", 2],
   ["Each hour, 70% of the medicine leaves the body.", 0.3],
@@ -696,27 +647,29 @@ const writeModel = rotate(
     );
   },
   (i) => {
-    const [text, a, b, time, k] = at(periodModels, i);
+    const [text, a, percent, sign, period] = at(periodModels, i);
+    const b = round(1 + (sign * percent) / 100, 6);
     return q(
-      `${text} Write a model y = a(b)^(kx). In the model, x is the ${time === "meters" ? "depth in meters" : `time in ${time}`} and b is the factor for one period. You can enter a fraction such as 3/4.`,
+      `${text} every ${period}. Write a model y = a(b)^x. In the model, x is the number of periods of ${period}. Then find y for x = 2.`,
       [
         ["a", a],
-        ["b", b],
-        ["k", k],
+        ["b, as an exact decimal", b],
+        ["Exact value of y for x = 2", round(a * b * b, 6)],
       ],
-      "Find the number that multiplies the amount in one period. The exponent must count the periods. Find how many periods are in one unit of x.",
+      "The number a is the amount at x = 0. Start with 100% of the amount. Add or subtract the percent. Then write the result as a decimal.",
     );
   },
   (i) => {
-    const [text, unit, first, r] = at(yearModels, i);
+    const [text, a, percent, sign] = at(yearModels, i);
+    const b = round(1 + (sign * percent) / 100, 6);
     return q(
-      `${text} The sequence a(n) = c(r)^(n − 1) gives the number for n = 1, 2, 3 and so on, in ${unit}. You can enter a decimal or a fraction such as 3/4.`,
+      `${text} Write a model y = a(b)^x. In the model, x is the number of years after year 1. Then find the value in year 3.`,
       [
-        ["c", first],
-        ["r", r],
-        ["Exact value of a(3)", round(first * r * r, 9)],
+        ["a", a],
+        ["b, as an exact decimal", b],
+        ["Exact value in year 3", round(a * b * b, 6)],
       ],
-      "The first term has the exponent 0. Find the factor from each term to the next term. Multiply by this factor for each step.",
+      "For year 1, x is 0. For year 3, x is 2. Start with 100% of the amount. Add or subtract the percent to find b.",
     );
   },
   (i) => {
@@ -1144,60 +1097,57 @@ const drawing = (t: Triangle, image?: Triangle): Chart => ({
   }`,
   ...(image && { comparison: closed(image) }),
 });
-/** The instruction and the image of two vertices. */
-const applied = (t: Triangle, motion: Motion, instruction: string, hint: string) =>
-  q(
+const shifts: Point[] = [
+  [0, 0],
+  [1, -2],
+  [-2, 1],
+  [3, 2],
+  [-1, -3],
+];
+/** The instruction and the image of the three vertices. Each block of 12 seeds moves the triangles. */
+const applied = (seed: number, motion: Motion, instruction: string, hint: string) => {
+  const [a, b] = at(shifts, Math.floor(seed / triangles.length));
+  const t = at(triangles, seed).map(([x, y]): Point => [x + a, y + b]) as Triangle;
+  return q(
     `Triangle ABC has vertices ${vertices(t, ["A", "B", "C"])}. ${instruction} Find the image.`,
-    [
-      ...both("A′", motion.apply(t[0])),
-      ...both("B′", motion.apply(t[1])),
-      ["C′: x-coordinate", motion.apply(t[2])[0]],
-    ],
+    ["A′", "B′", "C′"].flatMap((name, k) => both(name, motion.apply(t[k]))),
     hint,
     drawing(t),
   );
-
-const applyMotion = rotate(
-  (i) => {
-    const v = at(vectors, i);
-    return applied(
-      at(triangles, i),
-      slide(v),
-      `Translate the triangle along the vector ⟨${num(v[0])}, ${num(v[1])}⟩.`,
-      "The first number of the vector is the horizontal move. The second number is the vertical move. All the vertices move the same way.",
-    );
-  },
-  (i) =>
-    applied(
-      at(triangles, i + 1),
-      i % 2 ? IN_Y : IN_X,
-      `Reflect the triangle in the ${i % 2 ? "y" : "x"}-axis.`,
-      "The image is on the opposite side of the axis, at the same distance. Decide which coordinate changes its sign.",
-    ),
-  (i) =>
-    applied(
-      at(triangles, i + 2),
-      COUNTER,
-      "Rotate the triangle 90° counterclockwise about the origin.",
-      "Test the turn with the point (1, 0). It moves to (0, 1). A quarter turn exchanges the two coordinates and changes one sign.",
-    ),
-  (i) =>
-    applied(
-      at(triangles, i + 3),
-      i % 2 ? IN_X : HALF,
-      i % 2 ? "Reflect the triangle in the x-axis." : "Rotate the triangle 180° about the origin.",
-      "Draw the first vertex and its image. Compare the signs of the coordinates before and after the motion.",
-    ),
-  (i) =>
-    applied(
-      at(triangles, i + 4),
-      CLOCK,
-      i % 2
-        ? "Rotate the triangle 270° counterclockwise about the origin."
-        : "Rotate the triangle 90° clockwise about the origin.",
-      "Test the turn with the point (0, 1). Turn it on your drawing. Then use the same change for each vertex.",
-    ),
-);
+};
+const reflectTriangle = (i: number) => {
+  const inY = (i + Math.floor(i / 12)) % 2 === 1;
+  return applied(
+    i,
+    inY ? IN_Y : IN_X,
+    `Reflect the triangle in the ${inY ? "y" : "x"}-axis.`,
+    "The image is on the opposite side of the axis, at the same distance. Decide which coordinate changes its sign.",
+  );
+};
+const translateTriangle = (i: number) => {
+  const v = at(vectors, i + Math.floor(i / 12));
+  return applied(
+    i,
+    slide(v),
+    `Translate the triangle along the vector ⟨${num(v[0])}, ${num(v[1])}⟩.`,
+    "The first number of the vector is the horizontal move. The second number is the vertical move. All the vertices move the same way.",
+  );
+};
+const turns: [Motion, string][] = [
+  [COUNTER, "90° counterclockwise"],
+  [HALF, "180°"],
+  [CLOCK, "90° clockwise"],
+  [CLOCK, "270° counterclockwise"],
+];
+const rotateTriangle = (i: number) => {
+  const [motion, text] = at(turns, i + Math.floor(i / 12));
+  return applied(
+    i,
+    motion,
+    `Rotate the triangle ${text} about the origin.`,
+    "Test the turn with the point (1, 0) on your drawing. Then use the same change of the coordinates for each vertex.",
+  );
+};
 
 /** A fourth point that is not on a special line. */
 const extra: Point[] = [
@@ -1320,7 +1270,7 @@ const reflectInLine = rotate(
 // ---------- 495: rotational symmetry ----------
 
 const ORDER = "Order of symmetry (enter 1 if there is no rotational symmetry)";
-const polygonSides = [5, 8, 6, 9, 12, 10, 3, 15, 18, 20, 4, 24];
+const polygonSides = [5, 8, 6, 9, 12, 10, 3, 15, 18, 20, 4, 24, 16, 30, 40];
 const turnSizes: [string, number][] = [
   ["A regular polygon", 20],
   ["A regular polygon", 36],
@@ -1334,6 +1284,9 @@ const turnSizes: [string, number][] = [
   ["A wheel cover", 12],
   ["A regular polygon", 10],
   ["A window", 18],
+  ["A medal", 8],
+  ["A plate", 36],
+  ["A badge", 9],
 ];
 /** [object, part, number of parts] */
 const parts: [string, string, number][] = [
@@ -1349,122 +1302,14 @@ const parts: [string, string, number][] = [
   ["A turbine", "blades", 15],
   ["A clock face", "marks", 24],
   ["A round logo", "arrows", 20],
+  ["A water wheel", "paddles", 30],
+  ["A round window", "panes", 9],
+  ["A round fan", "blades", 16],
 ];
 const REASONS = [
   "Yes, because a turn of less than 360° matches all parts and colors",
   "No, because only a full turn matches all parts and colors",
   "Yes, because all the parts have the same shape",
-];
-/** Quadrilaterals with the origin as center, or with no rotational symmetry. */
-const quads: [Point[], number][] = [
-  [
-    [
-      [4, 1],
-      [-1, 4],
-      [-4, -1],
-      [1, -4],
-    ],
-    4,
-  ],
-  [
-    [
-      [5, 2],
-      [-1, 2],
-      [-5, -2],
-      [1, -2],
-    ],
-    2,
-  ],
-  [
-    [
-      [0, 3],
-      [-2, 0],
-      [0, -6],
-      [2, 0],
-    ],
-    1,
-  ],
-  [
-    [
-      [3, 5],
-      [-3, 5],
-      [-3, -5],
-      [3, -5],
-    ],
-    2,
-  ],
-  [
-    [
-      [3, 3],
-      [-3, 3],
-      [-6, -2],
-      [6, -2],
-    ],
-    1,
-  ],
-  [
-    [
-      [2, 5],
-      [-5, 2],
-      [-2, -5],
-      [5, -2],
-    ],
-    4,
-  ],
-  [
-    [
-      [6, 3],
-      [-2, 5],
-      [-6, -3],
-      [2, -5],
-    ],
-    2,
-  ],
-  [
-    [
-      [6, 1],
-      [-1, 6],
-      [-6, -1],
-      [1, -6],
-    ],
-    4,
-  ],
-  [
-    [
-      [5, 0],
-      [0, 4],
-      [-2, 0],
-      [0, -4],
-    ],
-    1,
-  ],
-  [
-    [
-      [3, 0],
-      [0, 5],
-      [-3, 0],
-      [0, -5],
-    ],
-    2,
-  ],
-  [
-    [
-      [5, 4],
-      [-4, 5],
-      [-5, -4],
-      [4, -5],
-    ],
-    4,
-  ],
-  [
-    [
-      [2, 4],
-      [-2, 4],
-      [-5, -3],
-      [5, -3],
-    ],
-    1,
-  ],
 ];
 const figures: [string, number][] = [
   ["a rectangle with sides of 4 cm and 9 cm", 2],
@@ -1537,18 +1382,6 @@ const rotationalSymmetry = rotate(
         ],
       ],
       "Turn one part onto the next part. Check the shapes and the colors of all the parts. If they do not match, turn more.",
-    );
-  },
-  (i) => {
-    const [t, order] = at(quads, i);
-    return q(
-      `Quadrilateral ABCD has vertices ${vertices(t, ["A", "B", "C", "D"])}. Turn it about the origin. Find the image of A after each turn. Check the other vertices too. Then find the order of symmetry of the quadrilateral.`,
-      [
-        ...both("Image of A after 90° counterclockwise", COUNTER.apply(t[0])),
-        ...both("Image of A after 180°", HALF.apply(t[0])),
-        [ORDER, order],
-      ],
-      "A turn maps the figure onto itself only if each image is a vertex of the figure. Plot the vertices and the images.",
     );
   },
   (i) => {
@@ -1656,7 +1489,7 @@ const pythagorean = rotate(
   (i) => {
     const [a, b, c] = at(triples, i);
     const [known, x] = i % 2 ? [b, a] : [a, b];
-    const s = 1 + (i % 2);
+    const s = 1 + (i % 2) + (i < 12 ? 0 : 3);
     return q(
       `A right triangle has one leg of ${known * s} cm and a hypotenuse of ${c * s} cm. The length of the other leg is x cm. Find x² first. Then find x.`,
       [
@@ -1668,15 +1501,24 @@ const pythagorean = rotate(
   },
   (i) => {
     const [a, b] = at(legs, i);
+    const longer = i < 12 ? a : a + 1;
     const [text, label] = at(walking, i);
+    const [leg, slant] = at(slants, i + 5);
     return q(
-      `${text(a, b)} Find the missing length.`,
-      [[`${label}, to the nearest hundredth`, round(Math.hypot(a, b), 2)]],
-      "Draw the right triangle. The two known lengths meet at the right angle. Decide which side is the hypotenuse.",
+      `Part 1: ${text(longer, b)} Find the ${label[0].toLowerCase()}${label.slice(1)}. Part 2: Another right triangle has one leg of ${leg} m and a hypotenuse of ${slant} m. Find the other leg.`,
+      [
+        [`Part 1: ${label}, to the nearest hundredth`, round(Math.hypot(longer, b), 2)],
+        [
+          "Part 2: other leg in meters, to the nearest hundredth",
+          round(Math.sqrt(slant * slant - leg * leg), 2),
+        ],
+      ],
+      "Draw each right triangle. The hypotenuse is opposite the right angle. In part 1, add the squares of the legs. In part 2, subtract the square of the leg.",
     );
   },
   (i) => {
-    const [a, c] = at(slants, i);
+    const [a, top] = at(slants, i);
+    const c = i < 12 ? top : top + 1;
     const [text, label] = at(leaning, i);
     return q(
       `${text(a, c)} Find the missing length.`,
@@ -1685,7 +1527,7 @@ const pythagorean = rotate(
     );
   },
   (i) => {
-    const [h, a, side, b, other] = at(altitudes, i);
+    const [h, a, side, b, other] = at(altitudes, i).map((x) => (i < 12 ? x : 3 * x));
     return q(
       `In triangle ABC, point D is on side AB and CD is perpendicular to AB. AC = ${side} m, AD = ${a} m and DB = ${b} m. Use the two right triangles to find CD and BC.`,
       [
@@ -1693,21 +1535,6 @@ const pythagorean = rotate(
         ["BC in meters", other],
       ],
       "Start with right triangle ADC. You know two of its sides. CD is also a leg of right triangle BDC.",
-    );
-  },
-  (i) => {
-    const [a, b, c] = at(triples, 5 * i + 3);
-    const s = 3 + (i % 3);
-    const findLeg = i % 2 === 0;
-    const k = s / 2;
-    return q(
-      `The numbers ${a}, ${b} and ${c} are a Pythagorean triple. A right triangle with the same shape has ${findLeg ? `a leg of ${a * k} ft and a hypotenuse of ${c * k} ft` : `legs of ${a * k} ft and ${b * k} ft`}. Find the scale factor from the triple to this triangle. Then find the missing side and the perimeter.`,
-      [
-        ["Scale factor", k],
-        [`Missing ${findLeg ? "leg" : "hypotenuse"} in feet`, (findLeg ? b : c) * k],
-        ["Perimeter in feet", (a + b + c) * k],
-      ],
-      "Match each given side with a number of the triple. The hypotenuse matches the largest number. Check the sides with a² + b² = c².",
     );
   },
 );
@@ -1726,19 +1553,21 @@ const specialTriangles = rotate(
     const radical = i % 3 === 2;
     return radical
       ? q(
-          `Each leg of a ${T45} triangle is ${n}√2 ${u} long. Find the hypotenuse. A square has sides of ${n + 1} ${u}. Its diagonal is k√2 ${u}. Find k.`,
+          `Each leg of a ${T45} triangle is ${n}√2 ${u} long. Find the hypotenuse. Then find the diagonal of a square with sides of ${n + 1} ${u}. Use a calculator for the diagonal.`,
           [
             [`Hypotenuse in ${u}, as a whole number`, 2 * n],
-            ["k", n + 1],
+            [
+              `Diagonal of the square in ${u}, to the nearest tenth`,
+              round((n + 1) * Math.SQRT2, 1),
+            ],
           ],
           "Multiply the leg by √2. Remember that √2 × √2 = 2. A diagonal divides a square into two of these triangles.",
         )
       : q(
-          `One leg of a ${T45} triangle is ${n} ${u} long. Find the other leg. The hypotenuse is k√2 ${u}. Find k. Then find the hypotenuse with a calculator.`,
+          `One leg of a ${T45} triangle is ${n} ${u} long. Find the hypotenuse and the perimeter with a calculator. Round only at the end.`,
           [
-            [`Other leg in ${u}`, n],
-            ["k", n],
             [`Hypotenuse in ${u}, to the nearest tenth`, round(n * Math.SQRT2, 1)],
+            [`Perimeter in ${u}, to the nearest tenth`, round(n * (2 + Math.SQRT2), 1)],
           ],
           "The angles of 45° are equal. Thus the legs are equal. The ratio leg : leg : hypotenuse is 1 : 1 : √2.",
         );
@@ -1772,10 +1601,10 @@ const specialTriangles = rotate(
     const n = at(sizes, i + 5) + (i % 3 === 1 ? 0.5 : 0);
     const u = at(units, i + 3);
     return q(
-      `In a ${T30} triangle, the side opposite the 30° angle is ${n} ${u} long. Find the hypotenuse. The side opposite the 60° angle is k√3 ${u}. Find k. Then find the perimeter.`,
+      `In a ${T30} triangle, the side opposite the 30° angle is ${n} ${u} long. Find the hypotenuse. Then find the side opposite the 60° angle and the perimeter with a calculator. Round only at the end.`,
       [
         [`Hypotenuse in ${u}`, 2 * n],
-        ["k", n],
+        [`Side opposite the 60° angle in ${u}, to the nearest tenth`, round(n * Math.sqrt(3), 1)],
         [`Perimeter in ${u}, to the nearest tenth`, round(n * (3 + Math.sqrt(3)), 1)],
       ],
       "The side opposite the smallest angle is the shorter leg. Use the ratio 1 : √3 : 2.",
@@ -1787,18 +1616,19 @@ const specialTriangles = rotate(
     const altitude = i % 2 === 1;
     return q(
       altitude
-        ? `The altitude of an equilateral triangle is ${n}√3 ${u} long. It divides the triangle into two ${T30} triangles. Find the shorter leg of one small triangle. Then find a side and the perimeter of the equilateral triangle.`
-        : `The longer leg of a ${T30} triangle is ${n}√3 ${u} long. Find the shorter leg and the hypotenuse. A ${T45} triangle has legs that are equal to this shorter leg. Its hypotenuse is k√2 ${u}. Find k.`,
+        ? `The altitude of an equilateral triangle is ${n}√3 ${u} long. It divides the triangle into two ${T30} triangles. Find a side and the perimeter of the equilateral triangle.`
+        : `The longer leg of a ${T30} triangle is ${n}√3 ${u} long. Find the hypotenuse. A ${T45} triangle has legs that are equal to the shorter leg of the first triangle. Find its hypotenuse with a calculator.`,
       altitude
         ? [
-            [`Shorter leg in ${u}`, n],
             [`Side of the equilateral triangle in ${u}`, 2 * n],
             [`Perimeter of the equilateral triangle in ${u}`, 6 * n],
           ]
         : [
-            [`Shorter leg in ${u}`, n],
             [`Hypotenuse of the ${T30} triangle in ${u}`, 2 * n],
-            ["k", n],
+            [
+              `Hypotenuse of the ${T45} triangle in ${u}, to the nearest tenth`,
+              round(n * Math.SQRT2, 1),
+            ],
           ],
       "Longer leg = shorter leg × √3. Divide to find the shorter leg. Then use it to find the other sides.",
     );
@@ -1943,24 +1773,6 @@ const circleNames = [
   ["C", "G", "H", "J"],
 ];
 const lengths = [18, 22, 7, 31, 9.5, 40, 12.6, 25, 64, 15, 5.4, 36];
-/** [x, coefficient and constant of the radius, coefficient of the diameter] */
-const algebra: [number, number, number, number][] = [
-  [7, 2, 3, 5],
-  [4, 3, 1, 4],
-  [5, 1, 6, 3],
-  [3, 5, -2, 7],
-  [6, 2, -1, 3],
-  [2, 4, 5, 9],
-  [8, 1, 4, 5],
-  [9, 3, -7, 5],
-  [10, 1, -3, 1],
-  [5, 4, -9, 6],
-  [11, 2, 1, 3],
-  [6, 3, 4, 8],
-];
-const linear = (m: number, b: number) =>
-  `${m === 1 ? "" : m}x${b === 0 ? "" : b > 0 ? ` + ${b}` : ` − ${-b}`}`;
-
 const circleParts = rotate(
   (i) => {
     const [O, A, B, Y] = at(circleNames, i);
@@ -1991,7 +1803,7 @@ const circleParts = rotate(
     const radii = 1 + (i % 3);
     const chords = 1 + ((i >> 1) % 3);
     const diameters = 1 + (Math.floor(i / 3) % 2);
-    const r = [7, 4.5, 12, 8, 10.5, 6, 13, 3.5, 9, 11, 5, 14][i % 12];
+    const r = [7, 4.5, 12, 8, 10.5, 6, 13, 3.5, 9, 11, 5, 14, 6.5, 15, 2.5][i % 15];
     const names = [
       ...["OE", "OF", "OG"].slice(0, radii),
       ...["EF", "FG", "GH"].slice(0, chords),
@@ -2013,21 +1825,8 @@ const circleParts = rotate(
     );
   },
   (i) => {
-    const [x, m, b, n] = at(algebra, i);
-    const r = m * x + b;
-    return q(
-      `A circle has center M. Point T is on the circle. MT = ${linear(m, b)} feet. A diameter of the circle is ${linear(n, 2 * r - n * x)} feet long. Find x, the radius and the diameter.`,
-      [
-        ["x", x],
-        ["Radius in feet", r],
-        ["Diameter in feet", 2 * r],
-      ],
-      "MT joins the center to the circle. Decide what it is. Then write an equation with the diameter and two times the radius.",
-    );
-  },
-  (i) => {
-    const d = [30, 44, 26, 19, 52, 17, 38, 60, 23, 48, 34, 21][i % 12];
-    const less = [3, 5, 2, 4, 6, 1.5, 7, 8, 2.5, 9, 5, 3][i % 12];
+    const d = [30, 44, 26, 19, 52, 17, 38, 60, 23, 48, 34, 21, 42, 29, 56][i % 15];
+    const less = [3, 5, 2, 4, 6, 1.5, 7, 8, 2.5, 9, 5, 3, 4, 2, 11][i % 15];
     const r = d / 2 - less;
     return q(
       `Two circles have the same center. A diameter of the large circle is ${d} cm long. The radius of the small circle is ${less} cm less than the radius of the large circle. Describe the circles.`,
@@ -2040,7 +1839,7 @@ const circleParts = rotate(
   },
   (i) => {
     const n = 3 + (i % 4);
-    const r = [12, 9.5, 11, 7, 14, 8.5, 10, 6, 13, 15, 4.5, 16][i % 12];
+    const r = [12, 9.5, 11, 7, 14, 8.5, 10, 6, 13, 15, 4.5, 16, 8, 5.5, 17][i % 15];
     return q(
       `${n} identical coins lie in a straight row. Each coin touches the next coin. The centers are on one line. The row is ${big(2 * r * n)} mm long. Find the measures.`,
       [
@@ -2089,40 +1888,62 @@ const circleContexts: [string, string][] = [
 ];
 
 const circleRadii = [6, 3, 5, 9, 4, 7, 10, 8, 2, 11, 12, 1.5];
+/** Two circles with different centers and different radii. */
+const twoCircles = (i: number, start: number) => {
+  const n = 12 * Math.floor(i / 12);
+  const [r, s] = [at(circleRadii, i + start + n / 3), at(circleRadii, 5 * i + start + 1 + n / 4)];
+  return {
+    one: at(centers, i + start),
+    two: at(centers, 5 * i + start + 7 + n / 6),
+    r,
+    s: s === r ? r + 1 : s,
+  };
+};
+/** The equation of the circle, or one of three usual errors. */
+const equationChoice = (label: string, [h, k]: Point, r: number) =>
+  choice(
+    label,
+    circle(h, k, r * r),
+    // A zero coordinate has only one sign. Use a wrong right side in its place.
+    circle(-h || 1, -k || 1, r * r),
+    circle(h, k, r),
+    circle(k === h ? h + 1 : k, h, r * r),
+  );
+/** Each question has one circle with its radius and one circle with its diameter. */
 const circleEquation = rotate(
   (i) => {
-    const [h, k] = at(centers, i);
-    const r = at(circleRadii, i + 5 * Math.floor(i / 12));
-    const giveDiameter = i % 2 === 1;
+    const { one, two, r, s } = twoCircles(i, 0);
     return q(
-      `A circle has center ${point([h, k])} and ${giveDiameter ? `a diameter of ${2 * r}` : `a radius of ${r}`}. ${WRITE}`,
-      circleFields([h, k], r * r),
-      "The center gives h and k. Check that you have the radius and not the diameter. Then square the radius.",
+      `Circle A has center ${point(one)} and a radius of ${r}. Circle B has center ${point(two)} and a diameter of ${2 * s}. Write each equation in the form ${FORM}.`,
+      [...circleFields(one, r * r), ...circleFields(two, s * s)].map(([label, key], j): Field => [
+        `Circle ${j < 3 ? "A" : "B"}: ${label}`,
+        key,
+      ]),
+      "The center gives h and k. For circle B, divide the diameter by 2 to find the radius. Then square each radius.",
     );
   },
   (i) => {
-    const [h, k] = at(centers, 5 * i + 2);
-    const r = at(circleRadii, i + 3 + 4 * Math.floor(i / 12));
-    // A zero coordinate has only one sign. Use a wrong right side in its place.
-    const wrong = [
-      circle(-h || 1, -k || 1, r * r),
-      circle(h, k, r),
-      circle(k === h ? h + 1 : k, h, r * r),
-    ];
+    const { one, two, r, s } = twoCircles(i, 3);
     return q(
-      `A circle has center ${point([h, k])} and a diameter of ${2 * r}. Find the radius. Then choose the equation of the circle.`,
-      [["Radius", r], choice("Equation of the circle", circle(h, k, r * r), ...wrong)],
+      `Circle A has center ${point(one)} and a diameter of ${2 * r}. Circle B has center ${point(two)} and a radius of ${s}. Find the radius of circle A. Then choose the equation of each circle.`,
+      [
+        ["Radius of circle A", r],
+        equationChoice("Equation of circle A", one, r),
+        equationChoice("Equation of circle B", two, s),
+      ],
       "The radius is one half of the diameter. In the equation, subtract each coordinate of the center. Then check the right side.",
     );
   },
   (i) => {
-    const [h, k] = at(centers, 7 * i + 3);
-    const r = at(circleRadii, i + 7 + 2 * Math.floor(i / 12));
+    const { one, two, r, s } = twoCircles(i, 5);
     const [text, unit] = at(circleContexts, i);
     return q(
-      `${text} Each unit is 1 ${unit}. The center of the circle is at ${point([h, k])}. The ${i % 3 ? `radius is ${r}` : `diameter is ${2 * r}`} ${unit}s. Write the equation of the boundary in the form ${FORM}.`,
-      circleFields([h, k], r * r),
-      "The center gives h and k. Square the radius for the right side of the equation.",
+      `${text} Each unit is 1 ${unit}. The center of the circle is at ${point(one)}. The diameter is ${2 * r} ${unit}s. A second circle has center ${point(two)} and a radius of ${s} ${unit}s. Write each equation in the form ${FORM}.`,
+      [...circleFields(one, r * r), ...circleFields(two, s * s)].map(([label, key], j): Field => [
+        `${j < 3 ? "First" : "Second"} circle: ${label}`,
+        key,
+      ]),
+      "The center gives h and k. For the first circle, divide the diameter by 2. Then square the radius for the right side of each equation.",
     );
   },
 );
@@ -2137,16 +1958,6 @@ const circleFromPoints = rotate(
       `A circle has center ${point(c)} and contains the point ${point(p)}. ${WRITE}`,
       circleFields(c, s[0] ** 2 + s[1] ** 2),
       "The radius is the distance from the center to the point. You can find the square of the radius without the square root.",
-    );
-  },
-  (i) => {
-    const c = at(centers, i + 5 * Math.floor(i / 12) + 4);
-    const s = at(steps, i + 5);
-    const [a, b] = [move(c, s, i), move(c, s, i + 2)];
-    return q(
-      `The points R${point(a)} and S${point(b)} are the endpoints of a diameter of a circle. ${WRITE}`,
-      circleFields(c, s[0] ** 2 + s[1] ** 2),
-      "The center is the midpoint of the diameter. The radius is the distance from the center to one endpoint.",
     );
   },
   (i) => {
@@ -2167,6 +1978,19 @@ const circleFromPoints = rotate(
         ["Diameter", 2 * r],
       ],
       "Use the Distance Formula for the radius. In the equation, subtract each coordinate of the center. Then check the right side.",
+    );
+  },
+);
+
+const circleFromDiameter = rotate(
+  (i) => {
+    const c = at(centers, i + 5 * Math.floor(i / 12) + 4);
+    const s = at(steps, i + 5);
+    const [a, b] = [move(c, s, i), move(c, s, i + 2)];
+    return q(
+      `The points R${point(a)} and S${point(b)} are the endpoints of a diameter of a circle. ${WRITE}`,
+      circleFields(c, s[0] ** 2 + s[1] ** 2),
+      "The center is the midpoint of the diameter. The radius is the distance from the center to one endpoint.",
     );
   },
   (i) => {
@@ -2472,8 +2296,11 @@ const contextDomain = rotate(
     const rule = k ? `${k} ${a > 0 ? "+" : "−"} ${Math.abs(a)}${root}` : `${a}${root}`;
     const [low, high] = a > 0 ? [f(start), f(end)] : [f(end), f(start)];
     return q(
-      `${noun}, in ${unit}, is f(t) = ${rule}. The measurement starts at t = ${start} ${start === 1 ? time.slice(0, -1) : time} and stops at t = ${end} ${time}. Describe the domain and the range of f. They show where the graph starts and stops.`,
-      ends4([start, end], [low, high], time, unit),
+      `${noun}, in ${unit}, is f(t) = ${rule}. The measurement starts at t = ${start} ${start === 1 ? time.slice(0, -1) : time} and stops at t = ${end} ${time}. Describe the domain and the range of f. They show where the graph starts and stops. Then choose the inputs that make sense.`,
+      [
+        ...ends4([start, end], [low, high], time, unit),
+        choice(INPUTS, REAL, WHOLE, "All real numbers, also negative numbers"),
+      ],
       "The domain comes from the start and stop times. Find the output at each end. Check if the function increases or decreases.",
     );
   },
@@ -2497,91 +2324,6 @@ const contextDomain = rotate(
 
 // ---------- 634: domain and range from graphs, tables, equations and word problems ----------
 
-const roots: [number, number, number][] = [
-  [2, 0, 1],
-  [-3, 4, -2],
-  [5, 1, 3],
-  [-1, 2, -3],
-  [4, -6, 2],
-  [-7, -1, -1],
-  [6, 3, -4],
-  [-2, -5, 1],
-  [1, -3, -2],
-  [-8, 7, 4],
-  [3, -2, -1],
-  [-4, 5, 2],
-];
-/** Vertices of a graph from left to right. The last end is an open circle in odd rows. */
-const graphs: Point[][] = [
-  [
-    [-4, 1],
-    [-1, 5],
-    [3, -2],
-  ],
-  [
-    [-3, -4],
-    [0, 2],
-    [2, -1],
-    [5, 0],
-  ],
-  [
-    [-6, 3],
-    [-2, -1],
-    [1, 4],
-  ],
-  [
-    [-5, 0],
-    [-3, 6],
-    [1, -3],
-    [4, 2],
-  ],
-  [
-    [-2, 7],
-    [1, 2],
-    [6, 5],
-  ],
-  [
-    [0, -1],
-    [2, 4],
-    [5, -5],
-    [7, 1],
-  ],
-  [
-    [-7, 2],
-    [-4, -6],
-    [0, 0],
-  ],
-  [
-    [-1, 3],
-    [2, -2],
-    [3, 8],
-    [6, 4],
-  ],
-  [
-    [1, 6],
-    [4, -3],
-    [8, 3],
-  ],
-  [
-    [-8, -2],
-    [-5, 5],
-    [-3, -7],
-    [-1, 1],
-  ],
-  [
-    [-6, -3],
-    [0, 7],
-    [2, 2],
-  ],
-  [
-    [-4, 4],
-    [-2, -4],
-    [1, 3],
-    [3, 0],
-  ],
-];
-const interval = (a: number, b: number, left = "[", right = "]") =>
-  `${left}${num(a)}, ${num(b)}${right}`;
 const inputs: number[][] = [
   [-3, -1, 1, 2],
   [-2, 0, 2, 5],
@@ -2701,57 +2443,6 @@ const filled: [string, string, string, number, number, number][] = [
 
 const domainRange = rotate(
   (i) => {
-    const [h, k, a] = at(roots, i);
-    const size = Math.abs(a) === 1 ? "" : Math.abs(a);
-    const rule = `${a < 0 ? "−" : ""}${size}√(x ${plus(-h)})${k ? ` ${plus(k)}` : ""}`;
-    const byInterval = i % 4 < 2;
-    const [x, y] = [num(h), num(k)];
-    const domain = byInterval
-      ? [`[${x}, ∞)`, `(${x}, ∞)`, `(−∞, ${x}]`, `[${num(-h)}, ∞)`]
-      : [`x ≥ ${x}`, `x > ${x}`, `x ≤ ${x}`, `x ≥ ${num(-h)}`];
-    const range = byInterval
-      ? [`[${y}, ∞)`, `(−∞, ${y}]`, `(${y}, ∞)`, "(−∞, ∞)"]
-      : [`y ≥ ${y}`, `y ≤ ${y}`, `y > ${y}`, "All real numbers"];
-    const x1 = h + 4 + 5 * (i % 2);
-    return q(
-      `Find the domain and range of f(x) = ${rule}. The inputs and outputs are real numbers. Then find a second point of the graph.`,
-      [
-        ["Domain", domain[0], [...domain].sort()],
-        ["Range", range[a > 0 ? 0 : 1], [...range].sort()],
-        [`Output at the left end of the graph, x = ${x}`, k],
-        [`Output at x = ${num(x1)}`, k + a * Math.sqrt(x1 - h)],
-      ],
-      "The number under the square root must be 0 or more. Solve this inequality for x. The square root is never negative. Then use the number in front of it.",
-    );
-  },
-  (i) => {
-    const ps = at(graphs, i);
-    const [a, b] = [ps[0][0], ps[ps.length - 1][0]];
-    const ys = ps.map(([, y]) => y);
-    const open = i % 2 === 1;
-    const [low, high] = [Math.min(...ys), Math.max(...ys)];
-    const options = [
-      interval(a, b),
-      interval(a, b, "[", ")"),
-      interval(a, b, "(", "]"),
-      interval(low, high),
-    ];
-    return q(
-      `A graph is made of straight parts. It joins these points in order: ${ps.map(point).join(", ")}. The left end is a closed circle. The right end is ${open ? "an open" : "a closed"} circle. Find the domain and range.`,
-      [
-        ["Domain in interval notation", options[open ? 1 : 0], [...options].sort()],
-        ["Smallest output", low],
-        ["Largest output", high],
-      ],
-      "Move from left to right to find the inputs. Move from the bottom to the top to find the outputs. An open circle is not part of the graph.",
-      {
-        kind: "curve",
-        points: ps,
-        description: `A graph of straight parts that joins ${ps.map(point).join(", ")} in order.`,
-      },
-    );
-  },
-  (i) => {
     const xs = at(inputs, i);
     const kind = i % 3;
     const c = [3, -5, 4, -2, 6, 1, -7, 8, -4, 2, 5, -1][i % 12];
@@ -2774,7 +2465,8 @@ const domainRange = rotate(
     );
   },
   (i) => {
-    const [m, b, left, right] = at(pieces, i);
+    const [m, constant, left, right] = at(pieces, i);
+    const b = i < 12 ? constant : constant + 10;
     const f = (x: number) => m * x + b;
     const rule = `${m === 1 ? "" : m === -1 ? "−" : num(m)}x ${plus(b)}`;
     const openRight = i % 4 < 2;
@@ -2797,17 +2489,18 @@ const domainRange = rotate(
     );
   },
   (i) => {
-    const [text, time, unit, start, rate, end] = at(filled, i);
+    const [text, time, unit, start, rate, full] = at(filled, i);
+    const end = i < 12 ? full : full - 1;
     const last = round(start + rate * end, 6);
     return q(
-      `${text} The input is the time in ${time} during this process. The output is the amount in ${unit}. Find the domain and range of the function.`,
+      `${i < 12 ? text : text.replace(` ${full} ${time}`, ` ${end} ${time}`)} The function f(t) = ${num(start)} ${rate < 0 ? "−" : "+"} ${Math.abs(rate)}t gives the amount in ${unit} after t ${time} of this process. Find the domain and range of the function.`,
       [
         ["Smallest input", 0],
         ["Largest input", end],
         ["Smallest output", Math.min(start, last)],
         ["Largest output", Math.max(start, last)],
       ],
-      "Write a rule with the start amount and the change for each unit of time. Find the output at the start and at the end.",
+      "The process gives the smallest and the largest input. Find the output at the start and at the end.",
     );
   },
 );
@@ -3026,23 +2719,16 @@ const oneToOneOnto = rotate(
     );
   },
   (i) => {
-    const kind = (i + 1) % 4;
-    const c = [1, -3, 4, 0, -5, 2, 6, -1, 3, -4, 5, -2][i % 12];
-    const isSquare = Math.floor(i / 4) % 2 === 0;
-    const rule = `${isSquare ? "x²" : "2|x|"}${c ? ` ${plus(c)}` : ""}`;
-    const f = (x: number) => (isSquare ? x * x : 2 * Math.abs(x)) + c;
-    const xs = kind < 2 ? [-3, -1, 2, 4 + (i % 3)] : [-2, 0, 2, 3 + (i % 3)];
-    const ys = xs.map(f);
-    const codomain = unique(kind % 2 ? [...ys, Math.max(...ys) + 3] : ys);
+    const [ys, codomain] = finite((i + 2) % 4, at(values, i + 5), i);
+    const xs = [-3, -1, 2, 4 + (i % 3)];
     return q(
-      `The function f(x) = ${rule} has only the inputs ${xs.map(num).join(", ")}. The codomain is ${set(codomain)}. Find the outputs. Then classify the function.`,
+      `A function is the set of ordered pairs {${xs.map((x, k) => point([x, ys[k]])).join(", ")}}. The codomain is ${set(codomain)}. Is the function one-to-one? Is it onto this codomain?`,
       [
-        [`f(${num(xs[0])})`, ys[0]],
-        [`f(${num(xs[2])})`, ys[2]],
+        ["Number of different numbers in the range", unique(ys).length],
         ["Number of codomain values that are not outputs", codomain.length - unique(ys).length],
         ["The function is", classOf(ys, codomain), CLASSES],
       ],
-      "Calculate the output of each input in the domain. Look for equal outputs. Then compare the outputs with the codomain.",
+      "The first number of each pair is an input. The second number is an output. Look for equal outputs. Then compare the outputs with the codomain.",
     );
   },
   (i) => {
@@ -3068,30 +2754,18 @@ const oneToOneOnto = rotate(
     );
   },
   (i) => {
-    const kind = i % 4;
-    const c = [2, -4, 5, -1, 3, -6, 1, 7, -3, 4, -2, 6][i % 12];
-    const h = 1 + (i % 3);
-    const d = 2 + (i % 3);
-    const m = 2 + (i % 4);
-    const curved = i % 8 < 4;
-    const bend = curved ? `(x − ${h})²` : `|x − ${h}|`;
-    const f = [
-      (x: number) => m * x + c,
-      (x: number) => Math.sqrt(x) + c,
-      (x: number) => (curved ? (x - h) ** 2 : Math.abs(x - h)) + c,
-    ][Math.min(kind, 2)];
-    const rule = [`${m}x ${plus(c)}`, `√x ${plus(c)}`, `${bend} ${plus(c)}`][Math.min(kind, 2)];
-    const [p, r] = kind === 1 ? [d * d, (d + 1) ** 2] : [h - d, h + d];
-    const domain = kind === 1 ? "all real numbers x ≥ 0" : "all real numbers";
-    const codomain = kind === 2 ? `all real numbers y ≥ ${num(c)}` : "all real numbers";
+    const [ys, codomain] = finite(i % 4, at(values, i + 2), i);
+    // The outputs of g are other numbers of the same codomain.
+    const zs = [0, 1, 2, 3].map((k) => codomain[(k * (i % 2 ? 1 : 2) + i) % codomain.length]);
     return q(
-      `f(x) = ${rule}. The domain is ${domain}. The codomain is ${codomain}. Find the two outputs. Think about the full graph. Then classify the function.`,
+      `The table shows two functions with the domain {1, 2, 3, 4} and the codomain ${set(codomain)}.\nx: 1 | 2 | 3 | 4\nf(x): ${ys.map(num).join(" | ")}\ng(x): ${zs.map(num).join(" | ")}\nClassify each function.`,
       [
-        [`f(${num(p)})`, f(p)],
-        [`f(${num(r)})`, f(r)],
-        ["The function is", CLASSES[kind], CLASSES],
+        ["Number of different numbers in the range of f", unique(ys).length],
+        ["The function f is", classOf(ys, codomain), CLASSES],
+        ["Number of different numbers in the range of g", unique(zs).length],
+        ["The function g is", classOf(zs, codomain), CLASSES],
       ],
-      "Sketch the graph. If a horizontal line meets the graph two times, two inputs have the same output. Compare all the heights of the graph with the codomain.",
+      "One-to-one means that different inputs have different outputs. Onto means that each number of the codomain is an output.",
     );
   },
   (i) => {
@@ -3129,7 +2803,9 @@ export const b08: SkillQuestions[] = [
   skill("write-an-exponential-growth-or-decay-model-from-context", writeModel),
   skill("use-the-distance-formula-to-find-the-distance-between-two-po", distance),
   skill("use-the-midpoint-formula-to-find-the-coordinates-of-the-midp", midpoint),
-  skill("apply-reflections-translations-and-rotations-to-figures-on-t", applyMotion),
+  skill("apply-reflections-translations-and-rotations-to-figures-on-t", reflectTriangle),
+  skill("translate-figures-along-a-vector-on-the-coordinate-plane", translateTriangle),
+  skill("rotate-figures-about-the-origin-on-the-coordinate-plane", rotateTriangle),
   skill("identify-rigid-motions-reflection-translation-rotation-from", identifyMotion),
   skill("determine-the-coordinates-of-the-image-of-a-point-after-a-re", reflectInLine),
   skill("determine-whether-a-figure-has-rotational-symmetry-and-justi", rotationalSymmetry),
@@ -3139,6 +2815,7 @@ export const b08: SkillQuestions[] = [
   skill("identify-and-name-circles-radii-chords-and-diameters-use-the", circleParts),
   skill("write-the-equation-of-a-circle-in-standard-form-given-center", circleEquation),
   skill("write-the-equation-of-a-circle-from-points", circleFromPoints),
+  skill("write-the-equation-of-a-circle-from-the-ends-of-a-diameter", circleFromDiameter),
   skill("describe-domain-and-range-restrictions-in-terms-of-real-worl", contextDomain),
   skill("find-domain-and-range-from-graphs-tables-equations-and-word", domainRange),
   skill("identify-domain-and-range-from-various-representations", representations),

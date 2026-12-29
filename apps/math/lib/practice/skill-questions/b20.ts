@@ -1,5 +1,5 @@
 import { choice, q, round, type Field } from "../im3-questions";
-import type { SkillQuestions } from "./types";
+import { later, type SkillQuestions } from "./types";
 
 type Question = ReturnType<typeof q>;
 
@@ -19,10 +19,6 @@ const fixed = (x: number, places: number) => x.toFixed(places).replace("-", "−
 /** Removes the binary error of a short decimal. */
 const tidy = (x: number) => round(x, 9);
 const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : Math.abs(a));
-const ratio = (top: number, bottom: number) => {
-  const g = gcd(top, bottom);
-  return bottom === g ? num(top / g) : `${num(top / g)}/${bottom / g}`;
-};
 /** The angle top·π/bottom as text. */
 const angle = (top: number, bottom = 1) => {
   if (top === 0) return "0";
@@ -100,11 +96,12 @@ const tableAreas = rotate(
       [-high, -low],
     ][i % 3];
     return q(
-      `Use these parts of a standard normal table. ${TABLE_NOTE} ${tableRow(a)} ${tableRow(b)} Find the area between z = ${zText(a)} and z = ${zText(b)}. Do not round the areas.`,
+      `Use these parts of a standard normal table. ${TABLE_NOTE} ${tableRow(a)} ${tableRow(b)} Find the area between z = ${zText(a)} and z = ${zText(b)}. Then find the area outside this interval. Do not round the areas.`,
       [
         [`Table entry for z = ${zText(a)}`, leftArea(a)],
         [`Table entry for z = ${zText(b)}`, leftArea(b)],
         ["Area between the two z-values", tidy(leftArea(b) - leftArea(a))],
+        ["Area outside the interval", tidy(1 - leftArea(b) + leftArea(a))],
       ],
       "Each table entry starts at the far left of the curve. Shade the region between the two z-values. Remove the part that you do not need.",
     );
@@ -754,15 +751,13 @@ const mean = (values: number[], weights: number[]) =>
 const probabilityDistributions = rotate(
   (i) => {
     const [start, ...counts] = at(frequencies, i);
-    const [group, counted, exact, other] = at(groups, i);
+    const [group, counted] = at(groups, i);
     const total = counts.reduce((t, c) => t + c, 0);
-    const { text, type } = twoVariables(i, counted, exact, other);
     return q(
-      `A study has ${total} past ${group}. It records ${counted} for each one. The value was ${start} for ${counts[0]} of them, ${start + 1} for ${counts[1]} and ${start + 2} for ${counts[2]}. Make the probability distribution of ${counted} from these data. Find the mean of the distribution. Give exact values. Fractions such as 3/25 are correct too. ${text} Classify the two variables.`,
+      `A study has ${total} past ${group}. It records ${counted} for each one. The value was ${start} for ${counts[0]} of them, ${start + 1} for ${counts[1]} and ${start + 2} for ${counts[2]}. Make the probability distribution of ${counted} from these data. Find the mean of the distribution. Give exact values. Fractions such as 3/25 are correct too.`,
       [
         ...counts.map((c, k): Field => [`P(${start + k})`, c / total]),
         ["Mean of the distribution", mean([start, start + 1, start + 2], counts)],
-        pick("Types of variables A and B", TYPES, type),
       ],
       "Divide each frequency by the total. Check that the probabilities have a sum of 1. Then multiply each value by its probability and add.",
     );
@@ -1346,23 +1341,6 @@ const SIDES: Record<Ratio, [number, number]> = {
 };
 const RATIOS: Ratio[] = ["sin", "sec", "tan", "csc", "cos", "cot"];
 const SIDE_NAMES = ["side opposite angle A", "side adjacent to angle A", "hypotenuse"];
-const TRIPLES = [
-  [3, 4, 5],
-  [12, 5, 13],
-  [8, 15, 17],
-  [24, 7, 25],
-  [20, 21, 29],
-  [40, 9, 41],
-  [12, 35, 37],
-  [60, 11, 61],
-  [28, 45, 53],
-  [56, 33, 65],
-  [16, 63, 65],
-  [55, 48, 73],
-  [13, 84, 85],
-  [77, 36, 85],
-  [39, 80, 89],
-];
 const EXACT_NOTE = "Give exact values. You can enter a fraction such as 3/4.";
 /** The square root of n as a√b with the smallest b. */
 const simplest = (n: number): [number, number] => {
@@ -1386,115 +1364,74 @@ const ratioField = (sides: [number, number][], f: Ratio): Field => {
   if (b === d) return [`${f} A`, a / c];
   return [`${f} A = k√b. Value of k`, d > 1 ? a / (c * d) : a / c];
 };
-/** [position of the missing side, first known side, second known side] */
-const radicalSides: [number, number, number][] = [
-  [0, 9, 13],
-  [2, 4, 8],
-  [1, 5, 11],
-  [2, 3, 6],
-  [0, 5, 9],
-  [1, 2, 12],
-  [2, 1, 5],
-  [0, 7, 11],
-  [1, 4, 10],
-  [2, 2, 3],
-  [0, 4, 7],
-  [1, 3, 9],
-  [2, 6, 10],
-  [0, 8, 12],
-  [1, 6, 14],
-];
-const given: [Ratio, number, number][] = [
-  ["cos", 7, 13],
-  ["sin", 5, 7],
-  ["tan", 4, 7],
-  ["sec", 9, 4],
-  ["csc", 8, 3],
-  ["cot", 5, 2],
-  ["sin", 3, 8],
-  ["cos", 2, 9],
-  ["tan", 5, 3],
-  ["csc", 7, 5],
-  ["sec", 6, 5],
-  ["cot", 3, 7],
-  ["cos", 3, 10],
-  ["sin", 7, 9],
-  ["tan", 8, 5],
-];
+/** [p, r] for each right triangle with two whole sides p and r and one side a√b. All a are greater than 1. */
+const radicalTriangles = later(() =>
+  ([2, 1, 0] as const).map((missing) => {
+    const found: [number, number][] = [];
+    for (let r = 2; r <= 18; r++)
+      for (let p = 2; p <= 18; p++) {
+        if (p === r || (missing !== 2 && p > r)) continue;
+        const [a, b] = simplest(missing === 2 ? p * p + r * r : r * r - p * p);
+        if (a > 1 && b > 1 && b < 60) found.push([p, r]);
+      }
+    return found;
+  }),
+);
+/** A triangle in which the side at position `missing` is a√b. */
+const radicalTriangle = (missing: number, k: number): [number, number] => {
+  const all = radicalTriangles()[2 - missing];
+  return all[(k * 11 + 5) % all.length];
+};
 const ROOT_NOTE =
   "Write the missing side as a√b in simplest form. Write an irrational value as k√b with the same b and no radical in a denominator.";
 const others = (skip: (f: Ratio) => boolean, i: number, count: number) => {
   const left = RATIOS.filter((f) => !skip(f));
   return Array.from({ length: count }, (_, k) => left[(i + k) % left.length]);
 };
-const acuteRatios = rotate(
-  (i) => {
-    const scale = 2 + (i % 2);
-    const sides = at(TRIPLES, i).map((s) => s * scale);
-    const missing = (i + Math.floor(i / 3)) % 3;
-    const known = [0, 1, 2].filter((s) => s !== missing);
-    const direct = (f: Ratio) => !SIDES[f].includes(missing);
-    return q(
-      `In a right triangle, angle A is acute. The ${SIDE_NAMES[known[0]]} is ${sides[known[0]]} units. The ${SIDE_NAMES[known[1]]} is ${sides[known[1]]} units. Find the missing side and the trigonometric values. ${EXACT_NOTE}`,
-      [
-        [`Length of the ${SIDE_NAMES[missing]} (units)`, sides[missing]],
-        ...others(direct, i, 4).map((f): Field => {
-          const [t, b] = SIDES[f];
-          return [`${f} A`, sides[t] / sides[b]];
-        }),
-      ],
-      "Sketch the triangle. Put angle A and the two known sides on it. Use the Pythagorean Theorem to find the missing side.",
-    );
-  },
-  (i) => {
-    const sides = at(TRIPLES, i + 4);
-    const f = at(RATIOS, i);
-    const [t, b] = SIDES[f];
-    const missing = 3 - t - b;
-    const known = i % 2 ? t : b;
-    return q(
-      `In a right triangle, angle A is acute and ${f} A = ${sides[t]}/${sides[b]}. The ${SIDE_NAMES[known]} is ${sides[known]} units. Find the ${SIDE_NAMES[missing]} and the other trigonometric values. ${EXACT_NOTE}`,
-      [
-        [`Length of the ${SIDE_NAMES[missing]} (units)`, sides[missing]],
-        ...others((g) => g === f, i + 1, 4).map((g): Field => {
-          const [m, n] = SIDES[g];
-          return [`${g} A`, sides[m] / sides[n]];
-        }),
-      ],
-      "Decide which two sides the given ratio compares. Sketch the triangle with these sides. Then find the third side.",
-    );
-  },
-  (i) => {
-    const [missing, p, r] = at(radicalSides, i);
-    const sides = triangle(missing, p, r);
-    const known = [0, 1, 2].filter((s) => s !== missing);
-    return q(
-      `In a right triangle, angle A is acute. The ${SIDE_NAMES[known[0]]} is ${p} units. The ${SIDE_NAMES[known[1]]} is ${r} units. Find the ${SIDE_NAMES[missing]} and the trigonometric values. ${ROOT_NOTE} ${EXACT_NOTE}`,
-      [
-        ["Missing side a√b. Value of a", sides[missing][0]],
-        ["Missing side a√b. Value of b", sides[missing][1]],
-        ...others(() => false, i, 3).map((f) => ratioField(sides, f)),
-      ],
-      "Use the Pythagorean Theorem to find the square of the missing side. Take out the largest square factor. Then write each ratio and remove radicals from the denominators.",
-    );
-  },
-  (i) => {
-    const [f, top, bottom] = at(given, i);
-    const [t, b] = SIDES[f];
-    const missing = 3 - t - b;
-    const [p, r] = t < b ? [top, bottom] : [bottom, top];
-    const sides = triangle(missing, p, r);
-    return q(
-      `Angle A is an acute angle of a right triangle and ${f} A = ${top}/${bottom}. Use a triangle with sides ${top} and ${bottom} for this ratio. Find the third side and the other trigonometric values. ${ROOT_NOTE} ${EXACT_NOTE}`,
-      [
-        ["Third side a√b. Value of a", sides[missing][0]],
-        ["Third side a√b. Value of b", sides[missing][1]],
-        ...others((g) => g === f, i + 2, 3).map((g) => ratioField(sides, g)),
-      ],
-      "Decide which two sides the given ratio compares. Put the two numbers on a sketch. Then use the Pythagorean Theorem.",
-    );
-  },
-);
+/** Three ratios. The first one has the radical side in its denominator. */
+const withRoot = (missing: number, skip: Ratio | undefined, i: number): Ratio[] => {
+  const below = RATIOS.filter((f) => SIDES[f][1] === missing);
+  const needed = below[i % 2];
+  return [needed, ...others((f) => f === needed || f === skip, i, 2)];
+};
+const sidesTask = (turn: number) => (i: number) => {
+  const missing = (i + turn) % 3;
+  const [p, r] = radicalTriangle(missing, 2 * i + turn);
+  const sides = triangle(missing, p, r);
+  const known = [0, 1, 2].filter((s) => s !== missing);
+  return q(
+    `In a right triangle, angle A is acute. The ${SIDE_NAMES[known[0]]} is ${p} units. The ${SIDE_NAMES[known[1]]} is ${r} units. Find the ${SIDE_NAMES[missing]} and the trigonometric values. ${ROOT_NOTE} ${EXACT_NOTE}`,
+    [
+      ["Missing side a√b. Value of a", sides[missing][0]],
+      ["Missing side a√b. Value of b", sides[missing][1]],
+      ...withRoot(missing, undefined, i + turn).map((f) => ratioField(sides, f)),
+    ],
+    "Use the Pythagorean Theorem to find the square of the missing side. Take out the largest square factor. Then write each ratio and remove radicals from the denominators.",
+  );
+};
+const ratioTask = (turn: number) => (i: number) => {
+  const f = at(RATIOS, 2 * i + turn);
+  const [t, b] = SIDES[f];
+  const missing = 3 - t - b;
+  // The numbers of the given ratio have no common factor.
+  const n = settle(3 * i + turn, (k) => {
+    const [x, y] = radicalTriangle(missing, k);
+    return gcd(x, y) === 1;
+  });
+  const [p, r] = radicalTriangle(missing, n);
+  const sides = triangle(missing, p, r);
+  const [top, bottom] = [sides[t][0], sides[b][0]];
+  return q(
+    `Angle A is an acute angle of a right triangle and ${f} A = ${top}/${bottom}. Use a triangle with sides ${top} and ${bottom} for this ratio. Find the third side and the other trigonometric values. ${ROOT_NOTE} ${EXACT_NOTE}`,
+    [
+      ["Third side a√b. Value of a", sides[missing][0]],
+      ["Third side a√b. Value of b", sides[missing][1]],
+      ...withRoot(missing, f, i + turn).map((g) => ratioField(sides, g)),
+    ],
+    "Decide which two sides the given ratio compares. Put the two numbers on a sketch. Then use the Pythagorean Theorem.",
+  );
+};
+const acuteRatios = rotate(sidesTask(0), ratioTask(0), sidesTask(1), ratioTask(1));
 
 // ---------- the unit circle ----------
 
@@ -1528,8 +1465,8 @@ const circleValue = (f: Ratio, x: number, y: number) => {
   const [top, bottom] = SIDES[f].map((s) => [y, x, 1][s]);
   return Math.abs(bottom) < 1e-9 ? Infinity : top / bottom;
 };
-/** Special angles in twelfths of π. */
-const SPECIAL = [10, 16, 3, 22, 6, 8, 15, 2, 18, 20, 9, 4, 14, 21, 12];
+/** Special angles in the four quadrants, in twelfths of π. */
+const SPECIAL = [10, 16, 3, 22, 8, 15, 2, 20, 9, 4, 14, 21];
 const DERIVED: Ratio[] = ["tan", "csc", "sec", "cot"];
 const specialAngle = (t: number, text: string, i: number) => {
   const [x, y] = [Math.cos((t * Math.PI) / 12), Math.sin((t * Math.PI) / 12)];
@@ -1547,68 +1484,44 @@ const specialAngle = (t: number, text: string, i: number) => {
     "Find the quadrant or axis of the terminal side. Find the reference angle and the signs of x and y. A ratio with a zero denominator has no value.",
   );
 };
+const specialAngles = (i: number) => {
+  const turn = Math.floor(i / SPECIAL.length);
+  const t = at(SPECIAL, i) + 24 * [0, 0, 1, -1, 1][turn % 5];
+  return specialAngle(t, turn % 2 ? `${num(t * 15)}°` : angle(t, 12), i + turn);
+};
 /** [p, q, r] for a unit circle point with coordinates p/r and √q/r. */
-const radicalPoints: [number, number, number][] = [
-  [2, 5, 3],
-  [3, 7, 4],
-  [1, 15, 4],
-  [2, 21, 5],
-  [1, 35, 6],
-  [5, 11, 6],
-  [4, 33, 7],
-  [3, 55, 8],
-  [5, 39, 8],
-  [7, 15, 8],
-  [6, 13, 7],
-  [8, 17, 9],
-  [4, 65, 9],
-  [3, 91, 10],
-  [7, 51, 10],
-];
-const unitCircle = rotate(
-  (i) => {
-    const [y0, x0, h] = at(TRIPLES, i);
-    const [sx, sy] = at(SIGNS, i);
-    const [x, y] = [(sx * x0) / h, (sy * y0) / h];
-    return q(
-      `The terminal side of θ in standard position meets the unit circle at P(${ratio(sx * x0, h)}, ${ratio(sy * y0, h)}). Find the trigonometric values. ${EXACT_NOTE}`,
-      others((f) => f === (i % 2 ? "sin" : "cos"), i, 5).map((f): Field => [
-        `${f} θ`,
-        circleValue(f, x, y),
-      ]),
-      "On the unit circle, one coordinate is the cosine and the other coordinate is the sine. Write each other function with these two values.",
-    );
-  },
-  (i) => specialAngle(at(SPECIAL, i), angle(at(SPECIAL, i), 12), i),
-  (i) => {
-    const [p, root, h] = at(radicalPoints, i);
-    const [sx, sy] = at(SIGNS, i + 1);
-    const rootFirst = i % 2 === 0;
-    const rational = (positive: number) => `${positive < 0 ? "−" : ""}${p}/${h}`;
-    const radical = (positive: number) => `${positive < 0 ? "−" : ""}√${root}/${h}`;
-    const [xText, yText] = rootFirst ? [radical(sx), rational(sy)] : [rational(sx), radical(sy)];
-    const [x, y] = rootFirst
-      ? [(sx * Math.sqrt(root)) / h, (sy * p) / h]
-      : [(sx * p) / h, (sy * Math.sqrt(root)) / h];
-    return q(
-      `The terminal side of θ in standard position meets the unit circle at P(${xText}, ${yText}). Find the trigonometric values. Write an irrational value as k√${root}. ${EXACT_NOTE}`,
-      DERIVED.map((f): Field => {
-        const value = circleValue(f, x, y);
-        const plain = f === (rootFirst ? "csc" : "sec");
-        // Each other value has exactly one √ in it, so k is the value divided by √.
-        return plain
-          ? [`${f} θ`, value]
-          : [`${f} θ = k√${root}. Value of k`, value / Math.sqrt(root)];
-      }),
-      "Name the coordinate that is sin θ and the coordinate that is cos θ. Write each function as a quotient. Then remove the radical from the denominator.",
-    );
-  },
-  (i) => {
-    const t = at(SPECIAL, i + 5);
-    // The function that the radian question does not ask is always in this question.
-    return specialAngle(t, `${t * 15}°`, i + 5 + 2);
-  },
-);
+const radicalPoints = later(() => {
+  const found: [number, number, number][] = [];
+  for (let r = 3; r <= 15; r++)
+    for (let p = 1; p < r; p++) {
+      const [a, b] = simplest(r * r - p * p);
+      if (gcd(p, r) === 1 && a === 1 && b > 1) found.push([p, b, r]);
+    }
+  return found;
+});
+const unitCircle = (i: number) => {
+  const [p, root, h] = at(radicalPoints(), i * 11);
+  const [sx, sy] = at(SIGNS, i + Math.floor(i / 4));
+  const rootFirst = Math.floor(i / 4) % 2 === 0;
+  const rational = (positive: number) => `${positive < 0 ? "−" : ""}${p}/${h}`;
+  const radical = (positive: number) => `${positive < 0 ? "−" : ""}√${root}/${h}`;
+  const [xText, yText] = rootFirst ? [radical(sx), rational(sy)] : [rational(sx), radical(sy)];
+  const [x, y] = rootFirst
+    ? [(sx * Math.sqrt(root)) / h, (sy * p) / h]
+    : [(sx * p) / h, (sy * Math.sqrt(root)) / h];
+  return q(
+    `The terminal side of θ in standard position meets the unit circle at P(${xText}, ${yText}). Find the trigonometric values. Write an irrational value as k√${root}. ${EXACT_NOTE}`,
+    DERIVED.map((f): Field => {
+      const value = circleValue(f, x, y);
+      const plain = f === (rootFirst ? "csc" : "sec");
+      // Each other value has exactly one √ in it, so k is the value divided by √.
+      return plain
+        ? [`${f} θ`, value]
+        : [`${f} θ = k√${root}. Value of k`, value / Math.sqrt(root)];
+    }),
+    "Name the coordinate that is sin θ and the coordinate that is cos θ. Write each function as a quotient. Then remove the radical from the denominator.",
+  );
+};
 
 // ---------- distance models ----------
 
@@ -1770,11 +1683,6 @@ const distanceModel = (seed: number) => {
 
 const PATHS = ["Right and up", "Right and down", "Left and up", "Left and down"];
 const heading = (dx: number, dy: number) => PATHS[(dx > 0 ? 0 : 2) + (dy > 0 ? 0 : 1)];
-const CURVES = [
-  "Counterclockwise on a closed curve",
-  "Clockwise on a closed curve",
-  "Back and forth on one segment",
-];
 const quarterSin = (h: number) => [0, 1, 0, -1][((h % 4) + 4) % 4];
 const quarterCos = (h: number) => quarterSin(h + 1);
 /** Rules of degree 1 to 3 as coefficients [t³, t², t, 1]. */
@@ -1796,20 +1704,20 @@ const tablesOfPoints: [Rule, Rule, number, number, number][] = [
   [[0, 2, 0, -1], [0, 0, 5, 2], -4, -2, 1],
   [[0, 0, 1, 6], [-1, 0, 0, 4], -2, 1, 2],
 ];
-/** [half width, half height, first multiple of π/2, form] */
-const ovals: [number, number, number, number][] = [
-  [3, 5, 1, 0],
-  [6, 2, 2, 1],
-  [4, 4, 0, 2],
-  [2, 7, 3, 1],
-  [8, 3, 1, 2],
-  [5, 5, 2, 0],
-  [7, 4, 0, 1],
-  [9, 6, 3, 2],
-  [1, 8, 0, 0],
-  [4, 9, 1, 1],
-  [2, 6, 2, 2],
-  [10, 3, 3, 0],
+/** [rule for x, rule for y, m] with the table t = −m, 0, m */
+const symmetricTables: [Rule, Rule, number][] = [
+  [[0, 1, 0, -6], [1, 0, -1, 0], 2],
+  [[0, -1, 0, 4], [1, 0, 0, -3], 1],
+  [[0, 2, 1, 0], [0, 1, -3, 2], 3],
+  [[1, 0, 2, -1], [0, -1, 0, 8], 2],
+  [[0, 1, 5, 3], [-1, 0, 4, 1], 3],
+  [[-1, 0, 0, 5], [0, 1, 2, -7], 2],
+  [[0, 3, 0, -2], [0, 1, 6, 0], 4],
+  [[0, -2, 3, 1], [1, 0, 1, -4], 1],
+  [[1, 1, 0, 0], [0, 2, 0, -9], 2],
+  [[0, 1, -7, 5], [0, -1, -2, 3], 3],
+  [[1, 0, -5, 2], [0, 4, 0, -1], 1],
+  [[0, -3, 0, 10], [-1, 0, 7, 6], 2],
 ];
 /** [a, b, c, d, first t, last t] for x = at + b and y = ct² + d */
 const parabolas: number[][] = [
@@ -1885,27 +1793,20 @@ const parametricCurves = rotate(
     );
   },
   (i) => {
-    const [a, b, h, form] = at(ovals, i);
-    const [xText, yText] = [
-      [sum([a, " cos t"]), sum([b, " sin t"])],
-      [sum([a, " sin t"]), sum([b, " cos t"])],
-      [sum([a, " cos t"]), sum([-b, " cos t"])],
-    ][form].map((text) => text.trim());
-    const point = (k: number) => [
-      a * (form === 1 ? quarterSin(k) : quarterCos(k)),
-      [b * quarterSin(k), b * quarterCos(k), -b * quarterCos(k)][form],
-    ];
-    const [p, r] = [point(h), point(h + 1)].map((v) => v.map((n) => n + 0));
+    const [fx, fy, m] = at(symmetricTables, i);
+    const [p, o, r] = [-m, 0, m].map((t) => [value(fx, t), value(fy, t)]);
+    const early = i % 2 === 0;
+    const [from, to] = early ? [p, o] : [o, r];
     return q(
-      `A point moves with x = ${xText} and y = ${yText} for 0 ≤ t ≤ 2π. Make a table for t = 0, π/2, π, 3π/2 and 2π. Plot the points in the order of t. Enter two points of the table. Then describe the motion.`,
+      `A point moves with x = ${ruleText(fx)} and y = ${ruleText(fy)}. Make a table for t = ${num(-m)}, 0 and ${m}. Plot the points in the order of t. Then find the direction from the point at t = ${early ? num(-m) : 0} to the point at t = ${early ? 0 : m}.`,
       [
-        [`x at t = ${angle(h, 2)}`, p[0]],
-        [`y at t = ${angle(h, 2)}`, p[1]],
-        [`x at t = ${angle(h + 1, 2)}`, r[0]],
-        [`y at t = ${angle(h + 1, 2)}`, r[1]],
-        pick("Motion of the point as t increases", CURVES, CURVES[form]),
+        [`x at t = ${num(-m)}`, p[0]],
+        [`y at t = ${num(-m)}`, p[1]],
+        [`x at t = ${m}`, r[0]],
+        [`y at t = ${m}`, r[1]],
+        pick("Direction", PATHS, heading(to[0] - from[0], to[1] - from[1])),
       ],
-      "Use the unit circle to find sine and cosine at each quarter turn. Draw the points in order. Then follow them with your finger.",
+      "Substitute each value of t in the two rules. An odd power of a negative number is negative. Compare the two points for the direction.",
     );
   },
   (i) => {
@@ -1969,41 +1870,41 @@ const parametricCurves = rotate(
 
 // ---------- planar motion ----------
 
-/** [horizontal speed, landing time] */
-const launches: [number, number][] = [
-  [6, 3],
-  [12, 1.25],
-  [8, 1.5],
-  [15, 2],
-  [20, 2.5],
-  [9, 4],
-  [14, 3.5],
-  [25, 1],
-  [11, 5],
-  [16, 1.75],
-  [7, 4.5],
-  [30, 2.25],
-  [18, 5.5],
-  [13, 6],
-  [10, 2.75],
+/** [horizontal speed, first x, landing time, s, time of one more point] for y = −16(t − T)(t + s) */
+const launches: number[][] = [
+  [6, 4, 5, 4, 2],
+  [12, -9, 7, 2, 3],
+  [8, 5, 7, 4, 1],
+  [15, -20, 7, 5, 4],
+  [20, 10, 6, 5, 3],
+  [9, -6, 7, 6, 2],
+  [14, 8, 8, 1, 5],
+  [25, -30, 8, 2, 2],
+  [11, 7, 8, 3, 6],
+  [16, -12, 8, 4, 1],
+  [7, 15, 8, 5, 4],
+  [30, -25, 8, 6, 3],
+  [18, 6, 8, 7, 5],
+  [13, -8, 9, 1, 6],
+  [10, 35, 9, 3, 2],
 ];
 /** [horizontal speed, landing time, s, time at the y-axis] for y = −16(t − T)(t + s) */
 const throws: [number, number, number, number][] = [
   [10, 3, 1, 1],
-  [6, 2, 0.5, 0.5],
+  [6, 2, 1, 1],
   [12, 4, 1, 2],
-  [8, 2.5, 0.5, 1.5],
-  [20, 3, 2, 0.5],
+  [8, 5, 3, 1],
+  [20, 3, 2, 1],
   [5, 5, 1, 3],
-  [14, 3.5, 0.5, 1],
+  [14, 4, 3, 2],
   [9, 4, 2, 1],
-  [16, 1.5, 0.5, 0.5],
-  [7, 5, 3, 2],
-  [22, 2, 1, 1.5],
-  [4, 4.5, 0.5, 2.5],
-  [18, 3, 0.5, 2],
-  [11, 6, 1, 2],
-  [24, 2.5, 1.5, 0.5],
+  [16, 6, 4, 3],
+  [7, 5, 2, 2],
+  [22, 6, 1, 4],
+  [4, 7, 3, 5],
+  [18, 6, 3, 2],
+  [11, 6, 2, 5],
+  [24, 7, 1, 3],
 ];
 /** [r, s, last t, a, b] for x = (t − r)(t − s) and y = at + b */
 const bends: number[][] = [
@@ -2026,16 +1927,18 @@ const bends: number[][] = [
 const UNITS_NOTE = "The unit of time is the second and the unit of distance is the foot.";
 const planarMotion = rotate(
   (i) => {
-    const [v, land] = at(launches, i);
+    const [v, c, land, s, t] = at(launches, i);
+    const height = (u: number) => -16 * (u - land) * (u + s);
     return q(
-      `A model rocket has x(t) = ${v}t and y(t) = −16t² + ${16 * land}t. ${UNITS_NOTE} The motion starts at t = 0 and stops when the rocket lands at y = 0. Find the key features of the flight.`,
+      `A model rocket starts from a high cliff. It has x(t) = ${sum([v, "t"], [c, ""])} and y(t) = ${sum([-16, "t²"], [16 * (land - s), "t"], [16 * land * s, ""])}. ${UNITS_NOTE} The motion starts at t = 0 and stops when the rocket lands at y = 0. Find the key features of the flight.`,
       [
         ["Landing time (seconds)", land],
-        ["Horizontal distance at landing (feet)", v * land],
-        ["Time of the maximum height (seconds)", land / 2],
-        ["Maximum height (feet)", 4 * land * land],
+        ["x-coordinate of the landing point (feet)", v * land + c],
+        ["Time of the maximum height (seconds)", (land - s) / 2],
+        ["Maximum height (feet)", height((land - s) / 2)],
+        [`Height when x = ${num(v * t + c)} (feet)`, height(t)],
       ],
-      "At landing, the vertical position is 0. The graph of y(t) is a parabola, so the vertex gives the maximum height.",
+      "At landing, the vertical position is 0. Divide both sides of that equation by −16. The vertex of y(t) gives the maximum height.",
     );
   },
   (i) => {
@@ -2050,7 +1953,7 @@ const planarMotion = rotate(
         ["Maximum height (feet)", height((land - s) / 2)],
         ["Height when the path crosses the y-axis (feet)", height(cross)],
       ],
-      "For the landing, solve y(t) = 0 and keep the time that is possible. On the y-axis, the horizontal position is 0.",
+      "For the landing, divide both sides of y(t) = 0 by −16. Solve the equation and keep the time that is possible. On the y-axis, the horizontal position is 0.",
     );
   },
   (i) => {
@@ -2105,23 +2008,23 @@ const particles: [Rule, Rule, number, number][] = [
   [[0, 0, 6, 2], [1, 0, -4, 3], -2, 1],
   [[1, -2, 0, 0], [0, -1, 1, 8], 2, 3],
 ];
-/** [center x, center y, half width, half height, first quarter, number of quarters] */
-const orbits: number[][] = [
-  [0, 0, 1, 1, 0, 1],
-  [0, 0, 3, 3, 1, 1],
-  [2, 0, 4, 6, 2, 1],
-  [0, 5, 2, 7, 3, 1],
-  [0, 0, 5, 2, 0, 3],
-  [1, 3, 6, 4, 1, 3],
-  [0, 0, 8, 3, 2, 3],
-  [4, 0, 3, 9, 3, 3],
-  [0, 0, 7, 5, 4, 1],
-  [0, 2, 9, 6, 1, 1],
-  [3, 1, 2, 8, 2, 1],
-  [0, 0, 4, 10, 3, 1],
-  [5, 0, 6, 3, 4, 3],
-  [0, 4, 5, 8, 1, 3],
-  [2, 6, 3, 2, 2, 3],
+/** [rule for x, rule for y, first t, middle t, last t] */
+const twoIntervals: [Rule, Rule, number, number, number][] = [
+  [[0, 1, -4, 1], [0, 0, 3, -2], 0, 1, 4],
+  [[0, 0, 2, 5], [0, -1, 6, 0], 1, 2, 6],
+  [[0, -1, 2, 3], [0, 1, 0, -4], 0, 3, 5],
+  [[1, 0, -3, 0], [0, 0, -2, 7], -1, 1, 3],
+  [[0, 1, 1, 0], [0, 1, -7, 2], 1, 3, 6],
+  [[0, 0, -5, 8], [0, -1, 0, 9], -3, -1, 2],
+  [[0, 2, -8, 0], [0, 1, 2, -1], 0, 1, 4],
+  [[0, -1, 0, 6], [1, 0, -7, 1], -2, 1, 3],
+  [[0, 0, 4, -1], [1, -4, 0, 0], 0, 2, 5],
+  [[0, 1, -10, 4], [0, -1, 3, 0], 2, 3, 8],
+  [[0, -2, 9, 0], [0, 0, 6, -5], 1, 2, 4],
+  [[1, 0, -6, 2], [0, 1, 3, -8], -1, 1, 4],
+  [[0, -1, 8, 1], [0, 2, -5, 3], 0, 2, 7],
+  [[0, 3, -7, 0], [0, 0, -4, 10], 0, 2, 3],
+  [[0, 1, 5, -3], [-1, 0, 9, 0], -2, 0, 4],
 ];
 const SECANTS = [
   "It goes up from left to right",
@@ -2130,23 +2033,23 @@ const SECANTS = [
   "It is vertical",
   "There is no secant line, because the two points are equal",
 ];
-/** [times, x-coordinates, y-coordinates, first index, last index] */
-const positions: [number[], number[], number[], number, number][] = [
-  [[0, 2, 5, 9], [3, 7, 7, -5], [4, 4, -2, 1], 1, 2],
-  [[1, 3, 4, 8], [-2, 6, 0, 2], [5, 1, 1, 9], 1, 2],
-  [[0, 1, 3, 7], [4, 0, 8, 4], [-3, 6, 2, -3], 0, 3],
-  [[2, 4, 7, 9], [1, 5, 11, 3], [-6, 0, 12, 8], 1, 2],
-  [[0, 3, 5, 6], [9, 2, 8, 1], [7, 10, 1, 4], 1, 2],
-  [[1, 2, 6, 10], [5, -3, 9, -3], [0, 4, 6, -8], 1, 3],
-  [[0, 4, 5, 8], [-7, 1, 6, 9], [2, 5, -4, 2], 0, 3],
-  [[3, 5, 6, 9], [2, 8, 4, 2], [6, 1, 3, 6], 0, 3],
-  [[0, 2, 3, 6], [10, 4, 1, -5], [3, 9, 0, -9], 0, 2],
-  [[1, 4, 6, 7], [0, 6, -4, 3], [8, -1, 5, 7], 1, 2],
-  [[0, 5, 7, 9], [-1, 4, 8, 4], [2, 11, 3, -7], 1, 3],
-  [[2, 3, 7, 8], [6, 1, -7, 5], [-2, 4, 4, 0], 1, 2],
-  [[0, 1, 5, 6], [7, 3, 0, 3], [9, -5, 2, -5], 1, 3],
-  [[1, 5, 6, 9], [-4, 2, 7, 10], [1, 8, 3, 13], 0, 3],
-  [[0, 3, 4, 8], [2, 9, 5, -3], [-8, 7, 0, -5], 1, 3],
+/** [rule for x, rule for y, first t, last t] */
+const secantCases: [Rule, Rule, number, number][] = [
+  [[0, 1, -6, 2], [0, 0, 3, -4], 1, 5],
+  [[0, 0, 2, -3], [0, 1, -4, 1], 1, 3],
+  [[0, 1, 0, -5], [1, 0, -4, 2], -2, 2],
+  [[0, -1, 4, 0], [0, 2, 0, -7], 0, 4],
+  [[0, 0, -3, 8], [0, 1, 1, -6], -1, 2],
+  [[0, 1, 2, 1], [0, 0, 5, 0], 1, 3],
+  [[1, 0, -9, 0], [0, 1, 0, 3], 0, 3],
+  [[0, 1, 1, 0], [0, -1, 6, 2], 2, 4],
+  [[0, 1, -2, 6], [1, -3, 2, 0], 0, 2],
+  [[0, 0, 4, -9], [0, -2, 0, 5], 1, 3],
+  [[0, -1, 0, 9], [0, 0, -6, 1], -3, 3],
+  [[0, 0, -5, 2], [0, -1, 2, 4], 0, 3],
+  [[0, 2, -8, 1], [0, 1, 0, 0], 1, 3],
+  [[0, 1, 0, -1], [0, 1, -7, 3], 2, 5],
+  [[1, 0, 0, -2], [0, 0, -3, 7], -1, 1],
 ];
 /** [c, step] for the point that the curve passes at t = −c and at t = c */
 const returns: [number, number][] = [
@@ -2184,35 +2087,47 @@ const parametricRates = rotate(
     );
   },
   (i) => {
-    const [h, k, a, b, first, count] = at(orbits, i);
-    const point = (n: number) => [a * quarterCos(n), b * quarterSin(n)];
-    const [p, r] = [point(first), point(first + count)];
-    const [dx, dy] = [r[0] - p[0], r[1] - p[1]];
-    const rule = (c: number, size: number, f: string) =>
-      `${c ? `${c} + ` : ""}${size === 1 ? "" : `${size} `}${f} t`;
+    const [fx, fy, a, b, c] = at(twoIntervals, i);
+    const change = (f: Rule, from: number, to: number) => value(f, to) - value(f, from);
+    // The questions change between the first and the second interval.
+    const [from, to] = i % 2 ? [a, b] : [b, c];
     return q(
-      `A particle has x(t) = ${rule(h, a, "cos")} and y(t) = ${rule(k, b, "sin")}. Use the interval from t = ${angle(first, 2)} to t = ${angle(first + count, 2)}. Write each average rate of change as k/π. Then find the slope of the secant line. ${FRACTION_NOTE}`,
+      `A particle has x(t) = ${ruleText(fx)} and y(t) = ${ruleText(fy)}. Compare the motion from t = ${num(a)} to t = ${num(b)} with the motion from t = ${num(b)} to t = ${num(c)}. ${QUOTIENT_NOTE}`,
       [
-        ["Average rate of change of x is k/π. Value of k", (2 * dx) / count],
-        ["Average rate of change of y is k/π. Value of k", (2 * dy) / count],
-        ["Slope of the secant line", dy / dx],
-        pick("Direction of the net movement", PATHS, heading(dx, dy)),
+        [
+          `Average rate of change of x from t = ${num(from)} to t = ${num(to)}`,
+          change(fx, from, to) / (to - from),
+        ],
+        [
+          `Average rate of change of y from t = ${num(from)} to t = ${num(to)}`,
+          change(fy, from, to) / (to - from),
+        ],
+        pick(
+          `Net movement from t = ${num(a)} to t = ${num(b)}`,
+          PATHS,
+          heading(change(fx, a, b), change(fy, a, b)),
+        ),
+        pick(
+          `Net movement from t = ${num(b)} to t = ${num(c)}`,
+          PATHS,
+          heading(change(fx, b, c), change(fy, b, c)),
+        ),
       ],
-      "Find the two points with the unit circle. Then divide each change by the length of the interval. The length contains π.",
+      "Find the points at the three times. Divide each change by the length of its interval. The signs of the changes give the direction.",
     );
   },
   (i) => {
-    const [ts, xs, ys, a, b] = at(positions, i);
-    const [dt, dx, dy] = [ts, xs, ys].map((v) => v[b] - v[a]);
+    const [fx, fy, a, b] = at(secantCases, i);
+    const [dx, dy] = [fx, fy].map((f) => tidy(value(f, b) - value(f, a)));
     const type = dx === 0 ? (dy === 0 ? 4 : 3) : dy === 0 ? 2 : dy / dx > 0 ? 0 : 1;
     return q(
-      `A particle has these positions. ${ts.map((t, k) => `At t = ${t}, it is at (${num(xs[k])}, ${num(ys[k])}).`).join(" ")} Use the interval from t = ${ts[a]} to t = ${ts[b]}. ${QUOTIENT_NOTE}`,
+      `A particle has x(t) = ${ruleText(fx)} and y(t) = ${ruleText(fy)}. Use the interval from t = ${num(a)} to t = ${num(b)}. Find the average rates of change. Then describe the secant line of the path. ${QUOTIENT_NOTE}`,
       [
-        ["Average rate of change of x", dx / dt],
-        ["Average rate of change of y", dy / dt],
+        ["Average rate of change of x", dx / (b - a)],
+        ["Average rate of change of y", dy / (b - a)],
         pick("Secant line through the two points", SECANTS, SECANTS[type]),
       ],
-      "Use only the first and the last point of the interval. A slope needs a change of x that is not zero.",
+      "Find the points at the first and the last time. A slope needs a change of x that is not zero.",
     );
   },
   (i) => {
@@ -2413,48 +2328,43 @@ const hyperbolas: [number, number, number, boolean][] = [
   [49, 24, 25, true],
   [100, 26, 24, false],
 ];
-/** [product, x of the point] for xy = product */
-const products: [number, number][] = [
-  [6, 2],
-  [-12, 3],
-  [20, -4],
-  [-8, -2],
-  [15, 5],
-  [-30, 5],
-  [24, -3],
-  [-18, -6],
-  [10, 4],
-  [-21, 3],
-  [36, -9],
-  [-45, -5],
-  [28, 7],
-  [-16, 2],
-  [54, -6],
+/** [a, c, y of the point] for x = ay² + c */
+const parabolasInY: [number, number, number][] = [
+  [1, -4, 3],
+  [2, 1, 2],
+  [-1, 6, 4],
+  [3, -5, 2],
+  [-2, 7, 3],
+  [1, 3, 5],
+  [4, -1, 2],
+  [-1, -2, 3],
+  [2, -9, 4],
+  [-3, 4, 2],
+  [1, -7, 6],
+  [5, 2, 1],
+  [-4, 9, 2],
+  [2, 6, 5],
+  [-1, 8, 6],
 ];
+const ruleInY = (a: number, c: number) => sum([a, "y²"], [c, ""]);
 const TOGETHER = ["y increases", "y decreases", "y decreases and then increases"];
-const ALL_OR_PART = (a: number) => [
-  `${num(-a)} ≤ x ≤ ${a}`,
-  `x ≤ ${num(-a)} or x ≥ ${a}`,
-  "All real numbers",
-  `Only x ≥ ${a}`,
-];
-/** [equation, number of y-values for x, tested x-values, function index] */
-const relations: [string, (x: number) => number, number[], number][] = [
-  ["x² + y² = 49", (x) => 1 + Math.sign(49 - x * x), [7, 8, -3], 0],
-  ["x² + y = 9", () => 1, [-3, 0, 5], 1],
-  ["x² + y² = −4", () => 0, [0, 2, -2], 2],
-  ["x² − y² = 36", (x) => 1 + Math.sign(x * x - 36), [-6, 4, 10], 0],
-  ["xy = 14", (x) => (x === 0 ? 0 : 1), [-7, 0, 2], 1],
-  ["4x² + y² = 64", (x) => 1 + Math.sign(64 - 4 * x * x), [5, 3, -4], 0],
-  ["2x² + 3y² = −6", () => 0, [-1, 1, 3], 2],
-  ["x − y² = 5", (x) => 1 + Math.sign(x - 5), [9, 5, 1], 0],
-  ["3x² − y = 7", () => 1, [2, -4, 0], 1],
-  ["y² − x² = 9", () => 2, [0, 4, -4], 0],
-  ["xy = −10", (x) => (x === 0 ? 0 : 1), [0, -5, 4], 1],
-  ["x² + y² + 1 = 0", () => 0, [1, 0, -1], 2],
-  ["x² + y² = 64", (x) => 1 + Math.sign(64 - x * x), [8, -9, 5], 0],
-  ["y + 2x² = 3", () => 1, [1, -2, 0], 1],
-  ["x + y² = 4", (x) => 1 + Math.sign(4 - x), [4, 5, 0], 0],
+/** [a, b, c, tested x-values] for ax² + by² = c */
+const relations: [number, number, number, number[]][] = [
+  [1, 1, 49, [7, 8, -3]],
+  [1, -1, 36, [-6, 4, 10]],
+  [1, 1, -4, [0, 2, -2]],
+  [4, 1, 64, [5, 3, -4]],
+  [-1, 1, 9, [0, 4, -4]],
+  [1, 4, 0, [0, 2, -3]],
+  [2, 3, -6, [-1, 1, 3]],
+  [9, 1, 81, [3, -4, 2]],
+  [1, -4, 16, [4, 2, -6]],
+  [3, 1, 0, [-1, 0, 4]],
+  [3, -1, 12, [1, 2, -4]],
+  [5, 1, -10, [0, -1, 2]],
+  [1, 1, 64, [8, -9, 5]],
+  [-1, 4, 100, [0, -6, 10]],
+  [1, 9, 36, [7, -6, 3]],
 ];
 const FUNCTION_TEST = [
   "No. Some x-values have two y-values",
@@ -2503,13 +2413,9 @@ const implicitGraphs = rotate(
     const near = x0 + 1 + (i % 3);
     const value = round(Math.sqrt(near * near + (other ? c : -c)), 2);
     return q(
-      `Solve ${other ? "y² − x²" : "x² − y²"} = ${c} for y. Then sketch the two branches of the curve. Find the x-values of the curve. Find the points with x = ${num(-x0)} and the points with x = ${near}.`,
+      `Solve ${other ? "y² − x²" : "x² − y²"} = ${c} for y. Then sketch the two branches of the curve. Find the ${other ? "least positive y-value" : "least positive x-value"} on the curve. Find the points with x = ${num(-x0)} and the points with x = ${near}.`,
       [
-        pick(
-          "Values of x that have a point on the curve",
-          ALL_OR_PART(Math.sqrt(c)),
-          ALL_OR_PART(Math.sqrt(c))[other ? 2 : 1],
-        ),
+        [`Least positive ${other ? "y" : "x"}-value on the curve`, Math.sqrt(c)],
         [`Greater y-coordinate at x = ${num(-x0)}`, y0],
         [`Smaller y-coordinate at x = ${num(-x0)}`, -y0],
         [`Greater y-coordinate at x = ${near}, to the nearest hundredth`, value],
@@ -2519,37 +2425,36 @@ const implicitGraphs = rotate(
     );
   },
   (i) => {
-    const [k, x] = at(products, i);
-    const xs = [x, -x, 2 * x];
+    const [a, c, y0] = at(parabolasInY, i);
+    const x0 = a * y0 * y0 + c;
     return q(
-      `Make a table for the curve xy = ${num(k)}. Use x = ${xs
-        .map(num)
-        .join(", ")
-        .replace(
-          /, ([^,]*)$/,
-          " and $1",
-        )}. Plot the points and sketch the two branches. ${FRACTION_NOTE}`,
+      `Solve x = ${ruleInY(a, c)} for y. Write the two branches as y = √(Mx + N) and y = −√(Mx + N). Then sketch the full curve. ${FRACTION_NOTE}`,
       [
-        ...xs.map((v): Field => [`y-coordinate at x = ${num(v)}`, k / v]),
-        pick(
-          "Quadrants that contain the curve",
-          ["I and III", "II and IV", "I and II", "III and IV"],
-          k > 0 ? "I and III" : "II and IV",
-        ),
-        ["x-value that has no point on the curve", 0],
+        ["M", 1 / a],
+        ["N", -c / a],
+        [`${a > 0 ? "Least" : "Greatest"} x-value on the curve`, c],
+        [`y-coordinate on the upper branch at x = ${num(x0)}`, y0],
+        [`y-coordinate on the lower branch at x = ${num(x0)}`, -y0],
       ],
-      "Divide the product by each value of x. Division by zero is not possible.",
+      "Get y² alone on one side. Then take the two square roots. The number below the root cannot be negative.",
     );
   },
   (i) => {
-    const [equation, count, xs, kind] = at(relations, i);
+    const [a, b, c, xs] = at(relations, i);
+    const square = (x: number) => (c - a * x * x) / b;
+    // Without a real point, with one point, or with two y-values for some x.
+    const kind = a > 0 && b > 0 && c < 0 ? 2 : c === 0 ? 1 : 0;
+    const equation = a < 0 ? sum([b, "y²"], [a, "x²"]) : sum([a, "x²"], [b, "y²"]);
     return q(
-      `Examine the equation ${equation}. For each given value of x, find how many real values of y are possible. Then decide if the graph shows y as a function of x.`,
+      `Solve ${equation} = ${num(c)} for y². Write the result as y² = M + Nx². For each given value of x, find how many real values of y are possible. Then decide if the graph shows y as a function of x. ${FRACTION_NOTE}`,
       [
-        ...xs.map((x): Field => [`Number of points with x = ${num(x)}`, count(x)]),
+        // The sum with 0 prevents a key of −0.
+        ["M", c / b + 0],
+        ["N", -a / b],
+        ...xs.map((x): Field => [`Number of points with x = ${num(x)}`, 1 + Math.sign(square(x))]),
         pick("Is y a function of x?", FUNCTION_TEST, FUNCTION_TEST[kind]),
       ],
-      "Substitute each value of x. Solve for y. A square of a real number cannot be negative.",
+      "Use your rule to find y² for each value of x. A square of a real number cannot be negative.",
     );
   },
 );
@@ -2589,19 +2494,27 @@ const changeTogether = rotate(
     );
   },
   (i) => {
-    const [k, x] = at(products, i);
-    const near = tidy(x + (i % 2 ? -0.1 : 0.1) * (1 + (i % 3)));
-    const yn = k / near;
-    const slope = (yn - k / x) / (near - x);
+    const [a, c, y0] = at(parabolasInY, i * 4 + 1);
+    const sign = i % 2 ? -1 : 1;
+    const x = a * y0 * y0 + c;
+    // The second point has a whole y-coordinate too.
+    const y1 = y0 + 1 + (i % 3);
+    const x1 = a * y1 * y1 + c;
+    const [left, right] = [
+      [x, sign * y0],
+      [x1, sign * y1],
+    ].sort((p, r) => p[0] - r[0]);
+    const slope = (right[1] - left[1]) / (right[0] - left[0]);
+    const branch = sign > 0 ? "upper" : "lower";
     return q(
-      `The curve xy = ${num(k)} contains one point with x = ${num(x)}. Find this point. Use the near point at x = ${num(near)} to estimate the slope. Do not round before the last step. Then describe how y changes.`,
+      `Solve x = ${ruleInY(a, c)} for y. Use the ${branch} branch for the two points with x = ${num(left[0])} and x = ${num(right[0])}. Then find the secant slope between the two points. It shows how y changes on this part of the curve. ${FRACTION_NOTE}`,
       [
-        [`y-coordinate at x = ${num(x)} (exact)`, k / x],
-        [`y-coordinate at x = ${num(near)}, to the nearest hundredth`, round(yn, 2)],
-        ["Estimate of the slope, to the nearest hundredth", round(slope, 2)],
-        pick("Change near the point when x increases", TOGETHER, TOGETHER[slope > 0 ? 0 : 1]),
+        [`y-coordinate on the ${branch} branch at x = ${num(left[0])}`, left[1]],
+        [`y-coordinate on the ${branch} branch at x = ${num(right[0])}`, right[1]],
+        [`Secant slope from x = ${num(left[0])} to x = ${num(right[0])}`, slope],
+        pick("Change on this part when x increases", TOGETHER, TOGETHER[slope > 0 ? 0 : 1]),
       ],
-      "Divide the product by x to find y. The slope is the change of y divided by the change of x.",
+      "Get y² alone on one side. Take the square root and choose the sign of the branch. Divide the change of y by the change of x.",
     );
   },
   (i) => {
@@ -2675,6 +2588,10 @@ export const b20: SkillQuestions[] = [
   {
     id: "math.us-hs.skill.find-values-of-trigonometric-functions-given-a-point-on-a-un",
     make: unitCircle,
+  },
+  {
+    id: "math.us-hs.skill.find-all-trigonometric-values-of-a-special-angle",
+    make: specialAngles,
   },
   {
     id: "math.us-hs.skill.model-distance-with-a-reciprocal-trigonometric-function",
