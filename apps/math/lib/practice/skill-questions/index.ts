@@ -6,6 +6,11 @@ import { b05 } from "./b05";
 import { b06 } from "./b06";
 import { b07 } from "./b07";
 import { b08 } from "./b08";
+import { b09 } from "./b09";
+import { b10 } from "./b10";
+import { b11 } from "./b11";
+import { b12 } from "./b12";
+import { b13 } from "./b13";
 import { set01 } from "./set01";
 import { set02 } from "./set02";
 import { set03 } from "./set03";
@@ -45,7 +50,21 @@ const sets: SkillQuestions[] = [
   ...set14,
   ...set15,
 ];
-const rebuilt: SkillQuestions[] = [...b01, ...b02, ...b03, ...b04, ...b05, ...b06, ...b07, ...b08];
+const rebuilt: SkillQuestions[] = [
+  ...b01,
+  ...b02,
+  ...b03,
+  ...b04,
+  ...b05,
+  ...b06,
+  ...b07,
+  ...b08,
+  ...b09,
+  ...b10,
+  ...b11,
+  ...b12,
+  ...b13,
+];
 const bank = new Map([...sets, ...rebuilt].map((set) => [set.id, set.make]));
 const seeded = new Set(rebuilt.map((set) => set.id));
 /** The number of different questions of a skill. The first question sets have 12. */
