@@ -111,6 +111,7 @@ describe("RealZerosAndMultiplicitiesActivity", () => {
       screen.getByRole("heading", { name: "Worked Example: Real Zeros and Multiplicities" }),
     ).toBeTruthy();
     expect(screen.getByText(output.prompt)).toBeTruthy();
+    expect(document.querySelector("li sup")).toBeTruthy();
     const rendererProps = output.data.rendererProps as { items: Array<{ expression: string }> };
     for (const item of rendererProps.items) {
       expect(

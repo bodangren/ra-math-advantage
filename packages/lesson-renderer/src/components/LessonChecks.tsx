@@ -1,6 +1,18 @@
 "use client";
 
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
+import { MathInline } from "../textbook/MathInline";
+
+// Only typeset powers. Keep the original question and choice strings for grading and sharing.
+function showText(text: string) {
+  const parts = text
+    .replace(/<=/g, "≤")
+    .replace(/>=/g, "≥")
+    .split(/((?:\([^()]+\)|\d+(?:\.\d+)?|[a-z])\^(?:\([^()]+\)|[−-]?\d+|[a-z]\b))/i);
+  return parts.map((part, i) =>
+    i % 2 ? <MathInline key={i} math={part.replace(/\^\(?([^()]*)\)?$/, "^{$1}")} /> : part,
+  );
+}
 
 type Question = {
   prompt: string;
@@ -52,11 +64,12 @@ function Choices({
       <input
         type="radio"
         name={name}
+        aria-label={option}
         value={option}
         checked={choice === option}
         onChange={() => setChoice(option)}
       />
-      <span>{option}</span>
+      <span>{showText(option)}</span>
     </label>
   ));
 }
@@ -78,10 +91,10 @@ function PracticeRetry({ question }: { question: Question }) {
     return (
       <>
         <p className="font-semibold">Review the problem</p>
-        <p>{question.prompt}</p>
+        <p>{showText(question.prompt)}</p>
         <details>
           <summary className="min-h-11 cursor-pointer py-2 underline">Show explanation</summary>
-          <p>{question.explanation}</p>
+          <p>{showText(question.explanation)}</p>
         </details>
         <button
           type="button"
@@ -98,7 +111,7 @@ function PracticeRetry({ question }: { question: Question }) {
       <p id={name}>This retry is for practice. It does not change your first answer.</p>
       <fieldset className="min-w-0 space-y-2" disabled={checked}>
         <legend ref={prompt} aria-describedby={name} tabIndex={-1} className="w-full pb-1">
-          {question.prompt}
+          {showText(question.prompt)}
         </legend>
         <Choices question={question} name={name} choice={choice} setChoice={setChoice} />
       </fieldset>
@@ -107,7 +120,7 @@ function PracticeRetry({ question }: { question: Question }) {
           <p className="font-semibold">
             {choice === question.answer ? "Correct." : "That answer is incorrect."}
           </p>
-          <p>{question.explanation}</p>
+          <p>{showText(question.explanation)}</p>
         </div>
       ) : (
         <button
@@ -248,7 +261,7 @@ export function LessonCheckPanel({
         </div>
         <fieldset className="min-w-0 space-y-2" disabled={checked}>
           <legend ref={prompt} aria-describedby={name} tabIndex={-1} className="w-full pb-1">
-            {question.prompt}
+            {showText(question.prompt)}
           </legend>
           <Choices question={question} name={name} choice={choice} setChoice={setChoice} />
         </fieldset>
@@ -256,9 +269,9 @@ export function LessonCheckPanel({
           {checked && (
             <>
               <p className="font-semibold">{correct ? "Correct." : "That answer is incorrect."}</p>
-              {choiceCheck && <p>{choiceCheck}</p>}
+              {choiceCheck && <p>{showText(choiceCheck)}</p>}
               {needsStep && !choiceCheck && <p>Check one step to find out where you need help.</p>}
-              {!needsStep && stage !== "entry" && <p>{question.explanation}</p>}
+              {!needsStep && stage !== "entry" && <p>{showText(question.explanation)}</p>}
               {earlier && review && review !== "requested" && check[review] && !needsRetry && (
                 <PracticeRetry question={check[review]} />
               )}
@@ -289,7 +302,7 @@ export function LessonCheckPanel({
                   <>
                     <p>Open Review your steps. Show your teacher where you need help.</p>
                     {missedRetries.map((item, index) => (
-                      <p key={index}>Missed retry · {item.prompt}</p>
+                      <p key={index}>Missed retry · {showText(item.prompt)}</p>
                     ))}
                   </>
                 ))}
@@ -315,9 +328,9 @@ export function LessonCheckPanel({
                 <li key={index}>
                   <p className="font-semibold">{stages[item.stage]}</p>
                   {item.lesson && <p>{item.lesson}</p>}
-                  <p>{item.prompt}</p>
+                  <p>{showText(item.prompt)}</p>
                   <p>
-                    You chose {item.choice} · {item.correct ? "Correct" : "Incorrect"}
+                    You chose {showText(item.choice)} · {item.correct ? "Correct" : "Incorrect"}
                   </p>
                 </li>
               ))}

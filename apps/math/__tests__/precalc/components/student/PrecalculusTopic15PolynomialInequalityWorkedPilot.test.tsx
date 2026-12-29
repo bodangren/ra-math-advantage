@@ -102,8 +102,8 @@ describe("PrecalculusTopic15PolynomialInequalityWorkedPilot", () => {
     ).toBeTruthy();
     expect(screen.getByText(RENDERER_PROPS.prompt)).toBeTruthy();
     expect(
-      screen.getByText(`${RENDERER_PROPS.expression} ${RENDERER_PROPS.operator} 0`),
-    ).toBeTruthy();
+      screen.queryByText(`${RENDERER_PROPS.expression} ${RENDERER_PROPS.operator} 0`),
+    ).toBeNull();
     expect(SOURCE_STEPS).toStrictEqual(OUTPUT.solutionSteps.map((step) => step.description));
     SOURCE_STEPS.forEach((step) => expect(screen.getByText(step)).toBeTruthy());
     expect(screen.getByText(FINAL_ANSWER)).toBeTruthy();

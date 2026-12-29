@@ -109,7 +109,9 @@ export function RealZerosAndMultiplicitiesActivity({
       <h2 id={`${instanceId}-heading`} className="text-xl font-semibold">
         {title}
       </h2>
-      <p>{props.prompt}</p>
+      <p>
+        <MathText text={props.prompt} />
+      </p>
 
       <div className="grid gap-4">
         {props.items.map((item) => (
@@ -219,7 +221,9 @@ export function RealZerosAndMultiplicitiesActivity({
         <>
           <ol className="list-decimal space-y-2 pl-5">
             {props.steps.map((step, index) => (
-              <li key={`${index}-${step}`}>{step}</li>
+              <li key={`${index}-${step}`}>
+                <MathText text={step} />
+              </li>
             ))}
           </ol>
           <p>
@@ -232,7 +236,9 @@ export function RealZerosAndMultiplicitiesActivity({
             <>
               <ol className="list-decimal space-y-2 pl-5">
                 {props.guidedSteps.map((step, index) => (
-                  <li key={`${index}-${step}`}>{step}</li>
+                  <li key={`${index}-${step}`}>
+                    <MathText text={step} />
+                  </li>
                 ))}
               </ol>
               <p id={`${instanceId}-field-help`}>{props.fieldHelp}</p>

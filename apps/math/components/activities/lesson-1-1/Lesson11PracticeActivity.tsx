@@ -16,6 +16,7 @@ import {
   type Point,
 } from "@math-platform/activity-components/graphing";
 import { evaluateFunction } from "@math-platform/graphing-core/canvas-utils";
+import { MathText } from "@math-platform/activity-components/algebraic";
 import { LessonMarkdownRenderer } from "@math-platform/lesson-renderer";
 import {
   buildPracticeSubmissionEnvelope,
@@ -1647,7 +1648,9 @@ export function Lesson11PracticeActivity({
         className="aria-invalid:border-l-4 aria-invalid:border-destructive aria-invalid:pl-3"
         aria-describedby={correctParts.has(field.id) ? `${id}-grade-${field.id}` : undefined}
       >
-        <legend className="font-medium">{field.label}</legend>
+        <legend className="font-medium">
+          <MathText text={field.label} />
+        </legend>
         <div className="flex flex-wrap gap-x-5 gap-y-2">
           {choices.map((choice, index) => (
             <label className="flex min-h-11 items-center gap-2 pr-2" key={choice}>
@@ -1670,7 +1673,9 @@ export function Lesson11PracticeActivity({
         {mark(field.id)}
         {mode === "guided" && field.hint && (
           <details className="text-sm">
-            <summary className={hintSummary}>Hint for {field.label}</summary>
+            <summary className={hintSummary}>
+              Hint for <MathText text={field.label} />
+            </summary>
             <p>{field.hint}</p>
           </details>
         )}
@@ -1678,7 +1683,7 @@ export function Lesson11PracticeActivity({
     ) : (
       <div className="space-y-1" key={field.id}>
         <label className="block font-medium" htmlFor={`${id}-${field.id}`}>
-          {field.label}
+          <MathText text={field.label} />
         </label>
         {field.options ? (
           <select
@@ -1735,7 +1740,9 @@ export function Lesson11PracticeActivity({
         {field.reviewText && saved ? <span>Written response saved.</span> : mark(field.id)}
         {mode === "guided" && field.hint && (
           <details className="text-sm">
-            <summary className={hintSummary}>Hint for {field.label}</summary>
+            <summary className={hintSummary}>
+              Hint for <MathText text={field.label} />
+            </summary>
             <p>{field.hint}</p>
           </details>
         )}

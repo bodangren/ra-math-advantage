@@ -146,6 +146,7 @@ describe("PolynomialDegreeLeadingCoefficientActivity", () => {
     expect(screen.getByLabelText("c polynomial").textContent).toBe("g(x) = 4");
     expect(screen.getByLabelText("a polynomial").querySelector("sup")?.textContent).toBe("4");
     expect(screen.getByText("Degree: 4")).toBeTruthy();
+    expect(document.querySelector("li sup")).toBeTruthy();
     expect(screen.getByText("Leading coefficient: 3")).toBeTruthy();
     expect(screen.getByText("Degree: 3")).toBeTruthy();
     expect(screen.getByText("Leading coefficient: -7")).toBeTruthy();

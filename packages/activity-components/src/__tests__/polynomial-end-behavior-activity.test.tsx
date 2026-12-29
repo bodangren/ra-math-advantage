@@ -106,6 +106,8 @@ describe("PolynomialEndBehaviorActivity", () => {
       screen.getByRole("heading", { name: "Worked Example: Polynomial End Behavior" }),
     ).toBeTruthy();
     expect(screen.getByText(output.prompt)).toBeTruthy();
+    expect(document.querySelector("p sup")?.textContent).toBe("4");
+    expect(document.querySelector("li sup")).toBeTruthy();
     expect(screen.getByLabelText("Leading term -3x^4")).toBeTruthy();
     expect(screen.getAllByText("Negative infinity")).toHaveLength(2);
     for (const step of output.solutionSteps.map((item) => item.description)) {

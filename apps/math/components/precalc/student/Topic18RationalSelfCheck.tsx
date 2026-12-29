@@ -3,6 +3,19 @@
 import { outcomeText } from "@/lib/practice/outcome";
 import { useEffect, useId, useRef, useState } from "react";
 import { FieldVerdict } from "@/components/activities/lesson-1-1/FieldVerdict";
+import { MathInline } from "@math-platform/lesson-renderer/textbook";
+
+function showFraction(text: string) {
+  const fraction = /\((.+)\)\/\((.+)\)/.exec(text);
+  if (!fraction) return text;
+  return (
+    <>
+      {text.slice(0, fraction.index)}
+      <MathInline math={`\\frac{${fraction[1]}}{${fraction[2]}}`} />
+      {text.slice(fraction.index + fraction[0].length)}
+    </>
+  );
+}
 
 const skills = ["restrictions", "cancellation", "zeros"] as const;
 export type RationalReview = (typeof skills)[number];
@@ -178,7 +191,7 @@ export function Topic18RationalSelfCheck({
         {returning && (
           <div id={id + "-problem"}>
             <h4>Return problem</h4>
-            <p>Find all zeros of f(x) = {problem.expression}.</p>
+            <p>Find all zeros of f(x) = {showFraction(problem.expression)}.</p>
             <p>
               Factor first. Write the restrictions, reduced rule and zeros before you select
               answers.
@@ -202,7 +215,7 @@ export function Topic18RationalSelfCheck({
               className="rounded-panel border border-subtle p-4"
             >
               <legend className="px-2">{checks[skill].title}</legend>
-              <p id={promptId}>{question.prompt}</p>
+              <p id={promptId}>{showFraction(question.prompt)}</p>
               {question.choices.map((choice) => (
                 <label
                   key={choice}
@@ -212,12 +225,13 @@ export function Topic18RationalSelfCheck({
                     type="radio"
                     className="size-5 shrink-0"
                     name={promptId}
+                    aria-label={choice}
                     value={choice}
                     disabled={checked}
                     checked={answers[skill] === choice}
                     onChange={() => setAnswers({ ...answers, [skill]: choice })}
                   />
-                  {choice}
+                  {showFraction(choice)}
                 </label>
               ))}
               {checked && (

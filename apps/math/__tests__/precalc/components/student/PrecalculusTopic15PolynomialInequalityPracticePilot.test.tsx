@@ -279,8 +279,10 @@ describe("PrecalculusTopic15PolynomialInequalityPracticePilot", () => {
     ).toBeTruthy();
     expect(screen.getByText(output.prompt)).toBeTruthy();
     expect(
-      screen.getByText(`${rendererProps.expression} ${rendererProps.operator} 0`, { exact: true }),
-    ).toBeTruthy();
+      screen.queryByText(`${rendererProps.expression} ${rendererProps.operator} 0`, {
+        exact: true,
+      }),
+    ).toBeNull();
     for (const step of GUIDED_STEPS) expect(screen.getByText(step)).toBeTruthy();
     for (const help of Object.values(GUIDED_HELP)) expect(screen.getByText(help)).toBeTruthy();
     expect(screen.getAllByRole("spinbutton")).toHaveLength(2);
@@ -303,8 +305,10 @@ describe("PrecalculusTopic15PolynomialInequalityPracticePilot", () => {
     ).toBeTruthy();
     expect(screen.getByText(output.prompt)).toBeTruthy();
     expect(
-      screen.getByText(`${rendererProps.expression} ${rendererProps.operator} 0`, { exact: true }),
-    ).toBeTruthy();
+      screen.queryByText(`${rendererProps.expression} ${rendererProps.operator} 0`, {
+        exact: true,
+      }),
+    ).toBeNull();
     for (const step of GUIDED_STEPS) expect(screen.queryByText(step)).toBeNull();
     for (const help of Object.values(GUIDED_HELP)) expect(screen.queryByText(help)).toBeNull();
     expect(screen.getAllByRole("spinbutton")).toHaveLength(3);
