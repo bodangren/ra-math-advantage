@@ -142,6 +142,11 @@ Review the seed results. Check that the seed skipped demo accounts and sample pr
 Confirm 93 Integrated Math 1 lessons, 96 Integrated Math 2 lessons, 52 Integrated Math 3 lessons and 58 AP Precalculus topics.
 Check each course separately. Exclude custom class assignments from the counts.
 Check for unsuccessful lesson, standard and policy results even if the command succeeds.
+Read `integratedWarnings` for IM1 and IM2. Check each listed lesson before students resume work.
+Compare the saved Independent questions and their lesson links with the course copy. Keep any edits and saved answers.
+For IM3, confirm that all 52 lessons have a published version 2. The course count can include an older lesson.
+If Lesson 1.1 has only the 12 phases of the earlier pilot, check the [pilot upgrade](../../tracks/graph-node-practice-program_20260907/plan.md#change-of-28-december-2026) on the isolated restore first.
+Confirm that the new lesson has 24 phases. Check that the original submissions and progress still refer to version 1.
 Expect 59 ambiguous standard and component matches and 28 with no eligible activity. Investigate any other failure.
 Keep these 87 older IM3 links out of mastery. Check practice by topic separately.
 If this deployment already holds AP answers without course keys, check the older records before relying on the history.
