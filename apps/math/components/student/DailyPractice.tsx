@@ -68,8 +68,9 @@ export function DailyPractice({
         }),
       });
       if (response.status === 409) return router.refresh();
+      // The answer is not a number. Nothing is saved, and the student can correct it.
+      if (response.status === 422) return setError((await response.json()).error);
       if (!response.ok) throw new Error();
-      setAnswers(work);
       setResult(await response.json());
     } catch {
       setError("We could not save your answer. Your work is still here. Try again.");
@@ -113,7 +114,7 @@ export function DailyPractice({
             type="button"
             className="min-h-11 rounded-md border px-5 py-2 font-semibold disabled:opacity-60"
             disabled={busy || !ready}
-            onClick={() => save(question.fields.map(() => "?"))}
+            onClick={() => save([])}
           >
             I do not know this yet
           </button>

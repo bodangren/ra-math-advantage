@@ -11,7 +11,13 @@ import { schoolDayStart } from "../srs/school-day";
  * The one mastery calculation. It implements Section 18 "Objective Evidence Rules" of the shared
  * specification. All input is independent first answers. Nothing here is stored.
  */
-export type Result = { skillId: string; form: number; correct: boolean; at: number };
+export type Result = {
+  skillId: string;
+  /** The identity of the question: its source, version and seed. */
+  question: string;
+  correct: boolean;
+  at: number;
+};
 export type SkillState = "not known" | "met" | "not met";
 export type ObjectiveState =
   | "not measured"
@@ -28,13 +34,13 @@ const PROFICIENT = 0.7;
 const REMEMBERED = 0.7;
 const DAY = 86_400_000;
 
-/** The same question again is not new evidence of proficiency. Keep its first answer. */
+/** The same question again is not new evidence. Keep its first answer. */
 export function freshResults(results: readonly Result[]): Result[] {
   const seen = new Set<string>();
   return [...results]
     .sort((a, b) => a.at - b.at)
-    .filter(({ skillId, form }) => {
-      const key = `${skillId} ${form}`;
+    .filter(({ skillId, question }) => {
+      const key = `${skillId} ${question}`;
       return !seen.has(key) && seen.add(key);
     });
 }
@@ -48,15 +54,11 @@ export function skillState(results: readonly Result[]): SkillState {
   return fresh.at(-2)?.correct ? "met" : "not known";
 }
 
-/** Replays the answers of one skill through the scheduler. A repeat on a later day is a review. */
+/** Replays the answers of one skill through the scheduler. */
 export function skillMemory(results: readonly Result[], now: number) {
   let card = createCard({ studentId: "-", objectiveId: "-", now: new Date(0).toISOString() });
   let last: Result | undefined;
-  const seen = new Set<number>();
-  for (const result of [...results].sort((a, b) => a.at - b.at)) {
-    const repeat = seen.has(result.form);
-    seen.add(result.form);
-    if (repeat && last && schoolDayStart(last.at) === schoolDayStart(result.at)) continue;
+  for (const result of freshResults(results)) {
     card = scheduleReview({
       card,
       rating: result.correct ? "Good" : "Again",

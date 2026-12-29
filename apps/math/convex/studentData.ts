@@ -15,11 +15,12 @@ async function readStudent(ctx: QueryCtx, studentId: Id<"profiles">, confirmatio
   if (confirmation !== undefined && (!confirmation || confirmation !== profile.username))
     throw new Error("The username does not match this student.");
 
-  let remaining = 8000;
+  // Convex reads 32,000 rows and writes 16,000 rows in one transaction.
+  let remaining = confirmation === undefined ? 30_000 : 15_000;
   async function bounded<T>(query: { take: (count: number) => Promise<T[]> }) {
     const rows = await query.take(remaining + 1);
     remaining -= rows.length;
-    if (remaining < 0) throw new Error("The student data exceeds the pilot transaction limit.");
+    if (remaining < 0) throw new Error("The student data exceeds the transaction limit.");
     return rows;
   }
   const byStudent = (

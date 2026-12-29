@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { nextSkill } from "@/lib/mastery/next";
+import type { Reason } from "@/lib/mastery/next";
 import { objectiveState, skillState, type Result } from "@/lib/mastery/state";
 
 const DAY = 86_400_000;
@@ -7,7 +8,7 @@ const start = Date.UTC(2027, 0, 4, 2);
 const answers = (skillId: string, marks: string, day: (i: number) => number = () => 0): Result[] =>
   [...marks].map((mark, form) => ({
     skillId,
-    form,
+    question: String(form),
     correct: mark === "1",
     at: start + day(form) * DAY + form * 60_000,
   }));
@@ -33,6 +34,19 @@ describe("objective states", () => {
     expect(state(spread, start + 900 * DAY)).toBe("review due");
   });
 
+  it("lets a student recover from early mistakes with new questions", () => {
+    expect(state(answers("a", "00" + "1".repeat(10)))).toBe("not yet proficient");
+    expect(state(answers("a", "00" + "1".repeat(20)))).toBe("proficient");
+  });
+
+  it("removes mastered after an incorrect review, and gives it back after new correct answers", () => {
+    const spread = answers("a", "1".repeat(12) + "0", (i) => (i < 12 ? Math.floor(i / 4) : 100));
+    expect(state(spread, start + 101 * DAY)).toBe("not yet proficient");
+    expect(skillState(spread)).toBe("not met");
+    const again = answers("a", "1".repeat(12) + "011", (i) => (i < 12 ? Math.floor(i / 4) : 100));
+    expect(state(again, start + 101 * DAY)).toBe("mastered");
+  });
+
   it("needs a correct latest result of each skill", () => {
     const both = [...answers("a", "1111111111"), ...answers("b", "1")];
     expect(state(both, undefined, ["a", "b"])).toBe("not enough evidence");
@@ -41,7 +55,7 @@ describe("objective states", () => {
   });
 
   it("does not count the same question two times", () => {
-    const repeat = answers("a", "1".repeat(12)).map((r) => ({ ...r, form: 0 }));
+    const repeat = answers("a", "1".repeat(12)).map((r) => ({ ...r, question: "0" }));
     expect(state(repeat)).toBe("not enough evidence");
     expect(skillState(repeat)).toBe("not known");
   });
@@ -67,7 +81,7 @@ describe("objective states", () => {
 });
 
 describe("next question", () => {
-  // number sense -> factoring -> rational expressions; two methods can supply factoring.
+  // number sense -> factoring -> rational expressions; two methods can supply graphing.
   const graph: Record<string, { id: string; group?: string }[]> = {
     rational: [{ id: "factoring" }, { id: "domain" }],
     factoring: [{ id: "multiply" }],
@@ -76,109 +90,142 @@ describe("next question", () => {
       { id: "intercepts", group: "method" },
     ],
   };
-  const next = (results: Result[], targets = ["rational"], now = start + DAY / 24) =>
-    nextSkill({
-      targets,
-      prerequisitesOf: (id) => graph[id] ?? [],
-      hasQuestions: (id) => id !== "none",
+  /** A student who answers one question after the other. `knows` decides each answer. */
+  function student(targets: string[], links = graph, forms = 60) {
+    const results: Result[] = [];
+    let today: Reason[] = [];
+    let now = start;
+    const self = {
       results,
-      now,
-    });
-  let minute = 0;
-  const say = (skillId: string, correct: boolean, form = 0): Result => ({
-    skillId,
-    form,
-    correct,
-    at: start + ++minute * 60_000,
-  });
+      get next() {
+        return nextSkill({
+          targets,
+          needed: new Set(targets),
+          prerequisitesOf: (id) => links[id] ?? [],
+          hasNew: (id) => id !== "none" && results.filter((r) => r.skillId === id).length < forms,
+          canReview: (id) => id !== "later course",
+          results,
+          today,
+          now,
+        });
+      },
+      add(skillId: string, correct: boolean) {
+        now += 60_000;
+        results.push({ skillId, question: String(results.length), correct, at: now });
+        return self;
+      },
+      answer(correct: boolean) {
+        const step = self.next!;
+        self.add(step.skillId, correct);
+        today.push(step.reason);
+        return step;
+      },
+      day(count: number) {
+        now = start + count * DAY;
+        today = [];
+        return self;
+      },
+    };
+    return self;
+  }
 
   it("starts with the class skill", () => {
-    expect(next([])).toMatchObject({ skillId: "rational", reason: "class" });
-    expect(next([], ["none"])).toBeNull();
+    expect(student(["rational"]).next).toMatchObject({ skillId: "rational", reason: "class" });
+    expect(student(["none"]).next).toBeNull();
   });
 
-  it("finds the earliest gap, repairs it and returns to a class question", () => {
-    const work = [say("rational", false)];
-    expect(next(work)).toMatchObject({ skillId: "factoring", reason: "check", target: "rational" });
-    work.push(say("factoring", false));
-    expect(next(work)).toMatchObject({ skillId: "multiply", reason: "check" });
-    work.push(say("multiply", true));
-    expect(next(work)).toMatchObject({ skillId: "factoring", reason: "repair" });
-    work.push(say("factoring", true, 1), say("factoring", true, 2));
-    expect(next(work)).toMatchObject({ skillId: "domain", reason: "check" });
-    work.push(say("domain", true));
-    expect(next(work)).toMatchObject({ skillId: "rational", reason: "return" });
+  it("finds the earliest gap, finishes the repair and returns to a class question", () => {
+    const s = student(["rational"]);
+    s.answer(false);
+    expect(s.next).toMatchObject({ skillId: "factoring", reason: "check", target: "rational" });
+    s.answer(false);
+    expect(s.answer(true)).toMatchObject({ skillId: "multiply", reason: "check" });
+    // One correct answer after a miss does not finish the repair.
+    expect(s.answer(true)).toMatchObject({ skillId: "factoring", reason: "repair" });
+    expect(s.answer(true)).toMatchObject({ skillId: "factoring", reason: "repair" });
+    expect(s.answer(true)).toMatchObject({ skillId: "domain", reason: "check" });
+    expect(s.next).toMatchObject({ skillId: "rational", reason: "return" });
   });
 
-  it("accepts one known method of a group", () => {
-    const work = [say("table", true), say("table", true, 1), say("graphing", false)];
-    expect(next(work, ["graphing"])).toMatchObject({ skillId: "graphing", reason: "return" });
+  it("checks one method of a group, not each of them", () => {
+    const known = student(["graphing"])
+      .add("table", true)
+      .add("table", true)
+      .add("graphing", false);
+    expect(known.next).toMatchObject({ skillId: "graphing", reason: "return" });
+    const s = student(["graphing"]);
+    s.answer(false);
+    expect(s.answer(false).skillId).toBe("table");
+    expect(s.answer(true)).toMatchObject({ skillId: "table", reason: "repair" });
+    expect(s.answer(true)).toMatchObject({ skillId: "table", reason: "repair" });
+    expect(s.next).toMatchObject({ skillId: "graphing", reason: "return" });
   });
 
   it("gives a due review of an earlier skill before new class work", () => {
-    const work = [say("multiply", true), say("multiply", true, 1)];
-    expect(next(work, ["rational"], start + 200 * DAY)).toMatchObject({
-      skillId: "multiply",
-      reason: "review",
-    });
+    const s = student(["rational"]).add("multiply", true).add("multiply", true).day(200);
+    expect(s.next).toMatchObject({ skillId: "multiply", reason: "review" });
   });
 
-  it("moves to another class skill after four questions on one day", () => {
-    const work = [0, 1, 2, 3].map((form) => say("rational", true, form));
-    expect(next(work, ["rational", "graphing"])?.skillId).toBe("graphing");
-    expect(next(work)).toBeNull();
+  it("does not give a review from a later course", () => {
+    const s = student(["rational"]).add("later course", true).add("later course", true).day(200);
+    expect(s.next).toMatchObject({ skillId: "rational", reason: "class" });
+  });
+
+  it("repairs a skill after an incorrect review", () => {
+    const s = student(["rational"]).add("multiply", true).add("multiply", true).day(200);
+    expect(s.answer(false).reason).toBe("review");
+    expect(s.answer(true).reason).toBe("class");
+    expect(s.answer(true)).toMatchObject({ skillId: "multiply", reason: "repair" });
+    s.answer(true);
+    expect(s.answer(true)).toMatchObject({ skillId: "multiply", reason: "repair" });
+  });
+
+  it("gives four questions of one skill on one day at most", () => {
+    const s = student(["rational", "other"]);
+    const asked = Array.from({ length: 8 }, () => s.answer(true).skillId);
+    expect(asked.filter((id) => id === "rational")).toHaveLength(4);
+    expect(s.next).toBeNull();
+    expect(s.day(1).next).not.toBeNull();
   });
 
   it("asks for a class skill before the class skill that needs it", () => {
-    expect(
-      nextSkill({
-        targets: ["hard", "easy"],
-        prerequisitesOf: (id) => (id === "hard" ? [{ id: "easy" }] : []),
-        hasQuestions: () => true,
-        results: [],
-        now: start,
-      }),
-    ).toMatchObject({ skillId: "easy", reason: "class" });
+    expect(student(["hard", "easy"], { hard: [{ id: "easy" }] }).next?.skillId).toBe("easy");
   });
 
-  it("stops the repair of one skill for the day, and never repeats a used question as new work", () => {
-    const wrong = (skillId: string, form: number, at: number) => ({
-      skillId,
-      form,
-      correct: false,
-      at,
-    });
-    const input = {
-      targets: ["class", "other"],
-      prerequisitesOf: (id: string) => (id === "class" ? [{ id: "early" }] : []),
-      hasQuestions: () => true,
-    };
-    const results = [wrong("class", 0, start)];
-    for (let form = 0; form < 4; form++) results.push(wrong("early", form, start + form + 1));
-    expect(nextSkill({ ...input, results, now: start + 10 })).toMatchObject({ skillId: "other" });
-    expect(nextSkill({ ...input, results, now: start + 13 * 3_600_000 })).toMatchObject({
-      skillId: "early",
-      reason: "repair",
-    });
-    for (let form = 4; form < 12; form++) results.push(wrong("early", form, start + form + 1));
-    expect(nextSkill({ ...input, results, now: start + 13 * 3_600_000 })).toMatchObject({
-      skillId: "class",
-      reason: "return",
-    });
+  it("does not repeat a used question, and continues with other work", () => {
+    const s = student(["class", "other"], { class: [{ id: "early" }] }, 2);
+    s.add("class", false).add("early", false).add("early", false);
+    expect(s.next).toMatchObject({ skillId: "class", reason: "return" });
   });
 
-  it("gives class work after each question about an earlier skill", () => {
-    const input = {
-      targets: ["missed", "other"],
-      prerequisitesOf: (id: string) => (id === "missed" ? [{ id: "a" }, { id: "b" }] : []),
-      hasQuestions: () => true,
+  it("gives class work to a student who knows nothing, and does not stop the class skills", () => {
+    const links = {
+      first: [{ id: "a" }],
+      second: [{ id: "first" }],
+      a: [{ id: "b" }, { id: "c" }],
     };
-    const results = [say("missed", false)];
-    const step = () => nextSkill({ ...input, results, now: results.at(-1)!.at + 1 });
-    expect(step()).toMatchObject({ skillId: "a", reason: "check" });
-    results.push(say("a", true));
-    expect(step()).toMatchObject({ skillId: "other", reason: "class" });
-    results.push(say("other", true));
-    expect(step()).toMatchObject({ skillId: "b", reason: "check", target: "missed" });
+    const s = student(["first", "second"], links);
+    const reasons: Reason[] = [];
+    for (let i = 0; i < 40 && s.next; i++) reasons.push(s.answer(false).reason);
+    const asked = Map.groupBy(s.results, (r) => r.skillId);
+    // Each class skill gets a question on the first day, and the repair reaches both roots.
+    expect([...asked.keys()].sort()).toEqual(["a", "b", "c", "first", "second"]);
+    // Two steps of earlier work never come together while a class question is open.
+    const first = reasons.slice(0, 2 * reasons.filter((r) => r === "class").length);
+    expect(first.some((r, i) => i && r !== "class" && first[i - 1] !== "class")).toBe(false);
+  });
+
+  it("continues after many days of misses, and recovers when the student learns", () => {
+    const s = student(["rational"]);
+    for (let day = 0; day < 5; day++) {
+      s.day(day);
+      for (let i = 0; i < 12 && s.next; i++) s.answer(false);
+    }
+    for (let day = 5; day < 20; day++) {
+      s.day(day);
+      for (let i = 0; i < 12 && s.next; i++) s.answer(true);
+    }
+    const last = (id: string) => skillState(s.results.filter((r) => r.skillId === id));
+    expect(["multiply", "factoring", "rational"].map(last)).toEqual(["met", "met", "met"]);
   });
 });

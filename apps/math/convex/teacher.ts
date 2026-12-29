@@ -762,7 +762,9 @@ export const getTeacherDashboardData = internalQuery({
           enrollment &&
           (await ctx.db
             .query("skill_answers")
-            .withIndex("by_student", (q) => q.eq("studentId", student._id))
+            .withIndex("by_student_and_course", (q) =>
+              q.eq("studentId", student._id).eq("courseKey", courseOf(args)),
+            )
             .order("desc")
             .first());
         if (practice && practice.submittedAt <= now)

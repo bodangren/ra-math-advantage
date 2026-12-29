@@ -82,7 +82,7 @@ it("lets the student say that the skill is not known", async () => {
   render(await Practice({ params }));
   fireEvent.click(screen.getByRole("button", { name: "I do not know this yet" }));
   await waitFor(() => expect(fetchMock).toHaveBeenCalled());
-  expect(JSON.parse(fetchMock.mock.calls[0][1].body).answers).toEqual(["?", "?"]);
+  expect(JSON.parse(fetchMock.mock.calls[0][1].body).answers).toEqual([]);
 });
 
 it("says when no practice is due, and does not open a completed course", async () => {

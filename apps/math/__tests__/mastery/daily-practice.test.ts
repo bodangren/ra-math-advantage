@@ -18,9 +18,10 @@ async function school(courseKey: Course, lesson: string) {
     (await w.run("mastery:getNext", { ...scope(student), now: Date.now() })).question;
   const answer = async (correct: boolean, student: Student = "Ana") => {
     const item = await next(student);
-    const answers = question(item.skillId, item.form)!.fields.map(([, key]) =>
-      correct ? String(key) : "?",
-    );
+    // No answers mean "I do not know this yet".
+    const answers = correct
+      ? question(item.skillId, item.form)!.fields.map(([, key]) => String(key))
+      : [];
     const saved = await w.run("mastery:saveAnswer", {
       ...scope(student),
       skillId: item.skillId,
@@ -101,7 +102,7 @@ describe("the required results of the scenarios", () => {
     expect(await states()).not.toContain("difficulty");
   });
 
-  it("offers a review after 80 days, then continues with the class", async () => {
+  it("gives each due review after 80 days, in turn with class questions", async () => {
     const s = await school("im3", "6.1");
     for (let day = 0; day < 2; day++)
       for (let i = 0; i < 8; i++) {
@@ -110,14 +111,22 @@ describe("the required results of the scenarios", () => {
       }
     const known = new Set(rows(s.w).map((row) => row.skillId));
     at(80);
-    const reasons = [];
-    for (let i = 0; i < known.size + 1; i++) {
+    const reviewed = new Set<string>();
+    let last = "";
+    for (let i = 0; i < 2 * known.size + 2; i++) {
       at(80, i);
       const item = await s.next();
-      reasons.push(item.reason);
+      if (!item) break;
+      if (item.reason === "review") {
+        expect(last).not.toBe("review");
+        reviewed.add(item.skillId);
+      } else known.delete(item.skillId);
+      last = item.reason;
       await s.answer(true);
     }
-    expect(reasons).toEqual([...Array(known.size).fill("review"), "class"]);
+    expect(reviewed.size).toBeGreaterThan(0);
+    // A class question about the skill also renews its memory.
+    expect([...known].filter((id) => !reviewed.has(id))).toEqual([]);
   });
 
   it("uses a result from Integrated Math 3 in AP Precalculus", async () => {
@@ -141,7 +150,7 @@ describe("saved answers", () => {
   it("accepts only the question that the server selected, one time", async () => {
     const { w, scope, next } = await school("im3", "6.1");
     const { skillId, form, fields } = await next();
-    const answers = fields.map(() => "0");
+    const answers = fields.map(({ options }: any) => options?.[0] ?? "0");
     const save = (changes: object) =>
       w.run("mastery:saveAnswer", { ...scope("Ana"), skillId, form, answers, ...changes });
     expect(await save({ form: form + 1 })).toBeNull();
@@ -150,6 +159,76 @@ describe("saved answers", () => {
     expect(rows(w)).toHaveLength(0);
     expect(await save({})).toEqual(await save({}));
     expect(rows(w)).toHaveLength(1);
+  });
+
+  it("does not save an entry that is not a number", async () => {
+    const { w, scope, next } = await school("im3", "6.1");
+    const { skillId, form, fields } = await next();
+    const saved = await w.run("mastery:saveAnswer", {
+      ...scope("Ana"),
+      skillId,
+      form,
+      answers: fields.map(() => "invalid"),
+    });
+    expect(saved.invalid).toEqual(fields.map((field: any) => field.label));
+    expect(rows(w)).toHaveLength(0);
+  });
+
+  it("never gives the same question two times, also in reviews", async () => {
+    const { w, next, answer } = await school("precalc", "3.1");
+    for (let day = 0; day < 200; day += 4)
+      for (let i = 0; i < 6; i++) {
+        at(day, i);
+        if (await next()) await answer(i % 5 !== 3);
+      }
+    const asked = rows(w).map((row) => `${row.skillId} ${row.form}`);
+    expect(asked.length).toBeGreaterThan(20);
+    expect(new Set(asked).size).toBe(asked.length);
+  });
+
+  it("keeps a proven objective when the teacher assigns another lesson", async () => {
+    const { w, scope, next, answer } = await school("im3", "6.1");
+    for (let day = 0; day < 12; day++)
+      for (let i = 0; i < 12; i++) {
+        at(day, i);
+        if (await next()) await answer(true);
+      }
+    const proven = async () =>
+      (await w.run("mastery:getObjectives", { ...scope("Ana"), now: Date.now() }))
+        .filter((row: any) => ["proficient", "mastered"].includes(row.state))
+        .map((row: any) => row.name);
+    const before = await proven();
+    expect(before.length).toBeGreaterThan(0);
+    await w.lesson("im3", "6.4");
+    expect(await proven()).toEqual(before);
+  });
+
+  it("does not bring AP Precalculus reviews into Integrated Math 3", async () => {
+    const { w, scope } = await school("precalc", "3.1");
+    await w.lesson("im3", "6.1");
+    await w.ctx.db.patch(w.classes.im3, { startUnit: 6 });
+    const step = async (courseKey: string, correct: boolean) => {
+      const who = { studentId: scope("Ana").studentId, courseKey };
+      const { question: item, today } = await w.run("mastery:getNext", { ...who, now: Date.now() });
+      const answers = correct
+        ? question(item.skillId, item.form)!.fields.map(([, key]) => String(key))
+        : [];
+      await w.run("mastery:saveAnswer", {
+        ...who,
+        skillId: item.skillId,
+        form: item.form,
+        answers,
+      });
+      return { ...item, today };
+    };
+    for (let i = 0; i < 4; i++) {
+      at(0, i);
+      await step("precalc", true);
+    }
+    at(60);
+    const first = await step("im3", true);
+    expect(first.today).toBe(0);
+    expect(first.lesson?.number).toBe("6.1");
   });
 
   it("counts as work on the teacher dashboard", async () => {

@@ -1340,16 +1340,28 @@ export default defineSchema({
     .index("by_user_and_course_and_pair_and_stage", ["userId", "courseKey", "pair", "stage"]),
 
   // One independent first answer to one question of a graph skill. All mastery is calculated
-  // from these rows. The server selects the form. The version names the question generator.
+  // from these rows. The server selects the form, which is the seed of the question.
+  // The version names the question generator.
   skill_answers: defineTable({
     studentId: v.id("profiles"),
+    courseKey: v.string(),
+    reason: v.union(
+      v.literal("review"),
+      v.literal("class"),
+      v.literal("check"),
+      v.literal("repair"),
+      v.literal("return"),
+    ),
     skillId: v.string(),
     form: v.number(),
     version: v.number(),
+    // No answers: the student selected "I do not know this yet".
     answers: v.array(v.string()),
     correct: v.array(v.boolean()),
     submittedAt: v.number(),
-  }).index("by_student", ["studentId"]),
+  })
+    .index("by_student", ["studentId"])
+    .index("by_student_and_course", ["studentId", "courseKey"]),
 
   im3_skill_attempts: defineTable({
     userId: v.id("profiles"),
