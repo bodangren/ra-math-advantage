@@ -1315,12 +1315,12 @@
     "distractor": "14",
     "explanation": "Compute $\\sqrt{36 + 64}$ using the Pythagorean theorem."
   },
-  "m9-l3-q1": {
-    "skill": "Period scaling",
-    "prompt": "Solve $3T = 2\\pi$ for T.",
-    "correctAnswer": "2π/3",
-    "distractor": "6π",
-    "explanation": "Divide both sides by the factor 3."
+  "m9-l3-q1-v2": {
+    "skill": "Horizontal distance",
+    "prompt": "Which expression gives the horizontal distance from $x=-2$ to $x=5$?",
+    "correctAnswer": "5 − (−2)",
+    "distractor": "5 − 2",
+    "explanation": "Subtract the left x-value from the right x-value. The left x-value is negative, so $5-(-2)=5+2=7$."
   },
   "m9-l3-q2": {
     "skill": "Even functions",

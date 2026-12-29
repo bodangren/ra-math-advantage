@@ -101,13 +101,15 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
 
   // Lesson 9-3: Circular and Periodic Functions
   {
-    id: "m9-l3-q1",
+    id: "m9-l3-q1-v2",
     lessonId: "lesson-9-3",
     lessonTitle: "Circular and Periodic Functions",
-    prompt: "What is the period of the function $f(x) = \\sin(4x)$?",
-    correctAnswer: "π/2",
-    distractors: ["4π", "2π", "π/4"],
-    explanation: "Period $= 2\\pi/|b| = 2\\pi/4 = \\pi/2$.",
+    prompt:
+      "For a periodic function, one complete cycle begins at $x=-3$ and ends at $x=8$. What is the period?",
+    correctAnswer: "11",
+    distractors: ["3", "5", "8"],
+    explanation:
+      "The period is the horizontal length of one complete cycle. Subtract the starting x-value from the ending x-value. $8-(-3)=11$.",
     objectiveTags: [],
   },
   {
