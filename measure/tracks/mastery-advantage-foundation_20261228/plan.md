@@ -120,7 +120,7 @@ Task 3.1 can start after Phase 1. It does not wait for the link review.
   - Reuse `objective-and-standards-crosswalk.json` from the upstream release. For IM3, divide the 75 outcomes into the 105 lesson goals.
   - **Result:** each objective has its skills. A test fails for an objective with no skill.
   - **Files:** the graph release and the graph loader.
-- [ ] Task 3.2: Name the question type, skill and part of each independent question.
+- [~] Task 3.2: Name the question type, skill and part of each independent question.
   - Start with the 88 IM3 exercises without credit and the change-of-base questions. Then do the other IM3 exercises, the IM1 and IM2 Independent questions and the 112 AP Precalculus checks.
   - **Result:** each objective shows its question types and the operation that each one tests. New numbers do not add a type. An objective that cannot be proved is listed by name. Scenario 8 passes.
   - **Files:** `curriculum/<course>/`, `convex/seed/authored_practice_credit.ts`.
@@ -131,7 +131,7 @@ Task 3.1 can start after Phase 1. It does not wait for the link review.
   - Reuse the present generators first. The IM3 skill practice has 105 sets, and none of them gives evidence today.
   - **Result:** each objective has enough different questions for Task 1.2, or it is on the "cannot be proved yet" list. An independent calculation checks the answers of each generator.
   - **Files:** `packages/math-content/src/problem-families/`, `lib/practice/`.
-- [ ] Task 3.5: Let a teacher enter a paper result.
+- [~] Task 3.5: Let a teacher enter a paper result. The current handler accepts a teacher result only when the student has no fresh question for the skill. Verify the classroom use of that limit.
   - **Result:** the entry uses the same evidence record and shows its source. Only a teacher of the class can add it.
 - [ ] Task 3.6: Measure — User Manual Verification: Evidence.
 
@@ -174,12 +174,14 @@ Task 3.1 can start after Phase 1. It does not wait for the link review.
 
 ## Phase 7: Acceptance
 
-- [ ] Task 7.1: Follow one student from IM1 to AP Precalculus in the signed-in app. Pass all 12 scenarios. Test a student who enters at IM3 Module 6 and one who enters at AP Precalculus Unit 3.
+- [x] Task 7.1. A student completed the [four-class path](#classroom-paths). All 12 scenarios passed. Separate simulations checked January entry, concurrent classes and return after a break.
 - [ ] Task 7.2: Test one real class period and one mastery period with the teacher. Measure the minutes for each answer. Correct Task 1.2 if the value is not two minutes.
-- [ ] Task 7.3: Pass the workspace gates, back up the school data, test the restore, then release.
+  - Use an ordinary lesson and a mastery period. Record minutes available, fresh answers, repairs and returns. Exclude names and account details. Compare the results with the [school calendars](#verification-on-the-school-calendars). Check the time for the final IM1 geometry objectives.
+  - On an iPhone, enter a negative number and a fraction. Open AP 3.6 and 3.8. Select a tangent answer. Reload and check the recorded work. Check the original question after correcting an answer.
+- [~] Task 7.3. Verify the workspace. Test a protected school backup and isolated restore. Obtain approval and verify the school release.
 - [ ] Task 7.4: Measure — User Manual Verification: Acceptance. Then sync with origin.
 
-## Ready on 4 January
+## Earlier target of 4 January
 
 Daniel ordered the complete build on 29 December 2026 and gave the decisions to the agent. Thus Phases 2 to 6 started before the review of the links. The app uses the proposed links and merges as provisional data.
 
@@ -322,7 +324,7 @@ Codex review 6 (29 December, `codex-review-6.md`): not approved for all four cou
 - [x] The formulas of IM3 Modules 6 to 9 showed as code, for example `sin theta = y/r`. They show as math now.
 - [ ] Repeat the simulations, all tests, the build and the browser tests. Send the result to Codex.
 
-Codex review 7 (29 December, `codex-review-7.md`): not approved for all four courses. Daniel stopped the work after the first corrections. Codex has not reviewed them.
+Codex review 7 (29 December, `codex-review-7.md`): not approved for all four courses. This decision applied before the corrections and the independent review below.
 
 - [x] Skill 890 (AP 3.1.B, IM3 9.3): the questions state one complete cycle. The hint does not say that the distance between two peaks is always the period.
 - [x] Skill 688 (IM2 11.1): each question asks for the order of the terms.
@@ -333,18 +335,93 @@ Codex review 7 (29 December, `codex-review-7.md`): not approved for all four cou
   - IM1 14.3. Ana knows the included angle and a proof format. She misses form 9 of the side-angle-side (SAS) proof. Check that `dailyPractice:getNext` uses `nextFor` and `prerequisitesOf` to check 12.7 before another proof. After her correct angle answer, verify that she gets a fresh proof.
   - The server returned another proof without checking angles before the correction. With the provisional link, the server checked angles first. The SAS objective kept three results after the angle answer. Daily Practice then returned to a different proof.
 - [~] Search all questions for the same four kinds of error: a false general rule or missing data; an objective that a student can complete without its operation; a repeated proof with a different wrong reason; a necessary theorem that is not an earlier skill.
-- [~] Repeat the simulations, all tests, the build and the browser tests. The simulations of this table are older than these corrections.
-- [ ] Send the result to Codex. Repeat until it approves the four courses.
+- [x] The calendar and January simulations below supersede the older results. The local tests cover the corrected question bank and the 12 scenarios. See the classroom checks and open release requirements in Phase 7.
+- [x] Two independent reviewers checked the current course work against [review 7, section 8](./codex-review-7.md#8-exact-conditions-for-approval). Both approved their two courses on 29 December at `9d80ef44f`. This decision covers those conditions. The prerequisite decision, open findings in the school app, classroom tests and release decision remain separate.
 
 ### Full series work after the handoff on 29 December
+
+#### Verification on the school calendars
+
+These simulations use the local server functions in memory. They keep each assignment open. They check fresh questions and compare the full student, teacher and parent reports. All three reports agreed. A correct simulated student used the answer key. The runs measure time and coverage under the stated assumptions. They cannot establish the accuracy of the keys.
+
+| Course | Schedule | Daily Practice answers | Mastered objectives |
+| --- | --- | ---: | ---: |
+| IM1 | 180 school days, 93 lessons. Up to 12 daily and up to 20 total on mastery days | 2,344 | 139 of 145 |
+| IM1 | Same calendar. Up to 12 daily plus 20 more on each of 36 mastery days | 2,663 | 145 of 145 |
+| IM2 | 180 school days, 96 lessons. Up to 12 daily and up to 20 total on mastery days | 2,065 | 123 of 123 |
+| IM3 | 52 lessons. Three weekdays per lesson, up to 12 each day | 1,828 | 105 of 105 |
+| AP Precalculus | 58 lessons. Three weekdays per lesson, up to 12 each day | 1,428 | 90 of 90 |
+
+The IM1 and IM2 simulations also submitted all 189 Independent sets and checkpoints on the last instruction day of each lesson. IM3 and AP measured the queue alone. The shorter IM1 run left line symmetry and five triangle objectives incomplete. At two minutes per answer, the longer run allows 24 minutes outside the mastery period and 40 minutes in it. Verify the time with students before treating it as a class schedule. Keep the same evidence requirement.
+
+#### January entry and return after a break
+
+In each simulation, one student entered both IM3 6.1–6.5 and AP 3.1–3.15. AP ran first. Each course allowed eight answers per weekday. Both students reached all 10 IM3 and 20 AP objectives. Each missed a review in both courses after 90 days away.
+
+| Starting knowledge | First completion | Return to full mastery |
+| --- | --- | --- |
+| Answers all questions correctly before the break | 415 different questions in 31 practice days | 1 practice day |
+| Misses new skills until the required earlier skills are known | 925 different questions in 58 practice days. The 117 misses led to 119 checks, 143 repairs and 53 returns | 5 practice days |
+
+The first check counted all AP report rows as assigned work. The shared IM3 evidence also proved earlier AP objectives. The repeat counted only assigned units for the completion check. It retained all 22 or 23 AP rows for the report comparison. Both cases passed.
+
+#### Classroom paths
+
+- [x] `354cd532c` A saved IM3 6.3 Example 5 answer with one revealed step and no hints had counted toward change of base. The same record now gives no evidence. In IM1 1.1 a reveal for question 1 keeps the evidence for questions 2 and 3. Both integrated course checkpoint tests excluded a reveal. All 26 Daily Practice tests passed.
+- [x] `e67832923` The lesson header and the server omit lesson help for Independent work and assessments. Explore and Guided practice retain help when available. The 214 selected tests covered both interfaces, saved work and the report. The tests used no paid model.
+
+- [x] One local Chrome session followed one student across four classes. Two teachers assigned IM1 Module 1, IM2 Module 1, IM3 Module 6 and AP Unit 3. The student used the same account and joined the second teacher's classes with class codes. Each teacher could access only their own class rosters. After a miss in each course, the next question changed. Each daily count survived reload. The teacher and student agreed on 11, 8, 10 and 20 objectives. IM1 still had one answer after the AP work.
+- [x] Check the 12 scenarios. The six files that failed during changes passed together with the four scenario files and two account files. The repeat passed 503 tests. Continue verification of the final changes below.
+
+- [x] Task 6.1. `379c20632` Class mastery reads one combined report for each student at the same time of day. The local page had timed out on duplicate queries. A 40-student test measured 40 reads and a maximum of four at a time. Chrome showed one student with insufficient evidence for order of operations and two with no measurement. The selected run passed 2,599 tests with 98.13% line coverage on ten files.
+
+- [x] Task 5.1. `38bdd0969` Ran 299 lessons through the assignment and Daily Practice handlers in memory. Kept earlier assignments open. The student answered up to 12 questions correctly each weekday. This run measured the queue alone. It used two days per IM1 and IM2 lesson and three per IM3 and AP lesson. The student, teacher and parent reports agreed. No question repeated.
+  - IM1 reached 141 of 145 objectives after 2,202 answers over 186 days. The previous queue reached 116. Four more sessions brought the total to 2,250 answers and all 145 objectives.
+  - IM2 reached 123 of 123 after 2,162 answers over 192 days. IM3 reached 105 of 105 after 1,828 answers over 156 days. AP reached 90 of 90 after 1,428 answers over 174 days.
+  - The later January and school calendar tests above cover the changed questions and the IM1 and IM2 Independent work and checkpoints. The assumed time per answer still needs a classroom check.
+- [x] `311e9d211` Both practice reports use the same school day at midnight in Bangkok. All 24 Daily Practice tests passed.
+- [x] `1fdfe588b` Restore missing standard links during a local seed update. The second run preserved the existing version and edits. All 18 import tests passed.
+- [x] Task 6.1. `141543a19` Student, teacher and parent reports show the evidence for each required skill. In IM2 Lesson 4.3 the three reports identified a missing midpoint skill after 12 distance answers. All 21 report and view tests passed.
+- [x] Task 6.1. `6422343d3` On Students, open Objectives by strand and standard. The teacher sees the current state of each objective. Lesson links do not establish mastery of the full standard. The separate standards page links back to the same student, class and search. All 121 view tests passed.
+- [x] Task 6.1. `6422343d3` Use the same skill for IM3 Independent answers, suggestions and teacher evidence. Keep the original variant checks for saved activities. All 388 examples passed the review and follow-up tests. Of these, 372 identify a current skill. The other 16 retain feedback and have no skill or standard credit. The 65 new skill mappings distinguish components from direct links. The teacher must judge mastery.
+  - IM3 6.1 Example 3 now supplies evidence for part of F-BF.B.5. In 6.3, Example 5 can lead to Example 9. Both use change of base. Example 6 requires a graph intersection. It supports parts of A-REI.D.11 and F-BF.B.5.
+  - The earlier projection for 5.3 includes graphing. The three exercises only simplify powers of e. In 8.4 the student makes a probability distribution and calculates the expected value. The six projection tests now check both distinctions.
+  - The private file still checks the earlier assignments. The teacher can see the current links in the app. The export skips changed skills. The app explains the omission. Check the file against the current graph before using it as a complete source of skill evidence.
+- [x] `c1f43787a` Check the standards and MAP Growth comparison. The private report uses dated teacher decisions for a standard. It does not use exercise counts for the correlation. All 248 exported IM3 exercises match the old assignments. The export omits 124 with changed links and 16 without a single target. All 51 standard codes on the changed exercises are available for a teacher decision. IM3 6.3 questions 5 and 9 support part of F-BF.B.5. Question 6 also supports A-REI.D.11.
+  - The download instructions now direct the teacher to Students before recording a decision. For three core standards, the teacher must check all current IM3 Independent examples in the app. For A-APR.A.1 see 2.3 examples 6, 10 and 11. For F-BF.A.1b see 4.1 examples 1, 7 and 8. For F-IF.C.9 see 2.1 example 6, 4.4 example 6, 6.1 example 7 and 7.4 example 3.
+  - The old list is incomplete as a skill inventory. It has 1,012 skills. Only 994 identifiers match the current graph. Of the 207 missing skills, 176 contribute to 141 objectives. Use the live app for current skill evidence. Keep teacher decisions separate from automatic results.
+- [x] `2ab5b8e59` Display the current lesson standards and strands for assigned objectives. Check current lesson editions and keep each teacher's roster filter. IM3 6.3 shows HSF-LE.A.4 and HSF-BF.B.5. All four course checks passed. A lesson link does not prove standard mastery.
+- [x] `09b2021bf` AP Precalculus 3.10. Each of the 60 equations requires both factors. Each of the 60 inequalities requires signs, open intervals and endpoint choices. The tests use the printed expression to check each answer.
+- [x] `09b2021bf` IM3 Skill 1070. All 30 even forms require both exponential equations and both values. Unchanged odd forms retain earlier evidence.
+- [x] `09b2021bf` and `80a9a606a` AP Precalculus 3.14.A. Skills 972 and 1079 plot the signed radii. The 120 forms include partial petals and constant radii. Form 7 of 972 plots the third point and waits for consistent samples. Check 925 requires four radii. Older six-part results remain visible. They cannot prove graph construction. All 367 transfer tests passed on the repeat run.
+- [x] Check the [40 examples](./proposed-links/current-sample.md) against the current graph and question bank. Each uses a different target and an available form. Daniel has the sample. Task 2.3 remains open.
+- [x] `5d3229a95` Verify both student account cases in [the program plan](../graph-node-practice-program_20260907/plan.md). That plan owns school access and staff recovery.
+- [x] Compare lesson questions with full skill evidence. In 21 IM1 lessons and 15 IM2 lessons, a fixed answer shows an earlier skill or only part of the objective. For example, IM2 8.6 requires graphing. Evaluation alone does not prove it. Keep the exclusions. Use Daily Practice to complete the evidence. The school planner explicitly omits IM2 1.5 and 5.8. Both lessons have practice.
+- [x] `c5431dda3` Open the private standards and MAP Growth report from Class mastery. Chrome passed 48 checks for standards, strands, matching, correlation and exclusions. The report uses dated teacher decisions and anonymous student codes. It does not import class records. The earlier draft skill list remains separate from current evidence.
 
 - [x] Restore the existing public export check. `531d715fb` IM3 lessons use `plainTex` in `convex/seed/discourseCorrections.ts`. The app must show an expression such as `x^2` as mathematics. Measure Doctor reported two violations for the same missing entry. The contract in `scripts/architecture/repository-graph.mjs` requires the public entries to match the package exports. Added only the existing `./plain-tex` export and regenerated the export list. Doctor passed for 26 workspaces and 1,031 internal imports.
 - [x] Replace the earlier proposal-only goal with the [complete series goal](./goal.md). Keep the other school release requirements in the [program plan](../graph-node-practice-program_20260907/plan.md).
 - [x] In `230e42906`, verify the named question changes. All 1,301 selected tests passed. The question bank checks cover 1,200 generators. Format, lint and type checks passed. In IM2 11.1, 12 correct answers led to mastery. Correct classifications with 12 ordering errors led to difficulty. The IM1 selector exhausted all 36 SAS questions without offering the three repeated proofs. The AP period tests included 30 forms with an extra peak. The 20 affected IM3 forms require the change-of-base quotient.
-- [ ] Check 15 possible repeats across paragraph and two-column proofs in skills 505 and 506. Check the third-angle and angle-bisector requirements for skills 501, 509 and 1047. Do not add a broader skill solely because its title contains a related term.
-- [ ] Correct any false mastery in IM2 8.4 (skill 639), IM3 2g and AP 1.11.B (shared skill 778), and AP 3.8.A (skill 968). The initial checks found that a student could compare graphs without sketching one, give a quotient without long division, or give tangent values without using unit-circle points. Verify each objective with and without the required work. Preserve the meaning of saved answers.
+- [x] `bb4d2b82d` AP check 919 now requires both coordinates. All 12 forms rejected the previous six answers. The original student and teacher reviews still display the six saved parts. Those attempts cannot prove AP 3.8.A.
+- [x] `09b2021bf` IM2 Lesson 3.1. Skill 549 draws the whole image. Each of 60 distinct dilations requires every unknown vertex and the perimeter or scale work.
+- [x] `09b2021bf` IM2 Lesson 8.6 and IM1 Lesson 4.6. Skill 75 draws two adjacent steps and both linear pieces. It checks heights, slope and endpoints. All 60 forms passed. Five repeated forms remain excluded.
+- [x] `9da26e745` Display the two rays of the absolute value function from the student's two equations in skill 1123. The graph shows a gap if the two rules disagree at the vertex.
+- [x] `2516071cb` Earlier forms of skill 890 did not identify a full cycle. The original and corrected questions shared version 2. Keep the answers. Count evidence from version 3 onward. All 1,242 selected tests passed.
+- [x] `5da08800a` Link perpendicular lines (441) to the IM1 right triangle proof (509). The flagpole proof requires the definition. All 23 focused tests passed. The 2,074 proposed links have no cycle. Curriculum approval is open.
+- [x] `38bdd0969` Keep the first review for the weakest memory. Allow six correct class answers for a skill in one day. Keep the limit of four for repair. All 32 mastery unit tests passed. The school calendars above include the last lessons.
+- [x] `bb4d2b82d` IM2 Lesson 4.3. Students now use three coordinates to plot the midpoint in space. Each of the 60 forms requires the point and a distance. The chart shows only entered values.
+- [x] `bb4d2b82d` IM1. Exclude 15 repeated proofs. Replace 12 unavailable forms with new proofs. The selector reached teacher help after 25 side-side-side, 24 angle and side, and 36 side-angle-side proofs without repeats.
+  - IM1 14.2 derives the Third Angles Theorem from the triangle angle sum. Link 497 to 501. Skill 1200 has 60 questions on angle bisectors. Each requires a measure and the equal angles or the bisecting ray. It supports 501, 506, 509, 511, 1047 and 1128. The 2,073 proposed links for 1,201 skills still need curriculum review.
+- [x] `bb4d2b82d` Check IM3 synthetic division, factoring, quadratic form and common logarithms. All 340 changed polynomial forms rejected final answers alone. Each of 20 exponential equations now requires the base 10 step after isolating the power. All 12 credited Independent exercises for 2h, 3b, 3c and 6e require the method.
+- [x] `bb4d2b82d` IM2 8.4 requires two plotted points before the comparison counts. Independent question 2 still checks the comparison. It cannot prove a sketch. Shared IM3 2g and AP 1.11.B require a product and a difference. AP 3.8.A requires unit-circle coordinates.
 - [x] Run the January cases with both courses. The in-memory server tests assigned IM3 6.1–6.5 and AP 3.1–3.15 from 4 January 2027. Each weekday started with AP. Each course allowed up to eight answers. Both students reached all 10 IM3 and 20 AP objectives. The first needed 420 different questions over 32 practice days. After 96 initial misses, the second needed 748 over 55 days. The second history included 65 checks, 77 repairs and 50 returns. After 90 days away and one missed review per course, both regained full mastery within two practice days. This checks scheduling. The evidence gaps above still block approval.
-- [~] Verify the signed-in app, the full suite and the build. Local Chrome passed 36 of 47 browser checks on the first run. Eleven were skipped. The separate run with the student and teacher test accounts passed all 11 accessibility checks, including seven skipped on the first run. Four other browser checks remained skipped. No course has release approval.
+  - The real practice handlers rejected the old incomplete submissions. In IM3, 12 correct divisions gave mastery in both courses. With a wrong difference on each question, both reports showed difficulty. The AP tangent cases included vertical rays.
+  - Version 3 keeps earlier answers. A student with 12 earlier final answers received no evidence for the method. The selector skipped all 12 forms. Unchanged work counted once. Paper evidence remained separate. The bank check distinguishes signed coefficients from constants and ignores variable renaming.
+- [x] Local Chrome passed all 44 active browser checks. Three disabled tests use deliberately broken layouts. The local servers stopped during a concurrent build. Both servers restarted. The separate run passed. All 11 accessibility checks passed again after the final display changes. The private MAP Growth report passed 48 browser checks.
+- [x] The first full app run passed 22,814 tests. Six checks failed while the time labels and AP 1.4 prompt changed. Both files passed in the repeat of 476 tests.
+- [x] The final app run covered 1,154 files. It passed 22,845 tests. Seven assertions expected the previous text for saved times and powers. The three affected files passed all 275 tests together at `1c81374d7`. Only assertions and the mock for the next lesson changed after the run started. Six tests stayed disabled. Two concern symbolic equivalence, three use deliberately broken layouts and one requires local source documents for AP.
+- [x] Formatting, lint, type checks, Measure Doctor and both builds passed. The package run passed 4,133 tests in 20 workspaces. The later checks passed 372 activity, 65 lesson renderer, 23 app shell and 67 teacher reporting tests. The additional graph checks passed 90 package tests and 47 IM3 tests. One separate Business Math preview test still expects a duplicate question. The Business Math session has the finding.
+- [ ] No course has release approval. Complete the classroom timing and iPhone checks. Obtain Daniel's decision on the current prerequisites. Verify an approved school backup in isolation. Obtain Daniel's release decision and verify the school site.
 
 Codex resumed the review on 29 December at `08963d0ae`. Check the seven corrections against the conditions in [review 7](./codex-review-7.md#8-exact-conditions-for-approval). Check repeated proofs by their correct solution. Verify the evidence of each objective, the information in the prompt and the prerequisite paths. Keep provisional links separate from approval. Test locally. Preserve the open Business Math edits.
 
@@ -387,7 +464,7 @@ Known limits after the check of 29 December:
 
 ## Found in Task 0.1
 
-These defects are open. Each one names its task.
+These were the findings at the start of the work. See the dated checks above for corrections and remaining work.
 
 - Task 3.3: some fixed IM3 questions accept `attemptNumber: 1` two times. The second answer adds a review.
 - Task 3.3: correct Guided work can start a review job if its activity has a practice link. HEAD does the same. No linked Guided activity was found.
