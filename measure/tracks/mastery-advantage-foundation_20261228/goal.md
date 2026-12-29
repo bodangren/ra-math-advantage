@@ -1,44 +1,24 @@
-Goal: complete Phase 0, Phase 1, and the proposals of Tasks 2.1 and 2.2 in measure/tracks/mastery-advantage-foundation_20261228/plan.md. Then stop for Daniel. Use workflows.
+# Complete the high school math series
 
-READ FIRST, yourself, in full: that plan, spec.md, rules.md, and measure/reports/mastery-advantage-engineering-review-2026-12-28.md. Give each agent the rules that its task needs.
+Deliver one classroom-ready app in `apps/math` for Integrated Math 1 (IM1), Integrated Math 2 (IM2), Integrated Math 3 (IM3) and AP Precalculus. Complete and verify **every unit of all four courses**. Aim for readiness on 1 January 2027. The first January classes start at IM3 Module 6 and AP Precalculus Unit 3. Students must also be able to start earlier or later.
 
-THE SYSTEM
-- IM1, IM2, IM3 and AP Precalculus are one progressive graph. 4 January is only an entry point. Never limit the graph work to the first units.
-- Chain: question > question type > skill > objective > mastery > next question and reports.
-- Proficiency comes from independent answers. Memory comes from the scheduler. Never use one as the other.
-- No grades, scores or percentages. Report only mastery.
-- The server records the seed and generator version of each question. A repeated type and seed is not new evidence. A fixed exercise never returns in Daily Practice.
-- One graph, one evidence record, one mastery calculation, one queue. Add no parallel system.
+## What students and teachers must be able to do
 
-HOW TO WORK
-1. Before each task, write in the plan: the required result, the real code path, and a student example with numbers. If you cannot, do not start.
-2. Use one workflow for each task, with fewer than 10 agents. Read its result before you start the next one.
-3. Give each agent a narrow task, owned files and a result to prove. Two agents never edit the same file.
-4. A different agent tries to disprove each result. Then check the central claim yourself through the real server function. A passing test or an agent report alone is not proof.
-5. If the facts disagree with the plan, stop that task, correct the plan and say so. Do not work around it.
-6. Make the smallest change. Reuse first. Add no dependency, hash, manifest or audit record.
+1. **Teach and learn each lesson.** Finish the unified app migration. Check the scope, sequence and mathematics of each course. Finish all worked examples, Guided practice, Independent practice, practice sets, assessments, answer checks and feedback. Verify that each task requires the operation that it claims to test. Check text, notation, graphs, phone entry, accessibility and recovery of saved work.
+2. **Use one continuous learning history.** Finish Mastery Advantage across all four courses. Use one knowledge graph, one evidence record, one mastery calculation and one practice queue. Verify prerequisites within and across courses. Review the proposed links and obtain the required curriculum approval. Keep unexamined prerequisites visible as unknown.
+3. **Learn from each answer.** Check each part. Count a fresh independent answer once for the skill it demonstrates. Keep Guided work formative. Keep assisted work, answer reveals, retries and renamed repeats out of independent evidence. Store the question seed and generator version. Preserve earlier answers when questions change.
+4. **Get the right next question.** Use a mistake to check likely gaps. Teach and practice the missing skill. Return to a fresh question on the original target. Let a student demonstrate prior knowledge and advance without repeating work. Balance classwork, repair and review. Test direct entry, concurrent courses and return after a break.
+5. **Track learning objectives.** Each objective requires specific skills. Independent practice of those skills supplies evidence toward that objective. Teachers must see which objectives each student has learned, which need more evidence and which need review. Show the skills that explain a gap. A correct prerequisite answer alone does not prove the target. Apply the same rules to student, teacher and parent reports. Report mastery without exercise grades or percentages.
+6. **Report progress.** Connect objectives and evidence to Common Core standards and strands. Report individual standard mastery and strand progression. Support comparisons and correlations with matched NWEA MAP Growth results for the Integrated Math 1, 2 and 3 course-specific tests. Keep unmatched results separate.
+7. **Run real classes.** Verify sign-in, enrollment, multiple teachers with separate class access, assignments, submissions, reports and saved progress. Protect student records.
 
-ORDER
-- Task 0.1: finish the cleanup. Connect class start before you remove the old page. Review the "Hold" files and list a decision for each.
-- Task 0.2: remove the false mastery labels.
-- Task 1.1: check the effect on the English work first. If a rule changes its behavior, stop and ask Daniel. If not, revise the specification from rules.md.
-- Task 1.3: write the 12 scenarios through real server functions. Mark each one that fails today with it.fails and its reason.
-- Task 2.1: cover all 1,012 skills. Two solvers work separately on each skill and do not see the other list. Keep each disagreement.
-- Task 2.2: propose a decision and a reason for each duplicate group.
-- All graph output is a proposal. No agent approves a link.
+## How to verify completion
 
-LIMITS
-- Do not push, deploy, seed, or change production data. Do not run npm install or destructive git commands. No paid model or generation services.
-- Do not touch apps/bus-math-v2, stash@{0} or the Codex worktree.
-- Commit each verified task locally. Stage only its files by name. Before each commit, run format:check, lint, typecheck and the relevant tests.
-- Write documents in Simplified Technical English. Update plan.md before and after each task.
-- Do not start Phase 3 or later.
+Use the [active plan](./plan.md), [specification](./spec.md) and [mastery rules](./rules.md). Continue the [school app work](../graph-node-practice-program_20260907/plan.md) in its existing track. Resolve the [high school review](../../reports/complete-review-hs-math-2026-12-28.md) and later independent reviews. Keep one owner for each change.
 
-STOP AND ASK if a decision belongs to Daniel, if scope must grow, or if the same check fails three times. Continue with independent tasks.
+- Demonstrate each fix with a concrete student example through the real application path. Reuse existing code and tests. Split independent tasks across agents when useful. Check their results.
+- Verify the full question bank, all four course simulations, the 12 acceptance scenarios and signed-in browser journeys. Check both correct and incorrect work. Verify the resulting practice and reports. Run the full tests, formatting, lint, type checks and build.
+- Obtain independent review of all four courses. Resolve blockers. Record open decisions and required manual checks. No automated check grants curriculum approval.
+- Keep Business Math work separate. Stage only the files for the current task. Follow Measure. Batch Convex changes locally. Protect existing data. Verify a backup and isolated restore before a production change. Follow the release plan and Daniel's release approval. Verify the school site after release.
 
-DONE when all of this is shown in the conversation:
-- Tasks 0.1, 0.2, 1.1 and 1.3 meet their results in the plan, or a task waits for a named decision from Daniel.
-- Full tests, lint, typecheck and build output are shown. Each failure has a cause.
-- All 1,012 skills have two solutions. A table gives the agreed links, disagreements, missing skills and duplicates, with counts for each module.
-- Daniel has a short list: the disagreements, a sample from each module, and the open decisions.
-- The report says plainly what is not done. The manual verification tasks stay open for Daniel.
+The goal is complete only when the whole series meets these requirements. Record unfinished work explicitly.
