@@ -29,18 +29,16 @@ describe("PhaseContainer", () => {
       expect(wrapper.className).toMatch(/bg-/);
     });
 
-    it("uses the IM3 light foreground on the phase section", () => {
+    it("uses the current theme for dark phase panels, labels and answers", () => {
       const { container } = render(
         <PhaseContainer phaseType="explore">
           <p>content</p>
         </PhaseContainer>,
       );
       const section = container.querySelector("section");
-      expect(section).toHaveClass(
-        "[--foreground:0.13_0.016_45]",
-        "text-foreground",
-        "[--card:1_0_0]",
-      );
+      expect(section).toHaveClass("dark:bg-card", "dark:border-border", "text-foreground");
+      expect(section?.className).not.toMatch(/--foreground:|--card:/);
+      expect(screen.getByText("Explore")).toHaveClass("dark:text-foreground");
     });
 
     it("keeps KaTeX on the IM3 foreground in the phase section", () => {

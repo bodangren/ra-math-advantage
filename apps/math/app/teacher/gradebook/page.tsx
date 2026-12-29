@@ -236,11 +236,11 @@ export default async function GradebookPage({ searchParams }: PageProps) {
 
       <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground pt-2">
         <span className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded bg-green-100 inline-block" />
+          <span className={`w-3 h-3 rounded inline-block ${cellBgClass("green")}`} />
           Completed
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded bg-yellow-100 inline-block" />
+          <span className={`w-3 h-3 rounded inline-block ${cellBgClass("yellow")}`} />
           In Progress
         </span>
         <span className="flex items-center gap-1.5">
