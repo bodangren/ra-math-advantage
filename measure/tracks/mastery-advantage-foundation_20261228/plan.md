@@ -185,12 +185,17 @@ Daniel ordered the complete build on 29 December 2026 and gave the decisions to 
 This is the state in `apps/math`. It is local. It is not released.
 
 - **Graph:** `curriculum/skill-links.json` holds 994 skills, 2,508 links and the merged IDs for all four courses. `lib/mastery/graph.ts` is its only reader. The status is "provisional" until Task 2.3.
-- **Questions:** `lib/practice/skill-questions/` has 12 forms for each of 193 skills. The 112 AP Precalculus checks supply their 12 seeds. Each skill of IM3 Module 6 and AP Precalculus Unit 3, and each earlier skill that they need, has questions. Separate checkers solved all 2,316 new questions without the keys and found no wrong key. They corrected faults in the text and in the cases.
+- **Questions:** `lib/practice/skill-questions/` has 12 forms for each of 292 skills. The AP Precalculus checks supply their 12 seeds. Each skill of IM3 Modules 6 to 9 and AP Precalculus Units 3 and 4, and each earlier skill that they need, has questions. Each objective in these units can be measured. Separate checkers solved all 3,504 questions without the keys and found no wrong key. They corrected faults in the text and in the cases. Some skills about studies, samples and causes have only choice fields. Daniel must read these questions before IM3 Module 7.
 - **Evidence:** the table `skill_answers` holds the student, skill, form, generator version, answers and time. The server selects the form and accepts only that question. The first answers to AP skill checks are also evidence.
 - **Mastery:** `lib/mastery/state.ts` calculates the seven states from the answers. Nothing is stored.
 - **Next question:** `lib/mastery/next.ts` has one rule for class work, reviews, repair and entry in the middle of a course. Daily Practice for IM3 and AP Precalculus uses it.
 - **Reports:** "My skills", the parent page, the teacher page of one student and "Class mastery" show the same state and the number of answers.
 - **Checks:** 14 questions in each course through the local app with a signed-in student. The student entered at Module 6 or Unit 3. A miss led to earlier skills and then back to the class skill.
+
+- **Full tests:** 22,421 tests in `apps/math` passed. Two tests failed because their test database had no `take` function. They pass after the correction. The ten accessibility checks of student and teacher pages pass. The two keyboard checks of the older standard scores did not run to the end, because the local data has no such scores.
+- **Release rehearsal:** a separate local database started with the school release `da62dcca8`, one saved answer for each of 1,644 activities and 814 written responses. The new schema and one content update changed no answer, response, progress row, class or account. A second update changed only times. The school build passes `scripts/pilot/release.ts`. The upload is 4.9 MB compressed. Nothing was uploaded.
+
+To release, follow the [runbook](../../archive/math-pilot-fastlane_20261126/deploy-runbook.md) from a clean checkout. Export the school database first.
 
 Agent decisions (Daniel can reverse each one):
 
