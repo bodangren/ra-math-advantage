@@ -318,6 +318,18 @@ Codex review 6 (29 December, `codex-review-6.md`): not approved for all four cou
 - [x] The formulas of IM3 Modules 6 to 9 showed as code, for example `sin theta = y/r`. They show as math now.
 - [ ] Repeat the simulations, all tests, the build and the browser tests. Send the result to Codex.
 
+Codex review 7 (29 December, `codex-review-7.md`): not approved for all four courses. Daniel stopped the work after the first corrections. Codex has not reviewed them.
+
+- [x] Skill 890 (AP 3.1.B, IM3 9.3): the questions state one complete cycle. The hint does not say that the distance between two peaks is always the period.
+- [x] Skill 688 (IM2 11.1): each question asks for the order of the terms.
+- [x] Skill 995 (IM3 6f): each question asks for the change of base.
+- [x] Skill 1047 (IM1 14.3): the repeated forms 34, 50 and 58 are skipped.
+- [x] Daily Practice shows the name of the skill only after the answer. It shows "Partly correct". Skill 543 asks for an estimate of the angles.
+- [ ] Add the missing link from skill 471 to skill 1047 (angles of parallel lines).
+- [ ] Search all questions for the same four kinds of error: a false general rule or missing data; an objective that a student can complete without its operation; a repeated proof with a different wrong reason; a necessary theorem that is not an earlier skill.
+- [ ] Repeat the simulations, all tests, the build and the browser tests. The simulations of this table are older than these corrections.
+- [ ] Send the result to Codex. Repeat until it approves the four courses.
+
 Simulation with the graph and the rules after review 2. It uses 12 Daily Practice questions each day and no lesson work. "Proven" counts proficient, mastered and review due.
 
 | Course | All correct | Starts with nothing |

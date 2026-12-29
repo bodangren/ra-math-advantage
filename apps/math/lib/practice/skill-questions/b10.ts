@@ -578,7 +578,11 @@ const DOUBLE = [
     [4, 2],
     [1, 0],
   ],
-  [[4, 3]],
+  [
+    [2, 3],
+    [4, 1],
+    [1, 0],
+  ],
 ];
 const classifyPolynomials = rotate(
   (i) => {
@@ -604,14 +608,36 @@ const classifyPolynomials = rotate(
     const [a, b] = at(["nq", "xy", "ab"], i);
     const cs = es.map((_, k) => at(signed, i * 7 + k * 5));
     const first = es.reduce((best, e, k) => (e[0] > es[best][0] ? k : best), 0);
-    const text = sum(...es.map((e, k): [number, string] => [cs[k], mono(a + b, e[0], e[1])]));
+    const write = (order: number[]) =>
+      sum(...order.map((k): [number, string] => [cs[k], mono(a + b, es[k][0], es[k][1])]));
+    const all = es.map((_, k) => k);
+    const text = write(all);
+    const ordered = all.toSorted((j, k) => es[k][0] - es[j][0]);
+    const others = [
+      ordered.toReversed(),
+      all.toSorted((j, k) => es[k][1] - es[j][1]),
+      [ordered[1], ordered[0], ...ordered.slice(2)],
+      [...ordered.slice(0, -2), ordered.at(-1)!, ordered.at(-2)!],
+    ].map(write);
+    const wrongSigns = [[ordered[0]], ordered.slice(1), ordered].map((changed) =>
+      sum(
+        ...ordered.map((k): [number, string] => [
+          changed.includes(k) ? -cs[k] : cs[k],
+          mono(a + b, es[k][0], es[k][1]),
+        ]),
+      ),
+    );
+    const wrong = [...new Set([...others, ...wrongSigns])]
+      .filter((o) => o !== write(ordered))
+      .slice(0, 3);
     return q(
-      `The polynomial ${text} has two variables. Classify it. Then ${es.length > 1 ? `write it in descending powers of ${a}` : `look only at the powers of ${a}`}.`,
+      `The polynomial ${text} has two variables. Classify it. Then write it in descending powers of ${a}.`,
       [
         pick("Name by the number of terms", NAMES, NAMES[es.length - 1]),
         ["Degree of the polynomial (total degree)", Math.max(...es.map((e) => e[0] + e[1]))],
         [`Degree in ${a} when ${b} is a constant`, es[first][0]],
         [`Coefficient (number only) of the term with the greatest power of ${a}`, cs[first]],
+        choice(`The polynomial in descending powers of ${a}`, write(ordered), ...wrong),
       ],
       "The total degree of a term is the sum of the exponents of its variables. The greatest total degree is the degree of the polynomial.",
     );
