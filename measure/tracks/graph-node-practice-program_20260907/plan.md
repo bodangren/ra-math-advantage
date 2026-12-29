@@ -6,6 +6,8 @@ Read [spec.md](./spec.md) and [investigation.md](./investigation.md).
 
 ## Change of 28 December 2026
 
+- [x] Task 3.6. `6a6b556d6` The [teacher guide](./hs-curricular-coherence-review.md#check-progress-before-the-last-unit-test) now separates the earlier list of 1,012 skills from the current graph of 1,201 skills. The ten report labels match the app. The [four calendar trials](../mastery-advantage-foundation_20261228/plan.md#verification-on-the-school-calendars) at `5b7b699eb` match the guide. IM1 needed five extra sessions in the trial with one miss in 20. Check the time with a class.
+
 - [x] `f5df4f220` and `8f06d3e0e` Check all initial assessments and retakes. IM1 has 186 questions. IM2 has 192. IM3 has 134. AP has 222. Check the directions, calculations, solutions, criteria and follow-up links.
   - IM3 now asks for all three rows in synthetic division and substitution. The student shows the reciprocal in rational division and factors the quadratic after substitution. The key accepts elimination in either order. It keeps the original exclusions after simplification.
   - AP now uses a full cycle and its single maximum or minimum to explain the least period. The hyperbola tasks specify the interval. A sign error in Topic 2.1 leads to a sequence with alternating signs.

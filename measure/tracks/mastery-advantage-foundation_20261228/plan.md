@@ -351,6 +351,14 @@ Codex review 7 (29 December, `codex-review-7.md`): not approved for all four cou
 
 #### Verification and open decisions
 
+- [x] At `5b7b699eb`, local Chrome passed all 45 enabled checks with retries off. Three disabled checks use deliberately broken layouts. The 391 focused tests passed in 45 files after the last change to the queue. Formatting, lint, type checks, architecture and both builds passed. Wrangler could not write its local log during the app build. The build completed.
+- [x] Task 7.1. All four [calendar trials](#verification-on-the-school-calendars) passed at `5b7b699eb`. The reports agreed. With one miss in 20, IM1 needed 2,380 Daily Practice answers and five extra sessions of 12. The other three schedules did not change. The figures match the teacher guide. The simulations cannot verify classroom timing.
+- [x] The high school run started at `cb0d0b746`. All 1,163 test files passed with 23,111 tests. Six tests stayed disabled. Two check symbolic equivalence. Three use deliberately broken layouts. One requires the original AP source files. The changed tests ran separately after this run started.
+- [x] Task 4.3. `ce5a84d05` Use the choices on each question and the recency weights in section 18.2. The checks cover all 72,060 Daily Practice forms. The probability changes by form for 94 skills. IM1 3.5 and IM2 8.3 now show mastery after a miss on form 0 and correct answers on forms 1 to 11 over three days. IM1 1.2 now shows “Not yet proficient” with a miss on form 4. Student, teacher and parent reports agree.
+  - Some early development questions changed options under version 2. For example, the third end behavior question used four choices and later used three. The record has no field for this difference. Keep the answers. Use the current choices when calculating the probability of a correct guess. This can affect a result close to the proficiency limit.
+- [x] Task 5.1. `d8bbad932` In AP 2.14.A, a student missed subtraction in IM1 and missed the logarithmic model. Check substitution if the student has zero or one prior correct answer. After success, return to a new model. If both methods fail, repair one. All 240 checks of 37 groups on 35 target skills passed. The checks used zero, one and two prior successes for each possible method.
+- [x] Task 6.1. `5b7b699eb` A parent whose last link was removed saw a message about a pending request. The parent now sees “No students linked yet.” The page makes no student report request. A pending link still shows the approval message.
+
 - [x] Task 7.1. The [school app track](../graph-node-practice-program_20260907/plan.md#change-of-28-december-2026) verified the 734 test and retake questions. `f5df4f220` and `8f06d3e0e` align the requested work and the teacher checks. The printed forms do not give automatic credit.
 - [x] Task 7.1. `f16d7fb4b`, `ef546e1f3`, `d76a60a91` and `141f095e7` correct the written follow-ups. The [school app checks](../graph-node-practice-program_20260907/plan.md#change-of-28-december-2026) cover 161 Integrated Math standards, 189 Independent papers, 189 confirmations, 88 IM3 exercises and 112 AP skills. The paper tasks leave original submissions and skill credit unchanged. All 1,910 tests in the 44 affected suites passed. The full app test counts below predate these changes.
 
@@ -413,14 +421,14 @@ Codex review 7 (29 December, `codex-review-7.md`): not approved for all four cou
 
 | Course | School days | Assigned work | Daily Practice answers | Misses | Mastered by the end | Extra sessions of 12 | Mastered after extra practice |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| IM1 | 180 | 93 Independent sets and 93 checkpoints | 2,374 | 118 | 141 of 145 | 4 | 145 of 145 |
+| IM1 | 180 | 93 Independent sets and 93 checkpoints | 2,380 | 119 | 141 of 145 | 5 | 145 of 145 |
 | IM2 | 180 | 96 Independent sets and 96 checkpoints | 2,321 | 116 | 122 of 123 | 1 | 123 of 123 |
 | IM3 | 180 | 476 Independent exercises in 52 lessons | 2,263 | 113 | 103 of 105 | 1 | 105 of 105 |
 | AP Precalculus | 176 | 112 checks in 58 topics | 1,804 | 90 | 88 of 90 | 2 | 90 of 90 |
 
 The IM1 and IM2 calendars used the adjusted IM1 limits and the IM2 limits below. These two runs included practice on test days. IM3 and AP used the lesson plans for each class period. They assigned work on the first day of a lesson. AP check 912 waited until Topic 3.13. These runs allowed up to 12 questions, or 20 on IM3 mastery days. They omitted test and quiz days. Each extra session used 12 correct answers. The simulations cannot measure student time.
 
-At the end, IM1 needed triangle construction, angle-side-angle proofs, angle-angle-side proofs and coordinate proofs. IM2 needed the geometric mean. IM3 needed a review of tangent graphs and a later inverse trigonometry answer. AP needed inverse transformations and transition matrices. Allow time for this work before the end of each course. Keep the mastery rule unchanged. Include the extra practice in the guidance for teachers.
+At the end, IM1 needed triangle construction, angle-side-angle proofs, angle-angle-side proofs and coordinate proofs. IM2 needed the geometric mean. IM3 needed a review of tangent graphs and a later inverse trigonometry answer. AP needed inverse transformations and transition matrices. Allow time for this work before the end of each course. Keep the mastery rule unchanged. See the [guidance for teachers](../graph-node-practice-program_20260907/hs-curricular-coherence-review.md#check-progress-before-the-last-unit-test).
 
 For comparison, the earlier three-weekday schedule used Daily Practice alone in IM3 and AP. At the same error rate IM3 reached 99 of 105 after 1,872 questions and needed six extra sessions. AP reached 89 of 90 after 1,973 and needed one extra session.
 
