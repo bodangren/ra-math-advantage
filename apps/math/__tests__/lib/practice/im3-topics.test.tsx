@@ -117,6 +117,8 @@ it("keeps the student's answers while checking an earlier step and returning to 
   for (const [, init] of send.mock.calls)
     expect(new Headers(init.headers).get("x-lesson-user")).toBe("student");
   const [a, b] = send.mock.calls.map(([, init]) => JSON.parse(String(init.body)));
+  expect(a.version).toBeGreaterThan(0);
+  expect(b.version).toBe(publicProblem(b.id, 2)!.version);
   expect(a).toMatchObject({ id: IM3_PROBLEM_FAMILIES[0].variantKey, form: 2 });
   expect(b).toMatchObject({ id: "earlier:" + a.id, form: 2 });
   expect(a.attemptId).not.toBe(b.attemptId);
@@ -131,7 +133,13 @@ it("accepts a one-field prerequisite check only when it matches the server task"
       new Request("http://localhost/api/practice/im3-skills", {
         method: "POST",
         headers: { "x-lesson-user": "student" },
-        body: JSON.stringify({ id: key, answers: ["12"], form: 0, attemptId: "one" }),
+        body: JSON.stringify({
+          id: key,
+          version: publicProblem(key, 0)!.version,
+          answers: ["12"],
+          form: 0,
+          attemptId: "one",
+        }),
       }),
     );
   expect((await post(id!)).status).toBe(200);

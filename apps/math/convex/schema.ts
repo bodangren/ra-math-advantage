@@ -1375,6 +1375,8 @@ export default defineSchema({
     attemptId: v.string(),
     id: v.string(),
     form: v.number(),
+    // Earlier attempts have the form but no generator version.
+    version: v.optional(v.number()),
     answers: v.array(v.string()),
     correct: v.array(v.boolean()),
     submittedAt: v.number(),

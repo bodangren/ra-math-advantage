@@ -11,7 +11,7 @@ import { checkFields } from "../lib/practice/check-fields";
 import { links } from "../curriculum/prerequisite-practice.json";
 import type { Doc } from "./_generated/dataModel";
 import "../lib/practice-tests/modules";
-import { checkProblem } from "../lib/practice/im3-skills";
+import { checkProblem, IM3_SKILL_VERSION } from "../lib/practice/im3-skills";
 import { gradePracticeTest } from "../lib/practice-tests/question-banks";
 import { internalMutation, internalQuery } from "./_generated/server";
 import { v } from "convex/values";
@@ -672,10 +672,14 @@ export const completePracticeTest = internalMutation({
 /** Record only the student's answers and the server's evaluation. */
 export async function recordIm3SkillAttempt(
   ctx: MutationCtx,
-  args: { userId: Id<"profiles">; attemptId: string; id: string; form: number; answers: string[] },
+  args: Pick<
+    Doc<"im3_skill_attempts">,
+    "userId" | "attemptId" | "id" | "form" | "version" | "answers"
+  >,
 ) {
   const { userId, attemptId, id, form, answers } = args;
   if (
+    args.version !== IM3_SKILL_VERSION ||
     !attemptId.trim() ||
     attemptId.length > 100 ||
     answers.length > 16 ||
@@ -692,6 +696,7 @@ export async function recordIm3SkillAttempt(
     prior &&
     (prior.id !== id ||
       prior.form !== form ||
+      prior.version !== IM3_SKILL_VERSION ||
       prior.answers.length !== answers.length ||
       prior.answers.some((value, index) => value !== answers[index]))
   )
@@ -702,6 +707,7 @@ export async function recordIm3SkillAttempt(
       userId,
       id,
       form,
+      version: IM3_SKILL_VERSION,
       answers,
       attemptId,
       correct: result.correct,
@@ -710,13 +716,18 @@ export async function recordIm3SkillAttempt(
   return { ...result, correct: prior?.correct ?? result.correct, submittedAt };
 }
 export const saveIm3SkillAttempt = internalMutation({
-  args: {
-    userId: v.id("profiles"),
-    attemptId: v.string(),
-    id: v.string(),
-    form: v.number(),
-    answers: v.array(v.string()),
-  },
+  args: schema
+    .doc("im3_skill_attempts")
+    .pick("userId", "attemptId", "id", "form", "answers")
+    .extend({ version: v.number() }),
+  returns: v.union(
+    v.null(),
+    v.object({
+      correct: v.array(v.boolean()),
+      hint: v.optional(v.string()),
+      submittedAt: v.number(),
+    }),
+  ),
   handler: recordIm3SkillAttempt,
 });
 export async function recentIm3SkillAttempts(

@@ -87,6 +87,25 @@ it("checks a student's answers and clears prior feedback on a new form", async (
     screen.getAllByRole("textbox").every((field) => (field as HTMLInputElement).value === ""),
   ).toBe(true);
 });
+it("sends the displayed version and asks for a reload if the question changed", async () => {
+  const send = vi.fn(
+    async (_path: string, _init: RequestInit) => new Response(null, { status: 409 }),
+  );
+  vi.stubGlobal("fetch", send);
+  const forms = sets[0].forms.map((form) => ({ ...form, version: 17 }));
+  render(<Im3SkillPractice sets={[{ ...sets[0], forms }]} />);
+  const submit = screen.getByRole("button", { name: "Check answers" });
+  expect(submit.closest("form")).toHaveAttribute("data-question-version", "17");
+  screen
+    .getAllByRole("textbox")
+    .forEach((field, i) => fireEvent.change(field, { target: { value: ["-1", "10", "200"][i] } }));
+  fireEvent.click(submit);
+  expect(await screen.findByRole("alert")).toHaveTextContent(/Reload/);
+  expect(JSON.parse(String(send.mock.calls[0][1].body))).toMatchObject({ form: 0, version: 17 });
+  expect(screen.queryByText("Recent practice")).toBeNull();
+  expect(screen.getAllByRole("textbox")[1]).toHaveValue("10");
+});
+
 it("shows readable graph and directed angle controls", () => {
   render(<Im3SkillPractice sets={sets} />);
   const menu = screen.getByRole("combobox", { name: "Skill" });

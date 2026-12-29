@@ -17,6 +17,9 @@ import { families13 } from "./families13";
 import { families46 } from "./families46";
 import { families79 } from "./families79";
 
+// Increase this when a skill or topic question or its answer key changes.
+export const IM3_SKILL_VERSION = 1;
+
 const topics: Record<string, Family> = { ...families13, ...families46, ...families79 };
 
 type SkillSet = {
@@ -2276,6 +2279,7 @@ export function publicProblem(id: string, form: number) {
   if (!item) return null;
   const { prompt, fields, chart } = item;
   return {
+    version: IM3_SKILL_VERSION,
     prompt,
     fields: fields.map(([label, , options]) => ({ label, options })),
     chart:
