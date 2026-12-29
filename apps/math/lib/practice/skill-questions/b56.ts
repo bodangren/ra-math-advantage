@@ -209,15 +209,16 @@ const factorFirst = rotate(931, (i, d) => {
   const all = [...Array(k).fill(0), r, s];
   const different = [...new Set(all)].sort(up);
   const names = different.length === 3 ? ["Smallest", "Middle", "Largest"] : ["Smaller", "Larger"];
+  const name = (z: number) => names[different.indexOf(z)].toLowerCase();
   const count = (z: number) => all.filter((v) => v === z).length;
   return q(
-    `Factor f(x) = ${standard(cs)} completely. Find the ${different.length === 3 ? "three" : "two"} different zeros. Then give the multiplicity of ${different.length === 3 ? "the zero x = 0" : "each zero"} and describe the graph at x = 0.`,
+    `Factor f(x) = ${standard(cs)} completely. Find the ${different.length === 3 ? "three" : "two"} different zeros. Then give the multiplicity of ${different.length === 3 ? `the ${name(0)} zero` : "each zero"} and describe the graph at the ${name(0)} zero.`,
     [
       ...different.map((z, n): Field => [`${names[n]} zero`, z]),
       ...different
         .filter((z) => z === 0 || different.length === 2)
-        .map((z): Field => [`Multiplicity of the zero x = ${num(z)}`, count(z)]),
-      graphAt("Graph at x = 0", count(0)),
+        .map((z): Field => [`Multiplicity of the ${name(z)} zero`, count(z)]),
+      graphAt(`Graph at the ${name(0)} zero`, count(0)),
     ],
     "Take out the greatest common factor first. Then factor the trinomial or the binomial that stays. Count equal factors together.",
   );

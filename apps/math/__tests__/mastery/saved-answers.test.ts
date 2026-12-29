@@ -175,6 +175,17 @@ it("counts unchanged questions once across versions and keeps teacher evidence s
   await add(cycles, 3, 2, 5);
   await add(conversion, 3, 0, 2);
   await add(conversion, 3, 1, 2);
+  const natural = "math.us-hs.skill.convert-between-natural-logarithmic-and-base-e-exponential";
+  await add(natural, 7, 0, 3); // A correct logarithmic equation.
+  await add(natural, 7, 1, 2); // Only two numbers.
+  await add(natural, 7, 2, 2); // An equation and a number.
+  await add(natural, VERSION, 1, 4); // Same seed cannot supply new evidence.
+  await add(natural, VERSION, 6, 4);
+  expect((await results()).filter((r) => r.skillId === natural).map((r) => r.question)).toEqual([
+    "daily.0",
+    "daily.2",
+    "daily.6",
+  ]);
   await add(graph, VERSION, 1, 7);
   expect((await results()).map((r) => r.skillId)).toEqual([
     unchanged,
@@ -185,6 +196,9 @@ it("counts unchanged questions once across versions and keeps teacher evidence s
     graph,
     cycles,
     conversion,
+    natural,
+    natural,
+    natural,
     graph,
   ]);
 });

@@ -1042,7 +1042,7 @@ const repeatedOutput = (j: number) => {
       ["Input of the inverse relation that has two outputs", value],
       ["Smaller output for this input", first],
       ["Larger output for this input", second],
-      [`f⁻¹(${num(value)}) after you keep only x ≤ ${limit}`, first],
+      ["Value of the inverse function at the same input after the restriction", first],
     ],
     "Exchange the two coordinates of each pair. Look for two new pairs with the same first coordinate. Then remove the pairs of f that you do not keep.",
   );

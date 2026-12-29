@@ -417,7 +417,7 @@ const solveForTime = rotate(
       `y = ${a}(0.5)^(x/${period}) gives ${thing}, in ${unit}, after x ${time}. Use technology to find when the amount becomes less than ${goal}.`,
       [
         [
-          `Amount after ${before} ${time}, to the nearest hundredth`,
+          `Amount at the greatest whole number x for which y is at least ${goal}, to the nearest hundredth`,
           round(a * 0.5 ** (before / period), 2),
         ],
         [`Time x when the amount is ${goal}, in ${time} to the nearest tenth`, round(t, 1)],
@@ -463,7 +463,7 @@ const solveForTime = rotate(
         ["Time when the numbers are equal, in years to the nearest tenth", round(t, 1)],
         ["First whole number of years when town A has more trees than town B", after],
         [
-          `f(${after}) − g(${after}), to the nearest whole number`,
+          "Difference f(x) − g(x) at that first whole year, to the nearest whole number",
           round(a * b ** after - c * d ** after, 0),
         ],
       ],
