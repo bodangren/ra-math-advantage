@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { Lesson11PracticeActivity } from "@/components/activities/lesson-1-1/Lesson11PracticeActivity";
+import { lesson44Examples } from "@/curriculum/im3/lesson-4-4-revised";
 import { lesson74Examples } from "@/curriculum/im3/lesson-7-4-revised";
 import { publicLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
 
@@ -12,6 +13,25 @@ vi.mock("@math-platform/activity-components/graphing", () => ({
     </>
   ),
 }));
+
+it("plots the same IM3 4.4 test point that the server reads with division signs", () => {
+  render(
+    <Lesson11PracticeActivity
+      activityId="lesson-4-4-4-independent"
+      mode="practice"
+      {...publicLesson11Practice(lesson44Examples[3].independent)}
+    />,
+  );
+  const x = screen.getByLabelText("Test point x-coordinate");
+  fireEvent.change(x, { target: { value: "-6÷2" } });
+  fireEvent.change(screen.getByLabelText("Test point y-coordinate"), {
+    target: { value: "y=0÷2" },
+  });
+  expect(screen.getByTestId("graph-points")).toHaveTextContent("Test point (-3, 0)");
+  expect(x).toHaveValue("-6÷2");
+  fireEvent.change(x, { target: { value: "-6÷0" } });
+  expect(screen.getByTestId("graph-points")).not.toHaveTextContent("Test point");
+});
 
 describe("rational graph construction", () => {
   it("compares a Guided 7.4 point with the student's current asymptote and table", () => {

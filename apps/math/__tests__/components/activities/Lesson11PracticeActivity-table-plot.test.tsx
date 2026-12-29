@@ -48,7 +48,7 @@ it("grades the student's rounded coordinates without replacing the submitted val
   const outputs = ["2.25", "1.5", "1", "0.67", "0.44"];
   const values = [
     "(2/3)^x",
-    ...outputs,
+    ...outputs.map((v) => (v === "0.67" ? "67÷100" : v)),
     "all real numbers",
     "y>0",
     "(0,1)",
@@ -65,6 +65,9 @@ it("grades the student's rounded coordinates without replacing the submitted val
   enter("x-coordinate", "x=-2");
   enter("y-coordinate", "x=2.25");
   expect(screen.getByRole("button", { name: "Plot point" })).toBeDisabled();
+  enter("x-coordinate", "-4÷2");
+  enter("y-coordinate", "y=9÷4");
+  expect(screen.getByRole("button", { name: "Plot point" })).toBeEnabled();
   outputs.forEach((value, i) => {
     enter("x-coordinate", i === 0 ? "-4/2" : String(i - 2));
     enter("y-coordinate", i === 0 ? "y=9/4" : value);
@@ -274,7 +277,7 @@ it.each(["guided", "independent"] as const)(
     if (guided) expect(screen.getByText(mismatch)).toBeVisible();
     else expect(screen.queryByText(mismatch)).toBeNull();
     expect(screen.queryByText(match)).toBeNull();
-    enter(output, "-1");
+    enter(output, "-2÷2");
     expect(screen.queryByText(mismatch)).toBeNull();
     if (guided) expect(screen.getByText(match)).toBeVisible();
     else expect(screen.queryByText(match)).toBeNull();

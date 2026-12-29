@@ -91,6 +91,71 @@ it("restores a saved score and shows the hint for a missed question", async () =
   expect(screen.queryByRole("button", { name: "Correct my answers" })).toBeNull();
 });
 
+it("shows both endpoints in IM1 3.6 and submits the full selected description", async () => {
+  const lessonSlug = "module-3-lesson-6";
+  const set = independentLesson("im1", lessonSlug)!;
+  const chosen = "A line segment that goes down from (0, 900) to (15, 0)";
+  const response = { q1: chosen, q2: "6", q3: "16x-240", q4: "7" };
+  fetchMock
+    .mockResolvedValueOnce(json({ receipt: null }))
+    .mockResolvedValueOnce(
+      json({ success: true, submissionId: "x", receipt: { ...receipt, answers: response } }),
+    );
+  render(
+    <IndependentSection
+      work={{ ...work, props: independentProps(set) }}
+      lesson={{ ...lesson, lessonSlug }}
+      teacher={false}
+      canSave
+    />,
+  );
+  const end15 = await screen.findByRole("radio", { name: chosen });
+  const end60 = screen.getByRole("radio", { name: /down from .* to \(60, 0\)/ });
+  await waitFor(() => expect(end15).toBeEnabled());
+  fireEvent.click(end60);
+  fireEvent.click(end15);
+  expect(end60).not.toBeChecked();
+  expect(end15).toBeChecked();
+  screen
+    .getAllByRole("textbox")
+    .forEach((field, i) =>
+      fireEvent.change(field, { target: { value: Object.values(response)[i + 1] } }),
+    );
+  fireEvent.click(screen.getByRole("button", { name: "Submit" }));
+  await waitFor(() => expect(mocks.refresh).toHaveBeenCalledOnce());
+  expect(JSON.parse(fetchMock.mock.calls[1][1].body).answers).toEqual(response);
+});
+
+it("shows the saved shading direction in a closed IM2 8.5 lesson", async () => {
+  const lessonSlug = "module-8-lesson-5";
+  const set = independentLesson("im2", lessonSlug)!;
+  const q4 = "Solid line through (30, 0) and (0, 20), shaded above";
+  fetchMock.mockResolvedValue(
+    json({ receipt: { ...receipt, answers: { q1: "(10,0)", q2: "(4,2)", q3: "y>=3x-5", q4 } } }),
+  );
+  const feedback = set.questions.map(({ id, hint, explanation }) => ({
+    id,
+    hint,
+    explanation,
+    correct: id !== "q4",
+  }));
+  render(
+    <IndependentSection
+      work={{ ...work, props: independentProps(set), feedback }}
+      lesson={{ ...lesson, courseKey: "im2", lessonSlug }}
+      teacher={false}
+      canSave={false}
+    />,
+  );
+  await screen.findByText(/Partly correct/);
+  const above = screen.getByRole("radio", { name: q4 });
+  expect(above).toBeChecked();
+  expect(above).toBeDisabled();
+  expect(
+    screen.getByRole("radio", { name: "Solid line through (30, 0) and (0, 20), shaded below" }),
+  ).not.toBeChecked();
+});
+
 it("shows the key to a teacher and no form", () => {
   render(<IndependentSection work={work} lesson={lesson} teacher canSave={false} />);
   expect(screen.getByText("Independent work key")).toBeVisible();

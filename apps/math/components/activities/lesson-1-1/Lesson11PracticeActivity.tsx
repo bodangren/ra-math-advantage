@@ -28,6 +28,7 @@ import {
   expandedPolynomialCoefficients,
   FREE_PLOT_LIMIT,
   degreeInput,
+  divisionInput,
   lesson11NumericInput,
   lesson11TableInputs,
   lessonZeroEstimate,
@@ -476,8 +477,8 @@ export function Lesson11PracticeActivity({
   const plotInequality = graph?.plotInequality === true;
   const boundary = answers["boundary-style"];
   const shade = answers["shade-side"];
-  const testX = lesson11NumericInput(answers["test-x"]);
-  const testY = rationalAsymptoteInput(answers["test-y"], "horizontal");
+  const testX = lesson11NumericInput(divisionInput(answers["test-x"]));
+  const testY = rationalAsymptoteInput(divisionInput(answers["test-y"]), "horizontal");
   const plotInputs =
     graph?.fitDegree === 1 && points.length >= 2
       ? [...points]
@@ -561,7 +562,8 @@ export function Lesson11PracticeActivity({
         ? { x: modelEvaluation.value, y: modelEstimate }
         : { x: modelEstimate, y: modelEvaluation.value }
       : null;
-  function plotCoordinate(value: string, horizontal = false) {
+  function plotCoordinate(raw: string, horizontal = false) {
+    const value = divisionInput(raw);
     if (horizontal && graph?.axisLabels?.[0]?.includes("degrees")) return degreeInput(value);
     const numeric = horizontal
       ? lesson11NumericInput(value)
@@ -1164,7 +1166,7 @@ export function Lesson11PracticeActivity({
           return `The point at x = ${x} is on your vertical asymptote. Check both entries.`;
         const row = rows.find((r) => Math.abs(r.x - x) <= 1e-8);
         if (!row) return `Check x = ${x}. Use an x-coordinate from your table.`;
-        const output = lesson11NumericInput(lessonKeyboardInput(row.value));
+        const output = lesson11NumericInput(lessonKeyboardInput(divisionInput(row.value)));
         if (!Number.isFinite(output))
           return `Enter the table value for x = ${x} to check this point.`;
         if (Math.abs(output - y) > 1e-8)
@@ -1648,11 +1650,17 @@ export function Lesson11PracticeActivity({
     );
 
   const fieldInputs = visibleFields.map((field) => {
-    const choices = plotInequality
+    const graphChoices = plotInequality
       ? inequalityChoices[field.id]
       : interval
         ? intervalChoices[field.id]
         : undefined;
+    // A closed select can hide the end of a long answer on a phone.
+    const choices =
+      graphChoices ??
+      (field.options?.some((choice) => choice.length > "Choose an answer".length)
+        ? field.options
+        : undefined);
     const example =
       saved || choices || field.options || field.reviewText
         ? undefined
@@ -1669,23 +1677,25 @@ export function Lesson11PracticeActivity({
           <MathText text={field.label} />
         </legend>
         <div className="flex flex-wrap gap-x-5 gap-y-2">
-          {choices.map((choice, index) => (
-            <label className="flex min-h-11 items-center gap-2 pr-2" key={choice}>
-              <input
-                type="radio"
-                id={
-                  (answers[field.id] ? answers[field.id] === choice.toLowerCase() : index === 0)
-                    ? `${id}-${field.id}`
-                    : undefined
-                }
-                name={`${id}-${field.id}`}
-                value={choice.toLowerCase()}
-                checked={answers[field.id] === choice.toLowerCase()}
-                onChange={(event) => update(field.id, event.target.value)}
-              />
-              {choice}
-            </label>
-          ))}
+          {choices.map((choice, index) => {
+            const value = graphChoices ? choice.toLowerCase() : choice;
+            const checked = answers[field.id] === value;
+            return (
+              <label className="flex min-h-11 min-w-0 items-center gap-2 pr-2" key={choice}>
+                <input
+                  type="radio"
+                  id={(answers[field.id] ? checked : index === 0) ? `${id}-${field.id}` : undefined}
+                  name={`${id}-${field.id}`}
+                  value={value}
+                  checked={checked}
+                  onChange={(event) => update(field.id, event.target.value)}
+                />
+                <span className="[overflow-wrap:anywhere]">
+                  <MathText text={choice} />
+                </span>
+              </label>
+            );
+          })}
         </div>
         {mark(field.id)}
         {mode === "guided" && field.hint && (

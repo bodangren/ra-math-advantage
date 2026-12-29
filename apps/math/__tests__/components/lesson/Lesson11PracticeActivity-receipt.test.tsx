@@ -1939,16 +1939,24 @@ describe("Lesson 8.2 simulation answers", () => {
     const run = screen.getByRole("button", { name: "Run simulation" });
     const save = screen.getByRole("button", { name: "Submit" });
     const fill = () => {
-      for (const field of exercise.fields)
-        fireEvent.change(screen.getByLabelText(field.label), {
-          target: { value: String(field.answer) },
-        });
+      for (const field of exercise.fields) {
+        const value = String(field.answer);
+        if (field.options) fireEvent.click(screen.getByRole("radio", { name: value }));
+        else fireEvent.change(screen.getByLabelText(field.label), { target: { value } });
+      }
     };
     const cleared = () => {
-      for (const field of exercise.fields)
-        expect(screen.getByLabelText(field.label)).toHaveValue(
-          results.has(field.id) ? "" : String(field.answer),
-        );
+      for (const field of exercise.fields) {
+        if (field.options) {
+          const group = screen.getByRole("group", { name: field.label });
+          const selected = within(group).queryByRole("radio", { checked: true });
+          if (results.has(field.id)) expect(selected).toBeNull();
+          else expect(selected).toHaveAttribute("value", String(field.answer));
+        } else
+          expect(screen.getByLabelText(field.label)).toHaveValue(
+            results.has(field.id) ? "" : String(field.answer),
+          );
+      }
       fireEvent.click(save);
       expect(screen.getByRole("alert")).toHaveTextContent("Complete these parts.");
       expect(submit).not.toHaveBeenCalled();
@@ -1997,7 +2005,13 @@ describe("Lesson 8.2 simulation answers", () => {
           onSubmit={vi.fn()}
         />,
       );
-      fireEvent.click(await screen.findByRole("button", { name: "Correct my answers" }));
+      const correct = await screen.findByRole("button", { name: "Correct my answers" });
+      const saved = screen.getByRole("radio", { name: "Below the model" });
+      expect(saved).toBeChecked();
+      expect(saved).toBeDisabled();
+      expect(saved).toHaveAttribute("value", "Below the model");
+      fireEvent.click(correct);
+      expect(screen.getByRole("radio", { name: "Below the model" })).toBeChecked();
       expect(screen.getByLabelText("Number of aces")).toHaveTextContent("67");
       expect(screen.getByLabelText(acesLabel)).toHaveValue("67");
       expect(screen.getByRole("button", { name: "Submit" })).toBeEnabled();

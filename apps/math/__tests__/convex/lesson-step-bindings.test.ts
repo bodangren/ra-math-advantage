@@ -756,6 +756,22 @@ it("keeps a saved reversed asymptote miss alongside a valid interval", async () 
   expect(await submit(7, [], { asymptote: "9=y" })).toMatchObject([{ correct: 1, example: 2 }]);
 });
 
+it("keeps a saved division sign miss alongside a correct reversed asymptote", async () => {
+  const practice = authoredPractice("5.1", 7, "independent")!;
+  const answers = { scale: "1÷2", asymptote: "9=y" };
+  const scores = (rule?: "divisionSign" | "equationSides") =>
+    gradeLesson11Practice(practice, answers, true, rule)
+      .filter((part) => Object.hasOwn(answers, part.partId))
+      .map((part) => part.score);
+  expect(scores("equationSides")).toEqual([0, 0]);
+  expect(scores("divisionSign")).toEqual([0, 1]);
+  expect(scores()).toEqual([1, 1]);
+  const submit = await seededLesson("5.1");
+  // A missed asymptote in Example 2 starts review. The saved result in Example 7 advances it.
+  expect(await submit(2, ["g-asymptote"])).toMatchObject([{ correct: 0, example: 2 }]);
+  expect(await submit(7, ["scale"], answers)).toMatchObject([{ correct: 1, example: 2 }]);
+});
+
 it("keeps prior asymptote practice when saved shift grades used the original wording", async () => {
   const submit = await seededLesson("5.1");
   const h = "g-horizontal";

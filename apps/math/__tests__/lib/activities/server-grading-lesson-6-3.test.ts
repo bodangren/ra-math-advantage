@@ -108,11 +108,14 @@ describe("Lesson 6.3 server grading", () => {
     [5, "guided", "guided-21-change-base", "log_10(22)/log_10(4) = log_4(22)"],
     [5, "independent", "independent-26-change-base", "log(.4)/log(5) = log_5(0.40)"],
     [5, "independent", "independent-26-common-logs", "log(.4) / log(5)"],
+    [5, "independent", "independent-26-common-logs", "log(.4) ÷ log(5)"],
+    [5, "independent", "independent-26-change-base", "log_5(.4)=log(.4)÷log(5)"],
     [5, "independent", "independent-26-common-logs", "log₁₀(.4) / log_10(5)"],
     [6, "guided", "guided-27-isolate", "log_4(x) = 2"],
     [6, "guided", "guided-27-common-logs", "log(x)/log(4) = 2"],
     [6, "independent", "independent-28-isolate", "log_9(x+2) = 1.3"],
     [6, "independent", "independent-28-common-logs", "log(x+2)/log(9) = 1.3"],
+    [6, "independent", "independent-28-common-logs", "1.3=log(x+2)÷log(9)"],
     [6, "independent", "independent-28-common-logs", "1.3=log_10(x+2)/log_10(9)"],
   ] as const)("accepts an equivalent change of base step for %s %s %s", (n, mode, id, input) => {
     const result = grade(n, mode, { ...responses(n, mode), [id]: input });
@@ -123,6 +126,7 @@ describe("Lesson 6.3 server grading", () => {
     [5, "independent-26-change-base", "log(0.4)/log(5)"],
     [5, "independent-26-change-base", "log_4(0.4)=log(0.4)/log(5)"],
     [5, "independent-26-common-logs", "log(5)/log(.4)"],
+    [5, "independent-26-common-logs", "log(5)÷log(.4)"],
     [5, "independent-26-common-logs", "log_10(5)/log_10(.4)"],
     [5, "independent-26-common-logs", "log_2(.4)/log_2(5)"],
     [5, "independent-26-common-logs", "log_100(.4)/log_10(5)"],
