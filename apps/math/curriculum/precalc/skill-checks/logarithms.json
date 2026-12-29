@@ -92,7 +92,7 @@
     },
     "return": {
       "prompt": "Expand ln(x²) for every nonzero real x. Condense 3 ln(a) − ln(b) − 2 ln(c) and preserve its domain. Rewrite log_7(a) using natural logarithms.",
-      "solution": "Use ln(x²) = 2 ln(|x|). For negative x the absolute value makes the logarithm valid. The condensed expression is ln(a³/(bc²)) for a, b and c all positive. The last expression equals ln(a)/ln(7)."
+      "solution": "Use ln(x²) = 2 ln(|x|). For negative x the absolute value makes the logarithm valid. The condensed expression is ln(a³/(bc²)) for a, b and c all positive. Change of base gives log_7(a) = ln(a)/ln(7)."
     },
     "confirmation": {
       "prompt": "For positive x, expand log_2(8x⁴). Condense ln(t − 2) + ln(t + 1) and give the original domain. Explain why a sum inside a logarithm cannot generally be split. Write log_9(x) as a multiple of log_3(x).",

@@ -45,18 +45,18 @@
     "lesson": "Topic 2.6",
     "criteria": "Check each signed residual and the plots with labeled axes. Require an error comparison, a decision for the stated interval and a separate context check. A pattern in the residuals alone cannot prove that one model is correct.",
     "check": "A model predicts 14 liters. The measured volume is 11 liters. The residual is 11 − 14 = −3 liters. Its magnitude is 3 liters.",
-    "help": "Review Integrated Math 1 Lesson 5.5. Put time on the horizontal axis. Plot the observed value minus the prediction vertically. Compare distances from zero and look for patterns.",
+    "help": "Review Integrated Math 1 Lesson 5.5. Put time or stop number on the horizontal axis. Plot the observed value minus the prediction vertically. Compare distances from zero and look for patterns.",
     "entry": {
       "prompt": "A tank holds at most 100 liters. Models L(t) = 4 + 4t and E(t) = 4·2^t predict liters after t minutes. At minutes 2, 3 and 4 the volumes are 15, 34 and 63 liters. Plot the residuals. Describe the patterns. Use the smaller maximum absolute error to choose a model. Check E at minute 5.",
       "solution": "At times 2, 3 and 4 plot the signed errors in liters. L gives 3, 18 and 43. E gives −1, 2 and −1. L underestimates by increasing amounts. E has errors on both sides of zero. Select E for these minutes because 2 < 43. At minute 5 it predicts 128 liters. This exceeds capacity."
     },
     "return": {
       "prompt": "Two models predict the number of visitors in a hall after t hours. They are L(t) = 12 + 6t and Q(t) = 12 + 4t + t². At hours 1, 2, 3 and 4 the counts are 19, 23, 30 and 37. Plot the residuals. Compare patterns and maximum absolute errors. Choose a model for these hours. Check Q at hour 5 against the limit of 50 visitors.",
-      "solution": "Plot hour against residual in visitors. For L plot 1, −1, 0 and 1. For Q plot 2, −1, −3 and −7. The errors of L stay near zero. The errors of Q decrease. Choose L because its largest absolute error is 1 visitor compared with 7 for Q. At hour 5, Q predicts 57 visitors. This exceeds the limit."
+      "solution": "Plot residual in visitors against hour. For L plot 1, −1, 0 and 1. For Q plot 2, −1, −3 and −7. The errors of L stay near zero. The errors of Q decrease. Choose L because its largest absolute error is 1 visitor compared with 7 for Q. At hour 5, Q predicts 57 visitors. This exceeds the limit."
     },
     "confirmation": {
       "prompt": "A truck holds 60 crates. At stops 1, 2, 3 and 4 it carries 9, 13, 22 and 36 crates. Models for stop t are Q(t) = 6 + 2t² and E(t) = 3·2^t. Plot the residuals. Compare the patterns and choose the smaller maximum absolute error. Check both models at stop 5.",
-      "solution": "Plot stop number against residual in crates. Q gives 1, −1, −2 and −2. E gives 3, 1, −2 and −12. Q stays within 2 crates. E changes from underestimation to an overestimate of 12 crates. Choose Q on these stops. At stop 5, Q gives 56 crates and E gives 96. Only Q is within capacity. This does not verify its accuracy."
+      "solution": "Plot residual in crates against stop number. Q gives 1, −1, −2 and −2. E gives 3, 1, −2 and −12. Q stays within 2 crates. E changes from underestimation to an overestimate of 12 crates. Choose Q on these stops. At stop 5, Q gives 56 crates and E gives 96. Only Q is within capacity. This does not verify its accuracy."
     }
   },
   "math.us-hs.skill.fit-three-function-families-to-data": {

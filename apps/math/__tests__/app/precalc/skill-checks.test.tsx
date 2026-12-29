@@ -258,6 +258,60 @@ const tasks = {
 };
 const stages = ["entry", "return", "confirmation"] as const;
 
+it("compares the two measured average rates without assuming constant motion", () => {
+  const task = rates["math.precalc.skill.1.3.classify-linear-vs-quadratic-from-rate-patterns"];
+  expect(task.check).toContain("average rates");
+  expect(task.check).toContain("4/2 = 2");
+});
+
+it("locates the starting term before taking a fractional step", () => {
+  const task = sequences["math.us-hs.skill.extend-a-sequence-to-a-real-domain-function"];
+  expect(task.check).toContain("index 0");
+  expect(task.check).toContain("0.5");
+});
+
+it("identifies two angles with the same sine height", () => {
+  const task = identities["math.us-hs.skill.solve-trigonometric-equations-on-specified-intervals"];
+  expect(task.check).toContain("π/6 and 5π/6 both give height 1/2");
+});
+
+it("plots residuals vertically for both time and stop number", () => {
+  const task = fit["math.us-hs.skill.validate-function-models-with-residual-analysis"];
+  expect(task.return.solution).toContain("residual in visitors against hour");
+  expect(task.confirmation.solution).toContain("residual in crates against stop number");
+  expect(task.help).toContain("time or stop number on the horizontal axis");
+});
+
+it("identifies the logarithm that changes base after condensation", () => {
+  const task = logarithms["math.us-hs.skill.expand-and-condense-logarithmic-expressions"];
+  expect(task.return.solution).toContain("log_7(a) = ln(a)/ln(7)");
+});
+
+it("divides the score change by the transformed input change for the slope", () => {
+  const task = logsolve["math.us-hs.skill.construct-logarithmic-models-from-data"];
+  expect(task.check).toContain("log₂(4) = 2");
+  expect(task.check).toContain("Divide the change in score by 2");
+});
+
+it.each(stages)("distinguishes a ray slope from the tangent graph on %s", (form) => {
+  const { solution } =
+    tangent["math.us-hs.skill.construct-the-tangent-graph-from-the-unit-circle"][form];
+  expect(solution).toMatch(/ray slope/i);
+  expect(solution).toContain("tan θ approaches −∞");
+  expect(solution).toContain("tan θ approaches +∞");
+  expect(solution).not.toContain("endpoints have x = 0");
+});
+
+it.each([
+  ["entry", "1 < 2 < 4"],
+  ["return", "0 < π/4 < π/2"],
+  ["confirmation", "π/2 < 3π/4 < π"],
+] as const)("asks why the %s interval works for polar interpolation", (form, bounds) => {
+  const task = polar["math.us-hs.skill.analyze-rates-of-change-in-polar-functions"][form];
+  expect(task.prompt).toContain("Explain why this interval");
+  expect(task.solution).toContain(bounds);
+});
+
 it("covers all dashboard nodes with separate tasks and leaves the test questions private", async () => {
   expect(Object.keys(tasks).sort()).toEqual(
     [

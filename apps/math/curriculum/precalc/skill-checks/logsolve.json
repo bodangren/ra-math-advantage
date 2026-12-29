@@ -64,7 +64,7 @@
     "lesson": "Topic 2.14",
     "row": 907,
     "criteria": "Check the two-point equations and regression setup separately. Require the base, positive inputs and units. Verify input and output predictions. Ask which predictions extend beyond the observations.",
-    "check": "Ask for log₂(20) − log₂(5). It is log₂(4) = 2. Explain how this difference gives the slope on a log scale.",
+    "check": "Ask for log₂(20) − log₂(5). It is log₂(4) = 2. This is the horizontal change on the log scale. Divide the change in score by 2 to get the slope between the points.",
     "help": "Review AP Precalculus Topic 2.12. Subtract the scores and divide by the difference in logs. Use Integrated Math 1 Lesson 5.5 to fit a line to transformed inputs.",
     "entry": {
       "prompt": "At distances 2 and 8 meters, a sensor gives scores 21 and 15. Fit F(x) = a + b·log₂(x). Find the score at 4 meters and the distance for score 12. For a second sensor fit G(x) = A + B·log₂(x) by least squares to (1, 15), (2, 16), (4, 19), (8, 24). Estimate its score at 4 meters. Identify extrapolation.",
