@@ -1308,6 +1308,23 @@ const sup = (text: string) =>
 const e = (exponent: string) =>
   /^−?[\dx]+$/.test(exponent) ? `e${sup(exponent)}` : `e^(${exponent})`;
 
+const logarithmicForm = (i: number, a: number): Field => {
+  const right = `x = ln ${a}`;
+  return [
+    `Logarithmic form of eˣ = ${a}`,
+    right,
+    place(i, right, [`${a} = ln x`, `x = −ln ${a}`, `x = ln(${a}e)`]),
+  ];
+};
+const exponentialForm = (i: number, n: number): Field => {
+  const right = `x = e^(${num(n)})`;
+  return [
+    `Exponential form of ln x = ${num(n)}`,
+    right,
+    place(i, right, [`x = e^(${num(-n)})`, `x = ${num(n)}e`, `x = e + (${num(n)})`]),
+  ];
+};
+
 const convert = rotate(
   (i) => {
     const [a, n, k] = at(
@@ -1327,11 +1344,11 @@ const convert = rotate(
       ],
       i,
     );
-    const forms = [`x = ln ${a}`, `${a} = ln x`, `x = e^${a}`, `x = ln(${a}e)`];
     return q(
       `Convert each equation. First write eˣ = ${a} in logarithmic form. Then solve ln x = ${n} by a change to exponential form. Last, use the same relationship to find ln(${e(num(k))}).`,
       [
-        [`Logarithmic form of eˣ = ${a}`, forms[0], place(i, forms[0], forms.slice(1))],
+        logarithmicForm(i, a),
+        exponentialForm(Math.floor(i / 3) + 1, n),
         [`x for ln x = ${n}, ${FOUR}`, round(Math.exp(n), 4)],
         [`ln(${e(num(k))}) =`, k],
       ],
@@ -1359,7 +1376,9 @@ const convert = rotate(
     return q(
       `Solve eˣ = ${a}. Then solve ln x = ${num(n)}. First change each equation to the other form. Then use a calculator.`,
       [
+        logarithmicForm(i + 2, a),
         [`x for eˣ = ${a}, ${FOUR}`, round(Math.log(a), 4)],
+        exponentialForm(Math.floor(i / 3), n),
         [`x for ln x = ${num(n)}, ${FOUR}`, round(Math.exp(n), 4)],
       ],
       "The value of a natural logarithm is the exponent of e. An unknown exponent is a natural logarithm.",
@@ -1395,7 +1414,7 @@ const convert = rotate(
       `Write ${turn ? `${body} = ${e(num(n))}` : `${e(num(n))} = ${body}`} in logarithmic form. Then use a calculator to find the value of the argument.`,
       [
         ["Logarithmic form", forms[0], place(i, forms[0], forms.slice(1))],
-        [`Value of ${body}, ${FOUR}`, round(Math.exp(n), 4)],
+        [`Value of the argument, ${FOUR}`, round(Math.exp(n), 4)],
       ],
       "The full result of the power becomes the argument of the logarithm. The value of the argument is the value of the power.",
     );
@@ -1425,7 +1444,7 @@ const convert = rotate(
         ["Number M", c],
         ["Coefficient A", a],
         ["Constant B", b],
-        [`Value of ${body}, ${FOUR}`, round(Math.log(c), 4)],
+        [`Value of the exponent, ${FOUR}`, round(Math.log(c), 4)],
       ],
       "The full exponent is the value of the logarithm. The number on the right side is the argument.",
     );

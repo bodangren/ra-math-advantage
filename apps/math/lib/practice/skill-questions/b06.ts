@@ -1157,15 +1157,15 @@ const judge = rotate(
     const label = (x: number) => `${name} = ${x}`;
     const options = turn([inside, near, far].sort((a, b) => a - b).map(label), i % 3);
     return q(
-      `${modelText(c)} The data have inputs from ${name} = ${low} to ${name} = ${high}. The model gives predictions for ${options.join(", ")}. Compare the reliability of these predictions.`,
+      `${modelText(c)} The data have inputs from ${name} = ${low} to ${name} = ${high}. The model gives predictions for ${options.join(", ")}. Compare the reliability of these predictions based only on how far each input is outside the data range.`,
       [
         ["Prediction with the best support from the data", label(inside), options],
         ["Prediction that needs the most caution", label(far), options],
         [
-          `Distance from ${name} = ${far} to the nearest end of the data range`,
+          "Distance from the input that needs the most caution to the nearest end of the data range",
           below ? low - far : far - high,
         ],
-        [`Prediction for ${name} = ${inside} (${c.unit})`, c.m * inside + c.b],
+        [`Predicted value for the input with the best support (${c.unit})`, c.m * inside + c.b],
       ],
       "Mark the data range on a number line. Find the inputs that are outside the range. Then find how far they are from the nearest end.",
     );

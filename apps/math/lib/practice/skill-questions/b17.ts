@@ -1095,17 +1095,11 @@ const groupValues = rotate(
       .map((c, k) => `${interval(edges[k], edges[k + 1], letter, upper)}: ${c}`)
       .join("; ");
     return q(
-      `The ${name}, in ${unit}, are ${list(data)}. A student makes this frequency table. ${row}. One value is on the boundary between two intervals. The student put it in the wrong interval. Find this value and correct the table.`,
+      `The ${name}, in ${unit}, are ${list(data)}. A student makes this frequency table. ${row}. The student counted one boundary value in the wrong interval. Find this value and correct the table.`,
       [
         [`Value in the wrong interval (${unit})`, value],
-        [
-          `Correct frequency of ${interval(edges[right], edges[right + 1], letter, upper)}`,
-          counts[right],
-        ],
-        [
-          `Correct frequency of ${interval(edges[wrong], edges[wrong + 1], letter, upper)}`,
-          counts[wrong],
-        ],
+        ["Correct frequency of the interval that should contain this value", counts[right]],
+        ["Correct frequency of the interval where the student counted this value", counts[wrong]],
       ],
       "Make your own table from the raw values. Look carefully at the values on the ends of the intervals.",
     );

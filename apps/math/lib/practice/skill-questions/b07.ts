@@ -205,7 +205,7 @@ const inverseDomain = rotate(
         ["Greatest value in the domain of f", high],
         ["Least value in the range of f", d1],
         ["Greatest value in the range of f", d2],
-        [`f(${num(low)})`, m * low + b],
+        ["Value of f at the left end of its domain", m * low + b],
       ],
       "The function and its inverse exchange their inputs and outputs. For the last answer, use the rule of f.",
     );

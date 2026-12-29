@@ -37,10 +37,17 @@ import { studentStartUnit } from "./lib/class_start";
 import { activeLessonAssignments } from "./teacher/content_authoring";
 
 /** Increase this number when a change gives a form another question or another key. */
-export const VERSION = 7;
+export const VERSION = 8;
 
 /** Some older forms asked only for the final answer. Keep the attempt, but do not infer the method. */
 function showsRequiredWork(id: string, form: number, parts: number, version: number) {
+  // The second IM3 6.4 variant used to accept two calculator values without a conversion.
+  if (
+    version < 8 &&
+    id === "math.us-hs.skill.convert-between-natural-logarithmic-and-base-e-exponential" &&
+    form % 5 === 1
+  )
+    return false;
   if (version < 4) {
     switch (id) {
       case "math.us-hs.skill.logarithms-with-negative-and-fractional-exponents":

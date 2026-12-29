@@ -893,12 +893,12 @@ const figureTiles = rotate(
     const b = d.int(100, 135);
     const c = 360 - a - b;
     return q(
-      `A hexagon tile ABCDEF has three pairs of opposite sides. The sides of each pair are parallel and equal. Opposite angles are equal: ∠A = ∠D, ∠B = ∠E and ∠C = ∠F. ∠A = ${a}° and ∠B = ${b}°. A corner A, a corner B and a corner C of three copies meet at each vertex of the pattern. They fill the full turn of 360°.`,
+      `A hexagon tile ABCDEF has three pairs of opposite sides. The sides of each pair are parallel and equal. Opposite angles are equal: ∠A = ∠D, ∠B = ∠E and ∠C = ∠F. ∠A = ${a}° and ∠B = ${b}°. The six interior angles of the hexagon have a sum of 720°.`,
       [
         ["Measure of ∠C (degrees)", c],
         [RESULT("hexagon ABCDEF"), RESULTS[0], RESULTS],
       ],
-      "Subtract ∠A and ∠B from the full turn. Then see which side of a copy fits on each opposite side.",
+      "The opposite angles are equal. Use half the angle sum to find ∠A + ∠B + ∠C. Then check how the opposite sides of two copies fit together.",
     );
   },
   (i) => {
