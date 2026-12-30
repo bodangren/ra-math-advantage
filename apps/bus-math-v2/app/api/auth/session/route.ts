@@ -23,6 +23,7 @@ export async function GET() {
 
     const claims = await getServerSessionClaims();
     if (!claims) {
+      cookieStore.set("bm-signin", "", { path: "/", maxAge: 0 });
       cookieStore.set(SESSION_COOKIE_NAME, "", {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",

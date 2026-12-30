@@ -79,28 +79,42 @@ function StudentLesson(props: LessonRendererProps & { studentId: string }) {
   // Another tab can change the session while this lesson is in the background.
   const [access, setAccess] = useState<"ready" | "checking" | "retry" | "changed">("ready");
   const request = useRef<AbortController | null>(null);
+  // A shared sign-in timestamp only controls the privacy cover. Always check the server.
+  const signIn = () =>
+    document.cookie.split("; ").find((cookie) => cookie.startsWith("bm-signin="));
+  const verified = useRef<string | undefined>(undefined);
   const checkStudent = useCallback(async () => {
     request.current?.abort();
-    setAccess("checking");
     if (document.hidden) return;
+    const current = signIn();
+    if (!current || current !== verified.current) setAccess("checking");
     const controller = new AbortController();
     request.current = controller;
-    try {
-      const result = await fetch("/api/auth/session", {
-        cache: "no-store",
-        signal: controller.signal,
-      });
-      if (!result.ok) throw new Error();
-      const session = await result.json();
-      if (!controller.signal.aborted)
-        setAccess(session.authenticated && session.user?.id === studentId ? "ready" : "changed");
-    } catch {
-      if (!controller.signal.aborted) setAccess("retry");
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const result = await fetch("/api/auth/session", {
+          cache: "no-store",
+          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(5000)]),
+        });
+        if (!result.ok) throw new Error();
+        const session = await result.json();
+        if (controller.signal.aborted) return;
+        if (!session.authenticated || session.user?.id !== studentId) setAccess("changed");
+        else {
+          verified.current = current;
+          setAccess("ready");
+        }
+        return;
+      } catch {
+        if (controller.signal.aborted) return;
+      }
     }
+    setAccess("retry");
   }, [studentId]);
   const changed = access === "changed";
   useEffect(() => {
     if (changed) return;
+    verified.current = signIn();
     document.addEventListener("visibilitychange", checkStudent);
     return () => {
       request.current?.abort();
@@ -112,9 +126,15 @@ function StudentLesson(props: LessonRendererProps & { studentId: string }) {
     return <a href={studentDashboardPath()}>Your account changed. Open the lesson again.</a>;
   return (
     <>
-      {access === "checking" && <p role="status">Checking sign-in…</p>}
-      {access === "retry" && <Button onClick={checkStudent}>Check sign-in again</Button>}
-      <div hidden={access !== "ready"}>
+      {access === "retry" && (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-background">
+          <Button onClick={checkStudent}>Check sign-in again</Button>
+        </div>
+      )}
+      <div
+        inert={access === "retry"}
+        style={access === "ready" ? undefined : { opacity: 0, pointerEvents: "none" }}
+      >
         <LessonContent {...props} />
       </div>
     </>

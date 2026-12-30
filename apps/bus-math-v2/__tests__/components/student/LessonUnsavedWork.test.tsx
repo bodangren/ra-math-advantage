@@ -286,12 +286,44 @@ describe("Unsaved lesson work", () => {
     expect(warned()).toBe(false);
   });
 
+  it("keeps the same workbook position and selection during a routine tab check", async () => {
+    document.cookie = "bm-signin=first; path=/";
+    try {
+      lesson(["reflection-journal"]);
+      const field = await screen.findByLabelText<HTMLTextAreaElement>(/most challenging part/i);
+      fireEvent.change(field, { target: { value: "Private response" } });
+      field.focus();
+      field.setSelectionRange(3, 8);
+      vi.stubGlobal(
+        "fetch",
+        vi
+          .fn()
+          .mockResolvedValueOnce(new Response(null, { status: 503 }))
+          .mockResolvedValueOnce(Response.json({ authenticated: true, user: { id: "student" } })),
+      );
+      fireEvent(document, new Event("visibilitychange"));
+      expect(field).toBeVisible();
+      await waitFor(() => expect(fetch).toHaveBeenCalledTimes(2));
+      expect(field).toHaveFocus();
+      expect(field.selectionStart).toBe(3);
+      expect(field.selectionEnd).toBe(8);
+      expect(field).toHaveValue("Private response");
+      document.cookie = "bm-signin=second; path=/";
+      fireEvent(document, new Event("visibilitychange"));
+      expect(field).not.toBeVisible();
+      expect(field.closest("[hidden]")).toBeNull();
+    } finally {
+      document.cookie = "bm-signin=; max-age=0; path=/";
+    }
+  });
+
   it("hides a returning tab until the same student is verified and clears work on a switch", async () => {
     lesson(["reflection-journal"]);
     const field = await screen.findByLabelText(/most challenging part/i);
     fireEvent.change(field, { target: { value: "Private response" } });
     const session = vi
       .fn()
+      .mockResolvedValueOnce(new Response(null, { status: 503 }))
       .mockResolvedValueOnce(new Response(null, { status: 503 }))
       .mockResolvedValueOnce(Response.json({ authenticated: true, user: { id: "student" } }))
       .mockResolvedValueOnce(Response.json({ authenticated: true, user: { id: "other" } }));

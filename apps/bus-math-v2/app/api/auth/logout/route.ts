@@ -10,6 +10,7 @@ import { SESSION_COOKIE_NAME } from "@/lib/auth/constants";
  */
 export async function POST() {
   const cookieStore = await cookies();
+  cookieStore.set("bm-signin", "", { path: "/", maxAge: 0 });
   cookieStore.set(SESSION_COOKIE_NAME, "", {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",

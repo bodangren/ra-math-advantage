@@ -195,6 +195,11 @@ describe("POST /api/auth/login", () => {
     );
 
     expect(mockCookieSet).toHaveBeenCalledWith(
+      "bm-signin",
+      expect.any(String),
+      expect.objectContaining({ path: "/", httpOnly: false }),
+    );
+    expect(mockCookieSet).toHaveBeenCalledWith(
       "bm_session",
       "signed-session-token",
       expect.objectContaining({

@@ -54,7 +54,8 @@ it("rejects an old token issued before a reset", async () => {
   verify.mockResolvedValue({ ...identity, sub: "p", iat: 1, exp: 20000 });
   query.mockResolvedValueOnce({ ...credential, updatedAt: 2010 });
   expect(await (await GET()).json()).toEqual({ authenticated: false });
-  expect(set).toHaveBeenCalledOnce();
+  expect(set).toHaveBeenCalledTimes(2);
+  expect(set).toHaveBeenCalledWith("bm-signin", "", { path: "/", maxAge: 0 });
 });
 it("leaves the cookie alone during an outage", async () => {
   query.mockRejectedValueOnce(new Error("service unavailable"));
@@ -68,7 +69,8 @@ it("retires a demo session in production", async () => {
     verify.mockResolvedValue({ ...identity, username: "demo_teacher", sub: "p", iat: 2 });
     query.mockResolvedValue({ ...credential, username: "demo_teacher", id: "p" });
     expect(await (await GET()).json()).toEqual({ authenticated: false });
-    expect(set).toHaveBeenCalledOnce();
+    expect(set).toHaveBeenCalledTimes(2);
+    expect(set).toHaveBeenCalledWith("bm-signin", "", { path: "/", maxAge: 0 });
   } finally {
     vi.unstubAllEnvs();
   }
