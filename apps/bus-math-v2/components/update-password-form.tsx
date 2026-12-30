@@ -11,24 +11,16 @@ import { useState } from "react";
 type UserRole = "student" | "teacher" | "admin";
 
 interface UpdatePasswordFormProps extends React.ComponentPropsWithoutRef<"div"> {
-  username: string;
   role: UserRole;
-  organizationName?: string;
 }
 
 /**
  * Renders a password update form with current/new/confirm fields and policy validation.
  *
- * @param props - Username, role, organization name, and standard div props
+ * @param props - Account role and standard div props
  * @returns A card containing the password update form
  */
-export function UpdatePasswordForm({
-  username,
-  role,
-  organizationName,
-  className,
-  ...props
-}: UpdatePasswordFormProps) {
+export function UpdatePasswordForm({ role, className, ...props }: UpdatePasswordFormProps) {
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -102,13 +94,7 @@ export function UpdatePasswordForm({
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="rounded-lg border bg-muted/30 p-4 text-sm">
-            <p className="font-medium text-foreground">{username}</p>
-            <p className="text-muted-foreground">
-              {organizationName ?? "Your organization"} · {role}
-            </p>
-            <p className="mt-2 text-muted-foreground">{requirementText}</p>
-          </div>
+          <p className="text-sm text-muted-foreground">{requirementText}</p>
 
           <form className="space-y-4" onSubmit={handleSubmit}>
             <div className="grid gap-2">

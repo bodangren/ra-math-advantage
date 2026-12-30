@@ -27,6 +27,7 @@ describe("Footer", () => {
     expect(
       screen.getByRole("heading", { name: /Math for Business Operations/i }),
     ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Curriculum" })).toHaveAttribute("href", "/curriculum");
     expect(screen.queryByText("Teacher Dashboard")).toBeNull();
     expect(screen.queryByText("Backward Design")).toBeNull();
     expect(screen.queryByText("PBL Methodology")).toBeNull();

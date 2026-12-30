@@ -4,6 +4,7 @@ const sections = [
   {
     title: "Quick Links",
     links: [
+      { href: "/curriculum", label: "Curriculum" },
       { href: "/preface", label: "Getting Started" },
       { href: "/backmatter/glossary", label: "Glossary" },
       { href: "/search", label: "Search" },

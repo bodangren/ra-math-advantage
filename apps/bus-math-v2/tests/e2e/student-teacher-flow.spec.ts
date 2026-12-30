@@ -227,11 +227,11 @@ async function checkLessonSignIn(page: Page, student: { username: string; passwo
   expect(destination).toBe(destinations[2]);
   const phasePath = destination + "?phase=1";
   await page.goto(phasePath);
-  await expect(page.getByRole("button", { name: "Login", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Sign in", exact: true })).toBeVisible();
   expect(new URL(page.url()).searchParams.get("redirect")).toBe(phasePath);
   await page.locator("#username").fill(student.username);
   await page.locator("#password").fill(student.password);
-  await page.getByRole("button", { name: "Login", exact: true }).press("Enter");
+  await page.getByRole("button", { name: "Sign in", exact: true }).press("Enter");
   await expect(page).toHaveURL(phasePath);
   await expect(page.getByText("Phase complete", { exact: true })).toBeVisible();
   await expect(page.getByText("Lesson 3 of 11")).toBeVisible();
@@ -521,7 +521,7 @@ test("public navigation works and teacher workbooks stay private", async ({ page
   const privateFile = await page.request.get("/api/workbooks/01/04/teacher");
   expect([401, 403]).toContain(privateFile.status());
   await page.goto("/auth/login");
-  await expect(page.getByRole("heading", { name: "Login", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sign in", exact: true })).toBeVisible();
 });
 
 async function loginLocalTeacher(page: Page) {

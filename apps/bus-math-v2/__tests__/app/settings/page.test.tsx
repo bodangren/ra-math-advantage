@@ -48,7 +48,8 @@ describe("/settings page", () => {
 
     expect(screen.getByRole("heading", { name: /account settings/i })).toBeInTheDocument();
     expect(screen.getByText(/demo student/i)).toBeInTheDocument();
-    expect(screen.getAllByText(/demo organization/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/demo organization/i)).toBeVisible();
+    expect(screen.getByText("demo_student")).toBeVisible();
     expect(screen.getByLabelText(/current password/i)).toBeInTheDocument();
   });
 
@@ -58,8 +59,9 @@ describe("/settings page", () => {
     const component = await SettingsPage();
     render(component);
 
+    expect(screen.getAllByText(/sign in to/i)).toHaveLength(1);
     expect(screen.getByText(/sign in to manage your account/i)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /go to login/i })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /^sign in$/i })).toHaveAttribute(
       "href",
       "/auth/login?redirect=%2Fsettings",
     );

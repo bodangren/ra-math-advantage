@@ -207,7 +207,7 @@ export default function PrefacePage() {
               className="inline-flex items-center justify-center h-12 px-8 rounded-md bg-transparent border text-white font-body hover:bg-white/10 hover:border-white/50 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-2"
               style={{ borderColor: "oklch(1 0 0 / 0.25)" }}
             >
-              Student or teacher login
+              Sign in as a student or teacher
             </Link>
           </div>
         </div>
@@ -287,7 +287,8 @@ export default function PrefacePage() {
               This is what class feels like
             </h2>
             <p className="text-muted-foreground font-body mt-2 max-w-lg mx-auto">
-              No login required. Try a quiz and a cash flow simulation from the actual course.
+              You do not need to sign in. Try a quiz and a cash flow simulation from the actual
+              course.
             </p>
           </div>
 
@@ -309,7 +310,7 @@ export default function PrefacePage() {
             Ready to start building?
           </h2>
           <p className="text-white/70 font-body text-lg">
-            Log in to access your first unit, or browse the curriculum to see the full sequence.
+            Sign in to access your first unit, or browse the curriculum to see the full sequence.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-2">
             <Link
@@ -317,7 +318,7 @@ export default function PrefacePage() {
               className="inline-flex items-center justify-center h-12 px-8 rounded-md bg-white font-body font-semibold shadow-lg hover:bg-white/90 hover:shadow-xl transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2"
               style={{ color: "oklch(0.22 0.05 157)" }}
             >
-              Student or teacher login
+              Sign in as a student or teacher
             </Link>
             <Link
               href="/curriculum"

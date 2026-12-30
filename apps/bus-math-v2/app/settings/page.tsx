@@ -21,7 +21,6 @@ export default async function SettingsPage() {
             <CardTitle>
               <h1>Account Settings</h1>
             </CardTitle>
-            <CardDescription>Sign in to access your account settings.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <p className="text-sm text-muted-foreground">
@@ -31,7 +30,7 @@ export default async function SettingsPage() {
               href="/auth/login?redirect=%2Fsettings"
               className="inline-flex items-center text-sm font-medium text-primary hover:underline"
             >
-              Go to login
+              Sign in
             </Link>
           </CardContent>
         </Card>
@@ -66,9 +65,7 @@ export default async function SettingsPage() {
             <CardTitle>
               <h1>Account Settings</h1>
             </CardTitle>
-            <CardDescription>
-              Review your account details and keep your login secure.
-            </CardDescription>
+            <CardDescription>Review your account details or change your password.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
@@ -96,11 +93,7 @@ export default async function SettingsPage() {
           </CardContent>
         </Card>
 
-        <UpdatePasswordForm
-          username={account.username}
-          role={account.role}
-          organizationName={account.organizationName}
-        />
+        <UpdatePasswordForm role={account.role} />
       </div>
     </div>
   );

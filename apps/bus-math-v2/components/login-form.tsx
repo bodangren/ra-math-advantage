@@ -44,9 +44,9 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
         if (error.message.includes("Invalid login credentials")) {
           setError("Invalid username or password. Please try again.");
         } else if (error.message.includes("Email not confirmed")) {
-          setError("Please verify your email before logging in.");
+          setError("Please verify your email before you sign in.");
         } else {
-          setError("Unable to log in. Please try again later.");
+          setError("Unable to sign in. Please try again later.");
         }
       } else {
         setError("An unexpected error occurred. Please try again.");
@@ -78,8 +78,8 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       <Card>
         <CardHeader>
-          <h1 className="text-2xl font-semibold">Login</h1>
-          <CardDescription>Enter your username and password to access your account</CardDescription>
+          <h1 className="text-2xl font-semibold">Sign in</h1>
+          <CardDescription>Enter your username and password to sign in.</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleLogin}>
@@ -115,6 +115,10 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
+                <p className="text-sm text-muted-foreground">
+                  Forgot your password? Ask your teacher to reset it. Teachers can contact the
+                  school administrator.
+                </p>
               </div>
               {error && (
                 <div
@@ -132,7 +136,7 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
                 aria-disabled={isLoading}
                 aria-busy={isLoading}
               >
-                {isLoading ? "Logging in..." : "Login"}
+                {isLoading ? "Signing in..." : "Sign in"}
               </Button>
             </div>
           </form>

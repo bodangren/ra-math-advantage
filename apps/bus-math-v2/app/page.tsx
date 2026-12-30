@@ -199,14 +199,14 @@ export default async function Home() {
             Ready to start building?
           </h2>
           <p className="text-muted-foreground font-body text-lg">
-            Log in to access your first unit, or try a simulation on the preface page.
+            Sign in to access your first unit, or try a simulation on the preface page.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-2">
             <Link
               href="/auth/login"
               className="inline-flex items-center justify-center h-12 px-8 rounded-md gradient-financial text-white font-body font-semibold shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
-              Student or teacher login
+              Sign in as a student or teacher
             </Link>
             <Link
               href="/preface"

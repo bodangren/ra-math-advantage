@@ -13,13 +13,7 @@ describe("UpdatePasswordForm", () => {
   });
 
   it("renders the password form fields and student guidance", () => {
-    render(
-      <UpdatePasswordForm
-        username="demo_student"
-        role="student"
-        organizationName="Demo Organization"
-      />,
-    );
+    render(<UpdatePasswordForm role="student" />);
 
     expect(screen.getByRole("heading", { name: /update your password/i })).toBeInTheDocument();
     expect(screen.getByLabelText(/current password/i)).toBeInTheDocument();
@@ -31,13 +25,7 @@ describe("UpdatePasswordForm", () => {
   it("blocks submission when the confirmation does not match", async () => {
     const user = userEvent.setup();
 
-    render(
-      <UpdatePasswordForm
-        username="demo_student"
-        role="student"
-        organizationName="Demo Organization"
-      />,
-    );
+    render(<UpdatePasswordForm role="student" />);
 
     await user.type(screen.getByLabelText(/current password/i), "old-password");
     await user.type(screen.getByLabelText(/^new password$/i), "new-password");
@@ -56,13 +44,7 @@ describe("UpdatePasswordForm", () => {
       }),
     );
 
-    render(
-      <UpdatePasswordForm
-        username="demo_teacher"
-        role="teacher"
-        organizationName="Demo Organization"
-      />,
-    );
+    render(<UpdatePasswordForm role="teacher" />);
 
     await user.type(screen.getByLabelText(/current password/i), "old-password1");
     await user.type(screen.getByLabelText(/^new password$/i), "NewPassword1");

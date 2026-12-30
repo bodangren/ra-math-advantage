@@ -123,7 +123,7 @@ export default function AcknowledgmentsPage() {
             Ready to start building?
           </h2>
           <p className="text-white/70 font-body text-lg">
-            Log in to access lessons, datasets, and your personal workbook progress.
+            Sign in to access lessons, datasets, and your personal workbook progress.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-2">
             <Link
@@ -131,7 +131,7 @@ export default function AcknowledgmentsPage() {
               className="inline-flex items-center justify-center h-12 px-8 rounded-md bg-white font-body font-semibold shadow-lg hover:bg-white/90 hover:shadow-xl transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2"
               style={{ color: "oklch(0.22 0.05 157)" }}
             >
-              Student or teacher login
+              Sign in as a student or teacher
             </Link>
             <Link
               href="/"

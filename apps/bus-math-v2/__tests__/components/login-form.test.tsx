@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, waitFor, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import ForgotPassword from "@/app/auth/forgot-password/page";
 import { LoginForm } from "../../components/login-form";
 
 // Mock Next.js navigation
@@ -8,6 +9,9 @@ const mockPush = vi.fn();
 const mockSearchParams = new URLSearchParams();
 
 vi.mock("next/navigation", () => ({
+  redirect: (path: string) => {
+    throw new Error(path);
+  },
   useRouter: () => ({
     push: mockPush,
   }),
@@ -86,12 +90,18 @@ describe("LoginForm", () => {
     vi.unstubAllGlobals();
   });
 
+  it("returns old password help links to the sign-in instructions", () => {
+    expect(() => ForgotPassword()).toThrow("/auth/login");
+  });
+
   it("renders login form with username and password fields", () => {
     render(<LoginForm />);
 
+    expect(screen.getByRole("heading", { name: "Sign in" })).toBeVisible();
+    expect(screen.getByText(/ask your teacher to reset/i)).toBeVisible();
     expect(screen.getByLabelText(/username/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/password/i)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /login/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /sign in/i })).toBeInTheDocument();
   });
 
   it("offers only school sign-in and no demo credentials", () => {
@@ -110,7 +120,7 @@ describe("LoginForm", () => {
 
     await user.type(screen.getByLabelText(/username/i), "demo_student");
     await user.type(screen.getByLabelText(/password/i), "demo123");
-    await user.click(screen.getByRole("button", { name: /login/i }));
+    await user.click(screen.getByRole("button", { name: /sign in/i }));
 
     await waitFor(() => {
       expect(mockSignIn).toHaveBeenCalledWith("demo_student", "demo123");
@@ -125,11 +135,11 @@ describe("LoginForm", () => {
 
     await user.type(screen.getByLabelText(/username/i), "wrong_user");
     await user.type(screen.getByLabelText(/password/i), "wrong_pass");
-    await user.click(screen.getByRole("button", { name: /login/i }));
+    await user.click(screen.getByRole("button", { name: /sign in/i }));
 
     await waitFor(() => {
       expect(screen.getByRole("alert")).toHaveTextContent(/invalid username or password/i);
-      expect(screen.getByRole("button", { name: /login/i })).toHaveFocus();
+      expect(screen.getByRole("button", { name: /sign in/i })).toHaveFocus();
     });
   });
 
@@ -141,7 +151,7 @@ describe("LoginForm", () => {
 
     await user.type(screen.getByLabelText(/username/i), "demo_teacher");
     await user.type(screen.getByLabelText(/password/i), "demo123");
-    await user.click(screen.getByRole("button", { name: /login/i }));
+    await user.click(screen.getByRole("button", { name: /sign in/i }));
 
     expect(mockSignIn).toHaveBeenCalledTimes(1);
     expect(mockFetch).not.toHaveBeenCalled();
@@ -155,10 +165,10 @@ describe("LoginForm", () => {
 
     await user.type(screen.getByLabelText(/username/i), "demo_student");
     await user.type(screen.getByLabelText(/password/i), "demo123");
-    await user.click(screen.getByRole("button", { name: /login/i }));
+    await user.click(screen.getByRole("button", { name: /sign in/i }));
 
     await waitFor(() => {
-      expect(screen.getByRole("alert")).toHaveTextContent(/unable to log in/i);
+      expect(screen.getByRole("alert")).toHaveTextContent(/unable to sign in/i);
     });
   });
 
@@ -170,10 +180,10 @@ describe("LoginForm", () => {
 
     await user.type(screen.getByLabelText(/username/i), "demo_student");
     await user.type(screen.getByLabelText(/password/i), "demo123");
-    await user.click(screen.getByRole("button", { name: /login/i }));
+    await user.click(screen.getByRole("button", { name: /sign in/i }));
 
     await waitFor(() => {
-      expect(screen.getByRole("button", { name: /logging in/i })).toHaveAttribute(
+      expect(screen.getByRole("button", { name: /signing in/i })).toHaveAttribute(
         "aria-disabled",
         "true",
       );
@@ -191,7 +201,7 @@ describe("LoginForm", () => {
 
     await user.type(screen.getByLabelText(/username/i), "demo_student");
     await user.type(screen.getByLabelText(/password/i), "demo123");
-    await user.click(screen.getByRole("button", { name: /login/i }));
+    await user.click(screen.getByRole("button", { name: /sign in/i }));
 
     simulateProfileLoad(rerender, {
       id: "123",
@@ -226,7 +236,7 @@ describe("LoginForm", () => {
 
     await user.type(screen.getByLabelText(/username/i), "demo_student");
     await user.type(screen.getByLabelText(/password/i), "demo123");
-    await user.click(screen.getByRole("button", { name: /login/i }));
+    await user.click(screen.getByRole("button", { name: /sign in/i }));
 
     simulateProfileLoad(rerender, {
       id: "123",
@@ -247,7 +257,7 @@ describe("LoginForm", () => {
 
     await user.type(screen.getByLabelText(/username/i), "demo_teacher");
     await user.type(screen.getByLabelText(/password/i), "demo123");
-    await user.click(screen.getByRole("button", { name: /login/i }));
+    await user.click(screen.getByRole("button", { name: /sign in/i }));
 
     simulateProfileLoad(rerender, {
       id: "456",
@@ -268,7 +278,7 @@ describe("LoginForm", () => {
 
     await user.type(screen.getByLabelText(/username/i), "admin");
     await user.type(screen.getByLabelText(/password/i), "admin123");
-    await user.click(screen.getByRole("button", { name: /login/i }));
+    await user.click(screen.getByRole("button", { name: /sign in/i }));
 
     simulateProfileLoad(rerender, {
       id: "789",
@@ -308,7 +318,7 @@ describe("LoginForm", () => {
 
     await user.type(usernameInput, "wrong_user");
     await user.type(passwordInput, "wrong_pass");
-    await user.click(screen.getByRole("button", { name: /login/i }));
+    await user.click(screen.getByRole("button", { name: /sign in/i }));
 
     await waitFor(() => {
       expect(usernameInput).toHaveAttribute("aria-invalid", "true");
@@ -332,7 +342,7 @@ describe("LoginForm", () => {
     expect(screen.getByLabelText(/password/i)).toHaveFocus();
 
     await user.tab();
-    expect(screen.getByRole("button", { name: /login/i })).toHaveFocus();
+    expect(screen.getByRole("button", { name: /sign in/i })).toHaveFocus();
   });
 
   it("error message has role=alert and aria-live=polite", async () => {
@@ -343,7 +353,7 @@ describe("LoginForm", () => {
 
     await user.type(screen.getByLabelText(/username/i), "wrong_user");
     await user.type(screen.getByLabelText(/password/i), "wrong_pass");
-    await user.click(screen.getByRole("button", { name: /login/i }));
+    await user.click(screen.getByRole("button", { name: /sign in/i }));
 
     await waitFor(() => {
       const errorElement = screen.getByRole("alert");
