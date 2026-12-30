@@ -262,6 +262,48 @@ describe("assigned class skill reports", () => {
     row.submissionData.mode = "independent_practice";
     expect((await summary(ctx, { unit: 1 })).skills[0].pending).toEqual([{ studentId }]);
   });
+  it("does not replace an instructional skill with a later unit test retest", async () => {
+    const { ctx, tables } = fixture();
+    const before = await get(ctx, request);
+    const classBefore = await summary(ctx);
+    tables.lessons.push({ _id: "test", slug: "unit-2-lesson-11", unitNumber: 2, orderIndex: 11 });
+    tables.lesson_versions.push({
+      _id: "test-version",
+      lessonId: "test",
+      status: "published",
+      version: 3,
+    });
+    tables.phase_versions.push({
+      _id: "assessment",
+      lessonVersionId: "test-version",
+      phaseNumber: 2,
+    });
+    for (const part of ["quiz", "workbook"]) {
+      tables.phase_sections.push({
+        phaseVersionId: "assessment",
+        sectionType: "activity",
+        content: { activityId: part, required: true },
+      });
+      tables.activities.push({
+        _id: part,
+        componentKey: part === "quiz" ? "comprehension-quiz" : "spreadsheet-evaluator",
+        props: { teacherReview: part === "workbook" },
+      });
+      for (const n of [1, 2, 3])
+        tables.activity_submissions.push({
+          ...tables.activity_submissions[0],
+          _id: part + n,
+          activityId: part,
+          attemptOrdinal: n,
+          retestGranted: n === 2,
+          submittedAt: now - 500 + n,
+          gradedAt: now - 400 + n,
+          score: n === 3 ? 0 : 5,
+        });
+    }
+    expect(await get(ctx, request)).toEqual(before);
+    expect(await summary(ctx)).toEqual(classBefore);
+  });
   it("replaces the earlier revision with a pending retake and honors its corrected criterion", async () => {
     const { ctx, tables } = fixture();
     const original = tables.spreadsheet_submission_attempts[0];

@@ -56,7 +56,15 @@ export interface WorkbookReview {
   };
 }
 
+export interface UnitRetest {
+  part: string;
+  status: "available" | "open" | "pending";
+  previousClassPending?: boolean;
+}
+
 export interface SpreadsheetEvidence {
+  submissionId?: string;
+  retest?: UnitRetest;
   earlierVersion?: number;
   kind: "spreadsheet";
   activityId: string;
@@ -80,6 +88,7 @@ export interface SpreadsheetEvidence {
 }
 
 export interface PracticeEvidence {
+  retest?: UnitRetest;
   earlierVersion?: number;
   kind: "practice";
   submissionId?: string;
@@ -110,6 +119,7 @@ export interface PhaseDetail {
 }
 
 export interface SubmissionDetail {
+  transferredRetests?: (UnitRetest & { submissionId: string })[];
   studentName: string;
   lessonTitle: string;
   phases: PhaseDetail[];

@@ -387,6 +387,163 @@ describe("Business Math teacher access", () => {
     });
   });
 
+  it("shows unit quiz history and only counts the latest score in both gradebooks and class errors", async () => {
+    const { tables, detail, ctx, summary } = classroom();
+    Object.assign(tables.lessons[0], { unitNumber: 2, orderIndex: 11, slug: "unit-2-lesson-11" });
+    tables.phase_versions[0].phaseNumber = 2;
+    tables.phase_sections[0].content = { activityId: "check", required: true };
+    Object.assign(tables.activities[0], {
+      componentKey: "comprehension-quiz",
+      props: { maxAttempts: 2 },
+      gradingConfig: { autoGrade: true, passingScore: 80, maxAttempts: 2 },
+    });
+    const row = tables.activity_submissions[0];
+    const data = row.submissionData as object;
+    tables.activity_submissions = [1, 2].map((n) => ({
+      ...row,
+      _id: "a" + n,
+      _creationTime: n,
+      submittedAt: 10 + n,
+      score: n - 1,
+      attemptOrdinal: n,
+      retestGranted: n === 2,
+      submissionData: { ...data, parts: [{ partId: "1", isCorrect: n === 2 }] },
+    }));
+    const grades = () =>
+      Promise.all([
+        teacher.getTeacherCourseOverviewData._handler(ctx, { userId: "first" }),
+        teacher.getTeacherGradebookData._handler(ctx, { userId: "first", unitNumber: 2 }),
+      ]);
+    expect(await detail()).toMatchObject({
+      phases: [
+        {
+          evidence: [
+            { submissionId: "a1", attemptNumber: 1, score: 0 },
+            {
+              submissionId: "a2",
+              attemptNumber: 2,
+              score: 1,
+              retest: { part: "Unit 2 quiz", status: "open" },
+            },
+          ],
+        },
+      ],
+    });
+    expect(await grades()).toMatchObject([
+      { rows: [{ cells: [{ scores: [{ score: 1 }] }] }] },
+      { rows: [{ cells: [{ assessments: [{ score: 1 }] }] }] },
+    ]);
+    const latest = {
+      ...tables.activity_submissions[0],
+      _id: "a3",
+      _creationTime: 3,
+      submittedAt: 13,
+      attemptOrdinal: 3,
+    };
+    tables.activity_submissions.push(latest);
+    const result = (await detail()) as { phases: { evidence: { retest?: unknown }[] }[] };
+    expect(result.phases[0].evidence.map((e) => e.retest)).toEqual([
+      undefined,
+      undefined,
+      { part: "Unit 2 quiz", status: "available" },
+    ]);
+    expect(await grades()).toMatchObject([
+      { rows: [{ cells: [{ scores: [{ score: 0 }] }] }] },
+      { rows: [{ cells: [{ assessments: [{ score: 0 }] }] }] },
+    ]);
+    expect(await summary()).toMatchObject({
+      studentCount: 1,
+      averageAccuracy: 0,
+      partSummaries: [{ totalAttempts: 1 }],
+    });
+    tables.class_enrollments[0].enrolledAt = 14;
+    const afterTransfer = (await detail()) as { transferredRetests: unknown };
+    expect(afterTransfer).toMatchObject({ phases: [{ evidence: [] }], studentErrorSummary: null });
+    expect(afterTransfer.transferredRetests).toEqual([
+      { part: "Unit 2 quiz", status: "available", submissionId: "a3" },
+    ]);
+    tables.class_enrollments[0].enrolledAt = 13;
+    expect(await detail()).toMatchObject({ phases: [{ evidence: [{ submissionId: "a3" }] }] });
+    tables.phase_sections[0].content = { activityId: "check", required: false };
+    expect(await detail()).toMatchObject({ phases: [{ evidence: [{ submissionId: "a3" }] }] });
+  });
+
+  it("requires current class workbook grades and flags ungraded attempts before a transfer", async () => {
+    const { tables, detail } = classroom();
+    Object.assign(tables.lessons[0], { orderIndex: 11, slug: "unit-1-lesson-11" });
+    tables.phase_versions[0].phaseNumber = 2;
+    tables.phase_sections[0].content = { activityId: "check", required: true };
+    Object.assign(tables.activities[0], {
+      componentKey: "spreadsheet-evaluator",
+      props: { teacherReview: true },
+    });
+    const row = tables.activity_submissions[0];
+    tables.activity_submissions = [1, 2, 3].map((n) => ({
+      ...row,
+      _id: "s" + n,
+      attemptOrdinal: n,
+      gradedBy: "first",
+      submittedAt: 10 + n,
+    }));
+    const books = [1, 2, 3].map((n) => ({
+      _id: "book" + n,
+      _creationTime: n,
+      activityId: "check",
+      studentId: "learner",
+      attemptNumber: n,
+      submittedAt: 10 + n,
+      spreadsheetData: [[{ value: n }]],
+      workbook: {
+        submissionId: "s" + n,
+        rubric: [{ id: "r", description: "Test", points: 1, cells: ["A1"] }],
+        decision: n > 1 ? "approve" : undefined,
+      },
+    }));
+    tables.spreadsheet_submission_attempts = books;
+    const states = async () =>
+      (
+        (await detail()) as { phases: { evidence: { retest?: unknown }[] }[] }
+      ).phases[0].evidence.map((e) => e.retest);
+    expect(await states()).toEqual([
+      undefined,
+      undefined,
+      { part: "Unit 1 workbook", status: "pending" },
+    ]);
+    tables.class_enrollments[0].enrolledAt = 13;
+    const afterTransfer = {
+      part: "Unit 1 workbook",
+      status: "available",
+      previousClassPending: true,
+    };
+    expect(await states()).toEqual([afterTransfer]);
+    books[2].workbook.decision = undefined;
+    expect(await states()).toEqual([{ ...afterTransfer, status: "pending" }]);
+    tables.class_enrollments[0].enrolledAt = 14;
+    const transferred = (await detail()) as { transferredRetests: unknown };
+    expect(transferred).toMatchObject({ phases: [{ evidence: [], spreadsheetData: null }] });
+    expect(transferred.transferredRetests).toEqual([{ ...afterTransfer, submissionId: "s3" }]);
+    tables.class_enrollments[0].enrolledAt = 1;
+    books[2].workbook.decision = "approve";
+    books[0].workbook.decision = "approve";
+    expect(await detail()).toMatchObject({
+      phases: [
+        {
+          evidence: [
+            {},
+            {},
+            { submissionId: "s3", retest: { part: "Unit 1 workbook", status: "available" } },
+          ],
+        },
+      ],
+    });
+    tables.activity_submissions[2].retestGranted = true;
+    expect(await states()).toEqual([
+      undefined,
+      undefined,
+      { part: "Unit 1 workbook", status: "open" },
+    ]);
+  });
+
   it("keeps creation order across activities and the latest grid on a retake", async () => {
     const { tables, detail } = classroom();
     tables.phase_sections.push({

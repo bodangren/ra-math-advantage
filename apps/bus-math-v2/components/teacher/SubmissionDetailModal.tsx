@@ -21,6 +21,7 @@ import {
   SpreadsheetEvidence,
   SubmissionDetail,
   SubmissionEvidence,
+  UnitRetest,
 } from "@/lib/teacher/submission-detail";
 
 // ---------------------------------------------------------------------------
@@ -253,6 +254,94 @@ function PartRow({
   );
 }
 
+function RetestControl({
+  test,
+  selected,
+  submissionId,
+  onReload,
+}: {
+  test: UnitRetest;
+  selected: SelectedCell;
+  submissionId: string;
+  onReload: () => void;
+}) {
+  const [saving, setSaving] = useState(false);
+  const [opened, setOpened] = useState(false);
+  const [error, setError] = useState("");
+  const status = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (opened) status.current?.focus();
+  }, [opened]);
+  const warning = test.previousClassPending
+    ? "A workbook attempt from a previous class has no grade. It stays in the student's history. "
+    : "";
+  async function grant() {
+    if (
+      saving ||
+      !window.confirm(
+        `${warning}Give ${selected.studentName} one more attempt on ${test.part}? The new result will count after submission.`,
+      )
+    )
+      return;
+    setSaving(true);
+    setError("");
+    try {
+      const response = await fetch("/api/teacher/retest", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          studentId: selected.studentId,
+          lessonId: selected.lessonId,
+          submissionId,
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.retestOpen) {
+        setError(result.error || "Could not open the retest. Try again.");
+        return;
+      }
+      setOpened(true);
+      onReload();
+    } catch {
+      setError("Could not confirm the retest. Try again.");
+    } finally {
+      setSaving(false);
+    }
+  }
+  if (opened || test.status === "open")
+    return (
+      <p role="status" ref={status} tabIndex={-1}>
+        {warning}Retest open for {test.part}.
+      </p>
+    );
+  if (test.status === "pending")
+    return (
+      <p>
+        {warning}Grade each {test.part} attempt in this class before you open a retest.
+      </p>
+    );
+  return (
+    <>
+      {warning && <p>{warning}</p>}
+      <Button
+        type="button"
+        variant="outline"
+        disabled={saving}
+        className="h-auto min-h-11 whitespace-normal"
+        onClick={grant}
+      >
+        Open retest for {test.part}
+      </Button>
+      {error && <p role="alert">{error}</p>}
+    </>
+  );
+}
+
+function resultText(evidence: SubmissionEvidence) {
+  const grade = evidence.kind === "practice" ? evidence : evidence.review;
+  return grade?.score != null ? grade.score + " / " + grade.maxScore : "Pending";
+}
+
 /**
  * Renders a card displaying a single piece of submission evidence, including
  * part-by-part answers, spreadsheet data, AI feedback, and teacher overrides.
@@ -263,13 +352,16 @@ function PartRow({
  */
 function PracticeEvidenceCard({
   evidence,
-  learnerId,
+  selected,
+  previous,
   onReload,
 }: {
   evidence: SubmissionEvidence;
-  learnerId: string;
+  selected: SelectedCell;
+  previous?: SubmissionEvidence;
   onReload: () => void;
 }) {
+  const learnerId = selected.studentId;
   const [showAllParts, setShowAllParts] = useState(false);
   const [verifying, setVerifying] = useState(false);
   const [verificationError, setVerificationError] = useState<string | null>(null);
@@ -374,6 +466,21 @@ function PracticeEvidenceCard({
             )}
           </div>
         </div>
+        {evidence.retest && evidence.submissionId && (
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+            {previous && (
+              <p>
+                Latest score {resultText(evidence)} · Previous score {resultText(previous)}
+              </p>
+            )}
+            <RetestControl
+              test={evidence.retest}
+              selected={selected}
+              submissionId={evidence.submissionId}
+              onReload={onReload}
+            />
+          </div>
+        )}
       </CardHeader>
 
       <CardContent className="min-w-0 space-y-4 px-4 py-4">
@@ -647,6 +754,8 @@ export function SubmissionDetailModal({
   }, []);
 
   const work = detail ? visibleWork(detail, activeTab) : [];
+  const transfers =
+    activeTab === "all" || activeTab === "assessment" ? detail?.transferredRetests : undefined;
   return (
     <dialog
       ref={dialogRef}
@@ -709,7 +818,23 @@ export function SubmissionDetailModal({
               ))}
             </div>
             <div data-testid="phase-list" className="min-w-0 space-y-4">
-              {!work.length && (
+              {!!transfers?.length && (
+                <section className="space-y-2 rounded-md border p-3">
+                  <h3 className="font-medium">Unit test from a previous class</h3>
+                  <p>Answers and grades from that class are private.</p>
+                  {transfers.map((test) => (
+                    <div key={test.submissionId}>
+                      <RetestControl
+                        test={test}
+                        selected={selected}
+                        submissionId={test.submissionId}
+                        onReload={() => void loadDetail(true)}
+                      />
+                    </div>
+                  ))}
+                </section>
+              )}
+              {!work.length && !transfers?.length && (
                 <p role="status">
                   {activeTab === "all"
                     ? "No submissions yet."
@@ -723,7 +848,17 @@ export function SubmissionDetailModal({
                     [phaseId, entry.activityId, entry.attemptNumber, entry.earlierVersion].join("-")
                   }
                   evidence={entry}
-                  learnerId={selected.studentId}
+                  selected={selected}
+                  previous={
+                    entry.retest
+                      ? work.find(
+                          ({ entry: other }) =>
+                            other.activityId === entry.activityId &&
+                            other.earlierVersion === undefined &&
+                            other.attemptNumber === (entry.attemptNumber ?? 0) - 1,
+                        )?.entry
+                      : undefined
+                  }
                   onReload={() => {
                     void loadDetail(true);
                     onGradeSaved?.();

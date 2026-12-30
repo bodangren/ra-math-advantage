@@ -1,4 +1,10 @@
-import { dashboardLessons, latestLessonVersions, publishedPhases } from "./dashboardHelpers";
+import type { UnitRetest } from "../lib/teacher/submission-detail";
+import {
+  dashboardLessons,
+  latestLessonVersions,
+  publishedPhases,
+  isUnitTestPart,
+} from "./dashboardHelpers";
 import { internalQuery, type QueryCtx } from "./_generated/server";
 import {
   activeProfile,
@@ -40,6 +46,7 @@ import {
 async function listPhaseActivityIds(
   ctx: QueryCtx,
   phaseId: Id<"phase_versions">,
+  requiredIds?: Set<string>,
 ): Promise<Id<"activities">[]> {
   const sections = await ctx.db
     .query("phase_sections")
@@ -50,7 +57,10 @@ async function listPhaseActivityIds(
       (section) =>
         section.sectionType === "activity" && typeof section.content.activityId === "string",
     )
-    .map((section) => section.content.activityId as Id<"activities">);
+    .map((section) => {
+      if (section.content.required === true) requiredIds?.add(section.content.activityId);
+      return section.content.activityId as Id<"activities">;
+    });
 }
 
 interface TeacherStudentDetailUnitRow {
@@ -87,6 +97,8 @@ interface PracticeSubmissionEvidence {
 interface SubmissionEvidence {
   kind: "spreadsheet" | "practice";
   submissionId?: string;
+  retest?: UnitRetest;
+  earlierAttempt?: boolean;
   stableActivityId?: string;
   teacherVerified?: boolean;
   activityId: string;
@@ -1020,6 +1032,8 @@ export const getSubmissionDetail = internalQuery({
     const spreadsheetByPhaseNumber = new Map<number, unknown>();
     const evidenceByPhaseNumber = new Map<number, SubmissionEvidence[]>();
     const phaseByActivityId = new Map<string, number>();
+    const testIds = new Set<string>();
+    const transferredRetests: (UnitRetest & { submissionId: string })[] = [];
     const progressByPhaseId = new Map<Id<"phase_versions">, Doc<"student_progress">>();
     for (const phase of rawPhases) {
       const progress = ctx.db
@@ -1031,7 +1045,11 @@ export const getSubmissionDetail = internalQuery({
         if ((row.completedAt ?? row.updatedAt) >= student.enrolledAt)
           progressByPhaseId.set(phase._id, row);
       }
-      for (const id of await listPhaseActivityIds(ctx, phase._id))
+      for (const id of await listPhaseActivityIds(
+        ctx,
+        phase._id,
+        phase.phaseNumber === 2 ? testIds : undefined,
+      ))
         phaseByActivityId.set(id, phase.phaseNumber);
     }
     // Older evidence remains visible to teachers. Only current phase IDs count for progress.
@@ -1095,7 +1113,7 @@ export const getSubmissionDetail = internalQuery({
       // Workbook attempts supply both the original grid and its review. Do not repeat
       // their assessment rows as practice evidence, including for other teachers.
       const workbookSubmissions = new Set<Id<"activity_submissions">>();
-      const scores = new Map(practiceRows.map((row) => [row._id, row.score]));
+      const submissions = new Map(practiceRows.map((row) => [row._id, row]));
       // Group attempts by activity ID
       const attemptsByActivityId = new Map<string, typeof spreadsheetAttempts>();
       for (const attempt of spreadsheetAttempts) {
@@ -1116,7 +1134,14 @@ export const getSubmissionDetail = internalQuery({
           capstone: boolean;
         }
       >();
-      for (const [activityId, activity] of activityRows) {
+      const latestByActivity = new Map<string, (typeof practiceRows)[number]>();
+      for (const row of practiceRows) {
+        if (row.submissionData.status === "draft") continue;
+        const current = latestByActivity.get(row.activityId);
+        if (!current || !isEarlierAttempt(row, current)) latestByActivity.set(row.activityId, row);
+      }
+      const retests = new Map<string, UnitRetest>();
+      for (const [index, [activityId, activity]] of activityRows.entries()) {
         if (!activity) continue;
         const earlierVersion = earlierVersionById.get(activityId);
         activityById.set(String(activityId), {
@@ -1128,6 +1153,30 @@ export const getSubmissionDetail = internalQuery({
           stableActivityId: activity.stableActivityId,
           capstone: isCapstoneWorkbook(activity),
         });
+        const latest = latestByActivity.get(activityId);
+        if (!latest || !testIds.has(activityId) || !isUnitTestPart(lesson, activity)) continue;
+        const part =
+          activity.componentKey === "spreadsheet-evaluator"
+            ? "workbook"
+            : activity.componentKey === "tiered-assessment"
+              ? activity.props.title
+              : "quiz";
+        // The current teacher can grade only attempts from the active enrollment.
+        const ungraded = sheetsByActivity[index].filter((a) => a.workbook && !a.workbook.decision);
+        const pending = ungraded.some((a) => a.submittedAt >= student.enrolledAt);
+        const retest: UnitRetest = {
+          part: `Unit ${lesson.unitNumber} ${part}`,
+          status: pending ? "pending" : latest.retestGranted ? "open" : "available",
+          ...(ungraded.some((a) => a.submittedAt < student.enrolledAt) && {
+            previousClassPending: true,
+          }),
+        };
+        if (latest.submittedAt < student.enrolledAt) {
+          // A new teacher can grant a retest without receiving the earlier work or grade.
+          transferredRetests.push({ ...retest, submissionId: latest._id });
+        } else {
+          retests.set(activityId, retest);
+        }
       }
 
       // Process spreadsheet attempts (instead of just latest response)
@@ -1145,6 +1194,7 @@ export const getSubmissionDetail = internalQuery({
 
         // Add all attempts as evidence
         for (const attempt of attempts) {
+          const submission = attempt.workbook && submissions.get(attempt.workbook.submissionId);
           const evidence: SubmissionEvidence & {
             attemptNumber?: number;
             aiFeedback?: unknown;
@@ -1159,12 +1209,14 @@ export const getSubmissionDetail = internalQuery({
             submittedAt: new Date(attempt.submittedAt).toISOString(),
             spreadsheetData: attempt.spreadsheetData,
             attemptId: attempt._id,
+            submissionId: submission?._id,
+            retest: submission && attempt === latestAttempt ? retests.get(activityId) : undefined,
             validationResult: attempt.validationResult,
             review:
               attempt.workbook &&
               teacherWorkbookReview(
                 attempt.workbook,
-                scores.get(attempt.workbook.submissionId),
+                submission?.score,
                 attempt.spreadsheetData,
                 activity?.capstone,
               ),
@@ -1180,20 +1232,16 @@ export const getSubmissionDetail = internalQuery({
         }
       }
 
-      const latestPracticeByActivity = new Map<string, (typeof practiceRows)[number]>();
-      for (const row of practiceRows) {
-        if (
-          row.submittedAt < student.enrolledAt ||
-          workbookSubmissions.has(row._id) ||
-          row.submissionData.status === "draft"
-        )
-          continue;
-        const current = latestPracticeByActivity.get(row.activityId);
-        if (!current || !isEarlierAttempt(row, current))
-          latestPracticeByActivity.set(row.activityId, row);
-      }
-
-      for (const [activityId, row] of latestPracticeByActivity.entries()) {
+      const visibleRows = practiceRows.filter(
+        (row) =>
+          row.submittedAt >= student.enrolledAt &&
+          !workbookSubmissions.has(row._id) &&
+          row.submissionData.status !== "draft",
+      );
+      for (const row of visibleRows) {
+        const activityId = row.activityId;
+        const latest = latestByActivity.get(activityId) === row;
+        if (!latest && !retests.has(activityId)) continue;
         const phaseNum = phaseByActivityId.get(activityId);
         if (phaseNum === undefined) {
           continue;
@@ -1207,6 +1255,8 @@ export const getSubmissionDetail = internalQuery({
           kind: "practice",
           earlierVersion: earlierVersionById.get(activityId),
           submissionId: String(row._id),
+          earlierAttempt: !latest,
+          retest: latest ? retests.get(activityId) : undefined,
           stableActivityId: activity?.stableActivityId,
           teacherVerified: row.gradedBy !== undefined,
           activityId,
@@ -1214,7 +1264,8 @@ export const getSubmissionDetail = internalQuery({
           componentKey: activity?.componentKey ?? "practice",
           submittedAt: new Date(row.submittedAt).toISOString(),
           attemptNumber:
-            typeof submissionData.attemptNumber === "number" ? submissionData.attemptNumber : 1,
+            row.attemptOrdinal ??
+            (typeof submissionData.attemptNumber === "number" ? submissionData.attemptNumber : 1),
           score: row.score ?? null,
           maxScore: row.maxScore ?? null,
           feedback: row.feedback ?? null,
@@ -1254,6 +1305,7 @@ export const getSubmissionDetail = internalQuery({
         if (
           evidence.earlierVersion === undefined &&
           evidence.kind === "practice" &&
+          !evidence.earlierAttempt &&
           evidence.submissionData
         ) {
           const data = evidence.submissionData as Record<string, unknown>;
@@ -1283,6 +1335,7 @@ export const getSubmissionDetail = internalQuery({
       lessonTitle: lesson.title,
       phases,
       studentErrorSummary,
+      ...(transferredRetests.length && { transferredRetests }),
     };
   },
 });

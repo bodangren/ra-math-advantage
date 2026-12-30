@@ -178,6 +178,143 @@ describe("SubmissionDetailModal", () => {
     vi.restoreAllMocks();
   });
 
+  function testDetail(status: "open" | "available" | "pending"): SubmissionDetail {
+    const entry = PRACTICE_DETAIL.phases[0].evidence![0];
+    if (entry.kind !== "practice") throw new Error("Expected practice");
+    const quiz = {
+      ...entry,
+      componentKey: "tiered-assessment",
+      activityTitle: "Knowledge Check",
+      submissionData: { ...entry.submissionData, mode: "assessment" },
+    };
+    return {
+      ...MOCK_DETAIL,
+      phases: [
+        {
+          ...MOCK_DETAIL.phases[0],
+          evidence: [
+            { ...quiz, submissionId: "a1", attemptNumber: 1, score: 0 },
+            { ...quiz, submissionId: "a2", retest: { part: "Unit 1 Knowledge Check", status } },
+          ],
+        },
+      ],
+    };
+  }
+
+  it("confirms a named retest, ignores double clicks and keeps earlier results", async () => {
+    const confirm = vi.spyOn(window, "confirm").mockReturnValueOnce(false).mockReturnValue(true);
+    global.fetch = vi
+      .fn()
+      .mockResolvedValueOnce(Response.json(testDetail("available")))
+      .mockResolvedValueOnce(Response.json({ retestOpen: true }))
+      .mockResolvedValue(Response.json(testDetail("open")));
+    render(<SubmissionDetailModal selected={SELECTED} onClose={onClose} />);
+    const button = await screen.findByRole("button", {
+      name: "Open retest for Unit 1 Knowledge Check",
+    });
+    expect(screen.getByText(/Latest score 6 \/ 8.*Previous score 0 \/ 8/)).toBeVisible();
+    fireEvent.click(button);
+    expect(confirm).toHaveBeenCalledWith(
+      expect.stringMatching(/Alice Brown.*Unit 1 Knowledge Check/),
+    );
+    expect(global.fetch).toHaveBeenCalledTimes(1);
+    fireEvent.click(button);
+    fireEvent.click(button);
+    expect(await screen.findByText("Retest open for Unit 1 Knowledge Check.")).toBeVisible();
+    expect(screen.queryByRole("button", { name: /Open retest/ })).toBeNull();
+    expect(vi.mocked(fetch).mock.calls.filter(([, init]) => init?.method === "POST")).toEqual([
+      [
+        "/api/teacher/retest",
+        expect.objectContaining({
+          body: JSON.stringify({
+            studentId: SELECTED.studentId,
+            lessonId: SELECTED.lessonId,
+            submissionId: "a2",
+          }),
+        }),
+      ],
+    ]);
+    expect(screen.getByText("Attempt 1")).toBeVisible();
+    expect(screen.getByText("Attempt 2")).toBeVisible();
+  });
+
+  it("lets a new teacher open a retest without access to the previous class scores", async () => {
+    mockFetchSuccess({
+      ...MOCK_DETAIL,
+      phases: [],
+      transferredRetests: [
+        { part: "Unit 2 quiz", status: "available", submissionId: "a3" },
+        {
+          part: "Unit 2 workbook",
+          status: "available",
+          submissionId: "s3",
+          previousClassPending: true,
+        },
+      ],
+    });
+    render(<SubmissionDetailModal selected={SELECTED} onClose={onClose} />);
+    expect(
+      await screen.findByRole("button", { name: "Open retest for Unit 2 quiz" }),
+    ).toBeVisible();
+    expect(screen.getByText(/previous class has no grade/i)).toBeVisible();
+    expect(screen.queryByText("No submissions yet.")).toBeNull();
+    expect(screen.queryByText(/Latest score/)).toBeNull();
+    const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);
+    fireEvent.click(screen.getByRole("button", { name: "Open retest for Unit 2 workbook" }));
+    expect(confirm).toHaveBeenCalledWith(
+      expect.stringMatching(/previous class has no grade.*Alice Brown.*Unit 2 workbook/i),
+    );
+    expect(global.fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it("identifies pending workbook grades before any retest action", async () => {
+    const detail = structuredClone(MOCK_DETAIL);
+    detail.phases[0].evidence = [
+      {
+        kind: "spreadsheet",
+        activityId: "book",
+        activityTitle: "Unit 1 application",
+        componentKey: "spreadsheet-evaluator",
+        submittedAt: null,
+        spreadsheetData: [],
+        submissionId: "a3",
+        attemptNumber: 3,
+        retest: { part: "Unit 1 workbook", status: "pending" },
+      },
+    ];
+    mockFetchSuccess(detail);
+    render(<SubmissionDetailModal selected={SELECTED} onClose={onClose} />);
+    expect(
+      await screen.findByText(
+        "Grade each Unit 1 workbook attempt in this class before you open a retest.",
+      ),
+    ).toBeVisible();
+    expect(screen.queryByRole("button", { name: /Open retest/ })).toBeNull();
+  });
+
+  it("keeps an open retest visible without another action", async () => {
+    mockFetchSuccess(testDetail("open"));
+    render(<SubmissionDetailModal selected={SELECTED} onClose={onClose} />);
+    expect(await screen.findByText("Retest open for Unit 1 Knowledge Check.")).toBeVisible();
+    expect(screen.queryByRole("button", { name: /Open retest/ })).toBeNull();
+  });
+
+  it("keeps the button available after a failed retest, without reporting success", async () => {
+    vi.spyOn(window, "confirm").mockReturnValue(true);
+    global.fetch = vi
+      .fn()
+      .mockResolvedValueOnce(Response.json(testDetail("available")))
+      .mockResolvedValueOnce(Response.json({ error: "Reload the result." }, { status: 409 }));
+    render(<SubmissionDetailModal selected={SELECTED} onClose={onClose} />);
+    const button = await screen.findByRole("button", {
+      name: "Open retest for Unit 1 Knowledge Check",
+    });
+    fireEvent.click(button);
+    expect(await screen.findByRole("alert")).toHaveTextContent("Reload the result.");
+    expect(button).toBeEnabled();
+    expect(screen.queryByText(/Retest open/)).toBeNull();
+  });
+
   it("shows the student name and lesson title in the header", async () => {
     const consoleErrorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     mockFetchSuccess();
