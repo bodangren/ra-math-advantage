@@ -3562,7 +3562,7 @@ const systematicSample = rotate(
 const PARTS = ["The population", "The way to select the sample", "The question", "No part"];
 const PROBLEMS = {
   none: "The plan is fair",
-  wide: "The group is not the group that the objective describes",
+  wide: "The stated population is not the group that the objective describes",
   under: "Part of the population has no chance of selection",
   self: "People decide to take part",
   leading: "The words push people to one answer",

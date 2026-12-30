@@ -260,7 +260,7 @@ The expression $4x^2-2xy+8y^2$ contains both $x$ and $y$. It is a polynomial in 
 | $4x^2-2xy+8y^2$ | — | Not a polynomial in one variable; it has two variables. |
 | $x^5+12x^4-3x^3+2x^2+8x+4$ | $5$ | $1$ |`,
     guided: {
-      prompt: String.raw`For each expression, state its degree and leading coefficient if it is a polynomial in one variable. If it is not, name the reason.
+      prompt: String.raw`For each expression, state its degree and leading coefficient if it is a polynomial in one variable. If it is not, give the number of different variables as the reason.
 
 A. $-3x^5+2x^2-1$
 
@@ -274,14 +274,14 @@ D. $4t^3-t+9$`,
         { id: "a-leading-coefficient", label: "A. Leading coefficient", answer: -3, hint: "Use the coefficient of the highest-power term." },
         { id: "b-degree", label: "B. Degree", answer: 3, hint: "Multiply the leading terms to identify the highest degree." },
         { id: "b-leading-coefficient", label: "B. Leading coefficient", answer: 3 },
-        { id: "c-classification", label: "C. Classification", answer: ["not a polynomial in one variable", "not a one-variable polynomial"] },
-        { id: "c-reason", label: "C. Reason", answer: ["it has two variables", "contains m and n", "two variables"] },
+        { id: "c-classification", label: "C. Polynomial in one variable? Enter yes or no.", answer: ["no", "not a polynomial in one variable", "not a one-variable polynomial"] },
+        { id: "c-reason", label: "C. Number of different variables", answer: ["2", "two", "2 variables", "two variables", "it has two variables", "contains m and n"] },
         { id: "d-degree", label: "D. Degree", answer: 3 },
         { id: "d-leading-coefficient", label: "D. Leading coefficient", answer: 4 },
       ],
     },
     independent: {
-      prompt: String.raw`For each expression, state its degree and leading coefficient if it is a polynomial in one variable. If it is not, name the reason.
+      prompt: String.raw`For each expression, state its degree and leading coefficient if it is a polynomial in one variable. If it is not, give the number of different variables as the reason.
 
 A. $6r^4-r^2+5$
 
@@ -295,8 +295,8 @@ D. $-7z^6+z^3-1$`,
         { id: "a-leading-coefficient", label: "A. Leading coefficient", answer: 6 },
         { id: "b-degree", label: "B. Degree", answer: 3 },
         { id: "b-leading-coefficient", label: "B. Leading coefficient", answer: 5 },
-        { id: "c-classification", label: "C. Classification", answer: ["not a polynomial in one variable", "not a one-variable polynomial"] },
-        { id: "c-reason", label: "C. Reason", answer: ["it has two variables", "contains p and q", "two variables"] },
+        { id: "c-classification", label: "C. Polynomial in one variable? Enter yes or no.", answer: ["no", "not a polynomial in one variable", "not a one-variable polynomial"] },
+        { id: "c-reason", label: "C. Number of different variables", answer: ["2", "two", "2 variables", "two variables", "it has two variables", "contains p and q"] },
         { id: "d-degree", label: "D. Degree", answer: 6 },
         { id: "d-leading-coefficient", label: "D. Leading coefficient", answer: -7 },
       ],

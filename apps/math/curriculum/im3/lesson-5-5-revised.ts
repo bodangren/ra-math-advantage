@@ -162,7 +162,7 @@ Plot the six observations. Run each available regression. Compare $R^2$ on the o
 ${dataTable(savingsPoints, "Years", "Balance (dollars)")}`,
       fields: [
         { id: "model-expression", label: "Selected model expression in x, without y=", answer: { polynomial: "2.91x^2+26.73x+1001.32" } },
-        { ...numberField("r-squared", "Selected model R² on the original scale", 0.999952, 0.00001), hint: "Compare the original-scale R² values. Use the same units for every model." },
+        { ...numberField("r-squared", "Selected model R² on the original scale, to at least three decimal places", 0.999952, 0.0005), hint: "Compare the original-scale R² values. Use the same units for every model." },
         numberField("forecast", "Predicted balance after 15 years, in dollars", 2057.02, 0.01),
         field("limit", "Prediction range", ["extrapolation", "extrapolation beyond the data range", "year 15 is an extrapolation beyond the observed data through year 10"]),
       ],
@@ -186,8 +186,8 @@ Run linear and exponential regression. Compare $R^2$ on the original score scale
 ${dataTable(studyPoints, "Study hours", "Exam score (%)")}`,
       fields: [
         { id: "model-expression", label: "Selected model expression in x, without y=", answer: { polynomial: "6.404x+45.849" } },
-        numberField("linear-r2", "Linear R-squared on original scores", 0.970905, 0.00001),
-        numberField("exp-r2", "Exponential R-squared on original scores", 0.954759, 0.00001),
+        numberField("linear-r2", "Linear R-squared on original scores, to at least three decimal places", 0.970905, 0.0005),
+        numberField("exp-r2", "Exponential R-squared on original scores, to at least three decimal places", 0.954759, 0.0005),
         numberField("hours", "Study hours at a predicted score of 60%", 2.21, 0.00499),
       ],
       graph: {

@@ -442,10 +442,7 @@ export async function independentProgress(
         // shift such as "left 2 units". Verify one whole grading rule for the attempt.
         if (
           !agrees(current) &&
-          !(
-            current.some((p) => typeof p.rawAnswer === "string" && p.rawAnswer.includes("÷")) &&
-            agrees(gradeLesson11Practice(practice, data.answers, true, "divisionSign"))
-          ) &&
+          !agrees(gradeLesson11Practice(practice, data.answers, true, "divisionSign")) &&
           !agrees(gradeLesson11Practice(practice, data.answers, true, "equationSides")) &&
           // A step form can be correct today and have a saved miss from the previous rubric.
           !agrees(gradeLesson11Practice(practice, data.answers, true, "stepForms")) &&

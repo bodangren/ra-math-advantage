@@ -143,7 +143,7 @@ export const im3SkillSets: SkillSet[] = [
       const h = i - 2,
         k = 5 + 2 * i;
       return q(
-        `Read the peak of curve ${i + 1}. Distinguish the maximizing input from the maximum value.`,
+        `Read the peak of parabola ${i + 1}. Both arms continue down beyond the graph window. Distinguish the maximizing input from the maximum value.`,
         [["Input at the peak", h], ["Maximum output", k], yes("Is there a minimum?", false)],
         "Read the horizontal and vertical coordinates separately.",
         parabola(h, k),
@@ -584,7 +584,7 @@ export const im3SkillSets: SkillSet[] = [
       const a = i + 2,
         b = a + 2;
       return q(
-        `Compare the drawn parabola, the listed points (−2, ${a}), (0, 3), (1, ${b}), the rule y = √(x − ${a}), and a tank filled at 2 L/min for ${b} minutes from empty.`,
+        `Both arms of the parabola continue beyond the graph window. Compare the drawn parabola, the listed points (−2, ${a}), (0, 3), (1, ${b}), the rule y = √(x − ${a}), and a tank filled at 2 L/min for ${b} minutes from empty.`,
         [
           yes("Graph, all real inputs allowed?", true),
           ["Graph, minimum output", a],

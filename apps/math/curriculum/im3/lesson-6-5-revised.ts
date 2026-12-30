@@ -138,7 +138,7 @@ Use the models for continuous time. Find when the television price reaches 3,000
         field(
           "independent-7a-model",
           "Bacteria A model",
-          cultureA.map((model) => `A(t)=${model}`),
+          cultureA.flatMap((model) => [`A(t)=${model}`, model]),
         ),
         field(
           "independent-7b-equation",
@@ -200,17 +200,19 @@ y&=2e^{-(\ln 2/75{,}381)(1500)}\\
 
 About 1.97 grams remain. The amount is below 2 grams and above 1 gram. The elapsed time is less than one half-life.`,
     guided: {
-      prompt: String.raw`A radioactive substance has a half-life of 32 years. Find $k$ and the decay equation. Then find how much of a 5-gram sample remains after 100 years. Keep time in years and round the amount to four decimal places.`,
+      prompt: String.raw`A radioactive substance has a half-life of 32 years. Find $k$ and the decay equation. Use $y$ for the amount. Then find how much of a 5-gram sample remains after 100 years. Keep time in years and round the amount to four decimal places.`,
       fields: [
         field(
           "guided-3-half-life-equation",
           "Set the remaining amount after 32 years",
-          ["0.5=e^(-32k)", "1/2=e^(-32k)"],
+          ["0.5=e^(-32k)", "1/2=e^(-32k)", "2.5=5e^(-32k)"],
           "Divide by the initial amount. Half of that amount remains after 32 years.",
         ),
         field("guided-3-rate", "Solve for k", "k=ln(2)/32"),
         numberField("guided-3-k", "k to 10 decimal places", 0.0216608494, 5e-11),
         field("guided-3-model", "Decay model for 5 grams", [
+          "5e^(-0.0216608494t)",
+          "A(t)=5e^(-0.0216608494t)",
           "y=5e^(-0.0216608494t)",
           "y=5e^(-ln(2)*t/32)",
           "y=5e^(-(ln(2)/32)t)",
@@ -225,12 +227,12 @@ About 1.97 grams remain. The amount is below 2 grams and above 1 gram. The elaps
       ],
     },
     independent: {
-      prompt: String.raw`Rubidium-87 has a half-life of 48.8 billion years. Measure $t$ in billions of years. Find $k$ and the model for an initial 50-milligram sample. Then find the amount after 800 million years. Give the remaining amount to four decimal places.`,
+      prompt: String.raw`Rubidium-87 has a half-life of 48.8 billion years. Measure $t$ in billions of years. Find $k$ and the model for an initial 50-milligram sample. Use $y$ for the amount. Then find the amount after 800 million years. Give the remaining amount to four decimal places.`,
       fields: [
         field(
           "independent-6a-half-life-equation",
           "Set the remaining amount after 48.8 billion years",
-          ["0.5=e^(-48.8k)", "1/2=e^(-48.8k)"],
+          ["0.5=e^(-48.8k)", "1/2=e^(-48.8k)", "25=50e^(-48.8k)"],
         ),
         field("independent-6a-rate", "Solve for k", "k=ln(2)/48.8"),
         numberField(
@@ -240,12 +242,14 @@ About 1.97 grams remain. The amount is below 2 grams and above 1 gram. The elaps
           5e-12,
         ),
         field("independent-6a-model", "Model for 50 mg", [
+          "50e^(-0.01420383567t)",
+          "A(t)=50e^(-0.01420383567t)",
           "y=50e^(-0.01420383567t)",
           "y=50e^(-ln(2)*t/48.8)",
           "y=50e^(-(ln(2)/48.8)t)",
           "y=50e^(-(ln(2)/48.8)*t)",
         ]),
-        field("independent-6c-time", "Convert 800 million years to billions of years", "t=0.8"),
+        field("independent-6c-time", "Convert 800 million years to billions of years", ["t=0.8", "0.8", "4/5"]),
         field("independent-6c-substitution", "Substitute the time", [
           "y=50e^(-0.01420383567*0.8)",
           "y=50e^(-ln(2)*0.8/48.8)",

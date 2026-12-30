@@ -89,7 +89,7 @@
       {
         "id": "q3",
         "skill": "math.im2.skill.8.4.distinguish-linear-from-nonlinear-functions-using-rate-of-ch",
-        "question": "Each option shows three points of a function. Which function is nonlinear?",
+        "question": "Each option shows three points of a function. Which function must be nonlinear?",
         "options": [
           "(0, 3), (2, 9), (4, 15)",
           "(0, 10), (1, 8), (3, 4)",
@@ -98,7 +98,7 @@
         ],
         "answer": "(0, 1), (1, 3), (2, 9)",
         "hint": "Find the change in y divided by the change in x for each step. Look at the change in x too.",
-        "explanation": "For (0, 1), (1, 3), (2, 9), the rates are 2 and then 6. They are different, so this function is nonlinear. The other rates are constant: 3, −2 and 3. The answer is (0, 1), (1, 3), (2, 9)."
+        "explanation": "For (0, 1), (1, 3), (2, 9), the rates are 2 and then 6. They are different, so this function is nonlinear. The points in each other option can be on a line: 3, −2 and 3. The answer is (0, 1), (1, 3), (2, 9)."
       },
       {
         "id": "q4",

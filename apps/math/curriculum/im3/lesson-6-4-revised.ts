@@ -333,15 +333,17 @@ The original argument is $5x=e^{12}>0$, so the solution is in the domain of $\ln
           "-e^(9/2)/sqrt(6), e^(9/2)/sqrt(6)",
           "±e^(9/2)/sqrt(6)",
           "±sqrt(e^9/6)",
+          "±sqrt(6e^9)/6",
+          "±sqrt(6)*e^(9/2)/6",
         ]),
         numberField(
           "independent-37-negative-candidate",
-          "First candidate, approximate value",
+          "Smaller candidate, approximate value",
           -36.7493,
         ),
         numberField(
           "independent-37-positive-candidate",
-          "Second candidate, approximate value",
+          "Larger candidate, approximate value",
           36.7493,
         ),
         field("independent-37-domain", "Domain restriction from the original equation", [
@@ -425,7 +427,7 @@ The soup must start at about $206.3625^\circ\text{F}$ or hotter.`,
         {
           id: "guided-40-time-cutoff",
           label: "Exact expression for the time cutoff",
-          answer: ["ln(6000/4000)/0.034", "ln(1.5)/0.034"],
+          answer: ["ln(6000/4000)/0.034", "ln(1.5)/0.034", "(ln(6000)-ln(4000))/0.034"],
         },
         {
           id: "guided-40-time-direction",
@@ -441,7 +443,7 @@ The soup must start at about $206.3625^\circ\text{F}$ or hotter.`,
         {
           id: "guided-40-principal-cutoff",
           label: "Exact expression for the principal cutoff",
-          answer: ["10000/e^0.34", "10000e^-0.34", "10000e^(-0.34)"],
+          answer: ["10000/e^0.34", "10000e^-0.34", "10000e^(-0.34)", "10000/e^(0.034*10)", "10000e^(-0.034*10)"],
         },
         {
           id: "guided-40-principal-direction",
@@ -472,7 +474,7 @@ The soup must start at about $206.3625^\circ\text{F}$ or hotter.`,
         {
           id: "independent-41-time-cutoff",
           label: "Exact expression for the time cutoff",
-          answer: ["ln(2000/750)/0.027", "ln(8/3)/0.027"],
+          answer: ["ln(2000/750)/0.027", "ln(8/3)/0.027", "(ln(2000)-ln(750))/0.027"],
         },
         {
           id: "independent-41-time-direction",
@@ -488,7 +490,7 @@ The soup must start at about $206.3625^\circ\text{F}$ or hotter.`,
         {
           id: "independent-41-principal-cutoff",
           label: "Exact expression for the principal cutoff",
-          answer: ["1000/e^0.135", "1000e^-0.135", "1000e^(-0.135)"],
+          answer: ["1000/e^0.135", "1000e^-0.135", "1000e^(-0.135)", "1000/e^(0.027*5)", "1000e^(-0.027*5)"],
         },
         {
           id: "independent-41-principal-direction",

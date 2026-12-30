@@ -73,6 +73,8 @@ For $\log_bx=c$, use the definition $x=b^c$.`,
         field("independent-3-power", "Power-of-a-power step", [
           "(5^2)^(5/2)=x",
           "x=(5^2)^(5/2)",
+          "x=5^(2*5/2)",
+          "x=5^(2*(5/2))",
         ]),
         field("independent-3-simplify", "Equation with a simplified exponent", [
           "5^5=x",
@@ -139,7 +141,7 @@ When you solve a logarithmic equation, check every candidate in the original arg
           "Equation after setting arguments equal",
           "6x^2-3=7x",
         ),
-        field("independent-12-quadratic", "Quadratic equation with zero on one side", "6x^2-7x-3=0"),
+        field("independent-12-quadratic", "Quadratic equation with zero on one side and leading coefficient 6", "6x^2-7x-3=0"),
         field("independent-12-factor", "Factorization", "(3x+1)(2x-3)=0"),
         field(
           "independent-12-candidates",
@@ -346,8 +348,8 @@ The choir needs 100 members. Check: $R=100(10^6)=10^8$, so $L=10\log_{10}(10^8)=
       prompt: String.raw`The magnitude is $m=\log_{10}x$. A seismic wave has one tenth the amplitude of a wave with magnitude 4.5. Write the new amplitude in terms of the original amplitude. Find the new magnitude.`,
       fields: [
         field("independent-26-original-amplitude", "Amplitude for magnitude 4.5", "10^4.5"),
-        field("independent-26-new-amplitude", "Amplitude 10 times less", "10^4.5/10=10^3.5"),
-        field("independent-26-log", "New magnitude", "log_10(10^3.5)=3.5"),
+        field("independent-26-new-amplitude", "Amplitude 10 times less", ["10^4.5/10=10^3.5", "10^3.5", "10^4.5/10", "0.1*10^4.5", "(1/10)*10^4.5"]),
+        field("independent-26-log", "New magnitude", ["log_10(10^3.5)=3.5", "3.5", "m=3.5"]),
         numberField("independent-26-magnitude", "Richter magnitude", 3.5),
       ],
     },

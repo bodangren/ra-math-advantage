@@ -119,7 +119,7 @@ export const rootExtensions: Readonly<
   ),
   "1.2-10": tableGraph(
     3,
-    "Locate the zeros of $y=x^2-6x+2$. Complete the table and plot the four points. Use the changes in sign to give an interval between consecutive integers for each zero.",
+    "Locate the zeros of $y=x^2-6x+2$. Complete the table and plot the four points. Use the changes in sign to give an interval between consecutive integers for each zero. Enter the smaller integer first.",
     { "left-bracket": bracket(0), "right-bracket": bracket(5) },
     [0, 1, 5, 6],
     (x) => x * x - 6 * x + 2,
@@ -128,7 +128,7 @@ export const rootExtensions: Readonly<
   ),
   "1.2-11": tableGraph(
     3,
-    "Make a table for $y=-x^2-4x+7$. Plot the four points. Find both crossings of the x-axis. For each crossing, give the two consecutive integers that enclose it.",
+    "Make a table for $y=-x^2-4x+7$. Plot the four points. Find both crossings of the x-axis. For each crossing, give the two consecutive integers that enclose it. Enter the smaller integer first.",
     { "left-bracket": bracket(-6), "right-bracket": bracket(1) },
     [-6, -5, 1, 2],
     (x) => -x * x - 4 * x + 7,

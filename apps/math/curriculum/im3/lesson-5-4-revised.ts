@@ -40,7 +40,7 @@ The ratios are not equal. There is no common ratio, so the sequence is not geome
     independent: {
       prompt: String.raw`Find every ratio of a term to the term before it. Decide whether each sequence has a constant common ratio. State whether each sequence is geometric.`,
       fields: [
-        field("independent-5-ratios", "#5 ratios for 60, 48, 36, 24, 12", ["4/5,3/4,2/3,1/2", "0.8,0.75,0.666667,0.5"]),
+        field("independent-5-ratios", "#5 ratios for 60, 48, 36, 24, 12", ["4/5,3/4,2/3,1/2", "0.8,0.75,0.666667,0.5", "0.8,0.75,2/3,0.5"]),
         field("independent-5-constant", "#5 Are the ratios constant?", ["no", "not constant"]),
         field("independent-5-result", "#5 Is the sequence geometric?", ["no", "not geometric"]),
         field("independent-6-ratios", "#6 ratios for 8000, −2000, 500, −125", ["-1/4,-1/4,-1/4", "-0.25,-0.25,-0.25"]),
@@ -182,7 +182,7 @@ The fifth amount is approximately 1.6 grams.`,
         numberField("independent-periods", "Number of 18-month periods in 6 years", 4),
         field("independent-substitution", "Multiplier after 6 years", ["2^4", "16"]),
         numberField("independent-answer", "Times the current number of transistors", 16),
-        field("independent-units", "Unit for the comparison", ["times the current number", "times as many", "fold"]),
+        { id: "independent-units", label: "Unit for the comparison", options: ["transistors", "times the current number", "18-month periods"], answer: ["times the current number", "times as many", "fold", "times"] },
       ],
     },
   },
@@ -224,9 +224,9 @@ Find the common ratio and the first term for each rule.`,
       fields: [
         numberField("guided-16-a1", "#16 first term a₁", -1),
         numberField("guided-16-r", "#16 common ratio r", 3),
-        field("guided-16-formula", "#16 explicit formula", ["a_n=-1*3^(n-1)", "-3^(n-1)"], "Keep the sign of the first term separate from the common ratio."),
+        field("guided-16-formula", "#16 explicit formula", ["a_n=-1*3^(n-1)", "-3^(n-1)", "a_n=-3^(n-1)"], "Keep the sign of the first term separate from the common ratio."),
         numberField("guided-19-r", "#19 common ratio r", 3),
-        field("guided-19-substitution", "#19 equation using a₄=324", ["324=a_1*3^3", "324=a_1*27"]),
+        field("guided-19-substitution", "#19 equation using a₄=324", ["324=a_1*3^3", "324=a_1*27", "324=a_1*3^(4-1)"]),
         numberField("guided-19-a1", "#19 reconstructed first term a₁", 12),
         field("guided-19-formula", "#19 explicit formula", ["a_n=12*3^(n-1)", "12*3^(n-1)"]),
       ],
@@ -243,7 +243,7 @@ Find the common ratio and the first term for each rule.`,
         numberField("independent-17-r", "#17 common ratio r", -3),
         field("independent-17-formula", "#17 explicit formula", ["a_n=2*(-3)^(n-1)", "2(-3)^(n-1)"]),
         numberField("independent-20-r", "#20 common ratio r", 1 / 8),
-        field("independent-20-substitution", "#20 equation using a₃=512", ["512=a_1*(1/8)^2", "512=a_1/64"]),
+        field("independent-20-substitution", "#20 equation using a₃=512", ["512=a_1*(1/8)^2", "512=a_1/64", "512=a_1*(1/8)^(3-1)", "512=(1/64)*a_1"]),
         numberField("independent-20-a1", "#20 reconstructed first term a₁", 32768),
         field("independent-20-formula", "#20 explicit formula", ["a_n=32768*(1/8)^(n-1)", "32768(1/8)^(n-1)"]),
       ],
@@ -293,7 +293,7 @@ $$a_1=\frac23,\qquad a_n=7a_{n-1},\quad n\ge2$$`,
       fields: [
         numberField("independent-23-a1", "#23 first term a₁", -1),
         numberField("independent-23-r", "#23 common ratio r", 0.5),
-        field("independent-23-explicit", "#23 explicit formula", ["a_n=-1*(1/2)^(n-1)", "-(1/2)^(n-1)"]),
+        field("independent-23-explicit", "#23 explicit formula", ["a_n=-1*(1/2)^(n-1)", "-(1/2)^(n-1)", "a_n=-(1/2)^(n-1)", "a_n=-(0.5)^(n-1)", "a_n=-1*(0.5)^(n-1)"]),
         field("independent-23-explicit-domain", "#23 explicit formula indices", ["n>=1", "n≥1"]),
         numberField("independent-24-a1", "#24 first term a₁", -2 / 3),
         numberField("independent-24-r", "#24 common ratio r", 6),
@@ -328,7 +328,7 @@ $$243,\ 162,\ 108,\ 72,\ 48,\ 32$$
 
 The four geometric means are $162,108,72,$ and $48$.`,
     guided: {
-      prompt: String.raw`Find all real geometric means between 4 and 64. The sequence has three unknown means, so include both real common ratios. Give the three means in order for each ratio. Verify that each triple forms a geometric sequence with the two endpoints.`,
+      prompt: String.raw`Find all real geometric means between 4 and 64. The sequence has three unknown means, so include both real common ratios. Give the three means in order for each ratio. Verify each triple. List all five terms with commas between them.`,
       fields: [
         numberField("first", "First term", 4), numberField("last", "Last term", 64),
         numberField("intervals", "Number of equal ratio steps", 4),
@@ -341,7 +341,7 @@ The four geometric means are $162,108,72,$ and $48$.`,
       ],
     },
     independent: {
-      prompt: String.raw`Find all real geometric means between 1 and 81. Give the three means in order for each real common ratio. Check each complete sequence, including its signs.`,
+      prompt: String.raw`Find all real geometric means between 1 and 81. Give the three means in order for each real common ratio. Check each complete sequence, including its signs. List all five terms with commas between them.`,
       fields: [
         numberField("first", "First term", 1), numberField("last", "Last term", 81),
         numberField("intervals", "Number of equal ratio steps", 4),
@@ -422,7 +422,7 @@ Kateri needs 63 dominoes in total.`,
       ] },
     },
     independent: {
-      prompt: String.raw`An athlete sets a weekly mileage target using $a_n=20(1.1)^{n-1}$, where $a_n$ is the target for week $n$. Explain what 20 and 1.1 mean. Then find the total target mileage over 10 weeks. Show the first term, common ratio, term count, sum formula, and substituted calculation. Report miles.`,
+      prompt: String.raw`An athlete sets a weekly mileage target using $a_n=20(1.1)^{n-1}$, where $a_n$ is the target for week $n$. Explain what 20 and 1.1 mean. Then find the total target mileage over 10 weeks. Show the first term, common ratio, term count, sum formula, and substituted calculation. Use $S_n=\frac{a_1(1-r^n)}{1-r}$. Report miles.`,
       fields: [
         numberField("first-week", "Target mileage for week 1, in miles", 20),
         numberField("ratio", "Weekly growth ratio", 1.1),
@@ -455,7 +455,7 @@ $$a_1=21.3125\cdot\frac{16}{31}=11$$
 
 The first term is 11.`,
     guided: {
-      prompt: String.raw`Find $a_1$ for a geometric series with $S_n=1295$, $r=6$, and $n=4$. Substitute all values in the finite-series formula. Show the factor multiplying $a_1$, then solve.`,
+      prompt: String.raw`Find $a_1$ for a geometric series with $S_n=1295$, $r=6$, and $n=4$. Substitute all values in $S_n=\frac{a_1(1-r^n)}{1-r}$. Show the factor multiplying $a_1$, then solve.`,
       fields: [
         numberField("sum", "Series sum S_n", 1295), numberField("ratio", "Common ratio r", 6), numberField("terms", "Number of terms n", 4),
         field("substitution", "Substitute into the sum formula", ["1295=a_1(1-6^4)/(1-6)", "1295=a1*(1-6^4)/(1-6)", "1295=a_1(6^4-1)/(6-1)", "1295=a1*(6^4-1)/(6-1)"], "Use the same common ratio in the numerator and the denominator. Only the numerator raises it to n."),
@@ -464,7 +464,7 @@ The first term is 11.`,
       ],
     },
     independent: {
-      prompt: String.raw`Find $a_1$ for a geometric series with $S_n=1640$, $r=3$, and $n=8$. Show the substituted sum formula and the factor multiplying $a_1$. Then solve for $a_1$.`,
+      prompt: String.raw`Find $a_1$ for a geometric series with $S_n=1640$, $r=3$, and $n=8$. Substitute all values in $S_n=\frac{a_1(1-r^n)}{1-r}$. Show the factor multiplying $a_1$. Then solve for $a_1$.`,
       fields: [
         numberField("sum", "Series sum S_n", 1640), numberField("ratio", "Common ratio r", 3), numberField("terms", "Number of terms n", 8),
         field("substitution", "Substitute into the sum formula", ["1640=a_1(1-3^8)/(1-3)", "1640=a1*(1-3^8)/(1-3)", "1640=a_1(3^8-1)/(3-1)", "1640=a1*(3^8-1)/(3-1)"]),
@@ -496,7 +496,7 @@ $$S_8=48\cdot\frac{-255}{3}=-4080$$
 
 The sum is $-4080$.`,
     guided: {
-      prompt: String.raw`Find $\displaystyle\sum_{k=1}^{7}4(-3)^{k-1}$. Identify $a_1$, $r$, and $n$. Then use the finite geometric-series formula. Also solve the labeled index-shift check $\displaystyle\sum_{k=3}^{6}2(3)^{k-1}$; find its first term from the lower index before you calculate its sum.`,
+      prompt: String.raw`Find $\displaystyle\sum_{k=1}^{7}4(-3)^{k-1}$. Identify $a_1$, $r$, and $n$. Then use $S_n=\frac{a_1(1-r^n)}{1-r}$. Also solve the labeled index-shift check $\displaystyle\sum_{k=3}^{6}2(3)^{k-1}$; find its first term from the lower index before you calculate its sum.`,
       fields: [
         numberField("a1-34", "First term at k=1", 4), numberField("r-34", "Common ratio", -3), numberField("n-34", "Number of terms", 7),
         field("substitution-34", "Substituted sum formula", ["S_7=4(1-(-3)^7)/(1-(-3))", "4*(1-(-3)^7)/(1-(-3))", "S_7=4((-3)^7-1)/((-3)-1)", "4*((-3)^7-1)/((-3)-1)"], "Count the included indices. Use the first included term in the finite sum."),
@@ -504,11 +504,11 @@ The sum is $-4080$.`,
         numberField("first-shift", "Index-shift check: first term at k=3", 18),
         numberField("n-shift", "Index-shift check: number of terms", 4),
         numberField("sum-shift", "Index-shift check: sum", 720),
-        field("shift-reason", "Why is the first term not the coefficient 2?", ["the sum starts at k=3 so the first term is 2(3)^(3-1)=18", "k=3 gives 18"]),
+        { id: "shift-reason", label: "Why is the first term not the coefficient 2?", options: ["The first index is 3, not 1", "The common ratio is 3", "The sum has four terms"], answer: ["The first index is 3, not 1", "the sum starts at k=3 so the first term is 2(3)^(3-1)=18", "k=3 gives 18"] },
       ],
     },
     independent: {
-      prompt: String.raw`Find $\displaystyle\sum_{k=1}^{8}(-3)(-2)^{k-1}$. Identify the first term, common ratio, and number of terms. Then use the finite geometric-series formula. Also solve the labeled lower-index check $\displaystyle\sum_{k=2}^{5}5(2)^{k-1}$; calculate its first term from the index and then find its sum.`,
+      prompt: String.raw`Find $\displaystyle\sum_{k=1}^{8}(-3)(-2)^{k-1}$. Identify the first term, common ratio, and number of terms. Then use $S_n=\frac{a_1(1-r^n)}{1-r}$. Also solve the labeled lower-index check $\displaystyle\sum_{k=2}^{5}5(2)^{k-1}$; calculate its first term from the index and then find its sum.`,
       fields: [
         numberField("a1-35", "First term at k=1", -3), numberField("r-35", "Common ratio", -2), numberField("n-35", "Number of terms", 8),
         field("substitution-35", "Substituted sum formula", ["S_8=-3(1-(-2)^8)/(1-(-2))", "-3*(1-(-2)^8)/(1-(-2))", "S_8=-3((-2)^8-1)/((-2)-1)", "-3*((-2)^8-1)/((-2)-1)"]),
@@ -516,7 +516,7 @@ The sum is $-4080$.`,
         numberField("first-shift", "Lower-index check: first term at k=2", 10),
         numberField("n-shift", "Lower-index check: number of terms", 4),
         numberField("sum-shift", "Lower-index check: sum", 150),
-        field("shift-reason", "Why is the first term not the coefficient 5?", ["the sum starts at k=2 so the first term is 5(2)^(2-1)=10", "k=2 gives 10"]),
+        { id: "shift-reason", label: "Why is the first term not the coefficient 5?", options: ["The first index is 2, not 1", "The common ratio is 2", "The sum has four terms"], answer: ["The first index is 2, not 1", "the sum starts at k=2 so the first term is 5(2)^(2-1)=10", "k=2 gives 10"] },
       ],
     },
   },

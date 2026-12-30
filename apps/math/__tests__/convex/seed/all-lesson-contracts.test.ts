@@ -4,6 +4,7 @@ import {
   reciprocals95,
   priorReciprocals95,
 } from "@/curriculum/im3/lesson-9-5-revised";
+import previousPracticeText from "@/convex/seed/previous-practice-text.json";
 import { currentLessonPractice } from "@/convex/lib/lesson_review";
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -916,6 +917,24 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
     await expect(seed._handler({ db }, {})).rejects.toThrow(/conflicts/);
     activity.data.props = current;
   }
+  // Update each published exercise that has a corrected prompt, label or list of choices.
+  for (const activity of activities) {
+    const [, lesson, example, mode] =
+      /^math\.im3\.lesson\.(.+)\.example-(\d+)\.(\w+)$/.exec(
+        String(activity.data.stableActivityId),
+      ) ?? [];
+    const earlier = (previousPracticeText as Record<string, object>)[
+      `${lesson}-${example} ${mode}`
+    ];
+    if (!earlier) continue;
+    const saved = structuredClone(activity.data.props);
+    activity.data.props = { ...structuredClone(saved), ...structuredClone(earlier) };
+    await seed._handler({ db }, {});
+    expect(activity.data.props).toEqual(saved);
+    activity.data.props = { ...structuredClone(saved), prompt: "A different exercise" };
+    await expect(seed._handler({ db }, {})).rejects.toThrow(/conflicts/);
+    activity.data.props = saved;
+  }
   for (const [lesson, task, id, current, previous] of [
     [
       "6.2",
@@ -928,7 +947,7 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
       "6.2",
       "2.independent",
       "independent-12-quadratic",
-      "Quadratic equation with zero on one side",
+      "Quadratic equation with zero on one side and leading coefficient 6",
       "#12 quadratic equation in standard form",
     ],
     [
@@ -953,13 +972,21 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
     const field = () => activity.data.props.fields.find((f: { id: string }) => f.id === id);
     expect(field().label).toBe(current);
     const saved = structuredClone(activity.data.props);
+    // The earlier copies also have the earlier prompt and labels of a corrected exercise.
+    const mode = task.replace(".", " ");
+    Object.assign(
+      activity.data.props,
+      structuredClone((previousPracticeText as Record<string, object>)[`${lesson}-${mode}`]),
+    );
+    const published = structuredClone(activity.data.props);
     // The first edition had a worksheet number. The next edition removed it.
     const unnumbered = previous.replace(/^#\d+ ([a-z])/, (_, letter: string) =>
       letter.toUpperCase(),
     );
     const earlier = [previous, unnumbered];
-    if (lesson === "6.2") earlier.push(current.replace("one side", "the right"));
+    if (lesson === "6.2") earlier.push(field().label.replace("one side", "the right"));
     for (const label of earlier) {
+      activity.data.props = structuredClone(published);
       field().label = label;
       await seed._handler({ db }, {});
       expect(activity.data.props).toEqual(saved);

@@ -30,7 +30,7 @@ $$t\approx4.4\quad\text{or}\quad t\approx-2.0$$
 
 Time starts at $t=0$ when the pumpkin launches. A time of about $-2.0$ seconds is before launch, so it is not possible in this model. The pumpkin reaches the ground about $4.4$ seconds after launch.`,
     guided: {
-      prompt: String.raw`A ball's height is $h(t)=-16t^2+32t+48$ feet. Use the Quadratic Formula to find when it hits the ground. Write the equation, give the formula inputs and both candidate times, and use the time restriction to select the feasible time.`,
+      prompt: String.raw`A ball's height is $h(t)=-16t^2+32t+48$ feet. Use the Quadratic Formula to find when it hits the ground. Keep the leading coefficient $-16$. Write the equation, give the formula inputs and both candidate times, and use the time restriction to select the feasible time.`,
       fields: [
         {
           id: "target-equation",
@@ -51,7 +51,7 @@ Time starts at $t=0$ when the pumpkin launches. A time of about $-2.0$ seconds i
       ],
     },
     independent: {
-      prompt: String.raw`A ball's height is $h(t)=-16t^2+64t+16$ feet. Use the Quadratic Formula to find when the ball reaches a height of $64$ feet. Write the equation, give the formula inputs, and find both candidate times. Use the model's time restriction to decide how many times are possible.`,
+      prompt: String.raw`A ball's height is $h(t)=-16t^2+64t+16$ feet. Use the Quadratic Formula to find when the ball reaches a height of $64$ feet. Subtract $64$ from both sides. Keep the leading coefficient $-16$. Write the equation, give the formula inputs, and find both candidate times. Use the model's time restriction to decide how many times are possible.`,
       fields: [
         {
           id: "target-equation",

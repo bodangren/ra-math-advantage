@@ -82,7 +82,7 @@ const domain: Recovery = {
     explanation: "The intermediate value must satisfy x − 5 ≥ 0. This requires x ≥ 5.",
   },
   retry: {
-    prompt: "The outer rule is √t. The inner rule is 6 − 2x. What domain works?",
+    prompt: "The outer rule is √t. The inner rule is 6 − 2x. What is the full domain of √(6 − 2x)?",
     choices: ["x ≤ 3", "x ≥ 3", "x < 3"],
     answer: "x ≤ 3",
     explanation: "Use 6 − 2x ≥ 0. Dividing −2x ≥ −6 by −2 reverses the inequality.",

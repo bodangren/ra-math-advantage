@@ -63,7 +63,7 @@ export function transformationsTransfer(row: number, seed: number): TransferQues
     const x = t + h,
       y = a * q + k;
     return {
-      prompt: `Let f(x) = ${f}. Its graph contains (${show(p)}, ${show(q)}). Multiply each x-coordinate by ${b < 0 ? "−" : ""}1/${Math.abs(b)} and each y-coordinate by ${show(a)}. Then move the graph ${Math.abs(h)} units ${h < 0 ? "left" : "right"} and ${Math.abs(k)} units ${k < 0 ? "down" : "up"}. Write this transformation as g(x) = A f(Bx + C) ${term(k)}. Find the image of the given point.`,
+      prompt: `Let f(x) = ${f}. Its graph contains (${show(p)}, ${show(q)}). Multiply each x-coordinate by ${b < 0 ? "−" : ""}1/${Math.abs(b)} and each y-coordinate by ${show(a)}. Then move the graph ${Math.abs(h)} units ${h < 0 ? "left" : "right"} and ${Math.abs(k)} units ${k < 0 ? "down" : "up"}. Write this transformation as g(x) = A f(Bx + C) ${term(k)}. Let A be the given y-scale factor. Let B be the reciprocal of the given x-scale factor. Keep both signs. Do not simplify with the rule for f. Find the image of the given point.`,
       parts: [
         {
           id: "b",

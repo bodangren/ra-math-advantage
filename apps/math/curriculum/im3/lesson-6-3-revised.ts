@@ -7,7 +7,7 @@ const field = (id: string, label: string, answer: string | string[], hint?: stri
   ...(hint ? { hint } : {}),
 });
 
-const logStep = (id: string, label: string, answer: string, hint?: string) => ({
+const logStep = (id: string, label: string, answer: string | string[], hint?: string) => ({
   ...field(id, label, answer, hint),
   answerFormat: "logConversion" as const,
 });
@@ -138,7 +138,7 @@ Isolate the logarithm and convert the equation to exponential form. Report the a
         field("exact", "Exact expression for the decimal rate", ["10^(1/45)-1", "r=10^(1/45)-1"]),
         numberField("rate", "Annual rate, in percent", 5.25),
         field("target-rule", "Horizontal rule in y", ["y=1/45", "1/45"]),
-        field("log-rule", "Logarithmic rule in x", ["y=log(x+1)", "log(x+1)"]),
+        field("log-rule", "Logarithmic rule in x", ["y=log(x+1)", "log(x+1)", "y=log(1+x)", "log(1+x)"]),
       ],
       graph: {
         ...intersectionGraph([-0.15, 0.25], [-0.075, 0.11], "log-rule", "target-rule", {
@@ -273,7 +273,7 @@ Always check the sign of a divisor before you divide an inequality.`,
         field(
           "independent-32-collect",
           "Collect the terms with n",
-          "n(2log(7)-4log(52))>3log(52)",
+          ["n(2log(7)-4log(52))>3log(52)", "2nlog(7)-4nlog(52)>3log(52)"],
         ),
         field("independent-32-divisor-sign", "Sign of the coefficient", [
           "2log(7)-4log(52)<0",
@@ -284,7 +284,7 @@ Always check the sign of a divisor before you divide an inequality.`,
         field(
           "independent-32-test",
           "Test n = -1 in the original inequality",
-          ["1/49>1/52; true", "1/49>1/52", "7^-2>52^-1"],
+          ["1/49>1/52; true", "1/49>1/52", "7^-2>52^-1", "0.0204>0.0192", "0.0204>0.0192; true"],
         ),
       ],
     },
@@ -411,7 +411,7 @@ The graph uses the equivalent equations $y=\frac43$ and $y=\log_2(x/1661.22)$. T
           "Divide the dollar amount by 1,000. Then subtract 180 and divide by 35.",
         ),
         logStep("guided-27-isolate", "Isolate the logarithm", "2=log_4(x)"),
-        logStep("guided-27-common-logs", "Change of Base Formula", "2=log(x)/log(4)"),
+        logStep("guided-27-common-logs", "Equation with common logarithms", "2=log(x)/log(4)"),
         field("guided-27-target-rule", "Horizontal target rule", "y=2"),
         field("guided-27-log-rule", "Logarithmic rule", "y=log_4(x)"),
         numberField("guided-27-x-coordinate", "Intersection x-coordinate", 16),
@@ -427,8 +427,8 @@ The graph uses the equivalent equations $y=\frac43$ and $y=\log_2(x/1661.22)$. T
       prompt: String.raw`The deer population model is $f(x)=2+10\log_9(x+2)$, where $f(x)$ is the population in hundreds and $x$ is years after 2012. Find when the population reaches 1500 deer. Convert 1500 deer to hundreds. Isolate the logarithm and write it with common logarithms. Enter the two graph rules. Mark and enter the intersection to the nearest hundredth. Then give the calendar year to the nearest year.`,
       fields: [
         field("independent-28-population-target", "Target population in hundreds", "15"),
-        logStep("independent-28-isolate", "Isolate the logarithm", "1.3=log_9(x+2)"),
-        logStep("independent-28-common-logs", "Change of Base Formula", "1.3=log(x+2)/log(9)"),
+        logStep("independent-28-isolate", "Isolate the logarithm", ["1.3=log_9(x+2)", "13/10=log_9(x+2)"]),
+        logStep("independent-28-common-logs", "Equation with common logarithms", "1.3=log(x+2)/log(9)"),
         field("independent-28-target-rule", "Horizontal target rule", "y=1.3"),
         field("independent-28-log-rule", "Logarithmic rule", "y=log_9(x+2)"),
         numberField(

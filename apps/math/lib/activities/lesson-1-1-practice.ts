@@ -24,6 +24,8 @@ import {
   integerPowers,
   logNotation,
   matchesDomainForm,
+  matchesStatedNumber,
+  matchesWrittenForm,
   matchesLogForm,
   matchesStepForm,
   singleVariableInput,
@@ -701,6 +703,9 @@ function sortedVariableList(raw: unknown): string | undefined {
   const text = raw
     .trim()
     .replace(/^\{(.*)\}$/, "$1")
+    // "x≠0 and y≠0" names the same variables as "x,y".
+    .replace(/\s*(?:≠|!=)\s*0(?![\d.])/g, "")
+    .replace(/\s*,?\s+and\s+/gi, ",")
     .trim();
   if (!/^[a-z](?:(?:\s*,\s*|\s+)[a-z])*$/i.test(text)) return;
   return text
@@ -808,7 +813,8 @@ export function gradeLesson11Practice(
     | "equationSides"
     | "divisionSign",
 ) {
-  // The last rubric read equations in either order but accepted ÷ only in written steps.
+  // The last rubric accepted ÷ only in written steps. It did not read the written forms,
+  // usual words and units of matchesWrittenForm and matchesStatedNumber.
   const rule = savedRule === "divisionSign" ? undefined : savedRule;
   // stepForms compared the written steps, but not the forms that logNotation, withoutName
   // and matchesDomainForm read.
@@ -816,7 +822,7 @@ export function gradeLesson11Practice(
   const earlierRule = currentRule || rule === "stepForms" ? undefined : rule;
   const previous =
     earlierRule === "keyboard" || earlierRule === "textForms" ? undefined : earlierRule;
-  const grade = (partId: string, isCorrect: boolean) => ({
+  const gradeOnce = (partId: string, isCorrect: boolean) => ({
     partId,
     rawAnswer: answers[partId] ?? "",
     isCorrect,
@@ -896,10 +902,40 @@ export function gradeLesson11Practice(
   }
   const parts = scoredFields.map((field) => {
     const { id, answer: original, answerFormat } = field;
+    const grade = (partId: string, isCorrect: boolean) =>
+      gradeOnce(partId, isCorrect || (!savedRule && readsAsKey()));
     const answer = alternate && Object.hasOwn(alternate, id) ? alternate[id] : original;
     let raw = readField(field);
-    const compareForms = !earlierRule && !field.options;
-    const readForms = currentRule && !field.options;
+    // An array of keys with choices also accepts the typed answers of an earlier version.
+    const choicesOnly = field.options && !Array.isArray(answer);
+    function readsAsKey() {
+      const input = readField(field);
+      // A test-point check depends on the other answers of the student.
+      if (pointChecks[id] !== undefined || choicesOnly || answerFormat) return false;
+      // A space inside <= can hide a typing error.
+      if (typeof input !== "string" || input.length > 240 || /[<>]\s+=/.test(input)) return false;
+      if (typeof answer === "number") return matchesStatedNumber(input, answer, 1e-8, field.label);
+      if (typeof answer === "object" && "value" in answer)
+        return matchesStatedNumber(input, answer.value, answer.tolerance, field.label);
+      if (typeof answer !== "string" && !Array.isArray(answer)) return false;
+      const keys = [answer].flat();
+      const text = integerPowers(logNotation(input));
+      // A student can write "and" between two values.
+      const list =
+        keys.some((key) => key.includes(",")) && !/[a-z]{4}/i.test(text)
+          ? text.replace(/\s*,?\s+and\s+/gi, ",")
+          : text;
+      if (list !== text && matches(list, answer)) return true;
+      if (
+        /\bsolution\b/i.test(field.label) &&
+        /[<>≤≥∞]|infinity/.test(keys[0]) &&
+        matchesDomainForm(text, keys, field.label, /interval notation/i.test(practice.prompt ?? ""))
+      )
+        return true;
+      return keys.some((key) => matchesWrittenForm(text, integerPowers(key), field.label));
+    }
+    const compareForms = !earlierRule && !choicesOnly;
+    const readForms = currentRule && !choicesOnly;
     // These equations name a variable or function. Zero form and volume steps specify a side.
     if (!rule && typeof raw === "string" && raw.includes("=")) {
       if (id === "swapped-equation" || graph?.trigBranches?.poleFieldIds.includes(id))
@@ -1076,7 +1112,7 @@ export function gradeLesson11Practice(
     if (answerFormat === "closedRay" && Array.isArray(answer)) {
       return grade(id, matchesClosedRay(raw, answer));
     }
-    if (answerFormat === "logConversion" && typeof answer === "string") {
+    if (answerFormat === "logConversion") {
       if (typeof raw !== "string" || raw.length > 240 || /[\d.]\s+[\d.]/.test(raw))
         return grade(id, false);
       // Compare decimals without rounding. Keep each quotient in its original order.
@@ -1088,7 +1124,12 @@ export function gradeLesson11Practice(
           if (!/^\d*\.\d+$/.test(token)) return token;
           return (token.startsWith(".") ? "0" + token : token).replace(/\.?0+$/, "");
         });
-      return grade(id, input === answer || input === answer.split("=").reverse().join("="));
+      return grade(
+        id,
+        [answer]
+          .flat()
+          .some((key) => input === key || input === String(key).split("=").reverse().join("=")),
+      );
     }
     if (answerFormat === "commonDenominatorSum" && typeof answer === "string") {
       return grade(id, matchesCommonDenominatorSum(raw, answer));
@@ -1353,7 +1394,10 @@ export function gradeLesson11Practice(
   });
   if (practice.familyRegression && practice.familyRegression.families.length > 1) {
     parts.push(
-      grade("model-family", answers["model-family"] === practice.familyRegression.expectedFamily),
+      gradeOnce(
+        "model-family",
+        answers["model-family"] === practice.familyRegression.expectedFamily,
+      ),
     );
   }
   const quadratic = practice.quadraticTable;
@@ -1373,10 +1417,10 @@ export function gradeLesson11Practice(
       (studentInputs.length === 5 &&
         input.length === 5 &&
         input.every((x, index) => matches(readTable(studentInputs[index]), x)));
-    if (requireInputs) parts.push(grade("inputs", correctAxis && validInputs));
+    if (requireInputs) parts.push(gradeOnce("inputs", correctAxis && validInputs));
     parts.push(
-      grade("offsets", input.length === 5),
-      grade(
+      gradeOnce("offsets", input.length === 5),
+      gradeOnce(
         "table",
         correctAxis &&
           validInputs &&
@@ -1386,7 +1430,7 @@ export function gradeLesson11Practice(
       ),
     );
     parts.push(
-      grade(
+      gradeOnce(
         "plot",
         correctAxis &&
           validInputs &&
@@ -1413,7 +1457,7 @@ export function gradeLesson11Practice(
         polygonSizes.every((size) => Number.isInteger(size) && size >= 3) &&
         polygonSizes[0] + polygonSizes[1] === expectedPoints.length);
     parts.push(
-      grade(
+      gradeOnce(
         "plot",
         polygonValid &&
           (polygonSizes

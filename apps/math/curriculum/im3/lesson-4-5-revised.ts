@@ -65,7 +65,7 @@ The condition $y\ge0$ keeps the remaining radicand nonnegative and gives $|y^3|=
     independent: {
       prompt: String.raw`Simplify $\sqrt[3]{-8d^2f^5}$. Factor out perfect cubes. Use complete radical notation. ${radicalInputInstructions}`,
       fields: [
-        textField("independent-factored", "Factored form inside the cube root", ["(-2)^3*d^2*f^3*f^2", "-8d^2f^3f^2"]),
+        textField("independent-factored", "Factored form inside the cube root", ["(-2)^3*d^2*f^3*f^2", "-8d^2f^3f^2", "(-2f)^3*d^2*f^2"]),
         textField("independent-simplified", "Simplified expression", ["-2f*root(3,d^2*f^2)", "-2f∛(d²f²)", "-2f*cbrt(d^2*f^2)"]),
       ],
     },
@@ -184,8 +184,8 @@ Because the index is odd, the fifth root of $x^5$ is $x$, including when $x$ is 
       prompt: String.raw`Simplify $(2\sqrt[5]{-3x^2y^6})(5\sqrt[5]{32x^4y^4})$. Show the product of the coefficients and radicands. Factor out all fifth powers, then give the simplified result. ${radicalInputInstructions}`,
       fields: [
         textField("independent-combined", "Expression after multiplying coefficients and radicands", ["10root(5,-96x^6y^10)", "10⁵√(−96x⁶y¹⁰)"]),
-        textField("independent-factorization", "Radicand factored into fifth powers", ["(-2)^5*x^5*y^10*3x", "(-2)^5*x^5*(y^2)^5*3x"]),
-        textField("independent-answer", "Simplified product", ["-20xy^2*root(5,3x)", "-20xy^2*5throot(3x)" ]),
+        textField("independent-factorization", "Radicand factored into fifth powers", ["(-2)^5*x^5*y^10*3x", "(-2)^5*x^5*(y^2)^5*3x", "(-2xy^2)^5*3x", "-32x^5*y^10*3x", "-2^5*x^5*y^10*3x"]),
+        textField("independent-answer", "Simplified product", ["-20xy^2*root(5,3x)", "-20xy^2*5throot(3x)", "20xy^2*root(5,-3x)"]),
       ],
     },
   },
@@ -228,7 +228,7 @@ The exact area is $84+18\sqrt6+28\sqrt2+12\sqrt3$ square inches.`,
     independent: {
       prompt: String.raw`A triangle has a base of $6\sqrt3+5\sqrt2$ centimeters and a perpendicular height of $2\sqrt6+3\sqrt8$ centimeters. Find its exact area. Enter the area setup. Multiply the base by the height. Enter and simplify the four products before dividing by 2. Multiply the first base term by each height term in order. Repeat with the second base term. Divide the sum by 2 for the area. Type square roots with sqrt(...).`,
       fields: [
-        textField("setup", "Area expression before distributing", ["(6sqrt(3)+5sqrt(2))*(2sqrt(6)+3sqrt(8))/2", "(1/2)(6sqrt(3)+5sqrt(2))(2sqrt(6)+3sqrt(8))", "(1/2)*(6sqrt(3)+5sqrt(2))*(2sqrt(6)+3sqrt(8))", "(6sqrt(3)+5sqrt(2))(2sqrt(6)+3sqrt(8))/2"]),
+        textField("setup", "Area expression before distributing", ["(6sqrt(3)+5sqrt(2))*(2sqrt(6)+3sqrt(8))/2", "(1/2)(6sqrt(3)+5sqrt(2))(2sqrt(6)+3sqrt(8))", "(1/2)*(6sqrt(3)+5sqrt(2))*(2sqrt(6)+3sqrt(8))", "(6sqrt(3)+5sqrt(2))(2sqrt(6)+3sqrt(8))/2", "0.5(6sqrt(3)+5sqrt(2))(2sqrt(6)+3sqrt(8))"]),
         textField("product-1", "First product before simplifying", ["12sqrt(18)", "12√18"]),
         textField("simplified-1", "First product in simplest form", ["36sqrt(2)", "36√2"]),
         textField("product-2", "Second product before simplifying", ["18sqrt(24)", "18√24"]),

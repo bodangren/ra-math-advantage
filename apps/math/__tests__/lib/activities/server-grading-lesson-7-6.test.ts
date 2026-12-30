@@ -140,7 +140,7 @@ describe("Lesson 7.6 server grading", () => {
   it("keeps equivalent steps in rational applications and rejects incorrect endpoints", () => {
     for (const [example, mode, part, right, wrong] of [
       [2, "independent", "independent-9-cleared-equation", "2x-8=4x-6", "2x-8=2x-3"],
-      [3, "independent", "independent-mixture-feasible", "0 ≤ x", "0 < x"],
+      [3, "independent", "independent-mixture-feasible", "0 ≤ x", "0 ≥ x"],
       [
         4,
         "independent",

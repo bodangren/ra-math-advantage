@@ -185,7 +185,7 @@ The original denominator is zero when $x+y=0$ or $5y-6x=0$. Keep both restrictio
       ],
     },
     independent: {
-      prompt: String.raw`Simplify $\frac{(x-4)(x^2+2x-48)}{(36-x^2)(x^2+4x-32)}$. Factor every polynomial. Rewrite $36-x^2$ so its negative sign is visible. Give the reduced numerator, denominator, and every value excluded by the original denominator.`,
+      prompt: String.raw`Simplify $\frac{(x-4)(x^2+2x-48)}{(36-x^2)(x^2+4x-32)}$. Factor every polynomial. Rewrite $36-x^2$ so its negative sign is visible. Put the negative sign in the numerator. Give the reduced numerator, denominator, and every value excluded by the original denominator.`,
       fields: [
         field(
           "independent-9-factor-quadratic-numerator",
@@ -485,7 +485,7 @@ The ratio is $\frac{x+5}{x+20}$ for $x\ne-20,-10,-2$.`,
         field(
           "independent-18-common-factor",
           "Full common factor in the surface area. Type pi for π.",
-          ["2*pi*r", "2πr", "2pir", "2π*r"],
+          ["2*pi*r", "2πr", "2pir", "2π*r", "2rπ"],
         ),
         field("independent-18-surface-factor", "Remaining surface area factor", {
           polynomial: "r+18",

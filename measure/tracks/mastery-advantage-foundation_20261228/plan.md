@@ -613,7 +613,10 @@ Status of the earlier limits on 29 December
 - [x] Ten reviewers read the question types of all 1,201 skills. They looked for facts, choices and keys that are not exactly true. They found 22 more faults. In 11 skills a correct student could get an incorrect result. All 22 are corrected.
 - [x] A comparison of all 72,060 questions before and after shows changes only in the affected skills. The keys changed only in skills 416, 426, 944 and 1047.
 - [x] The question version is 11. Earlier answers to the skills with a serious fault do not count.
-- [ ] Eight reviewers read the lesson questions, the AP checks and the AP repair questions. They found 115 faults. In 108 of them a correct answer can be marked wrong. Most are in IM3, where the checker compares some answers with a short list of texts.
+- [x] Eight reviewers read the lesson questions, the AP checks and the AP repair questions. They found 115 faults. In 108 of them a correct answer can be marked wrong. Most are in IM3, where the checker compared some answers with a short list of texts.
+- [x] The shared checker now reads equivalent forms: another order of terms or factors, unions, percent, units, and words for infinity or none. A comparison of 97,000 answers before and after shows no lost correct answer and no authored wrong answer that became correct.
+- [x] Prompts, labels or choices of 85 IM3 exercises now state the form or the rounding. The page tells the student not to round if the question has no rounding rule. `convex/seed/previous-practice-text.json` holds the earlier text, so that a school with the earlier version can be updated.
+- [x] Each rejected answer that the reviewers named was tested again. The remaining rejected answers do not follow the revised prompt, for example `(1, 0)` where the smaller integer must be first.
 
 ## Work moved or stopped
 

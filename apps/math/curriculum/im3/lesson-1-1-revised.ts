@@ -198,7 +198,7 @@ At the endpoints, $P(0)=81{,}600$ and $P(34)=0$. The maximum is $84{,}100$, so t
         { id: 'price', label: 'Price at the maximum', hint: 'Substitute the maximizing x into the price rule.', answer: 40 },
         { id: 'revenue', label: 'Maximum revenue', hint: 'Evaluate the revenue model at the maximizing x.', answer: 16000 },
         { id: 'domain', label: 'Feasible domain for x', hint: 'Require x ≥ 0 and sales ≥ 0.', answer: ['0<=x<=25', '[0,25]'] },
-        { id: 'range', label: 'Feasible revenue range', hint: 'Evaluate the model on its feasible domain.', answer: ['0<=R<=16000', '[0,16000]'] },
+        { id: 'range', label: 'Feasible revenue range', hint: 'Evaluate the model on its feasible domain.', answer: ['0<=R<=16000', '[0,16000]', '0<=R(x)<=16000', '0<=y<=16000'] },
       ],
     },
     independent: {
@@ -212,7 +212,7 @@ At the endpoints, $P(0)=81{,}600$ and $P(34)=0$. The maximum is $84{,}100$, so t
         { id: 'price', label: 'Price at the maximum', answer: 39 },
         { id: 'revenue', label: 'Maximum revenue', answer: 10140 },
         { id: 'domain', label: 'Feasible domain for x', answer: ['0<=x<=20', '[0,20]'] },
-        { id: 'range', label: 'Feasible revenue range', answer: ['0<=R<=10140', '[0,10140]'] },
+        { id: 'range', label: 'Feasible revenue range', answer: ['0<=R<=10140', '[0,10140]', '0<=R(x)<=10140', '0<=y<=10140'] },
       ],
     },
   },
