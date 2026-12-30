@@ -1766,6 +1766,7 @@ See the [local tests and live Worker procedure](./bm2-classroom.md#package-1-rev
 - [x] C2-04, C2-05, C2-12, B4-08 with C2-07, B4-16, C2-08 to C2-11 and C2-13. `12abe0b`, `883e333` and `c612e30` cover workbook navigation, keyboard focus, field names, incomplete attempts, feedback and retries.
 - [x] B3-04. Local backup and restore matched 13 synthetic rows before and after the update in `4246b9a`. School backup and recovery remain release requirements.
 - [x] B3-11, B5-03 and B5-05. `4246b9a` removed the public repair mutation and corrected two Unit 1 paragraphs. Earlier attempts and phase IDs stay unchanged.
+- [x] The first full suite found two failures. Commit `68ae9f8` reused the current active session check. Commit `e7236da` selected the current AP rate trend projection. All ten focused checks passed. Repeat the release checks on the final revision.
 - [x] `8eec253` verified a single inequality in all three preview modes after the shared component change.
 - [ ] Complete remaining Business Math items by report section. Check B2-auth-12, B3-08 and the remaining B3-13 work. Check B4-05, B4-09 with C3-04, B4-15, B4-17, B4-18, B4-21 and B4-22 with C2-15. Check C2-14 and C2-17 to C2-22. Check C3-05, C3-09, C3-10, C3-12, C3-15, C3-16, C3-21, C3-23 and C3-25. Record shared items for the other owner.
 
