@@ -6,13 +6,7 @@ import { ConvexHttpClient } from "convex/browser";
 import { api } from "@/convex/_generated/api";
 import { getConvexUrl } from "@math-platform/core-convex";
 
-interface LandingUnit {
-  id: string;
-  unit_number: number;
-  title: string;
-  slug: string;
-  description?: string | null;
-}
+import type { UnitCurriculum } from "./curriculum/types";
 
 /**
  * Creates a Convex HTTP client for server-side use.
@@ -52,7 +46,7 @@ export default async function Home() {
 
   const [statsFetch, unitsFetch] = await Promise.allSettled([
     convex.query(api.public.getCurriculumStats),
-    convex.query(api.public.getUnits),
+    convex.query(api.public.getCurriculum),
   ]);
 
   if (statsFetch.status === "rejected" || unitsFetch.status === "rejected") {
@@ -63,7 +57,7 @@ export default async function Home() {
   }
 
   const statsResult = statsFetch.status === "fulfilled" ? statsFetch.value : null;
-  const unitsResult = unitsFetch.status === "fulfilled" ? unitsFetch.value : [];
+  const units: UnitCurriculum[] = unitsFetch.status === "fulfilled" ? unitsFetch.value : [];
   const stats =
     statsResult &&
     typeof statsResult === "object" &&
@@ -72,7 +66,7 @@ export default async function Home() {
     "activityCount" in statsResult
       ? statsResult
       : null;
-  const landingUnits = Array.isArray(unitsResult) ? (unitsResult as LandingUnit[]) : [];
+  const landingUnits = units.filter((unit) => unit.unitNumber <= 8);
 
   return (
     <>
@@ -135,9 +129,10 @@ export default async function Home() {
 
             {/* Desktop: horizontal strip */}
             <div className="hidden md:grid md:grid-cols-4 xl:grid-cols-8 gap-3">
-              {landingUnits.slice(0, 8).map((unit, i) => (
-                <div
-                  key={unit.id}
+              {landingUnits.map((unit, i) => (
+                <Link
+                  href={`/curriculum#unit-${unit.unitNumber}`}
+                  key={unit.unitNumber}
                   className="rounded-lg p-4 relative overflow-hidden group transition-all duration-200 hover:-translate-y-1"
                   style={{
                     background: "oklch(1 0 0 / 0.05)",
@@ -150,25 +145,26 @@ export default async function Home() {
                     style={{ fontSize: "3.5rem", color: "oklch(1 0 0 / 0.04)" }}
                     aria-hidden="true"
                   >
-                    {unit.unit_number}
+                    {unit.unitNumber}
                   </span>
-                  <p className="font-mono-num text-[9px] text-white/60 tracking-widest uppercase mb-1.5">
-                    Unit {unit.unit_number}
+                  <p className="font-mono-num text-xs text-white/80 tracking-widest uppercase mb-1.5">
+                    Unit {unit.unitNumber}
                   </p>
                   <h3 className="font-display text-sm font-semibold text-white leading-snug group-hover:text-[oklch(0.68_0.17_157)] transition-colors">
                     {unit.title}
                   </h3>
-                </div>
+                </Link>
               ))}
             </div>
 
             {/* Mobile: carousel */}
             <div className="md:hidden">
               <Carousel itemsPerView={1} gap="gap-4" className="max-w-sm mx-auto">
-                {landingUnits.slice(0, 8).map((unit) => (
-                  <div key={unit.id} className="p-1">
-                    <div
-                      className="rounded-lg p-5 relative overflow-hidden"
+                {landingUnits.map((unit) => (
+                  <div key={unit.unitNumber} className="p-1">
+                    <Link
+                      href={`/curriculum#unit-${unit.unitNumber}`}
+                      className="block rounded-lg p-5 relative overflow-hidden"
                       style={{
                         background: "oklch(1 0 0 / 0.05)",
                         border: "1px solid oklch(1 0 0 / 0.08)",
@@ -179,15 +175,15 @@ export default async function Home() {
                         style={{ fontSize: "5rem", color: "oklch(1 0 0 / 0.04)" }}
                         aria-hidden="true"
                       >
-                        {unit.unit_number}
+                        {unit.unitNumber}
                       </span>
-                      <p className="font-mono-num text-[10px] text-white/60 tracking-widest uppercase mb-2">
-                        Unit {unit.unit_number}
+                      <p className="font-mono-num text-xs text-white/80 tracking-widest uppercase mb-2">
+                        Unit {unit.unitNumber}
                       </p>
                       <h3 className="font-display text-lg font-semibold text-white leading-snug">
                         {unit.title}
                       </h3>
-                    </div>
+                    </Link>
                   </div>
                 ))}
               </Carousel>

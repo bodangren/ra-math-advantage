@@ -6,10 +6,12 @@ import { UserMenu } from "@/components/user-menu";
 
 // Mock Next.js navigation
 const mockPush = vi.fn();
+const mockReplace = vi.fn();
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({
     push: mockPush,
+    replace: mockReplace,
   }),
   usePathname: () => "/",
 }));
@@ -123,6 +125,11 @@ describe("UserMenu", () => {
     it("links the student dashboard and study hub in both course menus", async () => {
       const user = userEvent.setup();
       render(<HeaderSimple />);
+      expect(mockReplace).toHaveBeenCalledWith("/student/dashboard");
+      expect(screen.getByRole("link", { name: /Math for Business Operations/ })).toHaveAttribute(
+        "href",
+        "/student/dashboard",
+      );
       await user.click(screen.getByLabelText("Course menu"));
       for (const name of ["Main navigation", "Course navigation"]) {
         const nav = within(screen.getByRole("navigation", { name }));
@@ -134,16 +141,38 @@ describe("UserMenu", () => {
       }
     });
 
-    it("keeps the teacher dashboard in the account menu", async () => {
-      mockAuthContext.profile!.role = "teacher";
-      render(<HeaderSimple />);
-      await userEvent.click(screen.getByLabelText("Account menu, SN"));
-      expect(screen.getByRole("link", { name: "Dashboard" })).toHaveAttribute(
-        "href",
-        "/teacher/dashboard",
-      );
-      expect(screen.queryByText("Study")).not.toBeInTheDocument();
-    });
+    it.each(["teacher", "admin"] as const)(
+      "links the %s dashboard and reports in both course menus",
+      async (role) => {
+        mockAuthContext.profile!.role = role;
+        render(<HeaderSimple />);
+        expect(mockReplace).toHaveBeenCalledWith("/teacher/dashboard");
+        expect(screen.getByRole("link", { name: /Math for Business Operations/ })).toHaveAttribute(
+          "href",
+          "/teacher/dashboard",
+        );
+        await userEvent.click(screen.getByLabelText("Course menu"));
+        for (const name of ["Main navigation", "Course navigation"]) {
+          const nav = within(screen.getByRole("navigation", { name }));
+          for (const [label, href] of [
+            ["Dashboard", "/teacher/dashboard"],
+            ["Workbooks", "/teacher/workbooks"],
+            ["Gradebook", "/teacher/gradebook"],
+            ["Skills", "/teacher/skills"],
+            ["Review practice", "/teacher/srs"],
+            ["Curriculum", "/curriculum"],
+          ]) {
+            expect(nav.getByRole("link", { name: label })).toHaveAttribute("href", href);
+          }
+        }
+        await userEvent.click(screen.getByLabelText("Account menu, SN"));
+        expect(screen.getAllByRole("link", { name: "Dashboard" }).at(-1)).toHaveAttribute(
+          "href",
+          "/teacher/dashboard",
+        );
+        expect(screen.queryByText("Study")).not.toBeInTheDocument();
+      },
+    );
 
     it("shows user avatar as dropdown trigger", () => {
       render(<UserMenu />);

@@ -1,32 +1,16 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import Link from "next/link";
 
-/**
- * Displays an authentication error page with details from the URL search params.
- *
- * @param props - Component props containing search params with an error string.
- * @returns The rendered error page.
- */
-export default async function Page({ searchParams }: { searchParams: Promise<{ error: string }> }) {
-  const params = await searchParams;
-
+export default function Page() {
   return (
-    <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
-      <div className="w-full max-w-sm">
-        <div className="flex flex-col gap-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-2xl">Sorry, something went wrong.</CardTitle>
-            </CardHeader>
-            <CardContent>
-              {params?.error ? (
-                <p className="text-sm text-muted-foreground">Code error: {params.error}</p>
-              ) : (
-                <p className="text-sm text-muted-foreground">An unspecified error occurred.</p>
-              )}
-            </CardContent>
-          </Card>
-        </div>
-      </div>
-    </div>
+    <section className="mx-auto max-w-2xl space-y-4 px-6 py-12">
+      <h1 className="font-display text-3xl">Sign-in failed</h1>
+      <p>Try to sign in again. If the problem continues, ask your teacher for help.</p>
+      <Link
+        className="inline-flex min-h-11 items-center underline underline-offset-4"
+        href="/auth/login"
+      >
+        Back to sign in
+      </Link>
+    </section>
   );
 }

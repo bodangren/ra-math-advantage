@@ -15,7 +15,7 @@ vi.mock("@/convex/_generated/api", () => ({
   api: {
     public: {
       getCurriculumStats: "api.public.getCurriculumStats",
-      getUnits: "api.public.getUnits",
+      getCurriculum: "api.public.getCurriculum",
     },
   },
 }));
@@ -50,17 +50,14 @@ describe("Home page", () => {
           activityCount: 120,
         });
       }
-      if (apiRoute === "api.public.getUnits") {
+      if (apiRoute === "api.public.getCurriculum") {
         return Promise.resolve([
           {
-            id: "unit-1",
-            unit_number: 1,
+            unitNumber: 1,
             title: "Balance by Design",
-            slug: "balance-by-design",
-            description: "How do we keep the books balanced?",
-            order_index: 1,
-            metadata: {},
+            lessons: [{ title: "Launch Unit: A = L + E" }],
           },
+          { unitNumber: 9, title: "Capstone", lessons: [] },
         ]);
       }
       return Promise.resolve(null);
@@ -70,7 +67,12 @@ describe("Home page", () => {
     render(page);
 
     expect(screen.getByTestId("hero-stats")).toHaveTextContent("8|40|120");
-    expect(screen.getAllByText("Balance by Design").length).toBeGreaterThan(0);
+    const links = screen.getAllByRole("link", { name: "Unit 1 Balance by Design" });
+    expect(links).toHaveLength(2);
+    for (const link of links) {
+      expect(link).toHaveAttribute("href", "/curriculum#unit-1");
+    }
+    expect(screen.queryByText("Unit 9")).toBeNull();
   });
 
   it("falls back to empty landing data when Convex is unavailable", async () => {

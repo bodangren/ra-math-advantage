@@ -1,11 +1,9 @@
 "use client";
 
-import { HeaderSimple as SharedHeaderSimple } from "@math-platform/app-shell/layout";
+import { CourseHeader } from "@math-platform/app-shell/layout";
 import { useAuth } from "@/components/auth/AuthProvider";
-import { UserMenu } from "@/components/user-menu";
 
 const navItems = [
-  { href: "/", label: "Home" },
   { href: "/preface", label: "Preface" },
   { href: "/curriculum", label: "Curriculum" },
   { href: "/capstone", label: "Capstone" },
@@ -13,10 +11,12 @@ const navItems = [
   { href: "/search", label: "Search" },
 ];
 
-const studentNavItems = [
-  ...navItems,
-  { href: "/student/dashboard", label: "Dashboard" },
-  { href: "/student/study", label: "Study" },
+const teacherNavItems = [
+  { href: "/teacher/workbooks", label: "Workbooks" },
+  { href: "/teacher/gradebook", label: "Gradebook" },
+  { href: "/teacher/skills", label: "Skills" },
+  { href: "/teacher/srs", label: "Review practice" },
+  { href: "/curriculum", label: "Curriculum" },
 ];
 
 /**
@@ -26,19 +26,17 @@ const studentNavItems = [
  */
 export function HeaderSimple() {
   const { profile } = useAuth();
-  const student = profile?.role === "student";
-  const dashboard = student ? "/student/dashboard" : profile ? "/teacher/dashboard" : undefined;
+  const staff = profile?.role === "teacher" || profile?.role === "admin";
   return (
-    <SharedHeaderSimple
-      courseHome="/"
-      navItems={student ? studentNavItems : navItems}
+    <CourseHeader
+      navItems={staff ? teacherNavItems : navItems}
+      studentLink={{ href: "/student/study", label: "Study" }}
       brandFull="Math for Business Operations"
       brandShort="Math for Business"
       brandIcon="∑"
       brandSubtitle="Applied Accounting"
       accentColor="oklch(0.60 0.16 157)"
-      bgClassName="bm-course-header bg-forest-dark text-white"
-      userMenu={<UserMenu dashboardHref={dashboard} />}
+      bgClassName="bm-course-header bg-forest-dark"
     />
   );
 }

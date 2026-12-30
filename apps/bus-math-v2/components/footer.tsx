@@ -1,4 +1,4 @@
-import { Footer as SharedFooter } from "@math-platform/app-shell/layout";
+import { CourseFooter } from "@math-platform/app-shell/layout";
 
 const sections = [
   {
@@ -15,12 +15,8 @@ const sections = [
     links: [
       { href: "/teacher/course-overview/pbl-methodology", label: "PBL Methodology" },
       { href: "/teacher/course-overview/backward-design", label: "Backward Design" },
-      { href: "/teacher", label: "Teacher Dashboard" },
+      { href: "/teacher/dashboard", label: "Teacher Dashboard" },
     ],
-  },
-  {
-    title: "Support",
-    links: [],
   },
 ];
 
@@ -31,12 +27,10 @@ const sections = [
  */
 export function Footer() {
   return (
-    <SharedFooter
+    <CourseFooter
       brandName="Math for Business Operations"
-      brandDescription="Grade 12 students use workbooks in the app to solve accounting problems."
       brandIcon="∑"
       copyright="© 2025 Daniel Bodanske"
-      accentColor="oklch(0.43 0.14 157)"
       bgClassName="bg-forest-dark"
       sections={sections}
     />
