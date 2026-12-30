@@ -23,7 +23,7 @@ Expect no archive errors. Confirm a write freeze on `quiet-swan-141` since this 
 
 ## 2. Build and check before the push
 
-Start at the repository root. Stop if the workspace has unrelated changes. Keep the values of `ROOT`, `D` and `SITE` for recovery if the shell exits. Build only the approved commit with the installed lockfile dependencies. Omit local settings and the developer pages.
+Start at the repository root. Stop if the workspace has unrelated changes. Keep the values of `ROOT`, `D`, `B`, `T`, `C`, `BACKUP`, `TAG` and `SITE` for recovery if the shell exits. Build only the approved commit with the installed lockfile dependencies. Omit local settings and the developer pages.
 
 ```bash
 ROOT=$(git rev-parse --show-toplevel)
@@ -169,7 +169,7 @@ printf '%s\n' '{"name":"bus-math-v2","workers_dev":false,"preview_urls":false}' 
 cd "$D/$B"
 ```
 
-If a transaction failed before any data changed, keep the data. If a restore is necessary, confirm the target and the write freeze. Stop if any real work arrived after the backup. Preserve a fresh export and get Daniel's decision first. The following command discards all later writes.
+If the upload failed, revoke the unused key named `bm-$TAG` in Convex after shutdown. If a transaction failed before any data changed, keep the data. If a restore is necessary, confirm the target and the write freeze. Stop if any real work arrived after the backup. Preserve a fresh export and get Daniel's decision first. The following command discards all later writes.
 
 ```bash
 "$C" import --deployment "$T" --replace-all "$BACKUP"
