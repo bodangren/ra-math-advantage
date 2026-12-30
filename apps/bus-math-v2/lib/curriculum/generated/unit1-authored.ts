@@ -145,7 +145,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Prove Your Understanding\n\nTime to show what you know. This exit ticket has five questions covering today's lesson.\n\nAnswer each question on your own — no notes, no partners. Your goal is to score at least 4 out of 5 before moving on to Lesson 2.\n\nYou can retry once if you don't hit the target. Each retry randomizes the answer order, so read carefully."
+              "markdown": "## Prove Your Understanding\n\nAnswer all five questions on your own. Do not use notes. You need at least four correct answers to continue.\n\nIf you miss the target, select **Try again**. The app keeps your correct answers. Review the other questions and submit your answers again."
             }
           },
           {
@@ -503,7 +503,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## The Report That Didn't Add Up\n\nSarah ran her first Balance Sheet report on Friday afternoon. She expected to feel proud — TechStart had a great month. Instead, she stared at a number that made no sense.\n\nTotal Assets: **$9,410**\nTotal Liabilities + Equity: **$7,960**\n\nThe difference? **$1,450.** The equation didn't balance. But she hadn't spent any money she didn't track — so where did $1,450 go?\n\nAfter an hour of searching, she found it. Two accounts were in the wrong category:\n- **Prepaid Insurance** ($350): listed under Liabilities instead of Assets\n- **Deferred Revenue** ($1,100): listed under Assets instead of Liabilities\n\nOne mix-up. Two accounts. A $1,450 error that made her entire report untrustworthy.\n\nThis is why account classification matters — not just for getting an A, but for making decisions you can actually trust."
+              "markdown": "## The Report That Didn't Add Up\n\nSarah checks the first balance sheet for TechStart. She sees these totals.\n\n- Total Assets: **$9,410**\n- Total Liabilities + Equity: **$7,910**\n\nAssets exceed Liabilities + Equity by **$1,500**. Did Sarah miss a payment of $1,500?\n\nSarah checks the records. She finds two accounts in the wrong categories.\n\n- **Prepaid Insurance** ($350) belongs in Assets. Sarah listed it under Liabilities.\n- **Deferred Revenue** ($1,100) belongs in Liabilities. Sarah listed it under Assets.\n\nMove each amount to the correct side. Check both totals.\n\n- Assets = $9,410 + $350 − $1,100 = **$8,660**\n- Liabilities + Equity = $7,910 − $350 + $1,100 = **$8,660**\n\nAssets decrease by $750. Liabilities increase by $750. Together, these changes close the $1,500 gap. No cash is missing."
             }
           },
           {

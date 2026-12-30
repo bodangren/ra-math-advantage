@@ -484,6 +484,37 @@ it("preserves phase IDs and completed progress when the same curriculum is seede
   ).toBe(true);
 });
 
+it("upgrades only the two exact Unit 1 paragraphs and preserves linked work", async () => {
+  const { previousTicket, previousStory } = await import("@/lib/curriculum/previous-unit-one-text");
+  const seed = await loadSeedHandler();
+  const { ctx, tables } = createHarness();
+  await seed(ctx, {});
+  const expected = structuredClone(tables.phase_sections);
+  const activities = structuredClone(tables.activities);
+  const sections = [
+    ["If you miss the target", previousTicket],
+    ["The Report That", previousStory],
+  ].map(([fragment, old]) => {
+    const row = tables.phase_sections.find((r) =>
+      String((r.content as { markdown?: string }).markdown).includes(fragment),
+    )!;
+    row.content = { markdown: old };
+    return row;
+  });
+  tables.student_progress = sections.map((row, i) => ({
+    _id: "done" + i,
+    phaseId: row.phaseVersionId,
+    status: "completed",
+  }));
+  const progress = structuredClone(tables.student_progress);
+  await seed(ctx, {});
+  expect(tables.phase_sections).toEqual(expected);
+  expect(tables.student_progress).toEqual(progress);
+  expect(tables.activities).toEqual(activities);
+  sections[0].content = { markdown: previousTicket + " unknown change" };
+  await expect(seed(ctx, {})).rejects.toThrow(/new lesson version/);
+});
+
 it("updates only the old pacing estimates without resetting student work", async () => {
   const handler = await loadSeedHandler();
   const { ctx, tables } = createHarness();
@@ -612,7 +643,7 @@ it("keeps submitted journals and each published project version when reseeding",
     activity.componentKey = "spreadsheet-evaluator";
     activity.props = { templateId: key, teacherReview: true, initialData: [[{ value: "" }]] };
     lesson.version.version++;
-    await api.repairPublishedActivityProps._handler(ctx, {});
+    expect(api).not.toHaveProperty("repairPublishedActivityProps");
     expect(journal.componentKey).toBe("reflection-journal");
     await seed(ctx, {});
     const first = tables.activities.at(-1)!;

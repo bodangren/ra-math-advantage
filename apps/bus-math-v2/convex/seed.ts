@@ -1,3 +1,4 @@
+import { previousStory, previousTicket } from "../lib/curriculum/previous-unit-one-text";
 import { assignRoster, profileByUsername } from "./roster";
 /**
  * Convex curriculum + demo account seed helpers.
@@ -19,7 +20,7 @@ import { v } from "convex/values";
 import { PASSWORD_HASH_ITERATIONS } from "@math-platform/core-auth/constants";
 import { validatePasswordForRole } from "@math-platform/core-auth/password-policy";
 import { generatePasswordSalt, hashPassword } from "@math-platform/core-auth/session";
-import { internalMutation, mutation, type MutationCtx } from "./_generated/server";
+import { internalMutation, type MutationCtx } from "./_generated/server";
 import type { Doc, Id } from "./_generated/dataModel";
 import {
   buildPublishedCurriculumSeedPlan,
@@ -420,6 +421,31 @@ async function upsertPublishedLesson(
         sectionType: section.sectionType,
         content: normalizeSectionContent(section, activityIdByLogicalKey),
       }));
+      // Only these two text corrections keep the phase ID and its completed work.
+      const priorText =
+        lesson.slug === "unit-1-lesson-1" && lesson.version.version === 3 && phase.phaseNumber === 5
+          ? previousTicket
+          : lesson.slug === "unit-1-lesson-2" &&
+              lesson.version.version === 2 &&
+              phase.phaseNumber === 1
+            ? previousStory
+            : undefined;
+      if (priorText) {
+        const index = savedContent.findIndex(
+          (s) =>
+            s.sectionType === "text" &&
+            canonicalContent(s.content) === canonicalContent({ markdown: priorText }),
+        );
+        const replacement = plannedContent[index];
+        if (
+          replacement?.sectionType === "text" &&
+          typeof replacement.content.markdown === "string" &&
+          Object.keys(replacement.content).length === 1
+        ) {
+          await ctx.db.patch(savedSections[index]._id, { content: replacement.content });
+          savedContent[index] = replacement;
+        }
+      }
       if (
         savedPhase.title !== phase.title ||
         canonicalContent(savedContent) !== canonicalContent(plannedContent)
@@ -501,116 +527,6 @@ async function seedPublishedCurriculumHandler(ctx: MutationCtx) {
 }
 
 /**
- * Patches mismatched activity props for published lessons by comparing the
- * seed plan against the database and updating any drifted records.
- * @param ctx - The Convex mutation context.
- * @returns A summary with status and the number of repaired activities.
- */
-async function repairPublishedActivityPropsHandler(ctx: MutationCtx) {
-  const now = Date.now();
-  const seedPlan = buildPublishedCurriculumSeedPlan();
-  let repairedCount = 0;
-
-  for (const lesson of seedPlan.lessons) {
-    const lessonRow = await ctx.db
-      .query("lessons")
-      .withIndex("by_slug", (q) => q.eq("slug", lesson.slug))
-      .unique();
-    if (!lessonRow) {
-      continue;
-    }
-
-    const versions = await ctx.db
-      .query("lesson_versions")
-      .withIndex("by_lesson", (q) => q.eq("lessonId", lessonRow._id))
-      .collect();
-    const latestVersion = resolveLatestPublishedLessonVersion(versions);
-    if (!latestVersion || latestVersion.version !== lesson.version.version) {
-      continue;
-    }
-
-    const phaseRows = await ctx.db
-      .query("phase_versions")
-      .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", latestVersion._id))
-      .collect();
-    const phaseByNumber = new Map(phaseRows.map((phase) => [phase.phaseNumber, phase]));
-
-    for (const plannedPhase of lesson.phases) {
-      const phaseRow = phaseByNumber.get(plannedPhase.phaseNumber);
-      if (!phaseRow) {
-        continue;
-      }
-
-      const sectionRows = await ctx.db
-        .query("phase_sections")
-        .withIndex("by_phase_version", (q) => q.eq("phaseVersionId", phaseRow._id))
-        .collect();
-      sectionRows.sort((a, b) => a.sequenceOrder - b.sequenceOrder);
-
-      for (let index = 0; index < plannedPhase.sections.length; index += 1) {
-        const plannedSection = plannedPhase.sections[index];
-        const sectionRow = sectionRows[index];
-
-        if (
-          plannedSection.sectionType !== "activity" ||
-          sectionRow?.sectionType !== "activity" ||
-          typeof plannedSection.content.activityId !== "string" ||
-          typeof sectionRow.content.activityId !== "string"
-        ) {
-          continue;
-        }
-
-        const plannedActivity = lesson.activities.find(
-          (activity) => activity.key === plannedSection.content.activityId,
-        );
-        if (!plannedActivity) {
-          continue;
-        }
-
-        const activityRow = await ctx.db.get(sectionRow.content.activityId as Id<"activities">);
-        if (!activityRow) {
-          continue;
-        }
-
-        // Workbook changes require a new version. Preserve prior attempts and journal responses.
-        if (
-          getBm2AccountingEquationEventActivity(plannedActivity.key) ||
-          activityRow.props.teacherReview === true ||
-          plannedActivity.props.teacherReview === true
-        )
-          continue;
-        const shouldPatch =
-          activityRow.componentKey !== plannedActivity.componentKey ||
-          activityRow.displayName !== plannedActivity.displayName ||
-          (activityRow.description ?? null) !== (plannedActivity.description ?? null) ||
-          JSON.stringify(activityRow.props) !== JSON.stringify(plannedActivity.props) ||
-          JSON.stringify(activityRow.gradingConfig ?? null) !==
-            JSON.stringify(plannedActivity.gradingConfig ?? null);
-
-        if (!shouldPatch) {
-          continue;
-        }
-
-        await ctx.db.patch(activityRow._id, {
-          componentKey: plannedActivity.componentKey,
-          displayName: plannedActivity.displayName,
-          description: plannedActivity.description,
-          props: plannedActivity.props,
-          gradingConfig: plannedActivity.gradingConfig,
-          updatedAt: now,
-        });
-        repairedCount += 1;
-      }
-    }
-  }
-
-  return {
-    status: "repaired",
-    repairedCount,
-  };
-}
-
-/**
  * Throws if the current authenticated user is not an admin.
  * @param ctx - The Convex mutation context.
  * @throws If the user is unauthenticated or does not have admin role.
@@ -680,14 +596,6 @@ export const seedPublishedCurriculum = internalMutation({
 });
 
 export const seedUnit1Lesson1 = seedPublishedCurriculum;
-
-export const repairPublishedActivityProps = mutation({
-  args: {},
-  handler: async (ctx) => {
-    await requireAdmin(ctx);
-    return repairPublishedActivityPropsHandler(ctx);
-  },
-});
 
 export const seedDemoAccounts = internalMutation({
   args: {},

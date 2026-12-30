@@ -28,6 +28,34 @@ function rows(markdown: string) {
 }
 
 describe("Business Math ledger checks", () => {
+  it("balances both sides after correcting the two accounts in the Lesson 2 opening report", () => {
+    const story = text(2, "hook");
+    const dollars = (label: string) =>
+      Number(
+        story
+          .split(label)[1]
+          ?.match(/\$([\d,]+)/)?.[1]
+          .replaceAll(",", ""),
+      );
+    const assets = dollars("Total Assets");
+    const claims = dollars("Total Liabilities + Equity");
+    const insurance = dollars("Prepaid Insurance");
+    const deferredRevenue = dollars("Deferred Revenue");
+    expect(assets + insurance - deferredRevenue).toBe(8660);
+    expect(claims - insurance + deferredRevenue).toBe(8660);
+    expect(assets - claims).toBe(1500);
+    expect(story).toContain("$1,500");
+    expect(story).not.toContain("$1,450");
+  });
+
+  it("describes the retry rules for the Lesson 1 exit ticket", () => {
+    const ticket = lessons[0].activities.find(({ key }) => key === "unit-1-lesson-1-activity-3")!;
+    expect(ticket.props.allowRetry).toBe(true);
+    expect(ticket.props.maxAttempts ?? ticket.gradingConfig?.maxAttempts).toBeUndefined();
+    expect(text(1, "assessment")).toMatch(/try again/i);
+    expect(JSON.stringify(lessons)).not.toMatch(/retry once if you|each retry randomizes/i);
+  });
+
   it("reconciles the corrected posting against the ledger total", () => {
     const checks = instruction["2"][5].checks;
     expect(checks.map((q) => q.answer)).toEqual([640 - 460, 2100 - 460 + 640]);
