@@ -57,7 +57,7 @@ import {
   reconstructSinusoid,
 } from "@/lib/activities/trigonometric-plot";
 import { StandardPositionAngle } from "./StandardPositionAngle";
-import { answerExample, needsPowerHelp } from "@/lib/activities/answer-example";
+import { answerExample, needsExactHelp, needsPowerHelp } from "@/lib/activities/answer-example";
 import { quadraticGradeAdvice } from "@/lib/activities/lesson-review";
 import { FieldVerdict } from "./FieldVerdict";
 import { AttemptComparison } from "./AttemptComparison";
@@ -2042,6 +2042,15 @@ export function Lesson11PracticeActivity({
           ) && (
             <p className="text-sm text-muted-foreground">
               Type powers as x^2 and roots as sqrt(2).
+            </p>
+          )}
+        {!saved &&
+          needsExactHelp(
+            visibleFields.flatMap((field) => (field.options ? [] : field.label)),
+            prompt,
+          ) && (
+            <p className="text-sm text-muted-foreground">
+              Do not round. Enter a repeating decimal as a fraction, for example 2/3.
             </p>
           )}
         {verification && showVerification && <LessonMarkdownRenderer content={verification} />}

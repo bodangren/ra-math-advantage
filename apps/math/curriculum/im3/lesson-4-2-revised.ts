@@ -305,7 +305,7 @@ The online graph task for Part B is unavailable. This is a local equivalent grap
         polyField("swapped-equation", "Equation after exchanging x and y", "x=y/14", "In the inverse, the units of the input and output switch."),
         polyField("original-function", "Pounds-to-stones function in expanded form", "1/14x"),
         polyField("inverse-function", "Stones-to-pounds inverse function", "14x"),
-        textField("inverse-meaning", "Meaning of the inverse", ["converts stones to pounds", "converts a weight in stones to pounds", "converts stone measurements to pounds"]),
+        { id: "inverse-meaning", label: "Meaning of the inverse", options: ["Pounds to stones", "Stones to pounds", "Stones to kilograms"], answer: ["Stones to pounds", "converts stones to pounds", "converts a weight in stones to pounds", "converts stone measurements to pounds"] },
         numberField("dog-pounds", "Dog's weight in pounds", 35),
       ],
       graph: {
@@ -343,7 +343,7 @@ The online graph task for Part B is unavailable. This is a local equivalent grap
         numberField("encode-14-second", "Re-encoded value in position 8", 47),
         numberField("encode-19", "Re-encoded value in position 9", 67),
         textField("message", "Decoded message", ["FUNCTIONS"]),
-        textField("inverse-meaning", "Meaning of the inverse", ["converts code values to letter numbers", "decodes code values into letter numbers", "converts encoded values back to letter numbers"]),
+        { id: "inverse-meaning", label: "Meaning of the inverse", options: ["Letter number to code", "Code to letter number", "Position in the word to code"], answer: ["Code to letter number", "converts code values to letter numbers", "decodes code values into letter numbers", "converts encoded values back to letter numbers"] },
       ],
       table: {
         rows: [
@@ -453,7 +453,7 @@ Both compositions are identity functions on their physical domains. Therefore, $
         textField("height-domain", "Physical domain of h", ["h>=0", "h≥0"]),
         textField("area-domain", "Range of A and domain required for an inverse", ["A>=0", "A≥0"]),
         textField("inverse-conclusion", "Is the proposed H an inverse of A?", ["no", "No"]),
-        textField("correct-inverse", "Correct inverse formula", ["2A/B", "2A/(a+b)"]),
+        textField("correct-inverse", "Correct inverse formula", ["2A/B", "2A/(a+b)", "h=2A/B", "H(A)=2A/B", "h=2A/(a+b)", "H(A)=2A/(a+b)", "(2/B)A"]),
         textField("correct-inverse-domain", "Domain of the correct inverse", ["A>=0", "A≥0"]),
       ],
     },

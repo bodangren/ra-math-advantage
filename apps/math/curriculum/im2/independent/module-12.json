@@ -606,7 +606,7 @@
       {
         "id": "q2",
         "skill": "math.us-hs.skill.source-objective-3-7",
-        "question": "A club sells n cakes. Its income is R(n) = 15n dollars. Its cost is C(n) = 6n + 45 dollars. The profit is (R − C)(n). Write the profit as a simplified expression.",
+        "question": "A club sells n cakes. Its income is R(n) = 15n dollars. Its cost is C(n) = 6n + 45 dollars. The profit is (R − C)(n). Write the profit as an expanded polynomial.",
         "answer": {
           "polynomial": "9n-45"
         },

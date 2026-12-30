@@ -320,7 +320,7 @@ $$\begin{aligned}
       table: factorGuidedSteps.table,
     },
     independent: {
-      prompt: String.raw`Use synthetic division to test whether $x-1$ is a factor of $2x^3+17x^2+23x-42$. Enter the quotient and remainder. State if the divisor is a factor. If it is, factor the quotient into two linear factors with positive leading coefficients.`,
+      prompt: String.raw`Use synthetic division to test whether $x-1$ is a factor of $2x^3+17x^2+23x-42$. Enter the quotient and remainder. State if the divisor is a factor. If it is, factor the quotient into two linear factors with integer coefficients and positive leading coefficients.`,
       fields: [
         ...factorIndependentSteps.fields,
         polyField("independent-quotient", "Expanded quotient", "2x^2+19x+42"),

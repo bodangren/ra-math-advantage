@@ -190,7 +190,7 @@ The polynomial has degree 5, so the positive, negative, and nonreal zero counts 
 
 These are the possible counts.`,
     guided: {
-      prompt: String.raw`Use Descartes’ Rule of Signs for $f(x)=3x^6-x^5+2x^4+x^3-3x^2+13x+1$. Enter the signs and the sign-change counts for $f(x)$ and $f(-x)$. List possible counts of positive or negative roots from largest to smallest, with commas between numbers. Fill the table with all combinations. Order its rows by positive roots, then by negative roots, from smallest to largest.`,
+      prompt: String.raw`Use Descartes’ Rule of Signs for $f(x)=3x^6-x^5+2x^4+x^3-3x^2+13x+1$. Enter the signs, with commas between them, and the sign-change counts for $f(x)$ and $f(-x)$. List possible counts of positive or negative roots from largest to smallest, with commas between numbers. Fill the table with all combinations. Order its rows by positive roots, then by negative roots, from smallest to largest.`,
       fields: [
         textField("check-f-signs", "Signs of the nonzero coefficients in f(x)", ["+,-,+,+,-,+,+"], "Ignore zero coefficients, if any."),
         textField("check-negative-signs", "Signs of the nonzero coefficients in f(−x)", ["+,+,+,-,-,-,+"], "Substitute −x for x before counting signs."),
@@ -199,7 +199,7 @@ These are the possible counts.`,
       table: checkDescartes.table,
     },
     independent: {
-      prompt: String.raw`Use Descartes’ Rule of Signs for $f(x)=x^4-x^3-5x^2+6x+1$. Enter the signs and the sign-change counts for $f(x)$ and $f(-x)$. List possible counts of positive or negative roots from largest to smallest, with commas between numbers. Fill the table with all combinations. Order its rows by positive roots, then by negative roots, from smallest to largest.`,
+      prompt: String.raw`Use Descartes’ Rule of Signs for $f(x)=x^4-x^3-5x^2+6x+1$. Enter the signs, with commas between them, and the sign-change counts for $f(x)$ and $f(-x)$. List possible counts of positive or negative roots from largest to smallest, with commas between numbers. Fill the table with all combinations. Order its rows by positive roots, then by negative roots, from smallest to largest.`,
       fields: [
         textField("independent-f-signs", "Signs of the nonzero coefficients in f(x)", ["+,-,-,+,+"]),
         textField("independent-negative-signs", "Signs of the nonzero coefficients in f(−x)", ["+,+,-,-,+"]),

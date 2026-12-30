@@ -214,7 +214,7 @@ Time cannot be negative. The car accelerates for $11$ seconds.
 
 $$v=44+2(11)=66\frac{\text{ft}}{\text{s}}=45\frac{\text{mi}}{\text{h}}$$`,
     guided: {
-      prompt: String.raw`A car travels $168$ feet while accelerating from an initial speed of $15$ miles per hour at $2$ feet per second squared. Use $d=vt+\frac12at^2$. Convert the initial speed to feet per second. Let $t$ be time in seconds. Move all terms to the left and keep zero on the right. Enter the substituted equation, zero form, factors, negative candidate time, positive candidate time, and feasible time with units. State why the negative time is not possible.`,
+      prompt: String.raw`A car travels $168$ feet while accelerating from an initial speed of $15$ miles per hour at $2$ feet per second squared. Use $d=vt+\frac12at^2$. Convert the initial speed to feet per second. Let $t$ be time in seconds. Move all terms to the left and keep zero on the right. Enter the substituted equation, zero form, factors, negative candidate time, positive candidate time, and feasible time. State why the negative time is not possible.`,
       fields: [
         {
           id: "speed-conversion",
@@ -238,19 +238,14 @@ $$v=44+2(11)=66\frac{\text{ft}}{\text{s}}=45\frac{\text{mi}}{\text{h}}$$`,
         { id: "feasible-time", label: "Feasible time in seconds", answer: 6 },
         {
           id: "reason",
-          label: "Time restriction (enter an inequality or words)",
-          answer: [
-            "time cannot be negative",
-            "negative time",
-            "t>=0",
-            "0<=t",
-            "t must be nonnegative",
-          ],
+          label: "Reason to reject the negative time",
+          options: ["The car cannot move faster than its initial speed", "The time from the start cannot be negative", "The distance must be greater than the time"],
+          answer: ["The time from the start cannot be negative", "time cannot be negative", "negative time", "t>=0", "0<=t", "t must be nonnegative"],
         },
       ],
     },
     independent: {
-      prompt: String.raw`A car moves $355$ feet. Its initial speed is $45$ miles per hour, and its constant acceleration is $2$ feet per second squared. Use $d=vt+\frac12at^2$. Convert the initial speed to feet per second. Let $t$ be time in seconds. Move all terms to the left and keep zero on the right. Form and factor the equation. Enter the negative candidate time, positive candidate time, and feasible time with units. State why the negative time is not possible.`,
+      prompt: String.raw`A car moves $355$ feet. Its initial speed is $45$ miles per hour, and its constant acceleration is $2$ feet per second squared. Use $d=vt+\frac12at^2$. Convert the initial speed to feet per second. Let $t$ be time in seconds. Move all terms to the left and keep zero on the right. Form and factor the equation. Enter the negative candidate time, positive candidate time, and feasible time. State why the negative time is not possible.`,
       fields: [
         { id: "speed-conversion", label: "Initial speed in feet per second", answer: 66 },
         {
@@ -269,14 +264,9 @@ $$v=44+2(11)=66\frac{\text{ft}}{\text{s}}=45\frac{\text{mi}}{\text{h}}$$`,
         { id: "feasible-time", label: "Feasible time in seconds", answer: 5 },
         {
           id: "reason",
-          label: "Time restriction (enter an inequality or words)",
-          answer: [
-            "negative time",
-            "time cannot be negative",
-            "t>=0",
-            "0<=t",
-            "t must be nonnegative",
-          ],
+          label: "Reason to reject the negative time",
+          options: ["The car cannot move faster than its initial speed", "The time from the start cannot be negative", "The distance must be greater than the time"],
+          answer: ["The time from the start cannot be negative", "negative time", "time cannot be negative", "t>=0", "0<=t", "t must be nonnegative"],
         },
       ],
     },

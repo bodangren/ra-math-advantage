@@ -311,7 +311,7 @@ The vertex is $(4,257)$. The coefficient $-16$ is negative, so the firework reac
         {
           id: "vertex-form",
           label: "Height function in vertex form",
-          answer: ["h(t)=-16(t-5/2)^2+103", "h(t)=-16(t-2.5)^2+103"],
+          answer: ["h(t)=-16(t-5/2)^2+103", "h(t)=-16(t-2.5)^2+103", "-16(t-5/2)^2+103", "-16(t-2.5)^2+103"],
         },
         { id: "axis", label: "Axis of symmetry (t equals)", answer: 5 / 2 },
         {
@@ -335,7 +335,7 @@ The vertex is $(4,257)$. The coefficient $-16$ is negative, so the firework reac
         {
           id: "vertex-form",
           label: "Height function in vertex form",
-          answer: ["h(t)=-16(t-7/2)^2+202", "h(t)=-16(t-3.5)^2+202"],
+          answer: ["h(t)=-16(t-7/2)^2+202", "h(t)=-16(t-3.5)^2+202", "-16(t-7/2)^2+202", "-16(t-3.5)^2+202"],
         },
         { id: "axis", label: "Axis of symmetry (t equals)", answer: 7 / 2 },
         {

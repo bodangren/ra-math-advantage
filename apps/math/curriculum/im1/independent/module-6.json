@@ -341,7 +341,7 @@
       {
         "id": "q3",
         "skill": "",
-        "question": "You want to graph 6x − 2y > 8. First solve the inequality for y. Enter an inequality with y alone on one side.",
+        "question": "You want to graph 6x − 2y > 8. First solve the inequality for y. Enter an inequality with y alone on one side. Simplify the other side to the form mx + b.",
         "answer": [
           "y<3x-4",
           "3x-4>y",

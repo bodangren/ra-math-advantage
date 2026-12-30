@@ -122,7 +122,8 @@ function modelAnalysisFields({
     {
       id: "context-zero-reason",
       label: "Why is there no zero in the relevant domain?",
-      answer: ["the range is positive", "all relevant outputs are positive", "the relevant range is positive"],
+      options: ["The time cannot be zero", "All outputs in the relevant domain are positive", "The leading coefficient is positive"],
+      answer: ["All outputs in the relevant domain are positive", "the range is positive", "all relevant outputs are positive", "the relevant range is positive"],
     },
     { id: "end-behavior", label: "Output as time increases without bound", answer: ["infinity", "positive infinity", "increases without bound"] },
     { id: "symmetry", label: "Does the graph have symmetry?", answer: noSymmetry },
@@ -270,7 +271,7 @@ $$\boxed{(0,1)\text{ and }(2,3)}$$`,
       instruction: "Both ends rise. The graph crosses the x-axis in (0, 1) and (2, 3).",
     },
     guided: {
-      prompt: String.raw`Use a table to locate the real zeros of $f(x)=4x^4-12x^3+9x^2-12x+5$ between consecutive integers. Complete the table and plot each point to sketch the quartic. State each sign-change interval.`,
+      prompt: String.raw`Use a table to locate the real zeros of $f(x)=4x^4-12x^3+9x^2-12x+5$ between consecutive integers. Complete the table and plot each point to sketch the quartic. State each sign-change interval in the form (a, b).`,
       fields: [
         ...guidedQuarticTable.fields,
         {
@@ -291,7 +292,7 @@ $$\boxed{(0,1)\text{ and }(2,3)}$$`,
       },
     },
     independent: {
-      prompt: String.raw`Use a table to locate the real zeros of $g(x)=4x^4-5x^2-9$ between consecutive integers. Complete the table and plot all five points to sketch the quartic. State each sign-change interval.`,
+      prompt: String.raw`Use a table to locate the real zeros of $g(x)=4x^4-5x^2-9$ between consecutive integers. Complete the table and plot all five points to sketch the quartic. State each sign-change interval in the form (a, b).`,
       fields: [
         ...independentQuarticTable.fields,
         { id: "left-interval", label: "Interval containing the left zero", answer: "(-2,-1)" },
@@ -352,7 +353,7 @@ $$\boxed{x\approx-1.67\text{ for the maximum},\quad x\approx1\text{ for the mini
       instruction: "The relative maximum is near x = −1.67. The relative minimum is at x = 1.",
     },
     guided: {
-      prompt: String.raw`Use a table to graph $f(x)=x^3-3x^2-9x+4$. Plot every table point and connect them with a smooth cubic curve. Estimate the $x$-coordinates of the relative maximum and minimum.`,
+      prompt: String.raw`Use a table to graph $f(x)=x^3-3x^2-9x+4$. Plot every table point and connect them with a smooth cubic curve. Estimate the $x$-coordinates of the relative maximum and minimum to the nearest integer.`,
       fields: [
         ...guidedCubicTable.fields,
         {
@@ -373,7 +374,7 @@ $$\boxed{x\approx-1.67\text{ for the maximum},\quad x\approx1\text{ for the mini
       },
     },
     independent: {
-      prompt: String.raw`Use a table to graph $f(x)=2x^3-3x^2-12x$. Plot every table point and connect them with a smooth cubic curve. Estimate the $x$-coordinates of the relative maximum and minimum.`,
+      prompt: String.raw`Use a table to graph $f(x)=2x^3-3x^2-12x$. Plot every table point and connect them with a smooth cubic curve. Estimate the $x$-coordinates of the relative maximum and minimum to the nearest integer.`,
       fields: [
         ...independentCubicTable.fields,
         { id: "maximum-x", label: "Estimated x-coordinate of the relative maximum", answer: -1 },
@@ -454,10 +455,10 @@ $$\boxed{\text{Relevant domain: }[0,\infty);\quad\text{relevant range: }[7.708,\
       instruction: "Use the table points and curve to read the model's relative maximum and minimum on x ≥ 0.",
     },
     guided: {
-      prompt: String.raw`A town models its population $P(t)$ in thousands by $P(t)=0.001t^4-0.012t^3+0.022t^2+0.084t+2$, where $t$ is years after 2020. Use the table to graph the model. Then state the formal domain, contextual domain and range, relative maximum and minimum, intercepts, end behavior, symmetry, and whether the trend is reasonable indefinitely. Give times in years after 2020 and population in thousands.`,
+      prompt: String.raw`A town models its population $P(t)$ in thousands by $P(t)=0.001t^4-0.012t^3+0.022t^2+0.084t+2$, where $t$ is years after 2020. Use the table to graph the model. Then state the formal domain, contextual domain and range, relative maximum and minimum, intercepts, end behavior, symmetry, and whether the trend is reasonable indefinitely. Use all $t\ge0$ as the contextual domain. Give times in years after 2020 and population in thousands.`,
       fields: [
         ...guidedPopulationTable.fields,
-        ...modelAnalysisFields({ relevantRange: ["[1.951,infinity)", "[1.951,∞)"], maximumX: 3, maximumY: 2.207, minimumX: 7, minimumY: 1.951, intercept: 2 }),
+        ...modelAnalysisFields({ relevantRange: ["[1.951,infinity)", "[1.951,∞)", "P>=1.951", "y>=1.951", "P(t)>=1.951"], maximumX: 3, maximumY: 2.207, minimumX: 7, minimumY: 1.951, intercept: 2 }),
       ],
       table: guidedPopulationTable.table,
       graph: {
@@ -471,10 +472,10 @@ $$\boxed{\text{Relevant domain: }[0,\infty);\quad\text{relevant range: }[7.708,\
       },
     },
     independent: {
-      prompt: String.raw`A district models enrollment $N(t)$ in thousands by $N(t)=0.00075t^4-0.011t^3+0.03t^2+0.096t+1.5$, where $t$ is years after 2025. Complete the table, plot each point, and connect them with a smooth curve. Describe the formal domain, contextual domain and range, relative maximum and minimum, intercepts, end behavior, symmetry, and whether the trend is reasonable indefinitely. Give times in years after 2025 and enrollment in thousands.`,
+      prompt: String.raw`A district models enrollment $N(t)$ in thousands by $N(t)=0.00075t^4-0.011t^3+0.03t^2+0.096t+1.5$, where $t$ is years after 2025. Complete the table, plot each point, and connect them with a smooth curve. Describe the formal domain, contextual domain and range, relative maximum and minimum, intercepts, end behavior, symmetry, and whether the trend is reasonable indefinitely. Use all $t\ge0$ as the contextual domain. Give times in years after 2025 and enrollment in thousands.`,
       fields: [
         ...independentPopulationTable.fields,
-        ...modelAnalysisFields({ relevantRange: ["[1.5,infinity)", "[1.5,∞)"], maximumX: 4, maximumY: 1.852, minimumX: 8, minimumY: 1.628, intercept: 1.5 }),
+        ...modelAnalysisFields({ relevantRange: ["[1.5,infinity)", "[1.5,∞)", "N>=1.5", "y>=1.5", "N(t)>=1.5"], maximumX: 4, maximumY: 1.852, minimumX: 8, minimumY: 1.628, intercept: 1.5 }),
       ],
       table: independentPopulationTable.table,
       graph: {

@@ -77,6 +77,7 @@ const METHOD_ADDED = new Set([
 
 /** Version 11 corrects a fact, a choice or a key. A correct student could get an incorrect result. */
 const FACTS_CORRECTED = new Set([
+  "math.us-hs.skill.plan-a-sample-survey-with-unbiased-questions",
   "math.us-hs.skill.solve-and-compound-inequalities-as-intersections",
   "math.us-hs.skill.solve-or-compound-inequalities-as-unions",
   "math.us-hs.skill.select-equation-scale-factors-for-elimination",

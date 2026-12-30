@@ -347,12 +347,12 @@ Find the probability that all three winners are basketball team members. Use fra
         numberField("independent-15-prizes", "Winners drawn without replacement", 3),
         numberField(
           "independent-15-first-draw",
-          "Probability the first winner is on the team",
+          "Probability the first winner is on the team, as an exact fraction",
           15 / 42,
         ),
         numberField(
           "independent-15-second-draw",
-          "Probability the second winner is on the team if the first is on the team",
+          "Probability the second winner is on the team if the first is on the team, as an exact fraction",
           14 / 41,
         ),
         numberField(

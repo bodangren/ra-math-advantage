@@ -234,7 +234,7 @@ At $x=0$, $h(0)=1750$. At $x=1$, $h(1)=1835$. Plot $(0,1750)$ and $(1,1835)$. Re
         { id: "independent-point-1-y", label: "First point: enrollment in thousands", answer: 17575 },
         { id: "independent-point-2-x", label: "Second point: x-coordinate", answer: 1 },
         { id: "independent-point-2-y", label: "Second point: enrollment in thousands", answer: 18444 },
-        textField("independent-meaning", "Meaning of the combined function", ["total college enrollment for men and women in thousands", "the total enrollment for men and women in thousands"]),
+        { id: "independent-meaning", label: "Meaning of the combined function", options: ["Women's enrollment minus men's enrollment, in thousands", "Total enrollment of men and women, in thousands", "Average enrollment of men and women, in thousands"], answer: ["Total enrollment of men and women, in thousands", "total college enrollment for men and women in thousands", "the total enrollment for men and women in thousands"] },
       ],
       graph: {
         domain: [0, 10], range: [16000, 27000],

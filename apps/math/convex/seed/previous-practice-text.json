@@ -1,0 +1,2694 @@
+{
+  "1.2-1 guided": {
+    "prompt": "Solve $10-2x^2=8x+18$ by graphing. First rewrite the equation with zero on one side and a positive leading coefficient. Then write the related function. Complete the table and plot its points. State the root. Use the number of intercepts and the shape of the curve at the intercept to explain the result."
+  },
+  "1.2-1 independent": {
+    "prompt": "Solve $5-3x^2=-12x+17$ by graphing. First rewrite the equation with zero on one side and a positive leading coefficient. Then write the related function. Complete the table and plot its points. State the root. Use the number of intercepts and the shape of the curve at the intercept to explain the result."
+  },
+  "1.2-3 guided": {
+    "prompt": "Make a table and graph for $y=x^2-4x-1$ to locate its two roots. Complete the table, plot its points, then state the consecutive integers that bracket each root."
+  },
+  "1.2-3 independent": {
+    "prompt": "Make a table and graph for $y=x^2+2x-4$ to locate its two roots. Complete the table, plot its points, then state the consecutive integers that bracket each root."
+  },
+  "1.2-4 guided": {
+    "prompt": "Use a sign-change table to approximate both roots of $-x^2+4x-2=0$ to the nearest hundredth. First find integer brackets. Then refine the table to hundredths and report both roots. Use the midpoint rows to decide which hundredth is closer.",
+    "fields": [
+      {
+        "id": "left-coarse",
+        "label": "Integer bracket for the left root",
+        "hint": "Compare the values at x = 0 and x = 1."
+      },
+      {
+        "id": "right-coarse",
+        "label": "Integer bracket for the right root",
+        "hint": "Compare the values at x = 3 and x = 4."
+      },
+      {
+        "id": "left-y-058",
+        "label": "Function value at x = 0.58",
+        "hint": "Evaluate −x² + 4x − 2."
+      },
+      {
+        "id": "left-y-059",
+        "label": "Function value at x = 0.59"
+      },
+      {
+        "id": "right-y-341",
+        "label": "Function value at x = 3.41"
+      },
+      {
+        "id": "right-y-342",
+        "label": "Function value at x = 3.42"
+      },
+      {
+        "id": "left-int-y0",
+        "label": "Function value at x = 0"
+      },
+      {
+        "id": "left-int-y1",
+        "label": "Function value at x = 1"
+      },
+      {
+        "id": "right-int-y3",
+        "label": "Function value at x = 3"
+      },
+      {
+        "id": "right-int-y4",
+        "label": "Function value at x = 4"
+      },
+      {
+        "id": "midpoint-1",
+        "label": "Function value at x = 0.585"
+      },
+      {
+        "id": "midpoint-2",
+        "label": "Function value at x = 3.415"
+      },
+      {
+        "id": "left-root",
+        "label": "Left root to the nearest hundredth"
+      },
+      {
+        "id": "right-root",
+        "label": "Right root to the nearest hundredth"
+      }
+    ]
+  },
+  "1.2-4 independent": {
+    "prompt": "Use a sign-change table to approximate both roots of $2x^2-5x+1=0$ to the nearest hundredth. First find integer brackets. Then refine the table to hundredths and report both roots. Use the midpoint rows to decide which hundredth is closer.",
+    "fields": [
+      {
+        "id": "left-coarse",
+        "label": "Integer bracket for the left root"
+      },
+      {
+        "id": "right-coarse",
+        "label": "Integer bracket for the right root"
+      },
+      {
+        "id": "left-y-021",
+        "label": "Function value at x = 0.21"
+      },
+      {
+        "id": "left-y-022",
+        "label": "Function value at x = 0.22"
+      },
+      {
+        "id": "right-y-228",
+        "label": "Function value at x = 2.28"
+      },
+      {
+        "id": "right-y-229",
+        "label": "Function value at x = 2.29"
+      },
+      {
+        "id": "left-int-y0",
+        "label": "Function value at x = 0"
+      },
+      {
+        "id": "left-int-y1",
+        "label": "Function value at x = 1"
+      },
+      {
+        "id": "right-int-y2",
+        "label": "Function value at x = 2"
+      },
+      {
+        "id": "right-int-y3",
+        "label": "Function value at x = 3"
+      },
+      {
+        "id": "midpoint-1",
+        "label": "Function value at x = 0.215"
+      },
+      {
+        "id": "midpoint-2",
+        "label": "Function value at x = 2.285"
+      },
+      {
+        "id": "left-root",
+        "label": "Left root to the nearest hundredth"
+      },
+      {
+        "id": "right-root",
+        "label": "Right root to the nearest hundredth"
+      }
+    ]
+  },
+  "1.3-7 guided": {
+    "fields": [
+      {
+        "id": "conjugate-real-part",
+        "label": "Real part of the conjugate",
+        "hint": "Keep the denominator's real part and change the sign of its imaginary coefficient."
+      },
+      {
+        "id": "conjugate-imaginary-coefficient",
+        "label": "Signed imaginary coefficient of the conjugate",
+        "hint": "Change the sign of the denominator's imaginary coefficient."
+      },
+      {
+        "id": "real-numerator",
+        "label": "Real numerator after multiplying by the conjugate"
+      },
+      {
+        "id": "imaginary-numerator",
+        "label": "Signed imaginary numerator after multiplying by the conjugate"
+      },
+      {
+        "id": "real-denominator",
+        "label": "Positive real denominator before reducing"
+      },
+      {
+        "id": "real-part",
+        "label": "Reduced real part of quotient"
+      },
+      {
+        "id": "imaginary-coefficient",
+        "label": "Reduced signed coefficient of i"
+      }
+    ]
+  },
+  "1.3-7 independent": {
+    "fields": [
+      {
+        "id": "conjugate-real-part",
+        "label": "Real part of the conjugate"
+      },
+      {
+        "id": "conjugate-imaginary-coefficient",
+        "label": "Signed imaginary coefficient of the conjugate"
+      },
+      {
+        "id": "real-numerator",
+        "label": "Real numerator after multiplying by the conjugate"
+      },
+      {
+        "id": "imaginary-numerator",
+        "label": "Signed imaginary numerator after multiplying by the conjugate"
+      },
+      {
+        "id": "real-denominator",
+        "label": "Positive real denominator before reducing"
+      },
+      {
+        "id": "real-part",
+        "label": "Reduced real part of quotient"
+      },
+      {
+        "id": "imaginary-coefficient",
+        "label": "Reduced signed coefficient of i"
+      }
+    ]
+  },
+  "1.4-3 guided": {
+    "prompt": "A car travels $168$ feet while accelerating from an initial speed of $15$ miles per hour at $2$ feet per second squared. Use $d=vt+\\frac12at^2$. Convert the initial speed to feet per second. Let $t$ be time in seconds. Move all terms to the left and keep zero on the right. Enter the substituted equation, zero form, factors, negative candidate time, positive candidate time, and feasible time with units. State why the negative time is not possible.",
+    "fields": [
+      {
+        "id": "speed-conversion",
+        "label": "Initial speed in feet per second",
+        "hint": "Use 1 mile = 5280 feet and 1 hour = 3600 seconds."
+      },
+      {
+        "id": "model",
+        "label": "Substituted distance equation"
+      },
+      {
+        "id": "zero-form",
+        "label": "Equation in zero form"
+      },
+      {
+        "id": "factorization",
+        "label": "Factored zero form"
+      },
+      {
+        "id": "negative-time",
+        "label": "Negative candidate time in seconds"
+      },
+      {
+        "id": "positive-time",
+        "label": "Positive candidate time in seconds"
+      },
+      {
+        "id": "feasible-time",
+        "label": "Feasible time in seconds"
+      },
+      {
+        "id": "reason",
+        "label": "Time restriction (enter an inequality or words)"
+      }
+    ]
+  },
+  "1.4-3 independent": {
+    "prompt": "A car moves $355$ feet. Its initial speed is $45$ miles per hour, and its constant acceleration is $2$ feet per second squared. Use $d=vt+\\frac12at^2$. Convert the initial speed to feet per second. Let $t$ be time in seconds. Move all terms to the left and keep zero on the right. Form and factor the equation. Enter the negative candidate time, positive candidate time, and feasible time with units. State why the negative time is not possible.",
+    "fields": [
+      {
+        "id": "speed-conversion",
+        "label": "Initial speed in feet per second"
+      },
+      {
+        "id": "model",
+        "label": "Substituted distance equation"
+      },
+      {
+        "id": "zero-form",
+        "label": "Equation in zero form"
+      },
+      {
+        "id": "factorization",
+        "label": "Factored zero form"
+      },
+      {
+        "id": "negative-time",
+        "label": "Negative candidate time in seconds"
+      },
+      {
+        "id": "positive-time",
+        "label": "Positive candidate time in seconds"
+      },
+      {
+        "id": "feasible-time",
+        "label": "Feasible time in seconds"
+      },
+      {
+        "id": "reason",
+        "label": "Time restriction (enter an inequality or words)"
+      }
+    ]
+  },
+  "1.5-1 guided": {
+    "fields": [
+      {
+        "id": "square-form",
+        "label": "Perfect-square form",
+        "hint": "Factor the left side as a binomial squared."
+      },
+      {
+        "id": "root-equation",
+        "label": "Equation after taking square roots"
+      },
+      {
+        "id": "root-positive",
+        "label": "Larger root"
+      },
+      {
+        "id": "root-negative",
+        "label": "Smaller root"
+      },
+      {
+        "id": "check-positive",
+        "label": "Original left side at the larger root"
+      },
+      {
+        "id": "check-negative",
+        "label": "Original left side at the smaller root"
+      }
+    ]
+  },
+  "1.5-1 independent": {
+    "fields": [
+      {
+        "id": "square-form",
+        "label": "Perfect-square form"
+      },
+      {
+        "id": "root-equation",
+        "label": "Equation after taking square roots"
+      },
+      {
+        "id": "root-positive",
+        "label": "Larger root"
+      },
+      {
+        "id": "root-negative",
+        "label": "Smaller root"
+      },
+      {
+        "id": "check-positive",
+        "label": "Original left side at the larger root"
+      },
+      {
+        "id": "check-negative",
+        "label": "Original left side at the smaller root"
+      }
+    ]
+  },
+  "1.5-3 guided": {
+    "fields": [
+      {
+        "id": "normalized",
+        "label": "Equation with leading coefficient 1",
+        "hint": "Apply the same division to all three terms on the left and the number on the right."
+      },
+      {
+        "id": "square-form",
+        "label": "Perfect-square form"
+      },
+      {
+        "id": "radical",
+        "label": "Equation after taking square roots"
+      },
+      {
+        "id": "root-positive",
+        "label": "Root with the plus imaginary term"
+      },
+      {
+        "id": "root-negative",
+        "label": "Root with the minus imaginary term"
+      },
+      {
+        "id": "check",
+        "label": "Value of (x + 5)² at either root"
+      }
+    ]
+  },
+  "1.5-3 independent": {
+    "fields": [
+      {
+        "id": "normalized",
+        "label": "Equation with leading coefficient 1"
+      },
+      {
+        "id": "square-form",
+        "label": "Perfect-square form"
+      },
+      {
+        "id": "radical",
+        "label": "Equation after taking square roots"
+      },
+      {
+        "id": "root-positive",
+        "label": "Root with the plus imaginary term"
+      },
+      {
+        "id": "root-negative",
+        "label": "Root with the minus imaginary term"
+      },
+      {
+        "id": "check",
+        "label": "Value of (x − 6)² at either root"
+      }
+    ]
+  },
+  "1.6-1 guided": {
+    "prompt": "A ball's height is $h(t)=-16t^2+32t+48$ feet. Use the Quadratic Formula to find when it hits the ground. Write the equation, give the formula inputs and both candidate times, and use the time restriction to select the feasible time."
+  },
+  "1.6-1 independent": {
+    "prompt": "A ball's height is $h(t)=-16t^2+64t+16$ feet. Use the Quadratic Formula to find when the ball reaches a height of $64$ feet. Write the equation, give the formula inputs, and find both candidate times. Use the model's time restriction to decide how many times are possible."
+  },
+  "1.8-2 guided": {
+    "prompt": "Solve the system by elimination. Rearrange the equations so the $y$-terms have opposite coefficients. Add the equations, solve for $x$, find each matching $y$, and state both ordered-pair solutions.\n\n$$x^2=y+2$$\n$$-x+y=4$$"
+  },
+  "1.8-2 independent": {
+    "prompt": "Solve the system by elimination. Arrange the equations so the $y$-terms cancel when you add. Solve for both $x$-values, find both $y$-values, and state both ordered-pair solutions.\n\n$$x^2=y-1$$\n$$-x+y=3$$"
+  },
+  "1.8-6 guided": {
+    "fields": [
+      {
+        "id": "first-y",
+        "label": "Expression for y from the first equation",
+        "hint": "Move y to the right, then move the constant to the other side."
+      },
+      {
+        "id": "equated",
+        "label": "Equation after setting the expressions equal"
+      },
+      {
+        "id": "zero-form",
+        "label": "Equation in zero form"
+      },
+      {
+        "id": "x-squared",
+        "label": "Value of x squared"
+      },
+      {
+        "id": "positive-x",
+        "label": "Positive x-value"
+      },
+      {
+        "id": "negative-x",
+        "label": "Negative x-value"
+      },
+      {
+        "id": "y-value",
+        "label": "Matching y-value for both solutions"
+      }
+    ]
+  },
+  "1.8-6 independent": {
+    "fields": [
+      {
+        "id": "first-y",
+        "label": "Expression for y from the first equation"
+      },
+      {
+        "id": "equated",
+        "label": "Equation after setting the expressions equal"
+      },
+      {
+        "id": "zero-form",
+        "label": "Equation in zero form"
+      },
+      {
+        "id": "x-squared",
+        "label": "Value of x squared"
+      },
+      {
+        "id": "positive-x",
+        "label": "Positive x-value"
+      },
+      {
+        "id": "negative-x",
+        "label": "Negative x-value"
+      },
+      {
+        "id": "y-value",
+        "label": "Matching y-value for both solutions"
+      }
+    ]
+  },
+  "2.1-3 guided": {
+    "prompt": "For each expression, state its degree and leading coefficient if it is a polynomial in one variable. If it is not, name the reason.\n\nA. $-3x^5+2x^2-1$\n\nB. $(3x+2)(x^2-4)$\n\nC. $5m^2-2mn+7n^2$\n\nD. $4t^3-t+9$",
+    "fields": [
+      {
+        "id": "a-degree",
+        "label": "A. Degree",
+        "hint": "The degree is the greatest exponent after you identify the highest-power term."
+      },
+      {
+        "id": "a-leading-coefficient",
+        "label": "A. Leading coefficient",
+        "hint": "Use the coefficient of the highest-power term."
+      },
+      {
+        "id": "b-degree",
+        "label": "B. Degree",
+        "hint": "Multiply the leading terms to identify the highest degree."
+      },
+      {
+        "id": "b-leading-coefficient",
+        "label": "B. Leading coefficient"
+      },
+      {
+        "id": "c-classification",
+        "label": "C. Classification"
+      },
+      {
+        "id": "c-reason",
+        "label": "C. Reason"
+      },
+      {
+        "id": "d-degree",
+        "label": "D. Degree"
+      },
+      {
+        "id": "d-leading-coefficient",
+        "label": "D. Leading coefficient"
+      }
+    ]
+  },
+  "2.1-3 independent": {
+    "prompt": "For each expression, state its degree and leading coefficient if it is a polynomial in one variable. If it is not, name the reason.\n\nA. $6r^4-r^2+5$\n\nB. $(5x-1)(x^2+2)$\n\nC. $p^2+3pq-q^2$\n\nD. $-7z^6+z^3-1$",
+    "fields": [
+      {
+        "id": "a-degree",
+        "label": "A. Degree"
+      },
+      {
+        "id": "a-leading-coefficient",
+        "label": "A. Leading coefficient"
+      },
+      {
+        "id": "b-degree",
+        "label": "B. Degree"
+      },
+      {
+        "id": "b-leading-coefficient",
+        "label": "B. Leading coefficient"
+      },
+      {
+        "id": "c-classification",
+        "label": "C. Classification"
+      },
+      {
+        "id": "c-reason",
+        "label": "C. Reason"
+      },
+      {
+        "id": "d-degree",
+        "label": "D. Degree"
+      },
+      {
+        "id": "d-leading-coefficient",
+        "label": "D. Leading coefficient"
+      }
+    ]
+  },
+  "2.2-1 guided": {
+    "prompt": "Use a table to locate the real zeros of $f(x)=4x^4-12x^3+9x^2-12x+5$ between consecutive integers. Complete the table and plot each point to sketch the quartic. State each sign-change interval."
+  },
+  "2.2-1 independent": {
+    "prompt": "Use a table to locate the real zeros of $g(x)=4x^4-5x^2-9$ between consecutive integers. Complete the table and plot all five points to sketch the quartic. State each sign-change interval."
+  },
+  "2.2-2 guided": {
+    "prompt": "Use a table to graph $f(x)=x^3-3x^2-9x+4$. Plot every table point and connect them with a smooth cubic curve. Estimate the $x$-coordinates of the relative maximum and minimum."
+  },
+  "2.2-2 independent": {
+    "prompt": "Use a table to graph $f(x)=2x^3-3x^2-12x$. Plot every table point and connect them with a smooth cubic curve. Estimate the $x$-coordinates of the relative maximum and minimum."
+  },
+  "2.2-3 guided": {
+    "prompt": "A town models its population $P(t)$ in thousands by $P(t)=0.001t^4-0.012t^3+0.022t^2+0.084t+2$, where $t$ is years after 2020. Use the table to graph the model. Then state the formal domain, contextual domain and range, relative maximum and minimum, intercepts, end behavior, symmetry, and whether the trend is reasonable indefinitely. Give times in years after 2020 and population in thousands.",
+    "fields": [
+      {
+        "id": "P-at-0",
+        "label": "P(0)"
+      },
+      {
+        "id": "P-at-1",
+        "label": "P(1)"
+      },
+      {
+        "id": "P-at-2",
+        "label": "P(2)"
+      },
+      {
+        "id": "P-at-3",
+        "label": "P(3)"
+      },
+      {
+        "id": "P-at-4",
+        "label": "P(4)"
+      },
+      {
+        "id": "P-at-5",
+        "label": "P(5)"
+      },
+      {
+        "id": "P-at-6",
+        "label": "P(6)"
+      },
+      {
+        "id": "P-at-7",
+        "label": "P(7)"
+      },
+      {
+        "id": "P-at-8",
+        "label": "P(8)"
+      },
+      {
+        "id": "P-at-9",
+        "label": "P(9)"
+      },
+      {
+        "id": "P-at-10",
+        "label": "P(10)"
+      },
+      {
+        "id": "formal-domain",
+        "label": "Formal domain of the polynomial",
+        "hint": "A polynomial rule accepts every real input."
+      },
+      {
+        "id": "relevant-domain",
+        "label": "Relevant domain in context"
+      },
+      {
+        "id": "relevant-range",
+        "label": "Relevant range in context"
+      },
+      {
+        "id": "relative-maximum-time",
+        "label": "Time at the relative maximum"
+      },
+      {
+        "id": "relative-maximum-value",
+        "label": "Relative maximum value"
+      },
+      {
+        "id": "relative-minimum-time",
+        "label": "Time at the relative minimum"
+      },
+      {
+        "id": "relative-minimum-value",
+        "label": "Relative minimum value"
+      },
+      {
+        "id": "y-intercept",
+        "label": "Model output at time zero"
+      },
+      {
+        "id": "context-zero",
+        "label": "Does the model have a zero in its relevant domain?"
+      },
+      {
+        "id": "context-zero-reason",
+        "label": "Why is there no zero in the relevant domain?"
+      },
+      {
+        "id": "end-behavior",
+        "label": "Output as time increases without bound"
+      },
+      {
+        "id": "symmetry",
+        "label": "Does the graph have symmetry?"
+      },
+      {
+        "id": "trend-reasonable",
+        "label": "Is it reasonable to extend this trend indefinitely?"
+      }
+    ]
+  },
+  "2.2-3 independent": {
+    "prompt": "A district models enrollment $N(t)$ in thousands by $N(t)=0.00075t^4-0.011t^3+0.03t^2+0.096t+1.5$, where $t$ is years after 2025. Complete the table, plot each point, and connect them with a smooth curve. Describe the formal domain, contextual domain and range, relative maximum and minimum, intercepts, end behavior, symmetry, and whether the trend is reasonable indefinitely. Give times in years after 2025 and enrollment in thousands.",
+    "fields": [
+      {
+        "id": "N-at-0",
+        "label": "N(0)"
+      },
+      {
+        "id": "N-at-2",
+        "label": "N(2)"
+      },
+      {
+        "id": "N-at-4",
+        "label": "N(4)"
+      },
+      {
+        "id": "N-at-6",
+        "label": "N(6)"
+      },
+      {
+        "id": "N-at-8",
+        "label": "N(8)"
+      },
+      {
+        "id": "N-at-10",
+        "label": "N(10)"
+      },
+      {
+        "id": "formal-domain",
+        "label": "Formal domain of the polynomial",
+        "hint": "A polynomial rule accepts every real input."
+      },
+      {
+        "id": "relevant-domain",
+        "label": "Relevant domain in context"
+      },
+      {
+        "id": "relevant-range",
+        "label": "Relevant range in context"
+      },
+      {
+        "id": "relative-maximum-time",
+        "label": "Time at the relative maximum"
+      },
+      {
+        "id": "relative-maximum-value",
+        "label": "Relative maximum value"
+      },
+      {
+        "id": "relative-minimum-time",
+        "label": "Time at the relative minimum"
+      },
+      {
+        "id": "relative-minimum-value",
+        "label": "Relative minimum value"
+      },
+      {
+        "id": "y-intercept",
+        "label": "Model output at time zero"
+      },
+      {
+        "id": "context-zero",
+        "label": "Does the model have a zero in its relevant domain?"
+      },
+      {
+        "id": "context-zero-reason",
+        "label": "Why is there no zero in the relevant domain?"
+      },
+      {
+        "id": "end-behavior",
+        "label": "Output as time increases without bound"
+      },
+      {
+        "id": "symmetry",
+        "label": "Does the graph have symmetry?"
+      },
+      {
+        "id": "trend-reasonable",
+        "label": "Is it reasonable to extend this trend indefinitely?"
+      }
+    ]
+  },
+  "2.4-4 guided": {
+    "prompt": "Divide using synthetic division.\n\n$$(3v^2-7v-10)\\div(v-4)$$\n\nEnter the synthetic value, coefficient row, products, and bottom row. If the divisor is nonmonic, make it monic and record both remainders. Give the expanded quotient, the original remainder, and the excluded value. Check your result by multiplying the quotient by the original divisor and adding the original remainder."
+  },
+  "2.4-4 independent": {
+    "prompt": "Divide using synthetic division.\n\n$$(y^3+6)\\div(y+2)$$\n\nEnter the synthetic value, coefficient row, products, and bottom row. If the divisor is nonmonic, make it monic and record both remainders. Give the expanded quotient, the original remainder, and the excluded value. Check your result by multiplying the quotient by the original divisor and adding the original remainder."
+  },
+  "2.4-5 guided": {
+    "prompt": "Divide using synthetic division.\n\n$$(2x^3-x^2-18x+32)\\div(2x-6)$$\n\nEnter the synthetic value, coefficient row, products, and bottom row. If the divisor is nonmonic, make it monic and record both remainders. Give the expanded quotient, the original remainder, and the excluded value. Check your result by multiplying the quotient by the original divisor and adding the original remainder.",
+    "fields": [
+      {
+        "id": "normalization",
+        "label": "Number used to make the divisor monic"
+      },
+      {
+        "id": "root",
+        "label": "Synthetic value a",
+        "hint": "Divide both polynomials by the leading coefficient of the divisor. Use the same factor to recover the original remainder."
+      },
+      {
+        "id": "coefficient-0",
+        "label": "Dividend coefficient c0"
+      },
+      {
+        "id": "coefficient-1",
+        "label": "Dividend coefficient c1"
+      },
+      {
+        "id": "coefficient-2",
+        "label": "Dividend coefficient c2"
+      },
+      {
+        "id": "coefficient-3",
+        "label": "Dividend coefficient c3"
+      },
+      {
+        "id": "product-0",
+        "label": "Product 1: synthetic value times the previous bottom entry"
+      },
+      {
+        "id": "product-1",
+        "label": "Product 2: synthetic value times the previous bottom entry"
+      },
+      {
+        "id": "product-2",
+        "label": "Product 3: synthetic value times the previous bottom entry"
+      },
+      {
+        "id": "bottom-0",
+        "label": "First bottom entry: brought-down coefficient"
+      },
+      {
+        "id": "bottom-1",
+        "label": "Bottom entry 2: coefficient plus product"
+      },
+      {
+        "id": "bottom-2",
+        "label": "Bottom entry 3: coefficient plus product"
+      },
+      {
+        "id": "bottom-3",
+        "label": "Bottom entry 4: coefficient plus product"
+      },
+      {
+        "id": "quotient",
+        "label": "Expanded quotient"
+      },
+      {
+        "id": "normalized-remainder",
+        "label": "Remainder from the normalized synthetic division"
+      },
+      {
+        "id": "remainder",
+        "label": "Remainder for the original divisor"
+      },
+      {
+        "id": "excluded",
+        "label": "Value excluded by the original divisor"
+      },
+      {
+        "id": "product-constant",
+        "label": "Constant term of the quotient times the original divisor"
+      },
+      {
+        "id": "verification",
+        "label": "Quotient times the original divisor, plus the remainder"
+      }
+    ]
+  },
+  "2.4-5 independent": {
+    "prompt": "Divide using synthetic division.\n\n$$(4p^3-p^2+2p)\\div(3p-1)$$\n\nEnter the synthetic value, coefficient row, products, and bottom row. If the divisor is nonmonic, make it monic and record both remainders. Give the expanded quotient, the original remainder, and the excluded value. Check your result by multiplying the quotient by the original divisor and adding the original remainder.",
+    "fields": [
+      {
+        "id": "normalization",
+        "label": "Number used to make the divisor monic"
+      },
+      {
+        "id": "root",
+        "label": "Synthetic value a"
+      },
+      {
+        "id": "coefficient-0",
+        "label": "Dividend coefficient c0"
+      },
+      {
+        "id": "coefficient-1",
+        "label": "Dividend coefficient c1"
+      },
+      {
+        "id": "coefficient-2",
+        "label": "Dividend coefficient c2"
+      },
+      {
+        "id": "coefficient-3",
+        "label": "Dividend coefficient c3"
+      },
+      {
+        "id": "product-0",
+        "label": "Product 1: synthetic value times the previous bottom entry"
+      },
+      {
+        "id": "product-1",
+        "label": "Product 2: synthetic value times the previous bottom entry"
+      },
+      {
+        "id": "product-2",
+        "label": "Product 3: synthetic value times the previous bottom entry"
+      },
+      {
+        "id": "bottom-0",
+        "label": "First bottom entry: brought-down coefficient"
+      },
+      {
+        "id": "bottom-1",
+        "label": "Bottom entry 2: coefficient plus product"
+      },
+      {
+        "id": "bottom-2",
+        "label": "Bottom entry 3: coefficient plus product"
+      },
+      {
+        "id": "bottom-3",
+        "label": "Bottom entry 4: coefficient plus product"
+      },
+      {
+        "id": "quotient",
+        "label": "Expanded quotient"
+      },
+      {
+        "id": "normalized-remainder",
+        "label": "Remainder from the normalized synthetic division"
+      },
+      {
+        "id": "remainder",
+        "label": "Remainder for the original divisor"
+      },
+      {
+        "id": "excluded",
+        "label": "Value excluded by the original divisor"
+      },
+      {
+        "id": "product-constant",
+        "label": "Constant term of the quotient times the original divisor"
+      },
+      {
+        "id": "verification",
+        "label": "Quotient times the original divisor, plus the remainder"
+      }
+    ]
+  },
+  "3.2-5 guided": {
+    "fields": [
+      {
+        "id": "notch-side-expression",
+        "label": "Notch side as a polynomial in s"
+      },
+      {
+        "id": "one-leg-volume",
+        "label": "Volume expression for one leg",
+        "hint": "Subtract the cube of the notch side from the cube of the outer side."
+      },
+      {
+        "id": "four-leg-volume",
+        "label": "Volume expression for all four legs"
+      },
+      {
+        "id": "volume-equation",
+        "label": "Equation with the expanded volume on the left"
+      },
+      {
+        "id": "cube-value",
+        "label": "Value of s cubed"
+      },
+      {
+        "id": "quadratic-factor",
+        "label": "Quadratic factor in the difference of cubes"
+      },
+      {
+        "id": "nonreal-real",
+        "label": "Value of a in the nonreal pair"
+      },
+      {
+        "id": "nonreal-imaginary",
+        "label": "Value of b in the nonreal pair"
+      },
+      {
+        "id": "leg-side",
+        "label": "Positive side length of one leg in inches"
+      },
+      {
+        "id": "notch-side",
+        "label": "Side length of the notch in inches"
+      }
+    ]
+  },
+  "3.2-5 independent": {
+    "fields": [
+      {
+        "id": "small-side-expression",
+        "label": "Small box side length in terms of L"
+      },
+      {
+        "id": "volume-difference",
+        "label": "Volume difference before setting it equal to 7,784"
+      },
+      {
+        "id": "volume-equation",
+        "label": "Equation with the expanded volume difference on the left"
+      },
+      {
+        "id": "cube-value",
+        "label": "Value of L cubed"
+      },
+      {
+        "id": "quadratic-factor",
+        "label": "Quadratic factor in the difference of cubes"
+      },
+      {
+        "id": "nonreal-real",
+        "label": "Value of a in the nonreal pair"
+      },
+      {
+        "id": "nonreal-imaginary",
+        "label": "Value of b in the nonreal pair"
+      },
+      {
+        "id": "large-side",
+        "label": "Large box side length in inches"
+      },
+      {
+        "id": "small-side",
+        "label": "Small box side length in inches"
+      }
+    ]
+  },
+  "3.4-3 independent": {
+    "prompt": "Use synthetic division to test whether $x-1$ is a factor of $2x^3+17x^2+23x-42$. Enter the quotient and remainder. State if the divisor is a factor. If it is, factor the quotient into two linear factors with positive leading coefficients."
+  },
+  "3.5-2 guided": {
+    "prompt": "Use Descartes’ Rule of Signs for $f(x)=3x^6-x^5+2x^4+x^3-3x^2+13x+1$. Enter the signs and the sign-change counts for $f(x)$ and $f(-x)$. List possible counts of positive or negative roots from largest to smallest, with commas between numbers. Fill the table with all combinations. Order its rows by positive roots, then by negative roots, from smallest to largest."
+  },
+  "3.5-2 independent": {
+    "prompt": "Use Descartes’ Rule of Signs for $f(x)=x^4-x^3-5x^2+6x+1$. Enter the signs and the sign-change counts for $f(x)$ and $f(-x)$. List possible counts of positive or negative roots from largest to smallest, with commas between numbers. Fill the table with all combinations. Order its rows by positive roots, then by negative roots, from smallest to largest."
+  },
+  "4.1-3 independent": {
+    "fields": [
+      {
+        "id": "independent-combined-function",
+        "label": "Combined enrollment function E(x), in thousands"
+      },
+      {
+        "id": "independent-point-1-x",
+        "label": "First point: x-coordinate"
+      },
+      {
+        "id": "independent-point-1-y",
+        "label": "First point: enrollment in thousands"
+      },
+      {
+        "id": "independent-point-2-x",
+        "label": "Second point: x-coordinate"
+      },
+      {
+        "id": "independent-point-2-y",
+        "label": "Second point: enrollment in thousands"
+      },
+      {
+        "id": "independent-meaning",
+        "label": "Meaning of the combined function"
+      }
+    ]
+  },
+  "4.2-4 guided": {
+    "fields": [
+      {
+        "id": "swapped-equation",
+        "label": "Equation after exchanging x and y",
+        "hint": "In the inverse, the units of the input and output switch."
+      },
+      {
+        "id": "original-function",
+        "label": "Pounds-to-stones function in expanded form"
+      },
+      {
+        "id": "inverse-function",
+        "label": "Stones-to-pounds inverse function"
+      },
+      {
+        "id": "inverse-meaning",
+        "label": "Meaning of the inverse"
+      },
+      {
+        "id": "dog-pounds",
+        "label": "Dog's weight in pounds"
+      }
+    ]
+  },
+  "4.2-4 independent": {
+    "fields": [
+      {
+        "id": "swapped-equation",
+        "label": "Equation after exchanging x and y"
+      },
+      {
+        "id": "inverse-function",
+        "label": "Inverse function in expanded form"
+      },
+      {
+        "id": "decode-15",
+        "label": "Letter number for code 15"
+      },
+      {
+        "id": "decode-75",
+        "label": "Letter number for code 75"
+      },
+      {
+        "id": "decode-47",
+        "label": "Letter number for code 47"
+      },
+      {
+        "id": "decode-3",
+        "label": "Letter number for code 3"
+      },
+      {
+        "id": "decode-71",
+        "label": "Letter number for code 71"
+      },
+      {
+        "id": "decode-27",
+        "label": "Letter number for code 27"
+      },
+      {
+        "id": "decode-51",
+        "label": "Letter number for code 51"
+      },
+      {
+        "id": "decode-47-second",
+        "label": "Letter number for the second code 47"
+      },
+      {
+        "id": "decode-67",
+        "label": "Letter number for code 67"
+      },
+      {
+        "id": "encode-6",
+        "label": "Re-encoded value in position 1"
+      },
+      {
+        "id": "encode-21",
+        "label": "Re-encoded value in position 2"
+      },
+      {
+        "id": "encode-14",
+        "label": "Re-encoded value in position 3"
+      },
+      {
+        "id": "encode-3",
+        "label": "Re-encoded value in position 4"
+      },
+      {
+        "id": "encode-20",
+        "label": "Re-encoded value in position 5"
+      },
+      {
+        "id": "encode-9",
+        "label": "Re-encoded value in position 6"
+      },
+      {
+        "id": "encode-15",
+        "label": "Re-encoded value in position 7"
+      },
+      {
+        "id": "encode-14-second",
+        "label": "Re-encoded value in position 8"
+      },
+      {
+        "id": "encode-19",
+        "label": "Re-encoded value in position 9"
+      },
+      {
+        "id": "message",
+        "label": "Decoded message"
+      },
+      {
+        "id": "inverse-meaning",
+        "label": "Meaning of the inverse"
+      }
+    ]
+  },
+  "4.3-3 independent": {
+    "prompt": "Write each expression in the requested form. Type root(index,radicand) for an indexed radical and ^ for a power. Use parentheses around a base or exponent that has several parts.\n\n$$\\text{a. }4^{2/7}\\qquad\\text{b. }\\sqrt[3]{5xy^2}$$"
+  },
+  "4.4-6 guided": {
+    "fields": [
+      {
+        "id": "curve",
+        "label": "Rule for p(x)",
+        "hint": "Use the cube root parent rule and adjust the output."
+      },
+      {
+        "id": "p-at-minus-8",
+        "label": "p(−8)"
+      },
+      {
+        "id": "p-at-minus-1",
+        "label": "p(−1)"
+      },
+      {
+        "id": "p-at-0",
+        "label": "p(0)"
+      },
+      {
+        "id": "p-at-1",
+        "label": "p(1)"
+      },
+      {
+        "id": "p-at-8",
+        "label": "p(8)"
+      },
+      {
+        "id": "p-domain",
+        "label": "Domain of p"
+      },
+      {
+        "id": "p-range",
+        "label": "Range of p"
+      },
+      {
+        "id": "q-domain",
+        "label": "Domain of q"
+      },
+      {
+        "id": "q-range",
+        "label": "Range of q"
+      },
+      {
+        "id": "p-x",
+        "label": "x-intercept of p"
+      },
+      {
+        "id": "p-y",
+        "label": "y-intercept of p"
+      },
+      {
+        "id": "q-x",
+        "label": "x-intercept of q"
+      },
+      {
+        "id": "q-y",
+        "label": "y-intercept of q"
+      },
+      {
+        "id": "p-order",
+        "label": "Increase or decrease for p"
+      },
+      {
+        "id": "q-order",
+        "label": "Increase or decrease for q"
+      },
+      {
+        "id": "p-positive",
+        "label": "Inputs where p is positive"
+      },
+      {
+        "id": "p-negative",
+        "label": "Inputs where p is negative"
+      },
+      {
+        "id": "q-positive",
+        "label": "Inputs where q is positive"
+      },
+      {
+        "id": "q-negative",
+        "label": "Inputs where q is negative"
+      },
+      {
+        "id": "p-left",
+        "label": "Limit of p as x goes to negative infinity"
+      },
+      {
+        "id": "p-right",
+        "label": "Limit of p as x goes to infinity"
+      },
+      {
+        "id": "q-right",
+        "label": "Limit of q as x goes to infinity"
+      },
+      {
+        "id": "p-parity",
+        "label": "Root index parity of p"
+      },
+      {
+        "id": "q-parity",
+        "label": "Root index parity of q"
+      },
+      {
+        "id": "p-evidence",
+        "label": "Domain feature that supports p’s index parity"
+      },
+      {
+        "id": "q-evidence",
+        "label": "Domain feature that supports q’s index parity"
+      }
+    ]
+  },
+  "4.4-6 independent": {
+    "fields": [
+      {
+        "id": "curve",
+        "label": "Rule for p(x)"
+      },
+      {
+        "id": "p-at-2",
+        "label": "p(2)"
+      },
+      {
+        "id": "p-at-3",
+        "label": "p(3)"
+      },
+      {
+        "id": "p-at-6",
+        "label": "p(6)"
+      },
+      {
+        "id": "p-domain",
+        "label": "Domain of p"
+      },
+      {
+        "id": "p-range",
+        "label": "Range of p"
+      },
+      {
+        "id": "q-domain",
+        "label": "Domain of q"
+      },
+      {
+        "id": "q-range",
+        "label": "Range of q"
+      },
+      {
+        "id": "p-x",
+        "label": "x-intercept of p"
+      },
+      {
+        "id": "p-y",
+        "label": "y-intercept of p"
+      },
+      {
+        "id": "q-x",
+        "label": "x-intercept of q"
+      },
+      {
+        "id": "q-y",
+        "label": "y-intercept of q, to the nearest tenth"
+      },
+      {
+        "id": "p-order",
+        "label": "Increase or decrease for p"
+      },
+      {
+        "id": "q-order",
+        "label": "Increase or decrease for q"
+      },
+      {
+        "id": "p-positive",
+        "label": "Inputs where p is positive"
+      },
+      {
+        "id": "p-negative",
+        "label": "Inputs where p is negative"
+      },
+      {
+        "id": "q-positive",
+        "label": "Inputs where q is positive"
+      },
+      {
+        "id": "q-negative",
+        "label": "Inputs where q is negative"
+      },
+      {
+        "id": "p-right",
+        "label": "Limit of p as x goes to infinity"
+      },
+      {
+        "id": "q-left",
+        "label": "Limit of q as x goes to negative infinity"
+      },
+      {
+        "id": "p-parity",
+        "label": "Root index parity of p"
+      },
+      {
+        "id": "q-parity",
+        "label": "Root index parity of q"
+      },
+      {
+        "id": "p-evidence",
+        "label": "Domain feature that supports p’s index parity"
+      },
+      {
+        "id": "q-evidence",
+        "label": "Domain feature that supports q’s index parity"
+      }
+    ]
+  },
+  "4.4-7 guided": {
+    "fields": [
+      {
+        "id": "root-index",
+        "label": "Index of the root model"
+      },
+      {
+        "id": "index-evidence",
+        "label": "Domain feature that supports the index"
+      },
+      {
+        "id": "center-x",
+        "label": "Center x-coordinate h",
+        "hint": "Find the point where the curve changes from bending up to bending down."
+      },
+      {
+        "id": "center-y",
+        "label": "Center y-coordinate k"
+      },
+      {
+        "id": "point-y",
+        "label": "Output at x=1"
+      },
+      {
+        "id": "scale",
+        "label": "Scale factor a"
+      },
+      {
+        "id": "formula",
+        "label": "Function g(x)"
+      }
+    ]
+  },
+  "4.4-7 independent": {
+    "fields": [
+      {
+        "id": "root-index",
+        "label": "Index of the root model"
+      },
+      {
+        "id": "index-evidence",
+        "label": "Domain feature that supports the index"
+      },
+      {
+        "id": "center-x",
+        "label": "Center x-coordinate h"
+      },
+      {
+        "id": "center-y",
+        "label": "Center y-coordinate k"
+      },
+      {
+        "id": "point-y",
+        "label": "Output at x=1"
+      },
+      {
+        "id": "scale",
+        "label": "Scale factor a"
+      },
+      {
+        "id": "formula",
+        "label": "Function g(x)"
+      }
+    ]
+  },
+  "4.6-7 independent": {
+    "fields": [
+      {
+        "id": "radius-cube",
+        "label": "Normalized curve rule in r"
+      },
+      {
+        "id": "normalized-equation",
+        "label": "Equation after dividing by 4π/3"
+      },
+      {
+        "id": "normalized-explanation",
+        "label": "Why does the normalized system keep the same radius?"
+      },
+      {
+        "id": "radius-exact",
+        "label": "Exact radius"
+      },
+      {
+        "id": "normalized-level",
+        "label": "Horizontal graph level to the nearest hundredth"
+      },
+      {
+        "id": "radius-rounded",
+        "label": "Radius to the nearest tenth (ft)"
+      }
+    ]
+  },
+  "5.1-8 guided": {
+    "fields": [
+      {
+        "id": "exp-rule",
+        "label": "Exponential branch rule"
+      },
+      {
+        "id": "line-rule",
+        "label": "Linear branch rule"
+      },
+      {
+        "id": "exp-domain",
+        "label": "Exponential branch domain",
+        "hint": "Use a strict inequality for an endpoint that does not belong to the branch."
+      },
+      {
+        "id": "line-domain",
+        "label": "Linear branch domain"
+      },
+      {
+        "id": "e-3",
+        "label": "Exponential branch at x=−3"
+      },
+      {
+        "id": "e-2",
+        "label": "Exponential branch at x=−2"
+      },
+      {
+        "id": "e-1",
+        "label": "Exponential branch at x=−1"
+      },
+      {
+        "id": "l0",
+        "label": "Linear branch at x=0"
+      },
+      {
+        "id": "l1",
+        "label": "Linear branch at x=1"
+      },
+      {
+        "id": "l2",
+        "label": "Linear branch at x=2"
+      },
+      {
+        "id": "endpoint",
+        "label": "Included point at x=0"
+      },
+      {
+        "id": "domain",
+        "label": "Domain of f"
+      },
+      {
+        "id": "range",
+        "label": "Range of f"
+      },
+      {
+        "id": "intercepts",
+        "label": "Intercepts of f"
+      },
+      {
+        "id": "variation",
+        "label": "Increasing or decreasing"
+      },
+      {
+        "id": "sign",
+        "label": "Where f is positive or negative"
+      },
+      {
+        "id": "extrema",
+        "label": "Relative minimum and maximum"
+      },
+      {
+        "id": "symmetry",
+        "label": "Symmetry"
+      },
+      {
+        "id": "left-end",
+        "label": "Left end behavior of f"
+      },
+      {
+        "id": "right-end",
+        "label": "Right end behavior of f"
+      },
+      {
+        "id": "g-intercept",
+        "label": "Point where supplied g crosses both axes"
+      },
+      {
+        "id": "g-domain",
+        "label": "Visible domain of supplied g"
+      },
+      {
+        "id": "g-range",
+        "label": "Visible range of supplied g"
+      },
+      {
+        "id": "g-variation",
+        "label": "Visible variation of supplied g"
+      },
+      {
+        "id": "g-sign",
+        "label": "Visible positive and negative values of supplied g"
+      },
+      {
+        "id": "g-extrema",
+        "label": "Visible extrema of supplied g"
+      },
+      {
+        "id": "g-ends",
+        "label": "Visible end behavior of supplied g"
+      },
+      {
+        "id": "g-symmetry",
+        "label": "Visible symmetry of supplied g"
+      }
+    ]
+  },
+  "5.1-8 independent": {
+    "fields": [
+      {
+        "id": "exp-rule",
+        "label": "Exponential branch rule"
+      },
+      {
+        "id": "line-rule",
+        "label": "Linear branch rule"
+      },
+      {
+        "id": "exp-domain",
+        "label": "Exponential branch domain"
+      },
+      {
+        "id": "line-domain",
+        "label": "Linear branch domain"
+      },
+      {
+        "id": "e-3",
+        "label": "Exponential branch at x=−3"
+      },
+      {
+        "id": "e-2",
+        "label": "Exponential branch at x=−2"
+      },
+      {
+        "id": "limit",
+        "label": "Open branch value as x approaches −1"
+      },
+      {
+        "id": "l-1",
+        "label": "Closed branch value at x=−1"
+      },
+      {
+        "id": "l0",
+        "label": "Linear branch at x=0"
+      },
+      {
+        "id": "l1",
+        "label": "Linear branch at x=1"
+      },
+      {
+        "id": "endpoint",
+        "label": "Included point at x=−1"
+      },
+      {
+        "id": "domain",
+        "label": "Domain of f"
+      },
+      {
+        "id": "range",
+        "label": "Range of f"
+      },
+      {
+        "id": "intercepts",
+        "label": "Y-intercept of f"
+      },
+      {
+        "id": "zero-left",
+        "label": "Left x-intercept of f"
+      },
+      {
+        "id": "zero-right",
+        "label": "Right x-intercept of f"
+      },
+      {
+        "id": "variation",
+        "label": "Increasing or decreasing"
+      },
+      {
+        "id": "sign",
+        "label": "Where f is positive or negative"
+      },
+      {
+        "id": "extrema",
+        "label": "Relative minimum and maximum"
+      },
+      {
+        "id": "symmetry",
+        "label": "Symmetry"
+      },
+      {
+        "id": "left-end",
+        "label": "Left end behavior of f"
+      },
+      {
+        "id": "right-end",
+        "label": "Right end behavior of f"
+      },
+      {
+        "id": "g-intercept",
+        "label": "Point where supplied g crosses both axes"
+      },
+      {
+        "id": "g-domain",
+        "label": "Visible domain of supplied g"
+      },
+      {
+        "id": "g-range",
+        "label": "Visible range of supplied g"
+      },
+      {
+        "id": "g-variation",
+        "label": "Visible variation of supplied g"
+      },
+      {
+        "id": "g-sign",
+        "label": "Visible positive and negative values of supplied g"
+      },
+      {
+        "id": "g-extrema",
+        "label": "Visible extrema of supplied g"
+      },
+      {
+        "id": "g-ends",
+        "label": "Visible end behavior of supplied g"
+      },
+      {
+        "id": "g-symmetry",
+        "label": "Visible symmetry of supplied g"
+      }
+    ]
+  },
+  "5.2-1 independent": {
+    "fields": [
+      {
+        "id": "independent-5-rewrite",
+        "label": "#5 equation rewritten with base 3"
+      },
+      {
+        "id": "independent-5-exponents",
+        "label": "#5 equation after equating exponents"
+      },
+      {
+        "id": "independent-5-solution",
+        "label": "#5 solution"
+      },
+      {
+        "id": "independent-5-check",
+        "label": "#5 check using the original equation"
+      },
+      {
+        "id": "independent-28-rewrite",
+        "label": "#28 equation rewritten with base 5"
+      },
+      {
+        "id": "independent-28-exponents",
+        "label": "#28 equation after equating exponents"
+      },
+      {
+        "id": "independent-28-solution",
+        "label": "#28 solution"
+      },
+      {
+        "id": "independent-28-check",
+        "label": "#28 check using the original equation"
+      }
+    ]
+  },
+  "5.2-3 guided": {
+    "fields": [
+      {
+        "id": "guided-P",
+        "label": "Principal P, in dollars"
+      },
+      {
+        "id": "guided-r",
+        "label": "Annual rate r as a decimal"
+      },
+      {
+        "id": "guided-n",
+        "label": "Compounding periods each year n",
+        "hint": "For monthly compounding, count the months in one year."
+      },
+      {
+        "id": "guided-t",
+        "label": "Time t, in years"
+      },
+      {
+        "id": "guided-periodic-rate",
+        "label": "Periodic rate r/n"
+      },
+      {
+        "id": "guided-total-periods",
+        "label": "Total periods nt"
+      },
+      {
+        "id": "guided-substitution",
+        "label": "Substitute P, r, n, and t"
+      },
+      {
+        "id": "guided-balance",
+        "label": "Balance after 4 years, to the nearest cent"
+      }
+    ]
+  },
+  "5.2-3 independent": {
+    "fields": [
+      {
+        "id": "independent-P",
+        "label": "Principal P, in dollars"
+      },
+      {
+        "id": "independent-r",
+        "label": "Annual rate r as a decimal"
+      },
+      {
+        "id": "independent-n",
+        "label": "Compounding periods each year n"
+      },
+      {
+        "id": "independent-t",
+        "label": "Time t, in years"
+      },
+      {
+        "id": "independent-periodic-rate",
+        "label": "Periodic rate r/n"
+      },
+      {
+        "id": "independent-total-periods",
+        "label": "Total periods nt"
+      },
+      {
+        "id": "independent-substitution",
+        "label": "Substitute P, r, n, and t"
+      },
+      {
+        "id": "independent-balance",
+        "label": "Balance after 10 years, to the nearest cent"
+      }
+    ]
+  },
+  "5.3-2 guided": {
+    "fields": [
+      {
+        "id": "guided-rule",
+        "label": "Function rule",
+        "hint": "Compare the multiplier, exponent, and outside constant with the parent function e^x."
+      },
+      {
+        "id": "guided-y-neg5",
+        "label": "f(−5)"
+      },
+      {
+        "id": "guided-y-neg2",
+        "label": "f(−2)"
+      },
+      {
+        "id": "guided-y-neg1",
+        "label": "f(−1)"
+      },
+      {
+        "id": "guided-y0",
+        "label": "f(0)"
+      },
+      {
+        "id": "guided-reflection",
+        "label": "Reflection"
+      },
+      {
+        "id": "guided-scale",
+        "label": "Vertical scale factor"
+      },
+      {
+        "id": "guided-horizontal",
+        "label": "Horizontal shift"
+      },
+      {
+        "id": "guided-vertical",
+        "label": "Vertical shift"
+      },
+      {
+        "id": "guided-domain",
+        "label": "Domain"
+      },
+      {
+        "id": "guided-range",
+        "label": "Range"
+      },
+      {
+        "id": "guided-asymptote",
+        "label": "Horizontal asymptote"
+      },
+      {
+        "id": "guided-estimate",
+        "label": "Estimated average rate from the graph"
+      },
+      {
+        "id": "guided-secant-setup",
+        "label": "Average rate setup on [−5,−2]"
+      },
+      {
+        "id": "guided-secant",
+        "label": "Average rate of change, rounded to the nearest thousandth"
+      }
+    ]
+  },
+  "5.3-2 independent": {
+    "fields": [
+      {
+        "id": "independent-rule",
+        "label": "Function rule"
+      },
+      {
+        "id": "independent-y-neg7",
+        "label": "g(−7)"
+      },
+      {
+        "id": "independent-y-neg4",
+        "label": "g(−4)"
+      },
+      {
+        "id": "independent-y-neg3",
+        "label": "g(−3)"
+      },
+      {
+        "id": "independent-y-neg2",
+        "label": "g(−2)"
+      },
+      {
+        "id": "independent-reflection",
+        "label": "Reflection"
+      },
+      {
+        "id": "independent-scale",
+        "label": "Vertical scale factor"
+      },
+      {
+        "id": "independent-horizontal",
+        "label": "Horizontal shift"
+      },
+      {
+        "id": "independent-vertical",
+        "label": "Vertical shift"
+      },
+      {
+        "id": "independent-domain",
+        "label": "Domain"
+      },
+      {
+        "id": "independent-range",
+        "label": "Range"
+      },
+      {
+        "id": "independent-asymptote",
+        "label": "Horizontal asymptote"
+      },
+      {
+        "id": "independent-estimate",
+        "label": "Estimated average rate from the graph"
+      },
+      {
+        "id": "independent-secant-setup",
+        "label": "Average rate setup on [−7,−4]"
+      },
+      {
+        "id": "independent-secant",
+        "label": "Average rate of change, rounded to the nearest thousandth"
+      }
+    ]
+  },
+  "5.4-3 independent": {
+    "fields": [
+      {
+        "id": "independent-first",
+        "label": "Multiplier at period n=0"
+      },
+      {
+        "id": "independent-ratio",
+        "label": "Growth factor per 18-month period"
+      },
+      {
+        "id": "independent-model",
+        "label": "Model for the multiplier after n periods"
+      },
+      {
+        "id": "independent-periods",
+        "label": "Number of 18-month periods in 6 years"
+      },
+      {
+        "id": "independent-substitution",
+        "label": "Multiplier after 6 years"
+      },
+      {
+        "id": "independent-answer",
+        "label": "Times the current number of transistors"
+      },
+      {
+        "id": "independent-units",
+        "label": "Unit for the comparison"
+      }
+    ]
+  },
+  "5.4-6 guided": {
+    "prompt": "Find all real geometric means between 4 and 64. The sequence has three unknown means, so include both real common ratios. Give the three means in order for each ratio. Verify that each triple forms a geometric sequence with the two endpoints."
+  },
+  "5.4-6 independent": {
+    "prompt": "Find all real geometric means between 1 and 81. Give the three means in order for each real common ratio. Check each complete sequence, including its signs."
+  },
+  "5.4-7 independent": {
+    "prompt": "An athlete sets a weekly mileage target using $a_n=20(1.1)^{n-1}$, where $a_n$ is the target for week $n$. Explain what 20 and 1.1 mean. Then find the total target mileage over 10 weeks. Show the first term, common ratio, term count, sum formula, and substituted calculation. Report miles."
+  },
+  "5.4-8 guided": {
+    "prompt": "Find $a_1$ for a geometric series with $S_n=1295$, $r=6$, and $n=4$. Substitute all values in the finite-series formula. Show the factor multiplying $a_1$, then solve."
+  },
+  "5.4-8 independent": {
+    "prompt": "Find $a_1$ for a geometric series with $S_n=1640$, $r=3$, and $n=8$. Show the substituted sum formula and the factor multiplying $a_1$. Then solve for $a_1$."
+  },
+  "5.4-9 guided": {
+    "prompt": "Find $\\displaystyle\\sum_{k=1}^{7}4(-3)^{k-1}$. Identify $a_1$, $r$, and $n$. Then use the finite geometric-series formula. Also solve the labeled index-shift check $\\displaystyle\\sum_{k=3}^{6}2(3)^{k-1}$; find its first term from the lower index before you calculate its sum.",
+    "fields": [
+      {
+        "id": "a1-34",
+        "label": "First term at k=1"
+      },
+      {
+        "id": "r-34",
+        "label": "Common ratio"
+      },
+      {
+        "id": "n-34",
+        "label": "Number of terms"
+      },
+      {
+        "id": "substitution-34",
+        "label": "Substituted sum formula",
+        "hint": "Count the included indices. Use the first included term in the finite sum."
+      },
+      {
+        "id": "sum-34",
+        "label": "Sum"
+      },
+      {
+        "id": "first-shift",
+        "label": "Index-shift check: first term at k=3"
+      },
+      {
+        "id": "n-shift",
+        "label": "Index-shift check: number of terms"
+      },
+      {
+        "id": "sum-shift",
+        "label": "Index-shift check: sum"
+      },
+      {
+        "id": "shift-reason",
+        "label": "Why is the first term not the coefficient 2?"
+      }
+    ]
+  },
+  "5.4-9 independent": {
+    "prompt": "Find $\\displaystyle\\sum_{k=1}^{8}(-3)(-2)^{k-1}$. Identify the first term, common ratio, and number of terms. Then use the finite geometric-series formula. Also solve the labeled lower-index check $\\displaystyle\\sum_{k=2}^{5}5(2)^{k-1}$; calculate its first term from the index and then find its sum.",
+    "fields": [
+      {
+        "id": "a1-35",
+        "label": "First term at k=1"
+      },
+      {
+        "id": "r-35",
+        "label": "Common ratio"
+      },
+      {
+        "id": "n-35",
+        "label": "Number of terms"
+      },
+      {
+        "id": "substitution-35",
+        "label": "Substituted sum formula"
+      },
+      {
+        "id": "sum-35",
+        "label": "Sum"
+      },
+      {
+        "id": "first-shift",
+        "label": "Lower-index check: first term at k=2"
+      },
+      {
+        "id": "n-shift",
+        "label": "Lower-index check: number of terms"
+      },
+      {
+        "id": "sum-shift",
+        "label": "Lower-index check: sum"
+      },
+      {
+        "id": "shift-reason",
+        "label": "Why is the first term not the coefficient 5?"
+      }
+    ]
+  },
+  "5.5-2 guided": {
+    "fields": [
+      {
+        "id": "model-expression",
+        "label": "Selected model expression in x, without y="
+      },
+      {
+        "id": "r-squared",
+        "label": "Selected model R² on the original scale",
+        "hint": "Compare the original-scale R² values. Use the same units for every model."
+      },
+      {
+        "id": "forecast",
+        "label": "Predicted balance after 15 years, in dollars"
+      },
+      {
+        "id": "limit",
+        "label": "Prediction range"
+      }
+    ]
+  },
+  "5.5-2 independent": {
+    "fields": [
+      {
+        "id": "model-expression",
+        "label": "Selected model expression in x, without y="
+      },
+      {
+        "id": "linear-r2",
+        "label": "Linear R-squared on original scores"
+      },
+      {
+        "id": "exp-r2",
+        "label": "Exponential R-squared on original scores"
+      },
+      {
+        "id": "hours",
+        "label": "Study hours at a predicted score of 60%"
+      }
+    ]
+  },
+  "6.2-2 independent": {
+    "fields": [
+      {
+        "id": "independent-12-equal-arguments",
+        "label": "Equation after setting arguments equal"
+      },
+      {
+        "id": "independent-12-quadratic",
+        "label": "Quadratic equation with zero on one side"
+      },
+      {
+        "id": "independent-12-factor",
+        "label": "Factorization"
+      },
+      {
+        "id": "independent-12-candidates",
+        "label": "Candidate solutions",
+        "hint": "Enter both candidates. Order does not matter."
+      },
+      {
+        "id": "independent-12-left-small",
+        "label": "Left argument at the smaller candidate"
+      },
+      {
+        "id": "independent-12-right-small",
+        "label": "Right argument at the smaller candidate"
+      },
+      {
+        "id": "independent-12-left-large",
+        "label": "Left argument at the larger candidate"
+      },
+      {
+        "id": "independent-12-right-large",
+        "label": "Right argument at the larger candidate"
+      },
+      {
+        "id": "independent-12-valid",
+        "label": "Valid solution after checking the arguments"
+      }
+    ]
+  },
+  "6.3-6 guided": {
+    "fields": [
+      {
+        "id": "guided-27-target-units",
+        "label": "Revenue target in thousands of dollars",
+        "hint": "Divide the dollar amount by 1,000. Then subtract 180 and divide by 35."
+      },
+      {
+        "id": "guided-27-isolate",
+        "label": "Isolate the logarithm"
+      },
+      {
+        "id": "guided-27-common-logs",
+        "label": "Change of Base Formula"
+      },
+      {
+        "id": "guided-27-target-rule",
+        "label": "Horizontal target rule"
+      },
+      {
+        "id": "guided-27-log-rule",
+        "label": "Logarithmic rule"
+      },
+      {
+        "id": "guided-27-x-coordinate",
+        "label": "Intersection x-coordinate"
+      },
+      {
+        "id": "guided-27-y-coordinate",
+        "label": "Intersection y-coordinate"
+      },
+      {
+        "id": "guided-27-spending",
+        "label": "Advertising spending in dollars"
+      }
+    ]
+  },
+  "6.3-6 independent": {
+    "fields": [
+      {
+        "id": "independent-28-population-target",
+        "label": "Target population in hundreds"
+      },
+      {
+        "id": "independent-28-isolate",
+        "label": "Isolate the logarithm"
+      },
+      {
+        "id": "independent-28-common-logs",
+        "label": "Change of Base Formula"
+      },
+      {
+        "id": "independent-28-target-rule",
+        "label": "Horizontal target rule"
+      },
+      {
+        "id": "independent-28-log-rule",
+        "label": "Logarithmic rule"
+      },
+      {
+        "id": "independent-28-x-coordinate",
+        "label": "Intersection x-coordinate, nearest hundredth"
+      },
+      {
+        "id": "independent-28-y-coordinate",
+        "label": "Intersection y-coordinate"
+      },
+      {
+        "id": "independent-28-calendar-year",
+        "label": "Calendar year, nearest year"
+      }
+    ]
+  },
+  "6.4-5 independent": {
+    "fields": [
+      {
+        "id": "independent-37-combine",
+        "label": "Combine the logarithms"
+      },
+      {
+        "id": "independent-37-exponential",
+        "label": "Rewrite in exponential form"
+      },
+      {
+        "id": "independent-37-candidates",
+        "label": "Both algebraic candidates in exact form"
+      },
+      {
+        "id": "independent-37-negative-candidate",
+        "label": "First candidate, approximate value"
+      },
+      {
+        "id": "independent-37-positive-candidate",
+        "label": "Second candidate, approximate value"
+      },
+      {
+        "id": "independent-37-domain",
+        "label": "Domain restriction from the original equation"
+      },
+      {
+        "id": "small-left",
+        "label": "Sign of 3x at the smaller candidate"
+      },
+      {
+        "id": "small-right",
+        "label": "Sign of 2x at the smaller candidate"
+      },
+      {
+        "id": "large-left",
+        "label": "Sign of 3x at the larger candidate"
+      },
+      {
+        "id": "large-right",
+        "label": "Sign of 2x at the larger candidate"
+      },
+      {
+        "id": "independent-37-valid-solution",
+        "label": "Valid solution, to four decimal places"
+      }
+    ]
+  },
+  "6.5-2 guided": {
+    "prompt": "A radioactive substance has a half-life of 32 years. Find $k$ and the decay equation. Then find how much of a 5-gram sample remains after 100 years. Keep time in years and round the amount to four decimal places."
+  },
+  "6.5-2 independent": {
+    "prompt": "Rubidium-87 has a half-life of 48.8 billion years. Measure $t$ in billions of years. Find $k$ and the model for an initial 50-milligram sample. Then find the amount after 800 million years. Give the remaining amount to four decimal places."
+  },
+  "7.1-2 independent": {
+    "prompt": "Simplify $\\frac{(x-4)(x^2+2x-48)}{(36-x^2)(x^2+4x-32)}$. Factor every polynomial. Rewrite $36-x^2$ so its negative sign is visible. Give the reduced numerator, denominator, and every value excluded by the original denominator."
+  },
+  "7.5-5 independent": {
+    "fields": [
+      {
+        "id": "independent-69-model",
+        "label": "Combined variation model using c, P1, P2, and d"
+      },
+      {
+        "id": "independent-69-constant",
+        "label": "k, rounded to the nearest hundredth"
+      },
+      {
+        "id": "independent-69-birmingham",
+        "label": "Estimated calls per day: Tallahassee and Birmingham"
+      },
+      {
+        "id": "independent-69-indianapolis",
+        "label": "Estimated calls per day: Tallahassee and Indianapolis"
+      },
+      {
+        "id": "independent-69-san-francisco",
+        "label": "Estimated calls per day: Tallahassee and San Francisco"
+      },
+      {
+        "id": "independent-69-same-city-distance",
+        "label": "Distance d within one city, in miles"
+      },
+      {
+        "id": "independent-69-same-city",
+        "label": "What happens to the formula within one city?"
+      }
+    ]
+  },
+  "7.6-2 independent": {
+    "fields": [
+      {
+        "id": "independent-9-restrictions",
+        "label": "Excluded value from the original denominators"
+      },
+      {
+        "id": "independent-9-lcd",
+        "label": "Factored least common denominator"
+      },
+      {
+        "id": "independent-9-cleared-equation",
+        "label": "Equation after multiplying by the LCD"
+      },
+      {
+        "id": "independent-9-candidate",
+        "label": "Candidate solution"
+      },
+      {
+        "id": "independent-9-check",
+        "label": "Check the candidate in the original equation"
+      },
+      {
+        "id": "independent-9-result",
+        "label": "Solution set"
+      }
+    ]
+  },
+  "7.6-4 independent": {
+    "fields": [
+      {
+        "id": "independent-14-equation",
+        "label": "Time difference equation for part a"
+      },
+      {
+        "id": "independent-14-roots",
+        "label": "Algebraic roots for S"
+      },
+      {
+        "id": "independent-14-airspeed",
+        "label": "Physical airspeed in miles per hour"
+      },
+      {
+        "id": "independent-14-part-c-equation",
+        "label": "Time difference for 525-mph airspeed and 150-mph wind"
+      },
+      {
+        "id": "independent-14-part-c-time",
+        "label": "Extra flight time in hours"
+      }
+    ]
+  },
+  "7.6-5 guided": {
+    "fields": [
+      {
+        "id": "guided-15-rate-equation",
+        "label": "Equation for the work rates",
+        "hint": "Use the reciprocal of a time to find the rate."
+      },
+      {
+        "id": "guided-15-paola-rate",
+        "label": "Paola's work rate in basements per hour"
+      },
+      {
+        "id": "guided-15-exact-time",
+        "label": "Exact time for Paola alone in hours"
+      },
+      {
+        "id": "guided-15-rounded-time",
+        "label": "Time rounded to the nearest hour"
+      }
+    ]
+  },
+  "7.6-6 guided": {
+    "fields": [
+      {
+        "id": "guided-21-excluded",
+        "label": "Excluded values from the original denominators"
+      },
+      {
+        "id": "guided-21-zeros",
+        "label": "Zeros of the related expression",
+        "hint": "Set the combined numerator equal to zero."
+      },
+      {
+        "id": "guided-21-numerator",
+        "label": "Numerator of left side minus right side"
+      },
+      {
+        "id": "guided-21-interval-1-sign",
+        "label": "Sign of the difference at x=-3"
+      },
+      {
+        "id": "guided-21-interval-2-sign",
+        "label": "Sign of the difference at x=0"
+      },
+      {
+        "id": "guided-21-interval-3-sign",
+        "label": "Sign of the difference at x=3"
+      },
+      {
+        "id": "guided-21-interval-4-sign",
+        "label": "Sign of the difference at x=15"
+      },
+      {
+        "id": "guided-21-solution",
+        "label": "Solution in interval notation"
+      }
+    ]
+  },
+  "7.6-6 independent": {
+    "fields": [
+      {
+        "id": "independent-24-excluded",
+        "label": "Excluded values from the original denominators"
+      },
+      {
+        "id": "independent-24-zeros",
+        "label": "Zeros of the related expression"
+      },
+      {
+        "id": "independent-24-numerator",
+        "label": "Numerator of left side minus right side"
+      },
+      {
+        "id": "independent-24-interval-1-sign",
+        "label": "Sign of the difference at x=-6"
+      },
+      {
+        "id": "independent-24-interval-2-sign",
+        "label": "Sign of the difference at x=-3"
+      },
+      {
+        "id": "independent-24-interval-3-sign",
+        "label": "Sign of the difference at x=0"
+      },
+      {
+        "id": "independent-24-interval-4-sign",
+        "label": "Sign of the difference at x=1.5"
+      },
+      {
+        "id": "independent-24-interval-5-sign",
+        "label": "Sign of the difference at x=3"
+      },
+      {
+        "id": "independent-24-solution",
+        "label": "Solution in interval notation"
+      }
+    ]
+  },
+  "8.2-3 independent": {
+    "fields": [
+      {
+        "id": "independent-15-population",
+        "label": "Students in the raffle"
+      },
+      {
+        "id": "independent-15-basketball",
+        "label": "Basketball team members"
+      },
+      {
+        "id": "independent-15-prizes",
+        "label": "Winners drawn without replacement"
+      },
+      {
+        "id": "independent-15-first-draw",
+        "label": "Probability the first winner is on the team"
+      },
+      {
+        "id": "independent-15-second-draw",
+        "label": "Probability the second winner is on the team if the first is on the team"
+      },
+      {
+        "id": "independent-15-third-draw",
+        "label": "Probability the third winner is on the team if the first two are on the team"
+      },
+      {
+        "id": "independent-15-theoretical-probability",
+        "label": "Theoretical probability, as a percent"
+      },
+      {
+        "id": "independent-15-raffle-count",
+        "label": "Simulated raffles"
+      },
+      {
+        "id": "independent-15-all-basketball-count",
+        "label": "Raffles with three basketball winners"
+      },
+      {
+        "id": "independent-15-frequency",
+        "label": "Experimental frequency for three basketball winners, as a decimal"
+      },
+      {
+        "id": "independent-15-compare",
+        "label": "Experimental frequency compared with the model",
+        "options": ["Below the model", "Equal to the model", "Above the model"]
+      },
+      {
+        "id": "independent-15-conclusion",
+        "label": "What does this result show about fairness?",
+        "options": [
+          "Three team members can win by chance in a fair raffle.",
+          "The result proves the raffle was unfair.",
+          "Three team members cannot win in a fair raffle."
+        ]
+      }
+    ]
+  },
+  "8.4-8 guided": {
+    "fields": [
+      {
+        "id": "guided-14a-lower",
+        "label": "Lower score bound",
+        "hint": "Use the stated score bounds in the calculator. Select the interval that the question describes."
+      },
+      {
+        "id": "guided-14a-upper",
+        "label": "Upper score bound"
+      },
+      {
+        "id": "guided-14a-region",
+        "label": "Shaded region",
+        "options": ["Between the bounds", "Left of the lower bound", "Right of the lower bound"]
+      },
+      {
+        "id": "guided-14a-lower-z",
+        "label": "z-value for 70"
+      },
+      {
+        "id": "guided-14a-upper-z",
+        "label": "z-value for 80"
+      },
+      {
+        "id": "guided-14a-probability",
+        "label": "Probability as a decimal"
+      },
+      {
+        "id": "guided-14a-percent",
+        "label": "Probability as a percent"
+      }
+    ]
+  },
+  "8.4-8 independent": {
+    "fields": [
+      {
+        "id": "independent-14b-lower",
+        "label": "Score cutoff"
+      },
+      {
+        "id": "independent-14b-region",
+        "label": "Shaded region",
+        "options": ["Between the bounds", "Left of the lower bound", "Right of the lower bound"]
+      },
+      {
+        "id": "independent-14b-z",
+        "label": "z-value for 115"
+      },
+      {
+        "id": "independent-14b-probability",
+        "label": "Probability as a decimal"
+      },
+      {
+        "id": "independent-14b-percent",
+        "label": "Probability as a percent"
+      }
+    ]
+  },
+  "2.4-7 independent": {
+    "prompt": "Divide using synthetic division.\n\n$$(y^3-17)\\div(y+3)$$\n\nEnter the synthetic value, coefficient row, products, and bottom row. If the divisor is nonmonic, make it monic and record both remainders. Give the expanded quotient, the original remainder, and the excluded value. Check your result by multiplying the quotient by the original divisor and adding the original remainder."
+  },
+  "1.2-10 independent": {
+    "prompt": "Locate the zeros of $y=x^2-6x+2$. Complete the table and plot the four points. Use the changes in sign to give an interval between consecutive integers for each zero."
+  },
+  "1.2-11 independent": {
+    "prompt": "Make a table for $y=-x^2-4x+7$. Plot the four points. Find both crossings of the x-axis. For each crossing, give the two consecutive integers that enclose it."
+  },
+  "5.4-14 independent": {
+    "fields": [
+      {
+        "id": "independent-first",
+        "label": "Multiplier at period zero"
+      },
+      {
+        "id": "independent-ratio",
+        "label": "Growth factor per 16-month period"
+      },
+      {
+        "id": "independent-model",
+        "label": "Multiplier in terms of n"
+      },
+      {
+        "id": "independent-periods",
+        "label": "Number of periods in 4 years"
+      },
+      {
+        "id": "independent-substitution",
+        "label": "Power with the period count substituted"
+      },
+      {
+        "id": "independent-answer",
+        "label": "Value of the multiplier"
+      },
+      {
+        "id": "independent-units",
+        "label": "Unit for the comparison"
+      }
+    ]
+  },
+  "5.4-15 independent": {
+    "fields": [
+      {
+        "id": "independent-first",
+        "label": "Multiplier at period zero"
+      },
+      {
+        "id": "independent-ratio",
+        "label": "Growth factor per 15-month period"
+      },
+      {
+        "id": "independent-model",
+        "label": "Multiplier in terms of n"
+      },
+      {
+        "id": "independent-periods",
+        "label": "Number of periods in 5 years"
+      },
+      {
+        "id": "independent-substitution",
+        "label": "Power with the period count substituted"
+      },
+      {
+        "id": "independent-answer",
+        "label": "Value of the multiplier"
+      },
+      {
+        "id": "independent-units",
+        "label": "Unit for the comparison"
+      }
+    ]
+  },
+  "7.6-8 independent": {
+    "fields": [
+      {
+        "id": "independent-24-excluded",
+        "label": "Excluded values from the original denominators"
+      },
+      {
+        "id": "independent-24-zeros",
+        "label": "Zeros of the related expression"
+      },
+      {
+        "id": "independent-24-numerator",
+        "label": "Numerator of left side minus right side"
+      },
+      {
+        "id": "independent-24-interval-1-sign",
+        "label": "Sign of the difference at x=-7"
+      },
+      {
+        "id": "independent-24-interval-2-sign",
+        "label": "Sign of the difference at x=-4"
+      },
+      {
+        "id": "independent-24-interval-3-sign",
+        "label": "Sign of the difference at x=0"
+      },
+      {
+        "id": "independent-24-interval-4-sign",
+        "label": "Sign of the difference at x=4"
+      },
+      {
+        "id": "independent-24-interval-5-sign",
+        "label": "Sign of the difference at x=8"
+      },
+      {
+        "id": "independent-24-solution",
+        "label": "Solution in interval notation"
+      }
+    ]
+  }
+}

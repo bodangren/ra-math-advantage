@@ -378,7 +378,7 @@ const column: Recovery = {
     explanation: "Each column belongs to one starting tank.",
   },
   retry: {
-    prompt: "If 10% goes from A to B, which entry is 0.10 in order A, B?",
+    prompt: "In a column state model, 10% goes from A to B. Which entry is 0.10 in order A, B?",
     choices: ["Row 2, column 1", "Row 1, column 2", "Row 1, column 1"],
     answer: "Row 2, column 1",
     explanation: "The row names the destination. The column names the source.",

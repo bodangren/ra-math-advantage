@@ -14,10 +14,31 @@ function decimalFraction(text: string): Fraction {
   };
 }
 
-function readTerms(raw: string): Map<string, Fraction> | null {
+/** Remove parentheses that only hold one term, or the whole expression. Do not expand. */
+function withoutRedundantParentheses(text: string) {
+  let result = text;
+  if (/^\([^()]*\)$/.test(result)) result = result.slice(1, -1);
+  // 6(v) and x*(15) are products of one number and one letter.
+  result = result
+    .replace(/(?<=\d)\*?\(([A-Za-z](?:\^\d+)?)\)/g, "$1")
+    .replace(/\(([A-Za-z])\)(?=\^)/g, "$1")
+    // Combine the two signs in a+(-b) and a-(-b).
+    .replace(/([+-])\(([+-]?)([^()+-]+)\)(?![\^A-Za-z\d(*/])/g, (_, sign, inner, term) =>
+      (sign === "-") !== (inner === "-") ? "-" + term : "+" + term,
+    )
+    .replace(/([+-])\(([+-])(\d+(?:\.\d+)?(?:\/\d+)?)\)(?=[A-Za-z])/g, (_, sign, inner, number) =>
+      (sign === "-") !== (inner === "-") ? "-" + number : "+" + number,
+    )
+    .replace(/^\(([^()+-]+)\)(?=[+-])/, "$1")
+    .replace(/\+-/g, "-");
+  // Write the one number of a term first: n*4 is 4n.
+  return result.replace(/(^|[+-])([A-Za-z](?:\^\d+)?)\*(\d+(?:\.\d+)?)(?=$|[+-])/g, "$1$3$2");
+}
+
+function readTerms(raw: string, authored = false): Map<string, Fraction> | null {
   if (!raw || raw.length > 512 || /[\d.]\s+[\d.]/.test(raw) || /[⁰¹²³⁴⁵⁶⁷⁸⁹]\s*\d/.test(raw))
     return null;
-  const expression = raw
+  const text = raw
     .replace(/\s+/g, "")
     .replace(/[−–]/g, "-")
     .replace(/[×·⋅]/g, "*")
@@ -26,6 +47,7 @@ function readTerms(raw: string): Map<string, Fraction> | null {
       (digits) => "^" + Array.from(digits, (digit) => superscripts.indexOf(digit)).join(""),
     )
     .replace(parenthesizedFraction, "$1$2");
+  const expression = authored ? text : withoutRedundantParentheses(text);
   const terms = expression.match(/[+-]?[^+-]+/g);
   if (!terms || terms.join("") !== expression) return null;
 
@@ -143,7 +165,7 @@ export function matchesExpandedPolynomial(
         : raw;
   if (input === undefined) return false;
   const actual = readTerms(input);
-  const target = readTerms(expected);
+  const target = readTerms(expected, true);
   if (!actual || !target || actual.size !== target.size) return false;
   for (const [key, coefficient] of target) {
     const other = actual.get(key);

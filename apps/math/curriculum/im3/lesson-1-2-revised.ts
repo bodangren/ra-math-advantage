@@ -70,7 +70,7 @@ Plot $(-4,4)$, $(-3,1)$, $(-2,0)$, $(-1,1)$, and $(0,4)$. Draw the upward-openin
     },
     guided: {
       prompt:
-        "Solve $10-2x^2=8x+18$ by graphing. First rewrite the equation with zero on one side and a positive leading coefficient. Then write the related function. Complete the table and plot its points. State the root. Use the number of intercepts and the shape of the curve at the intercept to explain the result.",
+        "Solve $10-2x^2=8x+18$ by graphing. First rewrite the equation with zero on one side and leading coefficient 2. Then write the related function. Complete the table and plot its points. State the root. Use the number of intercepts and the shape of the curve at the intercept to explain the result.",
       fields: [
         {
           id: "zero-form",
@@ -187,7 +187,7 @@ Plot $(-4,4)$, $(-3,1)$, $(-2,0)$, $(-1,1)$, and $(0,4)$. Draw the upward-openin
     },
     independent: {
       prompt:
-        "Solve $5-3x^2=-12x+17$ by graphing. First rewrite the equation with zero on one side and a positive leading coefficient. Then write the related function. Complete the table and plot its points. State the root. Use the number of intercepts and the shape of the curve at the intercept to explain the result.",
+        "Solve $5-3x^2=-12x+17$ by graphing. First rewrite the equation with zero on one side and leading coefficient 3. Then write the related function. Complete the table and plot its points. State the root. Use the number of intercepts and the shape of the curve at the intercept to explain the result.",
       fields: [
         {
           id: "zero-form",
@@ -679,7 +679,7 @@ Plot $(-3,-11)$, $(-2,-3)$, $(-1,3)$, $(0,7)$, $(3,7)$, $(4,3)$, and $(5,-3)$. T
     },
     guided: {
       prompt:
-        "Make a table and graph for $y=x^2-4x-1$ to locate its two roots. Complete the table, plot its points, then state the consecutive integers that bracket each root.",
+        "Make a table and graph for $y=x^2-4x-1$ to locate its two roots. Complete the table, plot its points, then state the consecutive integers that bracket each root. Enter the smaller integer first.",
       fields: [
         {
           id: "table-1",
@@ -761,7 +761,7 @@ Plot $(-3,-11)$, $(-2,-3)$, $(-1,3)$, $(0,7)$, $(3,7)$, $(4,3)$, and $(5,-3)$. T
     },
     independent: {
       prompt:
-        "Make a table and graph for $y=x^2+2x-4$ to locate its two roots. Complete the table, plot its points, then state the consecutive integers that bracket each root.",
+        "Make a table and graph for $y=x^2+2x-4$ to locate its two roots. Complete the table, plot its points, then state the consecutive integers that bracket each root. Enter the smaller integer first.",
       fields: [
         {
           id: "table-1",
@@ -920,7 +920,7 @@ Check the midpoint of each interval. At $x=0.2085$ and $x=4.7915$, $y=-0.0009722
     },
     guided: {
       prompt:
-        "Use a sign-change table to approximate both roots of $-x^2+4x-2=0$ to the nearest hundredth. First find integer brackets. Then refine the table to hundredths and report both roots. Use the midpoint rows to decide which hundredth is closer.",
+        "Use a sign-change table to approximate both roots of $-x^2+4x-2=0$ to the nearest hundredth. First find integer brackets. Enter the smaller integer first. Then refine the table to hundredths and report both roots. Use the midpoint rows to decide which hundredth is closer.",
       fields: [
         {
           id: "left-coarse",
@@ -977,12 +977,12 @@ Check the midpoint of each interval. At $x=0.2085$ and $x=4.7915$, $y=-0.0009722
         },
         {
           id: "midpoint-1",
-          label: "Function value at x = 0.585",
+          label: "Exact function value at x = 0.585",
           answer: -0.002225,
         },
         {
           id: "midpoint-2",
-          label: "Function value at x = 3.415",
+          label: "Exact function value at x = 3.415",
           answer: -0.002225,
         },
         {
@@ -1060,7 +1060,7 @@ Check the midpoint of each interval. At $x=0.2085$ and $x=4.7915$, $y=-0.0009722
     },
     independent: {
       prompt:
-        "Use a sign-change table to approximate both roots of $2x^2-5x+1=0$ to the nearest hundredth. First find integer brackets. Then refine the table to hundredths and report both roots. Use the midpoint rows to decide which hundredth is closer.",
+        "Use a sign-change table to approximate both roots of $2x^2-5x+1=0$ to the nearest hundredth. First find integer brackets. Enter the smaller integer first. Then refine the table to hundredths and report both roots. Use the midpoint rows to decide which hundredth is closer.",
       fields: [
         {
           id: "left-coarse",
@@ -1114,12 +1114,12 @@ Check the midpoint of each interval. At $x=0.2085$ and $x=4.7915$, $y=-0.0009722
         },
         {
           id: "midpoint-1",
-          label: "Function value at x = 0.215",
+          label: "Exact function value at x = 0.215",
           answer: 0.01745,
         },
         {
           id: "midpoint-2",
-          label: "Function value at x = 2.285",
+          label: "Exact function value at x = 2.285",
           answer: 0.01745,
         },
         {

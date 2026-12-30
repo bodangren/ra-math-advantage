@@ -109,8 +109,24 @@ export function matchesStepForm(input: string, expected: string, id: string, lab
 
 const wholeLine = "(-infinity,infinity)";
 
-/** One spelling for each domain or range. An interval has no variable. */
-function domainForm(text: string) {
+const union = /\s+or\s+|\s*∪\s*|(?<=[)\]])\s*u\s*(?=[([])/i;
+
+/** One spelling for each domain or range. A union has its parts in one order. */
+function domainForm(text: string): { variable?: string; interval: string } {
+  const parts = text.split(union).map(domainPart);
+  const variables = new Set(parts.map(({ variable }) => variable));
+  // A mixed union such as "x<2 or (3,∞)" has no single form.
+  if (variables.size > 1) return { interval: text };
+  return {
+    variable: parts[0].variable,
+    interval: parts
+      .map(({ interval }) => interval)
+      .sort()
+      .join("∪"),
+  };
+}
+
+function domainPart(text: string): { variable?: string; interval: string } {
   const form = text
     .toLowerCase()
     .replace(/[−–]/g, "-")
@@ -120,8 +136,18 @@ function domainForm(text: string) {
     .replace(/\binf\b/g, "infinity")
     .replace(/\+\s*infinity/g, "infinity")
     .replace(/\s+/g, "")
-    .replace(/[.;]+$/, "");
+    .replace(/[.;]+$/, "")
+    // -0.9950 and -0.995 are the same bound.
+    .replace(/(\.\d*?)0+(?!\d)/g, "$1")
+    .replace(/\.(?!\d)/g, "");
   if (/^(?:allreals|allrealnumbers|r|ℝ)$/.test(form)) return { interval: wholeLine };
+  const excluded =
+    /^([a-z])(?:≠|!=)([^a-z<>=,]+)$/.exec(form) ??
+    /^(?:allreals|allrealnumbers)(?:except|exceptfor|but)(?:([a-z])=)?([^a-z<>=,]+)$/.exec(form);
+  if (excluded) {
+    const [, variable, bound] = excluded;
+    return { variable, interval: `(${bound},infinity)∪(-infinity,${bound})` };
+  }
   const first = /^([a-z])(<=|>=|<|>)([^a-z<>=]+)$/.exec(form);
   const last = /^([^a-z<>=]+)(<=|>=|<|>)([a-z])$/.exec(form);
   if (!first && !last) return { interval: form };
@@ -211,7 +237,14 @@ export function withoutName(text: string, label: string, prompt = "") {
 }
 
 // A signed product of factors. The value is NaN if the product contains a letter.
-type Term = { negative: boolean; top: string[]; bottom: string[]; value: number };
+// "terms" holds the terms of a sum in parentheses.
+type Term = {
+  negative: boolean;
+  top: string[];
+  bottom: string[];
+  value: number;
+  terms?: Term[];
+};
 type Side = { form: string; value: number };
 
 function reducible(top: string, bottom: string) {
@@ -234,8 +267,9 @@ const signed = (term: Term) => (term.negative ? "-" : "") + termForm(term);
 
 // Compare the written terms and factors in any order. Do not combine terms, expand
 // products or apply a property of logarithms.
-function readSide(text: string): Side | undefined {
-  const tokens = text.match(/\d+(?:\.\d*)?|\.\d+|log|ln|sqrt|[a-z√()+*/^_-]/g) ?? [];
+// "flat" ignores the parentheses in (a+b)+c.
+function readSide(text: string, flat = false): Side | undefined {
+  const tokens = text.match(/\d+(?:\.\d*)?|\.\d+|log|ln|sqrt|root|abs|[a-z√±()+*/^_,-]/g) ?? [];
   if (!text || tokens.join("") !== text) return;
   let index = 0;
   const atom = (form: string, value: number): Term => ({
@@ -255,7 +289,24 @@ function readSide(text: string): Side | undefined {
     index++;
     if (!token) return;
     if (/^[\d.]/.test(token)) return atom(String(Number(token)), Number(token));
-    if (/^[a-z]$/.test(token)) return atom(token, token === "e" ? Math.E : NaN);
+    if (/^[a-z]$/.test(token)) {
+      if (tokens[index] !== "_") return atom(token, token === "e" ? Math.E : NaN);
+      index++;
+      const subscript = primary();
+      return subscript && atom(`${token}_(${signed(subscript)})`, NaN);
+    }
+    if (token === "abs") {
+      const inside = group();
+      return inside && atom(`abs(${termForm(inside)})`, Math.abs(inside.value));
+    }
+    if (token === "root") {
+      if (tokens[index++] !== "(") return;
+      const degree = sum();
+      if (!degree || tokens[index++] !== ",") return;
+      const inside = sum();
+      if (!inside || tokens[index++] !== ")") return;
+      return atom(`root(${signed(degree)},${signed(inside)})`, inside.value ** (1 / degree.value));
+    }
     if (token === "sqrt" || token === "√") {
       const inside = token === "√" && tokens[index] !== "(" ? primary() : group();
       return inside && atom(`sqrt(${signed(inside)})`, Math.sqrt(inside.value));
@@ -278,7 +329,14 @@ function readSide(text: string): Side | undefined {
     if (tokens[index] === "-" || tokens[index] === "+") {
       const minus = tokens[index++] === "-";
       const value = factor();
-      return value && minus ? { ...value, negative: !value.negative, value: -value.value } : value;
+      return value && minus
+        ? { ...value, negative: !value.negative, value: -value.value, terms: undefined }
+        : value;
+    }
+    if (tokens[index] === "±") {
+      index++;
+      const value = factor();
+      return value && { ...value, top: ["±", ...value.top], value: NaN, terms: undefined };
     }
     const base = primary();
     if (!base || tokens[index] !== "^") return base;
@@ -288,7 +346,7 @@ function readSide(text: string): Side | undefined {
   }
   function product(): Term | undefined {
     let value = factor();
-    while (value && /^(?:[*/(√a-z]|log|ln|sqrt)$/.test(tokens[index] ?? "")) {
+    while (value && /^(?:[*/(√a-z]|log|ln|sqrt|root|abs)$/.test(tokens[index] ?? "")) {
       const operator = tokens[index];
       if (operator === "*" || operator === "/") index++;
       const next = factor();
@@ -309,7 +367,8 @@ function readSide(text: string): Side | undefined {
       const minus = terms.length > 0 && tokens[index++] === "-";
       const next = product();
       if (!next) return;
-      terms.push(minus ? { ...next, negative: !next.negative, value: -next.value } : next);
+      if (flat && !minus && next.terms) terms.push(...next.terms);
+      else terms.push(minus ? { ...next, negative: !next.negative, value: -next.value } : next);
     } while (tokens[index] === "+" || tokens[index] === "-");
     if (terms.length === 1) return terms[0];
     const parts = terms
@@ -322,6 +381,7 @@ function readSide(text: string): Side | undefined {
       top: ["(" + parts.map((p) => (p.negative !== negative ? "-" : "+") + p.form).join("") + ")"],
       bottom: [],
       value: terms.reduce((total, term) => total + term.value, 0),
+      terms,
     };
   }
   const value = sum();
@@ -456,4 +516,129 @@ export function matchesLogForm(input: string, expected: string, label: string) {
     (right.form === result.form && same(left.value, result.value)) ||
     (left.form === result.form && same(right.value, result.value))
   );
+}
+
+/** One spelling for the usual words in an answer. */
+function answerWords(text: string, label: string) {
+  const words = text
+    .toLowerCase()
+    .replace(/[−–]/g, "-")
+    .replace(/∞|\binf\b/g, "infinity")
+    .replace(/\s*(?:→|->)\s*/g, " approaches ")
+    .replace(/[.;]+$/, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  const missing = /^(?:there (?:is|are) )?no (.+?)s?$/.exec(words);
+  if (
+    /^(?:there (?:is|are) )?none$|^(?:it )?(?:does not|doesn't) exist$|^dne$/.test(words) ||
+    (missing && label.toLowerCase().includes(missing[1]))
+  )
+    return "none";
+  if (
+    /^(?:all )?(?:the )?(?:natural numbers|counting numbers|positive (?:integers|whole numbers)|(?:integers|whole numbers) greater than (?:0|zero))$|^\{1, ?2, ?3, ?(?:\.\.\.|…)\}$/.test(
+      words,
+    )
+  )
+    return "positive integers";
+  return words
+    .replace(/^(?:a )?reflect(?:ed|ion|s)? /, "")
+    .replace(/^(?:(?:across|over|in|about) )?(?:the )?([xy])[- ]?axis$/, "$1-axis")
+    .replace(/^(?:(?:[a-wyz]|[a-z]\([a-z]\)) ?)?approaches /, "")
+    .replace(/^(?:positive |\+ ?)(?=infinity$)/, "")
+    .replace(/^negative (?=infinity$)|^- (?=infinity$)/, "-")
+    .replace(/^increases without bound$/, "infinity")
+    .replace(/^decreases without bound$/, "-infinity")
+    .replace(/^zero$/, "0");
+}
+
+function writtenText(text: string) {
+  return text
+    .toLowerCase()
+    .replace(/\s+/g, "")
+    .replace(/[−–]/g, "-")
+    .replace(/[×·⋅]/g, "*")
+    .replace(/÷/g, "/")
+    .replace(/π/g, "pi")
+    .replace(/≥/g, ">=")
+    .replace(/≤/g, "<=")
+    .replace(/\+\/-/g, "±")
+    .replace(/(?<=[^=<>(*/^+-])±/g, "+±")
+    .replace(/\|([^|]+)\|/g, "abs($1)")
+    .replace(/(?:cbrt|∛)\(/g, "root(3,")
+    .replace(/_\{([^{}]*)\}/g, "_($1)")
+    .replace(/[.;]+$/, "");
+}
+
+function writtenSides(text: string, flat: boolean) {
+  const parts = writtenText(text).split(/(<=|>=|[=<>])/);
+  const sides = parts.filter((_, i) => i % 2 === 0).map((side) => readSide(side, flat)?.form);
+  if (sides.length > 3 || sides.some((side) => side === undefined)) return;
+  return { sides: sides as string[], signs: parts.filter((_, i) => i % 2 === 1) };
+}
+
+/**
+ * Compare an answer with its key as written mathematics or as usual words. Terms and factors
+ * can be in any order. Do not evaluate, combine, expand or simplify.
+ */
+export function matchesWrittenForm(input: string, expected: string, label: string) {
+  if (answerWords(input, label) === answerWords(expected, label)) return true;
+  const plain = writtenText(expected).replace(/log|ln|sqrt|abs|root\(\d+,/g, " ");
+  if (/[a-z]{3}|[,;{}[\]%:]/.test(plain) || !/[\d+*/^=<>√|]/.test(plain)) return false;
+  // Keep a fraction key as a fraction. An equal decimal is a different form.
+  if (numericAnswer(expected) !== undefined && input.includes(".") !== expected.includes("."))
+    return false;
+  // Two spaced numbers are one typing error, not a product.
+  if (/[\d.]\s+[\d.]/.test(input)) return false;
+  const fractions = (text: string) =>
+    [...text.matchAll(/(?<![\w.^)])(\d+)\s*\/\s*(\d+)(?![\w.(])/g)].filter(([, a, b]) =>
+      reducible(a, b),
+    ).length;
+  if (fractions(input) > fractions(expected)) return false;
+  // An answer without a sign can start with its name.
+  let answer = input;
+  if (!/[=<>≤≥]/.test(expected)) {
+    const name = /^\s*([a-z])(?:\([a-z]\))?\s*=/i.exec(input);
+    if (
+      name &&
+      permitsName(name[1], label) &&
+      !expected.toLowerCase().includes(name[1].toLowerCase())
+    )
+      answer = input.slice(name[0].length);
+  }
+  // Ignore redundant parentheses only if the key has none.
+  const key = writtenSides(expected, false);
+  if (!key) return false;
+  const plainKey = writtenSides(expected, true)?.sides.join() === key.sides.join();
+  return [false, ...(plainKey ? [true] : [])].some((flat) => {
+    const actual = writtenSides(answer, flat);
+    if (!actual || actual.sides.length !== key.sides.length) return false;
+    const agrees = (sides: string[], signs: string[]) =>
+      sides.join() === key.sides.join() && signs.join() === key.signs.join();
+    if (agrees(actual.sides, actual.signs)) return true;
+    // Zero stays on the side that the question names.
+    if (key.signs.includes("=") && key.sides.includes("0")) return false;
+    return agrees(
+      [...actual.sides].reverse(),
+      [...actual.signs].reverse().map((sign) => reversed[sign]),
+    );
+  });
+}
+
+/** Read a number with the unit or percent sign that the label names. */
+export function matchesStatedNumber(
+  input: string,
+  value: number,
+  tolerance: number,
+  label: string,
+) {
+  let text = input.trim();
+  if (/percent|%/i.test(label)) text = text.replace(/\s*%$/, "");
+  else if (/\b[Pp]robability\b|(?<![a-z])P\(/.test(label) && /\d\s*%$/.test(text)) {
+    const percent = numericAnswer(text.replace(/\s*%$/, ""));
+    return percent !== undefined && Math.abs(percent / 100 - value) <= tolerance;
+  }
+  const unit = /^(.*[\d.])\s*([a-z]{3,})$/i.exec(text);
+  if (unit && new RegExp(`\\b${unit[2].replace(/s$/i, "")}s?\\b`, "i").test(label)) text = unit[1];
+  const number = text === input.trim() ? undefined : numericAnswer(text);
+  return number !== undefined && Math.abs(number - value) <= tolerance;
 }

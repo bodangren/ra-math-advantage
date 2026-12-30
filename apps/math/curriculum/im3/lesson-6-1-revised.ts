@@ -45,7 +45,7 @@ function parentFeatures(first: string, second: string) {
     field("range", "Common range", allReal),
     field("asymptote", "Common vertical asymptote", "x=0"),
     numberField("x-intercept", "Common x-intercept, x value", 1),
-    field("y-intercept", "Common y-intercept", ["none", "no", "does not exist"]),
+    field("y-intercept", "Common y-intercept", ["none", "no", "does not exist", "DNE", "no y-intercept"]),
     field("first-direction", `${first} direction`, ["decreasing", "decreases"]),
     field("second-direction", `${second} direction`, ["increasing", "increases"]),
     field("first-left", `${first} limit as x approaches 0 from the right`, positiveInfinity),

@@ -113,7 +113,7 @@ For $(4,11)$, $4^2=11+5$ and $-4+11=7$. For $(-3,4)$, $(-3)^2=4+5$ and $-(-3)+4=
 
 $$\boxed{(4,11),\ (-3,4)}$$`,
     guided: {
-      prompt: String.raw`Solve the system by elimination. Rearrange the equations so the $y$-terms have opposite coefficients. Add the equations, solve for $x$, find each matching $y$, and state both ordered-pair solutions.
+      prompt: String.raw`Solve the system by elimination. Write the first equation with the terms $x^2$ and $-y$ on the left. Write the second equation with the terms $-x$ and $y$ on the left. Add the equations, solve for $x$, find each matching $y$, and state both ordered-pair solutions.
 
 $$x^2=y+2$$
 $$-x+y=4$$`,
@@ -135,7 +135,7 @@ $$-x+y=4$$`,
       ],
     },
     independent: {
-      prompt: String.raw`Solve the system by elimination. Arrange the equations so the $y$-terms cancel when you add. Solve for both $x$-values, find both $y$-values, and state both ordered-pair solutions.
+      prompt: String.raw`Solve the system by elimination. Write the first equation with the terms $x^2$ and $-y$ on the left. Write the second equation with the terms $-x$ and $y$ on the left. Add the equations. Solve for both $x$-values, find both $y$-values, and state both ordered-pair solutions.
 
 $$x^2=y-1$$
 $$-x+y=3$$`,
@@ -506,7 +506,7 @@ $$y=-x^2+13$$`,
           answer: "3x^2-3",
         },
         { id: "equated", label: "Equation after setting the expressions equal", answer: "3x^2-3=-x^2+13" },
-        { id: "zero-form", label: "Equation in zero form", answer: "4x^2-16=0" },
+        { id: "zero-form", label: "Equation in zero form with leading coefficient 4", answer: "4x^2-16=0" },
         { id: "x-squared", label: "Value of x squared", answer: 4 },
         { id: "positive-x", label: "Positive x-value", answer: 2 },
         { id: "negative-x", label: "Negative x-value", answer: -2 },
@@ -521,7 +521,7 @@ $$y=-2x^2+33$$`,
       fields: [
         { id: "first-y", label: "Expression for y from the first equation", answer: "2x^2-3" },
         { id: "equated", label: "Equation after setting the expressions equal", answer: "2x^2-3=-2x^2+33" },
-        { id: "zero-form", label: "Equation in zero form", answer: "4x^2-36=0" },
+        { id: "zero-form", label: "Equation in zero form with leading coefficient 4", answer: "4x^2-36=0" },
         { id: "x-squared", label: "Value of x squared", answer: 9 },
         { id: "positive-x", label: "Positive x-value", answer: 3 },
         { id: "negative-x", label: "Negative x-value", answer: -3 },

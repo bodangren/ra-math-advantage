@@ -27,7 +27,7 @@ export function syntheticPractice(problem: DivisionPractice): Lesson11Practice {
     { id: "root", label: "Synthetic value a", answer: numericAnswer(problem.root), ...(problem.hint ? { hint: problem.hint } : {}) },
     ...problem.coefficients.map((answer, index) => ({
       id: `coefficient-${index}`,
-      label: `Dividend coefficient c${index}`,
+      label: `${problem.leadingCoefficient ? "Normalized dividend" : "Dividend"} coefficient c${index}`,
       answer: numericAnswer(answer),
     })),
     ...problem.products.map((answer, index) => ({
@@ -54,7 +54,7 @@ export function syntheticPractice(problem: DivisionPractice): Lesson11Practice {
 
 $$${problem.expression}$$
 
-Enter the synthetic value, coefficient row, products, and bottom row. If the divisor is nonmonic, make it monic and record both remainders. Give the expanded quotient, the original remainder, and the excluded value. Check your result by multiplying the quotient by the original divisor and adding the original remainder.`,
+Enter the synthetic value, coefficient row, products, and bottom row. If the divisor is nonmonic, divide the dividend and the divisor by its leading coefficient before you start. Record both remainders. Give the expanded quotient, the original remainder, and the excluded value. Check your result by multiplying the quotient by the original divisor and adding the original remainder.`,
     fields,
     table: {
       rows: [

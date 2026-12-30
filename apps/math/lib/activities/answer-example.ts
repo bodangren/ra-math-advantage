@@ -42,3 +42,13 @@ export function needsPowerHelp(labels: string[], prompt = "") {
     )
   );
 }
+
+/** Tell the student not to round, unless the exercise has its own rule. */
+export function needsExactHelp(labels: string[], prompt = "") {
+  return (
+    labels.length > 0 &&
+    !/exact|round|nearest|decimal|approximat|estimat|calculator|technology|thousandth|hundredth|tenth/i.test(
+      [prompt, ...labels].join(" "),
+    )
+  );
+}

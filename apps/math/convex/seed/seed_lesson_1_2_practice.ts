@@ -75,7 +75,9 @@ import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,
   publicLesson11Practice,
+  type Lesson11PublicProps,
 } from "../../lib/activities/lesson-1-1-practice";
+import previousPracticeText from "./previous-practice-text.json";
 import { convexToJson, v, type Value } from "convex/values";
 import { internalMutation, type MutationCtx } from "../_generated/server";
 import type { Doc, Id } from "../_generated/dataModel";
@@ -189,60 +191,65 @@ async function upsertActivity(
       throw new Error(`Conflicting grading for ${stableActivityId}`);
     return existing._id;
   }
+  // The published copy has the earlier prompt and labels of a corrected exercise.
+  const published: Record<string, unknown> = {
+    ...props,
+    ...(previousPracticeText as Record<string, object>)[`${lessonKey}-${example.number} ${mode}`],
+  };
   let previousProps;
   // Restore only the previous directions. The full activity comparison below protects other edits.
-  if (mode === "independent" && typeof props.prompt === "string") {
-    let previous = props.prompt;
+  if (mode === "independent" && typeof published.prompt === "string") {
+    let previous = published.prompt;
     if (lessonKey === "4.5" && example.number === 5) {
-      previous = props.prompt.replace(
+      previous = published.prompt.replace(
         "Enter the area setup. Multiply the base by the height. Enter and simplify the four products before dividing by 2. Multiply the first base term by each height term in order. Repeat with the second base term. Divide the sum by 2 for the area.",
         "Enter the area setup, expand the product, and simplify. Enter the four product terms in order.",
       );
     }
     if (lessonKey === "4.5" && example.number === 6) {
-      previous = props.prompt.replace(
+      previous = published.prompt.replace(
         "Multiply by the full denominator or by its remaining radical factor after you extract all square factors. Use the same multiplier in each step. Show the product, denominator, cancellation, exact final form and real domain.",
         "Show the radical multiplier, product, denominator, cancellation, exact final form, and the real domain.",
       );
     }
-    if (previous !== props.prompt) previousProps = { ...props, prompt: previous };
+    if (previous !== published.prompt) previousProps = { ...published, prompt: previous };
   }
   if (
     lessonKey === "2.4" &&
     example.number === 2 &&
     mode !== "worked" &&
-    typeof props.prompt === "string"
+    typeof published.prompt === "string"
   ) {
-    const previous = props.prompt.replace(
+    const previous = published.prompt.replace(
       "Enter the first quotient term and the first product to subtract. Enter the row after you subtract and bring down the constant. Enter the second quotient term and the second product to subtract. Give the remainder, the expanded quotient and the excluded value of the variable.",
       "Enter the first quotient term, the product you subtract, the new row after subtraction, and the second quotient term. Then enter the expanded quotient, remainder, and restriction from the original divisor.",
     );
-    if (previous !== props.prompt) previousProps = { ...props, prompt: previous };
+    if (previous !== published.prompt) previousProps = { ...published, prompt: previous };
   }
   if (lessonKey === "9.2" && example.number === 2 && mode !== "worked") {
     const { previous, clarified } = lesson92SideLengths[mode];
-    if (props.prompt === clarified) previousProps = { ...props, prompt: previous };
+    if (published.prompt === clarified) previousProps = { ...published, prompt: previous };
   }
   if (lessonKey === "6.1" && example.number === 4 && mode !== "worked") {
     const prompt =
       mode === "guided"
         ? String.raw`The guitar value is $y=400(1.0065)^x$. Here $x$ is years, and $400$ dollars is the initial cost. Solve for $x$ when $y$ is known. Enter the equation after division and the inverse equation.`
         : String.raw`Maria invests $1000 in a savings account that pays 4% interest compounded annually. The account value after $x$ years is $A=1000(1.04^x)$. Solve for $x$ when the account value $A$ is known. Enter the equation after division and the inverse equation.`;
-    previousProps = { ...props, prompt };
+    previousProps = { ...published, prompt };
   }
   if (lessonKey === "6.5" && example.number === 3 && mode !== "worked") {
     const prompt =
       mode === "guided"
         ? String.raw`Carbon-14 has decay constant $k=0.00012$ per year and half-life about 5730 years. For #4a, a fossil has lost 95% of its Carbon-14. For #4b, an animal skeleton has 95% remaining. Set the initial amount to 1. For each part, solve for $t$ and give the half-life interval in years. Round the age to the nearest year. Substitute that rounded age to verify the percent remaining, to the nearest tenth of a percent.`
         : String.raw`An ancient wooden tool has 22% of its original Carbon-14. Carbon-14 has decay constant $k=0.00012$ per year and half-life about 5730 years. Set the initial amount to 1. Solve for the age to the nearest year. Give the lower and upper half-life bounds in years. Substitute the rounded age and give the percent remaining to the nearest tenth of a percent.`;
-    previousProps = { ...props, prompt };
+    previousProps = { ...published, prompt };
   }
   let earliestProps;
-  if (lessonKey.startsWith("9.") && mode !== "worked" && typeof props.prompt === "string") {
+  if (lessonKey.startsWith("9.") && mode !== "worked" && typeof published.prompt === "string") {
     const key = `${lessonKey}-${example.number}`;
-    const prompt = previousTrigPrompt(key, mode, props.prompt);
-    if (prompt !== props.prompt) {
-      previousProps = { ...props, prompt };
+    const prompt = previousTrigPrompt(key, mode, published.prompt);
+    if (prompt !== published.prompt) {
+      previousProps = { ...published, prompt };
       if (key === "9.5-4" || (key === "9.5-5" && mode === "guided")) {
         const graph = publicLesson11Practice(example[mode]).graph;
         previousProps = { ...previousProps, graph: { ...graph, axisLabels: ["x", "y"] } };
@@ -250,7 +257,7 @@ async function upsertActivity(
       // These two tasks also had an earlier published version.
       if (key === "9.2-7" && mode === "independent") {
         earliestProps = {
-          ...props,
+          ...published,
           prompt: prompt.replace(
             " The tree stands upright on level ground. Parts (a) and (b) show the shadow at two different times.",
             "",
@@ -259,7 +266,7 @@ async function upsertActivity(
       }
       if (key === "9.3-4" && mode === "independent") {
         earliestProps = {
-          ...props,
+          ...published,
           prompt: prompt.replace(
             "At time $t=0$, a point on the rim is closest to the machine edge. Its distance from the edge is $10$ inches.",
             "A marked point starts $10$ inches from the machine edge.",
@@ -270,10 +277,10 @@ async function upsertActivity(
   }
   if (mode !== "worked") {
     const beforeLabelChange = (id: string, current: string, previous: string) => {
-      const fields = publicLesson11Practice(example[mode]).fields;
+      const fields = (published as Lesson11PublicProps).fields;
       if (!fields?.some((f) => f.id === id && f.label === current)) return;
       return {
-        ...props,
+        ...published,
         fields: fields.map((f) => (f.id === id ? { ...f, label: previous } : f)),
       };
     };
@@ -303,7 +310,7 @@ async function upsertActivity(
   // An earlier copy differs only in the wording that currentPractice corrects.
   const current = { ...stored, props: currentPractice(lessonKey, stored.props) };
   if (
-    [props, previousProps, earliestProps].some(
+    [props, published, previousProps, earliestProps].some(
       (earlier) =>
         earlier &&
         sameStoredContent(current, { ...authored, props: currentPractice(lessonKey, earlier) }),

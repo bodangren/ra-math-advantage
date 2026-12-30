@@ -134,9 +134,12 @@ export const radicalEquationExtensions: Readonly<
             "x+4-4" + root,
           ),
         ),
-        "independent-isolated": roots("x").flatMap((root) =>
-          bothOrders(root, "15/2", "7.5", "30/4"),
-        ),
+        "independent-isolated": roots("x").flatMap((root) => [
+          ...bothOrders(root, "15/2", "7.5", "30/4"),
+          ...bothOrders("4" + root, "30"),
+          ...bothOrders("2" + root, "15"),
+          ...bothOrders("-4" + root, "-30"),
+        ]),
         "independent-candidate": 225 / 4,
         "independent-original-left": 11 / 2,
         "independent-original-right": -11 / 2,
