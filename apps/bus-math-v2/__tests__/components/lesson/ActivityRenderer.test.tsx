@@ -495,7 +495,7 @@ describe("ActivityRenderer", () => {
     for (const field of screen.getAllByRole("textbox")) {
       expect(field).toHaveAttribute("readonly");
     }
-    expect(screen.queryByText("Recorded when you submit")).toBeNull();
+    expect(screen.getByText(/You cannot send feedback in this preview/i)).toBeVisible();
     expect(screen.queryByRole("button", { name: "Submit feedback" })).toBeNull();
     expect(mockFetch).toHaveBeenCalledTimes(1);
     expect(mockCompletePhase).not.toHaveBeenCalled();
@@ -559,6 +559,35 @@ describe("ActivityRenderer", () => {
     expect(screen.getByText("Sample Quiz")).toBeInTheDocument();
   });
 
+  it.each([
+    ["notebook-organizer", "Sort notes", "Sort notes", "Sort notes"],
+    ["accounting-equation-event", "Buy a laptop", "Buy a laptop", "Buy a laptop"],
+    [
+      "tiered-assessment",
+      "Knowledge Check (ACC-1.1 to ACC-1.7)",
+      "Knowledge Check",
+      "Knowledge Check",
+    ],
+    ["comprehension-quiz", "Loan costs practice", "Loan costs", "Practice"],
+    ["comprehension-quiz", "Loan costs check", "Loan costs", "Check"],
+  ])("shows one task title for %s %s", async (componentKey, displayName, title, expected) => {
+    mockGetActivityComponent.mockReturnValue(
+      ({
+        activity,
+        title: eventTitle,
+      }: {
+        activity?: { props: { title: string } };
+        title?: string;
+      }) => <h2>{activity?.props.title ?? eventTitle}</h2>,
+    );
+    mockFetch.mockResolvedValueOnce(
+      Response.json(buildActivity({ componentKey, displayName, props: { title } })),
+    );
+    render(<ActivityRenderer activityId="test" lessonId="lesson" phaseNumber={3} />);
+    expect(await screen.findByRole("heading", { name: expected })).toBeVisible();
+    expect(screen.queryAllByText(displayName)).toHaveLength(displayName === expected ? 1 : 0);
+  });
+
   it("should render required badge when required prop is true", async () => {
     mockFetch.mockResolvedValueOnce({
       ok: true,
@@ -588,7 +617,7 @@ describe("ActivityRenderer", () => {
       expect(screen.getByText("Required Quiz")).toBeInTheDocument();
     });
 
-    expect(screen.getByText("Required")).toBeInTheDocument();
+    expect(screen.getByText("Required")).not.toHaveClass("bg-destructive");
   });
 
   it.each([401, 403, 404])(
@@ -951,8 +980,8 @@ describe("ActivityRenderer", () => {
     fireEvent.click(screen.getByRole("button", { name: /complete activity/i }));
 
     await waitFor(() => {
-      expect(screen.getByText(/Activity completed!/i)).toBeInTheDocument();
-      expect(screen.getByText(/Phase completion recorded/i)).toBeInTheDocument();
+      expect(screen.getByText("Work saved")).toBeVisible();
+      expect(screen.queryByText(/next phase unlocked|phase completion recorded/i)).toBeNull();
     });
 
     expect(mockUsePhaseCompletion).toHaveBeenCalledWith(
@@ -1073,6 +1102,22 @@ describe("ActivityRenderer", () => {
       expect(mockCompletePhase).not.toHaveBeenCalled();
     });
   });
+  it("does not announce a new save or another phase on a completed quiz", async () => {
+    mockFetch.mockResolvedValueOnce(Response.json(buildActivity()));
+    render(
+      <ActivityRenderer
+        activityId="quiz"
+        lessonId="lesson"
+        phaseNumber={6}
+        initialStatus="completed"
+      />,
+    );
+    expect(await screen.findByText("Test Quiz")).toBeVisible();
+    expect(
+      screen.queryByText(/activity (already )?completed|next phase unlocked|work saved/i),
+    ).toBeNull();
+  });
+
   it("keeps the teacher review status separate from phase completion after reload", async () => {
     mockGetActivityComponent.mockReturnValue(() => <p>Waiting for teacher review</p>);
     mockFetch.mockResolvedValueOnce(
@@ -1092,6 +1137,7 @@ describe("ActivityRenderer", () => {
       />,
     );
     expect(await screen.findByText("Waiting for teacher review")).toBeVisible();
+    expect(screen.getByText("Workbook")).toBeVisible();
     expect(screen.queryByText(/activity (already )?completed/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/next phase unlocked/i)).not.toBeInTheDocument();
   });

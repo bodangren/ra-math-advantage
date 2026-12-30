@@ -203,7 +203,8 @@ describe("PeerCritiqueForm", () => {
       "aria-disabled",
       "true",
     );
-    expect(screen.queryByText(/complete every rating/i)).toBeNull();
+    expect(screen.queryByText(/Enter the group name/i)).toBeNull();
+    expect(screen.getByText("Saved for your teacher.")).toBeVisible();
   });
 
   it("declares the supported practice modes for the family", () => {

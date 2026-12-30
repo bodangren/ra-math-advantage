@@ -27,7 +27,6 @@ import type { QuizReview } from "@/lib/assessments/scoring";
 import type { SpreadsheetData } from "@/components/activities/spreadsheet/SpreadsheetWrapper";
 import type { WorkbookSheet } from "@/lib/activities/spreadsheet-validation";
 import { PhaseCompletionError } from "@/lib/phase-completion/client";
-import type { CompletePhaseResponse } from "@/types/api";
 
 const WorkbookGrid = lazy(() =>
   import("@/components/activities/spreadsheet/WorkbookGrid").then((module) => ({
@@ -154,17 +153,7 @@ export function ActivityRenderer({
   const [remainingWork, setRemainingWork] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
-  const [completionResult, setCompletionResult] = useState<CompletePhaseResponse | null>(() => {
-    if (initialStatus === "completed") {
-      return {
-        success: true,
-        nextPhaseUnlocked: true,
-        message: "Activity already completed",
-        phaseId: "",
-      };
-    }
-    return null;
-  });
+  const [phaseComplete, setPhaseComplete] = useState(initialStatus === "completed");
 
   const { completePhase, isCompleting } = usePhaseCompletion({
     studentId,
@@ -174,15 +163,15 @@ export function ActivityRenderer({
     replayQueue: false,
     disabled: preview,
     linkedStandardId,
-    onSuccess: (response) => {
+    onSuccess: () => {
       setRemainingWork(false);
-      setCompletionResult(response);
+      setPhaseComplete(true);
       setSubmissionError(null);
       // Notify parent to refresh progress
       onStatusChange?.();
     },
     onError: (completionError) => {
-      setCompletionResult(null);
+      setPhaseComplete(false);
       if (
         completionError instanceof PhaseCompletionError &&
         completionError.status === 409 &&
@@ -362,16 +351,15 @@ export function ActivityRenderer({
    * Trigger canonical phase completion flow for activity phases.
    */
   const handleActivityComplete = useCallback(async () => {
-    if (preview || !activity || completionResult?.success) {
+    if (preview || !activity || phaseComplete) {
       return;
     }
 
     setRemainingWork(false);
     setSubmissionError(null);
-    setCompletionResult(null);
     if (onActivitySaved) onActivitySaved(activityId);
     else await completePhase();
-  }, [activity, activityId, completePhase, completionResult, onActivitySaved, preview]);
+  }, [activity, activityId, completePhase, phaseComplete, onActivitySaved, preview]);
 
   const didPayloadCompleteActivity = useCallback((payload: ActivitySubmissionPayload): boolean => {
     return isPracticeSubmissionEnvelope(payload) && payload.status !== "draft";
@@ -451,10 +439,7 @@ export function ActivityRenderer({
     (activity.props as { teacherReview?: boolean }).teacherReview === true;
   const isAccountingEquationEvent = activity.componentKey === ACCOUNTING_EQUATION_EVENT_KEY;
 
-  if (
-    preview &&
-    (activity.componentKey === "spreadsheet" || activity.componentKey === "spreadsheet-evaluator")
-  ) {
+  if (preview && spreadsheet) {
     const { instructions, description, initialData, sheets } = activity.props as {
       instructions?: string;
       description?: string;
@@ -490,6 +475,27 @@ export function ActivityRenderer({
     );
   }
 
+  const props = activity.props as { title?: string };
+  const innerTitle = props.title;
+  const quiz = activity.componentKey === "comprehension-quiz";
+  const shortTitle =
+    quiz &&
+    innerTitle &&
+    (activity.displayName === innerTitle + " practice"
+      ? "Practice"
+      : activity.displayName === innerTitle + " check"
+        ? "Check"
+        : undefined);
+  const hasTitleInside =
+    shortTitle ||
+    (innerTitle &&
+      (activity.componentKey === "tiered-assessment" ||
+        ((quiz ||
+          notebook ||
+          isAccountingEquationEvent ||
+          activity.componentKey === "fill-in-the-blank") &&
+          innerTitle === activity.displayName)));
+
   const trackEdit = () => {
     if (!onActivityEdit || spreadsheet || preview) return;
     setEditNumber((current) => current + 1);
@@ -514,21 +520,18 @@ export function ActivityRenderer({
           trackEdit();
       }}
     >
-      <CardHeader>
-        <div className="flex items-center justify-between">
-          <CardTitle
-            ref={title}
-            tabIndex={-1}
-            className={
-              activity.componentKey === "comprehension-quiz" &&
-              (activity.props as { title?: string }).title === activity.displayName
-                ? "sr-only focus:not-sr-only"
-                : undefined
-            }
-          >
-            {activity.displayName}
-          </CardTitle>
-          {required && <Badge variant="destructive">Required</Badge>}
+      <CardHeader
+        ref={hasTitleInside ? title : undefined}
+        tabIndex={hasTitleInside ? -1 : undefined}
+        aria-label={hasTitleInside ? shortTitle || innerTitle : undefined}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          {!hasTitleInside && (
+            <CardTitle ref={title} tabIndex={-1}>
+              {reviewedWorkbook ? "Workbook" : activity.displayName}
+            </CardTitle>
+          )}
+          {required && <Badge variant="outline">Required</Badge>}
         </div>
         {activity.description && (
           <p className="text-sm text-muted-foreground">{activity.description}</p>
@@ -559,7 +562,7 @@ export function ActivityRenderer({
                   onEdit: trackEdit,
                   onRetry: () => {
                     setSubmissionResult(null);
-                    setCompletionResult(null);
+                    setPhaseComplete(false);
                     setRemainingWork(false);
                     setActivity({ ...activity, eventReview: undefined });
                   },
@@ -568,7 +571,9 @@ export function ActivityRenderer({
                 }
               : {
                   key: activityId + ":" + (activity.quizReview?.attempts ?? 0),
-                  activity,
+                  activity: shortTitle
+                    ? { ...activity, props: { ...props, title: shortTitle } }
+                    : activity,
                   ...(peer && { preview }),
                   ...(notebook && {
                     preview,
@@ -586,23 +591,11 @@ export function ActivityRenderer({
                 },
           )}
         </Suspense>
-        {submitting && !peer && (
-          <Alert>
+        {((submitting && !peer) || isCompleting) && (
+          <p role="status" className="flex items-center gap-2">
             <Loader2 className="h-4 w-4 animate-spin" />
-            <AlertTitle>Submitting answers…</AlertTitle>
-            <AlertDescription>
-              <p>We&apos;re recording your work and calculating your score.</p>
-            </AlertDescription>
-          </Alert>
-        )}
-        {isCompleting && (
-          <Alert>
-            <Loader2 className="h-4 w-4 animate-spin" />
-            <AlertTitle>Completing activity…</AlertTitle>
-            <AlertDescription>
-              <p>Saving your progress and updating your achievements.</p>
-            </AlertDescription>
-          </Alert>
+            {submitting ? "Saving your work…" : "Saving your progress…"}
+          </p>
         )}
         {remainingWork && initialStatus !== "completed" && (
           <p role="status">Work saved. Finish the remaining required activities to continue.</p>
@@ -625,19 +618,14 @@ export function ActivityRenderer({
             </AlertDescription>
           </Alert>
         )}
-        {completionResult && !preview && !reviewedWorkbook && !isAccountingEquationEvent && (
-          <Alert className="border-primary">
-            <AlertTitle className="text-primary">Activity completed!</AlertTitle>
-            <AlertDescription className="text-foreground">
-              <p>{completionResult.message}</p>
-              {completionResult.nextPhaseUnlocked && (
-                <p className="mt-2 font-medium">
-                  Next phase unlocked! Continue to the next section.
-                </p>
-              )}
-            </AlertDescription>
-          </Alert>
-        )}
+        {phaseComplete &&
+          initialStatus !== "completed" &&
+          !preview &&
+          !reviewedWorkbook &&
+          !isAccountingEquationEvent &&
+          !peer &&
+          !submissionResult &&
+          !activity.quizReview && <p role="status">Work saved</p>}
         {required &&
           !preview &&
           !onActivitySaved &&
@@ -645,7 +633,7 @@ export function ActivityRenderer({
           !remainingWork &&
           initialStatus !== "completed" &&
           initialStatus !== "locked" &&
-          !completionResult &&
+          !phaseComplete &&
           !submissionError &&
           !submitting &&
           !isCompleting && (

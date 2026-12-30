@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { LessonRenderer, type Phase } from "@/components/student/LessonRenderer";
 
 const mockRefetch = vi.fn();
@@ -109,9 +109,26 @@ describe("LessonRenderer", () => {
       );
       expect(screen.getByText("Welcome to the lesson")).toBeVisible();
       expect(screen.queryByText(/screenshot|PDF|minimum assessment performance/i)).toBeNull();
-      expect(screen.getAllByText(mockLesson.learningObjectives[0])).toHaveLength(1);
+      expect(screen.queryByText(mockLesson.learningObjectives[0])).toBeNull();
+      expect(screen.queryByText(mockLesson.description)).toBeNull();
     },
   );
+  it("opens labelled lesson help in the page below the phase", () => {
+    render(
+      <LessonRenderer
+        lesson={mockLesson}
+        phases={mockPhases}
+        currentPhaseNumber={1}
+        lessonSlug={mockLesson.slug}
+      />,
+    );
+    const help = screen.getByRole("button", { name: /lesson help/i });
+    expect(help).toHaveTextContent("Lesson help");
+    expect(help.closest(".fixed")).toBeNull();
+    fireEvent.click(help);
+    expect(screen.getByRole("textbox", { name: "Lesson question" }).closest(".fixed")).toBeNull();
+  });
+
   it("shows a capstone review and splits the workbook across two periods", () => {
     const lesson = { ...mockLesson, unitNumber: 9, slug: "capstone-week-1" };
     render(
@@ -139,6 +156,8 @@ describe("LessonRenderer", () => {
       );
 
       expect(screen.getByText("Dashboard")).toBeInTheDocument();
+      expect(screen.getAllByText(mockLesson.learningObjectives[0])).toHaveLength(1);
+      expect(screen.getByText(mockLesson.description)).toBeVisible();
       const titleElements = screen.getAllByText(mockLesson.title);
       expect(titleElements.length).toBeGreaterThan(0);
     });

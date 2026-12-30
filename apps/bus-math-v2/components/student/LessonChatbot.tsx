@@ -14,12 +14,12 @@ interface LessonChatbotProps {
 type ChatState = "closed" | "open" | "loading" | "response" | "error";
 
 /**
- * Renders a floating chatbot widget for asking questions about the current lesson.
+ * Renders a chatbot widget for asking questions about the current lesson.
  *
  * @param props - Component props.
  * @param props.lessonId - The lesson ID for context.
  * @param props.phaseNumber - The current phase number.
- * @returns A floating chat button that expands into a chat card.
+ * @returns A chat button that expands into a chat card.
  */
 export function LessonChatbot({ lessonId, phaseNumber }: LessonChatbotProps) {
   const [chatState, setChatState] = useState<ChatState>("closed");
@@ -91,18 +91,13 @@ export function LessonChatbot({ lessonId, phaseNumber }: LessonChatbotProps) {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className="mt-6 max-w-sm [overflow-wrap:anywhere]">
       {chatState === "closed" ? (
-        <Button
-          onClick={handleOpen}
-          size="icon"
-          className="h-14 w-14 rounded-full shadow-lg"
-          aria-label="Open lesson help"
-        >
-          <MessageCircle className="h-6 w-6" />
+        <Button onClick={handleOpen} variant="outline">
+          <MessageCircle aria-hidden="true" /> Lesson help
         </Button>
       ) : (
-        <Card className="w-80 sm:w-96 shadow-xl">
+        <Card className="w-full">
           <div className="flex items-center justify-between p-4 border-b">
             <h3 className="font-semibold">Lesson Helper</h3>
             <Button
@@ -120,6 +115,7 @@ export function LessonChatbot({ lessonId, phaseNumber }: LessonChatbotProps) {
               <form onSubmit={handleSubmit} className="space-y-2">
                 <Input
                   ref={inputRef}
+                  aria-label="Lesson question"
                   placeholder="Ask a question about this lesson..."
                   value={question}
                   onChange={(e) => setQuestion(e.target.value)}

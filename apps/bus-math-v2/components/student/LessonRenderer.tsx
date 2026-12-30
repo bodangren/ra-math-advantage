@@ -381,21 +381,23 @@ function LessonContent({
         <div className="mb-8">
           {preview && <p className="font-semibold text-primary">Teacher preview</p>}
           <h1 className="text-2xl sm:text-4xl font-bold mb-4">{lesson.title}</h1>
-          {lesson.description && (
+          {currentPhaseNumber === 1 && lesson.description && (
             <p className="text-lg text-muted-foreground mb-4">{lesson.description}</p>
           )}
-          {lesson.learningObjectives && lesson.learningObjectives.length > 0 && (
-            <div className="border rounded-lg p-4 bg-muted/50">
-              <h2 className="font-semibold mb-2">Learning Objectives</h2>
-              <ul className="list-disc list-inside space-y-1">
-                {lesson.learningObjectives.map((objective, index) => (
-                  <li key={index} className="text-sm">
-                    {objective}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+          {currentPhaseNumber === 1 &&
+            lesson.learningObjectives &&
+            lesson.learningObjectives.length > 0 && (
+              <div className="border rounded-lg p-4 bg-muted/50">
+                <h2 className="font-semibold mb-2">Learning Objectives</h2>
+                <ul className="list-disc list-inside space-y-1">
+                  {lesson.learningObjectives.map((objective, index) => (
+                    <li key={index} className="text-sm">
+                      {objective}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           {capstoneReview}
         </div>
 
@@ -562,9 +564,8 @@ function LessonContent({
               )}
           </nav>
         )}
+        {isStudent && <LessonChatbot lessonId={lesson.slug} phaseNumber={currentPhaseNumber} />}
       </div>
-
-      {isStudent && <LessonChatbot lessonId={lesson.slug} phaseNumber={currentPhaseNumber} />}
     </div>
   );
 }
