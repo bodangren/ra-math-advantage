@@ -525,7 +525,7 @@ const explainHistogram = (i: number): Question => {
     [
       ...kinds.map((kind, n) => pick(`Set ${n + 1}`, FITS, FITS[[1, 2, 0][kind]])),
       ["Set 3: start of the first interval", start],
-      ["Set 3: number of intervals that include all the values", k],
+      ["Set 3: number of intervals from the first to the last, also with empty intervals", k],
       [`Set 3: height of the bar for ${low}–${high}`, inside(data, low, high)],
       pick("Correct explanation of the histogram", [right, ...wrong], right),
     ],
@@ -1148,8 +1148,8 @@ const compareFrames = rotate(
     const g = range(1, 4).map(() => 10 * s.int(12, 34));
     const pairs = s.mix([
       ["the required health class for grade 9", [0]],
-      ["the elective art class for grades 11 and 12", [2, 3]],
-      ["the driver class for grades 10 and 11", [1, 2]],
+      ["the required art classes for grades 11 and 12", [2, 3]],
+      ["the required safety classes for grades 10 and 11", [1, 2]],
       ["the graduation meeting for grade 12", [3]],
     ] as [string, number[]][]);
     const full: [string, number[]][] = s.mix([

@@ -273,7 +273,7 @@ const isFunction = rotate(
     const third = [c, b, c + 4, a][i % 4];
     const answer = IS_FUNCTION[i % 2];
     return q(
-      `A relation has exactly four pairs: ${pt([a, u])}, ${pt([b, v])}, ${pt([c, w])} and (k, ${num(w)}). For two values of k, the relation is not a function. Find these two values. Then use k = ${num(third)}.`,
+      `A relation contains only these pairs: ${pt([a, u])}, ${pt([b, v])}, ${pt([c, w])} and (k, ${num(w)}). For two values of k, the relation is not a function. Find these two values. Then use k = ${num(third)}.`,
       [
         ["Smaller value of k", a],
         ["Larger value of k", b],

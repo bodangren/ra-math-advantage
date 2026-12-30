@@ -1749,7 +1749,7 @@ const geometricMean = rotate(
     const [k, m, n] = at(meanData, i + 3);
     const [a, b] = [k * n * n, k * m * m];
     return q(
-      `Part 1: The positive geometric mean of a number and ${times} times this number is ${x * Math.sqrt(times)}. Find the number. Part 2: The geometric mean of ${a} and a positive number b is ${k * m * n}. Find b.`,
+      `Part 1: The geometric mean of a positive number and ${times} times this number is ${x * Math.sqrt(times)}. Find the number. Part 2: The geometric mean of ${a} and a positive number b is ${k * m * n}. Find b.`,
       [
         ["Part 1: the number", x],
         ["Part 2: b", b],

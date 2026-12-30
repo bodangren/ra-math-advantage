@@ -530,7 +530,7 @@ const simplifyFormula = (i: number) => {
   const [out, inside] = root(D);
   const g = gcd(gcd(b, out), 2 * a);
   return q(
-    `Use the Quadratic Formula to solve ${unordered(e, i)}. Write the solutions as x = (P ± S√Q)/R. Make S and R positive. Make Q and R as small as possible.`,
+    `Use the Quadratic Formula to solve ${unordered(e, i)}. Write the solutions as x = (P ± S√Q)/R. Use integers. Make S and R positive. Make Q and R as small as possible.`,
     [
       ["Value of b² − 4ac", D],
       ["P", -b / g],
@@ -1112,7 +1112,7 @@ const sumIdentities = rotate(
       tan: `(tan ${a}° ${op} tan ${b}°)/(1 ${other} tan ${a}° tan ${b}°)`,
     }[f]!;
     return q(
-      `Write ${text} as one trigonometric function of one angle. The angle must be the sum or the difference of the two given angles.`,
+      `Write ${text} as one trigonometric function of one angle. The angle must be the sum or the difference of the two given angles.${f === "cos" && !plus ? " Enter a positive angle." : ""}`,
       [pick("Function", f, ["sin", "cos", "tan"]), ["Angle (degrees)", plus ? a + b : a - b]],
       "Compare the order of the functions and the sign with each sum and difference identity.",
     );

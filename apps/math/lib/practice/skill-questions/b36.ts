@@ -736,7 +736,7 @@ const compareSets = (i: number): Question => {
         `Interquartile range of A minus interquartile range of B (${unit})`,
         round(iqr(f) - iqr(g), 6),
       ],
-      pick("Center and spread", COMPARED, COMPARED[kind]),
+      pick("Center (median) and spread (interquartile range)", COMPARED, COMPARED[kind]),
     ],
     "Put the values of each group in order. Find the five-number summaries. The skew has the name of the side with the longer tail. A difference can be negative.",
   );

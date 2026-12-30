@@ -2092,7 +2092,7 @@ const polyhedra = rotate(
     const article = base === "octagonal" ? "An" : "A";
     const [text, flat, poly] = [
       [
-        `${article} ${base} pyramid stands on the top base of a prism. The base of the pyramid and the top of the prism have the same size and shape. The two solids are glued together`,
+        `A right ${base} pyramid stands on the top base of a right prism. The base of the pyramid and the top of the prism have the same size and shape. The two solids are glued together`,
         2 * n + 1,
         true,
       ],

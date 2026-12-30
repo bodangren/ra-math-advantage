@@ -1,8 +1,8 @@
 // @vitest-environment node
-/** The questions and reports that failed the eighth independent review. */
+/** The questions and reports that failed the eighth and the ninth independent review. */
 import { afterEach, expect, it, vi } from "vitest";
 import { getSkill, prerequisitesOf } from "@/lib/mastery/graph";
-import { question } from "@/lib/practice/skill-questions";
+import { question, skillsWithQuestions } from "@/lib/practice/skill-questions";
 import { FORMS } from "@/lib/practice/skill-questions/types";
 import { at, world } from "./world";
 
@@ -42,7 +42,7 @@ it("gives the least period of each temperature function, so that one model only 
 });
 
 it.each([
-  ["a repeated proof", sas, "im1", 42, 10, 10],
+  ["a repeated proof", sas, "im1", 42, 10, 11],
   ["an earlier temperature question", sinusoid, "precalc", 3, 0, 9],
 ] as const)("does not count %s", async (_, skillId, courseKey, excluded, counted, version) => {
   at(0);
@@ -107,4 +107,66 @@ it("does not ask for the same two compositions again", () => {
     .filter(Boolean);
   expect(rules.length).toBe(FORMS / 2);
   expect(new Set(rules).size).toBe(rules.length);
+});
+
+/** Read a choice such as "−8 ≤ x < −5" or "w ≤ −2 or w ≥ 5". */
+function contains(set: string, x: number): boolean {
+  if (set === "No solution") return false;
+  if (set === "All real numbers") return true;
+  if (set.includes(" or ")) return set.split(" or ").some((part) => contains(part, x));
+  const parts = set.replaceAll("−", "-").split(" ");
+  const values = parts.map((part) => (/^[a-z]$/.test(part) ? x : Number(part)));
+  return parts.every((sign, i) => {
+    if (i % 2 === 0) return true;
+    const [a, b] = [values[i - 1], values[i + 1]];
+    return (/[≤≥]/.test(sign) && a === b) || (/[<≤]/.test(sign) ? a < b : a > b);
+  });
+}
+
+it.each([
+  "math.us-hs.skill.solve-and-compound-inequalities-as-intersections",
+  "math.us-hs.skill.solve-or-compound-inequalities-as-unions",
+])("shows the boundary points in the solution set of %s", (id) => {
+  for (let form = 0; form < FORMS; form++) {
+    const [first, second, [, key, options], [, count]] = question(id, form)!.fields;
+    const integers = Array.from({ length: 21 }, (_, i) => i - 10);
+    expect(integers.filter((x) => contains(String(key), x)).length, `form ${form}`).toBe(count);
+    // One value in each part of the number line and the two boundaries identify a set.
+    const [low, high] = [Number(first[1]), Number(second[1])].sort((a, b) => a - b);
+    const sets = options!.map((option) =>
+      [low - 1, low, (low + high) / 2, high, high + 1].map((x) => contains(option, x)).join(),
+    );
+    expect(new Set(sets).size, `form ${form}`).toBe(6);
+  }
+});
+
+const field = (id: string, form: number, label: RegExp) =>
+  question(id, form)!.fields.find(([name]) => label.test(name))!;
+
+it("counts a pair that the given list states directly", () => {
+  // Given: PQ ≅ ST, PQ ∥ ST and QT ≅ RU. Only the first one is a pair of corresponding parts.
+  for (const form of [13, 45]) expect(field(sas, form, /^Number of pairs/)[1]).toBe(1);
+});
+
+it("has one correct choice where two choices were correct", () => {
+  const id = (title: string) => skillsWithQuestions().find((x) => getSkill(x)!.title === title)!;
+  const segments = id("Write a segment-addition equation or statement from betweenness");
+  for (let form = 0; form < FORMS; form++) {
+    const { prompt, fields } = question(segments, form)!;
+    const given = [...prompt.matchAll(/([A-Z])([A-Z]) = (\d+)/g)];
+    if (!/^Points .* are on one line in this order/.test(prompt) || given.length !== 3) continue;
+    // The third name is the end of the line. Compare the position of the ends of each choice.
+    const place: Record<string, number> = { [given[0][1]]: 0 };
+    for (const [, from, to, length] of given) place[to] = place[from] + Number(length);
+    const [, key, options] = fields[0];
+    const size = (name: string) => place[name[1]] - place[name[0]];
+    expect(
+      options!.filter((x) => size(x) === size(String(key))),
+      `form ${form}`,
+    ).toEqual([key]);
+  }
+  // At t = 0 the ball leaves the roof and is also at its greatest height.
+  expect(field(id("Interpret quadratic roots in context"), 35, /point P/)[2]).not.toContain(
+    "The ball leaves the roof",
+  );
 });

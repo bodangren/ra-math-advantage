@@ -2816,7 +2816,7 @@ const classifySample = (seed: number) => {
           "self",
         ],
         [
-          `The staff puts blank cards near the door for all the ${s.people}. ${size} people choose to complete a card.`,
+          `The staff tells all the ${s.people} that each of them can ask for a card. ${size} people choose to ask for a card and complete it.`,
           "self",
         ],
       ],

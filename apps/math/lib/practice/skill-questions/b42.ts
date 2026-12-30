@@ -566,7 +566,7 @@ const reflectionTheorems = rotate(
     return q(
       `Lines m and n intersect at point P. A ${ccw ? "counterclockwise" : "clockwise"} turn of ${acute}° about P moves line m onto line n. Point A is ${away} cm from P. A is reflected in m and then in n. One rotation gives the same final image. A different pair of intersecting lines gives a rotation of ${other}°.`,
       [
-        ["Angle of the rotation for m and n (degrees)", 2 * acute],
+        ["Angle of the rotation for m and n (degrees, less than 180)", 2 * acute],
         ["Direction of this rotation", TURNS[ccw ? 1 : 0], TURNS],
         ["Distance from P to the final image of A (cm)", away],
         ["Acute angle between the lines of the different pair (degrees)", other / 2],
@@ -1798,7 +1798,7 @@ const plan = (p: Proof, last: Reason, salt: number, i: number, kit: Kit, criteri
   const pairs = p.rows.filter(([s]) => /^(∠?\w+) ≅ /.test(s));
   // A pair with a third segment or triangle is not a pair of corresponding parts.
   const parts = pairs.filter(([s]) => matches(s, p.prove));
-  const direct = parts.filter(([, r]) => r === "given").length;
+  const direct = p.given.filter((s) => matches(s, p.prove)).length;
   const derived = parts.filter(([, r]) => r !== "given");
   return q(
     `${heading(p)}\nMake a plan before you write the proof. Compare the given information with the parts of the two triangles.${criterion ? "" : " Use the definition of congruent triangles: all six pairs of corresponding parts must be congruent."}`,

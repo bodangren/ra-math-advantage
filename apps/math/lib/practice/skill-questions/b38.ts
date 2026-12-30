@@ -1028,7 +1028,7 @@ const SITUATIONS: Situation[] = [
   ],
   [
     "Different planes O and P both contain the different points A and E.",
-    "Planes O and P share a line that contains A and E.",
+    "Each common point of planes O and P is on line AE.",
     POST.planes,
     "The common points of planes O and P are only A and E.",
     "Planes O and P have no other common points.",
@@ -2274,7 +2274,15 @@ const writeStatement = rotate(
   },
   (i) => {
     const names = at(FOURS, i);
-    const [ab, bc, cd] = [2 + ((i * 3) % 9), 4 + ((i * 5) % 11), 3 + ((i * 7) % 8)];
+    // In the second half of each ten, the whole is known and a part is missing.
+    const partMissing = i % 10 >= 5;
+    let [ab, bc] = [2 + ((i * 3) % 9), 4 + ((i * 5) % 11)];
+    const cd = 3 + ((i * 7) % 8);
+    // Two parts with the same length would make two segments correct.
+    if (!partMissing) {
+      if (bc === cd) bc++;
+      while (ab === bc || ab === cd || ab + bc === cd || bc + cd === ab) ab++;
+    }
     const [p, q1, r, s] = names;
     const [whole, one, rest, value, restLength] = [
       [p + s, p + r, r + s, ab + bc + cd, cd],
@@ -2285,8 +2293,6 @@ const writeStatement = rotate(
     ][i % 5] as [string, string, string, number, number];
     const all = [p + q1, q1 + r, r + s, p + r, q1 + s, p + s];
     const others = all.filter((x) => x !== rest && x !== whole && x !== one);
-    // In the second half of each ten, the whole is known and a part is missing.
-    const partMissing = i % 10 >= 5;
     const statement = `Points ${list(names)} are on one line in this order. Complete the statement ${whole} = ${one} + ___.`;
     return q(
       partMissing

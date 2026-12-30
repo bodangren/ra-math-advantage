@@ -604,6 +604,17 @@ Status of the earlier limits on 29 December
 - [ ] The activity interface and the private export still contain `score` and `maxScore`. The review does not block on this item.
 - [ ] A very long history can reach the read limit of Convex. Measure real histories after the release.
 
+### Codex review 9 of 30 December: NOT APPROVED
+
+[Review 9](./codex-review-9.md) examined `abc099691`. It confirmed the corrections of review 8. It found one new blocking defect that all four courses can reach.
+
+- [x] Skills 194 and 196: the choices did not show if a boundary belongs to the solution set. The choices now use the boundaries and symbols of the inequalities. A separate calculation solved all 120 forms. Each form has one correct choice that agrees with the integer count. Skill 190 now says that the circles show the boundary points.
+- [x] Skill 950 requires end behavior from a graph (38) and no longer polynomial work (936).
+- [x] Ten reviewers read the question types of all 1,201 skills. They looked for facts, choices and keys that are not exactly true. They found 22 more faults. In 11 skills a correct student could get an incorrect result. All 22 are corrected.
+- [x] A comparison of all 72,060 questions before and after shows changes only in the affected skills. The keys changed only in skills 416, 426, 944 and 1047.
+- [x] The question version is 11. Earlier answers to the skills with a serious fault do not count.
+- [ ] Eight reviewers read the lesson questions, the AP checks and the AP repair questions. They found 115 faults. In 108 of them a correct answer can be marked wrong. Most are in IM3, where the checker compares some answers with a short list of texts.
+
 ## Work moved or stopped
 
 | Earlier task | Decision | Reason |
