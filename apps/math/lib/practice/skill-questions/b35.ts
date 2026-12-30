@@ -994,8 +994,12 @@ const removeOutlier = rotate(
     const works = [one, two].map((x) => sd(remove(data, x)) < now);
     const verdicts = [`Only ${first}`, `Only ${second}`, "The two students", "Neither student"];
     const verdict = works[0] ? (works[1] ? 2 : 0) : works[1] ? 1 : 3;
+    const removes = (x: number) =>
+      data.filter((value) => value === x).length > 1
+        ? `removes only one value of ${x} and keeps all the other values`
+        : `removes only the value ${x}`;
     return q(
-      `The ${name} (${unit}) are ${list(data)}. Two students want to decrease the standard deviation. ${first} removes only the value ${one}. ${second} removes only the value ${two}. Test each plan. In each step, the values are the entire population. Divide by the number of values.`,
+      `The ${name} (${unit}) are ${list(data)}. Two students want to decrease the standard deviation. ${first} ${removes(one)}. ${second} ${removes(two)}. Test each plan. In each step, the values are the entire population. Divide by the number of values.`,
       [
         [`Standard deviation of all the data, ${HUNDREDTH}`, now],
         [`Standard deviation after the plan of ${first}, ${HUNDREDTH}`, sd(remove(data, one))],

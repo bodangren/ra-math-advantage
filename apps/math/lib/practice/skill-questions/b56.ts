@@ -867,6 +867,28 @@ const constructions = rotate(
 
 // ---------- 940: equivalent representations ----------
 
+/** The rule a(x − p)(x − q)/[(x − r)(x − s)]. The wrong rules have wrong signs or no factor a. */
+const factoredRule = (d: Dice, a: number, top: number[], bottom: number[]): Field => {
+  const rule = (lead: number, above: number, below: number) =>
+    over(
+      product(
+        lead,
+        top.map((r): Zero => [above * r, 1]),
+      ),
+      product(
+        1,
+        bottom.map((r): Zero => [below * r, 1]),
+      ),
+      false,
+    );
+  const correct = rule(a, 1, 1);
+  return [
+    "Factored form of f(x)",
+    correct,
+    d.shuffle([correct, rule(a, -1, -1), rule(1, 1, 1), rule(a, 1, -1)]),
+  ];
+};
+
 const representations = rotate(940, (i, d) => {
   const a = d.pick([2, 3, 4, 5, -2, -3]);
   if (i % 2) {
@@ -879,6 +901,7 @@ const representations = rotate(940, (i, d) => {
     return q(
       `Rewrite f(x) = (${standard(top)})/(${standard(times([-v[0], 1], [-v[1], 1]))}) in factored form. Use this form to find the features of the graph.`,
       [
+        factoredRule(d, a, z, v),
         ["Smaller zero", z[0]],
         ["Larger zero", z[1]],
         ["Smaller vertical asymptote x =", v[0]],
@@ -896,6 +919,7 @@ const representations = rotate(940, (i, d) => {
   return q(
     `Rewrite f(x) = (${standard(top)})/(${standard(times([-h, 1], [-v, 1]))}) in factored form. Use this form to find the features of the graph.`,
     [
+      factoredRule(d, a, [z, h], [h, v]),
       ["Zero", z],
       ["Hole at x =", h],
       ["Vertical asymptote x =", v],

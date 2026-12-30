@@ -617,46 +617,65 @@ const unequalBase = (vary: Vary) => {
 };
 const baseHint =
   "Change of Base Formula: logₐ n = log n / log a. You can use any base for the two logarithms.";
+/** [new base, old base, top and bottom of k]. log of x with the old base = k · log of x with the new base. */
+const logPairs = [
+  [2, 4, 1, 2],
+  [3, 27, 1, 3],
+  [4, 8, 2, 3],
+  [10, 100, 1, 2],
+  [5, 25, 1, 2],
+  [2, 32, 1, 5],
+  [9, 27, 2, 3],
+  [6, 36, 1, 2],
+  [8, 32, 3, 5],
+  [10, 1000, 1, 3],
+  [8, 4, 3, 2],
+  [3, 9, 1, 2],
+  [4, 32, 2, 5],
+  [7, 49, 1, 2],
+  [27, 81, 3, 4],
+  [2, 8, 1, 3],
+  [25, 125, 2, 3],
+  [4, 16, 1, 2],
+  [3, 81, 1, 4],
+  [8, 16, 3, 4],
+  [5, 125, 1, 3],
+  [100, 1000, 2, 3],
+  [2, 16, 1, 4],
+  [27, 9, 3, 2],
+  [4, 64, 1, 3],
+  [9, 243, 2, 5],
+  [1000, 100, 3, 2],
+  [16, 64, 2, 3],
+  [9, 81, 1, 2],
+  [16, 32, 4, 5],
+];
 const rewrittenBase = rotate(
   "rewrite-logarithms-with-the-change-of-base-formula",
   lateKind(
     60,
-    (vary) => {
-      const [a, m] = pick(vary, [
-        [2, 2],
-        [2, 3],
-        [2, 4],
-        [2, 5],
-        [3, 2],
-        [3, 3],
-        [3, 4],
-        [5, 2],
-        [5, 3],
-        [6, 2],
-        [7, 2],
-        [10, 2],
-        [10, 3],
-      ] as const);
+    (vary, found) => {
+      const [a, big, top, bottom] = logPairs[found % logPairs.length];
       const v = between(vary, 2, 20);
-      return v !== m ? { a, m, v } : undefined;
+      return v * top !== bottom ? { a, big, top, bottom, v } : undefined;
     },
-    ({ a, m, v }) => {
-      const [big, x] = [a ** m, log(a, "x")];
+    ({ a, big, top, bottom, v }) => {
+      const x = log(a, "x");
       return q(
         `Write log${lower(big)} x with logarithms of base ${a}, for x > 0. Then write it in the form k · ${x}. Use this form to find log${lower(big)} x for the number x with ${x} = ${v}.`,
         [
           turned(
             `Expression that is equal to log${lower(big)} x`,
-            a + m + v,
+            a + bottom + v,
             `(${x}) / (${log(a, String(big))})`,
             `(${log(a, String(big))}) / (${x})`,
             `${x} − ${log(a, String(big))}`,
             `(${x}) · (${log(a, String(big))})`,
           ),
-          ["k, as an integer or a fraction", 1 / m],
-          [`log${lower(big)} x, as an integer or a fraction`, v / m],
+          ["k, as an integer or a fraction", top / bottom],
+          [`log${lower(big)} x, as an integer or a fraction`, (v * top) / bottom],
         ],
-        `The Change of Base Formula divides the logarithm of the argument by the logarithm of the old base. Find the value of ${log(a, String(big))}.`,
+        `The Change of Base Formula divides the logarithm of the argument by the logarithm of the old base. Find the value of ${log(a, String(big))}.${top === 1 ? "" : ` To do this, write ${a} and ${big} as powers of the same smaller number.`}`,
       );
     },
   ),

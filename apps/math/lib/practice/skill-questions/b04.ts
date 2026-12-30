@@ -1605,33 +1605,56 @@ const literalSolve = (seed: number) => {
     "Use the same steps as for an equation with one variable. Undo each operation in the opposite order. The letter a stays in the answer.",
   );
 };
+type Distributed = [text: string, hint: string, product: string, p: number, r: number];
 const distributiveEquation = (seed: number) => {
   const i = Math.floor(seed / 5);
   const x = (seed % 2 ? -1 : 1) * pick(seed, 7, 9, 1);
   const [k, c, b] = [pick(seed, 5, 4, 2), pick(seed, 7, 8, 1), pick(seed, 5, 9, 3)];
   const m = pick(i, 1, 3, 2);
-  const [text, hint] = [
-    () => [`−${k}(x + ${c}) + ${b} = ${num(-k * (x + c) + b)}`, `Multiply both terms by −${k}`],
-    () => [
+  const [text, hint, product, p, r] = [
+    (): Distributed => [
+      `−${k}(x + ${c}) + ${b} = ${num(-k * (x + c) + b)}`,
+      `Multiply both terms by −${k}`,
+      `−${k}(x + ${c})`,
+      -k,
+      -k * c,
+    ],
+    (): Distributed => [
       `${k}(${m}x − ${c}) + ${b} = ${num(k * (m * x - c) + b)}`,
       `Multiply both terms by ${k}`,
+      `${k}(${m}x − ${c})`,
+      k * m,
+      -k * c,
     ],
-    () => [
+    (): Distributed => [
       `${num(b + 5 - k * (x - c))} = ${b + 5} − ${k}(x − ${c})`,
       `Multiply both terms by −${k}. Check the signs`,
+      `−${k}(x − ${c})`,
+      -k,
+      k * c,
     ],
-    () => [
+    (): Distributed => [
       `${k + 1}(${m}x + ${c}) − ${(k + 1) * m - 1}x = ${num(x + (k + 1) * c)}`,
       "Remove the parentheses. Then combine the terms with x",
+      `${k + 1}(${m}x + ${c})`,
+      (k + 1) * m,
+      (k + 1) * c,
     ],
-    () => [
+    (): Distributed => [
       `(1/${k})(${k * m}x − ${k * c}) + ${b} = ${num(m * x - c + b)}`,
       "Multiply both terms by the fraction",
+      `(1/${k})(${k * m}x − ${k * c})`,
+      m,
+      -c,
     ],
   ][seed % 5]();
   return q(
-    `Solve ${text}.`,
-    [["x", x]],
+    `Solve ${text}. First use the Distributive Property to write ${product} in the form Px + Q. Then solve the equation.`,
+    [
+      ["Value of P (with its sign)", p],
+      ["Value of Q (with its sign)", r],
+      ["x", x],
+    ],
     `First simplify the side with the parentheses. ${hint}. Then undo each operation.`,
   );
 };

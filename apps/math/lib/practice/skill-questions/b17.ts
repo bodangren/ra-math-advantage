@@ -330,13 +330,13 @@ const deviationInContext = rotate(
     const n = 10 + 2 * ((i * 3) % 8);
     const mean = 32 + ((i * 7) % 19);
     const statement = [
-      `The ${measure} are typically about ${deviation} ${unit} from the mean.`,
-      `Square each distance from the mean. Add the squares and divide by ${n}. The result is ${deviation}.`,
-      `No value is more than ${deviation} ${unit} from the mean, and one value is exactly that far from it.`,
-      `The sum of the ${measure} divided by ${n} is ${deviation} ${unit}.`,
+      `It tells how far the ${measure} typically are from the mean.`,
+      `Square each distance from the mean. Add the squares. Divide by ${n}.`,
+      `It is the distance from the mean to the value that is farthest from it.`,
+      `Add the ${measure}. Divide by ${n}.`,
     ][kind];
     return q(
-      `The mean of the ${measure} of ${n} ${things} is ${mean} ${unit}. The squared distances from the mean have a sum of ${n * deviation ** 2}. ${ALL} Find the standard deviation. A student explains it with this statement: “${statement}” Which statistic does this statement describe?`,
+      `The mean of the ${measure} of ${n} ${things} is ${mean} ${unit}. The squared distances from the mean have a sum of ${n * deviation ** 2}. ${ALL} Find the standard deviation. A student describes one statistic of the ${measure} with this statement: “${statement}” Which statistic does this statement describe?`,
       [
         [`Standard deviation (${unit})`, deviation],
         [`Value that is 1 standard deviation above the mean (${unit})`, mean + deviation],

@@ -2147,7 +2147,12 @@ const invertTransformations = rotate(
     );
   },
   (i) => {
-    const A = at(INVERTIBLE, i + 5);
+    // The columns become the rows, because the first case uses the same list.
+    const [[a, b], [c, d]] = at(INVERTIBLE, i + 16);
+    const A: Matrix = [
+      [a, c],
+      [b, d],
+    ];
     const N = inverse(A);
     const input = at(CENTERS, i + 8);
     return q(
@@ -2161,9 +2166,13 @@ const invertTransformations = rotate(
     );
   },
   (i) => {
-    const S = at(INVERTIBLE, i + 8);
+    // The rows change places, because the other cases use the same list.
+    const [[c, d], [a, b]] = at(INVERTIBLE, i + 10);
+    const S: Matrix = [
+      [a, b],
+      [c, d],
+    ];
     const D = det(S);
-    const [[a, b], [c, d]] = S;
     const N = inverse(S);
     const correct = i % 2 === 0;
     // A typical error: the signs of the other two entries do not change.

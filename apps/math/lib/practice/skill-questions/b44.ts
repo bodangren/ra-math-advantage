@@ -1470,7 +1470,7 @@ const parallelogramTests = rotate(
       [3, 0],
       [4, 1],
       [2, 4],
-      [0, 3],
+      [1, 3],
       [2, 1],
       [4, 3],
     ][i % 8];
@@ -1525,7 +1525,7 @@ const parallelogramTests = rotate(
       );
     }
     return q(
-      `Four rods are the sides of a frame ${v.join("")}. Rod ${seg(v[0], v[1])} is ${x} in. long and rod ${seg(v[1], v[2])} is ${y} in. long. You can select the lengths of the other two rods. The frame must be a parallelogram for each shape that the hinges permit. Find the rods and the total length.`,
+      `Four rods are the sides of a frame ${v.join("")}. Rod ${seg(v[0], v[1])} is ${x} in. long and rod ${seg(v[1], v[2])} is ${y} in. long. You can select the lengths of the other two rods. The frame must be a parallelogram for each shape that the hinges permit. The rods do not cross. Find the rods and the total length.`,
       [
         [`Length of ${seg(v[2], v[3])}, in inches`, x],
         [`Length of ${seg(v[0], v[3])}, in inches`, y],

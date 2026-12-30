@@ -2015,7 +2015,9 @@ const sketchFromWords = rotate((i) => {
   const [what, unit] = at(trends, i);
   const s = i % 2 === 0 ? 1 : -1;
   const [r1, t1] = [at([3, 2, 4, 5], i), at([6, 8, 5], i)];
-  const [t2, change] = [at([10, 7, 9, 12], i), at([9, 11, 13, 12, 10], i)];
+  const [t2, move] = [at([10, 7, 9, 12], i), at([9, 11, 13, 12, 10], i)];
+  // If the graph returns to its start value, two options for the right end give the same number.
+  const change = move === r1 * t1 ? move + 3 : move;
   const start = at([30, 40, 50, 60, 45], i) + (s < 0 ? 20 : 0);
   const first = start + s * r1 * t1;
   const second = first - s * change;

@@ -870,9 +870,9 @@ const oneSolution = rotate(
     );
   },
   (i) => {
-    // The function is a(mx − n)² with a root n/m.
+    // The function is a(mx − n)² with a root n/m. The text says that no root is an integer.
     const m = at([2, 3, 4, 2, 5], i);
-    const n = at([1, -5, 7, 3, -1, -7, 9, 11, -3], i);
+    const n = at([1, -5, 7, 3, -1, -7, 7, 11, -3], i);
     const g = gcd(m, n);
     const [u, v] = [m / g, n / g];
     const a = u > 3 ? 1 : at([1, -1, 2], i);
@@ -1058,7 +1058,7 @@ const negativeRootProducts = rotate(
         ...(k * j > 1
           ? ([
               [
-                "Product of the integers before the radicals, when each factor has the form ki√r",
+                "Product of the two integers k, when each factor has the simplest form ki√r (r has no square factor except 1)",
                 k * j,
               ],
             ] as Field[])
@@ -1074,8 +1074,10 @@ const negativeRootProducts = rotate(
     const [A, B] = [k * k * r, s];
     const [c, t] = radical(A * B);
     return q(
-      `Compare two products. P = √(−${A}) · √${B} and Q = √(−${A}) · √(−${B}). ${t === 1 ? "Write P = ci and Q = d." : `Write P = ci√${t} and Q = d√${t}.`} The numbers c and d are integers. They can be negative.`,
+      `Compare two products. P = √(−${A}) · √${B} and Q = √(−${A}) · √(−${B}). First write √(−${A}) = ki√r. The numbers k and r are positive integers. ${SIMPLE} Then ${t === 1 ? "write P = ci and Q = d." : `write P = ci√${t} and Q = d√${t}.`} The numbers c and d are integers. They can be negative.`,
       [
+        ["k", k],
+        ["r", r],
         ["c", c],
         ["d", -c],
       ],

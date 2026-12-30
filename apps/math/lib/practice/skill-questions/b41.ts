@@ -2096,7 +2096,18 @@ const reflections = (seed: number) => {
     ],
   ];
   const [name, move, mistakes, hint] = at(cases, seed);
-  return imageQuestion(seed + i, `Reflect it across ${name}.`, move, mistakes, hint);
+  // The same figure returns with the same axis after 12 forms.
+  const shift: Point = at(
+    [
+      [0, 0],
+      [1, 0],
+      [-1, 1],
+      [0, 1],
+      [1, -1],
+    ],
+    Math.floor(seed / 12),
+  );
+  return imageQuestion(seed + i, `Reflect it across ${name}.`, move, mistakes, hint, shift);
 };
 const diagonalReflections = (seed: number) => {
   const plain = seed % 2 === 0;

@@ -1921,7 +1921,7 @@ const twoRationals = rotate(
     const near = [1, 0.1, 0.01].map((d) => pt(g[1] + d, value(g, g[1] + d)));
     const far = [1000, 100000].map((d) => pt(g[1] + d, value(g, g[1] + d)));
     return q(
-      `Compare two rational functions. The rule of f is f(x) = ${num(f[0])}/${f[1] ? `(${inside(f[1])})` : "x"} ${f[2] > 0 ? "+" : "−"} ${Math.abs(f[2])}. A table of g has the points ${list(near)}. It also has the points ${list(far)}. ${FRACTION}`,
+      `Compare two rational functions. The rule of f is f(x) = ${num(f[0])}/${f[1] ? `(${inside(f[1])})` : "x"} ${f[2] > 0 ? "+" : "−"} ${Math.abs(f[2])}. The rule of g has the form g(x) = a/(x − h) + k. A table of g has the points ${list(near)}. It also has the points ${list(far)}. ${FRACTION}`,
       [
         ["Zero of f: x =", f[1] - f[0] / f[2]],
         [`f(${num(x)})`, value(f, x)],
@@ -2008,7 +2008,7 @@ const twoRationals = rotate(
     );
   },
   (i) => {
-    // f = (px + r)/(sx + t) with values for large inputs. g is described in words.
+    // f = (px + r)/(sx + t). g is described in words.
     const [p, r, s, t, h, k, y] = at(
       [
         [1, 3, 2, -4, -1, 1, 2],
@@ -2026,10 +2026,8 @@ const twoRationals = rotate(
       ],
       i,
     );
-    const f = (x: number) => (p * x + r) / (s * x + t);
-    const show = (x: number) => `f(${num(x)}) ≈ ${num(round(f(x), 4))}`;
     return q(
-      `Compare two rational functions. The rule of f is f(x) = (${line(p, r)})/(${line(s, t)}). A calculator gives ${show(10000)} and ${show(1000000)}. The function g has the asymptotes x = ${num(h)} and y = ${num(k)}. Its y-intercept is ${num(y)}. ${FRACTION}`,
+      `Compare two rational functions. The rule of f is f(x) = (${line(p, r)})/(${line(s, t)}). The function g has the asymptotes x = ${num(h)} and y = ${num(k)}. Its y-intercept is ${num(y)}. ${FRACTION}`,
       [
         ["Zero of f: x =", -r / p],
         ["Horizontal asymptote of f: y =", p / s],
@@ -2037,7 +2035,7 @@ const twoRationals = rotate(
         greater("Which function has the greater y-intercept?", "f", "g", r / t, y),
         higher(p / s, k),
       ],
-      "The outputs for very large inputs come near one number. Use x = 0 for the y-intercept. Use the numerator for the zero.",
+      "For very large inputs, the numbers without x have almost no effect. Use x = 0 for the y-intercept. Use the numerator for the zero.",
     );
   },
 );

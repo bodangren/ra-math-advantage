@@ -264,7 +264,7 @@ const kiteData: [half: number, near: number, side: number, far: number, longSide
   [24, 7, 25, 10, 26],
   [12, 5, 13, 35, 37],
   [20, 21, 29, 48, 52],
-  [24, 18, 30, 32, 40],
+  [12, 16, 20, 35, 37],
   [15, 20, 25, 36, 39],
   [12, 9, 15, 35, 37],
   [24, 10, 26, 18, 30],
@@ -1761,9 +1761,32 @@ const geometricMean = rotate(
 
 // ---------- 543: sides and angles of a rhombus from its diagonals ----------
 
+/** The forms after RIGHT. No multiple of a row by 1, 2 or 3 is in RIGHT or in a different row. */
+const MORE_RIGHT: [number, number, number][] = [
+  [18, 24, 30],
+  [15, 36, 39],
+  [16, 30, 34],
+  [28, 45, 53],
+  [14, 48, 50],
+  [40, 42, 58],
+  [33, 56, 65],
+  [11, 60, 61],
+  [21, 28, 35],
+  [20, 48, 52],
+  [24, 70, 74],
+  [48, 55, 73],
+  [16, 63, 65],
+  [36, 77, 85],
+  [13, 84, 85],
+  [39, 80, 89],
+];
 const rhombusMeasures = (i: number): Question => {
   const [A, B, C, D] = at(QUADS, i);
-  const [short, long, side] = at(RIGHT, i).map((n) => n * (1 + Math.floor(i / 12)));
+  const extra = i - RIGHT.length;
+  const [short, long, side] =
+    extra < 0
+      ? RIGHT[i]
+      : at(MORE_RIGHT, extra).map((n) => n * (1 + Math.floor(extra / MORE_RIGHT.length)));
   // The angle at A between diagonal AC and side AB.
   const [halfAC, halfBD] = i % 2 ? [long, short] : [short, long];
   const t = Math.round((Math.atan(halfBD / halfAC) * 180) / Math.PI);

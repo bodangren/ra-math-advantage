@@ -76,5 +76,5 @@ it("requires both step heights and both boundary choices in IM1 4.6 and IM2 8.6"
     work[3] = piece === "Left" ? "Right" : "Left";
     expect(check(work)?.correct?.slice(0, 4)).toEqual([true, true, false, false]);
   }
-  expect(excluded).toEqual([12, 17, 44, 49, 53]);
+  expect(excluded).toEqual([12, 17, 26, 44, 49, 53]);
 });

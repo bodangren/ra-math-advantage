@@ -294,8 +294,11 @@ const skewedMeasures = rotate(
 
 // ---------- 376: histograms and box plots of the same data ----------
 
-/** The box plot can belong to the histogram. A quartile can be the mean of values from two intervals. */
-function belongs(five: Five, counts: number[], start: number, width: number) {
+/**
+ * The box plot can belong to the histogram. A quartile can be the mean of values from two intervals.
+ * With anyRule, a quartile can be each number between these two values, as in other quartile rules.
+ */
+function belongs(five: Five, counts: number[], start: number, width: number, anyRule = false) {
   const places = counts.flatMap((c, j) => range(c).map(() => j));
   const n = places.length;
   const half = Math.floor(n / 2);
@@ -311,7 +314,8 @@ function belongs(five: Five, counts: number[], start: number, width: number) {
     [places[n - 1], places[n - 1]],
   ].every(([low, high], j) => {
     const least = start + ((low + high) / 2) * width;
-    return five[j] >= least && five[j] < least + width;
+    const extra = anyRule ? ((high - low) / 2) * width : 0;
+    return five[j] >= least - extra && five[j] < least + width + extra;
   });
 }
 const TEMPLATES = [
@@ -359,7 +363,7 @@ const matchDisplays = rotate(
         .map((t) => t[r(0, 3)]);
       const f = h.map((c) => summary(fill(r, c, start, width)));
       const unique = h.every((c, j) =>
-        f.every((five, k) => belongs(five, c, start, width) === (j === k)),
+        f.every((five, k) => belongs(five, c, start, width, j !== k) === (j === k)),
       );
       const which = i % 3;
       return unique && medianBar(h[which]) >= 0 && new Set(f.map(String)).size === 3
@@ -368,7 +372,7 @@ const matchDisplays = rotate(
     });
     const letters = ["A", "B", "C"];
     return q(
-      `Three histograms show the ${measure} of three groups of ${things}, in ${unit}. The five intervals have a width of ${width}. The first interval is ${interval(start, start + width)}. From low to high, the frequencies are ${letters.map((l, j) => `${l}: ${list(hists[j])}`).join("; ")}. Three box plots show the same groups. ${order.map((g, k) => `Plot ${names[k]}: ${marks(fives[g])}.`).join(" ")} Match each histogram with its box plot.`,
+      `Three histograms show the ${measure} of three groups of ${things}, in ${unit}. The five intervals have a width of ${width}. The first interval is ${interval(start, start + width)}. From low to high, the frequencies are ${letters.map((l, j) => `${l}: ${list(hists[j])}`).join("; ")}. Three box plots show the same groups. ${order.map((g, k) => `Plot ${names[k]}: ${marks(fives[g])}.`).join(" ")} ${halves(20)} Match each histogram with its box plot.`,
       [
         [
           `Lower end of the interval that contains the median of ${letters[asked]} (${unit})`,
@@ -393,12 +397,12 @@ const matchDisplays = rotate(
       const f = h.map((c) => summary(fill(r, c, start, width)));
       return h[0].every((c) => c <= 10) &&
         medianBar(h[0]) >= 0 &&
-        f.every((x, k) => belongs(x, h[0], start, width) === (k === 0))
+        f.every((x, k) => belongs(x, h[0], start, width, k > 0) === (k === 0))
         ? { counts: h[0], five: f[0], wrong: f.slice(1) }
         : undefined;
     });
     return q(
-      `The histogram shows the ${measure} of some ${things}, in ${unit}. Bar 1 is for ${interval(start, start + width)}. The other bars continue with the same width. The height of each bar is its frequency. Which box plot shows the same data? Each option gives the minimum, the first quartile, the median, the third quartile and the maximum.`,
+      `The histogram shows the ${measure} of some ${things}, in ${unit}. Bar 1 is for ${interval(start, start + width)}. The other bars continue with the same width. The height of each bar is its frequency. Which box plot shows the same data? Each option gives the minimum, the first quartile, the median, the third quartile and the maximum. ${halves(total(counts))}`,
       [
         ["Number of data values", total(counts)],
         [
@@ -434,14 +438,15 @@ const matchDisplays = rotate(
       const good = found.find((c) => belongs(f, c, 0, 2) && medianBar(c) >= 0);
       if (!good) return undefined;
       const others = [[...good].reverse(), ...found].filter(
-        (c, j, all) => !belongs(f, c, 0, 2) && all.findIndex((x) => String(x) === String(c)) === j,
+        (c, j, all) =>
+          !belongs(f, c, 0, 2, true) && all.findIndex((x) => String(x) === String(c)) === j,
       );
       return others.length > 2
         ? { five: scaled(f, step), counts: good, wrong: others.slice(0, 3) }
         : undefined;
     });
     return q(
-      `The box plot shows the ${measure} of ${n} ${things}, in ${unit}. ${SCALE} A histogram of the same data has five intervals of width ${2 * step} that start at 0. Which list gives the frequencies of the histogram from low to high?`,
+      `The box plot shows the ${measure} of ${n} ${things}, in ${unit}. ${SCALE} A histogram of the same data has five intervals of width ${2 * step} that start at 0. ${halves(n)} Which list gives the frequencies of the histogram from low to high?`,
       [
         [`Median (${unit})`, five[2]],
         [
