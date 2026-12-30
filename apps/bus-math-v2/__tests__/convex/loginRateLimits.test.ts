@@ -278,23 +278,38 @@ describe("loginRateLimits handler", () => {
     });
   });
 
+  it("keeps ten failed checks on one account independent of the rest of the class", async () => {
+    const ctx = createMockCtx();
+    const rows = new Map<string, { _id: string; requestCount: number }>();
+    mockWithIndex.mockImplementation((index, where) => {
+      expect(index).toBe("by_username");
+      const key = where({
+        eq: (key: string, name: string) => {
+          expect(key).toBe("username");
+          return name;
+        },
+      });
+      return { unique: () => rows.get(key) ?? null };
+    });
+    mockInsert.mockImplementation(async (_, data) =>
+      rows.set(data.username, { ...data, _id: data.username }),
+    );
+    mockPatch.mockImplementation(async (id, data) => Object.assign(rows.get(id)!, data));
+    async function check(username: string, success = false) {
+      const attempt = { username, attemptId: crypto.randomUUID() };
+      const result = await checkAndIncrementLoginRateLimitHandler(ctx as never, attempt);
+      if (result.allowed) await finishLoginAttemptHandler(ctx as never, { ...attempt, success });
+      return result.allowed;
+    }
+    for (let i = 0; i < 10; i++) expect(await check("first")).toBe(true);
+    expect(await check("first")).toBe(false);
+    for (let i = 0; i < 6; i++) expect(await check("class" + i)).toBe(true);
+    expect(await check("teacher", true)).toBe(true);
+    expect(rows.get("teacher")?.requestCount).toBe(0);
+    expect(await check("first")).toBe(false);
+  });
+
   describe("cleanupStaleLoginRateLimitsHandler", () => {
-    it("rejects unauthenticated callers", async () => {
-      const ctx = createMockCtx(null, false);
-
-      await expect(cleanupStaleLoginRateLimitsHandler(ctx as never)).rejects.toThrow(
-        "Unauthenticated",
-      );
-    });
-
-    it("rejects non-admin callers", async () => {
-      const ctx = createMockCtx("student");
-
-      await expect(cleanupStaleLoginRateLimitsHandler(ctx as never)).rejects.toThrow(
-        "Unauthorized: admin only",
-      );
-    });
-
     it("deletes only stale entries", async () => {
       const ctx = createMockCtx("admin");
       const now = Date.now();
@@ -318,10 +333,14 @@ describe("loginRateLimits handler", () => {
           updatedAt: staleThreshold - 2000,
         },
       ];
-      mockFilter.mockReturnValue({ take: vi.fn().mockResolvedValue(staleEntries) });
+      const take = vi.fn().mockResolvedValue(staleEntries);
+      mockWithIndex.mockReturnValue({ take });
 
       const result = await cleanupStaleLoginRateLimitsHandler(ctx as never);
 
+      expect(mockGetUserIdentity).not.toHaveBeenCalled();
+      expect(mockWithIndex).toHaveBeenCalledWith("by_window", expect.any(Function));
+      expect(take).toHaveBeenCalledWith(100);
       expect(result.deletedCount).toBe(2);
       expect(mockDelete).toHaveBeenCalledWith("stale_1" as never);
       expect(mockDelete).toHaveBeenCalledWith("stale_2" as never);
@@ -329,7 +348,7 @@ describe("loginRateLimits handler", () => {
 
     it("returns zero when no stale entries exist", async () => {
       const ctx = createMockCtx("admin");
-      mockFilter.mockReturnValue({ take: vi.fn().mockResolvedValue([]) });
+      mockWithIndex.mockReturnValue({ take: vi.fn().mockResolvedValue([]) });
 
       const result = await cleanupStaleLoginRateLimitsHandler(ctx as never);
 

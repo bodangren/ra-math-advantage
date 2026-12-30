@@ -4,25 +4,34 @@ import type { MutationCtx } from "./_generated/server";
 import {
   checkAndIncrement,
   LOGIN_RATE_LIMIT,
-  STALE_ENTRY_THRESHOLD_MS,
+  MATH_LOGIN_RATE_LIMIT,
 } from "@math-platform/rate-limiter";
 
-function findWindow(ctx: MutationCtx, ipHash: string) {
-  return ctx.db
-    .query("login_rate_limits")
-    .withIndex("by_ip", (q) => q.eq("ipHash", ipHash))
-    .unique();
+// Accept the prior Worker's address keys during the backend-first rollout.
+const windowArgs = { username: v.optional(v.string()), ipHash: v.optional(v.string()) };
+type WindowKey = { username?: string; ipHash?: string };
+
+function findWindow(ctx: MutationCtx, { username, ipHash }: WindowKey) {
+  const rows = ctx.db.query("login_rate_limits");
+  if (username && username.length <= 255 && ipHash === undefined)
+    return rows.withIndex("by_username", (q) => q.eq("username", username)).unique();
+  if (ipHash && username === undefined)
+    return rows.withIndex("by_ip", (q) => q.eq("ipHash", ipHash)).unique();
+  throw new Error("Invalid login limit key.");
 }
 
-// Reserve capacity before the credential lookup. The indexed read and the write
-// run in the same Convex transaction, including the first login from an address.
+// Reserve a check before looking up the account, including for an unknown username.
 export async function checkAndIncrementLoginRateLimitHandler(
   ctx: MutationCtx,
-  { ipHash, attemptId }: { ipHash: string; attemptId?: string },
+  { attemptId, ...key }: WindowKey & { attemptId?: string },
 ) {
   const now = Date.now();
-  const existing = await findWindow(ctx, ipHash);
-  const check = checkAndIncrement(existing, LOGIN_RATE_LIMIT, now);
+  const existing = await findWindow(ctx, key);
+  const check = checkAndIncrement(
+    existing,
+    key.username ? MATH_LOGIN_RATE_LIMIT : LOGIN_RATE_LIMIT,
+    now,
+  );
   if (!check.result.allowed) {
     // A lost response still counts until expiry. Stop polling if no check has
     // started or finished in the last 30 seconds.
@@ -43,7 +52,7 @@ export async function checkAndIncrementLoginRateLimitHandler(
   };
   if (!existing) {
     await ctx.db.insert("login_rate_limits", {
-      ipHash,
+      ...key,
       windowStart: now,
       createdAt: now,
       ...update,
@@ -56,7 +65,7 @@ export async function checkAndIncrementLoginRateLimitHandler(
 
 export const checkAndIncrementLoginRateLimit = internalMutation({
   // The previous Worker can still use the original counter during rollout.
-  args: { ipHash: v.string(), attemptId: v.optional(v.string()) },
+  args: { ...windowArgs, attemptId: v.optional(v.string()) },
   returns: v.object({
     allowed: v.boolean(),
     remaining: v.number(),
@@ -68,9 +77,9 @@ export const checkAndIncrementLoginRateLimit = internalMutation({
 
 export async function finishLoginAttemptHandler(
   ctx: MutationCtx,
-  { ipHash, attemptId, success }: { ipHash: string; attemptId: string; success: boolean },
+  { attemptId, success, ...key }: WindowKey & { attemptId: string; success: boolean },
 ) {
-  const existing = await findWindow(ctx, ipHash);
+  const existing = await findWindow(ctx, key);
   // Ignore a retry or a response from an earlier window.
   if (!existing?.pending?.includes(attemptId)) return null;
   await ctx.db.patch(existing._id, {
@@ -82,48 +91,19 @@ export async function finishLoginAttemptHandler(
 }
 
 export const finishLoginAttempt = internalMutation({
-  args: { ipHash: v.string(), attemptId: v.string(), success: v.boolean() },
+  args: { ...windowArgs, attemptId: v.string(), success: v.boolean() },
   returns: v.null(),
   handler: finishLoginAttemptHandler,
 });
 
-/**
- * Removes expired login rate limit entries older than the stale threshold.
- * Requires admin authorization via authenticated identity.
- *
- * @param ctx - Mutation context with database and auth access.
- * @returns An object with the count of deleted entries.
- * @throws {Error} If the user is unauthenticated or not an admin.
- */
+// Scheduled internal calls have no school user identity.
 export async function cleanupStaleLoginRateLimitsHandler(ctx: MutationCtx) {
-  const identity = await ctx.auth.getUserIdentity();
-  if (!identity) throw new Error("Unauthenticated");
-  if (!identity.email) throw new Error("No email in identity");
-  const email = identity.email;
-
-  const profile = await ctx.db
-    .query("profiles")
-    .withIndex("by_username", (q) => q.eq("username", email))
-    .unique();
-  if (!profile || profile.role !== "admin") {
-    throw new Error("Unauthorized: admin only");
-  }
-
-  const now = Date.now();
-  const staleThreshold = now - STALE_ENTRY_THRESHOLD_MS;
-
-  const staleEntries = await ctx.db
+  const expired = await ctx.db
     .query("login_rate_limits")
-    .filter((q) => q.lt(q.field("windowStart"), staleThreshold))
+    .withIndex("by_window", (q) => q.lt("windowStart", Date.now() - MATH_LOGIN_RATE_LIMIT.windowMs))
     .take(100);
-
-  let deletedCount = 0;
-  for (const entry of staleEntries) {
-    await ctx.db.delete(entry._id);
-    deletedCount++;
-  }
-
-  return { deletedCount };
+  for (const row of expired) await ctx.db.delete(row._id);
+  return { deletedCount: expired.length };
 }
 
 export const cleanupStaleLoginRateLimits = internalMutation({

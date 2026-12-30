@@ -3,15 +3,16 @@ import { z } from "zod";
 import { PASSWORD_HASH_ITERATIONS } from "@/lib/auth/constants";
 import { requireActiveRequestSessionClaims } from "@/lib/auth/server";
 import { hashPassword, verifyPassword } from "@/lib/auth/passwords";
+import { setSessionCookie } from "@/lib/auth/session-cookie";
 import { generatePasswordSalt } from "@/lib/auth/session";
 import { getPasswordRequirementText, validatePasswordForRole } from "@/lib/auth/password-policy";
 import { fetchInternalMutation, fetchInternalQuery, internal } from "@/lib/convex/server";
 import type { Id } from "@/convex/_generated/dataModel";
 
 const requestSchema = z.object({
-  currentPassword: z.string().min(1, "Current password is required"),
-  newPassword: z.string().min(1, "New password is required"),
-  confirmPassword: z.string().min(1, "Password confirmation is required"),
+  currentPassword: z.string().max(255).min(1, "Current password is required"),
+  newPassword: z.string().max(255).min(1, "New password is required"),
+  confirmPassword: z.string().max(255).min(1, "Password confirmation is required"),
 });
 
 /**
@@ -67,7 +68,13 @@ export async function POST(request: Request) {
       username: claims.username,
     });
 
-    if (!credential || credential.profileId !== claims.sub) {
+    if (
+      !credential ||
+      credential.profileId !== claims.sub ||
+      ("credentialUpdatedAt" in claims
+        ? claims.credentialUpdatedAt !== credential.updatedAt
+        : Math.floor(credential.updatedAt / 1000) > claims.iat)
+    ) {
       return Response.json({ error: "Credential not found" }, { status: 404 });
     }
 
@@ -86,6 +93,7 @@ export async function POST(request: Request) {
 
     const result = await fetchInternalMutation(internal.auth.changeOwnPassword, {
       profileId: claims.sub as Id<"profiles">,
+      expectedUpdatedAt: credential.updatedAt,
       passwordHash,
       passwordSalt,
       passwordHashIterations: PASSWORD_HASH_ITERATIONS,
@@ -95,13 +103,19 @@ export async function POST(request: Request) {
       return Response.json({ error: "Failed to update password." }, { status: 500 });
     }
 
+    await setSessionCookie({
+      sub: claims.sub,
+      username: claims.username,
+      organizationId: claims.organizationId,
+      role: claims.role,
+      credentialUpdatedAt: result.updatedAt,
+    });
     return Response.json({
       ok: true,
       username: result.username,
       message: "Password updated successfully.",
     });
-  } catch (error) {
-    console.error("Unexpected error in change-password", error);
+  } catch {
     return Response.json({ error: "Unexpected error" }, { status: 500 });
   }
 }

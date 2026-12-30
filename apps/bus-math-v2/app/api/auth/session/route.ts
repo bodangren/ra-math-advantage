@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
 import { SESSION_COOKIE_NAME, getAuthJwtSecret } from "@/lib/auth/constants";
+import { verifyActiveCredential } from "@/lib/auth/server";
 import { verifySessionToken } from "@/lib/auth/session";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import type { Id } from "@/convex/_generated/dataModel";
@@ -22,7 +23,7 @@ export async function GET() {
     }
 
     const claims = await verifySessionToken(token, getAuthJwtSecret());
-    if (!claims) {
+    if (!claims || !(await verifyActiveCredential(claims))) {
       cookieStore.set(SESSION_COOKIE_NAME, "", {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
@@ -60,8 +61,7 @@ export async function GET() {
         updated_at: new Date().toISOString(),
       },
     });
-  } catch (error) {
-    console.error("[session] Unexpected error:", error);
-    return NextResponse.json({ authenticated: false });
+  } catch {
+    return NextResponse.json({ error: "Sign-in service unavailable." }, { status: 503 });
   }
 }

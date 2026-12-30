@@ -270,6 +270,19 @@ describe("POST /api/auth/login", () => {
     }
   });
 
+  it("uses the trimmed account for sign-in limits regardless of forwarding headers", async () => {
+    mockFetchInternalQuery.mockResolvedValue(null);
+    for (const ip of ["192.0.2.1", "192.0.2.2"]) {
+      const request = buildRequest({ username: " learner  ", password: crypto.randomUUID() }, ip);
+      request.headers.set("x-forwarded-for", ip);
+      expect((await POST(request)).status).toBe(401);
+    }
+    for (const [, args] of mockFetchInternalMutation.mock.calls) {
+      expect(args.username).toBe("learner");
+      expect(args).not.toHaveProperty("ipHash");
+    }
+  });
+
   it("returns 429 when rate limited", async () => {
     mockFetchInternalMutation.mockResolvedValue({
       allowed: false,
@@ -297,13 +310,17 @@ describe("POST /api/auth/login", () => {
     expect(mockFetchInternalQuery).not.toHaveBeenCalled();
   });
 
-  it("returns 500 when internal auth lookup fails", async () => {
+  it("releases the reservation and returns 503 when internal auth lookup fails", async () => {
     mockFetchInternalQuery.mockRejectedValue(new Error("Missing CONVEX_DEPLOY_KEY"));
 
     const response = await POST(buildRequest({ username: "demo_student", password: "demo123" }));
     const json = await response.json();
 
-    expect(response.status).toBe(500);
+    expect(response.status).toBe(503);
+    expect(mockFetchInternalMutation).toHaveBeenLastCalledWith(
+      "internal.loginRateLimits.finishLoginAttempt",
+      { ...mockFetchInternalMutation.mock.calls[0][1], success: true },
+    );
     expect(json).toEqual({ error: "Authentication service unavailable" });
     expect(mockCookieSet).not.toHaveBeenCalled();
   });

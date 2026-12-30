@@ -1,3 +1,4 @@
+import { isDemoUsername } from "../lib/auth/demo-user";
 import { activeProfile, assignedStudent, assignRoster } from "./roster";
 import { internalMutation, internalQuery, type MutationCtx } from "./_generated/server";
 import { v } from "convex/values";
@@ -27,6 +28,7 @@ export const getCredentialByUsername = internalQuery({
       username: credential.username,
       role: credential.role,
       organizationId: credential.organizationId,
+      updatedAt: credential.updatedAt,
       passwordHash: credential.passwordHash,
       passwordSalt: credential.passwordSalt,
       passwordHashIterations: credential.passwordHashIterations,
@@ -312,7 +314,7 @@ async function generateUniqueUsername(
 
   for (let attempt = 0; attempt < 50; attempt += 1) {
     const candidate = attempt === 0 ? base : `${base}_${(attempt + 1).toString().padStart(2, "0")}`;
-    if (reserved.has(candidate)) continue;
+    if (reserved.has(candidate) || isDemoUsername(candidate)) continue;
 
     const existing = await ctx.db
       .query("profiles")
@@ -635,7 +637,7 @@ export const resetStudentPassword = internalMutation({
         passwordHashIterations: args.passwordHashIterations,
         role: "student",
         organizationId: teacher.organizationId,
-        updatedAt: now,
+        updatedAt: Math.max(now, existingCredential.updatedAt + 1),
       });
     } else {
       await ctx.db.insert("auth_credentials", {
@@ -651,6 +653,12 @@ export const resetStudentPassword = internalMutation({
         updatedAt: now,
       });
     }
+
+    const limit = await ctx.db
+      .query("login_rate_limits")
+      .withIndex("by_username", (q) => q.eq("username", student.username))
+      .unique();
+    if (limit) await ctx.db.delete(limit._id);
 
     const existingMetadata = asMetadataRecord(student.metadata);
     await ctx.db.patch(student._id, {
@@ -676,6 +684,7 @@ export const resetStudentPassword = internalMutation({
 export const changeOwnPassword = internalMutation({
   args: {
     profileId: v.id("profiles"),
+    expectedUpdatedAt: v.number(),
     passwordHash: v.string(),
     passwordSalt: v.string(),
     passwordHashIterations: v.number(),
@@ -695,7 +704,9 @@ export const changeOwnPassword = internalMutation({
       return { ok: false as const, reason: "credential_not_found" as const };
     }
 
-    const now = Date.now();
+    if (credential.updatedAt !== args.expectedUpdatedAt)
+      return { ok: false as const, reason: "credential_changed" as const };
+    const now = Math.max(Date.now(), credential.updatedAt + 1);
 
     await ctx.db.patch(credential._id, {
       passwordHash: args.passwordHash,
@@ -715,6 +726,7 @@ export const changeOwnPassword = internalMutation({
 
     return {
       ok: true as const,
+      updatedAt: now,
       profileId: profile._id,
       username: profile.username,
       role: profile.role,

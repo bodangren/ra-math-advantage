@@ -29,7 +29,15 @@ vi.mock("@/lib/convex/server", () => ({
   internal: { auth: { getCredentialByUsername: "credential" } },
   fetchInternalQuery: async () => {
     const claims = await mockVerifySessionToken();
-    return claims ? { profileId: claims.sub, username: claims.username, role: claims.role } : null;
+    return claims
+      ? {
+          updatedAt: 1,
+          organizationId: claims.organizationId,
+          profileId: claims.sub,
+          username: claims.username,
+          role: claims.role,
+        }
+      : null;
   },
 }));
 

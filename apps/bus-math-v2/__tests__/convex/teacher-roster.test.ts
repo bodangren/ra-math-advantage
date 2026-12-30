@@ -103,6 +103,9 @@ function classroom(onRead?: (table: string, row: Row) => void) {
       .find((row) => row._id === id) ?? null;
   const db = {
     get,
+    async delete(id: string) {
+      tables.login_rate_limits = tables.login_rate_limits.filter((row) => row._id !== id);
+    },
     query(table: string) {
       let rows = tables[table] ?? [];
       const index = {
@@ -1028,11 +1031,21 @@ it("labels a reset card with the assigned class and school", async () => {
   const { ctx, tables } = classroom();
   tables.organizations = [{ _id: "school", name: "North" }];
   tables.classes[0].name = "Morning";
+  tables.login_rate_limits = [
+    { _id: "one", username: "learner" },
+    { _id: "two", username: "other" },
+  ];
+  await accounts.resetStudentPassword._handler(ctx, {
+    teacherProfileId: "next",
+    studentProfileId: "learner",
+  });
+  expect(tables.login_rate_limits).toHaveLength(2);
   const result = await accounts.resetStudentPassword._handler(ctx, {
     teacherProfileId: "first",
     studentProfileId: "learner",
   });
   expect(result).toMatchObject({ ok: true, className: "Morning", organizationName: "North" });
+  expect(tables.login_rate_limits).toEqual([{ _id: "two", username: "other" }]);
 });
 
 describe("first Daily Practice assignment", () => {
@@ -1440,4 +1453,40 @@ it("requires both the assigned presentation ID and a confirmed teacher score", a
   expect(await view()).toMatchObject(grade(12));
   tables.activities[0].stableActivityId = "another-workbook";
   expect(await view()).toMatchObject(grade(null));
+});
+
+it("rejects a password change verified before a teacher reset", async () => {
+  const { ctx, tables } = classroom();
+  const row = tables.auth_credentials.find((r) => r.profileId === "learner")!;
+  row.updatedAt = 42;
+  const update = {
+    profileId: "learner",
+    expectedUpdatedAt: 41,
+    passwordSalt: "test",
+    passwordHash: "fixture",
+    passwordHashIterations: 120000,
+  };
+  expect(await accounts.changeOwnPassword._handler(ctx, update)).toMatchObject({ ok: false });
+  expect(row.updatedAt).toBe(42);
+  const result = await accounts.changeOwnPassword._handler(ctx, {
+    ...update,
+    expectedUpdatedAt: 42,
+  });
+  expect(result).toMatchObject({ ok: true, updatedAt: row.updatedAt });
+  expect(Number(row.updatedAt)).toBeGreaterThan(42);
+});
+
+it("does not give a student a reserved demo username", async () => {
+  const { ctx } = classroom();
+  const result = await accounts.createStudentAccount._handler(ctx, {
+    teacherProfileId: "first",
+    student: {
+      firstName: "Demo",
+      lastName: "Student",
+      passwordHash: "fixture",
+      passwordSalt: "salt",
+      passwordHashIterations: 120000,
+    },
+  });
+  expect(result).toMatchObject({ ok: true, username: "demo_student_02" });
 });

@@ -33,7 +33,13 @@ vi.mock("@/lib/convex/server", () => ({
   },
 }));
 
+const { setCookie, sign } = vi.hoisted(() => ({
+  setCookie: vi.fn(),
+  sign: vi.fn(async () => "fresh-session"),
+}));
+vi.mock("next/headers", () => ({ cookies: async () => ({ set: setCookie }) }));
 vi.mock("@/lib/auth/session", () => ({
+  signSessionToken: sign,
   generatePasswordSalt: mockGeneratePasswordSalt,
 }));
 vi.mock("@/lib/auth/passwords", () => ({
@@ -75,6 +81,7 @@ describe("POST /api/auth/change-password", () => {
     mockFetchInternalQuery.mockResolvedValue({
       profileId: "profile-1",
       username: "demo_student",
+      updatedAt: 1,
       passwordSalt: "salt-1",
       passwordHashIterations: 120000,
       passwordHash: "hash-1",
@@ -84,6 +91,14 @@ describe("POST /api/auth/change-password", () => {
     mockVerifyPassword.mockResolvedValue(true);
   });
 
+  it("rejects long passwords before dispatching a private action", async () => {
+    const value = crypto.randomUUID().repeat(8);
+    const response = await POST(
+      buildRequest({ currentPassword: value, newPassword: value, confirmPassword: value }),
+    );
+    expect(response.status).toBe(400);
+    expect(mockVerifyPassword).not.toHaveBeenCalled();
+  });
   it("returns 401 when unauthenticated", async () => {
     mockGetRequestSessionClaims.mockResolvedValue(null);
 
@@ -177,6 +192,7 @@ describe("POST /api/auth/change-password", () => {
   it("changes the password when the request is valid", async () => {
     mockFetchInternalMutation.mockResolvedValue({
       ok: true,
+      updatedAt: 2,
       profileId: "profile-1",
       username: "demo_student",
     });
@@ -192,6 +208,16 @@ describe("POST /api/auth/change-password", () => {
 
     expect(response.status).toBe(200);
     expect(json.ok).toBe(true);
+    expect(sign).toHaveBeenCalledWith(
+      expect.objectContaining({ credentialUpdatedAt: 2 }),
+      expect.any(String),
+      43200,
+    );
+    expect(setCookie).toHaveBeenCalledWith(
+      "bm_session",
+      "fresh-session",
+      expect.objectContaining({ httpOnly: true }),
+    );
     expect(json.username).toBe("demo_student");
     expect(mockFetchInternalQuery).toHaveBeenCalledWith("internal.auth.getCredentialByUsername", {
       username: "demo_student",

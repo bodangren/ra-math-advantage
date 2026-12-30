@@ -52,6 +52,7 @@ describe("requireActiveRequestSessionClaims", () => {
     mockFetchInternalQuery.mockResolvedValue({
       id: "cred_123",
       profileId: "profile_123",
+      updatedAt: 1,
       username: "test_student",
       role: "student",
     });

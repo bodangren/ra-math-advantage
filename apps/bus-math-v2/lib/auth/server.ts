@@ -1,3 +1,4 @@
+import { isBlockedDemoAccount } from "./demo-provisioning";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
@@ -83,7 +84,10 @@ export async function requireStudentSessionClaims(
   redirect(buildLoginRedirect(loginRedirectPath));
 }
 
-const verifyActiveCredential: ActiveCredentialVerifier = async (claims) => {
+export const verifyActiveCredential: ActiveCredentialVerifier = async (
+  claims: SessionClaims & { credentialUpdatedAt?: number },
+) => {
+  if (isBlockedDemoAccount(claims.username)) return false;
   const credential = await fetchInternalQuery(internal.auth.getCredentialByUsername, {
     username: claims.username,
   });
@@ -91,7 +95,11 @@ const verifyActiveCredential: ActiveCredentialVerifier = async (claims) => {
     credential !== null &&
     credential.profileId === claims.sub &&
     credential.username === claims.username &&
-    credential.role === claims.role
+    credential.role === claims.role &&
+    (!claims.organizationId || claims.organizationId === credential.organizationId) &&
+    (claims.credentialUpdatedAt === undefined
+      ? Math.floor(credential.updatedAt / 1000) <= claims.iat
+      : claims.credentialUpdatedAt === credential.updatedAt)
   );
 };
 
@@ -99,11 +107,26 @@ export async function requireActiveRequestSessionClaims(
   request: Request,
   unauthorizedMessage = "Unauthorized",
 ): Promise<SessionClaims | Response> {
-  return _requireActiveRequestSessionClaims(request, verifyToken, verifyActiveCredential, {
-    cookieName: SESSION_COOKIE_NAME,
-    unauthorizedMessage,
-    serviceUnavailableMessage: "Credential verification temporarily unavailable",
-  });
+  const claims = await _requireActiveRequestSessionClaims(
+    request,
+    verifyToken,
+    verifyActiveCredential,
+    {
+      cookieName: SESSION_COOKIE_NAME,
+      unauthorizedMessage,
+      serviceUnavailableMessage: "Credential verification temporarily unavailable",
+    },
+  );
+  // An old tab can send its final draft after a different student signs in.
+  // The cookie determines the user. This optional header can only reject a request.
+  const student = request.headers.get("X-Activity-Student");
+  if (student && !(claims instanceof Response) && student !== claims.sub) {
+    return Response.json(
+      { error: "The signed-in account changed. Reload the lesson." },
+      { status: 409 },
+    );
+  }
+  return claims;
 }
 
 export async function requireActiveStudentRequestClaims(

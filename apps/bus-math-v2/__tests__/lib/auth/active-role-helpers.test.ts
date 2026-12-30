@@ -52,10 +52,29 @@ describe("requireActiveRequestSessionClaims", () => {
     vi.clearAllMocks();
   });
 
+  it("rejects stale activity reads and writes from a tab that belongs to another student", async () => {
+    mockFetchInternalQuery.mockResolvedValue({
+      id: "cred_123",
+      profileId: "profile_123",
+      updatedAt: 1,
+      username: "test_user",
+      role: "student",
+    });
+    const token = await makeToken();
+    for (const read of [requireActiveRequestSessionClaims, requireActiveStudentRequestClaims]) {
+      const request = buildRequestWithCookie(token);
+      request.headers.set("X-Activity-Student", "other");
+      expect(await read(request)).toMatchObject({ status: 409 });
+      request.headers.set("X-Activity-Student", "profile_123");
+      expect(await read(request)).toMatchObject({ sub: "profile_123" });
+    }
+  });
+
   it("returns claims when credential is active", async () => {
     mockFetchInternalQuery.mockResolvedValue({
       id: "cred_123",
       profileId: "profile_123",
+      updatedAt: 1,
       username: "test_user",
       role: "student",
     });
@@ -107,6 +126,7 @@ describe("requireActiveStudentRequestClaims", () => {
     mockFetchInternalQuery.mockResolvedValue({
       id: "cred_123",
       profileId: "profile_123",
+      updatedAt: 1,
       username: "test_student",
       role: "student",
     });
@@ -139,6 +159,7 @@ describe("requireActiveStudentRequestClaims", () => {
     mockFetchInternalQuery.mockResolvedValue({
       id: "cred_123",
       profileId: "profile_123",
+      updatedAt: 1,
       username: "test_teacher",
       role: "teacher",
     });
@@ -157,6 +178,7 @@ describe("requireActiveStudentRequestClaims", () => {
     mockFetchInternalQuery.mockResolvedValue({
       id: "cred_123",
       profileId: "profile_123",
+      updatedAt: 1,
       username: "test_admin",
       role: "admin",
     });
@@ -194,6 +216,7 @@ describe("requireActiveTeacherRequestClaims", () => {
     mockFetchInternalQuery.mockResolvedValue({
       id: "cred_123",
       profileId: "profile_123",
+      updatedAt: 1,
       username: "test_teacher",
       role: "teacher",
     });
@@ -213,6 +236,7 @@ describe("requireActiveTeacherRequestClaims", () => {
     mockFetchInternalQuery.mockResolvedValue({
       id: "cred_123",
       profileId: "profile_123",
+      updatedAt: 1,
       username: "test_admin",
       role: "admin",
     });
@@ -245,6 +269,7 @@ describe("requireActiveTeacherRequestClaims", () => {
     mockFetchInternalQuery.mockResolvedValue({
       id: "cred_123",
       profileId: "profile_123",
+      updatedAt: 1,
       username: "test_student",
       role: "student",
     });

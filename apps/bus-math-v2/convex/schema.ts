@@ -604,14 +604,18 @@ export default defineSchema({
   }).index("by_user", ["userId"]),
 
   login_rate_limits: defineTable({
-    ipHash: v.string(),
-    // At most five checks. Older rows contain only the total count.
+    // Keep the previous Worker and its unexpired address windows valid during rollout.
+    ipHash: v.optional(v.string()),
+    username: v.optional(v.string()),
     pending: v.optional(v.array(v.string())),
     requestCount: v.number(),
     windowStart: v.number(),
     createdAt: v.number(),
     updatedAt: v.number(),
-  }).index("by_ip", ["ipHash"]),
+  })
+    .index("by_ip", ["ipHash"])
+    .index("by_username", ["username"])
+    .index("by_window", ["windowStart"]),
 
   api_rate_limits: defineTable({
     userId: v.id("profiles"),
