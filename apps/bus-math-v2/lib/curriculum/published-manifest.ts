@@ -2126,12 +2126,14 @@ function addReviewedInstruction(lesson: PublishedCurriculumLesson): PublishedCur
  * Builds the complete published curriculum manifest from authored and generated lessons.
  * @returns The manifest with all lessons sorted by unit and order index
  */
-export function buildPublishedCurriculumManifest(): PublishedCurriculumManifest {
+export function buildPublishedCurriculumManifest(unitNumber?: number): PublishedCurriculumManifest {
   const unitOneVersions = [BM2_ACCOUNTING_EQUATION_EVENT_LESSON_VERSION, 2, 2, 4, 3, 3, 4, 3, 3, 3, 4];
+  const plans = UNIT_PLANS.filter(plan => unitNumber === undefined || plan.unitNumber === unitNumber);
   const authoredPlanByUnit = buildAuthoredLessonMap();
   const lessons: PublishedCurriculumLesson[] = [];
 
   for (const rawLesson of AUTHORED_UNIT_1_LESSONS) {
+    if (unitNumber !== undefined && rawLesson.lesson.unitNumber !== unitNumber) continue;
     const plan = authoredPlanByUnit.get(rawLesson.lesson.unitNumber);
     if (!plan) {
       throw new Error(`Missing unit plan for Unit ${rawLesson.lesson.unitNumber}`);
@@ -2139,19 +2141,19 @@ export function buildPublishedCurriculumManifest(): PublishedCurriculumManifest 
     lessons.push(validatePublishedCurriculumLesson(normalizeAuthoredLesson(rawLesson, plan)));
   }
 
-  for (const plan of UNIT_PLANS.filter((unit) => AUTHORED_WAVE1_UNIT_NUMBERS.has(unit.unitNumber))) {
+  for (const plan of plans.filter((unit) => AUTHORED_WAVE1_UNIT_NUMBERS.has(unit.unitNumber))) {
     lessons.push(
       ...buildWave1AuthoredLessons(plan).map((lesson) => validatePublishedCurriculumLesson(lesson)),
     );
   }
 
-  for (const plan of UNIT_PLANS.filter((unit) => AUTHORED_WAVE2_UNIT_NUMBERS.has(unit.unitNumber))) {
+  for (const plan of plans.filter((unit) => AUTHORED_WAVE2_UNIT_NUMBERS.has(unit.unitNumber))) {
     lessons.push(
       ...buildWave2AuthoredLessons(plan).map((lesson) => validatePublishedCurriculumLesson(lesson)),
     );
   }
 
-  for (const plan of UNIT_PLANS.filter(
+  for (const plan of plans.filter(
     (unit) =>
       unit.unitNumber !== 1 &&
       !AUTHORED_WAVE1_UNIT_NUMBERS.has(unit.unitNumber) &&
@@ -2162,7 +2164,7 @@ export function buildPublishedCurriculumManifest(): PublishedCurriculumManifest 
     }
   }
 
-  capstoneWeeks.forEach((_, i) => {
+  if (unitNumber === undefined || unitNumber === 9) capstoneWeeks.forEach((_, i) => {
     lessons.push(validatePublishedCurriculumLesson(buildCapstoneLesson(i + 1)));
   });
 
@@ -2216,6 +2218,6 @@ export function buildPublishedCurriculumManifest(): PublishedCurriculumManifest 
  * Builds and returns the published curriculum manifest as a seed plan.
  * @returns The published curriculum manifest
  */
-export function buildPublishedCurriculumSeedPlan() {
-  return buildPublishedCurriculumManifest();
+export function buildPublishedCurriculumSeedPlan(unitNumber?: number) {
+  return buildPublishedCurriculumManifest(unitNumber);
 }

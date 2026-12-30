@@ -4,7 +4,7 @@ import { assignRoster, profileByUsername, schoolExists } from "./roster";
  * Convex curriculum + demo account seed helpers.
  *
  * Usage:
- *   npx convex run seed:seedPublishedCurriculum
+ *   npx convex run seed:publishCurriculum
  *   npx convex run seed:createFirstTeacher
  * See DEVELOPMENT.md for setup and demo restrictions.
  *
@@ -76,13 +76,16 @@ async function ensureCompetencyStandard(
   code: string,
   now: number,
   cache: Map<string, Id<"competency_standards">>,
-  stored: Doc<"competency_standards">[],
 ) {
   const cached = cache.get(code);
   if (cached) {
     return cached;
   }
 
+  const stored = await ctx.db
+    .query("competency_standards")
+    .withIndex("by_code", (q) => q.eq("code", code))
+    .collect();
   if (stored.length > 1) throw new Error("Duplicate competency standard " + code + ".");
   const existing = stored[0];
 
@@ -123,7 +126,6 @@ async function ensureCompetencyStandard(
  * @param ctx - The Convex mutation context.
  * @param activity - The published activity to upsert.
  * @param now - The current timestamp in milliseconds.
- * @param existingActivities - The existing activity docs from the database.
  * @param cache - An in-memory map of previously resolved activity IDs.
  * @returns The Convex ID of the activity.
  */
@@ -131,9 +133,8 @@ async function ensureActivity(
   ctx: MutationCtx,
   activity: PublishedActivity,
   now: number,
-  existingActivities: Omit<Doc<"activities">, "_creationTime">[],
   cache: Map<string, Id<"activities">>,
-  referencedActivityIds: Set<string>,
+  isReferenced: (id: Id<"activities">) => Promise<boolean>,
 ) {
   const signature = activitySignature(activity);
   const cached = cache.get(signature);
@@ -152,10 +153,19 @@ async function ensureActivity(
   const stableActivityId =
     event?.stableActivityId ??
     (isPilot ? pilotSource.activityId : isProject ? activity.key : undefined);
+  const byName = (name: string) =>
+    ctx.db
+      .query("activities")
+      .withIndex("by_display_name", (q) => q.eq("displayName", name))
+      .collect();
+  const existingActivities = await byName(activity.displayName);
   let existing =
     (stableActivityId === undefined
       ? undefined
-      : existingActivities.find((candidate) => candidate.stableActivityId === stableActivityId)) ??
+      : await ctx.db
+          .query("activities")
+          .withIndex("by_stable_activity_id", (q) => q.eq("stableActivityId", stableActivityId))
+          .first()) ??
     existingActivities.find(
       (candidate) =>
         candidate.componentKey === activity.componentKey &&
@@ -163,10 +173,28 @@ async function ensureActivity(
         (candidate.description ?? null) === (activity.description ?? null),
     );
 
-  const prior = beforeCorrection(activity);
-  if (prior && (!existing || activitySignature(existing) !== signature)) {
+  let changed = existing && activitySignature(existing) !== signature;
+  if (changed && !isPilot) {
+    // A previous edition can have the same name and description.
+    const exact = existingActivities.find(
+      (candidate) =>
+        candidate._id !== existing?._id &&
+        candidate.componentKey === activity.componentKey &&
+        activitySignature(candidate) === signature,
+    );
+    if (exact) {
+      existing = exact;
+      changed = false;
+    }
+  }
+  const prior = (!existing || changed) && beforeCorrection(activity);
+  if (prior) {
     const original = activitySignature(prior);
-    const match = existingActivities.find(
+    const candidates =
+      prior.displayName === activity.displayName
+        ? existingActivities
+        : await byName(prior.displayName);
+    const match = candidates.find(
       (row) =>
         row.componentKey === prior.componentKey &&
         row.displayName === prior.displayName &&
@@ -175,34 +203,24 @@ async function ensureActivity(
     if (match) {
       const { displayName, description, props } = activity;
       await ctx.db.patch(match._id, { displayName, description, props, updatedAt: now });
-      Object.assign(match, { displayName, description, props });
       cache.set(signature, match._id);
       return match._id;
     }
   }
-  const changed = existing && activitySignature(existing) !== signature;
   const protectedContent =
-    existing && (event || isProject || referencedActivityIds.has(existing._id));
-  if (changed && protectedContent) {
+    existing && changed && (event || isProject || (await isReferenced(existing._id)));
+  if (protectedContent) {
     // The version 1 notebook predates the pilot. Keep it on its old lesson version.
     if (event || (isPilot && existing?.stableActivityId))
       throw new Error(
         "Changing the published pilot requires a new lesson version and an explicit pilot mapping.",
       );
     // Keep the earlier activity for saved work and the earlier lesson version.
-    existing = existingActivities.find(
-      (candidate) =>
-        candidate.componentKey === activity.componentKey &&
-        candidate.displayName === activity.displayName &&
-        activitySignature(candidate) === signature,
-    );
+    existing = undefined;
   }
 
   if (existing) {
-    if (
-      (changed && !protectedContent) ||
-      (stableActivityId && existing.stableActivityId !== stableActivityId)
-    ) {
+    if (changed || (stableActivityId && existing.stableActivityId !== stableActivityId)) {
       await ctx.db.patch(existing._id, {
         ...(stableActivityId
           ? {
@@ -232,7 +250,6 @@ async function ensureActivity(
     updatedAt: now,
   };
   const activityId = await ctx.db.insert("activities", fields);
-  existingActivities.push({ ...fields, _id: activityId });
 
   cache.set(signature, activityId);
   return activityId;
@@ -302,46 +319,18 @@ function normalizeSectionContent(
   return section.content;
 }
 
-/** Read the course tables once in the publication transaction. Never scan student work. */
-async function readCourse(ctx: MutationCtx) {
-  const [lessons, standards, activities, sections] = await Promise.all([
-    ctx.db.query("lessons").collect(),
-    ctx.db.query("competency_standards").collect(),
-    ctx.db.query("activities").collect(),
-    ctx.db.query("phase_sections").collect(),
-  ]);
-  const [versions, phases, links] = lessons.length
-    ? await Promise.all([
-        ctx.db.query("lesson_versions").collect(),
-        ctx.db.query("phase_versions").collect(),
-        ctx.db.query("lesson_standards").collect(),
-      ])
-    : [[], [], []];
-  const referencedActivityIds = new Set<string>();
-  for (const section of sections)
-    if (section.sectionType === "activity")
-      referencedActivityIds.add(String(section.content.activityId));
-  return {
-    lessons: Map.groupBy(lessons, (row) => row.slug),
-    standards: Map.groupBy(standards, (row) => row.code),
-    versions: Map.groupBy(versions, (row) => row.lessonId),
-    phases: Map.groupBy(phases, (row) => row.lessonVersionId),
-    links: Map.groupBy(links, (row) => row.lessonVersionId),
-    sections: Map.groupBy(sections, (row) => row.phaseVersionId),
-    activities,
-    referencedActivityIds,
-  };
-}
-
 async function upsertPublishedLesson(
   ctx: MutationCtx,
   lesson: PublishedCurriculumLesson,
   now: number,
-  course: Awaited<ReturnType<typeof readCourse>>,
   standardCache: Map<string, Id<"competency_standards">>,
   activityCache: Map<string, Id<"activities">>,
+  isReferenced: (id: Id<"activities">) => Promise<boolean>,
 ) {
-  const savedLessons = course.lessons.get(lesson.slug) ?? [];
+  const savedLessons = await ctx.db
+    .query("lessons")
+    .withIndex("by_slug", (q) => q.eq("slug", lesson.slug))
+    .collect();
   if (savedLessons.length > 1) throw new Error("Duplicate lesson slug " + lesson.slug + ".");
   const existingLesson = savedLessons[0];
   const fields = {
@@ -353,7 +342,12 @@ async function upsertPublishedLesson(
     orderIndex: lesson.orderIndex,
     metadata: lesson.metadata,
   };
-  const versions = existingLesson ? (course.versions.get(existingLesson._id) ?? []) : [];
+  const versions = existingLesson
+    ? await ctx.db
+        .query("lesson_versions")
+        .withIndex("by_lesson", (q) => q.eq("lessonId", existingLesson._id))
+        .collect()
+    : [];
   const latest = resolveLatestPublishedLessonVersion(versions);
   if (latest && latest.version > lesson.version.version)
     throw new Error("A newer published lesson version already exists for " + lesson.slug + ".");
@@ -391,13 +385,7 @@ async function upsertPublishedLesson(
 
   const standardIds = [];
   for (const standard of lesson.standards) {
-    const standardId = await ensureCompetencyStandard(
-      ctx,
-      standard.code,
-      now,
-      standardCache,
-      course.standards.get(standard.code) ?? [],
-    );
+    const standardId = await ensureCompetencyStandard(ctx, standard.code, now, standardCache);
     standardIds.push({ standardId, isPrimary: standard.isPrimary });
   }
 
@@ -406,9 +394,21 @@ async function upsertPublishedLesson(
     lessonVersionId,
     standardIds,
     now,
-    course.links.get(lessonVersionId) ?? [],
+    existingVersion
+      ? await ctx.db
+          .query("lesson_standards")
+          .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", lessonVersionId))
+          .collect()
+      : [],
   );
-  const existingPhases = course.phases.get(lessonVersionId) ?? [];
+  const existingPhases = existingVersion
+    ? await ctx.db
+        .query("phase_versions")
+        .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", lessonVersionId))
+        .collect()
+    : [];
+  if (new Set(existingPhases.map((p) => p.phaseNumber)).size !== existingPhases.length)
+    throw new Error("Duplicate phase number for " + lesson.slug + ".");
   if (
     existingPhases.some(
       (phase) => !lesson.phases.some((planned) => planned.phaseNumber === phase.phaseNumber),
@@ -419,14 +419,7 @@ async function upsertPublishedLesson(
 
   const activityIdByLogicalKey = new Map<string, Id<"activities">>();
   for (const activity of lesson.activities) {
-    const activityId = await ensureActivity(
-      ctx,
-      activity,
-      now,
-      course.activities,
-      activityCache,
-      course.referencedActivityIds,
-    );
+    const activityId = await ensureActivity(ctx, activity, now, activityCache, isReferenced);
     activityIdByLogicalKey.set(activity.key, activityId);
   }
 
@@ -436,7 +429,10 @@ async function upsertPublishedLesson(
         (candidate) => candidate.phaseNumber === phase.phaseNumber,
       );
       if (!savedPhase) throw new Error("Adding published phases requires a new lesson version.");
-      const savedSections = course.sections.get(savedPhase._id) ?? [];
+      const savedSections = await ctx.db
+        .query("phase_sections")
+        .withIndex("by_phase_version", (q) => q.eq("phaseVersionId", savedPhase._id))
+        .collect();
       savedSections.sort((a, b) => a.sequenceOrder - b.sequenceOrder);
       const savedContent = savedSections.map((section) => ({
         sectionType: section.sectionType,
@@ -515,34 +511,63 @@ async function upsertPublishedLesson(
   return lessonId;
 }
 
-/**
- * Seeds the full published curriculum from the manifest by upserting every
- * lesson, its standards, activities, phases, and sections.
- * @param ctx - The Convex mutation context.
- * @returns A summary with status, lesson count, and seeded lesson IDs.
- */
-async function seedPublishedCurriculumHandler(ctx: MutationCtx) {
-  const now = Date.now();
-  const seedPlan = buildPublishedCurriculumSeedPlan();
-  const course = await readCourse(ctx);
+/** Write one reviewed group. The caller selects the unit, never the content. */
+export async function publishLessons(ctx: MutationCtx, lessons: PublishedCurriculumLesson[]) {
   const standardCache = new Map<string, Id<"competency_standards">>();
   const activityCache = new Map<string, Id<"activities">>();
-
+  // Look up legacy references only if an activity changed. Share this read within the transaction.
+  let references: Set<string> | undefined;
+  async function isReferenced(id: Id<"activities">) {
+    if (!references) {
+      const sections = await ctx.db
+        .query("phase_sections")
+        .withIndex("by_section_type", (q) => q.eq("sectionType", "activity"))
+        .collect();
+      references = new Set(sections.map((s) => String(s.content.activityId)));
+    }
+    return references.has(id);
+  }
   const lessonIds: Id<"lessons">[] = [];
-  for (const lesson of seedPlan.lessons) {
+  const now = Date.now();
+  for (const lesson of lessons) {
     lessonIds.push(
-      await upsertPublishedLesson(ctx, lesson, now, course, standardCache, activityCache),
+      await upsertPublishedLesson(ctx, lesson, now, standardCache, activityCache, isReferenced),
     );
   }
-
-  return {
-    status: "seeded",
-    lessonCount: seedPlan.lessons.length,
-    instructionalUnitCount: seedPlan.instructionalUnitCount,
-    capstoneLessonCount: seedPlan.capstoneLessonCount,
-    lessonIds,
-  };
+  return lessonIds;
 }
+
+export const publishUnit = internalMutation({
+  args: { unitNumber: v.number() },
+  returns: v.array(v.id("lessons")),
+  handler: async (ctx, { unitNumber }) => {
+    const { lessons } = buildPublishedCurriculumSeedPlan(unitNumber);
+    if (lessons.length !== (unitNumber === 9 ? 13 : 11))
+      throw new Error("Incomplete unit " + unitNumber);
+    return publishLessons(ctx, lessons);
+  },
+});
+
+export const publishCurriculum = internalAction({
+  args: {},
+  handler: async (ctx) => {
+    const lessonIds: Id<"lessons">[] = [];
+    for (let unitNumber = 1; unitNumber <= 9; unitNumber++) {
+      const ids: Id<"lessons">[] = await ctx.runMutation(internal.seed.publishUnit, { unitNumber });
+      if (ids.length !== (unitNumber === 9 ? 13 : 11) || ids.some((id) => !id))
+        throw new Error("Incomplete unit " + unitNumber);
+      lessonIds.push(...ids);
+    }
+    if (new Set(lessonIds).size !== 101) throw new Error("Incomplete curriculum");
+    return {
+      status: "seeded",
+      lessonCount: lessonIds.length,
+      instructionalUnitCount: 8,
+      capstoneLessonCount: 13,
+      lessonIds,
+    };
+  },
+});
 
 /**
  * Throws if the current authenticated user is not an admin.
@@ -671,10 +696,7 @@ export const saveFirstTeacher = internalMutation({
   },
 });
 
-export const seedPublishedCurriculum = internalMutation({
-  args: {},
-  handler: seedPublishedCurriculumHandler,
-});
+export const seedPublishedCurriculum = publishCurriculum;
 
 export const seedUnit1Lesson1 = seedPublishedCurriculum;
 

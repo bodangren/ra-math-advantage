@@ -147,6 +147,7 @@ export default defineSchema({
     content: v.record(v.string(), v.any()),
     createdAt: v.number(),
   })
+    .index("by_section_type", ["sectionType"])
     .index("by_phase_version", ["phaseVersionId"])
     .index("by_phase_version_and_sequence", ["phaseVersionId", "sequenceOrder"]),
 
@@ -183,6 +184,7 @@ export default defineSchema({
     updatedAt: v.number(),
   })
     .index("by_standard", ["standardId"])
+    .index("by_display_name", ["displayName"])
     .index("by_stable_activity_id", ["stableActivityId"]),
 
   student_competency: defineTable({

@@ -22,12 +22,8 @@ type Row = Record<string, unknown> & { _id: string };
 type SeedHandler = (ctx: MutationCtx, args: Record<string, never>) => Promise<unknown>;
 
 async function loadSeedHandler(): Promise<SeedHandler> {
-  const source = await vi.importActual<Record<string, unknown>>("@/convex/seed");
-  const mutation = source.seedPublishedCurriculum as { _handler?: unknown } | undefined;
-  if (typeof mutation?._handler !== "function") {
-    throw new Error("BM2 must export seedPublishedCurriculum with a Convex mutation handler.");
-  }
-  return mutation._handler as SeedHandler;
+  const { publishLessons } = await vi.importActual<typeof import("@/convex/seed")>("@/convex/seed");
+  return (ctx) => publishLessons(ctx, buildPublishedCurriculumSeedPlan().lessons);
 }
 
 function pilotSourcePlan() {
@@ -424,14 +420,54 @@ it("reads each section once on repeat publication and keeps unchanged standard l
   const links = structuredClone(tables.lesson_standards);
   const query = vi.spyOn(ctx.db, "query");
   await handler(ctx, {});
-  expect(query.mock.calls.filter(([table]) => table === "phase_sections").length).toBe(1);
+  expect(query.mock.calls.filter(([table]) => table === "phase_sections").length).toBe(
+    tables.phase_versions.length,
+  );
   expect(tables.lesson_standards).toEqual(links);
   const reads = query.mock.calls.map(([table]) => table);
-  expect(reads.length).toBe(new Set(reads).size);
+  expect(reads.filter((t) => t === "lesson_versions")).toHaveLength(101);
   expect(reads).not.toContain("student_progress");
   expect(reads).not.toContain("activity_submissions");
 });
 
+it("checks legacy activity references only once when publishing a new edition", async () => {
+  const seed = await loadSeedHandler();
+  const { ctx, tables } = createHarness();
+  await seed(ctx, {});
+  const earlier = tables.activities
+    .filter((a) => a.componentKey === "comprehension-quiz")
+    .slice(0, 2);
+  for (const a of earlier) a.props = { changed: true };
+  for (const version of tables.lesson_versions) version.version = 0;
+  const old = structuredClone(earlier);
+  const query = vi.spyOn(ctx.db, "query");
+  await seed(ctx, {});
+  expect(earlier).toEqual(old);
+  expect(query.mock.calls.filter(([table]) => table === "phase_sections")).toHaveLength(1);
+});
+it("uses the exact edition on repeat instead of reading all references for an older namesake", async () => {
+  const seed = await loadSeedHandler();
+  const { ctx, tables } = createHarness();
+  await seed(ctx, {});
+  const current = tables.activities.find(
+    (a) => a.componentKey === "comprehension-quiz" && !a.stableActivityId,
+  )!;
+  const earlier = { ...current, _id: "earlier", props: { changed: true } };
+  tables.activities.unshift(earlier);
+  tables.phase_sections.push({
+    _id: "earlierSection",
+    phaseVersionId: "earlierPhase",
+    sectionType: "activity",
+    content: { activityId: "earlier" },
+  });
+  const old = structuredClone(tables);
+  const query = vi.spyOn(ctx.db, "query");
+  await seed(ctx, {});
+  expect(tables).toEqual(old);
+  expect(query.mock.calls.filter(([table]) => table === "phase_sections")).toHaveLength(
+    tables.phase_versions.length,
+  );
+});
 it("makes no writes on a repeat publication, even after object keys change order", async () => {
   const seed = await loadSeedHandler();
   const { ctx, tables } = createHarness();
@@ -502,7 +538,7 @@ it("does not choose between duplicate lesson version numbers", async () => {
   await expect(seed(ctx, {})).rejects.toThrow(/duplicate|Expected one/i);
 });
 
-it.each(["lessons", "competency_standards"])(
+it.each(["lessons", "competency_standards", "phase_versions"])(
   "rejects ambiguous published rows in %s",
   async (table) => {
     const handler = await loadSeedHandler();
@@ -855,6 +891,49 @@ describe("Business Math class provisioning", () => {
     expect(await assign()).toMatchObject({ added: 0, inactive: 1 });
     expect(JSON.stringify(tables)).toBe(saved);
   });
+  it("restarts an interrupted publication without duplicates or changes to saved work", async () => {
+    const { ctx, api, tables } = await rosterFixture();
+    const publish = api.publishCurriculum;
+    expect(publish).toHaveProperty("isAction", true);
+    expect(publish).toHaveProperty("isInternal", true);
+    expect(api.publishUnit).toHaveProperty("isMutation", true);
+    expect(api.publishUnit).toHaveProperty("isInternal", true);
+    const run = vi.fn(
+      async (ref: FunctionReference<"mutation", "internal">, args: { unitNumber: number }) => {
+        expect(getFunctionName(ref)).toBe("seed:publishUnit");
+        if (args.unitNumber === 4 && run.mock.calls.length === 4) throw Error("interrupted");
+        return api.publishUnit._handler(ctx, args);
+      },
+    );
+    Object.assign(ctx, { runMutation: run });
+    await expect(publish._handler(ctx, {})).rejects.toThrow("interrupted");
+    expect(tables.lessons).toHaveLength(33);
+    const saved = structuredClone(tables.phase_sections);
+    tables.student_progress = [{ _id: "old", phaseId: tables.phase_versions[0]._id }];
+    await expect(publish._handler(ctx, {})).resolves.toMatchObject({
+      status: "seeded",
+      lessonCount: 101,
+      instructionalUnitCount: 8,
+      capstoneLessonCount: 13,
+    });
+    expect(tables.phase_sections.slice(0, saved.length)).toEqual(saved);
+    expect(tables.lessons).toHaveLength(101);
+    expect(tables.lesson_versions).toHaveLength(101);
+    const snapshot = structuredClone(tables);
+    await publish._handler(ctx, {});
+    expect(tables).toEqual(snapshot);
+    run.mockResolvedValueOnce([]);
+    await expect(publish._handler(ctx, {})).rejects.toThrow(/incomplete/i);
+  });
+  it("builds exactly the same course by unit", () => {
+    const full = buildPublishedCurriculumSeedPlan();
+    const parts = Array.from(
+      { length: 9 },
+      (_, i) => buildPublishedCurriculumSeedPlan(i + 1).lessons,
+    ).flat();
+    expect(parts.length).toBe(101);
+    expect(parts).toEqual(full.lessons);
+  });
   it("lets the operator publish on a blank deployment without an app identity", async () => {
     const { ctx, api, tables } = await rosterFixture();
     ctx.auth.getUserIdentity = async () => null;
@@ -862,6 +941,9 @@ describe("Business Math class provisioning", () => {
     tables.auth_credentials = [];
     expect(api.seedPublishedCurriculum).toHaveProperty("isInternal", true);
     expect(api.seedUnit1Lesson1).toHaveProperty("isInternal", true);
+    Object.assign(ctx, {
+      runMutation: (_ref: unknown, args: unknown) => api.publishUnit._handler(ctx, args),
+    });
     await api.seedPublishedCurriculum._handler(ctx, {});
     expect(tables.lessons).toHaveLength(101);
     expect(tables.profiles).toHaveLength(0);
