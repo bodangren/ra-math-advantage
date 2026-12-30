@@ -130,7 +130,7 @@ it("publishes four plot slots and table labels without answers", () => {
   ).toBe(true);
 });
 
-it("separates equivalent zero equations from the related function and table", () => {
+it("requires coefficient 3 in the zero equation and the related function for the given table", () => {
   const practice = lesson12Examples[0].independent;
   const activity = {
     id: "lesson12-test",
@@ -152,14 +152,12 @@ it("separates equivalent zero equations from the related function and table", ()
   for (const [id, good, bad] of [
     [
       "zero-form",
+      ["0 = 3x² − 12x + 12", "12 - 12x + 3x² = 0"],
       [
         "0 = x² − 4x + 4",
-        "12 - 12x + 3x² = 0",
         "1.5x² − 6x + 6 = 0",
         "0=0.1x²-0.4x+0.4",
         "0=.1x²-.4x+.4",
-      ],
-      [
         "0 = -x² + 4x - 4",
         "0 = x² − 4x + 5",
         "y = 3x² − 12x + 12",

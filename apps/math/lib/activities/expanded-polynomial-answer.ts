@@ -3,7 +3,9 @@ type Fraction = { numerator: bigint; denominator: bigint };
 const decimal = String.raw`(?:\d+(?:\.\d*)?|\.\d+)`;
 const coefficientPrefix = new RegExp(`^(${decimal})(?:/(${decimal}))?`);
 const trailingDivisor = new RegExp(`/(${decimal})$`);
-const parenthesizedFraction = new RegExp(`(^|[+-])\\((${decimal}/${decimal})\\)`, "g");
+// The original reader also removed parentheses next to digits. Replay saved marks only.
+const earlierFraction = new RegExp(`(^|[+-])\\((${decimal}/${decimal})\\)`, "g");
+const parenthesizedFraction = new RegExp(`(^|[+-])\\((${decimal}/${decimal})\\)(?![\\d.^(])`, "g");
 const superscripts = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 
 function decimalFraction(text: string): Fraction {
@@ -23,7 +25,7 @@ function withoutRedundantParentheses(text: string) {
     .replace(/(?<=\d)\*?\(([A-Za-z](?:\^\d+)?)\)/g, "$1")
     .replace(/\(([A-Za-z])\)(?=\^)/g, "$1")
     // Combine the two signs in a+(-b) and a-(-b).
-    .replace(/([+-])\(([+-]?)([^()+-]+)\)(?![\^A-Za-z\d(*/])/g, (_, sign, inner, term) =>
+    .replace(/([+-])\(([+-]?)([^()+-]+)\)(?![\^A-Za-z\d.(*/])/g, (_, sign, inner, term) =>
       (sign === "-") !== (inner === "-") ? "-" + term : "+" + term,
     )
     .replace(/([+-])\(([+-])(\d+(?:\.\d+)?(?:\/\d+)?)\)(?=[A-Za-z])/g, (_, sign, inner, number) =>
@@ -35,7 +37,7 @@ function withoutRedundantParentheses(text: string) {
   return result.replace(/(^|[+-])([A-Za-z](?:\^\d+)?)\*(\d+(?:\.\d+)?)(?=$|[+-])/g, "$1$3$2");
 }
 
-function readTerms(raw: string, authored = false): Map<string, Fraction> | null {
+function readTerms(raw: string, authored = false, earlier = false): Map<string, Fraction> | null {
   if (!raw || raw.length > 512 || /[\d.]\s+[\d.]/.test(raw) || /[⁰¹²³⁴⁵⁶⁷⁸⁹]\s*\d/.test(raw))
     return null;
   const text = raw
@@ -46,8 +48,8 @@ function readTerms(raw: string, authored = false): Map<string, Fraction> | null 
       /[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,
       (digits) => "^" + Array.from(digits, (digit) => superscripts.indexOf(digit)).join(""),
     )
-    .replace(parenthesizedFraction, "$1$2");
-  const expression = authored ? text : withoutRedundantParentheses(text);
+    .replace(earlier ? earlierFraction : parenthesizedFraction, "$1$2");
+  const expression = authored || earlier ? text : withoutRedundantParentheses(text);
   const terms = expression.match(/[+-]?[^+-]+/g);
   if (!terms || terms.join("") !== expression) return null;
 
@@ -145,6 +147,7 @@ export function matchesExpandedPolynomial(
   raw: unknown,
   expected: string,
   functionForm = false,
+  earlier = false,
 ): boolean {
   const requiredSides = expected.split("=");
   if (requiredSides.length === 2) {
@@ -152,7 +155,9 @@ export function matchesExpandedPolynomial(
     const inputSides = raw.replace(/(?<=\d),(?=\d{3}(?:\D|$))/g, "").split("=");
     return (
       inputSides.length === 2 &&
-      requiredSides.every((side, index) => matchesExpandedPolynomial(inputSides[index], side))
+      requiredSides.every((side, index) =>
+        matchesExpandedPolynomial(inputSides[index], side, false, earlier),
+      )
     );
   }
   if (typeof raw !== "string" && (typeof raw !== "number" || !Number.isFinite(raw))) return false;
@@ -164,7 +169,7 @@ export function matchesExpandedPolynomial(
         ? expandedFunctionExpression(raw)
         : raw;
   if (input === undefined) return false;
-  const actual = readTerms(input);
+  const actual = readTerms(input, false, earlier);
   const target = readTerms(expected, true);
   if (!actual || !target || actual.size !== target.size) return false;
   for (const [key, coefficient] of target) {

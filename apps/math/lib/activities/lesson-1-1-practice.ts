@@ -76,6 +76,8 @@ type Lesson11Field = {
   answerFormat?:
     | "exactX"
     | "exactY"
+    | "fraction"
+    | "fractionOrSixPlaces"
     | "exactValue"
     | "percent"
     | "midline"
@@ -173,6 +175,7 @@ type FamilyRegression = {
 
 export type Lesson11Practice = {
   prompt: string;
+  caseSensitive?: boolean;
   fields: Lesson11Field[];
   alternateRationalization?: Record<string, string[]>;
   graph?: Lesson11Graph;
@@ -609,7 +612,7 @@ export function normalizeFraction(value: string): string | null {
   return `${negative ? "-" : ""}${numerator}/${denominator}`;
 }
 
-function matchesClosedRay(raw: unknown, forms: string[]) {
+function matchesClosedRay(raw: unknown, forms: string[], earlier: boolean) {
   if (typeof raw !== "string" || raw.length > 240 || /[\d.]\s+[\d.]|\$|usd|dollars/i.test(raw)) {
     return false;
   }
@@ -619,7 +622,7 @@ function matchesClosedRay(raw: unknown, forms: string[]) {
   const actual = text.match(number)?.[0];
   const expected = forms[0]?.match(number)?.[0];
   if (!actual || !expected || !forms.includes(text.replace(actual, expected))) return false;
-  return matchesExpandedPolynomial(normalizeFraction(actual) ?? actual, expected);
+  return matchesExpandedPolynomial(normalizeFraction(actual) ?? actual, expected, false, earlier);
 }
 
 // Some tasks ask for a direction in words. Others store the same shift as a signed number.
@@ -650,11 +653,12 @@ function matches(
   expected: ExpectedAnswer,
   functionForm = false,
   positiveScale = false,
+  earlier = false,
 ): boolean {
   if (typeof expected === "number") return Math.abs(lesson11NumericInput(raw) - expected) <= 1e-8;
   if (!Array.isArray(expected) && typeof expected === "object") {
     if ("polynomial" in expected)
-      return matchesExpandedPolynomial(raw, expected.polynomial, functionForm);
+      return matchesExpandedPolynomial(raw, expected.polynomial, functionForm, earlier);
     return Math.abs(lesson11NumericInput(raw) - expected.value) <= expected.tolerance;
   }
   if (typeof raw !== "string" || raw.length > 240) return false;
@@ -798,6 +802,52 @@ function testPointChecks(
   };
 }
 
+// Enforce the requested form before any equivalent-answer path can award credit.
+function breaksStatedForm(field: Lesson11Field, raw: unknown, parsed: unknown, omitUnits: boolean) {
+  if ((typeof raw !== "string" && typeof raw !== "number") || field.options) return false;
+  const { label, answer } = field;
+  const input = normalizeMathInput(String(raw)).trim().replaceAll("÷", "/");
+  if (
+    omitUnits &&
+    ((input.includes("$") && !(label.endsWith("in dollars?") && /^\$\s*\d/.test(input))) ||
+      (label.includes("without the ° sign") && input.includes("°")) ||
+      /\b(?:usd|dollars?)\b/i.test(input) ||
+      (field.answerFormat !== "percent" && input.includes("%")))
+  )
+    return true;
+  if (/\bas a decimal\b/i.test(label) && /[%/]/.test(input)) return true;
+  if (!/nearest|\bto \w+ decimal/i.test(label) || /at least/i.test(label)) return false;
+  const value =
+    typeof answer === "number"
+      ? answer
+      : typeof answer === "object" && "value" in answer
+        ? answer.value
+        : undefined;
+  if (value === undefined) return false;
+  if (field.answerFormat === "degrees") return degreeInput(input) !== value;
+  // Graph and variable checks already read the name in equations such as y=63.98.
+  const number = field.answerFormat === "percent" ? input.replace(/%$/, "") : parsed;
+  return (
+    input.includes("/") ||
+    (lesson11NumericInput(number) !== value && !matchesStatedNumber(input, value, 0, label))
+  );
+}
+
+// Compare integer fractions before conversion to a rounded number.
+function namedFraction(raw: unknown, key: string, allowRounded: boolean) {
+  if (typeof raw !== "string" || raw.length > 240) return false;
+  const [top, bottom] = key.split("/").map(BigInt);
+  const input = normalizeMathInput(raw).trim().replaceAll("÷", "/");
+  const terms = /^([+-]?\d+)\s*\/\s*([+-]?\d+)$/.exec(input);
+  if (terms)
+    return BigInt(terms[2]) !== BigInt(0) && BigInt(terms[1]) * bottom === BigInt(terms[2]) * top;
+  return (
+    allowRounded &&
+    /^[+-]?\d*\.\d{1,6}$/.test(input) &&
+    Number(input) === Number((Number(top) / Number(bottom)).toFixed(6))
+  );
+}
+
 export function gradeLesson11Practice(
   practice: Lesson11Practice,
   answers: Record<string, unknown>,
@@ -812,7 +862,7 @@ export function gradeLesson11Practice(
     | "stepForms"
     | "equationSides"
     | "divisionSign",
-) {
+): { partId: string; rawAnswer: unknown; isCorrect: boolean; score: number; maxScore: number }[] {
   // The last rubric accepted ÷ only in written steps. It did not read the written forms,
   // usual words and units of matchesWrittenForm and matchesStatedNumber.
   const rule = savedRule === "divisionSign" ? undefined : savedRule;
@@ -822,6 +872,7 @@ export function gradeLesson11Practice(
   const earlierRule = currentRule || rule === "stepForms" ? undefined : rule;
   const previous =
     earlierRule === "keyboard" || earlierRule === "textForms" ? undefined : earlierRule;
+  const omitUnits = !!practice.prompt?.includes("Do not enter units.");
   const gradeOnce = (partId: string, isCorrect: boolean) => ({
     partId,
     rawAnswer: answers[partId] ?? "",
@@ -903,17 +954,54 @@ export function gradeLesson11Practice(
   const parts = scoredFields.map((field) => {
     const { id, answer: original, answerFormat } = field;
     const grade = (partId: string, isCorrect: boolean) =>
-      gradeOnce(partId, isCorrect || (!savedRule && readsAsKey()));
+      gradeOnce(
+        partId,
+        savedRule
+          ? isCorrect
+          : !breaksStatedForm(field, answers[id], raw, omitUnits) && (isCorrect || readsAsKey()),
+      );
     const answer = alternate && Object.hasOwn(alternate, id) ? alternate[id] : original;
     let raw = readField(field);
+    if (answerFormat === "fraction" || answerFormat === "fractionOrSixPlaces") {
+      // Some fractions replaced text keys. Reproduce their earlier comparison on saved work.
+      if (Array.isArray(answer) && savedRule) return gradeOnce(id, matches(raw, answer));
+      const key = Array.isArray(answer) ? answer[0] : answer;
+      if (typeof key !== "string") return gradeOnce(id, false);
+      const rounded = answerFormat === "fractionOrSixPlaces";
+      if (savedRule) {
+        const [top, bottom] = key.split("/").map(Number);
+        return gradeOnce(
+          id,
+          matches(raw, rounded ? { value: top / bottom, tolerance: 1e-6 } : top / bottom),
+        );
+      }
+      return gradeOnce(id, namedFraction(raw, key, rounded));
+    }
+    if (
+      !savedRule &&
+      practice.caseSensitive &&
+      (typeof answer === "string" || Array.isArray(answer))
+    ) {
+      const input = raw;
+      return gradeOnce(
+        id,
+        typeof input === "string" &&
+          input.length <= 240 &&
+          [answer]
+            .flat()
+            .some((key) => input === key || matchesWrittenForm(input, key, field.label, true)),
+      );
+    }
     // An array of keys with choices also accepts the typed answers of an earlier version.
     const choicesOnly = field.options && !Array.isArray(answer);
     function readsAsKey() {
       const input = readField(field);
       // A test-point check depends on the other answers of the student.
       if (pointChecks[id] !== undefined || choicesOnly || answerFormat) return false;
-      // A space inside <= can hide a typing error.
-      if (typeof input !== "string" || input.length > 240 || /[<>]\s+=/.test(input)) return false;
+      if (omitUnits && typeof answer !== "string" && !Array.isArray(answer)) return false;
+      // A space inside <= or inside a number can hide a typing error.
+      if (typeof input !== "string" || input.length > 240 || /[<>]\s+=|[\d.]\s+[\d.]/.test(input))
+        return false;
       if (typeof answer === "number") return matchesStatedNumber(input, answer, 1e-8, field.label);
       if (typeof answer === "object" && "value" in answer)
         return matchesStatedNumber(input, answer.value, answer.tolerance, field.label);
@@ -974,7 +1062,10 @@ export function gradeLesson11Practice(
       return grade(id, true);
     if (compareForms && typeof raw === "string" && raw.length <= 240) {
       if (typeof answer === "object" && "polynomial" in answer) {
-        raw = singleVariableInput(integerPowers(raw), answer.polynomial);
+        raw =
+          !savedRule && practice.caseSensitive
+            ? integerPowers(raw)
+            : singleVariableInput(integerPowers(raw), answer.polynomial);
       } else if (answerFormat === "factoredProduct" && typeof answer === "string") {
         raw = singleVariableInput(integerPowers(raw), answer);
       } else if (rationalFunctions.has(id)) {
@@ -1000,6 +1091,7 @@ export function gradeLesson11Practice(
       return grade(id, true);
     // Only coordinate fields and horizontal targets accept a y label.
     const ordinate =
+      (!savedRule && /^y-intercept\b/i.test(field.label)) ||
       /(?:^|-)(?:test|first|second|center|crossing|intersection|inverse-[a-z]|point-\d+)-y$/.test(
         id,
       ) ||
@@ -1019,8 +1111,10 @@ export function gradeLesson11Practice(
       id !== graph?.trigBranches?.midlineFieldId &&
       typeof raw === "string" &&
       (typeof answer === "number" || (typeof answer === "object" && "value" in answer))
-    )
+    ) {
+      if (!savedRule && raw.indexOf("=") !== raw.lastIndexOf("=")) return gradeOnce(id, false);
       raw = withoutName(raw, field.label, practice.prompt);
+    }
     if (answerFormat === "numberList") return grade(id, matchesPopulationList(raw, answer));
     // A space in a mixed number is significant. Only the numeric parser handles mixed numbers.
     if (
@@ -1059,7 +1153,7 @@ export function gradeLesson11Practice(
       return grade(
         id,
         /^[+\d./-]+$/.test(value) &&
-          matchesExpandedPolynomial(normalizeFraction(value) ?? value, answer),
+          matchesExpandedPolynomial(normalizeFraction(value) ?? value, answer, false, !!savedRule),
       );
     }
     if (
@@ -1083,8 +1177,9 @@ export function gradeLesson11Practice(
           .flat()
           .some(
             (key) =>
-              matchesExpandedPolynomial(equation, key) ||
-              (system && matchesExpandedPolynomial(equation, "0=" + key.split("=")[0])),
+              matchesExpandedPolynomial(equation, key, false, !!savedRule) ||
+              (system &&
+                matchesExpandedPolynomial(equation, "0=" + key.split("=")[0], false, !!savedRule)),
           ),
       );
     }
@@ -1110,7 +1205,7 @@ export function gradeLesson11Practice(
       }
     }
     if (answerFormat === "closedRay" && Array.isArray(answer)) {
-      return grade(id, matchesClosedRay(raw, answer));
+      return grade(id, matchesClosedRay(raw, answer, !!savedRule));
     }
     if (answerFormat === "logConversion") {
       if (typeof raw !== "string" || raw.length > 240 || /[\d.]\s+[\d.]/.test(raw))
@@ -1284,7 +1379,7 @@ export function gradeLesson11Practice(
             .some(
               (value) =>
                 typeof value === "string" &&
-                matchesExpandedPolynomial(expression, value.replace(/^y=/, "")),
+                matchesExpandedPolynomial(expression, value.replace(/^y=/, ""), false, !!savedRule),
             ),
         );
       }
@@ -1364,10 +1459,13 @@ export function gradeLesson11Practice(
         ),
       );
     }
-    // The graphing tasks in Lesson 1.2 allow any positive leading coefficient
-    // in the zero equation. Their related function and table have fixed values.
-    const positiveScale = id === "zero-form" && !!practice.table;
-    const correct = pointChecks[id] ?? matches(raw, answer, functionFields.has(id), positiveScale);
+    // A specified coefficient for the related function alone does not constrain the zero equation.
+    const positiveScale =
+      id === "zero-form" &&
+      !!practice.table &&
+      (!!savedRule || !/zero on one side and leading coefficient/i.test(practice.prompt));
+    const correct =
+      pointChecks[id] ?? matches(raw, answer, functionFields.has(id), positiveScale, !!savedRule);
     if (
       !correct &&
       compareForms &&

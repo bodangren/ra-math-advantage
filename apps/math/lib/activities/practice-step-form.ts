@@ -269,7 +269,7 @@ const signed = (term: Term) => (term.negative ? "-" : "") + termForm(term);
 // products or apply a property of logarithms.
 // "flat" ignores the parentheses in (a+b)+c.
 function readSide(text: string, flat = false): Side | undefined {
-  const tokens = text.match(/\d+(?:\.\d*)?|\.\d+|log|ln|sqrt|root|abs|[a-z√±()+*/^_,-]/g) ?? [];
+  const tokens = text.match(/\d+(?:\.\d*)?|\.\d+|log|ln|sqrt|root|abs|[a-zA-Z√±()+*/^_,-]/g) ?? [];
   if (!text || tokens.join("") !== text) return;
   let index = 0;
   const atom = (form: string, value: number): Term => ({
@@ -289,7 +289,7 @@ function readSide(text: string, flat = false): Side | undefined {
     index++;
     if (!token) return;
     if (/^[\d.]/.test(token)) return atom(String(Number(token)), Number(token));
-    if (/^[a-z]$/.test(token)) {
+    if (/^[a-zA-Z]$/.test(token)) {
       if (tokens[index] !== "_") return atom(token, token === "e" ? Math.E : NaN);
       index++;
       const subscript = primary();
@@ -346,7 +346,7 @@ function readSide(text: string, flat = false): Side | undefined {
   }
   function product(): Term | undefined {
     let value = factor();
-    while (value && /^(?:[*/(√a-z]|log|ln|sqrt|root|abs)$/.test(tokens[index] ?? "")) {
+    while (value && /^(?:[*/(√a-zA-Z]|log|ln|sqrt|root|abs)$/.test(tokens[index] ?? "")) {
       const operator = tokens[index];
       if (operator === "*" || operator === "/") index++;
       const next = factor();
@@ -551,9 +551,8 @@ function answerWords(text: string, label: string) {
     .replace(/^zero$/, "0");
 }
 
-function writtenText(text: string) {
-  return text
-    .toLowerCase()
+function writtenText(text: string, caseSensitive = false) {
+  return (caseSensitive ? text : text.toLowerCase())
     .replace(/\s+/g, "")
     .replace(/[−–]/g, "-")
     .replace(/[×·⋅]/g, "*")
@@ -569,8 +568,8 @@ function writtenText(text: string) {
     .replace(/[.;]+$/, "");
 }
 
-function writtenSides(text: string, flat: boolean) {
-  const parts = writtenText(text).split(/(<=|>=|[=<>])/);
+function writtenSides(text: string, flat: boolean, caseSensitive = false) {
+  const parts = writtenText(text, caseSensitive).split(/(<=|>=|[=<>])/);
   const sides = parts.filter((_, i) => i % 2 === 0).map((side) => readSide(side, flat)?.form);
   if (sides.length > 3 || sides.some((side) => side === undefined)) return;
   return { sides: sides as string[], signs: parts.filter((_, i) => i % 2 === 1) };
@@ -580,8 +579,13 @@ function writtenSides(text: string, flat: boolean) {
  * Compare an answer with its key as written mathematics or as usual words. Terms and factors
  * can be in any order. Do not evaluate, combine, expand or simplify.
  */
-export function matchesWrittenForm(input: string, expected: string, label: string) {
-  if (answerWords(input, label) === answerWords(expected, label)) return true;
+export function matchesWrittenForm(
+  input: string,
+  expected: string,
+  label: string,
+  caseSensitive = false,
+) {
+  if (!caseSensitive && answerWords(input, label) === answerWords(expected, label)) return true;
   const plain = writtenText(expected).replace(/log|ln|sqrt|abs|root\(\d+,/g, " ");
   if (/[a-z]{3}|[,;{}[\]%:]/.test(plain) || !/[\d+*/^=<>√|]/.test(plain)) return false;
   // Keep a fraction key as a fraction. An equal decimal is a different form.
@@ -596,7 +600,7 @@ export function matchesWrittenForm(input: string, expected: string, label: strin
   if (fractions(input) > fractions(expected)) return false;
   // An answer without a sign can start with its name.
   let answer = input;
-  if (!/[=<>≤≥]/.test(expected)) {
+  if (!caseSensitive && !/[=<>≤≥]/.test(expected)) {
     const name = /^\s*([a-z])(?:\([a-z]\))?\s*=/i.exec(input);
     if (
       name &&
@@ -606,11 +610,11 @@ export function matchesWrittenForm(input: string, expected: string, label: strin
       answer = input.slice(name[0].length);
   }
   // Ignore redundant parentheses only if the key has none.
-  const key = writtenSides(expected, false);
+  const key = writtenSides(expected, false, caseSensitive);
   if (!key) return false;
-  const plainKey = writtenSides(expected, true)?.sides.join() === key.sides.join();
+  const plainKey = writtenSides(expected, true, caseSensitive)?.sides.join() === key.sides.join();
   return [false, ...(plainKey ? [true] : [])].some((flat) => {
-    const actual = writtenSides(answer, flat);
+    const actual = writtenSides(answer, flat, caseSensitive);
     if (!actual || actual.sides.length !== key.sides.length) return false;
     const agrees = (sides: string[], signs: string[]) =>
       sides.join() === key.sides.join() && signs.join() === key.signs.join();
@@ -632,13 +636,24 @@ export function matchesStatedNumber(
   label: string,
 ) {
   let text = input.trim();
-  if (/percent|%/i.test(label)) text = text.replace(/\s*%$/, "");
-  else if (/\b[Pp]robability\b|(?<![a-z])P\(/.test(label) && /\d\s*%$/.test(text)) {
+  // A question in a label can name the unit of a given value. Read the short labels only.
+  if (/[.?](?:\s|$)/.test(label)) return false;
+  if (/\bpercent\b|\(%\)/i.test(label)) text = text.replace(/\s*%$/, "");
+  else if (
+    /\b[Pp]robability\b|(?<![a-z])P\(/.test(label) &&
+    !/as a (?:decimal|fraction)|exact/i.test(label) &&
+    /\d\s*%$/.test(text)
+  ) {
     const percent = numericAnswer(text.replace(/\s*%$/, ""));
     return percent !== undefined && Math.abs(percent / 100 - value) <= tolerance;
   }
-  const unit = /^(.*[\d.])\s*([a-z]{3,})$/i.exec(text);
-  if (unit && new RegExp(`\\b${unit[2].replace(/s$/i, "")}s?\\b`, "i").test(label)) text = unit[1];
+  const unit = /^(.*[\d.])\s*([a-z]{2,})$/i.exec(text);
+  // "in seconds" and "(seconds)" name the unit of the answer. "at t = 2 seconds" does not.
+  if (
+    unit &&
+    new RegExp(`(?:\\bin |\\()${unit[2].replace(/s$/i, "")}s?(?=$|[,)])`, "i").test(label)
+  )
+    text = unit[1];
   const number = text === input.trim() ? undefined : numericAnswer(text);
   return number !== undefined && Math.abs(number - value) <= tolerance;
 }
