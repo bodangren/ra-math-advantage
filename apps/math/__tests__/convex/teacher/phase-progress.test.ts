@@ -242,30 +242,45 @@ it.each(["completed", "skipped"] as const)(
     const done = required === "completed";
     const result = await getClassExportHandler(ctx, { classId });
     expect(result).toMatchObject([
-      { lessonsCompleted: done ? 1 : 0, totalLessons: 1, overallProgress: done ? 1 : 0.5 },
+      {
+        lessonsCompleted: done ? 1 : 0,
+        totalLessons: 1,
+        phasesCompleted: done ? 2 : 1,
+        totalPhases: 2,
+        result: null,
+      },
     ]);
     const earlier = await getClassExportHandler(ctx, { classId, endDate: 15 });
-    expect(earlier).toMatchObject([{ lessonsCompleted: 0, overallProgress: 0.5 }]);
+    expect(earlier).toMatchObject([{ lessonsCompleted: 0, phasesCompleted: 1, totalPhases: 2 }]);
     const student = await getStudentExportHandler(ctx, { studentId });
     expect(student?.rows).toMatchObject([{ phasesCompleted: done ? 1 : 0, totalPhases: 2 }]);
   },
 );
 
-it("uses only graded activity links from one current lesson and keeps empty scores distinct from zero", async () => {
+it("reports checked work in one current lesson and distinguishes missing work from an incorrect answer", async () => {
   const ctx = context("completed", true);
   const result = await getStudentExportHandler(ctx, { studentId });
   expect(result?.rows).toMatchObject([
-    { lessonSlug: "empty", activityScore: null },
-    { lessonSlug: "lesson", activityScore: 0.75 },
-    { lessonSlug: "second", activityScore: 0 },
+    { lessonSlug: "empty", result: null },
+    { lessonSlug: "lesson", result: "Partly correct" },
+    { lessonSlug: "second", result: "Not correct yet" },
   ]);
-  const earlier = await getStudentExportHandler(ctx, { studentId, endDate: 15 });
-  expect(earlier?.rows.find((row) => row.lessonSlug === "lesson")?.activityScore).toBe(0.5);
+  for (const row of result!.rows) expect(row).not.toHaveProperty("activityScore");
+  const later = await getStudentExportHandler(ctx, { studentId, startDate: 15 });
+  expect(later?.rows.find((row) => row.lessonSlug === "lesson")?.result).toBe("Correct");
 });
 
-it("excludes drafts and mismatched activity IDs from the student's overall score", async () => {
-  const result = await getClassExportHandler(context("completed", true), { classId });
-  expect(result?.[0].averageScore).toBeCloseTo(8 / 12);
+it("excludes drafts, invalid results and mismatched activity IDs from the class export", async () => {
+  const ctx = context("completed", true, (tables) => {
+    const [, correct, , , , , draft, mismatch] = tables.activity_submissions;
+    tables.activity_submissions = [correct, draft, mismatch, { ...correct, score: -1 }];
+  });
+  const result = await getClassExportHandler(ctx, { classId });
+  expect(result?.[0].result).toBe("Correct");
+  expect(result?.[0]).not.toHaveProperty("averageScore");
+  expect(result?.[0]).not.toHaveProperty("overallProgress");
+  const earlier = await getClassExportHandler(ctx, { classId, endDate: 15 });
+  expect(earlier?.[0].result).toBeNull();
 });
 
 type Filter = { classId?: string; q?: string; now?: number };

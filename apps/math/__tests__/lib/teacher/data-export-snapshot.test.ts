@@ -5,32 +5,26 @@ import { classExportFixture } from "../../fixtures/exports/classExportFixture";
 
 describe("data-export CSV contract (snapshot)", () => {
   it("locks the formatStudentExport → toCsv column order and escaping", () => {
-    const csv = toCsv(
-      formatStudentExport(
-        studentExportFixture as unknown as Parameters<typeof formatStudentExport>[0],
-      ),
-    );
+    const csv = toCsv(formatStudentExport(studentExportFixture));
 
     expect(csv).toMatchInlineSnapshot(
       `
-      "studentName,lessonSlug,lessonTitle,phasesCompleted,totalPhases,activityScore,srsCardsNew,srsCardsLearning,srsCardsReview,lastActive
-      "O'Brien, ""Junior""",unit-1-lesson-1,Introduction to Accounting,3,5,0.85,10,5,20,2023-11-14T22:13:20.000Z
+      "studentName,lessonSlug,lessonTitle,phasesCompleted,totalPhases,result,srsCardsNew,srsCardsLearning,srsCardsReview,lastActive
+      "O'Brien, ""Junior""",unit-1-lesson-1,Introduction to Accounting,3,5,Partly correct,10,5,20,2023-11-14T22:13:20.000Z
       "O'Brien, ""Junior""",unit-1-lesson-2,Debits and Credits,5,5,,3,2,15,
-      "O'Brien, ""Junior""",unit-1-lesson-3,Trial Balance Basics,1,4,0.5,7,4,9,2023-11-03T08:26:40.000Z"
+      "O'Brien, ""Junior""",unit-1-lesson-3,Trial Balance Basics,1,4,Correct,7,4,9,2023-11-03T08:26:40.000Z"
     `,
     );
   });
 
   it("locks the formatClassExport → toCsv column order and escaping", () => {
-    const csv = toCsv(
-      formatClassExport(classExportFixture as unknown as Parameters<typeof formatClassExport>[0]),
-    );
+    const csv = toCsv(formatClassExport(classExportFixture));
 
     expect(csv).toMatchInlineSnapshot(
       `
-      "studentName,lessonsCompleted,totalLessons,overallProgress,averageScore
-      Alice Johnson,8,10,0.8,0.92
-      "Smith, ""Bob""",5,10,0.5,"
+      "studentName,lessonsCompleted,totalLessons,phasesCompleted,totalPhases,result
+      Alice Johnson,8,10,16,20,Partly correct
+      "Smith, ""Bob""",5,10,10,20,"
     `,
     );
   });

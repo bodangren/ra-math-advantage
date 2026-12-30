@@ -487,6 +487,7 @@ describe("Phase 3 — public export query wrappers (Red)", () => {
         },
         score: 3,
         maxScore: 3,
+        gradedAt: 100,
         submittedAt: 100,
         updatedAt: 100,
       };
@@ -521,13 +522,70 @@ describe("Phase 3 — public export query wrappers (Red)", () => {
           classId: CLASS_A_ID,
           endDate: 300,
           limit,
-        })) as { rows: Array<{ submissionId: string; score: number | null }>; hasMore: boolean };
+        })) as { rows: Array<{ submissionId: string; result: string | null }>; hasMore: boolean };
         expect(result.rows).toEqual([
-          expect.objectContaining({ submissionId: "sub:final", score: 3 }),
+          expect.objectContaining({ submissionId: "sub:final", result: "Correct" }),
         ]);
+        expect(result.rows[0]).not.toHaveProperty("score");
+        expect(result.rows[0]).not.toHaveProperty("maxScore");
         expect(result.hasMore).toBe(false);
         expect(JSON.stringify(result)).not.toContain("PRIVATE_VARIANT");
       }
+    });
+    it("keeps each attempt and leaves unchecked or invalid results blank", async () => {
+      const submissionData = {
+        contractVersion: "practice.v1",
+        activityId: "activity:qf",
+        mode: "independent_practice",
+        status: "graded",
+      };
+      const graded = {
+        userId: STUDENT_A1_ID,
+        submittedAt: 100,
+        gradedAt: 100,
+        activityId: submissionData.activityId,
+        submissionData,
+        score: 0,
+        maxScore: 2,
+      };
+      const submissions = [
+        { ...graded, _id: "incorrect" },
+        { ...graded, _id: "partial", score: 1 },
+        { ...graded, _id: "pending", submissionData: { ...submissionData, status: "submitted" } },
+        { ...graded, _id: "missing", score: undefined },
+        { ...graded, _id: "invalid", maxScore: 0 },
+        { ...graded, _id: "outside", score: 3 },
+        { ...graded, _id: "unrelated", activityId: "another" },
+        {
+          ...graded,
+          _id: "example",
+          submissionData: { ...submissionData, mode: "worked_example" },
+        },
+      ];
+      const before = structuredClone(submissions);
+      const { mockCtx } = makeExportsMockCtx({
+        profiles: baseProfiles,
+        classes: baseClasses,
+        enrollments: baseEnrollments,
+        submissions,
+      });
+      const result = (await callGetSubmissionExport(mockCtx, {
+        userId: TEACHER_A_ID,
+        classId: CLASS_A_ID,
+        endDate: 300,
+      })) as { rows: Array<{ submissionId: string; result: string | null }> };
+      expect(result.rows.map((row) => row.submissionId)).toEqual(submissions.map((s) => s._id));
+      expect(result.rows.map((row) => row.result)).toEqual([
+        "Not correct yet",
+        "Partly correct",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+      ]);
+      expect(submissions).toEqual(before);
     });
     it("allows a teacher who owns the class", async () => {
       const { mockCtx } = makeExportsMockCtx({

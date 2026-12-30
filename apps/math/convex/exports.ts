@@ -1,10 +1,13 @@
 import { internalQuery, type QueryCtx } from "./_generated/server";
 import { v } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
+import { outcomeText } from "../lib/practice/outcome";
 import {
   buildLatestPublishedLessonVersionMap,
   phaseAllowsProgress,
 } from "../lib/progress/published-curriculum";
+
+type Result = ReturnType<typeof outcomeText> | null;
 
 export interface StudentExportRow {
   studentId: string;
@@ -13,7 +16,7 @@ export interface StudentExportRow {
   lessonTitle: string;
   phasesCompleted: number;
   totalPhases: number;
-  activityScore: number | null;
+  result: Result;
   srsCardsNew: number;
   srsCardsLearning: number;
   srsCardsReview: number;
@@ -25,8 +28,9 @@ export interface ClassExportRow {
   studentName: string;
   lessonsCompleted: number;
   totalLessons: number;
-  overallProgress: number;
-  averageScore: number | null;
+  phasesCompleted: number;
+  totalPhases: number;
+  result: Result;
 }
 
 export interface SubmissionExportRow {
@@ -35,8 +39,7 @@ export interface SubmissionExportRow {
   studentName: string;
   activityId: string;
   componentKey: string;
-  score: number | null;
-  maxScore: number | null;
+  result: Result;
   submittedAt: number;
 }
 
@@ -65,25 +68,35 @@ function filterByDateRange<
   });
 }
 
-function gradedScores(submissions: Doc<"activity_submissions">[]) {
-  return submissions.flatMap(({ activityId, submissionData, score, maxScore, gradedAt }) => {
-    if (
-      submissionData.status !== "graded" ||
-      submissionData.activityId !== activityId ||
-      submissionData.mode === "worked_example" ||
-      submissionData.mode === "teaching" ||
-      !Number.isFinite(gradedAt) ||
-      score == null ||
-      !Number.isFinite(score) ||
-      score < 0 ||
-      maxScore == null ||
-      !Number.isFinite(maxScore) ||
-      maxScore <= 0 ||
-      score > maxScore
-    )
-      return [];
-    return [{ activityId, fraction: score / maxScore }];
-  });
+function checkedScore(row: Doc<"activity_submissions">) {
+  const { activityId, submissionData, score, maxScore, gradedAt } = row;
+  if (
+    submissionData.status !== "graded" ||
+    submissionData.activityId !== activityId ||
+    submissionData.mode === "worked_example" ||
+    submissionData.mode === "teaching" ||
+    !Number.isFinite(gradedAt) ||
+    score == null ||
+    !Number.isFinite(score) ||
+    score < 0 ||
+    maxScore == null ||
+    !Number.isFinite(maxScore) ||
+    maxScore <= 0 ||
+    score > maxScore
+  )
+    return null;
+  return { activityId, score, maxScore };
+}
+
+function combinedResult(rows: { score: number; maxScore: number }[]): Result {
+  if (!rows.length) return null;
+  let correct = 0;
+  let possible = 0;
+  for (const row of rows) {
+    correct += row.score;
+    possible += row.maxScore;
+  }
+  return outcomeText(correct, possible);
 }
 
 /**
@@ -166,7 +179,7 @@ export async function getStudentExportHandler(
 
   // Submissions identify an activity, not the lesson that launched it. A shared
   // activity cannot establish a score for either lesson.
-  const scores = gradedScores(filteredSubmissions);
+  const scores = filteredSubmissions.map(checkedScore).filter((s) => s !== null);
   const activityLesson = new Map<string, string | null>();
   if (scores.length > 0) {
     const scoredIds = new Set<string>(scores.map((score) => score.activityId));
@@ -217,14 +230,9 @@ export async function getStudentExportHandler(
       }
     }
 
-    let totalScore = 0;
-    let scoreCount = 0;
-    for (const { activityId, fraction } of scores) {
-      if (activityLesson.get(activityId) !== lessonId) continue;
-      totalScore += fraction;
-      scoreCount++;
-    }
-    const activityScore = scoreCount > 0 ? totalScore / scoreCount : null;
+    const lessonScores = scores.filter(
+      ({ activityId }) => activityLesson.get(activityId) === lessonId,
+    );
 
     rows.push({
       studentId: args.studentId,
@@ -233,7 +241,7 @@ export async function getStudentExportHandler(
       lessonTitle: lesson.title,
       phasesCompleted,
       totalPhases,
-      activityScore,
+      result: combinedResult(lessonScores),
       srsCardsNew: srsSummary.new,
       srsCardsLearning: srsSummary.learning,
       srsCardsReview: srsSummary.review,
@@ -369,16 +377,16 @@ export async function getClassExportHandler(
       args.endDate,
       "submittedAt",
     );
-    const scores = gradedScores(submissions);
-    const totalScore = scores.reduce((sum, score) => sum + score.fraction, 0);
+    const scores = submissions.map(checkedScore).filter((s) => s !== null);
 
     rows.push({
       studentId: profile._id,
       studentName: profile.displayName ?? profile.username,
       lessonsCompleted,
       totalLessons,
-      overallProgress: totalPhases > 0 ? completedPhases / totalPhases : 0,
-      averageScore: scores.length > 0 ? totalScore / scores.length : null,
+      phasesCompleted: completedPhases,
+      totalPhases,
+      result: combinedResult(scores),
     });
   }
 
@@ -483,14 +491,14 @@ export async function getSubmissionExportHandler(
 
     for (const sub of submissions) {
       const activity = activityMap.get(sub.activityId);
+      const checked = checkedScore(sub);
       allRows.push({
         submissionId: sub._id,
         studentId: sub.userId,
         studentName: profile?.displayName ?? "",
         activityId: sub.activityId,
         componentKey: activity?.componentKey ?? "",
-        score: sub.score ?? null,
-        maxScore: sub.maxScore ?? null,
+        result: checked ? outcomeText(checked.score, checked.maxScore) : null,
         submittedAt: sub.submittedAt,
       });
 
