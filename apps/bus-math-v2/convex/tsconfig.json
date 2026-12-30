@@ -3,6 +3,7 @@
    * Convex functions run in and is used to typecheck them.
    * You can modify it, but some settings are required to use Convex.
    */
+  "extends": "../tsconfig.json",
   "compilerOptions": {
     /* These settings are not required by Convex and can be modified. */
     "allowJs": true,
@@ -14,12 +15,13 @@
 
     /* These compiler options are required by Convex */
     "target": "ESNext",
-    "lib": ["ES2021", "dom"],
+    "types": ["node"],
+    "incremental": false,
     "forceConsistentCasingInFileNames": true,
     "module": "ESNext",
     "isolatedModules": true,
     "noEmit": true
   },
-  "include": ["./**/*"],
+  "include": ["./**/*", "../types/fast-formula-parser.d.ts"],
   "exclude": ["./_generated"]
 }
