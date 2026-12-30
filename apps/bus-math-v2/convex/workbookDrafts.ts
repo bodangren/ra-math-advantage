@@ -253,12 +253,12 @@ export const getSpreadsheetResponse = internalQuery({
       visible.map(async (attempt) => {
         if (!attempt.workbook) return attempt;
         const { workbook, _id, spreadsheetData, attemptNumber, submittedAt } = attempt;
-        const score = workbook.decision
-          ? (await ctx.db.get(workbook.submissionId))?.score
-          : undefined;
+        const submission = await ctx.db.get(workbook.submissionId);
+        const score = submission?.score;
         return {
           _id,
           attemptId: _id,
+          retestOpen: submission?.retestGranted === true,
           spreadsheetData,
           attemptNumber,
           submittedAt,
@@ -280,6 +280,7 @@ export const getSpreadsheetResponse = internalQuery({
       attempts: visible.length,
       attemptHistory,
       review,
+      retestOpen: latest && "retestOpen" in latest ? latest.retestOpen : false,
       maxAttempts: response.maxAttempts,
       lastValidationResult:
         review && !teacher

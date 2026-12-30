@@ -1,6 +1,18 @@
 import type { QueryCtx } from "./_generated/server";
-import type { Id } from "./_generated/dataModel";
+import type { Doc, Id } from "./_generated/dataModel";
 import { buildLatestPublishedLessonVersionMap } from "../lib/progress/published-curriculum";
+
+export function isUnitTestPart(lesson: Doc<"lessons">, activity: Doc<"activities">) {
+  if (lesson.orderIndex !== 11 || lesson.unitNumber < 1 || lesson.unitNumber > 8) return false;
+  if (activity.componentKey === "spreadsheet-evaluator")
+    return activity.props.teacherReview === true;
+  return Boolean(
+    activity.gradingConfig?.autoGrade &&
+    (activity.componentKey === "comprehension-quiz" ||
+      activity.componentKey === "tiered-assessment") &&
+    typeof (activity.props.maxAttempts ?? activity.gradingConfig.maxAttempts) === "number",
+  );
+}
 
 export async function latestLessonVersions(ctx: QueryCtx, lessonIds: Id<"lessons">[]) {
   const versions = await Promise.all(

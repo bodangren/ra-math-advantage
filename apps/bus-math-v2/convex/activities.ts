@@ -3,7 +3,13 @@ import { requiresObservation } from "../lib/activities/student-grading-guide";
 import type { Doc, Id } from "./_generated/dataModel";
 import { internalMutation, internalQuery, type QueryCtx } from "./_generated/server";
 import { v } from "convex/values";
-import { getAuthorizedTeacher, listAssignedStudents } from "./roster";
+import {
+  activeProfile,
+  assignedStudent,
+  getAuthorizedTeacher,
+  listAssignedStudents,
+} from "./roster";
+import { isUnitTestPart, latestLessonVersions } from "./dashboardHelpers";
 import { resolveLatestPublishedLessonVersion } from "../lib/progress/published-curriculum";
 import { practiceSubmissionEnvelopeValidator } from "./practice_submission";
 import { accountingEquationFamily } from "../lib/practice/engine/families/accounting-equation";
@@ -442,22 +448,40 @@ function hasQuizReview(activity: Doc<"activities">) {
   );
 }
 
+function attemptLimit(activity: Doc<"activities">, attempts: Doc<"activity_submissions">[]) {
+  const base = activity.props.maxAttempts ?? activity.gradingConfig?.maxAttempts;
+  return typeof base === "number"
+    ? base + attempts.filter((row) => row.retestGranted).length
+    : undefined;
+}
+
 async function savedAttempt(
   ctx: QueryCtx,
   userId: Id<"profiles">,
-  activityId: Id<"activities">,
+  activity: Doc<"activities">,
   includeDraft = false,
 ) {
   const rows = await ctx.db
     .query("activity_submissions")
     .withIndex("by_user_and_activity_and_attempt_ordinal", (q) =>
-      q.eq("userId", userId).eq("activityId", activityId),
+      q.eq("userId", userId).eq("activityId", activity._id),
     )
     .collect();
   const attempts = rows.filter((row) => row.submissionData.status !== "draft");
   const latest = (includeDraft ? rows : attempts).at(-1);
   if (!latest) return;
+  const maxAttempts = attemptLimit(activity, attempts);
   return {
+    ...(maxAttempts !== undefined && {
+      maxAttempts,
+      retestOpen: latest.retestGranted === true,
+      history: attempts.slice(0, -1).map((row, index) => ({
+        attempts: index + 1,
+        answers: row.submissionData.answers,
+        score: row.score,
+        maxScore: row.maxScore,
+      })),
+    }),
     answers: latest.submissionData.answers,
     score: latest.score,
     maxScore: latest.maxScore,
@@ -497,7 +521,7 @@ export const getActivityById = internalQuery({
     const notebook = activity.componentKey === "notebook-organizer";
     const saved =
       userId && (peer || journal || notebook)
-        ? await savedAttempt(ctx, userId, activity._id, journal)
+        ? await savedAttempt(ctx, userId, activity, journal)
         : undefined;
     const notebookReview =
       notebook && saved ? notebookFeedback(props.items, saved.answers) : undefined;
@@ -527,9 +551,7 @@ export const getActivityById = internalQuery({
             }
           : undefined,
       savedQuiz:
-        userId && hasQuizReview(activity)
-          ? await savedAttempt(ctx, userId, activity._id)
-          : undefined,
+        userId && hasQuizReview(activity) ? await savedAttempt(ctx, userId, activity) : undefined,
       componentKey: activity.componentKey,
       displayName: activity.displayName,
       description: activity.description,
@@ -905,6 +927,103 @@ export const updateAttemptWithAiFeedback = internalMutation({
   },
 });
 
+// A grant belongs to the displayed submission. A retry cannot grant the following attempt.
+export const grantRetest = internalMutation({
+  args: {
+    teacherId: v.id("profiles"),
+    studentId: v.id("profiles"),
+    lessonId: v.id("lessons"),
+    submissionId: v.id("activity_submissions"),
+  },
+  returns: v.union(
+    v.literal("open"),
+    v.literal("stale"),
+    v.literal("pending"),
+    v.literal("forbidden"),
+  ),
+  handler: async (ctx, { teacherId, studentId, lessonId, submissionId }) => {
+    const teacher = await activeProfile(ctx, teacherId);
+    if (!teacher || teacher.role === "student") return "forbidden";
+    const submission = await ctx.db.get(submissionId);
+    if (
+      !submission ||
+      submission.userId !== studentId ||
+      submission.submissionData.status === "draft"
+    )
+      return "forbidden";
+    let enrollmentStart = -Infinity;
+    if (teacher.role === "admin") {
+      const student = await activeProfile(ctx, studentId);
+      if (student?.role !== "student" || student.organizationId !== teacher.organizationId)
+        return "forbidden";
+    } else {
+      const student = await assignedStudent(ctx, teacher, studentId);
+      if (!student) return "forbidden";
+      enrollmentStart = student.enrolledAt;
+    }
+
+    const { activityId } = submission;
+    const [lesson, activity] = await Promise.all([ctx.db.get(lessonId), ctx.db.get(activityId)]);
+    if (!lesson || !activity || !isUnitTestPart(lesson, activity)) return "forbidden";
+    const version = (await latestLessonVersions(ctx, [lessonId])).get(lessonId);
+    if (!version) return "forbidden";
+    const phase = await ctx.db
+      .query("phase_versions")
+      .withIndex("by_lesson_version_and_phase", (q) =>
+        q.eq("lessonVersionId", version._id).eq("phaseNumber", 2),
+      )
+      .unique();
+    if (!phase) return "forbidden";
+    const sections = await ctx.db
+      .query("phase_sections")
+      .withIndex("by_phase_version", (q) => q.eq("phaseVersionId", phase._id))
+      .collect();
+    if (
+      !sections.some(
+        (s) =>
+          s.sectionType === "activity" &&
+          s.content.required === true &&
+          s.content.activityId === activityId,
+      )
+    )
+      return "forbidden";
+
+    const submissions = await ctx.db
+      .query("activity_submissions")
+      .withIndex("by_user_and_activity_and_attempt_ordinal", (q) =>
+        q.eq("userId", studentId).eq("activityId", activityId),
+      )
+      .collect();
+    if (submissions.findLast((row) => row.submissionData.status !== "draft")?._id !== submissionId)
+      return "stale";
+    if (submission.retestGranted) return "open";
+    if (activity.componentKey === "spreadsheet-evaluator") {
+      const response = await ctx.db
+        .query("student_spreadsheet_responses")
+        .withIndex("by_student_and_activity", (q) =>
+          q.eq("studentId", studentId).eq("activityId", activityId),
+        )
+        .unique();
+      if (!response) return "stale";
+      const limit = response.maxAttempts ?? 3;
+      const attempts = await ctx.db
+        .query("spreadsheet_submission_attempts")
+        .withIndex("by_student_activity_attempt", (q) =>
+          q.eq("studentId", studentId).eq("activityId", activityId),
+        )
+        .take(limit);
+      if (attempts.at(-1)?.workbook?.submissionId !== submissionId) return "stale";
+      if (
+        attempts.some((a) => a.submittedAt >= enrollmentStart && a.workbook && !a.workbook.decision)
+      )
+        return "pending";
+      await ctx.db.patch(response._id, { maxAttempts: limit + 1 });
+    }
+    await ctx.db.patch(submissionId, { retestGranted: true });
+    return "open";
+  },
+});
+
 export const submitAssessment = internalMutation({
   args: {
     userId: v.id("profiles"),
@@ -968,7 +1087,7 @@ export const submitAssessment = internalMutation({
           // A delayed retry keeps the original receipt and shows the current quiz.
           savedQuiz:
             activity && hasQuizReview(activity)
-              ? await savedAttempt(ctx, args.userId, activity._id)
+              ? await savedAttempt(ctx, args.userId, activity)
               : undefined,
           score: existing.score,
           maxScore: existing.maxScore,
@@ -1034,10 +1153,17 @@ export const submitAssessment = internalMutation({
         q.eq("userId", args.userId).eq("activityId", args.activityId),
       )
       .collect();
-    const attempts = prior.filter((row) => row.submissionData?.status !== "draft").length;
-    const limit = activity.props.maxAttempts ?? activity.gradingConfig?.maxAttempts;
-    if (args.submissionData.status !== "draft" && typeof limit === "number" && attempts >= limit)
-      throw new Error("attempt_limit_reached");
+    const submitted = prior.filter((row) => row.submissionData.status !== "draft");
+    const attempts = submitted.length;
+    const limit = attemptLimit(activity, submitted);
+    if (args.submissionData.status !== "draft" && limit !== undefined) {
+      if (attempts >= limit) throw new Error("attempt_limit_reached");
+      if (
+        submitted.some((row) => row.retestGranted) &&
+        args.submissionData.attemptNumber !== attempts + 1
+      )
+        throw new Error("stale_attempt");
+    }
     const attemptOrdinal = prior.length + 1;
     const submissionData = {
       ...args.submissionData,
@@ -1069,6 +1195,10 @@ export const submitAssessment = internalMutation({
     return {
       id,
       attemptOrdinal,
+      savedQuiz:
+        limit !== undefined && hasQuizReview(activity)
+          ? await savedAttempt(ctx, args.userId, activity)
+          : undefined,
       attempts: attempts + (args.submissionData.status === "draft" ? 0 : 1),
       score: args.score,
       maxScore: args.maxScore,

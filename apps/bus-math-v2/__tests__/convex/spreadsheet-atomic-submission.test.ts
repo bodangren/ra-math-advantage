@@ -192,6 +192,228 @@ describe("spreadsheet attempt transaction", async () => {
     return { submit, grade, replay, preliminary, tables, source, ctx, args };
   }
 
+  async function unitTestFixture(componentKey = "comprehension-quiz") {
+    const setup = await workbookFixture();
+    const { tables, source, ctx, args } = setup;
+    tables.lessons = [{ _id: "test", unitNumber: 1, orderIndex: 11, slug: "unit-1-lesson-11" }];
+    tables.lesson_versions = [
+      { _id: "published", lessonId: "test", version: 1, status: "published" },
+    ];
+    tables.phase_versions = [{ _id: "assessment", lessonVersionId: "published", phaseNumber: 2 }];
+    tables.phase_sections = [
+      {
+        _id: "part",
+        phaseVersionId: "assessment",
+        sectionType: "activity",
+        content: { activityId: "activity", required: true },
+      },
+    ];
+    if (componentKey !== "spreadsheet-evaluator")
+      Object.assign(tables.activities[0], {
+        componentKey,
+        gradingConfig: { autoGrade: true },
+        props: { maxAttempts: 2 },
+      });
+    const grant = (index: number, teacherId = "teacher", studentId = "student") =>
+      source.grantRetest._handler(ctx, {
+        teacherId,
+        studentId,
+        lessonId: "test",
+        submissionId: "activity_submissions:" + index,
+      });
+    const quiz = (attemptNumber: number, score = 0, key = "check-" + attemptNumber) =>
+      source.submitAssessment._handler(ctx, {
+        userId: "student",
+        activityId: "activity",
+        idempotencyKey: key,
+        score,
+        maxScore: 7,
+        submissionData: {
+          ...args.submissionData,
+          attemptNumber,
+          answers: { q1: "response " + attemptNumber },
+        },
+      });
+    const read = () =>
+      source.getActivityById._handler(ctx, { userId: "student", activityId: "activity" });
+    return { ...setup, grant, quiz, read };
+  }
+
+  it.each(["tiered-assessment", "comprehension-quiz"])(
+    "opens one %s retest per submission and retains each result",
+    async (component) => {
+      const { grant, quiz, read, tables } = await unitTestFixture(component);
+      await quiz(1);
+      await quiz(2);
+      await expect(quiz(3)).rejects.toThrow("attempt_limit_reached");
+      expect(await grant(0)).toBe("stale");
+      expect(await grant(1)).toBe("open");
+      expect(await grant(1)).toBe("open");
+      expect(await read()).toMatchObject({
+        savedQuiz: {
+          retestOpen: true,
+          maxAttempts: 3,
+          score: 0,
+          attempts: 2,
+          history: [{ answers: { q1: "response 1" }, attempts: 1 }],
+        },
+      });
+      await expect(quiz(2, 0, "outdated")).rejects.toThrow("stale_attempt");
+      expect(await quiz(3)).toMatchObject({
+        savedQuiz: { retestOpen: false, attempts: 3, maxAttempts: 3 },
+      });
+      expect(await grant(1)).toBe("stale");
+      await expect(quiz(4)).rejects.toThrow("attempt_limit_reached");
+      expect(await grant(2)).toBe("open");
+      await quiz(4, 7);
+      expect(await grant(3)).toBe("open");
+      expect(await quiz(5)).toMatchObject({ savedQuiz: { score: 0, maxAttempts: 5, attempts: 5 } });
+      expect(await quiz(4, 7)).toMatchObject({
+        savedQuiz: {
+          score: 0,
+          retestOpen: false,
+          attempts: 5,
+          history: [{ score: 0 }, { score: 0 }, { score: 0 }, { score: 7 }],
+        },
+      });
+      expect(tables.activity_submissions).toHaveLength(5);
+      expect(tables.activities[0].props).toMatchObject({ maxAttempts: 2 });
+    },
+  );
+
+  it("adds a retest without taking away an unused normal attempt", async () => {
+    const { grant, quiz } = await unitTestFixture();
+    await quiz(1, 7);
+    expect(await grant(0)).toBe("open");
+    expect(await quiz(2)).toMatchObject({ savedQuiz: { maxAttempts: 3, retestOpen: false } });
+    await quiz(3);
+    await expect(quiz(4)).rejects.toThrow("attempt_limit_reached");
+  });
+
+  it("lets only the current teacher open a retest after a class transfer", async () => {
+    const { grant, quiz, tables } = await unitTestFixture();
+    await quiz(1);
+    await quiz(2);
+    tables.class_enrollments[0].status = "withdrawn";
+    tables.classes.push({ _id: "new", teacherId: "other", archived: false });
+    tables.class_enrollments.push({
+      _id: "transfer",
+      classId: "new",
+      studentId: "student",
+      status: "active",
+      enrolledAt: 10,
+    });
+    for (const submission of tables.activity_submissions) submission.submittedAt = 5;
+    expect(await grant(1)).toBe("forbidden");
+    expect(await grant(1, "other")).toBe("open");
+    expect(await grant(1)).toBe("forbidden");
+    expect(await quiz(3)).toMatchObject({ savedQuiz: { attempts: 3, maxAttempts: 3 } });
+  });
+
+  it("rejects students, inactive accounts, withdrawn teachers, future enrollments and foreign admins", async () => {
+    const { grant, quiz, tables } = await unitTestFixture();
+    await quiz(1);
+    for (const caller of ["student", "other"]) expect(await grant(0, caller)).toBe("forbidden");
+    expect(await grant(0, "teacher", "other")).toBe("forbidden");
+    for (const i of [0, 2]) {
+      tables.auth_credentials[i].isActive = false;
+      expect(await grant(0)).toBe("forbidden");
+      tables.auth_credentials[i].isActive = true;
+    }
+    tables.class_enrollments[0].status = "withdrawn";
+    expect(await grant(0)).toBe("forbidden");
+    tables.class_enrollments[0].status = "active";
+    tables.class_enrollments[0].enrolledAt = Number.MAX_SAFE_INTEGER;
+    expect(await grant(0)).toBe("forbidden");
+    for (const account of [tables.profiles[1], tables.auth_credentials[1]])
+      Object.assign(account, { role: "admin", organizationId: "elsewhere" });
+    expect(await grant(0, "other")).toBe("forbidden");
+    for (const account of [tables.profiles[1], tables.auth_credentials[1]])
+      account.organizationId = "org";
+    expect(tables.activity_submissions[0].retestGranted).toBeUndefined();
+    expect(await grant(0, "other")).toBe("open");
+  });
+
+  it("only opens a required part of a current unit test", async () => {
+    const { grant, quiz, tables } = await unitTestFixture();
+    await quiz(1);
+    tables.lessons[0].orderIndex = 10;
+    expect(await grant(0)).toBe("forbidden");
+    tables.lessons[0].orderIndex = 11;
+    tables.activities[0].props = {};
+    expect(await grant(0)).toBe("forbidden");
+    tables.activities[0].props = { maxAttempts: 2 };
+    tables.phase_sections[0].content = { activityId: "another", required: true };
+    expect(await grant(0)).toBe("forbidden");
+    tables.phase_sections[0].content = { activityId: "activity", required: true };
+    tables.lesson_versions.push({ _id: "new", lessonId: "test", version: 2, status: "published" });
+    expect(await grant(0)).toBe("forbidden");
+    expect(tables.activity_submissions[0].retestGranted).toBeUndefined();
+  });
+
+  it("keeps pre-transfer pending work private without blocking the current teacher's retest", async () => {
+    const { submit, grade, replay, grant, tables } = await unitTestFixture("spreadsheet-evaluator");
+    await submit("old");
+    tables.spreadsheet_submission_attempts[0].submittedAt = 10;
+    tables.activity_submissions[0].submittedAt = 10;
+    tables.class_enrollments[0].enrolledAt = 10;
+    expect(await grant(0)).toBe("pending");
+    tables.class_enrollments[0].enrolledAt = 11;
+    for (const account of [tables.profiles[1], tables.auth_credentials[1]]) account.role = "admin";
+    expect(await grant(0, "other")).toBe("pending");
+    expect(await grant(0)).toBe("open");
+    expect(await replay()).toMatchObject({ retestOpen: true, review: { status: "pending" } });
+    await submit("new");
+    expect(await grant(1)).toBe("pending");
+    await grade("override", 3, "teacher", "spreadsheet_submission_attempts:1");
+    expect(await grant(1, "other")).toBe("pending");
+    expect(await grant(1)).toBe("open");
+    expect(await replay("teacher")).toMatchObject({ attemptHistory: [{ review: { score: 3 } }] });
+    expect(await replay()).toMatchObject({
+      attemptHistory: [{ review: { status: "pending" } }, { review: { score: 3 } }],
+    });
+  });
+
+  it("requires grades before adding exactly one workbook attempt and keeps drafts and history", async () => {
+    const { submit, grade, replay, grant, tables } = await unitTestFixture("spreadsheet-evaluator");
+    for (let i = 0; i < 3; i++) {
+      await submit("attempt" + i);
+      if (i !== 1)
+        await grade("override", i + 1, "teacher", "spreadsheet_submission_attempts:" + i);
+    }
+    expect(await grant(2)).toBe("pending");
+    await grade("override", 2, "teacher", "spreadsheet_submission_attempts:1");
+    const response = tables.student_spreadsheet_responses[0];
+    delete response.maxAttempts;
+    Object.assign(response, { draftRevision: 8, draftData: [[{ value: "=123" }]] });
+    await expect(submit("attempt3")).rejects.toThrow("Maximum attempts");
+    expect(await grant(2)).toBe("open");
+    expect(await grant(2)).toBe("open");
+    expect(await replay()).toMatchObject({
+      maxAttempts: 4,
+      retestOpen: true,
+      review: { score: 3 },
+      draftRevision: 8,
+      draftData: [[{ value: "=123" }]],
+    });
+    await submit("attempt3");
+    expect(await replay()).toMatchObject({
+      attempts: 4,
+      retestOpen: false,
+      attemptHistory: [
+        { review: { score: 1 } },
+        { review: { score: 2 } },
+        { review: { score: 3 } },
+        { review: { status: "pending" } },
+      ],
+    });
+    expect(await grant(2)).toBe("stale");
+    await expect(submit("attempt4")).rejects.toThrow("Maximum attempts");
+    await grade("override", 0, "teacher", "spreadsheet_submission_attempts:3");
+    expect(await grant(3)).toBe("open");
+    expect(response.maxAttempts).toBe(5);
+  });
+
   it("keeps the grade pending on retry, hides proposals from students and records approval once", async () => {
     const { submit, preliminary, grade, replay, tables } = await workbookFixture();
     expect(await submit()).toMatchObject({ review: { status: "pending", maxScore: 5 } });

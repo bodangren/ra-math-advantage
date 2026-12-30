@@ -239,6 +239,7 @@ export default defineSchema({
     // Accept existing local/deployed records during the submission transition.
     // Current writers do not create this legacy identity field.
     submissionFingerprint: v.optional(v.string()),
+    retestGranted: v.optional(v.boolean()),
     userId: v.id("profiles"),
     activityId: v.id("activities"),
     stableActivityId: v.optional(v.string()),
