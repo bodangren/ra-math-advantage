@@ -65,11 +65,11 @@ test("public and teacher links stay readable in the course header and footer", a
   expect(baseURL).toBe("https://127.0.0.1:35265");
   expect(process.env.NEXT_PUBLIC_CONVEX_URL).toBe("http://127.0.0.1:35260");
   const password = process.env.BM2_E2E_TEACHER_PASSWORD;
-  if (!password) throw new Error("Set the local demo teacher password.");
+  if (!password) throw new Error("Set the local teacher password.");
   await page.goto("/search");
   await checkNavigation(page, false);
   const response = await page.request.post("/api/auth/login", {
-    data: { username: "demo_teacher", password },
+    data: { username: process.env.BM2_E2E_TEACHER ?? "demo_teacher", password },
     maxRedirects: 0,
   });
   expect(response.status()).toBe(200);
@@ -86,9 +86,9 @@ test("the student can open each course destination from a lesson", async ({
   expect(baseURL).toBe("https://127.0.0.1:35265");
   expect(process.env.NEXT_PUBLIC_CONVEX_URL).toBe("http://127.0.0.1:35260");
   const password = process.env.BM2_E2E_TEACHER_PASSWORD;
-  if (!password) throw new Error("Set the local demo teacher password.");
+  if (!password) throw new Error("Set the local teacher password.");
   const setup = await request.post("/api/auth/login", {
-    data: { username: "demo_teacher", password },
+    data: { username: process.env.BM2_E2E_TEACHER ?? "demo_teacher", password },
     maxRedirects: 0,
   });
   expect(setup.status()).toBe(200);

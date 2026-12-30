@@ -21,7 +21,7 @@ test.beforeEach(async ({ baseURL, page }) => {
 
 async function login(request: APIRequestContext, account?: { username: string; password: string }) {
   const { username, password } = account ?? {
-    username: "demo_teacher",
+    username: process.env.BM2_E2E_TEACHER ?? "demo_teacher",
     password: process.env.BM2_E2E_TEACHER_PASSWORD,
   };
   if (!password) throw new Error("Set the local demo password.");

@@ -31,8 +31,8 @@ test("25 students and a teacher sign in from one local address", async ({
     throw new Error("Use the local Worker and the local Convex fixture.");
   }
   const password = process.env.BM2_E2E_TEACHER_PASSWORD;
-  if (!password) throw new Error("Set the local demo teacher password.");
-  const teacher = { username: "demo_teacher", password };
+  if (!password) throw new Error("Set the local teacher password.");
+  const teacher = { username: process.env.BM2_E2E_TEACHER ?? "demo_teacher", password };
 
   // Create the class in a separate session. The teacher signs in again after the class.
   expect(await signIn(request, teacher)).toBe(200);
@@ -64,6 +64,26 @@ test("25 students and a teacher sign in from one local address", async ({
     const teacherStatus = await signIn(page.request, teacher);
     expect(statuses.filter((status) => status !== 200)).toEqual([]);
     expect(teacherStatus).toBe(200);
+
+    // A targeted lockout must not affect a different student behind the same address.
+    const locked = students[0];
+    for (let i = 0; i < 10; i++)
+      expect(
+        await signIn(contexts[0].request, {
+          username: locked.username,
+          password: crypto.randomUUID(),
+        }),
+      ).toBe(401);
+    expect(await signIn(contexts[0].request, locked)).toBe(429);
+    expect(await signIn(contexts[1].request, students[1])).toBe(200);
+    const reset = await request.post("/api/users/reset-student-password", {
+      data: { studentId: locked.studentId },
+      maxRedirects: 0,
+    });
+    expect(reset.status()).toBe(200);
+    const before = await contexts[0].request.get("/api/auth/session");
+    expect((await before.json()).authenticated).toBe(false);
+    expect(await signIn(contexts[0].request, await reset.json())).toBe(200);
 
     const openings = await Promise.allSettled(
       contexts.map(async (context, i) => {
