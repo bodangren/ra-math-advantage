@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { parseMathSegments } from "@/lib/textbook/parse-math-segments";
+import { parseMathSegments } from "@math-platform/lesson-renderer/textbook";
 
 describe("parseMathSegments", () => {
   describe("plain markdown", () => {

@@ -1,5 +1,5 @@
 import { MathInline } from "@/components/textbook/MathInline";
-import { parseMathSegments } from "@/lib/textbook/parse-math-segments";
+import { parseMathSegments } from "@math-platform/lesson-renderer/textbook";
 
 // Answer strings are also the grading keys. Keep the source intact, including
 // the superscripts and subscripts used by the follow-up checks.
@@ -28,7 +28,7 @@ export function formatAnswer(answer: string) {
 }
 
 export function PracticeTestText({ text, answer = false }: { text: string; answer?: boolean }) {
-  return parseMathSegments(answer ? formatAnswer(text) : text).map((segment, index) =>
+  return parseMathSegments(answer ? formatAnswer(text) : text, "text").map((segment, index) =>
     segment.type === "markdown" ? (
       segment.content
     ) : (

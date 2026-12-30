@@ -106,6 +106,8 @@ it("keeps a price in a code span unchanged", () => {
 it.each([
   ["The fee is $5 ($x$ items).", "The fee is $5 (MATH items)."],
   ["Pay $.50 or $.75 for $x$.", "Pay $.50 or $.75 for MATH."],
+  ["Pay $5 or $10. Solve $2x + 3 $.", "Pay $5 or $10. Solve MATH."],
+  ["Calculate $2 + 3 $ and $5x $.", "Calculate MATH and MATH."],
   ["Charge $\\$8.50$ for each of the $x$ tickets.", "Charge MATH for each of the MATH tickets."],
 ])("reads the prices and the math in %s", (content, expected) => {
   const { container } = render(<LessonMarkdownRenderer content={content} />);
