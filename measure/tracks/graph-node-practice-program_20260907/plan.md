@@ -1747,6 +1747,25 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
 - [x] Task BM-D. Commit `54fd1e2bf`. Support teacher decisions by criterion, corrections, revisions and pending reviews.
 - [x] Task BM-E. Commit `b621e49d8`. Connect confirmed evidence to skill history, remediation, review and student and teacher reports.
 
+### Business Math teacher retests and returning tabs
+
+Claude Code accepted package 3 at `9a6e49814` with a tab correction. Daniel requested teacher retests on 30 December. Use manual grading. Keep mastery tracking, practice tests and AI grading off. Leave BMP-19 open for Daniel. Keep the published questions, timing and default limits.
+
+- [x] `c35d60dde`, `09da3b1ed`. Reproduce the tab problem in Chrome. The original lesson moved from 3,300 pixels to the top and lost focus. After the correction, B21 kept the text, focus, selection from 4 to 10 and scroll position. The frame check found no blank frames. A different account lost access to the old lesson. Retry a failed session check once. Protect the lesson during an uncertain account change.
+- [x] `e7572a1e1`. Check the current assignment, active accounts and the latest result in one transaction. Repeated requests for the same result give one extra attempt. Keep the default quiz limits and the workbook limit. Preserve old records and test class transfers.
+- [x] `6941d252f`, `3fcf21d1f`. Open one part from the unit gradebook. Show the last two results. Start a blank retest in the lesson. Keep all submitted work and completed progress. Test both gradebooks, class errors and skill evidence.
+- [x] Challenge the changes independently. Correct the focus loss after two failed checks. Keep the lesson inaccessible by keyboard during an account change. Keep a prior pass on reload. Protect assessment evidence. Handle an ungraded workbook after a transfer.
+- [x] Check the signed-in local Worker at 390 and 1,366 pixels. Use the keyboard. Retest the three Unit 1 tiers separately. Fail two Unit 2 attempts and one retest. Pass the next retest. Grade three workbooks manually and retest the fourth. Complete the lesson. Verify that a later 0/7 replaces 7/7 and the lesson stays complete after reload.
+- [~] Run the final checks in sequence on the submission commit. Report the results to Claude Code. Wait for approval before package 4.
+
+#### Teacher and student instructions
+
+1. Open the unit gradebook. Select the student's Lesson 11 result. Select **Open retest** for the quiz, tier or workbook. Check the name, unit and part before you confirm.
+2. Grade pending work in your class first. If a former class has ungraded work, read the warning. The new teacher can give a retest. The earlier answers and grades stay private. Grade work before a transfer when possible.
+3. Look for **Retest open**. The current grade stays until the student submits. You can give another retest after submission. Grade a new workbook before you give another retest.
+4. As the student, open the assessment in Lesson 11. If it is open, return to the tab or wait for the next 30-second check. Reload a stale tab if another device submitted a later attempt.
+5. Select **Start retest** or **Start workbook retest**. This clears the answer fields. Confirm before you replace a draft. Submit the work. Use **Attempt history** or **Saved submissions** to read earlier work.
+
 ### Business Math package 3
 
 Claude Code approved package 2 through `8869406f9`. The December setup error remains unexplained. Do not investigate it further. Keep the curriculum, sequence, lesson times and course length. Use synthetic records on a local backend only.

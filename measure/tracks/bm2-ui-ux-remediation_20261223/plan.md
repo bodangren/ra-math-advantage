@@ -31,8 +31,8 @@ Verify more than 80% coverage for new code. Follow the manual checkpoint protoco
   - [x] BMP-2, BMP-3 — Accept equivalent answers. Restore part marks and safe hints. Check each explanation for premature answer disclosure.
   - [x] BMP-26, BMP-20, BMP-11 — Check Lesson 1.1 event analysis. Accept valid commas. Explain missing fields. Require explicit organizer submission.
   - [x] BMP-27 — Block unchanged and empty work on both sides. Apply the approved partial submission rule. Label work awaiting review.
-- [~] Task: Repair recovery and the next action.
-  - [~] BMP-18, BMP-17 — Restore answers and attempt counts. Retry without reloading. Exercise the approved recovery path after two failures.
+- [x] Task: Repair recovery and the next action.
+  - [x] BMP-18, BMP-17 — Restore answers and attempt counts. Retry without reloading. Exercise the approved recovery path after two failures.
   - [x] BMS-7, BMS-16, BMP-29 — Stop repeated saves. Distinguish an incomplete phase from a failed write. Test a phase with two activities and a read-only preview.
   - [x] BMS-1, BMS-17, BMS-10 — Explain each lock. Link to the next lesson or course finish. Resume the most recent eligible work.
 - [~] Task: Update assessment documentation and run Measure Doctor. Recheck one complete lesson with the keyboard.
@@ -152,7 +152,7 @@ The local tests cover 228 linked activities. The old report counted 215. Use the
 | BMS-9 | Fixed | d7fd3f8c3 | Dashboard tests cover current action, one overall progress bar and unit disclosure. |
 | BMP-13 | Fixed | c31d002be, a8de366c3 | ReviewedWorkbook tests exercise multiline answers, sheet navigation and numbered instructions. |
 | BMP-17 | Fixed | 23bf6c3c6, c612e302c | Saved answers and submitted attempt counts return for the correct learner. The seed tests cover ten limited checks and skip drafts. |
-| BMP-18 | Partial | 23bf6c3c6 | Quiz retries preserve answers. Exhausted attempts stay locked and direct the student to the teacher. Daniel must approve any extra attempt policy. |
+| BMP-18 | Fixed | e7572a1e1, 6941d252f, 3fcf21d1f | Daniel approved teacher retests on 30 December. The teacher can give one more attempt on one submitted unit test part. The student starts with blank fields and can read earlier submissions. |
 | BMP-12 | Fixed | 591b1ce41, e281f3f5d | The 1.4 and 1.7 sheets have 15 and eight checks. ReviewedWorkbook restores drafts and keeps failed checks editable. |
 | BMP-9 | Fixed | c612e302c, 81591e7bd | The event form stacks fields on narrow screens. Ending balances use one column until the medium breakpoint. |
 | BMS-17 | Fixed | 8043a7728 | The disabled button points to the action hint or required activity count. LessonRendererNavigation passed. |
@@ -168,7 +168,7 @@ The local tests cover 228 linked activities. The old report counted 215. Use the
 | BMP-14 | Fixed | c31d002be, 51f66cc21 | ReviewedWorkbook tests show public criteria, points and the selected attempt’s teacher feedback. |
 | BMS-23 | Fixed | bdeac0ea1 | PracticeTestEngine tests start in one action and list only missed lessons for review. Teacher approval is still required. |
 | BMP-24 | Fixed | 110631ef7, ea4d148ce | SpeedRoundGame waits for Start, shows both choices and pauses timing during feedback. Untimed play also passes. |
-| BMP-19 | Open | No change | A scan of all 155 numeric prompts found five direct copies. Lesson 2.1 gives 3500 and 724. Lesson 2.2 gives 450. Lesson 2.3 gives 800 and 1750. Ask Daniel to approve two amounts per prompt that add to each current answer. In 5.5 the equal value is a coincidence. In 7.1 the student must classify the source. |
+| BMP-19 | Open | No change | A scan of all 155 numeric prompts found five direct copies. Lesson 2.1 gives 3500 and 724. Lesson 2.2 gives 450. Lesson 2.3 gives 800 and 1750. Leave all five unchanged for this release. Daniel will decide later. In 5.5 the equal value is a coincidence. In 7.1 the student must classify the source. |
 | BMS-18 | Fixed | c5ebfbcc0 | Dashboard and StudyHubHome both show DailyPracticeLink. Tests distinguish zero due from loading. |
 | BMS-19 | Fixed | 110631ef7 | StudyHubHome tests pass the selected unit to four study modes and the due count. |
 | BMS-22 | Fixed | 110631ef7, c5ebfbcc0, bdeac0ea1 | No ratings prompts a first card. Empty daily queue says no problems are due. PracticeTestEngine reports scores and missed lessons. |
