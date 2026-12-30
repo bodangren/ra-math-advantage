@@ -46,17 +46,19 @@ function extractMessage(payload: unknown, fallback: string): string {
 
 /**
  * Sends a phase completion request to the API.
- * @param payload - The complete phase request data
+ * @param request - The phase data and the expected account for this lesson
  * @returns Response containing completion confirmation
  * @throws PhaseCompletionError on non-OK responses
  */
 export async function completePhaseRequest(
-  payload: CompletePhaseRequest,
+  request: CompletePhaseRequest & { studentId: string },
 ): Promise<CompletePhaseResponse> {
+  const { studentId, ...payload } = request;
   const response = await fetch("/api/phases/complete", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      "X-Activity-Student": studentId,
     },
     body: JSON.stringify(payload),
     keepalive: true,

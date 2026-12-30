@@ -129,6 +129,7 @@ describe("LoginForm", () => {
 
     await waitFor(() => {
       expect(screen.getByRole("alert")).toHaveTextContent(/invalid username or password/i);
+      expect(screen.getByRole("button", { name: /login/i })).toHaveFocus();
     });
   });
 
@@ -172,8 +173,13 @@ describe("LoginForm", () => {
     await user.click(screen.getByRole("button", { name: /login/i }));
 
     await waitFor(() => {
-      expect(screen.getByRole("button", { name: /logging in/i })).toBeDisabled();
+      expect(screen.getByRole("button", { name: /logging in/i })).toHaveAttribute(
+        "aria-disabled",
+        "true",
+      );
     });
+    await user.keyboard("{Enter}");
+    expect(mockSignIn).toHaveBeenCalledOnce();
   });
 
   it("redirects to redirect query param after successful login", async () => {

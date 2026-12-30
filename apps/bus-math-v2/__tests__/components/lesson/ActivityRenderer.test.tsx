@@ -166,7 +166,10 @@ describe("ActivityRenderer", () => {
       />,
     );
     expect(await screen.findByText("Incorrect")).toBeVisible();
-    expect(screen.getByRole("button", { name: "Submitted" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Submitted" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
     expect(onActivityEdit).toHaveBeenLastCalledWith("id", false);
     fireEvent.click(screen.getByRole("button", { name: "Remove Cash on hand" }));
     expect(onActivityEdit).toHaveBeenLastCalledWith("id", true);
@@ -266,7 +269,10 @@ describe("ActivityRenderer", () => {
     expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
     expect(mockCompletePhase).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Submit" }));
-    expect(await screen.findByRole("button", { name: "Submitted" })).toBeDisabled();
+    expect(await screen.findByRole("button", { name: "Submitted" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
     expect(mockFetch.mock.calls[2]).toEqual(mockFetch.mock.calls[1]);
     expect(mockCompletePhase).toHaveBeenCalledTimes(1);
   });

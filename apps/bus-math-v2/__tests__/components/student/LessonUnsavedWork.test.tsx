@@ -23,9 +23,6 @@ vi.mock("@/hooks/usePhaseProgress", () => ({
     refetch: vi.fn(),
   }),
 }));
-vi.mock("@/hooks/usePhaseCompletion", () => ({
-  usePhaseCompletion: () => ({ completePhase: vi.fn() }),
-}));
 vi.mock("@/lib/activities/registry", () => ({
   getActivityComponent: (key: string) => {
     if (key === "accounting-equation-event") return AccountingEquationEventActivity;
@@ -78,6 +75,7 @@ function warned() {
 describe("Unsaved lesson work", () => {
   beforeEach(() => {
     student = "student";
+    localStorage.clear();
     push.mockReset();
     save.mockReset().mockImplementation(() => Response.json({}));
     confirmLeave.mockReset().mockReturnValue(false);
@@ -224,10 +222,20 @@ describe("Unsaved lesson work", () => {
     const route = vi.fn();
     window.addEventListener("popstate", route);
     try {
+      const traverse = (index: number, cancelable: boolean) =>
+        navigation.dispatchEvent(
+          Object.assign(new Event("navigate", { cancelable }), {
+            navigationType: "traverse",
+            destination: { sameDocument: true, index },
+          }),
+        );
+      expect(traverse(1, false)).toBe(true);
+      expect(confirmLeave).toHaveBeenCalledOnce();
       navigation.currentEntry.index = 1;
       window.history.replaceState(null, "", "/student");
       window.dispatchEvent(new PopStateEvent("popstate"));
       expect(go).toHaveBeenCalledWith(2);
+      expect(traverse(3, true)).toBe(true);
       navigation.currentEntry.index = 3;
       window.history.replaceState(null, "", "/");
       window.dispatchEvent(new PopStateEvent("popstate"));
@@ -237,6 +245,20 @@ describe("Unsaved lesson work", () => {
     } finally {
       window.removeEventListener("popstate", route);
     }
+  });
+
+  it("completes a reading phase for the verified account if session lookup fails", async () => {
+    student = "";
+    const complete = vi.fn(async () => Response.json({ success: true, nextPhaseUnlocked: true }));
+    vi.stubGlobal("fetch", complete);
+    render(lessonView([], false, "first"));
+    await waitFor(() => expect(complete).toHaveBeenCalledOnce());
+    expect(complete).toHaveBeenCalledWith(
+      "/api/phases/complete",
+      expect.objectContaining({
+        headers: expect.objectContaining({ "X-Activity-Student": "first" }),
+      }),
+    );
   });
 
   it("keeps the warning and account check if the client session request fails", async () => {

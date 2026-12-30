@@ -16,6 +16,7 @@ interface QueuedCompletion {
 }
 
 interface UsePhaseCompletionOptions {
+  studentId?: string;
   lessonId: string;
   phaseNumber: number;
   phaseType: "read" | "do";
@@ -146,6 +147,7 @@ function dequeueCompletion(idempotencyKey: string): void {
  * @returns An object with `completePhase`, `isCompleting`, and `error`.
  */
 export function usePhaseCompletion({
+  studentId,
   lessonId,
   phaseNumber,
   phaseType: _phaseType, // eslint-disable-line @typescript-eslint/no-unused-vars
@@ -159,7 +161,7 @@ export function usePhaseCompletion({
   const [error, setError] = useState<Error | null>(null);
 
   const { user } = useAuth();
-  const userId = user?.id ?? null;
+  const userId = studentId ?? user?.id ?? null;
 
   const startTimeRef = useRef<number>(0);
   const idempotencyKeyRef = useRef<string | null>(null);
@@ -201,6 +203,7 @@ export function usePhaseCompletion({
 
         try {
           const result = await completePhaseRequest({
+            studentId: userId,
             lessonId: completion.lessonId,
             phaseNumber: completion.phaseNumber,
             timeSpent: completion.timeSpent,
@@ -258,6 +261,7 @@ export function usePhaseCompletion({
 
       try {
         const result = await completePhaseRequest({
+          studentId: userId,
           lessonId: effectiveLessonId,
           phaseNumber,
           timeSpent,
@@ -286,6 +290,7 @@ export function usePhaseCompletion({
             effectiveLessonId = fallbackSlug;
             try {
               const result = await completePhaseRequest({
+                studentId: userId,
                 lessonId: effectiveLessonId,
                 phaseNumber,
                 timeSpent,

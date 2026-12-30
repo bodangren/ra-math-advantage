@@ -416,9 +416,6 @@ export function ComprehensionCheck({ activity, onSubmit }: ComprehensionCheckPro
       <CardHeader>
         <CardTitle className="flex flex-wrap items-center gap-3 text-2xl">
           {activity.props.title}
-          <Badge variant="outline" className="uppercase">
-            {(activity.props.mode ?? COMPREHENSION_CHECK_DEFAULT_MODE).replace("_", " ")}
-          </Badge>
           {submitted && (hasAnswerKeys || review) && !review?.savedTotal && (
             <Badge variant={(review?.passed ?? percentage >= 70) ? "default" : "destructive"}>
               {score}/{totalQuestions} correct ({percentage}%)
@@ -432,20 +429,6 @@ export function ComprehensionCheck({ activity, onSubmit }: ComprehensionCheckPro
             <span className="ml-2">{review.passed ? "Passed." : "Below the passing score."}</span>
           )}
         </p>
-        <div className="flex flex-wrap gap-4 text-sm text-muted-foreground border-t pt-4">
-          <div className="flex items-center gap-2">
-            <span className="font-medium">Purpose:</span>
-            <span>Check your understanding of key concepts</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="font-medium">Time:</span>
-            <span>~5 minutes</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="font-medium">Save Progress:</span>
-            <span>Saved when you submit</span>
-          </div>
-        </div>
       </CardHeader>
       <CardContent className="space-y-6">
         <QuizQuestions

@@ -52,6 +52,7 @@ export function DailyPracticeSession({ studentId }: DailyPracticeSessionProps) {
   const [guidedFeedback, setGuidedFeedback] = useState(false);
   const [reload, setReload] = useState(0);
   const summaryRef = useRef<HTMLHeadingElement>(null);
+  const refreshRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     let active = true;
     void fetch("/api/srs", { cache: "no-store" })
@@ -71,8 +72,9 @@ export function DailyPracticeSession({ studentId }: DailyPracticeSessionProps) {
 
   useEffect(() => {
     if (sessionCompleted) summaryRef.current?.focus();
-    else if (currentIndex || pilotModeIndex) cardRef.current?.focus();
-  }, [sessionCompleted, currentIndex, pilotModeIndex]);
+    else if (currentIndex || pilotModeIndex || reload)
+      (cardRef.current ?? refreshRef.current)?.focus();
+  }, [sessionCompleted, currentIndex, pilotModeIndex, reload, dueCards]);
 
   // The answer inputs focus their own feedback on the first try. On retry it is already mounted.
   useEffect(() => {
@@ -126,6 +128,7 @@ export function DailyPracticeSession({ studentId }: DailyPracticeSessionProps) {
         {dueCards !== undefined && (
           <div className="flex flex-wrap gap-3">
             <Button
+              ref={refreshRef}
               variant="outline"
               onClick={() => {
                 setDueCards(undefined);

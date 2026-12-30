@@ -113,30 +113,33 @@ function LessonContent({
     if (!needsWarning) return;
     const warn = (event: BeforeUnloadEvent) => event.preventDefault();
     // Stop Back and trackpad swipes before the router can unmount the form.
-    let confirmed = false;
+    const url = window.location.href;
+    const state = window.history.state;
+    const index = window.navigation?.currentEntry?.index;
+    let confirmed: boolean | undefined;
     const checkNavigation = (event: NavigateEvent) => {
       if (
         event.navigationType !== "traverse" ||
         !event.destination.sameDocument ||
-        !event.cancelable
+        (index != null && event.destination.index === index)
       )
         return;
       confirmed = confirmLeave();
-      if (!confirmed) event.preventDefault();
+      if (!confirmed && event.cancelable) {
+        event.preventDefault();
+        confirmed = undefined;
+      }
     };
-    // Older browsers can report the traversal only after the URL changes.
-    const url = window.location.href;
-    const state = window.history.state;
-    const index = window.navigation?.currentEntry?.index;
+    // Some browsers report Back only after the URL changes or cannot cancel
+    // the first event. Restore the original entry without asking twice.
     const checkHistory = (event: PopStateEvent) => {
+      const leave = confirmed;
+      confirmed = undefined;
       if (window.location.href === url) {
         event.stopImmediatePropagation();
         return;
       }
-      if (confirmed || confirmLeave()) {
-        confirmed = false;
-        return;
-      }
+      if (leave ?? confirmLeave()) return;
       event.stopImmediatePropagation();
       const current = window.navigation?.currentEntry?.index;
       if (index != null && current != null && index !== current) {
@@ -183,6 +186,16 @@ function LessonContent({
     };
   }, [needsWarning, confirmLeave]);
 
+  const phaseHeading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (
+      new URLSearchParams(window.location.search).has("phase") &&
+      document.activeElement === document.body
+    ) {
+      phaseHeading.current?.focus();
+    }
+  }, [currentPhaseNumber]);
+
   // Find the current phase
   const currentPhase = phases.find((p) => p.phaseNumber === currentPhaseNumber);
 
@@ -213,6 +226,7 @@ function LessonContent({
     isCompleting: isAutoCompleting,
     error: progressError,
   } = usePhaseCompletion({
+    studentId,
     lessonId: lesson.slug,
     phaseNumber: currentPhaseNumber,
     phaseType: isReadPhase ? "read" : "do",
@@ -403,7 +417,9 @@ function LessonContent({
               <span className="text-sm font-semibold text-primary">
                 Phase {currentPhase.phaseNumber}
               </span>
-              <h2 className="text-2xl font-bold">{currentPhase.title}</h2>
+              <h2 ref={phaseHeading} tabIndex={-1} className="text-2xl font-bold">
+                {currentPhase.title}
+              </h2>
               {currentPhase.estimatedMinutes && (
                 <span className="text-sm text-muted-foreground ml-auto">
                   {lesson.unitNumber === 9 && currentPhase.estimatedMinutes === 80
@@ -457,7 +473,7 @@ function LessonContent({
                 </div>
               )}
               {isStudent && (isReadPhase || multiple) && isCurrentPhaseCompleted && (
-                <div className="text-sm text-green-600 flex items-center gap-1">
+                <div className="text-sm text-primary flex items-center gap-1">
                   <CheckCircle2 className="h-4 w-4" />
                   Phase complete
                 </div>

@@ -32,6 +32,7 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
    */
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isLoading) return;
     setIsLoading(true);
     setError(null);
 
@@ -118,14 +119,19 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
               {error && (
                 <div
                   id="login-error"
-                  className="rounded-md border border-red-200 bg-red-50 p-3"
+                  className="rounded-md border border-destructive bg-card p-3"
                   role="alert"
                   aria-live="polite"
                 >
-                  <p className="text-sm text-red-800">{error}</p>
+                  <p className="text-sm text-destructive">{error}</p>
                 </div>
               )}
-              <Button type="submit" className="w-full" disabled={isLoading} aria-busy={isLoading}>
+              <Button
+                type="submit"
+                className="w-full"
+                aria-disabled={isLoading}
+                aria-busy={isLoading}
+              >
                 {isLoading ? "Logging in..." : "Login"}
               </Button>
             </div>

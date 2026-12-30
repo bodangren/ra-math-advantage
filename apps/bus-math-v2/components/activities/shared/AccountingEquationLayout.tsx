@@ -326,16 +326,9 @@ export function AccountingEquationLayout({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-background/80 px-4 py-3 text-sm">
-          <div className="text-muted-foreground">
-            {teacherView
-              ? "Teacher review locks the workbench and keeps the student answer visible."
-              : "Enter the missing term directly in the equation workbench."}
-          </div>
-          <div className="rounded-md bg-muted/60 px-3 py-1 font-mono text-xs text-muted-foreground">
-            {announcement || " "}
-          </div>
-        </div>
+        <p className="sr-only" aria-live="polite">
+          {announcement}
+        </p>
       </CardContent>
     </Card>
   );

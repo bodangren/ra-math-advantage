@@ -233,7 +233,7 @@ export function ReflectionJournal({ activity, className = "", onSubmit }: Reflec
                     />
                     <div className="flex justify-between text-xs text-muted-foreground">
                       <span>{response.length} characters</span>
-                      {response.trim() && <span className="text-green-600">Complete</span>}
+                      {response.trim() && <span className="text-primary">Complete</span>}
                     </div>
                   </div>
                 </CardContent>
@@ -247,7 +247,9 @@ export function ReflectionJournal({ activity, className = "", onSubmit }: Reflec
             </div>
             <Button
               onClick={handleSave}
-              disabled={completedCount === 0 || saving || isSaved}
+              disabled={completedCount === 0}
+              aria-disabled={saving || isSaved || undefined}
+              aria-busy={saving}
               className="min-w-[120px]"
             >
               {saving ? "Saving…" : isSaved ? savedLabel : "Save Reflection"}

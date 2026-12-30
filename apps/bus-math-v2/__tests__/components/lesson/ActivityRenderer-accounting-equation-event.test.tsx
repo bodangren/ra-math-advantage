@@ -99,7 +99,10 @@ describe("ActivityRenderer accounting equation event integration", () => {
     chooseIndependentResponse();
     fireEvent.click(screen.getByRole("button", { name: "Submit event analysis" }));
 
-    expect(screen.getByRole("button", { name: "Submit event analysis" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Submit event analysis" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
     expect(mockCompletePhase).not.toHaveBeenCalled();
     finishSave?.({
       ok: true,

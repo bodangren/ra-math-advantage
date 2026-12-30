@@ -361,7 +361,7 @@ export function PeerCritiqueForm({
         </section>
 
         {!readOnly && !allComplete && (
-          <div className="flex items-center gap-2 rounded-md border border-dashed border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+          <div className="flex items-center gap-2 rounded-md border border-dashed border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100">
             <AlertCircle className="h-4 w-4" /> Complete every rating and comment before submitting.
           </div>
         )}
@@ -376,7 +376,9 @@ export function PeerCritiqueForm({
             <Button
               type="button"
               className="gap-2"
-              disabled={!allComplete || readOnly || !onSubmit}
+              disabled={!allComplete || !onSubmit}
+              aria-disabled={readOnly || undefined}
+              aria-busy={saving}
               onClick={handleSubmit}
             >
               <Send className="h-4 w-4" />

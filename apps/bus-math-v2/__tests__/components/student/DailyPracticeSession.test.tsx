@@ -115,6 +115,23 @@ describe("DailyPracticeSession server boundary", () => {
     expect(await screen.findByText("You finished 1 problem.")).toBeVisible();
     expect(screen.queryByText(/No problems are due/i)).toBeNull();
   });
+  it("moves focus to the first problem after continuing practice", async () => {
+    await start(Array.from({ length: 11 }, (_, i) => card(String(i))));
+    fetchMock.mockResolvedValue(response({ success: true }));
+    for (let i = 0; i < 10; i++) {
+      await userEvent.click(screen.getByText("Submit answer"));
+      await userEvent.click(await screen.findByTestId("next-problem-button"));
+    }
+    fetchMock.mockResolvedValueOnce(response([card("10")]));
+    await userEvent.click(screen.getByRole("button", { name: "Continue practice" }));
+    expect(await screen.findByTestId("practice-card")).toHaveFocus();
+  });
+  it("returns focus to the refresh control when no more problems are due", async () => {
+    fetchMock.mockResolvedValue(response([]));
+    render(<DailyPracticeSession studentId="student" />);
+    await userEvent.click(await screen.findByRole("button", { name: "Refresh" }));
+    expect(await screen.findByRole("button", { name: "Refresh" })).toHaveFocus();
+  });
   it("explains a queue with no supported inputs", async () => {
     fetchMock.mockResolvedValue(response([card("unsupported", "missing")]));
     render(<DailyPracticeSession studentId="student" />);

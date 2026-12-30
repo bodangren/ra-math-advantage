@@ -23,7 +23,11 @@ describe("AccountingEquationEventActivity", () => {
     expect(screen.getByText("Cash (Asset): increase by 3000")).toBeInTheDocument();
     expect(screen.getByText("Bank Loan (Liability): increase by 3000")).toBeInTheDocument();
     expect(screen.getByText("8000 = 3000 + 5000")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    const button = screen.getByRole("button", { name: "Continue" });
+    button.focus();
+    fireEvent.click(button);
+    expect(button).toHaveFocus();
+    expect(button).toHaveAttribute("aria-disabled", "true");
     await waitFor(() => expect(onSubmit).toHaveBeenCalledOnce());
     expect(onSubmit.mock.calls[0][0]).toMatchObject({
       mode: "worked_example",
@@ -32,6 +36,10 @@ describe("AccountingEquationEventActivity", () => {
       artifact: { kind: "accounting-equation-event-acknowledgement" },
     });
     expect(onComplete).toHaveBeenCalledOnce();
+    expect(button).toHaveFocus();
+    expect(button).toHaveTextContent("Saved");
+    fireEvent.click(button);
+    expect(onSubmit).toHaveBeenCalledOnce();
   });
 
   it("records Guided hint assistance for both laptop cases without client grades", async () => {

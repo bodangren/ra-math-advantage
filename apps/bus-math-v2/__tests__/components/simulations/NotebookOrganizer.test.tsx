@@ -69,6 +69,9 @@ describe("NotebookOrganizer", () => {
     const onSubmit = vi.fn().mockResolvedValue(true);
     const onComplete = vi.fn();
     render(<NotebookOrganizer activity={activity} onSubmit={onSubmit} onComplete={onComplete} />);
+    expect(screen.queryByText(/Drag items here/i)).toBeNull();
+    for (const title of ["Assets", "Liabilities", "Equity"])
+      expect(screen.getAllByText(title).length).toBeGreaterThan(0);
     dragNoteTo("cash-note", "asset");
     expect(submit()).toBeDisabled();
     dragNoteTo("owner-note", "equity");
@@ -90,7 +93,10 @@ describe("NotebookOrganizer", () => {
     expect(envelope.parts[0]).not.toHaveProperty("isCorrect");
     expect(envelope.artifact.items[0]).not.toHaveProperty("category");
     expect(onComplete).not.toHaveBeenCalled();
-    expect(screen.getByRole("button", { name: "Submitted" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Submitted" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
   });
 
   it("ignores canceled moves and lets a student drag a note back to the queue", () => {
@@ -137,6 +143,10 @@ describe("NotebookOrganizer", () => {
     await place("asset");
     expect(onComplete).not.toHaveBeenCalled();
     await place("Submit");
+    const saved = screen.getByRole("button", { name: "Submitted" });
+    expect(saved).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(onComplete).toHaveBeenCalledOnce();
     expect(onComplete).toHaveBeenCalledWith({
       totals: { asset: 100, equity: 100, liability: 0 },
       items: { "cash-note": "asset", "owner-note": "equity" },
@@ -156,12 +166,15 @@ describe("NotebookOrganizer", () => {
     dragNoteTo("cash-note", "asset");
     dragNoteTo("owner-note", "equity");
     await user.dblClick(submit());
-    expect(screen.getByRole("button", { name: "Saving" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Saving" })).toHaveAttribute("aria-disabled", "true");
     expect(screen.getByRole("button", { name: "Reset" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Remove Cash on hand" })).toBeDisabled();
     await act(async () => finish(true));
     expect(onSubmit).toHaveBeenCalledTimes(1);
-    expect(screen.getByRole("button", { name: "Submitted" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Submitted" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
     await user.click(screen.getByRole("button", { name: "Reset" }));
     expect(submit()).toBeDisabled();
   });
@@ -182,7 +195,10 @@ describe("NotebookOrganizer", () => {
     expect(submit()).toBeEnabled();
     await user.click(submit());
     expect(onSubmit.mock.calls[2]).toEqual(onSubmit.mock.calls[0]);
-    expect(screen.getByRole("button", { name: "Submitted" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Submitted" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
   });
 
   it("shows saved marks on separate lines and clears them on correction", async () => {

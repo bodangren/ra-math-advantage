@@ -42,6 +42,9 @@ describe("FillInTheBlank", () => {
     const user = userEvent.setup();
     const onSubmit = vi.fn();
     render(<FillInTheBlank activity={buildActivity()} onSubmit={onSubmit} />);
+    expect(
+      screen.queryByText(/characters|Purpose:|Save Progress:|Independent practice/i),
+    ).toBeNull();
 
     await user.type(screen.getByPlaceholderText(/type your answer/i), "Liabilities");
     await user.click(screen.getByRole("button", { name: /submit answers/i }));

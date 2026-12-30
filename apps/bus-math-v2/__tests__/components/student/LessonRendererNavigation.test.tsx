@@ -72,6 +72,24 @@ const mockPhases: Phase[] = [
 ];
 
 describe("LessonRenderer", () => {
+  it("focuses the current heading on a phase link", () => {
+    const original = window.location.href;
+    window.history.replaceState(null, "", "?phase=2");
+    try {
+      render(
+        <LessonRenderer
+          lesson={mockLesson}
+          phases={[{ ...mockPhases[0], phaseNumber: 2, title: "Check the loan" }]}
+          currentPhaseNumber={2}
+          lessonSlug={mockLesson.slug}
+        />,
+      );
+      expect(screen.getByRole("heading", { name: "Check the loan" })).toHaveFocus();
+    } finally {
+      window.history.replaceState(null, "", original);
+    }
+  });
+
   it.each([
     [1, 5],
     [9, 5],

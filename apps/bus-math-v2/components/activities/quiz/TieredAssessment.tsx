@@ -186,9 +186,6 @@ export function TieredAssessment({ activity, onSubmit }: TieredAssessmentProps) 
       <CardHeader>
         <CardTitle className="flex flex-wrap items-center gap-3 text-2xl">
           {activity.props.title}
-          <Badge variant="outline" className="uppercase">
-            {TIERED_ASSESSMENT_DEFAULT_MODE.replace("_", " ")}
-          </Badge>
           <Badge variant="secondary" className="uppercase">
             {activity.props.tier}
           </Badge>
@@ -205,16 +202,6 @@ export function TieredAssessment({ activity, onSubmit }: TieredAssessmentProps) 
             <span className="ml-2">{review.passed ? "Passed." : "Below the passing score."}</span>
           )}
         </p>
-        <div className="flex flex-wrap gap-4 text-sm text-muted-foreground border-t pt-4">
-          <div className="flex items-center gap-2">
-            <span className="font-medium">Purpose:</span>
-            <span>Demonstrate mastery with tiered items and applied problems</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="font-medium">Save Progress:</span>
-            <span>Recorded when you submit</span>
-          </div>
-        </div>
       </CardHeader>
       <CardContent className="space-y-6">
         <QuizQuestions
@@ -250,7 +237,7 @@ export function TieredAssessment({ activity, onSubmit }: TieredAssessmentProps) 
                     disabled={submitted}
                   />
                   {submitted && hasAnswerKeys && (
-                    <p className={`text-sm ${isCorrect ? "text-green-700" : "text-destructive"}`}>
+                    <p className={`text-sm ${isCorrect ? "text-primary" : "text-destructive"}`}>
                       {isCorrect
                         ? "Correct"
                         : activity.props.showExplanations

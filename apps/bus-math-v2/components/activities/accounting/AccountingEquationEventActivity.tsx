@@ -252,8 +252,12 @@ export function AccountingEquationEventActivity({
               Your response could not be saved. Try again.
             </p>
           )}
-          <Button disabled={isSaving || saved} onClick={() => void save()}>
-            {saveError ? "Try again" : "Continue"}
+          <Button
+            aria-disabled={isSaving || saved}
+            aria-busy={isSaving}
+            onClick={() => void save()}
+          >
+            {saved ? "Saved" : saveError ? "Try again" : "Continue"}
           </Button>
         </CardContent>
       </Card>
@@ -419,7 +423,7 @@ export function AccountingEquationEventActivity({
           Try again
         </Button>
       ) : (
-        <Button disabled={isSaving} onClick={() => void save()}>
+        <Button aria-disabled={isSaving} aria-busy={isSaving} onClick={() => void save()}>
           {saveError ? "Try again" : "Submit event analysis"}
         </Button>
       )}

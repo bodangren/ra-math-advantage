@@ -155,27 +155,8 @@ export function FillInTheBlank({ activity, onSubmit }: FillInTheBlankProps) {
   return (
     <Card className="w-full">
       <CardHeader>
-        <CardTitle className="flex items-center gap-3 text-2xl">
-          {activity.props.title}
-          <Badge variant="outline" className="uppercase">
-            {practiceMode.replace("_", " ")}
-          </Badge>
-        </CardTitle>
+        <CardTitle className="flex items-center gap-3 text-2xl">{activity.props.title}</CardTitle>
         <CardDescription>{activity.props.description ?? activity.description}</CardDescription>
-        <div className="flex flex-wrap gap-4 text-sm text-muted-foreground border-t pt-4">
-          <div className="flex items-center gap-2">
-            <span className="font-medium">Purpose:</span>
-            <span>Practice key vocabulary and concepts</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="font-medium">Time:</span>
-            <span>~3 minutes</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="font-medium">Save Progress:</span>
-            <span>Saved when you submit</span>
-          </div>
-        </div>
       </CardHeader>
       <CardContent className="space-y-6">
         <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
@@ -253,7 +234,6 @@ export function FillInTheBlank({ activity, onSubmit }: FillInTheBlankProps) {
                   }
                 />
                 <div className="flex items-center justify-between text-xs text-muted-foreground">
-                  <span>{(answers[sentence.id] ?? "").length} characters</span>
                   {submitted && isCorrect !== undefined && (
                     <span
                       id={labelId + "-mark"}

@@ -95,7 +95,10 @@ describe("PeerCritiqueForm", () => {
         }),
       }),
     );
-    expect(await screen.findByRole("button", { name: "Feedback saved" })).toBeDisabled();
+    expect(await screen.findByRole("button", { name: "Feedback saved" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
   });
 
   it("waits for confirmation and prevents changes and duplicate submissions", async () => {
@@ -108,9 +111,11 @@ describe("PeerCritiqueForm", () => {
     );
     render(<PeerCritiqueForm activity={buildActivity()} onSubmit={save} />);
     const submit = completeFeedback();
+    submit.focus();
     fireEvent.click(submit);
     expect(submit).toHaveTextContent("Saving feedback");
-    expect(submit).toBeDisabled();
+    expect(submit).toHaveFocus();
+    expect(submit).toHaveAttribute("aria-disabled", "true");
     expect(screen.getByRole("button", { name: /rating 4/i })).toBeDisabled();
     expect(screen.getByLabelText("Final thoughts")).toHaveAttribute("readonly");
     fireEvent.click(submit);
@@ -118,7 +123,8 @@ describe("PeerCritiqueForm", () => {
       finish(true);
     });
     expect(submit).toHaveTextContent("Feedback saved");
-    expect(submit).toBeDisabled();
+    expect(submit).toHaveFocus();
+    expect(submit).toHaveAttribute("aria-disabled", "true");
     fireEvent.click(submit);
     expect(save).toHaveBeenCalledTimes(1);
   });
@@ -141,7 +147,10 @@ describe("PeerCritiqueForm", () => {
     fireEvent.change(comment, { target: { value: "Check B17." } });
     expect(screen.queryByRole("alert")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Submit feedback" }));
-    expect(await screen.findByRole("button", { name: "Feedback saved" })).toBeDisabled();
+    expect(await screen.findByRole("button", { name: "Feedback saved" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
     expect(save.mock.calls[2][0].answers.comments.strengths).toBe("Check B17.");
     expect(save.mock.calls[2][0].submittedAt).not.toBe(save.mock.calls[1][0].submittedAt);
   });
@@ -162,14 +171,20 @@ describe("PeerCritiqueForm", () => {
     expect(screen.getByDisplayValue("B22 matches the total.")).toHaveAttribute("readonly");
     expect(screen.getByDisplayValue("Check B17.")).toHaveAttribute("readonly");
     expect(screen.getByDisplayValue("Casey")).toHaveAttribute("readonly");
-    expect(screen.getByRole("button", { name: "Feedback saved" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Feedback saved" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
     expect(save).not.toHaveBeenCalled();
   });
 
   it("does not request a second submission when old feedback has no details", () => {
     const activity = { ...buildActivity(), peerReview: {} };
     render(<PeerCritiqueForm activity={activity} onSubmit={vi.fn()} />);
-    expect(screen.getByRole("button", { name: "Feedback saved" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Feedback saved" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
     expect(screen.queryByText(/complete every rating/i)).toBeNull();
   });
 

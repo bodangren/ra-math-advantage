@@ -326,7 +326,7 @@ export function NotebookOrganizer({
             <Icon className="h-5 w-5" />
             <span className="break-words">{title}</span>
           </CardTitle>
-          <div className="text-xl font-bold [overflow-wrap:anywhere]">
+          <div className="whitespace-nowrap text-base font-bold sm:text-xl">
             ${totals[id].toLocaleString()}
           </div>
         </CardHeader>
@@ -339,7 +339,7 @@ export function NotebookOrganizer({
             >
               {folderItems.length === 0 ? (
                 <div className="rounded-lg border-2 border-dashed py-4 text-center text-sm italic text-foreground">
-                  Drag items here
+                  Select a category or drag a note here.
                 </div>
               ) : (
                 folderItems.map((item, index) => {
@@ -452,21 +452,19 @@ export function NotebookOrganizer({
             </p>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] gap-4">
               <div className="rounded border border-blue-200 bg-card p-3 text-card-foreground">
-                <h4 className="mb-1 font-bold text-blue-800 dark:text-blue-300">What We Have</h4>
+                <h4 className="mb-1 font-bold text-blue-800 dark:text-blue-300">Assets</h4>
                 <p className="text-xs text-foreground">
                   Assets: cash, equipment, or money customers owe us.
                 </p>
               </div>
               <div className="rounded border border-red-200 bg-card p-3 text-card-foreground">
-                <h4 className="mb-1 font-bold text-red-800 dark:text-red-300">What We Owe</h4>
+                <h4 className="mb-1 font-bold text-red-800 dark:text-red-300">Liabilities</h4>
                 <p className="text-xs text-foreground">
                   Liabilities: credit card bills, loans, or unpaid invoices.
                 </p>
               </div>
               <div className="rounded border border-purple-200 bg-card p-3 text-card-foreground">
-                <h4 className="mb-1 font-bold text-purple-800 dark:text-purple-300">
-                  Sarah&apos;s Stake
-                </h4>
+                <h4 className="mb-1 font-bold text-purple-800 dark:text-purple-300">Equity</h4>
                 <p className="text-xs text-foreground">
                   Equity: the money Sarah put in or the value left over for her.
                 </p>
@@ -482,8 +480,8 @@ export function NotebookOrganizer({
             <div className="flex flex-col items-center gap-4">
               <div className="flex w-full max-w-3xl flex-wrap items-center justify-center gap-4">
                 <div className="flex-1 text-center">
-                  <div className="text-sm font-bold uppercase text-foreground">What We Have</div>
-                  <div className="text-xl font-black [overflow-wrap:anywhere]">
+                  <div className="text-sm font-bold uppercase text-foreground">Assets</div>
+                  <div className="whitespace-nowrap text-base font-black sm:text-xl">
                     ${totals.asset.toLocaleString()}
                   </div>
                 </div>
@@ -502,8 +500,10 @@ export function NotebookOrganizer({
                 </div>
 
                 <div className="flex-1 text-center">
-                  <div className="text-sm font-bold uppercase text-foreground">Owe + Stake</div>
-                  <div className="text-xl font-black [overflow-wrap:anywhere]">
+                  <div className="text-sm font-bold uppercase text-foreground">
+                    Liabilities + Equity
+                  </div>
+                  <div className="whitespace-nowrap text-base font-black sm:text-xl">
                     ${(totals.liability + totals.equity).toLocaleString()}
                   </div>
                 </div>
@@ -612,9 +612,9 @@ export function NotebookOrganizer({
 
           <div className="min-w-0">
             <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] gap-4">
-              {renderFolder("asset", "What We Have", "border-blue-300", DollarSign)}
-              {renderFolder("liability", "What We Owe", "border-red-300", CreditCard)}
-              {renderFolder("equity", "Sarah's Stake", "border-purple-300", User)}
+              {renderFolder("asset", "Assets", "border-blue-300", DollarSign)}
+              {renderFolder("liability", "Liabilities", "border-red-300", CreditCard)}
+              {renderFolder("equity", "Equity", "border-purple-300", User)}
             </div>
           </div>
         </div>
@@ -644,7 +644,9 @@ export function NotebookOrganizer({
             <Button
               type="button"
               onClick={submitNow}
-              disabled={saving || submitted || !allItemsPlaced}
+              disabled={!allItemsPlaced}
+              aria-disabled={saving || submitted || undefined}
+              aria-busy={saving}
             >
               {submitted ? "Submitted" : saving ? "Saving" : "Submit"}
             </Button>

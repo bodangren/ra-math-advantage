@@ -167,6 +167,7 @@ export function ActivityRenderer({
   });
 
   const { completePhase, isCompleting } = usePhaseCompletion({
+    studentId,
     lessonId,
     phaseNumber,
     phaseType: "do",
@@ -481,9 +482,9 @@ export function ActivityRenderer({
 
   if (!activityComponent) {
     return (
-      <Card className="my-4 border-yellow-200 bg-yellow-50">
+      <Card className="my-4 border-destructive">
         <CardContent className="py-4">
-          <p className="text-yellow-700">Activity component not found: {activity.componentKey}</p>
+          <p className="text-destructive">Activity component not found: {activity.componentKey}</p>
         </CardContent>
       </Card>
     );
@@ -515,7 +516,16 @@ export function ActivityRenderer({
     >
       <CardHeader>
         <div className="flex items-center justify-between">
-          <CardTitle ref={title} tabIndex={-1}>
+          <CardTitle
+            ref={title}
+            tabIndex={-1}
+            className={
+              activity.componentKey === "comprehension-quiz" &&
+              (activity.props as { title?: string }).title === activity.displayName
+                ? "sr-only focus:not-sr-only"
+                : undefined
+            }
+          >
             {activity.displayName}
           </CardTitle>
           {required && <Badge variant="destructive">Required</Badge>}
@@ -616,9 +626,9 @@ export function ActivityRenderer({
           </Alert>
         )}
         {completionResult && !preview && !reviewedWorkbook && !isAccountingEquationEvent && (
-          <Alert className="border-green-200 bg-green-50">
-            <AlertTitle className="text-green-800">Activity completed!</AlertTitle>
-            <AlertDescription className="text-green-700">
+          <Alert className="border-primary">
+            <AlertTitle className="text-primary">Activity completed!</AlertTitle>
+            <AlertDescription className="text-foreground">
               <p>{completionResult.message}</p>
               {completionResult.nextPhaseUnlocked && (
                 <p className="mt-2 font-medium">
