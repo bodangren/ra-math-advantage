@@ -211,6 +211,16 @@ describe("BM2 published activity stable identity seed migration", () => {
         gradedAt: expect.any(Number),
         submissionData: { mode, status: "graded" },
       });
+      expect(await load(activityId)).toMatchObject({
+        notebookReview: { answers, missedNoteIds: [] },
+      });
+      expect(
+        (
+          (await api.getActivityById._handler(ctx, { activityId, userId: "other" })) as {
+            notebookReview?: unknown;
+          }
+        ).notebookReview,
+      ).toBeUndefined();
       version.status = "archived";
       expect(await load(activityId)).toBeNull();
       version.status = "published";
@@ -1053,6 +1063,45 @@ it("restores each student's saved quiz and counts only submitted attempts for al
       savedQuiz: { answers: { q1: "second" }, attempts: 2 },
     });
     await expect(save("c", "third")).rejects.toThrow("attempt_limit_reached");
+  }
+});
+
+it("restores only the student's latest fill-in work on reload and replay", async () => {
+  const seed = await loadSeedHandler();
+  const { ctx, tables } = createHarness();
+  await seed(ctx, {});
+  const api =
+    await vi.importActual<
+      Record<string, { _handler: (ctx: MutationCtx, args: unknown) => Promise<unknown> }>
+    >("@/convex/activities");
+  const fills = tables.activities.filter((row) => row.componentKey === "fill-in-the-blank");
+  expect(fills).toHaveLength(2);
+  for (const fill of fills) {
+    const activityId = fill._id;
+    const sentences = (fill.props as { sentences: { id: string }[] }).sentences;
+    const save = (word: string) =>
+      api.submitAssessment._handler(ctx, {
+        userId: "learner",
+        activityId,
+        idempotencyKey: activityId + word,
+        submissionData: buildPracticeSubmissionEnvelope({
+          activityId,
+          mode: "guided_practice",
+          status: "submitted",
+          answers: Object.fromEntries(sentences.map(({ id }) => [id, word])),
+        }),
+      });
+    await save("first");
+    await save("second");
+    const latest = { savedQuiz: { attempts: 2, answers: { [sentences[0].id]: "second" } } };
+    expect(
+      await api.getActivityById._handler(ctx, { activityId, userId: "learner" }),
+    ).toMatchObject(latest);
+    expect(await save("first")).toMatchObject(latest);
+    expect(
+      ((await api.getActivityById._handler(ctx, { activityId, userId: "another" })) as Row)
+        .savedQuiz,
+    ).toBeUndefined();
   }
 });
 

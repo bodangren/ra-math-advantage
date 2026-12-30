@@ -163,6 +163,48 @@ describe("GET /api/activities/[activityId]", () => {
     },
   );
 
+  it("restores saved fill-in marks without disclosing expected words", async () => {
+    mockFetchInternalQuery
+      .mockReset()
+      .mockResolvedValueOnce({ role: "student" })
+      .mockResolvedValueOnce({
+        ...fullActivity,
+        componentKey: "fill-in-the-blank",
+        props: {
+          sentences: [
+            {
+              id: "a",
+              text: "A {blank}.",
+              answer: "list",
+              alternativeAnswers: ["dropdown", "choice"],
+            },
+            { id: "b", text: "B {blank}.", answer: "amber" },
+          ],
+        },
+        savedQuiz: {
+          attempts: 2,
+          answers: { a: "dropdown", b: "green", extra: "hidden" },
+          score: 1,
+          maxScore: 2,
+        },
+      });
+    const response = await GET(
+      buildRequest("http://localhost/api/activities/id"),
+      buildContext("id"),
+    );
+    const data = await response.json();
+    expect(data.quizReview).toEqual({
+      answers: { a: "dropdown", b: "green" },
+      correct: { a: true, b: false },
+      attempts: 2,
+      passed: false,
+      passingScore: 70,
+    });
+    expect(JSON.stringify(data)).not.toMatch(
+      /list|choice|amber|hidden|savedQuiz|alternativeAnswers/,
+    );
+  });
+
   it("identifies numeric short answers without sharing the answer keys", async () => {
     mockFetchInternalQuery
       .mockReset()

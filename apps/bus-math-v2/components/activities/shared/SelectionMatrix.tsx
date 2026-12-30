@@ -307,7 +307,7 @@ export function SelectionMatrix({
           }
         }}
         className={cn(
-          "flex min-h-11 w-full flex-col items-center justify-center rounded-md border px-3 py-2 text-sm transition focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
+          "flex min-h-11 min-w-0 w-full flex-col items-center justify-center rounded-md border px-3 py-2 text-sm transition focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
           isSelected
             ? "border-primary bg-primary/10 text-foreground"
             : "border-border bg-background hover:bg-accent/40",
@@ -322,10 +322,7 @@ export function SelectionMatrix({
         <span aria-hidden="true" className="font-medium leading-none">
           {isSelected ? "●" : "○"}
         </span>
-        <span
-          aria-hidden="true"
-          className="text-[11px] font-semibold uppercase tracking-[0.18em] text-current/90"
-        >
+        <span aria-hidden="true" className="text-sm font-semibold [overflow-wrap:anywhere]">
           {column.label}
         </span>
       </button>
@@ -398,7 +395,7 @@ export function SelectionMatrix({
               >
                 <div className="grid gap-3 md:grid-cols-[minmax(220px,1.2fr)_minmax(0,1fr)]">
                   <div className="space-y-1">
-                    <div className="font-medium">{row.label}</div>
+                    <div className="font-medium [overflow-wrap:anywhere]">{row.label}</div>
                     {row.description && (
                       <div
                         id={`${matrixId}-${row.id}-description`}
@@ -412,8 +409,9 @@ export function SelectionMatrix({
                     )}
                   </div>
                   <div
-                    className="grid gap-2"
-                    style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}
+                    role={row.selectionMode === "multiple" ? "group" : "radiogroup"}
+                    aria-label={`${row.label} — ${title}`}
+                    className="grid grid-cols-1 gap-2 sm:grid-cols-[repeat(auto-fit,minmax(min(100%,6.25rem),1fr))]"
                   >
                     {columns.map((column) => renderCell(row, column))}
                   </div>

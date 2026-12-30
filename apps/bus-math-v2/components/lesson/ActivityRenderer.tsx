@@ -1,6 +1,15 @@
 "use client";
 
-import { Suspense, lazy, createElement, useCallback, useEffect, useRef, useState } from "react";
+import {
+  Suspense,
+  lazy,
+  createElement,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { Loader2 } from "lucide-react";
 
 import { getActivityComponent } from "@/lib/activities/registry";
@@ -35,6 +44,8 @@ interface ActivityRendererProps {
   initialStatus?: "not_started" | "in_progress" | "completed" | "current" | "available" | "locked";
   onStatusChange?: () => void;
   onActivitySaved?: (id: string) => void;
+  studentId?: string;
+  onActivityEdit?: (id: string, changed: boolean) => void;
   /** Standard code to credit in student_competency when this activity is completed */
   linkedStandardId?: string;
 }
@@ -76,6 +87,7 @@ interface AssessmentResponse {
   percentage: number;
   feedback?: string;
   missedNoteIds?: string[];
+  missedParts?: string[];
 }
 
 /**
@@ -91,8 +103,16 @@ export function ActivityRenderer({
   initialStatus = "not_started",
   onStatusChange,
   onActivitySaved,
+  studentId,
+  onActivityEdit,
   linkedStandardId,
 }: ActivityRendererProps) {
+  const [editNumber, setEditNumber] = useState(0);
+  const [savedEdit, setSavedEdit] = useState(0);
+  const changed = editNumber > savedEdit;
+  useLayoutEffect(() => {
+    onActivityEdit?.(activityId, changed);
+  }, [activityId, changed, onActivityEdit]);
   const [pendingSubmission, setPendingSubmission] = useState<ActivitySubmissionPayload | null>(
     null,
   );
@@ -100,15 +120,36 @@ export function ActivityRenderer({
     | (Activity & {
         stableActivityId?: string;
         quizReview?: QuizReview;
-        eventReview?: { score: number; maxScore: number; feedback: string; missedParts: string[] };
+        eventReview?: {
+          score: number;
+          maxScore: number;
+          feedback: string;
+          missedParts: string[];
+          answers?: Record<string, unknown>;
+        };
       })
     | null
   >(null);
   const [loading, setLoading] = useState(true);
   const [failure, setFailure] = useState<"retry" | "signin" | "unavailable">();
   const [reload, setReload] = useState(0);
+  const quizContent = useRef<HTMLDivElement>(null);
+  const focusReview = useRef(false);
+  useLayoutEffect(() => {
+    if (!focusReview.current || !activity?.quizReview) return;
+    focusReview.current = false;
+    const status = quizContent.current?.querySelector<HTMLElement>('[role="status"]');
+    if (status) {
+      status.tabIndex = -1;
+      status.focus();
+    }
+  }, [activity?.quizReview]);
   const title = useRef<HTMLDivElement>(null);
   const [submissionResult, setSubmissionResult] = useState<AssessmentResponse | null>(null);
+  const checkStatus = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (submissionResult && activity?.componentKey === "spreadsheet") checkStatus.current?.focus();
+  }, [submissionResult, activity?.componentKey]);
   const [submissionError, setSubmissionError] = useState<string | null>(null);
   const [remainingWork, setRemainingWork] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -162,11 +203,12 @@ export function ActivityRenderer({
         setFailure(undefined);
         const response = await fetch(`/api/activities/${activityId}`, {
           cache: "no-store",
+          ...(studentId && { headers: { "X-Activity-Student": studentId } }),
           signal: AbortSignal.timeout(20_000),
         });
         if (!active) return;
         if (!response.ok) {
-          if (response.status === 401) setFailure("signin");
+          if (response.status === 401 || response.status === 409) setFailure("signin");
           else if ([400, 403, 404].includes(response.status)) setFailure("unavailable");
           else setFailure("retry");
           return;
@@ -194,7 +236,7 @@ export function ActivityRenderer({
     return () => {
       active = false;
     };
-  }, [activityId, onActivitySaved, preview, reload]);
+  }, [activityId, onActivitySaved, preview, reload, studentId]);
 
   useEffect(() => {
     if (reload && !loading && document.activeElement === document.body) title.current?.focus();
@@ -220,6 +262,8 @@ export function ActivityRenderer({
         return false;
       }
 
+      // A response for an earlier edit cannot clear a more recent change.
+      const markSaved = () => setSavedEdit((previous) => Math.max(previous, editNumber));
       const canonicalSubmission = payload;
       const answers = canonicalSubmission.answers;
       const isAccountingEquationEvent = activity.componentKey === ACCOUNTING_EQUATION_EVENT_KEY;
@@ -249,6 +293,7 @@ export function ActivityRenderer({
           method: "POST",
           headers: {
             "Content-Type": "application/json",
+            ...(studentId && { "X-Activity-Student": studentId }),
             "Idempotency-Key": canonicalSubmission.submittedAt,
           },
           body: JSON.stringify(canonicalSubmission),
@@ -262,6 +307,8 @@ export function ActivityRenderer({
         // After the server saves an attempt, retry only the phase update.
         setPendingSubmission(null);
         if (data.quizReview) {
+          markSaved();
+          focusReview.current = true;
           setActivity({ ...activity, quizReview: data.quizReview });
           return data.quizReview.passed;
         }
@@ -279,6 +326,7 @@ export function ActivityRenderer({
           ) {
             throw new Error("The saved assessment result is invalid.");
           }
+          markSaved();
           if (activity.componentKey === "reflection-journal" && payload.status === "draft")
             return true;
           setSubmissionResult({
@@ -288,6 +336,7 @@ export function ActivityRenderer({
             percentage: data.percentage,
             feedback: data.feedback,
             missedNoteIds: data.missedNoteIds,
+            missedParts: data.missedParts,
           });
           if (activity.componentKey === "notebook-organizer" && data.notebookPassed !== true) {
             return "below-passing";
@@ -305,7 +354,7 @@ export function ActivityRenderer({
         setSubmitting(false);
       }
     },
-    [activity, activityId, preview],
+    [activity, activityId, preview, editNumber, studentId],
   );
 
   /**
@@ -394,6 +443,8 @@ export function ActivityRenderer({
   // The workbook displays the status of the selected attempt, including a pending review.
   const peer = activity.componentKey === "peer-critique-form";
   const notebook = activity.componentKey === "notebook-organizer";
+  const spreadsheet =
+    activity.componentKey === "spreadsheet" || activity.componentKey === "spreadsheet-evaluator";
   const reviewedWorkbook =
     activity.componentKey === "spreadsheet-evaluator" &&
     (activity.props as { teacherReview?: boolean }).teacherReview === true;
@@ -438,8 +489,30 @@ export function ActivityRenderer({
     );
   }
 
+  const trackEdit = () => {
+    if (!onActivityEdit || spreadsheet || preview) return;
+    setEditNumber((current) => current + 1);
+    if (pendingSubmission && !submitting) {
+      // Retry must not send the previous answers after an edit.
+      setPendingSubmission(null);
+      setSubmissionError(null);
+    }
+  };
   return (
-    <Card className="my-4">
+    <Card
+      className="my-4"
+      onChangeCapture={trackEdit}
+      onClickCapture={(event) => {
+        if (
+          (peer ||
+            activity.componentKey === "comprehension-quiz" ||
+            activity.componentKey === "tiered-assessment") &&
+          event.target instanceof Element &&
+          event.target.closest('button[aria-pressed="false"]')
+        )
+          trackEdit();
+      }}
+    >
       <CardHeader>
         <div className="flex items-center justify-between">
           <CardTitle ref={title} tabIndex={-1}>
@@ -451,7 +524,7 @@ export function ActivityRenderer({
           <p className="text-sm text-muted-foreground">{activity.description}</p>
         )}
       </CardHeader>
-      <CardContent className="space-y-4">
+      <CardContent ref={quizContent} className="space-y-4">
         {isAccountingEquationEvent && activity.eventReview && !submissionResult && (
           <Alert>
             <AlertTitle>
@@ -472,6 +545,14 @@ export function ActivityRenderer({
               ? {
                   ...(activity.props as Record<string, unknown>),
                   key: activityId,
+                  savedAnswers: activity.eventReview?.answers,
+                  onEdit: trackEdit,
+                  onRetry: () => {
+                    setSubmissionResult(null);
+                    setCompletionResult(null);
+                    setRemainingWork(false);
+                    setActivity({ ...activity, eventReview: undefined });
+                  },
                   onSubmit: handleAccountingEquationEventSubmit,
                   onComplete: handleActivityComplete,
                 }
@@ -481,9 +562,11 @@ export function ActivityRenderer({
                   ...(peer && { preview }),
                   ...(notebook && {
                     preview,
+                    onEdit: trackEdit,
                     missedNoteIds: submissionResult?.missedNoteIds,
                     submissionError,
                   }),
+                  ...(spreadsheet && { studentId }),
                   ...(reviewedWorkbook && { onRestored: onActivitySaved }),
                   onSubmit:
                     activity.componentKey === "spreadsheet-evaluator"
@@ -515,7 +598,7 @@ export function ActivityRenderer({
           <p role="status">Work saved. Finish the remaining required activities to continue.</p>
         )}
         {submissionResult && !peer && (
-          <Alert>
+          <Alert tabIndex={-1} ref={checkStatus}>
             <AlertTitle>Work saved</AlertTitle>
             <AlertDescription>
               {submissionResult.maxScore > 0 && (
@@ -525,11 +608,14 @@ export function ActivityRenderer({
                 </p>
               )}
               {submissionResult.attemptOrdinal && <p>Attempt {submissionResult.attemptOrdinal}</p>}
+              {!!submissionResult.missedParts?.length && (
+                <p>Check these answers. {submissionResult.missedParts.join(", ")}</p>
+              )}
               {submissionResult.feedback && <p>{submissionResult.feedback}</p>}
             </AlertDescription>
           </Alert>
         )}
-        {completionResult && !preview && !reviewedWorkbook && (
+        {completionResult && !preview && !reviewedWorkbook && !isAccountingEquationEvent && (
           <Alert className="border-green-200 bg-green-50">
             <AlertTitle className="text-green-800">Activity completed!</AlertTitle>
             <AlertDescription className="text-green-700">
@@ -569,16 +655,18 @@ export function ActivityRenderer({
               <AlertTitle>Error</AlertTitle>
               <AlertDescription>
                 <p>{submissionError}</p>
-                <button
-                  onClick={() =>
-                    pendingSubmission
-                      ? handleActivitySubmit(pendingSubmission)
-                      : handleActivityComplete()
-                  }
-                  className="mt-2 text-sm underline hover:no-underline"
-                >
-                  {pendingSubmission ? "Try again" : "Update progress"}
-                </button>
+                {!(activity.componentKey === "reflection-journal" && pendingSubmission) && (
+                  <button
+                    onClick={() =>
+                      pendingSubmission
+                        ? handleActivitySubmit(pendingSubmission)
+                        : handleActivityComplete()
+                    }
+                    className="mt-2 text-sm underline hover:no-underline"
+                  >
+                    {pendingSubmission ? "Try again" : "Update progress"}
+                  </button>
+                )}
               </AlertDescription>
             </Alert>
           )}

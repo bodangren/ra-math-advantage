@@ -1,12 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { Lightbulb, RotateCcw } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import type { QuizReview } from "@/lib/assessments/scoring";
 import { type FillInTheBlankActivityProps } from "@/types/activities";
 import { type Activity } from "@/lib/schemas/validators";
 import {
@@ -19,6 +20,7 @@ import {
 export type FillInTheBlankActivity = Omit<Activity, "componentKey" | "props"> & {
   componentKey: "fill-in-the-blank";
   props: FillInTheBlankActivityProps;
+  quizReview?: QuizReview;
 };
 
 export const FILL_IN_THE_BLANK_SUPPORTED_MODES = [
@@ -30,12 +32,6 @@ export const FILL_IN_THE_BLANK_SUPPORTED_MODES = [
 interface FillInTheBlankProps {
   activity: FillInTheBlankActivity;
   onSubmit?: (payload: PracticeSubmissionCallbackPayload) => void;
-}
-
-interface SentenceState {
-  sentenceId: string;
-  answer: string;
-  isCorrect: boolean;
 }
 
 /**
@@ -68,17 +64,22 @@ export function FillInTheBlank({ activity, onSubmit }: FillInTheBlankProps) {
   const hasAnswerKeys = sentences.every((sentence) => typeof sentence.answer === "string");
   const safeWordBank = (activity.props as FillInTheBlankActivityProps & { wordBank?: string[] })
     .wordBank;
-  const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [submitted, setSubmitted] = useState(false);
-  const [sentenceStates, setSentenceStates] = useState<SentenceState[]>([]);
-  const [hintsEnabled, setHintsEnabled] = useState(showHints);
+  const prefix = useId();
+  const review = activity.quizReview;
+  const [answers, setAnswers] = useState<Record<string, string>>(review?.answers ?? {});
+  const [stage, setStage] = useState<"editing" | "pending" | "review">(
+    review ? "review" : "editing",
+  );
+  const submitted = stage !== "editing";
+  const [marks, setMarks] = useState<Record<string, boolean>>(review?.correct ?? {});
+  const [hintsEnabled, setHintsEnabled] = useState(Boolean(showHints));
   const practiceMode = showHints || showWordList ? "guided_practice" : "independent_practice";
   const [prevSentences, setPrevSentences] = useState(sentences);
   if (sentences !== prevSentences) {
     setPrevSentences(sentences);
-    setAnswers({});
-    setSentenceStates([]);
-    setSubmitted(false);
+    setAnswers(review?.answers ?? {});
+    setMarks(review?.correct ?? {});
+    setStage(review ? "review" : "editing");
   }
 
   const wordBank = useMemo(() => {
@@ -102,46 +103,36 @@ export function FillInTheBlank({ activity, onSubmit }: FillInTheBlankProps) {
    * build the practice submission envelope.
    */
   const handleSubmit = () => {
-    const updatedStates: SentenceState[] = sentences.map((sentence) => {
-      const userAnswer = answers[sentence.id] ?? "";
-      const acceptedAnswers = [sentence.answer, ...(sentence.alternativeAnswers ?? [])].map(
-        normalizePracticeValue,
-      );
-      return {
-        sentenceId: sentence.id,
-        answer: userAnswer,
-        isCorrect: acceptedAnswers.includes(normalizePracticeValue(userAnswer)),
-      };
-    });
-
-    setSentenceStates(updatedStates);
-
-    const correct = updatedStates.filter((state) => state.isCorrect).length;
-
-    const parts = buildPracticeSubmissionParts(answers).map((part) => {
-      const evaluation = updatedStates.find((state) => state.sentenceId === part.partId);
-      const isCorrect = Boolean(evaluation?.isCorrect);
-      return {
-        ...part,
-        isCorrect,
-        score: isCorrect ? 1 : 0,
-        maxScore: 1,
-      };
-    });
-
+    const local: Record<string, boolean> = {};
+    if (hasAnswerKeys) {
+      for (const sentence of sentences) {
+        local[sentence.id] = [sentence.answer, ...(sentence.alternativeAnswers ?? [])]
+          .map(normalizePracticeValue)
+          .includes(normalizePracticeValue(answers[sentence.id]));
+      }
+      setMarks(local);
+    }
     try {
-      setSubmitted(true);
+      // ActivityRenderer remounts the form with the saved review. Until then it owns retries.
+      setStage(hasAnswerKeys ? "review" : "pending");
       onSubmit?.(
         buildPracticeSubmissionEnvelope({
           activityId: activity.id,
           mode: practiceMode,
           status: "submitted",
-          attemptNumber: 1,
+          attemptNumber: (review?.attempts ?? 0) + 1,
           submittedAt: new Date(),
           answers,
-          parts,
+          parts: hasAnswerKeys
+            ? buildPracticeSubmissionParts(answers).map((part) => ({
+                ...part,
+                isCorrect: local[part.partId],
+                score: local[part.partId] ? 1 : 0,
+                maxScore: 1,
+              }))
+            : undefined,
           analytics: {
-            correctCount: correct,
+            ...(hasAnswerKeys && { correctCount: Object.values(local).filter(Boolean).length }),
             totalSentences: sentences.length,
             wordListVisible: showWordList,
             randomizedWordOrder: randomizeWordOrder,
@@ -151,17 +142,14 @@ export function FillInTheBlank({ activity, onSubmit }: FillInTheBlankProps) {
       );
     } catch (err) {
       console.error("FillInTheBlank submission failed:", err);
-      setSubmitted(false);
+      setStage("editing");
     }
   };
 
-  /**
-   * Reset all answers and submission state for a fresh attempt.
-   */
-  const reset = () => {
-    setAnswers({});
-    setSentenceStates([]);
-    setSubmitted(false);
+  const retry = () => {
+    setAnswers(Object.fromEntries(Object.entries(answers).filter(([id]) => marks[id])));
+    setMarks({});
+    setStage("editing");
   };
 
   return (
@@ -185,7 +173,7 @@ export function FillInTheBlank({ activity, onSubmit }: FillInTheBlankProps) {
           </div>
           <div className="flex items-center gap-2">
             <span className="font-medium">Save Progress:</span>
-            <span>Auto-saved locally</span>
+            <span>Saved when you submit</span>
           </div>
         </div>
       </CardHeader>
@@ -203,10 +191,18 @@ export function FillInTheBlank({ activity, onSubmit }: FillInTheBlankProps) {
               Show hints
             </label>
           </div>
-          {submitted && hasAnswerKeys && (
-            <Badge variant="outline">
-              Score: {sentenceStates.filter((state) => state.isCorrect).length}/{sentences.length}
-            </Badge>
+          {stage === "review" && (
+            <p role="status">
+              {review?.savedTotal
+                ? `Saved score ${review.savedTotal.score}/${review.savedTotal.maxScore}. Ask your teacher to review the answers.`
+                : `${Object.values(marks).filter(Boolean).length}/${sentences.length} correct.`}
+              {review &&
+                (review.passingScore === undefined
+                  ? " Ungraded practice."
+                  : review.passed
+                    ? " Passed."
+                    : ` You need ${review.passingScore}% to continue.`)}
+            </p>
           )}
         </div>
 
@@ -224,24 +220,32 @@ export function FillInTheBlank({ activity, onSubmit }: FillInTheBlankProps) {
         )}
 
         <div className="space-y-4">
-          {sentences.map((sentence) => {
-            const state = sentenceStates.find((entry) => entry.sentenceId === sentence.id);
-            const isCorrect = state?.isCorrect;
-            const hasAnswer = Boolean(answers[sentence.id]);
-
+          {sentences.map((sentence, index) => {
+            const isCorrect = marks[sentence.id];
+            const labelId = prefix + "-" + index;
+            const [before, after] = sentence.text.split("{blank}");
             return (
               <div key={sentence.id} className="space-y-2">
-                <p className="text-base">{sentence.text.replace("{blank}", "_____")}</p>
+                <p className="text-base" id={labelId}>
+                  {before}
+                  <span aria-hidden="true">_____</span>
+                  <span className="sr-only">blank</span>
+                  {after}
+                </p>
                 <Input
+                  aria-labelledby={labelId}
+                  aria-describedby={
+                    submitted && isCorrect !== undefined ? labelId + "-mark" : undefined
+                  }
                   value={answers[sentence.id] ?? ""}
                   onChange={(event) => {
                     const value = event.target.value;
                     setAnswers((prev) => ({ ...prev, [sentence.id]: value }));
                   }}
                   placeholder="Type your answer"
-                  disabled={submitted && isCorrect}
+                  disabled={submitted}
                   className={
-                    submitted && hasAnswerKeys
+                    submitted && isCorrect !== undefined
                       ? isCorrect
                         ? "border-green-500"
                         : "border-destructive"
@@ -250,11 +254,13 @@ export function FillInTheBlank({ activity, onSubmit }: FillInTheBlankProps) {
                 />
                 <div className="flex items-center justify-between text-xs text-muted-foreground">
                   <span>{(answers[sentence.id] ?? "").length} characters</span>
-                  {submitted && hasAnswerKeys && isCorrect && (
-                    <span className="text-green-600">Correct</span>
-                  )}
-                  {submitted && hasAnswerKeys && hasAnswer && !isCorrect && (
-                    <span className="text-destructive">Try again</span>
+                  {submitted && isCorrect !== undefined && (
+                    <span
+                      id={labelId + "-mark"}
+                      className={isCorrect ? "text-primary" : "text-destructive"}
+                    >
+                      {isCorrect ? "Correct" : "Incorrect"}
+                    </span>
                   )}
                 </div>
                 {hintsEnabled && sentence.hint && (
@@ -267,15 +273,17 @@ export function FillInTheBlank({ activity, onSubmit }: FillInTheBlankProps) {
 
         <div className="flex justify-end gap-2">
           {submitted ? (
-            <Button onClick={reset} variant="outline" className="gap-2">
-              <RotateCcw className="h-4 w-4" /> Reset
-            </Button>
+            stage === "review" && (
+              <Button onClick={retry} variant="outline" className="gap-2">
+                <RotateCcw className="h-4 w-4" /> Try again
+              </Button>
+            )
           ) : (
             <Button
               onClick={handleSubmit}
-              disabled={Object.keys(answers).length !== sentences.length}
+              disabled={sentences.some(({ id }) => !answers[id]?.trim())}
             >
-              Check answers
+              Submit answers
             </Button>
           )}
         </div>

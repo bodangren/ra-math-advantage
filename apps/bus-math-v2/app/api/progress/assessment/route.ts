@@ -240,6 +240,17 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Activity configuration is invalid." }, { status: 500 });
     }
 
+    const fill = activity.componentKey === "fill-in-the-blank";
+    if (
+      fill &&
+      (submission.status === "draft" ||
+        activityRecord.props.sentences.some(({ id }: { id: string }) => {
+          const answer = submission.answers[id];
+          return typeof answer !== "string" || !answer.trim();
+        }))
+    )
+      return buildBadRequest("Complete each blank before you submit.");
+
     const quiz =
       activity.gradingConfig?.autoGrade &&
       (activity.componentKey === "comprehension-quiz" ||
@@ -309,10 +320,10 @@ export async function POST(request: Request) {
     const response = {
       attemptOrdinal: activitySubmission.attemptOrdinal,
       quizReview:
-        quiz && activitySubmission.attemptOrdinal
+        (quiz || fill) && activitySubmission.attemptOrdinal
           ? quizReview(
               activity.props,
-              activity.gradingConfig?.passingScore,
+              activity.gradingConfig?.autoGrade ? activity.gradingConfig.passingScore : null,
               activitySubmission.savedQuiz ?? {
                 answers: submission.answers,
                 attempts: activitySubmission.attempts ?? activitySubmission.attemptOrdinal,

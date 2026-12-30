@@ -41,16 +41,16 @@ function chooseIndependentResponse() {
   fireEvent.click(screen.getByRole("radio", { name: "Owner's Equity: Increase" }));
   fireEvent.click(screen.getByRole("radio", { name: "Bank Loan: No effect" }));
   fireEvent.click(screen.getByRole("radio", { name: "Equipment: No effect" }));
-  fireEvent.change(screen.getByLabelText("owner_investment Cash amount"), {
+  fireEvent.change(screen.getByLabelText("Cash change amount"), {
     target: { value: "1000" },
   });
-  fireEvent.change(screen.getByLabelText("owner_investment Owner's Equity amount"), {
+  fireEvent.change(screen.getByLabelText("Owner's Equity change amount"), {
     target: { value: "1000" },
   });
-  fireEvent.change(screen.getByLabelText("owner_investment Bank Loan amount"), {
+  fireEvent.change(screen.getByLabelText("Bank Loan change amount"), {
     target: { value: "0" },
   });
-  fireEvent.change(screen.getByLabelText("owner_investment Equipment amount"), {
+  fireEvent.change(screen.getByLabelText("Equipment change amount"), {
     target: { value: "0" },
   });
   fireEvent.change(screen.getAllByLabelText("Ending Assets amount")[0]!, {
@@ -62,7 +62,7 @@ function chooseIndependentResponse() {
   fireEvent.change(screen.getAllByLabelText("Ending Equity amount")[0]!, {
     target: { value: "5000" },
   });
-  fireEvent.change(screen.getByLabelText("owner_investment equation difference"), {
+  fireEvent.change(screen.getByLabelText(/^Equation difference/), {
     target: { value: "0" },
   });
   fireEvent.change(screen.getByLabelText("Explanation"), {
@@ -122,6 +122,35 @@ describe("ActivityRenderer accounting equation event integration", () => {
         "owner_investment.ending_assets": 6000,
       },
     });
+  });
+
+  it("shows missed answers immediately and retains entries on a new retry", async () => {
+    mockFetch
+      .mockResolvedValueOnce(Response.json(activity("independent")))
+      .mockImplementation(async () =>
+        Response.json({ score: 15, maxScore: 16, percentage: 94, missedParts: ["Ending assets"] }),
+      );
+    render(
+      <ActivityRenderer
+        activityId={accountingEquationEventDrafts.independent.activityId}
+        lessonId="lesson"
+        phaseNumber={4}
+        initialStatus="completed"
+      />,
+    );
+    await screen.findByText(accountingEquationEventDrafts.independent.cases[0].eventNarrative);
+    chooseIndependentResponse();
+    fireEvent.click(screen.getByRole("button", { name: "Submit event analysis" }));
+    expect(await screen.findByText("Check these answers. Ending assets")).toBeVisible();
+    expect(screen.queryByText("Activity completed!")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(screen.queryByText(/Check these answers/)).toBeNull();
+    expect(screen.getByLabelText("Cash change amount")).toHaveValue("1000");
+    fireEvent.click(screen.getByRole("button", { name: "Submit event analysis" }));
+    await screen.findByText("Check these answers. Ending assets");
+    expect(mockFetch.mock.calls[1][1].headers["Idempotency-Key"]).not.toBe(
+      mockFetch.mock.calls[2][1].headers["Idempotency-Key"],
+    );
   });
 
   it("turns a false durable result into a component save failure and retries the same request", async () => {

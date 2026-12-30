@@ -324,6 +324,40 @@ describe("BM2 accounting equation event writer contract", () => {
     expect(rows.srs_cards).toEqual([]);
   });
 
+  it("marks individual wrong fields immediately, on replay and when a student returns to guided work", async () => {
+    const writer = await loadWriter();
+    const { ctx, rows } = createHarness();
+    const submissionData = guidedEnvelope();
+    submissionData.answers["cash_purchase.account_amounts"] = { cash: 999, equipment: 2000 };
+    submissionData.parts.find((p) => p.partId === "cash_purchase.account_amounts")!.rawAnswer =
+      submissionData.answers["cash_purchase.account_amounts"];
+    const args = {
+      userId: STUDENT_ID,
+      activityId: submissionData.activityId,
+      submissionData,
+      idempotencyKey: "wrong",
+    };
+    const missedParts = ["Cash purchase — Cash amount"];
+    expect(await writer(ctx, args)).toMatchObject({ score: 19, missedParts });
+    expect(await writer(ctx, args)).toMatchObject({ score: 19, missedParts });
+    expect(rows.activity_submissions).toHaveLength(1);
+    const { getActivityById } =
+      await vi.importActual<
+        Record<
+          string,
+          { _handler: (ctx: unknown, args: object) => Promise<Record<string, unknown>> }
+        >
+      >("@/convex/activities");
+    const read = (userId: string) =>
+      getActivityById._handler(ctx, { userId, activityId: rows.activities[1]._id });
+    expect((await read(STUDENT_ID)).eventReview).toMatchObject({
+      score: 19,
+      missedParts,
+      answers: submissionData.answers,
+    });
+    expect((await read("other")).eventReview).toBeUndefined();
+  });
+
   it("stores a Worked acknowledgement without grade or mastery fields", async () => {
     const writer = await loadWriter();
     const { ctx, rows } = createHarness();

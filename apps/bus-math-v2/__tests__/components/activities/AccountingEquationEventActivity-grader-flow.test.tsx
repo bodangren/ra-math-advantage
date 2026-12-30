@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { AccountingEquationEventActivity } from "@/components/activities/accounting/AccountingEquationEventActivity";
@@ -9,13 +9,13 @@ import {
 } from "@/lib/practice/grading/accounting-equation-event";
 
 function enterEndingTotals(caseIndex: number, values: [string, string, string]) {
-  fireEvent.change(screen.getAllByLabelText("Ending Assets amount")[caseIndex * 2]!, {
+  fireEvent.change(screen.getAllByLabelText("Ending Assets amount")[caseIndex]!, {
     target: { value: values[0] },
   });
-  fireEvent.change(screen.getAllByLabelText("Ending Liabilities amount")[caseIndex * 2]!, {
+  fireEvent.change(screen.getAllByLabelText("Ending Liabilities amount")[caseIndex]!, {
     target: { value: values[1] },
   });
-  fireEvent.change(screen.getAllByLabelText("Ending Equity amount")[caseIndex * 2]!, {
+  fireEvent.change(screen.getAllByLabelText("Ending Equity amount")[caseIndex]!, {
     target: { value: values[2] },
   });
 }
@@ -45,24 +45,26 @@ describe("AccountingEquationEventActivity UI-to-grader flow", () => {
     fireEvent.click(screen.getAllByRole("radio", { name: "Equipment: Increase" })[0]!);
     fireEvent.click(screen.getAllByRole("radio", { name: "Equipment: Increase" })[1]!);
     fireEvent.click(screen.getByRole("radio", { name: "Amount Owed: Increase" }));
-    fireEvent.change(screen.getByLabelText("cash_purchase Cash amount"), {
-      target: { value: "2000" },
+    const cash = within(screen.getByRole("group", { name: /buys a 2000 laptop with cash/i }));
+    const credit = within(screen.getByRole("group", { name: /buys the same laptop on credit/i }));
+    fireEvent.change(cash.getByLabelText("Cash change amount"), {
+      target: { value: "2,000" },
     });
-    fireEvent.change(screen.getByLabelText("cash_purchase Equipment amount"), {
-      target: { value: "2000" },
+    fireEvent.change(cash.getByLabelText("Equipment change amount"), {
+      target: { value: "2,000" },
     });
-    fireEvent.change(screen.getByLabelText("credit_purchase Equipment amount"), {
-      target: { value: "2000" },
+    fireEvent.change(credit.getByLabelText("Equipment change amount"), {
+      target: { value: "2,000" },
     });
-    fireEvent.change(screen.getByLabelText("credit_purchase Amount Owed amount"), {
-      target: { value: "2000" },
+    fireEvent.change(credit.getByLabelText("Amount Owed change amount"), {
+      target: { value: "2,000" },
     });
-    enterEndingTotals(0, ["7000", "2000", "5000"]);
+    enterEndingTotals(0, ["7,000", "$2,000", "5000"]);
     enterEndingTotals(1, ["7000", "2000", "5000"]);
-    fireEvent.change(screen.getByLabelText("cash_purchase equation difference"), {
+    fireEvent.change(cash.getByLabelText(/^Equation difference/), {
       target: { value: "0" },
     });
-    fireEvent.change(screen.getByLabelText("credit_purchase equation difference"), {
+    fireEvent.change(credit.getByLabelText(/^Equation difference/), {
       target: { value: "0" },
     });
     fireEvent.change(screen.getByLabelText("Explanation"), {
@@ -103,20 +105,20 @@ describe("AccountingEquationEventActivity UI-to-grader flow", () => {
     fireEvent.click(screen.getByRole("radio", { name: "Owner's Equity: Increase" }));
     fireEvent.click(screen.getByRole("radio", { name: "Bank Loan: No effect" }));
     fireEvent.click(screen.getByRole("radio", { name: "Equipment: No effect" }));
-    fireEvent.change(screen.getByLabelText("owner_investment Cash amount"), {
+    fireEvent.change(screen.getByLabelText("Cash change amount"), {
       target: { value: "1000" },
     });
-    fireEvent.change(screen.getByLabelText("owner_investment Owner's Equity amount"), {
+    fireEvent.change(screen.getByLabelText("Owner's Equity change amount"), {
       target: { value: "1000" },
     });
-    fireEvent.change(screen.getByLabelText("owner_investment Bank Loan amount"), {
+    fireEvent.change(screen.getByLabelText("Bank Loan change amount"), {
       target: { value: "0" },
     });
-    fireEvent.change(screen.getByLabelText("owner_investment Equipment amount"), {
+    fireEvent.change(screen.getByLabelText("Equipment change amount"), {
       target: { value: "0" },
     });
     enterEndingTotals(0, ["-6000", "1000", "5000"]);
-    fireEvent.change(screen.getByLabelText("owner_investment equation difference"), {
+    fireEvent.change(screen.getByLabelText(/^Equation difference/), {
       target: { value: "0" },
     });
     fireEvent.change(screen.getByLabelText("Explanation"), {

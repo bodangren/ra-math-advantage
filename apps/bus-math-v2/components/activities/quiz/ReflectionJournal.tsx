@@ -81,6 +81,7 @@ export function ReflectionJournal({ activity, className = "", onSubmit }: Reflec
   );
   const [isSaved, setIsSaved] = useState(!!activity.journalReview);
   const [saving, setSaving] = useState(false);
+  const [retryAt, setRetryAt] = useState<Date>();
 
   const completedCount = Object.values(responses).filter((value) => value.trim()).length;
   const totalCount = prompts.length;
@@ -93,6 +94,7 @@ export function ReflectionJournal({ activity, className = "", onSubmit }: Reflec
    * @param value - The new response text.
    */
   const handleResponseChange = (promptId: string, value: string) => {
+    setRetryAt(undefined);
     setResponses((prev) => ({
       ...prev,
       [promptId]: value,
@@ -108,6 +110,7 @@ export function ReflectionJournal({ activity, className = "", onSubmit }: Reflec
     if (saving || isSaved) return;
     setSaving(true);
     const parts = buildPracticeSubmissionParts(responses);
+    const submittedAt = retryAt ?? new Date();
 
     try {
       const saved = await onSubmit?.(
@@ -116,7 +119,7 @@ export function ReflectionJournal({ activity, className = "", onSubmit }: Reflec
           mode: REFLECTION_JOURNAL_DEFAULT_MODE,
           status: completedCount === totalCount ? "submitted" : "draft",
           attemptNumber: 1,
-          submittedAt: new Date(),
+          submittedAt,
           answers: responses,
           parts,
           artifact: {
@@ -135,8 +138,10 @@ export function ReflectionJournal({ activity, className = "", onSubmit }: Reflec
           },
         }),
       );
+      setRetryAt(saved === false ? submittedAt : undefined);
       setIsSaved(saved !== false);
     } catch (err) {
+      setRetryAt(submittedAt);
       console.error("ReflectionJournal submission failed:", err);
     } finally {
       setSaving(false);

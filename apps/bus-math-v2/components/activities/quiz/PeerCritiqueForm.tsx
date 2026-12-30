@@ -125,9 +125,10 @@ export function PeerCritiqueForm({
 
   const overallTextareaId = `${activity.id}-overall`;
   const reviewerInputId = `${activity.id}-reviewer`;
-  const [prevCategories, setPrevCategories] = useState(categories);
-  if (categories !== prevCategories) {
-    setPrevCategories(categories);
+  const categoryIds = JSON.stringify(categories.map((category) => category.id));
+  const [prevCategories, setPrevCategories] = useState(categoryIds);
+  if (categoryIds !== prevCategories) {
+    setPrevCategories(categoryIds);
     setRatings(
       categories.reduce<Record<string, number>>((acc, category) => {
         acc[category.id] = 0;

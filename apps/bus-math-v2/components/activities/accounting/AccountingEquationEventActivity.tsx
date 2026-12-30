@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 
 import { AccountingEquationLayout } from "@/components/activities/shared/AccountingEquationLayout";
 import { SelectionMatrix } from "@/components/activities/shared/SelectionMatrix";
+import { parseAmount } from "@/lib/assessments/numeric-answer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -16,6 +17,9 @@ import type { AccountingEquationEventDraft } from "@/lib/practice/drafts/account
 export interface AccountingEquationEventActivityProps extends AccountingEquationEventDraft {
   onSubmit: (submission: PracticeSubmissionEnvelope) => void | Promise<void>;
   onComplete?: () => void;
+  savedAnswers?: Record<string, unknown>;
+  onRetry?: () => void;
+  onEdit?: () => void;
 }
 
 const directionColumns = [
@@ -38,49 +42,95 @@ export function AccountingEquationEventActivity({
   cases,
   onSubmit,
   onComplete,
+  savedAnswers = {},
+  onRetry,
+  onEdit,
 }: AccountingEquationEventActivityProps) {
-  const [effects, setEffects] = useState<Record<string, Record<string, string | string[]>>>({});
-  const [categories, setCategories] = useState<Record<string, Record<string, string | string[]>>>(
-    {},
+  // A saved submission contains numbers, while form inputs require text.
+  const restore = (part: string) =>
+    Object.fromEntries(
+      cases.map(({ id, accountRows }) => {
+        const value = savedAnswers[`${id}.${part}`];
+        const fields: Record<string, string> = {};
+        if (value && typeof value === "object") {
+          for (const row of accountRows) {
+            const answer = (value as Record<string, unknown>)[row.id];
+            if (typeof answer === "string" || typeof answer === "number")
+              fields[row.id] = String(answer);
+          }
+        }
+        return [id, fields];
+      }),
+    );
+  const [effects, setEffects] = useState<Record<string, Record<string, string | string[]>>>(() =>
+    restore("account_effects"),
   );
-  const [accountAmounts, setAccountAmounts] = useState<Record<string, Record<string, string>>>({});
-  const [totals, setTotals] = useState<Record<string, Record<string, string>>>({});
-  const [differences, setDifferences] = useState<Record<string, string>>({});
-  const [explanation, setExplanation] = useState("");
+  const [categories, setCategories] = useState<Record<string, Record<string, string | string[]>>>(
+    () => restore("account_categories"),
+  );
+  const [accountAmounts, setAccountAmounts] = useState(() => restore("account_amounts"));
+  const [totals, setTotals] = useState<Record<string, Record<string, string>>>(() =>
+    Object.fromEntries(
+      cases.map(({ id }) => [
+        id,
+        {
+          assets: String(savedAnswers[`${id}.ending_assets`] ?? ""),
+          liabilities: String(savedAnswers[`${id}.ending_liabilities`] ?? ""),
+          equity: String(savedAnswers[`${id}.ending_equity`] ?? ""),
+        },
+      ]),
+    ),
+  );
+  const [differences, setDifferences] = useState<Record<string, string>>(() =>
+    Object.fromEntries(
+      cases.map(({ id }) => [id, String(savedAnswers[`${id}.equation_difference`] ?? "")]),
+    ),
+  );
+  const [explanation, setExplanation] = useState(String(savedAnswers.explanation ?? ""));
+  const [issues, setIssues] = useState<string[]>([]);
+  const form = useRef<HTMLDivElement>(null);
+  const focusRetry = useCallback((button: HTMLButtonElement | null) => button?.focus(), []);
   const [hintCounts, setHintCounts] = useState<Record<string, number>>({});
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState(false);
   const [saved, setSaved] = useState(false);
   const savingRef = useRef(false);
   const pendingEnvelopeRef = useRef<PracticeSubmissionEnvelope | null>(null);
-  const responseIsComplete =
-    mode === "worked_example" ||
-    (explanation.trim().length > 0 &&
-      cases.every((eventCase) => {
-        const caseEffects = effects[eventCase.id] ?? {};
-        const caseCategories = categories[eventCase.id] ?? {};
-        const caseAmounts = accountAmounts[eventCase.id] ?? {};
-        const caseTotals = totals[eventCase.id] ?? {};
-        return (
-          eventCase.accountRows.every((row) => typeof caseCategories[row.id] === "string") &&
-          eventCase.accountRows.every((row) => typeof caseEffects[row.id] === "string") &&
-          eventCase.accountRows.every((row) => {
-            const value = caseAmounts[row.id];
-            return (
-              value !== undefined &&
-              value.trim() !== "" &&
-              Number.isFinite(Number(value)) &&
-              Number(value) >= 0
-            );
-          }) &&
-          ["assets", "liabilities", "equity"].every((term) => {
-            const value = caseTotals[term];
-            return value !== undefined && value.trim() !== "" && Number.isFinite(Number(value));
-          }) &&
-          differences[eventCase.id]?.trim() !== "" &&
-          Number.isFinite(Number(differences[eventCase.id]))
-        );
-      }));
+  const validate = () => {
+    const missing: string[] = [];
+    const fieldsets = form.current?.querySelectorAll("fieldset");
+    cases.forEach(({ id, accountRows }, index) => {
+      const flag = (field: string, selector: string) => {
+        if (!missing.length) fieldsets?.[index]?.querySelector<HTMLElement>(selector)?.focus();
+        missing.push(`Event ${index + 1} — ${field}`);
+      };
+      for (const row of accountRows) {
+        if (!categories[id]?.[row.id])
+          flag(`${row.label} category`, `[aria-label="${row.label}: Asset"]`);
+      }
+      for (const row of accountRows) {
+        if (!effects[id]?.[row.id])
+          flag(`${row.label} direction`, `[aria-label="${row.label}: Increase"]`);
+      }
+      for (const row of accountRows) {
+        const amount = parseAmount(accountAmounts[id]?.[row.id] ?? "");
+        if (amount === undefined || amount < 0)
+          flag(`${row.label} change amount (zero or more)`, `[name="${row.id}"]`);
+      }
+      for (const label of ["Assets", "Liabilities", "Equity"]) {
+        if (parseAmount(totals[id]?.[label.toLowerCase()] ?? "") === undefined)
+          flag(`Ending ${label}`, `[aria-label="Ending ${label} amount"]`);
+      }
+      if (parseAmount(differences[id] ?? "") === undefined)
+        flag("Equation difference", '[name="difference"]');
+    });
+    if (!explanation.trim()) {
+      if (!missing.length) form.current?.querySelector("textarea")?.focus();
+      missing.push("Explanation");
+    }
+    setIssues(missing);
+    return !missing.length;
+  };
 
   const buildEnvelope = () => {
     if (mode === "worked_example") {
@@ -106,12 +156,15 @@ export function AccountingEquationEventActivity({
         [`${prefix}.account_categories`]: caseCategories,
         [`${prefix}.account_effects`]: caseEffects,
         [`${prefix}.account_amounts`]: Object.fromEntries(
-          Object.entries(caseAmounts).map(([accountId, amount]) => [accountId, Number(amount)]),
+          Object.entries(caseAmounts).map(([accountId, amount]) => [
+            accountId,
+            parseAmount(amount),
+          ]),
         ),
-        [`${prefix}.ending_assets`]: Number(caseTotals.assets),
-        [`${prefix}.ending_liabilities`]: Number(caseTotals.liabilities),
-        [`${prefix}.ending_equity`]: Number(caseTotals.equity),
-        [`${prefix}.equation_difference`]: Number(differences[eventCase.id]),
+        [`${prefix}.ending_assets`]: parseAmount(caseTotals.assets),
+        [`${prefix}.ending_liabilities`]: parseAmount(caseTotals.liabilities),
+        [`${prefix}.ending_equity`]: parseAmount(caseTotals.equity),
+        [`${prefix}.equation_difference`]: parseAmount(differences[eventCase.id]),
       };
       Object.assign(answers, values);
       for (const [partId, rawAnswer] of Object.entries(values)) {
@@ -151,6 +204,7 @@ export function AccountingEquationEventActivity({
 
   const save = async () => {
     if (savingRef.current || saved) return;
+    if (mode !== "worked_example" && !validate()) return;
     const envelope = pendingEnvelopeRef.current ?? buildEnvelope();
     pendingEnvelopeRef.current = envelope;
     savingRef.current = true;
@@ -207,16 +261,21 @@ export function AccountingEquationEventActivity({
   }
 
   return (
-    <div className="space-y-6">
+    <div ref={form} className="space-y-6">
       <header className="space-y-2">
-        <h2 className="font-serif text-2xl font-semibold">{title}</h2>
+        <h2 tabIndex={-1} className="font-serif text-2xl font-semibold">
+          {title}
+        </h2>
         <p>{description}</p>
       </header>
       {cases.map((eventCase) => {
         const hintCount = hintCounts[eventCase.id] ?? 0;
         return (
-          <section key={eventCase.id} className="space-y-4 rounded-lg border bg-card p-4">
-            <h3 className="font-serif text-xl font-semibold">{eventCase.eventNarrative}</h3>
+          <fieldset
+            key={eventCase.id}
+            className="min-w-0 space-y-4 rounded-lg border bg-card p-2 sm:p-4"
+          >
+            <legend className="font-serif text-xl font-semibold">{eventCase.eventNarrative}</legend>
             <p className="font-mono text-sm">Event amount: {eventCase.eventAmount}</p>
             <SelectionMatrix
               title="Account categories"
@@ -226,9 +285,10 @@ export function AccountingEquationEventActivity({
               mode={mode}
               value={categories[eventCase.id] ?? {}}
               readOnly={isSaving || saveError || saved}
-              onValueChange={(value) =>
-                setCategories((current) => ({ ...current, [eventCase.id]: value }))
-              }
+              onValueChange={(value) => {
+                onEdit?.();
+                setCategories((current) => ({ ...current, [eventCase.id]: value }));
+              }}
             />
             <SelectionMatrix
               title="Account effects"
@@ -238,9 +298,10 @@ export function AccountingEquationEventActivity({
               mode={mode}
               value={effects[eventCase.id] ?? {}}
               readOnly={isSaving || saveError || saved}
-              onValueChange={(value) =>
-                setEffects((current) => ({ ...current, [eventCase.id]: value }))
-              }
+              onValueChange={(value) => {
+                onEdit?.();
+                setEffects((current) => ({ ...current, [eventCase.id]: value }));
+              }}
             />
             <div className="grid gap-3 sm:grid-cols-2">
               <p className="text-sm text-muted-foreground sm:col-span-2">
@@ -250,9 +311,7 @@ export function AccountingEquationEventActivity({
                 <label key={row.id} className="block space-y-1 font-medium">
                   {row.label} change amount
                   <Input
-                    aria-label={`${eventCase.id} ${row.label} amount`}
-                    type="number"
-                    min={0}
+                    name={row.id}
                     inputMode="decimal"
                     disabled={isSaving || saveError || saved}
                     value={accountAmounts[eventCase.id]?.[row.id] ?? ""}
@@ -292,7 +351,7 @@ export function AccountingEquationEventActivity({
             <label className="block space-y-1 font-medium">
               Equation difference (Assets − Liabilities − Equity)
               <Input
-                aria-label={`${eventCase.id} equation difference`}
+                name="difference"
                 inputMode="decimal"
                 disabled={isSaving || saveError || saved}
                 value={differences[eventCase.id] ?? ""}
@@ -320,7 +379,7 @@ export function AccountingEquationEventActivity({
                 ))}
               </div>
             )}
-          </section>
+          </fieldset>
         );
       })}
       <label className="block space-y-1 font-medium">
@@ -338,9 +397,32 @@ export function AccountingEquationEventActivity({
           Your response could not be saved. Try again.
         </p>
       )}
-      <Button disabled={!responseIsComplete || isSaving || saved} onClick={() => void save()}>
-        {saveError ? "Try again" : "Submit event analysis"}
-      </Button>
+      {issues.length > 0 && (
+        <div role="alert" className="text-destructive">
+          <p>Complete these fields. Use numbers such as 7,000 for amounts.</p>
+          <ul>
+            {issues.map((issue) => (
+              <li key={issue}>{issue}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {saved ? (
+        <Button
+          ref={focusRetry}
+          onClick={() => {
+            setSaved(false);
+            onRetry?.();
+            form.current?.querySelector<HTMLElement>("h2")?.focus();
+          }}
+        >
+          Try again
+        </Button>
+      ) : (
+        <Button disabled={isSaving} onClick={() => void save()}>
+          {saveError ? "Try again" : "Submit event analysis"}
+        </Button>
+      )}
     </div>
   );
 }

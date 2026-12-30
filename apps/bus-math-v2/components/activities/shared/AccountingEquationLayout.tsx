@@ -99,13 +99,13 @@ function EquationToken({
   return (
     <div
       className={cn(
-        "min-w-[7.5rem] rounded-2xl border px-3 py-3 transition-colors focus-within:ring-1 focus-within:ring-ring md:min-w-[8.5rem]",
+        "min-w-0 rounded-2xl border px-3 py-3 transition-colors focus-within:ring-1 focus-within:ring-ring md:min-w-[8.5rem]",
         getStatusClasses(feedback?.status),
       )}
     >
       <div className="space-y-2">
         <div className="space-y-1 text-center">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+          <div className="text-sm font-semibold text-muted-foreground [overflow-wrap:anywhere]">
             {term.label}
           </div>
           {term.note && <div className="text-xs text-muted-foreground">{term.note}</div>}
@@ -217,7 +217,7 @@ export function AccountingEquationLayout({
           </p>
         )}
 
-        <div className="hidden md:flex md:flex-wrap md:items-end md:justify-center md:gap-3">
+        <div className="grid grid-cols-1 gap-3 md:flex md:flex-wrap md:items-end md:justify-center">
           <EquationToken
             term={terms.assets}
             value={currentValues.assets ?? String(terms.assets.value ?? "")}
@@ -230,7 +230,7 @@ export function AccountingEquationLayout({
               setAnnouncement(`${terms.assets.label} amount updated to ${nextValue || "0"}`);
             }}
           />
-          <div className="pb-4 text-2xl font-semibold text-muted-foreground">=</div>
+          <div className="text-center md:pb-4 text-2xl font-semibold text-muted-foreground">=</div>
           <EquationToken
             term={terms.liabilities}
             value={currentValues.liabilities ?? String(terms.liabilities.value ?? "")}
@@ -243,7 +243,7 @@ export function AccountingEquationLayout({
               setAnnouncement(`${terms.liabilities.label} amount updated to ${nextValue || "0"}`);
             }}
           />
-          <div className="pb-4 text-2xl font-semibold text-muted-foreground">+</div>
+          <div className="text-center md:pb-4 text-2xl font-semibold text-muted-foreground">+</div>
           <EquationToken
             term={terms.equity}
             value={currentValues.equity ?? String(terms.equity.value ?? "")}
@@ -256,53 +256,6 @@ export function AccountingEquationLayout({
               setAnnouncement(`${terms.equity.label} amount updated to ${nextValue || "0"}`);
             }}
           />
-        </div>
-
-        <div className="space-y-3 md:hidden">
-          <div className="mx-auto max-w-sm">
-            <EquationToken
-              term={terms.assets}
-              value={currentValues.assets ?? String(terms.assets.value ?? "")}
-              editable={Boolean(terms.assets.editable)}
-              readOnly={readOnly}
-              feedback={feedback.assets ?? undefined}
-              onValueChange={(nextValue) => {
-                const nextValues = { ...currentValues, assets: nextValue };
-                updateValues(nextValues);
-                setAnnouncement(`${terms.assets.label} amount updated to ${nextValue || "0"}`);
-              }}
-            />
-          </div>
-          <div className="flex items-center justify-center text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-            =
-          </div>
-          <div className="flex items-center justify-center gap-3">
-            <EquationToken
-              term={terms.liabilities}
-              value={currentValues.liabilities ?? String(terms.liabilities.value ?? "")}
-              editable={Boolean(terms.liabilities.editable)}
-              readOnly={readOnly}
-              feedback={feedback.liabilities ?? undefined}
-              onValueChange={(nextValue) => {
-                const nextValues = { ...currentValues, liabilities: nextValue };
-                updateValues(nextValues);
-                setAnnouncement(`${terms.liabilities.label} amount updated to ${nextValue || "0"}`);
-              }}
-            />
-            <div className="text-xl font-semibold text-muted-foreground">+</div>
-            <EquationToken
-              term={terms.equity}
-              value={currentValues.equity ?? String(terms.equity.value ?? "")}
-              editable={Boolean(terms.equity.editable)}
-              readOnly={readOnly}
-              feedback={feedback.equity ?? undefined}
-              onValueChange={(nextValue) => {
-                const nextValues = { ...currentValues, equity: nextValue };
-                updateValues(nextValues);
-                setAnnouncement(`${terms.equity.label} amount updated to ${nextValue || "0"}`);
-              }}
-            />
-          </div>
         </div>
 
         <div className="space-y-3 rounded-2xl border bg-muted/20 p-4">
@@ -373,7 +326,7 @@ export function AccountingEquationLayout({
           )}
         </div>
 
-        <div className="flex items-center justify-between gap-3 rounded-2xl border bg-background/80 px-4 py-3 text-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-background/80 px-4 py-3 text-sm">
           <div className="text-muted-foreground">
             {teacherView
               ? "Teacher review locks the workbench and keeps the student answer visible."

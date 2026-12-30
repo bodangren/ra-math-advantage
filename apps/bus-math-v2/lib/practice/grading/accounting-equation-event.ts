@@ -96,6 +96,42 @@ const SERVER_CASES: Record<Mode, Record<string, CaseAnswer>> = {
   },
 };
 
+/** Return field names only. The submitted answers and the server keys stay separate. */
+export function missedEventFields(
+  mode: string,
+  parts: { partId: string; rawAnswer?: unknown; isCorrect?: boolean }[],
+  cases: { id: string; accountRows: { id: string; label: string }[] }[],
+) {
+  if (mode !== "guided_practice" && mode !== "independent_practice") return [];
+  const missed: string[] = [];
+  for (const part of parts) {
+    if (part.isCorrect !== false) continue;
+    const [id, field] = part.partId.split(".");
+    const eventCase = cases.find((item) => item.id === id);
+    const expected = SERVER_CASES[mode][id];
+    if (!eventCase || !expected || !field) continue;
+    const prefix =
+      cases.length > 1 ? id[0].toUpperCase() + id.slice(1).replaceAll("_", " ") + " — " : "";
+    const group =
+      field === "account_categories"
+        ? { label: "category", values: expected.accountCategories }
+        : field === "account_amounts"
+          ? { label: "amount", values: expected.accountAmounts }
+          : field === "account_effects"
+            ? { label: "effect", values: expected.accountEffects }
+            : undefined;
+    if (group && isPlainObject(part.rawAnswer)) {
+      for (const row of eventCase.accountRows) {
+        if (part.rawAnswer[row.id] !== group.values[row.id])
+          missed.push(prefix + row.label + " " + group.label);
+      }
+    } else {
+      missed.push(prefix + field[0].toUpperCase() + field.slice(1).replaceAll("_", " "));
+    }
+  }
+  return missed;
+}
+
 const MANUAL_RUBRIC =
   "Verify that the learner explains how equal account changes keep Assets equal to Liabilities plus Equity.";
 

@@ -34,7 +34,10 @@ import {
   isBm2AccountingEquationEventPublished,
   isBm2AccountingEquationEventStoredActivity,
 } from "../lib/practice/accounting-equation-event-activities";
-import { gradeAccountingEquationEventSubmission } from "../lib/practice/grading/accounting-equation-event";
+import {
+  gradeAccountingEquationEventSubmission,
+  missedEventFields,
+} from "../lib/practice/grading/accounting-equation-event";
 import { normalizePracticeValue } from "../lib/practice/contract";
 
 // Keep the existing internal names available while the Worker updates.
@@ -377,6 +380,23 @@ async function notebookMode(ctx: QueryCtx, activityId: Id<"activities">) {
   return null;
 }
 
+function notebookFeedback(
+  items: { id: string; category: string }[],
+  saved: Record<string, unknown>,
+) {
+  const answers: Record<string, string> = {};
+  const missedNoteIds: string[] = [];
+  for (const item of items) {
+    const folder = saved[item.id];
+    if (typeof folder !== "string") continue;
+    const name = folder.trim().toLowerCase();
+    if (name !== "asset" && name !== "liability" && name !== "equity") continue;
+    answers[item.id] = name;
+    if (item.category !== name) missedNoteIds.push(item.id);
+  }
+  return { answers, missedNoteIds };
+}
+
 function peerFeedback(categories: { id: string }[], answers: Record<string, unknown>) {
   const { ratings, comments, overallComments, reviewerName } = answers;
   if (
@@ -409,6 +429,15 @@ function peerFeedback(categories: { id: string }[], answers: Record<string, unkn
     notes[id] = comment;
   }
   return { ratings: scores, comments: notes, overallComments, reviewerName };
+}
+
+function hasQuizReview(activity: Doc<"activities">) {
+  return (
+    activity.componentKey === "fill-in-the-blank" ||
+    (activity.gradingConfig?.autoGrade &&
+      (activity.componentKey === "comprehension-quiz" ||
+        activity.componentKey === "tiered-assessment"))
+  );
 }
 
 async function savedAttempt(
@@ -452,7 +481,7 @@ export const getActivityById = internalQuery({
     const userId = args.userId;
     const event = getBm2AccountingEquationEventActivity(activity.stableActivityId ?? "");
     const latest =
-      userId && event?.canCreateApplicationEvidence
+      userId && event && event.mode !== "worked_example"
         ? await ctx.db
             .query("activity_submissions")
             .withIndex("by_user_and_activity_and_attempt_ordinal", (q) =>
@@ -463,28 +492,28 @@ export const getActivityById = internalQuery({
         : null;
     const peer = activity.componentKey === "peer-critique-form";
     const journal = activity.componentKey === "reflection-journal";
+    const notebook = activity.componentKey === "notebook-organizer";
     const saved =
-      userId && (peer || journal)
+      userId && (peer || journal || notebook)
         ? await savedAttempt(ctx, userId, activity._id, journal)
         : undefined;
+    const notebookReview =
+      notebook && saved ? notebookFeedback(props.items, saved.answers) : undefined;
     const eventReview =
-      latest && latest.stableActivityId === activity.stableActivityId
+      event && latest && latest.stableActivityId === activity.stableActivityId
         ? {
             feedback: latest.feedback,
             score: latest.score,
             maxScore: latest.maxScore,
-            missedParts: latest.submissionData.parts
-              .filter((part) => part.isCorrect === false)
-              .map((part) => {
-                const name = part.partId.split(".").at(-1)!.replaceAll("_", " ");
-                return name.charAt(0).toUpperCase() + name.slice(1);
-              }),
+            answers: latest.submissionData.answers,
+            missedParts: missedEventFields(event.mode, latest.submissionData.parts, props.cases),
           }
         : undefined;
     return {
       id: activity._id,
       stableActivityId: activity.stableActivityId,
       eventReview,
+      notebookReview,
       peerReview: peer && saved ? peerFeedback(props.categories, saved.answers) : undefined,
       journalReview:
         journal && saved
@@ -496,10 +525,7 @@ export const getActivityById = internalQuery({
             }
           : undefined,
       savedQuiz:
-        userId &&
-        activity.gradingConfig?.autoGrade &&
-        (activity.componentKey === "comprehension-quiz" ||
-          activity.componentKey === "tiered-assessment")
+        userId && hasQuizReview(activity)
           ? await savedAttempt(ctx, userId, activity._id)
           : undefined,
       componentKey: activity.componentKey,
@@ -940,9 +966,7 @@ export const submitAssessment = internalMutation({
           attemptOrdinal: existing.attemptOrdinal,
           // A delayed retry keeps the original receipt and shows the current quiz.
           savedQuiz:
-            activity?.gradingConfig?.autoGrade &&
-            (activity.componentKey === "comprehension-quiz" ||
-              activity.componentKey === "tiered-assessment")
+            activity && hasQuizReview(activity)
               ? await savedAttempt(ctx, args.userId, activity._id)
               : undefined,
           score: existing.score,
@@ -1063,6 +1087,7 @@ const accountingEquationEventSubmissionResultValidator = v.union(
     score: v.number(),
     maxScore: v.number(),
     hintsUsed: v.number(),
+    missedParts: v.array(v.string()),
     manualReviewRequired: v.literal(true),
     attemptOrdinal: v.number(),
   }),
@@ -1196,6 +1221,11 @@ export const createAccountingEquationEventSubmission = internalMutation({
         score: existing.score,
         maxScore: existing.maxScore,
         hintsUsed: grade.hintsUsed,
+        missedParts: missedEventFields(
+          mappedActivity.mode,
+          existing.submissionData.parts,
+          storedActivity.props.cases,
+        ),
         manualReviewRequired: true as const,
         attemptOrdinal: existing.attemptOrdinal ?? 1,
       };
@@ -1285,6 +1315,7 @@ export const createAccountingEquationEventSubmission = internalMutation({
       score: grade.automaticScore,
       maxScore: grade.automaticMaxScore,
       hintsUsed: grade.hintsUsed,
+      missedParts: missedEventFields(mappedActivity.mode, grade.parts, storedActivity.props.cases),
       manualReviewRequired: true as const,
       attemptOrdinal,
     };

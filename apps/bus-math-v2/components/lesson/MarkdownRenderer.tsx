@@ -33,7 +33,7 @@ const PROSE_CLASSES = [
   // Inline code — accent-colored chip
   "prose-code:before:content-none prose-code:after:content-none",
   "prose-code:bg-primary/10 prose-code:text-primary prose-code:font-semibold",
-  "prose-code:rounded prose-code:px-1.5 prose-code:py-0.5 prose-code:text-[0.85em]",
+  "prose-code:rounded prose-code:[overflow-wrap:anywhere] prose-code:px-1.5 prose-code:py-0.5 prose-code:text-[0.85em]",
 
   // Blockquotes — left border with accent background
   "prose-blockquote:border-l-primary prose-blockquote:bg-primary/5",

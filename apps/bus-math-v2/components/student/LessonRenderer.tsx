@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useReducer } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useReducer, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, ChevronLeft, ChevronRight, CheckCircle2 } from "lucide-react";
 import { LessonStepper, type StepperPhase } from "@/components/lesson/LessonStepper";
@@ -61,7 +61,17 @@ interface LessonRendererProps {
  * Renders a single phase of a lesson with navigation
  * Integrates LessonStepper and enforces phase locking on the client side
  */
-export function LessonRenderer({
+export function LessonRenderer(props: LessonRendererProps) {
+  const { user, profile, loading } = useAuth();
+  const studentId =
+    !props.preview && !loading && profile?.role === "student"
+      ? (profile.id ?? user?.id)
+      : undefined;
+  return <LessonContent key={studentId} {...props} studentId={studentId} />;
+}
+
+function LessonContent({
+  studentId,
   lesson,
   capstoneReview,
   phases,
@@ -71,10 +81,9 @@ export function LessonRenderer({
   isLessonComplete = false,
   recommendedLesson = null,
   lessonLinks = null,
-}: LessonRendererProps) {
+}: LessonRendererProps & { studentId?: string }) {
   const router = useRouter();
-  const { profile, loading: authLoading } = useAuth();
-  const isStudent = !preview && !authLoading && profile?.role === "student";
+  const isStudent = !!studentId;
   const {
     data: progressData,
     isLoading,
@@ -82,6 +91,57 @@ export function LessonRenderer({
     refetch,
   } = usePhaseProgress(isStudent ? lesson.slug : undefined);
   const attemptedPhase = useRef<string | null>(null);
+
+  const [unsaved, setUnsaved] = useState<string[]>([]);
+  const trackEdits = useCallback((id: string, changed: boolean) => {
+    setUnsaved((ids) => {
+      if (ids.includes(id) === changed) return ids;
+      return changed ? [...ids, id] : ids.filter((item) => item !== id);
+    });
+  }, []);
+  const needsWarning = isStudent && unsaved.length > 0;
+  const confirmLeave = useCallback(
+    () =>
+      !needsWarning ||
+      window.confirm("You have unsaved work. Leave this phase and lose your changes?"),
+    [needsWarning],
+  );
+  useLayoutEffect(() => {
+    if (!needsWarning) return;
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    // The app router can open a link without unloading the document.
+    const checkLink = (event: MouseEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
+      const link =
+        event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
+      if (
+        !link ||
+        (link.target && link.target !== "_self") ||
+        link.hasAttribute("download") ||
+        link.origin !== window.location.origin ||
+        (link.pathname === window.location.pathname && link.search === window.location.search)
+      )
+        return;
+      if (!confirmLeave()) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    };
+    window.addEventListener("beforeunload", warn);
+    document.addEventListener("click", checkLink, true);
+    return () => {
+      window.removeEventListener("beforeunload", warn);
+      document.removeEventListener("click", checkLink, true);
+    };
+  }, [needsWarning, confirmLeave]);
 
   // Find the current phase
   const currentPhase = phases.find((p) => p.phaseNumber === currentPhaseNumber);
@@ -182,7 +242,8 @@ export function LessonRenderer({
    * @param phaseNumber - The phase number to navigate to.
    */
   const handlePhaseClick = (phaseNumber: number) => {
-    router.push(`/student/lesson/${lessonSlug}?phase=${phaseNumber}`);
+    if (phaseNumber !== currentPhaseNumber && confirmLeave())
+      router.push(studentLessonPhasePath(lessonSlug, phaseNumber));
   };
 
   // Determine if previous/next navigation is available
@@ -214,7 +275,7 @@ export function LessonRenderer({
    */
   const handlePrevious = () => {
     if (canGoPrevious) {
-      router.push(`/student/lesson/${lessonSlug}?phase=${currentPhaseNumber - 1}`);
+      handlePhaseClick(currentPhaseNumber - 1);
     }
   };
 
@@ -223,7 +284,7 @@ export function LessonRenderer({
    */
   const handleNext = () => {
     if (canGoNext && isNextPhaseUnlocked) {
-      router.push(`/student/lesson/${lessonSlug}?phase=${currentPhaseNumber + 1}`);
+      handlePhaseClick(currentPhaseNumber + 1);
     }
   };
 
@@ -314,6 +375,8 @@ export function LessonRenderer({
 
             <div className="space-y-4">
               <PhaseRenderer
+                studentId={studentId}
+                onActivityEdit={isStudent ? trackEdits : undefined}
                 onActivitySaved={multiple && !preview ? recordSave : undefined}
                 contentBlocks={currentPhase.contentBlocks ?? []}
                 lessonId={lesson.slug}

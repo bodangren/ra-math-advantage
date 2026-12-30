@@ -297,6 +297,69 @@ describe("POST /api/progress/assessment", () => {
     },
   );
 
+  const fill = {
+    ...baseActivity,
+    componentKey: "fill-in-the-blank",
+    props: {
+      title: "Practice",
+      description: "Complete the rules.",
+      sentences: [
+        {
+          id: "a",
+          text: "The control is a {blank}.",
+          answer: "list",
+          alternativeAnswers: ["dropdown"],
+        },
+        { id: "b", text: "The color is {blank}.", answer: "amber" },
+      ],
+    },
+  };
+
+  it.each([true, false])(
+    "returns fill-in marks without the keys, autoGrade=%s",
+    async (autoGrade) => {
+      mockFetchInternalQuery.mockResolvedValueOnce({
+        ...fill,
+        gradingConfig: { autoGrade, passingScore: 80 },
+      });
+      mockFetchInternalMutation
+        .mockResolvedValueOnce({ allowed: true })
+        .mockResolvedValueOnce({ id: "saved", attemptOrdinal: 1 });
+      const answers = { a: " DropDown ", b: "green" };
+      const response = await POST(
+        buildRequest({ activityId: fill.id, answers: { ...answers, extra: "hidden" } }),
+      );
+      expect(response.status).toBe(200);
+      const result = await response.json();
+      expect(result.quizReview).toEqual({
+        answers,
+        correct: { a: true, b: false },
+        attempts: 1,
+        passed: !autoGrade,
+        ...(autoGrade && { passingScore: 80 }),
+      });
+      expect(result.score).toBe(autoGrade ? 1 : 0);
+      expect(result.maxScore).toBe(autoGrade ? 2 : 0);
+      expect(JSON.stringify(result)).not.toMatch(/amber|list|hidden|alternativeAnswers/);
+    },
+  );
+
+  it.each([undefined, "", "  ", false])(
+    "rejects a missing fill-in answer %s before saving",
+    async (b) => {
+      mockFetchInternalQuery.mockResolvedValueOnce({
+        ...fill,
+        gradingConfig: { autoGrade: false },
+      });
+      const response = await POST(buildRequest({ activityId: fill.id, answers: { a: "x", b } }));
+      expect(response.status).toBe(400);
+      expect(mockFetchInternalMutation).not.toHaveBeenCalledWith(
+        "internal.activities.submitAssessment",
+        expect.anything(),
+      );
+    },
+  );
+
   it("returns per-question marks only after a saved attempt and omits answers outside the quiz", async () => {
     mockFetchInternalQuery.mockResolvedValueOnce({
       ...baseActivity,

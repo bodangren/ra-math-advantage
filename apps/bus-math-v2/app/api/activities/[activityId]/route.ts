@@ -78,7 +78,12 @@ export async function GET(
     return NextResponse.json({
       ...buildStudentSafeActivity(definition),
       quizReview:
-        savedQuiz && quizReview(activity.props, activity.gradingConfig?.passingScore, savedQuiz),
+        savedQuiz &&
+        quizReview(
+          activity.props,
+          activity.gradingConfig?.autoGrade ? activity.gradingConfig.passingScore : null,
+          savedQuiz,
+        ),
     });
   } catch {
     console.error("Activity load failed", stage);

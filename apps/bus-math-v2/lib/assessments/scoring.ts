@@ -119,6 +119,7 @@ function hasApplicationProblems(props: Activity["props"]): props is Activity["pr
 }
 
 export type QuizReview = {
+  passingScore?: number;
   savedTotal?: { score: number; maxScore: number };
   answers: Record<string, string>;
   correct: Record<string, boolean>;
@@ -138,23 +139,33 @@ function scoreQuestions(questions: Question[], answers: Record<string, unknown>)
 /** Return only this learner's answers and marks. Keep answer keys and solution text on the server. */
 export function quizReview(
   props: unknown,
-  passingScore: number | undefined,
+  passingScore: number | undefined | null,
   saved: { answers: Record<string, unknown>; attempts: number; score?: number; maxScore?: number },
 ): QuizReview | undefined {
-  if (!hasQuestionBank(props) || !saved.maxScore || saved.score === undefined) return;
+  const fill = hasSentences(props);
+  if (!fill && !hasQuestionBank(props)) return;
   const answers: Record<string, string> = {};
-  const correct: Record<string, boolean> = {};
-  for (const { id, correctAnswer, text } of props.questions) {
+  const correct: Record<string, boolean> = fill
+    ? scoreSentences(props.sentences, saved.answers).marks
+    : {};
+  const items = fill ? props.sentences : props.questions;
+  for (const item of items) {
+    const { id } = item;
     const response = saved.answers[id];
     answers[id] =
       typeof response === "string" || typeof response === "number" || typeof response === "boolean"
         ? String(response)
         : "";
-    correct[id] = isCorrectAnswer(correctAnswer, response, text);
+    if ("correctAnswer" in item)
+      correct[id] = isCorrectAnswer(item.correctAnswer, response, item.text);
   }
+  // Ungraded practice gives feedback but requires only a submitted response.
+  if (fill && passingScore === null)
+    return { answers, correct, attempts: saved.attempts, passed: true };
+  if (!saved.maxScore || saved.score === undefined) return;
   // Older attempts store a total. Only show reconstructed marks that agree with it.
   const agrees =
-    props.questions.length === saved.maxScore &&
+    items.length === saved.maxScore &&
     Object.values(correct).filter(Boolean).length === saved.score;
   return {
     answers,
@@ -162,6 +173,7 @@ export function quizReview(
       ? { correct }
       : { correct: {}, savedTotal: { score: saved.score, maxScore: saved.maxScore } }),
     attempts: saved.attempts,
+    ...(fill && { passingScore: passingScore ?? DEFAULT_PASSING_SCORE }),
     ...("maxAttempts" in props && typeof props.maxAttempts === "number"
       ? { maxAttempts: props.maxAttempts }
       : {}),
@@ -172,24 +184,14 @@ export function quizReview(
 /** Scores a sentence-fill-in-blank activity */
 function scoreSentences(sentences: Sentence[], answers: Record<string, unknown>) {
   const parsed = sentences.map((sentence) => sentenceSchema.parse(sentence));
-
-  let correct = 0;
-  parsed.forEach((sentence) => {
-    const provided = answers[sentence.id];
-    if (!provided) {
-      return;
-    }
-
+  const marks: Record<string, boolean> = {};
+  for (const sentence of parsed) {
     const accepted = [sentence.answer, ...(sentence.alternativeAnswers ?? [])];
-    const normalizedAccepted = accepted.map((value) => normalizeAnswer(value));
-    const normalizedProvided = normalizeAnswer(provided);
-
-    if (normalizedAccepted.includes(normalizedProvided)) {
-      correct += 1;
-    }
-  });
-
-  return { correct, total: parsed.length };
+    const provided = answers[sentence.id];
+    marks[sentence.id] =
+      Boolean(provided) && accepted.map(normalizeAnswer).includes(normalizeAnswer(provided));
+  }
+  return { marks, correct: Object.values(marks).filter(Boolean).length, total: parsed.length };
 }
 
 /** Scores application problems by generating expected answers and comparing */

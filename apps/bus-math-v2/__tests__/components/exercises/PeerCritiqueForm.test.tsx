@@ -47,6 +47,16 @@ describe("PeerCritiqueForm", () => {
     return screen.getByRole("button", { name: "Submit feedback" });
   }
 
+  it("keeps a student's edits when the same categories load again", () => {
+    const view = render(<PeerCritiqueForm activity={buildActivity()} onSubmit={vi.fn()} />);
+    completeFeedback();
+    view.rerender(<PeerCritiqueForm activity={buildActivity()} onSubmit={vi.fn()} />);
+    expect(screen.getByRole("button", { name: /rating 4/i, pressed: true })).toBeEnabled();
+    expect(screen.getByPlaceholderText(/share specific wins/i)).toHaveValue(
+      "B22 matches the total.",
+    );
+  });
+
   it("requires ratings/comments before submission and forwards payload", async () => {
     const onSubmit = vi.fn();
     render(<PeerCritiqueForm activity={buildActivity()} onSubmit={onSubmit} />);

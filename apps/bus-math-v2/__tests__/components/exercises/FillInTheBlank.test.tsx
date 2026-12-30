@@ -44,7 +44,7 @@ describe("FillInTheBlank", () => {
     render(<FillInTheBlank activity={buildActivity()} onSubmit={onSubmit} />);
 
     await user.type(screen.getByPlaceholderText(/type your answer/i), "Liabilities");
-    await user.click(screen.getByRole("button", { name: /check answers/i }));
+    await user.click(screen.getByRole("button", { name: /submit answers/i }));
 
     expect(onSubmit).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -76,13 +76,82 @@ describe("FillInTheBlank", () => {
     render(<FillInTheBlank activity={activity} onSubmit={onSubmit} />);
 
     await user.type(screen.getByPlaceholderText(/type your answer/i), "Liabilities");
-    await user.click(screen.getByRole("button", { name: /check answers/i }));
+    await user.click(screen.getByRole("button", { name: /submit answers/i }));
 
     expect(onSubmit).toHaveBeenCalledWith(
       expect.objectContaining({
         mode: "guided_practice",
       }),
     );
+  });
+
+  it("names the blank and requires a nonblank answer without sending marks", async () => {
+    const user = userEvent.setup();
+    const activity = buildActivity();
+    Reflect.deleteProperty(activity.props.sentences[0], "answer");
+    const onSubmit = vi.fn();
+    render(<FillInTheBlank activity={activity} onSubmit={onSubmit} />);
+    const input = screen.getByRole("textbox", { name: "Assets = blank + Equity" });
+    const button = screen.getByRole("button", { name: "Submit answers" });
+    await user.type(input, "a");
+    await user.clear(input);
+    expect(button).toBeDisabled();
+    await user.type(input, "  ");
+    expect(button).toBeDisabled();
+    await user.type(input, "Cash");
+    await user.click(button);
+    expect(onSubmit.mock.calls[0][0].parts[0].isCorrect).toBeUndefined();
+    expect(onSubmit.mock.calls[0][0].analytics?.correctCount).toBeUndefined();
+    expect(screen.queryByText("Incorrect")).toBeNull();
+  });
+
+  it("does not show the previous score or clear corrected answers during a delayed or failed retry", async () => {
+    const user = userEvent.setup();
+    const activity = buildActivity();
+    Reflect.deleteProperty(activity.props.sentences[0], "answer");
+    const quizReview = {
+      answers: { s1: "Cash" },
+      correct: { s1: false },
+      attempts: 1,
+      passed: false,
+      passingScore: 80,
+    };
+    let finish!: (saved: boolean) => void;
+    const pending = new Promise<boolean>((resolve) => {
+      finish = resolve;
+    });
+    const save = vi.fn(() => pending);
+    render(<FillInTheBlank activity={{ ...activity, quizReview }} onSubmit={save} />);
+    await user.click(screen.getByRole("button", { name: "Try again" }));
+    const answer = screen.getByRole("textbox");
+    await user.type(answer, "Liabilities");
+    await user.click(screen.getByRole("button", { name: "Submit answers" }));
+    expect(save).toHaveBeenCalledWith(expect.objectContaining({ attemptNumber: 2 }));
+    const expectPending = () => {
+      expect(screen.queryByRole("status")).toBeNull();
+      expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
+      expect(answer).toHaveValue("Liabilities");
+    };
+    expectPending();
+    finish(false);
+    await pending;
+    expectPending();
+  });
+
+  it("restores ungraded practice with feedback and no passing requirement", () => {
+    const activity = buildActivity();
+    Reflect.deleteProperty(activity.props.sentences[0], "answer");
+    const quizReview = {
+      answers: { s1: "Cash" },
+      correct: { s1: false },
+      attempts: 1,
+      passed: true,
+    };
+    render(<FillInTheBlank activity={{ ...activity, quizReview }} />);
+    expect(screen.getByRole("textbox")).toHaveValue("Cash");
+    expect(screen.getByText("Incorrect")).toBeVisible();
+    expect(screen.getByText(/ungraded/i)).toBeVisible();
+    expect(screen.queryByText(/you need/i)).toBeNull();
   });
 
   it("keeps word bank ordering stable when randomizeWordOrder is enabled", () => {

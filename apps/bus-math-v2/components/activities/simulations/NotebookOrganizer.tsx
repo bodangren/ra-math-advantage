@@ -37,6 +37,7 @@ export const NOTEBOOK_ORGANIZER_SUPPORTED_MODES = [
 export type NotebookOrganizerActivity = Omit<Activity, "componentKey" | "props"> & {
   componentKey: "notebook-organizer";
   props: NotebookOrganizerActivityProps;
+  notebookReview?: { answers: Record<string, string>; missedNoteIds: string[] };
 };
 
 export interface NotebookItem {
@@ -52,6 +53,7 @@ export interface NotebookOrganizerProps {
   activity: NotebookOrganizerActivity;
   preview?: boolean;
   missedNoteIds?: string[];
+  onEdit?: () => void;
   submissionError?: string | null;
   onComplete?: (results: {
     totals: { asset: number; liability: number; equity: number };
@@ -181,19 +183,25 @@ function resolveNotebookCategory(droppableId: string): NotebookItem["category"] 
 export function NotebookOrganizer({
   activity,
   preview = false,
-  missedNoteIds,
+  missedNoteIds = activity.notebookReview?.missedNoteIds,
+  onEdit,
   submissionError,
   onComplete,
   onSubmit,
 }: NotebookOrganizerProps) {
   const { items, successMessage, initialMessage } = activity.props;
   const guided = activity.props.mode === "guided_practice";
-  const [placedItems, setPlacedItems] = useState<Record<string, string>>({});
+  const [placedItems, setPlacedItems] = useState<Record<string, string>>(
+    activity.notebookReview?.answers ?? {},
+  );
   const [showInstructions, setShowInstructions] = useState(false);
   const [saving, setSaving] = useState(false);
   const [retryAt, setRetryAt] = useState<Date>();
-  const [savedPlacements, setSavedPlacements] = useState<Record<string, string>>();
-  const submitted = savedPlacements === placedItems;
+  const [savedPlacements, setSavedPlacements] = useState<Record<string, string> | undefined>(
+    activity.notebookReview?.answers,
+  );
+  const submitted =
+    savedPlacements === placedItems && Object.keys(placedItems).length === items.length;
   const queueHeading = useRef<HTMLHeadingElement>(null);
 
   const resolvedTitle = activity.props.title ?? activity.displayName ?? "The Notebook Organizer";
@@ -217,6 +225,7 @@ export function NotebookOrganizer({
 
   const editPlacements = (next: Record<string, string>) => {
     if (saving) return;
+    onEdit?.();
     setPlacedItems(next);
     if (Object.keys(next).length === 0) setSavedPlacements(undefined);
     setRetryAt(undefined);

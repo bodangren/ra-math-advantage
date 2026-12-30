@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 
 import { ComprehensionCheck } from "@/components/activities/quiz/ComprehensionCheck";
+import { FillInTheBlank } from "@/components/activities/quiz/FillInTheBlank";
 import { NotebookOrganizer } from "@/components/activities/simulations/NotebookOrganizer";
 import { PeerCritiqueForm } from "@/components/activities/quiz/PeerCritiqueForm";
 import { PhaseCompletionError } from "@/lib/phase-completion/client";
@@ -134,6 +135,44 @@ describe("ActivityRenderer", () => {
     expect(mockFetch.mock.calls[2]).toEqual(mockFetch.mock.calls[1]);
   });
 
+  it("restores the student's submitted notes on reload and warns on changes", async () => {
+    mockGetActivityComponent.mockReturnValue(NotebookOrganizer);
+    const props = {
+      title: "Sort accounts",
+      mode: "independent_practice",
+      items: [
+        {
+          id: "cash",
+          label: "Cash on hand",
+          amount: 100,
+          description: "Bank balance",
+          icon: "cash",
+        },
+      ],
+    };
+    mockFetch.mockResolvedValueOnce(
+      Response.json({
+        ...buildActivity({ componentKey: "notebook-organizer", props }),
+        notebookReview: { answers: { cash: "equity" }, missedNoteIds: ["cash"] },
+      }),
+    );
+    const onActivityEdit = vi.fn();
+    render(
+      <ActivityRenderer
+        activityId="id"
+        lessonId="lesson"
+        phaseNumber={4}
+        onActivityEdit={onActivityEdit}
+      />,
+    );
+    expect(await screen.findByText("Incorrect")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Submitted" })).toBeDisabled();
+    expect(onActivityEdit).toHaveBeenLastCalledWith("id", false);
+    fireEvent.click(screen.getByRole("button", { name: "Remove Cash on hand" }));
+    expect(onActivityEdit).toHaveBeenLastCalledWith("id", true);
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+  });
+
   it("marks missed notes after a save and completes only after the student passes", async () => {
     mockGetActivityComponent.mockReturnValue(NotebookOrganizer);
     const props = {
@@ -232,6 +271,88 @@ describe("ActivityRenderer", () => {
     expect(mockCompletePhase).toHaveBeenCalledTimes(1);
   });
 
+  it("keeps correct blanks on retry and updates progress only after passing", async () => {
+    mockGetActivityComponent.mockReturnValue(FillInTheBlank);
+    const props = {
+      title: "Check",
+      sentences: [
+        { id: "a", text: "A {blank}." },
+        { id: "b", text: "B {blank}." },
+      ],
+    };
+    const quizReview = {
+      answers: { a: "one", b: "wrong" },
+      correct: { a: true, b: false },
+      attempts: 1,
+      passed: false,
+      passingScore: 80,
+    };
+    mockFetch
+      .mockResolvedValueOnce(
+        Response.json(buildActivity({ componentKey: "fill-in-the-blank", props })),
+      )
+      .mockResolvedValueOnce(Response.json({ quizReview }))
+      .mockResolvedValueOnce(
+        Response.json({
+          quizReview: {
+            ...quizReview,
+            attempts: 2,
+            passed: true,
+            answers: { a: "one", b: "two" },
+            correct: { a: true, b: true },
+          },
+        }),
+      );
+    render(<ActivityRenderer activityId="id" lessonId="lesson" phaseNumber={3} required />);
+    fireEvent.change(await screen.findByRole("textbox", { name: "A blank." }), {
+      target: { value: "one" },
+    });
+    fireEvent.change(screen.getByRole("textbox", { name: "B blank." }), {
+      target: { value: "wrong" },
+    });
+    fireEvent.click(screen.getByText("Submit answers"));
+    expect(await screen.findByText("Incorrect")).toBeVisible();
+    expect(screen.getByText("Correct")).toBeVisible();
+    expect(screen.getByText(/You need 80% to continue/)).toHaveFocus();
+    expect(mockCompletePhase).not.toHaveBeenCalled();
+    expect(screen.queryByText(/remaining required/i)).toBeNull();
+    fireEvent.click(screen.getByText("Try again"));
+    expect(screen.getByRole("textbox", { name: "A blank." })).toHaveValue("one");
+    const second = screen.getByRole("textbox", { name: "B blank." });
+    expect(second).toHaveValue("");
+    expect(screen.getByText("Submit answers")).toBeDisabled();
+    fireEvent.change(second, { target: { value: "two" } });
+    fireEvent.click(screen.getByText("Submit answers"));
+    await waitFor(() => expect(mockCompletePhase).toHaveBeenCalledTimes(1));
+    expect(JSON.parse(mockFetch.mock.calls[2][1].body)).toMatchObject({
+      attemptNumber: 2,
+      answers: { a: "one", b: "two" },
+    });
+    expect(screen.queryByText(/You need/)).toBeNull();
+  });
+
+  it("warns after changing a quiz choice", async () => {
+    mockGetActivityComponent.mockReturnValue(ComprehensionCheck);
+    const props = {
+      title: "Check",
+      questions: [
+        { id: "q1", type: "multiple-choice", text: "Which one?", options: ["One", "Two"] },
+      ],
+    };
+    mockFetch.mockResolvedValueOnce(Response.json(buildActivity({ props })));
+    const onActivityEdit = vi.fn();
+    render(
+      <ActivityRenderer
+        activityId="id"
+        lessonId="lesson"
+        phaseNumber={5}
+        onActivityEdit={onActivityEdit}
+      />,
+    );
+    fireEvent.click(await screen.findByRole("button", { name: /One/ }));
+    expect(onActivityEdit).toHaveBeenLastCalledWith("id", true);
+  });
+
   it("shows saved marks and completes only after passing the second attempt", async () => {
     mockGetActivityComponent.mockReturnValue(ComprehensionCheck);
     const props = {
@@ -266,7 +387,7 @@ describe("ActivityRenderer", () => {
     fireEvent.change(answer, { target: { value: "4" } });
     fireEvent.click(screen.getByText("Submit answers"));
     expect(await screen.findByText("Incorrect")).toBeVisible();
-    expect(screen.getByText("Below the passing score.")).toBeVisible();
+    expect(screen.getByText("Below the passing score.").closest('[role="status"]')).toHaveFocus();
     expect(mockCompletePhase).not.toHaveBeenCalled();
     fireEvent.click(screen.getByText("Try again"));
     expect(screen.getByText("Attempt 2 of 2")).toBeVisible();
@@ -334,7 +455,9 @@ describe("ActivityRenderer", () => {
     mockFetch.mockResolvedValueOnce(Response.json({ ...buildActivity(), quizReview }));
     const props = { activityId: "id", lessonId: "lesson", phaseNumber: 5, required: true };
     const { rerender } = render(<ActivityRenderer {...props} initialStatus="available" />);
-    fireEvent.click(await screen.findByText("Update progress"));
+    await screen.findByText("Update progress");
+    expect(document.body).toHaveFocus();
+    fireEvent.click(screen.getByText("Update progress"));
     expect(mockCompletePhase).toHaveBeenCalledTimes(1);
     expect(mockFetch).toHaveBeenCalledTimes(1);
     rerender(<ActivityRenderer {...props} initialStatus="completed" />);
@@ -387,7 +510,8 @@ describe("ActivityRenderer", () => {
     mockGetActivityComponent.mockReturnValue(MockActivityComponent);
     render(<ActivityRenderer activityId="id" lessonId="lesson" phaseNumber={4} preview />);
     expect(await screen.findByText("Build the forecast.")).toBeVisible();
-    expect(await screen.findByText("Sales")).toBeVisible();
+    // The preview loads the workbook grid on demand.
+    expect(await screen.findByText("Sales", {}, { timeout: 10000 })).toBeVisible();
     expect(screen.queryByTestId("mock-activity")).toBeNull();
     expect(mockFetch).toHaveBeenCalledTimes(1);
     expect(mockUsePhaseCompletion).toHaveBeenCalledWith(
@@ -588,6 +712,7 @@ describe("ActivityRenderer", () => {
       },
     });
     const checked: string[] = [];
+    const trackEdit = vi.fn();
     mockFetch.mockImplementation(async (url: string, init: RequestInit) => {
       if (url.endsWith("/submit")) return Response.json({ draftData: [[{ value: "=1" }]] });
       if (url.endsWith("/draft")) return Response.json({ success: true });
@@ -601,10 +726,18 @@ describe("ActivityRenderer", () => {
           : { score: 1, maxScore: 1, percentage: 100, feedback: "Checks passed." },
       );
     });
-    render(<ActivityRenderer activityId={sheet.id} lessonId="lesson" phaseNumber={3} />);
+    render(
+      <ActivityRenderer
+        activityId={sheet.id}
+        studentId="learner"
+        onActivityEdit={trackEdit}
+        lessonId="lesson"
+        phaseNumber={3}
+      />,
+    );
     const check = await screen.findByRole("button", { name: "Check my work" });
     fireEvent.click(check);
-    expect(await screen.findByText("Check A1.")).toBeVisible();
+    expect((await screen.findByText("Check A1.")).closest('[role="alert"]')).toHaveFocus();
     expect(mockCompletePhase).not.toHaveBeenCalled();
     fireEvent.change(screen.getByRole("textbox", { name: "Formula for A1" }), {
       target: { value: "=2" },
@@ -612,6 +745,9 @@ describe("ActivityRenderer", () => {
     fireEvent.click(check);
     await waitFor(() => expect(mockCompletePhase).toHaveBeenCalledTimes(1));
     expect(checked).toEqual(["=1", "=2"]);
+    expect(trackEdit).not.toHaveBeenCalledWith(sheet.id, true);
+    for (const [, init] of mockFetch.mock.calls)
+      expect(init.headers["X-Activity-Student"]).toBe("learner");
   });
 
   it("submits answers to the assessment API and shows server score", async () => {
