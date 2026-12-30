@@ -361,6 +361,8 @@ describe("Student workbook", () => {
     await open();
     fireEvent.click(screen.getByText("Formula examples"));
     expect(screen.getByText("=PMT(0.06/12,24,-1200)")).toBeVisible();
+    for (const name of ["COUNTIF", "SQRT", "SUMIFS", "IPMT", "PPMT"])
+      expect(screen.getByText(new RegExp("^=" + name + "[(]"))).toBeVisible();
     expect(screen.getByText("=C2*$B$1")).toBeVisible();
   });
   it("calculates local sheet references, moves with Enter, fills down and saves the latest raw formula", async () => {

@@ -50,6 +50,14 @@ const examples = [
     "=PMT(0.06/12,24,-1200)",
     "Calculate 24 monthly payments on a $1,200 loan. Divide the annual rate by 12. Enter the principal as negative to show a positive payment.",
   ],
+  ["=COUNTIF(A2:A6,B1)", "Count the cells in A2 through A6 that match B1."],
+  ["=SQRT(B2)", "Find the square root of B2."],
+  [
+    "=SUMIFS(C2:C6,A2:A6,E1,B2:B6,F1)",
+    "Add amounts in column C where A matches E1 and B matches F1.",
+  ],
+  ["=IPMT(0.06/12,1,24,-1200)", "Find the interest in payment 1 of the loan above."],
+  ["=PPMT(0.06/12,1,24,-1200)", "Find the principal in payment 1 of the same loan."],
 ];
 
 const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
@@ -257,7 +265,7 @@ export function WorkbookGrid({ ref, data, sheets, writing, disabled, onChange }:
           ƒx
         </span>
         <input
-          className="min-w-28 flex-1 rounded border px-2 py-1 font-mono text-sm focus-visible:outline-primary"
+          className="min-w-28 pointer-coarse:min-h-11 flex-1 rounded border px-2 py-1 font-mono text-sm focus-visible:outline-primary"
           ref={formula}
           aria-label={"Formula for " + address}
           aria-describedby={gridId + "-" + address + " " + gridId + "-help"}
