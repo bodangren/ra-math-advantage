@@ -272,6 +272,7 @@ describe("NotebookOrganizer", () => {
         activity={{ ...activity, props: { ...activity.props, mode: "independent_practice" } }}
       />,
     );
+    expect(screen.queryByText(/^independent practice$/i)).toBeNull();
     expect(screen.queryByRole("button", { name: /how to sort/i })).not.toBeInTheDocument();
     expect(screen.queryByText(/assets: cash, equipment/i)).not.toBeInTheDocument();
   });

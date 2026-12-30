@@ -411,9 +411,6 @@ export function NotebookOrganizer({
           </CardTitle>
           <CardDescription className="text-lg">{resolvedDescription}</CardDescription>
           <div className="flex flex-wrap items-center justify-center gap-2">
-            <Badge variant="outline" className="uppercase">
-              {activity.props.mode.replace("_", " ")}
-            </Badge>
             <Badge variant="secondary">
               {Object.keys(placedItems).length}/{items.length} sorted
             </Badge>

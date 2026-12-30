@@ -116,7 +116,7 @@ function EquationToken({
             inputMode="decimal"
             className="h-10 w-full border-0 bg-transparent px-0 text-right text-lg font-medium tabular-nums shadow-none focus-visible:ring-0"
             aria-label={`${term.label} amount`}
-            placeholder={term.placeholder ?? "0"}
+            placeholder={term.placeholder}
             value={value}
             onChange={(event) => onValueChange?.(event.target.value)}
           />
@@ -227,7 +227,7 @@ export function AccountingEquationLayout({
             onValueChange={(nextValue) => {
               const nextValues = { ...currentValues, assets: nextValue };
               updateValues(nextValues);
-              setAnnouncement(`${terms.assets.label} amount updated to ${nextValue || "0"}`);
+              setAnnouncement(`${terms.assets.label} amount updated to ${nextValue || "blank"}`);
             }}
           />
           <div className="text-center md:pb-4 text-2xl font-semibold text-muted-foreground">=</div>
@@ -240,7 +240,9 @@ export function AccountingEquationLayout({
             onValueChange={(nextValue) => {
               const nextValues = { ...currentValues, liabilities: nextValue };
               updateValues(nextValues);
-              setAnnouncement(`${terms.liabilities.label} amount updated to ${nextValue || "0"}`);
+              setAnnouncement(
+                `${terms.liabilities.label} amount updated to ${nextValue || "blank"}`,
+              );
             }}
           />
           <div className="text-center md:pb-4 text-2xl font-semibold text-muted-foreground">+</div>
@@ -253,78 +255,80 @@ export function AccountingEquationLayout({
             onValueChange={(nextValue) => {
               const nextValues = { ...currentValues, equity: nextValue };
               updateValues(nextValues);
-              setAnnouncement(`${terms.equity.label} amount updated to ${nextValue || "0"}`);
+              setAnnouncement(`${terms.equity.label} amount updated to ${nextValue || "blank"}`);
             }}
           />
         </div>
 
-        <div className="space-y-3 rounded-2xl border bg-muted/20 p-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="outline">Equation check</Badge>
-            <span className="text-sm text-muted-foreground">
-              Assets = Liabilities + Owner&apos;s Equity
-            </span>
-          </div>
-          {(teacherSummary?.message || Object.keys(feedback).length > 0) && (
+        {Object.keys(feedback).length > 0 && (
+          <div className="space-y-3 rounded-2xl border bg-muted/20 p-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant="outline">Equation check</Badge>
+              <span className="text-sm text-muted-foreground">
+                Assets = Liabilities + Owner&apos;s Equity
+              </span>
+            </div>
             <p className="text-sm text-muted-foreground">
               {teacherSummary?.message ?? "Review the edited term against the balance equation."}
             </p>
-          )}
 
-          {teacherView && teacherRows.length > 0 && (
-            <div className="space-y-3">
-              {teacherRows.map(([termId, termFeedback]) => {
-                const term = terms[termId];
-                if (!termFeedback || !term) {
-                  return null;
-                }
+            {teacherView && teacherRows.length > 0 && (
+              <div className="space-y-3">
+                {teacherRows.map(([termId, termFeedback]) => {
+                  const term = terms[termId];
+                  if (!termFeedback || !term) {
+                    return null;
+                  }
 
-                const submittedValue = currentValues[termId] ?? String(term.value ?? "");
-                return (
-                  <div
-                    key={termId}
-                    className={cn(
-                      "grid gap-2 rounded-xl border bg-background/80 p-3 md:grid-cols-[minmax(0,1fr)_auto_auto] md:items-center",
-                      termFeedback.status === "correct" && "border-emerald-200 bg-emerald-50/70",
-                      termFeedback.status === "incorrect" &&
-                        "border-destructive/20 bg-destructive/10",
-                      termFeedback.status === "partial" && "border-amber-200 bg-amber-50/80",
-                    )}
-                  >
-                    <div>
-                      <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                        Student
+                  const submittedValue = currentValues[termId] ?? String(term.value ?? "");
+                  return (
+                    <div
+                      key={termId}
+                      className={cn(
+                        "grid gap-2 rounded-xl border bg-background/80 p-3 md:grid-cols-[minmax(0,1fr)_auto_auto] md:items-center",
+                        termFeedback.status === "correct" && "border-emerald-200 bg-emerald-50/70",
+                        termFeedback.status === "incorrect" &&
+                          "border-destructive/20 bg-destructive/10",
+                        termFeedback.status === "partial" && "border-amber-200 bg-amber-50/80",
+                      )}
+                    >
+                      <div>
+                        <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                          Student
+                        </div>
+                        <div className="tabular-nums">{formatAccountingAmount(submittedValue)}</div>
                       </div>
-                      <div className="tabular-nums">{formatAccountingAmount(submittedValue)}</div>
+                      <div>
+                        <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                          Expected
+                        </div>
+                        <div className="tabular-nums">
+                          {formatAccountingAmount(term.value ?? "")}
+                        </div>
+                      </div>
+                      <div>
+                        <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                          Tag
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          {termFeedback.misconceptionTags?.length ? (
+                            termFeedback.misconceptionTags.map((tag) => (
+                              <Badge key={tag} variant="secondary">
+                                {tag}
+                              </Badge>
+                            ))
+                          ) : (
+                            <span className="text-sm text-muted-foreground">—</span>
+                          )}
+                        </div>
+                      </div>
                     </div>
-                    <div>
-                      <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                        Expected
-                      </div>
-                      <div className="tabular-nums">{formatAccountingAmount(term.value ?? "")}</div>
-                    </div>
-                    <div>
-                      <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                        Tag
-                      </div>
-                      <div className="flex flex-wrap gap-2">
-                        {termFeedback.misconceptionTags?.length ? (
-                          termFeedback.misconceptionTags.map((tag) => (
-                            <Badge key={tag} variant="secondary">
-                              {tag}
-                            </Badge>
-                          ))
-                        ) : (
-                          <span className="text-sm text-muted-foreground">—</span>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
 
         <p className="sr-only" aria-live="polite">
           {announcement}

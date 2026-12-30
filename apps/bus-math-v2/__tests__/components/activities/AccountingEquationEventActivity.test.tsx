@@ -84,7 +84,10 @@ describe("AccountingEquationEventActivity", () => {
     const assets = screen.getAllByLabelText("Ending Assets amount");
     const liabilities = screen.getAllByLabelText("Ending Liabilities amount");
     const equity = screen.getAllByLabelText("Ending Equity amount");
+    expect(screen.queryByText("Equation check")).toBeNull();
+    expect(assets[0]).not.toHaveAttribute("placeholder");
     fireEvent.change(assets[0]!, { target: { value: "7000" } });
+    expect(screen.getByText("Ending Assets amount updated to 7000")).toHaveClass("sr-only");
     fireEvent.change(liabilities[0]!, { target: { value: "2,000" } });
     fireEvent.change(equity[0]!, { target: { value: "5000" } });
     fireEvent.change(cash.getByLabelText(/^Equation difference/), {
