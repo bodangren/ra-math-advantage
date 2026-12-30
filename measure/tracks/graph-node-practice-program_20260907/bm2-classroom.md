@@ -1332,3 +1332,36 @@ The focused checks passed 799 tests in 63 files. Line coverage for `convex/teach
 Commit `45b5b3206` covers BMP-1. The student classified three accounts and entered five linked formulas. Leaving B21 blank kept Phase 4 locked. The app identified B21. After the student explained the effect of collecting cash, the app confirmed the formulas and saved Phase 3. The student opened Phase 4 and found **Submit for review**. The teacher discusses the explanation. A guided check cannot establish independent mastery.
 
 Chrome passed the three tests for Lessons 1.2, 1.7 and 1.8 on the same synthetic account. The temporary test file failed the first format check. After its removal, formatting, lint, type checks, builds and Measure Doctor passed in the isolated checkout. Keep live grading, teacher approval, school tests and release open.
+
+### Package 1 review on 30 December 2026
+
+Local work used synthetic people. No school data or paid model was used. The test used the installed dependencies and the cached local Convex backend. The local Worker served the built app. Chrome loaded the matching static files from the build folder. The test database contained the earlier phase completions for the selected lessons.
+
+#### Accounts
+
+The first teacher was created on 12 consecutive empty databases in two diagnostic runs. Each run verified the credential at 120,000 iterations. The two failed runs on 28 December left no teacher record. Only the general server error was captured. The cause remains unknown. If it recurs, keep the request ID, deployment name, time and function name. Check the private Convex function logs for the failure category. Do not copy secrets, arguments or student records. Inspect the three setup tables before any retry.
+
+The local Worker admitted 25 students from one address. Ten failed or unfinished checks on one username use its limit for the rest of the 15-minute window. A successful check releases its own place. Another student can still sign in. A person who knows a username can deliberately block that account again. The student can wait for the window to expire. The assigned teacher can also reset the password after confirming the student's identity. This clears the limit for that student. The teacher gives the student the new password privately.
+
+Chrome returned to sign-in after deactivation. A different student signed in on that browser. A reset and a password change both ended earlier sessions. A password change issued a replacement cookie. Earlier cookies have only a whole-second issue time. An earlier cookie issued in the same second as a reset can survive the comparison. New cookies include the credential update time in milliseconds.
+
+#### Live Worker check for B2-auth-01
+
+Leave the Worker offline until the release owner authorizes the check. Use the approved isolated school test environment on Cloudflare. Do not use a local URL or a real student. Keep demo seeding off.
+
+1. Record the approved build commit, Worker version, HTTPS host and paired Convex deployment. Check the deployment names against the release record. Confirm the matching private password actions are present. Keep the normal password settings.
+2. Use an existing synthetic teacher with a normal credential. Confirm the iteration count is 120,000 in the private account record. Do not copy the credential or session cookie.
+3. In a fresh browser, open `/auth/login`. Check that the page contains no demo buttons. Enter one wrong password. Check that `POST /api/auth/login` returns 401. Sign in correctly. Expect 200 and the teacher dashboard. Confirm the private verification action ran.
+4. Create one synthetic student in the roster. Open a separate private browser. Sign in as that student. Open a lesson. Keep the first student session open. Sign in again in another browser profile. Change the student password there. Reload the first profile. Expect sign-in. Confirm the second profile still opens a lesson.
+5. Reset the student password as the assigned teacher. Confirm the second student session ends. Check that the previous password fails and the replacement works. Confirm that both private password actions completed without a Worker iteration error.
+6. Record only the time, status codes, versions, elapsed times and pass or fail result. If any step fails, stop release and follow the release rollback procedure. Sign out of each profile. Remove access for the synthetic student using the test roster.
+
+#### Content and recovery
+
+The numerical checks covered all 155 published number questions and all nine typed numeric workbook keys. The signed-in checks covered incomplete workbook confirmation, feedback, saved answers, retries and keyboard focus. The journal and critique ask before discarding edits. The warning does not recover unsaved text after a forced exit. Browser history actions that stay in the same document can bypass the warning.
+
+For B3-04, the source database used the earlier Unit 1 paragraphs from `1a1a9c6e4`. A local operator created a school, teacher and student. The fixture added a completed phase, two graded submissions, two teacher-scored workbook attempts and an old address limit. Convex exported a private snapshot with file storage. A second empty local deployment imported it with `--replace-all`. This option replaces the target data. Use it only on a verified, disposable target.
+
+The comparison matched every field in 13 rows. These included one organization, two profiles, two credentials, one class, one enrollment, two submissions, one progress record, two workbook grades and one login limit. After the corrected curriculum was published locally, the same comparison passed again. Tests separately checked both corrected paragraphs and all activity records. Publication rejects other changes to existing lesson text. The public repair mutation was removed.
+
+Before school publication, obtain approval for a protected school backup. Repeat the restore in an isolated deployment. Compare all school records, attempts and files. Keep the release blocked until the restore and live sign-in checks pass.

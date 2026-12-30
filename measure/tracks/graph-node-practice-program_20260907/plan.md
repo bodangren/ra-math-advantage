@@ -1748,19 +1748,25 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
 - [x] Task BM-E. Commit `b621e49d8`. Connect confirmed evidence to skill history, remediation, review and student and teacher reports.
 ### New Year release checks for Business Math
 
+On 30 December, Claude Code took responsibility for review of package 1. Check the pending changes and the earlier four commits. Run one heavy check at a time. Use synthetic accounts for the local recovery and sign-in checks. Do not publish or deploy. Submit the results in this thread before package 2.
+
 Use the [28 December review](../../reports/complete-review-bus-math-2026-12-28.md) and each independent check. Keep the 61 source identifiers. Fix duplicate findings together. Limit changes to Business Math. Use synthetic accounts. Keep the existing release and curriculum approval requirements.
 
 The report contains one critical, nine high, 32 medium and 19 low findings. The local Worker accepts the existing iteration count. Only a deployed Worker can confirm the production result. Keep Convex Auth v2 on its existing track.
 
-- [~] B2-auth-01. Move the existing password operations to private Convex Node actions. Keep current accounts and the iteration count. Test sign-in, changes, resets and batches of 100. Verify a normal account on a deployed Worker before release.
-- [~] B2-auth-02, C3-19, B2-auth-03. Remove public demo credentials. Restrict demo seeds before enabling first teacher setup. Test a clean database, publication and student creation.
-- [~] B2-auth-04, B2-auth-05, B2-auth-10, B2-auth-11 and the login part of B3-13. Isolate sign-in limits by account. Clear failures on teacher reset. Retire old sessions and handle inactive accounts and service errors separately.
-- [~] B5-02, C2-06. Identify numeric and percent questions without sending answers. Preserve prior scores and attempt limits.
-- [~] C2-01 with B5-01 and C2-02 with B5-04. Check writing, formatted amounts, dependent formulas and saved evidence. Keep formula controls.
-- [~] C2-03, B4-07, C2-16. Protect unsaved work during phase and page changes. Recover only the current student's answers. Do not consume attempts for drafts.
-- [~] C2-04, C2-05, C2-12, B4-08 with C2-07, B4-16, C2-08 to C2-11 and C2-13. Check phones, keyboard access, feedback and retry behavior. Keep the grading rules.
-- [ ] B3-04 and B3-11. Prevent changes to published keys in place. Before any production update, verify a backup on an isolated deployment. Compare accounts, enrollments, submissions, progress and grades. B3-05 stays with the deployment owner.
-- [~] B5-03 and B5-05. Correct the Unit 1 balance sheet example and the exit ticket directions. Verify the published text.
+See the [local tests and live Worker procedure](./bm2-classroom.md#package-1-review-on-30-december-2026). Claude Code must review this package before work starts on package 2.
+
+- [~] B2-auth-01. `bb12658` and `49c2b0b` moved password work off the Worker. Local sign-in, reset, change and a batch of 100 passed. The deployed Worker test remains open.
+- [x] B2-auth-02 and C3-19. `145c185` and `49c2b0b` removed login shortcuts, restricted demo seeds and refused demo sessions on production builds. Check hosted accounts before release.
+- [~] B2-auth-03. `145c185` created the first teacher without a demo account. Twelve consecutive checks passed. The earlier server error did not recur. Its cause remains open.
+- [x] B2-auth-04, B2-auth-05, B2-auth-10, B2-auth-11 and login cleanup in B3-13. `49c2b0b`, `a8cccfc` and `c008af5` cover account isolation, teacher reset, credential changes, inactive sessions and scheduled cleanup.
+- [x] B5-02 and C2-06. `f033915` and `e30d4ee` verified numeric entries and percentages against the published keys.
+- [x] C2-01 with B5-01 and C2-02 with B5-04. `a8de366`, `e30d4ee` and `12abe0b` preserve writing and check amounts, units and formulas.
+- [x] C2-03, B4-07 and C2-16. `c612e30` and `49c2b0b` protect edits and restore saved answers. Forced exits and same-document history remain limits.
+- [x] C2-04, C2-05, C2-12, B4-08 with C2-07, B4-16, C2-08 to C2-11 and C2-13. `12abe0b`, `883e333` and `c612e30` cover workbook navigation, keyboard focus, field names, incomplete attempts, feedback and retries.
+- [x] B3-04. Local backup and restore matched 13 synthetic rows before and after the update in `4246b9a`. School backup and recovery remain release requirements.
+- [x] B3-11, B5-03 and B5-05. `4246b9a` removed the public repair mutation and corrected two Unit 1 paragraphs. Earlier attempts and phase IDs stay unchanged.
+- [x] `8eec253` verified a single inequality in all three preview modes after the shared component change.
 - [ ] Complete remaining Business Math items by report section. Check B2-auth-12, B3-08 and the remaining B3-13 work. Check B4-05, B4-09 with C3-04, B4-15, B4-17, B4-18, B4-21 and B4-22 with C2-15. Check C2-14 and C2-17 to C2-22. Check C3-05, C3-09, C3-10, C3-12, C3-15, C3-16, C3-21, C3-23 and C3-25. Record shared items for the other owner.
 
 - [~] Task BM-F. Commit `c3c45ee79` records the defense. Commit `6115e245a` corrects the time estimates. Verify the timetable, accessibility, review workload and shared-network sign-in.
