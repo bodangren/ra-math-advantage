@@ -83,11 +83,23 @@ function StudentLesson(props: LessonRendererProps & { studentId: string }) {
   const signIn = () =>
     document.cookie.split("; ").find((cookie) => cookie.startsWith("bm-signin="));
   const verified = useRef<string | undefined>(undefined);
+  const resume = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    if (access === "ready" && resume.current) {
+      resume.current.focus({ preventScroll: true });
+      resume.current = null;
+    }
+  }, [access]);
   const checkStudent = useCallback(async () => {
     request.current?.abort();
     if (document.hidden) return;
     const current = signIn();
-    if (!current || current !== verified.current) setAccess("checking");
+    function pauseLesson(reason: "checking" | "retry") {
+      if (document.activeElement instanceof HTMLElement && document.activeElement !== document.body)
+        resume.current ??= document.activeElement;
+      setAccess(reason);
+    }
+    if (!current || current !== verified.current) pauseLesson("checking");
     const controller = new AbortController();
     request.current = controller;
     for (let attempt = 0; attempt < 2; attempt++) {
@@ -109,15 +121,22 @@ function StudentLesson(props: LessonRendererProps & { studentId: string }) {
         if (controller.signal.aborted) return;
       }
     }
-    setAccess("retry");
+    pauseLesson("retry");
   }, [studentId]);
   const changed = access === "changed";
   useEffect(() => {
     if (changed) return;
     verified.current = signIn();
+    const checkWindow = () => {
+      if (verified.current !== signIn()) void checkStudent();
+    };
+    window.addEventListener("focus", checkWindow);
+    window.cookieStore?.addEventListener("change", checkWindow);
     document.addEventListener("visibilitychange", checkStudent);
     return () => {
       request.current?.abort();
+      window.removeEventListener("focus", checkWindow);
+      window.cookieStore?.removeEventListener("change", checkWindow);
       document.removeEventListener("visibilitychange", checkStudent);
     };
   }, [checkStudent, changed]);
@@ -132,7 +151,7 @@ function StudentLesson(props: LessonRendererProps & { studentId: string }) {
         </div>
       )}
       <div
-        inert={access === "retry"}
+        inert={access !== "ready"}
         style={access === "ready" ? undefined : { opacity: 0, pointerEvents: "none" }}
       >
         <LessonContent {...props} />

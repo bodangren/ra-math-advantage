@@ -308,10 +308,27 @@ describe("Unsaved lesson work", () => {
       expect(field.selectionStart).toBe(3);
       expect(field.selectionEnd).toBe(8);
       expect(field).toHaveValue("Private response");
+      vi.stubGlobal(
+        "fetch",
+        vi
+          .fn()
+          .mockResolvedValueOnce(new Response(null, { status: 503 }))
+          .mockResolvedValueOnce(new Response(null, { status: 503 }))
+          .mockResolvedValueOnce(Response.json({ authenticated: true, user: { id: "student" } })),
+      );
+      fireEvent(document, new Event("visibilitychange"));
+      const retry = await screen.findByRole("button", { name: "Check sign-in again" });
+      retry.focus();
+      fireEvent.click(retry);
+      await waitFor(() => expect(field).toBeVisible());
+      expect(field).toHaveFocus();
+      expect(field.selectionStart).toBe(3);
+      expect(field.selectionEnd).toBe(8);
       document.cookie = "bm-signin=second; path=/";
       fireEvent(document, new Event("visibilitychange"));
       expect(field).not.toBeVisible();
       expect(field.closest("[hidden]")).toBeNull();
+      expect(field.closest("[inert]")).not.toBeNull();
     } finally {
       document.cookie = "bm-signin=; max-age=0; path=/";
     }
