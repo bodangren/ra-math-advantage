@@ -46,6 +46,9 @@ it("checks the same attempt without a paid request and keeps manual edits across
   history.replaceState(null, "", "/teacher/workbooks?after=prev#review");
   query.mockResolvedValue({ items: [item], selected });
   const { rerender } = render(await Page({ searchParams: Promise.resolve({ after: "prev" }) }));
+  expect(screen.getByRole("navigation", { name: "Pending attempts" }).parentElement).toHaveClass(
+    "[overflow-wrap:anywhere]",
+  );
   expect(screen.getByText("Assignment instructions")).toBeVisible();
   expect(screen.getByText("Calculate the cost of the order.")).toBeVisible();
   const points = screen.getByRole("spinbutton", { name: /Points for Compute cost/ });

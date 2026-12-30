@@ -33,7 +33,7 @@ export default async function PendingWorkbooksPage({
       </Link>
       <h1 className="text-2xl font-semibold tracking-tight">Pending workbooks</h1>
       {selected ? (
-        <div className="grid gap-6 lg:grid-cols-[18rem_minmax(0,1fr)]">
+        <div className="grid gap-6 [overflow-wrap:anywhere] lg:grid-cols-[18rem_minmax(0,1fr)]">
           <nav className="space-y-2" aria-label="Pending attempts">
             <div className="flex flex-wrap justify-between gap-2 text-sm">
               {hasPrevious && items.length > 0 && (
