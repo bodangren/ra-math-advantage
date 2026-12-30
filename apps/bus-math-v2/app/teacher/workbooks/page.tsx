@@ -27,11 +27,11 @@ export default async function PendingWorkbooksPage({
   if (!selected && (attempt || page.size))
     redirect(items.length && page.size ? base + "?" + page : base);
   return (
-    <main className="container mx-auto space-y-6 px-4 py-10">
+    <div className="container mx-auto space-y-6 px-4 py-10">
       <Link className="text-sm underline" href="/teacher">
         Teacher dashboard
       </Link>
-      <h1 className="text-2xl font-semibold">Pending workbooks</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">Pending workbooks</h1>
       {selected ? (
         <div className="grid gap-6 lg:grid-cols-[18rem_minmax(0,1fr)]">
           <nav className="space-y-2" aria-label="Pending attempts">
@@ -68,8 +68,12 @@ export default async function PendingWorkbooksPage({
               </Link>
             ))}
           </nav>
-          <div className="min-w-0 space-y-4" id="review" tabIndex={-1}>
-            <h2 className="text-lg font-semibold">
+          <div className="min-w-0 space-y-4">
+            <h2
+              id="review"
+              tabIndex={-1}
+              className="rounded-md text-lg font-semibold focus-visible:outline-offset-4"
+            >
               {selected.studentName} · {selected.activityTitle} · Attempt {selected.attemptNumber}
             </h2>
             <PendingWorkbookReview key={selected.attemptId} evidence={selected} />
@@ -86,6 +90,6 @@ export default async function PendingWorkbooksPage({
           </p>
         </div>
       )}
-    </main>
+    </div>
   );
 }

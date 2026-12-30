@@ -57,7 +57,7 @@ describe("TeacherLessonPlanPageContent", () => {
     expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toBeInTheDocument();
     expect(screen.getByRole("navigation").closest("header")).toHaveClass("print:hidden");
     expect(screen.getByRole("heading", { level: 1 }).closest(".teacher-lesson-plan")).toBeTruthy();
-    expect(screen.getByText("Teacher Dashboard")).toBeInTheDocument();
+    expect(screen.getByText("Teacher dashboard")).toBeInTheDocument();
     expect(screen.getByText("Course Gradebook")).toBeInTheDocument();
     expect(screen.getByText("Unit 1 Gradebook")).toBeInTheDocument();
     expect(screen.getByText("Lesson 1")).toBeInTheDocument();

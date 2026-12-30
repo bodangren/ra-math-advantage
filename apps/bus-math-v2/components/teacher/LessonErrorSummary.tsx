@@ -58,18 +58,6 @@ function formatAccuracy(rate: number): string {
 }
 
 /**
- * Returns a Tailwind text color class based on an accuracy rate threshold.
- *
- * @param rate - Accuracy rate as a decimal (0 to 1).
- * @returns A Tailwind text color class string.
- */
-function accuracyColor(rate: number): string {
-  if (rate >= 0.8) return "text-green-700";
-  if (rate >= 0.6) return "text-amber-600";
-  return "text-red-600";
-}
-
-/**
  * Returns a Tailwind progress bar color class based on an accuracy rate threshold.
  *
  * @param rate - Accuracy rate as a decimal (0 to 1).
@@ -147,7 +135,7 @@ function PartAccuracyRow({ part }: { part: PartOutcomeSummary }) {
         <span className="min-w-0 text-sm text-foreground [overflow-wrap:anywhere]">
           {part.activityTitle} · Question {part.questionNumber}
         </span>
-        <span className={`text-sm font-medium tabular-nums ${accuracyColor(part.accuracyRate)}`}>
+        <span className="text-sm font-medium tabular-nums text-foreground">
           {formatAccuracy(part.accuracyRate)}
         </span>
       </div>
@@ -296,9 +284,7 @@ export function LessonErrorSummary({ lessonId }: LessonErrorSummaryProps) {
             {summary.averageAccuracy === null ? (
               <p className="mt-1 text-sm">No marked questions</p>
             ) : (
-              <div
-                className={`mt-1 text-lg font-semibold ${accuracyColor(summary.averageAccuracy)}`}
-              >
+              <div className="mt-1 text-lg font-semibold text-foreground">
                 {formatAccuracy(summary.averageAccuracy)}
               </div>
             )}

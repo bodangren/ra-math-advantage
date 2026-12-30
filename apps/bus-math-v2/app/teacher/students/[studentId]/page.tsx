@@ -68,19 +68,17 @@ export default async function TeacherStudentDetailPage({ params }: TeacherStuden
     skills.set("unit", String(nextLesson.unitNumber));
   }
   return (
-    <main className="min-h-screen bg-muted/10 py-10">
+    <div className="min-h-screen bg-muted/10 py-10">
       <div className="container mx-auto max-w-5xl px-4 space-y-6 [overflow-wrap:anywhere]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-sm uppercase tracking-wide text-muted-foreground">
               {organizationName}
             </p>
-            <h1 className="text-3xl font-semibold tracking-tight text-foreground">
-              Student details
-            </h1>
+            <h1 className="text-2xl font-semibold tracking-tight">Student details</h1>
           </div>
           <Button asChild variant="outline">
-            <Link href={teacherDashboardPath()}>Back to dashboard</Link>
+            <Link href={teacherDashboardPath()}>Teacher dashboard</Link>
           </Button>
         </div>
 
@@ -226,6 +224,6 @@ export default async function TeacherStudentDetailPage({ params }: TeacherStuden
           </CardContent>
         </Card>
       </div>
-    </main>
+    </div>
   );
 }

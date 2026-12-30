@@ -115,6 +115,7 @@ describe("Business Math skill progress", () => {
     window.history.replaceState(null, "", "/teacher/skills?unit=1#" + linked.nodeId);
     try {
       render(await TeacherSkills({ searchParams: Promise.resolve({ unit: "1" }) }));
+      expect(screen.queryByRole("main")).toBeNull();
       const row = (await screen.findByText(skill.title)).closest("li")!;
       await waitFor(() => expect(row).toHaveFocus());
       expect(mocks.fetch).toHaveBeenCalledWith("/api/teacher/skills?unit=1", { cache: "no-store" });

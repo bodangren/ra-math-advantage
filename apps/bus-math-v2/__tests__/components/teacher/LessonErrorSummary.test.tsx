@@ -156,8 +156,8 @@ describe("LessonErrorSummary", () => {
       expect(screen.getByText("Per-Part Accuracy")).toBeInTheDocument();
     });
 
-    expect(screen.getByText("70%")).toBeInTheDocument();
-    expect(screen.getByText("90%")).toBeInTheDocument();
+    expect(screen.getByText("70%")).toHaveClass("text-foreground");
+    expect(screen.getByText("90%")).toHaveClass("text-foreground");
     expect(screen.getByText("7/10 correct")).toBeInTheDocument();
     expect(screen.getByText("9/10 correct")).toBeInTheDocument();
   });

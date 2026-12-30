@@ -72,7 +72,7 @@ export function TeacherLessonPlanPageContent({
             aria-label="Breadcrumb"
           >
             <Link href="/teacher" className="hover:text-foreground">
-              Teacher Dashboard
+              Teacher dashboard
             </Link>
             <ChevronLeft className="size-3 rotate-180" aria-hidden="true" />
             <Link href="/teacher/gradebook" className="hover:text-foreground">

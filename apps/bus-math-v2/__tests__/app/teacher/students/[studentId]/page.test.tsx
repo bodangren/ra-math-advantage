@@ -128,7 +128,8 @@ describe("Teacher student detail page", () => {
       "href",
       "/teacher/units/1/lessons/lesson-2",
     );
-    expect(screen.getByRole("link", { name: /back to dashboard/i })).toHaveAttribute(
+    expect(screen.queryByRole("main")).toBeNull();
+    expect(screen.getByRole("link", { name: "Teacher dashboard" })).toHaveAttribute(
       "href",
       "/teacher/dashboard",
     );

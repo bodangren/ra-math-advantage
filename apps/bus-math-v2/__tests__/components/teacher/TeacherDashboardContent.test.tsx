@@ -56,6 +56,7 @@ describe("TeacherDashboardContent", () => {
 
   it("links to the full queue first and keeps reports and account actions grouped", () => {
     dashboard();
+    expect(screen.queryByRole("main")).toBeNull();
     expect(screen.getByRole("heading", { level: 1, name: "Teacher dashboard" })).toBeVisible();
     expect(screen.getByRole("link", { name: "3 workbooks to review" })).toHaveAttribute(
       "href",

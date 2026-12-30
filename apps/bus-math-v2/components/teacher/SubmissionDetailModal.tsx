@@ -478,12 +478,12 @@ function PracticeEvidenceCard({
 
             {/* AI Feedback section */}
             {evidence.aiFeedback ? (
-              <Card className="border-amber-200 bg-amber-50">
+              <Card>
                 <CardHeader className="px-4 py-3">
-                  <CardTitle className="text-sm font-semibold text-amber-900">
+                  <CardTitle className="text-sm font-semibold">
                     AI Preliminary Feedback
                     {evidence.aiFeedback.preliminaryScore !== undefined ? (
-                      <Badge variant="secondary" className="ml-2 bg-amber-200 text-amber-900">
+                      <Badge variant="secondary" className="ml-2">
                         {evidence.aiFeedback.preliminaryScore} / 40 (AI Preliminary)
                       </Badge>
                     ) : null}
@@ -492,8 +492,8 @@ function PracticeEvidenceCard({
                 <CardContent className="px-4 py-3 space-y-3">
                   {evidence.aiFeedback.strengths && evidence.aiFeedback.strengths.length > 0 ? (
                     <div>
-                      <h4 className="text-xs font-semibold text-amber-800 mb-1">Strengths</h4>
-                      <ul className="list-disc list-inside text-xs text-amber-900">
+                      <h4 className="text-xs font-semibold mb-1">Strengths</h4>
+                      <ul className="list-disc list-inside text-xs">
                         {evidence.aiFeedback.strengths.map((strength, i) => (
                           <li key={i}>{strength}</li>
                         ))}
@@ -503,8 +503,8 @@ function PracticeEvidenceCard({
                   {evidence.aiFeedback.improvements &&
                   evidence.aiFeedback.improvements.length > 0 ? (
                     <div>
-                      <h4 className="text-xs font-semibold text-amber-800 mb-1">Improvements</h4>
-                      <ul className="list-disc list-inside text-xs text-amber-900">
+                      <h4 className="text-xs font-semibold mb-1">Improvements</h4>
+                      <ul className="list-disc list-inside text-xs">
                         {evidence.aiFeedback.improvements.map((improvement, i) => (
                           <li key={i}>{improvement}</li>
                         ))}
@@ -513,8 +513,8 @@ function PracticeEvidenceCard({
                   ) : null}
                   {evidence.aiFeedback.nextSteps && evidence.aiFeedback.nextSteps.length > 0 ? (
                     <div>
-                      <h4 className="text-xs font-semibold text-amber-800 mb-1">Next Steps</h4>
-                      <ul className="list-disc list-inside text-xs text-amber-900">
+                      <h4 className="text-xs font-semibold mb-1">Next Steps</h4>
+                      <ul className="list-disc list-inside text-xs">
                         {evidence.aiFeedback.nextSteps.map((nextStep, i) => (
                           <li key={i}>{nextStep}</li>
                         ))}
@@ -526,26 +526,24 @@ function PracticeEvidenceCard({
             ) : null}
 
             {/* Teacher Override section */}
-            {evidence.teacherScoreOverride !== undefined || evidence.teacherFeedbackOverride ? (
-              <Card className="border-green-200 bg-green-50">
+            {evidence.teacherScoreOverride != null || evidence.teacherFeedbackOverride ? (
+              <Card>
                 <CardHeader className="px-4 py-3">
-                  <CardTitle className="text-sm font-semibold text-green-900">
-                    Teacher Review
-                  </CardTitle>
+                  <CardTitle className="text-sm font-semibold">Teacher Review</CardTitle>
                 </CardHeader>
                 <CardContent className="px-4 py-3 space-y-3">
-                  {evidence.teacherScoreOverride !== undefined ? (
+                  {evidence.teacherScoreOverride != null ? (
                     <div>
-                      <h4 className="text-xs font-semibold text-green-800 mb-1">Score</h4>
-                      <Badge variant="secondary" className="bg-green-200 text-green-900">
+                      <h4 className="text-xs font-semibold mb-1">Score</h4>
+                      <Badge variant="secondary">
                         {evidence.teacherScoreOverride} / 40 (Teacher Reviewed)
                       </Badge>
                     </div>
                   ) : null}
                   {evidence.teacherFeedbackOverride ? (
                     <div>
-                      <h4 className="text-xs font-semibold text-green-800 mb-1">Feedback</h4>
-                      <p className="text-xs text-green-900">{evidence.teacherFeedbackOverride}</p>
+                      <h4 className="text-xs font-semibold mb-1">Feedback</h4>
+                      <p className="text-xs">{evidence.teacherFeedbackOverride}</p>
                     </div>
                   ) : null}
                 </CardContent>

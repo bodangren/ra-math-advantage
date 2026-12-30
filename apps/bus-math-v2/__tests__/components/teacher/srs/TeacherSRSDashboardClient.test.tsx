@@ -92,6 +92,11 @@ describe("Review practice", () => {
 
   it("links to the dashboard when the teacher has no class", () => {
     render(<TeacherSRSDashboardClient organizationName="Test School" classes={[]} />);
+    expect(screen.queryByRole("main")).toBeNull();
+    expect(screen.getByRole("link", { name: "Teacher dashboard" })).toHaveAttribute(
+      "href",
+      "/teacher",
+    );
     expect(screen.getByRole("heading", { name: "Review practice" })).toBeVisible();
     expect(screen.getByRole("link", { name: /add students on the dashboard/i })).toHaveAttribute(
       "href",

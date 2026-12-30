@@ -28,11 +28,9 @@ export default async function CourseGradebookPage() {
             className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground print:hidden"
           >
             <ChevronLeft className="size-4" aria-hidden="true" />
-            Teacher Dashboard
+            Teacher dashboard
           </Link>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-            Course Gradebook
-          </h1>
+          <h1 className="text-2xl font-semibold tracking-tight">Course Gradebook</h1>
           <p className="text-sm text-muted-foreground">
             {rows.length} student{rows.length !== 1 ? "s" : ""} · {units.length} unit
             {units.length !== 1 ? "s" : ""}

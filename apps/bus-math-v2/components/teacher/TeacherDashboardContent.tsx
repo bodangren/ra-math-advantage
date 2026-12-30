@@ -85,7 +85,7 @@ export function TeacherDashboardContent({
   );
 
   return (
-    <main className="mx-auto max-w-5xl space-y-5 px-4 py-6">
+    <div className="mx-auto max-w-5xl space-y-5 px-4 py-6">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0 [overflow-wrap:anywhere]">
           <p className="text-sm text-muted-foreground">{teacher.organizationName}</p>
@@ -306,6 +306,6 @@ export function TeacherDashboardContent({
           )}
         </>
       )}
-    </main>
+    </div>
   );
 }

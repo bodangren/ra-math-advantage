@@ -37,17 +37,17 @@ export function TeacherSRSDashboardClient({
   const [selected, setSelected] = useState(initialClassId);
   const classId = classes.find((c) => c.id === selected)?.id ?? classes[0]?.id;
   return (
-    <main className="mx-auto max-w-6xl space-y-6 px-4 py-8">
+    <div className="mx-auto max-w-6xl space-y-6 px-4 py-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0 space-y-2 break-words">
           <Link
             href="/teacher"
             className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4"
           >
-            Back to dashboard
+            Teacher dashboard
           </Link>
           <p className="text-sm text-muted-foreground">{organizationName}</p>
-          <h1 className="text-3xl font-semibold tracking-tight">Review practice</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">Review practice</h1>
         </div>
         {classId && (
           <label className="w-full min-w-0 text-sm font-medium sm:w-72">
@@ -77,7 +77,7 @@ export function TeacherSRSDashboardClient({
           to see practice results.
         </p>
       )}
-    </main>
+    </div>
   );
 }
 

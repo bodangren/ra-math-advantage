@@ -56,7 +56,7 @@ export function SkillProgressView({
         (students ? "&studentId=" + encodeURIComponent(studentId) : "");
 
   return (
-    <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 md:px-10">
+    <div className="mx-auto max-w-5xl space-y-6 px-4 py-8 md:px-10">
       <Link
         className="inline-flex items-center gap-2 text-sm underline underline-offset-4"
         href={students ? "/teacher" : studentDashboardPath()}
@@ -67,7 +67,15 @@ export function SkillProgressView({
       <header className="flex flex-wrap items-end justify-between gap-5 border-b-2 border-primary pb-5">
         <div>
           <p className="mb-1 text-sm font-semibold text-primary">Business Math</p>
-          <h1 className="font-serif text-3xl font-bold sm:text-4xl">Skill progress</h1>
+          <h1
+            className={
+              students
+                ? "text-2xl font-semibold tracking-tight"
+                : "font-serif text-3xl font-bold sm:text-4xl"
+            }
+          >
+            Skill progress
+          </h1>
         </div>
         <div className="flex max-w-full flex-wrap gap-3">
           {students && students.length > 0 && (
@@ -126,7 +134,7 @@ export function SkillProgressView({
       ) : (
         <UnitSkills key={url} url={url} unit={unit} students={students} studentId={studentId} />
       )}
-    </main>
+    </div>
   );
 }
 

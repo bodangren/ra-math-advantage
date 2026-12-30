@@ -17,12 +17,12 @@ export default async function TeacherSkills({
   const { studentId, unit } = (await searchParams) ?? {};
   if (studentId !== undefined && !data.students.some((student) => student.id === studentId))
     return (
-      <main className="p-8">
+      <div className="p-8">
         <p>This student is no longer assigned to you.</p>
         <Link className="underline" href="/teacher/gradebook">
           Back to gradebook
         </Link>
-      </main>
+      </div>
     );
   return (
     <SkillProgressView

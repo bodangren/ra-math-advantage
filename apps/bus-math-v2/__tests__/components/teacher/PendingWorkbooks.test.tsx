@@ -316,6 +316,10 @@ it("keeps the page in attempt links and offers both directions without grading",
     },
   });
   render(await Page({ searchParams: Promise.resolve({ after: "a19" }) }));
+  expect(screen.queryByRole("main")).toBeNull();
+  const heading = screen.getByRole("heading", { level: 2, name: /Attempt 1/i });
+  expect(heading).toHaveAttribute("id", "review");
+  expect(heading).toHaveAttribute("tabindex", "-1");
   expect(query).toHaveBeenCalledWith("queue", { teacherId: "teacher", after: "a19" });
   expect(screen.getByRole("link", { name: "Previous attempts" })).toHaveAttribute(
     "href",

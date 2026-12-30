@@ -219,6 +219,33 @@ describe("SubmissionDetailModal", () => {
     opener.remove();
   });
 
+  it.each([null, 0])("keeps legacy feedback readable with a teacher score of %s", async (score) => {
+    mockFetchSuccess({
+      ...MOCK_DETAIL,
+      phases: [
+        {
+          ...MOCK_DETAIL.phases[0],
+          evidence: [
+            {
+              kind: "spreadsheet",
+              activityId: "old",
+              activityTitle: "Earlier workbook",
+              componentKey: "spreadsheet",
+              submittedAt: null,
+              spreadsheetData: [[{ value: 3 }]],
+              teacherScoreOverride: score,
+              teacherFeedbackOverride: "Check the cost.",
+            },
+          ],
+        },
+      ],
+    });
+    render(<SubmissionDetailModal selected={SELECTED} onClose={onClose} />);
+    expect(await screen.findByText("Check the cost.")).toBeVisible();
+    if (score == null) expect(screen.queryByText(/Teacher Reviewed/)).toBeNull();
+    else expect(screen.getByText("0 / 40 (Teacher Reviewed)")).not.toHaveClass("bg-green-200");
+  });
+
   it("shows one summary, numbered answers and no internal fields", async () => {
     mockFetchSuccess(PRACTICE_DETAIL);
     render(<SubmissionDetailModal selected={SELECTED} onClose={onClose} />);

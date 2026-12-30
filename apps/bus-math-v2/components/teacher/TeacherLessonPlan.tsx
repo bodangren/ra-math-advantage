@@ -48,7 +48,7 @@ export function TeacherLessonPlan({
   return (
     <div className="min-w-0 space-y-6 [overflow-wrap:anywhere]">
       <div className="space-y-4">
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+        <h1 className="text-2xl font-semibold tracking-tight">
           {segment}, Lesson {lessonNumber}: {lesson.title}
         </h1>
         <div className="flex flex-col gap-3 md:flex-row md:items-end">
