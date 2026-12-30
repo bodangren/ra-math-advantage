@@ -106,7 +106,7 @@ export function CourseOverviewGrid({ rows, units }: CourseOverviewGridProps) {
       {!displayRows.length ? (
         <p role="status">No work needs review.</p>
       ) : (
-        <div className="overflow-x-auto rounded-md border border-border print:overflow-visible">
+        <div className="relative overflow-x-auto rounded-md border border-border print:overflow-visible">
           <table
             className="min-w-full border-collapse text-sm print:w-full print:table-fixed"
             aria-label="Course overview — student results by unit"

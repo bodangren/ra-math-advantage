@@ -278,7 +278,7 @@ export function GradebookGrid({ rows, lessons, unitNumber }: GradebookGridProps)
       {!displayRows.length ? (
         <p role="status">No work needs review.</p>
       ) : (
-        <div className="overflow-x-auto rounded-md border border-border print:overflow-visible">
+        <div className="relative overflow-x-auto rounded-md border border-border print:overflow-visible">
           <table
             className="min-w-full border-collapse text-sm print:w-full print:table-fixed"
             aria-label="Gradebook — student progress by lesson"

@@ -59,7 +59,7 @@ describe("GradebookGrid rendering", () => {
     render(<GradebookGrid rows={twoStudents} lessons={lessons} unitNumber={1} />);
     const table = screen.getByRole("table");
     expect(table).toHaveClass("print:table-fixed", "print:w-full");
-    expect(table.parentElement).toHaveClass("print:overflow-visible");
+    expect(table.parentElement).toHaveClass("relative", "print:overflow-visible");
     expect(screen.getAllByRole("columnheader")).toHaveLength(12);
     expect(screen.getByText("90%").closest("button")).toHaveClass("print:contents");
     expect(screen.getByRole("checkbox").closest("label")).toHaveClass("print:hidden");

@@ -24,7 +24,7 @@ const HEADERS = [
  * @returns The escaped CSV-safe string.
  */
 function escapeCsvValue(value: string) {
-  if (/[",\n]/.test(value)) {
+  if (/[",\r\n]/.test(value)) {
     return `"${value.replace(/"/g, '""')}"`;
   }
 
@@ -38,13 +38,14 @@ function escapeCsvValue(value: string) {
  * @returns A complete CSV string with header row and data rows.
  */
 export function studentRowsToCsv(students: StudentDashboardRow[]) {
+  const safeName = (value: string) => (/^\s*[=+@-]/.test(value) ? "'" + value : value);
   const rows = [HEADERS.join(",")];
 
   students.forEach((student) => {
     const derived = deriveStudentIntervention(student);
     const values = [
-      student.username,
-      student.displayName ?? "",
+      safeName(student.username),
+      safeName(student.displayName ?? ""),
       derived.status,
       derived.needsAttention ? "Yes" : "No",
       formatTeacherProgressPercentage(student.progressPercentage),

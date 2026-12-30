@@ -44,6 +44,13 @@ describe("studentRowsToCsv", () => {
     expect(lines[2]).toBe("quiet_student,,completed,No,100%,180,180,");
   });
 
+  it.each(["=1+1", " +2", "\t-3", "@cmd"])("keeps %s as roster text", (name) => {
+    const csv = studentRowsToCsv([
+      { ...demoRows[0], displayName: name, username: name, completedPhases: -1 },
+    ]);
+    expect(csv.split("\n")[1]).toBe(`'${name},'${name},recent,No,66.7%,-1,180,2025-11-14`);
+  });
+
   it("escapes commas and quotes in values", () => {
     const trickyRows: StudentDashboardRow[] = [
       {
