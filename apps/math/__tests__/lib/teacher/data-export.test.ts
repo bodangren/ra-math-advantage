@@ -59,7 +59,7 @@ describe("toCsv", () => {
 
 describe("formatStudentExport", () => {
   it("maps student export data to correct CSV columns", () => {
-    const data = {
+    const data: Parameters<typeof formatStudentExport>[0] = {
       studentName: "Alice Johnson",
       rows: [
         {
@@ -68,7 +68,7 @@ describe("formatStudentExport", () => {
           lessonTitle: "Introduction to Accounting",
           phasesCompleted: 3,
           totalPhases: 5,
-          activityScore: 0.85,
+          result: "Partly correct",
           srsCardsNew: 10,
           srsCardsLearning: 5,
           srsCardsReview: 20,
@@ -80,7 +80,7 @@ describe("formatStudentExport", () => {
           lessonTitle: "Debits and Credits",
           phasesCompleted: 5,
           totalPhases: 5,
-          activityScore: null,
+          result: null,
           srsCardsNew: 3,
           srsCardsLearning: 2,
           srsCardsReview: 15,
@@ -99,7 +99,7 @@ describe("formatStudentExport", () => {
       lessonTitle: "Introduction to Accounting",
       phasesCompleted: 3,
       totalPhases: 5,
-      activityScore: 0.85,
+      result: "Partly correct",
       srsCardsNew: 10,
       srsCardsLearning: 5,
       srsCardsReview: 20,
@@ -112,7 +112,7 @@ describe("formatStudentExport", () => {
       lessonTitle: "Debits and Credits",
       phasesCompleted: 5,
       totalPhases: 5,
-      activityScore: "",
+      result: "",
       srsCardsNew: 3,
       srsCardsLearning: 2,
       srsCardsReview: 15,
@@ -133,22 +133,24 @@ describe("formatStudentExport", () => {
 
 describe("formatClassExport", () => {
   it("maps class export data to correct CSV columns", () => {
-    const rows = [
+    const rows: Parameters<typeof formatClassExport>[0] = [
       {
         studentId: "s1",
         studentName: "Alice",
         lessonsCompleted: 8,
         totalLessons: 10,
-        overallProgress: 0.8,
-        averageScore: 0.92,
+        phasesCompleted: 16,
+        totalPhases: 20,
+        result: "Partly correct",
       },
       {
         studentId: "s2",
         studentName: "Bob",
         lessonsCompleted: 5,
         totalLessons: 10,
-        overallProgress: 0.5,
-        averageScore: null,
+        phasesCompleted: 10,
+        totalPhases: 20,
+        result: null,
       },
     ];
 
@@ -160,35 +162,19 @@ describe("formatClassExport", () => {
       studentName: "Alice",
       lessonsCompleted: 8,
       totalLessons: 10,
-      overallProgress: 0.8,
-      averageScore: 0.92,
+      phasesCompleted: 16,
+      totalPhases: 20,
+      result: "Partly correct",
     });
 
     expect(result[1]).toEqual({
       studentName: "Bob",
       lessonsCompleted: 5,
       totalLessons: 10,
-      overallProgress: 0.5,
-      averageScore: "",
+      phasesCompleted: 10,
+      totalPhases: 20,
+      result: "",
     });
-  });
-
-  it("rounds fractional values to 4 decimal places", () => {
-    const rows = [
-      {
-        studentId: "s1",
-        studentName: "Alice",
-        lessonsCompleted: 1,
-        totalLessons: 3,
-        overallProgress: 0.33333333,
-        averageScore: 0.856789,
-      },
-    ];
-
-    const result = formatClassExport(rows);
-
-    expect(result[0].overallProgress).toBe(0.3333);
-    expect(result[0].averageScore).toBe(0.8568);
   });
 
   it("handles empty array", () => {

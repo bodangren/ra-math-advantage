@@ -1,3 +1,5 @@
+import type { ClassExportRow, StudentExportRow } from "../../convex/exports";
+
 /** Escapes a value for safe inclusion in a CSV field, quoting when necessary. */
 function escapeCsvField(value: unknown): string {
   if (value == null) return "";
@@ -22,22 +24,9 @@ export function toCsv(data: Record<string, unknown>[]): string {
   return [headerRow, ...rows].join("\n");
 }
 
-interface StudentExportLessonRow {
-  studentName: string;
-  lessonSlug: string;
-  lessonTitle: string;
-  phasesCompleted: number;
-  totalPhases: number;
-  activityScore: number | null;
-  srsCardsNew: number;
-  srsCardsLearning: number;
-  srsCardsReview: number;
-  lastActive: number | null;
-}
-
 interface StudentExportData {
   studentName: string;
-  rows: StudentExportLessonRow[];
+  rows: Omit<StudentExportRow, "studentId">[];
 }
 
 /** Converts a millisecond timestamp to an ISO string, or empty string if null. */
@@ -54,7 +43,7 @@ export function formatStudentExport(data: StudentExportData): Record<string, unk
     lessonTitle: row.lessonTitle,
     phasesCompleted: row.phasesCompleted,
     totalPhases: row.totalPhases,
-    activityScore: row.activityScore != null ? Math.round(row.activityScore * 10000) / 10000 : "",
+    result: row.result ?? "",
     srsCardsNew: row.srsCardsNew,
     srsCardsLearning: row.srsCardsLearning,
     srsCardsReview: row.srsCardsReview,
@@ -62,24 +51,15 @@ export function formatStudentExport(data: StudentExportData): Record<string, unk
   }));
 }
 
-interface ClassExportStudentRow {
-  studentId: string;
-  studentName: string;
-  lessonsCompleted: number;
-  totalLessons: number;
-  overallProgress: number;
-  averageScore: number | null;
-}
-
 /** Formats class-level student summary rows into a flat record array suitable for CSV export. */
-export function formatClassExport(rows: ClassExportStudentRow[]): Record<string, unknown>[] {
+export function formatClassExport(rows: ClassExportRow[]): Record<string, unknown>[] {
   return rows.map((row) => ({
     studentName: row.studentName,
     lessonsCompleted: row.lessonsCompleted,
     totalLessons: row.totalLessons,
-    overallProgress:
-      row.overallProgress != null ? Math.round(row.overallProgress * 10000) / 10000 : 0,
-    averageScore: row.averageScore != null ? Math.round(row.averageScore * 10000) / 10000 : "",
+    phasesCompleted: row.phasesCompleted,
+    totalPhases: row.totalPhases,
+    result: row.result ?? "",
   }));
 }
 

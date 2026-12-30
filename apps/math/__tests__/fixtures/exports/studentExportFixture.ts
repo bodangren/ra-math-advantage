@@ -1,17 +1,8 @@
+import type { StudentExportRow } from "@/convex/exports";
+
 export interface StudentExportFixtureData {
   studentName: string;
-  rows: Array<{
-    studentName: string;
-    lessonSlug: string;
-    lessonTitle: string;
-    phasesCompleted: number;
-    totalPhases: number;
-    activityScore: number | null;
-    srsCardsNew: number;
-    srsCardsLearning: number;
-    srsCardsReview: number;
-    lastActive: number | null;
-  }>;
+  rows: Array<Omit<StudentExportRow, "studentId">>;
 }
 
 export const studentExportFixture: StudentExportFixtureData = {
@@ -23,7 +14,7 @@ export const studentExportFixture: StudentExportFixtureData = {
       lessonTitle: "Introduction to Accounting",
       phasesCompleted: 3,
       totalPhases: 5,
-      activityScore: 0.85,
+      result: "Partly correct",
       srsCardsNew: 10,
       srsCardsLearning: 5,
       srsCardsReview: 20,
@@ -35,7 +26,7 @@ export const studentExportFixture: StudentExportFixtureData = {
       lessonTitle: "Debits and Credits",
       phasesCompleted: 5,
       totalPhases: 5,
-      activityScore: null,
+      result: null,
       srsCardsNew: 3,
       srsCardsLearning: 2,
       srsCardsReview: 15,
@@ -47,7 +38,7 @@ export const studentExportFixture: StudentExportFixtureData = {
       lessonTitle: "Trial Balance Basics",
       phasesCompleted: 1,
       totalPhases: 4,
-      activityScore: 0.5,
+      result: "Correct",
       srsCardsNew: 7,
       srsCardsLearning: 4,
       srsCardsReview: 9,
