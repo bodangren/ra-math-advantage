@@ -1,9 +1,8 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
-import { SESSION_COOKIE_NAME, getAuthJwtSecret } from "@/lib/auth/constants";
-import { verifyActiveCredential } from "@/lib/auth/server";
-import { verifySessionToken } from "@/lib/auth/session";
+import { SESSION_COOKIE_NAME } from "@/lib/auth/constants";
+import { getServerSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import type { Id } from "@/convex/_generated/dataModel";
 
@@ -22,8 +21,8 @@ export async function GET() {
       return NextResponse.json({ authenticated: false });
     }
 
-    const claims = await verifySessionToken(token, getAuthJwtSecret());
-    if (!claims || !(await verifyActiveCredential(claims))) {
+    const claims = await getServerSessionClaims();
+    if (!claims) {
       cookieStore.set(SESSION_COOKIE_NAME, "", {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",

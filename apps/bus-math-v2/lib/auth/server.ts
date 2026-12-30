@@ -84,7 +84,7 @@ export async function requireStudentSessionClaims(
   redirect(buildLoginRedirect(loginRedirectPath));
 }
 
-export const verifyActiveCredential: ActiveCredentialVerifier = async (
+const verifyActiveCredential: ActiveCredentialVerifier = async (
   claims: SessionClaims & { credentialUpdatedAt?: number },
 ) => {
   if (isBlockedDemoAccount(claims.username)) return false;
