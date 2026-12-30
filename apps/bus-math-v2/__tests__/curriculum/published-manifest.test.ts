@@ -316,7 +316,7 @@ describe('published curriculum manifest', () => {
       const lesson11Markdown = readLessonMarkdown(lesson11).toLowerCase();
 
 
-      expect(lesson8Markdown.toLowerCase()).toContain('same product structure as lesson 7');
+      expect(lesson8Markdown.toLowerCase()).toContain('assigned project workbook');
 
       expect(lesson10Markdown.toLowerCase()).toContain('public presentation');
       expect(lesson11Markdown).toContain('knowledge');
@@ -403,7 +403,17 @@ it("gives the accounting assumptions before the task and names the assigned work
   expect(content(3, 8)).toContain("investing cash");
   expect(content(4, 3)).toContain("Hours beyond 40");
   for (const i of [1, 3, 4, 6]) expect(content(2, i)).not.toContain("Submit your formulas and explanation");
-  for (const u of [2, 3, 4]) {
+  expect(content(5, 2)).toContain("purchase discount");
+  for (const i of [8, 9, 10, 11]) expect(content(6,i)).toContain("Stock!C3");
+  expect(content(7, 2)).toContain("voting rights");
+  expect(content(7, 3)).toContain("Coverage below 1");
+  expect(content(7, 4)).toContain("Over one year");
+  expect(content(8, 3)).toContain("variable costs immediately");
+  expect(content(8, 5)).toContain("income changes cash");
+  expect(content(9, 5)).toContain("equivalent formulas");
+  expect(content(9, 7)).toContain("full precision");
+  expect(content(9, 10)).toContain("includes depreciation");
+  for (const u of [2, 3, 4, 5, 6, 7, 8]) {
     for (const i of [8, 9, 10]) expect(content(u, i)).not.toContain("same product structure");
   }
 });

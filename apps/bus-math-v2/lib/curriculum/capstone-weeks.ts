@@ -170,7 +170,7 @@ Compare offers that provide the same amount of cash. Record the share counts, pr
 A loan opens the month at $2,000. At a 6% annual rate, the monthly rate is 0.5%. Interest is $10. A $180 payment reduces principal by $170. The closing loan balance is $1,830. Only $10 reduces profit. The full $180 reduces cash.
 
 1. Use the monthly rate and number of payments in PMT. Use a consistent sign for outgoing payments.
-2. Build all 12 months of the schedule. Use IPMT and PPMT to separate interest from principal. Carry each closing balance to the next month.
+2. Build all 12 months of the schedule. Use IPMT and PPMT or equivalent formulas to separate interest from principal. Carry each closing balance to the next month.
 3. Compare total principal paid with the original loan. Keep full precision until you display the values.
 4. Link interest expense to the income statement. Link outstanding principal to the balance sheet.
 
@@ -243,7 +243,7 @@ Use the assigned classroom rates. Use fictional worker labels. Keep a separate l
     workshop: `## Reconcile two wage bands
 
 1. Match each role to its band. Use XLOOKUP to retrieve the rate. Give the function the band code, the band column and the rate column in that order. Check that each band has one match.
-2. Calculate gross pay from hours and rate. All assigned hours use the regular rate. Use the assigned deduction table and rounding rule.
+2. Calculate gross pay from hours and rate. All assigned hours use the regular rate. Use the assigned deduction table. Keep full precision in the calculations.
 3. Subtract the deduction from gross pay. Check each row by adding net pay and deductions.
 4. Total weekly amounts by role and across the business. For this forecast, repeat the same week four times. Compare the monthly total with the sum of the four weekly totals.
 
@@ -354,7 +354,7 @@ A shop starts with $2,000 cash. Net income is $400 after $80 depreciation. Custo
 Identify at least three models from Semester 1 that can support your plan. Cite the source unit, formula and revision. Explain how the new assumptions change those earlier results.`,
     workshop: `## Close one month before you extend the model
 
-1. Build the income statement from sales and cost of sales. Subtract operating expenses, depreciation, interest and the assigned tax. Check that each expense enters once.
+1. Build the income statement from sales and cost of sales. Subtract operating expenses, interest and the assigned tax. The operating expense total includes depreciation and cash overhead. Subtract depreciation only once.
 2. Start the cash flow statement with net income. Add back depreciation. Apply the assigned changes in operating balances. Show investment and financing separately.
 3. Link ending cash to the balance sheet. Update equipment, loan principal and equity. Carry closing balances into the next month.
 4. For each of the 12 months, calculate assets less liabilities and equity. Check cash against the cash flow statement. Both differences must be zero.

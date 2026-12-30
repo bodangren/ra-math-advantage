@@ -250,7 +250,7 @@ const financing: WorkbookTask[] = [
     ],
     "Explain why principal repaid does not count as an investor gain. Identify the lender's earnings.",
     "A $2,000 investment rises to $2,060 and pays $40. The $100 gain gives a 5% return. A $250 bank payment with $15 interest repays $235 of principal.",
-    "A $3,200 investment falls to $3,170 and pays a $190 distribution. What is the annual return as a percentage?",
+    "Over one year, a $3,200 investment falls to $3,170 and pays a $190 distribution. What is the annual return as a percentage?",
     5,
   ),
   task(
@@ -565,7 +565,7 @@ const operations: WorkbookTask[] = [
       ["Downside closing equity", "=B6+B8", 5060, { B5: 100 }, 4700],
     ],
     "Why does the change in volume affect cash and equity equally in this case?",
-    "A $9 contribution per unit means that 25 fewer sales reduce profit by $225. If customers pay immediately, cash also falls by $225.",
+    "A $9 contribution per unit means that 25 fewer sales reduce profit by $225. If customers pay immediately and the business pays variable costs immediately, cash also falls by $225.",
     "A product sells for $43 and costs $27 per unit. Sales fall by 35 units. By how many dollars does profit fall?",
     560,
   ),
@@ -607,7 +607,7 @@ const operations: WorkbookTask[] = [
       ["Balance difference", "=B1+CashFlow!B5-CashFlow!B6-B2", 0, { B7: 4210 }, -10],
     ],
     "Report cash for both cases. Explain why the balance difference stays zero when you change the case.",
-    "Opening cash of $840 plus income of $130 gives $970. A $40 loss instead gives $800. Both statements must show the same closing cash.",
+    "Assume income changes cash by the same amount. Opening cash of $840 plus income of $130 gives $970. A $40 loss instead gives $800. Both statements must show the same closing cash.",
     "Opening cash is $1,790. The downside case produces a $240 cash loss. What closing cash in dollars should the balance sheet show?",
     1550,
     [

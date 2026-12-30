@@ -1863,6 +1863,9 @@ function addReviewedInstruction(lesson: PublishedCurriculumLesson): PublishedCur
       phase.estimatedMinutes = minutes[i];
     });
   }
+  const costingNote = unit === 6
+    ? ' Use the latest purchase price in Stock!C3 as the estimated replacement cost. Estimate the unfinished job’s margin and markup from its costs to date. Assume no further costs for this estimate.'
+    : '';
   const isFirst = unit === 1;
   const activities: PublishedActivity[] = isFirst ? [...lesson.activities] : [];
   const write = (key: PublishedPhaseKey, markdown: string) => {
@@ -1981,7 +1984,7 @@ function addReviewedInstruction(lesson: PublishedCurriculumLesson): PublishedCur
       .sections.unshift(calloutSection('Worked Example. ' + task.workedExample, 'example'));
     write(
       'guided_practice',
-      '## Guided practice\n\nIdentify the known values. Select the rule in the example. Calculate your answer and check the units.',
+      '## Guided practice\n\n' + core.objective + '. Check the units.',
     );
     attach('guided_practice', quiz('practice', [core.checks[0]]));
     write(
@@ -1994,12 +1997,12 @@ function addReviewedInstruction(lesson: PublishedCurriculumLesson): PublishedCur
     attach('independent_practice', workbookActivity(slug + '-workbook', lesson.title, task));
     write(
       'assessment',
-      '## Individual check\n\nUse the new figures below. Enter the result as a number. You need at least 80% on the automatic check.',
+      '## Individual check\n\nEnter a number. You need at least 80% to pass.',
     );
     attach('assessment', quiz('check', [task.check]));
     write(
       'reflection',
-      '## Check the decision\n\nChoose one assumption. If it changes, which amount changes first? Explain how you verified the result.',
+      '## Check the decision\n\nDiscuss with a partner. If you change one input in your workbook, which amount changes first? Explain how you checked it.',
     );
   } else if (lessonType === 'summative_mastery') {
     const task = isFirst ? snapshot('assessment') : assignments[unit][8];
@@ -2012,7 +2015,7 @@ function addReviewedInstruction(lesson: PublishedCurriculumLesson): PublishedCur
     );
     write(
       'assessment',
-      '## Apply your knowledge\n\nSubmit the required checks. Complete the separate case in the workbook. Your teacher reviews your formulas and explanations.',
+      '## Apply your knowledge\n\nSubmit the required checks. Complete the separate case in the workbook. Your teacher reviews your formulas and explanations.' + costingNote,
     );
     if (isFirst) {
       for (const activity of activities) {
@@ -2058,7 +2061,7 @@ function addReviewedInstruction(lesson: PublishedCurriculumLesson): PublishedCur
       'brief',
       '## Project brief\n\n' +
         description +
-        (unit >= 2 && unit <= 4
+        (unit >= 2
           ? ' Use the sheets in the assigned project workbook.'
           : ' Keep the same product structure as Lesson 7.') +
         (unit === 3 && index === 8
@@ -2101,12 +2104,12 @@ function addReviewedInstruction(lesson: PublishedCurriculumLesson): PublishedCur
       index === 8 ? 'Open the workbook below.' :
         previous + 'Check the formulas and notes from your last submission. If a draft exists for this stage, it opens first. Complete any missing work.',
       work,
-      evidence + ' Check the assigned data and each formula. Submit your own workbook for teacher review.',
+      evidence + ' Check the assigned data and each formula. Submit your own workbook for teacher review.' + costingNote,
     ].join('\n\n'));
     attach('checkpoint', workbookActivity(slug + '-project-evidence', lesson.title, task));
     write(
       'reflection',
-      '## Review the evidence\n\nWhat did you check yourself? Which result would change your recommendation?',
+      '## Review the evidence\n\nDiscuss with your team. What did you check yourself? Which result would change your recommendation?',
     );
   }
   return {

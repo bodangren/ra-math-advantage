@@ -16209,7 +16209,7 @@
         "questions": [
           {
             "id": "q1",
-            "text": "A $3,200 investment falls to $3,170 and pays a $190 distribution. What is the annual return as a percentage?",
+            "text": "Over one year, a $3,200 investment falls to $3,170 and pays a $190 distribution. What is the annual return as a percentage?",
             "type": "short-answer",
             "correctAnswer": 5
           }

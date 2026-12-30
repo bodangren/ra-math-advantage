@@ -316,7 +316,7 @@
     },
     {
       "objective": "Determine the recorded cost of an acquired asset",
-      "explanation": "Equipment costs 8,000. Delivery costs 300 and installation costs 700 are needed to prepare it for use. Recorded cost is 9,000. A separate annual maintenance service of 400 is not part of this acquisition cost in the example. Keep invoices for each amount.",
+      "explanation": "Equipment costs 8,000. Delivery costs 300 and installation costs 700 are needed to prepare it for use. Recorded cost is 9,000. Subtract any purchase discount from the price before you add delivery and installation. A separate annual maintenance service of 400 is not part of this acquisition cost in the example. Keep invoices for each amount.",
       "checks": [
         {
           "text": "A machine costs 10,000, delivery is 450, and installation is 550. What is recorded cost?",
@@ -516,7 +516,7 @@
     },
     {
       "objective": "Compare debt and equity amounts",
-      "explanation": "A project needs 20,000. The owner contributes 8,000 and borrows 12,000. Debt provides 60% of the funding. Loan principal must be repaid under the agreement. An equity contribution does not create a scheduled loan payment.",
+      "explanation": "A project needs 20,000. The owner contributes 8,000 and borrows 12,000. Debt provides 60% of the funding. Loan principal must be repaid under the agreement. An equity contribution does not create a scheduled loan payment. Check the ownership agreement for voting rights.",
       "checks": [
         {
           "text": "A project needs 30,000 and the owner provides 12,000. What loan amount is required?",
@@ -530,7 +530,7 @@
     },
     {
       "objective": "Build a loan payment schedule",
-      "explanation": "A 1,200 loan has a monthly interest rate of 1% and a first payment of 110. Interest is 1,200 × 1% = 12. Principal repayment is 110 - 12 = 98. Ending principal is 1,102. Use the periodic rate, not the annual rate, in each monthly row.",
+      "explanation": "A 1,200 loan has a monthly interest rate of 1% and a first payment of 110. Interest is 1,200 × 1% = 12. Principal repayment is 110 - 12 = 98. Ending principal is 1,102. Use the periodic rate in each monthly row. Divide cash available for payment by the payment due. Coverage below 1 means there is too little cash to pay the full amount.",
       "checks": [
         {
           "text": "A 2,000 loan has monthly interest of 1% and a payment of 180. What is first-month interest?",
