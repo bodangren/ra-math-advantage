@@ -286,6 +286,40 @@ describe("Unsaved lesson work", () => {
     expect(warned()).toBe(false);
   });
 
+  it("hides a returning tab until the same student is verified and clears work on a switch", async () => {
+    lesson(["reflection-journal"]);
+    const field = await screen.findByLabelText(/most challenging part/i);
+    fireEvent.change(field, { target: { value: "Private response" } });
+    const session = vi
+      .fn()
+      .mockResolvedValueOnce(new Response(null, { status: 503 }))
+      .mockResolvedValueOnce(Response.json({ authenticated: true, user: { id: "student" } }))
+      .mockResolvedValueOnce(Response.json({ authenticated: true, user: { id: "other" } }));
+    vi.stubGlobal("fetch", session);
+    fireEvent(document, new Event("visibilitychange"));
+    expect(field).not.toBeVisible();
+    fireEvent.click(await screen.findByRole("button", { name: "Check sign-in again" }));
+    await waitFor(() => expect(field).toBeVisible());
+    expect(field).toHaveValue("Private response");
+    fireEvent(document, new Event("visibilitychange"));
+    await screen.findByText("Your account changed. Open the lesson again.");
+    expect(field).not.toBeInTheDocument();
+    expect(warned()).toBe(false);
+  });
+
+  it("does not keep a failed session request after a verified sign-in", async () => {
+    const view = lesson(["reflection-journal"]);
+    await screen.findByLabelText(/most challenging part/i);
+    const original = globalThis.fetch;
+    vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
+    fireEvent(document, new Event("visibilitychange"));
+    await screen.findByRole("button", { name: "Check sign-in again" });
+    vi.stubGlobal("fetch", original);
+    student = "second";
+    view.rerender(lessonView(["reflection-journal"]));
+    expect(await screen.findByLabelText(/most challenging part/i)).toBeVisible();
+  });
+
   it("clears unsaved answers and warnings when the signed-in account changes", async () => {
     const ids = ["reflection-journal"];
     const view = lesson(ids);

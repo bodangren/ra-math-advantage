@@ -70,7 +70,55 @@ export function LessonRenderer(props: LessonRendererProps) {
   if (profile && !hadProfile) setHadProfile(true);
   const account = profile?.role === "student" ? (profile.id ?? user?.id) : undefined;
   const studentId = props.preview ? undefined : hadProfile ? account : props.serverStudentId;
-  return <LessonContent key={studentId} {...props} studentId={studentId} />;
+  if (!studentId) return <LessonContent {...props} />;
+  return <StudentLesson key={studentId} {...props} studentId={studentId} />;
+}
+
+function StudentLesson(props: LessonRendererProps & { studentId: string }) {
+  const { studentId } = props;
+  // Another tab can change the session while this lesson is in the background.
+  const [access, setAccess] = useState<"ready" | "checking" | "retry" | "changed">("ready");
+  const request = useRef<AbortController | null>(null);
+  const checkStudent = useCallback(async () => {
+    request.current?.abort();
+    setAccess("checking");
+    if (document.hidden) return;
+    const controller = new AbortController();
+    request.current = controller;
+    try {
+      const result = await fetch("/api/auth/session", {
+        cache: "no-store",
+        signal: controller.signal,
+      });
+      if (!result.ok) throw new Error();
+      const session = await result.json();
+      if (!controller.signal.aborted)
+        setAccess(session.authenticated && session.user?.id === studentId ? "ready" : "changed");
+    } catch {
+      if (!controller.signal.aborted) setAccess("retry");
+    }
+  }, [studentId]);
+  const changed = access === "changed";
+  useEffect(() => {
+    if (changed) return;
+    document.addEventListener("visibilitychange", checkStudent);
+    return () => {
+      request.current?.abort();
+      document.removeEventListener("visibilitychange", checkStudent);
+    };
+  }, [checkStudent, changed]);
+
+  if (changed)
+    return <a href={studentDashboardPath()}>Your account changed. Open the lesson again.</a>;
+  return (
+    <>
+      {access === "checking" && <p role="status">Checking sign-in…</p>}
+      {access === "retry" && <Button onClick={checkStudent}>Check sign-in again</Button>}
+      <div hidden={access !== "ready"}>
+        <LessonContent {...props} />
+      </div>
+    </>
+  );
 }
 
 function LessonContent({
