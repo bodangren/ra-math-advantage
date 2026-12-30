@@ -265,6 +265,37 @@ describe("BM2 published activity stable identity seed migration", () => {
     );
   });
 
+  it("keeps an unmapped version 1 notebook separate from the published pilot", async () => {
+    const seed = await loadSeedHandler();
+    const { ctx, tables } = createHarness();
+    await seed(ctx, {});
+    const old = tables.activities.find((a) => a.stableActivityId === BM2_PILOT_SOURCE_ACTIVITY_ID)!;
+    delete old.stableActivityId;
+    old.props = { legacy: true };
+    const oldCopy = structuredClone(old);
+    const version = tables.lesson_versions[0];
+    version.version = 1;
+    const link = tables.phase_sections.find((s) => s.sectionType === "activity")!;
+    link.content = { activityId: old._id, required: true };
+    await seed(ctx, {});
+    await seed(ctx, {});
+    expect(old).toEqual(oldCopy);
+    expect(
+      tables.activities.filter((a) => a.stableActivityId === BM2_PILOT_SOURCE_ACTIVITY_ID),
+    ).toHaveLength(1);
+    expect(link.content).toMatchObject({ activityId: old._id });
+    const mapped = tables.activities.find(
+      (a) => a.stableActivityId === BM2_PILOT_SOURCE_ACTIVITY_ID,
+    )!;
+    tables.phase_sections.push({
+      ...link,
+      _id: "mapped-link",
+      content: { activityId: mapped._id, required: true },
+    });
+    mapped.props = { changed: true };
+    await expect(seed(ctx, {})).rejects.toThrow(/published pilot/);
+  });
+
   it("migrates a signature-matched legacy source row on reseed without replacing its physical ID", async () => {
     const handler = await loadSeedHandler();
     const source = pilotSourcePlan();

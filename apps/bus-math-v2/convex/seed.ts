@@ -184,7 +184,8 @@ async function ensureActivity(
   const protectedContent =
     existing && (event || isProject || referencedActivityIds.has(existing._id));
   if (changed && protectedContent) {
-    if (isPilot)
+    // The version 1 notebook predates the pilot. Keep it on its old lesson version.
+    if (event || (isPilot && existing?.stableActivityId))
       throw new Error(
         "Changing the published pilot requires a new lesson version and an explicit pilot mapping.",
       );
