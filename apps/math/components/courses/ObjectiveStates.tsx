@@ -8,6 +8,8 @@ export type ObjectiveRow = {
   results: number;
   needed: number;
   otherTypeNeeded?: number;
+  /** Lessons that the class did not start and that teach a required skill. */
+  waitsFor?: string[];
   provisionalLinks?: boolean;
   skills?: {
     title: string;
@@ -43,7 +45,17 @@ export function ObjectiveStates({
     <ul className="divide-y divide-border">
       {rows.map(
         (
-          { name, lessons, state, results, needed, skills, provisionalLinks, otherTypeNeeded },
+          {
+            name,
+            lessons,
+            state,
+            results,
+            needed,
+            skills,
+            provisionalLinks,
+            otherTypeNeeded,
+            waitsFor = [],
+          },
           index,
         ) => (
           <li
@@ -58,6 +70,12 @@ export function ObjectiveStates({
                 {results === 1 ? "answer" : "answers"}
                 {results < needed && ` of at least ${needed}`}
               </p>
+              {waitsFor.length > 0 && (
+                <p>
+                  This objective also needs Lesson {waitsFor.join(", ")}. The class did not start it
+                  yet.
+                </p>
+              )}
               {otherTypeNeeded && (
                 <p>
                   Answer {otherTypeNeeded} more {otherTypeNeeded === 1 ? "question" : "questions"}{" "}

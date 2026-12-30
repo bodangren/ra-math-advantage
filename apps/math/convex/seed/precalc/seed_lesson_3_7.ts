@@ -66,7 +66,7 @@ export const seedLesson3_7 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "Average monthly temperatures in a city are given:\n\n| Month | 1 | 3 | 5 | 7 | 9 | 11 |\n|---|---|---|---|---|---|---|\n| Temp (°F) | 38 | 48 | 65 | 78 | 72 | 52 |\n\nAssume that the temperature pattern repeats every 12 months. Can you fit a sinusoidal function to this data? What would the amplitude, period, and midline tell you about the climate?",
+                "Average monthly temperatures in a city are given:\n\n| Month | 1 | 3 | 5 | 7 | 9 | 11 |\n|---|---|---|---|---|---|---|\n| Temp (°F) | 38 | 48 | 65 | 78 | 72 | 52 |\n\nAssume that the least positive period of the temperature pattern is 12 months. Can you fit a sinusoidal function to this data? What would the amplitude, period, and midline tell you about the climate?",
             },
           },
         ],

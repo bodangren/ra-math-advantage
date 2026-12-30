@@ -38,7 +38,7 @@ import { studentStartUnit } from "./lib/class_start";
 import { activeLessonAssignments } from "./teacher/content_authoring";
 
 /** Increase this number when a change gives a form another question or another key. */
-export const VERSION = 9;
+export const VERSION = 10;
 
 /** Before version 9, a calculator alone could give all answers in some forms of these skills. */
 const METHOD_ADDED = new Set([
@@ -75,9 +75,24 @@ const METHOD_ADDED = new Set([
   "math.us-hs.skill.multiply-square-roots-of-negative-numbers",
 ]);
 
+/** The second copy of a proof has other point names, another layout or another wrong reason. */
+const PROOFS = new Set([
+  "math.us-hs.skill.prove-triangle-congruence-with-the-sas-postulate",
+  "math.us-hs.skill.write-two-column-paragraph-and-flow-proofs-to-prove-triangle",
+  "math.us-hs.skill.use-properties-of-parallel-lines-midpoints-and-angle-bisecto",
+]);
+
 /** Some older forms asked only for the final answer. Keep the attempt, but do not infer the method. */
 function showsRequiredWork(id: string, form: number, parts: number, version: number) {
+  if (PROOFS.has(id) && isInLessons(id, form)) return false;
   if (version < 9 && METHOD_ADDED.has(id)) return false;
+  // The temperature forms did not give the least period, thus a second model was correct.
+  if (
+    version < 10 &&
+    id === "math.us-hs.skill.model-periodic-contexts-with-sinusoidal-functions" &&
+    form % 5 === 3
+  )
+    return false;
   // The second IM3 6.4 variant used to accept two calculator values without a conversion.
   if (
     version < 8 &&
@@ -116,11 +131,6 @@ function showsRequiredWork(id: string, form: number, parts: number, version: num
       return form % 3 === 2; // Only the missing entries required the product row.
     case "math.us-hs.skill.solve-exponential-equations-by-using-common-logarithms":
       return form % 3 !== 1; // The other two variants already required a base 10 logarithm.
-    // The second copy of a proof used different names or a different layout.
-    case "math.us-hs.skill.prove-triangle-congruence-with-the-sas-postulate":
-    case "math.us-hs.skill.write-two-column-paragraph-and-flow-proofs-to-prove-triangle":
-    case "math.us-hs.skill.use-properties-of-parallel-lines-midpoints-and-angle-bisecto":
-      return !isInLessons(id, form);
     // These two generators added a field during version 2.
     case "math.us-hs.skill.classify-polynomials-by-degree-number-of-terms-and-write-in":
       return form % 3 !== 1 || parts === 5;
@@ -494,36 +504,54 @@ function publicReports(
   reports: ReturnType<typeof reportsFor>,
   history: readonly Result[],
   now: number,
+  assigned: readonly string[],
 ) {
+  // Daily Practice cannot ask for a skill before the class starts one of its lessons.
+  const laterLesson = (id: string) =>
+    isTaughtBy(course, assigned, id)
+      ? undefined
+      : getSkill(id)!
+          .lessons.find((place) => place.startsWith(courseNames[course] + " "))
+          ?.split(" ")[1];
   const bySkill = Map.groupBy(freshResults(history), (result) => result.skillId);
   const proven = (id: string) => hasProvenObjective(id, course, reports, history, now);
   return reports.map(
-    ({ name, lessons, state, results, needed, lastAt, skillIds, otherTypeNeeded }) => ({
-      name,
-      lessons,
-      state,
-      results,
-      needed,
-      ...(otherTypeNeeded && { otherTypeNeeded }),
-      provisionalLinks,
-      skills: skillIds.map((id) => {
-        const answers = bySkill.get(id) ?? [];
-        const last = answers.at(-1);
-        const steps = Map.groupBy(prerequisitesOf(id), (item) => item.group ?? item.id);
-        return {
-          title: getSkill(id)!.title,
-          results: answers.length,
-          ...(last && { lastCorrect: last.correct }),
-          prerequisites: [...steps.values()].map((methods) =>
-            methods.map(({ id: source }) => ({
-              title: getSkill(source)!.title,
-              state: skillState(bySkill.get(source) ?? [], proven),
-            })),
-          ),
-        };
-      }),
-      ...(lastAt && { lastAt }),
-    }),
+    ({ name, lessons, state, results, needed, lastAt, skillIds, otherTypeNeeded }) => {
+      const waitsFor = [
+        ...new Set(
+          skillIds
+            .filter((id) => (bySkill.get(id)?.length ?? 0) < RESULTS_FOR_EACH_SKILL)
+            .flatMap((id) => laterLesson(id) ?? []),
+        ),
+      ];
+      return {
+        name,
+        lessons,
+        state,
+        results,
+        needed,
+        ...(otherTypeNeeded && { otherTypeNeeded }),
+        provisionalLinks,
+        ...(waitsFor.length > 0 && { waitsFor }),
+        skills: skillIds.map((id) => {
+          const answers = bySkill.get(id) ?? [];
+          const last = answers.at(-1);
+          const steps = Map.groupBy(prerequisitesOf(id), (item) => item.group ?? item.id);
+          return {
+            title: getSkill(id)!.title,
+            results: answers.length,
+            ...(last && { lastCorrect: last.correct }),
+            prerequisites: [...steps.values()].map((methods) =>
+              methods.map(({ id: source }) => ({
+                title: getSkill(source)!.title,
+                state: skillState(bySkill.get(source) ?? [], proven),
+              })),
+            ),
+          };
+        }),
+        ...(lastAt && { lastAt }),
+      };
+    },
   );
 }
 
@@ -540,7 +568,13 @@ export async function objectiveReports(
     classLessons(ctx, studentId, courseKey, true),
     history ?? studentResults(ctx, studentId),
   ]);
-  return publicReports(courseKey, reportsFor(courseKey, lessons, results, now), results, now);
+  return publicReports(
+    courseKey,
+    reportsFor(courseKey, lessons, results, now),
+    results,
+    now,
+    lessons,
+  );
 }
 
 export const getObjectives = internalQuery({
@@ -624,7 +658,7 @@ export async function masteryReport(
           results,
           needed,
         }))
-      : publicReports(courseKey, reports, results, now);
+      : publicReports(courseKey, reports, results, now, lessons);
   return { lessons, objectives, practice };
 }
 

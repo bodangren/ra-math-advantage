@@ -589,6 +589,21 @@ Status of the earlier limits on 29 December
 - AP 3.11 has reciprocal equations in Independent work and in Daily Practice. IM2 13.5 does not require a separate objective for these equations.
 - Of the 945 fixed IM1 and IM2 lesson questions, 305 give only partial evidence. Daily Practice checks the complete skill. Three pairs of the other 640 questions repeat a task. Each pair supplies only one independent result.
 
+### Codex review 8 of 30 December: IM2 APPROVED
+
+[Review 8](./codex-review-8.md) examined `03e0999cd`. It approved IM2. It did not approve IM1, IM3 and AP Precalculus.
+
+- [x] Skill 909: 12 temperature questions did not give the least period, thus a second model was also correct. They now give the least positive period. The same wording is corrected in six AP repair questions and in AP lesson 3.7.
+- [x] Skill 1047: two proofs returned with other point names. Forms 42 and 46 are skipped. A skipped proof in an existing history gives no evidence.
+- [x] The proof test and the search tool took the word "A" for a point name. Both are corrected. A new search of the complete proof bank found no other repeat.
+- [x] Skill 955: 15 questions used the same two compositions again. They now use another function.
+- [x] Skill 568: the question no longer shows the exact length that it asks for.
+- [x] Skill 431 no longer requires general absolute value equations.
+- [x] Reports name the later lesson that an objective needs.
+- [x] Checks: 23,170 tests ran in three parallel parts. Six tests exceeded the time limit or failed on the busy computer and passed alone. One test found an old copy of a question in the teacher report. The copy is corrected and the test passes. Format, lint, types and the build passed.
+- [ ] The activity interface and the private export still contain `score` and `maxScore`. The review does not block on this item.
+- [ ] A very long history can reach the read limit of Convex. Measure real histories after the release.
+
 ## Work moved or stopped
 
 | Earlier task | Decision | Reason |

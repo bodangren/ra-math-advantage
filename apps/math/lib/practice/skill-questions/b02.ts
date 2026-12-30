@@ -1353,7 +1353,7 @@ export const b02: SkillQuestions[] = [
           const a = at([26, 14, 20, 8, 24, 18, 12], t);
           const c = at([7, 1, 8, 2, 6], t);
           return make(
-            `The average monthly temperature in a city is a sinusoidal function of the month number t. The temperature repeats every 12 months. The greatest average is ${mean + a} °F at t = ${c}. The least average is ${mean - a} °F at t = ${c + (c > 6 ? -6 : 6)}.`,
+            `The average monthly temperature in a city is a sinusoidal function of the month number t. The least positive period of the function is 12 months. The greatest average is ${mean + a} °F at t = ${c}. The least average is ${mean - a} °F at t = ${c + (c > 6 ? -6 : 6)}.`,
             [a, mean, 12, c],
             "°F",
             "month",

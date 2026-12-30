@@ -35,19 +35,19 @@ const equivalent: Recovery = {
   earlierLesson: wheel,
   step: {
     prompt:
-      "A motion repeats every 6 seconds. Which time in [0, 6) has the same position in the cycle as −2?",
+      "The period of a motion is 6 seconds. Which time in [0, 6) has the same position in the cycle as −2?",
     choices: ["2", "4", "8"],
     answer: "4",
     explanation: "Add a complete cycle. The result is −2 + 6 = 4.",
   },
   retry: {
-    prompt: "A signal repeats every 8 seconds. Move −19 into [0, 8) by adding whole cycles.",
+    prompt: "The period of a signal is 8 seconds. Move −19 into [0, 8) by adding whole cycles.",
     choices: ["5", "3", "−3"],
     answer: "5",
     explanation: "Add 24 seconds. Two cycles still leave the time negative.",
   },
   returnTask: {
-    prompt: "A signal repeats every 7 seconds. Which time in [0, 7) matches −25 in the cycle?",
+    prompt: "The period of a signal is 7 seconds. Which time in [0, 7) matches −25 in the cycle?",
     choices: ["4", "10", "3"],
     answer: "3",
     explanation: "Add four cycles. The result is −25 + 28 = 3.",
@@ -148,19 +148,19 @@ const repeat: Recovery = {
   earlierLesson: wheel,
   step: {
     prompt:
-      "A wave repeats every 4 seconds. A peak occurs at 3. Where is the corresponding peak one cycle later?",
+      "The period of a wave is 4 seconds. A peak occurs at 3. Where is the corresponding peak one cycle later?",
     choices: ["7", "4", "12"],
     answer: "7",
     explanation: "Move the input ahead by one period. Add 4 to 3.",
   },
   retry: {
-    prompt: "A function repeats every 6 units. Which point follows (2, 9) by exactly one cycle?",
+    prompt: "The period of a function is 6 units. Which point follows (2, 9) by exactly one cycle?",
     choices: ["(6, 9)", "(8, 9)", "(2, 15)"],
     answer: "(8, 9)",
     explanation: "Move the input from 2 to 8 and keep the same output.",
   },
   returnTask: {
-    prompt: "A graph repeats every 9 units. Which point corresponds to (5, 3) one cycle later?",
+    prompt: "The period of a graph is 9 units. Which point corresponds to (5, 3) one cycle later?",
     choices: ["(9, 3)", "(5, 12)", "(14, 3)"],
     answer: "(14, 3)",
     explanation: "Add 9 to the input 5. The output stays 3.",
