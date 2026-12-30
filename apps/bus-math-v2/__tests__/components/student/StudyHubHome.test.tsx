@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, it, expect, vi, Mock } from "vitest";
+import { ExportPage } from "@/components/student/ExportPage";
 import { StudyHubHome } from "@/components/student/StudyHubHome";
 import * as useStudyHooks from "@/hooks/useStudy";
 import * as glossary from "@/lib/study/glossary";
@@ -173,4 +174,13 @@ describe("StudyHubHome", () => {
     expect(screen.queryByText("Test Term")).not.toBeInTheDocument();
     expect(screen.getByText("No terms need extra practice.")).toBeInTheDocument();
   });
+});
+
+it("links the study data page back to the Study Hub", () => {
+  render(<ExportPage />);
+  expect(screen.getByRole("heading", { name: "Export Study Data" })).toBeVisible();
+  expect(screen.getByRole("link", { name: "Back to Study Hub" })).toHaveAttribute(
+    "href",
+    "/student/study",
+  );
 });

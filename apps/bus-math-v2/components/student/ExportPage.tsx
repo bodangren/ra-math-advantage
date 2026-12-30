@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Download, FileJson, FileSpreadsheet } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { StudyHeader } from "./StudyHeader";
 import { useExportData } from "@/hooks/useStudy";
 
 /**
@@ -130,22 +130,10 @@ export function ExportPage() {
     <main className="min-h-screen bg-muted/20 py-10">
       <div className="container mx-auto px-4">
         <div className="mx-auto max-w-4xl space-y-8">
-          <header>
-            <Card className="border-primary/20 bg-background">
-              <CardHeader className="space-y-3">
-                <Badge variant="outline" className="w-fit">
-                  Export
-                </Badge>
-                <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
-                  Export Study Data
-                </h1>
-                <CardDescription className="max-w-2xl text-base">
-                  Download your study data in JSON or CSV format for backup or analysis.
-                </CardDescription>
-              </CardHeader>
-            </Card>
-          </header>
-
+          <StudyHeader
+            title="Export Study Data"
+            description="Download your study data in JSON or CSV format."
+          />
           <section aria-label="Export options">
             <div className="grid gap-4 md:grid-cols-2">
               <Card className="border-border/60 bg-background">

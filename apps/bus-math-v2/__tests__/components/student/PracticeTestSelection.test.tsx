@@ -46,6 +46,7 @@ describe("Practice test routes", () => {
       "href",
       "/student/study",
     );
+    expect(screen.getAllByRole("link")[0]).toHaveTextContent("Back to Study Hub");
     expect(screen.getAllByRole("link")).toHaveLength(2);
     expect(document.querySelector("a button")).toBeNull();
   });

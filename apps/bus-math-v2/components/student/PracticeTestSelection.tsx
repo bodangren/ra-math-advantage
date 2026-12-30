@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { StudyHeader } from "./StudyHeader";
 import { BookOpen } from "lucide-react";
 import type { PracticeTestUnitConfig } from "@/lib/practice-tests/types";
 
@@ -7,14 +7,14 @@ export function PracticeTestSelection({ units }: { units: PracticeTestUnitConfig
   return (
     <main className="min-h-screen bg-muted/20 px-4 py-10">
       <div className="mx-auto max-w-4xl space-y-8">
-        <header>
-          <h1 className="mb-2 text-3xl font-semibold tracking-tight md:text-4xl">Practice Tests</h1>
-          <p className="text-muted-foreground">
-            {units.length
+        <StudyHeader
+          title="Practice Tests"
+          description={
+            units.length
               ? "Select a unit. These tests do not change your grades or skill progress."
-              : "Practice tests are not available. Select another activity in the Study Hub."}
-          </p>
-        </header>
+              : "Practice tests are not available. Select another activity in the Study Hub."
+          }
+        />
         <div className="grid gap-4 sm:grid-cols-2">
           {units.map(({ unitNumber, unitTitle, lessons, questions }) => (
             <Link
@@ -34,9 +34,6 @@ export function PracticeTestSelection({ units }: { units: PracticeTestUnitConfig
             </Link>
           ))}
         </div>
-        <Button variant="secondary" asChild>
-          <Link href="/student/study">Back to Study Hub</Link>
-        </Button>
       </div>
     </main>
   );
