@@ -15,6 +15,7 @@ export type { LessonPageLayoutProps, PhaseNavItem } from "./LessonPageLayout";
 
 export { MarkdownRenderer } from "./MarkdownRenderer";
 export type { MarkdownRendererProps } from "./MarkdownRenderer";
+export { parseMathSegments } from "../lib/parse-math-segments";
 
 export { MathBlock } from "./MathBlock";
 export type { MathBlockProps } from "./MathBlock";

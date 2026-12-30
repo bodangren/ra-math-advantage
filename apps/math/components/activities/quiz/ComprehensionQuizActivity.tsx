@@ -3,9 +3,8 @@
 import { ComprehensionQuiz } from "@math-platform/activity-components/quiz";
 import { MathText } from "@math-platform/activity-components/algebraic";
 import { useFormReady } from "@math-platform/lesson-renderer/components";
-import { MathInline } from "@math-platform/lesson-renderer/textbook";
+import { MathInline, parseMathSegments } from "@math-platform/lesson-renderer/textbook";
 import { shuffleQuizOptions } from "@/lib/activities/quiz-order";
-import { parseMathSegments } from "@/lib/textbook/parse-math-segments";
 
 function renderQuizText(text: string) {
   // The original option is also the saved answer. Format only the text on screen.
@@ -18,7 +17,7 @@ function renderQuizText(text: string) {
       return "$" + product + (squared ? "(" + expression + ")^2" : expression) + "$";
     },
   );
-  return parseMathSegments(display).map((segment, index) =>
+  return parseMathSegments(display, "text").map((segment, index) =>
     segment.type === "markdown" ? (
       <MathText key={index} text={segment.content} />
     ) : (

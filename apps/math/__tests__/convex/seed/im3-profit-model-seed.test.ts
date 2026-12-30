@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { getGenerator } from "@math-platform/math-content/knowledge-space";
 import { fillInTheBlankSchema } from "@math-platform/math-content";
-import { parseMathSegments } from "@/lib/textbook/parse-math-segments";
+import { parseMathSegments } from "@math-platform/lesson-renderer/textbook";
 import {
   buildIm3ProfitModelGuidedSeedDocuments,
   buildIm3ProfitModelWorkedSeedDocument,
