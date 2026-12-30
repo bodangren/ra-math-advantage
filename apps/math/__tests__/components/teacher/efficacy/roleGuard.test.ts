@@ -8,15 +8,7 @@
  *     - returns the claims object verbatim when role is 'teacher' or 'admin'
  *     - returns null when role is 'student', unknown, or claims is undefined/null
  *
- * This is the defense-in-depth helper used by the EfficacyView component
- * to short-circuit rendering for non-teacher roles (test-strategy §4:
- * "unauthorized role (student) → null"). The page-level
- * `requireTeacherSessionClaims` already redirects via Next.js layout, but
- * the component-level guard guarantees the surface cannot leak when
- * embedded in a non-gated context (mirrors `requireServerRoles` in
- * `apps/math/lib/auth/server.ts:140`).
- *
- * Module under test: `@/lib/efficacy/roleGuard` (does not exist at HEAD).
+ * The role guard rejects non-teacher access before a report can render.
  */
 
 import { describe, it, expect } from "vitest";
