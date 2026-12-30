@@ -134,7 +134,7 @@ export default function ComponentReviewQueuePage() {
     componentId: string;
     effectiveStatus?: string;
     approvalStatus?: string;
-    currentVersionHash?: string;
+    currentVersionHash?: string | null;
     approvalVersionHash?: string;
   };
 
@@ -151,24 +151,10 @@ export default function ComponentReviewQueuePage() {
     const effectiveStatus = approval
       ? approval.effectiveStatus || approval.approvalStatus
       : "unreviewed";
-    let currentHash: string;
-    if (approval) {
-      currentHash = approval.currentVersionHash || "";
-    } else if (includeStale && component.componentType !== "example") {
-      // NOTE: computeComponentVersionHash is async; this path renders a Promise as string at runtime.
-      // This page is dev-only and this branch is a best-effort stale check. BM2 reference-only.
-      currentHash = computeComponentVersionHash(
-        component.componentType,
-        component.componentId,
-      ) as unknown as string;
-    } else {
-      currentHash = "";
-    }
     return {
       ...component,
       effectiveStatus,
       approval,
-      currentHash,
     };
   });
 
@@ -270,10 +256,13 @@ export default function ComponentReviewQueuePage() {
                   </div>
                   <CardTitle className="text-xl">{component.componentId}</CardTitle>
                   <CardDescription>
-                    Current hash: {component.currentHash.slice(0, 8)}...
+                    {component.approval?.currentVersionHash && (
+                      <>Current hash: {component.approval.currentVersionHash.slice(0, 8)}...</>
+                    )}
                     {component.approval?.approvalVersionHash && (
                       <>
-                        {" • "}Approved hash: {component.approval.approvalVersionHash.slice(0, 8)}
+                        {component.approval.currentVersionHash && " • "}Approved hash:{" "}
+                        {component.approval.approvalVersionHash.slice(0, 8)}
                         ...
                       </>
                     )}
