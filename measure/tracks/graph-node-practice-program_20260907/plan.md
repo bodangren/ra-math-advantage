@@ -1746,6 +1746,20 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
 - [x] Task BM-C. Commit `54fd1e2bf`. Verify the 56 individual skills. Repair the Lesson 1.1 event activity and its evidence.
 - [x] Task BM-D. Commit `54fd1e2bf`. Support teacher decisions by criterion, corrections, revisions and pending reviews.
 - [x] Task BM-E. Commit `b621e49d8`. Connect confirmed evidence to skill history, remediation, review and student and teacher reports.
+
+### Business Math package 2 for 4 January 2027
+
+Claude Code accepted package 1 through `7aaae13ae` with three corrections. Complete these first. Keep all published times, lesson order, pacing, course length and curriculum. Correct verified defects only. Use local Convex backends with synthetic records. Keep package 3 and release work separate.
+
+- [x] Corrections 1 and 2. Support empty and demo-only setup. Prevent demo access after setup. Recheck accounts in the write transaction. Compare setup under load before and after moving password work to the private Node action.
+- [x] Correction 3. Protect journal and critique edits on Back, including a failed initial session read and changes of student.
+- [x] A. Check each of the 44 lessons with independent calculations, wrong and correct attempts, phase progress and teacher plans.
+- [x] B. Check fast progress, absence and recovery. Report options without redesign.
+- [x] C. Rehearse setup through reset for one class of 25 on the local starting state. Include cards, Lesson 1.1, manual review and gradebook.
+- [x] D. Check B4-05, B4-09 with C3-04, B4-15, B4-18, C2-14, C2-15 with B4-22, C2-18 through C2-22, C3-09, C3-10, C3-12, C3-15, C3-16, C3-21, C3-23 and B2-auth-12.
+- [x] Independent challenge. See the [lesson checks and classroom decisions](./bm2-package-2.md). The challenge found a session race, a second Back prompt and a timer delay. The corrections passed repeat checks.
+- [~] Submit final checks on the committed revision to Claude Code. Wait for acceptance before package 3. Keep live school sign-in and release approval open.
+
 ### New Year release checks for Business Math
 
 On 30 December, Claude Code took responsibility for review of package 1. Check the pending changes and the earlier four commits. Run one heavy check at a time. Use synthetic accounts for the local recovery and sign-in checks. Do not publish or deploy. Submit the results in this thread before package 2.
