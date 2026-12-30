@@ -100,19 +100,19 @@ Expect the production deployment `quiet-swan-141`, then `seeded`, 101 lessons, 8
 
 ## 4. Daniel only
 
-Enter the school name, teacher username and new teacher password at the three hidden prompts. Use a non-demo username. Use 8–255 characters with a letter and a number. Avoid outer spaces. Never put a value in a command, chat, file or log. Use the whole block. A bare Convex prompt can show input while you type.
+Enter the school name, teacher username and new teacher password at the three hidden prompts. Use a non-demo username. Use 8–255 characters with a letter and a number. Avoid outer spaces. Never put a value in a command, chat, file or log. Use the whole block. Python disables terminal echo before each prompt. It stops if hidden input is unavailable. A bare Convex prompt can show input while you type.
 
 ```bash
 (
   set +x
-  unset bm_value
   trap 'for name in BM2_TEACHER_PASSWORD BM2_TEACHER_USERNAME BM2_SCHOOL_NAME; do "$C" env remove "$name" --deployment "$T" || echo "Check removal of $name"; done' EXIT
   for name in BM2_SCHOOL_NAME BM2_TEACHER_USERNAME BM2_TEACHER_PASSWORD; do
-    IFS= read -r -s -p "$name: " bm_value </dev/tty
-    printf '\n' >&2
-    test -n "$bm_value"
-    builtin printf '%s' "$bm_value" | "$C" env set "$name" --deployment "$T"
-    unset bm_value
+    python3 -W error -c '
+import getpass,sys
+value=getpass.getpass(sys.argv[1]+": ")
+if not value.strip(): sys.exit(1)
+sys.stdout.write(value)
+' "$name" | "$C" env set "$name" --deployment "$T"
   done
   "$C" run seed:createFirstTeacher --deployment "$T"
 )
