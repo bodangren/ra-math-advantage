@@ -601,7 +601,9 @@ export default defineSchema({
     windowStart: v.number(),
     createdAt: v.number(),
     updatedAt: v.number(),
-  }).index("by_user", ["userId"]),
+  })
+    .index("by_user", ["userId"])
+    .index("by_window", ["windowStart"]),
 
   login_rate_limits: defineTable({
     // Keep the previous Worker and its unexpired address windows valid during rollout.

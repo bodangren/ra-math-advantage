@@ -25,7 +25,7 @@ function createMockCtx() {
   mockUnique.mockResolvedValue(null);
   mockCollect.mockResolvedValue([]);
   mockTake.mockResolvedValue([]);
-  mockWithIndex.mockReturnValue({ unique: mockUnique, collect: mockCollect });
+  mockWithIndex.mockReturnValue({ unique: mockUnique, collect: mockCollect, take: mockTake });
   mockFilter.mockReturnValue({ take: mockTake });
 
   mockQuery.mockReturnValue({
@@ -299,37 +299,8 @@ describe("rateLimits handler", () => {
   });
 
   describe("cleanupStaleRateLimitsHandler", () => {
-    it("throws Unauthorized for non-admin users", async () => {
+    it("deletes stale entries without a user session", async () => {
       const ctx = createMockCtx();
-      mockGet.mockResolvedValue({
-        _id: "user-1",
-        role: "student",
-      });
-
-      await expect(
-        cleanupStaleRateLimitsHandler(ctx as never, {
-          userId: "user-1" as unknown as Id<"profiles">,
-        }),
-      ).rejects.toThrow("Unauthorized: admin only");
-    });
-
-    it("throws Unauthorized when profile not found", async () => {
-      const ctx = createMockCtx();
-      mockGet.mockResolvedValue(null);
-
-      await expect(
-        cleanupStaleRateLimitsHandler(ctx as never, {
-          userId: "user-1" as unknown as Id<"profiles">,
-        }),
-      ).rejects.toThrow("Unauthorized: admin only");
-    });
-
-    it("deletes stale entries for admin users", async () => {
-      const ctx = createMockCtx();
-      mockGet.mockResolvedValue({
-        _id: "admin-1",
-        role: "admin",
-      });
 
       const now = Date.now();
       const staleThreshold = now - STALE_ENTRY_THRESHOLD_MS;
@@ -339,10 +310,10 @@ describe("rateLimits handler", () => {
         { _id: "stale-2", windowStart: staleThreshold - 2000 },
       ]);
 
-      const result = await cleanupStaleRateLimitsHandler(ctx as never, {
-        userId: "admin-1" as unknown as Id<"profiles">,
-      });
+      const result = await cleanupStaleRateLimitsHandler(ctx as never);
 
+      expect(mockGet).not.toHaveBeenCalled();
+      expect(mockWithIndex).toHaveBeenCalledWith("by_window", expect.any(Function));
       expect(result.deletedCount).toBe(2);
       expect(mockDelete).toHaveBeenCalledWith("stale-1");
       expect(mockDelete).toHaveBeenCalledWith("stale-2");
@@ -350,16 +321,10 @@ describe("rateLimits handler", () => {
 
     it("returns zero when no stale entries exist", async () => {
       const ctx = createMockCtx();
-      mockGet.mockResolvedValue({
-        _id: "admin-1",
-        role: "admin",
-      });
 
       mockTake.mockResolvedValue([]);
 
-      const result = await cleanupStaleRateLimitsHandler(ctx as never, {
-        userId: "admin-1" as unknown as Id<"profiles">,
-      });
+      const result = await cleanupStaleRateLimitsHandler(ctx as never);
 
       expect(result.deletedCount).toBe(0);
       expect(mockDelete).not.toHaveBeenCalled();
@@ -367,10 +332,6 @@ describe("rateLimits handler", () => {
 
     it("skips entries that pass filter but are not actually stale", async () => {
       const ctx = createMockCtx();
-      mockGet.mockResolvedValue({
-        _id: "admin-1",
-        role: "admin",
-      });
 
       const now = Date.now();
       const staleThreshold = now - STALE_ENTRY_THRESHOLD_MS;
@@ -380,9 +341,7 @@ describe("rateLimits handler", () => {
         { _id: "recent-1", windowStart: now - 1000 },
       ]);
 
-      const result = await cleanupStaleRateLimitsHandler(ctx as never, {
-        userId: "admin-1" as unknown as Id<"profiles">,
-      });
+      const result = await cleanupStaleRateLimitsHandler(ctx as never);
 
       expect(result.deletedCount).toBe(1);
       expect(mockDelete).toHaveBeenCalledWith("stale-1");

@@ -7,4 +7,9 @@ crons.interval(
   { minutes: 15 },
   internal.loginRateLimits.cleanupStaleLoginRateLimits,
 );
+crons.interval(
+  "Remove expired chatbot limits",
+  { hours: 1 },
+  internal.rateLimits.cleanupStaleRateLimits,
+);
 export default crons;
