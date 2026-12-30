@@ -8,6 +8,8 @@ import { parabolaWidthQuestion } from "../lib/curriculum/student-language";
 import { getAssignableVersion, getModuleEditions } from "./teacher/lessonAssignment";
 import { independentHistory, independentProgress } from "./lib/independent_history";
 import { currentStudentReviewCards } from "./objectiveProficiency";
+import { calculateStreak } from "./srs/dashboard";
+import { schoolDayStart } from "../lib/srs/school-day";
 import {
   currentLessonPractice,
   lessonComparison,
@@ -2202,10 +2204,7 @@ export const getTeacherSrsDashboardData = internalQuery({
     const studentIds =
       args.reportStart === undefined ? reportStudentIds : reportStudentIds.slice(start, start + 4);
     const nextStart = start + studentIds.length;
-    const todayStart = new Date(now);
-    todayStart.setUTCHours(0, 0, 0, 0);
-    const todayStartMs = todayStart.getTime();
-    const yesterdayMs = todayStartMs - 24 * 60 * 60 * 1000;
+    const todayStartMs = schoolDayStart(now);
 
     const [cardsArrays, sessionsArrays] = await Promise.all([
       Promise.all(
@@ -2251,46 +2250,14 @@ export const getTeacherSrsDashboardData = internalQuery({
       totalOverdue += overdueCount;
       perStudentOverdue.push({ studentId, overdueCount });
 
-      const completedSessions = sessions.filter(
-        (s) => validDate(s.completedAt, now) && s.completedCards > 0,
+      const completed = sessions.flatMap(({ completedAt, completedCards }) =>
+        validDate(completedAt, now) && completedCards > 0 ? [completedAt] : [],
       );
-      if (completedSessions.length === 0) continue;
-
-      const practicedTodaySession = completedSessions.some(
-        (s) => s.completedAt && s.completedAt >= todayStartMs,
-      );
-      if (practicedTodaySession) {
-        practicedToday++;
-      }
+      if (completed.some((time) => time >= todayStartMs)) practicedToday++;
 
       if (!profile) continue;
 
-      const uniqueDays = Array.from(
-        new Set(
-          completedSessions.map((s) => {
-            const d = new Date(s.completedAt!);
-            return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
-          }),
-        ),
-      ).sort((a, b) => b - a);
-
-      const mostRecent = uniqueDays[0];
-      let streak = 0;
-
-      if (mostRecent === todayStartMs || mostRecent === yesterdayMs) {
-        streak = 1;
-        let checkDay = mostRecent;
-        for (let j = 1; j < uniqueDays.length; j++) {
-          const expected = checkDay - 24 * 60 * 60 * 1000;
-          if (uniqueDays[j] === expected) {
-            streak++;
-            checkDay = uniqueDays[j];
-          } else if (uniqueDays[j] < expected) {
-            break;
-          }
-        }
-      }
-
+      const streak = calculateStreak(completed, now);
       if (streak > 0) {
         studentStreaks.push({
           studentId,

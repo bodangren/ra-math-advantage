@@ -365,6 +365,59 @@ async function getClassSrsHealthHandler(
 }
 
 describe("getTeacherSrsDashboardData", () => {
+  it("starts a new practice day at midnight in Bangkok and counts each day once", async () => {
+    const classId = "class-1" as Id<"classes">;
+    const studentId = "s1" as Id<"profiles">;
+    const midnight = Date.parse("2027-01-05T00:00:00+07:00");
+    const minute = 60_000;
+    const { db } = makeTeacherSrsMockCtx({
+      classes: [{ _id: classId, name: "Math", teacherId: "teacher-1" as Id<"profiles"> }],
+      profiles: [
+        {
+          _id: studentId,
+          role: "student",
+          username: "Taylor",
+          organizationId: "org" as Id<"organizations">,
+        },
+      ],
+      enrollments: [
+        {
+          _id: "e" as Id<"class_enrollments">,
+          classId,
+          studentId,
+          status: "active",
+          createdAt: 1,
+          updatedAt: 1,
+          enrolledAt: 1,
+        },
+      ],
+      sessions: [-1, 1, 420].map((offset) => ({
+        _id: String(offset) as Id<"srs_sessions">,
+        studentId,
+        startedAt: midnight + (offset - 1) * minute,
+        completedAt: midnight + offset * minute,
+        completedCards: 1,
+        plannedCards: 1,
+        config: {},
+      })),
+    });
+    const query = getTeacherSrsDashboardData as unknown as {
+      _handler(ctx: unknown, args: unknown): Promise<unknown>;
+    };
+    for (const [offset, practicedToday, streak] of [
+      [-1, 1, 1],
+      [0, 0, 1],
+      [419, 1, 2],
+      [420, 1, 2],
+    ]) {
+      const now = midnight + offset * minute;
+      expect(await query._handler({ db }, { userId: "teacher-1", classId, now })).toMatchObject({
+        classHealth: { practicedToday },
+        streaks: [{ studentId, streak }],
+      });
+    }
+  });
+
   it("scopes all panels to the same active students in each group", async () => {
     const classId = "class-1" as Id<"classes">;
     const ids = Array.from({ length: 43 }, (_, i) => ("s" + i) as Id<"profiles">);
