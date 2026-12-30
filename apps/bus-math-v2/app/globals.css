@@ -1,9 +1,44 @@
-@import url("https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Fira+Code:wght@400;500&display=swap");
-
 @import "tailwindcss";
 @config "../tailwind.config.ts";
 @source "../";
 @source "../../../packages/app-shell/src";
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("/fonts/dm-sans.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/lora.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Lora";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/lora-italic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Fira Code";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/fira-code.ttf") format("truetype");
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-display);
+  --font-mono: var(--font-mono-num);
+}
 @tailwind components;
 @tailwind utilities;
 
@@ -189,7 +224,7 @@
   .card-workbook {
     background: oklch(var(--card));
     border: 1px solid oklch(var(--border));
-    border-left: 3px solid transparent;
+    border-left-width: 3px;
     border-radius: var(--radius);
     box-shadow: 0 1px 4px oklch(0 0 0 / 0.06);
     transition:

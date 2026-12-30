@@ -2,12 +2,12 @@
 version: alpha
 name: Business Math V2 Design System
 colors:
-  primary: "#2D7D46"
-  secondary: "#E8F3E5"
-  background: "#FDFCF5"
-  foreground: "#0A1C1A"
-  accent: "#C98A1A"
-  destructive: "#8C2A1C"
+  primary: "#00652E"
+  secondary: "#ECF0E9"
+  background: "#FCFAF6"
+  foreground: "#020C06"
+  accent: "#E19100"
+  destructive: "#D30046"
 typography:
   display:
     fontFamily: Lora
@@ -32,15 +32,15 @@ The Business Math V2 design system, titled **"Digital Ledger,"** is inspired by 
 The palette uses **OKLCH** internally for better perceptual uniformity and accessibility.
 
 ### Core Palette
-- **Primary (#2D7D46):** "Excel Green" — Used for primary actions, branding, and success states.
-- **Secondary (#E8F3E5):** "Light Sage" — Used for subtle backgrounds, hover states, and secondary information.
-- **Background (#FDFCF5):** "Ledger White" — A warm off-white that reduces eye strain and mimics high-quality paper.
-- **Foreground (#0A1C1A):** "Forest Ink" — A deep, dark green-black used for maximum readability.
-- **Accent (#C98A1A):** "Warm Amber" — Used for highlights, warnings, and interactive elements that need to stand out.
+- **Primary (#00652E):** "Excel Green" — Used for primary actions, branding, and success states.
+- **Secondary (#ECF0E9):** "Light Sage" — Used for subtle backgrounds, hover states, and secondary information.
+- **Background (#FCFAF6):** "Ledger White" — A warm off-white that reduces eye strain and mimics high-quality paper.
+- **Foreground (#020C06):** "Forest Ink" — A deep, dark green-black used for maximum readability.
+- **Accent (#E19100):** "Warm Amber" — Used for highlights, warnings, and interactive elements that need to stand out.
 
 ### Semantic Colors
-- **Destructive (#8C2A1C):** "Ledger Red" — Used for errors, negative financial values, and critical warnings.
-- **Muted (#F1F4F0):** Used for secondary text and decorative elements.
+- **Destructive (#D30046):** "Ledger Red" — Used for errors, negative financial values, and critical warnings.
+- **Muted (#F2F0EC):** Used for secondary text and decorative elements.
 
 ## Typography
 The system uses a tri-font strategy to differentiate between narrative content, data entry, and numerical results.
@@ -91,5 +91,5 @@ The "Digital Ledger" aesthetic avoids heavy shadows in favor of borders and subt
 ## Do's and Don'ts
 - **Do** use serif headings for narrative context.
 - **Do** use monospace fonts for all numerical calculations.
-- **Don't** use pure black (#000000); use Forest Ink (#0A1C1A) for better visual harmony.
+- **Don't** use pure black (#000000); use Forest Ink (#020C06) for better visual harmony.
 - **Don't** use aggressive gradients; prefer solid "ink" colors or subtle financial-themed linear gradients.
