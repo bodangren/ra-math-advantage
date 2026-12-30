@@ -18,9 +18,23 @@ export function isPercentageQuestion(text = "") {
 
 /** Quiz keys use percentage points. A response of 25% means 25. */
 export function parseQuizNumber(response: string, text?: string) {
-  if (!isPercentageQuestion(text)) return parseAmount(response);
-  if (/[$＄]/.test(response)) return undefined;
-  return parseAmount(response.trim().replace(/[%％]$/, ""));
+  const percentage = isPercentageQuestion(text);
+  if (/[$＄]/.test(response)) {
+    // A price or a volume in the setup does not specify the unit of the requested result.
+    const question =
+      text
+        ?.trim()
+        .split(/[.?!]\s+/)
+        .at(-1) ?? "";
+    if (
+      percentage ||
+      /\b(?:how many (?!dollars?\b)|number of (?:whole )?orders\b|volume\b|coverage\b)/i.test(
+        question,
+      )
+    )
+      return undefined;
+  }
+  return parseAmount(percentage ? response.trim().replace(/[%％]$/, "") : response);
 }
 
 export function matchesNumericAnswer(

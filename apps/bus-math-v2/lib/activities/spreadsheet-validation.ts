@@ -398,6 +398,13 @@ export function parseWorkbookAmount(raw: string): number | undefined {
   return rate ? value / 100 : value;
 }
 
+/** Locked starter labels identify the trial balance signs. Older workbooks use the same labels. */
+export function workbookNumberUnit(data: SpreadsheetData, row: number, col: number) {
+  if (data[0]?.[col]?.value === "Side") return "sign";
+  if (data[row]?.[col]?.className?.endsWith("dollar")) return "dollars";
+  return "number";
+}
+
 function createSheetReader(
   data: SpreadsheetData,
   layout?: PositionedSheet[],
@@ -416,7 +423,13 @@ function createSheetReader(
     if (visiting.has(key)) throw new Error("circular_reference");
     const raw = data[row - 1]?.[col - 1]?.value ?? "";
     if (typeof raw !== "string") return raw;
-    if (!raw.trimStart().startsWith("=")) return parseWorkbookAmount(raw) ?? raw;
+    if (!raw.trimStart().startsWith("=")) {
+      if (data[row - 1]?.[col - 1]?.className === "category") return raw;
+      const unit = workbookNumberUnit(data, row - 1, col - 1);
+      if (unit !== "number" && /[%％]/.test(raw)) return raw;
+      if (unit === "sign" && /[$＄]/.test(raw)) return raw;
+      return parseWorkbookAmount(raw) ?? raw;
+    }
     const formula = prepareFormula(raw, row, layout)!;
     visiting.add(key);
     const slot = depth++;
@@ -500,8 +513,8 @@ export function evaluateSheet(data: SpreadsheetData, sheets?: WorkbookSheet[]): 
 
 function matchesExpectedValue(actual: string | number, expected: string | number): boolean {
   if (typeof expected === "string") return normalizeValue(actual) === normalizeValue(expected);
-  const value = typeof actual === "number" ? actual : parseWorkbookAmount(actual);
-  return value !== undefined && Math.abs(value - expected) <= 0.000001;
+  // The sheet reader has already checked units. Never convert a rejected entry a second time.
+  return typeof actual === "number" && Math.abs(actual - expected) <= 0.000001;
 }
 
 function passesInputChecks(
