@@ -20,7 +20,7 @@ import { generateTopic14RateSignAndTrendOutput } from "@math-platform/math-conte
 const NODE_ID = "math.precalc.skill.1.4.describe-rate-of-change-behavior-on-intervals";
 const AP_PROJECTION_PATH = path.resolve(
   process.cwd(),
-  "../pre-calculus/curriculum/skill-graph/projection/practice-v1-activity-map.json",
+  "../math/curriculum/precalc/skill-graph/projection/practice-v1-activity-map.json",
 );
 const GUIDED_STEPS = [
   "Determine whether h rises or falls on the interval.",
