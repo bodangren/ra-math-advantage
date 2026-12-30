@@ -117,25 +117,102 @@ describe("SpeedRoundGame", () => {
     expect(button("Definition 1")).toBeEnabled();
   });
 
-  it("saves an all-unit session at timeout once, even while reading feedback", async () => {
+  it("pauses on feedback and records the extended deadline and active time at timeout", async () => {
     vi.useFakeTimers();
+    vi.setSystemTime(5000);
     selectUnit("");
     record.mockRejectedValueOnce(new Error("internal"));
     render(<SpeedRoundGame />);
     fireEvent.click(button("Start"));
     expect(screen.getAllByRole("button", { name: /Definition/ })).toHaveLength(4);
+    act(() => {
+      vi.advanceTimersByTime(4000);
+    });
     fireEvent.click(button("Definition 1"));
     await act(async () => {
       await vi.advanceTimersByTimeAsync(91000);
+    });
+    expect(screen.getByRole("timer")).toHaveTextContent("1:26");
+    expect(record).not.toHaveBeenCalled();
+    fireEvent.click(button("Next question"));
+    act(() => {
+      vi.advanceTimersByTime(85000);
+    });
+    expect(screen.getByRole("timer")).toHaveTextContent("0:01");
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1000);
     });
     expect(record).toHaveBeenCalledTimes(1);
     expect(record).toHaveBeenCalledWith(
       expect.objectContaining({
         curriculumScope: { type: "all_units" },
         results: { itemsSeen: 1, itemsCorrect: 1, itemsIncorrect: 0, durationSeconds: 90 },
+        startedAt: 5000,
+        endedAt: 186000,
       }),
     );
     expect(screen.getByRole("alert")).toHaveTextContent("The app could not confirm the save.");
+  });
+
+  it("lets an untimed student finish every term and excludes feedback from active time", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(5000);
+    render(<SpeedRoundGame />);
+    fireEvent.click(button("Untimed"));
+    expect(screen.queryByRole("timer")).toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(93000);
+    });
+    fireEvent.click(button("Definition 1"));
+    act(() => {
+      vi.advanceTimersByTime(13500);
+    });
+    fireEvent.click(button("Next question"));
+    act(() => {
+      vi.advanceTimersByTime(4500);
+    });
+    await act(async () => {
+      fireEvent.click(button("Definition 2"));
+    });
+    expect(screen.getByText("2 of 2 correct.")).toHaveFocus();
+    expect(record).toHaveBeenCalledExactlyOnceWith({
+      activityType: "speed_round",
+      curriculumScope: { type: "unit", unitNumber: 4 },
+      results: { itemsSeen: 2, itemsCorrect: 2, itemsIncorrect: 0, durationSeconds: 97 },
+      startedAt: 5000,
+      endedAt: 116000,
+    });
+    fireEvent.click(button("Play Again"));
+    expect(screen.queryByRole("timer")).toBeNull();
+    expect(button("Definition 1")).toBeEnabled();
+  });
+
+  it("uses the last fraction of a second after a feedback pause", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(0);
+    render(<SpeedRoundGame />);
+    fireEvent.click(button("Start"));
+    act(() => {
+      vi.advanceTimersByTime(89850);
+    });
+    fireEvent.click(button("Definition 1"));
+    act(() => {
+      vi.advanceTimersByTime(21234);
+    });
+    fireEvent.click(button("Next question"));
+    act(() => {
+      vi.advanceTimersByTime(149);
+    });
+    expect(record).not.toHaveBeenCalled();
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1);
+    });
+    expect(record).toHaveBeenCalledWith(
+      expect.objectContaining({
+        endedAt: 111234,
+        results: expect.objectContaining({ durationSeconds: 90 }),
+      }),
+    );
   });
 
   it("does not save a session or offer praise for an idle round", async () => {
@@ -158,7 +235,7 @@ describe("SpeedRoundGame", () => {
     await act(async () => {
       await vi.advanceTimersByTimeAsync(5000);
     });
-    expect(screen.getByText("1:25")).toBeVisible();
+    expect(screen.getByText("1:30")).toBeVisible();
     expect(screen.getByText("Incorrect.")).toBeVisible();
     fireEvent.click(button("Reset Game"));
     expect(screen.getByText("1:30")).toBeVisible();

@@ -22,7 +22,7 @@ export function SpeedRoundGame() {
     <main className="mx-auto min-h-screen max-w-2xl space-y-5 px-4 py-6">
       <StudyHeader
         title="Speed Round"
-        description="Choose the correct match. The round ends after 90 seconds or three mistakes."
+        description="Choose the correct match. Start gives you 90 seconds. The timer stops while you read feedback. Choose Untimed to try each term once. Both rounds stop after three mistakes."
         unit={terms.length ? unit : undefined}
       />
       {terms.length < 2 ? (
@@ -45,9 +45,12 @@ function Round({
 }) {
   const record = useRecordSession();
   const [startedAt, setStartedAt] = useState<number>();
+  const [timed, setTimed] = useState(true);
+  const [pausedMs, setPausedMs] = useState(0);
   const [seconds, setSeconds] = useState(ROUND_SECONDS);
   const [question, setQuestion] = useState<Question>();
-  const [choice, setChoice] = useState<string>();
+  const [answered, setAnswered] = useState<{ option: string; at: number }>();
+  const choice = answered?.option;
   const [score, setScore] = useState({ correct: 0, wrong: 0, streak: 0, best: 0 });
   const [save, setSave] = useState<"saving" | "saved" | "failed">();
   const deck = useRef<GlossaryTerm[]>([]);
@@ -56,17 +59,20 @@ function Round({
   const summary = useRef<HTMLHeadingElement>(null);
   const feedback = useRef<HTMLParagraphElement>(null);
   const total = score.correct + score.wrong;
-  const finished = score.wrong === 3 || seconds === 0;
-  const deadline = (startedAt ?? 0) + ROUND_SECONDS * 1000;
+  const finished = score.wrong === 3 || (timed ? seconds === 0 : total === terms.length);
+  const deadline = (startedAt ?? 0) + ROUND_SECONDS * 1000 + pausedMs;
 
   useEffect(() => {
-    if (startedAt === undefined || finished) return;
-    const timer = setInterval(
-      () => setSeconds(Math.max(0, Math.ceil((deadline - Date.now()) / 1000))),
-      1000,
-    );
-    return () => clearInterval(timer);
-  }, [deadline, startedAt, finished]);
+    if (!timed || startedAt === undefined || finished || answered) return;
+    let timer: number;
+    function tick() {
+      const remaining = Math.max(0, deadline - Date.now());
+      setSeconds(Math.ceil(remaining / 1000));
+      if (remaining) timer = window.setTimeout(tick, remaining % 1000 || 1000);
+    }
+    tick();
+    return () => window.clearTimeout(timer);
+  }, [deadline, startedAt, finished, timed, answered]);
 
   useEffect(() => {
     (summary.current ?? feedback.current ?? prompt.current)?.focus();
@@ -75,7 +81,7 @@ function Round({
   useEffect(() => {
     if (!finished || startedAt === undefined || !total || saved.current) return;
     saved.current = true;
-    const endedAt = Math.min(deadline, Date.now());
+    const endedAt = answered?.at ?? deadline;
     setSave("saving");
     void record({
       activityType: "speed_round",
@@ -85,7 +91,7 @@ function Round({
         itemsSeen: total,
         itemsCorrect: score.correct,
         itemsIncorrect: score.wrong,
-        durationSeconds: Math.max(0, Math.floor((endedAt - startedAt) / 1000)),
+        durationSeconds: Math.max(0, Math.floor((endedAt - startedAt - pausedMs) / 1000)),
       },
       startedAt,
       endedAt,
@@ -93,7 +99,7 @@ function Round({
       () => setSave("saved"),
       () => setSave("failed"),
     );
-  }, [finished, total, startedAt, score, deadline, unit, record]);
+  }, [finished, total, startedAt, score, deadline, unit, record, answered, pausedMs]);
 
   function next() {
     if (!deck.current.length) deck.current = shuffleArray(terms);
@@ -106,26 +112,28 @@ function Round({
       answer,
       options: shuffleArray([answer, ...shuffleArray([...others]).slice(0, 3)]),
     });
-    setChoice(undefined);
+    setAnswered(undefined);
   }
 
-  function start() {
+  function start(useTimer = timed) {
     saved.current = false;
     deck.current = [];
     setSave(undefined);
     setScore({ correct: 0, wrong: 0, streak: 0, best: 0 });
     setSeconds(ROUND_SECONDS);
+    setTimed(useTimer);
+    setPausedMs(0);
     setStartedAt(Date.now());
     next();
   }
 
   function answer(option: string, now: number) {
     if (!question || choice !== undefined || finished) return;
-    if (now >= deadline) {
-      setSeconds(0);
-      return;
+    if (timed) {
+      setSeconds(Math.max(0, Math.ceil((deadline - now) / 1000)));
+      if (now >= deadline) return;
     }
-    setChoice(option);
+    setAnswered({ option, at: now });
     if (option === question.answer) {
       const streak = score.streak + 1;
       setScore({
@@ -139,14 +147,26 @@ function Round({
     }
   }
 
-  if (!question) return <Button onClick={start}>Start</Button>;
+  if (!question)
+    return (
+      <div className="flex flex-wrap gap-3">
+        <Button onClick={() => start()}>Start</Button>
+        <Button variant="outline" onClick={() => start(false)}>
+          Untimed
+        </Button>
+      </div>
+    );
   return (
     <>
       {!finished && (
         <div className="flex flex-wrap justify-between gap-3 text-sm">
-          <span role="timer" className="font-semibold tabular-nums">
-            {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}
-          </span>
+          {timed ? (
+            <span role="timer" className="font-semibold tabular-nums">
+              {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}
+            </span>
+          ) : (
+            <span>Untimed</span>
+          )}
           <span>{score.wrong} of 3 mistakes</span>
           <span>{score.streak} correct in a row</span>
           <span>
@@ -197,11 +217,20 @@ function Round({
               {choice === question.answer ? "Correct." : "Incorrect."}
             </p>
           )}
-          {!finished && choice !== undefined && <Button onClick={next}>Next question</Button>}
+          {!finished && answered && (
+            <Button
+              onClick={() => {
+                setPausedMs(pausedMs + (Date.now() - answered.at));
+                next();
+              }}
+            >
+              Next question
+            </Button>
+          )}
         </div>
       )}
       {!finished && (
-        <Button variant="outline" onClick={start}>
+        <Button variant="outline" onClick={() => start()}>
           Reset Game
         </Button>
       )}
@@ -218,7 +247,7 @@ function Round({
           {total > 0 && <p>Your longest streak was {score.best}.</p>}
           {save === "failed" && <p role="alert">The app could not confirm the save.</p>}
           {save === "saved" && <p role="status">Results saved.</p>}
-          <Button disabled={save === "saving"} onClick={start}>
+          <Button disabled={save === "saving"} onClick={() => start()}>
             Play Again
           </Button>
         </section>
