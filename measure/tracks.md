@@ -395,7 +395,7 @@
    Task BM-F verified [the current skill unit](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#current-skill-unit) in two complete Chrome runs. Check the Week 7 load error on the school network.
    Task BM-F verified [Week 7 recovery](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#week-7-recovery) after two failed reads. One saved attempt retained the teacher grade.
    Task BM-F verified [full-year teacher workload](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#teacher-time-for-the-full-year) counts for 100 workbooks and 564 criteria. The school must confirm review times and defense capacity.
-   Task BM-F records [package 1 checks](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#package-1-review-on-30-december-2026) for the [New Year release review](./reports/complete-review-bus-math-2026-12-28.md). The review covers 61 findings. The two failed compatibility checks passed after correction. Claude Code accepted package 1 with three corrections. The [package 2 review](./tracks/graph-node-practice-program_20260907/bm2-package-2.md) covers the corrections and Units 1 to 4 for 4 January. Local checks precede Claude Code review. The school release stays open.
+   Task BM-F records [package 1 checks](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#package-1-review-on-30-december-2026) for the [New Year release review](./reports/complete-review-bus-math-2026-12-28.md). The review covers 61 findings. The two failed compatibility checks passed after correction. Claude Code accepted package 1 with three corrections. The [package 2 review](./tracks/graph-node-practice-program_20260907/bm2-package-2.md) covers the corrections and Units 1 to 4 for 4 January. Claude Code approved package 2. The [package 3 review](./tracks/graph-node-practice-program_20260907/bm2-package-3.md) covers Units 5 to 8, the capstone and the interface checks. See [all 61 results](./tracks/graph-node-practice-program_20260907/plan.md#december-review-results-for-business-math). The school release stays open.
    Task BM-F verified [teacher submission reads](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#teacher-submission-reads) and Lesson 1.7 in local Chrome.
    Task BM-F verified [full-width quiz input](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#full-width-quiz-input) and saved grades on the full-year course.
    Task BM-F verified [missed independent checks](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#missed-independent-checks-on-26-december-2026) in the class report. Teachers can open the individual result. Workbook revisions stay separate.
@@ -497,7 +497,7 @@
    Source: [report](./reports/ui-ux-review-hs-math-2026-12-23.md). No deploy in this track.
    *Link: [./tracks/ui-blockers-hs-math_20261224/](./tracks/ui-blockers-hs-math_20261224/)*
 
-- [~] **Track: Bus Math UI Blockers** — **IN PROGRESS** (PM 2026-12-24)
+- [~] **Track: Bus Math UI Blockers** — **17 checked locally. School acceptance open.** (PM 2026-12-24)
    *Fix the 17 findings of the Bus math UI and UX review that block a student: lesson submit and completion, answer checks, study tools, curriculum links, keyboard use, and teacher actions.*
    Source: [report](./reports/ui-ux-review-bus-math-2026-12-23.md). No deploy in this track.
    *Link: [./tracks/ui-blockers-bus-math_20261224/](./tracks/ui-blockers-bus-math_20261224/)*
@@ -540,7 +540,7 @@ becomes the seed of Track E (see those entries below).
 - [~] **Business Math Review Fixes (2026-09-07)** — 41 local corrections verified. Dependency approval and integration of overlapping changes remain open. See `fixes.md`.
   *Link: [./tracks/business-math-review-fixes_20260907/](./tracks/business-math-review-fixes_20260907/)*
 
-- [ ] **Track: Business Math interface and usability fixes** — **PLANNED** (2026-12-23)
+- [~] **Track: Business Math interface and usability fixes** — **101 checked locally. Policy and school checks open.** (2026-12-23)
   Resolve all 101 [Business Math findings](./reports/ui-ux-review-bus-math-2026-12-23.md). Verify 21 classroom blockers.
   Cover submissions, grading, mastery, navigation and accessibility. Keep live grading and release checks with their existing tracks.
   [Track](./tracks/bm2-ui-ux-remediation_20261223/) · [Specification](./tracks/bm2-ui-ux-remediation_20261223/spec.md) · [Plan](./tracks/bm2-ui-ux-remediation_20261223/plan.md)

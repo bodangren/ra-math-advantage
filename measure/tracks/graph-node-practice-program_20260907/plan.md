@@ -1747,6 +1747,86 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
 - [x] Task BM-D. Commit `54fd1e2bf`. Support teacher decisions by criterion, corrections, revisions and pending reviews.
 - [x] Task BM-E. Commit `b621e49d8`. Connect confirmed evidence to skill history, remediation, review and student and teacher reports.
 
+### Business Math package 3
+
+Claude Code approved package 2 through `8869406f9`. The December setup error remains unexplained. Do not investigate it further. Keep the curriculum, sequence, lesson times and course length. Use synthetic records on a local backend only.
+
+- [x] A. Recalculate Units 5 to 8. Test submissions, retries, teacher plans and the signed-in student path.
+- [x] B. Follow one student and teacher through 13 capstone weeks. Check journals, peer evidence, skill lists, manual grades, the defense and the gradebook.
+- [x] C. Check B3-08, B3-13, B4-17, B4-21, C2-17, C3-05 and C3-25. Record all 61 results.
+- [x] D. Verify both December interface plans against the current application.
+- [x] E. Review all three packages for small cleanup opportunities.
+- [x] Independent challenges found duplicate headings, teacher comment order, full drafts, preview behavior, tab changes and long names. Recheck the corrected paths.
+- [~] Report final serial checks to Claude Code. Await review. Leave package 4 for a separate request.
+
+### December review results for Business Math
+
+These 61 rows replace the earlier interim results. The scope is Business Math. A fixed item passed its local checks. The [package 3 evidence](./bm2-package-3.md) separates local checks from school acceptance.
+
+| Identifier | Result | Commit | Check or remaining action |
+| --- | --- | --- | --- |
+| B2-auth-01 | Partial | bb12658c1 | Local Worker password operations passed. Test the deployed Worker after approval. |
+| B2-auth-02 | Fixed | 145c18552 | Production builds refuse demo sessions. |
+| B2-auth-03 | Fixed | a88e59c6d | Empty and demo-only school setup passed. The earlier error remains unexplained. |
+| B2-auth-04 | Fixed | a8cccfc71 | Twenty-five accounts can sign in behind one address. Failures count per account. |
+| B2-auth-05 | Fixed | 49c2b0b7d | Reset and change revoke earlier sessions. |
+| B2-auth-10 | Fixed | 68ae9f860 | Invalid sessions clear the stale cookie. |
+| B2-auth-11 | Fixed | c008af50d | Login cleanup runs without a signed-in operator. |
+| B2-auth-12 | Fixed | 976b8fce9 | Export tests neutralize spreadsheet formula prefixes. |
+| B3-04 | Fixed locally | 4246b9a2b | Thirteen synthetic records matched after restore. School recovery remains a release check. |
+| B3-05 | Open | No Business Math commit | The workflow still deploys the Worker alone. The workflow owner must coordinate backend publication. |
+| B3-08 | Fixed | 559065099 | Dashboard reads use indexed versions. Tests omit drafts and orphan phases. |
+| B3-11 | Fixed | 4246b9a2b | Changed answer keys require a new version. Text updates preserve history. |
+| B3-13 | Partial | c008af50d, 8c35c45b8 | Both rate limits expire. Keep old tables until their owner confirms no records. High school jobs are outside this app. |
+| B4-05 | Fixed | 81591e7bd | Keyboard checks cover result and phase focus. |
+| B4-07 | Fixed | 0f19cfca0, e804c7adc | Back warns. Returning lesson tabs check the account. |
+| B4-08 | Fixed | c612e302c, 81591e7bd | Event choices wrap at phone width. |
+| B4-09 | Fixed | 976b8fce9 | The gradebook scrolls inside its table. |
+| B4-15 | Fixed | b79d66a79, 945a1b64d | Theme tests cover lesson and teacher panels. |
+| B4-16 | Fixed | c612e302c, 81591e7bd | Amount fields expose readable labels. |
+| B4-17 | Fixed | 3b476fb6d, ac5538695 | Student and teacher lesson tabs use lesson titles. Other course pages have short titles. |
+| B4-18 | Fixed | b79d66a79 | Contrast checks cover small labels. |
+| B4-21 | Fixed in shared code | 523e54f01 | Overflow adds a tab stop and cue. Eleven renderer tests passed. No new high school browser scan. |
+| B4-22 | Fixed | b79d66a79 | Small screens contain formula tips and balance displays. |
+| B5-01 | Fixed | a8de366c3 | Written cells accept leading signs. |
+| B5-02 | Fixed | f0339159b | Percentage checks accept matching units only. |
+| B5-03 | Fixed | 4246b9a2b | Corrected the Lesson 1.2 total. |
+| B5-04 | Fixed | e30d4ee29 | Workbook amount parsing accepts valid currency and grouping. |
+| B5-05 | Fixed | 4246b9a2b | The retry instruction matches the answer order. |
+| C2-01 | Fixed | a8de366c3 | A dash can start a written response. |
+| C2-02 | Fixed | e30d4ee29 | Formatted amounts contribute to sums. |
+| C2-03 | Fixed | 0f19cfca0, e804c7adc | Journals and critiques warn before leaving. A failed return check keeps text hidden for retry. |
+| C2-04 | Fixed | 12abe0bf0 | Workbook navigation reaches editable cells on phones. |
+| C2-05 | Fixed | c612e302c | Retry preserves correct blanks and shows part marks. |
+| C2-06 | Fixed | e30d4ee29 | All 155 published numeric items have correct and incorrect input checks. |
+| C2-07 | Fixed | c612e302c, 81591e7bd | Equation answer rows fit narrow screens. |
+| C2-08 | Fixed | c612e302c | Grouped amounts work. Missing fields have feedback. |
+| C2-09 | Fixed | c612e302c | An incorrect event identifies missed fields. |
+| C2-10 | Fixed | 12abe0bf0 | Partial submissions require confirmation. Empty work fails. |
+| C2-11 | Fixed | c612e302c, 81591e7bd | Feedback receives keyboard focus. |
+| C2-12 | Fixed | c612e302c | Each blank has a label. Empty answers fail. |
+| C2-13 | Fixed | 12abe0bf0 | Workbook fields distinguish editable and locked cells. |
+| C2-14 | Fixed | 81591e7bd, f7b3ec454 | Notebook categories and directions match the activity. |
+| C2-15 | Fixed | b79d66a79 | The Lesson 1.6 formula fits its panel. |
+| C2-16 | Fixed | c612e302c, f7b3ec454 | Reload restores answers and distinguishes drafts from submissions. |
+| C2-17 | Fixed | c08c7c520, 3fbca44ec | Touch targets in the sampled lesson, critique and formula bar measured 44 pixels high. |
+| C2-18 | Fixed | ea4d148ce | Speed Round pauses for feedback and supports untimed play. |
+| C2-19 | Fixed | b79d66a79 | Static callouts no longer announce alerts. |
+| C2-20 | Fixed | b79d66a79 | Dark theme error badges use contrasting text. |
+| C2-21 | Fixed | 81591e7bd | The balance display keeps each amount together. |
+| C2-22 | Fixed | 9ddf08fad, f7b3ec454 | Headers and status messages describe the current activity. |
+| C3-04 | Fixed | 976b8fce9 | Gradebook width checks cover the phone and laptop. |
+| C3-05 | Fixed | c08c7c520 | The Worker build includes DM Sans, Lora and Fira Code with their licenses. |
+| C3-09 | Fixed | 54988a069 | The teacher header links to class tools. |
+| C3-10 | Fixed | b79d66a79 | Input borders use the stronger theme token. |
+| C3-12 | Fixed | b79d66a79, 945a1b64d | Teacher feedback uses theme backgrounds. |
+| C3-15 | Fixed | 54988a069, ac5538695 | Missing pages and sign-in errors offer recovery links. |
+| C3-16 | Fixed | 54988a069 | Home cards use the unit names. |
+| C3-19 | Fixed | 145c18552 | The sign-in form omits demo credentials. |
+| C3-21 | Fixed | b79d66a79 | Small colored text uses the revised foreground. |
+| C3-23 | Fixed | 54988a069, 585b441f9 | Role tests check the footer and omit empty sections. |
+| C3-25 | Fixed | c08c7c520 | Design colors match the theme. Serif headings use Lora. Workbook cards keep a visible edge. |
+
 ### Business Math package 2 for 4 January 2027
 
 Claude Code accepted package 1 through `7aaae13ae` with three corrections. Complete these first. Keep all published times, lesson order, pacing, course length and curriculum. Correct verified defects only. Use local Convex backends with synthetic records. Keep package 3 and release work separate.
@@ -1758,7 +1838,7 @@ Claude Code accepted package 1 through `7aaae13ae` with three corrections. Compl
 - [x] C. Rehearse setup through reset for one class of 25 on the local starting state. Include cards, Lesson 1.1, manual review and gradebook.
 - [x] D. Check B4-05, B4-09 with C3-04, B4-15, B4-18, C2-14, C2-15 with B4-22, C2-18 through C2-22, C3-09, C3-10, C3-12, C3-15, C3-16, C3-21, C3-23 and B2-auth-12.
 - [x] Independent challenge. See the [lesson checks and classroom decisions](./bm2-package-2.md). The challenge found a session race, a second Back prompt and a timer delay. The corrections passed repeat checks.
-- [~] Submit final checks on the committed revision to Claude Code. Wait for acceptance before package 3. Keep live school sign-in and release approval open.
+- [x] Claude Code approved the final checks on `8869406f9`. All 4,000 tests passed. Keep live school sign-in and release approval open.
 
 ### New Year release checks for Business Math
 
@@ -1782,7 +1862,7 @@ See the [local tests and live Worker procedure](./bm2-classroom.md#package-1-rev
 - [x] B3-11, B5-03 and B5-05. `4246b9a` removed the public repair mutation and corrected two Unit 1 paragraphs. Earlier attempts and phase IDs stay unchanged.
 - [x] The first full suite found two failures. Commit `68ae9f8` reused the current active session check. Commit `e7236da` selected the current AP rate trend projection. All ten focused checks passed. Repeat the release checks on the final revision.
 - [x] `8eec253` verified a single inequality in all three preview modes after the shared component change.
-- [ ] Complete remaining Business Math items by report section. Check B2-auth-12, B3-08 and the remaining B3-13 work. Check B4-05, B4-09 with C3-04, B4-15, B4-17, B4-18, B4-21 and B4-22 with C2-15. Check C2-14 and C2-17 to C2-22. Check C3-05, C3-09, C3-10, C3-12, C3-15, C3-16, C3-21, C3-23 and C3-25. Record shared items for the other owner.
+- [x] See [all 61 current results](#december-review-results-for-business-math). Keep the live check, workflow and old-table decisions open.
 
 - [~] Task BM-F. Commit `c3c45ee79` records the defense. Commit `6115e245a` corrects the time estimates. Verify the timetable, accessibility, review workload and shared-network sign-in.
   - [x] Commit `f021e38c5`. Verify [teacher submission reads](./bm2-classroom.md#teacher-submission-reads) and defense recovery. Commit `45b5b3206` checks the guided submission and independent workbook in Lesson 1.7.
