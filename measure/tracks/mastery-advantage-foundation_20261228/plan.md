@@ -4,6 +4,24 @@ Status: in progress. Daniel approved Decisions 1 to 5 on 28 December 2026. Read 
 
 The [series goal](./goal.md) covers all units of all four courses. Daniel confirmed this scope on 29 December. Each teacher report must show the objectives learned from skill practice. This is one requirement of the complete series. The earlier stop after the link proposals no longer applies. Curriculum approval and release approval remain separate.
 
+## Class approval for 4 January 2027
+
+- [x] Check the [nine findings from review 10](./codex-review-10.md#2-new-findings) on the shared app. Start from the handoff at `aa77fe102`.
+  - `3cfb9b797` updates the three earlier Independent exercises. Existing activity IDs, local edits, work and progress remain intact.
+  - `84b182115` checks units, percentages, fractions, decimal places, coefficients, mixed numbers, variable case and polynomial syntax. It aligns the two Lesson 6.5 paper keys with the requested precision.
+  - `b964a0b15` preserves earlier results and shows saved typed answers when the choices change.
+  - `a0b284c78` specifies the graph scale. It keeps valid earlier evidence. The reviewers repeated the IM2, IM3, AP and concurrent simulations from [section 10](./codex-review-10.md#10-exact-conditions-for-approval).
+- [x] [Review 11](./codex-review-11.md) approved the four courses for 4 January. The reviewers verified corrections in IM3 after the full test suite exposed graph and rounding errors. This approval applies to the local courses.
+- [x] Complete six maintenance tasks after review 11.
+  1. `b61d65c14` uses midnight in Bangkok for the teacher practice count and streaks.
+  2. `fec00096b` removes six unused views and their component tests. The access checks remain. The earlier note named only two examples. Commit history also shows that three obsolete gradebook and practice views had already been removed.
+  3. `5d4ee932d` reports checked results in words in the private teacher export. Unchecked results stay blank. The account backup retains the underlying attempts.
+  4. `6cf045810` uses the shared math parser on both screens. The comparison covered 2,080 IM3 strings. Escape literal dollar signs when a price could be read as a formula.
+  5. `a03c8dcc0` corrects all six search commands. Each command matched a test example.
+  6. The [registry](../../tracks.md) keeps 37 open entries in order. The [archive](../../completed-tracks.md) keeps 238 checked entries. The comparison found no missing entries or notes. The architecture linkage test passed.
+- [x] Local verification on 30 December. All 1,160 high school test files passed with 23,204 passes and six skips. Three skips use deliberately broken layouts. Two cover symbolic equivalence. One requires local AP source files. The shared lesson renderer passed 67 tests. Local Chrome passed 45 tests without retries. It skipped three deliberately broken layouts. Formatting, lint, type checks, the architecture checks and both builds passed. The app build still reports automatic route classification limits.
+- [ ] Complete the [school checks](#phase-7-acceptance) and [teacher review of prerequisite links](./proposed-links/current-sample.md). A teacher must check full drawings and written proofs. Verify the second teacher at school. Check for earlier version 11 answers on an authorized restore. Daniel must authorize any push, production change or release.
+
 The phases follow the dependencies: rules → graph → evidence → mastery → next question → reports.
 Each task gives the result to prove and the files that it owns. Two tasks with a common file do not run at the same time.
 A task is complete when its result is shown with a student example through the real server function. A passing schema or a count is not enough.
