@@ -22,7 +22,7 @@ it("keeps the complete IM1 3.1 choices visible after marking a wrong temperature
         ...item,
         skillId,
         form: 1,
-        version: 10,
+        version: 11,
         reason: "class",
         title: "Variables",
       }}
@@ -56,7 +56,7 @@ it("sends the displayed version and shows only submitted work after a student sk
       question={{
         skillId: "add",
         title: "Addition",
-        version: 10,
+        version: 11,
         form: 2,
         reason: "repair",
         prompt: "Find 3 + 4.",
@@ -73,7 +73,7 @@ it("sends the displayed version and shows only submitted work after a student sk
   expect(JSON.parse(String(save.mock.calls[0][1].body))).toEqual({
     courseKey: "im1",
     skillId: "add",
-    version: 10,
+    version: 11,
     form: 2,
     answers: [],
   });

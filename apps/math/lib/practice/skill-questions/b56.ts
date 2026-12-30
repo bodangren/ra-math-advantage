@@ -1166,7 +1166,10 @@ const rationalModels = rotate(
         ["R", each],
         ["K", free],
         ["Smallest n in the domain", free + 1],
-        [`S(${n}) in dollars`, (fixed + each * n) / (n - free)],
+        [
+          `S(${n}) in dollars, to the nearest cent`,
+          Math.round((100 * (fixed + each * n)) / (n - free)) / 100,
+        ],
       ],
       "The fixed cost and the cost of all n items count. Only some of the items are sold. Divide the total cost by the number that is sold.",
     );

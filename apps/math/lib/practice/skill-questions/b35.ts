@@ -1632,7 +1632,7 @@ const partialInformation = rotate(
       [
         ["Number of values in the main group", p.n - p.ends.length],
         [
-          "Width of the empty space between the main group and the nearest extreme value",
+          "Distance from the interval with most of the values to the nearest extreme value",
           kind === 1 ? p.low - p.ends[0] : p.ends[p.ends.length - 1] - p.high,
         ],
         pick("Position of the main group in the graph", SIDES, SIDES[[2, 1, 0][kind]]),

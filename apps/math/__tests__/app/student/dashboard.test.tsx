@@ -424,7 +424,7 @@ it("shows the AP review in Daily Practice even if there are no older lesson card
     question: {
       skillId: "period",
       form: 1,
-      version: 10,
+      version: 11,
       reason: "review",
       title: "Period",
       prompt: "Find the period.",

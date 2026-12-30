@@ -1764,6 +1764,8 @@ const measurements = (i: number, greatest: number) => {
   return { text, start, width, list, low: Math.min(...list), high: Math.max(...list) };
 };
 const LOWER_INCLUDED = "Each interval includes its lower end but not its upper end.";
+const NO_GAPS =
+  "The intervals follow each other without a gap. Count each interval, also if it has no value. The last interval contains the greatest value.";
 const interval = (low: number, high: number, last = "<") => `${num(low)} ≤ x ${last} ${num(high)}`;
 const PLAN_CHECK = [
   "One or more values are in no interval",
@@ -1779,7 +1781,7 @@ const histogramIntervals = rotate(
     const { text, start, width, list, low, high } = measurements(i, top);
     const count = Math.floor(top) + 1;
     return q(
-      `${text}, are ${list.map(num).join(", ")}. You make a histogram with intervals of width ${num(width)}. The first interval starts at ${num(start)}. ${LOWER_INCLUDED} Use only the intervals that you need to include all the values.`,
+      `${text}, are ${list.map(num).join(", ")}. You make a histogram with intervals of width ${num(width)}. The first interval starts at ${num(start)}. ${LOWER_INCLUDED} ${NO_GAPS}`,
       [
         ["Least value", low],
         ["Greatest value", high],
@@ -1816,11 +1818,11 @@ const histogramIntervals = rotate(
     const { text, start, width, list, high } = measurements(3 * i + 1, count - 0.8 + 0.2 * (i % 3));
     const widths = [width / 2, width, 2 * width, 4 * width].map(tidy);
     return q(
-      `${text}, are ${list.map(num).join(", ")}. You want a histogram with 5 to 8 intervals. The first interval starts at ${num(start)}. ${LOWER_INCLUDED} You can use the widths ${joined(widths.map(num))}. Only one of these widths is correct.`,
+      `${text}, are ${list.map(num).join(", ")}. You want a histogram with 5 to 8 intervals. The first interval starts at ${num(start)}. ${LOWER_INCLUDED} ${NO_GAPS} You can use the widths ${joined(widths.map(num))}. Only one of these widths is correct.`,
       [
         ["Greatest value", high],
         ["Correct width", width],
-        ["Number of intervals that you need", count],
+        ["Number of intervals", count],
         ["Upper end of the last interval", tidy(start + width * count)],
       ],
       "Subtract the start from the greatest value. Divide this distance by each width to estimate the number of intervals.",

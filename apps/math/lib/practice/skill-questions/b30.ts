@@ -1379,7 +1379,7 @@ const twoFactors = firstRows(() =>
 const equationsOf = ([p1, q1, p2, q2, x, y]: number[]) =>
   `${standard(through(p1, q1, x, y))} and ${standard(through(p2, q2, x, y))}`;
 const SMALLEST =
-  "Use the smallest possible positive whole number for the first equation. The factor for the second equation can be negative.";
+  "Use only integers as factors. Use the smallest possible positive integer for the first equation. The factor for the second equation can be negative.";
 const scaleFactors = rotate(
   (i) => {
     // One equation needs a factor. The roles of x and y change.

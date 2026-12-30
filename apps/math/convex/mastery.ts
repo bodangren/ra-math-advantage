@@ -38,7 +38,7 @@ import { studentStartUnit } from "./lib/class_start";
 import { activeLessonAssignments } from "./teacher/content_authoring";
 
 /** Increase this number when a change gives a form another question or another key. */
-export const VERSION = 10;
+export const VERSION = 11;
 
 /** Before version 9, a calculator alone could give all answers in some forms of these skills. */
 const METHOD_ADDED = new Set([
@@ -75,6 +75,23 @@ const METHOD_ADDED = new Set([
   "math.us-hs.skill.multiply-square-roots-of-negative-numbers",
 ]);
 
+/** Version 11 corrects a fact, a choice or a key. A correct student could get an incorrect result. */
+const FACTS_CORRECTED = new Set([
+  "math.us-hs.skill.solve-and-compound-inequalities-as-intersections",
+  "math.us-hs.skill.solve-or-compound-inequalities-as-unions",
+  "math.us-hs.skill.select-equation-scale-factors-for-elimination",
+  "math.us-hs.skill.write-a-transformed-exponential-equation-from-a-verbal-description",
+  "math.us-hs.skill.write-a-compound-interest-model-from-financial-terms",
+  "math.us-hs.skill.choose-histogram-intervals-for-measurement-data",
+  "math.us-hs.skill.compare-sampling-frames-for-bias",
+  "math.us-hs.skill.identify-bias-in-survey-wording",
+  "math.us-hs.skill.apply-geometric-postulates-about-points-lines-and-planes-to",
+  "math.us-hs.skill.write-a-segment-addition-equation-or-statement-from-betweenness",
+  "math.us-hs.skill.find-the-geometric-mean-between-two-numbers-and-write-simila",
+  "math.us-hs.skill.interpret-zeros-of-a-quadratic-function-in-real-world-contex",
+  "math.us-hs.skill.construct-a-rational-model-from-context",
+]);
+
 /** The second copy of a proof has other point names, another layout or another wrong reason. */
 const PROOFS = new Set([
   "math.us-hs.skill.prove-triangle-congruence-with-the-sas-postulate",
@@ -86,6 +103,14 @@ const PROOFS = new Set([
 function showsRequiredWork(id: string, form: number, parts: number, version: number) {
   if (PROOFS.has(id) && isInLessons(id, form)) return false;
   if (version < 9 && METHOD_ADDED.has(id)) return false;
+  if (version < 11 && FACTS_CORRECTED.has(id)) return false;
+  // This proof plan counted 0 given pairs. The correct count is 1.
+  if (
+    version < 11 &&
+    form === 13 &&
+    id === "math.us-hs.skill.prove-triangle-congruence-with-the-sas-postulate"
+  )
+    return false;
   // The temperature forms did not give the least period, thus a second model was correct.
   if (
     version < 10 &&

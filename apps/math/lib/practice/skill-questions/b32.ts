@@ -850,7 +850,7 @@ const equivalents = (seed: number): Question => {
 // ---------- 276: equation from a description ----------
 
 const FORM = (base: string, power: string) =>
-  `Write the new rule as g(x) = a(${base})^(${power}) + k.`;
+  `Write the new rule as g(x) = a(${base})^(${power}) + k. Use h for the horizontal move only. Do not combine it with a.`;
 const stretchWords = (s: number) =>
   `${s > 1 ? "Stretch" : "Compress"} it vertically by a factor of ${frac(s)}.`;
 const writeRule = rotate(
@@ -1207,7 +1207,7 @@ const compoundModel = rotate(
     const r = at([6, 3.2, 0.9, 11, 4.8, 7.5, 1.2, 9.6, 2.4], i);
     const P = 250 * (3 + ((i * 5) % 12));
     return q(
-      `${at(savers, i + 3)} borrows $${num(P)}. The loan has ${r}% annual interest, compounded ${when[0]}. There are no payments. Write the debt after t years as A = P(B)^(kt). Then find the debt after one compounding period.`,
+      `${at(savers, i + 3)} borrows $${num(P)}. The loan has ${r}% annual interest, compounded ${when[0]}. There are no payments. Write the debt after t years as A = P(B)^(kt). B is the factor for one compounding period. Then find the debt after one compounding period.`,
       [
         ["P", P],
         ["B, to the nearest millionth", round(1 + r / 100 / when[1], 6)],
@@ -1237,7 +1237,7 @@ const compoundModel = rotate(
     );
     const P = 600 + ((i * 5) % 12) * 450;
     return q(
-      `A bank adds ${percent}% interest at the end of each ${when[2]}. The first deposit is $${num(P)}.${inYear(when)} Write the balance after t years as A = P(B)^(kt). Then find the exponent for 3 years.`,
+      `A bank adds ${percent}% interest at the end of each ${when[2]}. The first deposit is $${num(P)}.${inYear(when)} Write the balance after t years as A = P(B)^(kt). B is the factor for one compounding period. Then find the exponent for 3 years.`,
       [
         ["P", P],
         ["B, as an exact decimal", round(1 + percent / 100, 9)],

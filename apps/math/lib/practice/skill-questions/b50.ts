@@ -1730,16 +1730,15 @@ const quadraticRootsInContext = rotate(
     const cs = quadratic(a, p, r);
     const unit = a === -5 ? "meters" : "feet";
     const [point, meaning] = at(POINTS, i);
+    // If the highest point is at t = 0, the ball also leaves the roof there.
+    const same = p === -r ? [POINTS[1][1], POINTS[3][1]].filter((x) => x !== meaning) : [];
+    const options = POINTS.map((x) => x[1]).filter((x) => same.length !== 1 || x !== same[0]);
     return q(
       `A person throws a ball from a roof at t = 0. Its height after t seconds is h = ${poly(cs, "t")} ${unit}. The graph shows h for all values of t in the window. Use the graph and the rule. Point P is ${point}.`,
       [
         ["Time when the ball hits the ground (seconds)", r],
         [`Height of the roof (${unit})`, cs[2]],
-        pick(
-          "What point P shows",
-          POINTS.map((x) => x[1]),
-          meaning,
-        ),
+        pick("What point P shows", options, meaning),
       ],
       "The height is 0 at the ground. Find the zeros of the graph. Then decide which zero is possible for a time after the throw.",
       zerosChart(

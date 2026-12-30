@@ -579,7 +579,7 @@ const transformations = rotate(
       i,
     );
     return q(
-      `${who} f(x) = ${moved(a, h, k, true)} ${unit} at a horizontal distance of x ${place}. The parent function is y = x². Use the transformations to find the ${end} point. Then use the model.`,
+      `${who} f(x) = ${moved(a, h, k, true)} ${unit} at a horizontal distance of x ${place}.${Math.min(h, x) < 0 ? ` A negative x is to the left of ${place.replace(/^.* of an? /, "the ")}.` : ""} The parent function is y = x². Use the transformations to find the ${end} point. Then use the model.`,
       [
         [`Height of the ${end} point, in ${unit}`, k],
         [`Value of x at the ${end} point`, h],

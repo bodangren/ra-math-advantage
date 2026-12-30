@@ -2291,7 +2291,7 @@ const samplesAndPopulations = rotate(
 // ---------- 190, 194 and 196: compound inequalities ----------
 
 type Sign = "<" | "≤" | ">" | "≥";
-type Simple = { text: string; sign: Sign; k: number };
+type Simple = { text: string; v: string; sign: Sign; k: number };
 const FLIP: Record<Sign, Sign> = { "<": ">", "≤": "≥", ">": "<", "≥": "≤" };
 const holds = ({ sign, k }: Simple, x: number) =>
   sign === "<" ? x < k : sign === "≤" ? x <= k : sign === ">" ? x > k : x >= k;
@@ -2306,7 +2306,7 @@ const inequality = (v: string, sign: Sign, k: number, i: number): Simple => {
     () => `${lin(1, v, b)} ${sign} ${num(k + b)}`,
   ];
   const style = i % 4 === 2 && !Number.isInteger(k / a) ? 0 : i % 4;
-  return { text: texts[style](), sign, k };
+  return { text: texts[style](), v, sign, k };
 };
 /** The same solution, but the variable is on both sides. */
 const bothSides = (v: string, sign: Sign, k: number, i: number): Simple => {
@@ -2316,7 +2316,7 @@ const bothSides = (v: string, sign: Sign, k: number, i: number): Simple => {
     i % 2
       ? `${lin(a, v, b)} ${FLIP[sign]} ${lin(a + g, v, b - g * k)}`
       : `${lin(a + g, v, b)} ${sign} ${lin(a, v, g * k + b)}`;
-  return { text, sign, k };
+  return { text, v, sign, k };
 };
 type Pair = [Simple, Simple];
 const LETTERS = ["x", "h", "n", "y", "w", "c", "t", "m"];
@@ -2335,18 +2335,10 @@ const compoundPair = (i: number, lowSign: "<" | ">", highSign: "<" | ">"): Pair 
   ];
   return Math.floor(i / 3) % 2 ? [pair[1], pair[0]] : pair;
 };
-const SETS = [
-  "Only the numbers between the two boundaries",
-  "Only the numbers below the smaller boundary and the numbers above the larger boundary",
-  "All numbers on the left side of one boundary",
-  "All numbers on the right side of one boundary",
-  "No solution",
-  "All real numbers",
-];
 type Word = "and" | "or";
 const member = ([a, b]: Pair, word: Word, x: number) =>
   word === "and" ? holds(a, x) && holds(b, x) : holds(a, x) || holds(b, x);
-/** The number of the solution set in SETS. */
+/** The number of the solution set in SHADED. It does not describe the boundary points. */
 const setNumber = (pair: Pair, word: Word) => {
   const [low, high] = [pair[0].k, pair[1].k].sort((a, b) => a - b);
   const [left, middle, right] = [low - 1, (low + high) / 2, high + 1].map((x) =>
@@ -2355,6 +2347,42 @@ const setNumber = (pair: Pair, word: Word) => {
   if (left) return right ? (middle ? 5 : 1) : 2;
   return right ? 3 : middle ? 0 : 4;
 };
+const OTHER_END: Record<Sign, Sign> = { "<": "≤", "≤": "<", ">": "≥", "≥": ">" };
+/** Solution sets with the symbols and boundaries of the two inequalities. The first one is correct. */
+const solutionSets = (pair: Pair, word: Word) => {
+  const [low, high] = pair[0].k < pair[1].k ? pair : [pair[1], pair[0]];
+  const toward = (sign: Sign, up: boolean) => (/[>≥]/.test(sign) === up ? sign : FLIP[sign]);
+  const ray = ({ v, k }: Simple, sign: Sign) => `${v} ${sign} ${num(k)}`;
+  const between = (a: Sign, b: Sign) =>
+    `${num(low.k)} ${FLIP[toward(a, true)]} ${low.v} ${toward(b, false)} ${num(high.k)}`;
+  const outside = (a: Sign, b: Sign) =>
+    `${ray(low, toward(a, false))} or ${ray(high, toward(b, true))}`;
+  /** The set with the correct ends, and the same set with the other type of ends. */
+  const both = (set: (a: Sign, b: Sign) => string) => [
+    set(low.sign, high.sign),
+    set(OTHER_END[low.sign], OTHER_END[high.sign]),
+  ];
+  const none = "No solution";
+  const all = "All real numbers";
+  const [middle, sides] = [both(between), both(outside)];
+  const [small, large] = [both((a) => ray(low, a)), both((_, b) => ray(high, b))];
+  switch (setNumber(pair, word)) {
+    case 0:
+      return [...middle, ...sides, none, all];
+    case 1:
+      return [...sides, ...middle, none, all];
+    case 4:
+      return [none, all, ...middle, ...sides];
+    case 5:
+      return [all, none, ...middle, ...sides];
+    default: {
+      const isLow = [-1, 0, 1].every(
+        (d) => member(pair, word, low.k + d / 4) === holds(low, low.k + d / 4),
+      );
+      return [...(isLow ? [...small, ...large] : [...large, ...small]), none, all];
+    }
+  }
+};
 const integers = Array.from({ length: 21 }, (_, k) => k - 10);
 const solveCompound = (pair: Pair, word: Word) =>
   q(
@@ -2362,7 +2390,11 @@ const solveCompound = (pair: Pair, word: Word) =>
     [
       ["Boundary number of the first inequality", pair[0].k],
       ["Boundary number of the second inequality", pair[1].k],
-      oneOf("Solution set of the compound inequality", SETS[setNumber(pair, word)], SETS),
+      oneOf(
+        "Solution set of the compound inequality",
+        solutionSets(pair, word)[0],
+        solutionSets(pair, word),
+      ),
       [
         "How many integers from −10 to 10 (with −10 and 10) are solutions?",
         integers.filter((x) => member(pair, word, x)).length,
@@ -2408,7 +2440,7 @@ const mark = (pair: Pair, word: Word, x: number) => {
 };
 const graphCompound = (pair: Pair) =>
   q(
-    `Inequality A is ${pair[0].text}. Inequality B is ${pair[1].text}. Solve each inequality. Draw the graph of “A and B” on one number line. Draw the graph of “A or B” on a second number line. Describe the two graphs.`,
+    `Inequality A is ${pair[0].text}. Inequality B is ${pair[1].text}. Solve each inequality. Draw the graph of “A and B” on one number line. Draw the graph of “A or B” on a second number line. Describe the two graphs. The descriptions of the shaded parts do not include the boundary points. The circles show these points.`,
     [
       ["Boundary number of inequality A", pair[0].k],
       ["Boundary number of inequality B", pair[1].k],

@@ -2116,7 +2116,12 @@ const surveyWording = rotate(
     return q(
       `A survey asks: "${text}" Identify potential bias in this wording.`,
       [
-        pick("Main problem in the wording", WORDING, WORDING[kind]),
+        // The sentence about other people is also a statement before the question.
+        pick(
+          "Main problem in the wording",
+          WORDING.filter((_, k) => kind !== 2 || k > 0),
+          WORDING[kind],
+        ),
         pick("Side that the wording favors", SIDES, kind === 3 ? SIDES[2] : SIDES[good ? 0 : 1]),
         pick("Neutral question on this subject", [neutral, ...biased], neutral),
       ],
