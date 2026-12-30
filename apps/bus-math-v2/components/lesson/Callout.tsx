@@ -47,7 +47,7 @@ const variantConfig = {
  * Renders a styled callout box for tips, warnings, examples, or key insights.
  *
  * @param props - Variant type, content text, and optional className
- * @returns A themed callout alert component
+ * @returns A themed callout note component
  */
 export function Callout({ variant, content, className }: CalloutProps) {
   const config = variantConfig[variant];
@@ -61,7 +61,7 @@ export function Callout({ variant, content, className }: CalloutProps) {
         config.borderColor,
         className,
       )}
-      role="alert"
+      role="note"
       aria-label={config.title}
     >
       <div className="flex gap-3">

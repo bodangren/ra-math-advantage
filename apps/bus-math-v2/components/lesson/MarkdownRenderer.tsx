@@ -32,7 +32,7 @@ const PROSE_CLASSES = [
 
   // Inline code — accent-colored chip
   "prose-code:before:content-none prose-code:after:content-none",
-  "prose-code:bg-primary/10 prose-code:text-primary prose-code:font-semibold",
+  "prose-code:bg-primary/10 prose-code:text-foreground prose-code:font-semibold",
   "prose-code:rounded prose-code:[overflow-wrap:anywhere] prose-code:px-1.5 prose-code:py-0.5 prose-code:text-[0.85em]",
 
   // Blockquotes — left border with accent background
@@ -58,7 +58,7 @@ const components: Components = {
       <table className="m-0 w-full text-sm">{children}</table>
     </div>
   ),
-  thead: ({ children }) => <thead className="bg-primary/10 text-primary">{children}</thead>,
+  thead: ({ children }) => <thead className="bg-primary/10 text-foreground">{children}</thead>,
   th: ({ children }) => (
     <th className="px-4 py-2.5 text-left font-semibold text-xs uppercase tracking-wider border-b border-border">
       {children}

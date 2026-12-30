@@ -126,10 +126,10 @@ function StepButton({ phase, isCurrent, onClick, compact = false }: StepButtonPr
   const effectiveStatus = isCurrent && phase.status === "available" ? "current" : phase.status;
 
   const statusColors = {
-    completed: "bg-green-600 text-white border-green-600",
-    current: "bg-blue-600 text-white border-blue-600",
-    available: "bg-white text-gray-700 border-gray-300 hover:border-blue-400",
-    locked: "bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed",
+    completed: "bg-green-800 text-white border-green-800",
+    current: "bg-blue-700 text-white border-blue-700",
+    available: "bg-card text-foreground border-input hover:border-primary",
+    locked: "bg-muted text-muted-foreground border-border cursor-not-allowed",
   };
 
   const tooltipText = isLocked ? "Complete previous phase to unlock" : phase.title;
@@ -173,7 +173,7 @@ interface StepConnectorProps {
 function StepConnector({ completed }: StepConnectorProps) {
   return (
     <div
-      className={cn("h-0.5 flex-1 transition-colors", completed ? "bg-green-600" : "bg-gray-300")}
+      className={cn("h-0.5 flex-1 transition-colors", completed ? "bg-primary" : "bg-border")}
       aria-hidden="true"
     />
   );

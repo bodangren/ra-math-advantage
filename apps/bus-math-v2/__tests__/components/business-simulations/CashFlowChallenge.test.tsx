@@ -75,7 +75,10 @@ describe("CashFlowChallenge", () => {
   it("displays initial cash position from activity props", () => {
     render(<CashFlowChallenge activity={mockActivity} />);
 
-    expect(screen.getByText("$25,000")).toBeInTheDocument();
+    expect(screen.getByText("$25,000")).toHaveClass("text-green-800", "dark:text-green-200");
+    expect(screen.getByText("Cash Position").closest(".rounded-xl")).toHaveClass(
+      "dark:bg-green-950",
+    );
   });
 
   it("displays day counter from initial state", () => {

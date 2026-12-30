@@ -27,19 +27,19 @@ export function ErrorFallback({
 }: ErrorFallbackProps) {
   return (
     <div className="min-h-[50vh] flex items-center justify-center p-4">
-      <Card className="max-w-lg w-full border-red-200 bg-red-50">
+      <Card className="max-w-lg w-full border-destructive">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-red-800">
-            <AlertTriangle className="h-5 w-5 text-red-600" />
+          <CardTitle className="flex items-center gap-2 text-destructive">
+            <AlertTriangle className="h-5 w-5 text-destructive" />
             {title}
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-red-700">{description}</p>
+          <p className="text-sm text-foreground">{description}</p>
           {process.env.NODE_ENV === "development" && error && (
             <details className="mt-4">
-              <summary className="text-xs cursor-pointer text-red-800">Error details</summary>
-              <pre className="text-xs mt-2 p-2 bg-red-100 rounded overflow-auto text-red-900">
+              <summary className="text-xs cursor-pointer text-destructive">Error details</summary>
+              <pre className="text-xs mt-2 p-2 bg-muted rounded overflow-auto text-foreground">
                 {error.message}
                 {"\n"}
                 {error.stack}

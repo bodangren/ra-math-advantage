@@ -14,6 +14,14 @@ const mockPhases: StepperPhase[] = [
 ];
 
 describe("LessonStepper", () => {
+  it("uses the theme for available and locked phases", () => {
+    render(<LessonStepper phases={mockPhases} currentPhase={2} />);
+    for (const button of screen.getAllByLabelText("Phase 3: Practice"))
+      expect(button).toHaveClass("bg-card", "text-foreground");
+    for (const button of screen.getAllByLabelText("Phase 4: Application"))
+      expect(button).toHaveClass("bg-muted", "text-muted-foreground");
+  });
+
   it("renders all phase steps with correct labels", () => {
     render(<LessonStepper phases={mockPhases} currentPhase={2} />);
 

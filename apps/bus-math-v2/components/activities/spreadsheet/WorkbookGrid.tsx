@@ -440,7 +440,9 @@ export function WorkbookGrid({ ref, data, sheets, writing, disabled, onChange }:
                           required
                           className={
                             "w-full px-2 py-2 " +
-                            (!cell.value ? "bg-amber-50 text-amber-900" : "bg-background")
+                            (!cell.value
+                              ? "bg-amber-50 text-amber-900 dark:bg-amber-950 dark:text-amber-100"
+                              : "bg-background")
                           }
                           onFocus={() => {
                             select({ row: r, col: c });

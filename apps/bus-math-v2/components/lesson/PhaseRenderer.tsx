@@ -172,7 +172,7 @@ function ContentBlockRenderer({
       const _exhaustive: never = block;
       console.error("Unknown content block type:", _exhaustive);
       return (
-        <div className="p-4 border border-red-200 bg-red-50 rounded-lg text-red-700">
+        <div className="p-4 border border-destructive bg-card rounded-lg text-destructive">
           Unknown content block type
         </div>
       );
