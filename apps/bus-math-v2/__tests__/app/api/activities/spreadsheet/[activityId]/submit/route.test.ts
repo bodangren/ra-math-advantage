@@ -95,6 +95,7 @@ function setDefaultFetchQueryMocks() {
         draftData: [[{ value: 100 }]],
         isCompleted: true,
         attempts: 2,
+        retestOpen: true,
         lastValidationResult: null,
         submittedAt: "2026-02-26T10:00:00.000Z",
         updatedAt: "2026-02-26T10:00:00.000Z",
@@ -343,6 +344,7 @@ describe("GET /api/activities/spreadsheet/[activityId]/submit", () => {
     expect(body.readOnly).toBe(true);
     expect(body.studentId).toBe("profile_student");
     expect(body.isCompleted).toBe(true);
+    expect(body.retestOpen).toBe(true);
   });
 
   it("allows teacher replay for a student in the same organization", async () => {

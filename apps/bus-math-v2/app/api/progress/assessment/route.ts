@@ -257,6 +257,13 @@ export async function POST(request: Request) {
         activity.componentKey === "tiered-assessment");
     if (
       quiz &&
+      typeof (activityRecord.props.maxAttempts ?? activityRecord.gradingConfig?.maxAttempts) ===
+        "number" &&
+      submission.mode !== (activityRecord.props.mode ?? "assessment")
+    )
+      return buildBadRequest("The quiz mode does not match this test.");
+    if (
+      quiz &&
       (submission.status === "draft" ||
         activityRecord.props.questions.some(({ id }: { id: string }) => {
           const value = submission.answers[id];
@@ -300,6 +307,11 @@ export async function POST(request: Request) {
               "Answer every required prompt before submitting. You can save partial work as a draft.",
           },
           { status: 400 },
+        );
+      if (error instanceof Error && error.message.includes("stale_attempt"))
+        return NextResponse.json(
+          { error: "Your saved attempt changed. Reload the lesson to see the latest result." },
+          { status: 409 },
         );
       if (error instanceof Error && error.message.includes("attempt_limit_reached"))
         return NextResponse.json(

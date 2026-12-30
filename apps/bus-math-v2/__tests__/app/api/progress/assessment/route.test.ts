@@ -390,6 +390,84 @@ describe("POST /api/progress/assessment", () => {
     expect(JSON.stringify(result)).not.toMatch(/Ledger|correctAnswer|ignore/);
   });
 
+  it.each(["props", "gradingConfig"] as const)(
+    "rejects a worked example for a test limited by %s",
+    async (field) => {
+      mockFetchInternalQuery.mockResolvedValueOnce({
+        ...baseActivity,
+        [field]: { ...baseActivity[field], maxAttempts: 2 },
+      });
+      const response = await POST(
+        buildRequest({
+          activityId: baseActivity.id,
+          mode: "worked_example",
+          attemptNumber: 3,
+          answers: { q1: "No", q2: "Cash" },
+        }),
+      );
+      expect(response.status).toBe(400);
+      expect(mockFetchInternalMutation).toHaveBeenCalledTimes(1);
+    },
+  );
+
+  it("returns a consumed retest and earlier scores without exposing keys", async () => {
+    mockFetchInternalQuery.mockResolvedValueOnce({
+      ...baseActivity,
+      props: { ...baseActivity.props, maxAttempts: 2 },
+    });
+    const answers = { q1: "Yes", q2: "Journal" };
+    mockFetchInternalMutation.mockResolvedValueOnce({ allowed: true }).mockResolvedValueOnce({
+      id: "third",
+      attemptOrdinal: 3,
+      score: 1,
+      maxScore: 2,
+      savedQuiz: {
+        attempts: 3,
+        answers,
+        score: 1,
+        maxScore: 2,
+        maxAttempts: 3,
+        retestOpen: false,
+        history: [
+          { attempts: 1, answers, score: 1, maxScore: 2 },
+          {
+            attempts: 2,
+            answers: { q1: "No", q2: "Cash", extra: "hidden" },
+            score: 0,
+            maxScore: 2,
+          },
+        ],
+      },
+    });
+    const response = await POST(
+      buildRequest({ activityId: baseActivity.id, answers, attemptNumber: 3 }),
+    );
+    expect(mockFetchInternalMutation).toHaveBeenLastCalledWith(
+      "internal.activities.submitAssessment",
+      expect.objectContaining({ submissionData: expect.objectContaining({ attemptNumber: 3 }) }),
+    );
+    const body = await response.json();
+    expect(body.quizReview).toMatchObject({ attempts: 3, maxAttempts: 3, retestOpen: false });
+    expect(body.quizReview.history.map((a: { score: number }) => a.score)).toEqual([1, 0, 1]);
+    expect(JSON.stringify(body)).not.toMatch(/Ledger|hidden|correctAnswer/);
+  });
+
+  it("asks the student to reload if another tab already used the retest", async () => {
+    mockFetchInternalQuery.mockResolvedValueOnce(baseActivity);
+    mockFetchInternalMutation
+      .mockResolvedValueOnce({ allowed: true })
+      .mockRejectedValueOnce(new Error("stale_attempt"));
+    const response = await POST(
+      buildRequest({
+        activityId: baseActivity.id,
+        answers: { q1: "Yes", q2: "Cash" },
+        attemptNumber: 3,
+      }),
+    );
+    expect(response.status).toBe(409);
+    expect((await response.json()).error).toMatch(/reload/i);
+  });
+
   it("shows the latest saved quiz after a delayed replay of an earlier submission", async () => {
     const savedQuiz = { answers: { q1: "Yes", q2: "Ledger" }, attempts: 2, score: 2, maxScore: 2 };
     mockFetchInternalQuery.mockResolvedValueOnce({

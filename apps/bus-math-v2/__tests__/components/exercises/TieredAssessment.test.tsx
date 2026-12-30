@@ -143,6 +143,27 @@ describe("TieredAssessment", () => {
     expect(screen.queryByText(/correct|check the signs/i)).not.toBeInTheDocument();
   });
 
+  it("starts a retest from a passed tier with all fields blank", async () => {
+    const user = userEvent.setup();
+    const quizReview = {
+      ...saved,
+      passed: true,
+      correct: { amount: true, net: true },
+      answers: { amount: "5300", net: "0" },
+      attempts: 2,
+      maxAttempts: 3,
+      retestOpen: true,
+    };
+    render(<TieredAssessment activity={{ ...studentQuiz(), quizReview }} />);
+    expect(screen.getByText("Passed.")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Start retest" }));
+    expect(screen.getByRole("textbox", { name: /equity/i })).toHaveFocus();
+    expect(screen.getByRole("textbox", { name: /equity/i })).toHaveValue("");
+    expect(screen.getByRole("textbox", { name: /net change/i })).toHaveValue("");
+    expect(screen.queryByText("Correct")).toBeNull();
+    expect(screen.getByRole("button", { name: "Submit answers" })).toBeDisabled();
+  });
+
   it.each([true, false])("locks the last attempt when passed is %s", (passed) => {
     const quizReview = { ...saved, attempts: 2, maxAttempts: 2, passed };
     render(<TieredAssessment activity={{ ...studentQuiz(), quizReview }} />);

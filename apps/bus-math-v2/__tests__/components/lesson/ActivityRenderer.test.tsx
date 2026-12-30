@@ -453,6 +453,41 @@ describe("ActivityRenderer", () => {
     },
   );
 
+  it("keeps progress after a lower retest and detects another grant without reloading", async () => {
+    mockGetActivityComponent.mockReturnValue(ComprehensionCheck);
+    const quizReview = {
+      answers: { q1: "3" },
+      correct: { q1: false },
+      attempts: 3,
+      maxAttempts: 3,
+      passed: false,
+      hasPassed: true,
+    };
+    mockFetch
+      .mockResolvedValueOnce(Response.json({ ...buildActivity(), quizReview }))
+      .mockResolvedValueOnce(
+        Response.json({
+          ...buildActivity(),
+          quizReview: { ...quizReview, maxAttempts: 4, retestOpen: true },
+        }),
+      );
+    const saved = vi.fn();
+    render(
+      <ActivityRenderer
+        studentId="student"
+        activityId="id"
+        lessonId="lesson"
+        phaseNumber={2}
+        onActivitySaved={saved}
+      />,
+    );
+    await screen.findByText("Incorrect");
+    expect(saved).toHaveBeenCalledWith("id");
+    fireEvent.focus(window);
+    await screen.findByRole("button", { name: "Start retest" });
+    expect(mockFetch.mock.calls[1][1].headers["X-Activity-Student"]).toBe("student");
+  });
+
   it("lets a student apply a saved pass after a reload without submitting the quiz again", async () => {
     const quizReview = {
       answers: { q1: "4" },

@@ -270,6 +270,55 @@ describe("GET /api/activities/[activityId]", () => {
     expect(JSON.stringify(body)).not.toMatch(/Ledger|correctAnswer|savedQuiz|hidden|explanation/);
   });
 
+  it("returns the teacher allowance and only this student's published answers and saved scores", async () => {
+    mockFetchInternalQuery
+      .mockReset()
+      .mockResolvedValueOnce({ role: "student" })
+      .mockResolvedValueOnce({
+        ...fullActivity,
+        props: {
+          maxAttempts: 2,
+          questions: [
+            { id: "q", text: "What amount?", correctAnswer: 7902, explanation: "secret" },
+          ],
+        },
+        savedQuiz: {
+          attempts: 2,
+          maxAttempts: 3,
+          retestOpen: true,
+          answers: { q: "11", extra: "hidden" },
+          score: 0,
+          maxScore: 1,
+          history: [
+            {
+              attempts: 1,
+              answers: { q: 20, other: "hidden" },
+              score: 1,
+              maxScore: 1,
+              gradedBy: "hidden",
+            },
+          ],
+        },
+      });
+    const response = await GET(
+      buildRequest("http://localhost/api/activities/id"),
+      buildContext("id"),
+    );
+    const body = await response.json();
+    expect(body.quizReview).toMatchObject({
+      attempts: 2,
+      maxAttempts: 3,
+      retestOpen: true,
+      passed: false,
+      hasPassed: true,
+    });
+    expect(body.quizReview.history).toEqual([
+      { attempts: 1, answers: { q: "20" }, score: 1, maxScore: 1 },
+      { attempts: 2, answers: { q: "11" }, score: 0, maxScore: 1 },
+    ]);
+    expect(JSON.stringify(body)).not.toMatch(/7902|secret|hidden|correctAnswer|gradedBy|savedQuiz/);
+  });
+
   it("redacts answer keys and grading internals for students", async () => {
     const response = await GET(
       buildRequest("http://localhost/api/activities/7a0bfc56-4b5a-4c41-a90e-0e5cc2e7319b"),

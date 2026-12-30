@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useRetest } from "@/hooks/useRetest";
 import { usePhaseCompletion } from "@/hooks/usePhaseCompletion";
 import {
   isPracticeSubmissionEnvelope,
@@ -153,6 +154,20 @@ export function ActivityRenderer({
   const [remainingWork, setRemainingWork] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
+  const review = activity?.quizReview;
+  useRetest<QuizReview>(
+    "/api/activities/" + activityId,
+    studentId,
+    !preview && !submitting && review?.maxAttempts && !review.retestOpen ? review.attempts : 0,
+    (quizReview) => {
+      setActivity((current) =>
+        current && current.quizReview?.attempts === quizReview.attempts
+          ? { ...current, quizReview }
+          : current,
+      );
+    },
+  );
+
   const [phaseComplete, setPhaseComplete] = useState(initialStatus === "completed");
 
   const { completePhase, isCompleting } = usePhaseCompletion({
@@ -212,7 +227,10 @@ export function ActivityRenderer({
         setActivity(data);
         if (
           !preview &&
-          (data.quizReview?.passed || data.peerReview || data.journalReview?.submitted)
+          (data.quizReview?.hasPassed ||
+            data.quizReview?.passed ||
+            data.peerReview ||
+            data.journalReview?.submitted)
         )
           onActivitySaved?.(activityId);
       } catch {
@@ -300,7 +318,7 @@ export function ActivityRenderer({
           markSaved();
           focusReview.current = true;
           setActivity({ ...activity, quizReview: data.quizReview });
-          return data.quizReview.passed;
+          return data.quizReview.hasPassed || data.quizReview.passed;
         }
         if (isWorkedAcknowledgement) {
           if (data?.acknowledged !== true) {
@@ -630,7 +648,7 @@ export function ActivityRenderer({
         {required &&
           !preview &&
           !onActivitySaved &&
-          activity.quizReview?.passed &&
+          (activity.quizReview?.hasPassed || activity.quizReview?.passed) &&
           !remainingWork &&
           initialStatus !== "completed" &&
           initialStatus !== "locked" &&

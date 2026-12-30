@@ -124,6 +124,83 @@ describe("ComprehensionCheck", () => {
     expect(screen.queryByRole("button", { name: "Try again" })).not.toBeInTheDocument();
   });
 
+  it("explains a lower retest score without asking the student to repeat a completed part", () => {
+    const quizReview = { ...saved, attempts: 3, maxAttempts: 3, hasPassed: true };
+    render(<ComprehensionCheck activity={{ ...studentQuiz(), quizReview }} />);
+    expect(screen.getByText(/Below the passing score/)).toBeVisible();
+    expect(screen.getByText(/passed this part earlier/)).toBeVisible();
+    expect(screen.queryByText(/Ask your teacher/)).not.toBeInTheDocument();
+  });
+
+  it("opens a blank teacher retest on a saved result without losing history", async () => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn();
+    const last = { ...saved, attempts: 2, maxAttempts: 2 };
+    const view = render(
+      <ComprehensionCheck activity={{ ...studentQuiz(), quizReview: last }} onSubmit={onSubmit} />,
+    );
+    expect(screen.queryByRole("button", { name: "Start retest" })).toBeNull();
+    const quizReview = {
+      ...last,
+      retestOpen: true,
+      maxAttempts: 3,
+      history: [
+        { attempts: 1, answers: { q1: "Liabilities", q2: "False" }, score: 0, maxScore: 2 },
+        { attempts: 2, answers: last.answers, score: 1, maxScore: 2 },
+      ],
+    };
+    view.rerender(
+      <ComprehensionCheck activity={{ ...studentQuiz(), quizReview }} onSubmit={onSubmit} />,
+    );
+    expect(screen.getByText(/teacher opened a retest/i)).toBeVisible();
+    expect(screen.getByText(/1\/2 correct/i)).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
+    const start = screen.getByRole("button", { name: "Start retest" });
+    start.focus();
+    await user.keyboard("{Enter}");
+    expect(screen.getByText("Attempt 3 of 3")).toBeVisible();
+    expect(screen.queryByRole("button", { pressed: true })).toBeNull();
+    expect(screen.getByRole("button", { name: "Submit answers" })).toBeDisabled();
+    expect(screen.getByRole("group", { name: "Question 1" })).toContainElement(
+      document.activeElement as HTMLElement,
+    );
+    await user.click(screen.getByText("Attempt history"));
+    expect(screen.getByText("Attempt 1 · 0/2")).toBeVisible();
+    expect(screen.getByText("Attempt 2 · 1/2")).toBeVisible();
+    expect(screen.getByText(/Your answer was Liabilities/)).toBeVisible();
+    expect(screen.getByText(/Your answer was Assets/)).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Assets" }));
+    await user.click(screen.getByRole("button", { name: "True" }));
+    await user.click(screen.getByRole("button", { name: "Submit answers" }));
+    expect(onSubmit).toHaveBeenCalledOnce();
+    expect(onSubmit.mock.calls[0][0]).toMatchObject({ attemptNumber: 3, answers: last.answers });
+  });
+
+  it("keeps an ordinary retry intact when a retest opens and confirms a blank start", async () => {
+    const user = userEvent.setup();
+    const view = render(<ComprehensionCheck activity={{ ...studentQuiz(), quizReview: saved }} />);
+    await user.click(screen.getByRole("button", { name: "Try again" }));
+    await user.click(screen.getByRole("button", { name: "Assets" }));
+    const quizReview = { ...saved, retestOpen: true, maxAttempts: 3 };
+    view.rerender(<ComprehensionCheck activity={{ ...studentQuiz(), quizReview }} />);
+    expect(screen.getByText(/submission will use the retest/i)).toBeVisible();
+    const start = screen.getByRole("button", { name: "Start retest" });
+    const confirm = vi
+      .spyOn(window, "confirm")
+      .mockReturnValueOnce(false)
+      .mockReturnValueOnce(true);
+    try {
+      await user.click(start);
+      expect(screen.getByRole("button", { name: "Assets", pressed: true })).toBeEnabled();
+      await user.click(start);
+      expect(screen.queryByRole("button", { pressed: true })).toBeNull();
+      expect(screen.getByText("Attempt 2 of 3")).toBeVisible();
+      expect(start).not.toBeInTheDocument();
+    } finally {
+      confirm.mockRestore();
+    }
+  });
+
   it("keeps the last failed attempt locked", () => {
     render(
       <ComprehensionCheck activity={{ ...studentQuiz(), quizReview: { ...saved, attempts: 2 } }} />,

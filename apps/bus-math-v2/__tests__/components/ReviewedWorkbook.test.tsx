@@ -653,3 +653,48 @@ it.each([0, 1])(
     expect(request).toHaveBeenCalledTimes(1);
   },
 );
+
+it("detects a newly opened test on focus, starts blank and keeps all three grades", async () => {
+  const answers = structuredClone(initialData);
+  answers[1][1].value = "=4*2";
+  const review = { status: "final", score: 8, maxScore: 10 };
+  const prior = {
+    spreadsheetData: answers,
+    review,
+    attempts: 3,
+    maxAttempts: 3,
+    attemptHistory: [1, 2, 3].map((attemptNumber) => ({
+      attemptNumber,
+      spreadsheetData: answers,
+      review,
+    })),
+  };
+  request
+    .mockResolvedValueOnce(reply(prior))
+    .mockResolvedValueOnce(reply({ ...prior, retestOpen: true, maxAttempts: 4 }));
+  render(
+    <SpreadsheetEvaluator
+      activity={{
+        ...activity,
+        props: { ...activity.props, templateId: "unit-2-lesson-11-model-proof" },
+      }}
+      studentId="s"
+    />,
+  );
+  fireEvent.click(await screen.findByRole("button", { name: "Cost" }));
+  expect(get("B1")).toHaveValue("8");
+  fireEvent.focus(window);
+  const start = await screen.findByRole("button", { name: "Start workbook retest" });
+  expect(get("B1")).toHaveValue("8");
+  fireEvent.click(start);
+  expect(screen.getByText("Attempt 4 of 4")).toBeVisible();
+  expect(get("B1")).toHaveValue("");
+  const select = screen.getByRole("combobox", { name: "Saved submissions" });
+  fireEvent.change(select, { target: { value: "3" } });
+  expect(get("B1")).toHaveValue("8");
+  expect(screen.getByText(/Teacher grade.*8.*10/)).toBeVisible();
+  fireEvent.change(select, { target: { value: "" } });
+  expect(get("B1")).toHaveValue("");
+  fireEvent.focus(window);
+  expect(request).toHaveBeenCalledTimes(2);
+});

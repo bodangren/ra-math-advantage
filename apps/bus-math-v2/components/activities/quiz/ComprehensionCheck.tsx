@@ -102,6 +102,7 @@ export function useQuizAttempt({
   );
   const [submitted, setSubmitted] = useState(Boolean(quizReview));
   const [attemptNumber, setAttemptNumber] = useState(quizReview?.attempts ?? 1);
+  const [startedRetest, setStartedRetest] = useState(false);
   const maxAttempts = quizReview?.maxAttempts ?? props.maxAttempts;
   const attemptLabel = maxAttempts
     ? `Attempt ${attemptNumber} of ${maxAttempts}`
@@ -112,7 +113,10 @@ export function useQuizAttempt({
     !quizReview && props.questions.every((question) => question.correctAnswer !== undefined);
   const exhausted = maxAttempts !== undefined && attemptNumber >= maxAttempts;
   const canRetry =
-    submitted && (review || hasAnswerKeys) && (maxAttempts ? !exhausted : props.allowRetry);
+    submitted &&
+    !review?.retestOpen &&
+    (review || hasAnswerKeys) &&
+    (maxAttempts ? !exhausted : props.allowRetry);
 
   const correct: Record<string, boolean> = { ...review?.correct };
   const invalidNumbers = new Set<string>();
@@ -137,6 +141,20 @@ export function useQuizAttempt({
     if (!submitted) setSelectedAnswers((previous) => ({ ...previous, [id]: answer }));
   }
 
+  function startRetest() {
+    if (!quizReview?.retestOpen) return;
+    if (
+      !submitted &&
+      Object.keys(selectedAnswers).length &&
+      !window.confirm("Clear your current answers and start a blank retest?")
+    )
+      return;
+    setSelectedAnswers({});
+    setAttemptNumber(quizReview.attempts + 1);
+    setSubmitted(false);
+    setStartedRetest(true);
+  }
+
   function resetQuiz() {
     setSelectedAnswers(
       review
@@ -156,6 +174,10 @@ export function useQuizAttempt({
     setSubmitted,
     recordResponse,
     resetQuiz,
+    startRetest,
+    startedRetest,
+    offerRetest: quizReview?.retestOpen && !startedRetest && (!submitted || review),
+    history: quizReview?.history,
     hasAnswerKeys,
     review,
     attemptNumber,
@@ -210,7 +232,7 @@ export function QuizQuestions({
   const firstUnanswered = questions.findIndex((question) => !selectedAnswers[question.id]?.trim());
   useEffect(() => {
     if (attemptNumber > 1) firstInput.current?.querySelector<HTMLElement>("button, input")?.focus();
-  }, [attemptNumber]);
+  }, [attemptNumber, attempt.startedRetest]);
 
   const preparedQuestions = useMemo<ShuffledQuestion[]>(() => {
     return questions.map((question) => {
@@ -235,6 +257,44 @@ export function QuizQuestions({
 
   return (
     <>
+      {review &&
+        !review.passed &&
+        (review.hasPassed ? (
+          <p>You passed this part earlier. Your progress is saved. Your latest score counts.</p>
+        ) : (
+          attempt.exhausted && <p>No attempts left. Ask your teacher.</p>
+        ))}
+      {attempt.offerRetest && (
+        <div className="space-y-2">
+          <p role="status">
+            Your teacher opened a retest.{" "}
+            {submitted
+              ? "Start with blank answers. Your latest score counts until you submit."
+              : "Your next submission will use the retest. Keep your answers or start with a blank test."}
+          </p>
+          <Button onClick={attempt.startRetest}>Start retest</Button>
+        </div>
+      )}
+      {attempt.history?.length ? (
+        <details className="space-y-3 text-sm [overflow-wrap:anywhere]">
+          <summary className="cursor-pointer py-3 font-semibold">Attempt history</summary>
+          {attempt.history.map(({ attempts, answers, score, maxScore }) => (
+            <div key={attempts}>
+              <p className="font-semibold">
+                Attempt {attempts} ·{" "}
+                {score !== undefined && maxScore ? score + "/" + maxScore : "No score"}
+              </p>
+              <ol className="list-decimal pl-6">
+                {questions.map(({ id, text }) => (
+                  <li key={id}>
+                    {text} <span>Your answer was {answers[id] || "blank"}.</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
+        </details>
+      ) : null}
       {review?.savedTotal && (
         <p>
           Saved score {review.savedTotal.score}/{review.savedTotal.maxScore}. Ask your teacher to
@@ -357,7 +417,6 @@ export function ComprehensionCheck({ activity, onSubmit }: ComprehensionCheckPro
     attemptNumber,
     attemptLabel,
     canRetry,
-    exhausted,
   } = attempt;
   const questions = activity.props.questions;
 
@@ -442,7 +501,6 @@ export function ComprehensionCheck({ activity, onSubmit }: ComprehensionCheckPro
             {answeredCount} of {totalQuestions} answered
           </span>
           <div className="flex gap-2">
-            {exhausted && review && !review.passed && <p>No attempts left. Ask your teacher.</p>}
             {canRetry && (
               <Button onClick={resetQuiz} variant="outline" className="gap-2">
                 <RefreshCw className="h-4 w-4" /> Try again

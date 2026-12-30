@@ -179,6 +179,25 @@ it.each(["Tax is 5%. What amount is due?", "How many units sold?"])(
   },
 );
 
+it.each([
+  [4, 5, true],
+  [3, 5, false],
+  [1, 0, false],
+])(
+  "uses an earlier %i of %i only for progress when a retest fails",
+  (score, maxScore, hasPassed) => {
+    expect(
+      quizReview(margin, 80, {
+        answers: { n: "0" },
+        attempts: 2,
+        score: 0,
+        maxScore: 1,
+        history: [{ answers: { n: "25%" }, attempts: 1, score, maxScore }],
+      }),
+    ).toMatchObject({ passed: false, hasPassed, correct: { n: false } });
+  },
+);
+
 it("keeps a saved zero for a previously rejected percentage", () => {
   const answers = { n: "25%" };
   expect(quizReview(margin, 80, { answers, attempts: 1, score: 0, maxScore: 1 })).toMatchObject({

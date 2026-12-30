@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useRetest } from "@/hooks/useRetest";
 import { flushSync } from "react-dom";
 import { Button } from "@/components/ui/button";
 import { workbookEntryError } from "@/lib/activities/spreadsheet-practice";
@@ -50,6 +51,8 @@ export function ReviewedWorkbook({ studentId, activity, onComplete, onCheck, onR
   const [data, setData] = useState<SpreadsheetData>();
   const [scenario, setScenario] = useState<SpreadsheetData>();
   const [attempt, setAttempt] = useState(0);
+  const [retest, setRetest] = useState<"open" | "started">();
+  const retestOpen = retest === "open";
   const [limit, setLimit] = useState(3);
   const [history, setHistory] = useState<HistoryEntry[]>([]);
   const [view, setView] = useState("");
@@ -88,6 +91,7 @@ export function ReviewedWorkbook({ studentId, activity, onComplete, onCheck, onR
         setAttempt(saved.attempts ?? 0);
         if (saved.attempts > 0) onRestored?.(activity.id);
         setLimit(saved.maxAttempts ?? 3);
+        setRetest(saved.retestOpen ? "open" : undefined);
         setReview(saved.draftData ? undefined : saved.review);
         setMessage(saved.draftData ? "Draft restored" : "");
         setError("");
@@ -102,6 +106,21 @@ export function ReviewedWorkbook({ studentId, activity, onComplete, onCheck, onR
       live = false;
     };
   }, [base, initialData, reload, activity.id, onRestored, studentHeaders]);
+
+  const unitTest = /^unit-[1-8]-lesson-11-(application-evidence|model-proof)$/.test(
+    activity.props.templateId ?? "",
+  );
+  useRetest<{ maxAttempts: number; attemptHistory: HistoryEntry[]; review: Review }>(
+    base + "/submit",
+    studentId,
+    unitTest && !busy && !retest ? attempt : 0,
+    (saved) => {
+      setRetest("open");
+      setLimit(saved.maxAttempts);
+      setHistory(saved.attemptHistory);
+      if (review) setReview(saved.review);
+    },
+  );
 
   function reloadWorkbook() {
     setBusy(true);
@@ -276,6 +295,7 @@ export function ReviewedWorkbook({ studentId, activity, onComplete, onCheck, onR
         ...items,
         { attemptNumber: result.attemptNumber, spreadsheetData: data, review: result.review },
       ]);
+      setRetest(undefined);
       setAttempt(result.attemptNumber);
       flushSync(() => setReview(result.review));
       status.current?.focus();
@@ -292,7 +312,7 @@ export function ReviewedWorkbook({ studentId, activity, onComplete, onCheck, onR
     }
   }
 
-  if (!data)
+  if (!data || !initialData)
     return error ? (
       <div role="alert">
         {error}{" "}
@@ -306,6 +326,38 @@ export function ReviewedWorkbook({ studentId, activity, onComplete, onCheck, onR
   const visible = previous?.spreadsheetData ?? data;
   const grade = previous?.review ?? review;
   const pitchDraft = activity.props.templateId === "capstone-week-12-project-evidence";
+  const startButton = (
+    <Button
+      variant="outline"
+      disabled={busy || conflict}
+      onClick={(event) => {
+        if (
+          retestOpen &&
+          !review &&
+          !window.confirm(
+            "Replace your current draft with a blank workbook? Earlier submissions will stay in your history.",
+          )
+        )
+          return;
+        const workbook = event.currentTarget.closest("section");
+        // Enable the cells before moving focus off the button that becomes Submit.
+        flushSync(() => {
+          if (retestOpen) {
+            setRetest("started");
+            change(initialData);
+          }
+          setReview(undefined);
+        });
+        const target =
+          workbook?.querySelector<HTMLElement>(
+            "input[data-cell]:not([readonly]), select[data-cell]:enabled, textarea[data-response]:not([readonly])",
+          ) ?? workbook?.querySelector<HTMLElement>('button[aria-pressed="true"], [data-cell]');
+        target?.focus();
+      }}
+    >
+      {retestOpen ? "Start workbook retest" : "Revise workbook"}
+    </Button>
+  );
   return (
     <section className="space-y-3" aria-label={activity.displayName}>
       {steps.length > 2 ? (
@@ -434,6 +486,12 @@ export function ReviewedWorkbook({ studentId, activity, onComplete, onCheck, onR
           <p className="whitespace-pre-wrap break-words">{grade.defense.feedback}</p>
         </div>
       )}
+      {retestOpen && (
+        <p role="status">
+          Your teacher opened a workbook retest. Start with a blank workbook.
+          {!review && " You can also continue your current draft. Submitting it uses the retest."}
+        </p>
+      )}
       {error && (
         <p role="alert" className="text-sm text-destructive">
           {error}
@@ -460,25 +518,7 @@ export function ReviewedWorkbook({ studentId, activity, onComplete, onCheck, onR
                 </Button>
               )}
               {attempt < limit ? (
-                <Button
-                  variant="outline"
-                  disabled={busy}
-                  onClick={(event) => {
-                    const workbook = event.currentTarget.closest("section");
-                    // Enable the cells before moving focus off the button that becomes Submit.
-                    flushSync(() => setReview(undefined));
-                    const target =
-                      workbook?.querySelector<HTMLElement>(
-                        "input[data-cell]:not([readonly]), select[data-cell]:enabled, textarea[data-response]:not([readonly])",
-                      ) ??
-                      workbook?.querySelector<HTMLElement>(
-                        'button[aria-pressed="true"], [data-cell]',
-                      );
-                    target?.focus();
-                  }}
-                >
-                  Revise workbook
-                </Button>
+                startButton
               ) : (
                 <p className="text-sm">
                   Attempts used · {attempt} of {limit}. No attempts remain. Ask your teacher how to
@@ -488,6 +528,7 @@ export function ReviewedWorkbook({ studentId, activity, onComplete, onCheck, onR
             </>
           ) : (
             <>
+              {retestOpen && startButton}
               <Button variant="outline" disabled={busy || conflict} onClick={save}>
                 Save draft
               </Button>

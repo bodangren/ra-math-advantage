@@ -112,6 +112,7 @@ export async function GET(
       attemptHistory: response.attemptHistory,
       review: response.review,
       maxAttempts: response.maxAttempts,
+      retestOpen: response.retestOpen,
       lastValidationResult: response.lastValidationResult,
       submittedAt: response.submittedAt,
       updatedAt: response.updatedAt,

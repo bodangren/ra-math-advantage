@@ -118,7 +118,17 @@ function hasApplicationProblems(props: Activity["props"]): props is Activity["pr
   );
 }
 
+type SavedAttempt<T> = {
+  answers: Record<string, T>;
+  attempts: number;
+  score?: number;
+  maxScore?: number;
+};
+
 export type QuizReview = {
+  hasPassed?: boolean;
+  retestOpen?: boolean;
+  history?: SavedAttempt<string>[];
   passingScore?: number;
   savedTotal?: { score: number; maxScore: number };
   answers: Record<string, string>;
@@ -140,25 +150,33 @@ function scoreQuestions(questions: Question[], answers: Record<string, unknown>)
 export function quizReview(
   props: unknown,
   passingScore: number | undefined | null,
-  saved: { answers: Record<string, unknown>; attempts: number; score?: number; maxScore?: number },
+  saved: SavedAttempt<unknown> & {
+    retestOpen?: boolean;
+    maxAttempts?: number;
+    history?: SavedAttempt<unknown>[];
+  },
 ): QuizReview | undefined {
   const fill = hasSentences(props);
   if (!fill && !hasQuestionBank(props)) return;
-  const answers: Record<string, string> = {};
+  const items = fill ? props.sentences : props.questions;
+  const publicAnswers = (responses: Record<string, unknown>) => {
+    const answers: Record<string, string> = {};
+    for (const { id } of items) {
+      const value = responses[id];
+      answers[id] =
+        typeof value === "string" || typeof value === "number" || typeof value === "boolean"
+          ? String(value)
+          : "";
+    }
+    return answers;
+  };
+  const answers = publicAnswers(saved.answers);
   const correct: Record<string, boolean> = fill
     ? scoreSentences(props.sentences, saved.answers).marks
     : {};
-  const items = fill ? props.sentences : props.questions;
-  for (const item of items) {
-    const { id } = item;
-    const response = saved.answers[id];
-    answers[id] =
-      typeof response === "string" || typeof response === "number" || typeof response === "boolean"
-        ? String(response)
-        : "";
-    if ("correctAnswer" in item)
-      correct[id] = isCorrectAnswer(item.correctAnswer, response, item.text);
-  }
+  if (!fill)
+    for (const item of props.questions)
+      correct[item.id] = isCorrectAnswer(item.correctAnswer, saved.answers[item.id], item.text);
   // Ungraded practice gives feedback but requires only a submitted response.
   if (fill && passingScore === null)
     return { answers, correct, attempts: saved.attempts, passed: true };
@@ -167,6 +185,17 @@ export function quizReview(
   const agrees =
     items.length === saved.maxScore &&
     Object.values(correct).filter(Boolean).length === saved.score;
+  const maxAttempts =
+    saved.maxAttempts ??
+    ("maxAttempts" in props && typeof props.maxAttempts === "number"
+      ? props.maxAttempts
+      : undefined);
+  const passes = ({ score, maxScore }: SavedAttempt<unknown>) =>
+    score !== undefined &&
+    maxScore !== undefined &&
+    maxScore > 0 &&
+    (score / maxScore) * 100 >= (passingScore ?? DEFAULT_PASSING_SCORE);
+  const passed = passes(saved);
   return {
     answers,
     ...(agrees
@@ -174,10 +203,18 @@ export function quizReview(
       : { correct: {}, savedTotal: { score: saved.score, maxScore: saved.maxScore } }),
     attempts: saved.attempts,
     ...(fill && { passingScore: passingScore ?? DEFAULT_PASSING_SCORE }),
-    ...("maxAttempts" in props && typeof props.maxAttempts === "number"
-      ? { maxAttempts: props.maxAttempts }
-      : {}),
-    passed: (saved.score / saved.maxScore) * 100 >= (passingScore ?? DEFAULT_PASSING_SCORE),
+    ...(maxAttempts !== undefined && { maxAttempts }),
+    ...(saved.retestOpen !== undefined && { retestOpen: saved.retestOpen }),
+    ...(saved.history && {
+      hasPassed: passed || saved.history.some(passes),
+      history: [...saved.history, saved].map(({ answers, attempts, score, maxScore }) => ({
+        answers: publicAnswers(answers),
+        attempts,
+        score,
+        maxScore,
+      })),
+    }),
+    passed,
   };
 }
 

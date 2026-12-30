@@ -76,7 +76,6 @@ export function TieredAssessment({ activity, onSubmit }: TieredAssessmentProps) 
     attemptNumber,
     attemptLabel,
     canRetry,
-    exhausted,
   } = attempt;
   const questions = activity.props.questions;
 
@@ -256,7 +255,6 @@ export function TieredAssessment({ activity, onSubmit }: TieredAssessmentProps) 
             {answeredCount} of {totalQuestions} answered
           </span>
           <div className="flex gap-2">
-            {exhausted && review && !review.passed && <p>No attempts left. Ask your teacher.</p>}
             {canRetry && (
               <Button onClick={resetQuiz} variant="outline" className="gap-2">
                 <RefreshCw className="h-4 w-4" /> Try again
