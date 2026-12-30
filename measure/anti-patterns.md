@@ -82,7 +82,7 @@ require EITHER (a) explicit anonymization marker on the artifact, OR (b) a non-e
 **Caught:** 2026-06-24 review
 **Detection:**
 ```bash
-rg -nE "rg -q '\[0-9\]\+'" tests/*.sh
+rg -n "rg -q '\[0-9\]\+'" tests/*.sh
 ```
 
 **Symptoms:** A test asserts a "count" or "baseline" with a regex that matches any digit
@@ -131,7 +131,7 @@ done
 **Caught:** 2026-06-24 review
 **Detection:**
 ```bash
-rg -nE "PASS=[0-9]+.*FAIL=0|all checks pass" measure/tracks/*/plan.md
+rg -n "PASS=[0-9]+.*FAIL=0|all checks pass" measure/tracks/*/plan.md
 # For each hit, run the test the plan cites; if exit != 0, the claim is false.
 ```
 
@@ -152,7 +152,7 @@ plan text unless the test actually exits 0.
 **Caught:** 2026-06-24 review
 **Detection:**
 ```bash
-rg -nE "API-key encryption (was )?resolved|encryption.*resolved|completely fixed|fully solved|all (checks |tests )?pass" measure/tracks.md
+rg -n "API-key encryption (was )?resolved|encryption.*resolved|completely fixed|fully solved|all (checks |tests )?pass" measure/tracks.md
 # For each hit, check the corresponding adversarial test or contract test is green.
 ```
 
@@ -172,7 +172,7 @@ state is "resolved" while the adversarial test for that state is still failing.
 **Caught:** 2026-06-24 review
 **Detection:**
 ```bash
-rg -nE 'rg -v "[^"]*(never|do not|do NOT|don.t|cannot say|forbidden|prohibited)[^"]*"' tests/*.sh
+rg -n 'rg -v "[^"]*(never|do not|do NOT|don.t|cannot say|forbidden|prohibited)[^"]*"' tests/*.sh
 ```
 
 **Symptoms:** A test's exclusion filter uses bare English words ("never", "do not",
@@ -192,7 +192,10 @@ gets silently dropped.
 **Caught:** 2026-06-24 review (post-supervisor fix)
 **Detection:**
 ```bash
-rg -nE 'r"\^\- \[\([ ~x\]\)\]' measure/automation-supervisor.py
+# This file exists only in earlier checkouts.
+if test -f measure/automation-supervisor.py; then
+  rg -n -F 'r"^- \[([ ~x])\]' measure/automation-supervisor.py
+fi
 ```
 
 **Symptoms:** The supervisor's task regex `r"^- \[([ ~x])\] (.+)"` accepts a space
@@ -211,7 +214,7 @@ predicate should be `status in ("~", "b") and not is_task_structurally_blocked(t
 **Caught:** Multiple occurrences after archive moves
 **Detection:**
 ```bash
-rg -nE 'measure/tracks/([a-z_0-9-]+)/plan\.md' tests/*.sh
+rg -n 'measure/tracks/([a-z_0-9-]+)/plan\.md' tests/*.sh
 # Cross-check: for each track id, if measure/archive/<id>/ exists and measure/tracks/<id>/ doesn't, the test is broken.
 ```
 
