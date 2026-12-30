@@ -390,3 +390,20 @@ function getPhaseActivityId(
   const activityId = activitySection.content.activityId;
   return typeof activityId === 'string' ? activityId : null;
 }
+
+it("gives the accounting assumptions before the task and names the assigned workbook", () => {
+  const lessons = buildPublishedCurriculumSeedPlan().lessons;
+  const content = (unit: number, lesson: number) => {
+    const item = lessons.find((l) => l.unitNumber === unit && l.lessonNumber === lesson)!;
+    return JSON.stringify([item.phases, item.activities]);
+  };
+  expect(content(2, 2)).toContain("Supplies is an asset");
+  expect(content(2, 3)).toContain("credit Accounts Receivable");
+  expect(content(3, 2)).toContain("temporary accounts");
+  expect(content(3, 8)).toContain("investing cash");
+  expect(content(4, 3)).toContain("Hours beyond 40");
+  for (const i of [1, 3, 4, 6]) expect(content(2, i)).not.toContain("Submit your formulas and explanation");
+  for (const u of [2, 3, 4]) {
+    for (const i of [8, 9, 10]) expect(content(u, i)).not.toContain("same product structure");
+  }
+});

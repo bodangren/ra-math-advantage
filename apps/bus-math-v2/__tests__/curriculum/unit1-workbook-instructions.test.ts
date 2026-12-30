@@ -95,3 +95,39 @@ describe("Unit 1 in-app ledger directions", () => {
     expect(values(workbook)).toEqual(expected);
   });
 });
+
+describe("Unit 1 accounting terms and controls", () => {
+  const lessons = buildPublishedCurriculumSeedPlan().lessons;
+  it("uses the notebook controls and distinguishes advance cash from the service owed", () => {
+    const sorting = lessons[1].activities.slice(0, 2);
+    for (const activity of sorting) {
+      const labels = [activity.displayName, activity.description, activity.props.description];
+      expect(labels.join(" ")).not.toMatch(/drag|hint/i);
+    }
+    expect(JSON.stringify(lessons[1].activities[2])).toContain("classify its obligation");
+    expect(JSON.stringify(lessons[1].phases)).not.toContain("entire Balance Sheet breaks");
+  });
+
+  it("explains the double underline before the quiz without claiming a balance proves completeness", () => {
+    const lesson = lessons[3];
+    expect(JSON.stringify(lesson.phases.slice(0, 4))).toContain("double underline");
+    expect(JSON.stringify(lesson.phases)).not.toMatch(
+      /knows the data is complete|means the business can pay/,
+    );
+    const questions = JSON.stringify(lesson.activities[2].props.questions);
+    expect(questions).toMatch(/services due within/);
+    expect(questions).toMatch(/principal due in full/);
+  });
+
+  it("introduces the sign test and the contra-asset before the ledger quiz", () => {
+    const text = JSON.stringify(lessons[4].phases.slice(0, 3));
+    expect(text).toMatch(/IF.*AND/);
+    expect(text).toContain("contra-asset");
+  });
+
+  it("tests the category list used in the workbook", () => {
+    const quiz = JSON.stringify(lessons[10].activities[0].props);
+    expect(quiz).not.toMatch(/stop alert/i);
+    expect(quiz).toContain("category list");
+  });
+});

@@ -77,6 +77,15 @@ describe("Student grading guide", () => {
     );
     expect(guide("unit-2-lesson-4-workbook", "close")).toMatch(/closing balances/);
     expect(guide("unit-3-lesson-2-workbook", "close")).toMatch(/temporary accounts/);
+    for (const key of [
+      "unit-3-lesson-8-project-evidence",
+      "unit-3-lesson-9-project-evidence",
+      "unit-3-lesson-10-project-evidence",
+      "unit-3-lesson-11-model-proof",
+    ]) {
+      expect(guide(key, "explain"), key).toMatch(/cells from two sheets/i);
+    }
+    expect(guide("unit-3-lesson-6-workbook", "explain")).not.toMatch(/two sheets/i);
     expect(guide("capstone-week-12-project-evidence", "venture-note")).toMatch(
       /rehearsal time.*gallery.*slide/i,
     );

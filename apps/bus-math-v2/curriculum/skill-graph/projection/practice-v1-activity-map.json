@@ -190,7 +190,7 @@
       "mode": "guided_practice",
       "props": {
         "title": "Classify TechStart's Accounts",
-        "description": "Drag each account into the correct bucket with the class model visible. Use the classification test: own it (Asset), owe it (Liability), or owner's stake (Equity).",
+        "description": "Select Asset for a resource, Liability for a debt or Equity for the owner's share.",
         "items": [
           {
             "id": "cash",
@@ -318,7 +318,7 @@
       "mode": "independent_practice",
       "props": {
         "title": "Classify TechStart's Fresh Account Set",
-        "description": "Sort a fresh Month 2 account set into Asset, Liability, or Equity without turning on hints.",
+        "description": "Select Asset, Liability or Equity for each new account.",
         "items": [
           {
             "id": "cash",
@@ -490,7 +490,7 @@
           },
           {
             "id": "q2",
-            "text": "A client paid TechStart $2,400 upfront for three months of consulting. TechStart hasn't started the work yet. This $2,400 is a:",
+            "text": "A client paid TechStart $2,400 upfront for three months of consulting. TechStart has yet to start the work. How do you classify its obligation to provide the service?",
             "type": "multiple-choice",
             "options": [
               "Asset \u2014 TechStart has the cash",
@@ -2200,7 +2200,7 @@
           },
           {
             "id": "q2",
-            "text": "Deferred Revenue (a client paid for future services) appears under:",
+            "text": "Deferred Revenue for services due within six months appears under:",
             "type": "multiple-choice",
             "options": [
               "Current Assets",
@@ -2226,7 +2226,7 @@
           },
           {
             "id": "q4",
-            "text": "A 3-year bank loan appears under:",
+            "text": "A bank loan with principal due in full in three years appears under:",
             "type": "multiple-choice",
             "options": [
               "Current Liabilities \u2014 it's a liability",
@@ -9727,7 +9727,7 @@
         "questions": [
           {
             "id": "q1",
-            "text": "Using the same overtime policy, an employee works 42 hours at 24. What is gross pay?",
+            "text": "An employee works 42 hours at $24 per hour. Hours beyond 40 pay 1.5 times the hourly rate. What is gross pay in dollars?",
             "type": "short-answer",
             "correctAnswer": 1032
           }

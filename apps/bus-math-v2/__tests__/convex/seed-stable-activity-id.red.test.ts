@@ -495,6 +495,42 @@ it("preserves phase IDs and completed progress when the same curriculum is seede
   ).toBe(true);
 });
 
+it("keeps earlier submissions and progress visible after wording corrections", async () => {
+  const seed = await loadSeedHandler();
+  const { ctx, tables } = createHarness();
+  await seed(ctx, {});
+  const phase = tables.phase_sections.find((row) =>
+    JSON.stringify(row.content).includes("Supplies is an asset. Record Supplies Expense"),
+  )!;
+  const quiz = tables.activities.find((row) =>
+    JSON.stringify(row.props).includes("Hours beyond 40"),
+  )!;
+  const original = structuredClone([phase, quiz]);
+  phase.content = JSON.parse(
+    JSON.stringify(phase.content).replace(
+      "Supplies is an asset. Record Supplies Expense when the business uses the supplies. The payment reduces the amount owed.",
+      "Do not record the supplies expense twice.",
+    ),
+  );
+  const question = (quiz.props as { questions: { text: string; correctAnswer: number }[] })
+    .questions[0];
+  const previous =
+    "Using the same overtime policy, an employee works 42 hours at 24. What is gross pay?";
+  question.text = previous;
+  tables.student_progress = [{ _id: "done", phaseId: phase.phaseVersionId, status: "completed" }];
+  tables.activity_submissions = [{ _id: "answer", activityId: quiz._id, score: 1 }];
+  await seed(ctx, {});
+  expect([phase, quiz]).toMatchObject(original.map(({ updatedAt: _time, ...rest }) => rest));
+  expect(tables.student_progress[0].phaseId).toBe(phase.phaseVersionId);
+  expect(tables.activity_submissions[0].activityId).toBe(quiz._id);
+  const changed = (quiz.props as { questions: { text: string; correctAnswer: number }[] })
+    .questions[0];
+  changed.text = previous;
+  changed.correctAnswer = 42;
+  await expect(seed(ctx, {})).rejects.toThrow(/new lesson version/);
+  expect(changed.correctAnswer).toBe(42);
+});
+
 it("upgrades only the two exact Unit 1 paragraphs and preserves linked work", async () => {
   const { previousTicket, previousStory } = await import("@/lib/curriculum/previous-unit-one-text");
   const seed = await loadSeedHandler();

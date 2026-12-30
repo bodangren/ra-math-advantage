@@ -510,7 +510,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
             "sectionType": "callout",
             "content": {
               "variant": "why-this-matters",
-              "content": "Every account belongs in exactly one category: Asset, Liability, or Equity. Put it in the wrong bucket and your entire Balance Sheet breaks. Banks, investors, and even the IRS use these classifications to evaluate a business. Getting this right is one of the most practical accounting skills you'll ever develop."
+              "content": "Every account belongs in exactly one category: Asset, Liability, or Equity. A wrong category can change the totals. The equation can still balance if you confuse a liability with equity. Banks, investors, and even the IRS use these classifications to evaluate a business. Getting this right is one of the most practical accounting skills you'll ever develop."
             }
           },
           {
@@ -570,7 +570,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
             "sectionType": "callout",
             "content": {
               "variant": "example",
-              "content": "**Walk-Through: Two Accounts**\n\n**Deferred Revenue ($900):**\nDoes TechStart own it and get future value? → No (TechStart received cash but owes work)\nDoes TechStart owe something? → **Yes** — the service hasn't been delivered yet → **Liability**\n\n**Prepaid Insurance ($350):**\nDoes TechStart own it and get future value? → **Yes** — the coverage hasn't been used yet → **Asset**\n\nThese two are the exact accounts that broke Sarah's Balance Sheet. Now you know why."
+              "content": "**Walk-Through: Two Accounts**\n\n**Deferred Revenue ($900):**\nDoes TechStart own it and get future value? → No (TechStart received cash but owes work)\nDoes TechStart owe something? → **Yes** — the service hasn't been delivered yet → **Liability**\n\n**Prepaid Insurance ($350):**\nDoes TechStart own it and get future value? → **Yes** — the coverage hasn't been used yet → **Asset**\n\nThese are the same two accounts as in the first example. This ledger has a different balance for Deferred Revenue."
             }
           },
           {
@@ -656,10 +656,10 @@ export const AUTHORED_UNIT_1_LESSONS = [
         "id": "d6b57545-65f6-4c39-80d5-000200001001",
         "componentKey": "notebook-organizer",
         "displayName": "Sort TechStart Month 2 Accounts",
-        "description": "Drag each account into the correct category with the class model visible and hints turned on.",
+        "description": "Select Asset, Liability or Equity for each account.",
         "props": {
           "title": "Classify TechStart's Accounts",
-          "description": "Drag each account into the correct bucket with the class model visible. Use the classification test: own it (Asset), owe it (Liability), or owner's stake (Equity).",
+          "description": "Select Asset for a resource, Liability for a debt or Equity for the owner's share.",
           "items": [
             {
               "id": "cash",
@@ -778,11 +778,11 @@ export const AUTHORED_UNIT_1_LESSONS = [
       {
         "id": "d6b57545-65f6-4c39-80d5-000200001003",
         "componentKey": "notebook-organizer",
-        "displayName": "Classify TechStart Month 2 Accounts Without Hints",
-        "description": "Drag a fresh month-end account set into the correct category without opening the hint panel.",
+        "displayName": "Classify TechStart Month 2 Accounts Independently",
+        "description": "Classify a new set of accounts on your own.",
         "props": {
           "title": "Classify TechStart's Fresh Account Set",
-          "description": "Sort a fresh Month 2 account set into Asset, Liability, or Equity without turning on hints.",
+          "description": "Select Asset, Liability or Equity for each new account.",
           "items": [
             {
               "id": "cash",
@@ -949,7 +949,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
             },
             {
               "id": "q2",
-              "text": "A client paid TechStart $2,400 upfront for three months of consulting. TechStart hasn't started the work yet. This $2,400 is a:",
+              "text": "A client paid TechStart $2,400 upfront for three months of consulting. TechStart has yet to start the work. How do you classify its obligation to provide the service?",
               "type": "multiple-choice",
               "options": [
                 "Asset — TechStart has the cash",
@@ -1430,7 +1430,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## The Three Sections of a Balance Sheet\n\nEvery Balance Sheet has the same three sections, always in this order:\n\n### Section 1: Assets (What TechStart Owns)\n\nAssets are split into two subsections based on how quickly they convert to cash:\n\n**Current Assets** — Convert to cash within one year (or one business cycle)\n- Cash ← most liquid; always listed first\n- Accounts Receivable ← expected to be collected within 30–90 days\n- Office Supplies ← will be used up this year\n- Prepaid Insurance ← the unused coverage will expire this year\n\n**Non-Current Assets** — Long-lived resources, not expected to convert to cash within a year\n- Office Equipment ← TechStart expects to use these laptops for 3–5 years\n\n*Rule of thumb: List Current Assets from most liquid to least liquid.*\n\n---\n\n### Section 2: Liabilities (What TechStart Owes)\n\nLike Assets, Liabilities split into Current and Non-Current:\n\n**Current Liabilities** — Due within one year\n- Accounts Payable ← typically due within 30 days\n- Accrued Wages ← due on next payday\n- Deferred Revenue ← service owed to client within the contract period\n\n**Non-Current Liabilities** — Due beyond one year\n- Bank Loan ← repaid over 3 years\n\n---\n\n### Section 3: Equity (Sarah's Stake)\n\nEquity doesn't split into \"current\" and \"non-current.\" It shows:\n- Owner's original contributions (Sarah's Capital)\n- Accumulated profits left in the business (Retained Earnings)\n- Current period profit (Net Income) — before closing to Retained Earnings"
+              "markdown": "## The Three Sections of a Balance Sheet\n\nUse these three sections in this order. A double underline marks a final total.\n\n### Section 1: Assets (What TechStart Owns)\n\nGroup the assets by when the business expects to collect or use them.\n\n**Current Assets** — Cash and resources the business expects to collect or use within one year or the operating cycle, whichever is longer\n- Cash ← most liquid; always listed first\n- Accounts Receivable ← expected to be collected within 30–90 days\n- Office Supplies ← will be used up this year\n- Prepaid Insurance ← the unused coverage will expire this year\n\n**Non-Current Assets** — Long-lived resources, not expected to convert to cash within a year\n- Office Equipment ← TechStart expects to use these laptops for 3–5 years\n\n*Rule of thumb: List Current Assets from most liquid to least liquid.*\n\n---\n\n### Section 2: Liabilities (What TechStart Owes)\n\nLike Assets, Liabilities split into Current and Non-Current:\n\n**Current Liabilities** — Due within one year\n- Accounts Payable ← typically due within 30 days\n- Accrued Wages ← due on next payday\n- Deferred Revenue ← service owed to client within the contract period\n\n**Non-Current Liabilities** — Due beyond one year\n- Bank Loan ← principal due in full in 3 years\n\n---\n\n### Section 3: Equity (Sarah's Stake)\n\nEquity doesn't split into \"current\" and \"non-current.\" It shows:\n- Owner's original contributions (Sarah's Capital)\n- Accumulated profits left in the business (Retained Earnings)\n- Current period profit (Net Income) — before closing to Retained Earnings"
             }
           },
           {
@@ -1526,7 +1526,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Design Matters as Much as Data\n\nYou could list all 11 accounts in a single column with no labels or subtotals. Technically, the data would be there. But nobody would trust it.\n\nA readable Balance Sheet has three qualities:\n\n**1. Clear section labels and hierarchy**\nInvestors skim before they read. Bold headers and indented accounts tell them where to look without making them search.\n\n**2. Subtotals at every level**\n\"Total Current Assets\" is not just a number — it's a signal. A high Current Assets total relative to Current Liabilities means the business can pay its bills. Subtotals let you make that comparison instantly.\n\n**3. The equation visible at a glance**\nPutting TOTAL ASSETS and TOTAL LIABILITIES + EQUITY on adjacent lines (with a double underline) makes the verification check obvious. If they match, the reader knows the data is complete.\n\n**Reflection prompt:** Look at the Balance Sheet you built today. In two sentences, describe one thing that makes it easy to read and one thing you'd improve if you were presenting it to an investor."
+              "markdown": "## Design Matters as Much as Data\n\nYou could list all 11 accounts in a single column with no labels or subtotals. Technically, the data would be there. But nobody would trust it.\n\nA readable Balance Sheet has three qualities:\n\n**1. Clear section labels and hierarchy**\nInvestors skim before they read. Bold headers and indented accounts tell them where to look without making them search.\n\n**2. Subtotals at every level**\n\"Total Current Assets\" is not just a number — it's a signal. Compare current assets with current liabilities. Check when cash will be available and when each payment is due.\n\n**3. The equation visible at a glance**\nPutting TOTAL ASSETS and TOTAL LIABILITIES + EQUITY on adjacent lines (with a double underline) makes the verification check obvious. If the totals match, the equation balances. A missing transaction can still leave both totals equal.\n\n**Reflection prompt:** Look at the Balance Sheet you built today. In two sentences, describe one thing that makes it easy to read and one thing you'd improve if you were presenting it to an investor."
             }
           },
           {
@@ -1606,7 +1606,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
             },
             {
               "id": "q2",
-              "text": "Deferred Revenue (a client paid for future services) appears under:",
+              "text": "Deferred Revenue for services due within six months appears under:",
               "type": "multiple-choice",
               "options": [
                 "Current Assets",
@@ -1632,7 +1632,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
             },
             {
               "id": "q4",
-              "text": "A 3-year bank loan appears under:",
+              "text": "A bank loan with principal due in full in three years appears under:",
               "type": "multiple-choice",
               "options": [
                 "Current Liabilities — it's a liability",
@@ -1735,7 +1735,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Check highlighted cells\n\nThe workbook highlights a required blank category in amber. A missing code can exclude a balance from a subtotal. Choose A for assets, L for liabilities or E for equity. Use the source records to check values and codes. A negative balance can be valid for Accumulated Depreciation."
+              "markdown": "## Check highlighted cells\n\nThe workbook highlights a required blank category in amber. A missing code can exclude a balance from a subtotal. Choose A for assets, L for liabilities or E for equity. Use the source records to check values and codes. Accumulated Depreciation is a contra-asset. Its negative balance reduces the value of equipment on the balance sheet.\n\n**Check a negative asset balance**\n\nUse column B for the amount and column C for the code. In `=IF(AND(C2=\"A\",B2<0),1,0)`, AND checks both conditions. IF returns 1 for a negative asset and 0 otherwise. A result of 1 means you must check the account before you change the entry."
             }
           }
         ]
@@ -3326,7 +3326,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
               "id": "k-acc-1-6",
               "standardCode": "ACC-1.6",
               "type": "true-false",
-              "text": "A Stop alert in Data Validation rejects invalid entries.",
+              "text": "A data validation rule can reject an invalid entry. For example, the category list rejects codes other than A, L and E.",
               "options": [
                 "True",
                 "False"

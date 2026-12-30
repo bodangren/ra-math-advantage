@@ -1,4 +1,4 @@
-import { previousStory, previousTicket } from "../lib/curriculum/previous-unit-one-text";
+import { beforeCorrection, previousParagraphs } from "../lib/curriculum/previous-lesson-text";
 import { assignRoster, profileByUsername, schoolExists } from "./roster";
 /**
  * Convex curriculum + demo account seed helpers.
@@ -163,6 +163,23 @@ async function ensureActivity(
         (candidate.description ?? null) === (activity.description ?? null),
     );
 
+  const prior = beforeCorrection(activity);
+  if (prior && (!existing || activitySignature(existing) !== signature)) {
+    const original = activitySignature(prior);
+    const match = existingActivities.find(
+      (row) =>
+        row.componentKey === prior.componentKey &&
+        row.displayName === prior.displayName &&
+        activitySignature(row) === original,
+    );
+    if (match) {
+      const { displayName, description, props } = activity;
+      await ctx.db.patch(match._id, { displayName, description, props, updatedAt: now });
+      Object.assign(match, { displayName, description, props });
+      cache.set(signature, match._id);
+      return match._id;
+    }
+  }
   const changed = existing && activitySignature(existing) !== signature;
   const protectedContent =
     existing && (event || isProject || referencedActivityIds.has(existing._id));
@@ -428,29 +445,22 @@ async function upsertPublishedLesson(
         sectionType: section.sectionType,
         content: normalizeSectionContent(section, activityIdByLogicalKey),
       }));
-      // Only these two text corrections keep the phase ID and its completed work.
-      const priorText =
-        lesson.slug === "unit-1-lesson-1" && lesson.version.version === 3 && phase.phaseNumber === 5
-          ? previousTicket
-          : lesson.slug === "unit-1-lesson-2" &&
-              lesson.version.version === 2 &&
-              phase.phaseNumber === 1
-            ? previousStory
-            : undefined;
-      if (priorText) {
-        const index = savedContent.findIndex(
-          (s) =>
-            s.sectionType === "text" &&
-            canonicalContent(s.content) === canonicalContent({ markdown: priorText }),
-        );
-        const replacement = plannedContent[index];
+      for (const [index, section] of savedContent.entries()) {
+        const earlier =
+          previousParagraphs[
+            lesson.slug + "/" + lesson.version.version + "/" + phase.phaseNumber + "/" + index
+          ];
+        const planned = plannedContent[index];
+        if (!earlier || !planned || planned.sectionType !== section.sectionType) continue;
+        const field = section.sectionType === "callout" ? "content" : "markdown";
         if (
-          replacement?.sectionType === "text" &&
-          typeof replacement.content.markdown === "string" &&
-          Object.keys(replacement.content).length === 1
+          (section.sectionType === "callout" || section.sectionType === "text") &&
+          typeof planned.content[field] === "string" &&
+          canonicalContent(section.content) ===
+            canonicalContent({ ...planned.content, [field]: earlier })
         ) {
-          await ctx.db.patch(savedSections[index]._id, { content: replacement.content });
-          savedContent[index] = replacement;
+          await ctx.db.patch(savedSections[index]._id, { content: planned.content });
+          section.content = planned.content;
         }
       }
       if (

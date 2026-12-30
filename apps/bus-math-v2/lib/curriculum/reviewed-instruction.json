@@ -16,7 +16,7 @@
     },
     {
       "objective": "Use source documents to identify transactions",
-      "explanation": "A supplier invoice for 600 of supplies on credit records Supplies debit 600 and Accounts Payable credit 600. The invoice date identifies the event. The payment date identifies a different event. Payment of the invoice records Accounts Payable debit 600 and Cash credit 600. Do not record the supplies expense twice.",
+      "explanation": "A supplier invoice for 600 of supplies on credit records Supplies debit 600 and Accounts Payable credit 600. The invoice date identifies the event. The payment date identifies a different event. Payment of the invoice records Accounts Payable debit 600 and Cash credit 600. Supplies is an asset. Record Supplies Expense when the business uses the supplies. The payment reduces the amount owed.",
       "checks": [
         {
           "text": "An invoice records 450 of supplies on credit. What liability increase must the journal show?",
@@ -30,7 +30,7 @@
     },
     {
       "objective": "Prepare balanced journal entries",
-      "explanation": "A customer pays 1,200 for services already delivered. Debit Cash 1,200 and credit Service Revenue 1,200. A payment before delivery is different: credit Deferred Revenue until the service is delivered. Each journal entry must have equal debit and credit totals.",
+      "explanation": "A customer pays 1,200 when you deliver a service. Debit Cash 1,200 and credit Service Revenue 1,200. If you bill the customer instead, debit Accounts Receivable and credit Service Revenue. When you collect that invoice, debit Cash and credit Accounts Receivable. A payment before delivery is different: credit Deferred Revenue until the service is delivered. Each journal entry must have equal debit and credit totals.",
       "checks": [
         {
           "text": "Services worth 800 are delivered on credit. What amount must be debited to Accounts Receivable?",
@@ -116,7 +116,7 @@
     },
     {
       "objective": "Build an income statement from account balances",
-      "explanation": "Sales of 10,000 less cost of goods sold of 6,000 gives gross profit of 4,000. Operating expenses of 2,500 leave net income of 1,500. A purchase of equipment is an asset acquisition. Do not deduct its entire cost as an operating expense in this example.",
+      "explanation": "Sales of 10,000 less cost of goods sold of 6,000 gives gross profit of 4,000. Operating expenses of 2,500 leave net income of 1,500. A purchase of equipment is an asset acquisition. Do not deduct its entire cost as an operating expense in this example. Sales, Cost of Goods Sold and other expenses are temporary accounts. At closing, transfer the net result to equity and reset these accounts to zero. Permanent accounts keep their balances.",
       "checks": [
         {
           "text": "Sales are 12,000 and cost of goods sold is 7,200. What is gross profit?",
@@ -233,7 +233,7 @@
       "explanation": "Assume overtime starts after 40 hours and pays 1.5 times the hourly rate. For 44 hours at 20, regular pay is 800 and overtime pay is 4 × 30 = 120. Gross pay is 920. A classroom deduction rate of 10% gives 92. Use the stated rates only.",
       "checks": [
         {
-          "text": "Using the same overtime policy, an employee works 42 hours at 24. What is gross pay?",
+          "text": "An employee works 42 hours at $24 per hour. Hours beyond 40 pay 1.5 times the hourly rate. What is gross pay in dollars?",
           "answer": 1032
         },
         {

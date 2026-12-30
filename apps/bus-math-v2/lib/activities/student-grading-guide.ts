@@ -115,6 +115,8 @@ export function studentGradingGuide(
     // These rubrics reuse the same identifier for different tasks.
     if (id === "evidence" && rubric.some((rule) => rule.id === "tour"))
       description = finalPlanEvidence;
+    if (id === "explain" && rubric.some((rule) => rule.id === "cash"))
+      description = "Cite cells from two sheets to explain a difference between profit and cash.";
     if (id === "close" && rubric.some((rule) => rule.id === "classify"))
       description = "Explain how to close the temporary accounts at the end of the period.";
     if (id === "venture-note" && rubric.some((rule) => rule.id === "slides"))

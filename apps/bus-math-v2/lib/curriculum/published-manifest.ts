@@ -1986,7 +1986,10 @@ function addReviewedInstruction(lesson: PublishedCurriculumLesson): PublishedCur
     attach('guided_practice', quiz('practice', [core.checks[0]]));
     write(
       'independent_practice',
-      '## Independent workbook\n\nComplete the assigned case. Select each sheet to check its results. Use the formula bar to review a link. Save a draft to resume later. Submit your formulas and explanation for teacher review.',
+      '## Independent workbook\n\nComplete the assigned case. Select each sheet to check its results. Use the formula bar to review a link. Save a draft to resume later. ' +
+        (unit === 2 && [1, 3, 4, 6].includes(index)
+          ? 'Submit your workbook for teacher review.'
+          : 'Submit your formulas and explanation for teacher review.'),
     );
     attach('independent_practice', workbookActivity(slug + '-workbook', lesson.title, task));
     write(
@@ -2055,7 +2058,13 @@ function addReviewedInstruction(lesson: PublishedCurriculumLesson): PublishedCur
       'brief',
       '## Project brief\n\n' +
         description +
-        ' Keep the same product structure as Lesson 7. Agree on the group recommendation. Each student must submit a workbook and identify their own contribution.',
+        (unit >= 2 && unit <= 4
+          ? ' Use the sheets in the assigned project workbook.'
+          : ' Keep the same product structure as Lesson 7.') +
+        (unit === 3 && index === 8
+          ? ' Equipment purchases use investing cash. Borrowing brings in financing cash. Subtract expenses paid from collections. Show a net cash outflow as a negative amount.'
+          : '') +
+        ' Agree on the group recommendation. Each student must submit a workbook and identify their own contribution.',
     );
     phases[1].title = 'Plan the work';
     phases[2].title = 'Workbook and evidence';
