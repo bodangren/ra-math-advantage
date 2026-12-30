@@ -169,7 +169,7 @@ describe("Business Math QA polynomial-inequality-sign-chart registration", () =>
     ).toBeInTheDocument();
     expect(screen.queryByText("Student view unavailable")).toBeNull();
     expect(screen.getByText("Solve (x - 3)(x + 1)(x + 4) > 0.")).toBeInTheDocument();
-    expect(screen.getByText("(x - 3)(x + 1)(x + 4) > 0", { exact: true })).toBeInTheDocument();
+    expect(screen.queryByText("(x - 3)(x + 1)(x + 4) > 0")).toBeNull();
     expect(
       screen.getByText(
         "The critical points are x = -4 (odd multiplicity 1), x = -1 (odd multiplicity 1), x = 3 (odd multiplicity 1).",
@@ -203,6 +203,7 @@ describe("Business Math QA polynomial-inequality-sign-chart registration", () =>
     ).toBeInTheDocument();
     expect(screen.queryByText("Student view unavailable")).toBeNull();
     expect(screen.getByText("Solve (x+2)^2(x-5) <= 0.")).toBeInTheDocument();
+    expect(screen.queryByText("(x+2)^2(x-5) <= 0")).toBeNull();
     for (const text of [
       "Find and sort the distinct real roots.",
       "Test one value in each interval and record the sign.",
@@ -261,6 +262,7 @@ describe("Business Math QA polynomial-inequality-sign-chart registration", () =>
     ).toBeInTheDocument();
     expect(screen.queryByText("Student view unavailable")).toBeNull();
     expect(screen.getByText("Solve (x+3)(x-1)(x-2) < 0.")).toBeInTheDocument();
+    expect(screen.queryByText("(x+3)(x-1)(x-2) < 0")).toBeNull();
     expect(screen.queryByText("Find and sort the distinct real roots.")).toBeNull();
     expect(screen.queryByText("Enter the sorted distinct real roots.")).toBeNull();
     expectNoAuthority(
