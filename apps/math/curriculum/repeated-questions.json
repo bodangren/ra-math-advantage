@@ -3355,6 +3355,7 @@
   ],
   "math.us-hs.skill.find-the-inverse-of-a-linear-transformation": [
     17,
+    42,
     56
   ],
   "math.us-hs.skill.find-the-inverse-of-a-rational-function": [
@@ -3601,6 +3602,10 @@
     55,
     57,
     59
+  ],
+  "math.us-hs.skill.fit-three-function-families-to-data": [
+    25,
+    40
   ],
   "math.us-hs.skill.generate-geometric-sequences": [
     42,
@@ -3909,6 +3914,7 @@
   "math.us-hs.skill.graph-piecewise-defined-functions-and-step-functions-greates": [
     12,
     17,
+    26,
     44,
     49,
     53
@@ -4351,6 +4357,7 @@
   ],
   "math.us-hs.skill.identify-the-domain-and-range-of-piecewise-defined-functions": [
     9,
+    11,
     30,
     36,
     37,
@@ -5485,6 +5492,10 @@
     48,
     52,
     56
+  ],
+  "math.us-hs.skill.rewrite-expressions-with-the-pythagorean-identities": [
+    21,
+    31
   ],
   "math.us-hs.skill.rewrite-linear-equations-in-equivalent-forms-to-identify-int": [
     1,

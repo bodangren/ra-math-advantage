@@ -163,10 +163,24 @@ const byPattern = (i: number) => {
         ? `${sum([r * r, ""], [-p * p, "x²"])} = 0`
         : `${r * r} = ${quadratic(p * p, 0, 0)}`;
   return q(
-    `Solve each equation by factoring. Look for a special pattern. Equation A: ${first}. Equation B: ${arrange(m * m, -2 * m * s, s * s, i % 4)}. ${FRACTION_NOTE}`,
+    `Solve each equation by factoring. Look for a special pattern. Equation A: ${first}. Equation B: ${arrange(m * m, -2 * m * s, s * s, i % 4)}. First write each equation with 0 on one side and a positive coefficient of x². Choose the factored form of the other side. Then give the exact solutions. ${FRACTION_NOTE}`,
     [
+      oneOf(
+        "Equation A: factored form",
+        factor(p, r) + factor(p, -r),
+        `${factor(p, r)}²`,
+        `${factor(p, -r)}²`,
+        factor(r, p) + factor(r, -p),
+      ),
       ["Equation A: smaller solution", -r / p],
       ["Equation A: larger solution", r / p],
+      oneOf(
+        "Equation B: factored form",
+        `${factor(m, s)}²`,
+        `${factor(m, -s)}²`,
+        factor(m, size) + factor(m, -size),
+        `${factor(size, Math.sign(s) * m)}²`,
+      ),
       ["Equation B: the only solution", s / m],
     ],
     "Write each equation with 0 on one side. Equation A has a difference of two squares. Equation B has a perfect square trinomial.",
@@ -177,7 +191,7 @@ const byPattern = (i: number) => {
 
 /** [a, h, d, top, bottom] for a(x − h)² + d = e, where the square is (top/bottom)². */
 const rationalSquares = [
-  [1, 2, 0, 5, 1],
+  [2, 2, 0, 5, 1],
   [3, -4, 5, 6, 1],
   [4, 1, -3, 5, 2],
   [-2, 3, 50, 4, 1],
@@ -1009,7 +1023,7 @@ const simplifyPythagorean = rotate(
     const known = [1, 0, 1, 0, 0, 1][result];
     const [top, bottom] = parts(p)[result];
     return q(
-      `Verify that ${left} = ${PIECES[result]}. Multiply to write the left side as P ${op} Q. Choose P and Q. Then use a Pythagorean identity. Last, use ${given(p, known)} to find the value of the left side. Enter a fraction.`,
+      `Verify that ${left} = ${PIECES[result]}. Multiply to write the left side as P ${op} Q. P is the product with the first term in the parentheses. Q is the product with the second term. Choose P and Q. Then use a Pythagorean identity. Last, use ${given(p, known)} to find the value of the left side. Enter a fraction.`,
       [
         pick("P", PIECES[first], PIECES),
         pick("Q", PIECES[second], PIECES),
@@ -1071,11 +1085,16 @@ const sumIdentities = rotate(
       `sin ${n} = ${ratio(p.y, p.r)} and cos ${n} = ${ratio(p.x, p.r)}`;
     const o = i % 2 ? -1 : 1;
     const h = a.r * b.r;
+    const [sine, cosine] = o > 0 ? ["sin(A + B)", "cos(A − B)"] : ["sin(A − B)", "cos(A + B)"];
     return q(
-      `For angle A, ${values(a, "A")}. For angle B, ${values(b, "B")}. Use sum and difference identities to find the exact values. ${FRACTION_NOTE}`,
+      `For angle A, ${values(a, "A")}. For angle B, ${values(b, "B")}. Use sum and difference identities to find the exact values. First give the value of each product in the two identities. Do not include the sign between the products. ${FRACTION_NOTE}`,
       [
-        [`sin(A ${o > 0 ? "+" : "−"} B)`, (a.y * b.x + o * a.x * b.y) / h],
-        [`cos(A ${o > 0 ? "−" : "+"} B)`, (a.x * b.x + o * a.y * b.y) / h],
+        [`${sine}: product with sin A`, (a.y * b.x) / h],
+        [`${sine}: product with cos A`, (a.x * b.y) / h],
+        [sine, (a.y * b.x + o * a.x * b.y) / h],
+        [`${cosine}: product with cos A`, (a.x * b.x) / h],
+        [`${cosine}: product with sin A`, (a.y * b.y) / h],
+        [cosine, (a.x * b.x + o * a.y * b.y) / h],
       ],
       "Write the identity first. For cosine, look carefully at the sign between the two products.",
     );
@@ -1101,8 +1120,10 @@ const sumIdentities = rotate(
   (i) => {
     const [a, b, c, d] = at(tangents, i);
     return q(
-      `For angles A and B, tan A = ${ratio(a, b)} and tan B = ${ratio(c, d)}. Use the sum and difference identities for tangent to find the exact values. ${FRACTION_NOTE}`,
+      `For angles A and B, tan A = ${ratio(a, b)} and tan B = ${ratio(c, d)}. Use the sum and difference identities for tangent to find the exact values. For tan(A + B), first give the numerator and the denominator of the identity. Do not simplify the quotient before you enter them. ${FRACTION_NOTE}`,
       [
+        ["Numerator of the identity for tan(A + B)", a / b + c / d],
+        ["Denominator of the identity for tan(A + B)", 1 - (a * c) / (b * d)],
         ["tan(A + B)", (a * d + c * b) / (b * d - a * c)],
         ["tan(A − B)", (a * d - c * b) / (b * d + a * c)],
       ],
@@ -1157,19 +1178,46 @@ const tileSplits = [
   [135, 60, -1],
 ];
 const splits = [...acuteSplits, ...wideSplits];
+/** The wrong options have a different value. For example, sin(45° + B) is equal to cos(45° − B). */
+const expansion = (f: "sin" | "cos", [a, b, o]: number[]) => {
+  const options = [1, -1].flatMap((s): [string, number][] => {
+    const op = s > 0 ? "+" : "−";
+    return [
+      [
+        `sin ${a}° cos ${b}° ${op} cos ${a}° sin ${b}°`,
+        sinOf(a) * cosOf(b) + s * cosOf(a) * sinOf(b),
+      ],
+      [
+        `cos ${a}° cos ${b}° ${op} sin ${a}° sin ${b}°`,
+        cosOf(a) * cosOf(b) + s * sinOf(a) * sinOf(b),
+      ],
+    ];
+  });
+  const correct = options[f === "sin" ? (o > 0 ? 0 : 2) : o > 0 ? 3 : 1];
+  const u = f === "sin" ? sinOf : cosOf;
+  return oneOf(
+    `Expansion of ${f} ${a + o * b}°`,
+    correct[0],
+    ...options.filter(([, v]) => Math.abs(v - correct[1]) > 1e-9).map(([text]) => text),
+    ...(Math.abs(u(a) + o * u(b) - correct[1]) > 1e-9
+      ? [`${f} ${a}° ${o > 0 ? "+" : "−"} ${f} ${b}°`]
+      : []),
+  );
+};
 const exactSplit = (f: "sin" | "cos", [a, b, o]: number[]) => {
   const target = a + o * b;
   const op = o > 0 ? "+" : "−";
-  const [text1, text2, v1, v2] =
+  const [v1, v2] =
     f === "sin"
-      ? [`sin ${a}° cos ${b}°`, `cos ${a}° sin ${b}°`, sinOf(a) * cosOf(b), cosOf(a) * sinOf(b)]
-      : [`cos ${a}° cos ${b}°`, `sin ${a}° sin ${b}°`, cosOf(a) * cosOf(b), sinOf(a) * sinOf(b)];
+      ? [sinOf(a) * cosOf(b), cosOf(a) * sinOf(b)]
+      : [cosOf(a) * cosOf(b), sinOf(a) * sinOf(b)];
   const value = f === "sin" ? v1 + o * v2 : v1 - o * v2;
   return q(
-    `Use ${target}° = ${a}° ${op} ${b}° to find the exact value of ${f} ${target}°.${supplied(a, b)} First find the two products of the identity.`,
+    `Use ${target}° = ${a}° ${op} ${b}° to find the exact value of ${f} ${target}°.${supplied(a, b)} First choose the expansion. Then find the value of each product in it. Do not include the sign between the products.`,
     [
-      pick(text1, productValue(v1), PRODUCT_VALUES),
-      pick(text2, productValue(v2), PRODUCT_VALUES),
+      expansion(f, [a, b, o]),
+      pick("First product of the expansion", productValue(v1), PRODUCT_VALUES),
+      pick("Second product of the expansion", productValue(v2), PRODUCT_VALUES),
       pick(`${f} ${target}°`, quarterValue(value), QUARTERS),
     ],
     `Write the identity for ${f}(A ${op} B). Use special right triangles for the exact values at 30°, 45° and 60°.`,
@@ -1188,8 +1236,9 @@ const angleSums = rotate(
     const target = first + o * second;
     const v = sinOf(target);
     return q(
-      `Two sides of a triangular tile are ${a} inches and ${b} inches long. The angle between them is ${target}°. The area is ½ · ${a} · ${b} · sin ${target}°. Use ${target}° = ${first}° ${o > 0 ? "+" : "−"} ${second}° to find the exact value of sin ${target}°.${supplied(first, second)} The area is K(√6 + √2) or K(√6 − √2) square inches. Find K.`,
+      `Two sides of a triangular tile are ${a} inches and ${b} inches long. The angle between them is ${target}°. The area is ½ · ${a} · ${b} · sin ${target}°. Use ${target}° = ${first}° ${o > 0 ? "+" : "−"} ${second}° to find the exact value of sin ${target}°.${supplied(first, second)} First choose the expansion. The area is K(√6 + √2) or K(√6 − √2) square inches. Find K.`,
       [
+        expansion("sin", [first, second, o]),
         pick(`sin ${target}°`, quarterValue(v), QUARTERS),
         ["K (enter an exact value)", (a * b) / 8],
         ["Area (square inches, to the nearest tenth)", round((a * b * v) / 2, 1)],
@@ -1215,13 +1264,42 @@ const doublePoints = mixed(
   11,
 );
 
+const sineDouble = oneOf(
+  "Identity for sin 2θ",
+  "2 sin θ cos θ",
+  "sin θ cos θ",
+  "2 sin θ",
+  "2 sin²θ cos²θ",
+);
+const cosineDouble = oneOf(
+  "Identity for cos 2θ that contains sin θ and cos θ",
+  "cos²θ − sin²θ",
+  "sin²θ − cos²θ",
+  "cos²θ + sin²θ",
+  "(cos θ − sin θ)²",
+);
+/** The identity for the cosine of a double angle with one function. */
+const oneFunction = (f: "sin" | "cos", v: string) => {
+  const square = `${f}²${v}`;
+  const forms = [`2 ${square} − 1`, `1 − 2 ${square}`];
+  return oneOf(
+    `Identity for cos 2${v} that contains only ${f} ${v}`,
+    forms[f === "cos" ? 0 : 1],
+    ...forms,
+    `1 − ${square}`,
+    `2 ${square}`,
+  );
+};
+
 const doubleAngles = rotate(
   (i) => {
     const p = doublePoints[i];
     const h = p.r * p.r;
     return q(
-      `Given ${given(p, 0)} and ${given(p, 1)}, use double-angle identities to find the exact values. ${FRACTION_NOTE}`,
+      `Given ${given(p, 0)} and ${given(p, 1)}, use double-angle identities to find the exact values. First choose the identities. ${FRACTION_NOTE}`,
       [
+        sineDouble,
+        cosineDouble,
         ["sin 2θ", (2 * p.x * p.y) / h],
         ["cos 2θ", (p.x * p.x - p.y * p.y) / h],
         ["tan 2θ", (2 * p.x * p.y) / (p.x * p.x - p.y * p.y)],
@@ -1262,9 +1340,12 @@ const doubleAngles = rotate(
     ][i % 8];
     const isCos = i % 2 === 0;
     return q(
-      `Part 1: For an angle θ, tan θ = ${ratio(a, b)}. Find tan 2θ. Part 2: For another angle β, ${isCos ? "cos" : "sin"} β = ${c}/${d}. The quadrant of β is not given. Find cos 2β. Give exact values. ${FRACTION_NOTE}`,
+      `Part 1: For an angle θ, tan θ = ${ratio(a, b)}. Use the identity that contains only tan θ. Give its numerator and its denominator before you simplify the quotient. Then find tan 2θ. Part 2: For another angle β, ${isCos ? "cos" : "sin"} β = ${c}/${d}. The quadrant of β is not given. Choose the identity. Then find cos 2β. Give exact values. ${FRACTION_NOTE}`,
       [
+        ["Numerator of the identity for tan 2θ", (2 * a) / b],
+        ["Denominator of the identity for tan 2θ", 1 - (a * a) / (b * b)],
         ["tan 2θ", (2 * a * b) / (b * b - a * a)],
+        oneFunction(isCos ? "cos" : "sin", "β"),
         ["cos 2β", ((isCos ? 1 : -1) * (2 * c * c - d * d)) / (d * d)],
       ],
       "In part 1, use the tangent identity. In part 2, choose the form of the cosine identity that contains only the given function.",
@@ -1309,8 +1390,10 @@ const doubleWithQuadrant = rotate(
     const k = i % 2;
     const h = p.r * p.r;
     return q(
-      `Given ${given(p, k)} and ${p.range}, use double-angle identities to find the exact values. ${FRACTION_NOTE}`,
+      `Given ${given(p, k)} and ${p.range}, find ${TRIG[1 - k]}. Choose an identity for cos 2θ. Then use double-angle identities to find the other values. Give exact values. ${FRACTION_NOTE}`,
       [
+        [TRIG[1 - k], trigValue(p, 1 - k)],
+        oneFunction(k ? "cos" : "sin", "θ"),
         ["sin 2θ", (2 * p.x * p.y) / h],
         ["cos 2θ", (p.x * p.x - p.y * p.y) / h],
         ["tan 2θ", (2 * p.x * p.y) / (p.x * p.x - p.y * p.y)],
@@ -1326,8 +1409,9 @@ const doubleWithQuadrant = rotate(
     const n = c * c - a * a;
     const square = giveSin ? c * c - 2 * a * a : 2 * a * a - c * c;
     return q(
-      `Given ${giveSin ? "sin" : "cos"} θ = ${ratio(s1 * a, c)} and ${range}, find cos 2θ and sin 2θ exactly. Write sin 2θ as A√${n}. Do not simplify √${n}. ${FRACTION_NOTE}`,
+      `Given ${giveSin ? "sin" : "cos"} θ = ${ratio(s1 * a, c)} and ${range}, find cos 2θ and sin 2θ exactly. First choose an identity for cos 2θ. Write sin 2θ as A√${n}. Do not simplify √${n}. ${FRACTION_NOTE}`,
       [
+        oneFunction(giveSin ? "sin" : "cos", "θ"),
         ["cos 2θ", square / (c * c)],
         ["A", (2 * s1 * other * a) / (c * c)],
       ],
@@ -1337,10 +1421,12 @@ const doubleWithQuadrant = rotate(
   (i) => {
     const p = at(missingPoints, i + 21);
     return q(
-      `Given ${given(p, 2 + (i % 2))} and ${p.range}, find sin θ and cos θ. Then use double-angle identities to find the other values. Give exact values. ${FRACTION_NOTE}`,
+      `Given ${given(p, 2 + (i % 2))} and ${p.range}, find sin θ and cos θ. Choose the double-angle identities. Then use them to find the other values. Give exact values. ${FRACTION_NOTE}`,
       [
         ["sin θ", p.y / p.r],
         ["cos θ", p.x / p.r],
+        sineDouble,
+        cosineDouble,
         ["sin 2θ", (2 * p.x * p.y) / p.r ** 2],
         ["cos 2θ", (p.x ** 2 - p.y ** 2) / p.r ** 2],
       ],

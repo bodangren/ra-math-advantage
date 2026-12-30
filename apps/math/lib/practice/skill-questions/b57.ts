@@ -68,7 +68,7 @@ const [PRODUCTS, QUOTIENTS] = [
     [4, 5, 1, -2, 3],
     [2, 3, 2, -2, 2],
     [9, 2, 4, -3, 2],
-    [6, 4, 1, -1, 3],
+    [6, 5, 1, -1, 3],
     [10, 3, 2, -2, 2],
     [3, 2, 3, -1, 3],
     [1, 5, 2, -1, 2],
@@ -134,12 +134,34 @@ const MOVES = [
 ];
 const form = "in the form a · b^x";
 
+/** A negative coefficient of x also reflects the graph. The coefficient −1 does not change the width. */
+const across = (c: number) =>
+  c > 0
+    ? "A horizontal dilation of g gives"
+    : c === -1
+      ? "A reflection of g over the y-axis gives"
+      : "A horizontal dilation of g and a reflection over the y-axis give";
+/** A calculator gives a and b from two outputs, so this field asks for the rewritten power. */
+const splitPower = (base: string, c: number, d: number, i: number) => {
+  const single = (n: number) =>
+    n !== 1 ? power(base, show(n)) : base.includes("/") ? `(${base})` : base;
+  const main = c === 1 ? power(base, "x") : `(${power(base, show(c))})^x`;
+  return placed(
+    `Expression that is equal to ${power(base, linear(c, d))} for each x`,
+    i,
+    `${main} · ${single(d)}`,
+    `${main} + ${single(d)}`,
+    `${main} · ${single(-d)}`,
+    `${single(c)} · ${power(base, "x")} · ${single(d)}`,
+  );
+};
 const standardForm = rotate(
   (i) => {
     const [K, B, c, d, n] = at(PRODUCTS, i);
     return q(
       `Write f(x) = ${scaled(K, power(show(B), linear(c, d)))} ${form}. Then find the factor that multiplies the output when the input increases by ${n} units. ${EXACT}`,
       [
+        splitPower(show(B), c, d, i),
         ["Initial value a", K * B ** d],
         ["Base b", B ** c],
         [`Output factor for an input increase of ${n} units`, B ** (c * n)],
@@ -152,6 +174,7 @@ const standardForm = rotate(
     return q(
       `Write g(x) = ${power(ratio(p, r), linear(c, d))} ${form}. Then find the factor that multiplies the output when the input increases by ${n} units. ${EXACT}`,
       [
+        splitPower(ratio(p, r), c, d, i),
         ["Initial value a", (p / r) ** d],
         ["Base b", (p / r) ** c],
         [`Output factor for an input increase of ${n} units`, (p / r) ** (c * n)],
@@ -163,8 +186,9 @@ const standardForm = rotate(
     const [K, B, h, c] = at(MOVES, i);
     const g = scaled(K, `${B}^x`);
     return q(
-      `The graph of g(x) = ${g} moves ${Math.abs(h)} ${Math.abs(h) === 1 ? "unit" : "units"} to the ${h > 0 ? "left" : "right"}. The new rule is f(x) = ${scaled(K, power(show(B), linear(1, h)))}. A vertical dilation of g also gives the graph of f. A horizontal dilation of g gives the rule p(x) = ${scaled(K, power(show(B), term(c, "x")))}. ${EXACT}`,
+      `The graph of g(x) = ${g} moves ${Math.abs(h)} ${Math.abs(h) === 1 ? "unit" : "units"} to the ${h > 0 ? "left" : "right"}. The new rule is f(x) = ${scaled(K, power(show(B), linear(1, h)))}. A vertical dilation of g also gives the graph of f. ${across(c)} the rule p(x) = ${scaled(K, power(show(B), term(c, "x")))}. ${EXACT}`,
       [
+        splitPower(show(B), 1, h, i),
         ["Factor k of the vertical dilation, if f(x) = k · g(x)", B ** h],
         [`Number a, if f(x) = a · ${B}^x`, K * B ** h],
         [`Base b, if p(x) = ${K} · b^x`, B ** c],

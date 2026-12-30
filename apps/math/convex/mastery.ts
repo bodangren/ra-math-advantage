@@ -38,10 +38,46 @@ import { studentStartUnit } from "./lib/class_start";
 import { activeLessonAssignments } from "./teacher/content_authoring";
 
 /** Increase this number when a change gives a form another question or another key. */
-export const VERSION = 8;
+export const VERSION = 9;
+
+/** Before version 9, a calculator alone could give all answers in some forms of these skills. */
+const METHOD_ADDED = new Set([
+  "math.us-hs.skill.apply-completing-the-square-to-real-world-problems-involving",
+  "math.us-hs.skill.apply-double-angle-identities-for-sine-cosine-all-three-form",
+  "math.us-hs.skill.apply-double-angle-identities-with-a-missing-value",
+  "math.us-hs.skill.apply-sum-and-difference-identities-for-sine-cosine-and-tang",
+  "math.us-hs.skill.apply-trigonometric-identities-and-equivalent-representations",
+  "math.us-hs.skill.connect-completing-the-square-to-vertex-form",
+  "math.us-hs.skill.convert-between-equivalent-representations-of-rational-functions",
+  "math.us-hs.skill.determine-a-system-solution-from-a-graph",
+  "math.us-hs.skill.evaluate-angle-sums-and-differences",
+  "math.us-hs.skill.evaluate-functions-by-using-synthetic-substitution",
+  "math.us-hs.skill.find-the-zero-of-a-linear-function-from-its-graph-and-explain-it",
+  "math.us-hs.skill.interpret-the-vertex-of-a-quadratic-model",
+  "math.us-hs.skill.model-centered-within-tolerance-ranges-with-absolute-value-inequalities",
+  "math.us-hs.skill.model-values-outside-centered-ranges-with-absolute-value-inequalities",
+  "math.us-hs.skill.model-with-a-quadratic-equation-and-solve-it-by-factoring",
+  "math.us-hs.skill.rewrite-expressions-with-negative-exponents-using-positive-e",
+  "math.us-hs.skill.simplify-expressions-with-zero-exponents",
+  "math.us-hs.skill.solve-a-linear-equation-by-graphing-its-two-sides-as-a-system",
+  "math.us-hs.skill.solve-linear-and-quadratic-equations-by-graphing-and-find-th",
+  "math.us-hs.skill.solve-multi-step-equations-with-the-distributive-property",
+  "math.us-hs.skill.solve-quadratic-equations-with-special-factoring-patterns",
+  "math.us-hs.skill.solve-systems-of-linear-equations-using-elimination-when-mul",
+  "math.us-hs.skill.solve-trigonometric-equations-on-a-restricted-domain-using-a",
+  "math.us-hs.skill.solve-trigonometric-equations-with-double-angle-identities",
+  "math.us-hs.skill.solve-trigonometric-equations-with-the-sine-double-angle-identity",
+  "math.us-hs.skill.source-objective-3-4",
+  "math.us-hs.skill.source-objective-4",
+  "math.us-hs.skill.use-double-angle-identities-to-rewrite-and-evaluate-expressions",
+  "math.us-hs.skill.use-the-quadratic-formula-in-a-model-and-select-the-valid",
+  "math.us-hs.skill.manipulate-exponential-expressions-into-standard-form",
+  "math.us-hs.skill.multiply-square-roots-of-negative-numbers",
+]);
 
 /** Some older forms asked only for the final answer. Keep the attempt, but do not infer the method. */
 function showsRequiredWork(id: string, form: number, parts: number, version: number) {
+  if (version < 9 && METHOD_ADDED.has(id)) return false;
   // The second IM3 6.4 variant used to accept two calculator values without a conversion.
   if (
     version < 8 &&

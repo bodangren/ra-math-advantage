@@ -3090,12 +3090,7 @@
    "lessons": [
     "im1 7.1"
    ],
-   "objectives": [
-    [
-     "Use graphs to solve equation systems",
-     "im1 7.1"
-    ]
-   ]
+   "objectives": []
   },
   {
    "id": "math.us-hs.skill.solve-a-linear-equation-by-graphing-its-two-sides-as-a-system",
@@ -6657,6 +6652,7 @@
   {
    "id": "math.us-hs.skill.solve-for-unknown-variables-using-properties-of-isosceles-an",
    "title": "Solve for unknown variables using properties of isosceles and equilateral triangles",
+   "workedExample": "In triangle ABC, AB = AC. Angle A measures 40°, and angle B measures (3x + 1)°. Equal sides have equal opposite angles, so angle C also measures (3x + 1)°. The sum is 40 + 2(3x + 1) = 180. Then 6x = 138 and x = 23. Each base angle is 70°.",
    "goal": "14l",
    "lessons": [
     "im1 14.6"
@@ -18720,6 +18716,10 @@
    568
   ],
   [
+   567,
+   568
+  ],
+  [
    577,
    591
   ],
@@ -20211,6 +20211,10 @@
   ],
   [
    567,
+   566
+  ],
+  [
+   510,
    566
   ],
   [
@@ -24629,6 +24633,10 @@
    501
   ],
   [
+   441,
+   501
+  ],
+  [
    1200,
    506
   ],
@@ -24643,6 +24651,10 @@
   [
    1200,
    1047
+  ],
+  [
+   47,
+   35
   ]
  ],
  "merged": {

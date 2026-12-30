@@ -1309,13 +1309,14 @@ const angleRelationships = rotate(
   (i) => {
     const [x, m, a, c] = at(straightParts, i + 120);
     return q(
-      `Lines KM and LN cross at R. ∠KRL and ∠LRM form a linear pair. m∠KRL = (${linear(a, x, m)})° and m∠LRM = (${linear(c, x, 180 - m)})°. Find x and the two measures.`,
+      `Lines KM and LN cross at R. ∠KRL and ∠LRM form a linear pair. m∠KRL = (${linear(a, x, m)})° and m∠LRM = (${linear(c, x, 180 - m)})°. Find x and the measures of ∠KRL, ∠LRM and ∠MRN.`,
       [
         ["x", x],
         ["m∠KRL in degrees", m],
         ["m∠LRM in degrees", 180 - m],
+        ["m∠MRN in degrees", m],
       ],
-      "The two angles of a linear pair are on one straight line. What is the sum of their measures?",
+      "The two angles of a linear pair are on one straight line. What is the sum of their measures? Then find the angle that is opposite ∠MRN.",
     );
   },
 );

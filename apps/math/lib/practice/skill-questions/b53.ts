@@ -1913,10 +1913,13 @@ const syntheticSubstitution = rotate(
     const p = [a, b, c, d];
     const y = [2, -1, 3, -2, 1, -3].filter((v) => v !== x)[i % 5];
     const asked = i % 2 ? y : x;
+    const row = running(p, x);
     return q(
       `Use synthetic substitution to find f(${num(x)}) and f(${num(y)}) for f(x) = ${poly(p)}. Then use the Remainder Theorem to find the remainder of a division.`,
       [
-        [`f(${num(x)})`, value(p, x)],
+        [`Second number in the bottom row for x = ${num(x)}`, row[1]],
+        [`Third number in the bottom row for x = ${num(x)}`, row[2]],
+        [`f(${num(x)})`, row[3]],
         [`f(${num(y)})`, value(p, y)],
         [`Remainder of f(x) ÷ (${sum([1, "x"], [-asked, ""])})`, value(p, asked)],
       ],

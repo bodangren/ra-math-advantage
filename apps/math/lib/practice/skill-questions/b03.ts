@@ -457,7 +457,8 @@ const identities = rotate(
       : [`${wave("cos", m)} ${wave("cos", n)}`, `${wave("sin", m)} ${wave("sin", n)}`];
     const sign = plus === isSin ? "+" : "−";
     // The angles of part 2, in degrees. The identity of part 2 is not the identity of part 1.
-    const [a, b] = [35 + ((i * 17) % 40), 8 + ((i * 11) % 23)];
+    // With 45°, the sum and the difference give the same value: cos(45° + b) = sin(45° − b).
+    const [a, b] = [i % 40 === 10 ? 75 : 35 + ((i * 17) % 40), 8 + ((i * 11) % 23)];
     const both = [`cos ${a}° cos ${b}°`, `sin ${a}° sin ${b}°`, `sin ${a}° cos ${b}°`];
     const text = isSin
       ? `${both[0]} ${plus ? "+" : "−"} ${both[1]}`
@@ -479,15 +480,18 @@ const identities = rotate(
   },
   (i) => {
     const p = at(givenPairs, i);
-    const s = at(circlePoints, 5 * i + 6);
+    // Without the 7, form i + 16 has the opposite signs of form i, and the four answers are the same.
+    const s = at(circlePoints, 5 * i + 6 + (i > 15 ? 7 : 0));
     const plus = i % 2 === 0;
     const o = plus ? 1 : -1;
     const h = p.h * s.h;
     const sumText = plus ? "a + b" : "a − b";
     return q(
-      `For angle a, sin a = ${ratio(p.y, p.h)} and cos a = ${ratio(p.x, p.h)}. For angle b, sin b = ${ratio(s.y, s.h)} and cos b = ${ratio(s.x, s.h)}. Find each exact value as a fraction, such as −3/4.`,
+      `For angle a, sin a = ${ratio(p.y, p.h)} and cos a = ${ratio(p.x, p.h)}. For angle b, sin b = ${ratio(s.y, s.h)} and cos b = ${ratio(s.x, s.h)}. Use the ${plus ? "sum" : "difference"} identities. Each identity has two terms. Find each exact value as a fraction, such as −3/4. Include the sign of each term.`,
       [
+        [`Value of the term with cos a in the identity for sin(${sumText})`, (o * p.x * s.y) / h],
         [`sin(${sumText})`, (p.y * s.x + o * p.x * s.y) / h],
+        [`Value of the term with sin a in the identity for cos(${sumText})`, (-o * p.y * s.y) / h],
         [`cos(${sumText})`, (p.x * s.x - o * p.y * s.y) / h],
       ],
       `Write the ${plus ? "sum" : "difference"} identity for sine and for cosine. Then put the four given values into each identity.`,
@@ -508,7 +512,7 @@ const doubleAngles = rotate(
       ? `${2 * c} sin(π/${n}) cos(π/${n})`
       : sum([c, `cos²(π/${n})`], [-c, `sin²(π/${n})`]);
     return q(
-      `Part 1: Write ${sum([a, "cos(2x)"], [d, ""])} as A + B ${inSin ? "sin²x" : "cos²x"}. Part 2: Use a double-angle identity to write ${text} as N times one function of one angle.`,
+      `Part 1: Write ${sum([a, "cos(2x)"], [d, ""])} as A + B ${inSin ? "sin²x" : "cos²x"}. Part 2: Use a double-angle identity to write ${text} as N times one function of one angle. N is an integer. The new angle must be two times the given angle.`,
       [
         ["Part 1: A", inSin ? a + d : d - a],
         ["Part 1: B", inSin ? -2 * a : 2 * a],
@@ -521,11 +525,21 @@ const doubleAngles = rotate(
   },
   (i) => {
     const p = at(pointsForDouble, i);
+    const inSin = i % 2 === 0;
     return q(
-      `For angle a, sin a = ${ratio(p.y, p.h)} and cos a = ${ratio(p.x, p.h)}. Use the double-angle identities. Find each exact value as a fraction, such as −3/4.`,
+      `Part 1: Use the double-angle identities to rewrite sin(2x) and cos(2x) for all x. Write cos(2x) as A + B ${inSin ? "sin²x" : "cos²x"}. Part 2: For angle a, sin a = ${ratio(p.y, p.h)} and cos a = ${ratio(p.x, p.h)}. Use the identities. Find each exact value as a fraction, such as −3/4.`,
       [
-        ["sin(2a)", (2 * p.x * p.y) / p.h ** 2],
-        ["cos(2a)", (p.x ** 2 - p.y ** 2) / p.h ** 2],
+        choice(
+          "Part 1: expression that is equal to sin(2x) for all x",
+          "2 sin x cos x",
+          "cos²x − sin²x",
+          "2 sin x",
+          "sin x cos x",
+        ),
+        ["Part 1: A", inSin ? 1 : -1],
+        ["Part 1: B", inSin ? -2 : 2],
+        ["Part 2: sin(2a)", (2 * p.x * p.y) / p.h ** 2],
+        ["Part 2: cos(2a)", (p.x ** 2 - p.y ** 2) / p.h ** 2],
       ],
       "The identities are the sum identities with the same angle two times. Put the two given values into each identity. Keep the signs.",
     );

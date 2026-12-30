@@ -61,6 +61,8 @@ const FRACTION = "You can enter a fraction such as −11/3.";
 
 // ---------- 712: completing the square in context ----------
 
+const INSIDE = "Number that completes the square inside the parentheses";
+
 const squareInContext = rotate(
   (i) => {
     const feet = i % 2 === 0;
@@ -71,10 +73,12 @@ const squareInContext = rotate(
     const k = a * p * p + s;
     const u = feet ? "feet" : "meters";
     return q(
-      `The height of a ball after t seconds is h(t) = ${sum([-a, "t²"], [2 * a * p, "t"], [s, ""])} ${u}. Complete the square to write h(t) = ${num(-a)}(t − p)² + k. Then use this form to find when the ball falls past a height of ${num(k - a * m * m)} ${u}.`,
+      `The height of a ball after t seconds is h(t) = ${sum([-a, "t²"], [2 * a * p, "t"], [s, ""])} ${u}. Complete the square to write h(t) = ${num(-a)}(t − p)² + k. Then use this form to find when the ball falls past a height of ${num(k - a * m * m)} ${u}. First find the value of (t − p)² at this height.`,
       [
+        [INSIDE, p * p],
         ["Time of the greatest height, p (seconds)", p],
         [`Greatest height, k (${u})`, k],
+        [`Value of (t − p)² at ${num(k - a * m * m)} ${u}`, m * m],
         [`Later time at ${num(k - a * m * m)} ${u} (seconds)`, p + m],
       ],
       "Take out the coefficient of t² from the first two terms. Then complete the square inside the parentheses.",
@@ -88,9 +92,11 @@ const squareInContext = rotate(
     const u = feet ? "feet" : "meters";
     const thing = at(["model rocket", "stone", "tennis ball"], i);
     return q(
-      `A ${thing} leaves a platform. Its height after t seconds is h(t) = ${sum([-a, "t²"], [2 * a * p, "t"], [s, ""])} ${u}. Complete the square to find the greatest height. Then find when the ${thing} reaches the ground.`,
+      `A ${thing} leaves a platform. Its height after t seconds is h(t) = ${sum([-a, "t²"], [2 * a * p, "t"], [s, ""])} ${u}. Complete the square to write h(t) = ${num(-a)}(t − p)² + k. Find the greatest height. Then find the exact value of (t − p)² at the ground. Use it to find when the ${thing} reaches the ground.`,
       [
+        [INSIDE, p * p],
         [`Greatest height (${u})`, a * p * p + s],
+        ["Value of (t − p)² at the ground (exact)", p * p + s / a],
         [
           "Time when it reaches the ground, to the nearest hundredth of a second",
           round(p + Math.sqrt(p * p + s / a)),
@@ -107,8 +113,9 @@ const squareInContext = rotate(
     const top = a * x * x;
     const fence = 4 * x;
     return q(
-      `${wall ? `A farmer has ${fence} m of fence for three sides of a rectangular pen. A wall is the fourth side.` : `A farmer uses ${fence} m of fence for all four sides of a rectangular pen.`} For a width of x m, the area is A(x) = ${sum([-a, "x²"], [2 * a * x, "x"])} m². Complete the square to find the width that gives the greatest area. Then find the widths that give an area of ${top - a * m * m} m².`,
+      `${wall ? `A farmer has ${fence} m of fence for three sides of a rectangular pen. A wall is the fourth side.` : `A farmer uses ${fence} m of fence for all four sides of a rectangular pen.`} For a width of x m, the area is A(x) = ${sum([-a, "x²"], [2 * a * x, "x"])} m². Take out ${num(-a)} from the x² term and the x term. Complete the square to find the width that gives the greatest area. Then find the widths that give an area of ${top - a * m * m} m².`,
       [
+        [INSIDE, x * x],
         ["Width for the greatest area (m)", x],
         ["Greatest area (m²)", top],
         [`Smaller width for ${top - a * m * m} m² (m)`, x - m],
@@ -127,8 +134,9 @@ const squareInContext = rotate(
     const goal = top - k * m * m;
     const item = at(["ticket", "T-shirt", "meal", "poster"], i);
     return q(
-      `A club sells ${count} ${item}s when one ${item} costs $${price}. Each price increase of $1 loses ${k} sale${k > 1 ? "s" : ""}. After x increases, the revenue is R(x) = ${poly(-k, count - k * price, price * count)} dollars. Complete the square to find the greatest revenue. Then find when the revenue is $${goal}.`,
+      `A club sells ${count} ${item}s when one ${item} costs $${price}. Each price increase of $1 loses ${k} sale${k > 1 ? "s" : ""}. After x increases, the revenue is R(x) = ${poly(-k, count - k * price, price * count)} dollars. Take out ${num(-k)} from the x² term and the x term. Complete the square to find the greatest revenue. Then find when the revenue is $${goal}.`,
       [
+        [INSIDE, x * x],
         ["Number of increases for the greatest revenue", x],
         ["Greatest revenue (dollars)", top],
         [`Smaller number of increases that gives $${goal}`, x - m],
@@ -227,12 +235,15 @@ const quadraticModels = rotate(
     const thing = at(["rug", "garden", "poster", "floor", "sign"], i);
     const u = at(["feet", "meters", "inches"], i);
     return q(
-      `A rectangular ${thing} is ${d} ${u} longer than it is wide. Its area is ${area} square ${u}. Write a quadratic equation for the width. Use the Quadratic Formula.`,
+      `A rectangular ${thing} is ${d} ${u} longer than it is wide. Its area is ${area} square ${u}. Let w be the width. Write the equation as w² + bw + c = 0. Then use the Quadratic Formula.`,
       [
+        ["b", d],
+        ["c", -area],
+        ["Discriminant of the equation", d * d + 4 * area],
         [`Width, to the nearest tenth (${u})`, round(size(area), 1)],
         [`Length, to the nearest tenth (${u})`, round(size(area) + d, 1)],
       ],
-      "Let w be the width. Write the length with w. Then write the equation in standard form.",
+      "Write the length with w. Then write the equation in standard form.",
     );
   },
   (i) => {
@@ -241,12 +252,15 @@ const quadraticModels = rotate(
     const area = clear(20 + ((i * 13) % 70), 1, 1, (v) => [height(v)]);
     const u = at(["cm", "m", "in", "ft"], i);
     return q(
-      `The base of a triangular sail is ${d} ${u} longer than its height. The area is ${area} ${u}². The area of a triangle is half of the base times the height. Use the Quadratic Formula to find the height and the base.`,
+      `The base of a triangular sail is ${d} ${u} longer than its height. The area is ${area} ${u}². The area of a triangle is half of the base times the height. Let h be the height. Write the equation as h² + bh + c = 0. Then use the Quadratic Formula to find the height and the base.`,
       [
+        ["b", d],
+        ["c", -2 * area],
+        ["Discriminant of the equation", d * d + 8 * area],
         [`Height, to the nearest tenth (${u})`, round(height(area), 1)],
         [`Base, to the nearest tenth (${u})`, round(height(area) + d, 1)],
       ],
-      "Let h be the height. Write the base with h. Multiply each side of the area equation by 2.",
+      "Write the base with h. Multiply each side of the area equation by 2.",
     );
   },
   (i) => {
@@ -256,8 +270,11 @@ const quadraticModels = rotate(
     const [low, high] = solve(k, -n, goal);
     const item = at(["hats", "candles", "mugs"], i);
     return q(
-      `At a price of x dollars, a shop sells ${n} − ${k}x ${item} each week. The revenue is the price times the number of ${item}. Use the Quadratic Formula to find the two prices that give a revenue of $${goal}.`,
+      `At a price of x dollars, a shop sells ${n} − ${k}x ${item} each week. The revenue is the price times the number of ${item}. Find the two prices that give a revenue of $${goal}. Write the equation as ${k}x² + bx + c = 0. Then use the Quadratic Formula.`,
       [
+        ["b", -n],
+        ["c", goal],
+        ["Discriminant of the equation", n * n - 4 * k * goal],
         ["Lower price, to the nearest cent (dollars)", round(low)],
         ["Higher price, to the nearest cent (dollars)", round(high)],
       ],
@@ -1276,7 +1293,8 @@ const sumIdentities = rotate(
     const f: Wave = i % 4 < 2 ? "cos" : "sin";
     const g: Wave = f === "cos" ? "sin" : "cos";
     const d = at([60, 30, 45], i);
-    const o = i < 6 ? 1 : -1;
+    // With these signs, no equation is another equation with its two sides exchanged.
+    const o = [2, 3, 7, 8, 11].includes(i) ? -1 : 1;
     const good = i % 2 === 0;
     const o2 = good ? -o : o;
     const [left, right] = [expand(f, d, o), expand(g, 90 - d, o2)];
@@ -1330,8 +1348,12 @@ const sumIdentities = rotate(
     );
   },
   (i) => {
-    const a = [45, 135, 225, 315][i % 4];
-    const t = a === 45 || a === 225 ? 1 : -1;
+    const a = [45, 135, 60, 150][i % 4];
+    const t = a === 45 || a === 60 ? 1 : -1;
+    const size = i % 4 < 2 ? "" : a === 60 ? "√3" : "√3/3";
+    const value = (sign: number) => (sign < 0 ? "−" : "") + size;
+    const field = (label: string, sign: number): Field =>
+      size ? oneOf(label, value(sign), ["−√3", "−√3/3", "√3/3", "√3"]) : [label, sign];
     const kind = Math.floor(i / 4);
     const [text, p, k, r] = [
       [`tan(${a}° + θ)`, t, 1, -t],
@@ -1339,12 +1361,8 @@ const sumIdentities = rotate(
       [`tan(θ − ${a}°)`, -t, 1, t],
     ][kind] as [string, number, number, number];
     return q(
-      `Verify an identity of the form ${text} = (P + Q tan θ)/(1 + R tan θ). Use tan ${a}° = ${num(t)}. Find P, Q and R.`,
-      [
-        ["P", p],
-        ["Q", k],
-        ["R", r],
-      ],
+      `Verify an identity of the form ${text} = (P + Q tan θ)/(1 + R tan θ). Use tan ${a}° = ${size ? value(t) : num(t)}. Find P, Q and R.`,
+      [field("P", p), ["Q", k], field("R", r)],
       "Use the sum or difference identity for tangent. Compare the signs in the numerator and in the denominator.",
     );
   },
@@ -1438,8 +1456,12 @@ const halfAngles = (i: number): Question => {
 
 // ---------- 739: trigonometric equations on a restricted domain ----------
 
-/** An equation as text and as left side minus right side, for θ in degrees. */
-type Equation = [text: string, difference: (d: number) => number];
+/** An equation as text and as left side minus right side, for θ in degrees. The last part is a step of the method. */
+type Equation = [
+  text: string,
+  difference: (d: number) => number,
+  step?: { task: string; fields: Field[] },
+];
 const tanOf = (d: number) => (Math.abs(cosOf(d)) < 1e-9 ? NaN : Math.tan(d * RAD));
 const S3 = Math.sqrt(3);
 const S2 = Math.SQRT2;
@@ -1462,19 +1484,28 @@ const ALL_DOMAINS: typeof DOMAINS = [
   [90, "90° ≤ θ < 450°"],
   [360, "360° ≤ θ < 720°"],
 ];
+/** With these intervals, the solutions of one equation are different in each form. */
+const SEPARATE_DOMAINS: typeof DOMAINS = [
+  ...DOMAINS,
+  [360, "360° ≤ θ < 720°"],
+  [180, "180° ≤ θ < 540°"],
+];
 const PLACE = ["First", "Second", "Third", "Fourth"];
 const onDomain =
   (equations: () => Equation[], shift: number, hint: string, domains = DOMAINS) =>
   (i: number): Question => {
-    const [text, f] = at(equations(), i);
+    const [text, f, step] = at(equations(), i);
     const [from, domain] = at(domains, i + shift);
     const found = solutions(f, from);
     return q(
-      `Solve ${text} for ${domain}. Find all the solutions in this interval. Enter them from the smallest to the largest.`,
-      found.map((d, k): Field => [
-        found.length === 1 ? "Solution (degrees)" : `${PLACE[k]} solution (degrees)`,
-        d,
-      ]),
+      `Solve ${text} for ${domain}.${step ? ` ${step.task}` : ""} Find all the solutions in this interval. Enter them from the smallest to the largest.`,
+      [
+        ...(step?.fields ?? []),
+        ...found.map((d, k): Field => [
+          found.length === 1 ? "Solution (degrees)" : `${PLACE[k]} solution (degrees)`,
+          d,
+        ]),
+      ],
       hint,
     );
   };
@@ -1537,6 +1568,7 @@ const quadraticForms =
     one: Factors[],
     write: (f: Wave, a: number, b: number, c: number) => string[],
     hint: string,
+    identity = false,
   ) =>
   (i: number): Question => {
     const j = Math.floor(i / 3);
@@ -1544,11 +1576,22 @@ const quadraticForms =
     const round2 = Math.floor(n / one.length);
     const [f, r, p, s] = i % 3 === 0 ? at(both, j) : one[(n * 7) % one.length];
     const turn = i % 3 === 0 ? j + Math.floor(j / 8) : n + round2;
-    const texts = write(f, 2 * p, 2 * s + r * p, r * s);
+    const [a, b, c] = [2 * p, 2 * s + r * p, r * s];
+    const texts = write(f, a, b, c);
+    const step = {
+      task: `First use an identity to write the equation as A ${f}²θ + B ${f} θ + C = 0. Use integers with no common factor, and A > 0.`,
+      fields: [
+        ["A", a],
+        ["B", b],
+        ["C", c],
+      ] as Field[],
+    };
     const style = i % 3 === 0 ? Math.floor(j / (8 * both.length)) : n % 4;
     const u = f === "sin" ? sinOf : cosOf;
     return onDomain(
-      () => [[at(texts, style), (d) => (2 * u(d) + r) * (p * u(d) + s)]],
+      () => [
+        [at(texts, style), (d) => (2 * u(d) + r) * (p * u(d) + s), identity ? step : undefined],
+      ],
       turn - i,
       hint,
       ALL_DOMAINS,
@@ -1609,9 +1652,16 @@ const SINE_DOUBLE = (): Equation[] =>
       ] as const
     ).flatMap(([size, name]): Equation[] => {
       const u = f === "sin" ? sinOf : cosOf;
+      const step = (sign: string) => ({
+        task: `First use an identity to write the equation as ${f} θ (A ${f === "sin" ? "cos" : "sin"} θ + B) = 0, with A > 0. Do not divide the equation by a number.`,
+        fields: [
+          ["A", 2],
+          oneOf("B", sign + (name.trim() || "1"), ["−√3", "−√2", "−1", "1", "√2", "√3"]),
+        ] as Field[],
+      });
       return [
-        [`sin 2θ = ${name}${f} θ`, (d) => sinOf(2 * d) - size * u(d)],
-        [`sin 2θ + ${name}${f} θ = 0`, (d) => sinOf(2 * d) + size * u(d)],
+        [`sin 2θ = ${name}${f} θ`, (d) => sinOf(2 * d) - size * u(d), step("−")],
+        [`sin 2θ + ${name}${f} θ = 0`, (d) => sinOf(2 * d) + size * u(d), step("")],
       ];
     }),
   );
@@ -1703,10 +1753,18 @@ export const b51: SkillQuestions[] = [
   entry(
     "solve-trigonometric-equations-on-a-restricted-domain-using-a",
     quadraticForms(
-      [["sin", 1, 1, 1]],
+      [
+        ["sin", -1, 1, -1],
+        ["cos", 1, 1, -1],
+        ["cos", -1, 1, -1],
+        ["sin", 1, 1, 1],
+        ["sin", -1, 2, -1],
+        ["cos", 1, 2, 1],
+      ],
       oneFactor([1, 4], [2, 3]),
       withPythagorean,
       "Use a Pythagorean identity to write the equation with only one trigonometric function. Get 0 on one side and factor. Sine and cosine cannot be greater than 1 or less than −1.",
+      true,
     ),
   ),
   entry(
@@ -1735,10 +1793,16 @@ export const b51: SkillQuestions[] = [
   entry(
     "solve-trigonometric-equations-with-double-angle-identities",
     quadraticForms(
-      [["cos", 1, 1, 1]],
+      [
+        ["cos", 1, 1, 1],
+        ["sin", 1, 1, -1],
+        ["cos", -1, 2, -1],
+        ["sin", 1, 2, 1],
+      ],
       oneFactor([1, 3], [1, 6]),
       withDoubleAngle,
       "Replace cos 2θ with the identity that has only the other function of the equation. Get 0 on one side and factor.",
+      true,
     ),
   ),
   entry(
@@ -1747,7 +1811,7 @@ export const b51: SkillQuestions[] = [
       SINE_DOUBLE,
       0,
       "Replace sin 2θ with 2 sin θ cos θ. Get 0 on one side. Take out the common factor. Do not divide by an expression that can be 0.",
-      MORE_DOMAINS,
+      SEPARATE_DOMAINS,
     ),
   ),
 ];

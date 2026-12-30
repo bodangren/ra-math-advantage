@@ -115,6 +115,23 @@ const orders: [place: string, x: string, y: string][] = [
   ["At a bakery", "muffin", "loaf of bread"],
 ];
 
+/** The smallest multipliers that make u and v opposite. The first one is positive. */
+const multipliers = (u: number, v: number): Point => {
+  const g = gcd(u, v) * Math.sign(v);
+  return [v / g, -u / g];
+};
+/** The variable that needs a multiplier other than 1 and −1 for each equation, if there is one. */
+const byTwo = ([a, b, c, d]: [number, number, number, number], preferX: boolean) => {
+  const ways = [
+    { gone: "x", left: "y", by: multipliers(a, c), kept: [b, d] },
+    { gone: "y", left: "x", by: multipliers(b, d), kept: [a, c] },
+  ];
+  if (!preferX) ways.reverse();
+  const way =
+    ways.find(({ by }) => by.every((m) => Math.abs(m) > 1)) ?? ways.find(({ by }) => by[0] > 1)!;
+  return { ...way, sum: way.by[0] * way.kept[0] + way.by[1] * way.kept[1] };
+};
+
 const elimination = rotate(
   (i) => {
     const [a, b, c, d] = at(oneFactor, i);
@@ -141,8 +158,7 @@ const elimination = rotate(
     const p = at(answers, i * 4 + 2);
     const onX = i % 2 === 0;
     const [u, v] = onX ? [a, c] : [b, d];
-    const g = gcd(u, v);
-    const [m1, m2] = [v / g, -u / g].map((m) => (v < 0 ? -m : m));
+    const [m1, m2] = multipliers(u, v);
     const e1 = a * p[0] + b * p[1];
     const e2 = c * p[0] + d * p[1];
     return q(
@@ -157,20 +173,24 @@ const elimination = rotate(
     );
   },
   (i) => {
-    const [a, b, c, d] = i % 3 === 2 ? at(oneFactor, i + 4) : at(twoFactors, i + 7);
-    const p = at(answers, i * 3 + 5);
+    const system = i % 3 === 2 ? at(oneFactor, i + 4) : at(twoFactors, i + 7);
+    const [a, b, c, d] = system;
+    const p = at(answers, i * 3);
+    const { gone, left, by, sum } = byTwo(system, i % 2 === 0);
     return q(
-      `Use elimination to solve ${equation(a, b, p)} and ${equation(c, d, p)}.`,
+      `Use elimination to solve the system. Equation 1: ${equation(a, b, p)}. Equation 2: ${equation(c, d, p)}. Multiply equation 1 by ${by[0]}. Multiply equation 2 by the number that makes the ${gone}-terms cancel when you add.`,
       [
+        ["Number that you multiply equation 2 by", by[1]],
+        [`Coefficient of ${left} after you add the two new equations`, sum],
         ["x", p[0]],
         ["y", p[1]],
       ],
-      "Choose the variable that needs the smaller multipliers. Make its coefficients opposite. Then add. Check the pair in both equations.",
+      `Make the coefficients of ${gone} opposite. Multiply all the terms of each equation. Then add. Check the pair in both equations.`,
     );
   },
   (i) => {
     const [place, x, y] = at(orders, i);
-    const [a, b, c, d] = at(
+    const system = at(
       [
         [3, 2, 4, 5],
         [2, 5, 3, 4],
@@ -180,19 +200,25 @@ const elimination = rotate(
         [3, 7, 5, 2],
         [2, 3, 6, 5],
         [7, 4, 3, 5],
-      ],
+      ] as [number, number, number, number][],
       i,
     );
+    const [a, b, c, d] = system;
     const p: Point = [2 + ((i * 3) % 7), 5 + ((i * 5) % 9)];
-    const [r, s] = [2 + (i % 4), 1 + (i % 3)];
+    const r = 2 + (i % 4);
+    // The third order must be different from order 1.
+    const s = 1 + (i % 3) + (r === a && 1 + (i % 3) === b ? 1 : 0);
+    const { gone, left, by, sum } = byTwo(system, i % 2 === 0);
     return q(
-      `${place}, x is the price of one ${x} and y is the price of one ${y}, in dollars. Two orders give the system ${equation(a, b, p)} and ${equation(c, d, p)}. Use elimination to find the prices. Then find the cost of a third order.`,
+      `${place}, x is the price of one ${x} and y is the price of one ${y}, in dollars. Order 1 gives equation 1: ${equation(a, b, p)}. Order 2 gives equation 2: ${equation(c, d, p)}. Multiply equation 1 by ${by[0]}. Multiply equation 2 by the number that makes the ${gone}-terms cancel when you add. Find the prices. Then find the cost of a third order.`,
       [
+        ["Number that you multiply equation 2 by", by[1]],
+        [`Coefficient of ${left} after you add the two new equations`, sum],
         [`Price of one ${x}, in dollars`, p[0]],
         [`Price of one ${y}, in dollars`, p[1]],
         [`Value of ${lin([r, "x"], [s, "y"])}, in dollars`, r * p[0] + s * p[1]],
       ],
-      "Multiply one or both equations so that one variable has opposite coefficients. Add the equations. Then find the other price.",
+      `Make the coefficients of ${gone} opposite. Add the new equations and find one price. Then find the other price.`,
     );
   },
 );

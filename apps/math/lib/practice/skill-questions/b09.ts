@@ -1928,24 +1928,31 @@ const negativeExponents = rotate(
       ],
       i,
     );
-    const [k, e, r] = at(
+    const [k, r] = at(
       [
-        [5, 2, 3],
-        [7, 3, 2],
-        [11, 2, 4],
-        [3, 5, 2],
+        [5, 3],
+        [7, 2],
+        [11, 4],
+        [3, 2],
       ],
       i,
     );
+    const [x] = plainLetters(i);
+    const power = pow(x, r);
     return q(
-      `Write each number without an exponent. Enter an integer or a fraction. Part 1: ${b}${sup(-n)}. Part 2: ${p}${sup(low)}/${p}${sup(high)}. Part 3: ${k} · ${e}${sup(-r)}.`,
+      `Rewrite each expression with a positive exponent. The variable ${x} is not 0. Part 1: ${b}${sup(-n)} = 1/${b}ᵏ. Find k. Part 2: Write ${p}${sup(low)}/${p}${sup(high)} as one power of ${p}. Then write it as 1/${p}ᵐ and find m. Part 3: Rewrite ${k}${pow(x, -r)}.`,
       [
-        ["Part 1", 1 / b ** n],
-        ["Part 2: exponent of the quotient, written as one power", low - high],
-        ["Part 2: value", 1 / p ** (high - low)],
-        ["Part 3", k / e ** r],
+        ["Part 1: k", n],
+        [`Part 2: exponent of the one power of ${p}`, low - high],
+        ["Part 2: m", high - low],
+        pick("Part 3: equal expression with a positive exponent", `${k}/${power}`, [
+          `1/(${k}${power})`,
+          `−${k}${power}`,
+          `${k}/${power}`,
+          `${power}/${k}`,
+        ]),
       ],
-      "A negative exponent tells you to use the reciprocal of the power. In part 2, subtract the exponents first. In part 3, the exponent applies only to the number directly before it.",
+      "A negative exponent tells you to use the reciprocal of the power. In part 2, subtract the exponents first. In part 3, the exponent applies only to the symbol directly before it.",
     );
   },
   (i) => {
@@ -2055,7 +2062,6 @@ const powersOfNegative = (i: number) => {
 
 const zeroExponents = rotate(
   (i) => {
-    const b = at([5, 3, 8, 12, 7, 4, 9], i);
     const c = at([6, 2, 10, 4, 11], i);
     const v = at(["a", "n", "t"], i);
     const [m, k] = at(
@@ -2068,21 +2074,31 @@ const zeroExponents = rotate(
       i,
     );
     const swap = i % 4 > 1;
-    const [text, value] = at(
+    const [text, answer] = at<[string, Field]>(
       [
-        [`${c} − ${v}⁰`, c - 1],
-        [`${c}${v}⁰ + ${k}`, c + k],
-        [`${v} − (−${v})⁰`, b - 1],
-      ] as [string, number][],
+        [`${c} − ${v}⁰`, ["Part 3", c - 1]],
+        [`${c}${v}⁰ + ${k}`, ["Part 3", c + k]],
+        [
+          `${c}${v} − (−${v})⁰`,
+          pick("Part 3", `${c}${v} − 1`, [
+            `${c + 1}${v}`,
+            `${c}${v}`,
+            `${c}${v} + 1`,
+            `${c}${v} − 1`,
+          ]),
+        ],
+      ],
       i,
     );
     return q(
-      `Let ${v} = ${b}. Find the value of each expression. The position of the parentheses is important. Part 1: ${swap ? `−${v}⁰` : `(−${v})⁰`}. Part 2: ${swap ? `(−${v})⁰` : `−${v}⁰`}. Part 3: ${text}. Part 4: ${m}${v}(${k}/${v})⁰.`,
+      `Simplify each expression. The variable ${v} is not 0. The position of the parentheses is important. Part 1: ${swap ? `−${v}⁰` : `(−${v})⁰`}. Part 2: ${swap ? `(−${v})⁰` : `−${v}⁰`}. Part 3: ${text}. Part 4: ${m}${v}(${k}/${v})⁰.`,
       [
-        ["Part 1", swap ? -1 : 1],
+        pick("Part 1: base of the exponent 0", swap ? v : `−${v}`, ["−1", "0", `−${v}`, v]),
+        ["Part 1: simplified value", swap ? -1 : 1],
         ["Part 2", swap ? 1 : -1],
-        ["Part 3", value],
-        ["Part 4", m * b],
+        answer,
+        // The product m · k is equal to m when k is 1.
+        pick("Part 4", `${m}${v}`, [...new Set(["0", `${m}`, `${m * k}`, `${m}${v}`])]),
       ],
       "Find the base of each zero exponent first. A negative sign belongs to the base only if it is inside the parentheses. Then follow the order of operations.",
     );
@@ -2090,7 +2106,7 @@ const zeroExponents = rotate(
   (i) => {
     const [x, y] = letters(i);
     const kind = i % 4;
-    const [c, m, n, d] = at(
+    const [size, m, n, d] = at(
       [
         [4, 2, 3, 7],
         [6, 5, 2, 9],
@@ -2100,6 +2116,8 @@ const zeroExponents = rotate(
       ],
       i,
     );
+    // The expressions repeat after 20 forms, so the number in front gets the opposite sign.
+    const c = i < 20 ? size : -size;
     const v = at([2, 3, -1], i);
     const w = at([-2, 3, 4], i);
     // Each row: expression, value at the given inputs, variables that cannot be 0.
@@ -2282,13 +2300,15 @@ const cubeCases: [number, number][] = [
   [11, 2],
   [2, 7],
 ];
+const POSITIVE_RADICAND =
+  "Use simplest form: the number under the radical is the smallest possible positive integer.";
 const numberRadicals = rotate(
   (i) => {
     const n = at(squareCases, i);
     const [d, c] = at(cubeCases, i);
     const [a, b] = squareRoot(n);
     return q(
-      `Simplify each expression. ${SIMPLE} Part 1: Write √${n} as a√b. Part 2: Write ∛${d * c ** 3} as c∛d.`,
+      `Simplify each expression. ${POSITIVE_RADICAND} Part 1: Write √${n} as a√b. Part 2: Write ∛${d * c ** 3} as c∛d.`,
       [
         ["Part 1: a", a],
         ["Part 1: b", b],
@@ -2305,7 +2325,7 @@ const numberRadicals = rotate(
     const [a, b] = squareRoot(n);
     const [d, c] = at(cubeCases, i + 5);
     return q(
-      `Simplify each expression. ${SIMPLE} Part 1: Write √(${n}/${bottom ** 2}) as a√b/c. Part 2: Write −∛${d * c ** 3} as p∛q.`,
+      `Simplify each expression. ${POSITIVE_RADICAND} Part 1: Write √(${n}/${bottom ** 2}) as a√b/c. The numbers a and c have no common factor greater than 1. Part 2: Write −∛${d * c ** 3} as p∛q.`,
       [
         ["Part 1: a", a],
         ["Part 1: b", b],

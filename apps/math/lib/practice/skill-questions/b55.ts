@@ -1677,7 +1677,7 @@ const zerosWithMultiplicity = rotate(
         [`${names[k][0].toUpperCase()}${names[k].slice(1)} real zero`, z[j]],
         [`Multiplicity of the ${names[k]} zero`, m[j]],
       ]),
-      `${ZERO_HINT} The factor x also gives a zero.`,
+      used.includes(1) ? `${ZERO_HINT} The factor x also gives a zero.` : ZERO_HINT,
     );
   },
 );

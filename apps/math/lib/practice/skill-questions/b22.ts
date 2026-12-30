@@ -824,7 +824,7 @@ const accuracy = rotate(
         pick("Reasonable accuracy", MONEY[1], MONEY),
         ["Cost for each family with this accuracy, in dollars", Math.round((x + y + z) / n)],
       ],
-      "Add the costs. Divide by the number of families. The answer cannot be more accurate than the costs in the question.",
+      "Add the costs. Divide by the number of families. Each cost can be wrong by a maximum of $0.50. Find how much the three errors can change the cost for each family. Then decide if the cents have meaning.",
     );
   },
 );
@@ -1062,11 +1062,15 @@ const equationsInWords = rotate(
       [`the term ${Math.abs(m)}${r.x}`, `The size of the change for all ${r.x} ${r.input}`],
     ];
     const [part, meaning] = parts[i % 3];
+    const values: Field[] = [
+      [`Change in ${r.y} for 1 more ${r.one}. Use a negative number for a decrease`, m],
+      [`${r.y} ${link(r.input)} 0 ${r.input}`, b],
+    ];
     return q(
       `The formula ${r.y} = ${rule} gives ${r.output} ${link(r.input)} ${r.x} ${r.input}. Explain the parts of the formula.`,
       [
-        [`${r.y} ${link(r.input)} 0 ${r.input}`, b],
-        [`Change in ${r.y} for 1 more ${r.one}. Use a negative number for a decrease`, m],
+        // The label of a value must not state the meaning that the last field asks for.
+        ...values.filter((_, j) => j !== i % 3),
         pick(`Meaning of ${part}`, meaning, [
           ...parts.map(([, text]) => text),
           `The value of ${r.y} ${link(r.input)} 1 ${r.one}`,
@@ -1940,72 +1944,104 @@ const crossings: [number, number, number, number][] = [
   [1, 3, -2, -3],
   [-1, 0, -4, 4],
 ];
-/** The two solutions, and the form of the equation. */
-const roots: [number, number, "line" | "flat"][] = [
-  [2, 4, "line"],
-  [-3, 2, "flat"],
-  [-1, 3, "line"],
-  [-2, 1, "line"],
-  [0, 3, "flat"],
-  [-1, 4, "flat"],
-  [-3, -1, "line"],
-  [-3, 1, "flat"],
-  [1, 3, "flat"],
-  [-2, 3, "line"],
-  [-4, -1, "flat"],
-  [1, 2, "line"],
-  [-4, 1, "line"],
-  [-2, 0, "flat"],
-  [0, 2, "line"],
-  [-1, 2, "flat"],
-  [1, 4, "line"],
-  [2, 3, "flat"],
-  [-3, 0, "line"],
-  [0, 4, "flat"],
+/** The two solutions, and the slope of the line that has the two common points. */
+const roots: [number, number, number][] = [
+  [2, 4, 1],
+  [-3, 2, 0],
+  [-1, 3, -1],
+  [-2, 1, 1],
+  [0, 3, 0],
+  [-1, 4, 0],
+  [-3, -1, -1],
+  [-3, 1, 0],
+  [1, 3, 0],
+  [-2, 2, 1],
+  [-4, -1, 0],
+  [2, 5, -1],
+  [-4, -2, 1],
+  [-2, 0, 0],
+  [0, 2, 2],
+  [-1, 2, 0],
+  [1, 4, -1],
+  [1, 5, 0],
+  [-3, 0, 1],
+  [0, 4, 0],
 ];
-const graphPair = (
-  left: (x: number) => number,
-  right: (x: number) => number,
-  start: number,
-  stop: number,
-  steps = stop - start,
-): Chart => ({
-  kind: "curve",
-  points: samples(start, stop, steps, left),
-  comparison: samples(start, stop, steps === stop - start ? steps : 1, right),
-  description: `The solid graph is the left side of the equation. It goes from ${pt([start, left(start)])} to ${pt([stop, left(stop)])}. The dashed graph is the right side. It goes from ${pt([start, right(start)])} to ${pt([stop, right(stop)])}.`,
-});
+type Rule = (x: number) => number;
+/** At most 10 units on each axis give one grid line for each unit. */
+const fits = (f: Rule, g: Rule, start: number, stop: number) => {
+  const ys = [0, 1, ...[f, g].flatMap((h) => samples(start, stop, 60, h).map(([, y]) => y))];
+  const width = Math.max(0, stop) - Math.min(0, start);
+  return width <= 10 && Math.ceil(Math.max(...ys)) - Math.floor(Math.min(...ys)) <= 10;
+};
+const MARGINS = [2, 1.5, 1, 0.5];
+/**
+ * The solid graph of f and the dashed graph of g around the inputs from low to high.
+ * The description gives points between grid lines, so it does not state an answer.
+ */
+const graphPair = (f: Rule, g: Rule, low: number, high: number, fx: number[], gx: number[]) => {
+  const margin = MARGINS.find((d) => fits(f, g, low - d, high + d))!;
+  const [start, stop] = [low - margin, high + margin];
+  const through = (h: Rule, xs: number[]) => xs.map((x) => pt([x, h(x)])).join(", ");
+  return {
+    kind: "curve",
+    points: samples(start, stop, 60, f),
+    comparison: samples(start, stop, 1, g),
+    description: `The solid graph is the graph of f. It goes through these points: ${through(f, fx)}. The dashed graph is the graph of g. It goes through these points: ${through(g, gx)}.`,
+  } satisfies Chart;
+};
 const linearModels: {
-  rule: (m: number, b: number) => string;
+  name: string;
+  x: string;
   text: string;
   input: string;
   one: string;
-  m: number;
-  zero: number;
-  step: number;
-  gap: number;
+  /** The start value, the zero and the last input. The zero and one more point are on grid lines. */
+  lines: [start: number, zero: number, end: number][];
   meaning: string[];
 }[] = [
   {
-    rule: (m, b) => `B(t) = ${b} − ${-m}t`,
+    name: "B",
+    x: "t",
     text: "is the battery level of a phone, in percent, after t hours",
     input: "hours",
     one: "hour",
-    m: -6,
-    zero: 14,
-    step: 0,
-    gap: 0,
+    lines: [
+      [100, 20, 20],
+      [72, 12, 12],
+      [50, 10, 10],
+      [80, 16, 16],
+      [90, 20, 20],
+      [45, 18, 18],
+      [60, 12, 12],
+      [100, 10, 10],
+      [72, 18, 18],
+      [45, 12, 12],
+      [80, 20, 20],
+      [36, 18, 18],
+    ],
     meaning: ["The battery is empty", "The battery is full", "The battery starts to lose power"],
   },
   {
-    rule: (m, b) => `F(t) = ${m}t − ${-b}`,
+    name: "F",
+    x: "t",
     text: "is the money of a class, in dollars, after t hours of a sale. A negative value is a debt",
     input: "hours",
     one: "hour",
-    m: 20,
-    zero: 3,
-    step: 5,
-    gap: 1,
+    lines: [
+      [-150, 6, 10],
+      [-60, 3, 10],
+      [-100, 4, 10],
+      [-140, 7, 10],
+      [-80, 8, 10],
+      [-50, 5, 10],
+      [-120, 6, 10],
+      [-60, 6, 10],
+      [-100, 5, 10],
+      [-80, 4, 10],
+      [-40, 4, 10],
+      [-150, 3, 10],
+    ],
     meaning: [
       "The class has no debt and no money",
       "The sale starts",
@@ -2013,14 +2049,25 @@ const linearModels: {
     ],
   },
   {
-    rule: (m, b) => `H(t) = ${b} − ${-m}t`,
+    name: "H",
+    x: "t",
     text: "is the height of a climber above the ground, in meters, after t minutes",
     input: "minutes",
     one: "minute",
-    m: -2.5,
-    zero: 36,
-    step: 0.5,
-    gap: 2,
+    lines: [
+      [100, 40, 40],
+      [200, 50, 50],
+      [150, 30, 30],
+      [120, 24, 24],
+      [180, 40, 40],
+      [100, 50, 50],
+      [120, 30, 30],
+      [200, 40, 40],
+      [250, 50, 50],
+      [90, 30, 30],
+      [160, 32, 32],
+      [140, 20, 20],
+    ],
     meaning: [
       "The climber is on the ground",
       "The climber starts to move",
@@ -2028,14 +2075,25 @@ const linearModels: {
     ],
   },
   {
-    rule: (m, b) => `D(t) = ${m}t − ${-b}`,
+    name: "D",
+    x: "t",
     text: "is the elevation of a hiker who climbs out of a deep valley, in meters, after t minutes. Sea level is 0",
     input: "minutes",
     one: "minute",
-    m: 8,
-    zero: 15,
-    step: 1,
-    gap: 2,
+    lines: [
+      [-120, 24, 40],
+      [-150, 30, 50],
+      [-140, 28, 40],
+      [-160, 16, 20],
+      [-120, 18, 30],
+      [-140, 35, 50],
+      [-60, 12, 20],
+      [-180, 36, 40],
+      [-70, 28, 40],
+      [-160, 24, 30],
+      [-80, 32, 40],
+      [-90, 18, 20],
+    ],
     meaning: [
       "The hiker is at sea level",
       "The hiker is at the lowest point",
@@ -2043,14 +2101,25 @@ const linearModels: {
     ],
   },
   {
-    rule: (m, b) => `R(g) = ${b} − ${-m}g`,
+    name: "R",
+    x: "g",
     text: "is the ribbon that is left, in meters, after g gift bags",
     input: "gift bags",
     one: "gift bag",
-    m: -0.75,
-    zero: 32,
-    step: 0.25,
-    gap: 4,
+    lines: [
+      [20, 40, 40],
+      [24, 32, 32],
+      [18, 36, 36],
+      [27, 18, 18],
+      [30, 50, 50],
+      [27, 36, 36],
+      [16, 32, 32],
+      [40, 50, 50],
+      [36, 27, 27],
+      [50, 20, 20],
+      [32, 24, 24],
+      [45, 36, 36],
+    ],
     meaning: [
       "No ribbon is left",
       "The ribbon has its full length",
@@ -2059,111 +2128,139 @@ const linearModels: {
   },
 ];
 
-/** [percent for each hour, zero]. The battery level is at most 100 percent. */
-const batteries: Point[] = [
-  [6, 14],
-  [5, 16],
-  [4, 22],
-  [8, 11],
-  [10, 9],
-  [5, 20],
-  [4, 18],
-  [8, 12],
-  [6, 15],
-  [10, 8],
-  [5, 12],
-  [4, 25],
-];
+/** The distance between two grid lines of the diagram. */
+const gridStep = (range: number) => Math.max(1, Math.ceil(range / 10));
 const zeroFromGraph = (i: number) => {
   const f = at(linearModels, i);
   const v = Math.floor(i / linearModels.length);
-  const falls = f.m < 0;
-  const [size, zero] = f.step
-    ? [Math.abs(f.m) + f.step * Math.floor(v / 4), f.zero + f.gap * (v % 4)]
-    : at(batteries, v);
-  const m = falls ? -size : size;
-  const b = -m * zero;
-  const name = f.rule(m, b).slice(0, 1);
+  const [start, zero, end] = at(f.lines, v);
+  const falls = start > 0;
+  const height = (x: number) => round((start * (zero - x)) / zero, 5);
+  const [dx, dy] = [gridStep(end), gridStep(Math.abs(height(end) - start))];
+  const inputs = Array.from({ length: Math.floor(end / dx) }, (_, j) => (j + 1) * dx);
+  const input = at(
+    inputs.filter((x) => x !== zero && height(x) % dy === 0),
+    3 * v + 1,
+  );
+  // The text alternative gives the line, but it does not give an answer.
+  const other = inputs.find((x) => x !== zero && x !== input)!;
   const times = [`Before ${f.one} z`, `After ${f.one} z`, `Only at ${f.one} z`, "Never"];
-  const end = falls ? zero : zero + 3;
   return q(
-    `${f.rule(m, b)} ${f.text}. The line is the graph of the function. Find its zero z. Then use the graph and the rule to explain the function.`,
+    `${f.name}(${f.x}) ${f.text}. The line is the graph of the function. Read its zero z on the graph. Then use the graph to explain the function.`,
     [
       [`Zero z, in ${f.input}`, zero],
-      [`Value of the function ${link(f.input)} 2 ${f.input}`, 2 * m + b],
+      [`Value of ${f.x} for which ${f.name}(${f.x}) = ${num(height(input))}`, input],
       pick("What happens at the zero?", f.meaning[0], turn(f.meaning, v)),
-      pick(`When is ${name} positive in this model?`, times[falls ? 0 : 1], times),
+      pick(`When is ${f.name} positive in this model?`, times[falls ? 0 : 1], times),
     ],
-    "The zero is the input for which the output is 0. On the graph, look at the horizontal axis. For another input, put the number in the rule.",
+    "The zero is the input for which the output is 0. On the graph, look at the horizontal axis. For another output, find its height on the vertical axis. Then find the point of the line at this height.",
     {
       kind: "curve",
-      points: samples(0, end, 1, (x) => m * x + b),
-      description: `A line from (0, ${num(b)}) to (${end}, ${num(m * end + b)}).`,
+      points: samples(0, end, 1, height),
+      description: `A line that starts at ${pt([0, start])} and goes through ${pt([other, height(other)])}. It ${falls ? "ends on" : "crosses"} the horizontal axis.`,
     },
   );
 };
 
+const SOLUTIONS = ["No solution", "One solution", "Two solutions"];
+const CONTINUE = "The graphs continue in the same way outside the diagram.";
 const solveByGraphing = rotate(
   (i) => {
     const [m1, m2, x0, y0] = at(crossings, i);
-    const shift = Math.floor(i / crossings.length);
-    const [b1, b2] = [y0 + shift - m1 * x0, y0 + shift - m2 * x0];
-    const [start, stop] = [Math.min(-1, x0 - 2), Math.max(2, x0 + 2)];
+    const height = y0 + Math.floor(i / crossings.length);
+    const xs = [x0 - 1.5, x0 + 0.5];
     return q(
-      `Solve ${linear(m1, b1)} = ${linear(m2, b2)} by graphing. The solid line is the graph of the left side. The dashed line is the graph of the right side. Check your solution in the equation.`,
+      "The solid line is the graph of f. The dashed line is the graph of g. Use the graphs to solve the equation f(x) = g(x). The answers are integers.",
       [
         ["Solution x", x0],
-        ["Value of each side for this x", y0 + shift],
+        ["Value of f(x) and g(x) for this x", height],
       ],
       "Find the point that is on both lines. Decide which coordinate is the solution of the equation.",
       graphPair(
-        (x) => m1 * x + b1,
-        (x) => m2 * x + b2,
-        start,
-        stop,
+        (x) => m1 * (x - x0) + height,
+        (x) => m2 * (x - x0) + height,
+        x0,
+        x0,
+        xs,
+        xs,
       ),
     );
   },
   (i) => {
-    const [r1, r2, form] = at(roots, i);
-    const v = Math.floor(i / roots.length);
-    const [s, p] = [r1 + r2, r1 * r2];
-    const equation =
-      form === "line" ? `x² = ${linear(s, -p)}` : `${sum([1, "x²"], [-s, "x"])} = ${num(-p)}`;
-    const left = (x: number) => (form === "line" ? x * x : x * x - s * x);
-    const right = (x: number) => (form === "line" ? s * x - p : 0 - p);
+    const [r1, r2, m] = at(roots, i);
+    const a = Math.floor(i / 2) % 2 ? -1 : 1;
+    const middle = (r1 + r2) / 2;
+    const c = at([1, -1, 2, 0], i) + a;
+    const g = (x: number) => m * (x - Math.round(middle)) + c;
     return q(
-      `Solve ${equation} by graphing. The solid curve is the graph of the left side. The dashed line is the graph of the right side. Check each solution in the equation.`,
+      "The solid curve is the graph of the quadratic function f. The dashed line is the graph of g. Use the graphs to solve the equation f(x) = g(x). The answers are integers.",
       [
         ["Smaller solution", r1],
         ["Larger solution", r2],
-        ["Value of each side for the larger solution", right(r2)],
+        ["Value of f(x) and g(x) for the larger solution", g(r2)],
       ],
       "The two graphs have two common points. Read the x-coordinate of each one.",
-      graphPair(left, right, r1 - 1 - v, r2 + 1, 60),
+      graphPair(
+        (x) => a * (x - r1) * (x - r2) + g(x),
+        g,
+        r1,
+        r2,
+        [r1 - 0.5, r1 + 0.5, r2 + 0.5],
+        [r1 - 0.5, r1 + 0.5],
+      ),
     );
   },
   (i) => {
-    const kind = i % 3;
-    const [m, b] = [(i % 2 ? -1 : 1) * (2 + (i % 4)), 5 + ((i * 3) % 7)];
-    const d = 2 + ((i * 5) % 6);
-    const first = [
-      `${linear(m, b)} = ${linear(m, b - d)}`,
-      `${linear(m, b)} = ${linear(m + 1, b - d)}`,
-      `${linear(m, b)} = ${sum([b, ""], [m, "x"])}`,
-    ][kind];
-    const points = ["No common point", "One common point", "All points are common"];
-    const [m1, m2, x0, y0] = at(crossings, i + 5);
-    const [k1, k2] = [m1 + 1, m2 - 1];
-    const c = k1 === k2 ? 1 : 0;
-    return q(
-      `Graph the two sides of each equation as two functions.\nEquation 1: ${first}\nEquation 2: ${linear(k1 + c, y0 - (k1 + c) * x0)} = ${linear(k2, y0 - k2 * x0)}`,
+    const j = Math.floor(i / 3);
+    const lines = (m1: number, m2: number, x0: number, y0: number, up: number) => {
+      const f = (x: number) => m1 * (x - x0) + y0;
+      const g = (x: number) => m2 * (x - x0) + y0 + up;
+      const [p, r] = j % 2 ? [x0 - 1, x0 + 1] : [x0 + 1, x0 - 1];
+      const xs = [x0 - 0.5, x0 + 0.5];
+      return q(
+        `The solid line is the graph of f. The dashed line is the graph of g. ${CONTINUE} Use the graphs to solve three equations. The answers are integers.`,
+        [
+          pick("Number of solutions of f(x) = g(x)", SOLUTIONS[m1 === m2 ? 0 : 1], SOLUTIONS),
+          [`Solution of f(x) = ${num(f(p))}`, p],
+          [`Solution of g(x) = ${num(g(r))}`, r],
+        ],
+        "Count the points that are on both graphs. For the other equations, start at the given height. Find the point of the line at this height.",
+        graphPair(f, g, x0, x0, xs, xs),
+      );
+    };
+    // On a horizontal line, each input is a solution.
+    const sloped = crossings.filter(([one, two]) => one && two);
+    const [m1, m2, x0, y0] = at(sloped, 3 * j);
+    if (i % 3 === 0) return lines(m1, m1, x0, y0, y0 > 0 ? -3 : 3);
+    if (i % 3 === 1) return lines(m2, m1, x0, y0, 0);
+    const [h, k, a] = at(
       [
-        pick("Graphs for equation 1", points[kind], points),
-        ["Solution of equation 2", x0],
-        ["Height of the graphs at this solution", y0],
+        [1, -1, 1],
+        [-2, 2, -1],
+        [2, 2, 1],
+        [-1, 3, -1],
+        [3, -2, 1],
+        [-3, 1, -1],
       ],
-      "Make a short table for each side. Compare where the two lines start and how steep they are.",
+      j,
+    );
+    const g = () => k + a * [-2, 0, 1][j % 3];
+    return q(
+      `The solid curve is the graph of the quadratic function f. The dashed line is the graph of g. ${CONTINUE} Use the graphs to solve two equations. The answers are integers.`,
+      [
+        pick("Number of solutions of f(x) = g(x)", SOLUTIONS[j % 3], SOLUTIONS),
+        [`Smaller solution of f(x) = ${num(k + 4 * a)}`, h - 2],
+        [`Larger solution of f(x) = ${num(k + 4 * a)}`, h + 2],
+      ],
+      "Count the points that are on both graphs. For the other equation, start at the given height. Find the two points of the curve at this height.",
+      graphPair(
+        (x) => a * (x - h) ** 2 + k,
+        g,
+        h - 2,
+        h + 2,
+        [h - 0.5, h + 0.5, h + 1.5],
+        [h - 0.5, h + 0.5],
+      ),
     );
   },
 );

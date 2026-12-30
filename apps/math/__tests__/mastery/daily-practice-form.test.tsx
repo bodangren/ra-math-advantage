@@ -22,7 +22,7 @@ it("keeps the complete IM1 3.1 choices visible after marking a wrong temperature
         ...item,
         skillId,
         form: 1,
-        version: 8,
+        version: 9,
         reason: "class",
         title: "Variables",
       }}

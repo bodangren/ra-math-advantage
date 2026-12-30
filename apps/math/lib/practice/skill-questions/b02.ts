@@ -133,7 +133,7 @@ const ORDERED = "Enter all the solutions in this interval from the least to the 
 const specialAngles = (f: "sin" | "cos", value: string) =>
   [2, 3, 4, 8, 9, 10, 14, 15, 16, 20, 21, 22].filter((u) => exact(f, u) === value);
 const EVERY =
-  "Every solution is one of these angles plus a whole multiple of T. Find the least positive T";
+  "Add each integer multiple of T to each of these angles. The results are all the solutions and no other angles. Find the least positive T";
 
 function linearTrig(seed: number) {
   const t = Math.floor(seed / 4);

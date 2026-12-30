@@ -863,6 +863,7 @@ const vertexBySquare = rotate(
     return q(
       `Complete the square to write y = ${poly([a, -2 * a * h, a * h * h + k])} in the form y = a(x − h)² + k. Then describe the extreme value.`,
       [
+        ["Number that completes the square inside the parentheses", h * h],
         ["h", h],
         ["k", k],
         ["The value k is the", EXTREMES[a < 0 ? 0 : 1], EXTREMES],

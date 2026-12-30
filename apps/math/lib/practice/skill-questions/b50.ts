@@ -876,28 +876,37 @@ const otherRadicand = chosen(
   (m, n, r, s) => m * m * r > n * n * s && r !== s && m !== n && simplest(r * s)[0] === 1,
 );
 const UNITS = ["cm", "m", "ft"];
+/** The labels do not name the radical, because then a division gives the number outside. */
+const simplified = (name: string, outside: number, inside: number): Field[] => [
+  [`${name} in simplest form: number outside the radical`, outside],
+  [`${name} in simplest form: number inside the radical`, inside],
+];
 const radicalMeasures = rotate(
   (i) => {
     const [m, n, r] = at(sameRadicand, i);
     const u = at(UNITS, i);
     return q(
-      `A rectangular ${at(["photo", "garden", "table"], i)} is ${rad(m * m * r)} ${u} long and ${i % 2 ? rad(n * n * r) : n + rad(r)} ${u} wide. Find the exact perimeter as a multiple of ${rad(r)}. Then find the exact area.`,
+      `A rectangular ${at(["photo", "garden", "table"], i)} is ${rad(m * m * r)} ${u} long and ${rad(n * n * r)} ${u} wide. Simplify each side length. Find the exact perimeter in simplest form. Then find the exact area.`,
       [
-        [`Perimeter: coefficient of ${rad(r)} (${u})`, 2 * (m + n)],
+        ...simplified("Length", m, r),
+        ["Width in simplest form: number outside the radical", n],
+        ["Perimeter in simplest form: number outside the radical", 2 * (m + n)],
         [`Area (square ${u})`, m * n * r],
       ],
-      "Simplify each side length. The perimeter needs two lengths and two widths. The area is the length times the width.",
+      "Find the largest square factor of each radicand. The perimeter needs two lengths and two widths. The area is the length times the width.",
     );
   },
   (i) => {
     const [m, n, r, s] = at(otherRadicand, i);
     const u = at(UNITS, i + 1);
     return q(
-      `A rectangle is ${rad(m * m * r)} ${u} long and ${rad(n * n * s)} ${u} wide. Find the exact perimeter and the exact area in simplest form.`,
+      `A rectangle is ${rad(m * m * r)} ${u} long and ${rad(n * n * s)} ${u} wide. Find the exact perimeter and the exact area in simplest form. The perimeter has the form a√b + c√d, with b < d.`,
       [
-        [`Perimeter: coefficient of ${rad(r)} (${u})`, 2 * m],
-        [`Perimeter: coefficient of ${rad(s)} (${u})`, 2 * n],
-        [`Area: coefficient of ${rad(r * s)} (square ${u})`, m * n],
+        ["Perimeter: a", r < s ? 2 * m : 2 * n],
+        ["Perimeter: b", Math.min(r, s)],
+        ["Perimeter: c", r < s ? 2 * n : 2 * m],
+        ["Perimeter: d", Math.max(r, s)],
+        ...simplified("Area", m * n, r * s),
       ],
       "Simplify each side length. Unlike radicals stay as separate terms in the perimeter. Multiply the simplified sides to find the area.",
     );
@@ -917,12 +926,14 @@ const radicalMeasures = rotate(
     const r = at([2, 3, 5, 7, 6, 11], i);
     const u = at(UNITS, i + 2);
     return q(
-      `A triangle has a base of ${rad(base * base * r)} ${u} and a height of ${rad(height * height * r)} ${u}. The other two sides are each ${side}${rad(r)} ${u} long. Find the exact perimeter as a multiple of ${rad(r)}. Then find the exact area.`,
+      `A triangle has a base of ${rad(base * base * r)} ${u} and a height of ${rad(height * height * r)} ${u}. The other two sides are each ${rad(side * side * r)} ${u} long. Simplify each length. Find the exact perimeter in simplest form. Then find the exact area.`,
       [
-        [`Perimeter: coefficient of ${rad(r)} (${u})`, base + 2 * side],
+        ...simplified("Base", base, r),
+        ["Each of the other two sides in simplest form: number outside the radical", side],
+        ["Perimeter in simplest form: number outside the radical", base + 2 * side],
         [`Area (square ${u})`, (base * height * r) / 2],
       ],
-      "Simplify the base and the height. The perimeter is the sum of the three sides. The area of a triangle is half of the base times the height.",
+      "Find the largest square factor of each radicand. The perimeter is the sum of the three sides. The area of a triangle is half of the base times the height.",
     );
   },
 );

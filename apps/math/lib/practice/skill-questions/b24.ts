@@ -736,7 +736,7 @@ const combined = rotate(
     const h = at([7, -4, 3, -9, 5], i);
     const k = at([3, -5, 1, -8, 6, -2, 4], i);
     return q(
-      `${PARENT} Describe how the graph of g(x) = ${absRule(a, h, k)} is related to the parent graph. The vertex of the parent graph is (0, 0). Find the new vertex.`,
+      `${PARENT} Describe how the graph of g(x) = ${absRule(a, h, k)} is related to the parent graph. If the graph has a dilation, describe it as a vertical dilation. The vertex of the parent graph is (0, 0). Find the new vertex.`,
       [
         reflection(a),
         vertical(a),
@@ -789,7 +789,7 @@ const absDilations = rotate(
     const a = at(OUTSIDE, i);
     const p = fractionBottom(a) * at([-2, 3, -1, -4], i);
     return q(
-      `${PARENT} Describe the dilation in g(x) = ${times(a, "|x|", i % 2 ? frac : showSize)}. Then find one output of g. ${FRACTION_NOTE}`,
+      `${PARENT} Describe the number in g(x) = ${times(a, "|x|", i % 2 ? frac : showSize)} as a vertical dilation. Then find one output of g. ${FRACTION_NOTE}`,
       [vertical(a), ["Factor of the dilation", a], [`g(${num(p)})`, a * Math.abs(p)]],
       "The number is outside the bars, so it multiplies the outputs. Compare the number with 1.",
     );

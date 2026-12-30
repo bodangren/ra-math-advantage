@@ -739,6 +739,7 @@ const vertexModel = rotate(
     return q(
       `f(x) = ${poly(f)} gives ${text}. Write f(x) = a(x − h)² + k by completing the square. Then state what the vertex means.`,
       [
+        ["Number that you add to the x² and x terms inside the parentheses", h * h],
         ["h", h],
         ["k", k],
         sorted(
@@ -771,7 +772,7 @@ const frames: [number, number, number][] = [
   [7, 9, 4],
   [14, 18, 1],
   [20, 30, 6],
-  [13, 15, 3],
+  [13, 17, 3],
   [4, 6, 2],
   [15, 21, 2],
   [18, 24, 4],
@@ -783,6 +784,13 @@ const frames: [number, number, number][] = [
 ];
 const zeroForm = (x: string) => `Write the equation as ${x}² + B${x} + C = 0.`;
 
+/** The factors (x + p)(x + q) from the two solutions, with p < q. */
+const factorFields = (r: number, s: number): Field[] => [
+  ["p", Math.min(-r, -s)],
+  ["q", Math.max(-r, -s)],
+];
+const FACTORS = "Factor the left side as (x + p)(x + q) with p < q.";
+
 const factorModel = rotate(
   (i) => {
     const w = at([7, 9, 6, 12, 8, 11, 5, 13, 10, 14, 4, 15], i);
@@ -790,19 +798,19 @@ const factorModel = rotate(
     const shorter = i % 2 === 1;
     const [x, other] = shorter ? [w + k, w] : [w, w + k];
     return q(
-      `The length of a rectangular ${at(PLACES, i)} is ${k} feet more than its width. Its area is ${w * (w + k)} square feet. Let x be the ${shorter ? "length" : "width"} in feet. ${zeroForm("x")} Factor to find both solutions. Then select the possible one.`,
+      `The length of a rectangular ${at(PLACES, i)} is ${k} feet more than its width. Its area is ${w * (w + k)} square feet. Let x be the ${shorter ? "length" : "width"} in feet. ${zeroForm("x")} ${FACTORS} Find both solutions. Then select the possible one.`,
       [
         ["B", shorter ? -k : k],
         ["C", -w * (w + k)],
+        ...factorFields(x, -other),
         ["Solution that is not possible", -other],
         [`${shorter ? "Length" : "Width"}, in feet`, x],
-        [`${shorter ? "Width" : "Length"}, in feet`, other],
       ],
       "Write the other side with x. Set the product of the two sides equal to the area. Move all terms to one side.",
     );
   },
   (i) => {
-    const n = at([7, 12, 9, 14, 6, 11, 16, 8, 13, 10, 15, 18], i);
+    const n = at([7, 12, 9, 14, 6, 11, 16, 8, 13, 17, 15, 18], i);
     const k = at([1, 2, 3, 4, 5], i);
     const negative = i % 2 === 1;
     // The smaller number is x, and the larger one is x + k.
@@ -814,13 +822,13 @@ const factorModel = rotate(
           ? `Two consecutive ${n % 2 ? "odd" : "even"} integers`
           : `Two integers with a difference of ${k}`;
     return q(
-      `${words} are both ${negative ? "negative" : "positive"}. Their product is ${n * (n + k)}. Let x be the smaller integer. ${zeroForm("x")} Factor to find both solutions. Then select the one that agrees with the text.`,
+      `${words} are both ${negative ? "negative" : "positive"}. Their product is ${n * (n + k)}. Let x be the smaller integer. ${zeroForm("x")} ${FACTORS} Find both solutions. Then select the one that agrees with the text.`,
       [
         ["B", k],
         ["C", -n * (n + k)],
+        ...factorFields(x, -x - k),
         ["Solution that does not agree with the text", -x - k],
         ["Smaller integer", x],
-        ["Larger integer", x + k],
       ],
       "Write the larger integer with x. Set the product equal to the given number. Move all terms to one side.",
     );
@@ -829,10 +837,11 @@ const factorModel = rotate(
     const [w, l, x] = at(frames, i);
     const area = (w + 2 * x) * (l + 2 * x);
     return q(
-      `A picture is ${w} inches wide and ${l} inches long. A frame of the same width x goes around all four sides. The picture and the frame together have an area of ${big(area)} square inches. Find x. ${zeroForm("x")} Then factor.`,
+      `A picture is ${w} inches wide and ${l} inches long. A frame of the same width x goes around all four sides. The picture and the frame together have an area of ${big(area)} square inches. Find x. ${zeroForm("x")} ${FACTORS}`,
       [
         ["B", (w + l) / 2],
         ["C", (w * l - area) / 4],
+        ...factorFields(x, -x - (w + l) / 2),
         ["Solution that is not possible", -x - (w + l) / 2],
         ["Width of the frame, in inches", x],
       ],
@@ -943,6 +952,7 @@ const formulaModel = rotate(
       `The height in feet of a ball is h(t) = ${poly([-16, v, h], "t")}, t seconds after the throw. Use the Quadratic Formula to find when the height is ${target} feet. Write the equation as −16t² + bt + c = 0. Then decide which solutions are possible times.`,
       [
         ["c", h - target],
+        ["Exact value of b² − 4ac", v * v + 64 * (h - target)],
         ["Smaller solution, to the nearest hundredth", round(first)],
         ["Larger solution, to the nearest hundredth", round(second)],
         ["Number of solutions that are possible times", first >= 0 ? 2 : 1],
@@ -957,6 +967,7 @@ const formulaModel = rotate(
       `P(x) = ${poly([a, b, -c])} gives the monthly profit in thousands of dollars for x hundred items. The factory must make ${most ? `at most ${limit}` : `at least ${limit}`} hundred items each month. Use the Quadratic Formula to find x for a profit of $${big(target * 1000)}. Write the equation as ${sum([a, "x²"], [b, "x"])} + c = 0.`,
       [
         ["c", -c - target],
+        ["Exact value of b² − 4ac", b * b + 4 * a * (c + target)],
         ["Smaller solution, to the nearest hundredth", round(first)],
         ["Larger solution, to the nearest hundredth", round(second)],
         ["Valid value of x, to the nearest hundredth", round(most ? first : second)],
@@ -968,7 +979,7 @@ const formulaModel = rotate(
     const [a, b, d] = at(stops, i);
     const [first, second] = roots(a, b, -d);
     return q(
-      `The model d = ${sum([a, "v²"], [b, "v"])} gives the stopping distance d of a car in feet for a speed of v miles per hour. A car needs ${d} feet to stop. Use the Quadratic Formula to find its speed.`,
+      `The model d = ${sum([a, "v²"], [b, "v"])} gives the stopping distance d of a car in feet for a speed of v miles per hour. A car needs ${d} feet to stop. Use the Quadratic Formula to find its speed. Write the equation as ${sum([a, "v²"], [b, "v"])} + c = 0.`,
       [
         ["Exact value of b² − 4ac", tidy(b * b + 4 * a * d)],
         ["Solution that is not possible, to the nearest tenth", round(first, 1)],

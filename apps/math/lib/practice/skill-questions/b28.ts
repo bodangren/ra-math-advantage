@@ -1384,6 +1384,7 @@ const tolerance = (out: boolean) => {
     sign(strict),
     SYMS,
   ];
+  const solution = (strict: boolean, v: string) => form(out, !strict, !strict, v, evenForms(v));
   return rotate(
     (i) => {
       const [thing, what, unit, c0, t0] = at(parts, i);
@@ -1393,7 +1394,11 @@ const tolerance = (out: boolean) => {
       const v = NAMES[what];
       return q(
         `The target ${what} for the ${thing} is ${num(c)} ${unit}. The ${thing} ${action} the test if its ${what} ${v} differs from the target by ${strict ? strictWords : looseWords} ${t} ${unit}. Write the rule as an absolute value inequality. Then solve it.`,
-        [ruleField(v, c, t, sign(strict)), ...ends(round(c - t), round(c + t), v)],
+        [
+          ruleField(v, c, t, sign(strict)),
+          ...ends(round(c - t), round(c + t), v),
+          solution(strict, v),
+        ],
         "The difference from the target is an absolute value. Compare this difference with the tolerance.",
       );
     },
@@ -1426,8 +1431,8 @@ const tolerance = (out: boolean) => {
             rule(`${middle} + ${T}`, s),
             rule(`m − ${T}`, s),
           ),
-          ["Smaller endpoint for m, in grams", (T - t - c) / n],
-          ["Larger endpoint for m, in grams", (T + t - c) / n],
+          ...ends((T - t - c) / n, (T + t - c) / n, "m"),
+          solution(strict, "m"),
         ],
         "First write the total mass with m. Then write its difference from the target.",
       );
@@ -1475,7 +1480,12 @@ const tolerance = (out: boolean) => {
       const strict = i % 3 === 0;
       return q(
         `${thing.replace("R", String(rate)).replace("C,", `${start},`)} Here f = ${L}. The true value y ${out ? "is unusual if it" : "is normal if it"} differs from the result of the formula by ${strict ? strictWords : looseWords} ${t} ${unit}. Write a rule for the ${out ? "unusual" : "normal"} values in the form |y − A| ▢ B. Then solve it.`,
-        [["Value of A", c], symbolField(strict), ...ends(round(c - t), round(c + t), "y")],
+        [
+          ["Value of A", c],
+          symbolField(strict),
+          ...ends(round(c - t), round(c + t), "y"),
+          solution(strict, "y"),
+        ],
         "Use the formula to find the center of the range. Then use the greatest or least difference from the center.",
       );
     },

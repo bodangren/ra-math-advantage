@@ -1555,7 +1555,6 @@ const meetings: Point[] = [
   [0, 3],
   [2, -1],
 ];
-const plane = (l: Line) => `y = ${line(l)}`;
 /** Slope-intercept text for a line through a point, with an integer intercept. */
 const slopeForm = ([px, py]: Point, [dx, dy]: Point) => {
   const b = py - (dy * px) / dx;
@@ -1563,8 +1562,16 @@ const slopeForm = ([px, py]: Point, [dx, dy]: Point) => {
     dx === 1 ? sum([dy, "x"], [b, ""]) : sum([Math.sign(dy), `(${Math.abs(dy)}/${dx})x`], [b, ""]);
   return `y = ${m}`;
 };
-const GRAPH_HINT =
-  "Draw each line on the same coordinate plane. The solution is the point that belongs to both lines.";
+const readSystem = (meet: Point, solid: Point, dashed: Point) =>
+  q(
+    "The graph shows a system of two linear equations. The solid line is the graph of one equation. The dashed line is the graph of the other equation. Use the graph to find the solution of the system.",
+    [
+      ["Solution, x-coordinate", meet[0]],
+      ["Solution, y-coordinate", meet[1]],
+    ],
+    "The solution is the point that belongs to both lines. Read its x-coordinate on the horizontal axis and its y-coordinate on the vertical axis.",
+    twoLines(meet, solid, dashed),
+  );
 const systemGraph = rotate(
   (i) => {
     const meet = at(meetings, i + 4);
@@ -1581,15 +1588,7 @@ const systemGraph = rotate(
       ] as Line[],
       i,
     );
-    const [x, y]: Point = [meet[0] + (i % 2), meet[1]];
-    return q(
-      `Graph ${plane([m, y - m * x])} and ${plane([k, y - k * x])} on paper. Find the solution of the system.`,
-      [
-        ["Solution, x-coordinate", x],
-        ["Solution, y-coordinate", y],
-      ],
-      GRAPH_HINT,
-    );
+    return readSystem([meet[0] + (i % 2), meet[1]], [1, m], [1, k]);
   },
   (i) => {
     // Lines with a fraction slope, through a point with an even x-coordinate.
@@ -1607,14 +1606,7 @@ const systemGraph = rotate(
         i,
       ),
     ];
-    return q(
-      `Graph ${slopeForm([x, y], a)} and ${slopeForm([x, y], b)} on paper. Find the solution of the system.`,
-      [
-        ["Solution, x-coordinate", x],
-        ["Solution, y-coordinate", y],
-      ],
-      GRAPH_HINT,
-    );
+    return readSystem([x, y], a, b);
   },
 );
 
@@ -1803,6 +1795,12 @@ const solutionCount = rotate(
 
 const SIDES_HINT =
   "Graph y = left side and y = right side. The two sides are equal at the x-coordinate of the common point.";
+/** The graph of the left side only. The common point is not in the text alternative. */
+const leftSide = (meet: Point, m: number): Chart => ({
+  kind: "curve",
+  points: segment(meet, [1, m]),
+  description: `A line through ${gridPoints(meet, [1, m])}.`,
+});
 const equationGraph = rotate(
   (i) => {
     const [m, k] = at(
@@ -1811,16 +1809,17 @@ const equationGraph = rotate(
         [3, 1],
         [-1, 2],
         [1, -2],
-        [4, 1],
+        [-3, 1],
         [-2, 1],
         [2, -1],
+        [1, -1],
       ] as Line[],
       i,
     );
-    const [x, y] = [((i * 5) % 13) - 5, ((i * 7) % 17) - 6];
-    const [b, c] = [y - m * x, y - k * x];
+    const [x, y] = [((i * 5) % 7) - 3, ((i * 7) % 9) - 4];
+    const c = y - k * x;
     return q(
-      `Write and graph a system of two equations to solve ${line([m, b])} = ${sum([c, ""], [k, "x"])}. The first equation is y = ${line([m, b])}. Write the second equation in the form y = ax + b. Use the graph to find the solution.`,
+      `The graph shows the line y = left side for an equation in x. The right side of the equation is ${sum([c, ""], [k, "x"])}. Write the equation of the line for the right side in the form y = ax + b. Copy the graph on paper. Draw the second line on your copy. Then find the solution of the equation.`,
       [
         ["a", k],
         ["b", c],
@@ -1828,14 +1827,14 @@ const equationGraph = rotate(
         ["Solution of the equation, x =", x],
       ],
       SIDES_HINT,
+      leftSide([x, y], m),
     );
   },
   (i) => {
     const meet = at(meetings, i + 6);
     const [solid, dashed] = at(steps, i + 3);
-    const text = (d: Point) => slopeSide(meet, d);
     return q(
-      `The graph shows a system for the equation ${text(solid)} = ${text(dashed)}. The solid line is the graph of y = ${text(solid)}. The dashed line is the graph of y = ${text(dashed)}. Use the graph to solve the equation.`,
+      "The graph shows a system for an equation in x. The solid line is the graph of y = left side. The dashed line is the graph of y = right side. Use the graph to solve the equation.",
       [
         ["Solution of the equation, x =", meet[0]],
         ["Value of each side of the equation at the solution", meet[1]],
@@ -1845,20 +1844,23 @@ const equationGraph = rotate(
     );
   },
   (i) => {
-    const [m, x] = [at([2, -3, 1, 4, -2, 3, -1], i), ((i * 5) % 9) - 4];
-    const y = ((i * 4) % 11) - 5;
+    const [m, x] = [at([2, -3, 1, -2, 3, -1], i), ((i * 5 + 2) % 7) - 3];
+    const y = ((i * 4) % 9) - 4;
+    // The next point toward the x-axis is always inside the figure.
+    const step = m * y > 0 ? -1 : 1;
     return q(
-      `Solve ${line([m, y - m * x])} = ${num(y)} with a graph. Write and graph one equation for each side.`,
+      `The graph shows the line y = left side for an equation in x. The right side of the equation is ${num(y)}. Copy the graph on paper. Draw the line for the right side on your copy. Then find the solution of the equation.`,
       [
         ["y-coordinate of the common point", y],
-        ["y-coordinate where the line for the left side crosses the y-axis", y - m * x],
+        [`Value of the left side at x = ${num(x + step)}`, y + m * step],
         ["Solution of the equation, x =", x],
       ],
       "The right side gives a line with the same y-coordinate at each point. Find where the other line meets it.",
+      leftSide([x, y], m),
     );
   },
   (i) => {
-    const [x, y]: Point = [2 * (((i * 3) % 7) - 3), ((i * 5) % 9) - 4];
+    const [x, y]: Point = [2 * (((i * 3) % 5) - 2), ((i * 5) % 7) - 3];
     const [a, b]: Point[] = [
       [2, i % 2 ? -1 : 1],
       at(
@@ -1872,19 +1874,28 @@ const equationGraph = rotate(
         i,
       ),
     ];
+    // The two sides keep their y-intercepts. A wrong option has the opposite slope on one or both sides.
+    const side = ([dx, dy]: Point, s: number) =>
+      slopeForm([0, y - (dy * x) / dx], [dx, s * dy]).slice(4);
+    const option = (s: number, t: number) => `${side(a, s)} = ${side(b, t)}`;
     return q(
-      `Solve ${slopeSide([x, y], a)} = ${slopeSide([x, y], b)} with a graph. Graph one line for each side. Then read the common point.`,
+      "The graph shows a system for an equation in x. The solid line is the graph of y = left side. The dashed line is the graph of y = right side. Find the equation. Then use the graph to solve it.",
       [
+        choice(
+          "Equation that the graph shows",
+          option(1, 1),
+          option(-1, 1),
+          option(1, -1),
+          option(-1, -1),
+        ),
         ["y-coordinate of the common point", y],
         ["Solution of the equation, x =", x],
       ],
-      SIDES_HINT,
+      `${SIDES_HINT} Look at the slope of each line to find the equation.`,
+      twoLines([x, y], a, b),
     );
   },
 );
-function slopeSide(p: Point, d: Point) {
-  return slopeForm(p, d).slice(4);
-}
 
 // ---------- 263: initial value ----------
 
