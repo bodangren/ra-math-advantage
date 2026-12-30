@@ -2690,5 +2690,85 @@
         "label": "Solution in interval notation"
       }
     ]
+  },
+  "im1/module-6-lesson-5": {
+    "fields": [
+      {
+        "id": "q1",
+        "label": "1. How do you graph y > 2x − 5?",
+        "options": [
+          "Solid line y = 2x − 5, shade above",
+          "Dashed line y = 2x − 5, shade below",
+          "Dashed line y = 2x − 5, shade above",
+          "Solid line y = 2x − 5, shade below"
+        ]
+      },
+      {
+        "id": "q2",
+        "label": "2. How do you graph x + 2y ≤ 8?",
+        "options": [
+          "Solid line x + 2y = 8, shade the side with (0, 0)",
+          "Dashed line x + 2y = 8, shade the side with (0, 0)",
+          "Solid line x + 2y = 8, shade the side without (0, 0)",
+          "Dashed line x + 2y = 8, shade the side without (0, 0)"
+        ]
+      },
+      {
+        "id": "q3",
+        "label": "3. You want to graph 6x − 2y > 8. First solve the inequality for y. Enter an inequality with y alone on one side."
+      },
+      {
+        "id": "q4",
+        "label": "4. A school sells x adult tickets for $5 each and y child tickets for $3 each. It wants to collect at least $120. Write an inequality for this situation. Keep the x term and the y term on the same side."
+      }
+    ]
+  },
+  "im2/module-8-lesson-2": {
+    "fields": [
+      {
+        "id": "q1",
+        "label": "1. Which equation is a linear function of x?",
+        "options": ["y = 3x² + 1", "y = 5 − 2x", "y = |x| + 4", "y = 2x³"]
+      },
+      {
+        "id": "q2",
+        "label": "2. The points (1, 9), (3, 17) and (6, k) are on the graph of a function. For one value of k, the function can be linear. Find this value of k."
+      },
+      {
+        "id": "q3",
+        "label": "3. Each option shows three points of a function. Which function is nonlinear?",
+        "options": [
+          "(0, 3), (2, 9), (4, 15)",
+          "(0, 10), (1, 8), (3, 4)",
+          "(1, 2), (2, 5), (4, 11)",
+          "(0, 1), (1, 3), (2, 9)"
+        ]
+      },
+      {
+        "id": "q4",
+        "label": "4. Water flows out of a tank. The tank has 90 liters at 0 minutes, 78 liters at 2 minutes and 60 liters at 5 minutes. The volume is a linear function of time. After how many minutes is the tank empty?"
+      }
+    ]
+  },
+  "im2/module-12-lesson-9": {
+    "fields": [
+      {
+        "id": "q1",
+        "label": "1. Let f(x) = 4x² − 3x + 2 and g(x) = x² + 5x − 6. Find (f + g)(x)."
+      },
+      {
+        "id": "q2",
+        "label": "2. A club sells n cakes. Its income is R(n) = 15n dollars. Its cost is C(n) = 6n + 45 dollars. The profit is (R − C)(n). Write the profit as a simplified expression."
+      },
+      {
+        "id": "q3",
+        "label": "3. Let f(x) = x² + 1 and g(x) = x − 4. Find f(g(x)). Expand your answer."
+      },
+      {
+        "id": "q4",
+        "label": "4. A jacket has a price of x dollars. First, the store cuts the price in half. The rule is f(x) = 0.5x. Next, a coupon takes away $15. The rule is g(x) = x − 15. Which expression gives the final price?",
+        "options": ["f(g(x))", "g(f(x))", "f(x) + g(x)", "f(x) · g(x)"]
+      }
+    ]
   }
 }
