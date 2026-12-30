@@ -4,6 +4,7 @@ import {
 } from "@/lib/teacher/lesson-monitoring";
 import { toPublishedContentBlock } from "@/lib/curriculum/published-lesson-presentation";
 import { describe, expect, it, vi } from "vitest";
+import { getFunctionName, type FunctionReference } from "convex/server";
 import { buildPracticeSubmissionEnvelope } from "@/lib/practice/contract";
 import { calculateScore } from "@/lib/assessments/scoring";
 import type { Activity } from "@/lib/schemas/activity-schemas";
@@ -798,17 +799,36 @@ describe("Business Math class provisioning", () => {
     expect(tables.lessons).toHaveLength(101);
     expect(tables.profiles).toHaveLength(0);
   });
-  it("sets up one school teacher only when all three account tables are empty", async () => {
+  async function firstTeacherFixture() {
     const { ctx, api, tables } = await rosterFixture();
     ctx.auth.getUserIdentity = async () => null;
+    const passwords = await vi.importActual<typeof api>("@/convex/passwords");
+    const hash = vi.fn(async (ref: FunctionReference<"action", "internal">, args: unknown) => {
+      expect(getFunctionName(ref)).toBe("passwords:hashPasswords");
+      return passwords.hashPasswords._handler(ctx, args);
+    });
+    Object.assign(ctx, {
+      runQuery(ref: FunctionReference<"query", "internal">, args: unknown) {
+        return api[getFunctionName(ref).split(":")[1]]._handler(ctx, args);
+      },
+      runAction: hash,
+      runMutation(ref: FunctionReference<"mutation", "internal">, args: unknown) {
+        return api[getFunctionName(ref).split(":")[1]]._handler(ctx, args);
+      },
+    });
+    const setup = () => api.createFirstTeacher._handler(ctx, {});
+    return { ctx, api, tables, hash, setup };
+  }
+  it("sets up one teacher on an empty database and rejects other school accounts before hashing", async () => {
+    const { ctx, api, tables, hash, setup } = await firstTeacherFixture();
     const { webcrypto } = await import("node:crypto");
     const { verifyPassword } = await import("@math-platform/core-auth/session");
     const { PASSWORD_HASH_ITERATIONS } = await import("@math-platform/core-auth/constants");
     vi.stubGlobal("crypto", webcrypto);
     try {
       const password = crypto.randomUUID() + "a1";
-      const setup = () => api.createFirstTeacher._handler(ctx, {});
       expect(api.createFirstTeacher).toHaveProperty("isInternal", true);
+      expect(api.createFirstTeacher).toHaveProperty("isAction", true);
       const schoolTables = ["organizations", "profiles", "auth_credentials"];
       for (const table of schoolTables) tables[table] = [];
       vi.stubEnv("BM2_SEED_DEMO", undefined);
@@ -828,11 +848,13 @@ describe("Business Math class provisioning", () => {
       vi.stubEnv("BM2_SEED_DEMO", undefined);
       for (const table of schoolTables) {
         tables[table] = [{ _id: "existing" }];
-        await expect(setup()).rejects.toThrow("empty");
+        await expect(setup()).rejects.toThrow("school");
         tables[table] = [];
       }
+      expect(hash.mock.calls.length).toBe(0);
       expect(await setup()).toBeNull();
-      await expect(setup()).rejects.toThrow("empty");
+      await expect(setup()).rejects.toThrow("school");
+      expect(hash.mock.calls.length).toBe(1);
       expect(schoolTables.map((table) => tables[table].length)).toEqual([1, 1, 1]);
       expect(tables.organizations[0]).toMatchObject({ name: "School" });
       const owner = {
@@ -890,6 +912,102 @@ describe("Business Math class provisioning", () => {
       expect(tables.class_enrollments).toMatchObject([
         { classId: tables.classes[0]._id, studentId: student.studentId, status: "active" },
       ]);
+    } finally {
+      vi.unstubAllEnvs();
+      vi.unstubAllGlobals();
+    }
+  });
+  it("retires only the three demo accounts and prevents later demo provisioning", async () => {
+    const { ctx, api, tables, setup, hash } = await firstTeacherFixture();
+    const auth = await vi.importActual<typeof api>("@/convex/auth");
+    const { webcrypto } = await import("node:crypto");
+    vi.stubGlobal("crypto", webcrypto);
+    try {
+      vi.stubEnv("BM2_SEED_DEMO", undefined);
+      vi.stubEnv("BM2_SCHOOL_NAME", "School");
+      vi.stubEnv("BM2_TEACHER_USERNAME", "instructor");
+      vi.stubEnv("BM2_TEACHER_PASSWORD", crypto.randomUUID() + "a1");
+      tables.organizations = [{ _id: "demo", slug: "demo-org" }];
+      const demos = ["admin", "teacher", "student"].map((role) => ({
+        _id: role,
+        username: "demo_" + role,
+        role,
+        organizationId: "demo",
+      }));
+      tables.profiles = [...demos];
+      tables.auth_credentials = demos.map((profile) => ({
+        ...profile,
+        _id: "credential-" + profile.role,
+        profileId: profile._id,
+        isActive: true,
+      }));
+      tables.student_progress = [{ _id: "progress", studentId: "student" }];
+      const before = structuredClone(tables);
+      tables.profiles[0].role = "student";
+      await expect(setup()).rejects.toThrow("school");
+      tables.profiles[0].role = "admin";
+      tables.auth_credentials[0].profileId = "missing";
+      await expect(setup()).rejects.toThrow("school");
+      tables.auth_credentials[0].profileId = "admin";
+      for (const table of ["profiles", "auth_credentials"]) {
+        tables[table].push({ _id: "other", username: "real", isActive: false });
+        await expect(setup()).rejects.toThrow("school");
+        tables[table].pop();
+      }
+      expect(hash.mock.calls.length).toBe(0);
+      // A different operator creates an account between the first check and the write.
+      hash.mockImplementationOnce(async () => {
+        tables.profiles.push({ _id: "other", username: "real" });
+        return ["synthetic"];
+      });
+      await expect(setup()).rejects.toThrow("school");
+      tables.profiles.pop();
+      expect(tables).toEqual(before);
+      expect(await setup()).toBeNull();
+      expect(tables.student_progress).toEqual(before.student_progress);
+      expect(tables.profiles.slice(0, 3)).toEqual(before.profiles);
+      expect(tables.organizations).toHaveLength(2);
+      expect(tables.auth_credentials).toHaveLength(4);
+      ctx.auth.getUserIdentity = async () => ({
+        email: "demo_admin",
+        subject: "demo_admin",
+        issuer: "test",
+        tokenIdentifier: "test|demo_admin",
+      });
+      vi.stubEnv("BM2_SEED_DEMO", "true");
+      await expect(api.seedDemoAccounts._handler(ctx, {})).rejects.toThrow("disabled");
+      for (const { username, role } of demos) {
+        await expect(
+          auth.ensureProfileByUsername._handler(ctx, { username, role }),
+        ).resolves.toMatchObject({ ok: false });
+        await expect(
+          auth.upsertCredentialByUsername._handler(ctx, { username, role, isActive: true }),
+        ).resolves.toMatchObject({ ok: false });
+        await expect(auth.getCredentialByUsername._handler(ctx, { username })).resolves.toBeNull();
+      }
+      expect(tables.auth_credentials.map((row) => row.isActive)).toEqual([
+        false,
+        false,
+        false,
+        true,
+      ]);
+      // Even a new administrator in the old organization cannot restore the demo student.
+      const admin = { username: "operator", role: "admin", organizationId: "demo" };
+      tables.profiles.push({ _id: "operator", ...admin });
+      tables.auth_credentials.push({
+        _id: "operator-credential",
+        ...admin,
+        profileId: "operator",
+        isActive: true,
+      });
+      await expect(
+        auth.updateStudentAccount._handler(ctx, {
+          teacherProfileId: "operator",
+          studentProfileId: "student",
+          deactivate: false,
+        }),
+      ).resolves.toMatchObject({ ok: false, reason: "student_not_found" });
+      expect(tables.auth_credentials[2].isActive).toBe(false);
     } finally {
       vi.unstubAllEnvs();
       vi.unstubAllGlobals();

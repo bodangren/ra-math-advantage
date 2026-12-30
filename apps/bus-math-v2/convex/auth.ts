@@ -1,5 +1,5 @@
 import { isDemoUsername } from "../lib/auth/demo-user";
-import { activeProfile, assignedStudent, assignRoster } from "./roster";
+import { activeProfile, assignedStudent, assignRoster, schoolExists } from "./roster";
 import { internalMutation, internalQuery, type MutationCtx } from "./_generated/server";
 import { v } from "convex/values";
 import { type Doc, type Id } from "./_generated/dataModel";
@@ -69,6 +69,9 @@ export const upsertCredentialByUsername = internalMutation({
     isActive: v.boolean(),
   },
   handler: async (ctx, args) => {
+    if (args.isActive && isDemoUsername(args.username) && (await schoolExists(ctx))) {
+      return { ok: false as const, reason: "demo_disabled" as const };
+    }
     const profile = await ctx.db
       .query("profiles")
       .withIndex("by_username", (q) => q.eq("username", args.username))
@@ -122,6 +125,9 @@ export const ensureProfileByUsername = internalMutation({
     displayName: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    if (isDemoUsername(args.username) && (await schoolExists(ctx))) {
+      return { ok: false as const, reason: "demo_disabled" as const };
+    }
     const existingProfile = await ctx.db
       .query("profiles")
       .withIndex("by_username", (q) => q.eq("username", args.username))
@@ -282,7 +288,12 @@ async function getManagedStudent(
       ? null
       : await assignedStudent(ctx, teacher, studentProfileId, { reactivate });
   const student = teacher.role === "admin" ? await ctx.db.get(studentProfileId) : assignment;
-  if (!student || student.role !== "student" || student.organizationId !== teacher.organizationId) {
+  if (
+    !student ||
+    student.role !== "student" ||
+    student.organizationId !== teacher.organizationId ||
+    (isDemoUsername(student.username) && (await schoolExists(ctx)))
+  ) {
     return { ok: false as const, reason: "student_not_found" as const };
   }
 

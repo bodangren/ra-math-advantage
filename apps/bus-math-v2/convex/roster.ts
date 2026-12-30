@@ -1,6 +1,13 @@
 import type { Doc, Id } from "./_generated/dataModel";
 import type { MutationCtx, QueryCtx } from "./_generated/server";
 
+export async function schoolExists(ctx: QueryCtx) {
+  return !!(await ctx.db
+    .query("organizations")
+    .withIndex("by_slug", (q) => q.eq("slug", "school"))
+    .first());
+}
+
 async function accountState(ctx: QueryCtx, id: Id<"profiles">) {
   const [profile, credential] = await Promise.all([
     ctx.db.get(id),

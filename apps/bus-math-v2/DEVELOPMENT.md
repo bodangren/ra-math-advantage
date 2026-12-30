@@ -50,15 +50,15 @@ Keep independent skill practice off until the teacher approves the mappings, pre
 
 Run this one-time operation separately from deployment and curriculum publication. Rehearse it on an isolated Business Math deployment first.
 
-1. Confirm the deployment name in Convex. Check that `organizations`, `profiles` and `auth_credentials` are empty. If any table has records, stop. Ask the school administrator to confirm which teacher account to use. Do not delete records to rerun setup.
+1. Confirm the deployment name in Convex. Check `organizations`, `profiles` and `auth_credentials`. Use an empty database or one with only `demo-org` and its demo accounts. The permitted accounts are `demo_admin`, `demo_teacher` and `demo_student`. Each role must match the username. Each credential must match its profile. Existing lessons and progress can stay. Stop if any other account exists, even if it is inactive. Ask the school administrator which account to use. Do not delete records to rerun setup.
 2. Leave `BM2_SEED_DEMO` unset on Convex and the Worker.
 3. Set `BM2_SCHOOL_NAME` and `BM2_TEACHER_USERNAME` on the selected Convex deployment. Do not use a username that starts with `demo_` or ends with `@demo`.
 4. Set `BM2_TEACHER_PASSWORD` through the secure Convex deployment settings. Use 8 to 255 characters with a letter and a number. Do not use leading or trailing spaces. Keep the password out of files, command arguments, chat and logs.
-5. Replace `DEPLOYMENT_NAME` with the verified name. Run `npx convex run seed:createFirstTeacher --deployment DEPLOYMENT_NAME`. The internal mutation returns `null` on success. It creates one school and one teacher.
+5. Replace `DEPLOYMENT_NAME` with the verified name. Run `npx convex run seed:createFirstTeacher --deployment DEPLOYMENT_NAME`. The internal action checks the accounts and uses the private Node action to hash the password. One mutation checks the accounts again, disables demo sign-in and creates one school and one teacher. The action returns `null` on success.
 6. Remove all three setup variables immediately, even if the command fails. If it fails, check the deployment and the three tables before another attempt.
 7. Sign in as the teacher. Create one student account. Check the class roster and student sign-in. Use synthetic accounts for the rehearsal.
 
-For a school with existing accounts, check for active demo accounts before release. Ask the deployment operator to disable them. Preserve existing school work.
+The operation keeps all demo profiles, credentials and progress. The new school blocks demo provisioning even if an operator enables `BM2_SEED_DEMO` later. If the school already had other accounts before setup, ask the deployment operator to check and disable any active demo credentials separately.
 
 Use `BM2_SEED_DEMO=true` only for isolated tests with synthetic data. The internal mutation `seed:seedDemoAccounts` also requires an existing administrator identity. Supply that identity when you run the mutation. Use demo accounts only in a local development or test server. Production and preview sign-in reject the three demo usernames. Remove the setting after the test.
 

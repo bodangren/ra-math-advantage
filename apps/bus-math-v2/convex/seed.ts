@@ -1,5 +1,5 @@
 import { previousStory, previousTicket } from "../lib/curriculum/previous-unit-one-text";
-import { assignRoster, profileByUsername } from "./roster";
+import { assignRoster, profileByUsername, schoolExists } from "./roster";
 /**
  * Convex curriculum + demo account seed helpers.
  *
@@ -20,7 +20,14 @@ import { v } from "convex/values";
 import { PASSWORD_HASH_ITERATIONS } from "@math-platform/core-auth/constants";
 import { validatePasswordForRole } from "@math-platform/core-auth/password-policy";
 import { generatePasswordSalt, hashPassword } from "@math-platform/core-auth/session";
-import { internalMutation, type MutationCtx } from "./_generated/server";
+import { internal } from "./_generated/api";
+import {
+  internalAction,
+  internalMutation,
+  internalQuery,
+  type MutationCtx,
+  type QueryCtx,
+} from "./_generated/server";
 import type { Doc, Id } from "./_generated/dataModel";
 import {
   buildPublishedCurriculumSeedPlan,
@@ -547,12 +554,54 @@ export const assignWorkbookRoster = internalMutation({
   },
 });
 
-// This operation is separate from curriculum publication. Only a deployment operator can run it.
-export const createFirstTeacher = internalMutation({
+// Read one more than the largest allowed set. Inactive accounts count too.
+async function checkFirstTeacherAccounts(ctx: QueryCtx) {
+  if (process.env.BM2_SEED_DEMO === "true") throw new Error("Disable demo seeding first.");
+  const [organizations, profiles, credentials] = await Promise.all([
+    ctx.db.query("organizations").take(2),
+    ctx.db.query("profiles").take(4),
+    ctx.db.query("auth_credentials").take(4),
+  ]);
+  const demo = organizations[0];
+  if (
+    organizations.length > 1 ||
+    (demo && demo.slug !== "demo-org") ||
+    profiles.length > 3 ||
+    new Set(profiles.map((p) => p.username)).size !== profiles.length ||
+    profiles.some(
+      (p) => !demo || p.organizationId !== demo._id || p.username !== "demo_" + p.role,
+    ) ||
+    new Set(credentials.map((c) => c.profileId)).size !== credentials.length ||
+    credentials.some(
+      (c) =>
+        !profiles.some(
+          (p) =>
+            p._id === c.profileId &&
+            p.username === c.username &&
+            p.role === c.role &&
+            p.organizationId === c.organizationId,
+        ),
+    )
+  ) {
+    throw new Error("First teacher setup requires an empty school or only demo accounts.");
+  }
+  return credentials;
+}
+
+export const checkFirstTeacher = internalQuery({
   args: {},
   returns: v.null(),
   handler: async (ctx) => {
-    if (process.env.BM2_SEED_DEMO === "true") throw new Error("Disable demo seeding first.");
+    await checkFirstTeacherAccounts(ctx);
+    return null;
+  },
+});
+
+// This operation is separate from curriculum publication. Only a deployment operator can run it.
+export const createFirstTeacher = internalAction({
+  args: {},
+  returns: v.null(),
+  handler: async (ctx): Promise<null> => {
     const name = process.env.BM2_SCHOOL_NAME?.trim();
     const username = process.env.BM2_TEACHER_USERNAME?.trim();
     const password = process.env.BM2_TEACHER_PASSWORD;
@@ -567,13 +616,34 @@ export const createFirstTeacher = internalMutation({
     ) {
       throw new Error("Check the school and teacher settings.");
     }
-    for (const table of ["organizations", "profiles", "auth_credentials"] as const) {
-      if (await ctx.db.query(table).first())
-        throw new Error("This operation requires an empty school database.");
-    }
+    await ctx.runQuery(internal.seed.checkFirstTeacher, {});
     const passwordSalt = generatePasswordSalt();
-    const passwordHash = await hashPassword(password, passwordSalt, PASSWORD_HASH_ITERATIONS);
+    const [passwordHash]: string[] = await ctx.runAction(internal.passwords.hashPasswords, {
+      inputs: [{ password, salt: passwordSalt }],
+    });
+    return ctx.runMutation(internal.seed.saveFirstTeacher, {
+      name,
+      username,
+      passwordHash,
+      passwordSalt,
+    });
+  },
+});
+
+export const saveFirstTeacher = internalMutation({
+  args: {
+    name: v.string(),
+    username: v.string(),
+    passwordHash: v.string(),
+    passwordSalt: v.string(),
+  },
+  returns: v.null(),
+  handler: async (ctx, { name, username, passwordHash, passwordSalt }) => {
+    const demos = await checkFirstTeacherAccounts(ctx);
     const now = Date.now();
+    for (const demo of demos) {
+      await ctx.db.patch(demo._id, { isActive: false, updatedAt: now });
+    }
     const dates = { createdAt: now, updatedAt: now };
     const organizationId = await ctx.db.insert("organizations", { name, slug: "school", ...dates });
     const teacher = { username, organizationId, role: "teacher" as const, ...dates };
@@ -600,7 +670,8 @@ export const seedUnit1Lesson1 = seedPublishedCurriculum;
 export const seedDemoAccounts = internalMutation({
   args: {},
   handler: async (ctx) => {
-    if (process.env.BM2_SEED_DEMO !== "true") throw new Error("Demo seeding is disabled.");
+    if (process.env.BM2_SEED_DEMO !== "true" || (await schoolExists(ctx)))
+      throw new Error("Demo seeding is disabled.");
     await requireAdmin(ctx);
     const now = Date.now();
     const DEV_ITERATIONS = 10_000;
