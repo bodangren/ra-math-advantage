@@ -125,3 +125,17 @@ it("restores submitted responses without creating another attempt", () => {
   expect(screen.getByRole("button", { name: "Saved" })).toHaveAttribute("aria-disabled", "true");
   expect(onSubmit).not.toHaveBeenCalled();
 });
+
+it("submits a complete restored draft without requiring another edit", async () => {
+  const onSubmit = vi.fn();
+  const answers = { "courage-1": "I checked both sides." };
+  const activity = { ...buildActivity(), journalReview: { answers, submitted: false } };
+  render(<ReflectionJournal activity={activity} onSubmit={onSubmit} />);
+  expect(screen.getByRole("textbox")).toHaveValue(answers["courage-1"]);
+  await userEvent.click(screen.getByRole("button", { name: "Save Reflection" }));
+  expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ status: "submitted", answers }));
+  expect(await screen.findByRole("button", { name: "Saved" })).toHaveAttribute(
+    "aria-disabled",
+    "true",
+  );
+});

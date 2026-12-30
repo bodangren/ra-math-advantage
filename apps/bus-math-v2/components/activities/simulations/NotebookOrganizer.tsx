@@ -206,6 +206,7 @@ export function NotebookOrganizer({
 
   const resolvedTitle = activity.props.title ?? activity.displayName ?? "The Notebook Organizer";
   const resolvedDescription =
+    activity.props.description ??
     activity.description ??
     "Help Sarah sort her messy desk into 'What she has' vs 'What she owes'.";
 

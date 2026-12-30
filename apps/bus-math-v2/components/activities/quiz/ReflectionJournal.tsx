@@ -36,6 +36,7 @@ const REFLECTION_JOURNAL_DEFAULT_MODE = "independent_practice" as const;
 interface ReflectionJournalProps {
   activity: ReflectionJournalActivity;
   className?: string;
+  preview?: boolean;
   onSubmit?: (
     payload: PracticeSubmissionCallbackPayload,
   ) => void | boolean | Promise<void | boolean>;
@@ -73,18 +74,25 @@ const defaultPrompts: ReflectionPrompt[] = [
  *   callback.
  * @returns A Card with reflection prompt text areas and a save button.
  */
-export function ReflectionJournal({ activity, className = "", onSubmit }: ReflectionJournalProps) {
+export function ReflectionJournal({
+  activity,
+  preview = false,
+  className = "",
+  onSubmit,
+}: ReflectionJournalProps) {
   const prompts = activity.props.prompts.length ? activity.props.prompts : defaultPrompts;
   const unitTitle = activity.props.unitTitle ?? activity.displayName ?? "Learning Reflection";
   const [responses, setResponses] = useState<Record<string, string>>(
     activity.journalReview?.answers ?? {},
   );
-  const [isSaved, setIsSaved] = useState(!!activity.journalReview);
   const [saving, setSaving] = useState(false);
   const [retryAt, setRetryAt] = useState<Date>();
 
-  const completedCount = Object.values(responses).filter((value) => value.trim()).length;
+  const completedCount = prompts.filter(({ id }) => responses[id]?.trim()).length;
   const totalCount = prompts.length;
+  const [isSaved, setIsSaved] = useState(
+    !!activity.journalReview && (activity.journalReview.submitted || completedCount < totalCount),
+  );
   const savedLabel = completedCount === totalCount ? "Saved" : "Draft saved";
 
   /**
@@ -162,6 +170,7 @@ export function ReflectionJournal({ activity, className = "", onSubmit }: Reflec
               {prompt.prompt}
             </Label>
             <textarea
+              readOnly={preview}
               disabled={saving}
               id={prompt.id}
               className="min-h-[120px] w-full resize-y rounded-md border border-input bg-background p-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent"
@@ -171,20 +180,24 @@ export function ReflectionJournal({ activity, className = "", onSubmit }: Reflec
             />
           </div>
         ))}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-4">
-          <Badge variant="outline">
-            {completedCount}/{totalCount} complete
-          </Badge>
-          <Button
-            onClick={handleSave}
-            disabled={completedCount === 0}
-            aria-disabled={saving || isSaved || undefined}
-            aria-busy={saving}
-            className="min-w-[120px]"
-          >
-            {saving ? "Saving…" : isSaved ? savedLabel : "Save Reflection"}
-          </Button>
-        </div>
+        {preview ? (
+          <p>You cannot save a reflection in this preview.</p>
+        ) : (
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-4">
+            <Badge variant="outline">
+              {completedCount}/{totalCount} complete
+            </Badge>
+            <Button
+              onClick={handleSave}
+              disabled={completedCount === 0}
+              aria-disabled={saving || isSaved || undefined}
+              aria-busy={saving}
+              className="min-w-[120px]"
+            >
+              {saving ? "Saving…" : isSaved ? savedLabel : "Save Reflection"}
+            </Button>
+          </div>
+        )}
       </CardContent>
     </Card>
   );

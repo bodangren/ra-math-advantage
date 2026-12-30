@@ -133,6 +133,14 @@ describe("Unsaved lesson work", () => {
     expect(warned()).toBe(true);
   });
 
+  it("keeps journal questions read-only in teacher preview", async () => {
+    lesson(["reflection-journal"], true);
+    expect(await screen.findByLabelText(/most challenging part/i)).toHaveAttribute("readonly");
+    expect(screen.getByText(/cannot save a reflection in this preview/i)).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Save Reflection" })).toBeNull();
+    expect(save).not.toHaveBeenCalled();
+  });
+
   it("keeps unsaved journal text through a failed save and releases the warning after a draft save", async () => {
     lesson(["reflection-journal"]);
     save.mockResolvedValueOnce(Response.json({ error: "Save failed" }, { status: 500 }));

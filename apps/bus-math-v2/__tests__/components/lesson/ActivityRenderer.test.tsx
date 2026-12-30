@@ -139,6 +139,7 @@ describe("ActivityRenderer", () => {
     mockGetActivityComponent.mockReturnValue(NotebookOrganizer);
     const props = {
       title: "Sort accounts",
+      description: "Select Asset, Liability or Equity for each account.",
       mode: "independent_practice",
       items: [
         {
@@ -166,6 +167,8 @@ describe("ActivityRenderer", () => {
       />,
     );
     expect(await screen.findByText("Incorrect")).toBeVisible();
+    expect(screen.getByText(props.description)).toBeVisible();
+    expect(screen.queryByText("A test comprehension quiz")).toBeNull();
     expect(screen.getByRole("button", { name: "Submitted" })).toHaveAttribute(
       "aria-disabled",
       "true",
@@ -548,7 +551,7 @@ describe("ActivityRenderer", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText("Test Quiz")).toBeInTheDocument();
+      expect(screen.getByText("Sample Quiz")).toBeInTheDocument();
     });
 
     expect(mockFetch).toHaveBeenCalledWith("/api/activities/test-activity-id", {
@@ -556,10 +559,24 @@ describe("ActivityRenderer", () => {
       signal: expect.any(AbortSignal),
     });
     expect(screen.getByTestId("mock-activity")).toBeInTheDocument();
-    expect(screen.getByText("Sample Quiz")).toBeInTheDocument();
+    expect(screen.queryByText("Test Quiz")).toBeNull();
   });
 
   it.each([
+    [
+      "notebook-organizer",
+      "Classify TechStart Month 2 Accounts",
+      "Classify the accounts",
+      "Classify the accounts",
+    ],
+    ["fill-in-the-blank", "Validation rule logic", "Data validation", "Data validation"],
+    ["spreadsheet", "Balance sheet guided build", "Build a balance sheet", "Build a balance sheet"],
+    [
+      "comprehension-quiz",
+      "Exit Ticket: Data Validation (L6)",
+      "Exit Ticket: Data Validation",
+      "Exit Ticket: Data Validation",
+    ],
     ["notebook-organizer", "Sort notes", "Sort notes", "Sort notes"],
     ["accounting-equation-event", "Buy a laptop", "Buy a laptop", "Buy a laptop"],
     [
@@ -614,7 +631,7 @@ describe("ActivityRenderer", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText("Required Quiz")).toBeInTheDocument();
+      expect(screen.getByText("Important Quiz")).toBeInTheDocument();
     });
 
     expect(screen.getByText("Required")).not.toHaveClass("bg-destructive");
@@ -661,7 +678,7 @@ describe("ActivityRenderer", () => {
       expect(screen.queryByText(/Private response/)).toBeNull();
       expect(mockFetch).toHaveBeenCalledTimes(1);
       fireEvent.click(screen.getByRole("button", { name: "Retry activity" }));
-      expect(await screen.findByText("Test Quiz")).toHaveFocus();
+      expect(await screen.findByRole("group", { name: "Sample Quiz" })).toHaveFocus();
       expect(mockFetch.mock.calls.map(([url, options]) => [url, options?.method ?? "GET"])).toEqual(
         [
           ["/api/activities/test-activity-id", "GET"],
@@ -712,7 +729,7 @@ describe("ActivityRenderer", () => {
     expect(screen.getByText(/invalid-component/i)).toBeInTheDocument();
   });
 
-  it("should render description when provided", async () => {
+  it("shows the specific instructions in place of the lesson description", async () => {
     mockFetch.mockResolvedValueOnce({
       ok: true,
       json: async () =>
@@ -727,10 +744,10 @@ describe("ActivityRenderer", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText("Quiz with Description")).toBeInTheDocument();
+      expect(screen.getByText("Test your understanding")).toBeInTheDocument();
     });
 
-    expect(screen.getByText("This is a detailed description of the activity")).toBeInTheDocument();
+    expect(screen.queryByText("This is a detailed description of the activity")).toBeNull();
   });
 
   it("keeps the guided balance sheet editable until all checks pass", async () => {
@@ -814,7 +831,7 @@ describe("ActivityRenderer", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText("Test Quiz")).toBeInTheDocument();
+      expect(screen.getByText("Sample Quiz")).toBeInTheDocument();
     });
 
     const submitButton = screen.getByRole("button", { name: /submit answers/i });
@@ -886,7 +903,7 @@ describe("ActivityRenderer", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText("Test Quiz")).toBeInTheDocument();
+      expect(screen.getByText("Sample Quiz")).toBeInTheDocument();
     });
 
     fireEvent.click(screen.getByRole("button", { name: /submit answers/i }));
@@ -928,7 +945,7 @@ describe("ActivityRenderer", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText("Test Quiz")).toBeInTheDocument();
+      expect(screen.getByText("Sample Quiz")).toBeInTheDocument();
     });
 
     const submitButton = screen.getByRole("button", { name: /submit answers/i });
@@ -974,7 +991,7 @@ describe("ActivityRenderer", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText("Test Quiz")).toBeInTheDocument();
+      expect(screen.getByText("Sample Quiz")).toBeInTheDocument();
     });
 
     fireEvent.click(screen.getByRole("button", { name: /complete activity/i }));
@@ -1112,7 +1129,7 @@ describe("ActivityRenderer", () => {
         initialStatus="completed"
       />,
     );
-    expect(await screen.findByText("Test Quiz")).toBeVisible();
+    expect(await screen.findByText("Sample Quiz")).toBeVisible();
     expect(
       screen.queryByText(/activity (already )?completed|next phase unlocked|work saved/i),
     ).toBeNull();

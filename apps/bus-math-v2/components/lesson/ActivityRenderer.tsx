@@ -487,14 +487,13 @@ export function ActivityRenderer({
         ? "Check"
         : undefined);
   const hasTitleInside =
-    shortTitle ||
-    (innerTitle &&
-      (activity.componentKey === "tiered-assessment" ||
-        ((quiz ||
-          notebook ||
-          isAccountingEquationEvent ||
-          activity.componentKey === "fill-in-the-blank") &&
-          innerTitle === activity.displayName)));
+    innerTitle &&
+    (quiz ||
+      notebook ||
+      isAccountingEquationEvent ||
+      activity.componentKey === "tiered-assessment" ||
+      activity.componentKey === "fill-in-the-blank" ||
+      activity.componentKey === "spreadsheet");
 
   const trackEdit = () => {
     if (!onActivityEdit || spreadsheet || preview) return;
@@ -508,6 +507,10 @@ export function ActivityRenderer({
   return (
     <Card
       className="my-4"
+      ref={hasTitleInside ? title : undefined}
+      tabIndex={hasTitleInside ? -1 : undefined}
+      role={hasTitleInside ? "group" : undefined}
+      aria-label={hasTitleInside ? shortTitle || innerTitle : undefined}
       onChangeCapture={trackEdit}
       onClickCapture={(event) => {
         if (
@@ -520,23 +523,21 @@ export function ActivityRenderer({
           trackEdit();
       }}
     >
-      <CardHeader
-        ref={hasTitleInside ? title : undefined}
-        tabIndex={hasTitleInside ? -1 : undefined}
-        aria-label={hasTitleInside ? shortTitle || innerTitle : undefined}
-      >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          {!hasTitleInside && (
-            <CardTitle ref={title} tabIndex={-1}>
-              {reviewedWorkbook ? "Workbook" : activity.displayName}
-            </CardTitle>
+      {(!hasTitleInside || required) && (
+        <CardHeader>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            {!hasTitleInside && (
+              <CardTitle ref={title} tabIndex={-1}>
+                {reviewedWorkbook ? "Workbook" : activity.displayName}
+              </CardTitle>
+            )}
+            {required && <Badge variant="outline">Required</Badge>}
+          </div>
+          {!hasTitleInside && activity.description && (
+            <p className="text-sm text-muted-foreground">{activity.description}</p>
           )}
-          {required && <Badge variant="outline">Required</Badge>}
-        </div>
-        {activity.description && (
-          <p className="text-sm text-muted-foreground">{activity.description}</p>
-        )}
-      </CardHeader>
+        </CardHeader>
+      )}
       <CardContent ref={quizContent} className="space-y-4">
         {isAccountingEquationEvent && activity.eventReview && !submissionResult && (
           <Alert>
@@ -574,7 +575,7 @@ export function ActivityRenderer({
                   activity: shortTitle
                     ? { ...activity, props: { ...props, title: shortTitle } }
                     : activity,
-                  ...(peer && { preview }),
+                  ...((peer || activity.componentKey === "reflection-journal") && { preview }),
                   ...(notebook && {
                     preview,
                     onEdit: trackEdit,

@@ -196,7 +196,10 @@ async function checkRosterStudent(
   ).toHaveAttribute("href", "/teacher/skills?studentId=" + studentId + "&unit=2");
   await expect(page.locator("main a[href^='/student/']")).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-  await page.getByRole("link", { name: "Back to dashboard" }).press("Enter");
+  await page
+    .getByRole("main")
+    .getByRole("link", { name: "Teacher dashboard", exact: true })
+    .press("Enter");
   await pending.press("Enter");
   await expect(page.getByRole("heading", { name: "Pending workbooks" })).toBeVisible();
   await expect(
