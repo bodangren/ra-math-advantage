@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Carousel } from "@/components/ui/carousel";
 import { Hero } from "@/components/hero";
 import { ConvexHttpClient } from "convex/browser";
 import { api } from "@/convex/_generated/api";
@@ -127,8 +126,7 @@ export default async function Home() {
               </Link>
             </div>
 
-            {/* Desktop: horizontal strip */}
-            <div className="hidden md:grid md:grid-cols-4 xl:grid-cols-8 gap-3">
+            <div className="grid gap-3 md:grid-cols-4 xl:grid-cols-8">
               {landingUnits.map((unit, i) => (
                 <Link
                   href={`/curriculum#unit-${unit.unitNumber}`}
@@ -155,38 +153,6 @@ export default async function Home() {
                   </h3>
                 </Link>
               ))}
-            </div>
-
-            {/* Mobile: carousel */}
-            <div className="md:hidden">
-              <Carousel itemsPerView={1} gap="gap-4" className="max-w-sm mx-auto">
-                {landingUnits.map((unit) => (
-                  <div key={unit.unitNumber} className="p-1">
-                    <Link
-                      href={`/curriculum#unit-${unit.unitNumber}`}
-                      className="block rounded-lg p-5 relative overflow-hidden"
-                      style={{
-                        background: "oklch(1 0 0 / 0.05)",
-                        border: "1px solid oklch(1 0 0 / 0.08)",
-                      }}
-                    >
-                      <span
-                        className="absolute -right-1 -top-3 font-display font-bold leading-none select-none pointer-events-none"
-                        style={{ fontSize: "5rem", color: "oklch(1 0 0 / 0.04)" }}
-                        aria-hidden="true"
-                      >
-                        {unit.unitNumber}
-                      </span>
-                      <p className="font-mono-num text-xs text-white/80 tracking-widest uppercase mb-2">
-                        Unit {unit.unitNumber}
-                      </p>
-                      <h3 className="font-display text-lg font-semibold text-white leading-snug">
-                        {unit.title}
-                      </h3>
-                    </Link>
-                  </div>
-                ))}
-              </Carousel>
             </div>
           </div>
         </section>

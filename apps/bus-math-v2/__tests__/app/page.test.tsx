@@ -32,10 +32,6 @@ vi.mock("@/components/hero", () => ({
   ),
 }));
 
-vi.mock("@/components/ui/carousel", () => ({
-  Carousel: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
-}));
-
 describe("Home page", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -67,11 +63,11 @@ describe("Home page", () => {
     render(page);
 
     expect(screen.getByTestId("hero-stats")).toHaveTextContent("8|40|120");
-    const links = screen.getAllByRole("link", { name: "Unit 1 Balance by Design" });
-    expect(links).toHaveLength(2);
-    for (const link of links) {
-      expect(link).toHaveAttribute("href", "/curriculum#unit-1");
-    }
+    expect(screen.getByRole("link", { name: "Unit 1 Balance by Design" })).toHaveAttribute(
+      "href",
+      "/curriculum#unit-1",
+    );
+    expect(screen.queryByRole("button", { name: "Next" })).toBeNull();
     expect(screen.queryByText("Unit 9")).toBeNull();
   });
 
