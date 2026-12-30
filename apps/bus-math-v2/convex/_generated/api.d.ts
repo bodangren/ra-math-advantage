@@ -14,6 +14,7 @@ import type * as apiRateLimits from "../apiRateLimits.js";
 import type * as auth from "../auth.js";
 import type * as component_approval_validators from "../component_approval_validators.js";
 import type * as component_approvals from "../component_approvals.js";
+import type * as crons from "../crons.js";
 import type * as dashboardHelpers from "../dashboardHelpers.js";
 import type * as learningEvidence from "../learningEvidence.js";
 import type * as loginRateLimits from "../loginRateLimits.js";
@@ -46,6 +47,7 @@ declare const fullApi: ApiFromModules<{
   auth: typeof auth;
   component_approval_validators: typeof component_approval_validators;
   component_approvals: typeof component_approvals;
+  crons: typeof crons;
   dashboardHelpers: typeof dashboardHelpers;
   learningEvidence: typeof learningEvidence;
   loginRateLimits: typeof loginRateLimits;
