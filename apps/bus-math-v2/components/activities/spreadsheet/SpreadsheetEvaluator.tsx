@@ -50,6 +50,7 @@ interface SpreadsheetEvaluatorProps {
   onSubmit?: (payload: PracticeSubmissionCallbackPayload) => void;
   onComplete?: () => void | Promise<void>;
   onRestored?: (id: string) => void;
+  studentId?: string;
 }
 
 interface CellFeedback {
@@ -143,6 +144,7 @@ export function SpreadsheetEvaluator(props: SpreadsheetEvaluatorProps) {
   return props.activity.props.teacherReview ? (
     <ReviewedWorkbook
       key={props.activity.id}
+      studentId={props.studentId}
       activity={props.activity}
       onComplete={props.onComplete}
       onRestored={props.onRestored}
@@ -152,7 +154,16 @@ export function SpreadsheetEvaluator(props: SpreadsheetEvaluatorProps) {
   );
 }
 
-function PracticeEvaluator({ activity, onSubmit, onComplete }: SpreadsheetEvaluatorProps) {
+function PracticeEvaluator({
+  studentId,
+  activity,
+  onSubmit,
+  onComplete,
+}: SpreadsheetEvaluatorProps) {
+  const studentHeaders = useMemo(
+    () => (studentId ? { "X-Activity-Student": studentId } : undefined),
+    [studentId],
+  );
   const submissionKeyRef = useRef<string | null>(null);
   const [data, setData] = useState<SpreadsheetData>(() =>
     initializeSpreadsheet(activity.props.initialData),
@@ -184,7 +195,7 @@ function PracticeEvaluator({ activity, onSubmit, onComplete }: SpreadsheetEvalua
     try {
       const response = await fetch(`/api/activities/spreadsheet/${activity.id}/draft`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { ...studentHeaders, "Content-Type": "application/json" },
         body: JSON.stringify({ draftData: data }),
       });
 
@@ -198,7 +209,7 @@ function PracticeEvaluator({ activity, onSubmit, onComplete }: SpreadsheetEvalua
     } finally {
       setIsSaving(false);
     }
-  }, [activity.id, data]);
+  }, [activity.id, data, studentHeaders]);
 
   /**
    * Handles spreadsheet data changes, setting up auto-save timers.
@@ -236,7 +247,9 @@ function PracticeEvaluator({ activity, onSubmit, onComplete }: SpreadsheetEvalua
     const loadInitialState = async () => {
       try {
         setIsInitialLoaded(false);
-        const response = await fetch(`/api/activities/spreadsheet/${activity.id}/submit`);
+        const response = await fetch(`/api/activities/spreadsheet/${activity.id}/submit`, {
+          headers: studentHeaders,
+        });
         if (response.ok) {
           const result = await response.json();
           if (result.spreadsheetData) {
@@ -266,7 +279,7 @@ function PracticeEvaluator({ activity, onSubmit, onComplete }: SpreadsheetEvalua
     };
 
     void loadInitialState();
-  }, [activity.id]);
+  }, [activity.id, studentHeaders]);
 
   useEffect(() => {
     if (!isInitialLoaded) return;
@@ -274,7 +287,9 @@ function PracticeEvaluator({ activity, onSubmit, onComplete }: SpreadsheetEvalua
 
     const loadDraft = async () => {
       try {
-        const response = await fetch(`/api/activities/spreadsheet/${activity.id}/draft`);
+        const response = await fetch(`/api/activities/spreadsheet/${activity.id}/draft`, {
+          headers: studentHeaders,
+        });
         if (response.ok) {
           const result = await response.json();
           if (result.draftData && !submitted) {
@@ -288,7 +303,7 @@ function PracticeEvaluator({ activity, onSubmit, onComplete }: SpreadsheetEvalua
     };
 
     void loadDraft();
-  }, [activity.id, isInitialLoaded, submitted]);
+  }, [activity.id, isInitialLoaded, submitted, studentHeaders]);
 
   /**
    * Retrieves the value of a cell by its A1 reference.
@@ -430,6 +445,7 @@ function PracticeEvaluator({ activity, onSubmit, onComplete }: SpreadsheetEvalua
       const response = await fetch(`/api/activities/spreadsheet/${activity.id}/submit`, {
         method: "POST",
         headers: {
+          ...studentHeaders,
           "Content-Type": "application/json",
           "Idempotency-Key": submissionKeyRef.current,
         },
@@ -511,6 +527,7 @@ function PracticeEvaluator({ activity, onSubmit, onComplete }: SpreadsheetEvalua
   }, [
     activity.id,
     activity.props.instructions,
+    studentHeaders,
     activity.props.templateId,
     attemptNumber,
     data,

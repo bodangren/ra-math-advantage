@@ -1,3 +1,4 @@
+import { submitForReview } from "./submit-for-review";
 import { earlyCapstone } from "../../lib/curriculum/workbooks/capstone-early";
 import { lateCapstone } from "../../lib/curriculum/workbooks/capstone-late";
 import { presentationRecord } from "../../lib/curriculum/workbooks/capstone-presentation";
@@ -782,7 +783,7 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     const sent = learner.waitForResponse(
       (response) => response.url().endsWith("/submit") && response.request().method() === "POST",
     );
-    await learner.getByRole("button", { name: "Submit for review" }).click();
+    await submitForReview(learner);
     const workbook = await sent;
     expect(workbook.status()).toBe(200);
     const receipt = await workbook.json();
@@ -1165,7 +1166,7 @@ test("student submits a workbook and the assigned teacher sets the final grade",
       const revision = learner.waitForResponse(
         (r) => r.url() === workbook.url() && r.request().method() === "POST",
       );
-      await learner.getByRole("button", { name: "Submit for review" }).click();
+      await submitForReview(learner);
       expect(await (await revision).json()).toMatchObject({
         attemptNumber: 2,
         review: { status: "pending" },
@@ -1265,7 +1266,7 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     const pilotSubmission = learner.waitForResponse(
       (r) => r.url().endsWith("/submit") && r.request().method() === "POST",
     );
-    await learner.getByRole("button", { name: "Submit for review" }).click();
+    await submitForReview(learner);
     const savedPilot = await pilotSubmission;
     expect(savedPilot.status()).toBe(200);
     const report = await page.request.get("/api/teacher/submission-detail", {
@@ -1328,7 +1329,7 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     const submission = learner.waitForResponse(
       (response) => response.url().endsWith("/submit") && response.request().method() === "POST",
     );
-    await learner.getByRole("button", { name: "Submit for review" }).click();
+    await submitForReview(learner);
     const capstone = await submission;
     expect(capstone.status()).toBe(200);
     const { attemptId } = await capstone.json();
@@ -1402,7 +1403,7 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     const nextPlan = learner.waitForResponse(
       (r) => r.url() === capstone.url() && r.request().method() === "POST",
     );
-    await learner.getByRole("button", { name: "Submit for review" }).click();
+    await submitForReview(learner);
     expect(await (await nextPlan).json()).toMatchObject({
       attemptNumber: 2,
       review: { status: "pending" },
@@ -1447,7 +1448,7 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     const proposalSubmit = learner.waitForResponse(
       (r) => r.url().endsWith("/submit") && r.request().method() === "POST",
     );
-    await learner.getByRole("button", { name: "Submit for review" }).click();
+    await submitForReview(learner);
     const savedProposal = await proposalSubmit;
     expect(savedProposal.status()).toBe(200);
     const weekly = await savedProposal.json();

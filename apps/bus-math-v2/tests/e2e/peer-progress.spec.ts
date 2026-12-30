@@ -1,3 +1,4 @@
+import { submitForReview } from "./submit-for-review";
 import { checkContrast } from "./contrast";
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 
@@ -19,8 +20,8 @@ test.beforeAll(async ({ request, baseURL }) => {
   expect(baseURL).toBe("https://127.0.0.1:35265");
   expect(process.env.NEXT_PUBLIC_CONVEX_URL).toBe("http://127.0.0.1:35260");
   const password = process.env.BM2_E2E_TEACHER_PASSWORD;
-  if (!password) throw new Error("Set the local demo teacher password.");
-  await login(request, "demo_teacher", password);
+  if (!password) throw new Error("Set the local teacher password.");
+  await login(request, process.env.BM2_E2E_TEACHER ?? "demo_teacher", password);
   const created = await request.post("/api/users/create-student", {
     data: { username: "bm2_peer_" + Date.now(), displayName: "Peer review learner" },
   });
@@ -90,7 +91,7 @@ async function submitWorkbook(page: Page, lesson = 8) {
   for (const [name, value] of Object.entries(entries)) {
     await page.getByRole("textbox", { name, exact: true }).fill(value);
   }
-  await page.getByRole("button", { name: "Submit for review" }).click();
+  await submitForReview(page);
   const pending = page.getByText("Waiting for teacher review · Attempt 1", { exact: true });
   await expect(pending).toBeVisible();
   return pending;
@@ -310,7 +311,7 @@ test("all eight unit assessments wait for every quiz and the submitted workbook"
           }
         }
       }
-      await page.getByRole("button", { name: "Submit for review" }).click();
+      await submitForReview(page);
       await expect(
         page.getByText("Waiting for teacher review · Attempt 1", { exact: true }),
       ).toBeVisible();
@@ -331,7 +332,11 @@ test("all project stages restore this student's previous work without a grade", 
     await import("../../lib/curriculum/published-manifest");
   const { spreadsheetActivityPropsSchemas } =
     await import("../../lib/schemas/activities-spreadsheet");
-  await login(request, "demo_teacher", process.env.BM2_E2E_TEACHER_PASSWORD!);
+  await login(
+    request,
+    process.env.BM2_E2E_TEACHER ?? "demo_teacher",
+    process.env.BM2_E2E_TEACHER_PASSWORD!,
+  );
   const created = await request.post("/api/users/create-student", {
     data: { username: "bm2_project_" + Date.now(), displayName: "Project learner" },
   });
@@ -417,7 +422,7 @@ test("all project stages restore this student's previous work without a grade", 
         const receipt = page.waitForResponse(
           (r) => r.request().method() === "POST" && r.url().endsWith("/submit"),
         );
-        await page.getByRole("button", { name: "Submit for review" }).click();
+        await submitForReview(page);
         const { attemptId } = await (await receipt).json();
         await expect(
           page.getByText("Waiting for teacher review · Attempt 1", { exact: true }),

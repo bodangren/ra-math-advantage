@@ -11,9 +11,18 @@ import {
 } from "react";
 import { flushSync } from "react-dom";
 import { ArrowDownToLine, LockKeyhole } from "lucide-react";
-import { evaluateSheet, type WorkbookSheet } from "@/lib/activities/spreadsheet-validation";
+import {
+  evaluateSheet,
+  workbookNumberUnit,
+  type WorkbookSheet,
+} from "@/lib/activities/spreadsheet-validation";
 import { Button } from "@/components/ui/button";
-import { coordinatesToA1, generateColumnLabels, type SpreadsheetData } from "./SpreadsheetHelpers";
+import {
+  coordinatesToA1,
+  emptyWorkbookCells,
+  generateColumnLabels,
+  type SpreadsheetData,
+} from "./SpreadsheetHelpers";
 
 const examples = [
   ["=C2*$B$1", "Multiply C2 by a fixed rate. Fill down changes C2 to C3 and keeps $B$1 fixed."],
@@ -70,7 +79,7 @@ export function WorkbookGrid({ ref, data, sheets, writing, disabled, onChange }:
   const gridId = useId();
   const formula = useRef<HTMLInputElement>(null);
   const table = useRef<HTMLTableElement>(null);
-  useImperativeHandle(ref, () => (sheet, address) => {
+  function focusCell(sheet: number, address: string) {
     flushSync(() => {
       select({ row: 0, col: 0 });
       setIndex(sheet);
@@ -79,7 +88,9 @@ export function WorkbookGrid({ ref, data, sheets, writing, disabled, onChange }:
       document.getElementById(gridId + "-write-" + address) ??
       table.current?.querySelector<HTMLElement>('[data-cell="' + address + '"]');
     target?.focus();
-  });
+    target?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+  }
+  useImperativeHandle(ref, () => focusCell);
   const calculated = useMemo(() => evaluateSheet(data, sheets), [data, sheets]);
   const bars = calculated.flatMap((row) =>
     row
@@ -105,6 +116,12 @@ export function WorkbookGrid({ ref, data, sheets, writing, disabled, onChange }:
   const address = coordinatesToA1(selected.row, selected.col);
   const isWriting = (r: number, c: number) => writing?.has(coordinatesToA1(offset + r, c));
   const activeWriting = isWriting(selected.row, selected.col);
+  const emptyCells = disabled ? [] : emptyWorkbookCells(data, sheets);
+  const next =
+    emptyCells.find(
+      ({ r, c }) => r > offset + selected.row || (r === offset + selected.row && c > selected.col),
+    ) ?? emptyCells[0];
+
   const locked =
     activeWriting || disabled || !!current.readOnly || current.className === "category";
   const above = visible[selected.row - 1]?.[selected.col];
@@ -198,7 +215,7 @@ export function WorkbookGrid({ ref, data, sheets, writing, disabled, onChange }:
     move(next[0], next[1]);
   }
   return (
-    <div className="overflow-hidden rounded-lg border bg-background">
+    <div className="@container overflow-hidden rounded-lg border bg-background">
       <details className="border-b px-3 py-2 text-sm">
         <summary className="cursor-pointer font-medium">Formula examples</summary>
         <p className="mt-2">These examples use sample values. Use the cells from your workbook.</p>
@@ -291,7 +308,22 @@ export function WorkbookGrid({ ref, data, sheets, writing, disabled, onChange }:
           </span>
         )}
       </div>
-      <div className="max-h-[60vh] overflow-auto scroll-pt-9 scroll-pl-[calc(2.5rem+clamp(5rem,27vw,13rem))]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b bg-muted/40 p-2">
+        {next && (
+          <Button size="sm" type="button" onClick={() => focusCell(next.sheet, next.address)}>
+            Next cell to complete
+          </Button>
+        )}
+        {!disabled && (
+          <span className="border-l-4 border-l-primary pl-2 text-sm">
+            Edit cells with a thick left border. Cells without the border are locked.
+          </span>
+        )}
+        <span className="text-sm text-muted-foreground">
+          If a column is out of view, scroll sideways.
+        </span>
+      </div>
+      <div className="max-h-[60vh] overflow-auto scroll-pt-9 scroll-pl-[calc(2.5rem+var(--label-width))] [--label-width:clamp(4rem,100cqi-10rem,5.5rem)] @sm:[--label-width:clamp(5.5rem,27cqi,13rem)] [--cell-width:clamp(6rem,100cqi-8.5rem,10rem)]">
         <table
           ref={table}
           aria-label={sheets?.[index].name ?? "Workbook"}
@@ -352,6 +384,7 @@ export function WorkbookGrid({ ref, data, sheets, writing, disabled, onChange }:
                     (cell.readOnly || (disabled && category)) &&
                     typeof result === "string" &&
                     !String(cell.value).startsWith("=");
+                  const unit = workbookNumberUnit(data, offset + r, c);
                   const descriptionId = gridId + "-" + id;
                   const navigation = {
                     "data-cell": id,
@@ -366,11 +399,8 @@ export function WorkbookGrid({ ref, data, sheets, writing, disabled, onChange }:
                       key={c}
                       className={
                         "border-b border-r p-0 " +
-                        (c === 0
-                          ? "sticky left-10 z-1 bg-muted"
-                          : cell.readOnly
-                            ? "bg-muted/40"
-                            : "bg-background")
+                        (c === 0 ? "sticky left-10 z-1 " : "") +
+                        (readOnly ? "bg-muted" : "border-l-4 border-l-primary bg-background")
                       }
                     >
                       {isWriting(r, c) ? (
@@ -382,7 +412,7 @@ export function WorkbookGrid({ ref, data, sheets, writing, disabled, onChange }:
                             edit(false);
                           }}
                           onClick={() => document.getElementById(gridId + "-write-" + id)?.focus()}
-                          className="block w-full min-w-32 px-2 py-2 text-left font-medium text-primary underline underline-offset-4 focus:outline-2 focus:-outline-offset-2"
+                          className="block w-full min-w-(--cell-width) px-2 py-2 text-left font-medium text-primary underline underline-offset-4 focus:outline-2 focus:-outline-offset-2"
                         >
                           {readOnly ? "Read " : "Write in "}
                           {id}
@@ -396,7 +426,7 @@ export function WorkbookGrid({ ref, data, sheets, writing, disabled, onChange }:
                           }}
                           className={
                             "block min-h-9 whitespace-normal break-words px-2 py-2 focus:outline-2 focus:-outline-offset-2 focus:outline-primary " +
-                            (c === 0 ? "w-[clamp(5rem,27vw,13rem)]" : "min-w-40 max-w-96")
+                            (c === 0 ? "w-(--label-width)" : "min-w-(--cell-width) max-w-96")
                           }
                         >
                           {result || (category ? "No selection" : "")}
@@ -434,7 +464,8 @@ export function WorkbookGrid({ ref, data, sheets, writing, disabled, onChange }:
                           value={active && editing && !readOnly ? cell.value : display}
                           title={String(cell.value)}
                           className={
-                            "block w-full min-w-36 px-2 py-2 font-mono tabular-nums focus:outline-2 focus:-outline-offset-2 focus:outline-primary " +
+                            "block px-2 py-2 font-mono tabular-nums focus:outline-2 focus:-outline-offset-2 focus:outline-primary " +
+                            (c === 0 ? "w-(--label-width) " : "w-full min-w-(--cell-width) ") +
                             (typeof result === "number" ? "text-right " : "") +
                             (active ? "bg-primary/10 " : "") +
                             (String(result).startsWith("#") ? "text-destructive" : "")
@@ -460,7 +491,12 @@ export function WorkbookGrid({ ref, data, sheets, writing, disabled, onChange }:
                           role="alert"
                           className="block max-w-48 px-2 pb-2 text-sm text-destructive"
                         >
-                          Check the amount in {id}. Use a format such as $1,200.50 or 6%.
+                          Check {id}.{" "}
+                          {unit === "sign"
+                            ? "Enter 1 for a debit or -1 for a credit."
+                            : unit === "dollars"
+                              ? "Enter a dollar amount, such as $1,200.50."
+                              : "Use a format such as $1,200.50 or 6%."}
                         </span>
                       )}
                       <span id={descriptionId} hidden>
@@ -502,7 +538,7 @@ export function WorkbookGrid({ ref, data, sheets, writing, disabled, onChange }:
                 aria-label={id}
                 aria-describedby={promptId}
                 rows={6}
-                className="block min-h-36 w-full rounded border bg-background p-3 leading-relaxed [field-sizing:content] read-only:bg-muted focus-visible:outline-2 focus-visible:outline-primary"
+                className="block min-h-36 w-full rounded border bg-background p-3 leading-relaxed [field-sizing:content] [&:read-write]:border-l-4 [&:read-write]:border-l-primary read-only:bg-muted focus-visible:outline-2 focus-visible:outline-primary"
                 value={cell.value}
                 readOnly={disabled || cell.readOnly}
                 onFocus={() => {
@@ -539,11 +575,10 @@ export function WorkbookGrid({ ref, data, sheets, writing, disabled, onChange }:
           </figure>
         ))}
       <p id={gridId + "-help"} className="border-t px-3 py-2 text-xs text-muted-foreground">
-        Shaded cells contain assigned data. Use Tab to reach editable cells. Use the arrow keys to
-        inspect nearby cells. Press F2 to edit a formula or a written response. Press Enter there to
-        return to the cell. Use Fill down to copy the cell above. Select a formula. Use Fill empty
-        cells below to copy it through the displayed range on this sheet. Press F2 and then Tab to
-        reach the fill buttons.
+        Use Tab to reach editable cells. Use the arrow keys to inspect nearby cells. Press F2 to
+        edit a formula or a written response. Press Enter there to return to the cell. Use Fill down
+        to copy the cell above. Select a formula. Use Fill empty cells below to copy it through the
+        displayed range on this sheet. Press F2 and then Tab to reach the fill buttons.
       </p>
     </div>
   );

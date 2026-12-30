@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { workbookEntryError } from "@/lib/activities/spreadsheet-practice";
 import { validateSpreadsheetData } from "@/lib/activities/spreadsheet-validation";
 import type { SpreadsheetEvaluatorActivity } from "./SpreadsheetEvaluator";
-import { writingCells, type SpreadsheetData } from "./SpreadsheetHelpers";
+import { emptyWorkbookCells, writingCells, type SpreadsheetData } from "./SpreadsheetHelpers";
 import { WorkbookGrid } from "./WorkbookGrid";
 
 type Review = {
@@ -19,6 +19,7 @@ type Review = {
 };
 type HistoryEntry = { attemptNumber: number; spreadsheetData: SpreadsheetData; review: Review };
 type Props = {
+  studentId?: string;
   activity: Pick<SpreadsheetEvaluatorActivity, "id" | "displayName"> & {
     props: Pick<
       SpreadsheetEvaluatorActivity["props"],
@@ -30,7 +31,7 @@ type Props = {
   onCheck?: (work: { spreadsheetData: SpreadsheetData }) => Promise<void>;
 };
 
-export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: Props) {
+export function ReviewedWorkbook({ studentId, activity, onComplete, onCheck, onRestored }: Props) {
   const { instructions, initialData, sheets, targetCells, gradingGuide } = activity.props;
   const writing = useMemo(() => writingCells(initialData, targetCells), [initialData, targetCells]);
   const steps = useMemo(
@@ -40,6 +41,10 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
         (item) => item.segment.trim(),
       ),
     [instructions],
+  );
+  const studentHeaders = useMemo(
+    () => (studentId ? { "X-Activity-Student": studentId } : undefined),
+    [studentId],
   );
   const base = "/api/activities/spreadsheet/" + encodeURIComponent(activity.id);
   const [data, setData] = useState<SpreadsheetData>();
@@ -54,6 +59,7 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const status = useRef<HTMLSpanElement>(null);
   const focusCell = useRef<(sheet: number, address: string) => void>(null);
   const [reload, setReload] = useState({ attempt: 0 });
   const key = useRef<string | null>(null);
@@ -68,6 +74,7 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
       try {
         const result = await fetch(base + "/submit", {
           cache: "no-store",
+          headers: studentHeaders,
           signal: AbortSignal.timeout(20_000),
         });
         if (!result.ok && result.status !== 404) throw new Error();
@@ -94,7 +101,7 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
     return () => {
       live = false;
     };
-  }, [base, initialData, reload, activity.id, onRestored]);
+  }, [base, initialData, reload, activity.id, onRestored, studentHeaders]);
 
   function reloadWorkbook() {
     setBusy(true);
@@ -115,7 +122,7 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
         const result = await fetch(base + "/draft", {
           method: "POST",
           keepalive: true,
-          headers: { "Content-Type": "application/json" },
+          headers: { ...studentHeaders, "Content-Type": "application/json" },
           body: JSON.stringify({ draftData, draftRevision, attemptNumber: attempt }),
         });
         if (result.status === 409) {
@@ -154,7 +161,7 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
       void fetch(base + "/draft", {
         method: "POST",
         keepalive: true,
-        headers: { "Content-Type": "application/json" },
+        headers: { ...studentHeaders, "Content-Type": "application/json" },
         body: JSON.stringify({
           draftData: dirty.current,
           draftRevision: revision.current,
@@ -167,7 +174,7 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
       window.removeEventListener("pagehide", flush);
       flush();
     };
-  }, [base, attempt]);
+  }, [base, attempt, studentHeaders]);
 
   function change(next: SpreadsheetData) {
     key.current = null;
@@ -204,6 +211,22 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
         focusCell.current?.(check.invalidCell.sheet, check.invalidCell.address);
       return;
     }
+    if (!onCheck && !key.current) {
+      const empty = emptyWorkbookCells(data, sheets);
+      if (empty.length) {
+        const missing = empty.map(({ sheet, address }) =>
+          sheets?.[sheet] ? `${sheets[sheet].name}!${address}` : address,
+        );
+        if (
+          !window.confirm(
+            `Submit with ${empty.length} empty ${empty.length === 1 ? "cell" : "cells"}?\nAttempt ${attempt + 1} of ${limit}.\n${missing.join(", ")}`,
+          )
+        ) {
+          focusCell.current?.(empty[0].sheet, empty[0].address);
+          return;
+        }
+      }
+    }
     setBusy(true);
     setError("");
     clearTimeout(timer.current);
@@ -225,7 +248,11 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
       }
       const response = await fetch(base + "/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Idempotency-Key": key.current },
+        headers: {
+          ...studentHeaders,
+          "Content-Type": "application/json",
+          "Idempotency-Key": key.current,
+        },
         body: JSON.stringify({ spreadsheetData: data, attemptNumber: attempt }),
       });
       if (response.status === 422) {
@@ -250,7 +277,8 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
         { attemptNumber: result.attemptNumber, spreadsheetData: data, review: result.review },
       ]);
       setAttempt(result.attemptNumber);
-      setReview(result.review);
+      flushSync(() => setReview(result.review));
+      status.current?.focus();
     } catch {
       setError("Could not confirm submission. Submit the same workbook again to retry.");
       setBusy(false);
@@ -341,14 +369,16 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
           {scenario ? "Restore workbook" : "Test a change"}
         </Button>
       </div>
-      <WorkbookGrid
-        ref={focusCell}
-        writing={writing}
-        data={scenario ?? visible}
-        sheets={sheets}
-        onChange={scenario ? setScenario : change}
-        disabled={conflict || (!scenario && (busy || !!review || !!previous))}
-      />
+      <div className="max-sm:-mx-4">
+        <WorkbookGrid
+          ref={focusCell}
+          writing={writing}
+          data={scenario ?? visible}
+          sheets={sheets}
+          onChange={scenario ? setScenario : change}
+          disabled={conflict || (!scenario && (busy || !!review || !!previous))}
+        />
+      </div>
       {pitchDraft && (
         <p className="text-sm">
           The 10 draft points give feedback only. Only the 1-point journal counts toward your
@@ -410,7 +440,7 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
         </p>
       )}
       <div className="flex flex-wrap items-center gap-2">
-        <span role="status" className="mr-auto text-sm font-medium">
+        <span ref={status} role="status" tabIndex={-1} className="mr-auto text-sm font-medium">
           {grade
             ? grade.status === "pending"
               ? "Waiting for teacher review · Attempt " + (previous?.attemptNumber ?? attempt)
@@ -461,6 +491,11 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
               <Button variant="outline" disabled={busy || conflict} onClick={save}>
                 Save draft
               </Button>
+              {!onCheck && (
+                <span className="text-sm font-medium">
+                  Attempt {attempt + 1} of {limit}
+                </span>
+              )}
               <Button disabled={busy || conflict} onClick={submit}>
                 {busy ? "Submitting…" : onCheck ? "Check my work" : "Submit for review"}
               </Button>

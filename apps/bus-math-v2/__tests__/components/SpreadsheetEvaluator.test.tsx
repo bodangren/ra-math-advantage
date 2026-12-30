@@ -274,10 +274,14 @@ describe("SpreadsheetEvaluator", () => {
       }),
     });
 
-    render(<SpreadsheetEvaluator activity={activity} />);
+    render(<SpreadsheetEvaluator activity={activity} studentId="original" />);
 
     await waitFor(() => {
-      expect(global.fetch).toHaveBeenCalledWith(`/api/activities/spreadsheet/${activity.id}/draft`);
+      for (const part of ["submit", "draft"])
+        expect(global.fetch).toHaveBeenCalledWith(
+          `/api/activities/spreadsheet/${activity.id}/${part}`,
+          { headers: { "X-Activity-Student": "original" } },
+        );
     });
   });
 });

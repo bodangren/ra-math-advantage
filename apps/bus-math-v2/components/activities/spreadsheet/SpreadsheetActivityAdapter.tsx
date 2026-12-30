@@ -13,6 +13,7 @@ import {
 import type { SpreadsheetData } from "./index";
 
 interface SpreadsheetActivityAdapterProps {
+  studentId?: string;
   activity: Activity;
   onSubmit?: (payload: PracticeSubmissionCallbackPayload) => void | Promise<void>;
   onComplete?: () => void;
@@ -34,6 +35,7 @@ interface SpreadsheetActivityAdapterProps {
  *  3. Calls onComplete to advance the phase.
  */
 export function SpreadsheetActivityAdapter({
+  studentId,
   activity,
   onSubmit,
   onComplete,
@@ -102,6 +104,7 @@ export function SpreadsheetActivityAdapter({
   if (props.targetCells && props.initialData)
     return (
       <ReviewedWorkbook
+        studentId={studentId}
         activity={{
           id: activity.id,
           displayName: activity.displayName,

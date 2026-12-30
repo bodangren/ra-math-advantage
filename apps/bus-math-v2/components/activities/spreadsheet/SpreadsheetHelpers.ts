@@ -1,7 +1,24 @@
 import { coordinatesToA1 } from "@/lib/activities/cell-address";
-import { sanitizeFormula } from "@/lib/activities/spreadsheet-validation";
+import { sanitizeFormula, type WorkbookSheet } from "@/lib/activities/spreadsheet-validation";
 import type { SpreadsheetData, SpreadsheetCell } from "./SpreadsheetWrapper";
 export type { SpreadsheetData, SpreadsheetCell } from "./SpreadsheetWrapper";
+
+/** Keep the next field and the submission warning in the same sheet order. */
+export function emptyWorkbookCells(data: SpreadsheetData, sheets?: WorkbookSheet[]) {
+  let sheet = 0;
+  let offset = 0;
+  return data.flatMap((row, r) => {
+    while (sheets?.[sheet] && r >= offset + sheets[sheet].rows) {
+      offset += sheets[sheet].rows;
+      sheet++;
+    }
+    return row.flatMap((cell, c) =>
+      cell && !cell.readOnly && String(cell.value ?? "").trim() === ""
+        ? [{ r, c, sheet, address: coordinatesToA1(r - offset, c) }]
+        : [],
+    );
+  });
+}
 
 // Formula validation helper
 

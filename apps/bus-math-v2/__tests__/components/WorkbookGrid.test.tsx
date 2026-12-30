@@ -36,6 +36,31 @@ function openGrid(disabled = false) {
 const input = (name: string) => screen.getByRole<HTMLInputElement>("textbox", { name });
 
 describe("Workbook keyboard and screen reader access", () => {
+  it("marks all editable cells with a solid left border and explains the key before the table", () => {
+    openGrid();
+    const legend = screen.getByText(/thick left border/);
+    const table = screen.getByRole("table");
+    expect(legend.compareDocumentPosition(table) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(input("B2").closest("td")).toHaveClass("bg-muted");
+    expect(input("B3").closest("td")).toHaveClass("border-l-4");
+    expect(screen.getByRole("combobox", { name: "C3" }).closest("td")).toHaveClass("border-l-4");
+  });
+  it("keeps a wrong unit visible on blur and explains the expected input", () => {
+    const onChange = vi.fn();
+    const data = starter([
+      ["Account", "Balance in dollars", "Side"],
+      ["Cash", null, null],
+    ]);
+    data[1][1].value = "38000%";
+    data[1][2].value = "$1";
+    render(<WorkbookGrid data={data} disabled={false} onChange={onChange} />);
+    fireEvent.blur(input("B2"));
+    fireEvent.blur(input("C2"));
+    expect(onChange).not.toHaveBeenCalled();
+    expect(input("B2")).toHaveAccessibleDescription(/dollar/i);
+    expect(input("C2")).toHaveAccessibleDescription(/debit/i);
+  });
+
   it("converts complete amounts on blur and explains invalid grouping in the cell", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
@@ -77,6 +102,7 @@ describe("Workbook keyboard and screen reader access", () => {
     fireEvent.change(input("B2"), { target: { value: "$1,930" } });
     await user.click(cell);
     expect(input("B2")).toHaveValue("$1,930");
+    expect(input("B2")).toHaveClass("[&:read-write]:border-l-4");
     fireEvent.change(cell, { target: { value: "INV-46" } });
     await user.tab();
     expect(screen.queryByRole("alert")).toBeNull();

@@ -53,10 +53,83 @@ const submit = () => fireEvent.click(screen.getByRole("button", { name: "Submit 
 beforeEach(() => {
   request.mockReset();
   vi.stubGlobal("fetch", request);
+  vi.stubGlobal(
+    "confirm",
+    vi.fn(() => true),
+  );
 });
 afterEach(() => vi.unstubAllGlobals());
 
 describe("Student workbook", () => {
+  it("binds reads, draft saves and submission to the student who opened the lesson", async () => {
+    request
+      .mockResolvedValueOnce(reply({}, 404))
+      .mockResolvedValueOnce(reply({}))
+      .mockResolvedValueOnce(reply({ success: true, attemptNumber: 1, review: pending }));
+    render(<SpreadsheetEvaluator studentId="original" activity={activity} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Cost" }));
+    fireEvent.change(get("B1"), { target: { value: "8" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save draft" }));
+    await screen.findByText("Draft saved");
+    submit();
+    await screen.findByText(/Waiting for teacher review/);
+    expect(request).toHaveBeenCalledTimes(3);
+    for (const [, init] of request.mock.calls)
+      expect(init.headers["X-Activity-Student"]).toBe("original");
+  });
+
+  it.each(["pagehide", "unmount"])(
+    "keeps the original student on the last draft before %s",
+    async (why) => {
+      request.mockResolvedValueOnce(reply({}, 404)).mockResolvedValue(reply({}));
+      const view = render(<SpreadsheetEvaluator studentId="original" activity={activity} />);
+      fireEvent.click(await screen.findByRole("button", { name: "Cost" }));
+      fireEvent.change(get("B1"), { target: { value: "8" } });
+      if (why === "pagehide") fireEvent(window, new Event("pagehide"));
+      else view.unmount();
+      expect(request.mock.calls[1][1]).toMatchObject({
+        keepalive: true,
+        headers: { "X-Activity-Student": "original" },
+      });
+    },
+  );
+
+  it("counts empty fields across sheets, keeps a canceled attempt, and focuses a saved result", async () => {
+    const confirm = vi.fn().mockReturnValueOnce(false).mockReturnValueOnce(true);
+    vi.stubGlobal("confirm", confirm);
+    request
+      .mockResolvedValueOnce(reply({ attempts: 1, maxAttempts: 4 }))
+      .mockResolvedValueOnce(reply({ success: true, attemptNumber: 2, review: pending }));
+    const complete = vi.fn();
+    await open(complete);
+    expect(screen.getByText("Attempt 2 of 4")).toBeVisible();
+    fireEvent.change(get("B1"), { target: { value: "8" } });
+    fireEvent.click(screen.getByRole("button", { name: "Inputs" }));
+    submit();
+    expect(confirm).toHaveBeenCalledWith(
+      expect.stringMatching(/Submit with 1 empty cell[?][\s\S]*Cost!B2/),
+    );
+    expect(request).toHaveBeenCalledOnce();
+    expect(complete).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Cost" }));
+    expect(get("B1")).toHaveValue("8");
+    submit();
+    expect(await screen.findByText(/Waiting for teacher review/)).toHaveFocus();
+    expect(complete).toHaveBeenCalledOnce();
+  });
+
+  it("skips the warning for a complete workbook including zero", async () => {
+    request
+      .mockResolvedValueOnce(reply({}, 404))
+      .mockResolvedValueOnce(reply({ success: true, attemptNumber: 1, review: pending }));
+    await open();
+    fireEvent.change(get("B1"), { target: { value: "0" } });
+    fireEvent.change(get("B2"), { target: { value: "8" } });
+    submit();
+    await screen.findByText(/Waiting for teacher review/);
+    expect(window.confirm).not.toHaveBeenCalled();
+  });
+
   it("submits written lists and returns to the correct sheet and box for an invalid formula", async () => {
     request
       .mockResolvedValueOnce(reply({}, 404))
@@ -443,6 +516,7 @@ describe("Student workbook", () => {
     );
     await open();
     expect(screen.getByText(/Teacher grade.*7.*10/)).toBeVisible();
+    expect(screen.getByText(/Teacher grade.*7.*10/)).not.toHaveFocus();
     expect(screen.queryByText(/No attempts remain/)).toBeNull();
     screen.getByRole("button", { name: "Revise workbook" }).focus();
     await user.keyboard("{Enter}");
@@ -526,6 +600,10 @@ describe("Student workbook", () => {
 it("lets the learner inspect an older graded submission during a revision without replacing the draft", async () => {
   request.mockReset();
   vi.stubGlobal("fetch", request);
+  vi.stubGlobal(
+    "confirm",
+    vi.fn(() => true),
+  );
   const first = structuredClone(initialData);
   first[1][1].value = "=Inputs!B1*2";
   const draft = structuredClone(first);
