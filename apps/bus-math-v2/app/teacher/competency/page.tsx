@@ -25,3 +25,5 @@ export default async function TeacherCompetencyPage() {
 
   return <CompetencyHeatmapClient heatmapData={heatmapData} />;
 }
+
+export const metadata = { title: "Class competencies" };

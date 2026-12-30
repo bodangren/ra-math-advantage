@@ -13,3 +13,5 @@ export default async function ExportStudyDataPage() {
 
   return <ExportPage />;
 }
+
+export const metadata = { title: "Study export" };

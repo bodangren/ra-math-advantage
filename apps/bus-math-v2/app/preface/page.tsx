@@ -342,3 +342,5 @@ export default function PrefacePage() {
     </main>
   );
 }
+
+export const metadata = { title: "Preface" };

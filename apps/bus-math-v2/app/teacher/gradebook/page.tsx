@@ -48,3 +48,5 @@ export default async function CourseGradebookPage() {
     </div>
   );
 }
+
+export const metadata = { title: "Gradebook" };

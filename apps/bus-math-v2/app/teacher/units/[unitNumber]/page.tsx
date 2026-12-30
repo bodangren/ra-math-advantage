@@ -67,3 +67,8 @@ export default async function UnitGradebookPage({ params }: PageProps) {
     </div>
   );
 }
+
+export async function generateMetadata({ params }: { params: Promise<{ unitNumber: string }> }) {
+  const { unitNumber } = await params;
+  return { title: formatCurriculumSegmentLabel(Number(unitNumber)) + " gradebook" };
+}

@@ -15,3 +15,5 @@ export default async function FlashcardsPage({
   );
   return <FlashcardPlayer unit={selected} />;
 }
+
+export const metadata = { title: "Flashcards" };

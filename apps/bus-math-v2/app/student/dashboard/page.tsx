@@ -130,3 +130,5 @@ export default async function StudentDashboard() {
     </main>
   );
 }
+
+export const metadata = { title: "Student dashboard" };

@@ -14,3 +14,5 @@ export default function Page() {
     </section>
   );
 }
+
+export const metadata = { title: "Sign-in error" };

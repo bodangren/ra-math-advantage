@@ -13,3 +13,5 @@ export default async function SpeedRoundPage() {
 
   return <SpeedRoundGame />;
 }
+
+export const metadata = { title: "Speed round" };

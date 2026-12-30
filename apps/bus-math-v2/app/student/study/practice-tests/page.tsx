@@ -8,3 +8,5 @@ export default async function PracticeTestsHubPage() {
   const claims = await requireStudentSessionClaims("/student/study/practice-tests");
   return <PracticeTestSelection units={await loadPracticeUnits(claims.sub)} />;
 }
+
+export const metadata = { title: "Practice tests" };

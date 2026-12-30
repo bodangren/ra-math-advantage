@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { notFound, redirect } from "next/navigation";
 
 import { CapstoneReview } from "@/components/capstone/CapstoneReview";
@@ -21,15 +22,7 @@ type TeacherLessonQueryResult =
   | { status: "not_found" }
   | ({ status: "success" } & TeacherLessonMonitoringQueryData);
 
-/**
- * Page wrapper for the teacher lesson monitoring view.
- *
- * @param props - The page props.
- * @param props.params - Promise resolving to the route parameters containing unitNumber and lessonId.
- * @returns The lesson plan page content or a not-found/redirect response.
- */
-export default async function TeacherLessonPage({ params }: TeacherLessonPageProps) {
-  const { unitNumber: unitNumberParam, lessonId } = await params;
+const loadLesson = cache(async (unitNumberParam: string, lessonId: string) => {
   const unitNumber = Number.parseInt(unitNumberParam, 10);
 
   if (Number.isNaN(unitNumber) || unitNumber < 1) {
@@ -54,6 +47,25 @@ export default async function TeacherLessonPage({ params }: TeacherLessonPagePro
     notFound();
   }
 
+  return { result, unitNumber };
+});
+
+export async function generateMetadata({ params }: TeacherLessonPageProps) {
+  const { unitNumber, lessonId } = await params;
+  const { result } = await loadLesson(unitNumber, lessonId);
+  return { title: "Lesson plan | " + result.lesson.title };
+}
+
+/**
+ * Page wrapper for the teacher lesson monitoring view.
+ *
+ * @param props - The page props.
+ * @param props.params - Promise resolving to the route parameters containing unitNumber and lessonId.
+ * @returns The lesson plan page content or a not-found/redirect response.
+ */
+export default async function TeacherLessonPage({ params }: TeacherLessonPageProps) {
+  const paramsValue = await params;
+  const { result, unitNumber } = await loadLesson(paramsValue.unitNumber, paramsValue.lessonId);
   const viewModel = buildTeacherLessonMonitoringViewModel(result);
   return (
     <TeacherLessonPlanPageContent

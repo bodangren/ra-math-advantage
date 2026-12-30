@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { notFound, redirect } from "next/navigation";
 
-import LessonPage from "../../../../../app/student/lesson/[lessonSlug]/page";
+import LessonPage, { generateMetadata } from "../../../../../app/student/lesson/[lessonSlug]/page";
 
 const { mockGetServerSessionClaims } = vi.hoisted(() => ({
   mockGetServerSessionClaims: vi.fn(),
@@ -34,7 +34,6 @@ vi.mock("@/lib/convex/server", async () => {
       api: {
         getLessonWithContent: "api.api.getLessonWithContent",
         getFirstLessonSlug: "api.api.getFirstLessonSlug",
-        getLessonBySlugOrId: "api.api.getLessonBySlugOrId",
       },
     },
     internal: {
@@ -152,9 +151,6 @@ function setupDefaultMocks() {
     if (name === "api.api.getLessonWithContent") {
       return makeConvexContent();
     }
-    if (name === "api.api.getLessonBySlugOrId") {
-      return { _id: "cvx-lesson-1" };
-    }
     return null;
   });
 
@@ -183,6 +179,13 @@ describe("LessonPage", () => {
     setupDefaultMocks();
   });
 
+  it("uses the lesson title for the browser tab only after sign-in", async () => {
+    const params = Promise.resolve({ lessonSlug: "test-lesson" });
+    expect(await generateMetadata({ params })).toEqual({ title: "Test Lesson" });
+    mockGetServerSessionClaims.mockResolvedValue(null);
+    expect(await generateMetadata({ params })).toEqual({ title: "Lesson" });
+    expect(mockFetchQuery).toHaveBeenCalledTimes(1);
+  });
   it("renders lesson phases from Convex content", async () => {
     const page = await LessonPage({
       params: Promise.resolve({ lessonSlug: "test-lesson" }),
@@ -192,6 +195,7 @@ describe("LessonPage", () => {
     expect(screen.getByTestId("lesson-renderer")).toHaveAttribute("data-student", "user-123");
     expect(screen.getByText("Test Lesson")).toBeInTheDocument();
     expect(screen.getByTestId("phase-count")).toHaveTextContent("3");
+    expect(mockFetchQuery).toHaveBeenCalledTimes(2);
     expect(screen.queryByRole("navigation", { name: "Capstone review" })).toBeNull();
   });
 
@@ -323,7 +327,6 @@ describe("LessonPage", () => {
           ],
         };
       }
-      if (name === "api.api.getLessonBySlugOrId") return { _id: "cvx-lesson-1" };
       return null;
     });
     mockFetchInternalQuery.mockImplementation(async (name: unknown) => {
@@ -378,7 +381,6 @@ describe("LessonPage", () => {
           ],
         };
       }
-      if (name === "api.api.getLessonBySlugOrId") return { _id: "cvx-lesson-1" };
       return null;
     });
     mockFetchInternalQuery.mockImplementation(async (name: unknown) => {
@@ -405,7 +407,6 @@ describe("LessonPage", () => {
   it("shows access error page when Convex access check throws", async () => {
     mockFetchQuery.mockImplementation(async (name: unknown) => {
       if (name === "api.api.getLessonWithContent") return makeConvexContent();
-      if (name === "api.api.getLessonBySlugOrId") return { _id: "cvx-lesson-1" };
       return null;
     });
     mockFetchInternalQuery.mockImplementation(async (name: unknown) => {
@@ -452,7 +453,6 @@ describe("LessonPage", () => {
   it("renders first incomplete phase using Convex lesson progress when no phase param", async () => {
     mockFetchQuery.mockImplementation(async (name: unknown) => {
       if (name === "api.api.getLessonWithContent") return makeConvexContent();
-      if (name === "api.api.getLessonBySlugOrId") return { _id: "cvx-lesson-1" };
       return null;
     });
     mockFetchInternalQuery.mockImplementation(async (name: unknown) => {
@@ -483,7 +483,6 @@ describe("LessonPage", () => {
   it("opens a completed lesson at phase 1 for review", async () => {
     mockFetchQuery.mockImplementation(async (name: unknown) => {
       if (name === "api.api.getLessonWithContent") return makeConvexContent();
-      if (name === "api.api.getLessonBySlugOrId") return { _id: "cvx-lesson-1" };
       return null;
     });
     mockFetchInternalQuery.mockImplementation(async (name: unknown) => {
@@ -516,7 +515,6 @@ describe("LessonPage", () => {
   it("passes completion state and next recommendation into the lesson renderer", async () => {
     mockFetchQuery.mockImplementation(async (name: unknown) => {
       if (name === "api.api.getLessonWithContent") return makeConvexContent("test-lesson", 3);
-      if (name === "api.api.getLessonBySlugOrId") return { _id: "cvx-lesson-1" };
       return null;
     });
     mockFetchInternalQuery.mockImplementation(async (name: unknown) => {

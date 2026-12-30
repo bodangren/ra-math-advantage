@@ -18,3 +18,8 @@ export default async function PracticeTestUnitPage({
   if (!unit) notFound();
   return <PracticeTestPage key={unitNumber} unitConfig={unit} />;
 }
+
+export async function generateMetadata({ params }: { params: Promise<{ unitNumber: string }> }) {
+  const { unitNumber } = await params;
+  return { title: "Unit " + Number(unitNumber) + " practice test" };
+}

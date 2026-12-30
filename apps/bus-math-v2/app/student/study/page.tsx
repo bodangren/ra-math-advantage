@@ -25,3 +25,5 @@ export default async function StudyHubPage({
     />
   );
 }
+
+export const metadata = { title: "Study tools" };

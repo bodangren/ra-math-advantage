@@ -134,3 +134,5 @@ export default function CapstoneRubricsPage() {
     </main>
   );
 }
+
+export const metadata = { title: "Capstone rubrics" };

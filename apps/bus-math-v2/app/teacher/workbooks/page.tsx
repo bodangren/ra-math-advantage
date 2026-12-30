@@ -93,3 +93,5 @@ export default async function PendingWorkbooksPage({
     </div>
   );
 }
+
+export const metadata = { title: "Workbook review" };

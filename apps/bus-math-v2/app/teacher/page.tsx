@@ -24,3 +24,5 @@ export default async function TeacherDashboardPage() {
     />
   );
 }
+
+export const metadata = { title: "Teacher dashboard" };

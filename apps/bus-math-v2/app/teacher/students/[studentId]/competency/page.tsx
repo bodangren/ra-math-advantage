@@ -56,3 +56,5 @@ export default async function TeacherStudentCompetencyPage({
     </div>
   );
 }
+
+export const metadata = { title: "Student competencies" };

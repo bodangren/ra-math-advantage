@@ -13,3 +13,5 @@ export default async function ProgressPage() {
 
   return <ProgressDashboard />;
 }
+
+export const metadata = { title: "Study progress" };

@@ -12,7 +12,7 @@ const defaultUrl = process.env.VERCEL_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(defaultUrl),
-  title: "Math for Business Operations",
+  title: { default: "Math for Business Operations", template: "%s | Math for Business Operations" },
   description:
     "Build accounting models in the Business Math app. Apply what you learn in eight units to a capstone business plan.",
   authors: [{ name: "Daniel Bodanske" }],

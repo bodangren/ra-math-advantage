@@ -32,3 +32,5 @@ export default async function TeacherSRSPage() {
     />
   );
 }
+
+export const metadata = { title: "Spaced review" };

@@ -131,3 +131,5 @@ export default async function CapstonePage() {
     </main>
   );
 }
+
+export const metadata = { title: "Capstone" };

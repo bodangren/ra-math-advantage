@@ -160,3 +160,5 @@ export default function AcknowledgmentsPage() {
     </main>
   );
 }
+
+export const metadata = { title: "Acknowledgments" };

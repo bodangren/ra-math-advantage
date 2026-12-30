@@ -20,3 +20,5 @@ export default function GlossaryPage() {
     </main>
   );
 }
+
+export const metadata = { title: "Glossary" };

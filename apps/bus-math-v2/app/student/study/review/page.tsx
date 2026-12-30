@@ -15,3 +15,5 @@ export default async function ReviewPage({
   );
   return <ReviewSession unit={selected} />;
 }
+
+export const metadata = { title: "Review" };

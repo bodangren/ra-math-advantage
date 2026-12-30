@@ -61,3 +61,5 @@ export default async function CurriculumPage() {
     </div>
   );
 }
+
+export const metadata = {title:"Curriculum"};

@@ -16,3 +16,5 @@ export default async function Page() {
     </div>
   );
 }
+
+export const metadata = { title: "Backward design" };

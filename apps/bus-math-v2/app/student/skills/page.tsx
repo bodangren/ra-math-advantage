@@ -13,3 +13,5 @@ export default async function StudentSkills({
   const initialUnit = linkedUnit ?? (await currentDashboard(claims.sub)).skillUnit;
   return <SkillProgressView key={initialUnit} initialUnit={initialUnit} />;
 }
+
+export const metadata = { title: "Skill progress" };

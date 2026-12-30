@@ -227,3 +227,5 @@ export default async function TeacherStudentDetailPage({ params }: TeacherStuden
     </div>
   );
 }
+
+export const metadata = { title: "Student progress" };

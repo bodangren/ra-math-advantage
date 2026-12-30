@@ -73,7 +73,7 @@ const successResponse = {
   ],
 };
 
-const { default: TeacherLessonPage } =
+const { default: TeacherLessonPage, generateMetadata } =
   await import("../../../../../../../app/teacher/units/[unitNumber]/lessons/[lessonId]/page");
 
 describe("TeacherLessonPage", () => {
@@ -89,6 +89,10 @@ describe("TeacherLessonPage", () => {
     mockFetchInternalQuery.mockResolvedValue(successResponse);
   });
 
+  it("names the teacher lesson in the browser tab", async () => {
+    const params = Promise.resolve({ unitNumber: "1", lessonId: "lesson-2" });
+    expect(await generateMetadata({ params })).toEqual({ title: "Lesson plan | Lesson 2" });
+  });
   it.each(capstoneWeeks.map(({ skills }, index) => ({ week: index + 1, skills })))(
     "links Week $week to its class skills without a student workbook link",
     async ({ week, skills }) => {

@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { CapstoneReview } from "@/components/capstone/CapstoneReview";
 import { notFound, redirect } from "next/navigation";
 import { LessonRendererClient } from "@/components/lesson/LessonRendererClient";
@@ -22,6 +23,15 @@ import {
 import type { StudentDashboardUnit } from "@/lib/student/dashboard";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const apiAny = api as any;
+
+const loadLesson = cache((slug: string) => fetchQuery(apiAny.api.getLessonWithContent, { slug }));
+
+export async function generateMetadata({ params }: Pick<LessonPageProps, "params">) {
+  if (!(await getServerSessionClaims())) return { title: "Lesson" };
+  const { lessonSlug } = await params;
+  const data = await loadLesson(lessonSlug);
+  return { title: data?.lesson.title ?? "Lesson" };
+}
 
 interface LessonPageProps {
   params: Promise<{
@@ -115,7 +125,7 @@ export default async function LessonPage({ params, searchParams }: LessonPagePro
   const userId = claims.sub as Id<"profiles">;
 
   // Fetch full lesson content (lesson + phases + sections) from Convex
-  const data = await fetchQuery(apiAny.api.getLessonWithContent, { slug: lessonSlug });
+  const data = await loadLesson(lessonSlug);
 
   // Legacy URLs like unit01-lesson01 may not match current seeded slugs.
   if (!data && /^unit\d{2}-lesson\d{2}$/i.test(lessonSlug)) {
@@ -185,22 +195,7 @@ export default async function LessonPage({ params, searchParams }: LessonPagePro
   }
 
   if (!isBypassRole) {
-    let convexLesson: { _id: string } | null = null;
-    try {
-      convexLesson = await fetchQuery(apiAny.api.getLessonBySlugOrId, {
-        identifier: lesson.slug,
-      });
-    } catch (convexLessonError) {
-      console.error("Error resolving lesson in Convex:", convexLessonError);
-      return <AccessCheckError lessonTitle={lesson.title} />;
-    }
-
-    if (!convexLesson) {
-      console.error("Lesson was not found in Convex for slug:", lesson.slug);
-      return <AccessCheckError lessonTitle={lesson.title} />;
-    }
-
-    const convexLessonId = convexLesson._id as Id<"lessons">;
+    const convexLessonId = lesson._id as Id<"lessons">;
 
     try {
       const progress = await fetchInternalQuery(internal.student.getLessonProgress, {

@@ -13,3 +13,5 @@ export default async function MatchingPage() {
 
   return <MatchingGame />;
 }
+
+export const metadata = { title: "Matching" };

@@ -84,3 +84,5 @@ export default function CapstoneGuidelinesPage() {
     </main>
   );
 }
+
+export const metadata = { title: "Capstone guidelines" };

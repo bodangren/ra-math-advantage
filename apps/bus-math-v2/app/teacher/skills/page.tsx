@@ -36,3 +36,5 @@ export default async function TeacherSkills({
     />
   );
 }
+
+export const metadata = { title: "Class skills" };

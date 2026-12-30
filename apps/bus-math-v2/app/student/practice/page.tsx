@@ -13,3 +13,5 @@ export default async function DailyPracticePage() {
 
   return <DailyPracticeSession studentId={claims.sub} />;
 }
+
+export const metadata = { title: "Practice" };
