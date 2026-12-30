@@ -246,6 +246,33 @@ describe("SubmissionDetailModal", () => {
     else expect(screen.getByText("0 / 40 (Teacher Reviewed)")).not.toHaveClass("bg-green-200");
   });
 
+  it.each(["Team 2", "Partner group", undefined])(
+    "keeps four critique responses visible when the recorded group is %s",
+    async (peerName) => {
+      const peer = {
+        ...PRACTICE_DETAIL.phases[0].evidence![0],
+        componentKey: "peer-critique-form",
+        activityTitle: "Peer critique",
+        submissionData: {
+          answers: { peerName },
+          parts: [
+            ...(peerName === "Team 2" ? [{ partId: "peerName", rawAnswer: peerName }] : []),
+            ...[1, 2, 3, 4].map((n) => ({ partId: "r" + n, rawAnswer: "Comment " + n })),
+          ],
+        },
+      };
+      mockFetchSuccess({
+        ...MOCK_DETAIL,
+        phases: [{ ...MOCK_DETAIL.phases[0], evidence: [peer] }],
+      });
+      render(<SubmissionDetailModal selected={SELECTED} onClose={onClose} />);
+      expect(await screen.findByText("Comment 4")).toBeVisible();
+      expect(screen.getByText("Question 4")).toBeVisible();
+      if (peerName === "Team 2") expect(screen.getByText("Group reviewed · Team 2")).toBeVisible();
+      else expect(screen.queryByText(/Group reviewed|Partner group/)).toBeNull();
+    },
+  );
+
   it("shows one summary, numbered answers and no internal fields", async () => {
     mockFetchSuccess(PRACTICE_DETAIL);
     render(<SubmissionDetailModal selected={SELECTED} onClose={onClose} />);

@@ -340,9 +340,11 @@ function PracticeEvidenceCard({
   const explanation = event
     ? (answers.explanation ?? responses.find((part) => part.partId === "explanation")?.rawAnswer)
     : null;
-  const visibleAnswers = event
-    ? responses.filter((part) => part.partId !== "explanation")
-    : responses;
+  const peer = evidence.componentKey === "peer-critique-form";
+  const group = peer && typeof answers.peerName === "string" ? answers.peerName.trim() : "";
+  const visibleAnswers = responses.filter(
+    (part) => !(event && part.partId === "explanation") && !(peer && part.partId === "peerName"),
+  );
 
   return (
     <Card className="min-w-0 gap-0 overflow-hidden border-border bg-background py-0 [overflow-wrap:anywhere]">
@@ -552,6 +554,9 @@ function PracticeEvidenceCard({
           </div>
         ) : (
           <>
+            {group && group !== "Partner group" && (
+              <p className="text-sm font-medium">Group reviewed · {group}</p>
+            )}
             {visibleAnswers.slice(0, event || showAllParts ? undefined : 4).map((part, index) => (
               <PartRow key={index} part={part} index={index} event={!!event} />
             ))}
