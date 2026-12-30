@@ -33,6 +33,7 @@ interface LessonRendererClientProps {
   currentPhaseNumber: number;
   lessonSlug: string;
   preview?: boolean;
+  serverStudentId?: string;
   isLessonComplete?: boolean;
   lessonLinks?: LessonLinks;
   recommendedLesson?: DashboardLessonActionLink | null;

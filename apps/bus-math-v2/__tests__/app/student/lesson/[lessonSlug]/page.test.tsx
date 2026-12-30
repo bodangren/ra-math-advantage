@@ -61,8 +61,10 @@ vi.mock("@/components/student/LessonRenderer", () => ({
     isLessonComplete,
     recommendedLesson,
     preview,
+    serverStudentId,
     capstoneReview,
   }: {
+    serverStudentId?: string;
     capstoneReview?: React.ReactNode;
     preview?: boolean;
     lesson: { title: string };
@@ -76,7 +78,7 @@ vi.mock("@/components/student/LessonRenderer", () => ({
     const firstBlock = firstPhase?.contentBlocks?.[0] ?? null;
 
     return (
-      <div data-testid="lesson-renderer" data-preview={preview}>
+      <div data-testid="lesson-renderer" data-preview={preview} data-student={serverStudentId}>
         <h1>{lesson.title}</h1>
         {capstoneReview}
         <div data-testid="phase-count">{phases.length}</div>
@@ -187,7 +189,7 @@ describe("LessonPage", () => {
       searchParams: Promise.resolve({ phase: "1" }),
     });
     render(page);
-    expect(screen.getByTestId("lesson-renderer")).toBeInTheDocument();
+    expect(screen.getByTestId("lesson-renderer")).toHaveAttribute("data-student", "user-123");
     expect(screen.getByText("Test Lesson")).toBeInTheDocument();
     expect(screen.getByTestId("phase-count")).toHaveTextContent("3");
     expect(screen.queryByRole("navigation", { name: "Capstone review" })).toBeNull();
@@ -440,6 +442,7 @@ describe("LessonPage", () => {
     render(page);
     expect(screen.getByTestId("current-phase")).toHaveTextContent("3");
     expect(screen.getByTestId("lesson-renderer")).toHaveAttribute("data-preview", "true");
+    expect(screen.getByTestId("lesson-renderer")).not.toHaveAttribute("data-student");
     expect(screen.queryByRole("navigation", { name: "Capstone review" })).toBeNull();
     // Only getLessonWithContent + getProfileById called (no access checks for teachers)
     expect(mockFetchQuery).toHaveBeenCalledTimes(1);

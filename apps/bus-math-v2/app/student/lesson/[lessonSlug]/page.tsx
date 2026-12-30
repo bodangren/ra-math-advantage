@@ -286,6 +286,7 @@ export default async function LessonPage({ params, searchParams }: LessonPagePro
         !isBypassRole && lesson.unitNumber === 9 && <CapstoneReview week={lesson.orderIndex} />
       }
       preview={isBypassRole}
+      serverStudentId={!isBypassRole && claims.role === "student" ? userId : undefined}
       phases={lessonPhases}
       currentPhaseNumber={effectivePhaseNumber}
       lessonSlug={lessonSlug}

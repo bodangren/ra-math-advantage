@@ -52,6 +52,7 @@ interface LessonRendererProps {
   currentPhaseNumber: number;
   lessonSlug: string;
   preview?: boolean;
+  serverStudentId?: string;
   isLessonComplete?: boolean;
   lessonLinks?: LessonLinks;
   recommendedLesson?: DashboardLessonActionLink | null;
@@ -62,11 +63,13 @@ interface LessonRendererProps {
  * Integrates LessonStepper and enforces phase locking on the client side
  */
 export function LessonRenderer(props: LessonRendererProps) {
-  const { user, profile, loading } = useAuth();
-  const studentId =
-    !props.preview && !loading && profile?.role === "student"
-      ? (profile.id ?? user?.id)
-      : undefined;
+  const { user, profile } = useAuth();
+  // Use the verified page identity if the session request fails. After sign-in,
+  // a missing profile means sign-out and must clear the student's work.
+  const [hadProfile, setHadProfile] = useState(!!profile);
+  if (profile && !hadProfile) setHadProfile(true);
+  const account = profile?.role === "student" ? (profile.id ?? user?.id) : undefined;
+  const studentId = props.preview ? undefined : hadProfile ? account : props.serverStudentId;
   return <LessonContent key={studentId} {...props} studentId={studentId} />;
 }
 
@@ -109,6 +112,39 @@ function LessonContent({
   useLayoutEffect(() => {
     if (!needsWarning) return;
     const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    // Stop Back and trackpad swipes before the router can unmount the form.
+    let confirmed = false;
+    const checkNavigation = (event: NavigateEvent) => {
+      if (
+        event.navigationType !== "traverse" ||
+        !event.destination.sameDocument ||
+        !event.cancelable
+      )
+        return;
+      confirmed = confirmLeave();
+      if (!confirmed) event.preventDefault();
+    };
+    // Older browsers can report the traversal only after the URL changes.
+    const url = window.location.href;
+    const state = window.history.state;
+    const index = window.navigation?.currentEntry?.index;
+    const checkHistory = (event: PopStateEvent) => {
+      if (window.location.href === url) {
+        event.stopImmediatePropagation();
+        return;
+      }
+      if (confirmed || confirmLeave()) {
+        confirmed = false;
+        return;
+      }
+      event.stopImmediatePropagation();
+      const current = window.navigation?.currentEntry?.index;
+      if (index != null && current != null && index !== current) {
+        window.history.go(index - current);
+      } else {
+        window.history.pushState(state, "", url);
+      }
+    };
     // The app router can open a link without unloading the document.
     const checkLink = (event: MouseEvent) => {
       if (
@@ -136,9 +172,13 @@ function LessonContent({
       }
     };
     window.addEventListener("beforeunload", warn);
+    window.navigation?.addEventListener("navigate", checkNavigation);
+    window.addEventListener("popstate", checkHistory, true);
     document.addEventListener("click", checkLink, true);
     return () => {
       window.removeEventListener("beforeunload", warn);
+      window.navigation?.removeEventListener("navigate", checkNavigation);
+      window.removeEventListener("popstate", checkHistory, true);
       document.removeEventListener("click", checkLink, true);
     };
   }, [needsWarning, confirmLeave]);

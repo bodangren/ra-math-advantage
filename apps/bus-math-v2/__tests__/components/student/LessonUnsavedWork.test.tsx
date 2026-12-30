@@ -14,7 +14,7 @@ const Amount = () => <input aria-label="Amount" />;
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
 vi.mock("@/components/auth/AuthProvider", () => ({
-  useAuth: () => ({ profile: { role: "student", id: student }, loading: false }),
+  useAuth: () => ({ profile: student ? { role: "student", id: student } : null, loading: false }),
 }));
 vi.mock("@/components/student/LessonChatbot", () => ({ LessonChatbot: () => null }));
 vi.mock("@/hooks/usePhaseProgress", () => ({
@@ -38,9 +38,10 @@ vi.mock("@/lib/activities/registry", () => ({
 function lesson(activities: string[], preview = false) {
   return render(lessonView(activities, preview));
 }
-function lessonView(activities: string[], preview = false) {
+function lessonView(activities: string[], preview = false, serverStudentId?: string) {
   return (
     <LessonRenderer
+      serverStudentId={serverStudentId}
       lesson={{
         id: "lesson",
         slug: "lesson",
@@ -102,7 +103,9 @@ describe("Unsaved lesson work", () => {
   });
 
   afterEach(() => {
+    vi.restoreAllMocks();
     vi.unstubAllGlobals();
+    window.history.replaceState(null, "", "/");
   });
 
   it("checks the dashboard, stepper, phase buttons and tab close after an amount changes", async () => {
@@ -153,6 +156,106 @@ describe("Unsaved lesson work", () => {
     expect(warned()).toBe(true);
   });
 
+  it.each([
+    ["reflection-journal", /response to courage/i],
+    ["peer-critique-form", /check the balance/i],
+  ] as const)(
+    "keeps %s on a cancelled Back and lets a confirmed Back reach the router",
+    async (id, label) => {
+      const route = vi.fn();
+      window.addEventListener("popstate", route);
+      try {
+        const phase = "/student/lesson/lesson?phase=2";
+        window.history.replaceState({ phase: 2 }, "", phase);
+        lesson([id]);
+        const field = await screen.findByLabelText(label);
+        fireEvent.change(field, { target: { value: "Private response" } });
+        const back = () => {
+          window.history.replaceState(null, "", "/student/lesson/lesson?phase=1");
+          window.dispatchEvent(new PopStateEvent("popstate"));
+        };
+        back();
+        expect(confirmLeave).toHaveBeenCalledOnce();
+        expect(route).not.toHaveBeenCalled();
+        expect(window.location.search).toBe("?phase=2");
+        expect(window.history.state).toEqual({ phase: 2 });
+        expect(field).toHaveValue("Private response");
+        confirmLeave.mockReturnValue(true);
+        back();
+        expect(route).toHaveBeenCalledOnce();
+        expect(window.location.search).toBe("?phase=1");
+      } finally {
+        window.removeEventListener("popstate", route);
+      }
+    },
+  );
+
+  it("cancels native Back before the router changes the phase and asks only once on leave", async () => {
+    const navigation = Object.assign(new EventTarget(), { currentEntry: { index: 3 } });
+    vi.stubGlobal("navigation", navigation);
+    lesson(["reflection-journal"]);
+    const field = await screen.findByLabelText(/response to courage/i);
+    fireEvent.change(field, { target: { value: "Private response" } });
+    const back = (sameDocument: boolean) =>
+      navigation.dispatchEvent(
+        Object.assign(new Event("navigate", { cancelable: true }), {
+          navigationType: "traverse",
+          destination: { sameDocument },
+        }),
+      );
+    expect(back(false)).toBe(true);
+    expect(confirmLeave).not.toHaveBeenCalled();
+    expect(back(true)).toBe(false);
+    expect(field).toHaveValue("Private response");
+    confirmLeave.mockReturnValue(true);
+    expect(back(true)).toBe(true);
+    window.history.replaceState(null, "", "/student");
+    window.dispatchEvent(new PopStateEvent("popstate"));
+    expect(confirmLeave).toHaveBeenCalledTimes(2);
+  });
+
+  it("restores the original history entry without sending the router either traversal", async () => {
+    const navigation = Object.assign(new EventTarget(), { currentEntry: { index: 3 } });
+    vi.stubGlobal("navigation", navigation);
+    const go = vi.spyOn(window.history, "go").mockImplementation(() => {});
+    lesson(["reflection-journal"]);
+    const field = await screen.findByLabelText(/response to courage/i);
+    fireEvent.change(field, { target: { value: "Private response" } });
+    const route = vi.fn();
+    window.addEventListener("popstate", route);
+    try {
+      navigation.currentEntry.index = 1;
+      window.history.replaceState(null, "", "/student");
+      window.dispatchEvent(new PopStateEvent("popstate"));
+      expect(go).toHaveBeenCalledWith(2);
+      navigation.currentEntry.index = 3;
+      window.history.replaceState(null, "", "/");
+      window.dispatchEvent(new PopStateEvent("popstate"));
+      expect(route).not.toHaveBeenCalled();
+      expect(confirmLeave).toHaveBeenCalledOnce();
+      expect(field).toHaveValue("Private response");
+    } finally {
+      window.removeEventListener("popstate", route);
+    }
+  });
+
+  it("keeps the warning and account check if the client session request fails", async () => {
+    student = "";
+    const ids = ["reflection-journal"];
+    const view = render(lessonView(ids, false, "first"));
+    const field = await screen.findByLabelText(/response to courage/i);
+    fireEvent.change(field, { target: { value: "Private response" } });
+    expect(warned()).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: "Save Reflection" }));
+    await screen.findByRole("button", { name: "Draft saved" });
+    expect(save.mock.calls[0][0].headers["X-Activity-Student"]).toBe("first");
+    fireEvent.change(field, { target: { value: "Unsaved response" } });
+    student = "second";
+    view.rerender(lessonView(ids, false, "first"));
+    expect(await screen.findByLabelText(/response to courage/i)).toHaveValue("");
+    expect(warned()).toBe(false);
+  });
+
   it("clears unsaved answers and warnings when the signed-in account changes", async () => {
     const ids = ["reflection-journal"];
     const view = lesson(ids);
@@ -164,6 +267,28 @@ describe("Unsaved lesson work", () => {
     expect(await screen.findByLabelText(/response to courage/i)).toHaveValue("");
     expect(warned()).toBe(false);
     expect(save).not.toHaveBeenCalled();
+  });
+
+  it("clears private text on sign-out even with a server-verified student", async () => {
+    const ids = ["reflection-journal"];
+    const view = render(lessonView(ids, false, student));
+    const field = await screen.findByLabelText(/response to courage/i);
+    fireEvent.change(field, { target: { value: "Private response" } });
+    student = "";
+    view.rerender(lessonView(ids, false, "student"));
+    expect(await screen.findByLabelText(/response to courage/i)).toHaveValue("");
+    expect(warned()).toBe(false);
+  });
+
+  it("resets the form when the server account changes while session lookup is unavailable", async () => {
+    student = "";
+    const ids = ["reflection-journal"];
+    const view = render(lessonView(ids, false, "first"));
+    const field = await screen.findByLabelText(/response to courage/i);
+    fireEvent.change(field, { target: { value: "Private response" } });
+    view.rerender(lessonView(ids, false, "second"));
+    expect(await screen.findByLabelText(/response to courage/i)).toHaveValue("");
+    expect(warned()).toBe(false);
   });
 
   it("protects each activity separately, including ratings before a critique has text", async () => {
