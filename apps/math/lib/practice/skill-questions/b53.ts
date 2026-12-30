@@ -1369,7 +1369,7 @@ const solveByGraphing = rotate(
     const left = plus(p, right);
     const z = zeros(p);
     return q(
-      `Solve ${poly(left)} = ${poly(right)} by graphing one polynomial function. Write the equation with 0 on the right side and combine the like terms. Then use a graphing calculator to find each x-intercept.`,
+      `Solve ${poly(left)} = ${poly(right)} by graphing one polynomial function. Subtract the right side from the left side and combine like terms. Graph the resulting polynomial without scaling it. Use a graphing calculator to find each x-intercept.`,
       [
         ["Constant term of the related function", p[3]],
         ["Smallest solution, to the nearest hundredth", round(z[0]) + 0],
@@ -1386,7 +1386,7 @@ const solveByGraphing = rotate(
     const right = otherSide(i + 4);
     const left = plus(p, right);
     return q(
-      `Solve ${poly(left)} = ${poly(right)} by graphing. Write the equation with 0 on the right side and combine the like terms. Use the x-intercepts of the related function. ${four ? "Give all four real solutions in increasing order." : "Give the number of real solutions, the smallest one and the largest one."}`,
+      `Solve ${poly(left)} = ${poly(right)} by graphing. Subtract the right side from the left side and combine like terms. Graph the resulting polynomial without scaling it. Use the x-intercepts of the related function. ${four ? "Give all four real solutions in increasing order." : "Give the number of real solutions, the smallest one and the largest one."}`,
       four
         ? [
             ["Constant term of the related function", p[4]],

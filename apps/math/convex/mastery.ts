@@ -77,6 +77,7 @@ const METHOD_ADDED = new Set([
 
 /** Version 11 corrects a fact, a choice or a key. A correct student could get an incorrect result. */
 const FACTS_CORRECTED = new Set([
+  "math.us-hs.skill.solve-polynomial-equations-by-graphing",
   "math.us-hs.skill.plan-a-sample-survey-with-unbiased-questions",
   "math.us-hs.skill.solve-and-compound-inequalities-as-intersections",
   "math.us-hs.skill.solve-or-compound-inequalities-as-unions",
@@ -105,6 +106,13 @@ function showsRequiredWork(id: string, form: number, parts: number, version: num
   if (PROOFS.has(id) && isInLessons(id, form)) return false;
   if (version < 9 && METHOD_ADDED.has(id)) return false;
   if (version < 11 && FACTS_CORRECTED.has(id)) return false;
+  // Earlier quadratic graph questions allowed a different scale or required negative
+  // whole numbers. The vertex questions and four nonnegative tables were valid.
+  if (
+    version < 11 &&
+    id === "math.us-hs.skill.solve-quadratic-equations-by-finding-x-intercepts-of-the-rel"
+  )
+    return form % 4 === 1 || [14, 20, 30, 52].includes(form);
   // This proof plan counted 0 given pairs. The correct count is 1.
   if (
     version < 11 &&
